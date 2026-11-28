@@ -169,6 +169,29 @@ details.table summary{ cursor:pointer; color:var(--muted); font-size:13.5px; }
 .tbl-wrap thead th{ color:var(--muted); font-weight:500; }
 
 /* ---------- reports ---------- */
+/* ---------- reference list ---------- */
+.find{ font:inherit; font-size:13.5px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 14px; min-width:0; width:260px; max-width:100%; }
+.find:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+#refKind{ flex-wrap:wrap; }
+.refs table{ font-size:12.5px; }
+.refs th{ cursor:pointer; user-select:none; vertical-align:bottom; }
+.refs th[aria-sort="descending"]::after{ content:" ↓"; }
+.refs th[aria-sort="ascending"]::after{ content:" ↑"; }
+.refs th:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.refs td{ vertical-align:top; }
+.refs th:nth-child(3), .refs td:nth-child(3){ text-align:left; }
+.refs td.ref{ white-space:normal; min-width:280px; max-width:460px; text-align:left; }
+.refs td.ref b{ font-weight:600; }
+.refs .ct{ display:block; color:var(--muted); font-size:12px; line-height:1.4; margin-top:2px; overflow-wrap:anywhere; }
+.refs .lk{ display:flex; flex-wrap:wrap; gap:2px 10px; margin-top:3px; font-size:12px; }
+.refs .lk a{ color:var(--accent); }
+.refs .kd{ color:var(--muted); }
+.refs .zero{ color:var(--c-na); }
+.refs .mini{ display:flex; height:6px; width:64px; margin:4px 0 0 auto; border-radius:3px; overflow:hidden; background:var(--surface-2); }
+.refs .mini i{ display:block; height:100%; }
+.ref-more{ margin:12px 0 0; }
+.ref-key{ margin-top:14px; color:var(--muted); font-size:13px; }
+.ref-key b{ color:var(--ink); font-weight:500; }
 .how{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
 .issues{ list-style:none; margin:16px 0 0; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); overflow:hidden; }
 .issues li{ display:grid; grid-template-columns:auto 1fr auto; gap:4px 10px; align-items:baseline; padding:10px 14px; border-top:1px solid var(--line); }
@@ -273,6 +296,26 @@ footer{ margin-top:56px; padding-top:16px; border-top:1px solid var(--line); col
   </section>
 
   <!-- 3 -->
+  <section id="references" aria-labelledby="refTitle">
+    <div class="sec-head">
+      <h2 id="refTitle">References</h2>
+      <p id="refSub"></p>
+    </div>
+    <div class="tiles" id="refTiles"></div>
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Show references of kind" id="refKind"></div>
+      <input type="search" id="refFind" class="find" placeholder="Search author, title, DOI…" aria-label="Search the references">
+    </div>
+    <div class="tbl-wrap refs" id="refTable"></div>
+    <p class="ref-more"><button type="button" class="pill" id="refMore" hidden></button></p>
+    <p class="prose ref-key">
+      <b>Citations</b>: ledger rows citing the source, each counted once per row it is named on. <b>Looked up</b>: opened and read, with a link and a quote; <b>verified</b> means a second checker confirmed it. <b>From memory</b>: recalled, not opened.
+      <b>Re-checks</b>: random re-checks that cited the source (looked up / from memory). <b>Verifications</b>: independent checks of its look-ups (confirmed · partly · not supported).
+      <b>Removed</b>: times it was taken off a row as not relevant. <b>Fixed</b> and <b>Issues</b>: rows citing it that were corrected, or have a finding filed. Click a column heading to sort.
+    </p>
+  </section>
+
+  <!-- 4 -->
   <section id="reports" aria-labelledby="repTitle">
     <div class="sec-head">
       <h2 id="repTitle">Reader reports</h2>
@@ -490,7 +533,102 @@ let rw = 0;
 addEventListener("resize", () => { cancelAnimationFrame(rw); rw = requestAnimationFrame(draw); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", draw);
 
-tiles(); legend(); bars(); pages(); table();
+/* ---------- the reference list: every source, ranked by how often the ledger cites it ---------- */
+const KINDS = [["all", "All"], ["textbook", "Textbooks"], ["review", "Reviews"], ["primary", "Papers"], ["guideline", "Guidelines"], ["internal", "Internal"]];
+const n0 = (r, k) => r[k] || 0;
+const REF_COLS = [
+  { k: "rank", label: "Rank", v: r => r.rank, asc: true },
+  { k: "ref", label: "Reference", v: r => r.id, asc: true, text: true },
+  { k: "kind", label: "Kind", v: r => r.kind, asc: true, text: true },
+  { k: "cites", label: "Citations", v: r => n0(r, "cites") },
+  { k: "lookup", label: "Looked up", v: r => n0(r, "lookup") },
+  { k: "verified", label: "Verified", v: r => n0(r, "verified") },
+  { k: "memory", label: "From memory", v: r => n0(r, "memory") },
+  { k: "pages", label: "Pages", v: r => n0(r, "pages") },
+  { k: "rc", label: "Re-checks", v: r => n0(r, "rcLookup") + n0(r, "rcMemory") },
+  { k: "ver", label: "Verifications", v: r => n0(r, "vConfirmed") + n0(r, "vPartial") + n0(r, "vFailed") },
+  { k: "removed", label: "Removed", v: r => n0(r, "removed") },
+  { k: "fixed", label: "Fixed", v: r => n0(r, "fixed") },
+  { k: "issue", label: "Issues", v: r => n0(r, "issue") },
+];
+const KIND_NAME = { textbook: "Textbook", review: "Review", primary: "Paper", guideline: "Guideline", internal: "Internal" };
+const ACCESS_NAME = { open: "open access", subscription: "subscription", print: "print only" };
+const refState = { kind: "all", q: "", sort: "rank", dir: 1, all: false };
+const REF_TOP = 30;
+function refLinks(r){
+  const a = [];
+  if (r.doi) a.push(`<a href="https://doi.org/${esc(r.doi)}" rel="noopener">doi:${esc(r.doi)}</a>`);
+  if (r.pmid) a.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(r.pmid)}/" rel="noopener">PubMed</a>`);
+  if (r.pmcid) a.push(`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${esc(r.pmcid)}/" rel="noopener">PMC full text</a>`);
+  if (r.home) a.push(`<a href="${esc(r.home)}" rel="noopener">Website</a>`);
+  if (r.id === "internal") a.push(`<a href="https://github.com/${REPO}/blob/main/FACTUAL_CHECK.md">Registry</a>`);
+  return a.length ? `<span class="lk">${a.join("")}</span>` : "";
+}
+function refTiles(){
+  const R = S.refs || [], tot = k => R.reduce((a, r) => a + n0(r, k), 0);
+  const cites = tot("cites"), cited = R.filter(r => r.cites).length;
+  const tile = (k, v, sub, css) => `<div class="tile"><div class="tile-k">${css ? `<i class="sw" style="background:var(${css})"></i>` : ""}${k}</div><div class="tile-v">${v}</div><div class="tile-s">${sub}</div></div>`;
+  const withId = R.filter(r => r.doi || r.pmid || r.pmcid || r.home).length;
+  $("#refTiles").innerHTML =
+    tile("References", fmt(R.length), `${fmt(cited)} cited, ${fmt(R.length - cited)} not yet`) +
+    tile("Citations", fmt(cites), `${fmt(Math.round(cites / (cited || 1)))} per cited reference on average`) +
+    tile("Looked up", fmt(tot("lookup")), `${pct(tot("lookup"), cites)}% of citations · ${fmt(tot("verified"))} verified`, "--c-lookup") +
+    tile("From memory", fmt(tot("memory")), `${pct(tot("memory"), cites)}% of citations`, "--c-memory") +
+    tile("Re-checks", fmt(tot("rcLookup") + tot("rcMemory")), `${fmt(tot("rcLookup"))} looked up · ${fmt(tot("rcMemory"))} from memory`) +
+    tile("Verifications", fmt(tot("vConfirmed") + tot("vPartial") + tot("vFailed")), `${fmt(tot("vConfirmed"))} confirmed · ${fmt(tot("vPartial"))} partly · ${fmt(tot("vFailed"))} not supported`) +
+    tile("Links", fmt(withId), `references with a DOI, PubMed id or website`);
+  const top = R[0];
+  $("#refSub").textContent = top ? `Ranked by citations · most cited: ${top.id} (${fmt(top.cites)})` : "";
+  $("#refKind").innerHTML = KINDS.filter(([k]) => k === "all" || R.some(r => r.kind === k))
+    .map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === refState.kind}" data-kind="${k}">${l} <span class="kd">${fmt(k === "all" ? R.length : R.filter(r => r.kind === k).length)}</span></button>`).join("");
+}
+function refTable(){
+  const R = S.refs || [], q = refState.q.trim().toLowerCase();
+  const col = REF_COLS.find(c => c.k === refState.sort);
+  const rows = R.filter(r => (refState.kind === "all" || r.kind === refState.kind) &&
+    (!q || [r.id, r.cite, r.doi, r.pmid, r.pmcid].some(s => s && String(s).toLowerCase().includes(q))))
+    .sort((a, b) => { const x = col.v(a), y = col.v(b);
+      return (col.text ? String(x).localeCompare(String(y)) : x - y) * (col.asc ? 1 : -1) * refState.dir || a.rank - b.rank || a.id.localeCompare(b.id); });
+  const shown = refState.all || q ? rows : rows.slice(0, REF_TOP);
+  const num = v => v ? fmt(v) : `<span class="zero">0</span>`;
+  const th = c => `<th tabindex="0" data-k="${c.k}" aria-sort="${c.k === refState.sort ? ((c.asc ? 1 : -1) * refState.dir > 0 ? "ascending" : "descending") : "none"}">${c.label}</th>`;
+  $("#refTable").innerHTML = `<table><thead><tr>${REF_COLS.map(th).join("")}</tr></thead><tbody>` + (shown.length ? shown.map(r => {
+    const c = n0(r, "cites");
+    const mini = c ? `<span class="mini" aria-hidden="true"><i style="flex:${n0(r, "lookup")};background:var(--c-lookup)"></i><i style="flex:${n0(r, "memory")};background:var(--c-memory)"></i></span>` : "";
+    const rc = n0(r, "rcLookup") + n0(r, "rcMemory"), ver = n0(r, "vConfirmed") + n0(r, "vPartial") + n0(r, "vFailed");
+    return `<tr><td>${r.rank}</td>` +
+      `<td class="ref"><b>${esc(r.id)}</b><span class="ct">${esc(r.cite)}</span>${refLinks(r)}</td>` +
+      `<td>${KIND_NAME[r.kind] || esc(r.kind)}<span class="ct">${ACCESS_NAME[r.access] || esc(r.access || "")}</span></td>` +
+      `<td><b>${num(c)}</b>${mini}</td><td>${num(n0(r, "lookup"))}</td><td>${num(n0(r, "verified"))}</td><td>${num(n0(r, "memory"))}</td><td>${num(n0(r, "pages"))}</td>` +
+      `<td>${rc ? `${fmt(rc)}<span class="ct">${fmt(n0(r, "rcLookup"))} / ${fmt(n0(r, "rcMemory"))}</span>` : num(0)}</td>` +
+      `<td>${ver ? `${fmt(ver)}<span class="ct">${fmt(n0(r, "vConfirmed"))} · ${fmt(n0(r, "vPartial"))} · ${fmt(n0(r, "vFailed"))}</span>` : num(0)}</td>` +
+      `<td>${num(n0(r, "removed"))}</td><td>${num(n0(r, "fixed"))}</td><td>${num(n0(r, "issue"))}</td></tr>`;
+  }).join("") : `<tr><td colspan="${REF_COLS.length}" style="text-align:left;color:var(--muted)">No reference matches.</td></tr>`) + `</tbody></table>`;
+  const more = $("#refMore");
+  more.hidden = !!q || rows.length <= REF_TOP;
+  more.textContent = refState.all ? `Show the top ${REF_TOP} only` : `Show all ${fmt(rows.length)} references`;
+}
+function refs(){
+  if (!S.refs){ $("#references").hidden = true; return; }
+  refTiles(); refTable();
+  $("#refKind").addEventListener("click", e => {
+    const b = e.target.closest("button[data-kind]"); if (!b) return;
+    refState.kind = b.dataset.kind;
+    document.querySelectorAll("#refKind button").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+    refTable();
+  });
+  $("#refFind").addEventListener("input", e => { refState.q = e.target.value; refTable(); });
+  const sortBy = th => {
+    const k = th.dataset.k;
+    if (refState.sort === k) refState.dir = -refState.dir; else { refState.sort = k; refState.dir = 1; }
+    refTable(); $(`#refTable th[data-k="${k}"]`)?.focus();
+  };
+  $("#refTable").addEventListener("click", e => { const th = e.target.closest("th[data-k]"); if (th) sortBy(th); });
+  $("#refTable").addEventListener("keydown", e => { const th = e.target.closest("th[data-k]"); if (th && /^(Enter| )$/.test(e.key)){ e.preventDefault(); sortBy(th); } });
+  $("#refMore").addEventListener("click", () => { refState.all = !refState.all; refTable(); });
+}
+
+tiles(); legend(); bars(); pages(); table(); refs();
 loadIssues();
 
 /* ---------- reader reports and fact-check findings, live from GitHub ---------- */

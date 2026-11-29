@@ -9,15 +9,15 @@ When a section is done, replace its plan with a one-line pointer to the README a
 | | Done | Remaining |
 |---|---|---|
 | Organs on the body (close-up + phase text) | 15: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands | New organs: see [New organs for the body](#3-new-organs-for-the-body) |
-| Organ deep-dive pages (`organs/<id>.html`) | 13: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat | 2 existing organs (spleen & lymph nodes, endocrine glands) + any new ones |
+| Organ deep-dive pages (`organs/<id>.html`) | 14: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands | 1 existing organ (spleen & lymph nodes) + any new ones |
 | Body systems animated on the body | 9: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin | 1: reproductive |
 | Journeys ("follow a …") | 9: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat | One per new system, plus cross-system journeys |
-| Prediction questions | 39: three on each of the 13 deep-dive pages, with the hub | One per new page: see [Questions](#6-questions-predict-then-watch) |
+| Prediction questions | 42: three on each of the 14 deep-dive pages, with the hub | One per new page: see [Questions](#6-questions-predict-then-watch) |
 | Converging cases (run across pages) | 1: diabetic ketoacidosis | 4: cholera to shock, heart failure, the marathon wall, altitude over weeks |
 
 ## Next up
 
-Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are now an organ on the body ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done-on-the-body-deep-dive-page-still-open)); next are their deep-dive page, then blood & vessels as a new organ with a page (see [Suggested order](#suggested-order)).
+Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are an organ on the body and have their deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done)); next is blood & vessels as a new organ with a page (see [Suggested order](#suggested-order)).
 
 ### A. Export: figures, animations, context and settings ✅ Done
 Built as planned; see the README for what it covers. Checked by `node tests/export-check.mjs`. Still open:
@@ -212,15 +212,18 @@ Built as the body topic `spleen`; see the README for what it covers. Still open:
 - **The node doesn't swell**: there is no infection state yet (see 2.1), so the close-up can't show a reactive node with germinal centres growing.
 - **Thymus, tonsils and marrow** could get topics of their own, or join this one as tabs.
 
-### 3.2 Endocrine glands: pituitary, thyroid, adrenal glands ✅ Done (on the body; deep-dive page still open)
-Built as one body topic, `glands`; see the README for what it covers. What changed from the plan, and what is still open:
+### 3.2 Endocrine glands: pituitary, thyroid, adrenal glands ✅ Done
+Built as one body topic, `glands`, and one deep-dive page, `organs/glands.html`; see the README for what they cover, and `node tests/glands-check.mjs` for the page's controls. What changed from the plan, and what is still open:
 - **One topic, not three**: the pituitary, thyroid and an adrenal share one close-up, and its dot sits on the left adrenal gland (the viewer's right), because the head and neck already hold five dots. The pineal gland stays with the brain and the eyes, and the islets with the pancreas.
 - **Drawn rates, not a feedback model**: each gland's hormones leave at a rate set by the body's channels (growth hormone, cortisol for ACTH, a new relative `tsh` channel with its evening peak, ADH, thyroid hormone, renin for aldosterone, adrenaline and the sympathetic drive). Nothing feeds back yet, and the parathyroids are drawn but do nothing.
 - **Not drawn on the body outside the endocrine layer**: unlike the spleen, the glands are only visible on the body when the endocrine system is shown.
-- **Deep-dive page** (`organs/glands.html`, or one per gland), covering:
-  - **Pituitary**: anterior vs posterior, the portal system, and the six anterior hormones with their axes.
-  - **Thyroid**: follicles, iodine trapping, T4 → T3, the TSH feedback loop. Scenarios: hypo- and hyperthyroidism, Graves' disease, iodine deficiency.
-  - **Adrenals**: cortex zones (aldosterone, cortisol, androgens) and the medulla (adrenaline), with the cortisol rhythm already in the body. Scenarios: Cushing's, Addison's, phaeochromocytoma, a steroid taper.
+- **Deep-dive page**: one page for the three glands, with a section each for the pituitary, the thyroid and the adrenals, and three linked models: `pituitary()` sets each axis from an adenoma's type and size, `thyroid()` runs TSH, the follicle, the colloid store, T4 and T3 day by day over weeks, and `hpa()` runs corticotroph drive, ACTH, cortisol and adrenaline minute by minute over a day. The pituitary's TSH and ACTH reserve feed the other two, thyroid hormone sets cortisol clearance, glucocorticoids hold TSH back, and a failing thyroid's TRH nudges prolactin up. What changed from the plan, and what is still open for it:
+  - **The pituitary is rules, not cells**: compression is a function of size (from 8 mm, full at 38), each axis fails along a smoothstep from its own threshold (GH, then LH/FSH, TSH, ACTH), prolactin is a stalk-effect rule plus 5.5 mU/L per mm³ of prolactinoma, the visual field is lost from 12 mm (upper temporal quadrants first) and cabergoline shrinks a prolactinoma at once to 55% of its size. No cavernous sinus invasion, apoplexy, surgery or radiotherapy, no hook effect or macroprolactin, no TSH adenoma, no posterior pituitary (diabetes insipidus and SIADH are on the kidneys page), and the gonadal axis is a number (testosterone, or regular, irregular or absent periods), not a cycle. GH and IGF-1 are levels, not a growth model; IGF-1's reference is fixed for a 40-year-old.
+  - **The thyroid**: the log-linear set point, a thyrotroph recovery rate in log units per day, and the iodine sharing between thyroid and kidneys are calibrated rules; T4-to-T3 conversion is one linear term, without separate D1, D2 and D3 or non-thyroidal illness. No subacute or post-partum thyroiditis, toxic nodules, amiodarone, radioiodine, surgery, pregnancy (hCG, TBG) or block-and-replace, and the eyes of Graves' disease are text only. TSH's daily rhythm is the body view's keyframe around the model's mean; the thyroid's colloid store is about two months, not the 2–3 months of the glands topic's text.
+  - **The adrenals**: the circadian drive is inverted once from the body view's cortisol keyframes, so the healthy day matches the body by construction; the pulses are a fixed seeded train, not the feedback-delay oscillator of Walker et al. (2010). Prednisolone's suppression is a rule on dose × weeks (no taper you can run day by day, and no recovery over months), oral hydrocortisone and prednisolone are simple one-compartment doses, there is no CBG or free cortisol, and sodium, potassium and renin are steady-state rules on mineralocorticoid and glucocorticoid activity. The phaeochromocytoma's attacks are four fixed times a day; aldosterone excess (Conn's syndrome), congenital adrenal hyperplasia, ectopic ACTH and an adrenal crisis as a timed event are not built.
+  - **More scenarios**: thyroid storm, myxoedema coma, subclinical hypothyroidism in an older person, post-partum thyroiditis, levothyroxine in pregnancy, an incidentaloma, Conn's syndrome (shared with the kidneys page), Sheehan's syndrome, pituitary apoplexy, a TSH adenoma, ectopic ACTH, sick day rules in Addison's disease with an infection, and a stress dose for surgery.
+  - **Not yet carried across pages**: thyroid hormone → the heart's rate and AF, cortisol and growth hormone → the pancreas page's glucose, prednisolone → the bones page's hip, aldosterone → the kidneys, Addison's disease → the body view's blood pressure. The body view's glands close-up still uses its own drawn rates, not this page's models.
+  - **Facts**: listed as unchecked in `FACTUAL_CHECK.md` (row 8i); the PhD and question texts name their key sources, 9 sources were added to `fact-check/sources.json` (DOIs confirmed on Crossref), and one registry row (pituitary, thyroid and adrenal hormones) was added. The four phase texts are the body view's checked glands texts.
 
 ### 3.3 Blood & blood vessels
 Not an organ in the usual sense, but central enough for its own page.
@@ -294,7 +297,7 @@ These span several organs and are best built as their own pages (for example `ex
 
 ## 6. Questions: predict, then watch ✅ Done (the questions, the hub and the first converging case; four cases still open)
 
-Built as planned: a Predict section on each of the nine deep-dive pages (three questions each, 27 in all; the skin, eyes, ears and throat pages have since added three more each) and the hub at `explore/questions.html`. See the README for what they cover, and `node tests/questions-check.mjs` for their check. What changed from the plan, and what is still open:
+Built as planned: a Predict section on each of the nine deep-dive pages (three questions each, 27 in all; the skin, eyes, ears, throat and endocrine glands pages have since added three more each) and the hub at `explore/questions.html`. See the README for what they cover, and `node tests/questions-check.mjs` for their check. What changed from the plan, and what is still open:
 
 - **Diabetic ketoacidosis runs** ([6.4](#64-converging-cases)) ✅: see the README. The lungs page has a blood-bicarbonate slider in its control section that moves the chemoreflex set point (Winters’ formula for an acidosis, ~0.7 mmHg per mmol/L for an alkalosis) and a *Diabetic ketoacidosis* scenario at HCO₃⁻ 11 mmol/L, the same patient as the pancreas and kidneys pages (PaCO₂ ~24, pH ~7.29). The hub's *Start the case* opens each stop's page on its scenario through `?scenario=`, and the shared engine draws a case strip (stops, back, next, all stops, leave) from the `case`, `ctitle`, `stop` and `route` parameters. What changed from the plan, and what is still open for it:
   - **Each stop applies its own scenario**: nothing is carried from one page to the next. The four scenarios were set to agree (glucose, ketones, bicarbonate, pH), and the registry row in `FACTUAL_CHECK.md` holds them together, but changing a slider on one page doesn't reach the next. Carrying state needs "Changes across pages" ([5](#5-shared-and-supporting-work)).
@@ -341,11 +344,11 @@ Followed. The test, `tests/questions-check.mjs`, checks everything the plan list
 
 - **Predicting a number**: a slider ("GFR will fall to about … mL/min"), judged against the model's result within a margin, with an explanation for each of too high, too low and close.
 - **On the body**: questions on the body view once "Body view scenarios" ([5](#5-shared-and-supporting-work)) exists, so a converging case can end on the whole body with every vital responding.
-- **New pages**: the spleen gets a Predict section when it is built (convention 13; the skin, eyes, ears and throat pages have three each), and each new page opens the converging cases that were waiting for it.
+- **New pages**: the spleen gets a Predict section when it is built (convention 13; the skin, eyes, ears, throat and endocrine glands pages have three each), and each new page opens the converging cases that were waiting for it.
 
 ## Suggested order
 
-Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears and throat pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body.
+Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat and endocrine glands pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body and their deep-dive page.
 
 1. ~~The first converging case, diabetic ketoacidosis ([6.4](#64-converging-cases)), with the scenarios its stops need.~~ ✅ Done (the heart's low-K⁺ ECG is still open; see [6](#6-questions-predict-then-watch)).
 2. ~~Skin page~~ ✅ Done (see [1.7](#17-skin-organsskinhtml--done) for what is still open on it).
@@ -354,8 +357,8 @@ Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears
 5. ~~Eyes page~~ ✅ Done (see [1.8](#18-eyes-organseyeshtml--done) for what is still open on it).
 6. ~~Ears page~~ ✅ Done (see [1.9](#19-ears-organsearshtml--done) for what is still open on it).
 7. ~~Throat page~~ ✅ Done (see [1.10](#110-throat-organsthroathtml--done) for what is still open on it).
-8. ~~Endocrine glands as an organ on the body ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done-on-the-body-deep-dive-page-still-open))~~ ✅ Done (its deep-dive page is still open; see 3.2).
-9. The endocrine glands' deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done-on-the-body-deep-dive-page-still-open)).
+8. ~~Endocrine glands as an organ on the body ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done.
+9. ~~The endocrine glands' deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done (see 3.2 for what is still open on it).
 10. Blood & vessels as a new organ with a page ([3.3](#33-blood--blood-vessels)).
 11. Reproductive system and organs.
 12. Cross-organ explorations and the extra sections on the heart, lungs and brain.

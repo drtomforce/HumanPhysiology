@@ -706,6 +706,61 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <!-- ANAEMIA -->
+  <section class="sec wrap" id="anaemia" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.anaemia.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="rbcTools"></div>
+        <svg id="rbcFig" data-export-name="The life of a red cell" viewBox="0 0 640 360" role="img" aria-label="The life of a red cell: the kidney sends EPO to the bone marrow, which makes red cells from iron and vitamin B12; the cells travel in the blood for about 120 days until the spleen removes them and recycles their iron to the iron store; the gut adds iron and B12 from food, a slow bleed takes blood away, and a round blood film shows the size, colour and shape of the cells"></svg>
+        <div class="legend"><span><i class="dot" style="--c:var(--rbc)"></i>Red cells</span><span><i class="dot" style="--c:var(--pool)"></i>Young red cells (reticulocytes)</span><span><i class="sq" style="--c:var(--rate)"></i>Iron</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Make someone anaemic</h3>
+          <div class="sliders" id="anSliders"></div>
+          <div class="ctl-line" style="margin-top:12px"><span>Haemoglobin genes</span><div id="geneSeg"></div></div>
+          <div class="ctl-line" style="margin-top:8px"><span>Treatment from month 12</span><div id="treatSeg"></div></div>
+          <div class="readouts" id="anRO"></div>
+          <div id="anMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector></div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Two years of red cells</h3>
+        <div class="clock"><button type="button" class="btn ghost" id="rPlay" aria-pressed="false">Play two years</button></div>
+        <div class="sliders" id="rTime" style="margin-top:8px"></div>
+        <canvas class="trace" id="anChart" data-export-name="Two years of red cells" height="460" aria-label="Over 24 months: the haemoglobin with the WHO cut-off of 130 g/L, the reticulocytes as a share of the red cells, and the ferritin with the empty-store level of 15 µg/L, with the healthy person dashed, the start of any treatment at month 12 and the chosen month marked"></canvas>
+        <div class="legend"><span><i style="--c:var(--rbc)"></i>Haemoglobin</span><span><i style="--c:var(--pool)"></i>Reticulocytes</span><span><i style="--c:var(--rate)"></i>Ferritin</span><span><i class="dash" style="--c:var(--line-strong)"></i>Healthy</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the curves</h3>
+          <p class="prose small" data-text="sections.anaemia.anNote"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Which kind of anaemia?</h3>
+        <canvas class="trace" id="mapChart" data-export-name="Red cell size against reticulocytes" height="380" aria-label="A map with red cell size (MCV) across and the share of young red cells (reticulocytes) up, divided into small, normal and large cells and into a marrow that is or is not working hard, with grey dots for the anaemias in this section's scenarios, a hollow dot for a healthy person and a large dot for the chosen settings at the chosen month"></canvas>
+        <div class="legend"><span><i class="dot" style="--c:var(--rbc)"></i>This person</span><span><i class="dot" style="--c:var(--muted)"></i>Scenarios at 24 months</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the map</h3>
+          <p class="prose small" data-text="sections.anaemia.mapNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- BODY SYSTEMS LENS -->
   <section class="sec wrap" id="systems" data-section>
     <div class="sec-head">
@@ -729,7 +784,7 @@ canvas.trace{ display:block; width:100%; }
  "name": "Blood & vessels",
  "mainTopic": "blood",
  "kicker": "Organ deep dive",
- "blurb": "Blood and the tubes that carry it. Follow red cells round the circulation, narrow an artery in a leg and watch the calf run short of blood, see why ankles swell, stand up after losing a litre, make a cut and watch it clot (or not), see how a clot forms in a leg vein, and give the wrong blood group.",
+ "blurb": "Blood and the tubes that carry it. Follow red cells round the circulation, narrow an artery in a leg and watch the calf run short of blood, see why ankles swell, stand up after losing a litre, make a cut and watch it clot (or not), see how a clot forms in a leg vein, follow two years of iron, B12 and red cells into anaemia and out again, and give the wrong blood group.",
  "stats": [
   {
    "id": "bp",
@@ -907,6 +962,30 @@ canvas.trace{ display:block; width:100%; }
     "hs": "The first three bars are the risk from each cause by itself, compared with a healthy person (1×). The fourth bar is all three together, which is the product, not the sum. The last bar is the risk after the blood thinner and the platelet function you chose. The size of the clot in the picture follows the last bar.",
     "college": "The multipliers are 1 + 2 × (slow flow), 1 + 2.5 × (clotting tendency) and 1 + 3 × (wall injury), each on a 0–1 scale. They are illustrative magnitudes: a long-haul flight raises the risk about 2–3-fold, one copy of factor V Leiden about 3–5-fold, a combined oral contraceptive about 3–4-fold, and major surgery without prophylaxis many-fold. The baseline in healthy adults is about 1–2 per 1,000 a year (Heit 2015), so this page uses 1.5.",
     "phd": "Risks from separate causes multiply approximately, in keeping with epidemiology, but real hazards also depend on age, cancer, previous clots and the time since the exposure. The treatment effect is the thrombin peak^1.5 (floor 0.08) times 1 − 0.2 × (1 − platelet function), which gives about an 80% lower risk at a vitamin K factor level of 30% and 92% lower at the floor, of the order of the reductions in venous thromboembolism seen with anticoagulants in trials. It is a rule for teaching, not a drug model."
+   }
+  },
+  "anaemia": {
+   "nav": "Anaemia",
+   "kicker": "How it works 4",
+   "title": "Too few red cells: why, and how to tell",
+   "intro": {
+    "ms": "Your bone marrow makes about 2 million new red cells every second, and old ones are broken down after about four months. If the marrow makes too few, or the cells are lost or destroyed too fast, the blood becomes thin: this is anaemia. Take away iron or vitamin B12, slow a bleed, weaken the kidneys or make the cells fragile, and watch two years go by.",
+    "hs": "Anaemia means too little haemoglobin in the blood. It has three kinds of cause: the marrow makes too few red cells (a lack of iron, vitamin B12 or the hormone EPO from the kidneys), the cells are lost (slow bleeding), or they are destroyed early (haemolysis, as in sickle cell disease). The size of the red cells and the number of young cells, the reticulocytes, tell the causes apart. Change a cause and follow two years, then try a treatment from month 12.",
+    "college": "This section is a model of red cell production over two years. The kidneys make EPO as the haemoglobin falls, the marrow answers within days, and each new cell needs iron, which comes mostly from old cells recycled by macrophages, with 1–2 mg a day absorbed from food. The red cell mass changes as production minus destruction (mass ÷ lifespan) minus bleeding. The readouts are the tests a doctor orders: haemoglobin, MCV, reticulocytes, ferritin, EPO and bilirubin.",
+    "phd": "A daily model of red cell mass (M, 1 = 150 g/L) and an iron store (S, 600 mg, ferritin about S ÷ 6). EPO rises exponentially as the haemoglobin falls, and the marrow's output follows EPO^0.4 (up to 6×) with a lag of about 6 days and a 5-day delay before the cells reach the blood. Each unit of M needs 2,500 mg of iron. Hepcidin, raised by inflammation, restricts iron absorption and release from the stores (Ganz 2013; Weiss et al. 2019). Vitamin B12 sets how many cells survive the marrow. These are teaching shapes, not fitted to patients."
+   },
+   "hint": "Tap the kidney, the marrow, a red cell, the spleen, the iron store, the gut or the blood film.",
+   "anNote": {
+    "ms": "The top line is the haemoglobin, the middle line the young red cells, and the bottom line the iron stored in the body. The healthy lines are dashed, once you change something. Move the slider to see any month.",
+    "hs": "A bleed or a lack of iron first empties the iron store (ferritin falls) and only then lowers the haemoglobin, over months. Haemolysis lowers it within weeks and the marrow answers with many reticulocytes. If you start a treatment at month 12, look for the rise in reticulocytes about a week later.",
+    "college": "The dashed line at 130 g/L is the WHO cut-off for anaemia in men (120 g/L in women who are not pregnant). The reticulocytes show how hard the marrow is working, normally 0.5–2.5% of the red cells. Ferritin below 15 µg/L means the iron stores are empty; it rises in inflammation whatever the stores, so a normal ferritin does not rule out iron deficiency in a sick person.",
+    "phd": "Haemoglobin is 150 × M; the reticulocyte share is the daily output × the time a reticulocyte spends in the blood (1 day, rising to 2.5 days in severe anaemia as younger cells are released early) ÷ M. Ferritin is 3 + S ÷ 6 µg/L, raised by up to 2.5× by inflammation as an acute-phase protein. The model starts in a healthy steady state, so the first months show how fast each cause acts."
+   },
+   "mapNote": {
+    "ms": "Doctors sort anaemia by the size of the red cells and by how many young cells there are. Each grey dot is one kind of anaemia, and the big dot is yours.",
+    "hs": "Small red cells point to too little iron or to thalassaemia, large cells to too little B12 or folate. Many young cells mean the marrow is working hard to replace cells that are lost or destroyed; few mean the marrow itself cannot keep up.",
+    "college": "The two axes are the first steps in working up an anaemia: the MCV (microcytic under 80 fL, normocytic 80–100, macrocytic over 100) and the reticulocyte response. A low reticulocyte count with anaemia means underproduction (iron, B12, folate, EPO, marrow disease); a high one means haemolysis or bleeding. Ferritin, B12, kidney function, a blood film and the bilirubin narrow it down.",
+    "phd": "The grey dots are this page's scenarios at month 24, run through the same model. Real patients overlap: early iron deficiency is normocytic, anaemia of inflammation is normocytic or slightly microcytic, and mixed causes (iron and B12 lack in coeliac disease, for example) can give a normal MCV with a wide spread of sizes (a high RDW)."
    }
   },
   "systems": {
@@ -1101,6 +1180,66 @@ canvas.trace{ display:block; width:100%; }
    "hs": "With these causes together, the chance of a clot in a deep leg vein is many times the usual. A swollen, sore calf needs a doctor.",
    "college": "Risk 8 or more times normal: prophylaxis (a blood thinner, stockings, early walking) is considered, and a swollen, painful calf needs a scan.",
    "phd": "Combined risks multiply. Risk is highest after surgery, in cancer, and in people who have had a clot before."
+  },
+  "aMild": {
+   "title": {
+    "ms": "Mild anaemia",
+    "college": "Mild anaemia (WHO)"
+   },
+   "ms": "There is a little less haemoglobin than normal. Many people do not notice it, but some feel more tired.",
+   "hs": "Haemoglobin is under 130 g/L, the WHO cut-off for men (120 g/L for women). It often causes no symptoms at rest.",
+   "college": "Haemoglobin 110–129 g/L: mild anaemia by the WHO definition for adult men. The cause still matters: a mild iron deficiency in a man or a woman after the menopause needs a search for bleeding from the gut.",
+   "phd": "WHO 2024 cut-offs for adults: anaemia below 130 g/L in men and 120 g/L in non-pregnant women; mild 110–129 (men), moderate 80–109, severe below 80."
+  },
+  "aMod": {
+   "title": {
+    "ms": "Moderate anaemia",
+    "college": "Moderate anaemia (WHO)"
+   },
+   "ms": "The blood is thin. Walking up stairs makes you breathless, and you may look pale.",
+   "hs": "Haemoglobin 80–109 g/L: tiredness, breathlessness on effort, a fast heartbeat and pale skin are common.",
+   "college": "Haemoglobin 80–109 g/L: the cardiac output is raised at rest, and exercise capacity falls. The speed of the fall matters as much as the level: a slow fall is tolerated far better than a fast one.",
+   "phd": "Chronic anaemia is compensated by a higher cardiac output, more 2,3-BPG in the red cells (which shifts the oxygen curve right) and a higher oxygen extraction, so symptoms track the speed of onset."
+  },
+  "aSevere": {
+   "title": {
+    "ms": "Severe anaemia",
+    "college": "Severe anaemia (WHO)"
+   },
+   "ms": "There is very little haemoglobin. The heart works very hard. A doctor needs to find the cause quickly.",
+   "hs": "Haemoglobin below 80 g/L: even rest can make you breathless, and the heart may struggle.",
+   "college": "Haemoglobin below 80 g/L: severe anaemia. Transfusion is considered below about 70 g/L, or higher with heart disease or symptoms, while the cause is treated.",
+   "phd": "Restrictive transfusion thresholds (70–80 g/L) are as safe as liberal ones in most trials of stable patients, but people with acute coronary syndromes may do better with a higher target."
+  },
+  "aIronEmpty": {
+   "title": {
+    "ms": "The iron store is empty",
+    "college": "Iron stores depleted"
+   },
+   "ms": "The body has used up its spare iron, so the marrow cannot make enough haemoglobin.",
+   "hs": "Ferritin is below 15 µg/L: the iron stores are empty. New red cells come out small and pale.",
+   "college": "Ferritin under 15 µg/L confirms absent stores (under 30 µg/L is used in many clinics). Find the cause: heavy periods, pregnancy, a poor diet, coeliac disease, or bleeding from the gut, which in men and older women needs a look at the stomach and colon.",
+   "phd": "Iron-restricted erythropoiesis lowers the haemoglobin per cell first (MCH) and then the size (MCV); zinc protoporphyrin and the soluble transferrin receptor rise. Hepcidin is suppressed, so oral iron is absorbed well (Camaschella 2015)."
+  },
+  "aJaund": {
+   "title": {
+    "ms": "Yellow tinge from broken red cells",
+    "college": "Raised unconjugated bilirubin"
+   },
+   "ms": "Red cells are broken down so fast that a yellow pigment builds up. The whites of the eyes can look yellow.",
+   "hs": "Haem from broken red cells becomes bilirubin. When cells die early, bilirubin rises above about 21 µmol/L, and above about 40–50 the eyes look yellow (jaundice).",
+   "college": "Unconjugated bilirubin rises when haem breakdown outpaces the liver's conjugation: in haemolysis, and in the ineffective red cell production of B12 deficiency. LDH rises and haptoglobin falls. Chronic haemolysis also causes gallstones made of pigment.",
+   "phd": "About 250–300 mg of bilirubin is made a day, 80% from red cells; the liver can conjugate several times that, so bilirubin in haemolysis is usually under about 70 µmol/L unless the liver is impaired or Gilbert's syndrome is present."
+  },
+  "aNoFix": {
+   "title": {
+    "ms": "This treatment does not fix this cause",
+    "college": "Treatment does not match the cause"
+   },
+   "ms": "The medicine started at month 12 is not what this person's marrow was missing, so the blood stays thin.",
+   "hs": "The treatment from month 12 hardly raises the haemoglobin: it does not match the cause. Iron does not help a lack of B12, and B12 does not help a lack of iron.",
+   "college": "No haemoglobin response to the chosen treatment: the cause is something else, or there is more than one. Iron should raise the haemoglobin by about 10–20 g/L within 3–4 weeks when iron is the cause; in thalassaemia trait, iron is not needed and can overload.",
+   "phd": "A failed response to oral iron suggests the wrong diagnosis, ongoing bleeding, malabsorption (coeliac disease, Helicobacter, after gastric surgery) or high hepcidin from inflammation, which blocks absorption; intravenous iron bypasses the gut."
   }
  },
  "parts": {
@@ -1677,6 +1816,152 @@ canvas.trace{ display:block; width:100%; }
    "hs": "The leg veins drain into the right side of the heart, which pumps into the lungs. A piece of a deep vein clot (an embolus) is small enough for the veins but gets stuck in the narrowing arteries of the lung, so part of the lung gets no blood. The signs are sudden breathlessness, chest pain and a fast heart rate. Blood thinners keep the clot from growing, and a large embolus may need a clot-busting drug.",
    "college": "A pulmonary embolus raises the pulmonary vascular resistance and the load on the right ventricle, and lung that is ventilated but not perfused wastes dead-space air and lowers the blood oxygen, so the person is breathless; a large clot can make the right ventricle fail. D-dimer and CT pulmonary angiography are the usual tests, and at least three months of anticoagulation is the standard treatment. See the lungs page for ventilation and perfusion.",
    "phd": "Emboli arise mostly from the proximal leg veins (popliteal, femoral, iliac). This page only draws the clot leaving once the risk is high (the clot size above about half of the scale); it does not model embolisation or its effect on the lungs. A future link to the lungs page would use the perfusion model there."
+  },
+  "marrowR": {
+   "name": "Bone marrow",
+   "kind": "Blood",
+   "systems": [
+    "circulatory",
+    "musculoskeletal"
+   ],
+   "related": [
+    "epo",
+    "ferritin",
+    "b12R",
+    "redcells"
+   ],
+   "ms": "Inside your bones is soft red marrow, the factory for blood cells. Young red cells grow there for about a week, fill up with haemoglobin and then squeeze out into the blood.",
+   "hs": "Red marrow sits in the flat bones and the ends of long bones in adults. A red cell takes about 7 days to grow from a stem cell: it makes haemoglobin, pushes out its nucleus and leaves as a reticulocyte, which matures in the blood in about a day. When EPO is high, the marrow can make several times as many cells, but only if it has iron, vitamin B12 and folate.",
+   "college": "Erythropoiesis goes from burst- and colony-forming units through proerythroblasts and normoblasts to reticulocytes, with EPO acting mainly on the CFU-E and early erythroblasts (it stops them dying). Normal output is about 2 × 10¹¹ cells a day, and a healthy marrow can raise it about 5–8 times in chronic haemolysis. The reticulocyte count is the bedside measure of this output.",
+   "phd": "In the model the marrow's drive is EPO^0.4 (normalised to 1 at 10 IU/L, capped at 6), reduced by kidney disease (uraemic suppression) and inflammation, with a 6-day lag and a 5-day delay before the cells enter the blood. B12 sets the share of cells that survive the marrow (0.1 + 0.9 × B12^0.7); the rest die there, which raises the bilirubin."
+  },
+  "epo": {
+   "name": "Kidney and EPO",
+   "kind": "Hormones",
+   "systems": [
+    "urinary",
+    "endocrine"
+   ],
+   "related": [
+    "marrowR"
+   ],
+   "ms": "Your kidneys check how much oxygen the blood brings. When it is low, they send a hormone called EPO to the marrow, which then makes more red cells.",
+   "hs": "Cells in the kidney (between the tubules) sense oxygen. When the haemoglobin falls, they release erythropoietin (EPO), which tells the marrow to make more red cells. In chronic kidney disease these cells are lost, so the marrow is under-driven and the anaemia is normocytic. EPO injections replace it; athletes who misuse it raise their haematocrit dangerously.",
+   "college": "EPO is made by peritubular interstitial fibroblasts in the renal cortex, controlled by hypoxia-inducible factor (HIF): low oxygen stops HIF from being broken down, so the EPO gene is switched on. EPO rises roughly exponentially as the haemoglobin falls (normal about 4–25 IU/L, hundreds in severe anaemia). In kidney disease EPO is 'inappropriately normal' for the haemoglobin. Treatment aims for about 100–115 g/L, as aiming for normal raised the risk of stroke in trials.",
+   "phd": "In the model EPO = 10 × [kidney × e^(0.045 × (150 − Hb)) + (1 − kidney) × 0.8] IU/L, lowered up to half by inflammation; the EPO injection is titrated to the haemoglobin (60 × (125 − Hb)/25 IU/L, capped). HIF-prolyl hydroxylase inhibitors (such as roxadustat) are an oral alternative in kidney disease (Guyton & Hall 14th ed.)."
+  },
+  "ironGut": {
+   "name": "Iron from food",
+   "kind": "Blood",
+   "systems": [
+    "digestive"
+   ],
+   "related": [
+    "ferritin",
+    "b12R",
+    "bleedR"
+   ],
+   "ms": "You need a little iron from food every day: from meat, beans and green vegetables. It is taken in at the top of the small intestine.",
+   "hs": "The body absorbs only about 1–2 mg of iron a day, matching what it loses in skin and gut cells; periods add more. When the store is empty, the gut takes in more. Iron from meat (haem iron) is absorbed best, and vitamin C helps with iron from plants, while tea and calcium hold it back. Coeliac disease damages the place where iron is absorbed.",
+   "college": "Ferrous iron enters the duodenal enterocyte through DMT1, and leaves into the blood through ferroportin. Hepcidin from the liver blocks ferroportin, so absorption falls when stores are full or in inflammation and rises when stores are empty or the marrow is busy. Oral iron, taken every other day, is the usual treatment for iron deficiency.",
+   "phd": "In the model absorption is 4.5 mg/day × the diet setting × (1 − S/771) × the hepcidin factor (1 − 0.6 × inflammation), which absorbs 1 mg/day at the healthy store of 600 mg; iron tablets add 10 mg/day, reduced twice by hepcidin. Alternate-day dosing lowers the hepcidin rise that a daily dose causes (Camaschella 2015)."
+  },
+  "b12R": {
+   "name": "Vitamin B12 and folate",
+   "kind": "Blood",
+   "systems": [
+    "digestive",
+    "nervous"
+   ],
+   "related": [
+    "marrowR",
+    "ironGut"
+   ],
+   "ms": "Vitamin B12 and folate help the marrow copy the DNA of each new cell. Without them, the cells grow big but are too few.",
+   "hs": "B12 comes from animal foods, and folate from green vegetables. Without them, the marrow's cells cannot divide properly, so they grow large (macrocytes) and many die before they leave. B12 needs a helper protein from the stomach, intrinsic factor; in pernicious anaemia the immune system destroys it. A lack of B12 can also damage the nerves.",
+   "college": "B12 is a cofactor for methionine synthase, which regenerates the folate needed for DNA synthesis; without it, the nucleus matures more slowly than the cytoplasm (megaloblasts). The liver stores 2–5 mg of B12, enough for several years, while folate stores last months. Pernicious anaemia (antibodies to intrinsic factor and parietal cells), vegan diets, metformin and gut surgery are common causes. Giving folate alone to someone short of B12 can correct the blood while the nerve damage goes on.",
+   "phd": "Low B12 raises methylmalonic acid and homocysteine; a lack of folate raises homocysteine only. Subacute combined degeneration of the dorsal columns and lateral tracts reflects a methylation failure. In the model the B12 setting (0–100%) sets the share of red cells that survive the marrow and adds up to 38 fL to the size of new cells (Stabler 2013)."
+  },
+  "rcell": {
+   "name": "A red cell's life",
+   "kind": "Blood",
+   "systems": [
+    "circulatory",
+    "respiratory"
+   ],
+   "related": [
+    "spleen",
+    "film",
+    "redcells"
+   ],
+   "ms": "A red cell is a soft disc with no nucleus, full of haemoglobin. It travels round the body about 1,000 times a day for about four months, until it gets too stiff.",
+   "hs": "Red cells live about 120 days. They have no nucleus, so they cannot repair themselves and slowly stiffen. In the picture the cells are drawn bigger or smaller and paler or redder as you change the settings. In sickle cell disease and other haemolytic anaemias they live only a few weeks.",
+   "college": "Red cell mass is about 2 L (30 mL/kg in men), and about 1% is replaced each day. Haemolysis can be extravascular (macrophages in the spleen and liver remove damaged cells, as in hereditary spherocytosis) or intravascular (cells burst in the vessels, freeing haemoglobin, as after an ABO-mismatched transfusion). A shorter lifespan raises the reticulocytes; the marrow can make up for a lifespan down to about 20–40 days.",
+   "phd": "In the model destruction is M ÷ lifespan a day; sickle cell disease sets the lifespan to 17 days and inflammation shortens it by up to a quarter. The circulating cells' MCV is the running average of new cells' sizes, with reticulocytes adding to it. Sickle cells also unload oxygen more easily (a right-shifted curve, P50 about 30–35 mmHg) (Kato et al. 2018)."
+  },
+  "spleen": {
+   "name": "Spleen",
+   "kind": "Blood",
+   "systems": [
+    "immune",
+    "circulatory"
+   ],
+   "related": [
+    "rcell",
+    "ferritin"
+   ],
+   "ms": "The spleen is a filter on the left side of your belly. It catches old and damaged red cells and breaks them down, so their iron can be used again.",
+   "hs": "Blood in the spleen squeezes through narrow slits. Old, stiff or misshapen cells, like spherocytes and sickle cells, get stuck, and macrophages eat them. The iron is kept and reused, and the rest of the haem becomes bilirubin. In haemolysis the spleen often grows. In sickle cell disease it is damaged by repeated blockages, which raises the risk of infections.",
+   "college": "Splenic cords and sinusoids test each cell's deformability; macrophages in the spleen, liver and marrow recycle about 20–25 mg of iron a day from old cells, almost all of what the marrow uses. Splenectomy cures the anaemia of hereditary spherocytosis, but leaves a lifelong risk of infection with encapsulated bacteria, so vaccines are given.",
+   "phd": "Macrophage haem oxygenase splits haem into iron, carbon monoxide and biliverdin; the iron leaves the macrophage through ferroportin, which hepcidin blocks, so in inflammation iron is trapped in the stores. In the model, recycled iron is the destroyed mass × 2,500 mg."
+  },
+  "ferritin": {
+   "name": "Iron store (ferritin)",
+   "kind": "Blood",
+   "systems": [
+    "digestive",
+    "circulatory"
+   ],
+   "related": [
+    "ironGut",
+    "spleen",
+    "marrowR"
+   ],
+   "ms": "The body keeps spare iron in a store, mainly in the liver. A blood test called ferritin shows how full the store is.",
+   "hs": "The body holds about 3–4 g of iron, most of it in haemoglobin. Men store about 1 g and women of child-bearing age often 300 mg or less. Ferritin in the blood follows the store: below 15 µg/L it is empty. But ferritin also rises with inflammation, so it can look normal in a sick person who is short of iron.",
+   "college": "Ferritin is the storage protein; serum ferritin of 1 µg/L corresponds to about 8–10 mg of stored iron. Transferrin carries iron in the plasma; a transferrin saturation under 20% with ferritin under 100 µg/L suggests iron deficiency in inflammation. Iron overload (haemochromatosis, repeated transfusions) raises ferritin and saturation and damages the liver, heart and pancreas.",
+   "phd": "The model's store starts at 600 mg (ferritin 103 µg/L) and gains recycled and absorbed iron, losing 1 mg/day and what the marrow uses. Release to the marrow is limited by hepcidin: (1 − 0.6 × inflammation) × (recycled + absorbed) + (1 − 0.6 × inflammation)^1.5 × 5% of the store a day (Ganz 2013; Weiss et al. 2019)."
+  },
+  "bleedR": {
+   "name": "Slow bleeding",
+   "kind": "Disease",
+   "systems": [
+    "digestive",
+    "reproductive"
+   ],
+   "related": [
+    "ironGut",
+    "ferritin"
+   ],
+   "ms": "A small, slow bleed, from heavy periods or a sore in the gut, takes iron out of the body a little every day. Over months the iron store runs out.",
+   "hs": "Each millilitre of blood holds about half a milligram of iron. Heavy periods can lose 80 mL or more a month, and a slowly bleeding ulcer or bowel cancer can lose more without anyone seeing it. The gut can only take in a few milligrams a day, so the store slowly empties and iron deficiency follows.",
+   "college": "Chronic blood loss is the commonest cause of iron deficiency in adults: menstrual loss above 80 mL a cycle, gut lesions (ulcers, angiodysplasia, colorectal cancer, taking NSAIDs) and, worldwide, hookworm. In men and post-menopausal women, iron deficiency without an obvious cause calls for a look at the upper and lower gut. A faecal occult blood test can find invisible bleeding.",
+   "phd": "In the model the loss is the setting in mL/day of whole blood, removing that share of the red cell mass (and its iron) from the 5 L of blood. A loss of 10 mL/day of blood at Hb 150 g/L is about 5 mg of iron a day, more than the gut can absorb."
+  },
+  "film": {
+   "name": "Blood film",
+   "kind": "Blood",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "rcell",
+    "marrowR"
+   ],
+   "ms": "A drop of blood spread on glass and looked at under a microscope. The doctor sees the size, colour and shape of the red cells.",
+   "hs": "Normal red cells are round with a pale centre. In iron deficiency they are small with a big pale centre; with too little B12 they are big and oval; in haemolysis some are small round balls (spherocytes) or sickles, and young cells look bluish. Thalassaemia gives small cells with a dot in the middle (target cells).",
+   "college": "The film complements the counts: hypochromic microcytes and pencil cells in iron deficiency, oval macrocytes and hypersegmented neutrophils in megaloblastic anaemia, spherocytes in hereditary spherocytosis and warm autoimmune haemolysis, sickle cells and Howell–Jolly bodies (no working spleen) in sickle cell disease, target cells in thalassaemia and liver disease, and polychromasia (reticulocytes) whenever the marrow is working hard.",
+   "phd": "The film here is drawn from the model's MCV, iron restriction, reticulocyte share, lifespan and haemoglobin type, as a picture, not a morphological model; the red cell distribution width and the Mentzer index (MCV ÷ red cell count; under 13 suggests thalassaemia trait) are not modelled."
   }
  },
  "lens": {
@@ -1858,6 +2143,48 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Fewer or weaker platelets make the plug slower and smaller: the bleeding time is {bt} minutes (healthy: 4).",
     "college": "Platelet count {plt} × 10⁹/L, function {pfun}%: bleeding time {bt} min (healthy 4), with a normal INR and aPTT.",
     "phd": "Plug maximum and rate fall with platelet count and function: bleeding time {bt} min, thrombin peak {peak}% of healthy."
+   },
+   "anIron": {
+    "ms": "The iron store is empty (ferritin {fer}), so the new red cells are small and pale: {mcv} fL. The haemoglobin is {ahb} g/L.",
+    "hs": "Iron deficiency: ferritin {fer} µg/L, small red cells (MCV {mcv} fL) and haemoglobin {ahb} g/L after two years.",
+    "college": "Microcytic anaemia with ferritin {fer} µg/L: iron deficiency. Haemoglobin {ahb} g/L, reticulocytes {ret}%: the marrow cannot answer the EPO of {epo} IU/L without iron.",
+    "phd": "Iron-restricted erythropoiesis: Hb {ahb} g/L, MCV {mcv} fL, ferritin {fer} µg/L, EPO {epo} IU/L."
+   },
+   "anSmall": {
+    "ms": "The red cells are small ({mcv} fL), but the iron store is full (ferritin {fer}). Iron is not the problem here.",
+    "hs": "Small red cells (MCV {mcv} fL) with a normal or high ferritin ({fer} µg/L): thalassaemia or inflammation, not a lack of iron.",
+    "college": "Microcytosis (MCV {mcv} fL) with ferritin {fer} µg/L: thalassaemia trait, or iron trapped by hepcidin in inflammation. Haemoglobin {ahb} g/L.",
+    "phd": "MCV {mcv} fL, ferritin {fer} µg/L, Hb {ahb} g/L: a globin-chain imbalance or functional iron deficiency."
+   },
+   "anBig": {
+    "ms": "The red cells are big ({mcv} fL) and too few. The marrow lacks vitamin B12, so many cells die before they leave it.",
+    "hs": "Large red cells (MCV {mcv} fL), haemoglobin {ahb} g/L: a lack of vitamin B12 or folate slows the copying of DNA in the marrow.",
+    "college": "Macrocytic anaemia (MCV {mcv} fL, Hb {ahb} g/L) with reticulocytes of only {ret}% and bilirubin {bili} µmol/L: ineffective, megaloblastic red cell production from a lack of B12 or folate.",
+    "phd": "Megaloblastic anaemia: MCV {mcv} fL, Hb {ahb} g/L, bilirubin {bili} µmol/L from intramedullary haemolysis."
+   },
+   "anHaem": {
+    "ms": "Red cells are lost or broken early, and the marrow works hard to replace them: {ret}% of the red cells are young.",
+    "hs": "Reticulocytes {ret}%: the marrow is working hard. The cells are lost or destroyed early (haemoglobin {ahb} g/L, bilirubin {bili} µmol/L).",
+    "college": "Haemoglobin {ahb} g/L with reticulocytes {ret}% and bilirubin {bili} µmol/L: a regenerative anaemia, as in haemolysis. EPO {epo} IU/L drives the marrow close to its limit.",
+    "phd": "Regenerative anaemia: Hb {ahb} g/L, reticulocytes {ret}%, unconjugated bilirubin {bili} µmol/L, EPO {epo} IU/L."
+   },
+   "anUnder": {
+    "ms": "The red cells are a normal size but too few ({ahb} g/L), and the marrow is not trying hard enough.",
+    "hs": "Normal-sized red cells (MCV {mcv} fL) and few reticulocytes ({ret}%): the marrow is under-driven, as when the kidneys make too little EPO or inflammation holds it back.",
+    "college": "Normocytic anaemia (Hb {ahb} g/L, MCV {mcv} fL) with an inappropriately low reticulocyte count ({ret}%) and EPO {epo} IU/L: kidney disease or anaemia of inflammation.",
+    "phd": "Hypoproliferative normocytic anaemia: Hb {ahb} g/L, reticulocytes {ret}%, EPO {epo} IU/L, ferritin {fer} µg/L."
+   },
+   "anTreat": {
+    "ms": "{treat} from month 12: the haemoglobin goes from {hb12} to {ahb} g/L.",
+    "hs": "{treat} from month 12: haemoglobin {hb12} → {ahb} g/L by month 24.",
+    "college": "{treat} from month 12: haemoglobin {hb12} → {ahb} g/L, MCV {mcv} fL at month 24.",
+    "phd": "{treat} at month 12: Hb {hb12} → {ahb} g/L."
+   },
+   "anaCirc": {
+    "ms": "With haemoglobin {hb} g/L the heart pumps more blood to make up for it: {co} litres a minute.",
+    "hs": "The anaemia after two years ({hb} g/L) makes the heart pump more ({co} L/min) and lowers the oxygen delivered.",
+    "college": "Haemoglobin {hb} g/L from the anaemia section: cardiac output {co} L/min lying, oxygen delivery {do2} mL/min.",
+    "phd": "The anaemia model's month-24 Hb ({hb} g/L) scales the circulation's haemoglobin: CO {co} L/min, DO₂ {do2} mL/min."
    }
   },
   "scenarios": [
@@ -2125,6 +2452,95 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Factor V Leiden: the blood clots more easily.",
     "college": "Clotting tendency 80%: 3 times the usual chance, in line with the 3–5-fold rise from one copy of the variant.",
     "phd": "Factor V Leiden resists cleavage by activated protein C; the page uses a multiplier of 1 + 2.5 × 0.8 = 3.0, the low end of the 3–5-fold risk for one copy."
+   },
+   {
+    "id": "ironDef",
+    "name": "Heavy periods",
+    "params": {
+     "bleedD": "8",
+     "diet": "50"
+    },
+    "ms": "A woman with heavy periods and a diet low in iron.",
+    "hs": "Heavy periods (about 8 mL of blood a day on average) and little iron in the food.",
+    "college": "Blood loss 8 mL/day and dietary iron at half: the store empties within a year, and then a microcytic anaemia develops.",
+    "phd": "Absorption is maxed out at 2.25 mg/day against losses of about 5 mg/day, so ferritin falls below 15 µg/L before the Hb falls."
+   },
+   {
+    "id": "gutBleed",
+    "name": "A bleeding bowel tumour",
+    "params": {
+     "bleedD": "12"
+    },
+    "ms": "An older man who is losing a little blood from his gut every day without knowing.",
+    "hs": "A slow bleed from the bowel, about 12 mL a day, which nobody sees.",
+    "college": "Blood loss 12 mL/day from the colon: iron deficiency anaemia in a man, which calls for a colonoscopy.",
+    "phd": "Iron loss of about 6 mg/day: ferritin under 15 µg/L by month 10, Hb about 120 g/L and MCV about 75 fL by month 24."
+   },
+   {
+    "id": "pernicious",
+    "name": "Pernicious anaemia",
+    "params": {
+     "b12": "10"
+    },
+    "ms": "A person whose stomach can no longer take in vitamin B12.",
+    "hs": "Pernicious anaemia: the immune system destroys the stomach's intrinsic factor, so B12 is not absorbed.",
+    "college": "B12 at 10%: macrocytic anaemia with a low reticulocyte count and a raised bilirubin from cells dying in the marrow.",
+    "phd": "Treated with intramuscular hydroxocobalamin for life: try B12 injections from month 12 and watch the reticulocytes peak a week later."
+   },
+   {
+    "id": "ckd",
+    "name": "Kidney disease",
+    "params": {
+     "kidney": "15"
+    },
+    "ms": "A person whose kidneys work much less well than normal.",
+    "hs": "Chronic kidney disease: the kidneys make too little EPO, so the marrow is not told to make enough red cells.",
+    "college": "Kidney EPO at 15%: a normocytic anaemia with few reticulocytes and an EPO that is inappropriately normal.",
+    "phd": "EPO injections from month 12 are titrated here to about 120 g/L; guidelines aim for 100–115 g/L."
+   },
+   {
+    "id": "spherocytosis",
+    "name": "Hereditary spherocytosis",
+    "params": {
+     "life": "40"
+    },
+    "ms": "A person born with red cells that are round balls instead of discs, which the spleen destroys early.",
+    "hs": "Hereditary spherocytosis: the red cells' skeleton is weak, so they become spheres and live only about 40 days.",
+    "college": "Lifespan 40 days: a mild anaemia, many reticulocytes, a raised bilirubin, and often gallstones and a big spleen.",
+    "phd": "Defects in spectrin, ankyrin, band 3 or protein 4.2; splenectomy (or partial) cures the anaemia in severe cases."
+   },
+   {
+    "id": "sickleCell",
+    "name": "Sickle cell disease",
+    "params": {
+     "gene": "sickle"
+    },
+    "ms": "A person born with two copies of the sickle gene, whose red cells bend into sickles.",
+    "hs": "Sickle cell disease: the red cells sickle when they give up oxygen, block small vessels and live only 10–20 days.",
+    "college": "HbSS: haemoglobin about 60–90 g/L, reticulocytes 5–15% and a raised bilirubin; pain crises come from blocked small vessels.",
+    "phd": "β-globin Glu6Val; deoxy-HbS polymerises. Hydroxyurea raises fetal haemoglobin, which inhibits polymerisation (Kato et al. 2018)."
+   },
+   {
+    "id": "thalTrait",
+    "name": "Thalassaemia trait",
+    "params": {
+     "gene": "thal"
+    },
+    "ms": "A healthy person who carries one copy of a gene for thalassaemia.",
+    "hs": "Thalassaemia trait: the red cells are small, but the iron store is full and the haemoglobin is nearly normal.",
+    "college": "β-thalassaemia trait: MCV about 65 fL, haemoglobin slightly low or normal and a normal ferritin. Iron tablets do not help.",
+    "phd": "A raised HbA₂ (over 3.5%) confirms β-thalassaemia trait; α-thalassaemia trait needs DNA testing."
+   },
+   {
+    "id": "inflammation",
+    "name": "Long-lasting inflammation",
+    "params": {
+     "inflam": "90"
+    },
+    "ms": "A person with an illness that keeps the body inflamed for a long time, like rheumatoid arthritis.",
+    "hs": "Anaemia of inflammation: the hormone hepcidin traps iron in the store, and the marrow and the kidneys answer less.",
+    "college": "Inflammation at 90%: a normocytic or slightly microcytic anaemia with a high ferritin. Oral iron helps little; treating the disease helps most.",
+    "phd": "IL-6 raises hepcidin, which blocks ferroportin; EPO is blunted and the red cell lifespan shortens (Weiss et al. 2019)."
    }
   ]
  },
@@ -2595,6 +3011,98 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "Virchow's triad",
    "Virchow"
+  ]
+ },
+ "anaemia": {
+  "def": "Too little haemoglobin in the blood: below 130 g/L in men and 120 g/L in women who are not pregnant (WHO).",
+  "match": [
+   "anaemia",
+   "anaemias",
+   "anemia",
+   "anaemic"
+  ]
+ },
+ "MCV": {
+  "def": "The mean cell volume: the average size of the red cells, normally 80–100 fL.",
+  "match": [
+   "MCV",
+   "mean cell volume"
+  ]
+ },
+ "reticulocyte": {
+  "def": "A young red cell, just out of the marrow, still with some RNA. Normally 0.5–2.5% of the red cells.",
+  "match": [
+   "reticulocyte",
+   "reticulocytes"
+  ]
+ },
+ "ferritin": {
+  "def": "The protein that stores iron. Its level in the blood shows how full the iron store is, but it also rises with inflammation.",
+  "match": [
+   "ferritin"
+  ]
+ },
+ "erythropoietin": {
+  "def": "EPO: a hormone from the kidneys that tells the bone marrow to make red cells.",
+  "match": [
+   "erythropoietin",
+   "EPO"
+  ]
+ },
+ "hepcidin": {
+  "def": "A hormone from the liver that blocks iron from leaving the gut and the stores. Inflammation raises it.",
+  "match": [
+   "hepcidin"
+  ]
+ },
+ "haemolysis": {
+  "def": "The breaking of red cells before the end of their normal life.",
+  "match": [
+   "haemolysis",
+   "hemolysis",
+   "haemolytic"
+  ]
+ },
+ "sickle cell disease": {
+  "def": "An inherited disease in which haemoglobin S makes red cells bend into sickles, block small vessels and die early.",
+  "match": [
+   "sickle cell disease",
+   "sickle cells",
+   "sickle cell"
+  ]
+ },
+ "thalassaemia": {
+  "def": "An inherited lack of one of the haemoglobin chains, which gives small red cells; the trait (one copy) is usually harmless.",
+  "match": [
+   "thalassaemia",
+   "thalassemia"
+  ]
+ },
+ "vitamin B12": {
+  "def": "A vitamin from animal foods that the marrow needs to copy DNA; absorbing it needs intrinsic factor from the stomach.",
+  "match": [
+   "vitamin B12",
+   "B12"
+  ]
+ },
+ "pernicious anaemia": {
+  "def": "An autoimmune disease that destroys intrinsic factor, so vitamin B12 cannot be absorbed.",
+  "match": [
+   "pernicious anaemia"
+  ]
+ },
+ "bilirubin": {
+  "def": "A yellow pigment made from the haem of broken red cells. A high level makes the skin and eyes yellow (jaundice).",
+  "match": [
+   "bilirubin",
+   "jaundice"
+  ]
+ },
+ "bone marrow": {
+  "def": "The soft tissue inside bones where blood cells are made.",
+  "match": [
+   "bone marrow",
+   "marrow"
   ]
  }
 }
@@ -4552,7 +5060,7 @@ const wrapH = h => ((h % 24) + 24) % 24;
            baroreflex; bed(): the pressure, flow and leak through one calf.
    Both read one set of settings (P). Values are typical for an adult and simplified for teaching.
    ========================================================================= */
-const DEFAULTS = { loss: 0, hb: 150, baro: 100, tone: 100, age: 35, tx: 0, rad: 100, sten: 0, alb: 40, leak: 0, lymph: 100, rap: 3, pose: "lie", valves: true, plt: 250, pfun: 100, f8: 100, vk: 100, fib: 3, doac: 0, txa: false, stasis: 0, hyper: 0, wall: 0 };
+const DEFAULTS = { loss: 0, hb: 150, baro: 100, tone: 100, age: 35, tx: 0, rad: 100, sten: 0, alb: 40, leak: 0, lymph: 100, rap: 3, pose: "lie", valves: true, plt: 250, pfun: 100, f8: 100, vk: 100, fib: 3, doac: 0, txa: false, stasis: 0, hyper: 0, wall: 0, diet: 100, bleedD: 0, b12: 100, life: 120, kidney: 100, inflam: 0, gene: "normal", treat: "none" };
 const BV0 = 5000, HB0 = 150, SV0 = 80, HR0 = 60, MAP0 = 86, UNIT_ML = 280, UNIT_HB = 58;
 const T0 = -60, ERRD = 14, VRES = 500;
 const visc = hct => Math.exp(2.4 * (hct - .44));
@@ -4659,13 +5167,52 @@ function virch(p, K){
   return { rS, rH, rW, raw, drug, RR, per1000: 1.5 * RR, size: clamp((Math.log2(Math.max(1, RR)) - 1) / 3, 0, 1) };
 }
 
+/* ---------- red cells over two years: production, iron and destruction ----------
+   marrow(): a daily model of the red cell mass M (1 = 150 g/L) and the iron store S (mg). The kidneys
+   make EPO as the haemoglobin falls; the marrow follows EPO^0.4 with a lag and makes cells that need
+   2,500 mg of iron per unit of M, most of it recycled from old cells; B12 sets how many survive the
+   marrow; hepcidin (inflammation) holds iron back. M changes by production − M/lifespan − bleeding. */
+const AN_DAYS = 730, AN_TX = 365, FE_M = 2500, FE_S0 = 600, FE_SAT = 771, MO = AN_DAYS / 24;
+const AK = ["diet", "bleedD", "b12", "life", "kidney", "inflam", "gene", "treat"];
+const TREAT_NAME = { none: "No treatment", iron: "Iron tablets", b12: "B12 injections", epo: "EPO injections" };
+function marrow(p){
+  const i = p.inflam / 100, h = 1 - .6 * i, Q = [1 / 120, 1 / 120, 1 / 120, 1 / 120, 1 / 120];
+  const o = { hb: [], ret: [], mcv: [], fer: [], epo: [], bili: [], R: [], fe: [] };
+  let M = 1, S = FE_S0, R = 1, mcv = 90;
+  for (let d = 0; d <= AN_DAYS; d++){
+    const tx = d >= AN_TX ? p.treat : "none", kid = p.kidney / 100, b12 = tx === "b12" ? 1 : p.b12 / 100;
+    const life = Math.min(p.life, p.gene === "sickle" ? 17 : 999) * (1 - .25 * i), hb = 150 * M;
+    const epo = 10 * (kid * Math.exp(.045 * (150 - hb)) + (1 - kid) * .8) * (1 - .5 * i) + (tx === "epo" ? 60 * clamp((125 - hb) / 25) : 0);
+    const drive = Math.min(6, Math.pow(epo / 10, .4)) * (.5 + .5 * kid) * (1 - .5 * i);
+    R += (drive - R) / 6;
+    const capB = .1 + .9 * Math.pow(b12, .7), attempt = R * (p.gene === "thal" ? .8 : 1) / 120, want = attempt * capB;
+    const destr = M / life, lost = p.bleedD / 5000 * M, rec = destr * FE_M;
+    const abs = 4.5 * p.diet / 100 * clamp(1 - S / FE_SAT) * h + (tx === "iron" ? 10 * h * h : 0);
+    const avail = h * (rec + abs) + Math.pow(h, 1.5) * .05 * S, give = Math.min(want * FE_M, avail), ok = want > 0 ? give / (want * FE_M) : 1;
+    Q.push(give / FE_M); const Pd = Q.shift();   /* new cells leave the marrow 5 days after the iron goes in */
+    S = Math.max(0, S + rec + abs - give - 1);
+    M = Math.max(.05, M + Pd - destr - lost);
+    const mcvNew = 90 - 28 * Math.pow(1 - ok, .6) + 38 * Math.pow(1 - b12, 1.2) - (p.gene === "thal" ? 24 : 0);
+    mcv += (mcvNew - mcv) * Math.min(1, Pd / M);
+    const ret = 100 * Pd * (1 + 1.5 * clamp((150 - hb) / 90)) / M;
+    o.hb.push(hb); o.ret.push(ret); o.mcv.push(mcv + .4 * Math.max(0, ret - 1)); o.fer.push(3 + S / 6 * (1 + 1.5 * i));
+    o.epo.push(epo); o.bili.push(1200 * (destr + attempt * (1 - capB))); o.R.push(R); o.fe.push(ok);
+  }
+  return o;
+}
+const anDefault = p => AK.every(k => p[k] === DEFAULTS[k]);
+
 
 const P = { ...DEFAULTS };
 /* view state that isn't a change: the time on the standing-up clock, labels, the transfusion pair */
-const V = { t: 180, play: false, ct: 10, cplay: false, labK: true, labT: true, labA: true, labV: true, labC: true, rec: "O+", don: "O-", beat: 0 };
+const V = { t: 180, play: false, ct: 10, cplay: false, am: 24, aplay: false, labR: true, labK: true, labT: true, labA: true, labV: true, labC: true, rec: "O+", don: "O-", beat: 0 };
 const Sim = {};
 function recompute(){
-  const C0 = circ(P), mapL = C0.map[59];
+  const aKey = AK.map(k => P[k]).join("|");
+  if (Sim.aKey !== aKey){ Sim.A = marrow(P); Sim.aKey = aKey; }
+  if (!Sim.AR) Sim.AR = marrow(DEFAULTS);
+  Sim.hbF = anDefault(P) ? 1 : Sim.A.hb[AN_DAYS] / 150;
+  const C0 = circ({ ...P, hb: P.hb * Sim.hbF }), mapL = C0.map[59];
   Sim.C = C0; Sim.B = bed(P, mapL, C0.hct, C0.ca);
   if (!Sim.R){ Sim.R = circ(DEFAULTS); }
   Sim.K = clot(P); if (!Sim.KR) Sim.KR = clot(DEFAULTS);
@@ -5161,10 +5708,118 @@ function animVein(dt){
   else if (tDyn.emb) tDyn.emb.setAttribute("opacity", 0);
 }
 
+
+/* =========================================================================
+   ANAEMIA: the life of a red cell, with a blood film
+   ========================================================================= */
+const rFig = $("#rbcFig");
+let rDyn = {};
+const R_VES = "M176 176 L470 176";
+const anIdx = () => clamp(Math.round(V.am * MO), 0, AN_DAYS);
+function buildRbc(){
+  rFig.textContent = ""; rDyn = {};
+  rFig.classList.toggle("hide-labels", !V.labR);
+  const g = el("g", {}, rFig), defs = el("defs", {}, g), vs = el("g", {}, g), dots = el("g", {}, g), L = el("g", { class: "labels" }, g);
+  const mk = el("marker", { id: "arrR", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M1 1 L9 5 L1 9 Z", fill: C("--ink") }, mk);
+  const arrow = (d, col, w = 2, dash) => el("path", { d, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "marker-end": "url(#arrR)", "stroke-dasharray": dash || "none", opacity: .75, "pointer-events": "none" }, vs);
+  /* the kidney and its EPO */
+  el("path", { d: "M52 50 C70 34 100 40 100 62 C100 74 88 76 86 86 C84 98 96 104 92 112 C80 126 50 116 46 96 C40 78 40 60 52 50 Z", fill: mix(C("--rbc"), C("--surface"), .55), stroke: mix(C("--rbc"), C("--ink"), .3), "stroke-width": 1.6, "data-part": "epo" }, vs);
+  rDyn.epoA = arrow("M100 96 C128 104 132 120 120 136", C("--rate"), 2.5);
+  /* the bone and its marrow */
+  el("rect", { x: 20, y: 138, width: 156, height: 84, rx: 40, fill: mix(C("--plaque"), C("--surface"), .45), stroke: C("--plaque-d"), "stroke-width": 1.4 }, vs);
+  el("rect", { x: 34, y: 150, width: 128, height: 60, rx: 28, fill: mix(C("--rbc"), C("--surface"), .62), "data-part": "marrowR" }, vs);
+  rDyn.blasts = []; for (let k = 0; k < 18; k++){
+    const x = 52 + seed(k + 400) * 92, y = 160 + seed(k + 450) * 40, c = el("g", { opacity: 0, "pointer-events": "none" }, vs);
+    el("circle", { cx: f1(x), cy: f1(y), r: 5, fill: mix(C("--rbc"), C("--pool"), .3) }, c); el("circle", { cx: f1(x), cy: f1(y), r: 2.2, fill: mix(C("--pool"), C("--ink"), .4) }, c);
+    rDyn.blasts.push(c);
+  }
+  /* the blood, with its red cells */
+  tube(vs, R_VES, C("--wall"), mix(C("--rbc"), C("--surface"), .82), 40, 30, "rcell");
+  rDyn.flow = flow(dots, samplePath(rFig, R_VES, 3), C("--rbc"), { n: 16, r: 5 });
+  /* the spleen, and iron back to the store and on to the marrow */
+  el("ellipse", { cx: 530, cy: 182, rx: 52, ry: 34, fill: mix(C("--rbc"), C("--plaque-d"), .45), opacity: .9, "data-part": "spleen" }, vs);
+  arrow("M522 218 C516 262 472 292 416 293", C("--rate"));
+  el("rect", { x: 262, y: 268, width: 152, height: 52, rx: 10, fill: C("--surface"), stroke: C("--line-strong"), "stroke-width": 1.4, "data-part": "ferritin" }, vs);
+  el("rect", { x: 274, y: 292, width: 128, height: 9, rx: 4, fill: C("--line"), "pointer-events": "none" }, vs);
+  rDyn.store = el("rect", { x: 274, y: 292, width: 0, height: 9, rx: 4, fill: C("--rate"), "pointer-events": "none" }, vs);
+  note(vs, 338, 286, "Iron store", "middle", "g-label sm");
+  rDyn.ferT = note(vs, 338, 314, "", "middle", "g-label sm");
+  arrow("M262 294 C200 294 140 272 122 228", C("--rate"));
+  /* the gut: iron to the store, B12 to the marrow */
+  el("path", { d: "M24 330 C50 310 74 350 100 330 C126 310 150 350 176 330", fill: "none", stroke: mix(C("--skin"), C("--rbc"), .3), "stroke-width": 14, "stroke-linecap": "round", "pointer-events": "none" }, vs);
+  hit("M24 330 C50 310 74 350 100 330 C126 310 150 350 176 330", 24, "ironGut", vs);
+  rDyn.feA = arrow("M182 328 C212 326 236 314 258 306", C("--rate"));
+  arrow("M66 314 L66 228", C("--pool"), 2, "4 4");
+  hit("M66 314 L66 232", 18, "b12R", vs);
+  /* a slow bleed */
+  rDyn.bleed = el("g", { opacity: 0, "pointer-events": "none" }, vs);
+  [[372, 198], [386, 214], [374, 232]].forEach(([x, y]) => el("path", { d: `M${x} ${y} c-4 7 -6 10 -6 13 a6 6 0 0 0 12 0 c0 -3 -2 -6 -6 -13 z`, fill: C("--rbc") }, rDyn.bleed));
+  el("rect", { x: 352, y: 194, width: 56, height: 56, fill: "transparent", "data-part": "bleedR" }, vs);
+  /* the blood film */
+  el("circle", { cx: 568, cy: 74, r: 58, fill: mix(C("--surface"), C("--rbc"), .07), stroke: C("--line-strong"), "stroke-width": 1.4, "data-part": "film" }, vs);
+  rDyn.filmG = el("g", { "pointer-events": "none" }, vs); rDyn.filmK = "";
+  /* labels */
+  note(L, 20, 22, "Two years of red cells", "start", "g-label in halo");
+  label(L, 128, 48, "Kidney", 98, 60);
+  rDyn.epoT = note(L, 136, 124, "", "start", "g-label sm halo");
+  note(L, 84, 240, "Bone marrow", "start", "g-label sm halo");
+  note(L, 322, 146, "Red cells in the blood, about 120 days", "middle", "g-label sm halo");
+  note(L, 530, 186, "Spleen", "middle", "g-label sm halo");
+  note(L, 498, 262, "Iron recycled", "start", "g-label sm halo");
+  note(L, 152, 268, "Iron to the marrow", "start", "g-label sm halo");
+  note(L, 74, 288, "B12", "start", "g-label sm halo");
+  note(L, 20, 354, "Gut: iron and B12 from food", "start", "g-label sm halo");
+  rDyn.bleedT = note(L, 358, 216, "", "end", "g-label sm halo");
+  note(L, 504, 18, "Blood film", "end", "g-label sm halo");
+  rDyn.ref = null;
+}
+function paintRbc(){
+  if (!rDyn.flow) return;
+  const A = Sim.A, k = anIdx();
+  if (rDyn.ref === A && rDyn.k === k) return;
+  rDyn.ref = A; rDyn.k = k;
+  const mcv = A.mcv[k], ret = A.ret[k], fe = A.fe[k], epo = A.epo[k], fer = A.fer[k];
+  rDyn.epoA.setAttribute("stroke-width", f1(1.5 + 3 * clamp(Math.log10(Math.max(1, epo) / 10) / 1.5 + .3)));
+  rDyn.epoT.textContent = `EPO ${f0(epo)} IU/L`;
+  const nb = Math.max(2, Math.round(18 * clamp(A.R[k] / 3)) + (A.R[k] > .9 ? 3 : 0));
+  rDyn.blasts.forEach((b, i) => b.setAttribute("opacity", i < nb ? .9 : 0));
+  const r = 5 * Math.pow(mcv / 90, .8), pale = mix(C("--rbc"), C("--surface"), .45 * (1 - fe)), nRet = Math.round(rDyn.flow.dots.length * Math.min(.5, ret / 25));
+  rDyn.flow.dots.forEach((d, i) => { d.setAttribute("r", f1(r)); d.setAttribute("fill", i < nRet ? mix(C("--rbc"), C("--pool"), .45) : pale); });
+  rDyn.store.setAttribute("width", f1(128 * clamp(Math.log10(Math.max(1, fer)) / Math.log10(500))));
+  rDyn.ferT.textContent = `Ferritin ${f0(fer)} µg/L`;
+  rDyn.feA.setAttribute("stroke-width", f1(1 + 2.5 * clamp(P.diet / 100)));
+  rDyn.bleed.setAttribute("opacity", P.bleedD > 0 ? .9 : 0);
+  rDyn.bleedT.textContent = P.bleedD > 0 ? `Slow bleeding, ${P.bleedD} mL a day` : "";
+  /* the film: size from the MCV, pallor from iron, shape from the cause */
+  const sickle = P.gene === "sickle", thal = P.gene === "thal", sphero = !sickle && P.life <= 60, macro = mcv > 100, pal = .32 + .3 * (1 - fe);
+  const fk = [Math.round(mcv / 3), Math.round(pal * 10), nRet, P.gene, sphero, macro].join("|");
+  if (fk === rDyn.filmK) return;
+  rDyn.filmK = fk; rDyn.filmG.textContent = "";
+  const cr = 9.5 * Math.pow(mcv / 90, .8), n = 11, nR = Math.round(n * Math.min(.5, ret / 25)), col = C("--rbc"), surf = C("--surface");
+  for (let j = 0; j < n; j++){
+    const a = j * 2.4 + .6, rr = 42 * Math.sqrt((j + .5) / n), x = 568 + Math.cos(a) * rr, y = 74 + Math.sin(a) * rr, fill = j < nR ? mix(col, C("--pool"), .4) : col;
+    if (sickle && j % 3 === 0){
+      el("path", { d: `M${f1(x - cr * 1.3)} ${f1(y)} Q${f1(x)} ${f1(y - cr * 1.6)} ${f1(x + cr * 1.3)} ${f1(y)} Q${f1(x)} ${f1(y - cr * .6)} ${f1(x - cr * 1.3)} ${f1(y)} Z`, fill: col }, rDyn.filmG);
+      continue;
+    }
+    if (sphero && j % 3 === 0){ el("circle", { cx: f1(x), cy: f1(y), r: f1(cr * .78), fill: mix(col, C("--ink"), .2) }, rDyn.filmG); continue; }
+    if (macro) el("ellipse", { cx: f1(x), cy: f1(y), rx: f1(cr * 1.12), ry: f1(cr * .9), fill }, rDyn.filmG);
+    else el("circle", { cx: f1(x), cy: f1(y), r: f1(cr), fill }, rDyn.filmG);
+    el("circle", { cx: f1(x), cy: f1(y), r: f1(cr * pal), fill: surf, opacity: .7 }, rDyn.filmG);
+    if (thal) el("circle", { cx: f1(x), cy: f1(y), r: f1(cr * .16), fill: col }, rDyn.filmG);
+  }
+}
+function animRbc(dt){
+  if (!rDyn.flow) return;
+  rDyn.flow.step(dt, 2.6, .16);
+  paintRbc();
+}
+
 /* =========================================================================
    CHARTS
    ========================================================================= */
-const charts = { vess: makeCanvas($("#vessChart")), ortho: makeCanvas($("#orthoChart")), loss: makeCanvas($("#lossChart")), clot: makeCanvas($("#clotChart")), virch: makeCanvas($("#virchChart")) };
+const charts = { vess: makeCanvas($("#vessChart")), ortho: makeCanvas($("#orthoChart")), loss: makeCanvas($("#lossChart")), clot: makeCanvas($("#clotChart")), virch: makeCanvas($("#virchChart")), an: makeCanvas($("#anChart")), map: makeCanvas($("#mapChart")) };
 const dirtyAll = () => Object.values(charts).forEach(c => c.dirty = true);
 function drawVess(){
   const c = charts.vess, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
@@ -5270,7 +5925,60 @@ function drawVirch(){
   });
   line(ctx, X(1), 4, X(1), H2 - 26, C("--ink"), 1.4, [4, 3]); txt(ctx, "healthy = 1×", X(1) + 4, H2 - 28 - 2, C("--muted"), "left");
 }
-const DRAW = { vess: drawVess, ortho: drawOrtho, loss: drawLoss, clot: drawClot, virch: drawVirch };
+
+function drawAn(){
+  const c = charts.an, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
+  const A = Sim.A, R = Sim.AR, ref = AK.some(isChanged), x0 = 46, x1 = W2 - 12, { ys, hs } = stack(H2, 10, 24, [.44, .28, .28], 22), X = k => x0 + (x1 - x0) * k / AN_DAYS;
+  const lane = (i, name, a, ra, lo, hi, col, thr) => {
+    const y0 = ys[i], h = hs[i], Y = v => y0 + h - h * clamp((v - lo) / (hi - lo));
+    panel(ctx, x0, y0, x1 - x0, h, [[lo, Y(lo)], [(lo + hi) / 2, Y((lo + hi) / 2)], [hi, Y(hi)]], v => f0(v));
+    if (thr != null && thr > lo && thr < hi) line(ctx, x0, Y(thr), x1, Y(thr), C("--warn"), 1, [2, 3]);
+    txt(ctx, name, x0 + 4, y0 + 11, C("--ink"), "left", FONT_B);
+    if (ref) series(ctx, ra, ra.length, X, Y, C("--line-strong"), 1.4, [5, 4]);
+    series(ctx, a, a.length, X, Y, C(col), 2.4);
+    return Y;
+  };
+  const mR = niceTop(Math.max(...A.ret, 3) * 1.1), mF = niceTop(Math.max(...A.fer, 150) * 1.1);
+  const Y0 = lane(0, "Haemoglobin (g/L); WHO cut-off 130", A.hb, R.hb, 40, 180, "--rbc", 130);
+  const Y1 = lane(1, "Reticulocytes (% of red cells)", A.ret, R.ret, 0, mR, "--pool", 2.5);
+  const Y2 = lane(2, "Ferritin (µg/L); empty below 15", A.fer, R.fer, 0, mF, "--rate", 15);
+  for (let m = 0; m <= 24; m += 3) txt(ctx, m === 0 ? "start" : m === 24 ? "24 months" : String(m), X(m * MO), H2 - 7, C("--muted"), m === 0 ? "left" : m === 24 ? "right" : "center");
+  if (P.treat !== "none"){ const xt = X(AN_TX); line(ctx, xt, ys[0], xt, ys[2] + hs[2], C("--ok"), 1.4, [4, 3]); txt(ctx, TREAT_NAME[P.treat], xt + 4, ys[0] + 24, C("--ok"), "left"); }
+  const k = anIdx(), xc = X(k); line(ctx, xc, ys[0], xc, ys[2] + hs[2], C("--ink"), 1, [3, 3]);
+  dot(ctx, xc, Y0(A.hb[k]), C("--ink"), 3.4); dot(ctx, xc, Y1(A.ret[k]), C("--ink"), 3.4); dot(ctx, xc, Y2(A.fer[k]), C("--ink"), 3.4);
+}
+const MAP_IDS = { ironDef: "Iron lack", pernicious: "B12 lack", ckd: "Kidney disease", spherocytosis: "Spherocytosis", sickleCell: "Sickle cell", thalTrait: "Thalassaemia trait", inflammation: "Inflammation" };
+let MAPPTS = null;
+function mapPoints(){
+  if (MAPPTS) return MAPPTS;
+  MAPPTS = (O.get("alter.scenarios") || []).filter(sc => MAP_IDS[sc.id]).map(sc => {
+    const p = { ...DEFAULTS };
+    for (const [k, v] of Object.entries(sc.params || {})) p[k] = typeof DEFAULTS[k] === "number" ? +v : v;
+    const A = marrow(p);
+    return { name: MAP_IDS[sc.id], mcv: A.mcv[AN_DAYS], ret: A.ret[AN_DAYS], hb: A.hb[AN_DAYS] };
+  });
+  return MAPPTS;
+}
+function drawMap(){
+  const c = charts.map, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
+  const x0 = 40, x1 = W2 - 12, y0 = 12, y1 = H2 - 34, M0 = 55, M1 = 135, RT = 20;
+  const X = v => x0 + (x1 - x0) * clamp((v - M0) / (M1 - M0)), Y = v => y1 - (y1 - y0) * Math.sqrt(clamp(v / RT));
+  band(ctx, X(M0), X(80), y0, y1, C("--rate"), .1); band(ctx, X(100), X(M1), y0, y1, C("--pool"), .1); band(ctx, x0, x1, y0, Y(2.5), C("--rbc"), .07);
+  [0, 1, 2.5, 5, 10, 20].forEach(v => { line(ctx, x0, Y(v), x1, Y(v), C("--line"), 1); txt(ctx, v === 0 ? "0" : v + "%", x0 - 4, Y(v) + 3.5, C("--muted"), "right"); });
+  [60, 80, 100, 120].forEach(v => { line(ctx, X(v), y0, X(v), y1, C("--line"), 1); txt(ctx, v + " fL", X(v), y1 + 14, C("--muted"), "center"); });
+  line(ctx, x0, Y(2.5), x1, Y(2.5), C("--warn"), 1, [2, 3]);
+  txt(ctx, "Red cell size (MCV) →", x1, H2 - 4, C("--muted"), "right");
+  const narrow = W2 < 420;
+  txt(ctx, "Small cells", X(67.5), y1 - 6, C("--muted"), "center"); txt(ctx, "Normal size", X(90), y1 - 6, C("--muted"), "center"); txt(ctx, "Large cells", X(117.5), y1 - 6, C("--muted"), "center");
+  txt(ctx, narrow ? "Cells lost or destroyed" : "Cells lost or destroyed: the marrow works hard", X(95), Y(2.5) - 6 - (Y(2.5) - y0) * .82, C("--muted"), "center");
+  mapPoints().forEach(pt => {
+    const x = X(pt.mcv), y = Y(pt.ret); ctx.fillStyle = C("--muted"); ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    const right = x < (x0 + x1) / 2; txt(ctx, pt.name, x + (right ? 7 : -7), y + 4, C("--muted"), right ? "left" : "right");
+  });
+  ctx.strokeStyle = C("--ink"); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X(90), Y(.83), 5, 0, 7); ctx.stroke(); txt(ctx, "healthy", X(90) + 8, Y(.83) + 14, C("--ink"), "left");
+  const A = Sim.A, k = anIdx(); dot(ctx, X(A.mcv[k]), Y(A.ret[k]), C("--rbc"), 6.5);
+}
+const DRAW = { vess: drawVess, ortho: drawOrtho, loss: drawLoss, clot: drawClot, virch: drawVirch, an: drawAn, map: drawMap };
 const drawCharts = () => { for (const k in charts){ if (O.visible(charts[k].node)){ charts[k].dirty = false; DRAW[k](); } else charts[k].dirty = true; } };
 
 /* =========================================================================
@@ -5328,6 +6036,23 @@ kS.addEventListener("input", () => { V.ct = +kS.value; syncUI(); charts.clot.dir
 const kPlay = $("#kPlay");
 kPlay.addEventListener("click", () => { V.cplay = !V.cplay; if (V.cplay && V.ct >= CUT_T) V.ct = 0; syncUI(); });
 readouts("#clotRO", [["kBt", "Bleeding time"], ["kInr", "INR"], ["kAptt", "aPTT"], ["kPeak", "Thrombin peak"], ["kStr", "Clot strength"], ["kLoss", "Blood lost in 30 min"], ["kStop", "Bleeding stops after"], ["kNow", "Blood lost so far"]]);
+
+const labR = chipToggle($("#rbcTools"), "labR", "Labels", true);
+labR.addEventListener("click", () => { V.labR = !V.labR; syncUI(); rFig.classList.toggle("hide-labels", !V.labR); });
+const dietS = slider($("#anSliders"), { id: "sDiet", label: "Iron in the food", min: 0, max: 100, step: 10, value: P.diet, ends: ["Almost none", "Normal"] });
+const bleedDS = slider($("#anSliders"), { id: "sBleedD", label: "Slow bleeding (heavy periods, a gut bleed)", min: 0, max: 30, step: 1, value: P.bleedD, ends: ["None", "30 mL a day"] });
+const b12S = slider($("#anSliders"), { id: "sB12", label: "Vitamin B12 and folate", min: 0, max: 100, step: 5, value: P.b12, ends: ["None", "Normal"] });
+const lifeS = slider($("#anSliders"), { id: "sLife", label: "Red cell lifespan (haemolysis)", min: 10, max: 120, step: 5, value: P.life, ends: ["10 days", "120 days"] });
+const kidS = slider($("#anSliders"), { id: "sKidney", label: "EPO from the kidneys (kidney disease)", min: 0, max: 100, step: 5, value: P.kidney, ends: ["None", "Normal"] });
+const inflS = slider($("#anSliders"), { id: "sInflam", label: "Long-lasting inflammation (arthritis, infection, cancer)", min: 0, max: 100, step: 5, value: P.inflam, ends: ["None", "Severe"] });
+[[dietS, "diet"], [bleedDS, "bleedD"], [b12S, "b12"], [lifeS, "life"], [kidS, "kidney"], [inflS, "inflam"]].forEach(([s, k]) => s.addEventListener("input", () => { P[k] = +s.value; changed(); }));
+const geneSeg = O.choice($("#geneSeg"), { label: "Haemoglobin genes", options: [["normal", "Normal", "Normal"], ["thal", "Thalassaemia trait", "Thal. trait"], ["sickle", "Sickle cell disease", "Sickle cell"]], value: P.gene, onChange: v => { P.gene = v; changed(); } });
+const treatSeg = O.choice($("#treatSeg"), { label: "Treatment from month 12", options: [["none", "None", "None"], ["iron", "Iron tablets", "Iron"], ["b12", "B12 injections", "B12"], ["epo", "EPO injections", "EPO"]], value: P.treat, onChange: v => { P.treat = v; changed(); } });
+const rS = slider($("#rTime"), { id: "sRTime", label: "Months since it started", min: 0, max: 24, step: .5, value: V.am, ends: ["Start", "24 months"] });
+rS.addEventListener("input", () => { V.am = +rS.value; syncUI(); charts.an.dirty = charts.map.dirty = true; renderAll(); });
+const rPlay = $("#rPlay");
+rPlay.addEventListener("click", () => { V.aplay = !V.aplay; if (V.aplay && V.am >= 24) V.am = 0; syncUI(); });
+readouts("#anRO", [["rHb", "Haemoglobin"], ["rMcv", "Red cell size (MCV)"], ["rRet", "Reticulocytes"], ["rFer", "Ferritin (iron store)"], ["rEpo", "EPO"], ["rBili", "Bilirubin"], ["rCo", "Cardiac output lying"], ["rDo2", "Oxygen delivered lying"]]);
 readouts("#virchRO", [["tRR", "Chance of a clot, against healthy"], ["tAbs", "Clots per 1,000 people a year"], ["tSize", "Size of the clot"]]);
 
 readouts("#anatRO", [["aBp", "Blood pressure now"], ["aHr", "Pulse now"], ["aHct", "Haematocrit"], ["aHb", "Haemoglobin"], ["aCo", "Cardiac output"], ["aBv", "Blood volume"]]);
@@ -5365,6 +6090,11 @@ function syncUI(){
   [[labK, V.labK], [labT, V.labT]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
   kS.value = V.ct; $("#sKTime-o").textContent = V.ct <= 0 ? "the cut" : f1(V.ct) + " min";
   kPlay.setAttribute("aria-pressed", String(V.cplay)); kPlay.textContent = V.cplay ? "Pause" : "Make a cut and play";
+  set(dietS, "diet", P.diet + "%"); set(bleedDS, "bleedD", P.bleedD ? P.bleedD + " mL a day" : "none"); set(b12S, "b12", P.b12 + "%"); set(lifeS, "life", P.life + " days");
+  set(kidS, "kidney", P.kidney + "%"); set(inflS, "inflam", P.inflam ? P.inflam + "%" : "none"); geneSeg.set(P.gene); treatSeg.set(P.treat);
+  labR.setAttribute("aria-pressed", String(V.labR));
+  rS.value = V.am; $("#sRTime-o").textContent = V.am <= 0 ? "the start" : f1(V.am) + " months";
+  rPlay.setAttribute("aria-pressed", String(V.aplay)); rPlay.textContent = V.aplay ? "Pause" : "Play two years";
   leakS.disabled = false;
 }
 function changed(){ recompute(); syncUI(); rebuild(); renderAll(); dirtyAll(); O.altered(); }
@@ -5378,10 +6108,12 @@ function rebuild(force){
   if (force || kk !== prev[3]) buildCut();
   if (force || nk !== prev[4]) buildCasc();
   if (force || tk !== prev[5]) buildVein();
+  const rk = [V.labR].join("|");
+  if (force || rk !== prev[6]) buildRbc();
   if (force || wk !== prev[0]) buildWalls();
   if (force || vk !== prev[1]) buildCalf();
   if (force || ck !== prev[2]) buildLoop();
-  builtKey = [wk, vk, ck, kk, nk, tk].join("#");
+  builtKey = [wk, vk, ck, kk, nk, tk, rk].join("#");
 }
 
 /* =========================================================================
@@ -5436,6 +6168,24 @@ function renderAll(){
   if (K.stop === null) km.push(alertBox("warn", msgTitle("cBleed"), msgText("cBleed")));
   putHTML($("#clotMsg"), km.join(""));
   putHTML($("#virchMsg"), T.RR >= 8 ? alertBox("warn", msgTitle("tRisk"), msgText("tRisk")) : "");
+  /* anaemia, at the chosen month */
+  const A = Sim.A, AR = Sim.AR, ak = anIdx();
+  ro("rHb", f0(A.hb[ak]), "g/L", D(A.hb[ak], AR.hb[ak])); ro("rMcv", f0(A.mcv[ak]), "fL", D(A.mcv[ak], AR.mcv[ak]));
+  ro("rRet", f1(A.ret[ak]), "%", D(A.ret[ak], AR.ret[ak], 1)); ro("rFer", f0(A.fer[ak]), "µg/L", D(A.fer[ak], AR.fer[ak]));
+  ro("rEpo", f0(A.epo[ak]), "IU/L", D(A.epo[ak], AR.epo[ak])); ro("rBili", f0(A.bili[ak]), "µmol/L", D(A.bili[ak], AR.bili[ak]));
+  const acKey = JSON.stringify(P) + "|" + ak;
+  if (Sim.acKey !== acKey){ Sim.acKey = acKey; Sim.AC = circ({ ...P, hb: P.hb * (anDefault(P) ? 1 : A.hb[ak] / 150) }, { t1: 0 }); }
+  const AC = Sim.AC;
+  ro("rCo", f1(AC.co[59]), "L/min", D(AC.co[59], Rm.co[59], 1)); ro("rDo2", f0(AC.co[59] * AC.ca), "mL/min", D(AC.co[59] * AC.ca, Rm.co[59] * Rm.ca));
+  paintRbc();
+  const am = [], hbk = A.hb[ak];
+  if (hbk < 80) am.push(alertBox("warn", msgTitle("aSevere"), msgText("aSevere")));
+  else if (hbk < 110) am.push(alertBox("warn", msgTitle("aMod"), msgText("aMod")));
+  else if (hbk < 130) am.push(alertBox("warn", msgTitle("aMild"), msgText("aMild")));
+  if (A.fer[ak] < 15) am.push(alertBox("warn", msgTitle("aIronEmpty"), msgText("aIronEmpty")));
+  if (A.bili[ak] > 21) am.push(alertBox("warn", msgTitle("aJaund"), msgText("aJaund")));
+  if (P.treat !== "none" && ak > AN_TX + 60 && A.hb[AN_DAYS] - A.hb[AN_TX - 1] < 5 && A.hb[AN_TX - 1] < 125) am.push(alertBox("warn", msgTitle("aNoFix"), msgText("aNoFix")));
+  putHTML($("#anMsg"), am.join(""));
   /* hero */
   const sub = (v, d = 0) => O.changed() ? `healthy ${(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d)}` : "";
   O.setStat("bp", `${f0(N.sbp)}/${f0(N.dbp)}`, O.changed() ? `healthy ${f0(RN.sbp)}/${f0(RN.dbp)}` : ""); O.setStat("hr", f0(N.hr), sub(RN.hr)); O.setStat("hb", f0(N.hb), sub(RN.hb));
@@ -5450,14 +6200,17 @@ const LABEL = {
   tone: () => `Vessel tone ${P.tone}%`, age: () => `Age ${P.age}`, rad: () => `Arterioles ${P.rad}%`, sten: () => `Artery ${P.sten}% narrowed`, alb: () => `Albumin ${P.alb} g/L`,
   leak: () => `Capillary leak ${P.leak}%`, lymph: () => `Lymph drainage ${P.lymph}%`, rap: () => `Venous pressure ${P.rap} mmHg`, pose: () => ({ stand: "Standing still", walk: "Walking" }[P.pose]), valves: () => "Failed vein valves",
   plt: () => `Platelets ${P.plt} × 10⁹/L`, pfun: () => `Platelet function ${P.pfun}%`, f8: () => `Factor VIII ${P.f8}%`, vk: () => `Vitamin K factors ${P.vk}%`, fib: () => `Fibrinogen ${P.fib} g/L`,
-  doac: () => `Blood thinner ${P.doac}%`, txa: () => "Tranexamic acid", stasis: () => `Slow vein flow ${P.stasis}%`, hyper: () => `Clotting tendency ${P.hyper}%`, wall: () => `Vein wall injury ${P.wall}%`
+  doac: () => `Blood thinner ${P.doac}%`, txa: () => "Tranexamic acid", stasis: () => `Slow vein flow ${P.stasis}%`, hyper: () => `Clotting tendency ${P.hyper}%`, wall: () => `Vein wall injury ${P.wall}%`,
+  diet: () => `Iron in food ${P.diet}%`, bleedD: () => `Slow bleeding ${P.bleedD} mL a day`, b12: () => `Vitamin B12 ${P.b12}%`, life: () => `Red cell lifespan ${P.life} days`, kidney: () => `Kidney EPO ${P.kidney}%`,
+  inflam: () => `Inflammation ${P.inflam}%`, gene: () => ({ thal: "Thalassaemia trait", sickle: "Sickle cell disease" }[P.gene]), treat: () => `${TREAT_NAME[P.treat]} from month 12`
 };
-const SECTION = { loss: "circulation", tx: "circulation", hb: "circulation", baro: "circulation", tone: "circulation", age: "circulation", rad: "vessels", sten: "vessels", alb: "vessels", leak: "vessels", lymph: "vessels", rap: "vessels", pose: "vessels", valves: "vessels", plt: "clotting", pfun: "clotting", f8: "clotting", vk: "clotting", fib: "clotting", doac: "clotting", txa: "clotting", stasis: "clotting", hyper: "clotting", wall: "clotting" };
+const SECTION = { loss: "circulation", tx: "circulation", hb: "circulation", baro: "circulation", tone: "circulation", age: "circulation", rad: "vessels", sten: "vessels", alb: "vessels", leak: "vessels", lymph: "vessels", rap: "vessels", pose: "vessels", valves: "vessels", plt: "clotting", pfun: "clotting", f8: "clotting", vk: "clotting", fib: "clotting", doac: "clotting", txa: "clotting", stasis: "clotting", hyper: "clotting", wall: "clotting", diet: "anaemia", bleedD: "anaemia", b12: "anaemia", life: "anaemia", kidney: "anaemia", inflam: "anaemia", gene: "anaemia", treat: "anaemia" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const Cm = Sim.C, B = Sim.B, abi = clamp(B.p[2] / Math.max(1, B.p[1]), 0, 1.2);
   return { hb: f0(Cm.hb), hct: f0(100 * Cm.hct), rel: f0(100 * Cm.hct / .44) + "%", loss: P.loss, pct: f0(lossPct()), cls: lossClass(P.loss), sten: P.sten, swell: f0(B.swell), pi: f1(B.Pi),
-    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)), bt: f1(Sim.K.BT), cut: f0(Sim.K.loss30), inr: f1(Sim.K.inr), aptt: f0(Sim.K.aptt), peak: f0(Sim.K.peak), str: f0(100 * Sim.K.str), stop: f1(Sim.K.stop ?? CUT_T), stop0: f1(Sim.KR.stop), rr: f1(Sim.T.RR), per: f1(Sim.T.per1000), vk: P.vk, fib: P.fib, plt: P.plt, pfun: P.pfun };
+    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)), bt: f1(Sim.K.BT), cut: f0(Sim.K.loss30), inr: f1(Sim.K.inr), aptt: f0(Sim.K.aptt), peak: f0(Sim.K.peak), str: f0(100 * Sim.K.str), stop: f1(Sim.K.stop ?? CUT_T), stop0: f1(Sim.KR.stop), rr: f1(Sim.T.RR), per: f1(Sim.T.per1000), vk: P.vk, fib: P.fib, plt: P.plt, pfun: P.pfun,
+    ahb: f0(Sim.A.hb[AN_DAYS]), hb12: f0(Sim.A.hb[AN_TX - 1]), mcv: f0(Sim.A.mcv[AN_DAYS]), fer: f0(Sim.A.fer[AN_DAYS]), ret: f1(Sim.A.ret[AN_DAYS]), epo: f0(Sim.A.epo[AN_DAYS]), bili: f0(Sim.A.bili[AN_DAYS]), treat: TREAT_NAME[P.treat] };
 }
 O.alter({
   title: () => O.get("alter.title"),
@@ -5472,13 +6225,13 @@ O.alter({
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     const oedema = ["alb", "leak", "lymph", "rap", "valves", "pose"];
     if (sec === "anatomy"){
-      if (Cm.hb !== 150) N(["hb", "tx", "loss"], "anatHct");
+      if (Cm.hb !== 150) N(["hb", "tx", "loss", ...AK], "anatHct");
       if (P.loss > 0) N("loss", "anatLoss");
       if (P.sten > 0) N("sten", "anatSten");
       if (B.swell > 12) N(oedema, "anatOedema");
     }
     if (sec === "vessels"){
-      if (Cm.hb < 130) N(["hb", "tx", "loss"], "vesAnaemia");
+      if (Cm.hb < 130) N(["hb", "tx", "loss", ...AK], "vesAnaemia");
       if (P.loss > 0) N("loss", "vesLoss");
       if (P.tone !== 100) N(["tone", "age"], "vesTone");
     }
@@ -5491,9 +6244,19 @@ O.alter({
       if (Sim.T.RR > 2) N(["stasis", "hyper", "wall", "doac", "pfun", "f8", "vk"], "clotRisk");
     }
     if (sec === "circulation" && Sim.K.loss30 > 200) N(bleedK, "circClot");
+    if (sec === "circulation" && Sim.hbF < .87) N(AK, "anaCirc");
+    if (sec === "anaemia"){
+      const AE = Sim.A, e = AN_DAYS, hbE = AE.hb[e], mcvE = AE.mcv[e], ferE = AE.fer[e], retE = AE.ret[e], cz = AK.filter(k => k !== "treat");
+      if (mcvE < 80 && ferE < 30) N(cz, "anIron");
+      else if (mcvE < 80) N(cz, "anSmall");
+      if (mcvE > 100) N(cz, "anBig");
+      if (retE > 2.5) N(cz, "anHaem");
+      else if (hbE < 130 && mcvE >= 80 && mcvE <= 100) N(cz, "anUnder");
+      if (P.treat !== "none") N("treat", "anTreat");
+    }
     if (sec === "systems"){
       if (P.loss >= 750) N("loss", "sysShock");
-      if (Cm.hb < 120) N(["hb", "loss", "tx"], "sysAnaemia");
+      if (Cm.hb < 120) N(["hb", "loss", "tx", ...AK], "sysAnaemia");
       if (P.baro < 50) N("baro", "sysFaint");
       if (B.swell > 12) N(oedema, "sysOedema");
       if (B.supply / B.need < .9) N(["sten", "rad", "pose"], "sysIschaemia");
@@ -5514,6 +6277,9 @@ O.alter({
     if (Q.get("valves") === "0") P.valves = false;
     num("plt", 5, 450, 5); num("pfun", 0, 100, 5); num("f8", 0, 150, 1); num("vk", 5, 100, 5); num("fib", .5, 5, .5); num("doac", 0, 100, 5); num("stasis", 0, 100, 5); num("hyper", 0, 100, 5); num("wall", 0, 100, 5);
     if (Q.get("txa") === "1") P.txa = true;
+    num("diet", 0, 100, 10); num("bleedD", 0, 30, 1); num("b12", 0, 100, 5); num("life", 10, 120, 5); num("kidney", 0, 100, 5); num("inflam", 0, 100, 5);
+    const gn = Q.get("gene"); if (gn === "thal" || gn === "sickle") P.gene = gn;
+    const tr = Q.get("treat"); if (tr === "iron" || tr === "b12" || tr === "epo") P.treat = tr;
   }
 });
 
@@ -5527,19 +6293,21 @@ O.exportData(() => {
   const cutT = []; for (let i = 0; i < Sim.K.t.length; i += 10) cutT.push([Sim.K.t[i], f0(Sim.K.th[i]), f1(Sim.K.loss[i]), f1(Sim.KR.loss[i])]);
   const virT = [["Slow flow", f2(Sim.T.rS)], ["Clotting tendency", f2(Sim.T.rH)], ["Vein wall injury", f2(Sim.T.rW)], ["All three together", f2(Sim.T.raw)], ["After treatment", f2(Sim.T.RR)]];
   sweep().forEach(s => lossT.push([s.l, f0(s.hrL), f0(s.hrS), f0(s.sbpL), f0(s.sbpS)]));
+  const anT = []; for (let m = 0; m <= 24; m++){ const k = Math.min(AN_DAYS, Math.round(m * MO)); anT.push([m, f0(Sim.A.hb[k]), f0(Sim.A.mcv[k]), f1(Sim.A.ret[k]), f0(Sim.A.fer[k]), f0(Sim.A.epo[k]), f0(Sim.A.bili[k]), f0(Sim.AR.hb[k])]); }
   return [
     { name: "Standing up over ten minutes", columns: ["Seconds since standing (s)", "Heart rate (bpm)", "Systolic pressure (mmHg)", "Diastolic pressure (mmHg)", "Stroke volume (mL)", "Cardiac output (L/min)", "Blood not pooled in the legs (mL)", "Healthy heart rate (bpm)", "Healthy systolic pressure (mmHg)"], rows: ortho },
     { name: "Pressure along the leg", columns: ["Station", "This person (mmHg)", "Healthy (mmHg)"], rows: bedT },
     { name: "Blood lost against heart rate and pressure", columns: ["Blood lost (mL)", "Heart rate lying (bpm)", "Heart rate standing (bpm)", "Systolic lying (mmHg)", "Systolic standing (mmHg)"], rows: lossT },
     { name: "A cut: thrombin and blood lost", columns: ["Minutes since the cut", "Thrombin (% of the healthy peak)", "Blood lost (mL)", "Healthy blood lost (mL)"], rows: cutT },
-    { name: "Risk of a clot in a leg vein", columns: ["Cause", "Risk against healthy (×)"], rows: virT }
+    { name: "Risk of a clot in a leg vein", columns: ["Cause", "Risk against healthy (×)"], rows: virT },
+    { name: "Two years of red cells", columns: ["Month", "Haemoglobin (g/L)", "MCV (fL)", "Reticulocytes (%)", "Ferritin (µg/L)", "EPO (IU/L)", "Bilirubin (µmol/L)", "Healthy haemoglobin (g/L)"], rows: anT }
   ];
 });
 
 /* =========================================================================
    LOOP
    ========================================================================= */
-let chartAcc = 0, roAcc = 0, playAcc = 0, cutAcc = 0;
+let chartAcc = 0, roAcc = 0, playAcc = 0, cutAcc = 0, anAcc = 0;
 O.onTick((dt, real) => {
   const N = nowNow(); V.beat += dt * N.hr / 60;
   if (O.visible(aFig)) animTree(dt);
@@ -5548,8 +6316,10 @@ O.onTick((dt, real) => {
   if (O.visible(cFig)) paintLoop(dt);
   if (O.visible(kFig)) animCut(dt);
   if (O.visible(tFig)) animVein(dt);
+  if (O.visible(rFig)) animRbc(dt);
   if (V.play && dt > 0){ playAcc += real; if (playAcc > .08){ V.t = Math.min(540, V.t + Math.round(playAcc * 30)); playAcc = 0; if (V.t >= 540) V.play = false; syncUI(); charts.ortho.dirty = true; renderAll(); } }
   if (V.cplay && dt > 0){ cutAcc += real; if (cutAcc > .08){ V.ct = Math.min(CUT_T, Math.round((V.ct + cutAcc * 1.5) * 10) / 10); cutAcc = 0; if (V.ct >= CUT_T) V.cplay = false; syncUI(); charts.clot.dirty = true; renderAll(); } }
+  if (V.aplay && dt > 0){ anAcc += real; if (anAcc > .08){ V.am = Math.min(24, Math.round((V.am + anAcc * 3) * 10) / 10); anAcc = 0; if (V.am >= 24) V.aplay = false; syncUI(); charts.an.dirty = charts.map.dirty = true; renderAll(); } }
   chartAcc += real; roAcc += real;
   if (chartAcc > .4 || Object.values(charts).some(c => c.dirty)){ chartAcc = 0; for (const k in charts){ const c = charts[k]; if (c.dirty && O.visible(c.node)){ c.dirty = false; DRAW[k](); } } }
   if (roAcc > .5){ roAcc = 0; renderAll(); }
@@ -5558,7 +6328,7 @@ O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); }
 
 recompute(); syncUI(); rebuild(true); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); dirtyAll(); }));
-window.__blood = { P, V, Sim, circ, bed, clot, virch }; /* for debugging in the console */
+window.__blood = { P, V, Sim, circ, bed, clot, virch, marrow }; /* for debugging in the console */
 O.start();
 drawCharts();
 })();

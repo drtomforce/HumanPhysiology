@@ -15,7 +15,10 @@
        haemophilia or a blood thinner at 60%), few platelets lengthen the bleeding time
        with a normal INR and aPTT, aspirin lengthens it a little, a blood thinner lengthens the aPTT,
        low fibrinogen weakens the clot, and slow flow, a hurt wall and a clotting tendency multiply
-       the risk of a leg vein clot (a blood thinner lowers it);
+       the risk of a leg vein clot (a blood thinner lowers it); the anaemia model tells iron deficiency
+       (small cells, empty stores), B12 lack (large cells), haemolysis (many retics, bilirubin), kidney
+       disease, inflammation, thalassaemia trait and sickle cell disease apart, and the right treatment
+       from month 12 works while the wrong one is flagged;
      - the reading levels and parts of the day switch without errors, every part of the figures
        opens the inspector, every figure part has content at four levels and every content part
        is drawn;
@@ -49,17 +52,22 @@ for (const scheme of ['light', 'dark']){
   const reset = async () => { const r = await pg.$('[data-alt-reset]'); if (r){ await r.click(); await pg.waitForTimeout(300); } };
   /* every slider: one change, and back */
   for (const [id, to, back] of [['sLoss', 700, 0], ['sTx', 2, 0], ['sHb', 100, 150], ['sBaro', 50, 100], ['sTone', 120, 100], ['sAge', 60, 35], ['sRad', 80, 100], ['sSten', 40, 0], ['sAlb', 25, 40], ['sLeak', 30, 0], ['sLym', 50, 100], ['sRap', 10, 3],
-    ['sPlt', 100, 250], ['sPfun', 60, 100], ['sF8', 30, 100], ['sVk', 50, 100], ['sFib', 1.5, 3], ['sDoac', 40, 0], ['sStasis', 50, 0], ['sHyper', 40, 0], ['sWall', 40, 0]]){
+    ['sPlt', 100, 250], ['sPfun', 60, 100], ['sF8', 30, 100], ['sVk', 50, 100], ['sFib', 1.5, 3], ['sDoac', 40, 0], ['sStasis', 50, 0], ['sHyper', 40, 0], ['sWall', 40, 0],
+    ['sDiet', 50, 100], ['sBleedD', 10, 0], ['sB12', 40, 100], ['sLife', 60, 120], ['sKidney', 30, 100], ['sInflam', 50, 0]]){
     await setR(id, to); ok(await bar() === 1, `${scheme}: ${id} registers one change`);
     await setR(id, back); ok(await bar() === 0, `${scheme}: ${id} switches back`);
   }
   await pg.click('#tTxa'); await pg.waitForTimeout(250); ok(await bar() === 1, `${scheme}: tranexamic acid registers one change`);
   await pg.click('#tTxa'); await pg.waitForTimeout(250); ok(await bar() === 0, `${scheme}: tranexamic acid switches back`);
+  for (const [seg, v] of [['geneSeg', 'sickle'], ['treatSeg', 'iron']]){
+    await pg.click(`#${seg} [data-v="${v}"]`); await pg.waitForTimeout(250); ok(await bar() === 1, `${scheme}: ${seg} registers one change`);
+    await pg.click(`#${seg} [data-v="${seg === 'geneSeg' ? 'normal' : 'none'}"]`); await pg.waitForTimeout(250); ok(await bar() === 0, `${scheme}: ${seg} switches back`);
+  }
   await pg.click('#tValves'); await pg.waitForTimeout(250); ok(await bar() === 1, `${scheme}: failed valves register one change`);
   await pg.click('#tValves'); await pg.waitForTimeout(250); ok(await bar() === 0, `${scheme}: valves switch back`);
   for (const v of ['stand', 'walk', 'lie']){ await pg.click(`#poseSeg [data-v="${v}"]`); await pg.waitForTimeout(250); }
   ok(await bar() === 0, `${scheme}: posture cycles and returns to healthy`);
-  await setR('sTime', 60); await setR('sKTime', 20); await pg.selectOption('#aboRec', 'A+'); await pg.selectOption('#aboDon', 'B-');
+  await setR('sTime', 60); await setR('sKTime', 20); await setR('sRTime', 6); await pg.selectOption('#aboRec', 'A+'); await pg.selectOption('#aboDon', 'B-');
   ok(await bar() === 0, `${scheme}: the clocks and the blood groups are views`);
   /* blood groups */
   const fitsAll = await pg.evaluate(() => [...document.querySelectorAll('#aboTbl tr')].slice(1).map(r => [...r.querySelectorAll('td')].map(t => t.textContent)));
@@ -113,6 +121,33 @@ for (const scheme of ['light', 'dark']){
   ok(await pg.evaluate(() => /clot in the leg is likely|high venous/i.test(document.getElementById('virchMsg').textContent)), `${scheme}: a high risk is flagged`);
   await setR('sDoac', 100); const rrT = await num('tRR'); ok(rrT < rrAll / 5, `${scheme}: a blood thinner lowers it (${rrT}×)`);
   await reset();
+  /* anaemia: the patterns that tell the causes apart, after two years */
+  const an = async () => ({ hb: await num('rHb'), mcv: await num('rMcv'), ret: await num('rRet'), fer: await num('rFer'), epo: await num('rEpo'), bili: await num('rBili') });
+  await setR('sRTime', 24); const a0 = await an();
+  ok(a0.hb === 150 && a0.mcv === 90 && a0.ret < 1.5 && a0.fer > 50 && a0.bili < 15, `${scheme}: healthy red cells stay steady (Hb ${a0.hb}, MCV ${a0.mcv}, retics ${a0.ret}%, ferritin ${a0.fer})`);
+  await setR('sBleedD', 12); const aI = await an();
+  ok(aI.hb < 130 && aI.mcv < 80 && aI.fer < 15 && aI.ret < 2.5, `${scheme}: a slow bleed gives iron deficiency: small cells (${aI.mcv} fL), empty stores (${aI.fer}), few retics (${aI.ret}%), Hb ${aI.hb}`);
+  ok(await pg.evaluate(() => /iron store is empty|stores depleted/i.test(document.getElementById('anMsg').textContent)), `${scheme}: the empty iron store is flagged`);
+  const cDo2 = await num('rDo2'), cCo = await num('rCo'); ok(cCo > 5 && cDo2 < 940, `${scheme}: anaemia raises the cardiac output (${cCo}) while the oxygen delivered falls (${cDo2})`);
+  ok(await num('aHb') < 150, `${scheme}: the anaemia reaches the anatomy section's haemoglobin`);
+  await pg.click('#treatSeg [data-v="iron"]'); await pg.waitForTimeout(300); const aT = await an();
+  ok(aT.hb > aI.hb + 10 && aT.mcv > 85, `${scheme}: iron from month 12 lifts the Hb (${aI.hb} → ${aT.hb}) and the cell size (${aT.mcv})`);
+  await reset(); await setR('sRTime', 24);
+  await setR('sB12', 10); const aB = await an();
+  ok(aB.mcv > 100 && aB.ret < 2.5 && aB.hb < 120 && aB.bili > 15, `${scheme}: a lack of B12 gives large cells (${aB.mcv} fL), few retics (${aB.ret}%) and a raised bilirubin (${aB.bili})`);
+  await pg.click('#treatSeg [data-v="iron"]'); await pg.waitForTimeout(300);
+  ok(await pg.evaluate(() => /does not (fix|match)/i.test(document.getElementById('anMsg').textContent)), `${scheme}: iron for a lack of B12 is flagged as the wrong treatment`);
+  await pg.click('#treatSeg [data-v="b12"]'); await pg.waitForTimeout(300); const aBt = await an(); ok(aBt.hb > 140, `${scheme}: B12 injections cure it (${aBt.hb})`);
+  await reset(); await setR('sRTime', 24);
+  await setR('sLife', 30); const aH = await an(); ok(aH.ret > 3 && aH.bili > 21 && aH.mcv >= 85, `${scheme}: haemolysis: many retics (${aH.ret}%) and a raised bilirubin (${aH.bili})`);
+  await reset(); await setR('sRTime', 24);
+  await setR('sKidney', 15); const aK = await an(); ok(aK.hb < 120 && aK.mcv >= 85 && aK.mcv <= 95 && aK.ret < 2 && aK.epo < 30, `${scheme}: kidney disease: normocytic (${aK.mcv}), few retics (${aK.ret}%), EPO not raised (${aK.epo})`);
+  await reset(); await setR('sRTime', 24);
+  await setR('sInflam', 90); const aF = await an(); ok(aF.hb < 120 && aF.fer > 100 && aF.mcv > 80, `${scheme}: inflammation: Hb ${aF.hb} with a high ferritin (${aF.fer})`);
+  await reset(); await setR('sRTime', 24);
+  await pg.click('#geneSeg [data-v="thal"]'); await pg.waitForTimeout(300); const aTh = await an(); ok(aTh.mcv < 72 && aTh.fer > 50 && aTh.hb > 125, `${scheme}: thalassaemia trait: small cells (${aTh.mcv}) with full stores (${aTh.fer})`);
+  await pg.click('#geneSeg [data-v="sickle"]'); await pg.waitForTimeout(300); const aS = await an(); ok(aS.hb < 90 && aS.ret > 5, `${scheme}: sickle cell disease: Hb ${aS.hb}, retics ${aS.ret}%`);
+  await reset();
   /* the calf */
   await pg.click('#poseSeg [data-v="walk"]'); await setR('sSten', 70);
   const sup = await num('bSupply'); ok(sup < .9, `${scheme}: a 70% stenosis leaves the calf short on walking (${sup})`);
@@ -127,9 +162,10 @@ for (const scheme of ['light', 'dark']){
   await reset();
   ok(await bar() === 0, `${scheme}: reset clears everything`);
   /* labels and the clock */
-  for (const id of ['labA', 'labV', 'labC', 'labK', 'labT']){ await pg.click('#' + id); await pg.click('#' + id); }
+  for (const id of ['labA', 'labV', 'labC', 'labK', 'labT', 'labR']){ await pg.click('#' + id); await pg.click('#' + id); }
   await pg.click('#tPlay'); await pg.waitForTimeout(800); await pg.click('#tPlay');
   await pg.click('#kPlay'); await pg.waitForTimeout(800); await pg.click('#kPlay');
+  await pg.click('#rPlay'); await pg.waitForTimeout(800); await pg.click('#rPlay');
   for (const lv of ['ms', 'college', 'phd', 'hs']){ await pg.click(`.op-ctrls [data-v="${lv}"]`); await pg.waitForTimeout(250); }
   for (const ph of ['sleep', 'meal', 'exercise', 'rest']){ await pg.click(`.op-ctrls [data-v="${ph}"]`); await pg.waitForTimeout(400); }
   /* parts, with a stenosis so the plaque is drawn */

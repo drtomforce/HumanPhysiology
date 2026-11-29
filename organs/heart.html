@@ -4274,7 +4274,7 @@ const makeHeart = () => {
     if (ph === 3 && (was === 2 || was === 0)){
       /* mitral opening: a stenosed but still supple valve snaps open (the opening snap), sooner after A2 the higher the
          atrial pressure; a full atrium emptying fast into a big ventricle gives a third sound as filling brakes */
-      if (v === "ms") snd(t + .005, "OS", .55 + .4 * sev);
+      if (v === "ms") snd(t + .005, "OS", .4 + .3 * sev);
       else snd(t + .13, "S3", clamp((S.Pla - 15) / 9));
     }
   }
@@ -4841,7 +4841,7 @@ const HS_MODE = {
   bell:      { S1: .9, A2: .7, P2: .7, S3: 1,   S4: 1,   OS: .6, as: .8, ar: .45, ms: 1,   mr: .6 },
   diaphragm: { S1: .9, A2: 1,  P2: 1,  S3: .25, S4: .25, OS: 1,  as: 1,  ar: 1,   ms: .3,  mr: 1 }
 };
-const HS_GAP = { S1: .012, A2: .008, P2: .008, S3: .014, S4: .013, OS: .005 };
+const HS_GAP = { S1: .012, A2: .008, P2: .008, S3: .014, S4: .013, OS: .0025 };
 const hsGain = (k, site = HS.site, mode = HS.mode) => HS_GAIN[site][k] * HS_MODE[mode][k];
 /* the envelope of one sound τ seconds after it starts (S1 has its mitral and tricuspid parts 22 ms apart) */
 function hsEnv(k, tau){
@@ -5005,8 +5005,8 @@ function hsEngine(){
     let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const buf = (dur, f) => { const b = ac.createBuffer(1, Math.ceil(dur * sr), sr), d = b.getChannelData(0); f(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); if (m) for (let i = 0; i < d.length; i++) d[i] /= m; return b; };
     const thud = (k, fs, as, noise) => buf(.2, d => { let lp = 0; for (let i = 0; i < d.length; i++){ const t = i / sr, e = hsEnv(k, t); lp += (rnd() * 2 - 1 - lp) * .06; let v = noise * lp; for (let j = 0; j < fs.length; j++) v += as[j] * Math.sin(2 * Math.PI * fs[j] * t + j); d[i] = e * v; } });
-    const B = { S1: thud("S1", [58, 116, 175], [1, .5, .16], .35), A2: thud("A2", [95, 190, 300], [1, .6, .3], .5), P2: thud("P2", [85, 170, 270], [1, .55, .25], .5),
-      S3: thud("S3", [38, 76], [1, .45], .3), S4: thud("S4", [34, 68], [1, .4], .3), OS: thud("OS", [240, 480], [1, .45], .4) };
+    const B = { S1: thud("S1", [58, 116, 175], [1, .5, .16], .35), A2: thud("A2", [95, 190, 290], [1, .5, .18], .35), P2: thud("P2", [85, 170, 260], [1, .45, .15], .35),
+      S3: thud("S3", [38, 76], [1, .45], .3), S4: thud("S4", [34, 68], [1, .4], .3), OS: thud("OS", [420, 840], [.7, .3], 1) };
     const white = buf(2, d => { for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; });
     const master = ac.createGain(); master.gain.value = 0;
     const tube = ac.createBiquadFilter(); tube.type = "lowpass"; tube.frequency.value = 1100; tube.Q.value = .6;

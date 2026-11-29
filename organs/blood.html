@@ -583,7 +583,7 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="fig-tools" id="circTools"></div>
-        <svg id="loopFig" data-export-name="The baroreflex" viewBox="0 0 640 420" role="img" aria-label="A person standing, with blood sinking into the legs, a tank showing the blood left in the chest, and the reflex loop: pressure sensors in the neck and chest tell the brainstem, which speeds the heart, tightens the arterioles and squeezes the veins, while the kidney's renin acts more slowly"></svg>
+        <svg id="loopFig" data-export-name="The baroreflex" viewBox="0 0 640 420" role="img" aria-label="A person standing, with blood sinking into the legs, a tank showing the blood that is not pooled in the legs, and the reflex loop: pressure sensors in the neck and chest tell the brainstem, which speeds the heart, tightens the arterioles and squeezes the veins, while the kidney's renin acts more slowly"></svg>
       </div>
       <aside class="side">
         <div class="panel">
@@ -597,10 +597,10 @@ canvas.trace{ display:block; width:100%; }
     </div>
     <div class="sec-grid" style="margin-top:20px">
       <div class="panel fig">
-        <h3>Eleven minutes: a minute lying, then standing</h3>
+        <h3>Ten minutes: a minute lying, then standing</h3>
         <div class="clock"><button type="button" class="btn ghost" id="tPlay" aria-pressed="false">Stand up and play</button></div>
         <div class="sliders" id="cTime" style="margin-top:8px"></div>
-        <canvas class="trace" id="orthoChart" data-export-name="Standing up over eleven minutes" height="460" aria-label="Heart rate, blood pressure (systolic, mean and diastolic) and blood pumped each beat from one minute lying to nine minutes after standing up, with the healthy person dashed and the chosen moment marked"></canvas>
+        <canvas class="trace" id="orthoChart" data-export-name="Standing up over ten minutes" height="460" aria-label="Heart rate, blood pressure (systolic, mean and diastolic) and blood pumped each beat from one minute lying to nine minutes after standing up, with the healthy person dashed and the chosen moment marked"></canvas>
         <div class="legend"><span><i style="--c:var(--rate)"></i>Heart rate</span><span><i style="--c:var(--artery)"></i>Systolic</span><span><i style="--c:var(--artery-d)"></i>Mean</span><span><i style="--c:var(--vein)"></i>Diastolic</span><span><i style="--c:var(--rbc)"></i>Blood per beat</span><span><i class="sq" style="--c:var(--night)"></i>Standing</span><span><i class="dash" style="--c:var(--line-strong)"></i>Healthy</span></div>
       </div>
       <aside class="side">
@@ -765,7 +765,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "Blood flows because the pressure at one end is higher than at the other. Here is one calf. Make an arteriole wider or narrow an artery with a plaque, stand up, walk, and watch how much blood arrives and how much water leaks into the ankle.",
     "hs": "Flow equals the pressure drop divided by the resistance. Resistance is dominated by the arterioles, because it grows with the fourth power of narrowing. Water also leaks out of capillaries all the time, and the lymph vessels drain it. When the leak outruns the drain, the ankle swells.",
     "college": "This is a three-part model of a calf. (1) A resistor chain, artery, stenosis, arteriole, capillary and vein, whose resistance rises with the fourth power of narrowing (Poiseuille) and with viscosity. (2) Gravity: standing adds about 80 mmHg to the pressure in the calf's arteries and veins alike, and the calf's pump and valves bring the venous pressure back down when you walk. (3) Starling forces along the capillary, with a lymphatic drain that increases as the tissue pressure rises.",
-    "phd": "Resistances are in series (R = Σ), each arteriole's R ∝ μ/r⁴ with μ following the haematocrit (a phenomenological exp(2.4 × (Hct − 0.44)) with exponent 0.6 for the microcirculation, after the Fåhraeus–Lindqvist effect). The capillary exchange is the revised Starling principle: the opposing oncotic pressure is the difference between plasma and the subglycocalyx space, with the reflection coefficient falling in a leaky endothelium, so filtration is largely steady-state rather than reabsorbed (Levick & Michel 2010). The lymph drain is linear in interstitial pressure and falls with a high central venous pressure that opposes lymph return. The model is calibrated to a 90/15/35 mmHg profile, not fitted to patient data."
+    "phd": "Resistances are in series (R = Σ), each arteriole's R ∝ μ/r⁴ with μ following the haematocrit (a phenomenological exp(2.4 × (Hct − 0.44)) with exponent 0.6 for the microcirculation, after the Fåhraeus–Lindqvist effect). The capillary exchange is the revised Starling principle: the opposing oncotic pressure is the difference between plasma and the subglycocalyx space, with the reflection coefficient falling in a leaky endothelium, so filtration is largely steady-state rather than reabsorbed (Levick & Michel 2010). The lymph drain is linear in interstitial pressure and falls with a high central venous pressure that opposes lymph return. At rest, the arterioles behind a plaque widen (autoregulation) to keep the flow they would have without it, until they are as open as in walking. The model is calibrated to a 90/15/35 mmHg profile, not fitted to patient data."
    },
    "hint": "Tap the narrowing, an arteriole, the capillary, a vein valve or the lymph vessel.",
    "starlingNote": {
@@ -782,20 +782,20 @@ canvas.trace{ display:block; width:100%; }
    "intro": {
     "ms": "When you stand up, about half a litre of blood sinks into your legs. Sensors in your neck notice the drop in pressure and tell your heart to beat faster and your vessels to squeeze, all within seconds. Lose some blood, or the sensors, and it goes wrong.",
     "hs": "Standing pools blood in the leg veins, so less returns to the heart, the heart pumps less per beat and the pressure falls. Pressure sensors (baroreceptors) in the neck and the aorta send the news to the brainstem, which raises the heart rate and tightens the vessels. Bleeding, anaemia and nerve damage change how well this works.",
-    "college": "The model runs a minute lying and then ten standing. Venous return depends on the blood volume that is left in the central circulation (about the third power), and stroke volume falls with it; the reflex adds heart rate and force quickly (seconds) and tightens veins and arterioles more slowly (tens of seconds), shifting blood back to the heart. Haemoglobin sets how much oxygen each litre carries, and the viscosity: so anaemia raises the cardiac output while the oxygen delivery still falls.",
-    "phd": "A lumped model: stroke volume ∝ (central volume / V₀)^3.3, mean arterial pressure = cardiac output × resistance, resistance scaled by viscosity^0.6 and by the sympathetic drive; the reflex is a first-order lag (τ ≈ 3 s for the heart, 10 s for the vessels) driven by the error from a mean pressure set point, with the vagal limb weaker than the sympathetic. Postural pooling is 650 mL with a time constant of 8 s plus a slower 320 mL over several minutes (transcapillary filtration), values chosen to match the 500–800 mL shifts of Rowell (1993). Hydrostatic physiology and shock classes follow Guyton & Hall (14th ed.) and the ATLS classification; this is a teaching model, not a simulator of any person."
+    "college": "The model runs a minute lying and then nine standing. Venous return depends on the blood volume that is left in the central circulation (about its 2.5th power), and stroke volume falls with it; the reflex adds heart rate and force quickly (seconds) and tightens veins and arterioles more slowly (tens of seconds), shifting blood back to the heart. Haemoglobin sets how much oxygen each litre carries, and the viscosity: so anaemia raises the cardiac output while the oxygen delivery still falls.",
+    "phd": "A lumped model: stroke volume ∝ (central volume / V₀)^2.5, falling further above 75 bpm as filling time shortens, mean arterial pressure = cardiac output × resistance, resistance scaled by viscosity^0.6 and by the sympathetic drive; the reflex is a first-order lag (τ ≈ 3 s for the heart, 10 s for the vessels) driven by the error from a mean pressure set point, with the vagal limb weaker than the sympathetic. Postural pooling is 650 mL with a time constant of 8 s plus a slower 320 mL over several minutes (transcapillary filtration), values chosen to match the 500–800 mL shifts of Rowell (1993). Hydrostatic physiology and shock classes follow Guyton & Hall (14th ed.) and the ATLS classification; this is a teaching model, not a simulator of any person."
    },
    "hint": "Tap a box in the reflex loop, or the legs.",
    "lossNote": {
     "ms": "Each dot is a different amount of blood lost. The pulse climbs first and the pressure holds, and then it collapses.",
     "hs": "The shaded bands are the four classes of blood loss. The pulse speeds up early. The pressure holds until a lot of blood is gone, and then it falls fast, so a normal pressure does not mean all is well.",
     "college": "The classes are those of ATLS: I under 15% (750 mL), II 15–30%, III 30–40% and IV over 40%. Each point is a full run of the model at that loss, lying and after four minutes standing, with your other settings.",
-    "phd": "Each point re-runs the model to steady state; the collapse above about 2 L of loss on standing is the point where the reflex has no reserve in heart rate or vessel tone (heart rate and drive saturate). The model is not fitted to patient data."
+    "phd": "Each point re-runs the model to steady state; the pressure on standing collapses above about 1.5 L of loss, and lying above about 2 L, where the reflex has no reserve left in heart rate or vessel tone (heart rate and drive saturate, and a fast heart fills less). The model is not fitted to patient data."
    },
    "aboNote": {
     "ms": "Your blood group is set by sugars on your red cells. If you are given the wrong group, antibodies in your blood attack the new cells. Pick a person and a donor to check.",
     "hs": "Red cells carry A and/or B markers (or none, in group O). People have antibodies against the markers they lack. So group O red cells can go to anyone, and group AB people can receive any group. Rh-negative people should not get Rh-positive cells.",
-    "college": "Anti-A and anti-B IgM are present from infancy, so an ABO mismatch can cause an immediate haemolytic reaction. For red cells, O is the universal donor and AB the universal recipient. Rh-negative recipients, especially women who may become pregnant, are given Rh-negative cells to avoid sensitisation to D.",
+    "college": "Anti-A and anti-B IgM appear in the first months of life and are present in every adult who lacks the antigen, so an ABO mismatch can cause an immediate haemolytic reaction. For red cells, O is the universal donor and AB the universal recipient. Rh-negative recipients, especially women who may become pregnant, are given Rh-negative cells to avoid sensitisation to D.",
     "phd": "ABO antigens are carbohydrate structures; the reaction in mismatch is complement-mediated intravascular haemolysis. For plasma the rule reverses: AB plasma is the universal donor. A group-and-screen and crossmatch are done before every transfusion (Guyton & Hall 14th ed.)."
    }
   },
@@ -828,7 +828,7 @@ canvas.trace{ display:block; width:100%; }
     "college": "Class II haemorrhage"
    },
    "ms": "The pulse is fast and the pressure holds up. Standing up makes it worse.",
-   "hs": "The heart rate is over 100 and the pulse pressure narrows, but the systolic pressure holds. Standing up gives a big rise in pulse.",
+   "hs": "The pulse rises, to over 100 towards the top of this class, and the pulse pressure narrows, but the systolic pressure holds. Standing up gives a big rise in pulse.",
    "college": "750–1,500 mL: tachycardia, narrowed pulse pressure, a fall in urine output, a normal systolic pressure lying.",
    "phd": "Class II: the baroreflex holds the pressure at the cost of a fast heart rate."
   },
@@ -839,7 +839,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "ms": "This is serious. The pressure falls, the pulse is fast, and the person is anxious and pale. They need blood now.",
    "hs": "The heart rate is above 120 and the pressure is falling, with confusion and cold skin.",
-   "college": "1,500–2,000 mL: marked tachycardia, hypotension on standing and sometimes lying; transfusion is needed.",
+   "college": "1,500–2,000 mL: marked tachycardia, a systolic pressure starting to fall lying and hypotension on standing; transfusion is needed.",
    "phd": "Class III: compensation is failing, with a falling pressure."
   },
   "sIV": {
@@ -962,7 +962,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The heart is the pump. Each beat squeezes blood into the big artery, and between beats it fills again from the veins.",
    "hs": "The right side of the heart pumps blood to the lungs and the left side pumps it round the rest of the body. At rest the left side pushes out about 70 mL a beat, around 5 litres a minute.",
    "college": "Cardiac output is heart rate × stroke volume, about 70 bpm × 70 mL ≈ 5 L/min at rest. Stroke volume depends on how much blood fills the heart (preload), so anything that lowers venous return, standing or bleeding, lowers the output unless the heart rate rises to make up for it.",
-   "phd": "Stroke volume follows end-diastolic volume through the Frank–Starling mechanism and falls with an inadequate filling time at fast rates; the model here uses an approximately third-power dependence on central blood volume with a small fall above 95 bpm. See the heart page for the beat itself."
+   "phd": "Stroke volume follows end-diastolic volume through the Frank–Starling mechanism and falls with an inadequate filling time at fast rates; the model here uses a 2.5th-power dependence on central blood volume and a fall above 75 bpm, which caps how much a fast heart rate can make up for a small volume. See the heart page for the beat itself."
   },
   "artery": {
    "name": "Artery",
@@ -1012,7 +1012,7 @@ canvas.trace{ display:block; width:100%; }
    ],
    "ms": "Capillaries are the thinnest vessels, so thin that red cells pass through one at a time. This is where oxygen and food leave the blood and carbon dioxide and waste enter it.",
    "hs": "A capillary wall is a single layer of cells. Oxygen, glucose and water cross it, and the blood moves slowly so there is time to swap. Pressure pushes water out at the start, and the proteins in the plasma (mostly albumin) pull it back at the end.",
-   "college": "In the capillaries the mean pressure falls from about 35 to 15 mmHg while the oncotic pressure, from plasma proteins, is about 25–28 mmHg, so filtration is greater near the arteriole and absorption near the venule. In most tissues, a little fluid is filtered net all along, and the lymph returns it to the blood.",
+   "college": "In the capillaries the mean pressure falls from about 35 to 15 mmHg while the oncotic pressure, from plasma proteins, is about 25–28 mmHg, so the outward push is greatest near the arteriole. The old picture had the fluid taken back near the venule, but in most tissues a little fluid is filtered all along the capillary, and the lymph returns it to the blood (the revised Starling principle).",
    "phd": "Under the revised Starling principle the effective oncotic pressure is that across the endothelial glycocalyx, which is smaller than the whole plasma–interstitial difference, so reabsorption is not sustained in most capillary beds (Levick & Michel 2010). Red cells (8 µm across) deform to pass capillaries 5–6 µm wide, and the capillary haematocrit is lower than the large-vessel haematocrit."
   },
   "venule": {
@@ -1511,7 +1511,7 @@ canvas.trace{ display:block; width:100%; }
     },
     "ms": "A healthy donor has just given about half a litre.",
     "hs": "One donation: about 10% of the blood volume.",
-    "college": "A 500 mL donation: heart rate up a little lying and more on standing.",
+    "college": "A 470 mL donation: heart rate up a little lying and more on standing.",
     "phd": "A donation of 470 mL is about 9% of the blood volume (class I)."
    },
    {
@@ -1706,7 +1706,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Yes. Her heart beats faster and her vessels tighten to keep the pressure up, so the pressure barely falls. The pulse gives it away.",
-      "college": "Correct: the baroreflex raises heart rate and tone; stroke volume has fallen by almost half, but the mean pressure is nearly maintained. Heart rate and a narrowed pulse pressure are the signs."
+      "college": "Correct: the baroreflex raises heart rate and tone; stroke volume has fallen by about 40%, but the mean pressure is nearly maintained. Heart rate and a narrowed pulse pressure are the signs."
      }
     },
     {
@@ -1730,7 +1730,7 @@ canvas.trace{ display:block; width:100%; }
     "cHrL": "up",
     "cSbpL": "down"
    },
-   "deeper": "In the ATLS classification, a loss of 15–30% of the blood volume (class II) typically gives a heart rate above 100, a normal systolic pressure and a narrowed pulse pressure, because the baroreflex raises tone and heart rate as the stroke volume falls. The pressure is a late sign: the fall comes at 30–40% (class III) when compensation fails, and the pulse can be blunted by β-blockers, athletic training or age, so a normal pressure must not reassure (Guyton & Hall 14th ed.; Rowell 1993).",
+   "deeper": "In the ATLS classification, a loss of 15–30% of the blood volume (class II) gives a normal or slightly raised heart rate (over 100 towards the top of the class), a normal systolic pressure and a narrowed pulse pressure, because the baroreflex raises tone and heart rate as the stroke volume falls. The pressure is a late sign: it starts to fall at 30–40% (class III) and collapses beyond 40% (class IV) as compensation fails, and the pulse can be blunted by β-blockers, athletic training or age, so a normal pressure must not reassure (Guyton & Hall 14th ed.; Rowell 1993).",
    "sources": [
     "guyton14",
     "rowell1993"
@@ -1764,7 +1764,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Not at this stage. Sitting, his calf is only a little short; the cramp comes with walking. Pain at rest would need a much tighter artery.",
-      "college": "Not at 70%: at rest the supply is only modestly reduced; rest pain appears with an 85–90% narrowing."
+      "college": "Not at 70%: at rest the arterioles below the narrowing widen and keep the supply normal; rest pain appears with an 85–90% narrowing."
      }
     },
     {
@@ -3994,19 +3994,19 @@ const wrapH = h => ((h % 24) + 24) % 24;
 
 /* =========================================================================
    THE MODELS
-   circ(): the circulation over eleven minutes (a minute lying, then standing) with the
+   circ(): the circulation over ten minutes (a minute lying, then nine standing) with the
            baroreflex; bed(): the pressure, flow and leak through one calf.
    Both read one set of settings (P). Values are typical for an adult and simplified for teaching.
    ========================================================================= */
 const DEFAULTS = { loss: 0, hb: 150, baro: 100, tone: 100, age: 35, tx: 0, rad: 100, sten: 0, alb: 40, leak: 0, lymph: 100, rap: 3, pose: "lie", valves: true };
 const BV0 = 5000, HB0 = 150, SV0 = 80, HR0 = 60, MAP0 = 86, UNIT_ML = 280, UNIT_HB = 58;
-const T0 = -60, ERRD = 6;
+const T0 = -60, ERRD = 14, VRES = 500;
 const visc = hct => Math.exp(2.4 * (hct - .44));
 const O2CAP = 1.34 * .975;                          /* mL O₂ per g of haemoglobin */
 /* ---------- the circulation: blood volume, the baroreflex and standing up ----------
    Lying for a minute, then standing at t = 0. One state: sympathetic drive to the heart (s, fast)
    and to the veins and arterioles (sT, slow). Stroke volume follows the blood that fills the heart
-   (venous return, ~ volume^3.3, less in a fast heart); the arteries' pressure is cardiac output ×
+   (venous return, ~ volume^2.5, less in a fast heart that has less time to fill); the arteries' pressure is cardiac output ×
    resistance; the reflex pushes the drive up as mean pressure falls under its set point. */
 function circ(p, opt = {}){
   const T1 = opt.t1 || 540;
@@ -4019,15 +4019,15 @@ function circ(p, opt = {}){
   let s = 0, sT = 0;
   const step = t => {
     const pool = t > 0 ? 650 * (1 - Math.exp(-t / 8)) + 320 * (1 - Math.exp(-t / 400)) : 0;
-    const vc = (BV - pool + 700 * Math.max(0, sT)) / BV0;
-    const hr = Math.min(195, Math.max(35, HR0 * (1 + (s > 0 ? 1.6 : .45) * s)));
-    const fill = Math.pow(Math.min(1.3, Math.max(.2, vc)), 3.3) * (1 - .0035 * Math.max(0, hr - 95));
+    const vc = (BV - pool + VRES * Math.max(0, sT)) / BV0;
+    const hr = Math.min(195, Math.max(35, HR0 * (1 + (s > 0 ? 1.5 : .45) * s)));
+    const fill = Math.pow(Math.min(1.3, Math.max(.2, vc)), 2.5) * (1 - .0065 * Math.max(0, hr - 75));
     const sv = SV0 * fill * (1 + .22 * Math.max(0, s)), co = hr * sv / 1000;
-    const tpr = tpr0 * (p.tone / 100) * Math.pow(visc(hct), .6) * Math.pow(ca / ca0, .3) * (1 + .9 * sT);
+    const tpr = tpr0 * (p.tone / 100) * Math.pow(visc(hct), .6) * Math.pow(ca / ca0, .3) * (1 + .5 * sT);
     const map = co * tpr, err = (setp - map) / ERRD, target = Math.min(1, Math.max(-.5, G * err));
     s += (target - s) * dt / 3; sT += (target - sT) * dt / 10;
     const pp = Math.pow(sv / SV0, .7) * 44 * stiff * (1 + .15 * Math.max(0, s));
-    return { hr, sv, co, map, sbp: map + 2 / 3 * pp, dbp: map - pp / 3, drive: s, pool, vol: BV - pool + 700 * Math.max(0, sT) };
+    return { hr, sv, co, map, sbp: map + 2 / 3 * pp, dbp: map - pp / 3, drive: s, pool, vol: BV - pool + VRES * Math.max(0, sT) };
   };
   for (let i = 0; i < (opt.settle || 4000); i++) step(T0);
   const o = { t: [], hr: [], sv: [], co: [], map: [], sbp: [], dbp: [], drive: [], pool: [], vol: [] };
@@ -4043,11 +4043,20 @@ const R0 = { art: 5, sten: .18, aol: 50, cap: 20, ven: 12 }, H_CALF = 80, NEED =
 let J0n = 1e9, Q0 = 1;
 function bed(p, map = MAP0, hct = .44, ca = O2CAP * HB0){
   const mu = Math.pow(visc(hct), .6), standing = p.pose !== "lie";
-  const r = p.rad / 100 * (p.pose === "stand" ? .9 : 1) * (p.pose === "walk" ? 1.9 : 1);
-  const R = { art: R0.art * mu, sten: R0.sten / Math.pow(1 - p.sten / 100, 4) * mu, aol: R0.aol / Math.pow(r, 4) * mu, cap: R0.cap * mu, ven: R0.ven * mu };
+  const r0 = p.rad / 100 * (p.pose === "stand" ? .9 : 1) * (p.pose === "walk" ? 1.9 : 1), rMax = 1.9 * p.rad / 100;
   const hyd = standing ? H_CALF : 0, venF = p.pose === "stand" ? 1 : p.pose === "walk" ? (p.valves ? .3 : .85) : 0;
   const pIn = map + hyd, pOut = p.rap + hyd * venF;
-  const q = (pIn - pOut) / (R.art + R.sten + R.aol + R.cap + R.ven);
+  const Rof = (r, sten) => ({ art: R0.art * mu, sten: R0.sten / Math.pow(1 - sten / 100, 4) * mu, aol: R0.aol / Math.pow(r, 4) * mu, cap: R0.cap * mu, ven: R0.ven * mu });
+  const sum = R => R.art + R.sten + R.aol + R.cap + R.ven;
+  /* autoregulation: behind a plaque the arterioles widen to keep the flow they would have without it,
+     until they are fully open (as in walking); so a stenosis costs nothing at rest until it is severe */
+  let r = r0;
+  if (p.sten > 0 && r0 < rMax){
+    const aolWant = sum(Rof(r0, 0)) - (sum(Rof(r0, p.sten)) - R0.aol / Math.pow(r0, 4) * mu);
+    r = aolWant > 0 ? Math.min(rMax, Math.pow(R0.aol * mu / aolWant, .25)) : rMax;
+  }
+  const R = Rof(r, p.sten);
+  const q = (pIn - pOut) / sum(R);
   const p1 = pIn - q * R.art, p2 = p1 - q * R.sten, pa = p2 - q * R.aol, pv = pa - q * R.cap;
   const piP = 7 + 18 * p.alb / 40, piG = .3 * piP, sig = .9 - .6 * p.leak / 100;
   const kf = (1 + 3 * p.leak / 100) * (standing ? .6 : 1), opp = sig * (piP - piG);
@@ -4409,7 +4418,7 @@ function buildLoop(){
   /* the blood that has sunk into the legs */
   cDyn.pool = el("rect", { x: 70, y: 370, width: 80, height: 0, fill: C("--pool"), opacity: .85, "clip-path": "url(#legClip)", "data-part": "reservoir" }, g);
   cDyn.heart = el("path", { d: "M96 130 C96 118 110 118 110 128 C110 118 124 118 124 130 C124 142 112 150 110 154 C108 150 96 142 96 130 Z", fill: C("--rbc"), stroke: C("--artery-d"), "stroke-width": 1.4, "data-part": "heartA" }, g);
-  /* a tank for the blood that is left in the chest and head */
+  /* a tank for the blood that is not pooled in the legs (the whole volume less what has sunk there) */
   el("rect", { x: 176, y: 70, width: 34, height: 280, rx: 8, fill: "none", stroke: C("--line-strong"), "stroke-width": 1.6 }, g);
   cDyn.tank = el("rect", { x: 178, y: 350, width: 30, height: 0, rx: 6, fill: C("--rbc"), opacity: .8 }, g);
   el("rect", { x: 170, y: 64, width: 46, height: 292, fill: "transparent", "data-part": "bvol" }, g);
@@ -4429,7 +4438,7 @@ function buildLoop(){
   note(g, 354, 124, "signal", "start", "g-label sm");
   cDyn.hrT = note(g, 550, 82 + 28, "", "middle", "g-label in halo"); cDyn.bpT = note(g, 347, 112 - 4, "", "start", "g-label in halo");
   cDyn.bvT = note(g, 193, 372, "", "middle", "g-label in halo");
-  note(g, 193, 56, "Central blood", "middle", "g-label sm halo");
+  note(g, 193, 56, "Not in the legs", "middle", "g-label sm halo");
   note(g, 110, 392, "Legs", "middle", "g-label sm halo");
   cDyn.clock = note(g, 110, 22, "", "middle", "g-label in halo");
 }
@@ -4562,7 +4571,7 @@ tPlay.addEventListener("click", () => { V.play = !V.play; if (V.play && V.t >= 5
 
 readouts("#anatRO", [["aBp", "Blood pressure now"], ["aHr", "Pulse now"], ["aHct", "Haematocrit"], ["aHb", "Haemoglobin"], ["aCo", "Cardiac output"], ["aBv", "Blood volume"]]);
 readouts("#vesRO", [["bQ", "Calf blood flow"], ["bPc", "Capillary pressure, start"], ["bDist", "Pressure past the narrowing"], ["bVen", "Pressure in the ankle vein"], ["bFilt", "Water leaving the capillaries"], ["bPi", "Pressure in the tissue"], ["bSwell", "Ankle swelling"], ["bSupply", "Blood supply ÷ need"]]);
-readouts("#cRO", [["cHrL", "Pulse lying"], ["cSbpL", "Systolic pressure lying"], ["cHrS", "Pulse at this moment"], ["cSbpS", "Systolic at this moment"], ["cSv", "Blood per beat at this moment"], ["cCo", "Cardiac output lying"], ["cDo2", "Oxygen delivered lying"], ["cVol", "Blood in the chest at this moment"]]);
+readouts("#cRO", [["cHrL", "Pulse lying"], ["cSbpL", "Systolic pressure lying"], ["cHrS", "Pulse at this moment"], ["cSbpS", "Systolic at this moment"], ["cSv", "Blood per beat at this moment"], ["cCo", "Cardiac output lying"], ["cDo2", "Oxygen delivered lying"], ["cVol", "Blood not pooled in the legs"]]);
 
 /* the blood groups */
 const GROUPS = ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
@@ -4718,7 +4727,7 @@ O.exportData(() => {
   ["Artery", "After the narrowing", "Capillary start", "Capillary end", "Ankle vein"].forEach((n, k) => bedT.push([n, f0(B.p[k + 1]), f0(RB.p[k + 1])]));
   sweep().forEach(s => lossT.push([s.l, f0(s.hrL), f0(s.hrS), f0(s.sbpL), f0(s.sbpS)]));
   return [
-    { name: "Standing up over eleven minutes", columns: ["Seconds since standing (s)", "Heart rate (bpm)", "Systolic pressure (mmHg)", "Diastolic pressure (mmHg)", "Stroke volume (mL)", "Cardiac output (L/min)", "Blood in the chest (mL)", "Healthy heart rate (bpm)", "Healthy systolic pressure (mmHg)"], rows: ortho },
+    { name: "Standing up over ten minutes", columns: ["Seconds since standing (s)", "Heart rate (bpm)", "Systolic pressure (mmHg)", "Diastolic pressure (mmHg)", "Stroke volume (mL)", "Cardiac output (L/min)", "Blood not pooled in the legs (mL)", "Healthy heart rate (bpm)", "Healthy systolic pressure (mmHg)"], rows: ortho },
     { name: "Pressure along the leg", columns: ["Station", "This person (mmHg)", "Healthy (mmHg)"], rows: bedT },
     { name: "Blood lost against heart rate and pressure", columns: ["Blood lost (mL)", "Heart rate lying (bpm)", "Heart rate standing (bpm)", "Systolic lying (mmHg)", "Systolic standing (mmHg)"], rows: lossT }
   ];

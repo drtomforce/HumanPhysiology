@@ -626,6 +626,86 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <!-- CLOTTING -->
+  <section class="sec wrap" id="clotting" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.clotting.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="cutTools"></div>
+        <svg id="cutFig" data-export-name="A cut in a vessel wall" viewBox="0 0 640 330" role="img" aria-label="A blood vessel with a cut in its wall: platelets gather in the gap and build a plug, fibrin threads weave across it and make it firm, and the blood escaping into the tissue slows and stops as time passes"></svg>
+        <div class="legend"><span><i class="dot" style="--c:var(--rbc)"></i>Red cells</span><span><i class="dot" style="--c:var(--rate)"></i>Platelets</span><span><i class="dash" style="--c:var(--ink)"></i>Fibrin threads</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change the clotting</h3>
+          <div class="sliders" id="clotSliders"></div>
+          <div class="btn-row" id="clotBtns"></div>
+          <div class="readouts" id="clotRO"></div>
+          <div id="clotMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector></div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>The chain of clotting</h3>
+        <svg id="cascFig" data-export-name="The chain of clotting" viewBox="0 0 666 310" role="img" aria-label="The chain of clotting as seven boxes: tissue factor and factor VIIa, and factors VIII, IX and XI, both feed thrombin; thrombin makes the fibrin mesh and the platelet plug; antithrombin and blood thinners brake thrombin; plasmin dissolves the fibrin later. A bar in each box shows how well that step works with the chosen settings"></svg>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the chain</h3>
+          <p class="prose small" data-text="sections.clotting.chainNote"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Thirty minutes after the cut</h3>
+        <div class="clock"><button type="button" class="btn ghost" id="kPlay" aria-pressed="false">Make a cut and play</button></div>
+        <div class="sliders" id="kTime" style="margin-top:8px"></div>
+        <canvas class="trace" id="clotChart" data-export-name="Thrombin and blood lost after a cut" height="440" aria-label="Above, the thrombin made in the 30 minutes after a cut as a share of the healthy peak; below, the blood lost from the cut in millilitres, with the healthy curves dashed and the chosen moment marked"></canvas>
+        <div class="legend"><span><i style="--c:var(--rbc)"></i>Thrombin</span><span><i style="--c:var(--artery)"></i>Blood lost</span><span><i class="dash" style="--c:var(--line-strong)"></i>Healthy</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the curves</h3>
+          <p class="prose small" data-text="sections.clotting.clotNote"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <div class="fig-tools" id="veinTools"></div>
+        <svg id="veinFig" data-export-name="A clot in a calf vein" viewBox="0 0 640 300" role="img" aria-label="A calf vein seen from the side, with valves, red cells flowing slower when the flow is slow, a clot forming in a valve pocket that grows with the risk, signs of injury on the wall, and an arrow towards the heart and lungs along which a piece of the clot can travel"></svg>
+        <div class="legend"><span><i class="dot" style="--c:var(--rbc-v)"></i>Blood in the vein</span><span><i class="sq" style="--c:var(--rbc-v)"></i>Clot</span><span><i class="dot" style="--c:var(--warn)"></i>Wall injury</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>A clot in the wrong place</h3>
+          <div class="sliders" id="virchSliders"></div>
+          <div class="readouts" id="virchRO"></div>
+          <div id="virchMsg"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>How the three causes add up</h3>
+        <canvas class="trace" id="virchChart" data-export-name="Risk of a clot in a leg vein" height="300" aria-label="Bars for the risk of a clot in a leg vein compared with a healthy person: from slow flow, from blood that clots too easily, from vein wall injury, from all three together and after treatment, with the healthy value of 1 dashed"></canvas>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the bars</h3>
+          <p class="prose small" data-text="sections.clotting.virchNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- BODY SYSTEMS LENS -->
   <section class="sec wrap" id="systems" data-section>
     <div class="sec-head">
@@ -649,7 +729,7 @@ canvas.trace{ display:block; width:100%; }
  "name": "Blood & vessels",
  "mainTopic": "blood",
  "kicker": "Organ deep dive",
- "blurb": "Blood and the tubes that carry it. Follow red cells round the circulation, narrow an artery in a leg and watch the calf run short of blood, see why ankles swell, stand up after losing a litre, and give the wrong blood group.",
+ "blurb": "Blood and the tubes that carry it. Follow red cells round the circulation, narrow an artery in a leg and watch the calf run short of blood, see why ankles swell, stand up after losing a litre, make a cut and watch it clot (or not), see how a clot forms in a leg vein, and give the wrong blood group.",
  "stats": [
   {
    "id": "bp",
@@ -799,6 +879,36 @@ canvas.trace{ display:block; width:100%; }
     "phd": "ABO antigens are carbohydrate structures; the reaction in mismatch is complement-mediated intravascular haemolysis. For plasma the rule reverses: AB plasma is the universal donor. A group-and-screen and crossmatch are done before every transfusion (Guyton & Hall 14th ed.)."
    }
   },
+  "clotting": {
+   "nav": "Clotting",
+   "kicker": "How it works 3",
+   "title": "A cut, a clot and a clot in the wrong place",
+   "intro": {
+    "ms": "When a blood vessel is cut, your blood turns from a liquid into a plug, in minutes. First tiny platelets clump over the hole. Then a chain of helper proteins makes sticky threads that turn the plug into a clot. Change the helpers and watch what happens to a cut. Then see what happens when a clot forms where it should not.",
+    "hs": "Stopping a bleed (haemostasis) has two stages: platelets plug the hole, and a chain of clotting proteins makes fibrin threads that make the plug firm. Take away platelets, a clotting factor or fibrinogen, or add a blood thinner, and the cut bleeds for longer. The second half of this section goes the other way: a clot that forms inside an unhurt vein, and how slow flow, easily clotting blood and a damaged wall add up.",
+    "college": "This section has two models. The first is a standard deep cut that loses 25 mL a minute with no clotting at all. A platelet plug forms first, with a size and speed that follow the platelet count and function, and then thrombin is made (started by the vitamin K factors, amplified by factor VIII, and cut by drugs or too few platelets) and fibrin makes the clot firm. The second is the relative risk of a clot in a leg vein from Virchow's triad: slow flow, a raised clotting tendency and injury to the wall. The risks multiply.",
+    "phd": "Haemostasis is modelled in the cell-based picture (initiation on tissue factor-bearing cells, amplification and propagation on the platelet surface; Hoffman & Monroe 2001), reduced to a few shapes: a primary plug whose maximum and rate follow platelet count and function, a thrombin curve with lag, peak and decay, and a fibrin seal set by thrombin and fibrinogen. The INR, aPTT and bleeding time are computed from the same factors. The venous clot risk is the product of three illustrative multipliers, reduced by the thrombin peak and by platelet function (Heit 2015). These are teaching curves, not fitted to patients."
+   },
+   "hint": "Tap the cut, the platelet plug, the fibrin threads, a box of the chain, or the clot in the vein.",
+   "chainNote": {
+    "ms": "Each box is one step of the chain. The coloured bar shows how well that step is working now. When a bar is low, the steps after it suffer too. The red lines with no arrowhead are brakes.",
+    "hs": "The chain starts at the top left with the cut, grows through the amplifying step, and ends in the fibrin mesh and the platelet plug. The bars show how well each step works with your settings: a drop in the first two boxes lowers the thrombin box, and a drop in thrombin lowers the fibrin box. The brakes box shows how much of the chain a blood thinner takes away, and the plasmin box shows the clot-dissolving system, which tranexamic acid turns down.",
+    "college": "The boxes follow the cell-based model: initiation (tissue factor and factor VIIa, with the vitamin K factors), amplification and propagation (factors VIII, IX and XI and the platelet surface), and thrombin, which feeds back on both and makes fibrin and activates the platelets. The bars are the model's own terms: vitamin K factors, the amplification term 0.15 + 0.85 × (VIII/100)^0.6, the thrombin peak, clot strength, the plug size, the drug effect and plasmin activity.",
+    "phd": "The level in each box is the corresponding model term, not a measured concentration. Bars shown at 100% are the healthy reference. The brake and plasmin bars are drawn the other way round: a full bar means a drug is removing all of the chain's activity, and a low plasmin bar means the clot will last longer."
+   },
+   "clotNote": {
+    "ms": "The top curve is how much of the master enzyme, thrombin, is made after the cut. The bottom curve is how much blood is lost. The healthy curve is dashed, once you change something.",
+    "hs": "The top chart shows thrombin: nothing for a few minutes (the lag), then a burst and a fall. The bottom chart shows the blood lost from the cut, which flattens when the plug and the clot have sealed it. If it never flattens, the cut keeps oozing. A weak clot from low factor VIII loses a little blood for a long time, while a wound with low platelets bleeds fast at the start.",
+    "college": "Blood lost is the sum of the rate 25 × (1 − seal) over time, where the seal is the platelet plug and the fibrin clot together. Low platelets or poor platelet function slow and weaken the plug, so more is lost at the start, and a low thrombin peak or fibrinogen delays and weakens the clot, so the oozing lasts longer. Tests agree with this pattern: a long bleeding time with a normal aPTT and INR points to platelets, and a long aPTT with a normal bleeding time points to factor VIII or IX.",
+    "phd": "The thrombin curve is peak × (x·e^(1−x))² with x = (t − 0.8 × lag)/(0.6 × lag + 1.5) and lag = 3 min/√(peak fraction), a shape in the range of thrombin generation assays in plasma (a lag of a few minutes), not a kinetic model. The cut's open flow, 25 mL/min, is a teaching choice, and the bleeding stops when the rate has fallen to 5% of it."
+   },
+   "virchNote": {
+    "ms": "Three things make a clot in a vein more likely: blood that moves slowly, blood that clots too easily, and a hurt vein wall. The bars show each one, and what happens when they come together. A blood thinner brings the risk back down.",
+    "hs": "The first three bars are the risk from each cause by itself, compared with a healthy person (1×). The fourth bar is all three together, which is the product, not the sum. The last bar is the risk after the blood thinner and the platelet function you chose. The size of the clot in the picture follows the last bar.",
+    "college": "The multipliers are 1 + 2 × (slow flow), 1 + 2.5 × (clotting tendency) and 1 + 3 × (wall injury), each on a 0–1 scale. They are illustrative magnitudes: a long-haul flight raises the risk about 2–3-fold, one copy of factor V Leiden about 3–5-fold, a combined oral contraceptive about 3–4-fold, and major surgery without prophylaxis many-fold. The baseline in healthy adults is about 1–2 per 1,000 a year (Heit 2015), so this page uses 1.5.",
+    "phd": "Risks from separate causes multiply approximately, in keeping with epidemiology, but real hazards also depend on age, cancer, previous clots and the time since the exposure. The treatment effect is the thrombin peak^1.5 (floor 0.08) times 1 − 0.2 × (1 − platelet function), which gives about an 80% lower risk at a vitamin K factor level of 30% and 92% lower at the floor, of the order of the reductions in venous thromboembolism seen with anticoagulants in trials. It is a rule for teaching, not a drug model."
+   }
+  },
   "systems": {
    "nav": "Body systems",
    "kicker": "Connections",
@@ -941,6 +1051,56 @@ canvas.trace{ display:block; width:100%; }
    "hs": "RhD-positive cells in an RhD-negative recipient cause sensitisation.",
    "college": "RhD sensitisation: anti-D may appear and later cause haemolytic disease of the newborn.",
    "phd": "Anti-D alloimmunisation after a single RhD-positive unit is common in RhD-negative recipients."
+  },
+  "cBleed": {
+   "title": {
+    "ms": "The cut does not stop bleeding",
+    "college": "Bleeding that does not stop"
+   },
+   "ms": "The plug and the clot are not strong enough, so the blood keeps oozing. Someone with this needs medical help.",
+   "hs": "The cut is still oozing after 30 minutes. At least one part of the clotting system is too weak.",
+   "college": "Bleeding that has not stopped within 30 min: look at the platelet count and function, the clotting factors and fibrinogen, and any blood thinner.",
+   "phd": "The rate is still above 5% of the open cut at 30 min: the platelet plug and the fibrin seal together are under about 95%."
+  },
+  "cPlt": {
+   "title": {
+    "ms": "Very few platelets",
+    "college": "Severe thrombocytopenia"
+   },
+   "ms": "With so few platelets, people can bruise or bleed without being cut.",
+   "hs": "With a platelet count this low, people bruise easily and can bleed from the gums and nose without a cut.",
+   "college": "Below about 20 × 10⁹/L there is a risk of spontaneous bleeding (skin, gums, nose and, rarely, the brain).",
+   "phd": "Causes include immune destruction (ITP), marrow failure and an enlarged spleen. Heparin-induced thrombocytopenia is the exception: the platelets fall and clots form."
+  },
+  "cHaemo": {
+   "title": {
+    "ms": "Very little factor VIII",
+    "college": "Moderate to severe haemophilia range"
+   },
+   "ms": "With so little factor VIII, the clot is weak, and bleeding can start inside a joint without a cut.",
+   "hs": "With so little factor VIII, bleeds start in joints and muscles for no clear reason. A cut keeps oozing even though the platelet plug forms.",
+   "college": "Factor VIII below about 5%: spontaneous bleeding into joints and muscles. The aPTT is long, while the PT and the platelets are normal.",
+   "phd": "Prophylaxis with factor VIII or emicizumab is the standard of care in severe disease."
+  },
+  "cInr": {
+   "title": {
+    "ms": "The blood is very thin",
+    "college": "INR above 4"
+   },
+   "ms": "The blood is too thin, and a bleed could be serious.",
+   "hs": "The vitamin K factors are very low, so the blood is too thin. A bleed or a knock could cause a lot of bleeding.",
+   "college": "INR above 4: the risk of bleeding rises steeply. The dose is reduced or vitamin K is given according to the guideline.",
+   "phd": "The model's INR is (100/factors)^0.9 and is capped at 9; real INRs above about 5 carry a high bleeding risk."
+  },
+  "tRisk": {
+   "title": {
+    "ms": "A clot in the leg is likely",
+    "college": "High venous thrombosis risk"
+   },
+   "ms": "With several causes together, a clot in a deep leg vein is likely. A piece could travel to the lungs.",
+   "hs": "With these causes together, the chance of a clot in a deep leg vein is many times the usual. A swollen, sore calf needs a doctor.",
+   "college": "Risk 8 or more times normal: prophylaxis (a blood thinner, stockings, early walking) is considered, and a swollen, painful calf needs a scan.",
+   "phd": "Combined risks multiply. Risk is highest after surgery, in cancer, and in people who have had a clot before."
   }
  },
  "parts": {
@@ -1355,6 +1515,168 @@ canvas.trace{ display:block; width:100%; }
    "hs": "An adult has about 5 litres, roughly 70 mL per kilogram. Losing 15% (about 750 mL) is usually well tolerated; losing 30–40% (1.5–2 L) brings a fast pulse, a falling pressure and confusion; losing more is life-threatening.",
    "college": "The ATLS classification of haemorrhage puts the loss at under 15% (class I), 15–30% (II), 30–40% (III) and over 40% (IV). A healthy person compensates for class I and II by raising the heart rate and tightening the vessels, so the blood pressure falls late. A blood donation is about 470 mL.",
    "phd": "Older and fit people, and people on β-blockers, show less tachycardia; the pressure falls late because of the compensation, which is why the pulse, capillary refill, urine output and mental state are more sensitive signs than the pressure alone. Decompensation, when it comes, is abrupt."
+  },
+  "cutInjury": {
+   "name": "A cut in the wall",
+   "kind": "Wall",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "plug",
+    "fibrin",
+    "endothelium"
+   ],
+   "ms": "When a blood vessel is cut, the inside of its wall is torn open. That is the signal to start clotting. Tiny pieces of cell in the blood, called platelets, rush to the spot and stick to it.",
+   "hs": "The cut tears the smooth lining of the vessel (the endothelium) and uncovers collagen underneath. Cells outside the vessel also show a protein called tissue factor. Blood should not normally touch either of them, so both are alarms: the collagen catches platelets within seconds, and tissue factor starts the clotting chain. An undamaged lining does the opposite, and keeps the blood runny.",
+   "college": "Exposed subendothelial collagen binds von Willebrand factor, which captures platelets through their GPIb receptor even in fast, high-shear flow, and tissue factor on perivascular cells (fibroblasts and smooth-muscle cells) meets factor VII in the plasma and starts coagulation. An intact endothelium prevents both: it releases nitric oxide and prostacyclin, which switch platelets off, and carries thrombomodulin and heparan sulphate, which turn thrombin into an anticoagulant and activate antithrombin.",
+   "phd": "Haemostasis starts at a break in the endothelium. Collagen–VWF–GPIb adhesion works at high shear, and tissue factor is an integral membrane protein of perivascular cells, not of blood. The intact endothelium is anticoagulant through NO, PGI₂, CD39 (ecto-ADPase), the thrombomodulin–protein C system, heparan sulphate–antithrombin and TFPI (Hoffman & Monroe 2001). The open flow of 25 mL/min from the cut is a teaching choice for a deep wound, not a measurement."
+  },
+  "plug": {
+   "name": "Platelet plug",
+   "kind": "Blood",
+   "systems": [
+    "circulatory",
+    "immune"
+   ],
+   "related": [
+    "cutInjury",
+    "fibrin",
+    "buffy"
+   ],
+   "ms": "Platelets are small pieces of cell. They stick to the cut, change shape and clump together into a soft plug. The plug stops the bleeding for a few minutes while a stronger clot is built.",
+   "hs": "A healthy person has 150–400 billion platelets in every litre of blood. They stick to the torn wall, switch on, release chemicals that call more platelets, and join each other with fibrinogen. This primary plug forms in a minute or two and stops small leaks. Aspirin blocks one of the signals (thromboxane A₂) in every platelet it meets for the platelet's whole life of 7–10 days. With a very low count (under about 20 billion per litre), people bleed even without a cut.",
+   "college": "Adhesion (VWF–GPIb and collagen–GPVI), activation (thrombin, ADP, thromboxane A₂) and aggregation (activated GPIIb/IIIa binding fibrinogen) build the plug. Aspirin acetylates COX-1 irreversibly, so thromboxane A₂ stays low for the platelet's lifespan, because it has no nucleus to make more; it lengthens the bleeding time modestly, far less than a clotting-factor deficiency does. Counts below about 50 × 10⁹/L cause prolonged bleeding at surgery, and below 10–20 × 10⁹/L spontaneous bruising and mucosal bleeding. Platelets come from megakaryocytes in the marrow, driven by thrombopoietin from the liver.",
+   "phd": "In the model the plug's maximum size and speed follow the platelet count as n/(n + 60) (normalised to 1 at 250 × 10⁹/L) and the platelet function as 0.35 + 0.65 × function; the bleeding time is 4 min/rate^0.8, a teaching curve, not a fit to patients. Platelets also provide the phosphatidylserine surface where the tenase and prothrombinase complexes work, so a low count lowers the thrombin peak as well (Hoffman & Monroe 2001)."
+  },
+  "fibrin": {
+   "name": "Fibrin mesh",
+   "kind": "Blood",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "plug",
+    "thrombinP",
+    "lysis"
+   ],
+   "ms": "Fibrin is a sticky protein that forms long threads. The threads weave through the platelet plug like a net and catch red cells. The result is a firm clot that can seal a cut for days.",
+   "hs": "Fibrinogen is a protein dissolved in the plasma (2–4 g/L). The enzyme thrombin snips it, and the pieces join into long fibrin threads. The mesh holds platelets and red cells together and makes the clot strong. Another enzyme, factor XIII, cross-links the threads so that they resist stretching. With little fibrinogen the clot is weak, even when everything else is normal.",
+   "college": "Thrombin cleaves fibrinopeptides A and B from fibrinogen, the fibrin monomers polymerise into protofibrils and fibres, and factor XIIIa (activated by thrombin) cross-links them. Platelets then contract the clot and pull the wound edges together. Fibrinogen is low in severe liver disease, after massive bleeding replaced with fluids that contain none, and in disseminated intravascular coagulation. Cryoprecipitate or fibrinogen concentrate replaces it.",
+   "phd": "Clot strength in the model scales as (peak thrombin/100)^0.35 × (fibrinogen term)^0.8 × (0.5 + 0.5 × platelet term), where the fibrinogen term is [f/(f + 1)]/0.75 for f in g/L, equal to 1 at 3 g/L. These are shapes chosen to give the textbook ordering (the amplitude of thromboelastography falls with fibrinogen and platelets), not fitted values."
+  },
+  "extrinsic": {
+   "name": "Starting the chain: tissue factor",
+   "kind": "Blood",
+   "systems": [
+    "circulatory",
+    "digestive"
+   ],
+   "related": [
+    "amplify",
+    "thrombinP",
+    "cutInjury"
+   ],
+   "ms": "Clotting works like a row of falling dominoes. It starts when blood meets a protein called tissue factor on cells outside the vessel. Some of the dominoes need vitamin K to be made, and the liver makes them.",
+   "hs": "Tissue factor and factor VII start the chain. Factors II, VII, IX and X (the vitamin K factors) are made by the liver and need vitamin K to work. This first step makes only a small spark of thrombin, but that is enough to start the next stage. Warfarin stops vitamin K from being recycled, so it lowers these factors. A blood test, the INR, checks it: about 1 is normal and 2–3 is the usual target on warfarin.",
+   "college": "Tissue factor–VIIa activates factor X (and IX) on the perivascular cell, and Xa with Va makes a small amount of thrombin (initiation). Factors II, VII, IX and X, and proteins C and S, need γ-carboxylation, which uses vitamin K; warfarin inhibits VKORC1, which recycles it. The prothrombin time, reported as the INR, depends mainly on VII, X, V, II and fibrinogen, so it is the test for warfarin, with a usual target of 2.0–3.0. Liver disease, a lack of vitamin K (poor diet, antibiotics, bile duct obstruction) lower the same factors and raise the INR.",
+   "phd": "In the model, initiation is the vitamin K factor level/100, applied as init^0.9 to the thrombin peak, and the INR is (100/factors)^0.9 × (1 + 0.3 × drug effect), capped at 9. Factor VII has the shortest half-life (about 6 h) of the vitamin K factors, and the others 1–3 days, which is why the INR rises first and warfarin takes days to reach its full effect (Hoffman & Monroe 2001; Guyton & Hall 14th ed.)."
+  },
+  "amplify": {
+   "name": "Amplifying: factors VIII and IX",
+   "kind": "Blood",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "extrinsic",
+    "thrombinP",
+    "plug"
+   ],
+   "ms": "The small first spark must be made much bigger. Helpers called factors VIII and IX, working on the surface of platelets, turn the spark into a burst. If one is missing, as in haemophilia, the burst is weak and the bleeding goes on and on.",
+   "hs": "Thrombin from the first spark switches on more platelets and the helpers factor VIII, factor IX and factor XI. On the platelet's surface they make a huge burst of thrombin, hundreds of times the spark. In haemophilia A, factor VIII is missing (in haemophilia B it is factor IX). The disease is carried on the X chromosome, so it mostly affects boys. People with very little factor can bleed into joints and muscles for no clear reason.",
+   "college": "The tenase complex (VIIIa–IXa on activated platelets) activates factor X far more efficiently than tissue factor–VIIa, and the prothrombinase complex (Va–Xa) makes the burst of thrombin (propagation). Severe haemophilia A is factor VIII below 1%, moderate 1–5% and mild 5–40%: severe disease bleeds into joints (haemarthrosis) and muscle, mild disease only after surgery or injury. The aPTT is long (it tests VIII, IX, XI, XII and the common path), while the PT and platelet count are normal. Treatment replaces factor VIII or uses emicizumab, an antibody that stands in for it.",
+   "phd": "In the model the amplification term is 0.15 + 0.85 × (VIII/100)^0.6 and the aPTT is 30 s × (100/VIII)^0.25 × (100/vitamin K factors)^0.25 × (1 + 1.6 × drug effect). In vivo, the thrombin burst is delayed and reduced in haemophilia and the clot is loose and easily dissolved, which the cell-based model explains: the first spark alone is too small to make a stable clot (Hoffman & Monroe 2001)."
+  },
+  "thrombinP": {
+   "name": "Thrombin",
+   "kind": "Blood",
+   "systems": [
+    "circulatory",
+    "immune"
+   ],
+   "related": [
+    "extrinsic",
+    "amplify",
+    "fibrin",
+    "anticoag"
+   ],
+   "ms": "Thrombin is the master enzyme of clotting. It turns the dissolved protein fibrinogen into fibrin threads, wakes up platelets and makes the whole chain run faster.",
+   "hs": "Thrombin has four jobs: it cuts fibrinogen into fibrin, activates platelets, switches on factors V, VIII and XI (so it speeds itself up), and activates factor XIII to strengthen the clot. Because it does so much, the body keeps it on a short lead, with brakes in the blood. The top chart shows how much thrombin is made after a cut: nothing for a short lag, then a burst, then a fall.",
+   "college": "Thrombin generation has a lag phase (initiation), a burst (propagation) and a decay as antithrombin, α₂-macroglobulin and the thrombomodulin–protein C system shut it down. Thrombin generation assays report this as a lag time, a peak and an area. In the curve here the lag is 3 min/√(peak fraction), and the peak falls with low factors, low platelets or a drug; thrombin feeds back on V, VIII, XI and the platelets, which is why one missing factor can flatten the whole curve.",
+   "phd": "The curve is the peak times (x·e^(1−x))², with the lag and width set by the peak: a shape in the range of plasma thrombin generation assays (a lag of a few minutes), not a kinetic model. Thrombin also acts on PAR-1 and PAR-4 on platelets, and with thrombomodulin it activates protein C and TAFI (Hoffman & Monroe 2001)."
+  },
+  "anticoag": {
+   "name": "Brakes and blood thinners",
+   "kind": "Blood",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "thrombinP",
+    "venous"
+   ],
+   "ms": "The body has brakes that stop clots from growing too big. Blood-thinning medicines, called anticoagulants, press on these brakes or on the chain itself. They stop harmful clots, but make bleeding more likely.",
+   "hs": "Natural brakes include antithrombin (which switches off thrombin and factor Xa), protein C and protein S. Heparin helps antithrombin work. New tablets (DOACs, such as apixaban and rivaroxaban) block factor Xa directly, and dabigatran blocks thrombin. Warfarin lowers the vitamin K factors. All of them lower the amount of thrombin made, which protects against clots in veins and the heart, and raises the chance of bleeding.",
+   "college": "Antithrombin neutralises thrombin and Xa, and heparin speeds it up about a thousand-fold; protein C (with protein S) cuts factors Va and VIIIa after thrombin binds thrombomodulin; TFPI blocks the first complex. The dose of an anticoagulant is a trade-off between clots and bleeds: in atrial fibrillation or deep vein thrombosis they remove most of the risk of a clot, at the cost of a small rise in major bleeding. The slider here is the share of the chain's thrombin that the drug removes (0–100% of its full effect).",
+   "phd": "In the model a drug effect d multiplies the thrombin peak by (1 − 0.9 d) and the aPTT by (1 + 1.6 d), and lowers the clot risk in the vein through the thrombin peak^1.5 (floor 0.08). It is a teaching rule, not a pharmacokinetic model. Heparin-induced thrombocytopenia, in which an immune reaction to heparin lowers the platelets yet causes clots, is a reminder that the system is not a single dial."
+  },
+  "lysis": {
+   "name": "Dissolving the clot",
+   "kind": "Blood",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "fibrin"
+   ],
+   "ms": "When the cut has healed, the clot is not needed any more. A second system, built around an enzyme called plasmin, slowly dissolves it. Some medicines slow this down to help in severe bleeding.",
+   "hs": "Plasmin is made from plasminogen, which is caught in the clot. It cuts the fibrin into pieces, and one of them, D-dimer, can be measured in blood. Tranexamic acid stops plasminogen from sticking to fibrin, so the clot lasts longer. In a large trial of injured patients with serious bleeding (CRASH-2), tranexamic acid given within 3 hours lowered the share who died from 16.0% to 14.5%. Clot-busting drugs such as alteplase do the opposite, and are used in strokes and heart attacks.",
+   "college": "Tissue plasminogen activator (tPA), released by the endothelium, converts plasminogen to plasmin on the fibrin surface, and α₂-antiplasmin and PAI-1 hold it back. Tranexamic acid occupies the lysine-binding sites of plasminogen. In CRASH-2 (about 20,000 patients) all-cause mortality was 14.5% with tranexamic acid and 16.0% with placebo (RR 0.91), and the benefit was greatest when it was given within 3 hours of the injury. D-dimer is used to rule out a clot in the lung or leg when the suspicion is low, and it also rises with surgery, pregnancy and infection.",
+   "phd": "The model only draws the effect (plasmin activity falls to 15% with tranexamic acid) and does not simulate clot lysis over hours to days. PAI-1 peaks in the early morning, part of a daily rhythm in clot breakdown (see the sleep phase text). Source: CRASH-2 2010 (Lancet 376:23–32)."
+  },
+  "venous": {
+   "name": "A clot in a leg vein",
+   "kind": "Disease",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "valve",
+    "vein",
+    "embolus",
+    "anticoag"
+   ],
+   "ms": "Sometimes a clot forms inside a vein where it should not, usually in the calf. It happens when blood sits still for hours, when the blood clots too easily, or when the vein wall is hurt. A clot in a deep leg vein is called a deep vein thrombosis, or DVT.",
+   "hs": "Over 150 years ago Rudolf Virchow described three causes of clots in vessels: slow flow (stasis), blood that clots too easily (hypercoagulability) and damage to the wall. Long flights and bed rest slow the flow, factor V Leiden, pregnancy, cancer and some pills make the blood clot more, and surgery or a fracture hurts the wall. The risks multiply, so two causes together are far worse than one. A clot in a deep vein makes the leg swollen, warm and sore. About 1–2 adults in 1,000 get one each year.",
+   "college": "Venous thrombi start in the valve pockets of the calf veins, where flow is slow and eddies form, and they are rich in fibrin and red cells, unlike the platelet-rich arterial clots, which is why anticoagulants work better in veins and antiplatelet drugs in arteries. Relative risks are of the order of 2–3 for a long-haul flight, 3–5 for one copy of the factor V Leiden variant, 3–4 for a combined oral contraceptive, and many-fold for major orthopaedic surgery without prophylaxis. The incidence of about 1–2 per 1,000 adults a year rises steeply with age.",
+   "phd": "Virchow's triad is a framework, and this page's multipliers are illustrative magnitudes from the epidemiology of venous thromboembolism (Heit 2015), not values fitted to a cohort. In the valve pocket, low oxygen activates the endothelium and monocytes express tissue factor; raised factor VIII, a resistance of factor Va to activated protein C (factor V Leiden) or less fibrinolysis tip the balance further."
+  },
+  "embolus": {
+   "name": "A clot that travels",
+   "kind": "Disease",
+   "systems": [
+    "circulatory",
+    "respiratory"
+   ],
+   "related": [
+    "venous",
+    "anticoag"
+   ],
+   "ms": "If a piece of a clot breaks off, the blood carries it up the veins, through the heart and into the lungs, where it blocks a blood vessel. This is a pulmonary embolism, and it can make breathing hard.",
+   "hs": "The leg veins drain into the right side of the heart, which pumps into the lungs. A piece of a deep vein clot (an embolus) is small enough for the veins but gets stuck in the narrowing arteries of the lung, so part of the lung gets no blood. The signs are sudden breathlessness, chest pain and a fast heart rate. Blood thinners keep the clot from growing, and a large embolus may need a clot-busting drug.",
+   "college": "A pulmonary embolus raises the pulmonary vascular resistance and the load on the right ventricle, and lung that is ventilated but not perfused wastes dead-space air and lowers the blood oxygen, so the person is breathless; a large clot can make the right ventricle fail. D-dimer and CT pulmonary angiography are the usual tests, and at least three months of anticoagulation is the standard treatment. See the lungs page for ventilation and perfusion.",
+   "phd": "Emboli arise mostly from the proximal leg veins (popliteal, femoral, iliac). This page only draws the clot leaving once the risk is high (the clot size above about half of the scale); it does not model embolisation or its effect on the lungs. A future link to the lungs page would use the perfusion model there."
   }
  },
  "lens": {
@@ -1500,6 +1822,36 @@ canvas.trace{ display:block; width:100%; }
     "hs": "The leg muscle cannot get enough blood when you walk, so it hurts: claudication.",
     "college": "Supply ÷ need is {ratio} when walking: below 1 the muscle is ischaemic and uses anaerobic metabolism, with lactate and pain.",
     "phd": "Supply/need {ratio}; an ankle–brachial index would be about {abi}."
+   },
+   "clotBleed": {
+    "ms": "The cut would bleed for longer: {bt} minutes to a plug, and {cut} mL lost in 30 minutes.",
+    "hs": "Bleeding time {bt} minutes, with {cut} mL lost from the cut in 30 minutes.",
+    "college": "Bleeding time {bt} min, INR {inr}, aPTT {aptt} s, thrombin peak {peak}% of normal: {cut} mL lost from the standard cut in 30 minutes.",
+    "phd": "Thrombin peak {peak}%, clot strength {str}% of healthy, bleeding time {bt} min, {cut} mL lost in 30 min."
+   },
+   "clotRisk": {
+    "ms": "A clot in a leg vein is more likely: {rr} times the usual chance.",
+    "hs": "The chance of a clot in a leg vein is {rr} times the usual.",
+    "college": "Risk of a leg vein clot {rr}× normal (about {per} per 1,000 people a year).",
+    "phd": "Relative risk {rr}× (baseline 1.5 per 1,000 a year → {per}), from the product of slow flow, clotting tendency and wall injury, less any treatment."
+   },
+   "circClot": {
+    "ms": "A cut that does not clot adds to the blood lost: {cut} mL in 30 minutes.",
+    "hs": "A cut that does not stop adds to the blood lost above: {cut} mL in 30 minutes.",
+    "college": "A cut that keeps bleeding ({cut} mL in 30 min) would come on top of any blood lost above.",
+    "phd": "Standard cut {cut} mL in 30 min at 25 mL/min open flow; it is not fed into the circulation model above."
+   },
+   "sysClot": {
+    "ms": "The liver makes most of the clotting proteins, so a sick liver changes clotting.",
+    "hs": "The liver makes most clotting proteins and fibrinogen: a sick liver or a lack of vitamin K leaves the blood thinner.",
+    "college": "Vitamin K factors {vk}% and fibrinogen {fib} g/L are what a failing liver or a lack of vitamin K does; see the liver page.",
+    "phd": "In cirrhosis the natural anticoagulants fall too (rebalanced haemostasis), so the INR does not predict bleeding well."
+   },
+   "clotPlatelet": {
+    "ms": "The platelets stick less well, so the plug forms more slowly: {bt} minutes instead of 4.",
+    "hs": "Fewer or weaker platelets make the plug slower and smaller: the bleeding time is {bt} minutes (healthy: 4).",
+    "college": "Platelet count {plt} × 10⁹/L, function {pfun}%: bleeding time {bt} min (healthy 4), with a normal INR and aPTT.",
+    "phd": "Plug maximum and rate fall with platelet count and function: bleeding time {bt} min, thrombin peak {peak}% of healthy."
    }
   },
   "scenarios": [
@@ -1664,6 +2016,109 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Leaky capillaries.",
     "college": "Increased capillary permeability (as in sepsis or burns), standing.",
     "phd": "Kf up 3×; reflection coefficient down to 0.5."
+   },
+   {
+    "id": "haemophilia",
+    "name": "Haemophilia A",
+    "params": {
+     "f8": "2"
+    },
+    "ms": "A boy whose blood has almost no factor VIII.",
+    "hs": "Severe haemophilia A: factor VIII at about 2%.",
+    "college": "Factor VIII 2%: the platelet plug forms, but the thrombin burst is weak and the cut keeps oozing.",
+    "phd": "Factor VIII 2%: thrombin peak about a quarter of normal, aPTT about 80 s, PT and platelets normal."
+   },
+   {
+    "id": "warfarin",
+    "name": "On warfarin",
+    "params": {
+     "vk": "30"
+    },
+    "ms": "A person on a blood thinner tablet called warfarin.",
+    "hs": "Warfarin: the vitamin K factors at 30% of normal.",
+    "college": "Vitamin K factors 30%: an INR of about 3, within the usual 2–3 target for many conditions.",
+    "phd": "Vitamin K factors 30% (INR about 3); the thrombin peak is about a third of normal."
+   },
+   {
+    "id": "aspirin",
+    "name": "Taking aspirin",
+    "params": {
+     "pfun": "60"
+    },
+    "ms": "A person who takes a small aspirin every day.",
+    "hs": "Aspirin lowers how well platelets stick together, for their whole life of 7–10 days.",
+    "college": "Platelet function 60%: a slightly longer bleeding time, and a modest fall in the risk of an arterial clot.",
+    "phd": "Platelet function 60%: the plug is slower and smaller. The model gives the same drug an 8% lower venous clot risk."
+   },
+   {
+    "id": "itp",
+    "name": "Very few platelets (ITP)",
+    "params": {
+     "plt": "15"
+    },
+    "ms": "A girl whose body is destroying her own platelets.",
+    "hs": "Immune thrombocytopenia (ITP) with a platelet count of 15.",
+    "college": "Platelets 15 × 10⁹/L: spontaneous bruising and mucosal bleeding; the clotting factors are normal, so the INR and aPTT are normal.",
+    "phd": "Platelets 15: the plug is small and slow, and the thrombin peak is lower because of a smaller platelet surface."
+   },
+   {
+    "id": "doac",
+    "name": "A blood-thinner tablet",
+    "params": {
+     "doac": "60"
+    },
+    "ms": "A person taking a modern blood-thinning tablet to prevent a clot.",
+    "hs": "A DOAC (apixaban or rivaroxaban) at 60% of its full effect.",
+    "college": "Drug effect 60%: lower thrombin and a longer aPTT, and a clot in a vein is far less likely, at a small extra risk of bleeding.",
+    "phd": "Drug effect 0.6: peak × 0.46, aPTT × 1.96 in the model."
+   },
+   {
+    "id": "cirrhosis",
+    "name": "A failing liver",
+    "params": {
+     "vk": "40",
+     "fib": "1.5",
+     "plt": "80"
+    },
+    "ms": "A person with a damaged liver, which makes fewer clotting proteins.",
+    "hs": "Cirrhosis: lower clotting factors, less fibrinogen and fewer platelets.",
+    "college": "Vitamin K factors 40%, fibrinogen 1.5 g/L, platelets 80 × 10⁹/L: a long INR, a weak clot and a slow plug.",
+    "phd": "The page shows only the falls. In cirrhosis the anticoagulant proteins fall too, so haemostasis is rebalanced and the INR does not predict bleeding well."
+   },
+   {
+    "id": "flight",
+    "name": "A long flight",
+    "params": {
+     "stasis": "60"
+    },
+    "ms": "A passenger who has sat still for twelve hours.",
+    "hs": "A long flight: the blood in the leg veins moves slowly.",
+    "college": "Slow flow 60%: about 2.2 times the usual chance of a clot, a risk in keeping with the 2–3-fold seen after long-haul flights.",
+    "phd": "Slow flow 0.6 gives a multiplier of 2.2; the baseline 1.5 per 1,000 a year gives 3.3."
+   },
+   {
+    "id": "surgery",
+    "name": "After a hip operation",
+    "params": {
+     "stasis": "60",
+     "wall": "60",
+     "hyper": "30"
+    },
+    "ms": "A person after a big operation on the hip.",
+    "hs": "After surgery: slow flow, a hurt vein wall and blood that clots more.",
+    "college": "Slow flow 60%, wall injury 60% and a clotting tendency of 30%: about 11 times the usual chance, so a blood thinner is standard after such operations.",
+    "phd": "Product 2.2 × 2.8 × 1.75 = 10.8×. Prophylaxis with an anticoagulant is standard after hip and knee replacement."
+   },
+   {
+    "id": "factorV",
+    "name": "Factor V Leiden",
+    "params": {
+     "hyper": "50"
+    },
+    "ms": "A person who was born with a gene that makes the blood clot a little too easily.",
+    "hs": "Factor V Leiden: the blood clots more easily.",
+    "college": "Clotting tendency 50%: 2.25 times the usual chance; one copy of the variant raises the risk about 3–5-fold.",
+    "phd": "Factor V Leiden resists cleavage by activated protein C; the page uses a multiplier of 1 + 2.5 × 0.5 = 2.25."
    }
   ]
  },
@@ -2041,6 +2496,99 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "varicose veins",
    "varicose"
+  ]
+ },
+ "haemostasis": {
+  "def": "The stopping of bleeding: a platelet plug, then a clot of fibrin.",
+  "match": [
+   "haemostasis",
+   "hemostasis"
+  ]
+ },
+ "platelets": {
+  "def": "Small cell fragments in the blood that plug a cut. A normal count is 150–400 billion per litre.",
+  "match": [
+   "platelets",
+   "platelet"
+  ]
+ },
+ "fibrin": {
+  "def": "A protein that forms long threads and makes a clot firm. It is made from fibrinogen by thrombin.",
+  "match": [
+   "fibrin",
+   "fibrinogen"
+  ]
+ },
+ "thrombin": {
+  "def": "The master enzyme of clotting: it turns fibrinogen into fibrin and activates platelets.",
+  "match": [
+   "thrombin"
+  ]
+ },
+ "fibrinolysis": {
+  "def": "The breakdown of a clot by the enzyme plasmin, after it is no longer needed.",
+  "match": [
+   "fibrinolysis",
+   "plasmin",
+   "plasminogen"
+  ]
+ },
+ "thrombus": {
+  "def": "A clot that forms inside a blood vessel or the heart.",
+  "match": [
+   "thrombus",
+   "thrombi",
+   "thrombosis"
+  ]
+ },
+ "embolus": {
+  "def": "A piece of a clot that travels in the blood and blocks a vessel further on.",
+  "match": [
+   "embolus",
+   "emboli",
+   "embolism"
+  ]
+ },
+ "INR": {
+  "def": "The international normalised ratio, a blood test for the vitamin K factors. About 1 is normal and 2–3 is the usual target on warfarin.",
+  "match": [
+   "INR"
+  ]
+ },
+ "aPTT": {
+  "def": "The activated partial thromboplastin time, a blood test that is long when factor VIII, IX, XI or XII is low, or with heparin.",
+  "match": [
+   "aPTT"
+  ]
+ },
+ "haemophilia": {
+  "def": "An inherited lack of factor VIII (haemophilia A) or factor IX (haemophilia B), which makes bleeding last.",
+  "match": [
+   "haemophilia",
+   "hemophilia"
+  ]
+ },
+ "anticoagulant": {
+  "def": "A blood-thinning medicine, such as heparin, warfarin or a DOAC, that stops clots from forming.",
+  "match": [
+   "anticoagulant",
+   "anticoagulants",
+   "anticoagulation",
+   "DOAC",
+   "DOACs"
+  ]
+ },
+ "tranexamic acid": {
+  "def": "A medicine that stops plasmin from dissolving a clot, used in heavy bleeding.",
+  "match": [
+   "tranexamic acid"
+  ]
+ },
+ "Virchow's triad": {
+  "def": "Three causes of a clot in a vessel: slow flow, blood that clots too easily and damage to the wall.",
+  "match": [
+   "Virchow's triad",
+   "Virchow"
   ]
  }
 }
@@ -3998,7 +4546,7 @@ const wrapH = h => ((h % 24) + 24) % 24;
            baroreflex; bed(): the pressure, flow and leak through one calf.
    Both read one set of settings (P). Values are typical for an adult and simplified for teaching.
    ========================================================================= */
-const DEFAULTS = { loss: 0, hb: 150, baro: 100, tone: 100, age: 35, tx: 0, rad: 100, sten: 0, alb: 40, leak: 0, lymph: 100, rap: 3, pose: "lie", valves: true };
+const DEFAULTS = { loss: 0, hb: 150, baro: 100, tone: 100, age: 35, tx: 0, rad: 100, sten: 0, alb: 40, leak: 0, lymph: 100, rap: 3, pose: "lie", valves: true, plt: 250, pfun: 100, f8: 100, vk: 100, fib: 3, doac: 0, txa: false, stasis: 0, hyper: 0, wall: 0 };
 const BV0 = 5000, HB0 = 150, SV0 = 80, HR0 = 60, MAP0 = 86, UNIT_ML = 280, UNIT_HB = 58;
 const T0 = -60, ERRD = 14, VRES = 500;
 const visc = hct => Math.exp(2.4 * (hct - .44));
@@ -4067,16 +4615,55 @@ function bed(p, map = MAP0, hct = .44, ca = O2CAP * HB0){
   return { q, Q: q / Q0, p: [pIn, p1, p2, pa, pv, pOut], pa, pv, opp, Pi, filt: J(Pi), Jn: J(Pi) / J0n, swell, need: NEED[p.pose], supply: q / Q0 * ca / (O2CAP * HB0), kf };
 }
 { const b = bed(DEFAULTS, MAP0); J0n = b.filt; Q0 = b.q; }
+/* ---------- haemostasis: a cut that clots, and a clot in a vein ----------
+   clot(): a standard deep cut that loses CUT_RATE mL/min with no clotting at all. A platelet plug
+   builds first (its size and speed follow the platelet count and function), then thrombin is made
+   (vitamin K factors start it, factor VIII amplifies it, a drug or low platelets cut it) and fibrin
+   makes the clot strong (fibrinogen). The plug and the clot together seal the cut.
+   virch(): the relative risk of a clot in a leg vein from Virchow's three causes, which multiply. */
+const CUT_RATE = 25, CUT_T = 30, CUT_DT = .1;
+function clot(p){
+  const pl = clamp(p.plt / (p.plt + 60) * 1.24, 0, 1.2), plc = Math.min(1, pl), pf = p.pfun / 100;
+  const prate = Math.max(.03, plc * (.35 + .65 * pf)), BT = Math.min(30, 4 / Math.pow(prate, .8)), tauP = BT / 3;
+  const plugMax = .75 * Math.pow(plc, .7) * (.35 + .65 * pf);
+  const init = Math.min(1, p.vk / 100), amp = .15 + .85 * Math.pow(Math.min(1, p.f8 / 100), .6), inh = 1 - .9 * p.doac / 100;
+  const peak = 100 * Math.pow(init, .9) * amp * inh * Math.pow(Math.max(.05, plc), .4);
+  const lag = Math.min(60, 3 / Math.sqrt(Math.max(.03, peak / 100)));
+  const fibF = clamp(p.fib / (p.fib + 1) / .75, 0, 1.1);
+  const str = clamp(Math.pow(Math.min(1, peak / 100), .35) * Math.pow(fibF, .8) * (.5 + .5 * plc), 0, 1);
+  const tauC = 1.5 / Math.sqrt(Math.max(.04, peak / 100));
+  const o = { t: [], th: [], loss: [], rate: [], seal: [], plug: [], clot: [] };
+  let L = 0, stop = null;
+  for (let t = 0; t <= CUT_T + 1e-9; t += CUT_DT){
+    const pg = plugMax * (1 - Math.exp(-t / tauP)), cl = t > lag ? .97 * str * (1 - Math.exp(-(t - lag) / tauC)) : 0;
+    const seal = 1 - (1 - pg) * (1 - cl), rate = CUT_RATE * (1 - seal);
+    const x = (t - .8 * lag) / (.6 * lag + 1.5), th = x > 0 ? peak * Math.pow(x * Math.exp(1 - x), 2) : 0;
+    o.t.push(t); o.th.push(th); o.rate.push(rate); o.seal.push(seal); o.plug.push(pg); o.clot.push(cl); o.loss.push(L);
+    if (stop === null && rate < .05 * CUT_RATE) stop = t;
+    L += rate * CUT_DT;
+  }
+  const inr = clamp(Math.pow(100 / Math.max(5, p.vk), .9) * (1 + .3 * p.doac / 100), 1, 9);
+  const aptt = clamp(30 * Math.pow(100 / Math.max(1, p.f8), .25) * Math.pow(100 / Math.max(5, p.vk), .25) * (1 + 1.6 * p.doac / 100), 25, 180);
+  return Object.assign(o, { BT, plugMax, tauP, init, amp, inh, peak, lag, fibF, str, tauC, loss30: L, stop, inr, aptt, lysis: p.txa ? .15 : 1, drugFx: p.doac / 100 });
+}
+function virch(p, K){
+  const rS = 1 + 2 * p.stasis / 100, rH = 1 + 2.5 * p.hyper / 100, rW = 1 + 3 * p.wall / 100;
+  const drug = Math.max(.08, Math.pow(clamp(K.peak / 100, 0, 1), 1.5)) * (1 - .2 * (1 - p.pfun / 100));
+  const raw = rS * rH * rW, RR = raw * drug;
+  return { rS, rH, rW, raw, drug, RR, per1000: 1.5 * RR, size: clamp((Math.log2(Math.max(1, RR)) - 1) / 3, 0, 1) };
+}
 
 
 const P = { ...DEFAULTS };
 /* view state that isn't a change: the time on the standing-up clock, labels, the transfusion pair */
-const V = { t: 180, play: false, labA: true, labV: true, labC: true, rec: "O+", don: "O-", beat: 0 };
+const V = { t: 180, play: false, ct: 10, cplay: false, labK: true, labT: true, labA: true, labV: true, labC: true, rec: "O+", don: "O-", beat: 0 };
 const Sim = {};
 function recompute(){
   const C0 = circ(P), mapL = C0.map[59];
   Sim.C = C0; Sim.B = bed(P, mapL, C0.hct, C0.ca);
   if (!Sim.R){ Sim.R = circ(DEFAULTS); }
+  Sim.K = clot(P); if (!Sim.KR) Sim.KR = clot(DEFAULTS);
+  Sim.T = virch(P, Sim.K); Sim.TR = virch(DEFAULTS, Sim.KR);
   Sim.RB = bed({ ...DEFAULTS, pose: P.pose }, Sim.R.map[59], Sim.R.hct, Sim.R.ca);
 }
 const tIdx = t => Math.round(clamp(t, T0, 540)) - T0;
@@ -4455,9 +5042,123 @@ function paintLoop(dt){
 }
 
 /* =========================================================================
+   CLOTTING: the cut, the chain of clotting and a clot in a vein
+   ========================================================================= */
+const kFig = $("#cutFig"), nFig = $("#cascFig"), tFig = $("#veinFig");
+let kDyn = {}, nDyn = {}, tDyn = {};
+const seed = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const K_TOP = 152, K_BOT = 252, K_X = 320, PLT = () => mix(C("--rate"), C("--plaque"), .35);
+function buildCut(){
+  kFig.textContent = ""; kDyn = {};
+  kFig.classList.toggle("hide-labels", !V.labK);
+  const g = el("g", {}, kFig), under = el("g", {}, g), vs = el("g", {}, g), dots = el("g", {}, g), L = el("g", { class: "labels" }, g);
+  el("rect", { x: 0, y: 0, width: 640, height: K_TOP, fill: C("--gel"), opacity: .55 }, under);
+  kDyn.pool = el("ellipse", { cx: K_X, cy: 84, rx: 0, ry: 0, fill: C("--rbc"), opacity: .55 }, under);
+  el("rect", { x: 14, y: K_TOP + 12, width: 612, height: K_BOT - K_TOP - 12, fill: mix(C("--rbc"), C("--surface"), .8) }, vs);
+  const wall = C("--wall");
+  el("rect", { x: 14, y: K_TOP, width: K_X - 34 - 14, height: 12, fill: wall }, vs);
+  el("rect", { x: K_X + 34, y: K_TOP, width: 626 - (K_X + 34), height: 12, fill: wall }, vs);
+  el("rect", { x: 14, y: K_BOT, width: 612, height: 12, fill: wall }, vs);
+  [K_X - 34, K_X + 34].forEach(x => { el("rect", { x: x - 3, y: K_TOP - 2, width: 6, height: 16, rx: 2, fill: C("--elastin") }, vs); el("rect", { x: x - 12, y: K_TOP - 10, width: 24, height: 34, fill: "transparent", "data-part": "cutInjury" }, vs); });
+  /* platelets fill the gap from its edges inwards; fibrin threads cross it */
+  const pl = []; for (let i = 0; i < 44; i++){ const a = seed(i + 1) * 6.283, r = Math.sqrt(seed(i + 60)); pl.push([K_X + Math.cos(a) * r * 38, K_TOP + 6 + Math.sin(a) * r * 22]); }
+  pl.sort((a, b) => Math.abs(b[0] - K_X) - Math.abs(a[0] - K_X));
+  kDyn.pl = pl.map(([x, y]) => el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.4, fill: PLT(), stroke: C("--surface"), "stroke-width": 1, opacity: 0, "pointer-events": "none" }, dots));
+  const fp = k => [K_X + (seed(k + 200) - .5) * 92, K_TOP + 6 + (seed(k + 300) - .5) * 50];
+  kDyn.fib = []; for (let i = 0; i < 30; i++){ const a = fp(2 * i), b = fp(2 * i + 1); kDyn.fib.push(el("line", { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), stroke: C("--ink"), "stroke-width": .9, opacity: 0, "pointer-events": "none" }, dots)); }
+  el("ellipse", { cx: K_X, cy: K_TOP + 14, rx: 24, ry: 12, fill: "transparent", "data-part": "plug" }, vs);
+  el("ellipse", { cx: K_X, cy: K_TOP - 16, rx: 30, ry: 11, fill: "transparent", "data-part": "fibrin" }, vs);
+  kDyn.in1 = flow(dots, samplePath(kFig, `M24 ${K_TOP + 36} L616 ${K_TOP + 36}`, 3), C("--rbc"), { n: 12, r: 5 });
+  kDyn.in2 = flow(dots, samplePath(kFig, `M24 ${K_TOP + 70} L616 ${K_TOP + 70}`, 3), C("--rbc"), { n: 12, r: 5 });
+  kDyn.out1 = flow(dots, samplePath(kFig, `M${K_X - 8} ${K_TOP + 8} C${K_X - 14} ${K_TOP - 30} ${K_X - 40} ${K_TOP - 60} ${K_X - 54} ${K_TOP - 96}`, 3), C("--rbc"), { n: 10, r: 3.2 });
+  kDyn.out2 = flow(dots, samplePath(kFig, `M${K_X + 8} ${K_TOP + 8} C${K_X + 14} ${K_TOP - 30} ${K_X + 40} ${K_TOP - 60} ${K_X + 54} ${K_TOP - 96}`, 3), C("--rbc"), { n: 10, r: 3.2 });
+  note(L, 20, 130, "Tissue", "start", "g-label sm halo"); note(L, 20, K_BOT + 30, "Vessel wall", "start", "g-label sm halo"); note(L, 20, K_BOT - 8, "Blood flowing in the vessel", "start", "g-label sm halo");
+  label(L, 400, 118, "The cut", K_X + 34, K_TOP - 4); label(L, 232, 112, "Fibrin threads", K_X - 22, K_TOP - 12, "end"); label(L, 404, 224, "Platelet plug", K_X + 16, K_TOP + 18);
+  kDyn.clock = note(g, 20, 22, "", "start", "g-label in halo"); kDyn.lossT = note(g, 620, 22, "", "end", "g-label in halo");
+}
+function paintCut(){
+  if (!kDyn.pl) return;
+  const K = Sim.K, ki = clamp(Math.round(V.ct / CUT_DT), 0, K.t.length - 1);
+  if (kDyn.ref === K && kDyn.ki === ki) return;
+  kDyn.ref = K; kDyn.ki = ki;
+  const n = Math.round(kDyn.pl.length * clamp(K.plug[ki] / .75)), f = clamp(K.clot[ki] / .97);
+  kDyn.pl.forEach((c, i) => c.setAttribute("opacity", i < n ? 1 : 0));
+  kDyn.fib.forEach((l, i) => l.setAttribute("opacity", f2(.7 * f * (i < kDyn.fib.length * f + 3 ? 1 : 0))));
+  const rx = K.loss[ki] > 0 ? 8 + 64 * Math.sqrt(clamp(K.loss[ki] / 400)) : 0; kDyn.pool.setAttribute("rx", f1(rx)); kDyn.pool.setAttribute("ry", f1(rx * .55)); kDyn.pool.setAttribute("cy", f1(K_TOP - 8 - rx * .55));
+  kDyn.clock.textContent = V.ct <= 0 ? "The cut has just been made" : `${f1(V.ct)} min after the cut`;
+  kDyn.lossT.textContent = `Blood lost ${f0(K.loss[ki])} mL`;
+}
+function animCut(dt){
+  if (!kDyn.in1) return;
+  const K = Sim.K, ki = clamp(Math.round(V.ct / CUT_DT), 0, K.t.length - 1), out = clamp(K.rate[ki] / CUT_RATE, 0, 1) * 9;
+  kDyn.in1.step(dt, 1.4, .22); kDyn.in2.step(dt, 1.2, .26); kDyn.out1.step(dt, out, .3); kDyn.out2.step(dt, out * .9, .26);
+  paintCut();
+}
+/* the chain of clotting: each box is filled by how well that step works */
+function buildCasc(){
+  nFig.textContent = ""; nDyn = {};
+  nFig.classList.toggle("hide-labels", !V.labK);
+  const K = Sim.K, g = el("g", {}, nFig), defs = el("defs", {}, g), mk = el("marker", { id: "arr2", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M1 1 L9 5 L1 9 Z", fill: C("--ink") }, mk);
+  const arrow = (d, stop) => el("path", { d, fill: "none", stroke: stop ? C("--warn") : C("--ink"), "stroke-width": 2, "stroke-linecap": "round", "marker-end": stop ? "none" : "url(#arr2)", opacity: .7, "pointer-events": "none" }, g);
+  const box = (x, y, title, sub, part, lvl, col) => {
+    el("rect", { x, y, width: 176, height: 62, rx: 12, fill: C("--surface"), stroke: C("--line-strong"), "stroke-width": 1.6, "data-part": part }, g);
+    el("rect", { x: x + 12, y: y + 46, width: 122, height: 6, rx: 3, fill: C("--line"), "pointer-events": "none" }, g);
+    el("rect", { x: x + 12, y: y + 46, width: f1(122 * clamp(lvl, 0, 1)), height: 6, rx: 3, fill: C(col), "pointer-events": "none" }, g);
+    note(g, x + 88, y + 19, title, "middle", "g-label in"); note(g, x + 88, y + 35, sub, "middle", "g-label sm");
+    note(g, x + 166, y + 53, f0(100 * lvl) + "%", "end", "g-label sm");
+  };
+  arrow("M196 55 C226 55 236 90 256 100"); arrow("M196 157 C226 157 236 122 256 112"); arrow("M432 100 C452 80 460 62 470 58"); arrow("M432 112 C448 190 452 244 468 256");
+  arrow("M344 200 L344 142", true); arrow("M558 126 L558 90", true);
+  box(20, 24, "Tissue factor + VIIa", "the first spark", "extrinsic", K.init, "--rbc");
+  box(20, 126, "VIII, IX, XI", "makes it explode", "amplify", K.amp, "--rbc");
+  box(256, 75, "Thrombin", "the master enzyme", "thrombinP", K.peak / 100, "--artery");
+  box(470, 24, "Fibrin mesh", "fibrinogen → fibrin", "fibrin", K.str, "--ink");
+  box(470, 126, "Plasmin", "dissolves the clot later", "lysis", K.lysis, "--lymph-d");
+  box(470, 228, "Platelet plug", "sticks and clumps", "plug", K.plugMax / .75, "--rate");
+  box(256, 200, "Brakes and drugs", "antithrombin, DOACs", "anticoag", K.drugFx, "--warn");
+}
+/* a calf vein with a valve pocket, where the clot forms */
+const T_PATH = "M16 150 C110 164 196 128 320 134 C444 140 520 162 624 148";
+function buildVein(){
+  tFig.textContent = ""; tDyn = {};
+  tFig.classList.toggle("hide-labels", !V.labT);
+  const T = Sim.T, g = el("g", {}, tFig), under = el("g", {}, g), vs = el("g", {}, g), dots = el("g", {}, g), L = el("g", { class: "labels" }, g);
+  el("rect", { x: 8, y: 200, width: 624, height: 78, rx: 30, fill: C("--muscle-bg"), opacity: .5, "data-part": "muscle" }, under);
+  tube(vs, T_PATH, C("--vein-d"), C("--vein"), 58, 46, "vein");
+  const vp = samplePath(tFig, T_PATH, 3); tDyn.vp = vp;
+  [.3, .7].forEach(u => {
+    const k = Math.round(u * (vp.length - 1)), a = vp[k], b = vp[Math.min(vp.length - 1, k + 14)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 21, ny = dx / l * 21;
+    el("path", { d: `M${a[0] + nx} ${a[1] + ny} L${b[0]} ${b[1]} L${a[0] - nx} ${a[1] - ny}`, fill: "none", stroke: C("--vein-d"), "stroke-width": 2.4, "stroke-linejoin": "round", "pointer-events": "none" }, vs);
+    el("circle", { cx: a[0], cy: a[1], r: 13, fill: "transparent", "data-part": "valve" }, vs);
+  });
+  const k1 = Math.round(.3 * (vp.length - 1)), a1 = vp[k1], sz = T.size, rx = 9 + 40 * sz, ry = 5 + 14 * sz;
+  if (sz > 0) tDyn.thr = el("ellipse", { cx: (a1[0] + 12).toFixed(1), cy: (a1[1] + 22 - ry).toFixed(1), rx: rx.toFixed(1), ry: ry.toFixed(1), fill: mix(C("--rbc-v"), C("--ink"), .35), stroke: C("--vein-d"), "stroke-width": 1.4, "pointer-events": "none" }, vs);
+  const hy = Math.round(P.hyper / 12);
+  for (let i = 0; i < hy; i++){ const x = a1[0] - 6 + seed(i + 5) * (rx * 2 + 10), y = a1[1] + 8 + seed(i + 9) * 12; el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.4, fill: PLT(), "pointer-events": "none" }, vs); el("line", { x1: x.toFixed(1), y1: y.toFixed(1), x2: (x + 14 * (seed(i + 3) - .5)).toFixed(1), y2: (y - 14).toFixed(1), stroke: C("--ink"), "stroke-width": .9, opacity: .6, "pointer-events": "none" }, vs); }
+  const wn = Math.round(P.wall / 10);
+  for (let i = 0; i < wn; i++){ const x = a1[0] - 40 + i * 9, y = a1[1] + 25; el("path", { d: `M${x} ${y} l3 6 l3 -6`, fill: "none", stroke: C("--warn"), "stroke-width": 2, "stroke-linecap": "round", "pointer-events": "none" }, vs); }
+  el("ellipse", { cx: a1[0] + 12, cy: a1[1] + 14, rx: 36, ry: 16, fill: "transparent", "data-part": "venous" }, vs);
+  tDyn.emb = el("circle", { r: 6.5, fill: mix(C("--rbc-v"), C("--ink"), .35), stroke: C("--vein-d"), "stroke-width": 1.2, opacity: 0, "pointer-events": "none" }, dots); tDyn.eu = 0;
+  el("rect", { x: 520, y: 96, width: 112, height: 90, fill: "transparent", "data-part": "embolus" }, vs);
+  tDyn.flow = flow(dots, vp, C("--rbc-v"), { n: 22, r: 3.6 });
+  note(L, 20, 24, "A calf vein, seen from the side", "start", "g-label in halo"); note(L, 20, 262, "Calf muscle", "start", "g-label sm halo");
+  label(L, 150, 82, "Valve", vp[Math.round(.3 * (vp.length - 1))][0], vp[Math.round(.3 * (vp.length - 1))][1] - 14, "middle");
+  label(L, 200, 226, sz > 0 ? "Clot (thrombus)" : "Valve pocket", a1[0] + 12, a1[1] + 30, "start");
+  if (wn) label(L, 70, 226, "Wall injury", a1[0] - 36, a1[1] + 30, "middle", "g-label sm halo");
+  note(L, 624, 214, "To the heart and lungs →", "end", "g-label sm halo");
+}
+function animVein(dt){
+  if (!tDyn.flow) return;
+  const s = 1 - .85 * P.stasis / 100; tDyn.flow.step(dt, 1 + 5 * s, .03 + .17 * s);
+  if (Sim.T.size > .55 && tDyn.emb){ tDyn.eu += dt * .12; if (tDyn.eu > 1) tDyn.eu = 0; const [x, y] = atPts(tDyn.vp, .3 + .7 * tDyn.eu); tDyn.emb.setAttribute("cx", x.toFixed(1)); tDyn.emb.setAttribute("cy", y.toFixed(1)); tDyn.emb.setAttribute("opacity", .95); }
+  else if (tDyn.emb) tDyn.emb.setAttribute("opacity", 0);
+}
+
+/* =========================================================================
    CHARTS
    ========================================================================= */
-const charts = { vess: makeCanvas($("#vessChart")), ortho: makeCanvas($("#orthoChart")), loss: makeCanvas($("#lossChart")) };
+const charts = { vess: makeCanvas($("#vessChart")), ortho: makeCanvas($("#orthoChart")), loss: makeCanvas($("#lossChart")), clot: makeCanvas($("#clotChart")), virch: makeCanvas($("#virchChart")) };
 const dirtyAll = () => Object.values(charts).forEach(c => c.dirty = true);
 function drawVess(){
   const c = charts.vess, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
@@ -4533,7 +5234,37 @@ function drawLoss(){
   txt(ctx, "lying", X(2400) - 4, Y0(S[12].hrL) - 6, C("--rate"), "right"); txt(ctx, "after 4 min standing", X(2400) - 4, Y0(S[12].hrS) + 14, C("--artery"), "right");
   const xc = X(P.loss); line(ctx, xc, ys[0], xc, ys[1] + hs[1], C("--ink"), 1, [3, 3]);
 }
-const DRAW = { vess: drawVess, ortho: drawOrtho, loss: drawLoss };
+function drawClot(){
+  const c = charts.clot, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
+  const K = Sim.K, R = Sim.KR, ref = O.changed(), x0 = 46, x1 = W2 - 12, { ys, hs } = stack(H2, 10, 24, [.5, .5], 22), X = t => x0 + (x1 - x0) * t / CUT_T;
+  const lane = (i, name, a, ra, lo, hi, col) => {
+    const y0 = ys[i], h = hs[i], Y = v => y0 + h - h * clamp((v - lo) / (hi - lo)), last = a.length - 1;
+    panel(ctx, x0, y0, x1 - x0, h, [[lo, Y(lo)], [(lo + hi) / 2, Y((lo + hi) / 2)], [hi, Y(hi)]], v => f0(v));
+    txt(ctx, name, x0 + 4, y0 + 11, C("--ink"), "left", FONT_B);
+    const pts = arr => arr.map((v, k) => [X(K.t[k]), Y(v)]).filter((_, k) => k % 5 === 0 || k === last);
+    if (ref) poly(ctx, pts(ra), C("--line-strong"), 1.4, [5, 4]);
+    poly(ctx, pts(a), C(col), 2.4);
+    return Y;
+  };
+  const mxL = niceTop(Math.max(...K.loss, ...R.loss, 20) * 1.1);
+  const Y0 = lane(0, "Thrombin made (% of the healthy peak)", K.th, R.th, 0, 120, "--rbc"), Y1 = lane(1, "Blood lost from the cut (mL)", K.loss, R.loss, 0, mxL, "--artery");
+  for (let t = 0; t <= CUT_T; t += 5) txt(ctx, t === 0 ? "cut" : t + " min", X(t), H2 - 7, C("--muted"), t === 0 ? "left" : t === CUT_T ? "right" : "center");
+  const ki = clamp(Math.round(V.ct / CUT_DT), 0, K.t.length - 1), xc = X(K.t[ki]); line(ctx, xc, ys[0], xc, ys[1] + hs[1], C("--ink"), 1, [3, 3]);
+  dot(ctx, xc, Y0(K.th[ki]), C("--ink"), 3.4); dot(ctx, xc, Y1(K.loss[ki]), C("--ink"), 3.4);
+}
+function drawVirch(){
+  const c = charts.virch, ctx = c.ctx, W2 = c.w, H2 = c.h; ctx.clearRect(0, 0, W2, H2);
+  const T = Sim.T, bars = [["Slow flow", T.rS, "--vein"], ["Clotting tendency", T.rH, "--rate"], ["Vein wall injury", T.rW, "--plaque-d"], ["All three together", T.raw, "--artery"], ["After treatment", T.RR, "--ok"]];
+  const x0 = Math.min(150, W2 * .34), x1 = W2 - 58, mx = niceTop(Math.max(...bars.map(b => b[1]), 4) * 1.1), rowH = (H2 - 34) / bars.length, X = v => x0 + (x1 - x0) * clamp(v / mx);
+  for (let k = 0; k <= 5; k++){ const v = mx * k / 5, x = X(v); line(ctx, x, 6, x, H2 - 26, C("--line"), 1); txt(ctx, f1(v) + "×", x, H2 - 10, C("--muted"), k === 0 ? "left" : k === 5 ? "right" : "center"); }
+  bars.forEach(([n, v, col], i) => {
+    const y = 8 + i * rowH; txt(ctx, n, x0 - 8, y + rowH / 2 + 4, C("--ink"), "right");
+    ctx.globalAlpha = .85; ctx.fillStyle = C(col); ctx.fillRect(x0, y + 6, Math.max(2, X(v) - x0), rowH - 12); ctx.globalAlpha = 1;
+    txt(ctx, f1(v) + "×", Math.min(X(v) + 6, W2 - 6), y + rowH / 2 + 4, C("--ink"), X(v) + 6 > W2 - 40 ? "right" : "left", FONT_B);
+  });
+  line(ctx, X(1), 4, X(1), H2 - 26, C("--ink"), 1.4, [4, 3]); txt(ctx, "healthy = 1×", X(1) + 4, H2 - 28 - 2, C("--muted"), "left");
+}
+const DRAW = { vess: drawVess, ortho: drawOrtho, loss: drawLoss, clot: drawClot, virch: drawVirch };
 const drawCharts = () => { for (const k in charts){ if (O.visible(charts[k].node)){ charts[k].dirty = false; DRAW[k](); } else charts[k].dirty = true; } };
 
 /* =========================================================================
@@ -4569,6 +5300,30 @@ tS.addEventListener("input", () => { V.t = +tS.value; syncUI(); charts.ortho.dir
 const tPlay = $("#tPlay");
 tPlay.addEventListener("click", () => { V.play = !V.play; if (V.play && V.t >= 540) V.t = T0; syncUI(); });
 
+const labK = chipToggle($("#cutTools"), "labK", "Labels", true);
+labK.addEventListener("click", () => { V.labK = !V.labK; syncUI(); kFig.classList.toggle("hide-labels", !V.labK); nFig.classList.toggle("hide-labels", !V.labK); });
+const labT = chipToggle($("#veinTools"), "labT", "Labels", true);
+labT.addEventListener("click", () => { V.labT = !V.labT; syncUI(); tFig.classList.toggle("hide-labels", !V.labT); });
+const pltS = slider($("#clotSliders"), { id: "sPlt", label: "Platelets", min: 5, max: 450, step: 5, value: P.plt, ends: ["5", "450 × 10⁹/L"] });
+const pfunS = slider($("#clotSliders"), { id: "sPfun", label: "How well platelets work (aspirin lowers it)", min: 0, max: 100, step: 5, value: P.pfun, ends: ["Not at all", "Normal"] });
+const f8S = slider($("#clotSliders"), { id: "sF8", label: "Factor VIII (haemophilia A)", min: 1, max: 150, step: 1, value: P.f8, ends: ["1%", "150%"] });
+const vkS = slider($("#clotSliders"), { id: "sVk", label: "Vitamin K factors (warfarin, liver)", min: 5, max: 100, step: 5, value: P.vk, ends: ["5%", "100%"] });
+const fibS = slider($("#clotSliders"), { id: "sFib", label: "Fibrinogen", min: .5, max: 5, step: .5, value: P.fib, ends: ["0.5 g/L", "5 g/L"] });
+const doacS = slider($("#clotSliders"), { id: "sDoac", label: "Blood thinner (heparin, apixaban, rivaroxaban)", min: 0, max: 100, step: 5, value: P.doac, ends: ["None", "Full effect"] });
+const txaB = toggle($("#clotBtns"), "tTxa", "Tranexamic acid");
+[[pltS, "plt"], [pfunS, "pfun"], [f8S, "f8"], [vkS, "vk"], [fibS, "fib"], [doacS, "doac"]].forEach(([s, k]) => s.addEventListener("input", () => { P[k] = +s.value; changed(); }));
+txaB.addEventListener("click", () => { P.txa = !P.txa; changed(); });
+const stasisS = slider($("#virchSliders"), { id: "sStasis", label: "Slow flow in the leg veins (sitting still, bed rest)", min: 0, max: 100, step: 5, value: P.stasis, ends: ["Normal", "Almost still"] });
+const hyperS = slider($("#virchSliders"), { id: "sHyper", label: "Blood that clots too easily (factor V Leiden, pregnancy, cancer)", min: 0, max: 100, step: 5, value: P.hyper, ends: ["Normal", "Very strong"] });
+const wallS = slider($("#virchSliders"), { id: "sWall", label: "Injury to the vein wall (surgery, a fracture)", min: 0, max: 100, step: 5, value: P.wall, ends: ["None", "Severe"] });
+[[stasisS, "stasis"], [hyperS, "hyper"], [wallS, "wall"]].forEach(([s, k]) => s.addEventListener("input", () => { P[k] = +s.value; changed(); }));
+const kS = slider($("#kTime"), { id: "sKTime", label: "Minutes since the cut", min: 0, max: CUT_T, step: .5, value: V.ct, ends: ["The cut", "30 min"] });
+kS.addEventListener("input", () => { V.ct = +kS.value; syncUI(); charts.clot.dirty = true; renderAll(); });
+const kPlay = $("#kPlay");
+kPlay.addEventListener("click", () => { V.cplay = !V.cplay; if (V.cplay && V.ct >= CUT_T) V.ct = 0; syncUI(); });
+readouts("#clotRO", [["kBt", "Bleeding time"], ["kInr", "INR"], ["kAptt", "aPTT"], ["kPeak", "Thrombin peak"], ["kStr", "Clot strength"], ["kLoss", "Blood lost in 30 min"], ["kStop", "Bleeding stops after"], ["kNow", "Blood lost so far"]]);
+readouts("#virchRO", [["tRR", "Chance of a clot, against healthy"], ["tAbs", "Clots per 1,000 people a year"], ["tSize", "Size of the clot"]]);
+
 readouts("#anatRO", [["aBp", "Blood pressure now"], ["aHr", "Pulse now"], ["aHct", "Haematocrit"], ["aHb", "Haemoglobin"], ["aCo", "Cardiac output"], ["aBv", "Blood volume"]]);
 readouts("#vesRO", [["bQ", "Calf blood flow"], ["bPc", "Capillary pressure, start"], ["bDist", "Pressure past the narrowing"], ["bVen", "Pressure in the ankle vein"], ["bFilt", "Water leaving the capillaries"], ["bPi", "Pressure in the tissue"], ["bSwell", "Ankle swelling"], ["bSupply", "Blood supply ÷ need"]]);
 readouts("#cRO", [["cHrL", "Pulse lying"], ["cSbpL", "Systolic pressure lying"], ["cHrS", "Pulse at this moment"], ["cSbpS", "Systolic at this moment"], ["cSv", "Blood per beat at this moment"], ["cCo", "Cardiac output lying"], ["cDo2", "Oxygen delivered lying"], ["cVol", "Blood not pooled in the legs"]]);
@@ -4598,6 +5353,12 @@ function syncUI(){
   set(baroS, "baro", P.baro + "%"); set(toneS, "tone", P.tone + "%"); set(ageS, "age", P.age + " years");
   tS.value = V.t; $("#sTime-o").textContent = V.t < 0 ? `${-V.t} s before` : V.t === 0 ? "now" : V.t < 60 ? `${V.t} s` : f1(V.t / 60) + " min";
   tPlay.setAttribute("aria-pressed", String(V.play)); tPlay.textContent = V.play ? "Pause" : "Stand up and play";
+  set(pltS, "plt", P.plt + " × 10⁹/L"); set(pfunS, "pfun", P.pfun + "%"); set(f8S, "f8", P.f8 + "%"); set(vkS, "vk", P.vk + "%"); set(fibS, "fib", P.fib + " g/L");
+  set(doacS, "doac", P.doac ? P.doac + "%" : "none"); txaB.setAttribute("aria-pressed", String(P.txa));
+  set(stasisS, "stasis", P.stasis ? P.stasis + "%" : "normal"); set(hyperS, "hyper", P.hyper ? P.hyper + "%" : "normal"); set(wallS, "wall", P.wall ? P.wall + "%" : "none");
+  [[labK, V.labK], [labT, V.labT]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
+  kS.value = V.ct; $("#sKTime-o").textContent = V.ct <= 0 ? "the cut" : f1(V.ct) + " min";
+  kPlay.setAttribute("aria-pressed", String(V.cplay)); kPlay.textContent = V.cplay ? "Pause" : "Make a cut and play";
   leakS.disabled = false;
 }
 function changed(){ recompute(); syncUI(); rebuild(); renderAll(); dirtyAll(); O.altered(); }
@@ -4605,12 +5366,16 @@ let builtKey = "";
 function rebuild(force){
   const hct = f2(Sim.C.hct);
   const wk = [hct, V.labA].join("|"), vk = [P.sten, P.valves, P.pose, P.rad, V.labV, Math.round(Sim.B.swell / 4)].join("|"), ck = [V.labC].join("|");
+  const kk = [V.labK].join("|"), nk = [V.labK, P.plt, P.pfun, P.f8, P.vk, P.fib, P.doac, P.txa].join("|"), tk = [V.labT, f2(Sim.T.size), Math.round(P.wall / 10), Math.round(P.hyper / 12)].join("|");
   const prev = builtKey.split("#");
   if (force) buildTree();
+  if (force || kk !== prev[3]) buildCut();
+  if (force || nk !== prev[4]) buildCasc();
+  if (force || tk !== prev[5]) buildVein();
   if (force || wk !== prev[0]) buildWalls();
   if (force || vk !== prev[1]) buildCalf();
   if (force || ck !== prev[2]) buildLoop();
-  builtKey = [wk, vk, ck].join("#");
+  builtKey = [wk, vk, ck, kk, nk, tk].join("#");
 }
 
 /* =========================================================================
@@ -4650,6 +5415,21 @@ function renderAll(){
   if (Cm.hb < 120) cm.push(alertBox("warn", msgTitle("anaemia"), msgText("anaemia")));
   putHTML($("#cMsg"), cm.join(""));
   renderAbo();
+  /* clotting */
+  const K = Sim.K, KR = Sim.KR, T = Sim.T, TR = Sim.TR, ki = clamp(Math.round(V.ct / CUT_DT), 0, K.t.length - 1);
+  ro("kBt", f1(K.BT), "min", D(K.BT, KR.BT, 1)); ro("kInr", f1(K.inr), "", D(K.inr, KR.inr, 1)); ro("kAptt", f0(K.aptt), "s", D(K.aptt, KR.aptt));
+  ro("kPeak", f0(K.peak), "%", D(K.peak, KR.peak)); ro("kStr", f0(100 * K.str), "%", D(100 * K.str, 100 * KR.str));
+  ro("kLoss", f0(K.loss30), "mL", D(K.loss30, KR.loss30)); ro("kStop", K.stop === null ? "not in 30" : f1(K.stop), "min", K.stop === null || KR.stop === null ? "" : D(K.stop, KR.stop, 1));
+  ro("kNow", f0(K.loss[ki]), "mL", D(K.loss[ki], KR.loss[ki]));
+  ro("tRR", f1(T.RR), "×", D(T.RR, TR.RR, 1)); ro("tAbs", f1(T.per1000), "", D(T.per1000, TR.per1000, 1)); ro("tSize", f0(100 * T.size), "%", D(100 * T.size, 100 * TR.size));
+  paintCut();
+  const km = [];
+  if (P.plt < 30) km.push(alertBox("warn", msgTitle("cPlt"), msgText("cPlt")));
+  if (P.f8 < 40) km.push(alertBox("warn", msgTitle("cHaemo"), msgText("cHaemo")));
+  if (K.inr > 4) km.push(alertBox("warn", msgTitle("cInr"), msgText("cInr")));
+  if (K.stop === null) km.push(alertBox("warn", msgTitle("cBleed"), msgText("cBleed")));
+  putHTML($("#clotMsg"), km.join(""));
+  putHTML($("#virchMsg"), T.RR >= 8 ? alertBox("warn", msgTitle("tRisk"), msgText("tRisk")) : "");
   /* hero */
   const sub = (v, d = 0) => O.changed() ? `healthy ${(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d)}` : "";
   O.setStat("bp", `${f0(N.sbp)}/${f0(N.dbp)}`, O.changed() ? `healthy ${f0(RN.sbp)}/${f0(RN.dbp)}` : ""); O.setStat("hr", f0(N.hr), sub(RN.hr)); O.setStat("hb", f0(N.hb), sub(RN.hb));
@@ -4662,14 +5442,16 @@ function renderAll(){
 const LABEL = {
   loss: () => `Blood lost ${P.loss} mL`, tx: () => `${P.tx} unit${P.tx > 1 ? "s" : ""} of red cells`, hb: () => `Haemoglobin ${P.hb} g/L`, baro: () => `Baroreflex ${P.baro}%`,
   tone: () => `Vessel tone ${P.tone}%`, age: () => `Age ${P.age}`, rad: () => `Arterioles ${P.rad}%`, sten: () => `Artery ${P.sten}% narrowed`, alb: () => `Albumin ${P.alb} g/L`,
-  leak: () => `Capillary leak ${P.leak}%`, lymph: () => `Lymph drainage ${P.lymph}%`, rap: () => `Venous pressure ${P.rap} mmHg`, pose: () => ({ stand: "Standing still", walk: "Walking" }[P.pose]), valves: () => "Failed vein valves"
+  leak: () => `Capillary leak ${P.leak}%`, lymph: () => `Lymph drainage ${P.lymph}%`, rap: () => `Venous pressure ${P.rap} mmHg`, pose: () => ({ stand: "Standing still", walk: "Walking" }[P.pose]), valves: () => "Failed vein valves",
+  plt: () => `Platelets ${P.plt} × 10⁹/L`, pfun: () => `Platelet function ${P.pfun}%`, f8: () => `Factor VIII ${P.f8}%`, vk: () => `Vitamin K factors ${P.vk}%`, fib: () => `Fibrinogen ${P.fib} g/L`,
+  doac: () => `Blood thinner ${P.doac}%`, txa: () => "Tranexamic acid", stasis: () => `Slow vein flow ${P.stasis}%`, hyper: () => `Clotting tendency ${P.hyper}%`, wall: () => `Vein wall injury ${P.wall}%`
 };
-const SECTION = { loss: "circulation", tx: "circulation", hb: "circulation", baro: "circulation", tone: "circulation", age: "circulation", rad: "vessels", sten: "vessels", alb: "vessels", leak: "vessels", lymph: "vessels", rap: "vessels", pose: "vessels", valves: "vessels" };
+const SECTION = { loss: "circulation", tx: "circulation", hb: "circulation", baro: "circulation", tone: "circulation", age: "circulation", rad: "vessels", sten: "vessels", alb: "vessels", leak: "vessels", lymph: "vessels", rap: "vessels", pose: "vessels", valves: "vessels", plt: "clotting", pfun: "clotting", f8: "clotting", vk: "clotting", fib: "clotting", doac: "clotting", txa: "clotting", stasis: "clotting", hyper: "clotting", wall: "clotting" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const Cm = Sim.C, B = Sim.B, abi = clamp(B.p[2] / Math.max(1, B.p[1]), 0, 1.2);
   return { hb: f0(Cm.hb), hct: f0(100 * Cm.hct), rel: f0(100 * Cm.hct / .44) + "%", loss: P.loss, pct: f0(lossPct()), cls: lossClass(P.loss), sten: P.sten, swell: f0(B.swell), pi: f1(B.Pi),
-    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)) };
+    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)), bt: f1(Sim.K.BT), cut: f0(Sim.K.loss30), inr: f1(Sim.K.inr), aptt: f0(Sim.K.aptt), peak: f0(Sim.K.peak), str: f0(100 * Sim.K.str), rr: f1(Sim.T.RR), per: f1(Sim.T.per1000), vk: P.vk, fib: P.fib, plt: P.plt, pfun: P.pfun };
 }
 O.alter({
   title: () => O.get("alter.title"),
@@ -4695,12 +5477,20 @@ O.alter({
       if (P.tone !== 100) N(["tone", "age"], "vesTone");
     }
     if (sec === "circulation" && P.rap > 6) N("rap", "circRap");
+    const bleedK = ["plt", "pfun", "f8", "vk", "fib", "doac"];
+    if (sec === "clotting"){
+      if (Sim.K.BT > 8 || Sim.K.stop === null || Sim.K.loss30 > 100) N(bleedK, "clotBleed");
+      else if (P.plt < 150 || P.pfun < 100) N(["plt", "pfun"], "clotPlatelet");
+      if (Sim.T.RR > 2) N(["stasis", "hyper", "wall", "doac", "pfun", "f8", "vk"], "clotRisk");
+    }
+    if (sec === "circulation" && Sim.K.loss30 > 200) N(bleedK, "circClot");
     if (sec === "systems"){
       if (P.loss >= 750) N("loss", "sysShock");
       if (Cm.hb < 120) N(["hb", "loss", "tx"], "sysAnaemia");
       if (P.baro < 50) N("baro", "sysFaint");
       if (B.swell > 12) N(oedema, "sysOedema");
       if (B.supply / B.need < .9) N(["sten", "rad", "pose"], "sysIschaemia");
+      if (P.vk < 60 || P.fib < 2) N(["vk", "fib"], "sysClot");
     }
     return out;
   },
@@ -4715,6 +5505,8 @@ O.alter({
     num("rad", 50, 150, 2); num("sten", 0, 90, 1); num("alb", 15, 45, 1); num("leak", 0, 100, 1); num("lymph", 0, 100, 1); num("rap", 0, 20, 1);
     const ps = Q.get("pose"); if (ps === "stand" || ps === "walk") P.pose = ps;
     if (Q.get("valves") === "0") P.valves = false;
+    num("plt", 5, 450, 5); num("pfun", 0, 100, 5); num("f8", 1, 150, 1); num("vk", 5, 100, 5); num("fib", .5, 5, .5); num("doac", 0, 100, 5); num("stasis", 0, 100, 5); num("hyper", 0, 100, 5); num("wall", 0, 100, 5);
+    if (Q.get("txa") === "1") P.txa = true;
   }
 });
 
@@ -4725,25 +5517,32 @@ O.exportData(() => {
   const Cm = Sim.C, Rm = Sim.R, B = Sim.B, RB = Sim.RB, ortho = [], bedT = [], lossT = [];
   for (let i = 0; i < Cm.t.length; i += 10) ortho.push([Cm.t[i], f0(Cm.hr[i]), f0(Cm.sbp[i]), f0(Cm.dbp[i]), f0(Cm.sv[i]), f2(Cm.co[i]), f0(Cm.vol[i]), f0(Rm.hr[i]), f0(Rm.sbp[i])]);
   ["Artery", "After the narrowing", "Capillary start", "Capillary end", "Ankle vein"].forEach((n, k) => bedT.push([n, f0(B.p[k + 1]), f0(RB.p[k + 1])]));
+  const cutT = []; for (let i = 0; i < Sim.K.t.length; i += 10) cutT.push([Sim.K.t[i], f0(Sim.K.th[i]), f1(Sim.K.loss[i]), f1(Sim.KR.loss[i])]);
+  const virT = [["Slow flow", f2(Sim.T.rS)], ["Clotting tendency", f2(Sim.T.rH)], ["Vein wall injury", f2(Sim.T.rW)], ["All three together", f2(Sim.T.raw)], ["After treatment", f2(Sim.T.RR)]];
   sweep().forEach(s => lossT.push([s.l, f0(s.hrL), f0(s.hrS), f0(s.sbpL), f0(s.sbpS)]));
   return [
     { name: "Standing up over ten minutes", columns: ["Seconds since standing (s)", "Heart rate (bpm)", "Systolic pressure (mmHg)", "Diastolic pressure (mmHg)", "Stroke volume (mL)", "Cardiac output (L/min)", "Blood not pooled in the legs (mL)", "Healthy heart rate (bpm)", "Healthy systolic pressure (mmHg)"], rows: ortho },
     { name: "Pressure along the leg", columns: ["Station", "This person (mmHg)", "Healthy (mmHg)"], rows: bedT },
-    { name: "Blood lost against heart rate and pressure", columns: ["Blood lost (mL)", "Heart rate lying (bpm)", "Heart rate standing (bpm)", "Systolic lying (mmHg)", "Systolic standing (mmHg)"], rows: lossT }
+    { name: "Blood lost against heart rate and pressure", columns: ["Blood lost (mL)", "Heart rate lying (bpm)", "Heart rate standing (bpm)", "Systolic lying (mmHg)", "Systolic standing (mmHg)"], rows: lossT },
+    { name: "A cut: thrombin and blood lost", columns: ["Minutes since the cut", "Thrombin (% of the healthy peak)", "Blood lost (mL)", "Healthy blood lost (mL)"], rows: cutT },
+    { name: "Risk of a clot in a leg vein", columns: ["Cause", "Risk against healthy (×)"], rows: virT }
   ];
 });
 
 /* =========================================================================
    LOOP
    ========================================================================= */
-let chartAcc = 0, roAcc = 0, playAcc = 0;
+let chartAcc = 0, roAcc = 0, playAcc = 0, cutAcc = 0;
 O.onTick((dt, real) => {
   const N = nowNow(); V.beat += dt * N.hr / 60;
   if (O.visible(aFig)) animTree(dt);
   if (O.visible(wFig)) animWalls();
   if (O.visible(vFig)) animCalf(dt);
   if (O.visible(cFig)) paintLoop(dt);
+  if (O.visible(kFig)) animCut(dt);
+  if (O.visible(tFig)) animVein(dt);
   if (V.play && dt > 0){ playAcc += real; if (playAcc > .08){ V.t = Math.min(540, V.t + Math.round(playAcc * 30)); playAcc = 0; if (V.t >= 540) V.play = false; syncUI(); charts.ortho.dirty = true; renderAll(); } }
+  if (V.cplay && dt > 0){ cutAcc += real; if (cutAcc > .08){ V.ct = Math.min(CUT_T, Math.round((V.ct + cutAcc * 1.5) * 10) / 10); cutAcc = 0; if (V.ct >= CUT_T) V.cplay = false; syncUI(); charts.clot.dirty = true; renderAll(); } }
   chartAcc += real; roAcc += real;
   if (chartAcc > .4 || Object.values(charts).some(c => c.dirty)){ chartAcc = 0; for (const k in charts){ const c = charts[k]; if (c.dirty && O.visible(c.node)){ c.dirty = false; DRAW[k](); } } }
   if (roAcc > .5){ roAcc = 0; renderAll(); }
@@ -4752,7 +5551,7 @@ O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); }
 
 recompute(); syncUI(); rebuild(true); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); dirtyAll(); }));
-window.__blood = { P, V, Sim, circ, bed }; /* for debugging in the console */
+window.__blood = { P, V, Sim, circ, bed, clot, virch }; /* for debugging in the console */
 O.start();
 drawCharts();
 })();

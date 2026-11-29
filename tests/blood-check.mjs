@@ -10,6 +10,11 @@
        standing; a 70% stenosis leaves the calf short of blood on walking but not at rest;
        failed valves, a raised venous pressure and blocked lymph swell the ankle;
        the blood-group table is right (O- gives to everyone, AB+ takes from everyone);
+     - the clotting models give the textbook patterns: haemophilia lengthens the aPTT and leaves the
+       bleeding time normal, warfarin gives an INR near 3, few platelets lengthen the bleeding time
+       with a normal INR and aPTT, aspirin lengthens it a little, a blood thinner lengthens the aPTT,
+       low fibrinogen weakens the clot, and slow flow, a hurt wall and a clotting tendency multiply
+       the risk of a leg vein clot (a blood thinner lowers it);
      - the reading levels and parts of the day switch without errors, every part of the figures
        opens the inspector, every figure part has content at four levels and every content part
        is drawn;
@@ -42,16 +47,19 @@ for (const scheme of ['light', 'dark']){
   const setR = async (id, v) => { await pg.evaluate(([id, v]) => { const n = document.getElementById(id); n.value = v; n.dispatchEvent(new Event('input', { bubbles: true })); }, [id, v]); await pg.waitForTimeout(300); };
   const reset = async () => { const r = await pg.$('[data-alt-reset]'); if (r){ await r.click(); await pg.waitForTimeout(300); } };
   /* every slider: one change, and back */
-  for (const [id, to, back] of [['sLoss', 700, 0], ['sTx', 2, 0], ['sHb', 100, 150], ['sBaro', 50, 100], ['sTone', 120, 100], ['sAge', 60, 35], ['sRad', 80, 100], ['sSten', 40, 0], ['sAlb', 25, 40], ['sLeak', 30, 0], ['sLym', 50, 100], ['sRap', 10, 3]]){
+  for (const [id, to, back] of [['sLoss', 700, 0], ['sTx', 2, 0], ['sHb', 100, 150], ['sBaro', 50, 100], ['sTone', 120, 100], ['sAge', 60, 35], ['sRad', 80, 100], ['sSten', 40, 0], ['sAlb', 25, 40], ['sLeak', 30, 0], ['sLym', 50, 100], ['sRap', 10, 3],
+    ['sPlt', 100, 250], ['sPfun', 60, 100], ['sF8', 30, 100], ['sVk', 50, 100], ['sFib', 1.5, 3], ['sDoac', 40, 0], ['sStasis', 50, 0], ['sHyper', 40, 0], ['sWall', 40, 0]]){
     await setR(id, to); ok(await bar() === 1, `${scheme}: ${id} registers one change`);
     await setR(id, back); ok(await bar() === 0, `${scheme}: ${id} switches back`);
   }
+  await pg.click('#tTxa'); await pg.waitForTimeout(250); ok(await bar() === 1, `${scheme}: tranexamic acid registers one change`);
+  await pg.click('#tTxa'); await pg.waitForTimeout(250); ok(await bar() === 0, `${scheme}: tranexamic acid switches back`);
   await pg.click('#tValves'); await pg.waitForTimeout(250); ok(await bar() === 1, `${scheme}: failed valves register one change`);
   await pg.click('#tValves'); await pg.waitForTimeout(250); ok(await bar() === 0, `${scheme}: valves switch back`);
   for (const v of ['stand', 'walk', 'lie']){ await pg.click(`#poseSeg [data-v="${v}"]`); await pg.waitForTimeout(250); }
   ok(await bar() === 0, `${scheme}: posture cycles and returns to healthy`);
-  await setR('sTime', 60); await pg.selectOption('#aboRec', 'A+'); await pg.selectOption('#aboDon', 'B-');
-  ok(await bar() === 0, `${scheme}: the clock and the blood groups are views`);
+  await setR('sTime', 60); await setR('sKTime', 20); await pg.selectOption('#aboRec', 'A+'); await pg.selectOption('#aboDon', 'B-');
+  ok(await bar() === 0, `${scheme}: the clocks and the blood groups are views`);
   /* blood groups */
   const fitsAll = await pg.evaluate(() => [...document.querySelectorAll('#aboTbl tr')].slice(1).map(r => [...r.querySelectorAll('td')].map(t => t.textContent)));
   ok(fitsAll.every(r => r[0] === '✓') && fitsAll[7].every(c => c === '✓'), `${scheme}: O- fits everyone and AB+ takes everyone`);
@@ -73,6 +81,31 @@ for (const scheme of ['light', 'dark']){
   await setR('sBaro', 0); const sbN = await num('cSbpS'); ok(sbN < sbp0 - 25, `${scheme}: no baroreflex: the pressure falls on standing (${sbN} against ${sbp0})`);
   ok(await pg.evaluate(() => [...document.querySelectorAll('#cMsg .alert b')].some(b => /pressure falls/i.test(b.textContent))), `${scheme}: it is flagged as orthostatic hypotension`);
   await reset();
+  /* clotting: a standard cut, the tests, and a clot in a vein */
+  const txt0 = k => pg.evaluate(k => document.querySelector(`[data-ro="${k}"]`).textContent, k);
+  const bt0 = await num('kBt'), inr0 = await num('kInr'), ap0 = await num('kAptt'), loss0 = await num('kLoss'), st0 = await num('kStop');
+  ok(bt0 >= 3 && bt0 <= 5 && inr0 === 1 && ap0 >= 28 && ap0 <= 32 && loss0 < 100 && st0 < 10, `${scheme}: a healthy cut stops by itself (bleeding time ${bt0} min, INR ${inr0}, aPTT ${ap0} s, ${loss0} mL, stops at ${st0} min)`);
+  await setR('sF8', 2); const apH = await num('kAptt'), btH = await num('kBt'), lossH = await num('kLoss'), pkH = await num('kPeak');
+  ok(apH > 60 && btH < 5 && lossH > 100 && pkH < 40 && /not in/.test(await txt0('kStop')), `${scheme}: haemophilia: a long aPTT (${apH}), a normal bleeding time (${btH}), a low thrombin peak (${pkH}%) and a cut that keeps oozing (${lossH} mL)`);
+  ok(await pg.evaluate(() => /keeps oozing|still oozing/.test(document.getElementById('clotMsg').textContent)), `${scheme}: the cut that does not stop is flagged`);
+  await reset();
+  await setR('sVk', 30); const inrW = await num('kInr'), apW = await num('kAptt'); ok(inrW > 2.4 && inrW < 3.6 && apW < 45, `${scheme}: warfarin: an INR of 2.5–3.5 (${inrW}) with a modest aPTT (${apW})`);
+  await reset();
+  await setR('sPlt', 15); const btP = await num('kBt'), inrP = await num('kInr'), apP = await num('kAptt'), lossP = await num('kLoss');
+  ok(btP > 8 && inrP === 1 && apP < 33 && lossP > loss0 * 2, `${scheme}: few platelets: a long bleeding time (${btP}) with a normal INR and aPTT, and more blood lost (${lossP} mL)`);
+  await reset();
+  await setR('sPfun', 50); const btA = await num('kBt'); ok(btA > bt0 && btA < 8, `${scheme}: aspirin lengthens the bleeding time a little (${btA})`);
+  await reset();
+  await setR('sDoac', 60); const apD = await num('kAptt'), pkD = await num('kPeak'); ok(apD > 50 && pkD < 60, `${scheme}: a blood thinner lengthens the aPTT (${apD}) and lowers the thrombin peak (${pkD}%)`);
+  await reset();
+  await setR('sFib', 1); const strF = await num('kStr'); ok(strF < 85, `${scheme}: low fibrinogen weakens the clot (${strF}%)`);
+  await reset();
+  const rr0 = await num('tRR'); ok(rr0 === 1, `${scheme}: healthy risk of a leg vein clot is 1× (${rr0})`);
+  await setR('sStasis', 60); const rrS = await num('tRR'); await setR('sWall', 60); await setR('sHyper', 30); const rrAll = await num('tRR');
+  ok(rrS > 1.8 && rrS < 2.6 && rrAll > rrS * 3 && rrAll > 8, `${scheme}: the three causes multiply (${rrS}× alone, ${rrAll}× together)`);
+  ok(await pg.evaluate(() => /clot in the leg is likely|high venous/i.test(document.getElementById('virchMsg').textContent)), `${scheme}: a high risk is flagged`);
+  await setR('sDoac', 100); const rrT = await num('tRR'); ok(rrT < rrAll / 5, `${scheme}: a blood thinner lowers it (${rrT}×)`);
+  await reset();
   /* the calf */
   await pg.click('#poseSeg [data-v="walk"]'); await setR('sSten', 70);
   const sup = await num('bSupply'); ok(sup < .9, `${scheme}: a 70% stenosis leaves the calf short on walking (${sup})`);
@@ -87,8 +120,9 @@ for (const scheme of ['light', 'dark']){
   await reset();
   ok(await bar() === 0, `${scheme}: reset clears everything`);
   /* labels and the clock */
-  for (const id of ['labA', 'labV', 'labC']){ await pg.click('#' + id); await pg.click('#' + id); }
+  for (const id of ['labA', 'labV', 'labC', 'labK', 'labT']){ await pg.click('#' + id); await pg.click('#' + id); }
   await pg.click('#tPlay'); await pg.waitForTimeout(800); await pg.click('#tPlay');
+  await pg.click('#kPlay'); await pg.waitForTimeout(800); await pg.click('#kPlay');
   for (const lv of ['ms', 'college', 'phd', 'hs']){ await pg.click(`.op-ctrls [data-v="${lv}"]`); await pg.waitForTimeout(250); }
   for (const ph of ['sleep', 'meal', 'exercise', 'rest']){ await pg.click(`.op-ctrls [data-v="${ph}"]`); await pg.waitForTimeout(400); }
   /* parts, with a stenosis so the plaque is drawn */

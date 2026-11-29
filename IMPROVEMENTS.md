@@ -257,6 +257,7 @@ Tracts (dorsal columns, spinothalamic, corticospinal), reflex arcs, and lesion l
 - **Drugs**: β-blockers, nitrates, digoxin and antiarrhythmics acting on the existing models.
 
 **Lungs**
+- **Breath sounds** ✅ Built in the mechanics section (`node tests/breath-sounds-check.mjs`). What is simplified, and what is still open: the sounds are rules over the one-compartment airflow model (noise ∝ flow, muffled by hyperinflation and by a poorly aired zone, bronchial breathing over the model's consolidated base, wheeze above fixed resistance thresholds as a few set tones, crackles as random events by condition and the fraction of the breath taken), not airway acoustics; left and right are not told apart. Not yet built: a pleural effusion or pneumothorax (absent sounds, dull percussion), a pleural rub, stridor (shared with the throat page), vocal resonance, egophony and whispering pectoriloquy, crackles that clear on coughing, and the back of the chest as separate sites.
 - **Pulmonary function in depth**: diffusing capacity (DLCO) and the alveolar gas equation with the A–a gradient.
 - **Mechanical ventilation**: volume vs pressure control, PEEP and the risk of barotrauma, using the existing compliance–resistance model.
 - **Acid–base**: respiratory acidosis and alkalosis with renal compensation, shared with the kidneys page.

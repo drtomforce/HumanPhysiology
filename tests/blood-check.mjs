@@ -11,7 +11,8 @@
        failed valves, a raised venous pressure and blocked lymph swell the ankle;
        the blood-group table is right (O- gives to everyone, AB+ takes from everyone);
      - the clotting models give the textbook patterns: haemophilia lengthens the aPTT and leaves the
-       bleeding time normal, warfarin gives an INR near 3, few platelets lengthen the bleeding time
+       bleeding time normal, warfarin gives an INR near 3 and a cut that still stops (as does mild
+       haemophilia or a blood thinner at 60%), few platelets lengthen the bleeding time
        with a normal INR and aPTT, aspirin lengthens it a little, a blood thinner lengthens the aPTT,
        low fibrinogen weakens the clot, and slow flow, a hurt wall and a clotting tendency multiply
        the risk of a leg vein clot (a blood thinner lowers it);
@@ -89,7 +90,13 @@ for (const scheme of ['light', 'dark']){
   ok(apH > 60 && btH < 5 && lossH > 100 && pkH < 40 && /not in/.test(await txt0('kStop')), `${scheme}: haemophilia: a long aPTT (${apH}), a normal bleeding time (${btH}), a low thrombin peak (${pkH}%) and a cut that keeps oozing (${lossH} mL)`);
   ok(await pg.evaluate(() => /keeps oozing|still oozing/.test(document.getElementById('clotMsg').textContent)), `${scheme}: the cut that does not stop is flagged`);
   await reset();
-  await setR('sVk', 30); const inrW = await num('kInr'), apW = await num('kAptt'); ok(inrW > 2.4 && inrW < 3.6 && apW < 45, `${scheme}: warfarin: an INR of 2.5–3.5 (${inrW}) with a modest aPTT (${apW})`);
+  await setR('sVk', 30); const inrW = await num('kInr'), apW = await num('kAptt'), stW = await num('kStop'); ok(inrW > 2.4 && inrW < 3.6 && apW < 45, `${scheme}: warfarin: an INR of 2.5–3.5 (${inrW}) with a modest aPTT (${apW})`);
+  ok(stW > st0 && stW < 25, `${scheme}: on warfarin at the usual target the cut still stops, later (${stW} min against ${st0})`);
+  await reset();
+  await setR('sF8', 30); const stM = await num('kStop'), msgM = await pg.evaluate(() => document.getElementById('clotMsg').textContent);
+  ok(stM > st0 && stM < 20 && !/haemophilia range|factor VIII/i.test(msgM), `${scheme}: mild haemophilia (30%): the cut stops later (${stM} min), with no severe-haemophilia alert`);
+  await reset();
+  await setR('sDoac', 60); const stD = await num('kStop'); ok(stD > st0 && stD < 20, `${scheme}: a blood thinner at 60%: the cut still stops (${stD} min)`);
   await reset();
   await setR('sPlt', 15); const btP = await num('kBt'), inrP = await num('kInr'), apP = await num('kAptt'), lossP = await num('kLoss');
   ok(btP > 8 && inrP === 1 && apP < 33 && lossP > loss0 * 2, `${scheme}: few platelets: a long bleeding time (${btP}) with a normal INR and aPTT, and more blood lost (${lossP} mL)`);

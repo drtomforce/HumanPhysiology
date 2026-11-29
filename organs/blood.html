@@ -1563,7 +1563,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "Fibrin is a sticky protein that forms long threads. The threads weave through the platelet plug like a net and catch red cells. The result is a firm clot that can seal a cut for days.",
    "hs": "Fibrinogen is a protein dissolved in the plasma (2–4 g/L). The enzyme thrombin snips it, and the pieces join into long fibrin threads. The mesh holds platelets and red cells together and makes the clot strong. Another enzyme, factor XIII, cross-links the threads so that they resist stretching. With little fibrinogen the clot is weak, even when everything else is normal.",
    "college": "Thrombin cleaves fibrinopeptides A and B from fibrinogen, the fibrin monomers polymerise into protofibrils and fibres, and factor XIIIa (activated by thrombin) cross-links them. Platelets then contract the clot and pull the wound edges together. Fibrinogen is low in severe liver disease, after massive bleeding replaced with fluids that contain none, and in disseminated intravascular coagulation. Cryoprecipitate or fibrinogen concentrate replaces it.",
-   "phd": "Clot strength in the model scales as (peak thrombin/100)^0.35 × (fibrinogen term)^0.8 × (0.5 + 0.5 × platelet term), where the fibrinogen term is [f/(f + 1)]/0.75 for f in g/L, equal to 1 at 3 g/L. These are shapes chosen to give the textbook ordering (the amplitude of thromboelastography falls with fibrinogen and platelets), not fitted values."
+   "phd": "Clot strength in the model scales as (peak thrombin/100)^0.35 × (fibrinogen term)^0.8 × (0.5 + 0.5 × platelet term), where the fibrinogen term is [f/(f + 1)]/0.75 for f in g/L, equal to 1 at 3 g/L. The fibrin seal over the cut rises to 0.97 × strength^0.45, so a weaker clot seals the cut later and less fully: on warfarin at an INR of 3 or in mild haemophilia the cut still stops, but later, while below about 5% factor VIII it keeps oozing. These are shapes chosen to give the textbook ordering (the amplitude of thromboelastography falls with fibrinogen and platelets), not fitted values."
   },
   "extrinsic": {
    "name": "Starting the chain: tissue factor",
@@ -1641,7 +1641,7 @@ canvas.trace{ display:block; width:100%; }
     "fibrin"
    ],
    "ms": "When the cut has healed, the clot is not needed any more. A second system, built around an enzyme called plasmin, slowly dissolves it. Some medicines slow this down to help in severe bleeding.",
-   "hs": "Plasmin is made from plasminogen, which is caught in the clot. It cuts the fibrin into pieces, and one of them, D-dimer, can be measured in blood. Tranexamic acid stops plasminogen from sticking to fibrin, so the clot lasts longer. In a large trial of injured patients with serious bleeding (CRASH-2), tranexamic acid given within 3 hours lowered the share who died from 16.0% to 14.5%. Clot-busting drugs such as alteplase do the opposite, and are used in strokes and heart attacks.",
+   "hs": "Plasmin is made from plasminogen, which is caught in the clot. It cuts the fibrin into pieces, and one of them, D-dimer, can be measured in blood. Tranexamic acid stops plasminogen from sticking to fibrin, so the clot lasts longer. In a large trial of injured patients with serious bleeding (CRASH-2), tranexamic acid lowered the share who died from 16.0% to 14.5%, and it helped most when given within 3 hours. Clot-busting drugs such as alteplase do the opposite, and are used in strokes and heart attacks.",
    "college": "Tissue plasminogen activator (tPA), released by the endothelium, converts plasminogen to plasmin on the fibrin surface, and α₂-antiplasmin and PAI-1 hold it back. Tranexamic acid occupies the lysine-binding sites of plasminogen. In CRASH-2 (about 20,000 patients) all-cause mortality was 14.5% with tranexamic acid and 16.0% with placebo (RR 0.91), and the benefit was greatest when it was given within 3 hours of the injury. D-dimer is used to rule out a clot in the lung or leg when the suspicion is low, and it also rises with surgery, pregnancy and infection.",
    "phd": "The model only draws the effect (plasmin activity falls to 15% with tranexamic acid) and does not simulate clot lysis over hours to days. PAI-1 peaks in the early morning, part of a daily rhythm in clot breakdown (see the sleep phase text). Source: CRASH-2 2010 (Lancet 376:23–32)."
   },
@@ -1847,6 +1847,12 @@ canvas.trace{ display:block; width:100%; }
     "college": "Vitamin K factors {vk}% and fibrinogen {fib} g/L are what a failing liver or a lack of vitamin K does; see the liver page.",
     "phd": "In cirrhosis the natural anticoagulants fall too (rebalanced haemostasis), so the INR does not predict bleeding well."
    },
+   "clotSlow": {
+    "ms": "The cut still stops, but later: after {stop} minutes instead of {stop0}.",
+    "hs": "The clot is weaker, so the cut stops later: after {stop} minutes instead of {stop0}, with {cut} mL lost.",
+    "college": "Thrombin peak {peak}%, INR {inr}, aPTT {aptt} s: the cut seals after {stop} min (healthy {stop0}), {cut} mL lost in 30 min.",
+    "phd": "Clot strength {str}% of healthy: the fibrin seal builds later and tops out lower, so the bleeding stops at {stop} min (healthy {stop0})."
+   },
    "clotPlatelet": {
     "ms": "The platelets stick less well, so the plug forms more slowly: {bt} minutes instead of 4.",
     "hs": "Fewer or weaker platelets make the plug slower and smaller: the bleeding time is {bt} minutes (healthy: 4).",
@@ -2021,12 +2027,12 @@ canvas.trace{ display:block; width:100%; }
     "id": "haemophilia",
     "name": "Haemophilia A",
     "params": {
-     "f8": "2"
+     "f8": "0"
     },
     "ms": "A boy whose blood has almost no factor VIII.",
-    "hs": "Severe haemophilia A: factor VIII at about 2%.",
-    "college": "Factor VIII 2%: the platelet plug forms, but the thrombin burst is weak and the cut keeps oozing.",
-    "phd": "Factor VIII 2%: thrombin peak about a quarter of normal, aPTT about 80 s, PT and platelets normal."
+    "hs": "Severe haemophilia A: factor VIII below 1%.",
+    "college": "Factor VIII below 1% (severe): the platelet plug forms, but the thrombin burst is weak and the cut keeps oozing.",
+    "phd": "Factor VIII below 1%: thrombin peak about a sixth of normal, aPTT about 95 s, PT and platelets normal."
    },
    {
     "id": "warfarin",
@@ -2113,12 +2119,12 @@ canvas.trace{ display:block; width:100%; }
     "id": "factorV",
     "name": "Factor V Leiden",
     "params": {
-     "hyper": "50"
+     "hyper": "80"
     },
     "ms": "A person who was born with a gene that makes the blood clot a little too easily.",
     "hs": "Factor V Leiden: the blood clots more easily.",
-    "college": "Clotting tendency 50%: 2.25 times the usual chance; one copy of the variant raises the risk about 3–5-fold.",
-    "phd": "Factor V Leiden resists cleavage by activated protein C; the page uses a multiplier of 1 + 2.5 × 0.5 = 2.25."
+    "college": "Clotting tendency 80%: 3 times the usual chance, in line with the 3–5-fold rise from one copy of the variant.",
+    "phd": "Factor V Leiden resists cleavage by activated protein C; the page uses a multiplier of 1 + 2.5 × 0.8 = 3.0, the low end of the 3–5-fold risk for one copy."
    }
   ]
  },
@@ -4631,11 +4637,11 @@ function clot(p){
   const lag = Math.min(60, 3 / Math.sqrt(Math.max(.03, peak / 100)));
   const fibF = clamp(p.fib / (p.fib + 1) / .75, 0, 1.1);
   const str = clamp(Math.pow(Math.min(1, peak / 100), .35) * Math.pow(fibF, .8) * (.5 + .5 * plc), 0, 1);
-  const tauC = 1.5 / Math.sqrt(Math.max(.04, peak / 100));
+  const tauC = 1.5 / Math.sqrt(Math.max(.04, peak / 100)), clMax = .97 * Math.pow(str, .45);
   const o = { t: [], th: [], loss: [], rate: [], seal: [], plug: [], clot: [] };
   let L = 0, stop = null;
   for (let t = 0; t <= CUT_T + 1e-9; t += CUT_DT){
-    const pg = plugMax * (1 - Math.exp(-t / tauP)), cl = t > lag ? .97 * str * (1 - Math.exp(-(t - lag) / tauC)) : 0;
+    const pg = plugMax * (1 - Math.exp(-t / tauP)), cl = t > lag ? clMax * (1 - Math.exp(-(t - lag) / tauC)) : 0;
     const seal = 1 - (1 - pg) * (1 - cl), rate = CUT_RATE * (1 - seal);
     const x = (t - .8 * lag) / (.6 * lag + 1.5), th = x > 0 ? peak * Math.pow(x * Math.exp(1 - x), 2) : 0;
     o.t.push(t); o.th.push(th); o.rate.push(rate); o.seal.push(seal); o.plug.push(pg); o.clot.push(cl); o.loss.push(L);
@@ -4644,7 +4650,7 @@ function clot(p){
   }
   const inr = clamp(Math.pow(100 / Math.max(5, p.vk), .9) * (1 + .3 * p.doac / 100), 1, 9);
   const aptt = clamp(30 * Math.pow(100 / Math.max(1, p.f8), .25) * Math.pow(100 / Math.max(5, p.vk), .25) * (1 + 1.6 * p.doac / 100), 25, 180);
-  return Object.assign(o, { BT, plugMax, tauP, init, amp, inh, peak, lag, fibF, str, tauC, loss30: L, stop, inr, aptt, lysis: p.txa ? .15 : 1, drugFx: p.doac / 100 });
+  return Object.assign(o, { BT, plugMax, tauP, init, amp, inh, peak, lag, fibF, str, tauC, clMax, loss30: L, stop, inr, aptt, lysis: p.txa ? .15 : 1, drugFx: p.doac / 100 });
 }
 function virch(p, K){
   const rS = 1 + 2 * p.stasis / 100, rH = 1 + 2.5 * p.hyper / 100, rW = 1 + 3 * p.wall / 100;
@@ -5306,7 +5312,7 @@ const labT = chipToggle($("#veinTools"), "labT", "Labels", true);
 labT.addEventListener("click", () => { V.labT = !V.labT; syncUI(); tFig.classList.toggle("hide-labels", !V.labT); });
 const pltS = slider($("#clotSliders"), { id: "sPlt", label: "Platelets", min: 5, max: 450, step: 5, value: P.plt, ends: ["5", "450 × 10⁹/L"] });
 const pfunS = slider($("#clotSliders"), { id: "sPfun", label: "How well platelets work (aspirin lowers it)", min: 0, max: 100, step: 5, value: P.pfun, ends: ["Not at all", "Normal"] });
-const f8S = slider($("#clotSliders"), { id: "sF8", label: "Factor VIII (haemophilia A)", min: 1, max: 150, step: 1, value: P.f8, ends: ["1%", "150%"] });
+const f8S = slider($("#clotSliders"), { id: "sF8", label: "Factor VIII (haemophilia A)", min: 0, max: 150, step: 1, value: P.f8, ends: ["0%", "150%"] });
 const vkS = slider($("#clotSliders"), { id: "sVk", label: "Vitamin K factors (warfarin, liver)", min: 5, max: 100, step: 5, value: P.vk, ends: ["5%", "100%"] });
 const fibS = slider($("#clotSliders"), { id: "sFib", label: "Fibrinogen", min: .5, max: 5, step: .5, value: P.fib, ends: ["0.5 g/L", "5 g/L"] });
 const doacS = slider($("#clotSliders"), { id: "sDoac", label: "Blood thinner (heparin, apixaban, rivaroxaban)", min: 0, max: 100, step: 5, value: P.doac, ends: ["None", "Full effect"] });
@@ -5425,7 +5431,7 @@ function renderAll(){
   paintCut();
   const km = [];
   if (P.plt < 30) km.push(alertBox("warn", msgTitle("cPlt"), msgText("cPlt")));
-  if (P.f8 < 40) km.push(alertBox("warn", msgTitle("cHaemo"), msgText("cHaemo")));
+  if (P.f8 < 5) km.push(alertBox("warn", msgTitle("cHaemo"), msgText("cHaemo")));
   if (K.inr > 4) km.push(alertBox("warn", msgTitle("cInr"), msgText("cInr")));
   if (K.stop === null) km.push(alertBox("warn", msgTitle("cBleed"), msgText("cBleed")));
   putHTML($("#clotMsg"), km.join(""));
@@ -5451,7 +5457,7 @@ const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const Cm = Sim.C, B = Sim.B, abi = clamp(B.p[2] / Math.max(1, B.p[1]), 0, 1.2);
   return { hb: f0(Cm.hb), hct: f0(100 * Cm.hct), rel: f0(100 * Cm.hct / .44) + "%", loss: P.loss, pct: f0(lossPct()), cls: lossClass(P.loss), sten: P.sten, swell: f0(B.swell), pi: f1(B.Pi),
-    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)), bt: f1(Sim.K.BT), cut: f0(Sim.K.loss30), inr: f1(Sim.K.inr), aptt: f0(Sim.K.aptt), peak: f0(Sim.K.peak), str: f0(100 * Sim.K.str), rr: f1(Sim.T.RR), per: f1(Sim.T.per1000), vk: P.vk, fib: P.fib, plt: P.plt, pfun: P.pfun };
+    map: f0(Cm.map[59]), q: f0(100 * B.Q), tone: P.tone, rap: P.rap, co: f1(Cm.co[59]), do2: f0(Cm.co[59] * Cm.ca), ratio: f2(B.supply / B.need), abi: f2(abi), visc: f2(visc(Cm.hct) / visc(.44)), bt: f1(Sim.K.BT), cut: f0(Sim.K.loss30), inr: f1(Sim.K.inr), aptt: f0(Sim.K.aptt), peak: f0(Sim.K.peak), str: f0(100 * Sim.K.str), stop: f1(Sim.K.stop ?? CUT_T), stop0: f1(Sim.KR.stop), rr: f1(Sim.T.RR), per: f1(Sim.T.per1000), vk: P.vk, fib: P.fib, plt: P.plt, pfun: P.pfun };
 }
 O.alter({
   title: () => O.get("alter.title"),
@@ -5481,6 +5487,7 @@ O.alter({
     if (sec === "clotting"){
       if (Sim.K.BT > 8 || Sim.K.stop === null || Sim.K.loss30 > 100) N(bleedK, "clotBleed");
       else if (P.plt < 150 || P.pfun < 100) N(["plt", "pfun"], "clotPlatelet");
+      else if (Sim.K.stop > Sim.KR.stop + .5) N(bleedK, "clotSlow");
       if (Sim.T.RR > 2) N(["stasis", "hyper", "wall", "doac", "pfun", "f8", "vk"], "clotRisk");
     }
     if (sec === "circulation" && Sim.K.loss30 > 200) N(bleedK, "circClot");
@@ -5505,7 +5512,7 @@ O.alter({
     num("rad", 50, 150, 2); num("sten", 0, 90, 1); num("alb", 15, 45, 1); num("leak", 0, 100, 1); num("lymph", 0, 100, 1); num("rap", 0, 20, 1);
     const ps = Q.get("pose"); if (ps === "stand" || ps === "walk") P.pose = ps;
     if (Q.get("valves") === "0") P.valves = false;
-    num("plt", 5, 450, 5); num("pfun", 0, 100, 5); num("f8", 1, 150, 1); num("vk", 5, 100, 5); num("fib", .5, 5, .5); num("doac", 0, 100, 5); num("stasis", 0, 100, 5); num("hyper", 0, 100, 5); num("wall", 0, 100, 5);
+    num("plt", 5, 450, 5); num("pfun", 0, 100, 5); num("f8", 0, 150, 1); num("vk", 5, 100, 5); num("fib", .5, 5, .5); num("doac", 0, 100, 5); num("stasis", 0, 100, 5); num("hyper", 0, 100, 5); num("wall", 0, 100, 5);
     if (Q.get("txa") === "1") P.txa = true;
   }
 });

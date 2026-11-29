@@ -9,15 +9,15 @@ When a section is done, replace its plan with a one-line pointer to the README a
 | | Done | Remaining |
 |---|---|---|
 | Organs on the body (close-up + phase text) | 16: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels | New organs: see [New organs for the body](#3-new-organs-for-the-body) |
-| Organ deep-dive pages (`organs/<id>.html`) | 14: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands | 2 existing organs (spleen & lymph nodes, blood & vessels) + any new ones |
+| Organ deep-dive pages (`organs/<id>.html`) | 15: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands, blood & vessels | 1 existing organ (spleen & lymph nodes) + any new ones |
 | Body systems animated on the body | 9: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin | 1: reproductive |
 | Journeys ("follow a …") | 9: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat | One per new system, plus cross-system journeys |
-| Prediction questions | 42: three on each of the 14 deep-dive pages, with the hub | One per new page: see [Questions](#6-questions-predict-then-watch) |
+| Prediction questions | 45: three on each of the 15 deep-dive pages, with the hub | One per new page: see [Questions](#6-questions-predict-then-watch) |
 | Converging cases (run across pages) | 1: diabetic ketoacidosis | 4: cholera to shock, heart failure, the marathon wall, altitude over weeks |
 
 ## Next up
 
-Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are an organ on the body and have their deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done)), and blood & vessels is now an organ on the body ([3.3](#33-blood--blood-vessels--done-on-the-body-deep-dive-page-still-open)); next is its deep-dive page (see [Suggested order](#suggested-order)).
+Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are an organ on the body and have their deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done)), and blood & vessels is an organ on the body and has its deep-dive page ([3.3](#33-blood--blood-vessels--done)); see [Suggested order](#suggested-order) for what is next.
 
 ### A. Export: figures, animations, context and settings ✅ Done
 Built as planned; see the README for what it covers. Checked by `node tests/export-check.mjs`. Still open:
@@ -225,18 +225,13 @@ Built as one body topic, `glands`, and one deep-dive page, `organs/glands.html`;
   - **Not yet carried across pages**: thyroid hormone → the heart's rate and AF, cortisol and growth hormone → the pancreas page's glucose, prednisolone → the bones page's hip, aldosterone → the kidneys, Addison's disease → the body view's blood pressure. The body view's glands close-up still uses its own drawn rates, not this page's models.
   - **Facts**: listed as unchecked in `FACTUAL_CHECK.md` (row 8i); the PhD and question texts name their key sources, 9 sources were added to `fact-check/sources.json` (DOIs confirmed on Crossref), and one registry row (pituitary, thyroid and adrenal hormones) was added. The four phase texts are the body view's checked glands texts.
 
-### 3.3 Blood & blood vessels ✅ Done (on the body; deep-dive page still open)
-Built as the body topic `blood`; see the README for what it covers, and `node tests/topics-check.mjs blood` for its check. What changed from the plan, and what is still open:
-- **Where it sits**: the dot is on the inner elbow of the figure's right arm (the viewer's left), where blood pressure is measured and blood is taken, so the close-up is the brachial artery, an arteriole, a capillary bed and a vein rather than the whole tree. Its label sits to the right of the dot, because the vitals cards cover the left at common desktop sizes.
-- **Drawn from the body's channels, not a model**: red cell speed follows the arm's share of the cardiac output (`flow.arms`, which rises in the run as the skin sheds heat; the arm's muscles don't work harder), O₂ use follows its extraction (`extract.arms`), the artery's swelling the pulse pressure and a drawn pressure wave (`pulseWave()`, with a dicrotic notch), the vein's valves the breath and, in the run, the arm swing at the step cadence, and filtration the systolic pressure. The pressure chart (`bloodPressureAt()`) is a fixed profile (mean → ~35 → ~15 → ~4 mmHg) scaled to the hour's systolic and diastolic pressure. There is no Starling calculation, haematocrit, plasma volume or clotting in the physiology yet.
-- **Not drawn**: clotting (a cut, platelets and fibrin), blood groups, the marrow (on the bones topic), the baroreceptors (in the heart's text), the leg's muscle pump (the text explains it; the close-up's vein is the arm's), and plasma volume falling on standing or in the run.
-- **No journey of its own**: its panel offers the EPO cascade, and "follow a red blood cell" is on the circulatory system. "Follow a platelet to a cut" ([4.3](#43-new-journeys-on-the-body)) would be its own.
-- **Facts**: the new rows are marked from memory (Guyton & Hall 14th ed., Levick & Michel 2010, Muller et al. 1985, the 2023 ESH guidelines, Rowell 1993, and two new sources, Ganz 2013 and Convertino 1991, with DOIs confirmed on Crossref).
-
-The deep-dive page (`organs/blood.html`) is still open:
-- **Blood**: composition, haematocrit, haemostasis (platelet plug → coagulation cascade → fibrinolysis) you can trigger, blood groups and a transfusion compatibility game.
-- **Vessels**: arteries, arterioles, capillaries, veins, with Poiseuille's law (r⁴), Starling forces and oedema, the baroreflex with an orthostatic stand-up test, and the venous return and muscle pump.
-- **Scenarios**: haemorrhage and shock, anaemia, haemophilia, deep vein thrombosis → pulmonary embolism (links to the lungs page), hypertension, atherosclerosis.
+### 3.3 Blood & blood vessels ✅ Done
+Built as the body topic `blood` and the deep-dive page `organs/blood.html`; see the README for what they cover, `node tests/topics-check.mjs blood` for the topic and `node tests/blood-check.mjs` for the page's controls. What changed from the plan, and what is still open:
+- **Body topic**: the dot is on the inner elbow (where blood pressure is measured and blood is taken), so the close-up is the brachial artery, an arteriole, a capillary bed and a vein. It is drawn from the body's channels, not a model. Not drawn there: blood groups, the marrow (bones topic), the baroreceptors, the leg's muscle pump and plasma volume falling on standing or in the run. "Follow a platelet to a cut" ([4.3](#43-new-journeys-on-the-body)) would be a journey of its own.
+- **Deep-dive page**: four sections (anatomy, vessels, circulation, body systems) and three questions. `circ()` runs a minute lying and nine standing with a first-order baroreflex (blood lost, red cells given, haemoglobin, baroreflex gain, tone, age); `bed()` is a calf: a resistor chain with Poiseuille's r⁴ and viscosity from the haematocrit, a plaque, gravity and the calf pump, the revised Starling forces and a lymph drain. The calf is fed by the circulation's lying pressure and haematocrit, so bleeding and anaemia reach it. Simplifications: no Bernoulli term across a stenosis, no collaterals, no autoregulation of the calf, no renal or hormonal volume restoration (transcapillary refill is only the 320 mL slow pooling term), and the reflex gain is tuned to the ATLS classes, not fitted to patients.
+- **Not built: haemostasis.** The planned section on platelet plug, coagulation cascade and fibrinolysis, with clotting scenarios (haemophilia, deep vein thrombosis → pulmonary embolism, anticoagulants), was left out in the session that wrote the page. It is the main open item here, and would also give the lungs page its pulmonary embolism case.
+- **Also open**: a haematocrit and plasma-volume model over hours (haemodilution after a bleed, athlete's pseudoanaemia), anaemia types (iron, B12, haemolysis, sickle cell) with the marrow on the bones page, atherosclerosis and hypertension as slow processes (months), the venous return curve, blood-group genetics and the Rh case in pregnancy, and the transfusion game as a scored task.
+- **Facts**: listed as unchecked in `FACTUAL_CHECK.md` (row 8j); no new sources were needed.
 
 ### 3.4 Reproductive organs
 Ovaries and uterus or testes, depending on the settings. Needed for the reproductive system (2.4).
@@ -355,7 +350,7 @@ Followed. The test, `tests/questions-check.mjs`, checks everything the plan list
 
 ## Suggested order
 
-Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat and endocrine glands pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body and their deep-dive page, and blood & vessels on the body.
+Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands and blood & vessels pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body and their deep-dive page, and blood & vessels on the body and its deep-dive page.
 
 1. ~~The first converging case, diabetic ketoacidosis ([6.4](#64-converging-cases)), with the scenarios its stops need.~~ ✅ Done (the heart's low-K⁺ ECG is still open; see [6](#6-questions-predict-then-watch)).
 2. ~~Skin page~~ ✅ Done (see [1.7](#17-skin-organsskinhtml--done) for what is still open on it).
@@ -366,6 +361,6 @@ Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears
 7. ~~Throat page~~ ✅ Done (see [1.10](#110-throat-organsthroathtml--done) for what is still open on it).
 8. ~~Endocrine glands as an organ on the body ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done.
 9. ~~The endocrine glands' deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done (see 3.2 for what is still open on it).
-10. Blood & vessels as a new organ with a page ([3.3](#33-blood--blood-vessels--done-on-the-body-deep-dive-page-still-open)): ~~on the body~~ ✅ Done; the deep-dive page is next.
+10. ~~Blood & vessels as a new organ with a page ([3.3](#33-blood--blood-vessels--done))~~ ✅ Done (haemostasis is still open; see 3.3).
 11. Reproductive system and organs.
 12. Cross-organ explorations and the extra sections on the heart, lungs and brain.

@@ -8,8 +8,8 @@ When a section is done, replace its plan with a one-line pointer to the README a
 
 | | Done | Remaining |
 |---|---|---|
-| Organs on the body (close-up + phase text) | 16: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels | New organs: see [New organs for the body](#3-new-organs-for-the-body) |
-| Organ deep-dive pages (`organs/<id>.html`) | 15: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands, blood & vessels | 1 existing organ (spleen & lymph nodes) + any new ones |
+| Organs on the body (close-up + phase text) | 17: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels, reproductive organs | New organs: see [New organs for the body](#3-new-organs-for-the-body) |
+| Organ deep-dive pages (`organs/<id>.html`) | 15: heart, lungs, brain, kidneys, stomach & gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands, blood & vessels | 2 existing organs (spleen & lymph nodes, reproductive organs) + any new ones |
 | Body systems animated on the body | 9: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin | 1: reproductive |
 | Journeys ("follow a …") | 9: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat | One per new system, plus cross-system journeys |
 | Prediction questions | 45: three on each of the 15 deep-dive pages, with the hub | One per new page: see [Questions](#6-questions-predict-then-watch) |
@@ -17,7 +17,7 @@ When a section is done, replace its plan with a one-line pointer to the README a
 
 ## Next up
 
-Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are an organ on the body and have their deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done)), and blood & vessels is an organ on the body and has its deep-dive page ([3.3](#33-blood--blood-vessels--done)); see [Suggested order](#suggested-order) for what is next.
+Both items below are built; what is listed under them is still open. The prediction questions, their hub and the first converging case (diabetic ketoacidosis) are built ([6](#6-questions-predict-then-watch)), and so are the skin page ([1.7](#17-skin-organsskinhtml--done)) and the skin system on the body, with its heat flows and its “follow the heat” journey ([2.3](#23-skin-integumentary--done)), the eyes page ([1.8](#18-eyes-organseyeshtml--done)), the ears page ([1.9](#19-ears-organsearshtml--done)) and the throat page ([1.10](#110-throat-organsthroathtml--done)). The endocrine glands are an organ on the body and have their deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done)), and blood & vessels is an organ on the body and has its deep-dive page ([3.3](#33-blood--blood-vessels--done)). The reproductive organs are an organ on the body, with a female or male close-up ([3.4](#34-reproductive-organs--done-on-the-body-deep-dive-page-still-open)); see [Suggested order](#suggested-order) for what is next.
 
 ### A. Export: figures, animations, context and settings ✅ Done
 Built as planned; see the README for what it covers. Checked by `node tests/export-check.mjs`. Still open:
@@ -193,6 +193,7 @@ The layer and the "follow the heat" journey are built: see the README for what t
 - **Not on the vitals panel**: the skin channels are exported with the vitals but not shown in the vitals cards.
 
 ### 2.4 Reproductive
+The reproductive organs are now a body topic with a female or male close-up and a `testosterone` channel ([3.4](#34-reproductive-organs--done-on-the-body-deep-dive-page-still-open)); the system itself is still to build:
 - **Draw**: either sex, chosen in the settings, using the same see-through style, with the hypothalamic–pituitary–gonadal axis.
 - **Animate**: the HPG axis with pulsatile GnRH → LH and FSH → sex steroids, and testosterone's morning peak. Over a longer time-lapse, the menstrual cycle (follicular phase, LH surge, ovulation, luteal phase) and its effect on core temperature and breathing.
 - **Physiology channels**: GnRH pulses, LH, FSH, oestradiol, progesterone, testosterone, cycle day.
@@ -234,8 +235,15 @@ Built as the body topic `blood` and the deep-dive page `organs/blood.html`; see 
 - **Also open**: a haematocrit and plasma-volume model over hours (haemodilution after a bleed, athlete's pseudoanaemia), atherosclerosis and hypertension as slow processes (months), the venous return curve, blood-group genetics and the Rh case in pregnancy, and the transfusion game as a scored task.
 - **Facts**: listed as unchecked in `FACTUAL_CHECK.md` (row 8j); the clotting section added three sources to `sources.json` and the anaemia section five (DOIs confirmed on Crossref).
 
-### 3.4 Reproductive organs
-Ovaries and uterus or testes, depending on the settings. Needed for the reproductive system (2.4).
+### 3.4 Reproductive organs ✅ Done (on the body; deep-dive page still open)
+Built as the body topic `reproductive`; see the README for what it covers, and `node tests/topics-check.mjs reproductive` for both versions of its close-up. What changed from the plan, and what is still open:
+- **The sex is chosen above the close-up, not in a global setting**: a Female / Male switch (`store.sex`, `"f"` or `"m"`, default `"f"`) is shown only on this topic's panel, remembered in local storage, carried in the link as `?sex=` and in the Export settings file. The body itself is not sexed: one dot, just right of the bladder, opens either version. The phase texts cover both sexes in one text.
+- **Female fixed at cycle day 8 of 28** (follicular phase, a dominant follicle, a proliferative lining): the day of the body is not a cycle day. Ovulation, the corpus luteum and the period are in the text only until the cycle can be run (see 2.4).
+- **Pulses sped up**: GnRH fires every 6 s of animation (8 s in sleep for the female, as LH pulses slow in sleep in the early follicular phase) instead of every 1–2 hours, and each pulse sends a fixed handful of LH and FSH. The feedback arrow is drawn, not modelled.
+- **A new `testosterone` channel** in `PHYSIO` (relative to the morning peak: rising through sleep, peaking around 07:00–08:00, about 22% lower in the evening, a little higher in the run). There are no channels for LH, FSH, oestradiol or progesterone yet.
+- **Not drawn**: the prostate, seminal vesicles and penis, the vagina and the breasts, the placenta and pregnancy, contraception, the menopause and puberty as stages. No journey yet ("follow a cycle", 2.4), no hormone cascade offered from its panel, and the reproductive system has no switch on the body (it is not in `SYSTEMS`), so the panel's "Part of" chips list only endocrine, nervous and circulatory.
+- **Deep-dive page** (`organs/reproductive.html`, still to build): anatomy of both sexes; the HPG axis as a pulse generator with feedback (pulse frequency → LH vs FSH, continuous GnRH shutting it down); the menstrual cycle day by day (follicle growth and selection, oestradiol's switch to positive feedback, the LH surge, the corpus luteum, the endometrium, temperature); spermatogenesis over 2–2½ months with Sertoli and Leydig cells; scenarios: the combined pill, PCOS, functional hypothalamic amenorrhoea and RED-S, the menopause, Klinefelter syndrome, anabolic steroids and a suppressed axis, Kallmann syndrome, a GnRH agonist for prostate cancer, and early pregnancy (hCG rescuing the corpus luteum).
+- **Facts**: the new body rows (text, glossary, the testosterone channel and the topic's labels) are marked from memory (Guyton & Hall 14th ed., Boron & Boulpaep 3rd ed., Endotext, Rowell 1993, and five new sources: Leproult & Van Cauter 2011, Herbison 2016, Kraemer & Ratamess 2005, Loucks & Thuma 2003 and Mountjoy et al. 2018, DOIs confirmed on Crossref).
 
 ### 3.5 Bladder (split from the kidneys)
 The micturition reflex, detrusor and sphincters, and the pontine micturition centre, with scenarios for overactive bladder and spinal cord injury.
@@ -352,7 +360,7 @@ Followed. The test, `tests/questions-check.mjs`, checks everything the plan list
 
 ## Suggested order
 
-Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands and blood & vessels pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body and their deep-dive page, and blood & vessels on the body and its deep-dive page.
+Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears, throat, endocrine glands and blood & vessels pages, export, the mobile view of the body, the immune & lymphatic system on the body with the spleen & lymph nodes, the muscles & skeleton system on the body with its "follow a step" journey, the skin system on the body with its "follow the heat" journey, the prediction questions with their hub, the first converging case (diabetic ketoacidosis), and the endocrine glands on the body and their deep-dive page, and blood & vessels on the body and its deep-dive page, and the reproductive organs on the body.
 
 1. ~~The first converging case, diabetic ketoacidosis ([6.4](#64-converging-cases)), with the scenarios its stops need.~~ ✅ Done (the heart's low-K⁺ ECG is still open; see [6](#6-questions-predict-then-watch)).
 2. ~~Skin page~~ ✅ Done (see [1.7](#17-skin-organsskinhtml--done) for what is still open on it).
@@ -364,5 +372,7 @@ Done so far: the kidneys, gut, liver, pancreas, muscles, bones, skin, eyes, ears
 8. ~~Endocrine glands as an organ on the body ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done.
 9. ~~The endocrine glands' deep-dive page ([3.2](#32-endocrine-glands-pituitary-thyroid-adrenal-glands--done))~~ ✅ Done (see 3.2 for what is still open on it).
 10. ~~Blood & vessels as a new organ with a page ([3.3](#33-blood--blood-vessels--done))~~ ✅ Done (see 3.3 for what is still open).
-11. Reproductive system and organs.
-12. Cross-organ explorations and the extra sections on the heart, lungs and brain.
+11. ~~Reproductive organs as an organ on the body ([3.4](#34-reproductive-organs--done-on-the-body-deep-dive-page-still-open))~~ ✅ Done (see 3.4 for what is still open).
+12. The reproductive system on the body, with the HPG axis and “follow a cycle” ([2.4](#24-reproductive)).
+13. The reproductive organs' deep-dive page ([3.4](#34-reproductive-organs--done-on-the-body-deep-dive-page-still-open)).
+14. Cross-organ explorations and the extra sections on the heart, lungs and brain.

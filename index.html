@@ -537,6 +537,8 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .ur-glom{ fill:#d6505a; stroke:#7fd3dc; stroke-width:.9; }
 .ur-pelvis{ fill:#1597a8; opacity:.35; }
 .ur-bladder{ stroke:#1597a8; stroke-width:1.6; }
+.sex-pick{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 10px; }
+.sex-pick > span{ color:var(--muted); font-size:13px; }
 .ur-sphincter{ fill:none; stroke:#1597a8; stroke-width:2.4; }
 .ur-dot{ stroke:#ffffff80; stroke-width:.5; }
 .im-vessel{ fill:none; stroke:#7fb85a; stroke-width:1.2; stroke-dasharray:2.5 2.5; stroke-linecap:round; opacity:.75; }
@@ -1426,6 +1428,41 @@ figure.ill svg{ display:block; width:100%; height:auto; }
             "hs": "In the run the heart pumps more than three times as much blood. Chemicals from working muscle (carbon dioxide, acid, potassium and others) relax the arterioles there, and more capillaries open, while the vessels to the gut and kidneys narrow. Systolic pressure rises to about 165 mmHg, but diastolic pressure barely changes, because so many vessels are open. The muscle pump squeezes the leg veins with each stride. Fluid also moves out of the blood into the working muscles, so the blood gets a little thicker.",
             "college": "Total peripheral resistance falls to about a third of its resting value, as metabolic vasodilation in the working muscle overrides the sympathetic drive there (functional sympatholysis), while sympathetic constriction redirects flow away from the gut and kidneys. Mean pressure rises only modestly. Plasma volume falls by about 10–15% in hard exercise as filtration into the muscle rises, so the haematocrit rises by a few points; the spleen adds a little too.",
             "phd": "Shear stress on the endothelium switches on endothelial nitric oxide synthase, and over weeks of training it drives the remodelling of arteries and the growth of new capillaries (with VEGF). Endurance training expands plasma volume by about 10% within days, more than the red cell mass at first, so the haematocrit falls: the ‘athlete’s pseudoanaemia’ (Convertino 1991). Hard exercise also briefly activates both clotting and clot breakdown (tPA). Key sources: Convertino 1991; Rowell 1993; Guyton & Hall 14th ed."
+          }
+        }
+      },
+      "reproductive": {
+        "name": "Reproductive organs",
+        "blurb": "Ovaries and womb, or testes: sex cells and sex hormones, steered by the brain",
+        "related": [
+          "glands",
+          "brain",
+          "bones"
+        ],
+        "phases": {
+          "sleep": {
+            "ms": "Your reproductive organs are the ovaries and womb (uterus) in girls and women, and the testes in boys and men. They make sex cells (eggs or sperm) and sex hormones. A part of the brain called the hypothalamus controls them, through the pituitary gland just below it. While you sleep, the hypothalamus keeps sending out little bursts of a signal. When puberty starts, these bursts grow bigger, at first only during sleep. In boys and men, testosterone, the main male sex hormone, rises through the night and is highest in the morning.",
+            "hs": "The hypothalamus releases GnRH (gonadotropin-releasing hormone) in pulses, roughly one every 1–2 hours. Each pulse makes the pituitary release LH and FSH, which travel in the blood to the ovaries or testes. Puberty begins when these pulses grow larger, at first only during sleep. In young men, testosterone climbs through the night and peaks in the early morning, roughly 20–30% higher than in the evening, which is why it is measured in a morning blood sample. A week of sleeping only 5 hours a night lowered young men’s daytime testosterone by 10–15%.",
+            "college": "The pituitary reads the pattern of GnRH, not just its amount: faster pulses favour LH, slower ones FSH, and a steady level switches LH and FSH off by desensitising the GnRH receptors. That is why long-acting GnRH agonists, given continuously, are used to shut the axis down in prostate cancer and in puberty that starts too early. The pulses come from KNDy neurons in the arcuate nucleus of the hypothalamus (named for kisspeptin, neurokinin B and dynorphin), which also carry the sex steroids’ negative feedback, because GnRH neurons themselves have almost no oestrogen receptor α. In early puberty, LH pulses appear first in sleep, giving a night-time rise in testosterone or oestradiol.",
+            "phd": "Kisspeptin acts on KISS1R (GPR54) on GnRH neurons; neurokinin B, through NK3R, is thought to start each pulse and dynorphin, through κ-opioid receptors, to end it (Herbison 2016). Loss-of-function variants in KISS1R, TAC3 or TACR3 cause hypogonadotropic hypogonadism, and in Kallmann syndrome the GnRH neurons fail to migrate from the olfactory placode, so the sense of smell is lost as well. Sleep acts differently at different ages: in pubertal children it raises LH pulses, while in women in the early follicular phase it slows them. In men, the night-time rise of testosterone is tied to sleep itself, not only to the body clock, and a week of 5-hour nights lowered daytime testosterone by 10–15% (Leproult & Van Cauter 2011). Key sources: Herbison 2016; Leproult & Van Cauter 2011; Guyton & Hall 14th ed.; Endotext."
+          },
+          "rest": {
+            "ms": "In the ovaries, eggs grow inside tiny bubbles called ovarian follicles. About once a month one egg is released and travels down a tube towards the womb. The lining of the womb thickens to get ready, and if no pregnancy starts, the lining comes away as a period. In the testes, sperm are made all the time inside long, thin, coiled tubes, and testosterone is made by cells in between them. The testes hang outside the belly because sperm need to be made a little cooler than the rest of the body.",
+            "hs": "A typical menstrual cycle lasts about 28 days, and anything from about 21 to 35 days is normal in adults. In the first half, FSH makes a group of ovarian follicles grow; one takes the lead and makes oestradiol, which thickens the lining of the womb. Around day 14 a surge of LH releases the egg (ovulation), and the empty follicle becomes the corpus luteum, which makes progesterone. In men, LH tells the Leydig cells to make testosterone, and FSH and testosterone together let the Sertoli cells nurse the developing sperm. Making a sperm takes about 2–2½ months, and the testes make more than a thousand sperm a second.",
+            "college": "The follicle works by the two-cell, two-gonadotropin model: LH makes the theca cells produce androgens, and FSH makes the granulosa cells turn them into oestradiol with aromatase. Rising oestradiol and inhibin B hold FSH down, so only the follicle with the most FSH receptors survives. Oestradiol normally feeds back negatively, but once it stays high (above about 700 pmol/L for about 2 days) the feedback turns positive and triggers the LH surge; ovulation follows about 36 hours after the surge begins. In the testis, Sertoli cells join with tight junctions into the blood–testis barrier, and their inhibin B feeds back on FSH, while testosterone feeds back on LH and GnRH. Testosterone inside the testis is about 50–100 times its level in the blood.",
+            "phd": "Follicles take months to grow: the step from a small preantral follicle to ovulation alone takes about three months, and only the last two weeks or so depend on FSH, so the small rise in FSH as the previous corpus luteum fails recruits each cycle’s cohort. Of about 1–2 million oocytes at birth, about 300,000–400,000 remain at puberty, and only about 400 are ovulated in a lifetime. In the testis, spermatogonial stem cells divide at the base of the tubule, meiosis and spermiogenesis take place above the blood–testis barrier, and one cycle of the seminiferous epithelium lasts about 16 days in humans. Key sources: Guyton & Hall 14th ed.; Boron & Boulpaep 3rd ed.; Endotext."
+          },
+          "meal": {
+            "ms": "Your reproductive organs need energy, like the rest of your body. The brain keeps track of how much food and fat the body has. If someone eats much too little for a long time, for example while training very hard, the brain turns down its signals to the ovaries or testes, and periods can stop. Eating enough keeps them working.",
+            "hs": "Making sex cells and sex hormones costs energy, and the hypothalamus only runs the reproductive axis fully when the body has enough. Leptin from fat cells and insulin after meals tell it that energy is available. When someone eats too little for their training (relative energy deficiency in sport, RED-S), GnRH pulses slow, LH and oestradiol or testosterone fall, and periods can stop; the low oestrogen also weakens the bones. Body fat makes some oestrogen too, from androgens, with the enzyme aromatase.",
+            "college": "LH pulses in regularly menstruating women are disrupted once energy availability (intake minus the energy used in exercise) falls below about 125 kJ per kilogram of fat-free mass a day (Loucks & Thuma 2003). Leptin acts on other hypothalamic neurons rather than on the GnRH neurons themselves, which have no leptin receptors. Testosterone and oestradiol travel in the blood mostly bound to sex hormone-binding globulin (SHBG) and albumin, and only about 1–3% is free. The liver makes SHBG, and insulin lowers it, so obesity and insulin resistance lower SHBG and total testosterone.",
+            "phd": "Functional hypothalamic amenorrhoea is a diagnosis of exclusion: low or normal LH and FSH with low oestradiol, often with a low T3 and a higher cortisol, after under-eating, heavy training or stress. In men, obesity lowers testosterone through a low SHBG and, with more aromatase in fat, more oestradiol feeding back on the hypothalamus; weight loss reverses much of it. In the IOC’s model of relative energy deficiency in sport, low energy availability affects menstrual function, bone, metabolism and more, in men as well as women (Mountjoy et al. 2018). Key sources: Loucks & Thuma 2003; Mountjoy et al. 2018; Endotext."
+          },
+          "exercise": {
+            "ms": "When you run, your heart sends most of its extra blood to your leg muscles and your skin, and for a while less to organs like the gut and the reproductive organs. Being active is good for them in the long run and helps keep hormones balanced. In boys and men, the testes stay cooler than the rest of the body even as it warms up, because the blood going to them is cooled by the blood coming back.",
+            "hs": "In the run, the sympathetic nerves narrow the blood vessels to the gut, the kidneys and the pelvic organs, so more of the cardiac output reaches the working muscles. Hard exercise raises testosterone a little for up to about an hour. The testes work best about 2–4 °C below the core temperature: in the spermatic cord, a mesh of veins called the pampiniform plexus cools the incoming arterial blood like a heat exchanger, and the cremaster muscle raises or lowers the testes.",
+            "college": "The short rise in testosterone after hard exercise is thought to come from less clearance by the liver, a slightly more concentrated blood and some sympathetic stimulation of the testis, rather than from more LH (Kraemer & Ratamess 2005). Long, hard endurance training with too little food can lower LH pulses and testosterone in men and, in women, disturb the cycle, from a short luteal phase to no periods at all. A fever or a hot scrotum lowers sperm production for weeks afterwards, because a sperm takes about 2–2½ months to make.",
+            "phd": "In the luteal phase, progesterone raises core temperature by about 0.3–0.5 °C and stimulates breathing, so the resting PaCO₂ is a little lower; oestradiol favours fat use in exercise, but the effects of the cycle phase on performance are small and inconsistent. Regular moderate exercise improves insulin sensitivity and ovulation in polycystic ovary syndrome. In energy-deficient athletes, the menstrual disturbance, low bone density and low energy availability make up the female athlete triad, now part of the wider model of relative energy deficiency in sport (Mountjoy et al. 2018). Key sources: Kraemer & Ratamess 2005; Mountjoy et al. 2018; Guyton & Hall 14th ed."
           }
         }
       }
@@ -4548,7 +4585,45 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "tPA": { "def": "Tissue plasminogen activator: the enzyme from the vessel wall that starts dissolving a clot. It is also given as a clot-busting drug.", "match": ["tPA", "tissue plasminogen activator"] },
   "vitamin K": { "def": "A vitamin from green vegetables (and gut bacteria) that the liver needs to make several clotting factors work.", "match": ["vitamin K"] },
   "warfarin": { "def": "A blood-thinning drug that blocks the recycling of vitamin K, so the liver makes fewer working clotting factors. Its effect is checked with the INR.", "match": ["warfarin"] },
-  "INR": { "def": "International normalised ratio: a blood test of how long blood takes to clot, used to adjust warfarin.", "match": ["INR"] }
+  "INR": { "def": "International normalised ratio: a blood test of how long blood takes to clot, used to adjust warfarin.", "match": ["INR"] },
+  "reproductive organs": { "def": "The organs that make sex cells and sex hormones: the ovaries and uterus in females, the testes in males.", "match": ["reproductive organs", "reproductive axis"] },
+  "GnRH": { "def": "Gonadotropin-releasing hormone: sent from the hypothalamus to the pituitary in pulses. It makes the pituitary release LH and FSH.", "match": ["GnRH", "gonadotropin-releasing hormone"] },
+  "LH": { "def": "Luteinising hormone: a pituitary hormone that makes the testes produce testosterone and, in a surge, makes the ovary release an egg.", "match": ["LH", "luteinising hormone", "LH surge"] },
+  "FSH": { "def": "Follicle-stimulating hormone: a pituitary hormone that makes ovarian follicles grow and helps the testes make sperm.", "match": ["FSH", "follicle-stimulating hormone"] },
+  "testosterone": { "def": "The main male sex hormone, made by the testes (and a little by the ovaries and adrenals). It builds muscle and bone and is needed to make sperm.", "match": ["testosterone"] },
+  "oestradiol": { "def": "The main oestrogen: a female sex hormone made by the growing ovarian follicle. It thickens the lining of the womb and protects the bones.", "match": ["oestradiol", "estradiol", "oestrogen", "oestrogens", "estrogen"] },
+  "progesterone": { "def": "A hormone from the corpus luteum after ovulation. It readies the lining of the womb for pregnancy and raises body temperature a little.", "match": ["progesterone"] },
+  "ovaries": { "def": "Two almond-sized organs beside the womb that hold the eggs and make oestradiol and progesterone.", "match": ["ovaries", "ovary"] },
+  "ovarian follicle": { "def": "A small fluid-filled sac in the ovary in which an egg grows, surrounded by cells that make oestradiol.", "match": ["ovarian follicles", "ovarian follicle"] },
+  "ovulation": { "def": "The release of a mature egg from its follicle, triggered by the LH surge, about 14 days before the next period.", "match": ["ovulation", "ovulated"] },
+  "corpus luteum": { "def": "The ‘yellow body’ that forms from a follicle after ovulation and makes progesterone for about 14 days.", "match": ["corpus luteum"] },
+  "uterus": { "def": "The womb: a muscular organ whose lining thickens each cycle, ready for a pregnancy, and comes away as a period if none starts.", "match": ["uterus", "womb"] },
+  "endometrium": { "def": "The lining of the womb, which thickens under oestradiol, matures under progesterone and is shed in a period.", "match": ["endometrium", "lining of the womb"] },
+  "menstrual cycle": { "def": "The monthly cycle of the ovaries and womb, about 28 days: follicles grow, an egg is released, and the womb’s lining builds up and is shed.", "match": ["menstrual cycle", "menstrual function", "menstrual disturbance"] },
+  "testes": { "def": "The two male sex glands in the scrotum. They make sperm in their tubules and testosterone in the cells between them.", "match": ["testes", "testis"] },
+  "seminiferous tubules": { "def": "The long, coiled tubes inside the testes where sperm are made.", "match": ["seminiferous tubules", "seminiferous tubule", "seminiferous epithelium"] },
+  "Leydig cells": { "def": "Cells between the tubules of the testis that make testosterone when LH reaches them.", "match": ["Leydig cells", "Leydig cell"] },
+  "Sertoli cells": { "def": "Tall ‘nurse’ cells in the tubules of the testis that support developing sperm and make inhibin B.", "match": ["Sertoli cells", "Sertoli cell"] },
+  "theca cells": { "def": "Cells in the outer layer of an ovarian follicle that make androgens when LH reaches them.", "match": ["theca cells", "theca"] },
+  "granulosa cells": { "def": "Cells lining the inside of an ovarian follicle that turn androgens into oestradiol when FSH reaches them.", "match": ["granulosa cells", "granulosa"] },
+  "inhibin B": { "def": "A hormone from Sertoli cells and growing follicles that holds back FSH from the pituitary.", "match": ["inhibin B", "inhibin"] },
+  "kisspeptin": { "def": "A signal from hypothalamic neurons that switches on the GnRH neurons. It is needed for puberty.", "match": ["kisspeptin"] },
+  "KNDy neurons": { "def": "Neurons in the arcuate nucleus of the hypothalamus that make kisspeptin, neurokinin B and dynorphin and set the rhythm of GnRH pulses.", "match": ["KNDy neurons", "KNDy"] },
+  "aromatase": { "def": "The enzyme that turns androgens such as testosterone into oestrogens, in the ovary, fat, bone and brain.", "match": ["aromatase"] },
+  "SHBG": { "def": "Sex hormone-binding globulin: a protein from the liver that carries most of the testosterone and oestradiol in the blood.", "match": ["SHBG", "sex hormone-binding globulin"] },
+  "pampiniform plexus": { "def": "A mesh of veins in the spermatic cord that cools the blood flowing to the testis.", "match": ["pampiniform plexus"] },
+  "cremaster muscle": { "def": "A thin muscle in the spermatic cord that pulls the testis up towards the body in the cold and lets it hang lower in the heat.", "match": ["cremaster muscle", "cremaster"] },
+  "blood–testis barrier": { "def": "A seal of tight junctions between Sertoli cells that keeps the blood and immune cells away from developing sperm.", "match": ["blood–testis barrier", "blood-testis barrier"] },
+  "puberty": { "def": "The years in which the GnRH pulses grow, the ovaries or testes wake up and the body matures sexually.", "match": ["puberty", "pubertal"] },
+  "spermatic cord": { "def": "The bundle that carries the testis’s artery, veins, nerves and sperm duct (vas deferens) from the belly to the scrotum.", "match": ["spermatic cord"] },
+  "epididymis": { "def": "A coiled tube on the back of each testis where sperm mature and are stored.", "match": ["epididymis"] },
+  "RED-S": { "def": "Relative energy deficiency in sport: eating too little for the energy used in training, which disturbs hormones, periods and bone.", "match": ["RED-S", "relative energy deficiency in sport", "female athlete triad"] },
+  "hypogonadotropic hypogonadism": { "def": "Low sex hormones because the hypothalamus or pituitary sends too little GnRH, LH and FSH.", "match": ["hypogonadotropic hypogonadism"] },
+  "Kallmann syndrome": { "def": "A condition in which GnRH neurons never reach the hypothalamus, so puberty doesn’t start, and the sense of smell is weak or missing.", "match": ["Kallmann syndrome"] },
+  "luteal phase": { "def": "The second half of the menstrual cycle, after ovulation, when the corpus luteum makes progesterone.", "match": ["luteal phase"] },
+  "follicular phase": { "def": "The first half of the menstrual cycle, from the period to ovulation, when a follicle grows and makes oestradiol.", "match": ["follicular phase"] },
+  "functional hypothalamic amenorrhoea": { "def": "Periods that stop because the hypothalamus slows its GnRH pulses, after under-eating, heavy training or stress.", "match": ["functional hypothalamic amenorrhoea", "amenorrhoea"] },
+  "polycystic ovary syndrome": { "def": "A common condition with irregular ovulation, higher androgens and many small follicles in the ovaries, often with insulin resistance.", "match": ["polycystic ovary syndrome", "PCOS"] }
 }
 </script>
 
@@ -5845,7 +5920,7 @@ const ORGAN_SYSTEMS = {
   skin: ["integumentary", "circulatory", "nervous", "immune"], bones: ["musculoskeletal", "circulatory", "endocrine", "immune"],
   eyes: ["nervous", "endocrine"], ears: ["nervous"], throat: ["respiratory", "digestive", "nervous", "endocrine", "immune"],
   spleen: ["immune", "circulatory"], glands: ["endocrine", "nervous", "urinary"],
-  blood: ["circulatory", "immune", "respiratory"]
+  blood: ["circulatory", "immune", "respiratory"], reproductive: ["endocrine", "nervous", "circulatory"]
 };
 
 /* The day plan. Anything not listed is "rest". */
@@ -5938,6 +6013,8 @@ const STRINGS = {
   followingBite: "Bite ride · time-lapse",
   biteTitle: "Journey of a bite",
   biteLede: "Follow one nutrient from a bite of food: chewed, swallowed, churned, broken down, absorbed and delivered. Digestion is slow, so time is sped up: seconds in the mouth, hours in the stomach and small intestine, a day or more in the colon. The day clock really moves, so watch blood sugar rise after the meal and night fall while the fibre is still on its way.",
+  sexShow: "Show",
+  sexName: { f: "Female: ovaries and womb", m: "Male: testes" },
   biteHint: "Tip: with the digestive system live, tap the mouth, the stomach, the gallbladder, the gut or a moving dot to start a ride.",
   biteJourneys: "Pick a nutrient",
   anotherBite: "Another nutrient",
@@ -6035,6 +6112,10 @@ const PHYSIO = {
   /* TSH, 0–1: climbs through the evening to a peak around sleep onset, is held back
      by deep sleep after that, and is lowest in the afternoon */
   tsh:        [[0,.92],[2,.85],[4,.7],[6.5,.5],[9,.42],[12,.38],[15,.35],[18,.42],[20,.55],[22,.78],[23.2,.95]],
+  /* testosterone, relative to its morning peak (men): it rises through sleep, peaks around
+     07:00–08:00 and is ~20–30% lower in the evening; hard exercise lifts it a little for
+     up to an hour */
+  testosterone: [[0,.85],[2,.9],[4,.95],[6,.99],[7.5,1],[9,.95],[12,.88],[15,.82],[16.8,.8],[17.5,.88],[18.3,.86],[19,.8],[20.5,.78],[22,.78],[23,.8]],
   growthHormone: [[0,.95],[.75,.7],[1.5,.3],[2.5,.15],[3.25,.35],[4,.12],[6.5,.05],[16.8,.05],[17.6,.25],[18.2,.45],[19,.15],[20,.05],[22.9,.06],[23.5,.6]],
   /* white cells in the blood, ×10⁹/L. Neutrophils are lowest in the early
      morning and rise through the day; in the run adrenaline frees the cells
@@ -6275,6 +6356,9 @@ const now = new Date();
 const URLP = new URLSearchParams(location.search);
 const urlHour = parseFloat(URLP.get("hour"));
 const savedLevel = LEVEL_INDEX[URLP.get("level")] !== undefined ? URLP.get("level") : storage.get("humanphysiology.level");
+/* which reproductive organs the close-up shows: "f" (ovaries and womb) or "m" (testes) */
+const SEXES = ["f", "m"];
+const savedSex = SEXES.includes(URLP.get("sex")) ? URLP.get("sex") : storage.get("humanphysiology.sex");
 function loadSystems(){
   const shown = { circulatory: true, nervous: false, endocrine: false, respiratory: false, digestive: false, urinary: false, immune: false, musculoskeletal: false, integumentary: false };
   let live = "circulatory";
@@ -6296,6 +6380,7 @@ function loadSystems(){
 const store = createStore({
   hour: Number.isFinite(urlHour) ? wrapH(urlHour) : now.getHours() + now.getMinutes() / 60,
   level: LEVEL_INDEX[savedLevel] !== undefined ? savedLevel : "hs",
+  sex: SEXES.includes(savedSex) ? savedSex : "f",
   topic: CONTENT.topics[URLP.get("topic")] ? URLP.get("topic") : null,
   playing: URLP.get("play") === "1" && !reducedMotion,
   follow: null,     /* index of the red cell the camera follows, or null */
@@ -7315,7 +7400,8 @@ const Scene = (() => {
     gut: { x: 662, y: 468 }, pancreas: { x: 612, y: 518 }, kidneys: { x: 552, y: 524 }, muscles: { x: 656, y: 690 },
     skin: { x: 776, y: 548 }, bones: { x: 541, y: 772 },
     eyes: { x: 622, y: 188 }, ears: { x: 541, y: 170 }, throat: { x: 588, y: 236 },
-    spleen: { x: 705, y: 436 }, glands: { x: 644, y: 499 }, blood: { x: 424, y: 556 }
+    spleen: { x: 705, y: 436 }, glands: { x: 644, y: 499 }, blood: { x: 424, y: 556 },
+    reproductive: { x: 622, y: 612 }
   };
   for (const k in focusPoints){ const [x, y] = bodyPt(focusPoints[k].x, focusPoints[k].y); focusPoints[k] = { x, y }; }
   /* body coordinates → scene (view) coordinates: the body group is narrowed around the midline */
@@ -9652,7 +9738,7 @@ let UID = 0;
 function makeCtx(s){
   const ph = Physio.at(s.hour);
   return {
-    hour: s.hour, phase: ph.phase, ph, li: LEVEL_INDEX[s.level], labels: [], marks: "", rng: mulberry32(31),
+    hour: s.hour, phase: ph.phase, ph, li: LEVEL_INDEX[s.level], sex: s.sex, labels: [], marks: "", rng: mulberry32(31),
     mark(x, y, text, min = 0){
       if (this.li < min) return;
       const t = Array.isArray(text) ? text[Math.min(this.li, text.length - 1)] : text;
@@ -11618,6 +11704,259 @@ App.registerTopic({
   }
 });
 
+/* ---------- REPRODUCTIVE ORGANS ----------
+   One topic for either sex: the switch above the close-up (store.sex, "f" or
+   "m", kept in ?sex= and in local storage) picks the ovaries and womb or a
+   testis. Both share the top: the hypothalamus, whose GnRH neurons fire in
+   pulses down the portal vessels to the front of the pituitary, which answers
+   each pulse with LH and FSH. They ride the blood down the left side to the
+   gonad, and its sex steroid rides back up the right side to the hypothalamus
+   (negative feedback). The pulses are sped up: about one every 1–2 hours in
+   life, one every few seconds here (slower in sleep for the female, as LH
+   pulses slow in sleep in the early follicular phase).
+   Female: the womb, its tubes and the ovaries on cycle day 8 of 28 (the
+   follicular phase: one follicle taking the lead, the lining thickening);
+   the magnifier is the ovary's cortex, with primordial, growing and antral
+   follicles and the dominant one, where LH reaches the theca (androgens) and
+   FSH the granulosa, which turns the androgens into oestradiol (two cells,
+   two gonadotropins). Male: a testis in the scrotum with its epididymis, the
+   vas deferens and the spermatic cord with the pampiniform plexus; the
+   magnifier is a seminiferous tubule in cross-section (spermatogonia at the
+   base, spermatocytes, spermatids and sperm in the lumen, Sertoli cells from
+   base to lumen) with Leydig cells beside a capillary, where LH arrives and
+   testosterone leaves. Testosterone follows PHYSIO.testosterone (the morning
+   peak). In the run, sympathetic constriction slows the pelvic blood. */
+const RP_COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", t: "#3a6fb0", e2: "#d9579a", inh: "#8a8f9a", andro: "#b98a3a" };
+const RP_DOWN = { f: "M66 62 C34 70 12 88 10 116 C8 138 14 150 24 158", m: "M66 62 C34 70 12 88 12 120 C12 150 40 172 74 176" };
+const RP_UP = { f: "M146 156 C162 140 166 108 152 84 C138 62 116 40 96 28", m: "M110 170 C150 156 164 114 152 84 C138 62 116 40 96 28" };
+const RP_GON = { f: [138, 160], m: [96, 182] };
+const RP_PORTAL = "M82 32 C82 38 80 44 78 50";
+/* magnifier, female: the dominant follicle and where its cells sit */
+const RP_DOM = { x: 282, y: 120, theca: 40, gran: 31, antrum: 23 };
+const RP_OOC = [300, 104];
+const RP_CAP_F = "M174 176 C210 168 238 168 262 172 C290 176 316 174 352 164";
+/* magnifier, male: one tubule in section and a capillary through the interstitium */
+const RP_TUB = { x: 270, y: 104, r: 52, lumen: 15 };
+const RP_CAP_M = "M174 176 C196 170 214 172 232 178 C252 184 268 186 286 184 C310 182 332 176 352 172";
+const RP_SERT = [0, 1, 2, 3, 4, 5, 6].map(i => -Math.PI / 2 + i * 2 * Math.PI / 7);
+App.registerTopic({
+  id: "reproductive", glyph: "reproductive", zoom: 320, pull: .25, side: "right", ring: 20,
+  illustrate(ctx){
+    const p = ctx.phase, rng = ctx.rng, ph = ctx.ph, male = ctx.sex === "m", sx = male ? "m" : "f";
+    const tPct = Math.round(100 * ph.testosterone);
+    let b = T(4, 13, male ? (ctx.li < 1 ? `Testosterone: ${tPct}% of its top` : `Testosterone ${tPct}% of peak`)
+                          : (ctx.li < 1 ? "Day 8 of the monthly cycle" : "Day 8 of a 28-day cycle"), "start");
+    /* the hypothalamus, its GnRH neuron, the portal vessels and the pituitary */
+    b += `<path d="M18 18 C40 22 60 24 74 26 C78 28 80 32 84 32 C88 32 90 28 94 26 C108 24 130 22 154 18 L154 30 C130 32 110 34 98 36 L70 36 C58 34 40 32 18 30Z" fill="#f2c6cc" stroke="#c98a94" stroke-width="1.1"/>`;
+    b += `<path d="M76 22 C78 26 80 30 82 32" stroke="${RP_COL.gnrh}" stroke-width="1.3" fill="none"/>`;
+    b += `<g class="sim-gnrh"><circle cx="76" cy="22" r="3" fill="${RP_COL.gnrh}"/></g>`;
+    b += `<path d="${RP_PORTAL}" stroke="#c4506a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    b += `<path d="M84 32 L86 44 L94 44 L90 32Z" fill="#efcbcf" stroke="#c98a94" stroke-width=".7"/>`;
+    b += `<ellipse cx="76" cy="56" rx="16" ry="10" fill="#e7a2a2" stroke="#b86a6a" stroke-width="1.1"/>`;
+    b += `<ellipse cx="98" cy="55" rx="9" ry="8" fill="#f1dccc" stroke="#c9a98a" stroke-width="1"/>`;
+    /* blood down to the gonad (LH, FSH) and back up to the brain (the sex steroid) */
+    b += `<path d="${RP_DOWN[sx]}" stroke="#e8a0a6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    b += `<path d="${RP_UP[sx]}" stroke="#a9b4e0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    if (!male){
+      /* the womb, its lining (moderate on day 8), the tubes and both ovaries */
+      b += `<path d="M86 136 C104 136 112 146 110 160 C108 174 98 184 94 196 L92 208 L80 208 L78 196 C74 184 64 174 62 160 C60 146 68 136 86 136Z" fill="#e48e98" stroke="#b05866" stroke-width="1.2"/>`;
+      b += `<path d="M86 146 C96 146 100 152 99 160 C98 170 92 178 88 190 L84 190 C80 178 74 170 73 160 C72 152 76 146 86 146Z" fill="#f4c2c8" stroke="#d98a96" stroke-width="1"/>`;
+      b += `<path d="M86 150 C92 150 94 155 93 160 C92 168 89 176 86 186 C83 176 80 168 79 160 C78 155 80 150 86 150Z" fill="#fbe4e6"/>`;
+      b += `<path d="M66 146 C52 138 40 136 30 144 C24 148 20 154 22 160 M106 146 C120 138 132 136 142 144 C148 148 152 154 150 160" stroke="#d98a96" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+      for (const [x, y, s] of [[22, 162, -1], [150, 162, 1]]) b += `<path d="M${x} ${y} l${-3 * s} 4 M${x} ${y} l${-1 * s} 5 M${x} ${y} l${2 * s} 5" stroke="#d98a96" stroke-width="1.2"/>`;
+      b += `<ellipse cx="34" cy="164" rx="12" ry="8" fill="#f2d6c4" stroke="#c9a186" stroke-width="1"/><ellipse cx="${RP_GON.f[0]}" cy="${RP_GON.f[1]}" rx="12" ry="8" fill="#f2d6c4" stroke="#c9a186" stroke-width="1"/>`;
+      b += `<circle cx="143" cy="158" r="3.4" fill="#fbf0c8" stroke="#d9a75a" stroke-width=".7"/>`;
+      b += `<path d="M86 208 L86 218" stroke="#d98a96" stroke-width="3"/>`;
+    } else {
+      /* the scrotum, a testis with its epididymis, the vas deferens and the spermatic cord */
+      b += `<path d="M66 168 C62 196 74 214 96 214 C118 214 130 196 126 168 C122 154 70 154 66 168Z" fill="#e8c2ae" stroke="#c9a186" stroke-width="1"/>`;
+      b += `<ellipse cx="${RP_GON.m[0]}" cy="${RP_GON.m[1]}" rx="15" ry="20" fill="#f4e3dc" stroke="#b8968a" stroke-width="1.2"/>`;
+      b += `<path d="M84 166 C76 168 74 178 76 190 C77 198 80 202 84 204" stroke="#c48a7a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      b += `<path d="M84 204 C70 206 66 190 66 170 C66 150 62 128 56 108" stroke="#d9b49a" stroke-width="2.2" fill="none"/>`;
+      b += `<path d="M98 162 C100 146 102 126 104 104" stroke="#d6404c" stroke-width="1.6" fill="none"/>`;
+      let pl = ""; for (const o of [-3.5, 3.5]) pl += `<path d="M${98 + o} 162 C${96 + o} 152 ${104 + o} 146 ${100 + o} 136 C${98 + o} 128 ${106 + o} 120 ${104 + o} 104" stroke="#5a68bd" stroke-width="1.4" fill="none"/>`;
+      b += pl;
+      b += `<path d="M92 174 C94 172 98 172 100 174 M90 184 C94 182 98 182 102 184 M92 194 C94 192 98 192 100 194" stroke="#d8bfb4" stroke-width="1" fill="none"/>`;
+    }
+    b += loupe(RP_GON[sx][0], RP_GON[sx][1], MX, MY, MR);
+
+    let x = "";
+    if (!male){
+      /* the ovary's cortex: surface, stroma, follicles at every stage and the dominant one */
+      x += `<rect x="170" y="18" width="190" height="190" fill="#f3dccf"/><path d="M170 30 C220 24 300 24 360 30" stroke="#e2c5b0" stroke-width="5" fill="none"/>`;
+      for (let i = 0; i < 16; i++){ const cx = 180 + rng() * 170, cy = 36 + rng() * 150; x += `<path d="M${f1(cx)} ${f1(cy)} c6 -2 12 1 18 -1" stroke="#e8cbbb" stroke-width="1.2" fill="none"/>`; }
+      for (const [cx, cy] of [[186, 44], [204, 40], [228, 46], [250, 40], [318, 44], [338, 48], [192, 64], [352, 66]]) x += `<circle cx="${cx}" cy="${cy}" r="4" fill="#f6e2cc" stroke="#e0b98a" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="#e9a3b0"/>`;
+      for (const [cx, cy] of [[208, 78], [232, 66]]) x += `<circle cx="${cx}" cy="${cy}" r="8" fill="#f2d38a" stroke="#d9a75a" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="3.4" fill="#ecb0bc" stroke="#fff" stroke-width=".8"/>`;
+      x += `<circle cx="196" cy="118" r="14" fill="#f2d38a" stroke="#d9a75a" stroke-width="1"/><path d="M190 114 a7 6 0 1 0 8 -4" fill="#fbf0c8"/><circle cx="201" cy="124" r="3.2" fill="#ecb0bc" stroke="#fff" stroke-width=".7"/>`;
+      x += `<circle cx="220" cy="156" r="13" fill="#f2d38a" stroke="#d9a75a" stroke-width="1"/><circle cx="218" cy="154" r="7" fill="#fbf0c8"/><circle cx="226" cy="162" r="3" fill="#ecb0bc" stroke="#fff" stroke-width=".7"/>`;
+      x += `<circle cx="${RP_DOM.x}" cy="${RP_DOM.y}" r="${RP_DOM.theca}" fill="#dfa978" stroke="#c48a5a" stroke-width="1"/>`;
+      x += `<circle cx="${RP_DOM.x}" cy="${RP_DOM.y}" r="${RP_DOM.theca}" fill="none" stroke="#d6404c" stroke-width="1.2" stroke-dasharray="5 4" opacity=".8"/>`;
+      x += `<circle cx="${RP_DOM.x}" cy="${RP_DOM.y}" r="${RP_DOM.gran}" fill="#f2d38a" stroke="#d9a75a" stroke-width=".8"/>`;
+      let g = ""; for (let i = 0; i < 26; i++){ const a = i / 26 * 2 * Math.PI; g += `<circle cx="${f1(RP_DOM.x + Math.cos(a) * 27)}" cy="${f1(RP_DOM.y + Math.sin(a) * 27)}" r="2.4" fill="#f8e2a8" stroke="#d9b060" stroke-width=".4"/>`; }
+      x += g;
+      x += `<circle cx="${RP_DOM.x}" cy="${RP_DOM.y}" r="${RP_DOM.antrum}" fill="#fbf3d6"/>`;
+      x += `<circle cx="${RP_OOC[0]}" cy="${RP_OOC[1]}" r="10" fill="#f2d38a"/><g class="sim-glow" data-f=".2"><circle cx="${RP_OOC[0]}" cy="${RP_OOC[1]}" r="6.4" fill="#ecb0bc" stroke="#fff" stroke-width="1.4"/></g><circle cx="${RP_OOC[0] + 1}" cy="${RP_OOC[1] - 1}" r="1.8" fill="#b86a80"/>`;
+      x += `<path d="${RP_CAP_F}" stroke="#6f86c0" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    } else {
+      /* tubules in section with the interstitium between them, Leydig cells by a capillary */
+      x += `<rect x="170" y="18" width="190" height="190" fill="#f1e2d2"/>`;
+      for (const [cx, cy, r] of [[184, 36, 30], [354, 40, 26], [190, 194, 22], [352, 200, 26]]) x += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6ecf0" stroke="#c9a07a" stroke-width="2"/>`;
+      const U = RP_TUB;
+      x += `<circle cx="${U.x}" cy="${U.y}" r="${U.r + 3}" fill="none" stroke="#c9a07a" stroke-width="3"/>`;
+      x += `<circle cx="${U.x}" cy="${U.y}" r="${U.r}" fill="#f6ecf0"/>`;
+      /* Sertoli cells: pale columns from the base to the lumen */
+      for (const a of RP_SERT){
+        const c = Math.cos(a), s = Math.sin(a), w = .16;
+        const P = (r, da) => `${f1(U.x + Math.cos(a + da) * r)} ${f1(U.y + Math.sin(a + da) * r)}`;
+        x += `<path d="M${P(U.r - 1, -w)} L${P(U.lumen + 2, -w * 1.6)} L${P(U.lumen + 2, w * 1.6)} L${P(U.r - 1, w)}Z" fill="#fbf6ee" stroke="#e2d2c0" stroke-width=".6"/>`;
+        x += `<ellipse cx="${f1(U.x + c * (U.r - 9))}" cy="${f1(U.y + s * (U.r - 9))}" rx="2.6" ry="3.6" transform="rotate(${f1(a * 180 / Math.PI + 90)} ${f1(U.x + c * (U.r - 9))} ${f1(U.y + s * (U.r - 9))})" fill="#d9c6b0"/>`;
+      }
+      /* germ cells between them: spermatogonia at the base, spermatocytes, spermatids */
+      const rings = [[U.r - 4, 2.6, "#7a5a8a", 30], [U.r - 15, 4, "#b48ac4", 22], [U.r - 27, 2.4, "#d6b8e0", 26]];
+      for (const [r, cr, col, n] of rings) for (let i = 0; i < n; i++){
+        const a = i / n * 2 * Math.PI + .1;
+        if (RP_SERT.some(sa => Math.abs(Math.atan2(Math.sin(a - sa), Math.cos(a - sa))) < .2)) continue;
+        x += `<circle cx="${f1(U.x + Math.cos(a) * r)}" cy="${f1(U.y + Math.sin(a) * r)}" r="${cr}" fill="${col}" stroke="#fff" stroke-width=".4"/>`;
+      }
+      x += `<circle cx="${U.x}" cy="${U.y}" r="${U.lumen}" fill="#fdf9f3"/>`;
+      x += `<path d="${RP_CAP_M}" stroke="#d6404c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>`;
+      for (const [cx, cy] of [[206, 160], [216, 166], [226, 158], [306, 168], [318, 162], [214, 82], [204, 92]]) x += `<path d="M${cx - 5} ${cy - 3} L${cx} ${cy - 6} L${cx + 5} ${cy - 3} L${cx + 5} ${cy + 3} L${cx} ${cy + 6} L${cx - 5} ${cy + 3}Z" fill="#e8b04a" stroke="#b07a20" stroke-width=".6"/><circle cx="${cx}" cy="${cy}" r="1.6" fill="#8a5a20"/>`;
+    }
+    b += magnifier(MX, MY, MR, x);
+
+    ctx.mark(140, 16, ["Brain", "Hypothalamus", "Hypothalamus (GnRH neurons)", "Hypothalamus: KNDy neurons → GnRH pulse generator"]);
+    ctx.mark(60, 22, ["Sends little bursts", "GnRH pulses", "GnRH: pulsatile (about every 1–2 h)", "GnRH pulse (kisspeptin → KISS1R)"]);
+    ctx.mark(56, 64, ["Pituitary", "Pituitary: LH and FSH", "Anterior pituitary (gonadotrophs)", "Gonadotrophs: LH and FSH (fast pulses favour LH)"]);
+    ctx.mark(16, 96, ["Messages go down in the blood", "LH and FSH in the blood", "LH and FSH to the gonad", "LH, FSH (pulses sped up here)"]);
+    ctx.mark(160, 100, ["", "Sex hormone back to the brain", "Negative feedback", male ? "Testosterone (and oestradiol) → ↓ GnRH, ↓ LH" : "Oestradiol, inhibin B → ↓ FSH (until the surge)"], 1);
+    if (!male){
+      ctx.mark(86, 128, ["Womb", "Womb (uterus)", "Uterus", "Uterus (myometrium)"]);
+      ctx.mark(110, 182, ["", "Lining getting thicker", "Endometrium: proliferative phase", "Endometrium, proliferative (oestradiol)"], 1);
+      ctx.mark(34, 178, ["Ovary", "Ovary", "Ovary", "Ovary (cortex and medulla)"]);
+      ctx.mark(28, 140, ["", "Tube to the womb", "Fallopian tube", "Uterine (fallopian) tube with fimbriae"], 1);
+      ctx.mark(196, 50, ["", "Resting eggs", "Primordial follicles", "Primordial follicles (arrested in prophase I)"], 1);
+      ctx.mark(250, 60, ["", "Growing follicles", "Primary follicles", "Primary and secondary (preantral) follicles"], 1);
+      ctx.mark(198, 140, ["", "", "Antral follicle (this cycle’s cohort)", "Subordinate antral follicles (FSH falling → atresia)"], 2);
+      ctx.mark(282, 170, ["Biggest bubble", "Leading follicle", "Dominant follicle", "Dominant follicle (~10–14 mm by day 8)"]);
+      ctx.mark(312, 94, ["Egg", "Egg (oocyte)", "Oocyte in its cumulus", "Oocyte (zona pellucida, cumulus oophorus)"]);
+      ctx.mark(244, 106, ["", "Outer cells: make androgens", "Theca cells (LH → androgens)", "Theca interna: LH → CYP17 → androstenedione"], 1);
+      ctx.mark(272, 148, ["", "Inner cells: make oestrogen", "Granulosa (FSH → aromatase → oestradiol)", "Granulosa: FSH → CYP19 aromatase → oestradiol"], 1);
+      ctx.mark(262, 122, ["", "", "Antrum (follicular fluid)", "Antrum: fluid rich in oestradiol"], 2);
+      ctx.mark(338, 172, ["", "Oestrogen into the blood", "Oestradiol leaves in the vein", "Ovarian vein: oestradiol to the circulation"], 1);
+      if (p === "exercise") ctx.mark(124, 202, ["Less blood here in the run", "Less blood to the pelvis", "Pelvic flow ↓ (sympathetic)", "Splanchnic and pelvic vasoconstriction"]);
+      if (p === "meal") ctx.mark(124, 202, ["Food gives the energy", "Energy from food keeps the cycle going", "Energy availability permits GnRH pulses", "Leptin, insulin → arcuate nucleus → GnRH"]);
+      if (p === "sleep") ctx.mark(124, 202, ["", "Pulses slower at night", "LH pulses slow in sleep (follicular phase)", "Sleep slows LH pulses (early follicular phase)"], 1);
+    } else {
+      ctx.mark(118, 176, ["Testis", "Testis", "Testis", "Testis (tunica albuginea)"]);
+      ctx.mark(72, 190, ["", "Sperm store", "Epididymis", "Epididymis: sperm mature and are stored"], 1);
+      ctx.mark(52, 120, ["", "Sperm tube", "Vas deferens", "Vas deferens"], 1);
+      ctx.mark(114, 128, ["", "Cooling veins", "Pampiniform plexus (cools the artery)", "Pampiniform plexus: countercurrent heat exchange"], 1);
+      ctx.mark(270, 54, ["Tube where sperm are made", "Seminiferous tubule", "Seminiferous tubule in section", "Seminiferous tubule (stage of the cycle varies along it)"]);
+      ctx.mark(226, 108, ["", "Young cells at the edge", "Spermatogonia (at the base)", "Spermatogonia: stem cells on the basement membrane"], 1);
+      ctx.mark(244, 132, ["", "", "Spermatocytes (meiosis)", "Primary spermatocytes: meiosis (above the barrier)"], 2);
+      ctx.mark(296, 94, ["", "Nurse cells", "Sertoli cells (FSH)", "Sertoli cells: FSH, ABP, inhibin B, tight junctions"], 1);
+      ctx.mark(270, 104, ["Sperm", "Sperm in the middle", "Sperm released into the lumen", "Spermatozoa (spermiation into the lumen)"]);
+      ctx.mark(222, 150, ["Make testosterone", "Leydig cells: testosterone", "Leydig cells (LH → testosterone)", "Leydig cells: LH → StAR, CYP11A1 → testosterone"]);
+      ctx.mark(330, 186, ["", "Blood vessel", "Capillary: LH in, testosterone out", "Capillary (LH in; testosterone out, much stays in the testis)"], 1);
+      if (p === "exercise") ctx.mark(30, 204, ["Kept cool", "Testes stay 2–4 °C cooler", "Scrotal cooling: 2–4 °C below core", "Countercurrent cooling, sweating scrotal skin"]);
+      if (p === "sleep") ctx.mark(30, 204, ["More testosterone at night", "Testosterone rising in sleep", "Testosterone rises through sleep", "Sleep-linked rise, peak ~07:00–08:00"]);
+      if (p === "meal") ctx.mark(30, 204, ["", "Carried in blood by SHBG", "SHBG: only ~1–3% is free", "SHBG (liver; ↓ by insulin)"], 1);
+    }
+    return b;
+  },
+  simulate(k, ctx){
+    const L = k.layer(true), O = k.layer(false), R = Math.random, m = k.mem, male = ctx.sex === "m", sx = male ? "m" : "f";
+    const dot = (c, r = 2) => () => el("circle", { r, fill: c, stroke: "#fff", "stroke-width": .4 });
+    const glow = k.q(".sim-gnrh");
+    /* particles that ride a path from end to end: add() starts one, tick() moves them */
+    const along = (key, parent, d, n, make) => {
+      const S = k.sampler(d), st = m[key] || (m[key] = []), nodes = Array.from({ length: n }, () => { const e = make(); e.setAttribute("opacity", 0); parent.appendChild(e); return e; });
+      return {
+        add(c){ if (st.length < n) st.push({ t: 0, c }); },
+        tick(dt, v){
+          for (const q of st) q.t += v * dt / S.L;
+          for (let i = st.length - 1; i >= 0; i--) if (st[i].t >= 1) st.splice(i, 1);
+          nodes.forEach((node, i) => {
+            const q = st[i]; if (!q){ node.setAttribute("opacity", 0); return; }
+            const [px, py] = S.at(q.t);
+            node.setAttribute("transform", `translate(${f1(px)} ${f1(py)})`);
+            node.setAttribute("opacity", f1(Math.min(1, q.t / .06, (1 - q.t) / .06)));
+            if (q.c) node.setAttribute("fill", q.c);
+          });
+        }
+      };
+    };
+    const gnrh = k.spray("gnrh", O, 8, dot(RP_COL.gnrh, 1.5));
+    const down = along("down", O, RP_DOWN[sx], 18, dot(RP_COL.lh, 2));
+    const up = along("up", O, RP_UP[sx], 14, dot(male ? RP_COL.t : RP_COL.e2, 2));
+    const pit = k.spray("pit", O, 12, dot(RP_COL.lh, 2));
+    /* magnifier */
+    const inLH = k.spray("inLH", L, 12, dot(RP_COL.lh, 2.2)), inFSH = k.spray("inFSH", L, 10, dot(RP_COL.fsh, 2.2));
+    const made = k.spray("made", L, 20, dot(male ? RP_COL.t : RP_COL.andro, 2));
+    const out = k.spray("out", L, 16, dot(male ? RP_COL.t : RP_COL.e2, 2.2));
+    const cap = k.stream("cap", L, male ? RP_CAP_M : RP_CAP_F, 7, () => el("ellipse", { rx: 2.6, ry: 1.6, fill: male ? "#a8323c" : "#5a68bd", stroke: "#fff", "stroke-width": .3 }));
+    const capS = k.sampler(male ? RP_CAP_M : RP_CAP_F);
+    /* sperm in the lumen: heads with tails that beat */
+    const U = RP_TUB, sperm = male ? Array.from({ length: 6 }, (_, i) => {
+      const g = el("g", {}, L), a = i / 6 * 2 * Math.PI;
+      el("ellipse", { rx: 1.6, ry: 1.1, fill: "#6a4a80" }, g);
+      return { g, tail: el("path", { d: "", stroke: "#8a6aa0", "stroke-width": .7, fill: "none" }, g), a };
+    }) : [];
+    return (dt, ph) => {
+      const sleepy = ph.phase === "sleep" && !male ? 1.4 : 1, period = 6 * sleepy;
+      const flowK = 1 - .45 * clamp(ph.muscle);
+      const prev = m.pt || 0; m.pt = (prev + dt) % period;
+      const fired = k.warm ? false : m.pt < prev;
+      if (fired || m.pt < dt){ for (let i = 0; i < 5; i++) gnrh.add({ x0: 77, y0: 24, x1: 78 + R() * 2, y1: 50, life: .8 + R() * .3, age: -i * .08, e: "lin" }); }
+      if (glow) glow.setAttribute("opacity", f1(.35 + .65 * Math.exp(-m.pt / .5)));
+      gnrh.tick(dt);
+      /* the pituitary answers the pulse a moment later */
+      if (m.pt > .6 && m.pt - dt <= .6){
+        const nLH = 4, nFSH = male ? 2 : 3;
+        for (let i = 0; i < nLH + nFSH; i++){
+          const c = i < nLH ? RP_COL.lh : RP_COL.fsh;
+          pit.add({ x0: 76 + (R() - .5) * 16, y0: 56 + (R() - .5) * 8, x1: 66, y1: 62, life: .5, e: "lin", fill: c, age: -i * .05 });
+          m.q = (m.q || []).concat([[c, .5 + i * .18]]);
+        }
+      }
+      pit.tick(dt);
+      if (m.q && m.q.length){ m.q = m.q.filter(([c, t]) => { if (t - dt <= 0){ down.add(c); return false; } return true; }).map(([c, t]) => [c, t - dt]); }
+      down.tick(dt, 34 * flowK);
+      /* the gonad's hormone rides back to the brain, steadily (testosterone with its daily rhythm) */
+      const steroid = male ? ph.testosterone : .8;
+      m.ua = (m.ua || 0) + dt * 1.3 * steroid * flowK;
+      while (m.ua >= 1){ m.ua--; up.add(null); }
+      up.tick(dt, 30 * flowK);
+      /* magnifier: LH and FSH leave the capillary and reach their cells */
+      const pulse = Math.exp(-Math.max(0, m.pt - 2.2) / 1.6) * (m.pt > 2.2 ? 1 : .25);
+      const from = () => capS.at(.15 + R() * .7);
+      if (!male){
+        inLH.emit((.4 + 2.4 * pulse) * flowK, dt, () => { const [x0, y0] = from(), a = Math.PI * (.15 + .7 * R()); return { x0, y0, x1: RP_DOM.x + Math.cos(a) * 36, y1: RP_DOM.y + Math.sin(a) * 36, life: 1.6, e: "out" }; });
+        inFSH.emit((.3 + 1.8 * pulse) * flowK, dt, () => { const [x0, y0] = from(), a = Math.PI * (.2 + .6 * R()); return { x0, y0, x1: RP_DOM.x + Math.cos(a) * 28, y1: RP_DOM.y + Math.sin(a) * 28, life: 1.9, e: "out" }; });
+        /* androgens from the theca move into the granulosa, which hands out oestradiol */
+        made.emit(1.6, dt, () => { const a = R() * 2 * Math.PI; return { x0: RP_DOM.x + Math.cos(a) * 37, y0: RP_DOM.y + Math.sin(a) * 37, x1: RP_DOM.x + Math.cos(a) * 28, y1: RP_DOM.y + Math.sin(a) * 28, life: 1.4, e: "io", fill: RP_COL.andro }; });
+        out.emit(1.4 * flowK, dt, () => { const a = Math.PI * (.1 + .8 * R()), [x1, y1] = capS.at(.35 + R() * .5); return { x0: RP_DOM.x + Math.cos(a) * 30, y0: RP_DOM.y + Math.sin(a) * 30, x1, y1, life: 2, e: "io" }; });
+      } else {
+        inLH.emit((.4 + 2.4 * pulse) * flowK, dt, () => { const [x0, y0] = from(); const t = [[206, 160], [216, 166], [226, 158], [306, 168], [318, 162]][Math.floor(R() * 5)]; return { x0, y0, x1: t[0], y1: t[1], life: 1.2, e: "out" }; });
+        inFSH.emit((.3 + 1.4 * pulse) * flowK, dt, () => { const [x0, y0] = from(), a = RP_SERT[Math.floor(R() * RP_SERT.length)]; return { x0, y0, x1: U.x + Math.cos(a) * (U.r - 9), y1: U.y + Math.sin(a) * (U.r - 9), life: 2, e: "out" }; });
+        /* testosterone: most stays in the testis (into the tubule), some leaves in the blood */
+        made.emit(2.6 * ph.testosterone, dt, () => { const a = RP_SERT[Math.floor(R() * RP_SERT.length)], src = [[216, 162], [312, 165], [209, 87]][Math.floor(R() * 3)]; return { x0: src[0], y0: src[1], x1: U.x + Math.cos(a) * (U.r - 14), y1: U.y + Math.sin(a) * (U.r - 14), life: 2.2, e: "io" }; });
+        out.emit(1 * ph.testosterone * flowK, dt, () => { const src = [[216, 162], [312, 165]][Math.floor(R() * 2)], [x1, y1] = capS.at(.4 + R() * .5); return { x0: src[0], y0: src[1], x1, y1, life: 1.6, e: "io" }; });
+        m.tw = (m.tw || 0) + dt;
+        sperm.forEach((s, i) => {
+          const a = s.a + .25 * Math.sin(m.tw * .3 + i), r = 6 + 2 * Math.sin(m.tw * .5 + i * 2);
+          const hx = U.x + Math.cos(a) * r, hy = U.y + Math.sin(a) * r, ang = a * 180 / Math.PI;
+          s.g.setAttribute("transform", `translate(${f1(hx)} ${f1(hy)}) rotate(${f1(ang + 180)})`);
+          const w = 2.2 * Math.sin(m.tw * 9 + i);
+          s.tail.setAttribute("d", `M-1.4 0 C-4 ${f1(w)} -6 ${f1(-w)} -9 ${f1(w * .6)}`);
+        });
+      }
+      inLH.tick(dt); inFSH.tick(dt); made.tick(dt); out.tick(dt);
+      cap.tick(dt, 14 * flowK, { rotate: true });
+    };
+  }
+});
+
 /* glyphs for the topic list (20 × 20) */
 const GLYPHS = {
   brain: `<path d="M10 3.5C7 3 4.2 5 4.3 7.6 2.6 8.6 2.6 11.6 4.4 12.8 4.4 15 6.6 16.4 8.6 15.6 9.2 16.4 10.8 16.4 11.4 15.6 13.4 16.4 15.6 15 15.6 12.8 17.4 11.6 17.4 8.6 15.7 7.6 15.8 5 13 3 10 3.5Z" fill="#e9a8ae"/><path d="M10 4v11.5M6.2 8.5c1.5 0 2 1 3.8 1M13.8 8.5c-1.5 0-2 1-3.8 1" stroke="#b5636e" stroke-width="1" fill="none"/>`,
@@ -11635,6 +11974,7 @@ const GLYPHS = {
   throat: `<rect x="4.5" y="4" width="5" height="14" rx="2" fill="#f6dcd2" stroke="#c9b59a" stroke-width=".8"/><path d="M4.6 9h4.8M4.6 12h4.8M4.6 15h4.8" stroke="#d6c4ab" stroke-width="1"/><rect x="11" y="6" width="4" height="12" rx="2" fill="#d98a7a"/><path d="M5 5C6 2.6 8.6 1.8 10.6 3.2" stroke="#f2b7a6" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="3.6" cy="13" rx="1.6" ry="2.6" fill="#d9a43e"/>`,
   spleen: `<g transform="translate(9 9.6) scale(.62) rotate(-20)"><path d="${SPLEEN_D}" fill="#8a3d63"/></g><ellipse cx="15" cy="15" rx="3.2" ry="2.4" fill="#8fc46c" stroke="#3f7a30" stroke-width=".7"/>`,
   glands: `<ellipse cx="7" cy="5" rx="3.6" ry="2.6" fill="#e7a2a2" stroke="#b86a6a" stroke-width=".7"/><path d="M10 9.6C9 8.4 6.2 7.6 5.2 9.4 4.4 11 5.4 13 7 12.6 8.4 12.2 9.4 11.2 10 10.6 10.6 11.2 11.6 12.2 13 12.6 14.6 13 15.6 11 14.8 9.4 13.8 7.6 11 8.4 10 9.6Z" fill="#c9705e"/><path d="M10.6 18.4C10.8 15.6 12.8 14.2 15 14.4 17 14.6 18.2 16.6 18 18.6 15.6 17.8 13 17.8 10.6 18.4Z" fill="#e8b04a" stroke="#b07a20" stroke-width=".6"/>`,
+  reproductive: `<path d="M10 5.5C12.8 5.5 13.6 7.6 13.2 9.6 12.8 11.8 11 13 10.6 15.4L9.4 15.4C9 13 7.2 11.8 6.8 9.6 6.4 7.6 7.2 5.5 10 5.5Z" fill="#e48e98" stroke="#b05866" stroke-width=".8"/><path d="M7 7C5.4 5.6 3.6 5.8 3 7.4M13 7C14.6 5.6 16.4 5.8 17 7.4" stroke="#d98a96" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="3.4" cy="9.4" rx="2" ry="1.4" fill="#f2d6c4" stroke="#c9a186" stroke-width=".6"/><ellipse cx="16.6" cy="9.4" rx="2" ry="1.4" fill="#f2d6c4" stroke="#c9a186" stroke-width=".6"/>`,
   blood: `<path d="M10 2.4C7.4 6.6 4.8 9.6 4.8 12.6a5.2 5.2 0 0 0 10.4 0C15.2 9.6 12.6 6.6 10 2.4Z" fill="#d6404c"/><path d="M7.6 13.2a2.6 2.6 0 0 0 2.4 2.4" stroke="#f6c9cc" stroke-width="1.3" fill="none" stroke-linecap="round"/>`
 };
 
@@ -12146,8 +12486,9 @@ const Panel = (() => {
       <p class="lede">${esc(data.blurb)}</p>
       ${ORGAN_PAGES[id] ? `<a class="deep-link" href="${esc(ORGAN_PAGES[id].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}"><div><b>${esc(ORGAN_PAGES[id].label)}</b><span>${esc(ORGAN_PAGES[id].blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
       ${ORGAN_QUESTIONS[id] ? `<a class="deep-link" href="organs/${esc(id)}.html?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#predict"><div><b>Predict, then watch: ${ORGAN_QUESTIONS[id]} question${ORGAN_QUESTIONS[id] > 1 ? "s" : ""}</b><span>Say what will happen to a person, then run it on this organ's own models</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
+      ${id === "reproductive" ? `<div class="sex-pick"><span>${esc(STRINGS.sexShow)}</span><div class="seg" role="radiogroup" aria-label="${esc(STRINGS.sexShow)}">${SEXES.map(x => `<button type="button" role="radio" data-sex="${x}" aria-checked="${s.sex === x}">${esc(STRINGS.sexName[x])}</button>`).join("")}</div></div>` : ""}
       <figure class="ill">
-        <svg ${VB} role="img" aria-label="${esc(data.name)} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>
+        <svg ${VB} role="img" aria-label="${esc(data.name)}${id === "reproductive" ? " (" + esc(STRINGS.sexName[s.sex]) + ")" : ""} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>
         <div class="mk-tip" role="tooltip"></div>
       </figure>
       <div class="follow">
@@ -12173,7 +12514,7 @@ const Panel = (() => {
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
     const fig = root.querySelector("figure.ill");
     const restore = bindMarks(fig, fig.querySelector(".mk-tip"), i => esc(ctx.labels[i - 1]), pinned);
-    const sk = id + "|" + phase;
+    const sk = id + "|" + phase + (id === "reproductive" ? "|" + s.sex : "");
     if (sk !== simKey){ simKey = sk; simMem = {}; }
     sim = startSim(topic, fig.querySelector("svg"), ctx, simMem);
     requestAnimationFrame(restore);
@@ -12190,6 +12531,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection || null)));
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
+    root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
   }
 
   /* while following a red cell: its route as numbered stops, with the current one explained */
@@ -12570,7 +12912,7 @@ const Panel = (() => {
               : lapse ? `cascade:${s.cascade}|${s.level}|${s.cascadeSeg}`
               : riding ? `impulse:${s.impulse}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
-                          : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}`;
+                          : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" ? "|" + s.sex : ""}`;
     if (key === lastKey && !force) return;
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
@@ -13550,6 +13892,7 @@ function cameraFor(s){
 store.subscribe((s, prev) => {
   if (s.hour !== prev.hour){ Scene.update(s.hour); Vitals.update(Physio.at(s.hour), s.hour); }
   if (s.level !== prev.level) storage.set("humanphysiology.level", s.level);
+  if (s.sex !== prev.sex) storage.set("humanphysiology.sex", s.sex);
   if (s.shown !== prev.shown || s.live !== prev.live){
     storage.set("humanphysiology.shown", JSON.stringify(s.shown)); storage.set("humanphysiology.live", s.live || "none");
     applySystems(s);
@@ -13618,6 +13961,7 @@ const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
 function bodyLink(){
   const s = store.get(), p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
+  if (s.topic === "reproductive") p.set("sex", s.sex);
   p.set("shown", SYSTEMS.filter(x => s.shown[x.id]).map(x => x.id).join(",") || "none");
   p.set("live", s.live || "none");
   if (s.playing) p.set("play", "1");
@@ -13627,7 +13971,7 @@ function bodyState(){
   const s = store.get(), k = rideKind(s);
   let ride = null;
   if (k){ const p = rideEngines()[k].eng.progress(); ride = { kind: k, id: s[k], progress: p ? Math.round(p.f * 1e4) / 1e4 : 0, paused: !!s.ridePaused }; }
-  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic,
+  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic, sex: s.sex,
     shown: { ...s.shown }, live: s.live, ride };
 }
 function setBodyState(v){
@@ -13636,6 +13980,7 @@ function setBodyState(v){
   if (LEVEL_INDEX[v.level] !== undefined) patch.level = v.level;
   if (Number.isFinite(+v.hour)) patch.hour = wrapH(+v.hour);
   if (typeof v.playing === "boolean") patch.playing = v.playing;
+  if (SEXES.includes(v.sex)) patch.sex = v.sex;
   if (v.shown && typeof v.shown === "object"){
     const shown = { ...s.shown };
     SYSTEMS.forEach(({ id }) => { if (typeof v.shown[id] === "boolean") shown[id] = v.shown[id]; });
@@ -13689,7 +14034,7 @@ function mountExport(clock){
       const s = store.get(), t = s.topic && CONTENT.topics[s.topic], list = [];
       list.push({ id: "body", node: $("#scene"), name: t ? `The body, zoomed in on the ${t.name.toLowerCase()}` : "The whole body", desc: $("#scene").getAttribute("aria-label") });
       const ill = $("#panel .ill svg");
-      if (t && ill) list.push({ id: "closeup-" + s.topic, node: ill, section: "Look closer", name: `${t.name}: close-up` });
+      if (t && ill) list.push({ id: "closeup-" + s.topic, node: ill, section: "Look closer", name: `${t.name}${s.topic === "reproductive" ? ` (${STRINGS.sexName[s.sex]})` : ""}: close-up` });
       return list;
     },
     caption: () => {
@@ -13924,6 +14269,7 @@ function rideOf(s){
 function viewParams(s){
   const p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
+  if (s.topic === "reproductive") p.set("sex", s.sex);
   p.set("shown", SYSTEMS.map(x => x.id).filter(id => s.shown[id]).join(","));
   p.set("live", s.live || "none");
   const r = rideOf(s);

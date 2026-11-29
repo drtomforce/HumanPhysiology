@@ -508,6 +508,16 @@ canvas.trace{ display:block; width:100%; }
 .btn:disabled{ opacity:.45; cursor:default; }
 .alert{ margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bg); border-left:3px solid var(--ink); font-size:13.5px; }
 .alert b{ display:block; margin-bottom:2px; }
+.steth{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; align-items:center; margin-top:8px; }
+.steth svg{ width:100%; height:auto; display:block; }
+.steth-tools{ align-items:center; }
+#bsListen[aria-pressed="true"]::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--air); }
+.bs-site{ cursor:pointer; }
+.bs-site circle{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1.5; }
+.bs-site text{ font:600 10px var(--sans); fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.bs-site.on circle{ fill:var(--ink); stroke:var(--ink); }
+.bs-site.on text{ fill:var(--surface); }
+@media (max-width: 640px){ .steth{ grid-template-columns:minmax(0,1fr); } .steth svg{ max-width:170px; margin:0 auto; } }
 .two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-top:14px; }
 .two figure{ margin:0; }
 .two svg{ display:block; width:100%; height:auto; background:var(--bg); border-radius:12px; }
@@ -598,6 +608,30 @@ canvas.trace{ display:block; width:100%; }
           <p class="prose" id="condText"></p>
           <div class="readouts" id="spiroRO"></div>
           <p class="prose small muted" style="margin-top:12px" data-text="sections.mechanics.spiroNote"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px" id="breathSounds">
+      <div class="panel fig">
+        <h3>Listen with a stethoscope: breath sounds</h3>
+        <p class="prose small" data-text="sounds.intro"></p>
+        <div class="fig-tools steth-tools">
+          <button type="button" class="chip" id="bsListen" aria-pressed="false">Listen</button>
+          <span>Listen at</span><div id="bsSite"></div>
+        </div>
+        <div class="steth">
+          <svg id="bsMap" data-export-name="Where to listen" viewBox="0 0 200 230" role="img" aria-label="The front of the chest with the lungs behind it and three places to listen: over the windpipe in the neck, high on the chest and low at the side over the lung base"></svg>
+          <canvas class="trace" id="bsPhono" data-export-name="Breath sounds" height="250" aria-label="The breath sounds heard at the chosen place over the last few breaths: the sound, its pitch over time (a spectrogram) and the airflow below"></canvas>
+        </div>
+        <p class="cap" id="bsCap"></p>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3 id="bsTitle"></h3>
+          <p class="prose" id="bsText"></p>
+          <div class="readouts" id="bsRO"></div>
+          <p class="note" data-text="sounds.condNote"></p>
+          <p class="note" data-text="sounds.listenNote"></p>
         </div>
       </aside>
     </div>
@@ -830,6 +864,64 @@ canvas.trace{ display:block; width:100%; }
         "college": "The lungs are a gas exchanger, an acid–base regulator, a filter, a metabolic organ and an immune barrier. Each card summarises the key couplings.",
         "phd": "Each card notes the main physiological couplings and a clinically important example of their failure."
       }
+    }
+  },
+  "sounds": {
+    "intro": {
+      "ms": "Press Listen and put the stethoscope on the chest. Air rushing through the airways makes a soft rustle as you breathe in, and a quieter one as you breathe out. Sick lungs add whistles (wheezes) or tiny pops (crackles).",
+      "hs": "The sounds follow the airflow in the model above. Over the chest you hear vesicular breath sounds: soft and low, loud on the in-breath and fading early in the out-breath. Over the windpipe the sound is louder, harsher and as long breathing out as in. Narrow airways whistle (wheezes) and small airways popping open crackle.",
+      "college": "Breath noise is driven by the model's airflow and filtered by the site: turbulence in the large airways is heard nearly unfiltered over the trachea, and through aerated lung, which passes mainly frequencies below ~400 Hz, at the chest. Wheezes appear when resistance and flow are high enough to set airway walls fluttering; crackles are generated as discrete events from lung volume and flow. The spectrogram shows the same thing as pitch over time.",
+      "phd": "A rule-based acoustic sketch over a single-compartment R–C model: breath-sound amplitude ∝ flow (soft-capped), attenuated by hyperinflation (FRC) and regional ventilation; bronchial transmission through consolidation; wheeze from resistance thresholds (flow-limitation proxy) as a few fixed tones; crackles as Poisson events whose rate and timing depend on condition and the fraction of the tidal volume inhaled. It is not a model of airway acoustics or chest-wall transmission."
+    },
+    "condNote": { "ms": "Change the lungs with the buttons at the top of this section, or the airway resistance slider above. Try the spirometry test too: a forced breath out is loud, and in asthma it wheezes." },
+    "listenNote": {
+      "ms": "The sounds are made by your browser, not recorded. Turn the volume down first, and use headphones: small speakers can't play the low rustle well.",
+      "college": "Synthesised with Web Audio and not calibrated. At ¼ or ⅒ speed the breaths stretch out but crackles and wheezes keep their pitch."
+    },
+    "hearTitle": "What you hear",
+    "kinds": { "tracheal": "tracheal", "bronchial": "bronchial", "almostnone": "almost nothing", "vesicular": "vesicular" },
+    "sites": {
+      "trachea": { "name": "Over the windpipe", "short": "Windpipe",
+        "ms": "Over the windpipe in the neck the breath is loud and harsh, as loud breathing out as in, with a short gap between.",
+        "college": "Tracheal breath sounds: loud, high-pitched (up to ~1 kHz and beyond), with inspiration and expiration about equal and a pause between them." },
+      "upper": { "name": "Upper chest", "short": "Upper chest",
+        "ms": "High on the front of the chest you hear the lung's soft rustle, mostly on the in-breath.",
+        "college": "Vesicular breath sounds over aerated lung: low-pitched, inspiration longer and louder than expiration, which is heard only early. Near the main bronchi they are slightly harsher (bronchovesicular)." },
+      "base": { "name": "Lung base", "short": "Base",
+        "ms": "Low at the side of the chest, over the bottom of the lung. Crackles from fibrosis and pneumonia are loudest here.",
+        "college": "Over the lower lobes. Fibrotic crackles start at the bases, and the model's pneumonia consolidates the base, where it gives bronchial breathing and coarse crackles." }
+    },
+    "conds": {
+      "healthy": {
+        "ms": "A soft, low rustle on each in-breath that fades quickly as you breathe out. No whistles, no pops. Over the windpipe it's louder and harsher.",
+        "hs": "Normal vesicular breath sounds: the lungs filter out the high pitches, so you hear a low rustle, loudest in the in-breath. In the run, much bigger airflow makes them louder.",
+        "college": "Vesicular breath sounds with an inspiratory:expiratory duration of about 1:2 by timing but only the first third of expiration audible. Intensity rises with flow, so exercise and a forced breath out are loud.",
+        "phd": "Breath-sound intensity scales roughly with flow (and with flow squared for power); comparing intensity between sites at similar flow matters more than absolute loudness." },
+      "asthma": {
+        "ms": "Whistling sounds when breathing out: wheezes. Breathing out takes longer, and the airflow at the end doesn't stop.",
+        "hs": "Expiratory wheezes: narrowed airways flutter like a reed as air is squeezed out, giving musical notes. Several airways at once give several notes (polyphonic). Breath sounds are a bit quieter because the lungs are over-inflated. Push the resistance slider up: the wheeze spreads into the in-breath, and in a very severe attack the chest can go nearly silent because almost no air moves.",
+        "college": "Polyphonic expiratory wheeze from dynamic airway narrowing (flutter at a critical flow), prolonged expiration, and reduced breath sounds from hyperinflation. Inspiratory wheeze means more severe obstruction; a 'silent chest' is a life-threatening sign, not an improvement. A forced expiration provokes wheeze even when tidal breathing doesn't.",
+        "phd": "Wheeze requires flow limitation and airway-wall flutter (Grotberg & Gavriely); pitch depends on wall stiffness and airway geometry rather than diameter alone. Here wheeze appears above fixed resistance thresholds and uses three set tones." },
+      "copd": {
+        "ms": "Very quiet breathing sounds, because the lungs are baggy and over-full of trapped air. Sometimes a few clicks early in the in-breath, and a soft wheeze breathing out.",
+        "hs": "In emphysema the over-inflated lungs muffle sounds, so breath sounds are quiet. Expiration is long. A few coarse crackles can come early in the in-breath as floppy airways that collapsed open again, and there may be a low wheeze.",
+        "college": "Diminished vesicular breath sounds (hyperinflation, loss of tissue), prolonged expiration, early inspiratory crackles (scanty, coarse) and sometimes a monophonic or low polyphonic expiratory wheeze.",
+        "phd": "Early inspiratory crackles in COPD reflect reopening of proximal airways closed at the end of expiration; they are fewer and coarser than the late inspiratory crackles of fibrosis." },
+      "fibrosis": {
+        "ms": "Lots of tiny crackles at the end of each in-breath, like pulling apart Velcro. Loudest low on the chest.",
+        "hs": "Fine, high-pitched crackles late in inspiration, loudest at the bases: stiff, scarred small airways and alveoli are stuck shut until the lung has stretched enough to snap them open one after another. Breathing is fast and shallow.",
+        "college": "Fine 'Velcro' end-inspiratory crackles at the bases, which do not clear with coughing, with rapid shallow breathing. They are an early sign of interstitial lung disease, often heard before the CT is abnormal.",
+        "phd": "Fine crackles are short (two-cycle duration < 10 ms) explosive equalisations of pressure as airways reopen late in inspiration; their number per breath tracks fibrosis extent on HRCT." },
+      "pneumonia": {
+        "ms": "Over the sick part at the bottom of the lung the breathing sounds harsh, like over the windpipe, with bubbly crackles.",
+        "hs": "The infected base is filled with fluid and pus (consolidation). Solid lung carries sound from the big airways much better than air-filled lung, so you hear harsh bronchial breathing there instead of the soft rustle, and coarse crackles as air bubbles through secretions. Higher up the chest sounds nearly normal.",
+        "college": "Over consolidation: bronchial breathing (high-pitched, expiration as long as inspiration, a gap between), coarse early-to-mid inspiratory crackles and some expiratory ones, with increased vocal resonance and whispering pectoriloquy (not modelled). Away from the consolidation, breath sounds are normal.",
+        "phd": "Consolidation removes the low-pass filtering of aerated parenchyma and couples tracheobronchial sound directly to the chest wall. Clinical examination is only moderately sensitive for pneumonia; chest imaging or lung ultrasound settles it." },
+      "pe": {
+        "ms": "The breath sounds are normal. A blood clot in the lung blocks blood, not air, so you can't hear it, even though the person is breathless.",
+        "hs": "A pulmonary embolism blocks blood flow, not the airways, so the breath sounds are usually normal: just faster breathing. That is a teaching point: a breathless patient with a clear chest should make you think of a clot.",
+        "college": "Breath sounds are usually normal in PE (sometimes a pleural rub or crackles over an infarct, not modelled). Tachypnoea with a clear chest and hypoxaemia should prompt assessment for PE.",
+        "phd": "Normal auscultation does not lower the probability of PE meaningfully; risk scores (Wells, PERC), D-dimer and CT pulmonary angiography do the work." }
     }
   },
   "conditions": {
@@ -1566,6 +1658,9 @@ canvas.trace{ display:block; width:100%; }
   "brainstem": { "def": "The base of the brain (midbrain, pons, medulla) that runs automatic functions like breathing.", "match": ["brainstem"] },
   "carotid bodies": { "def": "Tiny O₂ sensors at the fork of each carotid artery in the neck.", "match": ["carotid bodies"] },
   "Bohr effect": { "def": "Acid and CO₂ make haemoglobin release oxygen more easily.", "match": ["Bohr effect"] },
+  "wheeze": { "def": "A musical whistling breath sound from narrowed airways fluttering, usually when breathing out.", "match": ["wheeze", "wheezes", "wheezing"] },
+  "crackles": { "def": "Short popping breath sounds as closed small airways snap open or air bubbles through fluid.", "match": ["crackle", "crackles"] },
+  "vesicular": { "def": "The normal soft, low breath sound heard over healthy lung, mostly on the in-breath.", "match": ["vesicular"] },
   "cilia": { "def": "Tiny beating hairs on airway cells that move mucus.", "match": ["cilia"] },
   "A–a gradient": { "def": "The difference between alveolar and arterial O₂; a high value means gas exchange is impaired.", "match": ["A–a gradient"] }
 }
@@ -4327,8 +4422,213 @@ function drawChemo(){
    FRAME LOOP and wiring
    ========================================================================= */
 let roT = 0, simT = 0;
+/* =========================================================================
+   BREATH SOUNDS: the stethoscope, the sound picture and the sound engine.
+   Everything follows the mechanics model's airflow: breath noise (vesicular at the chest, harsher bronchial
+   breathing over the windpipe and over consolidated lung), wheezes when the airways are narrow enough to
+   flutter (from the resistance and the flow), and crackles as small airways snap open: fine and late in the
+   in-breath in fibrosis, coarse and early in pneumonia and COPD. Where you listen is a view, not a change.
+   ========================================================================= */
+const BS = { on: false, site: "base" };
+const BS_SITES = ["trachea", "upper", "base"];
+const BS_POS = { trachea: [100, 30], upper: [72, 86], base: [140, 158] };
+const BS_CRK = { fine: { base: 1, upper: .35, trachea: .05 }, coarse: { base: 1, upper: .3, trachea: .15 } };
+const BS_WZ = { asthma: [380, 520, 700], copd: [320, 450] };
+/* the sound levels for an airflow (L/s, + = in) at a site, under the lungs' present condition */
+function bsLevels(flow, site = BS.site){
+  const S = Lung.S, c = Lung.cond(), Ri = c.R * S.user.R, Re = Ri * c.Rex, f = Math.abs(flow), ins = flow > 0;
+  const k = 1.6 * Math.tanh(f / .5 / 1.6);
+  /* over-inflated lungs muffle the breath sounds; a poorly aired zone is quieter */
+  const hyper = Math.pow(clamp(2.4 / c.frc, .3, 1), 1.2), zone = Math.min(1, site === "upper" ? c.V[0] : site === "base" ? c.V[2] : 1);
+  const consol = S.cond === "pneumonia" && site === "base" ? .8 : 0;
+  const ves = site === "trachea" ? 0 : k * (ins ? 1 : .35) * hyper * zone;
+  const bron = k * (site === "trachea" ? 1 : site === "upper" ? .1 : .03 + consol);
+  const wx = ins ? clamp((Ri - 9) / 6) : clamp((Re - 7) / 6);
+  const wz = wx * clamp(f / .35) * hyper * (site === "base" ? .8 : site === "trachea" ? .9 : 1);
+  return { ves, bron, wz };
+}
+const bsTones = () => BS_WZ[Lung.S.cond] || [430];
+/* crackles: events {t, k, a}, made each frame from the model's state as small airways pop open */
+let bsCrk = [], bsAcc = 0, bsLastT = 0;
+function bsCrackleRate(){
+  const S = Lung.S; if (S.man || S.mode === "hold") return null;
+  const ins = S.flow > .02, fr = clamp((S.V - S.vmin) / Math.max(.15, S.vtLast || S.VTt)), q = clamp(Math.abs(S.flow) / .5, .3, 2.5);
+  if (S.cond === "fibrosis" && ins && fr > .45) return { k: "fine", r: 40 * q };
+  if (S.cond === "pneumonia"){ if (ins && fr < .7) return { k: "coarse", r: 13 * q }; if (!ins && S.flow < -.05 && fr > .5) return { k: "coarse", r: 4 * q }; }
+  if (S.cond === "copd" && ins && fr < .3) return { k: "coarse", r: 9 * q };
+  return null;
+}
+const bsRnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(23);
+function bsMakeCrackles(){
+  const S = Lung.S, t1 = S.t, t0 = bsLastT; bsLastT = t1;
+  if (t1 <= t0 || t1 - t0 > .5) return;
+  const cr = bsCrackleRate(); if (!cr){ bsAcc = 0; return; }
+  let t = t0;
+  while (true){
+    if (bsAcc <= 0) bsAcc = -Math.log(1 - bsRnd());
+    const need = bsAcc / cr.r; if (t + need > t1){ bsAcc -= (t1 - t) * cr.r; break; }
+    t += need; bsAcc = 0; bsCrk.push({ t, k: cr.k, a: .55 + .45 * bsRnd() });
+  }
+  if (bsCrk.length > 400) bsCrk = bsCrk.filter(e => e.t > t1 - 20);
+}
+/* the picture: the sound on top, its pitch over time below it, then the airflow */
+const bsC = makeCanvas($("#bsPhono"));
+function drawBS(){
+  const { ctx, w, h } = bsC, S = Lung.S, R = Lung.rec, now = S.t, W = clamp(2.2 * S.T, 7, 14), t0 = now - W;
+  ctx.clearRect(0, 0, w, h);
+  const ink = C("--ink"), muted = C("--muted"), line = C("--line"), wzC = C("--blood-o2"), X = t => (t - t0) / W * w;
+  const aTop = 4, aH = 78, sTop = aTop + aH + 18, sH = 92, fTop = sTop + sH + 16, fH = h - fTop - 4;
+  const sites = BS.site, cols = [];
+  eachRec(R, REC_N, t0, now, (i, t) => cols.push([X(t), bsLevels(R.flow[i], sites), R.flow[i]]));
+  /* 1. the sound: noise as a filled band, the wheeze as a tone, crackles as spikes */
+  const mid = aTop + aH / 2;
+  ctx.fillStyle = ink; ctx.globalAlpha = .75;
+  for (let x = 0; x < w; x += 2){
+    const j = Math.min(cols.length - 1, Math.max(0, Math.round(x / w * (cols.length - 1)))), L = cols[j]; if (!L) break;
+    const a = Math.min(1, (L[1].ves + L[1].bron) * .38) * (.55 + .45 * Math.abs(Math.sin(x * 12.9898) * 43758.5453 % 1)) * aH * .48;
+    if (a > .4) ctx.fillRect(x, mid - a, 1.4, 2 * a);
+  }
+  ctx.globalAlpha = 1; ctx.strokeStyle = wzC; ctx.lineWidth = 1.2; ctx.beginPath(); let pen = false;
+  for (let x = 0; x < w; x += 1){
+    const j = Math.min(cols.length - 1, Math.max(0, Math.round(x / w * (cols.length - 1)))), L = cols[j]; if (!L) break;
+    const a = L[1].wz * aH * .3; if (a < .5){ pen = false; continue; }
+    const y = mid + a * Math.sin(x * 1.3); pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true;
+  }
+  ctx.stroke();
+  ctx.strokeStyle = ink; ctx.lineWidth = 1.2;
+  const crk = bsCrk.filter(e => e.t > t0 && e.t <= now);
+  crk.forEach(e => { const a = e.a * BS_CRK[e.k][sites] * aH * (e.k === "fine" ? .42 : .48); if (a < 1) return; const x = X(e.t); ctx.beginPath(); ctx.moveTo(x, mid - a); ctx.lineTo(x, mid + a); ctx.stroke(); });
+  ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, mid + .5); ctx.lineTo(w, mid + .5); ctx.stroke();
+  txt(ctx, "Sound", 2, aTop + 10, muted, "left", FONT_B);
+  txt(ctx, `${O.get(`sounds.sites.${sites}.name`)}`, w - 2, aTop + 10, ink, "right", FONT_B);
+  /* 2. the spectrogram, 0–1.5 kHz */
+  const FMAX = 1500, NB = 36, bh = sH / NB, tones = bsTones();
+  ctx.fillStyle = C("--bg"); ctx.fillRect(0, sTop, w, sH);
+  ctx.fillStyle = ink;
+  const crkX = crk.map(e => [X(e.t), e.a * BS_CRK[e.k][sites], e.k]);
+  for (let x = 0; x < w; x += 3){
+    const j = Math.min(cols.length - 1, Math.max(0, Math.round(x / w * (cols.length - 1)))), L = cols[j]; if (!L) break;
+    const lv = L[1], hit = crkX.filter(c => Math.abs(c[0] - x) < 2);
+    for (let b = 0; b < NB; b++){
+      const f = (b + .5) / NB * FMAX;
+      let v = lv.ves * Math.exp(-Math.pow((f - 180) / 260, 2)) * .9 + lv.bron * Math.exp(-Math.pow((f - 700) / 480, 2)) * .8;
+      if (lv.wz > .02) for (const t of tones) v += lv.wz * Math.exp(-Math.pow((f - t) / 30, 2)) * 1.4;
+      for (const c of hit) v += c[1] * (c[2] === "fine" ? .9 : .7) * (c[2] === "fine" ? 1 : Math.exp(-f / 900));
+      const a = Math.min(.9, v * .6); if (a < .04) continue;
+      ctx.globalAlpha = a; ctx.fillRect(x, sTop + sH - (b + 1) * bh, 3, bh + .5);
+    }
+  }
+  ctx.globalAlpha = 1;
+  txt(ctx, "Pitch (spectrogram)", 2, sTop - 5, muted, "left", FONT_B);
+  for (const f of [500, 1000]) txt(ctx, `${f / 1000} kHz`, w - 2, sTop + sH - f / FMAX * sH + 4, muted, "right");
+  /* 3. the airflow */
+  let mx = .3; cols.forEach(c => { mx = Math.max(mx, Math.abs(c[2])); });
+  const fy = v => fTop + fH / 2 - v / mx * (fH / 2 - 2);
+  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(0, fy(0) + .5); ctx.lineTo(w, fy(0) + .5); ctx.stroke();
+  ctx.strokeStyle = C("--air"); ctx.lineWidth = 1.6; ctx.beginPath(); cols.forEach((c, i) => { const y = fy(c[2]); i ? ctx.lineTo(c[0], y) : ctx.moveTo(c[0], y); }); ctx.stroke();
+  txt(ctx, "Airflow: in ↑ out ↓", 2, fTop + 4, muted, "left", FONT_B);
+}
+/* the chest, with the lungs and the three places to listen */
+(() => {
+  const svg = $("#bsMap"), E = (n, a, p = svg) => O.el(n, a, p);
+  E("path", { d: "M86 4 L114 4 L116 40 Q170 44 182 70 L184 140 Q178 190 166 226 L34 226 Q22 190 16 140 L18 70 Q30 44 84 40 Z", fill: "var(--surface-2)", stroke: "var(--line-strong)", "stroke-width": 1.2 });
+  E("path", { d: "M97 8 L103 8 L103 58 L97 58 Z", fill: "var(--surface)", stroke: "var(--line-strong)", "stroke-width": 1 });
+  E("path", { d: "M94 62 Q60 60 44 120 Q36 172 48 192 Q74 196 94 176 Z", fill: "var(--lung, #e7a3a3)", opacity: .45 });
+  E("path", { d: "M106 62 Q140 60 156 120 Q164 172 152 192 Q126 196 106 176 Z", fill: "var(--lung, #e7a3a3)", opacity: .45 });
+  E("path", { d: "M100 58 L100 70 M100 70 L88 84 M100 70 L112 84", fill: "none", stroke: "var(--line-strong)", "stroke-width": 3, "stroke-linecap": "round" });
+  E("text", { x: 100, y: 218, "text-anchor": "middle", style: "font:500 10px var(--sans); fill:var(--muted)" }).textContent = "front of the chest";
+  BS_SITES.forEach(id => {
+    const [x, y] = BS_POS[id], g = E("g", { class: "bs-site", "data-site": id });
+    E("circle", { cx: x, cy: y, r: 11 }, g); E("text", { x, y }, g).textContent = O.get(`sounds.sites.${id}.short`).charAt(0);
+    E("title", {}, g).textContent = O.get(`sounds.sites.${id}.name`);
+  });
+  svg.addEventListener("click", e => { const g = e.target.closest("[data-site]"); if (g) bsSetSite(g.dataset.site); });
+})();
+const bsSiteChoice = O.choice($("#bsSite"), { label: "Listen at", options: BS_SITES.map(id => [id, O.get(`sounds.sites.${id}.name`), O.get(`sounds.sites.${id}.short`)]), value: BS.site, onChange: v => bsSetSite(v) });
+function bsSetSite(id){
+  BS.site = id; bsSiteChoice.set(id);
+  $$("#bsMap [data-site]").forEach(g => g.classList.toggle("on", g.dataset.site === id));
+  $("#bsCap").innerHTML = O.text(O.get(`sounds.sites.${id}`));
+}
+let bsCond = null;
+function renderBS(){
+  const id = Lung.S.cond, d = O.get(`sounds.conds.${id}`); bsCond = id;
+  $("#bsTitle").textContent = `${O.get("sounds.hearTitle")}: ${O.get(`conditions.${id}.name`)}`;
+  $("#bsText").innerHTML = O.text(d);
+}
+$("#bsRO").innerHTML = [["rr", "Breaths"], ["ie", "Time in : out"], ["crk", "Crackles a breath"], ["wz", "Wheeze"], ["here", "Here you hear"]].map(([k, l]) => `<div class="ro"><div class="l">${l}</div><div class="v" data-bro="${k}">–</div></div>`).join("");
+function renderBSRO(){
+  const S = Lung.S, R = Lung.rec, put = (k, html) => { const n = $(`[data-bro="${k}"]`); if (n && n.innerHTML !== html) n.innerHTML = html; };
+  const T = S.T || 4, t0 = S.t - T;
+  let ins = 0, out = 0, wz = 0, n = 0, ves = 0, bron = 0;
+  eachRec(R, REC_N, t0, S.t, i => { const f = R.flow[i], L = bsLevels(f); n++; if (f > .01) ins++; else if (f < -.01) out++; if (L.wz > .08) wz++; ves += L.ves; bron += L.bron; });
+  const crk = bsCrk.filter(e => e.t > t0 && e.t <= S.t).length;
+  put("rr", S.mode === "hold" ? "0<small>/min</small>" : `${S.f.toFixed(0)}<small>/min</small>`);
+  put("ie", ins ? `1 : ${(out / ins).toFixed(1)}` : "–");
+  put("crk", String(crk));
+  put("wz", wz ? `${Math.round(100 * wz / Math.max(1, n))}<small>% of the breath</small>` : "none");
+  const kind = BS.site === "trachea" ? "tracheal" : bron > .6 * ves ? "bronchial" : ves < .02 * n ? "almost none" : "vesicular";
+  put("here", `<span style="font-size:15px">${esc(O.get(`sounds.kinds.${kind.replace(" ", "")}`) || kind)}</span>`);
+}
+/* the sound engine: built on the Listen click, synthesised, uncalibrated. Levels follow the model each frame,
+   a fixed 0.05 s behind so crackles can be placed exactly. */
+let bsnd = null;
+function bsEngine(){
+  if (bsnd) return bsnd;
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), sr = ac.sampleRate;
+    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(5);
+    const buf = (dur, f) => { const b = ac.createBuffer(1, Math.ceil(dur * sr), sr), d = b.getChannelData(0); f(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); if (m) for (let i = 0; i < d.length; i++) d[i] /= m; return b; };
+    const white = buf(3, d => { for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; });
+    /* a crackle: a sharp deflection and a few damped swings (fine: short and high; coarse: longer and lower) */
+    const crackle = (f, tau) => buf(tau * 8, d => { for (let i = 0; i < d.length; i++){ const t = i / sr; d[i] = Math.exp(-t / tau) * (Math.sin(2 * Math.PI * f * t) + .3 * (rnd() * 2 - 1)); } });
+    const node = (type, f, q) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
+    const gain = v => { const g = ac.createGain(); g.gain.value = v; return g; };
+    const master = gain(0), tube = node("lowpass", 2000, .6);
+    master.connect(tube).connect(ac.destination);
+    const nz = ac.createBufferSource(); nz.buffer = white; nz.loop = true; nz.start();
+    const gV = gain(0), gB = gain(0);
+    nz.connect(node("highpass", 100, .7)).connect(node("lowpass", 420, .7)).connect(gV).connect(master);
+    nz.connect(node("highpass", 300, .7)).connect(node("bandpass", 850, .5)).connect(gB).connect(master);
+    const gW = gain(0), wlp = node("lowpass", 1600, .7); gW.connect(wlp).connect(master);
+    const osc = [0, 1, 2].map(() => { const o = ac.createOscillator(), g = gain(0); o.type = "triangle"; o.frequency.value = 400; o.connect(g).connect(gW); o.start(); return { o, g }; });
+    bsnd = { ac, master, gV, gB, gW, osc, B: { fine: crackle(650, .0012), coarse: crackle(260, .004) }, on: false, idle: 0 };
+  } catch(e){ bsnd = null; }
+  return bsnd;
+}
+function bsTick(){
+  const e = bsnd; if (!e) return;
+  const st = O.state(), on = BS.on && !st.paused && !document.hidden, now = e.ac.currentTime;
+  if (!on){
+    if (e.on){ e.on = false; e.master.gain.cancelScheduledValues(now); e.master.gain.setTargetAtTime(0, now, .03); clearTimeout(e.idle); e.idle = setTimeout(() => { if (!e.on) e.ac.suspend().catch(() => {}); }, 400); }
+    return;
+  }
+  if (!e.on){ e.on = true; clearTimeout(e.idle); if (e.ac.state === "suspended") e.ac.resume().catch(() => {}); e.master.gain.cancelScheduledValues(now); e.master.gain.setTargetAtTime(.5, now, .05); bsCrk.forEach(c => { c.pl = true; }); }
+  const S = Lung.S, L = bsLevels(S.flow), at = now + .05, sp = Math.max(.05, st.speed), tones = bsTones();
+  e.gV.gain.setTargetAtTime(L.ves * .55, at, .025); e.gB.gain.setTargetAtTime(L.bron * .4, at, .025); e.gW.gain.setTargetAtTime(L.wz * .12, at, .03);
+  /* the wheeze rises a little in pitch as the lungs empty and the airways narrow */
+  const fr = clamp((S.V - S.vmin) / Math.max(.15, S.vtLast || S.VTt)), up = S.flow < 0 ? 1 + .12 * (1 - fr) : 1;
+  e.osc.forEach((o, i) => { const f = tones[i]; o.g.gain.setTargetAtTime(f ? 1 / tones.length : 0, at, .05); if (f) o.o.frequency.setTargetAtTime(f * up, at, .05); });
+  for (const c of bsCrk){
+    if (c.pl || c.t > S.t) continue; c.pl = true;
+    const when = at + (c.t - S.t) / sp; if (when < now) continue;
+    const src = e.ac.createBufferSource(), g = e.ac.createGain();
+    src.buffer = e.B[c.k]; g.gain.value = c.a * BS_CRK[c.k][BS.site] * (c.k === "fine" ? .55 : .7); src.connect(g).connect(e.master); src.start(when);
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) bsTick(); });
+$("#bsListen").addEventListener("click", () => {
+  BS.on = !BS.on; $("#bsListen").setAttribute("aria-pressed", String(BS.on));
+  if (BS.on) bsEngine();
+  bsTick();
+});
+bsSetSite(BS.site); renderBS();
+O.subscribe((s, p) => { if (s.level !== p.level){ renderBS(); bsSetSite(BS.site); } });
+window.__breathSound = () => bsnd; window.__breathCrackles = () => bsCrk; window.__breathLevels = bsLevels;
 O.onTick((dt, real) => {
   Lung.advance(Math.min(dt, .05)); RefLung.advance(Math.min(dt, .05)); simT += dt;
+  bsMakeCrackles(); bsTick();
+  if (O.visible($("#bsPhono"))) drawBS();
   if (O.visible(anat.svg)) animateAnatomy();
   if (O.visible(acin.svg)){ animateAcinus(simT); }
   if (O.visible(aw.svg)) animateAirway(simT);
@@ -4347,6 +4647,8 @@ O.onTick((dt, real) => {
   roT += real;
   if (roT > .25){
     roT = 0;
+    if (Lung.S.cond !== bsCond) renderBS();
+    renderBSRO();
     const S = Lung.S, c = Lung.cond(), F = Lung.forced(), vt = S.mode === "hold" ? 0 : Math.round((S.vtLast || S.VTt) * 1000), rr = S.mode === "hold" ? 0 : S.f;
     const Q = RefLung.S, alt = O.changed(), qvt = Math.round((Q.vtLast || Q.VTt) * 1000), hl = v => alt ? `healthy ${v}` : "", D = O.delta;
     O.setStat("rr", S.mode === "hold" ? "0" : rr.toFixed(0), S.mode === "hold" ? "holding your breath" : hl(Q.f.toFixed(0)));

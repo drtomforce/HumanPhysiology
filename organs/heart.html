@@ -535,6 +535,17 @@ canvas.trace{ display:block; width:100%; }
 .steps b{ display:block; font-size:13.5px; }
 .steps span{ font-size:13.5px; color:var(--muted); font-family:var(--serif); }
 .rhythm-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+.steth{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; align-items:center; margin-top:8px; }
+.steth svg{ width:100%; height:auto; display:block; }
+.steth-tools{ align-items:center; }
+#valveSevBox[hidden]{ display:none; }
+#hsListen[aria-pressed="true"]::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--tr-lv); }
+.cm-site{ cursor:pointer; }
+.cm-site circle.ring{ fill:var(--surface); stroke:var(--line-strong); stroke-width:1.5; }
+.cm-site text{ font:600 10px var(--sans); fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.cm-site.on circle.ring{ fill:var(--ink); stroke:var(--ink); }
+.cm-site.on text{ fill:var(--surface); }
+@media (max-width: 640px){ .steth{ grid-template-columns:minmax(0,1fr); } .steth svg{ max-width:170px; margin:0 auto; } }
 .note{ font-size:13px; color:var(--muted); margin:10px 0 0; }
 .btn-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .btn{ border:1px solid var(--ink); background:var(--ink); color:var(--surface); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:500; cursor:pointer; }
@@ -635,6 +646,33 @@ canvas.trace{ display:block; width:100%; }
           <div class="btn-row"><button type="button" class="btn ghost" id="mechReset">Reset to this part of the day</button></div>
           <div class="readouts" id="mechRO"></div>
           <p class="prose small muted" style="margin-top:12px" data-text="sections.physiology.loopNote"></p>
+        </div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px" id="sounds">
+      <div class="panel fig">
+        <h3>Listen with a stethoscope: heart sounds and murmurs</h3>
+        <p class="prose small" data-text="sounds.intro"></p>
+        <div class="fig-tools steth-tools">
+          <button type="button" class="chip" id="hsListen" aria-pressed="false">Listen</button>
+          <span>Chest piece</span><div id="hsMode"></div>
+        </div>
+        <div class="steth">
+          <svg id="chestMap" data-export-name="Where to listen" viewBox="0 0 200 230" role="img" aria-label="The front of the chest with the heart behind it and four places to listen: the aortic and pulmonary areas either side of the top of the breastbone, the lower left edge of the breastbone, and the apex"></svg>
+          <canvas class="trace" id="phono" data-export-name="Phonocardiogram" height="210" aria-label="A phonocardiogram: the heart sounds and any murmur heard at the chosen place over the last few seconds, with the breathing below"></canvas>
+        </div>
+        <div class="fig-tools" style="margin-top:10px"><span>Listen at</span><div id="hsSite"></div></div>
+        <p class="cap" id="hsCap"></p>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>The valves</h3>
+          <div class="art-chips" id="valveChips"></div>
+          <div class="sliders" id="valveSevBox" style="margin-top:12px" hidden><div class="sl"><label for="valveSev">How severe<output id="valveSevOut"></output></label>
+            <input id="valveSev" type="range" min="0.1" max="1" step="0.05" value="0.8"><div class="ends"><span>Mild</span><span>Severe</span></div></div></div>
+          <div id="valveText"></div>
+          <div class="readouts" id="valveRO"></div>
+          <p class="note" data-text="sounds.listenNote"></p>
         </div>
       </aside>
     </div>
@@ -1218,6 +1256,67 @@ canvas.trace{ display:block; width:100%; }
       "college": "Pregnancy raises plasma volume, heart rate and stroke volume and lowers systemic vascular resistance; aortocaval compression in late pregnancy can lower venous return when lying flat. Oestrogen is cardioprotective before menopause.",
       "phd": "Peripartum cardiomyopathy is linked to a cleaved 16-kDa prolactin fragment and is treated with bromocriptine in trials. A patent foramen ovale persists in ~25% of adults and enables paradoxical embolism." }
   },
+  "sounds": {
+    "intro": {
+      "ms": "Press Listen and put the stethoscope on the chest. Each beat goes “lub-dub”: lub is the valves between the atria and ventricles shutting, dub is the valves out of the heart shutting. A sick valve adds a whooshing sound, a murmur.",
+      "hs": "The sounds come from the model above. S1 (“lub”) is the mitral and tricuspid valves shutting at the start of systole, S2 (“dub”) the aortic and pulmonary valves shutting at its end. Breathe in and S2 splits in two. A narrowed or leaking valve makes the blood swirl, and you hear it as a murmur.",
+      "college": "Each sound is triggered by the model's valve events: S1 at mitral closure, A2 at aortic closure, P2 timed from activation and split by respiration, S3 and S4 from filling, and murmurs from the flow and pressure lost across a diseased valve. Change the site, the chest piece, the valve or the rhythm and listen to how the timing and loudness change.",
+      "phd": "A phonocardiogram synthesised from the lumped model: transients at valve events (S1 scaled by the mitral flow just before closure, A2 by aortic pressure), P2 placed by the reference ejection time plus a respiratory split, and murmur intensity taken as √(Q·ΔP) through the lesion. It shows timing and relative loudness. It is not an acoustic model of the chest wall."
+    },
+    "listenNote": {
+      "ms": "The sounds are made by your browser, not recorded. Turn the volume down first, and use headphones: small speakers can't play the lowest notes.",
+      "college": "Synthesised with Web Audio and not calibrated. Heart sounds are mostly below 200 Hz, so laptop and phone speakers lose much of S3, S4 and the mitral rumble; headphones help. At ¼ or ⅒ speed the sounds come further apart but keep their pitch."
+    },
+    "hearLabel": "What you hear:",
+    "louder": "It is loudest at the {site}.",
+    "grades": { "mild": "Mild", "moderate": "Moderate", "severe": "Severe" },
+    "sites": {
+      "aortic": { "name": "Aortic area", "short": "Aortic",
+        "ms": "Right of the top of the breastbone. Here the second sound (dub) is loudest.",
+        "college": "2nd right intercostal space at the sternal edge: A2 and aortic stenosis are loudest here, and the murmur carries up into the carotids." },
+      "pulmonic": { "name": "Pulmonary area", "short": "Pulmonary",
+        "ms": "Left of the top of the breastbone. This is where you hear the second sound split in two when breathing in.",
+        "college": "2nd left intercostal space: P2 is heard almost only here, so this is where to judge the splitting of S2." },
+      "tricuspid": { "name": "Lower left sternal edge", "short": "Sternal edge",
+        "ms": "Low down at the left edge of the breastbone. The leaking aortic valve's murmur is clearest here.",
+        "college": "4th–5th left intercostal space at the sternal edge (the tricuspid area): aortic regurgitation is often clearest here or one space higher, best with the patient sitting forward and breathing out." },
+      "mitral": { "name": "Apex", "short": "Apex",
+        "ms": "Under the left nipple, where the tip of the heart taps the chest wall. The first sound (lub) is loudest here.",
+        "college": "5th intercostal space in the mid-clavicular line: S1, S3, S4, mitral regurgitation (spreading to the armpit) and the mitral rumble, best with the bell and the patient lying on the left side." }
+    },
+    "valves": {
+      "none": { "name": "Healthy",
+        "ms": "Healthy valves shut cleanly and silently let blood through. All you hear is lub-dub. When you breathe in, the dub splits into two clicks very close together.",
+        "hs": "S1 is the mitral and tricuspid valves closing, S2 the aortic (A2) and pulmonary (P2) valves. Breathing in draws more blood into the right heart and the lungs hold on to it, so the right ventricle ejects a little longer and P2 comes later: the split widens to about 30–50 ms on the in-breath and nearly closes on the out-breath.",
+        "college": "Physiological splitting: inspiration raises right-sided return and pulmonary capacitance (longer 'hangout'), delaying P2, and slightly shortens LV ejection. Try the rhythms in the conduction section: right bundle branch block delays P2 (a wide split that still moves with breathing), left bundle branch block delays A2 (reversed splitting, widest on breathing out), a long PR interval softens S1, and atrial fibrillation or complete heart block make S1 vary from beat to beat.",
+        "phd": "S1 loudness here follows mitral flow just before closure, a proxy for how far apart the leaflets are when the ventricle starts to contract: a short PR interval or high flow (mitral stenosis, exercise) gives a loud S1 and a long PR a soft one. P2 is placed by the healthy reference's ejection time, so anything that prolongs LV ejection (aortic stenosis, LBBB) narrows or reverses the split.",
+        "hear": { "ms": "Lub-dub, lub-dub. At the pulmonary area the dub splits on each in-breath.", "college": "Normal S1 and S2 with physiological splitting at the pulmonary area; in the run, a faint S3 can be normal in the young." } },
+      "as": { "name": "Aortic stenosis",
+        "ms": "The aortic valve has gone stiff and narrow, often from calcium in older people. The ventricle has to squeeze much harder to push blood through the small gap, and its wall grows thick.",
+        "hs": "The narrowed valve makes the ventricle build a much higher pressure than the aorta (the gap between the red and grey traces in the Wiggers diagram is the gradient). The blood jets through fast and turbulent. The thickened wall is stiff, so the atrium has to push harder at the end of filling (S4). Severe disease gives chest pain, fainting and breathlessness on effort.",
+        "college": "Severe: valve area < 1.0 cm², mean gradient ≥ 40 mmHg, peak jet ≥ 4 m/s. The murmur is ejection systolic, crescendo–decrescendo, harsh, loudest at the aortic area and radiating to the carotids; it peaks later as the stenosis worsens. A2 fades as the valve stops moving, and the longer ejection narrows or reverses the S2 split. Concentric hypertrophy stiffens the ventricle (S4). Try the run: the gradient soars and the lungs back up.",
+        "phd": "Gradient here follows ΔP = 4v² through the orifice, so it rises with the square of flow: low-flow, low-gradient severe stenosis (low stroke volume) can hide a tight valve. Hypertrophy is a fixed rule (stiffer EDPVR, higher Emax); there is no fibrosis, coronary flow reserve loss or afterload mismatch, and LV pressure saturates near 300 mmHg.",
+        "hear": { "ms": "A harsh whoosh between lub and dub, rising and falling like a diamond, loudest at the top right of the breastbone.", "college": "Ejection systolic crescendo–decrescendo murmur at the aortic area, soft A2, narrow or reversed split, S4 at the apex with the bell." } },
+      "ar": { "name": "Aortic regurgitation",
+        "ms": "The aortic valve doesn't shut properly, so after each beat some blood falls back into the heart. The heart grows bigger to pump the extra blood again.",
+        "hs": "Blood leaks back from the aorta into the ventricle all through diastole, so the pressure in the arteries falls low before the next beat. To keep enough blood going forward, the ventricle grows and pumps out a big stroke volume: a wide pulse pressure, with high systolic and low diastolic pressure. Watch the aortic trace sink between beats.",
+        "college": "Severe: effective regurgitant orifice ≥ 0.3 cm², regurgitant volume ≥ 60 mL, fraction ≥ 50%. The murmur is early diastolic, decrescendo and high-pitched (blowing), heard best with the diaphragm at the left sternal edge with the patient sitting forward in held expiration. Eccentric hypertrophy dilates the ventricle. The big stroke volume can add an ejection flow murmur.",
+        "phd": "The leak follows the aorta–LV gradient, so the murmur fades as the pressures equalise (decrescendo); in acute severe AR, with no time to dilate, LV diastolic pressure rises to meet the aorta and the murmur shortens. The Austin Flint rumble (the jet hitting the anterior mitral leaflet) and the peripheral signs are not modelled.",
+        "hear": { "ms": "A soft, high, blowing sound straight after the dub, fading away, clearest low down at the left edge of the breastbone.", "college": "Early diastolic decrescendo blowing murmur at the left sternal edge, with the diaphragm; wide pulse pressure." } },
+      "ms": { "name": "Mitral stenosis",
+        "ms": "The mitral valve has become narrow, almost always after rheumatic fever. Blood struggles to get from the atrium into the ventricle, so it backs up into the lungs.",
+        "hs": "The atrium needs a high pressure to push blood through the narrow valve, and that pressure backs up into the lungs (look at the mean LA pressure). Filling takes longer, so a fast heart in the run fills it even less: breathlessness on effort. The stiff valve snaps open (the opening snap) and then blood rumbles through it.",
+        "college": "Severe: area ≤ 1.5 cm² (very severe ≤ 1.0), mean gradient usually > 10 mmHg at a normal heart rate. Loud S1 (the valve is held wide open until the ventricle slams it), an opening snap after A2 that comes sooner the tighter the valve (higher LA pressure), then a low-pitched mid-diastolic rumble at the apex, best with the bell with the patient on the left side, with presystolic accentuation from the atrial kick that is lost in atrial fibrillation.",
+        "phd": "The gradient scales with the square of flow and with diastolic time, which is why tachycardia (exercise, AF, pregnancy) decompensates mitral stenosis. The LA dilates (a fixed compliance rule) but here does not fibrillate unless you choose AF; pulmonary venous pressure rises until forward output nears the healthy heart's, up to a ceiling.",
+        "hear": { "ms": "A loud lub, a dub then a click, and a low rumble before the next lub, at the apex with the bell.", "college": "Loud S1, opening snap after S2, mid-diastolic rumble with presystolic accentuation at the apex (bell, left lateral)." } },
+      "mr": { "name": "Mitral regurgitation",
+        "ms": "The mitral valve leaks, so each time the ventricle squeezes, some blood squirts backwards into the atrium as well as forwards into the aorta.",
+        "hs": "Part of each beat leaks back into the atrium, so the ventricle has to pump more in total to keep enough going forward. It grows bigger and the ejection fraction looks high, even though less goes forward. The leak runs the whole of systole because the ventricle's pressure is far above the atrium's from the moment it squeezes.",
+        "college": "Severe: effective regurgitant orifice ≥ 0.4 cm², regurgitant volume ≥ 60 mL, fraction ≥ 50%. Pansystolic (holosystolic) blowing murmur at the apex, radiating to the axilla, with a soft S1. A2 comes early as the ventricle empties two ways, widening the S2 split. A big volume of blood rushes back in early diastole and gives an S3. EF stays high until the ventricle fails.",
+        "phd": "The regurgitant flow follows the LV–LA gradient, which is large from mitral closure to aortic closure, so the murmur is plateau-shaped and runs through both isovolumic periods. The atrium here dilates (a fixed rule), so the v wave is modest, as in chronic MR; acute MR into a small, stiff atrium (papillary muscle rupture) is not modelled.",
+        "hear": { "ms": "A steady blowing whoosh filling the whole gap between lub and dub, loudest at the apex.", "college": "Pansystolic murmur at the apex radiating to the axilla, soft S1, wide split S2, S3." } }
+    }
+  },
   "pulse": {
     "roNote": {
       "ms": "The oximeter here only listens to the heart and arteries; the oxygen number assumes healthy lungs.",
@@ -1787,11 +1886,32 @@ canvas.trace{ display:block; width:100%; }
         },
         "ms": "Infection makes the arteries go floppy and fluid leaks out of the blood: the heart races to keep the pressure up.",
         "college": "Distributive shock: low SVR and reduced venous return with reflex tachycardia; high output but low arterial pressure."
+      },
+      {
+        "id": "agedAS",
+        "name": "Aortic stenosis in an older person",
+        "params": { "valve": "as", "vsev": "0.85", "art": "older" },
+        "ms": "A 78-year-old's aortic valve has stiffened with calcium. Listen at the aortic area for the harsh murmur, then try the run: the heart can't push enough blood through, and the lungs back up.",
+        "college": "Calcific aortic stenosis (area ~0.8 cm²) with stiff, ageing arteries: ejection systolic murmur, soft A2, S4, and a gradient that climbs steeply with flow on exertion."
+      },
+      {
+        "id": "msAF",
+        "name": "Mitral stenosis with atrial fibrillation",
+        "params": { "valve": "ms", "vsev": "0.85", "rhythm": "afib" },
+        "ms": "A narrow mitral valve after rheumatic fever, and the stretched atrium has started to fibrillate. The heart beats fast and irregularly, so it has less time to fill through the narrow valve.",
+        "college": "Severe rheumatic mitral stenosis with AF: no atrial kick (no presystolic accentuation), short irregular diastoles that raise the gradient and LA pressure, and S1 that varies beat to beat."
       }
     ],
     "title": "Your heart",
     "healthy": "A healthy heart: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.",
     "notes": {
+      "valve_as": { "ms": "The narrow aortic valve: the ventricle's pressure climbs far above the aorta's (the gap is the gradient, about {mg} mmHg on average), and the loop gets taller. Its thick wall is stiff, so the filling curve is steeper.", "college": "Aortic stenosis: mean gradient {mg} mmHg (LV systolic pressure far above aortic), a taller PV loop and a steeper end-diastolic curve from concentric hypertrophy; mean LA pressure {la} mmHg." },
+      "valve_ar": { "ms": "The leaking aortic valve: blood falls back into the ventricle all through filling, so the loop is wide (a big stroke volume) and the aortic pressure sinks low between beats ({bp} mmHg).", "college": "Aortic regurgitation: regurgitant volume {rvol} mL per beat, so no true isovolumic relaxation, a wide loop shifted right (eccentric dilation) and a wide pulse pressure ({bp} mmHg)." },
+      "valve_ms": { "ms": "The narrow mitral valve: the atrium's pressure stays above the ventricle's all through filling (the gradient, about {mg} mmHg), and the pressure backs up into the lungs (mean LA {la} mmHg).", "college": "Mitral stenosis: a mean diastolic gradient of {mg} mmHg, mean LA pressure {la} mmHg, and a small, normally shaped loop (the ventricle is underfilled, not diseased)." },
+      "valve_mr": { "ms": "The leaking mitral valve: some blood goes back into the atrium as soon as the ventricle squeezes, so the loop has no straight side on the right: volume falls before the aortic valve even opens ({rvol} mL leak per beat).", "college": "Mitral regurgitation: {rvol} mL regurgitant volume, no true isovolumic contraction (volume falls before aortic opening), a wide loop shifted right and a high EF despite normal forward output." },
+      "lbbbSplit": { "ms": "With left bundle branch block the left ventricle squeezes late, so its valve shuts after the right one: listen at the pulmonary area, the second sound splits on breathing out, not in.", "college": "LBBB delays LV contraction and A2, reversing the order of S2 (P2 before A2): paradoxical splitting, widest in expiration." },
+      "rbbbSplit": { "ms": "With right bundle branch block the right ventricle squeezes late, so the second sound is split all the time, more on breathing in.", "college": "RBBB delays RV ejection and P2: a wide split that persists in expiration but still widens on inspiration." },
+      "s1Vary": { "ms": "The beats come at uneven times after the atria, so the first heart sound changes loudness from beat to beat.", "college": "Variable mitral leaflet position at the onset of systole (variable PR or no atrial contraction) makes S1 intensity vary beat to beat." },
       "pump": {
         "ms": "{n} of the 17 wall segments of the left ventricle get no blood, so it squeezes with only {pct}% of its normal strength. The loop gets narrower and less blood leaves with each beat.",
         "college": "Ischaemia in {n} of 17 segments lowers end-systolic elastance (Emax ×{emax}). The end-systolic pressure–volume line flattens, so at the same preload the end-systolic volume rises and stroke volume and ejection fraction fall."
@@ -3959,6 +4079,28 @@ function maxFlow(sten, pn, k = 1){
 }
 /* the share of its main channel's flow (left or right coronary) that a blocked segment carries */
 const flowShare = (seg, dom) => seg === "lm" ? .9 : owner(seg, dom) === "rca" ? .85 : .55;
+/* valve disease. A narrowed or leaking valve passes flow Q with a pressure drop ΔP = R·Q + (Q / 50A)²: a small linear
+   part and the orifice (Bernoulli) part, ΔP = 4v² with v in m/s and the area A in cm². The lesions are chronic and
+   compensated: the ventricle thickens against a stenosed aortic valve (stiffer, stronger), dilates with a leak (more
+   volume at the same pressure), the atrium enlarges behind a mitral lesion, and the lungs back up until forward flow
+   is near the healthy heart's (up to a ceiling, where breathlessness and oedema begin). */
+const VALVE_IDS = ["as", "ar", "ms", "mr"];
+function valveParams(v, s){
+  return { aoA: v === "as" ? 3.5 * Math.pow(.6 / 3.5, s) : 0, mvA: v === "ms" ? 5 * Math.pow(.7 / 5, s) : 0, mrE: v === "mr" ? .5 * s : 0, arE: v === "ar" ? .4 * s : 0,
+    kd: v === "as" ? 1 + 1.1 * s * s : 1, emax: v === "as" ? 1 + .3 * s : 1, vd: v === "ar" ? 75 * s : v === "mr" ? 55 * s : 0, la: v === "mr" ? 1 - .5 * s : v === "ms" ? 1 - .4 * s : 1 };
+}
+/* the flow through an orifice for a pressure drop dp (mmHg): solves dp = R·Q + Q²/(2500 A²) */
+function orifice(dp, R, A){ if (dp <= 0) return 0; const k = 1 / (2500 * A * A); return (-R + Math.sqrt(R * R + 4 * k * dp)) / (2 * k); }
+/* how severe a lesion is, by the guideline cut-offs (ACC/AHA 2020): aortic stenosis by valve area, mitral stenosis by
+   area (≤1.5 cm² severe), regurgitation by the effective regurgitant orifice */
+function valveGrade(v, s){
+  const p = valveParams(v, s);
+  if (v === "as") return p.aoA < 1 ? "severe" : p.aoA <= 1.5 ? "moderate" : "mild";
+  if (v === "ms") return p.mvA <= 1.5 ? "severe" : "mild";
+  if (v === "mr") return p.mrE >= .4 ? "severe" : p.mrE >= .2 ? "moderate" : "mild";
+  if (v === "ar") return p.arE >= .3 ? "severe" : p.arE >= .1 ? "moderate" : "mild";
+  return "";
+}
 /* a factory: the page runs the heart you change, and an untouched healthy one as the reference */
 const makeHeart = () => {
   const S = {
@@ -3966,13 +4108,20 @@ const makeHeart = () => {
     rhythm: "sinus", tone: 0, user: { p: 1, a: 1, c: 1 }, dom: "right", occl: null, sten: 100, art: "young",
     hr: 68, mech: { ...PRESET.rest },
     P: [], V: [], pend: [], nextP: 0.3, wk: 0, m2: 0, lastV: -1, tvPrev: -1, nextAF: 0.4,
-    phase: 3, aopen: 0, mopen: 1
+    phase: 3, aopen: 0, mopen: 1,
+    /* valves and sounds: snd holds the heart sounds as {t, k, a} (k: S1, A2, P2, S3, S4, OS), mur the murmur's
+       loudness (relative) and murV the jet's speed (m/s); br is the phase of the breath (in-breath for the first 40%) */
+    valve: "none", vsev: .7, vp: valveParams("none", 0), ppvX: 0, coRef: 0, a2ref: .3, a2d: .3,
+    snd: [], qmvPk: 0, mur: 0, murV: 0, Qmr: 0, Qar: 0, br: .5
   };
   const rec = { i: 0, n: 0, t: new Float64Array(REC_N), plv: new Float32Array(REC_N), pao: new Float32Array(REC_N), pla: new Float32Array(REC_N),
-    vlv: new Float32Array(REC_N), qav: new Float32Array(REC_N), lca: new Float32Array(REC_N), rca: new Float32Array(REC_N), ph: new Uint8Array(REC_N), el: new Float32Array(REC_N) };
+    vlv: new Float32Array(REC_N), qav: new Float32Array(REC_N), lca: new Float32Array(REC_N), rca: new Float32Array(REC_N), ph: new Uint8Array(REC_N), el: new Float32Array(REC_N), mur: new Float32Array(REC_N) };
   let recAcc = 0;
-  const cyc = { minV: 1e9, maxPa: 0, minPa: 1e9 };
-  const beat = { hr: 68, sv: 70, edv: 125, esv: 55, ef: 60, sbp: 120, dbp: 76, co: 4.8, n: 0 };
+  const cyc = { minV: 1e9, maxPa: 0, minPa: 1e9, fwd: 0, rvol: 0, gs: 0, gt: 0, gp: 0 };
+  const beat = { hr: 68, sv: 70, edv: 125, esv: 55, ef: 60, sbp: 120, dbp: 76, co: 4.8, n: 0, fco: 4.8, rvol: 0, rf: 0, mg: 0, pg: 0 };
+  /* how full the lungs are above the resting level, 0–1 over the breath */
+  const lungVol = () => S.br < .4 ? (1 - Math.cos(Math.PI * S.br / .4)) / 2 : (1 + Math.cos(Math.PI * (S.br - .4) / .6)) / 2;
+  const snd = (t, k, a) => { if (a > .02) S.snd.push({ t, k, a: Math.min(1.4, a) }); };
 
   /* oxygen supply and demand beyond a narrowing. A complete block starves the full thickness of the wall at once
      (transmural: ST elevation, a heart attack). A partial one only starves it when the heart's demand outgrows what
@@ -4031,6 +4180,9 @@ const makeHeart = () => {
       else if (r === "mobitz2"){ conducted = S.m2 % 3 !== 2; S.m2++; }
       else if (r === "avb3") conducted = false;
       S.P.push({ t: tp, cond: conducted, pr });
+      /* S4: the atrium's push into a stiff ventricle, at the end of atrial contraction */
+      const stiff = S.vp.kd + .8 * fx.level;
+      snd(tp + .15, "S4", clamp((stiff - 1.3) / 1.1));
       if (conducted) pushV(tp + pr);
     }
     /* escape: a lower pacemaker takes over when nothing arrives in time */
@@ -4043,6 +4195,10 @@ const makeHeart = () => {
       v.rr = S.lastV > 0 ? v.t - S.lastV : 60 / sinusRate();
       S.V.push(v); S.tvPrev = S.lastV; S.lastV = v.t;
       onBeat();
+      /* P2: the pulmonary valve shuts as long after activation as a healthy left ventricle's aortic valve, plus the
+         split, which the in-breath widens (more blood returns to the right heart, the pulmonary bed holds on to it);
+         right bundle branch block delays the right ventricle */
+      snd(v.t + S.a2d + clamp(S.a2ref - S.a2d, -.04, .03) + .018 + .032 * lungVol() + (S.rhythm === "rbbb" ? .045 : 0), "P2", .6);
     }
     /* forget old events */
     while (S.P.length && S.P[0].t < t - 9) S.P.shift();
@@ -4055,41 +4211,76 @@ const makeHeart = () => {
       beat.hr = lerp(beat.hr, hr, a); beat.sv = lerp(beat.sv, sv, a); beat.edv = lerp(beat.edv, edv, a); beat.esv = lerp(beat.esv, esv, a);
       beat.sbp = lerp(beat.sbp, cyc.maxPa, a); beat.dbp = lerp(beat.dbp, cyc.minPa, a);
       beat.ef = beat.edv > 0 ? 100 * beat.sv / beat.edv : 0; beat.co = beat.sv * beat.hr / 1000; beat.n++;
+      beat.fco = lerp(beat.fco, Math.max(0, cyc.fwd) * beat.hr / 1000, a); beat.rvol = lerp(beat.rvol, cyc.rvol, a);
+      beat.rf = beat.rvol > 0 ? 100 * beat.rvol / Math.max(1, S.valve === "ar" ? cyc.fwd + cyc.rvol : cyc.fwd + cyc.rvol) : 0;
+      beat.mg = lerp(beat.mg, cyc.gt > 0 ? cyc.gs / cyc.gt : 0, a); beat.pg = lerp(beat.pg, cyc.gp, a);
     }
-    cyc.minV = 1e9; cyc.maxPa = 0; cyc.minPa = 1e9;
+    cyc.minV = 1e9; cyc.maxPa = 0; cyc.minPa = 1e9; cyc.fwd = 0; cyc.rvol = 0; cyc.gs = 0; cyc.gt = 0; cyc.gp = 0;
   }
   function En(tn){ const a = Math.pow(tn / .7, 1.9), b = Math.pow(tn / 1.17, 21.9); return 1.55 * (a / (1 + a)) * (1 / (1 + b)); }
   function lastP(t){ for (let i = S.P.length - 1; i >= 0; i--) if (S.P[i].t <= t) return S.P[i]; return null; }
   function mechanics(dt){
     const t = S.t, fx = effects(), m = S.mech, u = S.user;
     const contract = m.c * u.c * (1 + .25 * Math.max(0, S.tone)) * fx.emax * (S.rhythm === "lbbb" ? .86 : 1);
-    const Emax = 3.2 * contract, V0 = 10;
+    const vp = S.vp, Emax = 3.2 * contract * vp.emax, V0 = 10 + .5 * vp.vd, Vd0 = 10 + vp.vd;
     /* systole shortens as the rate rises (and with sympathetic lusitropy), leaving time to fill */
     const tv = S.lastV + .03, rr = clamp(S.lastV - S.tvPrev, .3, 1.6), tmax = (.08 + .25 * rr) * (1 - .08 * Math.max(0, S.tone));
     const tl = t - tv, el = S.lastV > 0 && tl >= 0 && tl < 1.6 * tmax ? En(tl / tmax) : 0;
-    const ped = .55 * (Math.exp(.025 * (S.Vlv - V0)) - 1);
-    const Plv = el * Emax * (S.Vlv - V0) + (1 - el) * ped;
+    const ped = .55 * vp.kd * (Math.exp(.025 * (S.Vlv - Vd0)) - 1);
+    /* muscle can't make much more than ~300 mmHg, however hard a stenosed valve is pushed against */
+    let Pact = el * Emax * (S.Vlv - V0); if (Pact > 220) Pact = 220 + 80 * Math.tanh((Pact - 220) / 80);
+    const Plv = Pact + (1 - el) * ped;
     let ea = 0;
     if (S.rhythm !== "afib"){ const p = lastP(t); if (p){ const ta = t - p.t - .04; if (ta >= 0 && ta < .16) ea = Math.sin(Math.PI * ta / .16) ** 2; } }
-    const Pla = (.15 + .25 * ea) * (S.Vla - 20) + 2;
-    const Ppv = 10 * m.p * u.p * fx.rv, R = 1.06 * m.a * u.a;
-    const Qpv = (Ppv - Pla) / .03, Qmv = Math.max(0, (Pla - Plv) / .006), Qav = Math.max(0, (Plv - S.Pa) / .008);
-    S.Vla += (Qpv - Qmv) * dt; S.Vlv += (Qmv - Qav) * dt; S.Pa += (Qav - S.Pa / R) / (CA0 * ART[S.art].comp * Math.min(CA_HI, Math.max(CA_LO, Math.exp(-(S.Pa - 90) / CA_K)))) * dt;
+    const Pla = (.15 + .25 * ea) * vp.la * (S.Vla - 20) + 2;
+    const Ppv = Math.min(34, 10 * m.p * u.p * fx.rv + S.ppvX), R = 1.06 * m.a * u.a;
+    const Qpv = (Ppv - Pla) / .03;
+    const Qmv = vp.mvA ? orifice(Pla - Plv, .006, vp.mvA) : Math.max(0, (Pla - Plv) / .006);
+    const Qav = vp.aoA ? orifice(Plv - S.Pa, .008, vp.aoA) : Math.max(0, (Plv - S.Pa) / .008);
+    const Qmr = vp.mrE ? orifice(Plv - Pla, .02, vp.mrE) : 0, Qar = vp.arE && Qav <= 0 ? orifice(S.Pa - Plv, .02, vp.arE) : 0;
+    S.Vla += (Qpv - Qmv + Qmr) * dt; S.Vlv += (Qmv - Qav - Qmr + Qar) * dt; S.Pa += (Qav - Qar - S.Pa / R) / (CA0 * ART[S.art].comp * Math.min(CA_HI, Math.max(CA_LO, Math.exp(-(S.Pa - 90) / CA_K)))) * dt;
     S.Vlv = Math.max(V0 + 1, S.Vlv);
-    S.Plv = Plv; S.Pla = Pla; S.Qmv = Qmv; S.Qav = Qav; S.Qpv = Qpv; S.el = el; S.Emax = Emax; S.Qout = S.Pa / R;
+    S.Plv = Plv; S.Pla = Pla; S.Qmv = Qmv; S.Qav = Qav; S.Qpv = Qpv; S.el = el; S.Emax = Emax; S.Qout = S.Pa / R; S.Qmr = Qmr; S.Qar = Qar; S.V0 = V0; S.Vd0 = Vd0;
+    /* the murmur: turbulence through the lesion, its sound power taken as the flow × the pressure it loses */
+    let mq = 0, mdp = 0;
+    if (S.valve === "as"){ mq = Qav; mdp = Plv - S.Pa; } else if (S.valve === "mr"){ mq = Qmr; mdp = Plv - Pla; }
+    else if (S.valve === "ar"){ mq = Qar; mdp = S.Pa - Plv; } else if (S.valve === "ms"){ mq = Qmv; mdp = Pla - Plv; }
+    S.mur = mq > 0 && mdp > 0 ? Math.sqrt(mq * mdp) / 130 : 0; S.murV = mdp > 0 ? Math.sqrt(mdp / 4) : 0;
+    if (mq > 0 && mdp > 0){ cyc.gs += mdp * dt; cyc.gt += dt; cyc.gp = Math.max(cyc.gp, mdp); }
+    cyc.fwd += (Qav - Qar) * dt; cyc.rvol += (Qmr + Qar) * dt;
+    /* how fast the mitral valve was moving blood just before it shut: a wide-open valve slams (a loud S1) */
+    S.qmvPk = Math.max(Qmv, S.qmvPk * (1 - dt / .08));
     /* coronary flow: perfusion pressure minus the squeeze of the wall around the vessels */
     S.lca = Math.max(0, S.Pa - .9 * el * Plv) / 95; S.rca = Math.max(0, S.Pa - .22 * el * Plv) / 95;
     /* a blocked artery: flow beyond the clot falls to what collaterals bring; a narrowed one carries at most what fits through */
     if (S.occl && S.sten > 0){ const m = transmural() ? 0 : Math.min(1, sd.ratio), k = 1 - flowShare(S.occl, S.dom) * (1 - m); if (owner(S.occl, S.dom) === "rca") S.rca *= k; else S.lca *= k; }
     /* cycle phase: 0 isovolumic contraction, 1 ejection, 2 isovolumic relaxation, 3 filling */
-    const ao = Qav > 0 ? 1 : 0, mo = Qmv > 0 ? 1 : 0;
+    const ao = Qav > 0 ? 1 : 0, mo = Qmv > 0 ? 1 : 0, was = S.phase;
     if (ao) S.phase = 1; else if (mo) S.phase = 3; else if (S.phase === 1) S.phase = 2; else if (S.phase === 3 && el > .02) S.phase = 0;
     S.aopen = ao; S.mopen = mo;
+    if (was !== S.phase) sounds(was, S.phase, contract);
     cyc.minV = Math.min(cyc.minV, S.Vlv); cyc.maxPa = Math.max(cyc.maxPa, S.Pa); cyc.minPa = Math.min(cyc.minPa, S.Pa);
+  }
+  /* the heart sounds at the valve events */
+  function sounds(was, ph, contract){
+    const t = S.t, v = S.valve, sev = S.vsev;
+    if (ph === 0 && was === 3) snd(t, "S1", (.45 + .75 * Math.pow(clamp(S.qmvPk / 90), 1.5)) * Math.sqrt(clamp(contract, .3, 2.2)) * (v === "mr" ? 1 - .45 * sev : 1));
+    if (ph === 2 && was === 1){
+      S.a2d = t - S.lastV;
+      /* A2: louder with a higher aortic pressure behind the valve, faint from a stiff, calcified valve; in left bundle
+         branch block the left ventricle squeezes late, so A2 comes late, after P2 on breathing out */
+      snd(t + (S.rhythm === "lbbb" ? .05 : 0), "A2", clamp(S.Pa / 110, .3, 1.3) * (v === "as" ? 1 - .8 * sev * sev : v === "ar" ? 1 - .35 * sev : 1));
+    }
+    if (ph === 3 && (was === 2 || was === 0)){
+      /* mitral opening: a stenosed but still supple valve snaps open (the opening snap), sooner after A2 the higher the
+         atrial pressure; a full atrium emptying fast into a big ventricle gives a third sound as filling brakes */
+      if (v === "ms") snd(t + .005, "OS", .4 + .3 * sev);
+      else snd(t + .13, "S3", clamp((S.Pla - 15) / 9));
+    }
   }
   function record(){
     const i = rec.i;
-    rec.t[i] = S.t; rec.plv[i] = S.Plv; rec.pao[i] = S.Pa; rec.pla[i] = S.Pla; rec.vlv[i] = S.Vlv; rec.qav[i] = S.Qav; rec.lca[i] = S.lca; rec.rca[i] = S.rca; rec.ph[i] = S.phase; rec.el[i] = S.el;
+    rec.t[i] = S.t; rec.plv[i] = S.Plv; rec.pao[i] = S.Pa; rec.pla[i] = S.Pla; rec.vlv[i] = S.Vlv; rec.qav[i] = S.Qav; rec.lca[i] = S.lca; rec.rca[i] = S.rca; rec.ph[i] = S.phase; rec.el[i] = S.el; rec.mur[i] = S.mur;
     rec.i = (i + 1) % REC_N; rec.n = Math.min(REC_N, rec.n + 1);
   }
   function advance(dt){
@@ -4097,6 +4288,12 @@ const makeHeart = () => {
     /* ease toward the part of the day's targets */
     const k = 1 - Math.exp(-dt / 1.2), tgt = PRESET[O.state().phase];
     for (const key of ["c", "a", "p"]) S.mech[key] = lerp(S.mech[key], tgt[key], k);
+    S.vp = valveParams(S.valve, S.vsev);
+    S.br = (S.br + dt * O.vitals().rr / 60) % 1;
+    /* a valve lesion backs blood up into the lungs until forward flow nears the healthy heart's */
+    if (S.valve !== "none" && S.coRef > 0 && beat.n > 2) S.ppvX = clamp(S.ppvX + 12 * (S.coRef * .96 - beat.fco) / S.coRef * dt, 0, 24);
+    else if (S.valve === "none") S.ppvX = 0;
+    if (S.snd.length > 40) S.snd = S.snd.filter(e => e.t > S.t - 9);
     let n = Math.ceil(dt / DT); const h = dt / n;
     while (n--){
       electrical(); mechanics(h); S.t += h;
@@ -4174,7 +4371,7 @@ const makeHeart = () => {
     if (tt < qt - .01) return -5 - 83 * smooth(qt - .11, qt - .01, tt);
     return -88;
   }
-  return { S, rec, beat, advance, ecg, stFor, apSA, apV, sinusRate, affected, affectedSegs, effects, qtFor, transmural, supply: () => sd,
+  return { S, rec, beat, advance, ecg, stFor, apSA, apV, sinusRate, affected, affectedSegs, effects, qtFor, transmural, supply: () => sd, lungVol,
     reset(){ S.wk = 0; S.m2 = 0; S.nextAF = S.t + .2; if (S.nextP < S.t) S.nextP = S.t + .1; } };
 };
 const Heart = makeHeart(), RefHeart = makeHeart();
@@ -4553,19 +4750,9 @@ function drawWiggers(){
   /* ECG */
   txt(ctx, "ECG", 2, eTop + eH / 2 + 4, muted, "left", FONT_B);
   trace(ctx, L, gw, t0, now, t => eTop + eH * .72 - Heart.ecg("II", t) * eH * .55, ink, 1.6, 1.5);
-  /* heart sounds at valve closures */
+  /* the heart sounds, as heard where the stethoscope is (see the panel below) */
   txt(ctx, "Sounds", 2, sTop + sH / 2 + 4, muted, "left", FONT_B);
-  let prev = null;
-  eachSample(t0, now, (i, t) => {
-    const ph = R_.ph[i];
-    if (prev != null && ph !== prev && (ph === 0 || ph === 2)){
-      const x = X(t), lab = ph === 0 ? "S1" : "S2";
-      ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.beginPath();
-      for (let k = 0; k < 14; k++){ const xx = x + k * 1.6, a = Math.sin(k * 1.9) * (sH * .32) * (1 - k / 14) * (ph === 0 ? 1 : .8); k ? ctx.lineTo(xx, sTop + sH / 2 + a) : ctx.moveTo(xx, sTop + sH / 2); }
-      ctx.stroke(); txt(ctx, lab, x + 26, sTop + sH / 2 + 4, ink, "left", FONT_B);
-    }
-    prev = ph;
-  });
+  drawPhonoStrip(ctx, L, gw, sTop, sH, t0, now, { short: true });
   /* crosshair */
   if (hoverT != null){
     const x = L + clamp((hoverT * w - L) / gw) * gw, t = t0 + (x - L) / gw * W;
@@ -4582,18 +4769,18 @@ function drawPV(){
   ctx.clearRect(0, 0, w, h);
   const ink = O.color("--ink"), muted = O.color("--muted"), line = O.color("--line");
   const L = 40, B = 30, T = 12, Rr = 12, gw = w - L - Rr, gh = h - B - T;
-  const vmax = 200, pmax = 200, X = v => L + v / vmax * gw, Y = p => T + gh - p / pmax * gh;
+  const vmax = Math.max(200, Math.ceil((Math.max(Heart.beat.edv, S.Vlv) + 25) / 50) * 50), pmax = Math.max(200, Math.ceil((Math.max(Heart.beat.sbp, S.Plv) + 25) / 50) * 50), X = v => L + v / vmax * gw, Y = p => T + gh - p / pmax * gh;
   ctx.lineWidth = 1;
   for (let p = 0; p <= pmax; p += 50){ ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(L, Y(p) + .5); ctx.lineTo(L + gw, Y(p) + .5); ctx.stroke(); txt(ctx, String(p), L - 6, Y(p) + 4, muted, "right"); }
   for (let v = 0; v <= vmax; v += 50){ txt(ctx, String(v), X(v), T + gh + 16, muted, "center"); }
   txt(ctx, "LV volume (mL)", L + gw, T + gh + 28, muted, "right"); txt(ctx, "Pressure (mmHg)", L + 4, T + 10, muted);
   /* ESPVR and EDPVR */
-  const Emax = S.Emax || 3.2, V0 = 10;
+  const Emax = S.Emax || 3.2, V0 = S.V0 || 10, Vd0 = S.Vd0 || 10, kd = S.vp.kd;
   ctx.setLineDash([5, 4]); ctx.strokeStyle = muted; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(X(V0), Y(0)); const vEnd = Math.min(vmax, V0 + pmax / Emax); ctx.lineTo(X(vEnd), Y(Emax * (vEnd - V0))); ctx.stroke();
   txt(ctx, "End-systolic line", X(vEnd) + 4, Y(Emax * (vEnd - V0)) + 12, muted);
-  ctx.beginPath(); for (let v = V0; v <= vmax; v += 2){ const p = .55 * (Math.exp(.025 * (v - V0)) - 1); if (p > pmax) break; v === V0 ? ctx.moveTo(X(v), Y(p)) : ctx.lineTo(X(v), Y(p)); } ctx.stroke(); ctx.setLineDash([]);
-  txt(ctx, "End-diastolic curve", X(150), Y(.55 * (Math.exp(.025 * 140) - 1)) - 8, muted, "right");
+  ctx.beginPath(); for (let v = Vd0; v <= vmax; v += 2){ const p = .55 * kd * (Math.exp(.025 * (v - Vd0)) - 1); if (p > pmax) break; v === Vd0 ? ctx.moveTo(X(v), Y(p)) : ctx.lineTo(X(v), Y(p)); } ctx.stroke(); ctx.setLineDash([]);
+  const vl = Math.min(vmax - 10, Vd0 + 140); txt(ctx, "End-diastolic curve", X(vl), Y(.55 * kd * (Math.exp(.025 * (vl - Vd0)) - 1)) - 8, muted, "right");
   /* the healthy heart's last beat, dashed, once anything is changed */
   if (O.changed()){
     const RR = RefHeart.rec, rn = RefHeart.S.t, rrr = 60 / Math.max(30, RefHeart.beat.hr);
@@ -4630,6 +4817,248 @@ function renderSteps(){
   $("#cycleSteps").innerHTML = steps.map((s, i) => `<li data-ph="${i}"><div><b>${esc(s.name)}</b><span>${O.text(s)}</span></div></li>`).join("");
 }
 let lastPh = -1;
+
+/* =========================================================================
+   HEART SOUNDS: the stethoscope, the phonocardiogram and the sound engine.
+   The sounds come from the model: S1 when the mitral valve shuts (louder the faster blood was still moving
+   through it), A2 when the aortic valve shuts (louder with a higher aortic pressure), P2 split from it by the
+   breath, S3 when a full atrium empties fast, S4 when the atrium pushes into a stiff ventricle, the opening snap
+   of a stenosed mitral valve, and murmurs from the flow and pressure lost through a narrowed or leaking valve.
+   Where you listen and which side of the chest piece you use change what you hear; neither is a change.
+   ========================================================================= */
+const HS = { on: false, site: "aortic", mode: "diaphragm" };
+const HS_SITES = ["aortic", "pulmonic", "tricuspid", "mitral"];
+/* how well each sound carries to each place (1 = where it is loudest) */
+const HS_GAIN = {
+  aortic:    { S1: .55, A2: 1,   P2: .3,  S3: .2,  S4: .2,  OS: .4,  as: 1,   ar: .75, ms: .1,  mr: .25 },
+  pulmonic:  { S1: .6,  A2: .85, P2: 1,   S3: .25, S4: .25, OS: .55, as: .75, ar: .8,  ms: .15, mr: .3 },
+  tricuspid: { S1: .85, A2: .6,  P2: .45, S3: .55, S4: .55, OS: .8,  as: .6,  ar: 1,   ms: .35, mr: .55 },
+  mitral:    { S1: 1,   A2: .5,  P2: .15, S3: 1,   S4: 1,   OS: 1,   as: .55, ar: .45, ms: 1,   mr: 1 }
+};
+/* the bell passes low notes (S3, S4, the rumble of mitral stenosis); the diaphragm, pressed firmly, filters them
+   out and brings up the high ones (S2, the blowing murmurs of regurgitation) */
+const HS_MODE = {
+  bell:      { S1: .9, A2: .7, P2: .7, S3: 1,   S4: 1,   OS: .6, as: .8, ar: .45, ms: 1,   mr: .6 },
+  diaphragm: { S1: .9, A2: 1,  P2: 1,  S3: .25, S4: .25, OS: 1,  as: 1,  ar: 1,   ms: .3,  mr: 1 }
+};
+const HS_GAP = { S1: .012, A2: .008, P2: .008, S3: .014, S4: .013, OS: .0025 };
+const hsGain = (k, site = HS.site, mode = HS.mode) => HS_GAIN[site][k] * HS_MODE[mode][k];
+/* the envelope of one sound τ seconds after it starts (S1 has its mitral and tricuspid parts 22 ms apart) */
+function hsEnv(k, tau){
+  const g = u => u <= 0 ? 0 : (u / HS_GAP[k]) * Math.exp(1 - u / HS_GAP[k]);
+  return k === "S1" ? g(tau) + .75 * g(tau - .022) : g(tau);
+}
+const hash01 = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+/* draws the phonocardiogram of [t0, t1] into a strip: each sound as a filled envelope, the murmur as a noisy band */
+function drawPhonoStrip(ctx, x0, w, y0, h, t0, t1, opt = {}){
+  const S = Heart.S, R = Heart.rec, W = t1 - t0, X = t => x0 + (t - t0) / W * w, mid = y0 + h / 2, amp = new Float32Array(Math.ceil(w) + 1);
+  const ink = O.color("--ink"), muted = O.color("--muted");
+  if (S.valve !== "none"){
+    const g = hsGain(S.valve) * .4;
+    eachSample(t0, t1, (i, t) => { const c = Math.round(X(t) - x0); if (c >= 0 && c < amp.length){ const v = R.mur[i] * g * (.45 + .55 * hash01(Math.round(t / REC_DT))); if (v > amp[c]) amp[c] = v; } });
+  }
+  const evs = S.snd.filter(e => e.t <= t1 && e.t > t0 - .15);
+  for (const e of evs){
+    const gk = e.a * hsGain(e.k) * .8, c0 = Math.max(0, Math.floor(X(e.t) - x0)), c1 = Math.min(amp.length - 1, Math.ceil(X(e.t + .12) - x0));
+    for (let c = c0; c <= c1; c++){ const tau = t0 + c / w * W - e.t; amp[c] += gk * hsEnv(e.k, tau); }
+  }
+  ctx.fillStyle = ink; ctx.globalAlpha = .85;
+  for (let c = 0; c < amp.length; c++){ const a = Math.min(1, amp[c]) * h * .48; if (a > .4) ctx.fillRect(x0 + c, mid - a, 1, 2 * a); }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = O.color("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, mid + .5); ctx.lineTo(x0 + w, mid + .5); ctx.stroke();
+  /* labels: S2 as one sound when the halves are too close to tell apart */
+  const shown = evs.filter(e => e.t >= t0 && e.a * hsGain(e.k) > .12);
+  let lastX = -1e9, row = 0;
+  shown.sort((a, b) => a.t - b.t).forEach(e => {
+    let lab = e.k;
+    if (opt.short && (e.k === "A2" || e.k === "P2")){
+      const o = shown.find(x => x !== e && (x.k === "A2" || x.k === "P2") && Math.abs(x.t - e.t) < .06);
+      if (o && o.t < e.t) return; lab = "S2";
+    }
+    const x = X(e.t); if (x - lastX < (opt.short ? 18 : 22)){ if (opt.short || row) return; row = 1; } else row = 0; lastX = x;
+    txt(ctx, lab, x + 1, y0 + 9 + row * 11, opt.short ? ink : muted, "center", FONT_B);
+  });
+}
+const wPhono = makeCanvas($("#phono"));
+function drawPhono(){
+  const { ctx, w, h } = wPhono, S = Heart.S, now = S.t, W = 2.6, t0 = now - W;
+  ctx.clearRect(0, 0, w, h);
+  const ink = O.color("--ink"), muted = O.color("--muted"), line = O.color("--line");
+  const bH = 26, pH = h - bH - 22, iw = w > 420 ? 128 : 0, mw = w - (iw ? iw + 12 : 0);
+  drawPhonoStrip(ctx, 0, mw, 4, pH, t0 + W * (1 - mw / w), now);
+  /* a close-up of the last S2, stretched out, so the split between A2 and P2 can be seen */
+  if (iw){
+    const x0 = w - iw, a2 = S.snd.filter(e => e.k === "A2" && e.t <= now - .1).pop();
+    ctx.fillStyle = O.color("--bg"); ctx.fillRect(x0, 4, iw, pH);
+    txt(ctx, `Last S2, ×${Math.round(iw / .16 / (w / W))}`, x0 + iw / 2, pH - 2, muted, "center", FONT_B);
+    if (a2){
+      const p2 = S.snd.find(e => e.k === "P2" && Math.abs(e.t - a2.t) < .15), c = p2 ? Math.min(a2.t, p2.t) : a2.t;
+      const T0 = c - .04, T1 = T0 + .16, X = t => x0 + (t - T0) / (T1 - T0) * iw, mid = 4 + pH / 2;
+      ctx.fillStyle = ink; ctx.globalAlpha = .85;
+      for (let x = 0; x < iw; x++){
+        const t = T0 + x / iw * (T1 - T0); let a = 0;
+        for (const e of [a2, p2]) if (e) a += e.a * hsGain(e.k) * .8 * hsEnv(e.k, t - e.t);
+        const hh = Math.min(1, a) * pH * .36; if (hh > .4) ctx.fillRect(x0 + x, mid - hh, 1, 2 * hh);
+      }
+      ctx.globalAlpha = 1;
+      for (const e of [a2, p2]) if (e) txt(ctx, e.k, X(e.t) + 3, 16, ink, "center", FONT_B);
+      let ba = S.br - (now - a2.t) * O.vitals().rr / 60; ba -= Math.floor(ba);
+      txt(ctx, ba < .4 ? "on an in-breath" : "on an out-breath", x0 + iw / 2, pH - 26, muted, "center");
+      if (p2) txt(ctx, p2.t >= a2.t ? `${Math.round((p2.t - a2.t) * 1000)} ms` : `P2 first, ${Math.round((a2.t - p2.t) * 1000)} ms`, x0 + iw / 2, pH - 14, ink, "center", FONT_B);
+    }
+  }
+  /* the breath below, so the split can be seen opening on each in-breath */
+  const yB = pH + 16, rr = O.vitals().rr / 60, lv = t => { let b = S.br - (now - t) * rr; b -= Math.floor(b); return b < .4 ? (1 - Math.cos(Math.PI * b / .4)) / 2 : (1 + Math.cos(Math.PI * (b - .4) / .6)) / 2; };
+  ctx.strokeStyle = O.color("--tr-ao"); ctx.lineWidth = 1.6; ctx.beginPath();
+  for (let x = 0; x <= w; x += 2){ const y = yB + bH - 2 - lv(t0 + x / w * W) * (bH - 12); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+  txt(ctx, S.br < .4 ? "Breathing in" : "Breathing out", 2, yB + 6, muted, "left", FONT_B);
+  ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(0, yB - 6.5); ctx.lineTo(w, yB - 6.5); ctx.stroke();
+  txt(ctx, `${O.get(`sounds.sites.${HS.site}.name`)} · ${HS.mode === "bell" ? "bell" : "diaphragm"}`, w - 2, yB + 6, ink, "right", FONT_B);
+}
+/* the chest, with the heart behind the breastbone and the four places to listen */
+const CM_POS = { aortic: [86, 74], pulmonic: [114, 74], tricuspid: [112, 128], mitral: [146, 150] };
+(() => {
+  const svg = $("#chestMap"), E = (n, a, p = svg) => O.el(n, a, p);
+  E("path", { d: "M30 30 Q100 8 170 30 L182 86 Q176 168 160 222 L40 222 Q24 168 18 86 Z", fill: "var(--surface-2)", stroke: "var(--line-strong)", "stroke-width": 1.2 });
+  for (let k = 0; k < 5; k++){ const y = 58 + k * 26; E("path", { d: `M40 ${y + 10} Q70 ${y - 6} 96 ${y}`, fill: "none", stroke: "var(--line-strong)", "stroke-width": 1, opacity: .6 }); E("path", { d: `M160 ${y + 10} Q130 ${y - 6} 104 ${y}`, fill: "none", stroke: "var(--line-strong)", "stroke-width": 1, opacity: .6 }); }
+  E("path", { d: "M90 40 L110 40 L108 150 L100 160 L92 150 Z", fill: "var(--surface)", stroke: "var(--line-strong)", "stroke-width": 1 });
+  E("path", { d: "M92 84 Q80 120 96 150 Q118 176 150 156 Q166 130 138 98 Q118 82 92 84 Z", fill: "var(--myo)", opacity: .35 });
+  E("text", { x: 100, y: 214, "text-anchor": "middle", style: "font:500 10px var(--sans); fill:var(--muted)" }).textContent = "front of the chest";
+  HS_SITES.forEach(id => {
+    const [x, y] = CM_POS[id], g = E("g", { class: "cm-site", "data-site": id });
+    E("circle", { cx: x, cy: y, r: 11, class: "ring" }, g); E("text", { x, y }, g).textContent = id.charAt(0).toUpperCase();
+    E("title", {}, g).textContent = O.get(`sounds.sites.${id}.name`);
+  });
+  svg.addEventListener("click", e => { const g = e.target.closest("[data-site]"); if (g) setSite(g.dataset.site); });
+})();
+const siteChoice = O.choice($("#hsSite"), { label: "Listen at", options: HS_SITES.map(id => [id, O.get(`sounds.sites.${id}.name`), O.get(`sounds.sites.${id}.short`)]), value: HS.site, onChange: v => setSite(v) });
+const modeChoice = O.choice($("#hsMode"), { label: "Chest piece", options: [["diaphragm", "Diaphragm"], ["bell", "Bell"]], value: HS.mode, onChange: v => { HS.mode = v; hsCaption(); } });
+function setSite(id){
+  HS.site = id; siteChoice.set(id);
+  $$("#chestMap [data-site]").forEach(g => g.classList.toggle("on", g.dataset.site === id));
+  hsCaption();
+}
+function hsCaption(){
+  const s = O.get(`sounds.sites.${HS.site}`), v = Heart.S.valve;
+  const best = v !== "none" ? HS_SITES.reduce((a, b) => HS_GAIN[b][v] > HS_GAIN[a][v] ? b : a) : null;
+  $("#hsCap").innerHTML = `${O.text(s)}${best && best !== HS.site ? ` ${esc(O.fill(O.get("sounds.louder"), { site: O.get(`sounds.sites.${best}.name`).toLowerCase() }))}` : ""}`;
+}
+/* the valve chips, severity and readouts */
+(() => {
+  $("#valveChips").innerHTML = ["none", ...VALVE_IDS].map(id => `<button type="button" class="chip" data-valve="${id}" aria-pressed="${id === Heart.S.valve}">${esc(O.get(`sounds.valves.${id}.name`))}</button>`).join("");
+  $("#valveChips").addEventListener("click", e => { const b = e.target.closest("[data-valve]"); if (!b) return; setValve(b.dataset.valve); });
+  $("#valveSev").addEventListener("input", e => { Heart.S.vsev = +e.target.value; renderValve(); O.altered(); });
+})();
+function setValve(id){
+  const S = Heart.S; if (id !== "none" && S.valve === "none") S.vsev = .8;
+  S.valve = id; renderValve(); O.altered();
+}
+const valveName = (v = Heart.S.valve) => O.get(`sounds.valves.${v}.name`);
+const gradeName = (v = Heart.S.valve, s = Heart.S.vsev) => O.get(`sounds.grades.${valveGrade(v, s)}`) || "";
+function renderValve(){
+  const S = Heart.S, v = S.valve, d = O.get(`sounds.valves.${v}`);
+  $$("#valveChips [data-valve]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.valve === v)));
+  $("#valveSevBox").hidden = v === "none"; $("#valveSev").value = S.vsev;
+  const p = valveParams(v, S.vsev);
+  $("#valveSevOut").textContent = v === "none" ? "" : `${gradeName()} · ${v === "as" ? p.aoA.toFixed(2) + " cm²" : v === "ms" ? p.mvA.toFixed(2) + " cm²" : (v === "mr" ? p.mrE : p.arE).toFixed(2) + " cm² EROA"}`;
+  $("#valveText").innerHTML = `<p class="lvl" style="margin-top:14px">${esc(d.name)}</p><p class="prose">${O.text(d)}</p><p class="prose small"><b>${esc(O.get("sounds.hearLabel"))}</b> ${O.levelText(d.hear)}</p>`;
+  const RO = { none: [["split", "S2 split"], ["s1", "S1 loudness"], ["la", "Mean LA pressure"]],
+    as: [["area", "Valve area"], ["vmax", "Peak jet speed"], ["mg", "Mean gradient"], ["la", "Mean LA pressure"], ["split", "S2 split"], ["fco", "Forward output"]],
+    ms: [["area", "Valve area"], ["mg", "Mean gradient"], ["la", "Mean LA pressure"], ["os", "A2 → opening snap"], ["fco", "Forward output"], ["s1", "S1 loudness"]],
+    mr: [["eroa", "Leak (EROA)"], ["rvol", "Leak per beat"], ["rf", "Regurgitant fraction"], ["la", "Mean LA pressure"], ["fco", "Forward output"], ["ef", "Ejection fraction"]],
+    ar: [["eroa", "Leak (EROA)"], ["rvol", "Leak per beat"], ["rf", "Regurgitant fraction"], ["bp", "Blood pressure"], ["edv", "End-diastolic vol."], ["fco", "Forward output"]] }[v];
+  $("#valveRO").innerHTML = RO.map(([k, l]) => `<div class="ro"><div class="l">${l}</div><div class="v" data-vro="${k}">–</div></div>`).join("");
+  hsCaption();
+}
+function lastSplit(){
+  const S = Heart.S, a = S.snd.filter(e => e.k === "A2" && e.t <= S.t).pop(); if (!a) return null;
+  const p = S.snd.find(e => e.k === "P2" && Math.abs(e.t - a.t) < .15); return p ? p.t - a.t : null;
+}
+function meanLA(){ const R = Heart.rec; let s = 0, n = 0; for (let j = 0; j < 600 && j < R.n; j++){ s += R.pla[(R.i - 1 - j + REC_N) % REC_N]; n++; } return n ? s / n : 0; }
+function renderValveRO(){
+  const S = Heart.S, b = Heart.beat, r = RefHeart.beat, p = valveParams(S.valve, S.vsev);
+  const put = (k, html) => { const n = $(`[data-vro="${k}"]`); if (n && n.innerHTML !== html) n.innerHTML = html; };
+  const sp = lastSplit(), s1 = S.snd.filter(e => e.k === "S1" && e.t <= S.t).pop(), os = (() => { const o = S.snd.filter(e => e.k === "OS" && e.t <= S.t).pop(); const a = o && S.snd.filter(e => e.k === "A2" && e.t < o.t).pop(); return o && a ? o.t - a.t : null; })();
+  put("split", sp == null ? "–" : sp >= 0 ? `${Math.round(sp * 1000)}<small>ms</small>` : `${Math.round(-sp * 1000)}<small>ms, P2 first</small>`);
+  put("s1", s1 ? `${s1.a < .6 ? "soft" : s1.a > .95 ? "loud" : "normal"}<small>${Math.round(s1.a * 100)}%</small>` : "–");
+  put("la", `${Math.round(meanLA())}<small>mmHg</small>`);
+  put("area", `${(S.valve === "as" ? p.aoA : p.mvA).toFixed(2)}<small>cm²</small>`);
+  put("eroa", `${(S.valve === "mr" ? p.mrE : p.arE).toFixed(2)}<small>cm²</small>`);
+  put("vmax", `${Math.sqrt(b.pg / 4).toFixed(1)}<small>m/s</small>`);
+  put("mg", `${Math.round(b.mg)}<small>mmHg</small>`);
+  put("rvol", `${Math.round(b.rvol)}<small>mL</small>`);
+  put("rf", `${Math.round(b.rf)}<small>%</small>`);
+  put("os", os == null ? "–" : `${Math.round(os * 1000)}<small>ms</small>`);
+  put("fco", `${b.fco.toFixed(1)}<small>L/min</small>${O.delta(b.fco, r.fco, 1)}`);
+  put("ef", `${Math.round(b.ef)}<small>%</small>${O.delta(b.ef, r.ef)}`);
+  put("bp", `${Math.round(b.sbp)}/${Math.round(b.dbp)}<small>mmHg</small>`);
+  put("edv", `${Math.round(b.edv)}<small>mL</small>${O.delta(b.edv, r.edv)}`);
+}
+/* the sound engine: built on the Listen click (so the browser lets it play), synthesised, not recordings, and not
+   calibrated. Sounds are played a fixed 0.1 s behind the model, so ones the model times slightly ahead (P2, S3, S4)
+   can be scheduled exactly; at a slower page speed they come further apart but keep their pitch. */
+let hsnd = null, hsAnchor = null, hsRecT = -1;
+function hsEngine(){
+  if (hsnd) return hsnd;
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), sr = ac.sampleRate;
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const buf = (dur, f) => { const b = ac.createBuffer(1, Math.ceil(dur * sr), sr), d = b.getChannelData(0); f(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); if (m) for (let i = 0; i < d.length; i++) d[i] /= m; return b; };
+    const thud = (k, fs, as, noise) => buf(.2, d => { let lp = 0; for (let i = 0; i < d.length; i++){ const t = i / sr, e = hsEnv(k, t); lp += (rnd() * 2 - 1 - lp) * .06; let v = noise * lp; for (let j = 0; j < fs.length; j++) v += as[j] * Math.sin(2 * Math.PI * fs[j] * t + j); d[i] = e * v; } });
+    const B = { S1: thud("S1", [58, 116, 175], [1, .5, .16], .35), A2: thud("A2", [95, 190, 290], [1, .5, .18], .35), P2: thud("P2", [85, 170, 260], [1, .45, .15], .35),
+      S3: thud("S3", [38, 76], [1, .45], .3), S4: thud("S4", [34, 68], [1, .4], .3), OS: thud("OS", [420, 840], [.7, .3], 1) };
+    const white = buf(2, d => { for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; });
+    const master = ac.createGain(); master.gain.value = 0;
+    const tube = ac.createBiquadFilter(); tube.type = "lowpass"; tube.frequency.value = 1100; tube.Q.value = .6;
+    const piece = ac.createBiquadFilter(); piece.type = "highpass"; piece.frequency.value = 110; piece.Q.value = .6;
+    master.connect(piece).connect(tube).connect(ac.destination);
+    const nz = ac.createBufferSource(); nz.buffer = white; nz.loop = true;
+    const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 200; bp.Q.value = 1;
+    const mg = ac.createGain(); mg.gain.value = 0; nz.connect(bp).connect(mg).connect(master); nz.start();
+    hsnd = { ac, B, master, piece, bp, mg, on: false, idle: 0 };
+  } catch(e){ hsnd = null; }
+  return hsnd;
+}
+const MUR_TONE = { as: [150, 32, 1.1], mr: [250, 30, .75], ar: [330, 35, .75], ms: [62, 16, 1.6] };
+function hsTick(){
+  const e = hsnd; if (!e) return;
+  const st = O.state(), on = HS.on && !st.paused && !document.hidden, now = e.ac.currentTime;
+  if (!on){
+    if (e.on){ e.on = false; e.master.gain.cancelScheduledValues(now); e.master.gain.setTargetAtTime(0, now, .03); clearTimeout(e.idle); e.idle = setTimeout(() => { if (!e.on) e.ac.suspend().catch(() => {}); }, 400); }
+    return;
+  }
+  if (!e.on){ e.on = true; clearTimeout(e.idle); if (e.ac.state === "suspended") e.ac.resume().catch(() => {}); e.master.gain.cancelScheduledValues(now); e.master.gain.setTargetAtTime(.5, now, .05); hsAnchor = null; }
+  const S = Heart.S, R = Heart.rec, mt = S.t, sp = Math.max(.05, st.speed), LAT = .1;
+  const map = t => hsAnchor.a + (t - hsAnchor.m) / sp;
+  if (!hsAnchor || hsAnchor.sp !== sp || Math.abs(map(mt) - (now + LAT)) > .08){
+    hsAnchor = { a: now + LAT, m: mt, sp }; hsRecT = mt;
+    e.mg.gain.cancelScheduledValues(now); e.mg.gain.setTargetAtTime(0, now, .02);
+    S.snd.forEach(x => { if (x.t <= mt) x.pl = true; });
+  }
+  e.piece.frequency.setTargetAtTime(HS.mode === "bell" ? 25 : 110, now, .05);
+  for (const x of S.snd){
+    if (x.pl || x.t > mt) continue;
+    x.pl = true;
+    const at = map(x.t); if (at < now) continue;
+    const src = e.ac.createBufferSource(), g = e.ac.createGain();
+    src.buffer = e.B[x.k]; src.playbackRate.value = .97 + .06 * hash01(x.t * 1000);
+    /* a loud S1 (mitral stenosis, the run) is eased off above 0.8 so it booms rather than cracks */
+    const a = x.a * hsGain(x.k), ga = x.k === "S1" && a > .8 ? .8 + .4 * (a - .8) : a;
+    g.gain.value = Math.min(1.2, ga) * .9; src.connect(g).connect(e.master); src.start(at);
+  }
+  /* the murmur follows the model's flow sample by sample */
+  const v = S.valve, gm = v === "none" ? 0 : hsGain(v) * .5;
+  if (v !== "none"){ const [f0, k, q] = MUR_TONE[v]; e.bp.frequency.setTargetAtTime(f0 + k * S.murV, now, .02); e.bp.Q.setTargetAtTime(q, now, .05); }
+  eachSample(hsRecT + 1e-6, mt, (i, t) => { const at = map(t); if (at > now) e.mg.gain.linearRampToValueAtTime(Math.min(1, R.mur[i]) * gm, at); });
+  hsRecT = mt;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) hsTick(); });
+$("#hsListen").addEventListener("click", () => {
+  HS.on = !HS.on; $("#hsListen").setAttribute("aria-pressed", String(HS.on));
+  if (HS.on) hsEngine();
+  hsTick();
+});
+setSite(HS.site); renderValve();
 
 /* =========================================================================
    CORONARY FIGURE, bull's-eye, 12-lead ECG and coronary flow
@@ -5703,12 +6132,15 @@ renderArt(); renderPulse();
    ========================================================================= */
 let statT = 0, capT = 0;
 O.onTick((dt, real) => {
+  Heart.S.coRef = RefHeart.beat.fco; Heart.S.a2ref = RefHeart.S.a2ref = RefHeart.S.a2d;
   Heart.advance(Math.min(dt, .05)); RefHeart.advance(Math.min(dt, .05));
   if (O.visible(anat.svg)) animateSection(anat, dt);
   if (O.visible(condFig.svg)){ animateSection(condFig, dt); animateConduction(condFig); }
   if (O.visible($("#apStrip"))) drawAP();
   if (O.visible($("#wiggers"))) drawWiggers();
   if (O.visible($("#pvloop"))) drawPV();
+  if (O.visible($("#phono"))) drawPhono();
+  hsTick();
   if (O.visible($("#ecg12"))) draw12();
   if (O.visible($("#corFlow"))) drawCorFlow();
   if (O.visible($("#pleth"))) drawPleth();
@@ -5729,7 +6161,7 @@ O.onTick((dt, real) => {
       bp: [`${Math.round(b.sbp)}/${Math.round(b.dbp)}`, "mmHg", O.delta(b.sbp, r.sbp)], edv: [Math.round(b.edv), "mL", O.delta(b.edv, r.edv)], esv: [Math.round(b.esv), "mL", O.delta(b.esv, r.esv)] };
     for (const [k, [v, u, d]] of Object.entries(ro)){ const n = $("#ro-" + k), html = `${v}<small>${u}</small>${d}`; if (n.innerHTML !== html) n.innerHTML = html; }
     $("#toneOut").textContent = Heart.S.rhythm === "saArrest" ? "SA node silent" : Heart.S.rhythm === "afib" ? "atria fibrillating" : `SA node ${Math.round(Heart.sinusRate())}/min`;
-    renderPlethRO();
+    renderPlethRO(); renderValveRO();
     if ((capT += 1) % 4 === 0) ecgCaption();
     /* a narrowed artery's ischaemia comes and goes with effort: keep its pictures and notes current */
     if (Heart.S.occl && Heart.S.sten < 100){ renderBull(); if (capT % 2 === 0) ecgCaption(); }
@@ -5752,7 +6184,7 @@ function syncHeartUI(){
   syncMech();
   $("#toneIn").value = Heart.S.tone;
   if (domChoice) domChoice.set(Heart.S.dom);
-  renderRhythm(); renderCoronary(); ecgCaption(); renderArt();
+  renderRhythm(); renderCoronary(); ecgCaption(); renderArt(); renderValve();
 }
 function clearChange(id){
   const S = Heart.S;
@@ -5761,6 +6193,7 @@ function clearChange(id){
   else if (id === "rhythm"){ S.rhythm = "sinus"; Heart.reset(); }
   else if (id === "tone") S.tone = 0;
   else if (id === "art") S.art = "young";
+  else if (id === "valve"){ S.valve = "none"; S.vsev = .8; }
   else if (id in LOAD_LABEL) S.user[id] = 1;
 }
 O.alter({
@@ -5774,10 +6207,11 @@ O.alter({
     if (Math.abs(S.tone) > .001) out.push({ id: "tone", section: "conduction", label: `${S.tone > 0 ? "Sympathetic" : "Vagal"} drive +${Math.round(Math.abs(S.tone) * 100)}%` });
     for (const k of ["p", "a", "c"]) if (Math.abs(S.user[k] - 1) > .005) out.push({ id: k, section: "physiology", label: `${LOAD_LABEL[k]} ×${S.user[k].toFixed(2)}` });
     if (S.art !== "young") out.push({ id: "art", section: "physiology", label: ART_LABEL[S.art] });
+    if (S.valve !== "none") out.push({ id: "valve", section: "physiology", label: `${valveName()} (${gradeName().toLowerCase()})` });
     return out;
   },
   clear(id){ clearChange(id); syncHeartUI(); },
-  reset(){ ["occl", "dom", "rhythm", "tone", "p", "a", "c", "art"].forEach(clearChange); syncHeartUI(); },
+  reset(){ ["occl", "dom", "rhythm", "tone", "p", "a", "c", "art", "valve"].forEach(clearChange); syncHeartUI(); },
   sync: syncHeartUI,
   notes(sec){
     const S = Heart.S, fx = Heart.effects(), n = Heart.affectedSegs().size, R = S.rhythm, b = Heart.beat, out = [];
@@ -5796,6 +6230,9 @@ O.alter({
       if (S.tone < -.05) N("tone", "vagMech");
       if (ART[S.art].comp < 1) N("art", "stiffMech", { pct: Math.round(ART[S.art].comp * 100), bp: `${Math.round(b.sbp)}/${Math.round(b.dbp)}` });
       if (R === "afib") N("rhythm", "afibPleth");
+      if (S.valve !== "none") N("valve", "valve_" + S.valve, { mg: Math.round(b.mg), rvol: Math.round(b.rvol), la: Math.round(meanLA()), bp: `${Math.round(b.sbp)}/${Math.round(b.dbp)}` });
+      if (S.valve === "none" && (R === "lbbb" || R === "rbbb")) N("rhythm", R + "Split");
+      if (S.valve === "none" && (R === "afib" || R === "avb3")) N("rhythm", "s1Vary");
     }
     if (sec === "coronary"){
       const load = ["p", "a", "c"].filter(k => Math.abs(S.user[k] - 1) > .005);
@@ -5819,6 +6256,7 @@ O.alter({
     const S = Heart.S, f = v => (Math.round(v * 100) / 100).toString();
     return { occl: S.occl || "", sten: S.occl && S.sten < 100 ? String(S.sten) : "", dom: S.dom !== "right" ? S.dom : "", rhythm: S.rhythm !== "sinus" ? S.rhythm : "",
       tone: Math.abs(S.tone) > .001 ? f(S.tone) : "", art: S.art !== "young" ? S.art : "",
+      valve: S.valve !== "none" ? S.valve : "", vsev: S.valve !== "none" ? f(S.vsev) : "",
       ...Object.fromEntries(["p", "a", "c"].map(k => [k, Math.abs(S.user[k] - 1) > .005 ? f(S.user[k]) : ""])) };
   },
   fromParams(P){
@@ -5828,13 +6266,14 @@ O.alter({
     if (RHYTHM_IDS.includes(P.get("rhythm"))){ S.rhythm = P.get("rhythm"); Heart.reset(); }
     const t = num("tone", -1, 1); if (t !== null) S.tone = t;
     if (ART_IDS.includes(P.get("art"))) S.art = P.get("art");
+    if (VALVE_IDS.includes(P.get("valve"))){ S.valve = P.get("valve"); const v = num("vsev", .1, 1); S.vsev = v !== null ? v : .8; }
     MECH.forEach(([k, , lo, hi]) => { const v = num(k, lo, hi); if (v !== null) S.user[k] = v; });
   }
 });
 syncHeartUI();
 /* warm the model up so the traces start full */
 Heart.advance(3); RefHeart.advance(3);
-window.__heart = Heart; window.__cor3d = Cor3D; /* for debugging in the console */
+window.__heart = Heart; window.__cor3d = Cor3D; window.__heartSound = () => hsnd; /* for debugging in the console */
 /* the live recording as a table for the Export menu's CSV: rows oldest first, every k-th sample */
 function ringRows(R, N, cols, k = 1){
   const rows = [];

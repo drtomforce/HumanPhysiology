@@ -844,7 +844,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "logNote": {
     "ms": "The grey line is the pituitary's rule: when thyroid hormone falls a little, TSH climbs a lot. Each dot is one week for this person.",
-    "hs": "TSH is drawn on a log scale, where each step is ten times bigger. Halving free T4 raises TSH about a hundredfold, so TSH is a very sensitive alarm, as long as the pituitary itself works.",
+    "hs": "TSH is drawn on a log scale, where each step is ten times bigger. Doubling free T4 cuts TSH about a hundredfold and halving it raises TSH more than tenfold, so TSH is a very sensitive alarm, as long as the pituitary itself works.",
     "college": "The healthy set point is log-linear: log TSH falls as free T4 rises. Primary disease moves a person along the line; pituitary disease moves the line itself down (the dotted line when the thyrotrophs are damaged), and a lagging TSH after treated hyperthyroidism sits below the line until the thyrotrophs recover."
    },
    "hint": {
@@ -5052,7 +5052,7 @@ const periodsOf = g => g > .75 ? "regular" : g > .45 ? "irregular" : "stopped";
    Daily steps (dt 0.1 day). The gland (mass M, 1 = ~15 mL) traps iodide by NIS, makes hormone
    into the colloid store and releases it at a rate that TSH (or TSH-receptor antibodies) sets.
    T4 lasts a week (t½ 7 d), T3 a day; 80% of T3 is made from T4 in the tissues. TSH follows
-   free T4 log-linearly (halving FT4 raises TSH ~100-fold), and thyrotrophs held back for
+   free T4 log-linearly (doubling FT4 cuts TSH ~100-fold, halving it raises TSH ~10-fold), and thyrotrophs held back for
    weeks recover only slowly, so TSH lags behind FT4 after an overactive thyroid is treated. */
 const T4_HALF = 7, T3_HALF = 1, STORE_DAYS = 60, TSH0 = 1.8, FT40 = 15, FT30 = 5, TSHK = Math.log(100) / FT40, VOL0 = 15;
 let T4REF = 1000, T3REF = 40;

@@ -5005,7 +5005,7 @@ function hsEngine(){
     let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const buf = (dur, f) => { const b = ac.createBuffer(1, Math.ceil(dur * sr), sr), d = b.getChannelData(0); f(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); if (m) for (let i = 0; i < d.length; i++) d[i] /= m; return b; };
     const thud = (k, fs, as, noise) => buf(.2, d => { let lp = 0; for (let i = 0; i < d.length; i++){ const t = i / sr, e = hsEnv(k, t); lp += (rnd() * 2 - 1 - lp) * .06; let v = noise * lp; for (let j = 0; j < fs.length; j++) v += as[j] * Math.sin(2 * Math.PI * fs[j] * t + j); d[i] = e * v; } });
-    const B = { S1: thud("S1", [58, 116, 180], [1, .55, .25], .6), A2: thud("A2", [95, 190, 300], [1, .6, .3], .5), P2: thud("P2", [85, 170, 270], [1, .55, .25], .5),
+    const B = { S1: thud("S1", [58, 116, 175], [1, .5, .16], .35), A2: thud("A2", [95, 190, 300], [1, .6, .3], .5), P2: thud("P2", [85, 170, 270], [1, .55, .25], .5),
       S3: thud("S3", [38, 76], [1, .45], .3), S4: thud("S4", [34, 68], [1, .4], .3), OS: thud("OS", [240, 480], [1, .45], .4) };
     const white = buf(2, d => { for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; });
     const master = ac.createGain(); master.gain.value = 0;
@@ -5042,7 +5042,9 @@ function hsTick(){
     const at = map(x.t); if (at < now) continue;
     const src = e.ac.createBufferSource(), g = e.ac.createGain();
     src.buffer = e.B[x.k]; src.playbackRate.value = .97 + .06 * hash01(x.t * 1000);
-    g.gain.value = Math.min(1.2, x.a * hsGain(x.k)) * .9; src.connect(g).connect(e.master); src.start(at);
+    /* a loud S1 (mitral stenosis, the run) is eased off above 0.8 so it booms rather than cracks */
+    const a = x.a * hsGain(x.k), ga = x.k === "S1" && a > .8 ? .8 + .4 * (a - .8) : a;
+    g.gain.value = Math.min(1.2, ga) * .9; src.connect(g).connect(e.master); src.start(at);
   }
   /* the murmur follows the model's flow sample by sample */
   const v = S.valve, gm = v === "none" ? 0 : hsGain(v) * .5;

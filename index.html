@@ -543,6 +543,20 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .ur-bladder{ stroke:#1597a8; stroke-width:1.6; }
 .sex-pick{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 10px; }
 .sex-pick > span{ color:var(--muted); font-size:13px; }
+.cycle-box{ margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--surface-2); }
+.cycle-box .cy-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between; }
+.cycle-box .cy-head b{ font-size:14px; }
+.cycle-box .cy-head span{ color:var(--muted); font-size:13px; }
+.cycle-box input[type=range]{ width:100%; margin:6px 0 2px; accent-color:#d9579a; }
+.cycle-box svg{ display:block; width:100%; height:auto; }
+.cycle-box .cy-read{ margin:4px 0 0; font-size:12px; color:var(--muted); }
+.cycle-box .cy-text{ margin:6px 0 0; font-size:13px; line-height:1.45; }
+.cycle-box .cy-key{ display:flex; gap:10px; flex-wrap:wrap; margin:2px 0 0; padding:0; list-style:none; font-size:12px; color:var(--muted); }
+.cycle-box .cy-key i{ display:inline-block; width:10px; height:3px; border-radius:2px; background:var(--c); margin-right:4px; vertical-align:middle; }
+.cy-line{ fill:none; stroke-width:1.6; stroke-linejoin:round; }
+.cy-now{ stroke:var(--ink); stroke-width:1; stroke-dasharray:2 2; }
+.cy-band{ fill:#b3243a; opacity:.12; }
+.cy-axis{ font-size:8px; fill:var(--muted); }
 .ur-sphincter{ fill:none; stroke:#1597a8; stroke-width:2.4; }
 .ur-dot{ stroke:#ffffff80; stroke-width:.5; }
 .im-vessel{ fill:none; stroke:#7fb85a; stroke-width:1.2; stroke-dasharray:2.5 2.5; stroke-linecap:round; opacity:.75; }
@@ -596,6 +610,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .rp-vas{ fill:none; stroke:#c9a08a; stroke-width:1.2; stroke-linecap:round; }
 .rp-prostate{ fill:#d9a7a0; stroke:#b98a7a; stroke-width:.6; }
 .rp-dot{ stroke:#ffffffa0; stroke-width:.3; }
+.rp-dom.rp-cl{ fill:#f2c94c; stroke:#c99a1e; }
+.rp-egg{ fill:#fff6e0; stroke:#c9a06a; stroke-width:.5; }
+.rp-blood{ fill:#b3243a; }
 #s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo{ opacity:.28; }
 #s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
 #s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
@@ -2347,6 +2364,38 @@ figure.ill svg{ display:block; width:100%; height:auto; }
     "reproductive": {
       "name": "Reproductive system",
       "blurb": "The hypothalamus, the pituitary and the ovaries or testes: hormone pulses and feedback",
+      "cycle": {
+        "period": {
+          "ms": "Day 1 is the first day of a period. The thick lining of the womb, built up last month, comes away with some blood over about 3 to 7 days. At the same time the brain is already starting the next cycle: it sends out a little more FSH, which wakes up a new group of follicles in the ovaries.",
+          "hs": "When the last cycle’s corpus luteum stops working, progesterone and oestradiol fall. Without progesterone the spiral arteries of the lining clamp down, and its outer layer is shed: a period, usually lasting 3–7 days and losing on average about 30–40 mL of blood. With the brakes off, FSH rises a little and recruits a new group of follicles, and the core temperature drops back by about 0.3 °C.",
+          "college": "The luteal–follicular transition: as oestradiol, progesterone and inhibin A fall, negative feedback lifts, GnRH pulses speed up from about every 3–4 hours late in the luteal phase to about every 90 minutes, and FSH rises for a few days. This intercycle FSH rise rescues a cohort of small antral follicles (about 2–5 mm) from atresia, and their inhibin B peaks a day later (about 85 ng/L; Groome et al. 1996). Progesterone withdrawal releases prostaglandins in the lining; prostaglandin F2α also makes the womb’s muscle contract, which causes period pain.",
+          "phd": "Menstruation is an inflammatory event: progesterone withdrawal raises COX-2 and prostaglandin synthesis, chemokines recruit neutrophils and macrophages, and matrix metalloproteinases digest the functional layer while the spiral arterioles constrict. NSAIDs lessen both the pain and the blood loss by blocking prostaglandin synthesis. The basal layer is not shed and regrows the lining. In the UK, heavy menstrual bleeding is defined by its effect on a woman’s quality of life rather than by a volume; research studies used more than 80 mL per cycle. Key sources: Groome et al. 1996; Guyton & Hall 14th ed.; Endotext."
+        },
+        "follicular": {
+          "ms": "In the first half of the cycle one follicle in an ovary grows faster than the others. It makes the hormone oestradiol, which makes the lining of the womb grow thicker again. The other follicles of the group stop growing and fade away.",
+          "hs": "FSH makes the recruited follicles grow, and the one with the most FSH receptors takes the lead (the dominant follicle): about 10 mm across by day 8 and 18–20 mm before ovulation. Its oestradiol rises from about 150 to over 900 pmol/L and thickens the lining (the proliferative phase), from about 4 mm after the period to about 10 mm. Oestradiol and inhibin B also hold FSH down, so the smaller follicles starve. LH pulses come faster, from about every 94 minutes to every 71.",
+          "college": "Two cells, two gonadotropins: LH drives the theca cells to make androgens, which FSH-primed granulosa cells aromatise to oestradiol. As FSH falls under negative feedback, only the dominant follicle, with the most FSH receptors and the first LH receptors on its granulosa cells, keeps growing (the FSH window). Filicori et al. (1986) found the LH interpulse interval fell from 94 min early in the follicular phase to 71 min late in it, and that sleep slows the pulses early in the phase. Inhibin B falls through the phase as the cohort dwindles.",
+          "phd": "The follicular phase is the variable part of the cycle: its length sets the cycle’s length, while the luteal phase stays near 14 days. Selection depends on falling FSH and on local amplifiers: IGF signalling, aromatase induction and AMH falling in the growing follicle. Oestradiol’s rise is exponential over the last 4–5 days, which is what the hypothalamus reads as the signal to surge. Reference ranges vary widely between women and between cycles, so values are best interpreted against the day of the LH peak (Stricker et al. 2006). Key sources: Filicori et al. 1986; Stricker et al. 2006; Endotext."
+        },
+        "surge": {
+          "ms": "Around the middle of the cycle the brain suddenly sends out a big burst of LH. About a day and a half after it starts, the biggest follicle bursts and lets its egg go. This is ovulation. The egg is caught by the end of a tube and starts moving towards the womb.",
+          "hs": "Once oestradiol has stayed high for about two days, its feedback flips from negative to positive: instead of holding LH back it makes the pituitary release a surge, raising LH from about 9 to about 40 IU/L. The surge restarts the egg’s meiosis, loosens the follicle wall, and about 36 hours after it begins the follicle ruptures (ovulation, around day 14). An egg lives for about a day, so a pregnancy is most likely from sex in the five days before ovulation, when sperm can wait in the tubes.",
+          "college": "Positive feedback needs oestradiol above about 700 pmol/L for about 2 days. It acts on kisspeptin neurons that drive a GnRH surge (in rodents those of the anteroventral periventricular nucleus; in humans the preoptic area is thought to play this part), and it makes the gonadotrophs more sensitive to GnRH. The surge lasts about 48 hours; FSH rises with it. A little progesterone from the luteinising follicle helps to time and end it. Inhibin B peaks briefly about two days after the LH peak (Groome et al. 1996). Urine LH kits detect the surge about a day before ovulation.",
+          "phd": "The LH surge induces the granulosa cells to make progesterone and prostaglandins, the cumulus to expand, the oocyte to resume meiosis to metaphase II, and proteases to thin the follicle apex; blocking prostaglandin synthesis can delay rupture (luteinised unruptured follicle). In humans the surge is driven both at the pituitary and by hypothalamic kisspeptin neurons: women without GnRH of their own, given GnRH pulses at a fixed rate, can still have a surge and ovulate, so the pituitary’s own response to oestradiol can be enough. Key sources: Guyton & Hall 14th ed.; Boron & Boulpaep 3rd ed.; Endotext."
+        },
+        "luteal": {
+          "ms": "After the egg is released, the empty follicle turns into a small yellow gland called the corpus luteum. It makes the hormone progesterone, which gets the lining of the womb ready for a baby. Progesterone also makes the body a little warmer and makes you breathe a little more.",
+          "hs": "The corpus luteum makes progesterone, which climbs from below 3 to about 30–60 nmol/L by day 21 (a level above about 30 on day 21 shows that ovulation happened). Progesterone stops the lining’s growth and makes its glands secrete (the secretory phase). It also raises the core temperature by about 0.3–0.5 °C and stimulates breathing, so PaCO₂ falls a little. With oestradiol and inhibin A it slows GnRH pulses, so LH and FSH stay low.",
+          "college": "Progesterone slows GnRH pulses through the hypothalamus’s KNDy neurons (via dynorphin), from about every 103 minutes early in the luteal phase to every 3–4 hours by its end (Filicori et al. 1986), while each LH pulse gets bigger. Inhibin A from the corpus luteum peaks mid-luteal and, with oestradiol, holds FSH down. Progesterone raises the thermoregulatory set point in the hypothalamus, so the body defends a temperature about 0.3–0.5 °C higher, and sensitises the respiratory centre to CO₂, lowering PaCO₂ by a few mmHg.",
+          "phd": "The corpus luteum depends on LH pulses: if a pregnancy starts, hCG from the trophoblast rescues it by acting on the same receptor, until the placenta takes over progesterone production at about 7–9 weeks. Luteal-phase progesterone opens the window of implantation (about days 20–24), when the lining expresses the adhesion molecules and receptivity genes an embryo needs. The rise in temperature and ventilation is a progesterone effect: synthetic progestogens reproduce it. Key sources: Filicori et al. 1986; Groome et al. 1996; Guyton & Hall 14th ed."
+        },
+        "late": {
+          "ms": "If no egg has been fertilised, the corpus luteum shrinks after about two weeks. Its hormones fall, and the lining of the womb can no longer hold on. A new period starts, and with it the next cycle.",
+          "hs": "Without a pregnancy, the corpus luteum lives about 14 days and then breaks down (luteolysis). Progesterone and oestradiol fall from about day 24, the core temperature drops, and the lining starts to break down. Some women notice premenstrual symptoms such as tender breasts, bloating or mood changes in these days. As the feedback lifts, FSH begins to rise again for the next cycle.",
+          "college": "In humans luteolysis is not driven by the womb (as it is in sheep by prostaglandin F2α) but by the corpus luteum itself, as LH support fails: LH pulses are slowest now, about every 216 minutes (Filicori et al. 1986). Without hCG, steroid production falls; progesterone withdrawal then sets off the period. The fall in oestradiol, progesterone and inhibin A releases FSH, starting the intercycle FSH rise that recruits the next cohort.",
+          "phd": "Premenstrual dysphoric disorder appears to reflect an abnormal brain response to normal changes in the steroid levels rather than abnormal levels, possibly through allopregnanolone acting on GABA-A receptors; it improves when ovulation is suppressed. The luteal phase is fairly constant at about 14 days, so ovulation is dated from the next period backwards, not from the last one forwards. Key sources: Filicori et al. 1986; Endotext; Guyton & Hall 14th ed."
+        }
+      },
       "phases": {
         "sleep": {
           "ms": "While you sleep, a small group of nerve cells deep in the brain keeps sending out a chemical signal in short bursts, about once every hour or two. Each burst tells the pituitary gland, just below it, to send two messenger hormones into the blood. They travel to the ovaries or testes. In men, testosterone rises through the night and is highest when they wake up.",
@@ -4782,6 +4831,17 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "ghrelin": { "def": "A hormone from the empty stomach that makes you hungry.", "match": ["ghrelin"] },
   "ERα": { "def": "Oestrogen receptor alpha: the main receptor through which oestradiol switches genes on, in the womb and in the brain.", "match": ["ERα", "oestrogen receptor α"] },
   "hCG": { "def": "Human chorionic gonadotropin: a hormone like LH from the early placenta that keeps the corpus luteum making progesterone. Pregnancy tests detect it.", "match": ["hCG"] },
+  "luteolysis": { "def": "The breakdown of the corpus luteum about 14 days after ovulation when no pregnancy has started, so progesterone falls and a period follows.", "match": ["luteolysis"] },
+  "secretory phase": { "def": "The part of the menstrual cycle after ovulation, when progesterone makes the glands of the womb’s lining secrete, ready for an embryo.", "match": ["secretory phase"] },
+  "prostaglandins": { "def": "Short-lived signalling lipids made in most tissues. In the womb they make the muscle contract and help shed the lining in a period.", "match": ["prostaglandins", "prostaglandin F2α"] },
+  "NSAIDs": { "def": "Non-steroidal anti-inflammatory drugs, such as ibuprofen: painkillers that block the enzymes (COX-1 and COX-2) that make prostaglandins.", "match": ["NSAIDs", "NSAID", "COX-2"] },
+  "PaCO₂": { "def": "The pressure of carbon dioxide in arterial blood, normally about 5.3 kPa (40 mmHg). Breathing more lowers it.", "match": ["PaCO₂"] },
+  "meiosis": { "def": "The cell division that halves the number of chromosomes to make eggs and sperm. An egg pauses partway through it until the LH surge.", "match": ["meiosis"] },
+  "trophoblast": { "def": "The outer layer of cells of an early embryo, which burrows into the womb’s lining, makes hCG and becomes part of the placenta.", "match": ["trophoblast"] },
+  "window of implantation": { "def": "The few days of the luteal phase, about days 20–24, when the lining of the womb can accept an embryo.", "match": ["window of implantation"] },
+  "premenstrual dysphoric disorder": { "def": "Severe mood symptoms, such as irritability, low mood and anxiety, in the days before a period, easing once it starts.", "match": ["premenstrual dysphoric disorder"] },
+  "antral follicle": { "def": "A growing ovarian follicle with a fluid-filled space (the antrum), large enough to see on ultrasound, from about 2 mm across.", "match": ["antral follicles", "antral follicle"] },
+  "set point": { "def": "The value a control system holds a variable at, like the temperature on a thermostat. The hypothalamus sets the body’s core temperature.", "match": ["thermoregulatory set point", "set point"] },
   "glycoprotein": { "def": "A protein with sugar chains attached. LH, FSH, TSH and hCG are glycoprotein hormones.", "match": ["glycoproteins", "glycoprotein"] },
   "activin": { "def": "A protein from the pituitary and gonads that boosts FSH. Follistatin binds it and blocks it.", "match": ["activin", "follistatin"] },
   "ventral premammillary nucleus": { "def": "A small group of hypothalamic neurons that sense leptin and pass the signal on towards the GnRH neurons.", "match": ["ventral premammillary nucleus"] }
@@ -6050,7 +6110,7 @@ const SYSTEMS = [
              ["#9fc9e8", "Water evaporating from the skin"], ["#f08a3c", "Heat radiating away (infrared)"], ["#d9b44a", "Heat carried off by the air (convection)"]] },
   { id: "reproductive", short: "Reproductive", color: "#c2569a",
     legend: [["#c46aa8", "GnRH pulses from the hypothalamus"], ["#e08a3a", "LH from the pituitary"], ["#3f8fd0", "FSH from the pituitary"],
-             ["#d9579a", "Oestradiol from the ovary (female)"], ["#3a6fb0", "Testosterone from the testis (male)"], ["#8a8f9a", "Inhibin B: holds FSH back"]] }
+             ["#d9579a", "Oestradiol from the ovary (female)"], ["#d9a521", "Progesterone from the corpus luteum (female, after ovulation)"], ["#3a6fb0", "Testosterone from the testis (male)"], ["#8a8f9a", "Inhibins: hold FSH back"]] }
 ];
 const SYSTEM_BY_ID = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 /* which systems each organ topic belongs to (shown as "Part of" chips) */
@@ -6179,6 +6239,13 @@ const STRINGS = {
   biteLede: "Follow one nutrient from a bite of food: chewed, swallowed, churned, broken down, absorbed and delivered. Digestion is slow, so time is sped up: seconds in the mouth, hours in the stomach and small intestine, a day or more in the colon. The day clock really moves, so watch blood sugar rise after the meal and night fall while the fibre is still on its way.",
   sexShow: "Show",
   sexName: { f: "Female: ovaries and womb", m: "Male: testes" },
+  cycleTitle: "Day of the cycle",
+  cycleDay: d => `Day ${d}`,
+  cyclePlay: "Play the cycle",
+  cyclePause: "Pause the cycle",
+  cyclePhase: { period: "The period", follicular: "Follicular phase", surge: "The LH surge and ovulation", luteal: "Luteal phase", late: "Late luteal phase" },
+  cycleChart: "LH, FSH, oestradiol and progesterone through a 28-day cycle, each drawn against its own peak, with a line at the chosen day",
+  cycleRead: c => `LH ${c.lh.toFixed(c.lh < 10 ? 1 : 0)} IU/L · FSH ${c.fsh.toFixed(1)} IU/L · oestradiol ${Math.round(c.oestradiol)} pmol/L · progesterone ${c.progesterone.toFixed(c.progesterone < 10 ? 1 : 0)} nmol/L · lining ${c.lining.toFixed(0)} mm · core +${(.35 * c.luteal).toFixed(2)} °C`,
   biteHint: "Tip: with the digestive system live, tap the mouth, the stomach, the gallbladder, the gut or a moving dot to start a ride.",
   biteJourneys: "Pick a nutrient",
   anotherBite: "Another nutrient",
@@ -6383,6 +6450,43 @@ function sampleKF(kf, h){
   const t = tb > ta ? clamp((h - ta) / (tb - ta)) : 0;
   return lerp(a[1], b[1], smooth(t));
 }
+/* the menstrual cycle, day by day (a 28-day cycle; day 1 is the first day of the period,
+   the LH surge peaks on day 13 and the egg is released on day 14). Columns: day, LH and FSH
+   (IU/L), oestradiol (pmol/L), progesterone (nmol/L), inhibin B and inhibin A (ng/L), the
+   lining's thickness (mm, on ultrasound), the diameter of the dominant follicle, or from
+   day 15 of the corpus luteum (mm), and the interval between LH pulses (min, awake).
+   Typical values within the daily reference ranges (Stricker et al. 2006), inhibin B
+   peaking early in the follicular phase (~85 ng/L) and two days after the LH peak (~134),
+   below 20 in the luteal phase, and inhibin A highest mid-luteal (Groome et al. 1996),
+   and the pulse intervals by phase (Filicori et al. 1986: 94 min early follicular,
+   71 late follicular, 103 early luteal, 216 late luteal; ~150 mid-luteal is in between)
+   and the lining on ultrasound (about 4 mm after the period, ~10 mm near ovulation, up to
+   ~14 mm in the luteal phase). Day 8 is the body's own day: its row is the old fixed values. */
+const CYCLE = [
+  [1, 5.5, 7, 130, 1.5, 50, 8, 8, 5, 94], [3, 5, 7.5, 150, 1, 85, 6, 4, 7, 94], [5, 5, 6.5, 180, 1, 80, 6, 4, 9, 94],
+  [8, 5, 5, 250, 1, 65, 8, 6, 11, 90], [10, 6, 4.5, 400, 1, 55, 12, 8, 14, 80], [12, 9, 5, 950, 1.5, 45, 20, 10, 18, 71],
+  [13, 40, 12, 850, 2.5, 60, 35, 10.5, 20, 68], [14, 25, 11, 500, 4, 100, 40, 11, 20, 75], [15, 10, 6, 350, 10, 130, 35, 11, 16, 90],
+  [17, 6, 4, 400, 25, 25, 45, 12, 19, 103], [21, 5, 3, 550, 45, 15, 60, 13, 22, 152], [24, 4, 3, 400, 30, 15, 45, 13, 20, 180],
+  [26, 3.5, 4, 220, 12, 18, 20, 12, 15, 216], [28, 4.5, 6, 140, 3, 30, 10, 11, 10, 150]
+];
+const CYCLE_KEYS = ["lh", "fsh", "oestradiol", "progesterone", "inhibinB", "inhibinA", "lining", "follicle", "pulse"];
+/* the cycle day the body shows (store.cycleDay, 1 to just under 29) and whether it is drawn as female (store.sex) */
+let cycleNow = { day: 8, female: true };
+/* the cycle's values on a day, straight lines between the rows, wrapping from day 28 back to day 1;
+   phase: "period" (days 1–5), "follicular", "surge" (days 12.5–14, with ovulation on day 14), "luteal" or "late" (days 25–28) */
+function cycleAt(day){
+  const d = ((day - 1) % 28 + 28) % 28 + 1, n = CYCLE.length;
+  let i = n - 1;
+  for (let j = 0; j < n - 1; j++) if (d >= CYCLE[j][0] && d < CYCLE[j + 1][0]){ i = j; break; }
+  const a = CYCLE[i], b = i === n - 1 ? CYCLE[0] : CYCLE[i + 1], span = i === n - 1 ? 29 - a[0] : b[0] - a[0], u = (d - a[0]) / span;
+  const out = { day: d };
+  CYCLE_KEYS.forEach((k, j) => { out[k] = lerp(a[j + 1], b[j + 1], u); });
+  out.ovulated = d >= 14 && d < 28.5;
+  out.phase = d < 6 ? "period" : d < 12.5 ? "follicular" : d < 15 ? "surge" : d < 25 ? "luteal" : "late";
+  /* progesterone's effects (warmer core, more breathing) rise once it passes ~3 nmol/L and are full above ~20 */
+  out.luteal = clamp((out.progesterone - 3) / 17);
+  return out;
+}
 const Physio = {
   at(h){
     const out = {};
@@ -6431,6 +6535,10 @@ const Physio = {
        jog below the respiratory compensation point, ventilation matches CO₂ output and
        PaCO₂ stays near 40; CO₂ output = RQ × O₂ uptake */
     out.paco2 = 40 + 4 * clamp(1 - out.awake) + 1.5 * sl.rem;
+    /* in the luteal phase progesterone drives breathing: PaCO₂ about 2.5 mmHg (0.3 kPa) lower,
+       with a bigger tidal volume carrying the extra ventilation (female only; nothing on day 8) */
+    const cyc = cycleAt(cycleNow.day), lut = cycleNow.female ? cyc.luteal : 0;
+    if (lut){ const pc = out.paco2; out.paco2 -= 2.5 * lut; out.tidalVol *= pc / out.paco2; out.ve *= pc / out.paco2; }
     out.pao2 = 150 - out.paco2 / .8 - 6;                        /* alveolar gas equation − A–a gradient */
     out.pvo2 = hillPO2(out.svo2);
     out.rq = .8 + .15 * out.muscle;
@@ -6499,22 +6607,33 @@ const Physio = {
     out.heatConv = dry * (1 - radShare);
     out.heatEvap = (out.tewl + 1000 * out.sweatRate) * 2.426 / 3.6;
     out.goose = clamp((33.6 - out.skinTemp) / .8) * clamp((36.7 - out.coreTemp) / .2) * out.awake;
-    /* reproductive (HPG) axis. The body isn't sexed: the female channels are for day 8
-       of a 28-day cycle (mid-follicular: one dominant follicle, the lining growing), the
-       male ones for a young man. Each LH pulse marks a GnRH pulse: about every 90 min
-       awake in the female, slowing to about every 2 h asleep (×1.4, as in the early
-       follicular phase; the close-up slows its pulses by the same factor); about every
-       2 h day and night in the male. Mean LH ~5 and FSH ~5 IU/L, oestradiol ~250 pmol/L
-       and progesterone ~1 nmol/L (follicular); testosterone ~20 nmol/L at its morning
-       peak (PHYSIO.testosterone). In the run, sympathetic constriction slows the pelvic
-       blood (relative flow, 1 − 0.45 × muscle, as in the close-up). */
-    out.cycleDay = 8;
-    out.lhPulseF = 90 * (1 + .4 * clamp(1 - out.awake));
+    /* reproductive (HPG) axis. The body isn't sexed: the female channels follow the cycle
+       day chosen in the reproductive system's card (store.cycleDay, day 8 by default:
+       mid-follicular, one dominant follicle, the lining growing; see CYCLE), the male ones
+       a young man. Each LH pulse marks a GnRH pulse: about every 90 min awake on day 8,
+       faster before ovulation and slower in the luteal phase (CYCLE's last column). In the
+       follicular and early luteal phases sleep slows them by about ×1.4 (the close-up slows
+       its pulses by the same factor); from day 19 on sleep makes no difference here
+       (Filicori et al. 1986 found the slowing in the early follicular and early luteal phases). About every 2 h day
+       and night in the male. Testosterone ~20 nmol/L at its morning peak
+       (PHYSIO.testosterone). In the luteal phase progesterone raises the set point of the
+       core temperature by about 0.35 °C (0.3–0.5 °C; the heat flows above are worked out
+       for the set point, so they don't change). In the run, sympathetic constriction slows
+       the pelvic blood (relative flow, 1 − 0.45 × muscle, as in the close-up). */
+    out.cycleDay = cyc.day;
+    out.cyclePhase = cyc.phase;
+    out.lhPulseF = cyc.pulse * (1 + .4 * clamp(1 - out.awake) * clamp((19 - cyc.day) / 2));
     out.lhPulseM = 120;
-    out.lh = 5;
-    out.fsh = 5;
-    out.oestradiol = 250;
-    out.progesterone = 1;
+    out.lh = cyc.lh;
+    out.fsh = cyc.fsh;
+    out.oestradiol = cyc.oestradiol;
+    out.progesterone = cyc.progesterone;
+    out.inhibinA = cyc.inhibinA;
+    out.inhibinB = cyc.inhibinB;
+    out.lining = cyc.lining;
+    out.follicle = cyc.follicle;
+    out.ovulated = cyc.ovulated;
+    out.coreTemp += .35 * lut;
     out.testosteroneNmol = 20 * out.testosterone;
     out.pelvicFlow = 1 - .45 * clamp(out.muscle);
     return out;
@@ -6541,6 +6660,10 @@ const savedLevel = LEVEL_INDEX[URLP.get("level")] !== undefined ? URLP.get("leve
 /* which reproductive organs the close-up shows: "f" (ovaries and womb) or "m" (testes) */
 const SEXES = ["f", "m"];
 const savedSex = SEXES.includes(URLP.get("sex")) ? URLP.get("sex") : storage.get("humanphysiology.sex");
+/* the day of the menstrual cycle the female channels follow (?day=1–28; day 8 unless the link says otherwise) */
+const urlDay = parseFloat(URLP.get("day"));
+const wrapDay = d => ((d - 1) % 28 + 28) % 28 + 1;
+const CYCLE_SECS = 1.5;  /* the cycle's time-lapse: seconds per day (a 28-day cycle in 42 s) */
 function loadSystems(){
   const shown = { circulatory: true, nervous: false, endocrine: false, respiratory: false, digestive: false, urinary: false, immune: false, musculoskeletal: false, integumentary: false, reproductive: false };
   let live = "circulatory";
@@ -6563,6 +6686,8 @@ const store = createStore({
   hour: Number.isFinite(urlHour) ? wrapH(urlHour) : now.getHours() + now.getMinutes() / 60,
   level: LEVEL_INDEX[savedLevel] !== undefined ? savedLevel : "hs",
   sex: SEXES.includes(savedSex) ? savedSex : "f",
+  cycleDay: Number.isFinite(urlDay) ? wrapDay(urlDay) : 8, /* the day of the cycle shown, 1 to just under 29 */
+  cyclePlaying: false, /* the cycle's time-lapse is running (one day every CYCLE_SECS seconds) */
   topic: CONTENT.topics[URLP.get("topic")] ? URLP.get("topic") : null,
   playing: URLP.get("play") === "1" && !reducedMotion,
   follow: null,     /* index of the red cell the camera follows, or null */
@@ -6586,6 +6711,7 @@ const store = createStore({
   ridePaused: false, /* the ride (and the whole body with it) is frozen so you can read */
   ...loadSystems()
 });
+cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
 /* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step or heat)? */
 const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null;
 /* System switches. Switching a system on makes it live; switching off the
@@ -7755,13 +7881,16 @@ const Scene = (() => {
   const rpDown = (sx, i) => RP_TRUNK_DOWN + RP_BRANCH_DOWN[sx][i], rpUp = (sx, i) => RP_BRANCH_UP[sx][i] + RP_TRUNK_UP;
   function reproLayer(){
     const tracks = sx => [0, 1].map(i => `<path d="${mapD(rpDown(sx, i))}" class="rp-track rp-down" data-sx="${sx}" data-i="${i}"/><path d="${mapD(rpUp(sx, i))}" class="rp-track rp-up" data-sx="${sx}" data-i="${i}"/>`).join("");
-    const minus = ([x, y]) => `<g class="rp-fb" opacity=".25"><circle cx="${x}" cy="${y}" r="4.2"/><path d="M${x - 2.2} ${y} H${x + 2.2}"/></g>`;
+    /* each sign is a "−"; its upright bar shows during the LH surge, when the feedback turns positive */
+    const minus = ([x, y]) => `<g class="rp-fb" opacity=".25"><circle cx="${x}" cy="${y}" r="4.2"/><path d="M${x - 2.2} ${y} H${x + 2.2}"/><path d="M${x} ${y - 2.2} V${y + 2.2}" class="rp-plus" style="display:none"/></g>`;
     const P = (x, y) => bodyPt(x, y).map(f1);
     const f = `<g class="rp-sex" data-sx="f">${tracks("f")}${RP_TUBES.map(d => `<path d="${d}" class="rp-tube"/>`).join("")}
-      <path d="${RP_UTERUS}" class="rp-uterus"/><path d="${RP_LINING}" class="rp-lining"/>
+      <clipPath id="rp-wombClip"><path d="${RP_UTERUS}"/></clipPath>
+      <path d="${RP_UTERUS}" class="rp-uterus"/><g clip-path="url(#rp-wombClip)"><path d="${RP_LINING}" class="rp-lining"/></g>
       ${RP_GONADS.f.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="4.6" class="rp-ovary"/>`).join("")}
       ${RP_SMALL_FOLL.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" class="rp-foll"/>`).join("")}
-      <circle cx="${RP_DOM_FOLL[0]}" cy="${RP_DOM_FOLL[1]}" r="2.6" class="rp-foll rp-dom"/></g>`;
+      <circle cx="${RP_DOM_FOLL[0]}" cy="${RP_DOM_FOLL[1]}" r="2.6" class="rp-foll rp-dom"/>
+      <circle r="1.1" class="rp-egg" opacity="0"/>${[0, 1, 2].map(() => `<circle r="1" class="rp-blood" opacity="0"/>`).join("")}</g>`;
     const [sx0, sy0] = P(600, 630), [px, py] = P(...RP_PROSTATE);
     const m = `<g class="rp-sex" data-sx="m" style="display:none"><ellipse cx="${sx0}" cy="${sy0}" rx="19" ry="12" class="rp-scrotum"/>${tracks("m")}
       ${RP_VAS.map(d => `<path d="${mapD(d)}" class="rp-vas"/>`).join("")}<circle cx="${px}" cy="${py}" r="5.5" class="rp-prostate"/>
@@ -8016,21 +8145,29 @@ const Scene = (() => {
    90 min in life is 6 s here (PHYSIO's lhPulseF / lhPulseM, ÷15 to seconds); the
    female's slow in sleep. In the run the pelvic blood slows (pelvicFlow) while the
    faster heart carries the hormones round the trunk sooner. Which gonads are drawn
-   follows store.sex. Runs only while the system is live.
+   follows store.sex. In the female everything follows the cycle day (store.cycleDay,
+   see CYCLE): more LH and FSH per pulse as they rise (the surge sends a flood of LH),
+   oestradiol, progesterone (gold, from the corpus luteum) and inhibin riding back in
+   proportion to their levels, the dominant follicle growing and, after ovulation,
+   turning into the yellow corpus luteum, the egg moving down the tube for four days,
+   the lining thickening and, in the period, shed as drops of blood. During the surge
+   the "−" signs turn to "+": the feedback is positive. Runs only while the system is live.
    ========================================================================= */
 const Repro = (() => {
-  const NP = 120, pool = [], acc = { st: 0, inh: 0 }, flash = { hypo: 0, pit: 0, fb: 0, gon: 0 };
-  const COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", e2: "#d9579a", t: "#3a6fb0", inh: "#8a8f9a" };
+  const NP = 160, pool = [], acc = { st: 0, p4: 0, inh: 0 }, flash = { hypo: 0, pit: 0, fb: 0, gon: 0 };
+  const COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", e2: "#d9579a", p4: "#d9a521", t: "#3a6fb0", inh: "#8a8f9a" };
   const tracks = { f: { down: [], up: [] }, m: { down: [], up: [] } }, groups = {};
-  let stalk = null, hypo = null, fb = [], dom = null, testes = [], sex = "", pt = 0, q = [], still = "";
+  let stalk = null, hypo = null, fb = [], plus = [], dom = null, testes = [], lining = null, egg = null, tube = null, blood = [], sex = "", pt = 0, q = [], still = "", bt = 0;
   function init(){
     const g = Scene.svg.querySelector("#s-repro");
     g.querySelectorAll(".rp-sex").forEach(e => groups[e.dataset.sx] = e);
     g.querySelectorAll(".rp-track").forEach(e => { tracks[e.dataset.sx][e.classList.contains("rp-down") ? "down" : "up"][+e.dataset.i] = { e, L: e.getTotalLength() }; });
     const st = g.querySelector(".rp-portal");
     stalk = { e: st, L: st.getTotalLength() };
-    hypo = g.querySelector(".rp-hypo"); fb = [...g.querySelectorAll(".rp-fb")];
+    hypo = g.querySelector(".rp-hypo"); fb = [...g.querySelectorAll(".rp-fb")]; plus = [...g.querySelectorAll(".rp-plus")];
     dom = g.querySelector(".rp-dom"); testes = [...g.querySelectorAll(".rp-testis")];
+    lining = g.querySelector(".rp-lining"); egg = g.querySelector(".rp-egg"); blood = [...g.querySelectorAll(".rp-blood")];
+    const tb = g.querySelectorAll(".rp-tube")[1]; tube = { e: tb, L: tb.getTotalLength() };
     for (let i = 0; i < NP; i++) pool.push({ c: el("circle", { r: 1.5, class: "rp-dot", opacity: 0 }, Scene.refs.reproDots), on: false });
   }
   function clear(){ for (const d of pool) if (d.on){ d.on = false; d.c.setAttribute("opacity", 0); } }
@@ -8045,12 +8182,44 @@ const Repro = (() => {
     Object.assign(d, { on: true, tr, s: 0, kind });
     d.c.setAttribute("fill", col); d.c.setAttribute("r", r);
   }
-  /* glows: the hypothalamus with each pulse, the "−" signs as feedback arrives, the gonad as LH and FSH arrive */
+  /* glows: the hypothalamus with each pulse, the "−" signs as feedback arrives, the gonad as LH and FSH arrive;
+     and, in the female, the day of the cycle: the follicle or corpus luteum, the egg in the tube, the lining */
   function paint(p){
     hypo.setAttribute("opacity", f1((.35 + .65 * flash.hypo) * 100) / 100);
     fb.forEach(e => e.setAttribute("opacity", f1((.25 + .75 * flash.fb) * 100) / 100));
-    if (dom) dom.setAttribute("r", f1((2.6 + .6 * flash.gon) * 10) / 10);
+    const surge = sex === "f" && p.cyclePhase === "surge";
+    plus.forEach(e => e.style.display = surge ? "" : "none");
+    if (dom){
+      /* 11 mm on day 8 is the old fixed r = 2.6 */
+      dom.setAttribute("r", f1((1 + p.follicle / 7 + .6 * flash.gon) * 10) / 10);
+      dom.classList.toggle("rp-cl", !!p.ovulated);
+    }
+    if (egg){
+      /* released on day 14 and drawn down the tube for four days, the time it takes to reach the womb
+         (an egg that isn't fertilised dies within about a day, but its remains travel on) */
+      const e = p.cycleDay - 14, on = e >= 0 && e < 4;
+      egg.setAttribute("opacity", on ? 1 : 0);
+      if (on){ const q2 = tube.e.getPointAtLength(tube.L * (1 - e / 4)); egg.setAttribute("cx", f1(q2.x)); egg.setAttribute("cy", f1(q2.y)); }
+    }
+    if (lining){
+      /* the lining fills more of the womb's cavity as it thickens (6 mm on day 8 is the path as drawn; 4 mm after the period,
+         13 mm mid-luteal), clipped to the womb */
+      const k = clamp(.7 + .05 * p.lining, .8, 1.35);
+      lining.setAttribute("transform", `translate(600 568) scale(${f1(k * 100) / 100}) translate(-600 -568)`);
+      lining.style.opacity = p.cyclePhase === "period" ? .9 : "";
+    }
     testes.forEach(e => e.setAttribute("opacity", f1((.7 + .2 * p.testosterone + .1 * flash.gon) * 100) / 100));
+  }
+  /* the period: drops of blood leave through the cervix (days 1–5, fewer as it ends) */
+  function bleed(dt, p){
+    const on = sex === "f" && p.cyclePhase === "period", n = on ? (p.cycleDay < 3.5 ? 3 : p.cycleDay < 5 ? 2 : 1) : 0;
+    bt = (bt + dt) % 1.6;
+    blood.forEach((c, i) => {
+      if (i >= n){ c.setAttribute("opacity", 0); return; }
+      const u = (bt / 1.6 + i / 3) % 1;
+      c.setAttribute("cx", f1(600 + (i - 1) * .8)); c.setAttribute("cy", f1(598 + 16 * u));
+      c.setAttribute("opacity", f1(Math.min(1, 4 * (1 - u)) * 100) / 100);
+    });
   }
   function tick(dt, p, sx){
     setSex(sx);
@@ -8061,14 +8230,18 @@ const Repro = (() => {
     /* the pituitary answers the pulse a moment later */
     if (pt >= .7 && prev < .7){
       flash.pit = 1;
-      const nLH = 4, nFSH = male ? 2 : 3;
+      /* in the female more of each as LH and FSH rise with the cycle (4 and 3 on day 8; the surge sends a flood of LH) */
+      const nLH = male ? 4 : Math.round(clamp(4 * Math.sqrt(p.lh / 5), 2, 12)), nFSH = male ? 2 : Math.round(clamp(3 * Math.sqrt(p.fsh / 5), 2, 5));
       for (let i = 0; i < nLH + nFSH; i++) q.push({ t: i * .18, tr: tr.down[i % 2], col: i < nLH ? COL.lh : COL.fsh, r: 1.7, kind: "down" });
     }
     q = q.filter(x => { x.t -= dt; if (x.t > 0) return true; launch(x.tr, x.col, x.r, x.kind); return false; });
     /* the sex steroid and inhibin B ride back to the brain, steadily */
-    acc.st += dt * 1.3 * (male ? p.testosterone : .8) * p.pelvicFlow;
+    acc.st += dt * 1.3 * (male ? p.testosterone : .8 * Math.pow(p.oestradiol / 250, .7)) * p.pelvicFlow;
     while (acc.st >= 1){ acc.st--; launch(tr.up[male ? (Math.random() < .5 ? 0 : 1) : (Math.random() < .8 ? 1 : 0)], male ? COL.t : COL.e2, 1.6, "up"); }
-    acc.inh += dt * .35 * p.pelvicFlow;
+    /* progesterone from the corpus luteum (the dominant follicle's side), from about 3 nmol/L */
+    if (!male) acc.p4 += dt * 1.2 * clamp((p.progesterone - 2) / 40) * p.pelvicFlow;
+    while (acc.p4 >= 1){ acc.p4--; launch(tr.up[Math.random() < .85 ? 1 : 0], COL.p4, 1.6, "up"); }
+    acc.inh += dt * .35 * (male ? 1 : (p.inhibinA + p.inhibinB) / 73) * p.pelvicFlow;
     while (acc.inh >= 1){ acc.inh--; launch(tr.up[Math.random() < .5 ? 0 : 1], COL.inh, 1.3, "up"); }
     const trunk = 60 * clamp(p.co / 5, .8, 2.5), pelvis = 45 * p.pelvicFlow;
     for (const d of pool){
@@ -8085,17 +8258,17 @@ const Repro = (() => {
       d.c.setAttribute("opacity", f1(Math.min(1, d.s / 6, (d.tr.L - d.s) / 6) * 100) / 100);
     }
     for (const k in flash) flash[k] *= Math.exp(-dt / .5);
-    paint(p);
+    paint(p); bleed(dt, p);
   }
   /* a still picture (reduced motion, or not live): the right gonads, no dots, no flashes */
   function setRates(p, sx){
     setSex(sx);
-    const k = `${sx}|${p.testosterone.toFixed(2)}`;
+    const k = `${sx}|${p.testosterone.toFixed(2)}|${p.cycleDay.toFixed(1)}`;
     if (k === still) return;
     still = k;
     clear(); q = [];
     for (const f in flash) flash[f] = 0;
-    paint(p);
+    paint(p); bleed(0, p);
   }
   return { init, tick, setRates, get pulse(){ return pt; } };
 })();
@@ -12734,6 +12907,51 @@ const Panel = (() => {
   }
   /* the Female / Male switch (store.sex), above the reproductive close-up and in the reproductive system's card */
   const sexPick = s => `<div class="sex-pick"><span>${esc(STRINGS.sexShow)}</span><div class="seg" role="radiogroup" aria-label="${esc(STRINGS.sexShow)}">${SEXES.map(x => `<button type="button" role="radio" data-sex="${x}" aria-checked="${s.sex === x}">${esc(STRINGS.sexName[x])}</button>`).join("")}</div></div>`;
+  /* the day of the cycle (store.cycleDay), in the reproductive system's card when the female is shown:
+     a slider, a time-lapse button, the four hormones through the cycle (each against its own peak)
+     with a line at the day, the day's values and a short text for its phase at the reading level */
+  const CY_W = 280, CY_H = 84, CY_SERIES = [["lh", "#e08a3a", "LH"], ["fsh", "#3f8fd0", "FSH"], ["oestradiol", "#d9579a", "Oestradiol"], ["progesterone", "#d9a521", "Progesterone"]];
+  const cyX = d => 6 + (d - 1) / 28 * (CY_W - 12);
+  function cycleChart(){
+    const days = Array.from({ length: 113 }, (_, i) => 1 + i / 4), rows = days.map(cycleAt);
+    const lines = CY_SERIES.map(([k, c]) => { const top = Math.max(...rows.map(r => r[k]));
+      return `<path class="cy-line" stroke="${c}" d="M${rows.map((r, i) => `${f1(cyX(days[i]))} ${f1(CY_H - 12 - r[k] / top * (CY_H - 20))}`).join(" L")}"/>`; }).join("");
+    const ticks = [1, 7, 14, 21, 28].map(d => `<text class="cy-axis" x="${f1(cyX(d))}" y="${CY_H - 2}" text-anchor="middle">${d}</text>`).join("");
+    return `<svg viewBox="0 0 ${CY_W} ${CY_H}" role="img" aria-label="${esc(STRINGS.cycleChart)}"><rect class="cy-band" x="${f1(cyX(1))}" y="4" width="${f1(cyX(6) - cyX(1))}" height="${CY_H - 16}"/>${lines}${ticks}<line class="cy-now" y1="4" y2="${CY_H - 12}"/></svg>`;
+  }
+  function cycleBox(s){
+    if (s.sex !== "f") return "";
+    const key = CY_SERIES.map(([, c, l]) => `<li><i style="--c:${c}"></i>${esc(l)}</li>`).join("");
+    return `<div class="cycle-box" data-cycle>
+      <div class="cy-head"><b>${esc(STRINGS.cycleTitle)}</b><span data-cy-day></span><button type="button" class="chip" data-cy-play aria-pressed="false"></button></div>
+      <input type="range" min="1" max="28" step="1" aria-label="${esc(STRINGS.cycleTitle)}" data-cy-range>
+      ${cycleChart()}<ul class="cy-key">${key}</ul>
+      <p class="cy-read" data-cy-read></p><p class="cy-text" data-cy-text></p></div>`;
+  }
+  let cyLast = "";
+  function syncCycle(s){
+    const box = root.querySelector("[data-cycle]");
+    if (!box) return;
+    const c = cycleAt(s.cycleDay), d = Math.floor(c.day), text = CONTENT.systems.reproductive.cycle?.[c.phase];
+    box.querySelector(".cy-now").setAttribute("x1", f1(cyX(c.day))); box.querySelector(".cy-now").setAttribute("x2", f1(cyX(c.day)));
+    const k = `${d}|${c.phase}|${s.level}|${!!s.cyclePlaying}`;
+    if (k === cyLast && box.dataset.ready) return;
+    cyLast = k; box.dataset.ready = 1;
+    box.querySelector("[data-cy-day]").textContent = `${STRINGS.cycleDay(d)} · ${STRINGS.cyclePhase[c.phase]}`;
+    const r = box.querySelector("[data-cy-range]"); if (document.activeElement !== r || !s.cyclePlaying) r.value = d;
+    r.setAttribute("aria-valuetext", `${STRINGS.cycleDay(d)}, ${STRINGS.cyclePhase[c.phase]}`);
+    const b = box.querySelector("[data-cy-play]"); b.textContent = (s.cyclePlaying ? "❚❚ " : "▶ ") + (s.cyclePlaying ? STRINGS.cyclePause : STRINGS.cyclePlay); b.setAttribute("aria-pressed", !!s.cyclePlaying);
+    box.querySelector("[data-cy-read]").textContent = STRINGS.cycleRead(c);
+    const t = text && levelText(text, s.level);
+    box.querySelector("[data-cy-text]").innerHTML = t ? Glossary.linkify(t) : "";
+  }
+  function bindCycle(){
+    const box = root.querySelector("[data-cycle]");
+    if (!box) return;
+    box.querySelector("[data-cy-range]").addEventListener("input", e => store.set({ cycleDay: +e.target.value, cyclePlaying: false }));
+    box.querySelector("[data-cy-play]").addEventListener("click", () => store.set({ cyclePlaying: !store.get().cyclePlaying }));
+    syncCycle(store.get());
+  }
   /* the live system, explained for this part of the day at the reading level */
   function systemCard(s){
     const id = s.live;
@@ -12755,7 +12973,7 @@ const Panel = (() => {
         ${id === "immune" ? `<button type="button" class="chip primary follow-btn" data-infection="">${esc(STRINGS.followInfection)}</button>` : ""}
         ${id === "musculoskeletal" ? `<button type="button" class="chip primary follow-btn" data-step="">${esc(STRINGS.followStep)}</button>` : ""}
         ${id === "integumentary" ? `<button type="button" class="chip primary follow-btn" data-heat="">${esc(STRINGS.followHeat)}</button>` : ""}
-        ${id === "reproductive" ? sexPick(s) : ""}
+        ${id === "reproductive" ? sexPick(s) + cycleBox(s) : ""}
         <div class="reading">
           <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
           <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
@@ -12796,6 +13014,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+    cyLast = ""; bindCycle();
   }
 
   const pinned = { i: 0 }; /* marker whose label stays open after a click/tap, kept across re-renders */
@@ -13246,7 +13465,7 @@ const Panel = (() => {
               : riding ? `impulse:${s.impulse}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
                           : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
-    if (key === lastKey && !force) return;
+    if (key === lastKey && !force){ syncCycle(s); return; }
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
@@ -14226,6 +14445,13 @@ store.subscribe((s, prev) => {
   if (s.hour !== prev.hour){ Scene.update(s.hour); Vitals.update(Physio.at(s.hour), s.hour); }
   if (s.level !== prev.level) storage.set("humanphysiology.level", s.level);
   if (s.sex !== prev.sex) storage.set("humanphysiology.sex", s.sex);
+  /* the cycle day (and whether the female is shown) changes the body's female channels, its temperature and breathing */
+  if (s.cycleDay !== prev.cycleDay || s.sex !== prev.sex){
+    cycleNow = { day: s.cycleDay, female: s.sex === "f" };
+    Vitals.update(Physio.at(s.hour), s.hour);
+  }
+  /* the time-lapse runs only while the female reproductive system is live on the body */
+  if (s.cyclePlaying && (s.live !== "reproductive" || s.sex !== "f" || s.topic)) queueMicrotask(() => store.set({ cyclePlaying: false }));
   if (s.shown !== prev.shown || s.live !== prev.live){
     storage.set("humanphysiology.shown", JSON.stringify(s.shown)); storage.set("humanphysiology.live", s.live || "none");
     applySystems(s);
@@ -14295,6 +14521,7 @@ function bodyLink(){
   const s = store.get(), p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
   if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
+  if (!s.topic && s.live === "reproductive" && s.sex === "f" && Math.floor(s.cycleDay) !== 8) p.set("day", String(Math.floor(s.cycleDay)));
   p.set("shown", SYSTEMS.filter(x => s.shown[x.id]).map(x => x.id).join(",") || "none");
   p.set("live", s.live || "none");
   if (s.playing) p.set("play", "1");
@@ -14304,7 +14531,7 @@ function bodyState(){
   const s = store.get(), k = rideKind(s);
   let ride = null;
   if (k){ const p = rideEngines()[k].eng.progress(); ride = { kind: k, id: s[k], progress: p ? Math.round(p.f * 1e4) / 1e4 : 0, paused: !!s.ridePaused }; }
-  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic, sex: s.sex,
+  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic, sex: s.sex, cycleDay: Math.round(s.cycleDay * 100) / 100,
     shown: { ...s.shown }, live: s.live, ride };
 }
 function setBodyState(v){
@@ -14314,6 +14541,7 @@ function setBodyState(v){
   if (Number.isFinite(+v.hour)) patch.hour = wrapH(+v.hour);
   if (typeof v.playing === "boolean") patch.playing = v.playing;
   if (SEXES.includes(v.sex)) patch.sex = v.sex;
+  if (Number.isFinite(+v.cycleDay) && v.cycleDay !== null) patch.cycleDay = wrapDay(+v.cycleDay);
   if (v.shown && typeof v.shown === "object"){
     const shown = { ...s.shown };
     SYSTEMS.forEach(({ id }) => { if (typeof v.shown[id] === "boolean") shown[id] = v.shown[id]; });
@@ -14346,9 +14574,10 @@ const EXPORT_VITALS = [
   ["skinTemp", "Mean skin temperature", "°C", 1], ["skinFlow", "Skin blood flow", "L/min", 2], ["sweatRate", "Sweat rate", "L/h", 2],
   ["tewl", "Water through the skin (insensible)", "mL/h", 0], ["heatMade", "Heat made", "W", 0], ["heatRad", "Heat lost by radiation", "W", 0],
   ["heatConv", "Heat lost by convection", "W", 0], ["heatEvap", "Heat lost by evaporation from the skin", "W", 0], ["heatResp", "Heat lost in the breath", "W", 0],
-  ["lhPulseF", "LH pulse interval (female, cycle day 8)", "min", 0], ["lhPulseM", "LH pulse interval (male)", "min", 0],
-  ["lh", "LH (female, cycle day 8)", "IU/L", 1], ["fsh", "FSH (female, cycle day 8)", "IU/L", 1], ["oestradiol", "Oestradiol (female, cycle day 8)", "pmol/L", 0],
-  ["progesterone", "Progesterone (female, cycle day 8)", "nmol/L", 1], ["testosteroneNmol", "Testosterone (male)", "nmol/L", 1], ["pelvicFlow", "Pelvic blood flow", "relative to rest", 2]
+  ["cycleDay", "Cycle day (female)", "day", 1], ["lhPulseF", "LH pulse interval (female)", "min", 0], ["lhPulseM", "LH pulse interval (male)", "min", 0],
+  ["lh", "LH (female)", "IU/L", 1], ["fsh", "FSH (female)", "IU/L", 1], ["oestradiol", "Oestradiol (female)", "pmol/L", 0],
+  ["progesterone", "Progesterone (female)", "nmol/L", 1], ["inhibinB", "Inhibin B (female)", "ng/L", 0], ["inhibinA", "Inhibin A (female)", "ng/L", 0],
+  ["lining", "Endometrium thickness", "mm", 1], ["follicle", "Dominant follicle or corpus luteum", "mm", 0], ["testosteroneNmol", "Testosterone (male)", "nmol/L", 1], ["pelvicFlow", "Pelvic blood flow", "relative to rest", 2]
 ];
 function bodyData(){
   const probe = Physio.at(12), cols = EXPORT_VITALS.filter(([k]) => Number.isFinite(probe[k]));
@@ -14531,6 +14760,8 @@ function init(){
       if (step > 0){ clockDebt -= step; store.set({ hour: (st.hour + step / 3600) % 24 }); }
     }
     else if (st.playing && !paused) store.set({ hour: (st.hour + sdt * CONFIG.hoursPerSecond) % 24 });
+    /* the cycle's time-lapse: one day every CYCLE_SECS seconds */
+    if (st.cyclePlaying) store.set({ cycleDay: wrapDay(store.get().cycleDay + dt / CYCLE_SECS) });
     if (riding(st) && !st.topic) Camera.track(cameraFor(st), dt);
     else if (Camera.tick(t)) Hotspots.place();
     if (document.hidden) return;
@@ -14608,6 +14839,7 @@ function viewParams(s){
   const p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
   if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
+  if (!s.topic && s.live === "reproductive" && s.sex === "f" && Math.floor(s.cycleDay) !== 8) p.set("day", String(Math.floor(s.cycleDay)));
   p.set("shown", SYSTEMS.map(x => x.id).filter(id => s.shown[id]).join(","));
   p.set("live", s.live || "none");
   const r = rideOf(s);

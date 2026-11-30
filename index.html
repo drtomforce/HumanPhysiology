@@ -35,7 +35,7 @@
  1. DATA (JSON blocks in <script type="application/json">)
     #body-content  topics → phases → levels → text, and systems (circulatory,
                    nervous, endocrine, respiratory, digestive, urinary, immune,
-                   musculoskeletal, integumentary) → phases → levels
+                   musculoskeletal, integumentary, reproductive) → phases → levels
                    → text plus fact pins
                    {title, x, y, levels…}. The schema is the contract.
     #body-glossary term → definition + match forms. Terms are auto-linked.
@@ -129,7 +129,11 @@
                    and the skin, its rim coloured by skin temperature, its dermal
                    plexus running with skin blood flow, its pores beading with sweat
                    in the run, and the heat leaving by radiation, convection and
-                   evaporation, each sized in watts (INTEG).
+                   evaporation, each sized in watts (INTEG), and the
+                   reproductive (HPG) axis, the hypothalamus firing GnRH in pulses,
+                   the pituitary answering with LH and FSH that ride the blood to
+                   the ovaries and womb or the testes (store.sex), and oestradiol or
+                   testosterone and inhibin B riding back as negative feedback (REPRO).
                    PINS draws the live system's level-aware fact pins.
                    CAMERA tweens between views, or eases after a followed cell
                    (track), and JOURNEY is the card that narrates that cell's trip.
@@ -573,6 +577,25 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .sk-rad{ fill:none; stroke:#f08a3c; stroke-linecap:round; stroke-linejoin:round; }
 .sk-conv{ fill:none; stroke:#d9b44a; stroke-linecap:round; stroke-linejoin:round; }
 .sk-dot{ stroke:#ffffff80; stroke-width:.3; }
+.rp-track{ fill:none; stroke-width:1.5; stroke-dasharray:3 4; stroke-linecap:round; opacity:.55; }
+.rp-down{ stroke:#e8a0a6; }
+.rp-up{ stroke:#a9b4e0; }
+.rp-hypo{ fill:#c46aa8; }
+.rp-pit{ fill:#e7a2a2; stroke:#b86a6a; stroke-width:.8; }
+.rp-portal{ fill:none; stroke:#c4506a; stroke-width:1.6; stroke-linecap:round; }
+.rp-fb circle{ fill:#ffffffd0; stroke:#6a6f7a; stroke-width:.8; }
+.rp-fb path{ stroke:#6a6f7a; stroke-width:1.3; stroke-linecap:round; }
+.rp-uterus{ fill:#e7a2a8; stroke:#b86a74; stroke-width:1; fill-opacity:.85; }
+.rp-lining{ fill:#c8505e; opacity:.7; }
+.rp-tube{ fill:none; stroke:#d98a94; stroke-width:1.8; stroke-linecap:round; }
+.rp-ovary{ fill:#f1d4c4; stroke:#c9a08a; stroke-width:.8; }
+.rp-foll{ fill:#fbe7b8; stroke:#d9b26a; stroke-width:.5; }
+.rp-scrotum{ fill:#f0cdb8; stroke:#c99a84; stroke-width:.8; fill-opacity:.7; }
+.rp-testis{ fill:#e9c3b4; stroke:#b98a7a; stroke-width:.8; }
+.rp-epid{ fill:#d9a89a; }
+.rp-vas{ fill:none; stroke:#c9a08a; stroke-width:1.2; stroke-linecap:round; }
+.rp-prostate{ fill:#d9a7a0; stroke:#b98a7a; stroke-width:.6; }
+.rp-dot{ stroke:#ffffffa0; stroke-width:.3; }
 #s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo{ opacity:.28; }
 #s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
 #s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
@@ -2318,6 +2341,121 @@ figure.ill svg{ display:block; width:100%; height:auto; }
           "hs": "Evaporating 1 g of sweat takes about 2.4 kJ of heat. In the run about half a litre an hour evaporates, removing about 350 W, half of the heat the muscles make. Wind helps by carrying the damp air away. Humid air slows evaporation, because it already holds a lot of water vapour.",
           "college": "Evaporation is driven by the difference in water vapour pressure between wet skin (~4.5 kPa at 31 °C) and the air (~1.2 kPa at 20 °C and 50% humidity), not by temperature. Evaporation and convection both depend on air movement, so wind speeds up both. When the evaporation needed is more than the air allows, sweat drips and the core keeps rising.",
           "phd": "The latent heat of vaporisation of water is ~2,426 kJ/kg at skin temperature (2,257 kJ/kg at 100 °C). A wet-bulb temperature of 35 °C was proposed as the theoretical limit of human survival (Sherwood and Huber 2010), but in young adults heat balance failed at wet-bulb temperatures near 31 °C (Vecellio et al. 2022)."
+        }
+      ]
+    },
+    "reproductive": {
+      "name": "Reproductive system",
+      "blurb": "The hypothalamus, the pituitary and the ovaries or testes: hormone pulses and feedback",
+      "phases": {
+        "sleep": {
+          "ms": "While you sleep, a small group of nerve cells deep in the brain keeps sending out a chemical signal in short bursts, about once every hour or two. Each burst tells the pituitary gland, just below it, to send two messenger hormones into the blood. They travel to the ovaries or testes. In men, testosterone rises through the night and is highest when they wake up.",
+          "hs": "The hypothalamus releases GnRH in pulses, and each pulse makes the pituitary send a puff of LH and FSH into the blood. They ride through the heart and out in the arteries to the ovaries or testes, which answer by making sex hormones. Testosterone rises through sleep and peaks around 07:00–08:00, which is why it is measured in the morning; a week of short nights lowers it. Early in the menstrual cycle, LH pulses come less often during sleep. Puberty starts at night: the first LH pulses appear during sleep.",
+          "college": "GnRH can’t be measured in the general circulation (it is diluted and broken down within minutes), so each LH pulse stands in for one GnRH pulse. In men, LH pulses come about every 2 hours, day and night, and testosterone rises during sleep and falls if sleep is cut short or broken up. In the early follicular phase, sleep slows LH pulses (here from every ~90 minutes to every ~2 hours); later in the follicular phase they come faster, about hourly, as oestradiol rises. In early puberty, LH pulses appear in sleep before they appear by day.",
+          "phd": "Pulses are essential. In rhesus monkeys whose own GnRH had been abolished by hypothalamic lesions, one GnRH pulse an hour restored LH and FSH, but a continuous infusion shut them down (Belchetz et al. 1978). That is why long-acting GnRH agonists, after a brief flare, suppress the axis within two to four weeks (used in prostate cancer, endometriosis and IVF, and for puberty that starts too early), while pulsatile GnRH from a pump restores ovulation in hypothalamic amenorrhoea. The pulse generator is the KNDy population of the arcuate nucleus: neurokinin B is thought to start each pulse and dynorphin to end it (Herbison 2016). One week of 5-hour nights lowered young men’s daytime testosterone by 10–15% (Leproult and Van Cauter 2011)."
+        },
+        "rest": {
+          "ms": "By day the same bursts keep coming. In the ovaries, the messenger hormones help eggs grow inside tiny bubbles called follicles. Today is day 8 of a 28-day cycle, and one follicle has taken the lead. In the testes, they help make sperm and testosterone. The sex hormones travel back to the brain and tell it to ease off, like a thermostat.",
+          "hs": "LH and FSH act on different cells. In the ovary, LH makes theca cells produce androgens, and FSH makes granulosa cells turn them into oestradiol. In the testis, LH makes Leydig cells produce testosterone, and FSH and testosterone together make the Sertoli cells support sperm making. On day 8, one dominant follicle makes most of the oestradiol. Oestradiol, testosterone and inhibin B travel back to the hypothalamus and pituitary and hold LH and FSH steady: negative feedback. In the blood, most testosterone and oestradiol ride on SHBG and albumin.",
+          "college": "Day 8 of a 28-day cycle (mid-follicular): LH ~5 and FSH ~5 IU/L, oestradiol ~250 pmol/L and rising, progesterone below 3 nmol/L. As oestradiol and inhibin B from the growing follicles rise, FSH falls a little; the smaller follicles, which need more FSH, stop growing and die back (atresia), while the dominant follicle, now about 10 mm across, has the most FSH receptors and is gaining LH receptors, and keeps growing: selection. In men, morning testosterone is about 10–30 nmol/L (here ~20), about 2% of it free. It feeds back on the hypothalamus and pituitary partly after aromatase turns it into oestradiol there, and inhibin B from the Sertoli cells holds FSH back selectively.",
+          "phd": "GnRH neurons have almost no oestrogen receptor α, so oestradiol’s negative feedback reaches them through the KNDy neurons of the arcuate nucleus, which do. Mid-cycle, once oestradiol has stayed above roughly 700 pmol/L for about two days, its feedback turns positive and drives the LH surge. In rodents a separate kisspeptin population in the anteroventral periventricular nucleus does this (Herbison 2016); in primates much of the switch happens in the mediobasal hypothalamus and the pituitary itself. This body is held on day 8, about six days before that surge."
+        },
+        "meal": {
+          "ms": "The brain checks that the body has enough fuel before it runs the reproductive system fully. Fat cells and meals send signals that there is enough energy. If someone eats much too little for a long time, the brain slows its bursts, and periods can stop. This is the body saving energy.",
+          "hs": "Leptin from fat cells, and insulin after meals, tell the hypothalamus that the body has enough energy. They act mostly through the kisspeptin neurons that drive the GnRH neurons. One meal changes little, but weeks of eating too little for the energy you use slow the GnRH pulses, so oestradiol falls and periods can stop (functional hypothalamic amenorrhoea); in men, testosterone falls. The liver matters too: it makes SHBG and breaks down the sex hormones.",
+          "college": "Energy availability is the energy eaten minus the energy used in exercise, per kilogram of fat-free mass. Below about 125 kJ per kilogram of fat-free mass a day, LH pulses were disrupted within five days in regularly menstruating women (Loucks and Thuma 2003). Leptin falls within days of under-eating, well before fat mass changes, which makes it a fast fuel gauge. Insulin lowers the liver’s output of SHBG, so insulin resistance and obesity lower SHBG and raise free testosterone, part of the picture in polycystic ovary syndrome.",
+          "phd": "Giving recombinant leptin to women with hypothalamic amenorrhoea raised LH pulse frequency and oestradiol, and some of them ovulated (Welt et al. 2004), so leptin carries the energy signal to the axis. GnRH neurons lack leptin receptors: leptin works through other hypothalamic neurons, including kisspeptin cells and the appetite neurons of the arcuate nucleus. A 75 g glucose drink lowered men’s total testosterone by about a quarter, and it was still low two hours later (Caronia et al. 2013), one reason testosterone is measured fasting, in the morning."
+        },
+        "exercise": {
+          "ms": "When you run, your heart sends most of its extra blood to your leg muscles and skin, and for a while less goes to the organs low in the belly, including the reproductive organs. The hormone bursts carry on as usual. Being active is good for these organs, but training very hard without eating enough can stop periods.",
+          "hs": "In the run, sympathetic nerves narrow the blood vessels of the pelvic organs, so blood moves through them more slowly and more of the cardiac output reaches the working muscles. A single run doesn’t change the GnRH pulses. Testosterone rises a little during hard exercise and for up to an hour after it. Regular exercise is healthy, but heavy training without eating enough (RED-S) slows the pulses, can stop periods and weakens the bones.",
+          "college": "Pelvic blood flow falls with sympathetic vasoconstriction (here to about 55% of resting flow at the run’s peak), while the faster heart carries the hormones round the body sooner. The small rise in testosterone with intense exercise (here about a tenth) comes from less clearance by the liver, whose blood flow falls, and slightly more concentrated blood, with perhaps a sympathetic push on the Leydig cells; it fades within an hour (Kraemer and Ratamess 2005). In women with low energy availability the axis slows, oestradiol falls and bone is lost: the core of RED-S (Mountjoy et al. 2018).",
+          "phd": "When exercising women ate enough to cover the energy they used, their LH pulses stayed normal, so it is low energy availability, not the stress of exercise itself, that slows the axis (Loucks et al. 1998). Hard exercise also raises CRH and cortisol, which can hold back GnRH, but in a single run the effect on LH pulses is small. Low oestradiol in RED-S is linked to low bone density and stress fractures, and adding energy back is the first treatment, before any hormone (Mountjoy et al. 2018)."
+        }
+      },
+      "pins": [
+        {
+          "id": "pulse",
+          "title": "The pulse generator",
+          "x": 624,
+          "y": 140,
+          "ms": "Deep in the brain, the hypothalamus has a small group of nerve cells that fire together in a burst about once every hour or two, like a slow drumbeat. Each burst releases a hormone called GnRH.",
+          "hs": "The GnRH neurons are spread out, but they fire together because kisspeptin neurons in the arcuate nucleus drive them in time. GnRH flows down tiny portal vessels to the pituitary, so it arrives there undiluted. On this body the pulses are sped up: one every few seconds instead of every hour or two.",
+          "college": "The KNDy neurons (kisspeptin, neurokinin B, dynorphin) are the pulse generator: neurokinin B is thought to start each burst among them, dynorphin to end it, and the kisspeptin they release onto the GnRH neurons’ endings in the median eminence drives each GnRH pulse. Loss-of-function variants in the kisspeptin receptor (KISS1R) or in neurokinin B signalling stop puberty from starting.",
+          "phd": "In goats, bursts of electrical activity recorded in the arcuate nucleus line up one-to-one with LH pulses, and in mice, switching arcuate kisspeptin neurons on with light makes LH pulses (reviewed by Herbison 2016). GnRH neurons start life outside the brain, in the nose, and migrate in along the olfactory nerves; when they fail to arrive, as in Kallmann syndrome, puberty doesn’t start and the sense of smell is lost."
+        },
+        {
+          "id": "pituitary",
+          "title": "LH and FSH",
+          "x": 576,
+          "y": 172,
+          "ms": "Just below, the pituitary gland answers each burst by sending two hormones into the blood: LH and FSH. Their names come from what they do in the ovary, but men make them too.",
+          "hs": "The same cells, gonadotrophs, make both LH and FSH. The pattern of GnRH matters, not just its amount: faster pulses favour LH, slower ones favour FSH. A steady flood of GnRH, as from a long-acting drug, switches both off after a short burst.",
+          "college": "LH and FSH are glycoproteins with a shared α subunit (also found in TSH and hCG) and a β subunit of their own. LH lasts only about 20–30 minutes in the blood, so each pulse shows; FSH lasts several hours and is released more steadily, much of it without being stored first, so its level changes slowly. FSH is also set by inhibin, activin and follistatin.",
+          "phd": "Pulse frequency is decoded inside the gonadotroph: fast pulses favour transcription of the LHβ gene and slow pulses the FSHβ gene, through different patterns of ERK and calcium signalling. The mammalian GnRH receptor lacks the tail that most G-protein-coupled receptors use to switch themselves off quickly, yet continuous GnRH still turns the signalling down further along the pathway."
+        },
+        {
+          "id": "blood",
+          "title": "A ride through the heart",
+          "x": 582,
+          "y": 300,
+          "ms": "The hormones don’t have a special tube to the ovaries or testes. They ride in the blood, through the heart and out in the arteries, and reach every part of the body in about a minute.",
+          "hs": "On this body the path is drawn as a short cut: down the neck veins to the heart, out the aorta and down the arteries to the ovaries or testes. In life the hormones also pass through the lungs, like all blood. The sex hormones come back up a vein and the vena cava to the heart, and then to the brain. The arteries of the ovaries and testes branch off the aorta near the kidneys, where these organs first formed before moving down.",
+          "college": "Sex steroids travel mostly bound. In men about 45% of testosterone is bound tightly to SHBG, about 50% loosely to albumin and about 2% is free; the free and albumin-bound parts can reach the tissues. SHBG is made in the liver: oestrogens and thyroid hormone raise it, while insulin, androgens and obesity lower it.",
+          "phd": "Inside the testis, testosterone is 50–100 times higher than in the blood, and sperm making needs it. Testosterone taken as a drug lowers LH, so the testis’s own production, and the level inside it, collapse, which is why it stops sperm production. The pampiniform plexus of veins around the testicular artery cools the arterial blood by a few degrees on its way to the testis."
+        },
+        {
+          "id": "feedback",
+          "title": "Negative feedback",
+          "x": 632,
+          "y": 250,
+          "ms": "When the sex hormones reach the brain, they tell it to slow down. If there’s too little of them, the brain speeds up. It’s like a thermostat keeping a room at the same temperature.",
+          "hs": "Oestradiol and testosterone hold back GnRH and LH, and inhibin B holds back FSH. That’s why LH and FSH rise high when the ovaries stop working at the menopause, or when the testes are damaged: the brakes are off. Taking testosterone or the combined pill works the other way and turns the axis down.",
+          "college": "Negative feedback acts at both levels: oestradiol and testosterone (partly after aromatisation to oestradiol) slow GnRH pulses through the arcuate KNDy neurons and blunt the gonadotrophs’ response, and progesterone slows the pulses further after ovulation. After the menopause FSH usually rises above 30 IU/L, and when the testes fail, LH and FSH rise while testosterone falls. Mid-cycle, high oestradiol briefly switches to positive feedback: the LH surge.",
+          "phd": "The combined pill works mainly through negative feedback: its synthetic oestrogen and progestogen slow GnRH pulses and blunt the pituitary, so no follicle is selected and no LH surge happens. Male hormonal contraception uses the same idea: testosterone with a progestogen suppresses LH and FSH until sperm counts fall to very low levels in most men."
+        },
+        {
+          "id": "ovary",
+          "sex": "f",
+          "title": "The ovaries on day 8",
+          "x": 652,
+          "y": 574,
+          "ms": "Each ovary holds many thousands of tiny eggs. Every month a group of them starts to grow inside little fluid-filled bubbles called follicles. On day 8, one follicle is ahead of the rest. In about six days it will release its egg.",
+          "hs": "A girl is born with one to two million eggs (oocytes), and about 400,000 are left at puberty; only about 400 are released in a lifetime. Each cycle FSH rescues a group of follicles. By day 8 one has become dominant and makes most of the oestradiol, while the others die back. About 14 days into a 28-day cycle, an LH surge makes it release its egg.",
+          "college": "Follicles take months to grow from primordial to antral; only the last two weeks depend on FSH. Two cells, two gonadotropins: LH → theca cells → androgens; FSH → granulosa cells → aromatase → oestradiol. The dominant follicle is about 10 mm across on day 8 and grows about 2 mm a day to about 20 mm before ovulation. Its oestradiol thickens the womb’s lining and, by lowering FSH, starves the follicles behind it.",
+          "phd": "Selection rests on falling FSH: the follicle with the most FSH receptors, and the first to gain LH receptors on its granulosa cells, survives the fall (the FSH threshold, or window). Anti-Müllerian hormone from small growing follicles restrains recruitment and is used as a blood marker of the ovarian reserve. In polycystic ovary syndrome, many small follicles stall before selection, often with faster LH pulses and higher androgens."
+        },
+        {
+          "id": "womb",
+          "sex": "f",
+          "title": "The womb’s lining",
+          "x": 600,
+          "y": 546,
+          "ms": "The womb is a strong, muscular organ about the size of a pear. Its lining grows thicker each month, ready in case a fertilised egg arrives. If none does, the lining is shed as a period.",
+          "hs": "The lining is the endometrium. In the first half of the cycle oestradiol makes it grow (the proliferative phase): on ultrasound it thickens from about 4 mm just after a period to about 10 mm near ovulation, and on day 8 it is partway there. After ovulation, progesterone from the corpus luteum gets it ready to receive an embryo. When progesterone falls, the lining breaks down and is shed.",
+          "college": "Oestradiol acting through ERα makes the endometrium’s glands and stroma multiply, and makes them express progesterone receptors so that the lining can respond after ovulation. Progesterone stops the growth and makes the glands secrete. When the corpus luteum fails, falling progesterone constricts the spiral arteries and releases prostaglandins and enzymes, and the functional layer is shed: a period, losing on average about 30–40 mL of blood.",
+          "phd": "The endometrium regrows every month from its basal layer, which isn’t shed, making it one of the most regenerative tissues in the adult body. Progesterone receptor blockers such as mifepristone mimic progesterone withdrawal, which is how they end an early pregnancy or soften the cervix."
+        },
+        {
+          "id": "testis",
+          "sex": "m",
+          "title": "The testes",
+          "x": 628,
+          "y": 642,
+          "ms": "The testes hang outside the body in the scrotum, where they are a few degrees cooler, because making sperm works best a little cooler. They make millions of sperm every day, and the hormone testosterone.",
+          "hs": "Inside each testis are coiled tubules where sperm are made, which takes about 2½ months from start to finish. LH makes the Leydig cells between the tubules release testosterone; FSH and testosterone act on the Sertoli cells, which nurse the developing sperm and release inhibin B. A man makes around 100 million sperm a day or more.",
+          "college": "A man makes about 6–7 mg of testosterone a day, about 95% of it in the Leydig cells. Spermatogenesis needs both FSH and a high testosterone level inside the testis, and the blood–testis barrier between the Sertoli cells shields the later germ cells from the immune system. The scrotum is about 2–4 °C cooler than the core, kept so by the pampiniform plexus and the cremaster and dartos muscles.",
+          "phd": "Germ cells develop in waves along the tubule. One cycle of the seminiferous epithelium takes about 16 days in humans, and a spermatogonium takes about four and a half cycles (about 74 days) to become a sperm, which then matures for several days more in the epididymis. A varicocele, a widened pampiniform plexus, warms the testis and is linked to lower sperm counts."
+        },
+        {
+          "id": "fuel",
+          "title": "A fuel gauge",
+          "x": 546,
+          "y": 470,
+          "ms": "Fat cells send a hormone called leptin into the blood. It tells the brain how much energy the body has stored. Without enough, the brain turns the reproductive system down.",
+          "hs": "Leptin rises with body fat and falls quickly when you eat too little. Puberty needs enough stored energy to start on time, and people born unable to make leptin don’t go through puberty unless they are treated with it. That’s why under-eating, heavy training or long illness can delay puberty or stop periods.",
+          "college": "Leptin is permissive: it signals to kisspeptin cells and other hypothalamic neurons, since GnRH neurons themselves lack leptin receptors. Insulin, ghrelin and the stress axis feed into the same circuits. Congenital leptin deficiency causes severe obesity and a lack of LH and FSH (hypogonadotropic hypogonadism), and leptin treatment lets puberty proceed.",
+          "phd": "In hypothalamic amenorrhoea leptin is low, and giving recombinant leptin raised LH pulse frequency and oestradiol, and some women ovulated (Welt et al. 2004). In mice, deleting leptin receptors from kisspeptin neurons alone doesn’t block puberty, so leptin probably acts on neurons upstream of them, such as those of the ventral premammillary nucleus."
         }
       ]
     }
@@ -4623,7 +4761,30 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "luteal phase": { "def": "The second half of the menstrual cycle, after ovulation, when the corpus luteum makes progesterone.", "match": ["luteal phase"] },
   "follicular phase": { "def": "The first half of the menstrual cycle, from the period to ovulation, when a follicle grows and makes oestradiol.", "match": ["follicular phase"] },
   "functional hypothalamic amenorrhoea": { "def": "Periods that stop because the hypothalamus slows its GnRH pulses, after under-eating, heavy training or stress.", "match": ["functional hypothalamic amenorrhoea", "amenorrhoea"] },
-  "polycystic ovary syndrome": { "def": "A common condition with irregular ovulation, higher androgens and many small follicles in the ovaries, often with insulin resistance.", "match": ["polycystic ovary syndrome", "PCOS"] }
+  "polycystic ovary syndrome": { "def": "A common condition with irregular ovulation, higher androgens and many small follicles in the ovaries, often with insulin resistance.", "match": ["polycystic ovary syndrome", "PCOS"] },
+  "energy availability": { "def": "The energy eaten minus the energy used in exercise, per kilogram of fat-free mass. When it is too low, the body turns down reproduction and bone building.", "match": ["energy availability"] },
+  "dominant follicle": { "def": "The one ovarian follicle each cycle that outgrows the rest, makes most of the oestradiol and goes on to release its egg.", "match": ["dominant follicle"] },
+  "atresia": { "def": "The dying back of ovarian follicles that are not selected. Almost all of a woman’s eggs are lost this way rather than released.", "match": ["atresia"] },
+  "positive feedback": { "def": "Control in which a rise in something makes it rise even faster until something else stops it, as in the LH surge before ovulation.", "match": ["positive feedback"] },
+  "GnRH agonist": { "def": "A long-acting drug that acts like GnRH. After a brief flare it switches off the pituitary’s LH and FSH, so the sex hormones fall.", "match": ["GnRH agonists", "GnRH agonist"] },
+  "gonadotrophs": { "def": "The cells in the front of the pituitary that make LH and FSH.", "match": ["gonadotrophs", "gonadotroph"] },
+  "anti-Müllerian hormone": { "def": "A hormone from small growing follicles in the ovary. Its level in the blood reflects how many eggs are left (the ovarian reserve).", "match": ["anti-Müllerian hormone", "AMH"] },
+  "proliferative phase": { "def": "The part of the menstrual cycle between the period and ovulation, when oestradiol makes the womb’s lining grow.", "match": ["proliferative phase"] },
+  "spiral arteries": { "def": "Coiled arteries in the womb’s lining. They clamp down when progesterone falls, which starts a period.", "match": ["spiral arteries"] },
+  "mifepristone": { "def": "A drug that blocks progesterone receptors, used to end an early pregnancy.", "match": ["mifepristone"] },
+  "menopause": { "def": "The time when the ovaries run out of follicles and periods stop for good, usually around the age of 50.", "match": ["menopause"] },
+  "combined pill": { "def": "A contraceptive pill with an oestrogen and a progestogen. It stops ovulation by turning down GnRH, LH and FSH.", "match": ["combined pill", "combined oral contraceptives", "combined oral contraceptive"] },
+  "progestogen": { "def": "A synthetic hormone that acts like progesterone, as in many contraceptive pills.", "match": ["progestogens", "progestogen"] },
+  "varicocele": { "def": "Widened veins of the pampiniform plexus around a testis, like varicose veins. It can warm the testis and lower the sperm count.", "match": ["varicocele"] },
+  "oocyte": { "def": "An egg cell, before it is fertilised.", "match": ["oocytes", "oocyte"] },
+  "spermatogenesis": { "def": "Making sperm, which takes about 2½ months in the tubules of the testis.", "match": ["spermatogenesis"] },
+  "vena cava": { "def": "The two biggest veins, which bring blood back into the heart: the superior vena cava from the upper body, the inferior from the lower body.", "match": ["vena cava", "venae cavae"] },
+  "ghrelin": { "def": "A hormone from the empty stomach that makes you hungry.", "match": ["ghrelin"] },
+  "ERα": { "def": "Oestrogen receptor alpha: the main receptor through which oestradiol switches genes on, in the womb and in the brain.", "match": ["ERα", "oestrogen receptor α"] },
+  "hCG": { "def": "Human chorionic gonadotropin: a hormone like LH from the early placenta that keeps the corpus luteum making progesterone. Pregnancy tests detect it.", "match": ["hCG"] },
+  "glycoprotein": { "def": "A protein with sugar chains attached. LH, FSH, TSH and hCG are glycoprotein hormones.", "match": ["glycoproteins", "glycoprotein"] },
+  "activin": { "def": "A protein from the pituitary and gonads that boosts FSH. Follistatin binds it and blocks it.", "match": ["activin", "follistatin"] },
+  "ventral premammillary nucleus": { "def": "A small group of hypothalamic neurons that sense leptin and pass the signal on towards the GnRH neurons.", "match": ["ventral premammillary nucleus"] }
 }
 </script>
 
@@ -5886,7 +6047,10 @@ const SYSTEMS = [
              ["#2fb3a3", "Bones bending under the load"], ["#8e6bd1", "Lactate leaving working muscle"]] },
   { id: "integumentary", short: "Skin", color: "#c98a6b",
     legend: [["#5f8fd0", "Skin temperature: blue cooler, red warmer"], ["#e05a4f", "Blood flowing through the skin"], ["#4aa3df", "Sweat glands and their pores"],
-             ["#9fc9e8", "Water evaporating from the skin"], ["#f08a3c", "Heat radiating away (infrared)"], ["#d9b44a", "Heat carried off by the air (convection)"]] }
+             ["#9fc9e8", "Water evaporating from the skin"], ["#f08a3c", "Heat radiating away (infrared)"], ["#d9b44a", "Heat carried off by the air (convection)"]] },
+  { id: "reproductive", short: "Reproductive", color: "#c2569a",
+    legend: [["#c46aa8", "GnRH pulses from the hypothalamus"], ["#e08a3a", "LH from the pituitary"], ["#3f8fd0", "FSH from the pituitary"],
+             ["#d9579a", "Oestradiol from the ovary (female)"], ["#3a6fb0", "Testosterone from the testis (male)"], ["#8a8f9a", "Inhibin B: holds FSH back"]] }
 ];
 const SYSTEM_BY_ID = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 /* which systems each organ topic belongs to (shown as "Part of" chips) */
@@ -5920,7 +6084,7 @@ const ORGAN_SYSTEMS = {
   skin: ["integumentary", "circulatory", "nervous", "immune"], bones: ["musculoskeletal", "circulatory", "endocrine", "immune"],
   eyes: ["nervous", "endocrine"], ears: ["nervous"], throat: ["respiratory", "digestive", "nervous", "endocrine", "immune"],
   spleen: ["immune", "circulatory"], glands: ["endocrine", "nervous", "urinary"],
-  blood: ["circulatory", "immune", "respiratory"], reproductive: ["endocrine", "nervous", "circulatory"]
+  blood: ["circulatory", "immune", "respiratory"], reproductive: ["reproductive", "endocrine", "nervous", "circulatory"]
 };
 
 /* The day plan. Anything not listed is "rest". */
@@ -5936,7 +6100,7 @@ function phaseAt(h){ h = wrapH(h); for (const e of SCHEDULE) if (inRange(h, e.fr
 
 const STRINGS = {
   introTitle: "A day in the life of your body",
-  introLede: "Scrub through the day, or press play. Watch heart rate, breathing and blood sugar rise and fall from sleep to breakfast to an evening run. Switch body systems on and off: blood, nerves, hormones, air, food, urine, immune cells, muscles and bones, and the skin. Then pick an organ to look closer. Everything is explained at four depths, from first curiosity to current research.",
+  introLede: "Scrub through the day, or press play. Watch heart rate, breathing and blood sugar rise and fall from sleep to breakfast to an evening run. Switch body systems on and off: blood, nerves, hormones, air, food, urine, immune cells, muscles and bones, the skin, and the hormones of reproduction. Then pick an organ to look closer. Everything is explained at four depths, from first curiosity to current research.",
   schedule: "Today’s plan: tap to jump",
   explore: "Look closer",
   hint: "Tip: dotted words have short definitions. Hover or tap them. Values are typical for a healthy adult.",
@@ -6335,6 +6499,24 @@ const Physio = {
     out.heatConv = dry * (1 - radShare);
     out.heatEvap = (out.tewl + 1000 * out.sweatRate) * 2.426 / 3.6;
     out.goose = clamp((33.6 - out.skinTemp) / .8) * clamp((36.7 - out.coreTemp) / .2) * out.awake;
+    /* reproductive (HPG) axis. The body isn't sexed: the female channels are for day 8
+       of a 28-day cycle (mid-follicular: one dominant follicle, the lining growing), the
+       male ones for a young man. Each LH pulse marks a GnRH pulse: about every 90 min
+       awake in the female, slowing to about every 2 h asleep (×1.4, as in the early
+       follicular phase; the close-up slows its pulses by the same factor); about every
+       2 h day and night in the male. Mean LH ~5 and FSH ~5 IU/L, oestradiol ~250 pmol/L
+       and progesterone ~1 nmol/L (follicular); testosterone ~20 nmol/L at its morning
+       peak (PHYSIO.testosterone). In the run, sympathetic constriction slows the pelvic
+       blood (relative flow, 1 − 0.45 × muscle, as in the close-up). */
+    out.cycleDay = 8;
+    out.lhPulseF = 90 * (1 + .4 * clamp(1 - out.awake));
+    out.lhPulseM = 120;
+    out.lh = 5;
+    out.fsh = 5;
+    out.oestradiol = 250;
+    out.progesterone = 1;
+    out.testosteroneNmol = 20 * out.testosterone;
+    out.pelvicFlow = 1 - .45 * clamp(out.muscle);
     return out;
   }
 };
@@ -6360,7 +6542,7 @@ const savedLevel = LEVEL_INDEX[URLP.get("level")] !== undefined ? URLP.get("leve
 const SEXES = ["f", "m"];
 const savedSex = SEXES.includes(URLP.get("sex")) ? URLP.get("sex") : storage.get("humanphysiology.sex");
 function loadSystems(){
-  const shown = { circulatory: true, nervous: false, endocrine: false, respiratory: false, digestive: false, urinary: false, immune: false, musculoskeletal: false, integumentary: false };
+  const shown = { circulatory: true, nervous: false, endocrine: false, respiratory: false, digestive: false, urinary: false, immune: false, musculoskeletal: false, integumentary: false, reproductive: false };
   let live = "circulatory";
   try {
     const s = JSON.parse(storage.get("humanphysiology.shown") || "null");
@@ -7034,6 +7216,32 @@ const FOOT_AT = [[524, legY(ANKLE_Y) + 31], [676, legY(ANKLE_Y) + 31]];
    outline in Scene. */
 const SKIN_PORES = [[582, 100], [594, 92], [540, 330], [522, 420], [560, 505], [436, 380], [428, 470], [530, 690], [538, 800]];
 const SKIN_HAIR = [[2, .6, .96], [0, .72, .96]];
+/* Reproductive (HPG axis), design coordinates (mapD / bodyPt below the hips).
+   RP_HYPO: the GnRH neurons of the hypothalamus; RP_PIT: the front of the pituitary
+   (GLANDS.hypo); RP_STALK: the portal vessels between them. The routes are drawn as
+   a short cut: LH and FSH go down the neck veins to the heart, out and down the
+   aorta and down a gonadal artery (they leave the aorta near the kidneys) to each
+   gonad (RP_TRUNK_DOWN + RP_BRANCH_DOWN); the sex steroids and inhibin B come back up
+   a gonadal vein and the vena cava to the heart and up the carotid to the brain
+   (RP_BRANCH_UP + RP_TRUNK_UP). In life they also pass through the lungs, and a lap
+   takes about a minute. Per sex ("f" ovaries, "m" testes) and side (0 = the viewer's
+   left). Female: the womb with its lining (day 8), the tubes and the ovaries, with
+   the dominant follicle on the viewer's right; male: the scrotum, testes with their
+   epididymis, the vas deferens and the prostate under the bladder. */
+const RP_HYPO = [600, 150], RP_PIT = [600, 166], RP_STALK = "M600 154 L600 162";
+const RP_TRUNK_DOWN = "M601 170 C594 196 590 236 590 280 C590 318 598 346 612 360 C622 372 612 400 606 440 L606 520";
+const RP_TRUNK_UP = " L594 440 C594 404 600 384 610 366 C620 348 618 300 612 250 C608 210 606 180 603 156";
+const RP_BRANCH_DOWN = { f: [" C594 534 572 548 567 570", " C616 534 630 548 633 570"],
+                         m: [" C600 556 588 586 589 612 L591 621", " C612 556 612 586 611 612 L609 621"] };
+const RP_BRANCH_UP = { f: ["M566 579 C570 556 586 538 594 522", "M634 579 C626 556 604 538 594 522"],
+                       m: ["M592 634 C586 604 588 556 594 522", "M608 634 C614 604 602 556 594 522"] };
+const RP_GONADS = { f: [[566, 575], [634, 575]], m: [[591, 628], [609, 628]] };
+const RP_UTERUS = "M584 563 C584 555 616 555 616 563 C616 577 608 585 604 592 L604 600 L596 600 L596 592 C592 585 584 577 584 563Z";
+const RP_LINING = "M590 563 C590 560 610 560 610 563 C610 572 605 579 600 584 C595 579 590 572 590 563Z";
+const RP_TUBES = ["M585 561 C576 555 564 558 561 569", "M615 561 C624 555 636 558 639 569"];
+const RP_DOM_FOLL = [637, 574], RP_SMALL_FOLL = [[562, 573], [569, 577], [630, 577]];
+const RP_VAS = ["M586 622 C580 606 576 590 584 582 C592 576 596 596 598 610", "M614 622 C620 606 624 590 616 582 C608 576 604 596 602 610"];
+const RP_PROSTATE = [600, 612];
 /* Step journeys (STEP RIDE), in bullet time like IMPULSES and on the same
    engine (bulletRide): fibre and synapse legs as there, plus legs with a real
    duration ms, either along a path d or waiting at a point (at, world
@@ -7538,6 +7746,30 @@ const Scene = (() => {
     const arrows = skinGeo.rad.map(() => `<path class="sk-rad" opacity="0"/>`).join("") + skinGeo.conv.map(() => `<path class="sk-conv" opacity="0"/>`).join("");
     return rim + plexus + loops + pores + hairs + arrows + `<g id="s-skinDots"></g><g id="s-heatRide"></g>`;
   }
+  /* reproductive: the hypothalamus (its GnRH neurons glow with each pulse), the portal
+     stalk and the front of the pituitary; the routes the hormones take, as dashed
+     tracks (LH and FSH down, the sex steroids and inhibin B back up); and either the
+     womb, tubes and ovaries or the testes, vas deferens and prostate, one group per
+     sex, which Repro shows by store.sex. The "−" signs by the hypothalamus and the
+     pituitary flash as feedback arrives. */
+  const rpDown = (sx, i) => RP_TRUNK_DOWN + RP_BRANCH_DOWN[sx][i], rpUp = (sx, i) => RP_BRANCH_UP[sx][i] + RP_TRUNK_UP;
+  function reproLayer(){
+    const tracks = sx => [0, 1].map(i => `<path d="${mapD(rpDown(sx, i))}" class="rp-track rp-down" data-sx="${sx}" data-i="${i}"/><path d="${mapD(rpUp(sx, i))}" class="rp-track rp-up" data-sx="${sx}" data-i="${i}"/>`).join("");
+    const minus = ([x, y]) => `<g class="rp-fb" opacity=".25"><circle cx="${x}" cy="${y}" r="4.2"/><path d="M${x - 2.2} ${y} H${x + 2.2}"/></g>`;
+    const P = (x, y) => bodyPt(x, y).map(f1);
+    const f = `<g class="rp-sex" data-sx="f">${tracks("f")}${RP_TUBES.map(d => `<path d="${d}" class="rp-tube"/>`).join("")}
+      <path d="${RP_UTERUS}" class="rp-uterus"/><path d="${RP_LINING}" class="rp-lining"/>
+      ${RP_GONADS.f.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="4.6" class="rp-ovary"/>`).join("")}
+      ${RP_SMALL_FOLL.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".9" class="rp-foll"/>`).join("")}
+      <circle cx="${RP_DOM_FOLL[0]}" cy="${RP_DOM_FOLL[1]}" r="2.6" class="rp-foll rp-dom"/></g>`;
+    const [sx0, sy0] = P(600, 630), [px, py] = P(...RP_PROSTATE);
+    const m = `<g class="rp-sex" data-sx="m" style="display:none"><ellipse cx="${sx0}" cy="${sy0}" rx="19" ry="12" class="rp-scrotum"/>${tracks("m")}
+      ${RP_VAS.map(d => `<path d="${mapD(d)}" class="rp-vas"/>`).join("")}<circle cx="${px}" cy="${py}" r="5.5" class="rp-prostate"/>
+      ${RP_GONADS.m.map(([x, y], i) => { const [X, Y] = P(x, y), [ex, ey] = P(x + (i ? 6 : -6), y - 2);
+        return `<ellipse cx="${ex}" cy="${ey}" rx="2.2" ry="6.5" class="rp-epid"/><ellipse cx="${X}" cy="${Y}" rx="5.5" ry="7.5" class="rp-testis"/>`; }).join("")}</g>`;
+    return f + m + `<ellipse cx="${RP_HYPO[0]}" cy="${RP_HYPO[1]}" rx="10" ry="5.5" class="rp-hypo" opacity=".35"/><path d="${RP_STALK}" class="rp-portal"/>`
+      + `<ellipse cx="${RP_PIT[0]}" cy="${RP_PIT[1]}" rx="6" ry="4.4" class="rp-pit"/>${minus([615, 147])}${minus([612, 171])}<g id="s-reproDots"></g>`;
+  }
   function build(){
     const limb = d => `<path d="${d}" class="skin"/>`;
     let stars = "";
@@ -7667,6 +7899,7 @@ const Scene = (() => {
       </g>
       <g id="s-mskFront" class="sys sys-musculoskeletal">${mskFront()}</g>
       <g id="s-skin" class="sys sys-integumentary">${skinLayer()}</g>
+      <g id="s-repro" class="sys sys-reproductive">${reproLayer()}</g>
       <ellipse id="s-cheekL" cx="566" cy="204" rx="10" ry="6" fill="#e2707a"/><ellipse id="s-cheekR" cx="634" cy="204" rx="10" ry="6" fill="#e2707a"/>
       <g id="s-eyesOpen" fill="var(--ink)"><ellipse cx="578" cy="188" rx="5.5" ry="6.5"/><ellipse cx="622" cy="188" rx="5.5" ry="6.5"/></g>
       <g id="s-eyesShut" class="face"><path d="M571 189 Q578 194 585 189"/><path d="M615 189 Q622 194 629 189"/></g>
@@ -7679,7 +7912,7 @@ const Scene = (() => {
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
     ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
-     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide"]
+     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots"]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
@@ -7770,6 +8003,101 @@ const Scene = (() => {
   /* a design-coordinate point (as in CONTENT pins) → scene coordinates */
   const place = (x, y) => { const [X, Y] = bodyPt(x, y); return toView({ x: X, y: Y }); };
   return { build, update, animate, focus, setSystems, svg, focusPoints, toView, place, refs: r, skinGeo, get bbox(){ return CONFIG.bbox; } };
+})();
+
+/* =========================================================================
+   REPRO — the reproductive (HPG) axis. The hypothalamus fires GnRH in pulses (its
+   neurons glow and GnRH runs down the portal stalk), and the pituitary answers each
+   pulse a moment later with a puff of LH and FSH that ride the blood down to the
+   gonads (more FSH in the female; the dominant follicle or the testes brighten as it
+   arrives). The sex steroid (oestradiol, most of it from the dominant follicle, or
+   testosterone with its morning peak) and inhibin B ride back up to the brain, where
+   the "−" signs flash: negative feedback. Pulses are sped up 900 times: about every
+   90 min in life is 6 s here (PHYSIO's lhPulseF / lhPulseM, ÷15 to seconds); the
+   female's slow in sleep. In the run the pelvic blood slows (pelvicFlow) while the
+   faster heart carries the hormones round the trunk sooner. Which gonads are drawn
+   follows store.sex. Runs only while the system is live.
+   ========================================================================= */
+const Repro = (() => {
+  const NP = 120, pool = [], acc = { st: 0, inh: 0 }, flash = { hypo: 0, pit: 0, fb: 0, gon: 0 };
+  const COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", e2: "#d9579a", t: "#3a6fb0", inh: "#8a8f9a" };
+  const tracks = { f: { down: [], up: [] }, m: { down: [], up: [] } }, groups = {};
+  let stalk = null, hypo = null, fb = [], dom = null, testes = [], sex = "", pt = 0, q = [], still = "";
+  function init(){
+    const g = Scene.svg.querySelector("#s-repro");
+    g.querySelectorAll(".rp-sex").forEach(e => groups[e.dataset.sx] = e);
+    g.querySelectorAll(".rp-track").forEach(e => { tracks[e.dataset.sx][e.classList.contains("rp-down") ? "down" : "up"][+e.dataset.i] = { e, L: e.getTotalLength() }; });
+    const st = g.querySelector(".rp-portal");
+    stalk = { e: st, L: st.getTotalLength() };
+    hypo = g.querySelector(".rp-hypo"); fb = [...g.querySelectorAll(".rp-fb")];
+    dom = g.querySelector(".rp-dom"); testes = [...g.querySelectorAll(".rp-testis")];
+    for (let i = 0; i < NP; i++) pool.push({ c: el("circle", { r: 1.5, class: "rp-dot", opacity: 0 }, Scene.refs.reproDots), on: false });
+  }
+  function clear(){ for (const d of pool) if (d.on){ d.on = false; d.c.setAttribute("opacity", 0); } }
+  function setSex(sx){
+    if (sx === sex) return;
+    sex = sx;
+    for (const k in groups) groups[k].style.display = k === sx ? "" : "none";
+    clear(); q = []; still = "";
+  }
+  function launch(tr, col, r, kind){
+    const d = pool.find(x => !x.on); if (!d) return;
+    Object.assign(d, { on: true, tr, s: 0, kind });
+    d.c.setAttribute("fill", col); d.c.setAttribute("r", r);
+  }
+  /* glows: the hypothalamus with each pulse, the "−" signs as feedback arrives, the gonad as LH and FSH arrive */
+  function paint(p){
+    hypo.setAttribute("opacity", f1((.35 + .65 * flash.hypo) * 100) / 100);
+    fb.forEach(e => e.setAttribute("opacity", f1((.25 + .75 * flash.fb) * 100) / 100));
+    if (dom) dom.setAttribute("r", f1((2.6 + .6 * flash.gon) * 10) / 10);
+    testes.forEach(e => e.setAttribute("opacity", f1((.7 + .2 * p.testosterone + .1 * flash.gon) * 100) / 100));
+  }
+  function tick(dt, p, sx){
+    setSex(sx);
+    still = "";
+    const male = sx === "m", period = (male ? p.lhPulseM : p.lhPulseF) / 15, tr = tracks[sx];
+    const prev = pt; pt = (pt + dt) % period;
+    if (pt < prev){ flash.hypo = 1; for (let i = 0; i < 4; i++) q.push({ t: i * .08, tr: stalk, col: COL.gnrh, r: 1.2, kind: "gnrh" }); }
+    /* the pituitary answers the pulse a moment later */
+    if (pt >= .7 && prev < .7){
+      flash.pit = 1;
+      const nLH = 4, nFSH = male ? 2 : 3;
+      for (let i = 0; i < nLH + nFSH; i++) q.push({ t: i * .18, tr: tr.down[i % 2], col: i < nLH ? COL.lh : COL.fsh, r: 1.7, kind: "down" });
+    }
+    q = q.filter(x => { x.t -= dt; if (x.t > 0) return true; launch(x.tr, x.col, x.r, x.kind); return false; });
+    /* the sex steroid and inhibin B ride back to the brain, steadily */
+    acc.st += dt * 1.3 * (male ? p.testosterone : .8) * p.pelvicFlow;
+    while (acc.st >= 1){ acc.st--; launch(tr.up[male ? (Math.random() < .5 ? 0 : 1) : (Math.random() < .8 ? 1 : 0)], male ? COL.t : COL.e2, 1.6, "up"); }
+    acc.inh += dt * .35 * p.pelvicFlow;
+    while (acc.inh >= 1){ acc.inh--; launch(tr.up[Math.random() < .5 ? 0 : 1], COL.inh, 1.3, "up"); }
+    const trunk = 60 * clamp(p.co / 5, .8, 2.5), pelvis = 45 * p.pelvicFlow;
+    for (const d of pool){
+      if (!d.on) continue;
+      const here = d.tr.e.getPointAtLength(d.s);
+      d.s += dt * (d.kind === "gnrh" ? 12 : here.y > 522 ? pelvis : trunk);
+      if (d.s >= d.tr.L){
+        d.on = false; d.c.setAttribute("opacity", 0);
+        if (d.kind === "down") flash.gon = 1; else if (d.kind === "up") flash.fb = 1;
+        continue;
+      }
+      const pt2 = d.tr.e.getPointAtLength(d.s);
+      d.c.setAttribute("cx", f1(pt2.x)); d.c.setAttribute("cy", f1(pt2.y));
+      d.c.setAttribute("opacity", f1(Math.min(1, d.s / 6, (d.tr.L - d.s) / 6) * 100) / 100);
+    }
+    for (const k in flash) flash[k] *= Math.exp(-dt / .5);
+    paint(p);
+  }
+  /* a still picture (reduced motion, or not live): the right gonads, no dots, no flashes */
+  function setRates(p, sx){
+    setSex(sx);
+    const k = `${sx}|${p.testosterone.toFixed(2)}`;
+    if (k === still) return;
+    still = k;
+    clear(); q = [];
+    for (const f in flash) flash[f] = 0;
+    paint(p);
+  }
+  return { init, tick, setRates, get pulse(){ return pt; } };
 })();
 
 /* =========================================================================
@@ -12026,11 +12354,12 @@ const Pins = (() => {
   let key = "", restore = () => {};
   const atLevel = (o, level) => { for (let i = LEVEL_INDEX[level]; i >= 0; i--){ const t = o[LEVELS[i].id]; if (t) return t; } return ""; };
   function render(s){
-    const k = `${s.live}|${s.level}|${!!s.topic}|${!riding(s)}`;
+    const k = `${s.live}|${s.level}|${!!s.topic}|${!riding(s)}|${s.sex}`;
     if (k === key) return;
     if (key.split("|")[0] !== String(s.live)) state.i = 0;
     key = k;
-    const pins = !s.topic && !riding(s) && s.live ? CONTENT.systems[s.live]?.pins || [] : [];
+    /* a pin with a sex (the reproductive system's gonads) shows only for that sex (store.sex) */
+    const pins = (!s.topic && !riding(s) && s.live ? CONTENT.systems[s.live]?.pins || [] : []).filter(p => !p.sex || p.sex === s.sex);
     g().innerHTML = pins.map((p, n) => {
       const i = n + 1, { x, y } = Scene.place(p.x, p.y);
       return `<g class="mk" data-i="${i}" tabindex="0" role="button" aria-label="${i}: ${esc(p.title)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="10.5"/><text x="${f1(x)}" y="${f1(y + 4.2)}">${i}</text></g>`;
@@ -12403,6 +12732,8 @@ const Panel = (() => {
     const simpler = li > 0 ? `<button type="button" class="chip" data-level="${LEVELS[li - 1].id}">${esc(STRINGS.simpler(LEVELS[li - 1].label))}</button>` : "";
     return deeper + simpler;
   }
+  /* the Female / Male switch (store.sex), above the reproductive close-up and in the reproductive system's card */
+  const sexPick = s => `<div class="sex-pick"><span>${esc(STRINGS.sexShow)}</span><div class="seg" role="radiogroup" aria-label="${esc(STRINGS.sexShow)}">${SEXES.map(x => `<button type="button" role="radio" data-sex="${x}" aria-checked="${s.sex === x}">${esc(STRINGS.sexName[x])}</button>`).join("")}</div></div>`;
   /* the live system, explained for this part of the day at the reading level */
   function systemCard(s){
     const id = s.live;
@@ -12424,6 +12755,7 @@ const Panel = (() => {
         ${id === "immune" ? `<button type="button" class="chip primary follow-btn" data-infection="">${esc(STRINGS.followInfection)}</button>` : ""}
         ${id === "musculoskeletal" ? `<button type="button" class="chip primary follow-btn" data-step="">${esc(STRINGS.followStep)}</button>` : ""}
         ${id === "integumentary" ? `<button type="button" class="chip primary follow-btn" data-heat="">${esc(STRINGS.followHeat)}</button>` : ""}
+        ${id === "reproductive" ? sexPick(s) : ""}
         <div class="reading">
           <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
           <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
@@ -12462,6 +12794,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection || null)));
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
+    root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
   }
 
@@ -12486,7 +12819,7 @@ const Panel = (() => {
       <p class="lede">${esc(data.blurb)}</p>
       ${ORGAN_PAGES[id] ? `<a class="deep-link" href="${esc(ORGAN_PAGES[id].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}"><div><b>${esc(ORGAN_PAGES[id].label)}</b><span>${esc(ORGAN_PAGES[id].blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
       ${ORGAN_QUESTIONS[id] ? `<a class="deep-link" href="organs/${esc(id)}.html?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#predict"><div><b>Predict, then watch: ${ORGAN_QUESTIONS[id]} question${ORGAN_QUESTIONS[id] > 1 ? "s" : ""}</b><span>Say what will happen to a person, then run it on this organ's own models</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
-      ${id === "reproductive" ? `<div class="sex-pick"><span>${esc(STRINGS.sexShow)}</span><div class="seg" role="radiogroup" aria-label="${esc(STRINGS.sexShow)}">${SEXES.map(x => `<button type="button" role="radio" data-sex="${x}" aria-checked="${s.sex === x}">${esc(STRINGS.sexName[x])}</button>`).join("")}</div></div>` : ""}
+      ${id === "reproductive" ? sexPick(s) : ""}
       <figure class="ill">
         <svg ${VB} role="img" aria-label="${esc(data.name)}${id === "reproductive" ? " (" + esc(STRINGS.sexName[s.sex]) + ")" : ""} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>
         <div class="mk-tip" role="tooltip"></div>
@@ -12912,7 +13245,7 @@ const Panel = (() => {
               : lapse ? `cascade:${s.cascade}|${s.level}|${s.cascadeSeg}`
               : riding ? `impulse:${s.impulse}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
-                          : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" ? "|" + s.sex : ""}`;
+                          : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
     if (key === lastKey && !force) return;
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
@@ -13961,7 +14294,7 @@ const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
 function bodyLink(){
   const s = store.get(), p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
-  if (s.topic === "reproductive") p.set("sex", s.sex);
+  if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
   p.set("shown", SYSTEMS.filter(x => s.shown[x.id]).map(x => x.id).join(",") || "none");
   p.set("live", s.live || "none");
   if (s.playing) p.set("play", "1");
@@ -14012,7 +14345,10 @@ const EXPORT_VITALS = [
   ["cadence", "Cadence", "steps/min", 0], ["grf", "Peak ground-reaction force", "x body weight", 2], ["boneStrain", "Peak leg-bone strain", "microstrain", 0],
   ["skinTemp", "Mean skin temperature", "°C", 1], ["skinFlow", "Skin blood flow", "L/min", 2], ["sweatRate", "Sweat rate", "L/h", 2],
   ["tewl", "Water through the skin (insensible)", "mL/h", 0], ["heatMade", "Heat made", "W", 0], ["heatRad", "Heat lost by radiation", "W", 0],
-  ["heatConv", "Heat lost by convection", "W", 0], ["heatEvap", "Heat lost by evaporation from the skin", "W", 0], ["heatResp", "Heat lost in the breath", "W", 0]
+  ["heatConv", "Heat lost by convection", "W", 0], ["heatEvap", "Heat lost by evaporation from the skin", "W", 0], ["heatResp", "Heat lost in the breath", "W", 0],
+  ["lhPulseF", "LH pulse interval (female, cycle day 8)", "min", 0], ["lhPulseM", "LH pulse interval (male)", "min", 0],
+  ["lh", "LH (female, cycle day 8)", "IU/L", 1], ["fsh", "FSH (female, cycle day 8)", "IU/L", 1], ["oestradiol", "Oestradiol (female, cycle day 8)", "pmol/L", 0],
+  ["progesterone", "Progesterone (female, cycle day 8)", "nmol/L", 1], ["testosteroneNmol", "Testosterone (male)", "nmol/L", 1], ["pelvicFlow", "Pelvic blood flow", "relative to rest", 2]
 ];
 function bodyData(){
   const probe = Physio.at(12), cols = EXPORT_VITALS.filter(([k]) => Number.isFinite(probe[k]));
@@ -14084,6 +14420,7 @@ function init(){
   Immune.init();
   Msk.init();
   Integ.init();
+  Repro.init();
   InfectionRide.init();
   StepRide.init();
   HeatRide.init();
@@ -14217,6 +14554,7 @@ function init(){
     Msk.pin(st.step != null && !st.topic ? StepRide.landing() : null);
     if (!reducedMotion && live === "musculoskeletal") Msk.tick(bdt, ph); else Msk.setRates(ph);
     if (!reducedMotion && live === "integumentary") Integ.tick(bdt, ph); else Integ.setRates(ph);
+    if (!reducedMotion && live === "reproductive") Repro.tick(bdt, ph, st.sex); else Repro.setRates(ph, st.sex);
     Journey.tick(bdt);
     Impulse.tick(brdt);
     ImpulseCard.tick();
@@ -14269,7 +14607,7 @@ function rideOf(s){
 function viewParams(s){
   const p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
-  if (s.topic === "reproductive") p.set("sex", s.sex);
+  if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
   p.set("shown", SYSTEMS.map(x => x.id).filter(id => s.shown[id]).join(","));
   p.set("live", s.live || "none");
   const r = rideOf(s);

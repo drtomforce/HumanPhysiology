@@ -163,8 +163,11 @@ Each row was read and judged against the paper's abstract. A citation came off o
 | `schwellnus2009` (cramps) | muscles | 99 | 10 | 89 | the cramp rows |
 | `bergman1979` (minimal model) | pancreas | 79 | 16 | 63 | the minimal model, insulin sensitivity and the insulin-resistance scenarios |
 | `cabrera2006` (human islet layout) | pancreas | 65 | 10 | 55 | islet cell proportions and their arrangement along the capillaries |
+| `charkoudian2003` (skin blood flow), on 2026-11-30 | body, skin | 136 | 74 | 62 | skin blood flow and its nervous and local control, AVAs, the heat-stress cardiac output, the heat model `fn:thermo`; 5 re-cited by look-up in the abstract |
+| `diffey2002` (UV sources and measurement), on 2026-11-30 | skin | 81 | 42 | 39 | UV wavebands, SED and MED, the UV index, solar elevation and ozone, the sun model; 2 re-cited by look-up |
+| `gagge1971` (two-node model; print only), on 2026-11-30 | body, skin | 61 | 54 | 7 | the heat-balance text, the two-node model and its constants |
 
-437 citations removed. Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up: `charkoudian2003` (132 rows, skin), `diffey2002` (81) and `gagge1971` (62) are the next by size.
+437 citations removed (and 108 more on 2026-11-30). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up: `charkoudian2003` (132 rows, skin), `diffey2002` (81) and `gagge1971` (62) are the next by size.
 
 **Found while narrowing: a claim the paper contradicts.** `muscles` `organ-content:alter.scenarios.8.college` says "Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen", citing `coyle1986`. Its abstract says: "The pattern of muscle glycogen utilization, however, was not different during the first 3 h of exercise with the placebo or the carbohydrate feedings." Carbohydrate maintained blood glucose and carbohydrate oxidation instead. Some running studies do report sparing in type I fibres, but that is recalled, not looked up. So "spare glycogen" should become "maintain blood glucose and carbohydrate oxidation, and spare liver glycogen", or the claim needs a source that supports it. The text is unchanged; this is for whoever checks the muscles page next (or file it as an issue).
 

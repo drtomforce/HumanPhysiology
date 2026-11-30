@@ -26,6 +26,11 @@
    (?ride=heat:<id>) stop by stop from an hour outside the run (the clock must jump to the
    run), checks its text at four levels, that the rider reaches the hypothalamus, a sweat
    pore and the air above it, Replay, the skin panel's chip, and that tapping a pore starts it.
+   For the reproductive system it checks the HPG channels (the female's LH pulses slower asleep
+   than awake, the male's steady, the morning testosterone peak, the pelvic blood slower in the
+   run), that a GnRH pulse fires within one period and its LH and FSH reach the gonads (the
+   feedback signs flash as the steroids come back), and that the Female / Male switch in the
+   card swaps the drawn gonads and the sex-specific pins and is kept in the link as ?sex=.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -49,7 +54,8 @@ const HOURS = [3, 7.75, 12, 17.5, 18.6, 19.6];
 /* channels each system's animator reads (beyond the shared ones) */
 const CHANNELS = { urinary: ["gfr", "urineFlow", "urineOsm", "renin", "bladder"], immune: ["lymphFlow", "chyle", "nodeTraffic", "spleen", "neutrophils", "lymphocytes", "il6"],
   musculoskeletal: ["muscleVO2", "muscleGlycogen", "lactate", "cadence", "grf", "boneStrain"],
-  integumentary: ["skinTemp", "skinFlow", "sweatRate", "tewl", "heatMade", "heatRad", "heatConv", "heatEvap", "heatResp", "goose"] };
+  integumentary: ["skinTemp", "skinFlow", "sweatRate", "tewl", "heatMade", "heatRad", "heatConv", "heatEvap", "heatResp", "goose"],
+  reproductive: ["cycleDay", "lhPulseF", "lhPulseM", "lh", "fsh", "oestradiol", "progesterone", "testosterone", "testosteroneNmol", "pelvicFlow"] };
 
 const browser = await chromium.launch();
 let failed = 0;
@@ -82,7 +88,7 @@ for (const id of ids.filter(x => x.includes(only))){
     return { live: s.live, layers: layers.length, hidden: layers.filter(g => g.classList.contains("off") || g.classList.contains("dim")).length,
              card: card && card.textContent, name: CONTENT.systems[i].name, text: (document.querySelector(".sys-card p.text") || {}).textContent || "",
              legend: document.querySelectorAll(".sys-card .sys-legend li").length, pins: document.querySelectorAll("#s-pins .mk").length,
-             want: (CONTENT.systems[i].pins || []).length };
+             want: (CONTENT.systems[i].pins || []).filter(p => !p.sex || p.sex === s.sex).length };
   }, id);
   if (st.live !== id) fail(`the switch did not make it live (live = ${st.live})`);
   if (!st.layers) fail("no .sys-" + id + " layer in the scene");
@@ -119,6 +125,7 @@ for (const id of ids.filter(x => x.includes(only))){
   if (id === "immune") await infections(page, fail);
   if (id === "musculoskeletal") await steps(page, fail);
   if (id === "integumentary"){ await skin(page, fail); await heats(page, fail); }
+  if (id === "reproductive") await repro(page, fail);
 
   /* the organ pages' lens link */
   await page.goto(base + `?live=${id}&hour=17.5`);
@@ -288,6 +295,51 @@ async function heats(page, fail){
     else if (t.hour < 17.1 || t.hour > 18) fail(`a tap at noon left the clock at ${t.hour.toFixed(2)} h, not in the run`);
   }
   console.log(`  ✓ ${Object.keys(C.journeys).length} heat journey(s) at two levels, the rider at the hypothalamus, a pore and the air, Replay, the skin chip, tap a pore`);
+}
+/* the reproductive (HPG) axis: its channels, a pulse reaching the gonads and feedback coming back, and the sex switch */
+async function repro(page, fail){
+  const P = await page.evaluate(() => [3, 7.5, 12, 17.9, 20].map(h => Physio.at(h)));
+  const [night, morning, noon, run, evening] = P;
+  if (!(night.lhPulseF > noon.lhPulseF * 1.25)) fail(`the female's LH pulses come every ${night.lhPulseF.toFixed(0)} min asleep and ${noon.lhPulseF.toFixed(0)} awake: they should slow in sleep`);
+  if (night.lhPulseM !== noon.lhPulseM) fail("the male's LH pulses should keep the same pace day and night");
+  if (!(morning.testosteroneNmol > evening.testosteroneNmol * 1.15)) fail(`testosterone is ${morning.testosteroneNmol.toFixed(1)} nmol/L at 07:30 and ${evening.testosteroneNmol.toFixed(1)} at 20:00: no morning peak`);
+  if (!(run.pelvicFlow < .7 * noon.pelvicFlow)) fail(`pelvic blood flow is ${run.pelvicFlow.toFixed(2)} in the run and ${noon.pelvicFlow.toFixed(2)} at noon: it should fall`);
+  for (const sx of ["f", "m"]){
+    await page.evaluate(x => store.set({ hour: 12, sex: x }), sx);
+    await page.waitForTimeout(300);
+    /* watch for one female period (6 s here) plus the ride down and the steroids back */
+    const seen = await page.evaluate(async () => {
+      const out = { lh: 0, fsh: 0, fb: 0, gnrh: 0 }, dots = () => [...document.querySelectorAll("#s-reproDots circle")].filter(c => +c.getAttribute("opacity") > 0);
+      for (let i = 0; i < 60; i++){
+        await new Promise(r => setTimeout(r, 200));
+        for (const c of dots()){ const f = c.getAttribute("fill"); if (f === "#e08a3a") out.lh++; if (f === "#3f8fd0") out.fsh++; if (f === "#c46aa8") out.gnrh++; }
+        out.fb = Math.max(out.fb, ...[...document.querySelectorAll("#s-repro .rp-fb")].map(e => +e.getAttribute("opacity")));
+      }
+      return out;
+    });
+    if (!seen.gnrh) fail(`(${sx}) no GnRH pulse fired in 12 s`);
+    if (!seen.lh || !seen.fsh) fail(`(${sx}) LH (${seen.lh}) or FSH (${seen.fsh}) never rode down to the gonads`);
+    if (!(seen.fb > .6)) fail(`(${sx}) the feedback signs never flashed (max opacity ${seen.fb})`);
+  }
+  /* the switch in the card swaps the gonads and the pins, and the link keeps it */
+  for (const sx of ["m", "f"]){
+    await page.click(`.sys-card [data-sex="${sx}"]`);
+    await page.waitForTimeout(400);
+    const v = await page.evaluate(() => ({ sex: store.get().sex, shown: [...document.querySelectorAll("#s-repro .rp-sex")].filter(g => g.style.display !== "none").map(g => g.dataset.sx),
+      pins: [...document.querySelectorAll("#s-pins .mk")].map(e => e.getAttribute("aria-label")),
+      url: (b => { b.dispatchEvent(new Event("focus")); return decodeURIComponent(b.href); })(document.querySelector("#factCheckBtn")) }));
+    if (v.sex !== sx) fail(`the card's switch set sex ${v.sex}, not ${sx}`);
+    if (v.shown.join() !== sx) fail(`with ${sx} chosen the body draws the gonads of ${v.shown.join() || "neither"}`);
+    const want = sx === "f" ? /ovaries/i : /testes/i, not = sx === "f" ? /testes/i : /ovaries/i;
+    if (!v.pins.some(l => want.test(l)) || v.pins.some(l => not.test(l))) fail(`with ${sx} chosen the pins are: ${v.pins.join("; ")}`);
+    if (!new RegExp(`sex=${sx}`).test(v.url)) fail(`the view's link (${v.url}) does not keep sex=${sx}`);
+  }
+  /* and the link opens it again */
+  await page.goto(base + "?live=reproductive&sex=m&hour=12");
+  await page.waitForTimeout(800);
+  const back = await page.evaluate(() => ({ sex: HumanPhysiology.store.get().sex, shown: [...document.querySelectorAll("#s-repro .rp-sex")].filter(g => g.style.display !== "none").map(g => g.dataset.sx).join() }));
+  if (back.sex !== "m" || back.shown !== "m") fail(`?sex=m opened sex ${back.sex}, drawing ${back.shown}`);
+  console.log(`  ✓ HPG channels, a pulse to the gonads and feedback back (female and male), the switch, its pins and ?sex=`);
 }
 /* the step journey, stop by stop, with the stride pinned to it, "Other leg" and a tap on a thigh */
 async function steps(page, fail){

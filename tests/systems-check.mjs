@@ -31,6 +31,10 @@
    run), that a GnRH pulse fires within one period and its LH and FSH reach the gonads (the
    feedback signs flash as the steroids come back), and that the Female / Male switch in the
    card swaps the drawn gonads and the sex-specific pins and is kept in the link as ?sex=.
+   Then the menstrual cycle: the LH surge mid-cycle, progesterone and the core temperature
+   (+0.3–0.5 °C) and a lower PaCO₂ in the luteal phase, nothing changed on day 8 or for the male,
+   the card's day slider and its text, the corpus luteum after ovulation, the period's drops,
+   the "+" signs in the surge, the time-lapse button, and ?day= in the link and back.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -55,7 +59,7 @@ const HOURS = [3, 7.75, 12, 17.5, 18.6, 19.6];
 const CHANNELS = { urinary: ["gfr", "urineFlow", "urineOsm", "renin", "bladder"], immune: ["lymphFlow", "chyle", "nodeTraffic", "spleen", "neutrophils", "lymphocytes", "il6"],
   musculoskeletal: ["muscleVO2", "muscleGlycogen", "lactate", "cadence", "grf", "boneStrain"],
   integumentary: ["skinTemp", "skinFlow", "sweatRate", "tewl", "heatMade", "heatRad", "heatConv", "heatEvap", "heatResp", "goose"],
-  reproductive: ["cycleDay", "lhPulseF", "lhPulseM", "lh", "fsh", "oestradiol", "progesterone", "testosterone", "testosteroneNmol", "pelvicFlow"] };
+  reproductive: ["cycleDay", "lhPulseF", "lhPulseM", "lh", "fsh", "oestradiol", "progesterone", "inhibinA", "inhibinB", "lining", "follicle", "testosterone", "testosteroneNmol", "pelvicFlow"] };
 
 const browser = await chromium.launch();
 let failed = 0;
@@ -340,6 +344,52 @@ async function repro(page, fail){
   const back = await page.evaluate(() => ({ sex: HumanPhysiology.store.get().sex, shown: [...document.querySelectorAll("#s-repro .rp-sex")].filter(g => g.style.display !== "none").map(g => g.dataset.sx).join() }));
   if (back.sex !== "m" || back.shown !== "m") fail(`?sex=m opened sex ${back.sex}, drawing ${back.shown}`);
   console.log(`  ✓ HPG channels, a pulse to the gonads and feedback back (female and male), the switch, its pins and ?sex=`);
+  await cycle(page, fail);
+}
+/* the menstrual cycle: the channels by day, the card's slider and time-lapse, the drawing and ?day= */
+async function cycle(page, fail){
+  await page.evaluate(() => { window.store = HumanPhysiology.store; window.Physio = HumanPhysiology.Physio; });
+  const at = (d, sx = "f") => page.evaluate(([d, sx]) => { store.set({ cycleDay: d, sex: sx }); const p = Physio.at(12);
+    return { lh: p.lh, fsh: p.fsh, e2: p.oestradiol, p4: p.progesterone, t: p.coreTemp, pc: p.paco2, ve: p.ve, pulse: p.lhPulseF, phase: p.cyclePhase, ov: p.ovulated }; }, [d, sx]);
+  const d8 = await at(8), d13 = await at(13), d21 = await at(21), d3 = await at(3), m21 = await at(21, "m"), m8 = await at(8, "m");
+  if (!(d13.lh > 4 * d8.lh)) fail(`LH is ${d13.lh} IU/L on day 13 and ${d8.lh} on day 8: no mid-cycle surge`);
+  if (!(d21.p4 > 30 && d8.p4 < 3)) fail(`progesterone is ${d21.p4} nmol/L on day 21 and ${d8.p4} on day 8 (want > 30 and < 3)`);
+  const dt = d21.t - d8.t;
+  if (!(dt >= .3 && dt <= .5)) fail(`the core is ${dt.toFixed(2)} °C warmer on day 21 than on day 8 (want 0.3–0.5)`);
+  if (!(d21.pc < d8.pc - 1.5 && d21.ve > d8.ve)) fail(`PaCO₂ ${d21.pc.toFixed(1)} vs ${d8.pc.toFixed(1)} mmHg and ventilation ${d21.ve.toFixed(2)} vs ${d8.ve.toFixed(2)} L/min on days 21 and 8: progesterone should drive breathing`);
+  if (Math.abs(m21.t - m8.t) > 1e-9 || Math.abs(m21.pc - m8.pc) > 1e-9) fail("with the male shown the cycle day changes the core temperature or PaCO₂");
+  if (!(d21.pulse > 1.4 * d8.pulse)) fail(`LH pulses every ${d21.pulse} min on day 21 and ${d8.pulse} on day 8: they should slow in the luteal phase`);
+  if (d3.phase !== "period" || d13.phase !== "surge" || d21.phase !== "luteal" || d8.ov || !d21.ov) fail(`phases ${d3.phase}, ${d13.phase}, ${d21.phase}; ovulated on day 8 ${d8.ov}, day 21 ${d21.ov}`);
+  /* the card: the slider sets the day, its text follows, and the drawing with it */
+  await page.evaluate(() => store.set({ cycleDay: 8, sex: "f", hour: 12 }));
+  await page.waitForTimeout(300);
+  if (!(await page.$(".sys-card [data-cycle]"))){ fail("the reproductive card has no cycle box with the female shown"); return; }
+  const slide = async d => { await page.$eval(".sys-card [data-cy-range]", (r, v) => { r.value = v; r.dispatchEvent(new Event("input", { bubbles: true })); }, d); await page.waitForTimeout(500);
+    return page.evaluate(() => ({ day: store.get().cycleDay, label: document.querySelector("[data-cy-day]").textContent, read: document.querySelector("[data-cy-read]").textContent,
+      text: document.querySelector("[data-cy-text]").textContent, cl: document.querySelector("#s-repro .rp-dom").classList.contains("rp-cl"),
+      plus: [...document.querySelectorAll("#s-repro .rp-plus")].some(e => e.style.display !== "none"),
+      blood: Math.max(...[...document.querySelectorAll("#s-repro .rp-blood")].map(e => +e.getAttribute("opacity"))) })); };
+  const c21 = await slide(21), c13 = await slide(13), c2 = await slide(2), c8 = await slide(8);
+  if (c21.day !== 21 || !/Day 21/.test(c21.label) || !/progesterone 45/.test(c21.read)) fail(`the slider at 21: day ${c21.day}, "${c21.label}", "${c21.read}"`);
+  if (c21.text.length < 80 || c21.text === c8.text) fail("the cycle box's text doesn't change with the phase");
+  if (!c21.cl || c8.cl) fail(`the corpus luteum is drawn on day 21: ${c21.cl}, on day 8: ${c8.cl}`);
+  if (!c13.plus || c8.plus) fail(`the "+" signs show on day 13: ${c13.plus}, on day 8: ${c8.plus}`);
+  if (!(c2.blood > 0) || c8.blood > 0) fail(`drops of blood on day 2: ${c2.blood}, on day 8: ${c8.blood}`);
+  /* the time-lapse moves the days on, and the link keeps the day */
+  await page.click(".sys-card [data-cy-play]");
+  await page.waitForTimeout(3200);
+  const run = await page.evaluate(() => ({ day: store.get().cycleDay, on: store.get().cyclePlaying }));
+  if (!run.on || !(run.day > 9.5)) fail(`the time-lapse left the day at ${run.day.toFixed(2)} (playing ${run.on})`);
+  await page.click(".sys-card [data-cy-play]");
+  await page.evaluate(() => store.set({ cycleDay: 21 }));
+  const url = await page.evaluate(() => (b => { b.dispatchEvent(new Event("focus")); return decodeURIComponent(b.href); })(document.querySelector("#factCheckBtn")));
+  if (!/[?&]day=21\b/.test(url)) fail(`the view's link (${url}) does not keep day=21`);
+  await page.goto(base + "?live=reproductive&sex=f&hour=12&day=21");
+  await page.waitForTimeout(800);
+  const back = await page.evaluate(() => ({ day: HumanPhysiology.store.get().cycleDay, t: HumanPhysiology.Physio.at(12).coreTemp }));
+  if (back.day !== 21 || !(back.t > d8.t + .3)) fail(`?day=21 opened day ${back.day} with the core at ${back.t.toFixed(2)} °C`);
+  await page.evaluate(() => HumanPhysiology.store.set({ cycleDay: 8 }));
+  console.log(`  ✓ the cycle: the surge, luteal progesterone, +${dt.toFixed(2)} °C and PaCO₂ −${(d8.pc - d21.pc).toFixed(1)} mmHg, the slider, the corpus luteum, "+" in the surge, the period, the time-lapse and ?day=`);
 }
 /* the step journey, stop by stop, with the stride pinned to it, "Other leg" and a tap on a thigh */
 async function steps(page, fail){

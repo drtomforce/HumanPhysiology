@@ -175,8 +175,17 @@ Each row was read and judged against the paper's abstract. A citation came off o
 | `gold1996` (pharyngeal critical pressure; no abstract), on 2026-11-30 | throat | 54 | 37 | 17 | Pcrit, the Starling resistor, CPAP and the OSA model |
 | `bohadana2014` (lung auscultation), on 2026-11-30 | lungs | 49 | 46 | 3 | breath sounds, wheezes, crackles and the sound model |
 | `camaschella2015` (iron-deficiency anaemia), on 2026-11-30 | blood | 48 | 40 | 8 | iron absorption, stores, ferritin, blood loss and the iron scenarios |
+| `ganz2013` (systemic iron homeostasis), on 2026-11-30 | body, blood | 42 | 19 | 23 | hepcidin, ferroportin, absorption, recycling and the iron model; 3 re-cited by look-up |
+| `krammer2018` (influenza primer), on 2026-11-30 | body | 40 | 26 | 14 | the flu journey’s virology, immunity and vaccine rows; 5 re-cited by look-up |
+| `eckert2013` (OSA phenotypes), on 2026-11-30 | throat | 39 | 15 | 24 | the endotypes, Pcrit, genioglossus, arousal and loop gain, the OSA model (4 mandibular-advancement glossary rows re-cited to `nice-ng202`) |
+| `gurtner2008` (wound repair), on 2026-11-30 | skin | 37 | 31 | 6 | the healing phases, cells and the wound model |
+| `casa2007` (cold-water immersion), on 2026-11-30 | skin | 37 | 7 | 30 | heat stroke and its cooling; 2 re-cited by look-up |
+| `heit2015` (VTE epidemiology), on 2026-11-30 | blood | 35 | 32 | 3 | Virchow’s triad, the risk multipliers and the clot scenarios |
+| `webb1988` (season, latitude and vitamin D), on 2026-11-30 | skin | 34 | 26 | 8 | the vitamin D winter question, scenario and sun model; 2 re-cited by look-up |
+| `neitz2011` (colour-vision genetics), on 2026-11-30 | eyes | 29 | 28 | 1 | the cone opsins, colour defects and the Rayleigh match |
+| `halmagyi1988` (the head impulse sign), on 2026-11-30 | ears | 29 | 7 | 22 | the head impulse test and the VOR model; 1 re-cited by look-up |
 
-437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
+437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
 
 **Found while narrowing: a claim the paper contradicts.** `muscles` `organ-content:alter.scenarios.8.college` says "Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen", citing `coyle1986`. Its abstract says: "The pattern of muscle glycogen utilization, however, was not different during the first 3 h of exercise with the placebo or the carbohydrate feedings." Carbohydrate maintained blood glucose and carbohydrate oxidation instead. Some running studies do report sparing in type I fibres, but that is recalled, not looked up. So "spare glycogen" should become "maintain blood glucose and carbohydrate oxidation, and spare liver glycogen", or the claim needs a source that supports it. The text is unchanged; this is for whoever checks the muscles page next (or file it as an issue).
 

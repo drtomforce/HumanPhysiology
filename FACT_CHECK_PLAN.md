@@ -198,8 +198,28 @@ Each row was read and judged against the paper's abstract. A citation came off o
 | `rubin1984` (dynamic loads and bone formation), on 2026-12-01 | body, bones | 22 | 14 | 8 | loading, unloading and the astronaut question; 1 re-cited by look-up |
 | `lymn1971` (the cross-bridge cycle; no abstract), on 2026-12-01 | muscles | 21 | 20 | 1 | the cross-bridge cycle and contraction intros |
 | `hofstetter1950` (accommodation and age; not in Europe PMC), on 2026-12-01 | eyes | 21 | 21 | 0 | every row is about accommodation and age: not a blanket set |
+| `finer1994` (single-myosin mechanics), on 2026-12-01 (second run) | muscles | 20 | 3 | 17 | the ~10 nm stroke and pN forces; 1 re-cited by look-up |
+| `stabler2013` (B12 deficiency; no abstract), on 2026-12-01 (second run) | blood | 20 | 18 | 2 | B12, megaloblastic anaemia, pernicious anaemia |
+| `denbesten2013` (short-chain fatty acids), on 2026-12-01 (second run) | body, gut | 20 | 10 | 10 | fermentation and SCFAs |
+| `sato1989` (sweat gland function, Part I), on 2026-12-01 (second run) | body | 19 | 19 | 0 | sweat glands; three clinical glossary entries cite only it |
+| `komi2000` (stretch-shortening cycle), on 2026-12-01 (second run) | body | 19 | 17 | 2 | tendon recoil, pre-activation, the SSC |
+| `hecht1937` (dark adaptation), on 2026-12-01 (second run) | eyes | 19 | 19 | 0 | every row is about dark adaptation: not a blanket set |
+| `goldberg1971` (canal afferents; no abstract), on 2026-12-01 (second run) | ears | 19 | 11 | 8 | resting rate, sensitivity, cupula time constant |
+| `gerich2001` (renal gluconeogenesis), on 2026-12-01 (second run) | body, kidneys, liver | 19 | 8 | 11 | renal and fasting gluconeogenesis |
+| `dix1952` (positional nystagmus), on 2026-12-01 (second run) | ears | 19 | 17 | 2 | the BPPV question |
+| `west1983`, `grocott2009` (Everest gas exchange), on 2026-12-01 (second run) | lungs | 18 | 18 | 0 | every row is about Everest; 1 re-cited by look-up |
+| `singh2006`, `pfeffer2009` (Hb targets in CKD), on 2026-12-01 (second run) | bones | 18 | 13 | 5 | EPO-deficiency anaemia and ESA targets (5 removed from each); 1 re-cited by look-up |
+| `quigley1989` (ganglion cells and fields), on 2026-12-01 (second run) | eyes | 18 | 10 | 8 | glaucomatous loss; the pathways intro joined #48 |
+| `owen1969` (liver and kidney in starvation), on 2026-12-01 (second run) | liver | 17 | 8 | 9 | gluconeogenesis and ketogenesis in fasting |
+| `raphan1979` (velocity storage), on 2026-12-01 (second run) | ears | 17 | 11 | 6 | velocity storage, fixation suppression, the VOR model |
+| `turner1998` (three rules of bone adaptation), on 2026-12-01 (second run) | body | 16 | 12 | 4 | loading and the mechanostat; 1 re-cited by look-up |
+| `paules2017` (influenza), on 2026-12-01 (second run) | body | 15 | 15 | 0 | the flu journey (stop names cite only it) |
+| `herbison2016` (GnRH pulse and surge), on 2026-12-01 (second run) | body | 15 | 13 | 2 | the pulse generator and surge; 2 re-cited by look-up |
+| `chesler2016` (PIEZO2 in humans), on 2026-12-01 (second run) | body, skin | 15 | 5 | 10 | PIEZO2 rows; 2 re-cited by look-up, 1 fixed |
+| `baylor1984` (monkey rod photocurrents), on 2026-12-01 (second run) | eyes | 15 | 10 | 5 | rod currents, the flash model |
+| `weiss2019` (anaemia of inflammation), on 2026-12-01 (second run) | blood | 14 | 13 | 1 | inflammation and hepcidin rows; 2 re-cited by look-up |
 
-437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more, and 143 more on 2026-12-01). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
+437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more, and 143 more on 2026-12-01, then 107 more that morning). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
 
 **Found while narrowing: a claim the paper contradicts.** `muscles` `organ-content:alter.scenarios.8.college` says "Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen", citing `coyle1986`. Its abstract says: "The pattern of muscle glycogen utilization, however, was not different during the first 3 h of exercise with the placebo or the carbohydrate feedings." Carbohydrate maintained blood glucose and carbohydrate oxidation instead. Some running studies do report sparing in type I fibres, but that is recalled, not looked up. So "spare glycogen" should become "maintain blood glucose and carbohydrate oxidation, and spare liver glycogen", or the claim needs a source that supports it. The text is unchanged; this is for whoever checks the muscles page next (or file it as an issue).
 

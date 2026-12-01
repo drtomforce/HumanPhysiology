@@ -4256,6 +4256,7 @@ const EEG_CAP = {
 let stageKey = "";
 function renderStage(){
   const b = brainNow(), k = b.key;
+  if (hourCtl) hourCtl.set(hourCtl.inp.value); /* the slider label names the sleep stage, or "up all night" */
   const node = b.stage === "awake" ? (O.CONTENT.stages.awake[k] || O.CONTENT.stages.awake.rest) : O.CONTENT.stages[k];
   $("#stageBadge").style.setProperty("--c", STAGE_COLOR[k]);
   $("#stageBadge span").textContent = b.allNighter ? "Up all night" : b.asleep ? `Asleep · cycle ${b.cycle} of 5` : b.key === "wake" ? `Night · cycle ${b.cycle} of 5` : "Awake";
@@ -4338,7 +4339,7 @@ function procMessage(){
 }
 (() => {
   const host = $("#hourSlider");
-  hourCtl = slider(host, { id: "hourIn", label: "Time of day", min: 0, max: 23.95, step: 1 / 12, value: O.state().hour, fmt: v => { const st = stageAt(v); return `${fmtH(v)} · ${st ? (STAGE_SHORT[st.stage] === "Awake" ? "brief wake" : STAGE_SHORT[st.stage]) : "awake"}`; }, ends: ["midnight", "23:55"], onInput: v => O.set({ hour: v }) });
+  hourCtl = slider(host, { id: "hourIn", label: "Time of day", min: 0, max: 23.95, step: 1 / 12, value: O.state().hour, fmt: v => { const st = stageAt(v); return `${fmtH(v)} · ${st && proc.night ? "up all night" : st ? (STAGE_SHORT[st.stage] === "Awake" ? "brief wake" : STAGE_SHORT[st.stage]) : "awake"}`; }, ends: ["midnight", "23:55"], onInput: v => O.set({ hour: v }) });
   const jumps = [["Falling asleep", 23.07], ["Light sleep", 23.25], ["Deep sleep", 23.75], ["Dreaming", 4.5], ["Running", 17.5], ["Morning", 10.5]];
   const jh = $("#jumpBtns");
   jumps.forEach(([l, hr]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = l; b.onclick = () => O.set({ hour: hr }); jh.appendChild(b); });

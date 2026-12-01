@@ -3833,7 +3833,11 @@ const makeLung = () => {
   }
   /* settle the gases to a steady state for the current conditions */
   function settle(){
-    for (let i = 0; i < 400; i++){ control(.5); gases(.5); exchange(); }
+    /* step until steady: the CO₂ store's time constant can outlast 200 s, so a fixed count stopped short */
+    for (let i = 0; i < 1600; i++){
+      const o = S.PAO2, c = S.PACO2; control(.5); gases(.5); exchange();
+      if (i >= 400 && Math.abs(S.PAO2 - o) < 1e-4 && Math.abs(S.PACO2 - c) < 1e-4) break;
+    }
     /* start the chemoreflex chart with three steady minutes */
     chem.n = 0; chem.i = 0; for (let k = 720; k > 0; k--){ const tt = S.t - k * .25; chem.t[chem.i] = tt; chem.o2[chem.i] = S.PaO2; chem.co2[chem.i] = S.PaCO2; chem.ve[chem.i] = S.VE; chem.i = (chem.i + 1) % CHEM_N; chem.n++; }
   }
@@ -4111,7 +4115,13 @@ $$("[data-altitude]").forEach((host, i) => {
   host.innerHTML = `<div class="sl"><label for="alt${i}">Altitude <output data-alt-out></output></label><input id="alt${i}" data-alt type="range" min="0" max="8848" step="50" value="0">
     <div class="ends"><span>Sea level</span><span>Everest</span></div></div>`;
 });
-$$("[data-alt]").forEach(inp => inp.addEventListener("input", e => { Lung.S.alt = +e.target.value; $$("[data-alt]").forEach(x => { if (x !== e.target) x.value = e.target.value; }); O.altered(); }));
+/* settle the gases at once, as loading ?alt= does: the O₂ store otherwise takes minutes to follow,
+   while the A–a gradient follows the new PIO₂ at once (so in COPD PaO₂ rose as you went up) */
+let altFrame = 0;
+$$("[data-alt]").forEach(inp => inp.addEventListener("input", e => {
+  Lung.S.alt = +e.target.value; $$("[data-alt]").forEach(x => { if (x !== e.target) x.value = e.target.value; });
+  if (!altFrame) altFrame = requestAnimationFrame(() => { altFrame = 0; Lung.settle(); O.altered(); });
+}));
 /* O₂ curve sliders */
 $("#odcSliders").innerHTML = `<div class="sl"><label for="tempIn">Temperature <output id="tempOut"></output></label><input id="tempIn" type="range" min="34" max="41" step="0.1" value="37"><div class="ends"><span>Cold</span><span>Fever or hard exercise</span></div></div>
   <div class="sl"><label for="bpgIn">2,3-BPG in red cells <output id="bpgOut"></output></label><input id="bpgIn" type="range" min="2" max="9" step="0.1" value="5"><div class="ends"><span>Low (stored blood)</span><span>High (altitude, anaemia)</span></div></div>`;

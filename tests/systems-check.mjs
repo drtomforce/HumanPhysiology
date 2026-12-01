@@ -34,7 +34,11 @@
    Then the menstrual cycle: the LH surge mid-cycle, progesterone and the core temperature
    (+0.3–0.5 °C) and a lower PaCO₂ in the luteal phase, nothing changed on day 8 or for the male,
    the card's day slider and its text, the corpus luteum after ovulation, the period's drops,
-   the "+" signs in the surge, the time-lapse button, and ?day= in the link and back.
+   the "+" signs in the surge, the time-lapse button, and ?day= in the link and back. Then it plays
+   "follow a cycle" (?ride=cycle:<id>) stop by stop from day 1 to day 1 of the next cycle with the
+   day clock still, checks its text at four levels, the rider at the follicle, the pituitary and
+   the womb on the right days, Replay, that the male ends it, the card's button, the reproductive
+   organs' chip, and that tapping an ovary starts it.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -345,6 +349,7 @@ async function repro(page, fail){
   if (back.sex !== "m" || back.shown !== "m") fail(`?sex=m opened sex ${back.sex}, drawing ${back.shown}`);
   console.log(`  ✓ HPG channels, a pulse to the gonads and feedback back (female and male), the switch, its pins and ?sex=`);
   await cycle(page, fail);
+  await cycleRide(page, fail);
 }
 /* the menstrual cycle: the channels by day, the card's slider and time-lapse, the drawing and ?day= */
 async function cycle(page, fail){
@@ -390,6 +395,100 @@ async function cycle(page, fail){
   if (back.day !== 21 || !(back.t > d8.t + .3)) fail(`?day=21 opened day ${back.day} with the core at ${back.t.toFixed(2)} °C`);
   await page.evaluate(() => HumanPhysiology.store.set({ cycleDay: 8 }));
   console.log(`  ✓ the cycle: the surge, luteal progesterone, +${dt.toFixed(2)} °C and PaCO₂ −${(d8.pc - d21.pc).toFixed(1)} mmHg, the slider, the corpus luteum, "+" in the surge, the period, the time-lapse and ?day=`);
+}
+/* "follow a cycle": stop by stop at two levels, the cycle day moving with the ride while the day clock stays,
+   the rider at the ovary, the pituitary and the womb, the egg's stop on day 14, Replay, the male switching it off,
+   the reproductive panel's chip and a tap on an ovary */
+async function cycleRide(page, fail){
+  const C = await page.evaluate(() => JSON.parse(document.getElementById("body-content").textContent).cycleRide);
+  for (const [k, st] of Object.entries(C.stops))
+    for (const lv of ["name", "ms", "hs", "college", "phd"]) if (!st[lv] || st[lv].length < (lv === "name" ? 3 : 40)) fail(`cycle stop ${k} has no ${lv} text`);
+  const rider = () => page.evaluate(() => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(document.querySelector("#s-cycleRide .cas-dot").getAttribute("transform")); return [+m[1], +m[2]]; });
+  const near = (p, q, d) => p && Math.hypot(p[0] - q[0], p[1] - q[1]) < d;
+  for (const j of Object.keys(C.journeys)){
+    for (const lv of ["ms", "phd"]){
+      await page.goto(base + `?hour=10&level=${lv}&sex=m&ride=cycle:${j}`);
+      await page.waitForTimeout(900);
+      await page.evaluate(() => { window.store = HumanPhysiology.store; });
+      const st = await page.evaluate(() => ({ id: store.get().cycle, live: store.get().live, sex: store.get().sex, day: store.get().cycleDay, n: document.querySelectorAll(".journey-steps li").length,
+        card: document.querySelector("#cycleCard").classList.contains("on") }));
+      if (st.id !== j || st.live !== "reproductive" || st.sex !== "f" || !st.card){ fail(`?ride=cycle:${j} did not start it with the female shown (${JSON.stringify(st)})`); continue; }
+      if (st.day > 1.1) fail(`the cycle ride started on day ${st.day.toFixed(2)}, not day 1`);
+      const at = {}, days = {};
+      for (let i = 0; i < st.n; i++){
+        await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(400);
+        await page.evaluate(() => store.set({ ridePaused: true })); await page.waitForTimeout(80);
+        const r = await page.evaluate(() => ({ seg: store.get().cycleSeg, day: store.get().cycleDay, hour: store.get().hour, where: document.querySelector("#cycleCard .j-where").textContent,
+          on: (document.querySelector(".journey-steps li.on") || {}).textContent, text: (document.querySelector("#panel .reading .text") || {}).textContent || "",
+          meta: document.querySelector("#cycleCard .j-meta").textContent, crumb: (document.querySelector("[data-cy-ride-day]") || {}).textContent || "" }));
+        if (r.where !== r.on) fail(`${j} (${lv}), stop ${i + 1}: the card says "${r.where}" but the panel marks "${r.on}"`);
+        if (r.text.length < 40) fail(`${j} (${lv}), stop ${i + 1}: no text in the panel`);
+        if (/undefined|NaN/.test(r.meta)) fail(`${j} (${lv}), stop ${i + 1}: the card's meta reads "${r.meta}"`);
+        if (r.seg !== i) fail(`${j} (${lv}): stop ${i + 1} shows as stop ${r.seg + 1}`);
+        if (!new RegExp(`^Day ${Math.floor(r.day)} ·`).test(r.crumb)) fail(`${j} (${lv}), stop ${i + 1}: the panel says "${r.crumb}" on day ${r.day.toFixed(2)}`);
+        if (r.hour !== 10) fail(`${j} (${lv}), stop ${i + 1}: the day clock moved to ${r.hour.toFixed(2)} h`);
+        at[r.where] = await rider(); days[r.where] = r.day;
+        await page.click("#cycleCard [data-j=next]");
+        await page.waitForTimeout(120);
+      }
+      await page.waitForTimeout(300);
+      const end = await page.evaluate(() => ({ toast: document.querySelector("#cycleCard .j-toast").textContent, meta: document.querySelector("#cycleCard .j-meta").textContent, day: store.get().cycleDay,
+        blood: Math.max(...[...document.querySelectorAll("#s-repro .rp-blood")].map(e => +e.getAttribute("opacity"))) }));
+      if (end.toast !== C.journeys[j].effect) fail(`${j}: arrival says "${end.toast}", not "${C.journeys[j].effect}"`);
+      if (!/28\.0 days of real time/.test(end.meta)) fail(`${j}: the end says "${end.meta}", not 28 days`);
+      if (!(end.day < 1.1)) fail(`${j}: the ride ended on day ${end.day.toFixed(2)}, not day 1 of the next cycle`);
+      /* the rider goes where the text says, on the right days */
+      const S = C.stops;
+      if (!near(at[S.selection.name], [637, 574], 3)) fail(`${j}: at selection the rider is at ${at[S.selection.name]}, not the dominant follicle`);
+      if (!near(at[S.surge.name], [600, 166], 3)) fail(`${j}: at the surge the rider is at ${at[S.surge.name]}, not the pituitary`);
+      if (!near(at[S.period.name], [600, 578], 3)) fail(`${j}: at the period the rider is at ${at[S.period.name]}, not the womb`);
+      const dd = k => days[S[k].name];
+      if (!(dd("selection") >= 5 && dd("selection") < 11.5)) fail(`${j}: selection on day ${dd("selection")}`);
+      if (!(dd("ovulation") >= 13 && dd("ovulation") < 14)) fail(`${j}: ovulation on day ${dd("ovulation")}`);
+      if (!(dd("eggTube") >= 14 && dd("eggTube") < 15)) fail(`${j}: the egg in the tube on day ${dd("eggTube")}`);
+      if (!(dd("corpusLuteum") >= 15 && dd("corpusLuteum") < 21)) fail(`${j}: the corpus luteum on day ${dd("corpusLuteum")}`);
+      if (!(dd("luteolysis") >= 21 && dd("luteolysis") < 28)) fail(`${j}: luteolysis on day ${dd("luteolysis")}`);
+      /* Replay starts again from day 1 */
+      await page.click("#cycleCard [data-j=next]"); await page.waitForTimeout(300);
+      const again = await page.evaluate(() => ({ seg: store.get().cycleSeg, id: store.get().cycle, day: store.get().cycleDay }));
+      if (again.id !== j || again.seg !== 0 || again.day > 1.1) fail(`${j}: Replay didn't start again from day 1 (${JSON.stringify(again)})`);
+    }
+  }
+  /* the male ends it (the cycle is the female's) */
+  await page.evaluate(() => store.set({ sex: "m" })); await page.waitForTimeout(400);
+  if (await page.evaluate(() => store.get().cycle != null || document.querySelector("#cycleCard").classList.contains("on"))) fail("switching to the male didn't end the cycle ride");
+  /* the card's button, the reproductive panel's chip and a tap on an ovary start it */
+  await page.goto(base + "?live=reproductive&sex=f&hour=12&day=8");
+  await page.waitForTimeout(900);
+  await page.evaluate(() => { window.store = HumanPhysiology.store; });
+  await page.click(".sys-card [data-cycleride]"); await page.waitForTimeout(400);
+  if ((await page.evaluate(() => store.get().cycle)) !== "typical") fail("the reproductive card's button didn't start the cycle ride");
+  await page.click("#cycleCard [data-j=stop]"); await page.waitForTimeout(500);
+  if (await page.evaluate(() => store.get().cycle != null || document.querySelector("#cycleCard").classList.contains("on"))) fail("Stop didn't end the cycle ride");
+  await page.evaluate(() => store.set({ topic: "reproductive" })); await page.waitForTimeout(500);
+  if (!(await page.$("#panel [data-cycleride]"))) fail("the reproductive organs' panel has no cycle-ride chip");
+  else {
+    await page.click("#panel [data-cycleride]"); await page.waitForTimeout(500);
+    if ((await page.evaluate(() => store.get().cycle)) !== "typical") fail("the reproductive organs' chip didn't start the cycle ride");
+    await page.click("#cycleCard [data-j=stop]"); await page.waitForTimeout(700);
+  }
+  /* back on the whole body (the camera eases home), tap an ovary that isn't covered */
+  await page.evaluate(() => store.set({ topic: null })); await page.waitForTimeout(1500);
+  const box = await page.evaluate(() => {
+    for (const e of document.querySelectorAll("#s-repro .rp-ovary")){
+      const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = document.elementFromPoint(x, y);
+      if (hit && hit.closest("#scene") && !hit.closest(".mk")) return { x, y };
+    }
+    return null;
+  });
+  if (!box) fail("both ovaries are covered, so neither can be tapped");
+  else {
+    await page.mouse.click(box.x, box.y); await page.waitForTimeout(500);
+    if ((await page.evaluate(() => store.get().cycle)) !== "typical") fail(`tapping an ovary didn't start the cycle ride (${JSON.stringify(await page.evaluate(() => ({ topic: store.get().topic, live: store.get().live, sex: store.get().sex })))})`);
+    else { await page.click("#cycleCard [data-j=stop]"); await page.waitForTimeout(500); }
+  }
+  await page.evaluate(() => store.set({ cycleDay: 8 }));
+  console.log(`  ✓ ${Object.keys(C.journeys).length} cycle journey(s) at two levels, day 1 to day 1 with the clock still, the rider at the follicle, the pituitary and the womb, Replay, the male ends it, the card's button, the organ chip, tap an ovary`);
 }
 /* the step journey, stop by stop, with the stride pinned to it, "Other leg" and a tap on a thigh */
 async function steps(page, fail){

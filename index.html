@@ -84,11 +84,16 @@
                    a sudomotor signal runs to a forearm sweat gland, and the heat,
                    back round the body, leaves the forearm as the sweat evaporates;
                    text in CONTENT.heat.
+                   CYCLES lists the cycle journeys (cycle ride), timed like CASCADES:
+                   step legs of days at the ovary, the pituitary and the womb, blood
+                   legs for FSH, oestradiol, LH and progesterone along the HPG tracks,
+                   and the egg down the tube; the ride drives store.cycleDay (from day 1
+                   to day 1 of the next cycle); text in CONTENT.cycleRide.
 
  3. STORE           Single source of truth {hour, level, topic, playing, shown, live,
                    follow, followSeg, impulse, impulseSeg, cascade, cascadeSeg, breath,
                    breathSeg, bite, biteSeg, drop, dropSeg, infection, infectionSeg,
-                   step, stepSeg, heat, heatSeg, ridePaused}. shown = which body systems
+                   step, stepSeg, heat, heatSeg, cycle, cycleSeg, ridePaused}. shown = which body systems
                    are drawn; live = the one that is animated (setSystem / setLive keep
                    the two consistent). follow = the red cell the camera tracks
                    (startFollow / stopFollow); followSeg = the leg of its journey.
@@ -100,7 +105,8 @@
                    urinary journey (startDrop / stopDrop), infection / infectionSeg
                    for an infection journey (startInfection / stopInfection), step / stepSeg
                    for a step journey (startStep / stopStep) and heat / heatSeg for a
-                   heat journey (startHeat / stopHeat); one ride at a time
+                   heat journey (startHeat / stopHeat), cycle / cycleSeg for a cycle
+                   journey (startCycle / stopCycle); one ride at a time
                    (stopRides), and riding(s) says whether one is on.
 
  4. SCENE           Stylised see-through body plus a window showing the sky.
@@ -167,6 +173,10 @@
                    time-lapse in the blood and at the hypothalamus, slow motion on the
                    nerve); HEAT CARD shows the stop, what carries the heat, a reading
                    of the hour (heat made, core, sweat, skin blood flow, evaporation).
+                   CYCLE RIDE follows one menstrual cycle (lapseRide, days per stop at
+                   the ovary and the brain, seconds on the blood legs); it moves the
+                   cycle day, not the day clock; CYCLE CARD shows the stop, the
+                   messenger, the cycle day and the hormone of the stop.
 
  5. TOPICS          App.registerTopic({id, focus, side, ring, illustrate, simulate}).
                    Illustrations are pure functions ctx → SVG string;
@@ -180,7 +190,7 @@
 
  7. UI              Panel (intro with the live-system and sleep-stage cards, organ
                    view with "Part of" chips, red-cell, nerve-impulse, hormone-cascade,
-                   breath, bite, drop, infection, step and heat journey views), timeline with
+                   breath, bite, drop, infection, step, heat and cycle journey views), timeline with
                    the hypnogram strip, level switch, system switches, glossary tooltips.
 
  7b. REPORT        The REPORTER blocks (synced from organs/_template.html by
@@ -613,9 +623,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .rp-dom.rp-cl{ fill:#f2c94c; stroke:#c99a1e; }
 .rp-egg{ fill:#fff6e0; stroke:#c9a06a; stroke-width:.5; }
 .rp-blood{ fill:#b3243a; }
-#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo{ opacity:.28; }
-#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
-#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo{ opacity:.28; }
+#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
 #s-pins .mk{ cursor:pointer; outline:none; }
 #s-pins .mk circle{ fill:var(--pc, var(--ink)); stroke:var(--bg); stroke-width:2.4; }
 #s-pins .mk text{ fill:#fff; font:600 12px var(--sans); text-anchor:middle; pointer-events:none; }
@@ -897,6 +907,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
       <div class="journey" id="infectionCard" aria-live="polite"></div>
       <div class="journey" id="stepCard" aria-live="polite"></div>
       <div class="journey" id="heatCard" aria-live="polite"></div>
+      <div class="journey" id="cycleCard" aria-live="polite"></div>
       <div class="hotspots" id="hotspots"></div>
       <button class="zoom-reset" id="zoomReset" type="button">Whole body</button>
       <div class="mk-tip pin-tip" id="pinTip" role="tooltip"></div>
@@ -4371,6 +4382,102 @@ figure.ill svg{ display:block; width:100%; height:auto; }
         "phd": "When the evaporation needed is more than the air allows, the core keeps rising: the idea behind heat-stress indices such as the wet-bulb globe temperature. The long-quoted limit of survivable heat, a wet-bulb temperature of 35 °C, assumed a resting body with perfect sweating; in young adults at light activity in humid air, core temperature could no longer level off above a wet-bulb temperature of about 31 °C (Vecellio et al. 2022)."
       }
     }
+  },
+  "cycleRide": {
+    "journeys": {
+      "typical": {
+        "name": "A 28-day cycle",
+        "group": "Reproductive",
+        "blurb": "One menstrual cycle without a pregnancy, from the first day of one period to the first day of the next. FSH from the pituitary wakes a group of follicles, one of them takes the lead, and its oestradiol flips the brain’s feedback into an LH surge. The egg is released, the empty follicle becomes the corpus luteum and its progesterone readies the lining of the womb. With no embryo, the corpus luteum fades after about two weeks and the lining is shed.",
+        "effect": "Day 1 again: the lining is shed, and FSH is already rising for the next cycle"
+      }
+    },
+    "stops": {
+      "fshRise": {
+        "name": "The brakes come off: FSH rises",
+        "ms": "At the end of the last cycle the hormones from the ovary fell. Without them holding it back, the pituitary gland under the brain sends out a little more of a hormone called FSH. It rides the blood down to the ovaries in about a minute. Today is day 1, the first day of a period.",
+        "hs": "As the last cycle’s corpus luteum failed, oestradiol, progesterone and inhibin A fell, and their negative feedback lifted. GnRH pulses speed up and the pituitary releases more FSH (here from about 6 IU/L on day 28 to about 7.5 IU/L on day 3). FSH leaves the pituitary in the blood, passes through the heart and lungs and reaches the ovaries in about a minute. Day 1 is the first day of bleeding.",
+        "college": "The intercycle FSH rise starts in the last days of the previous luteal phase, as inhibin A and oestradiol fall: FSH is held back mostly by inhibin and oestradiol, LH mostly by the steroids. GnRH pulses speed up from about every 216 minutes late in the luteal phase to about every 94 minutes early in the follicular phase (Filicori et al. 1986). FSH has a half-life of hours, so its level reflects many pulses; the ride draws it as one packet from the pituitary to the ovary. By convention, day 1 is the first day of full menstrual flow.",
+        "phd": "A follicle keeps growing only while FSH stays above its own threshold, and how long FSH stays above it (the FSH window) decides how many follicles are selected. A slightly higher early follicular FSH, from ageing (as inhibin B falls) or from FSH injections in IVF, widens the window and lets more than one follicle grow. Early follicular FSH is the first hormone to rise in the late reproductive years, before the cycles shorten. Key sources: Filicori et al. 1986; Groome et al. 1996; Endotext."
+      },
+      "recruitment": {
+        "name": "A group of follicles wakes up",
+        "ms": "Each ovary holds thousands of tiny bags called follicles, each with an egg inside. FSH wakes up a small group of them, and they start to grow and fill with fluid. Meanwhile the period goes on for a few days.",
+        "hs": "FSH rescues a group (a cohort) of small antral follicles, about 2–5 mm across, from the dying-off (atresia) that would otherwise claim them. Their granulosa cells multiply and make oestradiol and inhibin B, which peaks early in the follicular phase (about 85 ng/L). These follicles had already been growing for months without needing FSH; only their last two weeks depend on it. Meanwhile the lining of the womb is shed over 3–7 days.",
+        "college": "Growth from a primordial follicle to ovulation takes several months. The early, gonadotropin-independent stages take most of it, and only the last ~2 weeks of antral growth need FSH. The cohort shows on ultrasound as the antral follicle count (follicles of 2–10 mm), and AMH from small growing follicles reflects its size. Inhibin B from the recruited follicles’ granulosa cells peaks in the early follicular phase (about 85 ng/L, Groome et al. 1996).",
+        "phd": "FSH acts on granulosa cells through a G-protein-coupled receptor (cAMP and PKA, with PI3K–AKT), inducing aromatase (CYP19A1) and, later, LH receptors. Androgens made by the theca cells under LH are aromatase’s substrate and, through androgen receptors, raise FSH-receptor expression in small antral follicles; one reason androgen excess in PCOS leaves many small follicles that stop growing. A girl is born with about 1–2 million primordial follicles and reaches puberty with about 300,000–400,000; only about 400 ovulate in a lifetime. Key sources: Groome et al. 1996; Guyton & Hall; Endotext."
+      },
+      "selection": {
+        "name": "One follicle takes the lead",
+        "ms": "One follicle grows faster than the others and becomes the leader. It makes more and more of a hormone called oestradiol, which makes the lining of the womb grow thick again. The other follicles stop growing and fade away.",
+        "hs": "The follicle with the most FSH receptors becomes the dominant follicle and grows by about 1.5–2 mm a day, to about 18–20 mm before ovulation. Its oestradiol climbs from about 180 to over 800 pmol/L. Oestradiol and inhibin B hold FSH down, so the smaller follicles, which need more FSH, starve and die (atresia), while the dominant one, now also answering LH, keeps growing. Oestradiol makes the lining grow again (the proliferative phase), here from about 4 to 10 mm.",
+        "college": "Selection follows the fall in FSH from about day 5–7, as oestradiol and inhibin B feed back (the FSH window closing). The dominant follicle survives because it has the most FSH receptors, gains LH receptors on its granulosa cells, has the richest blood supply (VEGF) and amplifies FSH’s signal locally (IGF). Two cells, two gonadotropins: LH drives the theca cells to make androstenedione, which FSH-primed granulosa cells aromatise to oestradiol. LH pulses come faster, from about every 94 to about every 71 minutes late in the follicular phase (Filicori et al. 1986).",
+        "phd": "Oestradiol rises roughly exponentially over the last 4–5 days before the surge; what the hypothalamus reads is the level and its duration, not the number of follicles. In ovulation induction, keeping FSH just above threshold for a short time favours a single dominant follicle, while higher doses rescue several and raise the risk of twins and ovarian hyperstimulation. The combined pill prevents ovulation mainly by holding FSH and LH down, so that no follicle is selected and no surge occurs. Key sources: Filicori et al. 1986; Stricker et al. 2006; Endotext."
+      },
+      "e2Ride": {
+        "name": "Oestradiol tells the brain",
+        "ms": "The big follicle now makes lots of oestradiol. It travels in the blood up to the brain and tells it that an egg is nearly ready.",
+        "hs": "Oestradiol leaves the ovary in its vein, rides up the vena cava to the heart, through the lungs and up the carotid arteries to the brain, in about a minute. There it reaches the hypothalamus and the pituitary. For most of the cycle oestradiol holds them back, but once it has stayed high (above about 700 pmol/L) for about two days, it switches to pushing them on: positive feedback.",
+        "college": "Only about 2% of oestradiol in the blood is free; the rest is bound to SHBG and albumin. It crosses into the brain easily, but GnRH neurons have almost no oestrogen receptor α, so oestradiol acts on them indirectly, through kisspeptin neurons that carry it. Positive feedback needs oestradiol above about 700 pmol/L (about 200 pg/mL) held for about 36–48 hours; the pituitary also becomes more sensitive to GnRH.",
+        "phd": "The switch is thought to involve two groups of kisspeptin neurons: the arcuate (infundibular) KNDy neurons that drive pulses, which oestradiol inhibits, and neurons of the preoptic area, which oestradiol stimulates and which generate the surge (in rodents those of the anteroventral periventricular nucleus). People without working kisspeptin signalling (KISS1R mutations) do not go through puberty. Key sources: Herbison 2016; Endotext."
+      },
+      "surge": {
+        "name": "The switch: an LH surge",
+        "ms": "The brain and the pituitary gland answer with a huge burst of the hormone LH, many times more than usual. This burst is the signal for the egg to be released.",
+        "hs": "With oestradiol high, the hypothalamus releases more GnRH and the pituitary becomes much more sensitive to it, so LH climbs from about 9 to about 40 IU/L within a day or so, and FSH rises too. The surge lasts about 48 hours. On the body the “−” signs turn into “+”: the feedback is now positive.",
+        "college": "The surge has a fast rise (~14 h), a plateau (~14 h) and a slower fall (~20 h), about 48 hours in all. Oestradiol and GnRH prime the gonadotrophs, raising their GnRH receptors and their store of LH. A small rise in progesterone just before ovulation, from the luteinising granulosa cells, sharpens the surge and drives the mid-cycle FSH peak. The surge ends as the pituitary’s LH runs down and progesterone feeds back.",
+        "phd": "The surge’s peak is brief, so daily blood samples catch it at different points: reference values synchronised to the LH peak (Stricker et al. 2006) show a lower, broader peak than frequent sampling. Home ovulation tests detect LH in urine above about 25–40 IU/L; ovulation usually follows within about a day or two of the first positive test. There is no surge in functional hypothalamic amenorrhoea (too little GnRH drive), usually none in PCOS (fast pulses, high LH and arrested follicles), and none in pregnancy. Key sources: Stricker et al. 2006; Endotext."
+      },
+      "lhRide": {
+        "name": "LH rides to the follicle",
+        "ms": "The LH travels down in the blood to the big follicle in the ovary, in about a minute.",
+        "hs": "LH takes the same route as FSH: down the neck veins to the heart, through the lungs, down the aorta and an ovarian artery to the ovary, about a minute in all. At the dominant follicle it binds to LH receptors that FSH has put on its granulosa cells; the small follicles, without them, hardly respond.",
+        "college": "LH and hCG share one receptor (LHCGR), coupled to Gs and cAMP. In the follicle about to ovulate, LH works mostly indirectly: the outer (mural) granulosa cells release EGF-like factors (amphiregulin, epiregulin) that act on the cumulus cells around the egg. These close the gap junctions that kept cGMP high inside the egg, and as cGMP falls the egg’s meiotic arrest ends.",
+        "phd": "LH has a half-life of about 20–30 minutes, hCG of about a day, which is why IVF uses an hCG injection as the ‘trigger’ that stands in for the surge, and why a GnRH-agonist trigger (a short surge from the woman’s own pituitary) lowers the risk of ovarian hyperstimulation syndrome. Key sources: Endotext; Guyton & Hall."
+      },
+      "ovulation": {
+        "name": "Ovulation: the egg is released",
+        "ms": "About a day and a half after the LH burst starts, the big follicle bursts open and lets its egg out. The finger-like ends of the tube catch the egg.",
+        "hs": "The surge restarts the egg’s division (meiosis), loosens the cumulus cells around it and makes enzymes thin the follicle’s wall where it bulges from the ovary. About 36 hours after the surge begins, the follicle ruptures, and the egg, in its cloud of cumulus cells, is swept into the tube by the fimbriae. Some women feel a brief pain on one side (mittelschmerz). The fertile window is the six days ending on the day of ovulation.",
+        "college": "The egg completes its first meiotic division, puts out the first polar body and stops again at metaphase II; it finishes meiosis only if a sperm enters. Rupture needs prostaglandins (COX-2), proteases (plasmin, MMPs, ADAMTS-1) and contraction of the follicle’s outer wall. Conception followed only intercourse in the six days ending on the day of ovulation (Wilcox et al. 1995).",
+        "phd": "The egg can be fertilised for only about 12–24 hours after ovulation, but sperm survive in cervical mucus for up to about five days, which is why the fertile window starts days before ovulation. NSAIDs taken around mid-cycle can delay rupture, leaving a luteinised unruptured follicle. Which ovary ovulates is not strictly in turns. Key sources: Wilcox et al. 1995; Endotext."
+      },
+      "eggTube": {
+        "name": "Down the tube",
+        "ms": "The egg is moved slowly along the tube towards the womb by tiny hairs and gentle squeezing. If a sperm meets it here, a baby can start to grow. In this cycle, it doesn’t.",
+        "hs": "Cilia on the cells lining the tube and gentle contractions of its wall move the egg towards the womb. Fertilisation happens in the wide outer part of the tube. An egg lives only about 12–24 hours; if it isn’t fertilised it breaks down. A fertilised egg takes about 3–4 days to reach the womb and implants about 6–10 days after ovulation. Here we follow a cycle without a pregnancy, and the body draws the egg moving down the tube for four days.",
+        "college": "Transport is slowest where the wide ampulla meets the narrow isthmus, where an egg or embryo waits about 2–3 days; oestradiol and progesterone tune the cilia’s beat and the muscle’s contractions. An embryo that implants in the tube (an ectopic pregnancy, about 1–2% of pregnancies) is linked to a damaged tube, for example after chlamydia.",
+        "phd": "Both cilia and smooth muscle move the egg: women with primary ciliary dyskinesia have reduced fertility and more ectopic pregnancies, yet many conceive, so muscle contractions can partly stand in for the cilia. Chlamydia damages the ciliated epithelium and scars the tube. IVF was first developed to bypass blocked tubes. Key sources: Guyton & Hall; Endotext."
+      },
+      "corpusLuteum": {
+        "name": "The corpus luteum",
+        "ms": "The empty follicle turns into a small yellow gland, the corpus luteum. It makes the hormone progesterone, which gets the lining of the womb ready for a baby. Your body also gets a little warmer.",
+        "hs": "Under LH, the follicle’s granulosa and theca cells turn into lutein cells, full of the cholesterol droplets that make it yellow. Progesterone climbs from below 3 to about 45 nmol/L by day 21 (above about 30 nmol/L on day 21 shows that ovulation happened), and oestradiol and inhibin A rise again. Progesterone turns the lining into the secretory type, ready for an embryo, raises the core temperature by about 0.3–0.5 °C and makes you breathe a little more.",
+        "college": "Blood vessels grow into the luteinised granulosa layer within days (VEGF), making the corpus luteum one of the best-perfused tissues in the body. It depends on LH pulses, now slower. Lutein cells take up LDL cholesterol and make progesterone (P450scc, 3β-HSD); theca-lutein cells also make androgens, which granulosa-lutein cells turn into oestradiol. Inhibin A from the corpus luteum peaks mid-luteal (Groome et al. 1996).",
+        "phd": "In the mid- and late luteal phase progesterone is released in pulses that follow LH pulses, so a single blood value can vary several-fold within hours; a mid-luteal value above about 30 nmol/L is still taken as evidence of ovulation. Progesterone opens the window of implantation (about days 20–24); mifepristone, which blocks its receptor, closes it. Whether a short or weak luteal phase causes infertility is debated, as there is no reliable test. Key sources: Groome et al. 1996; Stricker et al. 2006; Endotext."
+      },
+      "p4Ride": {
+        "name": "Progesterone tells the brain",
+        "ms": "Progesterone travels in the blood up to the brain. It tells the brain to slow its signals down and makes the body a bit warmer.",
+        "hs": "Progesterone takes the oestradiol’s route back up to the brain. In the hypothalamus it slows the GnRH pulses (to about one every 2½ hours mid-luteal and one every 3½ hours late) and nudges the thermostat up, which is why the waking temperature stays higher until the period. With oestradiol and inhibin A it holds FSH down, so no new follicle is chosen.",
+        "college": "Progesterone slows GnRH pulses through its receptors on the arcuate KNDy neurons, which release dynorphin onto one another: luteal LH pulses are fewer but larger, from about every 103 minutes early to about every 216 minutes late in the luteal phase (Filicori et al. 1986). It raises the thermoregulatory set point in the preoptic area and stimulates breathing, so PaCO₂ falls by a few mmHg (2.5 mmHg on the body).",
+        "phd": "Slow GnRH pulses favour making FSH’s β-subunit and fast pulses LH’s, so the slow luteal pulses help FSH rise once the corpus luteum fails and the brakes lift. In PCOS the hypothalamus is less sensitive to progesterone’s slowing, so pulses stay fast, LH stays high relative to FSH and follicles stop growing before one is selected. Key sources: Filicori et al. 1986; Endotext."
+      },
+      "luteolysis": {
+        "name": "The corpus luteum fades",
+        "ms": "If no baby has started, the corpus luteum lasts only about two weeks. Then it shrinks, and its hormones fall.",
+        "hs": "Without hCG from an embryo, the corpus luteum breaks down after about 14 days (luteolysis) and becomes a small white scar, the corpus albicans. Progesterone, oestradiol and inhibin A fall from about day 24, the temperature drops back, and some women notice premenstrual symptoms. As the brakes come off, FSH starts to rise again for the next cycle.",
+        "college": "In humans luteolysis is driven by the ovary itself, not by the womb as in sheep (where the womb’s prostaglandin F2α ends the cycle). LH pulses are slowest now, about every 216 minutes (Filicori et al. 1986). If a pregnancy starts, hCG from the embryo’s trophoblast acts on the same LH receptor and rescues the corpus luteum, until the placenta takes over making progesterone at about 7–9 weeks.",
+        "phd": "Why the human corpus luteum fails on time is not fully known: falling LH support, local prostaglandin F2α, endothelin and immune cells all play a part, and giving hCG can prolong it in a cycle without a pregnancy. The luteal phase is fairly constant at about 12–14 days, so ovulation is dated backwards from the next period. In a cycle without ovulation there is no corpus luteum, and bleeding follows a fall in oestradiol, often irregularly. Key sources: Filicori et al. 1986; Endotext."
+      },
+      "period": {
+        "name": "The next period: day 1 again",
+        "ms": "Without progesterone, the thick lining of the womb can’t stay. It comes away with some blood: a new period starts, and with it the next cycle.",
+        "hs": "When progesterone falls, the spiral arteries in the lining clamp down, and its outer (functional) layer breaks down and is shed with blood over about 3–7 days, on average about 30–40 mL. The deeper basal layer stays and regrows the lining. The first day of bleeding is day 1 of the next cycle, and the FSH already rising is waking the next group of follicles.",
+        "college": "Progesterone withdrawal sets off an inflammatory breakdown of the functional layer: prostaglandins (PGF2α narrows the spiral arterioles and contracts the womb’s muscle, causing cramps), neutrophils and macrophages, and matrix metalloproteinases. In research, a loss over 80 mL a cycle defines heavy bleeding; in the clinic (NICE in the UK) heavy menstrual bleeding is defined by how much it interferes with a woman’s life.",
+        "phd": "Heavy periods are the commonest cause of iron-deficiency anaemia in women of reproductive age (the blood page’s heavy-periods scenario). NSAIDs reduce both pain and blood loss by blocking prostaglandin synthesis; tranexamic acid, which blocks fibrinolysis in the lining, reduces the loss by roughly a third to a half; the levonorgestrel intrauterine system thins the lining and reduces it most. Key sources: Guyton & Hall; Endotext."
+      }
+    }
   }
 }
 </script>
@@ -4832,6 +4939,12 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "ERα": { "def": "Oestrogen receptor alpha: the main receptor through which oestradiol switches genes on, in the womb and in the brain.", "match": ["ERα", "oestrogen receptor α"] },
   "hCG": { "def": "Human chorionic gonadotropin: a hormone like LH from the early placenta that keeps the corpus luteum making progesterone. Pregnancy tests detect it.", "match": ["hCG"] },
   "luteolysis": { "def": "The breakdown of the corpus luteum about 14 days after ovulation when no pregnancy has started, so progesterone falls and a period follows.", "match": ["luteolysis"] },
+  "corpus albicans": { "def": "The small white scar left in the ovary when a corpus luteum breaks down.", "match": ["corpus albicans"] },
+  "fimbriae": { "def": "The finger-like fringe at the ovary end of each fallopian tube, which sweeps a released egg into the tube.", "match": ["fimbriae"] },
+  "mittelschmerz": { "def": "A brief one-sided pain in the lower belly that some women feel around ovulation.", "match": ["mittelschmerz"] },
+  "cumulus cells": { "def": "The granulosa cells that surround the egg in a follicle and go with it at ovulation.", "match": ["cumulus cells", "cumulus"] },
+  "ectopic pregnancy": { "def": "A pregnancy that implants outside the womb, most often in a fallopian tube. It cannot survive and can bleed dangerously.", "match": ["ectopic pregnancy", "ectopic pregnancies"] },
+  "fertile window": { "def": "The days of the cycle when intercourse can lead to a pregnancy: the six days ending on the day of ovulation.", "match": ["fertile window"] },
   "secretory phase": { "def": "The part of the menstrual cycle after ovulation, when progesterone makes the glands of the womb’s lining secrete, ready for an embryo.", "match": ["secretory phase"] },
   "prostaglandins": { "def": "Short-lived signalling lipids made in most tissues. In the womb they make the muscle contract and help shed the lining in a period.", "match": ["prostaglandins", "prostaglandin F2α"] },
   "NSAIDs": { "def": "Non-steroidal anti-inflammatory drugs, such as ibuprofen: painkillers that block the enzymes (COX-1 and COX-2) that make prostaglandins.", "match": ["NSAIDs", "NSAID", "COX-2"] },
@@ -6294,6 +6407,23 @@ const STRINGS = {
     sweat: p => `sweat ${p.sweatRate.toFixed(2)} L/h`,
     flow: p => `skin blood flow ${p.skinFlow.toFixed(1)} L/min, skin ${p.skinTemp.toFixed(1)} °C`,
     evap: p => `${Math.round(p.heatEvap / 10) * 10} W leave by evaporation`
+  },
+  followCycle: "Follow a cycle",
+  followingCycle: "Cycle ride · time-lapse",
+  cycleRideTitle: "Journey of a cycle",
+  cycleRideLede: "Follow one menstrual cycle from the first day of a period to the first day of the next. Days pass in a few seconds while the follicles grow and the corpus luteum works, and each hormone’s trip in the blood takes a few seconds. Only the day of the cycle moves, not the clock: the drawing, the hormones, the core temperature and the breathing follow it. The cycle is shown for the female.",
+  cycleRideHint: "Tip: with the reproductive system live and the female shown, tap an ovary, the womb or the pituitary to follow a cycle.",
+  cycleRideDay: "Cycle day",
+  cycleRideDone: t => `Done after ${t} of real time`,
+  cycleRideKind: { step: "at work in one place", blood: "riding the blood", tube: "down the tube" },
+  cycleRideRead: {
+    fsh: c => `FSH ${c.fsh.toFixed(1)} IU/L`,
+    foll: c => `FSH ${c.fsh.toFixed(1)} IU/L, inhibin B ${Math.round(c.inhibinB)} ng/L`,
+    e2: c => `oestradiol ${Math.round(c.oestradiol)} pmol/L, leading follicle ${Math.round(c.follicle)} mm`,
+    lh: c => `LH ${c.lh.toFixed(c.lh < 10 ? 1 : 0)} IU/L`,
+    egg: c => `progesterone ${c.progesterone.toFixed(c.progesterone < 10 ? 1 : 0)} nmol/L`,
+    p4: c => `progesterone ${c.progesterone.toFixed(c.progesterone < 10 ? 1 : 0)} nmol/L, core +${(.35 * c.luteal).toFixed(2)} °C`,
+    lining: c => `lining ${c.lining.toFixed(0)} mm`
   }
 };
 
@@ -6708,12 +6838,14 @@ const store = createStore({
   stepSeg: null,    /* which leg of that journey the step is on */
   heat: null,       /* id of the heat journey being followed, or null */
   heatSeg: null,    /* which leg of that journey the heat is on */
+  cycle: null,      /* id of the cycle journey being followed, or null */
+  cycleSeg: null,   /* which leg of that journey the ride is on */
   ridePaused: false, /* the ride (and the whole body with it) is frozen so you can read */
   ...loadSystems()
 });
 cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
-/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step or heat)? */
-const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null;
+/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat or a cycle)? */
+const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null;
 /* System switches. Switching a system on makes it live; switching off the
    live one hands "live" to another shown system (or to none). */
 function setSystem(id, on){
@@ -7610,6 +7742,49 @@ const HEAT_BY_ID = Object.fromEntries(HEATS.map(x => [x.id, x]));
 /* organ panels that offer the heat ride */
 const HEAT_FOR_TOPIC = { skin: "run", muscles: "run" };
 
+/* Cycle journeys (CYCLE RIDE), timed like CASCADES and on the same engine
+   (lapseRide): stop (text in CONTENT.cycleRide.stops), m (the messenger or the
+   cells that carry the story, in MOLECULES), t real seconds, step = cells at work
+   in one place (days here), b = a blood ride scaled by cardiac output along the
+   reproductive layer's tracks (RP_*: down to the dominant follicle's ovary, back
+   up to the brain), k = the kind of leg (tube), read = the hormone reading the
+   card shows (STRINGS.cycleRideRead). The ride starts on day 1 and its real time
+   is the cycle day (CYCLE_RIDE_DAY0 + real / DAY), so the body's drawing, the
+   hormone channels, the core temperature and the breathing follow it: the
+   recruited follicles (days 1–5), selection (to 11.5), the surge (11.5–13),
+   ovulation (13–14), the egg in the tube (14–15), the corpus luteum (15–21),
+   luteolysis (21–28) and the next period (28 → day 1). The stops' days are the
+   phases of CYCLE (the LH peak on day 13, the egg on day 14). The four blood legs
+   (~30 s each, a short cut that skips the lungs as the layer's tracks do) are a
+   few minutes in a 28-day ride. */
+const CYCLE_RIDE_DAY0 = 1;
+const RP_TO_OVARY = RP_TRUNK_DOWN + RP_BRANCH_DOWN.f[1], RP_TO_BRAIN = RP_BRANCH_UP.f[1] + RP_TRUNK_UP;
+const RP_TUBE_PTS = [[637, 572], [639, 568], [633, 558], [624, 556], [615, 561], [604, 566]];  /* along RP_TUBES[1], ovary → womb */
+const RP_WOMB = [600, 578];
+Object.assign(MOLECULES, {
+  cyFsh: ["#3f8fd0", "FSH"], cyFoll: ["#e7a0c0", "Follicles"], cyE2: ["#d9579a", "Oestradiol"], cyLh: ["#e08a3a", "LH"],
+  cyEgg: ["#e9c46a", "The egg"], cyP4: ["#d9a521", "Progesterone"], cyCl: ["#c9b27a", "The corpus luteum"], cyMenses: ["#b8323a", "The lining and blood"]
+});
+const CYCLES = [
+  { id: "typical", effect: "period", legs: [
+    { stop: "fshRise", m: "cyFsh", t: 30, b: 1, path: [cD(RP_TO_OVARY)], read: "fsh" },
+    { stop: "recruitment", m: "cyFoll", t: 4 * DAY, step: true, at: RP_GONADS.f[1], read: "foll" },
+    { stop: "selection", m: "cyE2", t: 6.5 * DAY, step: true, at: RP_DOM_FOLL, read: "e2" },
+    { stop: "e2Ride", m: "cyE2", t: 30, b: 1, path: [cD(RP_TO_BRAIN)], read: "e2" },
+    { stop: "surge", m: "cyLh", t: 1.5 * DAY, step: true, at: RP_PIT, read: "lh" },
+    { stop: "lhRide", m: "cyLh", t: 30, b: 1, path: [cD(RP_TO_OVARY)], read: "lh" },
+    { stop: "ovulation", m: "cyEgg", t: DAY, step: true, at: RP_DOM_FOLL, read: "lh" },
+    { stop: "eggTube", m: "cyEgg", t: DAY, k: "tube", path: [cP(...RP_TUBE_PTS)], read: "egg" },
+    { stop: "corpusLuteum", m: "cyP4", t: 6 * DAY, step: true, at: RP_DOM_FOLL, read: "p4" },
+    { stop: "p4Ride", m: "cyP4", t: 30, b: 1, path: [cD(RP_TO_BRAIN)], read: "p4" },
+    { stop: "luteolysis", m: "cyCl", t: 7 * DAY, step: true, at: RP_DOM_FOLL, read: "p4" },
+    { stop: "period", m: "cyMenses", t: DAY, step: true, at: RP_WOMB, read: "lining" }
+  ] }
+];
+const CYCLE_BY_ID = Object.fromEntries(CYCLES.map(x => [x.id, x]));
+/* organ panels that offer the cycle ride */
+const CYCLE_FOR_TOPIC = { reproductive: "typical" };
+
 function branchTree(rng, x, y, a, len, w, d, maxD){
   const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
   let out = `<path d="M${f1(x)} ${f1(y)}L${f1(x2)} ${f1(y2)}" stroke-width="${f1(w)}"/>`;
@@ -7897,7 +8072,7 @@ const Scene = (() => {
       ${RP_GONADS.m.map(([x, y], i) => { const [X, Y] = P(x, y), [ex, ey] = P(x + (i ? 6 : -6), y - 2);
         return `<ellipse cx="${ex}" cy="${ey}" rx="2.2" ry="6.5" class="rp-epid"/><ellipse cx="${X}" cy="${Y}" rx="5.5" ry="7.5" class="rp-testis"/>`; }).join("")}</g>`;
     return f + m + `<ellipse cx="${RP_HYPO[0]}" cy="${RP_HYPO[1]}" rx="10" ry="5.5" class="rp-hypo" opacity=".35"/><path d="${RP_STALK}" class="rp-portal"/>`
-      + `<ellipse cx="${RP_PIT[0]}" cy="${RP_PIT[1]}" rx="6" ry="4.4" class="rp-pit"/>${minus([615, 147])}${minus([612, 171])}<g id="s-reproDots"></g>`;
+      + `<ellipse cx="${RP_PIT[0]}" cy="${RP_PIT[1]}" rx="6" ry="4.4" class="rp-pit"/>${minus([615, 147])}${minus([612, 171])}<g id="s-reproDots"></g><g id="s-cycleRide"></g>`;
   }
   function build(){
     const limb = d => `<path d="${d}" class="skin"/>`;
@@ -8041,7 +8216,7 @@ const Scene = (() => {
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
     ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
-     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots"]
+     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide"]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
@@ -9043,7 +9218,7 @@ function piece(p){
 }
 
 /* =========================================================================
-   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE and HEAT RIDE share this engine. One signal (a
+   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE and CYCLE RIDE share this engine. One signal (a
    hormone, a bite of food) is followed leg by leg, and each leg plays for a
    few seconds on screen, so the speed-up changes from leg to leg. The options
    say where to draw (ref), which ride is which (byId), a leg's colour (col),
@@ -9287,6 +9462,23 @@ const HeatRide = lapseRide({
   restart: id => startHeat(id, true),
   effect(e, p, col, { ring, dots }){
     if (e === "cool"){ ring(p.x, p.y, MOLECULES.vapour[0], 26, .3); dots(p.x, p.y, MOLECULES.vapour[0], 14, false); dots(p.x, p.y + 30, MOLECULES.heat[0], 8, false); }
+  }
+});
+
+/* CYCLE RIDE — one menstrual cycle in time-lapse: days at the ovary, the
+   pituitary and the womb pass in a few seconds each (up to ~8 s for a week),
+   the hormones' trips in the blood in a few seconds. Unlike the other
+   time-lapse rides it doesn't move the day clock or speed up the body: its real
+   time moves the cycle day (cycleRideClock), and the reproductive layer draws
+   the day. It ends with the next period. */
+const CycleRide = lapseRide({
+  ref: "cycleRide", byId: CYCLE_BY_ID,
+  col: l => MOLECULES[l.m][0],
+  kindOf: l => l.k || "blood",
+  screen: (l, S) => l.real >= 3600 ? clamp(1.1 * l.real / DAY, 2.4, 8) : S ? Math.max(1.4, S.L / 150) : 2.4,
+  restart: id => startCycle(id, true),
+  effect(e, p, col, { ring, dots }){
+    if (e === "period"){ ring(p.x, p.y, MOLECULES.cyMenses[0], 22, .3); dots(p.x, p.y + 8, MOLECULES.cyMenses[0], 10, false); ring(p.x, p.y, MOLECULES.cyFsh[0], 36, .8); }
   }
 });
 
@@ -12973,6 +13165,7 @@ const Panel = (() => {
         ${id === "immune" ? `<button type="button" class="chip primary follow-btn" data-infection="">${esc(STRINGS.followInfection)}</button>` : ""}
         ${id === "musculoskeletal" ? `<button type="button" class="chip primary follow-btn" data-step="">${esc(STRINGS.followStep)}</button>` : ""}
         ${id === "integumentary" ? `<button type="button" class="chip primary follow-btn" data-heat="">${esc(STRINGS.followHeat)}</button>` : ""}
+        ${id === "reproductive" && s.sex === "f" ? `<button type="button" class="chip primary follow-btn" data-cycleride="">${esc(STRINGS.followCycle)}</button>` : ""}
         ${id === "reproductive" ? sexPick(s) + cycleBox(s) : ""}
         <div class="reading">
           <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
@@ -13012,6 +13205,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection || null)));
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
+    root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
     cyLast = ""; bindCycle();
@@ -13062,7 +13256,8 @@ const Panel = (() => {
       ${URINE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.urineTitle)}</p><div class="depth"><button type="button" class="chip" data-drop="${URINE_FOR_TOPIC[id]}">${esc(STRINGS.followUrine)}: ${esc(CONTENT.urine.journeys[URINE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${INFECTION_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.infectionTitle)}</p><div class="depth"><button type="button" class="chip" data-infection="${INFECTION_FOR_TOPIC[id]}">${esc(STRINGS.followInfection)}: ${esc(CONTENT.infection.journeys[INFECTION_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${STEP_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.stepTitle)}</p><div class="depth"><button type="button" class="chip" data-step="${STEP_FOR_TOPIC[id]}">${esc(STRINGS.followStep)}: ${esc(CONTENT.step.journeys[STEP_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
-      ${HEAT_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.heatTitle)}</p><div class="depth"><button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button></div></div>` : ""}`;
+      ${HEAT_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.heatTitle)}</p><div class="depth"><button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
+      ${CYCLE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.cycleRideTitle)}</p><div class="depth"><button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}`;
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
     const fig = root.querySelector("figure.ill");
     const restore = bindMarks(fig, fig.querySelector(".mk-tip"), i => esc(ctx.labels[i - 1]), pinned);
@@ -13083,6 +13278,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection || null)));
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
+    root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
   }
 
@@ -13238,6 +13434,52 @@ const Panel = (() => {
     root.querySelector("[data-stop]").addEventListener("click", stopHeat);
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step)));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+  }
+
+  /* while following a cycle: its legs as numbered stops, the current one explained, and the cycle's chart with a line at the day */
+  function renderCycle(s){
+    const C = CONTENT.cycleRide, j = CYCLE_BY_ID[s.cycle], jc = C.journeys[j.id], seg = s.cycleSeg || 0, li = LEVEL_INDEX[s.level];
+    const text = levelText(C.stops[j.legs[seg].stop], s.level);
+    const steps = j.legs.map((l, i) => `<li style="--c:${MOLECULES[l.m][0]}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(C.stops[l.stop].name)}</li>`).join("");
+    const key = CY_SERIES.map(([, c, l]) => `<li><i style="--c:${c}"></i>${esc(l)}</li>`).join("");
+    sim = null;
+    root.className = "panel-inner enter";
+    root.innerHTML = `
+      <div class="crumb">
+        <button type="button" class="link" data-home>
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
+        </button>
+        <span class="when" data-cy-ride-day></span>
+      </div>
+      <h2>${esc(STRINGS.cycleRideTitle)}</h2>
+      <p class="lede">${esc(STRINGS.cycleRideLede)}</p>
+      <section class="sys-card" style="--sc:${SYSTEM_BY_ID.reproductive.color}">
+        <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(jc.name)}</h3><span class="when">${esc(jc.group)}</span></div>
+        <p class="sys-blurb">${esc(jc.blurb)}</p>
+      </section>
+      <div class="cycle-box" data-cycle-ride>${cycleChart()}<ul class="cy-key">${key}</ul></div>
+      <ol class="journey-steps">${steps}</ol>
+      <div class="reading">
+        <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
+        <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
+        <div class="depth">${depthChips(li)}</div>
+      </div>
+      <div class="related"><div class="depth">
+        <button type="button" class="chip" data-stop>${esc(STRINGS.stopFollowing)}</button>
+      </div></div>
+      <p class="hint">${esc(STRINGS.cycleRideHint)}</p>`;
+    root.querySelector("[data-home]").addEventListener("click", stopCycle);
+    root.querySelector("[data-stop]").addEventListener("click", stopCycle);
+    root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+    syncCycleRide(s);
+  }
+  /* the ride's chart line and the day in the crumb follow store.cycleDay */
+  function syncCycleRide(s){
+    const box = root.querySelector("[data-cycle-ride]"); if (!box) return;
+    const c = cycleAt(s.cycleDay), ln = box.querySelector(".cy-now");
+    ln.setAttribute("x1", f1(cyX(c.day))); ln.setAttribute("x2", f1(cyX(c.day)));
+    const w = root.querySelector("[data-cy-ride-day]"), t = `${STRINGS.cycleDay(Math.floor(c.day))} · ${STRINGS.cyclePhase[c.phase]}`;
+    if (w.textContent !== t) w.textContent = t;
   }
 
   /* while following a hormone cascade: its legs as numbered stops, the current one explained */
@@ -13454,8 +13696,9 @@ const Panel = (() => {
 
   function render(s, force){
     const stage = sleepMinute(s.hour) >= 0 ? sleepAt(s.hour).stage + HYPNO.segs.findIndex(g => sleepMinute(s.hour) < g.to) : "";
-    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic;
-    const key = cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
+    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic;
+    const key = cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
+              : cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
               : stepping ? `step:${s.step}|${s.level}|${s.stepSeg}`
               : fighting ? `infection:${s.infection}|${s.level}|${s.infectionSeg}`
               : peeing ? `drop:${s.drop}|${s.level}|${s.dropSeg}`
@@ -13465,11 +13708,11 @@ const Panel = (() => {
               : riding ? `impulse:${s.impulse}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
                           : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
-    if (key === lastKey && !force){ syncCycle(s); return; }
+    if (key === lastKey && !force){ syncCycle(s); syncCycleRide(s); return; }
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
-    cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
+    cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
     if (!animate) root.classList.remove("enter");
     if (animate) $("#panel").scrollTop = 0;
   }
@@ -14406,9 +14649,94 @@ function stopHeat(){
   HeatRide.stop();
   store.set({ heat: null, heatSeg: null, ridePaused: false });
 }
+/* =========================================================================
+   CYCLE CARD — over the body while a cycle is followed: where the ride is, the
+   messenger, the cycle day, the hormone reading of the stop and the time-lapse
+   ========================================================================= */
+/* the cycle ride's real time is the cycle day (the ride's own clock; the day clock stays put) */
+const cycleRideClock = () => {
+  const q = CycleRide.info(); if (!q) return;
+  const d = wrapDay(CYCLE_RIDE_DAY0 + q.real / DAY);
+  if (Math.abs(d - store.get().cycleDay) > 1e-4) store.set({ cycleDay: d });
+};
+const CycleCard = (() => {
+  const box = $("#cycleCard");
+  let els = null, last = {}, li = -1, arrived = false, scrub = null;
+  function build(){
+    box.innerHTML = `
+      <p class="j-kicker">${esc(STRINGS.followingCycle)}</p>
+      <p class="j-where"></p>
+      <div class="j-sat"><span>${esc(STRINGS.cycleRideDay)}</span><div class="j-bar"><i></i></div><b></b></div>
+      <p class="j-meta"></p>
+      <p class="j-toast"></p>
+      <div class="j-btns">
+        <button type="button" class="chip" data-j="next">${esc(STRINGS.nextStop)}</button>
+        <button type="button" class="chip primary" data-j="stop">${esc(STRINGS.stopFollow)}</button>
+      </div>`;
+    els = { where: box.querySelector(".j-where"), bar: box.querySelector(".j-bar i"), time: box.querySelector(".j-sat b"),
+            meta: box.querySelector(".j-meta"), toast: box.querySelector(".j-toast"), next: box.querySelector("[data-j=next]") };
+    scrub = rideScrub(box, CycleRide, STRINGS.scrubRide, cycleRideClock);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-j]"); if (!b) return;
+      if (b.dataset.j === "stop") stopCycle();
+      else { CycleRide.next(); cycleRideClock(); tick(); }
+    });
+  }
+  const set = (k, v, f) => { if (last[k] !== v){ last[k] = v; f(v); } };
+  function tick(){
+    const s = store.get(); if (s.cycle == null) return;
+    const q = CycleRide.info(); if (!q) return;
+    if (q.li !== li){ li = q.li; if (s.cycleSeg !== li) store.set({ cycleSeg: li }); }
+    const L = q.leg, col = MOLECULES[L.m][0], c = cycleAt(store.get().cycleDay);
+    set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
+    set("where", CONTENT.cycleRide.stops[L.stop].name, v => els.where.textContent = v);
+    set("time", STRINGS.cycleDay(Math.floor(c.day)), v => els.time.textContent = v);
+    set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");
+    const f = q.factor, speed = f < 1 ? STRINGS.slowed(1 / f) : STRINGS.sped(f);
+    const read = L.read ? STRINGS.cycleRideRead[L.read](c) + " · " : "";
+    const meta = q.done ? STRINGS.cycleRideDone(fmtDur(q.total)) : `${MOLECULES[L.m][1]} · ${STRINGS.cycleRideKind[L.kind] || L.kind} · ${read}${speed}`;
+    set("meta", meta, v => els.meta.textContent = v);
+    if (q.done !== arrived){
+      arrived = q.done;
+      els.toast.textContent = arrived ? CONTENT.cycleRide.journeys[q.id].effect : "";
+      els.toast.classList.toggle("on", arrived);
+      els.next.textContent = arrived ? STRINGS.replay : STRINGS.nextStop;
+    }
+    scrub.sync();
+  }
+  function reset(){ last = {}; li = -1; arrived = false; if (scrub) scrub.reset(); if (els){ els.toast.classList.remove("on"); els.next.textContent = STRINGS.nextStop; } }
+  function sync(s){
+    const on = s.cycle != null && !s.topic;
+    if (on !== box.classList.contains("on")){
+      box.classList.toggle("on", on);
+      if (on){ reset(); tick(); }
+    }
+  }
+  return { build, tick, sync, reset };
+})();
+
+/* Start following a cycle. The cycle is the female's, so the reproductive
+   system goes live with the female shown, the cycle's own time-lapse stops
+   and the ride starts on day 1 (replay = the same, from day 1 again). The
+   day clock is paused and stays where it is. */
+function startCycle(id, replay = false){
+  stopRides("cycle");
+  if (store.get().live !== "reproductive") setLive("reproductive");
+  id = CYCLE_BY_ID[id] ? id : CYCLES[0].id;
+  store.set({ sex: "f", cyclePlaying: false, playing: false, cycleDay: CYCLE_RIDE_DAY0 });
+  CycleRide.start(id, store.get().hour); CycleCard.reset();
+  store.set({ cycle: id, cycleSeg: 0, topic: null, ridePaused: false });
+  CycleCard.tick();
+  showScene();
+}
+function stopCycle(){
+  if (store.get().cycle == null) return;
+  CycleRide.stop();
+  store.set({ cycle: null, cycleSeg: null, ridePaused: false });
+}
 /* end every ride except one (a new ride starting, or Back / Escape ending them all) */
 function stopRides(except){
-  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat };
+  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle };
   for (const k in stops) if (k !== except) stops[k]();
 }
 
@@ -14424,6 +14752,7 @@ const DROP_W = 200;    /* … and a drop */
 const INFECTION_W = 240; /* … and an infection */
 const STEP_W = 220;    /* … and a step */
 const HEAT_W = 240;    /* … and heat */
+const CYCLE_W = 220;   /* … and a cycle */
 const BODY_MAX = 4;     /* in time-lapse, the heart, breath and blood run at most this much faster… */
 const CLOCK_MAX = 3 * 3600; /* …and the day clock at most 3 h per second, so the sky doesn't strobe */
 function cameraFor(s){
@@ -14436,6 +14765,7 @@ function cameraFor(s){
   if (s.infection != null && !s.topic) return Camera.focusView(Scene.toView(InfectionRide.pos()), INFECTION_W);
   if (s.step != null && !s.topic) return Camera.focusView(Scene.toView(StepRide.pos()), STEP_W);
   if (s.heat != null && !s.topic) return Camera.focusView(Scene.toView(HeatRide.pos()), HEAT_W);
+  if (s.cycle != null && !s.topic) return Camera.focusView(Scene.toView(CycleRide.pos()), CYCLE_W);
   if (!s.topic) return Camera.homeView();
   const t = Topics.get(s.topic), p = Scene.toView(Scene.focusPoints[s.topic]), k = t.pull || 0, c = CONFIG.focusCenter;
   return Camera.focusView({ x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) }, t.zoom || 300);
@@ -14458,7 +14788,7 @@ store.subscribe((s, prev) => {
   }
   Pins.render(s);
   const free = !s.topic && !riding(s);
-  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
+  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
   /* opening an organ, or animating another system, ends the ride */
   if (s.follow != null && (s.topic || s.live !== "circulatory")) queueMicrotask(stopFollow);
   if (s.impulse != null && (s.topic || s.live !== "nervous")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "nervous") stopImpulse(); });
@@ -14469,6 +14799,7 @@ store.subscribe((s, prev) => {
   if (s.infection != null && (s.topic || s.live !== "immune")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "immune") stopInfection(); });
   if (s.step != null && (s.topic || s.live !== "musculoskeletal")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "musculoskeletal") stopStep(); });
   if (s.heat != null && (s.topic || s.live !== "integumentary")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "integumentary") stopHeat(); });
+  if (s.cycle != null && (s.topic || s.live !== "reproductive" || s.sex !== "f")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "reproductive" || t.sex !== "f") stopCycle(); });
   Journey.sync(s);
   ImpulseCard.sync(s);
   CascadeCard.sync(s);
@@ -14478,6 +14809,7 @@ store.subscribe((s, prev) => {
   InfectionCard.sync(s);
   StepCard.sync(s);
   HeatCard.sync(s);
+  CycleCard.sync(s);
   if (s.topic !== prev.topic){
     if (s.topic) Camera.resetZoom();
     Sheet.sync(s);
@@ -14502,7 +14834,7 @@ function applySystems(s){
    EXPORT — the adapter for the shared Export menu (EXPORT ENGINE, synced from
    organs/_template.html): figures, caption, link, settings, data and the clock
    ========================================================================= */
-const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat"];
+const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle"];
 function rideEngines(){
   return {
     follow: { eng: { progress: Particles.lapProgress, seek: Particles.lapSeek }, start: id => startFollow(id), label: "One lap of the red cell" },
@@ -14513,7 +14845,8 @@ function rideEngines(){
     drop: { eng: DropRide, start: id => startDrop(id), label: "The whole journey of the drop" },
     infection: { eng: InfectionRide, start: id => startInfection(id), label: "The whole infection" },
     step: { eng: StepRide, start: id => startStep(id), label: "The whole step" },
-    heat: { eng: HeatRide, start: id => startHeat(id), label: "The whole journey of the heat" }
+    heat: { eng: HeatRide, start: id => startHeat(id), label: "The whole journey of the heat" },
+    cycle: { eng: CycleRide, start: id => startCycle(id), label: "The whole cycle" }
   };
 }
 const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
@@ -14653,6 +14986,7 @@ function init(){
   InfectionRide.init();
   StepRide.init();
   HeatRide.init();
+  CycleRide.init();
   Hotspots.build();
   Controls.build();
   Journey.build();
@@ -14664,6 +14998,7 @@ function init(){
   InfectionCard.build();
   StepCard.build();
   HeatCard.build();
+  CycleCard.build();
   /* tap a red cell on the body to follow it */
   $("#scene").addEventListener("click", e => {
     const s = store.get();
@@ -14707,6 +15042,8 @@ function init(){
     }
     /* skin live: tap a sweat pore, the skin's edge or a heat arrow to follow the heat */
     if (s.live === "integumentary" && Integ.nearest(pt.x, pt.y, tol)){ startHeat(null); return; }
+    /* reproductive live, female: tap an ovary, the womb or the pituitary to follow a cycle */
+    if (s.live === "reproductive" && s.sex === "f" && [...RP_GONADS.f, RP_WOMB, RP_PIT].some(([x, y]) => Math.hypot(pt.x - x, pt.y - y) < Math.max(tol, 9))){ startCycle(null); return; }
     if (!s.shown.circulatory) return;
     const i = Particles.nearestCell(pt.x, pt.y, tol);
     if (i != null) startFollow(i);
@@ -14803,6 +15140,9 @@ function init(){
     StepCard.tick();
     HeatRide.tick(brdt);
     HeatCard.tick();
+    CycleRide.tick(brdt);
+    if (st.cycle != null && !st.topic && !paused) cycleRideClock();
+    CycleCard.tick();
   }
   requestAnimationFrame(frame);
   /* the Export menu holds the loop and steps the body frame by frame */
@@ -14829,7 +15169,7 @@ function init(){
 }
 /* the view as URL parameters (read back by the store on start and by startRideFromURL):
    ?level=&hour=&topic=&shown=&live=&ride=<kind>:<id> */
-const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID };
+const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID };
 function rideOf(s){
   for (const kind of Object.keys(RIDES)) if (s[kind] != null)
     return { kind, id: kind === "follow" ? null : s[kind], seg: s[kind + "Seg"] ?? null };
@@ -14851,7 +15191,7 @@ function startRideFromURL(){
   const v = URLP.get("ride"); if (!v) return;
   const [kind, id] = v.split(":");
   if (!(kind in RIDES) || (RIDES[kind] && !RIDES[kind][id])) return;
-  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id) };
+  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id) };
   requestAnimationFrame(() => start[kind]());
 }
 init();

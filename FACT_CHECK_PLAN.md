@@ -184,8 +184,22 @@ Each row was read and judged against the paper's abstract. A citation came off o
 | `webb1988` (season, latitude and vitamin D), on 2026-11-30 | skin | 34 | 26 | 8 | the vitamin D winter question, scenario and sun model; 2 re-cited by look-up |
 | `neitz2011` (colour-vision genetics), on 2026-11-30 | eyes | 29 | 28 | 1 | the cone opsins, colour defects and the Rayleigh match |
 | `halmagyi1988` (the head impulse sign), on 2026-11-30 | ears | 29 | 7 | 22 | the head impulse test and the VOR model; 1 re-cited by look-up |
+| `baxter1968` (Parkland resuscitation; no abstract), on 2026-12-01 | skin | 27 | 9 | 18 | the Parkland formula, the burn scenario and notes, `fn:burn` |
+| `lamb1992` (phototransduction activation), on 2026-12-01 | eyes | 25 | 17 | 8 | the cascade, the flash model and its constants; 2 re-cited by look-up |
+| `jentjens2003` (post-exercise glycogen synthesis), on 2026-12-01 | body, muscles | 24 | 6 | 18 | glycogen refill after the run (`REFILL_*`, `fn:refill`, `fn:dayAt`, `PHYSIO.muscleGlycogen`) |
+| `bergstrom1967` (diet, glycogen and performance; no abstract), on 2026-12-01 | muscles | 24 | 12 | 12 | glycogen, the wall and carbohydrate loading |
+| `cryer2013` (HAAF; no abstract), on 2026-12-01 | pancreas | 24 | 22 | 2 | counter-regulation, the hypoglycaemia question, HAAF |
+| `burr1996` (tibial strain in vivo), on 2026-12-01 | body, bones | 25 | 9 | 16 | tibial strain in walking and running; 3 re-cited by look-up |
+| `stricker2006` (cycle hormone reference values), on 2026-12-01 | body | 23 | 16 | 7 | the cycle’s hormone values, `CYCLE`, the HPG channels; 1 re-cited by look-up |
+| `vecellio2022` (critical wet-bulb temperature), on 2026-12-01 | body, skin | 22 | 10 | 12 | the wet-bulb limit and uncompensable heat; 2 re-cited by look-up |
+| `rosenbek1996` (penetration–aspiration scale), on 2026-12-01 | throat | 29 | 16 | 13 | rows that give a PAS score, `PAS_TXT`, `fn:swallow` |
+| `brubaker1991` (aqueous flow), on 2026-12-01 | eyes | 27 | 15 | 12 | aqueous flow, its rhythm and drugs, the IOP model; 2 re-cited by look-up |
+| `shibasaki2010` (control of sweating), on 2026-12-01 | body | 21 | 5 | 16 | the sudomotor stops of the heat ride; 1 re-cited by look-up |
+| `rubin1984` (dynamic loads and bone formation), on 2026-12-01 | body, bones | 22 | 14 | 8 | loading, unloading and the astronaut question; 1 re-cited by look-up |
+| `lymn1971` (the cross-bridge cycle; no abstract), on 2026-12-01 | muscles | 21 | 20 | 1 | the cross-bridge cycle and contraction intros |
+| `hofstetter1950` (accommodation and age; not in Europe PMC), on 2026-12-01 | eyes | 21 | 21 | 0 | every row is about accommodation and age: not a blanket set |
 
-437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
+437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more, and 143 more on 2026-12-01). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
 
 **Found while narrowing: a claim the paper contradicts.** `muscles` `organ-content:alter.scenarios.8.college` says "Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen", citing `coyle1986`. Its abstract says: "The pattern of muscle glycogen utilization, however, was not different during the first 3 h of exercise with the placebo or the carbohydrate feedings." Carbohydrate maintained blood glucose and carbohydrate oxidation instead. Some running studies do report sparing in type I fibres, but that is recalled, not looked up. So "spare glycogen" should become "maintain blood glucose and carbohydrate oxidation, and spare liver glycogen", or the claim needs a source that supports it. The text is unchanged; this is for whoever checks the muscles page next (or file it as an issue).
 

@@ -20,6 +20,14 @@
        furthest; faster pulses raise LH against FSH;
      - the week on the chart is a view, every change registers exactly one item in the
        changes bar, and "Reset all" returns the page to the healthy default;
+     - the cycle model runs: day 1 is the period, the surge fires around day 14 with a ripe
+       follicle, the corpus luteum makes progesterone and warms the body, cycles are 26–30
+       days long, and polycystic ovaries, too little energy, the menopause and a pregnancy
+       each change it the way they should;
+     - the production line runs: ~150 million a day at ~80 million/mL, a warmer scrotum
+       shows nothing on the day and a halved output a cycle later, a vasectomy leaves
+       production and testosterone untouched while clearing the sample, and Klinefelter
+       syndrome gives small testes, no sperm and a high FSH;
      - the reading levels and the parts of the day switch without errors;
    and that the page raises no console errors. It serves the repository on a local port
    itself. Needs the playwright package. */
@@ -134,6 +142,68 @@ for (const scheme of ["light", "dark"]){
   ok(r1 > r0 * 1.2, `${scheme}: faster pulses raise LH against FSH (ratio ${r1.toFixed(2)} against ${r0.toFixed(2)})`);
   ok(await bar() === 0 && !(await pg.evaluate(() => location.search)).includes("gnrh="),
     `${scheme}: "Reset all" returns the page to the healthy default`);
+
+  /* ---- the cycle, day by day ---- */
+  await setSex("f");
+  const cyDay = async d => { await pg.evaluate(d => { const n = document.getElementById("sDay"); n.value = d; n.dispatchEvent(new Event("input", { bubbles: true })); }, d); await pg.waitForTimeout(350); };
+  const cyPhase = async () => (await ro("cPhase")).trim();
+  await cyDay(1);
+  ok((await cyPhase()).length > 3 && (await cyPhase()).toLowerCase().includes("period"), `${scheme}: day 1 is the period (${await cyPhase()})`);
+  const len = await num("cLen");
+  ok(len >= 26 && len <= 30, `${scheme}: the model's cycles are 26–30 days long (${len})`);
+  await cyDay(8);
+  const d8 = { lining: await num("cLining"), foll: await num("cFoll"), e2: await num("cE2") };
+  ok(d8.lining > 3 && d8.lining < 8 && d8.foll > 8, `${scheme}: by day 8 the lining is rebuilding and a follicle is ahead (${d8.lining} mm, ${d8.foll} mm)`);
+  await cyDay(14);
+  const d14 = { lh: await num("cLh"), e2: await num("cE2"), foll: await num("cFoll") };
+  ok(d14.lh > 30 && d14.e2 > 800 && d14.foll > 18, `${scheme}: the surge fires around day 14 with a ripe follicle (LH ${d14.lh}, oestradiol ${d14.e2}, follicle ${d14.foll} mm)`);
+  await cyDay(21);
+  const d21 = { p4: await num("cP4"), temp: await num("cTemp"), lining: await num("cLining") };
+  ok(d21.p4 > 40 && d21.temp > 36.8 && d21.lining > 12,
+    `${scheme}: the corpus luteum makes progesterone, warms the body and matures the lining (${d21.p4} nmol/L, ${d21.temp} °C, ${d21.lining} mm)`);
+  ok(await bar() === 0, `${scheme}: the day on screen is a view, not a change`);
+
+  await scenario("pcos");
+  ok((await ro("cLen")).includes("no periods") && await num("cFoll") < 10 && (await num("cLh")) > (await num("cFsh")),
+    `${scheme}: polycystic ovaries arrest the follicles and stop the periods (biggest ${await num("cFoll")} mm, LH ${await num("cLh")} against FSH ${await num("cFsh")})`);
+  await scenario("fha");
+  ok((await ro("cLen")).includes("no periods") && await num("cLh") < 3 && await num("cE2") < 120,
+    `${scheme}: too little energy stops the cycle with a low LH (${await num("cLh")} IU/L, oestradiol ${await num("cE2")})`);
+  await scenario("menopause");
+  ok((await ro("cLen")).includes("no periods") && await num("cFsh") > 25,
+    `${scheme}: the menopause leaves no follicles and a high FSH (${await num("cFsh")} IU/L)`);
+  await scenario("pregnancy");
+  await cyDay(40);
+  ok(await num("cP4") > 25 && (await ro("cLen")).includes("no periods"),
+    `${scheme}: hCG rescues the corpus luteum, so progesterone holds and no period comes (${await num("cP4")} nmol/L on day 40)`);
+  await reset();
+
+  /* ---- the production line ---- */
+  await setSex("m");
+  const spDay = async d => { await pg.evaluate(d => { const n = document.getElementById("sSd"); n.value = d; n.dispatchEvent(new Event("input", { bubbles: true })); }, d); await pg.waitForTimeout(350); };
+  ok(near(await num("sMade"), 150, 5) && await num("sConc") > 60 && near(await num("sVol"), 20, 1),
+    `${scheme}: a healthy testis makes ~150 million a day at ~80 million/mL (${await num("sMade")}, ${await num("sConc")})`);
+  ok(await bar() === 0, `${scheme}: the day since the change is a view, not a change`);
+
+  await scenario("varicocele");
+  await spDay(0);
+  const v0 = await num("sMade");
+  await spDay(120);
+  const v120 = await num("sMade"), vConc = await num("sConc");
+  ok(near(v0, 150, 6) && v120 < .6 * v0, `${scheme}: a warmer scrotum shows nothing on the day and a halved output a cycle later (${v0} then ${v120})`);
+
+  await scenario("vasectomy");
+  await spDay(120);
+  const vas = { made: await num("sMade"), conc: await num("sConc"), testo: await num("xSteroid") };
+  ok(near(vas.made, 150, 6) && vas.conc < 1, `${scheme}: a vasectomy leaves production untouched and clears the sample (${vas.made} million a day, ${vas.conc} M/mL)`);
+  ok(near(vas.testo, 20, 4), `${scheme}: and leaves testosterone where it was (${vas.testo} nmol/L)`);
+
+  await scenario("klinefelter");
+  ok(await num("sConc") < 1 && await num("sVol") < 8 && await num("xFsh") > 8,
+    `${scheme}: Klinefelter syndrome gives small testes, no sperm and a high FSH (${await num("sVol")} mL, ${await num("sConc")} M/mL, FSH ${await num("xFsh")})`);
+  await reset();
+  ok(await pg.evaluate(() => document.getElementById("sperm").hidden) === true && await pg.evaluate(() => document.getElementById("cycle").hidden) === false,
+    `${scheme}: the cycle belongs to the female view and the production line to the male`);
 
   /* ---- every drawn part opens the inspector, and every part in the content is drawn ---- */
   const seen = new Set(), empty = [];

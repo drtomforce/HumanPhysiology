@@ -501,6 +501,24 @@ canvas.trace{ display:block; width:100%; }
 .tbl td.you{ background:var(--bg); font-weight:600; }
 .tbl-wrap{ overflow-x:auto; }
 .soon{ margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bg); border-left:3px solid var(--line-strong); font-size:13.5px; color:var(--muted); }
+.sliders{ display:grid; gap:12px; margin-top:4px; }
+.sl label{ display:flex; justify-content:space-between; font-size:13px; font-weight:500; margin-bottom:3px; gap:8px; }
+.sl label output{ color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sl input{ width:100%; accent-color:var(--ink); }
+.sl input:disabled{ opacity:.4; }
+.sl .ends{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); gap:8px; }
+.btn-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.btn{ border:1px solid var(--ink); background:var(--ink); color:var(--surface); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:500; cursor:pointer; }
+.btn.ghost{ background:transparent; color:var(--ink); border-color:var(--line-strong); }
+.btn[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn:disabled{ opacity:.4; cursor:default; }
+.alert{ margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bg); border-left:3px solid var(--ink); font-size:13.5px; }
+.alert b{ display:block; margin-bottom:2px; }
+.alert.warn{ border-left-color:var(--warn); }
+.alert.ok{ border-left-color:var(--ok); }
+.clock{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; margin-top:12px; }
+.clock b{ font-family:var(--serif); font-size:18px; font-weight:400; font-variant-numeric:tabular-nums; }
+.clock .muted{ font-size:12.5px; }
 @media (max-width: 640px){ .seg button{ padding:5px 9px; } }
 </style>
 </head>
@@ -651,6 +669,40 @@ canvas.trace{ display:block; width:100%; }
       <canvas class="trace" id="cycleChart" data-export-name="Two cycles, day by day" height="520" aria-label="Two cycles of the model: LH and FSH, oestradiol and progesterone, and the lining with basal body temperature, with the periods shaded, the days of ovulation marked and the day on screen shown"></canvas>
       <div class="legend" id="cycleLegend"></div>
       <p class="prose small muted" style="margin-top:8px" data-text="sections.cycle.chartNote"></p>
+    </div>
+  </section>
+
+  <!-- MAKING SPERM -->
+  <section class="sec wrap" id="sperm" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.sperm.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="spermTools"></div>
+        <svg id="spermFig" data-export-name="The 74-day production line" viewBox="0 0 560 400" role="img" aria-label="The seventy-four days of spermatogenesis as a line: spermatogonia, the long first meiotic division, the quick second one, the spermatids reshaping, and five days in the epididymis, with cells moving along it; bars showing how much each of the four conditions — Sertoli cells, the testosterone inside the testis, FSH and the temperature — is letting through today, and a card with today's semen analysis against the lower reference limits"></svg>
+        <div class="clock"><b id="sdT">–</b><span class="muted" id="sdSub"></span><button type="button" class="btn ghost" id="sdPlay" aria-pressed="false">Play</button></div>
+        <div class="sliders" id="spermClock" style="margin-top:8px"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change the testis</h3>
+          <p class="prose small" data-text="sections.sperm.whatNote"></p>
+          <div class="sliders" id="spermSliders" style="margin-top:10px"></div>
+          <div class="btn-row" id="spermBtns"></div>
+          <div class="readouts" id="spermRO"></div>
+          <div id="spermMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector data-hint="Tap a stage of the line to read about it."></div>
+      </aside>
+    </div>
+    <div class="panel fig" style="margin-top:20px">
+      <h3>Six months of the semen</h3>
+      <canvas class="trace" id="spermChart" data-export-name="Six months of sperm output" height="420" aria-label="A month before a change and five months after it: the sperm released each day and the concentration in the semen, with the untouched testis dashed and the WHO lower reference limit marked"></canvas>
+      <div class="legend" id="spermLegend"></div>
+      <p class="prose small muted" style="margin-top:8px" data-text="sections.sperm.chartNote"></p>
     </div>
   </section>
 
@@ -820,6 +872,25 @@ canvas.trace{ display:block; width:100%; }
     "ms": "Four things you can change, and what each one stands for.",
     "hs": "Each control stands for something real: how many follicles are ready, how much androgen the ovary is making, how much energy is left after exercise, and whether an egg is fertilised this month.",
     "college": "The follicle count is the antral follicle count (ovarian reserve); androgens drive the follicular arrest of polycystic ovary syndrome; energy availability below about 30 kcal per kg of fat-free mass a day slows the pulse generator (Loucks & Thuma 2003); and a fertilised egg means hCG from about eight days after ovulation, rescuing the corpus luteum. What the axis section does — the pill, an agonist, GnRH deficiency — reaches this model too, as the gain on the pituitary's output."
+   }
+  },
+  "sperm": {
+   "nav": "Making sperm",
+   "kicker": "How it works",
+   "title": "A production line seventy-four days long",
+   "intro": {
+    "ms": "Every day the testis starts a new batch of cells, and every batch takes about two and a half months to finish. That is why anything that goes wrong — a fever, a hot job, a drug — only shows up in a sample months later, and why it takes just as long to get better.",
+    "hs": "Spermatogenesis is a conveyor belt: a cohort commits each day, spends 74 days crossing the wall of the tubule, and then another five maturing in the epididymis. Every day on the line, the cells are thinned by the conditions of that day — the testosterone inside the testis, FSH on the Sertoli cells, how many Sertoli cells there are, and the temperature. Change something and watch the semen answer two to three months later.",
+    "college": "The line is modelled as a 74-day delay with a daily survival term, so the output on any day is the cohort that committed 74 days earlier multiplied by every day's conditions since. Intratesticular testosterone (LH-dependent, and 50–100× serum), FSH on the Sertoli cells, Sertoli number as the capacity of the epithelium, and scrotal temperature all act on survival; the epididymis adds a five-day transit and a store. The semen analysis is read against the WHO sixth-edition lower reference limits.",
+    "phd": "The delay-line formulation makes the clinically important property explicit: semen parameters are a lagged, time-integrated readout of the testis, so a single analysis reports the previous two to three months and a repeat is conventionally taken at twelve weeks. Germ cells carry no androgen receptor, so testosterone acts through Sertoli and peritubular cells, which is why the model drives survival from intratesticular rather than serum testosterone — and why exogenous androgen, which raises the serum level and collapses the intratesticular one, is contraceptive rather than fertility-enhancing. Key sources: Boron & Boulpaep; Endotext; Guyton & Hall."
+   },
+   "chartNote": {
+    "ms": "The change happens on day 0. Watch how long the two lines take to move, and how long to come back.",
+    "college": "A month before the change and five months after it, with the untouched testis dashed: the cohort released each day and what reaches the semen. The 74-day line plus five days of transit and the epididymal store set the delay you see."
+   },
+   "whatNote": {
+    "ms": "Three things you can change here, and two of them take months to show.",
+    "college": "Tubular function stands for anything that takes out the seminiferous epithelium (chemotherapy, radiation, mumps orchitis); the temperature control is the varicocele and the hot job; the vasectomy blocks the duct while leaving the testis making sperm, and Klinefelter syndrome removes the germ cells from the start. What the axis section does — exogenous testosterone, an agonist — reaches this line through the testosterone inside the testis."
    }
   },
   "systems": {
@@ -1404,6 +1475,51 @@ canvas.trace{ display:block; width:100%; }
    "title": "This section follows the female cycle",
    "ms": "Switch the anatomy to Female to run a cycle. The male axis has no cycle: it runs at much the same level every day.",
    "college": "There is no male counterpart: the male axis is tonic rather than cyclical, with only the diurnal testosterone rhythm on the anatomy section's chart. Switch to Female to run this model."
+  },
+  "spermOk": {
+   "title": "A line running at full rate",
+   "ms": "About 150 million sperm a day, and a sample well inside the normal range.",
+   "college": "Full output: ~150 million a day, a concentration and total count comfortably above the WHO lower reference limits, and normal testis volume."
+  },
+  "lowCount": {
+   "title": "Too few in the sample",
+   "ms": "The number in the semen has fallen below what is usually needed to father a child easily.",
+   "college": "Oligozoospermia: the concentration is below the WHO lower reference limit of 16 million/mL. The limit is the fifth centile of men who fathered a child within a year, not a threshold of sterility — below it, conception takes longer on average."
+  },
+  "tubules": {
+   "title": "Fewer tubules working",
+   "ms": "Part of the production line is gone, so fewer cells can be carried — and the testis is smaller.",
+   "college": "Loss of seminiferous epithelium reduces both output and testis volume, since the tubules are 80–90% of the organ. Inhibin B falls and FSH rises: the tubular compartment reporting its own damage."
+  },
+  "heat": {
+   "title": "Too warm for the line",
+   "ms": "The testis works about three degrees cooler than the rest of the body. Warm it up and fewer cells get through.",
+   "college": "Spermatogenesis is heat-sensitive: a varicocele, a hot occupation or an undescended testis raises scrotal temperature and lowers output, probably through oxidative stress on the germ cells. Correcting it improves semen quality over the following three to six months — one spermatogenic cycle plus transit."
+  },
+  "vasWait": {
+   "title": "Still clearing",
+   "ms": "The tubes are cut, but sperm already past the cut are still being stored. It takes about three months, or twenty or so ejaculations, before a sample is clear.",
+   "college": "After vasectomy the testis goes on making sperm at the same rate — they are simply reabsorbed — while the sperm already downstream of the cut are cleared over weeks. A post-vasectomy semen analysis at about twelve weeks is what confirms it, and contraception continues until then."
+  },
+  "vasDone": {
+   "title": "Clear, and everything else unchanged",
+   "ms": "No sperm in the sample now. Testosterone, the hormones and the way you feel are the same as before: only the tube was cut.",
+   "college": "Azoospermia with an unchanged axis: LH, testosterone and intratesticular testosterone are untouched, since the Leydig cells are not involved. Semen volume barely changes, because the testis contributes only a small share of it."
+  },
+  "klinefelter": {
+   "title": "No germ cells to start with",
+   "ms": "Without germ cells there is nothing for the line to carry: the testes stay small and firm and there are no sperm in the semen.",
+   "college": "Klinefelter syndrome (47,XXY): progressive loss of germ cells leaves small, firm testes of 3–5 mL, azoospermia and a high FSH from the lost inhibin B, with testosterone low-normal and LH raised. Testicular sperm extraction finds sperm in about half of men, which is why the diagnosis is not the end of the fertility conversation."
+  },
+  "female": {
+   "title": "This section follows the male testis",
+   "ms": "Switch the anatomy to Male to run the production line.",
+   "college": "There is no female counterpart: oocytes are made once, before birth, and arrest. Switch to Male to run this model."
+  },
+  "axisDown": {
+   "title": "The axis above has reached the line",
+   "ms": "The testis is fine, but it is getting less of the signal it needs, so fewer sperm are finishing — and it took months to show.",
+   "college": "Output has fallen without anything being wrong in the tubules: the intratesticular testosterone that spermatogenesis depends on has fallen with LH. Exogenous androgen, a GnRH agonist or any cause of secondary hypogonadism does this, and the semen follows two to three months behind."
   }
  },
  "verdict": {
@@ -1482,6 +1598,14 @@ canvas.trace{ display:block; width:100%; }
    "sysCycleLow": {
     "ms": "With oestradiol this low ({e2c} pmol/L) month after month, bone is lost and no egg is released.",
     "college": "Oestradiol of {e2c} pmol/L sustained over months means accelerated bone resorption (the bones page) and anovulatory infertility — the two consequences that make hypo-oestrogenism worth treating whatever its cause."
+   },
+   "anatSperm": {
+    "ms": "The tubule in the figure is working at {yield}% of its usual rate, so about {made} million sperm are finished today.",
+    "college": "The seminiferous epithelium is running at {yield}% of normal: {made} million released today, {conc} million/mL in the semen, testis volume {vol} mL."
+   },
+   "sysSpermLag": {
+    "ms": "Anything done to the testis takes two to three months to show in a sample — and as long again to come back.",
+    "college": "The 74-day cycle plus epididymal transit means semen parameters lag the testis by two to three months: the reason a semen analysis is repeated at twelve weeks, and the reason recovery after stopping a harmful exposure is counted in months."
    }
   },
   "scenarios": [
@@ -1586,6 +1710,38 @@ canvas.trace{ display:block; width:100%; }
     },
     "ms": "The embryo's own hormone keeps the corpus luteum alive, so progesterone stays high and the period never comes.",
     "college": "Conception and implantation: hCG rescues the corpus luteum through the LH receptor, progesterone keeps rising, and the first missed period follows."
+   },
+   {
+    "id": "klinefelter",
+    "name": "Klinefelter syndrome",
+    "params": {
+     "sex": "m",
+     "klinefelter": "1",
+     "sertoli": "15",
+     "gonad": "45"
+    },
+    "ms": "Small firm testes, no sperm in the semen, and the pituitary shouting because the tubules cannot answer.",
+    "college": "47,XXY: germ cells lost, tubular volume gone, azoospermia with a high FSH from absent inhibin B and a low-normal testosterone."
+   },
+   {
+    "id": "varicocele",
+    "name": "A varicocele",
+    "params": {
+     "sex": "m",
+     "heat": "2"
+    },
+    "ms": "Enlarged veins warm the testis by a couple of degrees, and the count falls over the next few months.",
+    "college": "A varicocele raising scrotal temperature by about 2 °C: output falls over one spermatogenic cycle, and repair is judged on a semen analysis three to six months later."
+   },
+   {
+    "id": "vasectomy",
+    "name": "A vasectomy",
+    "params": {
+     "sex": "m",
+     "vasectomy": "1"
+    },
+    "ms": "The tube is cut on day 0. The testis carries on as before, but the sample takes about three months to clear.",
+    "college": "Vasectomy: unchanged production, unchanged hormones, and clearance of the sperm already downstream over about twelve weeks — which is what the confirmatory semen analysis checks."
    }
   ]
  },
@@ -2239,6 +2395,40 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "selection threshold",
    "selection"
+  ]
+ },
+ "oligozoospermia": {
+  "def": "Fewer sperm in the semen than the usual lower limit of 16 million per millilitre.",
+  "match": [
+   "oligozoospermia"
+  ]
+ },
+ "azoospermia": {
+  "def": "No sperm at all in the semen — after a vasectomy, or when the testis cannot make them.",
+  "match": [
+   "azoospermia",
+   "azoospermic"
+  ]
+ },
+ "vasectomy": {
+  "def": "Cutting the sperm ducts. The testis goes on making sperm and the hormones do not change; the sperm are simply reabsorbed.",
+  "match": [
+   "vasectomy",
+   "post-vasectomy"
+  ]
+ },
+ "semen analysis": {
+  "def": "A laboratory count of how many sperm there are, how many swim forwards and what shape they are. It reports the last two to three months of the testis.",
+  "match": [
+   "semen analysis",
+   "semen parameters"
+  ]
+ },
+ "Klinefelter syndrome": {
+  "def": "An extra X chromosome (47,XXY): the germ cells are lost over childhood, so the testes stay small and firm and there are usually no sperm in the semen.",
+  "match": [
+   "Klinefelter syndrome",
+   "Klinefelter"
   ]
  }
 }
@@ -4252,9 +4442,10 @@ const PULSE_SPEEDUP = 900;      /* the body view's own speed-up: 90 min of pulse
 /* what the reader can change (and so what the changes bar lists); the sex, the
    labels and the week on the clock are views, not changes */
 const DEFAULTS = { interval: 0, gonad: 100, gnrh: "normal", exo: "none",      /* interval 0 = the usual for this sex */
-  afc: 10, androgen: 0, energy: 45, pregnant: false };                        /* and the cycle's own four */
+  afc: 10, androgen: 0, energy: 45, pregnant: false,                          /* the cycle's own four */
+  sertoli: 100, heat: 0, vasectomy: false, klinefelter: false };              /* and the testis's four */
 const P = { ...DEFAULTS };
-const V = { sex: "f", lab: true, labAxis: true, labCycle: true, day: DAY0, wk: 6, wkPlay: false, dayPlay: false };
+const V = { sex: "f", lab: true, labAxis: true, labCycle: true, labSperm: true, day: DAY0, wk: 6, sd: 90, wkPlay: false, dayPlay: false, sdPlay: false };
 (() => {
   let s = new URLSearchParams(location.search).get("sex");
   if (s !== "f" && s !== "m"){ try { s = localStorage.getItem("humanphysiology.sex"); } catch(e){ s = null; } }
@@ -4333,7 +4524,10 @@ function slowStep(s, p, dt){
   const basal = female() ? .08 : .01;
   const St = g * (basal + (1 - basal) * hill(s.lh / lh0) * (female() ? .35 + .65 * hill(s.fsh / fsh0, .35) : 1));
   s.S += (St - s.S) * Math.min(1, dt / .5);
-  const It = g * hill(s.fsh / fsh0, .4) * (female() ? 1 : clamp(s.sp, .2, 1.4));
+  /* inhibin B is a Sertoli-cell product, so tubular damage takes it away even when the
+     Leydig cells are working — which is why FSH rises furthest in a tubular failure */
+  const tub = female() ? 1 : (p.klinefelter ? .05 : 1) * (p.sertoli / 100);
+  const It = g * tub * hill(s.fsh / fsh0, .4) * (female() ? 1 : clamp(s.sp, .2, 1.4));
   s.I += (It - s.I) * Math.min(1, dt / 3);
   return s;
 }
@@ -4357,6 +4551,7 @@ function recompute(){
   Sim = model(P);
   Sim.ref = model(DEFAULTS);
   if (typeof cycleCompute === "function") cycleCompute();   /* the cycle runs inside what the axis allows */
+  if (typeof spermCompute === "function") spermCompute();   /* and so does the production line */
 }
 
 /* the pulse interval as it is right now: the generator's own interval, slowed by
@@ -4737,8 +4932,8 @@ function animateAnat(dt){
 /* =========================================================================
    THE REFERENCE CHART: the cycle (female) or the day (male)
    ========================================================================= */
-const charts = { hormone: makeCanvas($("#hormoneChart")), pulse: makeCanvas($("#pulseChart")), week: makeCanvas($("#weekChart")), cycle: makeCanvas($("#cycleChart")) };
-const DRAW = { hormone: () => drawChart(), pulse: () => drawPulse(), week: () => drawWeek(), cycle: () => drawCycleChart() };
+const charts = { hormone: makeCanvas($("#hormoneChart")), pulse: makeCanvas($("#pulseChart")), week: makeCanvas($("#weekChart")), cycle: makeCanvas($("#cycleChart")), sperm: makeCanvas($("#spermChart")) };
+const DRAW = { hormone: () => drawChart(), pulse: () => drawPulse(), week: () => drawWeek(), cycle: () => drawCycleChart(), sperm: () => drawSperm() };
 function drawChart(){
   const c = charts.hormone, ctx = c.ctx, W = c.w, H = c.h;
   ctx.clearRect(0, 0, W, H);
@@ -4810,6 +5005,73 @@ function drawDay(ctx, x0, x1, ys, hs){
   txt(ctx, "LH and FSH (IU/L)", x0 + 5, ys[1] + 12, C("--muted"), "left");
   txt(ctx, `Reference range, ${T_REF[0]}–${T_REF[1]}`, x1 - 4, YT(18), C("--muted"), "right");
 }
+
+/* =========================================================================
+   SPERMATOGENESIS: a production line 74 days long
+   Every day a new cohort of spermatogonia commits, and every cohort already
+   on the line is thinned by the conditions of that day: the testosterone
+   inside the testis (which needs LH), FSH on the Sertoli cells, how many
+   Sertoli cells there are to carry the cells, and the temperature. Seventy-
+   four days later what is left is released into the tubule, spends five days
+   maturing in the epididymis, and is stored there until it is needed — which
+   is why anything that happens to a testis shows in the semen two to three
+   months later, and why it takes as long to come back.
+   Values are typical adult ones; the reference limits are the WHO's sixth
+   edition lower limits. Simplified for teaching.
+   ========================================================================= */
+const SP = {
+  days: 74,              /* the spermatogenic cycle */
+  transit: 5,            /* days in the epididymis */
+  daily: 150,            /* million sperm a day with everything working */
+  share: .35,            /* the share of the store that leaves in one ejaculate */
+  volume: 3.2,           /* mL of semen */
+  motile: 55,            /* % progressively motile */
+  volMax: 20,            /* testis volume, mL */
+  whoConc: 16, whoTotal: 39, whoMot: 30,     /* WHO 6th edition lower reference limits */
+  d0: -30, d1: 150       /* the chart: a month before the change, five after */
+};
+const SP_N = SP.d1 - SP.d0 + 1;
+/* how well a day treats the cells on the line: 1 = everything working */
+function spermDay(p, axis, after){
+  const sert = p.sertoli / 100;
+  const heat = Math.exp(-(after ? p.heat : 0) / 2.2);          /* a warmer scrotum thins the line */
+  const itt = sat(axis.itt / ITT0, .7);                        /* the Leydig cells' local testosterone */
+  const fsh = .5 + .5 * sat(axis.fsh / MALE.fsh, .6);
+  return { yield: clamp(sert * heat * itt * fsh, 0, 1.3), sert, heat, itt, fsh };
+}
+/* 180 days around a change made on day 0 */
+function spermRun(p, axisNow, axisBefore){
+  const line = new Float64Array(SP.days).fill(1);              /* the cohorts on the line, newest last */
+  const out = { made: new Float64Array(SP_N), conc: new Float64Array(SP_N), total: new Float64Array(SP_N),
+    mot: new Float64Array(SP_N), store: new Float64Array(SP_N), vol: new Float64Array(SP_N), yield: new Float64Array(SP_N) };
+  let store = SP.daily * SP.transit, resid = 0;
+  const step = (after, i) => {
+    const d = spermDay(p, after ? axisNow : axisBefore, after);
+    const surv = Math.pow(Math.max(.02, d.yield), 1 / SP.days);
+    let made = line[0] * SP.daily;                             /* the oldest cohort is released */
+    for (let k = 0; k < SP.days - 1; k++) line[k] = line[k + 1] * surv;
+    line[SP.days - 1] = d.sert * (p.klinefelter ? .02 : 1);           /* the new cohort; a missing germ line was always missing */
+    store += made - store / SP.transit;
+    if (after && p.vasectomy){ resid = resid || store; resid *= Math.exp(-1 / 18); }   /* the ducts are blocked: the store downstream clears over weeks */
+    if (i != null){
+      const deliver = after && p.vasectomy ? resid : store;
+      out.made[i] = made;
+      out.store[i] = store;
+      out.conc[i] = deliver * SP.share / SP.volume;
+      out.total[i] = deliver * SP.share;
+      out.mot[i] = deliver < 1 ? 0 : SP.motile * Math.pow(clamp(d.heat * .8 + .2), .5);
+      out.vol[i] = 3 + (SP.volMax - 3) * Math.pow(d.sert, .8) * (.4 + .6 * clamp(d.yield));
+      out.yield[i] = d.yield;
+    }
+  };
+  for (let i = 0; i < 400; i++) step(false);                   /* settle the line before the change */
+  for (let i = 0; i < SP_N; i++) step(SP.d0 + i > 0, i);
+  out.n = SP_N;
+  return out;
+}
+const spIndex = day => Math.min(SP_N - 1, Math.max(0, Math.round(day - SP.d0)));
+function spermOn(day, R){ const i = spIndex(day), s = R || Spm;
+  return { day, made: s.made[i], conc: s.conc[i], total: s.total[i], mot: s.mot[i], store: s.store[i], vol: s.vol[i], yield: s.yield[i] }; }
 
 /* =========================================================================
    THE CYCLE: one ovary's feedback loop, day by day
@@ -5345,6 +5607,7 @@ function buildReadouts(){
   } else {
     readouts("#anatRO", [["pulse", "LH pulse every"], ["inhb", "Inhibin B"], ["sperm", "Sperm a day"], ["cyc", "Each sperm takes"], ["transit", "Then in the duct"], ["vol", "Testis volume"]]);
     readouts("#axisRO", [["xLh", "LH"], ["xFsh", "FSH"], ["xSteroid", "Testosterone"], ["xItt", "Inside the testis"], ["xSperm", "Sperm a day"], ["xInhb", "Inhibin B"], ["xPulse", "LH pulse every"], ["xRecep", "Receptors answering"]]);
+    readouts("#spermRO", [["sDay", "Day"], ["sYield", "Getting through"], ["sMade", "Made today"], ["sConc", "Concentration"], ["sTotal", "Total in a sample"], ["sMot", "Swimming forwards"], ["sStore", "In the epididymis"], ["sVol", "Testis volume"]]);
   }
 }
 function alertBox(kind, title, body){ return `<div class="alert ${kind}"><b>${esc(title)}</b>${body ? `<span class="prose small">${body}</span>` : ""}</div>`; }
@@ -5419,7 +5682,7 @@ function renderAll(){
   $("#wkT").textContent = V.wk < 0 ? `${-V.wk} wk before` : V.wk === 0 ? "week 0" : `week ${V.wk}`;
   $("#wkSub").textContent = V.wk < 0 ? "before the change" : V.wk === 0 ? "the day of the change" : `${V.wk * 7} days after it`;
   renderTable(); renderPattern();
-  if (female()) renderCycle();
+  if (female()) renderCycle(); else renderSperm();
   /* the lens chips point at parts; hide the ones the other sex's figure holds */
   $$("[data-lens] [data-goto]").forEach(b => { b.hidden = !document.querySelector(`[data-part="${CSS.escape(b.dataset.goto)}"]`); });
 }
@@ -5458,7 +5721,7 @@ function setSex(v){
   V.sex = v;
   try { localStorage.setItem("humanphysiology.sex", v); } catch(e){}
   if ((v === "f" && P.exo === "testo") || (v === "m" && P.exo === "pill")) P.exo = "none";
-  O.select("anatomy", null); O.select("axis", null); O.select("cycle", null);
+  O.select("anatomy", null); O.select("axis", null); O.select("cycle", null); O.select("sperm", null);
   buildExo(); buildReadouts();
   changed(true);
 }
@@ -5479,17 +5742,23 @@ function syncUI(){
   androS.value = P.androgen; $("#sAndro-o").textContent = P.androgen ? `${f0(P.androgen)}% above the usual` : "the usual";
   energyS.value = P.energy; $("#sEnergy-o").textContent = `${f0(P.energy)} kcal/kg a day`;
   pregB.setAttribute("aria-pressed", String(P.pregnant));
-  /* the cycle belongs to the female axis */
+  labS.setAttribute("aria-pressed", String(V.labSperm));
+  sdS.value = V.sd; $("#sSd-o").textContent = V.sd > 0 ? `${f0(V.sd)} days after` : V.sd === 0 ? "the change" : `${-V.sd} days before`;
+  sdPlay.setAttribute("aria-pressed", String(V.sdPlay)); sdPlay.textContent = V.sdPlay ? "Pause" : "Play";
+  sertS.value = P.sertoli; $("#sSert-o").textContent = P.sertoli + "%";
+  heatS.value = P.heat; $("#sHeat-o").textContent = P.heat ? `+${f1(P.heat)} °C` : "the usual";
+  vasB.setAttribute("aria-pressed", String(P.vasectomy)); klineB.setAttribute("aria-pressed", String(P.klinefelter));
+  /* the cycle belongs to the female axis, the production line to the male */
   const cySec = document.getElementById("cycle"), cyNav = document.querySelector('[data-nav] a[href="#cycle"]');
   if (cySec) cySec.hidden = !female();
   if (cyNav) cyNav.hidden = !female();
+  const spSec = document.getElementById("sperm"), spNav = document.querySelector('[data-nav] a[href="#sperm"]');
+  if (spSec) spSec.hidden = female();
+  if (spNav) spNav.hidden = female();
 }
 /* something changed: recompute the model, rebuild what depends on it, redraw */
 function changed(rebuildAnat){
-  recompute(); syncUI();
-  if (rebuildAnat) buildAnat();
-  buildAxis(); if (female()) buildCycle(); renderAll();
-  charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = charts.cycle.dirty = true;
+  redrawAll(rebuildAnat);
   O.altered();
 }
 /* only the week on the clock moved: the model is the same */
@@ -5539,12 +5808,159 @@ function renderCycle(){
 /* only the day moved: the model is the same */
 function onDay(){ syncUI(); buildCycle(); buildAnat(); renderAll(); charts.cycle.dirty = charts.hormone.dirty = true; }
 
+/* =========================================================================
+   THE PRODUCTION LINE: the 74 days, and what the semen shows
+   ========================================================================= */
+const sFig = $("#spermFig");
+let Spm = null;
+function spermCompute(){
+  const i = dayOfWk(V.wk), now = { itt: Sim.D.itt[i], fsh: Sim.D.fsh[i], lh: Sim.D.lh[i] };
+  const j = dayOfWk(0), before = { itt: Sim.D.itt[j], fsh: Sim.D.fsh[j], lh: Sim.D.lh[j] };
+  Spm = spermRun(P, now, before);
+  Spm.ref = spermRun({ ...DEFAULTS }, { itt: ITT0, fsh: MALE.fsh, lh: MALE.lh }, { itt: ITT0, fsh: MALE.fsh, lh: MALE.lh });
+}
+const STAGES = [
+  ["Spermatogonia", "Spermatogonia divide at the wall and commit", 0, 16, "--germ"],
+  ["First division", "The primary spermatocyte's long first meiotic division", 16, 40, "--germ"],
+  ["2nd", "The second division: quick, and twice as many cells", 40, 44, "--germ"],
+  ["Spermatids", "Spermiogenesis: the cell reshapes into a head and a tail", 44, 74, "--spermatid"],
+  ["Epididymis", "Five days in the epididymis, learning to swim, then stored", 74, 79, "--epidid"]
+];
+function buildSperm(){
+  sFig.innerHTML = "";
+  sFig.classList.toggle("hide-labels", !V.labSperm);
+  const back = el("g", {}, sFig), g = el("g", {}, sFig), F = el("g", {}, sFig), L = el("g", {}, sFig);
+  const s = spermOn(V.sd), d = spermDay(P, { itt: Sim.D.itt[dayOfWk(V.wk)], fsh: Sim.D.fsh[dayOfWk(V.wk)] }, V.sd > 0);
+  const x0 = 24, x1 = 536, y = 84, h = 46, X = t => x0 + t / 79 * (x1 - x0);
+  /* the header */
+  el("rect", { x: 8, y: 8, width: 544, height: 42, rx: 10, fill: C("--bg"), stroke: C("--line"), "stroke-width": 1 }, back);
+  const head = el("text", { x: 20, y: 34, class: "g-label in" }, back);
+  head.textContent = V.sd === 0 ? "The day of the change" : V.sd < 0 ? `${-V.sd} days before the change` : `${f0(V.sd)} days after the change`;
+  const sub = el("text", { x: 544, y: 34, class: "g-label sm", "text-anchor": "end" }, back);
+  sub.textContent = `${f0(s.made)} million finished today`;
+  /* the line */
+  STAGES.forEach(([name, what, a, b, col]) => {
+    const w = X(b) - X(a) - 2, mid = X(a) + w / 2;
+    el("rect", { x: X(a), y, width: w, height: h, rx: 7, fill: C(col), opacity: .5, stroke: C("--line-strong"), "stroke-width": 1,
+      "data-part": col === "--epidid" ? "epididymis" : col === "--spermatid" ? "spermatid" : "germ" }, g);
+    const t = el("text", { x: mid, y: y - 8, class: "g-label sm in", "text-anchor": "middle" }, L); t.textContent = name;
+    const t2 = el("text", { x: mid, y: y + h + 16, class: "g-label sm", "text-anchor": "middle" }, L); t2.textContent = b <= 74 ? `${a}–${b} d` : "5 d";
+  });
+  el("path", { d: `M${x0} ${y + h + 24} L${x1} ${y + h + 24}`, stroke: C("--line-strong"), "stroke-width": 1, opacity: .6 }, back);
+  const lineLab = el("text", { x: x0, y: y + h + 40, class: "g-label sm" }, L); lineLab.textContent = "74 days in the tubule, then five more in the duct";
+  /* what is thinning the line today */
+  const yl = el("text", { x: 24, y: 206, class: "g-label in" }, L); yl.textContent = `What gets through: ${f0(100 * s.yield)}% of normal`;
+  const bars = [["Sertoli cells", d.sert, "--sertoli"], ["Testosterone inside", d.itt, "--testo"], ["FSH", d.fsh, "--fsh"], ["Temperature", d.heat, "--warn"]];
+  bars.forEach(([name, v, col], i) => {
+    const by = 226 + i * 30, bw = 104;
+    const t = el("text", { x: 24, y: by + 11, class: "g-label sm" }, L); t.textContent = name;
+    el("rect", { x: 170, y: by, width: bw, height: 13, rx: 6, fill: C("--bg"), stroke: C("--line"), "stroke-width": 1 }, g);
+    el("rect", { x: 170, y: by, width: Math.max(2, bw * clamp(v)), height: 13, rx: 6, fill: C(col), opacity: .85 }, g);
+    const t2 = el("text", { x: 170 + bw + 8, y: by + 11, class: "g-label sm" }, L); t2.textContent = `${f0(100 * v)}%`;
+  });
+  /* the semen analysis card */
+  el("rect", { x: 334, y: 196, width: 218, height: 152, rx: 10, fill: C("--bg"), stroke: C("--line"), "stroke-width": 1 }, back);
+  const ct = el("text", { x: 350, y: 218, class: "g-label in" }, L); ct.textContent = "The semen today";
+  const rows = [["Concentration", `${f1(s.conc)} M/mL`, s.conc >= SP.whoConc], ["Total", `${f0(s.total)} M`, s.total >= SP.whoTotal],
+    ["Swimming forwards", `${f0(s.mot)}%`, s.mot >= SP.whoMot], ["Testis volume", `${f1(s.vol)} mL`, s.vol >= 12]];
+  rows.forEach(([k, v, ok], i) => {
+    const ry = 246 + i * 25;
+    const a = el("text", { x: 350, y: ry, class: "g-label sm" }, L); a.textContent = k;
+    const b = el("text", { x: 536, y: ry, class: "g-label sm in", "text-anchor": "end", style: `fill:${ok ? C("--ok") : C("--warn")}` }, L); b.textContent = v;
+  });
+  const foot = el("text", { x: 350, y: 340, class: "g-label sm" }, L); foot.textContent = "green: inside the usual range";
+  /* the cells moving along the line */
+  const pts = samplePath(sFig, `M${x0} ${y + h / 2} L${x1} ${y + h / 2}`, 4);
+  cellFlow = flow(F, pts, C("--spermatid"), { n: 14, r: 3.4 });
+  O.bindParts(sFig);
+}
+let cellFlow = null;
+function animateSperm(dt){
+  if (!cellFlow || !Spm) return;
+  const s = spermOn(V.sd);
+  cellFlow.step(dt, 2.4 * clamp(s.made / SP.daily, 0, 1.4), 1 / 9);   /* one pass stands for the whole 74 days */
+}
+/* ---------- 180 days of the semen ---------- */
+function drawSperm(){
+  const c = charts.sperm, ctx = c.ctx, W = c.w, H = c.h;
+  ctx.clearRect(0, 0, W, H);
+  const x0 = 46, x1 = W - 40, { ys, hs } = stack(H, 22, 28, [.5, .5]);
+  const X = d => x0 + (d - SP.d0) / (SP.d1 - SP.d0) * (x1 - x0);
+  band(ctx, X(0), X(SP.d1), ys[0], ys[1] + hs[1], C("--line"), .35);
+  const maxM = Math.max(200, ...[...Array(SP_N)].map((_, i) => Spm.ref.made[i]));
+  const Y1 = v => ys[0] + hs[0] - clamp(v / maxM) * hs[0];
+  const maxC = Math.max(100, ...[...Array(SP_N)].map((_, i) => Spm.ref.conc[i]));
+  const Y2 = v => ys[1] + hs[1] - clamp(v / maxC) * hs[1];
+  panel(ctx, x0, ys[0], x1 - x0, hs[0], [0, maxM / 2, maxM].map(v => [v, Y1(v)]), v => f0(v));
+  panel(ctx, x0, ys[1], x1 - x0, hs[1], [0, maxC / 2, maxC].map(v => [v, Y2(v)]), v => f0(v));
+  const ser = (key, Y, src, col, w = 2.2, dash) => { const p = []; for (let i = 0; i < SP_N; i += 2) p.push([X(SP.d0 + i), Y(src[key][i])]); poly(ctx, p, col, w, dash); };
+  ser("made", Y1, Spm.ref, C("--line-strong"), 1.4, [5, 4]);
+  ser("made", Y1, Spm, C("--spermatid"));
+  ser("conc", Y2, Spm.ref, C("--line-strong"), 1.4, [5, 4]);
+  ser("conc", Y2, Spm, C("--epidid"));
+  /* the WHO lower limit */
+  line(ctx, x0, Y2(SP.whoConc), x1, Y2(SP.whoConc), C("--warn"), 1.4, [3, 3]);
+  txt(ctx, `${SP.whoConc} M/mL — the lower reference limit`, x1 - 4, Y2(SP.whoConc) - 5, C("--warn"), "right");
+  const xd = X(V.sd);
+  line(ctx, xd, ys[0], xd, ys[1] + hs[1], C("--ink"), 1, [3, 3]);
+  dot(ctx, xd, Y1(spermOn(V.sd).made), C("--spermatid"), 4);
+  txt(ctx, V.sd > 0 ? `day ${f0(V.sd)}` : V.sd === 0 ? "the change" : `${-V.sd} d before`, xd, ys[0] - 8, C("--ink"), "center", FONT_B);
+  txt(ctx, "Made each day (million)", x0 + 5, ys[0] + 12, C("--muted"), "left");
+  txt(ctx, "In the semen (million/mL)", x0 + 5, ys[1] + 12, C("--muted"), "left");
+  [-30, 0, 30, 74, 120, 150].forEach(d => txt(ctx, d === -30 ? "30 d before" : d === 0 ? "the change" : `${d} d`, X(d), ys[1] + hs[1] + 16, C("--muted"), "center"));
+}
+/* ---------- the controls, readouts and message ---------- */
+const labS = chipToggle($("#spermTools"), "labSperm", "Labels", true);
+labS.addEventListener("click", () => { V.labSperm = !V.labSperm; labS.setAttribute("aria-pressed", String(V.labSperm)); sFig.classList.toggle("hide-labels", !V.labSperm); });
+const sdS = slider($("#spermClock"), { id: "sSd", label: "Days since the change", min: SP.d0, max: SP.d1, step: 1, value: 90, ends: ["a month before", "five months after"] });
+sdS.addEventListener("input", () => { V.sd = +sdS.value; onSd(); });
+const sdPlay = $("#sdPlay");
+sdPlay.addEventListener("click", () => { V.sdPlay = !V.sdPlay; if (V.sdPlay && V.sd >= SP.d1) V.sd = SP.d0; syncUI(); });
+const sertS = slider($("#spermSliders"), { id: "sSert", label: "Tubules working", min: 0, max: 100, step: 1, value: 100, ends: ["none", "all"] });
+const heatS = slider($("#spermSliders"), { id: "sHeat", label: "Scrotum warmer by", min: 0, max: 4, step: .1, value: 0, ends: ["0 °C", "4 °C"] });
+sertS.addEventListener("input", () => { P.sertoli = +sertS.value; changed(); });
+heatS.addEventListener("input", () => { P.heat = +heatS.value; changed(); });
+const vasB = toggleBtn($("#spermBtns"), "tVas", "A vasectomy on day 0");
+vasB.addEventListener("click", () => { P.vasectomy = !P.vasectomy; changed(); });
+const klineB = toggleBtn($("#spermBtns"), "tKline", "No germ cells (Klinefelter)");
+klineB.addEventListener("click", () => { P.klinefelter = !P.klinefelter; changed(); });
+
+function spermMsgKey(){
+  const s = spermOn(V.sd), R = spermOn(V.sd, Spm.ref);
+  if (female()) return "female";
+  if (P.vasectomy) return s.conc < 1 ? "vasDone" : "vasWait";
+  if (P.klinefelter) return "klinefelter";
+  if (P.heat > 1) return "heat";
+  if (s.conc < SP.whoConc) return "lowCount";
+  if (P.sertoli < 90) return "tubules";
+  if (s.made < .7 * R.made) return "axisDown";
+  return "spermOk";
+}
+function renderSperm(){
+  if (!Spm || female()) return;
+  const s = spermOn(V.sd), R = spermOn(V.sd, Spm.ref), D = O.delta;
+  ro("sMade", f0(s.made), "million", D(s.made, R.made));
+  ro("sConc", f1(s.conc), "M/mL", D(s.conc, R.conc, 1));
+  ro("sTotal", f0(s.total), "million", D(s.total, R.total));
+  ro("sMot", f0(s.mot), "%", D(s.mot, R.mot));
+  ro("sVol", f1(s.vol), "mL", D(s.vol, R.vol, 1));
+  ro("sYield", f0(100 * s.yield), "%", D(100 * s.yield, 100 * R.yield));
+  ro("sStore", f0(s.store), "million", D(s.store, R.store));
+  ro("sDay", V.sd > 0 ? `+${f0(V.sd)}` : f0(V.sd), "days");
+  const k = spermMsgKey();
+  putHTML($("#spermMsg"), alertBox(k === "spermOk" ? "ok" : k === "vasDone" || k === "vasWait" ? "" : "warn", msgTitle(k), msgText(k)));
+  $("#sdT").textContent = V.sd > 0 ? `Day ${f0(V.sd)}` : V.sd === 0 ? "Day 0" : `${-V.sd} days before`;
+  $("#sdSub").textContent = V.sd > 0 ? "after the change" : V.sd === 0 ? "the day of the change" : "before the change";
+  putHTML($("#spermLegend"), `<span><i style="--c:var(--spermatid)"></i>Made each day</span><span><i style="--c:var(--epidid)"></i>In the semen</span><span><i class="dash" style="--c:var(--line-strong)"></i>Nothing changed</span><span><i class="dash" style="--c:var(--warn)"></i>Lower reference limit</span><span><i class="sq" style="--c:var(--line)"></i>After the change</span>`);
+}
+function onSd(){ syncUI(); buildSperm(); renderSperm(); charts.sperm.dirty = true; }
+
 /* everything that depends on the parameters, redrawn */
 function redrawAll(rebuild){
   recompute(); syncUI();
   if (rebuild) buildAnat();
-  buildAxis(); if (female()) buildCycle(); renderAll();
-  charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = charts.cycle.dirty = true;
+  buildAxis(); if (female()) buildCycle(); else buildSperm(); renderAll();
+  for (const c of Object.values(charts)) c.dirty = true;
 }
 
 /* =========================================================================
@@ -5562,16 +5978,21 @@ const LABEL = {
   afc: () => `Follicles ready: ${FOLL_NAME(P.afc)}`,
   androgen: () => `Androgens ${f0(P.androgen)}% above the usual`,
   energy: () => `Energy available: ${f0(P.energy)} kcal/kg a day`,
-  pregnant: () => "An egg is fertilised this month"
+  pregnant: () => "An egg is fertilised this month",
+  sertoli: () => `Tubules working: ${f0(P.sertoli)}%`,
+  heat: () => `Scrotum ${f1(P.heat)} °C warmer`,
+  vasectomy: () => "A vasectomy on day 0",
+  klinefelter: () => "No germ cells (Klinefelter)"
 };
 /* which section each change is set in */
-const SECTION = { gnrh: "axis", exo: "axis", interval: "axis", gonad: "axis", afc: "cycle", androgen: "cycle", energy: "cycle", pregnant: "cycle" };
+const SECTION = { gnrh: "axis", exo: "axis", interval: "axis", gonad: "axis", afc: "cycle", androgen: "cycle", energy: "cycle", pregnant: "cycle",
+  sertoli: "sperm", heat: "sperm", vasectomy: "sperm", klinefelter: "sperm" };
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(isChanged).filter(id => female() || SECTION[id] !== "cycle").map(id => ({ id, section: SECTION[id], label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(isChanged).filter(id => SECTION[id] !== (female() ? "sperm" : "cycle")).map(id => ({ id, section: SECTION[id], label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; if (id === "gnrh") V.wk = 6; redrawAll(); },
-  reset(){ Object.assign(P, DEFAULTS); V.wk = 6; V.day = DAY0; V.sex = "f"; buildExo(); buildReadouts(); redrawAll(true); },
+  reset(){ Object.assign(P, DEFAULTS); V.wk = 6; V.day = DAY0; V.sd = 90; V.sex = "f"; buildExo(); buildReadouts(); redrawAll(true); },
   sync(){ buildExo(); buildReadouts(); redrawAll(true); },
   notes(sec){
     const out = [], N = nowOf(), R = nowOf(Sim.ref);
@@ -5585,6 +6006,9 @@ O.alter({
       if (P.gnrh === "off" || P.gnrh === "agonist") N2("gnrh", "anatCentral");
       if (P.exo !== "none") N2(["exo"], "anatExo");
     }
+    if (sec === "sperm" && !female()){
+      if (P.vasectomy) N2("vasectomy", "sysSpermLag");
+    }
     if (sec === "cycle" && female()){
       if (!cycleLength()) N2(["gnrh", "exo", "gonad", "interval"], "cycleStopped");
       if (P.pregnant) N2("pregnant", "cyclePreg");
@@ -5594,11 +6018,16 @@ O.alter({
       if (V.day !== DAY0) out.push({ cause: Object.keys(LABEL).filter(isChanged), html: O.fill(O.get("alter.notes.anatCycle"), { ...v, day: f0(V.day), lining: f1(N.lining), foll: f1(N.follicle), e2: f0(N.e2) }) });
       if (cy && !cycleLength()) N2(["afc", "androgen", "energy", "gnrh", "exo", "gonad"], "anatCycleStop", { lining: f1(cy.lining) });
     }
+    if (sec === "anatomy" && !female() && Spm){
+      const sp = spermOn(V.sd);
+      N2(["sertoli", "heat", "klinefelter", "vasectomy"], "anatSperm", { yield: f0(100 * sp.yield), made: f0(sp.made), conc: f1(sp.conc), vol: f1(sp.vol) });
+    }
     if (sec === "systems"){
       if (female() && Cyc && cycleOn(V.day).e2 < 160) N2(["afc", "androgen", "energy", "gnrh", "exo", "gonad"], "sysCycleLow", { e2c: f0(cycleOn(V.day).e2) });
       if (N.S < .6) N2(["gnrh", "exo", "gonad"], "sysBone");
       if (female() && !N.ovul) N2(["gnrh", "exo", "gonad", "interval"], "sysFertile");
       if (!female() && N.sperm < .7 * R.sperm) N2(["gnrh", "exo", "gonad", "interval"], "sysSperm");
+      if (!female()) N2(["sertoli", "heat", "klinefelter", "vasectomy"], "sysSpermLag");
     }
     return out;
   },
@@ -5606,7 +6035,9 @@ O.alter({
     return { sex: V.sex === "m" ? "m" : "", gnrh: P.gnrh === "normal" ? "" : P.gnrh, exo: P.exo === "none" ? "" : P.exo,
       interval: isChanged("interval") ? String(P.interval) : "", gonad: P.gonad === 100 ? "" : String(P.gonad),
       afc: P.afc === DEFAULTS.afc ? "" : String(P.afc), androgen: P.androgen ? String(P.androgen) : "",
-      energy: P.energy === DEFAULTS.energy ? "" : String(P.energy), pregnant: P.pregnant ? "1" : "" };
+      energy: P.energy === DEFAULTS.energy ? "" : String(P.energy), pregnant: P.pregnant ? "1" : "",
+      sertoli: P.sertoli === 100 ? "" : String(P.sertoli), heat: P.heat ? String(P.heat) : "",
+      vasectomy: P.vasectomy ? "1" : "", klinefelter: P.klinefelter ? "1" : "" };
   },
   fromParams(Q){
     const sx = Q.get("sex"); if (sx === "f" || sx === "m"){ if (sx !== V.sex){ V.sex = sx; try { localStorage.setItem("humanphysiology.sex", sx); } catch(e){} } }
@@ -5620,6 +6051,11 @@ O.alter({
     const an = parseFloat(Q.get("androgen")); if (Number.isFinite(an)) P.androgen = Math.round(clamp(an, 0, 100) / 5) * 5;
     const en = parseFloat(Q.get("energy")); if (Number.isFinite(en)) P.energy = Math.round(clamp(en, 12, 45));
     if (Q.get("pregnant") === "1"){ P.pregnant = true; V.sex = "f"; }
+    const se = parseFloat(Q.get("sertoli")); if (Number.isFinite(se)) P.sertoli = Math.round(clamp(se, 0, 100));
+    const ht = parseFloat(Q.get("heat")); if (Number.isFinite(ht)) P.heat = Math.round(clamp(ht, 0, 4) * 10) / 10;
+    if (Q.get("vasectomy") === "1") P.vasectomy = true;
+    if (Q.get("klinefelter") === "1") P.klinefelter = true;
+    if (P.vasectomy || P.klinefelter || P.heat || P.sertoli !== 100) V.sex = "m";
     if (P.afc !== DEFAULTS.afc || P.androgen || P.energy !== DEFAULTS.energy) V.sex = "f";
     V.wk = P.gnrh === "agonist" ? 1 : 6;
     V.day = P.pregnant ? 30 : DAY0;
@@ -5642,12 +6078,15 @@ O.exportData(() => {
   const D = Sim.D, Rf = Sim.ref.D;
   for (let d = 0; d < NDAYS; d++)
     wks.push([f1(WK0 + d / 7), f1(D.lh[d]), f1(D.fsh[d]), f0(100 * D.S[d]), f0(100 * D.I[d]), f0(100 * D.R[d]), f0(D.itt[d]), f0(MALE.sperm * D.sp[d]), f1(Rf.lh[d]), f1(Rf.fsh[d]), f0(100 * Rf.S[d])]);
+  const spr = [];
+  for (let d = SP.d0; d <= SP.d1; d += 2){ const q = spermOn(d); spr.push([d, f0(q.made), f1(q.conc), f0(q.total), f0(q.mot), f0(q.store), f1(q.vol), f0(100 * q.yield)]); }
   const A = fastRun(Sim, V.wk);
   for (let m = 0; m < FAST_N; m += 5) hrs.push([m, f2(A.lh[m]), f2(A.fsh[m]), A.ticks.includes(m) ? "pulse" : ""]);
   const cyc2 = [];
   for (let d = 1; d <= CY_DAYS; d += .5){ const q = cycleOn(d); cyc2.push([f1(d), f2(q.lh), f2(q.fsh), f0(q.e2), f1(q.p4), f0(q.inhb), f1(q.foll), f1(q.lining), f2(q.temp), cyclePhase(d)]); }
   return [
     { name: "Two cycles of the model", columns: ["Day", "LH (IU/L)", "FSH (IU/L)", "Oestradiol (pmol/L)", "Progesterone (nmol/L)", "Inhibin B (ng/L)", "Biggest follicle (mm)", "Lining (mm)", "Temperature (°C)", "Phase"], rows: cyc2 },
+    { name: "Six months of the semen", columns: ["Day (0 = the change)", "Made each day (million)", "Concentration (million/mL)", "Total in a sample (million)", "Swimming forwards (%)", "In the epididymis (million)", "Testis volume (mL)", "Getting through (%)"], rows: spr },
     { name: "The axis, fourteen weeks", columns: ["Week", "LH (IU/L)", "FSH (IU/L)", "Sex steroid (% of the usual)", "Inhibin B (% of the usual)", "Receptors answering (%)", "Intratesticular testosterone (nmol/L)", "Sperm a day (million)", "Healthy LH (IU/L)", "Healthy FSH (IU/L)", "Healthy steroid (% of the usual)"], rows: wks },
     { name: "Twelve hours of pulses", columns: ["Minute", "LH (IU/L)", "FSH (IU/L)", "GnRH pulse"], rows: hrs },
     { name: "The menstrual cycle day by day", columns: ["Day", "LH (IU/L)", "FSH (IU/L)", "Oestradiol (pmol/L)", "Progesterone (nmol/L)", "Inhibin B (ng/L)", "Inhibin A (ng/L)", "Lining (mm)", "Follicle or corpus luteum (mm)", "LH pulse interval awake (min)"], rows: cyc },
@@ -5659,16 +6098,19 @@ O.exportLengths(() => [{ id: "pulse", label: "One pulse interval", seconds: puls
 /* =========================================================================
    LOOP
    ========================================================================= */
-let roAcc = 0, wkAcc = 0, dayAcc = 0, lastHour = -1;
+let roAcc = 0, wkAcc = 0, dayAcc = 0, sdAcc = 0, lastHour = -1;
 O.onTick((dt, real) => {
   if (O.visible(aFig)) animateAnat(dt);
   if (O.visible(xFig)) animateAxis(dt);
+  if (!female() && O.visible(sFig)) animateSperm(dt);
   const h = Math.round(O.state().hour * 12);
   if (h !== lastHour){ lastHour = h; charts.hormone.dirty = true; }
   /* the weeks time-lapse: two weeks a second */
   if (V.wkPlay && dt > 0){ wkAcc += real; if (wkAcc > .5){ wkAcc = 0; V.wk = Math.min(WK1, V.wk + 1); if (V.wk >= WK1) V.wkPlay = false; onWeek(); } }
   /* the cycle time-lapse: about four days a second */
   if (V.dayPlay && dt > 0 && female()){ dayAcc += real; if (dayAcc > .26){ dayAcc = 0; V.day = V.day + 1; if (V.day > CY_DAYS){ V.day = CY_DAYS; V.dayPlay = false; } onDay(); } }
+  /* the production line's time-lapse: about ten days a second */
+  if (V.sdPlay && dt > 0 && !female()){ sdAcc += real; if (sdAcc > .1){ sdAcc = 0; V.sd = V.sd + 1; if (V.sd >= SP.d1){ V.sd = SP.d1; V.sdPlay = false; } onSd(); } }
   for (const [k, c] of Object.entries(charts)) if (c.dirty && O.visible(c.node)){ c.dirty = false; DRAW[k](); }
   roAcc += real;
   if (roAcc > .5){ roAcc = 0; renderAll(); }
@@ -5677,14 +6119,15 @@ O.subscribe((s, prev) => {
   if (s.level !== prev.level) renderAll();
   if (s.hour !== prev.hour){ charts.hormone.dirty = true; renderAll(); }
 });
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAnat(); buildAxis(); if (female()) buildCycle(); drawChart(); drawPulse(); drawWeek(); drawCycleChart(); }));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAnat(); buildAxis(); if (female()) buildCycle(); else buildSperm(); drawChart(); drawPulse(); drawWeek(); drawCycleChart(); drawSperm(); }));
 
-recompute(); buildReadouts(); syncUI(); buildAnat(); buildAxis(); buildCycle(); renderAll();
+recompute(); buildReadouts(); syncUI(); buildAnat(); buildAxis(); buildCycle(); buildSperm(); renderAll();
 /* for debugging in the console; Sim is a getter, because recompute() replaces it */
 window.__repro = { P, V, MALE, CYCLE, CY, cycleAt, keyAt, nowOf, pulseSecs, model, slowRun, fastRun, verdictOf,
   cycleRun, cycleOn, cyclePhase, cycleLength, follicleSizes, get Sim(){ return Sim; }, get Cyc(){ return Cyc; } };
 O.start();
-drawChart(); drawPulse(); drawWeek(); drawCycleChart();
+syncUI();          /* the nav is built by start(), so hide the section that belongs to the other sex */
+drawChart(); drawPulse(); drawWeek(); drawCycleChart(); drawSperm();
 })();
 </script>
 </body>

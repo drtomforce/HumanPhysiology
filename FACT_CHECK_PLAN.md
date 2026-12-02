@@ -218,8 +218,27 @@ Each row was read and judged against the paper's abstract. A citation came off o
 | `chesler2016` (PIEZO2 in humans), on 2026-12-01 (second run) | body, skin | 15 | 5 | 10 | PIEZO2 rows; 2 re-cited by look-up, 1 fixed |
 | `baylor1984` (monkey rod photocurrents), on 2026-12-01 (second run) | eyes | 15 | 10 | 5 | rod currents, the flash model |
 | `weiss2019` (anaemia of inflammation), on 2026-12-01 (second run) | blood | 14 | 13 | 1 | inflammation and hepcidin rows; 2 re-cited by look-up |
+| `weinstein1968` (two-point thresholds; print), on 2026-12-02 | skin | 14 | 10 | 4 | two-point thresholds and the model |
+| `quanjer2012` (GLI 2012), on 2026-12-02 | lungs | 17 | 3 | 14 | the LLN paragraph and the ratio rows |
+| `melzack1965` (gate control), on 2026-12-02 | skin | 14 | 7 | 7 | the pain gate and its model |
+| `johansson1979` (mechanoreceptor densities), on 2026-12-02 | skin | 14 | 10 | 4 | receptor classes and densities |
+| `epley1992` (canalith repositioning), on 2026-12-02 | ears | 14 | 2 | 12 | the BPPV question, `fn:vor` |
+| `levenson1965` (wound strength), on 2026-12-02 | skin | 13 | 3 | 10 | wound strength and timing |
+| `cavanagh1980` (running GRF), on 2026-12-02 | body | 12 | 11 | 1 | ground-reaction force (two match forms cite only it) |
+| `berson2002`, `hattar2002` (ipRGCs), on 2026-12-02 | eyes, body | 23 | 15 | 8 | ipRGC rows; 3 re-cited by look-up |
+| `robles2001` (cochlear mechanics), on 2026-12-02 | ears | 12 | 12 | 0 | every row is cochlear mechanics: not a blanket set |
+| `nakamura2008` (skin-to-POA pathway), on 2026-12-02 | body | 11 | 5 | 6 | the thermosensory pathway |
+| `atherton2010` (muscle full), on 2026-12-02 | body, muscles | 11 | 3 | 8 | protein synthesis after a meal |
+| `palmer2006` (filaggrin), on 2026-12-02 | body, skin | 11 | 7 | 4 | filaggrin and eczema; 2 re-cited by look-up |
+| `puria1997` (middle-ear gain), on 2026-12-02 | ears | 11 | 3 | 8 | middle-ear gain |
+| `bosco2001` (DSCT), on 2026-12-02 | body | 10 | 5 | 5 | the spinocerebellar relay |
+| `grodsky1972` (two-pool insulin release), on 2026-12-02 | pancreas | 10 | 5 | 5 | granule pools and the two phases |
+| `govardovskii2000` (pigment template), on 2026-12-02 | eyes | 10 | 10 | 0 | every row is the template: not a blanket set |
+| `curcio1990` (photoreceptor topography), on 2026-12-02 | eyes | 10 | 6 | 4 | photoreceptor counts and the fovea |
+| `ker1987` (spring in the arch and tendon), on 2026-12-02 | body | 9 | 6 | 3 | tendon energy storage |
+| `haus1999` (immune rhythms), on 2026-12-02 | body, blood | 9 | 6 | 3 | daily white-cell rhythms |
 
-437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more, and 143 more on 2026-12-01, then 107 more that morning). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
+437 citations removed (and 108 more on 2026-11-30, then 428 more that evening, and 57 more later that night, then 127 more, and 143 more on 2026-12-01, then 107 more that morning, and 106 more on 2026-12-02). Every narrowed row still cites the textbook (`guyton14`, `boron3`) or the guideline and chapter (`aasm3`, `carskadon2017`) that it was checked against. Next, the same for the other blanket sets that `--sources` and step 6 turn up, by size.
 
 **Found while narrowing: a claim the paper contradicts.** `muscles` `organ-content:alter.scenarios.8.college` says "Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen", citing `coyle1986`. Its abstract says: "The pattern of muscle glycogen utilization, however, was not different during the first 3 h of exercise with the placebo or the carbohydrate feedings." Carbohydrate maintained blood glucose and carbohydrate oxidation instead. Some running studies do report sparing in type I fibres, but that is recalled, not looked up. So "spare glycogen" should become "maintain blood glucose and carbohydrate oxidation, and spare liver glycogen", or the claim needs a source that supports it. The text is unchanged; this is for whoever checks the muscles page next (or file it as an issue).
 

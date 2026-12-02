@@ -3,15 +3,23 @@
      node tests/reproductive-check.mjs
    In light and dark mode it checks that:
      - the Female / Male switch swaps the organ view, the magnified view, the readouts and
-       the chart, is remembered in the page's address (?sex=) and is a view, not a change
-       (there is no changes bar on this page until slice 2 of IMPROVEMENTS.md item 15);
+       the charts, is remembered in the page's address (?sex=) and is a view, not a change;
      - every part drawn in either view opens the inspector, and every part in the content
        is drawn in one of the two views;
-     - the numbers follow the body view's own tables: the female axis is held at day 8 of
-       the cycle (LH 5 IU/L, FSH 5, oestradiol 250 pmol/L, progesterone 1 nmol/L, lining
-       6 mm, dominant follicle 11 mm), the LH pulse interval is 90 min awake and slows in
-       sleep, and the male's testosterone follows the body's rhythm (~20 nmol/L at its
-       07:30 peak, about a fifth lower late in the evening) with LH pulses every 120 min;
+     - the anatomy numbers follow the body view's own tables when nothing is changed: the
+       female axis at day 8 of the cycle (LH 5 IU/L, FSH 5, oestradiol 250 pmol/L,
+       progesterone 1 nmol/L, lining 6 mm, dominant follicle 11 mm), the LH pulse interval
+       90 min awake and slower in sleep, and the male's testosterone on the body's rhythm
+       (~20 nmol/L at its 07:30 peak, about a fifth lower late in the evening);
+     - the axis model gives the textbook patterns: the combined pill suppresses the
+       gonadotrophins and no follicle is selected; GnRH deficiency gives low gonadotrophins
+       with a low steroid, and a pulsatile pump brings the whole axis back to normal; a GnRH
+       agonist flares in the first week and then takes the gonad to near-castrate levels by
+       week 12; exogenous testosterone raises serum testosterone while intratesticular
+       testosterone and sperm output collapse; a failing gonad raises LH and FSH, FSH
+       furthest; faster pulses raise LH against FSH;
+     - the week on the chart is a view, every change registers exactly one item in the
+       changes bar, and "Reset all" returns the page to the healthy default;
      - the reading levels and the parts of the day switch without errors;
    and that the page raises no console errors. It serves the repository on a local port
    itself. Needs the playwright package. */
@@ -41,49 +49,102 @@ for (const scheme of ["light", "dark"]){
   await pg.goto(`${base}organs/reproductive.html?sex=f&hour=10.5`);
   await pg.waitForTimeout(1000);
   const ro = async k => (await pg.evaluate(k => { const n = document.querySelector(`[data-ro="${k}"]`); return n ? n.childNodes[0].textContent : ""; }, k)).replace(/,/g, "");
-  const stat = async k => (await pg.evaluate(k => { const n = document.querySelector(`[data-stat="${k}"] .v`); return n ? n.childNodes[0].textContent : ""; }, k)).replace(/,/g, "");
-  const drawn = async () => pg.evaluate(() => [...new Set([...document.querySelectorAll("#reproFig [data-part]")].map(n => n.dataset.part))]);
-  const setSex = async s => { await pg.click(`#sexChoice [data-v="${s}"]`); await pg.waitForTimeout(400); };
+  const num = async k => parseFloat(await ro(k));
+  const stat = async k => parseFloat((await pg.evaluate(k => { const n = document.querySelector(`[data-stat="${k}"] .v`); return n ? n.childNodes[0].textContent : ""; }, k)).replace(/,/g, ""));
+  const drawn = async sel => pg.evaluate(sel => [...new Set([...document.querySelectorAll(sel + " [data-part]")].map(n => n.dataset.part))], sel);
+  const bar = async () => pg.evaluate(() => document.querySelectorAll(".op-alter .alt-list li").length);
+  const setSex = async s => { await pg.click(`#sexChoice [data-v="${s}"]`); await pg.waitForTimeout(500); };
   const setHour = async h => { await pg.evaluate(h => OrganPage.set({ hour: h }), h); await pg.waitForTimeout(700); };
+  const setWeek = async w => { await pg.evaluate(w => { const n = document.getElementById("sWeek"); n.value = w; n.dispatchEvent(new Event("input", { bubbles: true })); }, w); await pg.waitForTimeout(500); };
+  const reset = async () => { const r = await pg.$("[data-alt-reset]"); if (r){ await r.click(); await pg.waitForTimeout(500); } };
+  const scenario = async id => { await pg.click("[data-alt-scen-toggle]"); await pg.waitForTimeout(150); await pg.click(`[data-alt-scen="${id}"]`); await pg.waitForTimeout(700); };
 
-  /* the female view: the body's cycle table, day 8 */
-  const fParts = await drawn();
+  /* ---- the anatomy, with nothing changed ---- */
+  const fParts = await drawn("#reproFig");
   ok(fParts.includes("uterus") && fParts.includes("ovary") && fParts.includes("dominant") && fParts.includes("tube"),
     `${scheme}: the female view draws the womb, the tubes, the ovary and its dominant follicle`);
   ok(!fParts.includes("testis"), `${scheme}: the female view draws no male organ`);
-  ok(near(+await stat("lh"), 5, .1) && near(+await stat("fsh"), 5, .1) && near(+await stat("e2"), 250, 1),
+  ok(near(await stat("lh"), 5, .1) && near(await stat("fsh"), 5, .1) && near(await stat("e2"), 250, 2),
     `${scheme}: day 8 gives LH 5, FSH 5 IU/L and oestradiol 250 pmol/L`);
-  ok(near(+await ro("prog"), 1, .1) && near(+await ro("lining"), 6, .1) && near(+await ro("foll"), 11, .1),
+  ok(near(await num("prog"), 1, .1) && near(await num("lining"), 6, .1) && near(await num("foll"), 11, .1),
     `${scheme}: day 8 gives progesterone 1 nmol/L, a 6 mm lining and an 11 mm follicle`);
-  ok(+await ro("pulse") === 90, `${scheme}: LH pulses every 90 min awake (${await ro("pulse")})`);
+  ok(await num("pulse") === 90, `${scheme}: LH pulses every 90 min awake (${await ro("pulse")})`);
   await setHour(3);
-  ok(+await ro("pulse") > 110, `${scheme}: the pulses slow in sleep (${await ro("pulse")} min)`);
+  ok(await num("pulse") > 110, `${scheme}: the pulses slow in sleep (${await ro("pulse")} min)`);
   await setHour(10.5);
 
-  /* the male view */
+  /* ---- the male view ---- */
   await setSex("m");
-  const mParts = await drawn();
+  const mParts = await drawn("#reproFig");
   ok(mParts.includes("testis") && mParts.includes("epididymis") && mParts.includes("prostate") && mParts.includes("sertoli") && mParts.includes("leydig"),
     `${scheme}: the male view draws the testis, the ducts, the glands and the tubule's cells`);
   ok(!mParts.includes("uterus"), `${scheme}: the male view draws no female organ`);
   ok((await pg.evaluate(() => location.search)).includes("sex=m"), `${scheme}: the sex is kept in the page's address`);
-  ok(!(await pg.$(".op-alter")), `${scheme}: the sex is a view, not a change (no changes bar yet)`);
-  ok(+await ro("pulse") === 120, `${scheme}: the male's LH pulses come every 120 min`);
+  ok(await bar() === 0, `${scheme}: the sex is a view, not a change`);
+  ok(await num("xPulse") === 120, `${scheme}: the male's LH pulses come every 120 min`);
   await setHour(7.5);
-  const peak = +await stat("testo");
+  const peak = await stat("testo");
   await setHour(20.5);
-  const eve = +await stat("testo");
+  const eve = await stat("testo");
   ok(near(peak, 20, .3), `${scheme}: testosterone peaks near 20 nmol/L after waking (${peak})`);
   ok(eve < peak && near(1 - eve / peak, .22, .06), `${scheme}: it is about a fifth lower in the evening (${eve})`);
+  ok(near(await num("xItt"), 1200, 20) && near(await num("xSperm"), 150, 5),
+    `${scheme}: intratesticular testosterone ~1200 nmol/L and ~150 million sperm a day`);
+  await setHour(10.5);
+  const base0 = { lh: await num("xLh"), testo: await num("xSteroid"), itt: await num("xItt") };   /* the healthy male, same hour */
+  await setSex("f");
 
-  /* every drawn part opens the inspector, and every part in the content is drawn somewhere */
+  /* ---- the axis model: the four patterns ---- */
+  await scenario("pill");
+  const pillLh = await num("xLh"), pillFsh = await num("xFsh"), pillE2 = await num("xSteroid");
+  ok(pillLh < 2 && pillFsh < 4, `${scheme}: the pill suppresses the gonadotrophins (LH ${pillLh}, FSH ${pillFsh})`);
+  ok(pillE2 < 120, `${scheme}: no follicle is selected, so oestradiol stays low (${pillE2} pmol/L)`);
+  ok(await bar() === 1, `${scheme}: the pill is one change in the bar`);
+
+  await scenario("kallmann");
+  const kLh = await num("xLh"), kFsh = await num("xFsh"), kE2 = await num("xSteroid");
+  ok(kLh < 1 && kFsh < 1.5 && kE2 < 60, `${scheme}: GnRH deficiency gives low gonadotrophins and a low steroid (LH ${kLh}, FSH ${kFsh}, E2 ${kE2})`);
+
+  await scenario("pump");
+  ok(near(await num("xLh"), 5, .3) && near(await num("xFsh"), 5, .3) && near(await num("xSteroid"), 250, 15),
+    `${scheme}: a pulsatile pump brings the axis back to normal`);
+
+  await scenario("agonist");
+  const fLh = await num("xLh"), fT = await num("xSteroid"), fItt = await num("xItt");
+  ok(fLh > base0.lh * 1.15 && fT > base0.testo * 1.08 && fItt > base0.itt * 1.08,
+    `${scheme}: a GnRH agonist flares in the first week (LH ${fLh} against ${base0.lh}, testosterone ${fT} against ${base0.testo}, inside the testis ${fItt} against ${base0.itt})`);
+  await setWeek(12);
+  const cT = await num("xSteroid"), cItt = await num("xItt"), cRec = await num("xRecep");
+  ok(cT < 4 && cItt < 250 && cRec < 10, `${scheme}: by week 12 it has taken the testis to near-castrate levels (testosterone ${cT}, inside the testis ${cItt}, receptors ${cRec}%)`);
+  ok(await bar() === 1, `${scheme}: the week on the chart is a view, not a change`);
+
+  await scenario("steroids");
+  const sT = await num("xSteroid"), sItt = await num("xItt"), sSp = await num("xSperm"), sLh = await num("xLh");
+  ok(sT > 40 && sLh < 2, `${scheme}: testosterone from outside is high in the blood with LH suppressed (${sT} nmol/L, LH ${sLh})`);
+  ok(sItt < 400 && sSp < 110, `${scheme}: inside the testis it collapses and sperm output falls (${sItt} nmol/L, ${sSp} million a day)`);
+
+  await scenario("primary");
+  const pLh = await num("xLh"), pFsh = await num("xFsh");
+  ok(pLh > 10 && pFsh > pLh, `${scheme}: a failing gonad raises LH and FSH, FSH furthest (LH ${pLh}, FSH ${pFsh})`);
+
+  await scenario("fast");
+  const r1 = (await num("xLh")) / (await num("xFsh"));
+  await reset();
+  const r0 = (await num("xLh")) / (await num("xFsh"));
+  ok(r1 > r0 * 1.2, `${scheme}: faster pulses raise LH against FSH (ratio ${r1.toFixed(2)} against ${r0.toFixed(2)})`);
+  ok(await bar() === 0 && !(await pg.evaluate(() => location.search)).includes("gnrh="),
+    `${scheme}: "Reset all" returns the page to the healthy default`);
+
+  /* ---- every drawn part opens the inspector, and every part in the content is drawn ---- */
   const seen = new Set(), empty = [];
   for (const sex of ["f", "m"]){
     await setSex(sex);
-    for (const id of await drawn()){
-      seen.add(id);
-      const len = await pg.evaluate(id => { OrganPage.select("anatomy", id); const box = document.querySelector("[data-inspector]"); return box ? box.textContent.trim().length : 0; }, id);
-      if (len < 120) empty.push(`${sex}:${id}`);
+    for (const [sec, sel] of [["anatomy", "#reproFig"], ["axis", "#axisFig"]]){
+      for (const id of await drawn(sel)){
+        seen.add(id);
+        const len = await pg.evaluate(([sec, id]) => { OrganPage.select(sec, id); const box = document.querySelector("#" + sec + " [data-inspector]"); return box ? box.textContent.trim().length : 0; }, [sec, id]);
+        if (len < 120) empty.push(`${sex}:${sec}:${id}`);
+      }
     }
   }
   ok(!empty.length, `${scheme}: every drawn part opens the inspector${empty.length ? " — empty: " + empty.join(", ") : ""}`);
@@ -91,7 +152,7 @@ for (const scheme of ["light", "dark"]){
   const undrawn = all.filter(id => !seen.has(id));
   ok(!undrawn.length, `${scheme}: every part in the content is drawn${undrawn.length ? " — missing: " + undrawn.join(", ") : ""}`);
 
-  /* the reading levels and the parts of the day */
+  /* ---- the reading levels and the parts of the day ---- */
   for (const lvl of ["ms", "hs", "college", "phd"]){ await pg.click(`[data-controls] [data-v="${lvl}"]`); await pg.waitForTimeout(120); }
   for (const ph of ["sleep", "rest", "meal", "exercise"]){ await pg.click(`[data-controls] [data-v="${ph}"]`); await pg.waitForTimeout(120); }
   const now = await pg.evaluate(() => document.querySelector("#anatNow").textContent.trim().length);

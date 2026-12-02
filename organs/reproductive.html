@@ -570,6 +570,56 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <!-- THE AXIS: A PULSE GENERATOR WITH FEEDBACK -->
+  <section class="sec wrap" id="axis" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.axis.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="axisTools"></div>
+        <svg id="axisFig" data-export-name="The axis as a loop" viewBox="0 0 560 420" role="img" aria-label="The three levels of the axis as a loop: the pulse generator in the hypothalamus firing at the interval you set, the pituitary's gonadotrophs with the share of their receptors still able to answer, and the gonad with its steroid and inhibin B, with the two feedback arrows running back up and their strength shown"></svg>
+        <div class="legend" id="axisLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change the axis</h3>
+          <div class="ctl-line"><span>GnRH from the hypothalamus</span><div id="gnrhMode"></div></div>
+          <div class="ctl-line"><span>Hormone from outside</span><div id="exoMode"></div></div>
+          <div class="sliders" id="axisSliders" style="margin-top:12px"></div>
+          <div class="readouts" id="axisRO"></div>
+          <div id="axisMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector data-hint="Tap a level of the loop to read about it."></div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Twelve hours of signals</h3>
+        <canvas class="trace" id="pulseChart" data-export-name="Twelve hours of GnRH, LH and FSH" height="360" aria-label="Twelve hours at the current settings: each GnRH pulse as a tick, the LH it produces as a spike that decays within about twenty minutes, and FSH as a nearly flat line, with the healthy axis dashed"></canvas>
+        <div class="legend" id="pulseLegend"></div>
+        <p class="prose small muted" style="margin-top:8px" data-text="sections.axis.pulseNote"></p>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Fourteen weeks</h3>
+          <div class="clock"><b id="wkT">–</b><span class="muted" id="wkSub"></span><button type="button" class="btn ghost" id="wkPlay" aria-pressed="false">Play</button></div>
+          <div class="sliders" id="weekClock" style="margin-top:8px"></div>
+          <canvas class="trace" id="weekChart" data-export-name="Fourteen weeks of the axis" height="320" aria-label="Two weeks before a change and twelve weeks after it: LH, FSH and the gonad's steroid, with the untouched axis dashed and the week on screen marked"></canvas>
+          <div class="legend" id="weekLegend"></div>
+          <p class="prose small muted" style="margin-top:8px" data-text="sections.axis.weekNote"></p>
+        </div>
+        <div class="panel">
+          <h3>Reading the three numbers</h3>
+          <p class="prose small" data-text="sections.axis.tableNote"></p>
+          <div class="tbl-wrap"><table class="tbl" id="patternTable"></table></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- BODY SYSTEMS LENS -->
   <section class="sec wrap" id="systems" data-section>
     <div class="sec-head">
@@ -688,6 +738,34 @@ canvas.trace{ display:block; width:100%; }
    "soon": {
     "ms": "Coming next on this page: a pulse generator you can speed up and slow down, the cycle day by day, and how sperm are made.",
     "college": "Still to be built on this page (IMPROVEMENTS.md item 15): the HPG axis as a pulse generator you can drive, with feedback and the scenarios that go with it; the menstrual cycle day by day as a model rather than this reference table; and spermatogenesis over 2–2½ months. Until then this page has no changes bar: the sex, the labels and the hour are views, not changes."
+   }
+  },
+  "axis": {
+   "nav": "The axis",
+   "kicker": "How it works",
+   "title": "A pulse generator, and what answers it",
+   "intro": {
+    "ms": "The hypothalamus sends its signal in pulses, like someone knocking on a door. Change how often it knocks, or give the body sex hormones from outside, and watch what the pituitary and the gonad do. The surprise: knocking all the time works worse than knocking now and then.",
+    "hs": "GnRH is released in pulses, and the pituitary reads the rhythm, not just the amount. Here you can set the pulse interval, damage the gonad, give a steroid from outside, or hold GnRH on continuously — and watch LH, FSH and the gonad's own hormones answer over hours and over weeks.",
+    "college": "The axis is a frequency-coded control loop. Pulse interval sets the LH:FSH ratio; the gonadotrophs' response depends on receptor availability, which collapses under continuous stimulation; the gonad's steroid feeds back on both levels above, while inhibin B restrains FSH alone. The hours chart shows the pulses; the weeks chart shows the slow variables — receptor availability, steroid and inhibin — settling after a change made at week 0.",
+    "phd": "Two time scales, one model: a minute-by-minute pulse model (GnRH pulse → LH pulse with a 20-minute half-life, FSH smoothed by a ~3-hour half-life) sitting on a day-by-day model of GnRH-receptor availability, gonadal output and inhibin B. Continuous agonist exposure desensitises the gonadotroph over about three weeks after an initial flare (Belchetz et al. 1978), which is the mechanism of GnRH-agonist treatment; negative feedback is split, so steroid restrains both LH and FSH while inhibin B restrains FSH selectively, which is why primary gonadal failure raises FSH more than LH. Key sources: Belchetz et al. 1978; Herbison 2016; Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "pulseNote": {
+    "ms": "Twelve hours of signals. Each spike of LH follows a knock from the hypothalamus; FSH is the smooth line, because it lasts much longer in the blood.",
+    "hs": "Twelve hours at the settings you have chosen. LH is spiky because each pulse is cleared within about 20 minutes; FSH barely ripples, because it lasts about three hours and is held down by inhibin B.",
+    "college": "Twelve hours of the fast model at the current steady state. LH pulses follow GnRH within minutes (t½ ≈ 20 min); FSH is smoothed by its ~3-hour half-life, so its pulses are small ripples on a plateau. A single LH sample in a person therefore depends on where in a pulse it is taken — which is why pulse studies sample every 10 minutes.",
+    "phd": "Sampling implication: with a 20-minute half-life and 60–120-minute pulses, a random LH is a sample from a wide distribution, so clinical practice uses FSH (or pooled samples) when a single value must be interpreted. The model's pulse amplitude is set so that mean LH matches the steady state the weeks model gives."
+   },
+   "weekNote": {
+    "ms": "Fourteen weeks: two before the change and twelve after it. The dashed lines are what would have happened with nothing changed.",
+    "hs": "The change you make starts at week 0. The dashed lines show a person who changed nothing, so you can see how far the axis has moved and how long it takes.",
+    "college": "Two weeks of baseline, then twelve weeks from the change at week 0, with the untouched axis dashed. The slow variables are GnRH-receptor availability (days to weeks), the gonad's steroid output (hours to days) and inhibin B (days), so the shape of the curve, not only its end point, says which mechanism is at work.",
+    "phd": "A GnRH agonist shows the signature two-phase course: a flare over the first days (continuous stimulation of a still-sensitive gonadotroph) and then castrate levels by about three to four weeks as receptor availability falls — the reason an antiandrogen covers the flare when the drug is used for prostate cancer, and the reason an antagonist is chosen when suppression must be immediate."
+   },
+   "tableNote": {
+    "ms": "What a doctor would see in the blood, and what it means.",
+    "hs": "The pattern of the three numbers — the gonadotrophins, the sex hormone and inhibin B — tells you which level of the axis is at fault, which is exactly how these tests are read in a clinic.",
+    "college": "Reading the axis is reading a pattern: low steroid with high gonadotrophins is primary gonadal failure; low steroid with low or normal gonadotrophins is hypothalamic or pituitary; high steroid from outside with suppressed gonadotrophins is exogenous. Inhibin B separates a tubular (or follicular) problem from a steroid one."
    }
   },
   "systems": {
@@ -1151,7 +1229,350 @@ canvas.trace{ display:block; width:100%; }
    "college": "Testosterone {testo} nmol/L on its diurnal rhythm (morning peak ~20, evening ~20% lower), LH {lh} IU/L in pulses every {pulse} min, FSH {fsh} IU/L held by Sertoli-cell inhibin B ({inhb} ng/L). Output is of the order of {sperm} million sperm a day, each one about 74 days in the making.",
    "phd": "Testosterone {testo} nmol/L (sleep-entrained rhythm after Leproult & Van Cauter 2011, scaled to a 20 nmol/L morning peak), LH {lh} IU/L at a {pulse} min pulse interval, FSH {fsh} IU/L under inhibin B feedback ({inhb} ng/L). Intratesticular testosterone is 50–100× this serum value, which is what spermatogenesis actually depends on; output ~{sperm} million sperm a day with a 74-day cycle and days of epididymal transit, so the semen lags any insult by two to three months."
   }
- }
+ },
+ "msgs": {
+  "healthy": {
+   "title": "A working axis",
+   "ms": "Pulses arrive, the pituitary answers, the gonad answers it, and the hormones coming back keep the whole thing steady.",
+   "college": "Pulsatile GnRH, a proportionate gonadotrophin response and intact negative feedback: the loop sits at its set point."
+  },
+  "flare": {
+   "title": "The flare, before the shutdown",
+   "ms": "Right now the drug is still pushing the pituitary hard, so the hormones are higher than usual. Give it two or three weeks and they will fall a long way.",
+   "college": "Continuous GnRH is still stimulating a sensitive gonadotroph, so LH and the steroid are above baseline. Receptor availability is falling; castrate levels follow at about three to four weeks. This is why an antiandrogen is given alongside the first weeks of a GnRH agonist for prostate cancer."
+  },
+  "suppressed": {
+   "title": "The axis is shut down",
+   "ms": "The pituitary has stopped answering the constant signal, so almost no LH or FSH is going out and the gonad has little to do.",
+   "college": "Receptor availability has collapsed under continuous stimulation: LH and FSH are low and the gonadal steroid is at or near castrate levels. The effect is reversible — the receptors recover over weeks once the drug stops."
+  },
+  "exogenous": {
+   "title": "Hormone from outside, axis switched off",
+   "ms": "The sex hormone in the blood is high, but it is coming from outside. The brain reads it as “enough” and stops asking, so the gonad goes quiet.",
+   "college": "A high circulating steroid with suppressed LH and FSH is the fingerprint of an exogenous source. In a man this collapses intratesticular testosterone, which is what spermatogenesis actually needs, so sperm output falls although the blood testosterone looks high — the infertility of anabolic steroid use and the principle behind hormonal male contraception."
+  },
+  "pill": {
+   "title": "No follicle is being selected",
+   "ms": "The hormones in the pill keep the signals low, so no follicle grows big enough to release an egg.",
+   "college": "Oestrogen and progestogen together hold GnRH pulse frequency and gonadotrophin output down: FSH never reaches the threshold a dominant follicle needs, and no mid-cycle LH surge can be generated. Thicker cervical mucus and a thin endometrium are the secondary mechanisms."
+  },
+  "primary": {
+   "title": "The gonad is the problem",
+   "ms": "The brain and pituitary are shouting — LH and FSH are high — but the gonad cannot answer.",
+   "college": "Low steroid with high gonadotrophins is primary (hypergonadotropic) hypogonadism: the feedback signal has gone, so the pituitary is disinhibited. FSH rises further than LH because inhibin B, the selective FSH brake, has gone with it. The menopause is the universal example."
+  },
+  "central": {
+   "title": "The signal never arrives",
+   "ms": "Without pulses the pituitary has nothing to answer, so both its hormones and the gonad's hormones are low.",
+   "college": "Low steroid with low or inappropriately normal gonadotrophins is secondary (hypogonadotropic) hypogonadism. The gonad is intact: pulses of GnRH from a pump restore the whole axis, which is both the proof of the mechanism and the treatment that restores fertility in GnRH deficiency."
+  },
+  "pump": {
+   "title": "The rhythm restored",
+   "ms": "A pump that gives GnRH every 90 minutes does what the hypothalamus could not, and the pituitary answers normally again.",
+   "college": "Pulsatile GnRH replacement restores gonadotrophin secretion and gonadal function in GnRH deficiency — the clinical counterpart of Belchetz's experiment, and the reason the same molecule can either drive the axis or shut it down depending only on how it is given."
+  },
+  "fast": {
+   "title": "Pulses too fast",
+   "ms": "Knocking much too often tires the door: the pituitary answers less, and it makes relatively less FSH.",
+   "college": "Very high pulse frequency lowers receptor availability and shifts the gonadotroph towards LHβ, so the LH:FSH ratio rises and FSH falls — the pattern associated with polycystic ovary syndrome, where a fast pulse generator keeps LH high while FSH stays low and follicles arrest."
+  },
+  "slow": {
+   "title": "Pulses too slow",
+   "ms": "Slow knocking favours FSH over LH, and if it gets slow enough the cycle cannot run at all.",
+   "college": "Slowing pulse frequency raises FSH relative to LH. Below about one pulse in three hours the follicular phase cannot progress: this is the pattern of functional hypothalamic amenorrhoea, driven by low energy availability rather than by anything wrong with the pituitary or the ovary."
+  }
+ },
+ "verdict": {
+  "normal": {
+   "ms": "A working axis",
+   "college": "Eugonadal: a normal axis"
+  },
+  "primary": {
+   "ms": "The gonad cannot answer",
+   "college": "Primary (hypergonadotropic) hypogonadism"
+  },
+  "central": {
+   "ms": "The signal from above is missing",
+   "college": "Secondary (hypogonadotropic) hypogonadism"
+  },
+  "exogenous": {
+   "ms": "Hormone from outside",
+   "college": "Exogenous steroid, axis suppressed"
+  },
+  "flare": {
+   "ms": "The flare before the shutdown",
+   "college": "Agonist flare"
+  }
+ },
+ "alter": {
+  "title": "Your axis",
+  "healthy": {
+   "ms": "A healthy axis: nothing changed yet. Anything you change in the axis section shows up here, with the other sections it reaches.",
+   "college": "An untouched axis: pulses at the usual interval, an intact gonad and no hormone from outside. Every change you make is listed here, with the sections it reaches and a note there explaining why."
+  },
+  "notes": {
+   "anatInterval": {
+    "ms": "The pulses in the figure are arriving every {interval} minutes instead of the usual {usual}, so the dots come {faster}.",
+    "college": "The figure's pulses run at the interval you set ({interval} min against the usual {usual}), sped up 900× as on the body. Pulse frequency sets the LH:FSH ratio, so the mix of dots leaving the pituitary changes with it."
+   },
+   "anatGonad": {
+    "ms": "The gonad is working at {gonad}% , so it sends back much less of its own hormone — and the pituitary shouts louder: LH {lh} IU/L.",
+    "college": "With the gonad at {gonad}% of normal, steroid and inhibin B feedback fall away, so the gonadotrophins rise (LH {lh}, FSH {fsh} IU/L): the hypergonadotropic pattern. In the figure, fewer hormone dots ride back up the vein."
+   },
+   "anatCentral": {
+    "ms": "No pulses are leaving the hypothalamus, so the pituitary has nothing to answer and the organs below get almost no signal.",
+    "college": "Without GnRH pulses the gonadotrophs are silent (LH {lh}, FSH {fsh} IU/L), so the gonad is unstimulated: the follicle stays small, or the tubules lose their drive. Everything below the hypothalamus is structurally intact."
+   },
+   "anatExo": {
+    "ms": "The sex hormone in the blood is coming from outside, so the brain stops asking and the gonad gets quiet.",
+    "college": "Exogenous steroid holds LH at {lh} and FSH at {fsh} IU/L. The organs in the figure are intact but unstimulated: in the female the follicle is not selected and the lining stays thin; in the male intratesticular testosterone ({itt} nmol/L) falls far below what the tubules need."
+   },
+   "sysBone": {
+    "ms": "Low sex hormones mean bone is lost faster — that is why this matters far beyond the organs on this page.",
+    "college": "A sex steroid of {steroid} means accelerated bone resorption: the bones page's menopause scenario is the same physiology, and it is why a GnRH agonist for prostate cancer calls for bone protection."
+   },
+   "sysFertile": {
+    "ms": "With the axis like this, no egg is released, so a pregnancy cannot start this month.",
+    "college": "No follicle reaches the size and oestradiol output a surge needs, so there is no ovulation. The effect is contraceptive when it is wanted and infertility when it is not."
+   },
+   "sysSperm": {
+    "ms": "Sperm production has fallen to about {sperm} million a day, and it takes two to three months for any change to show in a sample.",
+    "college": "Sperm output is about {sperm} million a day. Because the spermatogenic cycle takes 74 days and epididymal transit several more, the semen lags any change in the axis by two to three months."
+   }
+  },
+  "scenarios": [
+   {
+    "id": "pill",
+    "name": "On the combined pill",
+    "params": {
+     "exo": "pill"
+    },
+    "ms": "Oestrogen and progestogen from outside hold the signals down, so no follicle is selected and no egg is released.",
+    "college": "Combined oral contraception: steroid feedback suppresses pulse frequency and gonadotrophin output, so FSH never reaches the follicular threshold and no LH surge can be generated."
+   },
+   {
+    "id": "kallmann",
+    "name": "GnRH that never arrives",
+    "params": {
+     "gnrh": "off"
+    },
+    "ms": "The hypothalamus sends no pulses at all. Everything below it is intact — and silent.",
+    "college": "GnRH deficiency (as in Kallmann syndrome): no pulse generator, so LH and FSH are low and the gonad is unstimulated. The classic hypogonadotropic pattern."
+   },
+   {
+    "id": "pump",
+    "name": "A pump every 90 minutes",
+    "params": {
+     "gnrh": "pump"
+    },
+    "ms": "A pump gives the missing pulses, and the whole axis comes back to life.",
+    "college": "Pulsatile GnRH replacement in GnRH deficiency: hourly-to-90-minute pulses restore gonadotrophin secretion and gonadal function, and with them fertility."
+   },
+   {
+    "id": "agonist",
+    "name": "A week into a GnRH agonist",
+    "params": {
+     "sex": "m",
+     "gnrh": "agonist"
+    },
+    "ms": "A drug that gives GnRH all the time. For the first week or two it pushes harder than ever — then the pituitary stops answering.",
+    "college": "A GnRH agonist given continuously: the flare phase, before receptor availability falls and the axis reaches castrate levels at about three to four weeks. Drag the week slider to watch the whole course."
+   },
+   {
+    "id": "steroids",
+    "name": "Testosterone from a vial",
+    "params": {
+     "sex": "m",
+     "exo": "testo"
+    },
+    "ms": "Plenty of testosterone in the blood, none of it made by the testis — and sperm production falls away.",
+    "college": "Exogenous androgen suppresses LH and FSH, so intratesticular testosterone collapses although serum testosterone is high: the mechanism of anabolic-steroid infertility and of hormonal male contraception."
+   },
+   {
+    "id": "primary",
+    "name": "A gonad that cannot answer",
+    "params": {
+     "gonad": "12"
+    },
+    "ms": "The gonad has almost stopped working, so the pituitary shouts: LH and FSH climb high.",
+    "college": "Primary gonadal failure: steroid and inhibin B feedback are lost, so gonadotrophins rise, FSH furthest. The menopause and primary testicular failure are the same pattern."
+   },
+   {
+    "id": "fast",
+    "name": "Pulses twice as fast",
+    "params": {
+     "interval": "45"
+    },
+    "ms": "Knocking twice as often tilts the pituitary towards LH and away from FSH.",
+    "college": "A fast pulse generator raises LH relative to FSH — the gonadotrophin pattern of polycystic ovary syndrome, in which follicles arrest because FSH never reaches the selection threshold."
+   }
+  ]
+ },
+ "questions": [
+  {
+   "id": "repro-agonist",
+   "scenario": "agonist",
+   "title": {
+    "ms": "The drug that first makes it worse",
+    "college": "Seven days into a GnRH agonist"
+   },
+   "background": [
+    "axis"
+   ],
+   "setting": {
+    "ms": "A man is given a drug for prostate cancer. The aim is to take his testosterone away — the cancer grows on it. The drug is GnRH, the same signal his own brain sends, but given all the time instead of in pulses. A week later his bone pain is worse, not better.",
+    "college": "A 71-year-old man with metastatic prostate cancer is started on a depot GnRH agonist, intended to achieve castrate testosterone. Seven days later his bone pain has increased. He has not yet been given anything else."
+   },
+   "ask": {
+    "ms": "What is his testosterone doing a week in?",
+    "college": "What have LH and testosterone done by day 7?"
+   },
+   "hypotheses": [
+    {
+     "id": "down",
+     "text": "Both have already fallen: the drug switches the axis off from the first dose",
+     "reconcile": "Not yet. Switching off takes the gonadotroph's receptors out of action, and that takes weeks; for the first days the drug is simply a very strong, unrelenting stimulus."
+    },
+    {
+     "id": "up",
+     "text": "Both have risen above where they started",
+     "reconcile": "Yes — the flare. Continuous GnRH drives a still-sensitive gonadotroph hard, so LH and testosterone go up before they come down."
+    },
+    {
+     "id": "split",
+     "text": "LH is suppressed but testosterone is still high from the testis's own store",
+     "reconcile": "The testis has no store worth the name: testosterone tracks LH within hours, so the two move together here."
+    }
+   ],
+   "correct": "up",
+   "watch": [
+    "xLh",
+    "xSteroid",
+    "xRecep"
+   ],
+   "expect": {
+    "xLh": "up",
+    "xSteroid": "up",
+    "xRecep": "down"
+   },
+   "deeper": "Continuous GnRH exposure first maximally stimulates the gonadotroph and only then desensitises it, through GnRH-receptor downregulation and uncoupling — the two-phase response Belchetz et al. (1978) demonstrated in the ovariectomised monkey, where hourly pulses sustained gonadotrophin secretion and continuous infusion abolished it. Clinically, the flare lasts one to two weeks and castrate testosterone follows at three to four; in a man with vertebral metastases or bladder outflow obstruction it can cause harm, so an antiandrogen is started before or with the agonist, or a GnRH antagonist (no flare) is used instead. Drag the week slider on this page to week 6 or 12 to see the second phase.",
+   "sources": [
+    "belchetz1978",
+    "endotext",
+    "guyton14"
+   ],
+   "leadsTo": []
+  },
+  {
+   "id": "repro-steroids",
+   "scenario": "steroids",
+   "title": {
+    "ms": "Plenty of testosterone, no sperm",
+    "college": "Exogenous androgen and the semen analysis"
+   },
+   "background": [
+    "axis",
+    "anatomy"
+   ],
+   "setting": {
+    "ms": "A 28-year-old man has been injecting testosterone for a year to build muscle. He and his partner have been trying for a baby for six months with no luck. His blood testosterone is high — higher than most men's.",
+    "college": "A 28-year-old man using 250 mg of testosterone enanthate fortnightly for a year attends with his partner after six months of trying to conceive. Serum total testosterone is well above the reference range; he feels well."
+   },
+   "ask": {
+    "ms": "What is happening inside his testes?",
+    "college": "What will his intratesticular testosterone and sperm output be?"
+   },
+   "hypotheses": [
+    {
+     "id": "up",
+     "text": "Both are high: more testosterone everywhere means more sperm",
+     "reconcile": "The opposite. The testis does not take testosterone up from the blood in any useful amount; it has to make its own, locally, at fifty to a hundred times the blood level."
+    },
+    {
+     "id": "same",
+     "text": "Sperm production is normal — testosterone from a vial does the same job as his own",
+     "reconcile": "It cannot, because what the tubules need is the concentration inside the testis, and that depends entirely on LH reaching the Leydig cells."
+    },
+    {
+     "id": "down",
+     "text": "Both have collapsed, although his blood testosterone is high",
+     "reconcile": "Yes. Exogenous androgen suppresses LH and FSH, so the Leydig cells stop making testosterone where it is needed and spermatogenesis fails."
+    }
+   ],
+   "correct": "down",
+   "watch": [
+    "xLh",
+    "xFsh",
+    "xSteroid"
+   ],
+   "expect": {
+    "xLh": "down",
+    "xFsh": "down",
+    "xSteroid": "up"
+   },
+   "deeper": "Intratesticular testosterone runs 50–100 times the serum concentration and is generated locally by LH-driven Leydig cells; germ cells themselves have no androgen receptor, so the signal is relayed through Sertoli and peritubular cells. Exogenous androgen suppresses gonadotrophins, intratesticular testosterone falls towards serum levels, and spermatogenesis arrests — the same mechanism exploited deliberately in hormonal male contraception trials. Recovery takes months after stopping, tracking the 74-day spermatogenic cycle plus epididymal transit; hCG (an LH analogue) or a selective oestrogen-receptor modulator is used to restore intratesticular testosterone when fertility is wanted.",
+   "sources": [
+    "endotext",
+    "boron3",
+    "guyton14"
+   ],
+   "leadsTo": []
+  },
+  {
+   "id": "repro-pump",
+   "scenario": "pump",
+   "title": {
+    "ms": "The same molecule, given differently",
+    "college": "Pulsatile GnRH in GnRH deficiency"
+   },
+   "background": [
+    "axis"
+   ],
+   "setting": {
+    "ms": "A young woman has never had a period. Her ovaries and womb are normal on a scan, but her LH and FSH are very low: her hypothalamus does not send GnRH. She is given exactly the same molecule she is missing, from a small pump that delivers a dose every 90 minutes.",
+    "college": "A 23-year-old woman with congenital GnRH deficiency (primary amenorrhoea, anosmia, normal pelvic ultrasound, LH and FSH both low) starts pulsatile GnRH by subcutaneous pump, one pulse every 90 minutes."
+   },
+   "ask": {
+    "ms": "What will her LH, FSH and oestradiol do?",
+    "college": "What happens to her gonadotrophins and oestradiol on the pump?"
+   },
+   "hypotheses": [
+    {
+     "id": "down",
+     "text": "They stay low: GnRH given as a drug shuts the axis down, as it does in prostate cancer",
+     "reconcile": "Only when it is given continuously. Delivered in pulses, the same molecule drives the axis instead of silencing it — the rhythm is the message."
+    },
+    {
+     "id": "same",
+     "text": "They return to normal, and she can ovulate",
+     "reconcile": "Yes. Her pituitary and ovary were always intact; restoring the rhythm restores the whole loop."
+    },
+    {
+     "id": "up",
+     "text": "They overshoot far above normal, because the pump never tires",
+     "reconcile": "No: her own negative feedback is intact, so oestradiol and inhibin B hold the response at a normal level."
+    }
+   ],
+   "correct": "same",
+   "watch": [
+    "lh",
+    "fsh",
+    "e2"
+   ],
+   "expect": {
+    "lh": "same",
+    "fsh": "same",
+    "e2": "same"
+   },
+   "deeper": "Belchetz et al. (1978) showed in the ovariectomised monkey with a hypothalamic lesion that one-hourly GnRH pulses sustain gonadotrophin secretion while continuous infusion abolishes it, and that the effect is reversible — the experiment that made pulsatility a principle rather than a curiosity. Pulsatile GnRH remains the physiological treatment of hypogonadotropic hypogonadism, restoring ovulation with lower multiple-pregnancy rates than gonadotrophin injection, because the intact feedback loop still limits the response. The mirror image is the GnRH agonist of the first question on this page: same molecule, opposite outcome, decided only by how it is given.",
+   "sources": [
+    "belchetz1978",
+    "herbison2016",
+    "endotext"
+   ],
+   "leadsTo": []
+  }
+ ]
 }
 </script>
 <script type="application/json" id="organ-glossary">
@@ -1528,6 +1949,75 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "GnRH agonist",
    "GnRH agonists"
+  ]
+ },
+ "GnRH antagonist": {
+  "def": "A drug that blocks the GnRH receptor outright, so the axis is switched off within days and without the flare an agonist causes.",
+  "match": [
+   "GnRH antagonist"
+  ]
+ },
+ "combined oral contraception": {
+  "def": "The combined pill: an oestrogen and a progestogen taken together. They hold the pituitary's signals down, so no follicle is selected and no egg is released.",
+  "match": [
+   "combined oral contraception",
+   "combined oral contraceptive",
+   "the combined pill",
+   "combined pill"
+  ]
+ },
+ "intratesticular testosterone": {
+  "def": "The testosterone concentration inside the testis, 50–100 times that in blood. Spermatogenesis depends on this local level, not on the level in the blood.",
+  "match": [
+   "intratesticular testosterone"
+  ]
+ },
+ "flare": {
+  "def": "The first weeks of a GnRH agonist, when the continuous signal still stimulates the pituitary and the hormones rise before they fall.",
+  "match": [
+   "flare"
+  ]
+ },
+ "castrate level": {
+  "def": "A testosterone low enough to match that of a man without testes (below about 1.7 nmol/L), the target of treatment that takes androgen away from a prostate cancer.",
+  "match": [
+   "castrate levels",
+   "castrate level",
+   "castrate testosterone"
+  ]
+ },
+ "primary hypogonadism": {
+  "def": "Low sex hormones because the gonad itself has failed. The pituitary answers by raising LH and FSH, so the gonadotrophins are high.",
+  "match": [
+   "primary (hypergonadotropic) hypogonadism",
+   "primary hypogonadism",
+   "hypergonadotropic"
+  ]
+ },
+ "secondary hypogonadism": {
+  "def": "Low sex hormones because the hypothalamus or pituitary is not signalling. LH and FSH are low or inappropriately normal.",
+  "match": [
+   "secondary (hypogonadotropic) hypogonadism",
+   "secondary hypogonadism"
+  ]
+ },
+ "pulsatile GnRH": {
+  "def": "GnRH given as a pulse every 60–120 minutes from a pump, which drives the axis normally — unlike the same molecule given continuously, which shuts it down.",
+  "match": [
+   "pulsatile GnRH",
+   "pulsatile GnRH replacement"
+  ]
+ },
+ "spermatogenic cycle": {
+  "def": "The 74 days it takes for a stem cell in the testis to become a finished sperm, which is why the semen only shows a change two to three months later.",
+  "match": [
+   "spermatogenic cycle"
+  ]
+ },
+ "energy availability": {
+  "def": "What is left of the food eaten once exercise has taken its share. Below about 30 kcal per kg of lean mass a day, GnRH pulses slow and periods become irregular or stop.",
+  "match": [
+   "energy availability"
   ]
  }
 }
@@ -3479,7 +3969,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const wrapH = h => ((h % 24) + 24) % 24;
 const C = n => O.color(n);
-const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFixed(1);
+const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f2 = x => (Math.round(x * 100) / 100).toFixed(2);
 const hh = h => { const x = wrapH(h), H = Math.floor(x), M = Math.round((x - H) * 60); return `${String(M === 60 ? H + 1 : H).padStart(2, "0")}:${String(M === 60 ? 0 : M).padStart(2, "0")}`; };
 
 /* =========================================================================
@@ -3538,22 +4028,152 @@ const FEM_TESTO = 1;            /* nmol/L, total testosterone in a woman (0.3–
 const DAY0 = 8;                 /* the cycle day the organ view is held at until slice 3 */
 const PULSE_SPEEDUP = 900;      /* the body view's own speed-up: 90 min of pulse interval in 6 s */
 
-const V = { sex: "f", lab: true, day: DAY0 };
+/* what the reader can change (and so what the changes bar lists); the sex, the
+   labels and the week on the clock are views, not changes */
+const DEFAULTS = { interval: 0, gonad: 100, gnrh: "normal", exo: "none" };   /* interval 0 = the usual for this sex */
+const P = { ...DEFAULTS };
+const V = { sex: "f", lab: true, labAxis: true, day: DAY0, wk: 6, wkPlay: false };
 (() => {
   let s = new URLSearchParams(location.search).get("sex");
   if (s !== "f" && s !== "m"){ try { s = localStorage.getItem("humanphysiology.sex"); } catch(e){ s = null; } }
   if (s === "f" || s === "m") V.sex = s;
 })();
 const female = () => V.sex === "f";
-function nowOf(){
-  const h = O.state().hour, cy = cycleAt(V.day);
-  if (female()) return { ...cy, testo: FEM_TESTO, e2: cy.oestradiol, prog: cy.progesterone, inhb: cy.inhibinB,
-    pulse: cy.pulse * (asleep(h) ? 1.4 : 1) };
-  return { day: null, lh: MALE.lh, fsh: MALE.fsh, e2: MALE.e2, inhb: MALE.inhb, prog: 1,
-    testo: MALE.testoPeak * keyAt(TESTO_KF, h), pulse: MALE.pulse, lining: null, follicle: null, phase: null };
+const T0 = () => female() ? cycleAt(DAY0).pulse : MALE.pulse;       /* the usual pulse interval, min */
+const LH0 = () => female() ? cycleAt(DAY0).lh : MALE.lh;
+const FSH0 = () => female() ? cycleAt(DAY0).fsh : MALE.fsh;
+const ITT0 = 1200;                 /* intratesticular testosterone, nmol/L: 50–100× the blood level */
+const LH_FLOOR = .3, FSH_FLOOR = .8;   /* IU/L with no GnRH at all: low, but still measurable */
+
+/* =========================================================================
+   THE MODEL: one axis on two time scales
+   slowRun()  fourteen weeks, a quarter of a day at a time: GnRH-receptor
+              availability on the gonadotroph, mean LH and FSH, the gonad's
+              steroid and inhibin B, and (male) intratesticular testosterone
+              and sperm output, each with its own lag.
+   fastRun()  twelve hours, a minute at a time, at the steady state of the week
+              on screen: the GnRH pulses, the LH pulse they produce (t½ 20 min)
+              and FSH smoothed by its ~3-hour half-life.
+   The loop: pulse frequency sets the LH:FSH mix; steroid restrains both levels
+   above; inhibin B restrains FSH alone; continuous GnRH drives the gonadotroph
+   hard at first and then desensitises it over about three weeks (Belchetz 1978).
+   Values are relative to a healthy axis (1 = the usual) except where a unit is
+   named. Simplified for teaching.
+   ========================================================================= */
+const WK0 = -2, WK1 = 12, SLOW_DT = .25;
+const NDAYS = (WK1 - WK0) * 7 + 1;
+const sat = (x, p = .6) => Math.pow(clamp(x, 0, 4), p);
+/* the gonad's answer to a gonadotrophin: a threshold below the usual level and saturation
+   above it, so a gonad cannot treble its output however loudly the pituitary shouts, and
+   collapses once the drive falls below about half. 1 at the usual drive. */
+const hill = (x, K = .6, n = 2) => { const a = Math.pow(Math.max(0, x), n), k = Math.pow(K, n); return a / (a + k) * (1 + k); };
+/* hormone from outside: fb = how much feedback it adds (1 = a normal gonad's worth),
+   serum = what it adds to the blood test (nmol/L of testosterone), prog = progestogen,
+   which slows the pulse generator further. The pill's own oestrogen does not show in an
+   oestradiol assay, so it adds feedback without adding to the readout. */
+const EXO = { none: { fb: 0, serum: 0, prog: 0 }, pill: { fb: 2.4, serum: 0, prog: 1 }, testo: { fb: 2.25, serum: 45, prog: 0 } };
+const dayOfWk = w => Math.round(clamp((w - WK0) * 7, 0, NDAYS - 1));
+
+function slowInit(){ return { R: 1, S: 1, I: 1, sp: 1, lh: LH0(), fsh: FSH0(), itt: ITT0 }; }
+function slowStep(s, p, dt){
+  const ex = EXO[p.exo] || EXO.none, T = p.interval || T0(), lh0 = LH0(), fsh0 = FSH0();
+  /* how many of the gonadotroph's GnRH receptors can still answer */
+  const Rt = p.gnrh === "agonist" ? .02 : clamp(1 - .55 * Math.max(0, (50 - T) / 50), .3, 1);
+  s.R += (Rt - s.R) * Math.min(1, dt / (p.gnrh === "agonist" ? 8 : 9));
+  /* the feedback signal both levels above see; 1 = a healthy gonad's own output */
+  const F = s.S + ex.fb;
+  /* GnRH reaching the gonadotroph: none without a generator, continuous and strong on an agonist */
+  const drive = p.gnrh === "off" ? 0 : p.gnrh === "agonist" ? s.R * 3.6 : s.R;
+  /* the generator itself: steroid and progestogen slow it down */
+  const Teff = T * (1 + .45 * Math.max(0, F - 1) + 1.1 * ex.prog);
+  const fL = clamp(Math.pow(T0() / Teff, .35), .6, 1.5);        /* fast pulses favour LH */
+  const fF = clamp(Math.pow(Teff / T0(), .45), .55, 1.8);       /* slow pulses favour FSH */
+  /* negative feedback is not symmetrical: steroid above the usual level suppresses steeply,
+     while losing it disinhibits the pituitary — but only as far as the GnRH reaching it allows,
+     which is why gonadotrophins stay low in GnRH deficiency however low the steroid falls */
+  const avail = p.gnrh === "off" ? 0 : p.gnrh === "agonist" ? s.R : 1;
+  const dis = x => 1 + (x - 1) * avail;
+  const brakeL = F >= 1 ? 2 / (1 + Math.pow(F, 2.6)) : dis(clamp(1 / (1 + .9 * (F - 1)), 1, 6));
+  const brakeF = (F >= 1 ? 2 / (1 + Math.pow(F, 2)) : dis(clamp(1 / (1 + .6 * (F - 1)), 1, 4)))
+    * (s.I >= 1 ? 1 / (1 + .8 * (s.I - 1)) : dis(clamp(1 / (1 + .8 * (s.I - 1)), 1, 4)));
+  /* a little gonadotrophin is made without any GnRH at all, so a silent generator leaves
+     LH and FSH low rather than at zero */
+  s.lh = Math.min(80, LH_FLOOR + (lh0 - LH_FLOOR) * drive * brakeL * fL);
+  s.fsh = Math.min(130, FSH_FLOOR + (fsh0 - FSH_FLOOR) * drive * brakeF * fF);
+  s.Teff = Teff;
+  /* the gonad answers, each compartment with its own lag */
+  const g = p.gonad / 100;
+  s.itt = g * ITT0 * hill(s.lh / MALE.lh);          /* the Leydig cells need LH: no drive, no local testosterone */
+  const spT = sat(s.itt / ITT0, .8) * (.4 + .6 * sat(s.fsh / MALE.fsh, .6));
+  s.sp += (spT - s.sp) * Math.min(1, dt / 35);                   /* the semen lags by 2–3 months */
+  /* a little steroid is made whatever the pituitary does — more in the ovary, which
+     aromatises adrenal androgens, than in the testis, which makes almost none without LH */
+  const basal = female() ? .08 : .01;
+  const St = g * (basal + (1 - basal) * hill(s.lh / lh0) * (female() ? .35 + .65 * hill(s.fsh / fsh0, .35) : 1));
+  s.S += (St - s.S) * Math.min(1, dt / .5);
+  const It = g * hill(s.fsh / fsh0, .4) * (female() ? 1 : clamp(s.sp, .2, 1.4));
+  s.I += (It - s.I) * Math.min(1, dt / 3);
+  return s;
 }
-/* one pulse interval in seconds of animation */
-const pulseSecs = () => nowOf().pulse / 90 * 6;
+/* what the axis looked like before the change: a treatment starts at week 0, while
+   a missing generator, a damaged gonad or a different pulse interval was always there */
+const beforeOf = p => ({ ...p, exo: "none", gnrh: p.gnrh === "agonist" ? "normal" : p.gnrh === "pump" ? "off" : p.gnrh });
+function slowRun(p){
+  const before = beforeOf(p), s = slowInit();
+  for (let i = 0; i < 1600; i++) slowStep(s, before, SLOW_DT);     /* settle: 400 days */
+  const K = ["R", "S", "I", "sp", "lh", "fsh", "itt"], D = Object.fromEntries(K.map(k => [k, new Float32Array(NDAYS)]));
+  for (let d = 0; d < NDAYS; d++){
+    const day = WK0 * 7 + d;
+    if (d) for (let i = 0; i < 1 / SLOW_DT; i++) slowStep(s, day > 0 ? p : before, SLOW_DT);
+    for (const k of K) D[k][d] = s[k];
+  }
+  return D;
+}
+const model = p => ({ p: { ...p }, D: slowRun(p) });
+let Sim = null;
+function recompute(){
+  Sim = model(P);
+  Sim.ref = model(DEFAULTS);
+}
+
+/* the pulse interval as it is right now: the generator's own interval, slowed by
+   feedback and by a progestogen, and (female, early follicular) slower in sleep.
+   null means there are no pulses at all. */
+function pulseInterval(h = O.state().hour){
+  if (P.gnrh === "off" || P.gnrh === "agonist") return null;
+  const i = dayOfWk(V.wk), ex = EXO[P.exo] || EXO.none;
+  const F = (Sim ? Sim.D.S[i] : 1) + ex.fb;
+  let T = (P.interval || T0()) * (1 + .45 * Math.max(0, F - 1) + 1.1 * ex.prog);
+  if (female()) T *= asleep(h) ? 1.4 : 1;
+  return T;
+}
+/* everything the page shows right now, from the model at the week on the clock */
+function nowOf(M = Sim, wk = V.wk){
+  const i = dayOfWk(wk), D = M.D, h = O.state().hour, cy = cycleAt(V.day);
+  const ex = EXO[M.p.exo] || EXO.none, S = D.S[i], I = D.I[i];
+  const common = { lh: D.lh[i], fsh: D.fsh[i], inhb: (female() ? cy.inhibinB : MALE.inhb) * I,
+    pulse: pulseInterval(h), R: D.R[i], S, I, phase: cy.phase };
+  if (female()) return { ...cy, ...common, oestradiol: cy.oestradiol * S, e2: cy.oestradiol * S,
+    prog: cy.progesterone * S, testo: FEM_TESTO * (.4 + .6 * S),
+    lining: cy.lining * clamp(.35 + .65 * S, .3, 1.2),
+    follicle: cy.follicle * clamp(.3 + .7 * sat(D.fsh[i] / FSH0(), .8), .25, 1.3),
+    itt: null, sperm: null, ovul: D.fsh[i] > .7 * FSH0() && S > .7 && M.p.exo === "none" && M.p.gnrh !== "agonist" };
+  return { ...common, day: null, lining: null, follicle: null, ovul: null,
+    e2: MALE.e2 * (.4 + .6 * S), oestradiol: MALE.e2 * (.4 + .6 * S), prog: 1,
+    testo: MALE.testoPeak * keyAt(TESTO_KF, h) * S + ex.serum, itt: D.itt[i], sperm: MALE.sperm * D.sp[i] };
+}
+/* one pulse interval in seconds of animation (the body's own 900× speed-up) */
+const pulseSecs = () => (pulseInterval() || 90) / 90 * 6;
+
+/* which of the four patterns the blood tests show */
+function verdictOf(M = Sim){
+  const N = nowOf(M), R = nowOf(M.ref || M), lh = N.lh / Math.max(.01, R.lh);
+  if (M.p.exo !== "none") return "exogenous";
+  if (M.p.gnrh === "agonist" && lh > 1.15) return "flare";
+  if (N.S < .55 && lh > 1.4) return "primary";
+  if (N.S < .7 && lh < .8) return "central";
+  return "normal";
+}
 
 /* =========================================================================
    HELPERS: canvases, readouts, labels, dots that ride a path
@@ -3586,8 +4206,12 @@ function stack(H2, top, bottom, fr, gap = 16){
   return { ys, hs };
 }
 function readouts(host, list){ $(host).innerHTML = list.map(([k, l]) => `<div class="ro"><div class="l">${esc(l)}</div><div class="v" data-ro="${esc(k)}">–</div></div>`).join(""); }
-function ro(k, v, u = ""){ $$(`[data-ro="${k}"]`).forEach(n => { const h = `${v}${u ? `<small>${u}</small>` : ""}`; if (n.__h !== h){ n.innerHTML = h; n.__h = h; } }); }
+function ro(k, v, u = "", d = ""){ $$(`[data-ro="${k}"]`).forEach(n => { const h = `${v}${u ? `<small>${u}</small>` : ""}${d}`; if (n.__h !== h){ n.innerHTML = h; n.__h = h; } }); }
 function putHTML(node, h){ if (node && node.__h !== h){ node.innerHTML = h; node.__h = h; } }
+function slider(host, { id, label, min, max, step, value, ends }){
+  host.insertAdjacentHTML("beforeend", `<div class="sl"><label for="${id}">${esc(label)}<output id="${id}-o"></output></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"><div class="ends"><span>${esc(ends[0])}</span><span>${esc(ends[1])}</span></div></div>`);
+  return $("#" + id);
+}
 function chipToggle(host, id, label, on){
   host.insertAdjacentHTML("beforeend", `<button type="button" class="chip" id="${id}" aria-pressed="${on}">${esc(label)}</button>`);
   return $("#" + id);
@@ -3700,7 +4324,6 @@ function buildAnat(){
   const trackLab = female() ? "LH and FSH out, oestradiol and inhibin B back" : "LH and FSH out, testosterone and inhibin B back";
   label(L, 356, 150, trackLab, 330, 170, "end", "g-label sm halo");
   O.bindParts(aFig);
-  O.setStat && 0;
 }
 
 /* ---------- the female organs, and one ovary magnified ---------- */
@@ -3887,7 +4510,8 @@ function animateAnat(dt){
 /* =========================================================================
    THE REFERENCE CHART: the cycle (female) or the day (male)
    ========================================================================= */
-const charts = { hormone: makeCanvas($("#hormoneChart")) };
+const charts = { hormone: makeCanvas($("#hormoneChart")), pulse: makeCanvas($("#pulseChart")), week: makeCanvas($("#weekChart")) };
+const DRAW = { hormone: () => drawChart(), pulse: () => drawPulse(), week: () => drawWeek() };
 function drawChart(){
   const c = charts.hormone, ctx = c.ctx, W = c.w, H = c.h;
   ctx.clearRect(0, 0, W, H);
@@ -3961,6 +4585,193 @@ function drawDay(ctx, x0, x1, ys, hs){
 }
 
 /* =========================================================================
+   THE AXIS: the loop as a figure, twelve hours of pulses, fourteen weeks
+   ========================================================================= */
+const xFig = $("#axisFig");
+let xDyn = {};
+const BOX = { hyp: [60, 24, 170, 70], pit: [60, 174, 170, 70], gon: [60, 324, 170, 70] };
+const DOWN1 = "M145 96 L145 172", DOWN2 = "M145 246 L145 322";
+const UP_INH = "M232 350 C280 350 292 330 292 300 C292 262 268 240 234 228";
+const UP_ST_PIT = "M232 362 C320 362 368 338 368 296 C368 252 300 222 234 216";
+const UP_ST_HYP = "M232 374 C400 374 470 330 470 220 C470 118 340 70 234 62";
+function arrow(g, d, col, w, dash){
+  el("path", { d, stroke: col, "stroke-width": w, fill: "none", "stroke-linecap": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, g);
+}
+function head(g, x, y, a, col, s = 6){
+  const p = (dx, dy) => `${(x + dx * Math.cos(a) - dy * Math.sin(a)).toFixed(1)} ${(y + dx * Math.sin(a) + dy * Math.cos(a)).toFixed(1)}`;
+  el("path", { d: `M${p(0, 0)} L${p(-s * 1.6, s)} L${p(-s * 1.6, -s)} Z`, fill: col }, g);
+}
+function minus(g, x, y, col){
+  el("circle", { cx: x, cy: y, r: 9, fill: C("--surface"), stroke: col, "stroke-width": 1.6 }, g);
+  el("path", { d: `M${x - 4.5} ${y} L${x + 4.5} ${y}`, stroke: col, "stroke-width": 2.2, "stroke-linecap": "round" }, g);
+}
+function buildAxis(){
+  xFig.innerHTML = "";
+  xFig.classList.toggle("hide-labels", !V.labAxis);
+  const N = nowOf(), R = nowOf(Sim.ref), back = el("g", {}, xFig), g = el("g", {}, xFig), F = el("g", {}, xFig), L = el("g", {}, xFig);
+  const on = P.gnrh !== "off", ex = EXO[P.exo] || EXO.none;
+  /* the three levels */
+  const box = (key, part, fill, title, sub, sub2) => {
+    const [x, y, w, h] = BOX[key];
+    el("rect", { x, y, width: w, height: h, rx: 14, fill, stroke: C("--line-strong"), "stroke-width": 1.4, "data-part": part }, g);
+    const t = el("text", { x: x + 14, y: y + 25, class: "g-label in" }, g); t.textContent = title;
+    const s1 = el("text", { x: x + 14, y: y + 44, class: "g-label sm" }, g); s1.textContent = sub;
+    if (sub2){ const s2 = el("text", { x: x + 14, y: y + 60, class: "g-label sm" }, g); s2.textContent = sub2; }
+  };
+  box("hyp", "hypothalamus", C("--hyp"), "Hypothalamus",
+    N.pulse ? `a pulse every ${f0(N.pulse)} min` : P.gnrh === "agonist" ? "a drug, all the time" : "no pulses at all",
+    P.gnrh === "pump" ? "from the pump, not the brain" : "");
+  box("pit", "pituitary", C("--pit"), "Gonadotrophs",
+    `${f0(100 * N.R)}% of receptors can answer`, `LH ${f1(N.lh)} · FSH ${f1(N.fsh)} IU/L`);
+  box("gon", female() ? "ovary" : "testis", female() ? C("--ovary") : C("--testis"), female() ? "Ovary" : "Testis",
+    female() ? `oestradiol ${f0(N.e2)} pmol/L` : `testosterone ${f1(N.testo)} nmol/L`,
+    female() ? `inhibin B ${f0(N.inhb)} ng/L` : `inside the testis ${f0(N.itt)} nmol/L`);
+  /* the way down: GnRH, then the gonadotrophins */
+  const downCol = C("--gnrh"), lhCol = C("--lh");
+  arrow(g, DOWN1, downCol, on || P.gnrh === "agonist" ? 3 : 1.4, on || P.gnrh === "agonist" ? null : "4 4");
+  head(g, 145, 172, Math.PI / 2, downCol);
+  arrow(g, DOWN2, lhCol, clamp(1.2 + 3.4 * N.lh / Math.max(.4, R.lh), 1, 7), null);
+  head(g, 145, 322, Math.PI / 2, lhCol);
+  label(L, 158, 134, P.gnrh === "agonist" ? "GnRH, without a break" : "GnRH", undefined, undefined, "start", "g-label sm halo");
+  label(L, 158, 288, "LH and FSH", undefined, undefined, "start", "g-label sm halo");
+  /* the way back: steroid to both levels, inhibin B to the pituitary alone */
+  const stCol = female() ? C("--e2") : C("--testo"), inCol = C("--inhib");
+  const stW = clamp(.8 + 3.6 * (N.S + ex.fb), .8, 6), inW = clamp(.8 + 3.2 * N.I, .8, 5.5);
+  arrow(g, UP_INH, inCol, inW); head(g, 234, 228, Math.PI * 1.25, inCol, 5);
+  arrow(g, UP_ST_PIT, stCol, stW); head(g, 234, 216, Math.PI * 1.22, stCol, 5);
+  arrow(g, UP_ST_HYP, stCol, stW); head(g, 234, 62, Math.PI * 1.1, stCol, 5);
+  minus(g, 292, 268, inCol); minus(g, 368, 262, stCol); minus(g, 470, 180, stCol);
+  label(L, 304, 318, "Inhibin B holds FSH back", undefined, undefined, "start", "g-label sm halo");
+  label(L, 380, 352, female() ? "Oestradiol holds both back" : "Testosterone holds both back", undefined, undefined, "start", "g-label sm halo");
+  /* hormone from outside joins the feedback without coming from the gonad */
+  if (P.exo !== "none"){
+    el("rect", { x: 418, y: 234, width: 110, height: 46, rx: 10, fill: C("--bg"), stroke: stCol, "stroke-width": 1.6, "stroke-dasharray": "5 3" }, g);
+    const t1 = el("text", { x: 473, y: 253, class: "g-label in", "text-anchor": "middle" }, g); t1.textContent = "From outside";
+    const t2 = el("text", { x: 473, y: 269, class: "g-label sm", "text-anchor": "middle" }, g);
+    t2.textContent = P.exo === "pill" ? "the combined pill" : "testosterone";
+    arrow(g, "M473 234 C473 222 473 210 473 198", stCol, 3, "5 3");
+    head(g, 473, 196, -Math.PI / 2, stCol, 5);
+  }
+  /* the dots riding the loop */
+  const sp = d => samplePath(xFig, d, 3);
+  xDyn = { t: 0,
+    gnrh: flow(F, sp(DOWN1), downCol, { n: 6, r: 3 }),
+    lh: flow(F, sp(DOWN2), lhCol, { n: 7, r: 3.2 }),
+    fsh: flow(F, sp(DOWN2), C("--fsh"), { n: 5, r: 2.6 }),
+    st: flow(F, sp(UP_ST_PIT), stCol, { n: 6, r: 3 }),
+    inh: flow(F, sp(UP_INH), inCol, { n: 4, r: 2.4 }) };
+  O.bindParts(xFig);
+}
+function animateAxis(dt){
+  const D = xDyn; if (!D.gnrh || !Sim) return;
+  const N = nowOf(), R = nowOf(Sim.ref), per = pulseSecs();
+  D.t = (D.t + dt) % per;
+  const ph = D.t, pulses = !!N.pulse;
+  const rel = x => clamp(x, 0, 2.2);
+  D.gnrh.step(dt, pulses ? (ph < .4 ? 12 : 0) : P.gnrh === "agonist" ? 4 : 0, 1 / .8);
+  D.lh.step(dt, pulses ? (ph > .6 && ph < 1.2 ? 12 * rel(N.lh / Math.max(.4, R.lh)) : 0) : 3 * rel(N.lh / Math.max(.4, R.lh)), 1 / 1.6);
+  D.fsh.step(dt, 1.6 * rel(N.fsh / Math.max(.4, R.fsh)), 1 / 2);
+  D.st.step(dt, 1.8 * rel(N.S), 1 / 2.4);
+  D.inh.step(dt, 1.2 * rel(N.I), 1 / 2.6);
+}
+
+/* ---------- twelve hours of pulses, a minute at a time ---------- */
+const FAST_N = 720, K_LH = Math.LN2 / 20, K_FSH = Math.LN2 / 180;
+function fastRun(M, wk){
+  const i = dayOfWk(wk), D = M.D, meanL = D.lh[i], meanF = D.fsh[i];
+  const T = M === Sim ? pulseInterval(12) : pulseIntervalOf(M, wk);
+  const lh = new Float32Array(FAST_N), fsh = new Float32Array(FAST_N), ticks = [];
+  let L = meanL, Fv = meanF;
+  const step = Math.max(20, Math.round(T || 0)), BURST = 15;        /* a pulse is released over about a quarter of an hour */
+  const pL = .65, pF = .25;                                         /* the share of each hormone that comes in pulses */
+  for (let t = -240; t < FAST_N; t++){
+    if (T){
+      const into = ((t % step) + step) % step;
+      if (into === 0 && t >= 0) ticks.push(t);
+      if (into < BURST){ L += meanL * K_LH * step * pL / BURST; Fv += meanF * K_FSH * step * pF / BURST; }
+      L += meanL * K_LH * (1 - pL); Fv += meanF * K_FSH * (1 - pF);
+    } else { L += meanL * K_LH; Fv += meanF * K_FSH; }
+    L -= K_LH * L; Fv -= K_FSH * Fv;
+    if (t >= 0){ lh[t] = L; fsh[t] = Fv; }
+  }
+  return { lh, fsh, ticks, mean: meanL, meanF };
+}
+/* the pulse interval a given model would have at a given week (for the healthy reference) */
+function pulseIntervalOf(M, wk){
+  if (M.p.gnrh === "off" || M.p.gnrh === "agonist") return null;
+  const ex = EXO[M.p.exo] || EXO.none, F = M.D.S[dayOfWk(wk)] + ex.fb;
+  return (M.p.interval || T0()) * (1 + .45 * Math.max(0, F - 1) + 1.1 * ex.prog);
+}
+function drawPulse(){
+  const c = charts.pulse, ctx = c.ctx, W = c.w, H = c.h;
+  ctx.clearRect(0, 0, W, H);
+  const x0 = 44, x1 = W - 14, A = fastRun(Sim, V.wk), B = fastRun(Sim.ref, V.wk);
+  const top = 34, bot = 26, hT = H - top - bot;
+  let max = 0; for (let i = 0; i < FAST_N; i++) max = Math.max(max, A.lh[i], B.lh[i], A.fsh[i], B.fsh[i]);
+  max = Math.max(4, max * 1.15);
+  const X = m => x0 + m / (FAST_N - 1) * (x1 - x0), Y = v => top + hT - clamp(v / max) * hT;
+  const ticks = [0, max / 2, max].map(v => [v, Y(v)]);
+  panel(ctx, x0, top, x1 - x0, hT, ticks, v => max >= 12 ? f0(v) : f1(v));
+  /* the GnRH pulses as ticks above the panel */
+  A.ticks.forEach(t => line(ctx, X(t), top - 20, X(t), top - 9, C("--gnrh"), 2));
+  if (!A.ticks.length) txt(ctx, Sim.p.gnrh === "agonist" ? "GnRH all the time, no pulses" : "no GnRH pulses", x0 + 4, top - 10, C("--gnrh"), "left", FONT_B);
+  else txt(ctx, "GnRH pulses", x0 + 4, top - 24, C("--gnrh"), "left");
+  const pts = (arr, col, w, dash) => { const p = []; for (let i = 0; i < FAST_N; i += 2) p.push([X(i), Y(arr[i])]); poly(ctx, p, col, w, dash); };
+  pts(B.lh, C("--line-strong"), 1.4, [5, 4]);
+  pts(B.fsh, C("--line-strong"), 1.4, [2, 3]);
+  pts(A.fsh, C("--fsh"), 2.4);
+  pts(A.lh, C("--lh"), 2);
+  txt(ctx, "IU/L", x0 + 5, top + 12, C("--muted"), "left");
+  [0, 3, 6, 9, 12].forEach(h => txt(ctx, h + " h", X(h * 60), H - 8, C("--muted"), "center"));
+}
+
+/* ---------- fourteen weeks ---------- */
+function drawWeek(){
+  const c = charts.week, ctx = c.ctx, W = c.w, H = c.h;
+  ctx.clearRect(0, 0, W, H);
+  const x0 = 40, x1 = W - 34, { ys, hs } = stack(H, 22, 26, [.52, .48]);
+  const X = w => x0 + (w - WK0) / (WK1 - WK0) * (x1 - x0);
+  const D = Sim.D, Rf = Sim.ref.D;
+  let maxG = 0; for (let i = 0; i < NDAYS; i++) maxG = Math.max(maxG, D.lh[i], D.fsh[i], Rf.lh[i], Rf.fsh[i]);
+  maxG = Math.max(8, maxG * 1.12);
+  const Y1 = v => ys[0] + hs[0] - clamp(v / maxG) * hs[0];
+  const Y2 = v => ys[1] + hs[1] - clamp(v / 1.6) * hs[1];
+  band(ctx, X(0), X(WK1), ys[0], ys[1] + hs[1], C("--line"), .35);
+  panel(ctx, x0, ys[0], x1 - x0, hs[0], [0, maxG / 2, maxG].map(v => [v, Y1(v)]), v => maxG >= 12 ? f0(v) : f1(v));
+  panel(ctx, x0, ys[1], x1 - x0, hs[1], [0, .5, 1, 1.5].map(v => [v, Y2(v)]), v => f0(v * 100));
+  const ser = (arr, Y, col, w, dash) => { const p = []; for (let d = 0; d < NDAYS; d++) p.push([X(WK0 + d / 7), Y(arr[d])]); poly(ctx, p, col, w, dash); };
+  ser(Rf.lh, Y1, C("--line-strong"), 1.4, [5, 4]);
+  ser(Rf.fsh, Y1, C("--line-strong"), 1.4, [2, 3]);
+  ser(D.fsh, Y1, C("--fsh"), 2.4);
+  ser(D.lh, Y1, C("--lh"), 2.4);
+  ser(Rf.S, Y2, C("--line-strong"), 1.4, [5, 4]);
+  ser(D.S, Y2, C(female() ? "--e2" : "--testo"), 2.4);
+  if (!female()) ser(D.sp, Y2, C("--spermatid"), 2, [6, 3]);
+  const xw = X(V.wk);
+  line(ctx, xw, ys[0], xw, ys[1] + hs[1], C("--ink"), 1, [3, 3]);
+  dot(ctx, xw, Y1(D.lh[dayOfWk(V.wk)]), C("--lh"), 4);
+  txt(ctx, V.wk === 0 ? "the change" : V.wk < 0 ? `${-V.wk} wk before` : `week ${V.wk}`, xw, ys[0] - 8, C("--ink"), "center", FONT_B);
+  txt(ctx, "LH, FSH (IU/L)", x0 + 5, ys[0] + 12, C("--muted"), "left");
+  txt(ctx, female() ? "Oestradiol, % of the usual" : "Testosterone, % of the usual", x0 + 5, ys[1] + 12, C("--muted"), "left");
+  [-2, 0, 4, 8, 12].forEach(w => txt(ctx, String(w), X(w), ys[1] + hs[1] + 16, C("--muted"), "center"));
+  txt(ctx, "Week", x1, ys[1] + hs[1] + 16, C("--muted"), "right");
+}
+
+/* ---------- the four patterns ---------- */
+const PATTERNS = [
+  ["normal", "A working axis", "normal", "normal", "normal", "—"],
+  ["primary", "The gonad has failed", "high", "low", "low", "the menopause, primary testicular failure"],
+  ["central", "The signal is missing", "low", "low", "low", "GnRH deficiency, a pituitary tumour"],
+  ["exogenous", "Hormone from outside", "low", "high in the blood", "low", "the pill, anabolic steroids"]
+];
+function renderPattern(){
+  const v = verdictOf(), hit = v === "flare" ? "exogenous" : v;
+  const rows = PATTERNS.map(([id, name, gt, st, inh, eg]) =>
+    `<tr><th${id === hit ? ' class="you"' : ""}>${esc(name)}</th><td${id === hit ? ' class="you"' : ""}>${esc(gt)}</td><td>${esc(st)}</td><td>${esc(inh)}</td><td>${esc(eg)}</td></tr>`).join("");
+  putHTML($("#patternTable"), `<tr><th>Pattern</th><th>LH, FSH</th><th>Sex steroid</th><th>Inhibin B</th><th>For example</th></tr>${rows}`);
+}
+
+/* =========================================================================
    THE TABLE, THE READOUTS AND THE TEXT
    ========================================================================= */
 const F_ROWS = [["Period", "1–5", 3], ["Follicular", "6–12", 8], ["Around ovulation", "13–14", 13], ["Luteal", "15–24", 21], ["Late luteal", "25–28", 26]];
@@ -3982,24 +4793,67 @@ function renderTable(){
   }
 }
 function buildReadouts(){
-  if (female()) readouts("#anatRO", [["pulse", "LH pulse every"], ["prog", "Progesterone"], ["inhb", "Inhibin B"], ["lining", "Lining"], ["foll", "Dominant follicle"], ["day", "Cycle day"]]);
-  else readouts("#anatRO", [["pulse", "LH pulse every"], ["inhb", "Inhibin B"], ["sperm", "Sperm a day"], ["cyc", "Each sperm takes"], ["transit", "Then in the duct"], ["vol", "Testis volume"]]);
+  if (female()){
+    readouts("#anatRO", [["pulse", "LH pulse every"], ["prog", "Progesterone"], ["inhb", "Inhibin B"], ["lining", "Lining"], ["foll", "Dominant follicle"], ["day", "Cycle day"]]);
+    readouts("#axisRO", [["xLh", "LH"], ["xFsh", "FSH"], ["xSteroid", "Oestradiol"], ["xInhb", "Inhibin B"], ["xPulse", "LH pulse every"], ["xRecep", "Receptors answering"]]);
+  } else {
+    readouts("#anatRO", [["pulse", "LH pulse every"], ["inhb", "Inhibin B"], ["sperm", "Sperm a day"], ["cyc", "Each sperm takes"], ["transit", "Then in the duct"], ["vol", "Testis volume"]]);
+    readouts("#axisRO", [["xLh", "LH"], ["xFsh", "FSH"], ["xSteroid", "Testosterone"], ["xItt", "Inside the testis"], ["xSperm", "Sperm a day"], ["xInhb", "Inhibin B"], ["xPulse", "LH pulse every"], ["xRecep", "Receptors answering"]]);
+  }
+}
+function alertBox(kind, title, body){ return `<div class="alert ${kind}"><b>${esc(title)}</b>${body ? `<span class="prose small">${body}</span>` : ""}</div>`; }
+const msgText = k => O.text(O.get(`msgs.${k}`));
+const msgTitle = k => O.levelText(O.get(`msgs.${k}.title`));
+/* which message belongs to the axis as it stands */
+function msgKey(){
+  const v = verdictOf(), T = P.interval || T0();
+  if (v === "exogenous") return P.exo === "pill" ? "pill" : "exogenous";
+  if (v === "flare") return "flare";
+  if (P.gnrh === "agonist") return "suppressed";
+  if (v === "primary") return "primary";
+  if (P.gnrh === "pump") return "pump";
+  if (v === "central") return "central";
+  if (P.interval && T <= 60) return "fast";
+  if (P.interval && T >= 150) return "slow";
+  return "healthy";
 }
 function renderAll(){
-  const N = nowOf();
+  if (!Sim) return;
+  const N = nowOf(), R = nowOf(Sim.ref), D = O.delta;
+  /* the hero */
   O.setStat("lh", f1(N.lh)); O.setStat("fsh", f1(N.fsh));
   O.setStat("e2", f0(N.e2)); O.setStat("testo", f1(N.testo));
-  ro("pulse", f0(N.pulse), "min");
-  ro("inhb", f0(N.inhb), "ng/L");
+  /* the anatomy section */
+  const pulseTxt = N.pulse ? f0(N.pulse) : "no pulses";
+  ro("pulse", pulseTxt, N.pulse ? "min" : "");
+  ro("inhb", f0(N.inhb), "ng/L", D(N.inhb, R.inhb));
   if (female()){
-    ro("prog", f1(N.prog), "nmol/L"); ro("lining", f1(N.lining), "mm");
-    ro("foll", f1(N.follicle), "mm"); ro("day", f0(N.day), "of 28");
+    ro("prog", f1(N.prog), "nmol/L", D(N.prog, R.prog, 1)); ro("lining", f1(N.lining), "mm", D(N.lining, R.lining, 1));
+    ro("foll", f1(N.follicle), "mm", D(N.follicle, R.follicle, 1)); ro("day", f0(N.day), "of 28");
   } else {
-    ro("sperm", f0(MALE.sperm), "million"); ro("cyc", f0(MALE.cycleDays), "days");
+    ro("sperm", f0(N.sperm), "million", D(N.sperm, R.sperm)); ro("cyc", f0(MALE.cycleDays), "days");
     ro("transit", MALE.transit, "days"); ro("vol", f0(MALE.vol), "mL");
   }
-  const vars = { day: f0(V.day), pulse: f0(N.pulse), e2: f0(N.e2), prog: f1(N.prog), inhb: f0(N.inhb),
-    lh: f1(N.lh), fsh: f1(N.fsh), lining: f1(N.lining || 0), foll: f1(N.follicle || 0), testo: f1(N.testo), sperm: f0(MALE.sperm) };
+  /* the axis section */
+  ro("xLh", f1(N.lh), "IU/L", D(N.lh, R.lh, 1)); ro("xFsh", f1(N.fsh), "IU/L", D(N.fsh, R.fsh, 1));
+  ro("xInhb", f0(N.inhb), "ng/L", D(N.inhb, R.inhb));
+  ro("xPulse", pulseTxt, N.pulse ? "min" : "");
+  ro("xRecep", f0(100 * N.R), "%", D(100 * N.R, 100 * R.R));
+  /* one key for the gonad's own steroid, whichever sex is shown, so a question can watch it */
+  if (female()) ro("xSteroid", f0(N.e2), "pmol/L", D(N.e2, R.e2));
+  else {
+    ro("xSteroid", f1(N.testo), "nmol/L", D(N.testo, R.testo, 1));
+    ro("xItt", f0(N.itt), "nmol/L", D(N.itt, R.itt));
+    ro("xSperm", f0(N.sperm), "million", D(N.sperm, R.sperm));
+  }
+  const k = msgKey();
+  putHTML($("#axisMsg"), alertBox(k === "healthy" || k === "pump" ? "ok" : k === "flare" ? "warn" : "", msgTitle(k), msgText(k)));
+  /* the texts, the legends and the tables */
+  const vars = { day: f0(V.day), pulse: N.pulse ? f0(N.pulse) : "—", usual: f0(T0()), interval: f0(P.interval || T0()),
+    faster: (P.interval || T0()) < T0() ? "faster" : "more slowly", gonad: f0(P.gonad),
+    e2: f0(N.e2), prog: f1(N.prog), inhb: f0(N.inhb), lh: f1(N.lh), fsh: f1(N.fsh),
+    lining: f1(N.lining || 0), foll: f1(N.follicle || 0), testo: f1(N.testo), itt: f0(N.itt || 0),
+    sperm: f0(N.sperm || 0), wk: f0(V.wk), steroid: female() ? `${f0(N.e2)} pmol/L` : `${f1(N.testo)} nmol/L` };
   putHTML($("#anatNow"), O.fill(O.get(female() ? "now.female" : "now.male"), vars));
   putHTML($("#chartHead"), female() ? "The cycle, day by day" : "The axis through the day");
   putHTML($("#tableHead"), female() ? "Typical values by phase" : "Typical values through the day");
@@ -4009,7 +4863,16 @@ function renderAll(){
   putHTML($("#anatLegend"), `<span><i class="dot" style="--c:var(--gnrh)"></i>GnRH pulses</span><span><i class="dot" style="--c:var(--lh)"></i>LH</span><span><i class="dot" style="--c:var(--fsh)"></i>FSH</span>`
     + (female() ? `<span><i class="dot" style="--c:var(--e2)"></i>Oestradiol</span>` : `<span><i class="dot" style="--c:var(--testo)"></i>Testosterone</span>`)
     + `<span><i class="dot" style="--c:var(--inhib)"></i>Inhibin B</span>`);
-  renderTable();
+  putHTML($("#axisLegend"), `<span><i class="dot" style="--c:var(--gnrh)"></i>GnRH</span><span><i class="dot" style="--c:var(--lh)"></i>LH</span><span><i class="dot" style="--c:var(--fsh)"></i>FSH</span>`
+    + (female() ? `<span><i class="dot" style="--c:var(--e2)"></i>Oestradiol back</span>` : `<span><i class="dot" style="--c:var(--testo)"></i>Testosterone back</span>`)
+    + `<span><i class="dot" style="--c:var(--inhib)"></i>Inhibin B back</span>`);
+  putHTML($("#pulseLegend"), `<span><i style="--c:var(--lh)"></i>LH</span><span><i style="--c:var(--fsh)"></i>FSH</span><span><i class="dash" style="--c:var(--line-strong)"></i>A healthy axis</span><span><i style="--c:var(--gnrh)"></i>GnRH pulses</span>`);
+  putHTML($("#weekLegend"), `<span><i style="--c:var(--lh)"></i>LH</span><span><i style="--c:var(--fsh)"></i>FSH</span>`
+    + (female() ? `<span><i style="--c:var(--e2)"></i>Oestradiol</span>` : `<span><i style="--c:var(--testo)"></i>Testosterone</span><span><i class="dash" style="--c:var(--spermatid)"></i>Sperm output</span>`)
+    + `<span><i class="dash" style="--c:var(--line-strong)"></i>Nothing changed</span><span><i class="sq" style="--c:var(--line)"></i>After the change</span>`);
+  $("#wkT").textContent = V.wk < 0 ? `${-V.wk} wk before` : V.wk === 0 ? "week 0" : `week ${V.wk}`;
+  $("#wkSub").textContent = V.wk < 0 ? "before the change" : V.wk === 0 ? "the day of the change" : `${V.wk * 7} days after it`;
+  renderTable(); renderPattern();
   /* the lens chips point at parts; hide the ones the other sex's figure holds */
   $$("[data-lens] [data-goto]").forEach(b => { b.hidden = !document.querySelector(`[data-part="${CSS.escape(b.dataset.goto)}"]`); });
 }
@@ -4019,28 +4882,120 @@ function renderAll(){
    ========================================================================= */
 const labB = chipToggle($("#anatTools"), "labRepro", "Labels", true);
 labB.addEventListener("click", () => { V.lab = !V.lab; labB.setAttribute("aria-pressed", String(V.lab)); aFig.classList.toggle("hide-labels", !V.lab); });
+const labX = chipToggle($("#axisTools"), "labAxis", "Labels", true);
+labX.addEventListener("click", () => { V.labAxis = !V.labAxis; labX.setAttribute("aria-pressed", String(V.labAxis)); xFig.classList.toggle("hide-labels", !V.labAxis); });
 const sexSeg = O.choice($("#sexChoice"), { label: "Whose organs", options: [["f", "Female", "Female"], ["m", "Male", "Male"]], value: V.sex, onChange: v => setSex(v) });
+const gnrhSeg = O.choice($("#gnrhMode"), { label: "GnRH from the hypothalamus", value: P.gnrh,
+  options: [["normal", "Its own pulses", "Own"], ["off", "None at all", "None"], ["pump", "A pump every 90 min", "Pump"], ["agonist", "A drug, without a break", "Agonist"]],
+  onChange: v => { P.gnrh = v; V.wk = v === "agonist" ? 1 : 6; changed(); } });
+let exoSeg = null;
+function buildExo(){
+  const host = $("#exoMode"); host.innerHTML = "";
+  exoSeg = O.choice(host, { label: "Hormone from outside", value: P.exo,
+    options: female() ? [["none", "None", "None"], ["pill", "The combined pill", "The pill"]]
+                      : [["none", "None", "None"], ["testo", "Testosterone", "Testosterone"]],
+    onChange: v => { P.exo = v; V.wk = 6; changed(); } });
+}
+buildExo();
+const intS = slider($("#axisSliders"), { id: "sInterval", label: "A GnRH pulse every", min: 30, max: 240, step: 5, value: T0(), ends: ["30 min", "4 h"] });
+const gonS = slider($("#axisSliders"), { id: "sGonad", label: female() ? "Ovary working" : "Testis working", min: 0, max: 100, step: 1, value: P.gonad, ends: ["None", "All"] });
+intS.addEventListener("input", () => { P.interval = +intS.value; changed(); });
+gonS.addEventListener("input", () => { P.gonad = +gonS.value; changed(); });
+const wkS = slider($("#weekClock"), { id: "sWeek", label: "The week on the chart", min: WK0, max: WK1, step: 1, value: V.wk, ends: ["2 weeks before", "12 weeks after"] });
+wkS.addEventListener("input", () => { V.wk = +wkS.value; onWeek(); });
+const wkPlay = $("#wkPlay");
+wkPlay.addEventListener("click", () => { V.wkPlay = !V.wkPlay; if (V.wkPlay && V.wk >= WK1) V.wk = WK0; syncUI(); });
+
 function setSex(v){
   if (v !== "f" && v !== "m" || v === V.sex) return;
   V.sex = v;
   try { localStorage.setItem("humanphysiology.sex", v); } catch(e){}
-  writeURL();
-  O.select("anatomy", null);
-  buildAnat(); buildReadouts(); renderAll(); charts.hormone.dirty = true;
+  if ((v === "f" && P.exo === "testo") || (v === "m" && P.exo === "pill")) P.exo = "none";
+  O.select("anatomy", null); O.select("axis", null);
+  buildExo(); buildReadouts();
+  changed(true);
 }
-/* the page's own address bar: the level and hour are the engine's, the sex is ours
-   (there is no changes bar until slice 2) */
-function writeURL(){
-  const s = O.state();
-  const p = new URLSearchParams({ level: s.level, hour: String(Math.round(s.hour * 100) / 100), sex: V.sex });
-  try { history.replaceState(history.state, "", location.pathname + "?" + p.toString() + location.hash); } catch(e){}
+function syncUI(){
+  [[labB, V.lab], [labX, V.labAxis]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
+  sexSeg.set(V.sex); gnrhSeg.set(P.gnrh); if (exoSeg) exoSeg.set(P.exo);
+  intS.value = P.interval || T0();
+  $("#sInterval-o").textContent = P.interval ? `${P.interval} min` : `${f0(T0())} min (the usual)`;
+  intS.disabled = P.gnrh === "off" || P.gnrh === "agonist";
+  gonS.value = P.gonad; $("#sGonad-o").textContent = P.gonad + "%";
+  $("#sGonad").previousElementSibling.firstChild.textContent = female() ? "Ovary working" : "Testis working";
+  wkS.value = V.wk; $("#sWeek-o").textContent = V.wk < 0 ? `${-V.wk} wk before` : V.wk === 0 ? "the change" : `${V.wk} wk after`;
+  wkPlay.setAttribute("aria-pressed", String(V.wkPlay)); wkPlay.textContent = V.wkPlay ? "Pause" : "Play";
 }
+/* something changed: recompute the model, rebuild what depends on it, redraw */
+function changed(rebuildAnat){
+  recompute(); syncUI();
+  if (rebuildAnat) buildAnat();
+  buildAxis(); renderAll();
+  charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = true;
+  O.altered();
+}
+/* only the week on the clock moved: the model is the same */
+function onWeek(){ syncUI(); buildAxis(); renderAll(); charts.pulse.dirty = charts.week.dirty = true; }
+
+/* =========================================================================
+   THE CHANGES BAR
+   ========================================================================= */
+const GNRH_NAME = { normal: "its own pulses", off: "no GnRH at all", pump: "a pump every 90 min", agonist: "a GnRH agonist" };
+const EXO_NAME = { none: "nothing", pill: "the combined pill", testo: "testosterone from outside" };
+const isChanged = k => k === "interval" ? !!P.interval && P.interval !== T0() : P[k] !== DEFAULTS[k];
+const LABEL = {
+  gnrh: () => `GnRH: ${GNRH_NAME[P.gnrh]}`,
+  exo: () => `From outside: ${EXO_NAME[P.exo]}`,
+  interval: () => `A pulse every ${f0(P.interval)} min`,
+  gonad: () => `${female() ? "Ovary" : "Testis"} at ${f0(P.gonad)}%`
+};
+O.alter({
+  title: () => O.get("alter.title"),
+  healthy: () => O.levelText(O.get("alter.healthy")),
+  items: () => Object.keys(LABEL).filter(isChanged).map(id => ({ id, section: "axis", label: LABEL[id]() })),
+  clear(id){ P[id] = DEFAULTS[id]; if (id === "gnrh") V.wk = 6; recompute(); syncUI(); buildAxis(); renderAll(); charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = true; },
+  reset(){ Object.assign(P, DEFAULTS); V.wk = 6; V.sex = "f"; buildExo(); buildReadouts(); recompute(); syncUI(); buildAnat(); buildAxis(); renderAll(); charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = true; },
+  sync(){ buildExo(); buildReadouts(); recompute(); syncUI(); buildAnat(); buildAxis(); renderAll(); charts.hormone.dirty = charts.pulse.dirty = charts.week.dirty = true; },
+  notes(sec){
+    const out = [], N = nowOf(), R = nowOf(Sim.ref);
+    const v = { interval: f0(P.interval || T0()), usual: f0(T0()), faster: (P.interval || T0()) < T0() ? "closer together" : "further apart",
+      gonad: f0(P.gonad), lh: f1(N.lh), fsh: f1(N.fsh), itt: f0(N.itt || 0), sperm: f0(N.sperm || 0),
+      steroid: female() ? `${f0(N.e2)} pmol/L of oestradiol` : `${f1(N.testo)} nmol/L of testosterone` };
+    const N2 = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
+    if (sec === "anatomy"){
+      if (isChanged("interval")) N2("interval", "anatInterval");
+      if (P.gonad < 80) N2("gonad", "anatGonad");
+      if (P.gnrh === "off" || P.gnrh === "agonist") N2("gnrh", "anatCentral");
+      if (P.exo !== "none") N2(["exo"], "anatExo");
+    }
+    if (sec === "systems"){
+      if (N.S < .6) N2(["gnrh", "exo", "gonad"], "sysBone");
+      if (female() && !N.ovul) N2(["gnrh", "exo", "gonad", "interval"], "sysFertile");
+      if (!female() && N.sperm < .7 * R.sperm) N2(["gnrh", "exo", "gonad", "interval"], "sysSperm");
+    }
+    return out;
+  },
+  toParams(){
+    return { sex: V.sex === "m" ? "m" : "", gnrh: P.gnrh === "normal" ? "" : P.gnrh, exo: P.exo === "none" ? "" : P.exo,
+      interval: isChanged("interval") ? String(P.interval) : "", gonad: P.gonad === 100 ? "" : String(P.gonad) };
+  },
+  fromParams(Q){
+    const sx = Q.get("sex"); if (sx === "f" || sx === "m"){ if (sx !== V.sex){ V.sex = sx; try { localStorage.setItem("humanphysiology.sex", sx); } catch(e){} } }
+    const gm = Q.get("gnrh"); if (GNRH_NAME[gm]) P.gnrh = gm;
+    const ex = Q.get("exo"); if (EXO[ex]) P.exo = ex;
+    if (P.exo === "pill") V.sex = "f"; else if (P.exo === "testo") V.sex = "m";
+    if ((V.sex === "f" && P.exo === "testo") || (V.sex === "m" && P.exo === "pill")) P.exo = "none";
+    const iv = parseFloat(Q.get("interval")); if (Number.isFinite(iv)) P.interval = Math.round(clamp(iv, 30, 240) / 5) * 5;
+    const gd = parseFloat(Q.get("gonad")); if (Number.isFinite(gd)) P.gonad = Math.round(clamp(gd, 0, 100));
+    V.wk = P.gnrh === "agonist" ? 1 : 6;
+  }
+});
 
 /* =========================================================================
    EXPORT
    ========================================================================= */
 O.exportData(() => {
-  const cyc = [], day = [];
+  const cyc = [], day = [], wks = [], hrs = [];
   for (let d = 1; d <= 28; d++){
     const c = cycleAt(d);
     cyc.push([d, f1(c.lh), f1(c.fsh), f0(c.oestradiol), f1(c.progesterone), f0(c.inhibinB), f0(c.inhibinA), f1(c.lining), f1(c.follicle), f0(c.pulse)]);
@@ -4049,7 +5004,14 @@ O.exportData(() => {
     const h = m / 60;
     day.push([hh(h), f1(MALE.testoPeak * keyAt(TESTO_KF, h)), f1(MALE.lh), f1(MALE.fsh), f0(MALE.e2), asleep(h) ? "asleep" : "awake"]);
   }
+  const D = Sim.D, Rf = Sim.ref.D;
+  for (let d = 0; d < NDAYS; d++)
+    wks.push([f1(WK0 + d / 7), f1(D.lh[d]), f1(D.fsh[d]), f0(100 * D.S[d]), f0(100 * D.I[d]), f0(100 * D.R[d]), f0(D.itt[d]), f0(MALE.sperm * D.sp[d]), f1(Rf.lh[d]), f1(Rf.fsh[d]), f0(100 * Rf.S[d])]);
+  const A = fastRun(Sim, V.wk);
+  for (let m = 0; m < FAST_N; m += 5) hrs.push([m, f2(A.lh[m]), f2(A.fsh[m]), A.ticks.includes(m) ? "pulse" : ""]);
   return [
+    { name: "The axis, fourteen weeks", columns: ["Week", "LH (IU/L)", "FSH (IU/L)", "Sex steroid (% of the usual)", "Inhibin B (% of the usual)", "Receptors answering (%)", "Intratesticular testosterone (nmol/L)", "Sperm a day (million)", "Healthy LH (IU/L)", "Healthy FSH (IU/L)", "Healthy steroid (% of the usual)"], rows: wks },
+    { name: "Twelve hours of pulses", columns: ["Minute", "LH (IU/L)", "FSH (IU/L)", "GnRH pulse"], rows: hrs },
     { name: "The menstrual cycle day by day", columns: ["Day", "LH (IU/L)", "FSH (IU/L)", "Oestradiol (pmol/L)", "Progesterone (nmol/L)", "Inhibin B (ng/L)", "Inhibin A (ng/L)", "Lining (mm)", "Follicle or corpus luteum (mm)", "LH pulse interval awake (min)"], rows: cyc },
     { name: "A day of the male axis", columns: ["Time (hh:mm)", "Testosterone (nmol/L)", "LH (IU/L)", "FSH (IU/L)", "Oestradiol (pmol/L)", "Asleep or awake"], rows: day }
   ];
@@ -4059,26 +5021,29 @@ O.exportLengths(() => [{ id: "pulse", label: "One pulse interval", seconds: puls
 /* =========================================================================
    LOOP
    ========================================================================= */
-let roAcc = 0, lastHour = -1;
+let roAcc = 0, wkAcc = 0, lastHour = -1;
 O.onTick((dt, real) => {
   if (O.visible(aFig)) animateAnat(dt);
+  if (O.visible(xFig)) animateAxis(dt);
   const h = Math.round(O.state().hour * 12);
   if (h !== lastHour){ lastHour = h; charts.hormone.dirty = true; }
+  /* the weeks time-lapse: two weeks a second */
+  if (V.wkPlay && dt > 0){ wkAcc += real; if (wkAcc > .5){ wkAcc = 0; V.wk = Math.min(WK1, V.wk + 1); if (V.wk >= WK1) V.wkPlay = false; onWeek(); } }
+  for (const [k, c] of Object.entries(charts)) if (c.dirty && O.visible(c.node)){ c.dirty = false; DRAW[k](); }
   roAcc += real;
-  if (charts.hormone.dirty && O.visible(charts.hormone.node)){ charts.hormone.dirty = false; drawChart(); }
   if (roAcc > .5){ roAcc = 0; renderAll(); }
 });
 O.subscribe((s, prev) => {
   if (s.level !== prev.level) renderAll();
   if (s.hour !== prev.hour){ charts.hormone.dirty = true; renderAll(); }
 });
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAnat(); drawChart(); }));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAnat(); buildAxis(); drawChart(); drawPulse(); drawWeek(); }));
 
-buildAnat(); buildReadouts(); renderAll();
-window.__repro = { V, MALE, CYCLE, cycleAt, keyAt, nowOf, pulseSecs };   /* for debugging in the console */
+recompute(); buildReadouts(); syncUI(); buildAnat(); buildAxis(); renderAll();
+/* for debugging in the console; Sim is a getter, because recompute() replaces it */
+window.__repro = { P, V, MALE, CYCLE, cycleAt, keyAt, nowOf, pulseSecs, model, slowRun, fastRun, verdictOf, get Sim(){ return Sim; } };
 O.start();
-writeURL();
-drawChart();
+drawChart(); drawPulse(); drawWeek();
 })();
 </script>
 </body>

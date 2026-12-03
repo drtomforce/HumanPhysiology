@@ -326,7 +326,7 @@ The Source column uses ids from [`fact-check/sources.json`](#sources). Fill in e
 
 One row per page or system, in order of exposure: the body view is what every reader sees first. ✅ means every ledger row is `ok`, `fixed`, `n/a` or filed. Items is the ledger's row count at the last full check; `node fact-check/scan.mjs` gives today's, and `fact-check.html` shows the live per-section counts from `fact-check/status.js`.
 
-Keep this table short: update a row's date and issues, and add a row when a new page or system lands. What a run checked, fixed and looked up goes in its commit message. The run-by-run notes kept here up to 2026-12-03 are in git: `git show a5d8d2e:FACTUAL_CHECK.md`.
+Keep this table short: update a row's date and issues, and add a row when a new page or system lands. While a page is in progress, its items read `<checked> of <total>` and its name ends with `— next: <part>`. What a run checked, fixed and looked up goes in its commit message. The run-by-run notes kept here up to 2026-12-03 are in git: `git show a5d8d2e:FACTUAL_CHECK.md`.
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|

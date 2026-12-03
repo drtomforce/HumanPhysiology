@@ -46,7 +46,7 @@ The scope is defined by pattern, not by a list of today's pages, so new pages an
    - the numbers inside the animation modules (`Rhythm`, `Scene`, `Nerves`, `Digestion`, `Urinary` and the rides).
 3. **Organ-page models**: the parameters of each "how it works" simulation (the page's constants and functions), the `alter.scenarios` values (JSON), and the healthy references passed to `OrganPage.delta()`.
 4. **Text drawn outside the JSON**: hero stats, fact pins, figure labels and the part-inspector text.
-5. **`README.md`**: each new page adds a paragraph of claims.
+5. **`README.md`**: each new page adds a row of claims to the organ table.
 
 ## Keeping up with nightly builds
 
@@ -360,7 +360,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-03 | #70, #71, #72, #73, #74 |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
-| 10 ✅ | `README.md` (no ledger rows: re-read by hand when a paragraph is added) | | 2026-11-24 | #20, #33 |
+| 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
 Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 

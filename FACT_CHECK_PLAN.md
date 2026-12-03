@@ -40,7 +40,7 @@ Things learned that still matter:
 ## Next priorities
 
 1. **Narrow the remaining blanket citation sets**, largest first (`--sources`), re-citing rows by look-up where the abstract supports them. 1,514 citations removed so far.
-2. **A nightly quota of paper look-ups**: at least 10 via `fetch.mjs` a run, most-cited papers first. This needs adding to the nightly fact-check instructions.
+2. **The nightly quota**: every fact-check run re-cites at least 10 rows by look-up via `fetch.mjs`, most-cited papers first (step 3b of the nightly instructions). Not a to-do; kept so the numbers below stay stable.
 3. **Re-cite the open textbooks**, section by section. Done: the heart's conduction system. Next: the heart's chambers, valves and coronary arteries (OpenStax 19.1, Klabunde's anatomy and blood-flow pages), the cardiac cycle (OpenStax 19.3), then the body view's circulation topics. Klabunde (~1,070 recalled citations) and OpenStax (~550) are the biggest open sources.
 4. **Local copies and subscription sources** (local sessions only; the cloud nightly can't see `local-sources/`):
    - `local-sources/Guyton-and-Hall-Textbook-of-Medical-Physiology.pdf` (git-ignored) is the 12th edition (2011). It gets its own id, `guyton12`, with a new `access: "local"` and a `local` field naming the file. Cite it only for what the 12th edition says; keep `guyton14` as memory where the claim could have changed.

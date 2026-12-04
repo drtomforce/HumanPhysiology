@@ -9,15 +9,15 @@ When something is done, delete its plan. Keep one line for each thing still open
 | | Done | Remaining |
 |---|---|---|
 | Organs on the body (close-up + phase text) | 17: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels, reproductive organs | Bladder, spinal cord ([3](#3-new-organs-for-the-body)) |
-| Organ deep-dive pages (`organs/<id>.html`) | 16: every organ above except the spleen & lymph nodes | The spleen & lymph nodes ([3.1](#31-spleen--lymph-nodes)), and any new organs |
+| Organ deep-dive pages (`organs/<id>.html`) | 17: every organ above (the spleen & lymph nodes in its first slice) | The rest of the spleen & lymph nodes ([3.1](#31-spleen--lymph-nodes)), and any new organs |
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
 | Journeys ("follow a …") | 10: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle | [4.3](#43-new-journeys-on-the-body) |
-| Prediction questions | 48: three on each deep-dive page, with the hub | Three on each new page |
+| Prediction questions | 51: three on each deep-dive page, with the hub | Three on each new page |
 | Converging cases (run across pages) | 1: diabetic ketoacidosis | 4: cholera to shock, heart failure, the marathon wall, altitude over weeks ([6](#6-questions-predict-then-watch)) |
 
 ## Suggested order
 
-1. The spleen & lymph nodes' deep-dive page ([3.1](#31-spleen--lymph-nodes)).
+1. The spleen & lymph nodes' deep-dive page, its next slices ([3.1](#31-spleen--lymph-nodes)): lymphocyte recirculation, then a germinal centre.
 2. Cross-organ explorations ([4.2](#42-cross-organ-explorations)), starting with "Changes across pages" ([5](#5-shared-and-supporting-work)), which the converging cases need.
 3. The extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)).
 4. The other open items below, by teaching value.
@@ -136,8 +136,11 @@ Each page names conditions that belong on another page too. They all wait for "C
 Each needs a body topic, a close-up simulation, phase text, `ORGAN_SYSTEMS` entries, and later a deep-dive page.
 
 ### 3.1 Spleen & lymph nodes
-On the body. Open:
-- **Deep-dive page** (`organs/spleen.html`): the spleen, a node and the lymphatic tree; a red cell's deformability against the slit size (spherocytosis, sickle cell, malaria); lymphocyte recirculation (HEV entry, dwell time, S1P exit, fingolimod); a germinal centre over two weeks. Scenarios: splenectomy, splenomegaly and hypersplenism, a reactive node, lymphoedema, glandular fever with splenic rupture risk.
+On the body; the deep-dive page (`organs/spleen.html`) has its anatomy and the slits. Open:
+- Page: lymphocyte recirculation as a section (HEV entry, dwell time, S1P exit, fingolimod), driven by the body's hour.
+- Page: a germinal centre over two weeks as a section (dark and light zones, affinity maturation, plasma and memory cells).
+- Page scenarios still to add: a reactive node, lymphoedema, glandular fever with splenic rupture risk; a child with sickle cell disease and splenic sequestration.
+- Page, simplified: the slit test is a two-sphere surface-area rule with rigidity counted as lost membrane; senescence is a fixed hazard at ~120 days; the marrow's answer is one EPO curve; malaria is a fixed parasitaemia, not a 48-hour cycle; the anatomy's day uses the body's rules, not its channels.
 - The close-up is one generic node: offer neck, armpit and gut nodes; a reactive node needs the infection state (2.1).
 - The thymus, tonsils and marrow could get topics or tabs.
 

@@ -359,6 +359,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8i ✅ | Endocrine glands | 1,233 | 2026-11-30 | #60 |
 | 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-03 | #70, #71, #72, #73, #74 |
+| 8l | Spleen & lymph nodes (new on 2026-12-04, slice 1: anatomy and the slits) — next: anatomy | 0 of 837 | unchecked | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

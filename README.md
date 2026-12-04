@@ -71,6 +71,7 @@ Each page opens from its organ's card on the body and links back at the same rea
 | [Endocrine glands](organs/glands.html) | A pituitary tumour growing against the chiasm; twenty weeks of the thyroid on a day-by-day model; a minute-by-minute HPA axis with the tests a doctor would order. |
 | [Blood & vessels](organs/blood.html) | Flow and swelling in one calf; the circulation standing up or bleeding, with the baroreflex; clotting and a calf-vein clot; two years of red cells for anaemia. |
 | [Reproductive organs](organs/reproductive.html) | Either sex (`?sex=f` or `?sex=m`). The HPG axis as a working model on two time scales; the cycle as a model of follicle selection and the surge; the 74-day production line for sperm. |
+| [Spleen & lymph nodes](organs/spleen.html) | Inside the spleen, a lymph node and the lymphatic tree through the body’s day; red cells squeezing through the spleen’s slits with spherocytosis, sickle cell disease or malaria, and a spleen removed or swollen. |
 
 On every page:
 - **Changes bar**: everything you change is listed with the sections it reaches, each of which explains the knock-on effect in a "Because of …" note. Undo one change, reset them all, or copy a link that reopens the page with the same changes.
@@ -105,7 +106,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check` | One organ page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check` | One organ page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

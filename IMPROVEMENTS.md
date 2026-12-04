@@ -20,7 +20,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 1. The spleen & lymph nodes' deep-dive page, its next slices ([3.1](#31-spleen--lymph-nodes)): lymphocyte recirculation, then a germinal centre.
 2. Cross-organ explorations ([4.2](#42-cross-organ-explorations)), starting with "Changes across pages" ([5](#5-shared-and-supporting-work)), which the converging cases need.
 3. The extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)).
-4. The other open items below, by teaching value.
+4. The other open items below, by teaching value. The desktop work on a parallel heart page ([7](#7-desktop-seeing-what-a-change-does)) can run alongside, since it changes no existing page.
 
 ## What a finished deep-dive page includes
 
@@ -242,3 +242,26 @@ The format is documented above `buildPredict()` in `organs/_template.html`; `nod
 - **Predicting a number**: a slider ("GFR will fall to about … mL/min"), judged against the model's result within a margin, with an explanation for too high, too low and close.
 - **On the body**: questions on the body view once body view scenarios exist, so a converging case can end on the whole body.
 - **New pages**: each new page gets a Predict section (convention 13) and opens the converging cases that were waiting for it.
+
+## 7. Desktop: seeing what a change does
+
+On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens). A scenario is chosen in the changes bar but acts in sections up to 7,500 px further down, one screen at a time. A Predict result (at ~9,000 px) shows only numbers: its watched figures (12-lead ECG, bullseye, PV loop) are text tiles whose links scroll away from the question.
+
+### 7.1 A parallel heart page (`lab/heart.html`)
+Try the ideas on a copy, so `organs/heart.html` and the shared engine stay as they are.
+- **Outside `organs/`**: `sync-engine.mjs`, `sync-questions.mjs` and the organ tests take every `organs/*.html`, so a copy there would have its engine overwritten and list the heart's questions twice on the hub. `lab/` is at the same depth, so the `../` links keep working.
+- **Built, not hand-edited**: `node lab/build.mjs` makes `lab/heart.html` from `organs/heart.html` and adds `lab/desk.css` and `lab/desk.js`, so the copy never drifts; `--check` says when it is stale.
+- **An add-on, not an engine fork**: `desk.js` uses only the public `OrganPage` API (`predict.find`, `subscribe`, `onTick`, `altered`, `delta`), so what works can move into the template's engine block later.
+- **Unlisted**: nothing on the body or the hub links to it until it is adopted. It shares the heart's question ids, so answers are shared too.
+
+### 7.2 What to try there, in order
+1. **Live copies** (`mirror(key)`): a small live copy of any readout or figure by its `watch` key, with the dashed healthy trace. Canvases are drawn from the source each frame; SVG figures are refreshed a few times a second. The building block for 2 and 3.
+2. **Predict results with pictures**: the result box shows live copies of the watched figures beside "Your prediction holds", not only number tiles.
+3. **An effects dock**: with a scenario on, a panel on the right (≥ 1280 px wide; a bottom tray below that) holds live copies of what changed, picked from the readouts that differ from healthy (`delta`) or from an optional `watch` list per scenario. Clicking one jumps to the full figure.
+4. **A scenario tour**: "Step 1 of 4 ›" in the changes bar scrolls to each section a scenario reaches, flashes it and opens its "Because of …" note.
+5. **The question pinned**: on "Run it" the question shrinks to a corner card while the page scrolls to the first watched figure; one click goes back.
+- Not for the lab: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
+
+### 7.3 Adopting it
+- `tests/lab-check.mjs`: the dock and the live copies for every scenario and question, no console errors, the phone layout unchanged.
+- Move what works into `_template.html` and run `sync-engine.mjs`; add `watch` to scenarios where `delta` picks the wrong things; update the README and the conventions above; then delete `lab/`.

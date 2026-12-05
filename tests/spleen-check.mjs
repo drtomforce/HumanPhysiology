@@ -4,7 +4,7 @@
    In light and dark mode it checks that:
      - the three anatomy views (the spleen, a lymph node, the lymphatic tree) draw, are a
        view and not a change, and that every part drawn opens the inspector, and every part
-       in the content is drawn in one of the views or the slits figure;
+       in the content is drawn in one of the views, the slits figure or the recirculation figure;
      - the healthy reference is what the textbooks give: red cells live ~120 days,
        haemoglobin 150 g/L, reticulocytes ~1%, bilirubin ~10 µmol/L, platelets ~250 × 10⁹/L
        with about a third pooled in an 11 cm spleen, ~2.4 million red cells replaced a second;
@@ -15,6 +15,11 @@
        gives a survival of weeks and a haemoglobin of ~60–90 g/L; a 20 cm spleen pools
        platelets below 150 × 10⁹/L; falciparum malaria shortens survival, and
        without a spleen fewer red cells are cleared (while the parasites go unchecked);
+     - the recirculation model matches the textbooks: a lymphocyte spends about half an
+       hour in the blood and most of a day in a node, makes one or two circuits a day, and
+       only a few per cent of the pool is in the blood; fingolimod traps cells in the nodes
+       and cuts the blood count to about a quarter; poor HEV entry does the opposite; and
+       removing the spleen closes its route;
      - the day follows the body: lymph flow ~1.2 mL/min at rest, ~3× in the run, a smaller
        spleen in the run, and the most blood lymphocytes at night;
      - every control registers exactly one change, and "Reset all" returns to healthy;
@@ -60,7 +65,7 @@ for (const scheme of ["light", "dark"]){
     ok(parts.length >= 7, `${v} view draws ${parts.length} parts`);
     ok(await items() === 0, `${v} view is a view, not a change`);
   }
-  (await pg.$$eval("#slitFig [data-part]", ns => ns.map(n => n.dataset.part))).forEach(p => drawn.add(p));
+  for (const sel of ["#slitFig", "#recircFig"]) (await pg.$$eval(`${sel} [data-part]`, ns => ns.map(n => n.dataset.part))).forEach(p => drawn.add(p));
   const content = await pg.evaluate(() => Object.keys(OrganPage.get("parts")));
   const missing = content.filter(p => !drawn.has(p)), unknown = [...drawn].filter(p => !content.includes(p));
   ok(!missing.length, `every part in the content is drawn${missing.length ? ": missing " + missing.join(", ") : ""}`);
@@ -97,15 +102,35 @@ for (const scheme of ["light", "dark"]){
   ok(D.run.spleen < .8 && D.rest.spleen === 1, `the spleen contracts to ${Math.round(D.run.spleen * 100)}% in the run`);
   ok(D.night.lc > D.rest.lc, `blood lymphocytes ${D.night.lc.toFixed(1)} at night against ${D.rest.lc.toFixed(1)} × 10⁹/L mid-morning`);
 
+  /* recirculation */
+  const rec = async p => pg.evaluate(p => {
+    const day = __spleen.recircAt({ hev: 100, fing: 0, ...p }, p.spl === undefined ? 1 : p.spl);
+    const r = day[Math.round(9.5 / .5)];
+    return { B: r.B, N: r.N, S: r.S, node: r.node, blood: r.blood, circ: r.circ };
+  }, p);
+  const rh = await rec({});
+  ok(near(rh.blood, 30, 6) && near(rh.node, 18, 2), `a circuit: ${rh.blood.toFixed(0)} min in the blood, ${rh.node.toFixed(0)} h in a node`);
+  ok(near(rh.circ, 1.5, .6) && rh.B < .08 && rh.N > .5, `${rh.circ.toFixed(1)} circuits a day, ${(100 * rh.B).toFixed(0)}% of the pool in the blood and ${(100 * rh.N).toFixed(0)}% in the nodes`);
+  const lcAt = async (h, p) => pg.evaluate(([h, p]) => { Object.assign(__spleen.P, { hev: 100, fing: 0 }, p); __spleen.Rec.F = __spleen.recircAt(__spleen.P, __spleen.splenicFn()); return __spleen.lcAt(h).lc; }, [h, p]);
+  const lcH = await lcAt(9.5, {}), lcF = await lcAt(9.5, { fing: 100 }), lcE = await lcAt(9.5, { hev: 20 }), lcN = await lcAt(1, {});
+  ok(lcF / lcH > .15 && lcF / lcH < .4, `fingolimod cuts the blood count to ${Math.round(100 * lcF / lcH)}% (${lcF.toFixed(1)} × 10⁹/L)`);
+  ok(lcE > lcH * 1.5, `poor entry into the nodes raises the count to ${lcE.toFixed(1)} × 10⁹/L`);
+  ok(lcN > lcH, `blood lymphocytes ${lcN.toFixed(1)} at night against ${lcH.toFixed(1)} × 10⁹/L mid-morning`);
+  await pg.evaluate(() => Object.assign(__spleen.P, { hev: 100, fing: 0 }));
+  const recF = await rec({ fing: 100 }), recX = await rec({ spl: 0 });
+  ok(recF.N > rh.N && recF.node > rh.node * 3, `fingolimod holds ${(100 * recF.N).toFixed(0)}% of the pool in the nodes`);
+  ok(recX.S === 0 && recX.N > rh.N && recX.blood > rh.blood, `without a spleen the splenic route closes and each circuit is slower (${recX.blood.toFixed(0)} min in the blood)`);
+
   /* the controls and the changes bar */
   const setRange = (sel, v) => pg.$eval(sel, (n, v) => { n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); }, v);
   await setRange("#sHs", 6); await pg.waitForTimeout(150);
   ok(await items() === 1 && await num("sLife") < 60, `membrane lost: one change, lifespan ${await num("sLife")} days`);
   await pg.click('#geneSeg [data-v="sickle"]'); await pg.waitForTimeout(150);
   await setRange("#sPara", 3); await setRange("#sLenC", 16); await pg.click("#splxB"); await pg.waitForTimeout(200);
-  ok(await items() === 5, `five controls, five changes (${await items()})`);
+  await setRange("#rFing", 100); await setRange("#rHev", 50); await pg.waitForTimeout(200);
+  ok(await items() === 7, `seven controls, seven changes (${await items()})`);
   await pg.click("[data-alt-reset]"); await pg.waitForTimeout(300);
-  ok(await items() === 0 && await num("sLife") === 120 && await num("sHb") === 150, "Reset all returns to the healthy page");
+  ok(await items() === 0 && await num("sLife") === 120 && await num("sHb") === 150 && near(await num("rLc"), 1.8, .2), "Reset all returns to the healthy page");
 
   /* levels and phases */
   for (const l of ["ms", "hs", "college", "phd"]) { await pg.evaluate(l => OrganPage.set({ level: l }), l); await pg.waitForTimeout(80); }

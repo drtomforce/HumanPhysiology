@@ -631,6 +631,45 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <!-- RECIRCULATION -->
+  <section class="sec wrap" id="recirc" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.recirc.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="recTools"></div>
+        <svg id="recircFig" data-export-name="Lymphocytes recirculating between the blood, the lymph nodes, the spleen and the marrow" viewBox="0 0 640 360" role="img" aria-label="A circuit diagram. In the middle, lymphocytes in the blood. To the left, they climb into the lymph nodes through high endothelial venules, wait there for hours and leave in the efferent lymph, following sphingosine-1-phosphate, to return through the thoracic duct. To the right, they enter the spleen through the marginal zone and leave it straight back into the blood. Below, cortisol sends some into the bone marrow. Each box shows its share of the recirculating lymphocytes, and dots flow along each route at its rate"></svg>
+        <div class="legend" id="recLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change how lymphocytes travel</h3>
+          <div class="sliders" id="recSliders"></div>
+          <p class="prose small" data-text="sections.recirc.spleenNote"></p>
+          <div class="readouts" id="recRO"></div>
+          <div id="recMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector></div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Where the lymphocytes are through the day</h3>
+        <canvas class="trace" id="recChart" data-export-name="Blood lymphocytes and where the recirculating lymphocytes are, over 24 hours" height="420" aria-label="Above, the blood lymphocyte count over 24 hours, with the usual adult range shaded and the healthy count dashed. Below, the share of the recirculating lymphocytes in the lymph nodes, the spleen and the bone marrow over the same day, with the healthy shares dashed. A line marks the body's hour"></canvas>
+        <div class="legend" id="recChartLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the day</h3>
+          <p class="prose small" data-text="sections.recirc.chartNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="sec wrap" id="systems" data-section>
     <div class="sec-head">
       <p class="kicker" data-kicker></p>
@@ -780,6 +819,29 @@ canvas.trace{ display:block; width:100%; }
     "geneSickle": "Sickle cell disease"
    }
   },
+  "recirc": {
+   "nav": "Recirculation",
+   "kicker": "How it works · lymphocytes",
+   "title": "Lymphocytes on patrol, round and round",
+   "intro": {
+    "ms": "Your white blood cells don’t stay in your blood. A lymphocyte travels round and round: it climbs out of the blood into a lymph node, looks around for a few hours, leaves in the lymph, and comes back to the blood through a big vessel in your neck. That way each cell can check many nodes. Slow the traffic down, or lock the cells inside the nodes, and watch what happens to the count in the blood.",
+    "hs": "A lymphocyte spends only about half an hour at a time in the blood. From there it squeezes out through special small veins (high endothelial venules) into a lymph node, stays most of a day, and leaves in the lymph, which flows back into the blood at the base of the neck. A quicker route runs through the spleen. At any moment only a few per cent of these travelling cells are in the blood: most are inside nodes. That is why the blood count changes through the day, and why a drug that locks cells inside the nodes empties the blood.",
+    "college": "Naive lymphocytes recirculate: blood → a node across its HEVs → efferent lymph → the thoracic duct → blood, with a faster loop through the spleen that needs no HEVs. This section is a five-compartment model of that pool — blood, nodes, efferent lymph, spleen and bone marrow — with entry rates from the blood and dwell times out of it. You can change how easily cells cross the HEVs and how far exit through the S1P receptor is blocked, as fingolimod blocks it. The spleen’s share closes if you remove the spleen in the section above.",
+    "phd": "Entry is a multistep adhesion cascade (L-selectin on PNAd, CCR7 triggered by CCL21, LFA-1 arrest on ICAM-1) and exit needs S1PR1 against the S1P gradient into lymph, so an S1PR1 functional antagonist such as fingolimod sequesters naive and central-memory cells in nodes and lowers blood counts to roughly a quarter, while tissue effector-memory cells are largely spared. Dwell times here are 18 h in a node and 5 h in the spleen, with about half an hour in the blood per circuit and one or two circuits a day; glucocorticoid-driven marrow homing is one reason blood counts fall as cortisol rises after waking. Key sources: Janeway’s Immunobiology, 10th ed.; von Andrian & Mempel 2003; Cyster & Schwab 2012; Pappu et al. 2007."
+   },
+   "spleenNote": {
+    "ms": "The spleen is on this map too, so if you took it out in the section above, that door is shut here.",
+    "hs": "The spleen’s route is open only while the spleen is working: remove it, or shrink it, in the section above and the cells travelling through it go to the nodes instead.",
+    "college": "The splenic route is scaled by the filtering function set in the section above, so splenectomy or a small scarred spleen closes it and redistributes the pool towards the nodes.",
+    "phd": "Splenic entry needs no HEVs, so it is relatively glucocorticoid- and selectin-independent; closing it lengthens the mean time in the blood and shifts the pool to lymph nodes."
+   },
+   "chartNote": {
+    "ms": "The top chart is how many lymphocytes are in a drop of blood through the day: most at night, fewest in the late morning. The bottom chart shows where the travelling cells are.",
+    "hs": "Blood lymphocytes peak around midnight and fall in the morning as cortisol rises and cells move into the nodes and the marrow; the run gives a short spike as the spleen contracts and the blood speeds up. The green band is the usual adult range. Below, the share of the travelling cells in the nodes, the spleen and the marrow, with the healthy shares dashed.",
+    "college": "The blood curve is the body’s own lymphocyte rhythm scaled by the modelled blood share, so a change in entry or exit moves the whole curve rather than one point. About a third of the count is taken to sit outside the recirculating pool (effector and tissue-resident cells), which is why the count never falls to zero even with exit fully blocked.",
+    "phd": "The diurnal pattern is driven by both the cortisol rhythm (CXCR4-dependent marrow homing, reduced HEV entry) and sympathetic tone; the exercise spike is mostly splenic contraction and shear-dependent demargination of NK and effector-memory cells, which this model does not separate."
+   }
+  },
   "systems": {
    "nav": "Body systems",
    "kicker": "Connections",
@@ -851,6 +913,36 @@ canvas.trace{ display:block; width:100%; }
    "hs": "Infected cells go stiff, and the spleen holds them back or even pinches the parasite out and returns the cell. The spleen swells. Many uninfected cells are lost too, which is a big part of the anaemia of malaria.",
    "college": "Ring-stage infected cells lose deformability and are retained or pitted by the spleen; mature stages escape by sticking to small vessels (cytoadherence). Uninfected cells also become less deformable, and their clearance (several uninfected cells lost for each infected one) drives much of the anaemia.",
    "phd": "Splenic retention of rings and pitting (well seen after artemisinins, which leave ‘once-infected’ cells that are cleared days later) limits parasite density; splenectomised patients have higher parasitaemias. Here the infection is held at a fixed parasitaemia rather than modelled as a 48-hour cycle."
+  },
+  "lymphopenia": {
+   "title": {
+    "ms": "Few lymphocytes in the blood",
+    "college": "Lymphopenia"
+   },
+   "ms": "There are fewer white cells of this kind in the blood than usual. Often they are not lost, only parked somewhere else, such as inside the lymph nodes.",
+   "hs": "A low blood lymphocyte count (under about 1.0 × 10⁹/L) does not always mean the cells are gone. Here they are still alive, but held inside the nodes, so the blood looks empty while the nodes are full.",
+   "college": "Lymphopenia from redistribution rather than loss: with exit blocked or entry raised, the recirculating pool piles up in the lymph nodes. Clinically, redistribution (steroids, fingolimod) has to be told apart from true loss (HIV, chemotherapy, lymphoma).",
+   "phd": "Sequestration lymphopenia leaves tissue-resident and effector-memory populations intact, so the infection risk differs from that of lymphodepletion; on fingolimod the main concerns are varicella zoster and, rarely, cryptococcal infection, and counts recover over weeks after stopping."
+  },
+  "fingolimod": {
+   "title": {
+    "ms": "Cells locked in the nodes",
+    "college": "S1P receptor blocked (fingolimod)"
+   },
+   "ms": "A medicine is holding the lymphocytes inside the lymph nodes, so fewer of them travel to places where they could cause damage. It is used in multiple sclerosis.",
+   "hs": "Fingolimod takes away the exit sign. Lymphocytes need to follow S1P, which is high in lymph and low inside a node, to leave; with its receptor blocked they stay put. In multiple sclerosis that keeps the cells that would attack the brain’s myelin away from it, and the blood count drops.",
+   "college": "Fingolimod is phosphorylated in vivo and acts as a functional antagonist at S1PR1: the receptor is internalised, cells cannot sense the S1P gradient into lymph, and naive and central-memory cells are retained in secondary lymphoid organs. Blood lymphocyte counts fall to about a quarter within days and recover over 1–2 months after stopping.",
+   "phd": "Lymphocyte egress depends on S1PR1 signalling against CCR7-mediated retention; S1P is kept high in lymph and blood by erythrocyte and endothelial production and degraded in tissue by S1P lyase. First-dose bradycardia comes from S1PR1 on cardiac myocytes, and macular oedema and raised liver enzymes need monitoring; later drugs (siponimod, ozanimod) are more receptor-selective."
+  },
+  "noEntry": {
+   "title": {
+    "ms": "Lymphocytes can’t get into the nodes",
+    "college": "Impaired HEV entry"
+   },
+   "ms": "The doors into the lymph nodes are not working well, so lymphocytes stay in the blood. The count looks high, but the cells are in the wrong place to meet germs.",
+   "hs": "If lymphocytes cannot cross into the nodes, they circle in the blood instead. The blood count rises, but a node is where a cell meets the pieces of a germ, so the response to infection and to vaccines is weaker.",
+   "college": "Blocking HEV entry (as with anti-L-selectin or anti-CCR7 in animals, or in leukocyte adhesion deficiency) raises the blood count while emptying the nodes: the pool is in the blood, not where antigen is presented, so priming fails.",
+   "phd": "Plerixafor and CCR7 or L-selectin blockade produce the mirror image of fingolimod: lymphocytosis with poor nodal priming. In LAD-I (β2 integrin) and LAD-II (fucosylation, so no selectin ligands) the blood count is high and lymph-node paracortices are sparse."
   }
  },
  "parts": {
@@ -1113,7 +1205,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "Special small veins where white blood cells climb out of the blood into the node.",
    "hs": "Their lining cells are tall and plump, not flat. Lymphocytes in the blood stick to them and crawl through into the node, most of all at night.",
    "college": "HEVs in the paracortex display PNAd (for L-selectin) and present CCL21, so naive T and B cells roll, arrest and migrate in. Most lymphocytes enter nodes this way, not in the lymph.",
-   "phd": "Entry is a multistep cascade (L-selectin rolling, CCR7-triggered LFA-1 arrest on ICAM-1, transmigration); exit depends on S1PR1 and the S1P gradient into lymph. Recirculation will get its own model on this page."
+   "phd": "Entry is a multistep cascade (L-selectin rolling, CCR7-triggered LFA-1 arrest on ICAM-1, transmigration); exit depends on S1PR1 and the S1P gradient into lymph."
   },
   "medulla": {
    "name": "Medulla",
@@ -1428,6 +1520,23 @@ canvas.trace{ display:block; width:100%; }
    "hs": "Malaria parasites grow inside red cells. The spleen can catch the cell, or pinch the parasite out and send the cell on. Older parasites make the cell sticky, so it hides in small vessels and avoids the spleen.",
    "college": "Plasmodium falciparum lowers deformability from the ring stage onwards; mature trophozoites and schizonts express PfEMP1 on knobs and cytoadhere in microvessels, escaping splenic clearance.",
    "phd": "Splenic pitting of ring-stage parasites contributes to clearance after artemisinins; the spleen enlarges with repeated infection, and hyper-reactive malarial splenomegaly can follow chronic exposure."
+  },
+  "bloodPool": {
+   "name": "Lymphocytes in the blood",
+   "kind": "Cells on the move",
+   "systems": [
+    "immune",
+    "circulatory"
+   ],
+   "related": [
+    "hev",
+    "efferent",
+    "marginal"
+   ],
+   "ms": "The white cells travelling in your blood between one lymph node and the next.",
+   "hs": "At any moment only a few per cent of the travelling lymphocytes are in the blood. Each one spends about half an hour there before it finds a way into a node or the spleen.",
+   "college": "The blood is the transit compartment of the recirculating pool: a small share at steady state, with a mean residence of about half an hour per circuit, and the only compartment a blood count can see.",
+   "phd": "Because the blood holds a few per cent of the pool, a modest change in entry or egress rates moves the count several-fold; this is why a blood lymphocyte count reports traffic, not the size of the lymphocyte mass."
   }
  },
  "lens": {
@@ -1471,7 +1580,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The spleen and lymph nodes are where your white blood cells meet germs and learn to fight them.",
    "hs": "Nodes check the lymph and the spleen checks the blood. Here T and B cells meet the pieces of germs they recognise, multiply and make antibodies. Without a spleen, germs in the blood are much more dangerous.",
    "college": "Secondary lymphoid organs bring rare antigen-specific lymphocytes together with antigen and dendritic cells. The spleen handles blood-borne antigen and makes the fast IgM response to encapsulated bacteria.",
-   "phd": "Recirculation, chemokine-guided zoning and germinal-centre selection make the adaptive response efficient; this page will model recirculation and a germinal centre in later sections."
+   "phd": "Recirculation, chemokine-guided zoning and germinal-centre selection make the adaptive response efficient; this page models recirculation; a germinal centre is still to come."
   },
   "musculoskeletal": {
    "ms": "Your blood cells are made in your bones, and moving your muscles pumps your lymph.",
@@ -1527,6 +1636,26 @@ canvas.trace{ display:block; width:100%; }
    "sysJaundice": {
     "ms": "Bilirubin is {bili} µmol/L from all the broken-down red cells, so the skin and eyes may look yellow.",
     "college": "Unconjugated bilirubin {bili} µmol/L from the extra haem load: acholuric jaundice, with a risk of pigment gallstones."
+   },
+   "recircFing": {
+    "ms": "Lymphocytes are locked inside the lymph nodes, so the blood count falls to {lc} × 10⁹/L.",
+    "college": "S1P exit blocked {fing}%: nodal dwell time {node} and blood lymphocytes {lc} × 10⁹/L, with {shn}% of the pool in the nodes."
+   },
+   "recircHev": {
+    "ms": "The doors into the nodes are set to {hev}% of normal, so the count in the blood is {lc} × 10⁹/L.",
+    "college": "HEV entry at {hev}%: {shn}% of the pool in the nodes and blood lymphocytes {lc} × 10⁹/L, with {blood} minutes in the blood each circuit."
+   },
+   "recircNoSpleen": {
+    "ms": "With no working spleen, the lymphocytes that used to pass through it go round through the nodes instead.",
+    "college": "The splenic route is closed, so the pool shifts to the lymph nodes ({shn}%) and each circuit is slower ({blood} min in the blood)."
+   },
+   "sysRecirc": {
+    "ms": "Most of the travelling white cells are parked in the lymph nodes, so there are fewer in the blood to answer an infection somewhere new.",
+    "college": "Blood lymphocytes {lc} × 10⁹/L with {shn}% of the recirculating pool in the nodes: nodal priming continues, but patrolling of blood and tissue falls."
+   },
+   "slitsRecirc": {
+    "ms": "Blocking the way out of the nodes doesn’t change how red cells are filtered, but there are fewer lymphocytes passing through the spleen.",
+    "college": "Changing lymphocyte traffic leaves the red-cell slit test untouched: the two populations use different routes through the spleen (white pulp against red pulp)."
    }
   },
   "scenarios": [
@@ -1593,6 +1722,17 @@ canvas.trace{ display:block; width:100%; }
     "ms": "Malaria parasites inside 5% of the red cells, and a swollen spleen.",
     "college": "Falciparum malaria at 5% parasitaemia, held steady: infected cells are retained or pitted, uninfected cells are lost too, and the spleen enlarges.",
     "phd": "A fixed 5% parasitaemia with splenic retention of rings, bystander loss of uninfected cells and splenomegaly; a real infection cycles every 48 hours."
+   },
+   {
+    "id": "fingolimod",
+    "name": "On fingolimod (multiple sclerosis)",
+    "params": {
+     "fing": "100"
+    },
+    "ms": "A medicine for multiple sclerosis that locks lymphocytes inside the lymph nodes.",
+    "hs": "Full-dose fingolimod: the exit signal is blocked, so the travelling cells stay in the nodes and the blood count drops.",
+    "college": "Fingolimod at full effect: S1PR1 functional antagonism retains naive and central-memory cells in secondary lymphoid organs; blood lymphocytes fall to about a quarter.",
+    "phd": "S1PR1 internalisation blocks egress against CCR7 retention; the lymphopenia is redistributive, recovers over 1–2 months, and spares tissue effector-memory cells."
    }
   ]
  },
@@ -1810,6 +1950,80 @@ canvas.trace{ display:block; width:100%; }
    "sources": [
     "disabatino2011",
     "janeway10"
+   ],
+   "leadsTo": []
+  },
+  {
+   "id": "spleen-locked",
+   "scenario": "fingolimod",
+   "title": {
+    "ms": "A low white cell count that isn’t worrying",
+    "college": "Lymphopenia on a disease-modifying drug"
+   },
+   "background": [
+    "recirc"
+   ],
+   "setting": {
+    "ms": "Ana, 34, has multiple sclerosis and started a tablet for it three weeks ago. She feels well. A blood test shows her lymphocyte count has fallen from 2.1 to 0.6 × 10⁹/L. The tablet works by stopping lymphocytes leaving the lymph nodes.",
+    "college": "Ana, 34, with relapsing multiple sclerosis, started fingolimod three weeks ago and is well. Her lymphocyte count has fallen from 2.1 to 0.6 × 10⁹/L; the full blood count is otherwise normal."
+   },
+   "ask": {
+    "ms": "Where have her lymphocytes gone?",
+    "college": "What has happened to her lymphocytes?"
+   },
+   "hypotheses": [
+    {
+     "id": "killed",
+     "text": {
+      "ms": "The tablet has killed most of her lymphocytes",
+      "college": "Lymphodepletion: the cells have been destroyed"
+     },
+     "reconcile": {
+      "ms": "No: the cells are alive and well. They are simply stuck inside her lymph nodes, which is why the blood looks empty. Stop the tablet and they come back out over a few weeks.",
+      "college": "No: this is redistribution, not depletion. The nodal share of the recirculating pool rises while the cells stay viable, and counts recover over 1–2 months after stopping."
+     }
+    },
+    {
+     "id": "marrow",
+     "text": {
+      "ms": "Her bone marrow has stopped making them",
+      "college": "Marrow suppression"
+     },
+     "reconcile": {
+      "ms": "Her marrow is fine: the other blood cells are normal, and this tablet does not work on the marrow. The lymphocytes are being held in the nodes.",
+      "college": "No: marrow suppression would affect other lineages, and the drug acts on egress from lymphoid tissue, not on production."
+     }
+    },
+    {
+     "id": "nodes",
+     "text": {
+      "ms": "They are alive, but locked inside her lymph nodes",
+      "college": "Retention in secondary lymphoid organs (blocked S1P-dependent egress)"
+     },
+     "reconcile": {
+      "ms": "Yes. Lymphocytes need an exit signal to leave a node, and the tablet blocks it. The cells pile up in the nodes, so the blood count falls even though nothing has been destroyed. The count recovers over a few weeks if the tablet is stopped.",
+      "college": "Correct: fingolimod is a functional antagonist at S1PR1, so cells cannot follow the S1P gradient into efferent lymph. The nodal share of the pool rises, dwell time lengthens, and the blood count falls to about a quarter — redistributive lymphopenia, reversible over 1–2 months."
+     }
+    }
+   ],
+   "correct": "nodes",
+   "watch": [
+    "rLc",
+    "rShN",
+    "rNode",
+    "rCirc"
+   ],
+   "expect": {
+    "rLc": "down",
+    "rShN": "up",
+    "rNode": "up",
+    "rCirc": "down"
+   },
+   "deeper": "Egress from a lymph node is an active decision: cells must sense sphingosine-1-phosphate, which is high in lymph and low inside the node, through S1PR1, and this competes with CCR7-mediated retention. Fingolimod-phosphate internalises S1PR1, so naive and central-memory cells stay in the nodes while tissue effector-memory cells, which recirculate less, are largely spared — the reason the lymphopenia is better tolerated than true lymphodepletion. Live imaging and parabiosis experiments put the normal dwell time at roughly half a day to a day in a node, with one or two circuits a day (von Andrian & Mempel 2003; Cyster & Schwab 2012; Pappu et al. 2007).",
+   "sources": [
+    "cyster2012",
+    "janeway10",
+    "pappu2007"
    ],
    "leadsTo": []
   }
@@ -2158,6 +2372,45 @@ canvas.trace{ display:block; width:100%; }
   "def": "Femtolitre: a millionth of a billionth of a litre. A red cell holds about 90 fL.",
   "match": [
    "fL"
+  ]
+ },
+ "recirculation": {
+  "def": "The endless round trip of lymphocytes: blood → a lymph node or the spleen → lymph → back to the blood, once or twice a day.",
+  "match": [
+   "recirculation",
+   "recirculate",
+   "recirculating",
+   "recirculates"
+  ]
+ },
+ "S1P": {
+  "def": "Sphingosine-1-phosphate: a lipid that is high in blood and lymph and low inside a lymph node. Lymphocytes follow it to leave a node.",
+  "match": [
+   "sphingosine-1-phosphate",
+   "S1P",
+   "S1PR1"
+  ]
+ },
+ "fingolimod": {
+  "def": "A drug for multiple sclerosis that blocks the S1P receptor, so lymphocytes stay inside the lymph nodes.",
+  "match": [
+   "fingolimod"
+  ]
+ },
+ "lymphopenia": {
+  "def": "Fewer lymphocytes in the blood than usual (below about 1.0 × 10⁹/L). They may be destroyed, or only parked elsewhere.",
+  "match": [
+   "lymphopenia",
+   "lymphopenic"
+  ]
+ },
+ "naive lymphocyte": {
+  "def": "A lymphocyte that has never met the germ it recognises. These are the cells that patrol the lymph nodes.",
+  "match": [
+   "naive lymphocyte",
+   "naive lymphocytes",
+   "naive T",
+   "naive and central-memory"
   ]
  }
 }
@@ -4231,7 +4484,81 @@ let BASE_SPL = 1;
 
 const P = { ...DEFAULTS };
 const Sim = {};
-function recompute(){ Sim.F = filt(P); if (!Sim.R) Sim.R = filt(DEFAULTS); }
+function recompute(){ Sim.F = filt(P); if (!Sim.R) Sim.R = filt(DEFAULTS); recompRec(); }
+
+/* =========================================================================
+   RECIRCULATION: lymphocytes between the blood, the nodes, the spleen and
+   the marrow
+   A five-compartment model of the recirculating pool (shares, not counts):
+   blood → a node (through its high endothelial venules) → efferent lymph →
+   back to the blood; blood → the spleen → straight back to the blood; and
+   blood → the bone marrow, driven by cortisol.
+   Textbook anchors (Janeway's Immunobiology 10th ed.; Mebius & Kraal 2005;
+   von Andrian & Mempel 2003; Pappu et al. 2007; Cyster & Schwab 2012):
+     - a lymphocyte makes about one or two circuits a day, spending roughly
+       half an hour in the blood each time;
+     - it dwells about 12-24 hours in a node (T cells shorter than B cells;
+       TN = 18 h here) and only a few hours in the spleen (TS = 5 h);
+     - most of the recirculating pool is in the nodes at any moment and only
+       a few per cent is in the blood;
+     - exit from a node needs S1P receptor 1, so fingolimod traps cells
+       inside and cuts the blood count to roughly a quarter;
+     - entry across HEVs rises at night (and falls with cortisol), which is
+       part of why blood counts peak around midnight.
+   Simplified: one pooled lymphocyte, not T and B cells with their own
+   dwell times; antigen plays no part (a germinal centre is a later section);
+   the marrow and the lymph are single compartments; the blood count is the
+   body's own keyframe curve scaled by the modelled blood share, with a
+   third of the count standing for cells outside the recirculating pool
+   (effector and tissue-resident cells, which fingolimod spares).
+   ========================================================================= */
+const Rec = {};
+const CORT_KF = [[0,.1],[3,.25],[6,.6],[7,1],[7.5,.95],[9,.7],[12,.5],[16,.35],[17.5,.55],[18.5,.35],[21,.15],[23,.08]];
+const R_DEF = { hev: 100, fing: 0 };
+const TN = 18, TS = 5, TL = 2, TM = 4;          /* hours in a node, the spleen, the lymph, the marrow */
+const KN = .9, KS = 1, KM = .4;                  /* entry rates from the blood, per hour */
+const E_OUT = .33;                               /* share of the blood count outside the recirculating pool */
+Object.assign(DEFAULTS, R_DEF);
+Object.assign(P, R_DEF);
+const RSTEP = .05;
+function recircAt(p, splFn){
+  /* run the day to a steady 24-hour cycle, then report one day, half-hourly */
+  const f = p.fing / 100, hev = p.hev / 100, ks = KS * splFn;
+  let B = 1, N = KN * TN, S = ks * TS, L = KN * TL, M = .5;
+  const day = [];
+  for (let d = 0; d < 24; d++){
+    for (let i = 0; i < 24 / RSTEP; i++){
+      const h = i * RSTEP, asleep = (h < 6.5 || h >= 23) ? 1 : 0, cort = sampleKF(CORT_KF, h);
+      const kN = KN * hev * (1 + .3 * asleep), kM = KM * cort;
+      const eN = (1 - .95 * f) / TN, eS = (1 - .9 * f) / TS;
+      const inN = kN * B, inS = ks * B, inM = kM * B;
+      if (d === 23 && Math.abs(h / .5 - Math.round(h / .5)) < 1e-6){
+        const tot = B + N + S + L + M;
+        day.push({ h, B: B / tot, N: N / tot, S: S / tot, L: L / tot, M: M / tot,
+          blood: 60 / (kN + ks + kM),                       /* minutes in the blood each circuit */
+          node: 1 / eN,                                     /* hours inside a node */
+          circ: 24 * (inN + inS + inM) / tot });            /* circuits a day */
+      }
+      B += RSTEP * (L / TL + S * eS + M / TM - inN - inS - inM);
+      N += RSTEP * (inN - N * eN); S += RSTEP * (inS - S * eS);
+      L += RSTEP * (N * eN - L / TL); M += RSTEP * (inM - M / TM);
+    }
+  }
+  return day;
+}
+function recircAtHour(day, h){ const i = Math.round(wrapH(h) / .5) % day.length; return day[i]; }
+function recompRec(){
+  Rec.F = recircAt(P, splenicFn());
+  if (!Rec.R) Rec.R = recircAt(R_DEF, 1);
+  Rec.E = E_OUT * Rec.R.reduce((s, x) => s + x.B, 0) / Rec.R.length;
+}
+/* the splenic route is open only while the spleen filters blood */
+function splenicFn(){ return P.splx ? 0 : clamp(Sim.F.fn, 0, 1.4); }
+/* the blood count: the body's own curve, scaled by the modelled blood share */
+function lcAt(h){
+  const r = recircAtHour(Rec.F, h), r0 = recircAtHour(Rec.R, h), base = sampleKF(LYMPHO_KF, h);
+  return { lc: base * (r.B + Rec.E) / (r0.B + Rec.E), lc0: base, r, r0 };
+}
 
 /* =========================================================================
    DRAWING HELPERS
@@ -4309,7 +4636,7 @@ const legend = items => items.map(([c, l, k = "dot"]) => `<span><i class="${k}" 
 /* =========================================================================
    ANATOMY: the spleen, a lymph node and the lymphatic tree
    ========================================================================= */
-const V = { view: "spleen", labA: true, labS: true };
+const V = { view: "spleen", labA: true, labS: true, labR: true };
 const aFig = $("#anatFig"), sFig = $("#slitFig");
 let aDyn = {};
 const SPLEEN_D = "M60 150 C70 90 170 60 240 80 C285 92 300 130 285 160 C270 185 230 175 225 200 C220 225 262 235 268 262 C275 300 220 330 150 320 C85 312 50 250 60 150 Z";
@@ -4659,6 +4986,115 @@ function drawFit(){
   void rA0;
 }
 
+
+/* ---- the circuit figure ---- */
+const rFig = $("#recircFig");
+let rDyn = {};
+const RBOX = {
+  blood: { x: 250, y: 150, w: 140, h: 62, label: "Blood", part: "bloodPool", col: "--rbc" },
+  node:  { x: 40,  y: 46,  w: 150, h: 78, label: "Lymph nodes", part: "paracortex", col: "--node" },
+  lymph: { x: 40,  y: 240, w: 150, h: 62, label: "Efferent lymph", part: "efferent", col: "--lymph" },
+  spleen:{ x: 452, y: 46,  w: 150, h: 78, label: "Spleen", part: "marginal", col: "--spleen" },
+  marrow:{ x: 452, y: 240, w: 150, h: 62, label: "Bone marrow", part: "marrow", col: "--bone" }
+};
+function buildRecirc(){
+  rFig.textContent = ""; rDyn = { riders: [], boxes: {} };
+  const g = el("g", {}, rFig), bg = el("g", {}, g), dots = el("g", {}, g), L = el("g", { class: "labels" }, g);
+  rFig.classList.toggle("hide-labels", !V.labR);
+  const gone = !splenicFn();
+  /* the routes, drawn before the boxes so the boxes sit on top of their ends */
+  const ROUTES = {
+    toNode:  "M250 162 C200 150 180 120 170 124",
+    exit:    "M80 124 C66 160 66 200 72 240",
+    back:    "M150 302 C210 318 300 300 320 214",
+    toSpl:   "M390 162 C440 150 460 120 472 124",
+    fromSpl: "M560 124 C586 150 560 176 392 182",
+    toMar:   "M360 212 C420 250 440 262 452 266",
+    fromMar: "M520 302 C470 320 380 300 340 214"
+  };
+  const col = { toNode: C("--lymphocyte"), exit: C("--lymph-d"), back: C("--lymph-d"), toSpl: C("--lymphocyte"), fromSpl: C("--lymphocyte"), toMar: C("--lymphocyte"), fromMar: C("--lymphocyte") };
+  Object.entries(ROUTES).forEach(([k, d]) => {
+    const dim = gone && (k === "toSpl" || k === "fromSpl");
+    el("path", { d, fill: "none", stroke: col[k], "stroke-width": 2.4, "stroke-linecap": "round", opacity: dim ? .18 : .5, "stroke-dasharray": dim ? "5 5" : "" }, bg);
+  });
+  /* the boxes */
+  Object.entries(RBOX).forEach(([k, b]) => {
+    const dim = gone && k === "spleen";
+    el("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 12, fill: C(b.col), opacity: dim ? .2 : .5, stroke: C("--line-strong"), "stroke-width": 1.4, "stroke-dasharray": dim ? "5 4" : "", "data-part": b.part }, bg);
+    const sh = el("text", { x: b.x + b.w / 2, y: b.y + b.h - 14, class: "g-label in", "text-anchor": "middle", "font-size": 17, "font-weight": 700 }, bg);
+    rDyn.boxes[k] = sh;
+    note(L, b.x + b.w / 2, b.y + 20, b.label, "middle", "g-label in halo");
+  });
+  /* lymphocytes crawling in across the HEVs, and the dots on each route */
+  const n = (k, cnt, v, r = 2.6) => rDyn.riders.push({ k, rd: rider(rFig, dots, [{ d: ROUTES[k], v, col: col[k] }], cnt, r) });
+  n("toNode", 6, 34); n("exit", 5, 26); n("back", 7, 30);
+  if (!gone){ n("toSpl", 5, 34); n("fromSpl", 6, 34); }
+  n("toMar", 4, 30); n("fromMar", 4, 30);
+  /* the HEV, as a plump-walled venule at the node's door */
+  el("circle", { cx: 170, cy: 124, r: 10, fill: C("--vein"), opacity: .45, "data-part": "hev" }, bg);
+  for (let k = 0; k < 8; k++){ const a = k * Math.PI / 4; el("circle", { cx: 170 + 10 * Math.cos(a), cy: 124 + 10 * Math.sin(a), r: 3, fill: C("--wpulp"), stroke: C("--vein-d"), "stroke-width": .8, "pointer-events": "none" }, bg); }
+  el("circle", { cx: 472, cy: 124, r: 9, fill: C("--mz"), stroke: C("--spleen-d"), "stroke-width": 1, "data-part": "marginal", opacity: gone ? .25 : 1 }, bg);
+  note(L, 188, 142, "High endothelial venules", "start", "g-label sm halo");
+  note(L, 452, 142, "Marginal zone", "end", "g-label sm halo");
+  note(L, 60, 196, "S1P pulls them out", "start", "g-label sm halo");
+  note(L, 320, 334, "Thoracic duct → back to the blood", "middle", "g-label sm halo");
+  note(L, 600, 232, "Cortisol sends them here", "end", "g-label sm halo");
+  note(L, 320, 24, "One lymphocyte’s circuit, over and over", "middle", "g-label in halo");
+  O.bindParts(rFig);
+  putHTML($("#recLegend"), legend([["--lymphocyte", "Lymphocytes in the blood"], ["--lymph-d", "Lymphocytes in the lymph"], ["--node", "Lymph nodes", "sq"], ["--spleen", "Spleen", "sq"], ["--bone", "Bone marrow", "sq"]]));
+}
+function animRecirc(dt){
+  const r = lcAt(O.state().hour).r;
+  const rate = { toNode: r.B * 24, exit: r.N / TN * 24, back: r.L / TL * 24, toSpl: r.B * 24, fromSpl: r.S / TS * 24, toMar: r.B * 24 * .5, fromMar: r.M / TM * 24 };
+  for (const q of rDyn.riders) if (!q.rd.tick(dt, clamp(rate[q.k] / .9, .05, 6))){ buildRecirc(); return; }
+  boxShares(r);
+}
+function boxShares(r){
+  if (!rDyn.boxes) return;
+  const pct = { blood: r.B, node: r.N, lymph: r.L, spleen: r.S, marrow: r.M };
+  for (const [k, sh] of Object.entries(rDyn.boxes)){
+    const v = pct[k] * 100, t = (v < 1 ? v.toFixed(1) : f0(v)) + "% of the pool";
+    if (sh.__t !== t){ sh.textContent = t; sh.__t = t; }
+  }
+}
+
+/* ---- the day chart: the blood count, and where the pool is ---- */
+const recC = makeCanvas($("#recChart"));
+const LC_LO = 1.0, LC_HI = 3.0;   /* the usual adult blood lymphocyte range, × 10⁹/L */
+function drawRec(){
+  const c = recC, ctx = c.ctx, W = c.w, H = c.h; ctx.clearRect(0, 0, W, H);
+  const x0 = 44, x1 = W - 14, top = 14, gap = 52, hTop = (H - top - gap - 30) * .5, hBot = (H - top - gap - 30) * .5;
+  const X = h => x0 + (x1 - x0) * h / 24;
+  const hourNow = wrapH(O.state().hour);
+  /* the blood count */
+  const yT0 = top, yT1 = top + hTop, LMAX = 4.5;
+  const YL = v => yT1 - (yT1 - yT0) * v / LMAX;
+  ctx.fillStyle = C("--ok"); ctx.globalAlpha = .1; ctx.fillRect(x0, YL(LC_HI), x1 - x0, YL(LC_LO) - YL(LC_HI)); ctx.globalAlpha = 1;
+  [0, 1, 2, 3, 4].forEach(v => { line(ctx, x0, YL(v), x1, YL(v), C("--line")); txt(ctx, String(v), x0 - 5, YL(v) + 4, C("--muted"), "right"); });
+  const curve = (fn, col, w, dash) => { const pts = []; for (let h = 0; h <= 24; h += .5) pts.push([X(h), YL(Math.min(LMAX, fn(h)))]); poly(ctx, pts, col, w, dash); };
+  curve(h => lcAt(h).lc0, C("--line-strong"), 1.6, [5, 4]);
+  curve(h => lcAt(h).lc, C("--lymphocyte"), 2.4);
+  txt(ctx, "Blood lymphocytes, × 10⁹/L", x0 + 4, yT0 + 10, C("--muted"), "left", FONT_B);
+  txt(ctx, "usual range", x1 - 4, YL((LC_LO + LC_HI) / 2) + 4, C("--ok"), "right");
+  line(ctx, X(hourNow), yT0, X(hourNow), yT1, C("--ink"), 1, [3, 3]);
+  dot(ctx, X(hourNow), YL(Math.min(LMAX, lcAt(hourNow).lc)), C("--lymphocyte"), 4.5);
+  /* where the pool is */
+  const yB0 = yT1 + gap, yB1 = yB0 + hBot;
+  const YS = s => yB1 - (yB1 - yB0) * s;
+  [0, .25, .5, .75, 1].forEach(s => { line(ctx, x0, YS(s), x1, YS(s), C("--line")); txt(ctx, f0(100 * s) + "%", x0 - 5, YS(s) + 4, C("--muted"), "right"); });
+  [[r => r.N, "--node", "In the lymph nodes"], [r => r.S, "--spleen", "In the spleen"], [r => r.M, "--bone", "In the marrow"]].forEach(([pick, cv, lab]) => {
+    const pts = [], pts0 = [];
+    for (let h = 0; h <= 24; h += .5){ const q = lcAt(h); pts.push([X(h), YS(pick(q.r))]); pts0.push([X(h), YS(pick(q.r0))]); }
+    poly(ctx, pts0, C("--line-strong"), 1.2, [5, 4]); poly(ctx, pts, C(cv), 2.4);
+    const last = pts[pts.length - 1];
+    txt(ctx, lab, x1 - 4, Math.max(yB0 + 12, Math.min(yB1 - 10, last[1] - 8)), C(cv), "right", FONT_B);
+  });
+  line(ctx, X(hourNow), yB0, X(hourNow), yB1, C("--ink"), 1, [3, 3]);
+  txt(ctx, "Share of the recirculating pool", x0 + 4, yB0 - 6, C("--muted"), "left", FONT_B);
+  [0, 6, 12, 18, 24].forEach(h => txt(ctx, (h % 24) + ":00", X(h), yB1 + 14, C("--muted"), "center"));
+  txt(ctx, "Time of day →", x1, yB1 + 28, C("--muted"), "right");
+}
+
 /* =========================================================================
    CONTROLS
    ========================================================================= */
@@ -4679,22 +5115,33 @@ const splxB = $("#splxB");
 splxB.addEventListener("click", () => { P.splx = !P.splx; changed(); });
 readouts("#anatRO", [["aLymph", "Lymph flow"], ["aLc", "Blood lymphocytes"], ["aSpl", "Spleen volume"], ["aRbc", "Red cells recycled"]]);
 readouts("#slitRO", [["sLife", "Red cell lifespan"], ["sHb", "Haemoglobin"], ["sRetic", "Reticulocytes"], ["sBili", "Bilirubin"], ["sPlt", "Platelets"], ["sLen", "Spleen length"], ["sPass", "Held back each pass"], ["sHJ", "Howell–Jolly bodies"]]);
+/* ---- the controls and readouts for recirculation ---- */
+const labR = chipToggle($("#recTools"), "labR", "Labels", true);
+labR.addEventListener("click", () => { V.labR = !V.labR; syncUI(); rFig.classList.toggle("hide-labels", !V.labR); });
+const hevS = slider($("#recSliders"), { id: "rHev", label: "How easily lymphocytes enter a node (HEV entry)", min: 10, max: 150, step: 10, value: P.hev, ends: ["A tenth", "Half again"] });
+const fingS = slider($("#recSliders"), { id: "rFing", label: "Exit through S1P blocked (fingolimod)", min: 0, max: 100, step: 10, value: P.fing, ends: ["None", "Full dose"] });
+hevS.addEventListener("input", () => { P.hev = +hevS.value; changed(); });
+fingS.addEventListener("input", () => { P.fing = +fingS.value; changed(); });
+readouts("#recRO", [["rLc", "Blood lymphocytes"], ["rNode", "Time inside a node"], ["rCirc", "Circuits a day"], ["rBlood", "Minutes in the blood"], ["rShN", "In the nodes"], ["rShS", "In the spleen"]]);
 function syncUI(){
-  [[labA, V.labA], [labS, V.labS]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
+  [[labA, V.labA], [labS, V.labS], [labR, V.labR]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
   viewSeg.set(V.view); geneSeg.set(P.gene);
   const set = (s, v, t) => { s.value = v; $("#" + s.id + "-o").textContent = t; };
   set(hsS, P.hs, P.hs ? P.hs + "%" : "none"); set(paraS, P.para, P.para ? P.para + "%" : "none");
   set(lenS, P.len, P.splx ? "removed" : P.len + " cm"); lenS.disabled = P.splx;
+  set(hevS, P.hev, P.hev + "%"); set(fingS, P.fing, P.fing ? P.fing + "% blocked" : "none");
   splxB.setAttribute("aria-pressed", String(P.splx)); splxB.textContent = P.splx ? "Spleen removed: put it back" : "Remove the spleen";
 }
-function changed(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = true; O.altered(); }
+function changed(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; O.altered(); }
 let builtKey = "";
 function rebuild(force){
   const F = Sim.F, k = [V.view, F.len ? Math.round(F.lenEff) : 0, F.fn < .2, P.splx].join("|"), sk = [!F.len || F.fn < .05, P.hs, P.gene, P.para].join("|");
   const prev = builtKey.split("#");
   if (force || k !== prev[0]) buildAnat();
   if (force || sk !== prev[1]) buildSlits();
-  builtKey = [k, sk].join("#");
+  const rk = String(splenicFn() > 0);
+  if (force || rk !== prev[2]) buildRecirc();
+  builtKey = [k, sk, String(splenicFn() > 0)].join("#");
 }
 
 /* =========================================================================
@@ -4707,9 +5154,9 @@ function renderAll(){
   const D = O.delta, F = Sim.F, R = Sim.R, day = dayAt(O.state().hour);
   /* anatomy, at the body's hour */
   const spl = F.len ? 100 * day.spleen * Math.pow(F.lenEff / LEN0, 3) : 0;   /* volume, % of a healthy spleen at rest */
-  ro("aLymph", f1(day.lymph), "mL/min"); ro("aLc", f1(day.lc), "× 10⁹/L"); ro("aSpl", F.len ? f0(spl) : "0", "%", D(spl, 100 * day.spleen));
+  ro("aLymph", f1(day.lymph), "mL/min"); ro("aLc", f1(lcAt(O.state().hour).lc), "× 10⁹/L", D(lcAt(O.state().hour).lc, day.lc, 1)); ro("aSpl", F.len ? f0(spl) : "0", "%", D(spl, 100 * day.spleen));
   ro("aRbc", f1(F.rbcPerSec), "million/s", D(F.rbcPerSec, R.rbcPerSec, 1));
-  putHTML($("#anatNow"), O.fill(O.get("sections.anatomy.now"), { hour: hh(O.state().hour), lymph: f1(day.lymph), lc: f1(day.lc), spl: F.len ? f0(spl) : "0", rbc: f1(F.rbcPerSec), life: f0(F.life) }));
+  putHTML($("#anatNow"), O.fill(O.get("sections.anatomy.now"), { hour: hh(O.state().hour), lymph: f1(day.lymph), lc: f1(lcAt(O.state().hour).lc), spl: F.len ? f0(spl) : "0", rbc: f1(F.rbcPerSec), life: f0(F.life) }));
   /* the slits */
   ro("sLife", f0(F.life), "days", D(F.life, R.life)); ro("sHb", f0(F.hb), "g/L", D(F.hb, R.hb)); ro("sRetic", f1(F.retic), "%", D(F.retic, R.retic, 1));
   ro("sBili", f0(F.bili), "µmol/L", D(F.bili, R.bili)); ro("sPlt", f0(F.plt), "× 10⁹/L", D(F.plt, R.plt)); ro("sLen", F.len ? f0(F.lenEff) : "0", "cm", D(F.lenEff, R.lenEff));
@@ -4723,10 +5170,24 @@ function renderAll(){
   if (P.splx) m.push(alertBox("ok", msgTitle("high"), msgText("high")));
   if (P.para > 0) m.push(alertBox("warn", msgTitle("malaria"), msgText("malaria")));
   putHTML($("#slitMsg"), m.join(""));
+  /* recirculation, at the body's hour */
+  const q = lcAt(O.state().hour), rr = q.r, r0 = q.r0;
+  ro("rLc", f1(q.lc), "× 10⁹/L", D(q.lc, q.lc0, 1));
+  ro("rNode", rr.node < 48 ? f0(rr.node) : f1(rr.node / 24), rr.node < 48 ? "h" : "days", rr.node < 48 ? D(rr.node, r0.node) : D(rr.node / 24, r0.node / 24, 1));
+  ro("rCirc", f1(rr.circ), "a day", D(rr.circ, r0.circ, 1));
+  ro("rBlood", f0(rr.blood), "min", D(rr.blood, r0.blood));
+  ro("rShN", f0(100 * rr.N), "%", D(100 * rr.N, 100 * r0.N));
+  ro("rShS", rr.S > 0 ? f0(100 * rr.S) : "0", "%", D(100 * rr.S, 100 * r0.S));
+  const rm = [];
+  if (q.lc < LC_LO) rm.push(alertBox("warn", msgTitle("lymphopenia"), msgText("lymphopenia")));
+  if (P.fing > 0) rm.push(alertBox("ok", msgTitle("fingolimod"), msgText("fingolimod")));
+  if (P.hev < 50) rm.push(alertBox("warn", msgTitle("noEntry"), msgText("noEntry")));
+  putHTML($("#recMsg"), rm.join(""));
+  boxShares(rr);
   /* hero */
   const sub = (v, d = 0) => O.changed() ? `healthy ${(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d)}` : "";
   O.setStat("life", f0(F.life), sub(R.life)); O.setStat("hb", f0(F.hb), sub(R.hb)); O.setStat("plt", f0(F.plt), sub(R.plt));
-  O.setStat("len", F.len ? f0(F.lenEff) : "0", sub(R.lenEff)); O.setStat("lymph", f1(day.lymph), ""); O.setStat("lc", f1(day.lc), "");
+  O.setStat("len", F.len ? f0(F.lenEff) : "0", sub(R.lenEff)); O.setStat("lymph", f1(day.lymph), ""); O.setStat("lc", f1(lcAt(O.state().hour).lc), O.changed() ? `healthy ${f1(day.lc)}` : "");
 }
 
 /* =========================================================================
@@ -4734,21 +5195,23 @@ function renderAll(){
    ========================================================================= */
 const LABEL = {
   hs: () => `Membrane lost ${P.hs}%`, gene: () => "Sickle cell disease", para: () => `Malaria in ${P.para}% of red cells`,
-  len: () => `Spleen ${P.len} cm`, splx: () => "Spleen removed"
+  len: () => `Spleen ${P.len} cm`, splx: () => "Spleen removed",
+  hev: () => `Node entry ${P.hev}%`, fing: () => `S1P exit blocked ${P.fing}%`
 };
-const SECTION = { hs: "slits", gene: "slits", para: "slits", len: "slits", splx: "slits" };
+const SECTION = { hs: "slits", gene: "slits", para: "slits", len: "slits", splx: "slits", hev: "recirc", fing: "recirc" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
-  const F = Sim.F;
-  return { len: f0(F.lenEff), pool: f0(F.pool), work: f1(F.work), rbc: f1(F.rbcPerSec), life: f0(F.life), hb: f0(F.hb), retic: f1(F.retic), bili: f0(F.bili), plt: f0(F.plt) };
+  const F = Sim.F, q = lcAt(O.state().hour);
+  return { len: f0(F.lenEff), pool: f0(F.pool), work: f1(F.work), rbc: f1(F.rbcPerSec), life: f0(F.life), hb: f0(F.hb), retic: f1(F.retic), bili: f0(F.bili), plt: f0(F.plt),
+    lc: f1(q.lc), node: q.r.node < 48 ? f0(q.r.node) + " h" : f1(q.r.node / 24) + " days", blood: f0(q.r.blood), shn: f0(100 * q.r.N), circ: f1(q.r.circ), hev: f0(P.hev), fing: f0(P.fing) };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
   items: () => Object.keys(LABEL).filter(isChanged).map(id => ({ id, section: SECTION[id], label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
-  reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = true; },
-  sync(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = true; },
+  reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; },
+  sync(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; },
   notes(sec){
     if (!Sim.F) recompute();
     const out = [], v = noteVars(), F = Sim.F, all = Object.keys(DEFAULTS);
@@ -4759,8 +5222,17 @@ O.alter({
       else if (P.len > 13) N("len", "anatSize");
       if (F.len && F.fn >= .2 && F.work > 1.5) N(["hs", "gene", "para"], "anatWork");
     }
+    if (sec === "recirc"){
+      if (P.fing > 0) N("fing", "recircFing");
+      if (P.hev !== DEFAULTS.hev) N("hev", "recircHev");
+      if (!splenicFn()) N(["splx", "len", "gene"], "recircNoSpleen");
+    }
+    if (sec === "slits"){
+      if (P.fing > 0 || P.hev !== DEFAULTS.hev) N(["fing", "hev"], "slitsRecirc");
+    }
     if (sec === "systems"){
       if (F.hb < 130) N(all, "sysAnaemia");
+      if (lcAt(O.state().hour).lc < LC_LO) N(["fing", "hev"], "sysRecirc");
       if (F.hj) N(["splx", "len", "gene"], "sysInfection");
       if (F.plt < 150) N(["len", "para"], "sysBleed");
       if (F.bili > 21) N(["hs", "gene", "para"], "sysJaundice");
@@ -4774,7 +5246,7 @@ O.alter({
   },
   fromParams(Q){
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(clamp(x, lo, hi) / st) * st; };
-    num("hs", 0, 10, 1); num("para", 0, 10, 1); num("len", 4, 24, 1);
+    num("hs", 0, 10, 1); num("para", 0, 10, 1); num("len", 4, 24, 1); num("hev", 10, 150, 10); num("fing", 0, 100, 10);
     if (Q.get("gene") === "sickle") P.gene = "sickle";
     if (Q.get("splx") === "1") P.splx = true;
   }
@@ -4786,14 +5258,16 @@ O.alter({
 O.exportData(() => {
   const F = Sim.F, R = Sim.R, surv = [], day = [];
   for (let a = 0; a <= 160; a += 2) surv.push([a, f1(100 * F.surv[a]), f1(100 * R.surv[a]), f1(A2(V0) * (1 + F.mAt[a]))]);
-  for (let h = 0; h < 24; h += .5){ const d = dayAt(h); day.push([hh(h), f1(d.lymph), f1(d.lc), f0(100 * d.spleen)]); }
+  for (let h = 0; h < 24; h += .5){ const d = dayAt(h); day.push([hh(h), f1(d.lymph), f1(lcAt(h).lc), f0(100 * d.spleen)]); }
   return [
     { name: "Red cell survival", columns: ["Age of the cell (days)", "Still in the blood (%)", "Healthy, still in the blood (%)", "Effective surface area (µm²)"], rows: surv },
     { name: "Red cells, spleen and platelets", columns: ["Measure", "This person", "Healthy"], rows: [
       ["Red cell lifespan (days)", f0(F.life), f0(R.life)], ["Haemoglobin (g/L)", f0(F.hb), f0(R.hb)], ["Reticulocytes (%)", f1(F.retic), f1(R.retic)],
       ["Bilirubin (µmol/L)", f0(F.bili), f0(R.bili)], ["Platelets (× 10⁹/L)", f0(F.plt), f0(R.plt)], ["Platelets pooled in the spleen (%)", f0(F.pool), f0(R.pool)],
       ["Spleen length (cm)", F.len ? f0(F.lenEff) : "0", f0(R.lenEff)], ["Red cells replaced (million/s)", f1(F.rbcPerSec), f1(R.rbcPerSec)]] },
-    { name: "A day of lymph", columns: ["Time", "Thoracic duct lymph flow (mL/min)", "Blood lymphocytes (× 10⁹/L)", "Spleen size (% of rest)"], rows: day }
+    { name: "A day of lymph", columns: ["Time", "Thoracic duct lymph flow (mL/min)", "Blood lymphocytes (× 10⁹/L)", "Spleen size (% of rest)"], rows: day },
+    { name: "Where the lymphocytes are", columns: ["Time", "Blood lymphocytes (× 10⁹/L)", "Healthy blood lymphocytes (× 10⁹/L)", "In the blood (%)", "In the lymph nodes (%)", "In the spleen (%)", "In the marrow (%)"],
+      rows: (() => { const out = []; for (let h = 0; h < 24; h += .5){ const q = lcAt(h); out.push([hh(h), f1(q.lc), f1(q.lc0), f1(100 * q.r.B), f0(100 * q.r.N), f0(100 * q.r.S), f1(100 * q.r.M)]); } return out; })() }
   ];
 });
 
@@ -4805,17 +5279,20 @@ O.onTick((dt, real) => {
   beat += dt;
   if (O.visible(aFig)) animAnat(dt);
   if (O.visible(sFig)) animSlits(dt);
+  if (O.visible(rFig)) animRecirc(dt);
+  if (recC.dirty && O.visible(recC.node)){ recC.dirty = false; drawRec(); }
   if (fitC.dirty && O.visible(fitC.node)){ fitC.dirty = false; drawFit(); }
   roAcc += real;
   if (roAcc > .5){ roAcc = 0; renderAll(); }
 });
-O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); } if (Math.abs(s.hour - prev.hour) > .01) renderAll(); });
+O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); } if (Math.abs(s.hour - prev.hour) > .01){ renderAll(); recC.dirty = true; } });
 
 recompute(); syncUI(); rebuild(true); renderAll();
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); fitC.dirty = true; }));
-window.__spleen = { P, V, Sim, filt, dayAt, A2 }; /* for debugging in the console */
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); fitC.dirty = recC.dirty = true; }));
+window.__spleen = { P, V, Sim, Rec, filt, dayAt, A2, recircAt, lcAt, splenicFn }; /* for debugging in the console */
 O.start();
 drawFit();
+drawRec();
 })();
 </script>
 </body>

@@ -39,7 +39,7 @@ Things learned that still matter:
 
 ## Next priorities
 
-1. **Narrow the remaining blanket citation sets**, largest first (`--sources`), re-citing rows by look-up where the abstract supports them. 1,518 citations removed so far. Papers with no abstract in Europe PMC (`melmed2020`) or none that bears on numbers (`stricker2006`, `yadlapati2021` closed) can't be re-cited this way; next by size: `drachman1994`, `bohadana2014`, `diffey2002`.
+1. **Narrow the remaining blanket citation sets**, largest first (`--sources`), re-citing rows by look-up where the abstract supports them. 1,588 citations removed so far. Papers with no abstract in Europe PMC (`melmed2020`, `vonandrian2003`) or none that bears on numbers (`stricker2006`, `yadlapati2021` closed) can't be re-cited this way; next by size: `cyster2012` (71 recalled rows left), `drachman1994`, `bohadana2014`, `diffey2002`.
 2. **The nightly quota**: every fact-check run re-cites at least 10 rows by look-up via `fetch.mjs`, most-cited papers first (step 3b of the nightly instructions). Not a to-do; kept so the numbers below stay stable.
 3. **Re-cite the open textbooks**, section by section. Done: the heart's conduction system. Next: the heart's chambers, valves and coronary arteries (OpenStax 19.1, Klabunde's anatomy and blood-flow pages), the cardiac cycle (OpenStax 19.3), then the body view's circulation topics. Klabunde (~1,070 recalled citations) and OpenStax (~550) are the biggest open sources.
 4. **Local copies and subscription sources** (local sessions only; the cloud nightly can't see `local-sources/`):

@@ -20,7 +20,8 @@ When something is done, delete its plan. Keep one line for each thing still open
 1. The spleen & lymph nodes' deep-dive page, its next slice ([3.1](#31-spleen--lymph-nodes)): a germinal centre.
 2. Cross-organ explorations ([4.2](#42-cross-organ-explorations)), starting with "Changes across pages" ([5](#5-shared-and-supporting-work)), which the converging cases need.
 3. The extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)).
-4. The other open items below, by teaching value. The desktop work on a parallel heart page ([7](#7-desktop-seeing-what-a-change-does)) can run alongside, since it changes no existing page.
+4. The files for AI agents and search ([8](#8-readable-by-ai-agents-and-search)), which are small and change no page.
+5. The other open items below, by teaching value. The desktop work on a parallel heart page ([7](#7-desktop-seeing-what-a-change-does)) can run alongside, since it changes no existing page.
 
 ## What a finished deep-dive page includes
 
@@ -222,7 +223,7 @@ These span several organs and are best built as their own pages (for example `ex
 - **Export**: the body's overlays (labels, clock, journey cards) in the export; embedded font subsets; canvas traces as SVG; the gut's meal-clock traces and the body's ECG strip in the CSV; stable ids for controls in settings files; check the files in Inkscape, PowerPoint and Keynote and the menu in Safari and Firefox. MP4 depends on Safari's `MediaRecorder`.
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
 - **Accessibility**: keyboard access to every figure and slider, text alternatives for the animated figures, a reduced-motion mode, and colour-blind-safe system colours.
-- **Performance**: `index.html` is ~800 KB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.
+- **Performance**: `index.html` is ~1.4 MB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.
 - **Tests**: one place that runs the whole suite, including `node organs/sync-engine.mjs --check` and `node explore/sync-questions.mjs --check`.
 - **Glossary**: add every new term from the pages above, with its match forms.
 
@@ -261,6 +262,27 @@ Try the ideas on a copy, so `organs/heart.html` and the shared engine stay as th
 4. **A scenario tour**: "Step 1 of 4 ›" in the changes bar scrolls to each section a scenario reaches, flashes it and opens its "Because of …" note.
 5. **The question pinned**: on "Run it" the question shrinks to a corner card while the page scrolls to the first watched figure; one click goes back.
 - Not for the lab: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
+
+## 8. Readable by AI agents and search
+
+An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, more than most agent fetchers read, and its text sits in `<script type="application/json">` blocks, which many of them drop. The vitals are computed in JavaScript, so they appear nowhere as plain text. The fix is small files beside the app, built from the sources that already exist, never written by hand.
+
+### 8.1 Generated files (`node tools/build-agent-files.mjs`, `--check` says when they are stale)
+- **`data/*.json`**: `#body-content`, `#body-glossary` and `#body-hours` from `index.html`, and each organ page's JSON blocks, copied out as they are, with a short schema note.
+- **`data/vitals.json`**: the vitals model run at fixed times (every 30 min over the day, at rest and in the run), with units and reference ranges per channel (`heart_rate_bpm`, `stroke_volume_ml`, `cardiac_output_l_min`, `blood_pressure_mmhg`, `spo2_pct`, `glucose_mmol_l`, `core_temp_c`, the hormones). Reuse the CSV export's code rather than a second model.
+- **`llms-full.txt`**: all the text as markdown, organ by organ and system by system, each part of the day at all four reading levels, with the baselines and the glossary. One fetch, no JavaScript.
+- **`llms.txt`**: what the site is, the organ pages, Questions, Fact check, and links to the files above and to `fact-check/ledger.json` and `fact-check/sources.json`.
+- **`sitemap.xml`**: the body, the 17 organ pages, the hub, Fact check and the data files. On a project site (`drtomforce.github.io/HumanPhysiology/`) crawlers don't find it on their own: submit it in Google Search Console.
+- Not `robots.txt`: crawlers read it only at the domain root, so one in this folder is ignored, and without one everything may be crawled.
+
+### 8.2 Links that keep the view
+- `init()` clears the query string after reading it (`history.replaceState`), so a copied URL gives the default view. Keep `topic`, `level`, `hour`, `live`, `shown` and `day` in the URL instead, updated with `replaceState` as the view changes.
+
+### 8.3 Structured data and citations
+- **JSON-LD**: a `LearningResource` (with `educationalLevel` for the four reading levels) on the body and each organ page, linking to `data/` and the fact-check sources.
+- **Citations beside the claims**: each number in the data files carries its ledger key, so an agent can find its sources in `fact-check/ledger.json` without opening the Fact check page.
+- **Tests**: the build's `--check` in the one place that runs the whole suite (see Tests in [5](#5-shared-and-supporting-work)).
+- Simplified: the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
 
 ### 7.3 Adopting it
 - `tests/lab-check.mjs`: the dock and the live copies for every scenario and question, no console errors, the phone layout unchanged.

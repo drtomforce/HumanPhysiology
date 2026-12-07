@@ -507,10 +507,13 @@ a{ color:inherit; }
 }
 #anatFig{ max-height:480px; margin:0 auto; }
 #slitFig{ max-height:400px; margin:0 auto; }
+#gcFig{ max-height:400px; margin:0 auto; }
 .g-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
 .g-label.in{ fill:var(--ink); font-weight:600; }
 .g-label.sm{ font-size:10.5px; }
 .g-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.g-axis{ font:500 10.5px var(--sans); fill:var(--muted); pointer-events:none; }
+.g-axis.in{ font-size:12px; font-weight:600; fill:var(--ink); }
 .g-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
 .hide-labels .g-label, .hide-labels .g-lead{ display:none; }
 .g-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
@@ -665,6 +668,45 @@ canvas.trace{ display:block; width:100%; }
         <div class="panel">
           <h3>Reading the day</h3>
           <p class="prose small" data-text="sections.recirc.chartNote"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GERMINAL CENTRE -->
+  <section class="sec wrap" id="gc" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.gc.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="gcTools"></div>
+        <svg id="gcFig" data-export-name="A germinal centre, and the affinity of its B cells" viewBox="0 0 640 360" role="img" aria-label="A germinal centre inside a B-cell follicle, ringed by a mantle of resting B cells. Below, the dark zone, where B cells divide and mutate their antibody genes. Above, the light zone, where each B cell tests its antibody on antigen held by follicular dendritic cells and competes for help from T follicular helper cells: cells that get help go back to divide again, a few leave as plasma cells or memory B cells, and the rest die and are eaten by macrophages. Each cell's colour shows how tightly its antibody grips. On the right, a bar chart of how many B cells there are at each affinity on the chosen day, with the healthy response outlined"></svg>
+        <div class="legend" id="gcLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change the response to a vaccine</h3>
+          <div class="sliders" id="gcSliders"></div>
+          <div class="btn-row" id="gcBtns"></div>
+          <div class="readouts" id="gcRO"></div>
+          <div id="gcMsg"></div>
+        </div>
+        <div class="panel insp" data-inspector></div>
+      </aside>
+    </div>
+    <div class="sec-grid" style="margin-top:20px">
+      <div class="panel fig">
+        <h3>Three weeks after a vaccine</h3>
+        <canvas class="trace" id="gcChart" data-export-name="A germinal centre over three weeks: its size, the affinity of its B cells and what it makes" height="460" aria-label="Three charts over 21 days after a vaccine, with the healthy response dashed and a line at the chosen day. Above, the number of B cells in one germinal centre, which forms from day 4, peaks in the second week and then shrinks. In the middle, the dissociation constant of their antibodies on a logarithmic scale, falling as the antibodies grip more tightly. Below, the plasma cells and memory B cells made each day: memory cells mostly early, plasma cells mostly later, after an early burst of short-lived plasma cells from outside the germinal centre"></canvas>
+        <div class="legend" id="gcChartLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Reading the three weeks</h3>
+          <p class="prose small" data-text="sections.gc.chartNote"></p>
         </div>
       </aside>
     </div>
@@ -842,6 +884,23 @@ canvas.trace{ display:block; width:100%; }
     "phd": "The diurnal pattern is driven by both the cortisol rhythm (CXCR4-dependent marrow homing, reduced HEV entry) and sympathetic tone; the exercise spike is mostly splenic contraction and shear-dependent demargination of NK and effector-memory cells, which this model does not separate."
    }
   },
+  "gc": {
+   "nav": "Germinal centre",
+   "kicker": "How it works · antibodies",
+   "title": "Survival of the best fit: a germinal centre",
+   "intro": {
+    "ms": "After a vaccine, some B cells in a lymph node start a training camp called a germinal centre. They copy themselves again and again, and each copy changes its antibody a tiny bit at random. Then each one tests its antibody on pieces of the germ. The ones that grip best get help from a T cell and go round again; most of the others die. Over two weeks the antibodies get much better at gripping the germ. Pick a day, and take away the T cells’ help or the changing.",
+    "hs": "About four days after a vaccine, a few B cells that recognise it start a germinal centre in a follicle. In the dark zone they divide every few hours, and an enzyme called AID makes small random changes (mutations) in their antibody genes. In the light zone each cell tests its new antibody on the germ’s pieces, held by follicular dendritic cells. Only the cells that grab the most get help from a T follicular helper cell and go back to divide again; the rest die. This is evolution by natural selection in fast motion, and it is why antibodies grip harder weeks after a vaccine than in the first days.",
+    "college": "Germinal centres form in B-cell follicles 4–7 days after a protein antigen and peak in the second week. B cells cycle between the dark zone (proliferation and AID-driven somatic hypermutation) and the light zone (antigen capture from FDCs and competition for limited Tfh help, signalled through CD40L and IL-21). This section models one germinal centre as a population over 24 affinity classes in half-day cycles: each cycle, cells are selected in proportion to the antigen they capture, the selected divide twice in the dark zone with a chance of mutation at each division, and about a tenth leave as plasma cells or memory B cells. You can change the Tfh help, the hypermutation rate and the antigen dose.",
+    "phd": "Selection is relative, not absolute: Tfh help is limiting, so a B cell’s fate depends on how much peptide–MHC II it presents compared with its neighbours, and the number of divisions it is then allowed in the dark zone scales with the help it got (Gitlin et al. 2014). About half of mutations damage the receptor and only a small minority improve it, so the dark zone loses many cells each cycle. Output follows a temporal switch, memory B cells early and plasma cells later, with plasma cells drawn from the highest-affinity cells and memory cells from lower-affinity ones (Weisel et al. 2016). Key sources: Victora & Nussenzweig 2022; Janeway’s Immunobiology, 10th ed.; Eisen & Siskind 1964."
+   },
+   "chartNote": {
+    "ms": "The top chart is how big the germinal centre is: it starts around day 4, is busiest in the second week and then shrinks. The middle chart shows how tightly the antibodies grip: lower is a tighter grip. The bottom chart shows the cells it sends out.",
+    "hs": "Top: the number of B cells in one germinal centre. Middle: the dissociation constant (Kd) of their antibodies, on a scale where each line is ten times tighter; it falls from about 1 µM to tens of nanomolar over three weeks. Bottom: the plasma cells (antibody factories) and memory B cells made each day. The grey hump on day 4–8 is the quick, short-lived plasma cells made outside the germinal centre, which give the first IgM antibodies.",
+    "college": "The germinal centre is seeded from day 4 by ~120 B cells of modest affinity, grows until Tfh help limits it, and contracts from about day 12 as help wanes. Mean Kd falls about 15-fold by day 14 and about 50-fold by day 21. Memory B cells leave mostly early and plasma cells mostly late. The extrafollicular burst needs no germinal centre, which is why IgM is made even without T-cell help.",
+    "phd": "Real germinal centres vary widely in size and duration: in human lymph nodes after mRNA vaccines they persist for months (Turner et al. 2021). Here contraction is imposed through the help term; antibody feedback (secreted antibody masking epitopes on FDCs) and the decay of FDC-held antigen are not modelled separately."
+   }
+  },
   "systems": {
    "nav": "Body systems",
    "kicker": "Connections",
@@ -943,6 +1002,36 @@ canvas.trace{ display:block; width:100%; }
    "hs": "If lymphocytes cannot cross into the nodes, they circle in the blood instead. The blood count rises, but a node is where a cell meets the pieces of a germ, so the response to infection and to vaccines is weaker.",
    "college": "Blocking HEV entry (as with anti-L-selectin or anti-CCR7 in animals, or in leukocyte adhesion deficiency) raises the blood count while emptying the nodes: the pool is in the blood, not where antigen is presented, so priming fails.",
    "phd": "Plerixafor and CCR7 or L-selectin blockade produce the mirror image of fingolimod: lymphocytosis with poor nodal priming. In LAD-I (β2 integrin) and LAD-II (fucosylation, so no selectin ligands) the blood count is high and lymph-node paracortices are sparse."
+  },
+  "noGc": {
+   "title": {
+    "ms": "No germinal centre",
+    "college": "No germinal centre: no T-cell help"
+   },
+   "ms": "Without help from T cells, B cells can’t start a germinal centre. They still make some quick antibodies of the first kind (IgM), but these never get better, and no memory is left for next time.",
+   "hs": "B cells need a signal from a T follicular helper cell, through a protein called CD40 ligand, to start a germinal centre. Without it the early IgM response still happens, but there is no switch to IgG, no improvement in grip and almost no memory B cells.",
+   "college": "Without CD40L–CD40 signalling there are no germinal centres, no class switching and no affinity maturation; the extrafollicular IgM response is preserved. This is X-linked hyper-IgM syndrome: low IgG and IgA, normal or high IgM, recurrent bacterial infections and, because CD40L also activates macrophages, Pneumocystis pneumonia.",
+   "phd": "CD40LG mutations abolish germinal centres and switched memory B cells; patients also lack CD40-dependent licensing of dendritic cells and macrophages, hence opportunistic infections (Pneumocystis, Cryptosporidium with cholangitis). Treatment is immunoglobulin replacement, co-trimoxazole and often haematopoietic stem cell transplantation."
+  },
+  "noAid": {
+   "title": {
+    "ms": "Antibodies can’t change",
+    "college": "No hypermutation or class switching (AID)"
+   },
+   "ms": "The enzyme that makes the small changes is missing. The germinal centre fills up with B cells, but their antibodies never get better, and they stay the first kind (IgM).",
+   "hs": "AID makes both the random changes and the switch from IgM to IgG. Without it the germinal centre grows big, because no cell is lost to a harmful change, but selection can only pick from what was there at the start.",
+   "college": "AID deficiency (autosomal recessive hyper-IgM syndrome) abolishes somatic hypermutation and class switch recombination. Germinal centres form and grow large, often with lymphadenopathy, but affinity improves only by selecting among the founder clones, and the antibody stays IgM.",
+   "phd": "AICDA mutations (Revy et al. 2000) give giant germinal centres; the block in mutation removes a major source of dark-zone apoptosis and of exit, and unswitched cells accumulate. Unlike CD40L deficiency, T-cell and macrophage function is intact, so opportunistic infections are not a feature."
+  },
+  "bigDose": {
+   "title": {
+    "ms": "Plenty of antigen: less choosy",
+    "college": "A high antigen dose: weaker selection"
+   },
+   "ms": "With lots of the germ’s pieces about, even B cells with a poor grip can grab enough to be chosen, so the antibodies improve more slowly.",
+   "hs": "Selection works because cells compete for a scarce prize. When antigen is plentiful, cells with weak antibodies also capture plenty, so the light zone can no longer tell them apart well.",
+   "college": "High antigen doses saturate capture, flattening the advantage of high affinity, so affinity maturation is slower and the final affinity lower. Eisen and Siskind showed the reverse in 1964: lower doses gave higher-affinity antibody.",
+   "phd": "Capture here is a saturating function of affinity × antigen density; when most cells are near saturation, Tfh help is shared almost evenly and the selection differential collapses. Limiting antigen (and antibody feedback that masks it) is what keeps selection stringent."
   }
  },
  "parts": {
@@ -1078,7 +1167,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "A busy patch where B cells practise making better and better antibodies.",
    "hs": "In a germinal centre B cells multiply fast and change their antibody genes a little. The ones whose antibodies grip the germ best survive. This is why a second dose of a vaccine works better.",
    "college": "Germinal centres form about a week into a response. B cells cycle between the dark zone (proliferation and somatic hypermutation) and the light zone (selection on FDCs with T-follicular-helper help), then leave as plasma cells or memory B cells, usually after switching class.",
-   "phd": "Affinity maturation depends on AID-driven hypermutation and competition for Tfh help; germinal centres last weeks. A model of one over two weeks is planned for this page."
+   "phd": "Affinity maturation depends on AID-driven hypermutation and competition for Tfh help; germinal centres last weeks. The germinal-centre section below models one over three weeks."
   },
   "marginal": {
    "name": "Marginal zone",
@@ -1537,6 +1626,97 @@ canvas.trace{ display:block; width:100%; }
    "hs": "At any moment only a few per cent of the travelling lymphocytes are in the blood. Each one spends about half an hour there before it finds a way into a node or the spleen.",
    "college": "The blood is the transit compartment of the recirculating pool: a small share at steady state, with a mean residence of about half an hour per circuit, and the only compartment a blood count can see.",
    "phd": "Because the blood holds a few per cent of the pool, a modest change in entry or egress rates moves the count several-fold; this is why a blood lymphocyte count reports traffic, not the size of the lymphocyte mass."
+  },
+  "darkZone": {
+   "name": "Dark zone",
+   "kind": "Germinal centre",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "lightZone",
+    "germinal"
+   ],
+   "ms": "The crowded half of the germinal centre, where B cells copy themselves and make tiny changes to their antibody.",
+   "hs": "Packed with dividing B cells (centroblasts). Each division can bring a random change in the antibody genes, made by the enzyme AID.",
+   "college": "Centroblasts proliferate here with a cell cycle of roughly 6–12 hours, and AID introduces point mutations into the rearranged V-region genes at about 10⁻³ per base pair per division. The zone is held together by CXCR4 and CXCL12 on reticular cells.",
+   "phd": "About half of mutations are harmful and a minority improve affinity, so many dark-zone cells die before they reach the light zone. The number of divisions a cell makes depends on the Tfh help it received in the light zone (Gitlin et al. 2014)."
+  },
+  "lightZone": {
+   "name": "Light zone",
+   "kind": "Germinal centre",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "darkZone",
+    "fdc",
+    "tfh"
+   ],
+   "ms": "The half of the germinal centre where B cells test their antibody, and only the best are allowed to go round again.",
+   "hs": "Here B cells (centrocytes) try to grab the germ’s pieces with their new antibody, and show what they caught to T helper cells. The ones that win help go back to the dark zone; most of the rest die.",
+   "college": "Centrocytes capture antigen from FDCs with their B-cell receptor, process it and present peptide on MHC class II to Tfh cells. Help (CD40L, IL-21) rescues them from apoptosis and sends them back to the dark zone; a few leave as plasma cells or memory B cells.",
+   "phd": "Light-zone selection is competitive and probabilistic: affinity sets antigen uptake, uptake sets pMHC density, and pMHC density sets the share of limiting Tfh help, which in turn sets c-Myc induction and the size of the next proliferative burst."
+  },
+  "fdc": {
+   "name": "Follicular dendritic cells",
+   "kind": "Stromal cell",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "lightZone",
+    "follicle"
+   ],
+   "ms": "Spidery cells that hold whole pieces of the germ out for B cells to grab.",
+   "hs": "They are not the dendritic cells that carry germs from the skin. These stay put in the follicle and hold antigen on their branches for weeks.",
+   "college": "FDCs are stromal cells, not leukocytes. They hold intact antigen as immune complexes bound to complement and Fc receptors, and make CXCL13, which attracts B cells and Tfh cells.",
+   "phd": "Antigen on FDCs is retained for weeks to months, recycled through non-degradative compartments; as antibody of higher affinity is made it masks the epitopes, raising the bar for selection (antibody feedback)."
+  },
+  "tfh": {
+   "name": "T follicular helper cells",
+   "kind": "Lymphocyte",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "lightZone",
+    "paracortex"
+   ],
+   "ms": "Helper T cells that decide which B cells are allowed to keep going.",
+   "hs": "These T cells move into the follicle. A B cell that shows them enough of the germ gets a ‘keep going’ signal; there isn’t enough help for every B cell.",
+   "college": "Tfh cells (CXCR5⁺, Bcl-6⁺) give help through CD40L and IL-21 to the B cells that present the most peptide–MHC II. Their number limits how many B cells are selected each cycle.",
+   "phd": "Tfh cells are themselves selected and limited; CD40L deficiency abolishes germinal centres, and loss of Tfh help is one reason germinal-centre responses weaken with age."
+  },
+  "mantle": {
+   "name": "Mantle zone",
+   "kind": "Lymphoid tissue",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "follicle",
+    "germinal"
+   ],
+   "ms": "A ring of resting B cells pushed aside by the busy germinal centre.",
+   "hs": "The B cells that are not taking part form a crowded ring round the germinal centre.",
+   "college": "Naive IgM⁺ IgD⁺ B cells displaced to the edge of a secondary follicle; in the spleen the marginal zone lies outside it.",
+   "phd": "Mantle cells are recirculating naive B cells; mantle cell lymphoma arises from this compartment, and follicular lymphoma from germinal-centre B cells."
+  },
+  "tbm": {
+   "name": "Tingible body macrophages",
+   "kind": "Macrophage",
+   "systems": [
+    "immune"
+   ],
+   "related": [
+    "darkZone",
+    "lightZone"
+   ],
+   "ms": "Clean-up cells that eat the B cells that lost.",
+   "hs": "Most B cells in a germinal centre die. These macrophages swallow them, and the bits of dead cells inside them are the ‘tingible bodies’.",
+   "college": "Apoptotic germinal-centre B cells are cleared quickly by tingible body macrophages, so the huge cell loss leaves no inflammation. Their presence gives the ‘starry sky’ look under the microscope.",
+   "phd": "Efficient clearance of apoptotic B cells (through MFG-E8 and other bridging molecules) prevents the release of self-antigen; defects in this clearance are linked to autoantibodies in lupus."
   }
  },
  "lens": {
@@ -1580,7 +1760,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The spleen and lymph nodes are where your white blood cells meet germs and learn to fight them.",
    "hs": "Nodes check the lymph and the spleen checks the blood. Here T and B cells meet the pieces of germs they recognise, multiply and make antibodies. Without a spleen, germs in the blood are much more dangerous.",
    "college": "Secondary lymphoid organs bring rare antigen-specific lymphocytes together with antigen and dendritic cells. The spleen handles blood-borne antigen and makes the fast IgM response to encapsulated bacteria.",
-   "phd": "Recirculation, chemokine-guided zoning and germinal-centre selection make the adaptive response efficient; this page models recirculation; a germinal centre is still to come."
+   "phd": "Recirculation, chemokine-guided zoning and germinal-centre selection make the adaptive response efficient; this page models recirculation and one germinal centre."
   },
   "musculoskeletal": {
    "ms": "Your blood cells are made in your bones, and moving your muscles pumps your lymph.",
@@ -1656,6 +1836,26 @@ canvas.trace{ display:block; width:100%; }
    "slitsRecirc": {
     "ms": "Blocking the way out of the nodes doesn’t change how red cells are filtered, but there are fewer lymphocytes passing through the spleen.",
     "college": "Changing lymphocyte traffic leaves the red-cell slit test untouched: the two populations use different routes through the spleen (white pulp against red pulp)."
+   },
+   "gcTfh": {
+    "ms": "T-cell help is at {tfh}% of normal, so {gcn} B cells are in the germinal centre on day {day}.",
+    "college": "Tfh help at {tfh}%: {gcn} germinal-centre B cells on day {day}, {sw}% of the plasma cells made so far switched to IgG."
+   },
+   "gcNone": {
+    "ms": "With no T-cell help there is no germinal centre at all: only the early IgM from outside the follicle.",
+    "college": "No CD40L signal: no germinal centre forms, so no affinity maturation, class switching or memory; only the extrafollicular IgM burst remains."
+   },
+   "gcAid": {
+    "ms": "Hypermutation is at {aid}% of normal, so the antibodies grip {gain} times better than at the start by day {day}.",
+    "college": "AID at {aid}%: mean Kd {kd} nM on day {day} ({gain}-fold better than the founders), {sw}% switched to IgG."
+   },
+   "gcDose": {
+    "ms": "The vaccine gives {ag}% of the usual amount of antigen, so the antibodies are {gain} times better by day {day}.",
+    "college": "Antigen dose {ag}%: selection is {stringency}, and mean Kd reaches {kd} nM by day {day}."
+   },
+   "sysGc": {
+    "ms": "The body makes fewer good antibodies after a vaccine or an infection, and little memory for next time.",
+    "college": "A weak germinal-centre response: little switched, high-affinity antibody and few memory B cells, so vaccines and infections give poor lasting protection."
    }
   },
   "scenarios": [
@@ -1733,6 +1933,39 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Full-dose fingolimod: the exit signal is blocked, so the travelling cells stay in the nodes and the blood count drops.",
     "college": "Fingolimod at full effect: S1PR1 functional antagonism retains naive and central-memory cells in secondary lymphoid organs; blood lymphocytes fall to about a quarter.",
     "phd": "S1PR1 internalisation blocks egress against CCR7 retention; the lymphopenia is redistributive, recovers over 1–2 months, and spares tissue effector-memory cells."
+   },
+   {
+    "id": "hyperigm",
+    "name": "X-linked hyper-IgM syndrome (no CD40 ligand)",
+    "params": {
+     "tfh": "0"
+    },
+    "ms": "T cells can’t give B cells the signal to start a germinal centre.",
+    "hs": "A boy born without CD40 ligand: no germinal centres, so only IgM antibodies and no memory.",
+    "college": "CD40L deficiency: no germinal centres, no class switching or affinity maturation; the extrafollicular IgM response remains.",
+    "phd": "CD40LG loss abolishes germinal centres and switched memory; macrophage and dendritic-cell licensing fail too, so opportunistic infections occur."
+   },
+   {
+    "id": "aid",
+    "name": "AID deficiency (hyper-IgM type 2)",
+    "params": {
+     "aid": "0"
+    },
+    "ms": "The enzyme that changes antibodies is missing, so they never get better.",
+    "hs": "No AID: germinal centres grow big, but the antibodies don’t improve and stay IgM.",
+    "college": "Autosomal recessive AID deficiency: no somatic hypermutation or class switching; large germinal centres and lymphadenopathy.",
+    "phd": "AICDA loss: giant germinal centres with no mutation-driven apoptosis; affinity can rise only by selecting among founders."
+   },
+   {
+    "id": "bigdose",
+    "name": "A large dose of antigen",
+    "params": {
+     "ag": "400"
+    },
+    "ms": "Four times the usual amount of vaccine antigen.",
+    "hs": "Plenty of antigen makes selection less choosy, so the antibodies improve more slowly.",
+    "college": "A fourfold antigen dose saturates capture, so affinity maturation is slower and the final affinity lower (Eisen & Siskind 1964).",
+    "phd": "Saturating antigen flattens the selection differential; dose-sparing and adjuvants are partly about keeping antigen limiting yet persistent."
    }
   ]
  },
@@ -2024,6 +2257,80 @@ canvas.trace{ display:block; width:100%; }
     "cyster2012",
     "janeway10",
     "pappu2007"
+   ],
+   "leadsTo": []
+  },
+  {
+   "id": "spleen-swollen-igm",
+   "scenario": "aid",
+   "title": {
+    "ms": "Big glands but weak antibodies",
+    "college": "Recurrent infections, lymphadenopathy and a high IgM"
+   },
+   "background": [
+    "gc"
+   ],
+   "setting": {
+    "ms": "Sami, 7, keeps getting ear and chest infections. The glands in his neck have been big for months. His blood has plenty of one kind of antibody (IgM) but almost none of the kind that usually takes over after an infection (IgG). His T cells work normally, and his vaccines barely raised his IgG.",
+    "college": "Sami, 7, has recurrent otitis media and pneumonia, and persistent cervical lymphadenopathy. IgM is raised, IgG and IgA are very low, and his responses to protein vaccines are poor. T-cell numbers and function are normal; there is no history of opportunistic infection."
+   },
+   "ask": {
+    "ms": "What is happening in the germinal centres in his lymph nodes?",
+    "college": "What would you expect to find in his germinal centres?"
+   },
+   "hypotheses": [
+    {
+     "id": "none",
+     "text": {
+      "ms": "No germinal centres form, because his T cells can’t help",
+      "college": "Absent germinal centres from a failure of T-cell help (CD40L)"
+     },
+     "reconcile": {
+      "ms": "That would explain the IgM, but his glands are big, not small, and his T cells work. Without T-cell help there would be no germinal centres at all, and he would also get unusual infections.",
+      "college": "CD40L deficiency also gives high IgM and low IgG, but with absent germinal centres, small nodes and opportunistic infections from failed macrophage licensing. His enlarged nodes and normal T cells point elsewhere."
+     }
+    },
+    {
+     "id": "nob",
+     "text": {
+      "ms": "He has no B cells at all",
+      "college": "Absent B cells (X-linked agammaglobulinaemia)"
+     },
+     "reconcile": {
+      "ms": "No: without B cells he couldn’t make IgM either, and his tonsils and glands would be tiny.",
+      "college": "No: agammaglobulinaemia lowers every class, IgM included, and lymphoid tissue is hypoplastic."
+     }
+    },
+    {
+     "id": "big",
+     "text": {
+      "ms": "They are big and busy, but the antibodies never get better or switch to IgG",
+      "college": "Large germinal centres without hypermutation or class switching"
+     },
+     "reconcile": {
+      "ms": "Yes. He lacks AID, the enzyme that changes antibody genes. Without it no B cell is lost to a harmful change, so germinal centres fill up and his glands swell, but the antibodies can’t improve their grip or switch from IgM to IgG.",
+      "college": "Correct: AID deficiency. Germinal centres form with normal T-cell help and grow large, but without somatic hypermutation affinity rises only by selecting founder clones, and without class switch recombination the output stays IgM."
+     }
+    }
+   ],
+   "correct": "big",
+   "watch": [
+    "gN",
+    "gKd",
+    "gSw",
+    "gMem"
+   ],
+   "expect": {
+    "gN": "up",
+    "gKd": "up",
+    "gSw": "down",
+    "gMem": "up"
+   },
+   "deeper": "Activation-induced cytidine deaminase deaminates cytosine in the variable-region genes and in the switch regions, so one enzyme drives both somatic hypermutation and class switch recombination; AICDA mutations give autosomal recessive hyper-IgM syndrome (type 2) with giant germinal centres (Revy et al. 2000). The germinal centres are large partly because hypermutation is itself a major cause of dark-zone death, and partly because unswitched, unselected cells accumulate. CD40L deficiency looks similar in the serum but has no germinal centres, and its T-cell defect brings opportunistic infections (Victora & Nussenzweig 2022; Janeway’s Immunobiology, 10th ed.).",
+   "sources": [
+    "janeway10",
+    "revy2000",
+    "victora2022"
    ],
    "leadsTo": []
   }
@@ -2411,6 +2718,98 @@ canvas.trace{ display:block; width:100%; }
    "naive lymphocytes",
    "naive T",
    "naive and central-memory"
+  ]
+ },
+ "affinity maturation": {
+  "def": "The way antibodies get better at gripping a germ during an immune response, by mutation and selection in germinal centres.",
+  "match": [
+   "affinity maturation"
+  ]
+ },
+ "somatic hypermutation": {
+  "def": "Random changes made on purpose in a B cell’s antibody genes each time it divides in a germinal centre.",
+  "match": [
+   "somatic hypermutation",
+   "hypermutation"
+  ]
+ },
+ "AID": {
+  "def": "Activation-induced cytidine deaminase: the enzyme that makes the changes in antibody genes and the switch from IgM to IgG.",
+  "match": [
+   "AID",
+   "activation-induced cytidine deaminase"
+  ]
+ },
+ "dark zone": {
+  "def": "The part of a germinal centre where B cells divide and mutate.",
+  "match": [
+   "dark zone"
+  ]
+ },
+ "light zone": {
+  "def": "The part of a germinal centre where B cells test their antibody and compete for T-cell help.",
+  "match": [
+   "light zone"
+  ]
+ },
+ "follicular dendritic cell": {
+  "def": "A stromal cell in a B-cell follicle that holds whole antigen on its branches for B cells to test.",
+  "match": [
+   "follicular dendritic cell",
+   "follicular dendritic cells",
+   "FDC",
+   "FDCs"
+  ]
+ },
+ "T follicular helper cell": {
+  "def": "A helper T cell in a B-cell follicle that decides, through CD40 ligand and IL-21, which B cells survive.",
+  "match": [
+   "T follicular helper cell",
+   "T follicular helper cells",
+   "Tfh"
+  ]
+ },
+ "CD40 ligand": {
+  "def": "A protein on helper T cells that tells B cells to keep going, form germinal centres and switch class. Missing in X-linked hyper-IgM syndrome.",
+  "match": [
+   "CD40 ligand",
+   "CD40L"
+  ]
+ },
+ "class switching": {
+  "def": "A B cell changing the kind of antibody it makes, for example from IgM to IgG, while keeping the part that recognises the germ.",
+  "match": [
+   "class switching",
+   "class switch",
+   "class-switched",
+   "switch to IgG"
+  ]
+ },
+ "memory B cell": {
+  "def": "A long-lived B cell left after a response, which answers the same germ faster and better next time.",
+  "match": [
+   "memory B cell",
+   "memory B cells"
+  ]
+ },
+ "IgG": {
+  "def": "The main antibody in the blood later in a response and after a vaccine; it needs class switching.",
+  "match": [
+   "IgG"
+  ]
+ },
+ "dissociation constant": {
+  "def": "Kd: the concentration at which half the antibody is bound. A lower Kd means a tighter grip.",
+  "match": [
+   "dissociation constant",
+   "Kd"
+  ]
+ },
+ "hyper-IgM syndrome": {
+  "def": "An inherited immune deficiency with plenty of IgM but little IgG or IgA, because B cells can’t switch class.",
+  "match": [
+   "hyper-IgM syndrome",
+   "hyper-IgM"
   ]
  }
 }
@@ -4484,7 +4883,7 @@ let BASE_SPL = 1;
 
 const P = { ...DEFAULTS };
 const Sim = {};
-function recompute(){ Sim.F = filt(P); if (!Sim.R) Sim.R = filt(DEFAULTS); recompRec(); }
+function recompute(){ Sim.F = filt(P); if (!Sim.R) Sim.R = filt(DEFAULTS); recompRec(); recompGc(); }
 
 /* =========================================================================
    RECIRCULATION: lymphocytes between the blood, the nodes, the spleen and
@@ -4506,7 +4905,7 @@ function recompute(){ Sim.F = filt(P); if (!Sim.R) Sim.R = filt(DEFAULTS); recom
      - entry across HEVs rises at night (and falls with cortisol), which is
        part of why blood counts peak around midnight.
    Simplified: one pooled lymphocyte, not T and B cells with their own
-   dwell times; antigen plays no part (a germinal centre is a later section);
+   dwell times; antigen plays no part (the germinal centre is its own model below);
    the marrow and the lymph are single compartments; the blood count is the
    body's own keyframe curve scaled by the modelled blood share, with a
    third of the count standing for cells outside the recirculating pool
@@ -4559,6 +4958,101 @@ function lcAt(h){
   const r = recircAtHour(Rec.F, h), r0 = recircAtHour(Rec.R, h), base = sampleKF(LYMPHO_KF, h);
   return { lc: base * (r.B + Rec.E) / (r0.B + Rec.E), lc0: base, r, r0 };
 }
+
+/* =========================================================================
+   GERMINAL CENTRE: affinity maturation over three weeks after a vaccine
+   One germinal centre as a population of B cells over KB affinity classes,
+   stepped in half-day cycles (dark zone → light zone → dark zone):
+     - light zone: each cell captures antigen from FDCs in proportion to a
+       saturating function of affinity × antigen dose, and limited Tfh help
+       is shared out in proportion to what each cell presents; cells without
+       help die (tingible body macrophages clear them);
+     - of the selected, EXIT leave each cycle, as plasma cells if their
+       affinity is high for the germinal centre and late in the response,
+       as memory B cells if lower and early (the temporal switch);
+     - the rest go back to the dark zone and divide DIV times; at each
+       division the daughter mutates with P_MUT × AID: a share is lethal
+       (a broken receptor), most lower the affinity a class, a few raise it.
+   Textbook anchors (Victora & Nussenzweig, Annu Rev Immunol 2022; Janeway's
+   Immunobiology 10th ed.; Gitlin et al. 2014; Weisel et al. 2016):
+     - germinal centres form 4-7 days after a protein antigen and peak in the
+       second week; founded by tens to a few hundred B cells (SEED = 120);
+     - dark-zone B cells divide every ~6-12 h (DIV = 2 per half day here);
+     - hypermutation ~10⁻³ per base pair per division, about one V-region
+       mutation every one or two divisions (P_MUT = 0.5); of mutations,
+       roughly a third to a half are harmful to the receptor and only a
+       small minority improve it (F_LETHAL 0.3, F_DOWN 0.58, F_UP 0.12: a
+       model choice, calibrated so that mean affinity improves ~15-fold by
+       day 14 and ~50-fold by day 21, within the 10-100-fold of a primary
+       response);
+     - naive B cells entering a germinal centre bind with Kd ~1 µM
+       (founders at 1000-500 nM here); matured antibody ~1-10 nM;
+     - plasma cells come from the highest-affinity cells and later, memory
+       B cells from lower-affinity cells and earlier (Weisel 2016; Phan 2006);
+     - lower antigen doses select higher affinity (Eisen & Siskind 1964).
+   Simplified: one germinal centre and one epitope; help wanes after day 12
+   as a fixed curve (no antibody feedback on FDC antigen); class switching
+   is a share of the output set by AID and CD40L, not a step of its own;
+   the extrafollicular plasmablast burst is a fixed curve (illustrative size);
+   no second dose.
+   ========================================================================= */
+const G = {};
+const G_DEF = { tfh: 100, aid: 100, ag: 100 };
+const G_DAYS = 21, G_STEP = .5, KB = 24, BIN = .2, KD0 = 1000;   /* each class is 10^0.2 (1.6×) tighter; class 0 has Kd 1000 nM */
+const P_MUT = .5, F_LETHAL = .3, F_DOWN = .58, F_UP = .12;        /* per division; F_LETHAL + F_DOWN + F_UP = 1 */
+const DIV = 2, EXIT = .1, SEED = 120, H0 = 1500, AG0 = .03;       /* H0: B cells Tfh can help each cycle at full help */
+const SEED_W = [.5, .3, .15, .05];                                /* founders in classes 0-3 */
+const EF_TOT = 1200, EF_DAY = 6, EF_SD = 1.3;                     /* extrafollicular plasmablasts (illustrative size) */
+const SW_GC = .85, SW_EF = .3;                                    /* share of plasma cells switched to IgG, with AID and CD40L */
+const KD_SEED = KD0 / Math.pow(10, BIN * SEED_W.reduce((s, w, k) => s + w * k, 0));
+const GDAY0 = 14;
+Object.assign(DEFAULTS, G_DEF);
+Object.assign(P, G_DEF);
+const sigm = x => 1 / (1 + Math.exp(-x));
+const kdOf = kbar => KD0 / Math.pow(10, BIN * kbar);
+function gcRun(p){
+  const tfh = p.tfh / 100, aid = p.aid / 100, Ag = AG0 * p.ag / 100, pm = P_MUT * aid;
+  const cap = []; for (let k = 0; k < KB; k++){ const a = Math.pow(10, BIN * k) * Ag; cap.push(a / (a + 1)); }
+  const swGC = SW_GC * Math.min(1, aid), swEF = SW_EF * Math.min(1, aid) * Math.min(1, tfh);
+  let n = new Array(KB).fill(0), pcT = 0, memT = 0, efT = 0, swT = 0, pcK = 0;
+  const steps = [];
+  for (let i = 0; i <= Math.round(G_DAYS / G_STEP); i++){
+    const t = i * G_STEP;
+    if (t >= 4 && t < 6 && tfh > 0) SEED_W.forEach((w, k) => { n[k] += SEED * w * Math.min(1, tfh) * G_STEP / 2; });
+    const N = n.reduce((a, b) => a + b, 0);
+    const kbar = N > 0 ? n.reduce((s, x, k) => s + x * k, 0) / N : 0;
+    const help = H0 * tfh * clamp((t - 4) / 3) * (t > 12 ? Math.exp(-(t - 12) / 6) : 1);
+    const S = n.reduce((s, x, k) => s + x * cap[k], 0);
+    const selF = cap.map(c => S > 0 ? Math.min(1, help * c / S) : 0);
+    const next = new Array(KB).fill(0);
+    let pcS = 0, memS = 0, selN = 0, pcKS = 0;
+    for (let k = 0; k < KB; k++){
+      const x = n[k] * selF[k]; if (!(x > 0)) continue;
+      selN += x;
+      const ex = x * EXIT, ppc = sigm((k - kbar) / 1.5 + (t - 10) / 3);
+      pcS += ex * ppc; memS += ex * (1 - ppc); pcKS += ex * ppc * k;
+      let v = new Array(KB).fill(0); v[k] = x - ex;
+      for (let d = 0; d < DIV; d++){
+        const w = new Array(KB).fill(0);
+        for (let j = 0; j < KB; j++){ const y = 2 * v[j]; if (!y) continue;
+          w[j] += y * (1 - pm); w[Math.max(0, j - 1)] += y * pm * F_DOWN; w[Math.min(KB - 1, j + 1)] += y * pm * F_UP; }
+        v = w;
+      }
+      for (let j = 0; j < KB; j++) next[j] += v[j];
+    }
+    const efS = EF_TOT * Math.sqrt(p.ag / 100) * G_STEP * Math.exp(-.5 * Math.pow((t - EF_DAY) / EF_SD, 2)) / (EF_SD * Math.sqrt(2 * Math.PI));
+    pcT += pcS; memT += memS; efT += efS; swT += pcS * swGC + efS * swEF;
+    pcK += pcKS + efS * SEED_W.reduce((s, w, k) => s + w * k, 0);
+    steps.push({ t, N, kbar, kd: N > 0 ? kdOf(kbar) : NaN, dist: n.slice(), selF, sel: N > 0 ? selN / N : 0,
+      ppc: pcS + memS > 0 ? pcS / (pcS + memS) : .5, pc: pcS / G_STEP, mem: memS / G_STEP, ef: efS / G_STEP,
+      pcT: pcT + efT, memT, sw: pcT + efT > 0 ? 100 * swT / (pcT + efT) : 0,
+      abKd: pcT + efT > 0 ? kdOf(pcK / (pcT + efT)) : NaN });
+    n = next;
+  }
+  return steps;
+}
+function recompGc(){ G.F = gcRun(P); if (!G.R) G.R = gcRun(G_DEF); }
+const gcAt = (run, day) => run[clamp(Math.round(day / G_STEP), 0, run.length - 1)];
 
 /* =========================================================================
    DRAWING HELPERS
@@ -4636,7 +5130,7 @@ const legend = items => items.map(([c, l, k = "dot"]) => `<span><i class="${k}" 
 /* =========================================================================
    ANATOMY: the spleen, a lymph node and the lymphatic tree
    ========================================================================= */
-const V = { view: "spleen", labA: true, labS: true, labR: true };
+const V = { view: "spleen", labA: true, labS: true, labR: true, labG: true, gday: GDAY0, gplay: false };
 const aFig = $("#anatFig"), sFig = $("#slitFig");
 let aDyn = {};
 const SPLEEN_D = "M60 150 C70 90 170 60 240 80 C285 92 300 130 285 160 C270 185 230 175 225 200 C220 225 262 235 268 262 C275 300 220 330 150 320 C85 312 50 250 60 150 Z";
@@ -5095,6 +5589,166 @@ function drawRec(){
   txt(ctx, "Time of day →", x1, yB1 + 28, C("--muted"), "right");
 }
 
+/* ---- the germinal centre figure ---- */
+const gFig = $("#gcFig");
+let gDyn = {};
+const GC_C = [182, 196], GC_R = [128, 108];
+const FDC_AT = [[128, 152], [184, 140], [240, 154]], TFH_AT = [[156, 182], [212, 176], [266, 172]], TBM_AT = [[118, 252], [248, 254]];
+const PC_OUT = [458, 100], MEM_OUT = [458, 300];
+/* a cell's colour by how tightly its antibody grips: blue (weak) to magenta (tight) */
+const isDark = () => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(String(C("--bg")).trim()); return m ? (parseInt(m[1], 16) + parseInt(m[2], 16) + parseInt(m[3], 16)) < 384 : false; };
+const affCol = k => `hsl(${Math.round(205 + 135 * clamp(k / 15))}, 62%, ${isDark() ? 64 : 50}%)`;
+function inDZ(){ const a = Math.PI * (.08 + .84 * Math.random()), r = Math.sqrt(Math.random()) * .82; return [GC_C[0] + GC_R[0] * r * Math.cos(a), GC_C[1] + 10 + (GC_R[1] - 14) * r * Math.sin(a)]; }
+function buildGc(){
+  gFig.textContent = ""; gDyn = { cells: [], bars: [], bars0: [] };
+  gFig.classList.toggle("hide-labels", !V.labG);
+  const g = el("g", {}, gFig), bg = el("g", {}, g), dots = el("g", {}, g), L = el("g", { class: "labels" }, g);
+  const none = !(P.tfh > 0);
+  /* the follicle with its mantle of resting B cells */
+  el("ellipse", { cx: GC_C[0], cy: GC_C[1], rx: GC_R[0] + 34, ry: GC_R[1] + 30, fill: C("--bzone"), stroke: C("--line-strong"), "stroke-width": 1, "data-part": "mantle" }, bg);
+  for (let i = 0; i < 70; i++){ const a = i / 70 * 2 * Math.PI, r = 1 + .13 * ((i * 7) % 3) / 2; el("circle", { cx: GC_C[0] + (GC_R[0] + 17) * r * Math.cos(a), cy: GC_C[1] + (GC_R[1] + 15) * r * Math.sin(a), r: 3.4, fill: C("--lymphocyte"), opacity: .55, "pointer-events": "none" }, bg); }
+  /* the germinal centre: light zone above, dark zone below */
+  const op = none ? .25 : 1, dash = none ? "6 5" : "";
+  el("path", { d: `M${GC_C[0] - GC_R[0]} ${GC_C[1]} A${GC_R[0]} ${GC_R[1]} 0 0 1 ${GC_C[0] + GC_R[0]} ${GC_C[1]} Z`, fill: C("--gc"), opacity: op, stroke: C("--line-strong"), "stroke-dasharray": dash, "data-part": "lightZone" }, bg);
+  el("path", { d: `M${GC_C[0] - GC_R[0]} ${GC_C[1]} A${GC_R[0]} ${GC_R[1]} 0 0 0 ${GC_C[0] + GC_R[0]} ${GC_C[1]} Z`, fill: C("--gc"), opacity: op, stroke: C("--line-strong"), "stroke-dasharray": dash, "data-part": "darkZone" }, bg);
+  el("path", { d: `M${GC_C[0] - GC_R[0]} ${GC_C[1]} A${GC_R[0]} ${GC_R[1]} 0 0 0 ${GC_C[0] + GC_R[0]} ${GC_C[1]} Z`, fill: C("--node-d"), opacity: none ? .05 : .22, "pointer-events": "none" }, bg);
+  if (!none){
+    /* follicular dendritic cells with antigen on their branches */
+    FDC_AT.forEach(([x, y]) => {
+      const f = el("g", { "data-part": "fdc" }, bg);
+      for (let k = 0; k < 7; k++){ const a = k / 7 * 2 * Math.PI + .3, r = 16 + (k % 2) * 6;
+        el("path", { d: `M${x} ${y} Q${x + r * .6 * Math.cos(a + .4)} ${y + r * .6 * Math.sin(a + .4)} ${x + r * Math.cos(a)} ${y + r * Math.sin(a)}`, stroke: C("--dc"), "stroke-width": 2, fill: "none", "stroke-linecap": "round" }, f);
+        el("circle", { cx: x + r * Math.cos(a), cy: y + r * Math.sin(a), r: 2.2, fill: C("--parasite") }, f); }
+      el("circle", { cx: x, cy: y, r: 6, fill: C("--dc") }, f);
+      el("circle", { cx: x, cy: y, r: 22, fill: "transparent" }, f);
+    });
+    TFH_AT.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 6.5, fill: C("--tzone"), stroke: C("--vein-d"), "stroke-width": 1.2, "data-part": "tfh" }, bg));
+    TBM_AT.forEach(([x, y]) => { const t = el("g", { "data-part": "tbm" }, bg);
+      el("circle", { cx: x, cy: y, r: 13, fill: C("--mac"), opacity: .85 }, t);
+      [[-4, -3], [4, 2], [-1, 5]].forEach(([dx, dy]) => el("circle", { cx: x + dx, cy: y + dy, r: 2.4, fill: C("--spleen-d"), opacity: .7 }, t)); });
+  }
+  /* the exits */
+  el("path", { d: `M290 140 C330 110 400 100 ${PC_OUT[0]} ${PC_OUT[1]}`, fill: "none", stroke: C("--line-strong"), "stroke-width": 1.4, "stroke-dasharray": "4 4" }, bg);
+  el("path", { d: `M290 252 C330 280 400 300 ${MEM_OUT[0]} ${MEM_OUT[1]}`, fill: "none", stroke: C("--line-strong"), "stroke-width": 1.4, "stroke-dasharray": "4 4" }, bg);
+  if (!none){
+    note(L, GC_C[0], GC_C[1] - GC_R[1] + 20, "Light zone: test and compete", "middle", "g-label in halo");
+    note(L, GC_C[0], GC_C[1] + GC_R[1] - 10, "Dark zone: divide and mutate", "middle", "g-label in halo");
+  }
+  note(L, GC_C[0], 30, "Mantle zone: resting B cells", "middle", "g-label sm halo");
+  if (!none){
+    note(L, 352, 146, "Follicular", "start", "g-label sm halo"); note(L, 352, 158, "dendritic cells", "start", "g-label sm halo"); lead(L, 349, 150, 258, 154);
+    note(L, 352, 184, "T follicular", "start", "g-label sm halo"); note(L, 352, 196, "helper cells", "start", "g-label sm halo"); lead(L, 349, 188, 274, 174);
+    note(L, 352, 238, "Macrophages", "start", "g-label sm halo"); note(L, 352, 250, "eat the losers", "start", "g-label sm halo"); lead(L, 349, 244, 262, 254);
+  } else note(L, GC_C[0], GC_C[1] + 4, "No germinal centre without T-cell help", "middle", "g-label in halo");
+  note(L, PC_OUT[0], PC_OUT[1] - 10, "Plasma cells", "end", "g-label sm halo");
+  note(L, MEM_OUT[0], MEM_OUT[1] + 18, "Memory B cells", "end", "g-label sm halo");
+  /* the affinity histogram */
+  const hx0 = 472, hx1 = 630, hy0 = 76, hy1 = 290, nb = 20, bw = (hx1 - hx0) / nb;
+  gDyn.hist = { hx0, hx1, hy0, hy1, nb, bw };
+  el("line", { x1: hx0, y1: hy1, x2: hx1, y2: hy1, stroke: C("--line-strong") }, bg);
+  for (let k = 0; k < nb; k++){
+    gDyn.bars.push(el("rect", { x: hx0 + k * bw + 1, width: bw - 2, y: hy1, height: 0, fill: affCol(k), "pointer-events": "none" }, bg));
+    gDyn.bars0.push(el("rect", { x: hx0 + k * bw + 1, width: bw - 2, y: hy1, height: 0, fill: "none", stroke: C("--line-strong"), "stroke-dasharray": "3 2", "stroke-width": 1, "pointer-events": "none" }, bg));
+  }
+  [[0, "1 µM"], [5, "100 nM"], [10, "10 nM"], [15, "1 nM"]].forEach(([k, s]) => { const t = el("text", { x: hx0 + (k + .5) * bw, y: hy1 + 14, class: "g-axis", "text-anchor": "middle" }, bg); t.textContent = s; });
+  const ht = el("text", { x: (hx0 + hx1) / 2, y: hy0 - 26, class: "g-axis in", "text-anchor": "middle" }, bg); gDyn.histTitle = ht;
+  const hs = el("text", { x: (hx0 + hx1) / 2, y: hy0 - 10, class: "g-axis", "text-anchor": "middle" }, bg); hs.textContent = "B cells at each grip (Kd)";
+  const ha = el("text", { x: (hx0 + hx1) / 2, y: hy1 + 30, class: "g-axis", "text-anchor": "middle" }, bg); ha.textContent = "weaker  ←  grip  →  tighter";
+  gDyn.dots = dots;
+  O.bindParts(gFig);
+  putHTML($("#gcLegend"), `<span><i class="dot" style="--c:${affCol(0)}"></i>Weak grip</span><span><i class="dot" style="--c:${affCol(8)}"></i>Better</span><span><i class="dot" style="--c:${affCol(15)}"></i>Tight grip</span>` + legend([["--dc", "Follicular dendritic cells"], ["--tzone", "T follicular helper cells"], ["--mac", "Macrophages"]]));
+  gcHist();
+}
+/* the histogram for the chosen day, with the healthy response outlined */
+function gcHist(){
+  if (!gDyn.hist) return;
+  const H = gDyn.hist, s = gcAt(G.F, V.gday), s0 = gcAt(G.R, V.gday);
+  const mx = Math.max(1, ...G.R.map(x => Math.max(...x.dist))) * 1.05;
+  const y = v => H.hy1 - (H.hy1 - H.hy0) * Math.min(1, v / mx);
+  for (let k = 0; k < H.nb; k++){
+    const v = s.dist[k] + (k === H.nb - 1 ? s.dist.slice(H.nb).reduce((a, b) => a + b, 0) : 0);
+    const v0 = s0.dist[k] + (k === H.nb - 1 ? s0.dist.slice(H.nb).reduce((a, b) => a + b, 0) : 0);
+    gDyn.bars[k].setAttribute("y", y(v).toFixed(1)); gDyn.bars[k].setAttribute("height", (H.hy1 - y(v)).toFixed(1));
+    const show0 = O.changed(); gDyn.bars0[k].setAttribute("y", y(v0).toFixed(1)); gDyn.bars0[k].setAttribute("height", show0 ? (H.hy1 - y(v0)).toFixed(1) : 0);
+  }
+  const t = `Day ${V.gday % 1 ? V.gday.toFixed(1) : V.gday}`; if (gDyn.histTitle.__t !== t){ gDyn.histTitle.textContent = t; gDyn.histTitle.__t = t; }
+}
+/* the moving B cells: a handful of agents whose fates follow the model on the chosen day */
+const GC_CELLS = 34, GC_NREF = 4000;
+function gcSample(dist){ const tot = dist.reduce((a, b) => a + b, 0); if (!(tot > 0)) return 0; let r = Math.random() * tot; for (let k = 0; k < dist.length; k++){ r -= dist[k]; if (r <= 0) return k; } return dist.length - 1; }
+function gcNewCell(s){ const [x, y] = inDZ(); const c = el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.2, fill: "#888", "pointer-events": "none" }, gDyn.dots); const q = { c, k: gcSample(s.dist), ph: "dz", t: Math.random() * 1.4, x, y, from: [x, y], to: [x, y], dur: 1.6 }; q.c.setAttribute("fill", affCol(q.k)); return q; }
+function gcGo(q, ph, to, dur){ q.ph = ph; q.t = 0; q.from = [q.x, q.y]; q.to = to; q.dur = dur; }
+function animGc(dt){
+  if (!gDyn.dots) return;
+  dt = clamp(dt, 0, .1);
+  if (V.gplay){ V.gday += dt * .5; if (V.gday > G_DAYS) V.gday = 0; gcDay(); }
+  const s = gcAt(G.F, V.gday);
+  const want = s.N > 0 ? clamp(Math.round(GC_CELLS * s.N / GC_NREF), 3, GC_CELLS) : 0;
+  while (gDyn.cells.length < want) gDyn.cells.push(gcNewCell(s));
+  for (const q of gDyn.cells){
+    q.t += dt;
+    const u = clamp(q.t / q.dur), e = u * u * (3 - 2 * u);
+    if (q.ph === "dz"){ q.x = q.from[0] + Math.sin(q.t * 3 + q.k) * 1.5; q.y = q.from[1] + Math.cos(q.t * 2.6 + q.k) * 1.5; }
+    else { q.x = lerp(q.from[0], q.to[0], e); q.y = lerp(q.from[1], q.to[1], e); }
+    if (q.ph === "die"){ q.c.setAttribute("opacity", (1 - .8 * u).toFixed(2)); q.c.setAttribute("r", (4.2 * (1 - .5 * u)).toFixed(1)); }
+    q.c.setAttribute("cx", q.x.toFixed(1)); q.c.setAttribute("cy", q.y.toFixed(1));
+    if (u < 1) continue;
+    if (q.ph === "dz"){
+      /* a division with a chance of mutation: lethal ones die here */
+      const pm = P_MUT * P.aid / 100, r = Math.random();
+      if (r < pm * F_LETHAL){ gcGo(q, "die", TBM_AT[q.x < GC_C[0] ? 0 : 1], .9); q.c.setAttribute("fill", C("--line-strong")); continue; }
+      if (r < pm * (F_LETHAL + F_UP)) q.k = Math.min(KB - 1, q.k + 1); else if (r < pm) q.k = Math.max(0, q.k - 1);
+      q.c.setAttribute("fill", affCol(q.k));
+      const f = FDC_AT[Math.floor(Math.random() * FDC_AT.length)];
+      gcGo(q, "lz", [f[0] + (Math.random() - .5) * 30, f[1] + (Math.random() - .5) * 26], .8);
+    } else if (q.ph === "lz"){
+      const pSel = s.selF[Math.min(KB - 1, q.k)] || 0;
+      if (Math.random() < pSel){
+        if (Math.random() < EXIT){ const pc = Math.random() < s.ppc; gcGo(q, pc ? "pc" : "mem", pc ? PC_OUT : MEM_OUT, 1.2); }
+        else gcGo(q, "back", inDZ(), .8);
+      } else { gcGo(q, "die", TBM_AT[q.x < GC_C[0] ? 0 : 1], 1); q.c.setAttribute("fill", C("--line-strong")); }
+    } else if (q.ph === "back"){ q.ph = "dz"; q.t = 0; q.from = [q.x, q.y]; q.dur = 1.2 + Math.random() * .6; }
+    else { q.c.remove(); q.dead = true; }
+  }
+  gDyn.cells = gDyn.cells.filter(q => !q.dead);
+  if (gDyn.cells.length > want + 4) gDyn.cells.splice(0, gDyn.cells.length - want).forEach(q => q.c.remove());
+}
+
+/* ---- the three-week chart ---- */
+const gcC = makeCanvas($("#gcChart"));
+function drawGc(){
+  const c = gcC, ctx = c.ctx, W = c.w, H = c.h; ctx.clearRect(0, 0, W, H);
+  const x0 = 50, x1 = W - 14, top = 18, gap = 34, ph = (H - top - 2 * gap - 34) / 3;
+  const X = d => x0 + (x1 - x0) * d / G_DAYS, F = G.F, R = G.R, ch = O.changed();
+  const panel = (i, title) => { const y0 = top + i * (ph + gap); txt(ctx, title, x0 + 4, y0 - 5, C("--muted"), "left", FONT_B); return [y0, y0 + ph]; };
+  const cursor = (y0, y1) => line(ctx, X(V.gday), y0, X(V.gday), y1, C("--ink"), 1, [3, 3]);
+  const series = (run, pick, Y, col, w, dash) => { const pts = []; run.forEach(s => { const v = pick(s); if (Number.isFinite(v)) pts.push([X(s.t), Y(v)]); }); poly(ctx, pts, col, w, dash); };
+  /* size */
+  let [a0, a1] = panel(0, "B cells in the germinal centre");
+  const nMax = Math.max(1000, ...F.map(s => s.N), ...R.map(s => s.N)) * 1.1, step = nMax > 6000 ? 2000 : 1000;
+  const YN = v => a1 - (a1 - a0) * v / nMax;
+  for (let v = 0; v <= nMax; v += step){ line(ctx, x0, YN(v), x1, YN(v), C("--line")); txt(ctx, v.toLocaleString("en-GB"), x0 - 5, YN(v) + 4, C("--muted"), "right"); }
+  if (ch) series(R, s => s.N, YN, C("--line-strong"), 1.6, [5, 4]);
+  series(F, s => s.N, YN, C("--node-d"), 2.4); cursor(a0, a1);
+  /* affinity */
+  [a0, a1] = panel(1, "Antibody grip: Kd of the germinal-centre B cells (nM, log scale)");
+  const L0 = Math.log10(3000), L1 = Math.log10(1), YK = v => a0 + (a1 - a0) * (L0 - Math.log10(clamp(v, 1, 3000))) / (L0 - L1);
+  [1000, 100, 10, 1].forEach(v => { line(ctx, x0, YK(v), x1, YK(v), C("--line")); txt(ctx, v >= 1000 ? "1 µM" : v + " nM", x0 - 5, YK(v) + 4, C("--muted"), "right"); });
+  txt(ctx, "tighter ↓", x1 - 4, a1 - 4, C("--muted"), "right");
+  if (ch) series(R, s => s.kd, YK, C("--line-strong"), 1.6, [5, 4]);
+  series(F, s => s.kd, YK, C("--spleen"), 2.4); cursor(a0, a1);
+  /* output */
+  [a0, a1] = panel(2, "Cells made each day");
+  const oMax = Math.max(100, ...F.map(s => Math.max(s.pc, s.mem, s.ef)), ...R.map(s => Math.max(s.pc, s.mem, s.ef))) * 1.1;
+  const YO = v => a1 - (a1 - a0) * v / oMax, ost = oMax > 800 ? 200 : 100;
+  for (let v = 0; v <= oMax; v += ost) { line(ctx, x0, YO(v), x1, YO(v), C("--line")); txt(ctx, String(v), x0 - 5, YO(v) + 4, C("--muted"), "right"); }
+  if (ch){ series(R, s => s.pc, YO, C("--line-strong"), 1.2, [5, 4]); series(R, s => s.mem, YO, C("--line-strong"), 1.2, [2, 3]); }
+  series(F, s => s.ef, YO, C("--muted"), 1.8, [6, 3]);
+  series(F, s => s.pc, YO, C("--spleen"), 2.4); series(F, s => s.mem, YO, C("--lymphocyte"), 2.4); cursor(a0, a1);
+  [0, 7, 14, 21].forEach(d => txt(ctx, "day " + d, X(d), a1 + 14, C("--muted"), "center"));
+  txt(ctx, "Days after the vaccine →", x1, a1 + 28, C("--muted"), "right");
+}
+
 /* =========================================================================
    CONTROLS
    ========================================================================= */
@@ -5123,16 +5777,36 @@ const fingS = slider($("#recSliders"), { id: "rFing", label: "Exit through S1P b
 hevS.addEventListener("input", () => { P.hev = +hevS.value; changed(); });
 fingS.addEventListener("input", () => { P.fing = +fingS.value; changed(); });
 readouts("#recRO", [["rLc", "Blood lymphocytes"], ["rNode", "Time inside a node"], ["rCirc", "Circuits a day"], ["rBlood", "Minutes in the blood"], ["rShN", "In the nodes"], ["rShS", "In the spleen"]]);
+/* ---- the controls and readouts for the germinal centre ---- */
+const labG = chipToggle($("#gcTools"), "labG", "Labels", true);
+labG.addEventListener("click", () => { V.labG = !V.labG; syncUI(); gFig.classList.toggle("hide-labels", !V.labG); });
+const gDayS = slider($("#gcSliders"), { id: "gDay", label: "Day after the vaccine", min: 0, max: G_DAYS, step: .5, value: V.gday, ends: ["Day 0", "Day 21"] });
+const tfhS = slider($("#gcSliders"), { id: "gTfh", label: "T-cell help (CD40 ligand)", min: 0, max: 150, step: 10, value: P.tfh, ends: ["None", "Half again"] });
+const aidS = slider($("#gcSliders"), { id: "gAid", label: "Hypermutation (AID)", min: 0, max: 150, step: 10, value: P.aid, ends: ["None", "Half again"] });
+const agS = slider($("#gcSliders"), { id: "gAg", label: "Antigen dose in the vaccine", min: 25, max: 400, step: 25, value: P.ag, ends: ["A quarter", "Four times"] });
+/* the day is a view, like the body's hour: it registers no change */
+function gcDay(){ $("#gDay-o").textContent = "day " + (V.gday % 1 ? V.gday.toFixed(1) : V.gday); gDayS.value = V.gday; gcHist(); gcC.dirty = true; gcRO(); }
+gDayS.addEventListener("input", () => { V.gday = +gDayS.value; V.gplay = false; syncUI(); gcDay(); });
+tfhS.addEventListener("input", () => { P.tfh = +tfhS.value; changed(); });
+aidS.addEventListener("input", () => { P.aid = +aidS.value; changed(); });
+agS.addEventListener("input", () => { P.ag = +agS.value; changed(); });
+$("#gcBtns").insertAdjacentHTML("beforeend", `<button type="button" class="btn ghost" id="gPlay" aria-pressed="false">Play the three weeks</button>`);
+const gPlayB = $("#gPlay");
+gPlayB.addEventListener("click", () => { V.gplay = !V.gplay; if (V.gplay && V.gday >= G_DAYS) V.gday = 0; syncUI(); });
+readouts("#gcRO", [["gN", "B cells in the centre"], ["gKd", "Antibody Kd"], ["gGain", "Grip vs day 4"], ["gPc", "Plasma cells made"], ["gMem", "Memory B cells made"], ["gSw", "Switched to IgG"]]);
 function syncUI(){
-  [[labA, V.labA], [labS, V.labS], [labR, V.labR]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
+  [[labA, V.labA], [labS, V.labS], [labR, V.labR], [labG, V.labG]].forEach(([b, on]) => b.setAttribute("aria-pressed", String(on)));
   viewSeg.set(V.view); geneSeg.set(P.gene);
   const set = (s, v, t) => { s.value = v; $("#" + s.id + "-o").textContent = t; };
   set(hsS, P.hs, P.hs ? P.hs + "%" : "none"); set(paraS, P.para, P.para ? P.para + "%" : "none");
   set(lenS, P.len, P.splx ? "removed" : P.len + " cm"); lenS.disabled = P.splx;
   set(hevS, P.hev, P.hev + "%"); set(fingS, P.fing, P.fing ? P.fing + "% blocked" : "none");
+  set(tfhS, P.tfh, P.tfh ? P.tfh + "%" : "none"); set(aidS, P.aid, P.aid ? P.aid + "%" : "none"); set(agS, P.ag, P.ag + "%");
+  set(gDayS, V.gday, "day " + (V.gday % 1 ? V.gday.toFixed(1) : V.gday));
+  gPlayB.setAttribute("aria-pressed", String(V.gplay)); gPlayB.textContent = V.gplay ? "Pause" : "Play the three weeks";
   splxB.setAttribute("aria-pressed", String(P.splx)); splxB.textContent = P.splx ? "Spleen removed: put it back" : "Remove the spleen";
 }
-function changed(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; O.altered(); }
+function changed(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = gcC.dirty = true; O.altered(); }
 let builtKey = "";
 function rebuild(force){
   const F = Sim.F, k = [V.view, F.len ? Math.round(F.lenEff) : 0, F.fn < .2, P.splx].join("|"), sk = [!F.len || F.fn < .05, P.hs, P.gene, P.para].join("|");
@@ -5141,7 +5815,9 @@ function rebuild(force){
   if (force || sk !== prev[1]) buildSlits();
   const rk = String(splenicFn() > 0);
   if (force || rk !== prev[2]) buildRecirc();
-  builtKey = [k, sk, String(splenicFn() > 0)].join("#");
+  const gk = String(P.tfh > 0);
+  if (force || gk !== prev[3]){ buildGc(); }
+  builtKey = [k, sk, rk, gk].join("#");
 }
 
 /* =========================================================================
@@ -5184,34 +5860,53 @@ function renderAll(){
   if (P.hev < 50) rm.push(alertBox("warn", msgTitle("noEntry"), msgText("noEntry")));
   putHTML($("#recMsg"), rm.join(""));
   boxShares(rr);
+  gcRO();
   /* hero */
   const sub = (v, d = 0) => O.changed() ? `healthy ${(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d)}` : "";
   O.setStat("life", f0(F.life), sub(R.life)); O.setStat("hb", f0(F.hb), sub(R.hb)); O.setStat("plt", f0(F.plt), sub(R.plt));
   O.setStat("len", F.len ? f0(F.lenEff) : "0", sub(R.lenEff)); O.setStat("lymph", f1(day.lymph), ""); O.setStat("lc", f1(lcAt(O.state().hour).lc), O.changed() ? `healthy ${f1(day.lc)}` : "");
 }
 
+/* the germinal centre's readouts and messages for the chosen day */
+const fmtN = v => Math.round(v).toLocaleString("en-GB");
+function gcRO(){
+  const D = O.delta, s = gcAt(G.F, V.gday), s0 = gcAt(G.R, V.gday);
+  ro("gN", fmtN(s.N), "", D(s.N, s0.N));
+  if (s.N > 0){ ro("gKd", s.kd < 10 ? f1(s.kd) : f0(s.kd), "nM", Number.isFinite(s0.kd) ? D(s.kd, s0.kd, s.kd < 10 ? 1 : 0) : ""); ro("gGain", "×" + (KD_SEED / s.kd < 10 ? f1(KD_SEED / s.kd) : f0(KD_SEED / s.kd)), "", Number.isFinite(s0.kd) ? D(KD_SEED / s.kd, KD_SEED / s0.kd, 1) : ""); }
+  else { ro("gKd", "–", ""); ro("gGain", "–", ""); }
+  ro("gPc", fmtN(s.pcT), "", D(s.pcT, s0.pcT)); ro("gMem", fmtN(s.memT), "", D(s.memT, s0.memT));
+  ro("gSw", f0(s.sw), "%", D(s.sw, s0.sw));
+  const m = [];
+  if (!(P.tfh > 0)) m.push(alertBox("warn", msgTitle("noGc"), msgText("noGc")));
+  if (P.aid < 50) m.push(alertBox("warn", msgTitle("noAid"), msgText("noAid")));
+  if (P.ag >= 200) m.push(alertBox("ok", msgTitle("bigDose"), msgText("bigDose")));
+  putHTML($("#gcMsg"), m.join(""));
+}
 /* =========================================================================
    THE CHANGES BAR
    ========================================================================= */
 const LABEL = {
   hs: () => `Membrane lost ${P.hs}%`, gene: () => "Sickle cell disease", para: () => `Malaria in ${P.para}% of red cells`,
   len: () => `Spleen ${P.len} cm`, splx: () => "Spleen removed",
-  hev: () => `Node entry ${P.hev}%`, fing: () => `S1P exit blocked ${P.fing}%`
+  hev: () => `Node entry ${P.hev}%`, fing: () => `S1P exit blocked ${P.fing}%`,
+  tfh: () => `T-cell help ${P.tfh}%`, aid: () => `Hypermutation ${P.aid}%`, ag: () => `Antigen dose ${P.ag}%`
 };
-const SECTION = { hs: "slits", gene: "slits", para: "slits", len: "slits", splx: "slits", hev: "recirc", fing: "recirc" };
+const SECTION = { hs: "slits", gene: "slits", para: "slits", len: "slits", splx: "slits", hev: "recirc", fing: "recirc", tfh: "gc", aid: "gc", ag: "gc" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const F = Sim.F, q = lcAt(O.state().hour);
   return { len: f0(F.lenEff), pool: f0(F.pool), work: f1(F.work), rbc: f1(F.rbcPerSec), life: f0(F.life), hb: f0(F.hb), retic: f1(F.retic), bili: f0(F.bili), plt: f0(F.plt),
-    lc: f1(q.lc), node: q.r.node < 48 ? f0(q.r.node) + " h" : f1(q.r.node / 24) + " days", blood: f0(q.r.blood), shn: f0(100 * q.r.N), circ: f1(q.r.circ), hev: f0(P.hev), fing: f0(P.fing) };
+    lc: f1(q.lc), node: q.r.node < 48 ? f0(q.r.node) + " h" : f1(q.r.node / 24) + " days", blood: f0(q.r.blood), shn: f0(100 * q.r.N), circ: f1(q.r.circ), hev: f0(P.hev), fing: f0(P.fing),
+    ...(() => { const g = gcAt(G.F, V.gday); return { tfh: f0(P.tfh), aid: f0(P.aid), ag: f0(P.ag), day: V.gday % 1 ? V.gday.toFixed(1) : String(V.gday), gcn: fmtN(g.N),
+      kd: g.N > 0 ? (g.kd < 10 ? f1(g.kd) : f0(g.kd)) : "–", gain: g.N > 0 ? (KD_SEED / g.kd < 10 ? f1(KD_SEED / g.kd) : f0(KD_SEED / g.kd)) : "1", sw: f0(g.sw), stringency: P.ag > 100 ? "weaker" : "stricter" }; })() };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
   items: () => Object.keys(LABEL).filter(isChanged).map(id => ({ id, section: SECTION[id], label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
-  reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; },
-  sync(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = true; },
+  reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = gcC.dirty = true; },
+  sync(){ recompute(); syncUI(); rebuild(); renderAll(); fitC.dirty = recC.dirty = gcC.dirty = true; },
   notes(sec){
     if (!Sim.F) recompute();
     const out = [], v = noteVars(), F = Sim.F, all = Object.keys(DEFAULTS);
@@ -5227,12 +5922,18 @@ O.alter({
       if (P.hev !== DEFAULTS.hev) N("hev", "recircHev");
       if (!splenicFn()) N(["splx", "len", "gene"], "recircNoSpleen");
     }
+    if (sec === "gc"){
+      if (P.tfh !== DEFAULTS.tfh) N("tfh", P.tfh > 0 ? "gcTfh" : "gcNone");
+      if (P.aid !== DEFAULTS.aid) N("aid", "gcAid");
+      if (P.ag !== DEFAULTS.ag) N("ag", "gcDose");
+    }
     if (sec === "slits"){
       if (P.fing > 0 || P.hev !== DEFAULTS.hev) N(["fing", "hev"], "slitsRecirc");
     }
     if (sec === "systems"){
       if (F.hb < 130) N(all, "sysAnaemia");
       if (lcAt(O.state().hour).lc < LC_LO) N(["fing", "hev"], "sysRecirc");
+      if (P.tfh < 50 || P.aid < 50) N(["tfh", "aid"], "sysGc");
       if (F.hj) N(["splx", "len", "gene"], "sysInfection");
       if (F.plt < 150) N(["len", "para"], "sysBleed");
       if (F.bili > 21) N(["hs", "gene", "para"], "sysJaundice");
@@ -5246,7 +5947,7 @@ O.alter({
   },
   fromParams(Q){
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(clamp(x, lo, hi) / st) * st; };
-    num("hs", 0, 10, 1); num("para", 0, 10, 1); num("len", 4, 24, 1); num("hev", 10, 150, 10); num("fing", 0, 100, 10);
+    num("hs", 0, 10, 1); num("para", 0, 10, 1); num("len", 4, 24, 1); num("hev", 10, 150, 10); num("fing", 0, 100, 10); num("tfh", 0, 150, 10); num("aid", 0, 150, 10); num("ag", 25, 400, 25);
     if (Q.get("gene") === "sickle") P.gene = "sickle";
     if (Q.get("splx") === "1") P.splx = true;
   }
@@ -5267,7 +5968,9 @@ O.exportData(() => {
       ["Spleen length (cm)", F.len ? f0(F.lenEff) : "0", f0(R.lenEff)], ["Red cells replaced (million/s)", f1(F.rbcPerSec), f1(R.rbcPerSec)]] },
     { name: "A day of lymph", columns: ["Time", "Thoracic duct lymph flow (mL/min)", "Blood lymphocytes (× 10⁹/L)", "Spleen size (% of rest)"], rows: day },
     { name: "Where the lymphocytes are", columns: ["Time", "Blood lymphocytes (× 10⁹/L)", "Healthy blood lymphocytes (× 10⁹/L)", "In the blood (%)", "In the lymph nodes (%)", "In the spleen (%)", "In the marrow (%)"],
-      rows: (() => { const out = []; for (let h = 0; h < 24; h += .5){ const q = lcAt(h); out.push([hh(h), f1(q.lc), f1(q.lc0), f1(100 * q.r.B), f0(100 * q.r.N), f0(100 * q.r.S), f1(100 * q.r.M)]); } return out; })() }
+      rows: (() => { const out = []; for (let h = 0; h < 24; h += .5){ const q = lcAt(h); out.push([hh(h), f1(q.lc), f1(q.lc0), f1(100 * q.r.B), f0(100 * q.r.N), f0(100 * q.r.S), f1(100 * q.r.M)]); } return out; })() },
+    { name: "A germinal centre over three weeks", columns: ["Day after the vaccine", "B cells in the germinal centre", "Healthy, B cells", "Mean Kd (nM)", "Healthy, mean Kd (nM)", "Plasma cells made that day", "Memory B cells made that day", "Extrafollicular plasma cells that day", "Plasma cells made so far", "Memory B cells made so far", "Switched to IgG (%)"],
+      rows: G.F.map((s, i) => { const r = G.R[i]; return [s.t, f0(s.N), f0(r.N), s.N > 0 ? f1(s.kd) : "", r.N > 0 ? f1(r.kd) : "", f0(s.pc * G_STEP), f0(s.mem * G_STEP), f0(s.ef * G_STEP), f0(s.pcT), f0(s.memT), f0(s.sw)]; }) }
   ];
 });
 
@@ -5280,6 +5983,8 @@ O.onTick((dt, real) => {
   if (O.visible(aFig)) animAnat(dt);
   if (O.visible(sFig)) animSlits(dt);
   if (O.visible(rFig)) animRecirc(dt);
+  if (O.visible(gFig) || V.gplay) animGc(dt);
+  if (gcC.dirty && O.visible(gcC.node)){ gcC.dirty = false; drawGc(); }
   if (recC.dirty && O.visible(recC.node)){ recC.dirty = false; drawRec(); }
   if (fitC.dirty && O.visible(fitC.node)){ fitC.dirty = false; drawFit(); }
   roAcc += real;
@@ -5288,11 +5993,12 @@ O.onTick((dt, real) => {
 O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); } if (Math.abs(s.hour - prev.hour) > .01){ renderAll(); recC.dirty = true; } });
 
 recompute(); syncUI(); rebuild(true); renderAll();
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); fitC.dirty = recC.dirty = true; }));
-window.__spleen = { P, V, Sim, Rec, filt, dayAt, A2, recircAt, lcAt, splenicFn }; /* for debugging in the console */
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); fitC.dirty = recC.dirty = gcC.dirty = true; }));
+window.__spleen = { P, V, Sim, Rec, G, filt, dayAt, A2, recircAt, lcAt, splenicFn, gcRun, gcAt, KD_SEED }; /* for debugging in the console */
 O.start();
 drawFit();
 drawRec();
+drawGc();
 })();
 </script>
 </body>

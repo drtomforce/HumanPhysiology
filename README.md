@@ -81,7 +81,7 @@ On every page:
 
 **The questions page** (`explore/questions.html`, the *Questions* button in the header) lists every question by organ, plus cases that follow one person across organs. Diabetic ketoacidosis runs: the pancreas, then the kidneys, the lungs and the brain, with a strip under the changes bar to move between the stops. Four more cases are sketched.
 
-**Homeostasis loops** (`explore/homeostasis.html`, linked from the organ cards that take part): the glucose, blood-pressure, temperature, water-and-salt, pH and calcium loops as live models with sensor, control centre and effector; break a part and watch the loop's gain fall. The glucose loop runs both ways: a glucose drink, or an insulin injection with no food, where glucagon and the rest of counter-regulation have to answer. With scenarios and *Predict* questions like an organ page.
+**Homeostasis loops** (`explore/homeostasis.html`, linked from the organ cards that take part): the glucose, blood-pressure, temperature, water-and-salt, pH and calcium loops as live models with sensor, control centre and effector; break a part and watch the loop's gain fall. The glucose loop runs both ways: a glucose drink, the same glucose into a vein (where the gut's incretins are missing, so insulin is a third lower and glucose climbs higher), or an insulin injection with no food, where glucagon and the rest of counter-regulation have to answer. With scenarios and *Predict* questions like an organ page.
 
 ## Everywhere
 

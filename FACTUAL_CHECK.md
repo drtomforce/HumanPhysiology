@@ -363,6 +363,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-03 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
+| 8m | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) — next | 0 of 102 | | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

@@ -76,6 +76,7 @@ Each page opens from its organ's card on the body and links back at the same rea
 On every page:
 - **Changes bar**: everything you change is listed with the sections it reaches, each of which explains the knock-on effect in a "Because of …" note. Undo one change, reset them all, or copy a link that reopens the page with the same changes.
 - **Scenarios and a healthy reference**: a *Scenarios* menu sets several controls at once for a ready-made case (`?scenario=<id>`). Once anything is changed, an untouched healthy organ runs alongside: dashed traces, ▲/▼ readouts, and the healthy value in the hero stats.
+- **Across pages**: when a scenario reaches another organ (cirrhosis swelling the spleen, a stroke's aspiration pneumonia), a strip links to that page with the condition set, and the page it opens says where it came from, with the way back.
 - **Predict, then watch**: each question describes a person without naming the diagnosis and offers three or four outcomes. *Run it* applies one of the page's scenarios and lights up the readouts to watch. The explanation is written for the choice you made. There's no score, and answers are remembered in this browser.
 
 **The questions page** (`explore/questions.html`, the *Questions* button in the header) lists every question by organ, plus cases that follow one person across organs. Diabetic ketoacidosis runs: the pancreas, then the kidneys, the lungs and the brain, with a strip under the changes bar to move between the stops. Four more cases are sketched.
@@ -94,7 +95,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 - **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
 - **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`) and the reporter (`REPORTER`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page and `index.html` (`--check` reports pages that are out of date).
 - **Questions**: a page's questions live in its content JSON under `questions` and name a scenario by id. `node explore/sync-questions.mjs` copies them into the questions page and the main page's side panel.
-- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`. Organ pages read `?scenario=<id>`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
+- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
 - **Checks** (in `tests/`, most with Playwright): run `node tests/<name>.mjs`.
 
 | Check | Covers |
@@ -102,6 +103,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `systems-check` | Each body system and its journey, the `?live=` link (`systems-check <system>` for one) |
 | `topics-check` | Every organ close-up at each phase and reading level |
 | `scenario-check` | The scenarios and the changes bar on every organ page |
+| `carry-check` | Every scenario carried to another page, the strip and the way back |
 | `case-check` | The converging cases that can be run |
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |

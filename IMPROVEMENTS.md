@@ -13,11 +13,12 @@ When something is done, delete its plan. Keep one line for each thing still open
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
 | Journeys ("follow a …") | 10: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle | [4.3](#43-new-journeys-on-the-body) |
 | Prediction questions | 53: three on each deep-dive page (five on the spleen), with the hub | Three on each new page |
+| Changes across pages | 41 links from one page's scenario to the same condition on another | The conditions in [1.11](#111-carrying-conditions-across-pages) with nothing to set yet |
 | Converging cases (run across pages) | 1: diabetic ketoacidosis | 4: cholera to shock, heart failure, the marathon wall, altitude over weeks ([6](#6-questions-predict-then-watch)) |
 
 ## Suggested order
 
-1. Cross-organ explorations ([4.2](#42-cross-organ-explorations)), starting with "Changes across pages" ([5](#5-shared-and-supporting-work)), which the converging cases need.
+1. Cross-organ explorations ([4.2](#42-cross-organ-explorations)).
 2. The extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)).
 3. The files for AI agents and search ([8](#8-readable-by-ai-agents-and-search)), which are small and change no page.
 4. The other open items below, by teaching value. The desktop work on a parallel heart page ([7](#7-desktop-seeing-what-a-change-does)) can run alongside, since it changes no existing page.
@@ -89,7 +90,8 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 - More scenarios: Parkinson's disease, bulbar palsy, head and neck cancer after radiotherapy, eosinophilic oesophagitis, Zenker's diverticulum, scleroderma, Reinke's oedema, the voice at puberty, positional OSA, a hypoglossal nerve stimulator.
 
 ### 1.11 Carrying conditions across pages
-Each page names conditions that belong on another page too. They all wait for "Changes across pages" ([5](#5-shared-and-supporting-work)): fatty liver and insulin resistance (liver ↔ pancreas), enzyme capsules (pancreas → gut), bed rest (muscles → bones), myasthenia (muscles → lungs), CKD (kidneys → bones, EPO), sweat loss and burns (skin → kidneys, heart), vitamin D (skin → bones), a diabetic foot (skin ↔ pancreas), gentamicin and loop diuretics (ears ↔ kidneys), aspiration (throat → lungs), sleep apnoea (throat → heart, kidneys), thyroid hormone, cortisol and prednisolone (glands → heart, pancreas, bones), a pituitary tumour and hypogonadal bone loss (reproductive → glands, bones).
+- Simplified: only a ready-made scenario carries, to a scenario or fixed settings on the other page, not the reader's own changes or a value the first page computed (the kidneys' CKD goes to the bones as GFR 45%, not the model's GFR).
+- Still to carry, each needing a control on the other page: myasthenia (muscles → lungs), enzyme capsules (pancreas → gut), burns and sweat loss (skin → heart), gentamicin and loop diuretics (ears ↔ kidneys), sleep apnoea (throat → kidneys), thyroid hormone (glands → bones), prednisolone (glands → pancreas), a prolactinoma (glands → reproductive), hypogonadal bone loss (reproductive → bones), CKD's anaemia at the kidneys page's own stage (kidneys → blood), cholera (gut → kidneys, heart).
 
 ---
 
@@ -217,7 +219,7 @@ These span several organs and are best built as their own pages (for example `ex
 
 ## 5. Shared and supporting work
 
-- **Changes across pages**: carry a condition from one organ page to another (see 1.11) through the shareable-link format. Nothing yet writes one page's state into another page's link.
+- **Changes across pages**: carry the reader's own changes, not only a scenario; carry a condition back onto the body view.
 - **Body view scenarios**: bring the organ pages' scenarios (an asthma attack, a heart attack, dehydration, heat stroke, a cold day) to the whole body, so every vital, system and journey responds.
 - **Export**: the body's overlays (labels, clock, journey cards) in the export; embedded font subsets; canvas traces as SVG; the gut's meal-clock traces and the body's ECG strip in the CSV; stable ids for controls in settings files; check the files in Inkscape, PowerPoint and Keynote and the menu in Safari and Firefox. MP4 depends on Safari's `MediaRecorder`.
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.

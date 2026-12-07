@@ -210,6 +210,19 @@ a{ color:inherit; }
 .case-nav{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 .case-nav a, .case-nav button{ font:inherit; font-size:12.5px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:4px 11px; text-decoration:none; cursor:pointer; white-space:nowrap; }
 .case-nav a.next{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+/* carry strip: where this condition came from, and the other pages it reaches */
+.op-carry{ background:color-mix(in srgb, var(--sel) 7%, var(--surface)); border-bottom:1px solid var(--line); }
+.op-carry-in{ display:grid; gap:6px; padding-top:7px; padding-bottom:8px; font-size:13px; }
+.carry-from{ margin:0; display:flex; align-items:center; gap:8px; }
+.carry-t{ flex:1; min-width:0; }
+.carry-t .case-k{ margin-right:4px; }
+.carry-from a{ color:var(--ink); }
+.carry-x{ flex:none; border:0; background:transparent; cursor:pointer; width:28px; height:28px; border-radius:50%; font-size:17px; line-height:1; color:var(--muted); }
+.carry-x:hover{ background:var(--surface-2); color:var(--ink); }
+.carry-to{ display:flex; align-items:center; gap:6px 8px; flex-wrap:wrap; }
+.carry-to a{ display:inline-flex; align-items:baseline; gap:6px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:4px 11px; text-decoration:none; font-size:12.5px; min-height:28px; box-sizing:border-box; }
+.carry-to a:hover{ background:var(--surface-2); }
+.carry-to a span{ color:var(--muted); }
 .alt-act{ display:flex; gap:6px; margin-left:auto; }
 .alt-btn{ border:1px solid var(--line-strong); background:transparent; border-radius:999px; padding:4px 11px; font-size:12.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
 .alt-btn:hover{ background:var(--surface-2); }
@@ -2323,6 +2336,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bedrest",
+    "carry": [{"page": "bones", "params": {"load": "bed"}, "ms": "no weight on the bones either", "college": "disuse: resorption outpaces formation"}],
     "name": "Three weeks in bed",
     "params": {
      "bed": "21"
@@ -3329,7 +3343,8 @@ let ALT = null, started = false, urlTimer = 0, scenOpen = false;
      case=<id>, ctitle=<title>, stop=<0-based index> and route=<page>.<scenario>~<page>.<scenario>…
    plus scenario=<id> for this stop. The page applies the scenario once, shows a strip with
    the stops and the way to the next one, and keeps the case in its own address bar. */
-const CASE_PAGES = { heart: "Heart", lungs: "Lungs", brain: "Brain", kidneys: "Kidneys", gut: "Stomach & gut", liver: "Liver", pancreas: "Pancreas", muscles: "Muscles", bones: "Bones" };
+const CASE_PAGES = { heart: "Heart", lungs: "Lungs", brain: "Brain", kidneys: "Kidneys", gut: "Stomach & gut", liver: "Liver", pancreas: "Pancreas", muscles: "Muscles", bones: "Bones",
+  skin: "Skin", eyes: "Eyes", ears: "Ears", throat: "Throat", spleen: "Spleen & lymph nodes", glands: "Endocrine glands", blood: "Blood & vessels", reproductive: "Reproductive organs" };
 let CASE = (() => {
   const id = params.get("case"), route = (params.get("route") || "").split("~").filter(Boolean).map(x => { const [page, scenario = ""] = x.split("."); return { page, scenario }; });
   const i = parseInt(params.get("stop"), 10);
@@ -3357,6 +3372,41 @@ function renderCase(){
   const dots = c.route.map((r, i) => `<a href="${esc(caseHref(i))}" class="${i === c.stop ? "on" : i < c.stop ? "past" : ""}" aria-label="Stop ${i + 1}: ${esc(casePage(r.page))}"${i === c.stop ? ` aria-current="step"` : ""}></a>`).join("");
   putHTML(strip, `<div class="wrap op-case-in"><p class="case-where" style="margin:0"><span class="case-k">Case</span><b>${esc(c.title)}</b><span class="muted">Stop ${c.stop + 1} of ${n}</span><span class="case-dots">${dots}</span></p>
     <div class="case-nav">${c.stop > 0 ? `<a href="${esc(caseHref(c.stop - 1))}">← ${esc(casePage(c.route[c.stop - 1].page))}</a>` : ""}<a href="${esc(hub)}">All stops</a>${last ? `<a class="next" href="${esc(hub)}">Finish the case</a>` : `<a class="next" href="${esc(caseHref(c.stop + 1))}">Next: ${esc(casePage(c.route[c.stop + 1].page))} →</a>`}<button type="button" data-case-leave>Leave the case</button></div></div>`);
+}
+/* changes across pages: a scenario can name where the same condition reaches another organ,
+     carry:[{page, scenario: <that page's scenario id>} or {page, params:{key: value}}, …levels}]
+   (the levels say in a few words what it does there). While the scenario is on, a strip under
+   the changes bar links to each page with the condition set; the link adds from=<page>.<scenario>
+   and ftitle=<its name>, and the page it opens shows where the condition came from, with the
+   way back, and keeps both in its own address bar until the reader closes the strip. */
+let CARRY = (() => {
+  const [page, scenario = ""] = (params.get("from") || "").split(".");
+  if (!page || !/^[\w-]+$/.test(page) || !/^[\w-]*$/.test(scenario) || page === META.id) return null;
+  return { page, scenario, title: (params.get("ftitle") || "").slice(0, 80) };
+})();
+function carryParams(c){ return { from: c.page + (c.scenario ? "." + c.scenario : ""), ...(c.title ? { ftitle: c.title } : {}) }; }
+function carryHref(sc, c){
+  const p = new URLSearchParams({ level: state.level, hour: (Math.round(state.hour * 100) / 100).toString() });
+  if (c.scenario) p.set("scenario", c.scenario);
+  for (const [k, v] of Object.entries(c.params || {})) p.set(k, String(v));
+  for (const [k, v] of Object.entries(carryParams({ page: META.id, scenario: sc.id, title: sc.name }))) p.set(k, v);
+  return `${encodeURIComponent(c.page)}.html?${p}`;
+}
+const carryOK = c => c && /^[\w-]+$/.test(c.page || "") && c.page !== META.id && (c.scenario ? /^[\w-]+$/.test(c.scenario) : c.params && typeof c.params === "object");
+function renderCarry(on){
+  let strip = $(".op-carry");
+  const out = on && on.carry ? on.carry.filter(carryOK) : [];
+  if (!CARRY && !out.length){ if (strip) strip.remove(); return; }
+  if (!strip){
+    strip = document.createElement("nav"); strip.className = "op-carry"; strip.setAttribute("aria-label", "Across pages");
+    const after = $(".op-case") || $(".op-alter") || $(".op-top");
+    if (after) after.after(strip); else document.body.prepend(strip);
+    strip.addEventListener("click", e => { if (e.target.closest("[data-carry-x]")){ CARRY = null; renderCarry(ALT && changed() ? activeScenario() : null); writeURL(true); } });
+  }
+  const c = CARRY, back = c ? `${encodeURIComponent(c.page)}.html?${new URLSearchParams({ level: state.level, ...(c.scenario ? { scenario: c.scenario } : {}) })}` : "";
+  const from = c ? `<p class="carry-from"><span class="carry-t"><span class="case-k">Carried over</span> from the <a href="${esc(back)}">${esc(casePage(c.page))}</a> page${c.title ? `: <b>${esc(c.title)}</b>` : ""}</span><button type="button" class="carry-x" data-carry-x aria-label="Close: carried over from ${esc(casePage(c.page))}">×</button></p>` : "";
+  const to = out.length ? `<div class="carry-to"><span class="case-k">${esc(levelText({ ms: "It reaches", college: "Also on" }))}</span>${out.map(x => `<a href="${esc(carryHref(on, x))}"><b>${esc(casePage(x.page))} →</b>${levelText(x) ? `<span>${esc(levelText(x))}</span>` : ""}</a>`).join("")}</div>` : "";
+  putHTML(strip, `<div class="wrap op-carry-in">${from}${to}</div>`);
 }
 const altCache = new WeakMap();
 const altVal = v => typeof v === "function" ? v() : levelText(v);
@@ -3463,6 +3513,7 @@ function renderAlter(){
     putHTML(panel, `<p class="alt-scen-h">Start from a ready-made case. It replaces your current changes.</p><div class="alt-scen-list">${scs.map(sc =>
       `<button type="button" data-alt-scen="${esc(sc.id)}" aria-pressed="${!!(on && on.id === sc.id)}"><b>${esc(sc.name)}</b><span>${esc(levelText(sc))}</span></button>`).join("")}</div>`);
   }
+  renderCarry(on);
   syncPredict(on);
 }
 /* the address bar carries the reading level, the hour and the changes, so a set-up can be shared */
@@ -3470,6 +3521,7 @@ function urlParams(){
   const p = new URLSearchParams({ level: state.level, hour: (Math.round(state.hour * 100) / 100).toString() });
   if (ALT && ALT.toParams) for (const [k, v] of Object.entries(ALT.toParams() || {})) if (v !== undefined && v !== null && v !== "") p.set(k, v);
   if (CASE) for (const [k, v] of Object.entries(caseParams(CASE, CASE.stop))) p.set(k, v);
+  if (CARRY) for (const [k, v] of Object.entries(carryParams(CARRY))) p.set(k, v);
   return p;
 }
 function writeURL(now){

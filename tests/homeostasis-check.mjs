@@ -12,6 +12,9 @@
        suppressed by it; 10 units of insulin given fasting bring a hypoglycaemia that
        glucagon (up about half again) corrects by five hours, and with the α-cells silent
        the nadir is lower, the time below 3.9 mmol/L longer and glucose still low at 5 h;
+       the same glucose into a vein releases a third less insulin than the drink and peaks
+       higher, the incretin slider at 0% gives exactly the intravenous answer, and turning
+       it up above normal lowers the peak;
      - the baroreflex: a healthy person standing loses under 5 mmHg and gains 8–20 bpm;
        with the reflex cut pressure falls by 15 mmHg or more with no rise in heart rate;
        a litre of fluid lost raises the heart rate further; a litre bled with no reflex
@@ -96,7 +99,7 @@ for (const scheme of ["light", "dark"]){
   /* the models, read straight from the page's own functions */
   const m = await page.evaluate(() => {
     const { gluRun, bpRun, tRun, DEFAULTS: D } = window.__homeo;
-    const g = p => { const r = gluRun({ ...D, ...p }); return { fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase }; };
+    const g = p => { const r = gluRun({ ...D, ...p }); return { fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, iauc: r.iauc, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase }; };
     const b = p => { const r = bpRun({ ...D, ...p }); return { base: r.base.map, baseHr: r.base.hr, map1: r.map1, hr1: r.hr1, min: r.min }; };
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
@@ -107,6 +110,7 @@ for (const scheme of ["light", "dark"]){
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
       gIns: g({ gchal: "insulin" }), gNoA: g({ gchal: "insulin", beta: 0, alpha: 0 }), gNone: g({ gchal: "insulin", dose: 0 }),
+      gIv: g({ gchal: "iv" }), gNoInc: g({ inc: 0 }), gHiInc: g({ inc: 150 }),
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
@@ -114,7 +118,7 @@ for (const scheme of ["light", "dark"]){
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -125,6 +129,10 @@ for (const scheme of ["light", "dark"]){
     `10 U of insulin fasting: glucose ${gIns.nadir.toFixed(1)} mmol/L at worst, glucagon up to ${gIns.npk.toFixed(1)} pmol/L, back to ${gIns.end.toFixed(1)} by 5 h`, `insulin injection: ${JSON.stringify(gIns)}`);
   check(gNoA.nadir < gIns.nadir - .8 && gNoA.low > gIns.low && gNoA.end < gIns.end - .8 && gNoA.npk < .01,
     `no glucagon: nadir ${gNoA.nadir.toFixed(1)} mmol/L, ${Math.round(gNoA.low)} min below 3.9 (against ${Math.round(gIns.low)}), still ${gNoA.end.toFixed(1)} at 5 h`, `no counter-regulation: ${JSON.stringify(gNoA)}`);
+  check(gIv.ipk < .75 * gH.ipk && gIv.iauc < gH.iauc && gIv.peak > gH.peak + .8 && gIv.g2 >= 7.8 && gIv.g2 < 11.1 && Math.abs(gIv.fast - gH.fast) < .05,
+    `the same glucose in a vein: peak insulin ${Math.round(gIv.ipk)} against ${Math.round(gH.ipk)} pmol/L, glucose ${gIv.peak.toFixed(1)} against ${gH.peak.toFixed(1)}, 2 h ${gIv.g2.toFixed(1)} mmol/L`, `intravenous glucose: ${JSON.stringify(gIv)}`);
+  check(Math.abs(gNoInc.ipk - gIv.ipk) < 1 && Math.abs(gNoInc.g2 - gIv.g2) < .02 && gHiInc.ipk > gH.ipk && gHiInc.peak < gH.peak,
+    `no incretin effect matches the vein (insulin ${Math.round(gNoInc.ipk)} pmol/L, 2 h ${gNoInc.g2.toFixed(1)}); at 150% the peak falls to ${gHiInc.peak.toFixed(1)} mmol/L`, `the incretin arm: ${JSON.stringify({ gNoInc, gHiInc })}`);
   check(bH.base - bH.map1 < 5 && bH.hr1 - bH.baseHr >= 8 && bH.hr1 - bH.baseHr <= 20, `healthy standing: pressure −${(bH.base - bH.map1).toFixed(1)} mmHg, heart rate +${Math.round(bH.hr1 - bH.baseHr)} bpm`, `healthy standing: ${JSON.stringify(bH)}`);
   check(bCut.base - bCut.map1 >= 15 && Math.abs(bCut.hr1 - bCut.baseHr) < 1, `reflex cut: pressure −${Math.round(bCut.base - bCut.map1)} mmHg, no rise in heart rate`, `reflex cut: ${JSON.stringify(bCut)}`);
   check(bDry.hr1 > bH.hr1 + 3, `a litre of fluid lost: heart rate ${Math.round(bDry.hr1)} vs ${Math.round(bH.hr1)} bpm on standing`, `fluid lost: ${JSON.stringify(bDry)}`);
@@ -170,7 +178,7 @@ for (const scheme of ["light", "dark"]){
 
   /* every control registers one change, and reset returns to healthy */
   await page.goto(base + "explore/homeostasis.html"); await page.waitForTimeout(900);
-  const ids = ["gMeal", "gDose", "gBeta", "gAlpha", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
+  const ids = ["gMeal", "gDose", "gInc", "gBeta", "gAlpha", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
   for (const id of ids){
     await page.evaluate(id => { const s = document.getElementById(id); s.value = s.value === s.min ? s.max : s.min; s.dispatchEvent(new Event("input", { bubbles: true })); }, id);
     await page.waitForTimeout(80);
@@ -178,10 +186,12 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`${id}: ${n} changes registered, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
-  await page.click(`#gSeg [data-v="insulin"]`); await page.waitForTimeout(80);
-  const ng = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
-  if (ng !== 1) fail(`the glucose challenge "insulin" registered ${ng} changes, not 1`);
-  await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  for (const v of ["iv", "insulin"]){
+    await page.click(`#gSeg [data-v="${v}"]`); await page.waitForTimeout(80);
+    const ng = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
+    if (ng !== 1) fail(`the glucose challenge "${v}" registered ${ng} changes, not 1`);
+    await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  }
   await page.evaluate(() => [...document.querySelectorAll("#bpSeg button")].find(b => /blood/.test(b.textContent)).click());
   await page.waitForTimeout(80);
   const chal = await page.evaluate(() => document.querySelectorAll(".alt-go").length);

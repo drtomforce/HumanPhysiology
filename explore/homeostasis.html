@@ -526,7 +526,7 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="mini"><svg id="gluLoop" data-export-name="The glucose loop" viewBox="0 0 640 170" role="img" aria-label="The glucose loop: β- and α-cells in the pancreas sense blood glucose and release insulin when it rises or glucagon when it falls; insulin makes muscle and fat take up glucose and the liver stop releasing it, while glucagon makes the liver release more, so glucose is pushed back either way. The arrows thicken with the signal at the moment shown"></svg></div>
-        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin and glucagon after a glucose drink or an insulin injection" height="520" aria-label="Five hours after the challenge: at the top, blood glucose in mmol/L with the fasting set point, the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; in the middle, plasma insulin in pmol/L; at the bottom, plasma glucagon in pmol/L. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
+        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin and glucagon after a glucose drink, an infusion or an insulin injection" height="520" aria-label="Five hours after the challenge (a glucose drink, the same glucose into a vein, or an insulin injection): at the top, blood glucose in mmol/L with the fasting set point, the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; in the middle, plasma insulin in pmol/L; at the bottom, plasma glucagon in pmol/L. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
         <div class="legend" id="gluLegend"></div>
       </div>
       <aside class="side">
@@ -750,10 +750,10 @@ canvas.trace{ display:block; width:100%; }
     "glucose": {
       "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose, pushed up and pushed down",
       "intro": {
-        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. Inject insulin and eat nothing and it goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Pick a challenge, then change how much insulin or glucagon the pancreas makes.",
-        "hs": "Two challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. Weaken either arm and see where glucose ends up.",
-        "college": "Two challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, and subcutaneous rapid-acting insulin given fasting. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all.",
-        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own."
+        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. The gut helps: as the sugar passes through it, it sends hormones ahead that tell the pancreas to answer harder. Put the same sugar straight into a vein and the gut is bypassed, so less insulin comes and the sugar climbs higher. Inject insulin and eat nothing and it all goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out.",
+        "hs": "Three challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. The same glucose into a vein delivers it just as fast but misses the gut, whose hormones (the incretins) normally make up most of the β-cell's answer, so insulin is lower and glucose goes higher. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. Weaken any arm and see where glucose ends up.",
+        "college": "Three challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, the same appearance rate given intravenously, and subcutaneous rapid-acting insulin given fasting. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. Glucose through the gut adds feedforward: GLP-1 and GIP potentiate the β-cell, and here they account for 60% of its answer to a rise, so the intravenous route (or a weak incretin effect, as in type 2 diabetes) gives much less insulin for the same glucose. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all.",
+        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm and an incretin arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. Incretin potentiation multiplies only the secretion above basal, saturating in the rate at which glucose appears from the gut and scaled so that the oral test is unchanged and the intravenous route keeps 40% of the β-cell's response: the incretin effect of Nauck et al. 1986, which is reduced in type 2 diabetes and is the target of GLP-1 receptor agonists and DPP-4 inhibitors. The intravenous challenge here is rate-matched, not isoglycaemic, so the measured difference in insulin understates the incretin effect, which is defined at equal glycaemia. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own."
       }
     },
     "pressure": {
@@ -926,6 +926,9 @@ canvas.trace{ display:block; width:100%; }
     "gSevere": { "title": "Severe hypoglycaemia", "ms": "Glucose fell to {nadir} mmol/L. Below about 3 the brain itself is short of fuel: confusion, slurred speech, and lower still a fit or a coma.", "college": "A nadir of {nadir} mmol/L: below 3.0 mmol/L is level 2 hypoglycaemia, with neuroglycopenia as cerebral glucose uptake becomes transport-limited; below about 2.2, seizure and coma." },
     "gCounter": { "title": "Nothing answered the fall", "ms": "Glucose went low and glucagon hardly rose, so nothing told the liver to release sugar. The low lasts much longer.", "college": "Hypoglycaemia without a glucagon response: the first line of defence is gone, as in long-standing type 1 diabetes (α-cell failure, often with a blunted adrenaline response too), so recovery depends on insulin wearing off." },
     "gRescue": { "title": "Counter-regulation answered", "ms": "Glucose went low, glucagon rose {gcg}× and the liver poured sugar back out: by five hours glucose is back to {end} mmol/L.", "college": "Glucagon rose {gcg}× basal and hepatic glucose output recovered, bringing glucose to {end} mmol/L by five hours: the loop corrects a fall as well as a rise, with adrenaline, cortisol and growth hormone behind it." },
+    "gIv": { "title": "The incretin effect, missing", "ms": "The same glucose, but straight into a vein: the pancreas releases {ipk} pmol/L of insulin at its peak instead of {oipk}, {pct}% less, because nothing came through the gut to warn it. Two hours on, glucose is {g2} instead of {og2} mmol/L.", "college": "Rate-matched intravenous glucose: peak insulin {ipk} pmol/L against {oipk} by mouth ({pct}% less), with 2-hour glucose {g2} against {og2} mmol/L. The missing GLP-1 and GIP are the incretin effect; because this infusion is rate-matched rather than isoglycaemic, the higher glucose drives some insulin back, so the gap understates it." },
+    "gIncLow": { "title": "A weak incretin effect", "ms": "The gut's hormones are at {inc}% of normal, so the pancreas gets less warning that food is coming: less insulin early, and glucose at two hours is {g2} mmol/L.", "college": "Incretin potentiation at {inc}%: the early insulin response is blunted and 2-hour glucose is {g2} mmol/L. A reduced incretin effect is a consistent finding in type 2 diabetes (Nauck et al. 1986), partly a consequence of the hyperglycaemia itself." },
+    "gIncHigh": { "title": "The incretin effect, turned up", "ms": "The gut's hormones are at {inc}% of normal: this is roughly what a GLP-1 drug does, and glucose peaks lower.", "college": "Incretin potentiation at {inc}%: the pattern of a GLP-1 receptor agonist or DPP-4 inhibitor (glucose-dependent potentiation, so it does not act below basal and does not by itself cause hypoglycaemia)." },
     "gUrine": { "title": "Glucose in the urine", "ms": "Glucose is above what the kidneys can take back, so some spills into the urine, taking water with it.", "college": "Plasma glucose above the renal threshold (about 10 mmol/L) saturates SGLT2 and SGLT1 in the proximal tubule: glycosuria and an osmotic diuresis." },
     "pOh": { "title": "Orthostatic hypotension", "ms": "Blood pressure falls a lot on standing and stays down: dizziness, and maybe a faint.", "college": "A sustained fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing (Freeman et al. 2011); here, mean pressure down by 13 mmHg or more." },
     "pTachy": { "title": "A big rise in heart rate", "ms": "The heart speeds up a lot to hold the pressure: a sign the blood volume is low.", "college": "Heart rate up by 30 beats a minute or more on standing: with a held pressure this is the pattern of hypovolaemia (or of postural tachycardia syndrome, where the volume is normal)." },
@@ -987,6 +990,30 @@ canvas.trace{ display:block; width:100%; }
       "sources": ["guyton14", "who2006"], "leadsTo": []
     },
     {
+      "id": "homeo-incretin", "scenario": "noinc",
+      "title": { "ms": "Why a drink beats a drip", "college": "Oral against intravenous glucose: the incretin effect" },
+      "background": ["loop", "glucose"],
+      "setting": {
+        "ms": "A volunteer has a glucose test twice. The first time she drinks 75 g of glucose. The second time the same glucose goes straight into a vein, at the same speed, so just as much reaches her blood just as fast \u2014 but her gut never sees it.",
+        "college": "A healthy volunteer receives 75 g of glucose orally, and on another day the same glucose intravenously at a matched appearance rate, so systemic glucose delivery is identical and only the passage through the gut differs."
+      },
+      "ask": { "ms": "How does the second test differ from the first?", "college": "How do the insulin and glucose responses differ between the two routes?" },
+      "hypotheses": [
+        { "id": "same", "text": { "ms": "No difference: the same glucose, the same insulin", "college": "Identical: the \u03b2-cell answers glucose, however it arrives" },
+          "reconcile": { "ms": "The glucose is the same, but the pancreas answers it much more weakly: look at Peak insulin and Insulin over 5 h. Most of the answer to a drink comes from hormones the gut sends ahead.", "college": "The \u03b2-cell does not answer glucose alone. With no glucose through the gut there is no GLP-1 or GIP: Peak insulin \u25bc and Insulin over 5 h \u25bc, which is the incretin effect." } },
+        { "id": "less", "text": { "ms": "Much less insulin, so glucose climbs higher", "college": "A smaller insulin response and higher glucose" },
+          "reconcile": { "ms": "Yes. Swallowed glucose makes the gut release hormones (GLP-1 and GIP) that tell the pancreas to answer hard before glucose has risen much. Into a vein that warning is missing, so insulin peaks near 184 instead of 267 pmol/L and glucose at two hours is about 8.2 instead of 6.7 mmol/L: enough to look like impaired glucose tolerance.", "college": "Yes. Oral glucose releases GLP-1 and GIP, which potentiate the \u03b2-cell: here they are worth 60% of its response to a rise. Without them peak insulin falls from about 267 to 184 pmol/L and 2-hour glucose rises from 6.7 to 8.2 mmol/L, into the impaired-tolerance range (WHO 2006), even though the glucose entering the blood is the same." } },
+        { "id": "insulin", "text": { "ms": "More insulin, because the glucose goes higher", "college": "More insulin, driven by the higher glycaemia" },
+          "reconcile": { "ms": "The higher glucose does push the pancreas to make some insulin back, but nowhere near enough to make up for the missing gut hormones: Peak insulin is still lower, not higher.", "college": "The rise in glycaemia does recruit some secretion, which is why a rate-matched (rather than isoglycaemic) infusion understates the incretin effect; but Peak insulin \u25bc overall." } },
+        { "id": "glucose", "text": { "ms": "Less insulin, but the same glucose, because it wasn't needed", "college": "Less insulin with unchanged glucose: the insulin was surplus" },
+          "reconcile": { "ms": "If the extra insulin did nothing, glucose would look the same either way. It doesn't: watch Peak glucose and Glucose at 2 h both go up.", "college": "The early insulin is what suppresses hepatic glucose output and drives uptake, so removing it is not neutral: Peak glucose \u25b2 and Glucose at 2 h \u25b2." } }
+      ],
+      "correct": "less",
+      "watch": ["gIns", "gIauc", "gPeak", "g2h"], "expect": { "gIns": "down", "gIauc": "down", "gPeak": "up", "g2h": "up" },
+      "deeper": "The incretin effect is the difference between the insulin released after oral glucose and after the same glucose given intravenously, and in healthy people it accounts for most of the response; it is reduced in type 2 diabetes, the finding of Nauck et al. 1986. GLP-1 comes from L-cells in the ileum and colon, GIP from K-cells in the duodenum and jejunum, and both are broken down within minutes by DPP-4, which is why GLP-1 receptor agonists (resistant to DPP-4) and DPP-4 inhibitors work. Their potentiation is glucose-dependent, so they do not drive insulin when glucose is low and so do not by themselves cause hypoglycaemia. In this model incretins multiply only the secretion above basal and are worth 60% of the \u03b2-cell's answer to a rise, and the infusion is rate-matched rather than isoglycaemic, so the gap it shows is smaller than the true incretin effect.",
+      "sources": ["nauck1986", "guyton14", "who2006"], "leadsTo": []
+    },
+    {
       "id": "homeo-stand", "scenario": "autonomic",
       "title": { "ms": "Dizzy every time he stands up", "college": "Light-headed on standing, with a heart rate that doesn't budge" },
       "background": ["loop", "pressure"],
@@ -1043,6 +1070,8 @@ canvas.trace{ display:block; width:100%; }
       { "id": "t1", "name": "Type 1 diabetes, untreated", "params": { "beta": 0 }, "ms": "No insulin at all: the glucose loop's control centre is gone.", "college": "Absolute insulin deficiency: no β-cell output, so glucose finds a new steady state set by the kidneys." },
       { "id": "insulin", "name": "Insulin taken, meal missed", "params": { "gchal": "insulin" }, "ms": "Ten units of insulin before a meal that never came.", "college": "10 U of rapid-acting insulin given fasting: counter-regulation is intact, so the hypoglycaemia is corrected." },
       { "id": "nocounter", "name": "Type 1 for 20 years, insulin and no food", "params": { "gchal": "insulin", "beta": 0, "alpha": 0 }, "ms": "No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either. Then ten units of insulin with nothing to eat.", "college": "Long-standing type 1 diabetes: no endogenous insulin and no glucagon response to hypoglycaemia (α-cell failure), then 10 U of insulin fasting: the low is deeper and far longer." },
+      { "id": "noinc", "name": "A drink with no incretin effect", "params": { "inc": 0 }, "ms": "The drink is swallowed as usual, but the gut's hormones don't reach the pancreas: the same as putting the glucose straight into a vein.", "college": "Oral glucose with incretin potentiation abolished: arithmetically identical to the rate-matched intravenous route, but the healthy reference still drinks, so the tags show what the incretins were worth." },
+      { "id": "iv", "name": "The same glucose into a vein", "params": { "gchal": "iv" }, "ms": "The same 75 g of glucose, but straight into a vein instead of swallowed: the gut never sees it.", "college": "Rate-matched intravenous glucose: the incretin arm is silent, so the β-cell works on glucose alone." },
       { "id": "t2", "name": "Type 2 diabetes", "params": { "beta": 60, "sens": 40 }, "ms": "The body listens poorly to insulin and the pancreas can't make enough extra.", "college": "Insulin resistance (40% sensitivity) with β-cell failure (60% secretion): the loop is weak at both ends." },
       { "id": "autonomic", "name": "Autonomic failure", "params": { "reflex": 0 }, "ms": "The nerves from the brainstem to the heart and vessels don't work: standing up drops the pressure.", "college": "The baroreflex's efferent limb is cut (as in Parkinson's disease or diabetic neuropathy): neurogenic orthostatic hypotension." },
       { "id": "dehydrated", "name": "Short of a litre", "params": { "short": 1000 }, "ms": "A day of diarrhoea or not drinking: a litre less fluid in the blood and around the cells.", "college": "A litre of extracellular fluid lost (diarrhoea, vomiting, sweat without drinking): about a quarter of it from the plasma, so a faster pulse on standing and a hotter run." },
@@ -1064,6 +1093,7 @@ canvas.trace{ display:block; width:100%; }
       "loopGchal": { "ms": "The glucose loop's disturbance is now: {gchal}.", "college": "Disturbance for the glucose loop: {gchal}." },
       "loopDose": { "ms": "{dose} units of insulin injected with nothing to eat: the disturbance now pushes glucose down, not up.", "college": "Exogenous rapid-acting insulin, {dose} U subcutaneously in the fasting state: a downward disturbance, so the loop's defending arm (glucagon) is what you are testing." },
       "loopAlpha": { "ms": "You changed the glucose loop's other control centre: the α-cells make {alpha}% of the normal glucagon, so less is there to raise glucose when it falls.", "college": "α-cell capacity at {alpha}%: glucagon is half of basal hepatic glucose output in this model and the first defence against hypoglycaemia, so fasting glucose falls a little and a fall is corrected more slowly." },
+      "loopInc": { "ms": "You changed what the gut tells the pancreas: incretins at {inc}% of normal. They are feedforward, not feedback: they warn the β-cell before glucose has risen much.", "college": "Incretin potentiation at {inc}%: a feedforward input to the β-cell, worth 60% of its response to a rise in this model, so the whole loop's apparent gain falls with it." },
       "loopBeta": { "ms": "You changed the glucose loop's sensor and control centre: the β-cells make {beta}% of the normal insulin.", "college": "Sensor and integrator (the β-cell) at {beta}% of normal secretion: the loop's gain falls with it." },
       "loopSens": { "ms": "You changed the glucose loop's effectors: muscle, fat and liver respond to insulin at {sens}% of normal.", "college": "Effector gain: insulin sensitivity at {sens}% (insulin resistance). The β-cell partly compensates by secreting more." },
       "loopChal": { "ms": "The pressure loop's disturbance is losing a litre of blood instead of standing up.", "college": "Disturbance: a litre of haemorrhage over 30 s instead of orthostatic pooling." },
@@ -1129,6 +1159,9 @@ canvas.trace{ display:block; width:100%; }
  "counter-regulation": { "def": "Everything the body does to stop a falling blood glucose: glucagon first, then adrenaline, cortisol and growth hormone.", "match": ["counter-regulation", "counter-regulatory"] },
  "hypoglycaemia": { "def": "A blood glucose below about 3.9 mmol/L: low enough that the body defends itself, and below 3 low enough to affect the brain.", "match": ["hypoglycaemia", "hypoglycaemic", "a hypo"] },
  "insulin resistance": { "def": "When muscle, fat and liver respond less than normal to insulin, so more insulin is needed for the same effect.", "match": ["insulin resistance", "insulin sensitivity"] },
+ "incretin": { "def": "A hormone released by the gut as food passes through it (GLP-1 and GIP) that makes the pancreas release more insulin than the same glucose would in a vein.", "match": ["incretin", "incretins"] },
+ "incretin effect": { "def": "The extra insulin released after glucose is swallowed rather than infused: in healthy people most of the β-cell's answer to a rise in glucose.", "match": ["incretin effect"] },
+ "feedforward": { "def": "A response made before the variable has changed, from a warning that it is about to: the gut's incretins, or a faster heart at the start of a run.", "match": ["feedforward"] },
  "renal threshold": { "def": "The blood glucose (about 10 mmol/L) above which the kidneys can't reabsorb all the filtered glucose, so it appears in the urine.", "match": ["renal threshold"] },
  "glycosuria": { "def": "Glucose in the urine.", "match": ["glycosuria"] },
  "osmotic diuresis": { "def": "Extra urine caused by a solute such as glucose that stays in the tubule and holds water with it.", "match": ["osmotic diuresis"] },
@@ -3176,7 +3209,7 @@ const sgn = x => x < 0 ? "−" + f1(-x) : f1(x);
 /* the reader's settings. The challenges (meal, chal, amb, work, wchal, achal, cchal) are the loops' disturbances:
    the healthy reference faces the same challenge, so the dashed lines show what a healthy
    loop does with it, and the ▲/▼ tags show only what the broken parts change. */
-const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, beta: 100, sens: 100, alpha: 100, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
+const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, beta: 100, sens: 100, alpha: 100, inc: 100, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
   wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0,
   achal: "acid", chemo: 100, lung: 100, akid: 100,
   cchal: "low", pth: 100, cset: 1.2, vitd: 75, ckid: 100 };
@@ -3203,7 +3236,15 @@ const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k,
    glucagon factor: half of hepatic output is glucagon-independent, half proportional to
    glucagon, so no glucagon at all leaves half and twice the glucagon gives one and a half.
    β-cell secretion is a Hill curve (half-maximal at 9 mmol/L, n = 4) scaled so basal insulin
-   is 60 pmol/L at 5 mmol/L. α-cell secretion is the mirror image: a falling sigmoid in
+   is 60 pmol/L at 5 mmol/L. Only the part above basal is potentiated by the incretins: glucose
+   arriving through the gut releases GLP-1 and GIP, which multiply the β-cell's answer to a rise
+   in glucose by M0 + (1 − M0)·inc·sig, where M0 = 0.4, so that at a normal incretin effect the
+   response is what it has always been and without incretins only 40% of it remains (the incretin
+   effect accounts for 50–70% of the insulin released after oral glucose: Nauck et al. 1986). sig
+   saturates in the rate at which glucose appears from the gut (Michaelis–Menten, half-maximal at
+   a quarter of the 75 g drink's peak rate, scaled to 1 at that peak), so a smaller drink or a
+   slower one recruits less. Nothing arrives from the gut in the other two challenges, so there
+   the β-cell works on glucose alone. α-cell secretion is the mirror image: a falling sigmoid in
    glucose (half-maximal near 3.6 mmol/L, n = 5) with a floor of a quarter, because glucose
    alone cannot switch the α-cell off, times an insulin brake (1 + AI)/(1 + AI·min(X, 2)):
    insulin restrains the α-cell, but the restraint saturates, which is why glucagon can still
@@ -3214,29 +3255,41 @@ const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k,
    11) urine takes GFR·(G − 10) with GFR 0.12 L/min.
    The drink: 75 g = 416 mmol, 70% reaching the systemic blood (the rest taken up on
    first pass through the gut and liver), absorbed as a gamma curve peaking at 50 min.
+   The vein: the same glucose at the same rate straight into the blood, so the glucose entering
+   the circulation is identical to the drink's and only the incretins are missing. This is not
+   the isoglycaemic infusion of the real experiment, which holds the two glucose curves equal;
+   here glucose is left free to rise, which is what makes the point visible on the chart.
    The injection: rapid-acting insulin under the skin, 1 U = 6 nmol, 80% reaching the blood
    over a gamma curve peaking at 45 min, in a distribution volume of 8 L (~0.11 L/kg).
    Calibrated so a healthy adult peaks near 8 mmol/L and is below 7.8 at 2 h; insulin
    resistance alone gives impaired tolerance, and resistance with β-cell failure the
    diabetes range (WHO 2006 cut-offs); 10 U of insulin with no food reaches about
-   2.4 mmol/L and recovers, and without glucagon reaches 1.0 and is still low five hours on.
+   2.4 mmol/L and recovers, and without glucagon reaches 1.3 and is still low five hours on;
+   the same glucose given into a vein peaks at 9.4 instead of 8.1 mmol/L with a peak insulin
+   of 184 instead of 267 pmol/L.
    Values are typical and simplified for teaching.
    ========================================================================= */
 const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.5, XS: 8, K: 9, NH: 4, KI: .12, TX: 10,
   KN: .14, TN: 12, KA: 3.6, NA: 5, AMIN: .25, AI: 1, XM: 2, GF0: .5, CR: .8, CR1: 3.9, CR0: 2.6,
-  GFR: .12, THR: 10, F: .7, TAU: 50, VI: 8, FI: .8, TAUI: 45, UNIT: 6000, HYPO: 3.9, T0: -30, T1: 300, DT: .5 };
+  GFR: .12, THR: 10, F: .7, TAU: 50, VI: 8, FI: .8, TAUI: 45, UNIT: 6000, HYPO: 3.9, M0: .4, KS: .25, T0: -30, T1: 300, DT: .5 };
 const hill = G => Math.pow(G, GL.NH) / (Math.pow(G, GL.NH) + Math.pow(GL.K, GL.NH));
-const SMAX = GL.IB * GL.KI / hill(GL.GB);
-const GLAB = { drink: "A glucose drink", insulin: "An insulin injection, no food" };
+const HB = hill(GL.GB);                                                                  /* the basal point of the β-cell curve */
+const SMAX = GL.IB * GL.KI / HB;
+GL.RA0 = 75 / 180 * 1000 * GL.F * (1 / (GL.TAU * Math.E));                               /* the 75 g drink's peak appearance rate */
+const incSig = ra => (1 + GL.KS) * (ra / GL.RA0) / (ra / GL.RA0 + GL.KS);                /* the incretin signal, saturating in it */
+const GLAB = { drink: "A glucose drink", iv: "The same glucose into a vein", insulin: "An insulin injection, no food" };
 const alphaG = G => GL.AMIN + (1 - GL.AMIN) / (1 + Math.pow(G / GL.KA, GL.NA));          /* glucose switches the α-cell off */
 const alphaI = X => (1 + GL.AI) / (1 + GL.AI * Math.min(X, GL.XM));                      /* insulin's brake on it, saturating */
 const NMAX = GL.NB * GL.KN / (alphaG(GL.GB) * alphaI(1));
+const gNoun = k => k === "insulin" ? "injection" : k === "iv" ? "infusion" : "drink";
 const gluFac = n => GL.GF0 + (1 - GL.GF0) * n;                                           /* glucagon's share of hepatic output */
 function gluRun(p, open){
-  const sens = p.sens / 100, beta = p.beta / 100, alpha = p.alpha / 100, dt = GL.DT;
-  let G = GL.GB, I = GL.IB, X = 1, N = GL.NB, NX = GL.NB, urine = 0, Ifast = 0, Nfast = 0;
-  const step = (ra, inj, fix) => {
-    const sec = fix ? Ifast * GL.KI : beta * SMAX * hill(G);
+  const sens = p.sens / 100, beta = p.beta / 100, alpha = p.alpha / 100, inc = p.inc / 100, dt = GL.DT;
+  let G = GL.GB, I = GL.IB, X = 1, N = GL.NB, NX = GL.NB, urine = 0, Ifast = 0, Nfast = 0, iauc = 0;
+  const step = (ra, inj, gut, fix) => {
+    /* the incretins potentiate only the β-cell's answer to a rise, so basal insulin is untouched */
+    const m = GL.M0 + (1 - GL.M0) * Math.min(1.5, inc * gut * incSig(ra)), d = hill(G) - HB;
+    const sec = fix ? Ifast * GL.KI : beta * SMAX * (HB + (d > 0 ? d * m : d));
     I += dt * (sec - GL.KI * I + inj);
     X += dt * (I / GL.IB - X) / GL.TX;
     N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X)) - GL.KN * N);
@@ -3249,22 +3302,22 @@ function gluRun(p, open){
     G = Math.max(.5, G + dt * (egp + ra - uii - uid - ren) / GL.V);
     return ren;
   };
-  for (let t = 0; t < 2880; t += dt) step(0, 0);           /* two days fasting: the loop's own steady state */
+  for (let t = 0; t < 2880; t += dt) step(0, 0, 0);        /* two days fasting: the loop's own steady state */
   const fast = G; Ifast = I; Nfast = N;
-  const shot = p.gchal === "insulin";
+  const shot = p.gchal === "insulin", gut = p.gchal === "drink" ? 1 : 0;
   const D = (shot ? 0 : p.meal) / 180 * 1000, dose = shot ? p.dose : 0, pts = [];
   let low = 0;
   for (let t = GL.T0; t <= GL.T1 + 1e-9; t += dt){
     const ra = !shot && t > 0 ? D * GL.F * (t / (GL.TAU * GL.TAU)) * Math.exp(-t / GL.TAU) : 0;
     const inj = shot && t > 0 ? dose * GL.UNIT * GL.FI / GL.VI * (t / (GL.TAUI * GL.TAUI)) * Math.exp(-t / GL.TAUI) : 0;
     if (Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0) pts.push({ t: Math.round(t), G, I, X, N });
-    const ren = step(ra, inj, open);
-    if (t >= 0){ urine += ren * dt; if (G < GL.HYPO) low += dt; }
+    const ren = step(ra, inj, gut, open);
+    if (t >= 0){ urine += ren * dt; if (G < GL.HYPO) low += dt; iauc += (I - Ifast) * dt; }
   }
   const at = m => pts.find(o => o.t === m) || pts[pts.length - 1];
   const after = pts.filter(o => o.t >= 0);
   const peak = Math.max(...pts.map(o => o.G)), nadir = Math.min(...after.map(o => o.G));
-  return { pts, fast, peak, nadir, low, nbase: Nfast, g2: at(120).G, end: at(GL.T1).G,
+  return { pts, fast, peak, nadir, low, nbase: Nfast, g2: at(120).G, end: at(GL.T1).G, iauc: iauc / 1000,
     ipk: Math.max(...pts.map(o => o.I)), npk: Math.max(...pts.map(o => o.N)), urine: urine * .18 };   /* mmol → g */
 }
 
@@ -3583,6 +3636,8 @@ const Sim = {};
 function recompute(){
   const R = refOf(P);
   Sim.g = gluRun(P); Sim.g0 = gluRun(R); Sim.gO = gluRun(P, true);
+  /* the same person given the same glucose by mouth: what the incretins are worth to them */
+  Sim.gOral = P.gchal === "iv" ? gluRun({ ...P, gchal: "drink" }) : null;
   Sim.b = bpRun(P); Sim.b0 = bpRun(R); Sim.bO = bpRun(P, true);
   Sim.t = tRun(P); Sim.t0 = tRun(R); Sim.tO = tRun(P, true);
   /* the glucose loop's gain on the challenge's own direction: the peak after a drink,
@@ -3801,8 +3856,8 @@ function drawGlu(){
   const ser = (pts, k) => pts.map(o => [o.t, o[k]]);
   const on = shot ? P.dose > 0 : P.meal > 0;
   chart(gC, {
-    x: { min: GL.T0, max: GL.T1, ticks: [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : shot ? "shot" : "drink", label: shot ? "hours after the injection" : "hours after the drink" },
-    mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : `${P.meal} g glucose` } : null, head,
+    x: { min: GL.T0, max: GL.T1, ticks: [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : gNoun(P.gchal), label: `hours after the ${gNoun(P.gchal)}` },
+    mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : P.gchal === "iv" ? `${P.meal} g glucose, in a vein` : `${P.meal} g glucose` } : null, head,
     panels: [
       { h: 1.4, min: 0, max: top, unit: "Glucose (mmol/L)", ticks: [0, 4, 8, 12, 16, 20, 24, 28, 32].filter(t => t <= top),
         lines: [{ y: 11.1, col: "--warn", label: "11.1 · diabetes at 2 h" }, { y: GL.HYPO, col: "--warn", label: "3.9 · hypoglycaemia" }],
@@ -3933,7 +3988,7 @@ function drawC(){
 }
 function miniAt(){
   const g = idxAt(Sim.g.pts, PLAY.g), b = idxAt(Sim.b.pts, PLAY.b), t = idxAt(Sim.t.pts, PLAY.t);
-  const gWord = P.gchal === "insulin" ? "the injection" : "the drink";
+  const gWord = "the " + gNoun(P.gchal);
   const gt = g.t < 0 ? `${-g.t} min before ${gWord}` : `${Math.floor(g.t / 60)} h ${String(g.t % 60).padStart(2, "0")} min after ${gWord}`;
   const gErr = clamp(Math.max((g.G - GL.GB) / 5, (GL.GB - g.G) / 2.5));
   setMini(gMini, [gErr, gErr, clamp(Math.max((g.I - 30) / 400, (g.N - GL.NB) / 15)), clamp(Math.max((g.X - .5) / 5, (g.N / GL.NB - 1) / 1))],
@@ -3968,9 +4023,10 @@ const loopLab = $("#loopLab");
 loopLab.addEventListener("click", () => { V.labels = !V.labels; loopLab.setAttribute("aria-pressed", String(V.labels)); loopFig.classList.toggle("hide-labels", !V.labels); });
 
 const S = {};
-const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["insulin", "An insulin injection"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
+const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["iv", "The same, in a vein"], ["insulin", "An insulin injection"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
 S.meal = slider($("#gluSliders"), { id: "gMeal", label: "Glucose drink", min: 0, max: 150, step: 5, value: P.meal, ends: ["None", "150 g"] });
 S.dose = slider($("#gluSliders"), { id: "gDose", label: "Insulin injected, with no food", min: 0, max: 30, step: 1, value: P.dose, ends: ["None", "30 units"] });
+S.inc = slider($("#gluSliders"), { id: "gInc", label: "Incretin effect from the gut", min: 0, max: 150, step: 10, value: P.inc, ends: ["None", "Half again"] });
 S.beta = slider($("#gluSliders"), { id: "gBeta", label: "Insulin the β-cells can make", min: 0, max: 150, step: 10, value: P.beta, ends: ["None (type 1)", "Half again"] });
 S.alpha = slider($("#gluSliders"), { id: "gAlpha", label: "Glucagon the α-cells can make", min: 0, max: 150, step: 10, value: P.alpha, ends: ["None", "Half again"] });
 S.sens = slider($("#gluSliders"), { id: "gSens", label: "Insulin sensitivity of muscle, fat and liver", min: 20, max: 150, step: 10, value: P.sens, ends: ["A fifth", "Half again"] });
@@ -3999,7 +4055,7 @@ S.vitd = slider($("#cSliders"), { id: "cVitd", label: "Vitamin D in the blood, 2
 S.ckid = slider($("#cSliders"), { id: "cKid", label: "Kidney function", min: 15, max: 100, step: 5, value: P.ckid, ends: ["15% (kidney failure)", "Normal"] });
 for (const [k, s] of Object.entries(S)) s.addEventListener("input", () => { P[k] = k === "set" ? Math.round(+s.value * 10) / 10 : k === "cset" ? Math.round(+s.value * 100) / 100 : +s.value; changed(); });
 const OUT = {
-  meal: v => v ? v + " g" : "none", dose: v => v ? v + " U" : "none", beta: v => v + "%", alpha: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
+  meal: v => v ? v + " g" : "none", dose: v => v ? v + " U" : "none", inc: v => v + "%", beta: v => v + "%", alpha: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
   amb: v => v + " °C", work: v => v ? v + " W" : "rest", set: v => f1(v) + " °C", sweat: v => v + "%",
   adh: v => v + "%", renal: v => v + "%", thirst: v => v + "%", aldo: v => v + "%", ext: v => v ? v + " pg/mL" : "none",
   chemo: v => v + "%", lung: v => v + "%", akid: v => v + "%",
@@ -4010,10 +4066,12 @@ function syncUI(){
   /* only the slider the chosen glucose challenge uses */
   S.meal.closest(".sl").hidden = P.gchal === "insulin";
   S.dose.closest(".sl").hidden = P.gchal !== "insulin";
+  S.inc.closest(".sl").hidden = P.gchal !== "drink";   /* nothing comes through the gut in the other two */
+  $(`label[for="gMeal"]`).firstChild.nodeValue = P.gchal === "iv" ? "Glucose into a vein" : "Glucose drink";
   gSeg.set(P.gchal); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
 }
 readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gNadir", "Lowest glucose"], ["gLow", "Time below 3.9"],
-  ["gIns", "Peak insulin"], ["gGcg", "Peak glucagon"], ["gEnd", "Glucose at 5 h"], ["gUrine", "Glucose in urine"], ["gGain", "Loop gain"]]);
+  ["gIns", "Peak insulin"], ["gIauc", "Insulin over 5 h"], ["gGcg", "Peak glucagon"], ["gEnd", "Glucose at 5 h"], ["gUrine", "Glucose in urine"], ["gGain", "Loop gain"]]);
 readouts("#bpRO", [["pBase", "Pressure lying down"], ["pMin", "Lowest pressure"], ["p1", "Pressure at 1 min"], ["pHr", "Heart rate at 1 min"], ["pSv", "Stroke volume, 1 min"], ["pGain", "Loop gain"]]);
 readouts("#wRO", [["wNa0", "Sodium before"], ["wNa8", "Sodium 8 h on"], ["wAdh", "ADH 2 h on"], ["wUosm", "Urine 2 h on"], ["wUrine", "Urine passed"], ["wDrunk", "Water drunk"], ["wPv", "Plasma volume, 8 h"], ["wGain", "Loop gain"]]);
 readouts("#aRO", [["aPh0", "pH before"], ["aCo0", "PaCO₂ before"], ["aBic0", "HCO₃⁻ before"], ["aPh1", "pH 24 h on"], ["aCo1", "PaCO₂ 24 h on"], ["aPo2", "PaO₂ 24 h on"], ["aPh3", "pH 3 days on"], ["aBic3", "HCO₃⁻ 3 days on"], ["aNae", "Acid passed, day 3"], ["aGain", "Loop gain"]]);
@@ -4036,7 +4094,7 @@ function renderAll(){
   const D = O.delta, g = Sim.g, g0 = Sim.g0, b = Sim.b, b0 = Sim.b0, t = Sim.t, t0 = Sim.t0;
   ro("gFast", f1(g.fast), "mmol/L", D(g.fast, g0.fast, 1)); ro("gPeak", f1(g.peak), "mmol/L", D(g.peak, g0.peak, 1)); ro("g2h", f1(g.g2), "mmol/L", D(g.g2, g0.g2, 1));
   ro("gNadir", f1(g.nadir), "mmol/L", D(g.nadir, g0.nadir, 1)); ro("gLow", g.low ? f0(g.low) : "none", g.low ? "min" : "", D(g.low, g0.low));
-  ro("gIns", f0(g.ipk), "pmol/L", D(g.ipk, g0.ipk)); ro("gGcg", f1(g.npk), "pmol/L", D(g.npk, g0.npk, 1));
+  ro("gIns", f0(g.ipk), "pmol/L", D(g.ipk, g0.ipk)); ro("gIauc", f1(Math.max(0, g.iauc)), "nmol·min/L", D(g.iauc, g0.iauc, 1)); ro("gGcg", f1(g.npk), "pmol/L", D(g.npk, g0.npk, 1));
   ro("gEnd", f1(g.end), "mmol/L", D(g.end, g0.end, 1)); ro("gUrine", f0(g.urine), "g", D(g.urine, g0.urine));
   ro("gGain", Sim.gGain == null ? "–" : sgn(Sim.gGain), "", Sim.gGain != null && Sim.gGain0 != null ? D(Sim.gGain, Sim.gGain0, 1) : "");
   ro("pBase", f0(b.base.map), "mmHg", D(b.base.map, b0.base.map)); ro("pMin", f0(b.min), "mmHg", D(b.min, b0.min)); ro("p1", f0(b.map1), "mmHg", D(b.map1, b0.map1));
@@ -4046,7 +4104,7 @@ function renderAll(){
   ro("tSweat", f1(t.end.sw * 3.6 / 2430), "L/h", D(t.end.sw * 3.6 / 2430, t0.end.sw * 3.6 / 2430, 1)); ro("tShiv", f0(t.shMax), "W", D(t.shMax, t0.shMax));
   ro("tSkin", f0(100 * t.end.vaso), "%", D(100 * t.end.vaso, 100 * t0.end.vaso)); ro("tGain", Sim.tGain == null ? "–" : sgn(Sim.tGain), "", Sim.tGain != null && Sim.tGain0 != null ? D(Sim.tGain, Sim.tGain0, 1) : "");
   O.setStat("glu2h", f1(g.g2), D(g.g2, g0.g2, 1) ? `healthy ${f1(g0.g2)}`
-    : P.gchal === "insulin" ? `${P.dose} U of insulin` : P.meal === 75 ? "75 g drink" : `${P.meal} g drink`);
+    : P.gchal === "insulin" ? `${P.dose} U of insulin` : `${P.meal} g ${gNoun(P.gchal)}`);
   O.setStat("map1", f0(b.map1), D(b.map1, b0.map1) ? `healthy ${f0(b0.map1)}` : P.chal === "stand" ? "after standing" : "after a litre lost");
   O.setStat("core1", f1(t.end.T), D(t.end.T, t0.end.T, 1) ? `healthy ${f1(t0.end.T)}` : P.work ? "in the run" : "at rest");
   const w = Sim.w, w0 = Sim.w0;
@@ -4057,11 +4115,15 @@ function renderAll(){
   ro("wGain", Sim.wGain == null ? "–" : sgn(Sim.wGain), "", Sim.wGain != null && Sim.wGain0 != null ? D(Sim.wGain, Sim.wGain0, 1) : "");
   O.setStat("na8", f0(w.end.na), D(w.end.na, w0.end.na) ? `healthy ${f0(w0.end.na)}` : WLAB[P.wchal].toLowerCase());
   /* messages */
-  const gm = [], shot = P.gchal === "insulin";
-  if (g.fast >= 7 || (!shot && g.g2 >= 11.1)) gm.push(alertBox("warn", "gDm"));
-  else if (!shot){ if (g.fast >= 6.1) gm.push(alertBox("warn", "gIfg")); if (g.g2 >= 7.8) gm.push(alertBox("warn", "gIgt")); }
+  /* the 2-hour cut-offs are defined for the oral test, so they are not applied to an infusion */
+  const gm = [], shot = P.gchal === "insulin", oral = P.gchal === "drink";
+  if (g.fast >= 7 || (oral && g.g2 >= 11.1)) gm.push(alertBox("warn", "gDm"));
+  else if (!shot){ if (g.fast >= 6.1) gm.push(alertBox("warn", "gIfg")); if (oral && g.g2 >= 7.8) gm.push(alertBox("warn", "gIgt")); }
   if (g.nadir < 3) gm.push(alertBox("warn", "gSevere", { nadir: f1(g.nadir) }));
   else if (g.nadir < GL.HYPO) gm.push(alertBox("warn", "gHypo", { nadir: f1(g.nadir) }));
+  if (Sim.gOral) gm.push(alertBox("", "gIv", { ipk: f0(g.ipk), oipk: f0(Sim.gOral.ipk), pct: f0(100 * (1 - g.ipk / Sim.gOral.ipk)), g2: f1(g.g2), og2: f1(Sim.gOral.g2) }));
+  if (P.gchal === "drink" && P.meal > 0 && P.inc < 100) gm.push(alertBox("warn", "gIncLow", { inc: P.inc, g2: f1(g.g2) }));
+  else if (P.gchal === "drink" && P.meal > 0 && P.inc > 100) gm.push(alertBox("", "gIncHigh", { inc: P.inc }));
   if (g.nadir < GL.HYPO && g.npk < 1.25 * g.nbase) gm.push(alertBox("warn", "gCounter"));
   else if (g.nadir < GL.HYPO) gm.push(alertBox("ok", "gRescue", { gcg: f1(g.npk / g.nbase), end: f1(g.end) }));
   if (!gm.length && (shot ? P.dose > 0 : P.meal >= 50)) gm.push(alertBox("ok", "gNormal"));
@@ -4127,7 +4189,7 @@ function renderAll(){
    ========================================================================= */
 const LABEL = {
   gchal: () => GLAB[P.gchal], meal: () => P.meal ? `${P.meal} g glucose drink` : "No glucose drink", dose: () => P.dose ? `${P.dose} U of insulin injected` : "No insulin injected",
-  beta: () => `Insulin secretion ${P.beta}%`, alpha: () => P.alpha ? `Glucagon secretion ${P.alpha}%` : "No glucagon", sens: () => `Insulin sensitivity ${P.sens}%`,
+  inc: () => P.inc ? `Incretin effect ${P.inc}%` : "No incretin effect", beta: () => `Insulin secretion ${P.beta}%`, alpha: () => P.alpha ? `Glucagon secretion ${P.alpha}%` : "No glucagon", sens: () => `Insulin sensitivity ${P.sens}%`,
   chal: () => "Lose a litre of blood", reflex: () => P.reflex ? `Baroreflex ${P.reflex}%` : "Baroreflex cut", short: () => `${(P.short / 1000).toFixed(1)} L of fluid lost`,
   amb: () => `Air ${P.amb} °C`, work: () => P.work ? `Exercise heat ${P.work} W` : "Resting, no exercise", set: () => `Set point ${f1(P.set)} °C`, sweat: () => `Sweating ${P.sweat}%`,
   wchal: () => WLAB[P.wchal], adh: () => P.adh ? `ADH release ${P.adh}%` : "No ADH (central DI)", renal: () => P.renal ? `Kidneys' ADH response ${P.renal}%` : "Kidneys deaf to ADH",
@@ -4136,12 +4198,12 @@ const LABEL = {
   cchal: () => CLAB[P.cchal], pth: () => P.pth ? `PTH secretion ${P.pth}%` : "No PTH (no parathyroids)", cset: () => `Parathyroid set point ${P.cset.toFixed(2)} mmol/L`,
   vitd: () => `Vitamin D ${P.vitd} nmol/L`, ckid: () => `Kidney function ${P.ckid}%`
 };
-const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
+const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", inc: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
   wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water", achal: "ph", chemo: "ph", lung: "ph", akid: "ph",
   cchal: "calcium", pth: "calcium", cset: "calcium", vitd: "calcium", ckid: "calcium" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
-  return { meal: P.meal, dose: P.dose, alpha: P.alpha, gchal: GLAB[P.gchal].toLowerCase(), nadir: f1(Sim.g.nadir), gcg: f1(Sim.g.npk / Sim.g.nbase), beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
+  return { meal: P.meal, dose: P.dose, alpha: P.alpha, inc: P.inc, gchal: GLAB[P.gchal].toLowerCase(), nadir: f1(Sim.g.nadir), gcg: f1(Sim.g.npk / Sim.g.nbase), beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
     pgain: Sim.bGain == null ? "–" : sgn(Sim.bGain), urine: f0(Sim.g.urine), vaso: f0(100 * Sim.t.end.vaso), swcap: f0(100 * Sim.t.cap), p1: f0(Sim.b.map1), core: f1(Sim.t.peak),
     wchal: WLAB[P.wchal].toLowerCase(), adh: P.adh, renal: P.renal, thirst: P.thirst, aldo: P.aldo, ext: P.ext, pvd: f0(1000 * (Sim.w0.end.pv - Sim.w.end.pv)),
     nax: f0(Sim.w.naMin < 135 ? Sim.w.naMin : Sim.w.naMax),
@@ -4162,7 +4224,7 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "loop"){
-      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
+      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("inc", "loopInc"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
       N("short", "loopShort"); N("amb", "loopAmb"); N("work", "loopWork"); N("set", "loopSet"); N("sweat", "loopSweat");
       N("wchal", "loopWchal"); N("adh", "loopAdh"); N("renal", "loopRenal"); N("thirst", "loopThirst"); N("aldo", "loopAldo"); N("ext", "loopExt");
       N("achal", "loopAchal"); N("chemo", "loopChemo"); N("lung", "loopLung"); N("akid", "loopAkid");
@@ -4199,8 +4261,8 @@ O.alter({
   },
   fromParams(Q){
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 10) / 10; };
-    num("meal", 0, 150, 5); num("dose", 0, 30, 1); num("beta", 0, 150, 10); num("alpha", 0, 150, 10); num("sens", 20, 150, 10);
-    if (Q.get("gchal") === "insulin") P.gchal = "insulin"; num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
+    num("meal", 0, 150, 5); num("dose", 0, 30, 1); num("inc", 0, 150, 10); num("beta", 0, 150, 10); num("alpha", 0, 150, 10); num("sens", 20, 150, 10);
+    if (["iv", "insulin"].includes(Q.get("gchal"))) P.gchal = Q.get("gchal"); num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
     num("amb", -5, 45, 1); num("work", 0, 1000, 50); num("set", 36, 40, .1); num("sweat", 0, 100, 10);
     if (Q.get("chal") === "bleed") P.chal = "bleed";
     num("adh", 0, 150, 10); num("renal", 0, 100, 10); num("thirst", 0, 100, 10); num("aldo", 0, 150, 10); num("ext", 0, 10, 1);
@@ -4221,8 +4283,8 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
 O.exportData(() => {
   const { g, g0, gO, b, b0, bO, t, t0, tO, w, w0, wO, a, a0, aO, c, c0, cO } = Sim;
   return [
-    { name: P.gchal === "insulin" ? "Insulin injection" : "Glucose tolerance test",
-      columns: [`Minutes after the ${P.gchal === "insulin" ? "injection" : "drink"}`, "Glucose (mmol/L)", "Insulin (pmol/L)", "Glucagon (pmol/L)", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Healthy glucagon (pmol/L)", "Glucose with the loop cut (mmol/L)"],
+    { name: P.gchal === "insulin" ? "Insulin injection" : P.gchal === "iv" ? "Intravenous glucose" : "Glucose tolerance test",
+      columns: [`Minutes after the ${gNoun(P.gchal)}`, "Glucose (mmol/L)", "Insulin (pmol/L)", "Glucagon (pmol/L)", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Healthy glucagon (pmol/L)", "Glucose with the loop cut (mmol/L)"],
       rows: g.pts.filter(o => o.t % 10 === 0).map(o => { const r = g0.pts.find(x => x.t === o.t), q = gO.pts.find(x => x.t === o.t); return [o.t, f1(o.G), f0(o.I), f1(o.N), f1(r.G), f0(r.I), f1(r.N), f1(q.G)]; }) },
     { name: "Standing up or bleeding", columns: ["Seconds", "Mean arterial pressure (mmHg)", "Heart rate (bpm)", "Stroke volume (mL)", "Healthy mean arterial pressure (mmHg)", "Healthy heart rate (bpm)", "Mean arterial pressure with the reflex cut (mmHg)"],
       rows: b.pts.filter((o, i) => i % 5 === 0).map((o, i) => { const r = b0.pts[i * 5], q = bO.pts[i * 5]; return [f0(o.t), f0(o.map), f0(o.hr), f0(o.sv), f0(r.map), f0(r.hr), f0(q.map)]; }) },
@@ -4236,7 +4298,7 @@ O.exportData(() => {
       rows: c.pts.filter(o => o.t % 2 === 0).map(o => { const r = c0.pts.find(x => x.t === o.t), q = cO.pts.find(x => x.t === o.t); return [o.t, o.Ca.toFixed(3), o.pth.toFixed(2), f0(o.D), f1(100 * o.fa), o.absn.toFixed(2), o.bone.toFixed(2), o.urine.toFixed(2), r.Ca.toFixed(3), q.Ca.toFixed(3)]; }) }
   ];
 });
-O.exportLengths(() => [{ id: "glu", label: P.gchal === "insulin" ? "The insulin injection replayed" : "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
+O.exportLengths(() => [{ id: "glu", label: P.gchal === "insulin" ? "The insulin injection replayed" : P.gchal === "iv" ? "The infusion replayed" : "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
 
 /* =========================================================================
    LOOP

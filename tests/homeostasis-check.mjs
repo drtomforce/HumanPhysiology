@@ -21,6 +21,13 @@
        sodium up by under 4 mmol/L; with no ADH (central DI) the urine stays near 60 mOsm/kg
        and sodium passes 150; SIADH keeps the litre and sodium falls below 135; a litre of
        salt and water lost raises aldosterone and thirst brings most of it back;
+     - the pH loop: a day of acid brings pH below 7.35 with PaCO₂ falling within Winters'
+       range (1.5 × HCO₃⁻ + 8 ± 2, allowing for the day's lag) and the kidneys raising acid
+       excretion, back near 7.40 by day 3; with the loop cut pH stays low; severe COPD
+       settles with a high PaCO₂, bicarbonate up about 0.4 mmol/L per mmHg and pH just
+       below 7.40; kidney disease settles with low bicarbonate and recovers more slowly;
+       4,000 m gives PaCO₂ about 31–35 mmHg, PaO₂ about 38–48 mmHg and a mild alkalaemia that
+       the kidneys correct as bicarbonate falls;
      - each loop's gain is negative and smaller when a part is weakened;
      - every control registers exactly one change, and "Reset all" returns to healthy;
      - the reading levels and the parts of the day switch without errors;
@@ -70,7 +77,7 @@ for (const scheme of ["light", "dark"]){
     const name = await page.evaluate(p => OrganPage.get(`parts.${p}.name`), p);
     if (!t.includes(name)) fail(`clicking ${p} does not open it in the inspector`);
   }
-  for (const ex of ["glucose", "pressure", "temperature", "water", "general"]){
+  for (const ex of ["glucose", "pressure", "temperature", "water", "ph", "general"]){
     await page.click(`#loopSeg [data-v="${ex}"]`);
   }
   const afterEx = await page.evaluate(() => ({ items: document.querySelectorAll(".alt-go").length, txt: document.querySelector("#loopFig").textContent }));
@@ -83,15 +90,18 @@ for (const scheme of ["light", "dark"]){
     const b = p => { const r = bpRun({ ...D, ...p }); return { base: r.base.map, baseHr: r.base.hr, map1: r.map1, hr1: r.hr1, min: r.min }; };
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
+    const { aRun } = window.__homeo;
+    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000 }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
-      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" })
+      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
+      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" })
     };
   });
-  const { gH, gIR, gT2, gT1, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss } = m;
+  const { gH, gIR, gT2, gT1, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -113,16 +123,27 @@ for (const scheme of ["light", "dark"]){
   check(wSiadh.na < 135 && wSiadh.out4 < .2, `SIADH: sodium ${wSiadh.na.toFixed(0)}, ${Math.max(0, Math.round(wSiadh.out4 * 100))}% of the litre passed`, `SIADH: ${JSON.stringify(wSiadh)}`);
   check(wLoss.ald > 1.5 && wLoss.drunk > 1.2 && wLoss.pv > wLoss.pv0 - .25 * .8, `salt and water lost: aldosterone ×${wLoss.ald.toFixed(1)}, ${wLoss.drunk.toFixed(1)} L drunk, plasma ${wLoss.pv.toFixed(2)} L`, `isotonic loss: ${JSON.stringify(wLoss)}`);
 
+  const winter = x => 1.5 * x.B + 8;
+  check(Math.abs(aH.b.ph - 7.4) < .01 && aH.min < 7.35 && aH.one.P < winter(aH.one) + 6 && aH.one.P < aH.b.P - 5 && aH.R > 150 && Math.abs(aH.three.ph - 7.4) < .03,
+    `a day of acid: pH ${aH.min.toFixed(2)} at worst, PaCO₂ ${aH.one.P.toFixed(0)} mmHg at 24 h (Winters' ${winter(aH.one).toFixed(0)}), acid excretion up to ${Math.round(aH.R)} mmol/day, pH ${aH.three.ph.toFixed(2)} by day 3`, `acid day: ${JSON.stringify(aH)}`);
+  check(aCut.three.ph < aH.min - .03, `loop cut: pH stays at ${aCut.three.ph.toFixed(2)}`, `loop cut: ${JSON.stringify(aCut)}`);
+  const copdRatio = (aCopd.b.B - 24) / (aCopd.b.P - 40);
+  check(aCopd.b.P > 45 && aCopd.b.ph > 7.33 && aCopd.b.ph < 7.4 && copdRatio > .3 && copdRatio < .5,
+    `severe COPD: PaCO₂ ${aCopd.b.P.toFixed(0)} mmHg, HCO₃⁻ ${aCopd.b.B.toFixed(1)} (+${copdRatio.toFixed(2)} per mmHg), pH ${aCopd.b.ph.toFixed(2)}`, `COPD: ${JSON.stringify(aCopd)}`);
+  check(aCkd.b.B < 22 && aCkd.b.ph < 7.4 && aCkd.three.ph < aH.three.ph - .04, `kidney disease: HCO₃⁻ ${aCkd.b.B.toFixed(1)} before, pH ${aCkd.three.ph.toFixed(2)} on day 3 (healthy ${aH.three.ph.toFixed(2)})`, `CKD: ${JSON.stringify(aCkd)}`);
+  check(aAlt.one.P > 30 && aAlt.one.P < 35 && aAlt.one.po2 > 38 && aAlt.one.po2 < 48 && aAlt.max > 7.43 && aAlt.three.B < aAlt.b.B - 2 && aAlt.three.ph < aAlt.max,
+    `4,000 m: PaCO₂ ${aAlt.one.P.toFixed(0)}, PaO₂ ${aAlt.one.po2.toFixed(0)} mmHg at 24 h, pH ${aAlt.max.toFixed(2)} at most, HCO₃⁻ ${aAlt.three.B.toFixed(1)} by day 3`, `altitude: ${JSON.stringify(aAlt)}`);
+
   /* the gains on the page */
-  const gains = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain]; });
-  check(gains.every(x => x < -1), `loop gains: glucose ${gains[0].toFixed(1)}, pressure ${gains[1].toFixed(1)}, temperature ${gains[2].toFixed(1)}, water ${gains[3].toFixed(1)}`, `gains not all below −1: ${gains}`);
-  await page.goto(base + "explore/homeostasis.html?reflex=30&sens=40&sweat=50&renal=30"); await page.waitForTimeout(900);
-  const weak = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain]; });
+  const gains = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain]; });
+  check(gains.every(x => x < -1), `loop gains: glucose ${gains[0].toFixed(1)}, pressure ${gains[1].toFixed(1)}, temperature ${gains[2].toFixed(1)}, water ${gains[3].toFixed(1)}, pH ${gains[4].toFixed(1)}`, `gains not all below −1: ${gains}`);
+  await page.goto(base + "explore/homeostasis.html?reflex=30&sens=40&sweat=50&renal=30&akid=50"); await page.waitForTimeout(900);
+  const weak = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain]; });
   check(weak.every((x, i) => x > gains[i]), "weakening a part lowers each loop's gain", `gains did not fall: ${weak} vs ${gains}`);
 
   /* every control registers one change, and reset returns to healthy */
   await page.goto(base + "explore/homeostasis.html"); await page.waitForTimeout(900);
-  const ids = ["gMeal", "gBeta", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt"];
+  const ids = ["gMeal", "gBeta", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid"];
   for (const id of ids){
     await page.evaluate(id => { const s = document.getElementById(id); s.value = s.value === s.min ? s.max : s.min; s.dispatchEvent(new Event("input", { bubbles: true })); }, id);
     await page.waitForTimeout(80);
@@ -141,9 +162,13 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`the water challenge "${v}" registered ${n} changes, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
+  await page.click(`#aSeg [data-v="alt"]`); await page.waitForTimeout(80);
+  const na = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
+  if (na !== 1) fail(`the pH challenge "alt" registered ${na} changes, not 1`);
+  await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   await page.waitForTimeout(40);
   const clean = await page.evaluate(() => ({ items: document.querySelectorAll(".alt-go").length, p: JSON.stringify(window.__homeo.P) === JSON.stringify(window.__homeo.DEFAULTS) }));
-  check(clean.items === 0 && clean.p, `all ${ids.length + 2} controls register one change each and reset`, "reset did not return to healthy");
+  check(clean.items === 0 && clean.p, `all ${ids.length + 3} controls register one change each and reset`, "reset did not return to healthy");
 
   /* levels and phases */
   for (const lv of ["ms", "hs", "college", "phd"]) await page.evaluate(lv => OrganPage.set({ level: lv }), lv);
@@ -158,7 +183,7 @@ console.log("index.html");
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
-  for (const [topic, hash] of [["pancreas", "glucose"], ["heart", "pressure"], ["skin", "temperature"], ["kidneys", "water"], ["glands", "water"]]){
+  for (const [topic, hash] of [["pancreas", "glucose"], ["heart", "pressure"], ["skin", "temperature"], ["kidneys", "water"], ["glands", "water"], ["lungs", "ph"]]){
     await page.goto(base + `index.html?topic=${topic}`); await page.waitForTimeout(900);
     const href = await page.evaluate(() => { const a = [...document.querySelectorAll("a.deep-link")].find(a => /homeostasis\.html/.test(a.getAttribute("href"))); return a ? a.getAttribute("href") : null; });
     check(href && href.endsWith("#" + hash), `the ${topic} card links to the ${hash} loop`, `the ${topic} card has no link to the ${hash} loop (${href})`);

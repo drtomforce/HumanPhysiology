@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homeostasis loops · HumanPhysiology</title>
-<meta name="description" content="How the body holds blood glucose, blood pressure, core temperature and water steady: sensor, control centre and effector, as live models you can break, part of HumanPhysiology: a day in the life of the human body.">
+<meta name="description" content="How the body holds blood glucose, blood pressure, core temperature, water and pH steady: sensor, control centre and effector, as live models you can break, part of HumanPhysiology: a day in the life of the human body.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon-32.png">
 <link rel="apple-touch-icon" href="../static/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanPhysiology">
 <meta property="og:title" content="Homeostasis loops · HumanPhysiology">
-<meta property="og:description" content="How the body holds blood glucose, blood pressure, core temperature and water steady: sensor, control centre and effector, as live models you can break.">
+<meta property="og:description" content="How the body holds blood glucose, blood pressure, core temperature, water and pH steady: sensor, control centre and effector, as live models you can break.">
 <meta property="og:url" content="https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html">
 <meta property="og:image" content="https://drtomforce.github.io/HumanPhysiology/static/images/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The HumanPhysiology logo above the words: A day in the life of the human body">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Homeostasis loops · HumanPhysiology">
-<meta name="twitter:description" content="How the body holds blood glucose, blood pressure, core temperature and water steady: sensor, control centre and effector, as live models you can break.">
+<meta name="twitter:description" content="How the body holds blood glucose, blood pressure, core temperature, water and pH steady: sensor, control centre and effector, as live models you can break.">
 <meta name="twitter:image" content="https://drtomforce.github.io/HumanPhysiology/static/images/social-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,19 +425,19 @@ a{ color:inherit; }
 :root{
   --var:#2f8f83; --sensor:#d9a21b; --centre:#8a5cc4; --effector:#c2414b; --dist:#6d615b; --setpt:#261D1B;
   --glu:#c4702e; --ins:#8a5cc4; --map:#c2414b; --hr:#3f6fd0; --core:#d9473a; --sweat:#1597a8; --shiver:#8a5cc4; --dry:#c98a6b;
-  --warn:#d9473a; --ok:#2f8f83; --na:#2f6fb0; --adh:#8a5cc4; --urine:#b08a12;
+  --warn:#d9473a; --ok:#2f8f83; --na:#2f6fb0; --adh:#8a5cc4; --urine:#b08a12; --ph:#b0457a; --co2:#3f6fd0; --bic:#c4702e;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --var:#4fb3a6; --sensor:#f0c040; --centre:#a884de; --effector:#e0606a; --dist:#a8998f; --setpt:#EEE6DE;
     --glu:#e08a48; --ins:#a884de; --map:#e0606a; --hr:#7a9cf0; --core:#ec6a5c; --sweat:#3cc0d0; --shiver:#a884de; --dry:#d8a68c;
-    --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050;
+    --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48;
   }
 }
 :root[data-theme="dark"]{
   --var:#4fb3a6; --sensor:#f0c040; --centre:#a884de; --effector:#e0606a; --dist:#a8998f; --setpt:#EEE6DE;
   --glu:#e08a48; --ins:#a884de; --map:#e0606a; --hr:#7a9cf0; --core:#ec6a5c; --sweat:#3cc0d0; --shiver:#a884de; --dry:#d8a68c;
-  --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050;
+  --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48;
 }
 #loopFig{ max-height:440px; margin:0 auto; }
 .mini svg{ display:block; width:100%; height:auto; max-height:170px; }
@@ -618,6 +618,32 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <!-- pH -->
+  <section class="sec wrap" id="ph" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.ph.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="mini"><svg id="aLoop" data-export-name="The pH loop" viewBox="0 0 640 170" role="img" aria-label="The pH loop: chemoreceptors in the brainstem and carotid bodies sense the blood's acidity and drive breathing, which blows off carbon dioxide within minutes; the kidneys' tubule cells sense it too and excrete more acid over days, rebuilding bicarbonate. The arrows thicken with the signal at the moment shown"></svg></div>
+        <canvas class="trace" id="aChart" data-export-name="pH, carbon dioxide and bicarbonate over four days" height="480" aria-label="Four days with a challenge at the start: at the top, arterial pH with the normal range of 7.35 to 7.45; in the middle, arterial carbon dioxide (PaCO₂) in mmHg, which the lungs set within minutes; at the bottom, plasma bicarbonate in mmol/L, which the kidneys rebuild over days. Solid lines are this person, dashed lines a healthy person, and a faint line shows pH with the loop cut"></canvas>
+        <div class="legend" id="aLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Change the loop</h3>
+          <div class="ctl-line"><span>The challenge</span><div id="aSeg"></div></div>
+          <div class="sliders" id="aSliders" style="margin-top:12px"></div>
+          <div class="readouts" id="aRO"></div>
+          <div id="aMsg"></div>
+          <div class="organ-links" data-links="ph"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="sec wrap" id="systems" data-section>
     <div class="sec-head">
       <p class="kicker" data-kicker></p>
@@ -640,12 +666,13 @@ canvas.trace{ display:block; width:100%; }
   "name": "Homeostasis loops",
   "mainTopic": null,
   "kicker": "Cross-organ exploration",
-  "blurb": "How the body holds its blood glucose, blood pressure, core temperature and water steady. Each is a loop of sensor, control centre and effector spread across several organs: change one part and watch the loop correct, or fail to.",
+  "blurb": "How the body holds its blood glucose, blood pressure, core temperature, water and pH steady. Each is a loop of sensor, control centre and effector spread across several organs: change one part and watch the loop correct, or fail to.",
   "stats": [
     { "id": "glu2h", "label": "Glucose 2 h after the drink", "unit": "mmol/L" },
     { "id": "map1", "label": "Pressure 1 min after the challenge", "unit": "mmHg" },
     { "id": "core1", "label": "Core temperature after an hour", "unit": "°C" },
-    { "id": "na8", "label": "Sodium 8 h after the challenge", "unit": "mmol/L" }
+    { "id": "na8", "label": "Sodium 8 h after the challenge", "unit": "mmol/L" },
+    { "id": "ph1", "label": "pH a day after the challenge", "unit": "" }
   ],
   "see": [
     { "href": "../organs/pancreas.html", "label": "Pancreas" },
@@ -654,7 +681,8 @@ canvas.trace{ display:block; width:100%; }
     { "href": "../organs/blood.html", "label": "Blood & vessels" },
     { "href": "../organs/brain.html", "label": "Brain" },
     { "href": "../organs/skin.html", "label": "Skin" },
-    { "href": "../organs/kidneys.html", "label": "Kidneys" }
+    { "href": "../organs/kidneys.html", "label": "Kidneys" },
+    { "href": "../organs/lungs.html", "label": "Lungs" }
   ]
 }
 </script>
@@ -687,7 +715,7 @@ canvas.trace{ display:block; width:100%; }
         "college": "Each homeostatic loop has the same parts: a controlled variable, a sensor that measures it, a control centre that compares the signal with a set point and an effector whose output opposes the error (negative feedback). The parts of one loop usually sit in different organs, which is why one disease can break a loop far from where the symptoms are. Pick an example to relabel the loop, and tap a part.",
         "phd": "A homeostatic loop is a negative-feedback controller: a sensor transduces the regulated variable, an integrator compares it with a reference (the set point, often itself an emergent property rather than an explicit value) and drives effectors to oppose the error. Its performance is summarised by the feedback gain, correction ÷ remaining error (Guyton and Hall, chapter 1). Most physiological loops are roughly proportional, so a sustained disturbance leaves a residual error that shrinks as the gain rises; some add integral-like action (the kidneys' slow control of volume and pressure). Pick an example to relabel the loop."
       },
-      "views": { "general": "In general", "glucose": "Glucose", "pressure": "Pressure", "temperature": "Temperature", "water": "Water" }
+      "views": { "general": "In general", "glucose": "Glucose", "pressure": "Pressure", "temperature": "Temperature", "water": "Water", "ph": "pH" }
     },
     "glucose": {
       "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose after a sugary drink",
@@ -717,6 +745,7 @@ canvas.trace{ display:block; width:100%; }
       }
     },
     "water": {"nav": "Water and salt", "kicker": "Loop 4 · brain, pituitary, kidneys", "title": "Water and salt: ADH, thirst and aldosterone", "intro": {"ms": "Your blood has to stay just salty enough. Drink a lot and it gets watery; go without and it gets too salty. Sensors in your brain notice. They send a hormone called ADH to your kidneys to save water or let it go, and they make you thirsty when you need a drink. Break a part and watch the salt in your blood.", "hs": "The body holds the concentration of its fluids (osmolality, about 287 mOsm/kg) within 1–2%. Osmoreceptors in the hypothalamus sense it, and the pituitary releases ADH, which opens water channels in the kidney's collecting ducts: water is kept and the urine is concentrated. A little higher, you feel thirsty. A second loop guards volume: when blood volume falls, the kidneys release renin and aldosterone makes them keep salt. Blood sodium shows how the water loop is doing.", "college": "Two coupled loops. Osmolality: hypothalamic osmoreceptors drive ADH (about 0.5 pg/mL per mOsm/kg above a threshold near 284) and, a few mOsm/kg higher, thirst. ADH inserts aquaporin-2 in the collecting duct, so urine runs from about 60 to 1,200 mOsm/kg, and urine flow = solute excretion ÷ urine osmolality. Volume: the renin–angiotensin–aldosterone system and pressure natriuresis match sodium excretion to the extracellular volume, and a large fall in volume releases ADH and thirst too. Water crosses cell membranes freely, so sodium (about half the osmolality) reports water balance, while the body's sodium content sets the extracellular volume. The faint line is the loop cut: ADH, thirst and aldosterone frozen where they were before the challenge.", "phd": "Total body water (42 L) holds two solute pools, fixed intracellular osmoles and extracellular sodium salts; instant osmotic equilibrium sets the osmolality and the ECF and plasma volumes. ADH follows Robertson's osmotic line (0.5 pg/mL per mOsm/kg above 284), shifted left and steepened once hypovolaemia passes 5%. Collecting-duct water permeability follows ADH on a saturating curve with a 20-minute lag for aquaporin-2 trafficking. Habitual drinking (1.8 mL/min) is topped up by osmotic thirst above 290 mOsm/kg and by hypovolaemic (angiotensin) thirst. Sodium excretion rises exponentially with ECF expansion (pressure natriuresis and natriuretic peptides) and falls with aldosterone, which follows renin with a 90-minute lag. Each run starts from the loop's own three-day steady state, so a broken part shows its chronic picture before the challenge (Guyton and Hall; Boron and Boulpaep)."}},
+    "ph": {"nav": "pH", "kicker": "Loop 5 · lungs, kidneys, brainstem", "title": "pH: the lungs' fast loop and the kidneys' slow one", "intro": {"ms": "Your blood has to stay very slightly alkaline, at a pH of about 7.4. Acid made by your body, or bicarbonate lost from your gut, pushes it the wrong way. Two loops push back: within minutes your lungs breathe out more carbon dioxide, which is an acid gas, and over a few days your kidneys pass the extra acid in your urine. Break a part and watch the pH.", "hs": "Blood pH is held between 7.35 and 7.45. The main buffer is bicarbonate, which pairs with carbon dioxide: pH depends on the ratio of bicarbonate to CO₂. Chemoreceptors in the brainstem and the carotid bodies sense acidity and change your breathing, so the lungs adjust CO₂ within minutes. The kidneys adjust bicarbonate, by excreting acid as ammonium and making new bicarbonate, but that takes days. While the problem lasts, neither loop gets the pH all the way back.", "college": "pH follows the Henderson–Hasselbalch equation, pH = 6.1 + log(HCO₃⁻ ÷ 0.03·PaCO₂), or more simply [H⁺] (nmol/L) = 24 × PaCO₂ (mmHg) ÷ HCO₃⁻ (mmol/L). Two effectors move the ratio. The lungs set PaCO₂ through alveolar ventilation, driven by the chemoreflex: in a metabolic acidosis PaCO₂ falls towards Winters' formula (1.5 × HCO₃⁻ + 8 ± 2) over 12–24 hours. The kidneys set HCO₃⁻: they excrete the day's ~70 mmol of non-volatile acid as ammonium and titratable acid, and excrete more over days when pH falls. At altitude the oxygen sensors take over: breathing rises, PaCO₂ falls, and the kidneys pass bicarbonate to bring the pH back. The faint line is the loop cut: breathing and the kidneys' acid excretion frozen where they were before the challenge.", "phd": "A bicarbonate pool (apparent space 0.5 L/kg, 35 L) with non-bicarbonate buffering of CO₂ (HCO₃⁻ +1 mmol/L per 10 mmHg of PaCO₂ above 40, −2 below). PaCO₂ follows alveolar ventilation at a fixed CO₂ output and is solved at each step against the chemoreflex used on the lungs page: about 0.29 × resting ventilation per mmHg above a CO₂ set point that follows the brain's bicarbonate (lagging the blood's by 6 hours, so compensation builds over a day), a weaker brake below it, and carotid-body hypoxic drive (14 ÷ (PaO₂ − 25)). Breathing effort saturates near 2.5 × rest, so lungs that move less air for the same effort retain CO₂. Net acid excretion rises with PaCO₂ and falls with bicarbonate (0.4 mmol/L of chronic compensation per mmHg) with a 24-hour lag for ammoniagenesis. Each run starts from its own 40-day steady state, so a broken part shows its chronic picture first. Blood gases are in mmHg, as on the lungs and kidneys pages (Guyton and Hall; Boron and Boulpaep; West)."}},
     "systems": {
       "nav": "Body systems", "kicker": "Connections", "title": "Through the lens of every body system",
       "intro": { "ms": "Every body system takes part in keeping things steady.", "college": "Homeostasis is not the job of one system: each loop borrows sensors, control centres and effectors from several." }
@@ -742,6 +771,11 @@ canvas.trace{ display:block; width:100%; }
       { "href": "../organs/kidneys.html#concentrate", "label": "ADH and the collecting duct, on the kidneys page" },
       { "href": "../organs/glands.html#pituitary", "label": "The pituitary" },
       { "href": "../organs/glands.html#adrenal", "label": "Aldosterone and the adrenal glands" }
+    ],
+    "ph": [
+      { "href": "../organs/lungs.html#control", "label": "The chemoreflex, on the lungs page" },
+      { "href": "../organs/kidneys.html#balance", "label": "Acid–base, on the kidneys page" },
+      { "href": "questions.html", "label": "Diabetic ketoacidosis, a case across organs" }
     ]
   },
   "parts": {
@@ -751,7 +785,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The quantity being regulated. It is held within a narrow normal range rather than at one exact value, because the loop only acts once there is an error.",
       "college": "The regulated variable: plasma glucose, mean arterial pressure, core temperature, plasma osmolality, pH and many more. Each is held in a range set by the loop's gain and by how big and how fast its disturbances are.",
       "phd": "The regulated variable is the one the sensor transduces; others move freely to keep it steady (heart rate swings so that pressure doesn't). Which variable a loop really regulates can be subtle: the baroreflex regulates carotid sinus pressure, not mean pressure everywhere.",
-      "ex": { "glucose": "Blood glucose, about 4–6 mmol/L fasting.", "pressure": "Mean arterial pressure, about 90 mmHg.", "temperature": "Core temperature, about 37 °C.", "water": "Plasma osmolality, about 287 mOsm/kg (sodium about 140 mmol/L), and the volume of the extracellular fluid." }
+      "ex": { "glucose": "Blood glucose, about 4–6 mmol/L fasting.", "pressure": "Mean arterial pressure, about 90 mmHg.", "temperature": "Core temperature, about 37 °C.", "water": "Plasma osmolality, about 287 mOsm/kg (sodium about 140 mmol/L), and the volume of the extracellular fluid.", "ph": "Arterial pH, about 7.40 (7.35–7.45), set by the ratio of bicarbonate to carbon dioxide." }
     },
     "disturbance": {
       "name": "Disturbance", "kind": "What pushes it away", "systems": ["digestive"], "related": ["variable"],
@@ -759,7 +793,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "Anything that moves the variable away from its set point. Daily life is full of them: meals, changes of posture, exercise, heat and cold.",
       "college": "A disturbance is any input that moves the variable independently of the loop. The loop never sees the disturbance itself, only the error it causes, which is why feedback always lags behind.",
       "phd": "Feedback acts on error, so it cannot prevent one. Physiology adds feedforward to anticipate disturbances: the cephalic phase of insulin secretion, central command raising heart rate before a run begins, and gut incretins (GLP-1, GIP) that raise insulin before glucose rises much.",
-      "ex": { "glucose": "A meal or a glucose drink.", "pressure": "Standing up, or bleeding.", "temperature": "A run, a hot or cold day.", "water": "A big drink, going without water, losing salt and water, a salty meal." }
+      "ex": { "glucose": "A meal or a glucose drink.", "pressure": "Standing up, or bleeding.", "temperature": "A run, a hot or cold day.", "water": "A big drink, going without water, losing salt and water, a salty meal.", "ph": "Acid made or bicarbonate lost (ketoacids, lactic acid, diarrhoea); thin air at altitude." }
     },
     "sensor": {
       "name": "Sensor", "kind": "Receptor", "systems": ["nervous", "endocrine"], "related": ["afferent", "variable"],
@@ -767,13 +801,13 @@ canvas.trace{ display:block; width:100%; }
       "hs": "A receptor that measures the variable and turns it into a signal: a nerve impulse or the release of a hormone.",
       "college": "Sensors transduce the variable into a signal: stretch-sensitive nerve endings (baroreceptors), temperature-sensitive neurons and nerve endings (thermoreceptors), or a cell whose metabolism tracks the variable (the β-cell's glucokinase).",
       "phd": "Most physiological sensors adapt and respond to the rate of change as well as the level (baroreceptors fire hardest on the upstroke), which adds a derivative term to the loop and speeds its response. Sensor adaptation is also why the baroreflex resets in chronic hypertension.",
-      "ex": { "glucose": "The β-cell in the pancreas: glucose enters through GLUT transporters and glucokinase sets its response.", "pressure": "Baroreceptors: stretch receptors in the carotid sinus and the aortic arch.", "temperature": "Warm- and cold-sensitive neurons in the hypothalamus, and thermoreceptors in the skin.", "water": "Osmoreceptors in the hypothalamus; for volume, stretch receptors in the atria and great veins, and the kidney's own pressure sensors." }
+      "ex": { "glucose": "The β-cell in the pancreas: glucose enters through GLUT transporters and glucokinase sets its response.", "pressure": "Baroreceptors: stretch receptors in the carotid sinus and the aortic arch.", "temperature": "Warm- and cold-sensitive neurons in the hypothalamus, and thermoreceptors in the skin.", "water": "Osmoreceptors in the hypothalamus; for volume, stretch receptors in the atria and great veins, and the kidney's own pressure sensors.", "ph": "Central chemoreceptors in the medulla (CO₂ and the brain's pH), the carotid bodies (H⁺ and O₂), and the kidney's tubule cells." }
     },
     "afferent": {
       "name": "Afferent signal", "kind": "Pathway in", "systems": ["nervous"], "related": ["sensor", "centre"],
       "ms": "The message from the sensor to the control centre, often along a nerve.",
       "college": "The afferent limb carries the sensor's signal to the integrator: the glossopharyngeal and vagus nerves for the baroreceptors, spinal and trigeminal pathways for the skin's thermoreceptors. In the glucose loop there is no pathway: sensor and control centre are the same cell.",
-      "ex": { "glucose": "None: the β-cell senses and decides in one cell.", "pressure": "The glossopharyngeal nerve (carotid sinus) and vagus nerve (aortic arch) to the brainstem.", "temperature": "Nerves from the skin, and the hypothalamus's own neurons.", "water": "Short paths within the hypothalamus for osmolality; the vagus nerve from the atria for volume." }
+      "ex": { "glucose": "None: the β-cell senses and decides in one cell.", "pressure": "The glossopharyngeal nerve (carotid sinus) and vagus nerve (aortic arch) to the brainstem.", "temperature": "Nerves from the skin, and the hypothalamus's own neurons.", "water": "Short paths within the hypothalamus for osmolality; the vagus nerve from the atria for volume.", "ph": "The glossopharyngeal nerve from the carotid bodies; none for the kidneys, whose cells sense and respond." }
     },
     "centre": {
       "name": "Control centre", "kind": "Integrator", "systems": ["nervous", "endocrine"], "related": ["setpoint", "efferent"],
@@ -781,7 +815,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The integrator compares the sensor's signal with the set point and sends commands to the effectors. In many loops it is in the brain; in the glucose loop it is inside the pancreas.",
       "college": "The integrator computes the error and sets the effector output. The hypothalamus integrates temperature, the nucleus tractus solitarius and medulla integrate pressure, and the β-cell integrates glucose (with help from gut hormones and the autonomic nerves).",
       "phd": "Integrators weigh several inputs: the medullary cardiovascular centres combine baroreceptor, chemoreceptor and cortical (central command) input; the hypothalamus weighs core and skin temperature, roughly 9:1 for sweating.",
-      "ex": { "glucose": "The β-cell itself (and the α-cell for glucagon).", "pressure": "The nucleus tractus solitarius and the medulla's cardiovascular centres.", "temperature": "The preoptic area of the hypothalamus.", "water": "The supraoptic and paraventricular nuclei of the hypothalamus (ADH and thirst); the kidney's juxtaglomerular cells (renin)." }
+      "ex": { "glucose": "The β-cell itself (and the α-cell for glucagon).", "pressure": "The nucleus tractus solitarius and the medulla's cardiovascular centres.", "temperature": "The preoptic area of the hypothalamus.", "water": "The supraoptic and paraventricular nuclei of the hypothalamus (ADH and thirst); the kidney's juxtaglomerular cells (renin).", "ph": "The respiratory centres of the medulla; for the slow loop, the proximal tubule cells." }
     },
     "setpoint": {
       "name": "Set point", "kind": "The target", "systems": ["nervous"], "related": ["centre"],
@@ -789,13 +823,13 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The target value. It is not fixed: it changes with the time of day (temperature is lowest in the early morning), in a fever, and in some diseases.",
       "college": "The reference against which error is measured. It can be reset: pyrogens raise the thermal set point through prostaglandin E2 in the hypothalamus, and the baroreflex resets upwards in exercise and in chronic hypertension.",
       "phd": "In most loops the set point is not a stored number but the balance point of opposing processes (warm- and cold-sensitive neuron firing, β-cell secretion against hepatic output). Moving it moves the whole loop: in fever the body defends 39 °C as hard as it normally defends 37 °C.",
-      "ex": { "glucose": "About 5 mmol/L fasting, the point where hepatic output matches uptake.", "pressure": "About 90 mmHg mean, raised in exercise.", "temperature": "About 37 °C, lower at night, raised in a fever.", "water": "About 287 mOsm/kg: ADH starts near 284, thirst a few mOsm/kg higher." }
+      "ex": { "glucose": "About 5 mmol/L fasting, the point where hepatic output matches uptake.", "pressure": "About 90 mmHg mean, raised in exercise.", "temperature": "About 37 °C, lower at night, raised in a fever.", "water": "About 287 mOsm/kg: ADH starts near 284, thirst a few mOsm/kg higher.", "ph": "pH 7.40: PaCO₂ about 40 mmHg with bicarbonate about 24 mmol/L." }
     },
     "efferent": {
       "name": "Efferent signal", "kind": "Pathway out", "systems": ["nervous", "endocrine"], "related": ["centre", "effector"],
       "ms": "The order from the control centre to the effector: a nerve signal or a hormone in the blood.",
       "college": "The efferent limb: autonomic nerves (fast, targeted) or hormones (slower, widespread). Many loops use both: pressure through vagal and sympathetic nerves and later through renin–angiotensin and vasopressin.",
-      "ex": { "glucose": "Insulin in the portal vein and then the blood (glucagon the other way).", "pressure": "Vagus nerve to the heart; sympathetic nerves to the heart, arterioles and veins.", "temperature": "Sympathetic nerves to sweat glands and skin vessels; motor nerves for shivering.", "water": "ADH from the posterior pituitary; angiotensin II and aldosterone." }
+      "ex": { "glucose": "Insulin in the portal vein and then the blood (glucagon the other way).", "pressure": "Vagus nerve to the heart; sympathetic nerves to the heart, arterioles and veins.", "temperature": "Sympathetic nerves to sweat glands and skin vessels; motor nerves for shivering.", "water": "ADH from the posterior pituitary; angiotensin II and aldosterone.", "ph": "The phrenic and intercostal nerves to the breathing muscles." }
     },
     "effector": {
       "name": "Effector", "kind": "What responds", "systems": ["musculoskeletal", "integumentary", "circulatory"], "related": ["efferent", "feedback"],
@@ -803,7 +837,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "Effectors are the muscles, glands and organs that change the variable. They can only push so hard: once an effector is at its maximum, the loop can't correct any further.",
       "college": "Effectors produce the corrective output. Each has a ceiling (maximal sweating, maximal heart rate, maximal insulin-stimulated uptake), and an effector that has stopped responding (insulin resistance) weakens the loop as much as a broken sensor.",
       "phd": "Effector saturation turns a well-behaved linear loop into one that fails abruptly: once sweating is maximal, core temperature follows heat gain passively (uncompensable heat stress). Redundant effectors (glucagon, adrenaline, cortisol and growth hormone all oppose hypoglycaemia) protect the variables whose failure would kill fastest.",
-      "ex": { "glucose": "Muscle and fat (take glucose up) and the liver (stops releasing it).", "pressure": "Heart (rate and force), arterioles (resistance) and veins (tone).", "temperature": "Sweat glands, skin blood vessels and skeletal muscle (shivering).", "water": "The collecting ducts (water) and tubules (salt) of the kidneys, and drinking." }
+      "ex": { "glucose": "Muscle and fat (take glucose up) and the liver (stops releasing it).", "pressure": "Heart (rate and force), arterioles (resistance) and veins (tone).", "temperature": "Sweat glands, skin blood vessels and skeletal muscle (shivering).", "water": "The collecting ducts (water) and tubules (salt) of the kidneys, and drinking.", "ph": "The lungs (CO₂ out, in minutes) and the kidneys (acid out and new bicarbonate in, over days)." }
     },
     "feedback": {
       "name": "Negative feedback", "kind": "The response opposes the change", "systems": ["endocrine"], "related": ["effector", "variable"],
@@ -811,7 +845,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The response opposes the original change: high glucose leads to insulin, which lowers glucose. Positive feedback, where the response adds to the change, is rare and always has an end point (childbirth, a blood clot, the LH surge).",
       "college": "Negative feedback stabilises: the output opposes the error. How well it does so is its gain, correction ÷ remaining error: with a gain of 7 a disturbance that would have moved the variable by 8 units moves it by 1. No proportional loop removes the error completely.",
       "phd": "Closed-loop error = open-loop error ÷ (1 + G). High gain with long delays makes a loop oscillate (Cheyne–Stokes breathing, Mayer waves in pressure at about 0.1 Hz), so real loops trade gain against stability. Positive feedback is used where a switch, not stability, is wanted.",
-      "ex": { "glucose": "Insulin lowers the glucose that released it.", "pressure": "A faster, stronger heart and narrower vessels raise the pressure that fell.", "temperature": "Sweat cools the core that heated; shivering warms the core that cooled.", "water": "Water kept or drunk dilutes blood that grew too concentrated; water passed concentrates blood that grew too dilute." }
+      "ex": { "glucose": "Insulin lowers the glucose that released it.", "pressure": "A faster, stronger heart and narrower vessels raise the pressure that fell.", "temperature": "Sweat cools the core that heated; shivering warms the core that cooled.", "water": "Water kept or drunk dilutes blood that grew too concentrated; water passed concentrates blood that grew too dilute.", "ph": "Breathing out CO₂ and passing acid raise a pH that fell." }
     }
   },
   "lens": {
@@ -827,6 +861,14 @@ canvas.trace{ display:block; width:100%; }
     "reproductive": { "ms": "Some reproductive hormones change the body's thermostat: after ovulation it goes up slightly.", "college": "Progesterone raises the thermal set point by about 0.3–0.5 °C in the luteal phase. The LH surge is one of the few positive-feedback loops in the body." }
   },
   "msgs": {
+    "aAcid": {"title": "Acidaemia (pH below 7.35)", "ms": "The blood became too acidic. You breathe deep and fast and feel sick and tired; below about 7.1 the heart and brain begin to fail.", "college": "pH below 7.35: acidaemia. Below about 7.1–7.2 cardiac contractility and vascular tone fall, arrhythmias become likely and potassium shifts out of cells."},
+    "aAlk": {"title": "Alkalaemia (pH above 7.45)", "ms": "The blood became too alkaline. Tingling lips and fingers, and cramps, are common.", "college": "pH above 7.45: alkalaemia. More calcium binds to albumin, so ionised calcium falls (tingling, cramps), and the oxygen dissociation curve shifts left."},
+    "aStuck": {"title": "Breathing can't help", "ms": "The lungs couldn't blow off carbon dioxide the way a healthy person's do, so nothing softened the fall in pH until the kidneys caught up.", "college": "PaCO₂ stayed well above the healthy loop's during the acid load: a respiratory acidosis on top of the metabolic one (a mixed disorder), as in COPD, exhaustion or sedation."},
+    "aSlow": {"title": "The kidneys are slow to catch up", "ms": "Three days on, the blood is still too acidic: the kidneys can't make new bicarbonate fast enough.", "college": "pH still below 7.35 at 3 days: renal net acid excretion can't regenerate the lost bicarbonate quickly, as in chronic kidney disease or renal tubular acidosis."},
+    "aComp": {"title": "Compensated, not corrected", "ms": "Even before the challenge, carbon dioxide and bicarbonate are both far from normal, but the pH is nearly normal: one loop is making up for the other.", "college": "At baseline PaCO₂ and HCO₃⁻ are both abnormal with pH near normal: a chronic disorder with compensation. Compensation moves the other variable the same way as the primary change, and never quite restores pH."},
+    "aAlt": {"title": "Oxygen first, then pH", "ms": "Up high, the oxygen sensors make you breathe harder. That blows off carbon dioxide and makes the blood alkaline; over the next days the kidneys pass bicarbonate to bring the pH back, and breathing rises a little more.", "college": "At 4,000 m the hypoxic drive overrides the pH loop: PaCO₂ falls and pH rises. Renal bicarbonate excretion over 2–4 days restores pH and lets ventilation rise further, part of ventilatory acclimatisation; acetazolamide speeds this step."},
+    "aHypox": {"title": "Short of oxygen", "ms": "Oxygen in the blood is lower than a healthy climber's, because breathing hardly rose. Headache, breathlessness and altitude sickness are more likely.", "college": "PaO₂ well below the healthy climber's: a blunted hypoxic ventilatory response is linked with acute mountain sickness and high-altitude pulmonary oedema."},
+    "aNormal": {"title": "pH held in range", "ms": "The blood's pH stayed between 7.35 and 7.45 the whole time.", "college": "pH held within 7.35–7.45 throughout: the loop absorbed the challenge."},
     "wHypo": { "title": "Low sodium (hyponatraemia)", "ms": "Blood sodium fell below 135 mmol/L: the blood is too watery. Water moves into cells and brain cells swell: headache and confusion, and fits if it falls fast.", "college": "Sodium below 135 mmol/L: hypotonic hyponatraemia. Water moves into cells; a fast fall towards 125 mmol/L risks cerebral oedema and seizures." },
     "wHyper": { "title": "High sodium (hypernatraemia)", "ms": "Blood sodium rose above 145 mmol/L: the blood is too salty and water leaves the cells. Thirst should be overwhelming.", "college": "Sodium above 145 mmol/L: hypertonicity shrinks cells. With water to hand, thirst normally prevents it, so it means no access to water, no thirst, or large losses of water." },
     "wDilute": { "title": "The urine stays dilute", "ms": "Even with nothing to drink, the kidneys keep making lots of watery urine. That's diabetes insipidus: no ADH, or kidneys that ignore it.", "college": "Urine osmolality stays below plasma osmolality despite water deprivation: diabetes insipidus. Desmopressin then separates central (the urine concentrates) from nephrogenic (it doesn't), as on the kidneys page." },
@@ -917,7 +959,9 @@ canvas.trace{ display:block; width:100%; }
       "deeper": "Pyrogenic cytokines (IL-1β, IL-6, TNF-α) induce COX-2 in the endothelium of the preoptic area, and prostaglandin E2 acting on EP3 receptors on warm-sensitive neurons raises the set point. The rising phase is driven by heat conservation (cutaneous vasoconstriction) and heat production (shivering, and brown fat in infants); the plateau holds the new set point; defervescence brings vasodilation and sweating. Antipyretics work by blocking COX, lowering the set point rather than cooling the body (Guyton and Hall, chapter 74; Boron and Boulpaep).",
       "sources": ["guyton14", "boron3"], "leadsTo": []
     },
-    {"id": "homeo-cdi", "scenario": "cdi", "title": {"ms": "Thirsty all day after an operation", "college": "Polyuria after pituitary surgery, and a day without water"}, "background": ["loop", "water"], "setting": {"ms": "Ana is 35. Since an operation near her pituitary gland she drinks about ten litres a day and passes as much urine. At the clinic she is asked not to drink anything for eight hours.", "college": "A 35-year-old has passed about 10 L of dilute urine a day, and drunk to match, since transsphenoidal pituitary surgery. She has a supervised 8-hour water deprivation test."}, "ask": {"ms": "What happens to her urine and her blood while she can't drink?", "college": "What do her urine osmolality and plasma sodium do during the test?"}, "hypotheses": [{"id": "conc", "text": {"ms": "Her urine gets darker and there's less of it, like anyone's", "college": "The urine concentrates normally and sodium stays normal"}, "reconcile": {"ms": "That's what happens in a healthy person, because ADH rises. Her pituitary can't release ADH, so her kidneys never get the message. Watch Urine 2 h on stay watery.", "college": "That needs ADH. With no osmotic ADH release the collecting duct stays water-tight, so urine osmolality stays near the diluting floor: Urine 2 h on ▼."}}, {"id": "less", "text": {"ms": "Her kidneys stop making urine to save water", "college": "Urine flow falls to the obligatory minimum"}, "reconcile": {"ms": "Healthy kidneys can cut urine to a trickle, but only with ADH. Hers keep going: look at Urine passed.", "college": "Urine flow falls only a little, as the shrinking extracellular volume cuts sodium excretion; without ADH it is still litres over the test (Urine passed ▲)."}}, {"id": "store", "text": {"ms": "Her urine stays watery, but her blood is fine because she drank so much before", "college": "The urine stays dilute, but sodium is protected by her earlier intake"}, "reconcile": {"ms": "The body has no water tank: what she drank before is passed within hours. Without a drink her blood gets saltier by the hour. Watch Sodium 8 h on.", "college": "There is no store beyond body water itself, and it is lost at the urine rate, so sodium rises in proportion to the water lost: Sodium 8 h on ▲."}}, {"id": "dilute", "text": {"ms": "Her urine stays watery and plentiful, and her blood gets saltier", "college": "The urine stays dilute while plasma sodium climbs"}, "reconcile": {"ms": "Yes. Without ADH her kidneys keep passing litres of watery urine even with nothing to drink. She loses water faster than salt, so her blood sodium climbs. That's why the test is stopped once she has lost about 3% of her weight.", "college": "Yes. Without ADH, free water is lost at several mL a minute with no intake, so sodium climbs steeply (Sodium 8 h on ▲) and the test has to stop at 3–5% weight loss. Desmopressin would then concentrate her urine, showing that the kidneys can respond."}}], "correct": "dilute", "watch": ["wUosm", "wNa8", "wUrine"], "expect": {"wUosm": "down", "wNa8": "up", "wUrine": "up"}, "deeper": "Only ADH makes the collecting duct permeable to water: it binds V2 receptors on principal cells and inserts aquaporin-2. Damage to the pituitary stalk or the posterior pituitary leaves urine osmolality near its diluting floor whatever the plasma osmolality, so deprivation raises sodium instead of concentrating the urine. When water is free, osmotic thirst protects her: in the model it holds her sodium near 143 mmol/L at the cost of about 13 L of urine a day. At the end of a real test, desmopressin separates central diabetes insipidus (the urine concentrates) from nephrogenic (it doesn't); not modelled here (Guyton and Hall; Boron and Boulpaep).", "sources": ["guyton14", "boron3"], "leadsTo": []}
+    {"id": "homeo-cdi", "scenario": "cdi", "title": {"ms": "Thirsty all day after an operation", "college": "Polyuria after pituitary surgery, and a day without water"}, "background": ["loop", "water"], "setting": {"ms": "Ana is 35. Since an operation near her pituitary gland she drinks about ten litres a day and passes as much urine. At the clinic she is asked not to drink anything for eight hours.", "college": "A 35-year-old has passed about 10 L of dilute urine a day, and drunk to match, since transsphenoidal pituitary surgery. She has a supervised 8-hour water deprivation test."}, "ask": {"ms": "What happens to her urine and her blood while she can't drink?", "college": "What do her urine osmolality and plasma sodium do during the test?"}, "hypotheses": [{"id": "conc", "text": {"ms": "Her urine gets darker and there's less of it, like anyone's", "college": "The urine concentrates normally and sodium stays normal"}, "reconcile": {"ms": "That's what happens in a healthy person, because ADH rises. Her pituitary can't release ADH, so her kidneys never get the message. Watch Urine 2 h on stay watery.", "college": "That needs ADH. With no osmotic ADH release the collecting duct stays water-tight, so urine osmolality stays near the diluting floor: Urine 2 h on ▼."}}, {"id": "less", "text": {"ms": "Her kidneys stop making urine to save water", "college": "Urine flow falls to the obligatory minimum"}, "reconcile": {"ms": "Healthy kidneys can cut urine to a trickle, but only with ADH. Hers keep going: look at Urine passed.", "college": "Urine flow falls only a little, as the shrinking extracellular volume cuts sodium excretion; without ADH it is still litres over the test (Urine passed ▲)."}}, {"id": "store", "text": {"ms": "Her urine stays watery, but her blood is fine because she drank so much before", "college": "The urine stays dilute, but sodium is protected by her earlier intake"}, "reconcile": {"ms": "The body has no water tank: what she drank before is passed within hours. Without a drink her blood gets saltier by the hour. Watch Sodium 8 h on.", "college": "There is no store beyond body water itself, and it is lost at the urine rate, so sodium rises in proportion to the water lost: Sodium 8 h on ▲."}}, {"id": "dilute", "text": {"ms": "Her urine stays watery and plentiful, and her blood gets saltier", "college": "The urine stays dilute while plasma sodium climbs"}, "reconcile": {"ms": "Yes. Without ADH her kidneys keep passing litres of watery urine even with nothing to drink. She loses water faster than salt, so her blood sodium climbs. That's why the test is stopped once she has lost about 3% of her weight.", "college": "Yes. Without ADH, free water is lost at several mL a minute with no intake, so sodium climbs steeply (Sodium 8 h on ▲) and the test has to stop at 3–5% weight loss. Desmopressin would then concentrate her urine, showing that the kidneys can respond."}}], "correct": "dilute", "watch": ["wUosm", "wNa8", "wUrine"], "expect": {"wUosm": "down", "wNa8": "up", "wUrine": "up"}, "deeper": "Only ADH makes the collecting duct permeable to water: it binds V2 receptors on principal cells and inserts aquaporin-2. Damage to the pituitary stalk or the posterior pituitary leaves urine osmolality near its diluting floor whatever the plasma osmolality, so deprivation raises sodium instead of concentrating the urine. When water is free, osmotic thirst protects her: in the model it holds her sodium near 143 mmol/L at the cost of about 13 L of urine a day. At the end of a real test, desmopressin separates central diabetes insipidus (the urine concentrates) from nephrogenic (it doesn't); not modelled here (Guyton and Hall; Boron and Boulpaep).", "sources": ["guyton14", "boron3"], "leadsTo": []},
+    {"id": "homeo-copd", "scenario": "copd", "title": {"ms": "A smoker's blood on an ordinary day", "college": "Severe COPD: the blood gas on a stable day"}, "background": ["loop", "ph"], "setting": {"ms": "Dev is 68 and smoked for fifty years. His lungs are so damaged that, however hard he tries, he can't move enough air in and out. Today he feels as well as he ever does, and the nurse takes blood from an artery in his wrist.", "college": "A 68-year-old with severe COPD (ventilatory capacity about a third of normal) is clinically stable. An arterial blood gas is taken."}, "ask": {"ms": "What does his blood look like?", "college": "What do his pH, PaCO₂ and bicarbonate show?"}, "hypotheses": [{"id": "normal", "text": {"ms": "Everything is normal, because he feels fine", "college": "A normal blood gas"}, "reconcile": {"ms": "Feeling fine and having normal blood aren't the same. His lungs can't blow off enough carbon dioxide, so it builds up: look at PaCO₂ before.", "college": "Clinical stability reflects compensation, not normality: PaCO₂ before ▲ and HCO₃⁻ before ▲."}}, {"id": "acid", "text": {"ms": "Very acidic, because carbon dioxide builds up", "college": "An uncompensated respiratory acidosis"}, "reconcile": {"ms": "It would be, on the first day. But over weeks his kidneys have kept extra bicarbonate, which cancels most of the acid: look at HCO₃⁻ before.", "college": "That is the acute picture (pH about 7.25 for this PaCO₂). Chronically, renal net acid excretion rises and retains about 4 mmol/L of bicarbonate per 10 mmHg, so the pH is near normal: HCO₃⁻ before ▲."}}, {"id": "comp", "text": {"ms": "Carbon dioxide and bicarbonate both high, pH nearly normal", "college": "High PaCO₂, high bicarbonate, pH just below 7.40"}, "reconcile": {"ms": "Yes. His lungs leave carbon dioxide high, and his kidneys have kept extra bicarbonate to balance it, so his pH is only a little low. That's compensation: the other loop moves the same way and almost, but not quite, puts the pH right.", "college": "Yes: a chronic respiratory acidosis with renal compensation, PaCO₂ about 51 mmHg, HCO₃⁻ about 29 mmol/L, pH about 7.36. Compensation is driven by the remaining error, so it stops short and the pH stays on the side of the primary disorder."}}, {"id": "alk", "text": {"ms": "Slightly alkaline, because his kidneys overcorrect", "college": "A compensated picture with pH above 7.40"}, "reconcile": {"ms": "Loops don't overshoot like that: the kidneys only keep extra bicarbonate while the pH is low, so they stop just short of normal. pH before is slightly low.", "college": "Renal compensation is driven by the residual acidaemia, so it cannot overshoot: pH before ▼. A pH above 7.40 with these values would mean a second, metabolic alkalosis (diuretics, vomiting)."}}], "correct": "comp", "watch": ["aPh0", "aCo0", "aBic0"], "expect": {"aPh0": "down", "aCo0": "up", "aBic0": "up"}, "deeper": "In chronic respiratory acidosis the high PaCO₂ raises proximal tubular H⁺ secretion and ammoniagenesis, so net acid excretion exceeds acid production until plasma bicarbonate has risen about 3.5–4 mmol/L per 10 mmHg of PaCO₂, over 3–5 days. Acutely, non-bicarbonate buffers (mostly haemoglobin) raise bicarbonate only about 1 mmol/L per 10 mmHg. A bicarbonate far above the expected value suggests a second, metabolic alkalosis; one below it suggests a metabolic acidosis too (Guyton and Hall; Boron and Boulpaep).", "sources": ["guyton14", "boron3"], "leadsTo": []},
+    {"id": "homeo-ckd", "scenario": "ckd", "title": {"ms": "A stomach bug with tired kidneys", "college": "Diarrhoea in chronic kidney disease: the recovery"}, "background": ["loop", "ph"], "setting": {"ms": "Margaret is 74 and her kidneys work at about half their old strength. She catches a stomach bug and has a day of bad diarrhoea, which washes bicarbonate, the blood's main buffer, out of her body. After a day the diarrhoea stops.", "college": "A 74-year-old with chronic kidney disease (renal acid excretion at half of normal) has 24 hours of profuse diarrhoea, a bicarbonate loss of about 350 mmol, which then settles."}, "ask": {"ms": "Three days after it started, is her blood back to normal?", "college": "Where is her pH three days after the diarrhoea began?"}, "hypotheses": [{"id": "normal", "text": {"ms": "Back to normal, like anyone's", "college": "Back to normal, like a healthy person's"}, "reconcile": {"ms": "A healthy person's would be: their kidneys pass extra acid and rebuild the bicarbonate in about three days. Hers can only pass about half as much: watch pH 3 days on.", "college": "That needs normal renal reserve. With half the capacity, net acid excretion rises only half as far above production, so bicarbonate is regenerated more slowly: pH 3 days on ▼."}}, {"id": "lungs", "text": {"ms": "Back to normal, because her lungs make up for it", "college": "Normal, because respiratory compensation restores the pH"}, "reconcile": {"ms": "Her lungs do help: she breathes harder and blows off carbon dioxide. But that only softens the fall. Only the kidneys can rebuild the lost bicarbonate.", "college": "Respiratory compensation lowers PaCO₂ (PaCO₂ 24 h on ▼) but only partly restores pH and cannot replace bicarbonate; only renal acid excretion regenerates it, so HCO₃⁻ 3 days on ▼."}}, {"id": "slow", "text": {"ms": "Still too acidic: her kidneys are slow to rebuild the buffer", "college": "Still acidaemic, with bicarbonate well below normal"}, "reconcile": {"ms": "Yes. Her lungs breathe off carbon dioxide within hours, so the pH doesn't fall as far, but rebuilding the lost bicarbonate is the kidneys' job, and hers do it at half speed. Three days on she is still acidic.", "college": "Yes. The lungs compensate within hours, but bicarbonate is regenerated only by renal ammonium and titratable acid excretion, which chronic kidney disease limits. Her bicarbonate was already low before the bug (the chronic metabolic acidosis of CKD), so she also started with less buffer."}}, {"id": "alk", "text": {"ms": "Too alkaline, because she breathes too hard", "college": "Alkalaemic, from over-breathing"}, "reconcile": {"ms": "Breathing harder makes up for some of the acid, but it doesn't overshoot: the drive to breathe fades as the pH comes back. pH 3 days on is still low.", "college": "The chemoreflex is driven by the remaining acidaemia, so it cannot overshoot into alkalaemia while bicarbonate is low: pH 3 days on ▼."}}], "correct": "slow", "watch": ["aPh3", "aBic3"], "expect": {"aPh3": "down", "aBic3": "down"}, "deeper": "Each day the kidneys must excrete the ~1 mmol/kg of non-volatile acid made by diet and metabolism, mostly as ammonium made from glutamine in the proximal tubule: each NH₄⁺ excreted returns one new HCO₃⁻ to the blood. Acidosis induces the enzymes of ammoniagenesis over days, raising ammonium excretion several-fold. In chronic kidney disease the remaining nephrons can make less ammonium in total, so bicarbonate settles lower (metabolic acidosis becomes common once GFR is below about 30 mL/min) and an acid load is repaired slowly; oral sodium bicarbonate is used to correct it (Guyton and Hall; Boron and Boulpaep).", "sources": ["guyton14", "boron3"], "leadsTo": []}
   ],
   "alter": {
     "title": "Your loops",
@@ -931,7 +975,10 @@ canvas.trace{ display:block; width:100%; }
       { "id": "heat", "name": "A run in the heat, not drinking", "params": { "amb": 35, "short": 1000 }, "ms": "Running on a 35 °C day after losing a litre of sweat without drinking.", "college": "An hour's run at 35 °C after a litre of uncorrected fluid loss: sweating capped by hypohydration, so the temperature loop saturates." },
       {"id": "cdi", "name": "Diabetes insipidus, no water", "params": {"adh": 0, "wchal": "dry"}, "ms": "After an operation near the pituitary there is no ADH. Eight hours without water, as in the clinic's test.", "college": "Central diabetes insipidus (no osmotic ADH release) through an 8-hour water deprivation test."},
       {"id": "ndi", "name": "Lithium and the kidneys, no water", "params": {"renal": 10, "wchal": "dry"}, "ms": "Years of lithium have made the kidneys almost deaf to ADH. Eight hours without water.", "college": "Nephrogenic diabetes insipidus (collecting-duct response to ADH at 10%) through a water deprivation test: ADH climbs but the urine stays dilute."},
-      {"id": "siadh", "name": "SIADH and a litre of water", "params": {"ext": 5}, "ms": "A lung tumour makes ADH all the time. Then a litre of water to drink.", "college": "SIADH (5 pg/mL of ADH released whatever the osmolality) with a 1 L water load."}
+      {"id": "siadh", "name": "SIADH and a litre of water", "params": {"ext": 5}, "ms": "A lung tumour makes ADH all the time. Then a litre of water to drink.", "college": "SIADH (5 pg/mL of ADH released whatever the osmolality) with a 1 L water load."},
+      {"id": "copd", "name": "Severe COPD, then a day of acid", "params": {"lung": 35}, "ms": "Badly damaged lungs that can't move enough air, whatever the effort. Then a day of acid.", "college": "Severe COPD (ventilatory capacity 35%): a chronic respiratory acidosis compensated by the kidneys, then a 350 mmol acid load over a day."},
+      {"id": "ckd", "name": "Kidney disease, then a day of acid", "params": {"akid": 50}, "ms": "Kidneys that can pass only half the usual acid. Then a day of diarrhoea washes out bicarbonate.", "college": "Chronic kidney disease (renal acid excretion at 50%): a mild chronic metabolic acidosis, then a 350 mmol bicarbonate loss over a day."},
+      {"id": "althvr", "name": "Altitude with a weak oxygen response", "params": {"achal": "alt", "chemo": 20}, "ms": "Four days at 4,000 m in someone whose oxygen sensors barely respond.", "college": "Four days at 4,000 m with the chemoreflex at 20% (a low hypoxic ventilatory response): less hyperventilation, so a lower PaO₂."}
     ],
     "notes": {
       "loopMeal": { "ms": "The glucose drink is the loop's disturbance: {meal} g of glucose.", "college": "Disturbance: a {meal} g oral glucose load." },
@@ -960,6 +1007,12 @@ canvas.trace{ display:block; width:100%; }
       "loopExt": {"ms": "Extra ADH ({ext} pg/mL) is made whatever the blood is like, so water is kept even when it isn't needed.", "college": "{ext} pg/mL of ADH released regardless of osmolality (SIADH: small-cell lung cancer, brain injury, drugs such as SSRIs and carbamazepine): free water is kept and sodium falls."},
       "pressureWater": {"ms": "The water loop left {pvd} mL less plasma than normal. Less blood for the pressure loop means standing up tests it harder: try Fluid lost beforehand.", "college": "Plasma volume {pvd} mL below the healthy loop's at the end of the water challenge: hypovolaemia loads the baroreflex, as Fluid lost beforehand shows."},
       "waterShort": {"ms": "Fluid lost beforehand is salt and water together. Try the challenge Lose salt and water here to see how thirst and the kidneys replace it.", "college": "Fluid lost beforehand is an isotonic loss: the challenge Lose salt and water shows its repair by thirst, ADH and aldosterone over hours."},
+      "loopAchal": {"ms": "The pH loop's disturbance is now: {achal}.", "college": "Disturbance for the pH loop: {achal}."},
+      "loopChemo": {"ms": "You changed the pH loop's sensors: the chemoreceptors respond at {chemo}% of normal.", "college": "Chemoreflex sensitivity at {chemo}% (the CO₂, H⁺ and hypoxic responses alike, as with opioids and sedatives, in sleep, or a low inherited response): breathing does less of the compensating."},
+      "loopLung": {"ms": "You changed one of the pH loop's effectors: the lungs move {lung}% of the normal air for the same effort.", "college": "Ventilatory capacity at {lung}% (COPD, neuromuscular weakness, chest-wall disease): with breathing effort capped, PaCO₂ rises and the kidneys keep extra bicarbonate to compensate."},
+      "loopAkid": {"ms": "You changed the pH loop's slow effector: the kidneys can pass {akid}% of the normal acid.", "college": "Renal acid excretion at {akid}% (chronic kidney disease, renal tubular acidosis): bicarbonate settles lower and an acid load is repaired slowly."},
+      "phGlucose": {"ms": "With no insulin, fat is burnt to ketones, which are acids: the acid challenge here is what diabetic ketoacidosis does to the pH loop. The case on the questions page follows it across organs.", "college": "Without insulin, lipolysis and hepatic ketogenesis make β-hydroxybutyric and acetoacetic acids that use up bicarbonate: diabetic ketoacidosis is the glucose loop's failure arriving at the pH loop (the case on the questions page follows it)."},
+      "sysPh": {"ms": "The pH reached {phx}. The heart and brain feel it most: an acid heart beats weakly and unevenly, and potassium leaks out of cells.", "college": "pH {phx}: acidaemia below about 7.2 depresses myocardial contractility and vascular tone and shifts K⁺ out of cells; alkalaemia lowers ionised calcium and cerebral blood flow."},
       "sysNa": {"ms": "Sodium reached {nax} mmol/L. Brain cells swell or shrink as water moves in or out, so the nervous system feels it first.", "college": "Sodium {nax} mmol/L: the brain, boxed in by the skull, is the organ most at risk from the water shifts of dysnatraemia, and correcting a chronic one too fast causes the opposite injury (osmotic demyelination)."}
     }
   }
@@ -1008,7 +1061,22 @@ canvas.trace{ display:block; width:100%; }
  "SIADH": {"def": "Syndrome of inappropriate ADH: ADH released whatever the osmolality, so water is kept and blood sodium falls.", "match": ["SIADH"]},
  "hyponatraemia": {"def": "Blood sodium below 135 mmol/L, usually too much water rather than too little salt.", "match": ["hyponatraemia", "hyponatremia"]},
  "hypernatraemia": {"def": "Blood sodium above 145 mmol/L, usually too little water.", "match": ["hypernatraemia", "hypernatremia"]},
- "pressure natriuresis": {"def": "The kidneys passing more sodium and water as blood pressure and volume rise.", "match": ["pressure natriuresis", "natriuresis"]}
+ "pressure natriuresis": {"def": "The kidneys passing more sodium and water as blood pressure and volume rise.", "match": ["pressure natriuresis", "natriuresis"]},
+ "pH": {"def": "A measure of acidity: the lower the pH, the more acid. Blood is kept between 7.35 and 7.45.", "match": ["pH"]},
+ "acidosis": {"def": "A process that adds acid to the body or removes base, lowering the pH (acidaemia once the blood's pH is below 7.35).", "match": ["acidosis", "acidaemia", "acidemia"]},
+ "alkalosis": {"def": "A process that removes acid or adds base, raising the pH (alkalaemia once the blood's pH is above 7.45).", "match": ["alkalosis", "alkalaemia", "alkalemia"]},
+ "bicarbonate": {"def": "HCO₃⁻, the blood's main buffer of acid, normally about 24 mmol/L. The kidneys reclaim and make it; acids use it up.", "match": ["bicarbonate"]},
+ "chemoreceptor": {"def": "A sensor that detects chemicals: here CO₂, acid and O₂ in the blood or the brain's fluid, which drive breathing.", "match": ["chemoreceptor", "chemoreceptors", "chemoreflex"]},
+ "carotid body": {"def": "A tiny cluster of cells where each carotid artery divides, sensing O₂, CO₂ and acid in the blood.", "match": ["carotid bodies", "carotid body"]},
+ "PaCO₂": {"def": "The pressure of carbon dioxide in arterial blood, about 40 mmHg (5.3 kPa), set by breathing.", "match": ["PaCO₂"]},
+ "PaO₂": {"def": "The pressure of oxygen in arterial blood, about 95 mmHg (12.7 kPa) at sea level.", "match": ["PaO₂"]},
+ "net acid excretion": {"def": "The acid the kidneys pass each day as ammonium and titratable acid, minus any bicarbonate lost; normally it matches the ~70 mmol the body makes.", "match": ["net acid excretion"]},
+ "ammonium": {"def": "NH₄⁺, the main form in which the kidneys excrete acid; making it returns new bicarbonate to the blood.", "match": ["ammonium", "ammoniagenesis"]},
+ "compensation": {"def": "The other loop's answer to an acid–base disorder (the lungs for a metabolic one, the kidneys for a respiratory one), which moves the pH back towards normal but not all the way.", "match": ["compensation"]},
+ "Winters' formula": {"def": "The PaCO₂ expected when the lungs compensate for a metabolic acidosis: 1.5 × bicarbonate + 8, ± 2 mmHg.", "match": ["Winters' formula", "Winters’ formula", "Winter's formula"]},
+ "Henderson–Hasselbalch equation": {"def": "pH = 6.1 + log(bicarbonate ÷ 0.03 × PaCO₂): the blood's pH depends on the ratio of bicarbonate to carbon dioxide.", "match": ["Henderson–Hasselbalch equation", "Henderson–Hasselbalch"]},
+ "COPD": {"def": "Chronic obstructive pulmonary disease: narrowed airways and damaged air sacs, mostly from smoking, so less air moves for the same effort.", "match": ["COPD"]},
+ "ketoacids": {"def": "Acids (β-hydroxybutyrate, acetoacetate) the liver makes from fat when insulin is very low; they cause diabetic ketoacidosis.", "match": ["ketoacids", "ketones", "ketoacidosis"]}
 }
 </script>
 <script>
@@ -2984,7 +3052,7 @@ return {
 </script>
 <script>
 /* =============================================================================
-   HOMEOSTASIS LOOPS: page script (the loop figure, four loop models, controls)
+   HOMEOSTASIS LOOPS: page script (the loop figure, five loop models, controls)
    ============================================================================= */
 (() => {
 "use strict";
@@ -2994,12 +3062,13 @@ const C = n => O.color(n);
 const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFixed(1);
 const sgn = x => x < 0 ? "−" + f1(-x) : f1(x);
 
-/* the reader's settings. The challenges (meal, chal, amb, work) are the loops' disturbances:
+/* the reader's settings. The challenges (meal, chal, amb, work, wchal, achal) are the loops' disturbances:
    the healthy reference faces the same challenge, so the dashed lines show what a healthy
    loop does with it, and the ▲/▼ tags show only what the broken parts change. */
 const DEFAULTS = { meal: 75, beta: 100, sens: 100, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
-  wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0 };
-const CHALLENGES = ["meal", "chal", "amb", "work", "wchal"];
+  wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0,
+  achal: "acid", chemo: 100, lung: 100, akid: 100 };
+const CHALLENGES = ["meal", "chal", "amb", "work", "wchal", "achal"];
 const P = { ...DEFAULTS };
 const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k, p[k]])) });
 
@@ -3213,6 +3282,87 @@ function wRun(p, open){
 }
 const wErr = (r, ch) => ch === "loss" ? r.end.pv - WB.PV0 : r.end.na - r.base.na;
 
+/* =========================================================================
+   LOOP 5: pH (the lungs' fast loop on PaCO₂, the kidneys' slow loop on bicarbonate)
+   [H⁺] (nmol/L) = 24 × PaCO₂ (mmHg) ÷ HCO₃⁻ (mmol/L) (Henderson–Hasselbalch in Kassirer–
+   Bleich form; 40 and 24 give pH 7.40). Blood gases are in mmHg, as on the lungs and kidneys
+   pages. Time runs in hours, from 12 h before the challenge to 4 days after it.
+   Bicarbonate: a pool S (the HCO₃⁻ at a PaCO₂ of 40) in an apparent space of 0.5 L/kg (35 L for
+   70 kg; larger in severe acidosis as bone and cells buffer, not modelled). Actual HCO₃⁻ = S
+   plus non-bicarbonate buffering of CO₂: +1 mmol/L per 10 mmHg above 40 and −2 below (the
+   acute rules of thumb on the kidneys page). S falls with acid made (70 mmol/day, about
+   1 mmol/kg, from diet and metabolism) and any acid load, and rises with net acid excretion.
+   Lungs: alveolar ventilation (× rest, 4.3 L/min) sets PaCO₂ = 40 ÷ ventilation at a fixed CO₂
+   output (the alveolar ventilation equation). The drive is the lungs page's chemoreflex:
+   0.29 × rest per mmHg above a CO₂ set point (2 L/min per mmHg on 7 L/min), steeper when
+   hypoxic, a brake of half that below it (the lungs page uses 0.15 for minutes; half gives
+   altitude's slower ventilatory acclimatisation over days here), and hypoxic drive
+   8/7 × 1.4 × (14 ÷ (PaO₂ − 25)) from the carotid bodies, zero at sea level. The set point
+   follows the brain's bicarbonate, which lags the blood's by 6 hours: −1.1 mmHg per mmol/L
+   below 24 (anchored at 40/24, inside Winters' 1.5 × HCO₃⁻ + 8 ± 2 from a bicarbonate of
+   about 10 to 20) and +0.7 above. Effort saturates softly at 2.5 × rest (a model choice for
+   the most breathing that can be kept up), and the lungs' capacity scales what that effort
+   achieves, so damaged lungs retain CO₂. PaO₂ = PIO₂ − PaCO₂ ÷ 0.8 − 5 (A–a gradient); PIO₂
+   149 mmHg at sea level and 87 at 4,000 m (barometric pressure 461 mmHg, as on the lungs page).
+   PaCO₂ is solved by bisection at each step: breathing settles within minutes, which on this
+   time scale is at once. The carotid bodies' own acclimatisation over days is not modelled.
+   Kidneys: net acid excretion (mmol/day) = capacity × 70 × (1 + 0.2 × (PaCO₂ − 40) − 0.5 ×
+   (HCO₃⁻ − 24)), reached with a 24-hour lag (ammoniagenesis is induced over days). The ratio
+   0.2 ÷ 0.5 gives 0.4 mmol/L of chronic compensation per mmHg of PaCO₂ (textbooks: 3.5–4 per
+   10 mmHg in acidosis, 4–5 in alkalosis); 0.5 lets a healthy kidney excrete about 200 mmol/day
+   at a bicarbonate of 14. Each run settles for 40 days with its own parts first.
+   Values are typical and simplified for teaching.
+   ========================================================================= */
+const AB = { P0: 40, B0: 24, PROD: 70, VD: 35, G: 2 / 7, BRAKE: .5, SL: 1.1, SH: .7, AH: 1.6, TC: 6, DMAX: 2.5, KP: .2, KB: .5, TR: 24,
+  BUP: .1, BDN: .2, AA: 5, PIO2: 149.2, PIO2ALT: 86.6, LOAD: 350, LOADH: 24, VA0: 4.3, DT: 1 / 6, T0: -12, T1: 96, SETTLE: 40 * 24 };
+const ABLAB = { acid: "A day of acid (350 mmol)", alt: "Four days at 4,000 m" };
+const hOf = (P, B) => 24 * P / B, phOf = H => 9 - Math.log10(H);
+AB.HYP0 = 14 / (AB.PIO2 - AB.P0 / .8 - AB.AA - 25);
+const hypx = po2 => clamp(14 / Math.max(1, po2 - 25) - AB.HYP0, 0, 3);
+const bufOf = P => P > AB.P0 ? AB.BUP * (P - AB.P0) : AB.BDN * (P - AB.P0);
+function aRun(p, open){
+  let S = AB.B0, Bc = AB.B0, R = AB.PROD, frozen = null;
+  const pts = [], st = {};
+  const vent = (P, pio2) => {
+    const B = S + bufOf(P), po2 = pio2 - P / .8 - AB.AA, hx = hypx(po2);
+    const set = AB.P0 + (Bc < AB.B0 ? -AB.SL * (AB.B0 - Bc) : AB.SH * (Bc - AB.B0)), e = P - set;
+    const d = 1 + p.chemo / 100 * ((e > 0 ? AB.G * (1 + hx) : AB.BRAKE * AB.G) * e + AB.AH * hx);
+    const eff = d > 1 ? 1 + (AB.DMAX - 1) * (1 - Math.exp(-(d - 1) / (AB.DMAX - 1))) : Math.max(.15, d);
+    return { v: p.lung / 100 * eff, B, po2 };
+  };
+  const step = (t, on) => {
+    const pio2 = on && p.achal === "alt" ? AB.PIO2ALT : AB.PIO2, dt = AB.DT;
+    let P, o;
+    if (frozen){ P = AB.P0 / frozen.v; o = vent(P, pio2); o.v = frozen.v; }
+    else {
+      let lo = 5, hi = 160;
+      for (let i = 0; i < 36; i++){ const m = (lo + hi) / 2; if (m * vent(m, pio2).v > AB.P0) hi = m; else lo = m; }
+      P = (lo + hi) / 2; o = vent(P, pio2);
+    }
+    Bc += (o.B - Bc) * (1 - Math.exp(-dt / AB.TC));
+    if (!frozen){
+      const target = Math.max(-300, p.akid / 100 * AB.PROD * (1 + AB.KP * (P - AB.P0) - AB.KB * (o.B - AB.B0)));
+      R += (target - R) * (1 - Math.exp(-dt / AB.TR));
+    }
+    const load = on && p.achal === "acid" && t < AB.LOADH ? AB.LOAD / AB.LOADH : 0;   /* mmol/h */
+    S += ((R - AB.PROD) / 24 - load) * dt / AB.VD;
+    const H = hOf(P, o.B);
+    Object.assign(st, { P, B: o.B, H, ph: phOf(H), po2: o.po2, v: o.v, R });
+  };
+  for (let t = -AB.SETTLE; t < AB.T0 - 1e-9; t += AB.DT) step(t, false);       /* 40 days: the loop's own steady state */
+  for (let i = 0; ; i++){
+    const t = Math.round((AB.T0 + i * AB.DT) * 1e6) / 1e6;
+    if (t > AB.T1 + 1e-9) break;
+    if (t === 0 && open) frozen = { v: st.v, R: st.R };
+    step(t, t >= 0);
+    if (i % 3 === 0) pts.push({ t: Math.round(t * 2) / 2, ...st });
+  }
+  const at = h => pts.find(o => o.t === h) || pts[pts.length - 1];
+  const after = pts.filter(o => o.t >= 0), ph = after.map(o => o.ph);
+  return { pts, base: at(-.5), one: at(24), three: at(72), end: pts[pts.length - 1], phMin: Math.min(...ph), phMax: Math.max(...ph),
+    hErr: after.reduce((a, o) => a + o.H - 40, 0) / after.length };
+}
+
 /* the loop's gain: correction ÷ the error that remains, comparing the loop with itself cut */
 const gainOf = (errOpen, errClosed) => Math.abs(errClosed) > 1e-3 ? -(errOpen - errClosed) / errClosed : null;
 const Sim = {};
@@ -3231,6 +3381,11 @@ function recompute(){
   /* the water loop's gain on sodium 8 h on (on plasma volume for an isotonic loss, which leaves sodium alone) */
   const wg = (c, o) => { const ec = wErr(c, P.wchal); return Math.abs(ec) > (P.wchal === "loss" ? .005 : .05) ? gainOf(wErr(o, P.wchal), ec) : null; };
   Sim.wGain = wg(Sim.w, Sim.wO); Sim.wGain0 = wg(Sim.w0, wRun(R, true));
+  Sim.a = aRun(P); Sim.a0 = aRun(R); Sim.aO = aRun(P, true);
+  /* the pH loop's gain on the acid load: the mean [H⁺] error over the four days, against the
+     loop cut. At altitude the disturbance arrives through breathing itself, so there is none. */
+  const ag = (c, o) => { const ec = c.hErr - (c.base.H - 40); return P.achal === "acid" && Math.abs(ec) > .05 ? gainOf(o.hErr - (o.base.H - 40), ec) : null; };
+  Sim.aGain = ag(Sim.a, Sim.aO); Sim.aGain0 = ag(Sim.a0, aRun(R, true));
 }
 
 /* =========================================================================
@@ -3309,7 +3464,8 @@ const SHORT = {
   glucose: { variable: "Blood glucose", sensor: "β-cells (pancreas)", centre: "β-cells (pancreas)", effector: "Muscle, fat, liver", disturbance: "A meal", setpoint: "~5 mmol/L" },
   pressure: { variable: "Mean arterial pressure", sensor: "Baroreceptors", centre: "Brainstem (NTS, medulla)", effector: "Heart, arterioles, veins", disturbance: "Standing up", setpoint: "~90 mmHg" },
   temperature: { variable: "Core temperature", sensor: "Thermoreceptors", centre: "Hypothalamus", effector: "Sweat, skin vessels, shivering", disturbance: "A run, the weather", setpoint: "~37 °C" },
-  water: { variable: "Plasma osmolality", sensor: "Osmoreceptors", centre: "Hypothalamus (ADH, thirst)", effector: "Kidneys, drinking", disturbance: "Drinking, water lost", setpoint: "~287 mOsm/kg" }
+  water: { variable: "Plasma osmolality", sensor: "Osmoreceptors", centre: "Hypothalamus (ADH, thirst)", effector: "Kidneys, drinking", disturbance: "Drinking, water lost", setpoint: "~287 mOsm/kg" },
+  ph: { variable: "Arterial pH", sensor: "Chemoreceptors, kidney cells", centre: "Medulla; the tubule cells", effector: "Lungs (CO₂), kidneys (acid)", disturbance: "Acid made or lost, altitude", setpoint: "pH 7.40" }
 };
 let riders = [];
 function buildLoop(){
@@ -3366,7 +3522,7 @@ function animLoop(dt){
 }
 O.inspector($("#loop [data-inspector]"), id => {
   const p = O.get(`parts.${id}`); if (!p || !p.ex) return "";
-  const rows = ["glucose", "pressure", "temperature", "water"].filter(k => p.ex[k]).map(k => `<p class="prose small" style="margin:6px 0 0"><b>${esc(O.get(`sections.loop.views.${k}`))}:</b> ${O.text(p.ex[k])}</p>`).join("");
+  const rows = ["glucose", "pressure", "temperature", "water", "ph"].filter(k => p.ex[k]).map(k => `<p class="prose small" style="margin:6px 0 0"><b>${esc(O.get(`sections.loop.views.${k}`))}:</b> ${O.text(p.ex[k])}</p>`).join("");
   return rows ? `<div style="margin-top:10px">${rows}</div>` : "";
 });
 
@@ -3402,15 +3558,16 @@ function setMini(m, acts, values, top){
 /* =========================================================================
    SECTIONS: charts, mini loops, readouts
    ========================================================================= */
-const gC = makeCanvas($("#gluChart")), bC = makeCanvas($("#bpChart")), tC = makeCanvas($("#tChart")), wC = makeCanvas($("#wChart"));
-const PLAY = { g: 0, b: 0, t: 0, w: 0 };                 /* playheads, as a share of each run */
-const PLAY_S = { g: 14, b: 10, t: 12, w: 14 };           /* seconds for one replay of each run */
-let gMini, bMini, tMini, wMini;
+const gC = makeCanvas($("#gluChart")), bC = makeCanvas($("#bpChart")), tC = makeCanvas($("#tChart")), wC = makeCanvas($("#wChart")), aC = makeCanvas($("#aChart"));
+const PLAY = { g: 0, b: 0, t: 0, w: 0, a: 0 };           /* playheads, as a share of each run */
+const PLAY_S = { g: 14, b: 10, t: 12, w: 14, a: 16 };    /* seconds for one replay of each run */
+let gMini, bMini, tMini, wMini, aMini;
 function buildMinis(){
   gMini = buildMini($("#gluLoop"), { back: "− insulin lowers glucose", boxes: [["Blood glucose", ""], ["Sensor: β-cell", ""], ["Insulin", ""], ["Muscle, fat, liver", ""]] });
   bMini = buildMini($("#bpLoop"), { back: "− a faster heart, narrower vessels raise the pressure", boxes: [["Mean pressure", ""], ["Baroreceptors", ""], ["Brainstem", ""], ["Heart, vessels", ""]] });
   tMini = buildMini($("#tLoop"), { back: "− sweat cools, shivering warms", boxes: [["Core temperature", ""], ["Thermoreceptors", ""], ["Hypothalamus", ""], ["Skin, sweat, muscle", ""]] });
   wMini = buildMini($("#wLoop"), { back: "− water kept or drunk dilutes the blood; water passed concentrates it", boxes: [["Osmolality", ""], ["Osmoreceptors", ""], ["ADH and thirst", ""], ["Kidneys, drinking", ""]] });
+  aMini = buildMini($("#aLoop"), { back: "− breathing out CO₂ (minutes) and passing acid (days) bring the pH back", boxes: [["Blood pH", ""], ["Chemoreceptors", ""], ["Brainstem, kidneys", ""], ["Lungs, kidneys", ""]] });
 }
 const idxAt = (pts, share) => pts[clamp(Math.round(share * (pts.length - 1)), 0, pts.length - 1)];
 function drawGlu(){
@@ -3493,6 +3650,32 @@ function drawW(){
     ]
   });
 }
+function drawA(){
+  const a = Sim.a, a0 = Sim.a0, aO = Sim.aO, head = idxAt(a.pts, PLAY.a).t;
+  const all = [a, a0, aO].flatMap(r => r.pts);
+  const lo = Math.min(7.2, Math.floor((Math.min(...all.map(o => o.ph)) - .02) * 10) / 10), hi = Math.max(7.6, Math.ceil((Math.max(...all.map(o => o.ph)) + .02) * 10) / 10);
+  const cHi = Math.max(50, Math.ceil(Math.max(...all.map(o => o.P)) / 10) * 10), cLo = Math.min(30, Math.floor(Math.min(...all.map(o => o.P)) / 10) * 10);
+  const bHi = Math.max(30, Math.ceil(Math.max(...all.map(o => o.B)) / 10) * 10), bLo = Math.min(10, Math.floor(Math.min(...all.map(o => o.B)) / 10) * 10);
+  const ser = (pts, k) => pts.map(o => [o.t, o[k]]), tk = [];
+  for (let v = Math.round(lo * 10); v <= Math.round(hi * 10); v++) tk.push((v / 10).toFixed(1));
+  const near = t => a.pts.find(o => o.t === t) || a.pts[0];
+  chart(aC, {
+    x: { min: AB.T0, max: AB.T1, ticks: [0, 24, 48, 72, 96], fmt: t => t ? `day ${t / 24}` : "start", label: "days after the challenge" },
+    mark: { x: 0, label: ABLAB[P.achal] }, head,
+    panels: [
+      { h: 1.3, min: lo, max: hi, unit: "Arterial pH", ticks: tk.map(Number),
+        lines: [{ y: 7.45, col: "--warn", label: "7.45" }, { y: 7.35, col: "--warn", label: "7.35" }],
+        series: [{ pts: ser(aO.pts, "ph"), col: "--ph", w: 1.5, alpha: .3 }, { pts: ser(a0.pts, "ph"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(a.pts, "ph"), col: "--ph", w: 2.4 }],
+        dots: [t => ({ y: near(t).ph, col: "--ph" })] },
+      { h: .85, min: cLo, max: cHi, unit: "PaCO₂ (mmHg): the lungs", ticks: [cLo, (cLo + cHi) / 2, cHi],
+        series: [{ pts: ser(a0.pts, "P"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(a.pts, "P"), col: "--co2", w: 2.2 }],
+        dots: [t => ({ y: near(t).P, col: "--co2" })] },
+      { h: .85, min: bLo, max: bHi, unit: "HCO₃⁻ (mmol/L): the kidneys", ticks: [bLo, (bLo + bHi) / 2, bHi],
+        series: [{ pts: ser(a0.pts, "B"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(a.pts, "B"), col: "--bic", w: 2.2 }],
+        dots: [t => ({ y: near(t).B, col: "--bic" })] }
+    ]
+  });
+}
 function miniAt(){
   const g = idxAt(Sim.g.pts, PLAY.g), b = idxAt(Sim.b.pts, PLAY.b), t = idxAt(Sim.t.pts, PLAY.t);
   const gt = g.t < 0 ? `${-g.t} min before the drink` : `${Math.floor(g.t / 60)} h ${String(g.t % 60).padStart(2, "0")} min after the drink`;
@@ -3508,12 +3691,16 @@ function miniAt(){
   const wt = w.t < WB.AT ? `${WB.AT - w.t} min before the challenge` : `${Math.floor((w.t - WB.AT) / 60)} h ${String((w.t - WB.AT) % 60).padStart(2, "0")} min after the challenge`;
   setMini(wMini, [clamp(Math.abs(dev) / 8), clamp(Math.abs(dev) / 8), clamp(w.adh / 6), clamp(w.v / 10)],
     [`${f0(w.posm)} mOsm/kg`, dev > 1.5 ? "too concentrated" : dev < -1.5 ? "too dilute" : "on target", `ADH ${f1(w.adh)}${w.thirst > .5 ? " · thirsty" : " pg/mL"}`, `urine ${f1(w.v)} mL/min`], wt);
+  const a = idxAt(Sim.a.pts, PLAY.a), aerr = a.ph - 7.4;
+  const at = a.t < 0 ? `${-a.t} h before the challenge` : `day ${Math.floor(a.t / 24)}, ${Math.floor(a.t % 24)} h after the challenge`;
+  setMini(aMini, [clamp(Math.abs(aerr) / .15), clamp(Math.abs(aerr) / .15), clamp(Math.abs(a.v - 1) / .6 + Math.abs(a.R - AB.PROD) / 200), clamp(Math.abs(a.v - 1) / .6 + Math.abs(a.R - AB.PROD) / 200)],
+    [`pH ${a.ph.toFixed(2)}`, aerr < -.03 ? "too acid" : aerr > .03 ? "too alkaline" : "on target", `breathing ×${f1(a.v)}`, `acid out ${f0(a.R)} mmol/day`], at);
 }
 
 /* =========================================================================
    CONTROLS
    ========================================================================= */
-const loopSeg = O.choice($("#loopSeg"), { label: "Example", options: ["general", "glucose", "pressure", "temperature", "water"].map(k => [k, O.get(`sections.loop.views.${k}`)]), value: V.ex, onChange: v => { V.ex = v; buildLoop(); } });
+const loopSeg = O.choice($("#loopSeg"), { label: "Example", options: ["general", "glucose", "pressure", "temperature", "water", "ph"].map(k => [k, O.get(`sections.loop.views.${k}`)]), value: V.ex, onChange: v => { V.ex = v; buildLoop(); } });
 $("#loopTools").insertAdjacentHTML("beforeend", `<button type="button" class="chip" id="loopLab" aria-pressed="true">Labels</button>`);
 const loopLab = $("#loopLab");
 loopLab.addEventListener("click", () => { V.labels = !V.labels; loopLab.setAttribute("aria-pressed", String(V.labels)); loopFig.classList.toggle("hide-labels", !V.labels); });
@@ -3536,23 +3723,30 @@ S.renal = slider($("#wSliders"), { id: "wRenal", label: "Kidneys' response to AD
 S.thirst = slider($("#wSliders"), { id: "wThirst", label: "Thirst", min: 0, max: 100, step: 10, value: P.thirst, ends: ["None", "Normal"] });
 S.aldo = slider($("#wSliders"), { id: "wAldo", label: "Aldosterone the adrenals make", min: 0, max: 150, step: 10, value: P.aldo, ends: ["None (Addison's)", "Half again"] });
 S.ext = slider($("#wSliders"), { id: "wExt", label: "ADH made regardless (SIADH)", min: 0, max: 10, step: 1, value: P.ext, ends: ["None", "10 pg/mL"] });
+const aSeg = O.choice($("#aSeg"), { label: "The challenge", options: [["acid", "A day of acid"], ["alt", "Go to 4,000 m"]], value: P.achal, onChange: v => { P.achal = v; changed(); } });
+S.chemo = slider($("#aSliders"), { id: "aChemo", label: "Chemoreceptor sensitivity", min: 0, max: 150, step: 10, value: P.chemo, ends: ["None", "Half again"] });
+S.lung = slider($("#aSliders"), { id: "aLung", label: "Air the lungs can move", min: 30, max: 100, step: 5, value: P.lung, ends: ["30% (severe COPD)", "Normal"] });
+S.akid = slider($("#aSliders"), { id: "aKid", label: "Acid the kidneys can pass", min: 40, max: 100, step: 10, value: P.akid, ends: ["40% (kidney disease)", "Normal"] });
 for (const [k, s] of Object.entries(S)) s.addEventListener("input", () => { P[k] = k === "set" ? Math.round(+s.value * 10) / 10 : +s.value; changed(); });
 const OUT = {
   meal: v => v ? v + " g" : "none", beta: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
   amb: v => v + " °C", work: v => v ? v + " W" : "rest", set: v => f1(v) + " °C", sweat: v => v + "%",
-  adh: v => v + "%", renal: v => v + "%", thirst: v => v + "%", aldo: v => v + "%", ext: v => v ? v + " pg/mL" : "none"
+  adh: v => v + "%", renal: v => v + "%", thirst: v => v + "%", aldo: v => v + "%", ext: v => v ? v + " pg/mL" : "none",
+  chemo: v => v + "%", lung: v => v + "%", akid: v => v + "%"
 };
 function syncUI(){
   for (const [k, s] of Object.entries(S)){ s.value = P[k]; $("#" + s.id + "-o").textContent = OUT[k](P[k]); }
-  chalSeg.set(P.chal); wSeg.set(P.wchal); loopSeg.set(V.ex);
+  chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); loopSeg.set(V.ex);
 }
 readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gIns", "Peak insulin"], ["gUrine", "Glucose in urine"], ["gGain", "Loop gain"]]);
 readouts("#bpRO", [["pBase", "Pressure lying down"], ["pMin", "Lowest pressure"], ["p1", "Pressure at 1 min"], ["pHr", "Heart rate at 1 min"], ["pSv", "Stroke volume, 1 min"], ["pGain", "Loop gain"]]);
 readouts("#wRO", [["wNa0", "Sodium before"], ["wNa8", "Sodium 8 h on"], ["wAdh", "ADH 2 h on"], ["wUosm", "Urine 2 h on"], ["wUrine", "Urine passed"], ["wDrunk", "Water drunk"], ["wPv", "Plasma volume, 8 h"], ["wGain", "Loop gain"]]);
+readouts("#aRO", [["aPh0", "pH before"], ["aCo0", "PaCO₂ before"], ["aBic0", "HCO₃⁻ before"], ["aPh1", "pH 24 h on"], ["aCo1", "PaCO₂ 24 h on"], ["aPo2", "PaO₂ 24 h on"], ["aPh3", "pH 3 days on"], ["aBic3", "HCO₃⁻ 3 days on"], ["aNae", "Acid passed, day 3"], ["aGain", "Loop gain"]]);
 readouts("#tRO", [["tCore", "Core at 1 h"], ["tPeak", "Highest core"], ["tSweat", "Sweat rate at 1 h"], ["tShiv", "Most shivering"], ["tSkin", "Skin blood flow, 1 h"], ["tGain", "Loop gain"]]);
 $("#gluLegend").innerHTML = legend([["--glu", "Glucose"], ["--ins", "Insulin"], ["--line-strong", "Healthy, same drink", "dash"], ["--glu", "Loop cut (insulin stays at fasting)", "dot"]]);
 $("#bpLegend").innerHTML = legend([["--map", "Mean pressure"], ["--hr", "Heart rate"], ["--line-strong", "Healthy, same challenge", "dash"], ["--map", "Loop cut (no reflex)", "dot"]]);
 $("#wLegend").innerHTML = legend([["--na", "Sodium"], ["--adh", "ADH"], ["--urine", "Urine flow"], ["--line-strong", "Healthy, same challenge", "dash"], ["--na", "Loop cut (ADH, thirst, aldosterone frozen)", "dot"]]);
+$("#aLegend").innerHTML = legend([["--ph", "pH"], ["--co2", "PaCO₂"], ["--bic", "Bicarbonate"], ["--line-strong", "Healthy, same challenge", "dash"], ["--ph", "Loop cut (breathing and the kidneys frozen)", "dot"]]);
 $("#tLegend").innerHTML = legend([["--core", "Core temperature"], ["--sweat", "Sweating"], ["--shiver", "Shivering"], ["--line-strong", "Healthy, same challenge", "dash"], ["--core", "Loop cut (effectors frozen)", "dot"]]);
 $$("[data-links]").forEach(n => { n.innerHTML = (O.get(`links.${n.dataset.links}`) || []).map(l => `<a class="chip" href="${esc(l.href)}">${esc(l.label)} ›</a>`).join(""); });
 
@@ -3607,6 +3801,22 @@ function renderAll(){
   if (P.wchal === "water" && (w.urine4 - 240 * WB.V0) / 1000 < .5) wm.push(alertBox("warn", "wRetain"));
   if (!wm.length) wm.push(alertBox("ok", "wNormal"));
   putHTML($("#wMsg"), wm.join(""));
+  const a = Sim.a, a0 = Sim.a0, f2 = x => x.toFixed(2);
+  ro("aPh0", f2(a.base.ph), "", D(a.base.ph, a0.base.ph, 2)); ro("aCo0", f0(a.base.P), "mmHg", D(a.base.P, a0.base.P)); ro("aBic0", f0(a.base.B), "mmol/L", D(a.base.B, a0.base.B));
+  ro("aPh1", f2(a.one.ph), "", D(a.one.ph, a0.one.ph, 2)); ro("aCo1", f0(a.one.P), "mmHg", D(a.one.P, a0.one.P)); ro("aPo2", f0(a.one.po2), "mmHg", D(a.one.po2, a0.one.po2));
+  ro("aPh3", f2(a.three.ph), "", D(a.three.ph, a0.three.ph, 2)); ro("aBic3", f0(a.three.B), "mmol/L", D(a.three.B, a0.three.B));
+  ro("aNae", f0(a.three.R), "mmol/day", D(a.three.R, a0.three.R));
+  ro("aGain", Sim.aGain == null ? "–" : sgn(Sim.aGain), "", Sim.aGain != null && Sim.aGain0 != null ? D(Sim.aGain, Sim.aGain0, 1) : "");
+  O.setStat("ph1", f2(a.one.ph), D(a.one.ph, a0.one.ph, 2) ? `healthy ${f2(a0.one.ph)}` : ABLAB[P.achal].toLowerCase());
+  const am = [];
+  if (Math.abs(a.base.P - AB.P0) > 5 || Math.abs(a.base.B - AB.B0) > 3) am.push(alertBox("warn", "aComp"));
+  if (a.phMin < 7.35) am.push(alertBox("warn", "aAcid"));
+  if (a.phMax > 7.45) am.push(alertBox("warn", "aAlk"));
+  if (P.achal === "acid" && a.one.P - a0.one.P > 5) am.push(alertBox("warn", "aStuck"));
+  if (P.achal === "acid" && a.three.ph < 7.35) am.push(alertBox("warn", "aSlow"));
+  if (P.achal === "alt"){ am.push(alertBox("ok", "aAlt")); if (a0.one.po2 - a.one.po2 > 2) am.push(alertBox("warn", "aHypox")); }
+  if (!am.length) am.push(alertBox("ok", "aNormal"));
+  putHTML($("#aMsg"), am.join(""));
   miniAt();
 }
 
@@ -3618,16 +3828,19 @@ const LABEL = {
   chal: () => "Lose a litre of blood", reflex: () => P.reflex ? `Baroreflex ${P.reflex}%` : "Baroreflex cut", short: () => `${(P.short / 1000).toFixed(1)} L of fluid lost`,
   amb: () => `Air ${P.amb} °C`, work: () => P.work ? `Exercise heat ${P.work} W` : "Resting, no exercise", set: () => `Set point ${f1(P.set)} °C`, sweat: () => `Sweating ${P.sweat}%`,
   wchal: () => WLAB[P.wchal], adh: () => P.adh ? `ADH release ${P.adh}%` : "No ADH (central DI)", renal: () => P.renal ? `Kidneys' ADH response ${P.renal}%` : "Kidneys deaf to ADH",
-  thirst: () => P.thirst ? `Thirst ${P.thirst}%` : "No thirst", aldo: () => P.aldo ? `Aldosterone ${P.aldo}%` : "No aldosterone", ext: () => `${P.ext} pg/mL ADH regardless`
+  thirst: () => P.thirst ? `Thirst ${P.thirst}%` : "No thirst", aldo: () => P.aldo ? `Aldosterone ${P.aldo}%` : "No aldosterone", ext: () => `${P.ext} pg/mL ADH regardless`,
+  achal: () => ABLAB[P.achal], chemo: () => P.chemo ? `Chemoreceptors ${P.chemo}%` : "No chemoreflex", lung: () => `Lungs move ${P.lung}% of the air`, akid: () => `Kidneys pass ${P.akid}% of the acid`
 };
 const SECTION = { meal: "glucose", beta: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
-  wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water" };
+  wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water", achal: "ph", chemo: "ph", lung: "ph", akid: "ph" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   return { meal: P.meal, beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
     pgain: Sim.bGain == null ? "–" : sgn(Sim.bGain), urine: f0(Sim.g.urine), vaso: f0(100 * Sim.t.end.vaso), swcap: f0(100 * Sim.t.cap), p1: f0(Sim.b.map1), core: f1(Sim.t.peak),
     wchal: WLAB[P.wchal].toLowerCase(), adh: P.adh, renal: P.renal, thirst: P.thirst, aldo: P.aldo, ext: P.ext, pvd: f0(1000 * (Sim.w0.end.pv - Sim.w.end.pv)),
-    nax: f0(Sim.w.naMin < 135 ? Sim.w.naMin : Sim.w.naMax) };
+    nax: f0(Sim.w.naMin < 135 ? Sim.w.naMin : Sim.w.naMax),
+    achal: ABLAB[P.achal].toLowerCase(), chemo: P.chemo, lung: P.lung, akid: P.akid,
+    phx: (7.4 - Sim.a.phMin > Sim.a.phMax - 7.4 ? Sim.a.phMin : Sim.a.phMax).toFixed(2) };
 }
 O.alter({
   title: () => O.get("alter.title"),
@@ -3644,7 +3857,9 @@ O.alter({
       N("meal", "loopMeal"); N("beta", "loopBeta"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
       N("short", "loopShort"); N("amb", "loopAmb"); N("work", "loopWork"); N("set", "loopSet"); N("sweat", "loopSweat");
       N("wchal", "loopWchal"); N("adh", "loopAdh"); N("renal", "loopRenal"); N("thirst", "loopThirst"); N("aldo", "loopAldo"); N("ext", "loopExt");
+      N("achal", "loopAchal"); N("chemo", "loopChemo"); N("lung", "loopLung"); N("akid", "loopAkid");
     }
+    if (sec === "ph" && P.beta <= 20) N("beta", "phGlucose");
     if (sec === "water" && P.short > 0) N("short", "waterShort");
     if (sec === "pressure"){
       if (Sim.g.urine >= 1) N(["beta", "sens", "meal"], "pressureGlucose");
@@ -3659,6 +3874,7 @@ O.alter({
       if (Sim.t.peak > 39.5 && P.set < 39) N(["amb", "work", "sweat", "short"], "sysHeat");
       if (P.set > 37) N("set", "sysFever");
       if (Sim.w.naMin < 130 || Sim.w.naMax > 150) N(["adh", "renal", "thirst", "aldo", "ext", "wchal"], "sysNa");
+      if (Sim.a.phMin < 7.2 || Sim.a.phMax > 7.55) N(["chemo", "lung", "akid", "achal"], "sysPh");
     }
     return out;
   },
@@ -3674,16 +3890,18 @@ O.alter({
     if (Q.get("chal") === "bleed") P.chal = "bleed";
     num("adh", 0, 150, 10); num("renal", 0, 100, 10); num("thirst", 0, 100, 10); num("aldo", 0, 150, 10); num("ext", 0, 10, 1);
     if (["dry", "loss", "salt"].includes(Q.get("wchal"))) P.wchal = Q.get("wchal");
+    num("chemo", 0, 150, 10); num("lung", 30, 100, 5); num("akid", 40, 100, 10);
+    if (Q.get("achal") === "alt") P.achal = "alt";
   }
 });
-function dirty(){ gC.dirty = bC.dirty = tC.dirty = wC.dirty = true; }
+function dirty(){ gC.dirty = bC.dirty = tC.dirty = wC.dirty = aC.dirty = true; }
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
 
 /* =========================================================================
    EXPORT DATA
    ========================================================================= */
 O.exportData(() => {
-  const { g, g0, gO, b, b0, bO, t, t0, tO, w, w0, wO } = Sim;
+  const { g, g0, gO, b, b0, bO, t, t0, tO, w, w0, wO, a, a0, aO } = Sim;
   return [
     { name: "Glucose tolerance test", columns: ["Minutes after the drink", "Glucose (mmol/L)", "Insulin (pmol/L)", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Glucose with the loop cut (mmol/L)"],
       rows: g.pts.filter(o => o.t % 10 === 0).map(o => { const r = g0.pts.find(x => x.t === o.t), q = gO.pts.find(x => x.t === o.t); return [o.t, f1(o.G), f0(o.I), f1(r.G), f0(r.I), f1(q.G)]; }) },
@@ -3692,10 +3910,12 @@ O.exportData(() => {
     { name: "Core temperature", columns: ["Minutes", "Core temperature (°C)", "Set point (°C)", "Sweating (W)", "Shivering (W)", "Skin blood flow (% of maximum)", "Healthy core temperature (°C)", "Core temperature with the loop cut (°C)"],
       rows: t.pts.map((o, i) => [o.m, o.T.toFixed(2), f1(o.set), f0(o.sw), f0(o.sh), f0(100 * o.vaso), t0.pts[i].T.toFixed(2), tO.pts[i].T.toFixed(2)]) },
     { name: "Water and salt", columns: ["Minutes after the challenge", "Sodium (mmol/L)", "Plasma osmolality (mOsm/kg)", "ADH (pg/mL)", "Urine osmolality (mOsm/kg)", "Urine flow (mL/min)", "Plasma volume (L)", "Aldosterone (× basal)", "Healthy sodium (mmol/L)", "Sodium with the loop cut (mmol/L)"],
-      rows: w.pts.filter(o => o.t % 15 === 0).map(o => { const r = w0.pts.find(x => x.t === o.t), q = wO.pts.find(x => x.t === o.t); return [o.t - WB.AT, f1(o.na), f1(o.posm), o.adh.toFixed(2), f0(o.uosm), o.v.toFixed(2), o.pv.toFixed(2), o.ald.toFixed(2), f1(r.na), f1(q.na)]; }) }
+      rows: w.pts.filter(o => o.t % 15 === 0).map(o => { const r = w0.pts.find(x => x.t === o.t), q = wO.pts.find(x => x.t === o.t); return [o.t - WB.AT, f1(o.na), f1(o.posm), o.adh.toFixed(2), f0(o.uosm), o.v.toFixed(2), o.pv.toFixed(2), o.ald.toFixed(2), f1(r.na), f1(q.na)]; }) },
+    { name: "pH", columns: ["Hours after the challenge", "Arterial pH", "PaCO₂ (mmHg)", "HCO₃⁻ (mmol/L)", "PaO₂ (mmHg)", "Alveolar ventilation (L/min)", "Net acid excretion (mmol/day)", "Healthy pH", "pH with the loop cut"],
+      rows: a.pts.filter(o => o.t % 2 === 0).map(o => { const r = a0.pts.find(x => x.t === o.t), q = aO.pts.find(x => x.t === o.t); return [o.t, o.ph.toFixed(3), f1(o.P), f1(o.B), f0(o.po2), (o.v * AB.VA0).toFixed(2), f0(o.R), r.ph.toFixed(3), q.ph.toFixed(3)]; }) }
   ];
 });
-O.exportLengths(() => [{ id: "glu", label: "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }]);
+O.exportLengths(() => [{ id: "glu", label: "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }]);
 
 /* =========================================================================
    LOOP
@@ -3703,11 +3923,12 @@ O.exportLengths(() => [{ id: "glu", label: "The glucose test replayed", seconds:
 let roAcc = 0;
 O.onTick((dt, real) => {
   if (O.visible(loopFig)) animLoop(dt);
-  for (const k of ["g", "b", "t", "w"]) PLAY[k] = (PLAY[k] + dt / PLAY_S[k]) % 1;
+  for (const k of ["g", "b", "t", "w", "a"]) PLAY[k] = (PLAY[k] + dt / PLAY_S[k]) % 1;
   if (O.visible(gC.node) || O.visible($("#gluLoop"))) drawGlu();
   if (O.visible(bC.node) || O.visible($("#bpLoop"))) drawBp();
   if (O.visible(tC.node) || O.visible($("#tLoop"))) drawT();
   if (O.visible(wC.node) || O.visible($("#wLoop"))) drawW();
+  if (O.visible(aC.node) || O.visible($("#aLoop"))) drawA();
   roAcc += real;
   if (roAcc > .25){ roAcc = 0; miniAt(); }
 });
@@ -3715,9 +3936,9 @@ O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); }
 
 recompute(); buildLoop(); buildMinis(); syncUI(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildLoop(); buildMinis(); miniAt(); dirty(); }));
-window.__homeo = { P, Sim, gluRun, bpRun, tRun, wRun, WB, DEFAULTS }; /* for debugging in the console */
+window.__homeo = { P, Sim, gluRun, bpRun, tRun, wRun, WB, aRun, AB, DEFAULTS }; /* for debugging in the console */
 O.start();
-renderAll(); drawGlu(); drawBp(); drawT(); drawW();
+renderAll(); drawGlu(); drawBp(); drawT(); drawW(); drawA();
 })();
 </script>
 </body>

@@ -6255,6 +6255,11 @@ const ORGAN_PAGES = {
 /* how many prediction questions each organ page has, for the side panel's link to the hub.
    Kept in step by `node explore/sync-questions.mjs`, which reads the pages themselves. */
 const ORGAN_QUESTIONS = {"blood":3,"bones":3,"brain":3,"ears":3,"eyes":3,"glands":3,"gut":3,"heart":3,"kidneys":3,"liver":3,"lungs":3,"muscles":3,"pancreas":3,"reproductive":3,"skin":3,"spleen":5,"throat":3};
+/* cross-organ explorations (explore/<id>.html) each organ takes part in, linked from its card */
+const EXPLORE_PAGES = {
+  homeostasis: { href: "explore/homeostasis.html", label: "Homeostasis loops", blurb: "How the body holds glucose, blood pressure and temperature steady: sensor, control centre and effector as live models you can break",
+    organs: { pancreas: "glucose", liver: "glucose", kidneys: "glucose", heart: "pressure", blood: "pressure", brain: "loop", skin: "temperature", muscles: "temperature" } }
+};
 const ORGAN_SYSTEMS = {
   brain: ["nervous", "endocrine", "respiratory"], heart: ["circulatory", "nervous"], lungs: ["respiratory", "circulatory"],
   gut: ["digestive", "nervous", "endocrine", "circulatory", "immune"], liver: ["digestive", "circulatory", "endocrine", "immune"],
@@ -13237,6 +13242,7 @@ const Panel = (() => {
       <p class="lede">${esc(data.blurb)}</p>
       ${ORGAN_PAGES[id] ? `<a class="deep-link" href="${esc(ORGAN_PAGES[id].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}"><div><b>${esc(ORGAN_PAGES[id].label)}</b><span>${esc(ORGAN_PAGES[id].blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
       ${ORGAN_QUESTIONS[id] ? `<a class="deep-link" href="organs/${esc(id)}.html?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#predict"><div><b>Predict, then watch: ${ORGAN_QUESTIONS[id]} question${ORGAN_QUESTIONS[id] > 1 ? "s" : ""}</b><span>Say what will happen to a person, then run it on this organ's own models</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
+      ${Object.values(EXPLORE_PAGES).filter(x => x.organs[id]).map(x => `<a class="deep-link" href="${esc(x.href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#${esc(x.organs[id])}"><div><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       ${id === "reproductive" ? sexPick(s) : ""}
       <figure class="ill">
         <svg ${VB} role="img" aria-label="${esc(data.name)}${id === "reproductive" ? " (" + esc(STRINGS.sexName[s.sex]) + ")" : ""} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>

@@ -978,6 +978,52 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
     "leadsTo": []
    }
   ]
+ },
+ {
+  "page": "homeostasis",
+  "dir": "explore",
+  "name": "Homeostasis loops",
+  "questions": [
+   {
+    "id": "homeo-t1",
+    "title": {
+     "ms": "A boy who is always thirsty",
+     "college": "Thirst, weight loss and no insulin at all"
+    },
+    "ask": {
+     "ms": "What happens to his blood glucose before breakfast?",
+     "college": "Where does his fasting glucose settle?"
+    },
+    "scenario": "t1",
+    "leadsTo": []
+   },
+   {
+    "id": "homeo-stand",
+    "title": {
+     "ms": "Dizzy every time he stands up",
+     "college": "Light-headed on standing, with a heart rate that doesn't budge"
+    },
+    "ask": {
+     "ms": "What happens in the first minute after he stands up?",
+     "college": "What do his pressure and heart rate do in the minute after standing?"
+    },
+    "scenario": "autonomic",
+    "leadsTo": []
+   },
+   {
+    "id": "homeo-fever",
+    "title": {
+     "ms": "Shivering with a fever in a warm room",
+     "college": "A rising fever in a 22 °C room"
+    },
+    "ask": {
+     "ms": "In the first half hour, what does her body do?",
+     "college": "What do her effectors do while her temperature rises?"
+    },
+    "scenario": "fever",
+    "leadsTo": []
+   }
+  ]
  }
 ]
 </script>
@@ -1056,8 +1102,10 @@ const done = () => { try { const d = JSON.parse(store.get("humanphysiology.quest
 const Q = Object.fromEntries(PAGES.flatMap(p => p.questions.map(q => [q.id, { ...q, page: p.page, pageName: p.name }])));
 const NAME = Object.fromEntries(PAGES.map(p => [p.page, p.name]));
 const pageName = id => NAME[id] || id.charAt(0).toUpperCase() + id.slice(1);
-const qHref = q => `../organs/${q.page}.html?level=${level}#q-${q.id}`;
-const pageHref = id => `../organs/${id}.html?level=${level}`;
+/* organ pages live in organs/; a cross-organ exploration says dir: "explore" */
+const DIR = Object.fromEntries(PAGES.map(p => [p.page, p.dir || "organs"]));
+const qHref = q => `../${DIR[q.page] || "organs"}/${q.page}.html?level=${level}#q-${q.id}`;
+const pageHref = id => `../${DIR[id] || "organs"}/${id}.html?level=${level}`;
 /* a stop of a case that can be run: the page opens on the stop's scenario, with a strip that
    leads on to the next stop (the case engine in organs/_template.html reads these parameters) */
 const caseRunnable = c => c.stops.every(s => !s.needs);

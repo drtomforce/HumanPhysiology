@@ -9,7 +9,7 @@
    itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +25,9 @@ const server = createServer(async (req, res) => {
   catch(e){ res.writeHead(404); res.end("not found"); }
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/organs/`;
-const pages = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html" && f.includes(only));
+/* the cross-organ explorations built on the organ engine (explore/<id>.html) */
+const enginePages = () => readdirSync(join(root, "explore")).filter(f => f.endsWith(".html") && readFileSync(join(root, "explore", f), "utf8").includes("ORGAN ENGINE JS · BEGIN")).map(f => "explore/" + f);
+const pages = [...readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html"), ...enginePages().map(p => "../" + p)].filter(f => f.includes(only));
 
 const browser = await chromium.launch();
 let failed = 0;

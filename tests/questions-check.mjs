@@ -42,7 +42,9 @@ const hubHTML = readFileSync(join(root, "explore", "questions.html"), "utf8");
 const hubCases = (() => { const m = hubHTML.match(/<script type="application\/json" id="case-data">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]) : []; })();
 const CASE_IDS = new Set(hubCases.map(c => c.id));
 
-const pages = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => "organs/" + f).filter(p => p.includes(only));
+/* the cross-organ explorations built on the organ engine (explore/<id>.html) */
+const enginePages = () => readdirSync(join(root, "explore")).filter(f => f.endsWith(".html") && readFileSync(join(root, "explore", f), "utf8").includes("ORGAN ENGINE JS · BEGIN")).map(f => "explore/" + f);
+const pages = [...readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => "organs/" + f), ...enginePages()].filter(p => p.includes(only));
 const browser = await chromium.launch();
 let failed = 0, checked = 0;
 const fail = msg => { failed++; console.log(`  ✗ ${msg}`); };

@@ -81,6 +81,8 @@ On every page:
 
 **The questions page** (`explore/questions.html`, the *Questions* button in the header) lists every question by organ, plus cases that follow one person across organs. Diabetic ketoacidosis runs: the pancreas, then the kidneys, the lungs and the brain, with a strip under the changes bar to move between the stops. Four more cases are sketched.
 
+**Homeostasis loops** (`explore/homeostasis.html`, linked from the organ cards that take part): the glucose, blood-pressure and temperature loops as live models with sensor, control centre and effector; break a part and watch the loop's gain fall, with scenarios and *Predict* questions like an organ page.
+
 ## Everywhere
 
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
@@ -93,7 +95,7 @@ On every page:
 The structure follows the [Oak Year](../OakYear) template. See the architecture notes at the top of `index.html`.
 
 - **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
-- **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`) and the reporter (`REPORTER`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page and `index.html` (`--check` reports pages that are out of date).
+- **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`) and the reporter (`REPORTER`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page (organ pages, explore pages built on the engine) and `index.html` (`--check` reports pages that are out of date).
 - **Questions**: a page's questions live in its content JSON under `questions` and name a scenario by id. `node explore/sync-questions.mjs` copies them into the questions page and the main page's side panel.
 - **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
 - **Checks** (in `tests/`, most with Playwright): run `node tests/<name>.mjs`.
@@ -108,7 +110,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check` | One organ page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

@@ -12,8 +12,9 @@ When something is done, delete its plan. Keep one line for each thing still open
 | Organ deep-dive pages (`organs/<id>.html`) | 17: every organ above | Any new organs |
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
 | Journeys ("follow a …") | 10: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle | [4.3](#43-new-journeys-on-the-body) |
-| Prediction questions | 53: three on each deep-dive page (five on the spleen), with the hub | Three on each new page |
+| Prediction questions | 56: three on each deep-dive page (five on the spleen) and on the homeostasis page, with the hub | Three on each new page |
 | Changes across pages | 41 links from one page's scenario to the same condition on another | The conditions in [1.11](#111-carrying-conditions-across-pages) with nothing to set yet |
+| Cross-organ explorations (`explore/<id>.html`) | 1: homeostasis loops (glucose, blood pressure, temperature) | The other loops on that page, and the rest of [4.2](#42-cross-organ-explorations) |
 | Converging cases (run across pages) | 1: diabetic ketoacidosis | 4: cholera to shock, heart failure, the marathon wall, altitude over weeks ([6](#6-questions-predict-then-watch)) |
 
 ## Suggested order
@@ -200,8 +201,14 @@ Tracts (dorsal columns, spinothalamic, corticospinal), reflex arcs, and lesion l
 - **EEG in disease**: a seizure (spike-and-wave) and anaesthesia.
 
 ### 4.2 Cross-organ explorations
-These span several organs and are best built as their own pages (for example `explore/<id>.html`) or as journeys on the body.
-- **Homeostasis loops**: sensor → integrator → effector for glucose, blood pressure, temperature, blood volume and osmolality, Ca²⁺ and pH, each linking to the organ page that does the work.
+These span several organs and are best built as their own pages (`explore/<id>.html`, from `organs/_template.html`: the engine sync and the tests pick them up) or as journeys on the body.
+- **Homeostasis loops** (`explore/homeostasis.html`), open:
+  - Blood volume and osmolality: ADH, thirst and the renin–angiotensin–aldosterone system, linking to the kidneys page.
+  - Ca²⁺: PTH, vitamin D and calcitonin across the gut, bone and kidney, linking to the bones page.
+  - pH: the lungs' fast loop and the kidneys' slow one, linking to both pages.
+  - Glucagon and counter-regulation, so an insulin overdose (hypoglycaemia) can be shown.
+  - Facts not yet checked: `fact-check/scan.mjs` doesn't read `explore/` pages.
+  - Simplified: each loop is proportional with fixed gains; glucose has no glucagon, incretins or ketones; the baroreflex lumps the cardiopulmonary reflexes and muscle pump; temperature has one heat store and ignores humidity.
 - **Exercise, whole body**: the evening run, scaled from a walk to a sprint, showing every organ's response at once.
 - **Fasting and feeding**: from the fed state to 3 days without food, across liver, muscle, fat and brain.
 - **Shock**: haemorrhagic, septic, cardiogenic and anaphylactic side by side.

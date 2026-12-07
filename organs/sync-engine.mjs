@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Copies the shared blocks from organs/_template.html into the other pages:
-     ORGAN ENGINE CSS / JS    → every other organs/*.html page
+     ORGAN ENGINE CSS / JS    → every other organs/*.html page, and the explore/*.html
+                                pages built on the engine (those that carry its blocks)
      EXPORT ENGINE CSS / JS   → every organ page and ../index.html (the Export menu)
      REPORTER CSS / JS        → every organ page and ../index.html ("Report a problem")
    so all pages run the same engine, the same Export menu and the same report form.
@@ -45,6 +46,9 @@ function insert(out, k){
 
 const pages = [
   ...readdirSync(dir).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => ({ name: f, path: join(dir, f), blocks: [...ORGAN, ...EXPORT, ...REPORTER] })),
+  /* cross-organ explorations built from the template (explore/questions.html has no engine) */
+  ...readdirSync(join(dir, "..", "explore")).filter(f => f.endsWith(".html") && readFileSync(join(dir, "..", "explore", f), "utf8").includes(begin("ORGAN ENGINE JS")))
+    .map(f => ({ name: "../explore/" + f, path: join(dir, "..", "explore", f), blocks: [...ORGAN, ...EXPORT, ...REPORTER] })),
   { name: "../index.html", path: join(dir, "..", "index.html"), blocks: [...EXPORT, ...REPORTER] }
 ];
 

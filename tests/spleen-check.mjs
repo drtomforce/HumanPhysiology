@@ -4,7 +4,7 @@
    In light and dark mode it checks that:
      - the three anatomy views (the spleen, a lymph node, the lymphatic tree) draw, are a
        view and not a change, and that every part drawn opens the inspector, and every part
-       in the content is drawn in one of the views, the slits figure or the recirculation figure;
+       in the content is drawn in one of the views, the slits, recirculation or germinal-centre figure;
      - the healthy reference is what the textbooks give: red cells live ~120 days,
        haemoglobin 150 g/L, reticulocytes ~1%, bilirubin ~10 µmol/L, platelets ~250 × 10⁹/L
        with about a third pooled in an 11 cm spleen, ~2.4 million red cells replaced a second;
@@ -20,6 +20,13 @@
        only a few per cent of the pool is in the blood; fingolimod traps cells in the nodes
        and cuts the blood count to about a quarter; poor HEV entry does the opposite; and
        removing the spleen closes its route;
+     - the germinal-centre model matches the textbooks: it forms from day 4, peaks in the
+       second week with a few thousand B cells, and mean affinity improves ~10-30-fold by
+       day 14 and more by day 21, with memory B cells made early and plasma cells later;
+       without T-cell help (CD40L) no germinal centre forms and nothing is switched to IgG;
+       without AID it grows larger but affinity barely improves and nothing switches; a high
+       antigen dose selects less well and a low dose better (Eisen & Siskind); the day is a
+       view, not a change;
      - the day follows the body: lymph flow ~1.2 mL/min at rest, ~3× in the run, a smaller
        spleen in the run, and the most blood lymphocytes at night;
      - every control registers exactly one change, and "Reset all" returns to healthy;
@@ -65,7 +72,7 @@ for (const scheme of ["light", "dark"]){
     ok(parts.length >= 7, `${v} view draws ${parts.length} parts`);
     ok(await items() === 0, `${v} view is a view, not a change`);
   }
-  for (const sel of ["#slitFig", "#recircFig"]) (await pg.$$eval(`${sel} [data-part]`, ns => ns.map(n => n.dataset.part))).forEach(p => drawn.add(p));
+  for (const sel of ["#slitFig", "#recircFig", "#gcFig"]) (await pg.$$eval(`${sel} [data-part]`, ns => ns.map(n => n.dataset.part))).forEach(p => drawn.add(p));
   const content = await pg.evaluate(() => Object.keys(OrganPage.get("parts")));
   const missing = content.filter(p => !drawn.has(p)), unknown = [...drawn].filter(p => !content.includes(p));
   ok(!missing.length, `every part in the content is drawn${missing.length ? ": missing " + missing.join(", ") : ""}`);
@@ -121,6 +128,25 @@ for (const scheme of ["light", "dark"]){
   ok(recF.N > rh.N && recF.node > rh.node * 3, `fingolimod holds ${(100 * recF.N).toFixed(0)}% of the pool in the nodes`);
   ok(recX.S === 0 && recX.N > rh.N && recX.blood > rh.blood, `without a spleen the splenic route closes and each circuit is slower (${recX.blood.toFixed(0)} min in the blood)`);
 
+  /* the germinal centre */
+  const gc = p => pg.evaluate(p => {
+    const run = __spleen.gcRun({ tfh: 100, aid: 100, ag: 100, ...p }), at = d => run[Math.round(d / .5)];
+    const peak = run.reduce((a, s) => s.N > a.N ? s : a, run[0]);
+    const memEarly = run.filter(s => s.t <= 10).reduce((a, s) => a + s.mem, 0), pcEarly = run.filter(s => s.t <= 10).reduce((a, s) => a + s.pc, 0);
+    const memLate = run.filter(s => s.t > 14).reduce((a, s) => a + s.mem, 0), pcLate = run.filter(s => s.t > 14).reduce((a, s) => a + s.pc, 0);
+    return { n3: at(3).N, n14: at(14).N, peakN: peak.N, peakT: peak.t, g14: __spleen.KD_SEED / at(14).kd, g21: __spleen.KD_SEED / at(21).kd, kd4: at(4.5).kd,
+      sw: at(21).sw, mem: at(21).memT, pc: at(21).pcT, memEarly, pcEarly, memLate, pcLate };
+  }, p);
+  const gh = await gc({});
+  ok(gh.n3 === 0 && gh.peakT >= 7 && gh.peakT <= 14 && gh.peakN > 2000 && gh.peakN < 8000, `a germinal centre forms after day 4 and peaks at ${Math.round(gh.peakN)} B cells on day ${gh.peakT}`);
+  ok(gh.kd4 > 500 && gh.kd4 < 1500, `founders bind with Kd ~${Math.round(gh.kd4)} nM`);
+  ok(gh.g14 > 8 && gh.g14 < 30 && gh.g21 > gh.g14 && gh.g21 < 150, `affinity ${gh.g14.toFixed(0)}-fold better by day 14 and ${gh.g21.toFixed(0)}-fold by day 21`);
+  ok(gh.memEarly > gh.pcEarly && gh.pcLate > gh.memLate, "memory B cells leave mostly early, plasma cells mostly late");
+  const gT = await gc({ tfh: 0 }), gA = await gc({ aid: 0 }), gBig = await gc({ ag: 400 }), gLow = await gc({ ag: 25 });
+  ok(gT.peakN === 0 && gT.mem === 0 && gT.sw === 0 && gT.pc > 0, `no T-cell help: no germinal centre, no memory, no IgG, only ${Math.round(gT.pc)} extrafollicular plasma cells`);
+  ok(gA.n14 > gh.n14 * 1.2 && gA.g14 < 4 && gA.sw === 0, `no AID: a larger germinal centre (${Math.round(gA.n14)} cells) but affinity only ${gA.g14.toFixed(1)}-fold better and nothing switched`);
+  ok(gBig.g14 < gh.g14 * .7 && gLow.g14 > gh.g14 * 1.2, `antigen dose: ${gLow.g14.toFixed(0)}-fold at a quarter, ${gh.g14.toFixed(0)} at full, ${gBig.g14.toFixed(0)} at four times`);
+
   /* the controls and the changes bar */
   const setRange = (sel, v) => pg.$eval(sel, (n, v) => { n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); }, v);
   await setRange("#sHs", 6); await pg.waitForTimeout(150);
@@ -128,9 +154,16 @@ for (const scheme of ["light", "dark"]){
   await pg.click('#geneSeg [data-v="sickle"]'); await pg.waitForTimeout(150);
   await setRange("#sPara", 3); await setRange("#sLenC", 16); await pg.click("#splxB"); await pg.waitForTimeout(200);
   await setRange("#rFing", 100); await setRange("#rHev", 50); await pg.waitForTimeout(200);
-  ok(await items() === 7, `seven controls, seven changes (${await items()})`);
+  await setRange("#gDay", 7); await pg.waitForTimeout(150);
+  ok(await items() === 7, `the germinal centre's day is a view, not a change (${await items()})`);
+  await setRange("#gTfh", 50); await setRange("#gAid", 30); await setRange("#gAg", 200); await pg.waitForTimeout(200);
+  ok(await items() === 10, `ten controls, ten changes (${await items()})`);
   await pg.click("[data-alt-reset]"); await pg.waitForTimeout(300);
-  ok(await items() === 0 && await num("sLife") === 120 && await num("sHb") === 150 && near(await num("rLc"), 1.8, .2), "Reset all returns to the healthy page");
+  ok(await items() === 0 && await num("sLife") === 120 && await num("sHb") === 150 && near(await num("rLc"), 1.8, .2) && await num("gSw") > 20 && !(await pg.$$eval("#gcRO .ro", n => n.map(x => x.textContent).join(""))).match(/[▲▼]/), "Reset all returns to the healthy page");
+  await pg.click("#gPlay"); await pg.waitForTimeout(1200);
+  const playDay = await pg.evaluate(() => __spleen.V.gday);
+  ok(playDay > 7 && await items() === 0, `playing the three weeks moves the day (${playDay.toFixed(1)}) without a change`);
+  await pg.click("#gPlay");
 
   /* levels and phases */
   for (const l of ["ms", "hs", "college", "phd"]) { await pg.evaluate(l => OrganPage.set({ level: l }), l); await pg.waitForTimeout(80); }

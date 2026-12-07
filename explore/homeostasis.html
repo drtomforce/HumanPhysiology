@@ -425,19 +425,19 @@ a{ color:inherit; }
 :root{
   --var:#2f8f83; --sensor:#d9a21b; --centre:#8a5cc4; --effector:#c2414b; --dist:#6d615b; --setpt:#261D1B;
   --glu:#c4702e; --ins:#8a5cc4; --map:#c2414b; --hr:#3f6fd0; --core:#d9473a; --sweat:#1597a8; --shiver:#8a5cc4; --dry:#c98a6b;
-  --warn:#d9473a; --ok:#2f8f83; --na:#2f6fb0; --adh:#8a5cc4; --urine:#b08a12; --ph:#b0457a; --co2:#3f6fd0; --bic:#c4702e; --ca:#5f7d1f; --pth:#8a5cc4; --vitd:#c98a0c;
+  --gcg:#1f7a5a; --warn:#d9473a; --ok:#2f8f83; --na:#2f6fb0; --adh:#8a5cc4; --urine:#b08a12; --ph:#b0457a; --co2:#3f6fd0; --bic:#c4702e; --ca:#5f7d1f; --pth:#8a5cc4; --vitd:#c98a0c;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --var:#4fb3a6; --sensor:#f0c040; --centre:#a884de; --effector:#e0606a; --dist:#a8998f; --setpt:#EEE6DE;
     --glu:#e08a48; --ins:#a884de; --map:#e0606a; --hr:#7a9cf0; --core:#ec6a5c; --sweat:#3cc0d0; --shiver:#a884de; --dry:#d8a68c;
-    --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48; --ca:#a6c35a; --pth:#a884de; --vitd:#f0c040;
+    --gcg:#4fb89a; --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48; --ca:#a6c35a; --pth:#a884de; --vitd:#f0c040;
   }
 }
 :root[data-theme="dark"]{
   --var:#4fb3a6; --sensor:#f0c040; --centre:#a884de; --effector:#e0606a; --dist:#a8998f; --setpt:#EEE6DE;
   --glu:#e08a48; --ins:#a884de; --map:#e0606a; --hr:#7a9cf0; --core:#ec6a5c; --sweat:#3cc0d0; --shiver:#a884de; --dry:#d8a68c;
-  --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48; --ca:#a6c35a; --pth:#a884de; --vitd:#f0c040;
+  --gcg:#4fb89a; --warn:#ec6a5c; --ok:#45b0a2; --na:#6a9ee0; --adh:#a884de; --urine:#e0c050; --ph:#e07aa8; --co2:#7a9cf0; --bic:#e08a48; --ca:#a6c35a; --pth:#a884de; --vitd:#f0c040;
 }
 #loopFig{ max-height:440px; margin:0 auto; }
 .mini svg{ display:block; width:100%; height:auto; max-height:170px; }
@@ -525,14 +525,15 @@ canvas.trace{ display:block; width:100%; }
     </div>
     <div class="sec-grid">
       <div class="panel fig">
-        <div class="mini"><svg id="gluLoop" data-export-name="The glucose loop" viewBox="0 0 640 170" role="img" aria-label="The glucose loop: β-cells in the pancreas sense blood glucose and release insulin; insulin makes muscle and fat take up glucose and the liver stop releasing it, which brings glucose back down. The arrows thicken with the insulin signal at the moment shown"></svg></div>
-        <canvas class="trace" id="gluChart" data-export-name="Glucose and insulin after a glucose drink" height="420" aria-label="Five hours after a glucose drink: above, blood glucose in mmol/L with the fasting set point and the diagnostic line at 11.1 mmol/L; below, plasma insulin in pmol/L. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the insulin response cut"></canvas>
+        <div class="mini"><svg id="gluLoop" data-export-name="The glucose loop" viewBox="0 0 640 170" role="img" aria-label="The glucose loop: β- and α-cells in the pancreas sense blood glucose and release insulin when it rises or glucagon when it falls; insulin makes muscle and fat take up glucose and the liver stop releasing it, while glucagon makes the liver release more, so glucose is pushed back either way. The arrows thicken with the signal at the moment shown"></svg></div>
+        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin and glucagon after a glucose drink or an insulin injection" height="520" aria-label="Five hours after the challenge: at the top, blood glucose in mmol/L with the fasting set point, the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; in the middle, plasma insulin in pmol/L; at the bottom, plasma glucagon in pmol/L. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
         <div class="legend" id="gluLegend"></div>
       </div>
       <aside class="side">
         <div class="panel">
           <h3>Change the loop</h3>
-          <div class="sliders" id="gluSliders"></div>
+          <div class="ctl-line"><span>The challenge</span><div id="gSeg"></div></div>
+          <div class="sliders" id="gluSliders" style="margin-top:12px"></div>
           <div class="readouts" id="gluRO"></div>
           <div id="gluMsg"></div>
           <div class="organ-links" data-links="glucose"></div>
@@ -694,7 +695,7 @@ canvas.trace{ display:block; width:100%; }
   "kicker": "Cross-organ exploration",
   "blurb": "How the body holds its blood glucose, blood pressure, core temperature, water, pH and calcium steady. Each is a loop of sensor, control centre and effector spread across several organs: change one part and watch the loop correct, or fail to.",
   "stats": [
-    { "id": "glu2h", "label": "Glucose 2 h after the drink", "unit": "mmol/L" },
+    { "id": "glu2h", "label": "Glucose 2 h after the challenge", "unit": "mmol/L" },
     { "id": "map1", "label": "Pressure 1 min after the challenge", "unit": "mmHg" },
     { "id": "core1", "label": "Core temperature after an hour", "unit": "°C" },
     { "id": "na8", "label": "Sodium 8 h after the challenge", "unit": "mmol/L" },
@@ -747,12 +748,12 @@ canvas.trace{ display:block; width:100%; }
       "views": { "general": "In general", "glucose": "Glucose", "pressure": "Pressure", "temperature": "Temperature", "water": "Water", "ph": "pH", "calcium": "Calcium" }
     },
     "glucose": {
-      "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose after a sugary drink",
+      "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose, pushed up and pushed down",
       "intro": {
-        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. Change how much insulin the pancreas makes, or how well the body listens to it.",
-        "hs": "This is the glucose tolerance test: a 75 g glucose drink. β-cells in the pancreas sense the rise and release insulin; insulin makes muscle and fat take up glucose and tells the liver to stop releasing it. Weaken the β-cells or the body's response to insulin and see where glucose ends up.",
-        "college": "A 75 g oral glucose tolerance test on a three-compartment model (glucose, plasma insulin and insulin action, after the Bergman minimal model). β-cells are the sensor and control centre in one cell; muscle, fat and liver are the effectors. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake. The faint line is the loop cut: insulin held at its fasting level.",
-        "phd": "A minimal-model OGTT (after Bergman et al. 1979): glucose (V = 13 L) with insulin-independent uptake (mostly brain), insulin-dependent uptake and hepatic output both acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L) and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where output meets uptake, which is why insulin resistance raises it only a little while the β-cells compensate. The WHO 2006 cut-offs mark the readouts."
+        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. Inject insulin and eat nothing and it goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Pick a challenge, then change how much insulin or glucagon the pancreas makes.",
+        "hs": "Two challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. Weaken either arm and see where glucose ends up.",
+        "college": "Two challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, and subcutaneous rapid-acting insulin given fasting. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all.",
+        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own."
       }
     },
     "pressure": {
@@ -828,7 +829,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "Anything that moves the variable away from its set point. Daily life is full of them: meals, changes of posture, exercise, heat and cold.",
       "college": "A disturbance is any input that moves the variable independently of the loop. The loop never sees the disturbance itself, only the error it causes, which is why feedback always lags behind.",
       "phd": "Feedback acts on error, so it cannot prevent one. Physiology adds feedforward to anticipate disturbances: the cephalic phase of insulin secretion, central command raising heart rate before a run begins, and gut incretins (GLP-1, GIP) that raise insulin before glucose rises much.",
-      "ex": { "glucose": "A meal or a glucose drink.", "pressure": "Standing up, or bleeding.", "temperature": "A run, a hot or cold day.", "water": "A big drink, going without water, losing salt and water, a salty meal.", "ph": "Acid made or bicarbonate lost (ketoacids, lactic acid, diarrhoea); thin air at altitude.", "calcium": "Too little calcium in the diet; calcium bound or lost (citrate in a transfusion, an EDTA drip)." }
+      "ex": { "glucose": "A meal or a glucose drink, which pushes glucose up; exercise or an injection of insulin, which pushes it down.", "pressure": "Standing up, or bleeding.", "temperature": "A run, a hot or cold day.", "water": "A big drink, going without water, losing salt and water, a salty meal.", "ph": "Acid made or bicarbonate lost (ketoacids, lactic acid, diarrhoea); thin air at altitude.", "calcium": "Too little calcium in the diet; calcium bound or lost (citrate in a transfusion, an EDTA drip)." }
     },
     "sensor": {
       "name": "Sensor", "kind": "Receptor", "systems": ["nervous", "endocrine"], "related": ["afferent", "variable"],
@@ -836,13 +837,13 @@ canvas.trace{ display:block; width:100%; }
       "hs": "A receptor that measures the variable and turns it into a signal: a nerve impulse or the release of a hormone.",
       "college": "Sensors transduce the variable into a signal: stretch-sensitive nerve endings (baroreceptors), temperature-sensitive neurons and nerve endings (thermoreceptors), or a cell whose metabolism tracks the variable (the β-cell's glucokinase).",
       "phd": "Most physiological sensors adapt and respond to the rate of change as well as the level (baroreceptors fire hardest on the upstroke), which adds a derivative term to the loop and speeds its response. Sensor adaptation is also why the baroreflex resets in chronic hypertension.",
-      "ex": { "glucose": "The β-cell in the pancreas: glucose enters through GLUT transporters and glucokinase sets its response.", "pressure": "Baroreceptors: stretch receptors in the carotid sinus and the aortic arch.", "temperature": "Warm- and cold-sensitive neurons in the hypothalamus, and thermoreceptors in the skin.", "water": "Osmoreceptors in the hypothalamus; for volume, stretch receptors in the atria and great veins, and the kidney's own pressure sensors.", "ph": "Central chemoreceptors in the medulla (CO₂ and the brain's pH), the carotid bodies (H⁺ and O₂), and the kidney's tubule cells.", "calcium": "The calcium-sensing receptor on the parathyroid chief cells (and in the kidney's thick ascending limb)." }
+      "ex": { "glucose": "The β-cell in the pancreas, which senses a rise: glucose enters through GLUT transporters and glucokinase sets its response. The α-cell beside it senses a fall.", "pressure": "Baroreceptors: stretch receptors in the carotid sinus and the aortic arch.", "temperature": "Warm- and cold-sensitive neurons in the hypothalamus, and thermoreceptors in the skin.", "water": "Osmoreceptors in the hypothalamus; for volume, stretch receptors in the atria and great veins, and the kidney's own pressure sensors.", "ph": "Central chemoreceptors in the medulla (CO₂ and the brain's pH), the carotid bodies (H⁺ and O₂), and the kidney's tubule cells.", "calcium": "The calcium-sensing receptor on the parathyroid chief cells (and in the kidney's thick ascending limb)." }
     },
     "afferent": {
       "name": "Afferent signal", "kind": "Pathway in", "systems": ["nervous"], "related": ["sensor", "centre"],
       "ms": "The message from the sensor to the control centre, often along a nerve.",
       "college": "The afferent limb carries the sensor's signal to the integrator: the glossopharyngeal and vagus nerves for the baroreceptors, spinal and trigeminal pathways for the skin's thermoreceptors. In the glucose loop there is no pathway: sensor and control centre are the same cell.",
-      "ex": { "glucose": "None: the β-cell senses and decides in one cell.", "pressure": "The glossopharyngeal nerve (carotid sinus) and vagus nerve (aortic arch) to the brainstem.", "temperature": "Nerves from the skin, and the hypothalamus's own neurons.", "water": "Short paths within the hypothalamus for osmolality; the vagus nerve from the atria for volume.", "ph": "The glossopharyngeal nerve from the carotid bodies; none for the kidneys, whose cells sense and respond.", "calcium": "None: the parathyroid cells sense and respond in one cell." }
+      "ex": { "glucose": "None: the β- and α-cells sense and decide in the cell itself, with insulin from the β-cell restraining its α-cell neighbour.", "pressure": "The glossopharyngeal nerve (carotid sinus) and vagus nerve (aortic arch) to the brainstem.", "temperature": "Nerves from the skin, and the hypothalamus's own neurons.", "water": "Short paths within the hypothalamus for osmolality; the vagus nerve from the atria for volume.", "ph": "The glossopharyngeal nerve from the carotid bodies; none for the kidneys, whose cells sense and respond.", "calcium": "None: the parathyroid cells sense and respond in one cell." }
     },
     "centre": {
       "name": "Control centre", "kind": "Integrator", "systems": ["nervous", "endocrine"], "related": ["setpoint", "efferent"],
@@ -850,7 +851,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The integrator compares the sensor's signal with the set point and sends commands to the effectors. In many loops it is in the brain; in the glucose loop it is inside the pancreas.",
       "college": "The integrator computes the error and sets the effector output. The hypothalamus integrates temperature, the nucleus tractus solitarius and medulla integrate pressure, and the β-cell integrates glucose (with help from gut hormones and the autonomic nerves).",
       "phd": "Integrators weigh several inputs: the medullary cardiovascular centres combine baroreceptor, chemoreceptor and cortical (central command) input; the hypothalamus weighs core and skin temperature, roughly 9:1 for sweating.",
-      "ex": { "glucose": "The β-cell itself (and the α-cell for glucagon).", "pressure": "The nucleus tractus solitarius and the medulla's cardiovascular centres.", "temperature": "The preoptic area of the hypothalamus.", "water": "The supraoptic and paraventricular nuclei of the hypothalamus (ADH and thirst); the kidney's juxtaglomerular cells (renin).", "ph": "The respiratory centres of the medulla; for the slow loop, the proximal tubule cells.", "calcium": "The parathyroid glands; for vitamin D, the proximal tubule cells of the kidney." }
+      "ex": { "glucose": "The islet itself: the β-cell for a rise, the α-cell for a fall (helped by adrenaline, cortisol and growth hormone when glucose falls far).", "pressure": "The nucleus tractus solitarius and the medulla's cardiovascular centres.", "temperature": "The preoptic area of the hypothalamus.", "water": "The supraoptic and paraventricular nuclei of the hypothalamus (ADH and thirst); the kidney's juxtaglomerular cells (renin).", "ph": "The respiratory centres of the medulla; for the slow loop, the proximal tubule cells.", "calcium": "The parathyroid glands; for vitamin D, the proximal tubule cells of the kidney." }
     },
     "setpoint": {
       "name": "Set point", "kind": "The target", "systems": ["nervous"], "related": ["centre"],
@@ -872,7 +873,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "Effectors are the muscles, glands and organs that change the variable. They can only push so hard: once an effector is at its maximum, the loop can't correct any further.",
       "college": "Effectors produce the corrective output. Each has a ceiling (maximal sweating, maximal heart rate, maximal insulin-stimulated uptake), and an effector that has stopped responding (insulin resistance) weakens the loop as much as a broken sensor.",
       "phd": "Effector saturation turns a well-behaved linear loop into one that fails abruptly: once sweating is maximal, core temperature follows heat gain passively (uncompensable heat stress). Redundant effectors (glucagon, adrenaline, cortisol and growth hormone all oppose hypoglycaemia) protect the variables whose failure would kill fastest.",
-      "ex": { "glucose": "Muscle and fat (take glucose up) and the liver (stops releasing it).", "pressure": "Heart (rate and force), arterioles (resistance) and veins (tone).", "temperature": "Sweat glands, skin blood vessels and skeletal muscle (shivering).", "water": "The collecting ducts (water) and tubules (salt) of the kidneys, and drinking.", "ph": "The lungs (CO₂ out, in minutes) and the kidneys (acid out and new bicarbonate in, over days).", "calcium": "The kidneys (keep calcium, make calcitriol), bone (releases calcium) and the gut (absorbs more)." }
+      "ex": { "glucose": "Muscle and fat (take glucose up) and the liver (stops releasing it with insulin, releases more with glucagon).", "pressure": "Heart (rate and force), arterioles (resistance) and veins (tone).", "temperature": "Sweat glands, skin blood vessels and skeletal muscle (shivering).", "water": "The collecting ducts (water) and tubules (salt) of the kidneys, and drinking.", "ph": "The lungs (CO₂ out, in minutes) and the kidneys (acid out and new bicarbonate in, over days).", "calcium": "The kidneys (keep calcium, make calcitriol), bone (releases calcium) and the gut (absorbs more)." }
     },
     "feedback": {
       "name": "Negative feedback", "kind": "The response opposes the change", "systems": ["endocrine"], "related": ["effector", "variable"],
@@ -880,7 +881,7 @@ canvas.trace{ display:block; width:100%; }
       "hs": "The response opposes the original change: high glucose leads to insulin, which lowers glucose. Positive feedback, where the response adds to the change, is rare and always has an end point (childbirth, a blood clot, the LH surge).",
       "college": "Negative feedback stabilises: the output opposes the error. How well it does so is its gain, correction ÷ remaining error: with a gain of 7 a disturbance that would have moved the variable by 8 units moves it by 1. No proportional loop removes the error completely.",
       "phd": "Closed-loop error = open-loop error ÷ (1 + G). High gain with long delays makes a loop oscillate (Cheyne–Stokes breathing, Mayer waves in pressure at about 0.1 Hz), so real loops trade gain against stability. Positive feedback is used where a switch, not stability, is wanted.",
-      "ex": { "glucose": "Insulin lowers the glucose that released it.", "pressure": "A faster, stronger heart and narrower vessels raise the pressure that fell.", "temperature": "Sweat cools the core that heated; shivering warms the core that cooled.", "water": "Water kept or drunk dilutes blood that grew too concentrated; water passed concentrates blood that grew too dilute.", "ph": "Breathing out CO₂ and passing acid raise a pH that fell.", "calcium": "Calcium kept, released and absorbed raises the calcium that fell, and switches PTH off again." }
+      "ex": { "glucose": "Insulin lowers the glucose that released it; glucagon raises the glucose whose fall released it.", "pressure": "A faster, stronger heart and narrower vessels raise the pressure that fell.", "temperature": "Sweat cools the core that heated; shivering warms the core that cooled.", "water": "Water kept or drunk dilutes blood that grew too concentrated; water passed concentrates blood that grew too dilute.", "ph": "Breathing out CO₂ and passing acid raise a pH that fell.", "calcium": "Calcium kept, released and absorbed raises the calcium that fell, and switches PTH off again." }
     }
   },
   "lens": {
@@ -921,6 +922,10 @@ canvas.trace{ display:block; width:100%; }
     "gIfg": { "title": "Impaired fasting glucose", "ms": "Fasting glucose is a bit high, between 6.1 and 6.9 mmol/L.", "college": "Fasting glucose 6.1–6.9 mmol/L: intermediate hyperglycaemia (WHO 2006)." },
     "gIgt": { "title": "Impaired glucose tolerance", "ms": "Two hours after the drink glucose is still between 7.8 and 11.0 mmol/L: the loop is slow.", "college": "2-hour glucose 7.8–11.0 mmol/L: impaired glucose tolerance (WHO 2006), usually insulin resistance with β-cells still compensating." },
     "gDm": { "title": "In the diabetes range", "ms": "Fasting glucose of 7.0 or more, or 11.1 or more two hours after the drink, is diabetes.", "college": "Fasting glucose ≥ 7.0 mmol/L or 2-hour glucose ≥ 11.1 mmol/L (WHO 2006). A real diagnosis needs a repeat test unless there are symptoms." },
+    "gHypo": { "title": "Hypoglycaemia", "ms": "Glucose fell to {nadir} mmol/L. Below about 3.9 the body starts to defend itself: shaky, sweaty, hungry.", "college": "A nadir of {nadir} mmol/L: below the 3.9 mmol/L threshold at which glucagon and adrenaline are released and autonomic symptoms begin (ADA/EASD level 1 hypoglycaemia)." },
+    "gSevere": { "title": "Severe hypoglycaemia", "ms": "Glucose fell to {nadir} mmol/L. Below about 3 the brain itself is short of fuel: confusion, slurred speech, and lower still a fit or a coma.", "college": "A nadir of {nadir} mmol/L: below 3.0 mmol/L is level 2 hypoglycaemia, with neuroglycopenia as cerebral glucose uptake becomes transport-limited; below about 2.2, seizure and coma." },
+    "gCounter": { "title": "Nothing answered the fall", "ms": "Glucose went low and glucagon hardly rose, so nothing told the liver to release sugar. The low lasts much longer.", "college": "Hypoglycaemia without a glucagon response: the first line of defence is gone, as in long-standing type 1 diabetes (α-cell failure, often with a blunted adrenaline response too), so recovery depends on insulin wearing off." },
+    "gRescue": { "title": "Counter-regulation answered", "ms": "Glucose went low, glucagon rose {gcg}× and the liver poured sugar back out: by five hours glucose is back to {end} mmol/L.", "college": "Glucagon rose {gcg}× basal and hepatic glucose output recovered, bringing glucose to {end} mmol/L by five hours: the loop corrects a fall as well as a rise, with adrenaline, cortisol and growth hormone behind it." },
     "gUrine": { "title": "Glucose in the urine", "ms": "Glucose is above what the kidneys can take back, so some spills into the urine, taking water with it.", "college": "Plasma glucose above the renal threshold (about 10 mmol/L) saturates SGLT2 and SGLT1 in the proximal tubule: glycosuria and an osmotic diuresis." },
     "pOh": { "title": "Orthostatic hypotension", "ms": "Blood pressure falls a lot on standing and stays down: dizziness, and maybe a faint.", "college": "A sustained fall of at least 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing (Freeman et al. 2011); here, mean pressure down by 13 mmHg or more." },
     "pTachy": { "title": "A big rise in heart rate", "ms": "The heart speeds up a lot to hold the pressure: a sign the blood volume is low.", "college": "Heart rate up by 30 beats a minute or more on standing: with a held pressure this is the pattern of hypovolaemia (or of postural tachycardia syndrome, where the volume is normal)." },
@@ -934,6 +939,30 @@ canvas.trace{ display:block; width:100%; }
     {"id":"homeo-phpt","scenario":"phpt","title":{"ms":"A kidney stone and a high calcium","college":"Hypercalcaemia found after a renal stone"},"background":["loop","calcium"],"setting":{"ms":"Joan is 62. She has had a kidney stone, she is often thirsty and tired, and a blood test shows the calcium in her blood is high. She takes no tablets and has no sign of cancer.","college":"A 62-year-old woman presents with a calcium oxalate stone, thirst and fatigue. Her ionised calcium is raised; she takes no calcium, vitamin D or thiazides, and has no evidence of malignancy."},"ask":{"ms":"What would you expect her parathyroid hormone (PTH) to be?","college":"What is her PTH likely to be?"},"hypotheses":[{"id":"low","text":{"ms":"Very low: high calcium switches PTH off","college":"Suppressed, as negative feedback predicts"},"reconcile":{"ms":"That's what happens in a healthy person whose calcium is pushed up from outside, by cancer or too much vitamin D. Hers isn't switched off at all: look at PTH before.","college":"That is the intact loop answering an outside source of calcium (malignancy, vitamin D excess), where PTH falls below about 2 pmol/L. Hers is not suppressed: PTH before ▲."}},{"id":"high","text":{"ms":"Normal or high, even though her calcium is high","college":"Normal or raised: inappropriately unsuppressed"},"reconcile":{"ms":"Yes. One of her parathyroid glands has grown into a small lump (an adenoma) whose cells need more calcium before they switch off. Its set point has moved up, so it keeps making PTH at a calcium that should silence it. PTH keeps taking calcium from bone and saving it in the kidneys, and the high calcium spills into her urine as stones.","college":"Yes: primary hyperparathyroidism. A parathyroid adenoma's cells express less calcium-sensing receptor and need a higher Ca²⁺ to suppress, so the loop defends a higher set point. A 'normal' PTH with a high calcium is already abnormal. Calcitriol and absorption rise, and the filtered load overwhelms PTH's tubular effect, so urine calcium is high."}},{"id":"zero","text":{"ms":"None at all, because her glands have worn out","college":"Undetectable: parathyroid failure"},"reconcile":{"ms":"With no PTH, calcium falls rather than rises: try PTH the parathyroids can make at none.","college":"Absent PTH causes hypocalcaemia (the post-thyroidectomy scenario), not hypercalcaemia."}}],"correct":"high","watch":["cCa0","cPth0"],"expect":{"cCa0":"up","cPth0":"up"},"deeper":"Primary hyperparathyroidism affects about 1 in 500 adults, mostly women after the menopause, and is usually found on a routine blood test. About 85% are a single adenoma. The adenoma's calcium–PTH curve is shifted to the right and is less steep, so PTH stays 'inappropriately' normal or high for the calcium. Treatment is surgery when calcium is clearly high, the kidneys or bones are affected, or the patient is young; cinacalcet, which sensitises the calcium-sensing receptor, lowers PTH and calcium when surgery isn't possible (Guyton and Hall; Boron and Boulpaep).","sources":["guyton14","boron3"],"leadsTo":[]},
     {"id":"homeo-vitd","scenario":"vitd","title":{"ms":"Aching legs after a dark winter","college":"Severe vitamin D deficiency: the bloods"},"background":["loop","calcium"],"setting":{"ms":"Amira is 16. She spends little time outdoors, and in a northern winter the sun is too low for skin to make vitamin D. Her legs ache, and a blood test shows very little vitamin D: 10 nmol/L, where under 25 counts as deficient.","college":"A 16-year-old with bone pain and proximal weakness at the end of a northern winter has a serum 25(OH)D of 10 nmol/L (deficiency below 25 nmol/L in the UK). She eats a normal amount of calcium."},"ask":{"ms":"What do her blood calcium and PTH look like?","college":"What are her ionised calcium and PTH likely to show?"},"hypotheses":[{"id":"low","text":{"ms":"Calcium very low, and PTH low too","college":"Marked hypocalcaemia with a low PTH"},"reconcile":{"ms":"Her calcium is a little low, but her parathyroid glands notice that and make more PTH, not less: look at PTH before.","college":"Low PTH with low calcium would mean the glands had failed. Here they respond: PTH before ▲, and that keeps the calcium fall small."}},{"id":"sec","text":{"ms":"Calcium only a little low, but PTH high","college":"Ca²⁺ low-normal, PTH raised"},"reconcile":{"ms":"Yes. With little vitamin D her gut absorbs less calcium. Her calcium dips, so her parathyroids make more PTH, which takes calcium from her bones and stops her kidneys losing it. The blood looks almost normal; her bones pay, which is why they ache.","college":"Yes: secondary hyperparathyroidism. Less calcitriol means less active absorption; the small fall in Ca²⁺ raises PTH, which restores Ca²⁺ largely at the skeleton's expense (osteomalacia in adults, rickets in children) and drives what substrate there is into calcitriol."}},{"id":"normal","text":{"ms":"Both normal: low vitamin D only matters years later","college":"Normal Ca²⁺ and PTH"},"reconcile":{"ms":"Her calcium is nearly normal, but only because PTH is working overtime: look at PTH before.","college":"Calcium is near normal precisely because PTH is raised: PTH before ▲ and bone gives up calcium every day."}},{"id":"high","text":{"ms":"Calcium high, because her bones are breaking down","college":"Hypercalcaemia from bone loss"},"reconcile":{"ms":"Bone does give up calcium, but only enough to make up for what the gut doesn't absorb. The loop stops it rising above normal.","college":"Bone resorption here is a compensation, driven by the residual error, so it cannot overshoot into hypercalcaemia: calcium before ▼."}}],"correct":"sec","watch":["cPth0","cCa0"],"expect":{"cPth0":"up","cCa0":"down"},"deeper":"Below about 25 nmol/L of 25-hydroxyvitamin D, active calcium absorption falls and PTH rises; PTH stimulates 1α-hydroxylase, so calcitriol is often normal until deficiency is severe, which is why calcitriol is a poor test of vitamin D status. Raised PTH keeps ionised calcium near normal by resorbing bone and wasting phosphate in the urine, and the low phosphate, not low calcium, is what stops new bone mineralising (osteomalacia). The UK advises 10 µg of vitamin D a day for everyone in autumn and winter (SACN 2016; Guyton and Hall; Boron and Boulpaep).","sources":["sacn2016","guyton14","boron3"],"leadsTo":[]},
     {
+      "id": "homeo-hypo", "scenario": "nocounter",
+      "title": { "ms": "An insulin dose and no breakfast", "college": "Hypoglycaemia with no glucagon response" },
+      "background": ["loop", "glucose"],
+      "setting": {
+        "ms": "Tom is 34 and has had type 1 diabetes since he was a teenager. One morning he injects his usual ten units of insulin and is called away before he eats. After twenty years of diabetes his pancreas no longer releases glucagon when his glucose falls, so the first thing that normally rescues him is missing.",
+        "college": "A 34-year-old with type 1 diabetes of 20 years' standing takes 10 U of rapid-acting insulin and eats nothing. He has no endogenous insulin, and α-cell failure has abolished the glucagon response to hypoglycaemia."
+      },
+      "ask": { "ms": "What happens to his blood glucose over the next five hours, compared with someone whose glucagon still works?", "college": "How does the glucose nadir and recovery differ from an intact counter-regulatory response?" },
+      "hypotheses": [
+        { "id": "same", "text": { "ms": "Much the same: insulin wears off either way", "college": "No different: the fall is set by the insulin dose" },
+          "reconcile": { "ms": "The dose does set how fast glucose falls, but what stops the fall is the liver releasing glucose again, and that is glucagon's job. Without it the low goes deeper and lasts hours longer: look at Lowest glucose and Time below 3.9.", "college": "The insulin dose sets the fall; the nadir and the recovery are set by hepatic glucose output, which glucagon drives. Without it, Lowest glucose ▼ and Time below 3.9 ▲." } },
+        { "id": "deeper", "text": { "ms": "It goes lower and stays low much longer", "college": "A deeper nadir and a much slower recovery" },
+          "reconcile": { "ms": "Yes. With glucagon working, glucose bottoms out near 2.4 mmol/L and is back to about 4.8 by five hours. Without it, it falls to about 1.3 and is still only 3.8 at five hours: that is why he needs sugar from outside, and why glucagon is the injection someone else gives him.", "college": "Yes. Intact counter-regulation gives a nadir near 2.4 mmol/L with recovery to about 4.8 mmol/L at five hours; with no glucagon the nadir is about 1.3 and glucose is still 3.8 at five hours, the clinical basis of defective counter-regulation and treatment with exogenous glucose or glucagon." } },
+        { "id": "flat", "text": { "ms": "It doesn't fall, because he makes no insulin of his own", "college": "No fall: he has no endogenous insulin" },
+          "reconcile": { "ms": "The insulin in the syringe works just as well as the pancreas's own, which is why injected insulin treats diabetes at all. The fall comes from the injection.", "college": "Exogenous insulin acts on the same receptors; absent β-cell function removes the safeguard of switching secretion off, it does not prevent the fall." } },
+        { "id": "rebound", "text": { "ms": "It falls, then rebounds higher than it started", "college": "A fall followed by rebound hyperglycaemia" },
+          "reconcile": { "ms": "That rebound needs the hormones he is missing. With no glucagon there is nothing to overshoot with: glucose creeps back up only as the insulin wears off. Watch Glucose at 5 h.", "college": "Post-hypoglycaemic hyperglycaemia depends on counter-regulatory hormones (the Somogyi phenomenon, itself contested); with no glucagon response, Glucose at 5 h ▼ rather than above baseline." } }
+      ],
+      "correct": "deeper",
+      "watch": ["gNadir", "gLow", "gGcg", "gEnd"], "expect": { "gNadir": "down", "gLow": "up", "gGcg": "down", "gEnd": "down" },
+      "deeper": "Defence against hypoglycaemia is hierarchical: insulin secretion falls first (absent in type 1 diabetes), then glucagon is released at about 3.8 mmol/L, then adrenaline, and only later cortisol and growth hormone; symptoms and finally neuroglycopenia follow as cerebral glucose transport becomes limiting below about 3 mmol/L (Cryer 2013; Guyton and Hall, chapter 79). In long-standing type 1 diabetes the glucagon response to hypoglycaemia is lost and, after repeated hypoglycaemia, the adrenaline response and the symptoms are blunted too (hypoglycaemia-associated autonomic failure), which is why the nadir here is so deep and the recovery depends on the injected insulin wearing off. The model gives glucagon half of basal hepatic glucose output and keeps the rest of counter-regulation as a single term recruited below 3.9 mmol/L.",
+      "sources": ["guyton14", "cryer2013"], "leadsTo": []
+    },
+    {
       "id": "homeo-t1", "scenario": "t1",
       "title": { "ms": "A boy who is always thirsty", "college": "Thirst, weight loss and no insulin at all" },
       "background": ["loop", "glucose"],
@@ -944,17 +973,17 @@ canvas.trace{ display:block; width:100%; }
       "ask": { "ms": "What happens to his blood glucose before breakfast?", "college": "Where does his fasting glucose settle?" },
       "hypotheses": [
         { "id": "climb", "text": { "ms": "It keeps climbing, higher every hour", "college": "It rises without limit" },
-          "reconcile": { "ms": "It would, if nothing else took glucose out. But the kidneys put a ceiling on it: above about 10 mmol/L glucose spills into the urine, so it levels off, very high but not endless. Watch Glucose lost in urine.", "college": "Without a second brake it would. The renal threshold is that brake: above about 10 mmol/L tubular reabsorption saturates and glucose leaves in the urine, so a new, very high steady state appears near 18 mmol/L. Glucose lost in urine shows the cost." } },
+          "reconcile": { "ms": "It would, if nothing else took glucose out. But the kidneys put a ceiling on it: above about 10 mmol/L glucose spills into the urine, so it levels off, very high but not endless. Watch Glucose lost in urine.", "college": "Without a second brake it would. The renal threshold is that brake: above about 10 mmol/L tubular reabsorption saturates and glucose leaves in the urine, so a new, very high steady state appears near 21 mmol/L. Glucose lost in urine shows the cost." } },
         { "id": "normal", "text": { "ms": "It stays normal; it only goes up after meals", "college": "Normal fasting, high only after meals" },
           "reconcile": { "ms": "Without insulin the liver never gets told to stop releasing glucose, and muscle and fat take up very little, so glucose is high even when he hasn't eaten. Look at Fasting glucose.", "college": "That is early type 2 diabetes, where basal insulin still restrains the liver. With no insulin at all hepatic glucose output is unrestrained and insulin-dependent uptake stops, so fasting glucose is high: Fasting glucose ▲." } },
         { "id": "high", "text": { "ms": "It's high, but it levels off", "college": "High, settling at a new steady state" },
-          "reconcile": { "ms": "Yes. With no insulin the liver keeps pouring out glucose and muscle and fat take up little, so glucose rises until the kidneys spill the extra into the urine. That stops the climb, at about 18 mmol/L here, but it costs sugar and water: that's why he's thirsty and losing weight.", "college": "Yes. Unrestrained hepatic output and no insulin-dependent uptake push glucose up until renal losses close the gap: a new steady state near 18 mmol/L. The osmotic diuresis explains the polyuria and thirst, and the lost glucose (and fat broken down for fuel) the weight loss." } },
+          "reconcile": { "ms": "Yes. With no insulin the liver keeps pouring out glucose and muscle and fat take up little, so glucose rises until the kidneys spill the extra into the urine. That stops the climb, at about 21 mmol/L here, but it costs sugar and water: that's why he's thirsty and losing weight.", "college": "Yes. Unrestrained hepatic output and no insulin-dependent uptake push glucose up until renal losses close the gap: a new steady state near 21 mmol/L. The osmotic diuresis explains the polyuria and thirst, and the lost glucose (and fat broken down for fuel) the weight loss." } },
         { "id": "low", "text": { "ms": "It's low, because he's losing weight", "college": "Low, because he is catabolic" },
           "reconcile": { "ms": "He is losing weight because his cells can't use the glucose without insulin, so the body breaks down fat and muscle instead. The glucose itself is high.", "college": "The catabolism is real (lipolysis, proteolysis), but it happens because insulin is absent, and the same absence raises glucose: Fasting glucose ▲." } }
       ],
       "correct": "high",
       "watch": ["gFast", "gUrine"], "expect": { "gFast": "up", "gUrine": "up" },
-      "deeper": "Absolute insulin deficiency removes both of insulin's actions on fasting glucose: suppression of hepatic glucose output and stimulation of uptake by muscle and fat. Plasma glucose then rises until urinary loss (filtered load minus the saturated tubular reabsorption, the renal threshold near 10–11 mmol/L) balances the excess production. The model omits glucagon's rise, ketogenesis and the falling GFR of dehydration, all of which make diabetic ketoacidosis worse (Guyton and Hall, chapter 79; WHO 2006 for the diagnostic cut-offs).",
+      "deeper": "Absolute insulin deficiency removes both of insulin's actions on fasting glucose: suppression of hepatic glucose output and stimulation of uptake by muscle and fat, and it also takes the brake off the α-cell, so glucagon is no longer suppressed by a high glucose and hepatic output is driven higher still. Plasma glucose then rises until urinary loss (filtered load minus the saturated tubular reabsorption, the renal threshold near 10–11 mmol/L) balances the excess production. The model omits ketogenesis and the falling GFR of dehydration, both of which make diabetic ketoacidosis worse (Guyton and Hall, chapter 79; WHO 2006 for the diagnostic cut-offs).",
       "sources": ["guyton14", "who2006"], "leadsTo": []
     },
     {
@@ -1012,6 +1041,8 @@ canvas.trace{ display:block; width:100%; }
     "healthy": "Healthy loops: nothing changed yet. Break a part of a loop, or change its challenge, and the changes show up here with the other sections they reach.",
     "scenarios": [
       { "id": "t1", "name": "Type 1 diabetes, untreated", "params": { "beta": 0 }, "ms": "No insulin at all: the glucose loop's control centre is gone.", "college": "Absolute insulin deficiency: no β-cell output, so glucose finds a new steady state set by the kidneys." },
+      { "id": "insulin", "name": "Insulin taken, meal missed", "params": { "gchal": "insulin" }, "ms": "Ten units of insulin before a meal that never came.", "college": "10 U of rapid-acting insulin given fasting: counter-regulation is intact, so the hypoglycaemia is corrected." },
+      { "id": "nocounter", "name": "Type 1 for 20 years, insulin and no food", "params": { "gchal": "insulin", "beta": 0, "alpha": 0 }, "ms": "No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either. Then ten units of insulin with nothing to eat.", "college": "Long-standing type 1 diabetes: no endogenous insulin and no glucagon response to hypoglycaemia (α-cell failure), then 10 U of insulin fasting: the low is deeper and far longer." },
       { "id": "t2", "name": "Type 2 diabetes", "params": { "beta": 60, "sens": 40 }, "ms": "The body listens poorly to insulin and the pancreas can't make enough extra.", "college": "Insulin resistance (40% sensitivity) with β-cell failure (60% secretion): the loop is weak at both ends." },
       { "id": "autonomic", "name": "Autonomic failure", "params": { "reflex": 0 }, "ms": "The nerves from the brainstem to the heart and vessels don't work: standing up drops the pressure.", "college": "The baroreflex's efferent limb is cut (as in Parkinson's disease or diabetic neuropathy): neurogenic orthostatic hypotension." },
       { "id": "dehydrated", "name": "Short of a litre", "params": { "short": 1000 }, "ms": "A day of diarrhoea or not drinking: a litre less fluid in the blood and around the cells.", "college": "A litre of extracellular fluid lost (diarrhoea, vomiting, sweat without drinking): about a quarter of it from the plasma, so a faster pulse on standing and a hotter run." },
@@ -1030,6 +1061,9 @@ canvas.trace{ display:block; width:100%; }
     ],
     "notes": {
       "loopMeal": { "ms": "The glucose drink is the loop's disturbance: {meal} g of glucose.", "college": "Disturbance: a {meal} g oral glucose load." },
+      "loopGchal": { "ms": "The glucose loop's disturbance is now: {gchal}.", "college": "Disturbance for the glucose loop: {gchal}." },
+      "loopDose": { "ms": "{dose} units of insulin injected with nothing to eat: the disturbance now pushes glucose down, not up.", "college": "Exogenous rapid-acting insulin, {dose} U subcutaneously in the fasting state: a downward disturbance, so the loop's defending arm (glucagon) is what you are testing." },
+      "loopAlpha": { "ms": "You changed the glucose loop's other control centre: the α-cells make {alpha}% of the normal glucagon, so less is there to raise glucose when it falls.", "college": "α-cell capacity at {alpha}%: glucagon is half of basal hepatic glucose output in this model and the first defence against hypoglycaemia, so fasting glucose falls a little and a fall is corrected more slowly." },
       "loopBeta": { "ms": "You changed the glucose loop's sensor and control centre: the β-cells make {beta}% of the normal insulin.", "college": "Sensor and integrator (the β-cell) at {beta}% of normal secretion: the loop's gain falls with it." },
       "loopSens": { "ms": "You changed the glucose loop's effectors: muscle, fat and liver respond to insulin at {sens}% of normal.", "college": "Effector gain: insulin sensitivity at {sens}% (insulin resistance). The β-cell partly compensates by secreting more." },
       "loopChal": { "ms": "The pressure loop's disturbance is losing a litre of blood instead of standing up.", "college": "Disturbance: a litre of haemorrhage over 30 s instead of orthostatic pooling." },
@@ -1043,6 +1077,8 @@ canvas.trace{ display:block; width:100%; }
       "pressureHeat": { "ms": "With the skin's blood vessels wide open to lose heat ({vaso}% open at the end of the run), less blood waits in the centre. Standing still after a hot run is when people faint.", "college": "Cutaneous vasodilation ({vaso}% of maximum) diverts volume to the skin and lowers central blood volume, so the baroreflex starts from a weaker position: heat syncope after exercise in the heat." },
       "glucoseExercise": { "ms": "Working muscles take up glucose without needing insulin, so a run helps the glucose loop.", "college": "Contraction moves GLUT4 to the muscle membrane independently of insulin, which is why exercise lowers glucose even in insulin resistance (not modelled in the drink test)." },
       "tempFluid": { "ms": "Short of {short} mL of fluid, the body saves water: it starts sweating at a higher temperature and sweats less ({swcap}% of the normal rate).", "college": "Hypohydration ({short} mL) raises the core temperature at which sweating and skin vasodilation begin and lowers sweating's sensitivity (to {swcap}% here), defending plasma volume at the cost of a hotter core (Sawka et al. 2012)." },
+      "pressureHypo": { "ms": "Glucose fell to {nadir} mmol/L. The same adrenaline that tells the liver to release sugar speeds the heart, so a hypoglycaemia feels like a fright (not modelled in this loop).", "college": "Hypoglycaemia at {nadir} mmol/L recruits the sympathoadrenal response: tachycardia, a wider pulse pressure and tremor. The pressure loop here does not model it." },
+      "sysHypo": { "ms": "Glucose fell to {nadir} mmol/L. The brain has no store of its own, so the nervous system is the first to suffer: shaky, then confused, then unconscious.", "college": "Hypoglycaemia at {nadir} mmol/L reaches the nervous system first (autonomic symptoms, then neuroglycopenia): the brain's obligate glucose use is about 120 g a day with no useful store." },
       "sysDiabetes": { "ms": "With the glucose loop weak, sugar spills into the urine and the kidneys lose water: the urinary system feels it first.", "college": "Hyperglycaemia reaches the urinary system as glycosuria and osmotic diuresis, and the circulation as the volume that diuresis removes." },
       "sysFaint": { "ms": "With pressure this low, the brain gets less blood: dizziness, blurred vision, maybe a faint.", "college": "Mean pressure at 1 minute is {p1} mmHg: cerebral perfusion is threatened when pressure at brain level falls, and the nervous system feels the failure of the circulatory loop." },
       "sysHeat": { "ms": "Core temperature reached {core} °C: the brain and muscles feel it first.", "college": "Core temperature {core} °C: high brain temperature contributes to central fatigue in the heat (Nybo and Nielsen 2001), and the skin's demand for blood competes with the muscles'." },
@@ -1089,6 +1125,9 @@ canvas.trace{ display:block; width:100%; }
  "β-cell": { "def": "The insulin-making cell of the pancreatic islets, which senses glucose and secretes insulin in proportion to it.", "match": ["β-cell", "β-cells"] },
  "insulin": { "def": "The hormone from the pancreas's β-cells that lowers blood glucose: muscle and fat take glucose up and the liver stops releasing it.", "match": ["insulin"] },
  "glucagon": { "def": "The hormone from the pancreas's α-cells that raises blood glucose by making the liver release it.", "match": ["glucagon"] },
+ "α-cell": { "def": "The cell in a pancreatic islet that senses a falling glucose and releases glucagon.", "match": ["α-cell", "α-cells", "alpha cell", "alpha cells"] },
+ "counter-regulation": { "def": "Everything the body does to stop a falling blood glucose: glucagon first, then adrenaline, cortisol and growth hormone.", "match": ["counter-regulation", "counter-regulatory"] },
+ "hypoglycaemia": { "def": "A blood glucose below about 3.9 mmol/L: low enough that the body defends itself, and below 3 low enough to affect the brain.", "match": ["hypoglycaemia", "hypoglycaemic", "a hypo"] },
  "insulin resistance": { "def": "When muscle, fat and liver respond less than normal to insulin, so more insulin is needed for the same effect.", "match": ["insulin resistance", "insulin sensitivity"] },
  "renal threshold": { "def": "The blood glucose (about 10 mmol/L) above which the kidneys can't reabsorb all the filtered glucose, so it appears in the urine.", "match": ["renal threshold"] },
  "glycosuria": { "def": "Glucose in the urine.", "match": ["glycosuria"] },
@@ -3137,60 +3176,96 @@ const sgn = x => x < 0 ? "−" + f1(-x) : f1(x);
 /* the reader's settings. The challenges (meal, chal, amb, work, wchal, achal, cchal) are the loops' disturbances:
    the healthy reference faces the same challenge, so the dashed lines show what a healthy
    loop does with it, and the ▲/▼ tags show only what the broken parts change. */
-const DEFAULTS = { meal: 75, beta: 100, sens: 100, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
+const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, beta: 100, sens: 100, alpha: 100, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
   wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0,
   achal: "acid", chemo: 100, lung: 100, akid: 100,
   cchal: "low", pth: 100, cset: 1.2, vitd: 75, ckid: 100 };
-const CHALLENGES = ["meal", "chal", "amb", "work", "wchal", "achal", "cchal"];
+const CHALLENGES = ["gchal", "meal", "dose", "chal", "amb", "work", "wchal", "achal", "cchal"];
 const P = { ...DEFAULTS };
 const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k, p[k]])) });
 
 /* =========================================================================
-   LOOP 1: BLOOD GLUCOSE (a 75 g oral glucose tolerance test)
-   Three compartments, after the Bergman minimal model (Bergman et al. 1979):
+   LOOP 1: BLOOD GLUCOSE (a 75 g oral glucose tolerance test, or an insulin injection)
+   Four compartments, after the Bergman minimal model (Bergman et al. 1979) with a
+   glucagon arm added so the loop can be seen pushing glucose up as well as down:
      G  plasma glucose (mmol/L), distribution volume V = 13 L (~0.19 L/kg, 70 kg)
      I  plasma insulin (pmol/L), cleared at KI = 0.12/min (half-life ~6 min)
      X  insulin action in the tissues, normalised to 1 at basal, lagging I by TX = 10 min
-   Uptake: insulin-independent (mostly brain, ~0.46 mmol/min ≈ 120 g a day, nearly
-   saturated) plus insulin-dependent UID·sens·X·G/GB (muscle, fat). Hepatic output
-   EGP0·2/(1 + sens·X): 0.78 mmol/min (~2 mg/kg/min) at basal, doubled with no insulin,
-   suppressed to a third at high insulin. β-cell secretion is a Hill curve
-   (half-maximal at 9 mmol/L, n = 4) scaled so basal insulin is 60 pmol/L at 5 mmol/L.
+     N  plasma glucagon (pmol/L), cleared at KN = 0.14/min, acting through NX (TN = 12 min)
+   Uptake: insulin-independent (mostly brain, ~0.46 mmol/min ≈ 120 g a day, transport-
+   limited with KMB = 2.5 mmol/L, so it falls away as glucose drops: the basis of
+   neuroglycopenia) plus insulin-dependent UID·sens·(G/GB)·X, which saturates in insulin
+   action (XS = 8, so maximal insulin stimulates uptake about fivefold, not without limit).
+   Hepatic output EGP0·(2/(1 + sens·X) + CR)·gf(N): 0.82 mmol/min (~2 mg/kg/min) at basal,
+   doubled with no insulin, suppressed to about a quarter at high insulin. CR is the rest of
+   counter-regulation (adrenaline, cortisol, growth hormone), recruited in proportion to how
+   far glucose is below 3.9 mmol/L and full at 2.6, worth up to 0.8 × basal output. gf is the
+   glucagon factor: half of hepatic output is glucagon-independent, half proportional to
+   glucagon, so no glucagon at all leaves half and twice the glucagon gives one and a half.
+   β-cell secretion is a Hill curve (half-maximal at 9 mmol/L, n = 4) scaled so basal insulin
+   is 60 pmol/L at 5 mmol/L. α-cell secretion is the mirror image: a falling sigmoid in
+   glucose (half-maximal near 3.6 mmol/L, n = 5) with a floor of a quarter, because glucose
+   alone cannot switch the α-cell off, times an insulin brake (1 + AI)/(1 + AI·min(X, 2)):
+   insulin restrains the α-cell, but the restraint saturates, which is why glucagon can still
+   rise during insulin-induced hypoglycaemia. Scaled so basal glucagon is about 15 pmol/L.
+   In untreated type 1 diabetes the brake is gone, so glucagon is not suppressed by a high
+   glucose: the inappropriate hyperglucagonaemia that makes the hyperglycaemia worse.
    Kidneys: above the renal threshold (10 mmol/L, a textbook value; Guyton quotes about
    11) urine takes GFR·(G − 10) with GFR 0.12 L/min.
    The drink: 75 g = 416 mmol, 70% reaching the systemic blood (the rest taken up on
    first pass through the gut and liver), absorbed as a gamma curve peaking at 50 min.
+   The injection: rapid-acting insulin under the skin, 1 U = 6 nmol, 80% reaching the blood
+   over a gamma curve peaking at 45 min, in a distribution volume of 8 L (~0.11 L/kg).
    Calibrated so a healthy adult peaks near 8 mmol/L and is below 7.8 at 2 h; insulin
    resistance alone gives impaired tolerance, and resistance with β-cell failure the
-   diabetes range (WHO 2006 cut-offs). Values are typical and simplified for teaching.
+   diabetes range (WHO 2006 cut-offs); 10 U of insulin with no food reaches about
+   2.4 mmol/L and recovers, and without glucagon reaches 1.0 and is still low five hours on.
+   Values are typical and simplified for teaching.
    ========================================================================= */
-const GL = { V: 13, GB: 5, IB: 60, EGP0: .78, UII: .46, UID: .32, K: 9, NH: 4, KI: .12, TX: 10, GFR: .12, THR: 10, F: .7, TAU: 50, T0: -30, T1: 300, DT: .5 };
+const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.5, XS: 8, K: 9, NH: 4, KI: .12, TX: 10,
+  KN: .14, TN: 12, KA: 3.6, NA: 5, AMIN: .25, AI: 1, XM: 2, GF0: .5, CR: .8, CR1: 3.9, CR0: 2.6,
+  GFR: .12, THR: 10, F: .7, TAU: 50, VI: 8, FI: .8, TAUI: 45, UNIT: 6000, HYPO: 3.9, T0: -30, T1: 300, DT: .5 };
 const hill = G => Math.pow(G, GL.NH) / (Math.pow(G, GL.NH) + Math.pow(GL.K, GL.NH));
 const SMAX = GL.IB * GL.KI / hill(GL.GB);
+const GLAB = { drink: "A glucose drink", insulin: "An insulin injection, no food" };
+const alphaG = G => GL.AMIN + (1 - GL.AMIN) / (1 + Math.pow(G / GL.KA, GL.NA));          /* glucose switches the α-cell off */
+const alphaI = X => (1 + GL.AI) / (1 + GL.AI * Math.min(X, GL.XM));                      /* insulin's brake on it, saturating */
+const NMAX = GL.NB * GL.KN / (alphaG(GL.GB) * alphaI(1));
+const gluFac = n => GL.GF0 + (1 - GL.GF0) * n;                                           /* glucagon's share of hepatic output */
 function gluRun(p, open){
-  const sens = p.sens / 100, beta = p.beta / 100, dt = GL.DT;
-  let G = GL.GB, I = GL.IB, X = 1, urine = 0, Ifast = 0;
-  const step = (ra, fixI) => {
-    const sec = fixI != null ? fixI * GL.KI : beta * SMAX * hill(G);
-    I += dt * (sec - GL.KI * I);
+  const sens = p.sens / 100, beta = p.beta / 100, alpha = p.alpha / 100, dt = GL.DT;
+  let G = GL.GB, I = GL.IB, X = 1, N = GL.NB, NX = GL.NB, urine = 0, Ifast = 0, Nfast = 0;
+  const step = (ra, inj, fix) => {
+    const sec = fix ? Ifast * GL.KI : beta * SMAX * hill(G);
+    I += dt * (sec - GL.KI * I + inj);
     X += dt * (I / GL.IB - X) / GL.TX;
+    N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X)) - GL.KN * N);
+    NX += dt * (N - NX) / GL.TN;
     const ren = G > GL.THR ? GL.GFR * (G - GL.THR) : 0;
-    const egp = GL.EGP0 * 2 / (1 + sens * X), uii = GL.UII * (G / (G + 1)) / (GL.GB / (GL.GB + 1)), uid = GL.UID * sens * X * G / GL.GB;
+    const cr = fix ? 0 : GL.CR * clamp((GL.CR1 - G) / (GL.CR1 - GL.CR0));   /* the loop cut takes the rest of counter-regulation too */
+    const egp = GL.EGP0 * (2 / (1 + sens * X) + cr) * gluFac(NX / GL.NB);
+    const uii = GL.UII * (G / (G + GL.KMB)) / (GL.GB / (GL.GB + GL.KMB));
+    const uid = GL.UID * sens * (G / GL.GB) * X * (1 + 1 / GL.XS) / (1 + X / GL.XS);
     G = Math.max(.5, G + dt * (egp + ra - uii - uid - ren) / GL.V);
     return ren;
   };
-  for (let t = 0; t < 2880; t += dt) step(0);              /* two days fasting: the loop's own steady state */
-  const fast = G; Ifast = I;
-  const D = p.meal / 180 * 1000, pts = [];
+  for (let t = 0; t < 2880; t += dt) step(0, 0);           /* two days fasting: the loop's own steady state */
+  const fast = G; Ifast = I; Nfast = N;
+  const shot = p.gchal === "insulin";
+  const D = (shot ? 0 : p.meal) / 180 * 1000, dose = shot ? p.dose : 0, pts = [];
+  let low = 0;
   for (let t = GL.T0; t <= GL.T1 + 1e-9; t += dt){
-    const ra = t > 0 ? D * GL.F * (t / (GL.TAU * GL.TAU)) * Math.exp(-t / GL.TAU) : 0;
-    if (Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0) pts.push({ t: Math.round(t), G, I, X });
-    const ren = step(ra, open ? Ifast : null);
-    if (t >= 0) urine += ren * dt;
+    const ra = !shot && t > 0 ? D * GL.F * (t / (GL.TAU * GL.TAU)) * Math.exp(-t / GL.TAU) : 0;
+    const inj = shot && t > 0 ? dose * GL.UNIT * GL.FI / GL.VI * (t / (GL.TAUI * GL.TAUI)) * Math.exp(-t / GL.TAUI) : 0;
+    if (Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0) pts.push({ t: Math.round(t), G, I, X, N });
+    const ren = step(ra, inj, open);
+    if (t >= 0){ urine += ren * dt; if (G < GL.HYPO) low += dt; }
   }
   const at = m => pts.find(o => o.t === m) || pts[pts.length - 1];
-  const peak = Math.max(...pts.map(o => o.G));
-  return { pts, fast, peak, g2: at(120).G, ipk: Math.max(...pts.map(o => o.I)), urine: urine * .18 };   /* mmol → g */
+  const after = pts.filter(o => o.t >= 0);
+  const peak = Math.max(...pts.map(o => o.G)), nadir = Math.min(...after.map(o => o.G));
+  return { pts, fast, peak, nadir, low, nbase: Nfast, g2: at(120).G, end: at(GL.T1).G,
+    ipk: Math.max(...pts.map(o => o.I)), npk: Math.max(...pts.map(o => o.N)), urine: urine * .18 };   /* mmol → g */
 }
 
 /* =========================================================================
@@ -3510,8 +3585,12 @@ function recompute(){
   Sim.g = gluRun(P); Sim.g0 = gluRun(R); Sim.gO = gluRun(P, true);
   Sim.b = bpRun(P); Sim.b0 = bpRun(R); Sim.bO = bpRun(P, true);
   Sim.t = tRun(P); Sim.t0 = tRun(R); Sim.tO = tRun(P, true);
-  Sim.gGain = P.meal > 0 ? gainOf(Sim.gO.peak - Sim.gO.fast, Sim.g.peak - Sim.g.fast) : null;
-  Sim.gGain0 = P.meal > 0 ? gainOf(gluRun(R, true).peak - Sim.g0.fast, Sim.g0.peak - Sim.g0.fast) : null;
+  /* the glucose loop's gain on the challenge's own direction: the peak after a drink,
+     the nadir after an injection, each against the same run with the loop cut */
+  const gErr = (r, k) => k === "insulin" ? r.nadir - r.fast : r.peak - r.fast;
+  const gOn = P.gchal === "insulin" ? P.dose > 0 : P.meal > 0;
+  Sim.gGain = gOn ? gainOf(gErr(Sim.gO, P.gchal), gErr(Sim.g, P.gchal)) : null;
+  Sim.gGain0 = gOn ? gainOf(gErr(gluRun(R, true), P.gchal), gErr(Sim.g0, P.gchal)) : null;
   Sim.bGain = gainOf(Sim.bO.map1 - Sim.bO.base.map, Sim.b.map1 - Sim.b.base.map);
   Sim.bGain0 = gainOf(bpRun(R, true).map1 - Sim.b0.base.map, Sim.b0.map1 - Sim.b0.base.map);
   Sim.tGain = P.work > 0 && P.set === 37 ? gainOf(Sim.tO.end.T - Sim.tO.T0, Sim.t.end.T - Sim.t.T0) : null;
@@ -3604,7 +3683,7 @@ const ARROWS = {
 };
 const SHORT = {
   general: { variable: "e.g. glucose, pressure", sensor: "measures it", centre: "compares with the set point", effector: "pushes it back", disturbance: "pushes it away", setpoint: "the target" },
-  glucose: { variable: "Blood glucose", sensor: "β-cells (pancreas)", centre: "β-cells (pancreas)", effector: "Muscle, fat, liver", disturbance: "A meal", setpoint: "~5 mmol/L" },
+  glucose: { variable: "Blood glucose", sensor: "β- and α-cells", centre: "Pancreatic islet", effector: "Liver, muscle, fat", disturbance: "A meal, or insulin", setpoint: "~5 mmol/L" },
   pressure: { variable: "Mean arterial pressure", sensor: "Baroreceptors", centre: "Brainstem (NTS, medulla)", effector: "Heart, arterioles, veins", disturbance: "Standing up", setpoint: "~90 mmHg" },
   temperature: { variable: "Core temperature", sensor: "Thermoreceptors", centre: "Hypothalamus", effector: "Sweat, skin vessels, shivering", disturbance: "A run, the weather", setpoint: "~37 °C" },
   water: { variable: "Plasma osmolality", sensor: "Osmoreceptors", centre: "Hypothalamus (ADH, thirst)", effector: "Kidneys, drinking", disturbance: "Drinking, water lost", setpoint: "~287 mOsm/kg" },
@@ -3707,7 +3786,7 @@ const PLAY = { g: 0, b: 0, t: 0, w: 0, a: 0, c: 0 };           /* playheads, as 
 const PLAY_S = { g: 14, b: 10, t: 12, w: 14, a: 16, c: 16 };    /* seconds for one replay of each run */
 let gMini, bMini, tMini, wMini, aMini, cMini;
 function buildMinis(){
-  gMini = buildMini($("#gluLoop"), { back: "− insulin lowers glucose", boxes: [["Blood glucose", ""], ["Sensor: β-cell", ""], ["Insulin", ""], ["Muscle, fat, liver", ""]] });
+  gMini = buildMini($("#gluLoop"), { back: "− insulin lowers glucose, glucagon raises it", boxes: [["Blood glucose", ""], ["Islet: β- and α-cell", ""], ["Insulin · glucagon", ""], ["Liver, muscle, fat", ""]] });
   bMini = buildMini($("#bpLoop"), { back: "− a faster heart, narrower vessels raise the pressure", boxes: [["Mean pressure", ""], ["Baroreceptors", ""], ["Brainstem", ""], ["Heart, vessels", ""]] });
   tMini = buildMini($("#tLoop"), { back: "− sweat cools, shivering warms", boxes: [["Core temperature", ""], ["Thermoreceptors", ""], ["Hypothalamus", ""], ["Skin, sweat, muscle", ""]] });
   wMini = buildMini($("#wLoop"), { back: "− water kept or drunk dilutes the blood; water passed concentrates it", boxes: [["Osmolality", ""], ["Osmoreceptors", ""], ["ADH and thirst", ""], ["Kidneys, drinking", ""]] });
@@ -3716,20 +3795,25 @@ function buildMinis(){
 }
 const idxAt = (pts, share) => pts[clamp(Math.round(share * (pts.length - 1)), 0, pts.length - 1)];
 function drawGlu(){
-  const g = Sim.g, g0 = Sim.g0, gO = Sim.gO, head = idxAt(g.pts, PLAY.g).t;
+  const g = Sim.g, g0 = Sim.g0, gO = Sim.gO, head = idxAt(g.pts, PLAY.g).t, shot = P.gchal === "insulin";
   const top = Math.max(12, Math.ceil(Math.max(g.peak, gO.peak, g0.peak) / 4) * 4 + 2), ins = Math.max(400, Math.ceil(Math.max(g.ipk, g0.ipk) / 200) * 200);
+  const gcg = Math.max(30, Math.ceil(Math.max(g.npk, g0.npk) / 10) * 10);
   const ser = (pts, k) => pts.map(o => [o.t, o[k]]);
+  const on = shot ? P.dose > 0 : P.meal > 0;
   chart(gC, {
-    x: { min: GL.T0, max: GL.T1, ticks: [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : "drink", label: "hours after the drink" },
-    mark: P.meal > 0 ? { x: 0, label: `${P.meal} g glucose` } : null, head,
+    x: { min: GL.T0, max: GL.T1, ticks: [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : shot ? "shot" : "drink", label: shot ? "hours after the injection" : "hours after the drink" },
+    mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : `${P.meal} g glucose` } : null, head,
     panels: [
       { h: 1.4, min: 0, max: top, unit: "Glucose (mmol/L)", ticks: [0, 4, 8, 12, 16, 20, 24, 28, 32].filter(t => t <= top),
-        lines: [{ y: 11.1, col: "--warn", label: "11.1 · diabetes at 2 h" }, { y: 7.8, col: "--muted", label: "7.8" }],
+        lines: [{ y: 11.1, col: "--warn", label: "11.1 · diabetes at 2 h" }, { y: GL.HYPO, col: "--warn", label: "3.9 · hypoglycaemia" }],
         series: [{ pts: ser(gO.pts, "G"), col: "--glu", w: 1.5, alpha: .3 }, { pts: ser(g0.pts, "G"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(g.pts, "G"), col: "--glu", w: 2.4 }],
         dots: [t => ({ y: g.pts.find(o => o.t === t).G, col: "--glu" })] },
-      { h: 1, min: 0, max: ins, unit: "Insulin (pmol/L)", ticks: [0, ins / 2, ins],
+      { h: .85, min: 0, max: ins, unit: "Insulin (pmol/L)", ticks: [0, ins / 2, ins],
         series: [{ pts: ser(g0.pts, "I"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(g.pts, "I"), col: "--ins", w: 2.2 }],
-        dots: [t => ({ y: g.pts.find(o => o.t === t).I, col: "--ins" })] }
+        dots: [t => ({ y: g.pts.find(o => o.t === t).I, col: "--ins" })] },
+      { h: .85, min: 0, max: gcg, unit: "Glucagon (pmol/L)", ticks: [0, gcg / 2, gcg],
+        series: [{ pts: ser(g0.pts, "N"), col: "--line-strong", w: 1.6, dash: [5, 4] }, { pts: ser(g.pts, "N"), col: "--gcg", w: 2.2 }],
+        dots: [t => ({ y: g.pts.find(o => o.t === t).N, col: "--gcg" })] }
     ]
   });
 }
@@ -3849,9 +3933,12 @@ function drawC(){
 }
 function miniAt(){
   const g = idxAt(Sim.g.pts, PLAY.g), b = idxAt(Sim.b.pts, PLAY.b), t = idxAt(Sim.t.pts, PLAY.t);
-  const gt = g.t < 0 ? `${-g.t} min before the drink` : `${Math.floor(g.t / 60)} h ${String(g.t % 60).padStart(2, "0")} min after the drink`;
-  setMini(gMini, [clamp((g.G - GL.GB) / 5), clamp((g.I - 30) / 400), clamp((g.X - .5) / 5), clamp((g.X - .5) / 5)],
-    [`${f1(g.G)} mmol/L`, g.G > GL.GB + .3 ? "senses the rise" : "quiet", `${f0(g.I)} pmol/L`, `${f1(g.X)}× basal action`], gt);
+  const gWord = P.gchal === "insulin" ? "the injection" : "the drink";
+  const gt = g.t < 0 ? `${-g.t} min before ${gWord}` : `${Math.floor(g.t / 60)} h ${String(g.t % 60).padStart(2, "0")} min after ${gWord}`;
+  const gErr = clamp(Math.max((g.G - GL.GB) / 5, (GL.GB - g.G) / 2.5));
+  setMini(gMini, [gErr, gErr, clamp(Math.max((g.I - 30) / 400, (g.N - GL.NB) / 15)), clamp(Math.max((g.X - .5) / 5, (g.N / GL.NB - 1) / 1))],
+    [`${f1(g.G)} mmol/L`, g.G > GL.GB + .3 ? "β-cells: too high" : g.G < GL.GB - .5 ? "α-cells: too low" : "quiet",
+      `insulin ${f0(g.I)} · glucagon ${f0(g.N)} pmol/L`, g.G < GL.GB - .5 ? `glucagon ${f1(g.N / GL.NB)}× basal` : `insulin action ${f1(g.X)}× basal`], gt);
   const bt = b.t < BP.AT ? "lying down" : `${f0(b.t - BP.AT)} s after ${P.chal === "stand" ? "standing" : "the bleed began"}`;
   setMini(bMini, [clamp(b.eS / 20), clamp(b.eS / 20), clamp((b.hr - 60) / 60), clamp((b.tpr / BP.TPR0 - .9) / .6)],
     [`${f0(b.map)} mmHg`, b.eS > 1 ? "firing less" : "steady firing", `HR ${f0(b.hr)} bpm`, `resistance ${f0(100 * b.tpr / BP.TPR0)}%`], bt);
@@ -3881,8 +3968,11 @@ const loopLab = $("#loopLab");
 loopLab.addEventListener("click", () => { V.labels = !V.labels; loopLab.setAttribute("aria-pressed", String(V.labels)); loopFig.classList.toggle("hide-labels", !V.labels); });
 
 const S = {};
+const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["insulin", "An insulin injection"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
 S.meal = slider($("#gluSliders"), { id: "gMeal", label: "Glucose drink", min: 0, max: 150, step: 5, value: P.meal, ends: ["None", "150 g"] });
+S.dose = slider($("#gluSliders"), { id: "gDose", label: "Insulin injected, with no food", min: 0, max: 30, step: 1, value: P.dose, ends: ["None", "30 units"] });
 S.beta = slider($("#gluSliders"), { id: "gBeta", label: "Insulin the β-cells can make", min: 0, max: 150, step: 10, value: P.beta, ends: ["None (type 1)", "Half again"] });
+S.alpha = slider($("#gluSliders"), { id: "gAlpha", label: "Glucagon the α-cells can make", min: 0, max: 150, step: 10, value: P.alpha, ends: ["None", "Half again"] });
 S.sens = slider($("#gluSliders"), { id: "gSens", label: "Insulin sensitivity of muscle, fat and liver", min: 20, max: 150, step: 10, value: P.sens, ends: ["A fifth", "Half again"] });
 const chalSeg = O.choice($("#bpSeg"), { label: "The challenge", options: [["stand", "Stand up"], ["bleed", "Lose a litre of blood"]], value: P.chal, onChange: v => { P.chal = v; changed(); } });
 S.reflex = slider($("#bpSliders"), { id: "pReflex", label: "Strength of the baroreflex", min: 0, max: 150, step: 10, value: P.reflex, ends: ["Cut", "Half again"] });
@@ -3909,7 +3999,7 @@ S.vitd = slider($("#cSliders"), { id: "cVitd", label: "Vitamin D in the blood, 2
 S.ckid = slider($("#cSliders"), { id: "cKid", label: "Kidney function", min: 15, max: 100, step: 5, value: P.ckid, ends: ["15% (kidney failure)", "Normal"] });
 for (const [k, s] of Object.entries(S)) s.addEventListener("input", () => { P[k] = k === "set" ? Math.round(+s.value * 10) / 10 : k === "cset" ? Math.round(+s.value * 100) / 100 : +s.value; changed(); });
 const OUT = {
-  meal: v => v ? v + " g" : "none", beta: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
+  meal: v => v ? v + " g" : "none", dose: v => v ? v + " U" : "none", beta: v => v + "%", alpha: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
   amb: v => v + " °C", work: v => v ? v + " W" : "rest", set: v => f1(v) + " °C", sweat: v => v + "%",
   adh: v => v + "%", renal: v => v + "%", thirst: v => v + "%", aldo: v => v + "%", ext: v => v ? v + " pg/mL" : "none",
   chemo: v => v + "%", lung: v => v + "%", akid: v => v + "%",
@@ -3917,16 +4007,20 @@ const OUT = {
 };
 function syncUI(){
   for (const [k, s] of Object.entries(S)){ s.value = P[k]; $("#" + s.id + "-o").textContent = OUT[k](P[k]); }
-  chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
+  /* only the slider the chosen glucose challenge uses */
+  S.meal.closest(".sl").hidden = P.gchal === "insulin";
+  S.dose.closest(".sl").hidden = P.gchal !== "insulin";
+  gSeg.set(P.gchal); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
 }
-readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gIns", "Peak insulin"], ["gUrine", "Glucose in urine"], ["gGain", "Loop gain"]]);
+readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gNadir", "Lowest glucose"], ["gLow", "Time below 3.9"],
+  ["gIns", "Peak insulin"], ["gGcg", "Peak glucagon"], ["gEnd", "Glucose at 5 h"], ["gUrine", "Glucose in urine"], ["gGain", "Loop gain"]]);
 readouts("#bpRO", [["pBase", "Pressure lying down"], ["pMin", "Lowest pressure"], ["p1", "Pressure at 1 min"], ["pHr", "Heart rate at 1 min"], ["pSv", "Stroke volume, 1 min"], ["pGain", "Loop gain"]]);
 readouts("#wRO", [["wNa0", "Sodium before"], ["wNa8", "Sodium 8 h on"], ["wAdh", "ADH 2 h on"], ["wUosm", "Urine 2 h on"], ["wUrine", "Urine passed"], ["wDrunk", "Water drunk"], ["wPv", "Plasma volume, 8 h"], ["wGain", "Loop gain"]]);
 readouts("#aRO", [["aPh0", "pH before"], ["aCo0", "PaCO₂ before"], ["aBic0", "HCO₃⁻ before"], ["aPh1", "pH 24 h on"], ["aCo1", "PaCO₂ 24 h on"], ["aPo2", "PaO₂ 24 h on"], ["aPh3", "pH 3 days on"], ["aBic3", "HCO₃⁻ 3 days on"], ["aNae", "Acid passed, day 3"], ["aGain", "Loop gain"]]);
 readouts("#cRO", [["cCa0", "Calcium before"], ["cPth0", "PTH before"], ["cD0", "Calcitriol before"], ["cU0", "Urine calcium before"], ["cMin", "Lowest calcium"], ["cPthMax", "Highest PTH"],
   ["cCa3", "Calcium 3 days on"], ["cD3", "Calcitriol 3 days on"], ["cFa3", "Gut absorbs, day 3"], ["cBone3", "From bone, day 3"], ["cU3", "Urine calcium, day 3"], ["cGain", "Loop gain"]]);
 readouts("#tRO", [["tCore", "Core at 1 h"], ["tPeak", "Highest core"], ["tSweat", "Sweat rate at 1 h"], ["tShiv", "Most shivering"], ["tSkin", "Skin blood flow, 1 h"], ["tGain", "Loop gain"]]);
-$("#gluLegend").innerHTML = legend([["--glu", "Glucose"], ["--ins", "Insulin"], ["--line-strong", "Healthy, same drink", "dash"], ["--glu", "Loop cut (insulin stays at fasting)", "dot"]]);
+$("#gluLegend").innerHTML = legend([["--glu", "Glucose"], ["--ins", "Insulin"], ["--gcg", "Glucagon"], ["--line-strong", "Healthy, same challenge", "dash"], ["--glu", "Loop cut (insulin, glucagon and counter-regulation frozen)", "dot"]]);
 $("#bpLegend").innerHTML = legend([["--map", "Mean pressure"], ["--hr", "Heart rate"], ["--line-strong", "Healthy, same challenge", "dash"], ["--map", "Loop cut (no reflex)", "dot"]]);
 $("#wLegend").innerHTML = legend([["--na", "Sodium"], ["--adh", "ADH"], ["--urine", "Urine flow"], ["--line-strong", "Healthy, same challenge", "dash"], ["--na", "Loop cut (ADH, thirst, aldosterone frozen)", "dot"]]);
 $("#aLegend").innerHTML = legend([["--ph", "pH"], ["--co2", "PaCO₂"], ["--bic", "Bicarbonate"], ["--line-strong", "Healthy, same challenge", "dash"], ["--ph", "Loop cut (breathing and the kidneys frozen)", "dot"]]);
@@ -3941,7 +4035,9 @@ function alertBox(kind, k, vars){ return `<div class="alert ${kind}"><b>${esc(O.
 function renderAll(){
   const D = O.delta, g = Sim.g, g0 = Sim.g0, b = Sim.b, b0 = Sim.b0, t = Sim.t, t0 = Sim.t0;
   ro("gFast", f1(g.fast), "mmol/L", D(g.fast, g0.fast, 1)); ro("gPeak", f1(g.peak), "mmol/L", D(g.peak, g0.peak, 1)); ro("g2h", f1(g.g2), "mmol/L", D(g.g2, g0.g2, 1));
-  ro("gIns", f0(g.ipk), "pmol/L", D(g.ipk, g0.ipk)); ro("gUrine", f0(g.urine), "g", D(g.urine, g0.urine));
+  ro("gNadir", f1(g.nadir), "mmol/L", D(g.nadir, g0.nadir, 1)); ro("gLow", g.low ? f0(g.low) : "none", g.low ? "min" : "", D(g.low, g0.low));
+  ro("gIns", f0(g.ipk), "pmol/L", D(g.ipk, g0.ipk)); ro("gGcg", f1(g.npk), "pmol/L", D(g.npk, g0.npk, 1));
+  ro("gEnd", f1(g.end), "mmol/L", D(g.end, g0.end, 1)); ro("gUrine", f0(g.urine), "g", D(g.urine, g0.urine));
   ro("gGain", Sim.gGain == null ? "–" : sgn(Sim.gGain), "", Sim.gGain != null && Sim.gGain0 != null ? D(Sim.gGain, Sim.gGain0, 1) : "");
   ro("pBase", f0(b.base.map), "mmHg", D(b.base.map, b0.base.map)); ro("pMin", f0(b.min), "mmHg", D(b.min, b0.min)); ro("p1", f0(b.map1), "mmHg", D(b.map1, b0.map1));
   ro("pHr", f0(b.hr1), "bpm", D(b.hr1, b0.hr1)); ro("pSv", f0(b.sv1), "mL", D(b.sv1, b0.sv1));
@@ -3949,7 +4045,8 @@ function renderAll(){
   ro("tCore", f1(t.end.T), "°C", D(t.end.T, t0.end.T, 1)); ro("tPeak", f1(t.peak), "°C", D(t.peak, t0.peak, 1));
   ro("tSweat", f1(t.end.sw * 3.6 / 2430), "L/h", D(t.end.sw * 3.6 / 2430, t0.end.sw * 3.6 / 2430, 1)); ro("tShiv", f0(t.shMax), "W", D(t.shMax, t0.shMax));
   ro("tSkin", f0(100 * t.end.vaso), "%", D(100 * t.end.vaso, 100 * t0.end.vaso)); ro("tGain", Sim.tGain == null ? "–" : sgn(Sim.tGain), "", Sim.tGain != null && Sim.tGain0 != null ? D(Sim.tGain, Sim.tGain0, 1) : "");
-  O.setStat("glu2h", f1(g.g2), D(g.g2, g0.g2, 1) ? `healthy ${f1(g0.g2)}` : P.meal === 75 ? "75 g drink" : `${P.meal} g drink`);
+  O.setStat("glu2h", f1(g.g2), D(g.g2, g0.g2, 1) ? `healthy ${f1(g0.g2)}`
+    : P.gchal === "insulin" ? `${P.dose} U of insulin` : P.meal === 75 ? "75 g drink" : `${P.meal} g drink`);
   O.setStat("map1", f0(b.map1), D(b.map1, b0.map1) ? `healthy ${f0(b0.map1)}` : P.chal === "stand" ? "after standing" : "after a litre lost");
   O.setStat("core1", f1(t.end.T), D(t.end.T, t0.end.T, 1) ? `healthy ${f1(t0.end.T)}` : P.work ? "in the run" : "at rest");
   const w = Sim.w, w0 = Sim.w0;
@@ -3960,10 +4057,14 @@ function renderAll(){
   ro("wGain", Sim.wGain == null ? "–" : sgn(Sim.wGain), "", Sim.wGain != null && Sim.wGain0 != null ? D(Sim.wGain, Sim.wGain0, 1) : "");
   O.setStat("na8", f0(w.end.na), D(w.end.na, w0.end.na) ? `healthy ${f0(w0.end.na)}` : WLAB[P.wchal].toLowerCase());
   /* messages */
-  const gm = [];
-  if (g.fast >= 7 || g.g2 >= 11.1) gm.push(alertBox("warn", "gDm"));
-  else { if (g.fast >= 6.1) gm.push(alertBox("warn", "gIfg")); if (g.g2 >= 7.8) gm.push(alertBox("warn", "gIgt")); }
-  if (!gm.length && P.meal >= 50) gm.push(alertBox("ok", "gNormal"));
+  const gm = [], shot = P.gchal === "insulin";
+  if (g.fast >= 7 || (!shot && g.g2 >= 11.1)) gm.push(alertBox("warn", "gDm"));
+  else if (!shot){ if (g.fast >= 6.1) gm.push(alertBox("warn", "gIfg")); if (g.g2 >= 7.8) gm.push(alertBox("warn", "gIgt")); }
+  if (g.nadir < 3) gm.push(alertBox("warn", "gSevere", { nadir: f1(g.nadir) }));
+  else if (g.nadir < GL.HYPO) gm.push(alertBox("warn", "gHypo", { nadir: f1(g.nadir) }));
+  if (g.nadir < GL.HYPO && g.npk < 1.25 * g.nbase) gm.push(alertBox("warn", "gCounter"));
+  else if (g.nadir < GL.HYPO) gm.push(alertBox("ok", "gRescue", { gcg: f1(g.npk / g.nbase), end: f1(g.end) }));
+  if (!gm.length && (shot ? P.dose > 0 : P.meal >= 50)) gm.push(alertBox("ok", "gNormal"));
   if (g.urine >= 1) gm.push(alertBox("warn", "gUrine"));
   putHTML($("#gluMsg"), gm.join(""));
   const bm = [];
@@ -4025,7 +4126,8 @@ function renderAll(){
    THE CHANGES BAR
    ========================================================================= */
 const LABEL = {
-  meal: () => P.meal ? `${P.meal} g glucose drink` : "No glucose drink", beta: () => `Insulin secretion ${P.beta}%`, sens: () => `Insulin sensitivity ${P.sens}%`,
+  gchal: () => GLAB[P.gchal], meal: () => P.meal ? `${P.meal} g glucose drink` : "No glucose drink", dose: () => P.dose ? `${P.dose} U of insulin injected` : "No insulin injected",
+  beta: () => `Insulin secretion ${P.beta}%`, alpha: () => P.alpha ? `Glucagon secretion ${P.alpha}%` : "No glucagon", sens: () => `Insulin sensitivity ${P.sens}%`,
   chal: () => "Lose a litre of blood", reflex: () => P.reflex ? `Baroreflex ${P.reflex}%` : "Baroreflex cut", short: () => `${(P.short / 1000).toFixed(1)} L of fluid lost`,
   amb: () => `Air ${P.amb} °C`, work: () => P.work ? `Exercise heat ${P.work} W` : "Resting, no exercise", set: () => `Set point ${f1(P.set)} °C`, sweat: () => `Sweating ${P.sweat}%`,
   wchal: () => WLAB[P.wchal], adh: () => P.adh ? `ADH release ${P.adh}%` : "No ADH (central DI)", renal: () => P.renal ? `Kidneys' ADH response ${P.renal}%` : "Kidneys deaf to ADH",
@@ -4034,12 +4136,12 @@ const LABEL = {
   cchal: () => CLAB[P.cchal], pth: () => P.pth ? `PTH secretion ${P.pth}%` : "No PTH (no parathyroids)", cset: () => `Parathyroid set point ${P.cset.toFixed(2)} mmol/L`,
   vitd: () => `Vitamin D ${P.vitd} nmol/L`, ckid: () => `Kidney function ${P.ckid}%`
 };
-const SECTION = { meal: "glucose", beta: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
+const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
   wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water", achal: "ph", chemo: "ph", lung: "ph", akid: "ph",
   cchal: "calcium", pth: "calcium", cset: "calcium", vitd: "calcium", ckid: "calcium" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
-  return { meal: P.meal, beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
+  return { meal: P.meal, dose: P.dose, alpha: P.alpha, gchal: GLAB[P.gchal].toLowerCase(), nadir: f1(Sim.g.nadir), gcg: f1(Sim.g.npk / Sim.g.nbase), beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
     pgain: Sim.bGain == null ? "–" : sgn(Sim.bGain), urine: f0(Sim.g.urine), vaso: f0(100 * Sim.t.end.vaso), swcap: f0(100 * Sim.t.cap), p1: f0(Sim.b.map1), core: f1(Sim.t.peak),
     wchal: WLAB[P.wchal].toLowerCase(), adh: P.adh, renal: P.renal, thirst: P.thirst, aldo: P.aldo, ext: P.ext, pvd: f0(1000 * (Sim.w0.end.pv - Sim.w.end.pv)),
     nax: f0(Sim.w.naMin < 135 ? Sim.w.naMin : Sim.w.naMax),
@@ -4060,7 +4162,7 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "loop"){
-      N("meal", "loopMeal"); N("beta", "loopBeta"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
+      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
       N("short", "loopShort"); N("amb", "loopAmb"); N("work", "loopWork"); N("set", "loopSet"); N("sweat", "loopSweat");
       N("wchal", "loopWchal"); N("adh", "loopAdh"); N("renal", "loopRenal"); N("thirst", "loopThirst"); N("aldo", "loopAldo"); N("ext", "loopExt");
       N("achal", "loopAchal"); N("chemo", "loopChemo"); N("lung", "loopLung"); N("akid", "loopAkid");
@@ -4076,9 +4178,11 @@ O.alter({
       if (Sim.w0.end.pv - Sim.w.end.pv > .1) N(["adh", "renal", "thirst", "aldo", "ext"], "pressureWater");
     }
     if (sec === "glucose" && P.work > DEFAULTS.work) N("work", "glucoseExercise");
+    if (sec === "pressure" && Sim.g.nadir < GL.HYPO) N(["gchal", "dose", "alpha", "beta"], "pressureHypo");
     if (sec === "temperature" && P.short > 0) N("short", "tempFluid");
     if (sec === "systems"){
       if (Sim.g.fast >= 7 || Sim.g.g2 >= 11.1) N(["beta", "sens"], "sysDiabetes");
+      if (Sim.g.nadir < GL.HYPO) N(["gchal", "dose", "alpha"], "sysHypo");
       if (Sim.b.base.map - Sim.b.map1 >= 13 || Sim.b.map1 < 65) N(["reflex", "short", "chal"], "sysFaint");
       if (Sim.t.peak > 39.5 && P.set < 39) N(["amb", "work", "sweat", "short"], "sysHeat");
       if (P.set > 37) N("set", "sysFever");
@@ -4095,7 +4199,8 @@ O.alter({
   },
   fromParams(Q){
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 10) / 10; };
-    num("meal", 0, 150, 5); num("beta", 0, 150, 10); num("sens", 20, 150, 10); num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
+    num("meal", 0, 150, 5); num("dose", 0, 30, 1); num("beta", 0, 150, 10); num("alpha", 0, 150, 10); num("sens", 20, 150, 10);
+    if (Q.get("gchal") === "insulin") P.gchal = "insulin"; num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
     num("amb", -5, 45, 1); num("work", 0, 1000, 50); num("set", 36, 40, .1); num("sweat", 0, 100, 10);
     if (Q.get("chal") === "bleed") P.chal = "bleed";
     num("adh", 0, 150, 10); num("renal", 0, 100, 10); num("thirst", 0, 100, 10); num("aldo", 0, 150, 10); num("ext", 0, 10, 1);
@@ -4116,8 +4221,9 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
 O.exportData(() => {
   const { g, g0, gO, b, b0, bO, t, t0, tO, w, w0, wO, a, a0, aO, c, c0, cO } = Sim;
   return [
-    { name: "Glucose tolerance test", columns: ["Minutes after the drink", "Glucose (mmol/L)", "Insulin (pmol/L)", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Glucose with the loop cut (mmol/L)"],
-      rows: g.pts.filter(o => o.t % 10 === 0).map(o => { const r = g0.pts.find(x => x.t === o.t), q = gO.pts.find(x => x.t === o.t); return [o.t, f1(o.G), f0(o.I), f1(r.G), f0(r.I), f1(q.G)]; }) },
+    { name: P.gchal === "insulin" ? "Insulin injection" : "Glucose tolerance test",
+      columns: [`Minutes after the ${P.gchal === "insulin" ? "injection" : "drink"}`, "Glucose (mmol/L)", "Insulin (pmol/L)", "Glucagon (pmol/L)", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Healthy glucagon (pmol/L)", "Glucose with the loop cut (mmol/L)"],
+      rows: g.pts.filter(o => o.t % 10 === 0).map(o => { const r = g0.pts.find(x => x.t === o.t), q = gO.pts.find(x => x.t === o.t); return [o.t, f1(o.G), f0(o.I), f1(o.N), f1(r.G), f0(r.I), f1(r.N), f1(q.G)]; }) },
     { name: "Standing up or bleeding", columns: ["Seconds", "Mean arterial pressure (mmHg)", "Heart rate (bpm)", "Stroke volume (mL)", "Healthy mean arterial pressure (mmHg)", "Healthy heart rate (bpm)", "Mean arterial pressure with the reflex cut (mmHg)"],
       rows: b.pts.filter((o, i) => i % 5 === 0).map((o, i) => { const r = b0.pts[i * 5], q = bO.pts[i * 5]; return [f0(o.t), f0(o.map), f0(o.hr), f0(o.sv), f0(r.map), f0(r.hr), f0(q.map)]; }) },
     { name: "Core temperature", columns: ["Minutes", "Core temperature (°C)", "Set point (°C)", "Sweating (W)", "Shivering (W)", "Skin blood flow (% of maximum)", "Healthy core temperature (°C)", "Core temperature with the loop cut (°C)"],
@@ -4130,7 +4236,7 @@ O.exportData(() => {
       rows: c.pts.filter(o => o.t % 2 === 0).map(o => { const r = c0.pts.find(x => x.t === o.t), q = cO.pts.find(x => x.t === o.t); return [o.t, o.Ca.toFixed(3), o.pth.toFixed(2), f0(o.D), f1(100 * o.fa), o.absn.toFixed(2), o.bone.toFixed(2), o.urine.toFixed(2), r.Ca.toFixed(3), q.Ca.toFixed(3)]; }) }
   ];
 });
-O.exportLengths(() => [{ id: "glu", label: "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
+O.exportLengths(() => [{ id: "glu", label: P.gchal === "insulin" ? "The insulin injection replayed" : "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
 
 /* =========================================================================
    LOOP

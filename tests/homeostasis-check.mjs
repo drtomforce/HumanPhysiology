@@ -28,6 +28,13 @@
        below 7.40; kidney disease settles with low bicarbonate and recovers more slowly;
        4,000 m gives PaCO₂ about 31–35 mmHg, PaO₂ about 38–48 mmHg and a mild alkalaemia that
        the kidneys correct as bicarbonate falls;
+     - the calcium loop: ionised calcium near 1.20 mmol/L with PTH near 3.4 pmol/L and
+       calcitriol near 100 pmol/L; four days of a low-calcium diet keep calcium within
+       1.10–1.30 while PTH rises, urine calcium falls and calcitriol and absorption rise,
+       but with the loop cut calcium falls below 1.0; an EDTA drip is corrected within a day
+       with PTH rising several-fold; no PTH settles calcium near 0.8–0.95 mmol/L; vitamin D
+       deficiency and kidney disease raise PTH with calcium only a little low; a raised
+       parathyroid set point gives high calcium with PTH not suppressed;
      - each loop's gain is negative and smaller when a part is weakened;
      - every control registers exactly one change, and "Reset all" returns to healthy;
      - the reading levels and the parts of the day switch without errors;
@@ -77,7 +84,7 @@ for (const scheme of ["light", "dark"]){
     const name = await page.evaluate(p => OrganPage.get(`parts.${p}.name`), p);
     if (!t.includes(name)) fail(`clicking ${p} does not open it in the inspector`);
   }
-  for (const ex of ["glucose", "pressure", "temperature", "water", "ph", "general"]){
+  for (const ex of ["glucose", "pressure", "temperature", "water", "ph", "calcium", "general"]){
     await page.click(`#loopSeg [data-v="${ex}"]`);
   }
   const afterEx = await page.evaluate(() => ({ items: document.querySelectorAll(".alt-go").length, txt: document.querySelector("#loopFig").textContent }));
@@ -90,7 +97,8 @@ for (const scheme of ["light", "dark"]){
     const b = p => { const r = bpRun({ ...D, ...p }); return { base: r.base.map, baseHr: r.base.hr, map1: r.map1, hr1: r.hr1, min: r.min }; };
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
-    const { aRun } = window.__homeo;
+    const { aRun, cRun } = window.__homeo;
+    const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
     const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000 }; };
     return {
@@ -98,10 +106,11 @@ for (const scheme of ["light", "dark"]){
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
-      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" })
+      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }),
+      cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt } = m;
+  const { gH, gIR, gT2, gT1, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -134,16 +143,25 @@ for (const scheme of ["light", "dark"]){
   check(aAlt.one.P > 30 && aAlt.one.P < 35 && aAlt.one.po2 > 38 && aAlt.one.po2 < 48 && aAlt.max > 7.43 && aAlt.three.B < aAlt.b.B - 2 && aAlt.three.ph < aAlt.max,
     `4,000 m: PaCO₂ ${aAlt.one.P.toFixed(0)}, PaO₂ ${aAlt.one.po2.toFixed(0)} mmHg at 24 h, pH ${aAlt.max.toFixed(2)} at most, HCO₃⁻ ${aAlt.three.B.toFixed(1)} by day 3`, `altitude: ${JSON.stringify(aAlt)}`);
 
+  check(Math.abs(cH.b.Ca - 1.2) < .01 && Math.abs(cH.b.pth - 3.4) < .2 && Math.abs(cH.b.D - 100) < 3 && Math.abs(cH.b.fa - .35) < .01,
+    `calcium at rest: ${cH.b.Ca.toFixed(2)} mmol/L ionised, PTH ${cH.b.pth.toFixed(1)} pmol/L, calcitriol ${Math.round(cH.b.D)} pmol/L, ${Math.round(cH.b.fa * 100)}% absorbed`, `calcium at rest: ${JSON.stringify(cH.b)}`);
+  check(cH.min > 1.1 && cH.min < 1.19 && cH.three.pth > 1.4 * cH.b.pth && cH.three.u < cH.b.u - 1 && cH.three.D > 115 && cH.three.fa > cH.b.fa && cCut.min < 1,
+    `a low-calcium diet: calcium ${cH.min.toFixed(2)} at lowest, PTH ${cH.three.pth.toFixed(1)}, urine ${cH.three.u.toFixed(1)} mmol/day, calcitriol ${Math.round(cH.three.D)}, ${Math.round(cH.three.fa * 100)}% absorbed; loop cut ${cCut.min.toFixed(2)}`, `low diet: ${JSON.stringify({ cH, cCut })}`);
+  check(cEdta.min < 1.1 && cEdta.pmax > 4 * cEdta.b.pth && Math.abs(cEdta.one.Ca - 1.2) < .03, `an EDTA drip: calcium ${cEdta.min.toFixed(2)} at lowest, PTH up to ${cEdta.pmax.toFixed(0)} pmol/L, ${cEdta.one.Ca.toFixed(2)} a day later`, `EDTA: ${JSON.stringify(cEdta)}`);
+  check(cHypo.b.Ca > .8 && cHypo.b.Ca < .95 && cHypo.b.pth === 0, `no PTH: calcium settles at ${cHypo.b.Ca.toFixed(2)} mmol/L`, `hypoparathyroidism: ${JSON.stringify(cHypo.b)}`);
+  check([cVitd, cCkd].every(x => x.b.pth > 1.4 * cH.b.pth && x.b.Ca > 1.1 && x.b.Ca < 1.2 && x.b.D < 70), `secondary hyperparathyroidism: PTH ${cVitd.b.pth.toFixed(1)} (vitamin D 10 nmol/L) and ${cCkd.b.pth.toFixed(1)} (GFR 25%) with calcium ${cVitd.b.Ca.toFixed(2)} and ${cCkd.b.Ca.toFixed(2)}`, `secondary: ${JSON.stringify({ cVitd: cVitd.b, cCkd: cCkd.b })}`);
+  check(cPhpt.b.Ca > 1.32 && cPhpt.b.pth > cH.b.pth && cPhpt.b.D > cH.b.D, `primary hyperparathyroidism: calcium ${cPhpt.b.Ca.toFixed(2)} with PTH ${cPhpt.b.pth.toFixed(1)} pmol/L, not suppressed`, `PHPT: ${JSON.stringify(cPhpt.b)}`);
+
   /* the gains on the page */
-  const gains = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain]; });
-  check(gains.every(x => x < -1), `loop gains: glucose ${gains[0].toFixed(1)}, pressure ${gains[1].toFixed(1)}, temperature ${gains[2].toFixed(1)}, water ${gains[3].toFixed(1)}, pH ${gains[4].toFixed(1)}`, `gains not all below −1: ${gains}`);
-  await page.goto(base + "explore/homeostasis.html?reflex=30&sens=40&sweat=50&renal=30&akid=50"); await page.waitForTimeout(900);
-  const weak = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain]; });
+  const gains = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain, S.cGain]; });
+  check(gains.every(x => x < -1), `loop gains: glucose ${gains[0].toFixed(1)}, pressure ${gains[1].toFixed(1)}, temperature ${gains[2].toFixed(1)}, water ${gains[3].toFixed(1)}, pH ${gains[4].toFixed(1)}, calcium ${gains[5].toFixed(1)}`, `gains not all below −1: ${gains}`);
+  await page.goto(base + "explore/homeostasis.html?reflex=30&sens=40&sweat=50&renal=30&akid=50&pth=30"); await page.waitForTimeout(900);
+  const weak = await page.evaluate(() => { const S = window.__homeo.Sim; return [S.gGain, S.bGain, S.tGain, S.wGain, S.aGain, S.cGain]; });
   check(weak.every((x, i) => x > gains[i]), "weakening a part lowers each loop's gain", `gains did not fall: ${weak} vs ${gains}`);
 
   /* every control registers one change, and reset returns to healthy */
   await page.goto(base + "explore/homeostasis.html"); await page.waitForTimeout(900);
-  const ids = ["gMeal", "gBeta", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid"];
+  const ids = ["gMeal", "gBeta", "gSens", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
   for (const id of ids){
     await page.evaluate(id => { const s = document.getElementById(id); s.value = s.value === s.min ? s.max : s.min; s.dispatchEvent(new Event("input", { bubbles: true })); }, id);
     await page.waitForTimeout(80);
@@ -166,9 +184,13 @@ for (const scheme of ["light", "dark"]){
   const na = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
   if (na !== 1) fail(`the pH challenge "alt" registered ${na} changes, not 1`);
   await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  await page.click(`#cSeg [data-v="edta"]`); await page.waitForTimeout(80);
+  const nc = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
+  if (nc !== 1) fail(`the calcium challenge "edta" registered ${nc} changes, not 1`);
+  await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   await page.waitForTimeout(40);
   const clean = await page.evaluate(() => ({ items: document.querySelectorAll(".alt-go").length, p: JSON.stringify(window.__homeo.P) === JSON.stringify(window.__homeo.DEFAULTS) }));
-  check(clean.items === 0 && clean.p, `all ${ids.length + 3} controls register one change each and reset`, "reset did not return to healthy");
+  check(clean.items === 0 && clean.p, `all ${ids.length + 4} controls register one change each and reset`, "reset did not return to healthy");
 
   /* levels and phases */
   for (const lv of ["ms", "hs", "college", "phd"]) await page.evaluate(lv => OrganPage.set({ level: lv }), lv);
@@ -183,7 +205,7 @@ console.log("index.html");
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
-  for (const [topic, hash] of [["pancreas", "glucose"], ["heart", "pressure"], ["skin", "temperature"], ["kidneys", "water"], ["glands", "water"], ["lungs", "ph"]]){
+  for (const [topic, hash] of [["pancreas", "glucose"], ["heart", "pressure"], ["skin", "temperature"], ["kidneys", "water"], ["glands", "water"], ["lungs", "ph"], ["bones", "calcium"]]){
     await page.goto(base + `index.html?topic=${topic}`); await page.waitForTimeout(900);
     const href = await page.evaluate(() => { const a = [...document.querySelectorAll("a.deep-link")].find(a => /homeostasis\.html/.test(a.getAttribute("href"))); return a ? a.getAttribute("href") : null; });
     check(href && href.endsWith("#" + hash), `the ${topic} card links to the ${hash} loop`, `the ${topic} card has no link to the ${hash} loop (${href})`);

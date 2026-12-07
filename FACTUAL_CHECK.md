@@ -287,7 +287,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Lymph flow (thoracic duct) | ~1–1.5 mL/min; ~8 L/day of afferent lymph, ~4 L/day reach the veins | ~3× in the run (model); intestinal lymph up several-fold after a fatty meal | body, spleen (`fn:dayAt`: 1.2 mL/min awake, ×0.8 lying still, up to +60% with chyle, ×3.2 in the run) | `guyton14` ch. 16; `levick2010` (the hs text's "20 L filtered, a few litres left" is the classic view: #17) |
 | Blood neutrophils, lymphocytes | neutrophils ~3.2 (early morning) → ~4.1 ×10⁹/L (afternoon); lymphocytes ~2.6 (midnight) → ~1.8 ×10⁹/L (late morning) | run: neutrophils ~5–5.6, lymphocytes ~3.1 then ~1.5 an hour after | body, spleen (`const:LYMPHO_KF`) | `haus1999`; `campbell2018` |
 | Lymphocyte recirculation | ~1–2 circuits a day; ~30 min in the blood each circuit; ~12–24 h inside a lymph node (T cells shorter than B cells), a few hours in the spleen; only a few per cent of the recirculating pool is in the blood | fingolimod (S1PR1 functional antagonism) traps naive and central-memory cells in the nodes and cuts blood lymphocytes to ~25–30% of baseline, reversible over 1–2 months | spleen (`const:TN`, `const:KN`, `const:E_OUT`, `fn:recircAt`, `fn:lcAt`) | `janeway10`; `vonandrian2003`; `cyster2012`; `pappu2007` |
-| Germinal centre | forms ~4–7 days after a protein antigen, peaks in the second week; founded by tens to a few hundred B cells; dark-zone cell cycle ~6–12 h; hypermutation ~10⁻³ per bp per division; naive B-cell Kd ~1 µM | mean affinity ~10–100-fold better in a primary response (model: ~15× by day 14, ~50× by day 21); memory B cells early, plasma cells later and of higher affinity; lower antigen doses select higher affinity; no germinal centres without CD40L, giant ones without AID | spleen (`const:P_MUT`, `const:DIV`, `const:G_DAYS`, `const:SEED_W`, `const:EF_TOT`, `const:SW_GC`, `fn:gcRun`) | `victora2022`; `janeway10`; `gitlin2014`; `weisel2016`; `eisen1964`; `revy2000` |
+| Germinal centre | forms ~4–7 days after a protein antigen, peaks in the second week; founded by tens to a few hundred B cells; dark-zone cell cycle ~6–12 h; hypermutation ~10⁻³ per bp per division; naive B-cell Kd ~1 µM | mean affinity ~10–100-fold better in a primary response (model: ~15× by day 14, ~50× by day 21); memory B cells early, plasma cells later and of higher affinity; lower antigen doses select higher affinity; no germinal centres without CD40L, giant ones without AID | spleen (`const:P_MUT`, `const:DIV`, `const:G_DAYS`, `const:SEED_W`, `const:EF_TOT`, `const:SW_GC`, `fn:gcRun`; checked 2026-12-07) | `victora2022`; `janeway10`; `gitlin2014`; `weisel2016`; `eisen1964`; `revy2000` (abstracts of `gitlin2014`, `weisel2016`, `revy2000` looked up 2026-12-07); `turner2021` (abstract looked up 2026-12-07: human germinal centres for at least 12 weeks after mRNA vaccination) |
 | Immune response timing | neutrophils at a wound within hours; dendritic cells in the draining node in ~1–2 days; primary IgM ~day 5–7, IgG peak ~2 weeks; contraction of the clone by 90–95% | secondary response within 1–3 days, 10–100× more antibody, mostly IgG; flu incubation 1–4 days (~2), shedding 5–7 days in adults | body (infection ride) | `janeway10`; `amanna2007`; `krammer2018`, `carrat2008` (flu) |
 | Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM | body, brain | `guyton14` ch. 62; `cipolla2009` |
 | Blood gases at altitude | 2,400 m (cabin): PIO₂ ~110, PaO₂ ~55–60 mmHg; 4,000 m: PaO₂ ~45, PaCO₂ ~32 | Everest summit, acclimatised: PB ~253, PaO₂ ~25–30, PaCO₂ ~7–13 mmHg, SaO₂ ~70%, pH ~7.5–7.7 | lungs | `west11` ch. 9; `west1983`; `grocott2009` |
@@ -362,7 +362,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8i ✅ | Endocrine glands | 1,233 | 2026-11-30 | #60 |
 | 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-03 | #70, #71, #72, #73, #74 |
-| 8l | Spleen & lymph nodes — next: the germinal centre | 963 of 1,167 | 2026-12-05 | #20 |
+| 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -370,9 +370,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,454 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-05 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 412 verified, 9 failed, 221 partial | 2026-12-05 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,588 citations removed | 2026-12-05 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,464 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-07 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 422 verified, 10 failed, 227 partial | 2026-12-07 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,611 citations removed | 2026-12-07 |
 
 ## First steps
 

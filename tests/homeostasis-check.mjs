@@ -18,7 +18,15 @@
      - ketones: about 0.1 mmol/L fasting and lower after the drink; no insulin settles in
        ketoacidosis (ketones ≥ 3 mmol/L, bicarbonate < 15); type 2 diabetes keeps them low; a
        pump stopping in type 1 passes 1 mmol/L by 5 h, 3 mmol/L by 12 h and reaches
-       ketoacidosis within the day, while the healthy reference doesn't move;
+       ketoacidosis within the day, while the healthy reference doesn't move; over that day
+       the osmotic diuresis loses 2–5 L and GFR falls, and plasma potassium is high (above
+       5 mmol/L) in a body short of it;
+     - treating that ketoacidosis (JBDS: insulin 0.1 U/kg/h, saline, potassium, 10% glucose
+       below 14 mmol/L): glucose falls at least 3 mmol/L an hour at first, the ketoacidosis
+       resolves in 8–20 h, potassium stays at 3.5 or above and glucose above 3.9; without
+       potassium in the drip it falls below 3.5; without insulin it never resolves; without
+       the glucose drip glucose goes far lower; without saline the water isn't replaced; a
+       healthy person has nothing to treat;
      - the baroreflex: a healthy person standing loses under 5 mmHg and gains 8–20 bpm;
        with the reflex cut pressure falls by 15 mmHg or more with no rise in heart rate;
        a litre of fluid lost raises the heart rate further; a litre bled with no reflex
@@ -103,7 +111,7 @@ for (const scheme of ["light", "dark"]){
   /* the models, read straight from the page's own functions */
   const m = await page.evaluate(() => {
     const { gluRun, bpRun, tRun, DEFAULTS: D } = window.__homeo;
-    const g = p => { const r = gluRun({ ...D, ...p }); return { kfast: r.kfast, kmax: r.kmax, hcmin: r.hcmin, phmin: r.phmin, k5: r.pts.find(o => o.t === 300).B, k12: (r.pts.find(o => o.t === 720) || {}).B, kpost: Math.min(...r.pts.filter(o => o.t > 0).map(o => o.B)), fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, iauc: r.iauc, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase }; };
+    const g = p => { const r = gluRun({ ...D, ...p }); return { kfast: r.kfast, kmax: r.kmax, hcmin: r.hcmin, phmin: r.phmin, k5: r.pts.find(o => o.t === 300).B, k12: (r.pts.find(o => o.t === 720) || {}).B, kpost: Math.min(...r.pts.filter(o => o.t > 0).map(o => o.B)), on: r.on, res: r.res, klo: r.klo, khi: r.khi, wmax: r.wmax, gfrmin: r.gfrmin, b0: r.b0, k0: r.k0, wend: r.pts[r.pts.length - 1].W, kend: r.pts[r.pts.length - 1].B, g1: (r.pts.find(o => o.t === 60) || {}).G, fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, iauc: r.iauc, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase }; };
     const b = p => { const r = bpRun({ ...D, ...p }); return { base: r.base.map, baseHr: r.base.hr, map1: r.map1, hr1: r.hr1, min: r.min }; };
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
@@ -116,6 +124,8 @@ for (const scheme of ["light", "dark"]){
       gIns: g({ gchal: "insulin" }), gNoA: g({ gchal: "insulin", beta: 0, alpha: 0 }), gNone: g({ gchal: "insulin", dose: 0 }),
       gIv: g({ gchal: "iv" }), gNoInc: g({ inc: 0 }), gHiInc: g({ inc: 150 }),
       gPump: g({ gchal: "pump", beta: 0, basal: .6 }), gPumpH: g({ gchal: "pump" }), gT1b: g({ beta: 0, basal: .6 }),
+      gTx: g({ gchal: "treat", beta: 0, basal: .6 }), gTxNoK: g({ gchal: "treat", beta: 0, basal: .6, kfl: 0 }), gTxNoIns: g({ gchal: "treat", beta: 0, basal: .6, ivins: 0 }),
+      gTxNoDex: g({ gchal: "treat", beta: 0, basal: .6, dex: 0 }), gTxNoFl: g({ gchal: "treat", beta: 0, basal: .6, fluid: 0 }), gTxH: g({ gchal: "treat" }),
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
@@ -123,7 +133,7 @@ for (const scheme of ["light", "dark"]){
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -142,6 +152,13 @@ for (const scheme of ["light", "dark"]){
     `ketones: ${gH.kfast.toFixed(2)} mmol/L fasting, ${gH.kpost.toFixed(2)} after the drink; no insulin ${gT1.kfast.toFixed(1)} with bicarbonate ${gT1.hcmin.toFixed(0)}; type 2 ${gT2.kmax.toFixed(2)}; type 1 on a pump ${gT1b.kmax.toFixed(2)}`, `ketones: ${JSON.stringify({ gH, gT1, gT2, gT1b })}`);
   check(gPump.k5 > 1 && gPump.k5 < 2 && gPump.k12 > 3 && gPump.kmax >= 3 && gPump.hcmin < 15 && gPump.phmin < 7.3 && gPump.peak > 15 && gPumpH.kmax < .15 && Math.abs(gPumpH.peak - gPumpH.fast) < .05,
     `the pump stops in type 1: ketones ${gPump.k5.toFixed(1)} at 5 h, ${gPump.k12.toFixed(1)} at 12 h, ${gPump.kmax.toFixed(1)} mmol/L with bicarbonate ${gPump.hcmin.toFixed(0)} and pH ${gPump.phmin.toFixed(2)} by 24 h; the healthy reference unmoved`, `pump stop: ${JSON.stringify({ gPump, gPumpH })}`);
+  check(gPump.wmax > 2 && gPump.wmax < 5 && gPump.gfrmin < .8 && gPump.khi > 5 && gPumpH.wmax < .01 && gPumpH.khi - gPumpH.klo < .05,
+    `a day without insulin: ${gPump.wmax.toFixed(1)} L lost, GFR down to ${Math.round(100 * gPump.gfrmin)}%, potassium up to ${gPump.khi.toFixed(1)} mmol/L; the healthy reference unmoved`, `dehydration and potassium: ${JSON.stringify({ gPump, gPumpH })}`);
+  check(gTx.on && gTx.b0 >= 3 && gTx.peak - gTx.g1 >= 3 && gTx.res >= 480 && gTx.res <= 1200 && gTx.klo >= 3.5 && gTx.nadir >= 3.9 && gTx.wend < 1,
+    `treated ketoacidosis: glucose ${gTx.peak.toFixed(1)} → ${gTx.g1.toFixed(1)} mmol/L in the first hour, resolved at ${(gTx.res / 60).toFixed(1)} h, potassium ${gTx.k0.toFixed(1)} → lowest ${gTx.klo.toFixed(2)}, glucose never below ${gTx.nadir.toFixed(1)}`, `treatment: ${JSON.stringify(gTx)}`);
+  check(gTxNoK.klo < 3.5 && gTxNoK.klo < gTx.klo - .15 && gTxNoIns.res == null && gTxNoIns.kend > gTxNoIns.b0 && gTxNoDex.nadir < gTx.nadir - 3 && gTxNoFl.wend > 2 && !gTxH.on,
+    `without potassium K⁺ falls to ${gTxNoK.klo.toFixed(2)}; without insulin ketones reach ${gTxNoIns.kend.toFixed(1)} mmol/L; without the glucose drip glucose reaches ${gTxNoDex.nadir.toFixed(1)}; without saline ${gTxNoFl.wend.toFixed(1)} L still missing; a healthy person isn't treated`,
+    `treatment variants: ${JSON.stringify({ gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH })}`);
   check(bH.base - bH.map1 < 5 && bH.hr1 - bH.baseHr >= 8 && bH.hr1 - bH.baseHr <= 20, `healthy standing: pressure −${(bH.base - bH.map1).toFixed(1)} mmHg, heart rate +${Math.round(bH.hr1 - bH.baseHr)} bpm`, `healthy standing: ${JSON.stringify(bH)}`);
   check(bCut.base - bCut.map1 >= 15 && Math.abs(bCut.hr1 - bCut.baseHr) < 1, `reflex cut: pressure −${Math.round(bCut.base - bCut.map1)} mmHg, no rise in heart rate`, `reflex cut: ${JSON.stringify(bCut)}`);
   check(bDry.hr1 > bH.hr1 + 3, `a litre of fluid lost: heart rate ${Math.round(bDry.hr1)} vs ${Math.round(bH.hr1)} bpm on standing`, `fluid lost: ${JSON.stringify(bDry)}`);
@@ -187,7 +204,7 @@ for (const scheme of ["light", "dark"]){
 
   /* every control registers one change, and reset returns to healthy */
   await page.goto(base + "explore/homeostasis.html"); await page.waitForTimeout(900);
-  const ids = ["gMeal", "gDose", "gInc", "gBeta", "gAlpha", "gSens", "gBasal", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
+  const ids = ["gMeal", "gDose", "gInc", "gBeta", "gAlpha", "gSens", "gBasal", "gIvins", "gFluid", "gKfl", "gDex", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
   for (const id of ids){
     await page.evaluate(id => { const s = document.getElementById(id); s.value = s.value === s.min ? s.max : s.min; s.dispatchEvent(new Event("input", { bubbles: true })); }, id);
     await page.waitForTimeout(80);
@@ -195,7 +212,7 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`${id}: ${n} changes registered, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
-  for (const v of ["iv", "insulin", "pump"]){
+  for (const v of ["iv", "insulin", "pump", "treat"]){
     await page.click(`#gSeg [data-v="${v}"]`); await page.waitForTimeout(80);
     const ng = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
     if (ng !== 1) fail(`the glucose challenge "${v}" registered ${ng} changes, not 1`);

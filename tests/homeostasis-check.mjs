@@ -63,7 +63,9 @@
        but with the loop cut calcium falls below 1.0; an EDTA drip is corrected within a day
        with PTH rising several-fold; no PTH settles calcium near 0.8–0.95 mmol/L; vitamin D
        deficiency and kidney disease raise PTH with calcium only a little low; a raised
-       parathyroid set point gives high calcium with PTH not suppressed;
+       parathyroid set point gives high calcium with PTH not suppressed; a low albumin lowers
+       total calcium with ionised calcium and PTH unchanged, and overbreathing lowers ionised
+       calcium for its two hours while PTH rises;
      - each loop's gain is negative and smaller when a part is weakened;
      - every control registers exactly one change, and "Reset all" returns to healthy;
      - the reading levels and the parts of the day switch without errors;
@@ -132,7 +134,7 @@ for (const scheme of ["light", "dark"]){
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
     const { aRun, cRun } = window.__homeo;
-    const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
+    const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, tot: x.tot, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
     const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000 }; };
     return {
@@ -152,10 +154,10 @@ for (const scheme of ["light", "dark"]){
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
       aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }),
-      cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
+      cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -243,6 +245,10 @@ for (const scheme of ["light", "dark"]){
   check(cEdta.min < 1.1 && cEdta.pmax > 4 * cEdta.b.pth && Math.abs(cEdta.one.Ca - 1.2) < .03, `an EDTA drip: calcium ${cEdta.min.toFixed(2)} at lowest, PTH up to ${cEdta.pmax.toFixed(0)} pmol/L, ${cEdta.one.Ca.toFixed(2)} a day later`, `EDTA: ${JSON.stringify(cEdta)}`);
   check(cHypo.b.Ca > .8 && cHypo.b.Ca < .95 && cHypo.b.pth === 0, `no PTH: calcium settles at ${cHypo.b.Ca.toFixed(2)} mmol/L`, `hypoparathyroidism: ${JSON.stringify(cHypo.b)}`);
   check([cVitd, cCkd].every(x => x.b.pth > 1.4 * cH.b.pth && x.b.Ca > 1.1 && x.b.Ca < 1.2 && x.b.D < 70), `secondary hyperparathyroidism: PTH ${cVitd.b.pth.toFixed(1)} (vitamin D 10 nmol/L) and ${cCkd.b.pth.toFixed(1)} (GFR 25%) with calcium ${cVitd.b.Ca.toFixed(2)} and ${cCkd.b.Ca.toFixed(2)}`, `secondary: ${JSON.stringify({ cVitd: cVitd.b, cCkd: cCkd.b })}`);
+  check(Math.abs(cH.b.tot - 2.4) < .02 && Math.abs(cAlb.b.Ca - cH.b.Ca) < .01 && Math.abs(cAlb.b.pth - cH.b.pth) < .1 && cAlb.b.tot < 2.0,
+    `low albumin: total calcium ${cAlb.b.tot.toFixed(2)} mmol/L with ionised ${cAlb.b.Ca.toFixed(2)} and PTH ${cAlb.b.pth.toFixed(1)} unchanged`, `low albumin: ${JSON.stringify(cAlb.b)}`);
+  check(cAlk.min < 1.13 && cAlk.min > 1.05 && cAlk.pmax > 2 * cH.b.pth && Math.abs(cAlk.one.Ca - 1.2) < .02,
+    `overbreathing: ionised calcium ${cAlk.min.toFixed(2)} at lowest at an unchanged total, PTH up to ${cAlk.pmax.toFixed(1)}, ${cAlk.one.Ca.toFixed(2)} a day later`, `overbreathing: ${JSON.stringify(cAlk)}`);
   check(cPhpt.b.Ca > 1.32 && cPhpt.b.pth > cH.b.pth && cPhpt.b.D > cH.b.D, `primary hyperparathyroidism: calcium ${cPhpt.b.Ca.toFixed(2)} with PTH ${cPhpt.b.pth.toFixed(1)} pmol/L, not suppressed`, `PHPT: ${JSON.stringify(cPhpt.b)}`);
 
   /* the gains on the page */

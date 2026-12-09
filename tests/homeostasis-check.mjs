@@ -45,7 +45,9 @@
      - the water loop: a litre of water is mostly passed within 4 hours with sodium staying
        in range; 8 hours without water concentrates the urine (above 700 mOsm/kg) with
        sodium up by under 4 mmol/L; with no ADH (central DI) the urine stays near 60 mOsm/kg
-       and sodium passes 150; SIADH keeps the litre and sodium falls below 135; a litre of
+       and sodium passes 150; desmopressin after the 8 hours raises a central DI's urine by
+       more than 50% (to 400–800, the washed-out medulla's ceiling), a lithium kidney's by
+       under 10% with ADH already high, and a healthy one's little; SIADH keeps the litre and sodium falls below 135; a litre of
        salt and water lost raises aldosterone and thirst brings most of it back;
      - the pH loop: a day of acid brings pH below 7.35 with PaCO₂ falling within Winters'
        range (1.5 × HCO₃⁻ + 8 ± 2, allowing for the day's lag) and the kidneys raising acid
@@ -136,7 +138,7 @@ for (const scheme of ["light", "dark"]){
     const { aRun, cRun } = window.__homeo;
     const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, tot: x.tot, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
     const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
-    const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000 }; };
+    const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000, u8: r.end.uosm, ddU: r.ddU, rise: r.ddRise, adh2: r.two.adh }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
       gIns: g({ gchal: "insulin" }), gNoA: g({ gchal: "insulin", beta: 0, alpha: 0 }), gNone: g({ gchal: "insulin", dose: 0 }),
@@ -152,12 +154,12 @@ for (const scheme of ["light", "dark"]){
       gTxNoDex: g({ gchal: "treat", beta: 0, basal: .6, dex: 0 }), gTxNoFl: g({ gchal: "treat", beta: 0, basal: .6, fluid: 0 }), gTxH: g({ gchal: "treat" }),
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
-      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
+      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
       aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }),
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -218,6 +220,9 @@ for (const scheme of ["light", "dark"]){
 
   check(Math.abs(wH.na0 - 140) < .5 && wH.out4 > .7 && wH.naMin >= 135 && wH.naMax <= 145, `a litre of water: ${Math.round(wH.out4 * 100)}% passed in 4 h, sodium no lower than ${wH.naMin.toFixed(1)}`, `water load: ${JSON.stringify(wH)}`);
   check(wDry.u2 > 700 && wDry.na - wDry.na0 > 1 && wDry.na - wDry.na0 < 4, `no water: urine ${Math.round(wDry.u2)} mOsm/kg, sodium +${(wDry.na - wDry.na0).toFixed(1)}`, `deprivation: ${JSON.stringify(wDry)}`);
+  check(wDdH.u8 > 800 && wDdH.rise < .2 && wDdC.u8 < 300 && wDdC.rise > .5 && wDdC.ddU > 400 && wDdC.ddU < 800 && wDdN.rise < .1 && wDdN.adh2 > wDdH.adh2 && wDdH.na === wDry.na && wDdH.u2 === wDry.u2,
+    `desmopressin: healthy ${Math.round(wDdH.u8)} → ${Math.round(wDdH.ddU)}, central ${Math.round(wDdC.u8)} → ${Math.round(wDdC.ddU)} (+${Math.round(100 * wDdC.rise)}%), nephrogenic +${Math.round(100 * wDdN.rise)}% with ADH ${wDdN.adh2.toFixed(1)} pg/mL`,
+    `desmopressin step: ${JSON.stringify({ wDdH, wDdC, wDdN })}`);
   check(wCdi.u2 < 100 && wCdi.na > 150, `central DI without water: urine ${Math.round(wCdi.u2)} mOsm/kg, sodium ${wCdi.na.toFixed(0)}`, `central DI: ${JSON.stringify(wCdi)}`);
   check(wSiadh.na < 135 && wSiadh.out4 < .2, `SIADH: sodium ${wSiadh.na.toFixed(0)}, ${Math.max(0, Math.round(wSiadh.out4 * 100))}% of the litre passed`, `SIADH: ${JSON.stringify(wSiadh)}`);
   check(wLoss.ald > 1.5 && wLoss.drunk > 1.2 && wLoss.pv > wLoss.pv0 - .25 * .8, `salt and water lost: aldosterone ×${wLoss.ald.toFixed(1)}, ${wLoss.drunk.toFixed(1)} L drunk, plasma ${wLoss.pv.toFixed(2)} L`, `isotonic loss: ${JSON.stringify(wLoss)}`);
@@ -289,7 +294,7 @@ for (const scheme of ["light", "dark"]){
   const chal = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
   if (chal !== 1) fail(`the challenge switch registered ${chal} changes, not 1`);
   await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
-  for (const v of ["dry", "loss", "salt"]){
+  for (const v of ["dry", "ddavp", "loss", "salt"]){
     await page.click(`#wSeg [data-v="${v}"]`); await page.waitForTimeout(80);
     const n = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
     if (n !== 1) fail(`the water challenge "${v}" registered ${n} changes, not 1`);

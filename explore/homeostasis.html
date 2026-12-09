@@ -526,13 +526,14 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="mini"><svg id="gluLoop" data-export-name="The glucose loop" viewBox="0 0 640 170" role="img" aria-label="The glucose loop: β- and α-cells in the pancreas sense blood glucose and release insulin when it rises or glucagon when it falls; insulin makes muscle and fat take up glucose and the liver stop releasing it, while glucagon makes the liver release more, so glucose is pushed back either way. The arrows thicken with the signal at the moment shown"></svg></div>
-        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin, glucagon and ketones after a glucose drink, an infusion, an insulin injection or a stopped insulin pump" height="640" aria-label="Five hours after the challenge (a glucose drink, the same glucose into a vein, or an insulin injection), or a day after an insulin pump stops: at the top, blood glucose in mmol/L with the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; below it, plasma insulin and plasma glucagon in pmol/L; at the bottom, blood ketones (β-hydroxybutyrate) in mmol/L with the ketoacidosis line at 3.0. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
+        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin, glucagon and ketones after a glucose drink, an infusion, an insulin injection or a stopped insulin pump" height="640" aria-label="Five hours after the challenge (a glucose drink, the same glucose into a vein, or an insulin injection, with any treatment of the hypo marked where it is given), or a day after an insulin pump stops: at the top, blood glucose in mmol/L with the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; below it, plasma insulin and plasma glucagon in pmol/L; at the bottom, blood ketones (β-hydroxybutyrate) in mmol/L with the ketoacidosis line at 3.0. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
         <div class="legend" id="gluLegend"></div>
       </div>
       <aside class="side">
         <div class="panel">
           <h3>Change the loop</h3>
           <div class="ctl-line"><span>The challenge</span><div id="gSeg"></div></div>
+          <div class="ctl-line" id="gResLine"><span>Treat the hypo</span><div id="gResSeg"></div></div>
           <div class="sliders" id="gluSliders" style="margin-top:12px"></div>
           <div class="readouts" id="gluRO"></div>
           <div id="gluMsg"></div>
@@ -750,10 +751,10 @@ canvas.trace{ display:block; width:100%; }
     "glucose": {
       "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose, pushed up and pushed down",
       "intro": {
-        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. The gut helps: as the sugar passes through it, it sends hormones ahead that tell the pancreas to answer harder. Put the same sugar straight into a vein and the gut is bypassed, so less insulin comes and the sugar climbs higher. Inject insulin and eat nothing and it all goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Without any insulin at all, as when the insulin pump of someone with type 1 diabetes stops, fat breaks down too and the liver turns it into ketones, acids that build up over hours. In hospital, insulin, salt water and potassium go into a vein to put it right: insulin pushes potassium into cells as well as sugar, so potassium has to be given too.",
-        "hs": "Five challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. The same glucose into a vein delivers it just as fast but misses the gut, whose hormones (the incretins) normally make up most of the β-cell's answer, so insulin is lower and glucose goes higher. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. The fourth is a day after the insulin pump of someone with type 1 diabetes stops: with no insulin, fat is broken down and the liver turns it into ketones, acids that use up the blood's bicarbonate, while the sugar in the urine drains water. The fifth treats that ketoacidosis with insulin, salt water and potassium into a vein, and sugar once glucose has fallen: glucose comes down in hours, the ketones take longer, and potassium falls as insulin moves it into cells. Weaken any arm and see where glucose ends up.",
-        "college": "Five challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, the same appearance rate given intravenously, subcutaneous rapid-acting insulin given fasting, a day after a basal insulin pump stops in type 1 diabetes, and the treatment of the ketoacidosis that follows. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. Glucose through the gut adds feedforward: GLP-1 and GIP potentiate the β-cell, and here they account for 60% of its answer to a rise, so the intravenous route (or a weak incretin effect, as in type 2 diabetes) gives much less insulin for the same glucose. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all. The bottom panel is ketones: lipolysis is far more insulin-sensitive than glucose uptake, so a trickle of insulin keeps them near 0.1 mmol/L, and only near-absolute deficiency lets them climb into ketoacidosis. Over that day the osmotic diuresis dehydrates and lowers GFR, and the bottom panel adds plasma potassium, high from a shift out of cells in a body short of it. The treatment follows the JBDS guideline (a fixed-rate intravenous insulin infusion, saline, potassium and 10% glucose): glucose falls within hours, the ketones set how long it lasts, and potassium falls as insulin moves it into cells.",
-        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm and an incretin arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. Incretin potentiation multiplies only the secretion above basal, saturating in the rate at which glucose appears from the gut and scaled so that the oral test is unchanged and the intravenous route keeps 40% of the β-cell's response: the incretin effect of Nauck et al. 1986, which is reduced in type 2 diabetes and is the target of GLP-1 receptor agonists and DPP-4 inhibitors. The intravenous challenge here is rate-matched, not isoglycaemic, so the measured difference in insulin understates the incretin effect, which is defined at equal glycaemia. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own. A ketone pool (β-hydroxybutyrate, with acetoacetate a fixed third of it) is driven by lipolysis, half-suppressed at about a fifth of basal insulin action, and by glucagon, through a hepatic ketogenic drive lagging by hours, against saturable peripheral oxidation; each ketoacid titrates one bicarbonate, with Winters' compensation, so stopping a pump in type 1 diabetes reaches 3 mmol/L within about 8 h and ketoacidosis within a day, while partial β-cell function keeps ketones suppressed. For those two challenges the model adds a prerenal arm (net osmotic-diuretic water loss lowers GFR, and with it glucose and ketone excretion), insulin resistance that follows the ketones with a lag of hours, and plasma K⁺ as a total-body deficit (about 0.3 mmol/L per 100 mmol, Sterns et al. 1981) distributed by insulin action and tonicity. A fixed-rate infusion of 0.1 U/kg/h with the JBDS fluid, potassium and 10% glucose regimen resolves the ketoacidosis (ketones below 0.6 mmol/L, pH above 7.3) in about 13.5 h, glucose falling below 14 mmol/L long before the ketones clear (JBDS 2023)."
+        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. The gut helps: as the sugar passes through it, it sends hormones ahead that tell the pancreas to answer harder. Put the same sugar straight into a vein and the gut is bypassed, so less insulin comes and the sugar climbs higher. Inject insulin and eat nothing and it all goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Without any insulin at all, as when the insulin pump of someone with type 1 diabetes stops, fat breaks down too and the liver turns it into ketones, acids that build up over hours. In hospital, insulin, salt water and potassium go into a vein to put it right: insulin pushes potassium into cells as well as sugar, so potassium has to be given too. When the sugar in your blood goes too low, you can treat it: fifteen grams of fast sugar lifts it within a quarter of an hour, but it wears off, so something starchy has to follow. If the person is too confused to swallow, an injection of glucagon tells the liver to let its stored sugar out.",
+        "hs": "Five challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. The same glucose into a vein delivers it just as fast but misses the gut, whose hormones (the incretins) normally make up most of the β-cell's answer, so insulin is lower and glucose goes higher. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. The fourth is a day after the insulin pump of someone with type 1 diabetes stops: with no insulin, fat is broken down and the liver turns it into ketones, acids that use up the blood's bicarbonate, while the sugar in the urine drains water. The fifth treats that ketoacidosis with insulin, salt water and potassium into a vein, and sugar once glucose has fallen: glucose comes down in hours, the ketones take longer, and potassium falls as insulin moves it into cells. Weaken any arm and see where glucose ends up. A low glucose can be treated here too: 15 g of fast carbohydrate (the \u201crule of 15\u201d), the same with a starchy snack after it, or an injection of glucagon for someone who cannot swallow. Watch how long each one lasts against the insulin still in the blood.",
+        "college": "Five challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, the same appearance rate given intravenously, subcutaneous rapid-acting insulin given fasting, a day after a basal insulin pump stops in type 1 diabetes, and the treatment of the ketoacidosis that follows. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. Glucose through the gut adds feedforward: GLP-1 and GIP potentiate the β-cell, and here they account for 60% of its answer to a rise, so the intravenous route (or a weak incretin effect, as in type 2 diabetes) gives much less insulin for the same glucose. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all. The bottom panel is ketones: lipolysis is far more insulin-sensitive than glucose uptake, so a trickle of insulin keeps them near 0.1 mmol/L, and only near-absolute deficiency lets them climb into ketoacidosis. Over that day the osmotic diuresis dehydrates and lowers GFR, and the bottom panel adds plasma potassium, high from a shift out of cells in a body short of it. The treatment follows the JBDS guideline (a fixed-rate intravenous insulin infusion, saline, potassium and 10% glucose): glucose falls within hours, the ketones set how long it lasts, and potassium falls as insulin moves it into cells. The hypoglycaemia can also be treated: 15 g of rapid-acting carbohydrate repeated by the rule of 15, the same followed by longer-acting carbohydrate above 4 mmol/L, or 1 mg of intramuscular glucagon when oral treatment is unsafe — each with a duration of its own against the insulin's.",
+        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm and an incretin arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. Incretin potentiation multiplies only the secretion above basal, saturating in the rate at which glucose appears from the gut and scaled so that the oral test is unchanged and the intravenous route keeps 40% of the β-cell's response: the incretin effect of Nauck et al. 1986, which is reduced in type 2 diabetes and is the target of GLP-1 receptor agonists and DPP-4 inhibitors. The intravenous challenge here is rate-matched, not isoglycaemic, so the measured difference in insulin understates the incretin effect, which is defined at equal glycaemia. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own. A ketone pool (β-hydroxybutyrate, with acetoacetate a fixed third of it) is driven by lipolysis, half-suppressed at about a fifth of basal insulin action, and by glucagon, through a hepatic ketogenic drive lagging by hours, against saturable peripheral oxidation; each ketoacid titrates one bicarbonate, with Winters' compensation, so stopping a pump in type 1 diabetes reaches 3 mmol/L within about 8 h and ketoacidosis within a day, while partial β-cell function keeps ketones suppressed. For those two challenges the model adds a prerenal arm (net osmotic-diuretic water loss lowers GFR, and with it glucose and ketone excretion), insulin resistance that follows the ketones with a lag of hours, and plasma K⁺ as a total-body deficit (about 0.3 mmol/L per 100 mmol, Sterns et al. 1981) distributed by insulin action and tonicity. A fixed-rate infusion of 0.1 U/kg/h with the JBDS fluid, potassium and 10% glucose regimen resolves the ketoacidosis (ketones below 0.6 mmol/L, pH above 7.3) in about 13.5 h, glucose falling below 14 mmol/L long before the ketones clear (JBDS 2023). Treatment of the hypoglycaemia is modelled as exogenous appearance: 15 g of glucose as a gamma curve peaking at 8 min (re-dosed at each 15-minute check below 4.0 mmol/L), 20 g of longer-acting carbohydrate peaking at 45 min, or 1 mg of intramuscular glucagon as a glucagon input peaking at 10 min, whose supra-islet concentrations drive an insulin-independent glycogenolytic term."
       }
     },
     "pressure": {
@@ -927,6 +928,9 @@ canvas.trace{ display:block; width:100%; }
     "gHypo": { "title": "Hypoglycaemia", "ms": "Glucose fell to {nadir} mmol/L. Below about 3.9 the body starts to defend itself: shaky, sweaty, hungry.", "college": "A nadir of {nadir} mmol/L: below the 3.9 mmol/L threshold at which glucagon and adrenaline are released and autonomic symptoms begin (ADA/EASD level 1 hypoglycaemia)." },
     "gSevere": { "title": "Severe hypoglycaemia", "ms": "Glucose fell to {nadir} mmol/L. Below about 3 the brain itself is short of fuel: confusion, slurred speech, and lower still a fit or a coma.", "college": "A nadir of {nadir} mmol/L: below 3.0 mmol/L is level 2 hypoglycaemia, with neuroglycopenia as cerebral glucose uptake becomes transport-limited; below about 2.2, seizure and coma." },
     "gCounter": { "title": "Nothing answered the fall", "ms": "Glucose went low and glucagon hardly rose, so nothing told the liver to release sugar. The low lasts much longer.", "college": "Hypoglycaemia without a glucagon response: the first line of defence is gone, as in long-standing type 1 diabetes (α-cell failure, often with a blunted adrenaline response too), so recovery depends on insulin wearing off." },
+    "gSugar": { "title": "Sugar put it right, for a while", "ms": "Fifteen grams of fast sugar lifted glucose above 4 mmol/L within about fifteen minutes. But sugar alone is used up fast, and while the injected insulin is still working the glucose falls again: it had to be treated {sugars} times over the five hours.", "college": "15 g of rapid-acting carbohydrate raises glucose by roughly 2–3 mmol/L within 15 minutes (the \u201crule of 15\u201d: 15 g, recheck after 15 min). Its effect lasts well under an hour, so while exogenous insulin is still acting the hypoglycaemia recurs: {sugars} doses here against twice when a snack follows. This is why guidelines add longer-acting carbohydrate once glucose is above 4 mmol/L." },
+    "gSnack": { "title": "Sugar, then something slower", "ms": "The fast sugar lifted glucose at once and the snack (starchy carbohydrate) held it up while the insulin wore off: fast sugar was needed {sugars} times rather than four, and the lowest after treating was {glo} mmol/L.", "college": "Rapid-acting carbohydrate followed by 15\u201320 g of longer-acting carbohydrate once glucose is above 4 mmol/L: the slower appearance covers the tail of the insulin's action, so fast carbohydrate is needed {sugars} times rather than four, with a post-treatment nadir of {glo} mmol/L (JBDS hypoglycaemia guidance)." },
+    "gGlucagon": { "title": "Glucagon, for someone who cannot swallow", "ms": "One milligram of glucagon injected into a muscle told the liver to break down its glycogen: glucose rose within about fifteen minutes, enough to wake someone who was too confused to eat. It fades in an hour or two, so food has to follow: the lowest after treating was {glo} mmol/L.", "college": "1 mg of intramuscular glucagon raises glucose by about 3\u20134 mmol/L within 10\u201320 minutes by hepatic glycogenolysis, the treatment of choice when the person cannot take carbohydrate by mouth. The effect is transient (hepatic glycogen is finite and insulin is still present), so oral carbohydrate must follow: the post-treatment nadir is {glo} mmol/L. It works poorly after a long fast, in liver disease or with alcohol, when glycogen is already gone." },
     "gRescue": { "title": "Counter-regulation answered", "ms": "Glucose went low, glucagon rose {gcg}× and the liver poured sugar back out: by five hours glucose is back to {end} mmol/L.", "college": "Glucagon rose {gcg}× basal and hepatic glucose output recovered, bringing glucose to {end} mmol/L by five hours: the loop corrects a fall as well as a rise, with adrenaline, cortisol and growth hormone behind it." },
     "gDka": { "title": "Diabetic ketoacidosis", "ms": "With almost no insulin, fat is broken down fast and the liver turns it into ketones, which are acids. Ketones reached {ket} mmol/L and used up the blood's bicarbonate (down to {bic} mmol/L), so the blood turned acid (pH {ph}). This is an emergency: it needs insulin, fluids and potassium in hospital.", "college": "Ketones {ket} mmol/L with bicarbonate {bic} mmol/L and pH {ph}: diabetic ketoacidosis (ketonaemia ≥ 3.0 mmol/L with bicarbonate < 15 mmol/L or venous pH < 7.3, JBDS). Without insulin's brake on hormone-sensitive lipase, fatty acids flood the liver, where a high glucagon-to-insulin ratio sends them into β-oxidation and ketogenesis; each ketoacid titrates a bicarbonate, and Kussmaul breathing compensates only partly. Treatment is fixed-rate intravenous insulin, fluid and potassium." },
     "gKetosis": { "title": "Ketones building up", "ms": "Ketones reached {ket} mmol/L: fat is being broken down because there isn't enough insulin to stop it. Not yet acid blood, but heading that way if nothing changes.", "college": "Blood β-hydroxybutyrate {ket} mmol/L: above 1.5 mmol/L, people with diabetes are told to take extra insulin and recheck (sick-day rules), since ketoacidosis follows if insulin stays low." },
@@ -1024,6 +1028,90 @@ canvas.trace{ display:block; width:100%; }
       "watch": ["gIns", "gIauc", "gPeak", "g2h"], "expect": { "gIns": "down", "gIauc": "down", "gPeak": "up", "g2h": "up" },
       "deeper": "The incretin effect is the difference between the insulin released after oral glucose and after the same glucose given intravenously, and in healthy people it accounts for most of the response; it is reduced in type 2 diabetes, the finding of Nauck et al. 1986. GLP-1 comes from L-cells in the ileum and colon, GIP from K-cells in the duodenum and jejunum, and both are broken down within minutes by DPP-4, which is why GLP-1 receptor agonists (resistant to DPP-4) and DPP-4 inhibitors work. Their potentiation is glucose-dependent, so they do not drive insulin when glucose is low and so do not by themselves cause hypoglycaemia. In this model incretins multiply only the secretion above basal and are worth 60% of the \u03b2-cell's answer to a rise, and the infusion is rate-matched rather than isoglycaemic, so the gap it shows is smaller than the true incretin effect.",
       "sources": ["nauck1986", "guyton14", "who2006"], "leadsTo": []
+    },
+    {
+      "id": "homeo-rule15",
+      "scenario": "rule15",
+      "title": {
+            "ms": "Sugar for a low, and then?",
+            "college": "Treating insulin-induced hypoglycaemia with rapid carbohydrate alone"
+      },
+      "background": [
+            "loop",
+            "glucose"
+      ],
+      "setting": {
+            "ms": "Tom, 34, has type 1 diabetes and has injected ten units of insulin without eating. An hour later he feels shaky and sweaty, and his meter reads 3.4 mmol/L. He drinks a small carton of fruit juice: about 15 grams of fast sugar. He feels better within quarter of an hour, and goes back to work without eating anything else. The insulin he injected goes on working for another three hours or so.",
+            "college": "A 34-year-old with type 1 diabetes and absent glucagon response takes 10 U of rapid-acting insulin fasting. At a capillary glucose of 3.4 mmol/L he takes 15 g of rapid-acting carbohydrate and nothing further; the subcutaneous insulin continues to act for about three more hours."
+      },
+      "ask": {
+            "ms": "What happens to his glucose over the next few hours?",
+            "college": "What is the glucose profile after the rapid-acting carbohydrate?"
+      },
+      "hypotheses": [
+            {
+                  "id": "fixed",
+                  "text": {
+                        "ms": "It comes back up and stays up: the hypo is dealt with",
+                        "college": "Sustained recovery: the hypoglycaemia is treated"
+                  },
+                  "reconcile": {
+                        "ms": "The sugar does work, and fast: he is above 4 mmol/L within fifteen minutes. But fifteen grams of sugar is used up in well under an hour, and his injected insulin is still working, so he goes low again. Look at Treatments given and Lowest after treating.",
+                        "college": "15 g of glucose raises glucose by roughly 2–3 mmol/L within 15 minutes, but is cleared long before the subcutaneous insulin's action ends, so hypoglycaemia recurs: Treatments given ▲ and the post-treatment nadir stays near the treatment threshold."
+                  }
+            },
+            {
+                  "id": "repeats",
+                  "text": {
+                        "ms": "It comes up quickly, then falls again, and needs treating more than once",
+                        "college": "A prompt rise, then recurrent hypoglycaemia needing repeated doses"
+                  },
+                  "reconcile": {
+                        "ms": "Yes. Each carton lifts him above 4 mmol/L in about fifteen minutes, then wears off while the insulin is still there, so he dips again and has to treat again: four cartons over five hours. That is why the advice is sugar first and then something starchy, which keeps the glucose up while the insulin wears off. Try Sugar, then a snack.",
+                        "college": "Yes: rapid-acting carbohydrate corrects the nadir (Lowest glucose ▲, Time below 3.9 ▼) but its effect is shorter than the insulin's, so the hypoglycaemia recurs and the rule of 15 is repeated four times over five hours. Guidelines therefore add 15–20 g of longer-acting carbohydrate once glucose is above 4 mmol/L (scenario: Sugar, then a starchy snack)."
+                  }
+            },
+            {
+                  "id": "nothing",
+                  "text": {
+                        "ms": "Hardly anything: 15 g of sugar is too little to matter",
+                        "college": "Little effect: 15 g is too small a load to raise glucose"
+                  },
+                  "reconcile": {
+                        "ms": "Fifteen grams is small, but the blood only holds about 13 litres' worth of glucose and 4 grams of it altogether, so a little sugar goes a long way: it lifts him by two to three millimoles in fifteen minutes.",
+                        "college": "The glucose space is about 13 L containing roughly 4 g of glucose, so 15 g absorbed raises plasma glucose by about 2–3 mmol/L even with insulin present: the rise is fast and clear."
+                  }
+            },
+            {
+                  "id": "rebound",
+                  "text": {
+                        "ms": "It shoots far too high, because sugar on an empty stomach is absorbed so fast",
+                        "college": "Marked rebound hyperglycaemia from the oral glucose load"
+                  },
+                  "reconcile": {
+                        "ms": "With insulin still in him, 15 g of sugar lifts him into the normal range, not far above it: the peaks here stay around 5 to 6 mmol/L. Over-treating a hypo with much more sugar is what sends glucose high.",
+                        "college": "With exogenous insulin still acting, 15 g of carbohydrate produces peaks of about 5–6 mmol/L, not hyperglycaemia; rebound hyperglycaemia follows over-treatment (far larger carbohydrate loads) or an intact counter-regulatory response."
+                  }
+            }
+      ],
+      "correct": "repeats",
+      "watch": [
+            "gNadir",
+            "gLow",
+            "gDoses",
+            "gGlo"
+      ],
+      "expect": {
+            "gNadir": "up",
+            "gLow": "down",
+            "gDoses": "up"
+      },
+      "deeper": "Treatment of hypoglycaemia in someone who can swallow is 15–20 g of rapid-acting carbohydrate (glucose tablets, 150–200 mL of fruit juice or non-diet soft drink), a glucose check 15 minutes later and a repeat if it is still below 4.0 mmol/L: the “rule of 15”. Because that carbohydrate is absorbed and cleared within an hour while subcutaneous rapid-acting insulin acts for three to five hours, 15–20 g of longer-acting carbohydrate (bread, a biscuit, the next meal) follows once glucose is above 4.0 mmol/L, which is what prevents the relapses modelled here. Where the person is unable to swallow safely, 1 mg of intramuscular glucagon mobilises hepatic glycogen within 10–20 minutes, or intravenous glucose is given in hospital; glucagon fails when glycogen is depleted by a prolonged fast, alcohol or liver disease, and oral carbohydrate must still follow (JBDS hypoglycaemia guidance; Cryer 2013). The model gives the sugar as a gamma absorption curve peaking at 8 minutes and the snack one peaking at 45 minutes, and re-treats whenever glucose is below 4.0 mmol/L at a 15-minute check.",
+      "sources": [
+            "guyton14",
+            "cryer2013"
+      ],
+      "leadsTo": []
     },
     {
       "id": "homeo-pump", "scenario": "pump",
@@ -1190,6 +1278,9 @@ canvas.trace{ display:block; width:100%; }
       { "id": "insulin", "name": "Insulin taken, meal missed", "params": { "gchal": "insulin" }, "ms": "Ten units of insulin before a meal that never came.", "college": "10 U of rapid-acting insulin given fasting: counter-regulation is intact, so the hypoglycaemia is corrected." },
       { "id": "nocounter", "name": "Type 1 for 20 years, insulin and no food", "params": { "gchal": "insulin", "beta": 0, "alpha": 0 }, "ms": "No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either. Then ten units of insulin with nothing to eat.", "college": "Long-standing type 1 diabetes: no endogenous insulin and no glucagon response to hypoglycaemia (α-cell failure), then 10 U of insulin fasting: the low is deeper and far longer." },
       { "id": "pump", "name": "Type 1, the pump stops", "params": { "gchal": "pump", "beta": 0, "basal": 0.6 }, "ms": "No insulin of her own; a pump drips 0.6 units an hour under her skin. Then the tube kinks and nothing gets through for a day.", "college": "Type 1 diabetes on continuous subcutaneous insulin (basal 0.6 U/h, no endogenous secretion); the infusion is interrupted for 24 hours with no correction." },
+      { "id": "rule15", "name": "A hypo treated with sugar alone", "params": { "gchal": "insulin", "beta": 0, "alpha": 0, "rescue": "sugar" }, "ms": "The same insulin with no food, but this time he treats each low with 15 g of fast sugar and nothing else.", "college": "Insulin-induced hypoglycaemia in type 1 diabetes with absent glucagon, treated by the rule of 15 (15 g of rapid-acting carbohydrate, recheck at 15 min) and no longer-acting carbohydrate." },
+      { "id": "rule15snack", "name": "Sugar, then a starchy snack", "params": { "gchal": "insulin", "beta": 0, "alpha": 0, "rescue": "snack" }, "ms": "The same low treated with fast sugar, then a slice of toast once he is back above 4.", "college": "The same hypoglycaemia treated with rapid-acting carbohydrate followed by longer-acting carbohydrate once glucose is above 4 mmol/L." },
+      { "id": "glucagonshot", "name": "A severe hypo: glucagon injected", "params": { "gchal": "insulin", "dose": 20, "beta": 0, "alpha": 0, "rescue": "glucagon" }, "ms": "Twenty units of insulin and no food: he is too confused to swallow, so someone injects glucagon into his thigh.", "college": "A larger insulin dose takes glucose below 3 mmol/L with neuroglycopenia; 1 mg of intramuscular glucagon is given because oral carbohydrate is unsafe." },
       {"id": "dkatreat", "name": "Ketoacidosis, treated", "params": {"gchal": "treat", "beta": 0, "basal": 0.6}, "ms": "Lena's pump stopped a day ago and she arrives in hospital in ketoacidosis. She gets the usual treatment: insulin, salt water and potassium into a vein, and sugar once her glucose is below 14.", "college": "Type 1 diabetes in ketoacidosis a day after interrupted pump therapy, treated as JBDS advises: fixed-rate intravenous insulin 0.1 U/kg/h, 0.9% saline, potassium chloride 40 mmol/L from the second litre, 10% glucose below 14 mmol/L."},
       {"id": "dkanok", "name": "Ketoacidosis, no potassium in the drip", "params": {"gchal": "treat", "beta": 0, "basal": 0.6, "kfl": 0}, "ms": "The same treatment, but nobody adds potassium to the bags: her potassium was high when she arrived.", "college": "The same protocol with no potassium replacement, because the admission K⁺ was raised."},
       { "id": "noinc", "name": "A drink with no incretin effect", "params": { "inc": 0 }, "ms": "The drink is swallowed as usual, but the gut's hormones don't reach the pancreas: the same as putting the glucose straight into a vein.", "college": "Oral glucose with incretin potentiation abolished: arithmetically identical to the rate-matched intravenous route, but the healthy reference still drinks, so the tags show what the incretins were worth." },
@@ -1220,6 +1311,7 @@ canvas.trace{ display:block; width:100%; }
       "loopKfl": {"ms": "Potassium added to the drip: {kfl} mmol in each litre after the first. Insulin is about to push potassium into cells, so the blood needs topping up.", "college": "Potassium chloride {kfl} mmol/L in each litre after the first (JBDS: 40 mmol/L when K⁺ is 3.5–5.5, none above 5.5; the model gives the same to everyone)."},
       "loopDex": {"ms": "Sugar water into a vein, {dex} mL an hour, once the sugar is below 14 mmol/L. The insulin is still needed to stop the ketones, so sugar is given to stop it going too low.", "college": "10% glucose at {dex} mL/h once glucose falls below 14 mmol/L: ketones clear more slowly than glucose, so the insulin infusion continues and glucose is supplied to prevent hypoglycaemia."},
       "loopGchal": { "ms": "The glucose loop's disturbance is now: {gchal}.", "college": "Disturbance for the glucose loop: {gchal}." },
+      "loopRescue": { "ms": "You treated the hypo: {rescue}. This is sugar from outside, not the loop's own answer, so the loop gain is not measured while you treat.", "college": "Exogenous treatment of the hypoglycaemia ({rescue}): glucose appears from outside the loop, so the glucose loop's gain is not computed for this run." },
       "loopDose": { "ms": "{dose} units of insulin injected with nothing to eat: the disturbance now pushes glucose down, not up.", "college": "Exogenous rapid-acting insulin, {dose} U subcutaneously in the fasting state: a downward disturbance, so the loop's defending arm (glucagon) is what you are testing." },
       "loopAlpha": { "ms": "You changed the glucose loop's other control centre: the α-cells make {alpha}% of the normal glucagon, so less is there to raise glucose when it falls.", "college": "α-cell capacity at {alpha}%: glucagon is half of basal hepatic glucose output in this model and the first defence against hypoglycaemia, so fasting glucose falls a little and a fall is corrected more slowly." },
       "loopInc": { "ms": "You changed what the gut tells the pancreas: incretins at {inc}% of normal. They are feedforward, not feedback: they warn the β-cell before glucose has risen much.", "college": "Incretin potentiation at {inc}%: a feedforward input to the β-cell, worth 60% of its response to a rise in this model, so the whole loop's apparent gain falls with it." },
@@ -1357,6 +1449,8 @@ canvas.trace{ display:block; width:100%; }
  "ketoacids": {"def": "Acids (β-hydroxybutyrate, acetoacetate) the liver makes from fat when insulin is very low; they cause diabetic ketoacidosis.", "match": ["ketoacids", "ketones", "ketoacidosis"]},
  "β-hydroxybutyrate": {"def": "The main ketone in the blood, measured by finger-prick meters: about 0.1 mmol/L after a night's fast, above 3 mmol/L in diabetic ketoacidosis.", "match": ["β-hydroxybutyrate", "beta-hydroxybutyrate", "β-hydroxybutyric"]},
  "basal insulin": {"def": "The steady background insulin that keeps the liver from releasing too much glucose and fat from breaking down between meals; in type 1 diabetes it is replaced by a long-acting injection or a pump.", "match": ["basal insulin"]},
+ "rule of 15": {"def": "Treating a hypoglycaemia with 15 g of fast-acting carbohydrate, then checking the glucose again 15 minutes later and repeating if it is still below 4 mmol/L.", "match": ["rule of 15", "\u201crule of 15\u201d"]},
+ "glycogenolysis": {"def": "Breaking down glycogen, the liver's store of glucose, back into glucose and releasing it into the blood.", "match": ["glycogenolysis", "glycogen breakdown"]},
  "insulin pump": {"def": "A small device that drips fast-acting insulin under the skin through a thin tube all day, with extra doses for meals. If it stops, there is no long-acting insulin in reserve.", "match": ["insulin pump"]},
  "lipolysis": {"def": "The breakdown of stored fat into fatty acids and glycerol, switched on by low insulin and by adrenaline; insulin brakes it strongly.", "match": ["lipolysis"]},
  "hypokalaemia": {"def": "Too little potassium in the blood, below 3.5 mmol/L: muscles weaken and the heart can beat irregularly.", "match": ["hypokalaemia", "hypokalaemic"]},
@@ -3353,7 +3447,7 @@ const sgn = x => x < 0 ? "−" + f1(-x) : f1(x);
 /* the reader's settings. The challenges (meal, chal, amb, work, wchal, achal, cchal) are the loops' disturbances:
    the healthy reference faces the same challenge, so the dashed lines show what a healthy
    loop does with it, and the ▲/▼ tags show only what the broken parts change. */
-const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, beta: 100, sens: 100, alpha: 100, inc: 100, basal: 0, ivins: .1, fluid: 100, kfl: 40, dex: 125, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
+const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, rescue: "none", beta: 100, sens: 100, alpha: 100, inc: 100, basal: 0, ivins: .1, fluid: 100, kfl: 40, dex: 125, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
   wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0,
   achal: "acid", chemo: 100, lung: 100, akid: 100,
   cchal: "low", pth: 100, cset: 1.2, vitd: 75, ckid: 100 };
@@ -3469,6 +3563,27 @@ const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k,
    Each ketoacid uses up one bicarbonate: HCO₃⁻ = 24 − (B + acetoacetate − basal); breathing
    compensates at once by Winters' formula (PaCO₂ = 1.5 × HCO₃⁻ + 8 mmHg, never above 40), and
    pH follows Henderson–Hasselbalch. The pH loop below models that compensation in time.
+   Treating the hypoglycaemia (the injection only), as sugar arriving from outside the loop:
+   15 g of rapid-acting carbohydrate (SUG; a carton of juice, three glucose tablets) whenever
+   glucose is below 4.0 mmol/L (TRT) at a check 15 minutes after the last dose (RCHK), absorbed
+   as a gamma curve peaking at 8 min (TAUS; a drink of juice or glucose tablets on an empty
+   stomach, far faster than the 75 g drink's 50 min) with the same 70% reaching the systemic
+   blood as the drink; "then a snack" adds 20 g of longer-acting carbohydrate (SNK) peaking at
+   45 min (TAUSN) once the sugar has worked, which is the 15–20 g of slower carbohydrate
+   guidelines ask for above 4 mmol/L. Both go through the gut, so the incretin arm answers them.
+   Injected glucagon: 1 mg intramuscularly, modelled as 2,850 pmol reaching the plasma over a
+   gamma curve peaking at 10 min (GGN, TAUG; 1 mg = 287 nmol, of which this is about 1%, chosen
+   so plasma glucagon peaks near 600 pmol/L, the order of magnitude measured after 1 mg
+   intramuscularly), given once if glucose falls below 3.0 mmol/L (SEV), where someone cannot
+   safely swallow. Glucagon above 3× basal (GLIN, as far as the islet itself takes it) adds an
+   insulin-independent glycogenolytic term EGP0 × GPH × (1 − exp(−(n − 3)/GK)), worth up to
+   3 × basal hepatic output: only an injection reaches it, so the other challenges are unchanged.
+   Calibrated so 15 g is worth about 2 mmol/L within 15–20 min and then fades (so with no food
+   after it the hypo returns and fast sugar is needed about four times in five hours, against
+   twice when a snack follows it), and 1 mg of glucagon is worth about 2 mmol/L within 20 min and
+   3 mmol/L by 45 min, fading over an hour or two: textbook orders of
+   magnitude (JBDS hypoglycaemia guidance; Cryer 2013). Hepatic glycogen is taken as unlimited,
+   so the model does not show glucagon failing after a long fast, in liver disease or with alcohol.
    Values are typical and simplified for teaching.
    ========================================================================= */
 const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.5, XS: 8, K: 9, NH: 4, KI: .12, TX: 10,
@@ -3476,13 +3591,16 @@ const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.
   GFR: .12, THR: 10, F: .7, TAU: 50, VI: 8, FI: .8, TAUI: 45, UNIT: 6000, HYPO: 3.9, M0: .4, KS: .25, T0: -30, T1: 300, T1P: 1440, DT: .5,
   TB: 60, XL: .22, TH: 180, KB0: .1, UM: 1.2 / 60, KU: 2, KR: .05 / 60, AR: 1 / 3, NKX: 3,
   TPRE: 1440, WT: 70, VW: 1 / 400, WG: 8, WEX: 180, KBR: .5, TZ: 480, K0: 4.2, KDEF: .003, TK: 30, DMIN: .8397, DA: .4303, KXK: .5937, KOSM: .006,
-  KU0: .06, KSL: 1.5, KUR: .06, DEXG: 14, KRES: .6, PHRES: 7.3, BAS1: .8 };
+  KU0: .06, KSL: 1.5, KUR: .06, DEXG: 14, KRES: .6, PHRES: 7.3, BAS1: .8,
+  TRT: 4, RCHK: 15, SUG: 15, TAUS: 8, SNK: 20, TAUSN: 45, SEV: 3, GGN: 2850, TAUG: 10, GLIN: 3, GPH: 3, GK: 10 };
 const hill = G => Math.pow(G, GL.NH) / (Math.pow(G, GL.NH) + Math.pow(GL.K, GL.NH));
 const HB = hill(GL.GB);                                                                  /* the basal point of the β-cell curve */
 const SMAX = GL.IB * GL.KI / HB;
 GL.RA0 = 75 / 180 * 1000 * GL.F * (1 / (GL.TAU * Math.E));                               /* the 75 g drink's peak appearance rate */
 const incSig = ra => (1 + GL.KS) * (ra / GL.RA0) / (ra / GL.RA0 + GL.KS);                /* the incretin signal, saturating in it */
 const GLAB = { drink: "A glucose drink", iv: "The same glucose into a vein", insulin: "An insulin injection, no food", pump: "The insulin pump stops", treat: "Treating ketoacidosis" };
+const RLAB = { none: "No treatment for the hypo", sugar: "15 g of sugar for the hypo", snack: "Sugar for the hypo, then a snack", glucagon: "Glucagon injected for a severe hypo" };
+const gam = (t, tau) => t > 0 ? t / (tau * tau) * Math.exp(-t / tau) : 0;                  /* a gamma curve with area 1, peaking at tau */
 const alphaG = G => GL.AMIN + (1 - GL.AMIN) / (1 + Math.pow(G / GL.KA, GL.NA));          /* glucose switches the α-cell off */
 const alphaI = X => (1 + GL.AI) / (1 + GL.AI * Math.min(X, GL.XM));                      /* insulin's brake on it, saturating */
 const NMAX = GL.NB * GL.KN / (alphaG(GL.GB) * alphaI(1));
@@ -3495,29 +3613,34 @@ const KUSE = B => GL.UM * B / (B + GL.KU) + GL.KR * B;                          
 GL.PK = KUSE(GL.KB0) / ketoT(1, 1);                                                      /* production that holds 0.1 mmol/L at basal */
 const bicOf = B => Math.max(2, 24 - (1 + GL.AR) * (B - GL.KB0));                          /* each ketoacid uses one bicarbonate */
 const ketoPh = hco3 => 6.1 + Math.log10(hco3 / (.0307 * Math.min(40, 1.5 * hco3 + 8)));     /* Winters' compensation, Henderson–Hasselbalch */
-const gluFac = n => GL.GF0 + (1 - GL.GF0) * n;                                           /* glucagon's share of hepatic output */
+const gluFac = n => GL.GF0 + (1 - GL.GF0) * Math.min(n, GL.GLIN);                       /* glucagon's share of hepatic output */
+/* glucagon beyond anything the islet makes (only an injection gets there): glycogen broken down on top,
+   saturating, and not restrained by insulin, mmol/min */
+const gluPh = n => n > GL.GLIN ? GL.EGP0 * GL.GPH * (1 - Math.exp(-(n - GL.GLIN) / GL.GK)) : 0;
 /* insulin's share in where potassium sits: 1.27 with none, 1 at basal, 0.86 on the infusion */
 const kDist = X => GL.DMIN + GL.DA / (1 + Math.max(0, X) / GL.KXK);
 const BAGS = [60, 120, 120, 240, 240, 360];                                               /* minutes for each litre of saline (JBDS) */
 const fluidAt = (t, share) => { let a = 0; for (const d of BAGS){ if (t < a + d) return share / d; a += d; } return 0; };
+/* after the last dose of a treatment: the lowest glucose then, to show a hypo coming back */
+const lowAfter = (pts, ...doses) => { const d = doses.flat(); if (!d.length) return null; const t0 = Math.max(...d) + 30, a = pts.filter(o => o.t >= t0); return a.length ? Math.min(...a.map(o => o.G)) : null; };
 function gluRun(p, open){
   const sens = p.sens / 100, beta = p.beta / 100, alpha = p.alpha / 100, inc = p.inc / 100, dt = GL.DT;
   const bas = (p.basal || 0) * GL.UNIT * GL.FI / GL.VI / 60;
   let G = GL.GB, I = GL.IB, X = 1, N = GL.NB, NX = GL.NB, H = ketoT(1, 1), B = GL.KB0, urine = 0, Ifast = 0, Nfast = 0, iauc = 0;
   let Z = 0, K = GL.K0, W = 0, Def = 0, fg = 1;
-  const step = (ra, inj, gut, fix, dry, fl, kin, nbm) => {
+  const step = (ra, inj, gut, fix, dry, fl, kin, nbm, gin = 0) => {
     const m = GL.M0 + (1 - GL.M0) * Math.min(1.5, inc * gut * incSig(ra)), d = hill(G) - HB;
     const sec = fix ? Math.max(0, Ifast * GL.KI - bas) : beta * SMAX * (HB + (d > 0 ? d * m : d));
     I += dt * (sec - GL.KI * I + inj);
     X += dt * (I / GL.IB - X) / GL.TX;
-    N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X)) - GL.KN * N);
+    N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X)) + gin - GL.KN * N);
     NX += dt * (N - NX) / GL.TN;
     fg = clamp(1 - Math.max(0, W) / GL.WG, .3, 1);
     const ren = G > GL.THR ? GL.GFR * fg * (G - GL.THR) : 0;
     const cr = fix ? 0 : GL.CR * clamp((GL.CR1 - G) / (GL.CR1 - GL.CR0));
     if (dry) Z += dt * (Math.max(0, B - 1) - Z) / GL.TZ;
     const rs = sens / (1 + Z / GL.KBR);
-    const egp = GL.EGP0 * (2 / (1 + rs * X) + cr) * gluFac(NX / GL.NB);
+    const egp = GL.EGP0 * (2 / (1 + rs * X) + cr) * gluFac(NX / GL.NB) + gluPh(NX / GL.NB);
     const uii = GL.UII * (G / (G + GL.KMB)) / (GL.GB / (GL.GB + GL.KMB));
     const uid = GL.UID * rs * (G / GL.GB) * X * (1 + 1 / GL.XS) / (1 + X / GL.XS);
     G = Math.max(.5, G + dt * (egp + ra - uii - uid - ren) / GL.V);
@@ -3537,12 +3660,24 @@ function gluRun(p, open){
   const stop = treat ? -GL.TPRE : 0;
   const D = (shot || pump ? 0 : p.meal) / 180 * 1000, dose = shot ? p.dose : 0, pts = [];
   let low = 0, on = false, dex = false, back = null, k0 = K, b0 = B, w0 = 0, res = null;
+  /* treating the hypo (the injection only): the times of each sugar, snack and glucagon dose */
+  const rescue = shot ? p.rescue || "none" : "none", sugars = [], snacks = [], gcgs = [];
+  let lastSug = null;
   for (let t = treat ? stop : GL.T0; t <= T1 + 1e-9; t += dt){
     if (treat && Math.abs(t) < 1e-9){ on = B >= 3; k0 = K; b0 = B; w0 = W; }
     if (on && res != null && back == null && t >= res + 60){ on = false; dex = false; back = t; }
     if (on && G < GL.DEXG) dex = true;
+    if (t > 0 && (rescue === "sugar" || rescue === "snack")){
+      const due = lastSug == null || t - lastSug >= GL.RCHK - 1e-9;           /* checked again 15 min after each dose */
+      if (due && G < GL.TRT){ sugars.push(t); lastSug = t; }
+      else if (due && rescue === "snack" && lastSug != null && !snacks.some(s => s > lastSug)) snacks.push(t);
+    }
+    if (t > 0 && rescue === "glucagon" && !gcgs.length && G < GL.SEV) gcgs.push(t);
     const ra = (!shot && !pump && t > 0 ? D * GL.F * (t / (GL.TAU * GL.TAU)) * Math.exp(-t / GL.TAU) : 0)
-      + (dex ? p.dex * .1 / 180 * 1000 / 60 : 0);
+      + (dex ? p.dex * .1 / 180 * 1000 / 60 : 0)
+      + sugars.reduce((a, s) => a + GL.SUG / 180 * 1000 * GL.F * gam(t - s, GL.TAUS), 0)
+      + snacks.reduce((a, s) => a + GL.SNK / 180 * 1000 * GL.F * gam(t - s, GL.TAUSN), 0);
+    const gin = gcgs.length ? GL.GGN * gam(t - gcgs[0], GL.TAUG) : 0;
     const inj = (shot && t > 0 ? dose * GL.UNIT * GL.FI / GL.VI * (t / (GL.TAUI * GL.TAUI)) * Math.exp(-t / GL.TAUI) : 0)
       + (pump && t > stop ? bas * Math.exp(-(t - stop) / GL.TB) : bas)
       + (on ? p.ivins * GL.WT * GL.UNIT / GL.VI / 60 : 0)
@@ -3550,7 +3685,7 @@ function gluRun(p, open){
     const fl = on ? fluidAt(t, p.fluid / 100) + (dex ? p.dex / 6e4 : 0) : 0, kin = on && t >= 60 ? fluidAt(t, p.fluid / 100) * p.kfl : 0;
     if (t >= GL.T0 - 1e-9 && Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0){ const hc = bicOf(B), ph = ketoPh(hc); pts.push({ t: Math.round(t), G, I, X, N, B, hc, ph, K, W, gfr: fg });
       if (on && t >= 0 && res == null && B < GL.KRES && ph > GL.PHRES) res = Math.round(t); }
-    const ren = step(ra, inj, gut, open, pump && t >= stop, fl, kin, on);
+    const ren = step(ra, inj, sugars.length ? 1 : gut, open, pump && t >= stop, fl, kin, on, gin);
     if (t >= 0){ urine += ren * dt; if (G < GL.HYPO) low += dt; if (t <= GL.T1) iauc += (I - Ifast) * dt; }
   }
   const at = m => pts.find(o => o.t === m) || pts[pts.length - 1];
@@ -3559,7 +3694,8 @@ function gluRun(p, open){
   return { pts, fast, kfast, peak, nadir, low, nbase: Nfast, g2: at(120).G, end: at(GL.T1).G, last: pts[pts.length - 1].G, iauc: iauc / 1000, T1,
     kmax: Math.max(...pts.map(o => o.B)), hcmin: Math.min(...pts.map(o => o.hc)), phmin: Math.min(...pts.map(o => o.ph)),
     ipk: Math.max(...pts.map(o => o.I)), npk: Math.max(...pts.map(o => o.N)), urine: urine * .18,
-    klo: Math.min(...pts.map(o => o.K)), khi: Math.max(...pts.map(o => o.K)), wmax: Math.max(...pts.map(o => o.W)), gfrmin: Math.min(...pts.map(o => o.gfr)), on: treat && b0 >= 3, back, res, k0, b0, w0, def: Def };
+    klo: Math.min(...pts.map(o => o.K)), khi: Math.max(...pts.map(o => o.K)), wmax: Math.max(...pts.map(o => o.W)), gfrmin: Math.min(...pts.map(o => o.gfr)), on: treat && b0 >= 3, back, res, k0, b0, w0, def: Def,
+    rescue, sugars, snacks, gcgs, glo: lowAfter(pts, sugars, snacks, gcgs) };
 }
 
 /* =========================================================================
@@ -3905,7 +4041,7 @@ function recompute(){
   const gErr = (r, k) => k === "insulin" ? r.nadir - r.fast : r.peak - r.fast;
   /* a stopped pump removes a replacement for the loop, not a disturbance it can answer, and a
      treatment replaces the loop: no gain */
-  const gOn = P.gchal === "insulin" ? P.dose > 0 : gDay(P.gchal) ? false : P.meal > 0;
+  const gOn = P.gchal === "insulin" ? P.dose > 0 && P.rescue === "none" : gDay(P.gchal) ? false : P.meal > 0;
   Sim.gGain = gOn ? gainOf(gErr(Sim.gO, P.gchal), gErr(Sim.g, P.gchal)) : null;
   Sim.gGain0 = gOn ? gainOf(gErr(gluRun(R, true), P.gchal), gErr(Sim.g0, P.gchal)) : null;
   Sim.bGain = gainOf(Sim.bO.map1 - Sim.bO.base.map, Sim.b.map1 - Sim.b.base.map);
@@ -3957,7 +4093,7 @@ const legend = items => items.map(([c, l, k = ""]) => `<span><i class="${k}" sty
 
 /* A two-panel time chart: panels [{h (share), min, max, unit, ticks, series:[{pts:[[x,y]], col, w, dash, alpha}], lines:[{y, col, label, dash}]}]
    with a shared x axis {min, max, ticks, fmt, label}, a marker at the challenge and a playhead. */
-function chart(c, { x, panels, mark, head }){
+function chart(c, { x, panels, mark, marks, head }){
   const ctx = c.ctx, W = c.w, H = c.h, L = 46, R = 14, T = 22, B = 30, gap = 34;
   ctx.clearRect(0, 0, W, H);
   const ink = C("--ink"), mut = C("--muted"), grid = C("--line");
@@ -3978,6 +4114,7 @@ function chart(c, { x, panels, mark, head }){
   x.ticks.forEach((t, i) => { txt(ctx, x.fmt(t), X(t), yb + 15, mut, i === x.ticks.length - 1 ? "right" : "center"); line(ctx, X(t), yb, X(t), yb + 4, mut, 1); });
   txt(ctx, x.label, W - R, yb + 27, mut, "right");
   if (mark != null){ line(ctx, X(mark.x), T, X(mark.x), yb, ink, 1, [3, 3]); txt(ctx, mark.label, X(mark.x) + 5, firstBottom - 6, ink, "left", FONT_B); }
+  (marks || []).forEach(m => { const col = C(m.col || "--glu"); line(ctx, X(m.x), T, X(m.x), yb, col, 1, [2, 4]); if (m.label) txt(ctx, m.label, X(m.x) + 4, T + 10, col, "left"); });
   if (head != null) line(ctx, X(head), T, X(head), yb, C("--line-strong"), 1);
 }
 
@@ -4114,7 +4251,8 @@ const idxAt = (pts, share) => pts[clamp(Math.round(share * (pts.length - 1)), 0,
 function drawGlu(){
   const g = Sim.g, g0 = Sim.g0, gO = Sim.gO, head = idxAt(g.pts, PLAY.g).t, shot = P.gchal === "insulin";
   const top = Math.max(12, Math.ceil(Math.max(g.peak, gO.peak, g0.peak) / 4) * 4 + 2), ins = Math.max(400, Math.ceil(Math.max(g.ipk, g0.ipk) / 200) * 200);
-  const gcg = Math.max(30, Math.ceil(Math.max(g.npk, g0.npk) / 10) * 10);
+  const gcgTop = Math.max(g.npk, g0.npk);                                   /* injected glucagon is a hundredfold the islet's, so round coarsely there */
+  const gcg = gcgTop > 100 ? Math.ceil(gcgTop / 200) * 200 : Math.max(30, Math.ceil(gcgTop / 10) * 10);
   const ket = Math.max(1, Math.ceil(Math.max(g.kmax, g0.kmax) / 2) * 2);   /* even, so the middle tick is a whole number */
   const ser = (pts, k) => pts.map(o => [o.t, o[k]]);
   const pump = P.gchal === "pump", treat = P.gchal === "treat", day = gDay(P.gchal), T1 = gT1(P.gchal);
@@ -4122,6 +4260,10 @@ function drawGlu(){
   const kHi = Math.max(6, Math.ceil(Math.max(g.khi, g0.khi)));
   chart(gC, {
     x: { min: GL.T0, max: T1, ticks: day ? [0, 240, 480, 720, 960, 1200, 1440] : [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : pump ? "stop" : treat ? "start" : gNoun(P.gchal), label: `hours after the ${gNoun(P.gchal)}${treat ? " starts" : ""}` },
+    marks: shot && g.rescue !== "none" ? [
+      ...g.sugars.map((t, i) => ({ x: t, label: i ? "" : `${GL.SUG} g sugar`, col: "--glu" })),
+      ...g.snacks.map((t, i) => ({ x: t, label: i ? "" : "snack", col: "--ket" })),
+      ...g.gcgs.map(t => ({ x: t, label: "glucagon", col: "--gcg" }))] : null,
     mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : pump ? `pump stops (${f1(P.basal)} U/h)` : treat ? `insulin ${f1(P.ivins * GL.WT)} U/h, saline, K⁺` : P.gchal === "iv" ? `${P.meal} g glucose, in a vein` : `${P.meal} g glucose` } : null, head,
     panels: [
       { h: 1.4, min: 0, max: top, unit: "Glucose (mmol/L)", ticks: [0, 4, 8, 12, 16, 20, 24, 28, 32].filter(t => t <= top),
@@ -4298,6 +4440,7 @@ loopLab.addEventListener("click", () => { V.labels = !V.labels; loopLab.setAttri
 
 const S = {};
 const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["iv", "The same, in a vein"], ["insulin", "An insulin injection"], ["pump", "The pump stops"], ["treat", "Treat the ketoacidosis"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
+const rSeg = O.choice($("#gResSeg"), { label: "Treat the hypo", options: [["none", "Nothing"], ["sugar", "15 g of sugar"], ["snack", "Sugar, then a snack"], ["glucagon", "Glucagon injected"]], value: P.rescue, onChange: v => { P.rescue = v; changed(); } });
 S.meal = slider($("#gluSliders"), { id: "gMeal", label: "Glucose drink", min: 0, max: 150, step: 5, value: P.meal, ends: ["None", "150 g"] });
 S.dose = slider($("#gluSliders"), { id: "gDose", label: "Insulin injected, with no food", min: 0, max: 30, step: 1, value: P.dose, ends: ["None", "30 units"] });
 S.inc = slider($("#gluSliders"), { id: "gInc", label: "Incretin effect from the gut", min: 0, max: 150, step: 10, value: P.inc, ends: ["None", "Half again"] });
@@ -4350,11 +4493,13 @@ function syncUI(){
   S.dose.closest(".sl").hidden = P.gchal !== "insulin";
   S.inc.closest(".sl").hidden = P.gchal !== "drink";   /* nothing comes through the gut in the other two */
   $(`label[for="gMeal"]`).firstChild.nodeValue = P.gchal === "iv" ? "Glucose into a vein" : "Glucose drink";
-  gSeg.set(P.gchal); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
+  $("#gResLine").hidden = P.gchal !== "insulin";    /* only the injection makes a hypo to treat */
+  gSeg.set(P.gchal); rSeg.set(P.rescue); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
 }
 readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gNadir", "Lowest glucose"], ["gLow", "Time below 3.9"],
   ["gIns", "Peak insulin"], ["gIauc", "Insulin over 5 h"], ["gGcg", "Peak glucagon"], ["gEnd", "Glucose at 5 h"], ["gUrine", "Glucose in urine"],
   ["gKet", "Highest ketones"], ["gBic", "Lowest bicarbonate"], ["gPh", "Lowest pH"],
+  ["gDoses", "Treatments given"], ["gGlo", "Lowest after treating"],
   ["gWat", "Most water lost"], ["gGfr", "Lowest GFR"], ["gKhi", "Highest potassium"], ["gKlo", "Lowest potassium"], ["gRes", "Ketoacidosis resolved"], ["gGain", "Loop gain"]]);
 readouts("#bpRO", [["pBase", "Pressure lying down"], ["pMin", "Lowest pressure"], ["p1", "Pressure at 1 min"], ["pHr", "Heart rate at 1 min"], ["pSv", "Stroke volume, 1 min"], ["pGain", "Loop gain"]]);
 readouts("#wRO", [["wNa0", "Sodium before"], ["wNa8", "Sodium 8 h on"], ["wAdh", "ADH 2 h on"], ["wUosm", "Urine 2 h on"], ["wUrine", "Urine passed"], ["wDrunk", "Water drunk"], ["wPv", "Plasma volume, 8 h"], ["wGain", "Loop gain"]]);
@@ -4381,6 +4526,12 @@ function renderAll(){
   ro("gIns", f0(g.ipk), "pmol/L", D(g.ipk, g0.ipk)); ro("gIauc", f1(Math.max(0, g.iauc)), "nmol·min/L", D(g.iauc, g0.iauc, 1)); ro("gGcg", f1(g.npk), "pmol/L", D(g.npk, g0.npk, 1));
   ro("gEnd", f1(g.end), "mmol/L", D(g.end, g0.end, 1)); ro("gUrine", f0(g.urine), "g", D(g.urine, g0.urine));
   ro("gKet", f1(g.kmax), "mmol/L", D(g.kmax, g0.kmax, 1)); ro("gBic", f0(g.hcmin), "mmol/L", D(g.hcmin, g0.hcmin)); ro("gPh", g.phmin.toFixed(2), "", D(g.phmin, g0.phmin, 2));
+  /* what treating the hypo took, and whether it came back afterwards */
+  if (P.gchal === "insulin" && g.rescue !== "none"){
+    const n = g.sugars.length + g.snacks.length + g.gcgs.length;
+    ro("gDoses", String(n), n === 1 ? "dose" : "doses", D(n, 0));
+    ro("gGlo", g.glo == null ? "–" : f1(g.glo), g.glo == null ? "" : "mmol/L", "");
+  } else for (const k of ["gDoses", "gGlo"]) ro(k, "–", "");
   ro("gGain", Sim.gGain == null ? "–" : sgn(Sim.gGain), "", Sim.gGain != null && Sim.gGain0 != null ? D(Sim.gGain, Sim.gGain0, 1) : "");
   /* water and potassium are followed only where a day passes (the pump and the treatment) */
   if (gDay(P.gchal)){
@@ -4415,8 +4566,16 @@ function renderAll(){
   if (Sim.gOral) gm.push(alertBox("", "gIv", { ipk: f0(g.ipk), oipk: f0(Sim.gOral.ipk), pct: f0(100 * (1 - g.ipk / Sim.gOral.ipk)), g2: f1(g.g2), og2: f1(Sim.gOral.g2) }));
   if (P.gchal === "drink" && P.meal > 0 && P.inc < 100) gm.push(alertBox("warn", "gIncLow", { inc: P.inc, g2: f1(g.g2) }));
   else if (P.gchal === "drink" && P.meal > 0 && P.inc > 100) gm.push(alertBox("", "gIncHigh", { inc: P.inc }));
-  if (g.nadir < GL.HYPO && g.npk < 1.25 * g.nbase) gm.push(alertBox("warn", "gCounter"));
+  /* injected glucagon is not the loop answering, so neither message applies to it */
+  if (g.gcgs.length){}
+  else if (g.nadir < GL.HYPO && g.npk < 1.25 * g.nbase) gm.push(alertBox("warn", "gCounter"));
   else if (g.nadir < GL.HYPO) gm.push(alertBox("ok", "gRescue", { gcg: f1(g.npk / g.nbase), end: f1(g.end) }));
+  /* what the treatment did: sugar alone wears off, a snack holds, glucagon buys a little time */
+  if (shot && g.sugars.length){
+    const v = { sugars: g.sugars.length, glo: g.glo == null ? "–" : f1(g.glo) };
+    gm.push(alertBox(g.snacks.length ? "ok" : "warn", g.snacks.length ? "gSnack" : "gSugar", v));
+  }
+  if (shot && g.gcgs.length) gm.push(alertBox("ok", "gGlucagon", { glo: g.glo == null ? "–" : f1(g.glo) }));
   /* ketoacidosis as JBDS defines it: ketones of 3 mmol/L or more with bicarbonate below 15 (or pH below 7.3) */
   if (g.kmax >= 3 && (g.hcmin < 15 || g.phmin < 7.3)) gm.push(alertBox("warn", "gDka", { ket: f1(g.kmax), bic: f0(g.hcmin), ph: g.phmin.toFixed(2) }));
   else if (g.kmax >= 1.5) gm.push(alertBox("warn", "gKetosis", { ket: f1(g.kmax) }));
@@ -4495,7 +4654,7 @@ function renderAll(){
    ========================================================================= */
 const LABEL = {
   gchal: () => GLAB[P.gchal], meal: () => P.meal ? `${P.meal} g glucose drink` : "No glucose drink", dose: () => P.dose ? `${P.dose} U of insulin injected` : "No insulin injected",
-  inc: () => P.inc ? `Incretin effect ${P.inc}%` : "No incretin effect", basal: () => `Basal insulin ${f1(P.basal)} U/h from a pump`,
+  rescue: () => RLAB[P.rescue], inc: () => P.inc ? `Incretin effect ${P.inc}%` : "No incretin effect", basal: () => `Basal insulin ${f1(P.basal)} U/h from a pump`,
   ivins: () => P.ivins ? `Insulin into a vein ${P.ivins.toFixed(2)} U/kg/h` : "No insulin into a vein", fluid: () => P.fluid ? `Saline ${P.fluid}% of the regimen` : "No saline",
   kfl: () => P.kfl ? `Potassium ${P.kfl} mmol/L in the drip` : "No potassium in the drip", dex: () => P.dex ? `10% glucose ${P.dex} mL/h below 14` : "No glucose drip", beta: () => `Insulin secretion ${P.beta}%`, alpha: () => P.alpha ? `Glucagon secretion ${P.alpha}%` : "No glucagon", sens: () => `Insulin sensitivity ${P.sens}%`,
   chal: () => "Lose a litre of blood", reflex: () => P.reflex ? `Baroreflex ${P.reflex}%` : "Baroreflex cut", short: () => `${(P.short / 1000).toFixed(1)} L of fluid lost`,
@@ -4506,13 +4665,14 @@ const LABEL = {
   cchal: () => CLAB[P.cchal], pth: () => P.pth ? `PTH secretion ${P.pth}%` : "No PTH (no parathyroids)", cset: () => `Parathyroid set point ${P.cset.toFixed(2)} mmol/L`,
   vitd: () => `Vitamin D ${P.vitd} nmol/L`, ckid: () => `Kidney function ${P.ckid}%`
 };
-const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", inc: "glucose", basal: "glucose", ivins: "glucose", fluid: "glucose", kfl: "glucose", dex: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
+const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", rescue: "glucose", inc: "glucose", basal: "glucose", ivins: "glucose", fluid: "glucose", kfl: "glucose", dex: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
   wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water", achal: "ph", chemo: "ph", lung: "ph", akid: "ph",
   cchal: "calcium", pth: "calcium", cset: "calcium", vitd: "calcium", ckid: "calcium" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const g = Sim.g;
-  return { meal: P.meal, dose: P.dose, alpha: P.alpha, inc: P.inc, basal: f1(P.basal),
+  return { meal: P.meal, dose: P.dose, alpha: P.alpha, rescue: RLAB[P.rescue].toLowerCase(), sug: GL.SUG,
+    doses: g.sugars.length + g.snacks.length + g.gcgs.length, sugars: g.sugars.length, glo: g.glo == null ? "–" : f1(g.glo), inc: P.inc, basal: f1(P.basal),
     ivins: P.ivins.toFixed(2), ivu: f1(P.ivins * GL.WT), fluid: P.fluid, kfl: P.kfl, dex: P.dex, khi: f1(g.khi), klo: f1(g.klo), wat: f1(Math.max(0, g.wmax)), gfr: f0(100 * g.gfrmin),
     res: g.res == null ? "–" : f1(g.res / 60), ketend: f1(g.pts[g.pts.length - 1].B), ket: f1(Sim.g.kmax), kfast: f1(Sim.g.kfast), gchal: GLAB[P.gchal].toLowerCase(), nadir: f1(Sim.g.nadir), gcg: f1(Sim.g.npk / Sim.g.nbase), beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
     pgain: Sim.bGain == null ? "–" : sgn(Sim.bGain), urine: f0(Sim.g.urine), vaso: f0(100 * Sim.t.end.vaso), swcap: f0(100 * Sim.t.cap), p1: f0(Sim.b.map1), core: f1(Sim.t.peak),
@@ -4535,7 +4695,7 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "loop"){
-      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("inc", "loopInc"); N("basal", "loopBasal"); N("ivins", "loopIvins"); N("fluid", "loopFluid"); N("kfl", "loopKfl"); N("dex", "loopDex"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
+      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("rescue", "loopRescue"); N("inc", "loopInc"); N("basal", "loopBasal"); N("ivins", "loopIvins"); N("fluid", "loopFluid"); N("kfl", "loopKfl"); N("dex", "loopDex"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
       N("short", "loopShort"); N("amb", "loopAmb"); N("work", "loopWork"); N("set", "loopSet"); N("sweat", "loopSweat");
       N("wchal", "loopWchal"); N("adh", "loopAdh"); N("renal", "loopRenal"); N("thirst", "loopThirst"); N("aldo", "loopAldo"); N("ext", "loopExt");
       N("achal", "loopAchal"); N("chemo", "loopChemo"); N("lung", "loopLung"); N("akid", "loopAkid");
@@ -4579,7 +4739,8 @@ O.alter({
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 10) / 10; };
     num("meal", 0, 150, 5); num("dose", 0, 30, 1); num("inc", 0, 150, 10); num("basal", 0, 1.5, .1); num("fluid", 0, 150, 25); num("kfl", 0, 40, 10); num("dex", 0, 250, 25);
     { const x = parseFloat(Q.get("ivins")); if (Number.isFinite(x)) P.ivins = Math.round(clamp(x, 0, .2) * 20) / 20; } num("beta", 0, 150, 10); num("alpha", 0, 150, 10); num("sens", 20, 150, 10);
-    if (["iv", "insulin", "pump", "treat"].includes(Q.get("gchal"))) P.gchal = Q.get("gchal"); num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
+    if (["iv", "insulin", "pump", "treat"].includes(Q.get("gchal"))) P.gchal = Q.get("gchal");
+    if (["sugar", "snack", "glucagon"].includes(Q.get("rescue"))) P.rescue = Q.get("rescue"); num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
     num("amb", -5, 45, 1); num("work", 0, 1000, 50); num("set", 36, 40, .1); num("sweat", 0, 100, 10);
     if (Q.get("chal") === "bleed") P.chal = "bleed";
     num("adh", 0, 150, 10); num("renal", 0, 100, 10); num("thirst", 0, 100, 10); num("aldo", 0, 150, 10); num("ext", 0, 10, 1);

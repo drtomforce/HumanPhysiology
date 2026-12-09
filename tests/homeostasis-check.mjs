@@ -15,6 +15,11 @@
        treating that hypoglycaemia: 15 g of sugar is worth about 2 mmol/L within 20 minutes
        but wears off and has to be repeated four times, a starchy snack after it cuts that to
        twice, and 1 mg of injected glucagon is worth 2-3 mmol/L within half an hour;
+       an hour's exercise: a healthy person's glucose dips by under a millimole and stays above
+       3.9 while insulin falls by more than 40%, glucagon rises and the liver's output nearly
+       doubles; with the loop cut it falls much further; at 85% of VO₂max it rises; in type 1
+       diabetes on an unchanged pump insulin can't fall and glucose drops below 3.9, which a
+       sports drink or a pump halved 90 minutes before prevents;
        the same glucose into a vein releases a third less insulin than the drink and peaks
        higher, the incretin slider at 0% gives exactly the intravenous answer, and turning
        it up above normal lowers the peak;
@@ -136,7 +141,9 @@ for (const scheme of ["light", "dark"]){
       wSug: gWorth({ gchal: "insulin", beta: 0, alpha: 0, rescue: "sugar" }, 20), wGcg: gWorth({ gchal: "insulin", dose: 20, beta: 0, alpha: 0, rescue: "glucagon" }, 30),
       gSug: g({ gchal: "insulin", beta: 0, alpha: 0, rescue: "sugar" }), gSnk: g({ gchal: "insulin", beta: 0, alpha: 0, rescue: "snack" }),
       gGcg: g({ gchal: "insulin", dose: 20, beta: 0, alpha: 0, rescue: "glucagon" }), gNoRes: g({ gchal: "insulin", dose: 20, beta: 0, alpha: 0 }),
-      gDrinkRes: g({ rescue: "sugar" }),
+      gDrinkRes: g({ rescue: "sugar" }), gDrinkEx: g({ exi: 85, exprep: "lower" }),
+      ...(() => { const x = (p, o) => { const r = gluRun({ ...D, gchal: "exercise", ...p }, o); return { fast: r.fast, gEx: r.gEx, gExMax: r.gExMax, nadir: r.nadir, low: r.low, insEx: r.insEx, hgo: r.hgo, mus: r.mus, gcg: r.npk / r.nbase, drinks: r.drinks.length }; };
+        return { xH: x({}), xCut: x({}, true), xHard: x({ exi: 85 }), xT1: x({ beta: 0, basal: .8 }), xLow: x({ beta: 0, basal: .8, exprep: "lower" }), xDrk: x({ beta: 0, basal: .8, exprep: "drink" }) }; })(),
       gIv: g({ gchal: "iv" }), gNoInc: g({ inc: 0 }), gHiInc: g({ inc: 150 }),
       gPump: g({ gchal: "pump", beta: 0, basal: .6 }), gPumpH: g({ gchal: "pump" }), gT1b: g({ beta: 0, basal: .6 }),
       gTx: g({ gchal: "treat", beta: 0, basal: .6 }), gTxNoK: g({ gchal: "treat", beta: 0, basal: .6, kfl: 0 }), gTxNoIns: g({ gchal: "treat", beta: 0, basal: .6, ivins: 0 }),
@@ -148,7 +155,7 @@ for (const scheme of ["light", "dark"]){
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -170,6 +177,18 @@ for (const scheme of ["light", "dark"]){
     `injected glucagon: ${JSON.stringify({ gGcg, gNoRes })}`);
   check(gDrinkRes.doses === 0 && Math.abs(gDrinkRes.peak - gH.peak) < .01,
     "a treatment only reaches the injection: the glucose drink is unchanged", `the treatment leaked into another challenge: ${JSON.stringify(gDrinkRes)}`);
+  check(xH.gEx > 3.9 && xH.fast - xH.gEx < .8 && xH.insEx < .6 && xH.gcg > 1.5 && xH.hgo > 1.8 * .82 && xH.mus > 2 * .4,
+    `an hour's exercise: glucose dips only to ${xH.gEx.toFixed(1)} mmol/L from ${xH.fast.toFixed(1)}, insulin falls to ${Math.round(100 * xH.insEx)}%, glucagon ×${xH.gcg.toFixed(1)}, liver ${xH.hgo.toFixed(2)} mmol/min for muscle ${xH.mus.toFixed(2)}`,
+    `healthy exercise: ${JSON.stringify(xH)}`);
+  check(xCut.nadir < xH.gEx - 1, `exercise with the loop cut: glucose falls to ${xCut.nadir.toFixed(1)} mmol/L`, `exercise with the loop cut: ${JSON.stringify(xCut)}`);
+  check(xHard.gExMax > xHard.fast + 1, `exercise at 85% of VO₂max: adrenaline lifts glucose to ${xHard.gExMax.toFixed(1)} mmol/L`, `hard exercise: ${JSON.stringify(xHard)}`);
+  check(xT1.insEx > .95 && xT1.gEx < 3.9 && xT1.low > 30,
+    `type 1 on an unchanged pump: insulin stays at ${Math.round(100 * xT1.insEx)}% and glucose falls to ${xT1.gEx.toFixed(1)} mmol/L, ${Math.round(xT1.low)} min below 3.9`,
+    `type 1 exercise: ${JSON.stringify(xT1)}`);
+  check(xLow.nadir > 3.9 && xLow.insEx < .7 && xDrk.nadir > 3.9 && xDrk.drinks === 2,
+    `the pump halved 90 min before (insulin ${Math.round(100 * xLow.insEx)}%, lowest ${xLow.nadir.toFixed(1)}) or a sports drink (lowest ${xDrk.nadir.toFixed(1)} mmol/L) prevents the hypo`,
+    `exercise remedies: ${JSON.stringify({ xLow, xDrk })}`);
+  check(Math.abs(gDrinkEx.peak - gH.peak) < .01, "the exercise settings only reach the exercise challenge", `exercise settings leaked into the drink: ${JSON.stringify(gDrinkEx)}`);
   check(gIv.ipk < .75 * gH.ipk && gIv.iauc < gH.iauc && gIv.peak > gH.peak + .8 && gIv.g2 >= 7.8 && gIv.g2 < 11.1 && Math.abs(gIv.fast - gH.fast) < .05,
     `the same glucose in a vein: peak insulin ${Math.round(gIv.ipk)} against ${Math.round(gH.ipk)} pmol/L, glucose ${gIv.peak.toFixed(1)} against ${gH.peak.toFixed(1)}, 2 h ${gIv.g2.toFixed(1)} mmol/L`, `intravenous glucose: ${JSON.stringify(gIv)}`);
   check(Math.abs(gNoInc.ipk - gIv.ipk) < 1 && Math.abs(gNoInc.g2 - gIv.g2) < .02 && gHiInc.ipk > gH.ipk && gHiInc.peak < gH.peak,
@@ -243,12 +262,22 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`${id}: ${n} changes registered, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
-  for (const v of ["iv", "insulin", "pump", "treat"]){
+  for (const v of ["iv", "insulin", "exercise", "pump", "treat"]){
     await page.click(`#gSeg [data-v="${v}"]`); await page.waitForTimeout(80);
     const ng = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
     if (ng !== 1) fail(`the glucose challenge "${v}" registered ${ng} changes, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
+  /* the exercise's own choice shows only with that challenge, and adds one change of its own */
+  for (const v of ["drink", "lower"]){
+    await page.click(`#gSeg [data-v="exercise"]`); await page.waitForTimeout(80);
+    const shown = await page.evaluate(() => !document.getElementById("gExLine").hidden && document.getElementById("gResLine").hidden);
+    await page.click(`#gExSeg [data-v="${v}"]`); await page.waitForTimeout(80);
+    const nx = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
+    if (!shown || nx !== 2) fail(`the exercise choice "${v}": shown ${shown}, ${nx} changes, not 2`);
+    await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  }
+  if (!(await page.evaluate(() => document.getElementById("gExLine").hidden))) fail("the exercise choice shows without the exercise");
   await page.evaluate(() => [...document.querySelectorAll("#bpSeg button")].find(b => /blood/.test(b.textContent)).click());
   await page.waitForTimeout(80);
   const chal = await page.evaluate(() => document.querySelectorAll(".alt-go").length);

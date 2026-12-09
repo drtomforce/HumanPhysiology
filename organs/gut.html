@@ -246,7 +246,7 @@ a{ color:inherit; }
 .alt-scen{ border-top:1px solid var(--line); padding-top:10px; padding-bottom:12px; }
 .alt-scen[hidden]{ display:none; }
 .alt-scen-h{ margin:0 0 8px; font-size:12px; color:var(--muted); }
-.alt-scen-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; }
+.alt-scen-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; max-height:60vh; overflow-y:auto; }
 .alt-scen-list button{ text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:12px; padding:8px 11px; cursor:pointer; font-size:13px; line-height:1.35; }
 .alt-scen-list button:hover{ border-color:var(--line-strong); background:var(--surface-2); }
 .alt-scen-list button[aria-pressed="true"]{ border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }

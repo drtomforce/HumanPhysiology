@@ -216,7 +216,7 @@ a{ color:inherit; }
 .alt-scen{ border-top:1px solid var(--line); padding-top:10px; padding-bottom:12px; }
 .alt-scen[hidden]{ display:none; }
 .alt-scen-h{ margin:0 0 8px; font-size:12px; color:var(--muted); }
-.alt-scen-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; }
+.alt-scen-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; max-height:60vh; overflow-y:auto; }
 .alt-scen-list button{ text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:12px; padding:8px 11px; cursor:pointer; font-size:13px; line-height:1.35; }
 .alt-scen-list button:hover{ border-color:var(--line-strong); background:var(--surface-2); }
 .alt-scen-list button[aria-pressed="true"]{ border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); }
@@ -526,7 +526,7 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="mini"><svg id="gluLoop" data-export-name="The glucose loop" viewBox="0 0 640 170" role="img" aria-label="The glucose loop: β- and α-cells in the pancreas sense blood glucose and release insulin when it rises or glucagon when it falls; insulin makes muscle and fat take up glucose and the liver stop releasing it, while glucagon makes the liver release more, so glucose is pushed back either way. The arrows thicken with the signal at the moment shown"></svg></div>
-        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin, glucagon and ketones after a glucose drink, an infusion, an insulin injection or a stopped insulin pump" height="640" aria-label="Five hours after the challenge (a glucose drink, the same glucose into a vein, or an insulin injection, with any treatment of the hypo marked where it is given), or a day after an insulin pump stops: at the top, blood glucose in mmol/L with the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; below it, plasma insulin and plasma glucagon in pmol/L; at the bottom, blood ketones (β-hydroxybutyrate) in mmol/L with the ketoacidosis line at 3.0. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
+        <canvas class="trace" id="gluChart" data-export-name="Glucose, insulin, glucagon and ketones after a glucose drink, an infusion, an insulin injection, an hour's exercise or a stopped insulin pump" height="640" aria-label="Five hours after the challenge (a glucose drink, the same glucose into a vein, an insulin injection, with any treatment of the hypo marked where it is given, or an hour's exercise, with its end and any sports drink marked), or a day after an insulin pump stops: at the top, blood glucose in mmol/L with the diagnostic line at 11.1 mmol/L and the hypoglycaemia line at 3.9; below it, plasma insulin and plasma glucagon in pmol/L; at the bottom, blood ketones (β-hydroxybutyrate) in mmol/L with the ketoacidosis line at 3.0. Solid lines are this person, dashed lines a healthy person, and a faint line shows glucose with the loop cut"></canvas>
         <div class="legend" id="gluLegend"></div>
       </div>
       <aside class="side">
@@ -534,6 +534,7 @@ canvas.trace{ display:block; width:100%; }
           <h3>Change the loop</h3>
           <div class="ctl-line"><span>The challenge</span><div id="gSeg"></div></div>
           <div class="ctl-line" id="gResLine"><span>Treat the hypo</span><div id="gResSeg"></div></div>
+          <div class="ctl-line" id="gExLine"><span>Before the exercise</span><div id="gExSeg"></div></div>
           <div class="sliders" id="gluSliders" style="margin-top:12px"></div>
           <div class="readouts" id="gluRO"></div>
           <div id="gluMsg"></div>
@@ -751,10 +752,10 @@ canvas.trace{ display:block; width:100%; }
     "glucose": {
       "nav": "Glucose", "kicker": "Loop 1 · pancreas, liver, muscle", "title": "Blood glucose, pushed up and pushed down",
       "intro": {
-        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. The gut helps: as the sugar passes through it, it sends hormones ahead that tell the pancreas to answer harder. Put the same sugar straight into a vein and the gut is bypassed, so less insulin comes and the sugar climbs higher. Inject insulin and eat nothing and it all goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Without any insulin at all, as when the insulin pump of someone with type 1 diabetes stops, fat breaks down too and the liver turns it into ketones, acids that build up over hours. In hospital, insulin, salt water and potassium go into a vein to put it right: insulin pushes potassium into cells as well as sugar, so potassium has to be given too. When the sugar in your blood goes too low, you can treat it: fifteen grams of fast sugar lifts it within a quarter of an hour, but it wears off, so something starchy has to follow. If the person is too confused to swallow, an injection of glucagon tells the liver to let its stored sugar out.",
-        "hs": "Five challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. The same glucose into a vein delivers it just as fast but misses the gut, whose hormones (the incretins) normally make up most of the β-cell's answer, so insulin is lower and glucose goes higher. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. The fourth is a day after the insulin pump of someone with type 1 diabetes stops: with no insulin, fat is broken down and the liver turns it into ketones, acids that use up the blood's bicarbonate, while the sugar in the urine drains water. The fifth treats that ketoacidosis with insulin, salt water and potassium into a vein, and sugar once glucose has fallen: glucose comes down in hours, the ketones take longer, and potassium falls as insulin moves it into cells. Weaken any arm and see where glucose ends up. A low glucose can be treated here too: 15 g of fast carbohydrate (the \u201crule of 15\u201d), the same with a starchy snack after it, or an injection of glucagon for someone who cannot swallow. Watch how long each one lasts against the insulin still in the blood.",
-        "college": "Five challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, the same appearance rate given intravenously, subcutaneous rapid-acting insulin given fasting, a day after a basal insulin pump stops in type 1 diabetes, and the treatment of the ketoacidosis that follows. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. Glucose through the gut adds feedforward: GLP-1 and GIP potentiate the β-cell, and here they account for 60% of its answer to a rise, so the intravenous route (or a weak incretin effect, as in type 2 diabetes) gives much less insulin for the same glucose. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all. The bottom panel is ketones: lipolysis is far more insulin-sensitive than glucose uptake, so a trickle of insulin keeps them near 0.1 mmol/L, and only near-absolute deficiency lets them climb into ketoacidosis. Over that day the osmotic diuresis dehydrates and lowers GFR, and the bottom panel adds plasma potassium, high from a shift out of cells in a body short of it. The treatment follows the JBDS guideline (a fixed-rate intravenous insulin infusion, saline, potassium and 10% glucose): glucose falls within hours, the ketones set how long it lasts, and potassium falls as insulin moves it into cells. The hypoglycaemia can also be treated: 15 g of rapid-acting carbohydrate repeated by the rule of 15, the same followed by longer-acting carbohydrate above 4 mmol/L, or 1 mg of intramuscular glucagon when oral treatment is unsafe — each with a duration of its own against the insulin's.",
-        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm and an incretin arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. Incretin potentiation multiplies only the secretion above basal, saturating in the rate at which glucose appears from the gut and scaled so that the oral test is unchanged and the intravenous route keeps 40% of the β-cell's response: the incretin effect of Nauck et al. 1986, which is reduced in type 2 diabetes and is the target of GLP-1 receptor agonists and DPP-4 inhibitors. The intravenous challenge here is rate-matched, not isoglycaemic, so the measured difference in insulin understates the incretin effect, which is defined at equal glycaemia. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own. A ketone pool (β-hydroxybutyrate, with acetoacetate a fixed third of it) is driven by lipolysis, half-suppressed at about a fifth of basal insulin action, and by glucagon, through a hepatic ketogenic drive lagging by hours, against saturable peripheral oxidation; each ketoacid titrates one bicarbonate, with Winters' compensation, so stopping a pump in type 1 diabetes reaches 3 mmol/L within about 8 h and ketoacidosis within a day, while partial β-cell function keeps ketones suppressed. For those two challenges the model adds a prerenal arm (net osmotic-diuretic water loss lowers GFR, and with it glucose and ketone excretion), insulin resistance that follows the ketones with a lag of hours, and plasma K⁺ as a total-body deficit (about 0.3 mmol/L per 100 mmol, Sterns et al. 1981) distributed by insulin action and tonicity. A fixed-rate infusion of 0.1 U/kg/h with the JBDS fluid, potassium and 10% glucose regimen resolves the ketoacidosis (ketones below 0.6 mmol/L, pH above 7.3) in about 13.5 h, glucose falling below 14 mmol/L long before the ketones clear (JBDS 2023). Treatment of the hypoglycaemia is modelled as exogenous appearance: 15 g of glucose as a gamma curve peaking at 8 min (re-dosed at each 15-minute check below 4.0 mmol/L), 20 g of longer-acting carbohydrate peaking at 45 min, or 1 mg of intramuscular glucagon as a glucagon input peaking at 10 min, whose supra-islet concentrations drive an insulin-independent glycogenolytic term."
+        "ms": "Drink something sugary and the sugar in your blood goes up. Cells in the pancreas notice and release insulin, which tells muscle, fat and the liver to store the sugar. The gut helps: as the sugar passes through it, it sends hormones ahead that tell the pancreas to answer harder. Put the same sugar straight into a vein and the gut is bypassed, so less insulin comes and the sugar climbs higher. Inject insulin and eat nothing and it all goes the other way: other cells in the pancreas release glucagon, which tells the liver to pour sugar back out. Without any insulin at all, as when the insulin pump of someone with type 1 diabetes stops, fat breaks down too and the liver turns it into ketones, acids that build up over hours. In hospital, insulin, salt water and potassium go into a vein to put it right: insulin pushes potassium into cells as well as sugar, so potassium has to be given too. When the sugar in your blood goes too low, you can treat it: fifteen grams of fast sugar lifts it within a quarter of an hour, but it wears off, so something starchy has to follow. If the person is too confused to swallow, an injection of glucagon tells the liver to let its stored sugar out. Go for a run and your muscles pull sugar out of the blood without needing insulin, yet the sugar in your blood hardly moves: your pancreas lets less insulin out and more glucagon, so the liver puts out just as much as the muscles use. Someone with type 1 diabetes can't turn their injected insulin down, so the same run can make their sugar fall too low.",
+        "hs": "Six challenges. The glucose tolerance test is a 75 g glucose drink: β-cells in the pancreas sense the rise and release insulin, which makes muscle and fat take up glucose and tells the liver to stop releasing it. The same glucose into a vein delivers it just as fast but misses the gut, whose hormones (the incretins) normally make up most of the β-cell's answer, so insulin is lower and glucose goes higher. An injection of insulin with no food is the opposite test: as glucose falls, α-cells release glucagon and the liver releases glucose again. The fourth is a day after the insulin pump of someone with type 1 diabetes stops: with no insulin, fat is broken down and the liver turns it into ketones, acids that use up the blood's bicarbonate, while the sugar in the urine drains water. The fifth treats that ketoacidosis with insulin, salt water and potassium into a vein, and sugar once glucose has fallen: glucose comes down in hours, the ketones take longer, and potassium falls as insulin moves it into cells. Weaken any arm and see where glucose ends up. A low glucose can be treated here too: 15 g of fast carbohydrate (the \u201crule of 15\u201d), the same with a starchy snack after it, or an injection of glucagon for someone who cannot swallow. Watch how long each one lasts against the insulin still in the blood. The sixth is an hour's exercise with no food: working muscle takes up glucose without needing insulin, and the loop answers before glucose has even fallen, as nerves tell the pancreas to release less insulin and more glucagon, so the liver puts out as much as the muscles take. In type 1 diabetes the insulin is injected and cannot fall, so glucose drops; a sports drink, or turning a pump down beforehand, prevents it.",
+        "college": "Six challenges on a four-compartment model (glucose, plasma insulin, insulin action and glucagon, after the Bergman minimal model): a 75 g oral glucose tolerance test, the same appearance rate given intravenously, subcutaneous rapid-acting insulin given fasting, an hour's exercise after an overnight fast, a day after a basal insulin pump stops in type 1 diabetes, and the treatment of the ketoacidosis that follows. The islet is sensor and control centre in one: β-cells answer a rise, α-cells a fall, with insulin itself restraining the α-cell. Glucose through the gut adds feedforward: GLP-1 and GIP potentiate the β-cell, and here they account for 60% of its answer to a rise, so the intravenous route (or a weak incretin effect, as in type 2 diabetes) gives much less insulin for the same glucose. The liver is the effector both ways, with muscle and fat taking glucose up. Above about 10 mmol/L the kidneys spill glucose into the urine, a second, cruder brake; below 3.9 mmol/L glucagon, and then the rest of counter-regulation, defend the brain. The faint line is the loop cut: insulin and glucagon held at their fasting levels and no counter-regulation at all. The bottom panel is ketones: lipolysis is far more insulin-sensitive than glucose uptake, so a trickle of insulin keeps them near 0.1 mmol/L, and only near-absolute deficiency lets them climb into ketoacidosis. Over that day the osmotic diuresis dehydrates and lowers GFR, and the bottom panel adds plasma potassium, high from a shift out of cells in a body short of it. The treatment follows the JBDS guideline (a fixed-rate intravenous insulin infusion, saline, potassium and 10% glucose): glucose falls within hours, the ketones set how long it lasts, and potassium falls as insulin moves it into cells. The hypoglycaemia can also be treated: 15 g of rapid-acting carbohydrate repeated by the rule of 15, the same followed by longer-acting carbohydrate above 4 mmol/L, or 1 mg of intramuscular glucagon when oral treatment is unsafe — each with a duration of its own against the insulin's. In exercise, contraction moves GLUT4 to the muscle membrane without insulin, and sympathetic drive to the islet lowers insulin and raises glucagon, so hepatic glucose output rises to match uptake and glucose barely moves; above about 60–70% of VO₂max catecholamines drive the liver harder still and glucose rises. In type 1 diabetes subcutaneous insulin cannot fall, hepatic output is held down and uptake is helped along, so glucose falls: hence carbohydrate during exercise, or a basal rate reduced 90 minutes before (Riddell et al. 2017).",
+        "phd": "A minimal-model OGTT (after Bergman et al. 1979) extended with a glucagon arm and an incretin arm: glucose (V = 13 L) with transport-limited insulin-independent uptake, saturable insulin-dependent uptake and hepatic output acting through a remote insulin compartment (τ = 10 min), a sigmoid β-cell secretion curve (half-maximal near 9 mmol/L), a mirror-image α-cell curve with a non-suppressible floor and a saturating insulin brake, and a renal threshold of 10 mmol/L. Fasting glucose is not set: it emerges where hepatic output meets uptake, which is why removing the α-cell's output lowers it. Incretin potentiation multiplies only the secretion above basal, saturating in the rate at which glucose appears from the gut and scaled so that the oral test is unchanged and the intravenous route keeps 40% of the β-cell's response: the incretin effect of Nauck et al. 1986, which is reduced in type 2 diabetes and is the target of GLP-1 receptor agonists and DPP-4 inhibitors. The intravenous challenge here is rate-matched, not isoglycaemic, so the measured difference in insulin understates the incretin effect, which is defined at equal glycaemia. The asymmetry of the loop is the point: hyperglycaemia is corrected by one hormone, hypoglycaemia defended by several, because the brain has a few minutes' reserve and no store of its own. A ketone pool (β-hydroxybutyrate, with acetoacetate a fixed third of it) is driven by lipolysis, half-suppressed at about a fifth of basal insulin action, and by glucagon, through a hepatic ketogenic drive lagging by hours, against saturable peripheral oxidation; each ketoacid titrates one bicarbonate, with Winters' compensation, so stopping a pump in type 1 diabetes reaches 3 mmol/L within about 8 h and ketoacidosis within a day, while partial β-cell function keeps ketones suppressed. For those two challenges the model adds a prerenal arm (net osmotic-diuretic water loss lowers GFR, and with it glucose and ketone excretion), insulin resistance that follows the ketones with a lag of hours, and plasma K⁺ as a total-body deficit (about 0.3 mmol/L per 100 mmol, Sterns et al. 1981) distributed by insulin action and tonicity. A fixed-rate infusion of 0.1 U/kg/h with the JBDS fluid, potassium and 10% glucose regimen resolves the ketoacidosis (ketones below 0.6 mmol/L, pH above 7.3) in about 13.5 h, glucose falling below 14 mmol/L long before the ketones clear (JBDS 2023). Treatment of the hypoglycaemia is modelled as exogenous appearance: 15 g of glucose as a gamma curve peaking at 8 min (re-dosed at each 15-minute check below 4.0 mmol/L), 20 g of longer-acting carbohydrate peaking at 45 min, or 1 mg of intramuscular glucagon as a glucagon input peaking at 10 min, whose supra-islet concentrations drive an insulin-independent glycogenolytic term. Exercise adds insulin-independent, contraction-mediated uptake rising with intensity (2.5-fold whole-body uptake at 60% of VO₂max) with a 30-minute lag as muscle glycogen is used first, a sympathetic feedforward on the islet (insulin secretion falling and glucagon rising with intensity, so the glucagon-to-insulin ratio drives hepatic output), catecholamine-driven glycogenolysis that grows with the square of intensity above 50% of VO₂max, and a post-exercise rise in insulin-stimulated muscle uptake decaying over hours (Wasserman 2009; Marliss and Vranic 2002). With subcutaneous insulin the portal fall cannot happen, which is why exercise lowers glucose in type 1 diabetes (Riddell et al. 2017)."
       }
     },
     "pressure": {
@@ -931,6 +932,12 @@ canvas.trace{ display:block; width:100%; }
     "gSugar": { "title": "Sugar put it right, for a while", "ms": "Fifteen grams of fast sugar lifted glucose above 4 mmol/L within about fifteen minutes. But sugar alone is used up fast, and while the injected insulin is still working the glucose falls again: it had to be treated {sugars} times over the five hours.", "college": "15 g of rapid-acting carbohydrate raises glucose by roughly 2–3 mmol/L within 15 minutes (the \u201crule of 15\u201d: 15 g, recheck after 15 min). Its effect lasts well under an hour, so while exogenous insulin is still acting the hypoglycaemia recurs: {sugars} doses here against twice when a snack follows. This is why guidelines add longer-acting carbohydrate once glucose is above 4 mmol/L." },
     "gSnack": { "title": "Sugar, then something slower", "ms": "The fast sugar lifted glucose at once and the snack (starchy carbohydrate) held it up while the insulin wore off: fast sugar was needed {sugars} times rather than four, and the lowest after treating was {glo} mmol/L.", "college": "Rapid-acting carbohydrate followed by 15\u201320 g of longer-acting carbohydrate once glucose is above 4 mmol/L: the slower appearance covers the tail of the insulin's action, so fast carbohydrate is needed {sugars} times rather than four, with a post-treatment nadir of {glo} mmol/L (JBDS hypoglycaemia guidance)." },
     "gGlucagon": { "title": "Glucagon, for someone who cannot swallow", "ms": "One milligram of glucagon injected into a muscle told the liver to break down its glycogen: glucose rose within about fifteen minutes, enough to wake someone who was too confused to eat. It fades in an hour or two, so food has to follow: the lowest after treating was {glo} mmol/L.", "college": "1 mg of intramuscular glucagon raises glucose by about 3\u20134 mmol/L within 10\u201320 minutes by hepatic glycogenolysis, the treatment of choice when the person cannot take carbohydrate by mouth. The effect is transient (hepatic glycogen is finite and insulin is still present), so oral carbohydrate must follow: the post-treatment nadir is {glo} mmol/L. It works poorly after a long fast, in liver disease or with alcohol, when glycogen is already gone." },
+    "gExHeld": { "title": "The liver kept up with the muscles", "ms": "The working muscles took {mus} mmol of glucose a minute out of the blood, but the pancreas let out less insulin (down to {ins}% of before) and more glucagon, so the liver put out {hgo} mmol a minute, enough for the muscles and the brain together. Glucose never fell below {gex} mmol/L.", "college": "Muscle and fat uptake ({mus} mmol/min), with the brain's steady ~0.5 mmol/min on top, was matched by hepatic output ({hgo} mmol/min), driven by the fall in insulin to {ins}% of fasting and the rise in glucagon: glucose stayed at or above {gex} mmol/L. Much of the change arrives by feedforward, through sympathetic drive to the islet, before glucose has fallen." },
+    "gExStuck": { "title": "Insulin could not fall", "ms": "The muscles took sugar out as usual, but this insulin is under the skin and the pancreas can't turn it down: it stayed at {ins}% of before. It held the liver back, so glucose fell to {gex} mmol/L during the exercise.", "college": "Subcutaneous insulin cannot fall with exercise (insulin {ins}% of fasting), so hepatic output ({hgo} mmol/min) cannot keep up with muscle and fat uptake ({mus} mmol/min) plus the brain's, and insulin adds to the uptake: glucose fell to {gex} mmol/L. This is the usual cause of hypoglycaemia during exercise in type 1 diabetes; the remedies are carbohydrate during it or less insulin before it." },
+    "gExRise": { "title": "A hard effort pushes glucose up", "ms": "At {exi}% of VO₂max, adrenaline and noradrenaline make the liver release more sugar than even the working muscles can use: glucose rose to {gmax} mmol/L, and falls back once you stop.", "college": "Above about 60–70% of VO₂max, catecholamine-driven glycogenolysis makes hepatic output ({hgo} mmol/min) exceed muscle uptake ({mus} mmol/min) plus the brain's, so glucose rose to {gmax} mmol/L; it falls back after exercise as insulin returns. In type 1 diabetes, sprints and hard intervals can raise glucose for the same reason." },
+    "gExDrink": { "title": "A sports drink", "ms": "Sipping a sports drink (15 g of sugar at the start and again half an hour in) fed the muscles from outside. The lowest glucose over the five hours was {nadir} mmol/L.", "college": "30 g of carbohydrate over the hour (15 g at 0 and 30 min) supplies much of the extra uptake while insulin stays where it is; the nadir over five hours was {nadir} mmol/L. Guidelines suggest 30–60 g an hour when insulin is high, less in a basal-only state (Riddell et al. 2017)." },
+    "gExLower": { "title": "The pump turned down first", "ms": "Halving the pump 90 minutes before the start let the insulin in the blood fall before the muscles got going, as a healthy pancreas does: insulin was {ins}% of before during the exercise, and the lowest glucose was {nadir} mmol/L.", "college": "A temporary basal rate of 50% from 90 minutes before exercise lowers plasma insulin ({ins}% of fasting) by the start, because the subcutaneous depot takes about an hour to follow a new rate: the nadir was {nadir} mmol/L. Reducing it at the start would act too late." },
+    "gExNoPump": { "title": "No pump to turn down", "ms": "There is no pump here: set some basal insulin from a pump to try this.", "college": "No basal insulin from a pump is set, so there is nothing to reduce; set a basal rate (type 1 diabetes) to try this." },
     "gRescue": { "title": "Counter-regulation answered", "ms": "Glucose went low, glucagon rose {gcg}× and the liver poured sugar back out: by five hours glucose is back to {end} mmol/L.", "college": "Glucagon rose {gcg}× basal and hepatic glucose output recovered, bringing glucose to {end} mmol/L by five hours: the loop corrects a fall as well as a rise, with adrenaline, cortisol and growth hormone behind it." },
     "gDka": { "title": "Diabetic ketoacidosis", "ms": "With almost no insulin, fat is broken down fast and the liver turns it into ketones, which are acids. Ketones reached {ket} mmol/L and used up the blood's bicarbonate (down to {bic} mmol/L), so the blood turned acid (pH {ph}). This is an emergency: it needs insulin, fluids and potassium in hospital.", "college": "Ketones {ket} mmol/L with bicarbonate {bic} mmol/L and pH {ph}: diabetic ketoacidosis (ketonaemia ≥ 3.0 mmol/L with bicarbonate < 15 mmol/L or venous pH < 7.3, JBDS). Without insulin's brake on hormone-sensitive lipase, fatty acids flood the liver, where a high glucagon-to-insulin ratio sends them into β-oxidation and ketogenesis; each ketoacid titrates a bicarbonate, and Kussmaul breathing compensates only partly. Treatment is fixed-rate intravenous insulin, fluid and potassium." },
     "gKetosis": { "title": "Ketones building up", "ms": "Ketones reached {ket} mmol/L: fat is being broken down because there isn't enough insulin to stop it. Not yet acid blood, but heading that way if nothing changes.", "college": "Blood β-hydroxybutyrate {ket} mmol/L: above 1.5 mmol/L, people with diabetes are told to take extra insulin and recheck (sick-day rules), since ketoacidosis follows if insulin stays low." },
@@ -1114,6 +1121,91 @@ canvas.trace{ display:block; width:100%; }
       "leadsTo": []
     },
     {
+          "id": "homeo-t1run",
+          "scenario": "t1run",
+          "title": {
+                "ms": "A run before breakfast with type 1 diabetes",
+                "college": "Exercise on an unchanged basal rate in type 1 diabetes"
+          },
+          "background": [
+                "loop",
+                "glucose"
+          ],
+          "setting": {
+                "ms": "Mia, 27, has type 1 diabetes: her pancreas makes no insulin, so a pump drips 0.8 units an hour under her skin. Before breakfast her glucose is 4.4 mmol/L. She goes for an hour's steady run and leaves the pump as it is. In a friend without diabetes doing the same run, glucose hardly moves.",
+                "college": "A 27-year-old with type 1 diabetes on continuous subcutaneous insulin (basal 0.8 U/h, no endogenous secretion) has a fasting glucose of 4.4 mmol/L. She runs for an hour at about 60% of VO₂max without changing the basal rate or eating."
+          },
+          "ask": {
+                "ms": "What happens to her glucose during the run?",
+                "college": "What is the glucose response to the exercise?"
+          },
+          "hypotheses": [
+                {
+                      "id": "steady",
+                      "text": {
+                            "ms": "It stays steady, as it does in her friend",
+                            "college": "Stable glycaemia: hepatic output matches uptake"
+                      },
+                      "reconcile": {
+                            "ms": "In her friend, the pancreas lets out less insulin as soon as the run starts, and that frees the liver to put out more sugar. Mia's insulin comes from the pump, and it doesn't fall: look at Insulin, exercising.",
+                            "college": "Matching depends on the fall in portal insulin and the rise in glucagon. Subcutaneous insulin does not fall (Insulin, exercising ▲ against the healthy run), so hepatic output lags uptake."
+                      }
+                },
+                {
+                      "id": "falls",
+                      "text": {
+                            "ms": "It falls, and can go too low",
+                            "college": "Falling glucose, with hypoglycaemia"
+                      },
+                      "reconcile": {
+                            "ms": "Yes. Her muscles pull sugar out of the blood just as her friend's do, but her insulin can't drop, so it holds the liver back and even helps the muscles take more. Her glucose falls below 4 within half an hour. Halving the pump an hour and a half before, or sipping a sports drink, prevents it: try the next two scenarios.",
+                            "college": "Yes: contraction-mediated uptake rises while insulin stays at its basal level, restraining hepatic output and adding insulin-stimulated uptake, so glucose falls into hypoglycaemia (Lowest glucose ▼, Time below 3.9 ▲). Remedies are carbohydrate during the exercise or a basal reduction 90 minutes beforehand (Riddell et al. 2017)."
+                      }
+                },
+                {
+                      "id": "rises",
+                      "text": {
+                            "ms": "It goes up, because exercise releases adrenaline",
+                            "college": "Rising glucose from catecholamines"
+                      },
+                      "reconcile": {
+                            "ms": "Adrenaline does push glucose up, but only in very hard exercise. At a steady jog the muscles' pull wins. Try the hard hour to see the rise.",
+                            "college": "Catecholamine-driven hyperglycaemia is a feature of intense exercise (above about 70–80% of VO₂max) or insulin deficiency; at 60% with basal insulin present, uptake dominates."
+                      }
+                },
+                {
+                      "id": "ketones",
+                      "text": {
+                            "ms": "It climbs and she makes ketones, because she has no insulin of her own",
+                            "college": "Hyperglycaemia and ketosis from insulin deficiency"
+                      },
+                      "reconcile": {
+                            "ms": "That happens when someone with type 1 diabetes exercises with too little insulin. Mia's pump is running, so she has plenty: if anything, too much for a run.",
+                            "college": "Exercise worsens hyperglycaemia and ketosis when insulin is deficient. With an adequate basal rate, the problem is relative hyperinsulinaemia, not deficiency: Highest ketones stays low."
+                      }
+                }
+          ],
+          "correct": "falls",
+          "watch": [
+                "gNadir",
+                "gLow",
+                "gInsEx",
+                "gHgo"
+          ],
+          "expect": {
+                "gNadir": "down",
+                "gLow": "up",
+                "gInsEx": "up",
+                "gHgo": "down"
+          },
+          "deeper": "During moderate exercise, muscle glucose uptake rises severalfold through contraction-stimulated GLUT4 translocation, independent of insulin. In health, hepatic glucose output rises to match, because sympathetic drive to the islet and the falling glucose lower insulin secretion and raise glucagon, and the liver responds to the portal glucagon-to-insulin ratio; above about 70–80% of VO₂max catecholamines take over and glucose rises (Wasserman 2009). Subcutaneous insulin cannot fall, so in type 1 diabetes hepatic output stays restrained while uptake rises, and glucose typically falls during aerobic exercise. Consensus advice is to reduce the basal rate by 50–80% about 90 minutes before exercise, reduce the mealtime bolus if exercise follows a meal, or take carbohydrate during it, and to watch for late hypoglycaemia over the following night, because insulin-stimulated muscle uptake stays raised for many hours (Riddell et al. 2017). The model halves the basal rate from 90 minutes before and gives 15 g of glucose at 0 and 30 minutes.",
+          "sources": [
+                "wasserman2009",
+                "guyton14"
+          ],
+          "leadsTo": []
+    },
+    {
       "id": "homeo-pump", "scenario": "pump",
       "title": { "ms": "A kinked tube overnight", "college": "Interrupted insulin pump therapy in type 1 diabetes" },
       "background": ["loop", "glucose"],
@@ -1278,6 +1370,11 @@ canvas.trace{ display:block; width:100%; }
       { "id": "insulin", "name": "Insulin taken, meal missed", "params": { "gchal": "insulin" }, "ms": "Ten units of insulin before a meal that never came.", "college": "10 U of rapid-acting insulin given fasting: counter-regulation is intact, so the hypoglycaemia is corrected." },
       { "id": "nocounter", "name": "Type 1 for 20 years, insulin and no food", "params": { "gchal": "insulin", "beta": 0, "alpha": 0 }, "ms": "No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either. Then ten units of insulin with nothing to eat.", "college": "Long-standing type 1 diabetes: no endogenous insulin and no glucagon response to hypoglycaemia (α-cell failure), then 10 U of insulin fasting: the low is deeper and far longer." },
       { "id": "pump", "name": "Type 1, the pump stops", "params": { "gchal": "pump", "beta": 0, "basal": 0.6 }, "ms": "No insulin of her own; a pump drips 0.6 units an hour under her skin. Then the tube kinks and nothing gets through for a day.", "college": "Type 1 diabetes on continuous subcutaneous insulin (basal 0.6 U/h, no endogenous secretion); the infusion is interrupted for 24 hours with no correction." },
+      { "id": "exrun", "name": "An hour's run, no breakfast", "params": { "gchal": "exercise" }, "ms": "A healthy person runs for an hour at a steady pace before breakfast.", "college": "An hour of moderate exercise (60% of VO₂max) in the postabsorptive state, with an intact islet." },
+      { "id": "exhard", "name": "A hard hour", "params": { "gchal": "exercise", "exi": 85 }, "ms": "The same hour, but as hard as she can keep it up.", "college": "An hour at 85% of VO₂max: catecholamine-driven hepatic glycogenolysis exceeds uptake." },
+      { "id": "t1run", "name": "Type 1, a run on the usual pump rate", "params": { "gchal": "exercise", "beta": 0, "basal": 0.8 }, "ms": "No insulin of her own; a pump drips 0.8 units an hour under her skin. She goes for an hour's run before breakfast and leaves the pump as it is.", "college": "Type 1 diabetes on continuous subcutaneous insulin (0.8 U/h, no endogenous secretion), an hour at 60% of VO₂max fasting, basal unchanged." },
+      { "id": "t1runlow", "name": "Type 1, pump turned down first", "params": { "gchal": "exercise", "beta": 0, "basal": 0.8, "exprep": "lower" }, "ms": "The same run, but she halves the pump's rate an hour and a half before she sets off.", "college": "The same exercise with a temporary basal rate of 50% from 90 minutes before the start." },
+      { "id": "t1rundrink", "name": "Type 1, a sports drink", "params": { "gchal": "exercise", "beta": 0, "basal": 0.8, "exprep": "drink" }, "ms": "The same run on the usual pump rate, sipping a sports drink on the way.", "college": "The same exercise with the basal unchanged and 30 g of carbohydrate over the hour." },
       { "id": "rule15", "name": "A hypo treated with sugar alone", "params": { "gchal": "insulin", "beta": 0, "alpha": 0, "rescue": "sugar" }, "ms": "The same insulin with no food, but this time he treats each low with 15 g of fast sugar and nothing else.", "college": "Insulin-induced hypoglycaemia in type 1 diabetes with absent glucagon, treated by the rule of 15 (15 g of rapid-acting carbohydrate, recheck at 15 min) and no longer-acting carbohydrate." },
       { "id": "rule15snack", "name": "Sugar, then a starchy snack", "params": { "gchal": "insulin", "beta": 0, "alpha": 0, "rescue": "snack" }, "ms": "The same low treated with fast sugar, then a slice of toast once he is back above 4.", "college": "The same hypoglycaemia treated with rapid-acting carbohydrate followed by longer-acting carbohydrate once glucose is above 4 mmol/L." },
       { "id": "glucagonshot", "name": "A severe hypo: glucagon injected", "params": { "gchal": "insulin", "dose": 20, "beta": 0, "alpha": 0, "rescue": "glucagon" }, "ms": "Twenty units of insulin and no food: he is too confused to swallow, so someone injects glucagon into his thigh.", "college": "A larger insulin dose takes glucose below 3 mmol/L with neuroglycopenia; 1 mg of intramuscular glucagon is given because oral carbohydrate is unsafe." },
@@ -1311,6 +1408,8 @@ canvas.trace{ display:block; width:100%; }
       "loopKfl": {"ms": "Potassium added to the drip: {kfl} mmol in each litre after the first. Insulin is about to push potassium into cells, so the blood needs topping up.", "college": "Potassium chloride {kfl} mmol/L in each litre after the first (JBDS: 40 mmol/L when K⁺ is 3.5–5.5, none above 5.5; the model gives the same to everyone)."},
       "loopDex": {"ms": "Sugar water into a vein, {dex} mL an hour, once the sugar is below 14 mmol/L. The insulin is still needed to stop the ketones, so sugar is given to stop it going too low.", "college": "10% glucose at {dex} mL/h once glucose falls below 14 mmol/L: ketones clear more slowly than glucose, so the insulin infusion continues and glucose is supplied to prevent hypoglycaemia."},
       "loopGchal": { "ms": "The glucose loop's disturbance is now: {gchal}.", "college": "Disturbance for the glucose loop: {gchal}." },
+      "loopExi": { "ms": "The exercise is now at {exi}% of VO₂max: harder exercise pulls more glucose into muscle and, above about 60%, makes adrenaline push the liver harder.", "college": "Exercise intensity {exi}% of VO₂max: contraction-mediated uptake scales with intensity, and catecholamine-driven hepatic glycogenolysis grows steeply above about 50–60%." },
+      "loopExprep": { "ms": "Before the exercise: {exprep}. This changes what reaches the loop, not the loop itself, so the loop gain is not measured.", "college": "Preparation for exercise ({exprep}): exogenous carbohydrate or a reduced insulin replacement, not the loop's own response, so the glucose loop's gain is not computed." },
       "loopRescue": { "ms": "You treated the hypo: {rescue}. This is sugar from outside, not the loop's own answer, so the loop gain is not measured while you treat.", "college": "Exogenous treatment of the hypoglycaemia ({rescue}): glucose appears from outside the loop, so the glucose loop's gain is not computed for this run." },
       "loopDose": { "ms": "{dose} units of insulin injected with nothing to eat: the disturbance now pushes glucose down, not up.", "college": "Exogenous rapid-acting insulin, {dose} U subcutaneously in the fasting state: a downward disturbance, so the loop's defending arm (glucagon) is what you are testing." },
       "loopAlpha": { "ms": "You changed the glucose loop's other control centre: the α-cells make {alpha}% of the normal glucagon, so less is there to raise glucose when it falls.", "college": "α-cell capacity at {alpha}%: glucagon is half of basal hepatic glucose output in this model and the first defence against hypoglycaemia, so fasting glucose falls a little and a fall is corrected more slowly." },
@@ -1326,7 +1425,7 @@ canvas.trace{ display:block; width:100%; }
       "loopSweat": { "ms": "You changed one of the temperature loop's effectors: sweating works at {sweat}% of normal.", "college": "Effector capacity: sweating at {sweat}% of normal (as in anhidrosis or some drugs)." },
       "pressureGlucose": { "ms": "Glucose above about 10 mmol/L spills into the urine ({urine} g over the five hours here) and drags water with it. Over days that shrinks the blood volume, so standing up tests this loop harder: try Fluid lost beforehand.", "college": "Glycosuria ({urine} g over five hours) brings an osmotic diuresis; over days that hypovolaemia loads the baroreflex, as Fluid lost beforehand shows." },
       "pressureHeat": { "ms": "With the skin's blood vessels wide open to lose heat ({vaso}% open at the end of the run), less blood waits in the centre. Standing still after a hot run is when people faint.", "college": "Cutaneous vasodilation ({vaso}% of maximum) diverts volume to the skin and lowers central blood volume, so the baroreflex starts from a weaker position: heat syncope after exercise in the heat." },
-      "glucoseExercise": { "ms": "Working muscles take up glucose without needing insulin, so a run helps the glucose loop.", "college": "Contraction moves GLUT4 to the muscle membrane independently of insulin, which is why exercise lowers glucose even in insulin resistance (not modelled in the drink test)." },
+      "glucoseExercise": { "ms": "Working muscles take up glucose without needing insulin, so a run helps the glucose loop. Try the glucose loop's own exercise challenge.", "college": "Contraction moves GLUT4 to the muscle membrane independently of insulin, which is why exercise lowers glucose even in insulin resistance (the glucose loop's exercise challenge models it; the drink test does not)." },
       "tempFluid": { "ms": "Short of {short} mL of fluid, the body saves water: it starts sweating at a higher temperature and sweats less ({swcap}% of the normal rate).", "college": "Hypohydration ({short} mL) raises the core temperature at which sweating and skin vasodilation begin and lowers sweating's sensitivity (to {swcap}% here), defending plasma volume at the cost of a hotter core (Sawka et al. 2012)." },
       "pressureHypo": { "ms": "Glucose fell to {nadir} mmol/L. The same adrenaline that tells the liver to release sugar speeds the heart, so a hypoglycaemia feels like a fright (not modelled in this loop).", "college": "Hypoglycaemia at {nadir} mmol/L recruits the sympathoadrenal response: tachycardia, a wider pulse pressure and tremor. The pressure loop here does not model it." },
       "sysKeto": { "ms": "Ketones reached {ket} mmol/L. The acid makes you breathe deep and fast (the lungs blowing off carbon dioxide), you feel sick and vomit, and the extra sugar in the urine drains water: the respiratory, digestive and urinary systems all feel it.", "college": "Ketonaemia of {ket} mmol/L: Kussmaul respiration compensates the metabolic acidosis, vomiting and the osmotic diuresis deplete water, sodium and potassium, and the potassium shifted out of cells by acidosis and the lack of insulin is lost in the urine." },
@@ -1449,6 +1548,8 @@ canvas.trace{ display:block; width:100%; }
  "ketoacids": {"def": "Acids (β-hydroxybutyrate, acetoacetate) the liver makes from fat when insulin is very low; they cause diabetic ketoacidosis.", "match": ["ketoacids", "ketones", "ketoacidosis"]},
  "β-hydroxybutyrate": {"def": "The main ketone in the blood, measured by finger-prick meters: about 0.1 mmol/L after a night's fast, above 3 mmol/L in diabetic ketoacidosis.", "match": ["β-hydroxybutyrate", "beta-hydroxybutyrate", "β-hydroxybutyric"]},
  "basal insulin": {"def": "The steady background insulin that keeps the liver from releasing too much glucose and fat from breaking down between meals; in type 1 diabetes it is replaced by a long-acting injection or a pump.", "match": ["basal insulin"]},
+ "VO₂max": {"def": "The maximum rate at which the body can take up and use oxygen; exercise intensity is often given as a share of it.", "match": ["VO₂max"]},
+ "GLUT4": {"def": "A glucose transporter in muscle and fat cells. Insulin or exercise moves it to the cell surface.", "match": ["GLUT4"]},
  "rule of 15": {"def": "Treating a hypoglycaemia with 15 g of fast-acting carbohydrate, then checking the glucose again 15 minutes later and repeating if it is still below 4 mmol/L.", "match": ["rule of 15", "\u201crule of 15\u201d"]},
  "glycogenolysis": {"def": "Breaking down glycogen, the liver's store of glucose, back into glucose and releasing it into the blood.", "match": ["glycogenolysis", "glycogen breakdown"]},
  "insulin pump": {"def": "A small device that drips fast-acting insulin under the skin through a thin tube all day, with extra doses for meals. If it stops, there is no long-acting insulin in reserve.", "match": ["insulin pump"]},
@@ -3447,11 +3548,11 @@ const sgn = x => x < 0 ? "−" + f1(-x) : f1(x);
 /* the reader's settings. The challenges (meal, chal, amb, work, wchal, achal, cchal) are the loops' disturbances:
    the healthy reference faces the same challenge, so the dashed lines show what a healthy
    loop does with it, and the ▲/▼ tags show only what the broken parts change. */
-const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, rescue: "none", beta: 100, sens: 100, alpha: 100, inc: 100, basal: 0, ivins: .1, fluid: 100, kfl: 40, dex: 125, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
+const DEFAULTS = { gchal: "drink", meal: 75, dose: 10, rescue: "none", exi: 60, exprep: "none", beta: 100, sens: 100, alpha: 100, inc: 100, basal: 0, ivins: .1, fluid: 100, kfl: 40, dex: 125, chal: "stand", reflex: 100, short: 0, amb: 22, work: 700, set: 37, sweat: 100,
   wchal: "water", adh: 100, renal: 100, thirst: 100, aldo: 100, ext: 0,
   achal: "acid", chemo: 100, lung: 100, akid: 100,
   cchal: "low", pth: 100, cset: 1.2, vitd: 75, ckid: 100 };
-const CHALLENGES = ["gchal", "meal", "dose", "chal", "amb", "work", "wchal", "achal", "cchal"];
+const CHALLENGES = ["gchal", "meal", "dose", "exi", "chal", "amb", "work", "wchal", "achal", "cchal"];
 const P = { ...DEFAULTS };
 const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k, p[k]])) });
 
@@ -3584,6 +3685,30 @@ const refOf = p => ({ ...DEFAULTS, ...Object.fromEntries(CHALLENGES.map(k => [k,
    3 mmol/L by 45 min, fading over an hour or two: textbook orders of
    magnitude (JBDS hypoglycaemia guidance; Cryer 2013). Hepatic glycogen is taken as unlimited,
    so the model does not show glucagon failing after a long fast, in liver disease or with alcohol.
+   Exercise (an hour from t = 0, after an overnight fast, at an intensity set in % of VO₂max):
+   intensity enters as e = %VO₂max ÷ 60. Contracting muscle takes up glucose without insulin
+   (GLUT4 moved to the membrane by Ca²⁺ and AMPK), rising with a lag of TE = 30 min because the
+   muscle burns its own glycogen first:
+   UEX · e · G/GB, with UEX = 1.3 mmol/min at 60%, so whole-body uptake is about two and a half
+   times resting (textbook: muscle uptake rises many-fold, whole-body Rd about 2–3× at moderate
+   intensity; Wasserman 2009). The islet is told ahead by sympathetic nerves: insulin secretion
+   × (1 − KSB·e), KSB = 0.6, and glucagon secretion × (1 + KSA·e), KSA = 0.8, so at 60% a
+   healthy person's insulin falls to about 40% and glucagon rises about 2.5-fold (a little more
+   than the 1.5–2-fold usually measured, to make up for the model's hormone lags), while glucose
+   dips by little more than half a millimole: the liver's output, freed by the fall in insulin
+   and driven by the glucagon, rises to match the muscles. Above about 50% of VO₂max adrenaline and noradrenaline add
+   glycogenolysis of their own, EGP0 · KCAT · ((%VO₂max − 50) ÷ 30)², KCAT = 3, small at 60% and
+   large at 85%, where the liver overshoots and glucose rises by more than a millimole (Marliss
+   and Vranic 2002). Muscle stays more sensitive to insulin afterwards: the insulin-dependent
+   uptake × (1 + KSX·A), where A follows e with a 30 min rise and a 6 h fall (KSX = 0.3; the real
+   effect lasts up to a day or two). With the loop cut, insulin, glucagon and the catecholamine term are all held, so only
+   the muscles' uptake is left. In type 1 diabetes the insulin is under the skin and cannot fall,
+   which is the whole story of hypoglycaemia in exercise (Riddell et al. 2017 consensus). Its two
+   remedies: a sports drink sipped through the hour (15 g at 0 and 30 min, absorbed like the
+   sugar above: 30 g in the hour, at the low end of the 30–60 g an hour guidelines give), or the pump's basal rate halved
+   from 90 min before the start until the end, the depot following the new rate with the
+   pump's 1 h time constant. Exercise speeding the absorption of insulin from under the skin,
+   lactate, muscle glycogen running out and the ketones' own use by muscle are left out.
    Values are typical and simplified for teaching.
    ========================================================================= */
 const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.5, XS: 8, K: 9, NH: 4, KI: .12, TX: 10,
@@ -3592,19 +3717,20 @@ const GL = { V: 13, GB: 5, IB: 60, NB: 15, EGP0: .82, UII: .46, UID: .4, KMB: 2.
   TB: 60, XL: .22, TH: 180, KB0: .1, UM: 1.2 / 60, KU: 2, KR: .05 / 60, AR: 1 / 3, NKX: 3,
   TPRE: 1440, WT: 70, VW: 1 / 400, WG: 8, WEX: 180, KBR: .5, TZ: 480, K0: 4.2, KDEF: .003, TK: 30, DMIN: .8397, DA: .4303, KXK: .5937, KOSM: .006,
   KU0: .06, KSL: 1.5, KUR: .06, DEXG: 14, KRES: .6, PHRES: 7.3, BAS1: .8,
-  TRT: 4, RCHK: 15, SUG: 15, TAUS: 8, SNK: 20, TAUSN: 45, SEV: 3, GGN: 2850, TAUG: 10, GLIN: 3, GPH: 3, GK: 10 };
+  TRT: 4, RCHK: 15, SUG: 15, TAUS: 8, SNK: 20, TAUSN: 45, SEV: 3, GGN: 2850, TAUG: 10, GLIN: 3, GPH: 3, GK: 10,
+  EXD: 60, EXR: 60, UEX: 1.3, TE: 30, KSB: .6, KSA: .8, KSX: .3, TAXU: 30, TAXD: 360, KCAT: 3, CAT0: 50, CAT1: 30, PRE: 90, LOW: .5, DRK: [0, 30] };
 const hill = G => Math.pow(G, GL.NH) / (Math.pow(G, GL.NH) + Math.pow(GL.K, GL.NH));
 const HB = hill(GL.GB);                                                                  /* the basal point of the β-cell curve */
 const SMAX = GL.IB * GL.KI / HB;
 GL.RA0 = 75 / 180 * 1000 * GL.F * (1 / (GL.TAU * Math.E));                               /* the 75 g drink's peak appearance rate */
 const incSig = ra => (1 + GL.KS) * (ra / GL.RA0) / (ra / GL.RA0 + GL.KS);                /* the incretin signal, saturating in it */
-const GLAB = { drink: "A glucose drink", iv: "The same glucose into a vein", insulin: "An insulin injection, no food", pump: "The insulin pump stops", treat: "Treating ketoacidosis" };
+const GLAB = { exercise: "An hour's exercise, no food", drink: "A glucose drink", iv: "The same glucose into a vein", insulin: "An insulin injection, no food", pump: "The insulin pump stops", treat: "Treating ketoacidosis" };
 const RLAB = { none: "No treatment for the hypo", sugar: "15 g of sugar for the hypo", snack: "Sugar for the hypo, then a snack", glucagon: "Glucagon injected for a severe hypo" };
 const gam = (t, tau) => t > 0 ? t / (tau * tau) * Math.exp(-t / tau) : 0;                  /* a gamma curve with area 1, peaking at tau */
 const alphaG = G => GL.AMIN + (1 - GL.AMIN) / (1 + Math.pow(G / GL.KA, GL.NA));          /* glucose switches the α-cell off */
 const alphaI = X => (1 + GL.AI) / (1 + GL.AI * Math.min(X, GL.XM));                      /* insulin's brake on it, saturating */
 const NMAX = GL.NB * GL.KN / (alphaG(GL.GB) * alphaI(1));
-const gNoun = k => k === "insulin" ? "injection" : k === "iv" ? "infusion" : k === "pump" ? "pump stop" : k === "treat" ? "treatment" : "drink";
+const gNoun = k => k === "exercise" ? "exercise" : k === "insulin" ? "injection" : k === "iv" ? "infusion" : k === "pump" ? "pump stop" : k === "treat" ? "treatment" : "drink";
 const gT1 = k => k === "pump" || k === "treat" ? GL.T1P : GL.T1;                         /* a day for the pump and the treatment, 5 h otherwise */
 const gDay = k => k === "pump" || k === "treat";                                         /* the challenges with water and potassium */
 const lipo = X => 1 / (1 + Math.pow(Math.max(0, X) / GL.XL, 2));                          /* insulin's brake on fat breakdown */
@@ -3621,6 +3747,9 @@ const gluPh = n => n > GL.GLIN ? GL.EGP0 * GL.GPH * (1 - Math.exp(-(n - GL.GLIN)
 const kDist = X => GL.DMIN + GL.DA / (1 + Math.max(0, X) / GL.KXK);
 const BAGS = [60, 120, 120, 240, 240, 360];                                               /* minutes for each litre of saline (JBDS) */
 const fluidAt = (t, share) => { let a = 0; for (const d of BAGS){ if (t < a + d) return share / d; a += d; } return 0; };
+/* exercise: means over its second half hour (mmol/min), and insulin then as a share of fasting */
+const exMeans = (pts, i0) => { const a = pts.filter(o => o.t >= 30 && o.t <= 60), m = k => a.reduce((s, o) => s + o[k], 0) / a.length;
+  return { hgo: m("egp"), mus: m("mus"), insEx: m("I") / i0, gEx: Math.min(...pts.filter(o => o.t >= 0 && o.t <= 60).map(o => o.G)), gExMax: Math.max(...pts.filter(o => o.t >= 0 && o.t <= 60).map(o => o.G)) }; };
 /* after the last dose of a treatment: the lowest glucose then, to show a hypo coming back */
 const lowAfter = (pts, ...doses) => { const d = doses.flat(); if (!d.length) return null; const t0 = Math.max(...d) + 30, a = pts.filter(o => o.t >= t0); return a.length ? Math.min(...a.map(o => o.G)) : null; };
 function gluRun(p, open){
@@ -3628,22 +3757,32 @@ function gluRun(p, open){
   const bas = (p.basal || 0) * GL.UNIT * GL.FI / GL.VI / 60;
   let G = GL.GB, I = GL.IB, X = 1, N = GL.NB, NX = GL.NB, H = ketoT(1, 1), B = GL.KB0, urine = 0, Ifast = 0, Nfast = 0, iauc = 0;
   let Z = 0, K = GL.K0, W = 0, Def = 0, fg = 1;
-  const step = (ra, inj, gut, fix, dry, fl, kin, nbm, gin = 0) => {
+  /* exercise: Ee the intensity reached (× 60% of VO₂max), A the muscles' extra insulin sensitivity,
+     and the last step's hepatic output and muscle uptake (mmol/min), for the readouts */
+  let Ee = 0, A = 0, egpNow = GL.EGP0, musNow = GL.UID;
+  const step = (ra, inj, gut, fix, dry, fl, kin, nbm, gin = 0, ex = 0) => {
+    Ee += dt * (ex - Ee) / GL.TE;
+    A += dt * (Ee - A) / (Ee > A ? GL.TAXU : GL.TAXD);
     const m = GL.M0 + (1 - GL.M0) * Math.min(1.5, inc * gut * incSig(ra)), d = hill(G) - HB;
-    const sec = fix ? Math.max(0, Ifast * GL.KI - bas) : beta * SMAX * (HB + (d > 0 ? d * m : d));
+    /* sympathetic nerves hold insulin back and push glucagon out as soon as exercise starts (feedforward) */
+    const sec = fix ? Math.max(0, Ifast * GL.KI - bas) : beta * SMAX * (HB + (d > 0 ? d * m : d)) * Math.max(0, 1 - GL.KSB * Ee);
     I += dt * (sec - GL.KI * I + inj);
     X += dt * (I / GL.IB - X) / GL.TX;
-    N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X)) + gin - GL.KN * N);
+    N += dt * ((fix ? Nfast * GL.KN : alpha * NMAX * alphaG(G) * alphaI(X) * (1 + GL.KSA * Ee)) + gin - GL.KN * N);
     NX += dt * (N - NX) / GL.TN;
     fg = clamp(1 - Math.max(0, W) / GL.WG, .3, 1);
     const ren = G > GL.THR ? GL.GFR * fg * (G - GL.THR) : 0;
     const cr = fix ? 0 : GL.CR * clamp((GL.CR1 - G) / (GL.CR1 - GL.CR0));
     if (dry) Z += dt * (Math.max(0, B - 1) - Z) / GL.TZ;
     const rs = sens / (1 + Z / GL.KBR);
-    const egp = GL.EGP0 * (2 / (1 + rs * X) + cr) * gluFac(NX / GL.NB) + gluPh(NX / GL.NB);
+    /* hard exercise: adrenaline and noradrenaline break down liver glycogen on top (held with the loop cut) */
+    const cat = fix ? 0 : GL.KCAT * Math.pow(clamp((Ee * GL.EXR - GL.CAT0) / GL.CAT1, 0, 1.5), 2);
+    const egp = GL.EGP0 * ((2 / (1 + rs * X) + cr) * gluFac(NX / GL.NB) + cat) + gluPh(NX / GL.NB);
     const uii = GL.UII * (G / (G + GL.KMB)) / (GL.GB / (GL.GB + GL.KMB));
-    const uid = GL.UID * rs * (G / GL.GB) * X * (1 + 1 / GL.XS) / (1 + X / GL.XS);
-    G = Math.max(.5, G + dt * (egp + ra - uii - uid - ren) / GL.V);
+    const uid = GL.UID * rs * (1 + GL.KSX * A) * (G / GL.GB) * X * (1 + 1 / GL.XS) / (1 + X / GL.XS);
+    const uex = GL.UEX * Ee * G / GL.GB;                                     /* contraction moves GLUT4 without insulin */
+    egpNow = egp; musNow = uid + uex;
+    G = Math.max(.5, G + dt * (egp + ra - uii - uid - uex - ren) / GL.V);
     H += dt * (ketoT(X, NX / GL.NB) - H) / GL.TH;
     B = Math.max(0, B + dt * (GL.PK * H - GL.UM * B / (B + GL.KU) - GL.KR * B * fg));
     if (dry){
@@ -3658,12 +3797,16 @@ function gluRun(p, open){
   const fast = G, kfast = B; Ifast = I; Nfast = N;
   const chal = p.gchal, shot = chal === "insulin", treat = chal === "treat", pump = chal === "pump" || treat, gut = chal === "drink" ? 1 : 0, T1 = treat || chal === "pump" ? GL.T1P : GL.T1;
   const stop = treat ? -GL.TPRE : 0;
-  const D = (shot || pump ? 0 : p.meal) / 180 * 1000, dose = shot ? p.dose : 0, pts = [];
+  const exer = chal === "exercise", prep = exer ? p.exprep || "none" : "none";
+  const D = (shot || pump || exer ? 0 : p.meal) / 180 * 1000, dose = shot ? p.dose : 0, pts = [];
   let low = 0, on = false, dex = false, back = null, k0 = K, b0 = B, w0 = 0, res = null;
   /* treating the hypo (the injection only): the times of each sugar, snack and glucagon dose */
   const rescue = shot ? p.rescue || "none" : "none", sugars = [], snacks = [], gcgs = [];
   let lastSug = null;
-  for (let t = treat ? stop : GL.T0; t <= T1 + 1e-9; t += dt){
+  /* exercise: the sports drink's sips, and the pump's basal reaching the blood through its depot */
+  const drinks = prep === "drink" ? GL.DRK.slice() : [];
+  let bIn = bas;
+  for (let t = treat ? stop : exer ? -GL.PRE : GL.T0; t <= T1 + 1e-9; t += dt){
     if (treat && Math.abs(t) < 1e-9){ on = B >= 3; k0 = K; b0 = B; w0 = W; }
     if (on && res != null && back == null && t >= res + 60){ on = false; dex = false; back = t; }
     if (on && G < GL.DEXG) dex = true;
@@ -3676,16 +3819,18 @@ function gluRun(p, open){
     const ra = (!shot && !pump && t > 0 ? D * GL.F * (t / (GL.TAU * GL.TAU)) * Math.exp(-t / GL.TAU) : 0)
       + (dex ? p.dex * .1 / 180 * 1000 / 60 : 0)
       + sugars.reduce((a, s) => a + GL.SUG / 180 * 1000 * GL.F * gam(t - s, GL.TAUS), 0)
-      + snacks.reduce((a, s) => a + GL.SNK / 180 * 1000 * GL.F * gam(t - s, GL.TAUSN), 0);
+      + snacks.reduce((a, s) => a + GL.SNK / 180 * 1000 * GL.F * gam(t - s, GL.TAUSN), 0)
+      + drinks.reduce((a, s) => a + GL.SUG / 180 * 1000 * GL.F * gam(t - s, GL.TAUS), 0);
+    if (exer) bIn += dt * (bas * (prep === "lower" && t >= -GL.PRE && t < GL.EXD ? GL.LOW : 1) - bIn) / GL.TB;
     const gin = gcgs.length ? GL.GGN * gam(t - gcgs[0], GL.TAUG) : 0;
     const inj = (shot && t > 0 ? dose * GL.UNIT * GL.FI / GL.VI * (t / (GL.TAUI * GL.TAUI)) * Math.exp(-t / GL.TAUI) : 0)
-      + (pump && t > stop ? bas * Math.exp(-(t - stop) / GL.TB) : bas)
+      + (pump && t > stop ? bas * Math.exp(-(t - stop) / GL.TB) : exer ? bIn : bas)
       + (on ? p.ivins * GL.WT * GL.UNIT / GL.VI / 60 : 0)
       + (back != null ? (p.basal || GL.BAS1) * GL.UNIT * GL.FI / GL.VI / 60 * (1 - Math.exp(-(t - back) / GL.TB)) : 0);
     const fl = on ? fluidAt(t, p.fluid / 100) + (dex ? p.dex / 6e4 : 0) : 0, kin = on && t >= 60 ? fluidAt(t, p.fluid / 100) * p.kfl : 0;
-    if (t >= GL.T0 - 1e-9 && Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0){ const hc = bicOf(B), ph = ketoPh(hc); pts.push({ t: Math.round(t), G, I, X, N, B, hc, ph, K, W, gfr: fg });
+    if (t >= GL.T0 - 1e-9 && Math.abs(t - Math.round(t)) < 1e-9 && Math.round(t) % 2 === 0){ const hc = bicOf(B), ph = ketoPh(hc); pts.push({ t: Math.round(t), G, I, X, N, B, hc, ph, K, W, gfr: fg, egp: egpNow, mus: musNow });
       if (on && t >= 0 && res == null && B < GL.KRES && ph > GL.PHRES) res = Math.round(t); }
-    const ren = step(ra, inj, sugars.length ? 1 : gut, open, pump && t >= stop, fl, kin, on, gin);
+    const ren = step(ra, inj, sugars.length || drinks.length ? 1 : gut, open, pump && t >= stop, fl, kin, on, gin, exer && t >= 0 && t < GL.EXD ? p.exi / GL.EXR : 0);
     if (t >= 0){ urine += ren * dt; if (G < GL.HYPO) low += dt; if (t <= GL.T1) iauc += (I - Ifast) * dt; }
   }
   const at = m => pts.find(o => o.t === m) || pts[pts.length - 1];
@@ -3695,7 +3840,9 @@ function gluRun(p, open){
     kmax: Math.max(...pts.map(o => o.B)), hcmin: Math.min(...pts.map(o => o.hc)), phmin: Math.min(...pts.map(o => o.ph)),
     ipk: Math.max(...pts.map(o => o.I)), npk: Math.max(...pts.map(o => o.N)), urine: urine * .18,
     klo: Math.min(...pts.map(o => o.K)), khi: Math.max(...pts.map(o => o.K)), wmax: Math.max(...pts.map(o => o.W)), gfrmin: Math.min(...pts.map(o => o.gfr)), on: treat && b0 >= 3, back, res, k0, b0, w0, def: Def,
-    rescue, sugars, snacks, gcgs, glo: lowAfter(pts, sugars, snacks, gcgs) };
+    rescue, sugars, snacks, gcgs, glo: lowAfter(pts, sugars, snacks, gcgs),
+    /* exercise: the liver's output and the muscles' uptake over the last half of the hour, and how far insulin fell */
+    prep, drinks, ...(exer ? exMeans(pts, Ifast) : {}) };
 }
 
 /* =========================================================================
@@ -4038,10 +4185,11 @@ function recompute(){
   Sim.t = tRun(P); Sim.t0 = tRun(R); Sim.tO = tRun(P, true);
   /* the glucose loop's gain on the challenge's own direction: the peak after a drink,
      the nadir after an injection, each against the same run with the loop cut */
-  const gErr = (r, k) => k === "insulin" ? r.nadir - r.fast : r.peak - r.fast;
+  /* exercise pushes glucose down, and adrenaline can push it up: the larger excursion during the hour */
+  const gErr = (r, k) => k === "insulin" ? r.nadir - r.fast : k === "exercise" ? (r.fast - r.gEx > r.gExMax - r.fast ? r.gEx - r.fast : r.gExMax - r.fast) : r.peak - r.fast;
   /* a stopped pump removes a replacement for the loop, not a disturbance it can answer, and a
      treatment replaces the loop: no gain */
-  const gOn = P.gchal === "insulin" ? P.dose > 0 && P.rescue === "none" : gDay(P.gchal) ? false : P.meal > 0;
+  const gOn = P.gchal === "insulin" ? P.dose > 0 && P.rescue === "none" : P.gchal === "exercise" ? P.exprep === "none" : gDay(P.gchal) ? false : P.meal > 0;
   Sim.gGain = gOn ? gainOf(gErr(Sim.gO, P.gchal), gErr(Sim.g, P.gchal)) : null;
   Sim.gGain0 = gOn ? gainOf(gErr(gluRun(R, true), P.gchal), gErr(Sim.g0, P.gchal)) : null;
   Sim.bGain = gainOf(Sim.bO.map1 - Sim.bO.base.map, Sim.b.map1 - Sim.b.base.map);
@@ -4256,15 +4404,17 @@ function drawGlu(){
   const ket = Math.max(1, Math.ceil(Math.max(g.kmax, g0.kmax) / 2) * 2);   /* even, so the middle tick is a whole number */
   const ser = (pts, k) => pts.map(o => [o.t, o[k]]);
   const pump = P.gchal === "pump", treat = P.gchal === "treat", day = gDay(P.gchal), T1 = gT1(P.gchal);
-  const on = shot ? P.dose > 0 : pump ? P.basal > 0 : treat ? g.on : P.meal > 0;
+  const exer = P.gchal === "exercise";
+  const on = shot ? P.dose > 0 : exer ? true : pump ? P.basal > 0 : treat ? g.on : P.meal > 0;
   const kHi = Math.max(6, Math.ceil(Math.max(g.khi, g0.khi)));
   chart(gC, {
-    x: { min: GL.T0, max: T1, ticks: day ? [0, 240, 480, 720, 960, 1200, 1440] : [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : pump ? "stop" : treat ? "start" : gNoun(P.gchal), label: `hours after the ${gNoun(P.gchal)}${treat ? " starts" : ""}` },
+    x: { min: GL.T0, max: T1, ticks: day ? [0, 240, 480, 720, 960, 1200, 1440] : [0, 60, 120, 180, 240, 300], fmt: t => t ? `${t / 60} h` : pump ? "stop" : treat || exer ? "start" : gNoun(P.gchal), label: `hours after the ${gNoun(P.gchal)}${treat || exer ? " starts" : ""}` },
     marks: shot && g.rescue !== "none" ? [
       ...g.sugars.map((t, i) => ({ x: t, label: i ? "" : `${GL.SUG} g sugar`, col: "--glu" })),
       ...g.snacks.map((t, i) => ({ x: t, label: i ? "" : "snack", col: "--ket" })),
-      ...g.gcgs.map(t => ({ x: t, label: "glucagon", col: "--gcg" }))] : null,
-    mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : pump ? `pump stops (${f1(P.basal)} U/h)` : treat ? `insulin ${f1(P.ivins * GL.WT)} U/h, saline, K⁺` : P.gchal === "iv" ? `${P.meal} g glucose, in a vein` : `${P.meal} g glucose` } : null, head,
+      ...g.gcgs.map(t => ({ x: t, label: "glucagon", col: "--gcg" }))]
+      : exer ? [{ x: GL.EXD, label: "stop", col: "--line-strong" }, ...g.drinks.map((t, i) => ({ x: t, label: i === g.drinks.length - 1 ? `${GL.SUG} g drinks` : "", col: "--glu" }))] : null,
+    mark: on ? { x: 0, label: shot ? `${P.dose} U insulin` : exer ? `exercise, ${P.exi}% of VO₂max${g.prep === "lower" ? " (pump halved from −90 min)" : ""}` : pump ? `pump stops (${f1(P.basal)} U/h)` : treat ? `insulin ${f1(P.ivins * GL.WT)} U/h, saline, K⁺` : P.gchal === "iv" ? `${P.meal} g glucose, in a vein` : `${P.meal} g glucose` } : null, head,
     panels: [
       { h: 1.4, min: 0, max: top, unit: "Glucose (mmol/L)", ticks: [0, 4, 8, 12, 16, 20, 24, 28, 32].filter(t => t <= top),
         lines: [treat ? { y: GL.DEXG, col: "--line-strong", label: "14 · glucose drip below" } : { y: 11.1, col: "--warn", label: "11.1 · diabetes at 2 h" }, { y: GL.HYPO, col: "--warn", label: "3.9 · hypoglycaemia" }],
@@ -4439,10 +4589,13 @@ const loopLab = $("#loopLab");
 loopLab.addEventListener("click", () => { V.labels = !V.labels; loopLab.setAttribute("aria-pressed", String(V.labels)); loopFig.classList.toggle("hide-labels", !V.labels); });
 
 const S = {};
-const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["iv", "The same, in a vein"], ["insulin", "An insulin injection"], ["pump", "The pump stops"], ["treat", "Treat the ketoacidosis"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
+const gSeg = O.choice($("#gSeg"), { label: "The challenge", options: [["drink", "A glucose drink"], ["iv", "The same, in a vein"], ["insulin", "An insulin injection"], ["exercise", "An hour's exercise"], ["pump", "The pump stops"], ["treat", "Treat the ketoacidosis"]], value: P.gchal, onChange: v => { P.gchal = v; changed(); } });
+const XLAB = { none: "Nothing done before the exercise", drink: "A sports drink through the exercise", lower: "The pump's basal halved for the exercise" };
+const xSeg = O.choice($("#gExSeg"), { label: "Before the exercise", options: [["none", "Nothing"], ["drink", "A sports drink"], ["lower", "Pump turned down"]], value: P.exprep, onChange: v => { P.exprep = v; changed(); } });
 const rSeg = O.choice($("#gResSeg"), { label: "Treat the hypo", options: [["none", "Nothing"], ["sugar", "15 g of sugar"], ["snack", "Sugar, then a snack"], ["glucagon", "Glucagon injected"]], value: P.rescue, onChange: v => { P.rescue = v; changed(); } });
 S.meal = slider($("#gluSliders"), { id: "gMeal", label: "Glucose drink", min: 0, max: 150, step: 5, value: P.meal, ends: ["None", "150 g"] });
 S.dose = slider($("#gluSliders"), { id: "gDose", label: "Insulin injected, with no food", min: 0, max: 30, step: 1, value: P.dose, ends: ["None", "30 units"] });
+S.exi = slider($("#gluSliders"), { id: "gExi", label: "How hard, as a share of VO₂max", min: 30, max: 85, step: 5, value: P.exi, ends: ["A walk (30%)", "Hard (85%)"] });
 S.inc = slider($("#gluSliders"), { id: "gInc", label: "Incretin effect from the gut", min: 0, max: 150, step: 10, value: P.inc, ends: ["None", "Half again"] });
 S.beta = slider($("#gluSliders"), { id: "gBeta", label: "Insulin the β-cells can make", min: 0, max: 150, step: 10, value: P.beta, ends: ["None (type 1)", "Half again"] });
 S.alpha = slider($("#gluSliders"), { id: "gAlpha", label: "Glucagon the α-cells can make", min: 0, max: 150, step: 10, value: P.alpha, ends: ["None", "Half again"] });
@@ -4479,7 +4632,7 @@ for (const [k, s] of Object.entries(S)) s.addEventListener("input", () => { P[k]
 const OUT = {
   basal: v => v ? f1(v) + " U/h" : "none",
   ivins: v => v ? `${v.toFixed(2)} U/kg/h (${f1(v * GL.WT)} U/h)` : "none", fluid: v => v ? v + "%" : "none", kfl: v => v ? v + " mmol/L" : "none", dex: v => v ? v + " mL/h" : "none",
-  meal: v => v ? v + " g" : "none", dose: v => v ? v + " U" : "none", inc: v => v + "%", beta: v => v + "%", alpha: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
+  exi: v => v + "% of VO₂max", meal: v => v ? v + " g" : "none", dose: v => v ? v + " U" : "none", inc: v => v + "%", beta: v => v + "%", alpha: v => v + "%", sens: v => v + "%", reflex: v => v ? v + "%" : "cut", short: v => v ? (v / 1000).toFixed(1) + " L" : "none",
   amb: v => v + " °C", work: v => v ? v + " W" : "rest", set: v => f1(v) + " °C", sweat: v => v + "%",
   adh: v => v + "%", renal: v => v + "%", thirst: v => v + "%", aldo: v => v + "%", ext: v => v ? v + " pg/mL" : "none",
   chemo: v => v + "%", lung: v => v + "%", akid: v => v + "%",
@@ -4488,18 +4641,21 @@ const OUT = {
 function syncUI(){
   for (const [k, s] of Object.entries(S)){ s.value = P[k]; $("#" + s.id + "-o").textContent = OUT[k](P[k]); }
   /* only the slider the chosen glucose challenge uses */
-  S.meal.closest(".sl").hidden = P.gchal === "insulin" || gDay(P.gchal);
+  S.meal.closest(".sl").hidden = P.gchal === "insulin" || P.gchal === "exercise" || gDay(P.gchal);
+  S.exi.closest(".sl").hidden = P.gchal !== "exercise";
+  $("#gExLine").hidden = P.gchal !== "exercise";
   for (const k of ["ivins", "fluid", "kfl", "dex"]) S[k].closest(".sl").hidden = P.gchal !== "treat";
   S.dose.closest(".sl").hidden = P.gchal !== "insulin";
   S.inc.closest(".sl").hidden = P.gchal !== "drink";   /* nothing comes through the gut in the other two */
   $(`label[for="gMeal"]`).firstChild.nodeValue = P.gchal === "iv" ? "Glucose into a vein" : "Glucose drink";
   $("#gResLine").hidden = P.gchal !== "insulin";    /* only the injection makes a hypo to treat */
-  gSeg.set(P.gchal); rSeg.set(P.rescue); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
+  gSeg.set(P.gchal); rSeg.set(P.rescue); xSeg.set(P.exprep); chalSeg.set(P.chal); wSeg.set(P.wchal); aSeg.set(P.achal); cSeg.set(P.cchal); loopSeg.set(V.ex);
 }
 readouts("#gluRO", [["gFast", "Fasting glucose"], ["gPeak", "Peak glucose"], ["g2h", "Glucose at 2 h"], ["gNadir", "Lowest glucose"], ["gLow", "Time below 3.9"],
   ["gIns", "Peak insulin"], ["gIauc", "Insulin over 5 h"], ["gGcg", "Peak glucagon"], ["gEnd", "Glucose at 5 h"], ["gUrine", "Glucose in urine"],
   ["gKet", "Highest ketones"], ["gBic", "Lowest bicarbonate"], ["gPh", "Lowest pH"],
   ["gDoses", "Treatments given"], ["gGlo", "Lowest after treating"],
+  ["gHgo", "Liver's output, exercising"], ["gMus", "Muscle uptake, exercising"], ["gInsEx", "Insulin, exercising"],
   ["gWat", "Most water lost"], ["gGfr", "Lowest GFR"], ["gKhi", "Highest potassium"], ["gKlo", "Lowest potassium"], ["gRes", "Ketoacidosis resolved"], ["gGain", "Loop gain"]]);
 readouts("#bpRO", [["pBase", "Pressure lying down"], ["pMin", "Lowest pressure"], ["p1", "Pressure at 1 min"], ["pHr", "Heart rate at 1 min"], ["pSv", "Stroke volume, 1 min"], ["pGain", "Loop gain"]]);
 readouts("#wRO", [["wNa0", "Sodium before"], ["wNa8", "Sodium 8 h on"], ["wAdh", "ADH 2 h on"], ["wUosm", "Urine 2 h on"], ["wUrine", "Urine passed"], ["wDrunk", "Water drunk"], ["wPv", "Plasma volume, 8 h"], ["wGain", "Loop gain"]]);
@@ -4532,6 +4688,11 @@ function renderAll(){
     ro("gDoses", String(n), n === 1 ? "dose" : "doses", D(n, 0));
     ro("gGlo", g.glo == null ? "–" : f1(g.glo), g.glo == null ? "" : "mmol/L", "");
   } else for (const k of ["gDoses", "gGlo"]) ro(k, "–", "");
+  /* in exercise: what the liver puts out and the muscles take up over its second half hour, and insulin then */
+  if (P.gchal === "exercise"){
+    ro("gHgo", f1(g.hgo), "mmol/min", D(g.hgo, g0.hgo, 1)); ro("gMus", f1(g.mus), "mmol/min", D(g.mus, g0.mus, 1));
+    ro("gInsEx", f0(100 * g.insEx), "% of fasting", D(100 * g.insEx, 100 * g0.insEx));
+  } else for (const k of ["gHgo", "gMus", "gInsEx"]) ro(k, "–", "");
   ro("gGain", Sim.gGain == null ? "–" : sgn(Sim.gGain), "", Sim.gGain != null && Sim.gGain0 != null ? D(Sim.gGain, Sim.gGain0, 1) : "");
   /* water and potassium are followed only where a day passes (the pump and the treatment) */
   if (gDay(P.gchal)){
@@ -4546,7 +4707,7 @@ function renderAll(){
   ro("tSweat", f1(t.end.sw * 3.6 / 2430), "L/h", D(t.end.sw * 3.6 / 2430, t0.end.sw * 3.6 / 2430, 1)); ro("tShiv", f0(t.shMax), "W", D(t.shMax, t0.shMax));
   ro("tSkin", f0(100 * t.end.vaso), "%", D(100 * t.end.vaso, 100 * t0.end.vaso)); ro("tGain", Sim.tGain == null ? "–" : sgn(Sim.tGain), "", Sim.tGain != null && Sim.tGain0 != null ? D(Sim.tGain, Sim.tGain0, 1) : "");
   O.setStat("glu2h", f1(g.g2), D(g.g2, g0.g2, 1) ? `healthy ${f1(g0.g2)}`
-    : P.gchal === "insulin" ? `${P.dose} U of insulin` : P.gchal === "pump" ? "pump stopped" : P.gchal === "treat" ? "2 h into treatment" : `${P.meal} g ${gNoun(P.gchal)}`);
+    : P.gchal === "insulin" ? `${P.dose} U of insulin` : P.gchal === "exercise" ? `an hour at ${P.exi}% of VO₂max` : P.gchal === "pump" ? "pump stopped" : P.gchal === "treat" ? "2 h into treatment" : `${P.meal} g ${gNoun(P.gchal)}`);
   O.setStat("map1", f0(b.map1), D(b.map1, b0.map1) ? `healthy ${f0(b0.map1)}` : P.chal === "stand" ? "after standing" : "after a litre lost");
   O.setStat("core1", f1(t.end.T), D(t.end.T, t0.end.T, 1) ? `healthy ${f1(t0.end.T)}` : P.work ? "in the run" : "at rest");
   const w = Sim.w, w0 = Sim.w0;
@@ -4558,7 +4719,7 @@ function renderAll(){
   O.setStat("na8", f0(w.end.na), D(w.end.na, w0.end.na) ? `healthy ${f0(w0.end.na)}` : WLAB[P.wchal].toLowerCase());
   /* messages */
   /* the 2-hour cut-offs are defined for the oral test, so they are not applied to an infusion */
-  const gm = [], shot = P.gchal === "insulin", oral = P.gchal === "drink", pump = P.gchal === "pump", treat = P.gchal === "treat";
+  const gm = [], shot = P.gchal === "insulin", oral = P.gchal === "drink", pump = P.gchal === "pump", treat = P.gchal === "treat", exer = P.gchal === "exercise";
   if (g.fast >= 7 || (oral && g.g2 >= 11.1)) gm.push(alertBox("warn", "gDm"));
   else if (!shot){ if (g.fast >= 6.1) gm.push(alertBox("warn", "gIfg")); if (oral && g.g2 >= 7.8) gm.push(alertBox("warn", "gIgt")); }
   if (g.nadir < 3) gm.push(alertBox("warn", "gSevere", { nadir: f1(g.nadir) }));
@@ -4566,8 +4727,8 @@ function renderAll(){
   if (Sim.gOral) gm.push(alertBox("", "gIv", { ipk: f0(g.ipk), oipk: f0(Sim.gOral.ipk), pct: f0(100 * (1 - g.ipk / Sim.gOral.ipk)), g2: f1(g.g2), og2: f1(Sim.gOral.g2) }));
   if (P.gchal === "drink" && P.meal > 0 && P.inc < 100) gm.push(alertBox("warn", "gIncLow", { inc: P.inc, g2: f1(g.g2) }));
   else if (P.gchal === "drink" && P.meal > 0 && P.inc > 100) gm.push(alertBox("", "gIncHigh", { inc: P.inc }));
-  /* injected glucagon is not the loop answering, so neither message applies to it */
-  if (g.gcgs.length){}
+  /* injected glucagon is not the loop answering, so neither message applies to it; exercise has its own */
+  if (g.gcgs.length || exer){}
   else if (g.nadir < GL.HYPO && g.npk < 1.25 * g.nbase) gm.push(alertBox("warn", "gCounter"));
   else if (g.nadir < GL.HYPO) gm.push(alertBox("ok", "gRescue", { gcg: f1(g.npk / g.nbase), end: f1(g.end) }));
   /* what the treatment did: sugar alone wears off, a snack holds, glucagon buys a little time */
@@ -4576,6 +4737,16 @@ function renderAll(){
     gm.push(alertBox(g.snacks.length ? "ok" : "warn", g.snacks.length ? "gSnack" : "gSugar", v));
   }
   if (shot && g.gcgs.length) gm.push(alertBox("ok", "gGlucagon", { glo: g.glo == null ? "–" : f1(g.glo) }));
+  /* exercise: insulin that cannot fall (it is under the skin), a liver that keeps up, or adrenaline overshooting */
+  if (exer){
+    const v = { ins: f0(100 * g.insEx), hgo: f1(g.hgo), mus: f1(g.mus), gex: f1(g.gEx), gmax: f1(g.gExMax), exi: P.exi, nadir: f1(g.nadir) };
+    if (g.insEx > .8 && g.gEx < g.fast - .5) gm.push(alertBox("warn", "gExStuck", v));
+    else if (g.prep !== "none"){}
+    else if (g.gExMax > g.fast + 1) gm.push(alertBox("", "gExRise", v));
+    else if (g.gEx > GL.HYPO) gm.push(alertBox("ok", "gExHeld", v));
+    if (g.prep === "drink") gm.push(alertBox(g.nadir < GL.HYPO ? "warn" : "ok", "gExDrink", v));
+    if (g.prep === "lower") gm.push(alertBox(P.basal > 0 ? (g.nadir < GL.HYPO ? "warn" : "ok") : "", P.basal > 0 ? "gExLower" : "gExNoPump", v));
+  }
   /* ketoacidosis as JBDS defines it: ketones of 3 mmol/L or more with bicarbonate below 15 (or pH below 7.3) */
   if (g.kmax >= 3 && (g.hcmin < 15 || g.phmin < 7.3)) gm.push(alertBox("warn", "gDka", { ket: f1(g.kmax), bic: f0(g.hcmin), ph: g.phmin.toFixed(2) }));
   else if (g.kmax >= 1.5) gm.push(alertBox("warn", "gKetosis", { ket: f1(g.kmax) }));
@@ -4589,7 +4760,7 @@ function renderAll(){
   if (gDay(P.gchal) && g.klo < 3.5) gm.push(alertBox("warn", "gHypoK", { klo: f1(g.klo) }));
   if (gDay(P.gchal) && g.khi > 5.5 && g.klo >= 3.5) gm.push(alertBox("", "gHighK", { khi: f1(g.khi) }));
   if (gDay(P.gchal) && g.wmax >= 2) gm.push(alertBox("warn", "gDry", { wat: f1(g.wmax), gfr: f0(100 * g.gfrmin) }));
-  if (!gm.length && !gDay(P.gchal) && (shot ? P.dose > 0 : P.meal >= 50)) gm.push(alertBox("ok", "gNormal"));
+  if (!gm.length && !gDay(P.gchal) && !exer && (shot ? P.dose > 0 : P.meal >= 50)) gm.push(alertBox("ok", "gNormal"));
   if (g.urine >= 1) gm.push(alertBox("warn", "gUrine"));
   putHTML($("#gluMsg"), gm.join(""));
   const bm = [];
@@ -4654,7 +4825,7 @@ function renderAll(){
    ========================================================================= */
 const LABEL = {
   gchal: () => GLAB[P.gchal], meal: () => P.meal ? `${P.meal} g glucose drink` : "No glucose drink", dose: () => P.dose ? `${P.dose} U of insulin injected` : "No insulin injected",
-  rescue: () => RLAB[P.rescue], inc: () => P.inc ? `Incretin effect ${P.inc}%` : "No incretin effect", basal: () => `Basal insulin ${f1(P.basal)} U/h from a pump`,
+  rescue: () => RLAB[P.rescue], exi: () => `Exercise at ${P.exi}% of VO₂max`, exprep: () => XLAB[P.exprep], inc: () => P.inc ? `Incretin effect ${P.inc}%` : "No incretin effect", basal: () => `Basal insulin ${f1(P.basal)} U/h from a pump`,
   ivins: () => P.ivins ? `Insulin into a vein ${P.ivins.toFixed(2)} U/kg/h` : "No insulin into a vein", fluid: () => P.fluid ? `Saline ${P.fluid}% of the regimen` : "No saline",
   kfl: () => P.kfl ? `Potassium ${P.kfl} mmol/L in the drip` : "No potassium in the drip", dex: () => P.dex ? `10% glucose ${P.dex} mL/h below 14` : "No glucose drip", beta: () => `Insulin secretion ${P.beta}%`, alpha: () => P.alpha ? `Glucagon secretion ${P.alpha}%` : "No glucagon", sens: () => `Insulin sensitivity ${P.sens}%`,
   chal: () => "Lose a litre of blood", reflex: () => P.reflex ? `Baroreflex ${P.reflex}%` : "Baroreflex cut", short: () => `${(P.short / 1000).toFixed(1)} L of fluid lost`,
@@ -4665,13 +4836,14 @@ const LABEL = {
   cchal: () => CLAB[P.cchal], pth: () => P.pth ? `PTH secretion ${P.pth}%` : "No PTH (no parathyroids)", cset: () => `Parathyroid set point ${P.cset.toFixed(2)} mmol/L`,
   vitd: () => `Vitamin D ${P.vitd} nmol/L`, ckid: () => `Kidney function ${P.ckid}%`
 };
-const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", rescue: "glucose", inc: "glucose", basal: "glucose", ivins: "glucose", fluid: "glucose", kfl: "glucose", dex: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
+const SECTION = { gchal: "glucose", meal: "glucose", dose: "glucose", rescue: "glucose", exi: "glucose", exprep: "glucose", inc: "glucose", basal: "glucose", ivins: "glucose", fluid: "glucose", kfl: "glucose", dex: "glucose", beta: "glucose", alpha: "glucose", sens: "glucose", chal: "pressure", reflex: "pressure", short: "pressure", amb: "temperature", work: "temperature", set: "temperature", sweat: "temperature",
   wchal: "water", adh: "water", renal: "water", thirst: "water", aldo: "water", ext: "water", achal: "ph", chemo: "ph", lung: "ph", akid: "ph",
   cchal: "calcium", pth: "calcium", cset: "calcium", vitd: "calcium", ckid: "calcium" };
 const isChanged = k => P[k] !== DEFAULTS[k];
 function noteVars(){
   const g = Sim.g;
-  return { meal: P.meal, dose: P.dose, alpha: P.alpha, rescue: RLAB[P.rescue].toLowerCase(), sug: GL.SUG,
+  return { meal: P.meal, dose: P.dose, alpha: P.alpha, rescue: RLAB[P.rescue].toLowerCase(), sug: GL.SUG, exi: P.exi, exprep: XLAB[P.exprep].toLowerCase(),
+    exnadir: g.gEx == null ? "–" : f1(g.gEx), exins: g.insEx == null ? "–" : f0(100 * g.insEx),
     doses: g.sugars.length + g.snacks.length + g.gcgs.length, sugars: g.sugars.length, glo: g.glo == null ? "–" : f1(g.glo), inc: P.inc, basal: f1(P.basal),
     ivins: P.ivins.toFixed(2), ivu: f1(P.ivins * GL.WT), fluid: P.fluid, kfl: P.kfl, dex: P.dex, khi: f1(g.khi), klo: f1(g.klo), wat: f1(Math.max(0, g.wmax)), gfr: f0(100 * g.gfrmin),
     res: g.res == null ? "–" : f1(g.res / 60), ketend: f1(g.pts[g.pts.length - 1].B), ket: f1(Sim.g.kmax), kfast: f1(Sim.g.kfast), gchal: GLAB[P.gchal].toLowerCase(), nadir: f1(Sim.g.nadir), gcg: f1(Sim.g.npk / Sim.g.nbase), beta: P.beta, sens: P.sens, reflex: P.reflex, short: P.short, amb: P.amb, work: P.work, set: f1(P.set), sweat: P.sweat,
@@ -4695,7 +4867,7 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "loop"){
-      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("rescue", "loopRescue"); N("inc", "loopInc"); N("basal", "loopBasal"); N("ivins", "loopIvins"); N("fluid", "loopFluid"); N("kfl", "loopKfl"); N("dex", "loopDex"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
+      N("gchal", "loopGchal"); N("meal", "loopMeal"); N("dose", "loopDose"); N("rescue", "loopRescue"); N("exi", "loopExi"); N("exprep", "loopExprep"); N("inc", "loopInc"); N("basal", "loopBasal"); N("ivins", "loopIvins"); N("fluid", "loopFluid"); N("kfl", "loopKfl"); N("dex", "loopDex"); N("beta", "loopBeta"); N("alpha", "loopAlpha"); N("sens", "loopSens"); N("chal", "loopChal"); N("reflex", "loopReflex");
       N("short", "loopShort"); N("amb", "loopAmb"); N("work", "loopWork"); N("set", "loopSet"); N("sweat", "loopSweat");
       N("wchal", "loopWchal"); N("adh", "loopAdh"); N("renal", "loopRenal"); N("thirst", "loopThirst"); N("aldo", "loopAldo"); N("ext", "loopExt");
       N("achal", "loopAchal"); N("chemo", "loopChemo"); N("lung", "loopLung"); N("akid", "loopAkid");
@@ -4739,7 +4911,8 @@ O.alter({
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 10) / 10; };
     num("meal", 0, 150, 5); num("dose", 0, 30, 1); num("inc", 0, 150, 10); num("basal", 0, 1.5, .1); num("fluid", 0, 150, 25); num("kfl", 0, 40, 10); num("dex", 0, 250, 25);
     { const x = parseFloat(Q.get("ivins")); if (Number.isFinite(x)) P.ivins = Math.round(clamp(x, 0, .2) * 20) / 20; } num("beta", 0, 150, 10); num("alpha", 0, 150, 10); num("sens", 20, 150, 10);
-    if (["iv", "insulin", "pump", "treat"].includes(Q.get("gchal"))) P.gchal = Q.get("gchal");
+    if (["iv", "insulin", "exercise", "pump", "treat"].includes(Q.get("gchal"))) P.gchal = Q.get("gchal");
+    num("exi", 30, 85, 5); if (["drink", "lower"].includes(Q.get("exprep"))) P.exprep = Q.get("exprep");
     if (["sugar", "snack", "glucagon"].includes(Q.get("rescue"))) P.rescue = Q.get("rescue"); num("reflex", 0, 150, 10); num("short", 0, 3000, 250);
     num("amb", -5, 45, 1); num("work", 0, 1000, 50); num("set", 36, 40, .1); num("sweat", 0, 100, 10);
     if (Q.get("chal") === "bleed") P.chal = "bleed";
@@ -4761,11 +4934,13 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
 O.exportData(() => {
   const { g, g0, gO, b, b0, bO, t, t0, tO, w, w0, wO, a, a0, aO, c, c0, cO } = Sim;
   return [
-    { name: P.gchal === "insulin" ? "Insulin injection" : P.gchal === "iv" ? "Intravenous glucose" : P.gchal === "pump" ? "Insulin pump stopped" : P.gchal === "treat" ? "Ketoacidosis treated" : "Glucose tolerance test",
-      columns: [`Minutes after the ${gNoun(P.gchal)}${P.gchal === "treat" ? " starts" : ""}`, "Glucose (mmol/L)", "Insulin (pmol/L)", "Glucagon (pmol/L)", "β-hydroxybutyrate (mmol/L)", "Bicarbonate (mmol/L)", "pH", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Healthy glucagon (pmol/L)", "Healthy β-hydroxybutyrate (mmol/L)", "Glucose with the loop cut (mmol/L)",
-        ...(gDay(P.gchal) ? ["Potassium (mmol/L)", "Water lost (L)", "GFR (% of normal)", "Healthy potassium (mmol/L)"] : [])],
+    { name: P.gchal === "insulin" ? "Insulin injection" : P.gchal === "exercise" ? "An hour's exercise" : P.gchal === "iv" ? "Intravenous glucose" : P.gchal === "pump" ? "Insulin pump stopped" : P.gchal === "treat" ? "Ketoacidosis treated" : "Glucose tolerance test",
+      columns: [`Minutes after the ${gNoun(P.gchal)}${P.gchal === "treat" || P.gchal === "exercise" ? " starts" : ""}`, "Glucose (mmol/L)", "Insulin (pmol/L)", "Glucagon (pmol/L)", "β-hydroxybutyrate (mmol/L)", "Bicarbonate (mmol/L)", "pH", "Healthy glucose (mmol/L)", "Healthy insulin (pmol/L)", "Healthy glucagon (pmol/L)", "Healthy β-hydroxybutyrate (mmol/L)", "Glucose with the loop cut (mmol/L)",
+        ...(gDay(P.gchal) ? ["Potassium (mmol/L)", "Water lost (L)", "GFR (% of normal)", "Healthy potassium (mmol/L)"] : []),
+        ...(P.gchal === "exercise" ? ["Liver's glucose output (mmol/min)", "Muscle and fat glucose uptake (mmol/min)", "Healthy liver's glucose output (mmol/min)"] : [])],
       rows: g.pts.filter(o => o.t % 10 === 0).map(o => { const r = g0.pts.find(x => x.t === o.t), q = gO.pts.find(x => x.t === o.t); return [o.t, f1(o.G), f0(o.I), f1(o.N), o.B.toFixed(2), f1(o.hc), o.ph.toFixed(2), f1(r.G), f0(r.I), f1(r.N), r.B.toFixed(2), f1(q.G),
-        ...(gDay(P.gchal) ? [o.K.toFixed(2), o.W.toFixed(2), f0(100 * o.gfr), r.K.toFixed(2)] : [])]; }) },
+        ...(gDay(P.gchal) ? [o.K.toFixed(2), o.W.toFixed(2), f0(100 * o.gfr), r.K.toFixed(2)] : []),
+        ...(P.gchal === "exercise" ? [o.egp.toFixed(2), o.mus.toFixed(2), r.egp.toFixed(2)] : [])]; }) },
     { name: "Standing up or bleeding", columns: ["Seconds", "Mean arterial pressure (mmHg)", "Heart rate (bpm)", "Stroke volume (mL)", "Healthy mean arterial pressure (mmHg)", "Healthy heart rate (bpm)", "Mean arterial pressure with the reflex cut (mmHg)"],
       rows: b.pts.filter((o, i) => i % 5 === 0).map((o, i) => { const r = b0.pts[i * 5], q = bO.pts[i * 5]; return [f0(o.t), f0(o.map), f0(o.hr), f0(o.sv), f0(r.map), f0(r.hr), f0(q.map)]; }) },
     { name: "Core temperature", columns: ["Minutes", "Core temperature (°C)", "Set point (°C)", "Sweating (W)", "Shivering (W)", "Skin blood flow (% of maximum)", "Healthy core temperature (°C)", "Core temperature with the loop cut (°C)"],
@@ -4778,7 +4953,7 @@ O.exportData(() => {
       rows: c.pts.filter(o => o.t % 2 === 0).map(o => { const r = c0.pts.find(x => x.t === o.t), q = cO.pts.find(x => x.t === o.t); return [o.t, o.Ca.toFixed(3), o.pth.toFixed(2), f0(o.D), f1(100 * o.fa), o.absn.toFixed(2), o.bone.toFixed(2), o.urine.toFixed(2), r.Ca.toFixed(3), q.Ca.toFixed(3)]; }) }
   ];
 });
-O.exportLengths(() => [{ id: "glu", label: P.gchal === "insulin" ? "The insulin injection replayed" : P.gchal === "pump" ? "The day after the pump stops replayed" : P.gchal === "treat" ? "The day of treatment replayed" : P.gchal === "iv" ? "The infusion replayed" : "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
+O.exportLengths(() => [{ id: "glu", label: P.gchal === "insulin" ? "The insulin injection replayed" : P.gchal === "exercise" ? "The hour's exercise replayed" : P.gchal === "pump" ? "The day after the pump stops replayed" : P.gchal === "treat" ? "The day of treatment replayed" : P.gchal === "iv" ? "The infusion replayed" : "The glucose test replayed", seconds: PLAY_S.g }, { id: "bp", label: "Standing up replayed", seconds: PLAY_S.b }, { id: "temp", label: "The hour replayed", seconds: PLAY_S.t }, { id: "water", label: "The water challenge replayed", seconds: PLAY_S.w }, { id: "ph", label: "The four days of pH replayed", seconds: PLAY_S.a }, { id: "calcium", label: "The four days of calcium replayed", seconds: PLAY_S.c }]);
 
 /* =========================================================================
    LOOP
@@ -4800,7 +4975,7 @@ O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); }
 
 recompute(); buildLoop(); buildMinis(); syncUI(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildLoop(); buildMinis(); miniAt(); dirty(); }));
-window.__homeo = { P, Sim, gluRun, bpRun, tRun, wRun, WB, aRun, AB, cRun, CA, DEFAULTS }; /* for debugging in the console */
+window.__homeo = { P, Sim, GL, gluRun, bpRun, tRun, wRun, WB, aRun, AB, cRun, CA, DEFAULTS }; /* for debugging in the console */
 O.start();
 renderAll(); drawGlu(); drawBp(); drawT(); drawW(); drawA(); drawC();
 })();

@@ -345,7 +345,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1357 | 2026-11-29 | #55 |
+| 2 ✅ | Heart | 1357 | 2026-12-09 | #55 |
 | 3 ✅ | Lungs | 968 | 2026-12-02 | |
 | 4 ✅ | Kidneys | 1110 | 2026-11-21 | #21 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
@@ -372,8 +372,8 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,474 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-08 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 432 verified, 10 failed, 235 partial | 2026-12-08 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,484 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-09 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 442 verified, 10 failed, 243 partial | 2026-12-09 |
 | 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,620 citations removed | 2026-12-08 |
 
 ## First steps

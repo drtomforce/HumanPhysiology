@@ -12,6 +12,9 @@
        suppressed by it; 10 units of insulin given fasting bring a hypoglycaemia that
        glucagon (up about half again) corrects by five hours, and with the α-cells silent
        the nadir is lower, the time below 3.9 mmol/L longer and glucose still low at 5 h;
+       treating that hypoglycaemia: 15 g of sugar is worth about 2 mmol/L within 20 minutes
+       but wears off and has to be repeated four times, a starchy snack after it cuts that to
+       twice, and 1 mg of injected glucagon is worth 2-3 mmol/L within half an hour;
        the same glucose into a vein releases a third less insulin than the drink and peaks
        higher, the incretin slider at 0% gives exactly the intravenous answer, and turning
        it up above normal lowers the peak;
@@ -114,7 +117,12 @@ for (const scheme of ["light", "dark"]){
   /* the models, read straight from the page's own functions */
   const m = await page.evaluate(() => {
     const { gluRun, bpRun, tRun, DEFAULTS: D } = window.__homeo;
-    const g = p => { const r = gluRun({ ...D, ...p }); return { kfast: r.kfast, kmax: r.kmax, hcmin: r.hcmin, phmin: r.phmin, k5: r.pts.find(o => o.t === 300).B, k12: (r.pts.find(o => o.t === 720) || {}).B, kpost: Math.min(...r.pts.filter(o => o.t > 0).map(o => o.B)), on: r.on, res: r.res, klo: r.klo, khi: r.khi, wmax: r.wmax, gfrmin: r.gfrmin, b0: r.b0, k0: r.k0, wend: r.pts[r.pts.length - 1].W, kend: r.pts[r.pts.length - 1].B, g1: (r.pts.find(o => o.t === 60) || {}).G, fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, iauc: r.iauc, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase }; };
+    const g = p => { const r = gluRun({ ...D, ...p }); return { kfast: r.kfast, kmax: r.kmax, hcmin: r.hcmin, phmin: r.phmin, k5: r.pts.find(o => o.t === 300).B, k12: (r.pts.find(o => o.t === 720) || {}).B, kpost: Math.min(...r.pts.filter(o => o.t > 0).map(o => o.B)), on: r.on, res: r.res, klo: r.klo, khi: r.khi, wmax: r.wmax, gfrmin: r.gfrmin, b0: r.b0, k0: r.k0, wend: r.pts[r.pts.length - 1].W, kend: r.pts[r.pts.length - 1].B, g1: (r.pts.find(o => o.t === 60) || {}).G, fast: r.fast, peak: r.peak, g2: r.g2, ipk: r.ipk, iauc: r.iauc, urine: r.urine, nadir: r.nadir, low: r.low, end: r.end, npk: r.npk, nbase: r.nbase,
+      doses: r.sugars.length + r.snacks.length + r.gcgs.length, sugars: r.sugars.length, snacks: r.snacks.length, gcgs: r.gcgs.length, glo: r.glo,
+      first: r.sugars[0] ?? r.gcgs[0] ?? null }; };
+    /* what one dose is worth: the treated run against the same run untreated, dose by dose */
+    const gWorth = (p, win) => { const a = gluRun({ ...D, ...p }), b = gluRun({ ...D, ...p, rescue: "none" }), t0 = a.sugars[0] ?? a.gcgs[0];
+      return Math.max(...a.pts.filter(o => o.t >= t0 && o.t <= t0 + win).map(o => o.G - b.pts.find(x => x.t === o.t).G)); };
     const b = p => { const r = bpRun({ ...D, ...p }); return { base: r.base.map, baseHr: r.base.hr, map1: r.map1, hr1: r.hr1, min: r.min }; };
     const t = p => { const r = tRun({ ...D, ...p }); return { end: r.end.T, peak: r.peak, sw: r.end.sw * 3.6 / 2430, sh: r.shMax, vaso: r.end.vaso }; };
     const { wRun, WB } = window.__homeo;
@@ -125,6 +133,10 @@ for (const scheme of ["light", "dark"]){
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
       gIns: g({ gchal: "insulin" }), gNoA: g({ gchal: "insulin", beta: 0, alpha: 0 }), gNone: g({ gchal: "insulin", dose: 0 }),
+      wSug: gWorth({ gchal: "insulin", beta: 0, alpha: 0, rescue: "sugar" }, 20), wGcg: gWorth({ gchal: "insulin", dose: 20, beta: 0, alpha: 0, rescue: "glucagon" }, 30),
+      gSug: g({ gchal: "insulin", beta: 0, alpha: 0, rescue: "sugar" }), gSnk: g({ gchal: "insulin", beta: 0, alpha: 0, rescue: "snack" }),
+      gGcg: g({ gchal: "insulin", dose: 20, beta: 0, alpha: 0, rescue: "glucagon" }), gNoRes: g({ gchal: "insulin", dose: 20, beta: 0, alpha: 0 }),
+      gDrinkRes: g({ rescue: "sugar" }),
       gIv: g({ gchal: "iv" }), gNoInc: g({ inc: 0 }), gHiInc: g({ inc: 150 }),
       gPump: g({ gchal: "pump", beta: 0, basal: .6 }), gPumpH: g({ gchal: "pump" }), gT1b: g({ beta: 0, basal: .6 }),
       gTx: g({ gchal: "treat", beta: 0, basal: .6 }), gTxNoK: g({ gchal: "treat", beta: 0, basal: .6, kfl: 0 }), gTxNoIns: g({ gchal: "treat", beta: 0, basal: .6, ivins: 0 }),
@@ -136,7 +148,7 @@ for (const scheme of ["light", "dark"]){
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -147,6 +159,17 @@ for (const scheme of ["light", "dark"]){
     `10 U of insulin fasting: glucose ${gIns.nadir.toFixed(1)} mmol/L at worst, glucagon up to ${gIns.npk.toFixed(1)} pmol/L, back to ${gIns.end.toFixed(1)} by 5 h`, `insulin injection: ${JSON.stringify(gIns)}`);
   check(gNoA.nadir < gIns.nadir - .8 && gNoA.low > gIns.low && gNoA.end < gIns.end - .8 && gNoA.npk < .01,
     `no glucagon: nadir ${gNoA.nadir.toFixed(1)} mmol/L, ${Math.round(gNoA.low)} min below 3.9 (against ${Math.round(gIns.low)}), still ${gNoA.end.toFixed(1)} at 5 h`, `no counter-regulation: ${JSON.stringify(gNoA)}`);
+  check(wSug > 1.5 && wSug < 3 && gSug.nadir > gNoA.nadir + 1.5 && gSug.low < .3 * gNoA.low && gSug.sugars >= 3 && gSug.glo < 6.5,
+    `15 g of sugar for the hypo: worth ${wSug.toFixed(1)} mmol/L within 20 min, nadir ${gSug.nadir.toFixed(1)} against ${gNoA.nadir.toFixed(1)}, ${Math.round(gSug.low)} min below 3.9 against ${Math.round(gNoA.low)}, and it comes back ${gSug.sugars} times`,
+    `sugar for the hypo: ${JSON.stringify({ gSug, gNoA })}`);
+  check(gSnk.snacks >= 1 && gSnk.sugars <= gSug.sugars - 2 && gSnk.nadir >= gSug.nadir - .05 && gSnk.low <= gSug.low,
+    `sugar then a snack: fast sugar needed ${gSnk.sugars} times against ${gSug.sugars} with sugar alone, ${gSnk.snacks} snacks, nadir ${gSnk.nadir.toFixed(1)} mmol/L`,
+    `sugar then a snack: ${JSON.stringify({ gSnk, gSug })}`);
+  check(gGcg.gcgs === 1 && wGcg > 2 && wGcg < 5 && gGcg.npk > 300 && gGcg.npk < 700 && gGcg.nadir > gNoRes.nadir + .3 && gNoRes.gcgs === 0,
+    `1 mg of glucagon injected: glucagon ${Math.round(gGcg.npk)} pmol/L, glucose worth ${wGcg.toFixed(1)} mmol/L within half an hour, nadir ${gGcg.nadir.toFixed(1)} against ${gNoRes.nadir.toFixed(1)} untreated`,
+    `injected glucagon: ${JSON.stringify({ gGcg, gNoRes })}`);
+  check(gDrinkRes.doses === 0 && Math.abs(gDrinkRes.peak - gH.peak) < .01,
+    "a treatment only reaches the injection: the glucose drink is unchanged", `the treatment leaked into another challenge: ${JSON.stringify(gDrinkRes)}`);
   check(gIv.ipk < .75 * gH.ipk && gIv.iauc < gH.iauc && gIv.peak > gH.peak + .8 && gIv.g2 >= 7.8 && gIv.g2 < 11.1 && Math.abs(gIv.fast - gH.fast) < .05,
     `the same glucose in a vein: peak insulin ${Math.round(gIv.ipk)} against ${Math.round(gH.ipk)} pmol/L, glucose ${gIv.peak.toFixed(1)} against ${gH.peak.toFixed(1)}, 2 h ${gIv.g2.toFixed(1)} mmol/L`, `intravenous glucose: ${JSON.stringify(gIv)}`);
   check(Math.abs(gNoInc.ipk - gIv.ipk) < 1 && Math.abs(gNoInc.g2 - gIv.g2) < .02 && gHiInc.ipk > gH.ipk && gHiInc.peak < gH.peak,

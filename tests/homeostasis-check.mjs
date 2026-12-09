@@ -45,7 +45,10 @@
        settles with a high PaCO₂, bicarbonate up about 0.4 mmol/L per mmHg and pH just
        below 7.40; kidney disease settles with low bicarbonate and recovers more slowly;
        4,000 m gives PaCO₂ about 31–35 mmHg, PaO₂ about 38–48 mmHg and a mild alkalaemia that
-       the kidneys correct as bicarbonate falls;
+       the kidneys correct as bicarbonate falls; a day of vomiting raises bicarbonate above
+       30 and pH above 7.45 with PaCO₂ rising towards 0.7 mmHg per mmol/L, and the alkalosis
+       is still there on day 3 while the chloride deficit lasts; saline after it brings pH
+       back below 7.43 by day 3 with the kidneys excreting bicarbonate;
      - the calcium loop: ionised calcium near 1.20 mmol/L with PTH near 3.4 pmol/L and
        calcitriol near 100 pmol/L; four days of a low-calcium diet keep calcium within
        1.10–1.30 while PTH rises, urine calcium falls and calcitriol and absorption rise,
@@ -117,7 +120,7 @@ for (const scheme of ["light", "dark"]){
     const { wRun, WB } = window.__homeo;
     const { aRun, cRun } = window.__homeo;
     const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
-    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)) }; };
+    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000 }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
@@ -129,11 +132,11 @@ for (const scheme of ["light", "dark"]){
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
-      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }),
+      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }),
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -185,6 +188,11 @@ for (const scheme of ["light", "dark"]){
   check(aCkd.b.B < 22 && aCkd.b.ph < 7.4 && aCkd.three.ph < aH.three.ph - .04, `kidney disease: HCO₃⁻ ${aCkd.b.B.toFixed(1)} before, pH ${aCkd.three.ph.toFixed(2)} on day 3 (healthy ${aH.three.ph.toFixed(2)})`, `CKD: ${JSON.stringify(aCkd)}`);
   check(aAlt.one.P > 30 && aAlt.one.P < 35 && aAlt.one.po2 > 38 && aAlt.one.po2 < 48 && aAlt.max > 7.43 && aAlt.three.B < aAlt.b.B - 2 && aAlt.three.ph < aAlt.max,
     `4,000 m: PaCO₂ ${aAlt.one.P.toFixed(0)}, PaO₂ ${aAlt.one.po2.toFixed(0)} mmHg at 24 h, pH ${aAlt.max.toFixed(2)} at most, HCO₃⁻ ${aAlt.three.B.toFixed(1)} by day 3`, `altitude: ${JSON.stringify(aAlt)}`);
+  const vComp = (aVom.one.P - aVom.b.P) / (aVom.one.B - aVom.b.B);
+  check(aVom.one.B > 30 && aVom.max > 7.45 && vComp > .3 && vComp < .9 && aVom.three.ph > 7.45 && aVom.three.B > 29 && aVom.three.Cl > 300,
+    `a day of vomiting: HCO₃⁻ ${aVom.one.B.toFixed(1)}, pH ${aVom.max.toFixed(2)} at most, PaCO₂ +${vComp.toFixed(2)} mmHg per mmol/L; day 3 pH ${aVom.three.ph.toFixed(2)} with ${Math.round(aVom.three.Cl)} mmol of chloride missing`, `vomiting: ${JSON.stringify(aVom)}`);
+  check(aSal.three.ph < 7.43 && aSal.three.B < aVom.three.B - 3 && aSal.three.Cl === 0 && aSal.Rmin < 0,
+    `vomiting, then saline: day 3 pH ${aSal.three.ph.toFixed(2)}, HCO₃⁻ ${aSal.three.B.toFixed(1)}, bicarbonate excreted (${Math.round(aSal.Rmin)} mmol/day at most)`, `saline: ${JSON.stringify(aSal)}`);
 
   check(Math.abs(cH.b.Ca - 1.2) < .01 && Math.abs(cH.b.pth - 3.4) < .2 && Math.abs(cH.b.D - 100) < 3 && Math.abs(cH.b.fa - .35) < .01,
     `calcium at rest: ${cH.b.Ca.toFixed(2)} mmol/L ionised, PTH ${cH.b.pth.toFixed(1)} pmol/L, calcitriol ${Math.round(cH.b.D)} pmol/L, ${Math.round(cH.b.fa * 100)}% absorbed`, `calcium at rest: ${JSON.stringify(cH.b)}`);
@@ -229,10 +237,12 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`the water challenge "${v}" registered ${n} changes, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
-  await page.click(`#aSeg [data-v="alt"]`); await page.waitForTimeout(80);
-  const na = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
-  if (na !== 1) fail(`the pH challenge "alt" registered ${na} changes, not 1`);
-  await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  for (const v of ["vomit", "saline", "alt"]){
+    await page.click(`#aSeg [data-v="${v}"]`); await page.waitForTimeout(80);
+    const na = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
+    if (na !== 1) fail(`the pH challenge "${v}" registered ${na} changes, not 1`);
+    await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
+  }
   await page.click(`#cSeg [data-v="edta"]`); await page.waitForTimeout(80);
   const nc = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
   if (nc !== 1) fail(`the calcium challenge "edta" registered ${nc} changes, not 1`);

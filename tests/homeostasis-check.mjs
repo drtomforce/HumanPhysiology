@@ -77,7 +77,9 @@
        deficiency and kidney disease raise PTH with calcium only a little low; a raised
        parathyroid set point gives high calcium with PTH not suppressed; a low albumin lowers
        total calcium with ionised calcium and PTH unchanged, and overbreathing lowers ionised
-       calcium for its two hours while PTH rises;
+       calcium for its two hours while PTH rises; a tumour making PTHrP raises ionised calcium to
+       1.4–1.7 mmol/L (total about 3) by day 3 with PTH suppressed below 1.6 pmol/L, calcitriol
+       lower than before and urine calcium above 7.5 mmol/day, and higher still with the loop cut;
      - each loop's gain is negative and smaller when a part is weakened;
      - every control registers exactly one change, and "Reset all" returns to healthy;
      - the reading levels and the parts of the day switch without errors;
@@ -167,10 +169,11 @@ for (const scheme of ["light", "dark"]){
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wPp: w({ habit: 10, wchal: "ddavp" }), wFlood: w({ habit: 16 }), wLoss: w({ wchal: "loss" }),
       aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }), aKeto: a({ achal: "keto" }),
       aSed: a({ achal: "sedate" }), aSedCut: a({ achal: "sedate" }, true), aSedCopd: a({ achal: "sedate", lung: 35 }),
-      cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
+      cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" }),
+      cHhm: c({ cchal: "pthrp" }), cHhmCut: c({ cchal: "pthrp" }, true)
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, aKeto, aSed, aSedCut, aSedCopd, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, aKeto, aSed, aSedCut, aSedCopd, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk, cHhm, cHhmCut } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -299,6 +302,8 @@ for (const scheme of ["light", "dark"]){
     `low albumin: total calcium ${cAlb.b.tot.toFixed(2)} mmol/L with ionised ${cAlb.b.Ca.toFixed(2)} and PTH ${cAlb.b.pth.toFixed(1)} unchanged`, `low albumin: ${JSON.stringify(cAlb.b)}`);
   check(cAlk.min < 1.13 && cAlk.min > 1.05 && cAlk.pmax > 2 * cH.b.pth && Math.abs(cAlk.one.Ca - 1.2) < .02,
     `overbreathing: ionised calcium ${cAlk.min.toFixed(2)} at lowest at an unchanged total, PTH up to ${cAlk.pmax.toFixed(1)}, ${cAlk.one.Ca.toFixed(2)} a day later`, `overbreathing: ${JSON.stringify(cAlk)}`);
+  check(cHhm.three.Ca > 1.4 && cHhm.three.Ca < 1.7 && cHhm.three.tot > 2.8 && cHhm.three.pth < 1.6 && cHhm.three.D < .8 * cHhm.b.D && cHhm.three.u > 7.5 && cHhmCut.three.Ca > cHhm.three.Ca + .1,
+    `PTHrP: calcium ${cHhm.three.Ca.toFixed(2)} (total ${cHhm.three.tot.toFixed(2)}) by day 3 with PTH ${cHhm.three.pth.toFixed(1)} pmol/L, calcitriol ${Math.round(cHhm.three.D)}, urine ${cHhm.three.u.toFixed(1)} mmol/day; loop cut ${cHhmCut.three.Ca.toFixed(2)}`, `PTHrP: ${JSON.stringify(cHhm)}`);
   check(cPhpt.b.Ca > 1.32 && cPhpt.b.pth > cH.b.pth && cPhpt.b.D > cH.b.D, `primary hyperparathyroidism: calcium ${cPhpt.b.Ca.toFixed(2)} with PTH ${cPhpt.b.pth.toFixed(1)} pmol/L, not suppressed`, `PHPT: ${JSON.stringify(cPhpt.b)}`);
 
   /* the gains on the page */

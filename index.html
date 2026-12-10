@@ -353,7 +353,10 @@ button{ font:inherit; color:inherit; }
 .hs-dot{ width:22px; height:22px; border-radius:50%; position:relative; flex:none; background:var(--surface); box-shadow:0 0 0 1.5px var(--ink) inset; }
 .hs-dot::after{ content:""; position:absolute; inset:6px; border-radius:50%; background:var(--ink); transition:inset .2s; }
 .hs:hover .hs-dot::after, .hs:focus-visible .hs-dot::after{ inset:4px; }
-.hs-label{ font-size:12.5px; font-weight:500; background:var(--surface); padding:3px 9px; border-radius:6px; box-shadow:0 0 0 1px var(--line); white-space:nowrap; }
+.hs-label{ font-size:12.5px; font-weight:500; background:var(--surface); padding:3px 9px; border-radius:6px; box-shadow:0 0 0 1px var(--line); white-space:nowrap; opacity:0; visibility:hidden; transition:opacity .15s, visibility .15s; }
+/* the names show only on hover or keyboard focus, so the figure stays uncluttered */
+.hs:hover, .hs:focus-visible{ z-index:1; }
+.hs:hover .hs-label, .hs:focus-visible .hs-label{ opacity:1; visibility:visible; }
 .hs.flip{ flex-direction:row-reverse; transform:translate(calc(-100% + 11px),-11px); }
 
 /* ---------- Vitals ---------- */

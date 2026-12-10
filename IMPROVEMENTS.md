@@ -11,7 +11,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 | Organs on the body (close-up + phase text) | 17: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels, reproductive organs | Bladder, spinal cord ([3](#3-new-organs-for-the-body)) |
 | Organ deep-dive pages (`organs/<id>.html`) | 17: every organ above | Any new organs |
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
-| Journeys ("follow a …") | 10: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle | [4.3](#43-new-journeys-on-the-body) |
+| Journeys ("follow a …") | 11: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle, calcium (an ion and vitamin D) | [4.3](#43-new-journeys-on-the-body) |
 | Prediction questions | 74: three on each deep-dive page (five on the spleen), twenty-one on the homeostasis page, with the hub | Three on each new page |
 | Changes across pages | 41 links from one page's scenario to the same condition on another | The conditions in [1.11](#111-carrying-conditions-across-pages) with nothing to set yet |
 | Cross-organ explorations (`explore/<id>.html`) | 1: homeostasis loops (glucose, blood pressure, temperature, water and salt, pH, calcium) | The open items on that page, and the rest of [4.2](#42-cross-organ-explorations) |
@@ -116,7 +116,6 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 - Not drawn: abdominal wall, hip flexors, scapulae, hands and feet, cartilage, tibialis anterior.
 
 ### 2.3 Skin
-- Sunlight → vitamin D as a journey (skin → liver → kidney → gut, linking to bones).
 - "Follow the heat" is the run only: heat at rest, a hot humid day, and other sweat sites are not built; the ride doesn't drive the sweat or skin flow it shows.
 - The heat-flow rules don't show heat stored early in the run or lost after it; running `thermo()` over the day would fix this.
 - Goosebumps only in the early morning; shivering and cold or hot days need body-view scenarios.
@@ -217,10 +216,9 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 - **Pharmacology**: one drug followed through absorption, first pass, distribution, effect and clearance, with a plasma-concentration curve and dosing intervals.
 
 ### 4.3 New journeys on the body
-- Sunlight → vitamin D (see 2.3).
 - Follow a drug (see Pharmacology in 4.2).
-- Follow a calcium ion: gut → blood → bone, controlled by PTH and vitamin D, with the kidney deciding what to keep.
 - Follow a platelet to a cut: injury → plug → clot → repair.
+- Simplified: the calcium rides read no calcium, PTH or vitamin D channels (the body has none) and change nothing on it; the ion reaches bone after one lap and its years there are one stop; vitamin D is always made in midday summer sun, whatever the season.
 
 ---
 

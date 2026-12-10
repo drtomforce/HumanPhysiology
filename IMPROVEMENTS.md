@@ -269,6 +269,10 @@ Try the ideas on a copy, so `organs/heart.html` and the shared engine stay as th
 5. **The question pinned**: on "Run it" the question shrinks to a corner card while the page scrolls to the first watched figure; one click goes back.
 - Not for the lab: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
 
+### 7.3 Adopting it
+- `tests/lab-check.mjs`: the dock and the live copies for every scenario and question, no console errors, the phone layout unchanged.
+- Move what works into `_template.html` and run `sync-engine.mjs`; add `watch` to scenarios where `delta` picks the wrong things; update the README and the conventions above; then delete `lab/`.
+
 ## 8. Readable by AI agents and search
 
 An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, more than most agent fetchers read, and its text sits in `<script type="application/json">` blocks, which many of them drop. The vitals are computed in JavaScript, so they appear nowhere as plain text. The fix is small files beside the app, built from the sources that already exist, never written by hand.
@@ -289,7 +293,3 @@ An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, 
 - **Citations beside the claims**: each number in the data files carries its ledger key, so an agent can find its sources in `fact-check/ledger.json` without opening the Fact check page.
 - **Tests**: the build's `--check` in the one place that runs the whole suite (see Tests in [5](#5-shared-and-supporting-work)).
 - Simplified: the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
-
-### 7.3 Adopting it
-- `tests/lab-check.mjs`: the dock and the live copies for every scenario and question, no console errors, the phone layout unchanged.
-- Move what works into `_template.html` and run `sync-engine.mjs`; add `watch` to scenarios where `delta` picks the wrong things; update the README and the conventions above; then delete `lab/`.

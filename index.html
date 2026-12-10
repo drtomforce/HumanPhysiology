@@ -89,11 +89,17 @@
                    legs for FSH, oestradiol, LH and progesterone along the HPG tracks,
                    and the egg down the tube; the ride drives store.cycleDay (from day 1
                    to day 1 of the next cycle); text in CONTENT.cycleRide.
+                   CALCIUMS lists the calcium journeys (calcium ride), timed like
+                   CASCADES, each with the system it makes live (sys): a calcium ion
+                   from lunch through the gut wall, past the parathyroids, through
+                   the kidney's tubule and into the thigh bone for years; and vitamin
+                   D from UVB on the forearm through the liver and kidney to the gut;
+                   text in CONTENT.calcium.
 
  3. STORE           Single source of truth {hour, level, topic, playing, shown, live,
                    follow, followSeg, impulse, impulseSeg, cascade, cascadeSeg, breath,
                    breathSeg, bite, biteSeg, drop, dropSeg, infection, infectionSeg,
-                   step, stepSeg, heat, heatSeg, cycle, cycleSeg, ridePaused}. shown = which body systems
+                   step, stepSeg, heat, heatSeg, cycle, cycleSeg, calcium, calciumSeg, ridePaused}. shown = which body systems
                    are drawn; live = the one that is animated (setSystem / setLive keep
                    the two consistent). follow = the red cell the camera tracks
                    (startFollow / stopFollow); followSeg = the leg of its journey.
@@ -106,7 +112,8 @@
                    for an infection journey (startInfection / stopInfection), step / stepSeg
                    for a step journey (startStep / stopStep) and heat / heatSeg for a
                    heat journey (startHeat / stopHeat), cycle / cycleSeg for a cycle
-                   journey (startCycle / stopCycle); one ride at a time
+                   journey (startCycle / stopCycle), calcium / calciumSeg for a
+                   calcium journey (startCalcium / stopCalcium); one ride at a time
                    (stopRides), and riding(s) says whether one is on.
 
  4. SCENE           Stylised see-through body plus a window showing the sky.
@@ -623,9 +630,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .rp-dom.rp-cl{ fill:#f2c94c; stroke:#c99a1e; }
 .rp-egg{ fill:#fff6e0; stroke:#c9a06a; stroke-width:.5; }
 .rp-blood{ fill:#b3243a; }
-#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo{ opacity:.28; }
-#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
-#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo, #s-calciumRide .imp-halo{ opacity:.28; }
+#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot, #s-calciumRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail, #s-calciumRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
 #s-pins .mk{ cursor:pointer; outline:none; }
 #s-pins .mk circle{ fill:var(--pc, var(--ink)); stroke:var(--bg); stroke-width:2.4; }
 #s-pins .mk text{ fill:#fff; font:600 12px var(--sans); text-anchor:middle; pointer-events:none; }
@@ -910,6 +917,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
       <div class="journey" id="infectionCard" aria-live="polite"></div>
       <div class="journey" id="stepCard" aria-live="polite"></div>
       <div class="journey" id="heatCard" aria-live="polite"></div>
+      <div class="journey" id="calciumCard" aria-live="polite"></div>
       <div class="journey" id="cycleCard" aria-live="polite"></div>
       <div class="hotspots" id="hotspots"></div>
       <button class="zoom-reset" id="zoomReset" type="button">Whole body</button>
@@ -4481,6 +4489,185 @@ figure.ill svg{ display:block; width:100%; height:auto; }
         "phd": "Heavy periods are the commonest cause of iron-deficiency anaemia in women of reproductive age (the blood page’s heavy-periods scenario). NSAIDs reduce both pain and blood loss by blocking prostaglandin synthesis; tranexamic acid, which blocks fibrinolysis in the lining, reduces the loss by roughly a third to a half; the levonorgestrel intrauterine system thins the lining and reduces it most. Key sources: Guyton & Hall; Endotext."
       }
     }
+  },
+  "calcium": {
+    "journeys": {
+      "ion": {
+        "name": "A calcium ion from lunch",
+        "group": "Bones",
+        "blurb": "One calcium ion from a lunchtime sandwich, followed for about ten years. It crosses the wall of the duodenum, rides the blood past the parathyroid glands (whose calcium sensor turns parathyroid hormone down after a meal), is filtered by a kidney and taken back in the distal tubule, and is built into the thigh bone, where it stays until an osteoclast frees it again.",
+        "effect": "Back in the blood: after about ten years in the thigh bone, an osteoclast has dissolved its crystal, and the ion’s journey can start again"
+      },
+      "vitd": {
+        "name": "Sunlight to vitamin D",
+        "group": "Skin",
+        "blurb": "Midday summer sun on a bare forearm, followed until it changes how much calcium the gut takes in. UVB turns a cholesterol-like molecule in the skin into previtamin D₃, and the skin’s warmth makes it vitamin D₃. It rides the blood to the liver to become 25-hydroxyvitamin D, the form a blood test measures. Weeks later the kidney activates it to calcitriol, which travels to the gut and switches on the genes for absorbing calcium.",
+        "effect": "Switched on: over the next day the gut makes more calcium channels and carriers, and takes in a larger share of each meal’s calcium"
+      }
+    },
+    "stops": {
+      "duodenum": {
+        "name": "Lunch reaches the duodenum",
+        "ms": "A cheese sandwich at lunch has calcium in it, locked up in the food. The acid in your stomach helps set the calcium free as tiny charged particles called ions. We follow one of them as the stomach squirts it, with the rest of lunch, into the first part of the small intestine, the duodenum.",
+        "hs": "Calcium in food is mostly held in salts and bound to proteins such as casein in milk. Stomach acid dissolves the salts and frees calcium ions (Ca²⁺). Adults are advised to eat about 700 mg of calcium a day in the UK and 950 mg in the EU’s advice, about 17–24 mmol. Our ion leaves the stomach with the rest of lunch and enters the duodenum, the first 25 cm or so of the small intestine.",
+        "college": "Calcium must be dissolved and ionised to be absorbed. Acid helps dissolve calcium carbonate, so on an empty stomach it is absorbed less well by people with little acid (on proton-pump inhibitors, or with atrophic gastritis); calcium citrate dissolves without acid. Oxalate (in spinach) and phytate (in bran) bind calcium in the gut and lower its absorption, while calcium from dairy is absorbed about as well as from tablets. Reference intakes for adults: 700 mg a day in the UK (the RNI) and 950 mg a day over the age of 25 (EFSA).",
+        "phd": "The share absorbed falls as intake rises, because the active, saturable route matters most at low intakes, and it rises in growth, in pregnancy and on a low-calcium diet, all through calcitriol. It is measured with two stable isotopes, one by mouth and one into a vein: their ratio in the urine gives the fraction absorbed. With a usual diet, adults absorb about 25–35% of the calcium they eat (Weaver & Heaney, in Modern Nutrition in Health and Disease)."
+      },
+      "absorbed": {
+        "name": "Across the gut wall",
+        "ms": "The lining of the duodenum has special doors for calcium. Our ion slips in through one, is carried across the cell by a helper protein and is pumped out the other side, into the blood. How many doors there are depends on vitamin D. Only about a third of the calcium you eat gets in: the rest leaves in your poo.",
+        "hs": "Two routes take calcium across the gut. Through the cells, mostly in the duodenum, calcium enters by a channel called TRPV6, is ferried across bound to calbindin and is pumped out into the blood. Between the cells, calcium leaks through the tight junctions all along the small intestine whenever there is more of it in the gut than in the blood. Calcitriol, the active form of vitamin D, builds the first route. Of the calcium in a meal, only about a third gets in.",
+        "college": "Transcellular absorption: entry through apical TRPV6 down a steep gradient (millimolar in the lumen, ~100 nmol/L in the cytosol), buffering and diffusion on calbindin-D9k, and exit by the basolateral pump PMCA1b (with some NCX1). It is saturable and calcitriol-dependent, and dominates at low intakes. The paracellular route, through claudin-2, -12 and -15, is not saturable, follows the gradient and works mostly in the jejunum and ileum, where food stays longer. A typical day: ~1,000 mg eaten, ~350 mg absorbed and ~150 mg secreted back into the gut, so ~200 mg net.",
+        "phd": "The textbook model, with calbindin as the rate-limiting shuttle (Bronner), has been challenged: mice lacking both TRPV6 and calbindin-D9k still absorb calcium and still adapt to a low-calcium diet, so other routes, perhaps vesicular, must contribute (Benn et al. 2008). Calcitriol also widens the paracellular route by inducing claudin-2 and -12 (Fujita et al. 2008). The ride lets about ten minutes pass here."
+      },
+      "portal": {
+        "name": "Into the blood",
+        "ms": "Our ion is in the blood now. It flows from the gut through the liver and up to the heart, which pumps it through the lungs and out to the whole body. Only about 1% of your body’s calcium is outside your bones and teeth, but it must stay at just the right level, because your nerves, muscles and heart need it.",
+        "hs": "Blood from the gut drains through the portal vein to the liver and on to the heart. About half of the calcium in plasma is free ions like ours, about 40% is stuck to albumin and the rest is paired with citrate or phosphate. Total calcium is 2.2–2.6 mmol/L, and the free, ionised part, about 1.1–1.3 mmol/L, is what cells sense and use, so the body holds it within a few per cent.",
+        "college": "Plasma calcium is ~50% ionised, ~40% bound to proteins (mostly albumin) and ~10% complexed with anions. Labs report total calcium and an ‘adjusted’ calcium corrected for albumin (adding 0.02 mmol/L for every g/L of albumin below 40), but in the critically ill ionised calcium measured directly is more reliable. Alkalosis makes albumin bind more calcium and lowers the ionised part, which is why overbreathing causes tingling and cramps.",
+        "phd": "Extracellular Ca²⁺ is held near 1.2 mmol/L, about 10,000 times the ~100 nmol/L in the cytosol, a gradient cells use for signalling. Low ionised calcium screens less of the negative charge on nerve membranes, so sodium channels open more easily and nerves fire by themselves: tetany, with Chvostek’s and Trousseau’s signs. On the ECG, low calcium lengthens the QT interval and high calcium shortens it."
+      },
+      "toNeck": {
+        "name": "Up to the neck",
+        "ms": "An artery carries our ion up the neck. Behind the thyroid gland sit four tiny glands, each about the size of a grain of rice: the parathyroid glands. They keep watch on how much calcium is in the blood.",
+        "hs": "Four parathyroid glands, each about 5 mm long and weighing about 30 mg, sit behind the thyroid, supplied mostly by the inferior thyroid arteries. Despite the name they have nothing to do with the thyroid’s own job: they are the body’s calcium sensors, and the only source of parathyroid hormone (PTH).",
+        "college": "Chief cells make PTH, a peptide of 84 amino acids. The glands develop from the third (the lower pair, which migrate with the thymus) and fourth (the upper pair) pharyngeal pouches, so a lower gland can end up anywhere from the angle of the jaw to the chest. Surgeons searching for an adenoma have to know where to look.",
+        "phd": "Damage to the parathyroids or their blood supply in thyroid surgery is the commonest cause of hypoparathyroidism: low calcium is common for days after a total thyroidectomy, and permanent in a few per cent. A gland that has lost its blood supply can be cut into pieces and reimplanted in a neck or forearm muscle, and near-infrared autofluorescence helps surgeons find and save the glands."
+      },
+      "casr": {
+        "name": "The calcium sensor",
+        "ms": "After a meal there is a little more calcium in the blood. The parathyroid cells feel it with a sensor on their surface, and they let out less of their hormone, PTH. PTH tells the body to hold on to calcium, so less of it means: we have enough for now.",
+        "hs": "Parathyroid cells carry the calcium-sensing receptor (CaSR). When ionised calcium rises even a little, as it does after a meal, the receptor turns down the release of parathyroid hormone (PTH) within seconds to minutes. PTH raises blood calcium in three ways: it makes the kidneys keep calcium, makes them activate vitamin D, and makes bone release calcium. With less PTH, all three ease off.",
+        "college": "The CaSR is a G-protein-coupled receptor (through Gq/11 and Gi). PTH secretion falls along a steep sigmoid curve as ionised calcium rises, with its set point near 1.2 mmol/L. Stored PTH is released within seconds; over hours the gland changes how much it makes and how much it breaks down inside the cell, and over weeks how many cells it has. PTH lasts only ~2–4 minutes in plasma, so its level follows calcium closely; the reference range is about 1.6–6.9 pmol/L, depending on the assay.",
+        "phd": "Brown et al. (1993) cloned the CaSR from bovine parathyroid. One inactivating copy shifts the set point up and gives familial hypocalciuric hypercalcaemia (mild, harmless, with little calcium in the urine); two give neonatal severe hyperparathyroidism; activating mutations cause autosomal dominant hypocalcaemia. Cinacalcet, which makes the CaSR more sensitive to calcium, lowers PTH in the secondary hyperparathyroidism of kidney failure and in parathyroid carcinoma."
+      },
+      "toKidney": {
+        "name": "To the kidney",
+        "ms": "Our ion is carried on round the body, and every few minutes it passes through a kidney. The kidneys clean the blood by filtering it, and calcium goes through the filter too.",
+        "hs": "Of the plasma flowing through the kidneys, about a fifth is filtered. Free calcium and calcium paired with small molecules pass the filter; calcium on albumin doesn’t, because albumin is too big. So about 60% of plasma calcium can be filtered.",
+        "college": "Ultrafilterable calcium (ionised plus complexed, ~1.4–1.5 mmol/L) × GFR (~180 L a day) gives a filtered load of ~250 mmol (~10 g) a day, about ten times the calcium in the whole extracellular fluid. Only ~2.5–7.5 mmol a day reach the urine, so ~98% is taken back.",
+        "phd": "Because the filtered load is so large, a small change in the share taken back swings urine calcium a lot; too much calcium in the urine is the commonest metabolic finding in people with calcium kidney stones. A calcium-to-creatinine clearance ratio below about 0.01 points to familial hypocalciuric hypercalcaemia rather than primary hyperparathyroidism, in which the high filtered load spills into the urine."
+      },
+      "filtered": {
+        "name": "Through the filter",
+        "ms": "In a tiny ball of blood vessels called a glomerulus, water and small things are pushed through a filter into a tube. Our ion goes through. Now it is in the beginnings of urine, and the kidney has to decide whether to keep it.",
+        "hs": "In the glomerulus, blood pressure pushes plasma through a three-layer filter into Bowman’s capsule. Ions pass freely; proteins like albumin mostly don’t. The filtered fluid then runs along the nephron’s tubule, which takes back what the body needs. Each kidney has about a million nephrons.",
+        "college": "The glomerular filter (fenestrated endothelium, basement membrane and the podocytes’ slit diaphragms) lets through molecules up to ~60–70 kDa, and its negative charge holds albumin back further. Ultrafilterable calcium enters Bowman’s space at about its concentration in plasma.",
+        "phd": "Each part of the tubule handles calcium differently and is regulated separately: the proximal tubule follows sodium, the thick ascending limb is set by the CaSR and the claudins, and the distal convoluted and connecting tubules are tuned by PTH and calcitriol. Diuretics show it: loop diuretics raise urine calcium, thiazides lower it."
+      },
+      "proximal": {
+        "name": "The proximal tubule",
+        "ms": "Most of the calcium is taken back here, in the first stretch of the tube, along with salt and water. Our ion is one of the few that slips past.",
+        "hs": "The proximal tubule takes back about two-thirds of the filtered salt and water, and calcium follows, mostly squeezing between the cells. About 65% of the filtered calcium is reabsorbed here. Our ion is in the third that goes on.",
+        "college": "Proximal calcium reabsorption (~60–70%) is mostly paracellular, through claudin-2, driven by the water that follows sodium and by the slightly lumen-positive voltage of the late proximal tubule. It is tied to sodium, so a high salt intake or an expanded blood volume raises urine calcium, and losing volume lowers it.",
+        "phd": "Mice lacking claudin-2 lose more calcium in their urine (Muto et al. 2010). Because proximal reabsorption is tied to sodium, each extra 100 mmol of salt a day adds roughly 1 mmol to urine calcium, one reason a salty diet is a risk factor for calcium stones."
+      },
+      "loop": {
+        "name": "The loop of Henle",
+        "ms": "The tube dips down and comes back up. On the way up, more calcium is taken back. A calcium sensor here, the same kind as in the parathyroids, decides how much.",
+        "hs": "In the thick ascending limb of the loop, salt is pumped out, which leaves the inside of the tube slightly positive. That pushes calcium and magnesium out between the cells. About 20–25% of the filtered calcium is taken back here. When blood calcium is high, a calcium sensor on these cells slows it down, so more calcium is lost in the urine.",
+        "college": "In the thick ascending limb, NKCC2 and potassium recycling through ROMK make the lumen positive, which drives paracellular Ca²⁺ and Mg²⁺ reabsorption through claudin-16 and -19. The basolateral CaSR, switched on by high calcium, cuts this transport, so a high calcium promotes its own excretion. Loop diuretics such as furosemide abolish the voltage and raise urine calcium, which is why they are used in severe hypercalcaemia once the volume is restored.",
+        "phd": "Mutations in claudin-16 or -19 cause familial hypomagnesaemia with hypercalciuria and nephrocalcinosis. The CaSR acts partly by inducing claudin-14, which blocks the paracellular pore (Gong et al. 2012). In Bartter syndrome the voltage is lost and urine calcium is high."
+      },
+      "distal": {
+        "name": "The distal tubule",
+        "ms": "The last part of the tube is where the fine-tuning happens. Only about one calcium ion in ten gets this far, and here parathyroid hormone decides how many of them are kept.",
+        "hs": "The distal convoluted tubule takes back 5–10% of the filtered calcium, through the cells rather than between them. This is the part PTH controls, so it sets how much calcium ends up in the urine. Thiazide diuretics make it take back more.",
+        "college": "In the distal convoluted and connecting tubules calcium enters through TRPV5, crosses bound to calbindin-D28k and leaves through NCX1 and PMCA. PTH, through its receptor and cAMP, makes TRPV5 more active and puts more of it in the membrane; calcitriol induces TRPV5 and calbindin. Thiazides block the Na⁺–Cl⁻ cotransporter, and the lower sodium in the cell speeds the exchanger, so more calcium is taken back.",
+        "phd": "Mice lacking TRPV5 lose calcium in their urine and make up for it by absorbing more in the gut (Hoenderop et al. 2003). Klotho, best known as FGF23’s co-receptor, also keeps TRPV5 at the cell surface by trimming its sugars. The amount taken back here is small, but it is the only regulated step."
+      },
+      "kept": {
+        "name": "Kept",
+        "ms": "Our ion is taken into the tube cell and passed into the blood next to it. With less PTH after lunch, the kidney keeps a few fewer calcium ions than usual, but ours was kept.",
+        "hs": "Inside the cell, calcium rides on calbindin to the far side, where a pump and an exchanger push it into the blood. Over a day an adult loses about 2.5–7.5 mmol of calcium in the urine, about what the gut takes in, net, so the body stays in balance.",
+        "college": "A day’s balance in an adult: ~25 mmol (1,000 mg) eaten, ~5 mmol (200 mg) absorbed net, ~5 mmol lost in the urine; bone exchanges ~12 mmol (500 mg) in each direction through remodelling, with no net change. After a meal, PTH dips and a little more of the absorbed calcium spills into the urine.",
+        "phd": "Urine calcium rises after meals and is lowest at night. In UK practice a 24-hour urine calcium above about 7.5 mmol in men or 6.25 mmol in women counts as hypercalciuria, and the fasting calcium-to-creatinine ratio helps separate calcium absorbed in excess from calcium leaking through the kidney."
+      },
+      "toBone": {
+        "name": "Round to the thigh bone",
+        "ms": "Back in the blood, our ion goes round and round the body. In the end it reaches the thigh bone, where bone-building cells are at work.",
+        "hs": "Calcium goes round the body many times. Some of it swaps quickly with the surface of bone, and some is laid into new bone where bone-building cells, osteoblasts, are working. Bone is renewed all the time: in an adult about a tenth of the skeleton is replaced each year.",
+        "college": "An ion leaves the plasma within minutes into a pool that exchanges quickly with the surfaces of bone and the fluid around its cells. New bone forms where remodelling units are working: osteoclasts first, then osteoblasts. Bone formation takes up ~12 mmol (~500 mg) of calcium a day in an adult, and resorption releases about the same.",
+        "phd": "Kinetic studies with radioactive and stable calcium isotopes show tracer leaving the plasma within minutes and being taken into new bone over days. The ride shows one ion reaching a working osteoblast after one lap; in reality it would usually pass by and come back many times first."
+      },
+      "osteoblast": {
+        "name": "Built into bone",
+        "ms": "Bone-building cells lay down a soft framework of collagen, then calcium and phosphate harden it into crystals. Our ion becomes part of a crystal: a tiny brick in the thigh bone.",
+        "hs": "Osteoblasts lay down osteoid, a mesh of collagen, and about 10 days later it starts to mineralise: calcium and phosphate form crystals of hydroxyapatite between the collagen fibres. Most of the mineral goes in within weeks, the rest over months. About 99% of the body’s calcium, about 1 kg, is in bone.",
+        "college": "Hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, forms in matrix vesicles and in the gaps along collagen fibrils. Osteoblasts make alkaline phosphatase, which breaks down pyrophosphate, an inhibitor of mineralisation, and frees phosphate. The mineralisation lag is ~10–15 days; primary mineralisation lays down ~70% of the final mineral within weeks, and secondary mineralisation completes it over months to years.",
+        "phd": "In hypophosphatasia (mutations in ALPL, the alkaline phosphatase gene) pyrophosphate builds up and bone fails to mineralise; in osteomalacia from lack of vitamin D the lag lengthens and wide seams of osteoid appear in a bone biopsy. Two courses of tetracycline a few days apart label the mineralising front twice, and the distance between the labels gives the rate of bone formation (Frost’s histomorphometry)."
+      },
+      "stored": {
+        "name": "Years in the bone",
+        "ms": "Our ion stays put for years. The bone it is in carries your weight at every step, and it is slowly renewed, a little at a time.",
+        "hs": "Bone is a calcium bank as well as a frame. The skeleton is renewed slowly, about 10% a year in adults, so a calcium ion laid down in the thigh bone may stay there for about ten years. The ride lets those years pass in a few seconds.",
+        "college": "Turnover differs by type of bone: spongy (trabecular) bone, in the spine and the ends of long bones, remodels ~25% a year, and compact (cortical) bone ~3%. In the shaft of the femur, which is mostly cortical, an ion could stay for decades; the ride takes ten years, the skeleton’s average.",
+        "phd": "Remodelling is targeted: osteocytes buried in the bone sense strain and microdamage and signal, through sclerostin and RANKL, where new remodelling units should start. Radiocarbon from the bomb tests of the 1950s and 1960s, laid into bone collagen, shows that some of an adult’s cortical bone is decades old."
+      },
+      "osteoclast": {
+        "name": "Freed again",
+        "ms": "One day bone-eating cells called osteoclasts come to renew this patch of bone. They dissolve the crystal with acid, and our ion is free again, back in the blood.",
+        "hs": "Osteoclasts seal themselves onto bone and pump acid onto it, which dissolves the mineral, while enzymes digest the collagen. PTH, acting through osteoblasts and their signal RANKL, sets more osteoclasts to work: that is how the body draws on its calcium bank when the diet is short. After about three weeks of digging, osteoblasts move in to fill the hole.",
+        "college": "Osteoclasts form a sealing zone and a ruffled border; a proton pump (the vacuolar H⁺-ATPase) and the chloride channel ClC-7 acidify the space beneath to pH ~4.5, dissolving the hydroxyapatite, and cathepsin K digests the collagen, releasing CTX, the blood marker of resorption. RANKL from osteoblasts and osteocytes drives osteoclast formation and osteoprotegerin, a decoy receptor, blocks it. Resorption at one site takes ~2–4 weeks and formation fills it over ~3–4 months.",
+        "phd": "Drugs against resorption act here: bisphosphonates bind hydroxyapatite and are taken up by osteoclasts, and denosumab blocks RANKL. When denosumab is stopped, resorption rebounds and can cause several vertebral fractures, so a bisphosphonate follows it. PTH all the time drives resorption, while a daily injection of a PTH fragment (teriparatide) builds bone."
+      },
+      "uvb": {
+        "name": "Sunlight on the skin",
+        "ms": "It is the middle of a summer day, and the sun is on your bare arm. Part of sunlight, called UVB, reaches into the skin and changes a fat-like molecule there into the start of vitamin D. A few minutes are enough, and it works best around midday.",
+        "hs": "UVB light (wavelengths of 290–315 nm) is absorbed by 7-dehydrocholesterol (7-DHC) in the cells of the epidermis. The energy breaks one of its rings open, making previtamin D₃. In northern Europe UVB is strong enough for this only from about April to September, and mostly around the middle of the day: in winter the sun is so low that the atmosphere filters its UVB out.",
+        "college": "7-DHC, the last step before cholesterol, sits in the membranes of keratinocytes, most of it in the basal and spinous layers. UVB opens its B ring, making previtamin D₃. How much is made depends on the sun’s angle (latitude, season and time of day), on skin pigment (melanin absorbs UVB, so darker skin needs longer), on age (older skin has less 7-DHC) and on sunscreen and clothing. In the UK, at 50–58° N, there is too little UVB to make vitamin D from about October to March, which is why everyone is advised to consider 10 µg of vitamin D a day in autumn and winter.",
+        "phd": "More sun does not make more: previtamin D₃ is turned by further UVB into lumisterol and tachysterol, and vitamin D₃ itself into suprasterols, so the skin’s output levels off within minutes and sunlight cannot cause vitamin D poisoning (Holick et al. 1981). Studies in Manchester (Webb and colleagues) estimated that around ten minutes of midday summer sun a day on the forearms and lower legs is enough for most light-skinned adults, while people with darker skin need several times as long."
+      },
+      "thermal": {
+        "name": "Warmth finishes the job",
+        "ms": "The previtamin D slowly changes shape by itself, helped by the warmth of your skin, and becomes vitamin D₃. This takes a few hours.",
+        "hs": "Previtamin D₃ is unstable. At body temperature it rearranges itself into vitamin D₃ (cholecalciferol), with no enzyme needed. In skin this is much faster than in a test tube: about half has turned into vitamin D₃ in a couple of hours, and nearly all of it within a day.",
+        "college": "A heat-driven shift of one hydrogen atom turns previtamin D₃ into vitamin D₃. In human skin at 37 °C half is converted in ~2.5 h, about ten times faster than in a solvent, because the membrane holds previtamin D₃ in the shape that reacts (Tian et al. 1993). Vitamin D₃ then leaves the membrane for the capillaries of the dermis.",
+        "phd": "Vitamin D from food or tablets comes as D₃ (from animals or sheep’s wool) or D₂ (ergocalciferol, from fungi and yeast exposed to UV), and D₂ raises 25-hydroxyvitamin D somewhat less. Oily fish, egg yolk and fortified foods are the main sources in the diet. The UK’s reference intake is 10 µg a day and EFSA’s adequate intake for adults 15 µg a day."
+      },
+      "dbp": {
+        "name": "Carried to the liver",
+        "ms": "Vitamin D doesn’t dissolve well in blood, so it is carried by a special protein, like a taxi. It travels round the body and reaches the liver.",
+        "hs": "Vitamin D₃ moves from the skin into the blood bound to vitamin D-binding protein (DBP), which carries nearly all the vitamin D in the blood. Some of it is stored in fat. Blood levels of vitamin D₃ peak a day or two after time in the sun.",
+        "college": "DBP (GC-globulin, ~58 kDa) binds all the vitamin D metabolites. It binds vitamin D₃ less tightly than 25-hydroxyvitamin D, which helps draw vitamin D₃ slowly out of the skin. Vitamin D from food takes another route, with the chylomicrons through the lymph. Fat tissue takes up vitamin D, so people with obesity have lower blood levels for the same intake.",
+        "phd": "Under the free hormone hypothesis only the unbound part (under 1% of 25-hydroxyvitamin D) enters most cells, while the kidney, the parathyroids and the placenta take up the bound hormone with its carrier through megalin. Variants of the DBP gene differ between populations and change total 25-hydroxyvitamin D, which makes deficiency thresholds hard to compare between ethnic groups (Powe et al. 2013)."
+      },
+      "liver25": {
+        "name": "The liver adds the first piece",
+        "ms": "In the liver, an enzyme fixes a small piece onto vitamin D. This makes the form that lasts for weeks in the blood, the one a blood test measures. It still isn’t active.",
+        "hs": "Liver enzymes, mostly one called CYP2R1, add a hydroxyl group at position 25, making 25-hydroxyvitamin D (calcifediol). It lasts two to three weeks in the blood, so it shows how much vitamin D you have had lately, and it is what a vitamin D blood test measures. In the UK below 25 nmol/L counts as deficient, and EFSA takes 50 nmol/L as enough.",
+        "college": "25-hydroxylation by CYP2R1 (and CYP27A1) is barely regulated, so 25-hydroxyvitamin D follows supply, with a half-life of ~2–3 weeks. Thresholds: below 25 nmol/L is deficiency, with a risk of rickets and osteomalacia (UK SACN); 50 nmol/L or more is enough for bone health (EFSA, and the US Institute of Medicine). At European latitudes it falls over every winter.",
+        "phd": "Loss of CYP2R1 causes a rare form of vitamin D-dependent rickets (type 1B). Even severe liver disease seldom limits 25-hydroxylation. Calcifediol itself is licensed as a supplement in some European countries and raises 25-hydroxyvitamin D faster than vitamin D₃ does."
+      },
+      "toKidneyD": {
+        "name": "Weeks in the blood, then the kidney",
+        "ms": "This form of vitamin D goes round in the blood for weeks, waiting. In the kidney a little of it is filtered and caught by the cells of the tube.",
+        "hs": "25-hydroxyvitamin D circulates on its carrier protein for weeks. In the kidney a little of the protein, with its cargo, is filtered, and the cells of the proximal tubule catch it with a receptor called megalin and pull it inside.",
+        "college": "Megalin and cubilin on the brush border of the proximal tubule take up the filtered DBP with its 25-hydroxyvitamin D by endocytosis (Nykjaer et al. 1999): mice lacking megalin lose 25-hydroxyvitamin D in their urine and develop bone disease. The same cells make most of the calcitriol in the blood.",
+        "phd": "Other tissues (macrophages, skin, the placenta, the parathyroids) also make calcitriol for their own use. In sarcoidosis and some lymphomas, macrophages make it without the usual brakes, driven by interferon-γ rather than PTH, and cause hypercalcaemia that responds to glucocorticoids."
+      },
+      "kidney1a": {
+        "name": "The kidney switches it on",
+        "ms": "An enzyme in the kidney adds a second piece. Now it is calcitriol, the active hormone. The kidney makes more of it when the body needs calcium and the parathyroids send more PTH.",
+        "hs": "The enzyme 1α-hydroxylase adds a second hydroxyl group, making 1,25-dihydroxyvitamin D, called calcitriol: the active hormone, which binds its receptor hundreds of times more strongly than 25-hydroxyvitamin D. This step is tightly controlled: PTH and low phosphate switch it on; FGF23 from bone, high calcium and calcitriol itself switch it off. In kidney failure the step fails, so people with advanced kidney disease are given alfacalcidol, a form that doesn’t need the kidney.",
+        "college": "CYP27B1, in the mitochondria of the proximal tubule, is induced by PTH (through cAMP) and by low phosphate, and suppressed by FGF23 (with klotho), calcium and calcitriol. Calcitriol also induces CYP24A1, the 24-hydroxylase that breaks down both 25-hydroxyvitamin D and calcitriol. Plasma calcitriol is ~50–150 pmol/L, about a thousandth of 25-hydroxyvitamin D, and lasts hours (half-life ~4–6 h).",
+        "phd": "Calcitriol is regulated, not supplied: in vitamin D deficiency PTH rises and keeps calcitriol normal or even high until 25-hydroxyvitamin D is very low, so calcitriol is a poor test of vitamin D status. Mutations in CYP27B1 cause vitamin D-dependent rickets type 1A, treated with calcitriol or alfacalcidol; mutations in CYP24A1 cause idiopathic infantile hypercalcaemia, unmasked by vitamin D supplements (Schlingmann et al. 2011)."
+      },
+      "toGut": {
+        "name": "Out to the gut",
+        "ms": "Calcitriol, the active vitamin D, travels in the blood as a hormone, a chemical message, to the gut.",
+        "hs": "Calcitriol is a hormone. It leaves the kidney in the blood and reaches its targets in seconds: mainly the gut, but also bone, the kidney itself and the parathyroids, where it helps hold PTH down. It lasts only hours, so the kidney keeps making it.",
+        "college": "Calcitriol’s targets carry the vitamin D receptor (VDR). Besides the gut it acts on bone (raising RANKL, so bone gives up calcium when the diet is short), on the distal tubule (TRPV5 and calbindin-D28k), on the parathyroids (less PTH made, more CaSR) and on osteocytes, which make more FGF23 in reply, closing a loop with phosphate.",
+        "phd": "The VDR is found in many tissues, among them immune cells, skin and muscle, and low vitamin D has been linked to many diseases. But large trials of supplements in adults who were mostly not deficient, VITAL (Manson et al. 2019) and D-Health, found no fall in cancer or cardiovascular disease; the clearest benefit remains preventing rickets and osteomalacia."
+      },
+      "vdr": {
+        "name": "Genes switched on in the gut",
+        "ms": "In the gut cells, calcitriol switches on genes that make more of the doors and helpers for calcium. Over the next day the gut can take in more calcium from each meal: the help your bones need.",
+        "hs": "Inside the gut cells calcitriol binds the vitamin D receptor, which switches on the genes for TRPV6, calbindin and the calcium pump. With plenty of vitamin D the gut absorbs about 30–40% of the calcium in food; without it, only about 10–15%. Too little vitamin D for too long gives soft bones: rickets in children and osteomalacia in adults.",
+        "college": "The VDR pairs with the retinoid X receptor (RXR) and binds vitamin D response elements in DNA, recruiting coactivators. TRPV6, calbindin-D9k and PMCA1b rise over hours, so absorption adapts over a day or more. On a low-calcium diet PTH rises, then calcitriol, and the gut absorbs a larger share: its main adaptation. Follow a calcium ion to see where the absorbed calcium goes.",
+        "phd": "Mice lacking the VDR get rickets and low calcium, which a diet high in calcium, phosphate and lactose prevents completely: the main job of calcitriol for bone is to supply mineral through the gut (Li et al. 1998; Amling et al. 1999). Hereditary vitamin D-resistant rickets, from VDR mutations, is treated the same way, with high doses of calcium."
+      }
+    }
   }
 }
 </script>
@@ -4960,7 +5147,37 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "set point": { "def": "The value a control system holds a variable at, like the temperature on a thermostat. The hypothalamus sets the body’s core temperature.", "match": ["thermoregulatory set point", "set point"] },
   "glycoprotein": { "def": "A protein with sugar chains attached. LH, FSH, TSH and hCG are glycoprotein hormones.", "match": ["glycoproteins", "glycoprotein"] },
   "activin": { "def": "A protein from the pituitary and gonads that boosts FSH. Follistatin binds it and blocks it.", "match": ["activin", "follistatin"] },
-  "ventral premammillary nucleus": { "def": "A small group of hypothalamic neurons that sense leptin and pass the signal on towards the GnRH neurons.", "match": ["ventral premammillary nucleus"] }
+  "ventral premammillary nucleus": { "def": "A small group of hypothalamic neurons that sense leptin and pass the signal on towards the GnRH neurons.", "match": ["ventral premammillary nucleus"] },
+  "vitamin D": { "def": "A vitamin the skin makes in sunlight (and food supplies), which the liver and kidney turn into the hormone calcitriol to help absorb calcium.", "match": ["vitamin D", "vitamin D₃", "vitamin D3", "cholecalciferol"] },
+  "7-dehydrocholesterol": { "def": "A molecule in skin cells, one step before cholesterol, that UVB light turns into previtamin D₃.", "match": ["7-dehydrocholesterol", "7-DHC"] },
+  "UVB": { "def": "Ultraviolet B, sunlight of 280–315 nm. It makes vitamin D in the skin and causes sunburn; vitamin D is made by its longer wavelengths, from about 290 nm.", "match": ["UVB"] },
+  "vitamin D-binding protein": { "def": "The blood protein that carries vitamin D and its products from the skin and liver to where they are used.", "match": ["vitamin D-binding protein", "DBP"] },
+  "calcifediol": { "def": "25-hydroxyvitamin D, made from vitamin D in the liver. It lasts weeks in the blood and is what a vitamin D blood test measures.", "match": ["calcifediol", "25-hydroxyvitamin D", "25(OH)D"] },
+  "calcitriol": { "def": "1,25-dihydroxyvitamin D, the active vitamin D hormone, made in the kidney. It makes the gut absorb more calcium.", "match": ["calcitriol", "1,25-dihydroxyvitamin D"] },
+  "vitamin D receptor": { "def": "The protein inside cells that calcitriol binds; together they switch genes on, such as those for absorbing calcium.", "match": ["vitamin D receptor", "VDR"] },
+  "alfacalcidol": { "def": "A man-made vitamin D that needs only the liver, not the kidney, to become active. Used in kidney failure and hypoparathyroidism.", "match": ["alfacalcidol"] },
+  "calcium-sensing receptor": { "def": "A receptor on parathyroid and kidney cells that senses the calcium in the blood. More calcium means less PTH.", "match": ["calcium-sensing receptor", "CaSR"] },
+  "TRPV6": { "def": "The calcium channel through which calcium enters gut cells, mostly in the duodenum. Calcitriol makes more of it.", "match": ["TRPV6"] },
+  "TRPV5": { "def": "The calcium channel through which the distal tubule of the kidney takes calcium back, under the control of PTH.", "match": ["TRPV5"] },
+  "calbindin": { "def": "A protein that binds calcium and ferries it across gut and kidney cells without letting the free calcium inside rise.", "match": ["calbindin", "calbindin-D9k", "calbindin-D28k"] },
+  "claudins": { "def": "Proteins of the tight junctions between cells. Each kind makes a pore for certain ions, such as calcium, or seals the gap.", "match": ["claudins", "claudin"] },
+  "hydroxyapatite": { "def": "The calcium phosphate crystal that makes bone and teeth hard.", "match": ["hydroxyapatite"] },
+  "osteoid": { "def": "Fresh bone matrix, mostly collagen, laid down by osteoblasts before it hardens with mineral.", "match": ["osteoid"] },
+  "osteoprotegerin": { "def": "A decoy receptor made by osteoblasts that mops up RANKL and so holds back osteoclasts.", "match": ["osteoprotegerin"] },
+  "FGF23": { "def": "A hormone from bone cells that makes the kidneys lose phosphate and make less calcitriol.", "match": ["FGF23"] },
+  "megalin": { "def": "A receptor on the proximal tubule's cells that takes filtered proteins back in, among them the carrier of vitamin D.", "match": ["megalin"] },
+  "Bowman's capsule": { "def": "The cup around each glomerulus that catches the filtered fluid and leads it into the tubule.", "match": ["Bowman’s capsule", "Bowman's capsule", "Bowman’s space"] },
+  "thick ascending limb": { "def": "The part of the loop of Henle that pumps out salt without water. It also takes back calcium and magnesium between its cells.", "match": ["thick ascending limb"] },
+  "distal convoluted tubule": { "def": "The short stretch of the nephron after the loop of Henle, where PTH fine-tunes how much calcium is kept and thiazides act.", "match": ["distal convoluted tubule", "distal convoluted and connecting tubules", "distal tubule"] },
+  "loop diuretics": { "def": "Water tablets such as furosemide that block salt uptake in the loop of Henle. They also make the urine lose calcium.", "match": ["loop diuretics", "loop diuretic", "furosemide"] },
+  "thiazides": { "def": "Water tablets that block salt uptake in the distal tubule. Unlike loop diuretics they make the kidney keep more calcium.", "match": ["thiazides", "thiazide diuretics", "thiazide"] },
+  "rickets": { "def": "Soft, bent bones in children whose growing bone can't mineralise, usually from too little vitamin D or calcium.", "match": ["rickets"] },
+  "osteomalacia": { "def": "Soft bones in adults whose new bone doesn't mineralise, usually from too little vitamin D.", "match": ["osteomalacia"] },
+  "hypercalcaemia": { "def": "Too much calcium in the blood. It causes thirst, constipation, confusion and kidney stones.", "match": ["hypercalcaemia", "hypercalcemia"] },
+  "hypocalcaemia": { "def": "Too little calcium in the blood. It makes nerves overexcitable: tingling, cramps and tetany.", "match": ["hypocalcaemia", "hypocalcemia"] },
+  "tetany": { "def": "Cramps and spasms of muscles from nerves firing by themselves, as when ionised calcium is low.", "match": ["tetany"] },
+  "bisphosphonates": { "def": "Drugs that bind bone mineral and are taken up by osteoclasts, slowing bone loss in osteoporosis.", "match": ["bisphosphonates", "bisphosphonate"] },
+  "denosumab": { "def": "An antibody against RANKL, injected every six months, that stops osteoclasts forming.", "match": ["denosumab"] }
 }
 </script>
 
@@ -6158,11 +6375,12 @@ const wrapH = h => ((h % 24) + 24) % 24;
 const pad2 = n => String(n).padStart(2, "0");
 /* a real duration in ms: 0.6 ms, 27.4 ms, 286 ms, 1.13 s */
 const fmtMs = ms => ms < 100 ? `${ms.toFixed(1)} ms` : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`;
-/* a real duration in seconds, from milliseconds to weeks */
+/* a real duration in seconds, from milliseconds to years */
 const fmtDur = s => s <= 0 ? "0 s" : s < 1 ? fmtMs(s * 1000) : s < 60 ? `${s < 10 ? s.toFixed(1) : Math.round(s)} s`
   : s < 3600 ? `${Math.floor(s / 60)} min ${pad2(Math.floor(s % 60))} s`
   : s < 86400 ? `${Math.floor(s / 3600)} h ${pad2(Math.floor(s % 3600 / 60))} min`
-  : `${(s / 86400).toFixed(1)} days`;
+  : s < 60 * 86400 ? `${(s / 86400).toFixed(1)} days`
+  : s < 730 * 86400 ? `${Math.round(s / 604800)} weeks` : `${(s / 31557600).toFixed(1)} years`;
 function fmtTime(h){ let m = Math.floor(wrapH(h) * 60 + 1e-6); m -= m % 5; return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60); }
 
 /* =========================================================================
@@ -6434,7 +6652,16 @@ const STRINGS = {
     egg: c => `progesterone ${c.progesterone.toFixed(c.progesterone < 10 ? 1 : 0)} nmol/L`,
     p4: c => `progesterone ${c.progesterone.toFixed(c.progesterone < 10 ? 1 : 0)} nmol/L, core +${(.35 * c.luteal).toFixed(2)} °C`,
     lining: c => `lining ${c.lining.toFixed(0)} mm`
-  }
+  },
+  followCalcium: "Follow calcium",
+  followCalciumIon: "Follow a calcium ion",
+  followVitD: "Follow vitamin D",
+  followingCalcium: "Calcium ride · time-lapse",
+  calciumTitle: "Journey of calcium",
+  calciumLede: "Follow calcium from a meal into bone, or vitamin D from sunlight to the gut, where it sets how much calcium gets in. Seconds in the blood, minutes and hours where cells are at work, and weeks or years where calcium and vitamin D wait each pass in a few seconds, and the day clock moves with them. Started at another time of day, the clock jumps to lunch (the ion) or to late morning (vitamin D).",
+  calciumHint: "Tip: the muscles & skeleton card offers the calcium ion and the skin card vitamin D; so do the bones, kidneys, glands, gut, skin and liver.",
+  calciumDone: t => `Done after ${t} of real time`,
+  calciumKind: { step: "cells at work", blood: "riding the blood", gut: "in the gut", tubule: "along the kidney tubule" }
 };
 
 /* Physiology keyframes: [hour, value] pairs, smoothly interpolated, wrapping at midnight.
@@ -6850,12 +7077,14 @@ const store = createStore({
   heatSeg: null,    /* which leg of that journey the heat is on */
   cycle: null,      /* id of the cycle journey being followed, or null */
   cycleSeg: null,   /* which leg of that journey the ride is on */
+  calcium: null,    /* id of the calcium journey being followed, or null */
+  calciumSeg: null, /* which leg of that journey the ion or vitamin is on */
   ridePaused: false, /* the ride (and the whole body with it) is frozen so you can read */
   ...loadSystems()
 });
 cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
-/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat or a cycle)? */
-const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null;
+/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle or calcium)? */
+const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null;
 /* System switches. Switching a system on makes it live; switching off the
    live one hands "live" to another shown system (or to none). */
 function setSystem(id, on){
@@ -7752,6 +7981,61 @@ const HEAT_BY_ID = Object.fromEntries(HEATS.map(x => [x.id, x]));
 /* organ panels that offer the heat ride */
 const HEAT_FOR_TOPIC = { skin: "run", muscles: "run" };
 
+/* Calcium journeys (CALCIUM RIDE), timed like CASCADES and on the same engine
+   (lapseRide): stop (text in CONTENT.calcium.stops), m (what carries the story:
+   the calcium ion, or vitamin D as it is changed, in MOLECULES), t real seconds,
+   step = cells at work in one place, b = a blood ride scaled by cardiac output,
+   k = the kind of leg (gut, tubule). sys = the body system the ride makes live.
+   The ion leaves lunch in the duodenum, crosses the gut wall, rides the portal
+   vein and the heart to the parathyroids (whose CaSR turns PTH down after a
+   meal), is filtered by the left kidney, slips past the proximal tubule and the
+   loop and is kept in the distal tubule, then rides to the thigh bone, is built
+   into it and stays ~10 years until an osteoclast frees it. Vitamin D starts as
+   UVB on a forearm pore, rides the blood to the liver (25-hydroxylation), waits
+   weeks in the blood, is taken up by the proximal tubule (1α-hydroxylation) and
+   rides to the duodenum as calcitriol. The ion starts at lunch (LUNCH), the
+   vitamin in midday sun (VITD_HOURS). */
+const PARATHYROID = [607, 258], PT_AT = [538, 514], DUO_END = [580, 552];
+const YEAR = 365.25 * DAY;
+Object.assign(MOLECULES, {
+  ca: ["#7f8fa6", "Calcium ion"], vitd3: ["#e0b23a", "Vitamin D₃"], calcifediol: ["#d0912c", "25-hydroxyvitamin D"], calcitriol: ["#c0632a", "Calcitriol"]
+});
+const CALCIUMS = [
+  { id: "ion", sys: "musculoskeletal", effect: "free", legs: [
+    { stop: "duodenum", m: "ca", t: 20 * 60, k: "gut", path: [cD(DUODENUM_D)] },
+    { stop: "absorbed", m: "ca", t: 10 * 60, step: true },
+    { stop: "portal", m: "ca", t: 14, b: 1, path: [cV(RT.gut, DUO_END), ...LUNGS] },
+    { stop: "toNeck", m: "ca", t: 4, b: 1, path: [cA(RT.brain, 0, PARATHYROID), cP(PARATHYROID)] },
+    { stop: "casr", m: "ca", t: 5 * 60, step: true, at: PARATHYROID },
+    { stop: "toKidney", m: "ca", t: 22, b: 1, path: [cV(RT.brain, PARATHYROID), ...LUNGS, cA(RT.kidL), cP(GLOM)] },
+    { stop: "filtered", m: "ca", t: 1, step: true, at: GLOM },
+    { stop: "proximal", m: "ca", t: 15, k: "tubule", path: [cD(PT_D)] },
+    { stop: "loop", m: "ca", t: 45, k: "tubule", path: [cD(LOOP_D)] },
+    { stop: "distal", m: "ca", t: 30, k: "tubule", path: [cD(DCT_D)] },
+    { stop: "kept", m: "ca", t: 60, step: true },
+    { stop: "toBone", m: "ca", t: 22, b: 1, path: [cP(HILUM_V), cV(RT.kidL), ...LUNGS, cA(RT.legL, 0, FEMUR)] },
+    { stop: "osteoblast", m: "ca", t: 14 * DAY, step: true, at: FEMUR },
+    { stop: "stored", m: "ca", t: 10 * YEAR, step: true },
+    { stop: "osteoclast", m: "ca", t: 21 * DAY, step: true }
+  ] },
+  { id: "vitd", sys: "integumentary", effect: "absorb", legs: [
+    { stop: "uvb", m: "vitd3", t: 15 * 60, step: true, at: FOREARM_PORE },
+    { stop: "thermal", m: "vitd3", t: 8 * HOUR, step: true },
+    { stop: "dbp", m: "vitd3", t: DAY, path: [cV(RT_ARM, FOREARM_PORE), ...LUNGS, cA(RT.gut, 0, LIVER), cP(LIVER)] },
+    { stop: "liver25", m: "calcifediol", t: 6 * HOUR, step: true, at: LIVER },
+    { stop: "toKidneyD", m: "calcifediol", t: 14 * DAY, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.kidL), cP(GLOM, PT_AT)] },
+    { stop: "kidney1a", m: "calcitriol", t: HOUR, step: true, at: PT_AT },
+    { stop: "toGut", m: "calcitriol", t: 22, b: 1, path: [cP(HILUM_V), cV(RT.kidL), ...LUNGS, cA(RT.gut, 0, DUO_END), cP(DUO_END)] },
+    { stop: "vdr", m: "calcitriol", t: 12 * HOUR, step: true, at: DUO_END }
+  ] }
+];
+const CALCIUM_BY_ID = Object.fromEntries(CALCIUMS.map(x => [x.id, x]));
+/* organ panels offer the calcium journey that acts there */
+const CALCIUM_FOR_TOPIC = { bones: "ion", kidneys: "ion", glands: "ion", gut: "ion", skin: "vitd", liver: "vitd" };
+/* vitamin D is made only in strong sun: a late-morning to mid-afternoon start, else 11:00 */
+const VITD_HOURS = [10, 15];
+const LUNCH = SCHEDULE.find(e => e.label === "Lunch");
+
 /* Cycle journeys (CYCLE RIDE), timed like CASCADES and on the same engine
    (lapseRide): stop (text in CONTENT.cycleRide.stops), m (the messenger or the
    cells that carry the story, in MOLECULES), t real seconds, step = cells at work
@@ -8214,6 +8498,7 @@ const Scene = (() => {
       <g id="s-mskFront" class="sys sys-musculoskeletal">${mskFront()}</g>
       <g id="s-skin" class="sys sys-integumentary">${skinLayer()}</g>
       <g id="s-repro" class="sys sys-reproductive">${reproLayer()}</g>
+      <g id="s-calciumRide"></g>
       <ellipse id="s-cheekL" cx="566" cy="204" rx="10" ry="6" fill="#e2707a"/><ellipse id="s-cheekR" cx="634" cy="204" rx="10" ry="6" fill="#e2707a"/>
       <g id="s-eyesOpen" fill="var(--ink)"><ellipse cx="578" cy="188" rx="5.5" ry="6.5"/><ellipse cx="622" cy="188" rx="5.5" ry="6.5"/></g>
       <g id="s-eyesShut" class="face"><path d="M571 189 Q578 194 585 189"/><path d="M615 189 Q622 194 629 189"/></g>
@@ -8226,7 +8511,7 @@ const Scene = (() => {
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
     ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
-     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide"]
+     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide"]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
@@ -9228,7 +9513,7 @@ function piece(p){
 }
 
 /* =========================================================================
-   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE and CYCLE RIDE share this engine. One signal (a
+   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE, CYCLE RIDE and CALCIUM RIDE share this engine. One signal (a
    hormone, a bite of food) is followed leg by leg, and each leg plays for a
    few seconds on screen, so the speed-up changes from leg to leg. The options
    say where to draw (ref), which ride is which (byId), a leg's colour (col),
@@ -9472,6 +9757,21 @@ const HeatRide = lapseRide({
   restart: id => startHeat(id, true),
   effect(e, p, col, { ring, dots }){
     if (e === "cool"){ ring(p.x, p.y, MOLECULES.vapour[0], 26, .3); dots(p.x, p.y, MOLECULES.vapour[0], 14, false); dots(p.x, p.y + 30, MOLECULES.heat[0], 8, false); }
+  }
+});
+
+/* CALCIUM RIDE — a calcium ion from a meal into bone, or vitamin D from the
+   sun to the gut, in time-lapse: seconds in the blood, minutes in the kidney's
+   tubule, weeks to years where it waits. On arrival the ion bursts free of the
+   bone, or calcium streams into the gut wall that calcitriol switched on. */
+const CalciumRide = lapseRide({
+  ref: "calciumRide", byId: CALCIUM_BY_ID,
+  col: l => MOLECULES[l.m][0],
+  kindOf: l => l.k || "gut",
+  restart: id => startCalcium(id, true),
+  effect(e, p, col, { ring, dots }){
+    if (e === "free"){ ring(p.x, p.y, MOLECULES.ca[0], 22, .3); dots(p.x, p.y, MOLECULES.ca[0], 12, false); }
+    if (e === "absorb"){ ring(p.x, p.y, col, 22, .3); dots(p.x, p.y, MOLECULES.ca[0], 14, true); }
   }
 });
 
@@ -13173,8 +13473,8 @@ const Panel = (() => {
         ${id === "digestive" ? `<button type="button" class="chip primary follow-btn" data-bite="">${esc(STRINGS.followBite)}</button>` : ""}
         ${id === "urinary" ? `<button type="button" class="chip primary follow-btn" data-drop="">${esc(STRINGS.followUrine)}</button>` : ""}
         ${id === "immune" ? `<button type="button" class="chip primary follow-btn" data-infection="">${esc(STRINGS.followInfection)}</button>` : ""}
-        ${id === "musculoskeletal" ? `<button type="button" class="chip primary follow-btn" data-step="">${esc(STRINGS.followStep)}</button>` : ""}
-        ${id === "integumentary" ? `<button type="button" class="chip primary follow-btn" data-heat="">${esc(STRINGS.followHeat)}</button>` : ""}
+        ${id === "musculoskeletal" ? `<button type="button" class="chip primary follow-btn" data-step="">${esc(STRINGS.followStep)}</button> <button type="button" class="chip follow-btn" data-calcium="ion">${esc(STRINGS.followCalciumIon)}</button>` : ""}
+        ${id === "integumentary" ? `<button type="button" class="chip primary follow-btn" data-heat="">${esc(STRINGS.followHeat)}</button> <button type="button" class="chip follow-btn" data-calcium="vitd">${esc(STRINGS.followVitD)}</button>` : ""}
         ${id === "reproductive" && s.sex === "f" ? `<button type="button" class="chip primary follow-btn" data-cycleride="">${esc(STRINGS.followCycle)}</button>` : ""}
         ${id === "reproductive" ? sexPick(s) + cycleBox(s) : ""}
         <div class="reading">
@@ -13216,6 +13516,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
+    root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
     cyLast = ""; bindCycle();
@@ -13268,7 +13569,8 @@ const Panel = (() => {
       ${INFECTION_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.infectionTitle)}</p><div class="depth"><button type="button" class="chip" data-infection="${INFECTION_FOR_TOPIC[id]}">${esc(STRINGS.followInfection)}: ${esc(CONTENT.infection.journeys[INFECTION_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${STEP_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.stepTitle)}</p><div class="depth"><button type="button" class="chip" data-step="${STEP_FOR_TOPIC[id]}">${esc(STRINGS.followStep)}: ${esc(CONTENT.step.journeys[STEP_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${HEAT_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.heatTitle)}</p><div class="depth"><button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
-      ${CYCLE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.cycleRideTitle)}</p><div class="depth"><button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}`;
+      ${CYCLE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.cycleRideTitle)}</p><div class="depth"><button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
+      ${CALCIUM_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.calciumTitle)}</p><div class="depth"><button type="button" class="chip" data-calcium="${CALCIUM_FOR_TOPIC[id]}">${esc(STRINGS.followCalcium)}: ${esc(CONTENT.calcium.journeys[CALCIUM_FOR_TOPIC[id]].name)}</button></div></div>` : ""}`;
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
     const fig = root.querySelector("figure.ill");
     const restore = bindMarks(fig, fig.querySelector(".mk-tip"), i => esc(ctx.labels[i - 1]), pinned);
@@ -13290,6 +13592,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => startStep(b.dataset.step || null)));
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
+    root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
   }
 
@@ -13405,6 +13708,44 @@ const Panel = (() => {
     root.querySelector("[data-home]").addEventListener("click", stopStep);
     root.querySelector("[data-stop]").addEventListener("click", stopStep);
     root.querySelectorAll("[data-impulse]").forEach(b => b.addEventListener("click", () => startImpulse(b.dataset.impulse)));
+    root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+  }
+
+  /* while following calcium: its legs as numbered stops, the current one explained, and the other journey */
+  function renderCalcium(s){
+    const C = CONTENT.calcium, j = CALCIUM_BY_ID[s.calcium], jc = C.journeys[j.id], seg = s.calciumSeg || 0, li = LEVEL_INDEX[s.level];
+    const text = levelText(C.stops[j.legs[seg].stop], s.level);
+    const steps = j.legs.map((l, i) => `<li style="--c:${MOLECULES[l.m][0]}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(C.stops[l.stop].name)}</li>`).join("");
+    const list = CALCIUMS.map(x => `<button type="button" class="chip${x.id === j.id ? " primary" : ""}" data-ct="${x.id}"${x.id === j.id ? ` aria-pressed="true"` : ""}>${esc(C.journeys[x.id].name)}</button>`).join("");
+    sim = null;
+    root.className = "panel-inner enter";
+    root.innerHTML = `
+      <div class="crumb">
+        <button type="button" class="link" data-home>
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
+        </button>
+        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+      </div>
+      <h2>${esc(STRINGS.calciumTitle)}</h2>
+      <p class="lede">${esc(STRINGS.calciumLede)}</p>
+      <section class="sys-card" style="--sc:${SYSTEM_BY_ID[j.sys].color}">
+        <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(jc.name)}</h3><span class="when">${esc(jc.group)}</span></div>
+        <p class="sys-blurb">${esc(jc.blurb)}</p>
+      </section>
+      <ol class="journey-steps">${steps}</ol>
+      <div class="reading">
+        <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
+        <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
+        <div class="depth">${depthChips(li)}</div>
+      </div>
+      <div class="related"><p>${esc(STRINGS.calciumTitle)}</p><div class="depth">${list}</div></div>
+      <div class="related"><div class="depth">
+        <button type="button" class="chip" data-stop>${esc(STRINGS.stopFollowing)}</button>
+      </div></div>
+      <p class="hint">${esc(STRINGS.calciumHint)}</p>`;
+    root.querySelector("[data-home]").addEventListener("click", stopCalcium);
+    root.querySelector("[data-stop]").addEventListener("click", stopCalcium);
+    root.querySelectorAll("[data-ct]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.ct)));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
   }
 
@@ -13707,8 +14048,9 @@ const Panel = (() => {
 
   function render(s, force){
     const stage = sleepMinute(s.hour) >= 0 ? sleepAt(s.hour).stage + HYPNO.segs.findIndex(g => sleepMinute(s.hour) < g.to) : "";
-    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic;
-    const key = cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
+    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic, liming = s.calcium != null && !s.topic;
+    const key = liming ? `calcium:${s.calcium}|${s.level}|${s.calciumSeg}`
+              : cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
               : cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
               : stepping ? `step:${s.step}|${s.level}|${s.stepSeg}`
               : fighting ? `infection:${s.infection}|${s.level}|${s.infectionSeg}`
@@ -13723,7 +14065,7 @@ const Panel = (() => {
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
-    cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
+    liming ? renderCalcium(s) : cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
     if (!animate) root.classList.remove("enter");
     if (animate) $("#panel").scrollTop = 0;
   }
@@ -14661,6 +15003,92 @@ function stopHeat(){
   store.set({ heat: null, heatSeg: null, ridePaused: false });
 }
 /* =========================================================================
+   CALCIUM CARD — over the body while calcium is followed: where it is, what
+   carries the story (the ion, or vitamin D in its three forms), the kind of
+   leg, real time elapsed and the time-lapse
+   ========================================================================= */
+const CalciumCard = (() => {
+  const box = $("#calciumCard");
+  let els = null, last = {}, li = -1, arrived = false, scrub = null;
+  function build(){
+    box.innerHTML = `
+      <p class="j-kicker">${esc(STRINGS.followingCalcium)}</p>
+      <p class="j-where"></p>
+      <div class="j-sat"><span>${esc(STRINGS.realTime)}</span><div class="j-bar"><i></i></div><b></b></div>
+      <p class="j-meta"></p>
+      <p class="j-toast"></p>
+      <div class="j-btns">
+        <button type="button" class="chip" data-j="next">${esc(STRINGS.nextStop)}</button>
+        <button type="button" class="chip primary" data-j="stop">${esc(STRINGS.stopFollow)}</button>
+      </div>`;
+    els = { where: box.querySelector(".j-where"), bar: box.querySelector(".j-bar i"), time: box.querySelector(".j-sat b"),
+            meta: box.querySelector(".j-meta"), toast: box.querySelector(".j-toast"), next: box.querySelector("[data-j=next]") };
+    scrub = rideScrub(box, CalciumRide, STRINGS.scrubRide, lapseClock(CalciumRide));
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-j]"); if (!b) return;
+      if (b.dataset.j === "stop") stopCalcium();
+      else { CalciumRide.next(); tick(); }
+    });
+  }
+  const set = (k, v, f) => { if (last[k] !== v){ last[k] = v; f(v); } };
+  function tick(){
+    const s = store.get(); if (s.calcium == null) return;
+    const q = CalciumRide.info(); if (!q) return;
+    if (q.li !== li){ li = q.li; if (s.calciumSeg !== li) store.set({ calciumSeg: li }); }
+    const L = q.leg, col = MOLECULES[L.m][0];
+    set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
+    set("where", CONTENT.calcium.stops[L.stop].name, v => els.where.textContent = v);
+    set("time", fmtDur(q.real), v => els.time.textContent = v);
+    set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");
+    const f = q.factor, speed = f < 1 ? STRINGS.slowed(1 / f) : STRINGS.sped(f);
+    const meta = q.done ? STRINGS.calciumDone(fmtDur(q.total)) : `${MOLECULES[L.m][1]} · ${STRINGS.calciumKind[L.kind]} · ${speed}`;
+    set("meta", meta, v => els.meta.textContent = v);
+    if (q.done !== arrived){
+      arrived = q.done;
+      els.toast.textContent = arrived ? CONTENT.calcium.journeys[q.id].effect : "";
+      els.toast.classList.toggle("on", arrived);
+      els.next.textContent = arrived ? STRINGS.replay : STRINGS.nextStop;
+    }
+    scrub.sync();
+  }
+  function reset(){ last = {}; li = -1; arrived = false; if (scrub) scrub.reset(); if (els){ els.toast.classList.remove("on"); els.next.textContent = STRINGS.nextStop; } }
+  function sync(s){
+    const on = s.calcium != null && !s.topic;
+    if (on !== box.classList.contains("on")){
+      box.classList.toggle("on", on);
+      if (on){ reset(); tick(); }
+    }
+  }
+  return { build, tick, sync, reset };
+})();
+
+/* Start following calcium. The ion starts in a lunchtime sandwich, so outside
+   lunch the clock jumps to it; vitamin D is made only in strong sun, so outside
+   VITD_HOURS the clock jumps to 11:00. Each journey makes its own system live:
+   the bones for the ion, the skin for vitamin D. replay = start again from the
+   same hour. */
+function startCalcium(id, replay = false){
+  stopRides("calcium");
+  id = CALCIUM_BY_ID[id] ? id : (store.get().live === "integumentary" ? "vitd" : "ion");
+  const c = CALCIUM_BY_ID[id];
+  if (store.get().live !== c.sys) setLive(c.sys);
+  let hour = replay ? CalciumRide.startHour() : store.get().hour;
+  if (!replay){
+    if (id === "ion"){ if (!inRange(wrapH(hour), LUNCH.from, LUNCH.to)) hour = LUNCH.from + .15; }
+    else if (!(wrapH(hour) >= VITD_HOURS[0] && wrapH(hour) < VITD_HOURS[1])) hour = 11;
+  }
+  store.set({ hour, playing: false });
+  CalciumRide.start(id, hour); CalciumCard.reset();
+  store.set({ calcium: id, calciumSeg: 0, topic: null, ridePaused: false });
+  CalciumCard.tick();
+  showScene();
+}
+function stopCalcium(){
+  if (store.get().calcium == null) return;
+  CalciumRide.stop();
+  store.set({ calcium: null, calciumSeg: null, ridePaused: false });
+}
+/* =========================================================================
    CYCLE CARD — over the body while a cycle is followed: where the ride is, the
    messenger, the cycle day, the hormone reading of the stop and the time-lapse
    ========================================================================= */
@@ -14747,7 +15175,7 @@ function stopCycle(){
 }
 /* end every ride except one (a new ride starting, or Back / Escape ending them all) */
 function stopRides(except){
-  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle };
+  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle, calcium: stopCalcium };
   for (const k in stops) if (k !== except) stops[k]();
 }
 
@@ -14764,6 +15192,7 @@ const INFECTION_W = 240; /* … and an infection */
 const STEP_W = 220;    /* … and a step */
 const HEAT_W = 240;    /* … and heat */
 const CYCLE_W = 220;   /* … and a cycle */
+const CALCIUM_W = 240; /* … and calcium */
 const BODY_MAX = 4;     /* in time-lapse, the heart, breath and blood run at most this much faster… */
 const CLOCK_MAX = 3 * 3600; /* …and the day clock at most 3 h per second, so the sky doesn't strobe */
 function cameraFor(s){
@@ -14777,6 +15206,7 @@ function cameraFor(s){
   if (s.step != null && !s.topic) return Camera.focusView(Scene.toView(StepRide.pos()), STEP_W);
   if (s.heat != null && !s.topic) return Camera.focusView(Scene.toView(HeatRide.pos()), HEAT_W);
   if (s.cycle != null && !s.topic) return Camera.focusView(Scene.toView(CycleRide.pos()), CYCLE_W);
+  if (s.calcium != null && !s.topic) return Camera.focusView(Scene.toView(CalciumRide.pos()), CALCIUM_W);
   if (!s.topic) return Camera.homeView();
   const t = Topics.get(s.topic), p = Scene.toView(Scene.focusPoints[s.topic]), k = t.pull || 0, c = CONFIG.focusCenter;
   return Camera.focusView({ x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) }, t.zoom || 300);
@@ -14799,7 +15229,7 @@ store.subscribe((s, prev) => {
   }
   Pins.render(s);
   const free = !s.topic && !riding(s);
-  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
+  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle || s.calcium !== prev.calcium){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
   /* opening an organ, or animating another system, ends the ride */
   if (s.follow != null && (s.topic || s.live !== "circulatory")) queueMicrotask(stopFollow);
   if (s.impulse != null && (s.topic || s.live !== "nervous")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "nervous") stopImpulse(); });
@@ -14811,6 +15241,7 @@ store.subscribe((s, prev) => {
   if (s.step != null && (s.topic || s.live !== "musculoskeletal")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "musculoskeletal") stopStep(); });
   if (s.heat != null && (s.topic || s.live !== "integumentary")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "integumentary") stopHeat(); });
   if (s.cycle != null && (s.topic || s.live !== "reproductive" || s.sex !== "f")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "reproductive" || t.sex !== "f") stopCycle(); });
+  if (s.calcium != null && (s.topic || s.live !== CALCIUM_BY_ID[s.calcium].sys)) queueMicrotask(() => { const t = store.get(); if (t.calcium != null && (t.topic || t.live !== CALCIUM_BY_ID[t.calcium].sys)) stopCalcium(); });
   Journey.sync(s);
   ImpulseCard.sync(s);
   CascadeCard.sync(s);
@@ -14821,6 +15252,7 @@ store.subscribe((s, prev) => {
   StepCard.sync(s);
   HeatCard.sync(s);
   CycleCard.sync(s);
+  CalciumCard.sync(s);
   if (s.topic !== prev.topic){
     if (s.topic) Camera.resetZoom();
     Sheet.sync(s);
@@ -14845,7 +15277,7 @@ function applySystems(s){
    EXPORT — the adapter for the shared Export menu (EXPORT ENGINE, synced from
    organs/_template.html): figures, caption, link, settings, data and the clock
    ========================================================================= */
-const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle"];
+const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle", "calcium"];
 function rideEngines(){
   return {
     follow: { eng: { progress: Particles.lapProgress, seek: Particles.lapSeek }, start: id => startFollow(id), label: "One lap of the red cell" },
@@ -14857,7 +15289,8 @@ function rideEngines(){
     infection: { eng: InfectionRide, start: id => startInfection(id), label: "The whole infection" },
     step: { eng: StepRide, start: id => startStep(id), label: "The whole step" },
     heat: { eng: HeatRide, start: id => startHeat(id), label: "The whole journey of the heat" },
-    cycle: { eng: CycleRide, start: id => startCycle(id), label: "The whole cycle" }
+    cycle: { eng: CycleRide, start: id => startCycle(id), label: "The whole cycle" },
+    calcium: { eng: CalciumRide, start: id => startCalcium(id), label: "The whole journey of the calcium" }
   };
 }
 const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
@@ -14998,6 +15431,7 @@ function init(){
   StepRide.init();
   HeatRide.init();
   CycleRide.init();
+  CalciumRide.init();
   Hotspots.build();
   Controls.build();
   Journey.build();
@@ -15010,6 +15444,7 @@ function init(){
   StepCard.build();
   HeatCard.build();
   CycleCard.build();
+  CalciumCard.build();
   /* tap a red cell on the body to follow it */
   $("#scene").addEventListener("click", e => {
     const s = store.get();
@@ -15089,7 +15524,7 @@ function init(){
     /* bullet time: while an impulse is followed the body (and the clock) run slowed down.
        Time-lapse: while a hormone cascade is followed the clock runs at the real
        time of the signal (capped), and the body faster (capped harder) */
-    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : null;
+    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : st.calcium != null ? CalciumRide : null;
     const k = st.impulse != null ? Impulse.timeScale() : st.step != null ? StepRide.timeScale() : lapse ? lapse.timeScale() : st.breath != null ? BreathRide.timeScale() : 1;
     /* a paused ride freezes everything: the rider, the body and the clock */
     const paused = st.ridePaused && riding(st) && !st.topic;
@@ -15154,6 +15589,8 @@ function init(){
     CycleRide.tick(brdt);
     if (st.cycle != null && !st.topic && !paused) cycleRideClock();
     CycleCard.tick();
+    CalciumRide.tick(brdt);
+    CalciumCard.tick();
   }
   requestAnimationFrame(frame);
   /* the Export menu holds the loop and steps the body frame by frame */
@@ -15180,7 +15617,7 @@ function init(){
 }
 /* the view as URL parameters (read back by the store on start and by startRideFromURL):
    ?level=&hour=&topic=&shown=&live=&ride=<kind>:<id> */
-const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID };
+const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID, calcium: CALCIUM_BY_ID };
 function rideOf(s){
   for (const kind of Object.keys(RIDES)) if (s[kind] != null)
     return { kind, id: kind === "follow" ? null : s[kind], seg: s[kind + "Seg"] ?? null };
@@ -15202,7 +15639,7 @@ function startRideFromURL(){
   const v = URLP.get("ride"); if (!v) return;
   const [kind, id] = v.split(":");
   if (!(kind in RIDES) || (RIDES[kind] && !RIDES[kind][id])) return;
-  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id) };
+  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id), calcium: () => startCalcium(id) };
   requestAnimationFrame(() => start[kind]());
 }
 init();

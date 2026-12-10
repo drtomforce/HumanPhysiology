@@ -510,7 +510,7 @@ if (recheckLog.length) appendFileSync(RECHECKS, recheckLog.map(r => JSON.stringi
 const SECTION_LABELS = {
   "body-content:topics": "Topics", "body-content:systems": "Body systems", "body-content:journey": "Cell ride",
   "body-content:breath": "Breath ride", "body-content:bite": "Bite ride", "body-content:urine": "Drop ride",
-  "body-content:impulse": "Impulse ride", "body-content:cascade": "Hormone ride", "body-content:infection": "Infection ride",
+  "body-content:impulse": "Impulse ride", "body-content:cascade": "Hormone ride", "body-content:infection": "Infection ride", "body-content:calcium": "Calcium ride",
   "body-content:sleepStages": "Sleep stages", "body-content:subject": "The subject", "body-hours": "Hour by hour",
   "organ-meta": "Header & stats", glossary: "Glossary", code: "Model & code",
   "organ-content:sections": "Sections", "organ-content:parts": "Parts", "organ-content:phases": "Through the day",

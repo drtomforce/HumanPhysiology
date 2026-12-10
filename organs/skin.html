@@ -735,6 +735,7 @@ canvas.trace{ display:block; width:100%; }
         <h3>UV light in the skin</h3>
         <div class="fig-tools" id="sunTools"></div>
         <svg id="sunFig" data-export-name="Sun on the skin" viewBox="0 0 560 300" role="img" aria-label="Sunlight on the skin: UVB stopping in the epidermis and UVA reaching the dermis, sunscreen and melanin absorbing them, DNA damage in the basal cells, dermal vessels widening in a sunburn, and vitamin D made from 7-dehydrocholesterol and passed to the liver and kidney"></svg>
+        <div class="chips" style="margin-top:10px"><a class="chip on" id="vitdRide" href="../index.html?ride=calcium:vitd">Follow vitamin D from the sun to the gut on the body ›</a></div>
       </div>
       <aside class="side">
         <div class="panel">
@@ -6023,6 +6024,7 @@ function renderAll(){
   if (P.spf >= 15) um.push(`<p class="note">${O.text({ ms: "Sunscreen only protects as stated if you put on plenty: just over half a teaspoon for each arm and for the face and neck. Most people use much less.", college: `SPF ${P.spf} at 2 mg/cm²; real application (~0.5–1 mg/cm²) gives a quarter to a half of the labelled protection. In trials, regular sunscreen use did not cause vitamin D deficiency.` })}</p>`);
   if (P.stype >= 5 && P.uvi < 4) um.push(`<p class="note">${O.text({ ms: "Darker skin needs longer in the sun to make the same vitamin D, so people with dark skin living in northern Europe are more likely to run low.", college: "More melanin raises the UV dose needed for the same previtamin D (a higher MED); SACN advises year-round supplements for people with dark skin in the UK." })}</p>`);
   putHTML($("#sunMsg"), um.join(""));
+  const vitdRide = $("#vitdRide"); if (vitdRide) vitdRide.href = O.href({ ride: "calcium:vitd" });
   /* wound */
   const W = S.W, HW = H.W, ws = W.st(V.wday), hws = HW.st(V.wday);
   ro("wStr", f0(ws.strength), "%", D0(ws.strength, hws.strength)); ro("wPhase", O.levelText(WPHASE[woundPhase(ws.x)]), "");

@@ -686,6 +686,7 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" id="caTools"></div>
         <svg id="caFig" data-export-name="Calcium balance" viewBox="0 0 560 420" role="img" aria-label="Calcium flows each day between the gut, the blood, bone and the kidney, with the hormones that steer them: PTH from the parathyroid glands acting on bone and kidney, vitamin D made in the skin, turned into 25-hydroxyvitamin D in the liver and calcitriol in the kidney, which raises absorption in the gut, and calcitonin from the thyroid; a gauge shows the blood calcium against its normal range"></svg>
         <div class="legend"><span><i class="dot" style="--c:var(--ca)"></i>Calcium (mmol/day)</span><span><i class="dash" style="--c:var(--pth)"></i>PTH</span><span><i class="dash" style="--c:var(--d3)"></i>Vitamin D</span><span><i class="dash" style="--c:var(--ct)"></i>Calcitonin</span></div>
+        <div class="chips" style="margin-top:10px"><a class="chip on" id="caRide" href="../index.html?ride=calcium:ion">Follow a calcium ion on the body ›</a></div>
       </div>
       <aside class="side">
         <div class="panel">
@@ -5601,6 +5602,7 @@ function renderAll(){
   if (P.diet < 700) cm.push(msg("", { ms: "Not much calcium in the food", college: `Dietary calcium ${P.diet} mg/day` }, { ms: "Adults in the UK need about 700 mg a day; many European countries suggest 950–1,000 mg.", college: "UK reference nutrient intake 700 mg/day; EFSA’s population reference intake 950 mg/day (1,000 mg at 18–24). Low intake raises PTH and draws on the skeleton." }));
   if (e.ca * e.ph > 4.4) cm.push(msg("warn", { ms: "Calcium settling in the wrong places", college: `Ca × P ${f1(e.ca * e.ph)} mmol²/L²` }, { ms: "With too much phosphate, calcium phosphate can harden blood vessels and other soft tissues.", college: "Above ~4.4 mmol²/L² calcium phosphate precipitates in vessels and soft tissues, a driver of vascular calcification in kidney failure. Phosphate binders, diet and dialysis lower it." }));
   putHTML($("#caMsg"), cm.join(""));
+  const caRide = $("#caRide"); if (caRide) caRide.href = O.href({ ride: "calcium:ion" });
   /* marrow */
   ro("mHb", f0(M.hb[di]), "g/L", D0(M.hb[di], HM.hb[hdi])); ro("mRet", f1(M.ret[di]), "%", D0(M.ret[di], HM.ret[hdi], 1));
   ro("mEpo", f0(M.epo[di]), "IU/L", D0(M.epo[di], HM.epo[hdi])); ro("mN", f1(M.n[di]), "×10⁹/L", D0(M.n[di], HM.n[hdi], 1));

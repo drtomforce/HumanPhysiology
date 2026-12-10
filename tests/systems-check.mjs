@@ -17,7 +17,14 @@
    For the muscles & skeleton it plays the step journey (?ride=step:<id>) stop by stop from
    an hour outside the run (the clock must jump to the run), checks its text at four levels,
    that the foot lands and the bone bends when the ride says (the stride is pinned to it),
-   "Other leg", and that tapping a shin starts a step on that side.
+   "Other leg", and that tapping a shin starts a step on that side. Then it plays both calcium
+   journeys (?ride=calcium:<id>) stop by stop: the ion from an hour outside lunch (the clock
+   must jump to lunch) and vitamin D from the evening (the clock must jump to late morning),
+   each making its own system live; it checks their text at four levels, that the rider
+   reaches the duodenum, the parathyroids, the glomerulus and the thigh bone (the ion) or a
+   sweat pore, the liver, the proximal tubule and the duodenum (vitamin D), the arrival,
+   Replay, the panel's switch between the two, that making another system live ends the ride,
+   the card's button, and the bones and skin panels' chips.
    For the skin it checks the heat balance: at rest radiation > convection > evaporation, in
    the run evaporation > convection > radiation, heat lost within 10% of heat made at noon and
    at the end of the run, skin cooler and skin blood flow ~4× higher in the run than at noon,
@@ -131,7 +138,7 @@ for (const id of ids.filter(x => x.includes(only))){
   }
 
   if (id === "immune") await infections(page, fail);
-  if (id === "musculoskeletal") await steps(page, fail);
+  if (id === "musculoskeletal"){ await steps(page, fail); await calciums(page, fail); }
   if (id === "integumentary"){ await skin(page, fail); await heats(page, fail); }
   if (id === "reproductive") await repro(page, fail);
 
@@ -303,6 +310,87 @@ async function heats(page, fail){
     else if (t.hour < 17.1 || t.hour > 18) fail(`a tap at noon left the clock at ${t.hour.toFixed(2)} h, not in the run`);
   }
   console.log(`  ✓ ${Object.keys(C.journeys).length} heat journey(s) at two levels, the rider at the hypothalamus, a pore and the air, Replay, the skin chip, tap a pore`);
+}
+/* the calcium journeys, stop by stop: where the rider goes, Replay, the switch between them, the card's button and the organ chips */
+async function calciums(page, fail){
+  const C = await page.evaluate(() => JSON.parse(document.getElementById("body-content").textContent).calcium);
+  for (const [k, st] of Object.entries(C.stops))
+    for (const lv of ["name", "ms", "hs", "college", "phd"]) if (!st[lv] || st[lv].length < (lv === "name" ? 3 : 40)) fail(`calcium stop ${k} has no ${lv} text`);
+  const rider = () => page.evaluate(() => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(document.querySelector("#s-calciumRide .cas-dot").getAttribute("transform")); return [+m[1], +m[2]]; });
+  const near = (p, q, d) => p && Math.hypot(p[0] - q[0], p[1] - q[1]) < d;
+  /* where each journey starts, which system it makes live, and where the rider must be at some stops */
+  const RUNS = {
+    ion: { from: 10, sys: "musculoskeletal", hours: [12.25, 13.5], at: { absorbed: [580, 552], casr: [607, 258], filtered: [542, 512], osteoblast: [556, 730] } },
+    vitd: { from: 20, sys: "integumentary", hours: [10.9, 11.6], at: { liver25: [550, 474], kidney1a: [538, 514], vdr: [580, 552] } }
+  };
+  for (const j of Object.keys(C.journeys)){
+    const R = RUNS[j];
+    if (!R){ fail(`calcium journey ${j} has no check`); continue; }
+    for (const lv of ["ms", "phd"]){
+      await page.goto(base + `?hour=${R.from}&level=${lv}&ride=calcium:${j}`);
+      await page.waitForTimeout(900);
+      await page.evaluate(() => { window.store = HumanPhysiology.store; });
+      const st = await page.evaluate(() => ({ id: store.get().calcium, live: store.get().live, hour: store.get().hour, n: document.querySelectorAll(".journey-steps li").length,
+        card: document.querySelector("#calciumCard").classList.contains("on") }));
+      if (st.id !== j || st.live !== R.sys || !st.card){ fail(`?ride=calcium:${j} did not start it (${JSON.stringify(st)})`); continue; }
+      if (st.hour < R.hours[0] || st.hour > R.hours[1]) fail(`started at ${R.from}:00, the ${j} ride left the clock at ${st.hour.toFixed(2)} h, not in ${R.hours.join("–")} h`);
+      const at = {};
+      await page.evaluate(() => store.set({ ridePaused: true }));
+      for (let i = 0; i < st.n; i++){
+        await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+        await page.evaluate(() => store.set({ ridePaused: true })); await page.waitForTimeout(80);
+        const r = await page.evaluate(() => ({ seg: store.get().calciumSeg, where: document.querySelector("#calciumCard .j-where").textContent,
+          on: (document.querySelector(".journey-steps li.on") || {}).textContent, text: (document.querySelector("#panel .reading .text") || {}).textContent || "",
+          meta: document.querySelector("#calciumCard .j-meta").textContent }));
+        if (r.where !== r.on) fail(`${j} (${lv}), stop ${i + 1}: the card says "${r.where}" but the panel marks "${r.on}"`);
+        if (r.text.length < 40) fail(`${j} (${lv}), stop ${i + 1}: no text in the panel`);
+        if (/undefined|NaN/.test(r.meta)) fail(`${j} (${lv}), stop ${i + 1}: the card's meta reads "${r.meta}"`);
+        if (r.seg !== i) fail(`${j} (${lv}): stop ${i + 1} shows as stop ${r.seg + 1}`);
+        at[r.where] = await rider();
+        await page.click("#calciumCard [data-j=next]");
+        await page.waitForTimeout(120);
+      }
+      await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+      const end = await page.evaluate(() => ({ toast: document.querySelector("#calciumCard .j-toast").textContent, meta: document.querySelector("#calciumCard .j-meta").textContent }));
+      if (end.toast !== C.journeys[j].effect) fail(`${j}: arrival says "${end.toast}", not "${C.journeys[j].effect}"`);
+      if (!/of real time/.test(end.meta)) fail(`${j}: the end says "${end.meta}", without the time it took`);
+      for (const [k, q] of Object.entries(R.at)) if (!near(at[C.stops[k].name], q, 4)) fail(`${j}: at "${C.stops[k].name}" the rider is at ${at[C.stops[k].name]}, not ${q}`);
+      if (j === "vitd"){
+        const pores = await page.evaluate(() => [...document.querySelectorAll("#s-skin .sk-pore")].map(e => [+e.getAttribute("cx"), +e.getAttribute("cy")]));
+        if (!pores.some(q => near(at[C.stops.uvb.name], q, 3))) fail(`vitd: in the sun the rider is at ${at[C.stops.uvb.name]}, not on the skin's pore`);
+      }
+      /* Replay starts again from the first stop, at the same time of day */
+      await page.click("#calciumCard [data-j=next]"); await page.waitForTimeout(300);
+      const again = await page.evaluate(() => ({ seg: store.get().calciumSeg, id: store.get().calcium, hour: store.get().hour }));
+      if (again.id !== j || again.seg !== 0 || again.hour < R.hours[0] || again.hour > R.hours[1]) fail(`${j}: Replay didn't start again (${JSON.stringify(again)})`);
+    }
+  }
+  /* the panel switches to the other journey, and its system goes live */
+  await page.click("#panel [data-ct=ion]"); await page.waitForTimeout(400);
+  const sw = await page.evaluate(() => ({ id: store.get().calcium, live: store.get().live }));
+  if (sw.id !== "ion" || sw.live !== "musculoskeletal") fail(`the panel's switch didn't start the ion with the bones live (${JSON.stringify(sw)})`);
+  /* making another system live ends it */
+  await page.click('#sysSwitch [data-sys="nervous"] .sw-name'); await page.waitForTimeout(400);
+  if (await page.evaluate(() => store.get().calcium != null || document.querySelector("#calciumCard").classList.contains("on"))) fail("making the nerves live didn't end the calcium ride");
+  /* the muscles & skeleton card's button */
+  await page.click('#sysSwitch [data-sys="musculoskeletal"] .sw-name'); await page.waitForTimeout(400);
+  const btn = await page.$('.sys-card [data-calcium="ion"]');
+  if (!btn) fail("the muscles & skeleton card has no calcium button");
+  else {
+    await btn.click(); await page.waitForTimeout(400);
+    if ((await page.evaluate(() => store.get().calcium)) !== "ion") fail("the muscles & skeleton card's button didn't start the calcium ion");
+    await page.click("#calciumCard [data-j=stop]"); await page.waitForTimeout(400);
+    if (await page.evaluate(() => store.get().calcium != null)) fail("Stop didn't end the calcium ride");
+  }
+  /* the bones and skin panels offer them */
+  for (const [topic, want] of [["bones", "ion"], ["skin", "vitd"]]){
+    await page.evaluate(t => store.set({ topic: t }), topic); await page.waitForTimeout(500);
+    if (!(await page.$("#panel [data-calcium]"))){ fail(`the ${topic} panel has no calcium chip`); continue; }
+    await page.click("#panel [data-calcium]"); await page.waitForTimeout(500);
+    if ((await page.evaluate(() => store.get().calcium)) !== want) fail(`the ${topic} panel's chip didn't start ${want}`);
+    await page.click("#calciumCard [data-j=stop]"); await page.waitForTimeout(400);
+  }
+  console.log(`  ✓ ${Object.keys(C.journeys).length} calcium journeys at two levels, the rider at each organ, Replay, the switch, another system ends it, the card's button, the bones and skin chips`);
 }
 /* the reproductive (HPG) axis: its channels, a pulse reaching the gonads and feedback coming back, and the sex switch */
 async function repro(page, fail){

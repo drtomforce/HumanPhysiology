@@ -39,6 +39,12 @@
        (the acidosis shifts K⁺ out of cells) although the body is already over 200 mmol short,
        then low-normal by day 3; ketoacids shift far less; vomiting falls below 3.5 mmol/L with
        a deficit of hundreds of mmol, and saline halves both; altitude barely moves it;
+     - breathing slowed for two days: PaCO₂ rises at once with bicarbonate barely moved (the
+       acute rule, about 1 mmol/L per 10 mmHg) and the pH falls below 7.32; over the two days
+       the kidneys take bicarbonate towards the chronic 3.5–4 per 10 mmHg and the pH back up at
+       an unchanged PaCO₂; when the sedation stops the pH overshoots above the resting one (a
+       post-hypercapnic alkalosis); with the loop cut PaCO₂ rises further, and in severe COPD
+       further again, with the pH below 7.25 (acute on chronic);
      - the baroreflex: a healthy person standing loses under 5 mmHg and gains 8–20 bpm;
        with the reflex cut pressure falls by 15 mmHg or more with no rise in heart rate;
        a litre of fluid lost raises the heart rate further; a litre bled with no reflex
@@ -141,7 +147,7 @@ for (const scheme of ["light", "dark"]){
     const { wRun, WB } = window.__homeo;
     const { aRun, cRun } = window.__homeo;
     const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, tot: x.tot, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
-    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl, gap: x.gap, clp: x.clp, kp: x.kp, kd: x.kd }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, gapMax: r.gapMax, kl: r.end.kl, kMin: r.kMin, kMax: r.kMax, kdMax: r.kdMax, d36: pick(r.pts.find(x => x.t === 36)), R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
+    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl, gap: x.gap, clp: x.clp, kp: x.kp, kd: x.kd }); return { b: pick(r.base), hr1: pick(r.hr1), two: pick(r.two), one: pick(r.one), three: pick(r.three), end: pick(r.end), min: r.phMin, max: r.phMax, phMaxLate: r.phMaxLate, gapMax: r.gapMax, kl: r.end.kl, kMin: r.kMin, kMax: r.kMax, kdMax: r.kdMax, d36: pick(r.pts.find(x => x.t === 36)), R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000, u8: r.end.uosm, ddU: r.ddU, rise: r.ddRise, adh2: r.two.adh }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
@@ -160,10 +166,11 @@ for (const scheme of ["light", "dark"]){
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wPp: w({ habit: 10, wchal: "ddavp" }), wFlood: w({ habit: 16 }), wLoss: w({ wchal: "loss" }),
       aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }), aKeto: a({ achal: "keto" }),
+      aSed: a({ achal: "sedate" }), aSedCut: a({ achal: "sedate" }, true), aSedCopd: a({ achal: "sedate", lung: 35 }),
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, aKeto, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, aKeto, aSed, aSedCut, aSedCopd, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -251,6 +258,18 @@ for (const scheme of ["light", "dark"]){
     `a day of vomiting: HCO₃⁻ ${aVom.one.B.toFixed(1)}, pH ${aVom.max.toFixed(2)} at most, PaCO₂ +${vComp.toFixed(2)} mmHg per mmol/L; day 3 pH ${aVom.three.ph.toFixed(2)} with ${Math.round(aVom.three.Cl)} mmol of chloride missing`, `vomiting: ${JSON.stringify(aVom)}`);
   check(aSal.three.ph < 7.43 && aSal.three.B < aVom.three.B - 3 && aSal.three.Cl === 0 && aSal.Rmin < 0,
     `vomiting, then saline: day 3 pH ${aSal.three.ph.toFixed(2)}, HCO₃⁻ ${aSal.three.B.toFixed(1)}, bicarbonate excreted (${Math.round(aSal.Rmin)} mmol/day at most)`, `saline: ${JSON.stringify(aSal)}`);
+  /* breathing slowed: the acute respiratory acidosis of the first hour, the kidneys' answer
+     over two days, and the alkalosis left when the carbon dioxide falls back */
+  const sedAcute = (aSed.hr1.B - aSed.b.B) / (aSed.hr1.P - aSed.b.P) * 10, sedChr = (aSed.two.B - aSed.b.B) / (aSed.two.P - aSed.b.P) * 10;
+  check(aSed.hr1.P > 45 && sedAcute > .5 && sedAcute < 2 && aSed.hr1.ph < 7.32 && sedChr > 2.5 && sedChr < 4.5
+      && aSed.two.ph > aSed.hr1.ph + .03 && Math.abs(aSed.two.P - aSed.hr1.P) < 2 && aSed.phMaxLate > aSed.b.ph + .02 && aSed.end.ph < aSed.b.ph + .01,
+    `breathing slowed: PaCO₂ ${aSed.hr1.P.toFixed(0)} mmHg with pH ${aSed.hr1.ph.toFixed(2)} at 1 h (HCO₃⁻ +${sedAcute.toFixed(1)} per 10 mmHg), pH ${aSed.two.ph.toFixed(2)} by 48 h at the same PaCO₂ (+${sedChr.toFixed(1)} per 10 mmHg), then up to ${aSed.phMaxLate.toFixed(2)} when it stops and back to ${aSed.end.ph.toFixed(2)}`,
+    `slowed breathing: ${JSON.stringify(aSed)}`);
+  check(aSedCut.hr1.P > aSed.hr1.P + 5 && aSedCut.hr1.ph < aSed.hr1.ph - .03 && Math.abs(aSedCut.two.B - aSedCut.b.B) < 3,
+    `loop cut: PaCO₂ ${aSedCut.hr1.P.toFixed(0)} mmHg and pH ${aSedCut.hr1.ph.toFixed(2)}, with no renal answer`, `slowed breathing, loop cut: ${JSON.stringify(aSedCut)}`);
+  check(aSedCopd.b.B > 26 && aSedCopd.hr1.P > aSed.hr1.P + 20 && aSedCopd.hr1.ph < 7.25 && aSedCopd.hr1.po2 < 60 && aSedCopd.phMaxLate > aSedCopd.b.ph + .04,
+    `severe COPD sedated: HCO₃⁻ ${aSedCopd.b.B.toFixed(1)} before, PaCO₂ ${aSedCopd.hr1.P.toFixed(0)} mmHg, pH ${aSedCopd.hr1.ph.toFixed(2)}, PaO₂ ${aSedCopd.hr1.po2.toFixed(0)} mmHg at 1 h`, `sedated COPD: ${JSON.stringify(aSedCopd)}`);
+
   /* the anion gap: normal with bicarbonate lost (chloride rises), high with ketoacids, which then close it before the bicarbonate returns */
   check(Math.abs(aH.b.gap - 12) < .01 && Math.abs(aH.b.clp - 104) < .01 && aH.gapMax < 15 && aH.one.clp > 110,
     `a day of acid: anion gap ${aH.gapMax.toFixed(1)} at most, chloride ${aH.one.clp.toFixed(0)} mmol/L at 24 h (normal gap, hyperchloraemic)`, `acid gap: ${JSON.stringify(aH)}`);
@@ -326,7 +345,7 @@ for (const scheme of ["light", "dark"]){
     if (n !== 1) fail(`the water challenge "${v}" registered ${n} changes, not 1`);
     await page.click("[data-alt-reset]"); await page.waitForTimeout(60);
   }
-  for (const v of ["vomit", "saline", "alt"]){
+  for (const v of ["vomit", "saline", "alt", "sedate"]){
     await page.click(`#aSeg [data-v="${v}"]`); await page.waitForTimeout(80);
     const na = await page.evaluate(() => document.querySelectorAll(".alt-go").length);
     if (na !== 1) fail(`the pH challenge "${v}" registered ${na} changes, not 1`);

@@ -268,7 +268,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Quantity | Rest value | Range / exercise | Used on | Source |
 |---|---|---|---|---|
 | Heart rate | ~70 bpm awake, ~52–55 asleep | ~150 in the run | body, heart | `guyton14` ch. 9, 21 |
-| Stroke volume | ~70 mL | ~105 mL upright running (+~50%) | body, heart | `guyton14` ch. 9; `rowell1993` |
+| Stroke volume | ~70 mL (EDV ~120–125, ESV ~50–55 mL) | ~105 mL upright running (+~50%) | body, heart | `guyton14` ch. 9; `rowell1993`; `klabunde-web` HD002e, CF010 (looked up 2026-12-10: SV ~70 mL, EDV 120, ESV 50); `openstax-ap2e` 19.3 (looked up 2026-12-10: SV 70–80 mL) |
 | Cardiac output | ~5 L/min (~4 asleep) | ~16 L/min at VO₂ 2 L/min; >20 possible | body, heart, lungs, kidneys, liver | `guyton14` ch. 20, 21 |
 | Blood pressure | ~118/76 awake, ~10–15% lower asleep | SBP ~165, DBP flat in the run | body, heart | `esh2023` (dipping); `acsm11` |
 | O₂ uptake (VO₂) | ~250 mL/min awake, ~210 asleep | ~2.0 L/min in the run, a fast jog (~8 METs, about the ventilatory threshold for an average adult) | body, lungs | `acsm11` (3.5 mL/kg/min = 1 MET) |
@@ -345,7 +345,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1357 | 2026-12-09 | #55 |
+| 2 ✅ | Heart | 1365 | 2026-12-10 | #55 |
 | 3 ✅ | Lungs | 968 | 2026-12-02 | |
 | 4 ✅ | Kidneys | 1110 | 2026-11-21 | #21 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
@@ -372,9 +372,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,484 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-09 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 442 verified, 10 failed, 243 partial | 2026-12-09 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,620 citations removed | 2026-12-08 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,494 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-10 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 452 verified, 10 failed, 252 partial | 2026-12-10 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,625 citations removed | 2026-12-10 |
 
 ## First steps
 

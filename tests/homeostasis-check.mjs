@@ -154,12 +154,12 @@ for (const scheme of ["light", "dark"]){
       gTxNoDex: g({ gchal: "treat", beta: 0, basal: .6, dex: 0 }), gTxNoFl: g({ gchal: "treat", beta: 0, basal: .6, fluid: 0 }), gTxH: g({ gchal: "treat" }),
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
-      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wLoss: w({ wchal: "loss" }),
+      wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wPp: w({ habit: 10, wchal: "ddavp" }), wFlood: w({ habit: 16 }), wLoss: w({ wchal: "loss" }),
       aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }),
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -223,6 +223,11 @@ for (const scheme of ["light", "dark"]){
   check(wDdH.u8 > 800 && wDdH.rise < .2 && wDdC.u8 < 300 && wDdC.rise > .5 && wDdC.ddU > 400 && wDdC.ddU < 800 && wDdN.rise < .1 && wDdN.adh2 > wDdH.adh2 && wDdH.na === wDry.na && wDdH.u2 === wDry.u2,
     `desmopressin: healthy ${Math.round(wDdH.u8)} → ${Math.round(wDdH.ddU)}, central ${Math.round(wDdC.u8)} → ${Math.round(wDdC.ddU)} (+${Math.round(100 * wDdC.rise)}%), nephrogenic +${Math.round(100 * wDdN.rise)}% with ADH ${wDdN.adh2.toFixed(1)} pg/mL`,
     `desmopressin step: ${JSON.stringify({ wDdH, wDdC, wDdN })}`);
+  /* primary polydipsia: low-normal sodium, urine concentrating above plasma but below 800, a small desmopressin rise,
+     sodium ending where a healthy person's does; past about 13 L a day sodium falls even with ADH off */
+  check(wPp.na0 < 139.5 && wPp.na0 > 137 && wPp.u8 > 400 && wPp.u8 < 800 && wPp.rise < .5 && wPp.ddU < wDdH.ddU && Math.abs(wPp.na - wDdH.na) < 1 && wFlood.na0 < 135 && wFlood.na0 > 125,
+    `primary polydipsia: sodium ${wPp.na0.toFixed(1)}, urine ${Math.round(wPp.u8)} → ${Math.round(wPp.ddU)} (+${Math.round(100 * wPp.rise)}%); 16 L a day, sodium ${wFlood.na0.toFixed(1)}`,
+    `primary polydipsia: ${JSON.stringify({ wPp, wFlood })}`);
   check(wCdi.u2 < 100 && wCdi.na > 150, `central DI without water: urine ${Math.round(wCdi.u2)} mOsm/kg, sodium ${wCdi.na.toFixed(0)}`, `central DI: ${JSON.stringify(wCdi)}`);
   check(wSiadh.na < 135 && wSiadh.out4 < .2, `SIADH: sodium ${wSiadh.na.toFixed(0)}, ${Math.max(0, Math.round(wSiadh.out4 * 100))}% of the litre passed`, `SIADH: ${JSON.stringify(wSiadh)}`);
   check(wLoss.ald > 1.5 && wLoss.drunk > 1.2 && wLoss.pv > wLoss.pv0 - .25 * .8, `salt and water lost: aldosterone ×${wLoss.ald.toFixed(1)}, ${wLoss.drunk.toFixed(1)} L drunk, plasma ${wLoss.pv.toFixed(2)} L`, `isotonic loss: ${JSON.stringify(wLoss)}`);
@@ -265,7 +270,7 @@ for (const scheme of ["light", "dark"]){
 
   /* every control registers one change, and reset returns to healthy */
   await page.goto(base + "explore/homeostasis.html"); await page.waitForTimeout(900);
-  const ids = ["gMeal", "gDose", "gInc", "gBeta", "gAlpha", "gSens", "gBasal", "gIvins", "gFluid", "gKfl", "gDex", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
+  const ids = ["gMeal", "gDose", "gInc", "gBeta", "gAlpha", "gSens", "gBasal", "gIvins", "gFluid", "gKfl", "gDex", "pReflex", "pShort", "tAmb", "tWork", "tSet", "tSweat", "wAdh", "wRenal", "wThirst", "wHabit", "wAldo", "wExt", "aChemo", "aLung", "aKid", "cPth", "cSet", "cVitd", "cKid"];
   for (const id of ids){
     await page.evaluate(id => { const s = document.getElementById(id); s.value = s.value === s.min ? s.max : s.min; s.dispatchEvent(new Event("input", { bubbles: true })); }, id);
     await page.waitForTimeout(80);
@@ -313,6 +318,15 @@ for (const scheme of ["light", "dark"]){
   await page.waitForTimeout(40);
   const clean = await page.evaluate(() => ({ items: document.querySelectorAll(".alt-go").length, p: JSON.stringify(window.__homeo.P) === JSON.stringify(window.__homeo.DEFAULTS) }));
   check(clean.items === 0 && clean.p, `all ${ids.length + 5} controls register one change each and reset`, "reset did not return to healthy");
+
+  /* the desmopressin step reads each kind of polyuria: central, nephrogenic and primary polydipsia */
+  const ddMsg = {};
+  for (const sc of ["cdidd", "ndidd", "ppdd"]){
+    await page.goto(base + "explore/homeostasis.html?scenario=" + sc); await page.waitForTimeout(700);
+    ddMsg[sc] = await page.evaluate(() => [...document.querySelectorAll("#wMsg .alert, #wMsg > *")].map(n => n.textContent).join(" | "));
+  }
+  check(/central DI/.test(ddMsg.cdidd) && /nephrogenic DI/.test(ddMsg.ndidd) && /Concentrated, but not fully/.test(ddMsg.ppdd) && /far more than needed/.test(ddMsg.ppdd),
+    "the desmopressin step names central DI, nephrogenic DI and primary polydipsia", `desmopressin messages: ${JSON.stringify(ddMsg)}`);
 
   /* levels and phases */
   for (const lv of ["ms", "hs", "college", "phd"]) await page.evaluate(lv => OrganPage.set({ level: lv }), lv);

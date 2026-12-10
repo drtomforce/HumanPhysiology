@@ -35,6 +35,10 @@
        potassium in the drip it falls below 3.5; without insulin it never resolves; without
        the glucose drip glucose goes far lower; without saline the water isn't replaced; a
        healthy person has nothing to treat;
+     - potassium in the pH loop: 4.2 mmol/L at rest; a day of diarrhoea leaves it normal at 24 h
+       (the acidosis shifts K⁺ out of cells) although the body is already over 200 mmol short,
+       then low-normal by day 3; ketoacids shift far less; vomiting falls below 3.5 mmol/L with
+       a deficit of hundreds of mmol, and saline halves both; altitude barely moves it;
      - the baroreflex: a healthy person standing loses under 5 mmHg and gains 8–20 bpm;
        with the reflex cut pressure falls by 15 mmHg or more with no rise in heart rate;
        a litre of fluid lost raises the heart rate further; a litre bled with no reflex
@@ -137,7 +141,7 @@ for (const scheme of ["light", "dark"]){
     const { wRun, WB } = window.__homeo;
     const { aRun, cRun } = window.__homeo;
     const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, tot: x.tot, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
-    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl, gap: x.gap, clp: x.clp }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, gapMax: r.gapMax, kl: r.end.kl, d36: pick(r.pts.find(x => x.t === 36)), R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
+    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl, gap: x.gap, clp: x.clp, kp: x.kp, kd: x.kd }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, gapMax: r.gapMax, kl: r.end.kl, kMin: r.kMin, kMax: r.kMax, kdMax: r.kdMax, d36: pick(r.pts.find(x => x.t === 36)), R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000, u8: r.end.uosm, ddU: r.ddU, rise: r.ddRise, adh2: r.two.adh }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
@@ -254,6 +258,16 @@ for (const scheme of ["light", "dark"]){
   check(aKeto.gapMax > 18 && aKeto.one.clp < 108 && Math.abs(aKeto.one.ph - aH.one.ph) < .005 && dRatio > .5 && dRatio < 1 && aKeto.kl > 100
       && aKeto.d36.gap < 15 && aKeto.d36.B < 22 && aKeto.d36.clp > 105 && aKeto.three.ph >= aH.three.ph && aVom.one.clp < 100,
     `ketoacids: gap ${aKeto.gapMax.toFixed(1)}, chloride ${aKeto.one.clp.toFixed(0)} at 24 h, pH as the day of acid's (${aKeto.one.ph.toFixed(2)}), delta ratio ${dRatio.toFixed(2)}; ${Math.round(aKeto.kl)} mmol lost in urine; at 36 h gap ${aKeto.d36.gap.toFixed(1)} with HCO₃⁻ ${aKeto.d36.B.toFixed(1)}; vomiting lowers chloride to ${aVom.one.clp.toFixed(0)}`, `ketoacids: ${JSON.stringify(aKeto)}`);
+
+  /* potassium: the transcellular shift against the body's store */
+  check(Math.abs(aH.b.kp - 4.2) < .05 && Math.abs(aKeto.b.kp - 4.2) < .05 && aAlt.kdMax < 1 && Math.abs(aAlt.kMin - 4.2) < .15,
+    `potassium at rest ${aH.b.kp.toFixed(2)} mmol/L, barely moved by altitude (${aAlt.kMin.toFixed(2)})`, `resting potassium: ${JSON.stringify({ b: aH.b.kp, alt: aAlt })}`);
+  check(aH.one.kp > 4.2 && aH.one.kp < 4.8 && aH.one.kd > 200 && aH.three.kp < 4 && aH.three.kp > 3.4 && aH.three.kd > aH.one.kd / 2,
+    `a day of diarrhoea: K⁺ ${aH.one.kp.toFixed(2)} mmol/L at 24 h with the body ${Math.round(aH.one.kd)} mmol short, then ${aH.three.kp.toFixed(2)} by day 3`, `acid potassium: ${JSON.stringify({ one: aH.one, three: aH.three })}`);
+  check(Math.abs(aKeto.one.kp - 4.2) < .2 && aKeto.kdMax < aH.kdMax / 2 && aKeto.kdMax > 40,
+    `ketoacids shift less: K⁺ ${aKeto.one.kp.toFixed(2)} at 24 h, ${Math.round(aKeto.kdMax)} mmol short against the diarrhoea's ${Math.round(aH.kdMax)}`, `ketoacid potassium: ${JSON.stringify(aKeto)}`);
+  check(aVom.kMin < 3.5 && aVom.three.kd > 150 && aSal.kMin > aVom.kMin && aSal.three.kd < aVom.three.kd / 1.5,
+    `vomiting: K⁺ down to ${aVom.kMin.toFixed(2)} mmol/L with ${Math.round(aVom.three.kd)} mmol short by day 3; with saline ${aSal.kMin.toFixed(2)} and ${Math.round(aSal.three.kd)} mmol`, `vomiting potassium: ${JSON.stringify({ aVom, aSal })}`);
 
   check(Math.abs(cH.b.Ca - 1.2) < .01 && Math.abs(cH.b.pth - 3.4) < .2 && Math.abs(cH.b.D - 100) < 3 && Math.abs(cH.b.fa - .35) < .01,
     `calcium at rest: ${cH.b.Ca.toFixed(2)} mmol/L ionised, PTH ${cH.b.pth.toFixed(1)} pmol/L, calcitriol ${Math.round(cH.b.D)} pmol/L, ${Math.round(cH.b.fa * 100)}% absorbed`, `calcium at rest: ${JSON.stringify(cH.b)}`);

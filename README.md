@@ -47,6 +47,7 @@ Tap something on the body (or the button in a system's card) and the camera ride
 | The heat | Heat made in a running thigh, carried to the brain's thermostat and out through a sweat gland. |
 | A cycle (time-lapse) | One 28-day menstrual cycle in twelve stops, from one period to the next. |
 | Calcium (time-lapse) | A calcium ion from lunch through the gut wall, the parathyroids and the kidney into the thigh bone for ten years; or sunlight to vitamin D, from the skin through the liver and kidney to the gut. |
+| A platelet (time-lapse) | One platelet from the hip's marrow, through the spleen and days on patrol, to a cut in the forearm: the plug, the thrombin burst, fibrin, the clot pulling tight and a week of repair. |
 
 ### Seventeen organs
 Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels and the reproductive organs. Each has a close-up and text for each phase of the day (Sleep, Rest, Meal, Exercise). The close-ups are live simulations driven by the same heartbeat, breathing and physiology as the body, and some panels offer a journey.

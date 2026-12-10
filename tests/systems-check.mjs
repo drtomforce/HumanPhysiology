@@ -11,6 +11,10 @@
      - the follow button in its card (if it has one) starts a journey with its card on the body;
      - ?live=<id> (the link the organ pages' lens cards use) opens it live;
      - switching it off hides its layer.
+   For the circulation it plays the platelet journey (?ride=platelet:cut) stop by stop: its
+   text at four levels, that the rider reaches the hip's marrow, the spleen and the cut in the
+   forearm, the arrival, Replay, that making another system live ends the ride, and the blood
+   and spleen panels' chips.
    For the immune system it also plays every infection journey (?ride=infection:<id>) stop by
    stop to the end, checks each stop's text at all four reading levels, the Vaccinated toggle
    and "Another germ", and that tapping an armpit node starts the splinter journey.
@@ -137,6 +141,7 @@ for (const id of ids.filter(x => x.includes(only))){
     if (!/^Journey of|^Follow/i.test(j.h2) && j.h2.length < 5) fail("the follow button did not open the journey in the panel");
   }
 
+  if (id === "circulatory") await platelets(page, fail);
   if (id === "immune") await infections(page, fail);
   if (id === "musculoskeletal"){ await steps(page, fail); await calciums(page, fail); }
   if (id === "integumentary"){ await skin(page, fail); await heats(page, fail); }
@@ -310,6 +315,64 @@ async function heats(page, fail){
     else if (t.hour < 17.1 || t.hour > 18) fail(`a tap at noon left the clock at ${t.hour.toFixed(2)} h, not in the run`);
   }
   console.log(`  ✓ ${Object.keys(C.journeys).length} heat journey(s) at two levels, the rider at the hypothalamus, a pore and the air, Replay, the skin chip, tap a pore`);
+}
+/* the platelet journey, stop by stop: where the rider goes, Replay, and the organ chips */
+async function platelets(page, fail){
+  const C = await page.evaluate(() => JSON.parse(document.getElementById("body-content").textContent).platelet);
+  for (const [k, st] of Object.entries(C.stops))
+    for (const lv of ["name", "ms", "hs", "college", "phd"]) if (!st[lv] || st[lv].length < (lv === "name" ? 3 : 40)) fail(`platelet stop ${k} has no ${lv} text`);
+  const rider = () => page.evaluate(() => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(document.querySelector("#s-plateletRide .cas-dot").getAttribute("transform")); return [+m[1], +m[2]]; });
+  const near = (p, q, d) => p && Math.hypot(p[0] - q[0], p[1] - q[1]) < d;
+  /* where the rider must be at some stops: the hip's marrow, the spleen and the cut */
+  const AT = { megakaryocyte: [532, 578], spleen: [705, 436], cut: [460, 530] };
+  for (const lv of ["ms", "phd"]){
+    await page.goto(base + `?hour=12&level=${lv}&ride=platelet:cut`);
+    await page.waitForTimeout(900);
+    await page.evaluate(() => { window.store = HumanPhysiology.store; });
+    const st = await page.evaluate(() => ({ id: store.get().platelet, live: store.get().live, n: document.querySelectorAll(".journey-steps li").length,
+      card: document.querySelector("#plateletCard").classList.contains("on") }));
+    if (st.id !== "cut" || st.live !== "circulatory" || !st.card){ fail(`?ride=platelet:cut did not start it (${JSON.stringify(st)})`); continue; }
+    const at = {};
+    await page.evaluate(() => store.set({ ridePaused: true }));
+    for (let i = 0; i < st.n; i++){
+      await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+      await page.evaluate(() => store.set({ ridePaused: true })); await page.waitForTimeout(80);
+      const r = await page.evaluate(() => ({ seg: store.get().plateletSeg, where: document.querySelector("#plateletCard .j-where").textContent,
+        on: (document.querySelector(".journey-steps li.on") || {}).textContent, text: (document.querySelector("#panel .reading .text") || {}).textContent || "",
+        meta: document.querySelector("#plateletCard .j-meta").textContent }));
+      if (r.where !== r.on) fail(`platelet (${lv}), stop ${i + 1}: the card says "${r.where}" but the panel marks "${r.on}"`);
+      if (r.text.length < 40) fail(`platelet (${lv}), stop ${i + 1}: no text in the panel`);
+      if (/undefined|NaN/.test(r.meta)) fail(`platelet (${lv}), stop ${i + 1}: the card's meta reads "${r.meta}"`);
+      if (r.seg !== i) fail(`platelet (${lv}): stop ${i + 1} shows as stop ${r.seg + 1}`);
+      at[r.where] = await rider();
+      await page.click("#plateletCard [data-j=next]");
+      await page.waitForTimeout(120);
+    }
+    await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+    const end = await page.evaluate(() => ({ toast: document.querySelector("#plateletCard .j-toast").textContent, meta: document.querySelector("#plateletCard .j-meta").textContent }));
+    if (end.toast !== C.journeys.cut.effect) fail(`platelet: arrival says "${end.toast}", not "${C.journeys.cut.effect}"`);
+    if (!/of real time/.test(end.meta)) fail(`platelet: the end says "${end.meta}", without the time it took`);
+    for (const [k, q] of Object.entries(AT)) if (!near(at[C.stops[k].name], q, 4)) fail(`platelet: at "${C.stops[k].name}" the rider is at ${at[C.stops[k].name]}, not ${q}`);
+    /* Replay starts again from the first stop */
+    await page.click("#plateletCard [data-j=next]"); await page.waitForTimeout(300);
+    const again = await page.evaluate(() => ({ seg: store.get().plateletSeg, id: store.get().platelet }));
+    if (again.id !== "cut" || again.seg !== 0) fail(`platelet: Replay didn't start again (${JSON.stringify(again)})`);
+  }
+  /* making another system live ends it */
+  await page.click('#sysSwitch [data-sys="nervous"] .sw-name'); await page.waitForTimeout(400);
+  if (await page.evaluate(() => store.get().platelet != null || document.querySelector("#plateletCard").classList.contains("on"))) fail("making the nerves live didn't end the platelet ride");
+  /* the blood and spleen panels offer it */
+  for (const topic of ["blood", "spleen"]){
+    await page.evaluate(t => store.set({ topic: t }), topic); await page.waitForTimeout(500);
+    const chip = await page.$(`#panel [data-platelet="cut"]`);
+    if (!chip) fail(`the ${topic} panel has no platelet chip`);
+    else {
+      await chip.click(); await page.waitForTimeout(600);
+      if ((await page.evaluate(() => store.get().platelet)) !== "cut") fail(`the ${topic} panel's chip didn't start the platelet ride`);
+      await page.click("#plateletCard [data-j=stop]"); await page.waitForTimeout(300);
+    }
+  }
+  console.log(`  ✓ the platelet journey at two levels, the rider in the marrow, the spleen and the cut, Replay, the blood and spleen chips`);
 }
 /* the calcium journeys, stop by stop: where the rider goes, Replay, the switch between them, the card's button and the organ chips */
 async function calciums(page, fail){

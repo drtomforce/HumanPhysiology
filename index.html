@@ -95,11 +95,17 @@
                    the kidney's tubule and into the thigh bone for years; and vitamin
                    D from UVB on the forearm through the liver and kidney to the gut;
                    text in CONTENT.calcium.
+                   PLATELETS lists the platelet journeys (platelet ride), timed like
+                   CASCADES: a platelet budded off a megakaryocyte in the hip's
+                   marrow, a stay in the spleen, days on patrol, then a cut in the
+                   forearm: caught, stuck, switched on, the plug, thrombin, fibrin,
+                   the clot pulling tight and a week of repair; text in CONTENT.platelet.
 
  3. STORE           Single source of truth {hour, level, topic, playing, shown, live,
                    follow, followSeg, impulse, impulseSeg, cascade, cascadeSeg, breath,
                    breathSeg, bite, biteSeg, drop, dropSeg, infection, infectionSeg,
-                   step, stepSeg, heat, heatSeg, cycle, cycleSeg, calcium, calciumSeg, ridePaused}. shown = which body systems
+                   step, stepSeg, heat, heatSeg, cycle, cycleSeg, calcium, calciumSeg, platelet,
+                   plateletSeg, ridePaused}. shown = which body systems
                    are drawn; live = the one that is animated (setSystem / setLive keep
                    the two consistent). follow = the red cell the camera tracks
                    (startFollow / stopFollow); followSeg = the leg of its journey.
@@ -113,7 +119,8 @@
                    for a step journey (startStep / stopStep) and heat / heatSeg for a
                    heat journey (startHeat / stopHeat), cycle / cycleSeg for a cycle
                    journey (startCycle / stopCycle), calcium / calciumSeg for a
-                   calcium journey (startCalcium / stopCalcium); one ride at a time
+                   calcium journey (startCalcium / stopCalcium), platelet / plateletSeg
+                   for a platelet journey (startPlatelet / stopPlatelet); one ride at a time
                    (stopRides), and riding(s) says whether one is on.
 
  4. SCENE           Stylised see-through body plus a window showing the sky.
@@ -630,9 +637,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .rp-dom.rp-cl{ fill:#f2c94c; stroke:#c99a1e; }
 .rp-egg{ fill:#fff6e0; stroke:#c9a06a; stroke-width:.5; }
 .rp-blood{ fill:#b3243a; }
-#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo, #s-calciumRide .imp-halo{ opacity:.28; }
-#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot, #s-calciumRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
-#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail, #s-calciumRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo, #s-calciumRide .imp-halo, #s-plateletRide .imp-halo{ opacity:.28; }
+#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot, #s-calciumRide .cas-dot, #s-plateletRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail, #s-calciumRide .imp-trail, #s-plateletRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
 #s-pins .mk{ cursor:pointer; outline:none; }
 #s-pins .mk circle{ fill:var(--pc, var(--ink)); stroke:var(--bg); stroke-width:2.4; }
 #s-pins .mk text{ fill:#fff; font:600 12px var(--sans); text-anchor:middle; pointer-events:none; }
@@ -918,6 +925,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
       <div class="journey" id="stepCard" aria-live="polite"></div>
       <div class="journey" id="heatCard" aria-live="polite"></div>
       <div class="journey" id="calciumCard" aria-live="polite"></div>
+      <div class="journey" id="plateletCard" aria-live="polite"></div>
       <div class="journey" id="cycleCard" aria-live="polite"></div>
       <div class="hotspots" id="hotspots"></div>
       <button class="zoom-reset" id="zoomReset" type="button">Whole body</button>
@@ -4668,6 +4676,102 @@ figure.ill svg{ display:block; width:100%; height:auto; }
         "phd": "Mice lacking the VDR get rickets and low calcium, which a diet high in calcium, phosphate and lactose prevents completely: the main job of calcitriol for bone is to supply mineral through the gut (Li et al. 1998; Amling et al. 1999). Hereditary vitamin D-resistant rickets, from VDR mutations, is treated the same way, with high doses of calcium."
       }
     }
+  },
+  "platelet": {
+    "journeys": {
+      "cut": {
+        "name": "A platelet to a cut",
+        "group": "Blood & vessels",
+        "blurb": "One platelet from the moment a megakaryocyte in the hip's marrow pinches it off, followed for about nine days: a third of its life is spent held in the spleen, the rest circling the body every minute or so, until a kitchen knife cuts the forearm. It is caught on the torn wall, switched on, pulls thousands of others into a plug, and hands thrombin the surface it needs to turn the plug into a fibrin clot, which then tightens and is cleared as the skin repairs.",
+        "effect": "Sealed and healing: the clot has pulled tight, new skin is growing under it, and in a week or two plasmin will have dissolved the last of the fibrin"
+      }
+    },
+    "stops": {
+      "megakaryocyte": {
+        "name": "Made in the marrow",
+        "ms": "Deep in the hip bone, in the soft marrow, sits a giant cell called a megakaryocyte. It is one of the biggest cells in the body, and it has a strange job: it pushes long arms into a blood vessel and lets the flowing blood tear tiny pieces off them. Each piece is a platelet. Our platelet is one of them.",
+        "hs": "Platelets are not whole cells: they are fragments. A megakaryocyte in the marrow pushes long projections into the blood vessels running through the bone, and the flow of blood shears off platelets from their tips. One megakaryocyte makes a few thousand platelets, and the body makes about 100 billion a day, matching the number that are used up. A platelet is about 2–3 µm across, far smaller than a red cell, and it has no nucleus, so it cannot repair itself or divide.",
+        "college": "Megakaryocytes mature by endomitosis, reaching 16–64n, and extend proplatelets into marrow sinusoids, where shear releases platelets. Thrombopoietin from the liver drives the lineage and is cleared by binding to the c-Mpl receptor on platelets themselves, so the hormone rises when platelets are few. Production is about 10¹¹ a day, with a count of 150–400 × 10⁹/L. The platelet carries no nucleus but keeps mitochondria, dense granules (ADP, serotonin, calcium, polyphosphate), α-granules (fibrinogen, von Willebrand factor, factor V, growth factors) and a membrane folded into an open canalicular system.",
+        "phd": "Platelet release is not simple fragmentation: Italiano and colleagues showed proplatelet formation driven by microtubule sliding, with the platelet's marginal band of microtubules assembled before release. Thrombopoietin acts through c-Mpl and JAK2/STAT, which is why JAK2 V617F raises platelet counts in essential thrombocythaemia. The number of platelets a megakaryocyte yields is usually quoted as 1,000–3,000, derived from ploidy and cytoplasmic volume rather than direct counting."
+      },
+      "sinusoid": {
+        "name": "Torn free into the blood",
+        "ms": "The blood tugs our platelet loose and carries it out of the bone. It is now a tiny flat disc, drifting with millions of others in the river of blood, and it will live for only about nine days.",
+        "hs": "The platelet is sheared off into a marrow sinusoid and flows out through the bone's veins. In the blood it is a smooth disc, which keeps it from sticking to anything. Platelets travel at the edge of the blood stream, pushed out towards the vessel wall by the mass of red cells in the middle, which keeps them where a leak would be.",
+        "college": "Red cells, being larger and deformable, migrate to the axis of flow and leave a cell-free layer at the wall; platelets are displaced into it. This margination is why anaemia lengthens the bleeding time and why a raised haematocrit shortens it, independently of platelet count or function. The resting discoid shape is held by the marginal microtubule band and a spectrin-based membrane skeleton.",
+        "phd": "Margination depends on haematocrit, shear rate and vessel diameter, and in the microcirculation on the red cells' deformability; it is modelled as shear-induced diffusion of platelets out of the red-cell core. Platelet life span is measured with autologous ¹¹¹In-labelled platelets and is best fitted by a nearly linear (senescence) model with a small random-destruction component, giving about 9–10 days."
+      },
+      "spleen": {
+        "name": "Held in the spleen",
+        "ms": "Our platelet is swept into the spleen, an organ behind the stomach on the left. The spleen holds on to a lot of platelets, like a store cupboard. Our platelet waits here for a while before it is let out again.",
+        "hs": "About a third of the body's platelets are held in the spleen at any time, in its slow red pulp, rather than circling the body. They are not lost: the spleen releases them, and adrenaline (in exercise or a fright) squeezes the spleen and sends them out. If the spleen is removed the platelet count rises; if the spleen is large, as in liver disease, so many platelets are held there that the count in the blood falls.",
+        "college": "The splenic pool is roughly a third of the total platelet mass and exchanges freely with the circulating pool, so it is included in platelet survival calculations. Splenomegaly causes thrombocytopenia mainly by pooling rather than destruction, and the count after splenectomy rises by about 30% before settling. In immune thrombocytopenia the spleen is also the main site where antibody-coated platelets are removed, which is why splenectomy can work.",
+        "phd": "Aster's studies of splenic pooling separated pooling from destruction and explained the thrombocytopenia of portal hypertension; the pooled fraction rises with spleen size and can exceed 90% in massive splenomegaly. Adrenaline infusion mobilises the pool within minutes, an effect lost after splenectomy, and this is the basis of the splenic contraction seen in exercise."
+      },
+      "patrol": {
+        "name": "Days on patrol",
+        "ms": "For the next week our platelet goes round and round the body, past every organ, about once a minute. It touches the smooth lining of the blood vessels but never sticks: a healthy lining is slippery, and it tells platelets to stay calm.",
+        "hs": "A platelet lives about nine days, so ours makes thousands of laps of the body. Healthy endothelium keeps platelets quiet in three ways: it makes nitric oxide and prostacyclin, which both relax the vessel and switch platelets off, and it carries an enzyme on its surface that breaks down the ADP that would wake them. The platelet also helps keep the lining itself healthy, so a very low count makes vessels leak.",
+        "college": "Endothelial nitric oxide raises platelet cyclic GMP, prostacyclin raises cyclic AMP, and CD39 (ectonucleoside triphosphate diphosphohydrolase) hydrolyses released ADP; together these three keep the resting threshold high. Aspirin acetylates platelet cyclo-oxygenase-1 irreversibly, and because the platelet cannot make new protein the effect lasts its whole life of 7–10 days, which is why aspirin is stopped a week before surgery.",
+        "phd": "The circulation time of about one minute means a platelet samples the whole endothelial surface repeatedly, and platelets do deliver trophic support: severe thrombocytopenia in animals increases vascular permeability, and platelet-derived angiopoietin-1 and sphingosine-1-phosphate have been proposed as the mediators. Low-dose aspirin's effect also depends on megakaryocyte COX-1, which is why the count's turnover of about 10% a day restores thromboxane capacity."
+      },
+      "cut": {
+        "name": "A cut in the forearm",
+        "ms": "A knife slips while chopping vegetables and cuts the forearm. The smooth lining of a small vessel is torn open, and underneath it is rough, sticky material that platelets love. Blood starts to run out of the hole.",
+        "hs": "The cut tears the endothelium and exposes what lies beneath it: collagen in the vessel wall, and tissue factor on the cells around the vessel. Both are powerful signals. The torn vessel first narrows, which cuts the blood escaping, and a protein in the blood called von Willebrand factor unrolls on the exposed collagen like sticky tape. From a deep cut like this, blood would be lost at tens of millilitres a minute if nothing stopped it.",
+        "college": "Injury exposes subendothelial collagen types I and III and perivascular tissue factor on fibroblasts and smooth-muscle cells. Von Willebrand factor, from plasma and from the endothelium's Weibel–Palade bodies, binds collagen and, under the high shear of a bleeding vessel, unfolds from its globular form to expose its A1 domains. Reflex and local vasoconstriction (endothelin, thromboxane, sympathetic tone) reduce the flow and the blood lost.",
+        "phd": "Shear-induced elongation of von Willebrand factor multimers is the mechanical switch of primary haemostasis; ADAMTS13 cleaves the stretched A2 domain and so limits multimer length, and its absence causes thrombotic thrombocytopenic purpura. Gain-of-function in A1 (type 2B von Willebrand disease) and loss of the large multimers (type 2A, and acquired in aortic stenosis) both disturb the same step from opposite directions."
+      },
+      "caught": {
+        "name": "Caught on the wall",
+        "ms": "Our platelet is rushing past the hole when it catches on the sticky tape. It rolls, slows, and stops on the torn edge of the vessel. It is the first step in plugging the leak.",
+        "hs": "The platelet's GPIb receptor grips the unrolled von Willebrand factor. This grip is strong enough to hold even in fast-flowing blood, so the platelet rolls, slows and stops. Then its own collagen receptors take hold directly, and the platelet is anchored. People who lack GPIb (Bernard–Soulier syndrome) or von Willebrand factor bleed from small cuts and from the gums, because this first step fails.",
+        "college": "Tethering is by GPIb-IX-V binding the A1 domain of von Willebrand factor: a catch bond whose lifetime lengthens with force, which is why it works at high shear. Firm adhesion follows through GPVI and integrin α2β1 binding collagen. GPVI signalling through the FcRγ chain and Syk raises intracellular calcium and starts activation. Bleeding from this step is 'platelet-type': petechiae, bruising and mucosal bleeding, with a long bleeding time but a normal INR and aPTT.",
+        "phd": "Single-molecule force work has shown the GPIb–A1 interaction to be a catch-slip bond with maximal lifetime near 20 pN, and mechanosensing in GPIb's macroglycopeptide stalk contributes to signalling, not only to tethering. GPVI is now a drug target precisely because it is needed for thrombus growth on collagen but much less for haemostasis in animal models."
+      },
+      "activated": {
+        "name": "Switched on",
+        "ms": "The moment it sticks, our platelet changes completely. The smooth disc throws out long arms and spreads flat over the wound. It empties its little packets of chemicals into the blood, shouting to every platelet nearby: come here, come now.",
+        "hs": "Activation changes the platelet's shape, its surface and its chemistry within seconds. It spreads out, and it releases its granules: ADP and serotonin from the dense granules, and fibrinogen, von Willebrand factor and growth factors from the α-granules. It also makes thromboxane A₂ from its own membrane. ADP and thromboxane recruit and activate more platelets, so the signal spreads. Aspirin blocks the thromboxane step, and clopidogrel blocks the ADP receptor.",
+        "college": "Calcium rises, the shape change is driven by actin and myosin, and the granule contents are released. ADP acts on P2Y₁ and P2Y₁₂, thromboxane A₂ on the TP receptor, and thrombin on PAR-1 and PAR-4, all converging on integrin activation and further secretion. The surface also changes: phosphatidylserine is exposed on the outer leaflet, and P-selectin from the α-granules appears on the membrane, which is what flow cytometry measures as activation.",
+        "phd": "Scott syndrome, a defect of phosphatidylserine exposure (ANO6/TMEM16F), shows that the procoagulant surface and not aggregation is the platelet's key contribution to thrombin generation. Not all activated platelets are alike: a 'coated' or highly procoagulant subpopulation, produced by combined collagen and thrombin stimulation, carries most of the surface factor Va and retains α-granule proteins."
+      },
+      "plug": {
+        "name": "The plug",
+        "ms": "Thousands of platelets answer the call. They pile onto our platelet and onto each other, holding hands across the hole, until a soft plug fills the gap and the bleeding slows to a trickle. This takes only a few minutes.",
+        "hs": "Activated platelets switch on a receptor called GPIIb/IIIa, and fibrinogen from the plasma bridges one platelet's receptor to another's: that is how they stick to each other. The growing mass of platelets is the primary plug, and in a small cut it is enough to stop the bleeding within a few minutes. The bleeding time, about four minutes in a healthy person, measures this step. People who lack GPIIb/IIIa (Glanzmann thrombasthenia) can stick but cannot aggregate.",
+        "college": "Integrin αIIbβ3 changes conformation on activation and binds fibrinogen and von Willebrand factor, bridging platelets; the bond is then strengthened by outside-in signalling and by clustering. Plug size and the speed of its formation follow the platelet count and function, which is why the bleeding time lengthens below about 50–100 × 10⁹/L or with aspirin. Abciximab, eptifibatide and tirofiban block this step and are used in coronary intervention.",
+        "phd": "The thrombus is not uniform: a core of fully activated, densely packed platelets with retained thrombin forms over the injury, with a looser shell of partly activated platelets held by ADP and thromboxane, where plasma proteins still penetrate. This architecture, shown by intravital microscopy, explains why P2Y₁₂ blockade shrinks the shell more than the core, and why core formation depends on thrombin."
+      },
+      "thrombin": {
+        "name": "Thrombin on the surface",
+        "ms": "A soft plug is not enough: it could be washed away. On the surface of our platelet, clotting proteins from the blood gather and make a powerful one called thrombin. The platelet's own skin is the workbench for it.",
+        "hs": "The tissue factor at the wound meets factor VII in the blood and makes the first trace of thrombin. That trace does not clot the blood, but it switches on more platelets and the helper factors VIII, IX and XI. Those gather on the activated platelet's surface, which has turned procoagulant, and make a burst of thrombin, thousands of times more than the first trace. Haemophilia A and B are the loss of factor VIII and factor IX, so the burst never comes: the plug forms but is never made firm, and the bleeding restarts hours later.",
+        "college": "In the cell-based model: initiation on tissue factor-bearing cells (TF–VIIa activating factor X and IX); amplification, in which the small amount of thrombin activates platelets, factor V, factor VIII and factor XI; and propagation on the platelet surface, where the tenase (VIIIa–IXa) and prothrombinase (Va–Xa) complexes assemble on exposed phosphatidylserine with calcium, giving the thrombin burst. Vitamin K is needed for the γ-carboxylation of factors II, VII, IX and X, which is what warfarin blocks.",
+        "phd": "Hoffman and Monroe's cell-based model replaced the intrinsic and extrinsic 'pathways', which were artefacts of the aPTT and PT. It explains why factor XII deficiency does not bleed while factor XI deficiency bleeds mildly, why haemophilia is a defect of propagation rather than initiation, and why high-dose factor VIIa works in haemophilia with inhibitors: it generates thrombin directly on the platelet surface."
+      },
+      "fibrin": {
+        "name": "Fibrin threads",
+        "ms": "Thrombin turns a protein floating in the blood into long sticky threads called fibrin. They weave through the plug like a net through a pile of sand, and now the plug is a proper clot that holds.",
+        "hs": "Thrombin cuts fibrinogen into fibrin, which polymerises into threads that are then cross-linked by factor XIII. The fibrin mesh runs through the platelet plug and traps red cells, turning a soft plug into a firm clot. In a cut like this it is in place within about five to ten minutes. Too little fibrinogen, as in liver disease or heavy bleeding, gives a weak clot however many platelets there are.",
+        "college": "Thrombin releases fibrinopeptides A and B from fibrinogen; protofibrils form, branch and thicken, and factor XIIIa cross-links γ and α chains, which makes the clot stiffer and resistant to lysis. Clot firmness, as measured by thromboelastometry, depends on fibrinogen and platelets together, which is why fibrinogen concentrate or cryoprecipitate is given when the fibrinogen falls below about 1.5–2 g/L in major bleeding.",
+        "phd": "Fibrin's mechanics are nonlinear: the network stiffens as it is strained, and fibre thickness and branching, set by the rate of thrombin generation and by the ionic conditions, determine both stiffness and susceptibility to plasmin. Thrombin bound within the clot stays active and is one reason a clot propagates, and dysfibrinogenaemias can cause either bleeding or thrombosis depending on which step they disturb."
+      },
+      "retract": {
+        "name": "Pulling it tight",
+        "ms": "Our platelet now does something surprising: it pulls. Using the same machinery muscles use, every platelet in the clot hauls the fibrin threads inwards, and over the next hour the clot shrinks and tightens, pulling the edges of the cut together and squeezing fluid out.",
+        "hs": "Clot retraction is platelet work: actin and myosin inside the platelet pull on the fibrin it is gripping through GPIIb/IIIa. Over about an hour the clot shrinks to a fraction of its size, the wound edges are drawn together and serum is squeezed out. The clot also stops growing where it should: healthy endothelium nearby makes nitric oxide and prostacyclin, antithrombin and protein C switch thrombin off, and so the clot stays the size of the hole.",
+        "college": "Retraction requires αIIbβ3, actomyosin contraction and intact platelet metabolism, and it is absent in Glanzmann thrombasthenia (a classic laboratory finding). Containment depends on antithrombin (accelerated by endothelial heparan sulphate), thrombomodulin-bound thrombin activating protein C, which inactivates factors Va and VIIIa, and tissue factor pathway inhibitor; direct oral anticoagulants act on thrombin or factor Xa at this balance point.",
+        "phd": "Single-platelet force measurements give contractile forces of tens of nanonewtons per platelet, and reduced bulk contraction is seen in some bleeding disorders where routine tests are normal. Retraction also stiffens and compacts the fibrin, which makes the clot less permeable to plasminogen activators, so the same step that seals the wound slows its own dissolution."
+      },
+      "repair": {
+        "name": "A week of repair",
+        "ms": "The clot dries into a scab, and underneath it the healing starts. The growth signals our platelet released call in cleaning cells and then cells that build new skin and new vessels. When the repair is done, the clot is dissolved from within and carried away.",
+        "hs": "The platelets' α-granules released PDGF, TGF-β and VEGF, which bring in neutrophils and macrophages within a day, then fibroblasts and new vessels over the following days. Meanwhile plasminogen trapped in the clot is turned into plasmin by tissue plasminogen activator from the vessel wall, and the fibrin is digested from the inside over one to two weeks. Tranexamic acid blocks this step and is used to hold a clot in place in heavy bleeding.",
+        "college": "Haemostasis, inflammation, proliferation and remodelling overlap: granulation tissue by days 3–5, re-epithelialisation of a small clean wound in a few days, and collagen remodelling for months, with the wound reaching only about 80% of the skin's original strength. Fibrinolysis is local: tPA from endothelium, with plasminogen and tPA both bound to fibrin, and α2-antiplasmin and PAI-1 keeping plasmin from working in the plasma. D-dimer is a cross-linked fibrin degradation product and so rises whenever a clot is being broken down.",
+        "phd": "Platelets are not only haemostatic: granule release gives a defined sequence of growth factors, and platelet-poor animals heal more slowly, which is the rationale (still of uncertain benefit) for platelet-rich plasma. Fibrinolysis is regulated at the fibre surface, where plasmin generation is accelerated by the ternary fibrin–plasminogen–tPA complex, and clot architecture, the degree of cross-linking and retraction all change the rate at which the clot is removed."
+      }
+    }
   }
 }
 </script>
@@ -5046,7 +5150,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "cortisol awakening response": { "def": "The rise in cortisol of about half in the first 30–45 minutes after waking.", "match": ["cortisol awakening response"] },
   "splanchnic nerves": { "def": "Sympathetic nerves to the organs of the belly. One branch runs straight to the adrenal medulla.", "match": ["splanchnic nerves", "splanchnic nerve", "splanchnic fibres"] },
   "red blood cells": { "def": "Disc-shaped cells packed with haemoglobin that carry oxygen. They have no nucleus and live about 120 days.", "match": ["red blood cells", "red blood cell", "red cells", "red cell", "erythrocytes", "erythrocyte"] },
-  "platelets": { "def": "Tiny fragments of cells in the blood that stick together to plug a leak and start a clot.", "match": ["platelets", "platelet"] },
+  "platelets": { "def": "Tiny fragments of marrow cells, with no nucleus, that stick together to plug a leak and start a clot. A litre of blood holds 150–400 billion, and each lives about nine days.", "match": ["platelets", "platelet"] },
   "plasma": { "def": "The liquid part of blood: water with salts, sugar, proteins and hormones dissolved in it.", "match": ["plasma"] },
   "haematocrit": { "def": "The share of the blood’s volume taken up by red cells, about 40–45% in adults.", "match": ["haematocrit", "hematocrit"] },
   "arterioles": { "def": "The smallest arteries. Their muscle walls tighten or relax to set how much blood reaches each tissue, and they cause the biggest fall in blood pressure.", "match": ["arterioles", "arteriole"] },
@@ -5177,7 +5281,38 @@ figure.ill svg{ display:block; width:100%; height:auto; }
   "hypocalcaemia": { "def": "Too little calcium in the blood. It makes nerves overexcitable: tingling, cramps and tetany.", "match": ["hypocalcaemia", "hypocalcemia"] },
   "tetany": { "def": "Cramps and spasms of muscles from nerves firing by themselves, as when ionised calcium is low.", "match": ["tetany"] },
   "bisphosphonates": { "def": "Drugs that bind bone mineral and are taken up by osteoclasts, slowing bone loss in osteoporosis.", "match": ["bisphosphonates", "bisphosphonate"] },
-  "denosumab": { "def": "An antibody against RANKL, injected every six months, that stops osteoclasts forming.", "match": ["denosumab"] }
+  "denosumab": { "def": "An antibody against RANKL, injected every six months, that stops osteoclasts forming.", "match": ["denosumab"] },
+  "megakaryocyte": {"def": "A giant marrow cell that pushes long arms into a blood vessel, where the flow shears platelets off them.", "match": ["megakaryocytes", "megakaryocyte"]},
+  "thrombopoietin": {"def": "The hormone, mostly from the liver, that drives the marrow to make platelets. Platelets themselves mop it up, so it rises when they are few.", "match": ["thrombopoietin"]},
+  "von Willebrand factor": {"def": "A long blood protein that unrolls on a torn vessel wall and catches passing platelets, even in fast flow.", "match": ["von Willebrand factor", "VWF"]},
+  "GPIb": {"def": "The platelet receptor that grips von Willebrand factor. Its grip gets stronger as the blood pulls harder.", "match": ["GPIb-IX-V", "GPIb"]},
+  "GPVI": {"def": "The platelet receptor for collagen, which anchors the platelet to the wound and helps switch it on.", "match": ["GPVI"]},
+  "GPIIb/IIIa": {"def": "The platelet receptor, also called integrin αIIbβ3, that binds fibrinogen and so sticks one platelet to another.", "match": ["GPIIb/IIIa", "αIIbβ3", "integrin αIIbβ3"]},
+  "haemostasis": {"def": "Stopping a bleed: the vessel narrows, platelets plug the hole, and fibrin makes the plug firm.", "match": ["haemostasis", "hemostasis", "haemostatic"]},
+  "tissue factor": {"def": "A protein on the cells around a blood vessel. Exposed by a cut, it meets factor VII and starts clotting.", "match": ["tissue factor"]},
+  "thrombin": {"def": "The central clotting enzyme. It turns fibrinogen into fibrin, switches platelets on and drives its own making.", "match": ["thrombin"]},
+  "fibrinogen": {"def": "The protein dissolved in blood that thrombin cuts into fibrin. It also bridges one platelet to another.", "match": ["fibrinogen"]},
+  "fibrin": {"def": "The threads thrombin makes from fibrinogen. Woven through a platelet plug, they turn it into a firm clot.", "match": ["fibrin"]},
+  "factor XIII": {"def": "The clotting factor that cross-links fibrin threads to each other, making the clot stiff and hard to dissolve.", "match": ["factor XIII", "factor XIIIa"]},
+  "phosphatidylserine": {"def": "A fat normally kept on the inside of a cell membrane. An activated platelet turns it outwards, where clotting factors assemble on it.", "match": ["phosphatidylserine"]},
+  "dense granules": {"def": "The platelet's small stores of ADP, serotonin and calcium, released on activation to call in more platelets.", "match": ["dense granules", "dense granule"]},
+  "alpha-granules": {"def": "The platelet's larger stores, holding fibrinogen, von Willebrand factor, factor V and the growth factors that start repair.", "match": ["α-granules", "α-granule", "alpha-granules"]},
+  "thromboxane": {"def": "A short-lived signal an activated platelet makes from its own membrane, which recruits more platelets and narrows the vessel. Aspirin blocks it.", "match": ["thromboxane A₂", "thromboxane"]},
+  "prostacyclin": {"def": "A signal from healthy vessel lining that widens the vessel and keeps platelets switched off.", "match": ["prostacyclin"]},
+  "clot retraction": {"def": "The platelets in a clot pulling the fibrin inwards with actin and myosin, so the clot tightens and the wound edges are drawn together.", "match": ["clot retraction", "retraction"]},
+  "plasmin": {"def": "The enzyme that digests fibrin and so dissolves a clot once the wound is repaired.", "match": ["plasmin", "plasminogen"]},
+  "fibrinolysis": {"def": "The breaking down of a clot from within, by plasmin. Tranexamic acid holds it back.", "match": ["fibrinolysis", "fibrinolytic"]},
+  "D-dimer": {"def": "A fragment left when cross-linked fibrin is broken down, so a blood test for it shows that a clot is being dissolved somewhere.", "match": ["D-dimer"]},
+  "bleeding time": {"def": "How long a small standard cut bleeds, about four minutes when healthy. It measures the platelet plug, not the clotting factors.", "match": ["bleeding time"]},
+  "antithrombin": {"def": "A blood protein that switches thrombin off, keeping a clot to the size of the hole. Heparin speeds it up.", "match": ["antithrombin"]},
+  "protein C": {"def": "A brake on clotting, switched on by thrombin itself at healthy vessel lining, that inactivates two of the clotting helpers.", "match": ["protein C"]},
+  "aspirin": {"def": "A drug that blocks the platelet's thromboxane for the platelet's whole life of 7–10 days, because a platelet cannot make new protein.", "match": ["aspirin"]},
+  "clopidogrel": {"def": "A drug that blocks the platelet's ADP receptor, so fewer platelets are recruited to a growing plug.", "match": ["clopidogrel"]},
+  "tranexamic acid": {"def": "A drug that stops plasmin dissolving fibrin, used to hold a clot in place in heavy bleeding.", "match": ["tranexamic acid"]},
+  "Glanzmann thrombasthenia": {"def": "An inherited lack of the GPIIb/IIIa receptor: platelets stick to a wound but cannot stick to each other.", "match": ["Glanzmann thrombasthenia"]},
+  "Bernard–Soulier syndrome": {"def": "An inherited lack of GPIb, so platelets cannot be caught on von Willebrand factor at a wound.", "match": ["Bernard–Soulier syndrome", "Bernard-Soulier syndrome"]},
+  "haemophilia": {"def": "The inherited loss of clotting factor VIII (A) or IX (B). The platelet plug forms but is never made firm, so bleeding restarts.", "match": ["haemophilia A and B", "haemophilia A", "haemophilia B", "haemophilia", "hemophilia"]},
+  "granulation tissue": {"def": "The soft pink tissue of new vessels and fibroblasts that fills a wound under the scab in the first days.", "match": ["granulation tissue"]}
 }
 </script>
 
@@ -6661,7 +6796,14 @@ const STRINGS = {
   calciumLede: "Follow calcium from a meal into bone, or vitamin D from sunlight to the gut, where it sets how much calcium gets in. Seconds in the blood, minutes and hours where cells are at work, and weeks or years where calcium and vitamin D wait each pass in a few seconds, and the day clock moves with them. Started at another time of day, the clock jumps to lunch (the ion) or to late morning (vitamin D).",
   calciumHint: "Tip: the muscles & skeleton card offers the calcium ion and the skin card vitamin D; so do the bones, kidneys, glands, gut, skin and liver.",
   calciumDone: t => `Done after ${t} of real time`,
-  calciumKind: { step: "cells at work", blood: "riding the blood", gut: "in the gut", tubule: "along the kidney tubule" }
+  calciumKind: { step: "cells at work", blood: "riding the blood", gut: "in the gut", tubule: "along the kidney tubule" },
+  followPlatelet: "Follow a platelet to a cut",
+  followingPlatelet: "Platelet ride · time-lapse",
+  plateletTitle: "Journey of a platelet",
+  plateletLede: "Follow one platelet from the marrow of a hip bone to a cut in the forearm. Hours in the marrow, days held in the spleen and days on patrol pass in a few seconds each; then the wound is close to real time, as the platelet is caught, switched on, builds the plug, carries the thrombin burst on its surface, is woven into fibrin and pulls the clot tight; and a week of repair passes in seconds at the end. The day clock moves with it.",
+  plateletHint: "Tip: the blood & vessels card offers this ride; so do the blood, skin, bones and spleen panels.",
+  plateletDone: t => `Done after ${t} of real time`,
+  plateletKind: { step: "cells at work", blood: "riding the blood", wound: "in the wound" }
 };
 
 /* Physiology keyframes: [hour, value] pairs, smoothly interpolated, wrapping at midnight.
@@ -7079,12 +7221,14 @@ const store = createStore({
   cycleSeg: null,   /* which leg of that journey the ride is on */
   calcium: null,    /* id of the calcium journey being followed, or null */
   calciumSeg: null, /* which leg of that journey the ion or vitamin is on */
+  platelet: null,   /* id of the platelet journey being followed, or null */
+  plateletSeg: null, /* which leg of that journey the platelet is on */
   ridePaused: false, /* the ride (and the whole body with it) is frozen so you can read */
   ...loadSystems()
 });
 cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
-/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle or calcium)? */
-const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null;
+/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle, calcium or a platelet)? */
+const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null || s.platelet != null;
 /* System switches. Switching a system on makes it live; switching off the
    live one hands "live" to another shown system (or to none). */
 function setSystem(id, on){
@@ -8036,6 +8180,46 @@ const CALCIUM_FOR_TOPIC = { bones: "ion", kidneys: "ion", glands: "ion", gut: "i
 const VITD_HOURS = [10, 15];
 const LUNCH = SCHEDULE.find(e => e.label === "Lunch");
 
+/* Platelet journeys (PLATELET RIDE), timed like CASCADES and on the same engine
+   (lapseRide): stop (text in CONTENT.platelet.stops), m (what carries the story:
+   the platelet, von Willebrand factor, thrombin, fibrin or the growth factors,
+   in MOLECULES), t real seconds, step = cells at work in one place, b = a blood
+   ride scaled by cardiac output, k = the kind of leg (wound). The platelet is
+   pinched off a megakaryocyte in the hip's marrow, is torn free into the blood,
+   is held in the spleen (a third of all platelets are), patrols for days, and
+   meets a cut in the forearm: von Willebrand factor unrolled on the torn wall
+   catches it, it is switched on, fibrinogen bridges it to thousands of others as
+   the plug, its procoagulant surface carries the thrombin burst, fibrin makes
+   the clot firm, the platelets pull it tight, and its growth factors start a
+   week of repair. Real times: ~10⁵ platelets a day from a megakaryocyte's
+   proplatelets over hours, a life of ~9 days, a plug in ~4 min (the bleeding
+   time), fibrin in ~5-10 min, retraction over ~1 h, the fibrin gone in 1-2 weeks. */
+const HIP_MARROW = MARROW[1].slice(0, 2);
+const CUT_AT = bodyPt(440, 500);
+Object.assign(MOLECULES, {
+  platelet: ["#e0a92e", "Platelet"], vwf: ["#8f7fc9", "Von Willebrand factor"],
+  thrombin: ["#b3243a", "Thrombin"], fibrin: ["#6d6f78", "Fibrin threads"], growth: ["#2a9d8f", "Growth factors"]
+});
+const PLATELETS = [
+  { id: "cut", sys: "circulatory", effect: "sealed", legs: [
+    { stop: "megakaryocyte", m: "platelet", t: 6 * HOUR, step: true, at: HIP_MARROW },
+    { stop: "sinusoid", m: "platelet", t: 26, b: 1, path: [cP(HIP_MARROW), cV(RT.legL, bodyPt(544, 650)), ...LUNGS, cA(RT.gut, 0, [606, 470]), cP(SPLEEN_AT)] },
+    { stop: "spleen", m: "platelet", t: 3 * DAY, step: true, at: SPLEEN_AT },
+    { stop: "patrol", m: "platelet", t: 6 * DAY, path: [cV(RT.gut, SPLEEN_AT), ...LUNGS, cA(RT_ARM, 0, CUT_AT), cP(CUT_AT)] },
+    { stop: "cut", m: "vwf", t: 20, step: true, at: CUT_AT },
+    { stop: "caught", m: "vwf", t: 3, step: true },
+    { stop: "activated", m: "platelet", t: 25, step: true },
+    { stop: "plug", m: "platelet", t: 4 * 60, step: true },
+    { stop: "thrombin", m: "thrombin", t: 2 * 60, step: true },
+    { stop: "fibrin", m: "fibrin", t: 8 * 60, step: true },
+    { stop: "retract", m: "fibrin", t: HOUR, step: true },
+    { stop: "repair", m: "growth", t: 10 * DAY, step: true }
+  ] }
+];
+const PLATELET_BY_ID = Object.fromEntries(PLATELETS.map(x => [x.id, x]));
+/* organ panels that offer the platelet journey */
+const PLATELET_FOR_TOPIC = { blood: "cut", skin: "cut", bones: "cut", spleen: "cut" };
+
 /* Cycle journeys (CYCLE RIDE), timed like CASCADES and on the same engine
    (lapseRide): stop (text in CONTENT.cycleRide.stops), m (the messenger or the
    cells that carry the story, in MOLECULES), t real seconds, step = cells at work
@@ -8499,6 +8683,7 @@ const Scene = (() => {
       <g id="s-skin" class="sys sys-integumentary">${skinLayer()}</g>
       <g id="s-repro" class="sys sys-reproductive">${reproLayer()}</g>
       <g id="s-calciumRide"></g>
+      <g id="s-plateletRide"></g>
       <ellipse id="s-cheekL" cx="566" cy="204" rx="10" ry="6" fill="#e2707a"/><ellipse id="s-cheekR" cx="634" cy="204" rx="10" ry="6" fill="#e2707a"/>
       <g id="s-eyesOpen" fill="var(--ink)"><ellipse cx="578" cy="188" rx="5.5" ry="6.5"/><ellipse cx="622" cy="188" rx="5.5" ry="6.5"/></g>
       <g id="s-eyesShut" class="face"><path d="M571 189 Q578 194 585 189"/><path d="M615 189 Q622 194 629 189"/></g>
@@ -8511,7 +8696,7 @@ const Scene = (() => {
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
     ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
-     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide"]
+     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide", "plateletRide"]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
@@ -9513,7 +9698,7 @@ function piece(p){
 }
 
 /* =========================================================================
-   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE, CYCLE RIDE and CALCIUM RIDE share this engine. One signal (a
+   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE, CYCLE RIDE, CALCIUM RIDE and PLATELET RIDE share this engine. One signal (a
    hormone, a bite of food) is followed leg by leg, and each leg plays for a
    few seconds on screen, so the speed-up changes from leg to leg. The options
    say where to draw (ref), which ride is which (byId), a leg's colour (col),
@@ -9772,6 +9957,21 @@ const CalciumRide = lapseRide({
   effect(e, p, col, { ring, dots }){
     if (e === "free"){ ring(p.x, p.y, MOLECULES.ca[0], 22, .3); dots(p.x, p.y, MOLECULES.ca[0], 12, false); }
     if (e === "absorb"){ ring(p.x, p.y, col, 22, .3); dots(p.x, p.y, MOLECULES.ca[0], 14, true); }
+  }
+});
+
+/* PLATELET RIDE — one platelet from the marrow to a cut, in time-lapse: hours
+   in the marrow and days in the spleen and on patrol pass in a few seconds,
+   then seconds and minutes at the wound as the plug and the clot are built, and
+   ten days of repair. On arrival the clot is sealed and the growth factors
+   spread into the healing wound. */
+const PlateletRide = lapseRide({
+  ref: "plateletRide", byId: PLATELET_BY_ID,
+  col: l => MOLECULES[l.m][0],
+  kindOf: l => l.k || "wound",
+  restart: id => startPlatelet(id, true),
+  effect(e, p, col, { ring, dots }){
+    if (e === "sealed"){ ring(p.x, p.y, MOLECULES.fibrin[0], 22, .3); ring(p.x, p.y, MOLECULES.growth[0], 34, .7); dots(p.x, p.y, MOLECULES.growth[0], 12, false); }
   }
 });
 
@@ -13466,7 +13666,7 @@ const Panel = (() => {
         <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(data.name)}</h3><span class="when">${esc(PHASE_BY_ID[phase].label)}</span></div>
         <p class="sys-blurb">${esc(data.blurb)}</p>
         <ul class="sys-legend" aria-label="${esc(STRINGS.legend)}">${legend}</ul>
-        ${id === "circulatory" ? `<button type="button" class="chip primary follow-btn" data-follow>${esc(STRINGS.followCell)}</button>` : ""}
+        ${id === "circulatory" ? `<button type="button" class="chip primary follow-btn" data-follow>${esc(STRINGS.followCell)}</button> <button type="button" class="chip follow-btn" data-platelet="cut">${esc(STRINGS.followPlatelet)}</button>` : ""}
         ${id === "nervous" ? `<button type="button" class="chip primary follow-btn" data-impulse="">${esc(STRINGS.followImpulse)}</button>` : ""}
         ${id === "endocrine" ? `<button type="button" class="chip primary follow-btn" data-cascade="">${esc(STRINGS.followCascade)}</button>` : ""}
         ${id === "respiratory" ? `<button type="button" class="chip primary follow-btn" data-breath="">${esc(STRINGS.followBreath)}</button>` : ""}
@@ -13517,6 +13717,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
+    root.querySelectorAll("[data-platelet]").forEach(b => b.addEventListener("click", () => startPlatelet(b.dataset.platelet || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
     cyLast = ""; bindCycle();
@@ -13569,6 +13770,7 @@ const Panel = (() => {
       ${HEAT_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.heatTitle)}</p><div class="depth"><button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${CYCLE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.cycleRideTitle)}</p><div class="depth"><button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${CALCIUM_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.calciumTitle)}</p><div class="depth"><button type="button" class="chip" data-calcium="${CALCIUM_FOR_TOPIC[id]}">${esc(STRINGS.followCalcium)}: ${esc(CONTENT.calcium.journeys[CALCIUM_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
+      ${PLATELET_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.plateletTitle)}</p><div class="depth"><button type="button" class="chip" data-platelet="${PLATELET_FOR_TOPIC[id]}">${esc(STRINGS.followPlatelet)}</button></div></div>` : ""}
       ${Object.values(EXPLORE_PAGES).filter(x => x.organs[id]).map(x => `<a class="deep-link" href="${esc(x.href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#${esc(x.organs[id])}"><div><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}`;
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
     const fig = root.querySelector("figure.ill");
@@ -13592,6 +13794,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => startHeat(b.dataset.heat || null)));
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
+    root.querySelectorAll("[data-platelet]").forEach(b => b.addEventListener("click", () => startPlatelet(b.dataset.platelet || null)));
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
   }
 
@@ -13707,6 +13910,45 @@ const Panel = (() => {
     root.querySelector("[data-home]").addEventListener("click", stopStep);
     root.querySelector("[data-stop]").addEventListener("click", stopStep);
     root.querySelectorAll("[data-impulse]").forEach(b => b.addEventListener("click", () => startImpulse(b.dataset.impulse)));
+    root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+  }
+
+  /* while following a platelet: its legs as numbered stops, the current one explained */
+  function renderPlatelet(s){
+    const C = CONTENT.platelet, j = PLATELET_BY_ID[s.platelet], jc = C.journeys[j.id], seg = s.plateletSeg || 0, li = LEVEL_INDEX[s.level];
+    const text = levelText(C.stops[j.legs[seg].stop], s.level);
+    const steps = j.legs.map((l, i) => `<li style="--c:${MOLECULES[l.m][0]}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(C.stops[l.stop].name)}</li>`).join("");
+    sim = null;
+    root.className = "panel-inner enter";
+    root.innerHTML = `
+      <div class="crumb">
+        <button type="button" class="link" data-home>
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
+        </button>
+        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+      </div>
+      <h2>${esc(STRINGS.plateletTitle)}</h2>
+      <p class="lede">${esc(STRINGS.plateletLede)}</p>
+      <section class="sys-card" style="--sc:${SYSTEM_BY_ID[j.sys].color}">
+        <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(jc.name)}</h3><span class="when">${esc(jc.group)}</span></div>
+        <p class="sys-blurb">${esc(jc.blurb)}</p>
+      </section>
+      <ol class="journey-steps">${steps}</ol>
+      <div class="reading">
+        <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
+        <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
+        <div class="depth">${depthChips(li)}</div>
+      </div>
+      <div class="related"><p>${esc(STRINGS.infectionTitle)}</p><div class="depth">
+        <button type="button" class="chip" data-infection="splinter">${esc(STRINGS.followInfection)}: ${esc(CONTENT.infection.journeys.splinter.name)}</button>
+      </div></div>
+      <div class="related"><div class="depth">
+        <button type="button" class="chip" data-stop>${esc(STRINGS.stopFollowing)}</button>
+      </div></div>
+      <p class="hint">${esc(STRINGS.plateletHint)}</p>`;
+    root.querySelector("[data-home]").addEventListener("click", stopPlatelet);
+    root.querySelector("[data-stop]").addEventListener("click", stopPlatelet);
+    root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection)));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
   }
 
@@ -14047,8 +14289,9 @@ const Panel = (() => {
 
   function render(s, force){
     const stage = sleepMinute(s.hour) >= 0 ? sleepAt(s.hour).stage + HYPNO.segs.findIndex(g => sleepMinute(s.hour) < g.to) : "";
-    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic, liming = s.calcium != null && !s.topic;
-    const key = liming ? `calcium:${s.calcium}|${s.level}|${s.calciumSeg}`
+    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic, liming = s.calcium != null && !s.topic, plugging = s.platelet != null && !s.topic;
+    const key = plugging ? `platelet:${s.platelet}|${s.level}|${s.plateletSeg}`
+              : liming ? `calcium:${s.calcium}|${s.level}|${s.calciumSeg}`
               : cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
               : cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
               : stepping ? `step:${s.step}|${s.level}|${s.stepSeg}`
@@ -14064,7 +14307,7 @@ const Panel = (() => {
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
-    liming ? renderCalcium(s) : cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
+    plugging ? renderPlatelet(s) : liming ? renderCalcium(s) : cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
     if (!animate) root.classList.remove("enter");
     if (animate) $("#panel").scrollTop = 0;
   }
@@ -15088,6 +15331,86 @@ function stopCalcium(){
   store.set({ calcium: null, calciumSeg: null, ridePaused: false });
 }
 /* =========================================================================
+   PLATELET CARD — over the body while a platelet is followed: where it is,
+   what carries the story (the platelet, von Willebrand factor, thrombin,
+   fibrin or the growth factors), the kind of leg, real time elapsed and the
+   time-lapse
+   ========================================================================= */
+const PlateletCard = (() => {
+  const box = $("#plateletCard");
+  let els = null, last = {}, li = -1, arrived = false, scrub = null;
+  function build(){
+    box.innerHTML = `
+      <p class="j-kicker">${esc(STRINGS.followingPlatelet)}</p>
+      <p class="j-where"></p>
+      <div class="j-sat"><span>${esc(STRINGS.realTime)}</span><div class="j-bar"><i></i></div><b></b></div>
+      <p class="j-meta"></p>
+      <p class="j-toast"></p>
+      <div class="j-btns">
+        <button type="button" class="chip" data-j="next">${esc(STRINGS.nextStop)}</button>
+        <button type="button" class="chip primary" data-j="stop">${esc(STRINGS.stopFollow)}</button>
+      </div>`;
+    els = { where: box.querySelector(".j-where"), bar: box.querySelector(".j-bar i"), time: box.querySelector(".j-sat b"),
+            meta: box.querySelector(".j-meta"), toast: box.querySelector(".j-toast"), next: box.querySelector("[data-j=next]") };
+    scrub = rideScrub(box, PlateletRide, STRINGS.scrubRide, lapseClock(PlateletRide));
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-j]"); if (!b) return;
+      if (b.dataset.j === "stop") stopPlatelet();
+      else { PlateletRide.next(); tick(); }
+    });
+  }
+  const set = (k, v, f) => { if (last[k] !== v){ last[k] = v; f(v); } };
+  function tick(){
+    const s = store.get(); if (s.platelet == null) return;
+    const q = PlateletRide.info(); if (!q) return;
+    if (q.li !== li){ li = q.li; if (s.plateletSeg !== li) store.set({ plateletSeg: li }); }
+    const L = q.leg, col = MOLECULES[L.m][0];
+    set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
+    set("where", CONTENT.platelet.stops[L.stop].name, v => els.where.textContent = v);
+    set("time", fmtDur(q.real), v => els.time.textContent = v);
+    set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");
+    const f = q.factor, speed = f < 1 ? STRINGS.slowed(1 / f) : STRINGS.sped(f);
+    const meta = q.done ? STRINGS.plateletDone(fmtDur(q.total)) : `${MOLECULES[L.m][1]} · ${STRINGS.plateletKind[L.kind]} · ${speed}`;
+    set("meta", meta, v => els.meta.textContent = v);
+    if (q.done !== arrived){
+      arrived = q.done;
+      els.toast.textContent = arrived ? CONTENT.platelet.journeys[q.id].effect : "";
+      els.toast.classList.toggle("on", arrived);
+      els.next.textContent = arrived ? STRINGS.replay : STRINGS.nextStop;
+    }
+    scrub.sync();
+  }
+  function reset(){ last = {}; li = -1; arrived = false; if (scrub) scrub.reset(); if (els){ els.toast.classList.remove("on"); els.next.textContent = STRINGS.nextStop; } }
+  function sync(s){
+    const on = s.platelet != null && !s.topic;
+    if (on !== box.classList.contains("on")){
+      box.classList.toggle("on", on);
+      if (on){ reset(); tick(); }
+    }
+  }
+  return { build, tick, sync, reset };
+})();
+
+/* Start following a platelet. It is made and used up at any hour, so the clock
+   stays where it is; the ride makes the circulation live. replay = start again
+   from the same hour. */
+function startPlatelet(id, replay = false){
+  stopRides("platelet");
+  id = PLATELET_BY_ID[id] ? id : PLATELETS[0].id;
+  if (store.get().live !== PLATELET_BY_ID[id].sys) setLive(PLATELET_BY_ID[id].sys);
+  const hour = replay ? PlateletRide.startHour() : store.get().hour;
+  store.set({ hour, playing: false });
+  PlateletRide.start(id, hour); PlateletCard.reset();
+  store.set({ platelet: id, plateletSeg: 0, topic: null, ridePaused: false });
+  PlateletCard.tick();
+  showScene();
+}
+function stopPlatelet(){
+  if (store.get().platelet == null) return;
+  PlateletRide.stop();
+  store.set({ platelet: null, plateletSeg: null, ridePaused: false });
+}
+/* =========================================================================
    CYCLE CARD — over the body while a cycle is followed: where the ride is, the
    messenger, the cycle day, the hormone reading of the stop and the time-lapse
    ========================================================================= */
@@ -15174,7 +15497,7 @@ function stopCycle(){
 }
 /* end every ride except one (a new ride starting, or Back / Escape ending them all) */
 function stopRides(except){
-  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle, calcium: stopCalcium };
+  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle, calcium: stopCalcium, platelet: stopPlatelet };
   for (const k in stops) if (k !== except) stops[k]();
 }
 
@@ -15192,6 +15515,7 @@ const STEP_W = 220;    /* … and a step */
 const HEAT_W = 240;    /* … and heat */
 const CYCLE_W = 220;   /* … and a cycle */
 const CALCIUM_W = 240; /* … and calcium */
+const PLATELET_W = 240; /* … and a platelet */
 const BODY_MAX = 4;     /* in time-lapse, the heart, breath and blood run at most this much faster… */
 const CLOCK_MAX = 3 * 3600; /* …and the day clock at most 3 h per second, so the sky doesn't strobe */
 function cameraFor(s){
@@ -15206,6 +15530,7 @@ function cameraFor(s){
   if (s.heat != null && !s.topic) return Camera.focusView(Scene.toView(HeatRide.pos()), HEAT_W);
   if (s.cycle != null && !s.topic) return Camera.focusView(Scene.toView(CycleRide.pos()), CYCLE_W);
   if (s.calcium != null && !s.topic) return Camera.focusView(Scene.toView(CalciumRide.pos()), CALCIUM_W);
+  if (s.platelet != null && !s.topic) return Camera.focusView(Scene.toView(PlateletRide.pos()), PLATELET_W);
   if (!s.topic) return Camera.homeView();
   const t = Topics.get(s.topic), p = Scene.toView(Scene.focusPoints[s.topic]), k = t.pull || 0, c = CONFIG.focusCenter;
   return Camera.focusView({ x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) }, t.zoom || 300);
@@ -15228,7 +15553,7 @@ store.subscribe((s, prev) => {
   }
   Pins.render(s);
   const free = !s.topic && !riding(s);
-  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle || s.calcium !== prev.calcium){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
+  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle || s.calcium !== prev.calcium || s.platelet !== prev.platelet){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
   /* opening an organ, or animating another system, ends the ride */
   if (s.follow != null && (s.topic || s.live !== "circulatory")) queueMicrotask(stopFollow);
   if (s.impulse != null && (s.topic || s.live !== "nervous")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "nervous") stopImpulse(); });
@@ -15241,6 +15566,7 @@ store.subscribe((s, prev) => {
   if (s.heat != null && (s.topic || s.live !== "integumentary")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "integumentary") stopHeat(); });
   if (s.cycle != null && (s.topic || s.live !== "reproductive" || s.sex !== "f")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "reproductive" || t.sex !== "f") stopCycle(); });
   if (s.calcium != null && (s.topic || s.live !== CALCIUM_BY_ID[s.calcium].sys)) queueMicrotask(() => { const t = store.get(); if (t.calcium != null && (t.topic || t.live !== CALCIUM_BY_ID[t.calcium].sys)) stopCalcium(); });
+  if (s.platelet != null && (s.topic || s.live !== PLATELET_BY_ID[s.platelet].sys)) queueMicrotask(() => { const t = store.get(); if (t.platelet != null && (t.topic || t.live !== PLATELET_BY_ID[t.platelet].sys)) stopPlatelet(); });
   Journey.sync(s);
   ImpulseCard.sync(s);
   CascadeCard.sync(s);
@@ -15252,6 +15578,7 @@ store.subscribe((s, prev) => {
   HeatCard.sync(s);
   CycleCard.sync(s);
   CalciumCard.sync(s);
+  PlateletCard.sync(s);
   if (s.topic !== prev.topic){
     if (s.topic) Camera.resetZoom();
     Sheet.sync(s);
@@ -15276,7 +15603,7 @@ function applySystems(s){
    EXPORT — the adapter for the shared Export menu (EXPORT ENGINE, synced from
    organs/_template.html): figures, caption, link, settings, data and the clock
    ========================================================================= */
-const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle", "calcium"];
+const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle", "calcium", "platelet"];
 function rideEngines(){
   return {
     follow: { eng: { progress: Particles.lapProgress, seek: Particles.lapSeek }, start: id => startFollow(id), label: "One lap of the red cell" },
@@ -15289,7 +15616,8 @@ function rideEngines(){
     step: { eng: StepRide, start: id => startStep(id), label: "The whole step" },
     heat: { eng: HeatRide, start: id => startHeat(id), label: "The whole journey of the heat" },
     cycle: { eng: CycleRide, start: id => startCycle(id), label: "The whole cycle" },
-    calcium: { eng: CalciumRide, start: id => startCalcium(id), label: "The whole journey of the calcium" }
+    calcium: { eng: CalciumRide, start: id => startCalcium(id), label: "The whole journey of the calcium" },
+    platelet: { eng: PlateletRide, start: id => startPlatelet(id), label: "The whole journey of the platelet" }
   };
 }
 const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
@@ -15431,6 +15759,7 @@ function init(){
   HeatRide.init();
   CycleRide.init();
   CalciumRide.init();
+  PlateletRide.init();
   Hotspots.build();
   Controls.build();
   Journey.build();
@@ -15444,6 +15773,7 @@ function init(){
   HeatCard.build();
   CycleCard.build();
   CalciumCard.build();
+  PlateletCard.build();
   /* tap a red cell on the body to follow it */
   $("#scene").addEventListener("click", e => {
     const s = store.get();
@@ -15523,7 +15853,7 @@ function init(){
     /* bullet time: while an impulse is followed the body (and the clock) run slowed down.
        Time-lapse: while a hormone cascade is followed the clock runs at the real
        time of the signal (capped), and the body faster (capped harder) */
-    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : st.calcium != null ? CalciumRide : null;
+    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : st.calcium != null ? CalciumRide : st.platelet != null ? PlateletRide : null;
     const k = st.impulse != null ? Impulse.timeScale() : st.step != null ? StepRide.timeScale() : lapse ? lapse.timeScale() : st.breath != null ? BreathRide.timeScale() : 1;
     /* a paused ride freezes everything: the rider, the body and the clock */
     const paused = st.ridePaused && riding(st) && !st.topic;
@@ -15590,6 +15920,8 @@ function init(){
     CycleCard.tick();
     CalciumRide.tick(brdt);
     CalciumCard.tick();
+    PlateletRide.tick(brdt);
+    PlateletCard.tick();
   }
   requestAnimationFrame(frame);
   /* the Export menu holds the loop and steps the body frame by frame */
@@ -15616,7 +15948,7 @@ function init(){
 }
 /* the view as URL parameters (read back by the store on start and by startRideFromURL):
    ?level=&hour=&topic=&shown=&live=&ride=<kind>:<id> */
-const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID, calcium: CALCIUM_BY_ID };
+const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID, calcium: CALCIUM_BY_ID, platelet: PLATELET_BY_ID };
 function rideOf(s){
   for (const kind of Object.keys(RIDES)) if (s[kind] != null)
     return { kind, id: kind === "follow" ? null : s[kind], seg: s[kind + "Seg"] ?? null };
@@ -15638,7 +15970,7 @@ function startRideFromURL(){
   const v = URLP.get("ride"); if (!v) return;
   const [kind, id] = v.split(":");
   if (!(kind in RIDES) || (RIDES[kind] && !RIDES[kind][id])) return;
-  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id), calcium: () => startCalcium(id) };
+  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id), calcium: () => startCalcium(id), platelet: () => startPlatelet(id) };
   requestAnimationFrame(() => start[kind]());
 }
 init();

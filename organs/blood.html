@@ -651,6 +651,7 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" id="cutTools"></div>
         <svg id="cutFig" data-export-name="A cut in a vessel wall" viewBox="0 0 640 330" role="img" aria-label="A blood vessel with a cut in its wall: platelets gather in the gap and build a plug, fibrin threads weave across it and make it firm, and the blood escaping into the tissue slows and stops as time passes"></svg>
         <div class="legend"><span><i class="dot" style="--c:var(--rbc)"></i>Red cells</span><span><i class="dot" style="--c:var(--rate)"></i>Platelets</span><span><i class="dash" style="--c:var(--ink)"></i>Fibrin threads</span></div>
+        <div class="chips" style="margin-top:10px"><a class="chip on" id="pltRide" href="../index.html?ride=platelet:cut">Follow a platelet to a cut on the body ›</a></div>
       </div>
       <aside class="side">
         <div class="panel">
@@ -6234,6 +6235,7 @@ function renderAll(){
   if (K.inr > 4) km.push(alertBox("warn", msgTitle("cInr"), msgText("cInr")));
   if (K.stop === null) km.push(alertBox("warn", msgTitle("cBleed"), msgText("cBleed")));
   putHTML($("#clotMsg"), km.join(""));
+  const pltRide = $("#pltRide"); if (pltRide) pltRide.href = O.href({ ride: "platelet:cut" });
   putHTML($("#virchMsg"), T.RR >= 8 ? alertBox("warn", msgTitle("tRisk"), msgText("tRisk")) : "");
   /* anaemia, at the chosen month */
   const A = Sim.A, AR = Sim.AR, ak = anIdx();

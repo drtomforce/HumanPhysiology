@@ -114,6 +114,9 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
 .chip.done i{ background:var(--accent); border-color:var(--accent); }
 .organs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; margin-top:16px; }
 .organ h3{ font-family:var(--serif); font-weight:400; font-size:21px; margin:0 0 8px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+/* a cross-organ exploration (dir "explore", e.g. homeostasis) closes the grid as a full-width row */
+.organ.wide{ grid-column:1 / -1; }
+.organ.wide .qs{ grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap:20px; }
 .organ h3 small{ font-family:var(--sans); font-size:12px; color:var(--muted); }
 .qs{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
 .qs a{ display:grid; grid-template-columns:14px 1fr; gap:10px; text-decoration:none; padding:7px 8px; margin:0 -8px; border-radius:10px; }
@@ -1367,9 +1370,9 @@ function render(){
   $$("[data-back]").forEach(a => { a.href = `../index.html?level=${level}`; });
 
   /* by organ */
-  $("[data-organs]").innerHTML = PAGES.map(p => {
+  $("[data-organs]").innerHTML = [...PAGES.filter(p => p.dir !== "explore"), ...PAGES.filter(p => p.dir === "explore")].map(p => {
     const k = p.questions.filter(q => d[q.id]).length;
-    return `<article class="panel organ"><h3><a href="${esc(pageHref(p.page))}#predict" style="text-decoration:none">${esc(p.name)}</a><small>${k} of ${p.questions.length} done</small></h3><ul class="qs">${p.questions.map(q =>
+    return `<article class="panel organ${p.dir === "explore" ? " wide" : ""}"><h3><a href="${esc(pageHref(p.page))}#predict" style="text-decoration:none">${esc(p.name)}</a><small>${k} of ${p.questions.length} done</small></h3><ul class="qs">${p.questions.map(q =>
       `<li data-hub-q="${esc(q.id)}" class="${d[q.id] ? "done" : ""}"><a href="${esc(qHref({ ...q, page: p.page }))}"><i aria-hidden="true"></i><div><b>${esc(lt(q.title))}</b><span>${esc(lt(q.ask))}</span>${d[q.id] ? `<span class="sr" style="position:absolute;left:-9999px">Done</span>` : ""}</div></a></li>`).join("")}</ul></article>`;
   }).join("");
 

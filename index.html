@@ -13541,9 +13541,6 @@ const Panel = (() => {
       </div>
       <h2>${esc(data.name)}</h2>
       <p class="lede">${esc(data.blurb)}</p>
-      ${ORGAN_PAGES[id] ? `<a class="deep-link" href="${esc(ORGAN_PAGES[id].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}"><div><b>${esc(ORGAN_PAGES[id].label)}</b><span>${esc(ORGAN_PAGES[id].blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
-      ${ORGAN_QUESTIONS[id] ? `<a class="deep-link" href="organs/${esc(id)}.html?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#predict"><div><b>Predict, then watch: ${ORGAN_QUESTIONS[id]} question${ORGAN_QUESTIONS[id] > 1 ? "s" : ""}</b><span>Say what will happen to a person, then run it on this organ's own models</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
-      ${Object.values(EXPLORE_PAGES).filter(x => x.organs[id]).map(x => `<a class="deep-link" href="${esc(x.href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#${esc(x.organs[id])}"><div><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}
       ${id === "reproductive" ? sexPick(s) : ""}
       <figure class="ill">
         <svg ${VB} role="img" aria-label="${esc(data.name)}${id === "reproductive" ? " (" + esc(STRINGS.sexName[s.sex]) + ")" : ""} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>
@@ -13558,6 +13555,7 @@ const Panel = (() => {
         <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
         <div class="depth">${depthChips(li)}</div>
       </div>
+      ${ORGAN_PAGES[id] ? `<a class="deep-link" href="${esc(ORGAN_PAGES[id].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}"><div><b>${esc(ORGAN_PAGES[id].label)}</b><span>${esc(ORGAN_PAGES[id].blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ""}
       ${related ? `<div class="related"><p>${esc(STRINGS.seeAlso)}</p><div class="depth">${related}</div></div>` : ""}
       ${partOf ? `<div class="related"><p>${esc(STRINGS.partOf)}</p><div class="depth">${partOf}</div></div>` : ""}
       ${id === "heart" || id === "lungs" ? `<div class="related"><p>${esc(STRINGS.journeyTitle)}</p><div class="depth"><button type="button" class="chip" data-follow>${esc(STRINGS.followCell)}</button></div></div>` : ""}
@@ -13570,7 +13568,8 @@ const Panel = (() => {
       ${STEP_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.stepTitle)}</p><div class="depth"><button type="button" class="chip" data-step="${STEP_FOR_TOPIC[id]}">${esc(STRINGS.followStep)}: ${esc(CONTENT.step.journeys[STEP_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${HEAT_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.heatTitle)}</p><div class="depth"><button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
       ${CYCLE_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.cycleRideTitle)}</p><div class="depth"><button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
-      ${CALCIUM_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.calciumTitle)}</p><div class="depth"><button type="button" class="chip" data-calcium="${CALCIUM_FOR_TOPIC[id]}">${esc(STRINGS.followCalcium)}: ${esc(CONTENT.calcium.journeys[CALCIUM_FOR_TOPIC[id]].name)}</button></div></div>` : ""}`;
+      ${CALCIUM_FOR_TOPIC[id] ? `<div class="related"><p>${esc(STRINGS.calciumTitle)}</p><div class="depth"><button type="button" class="chip" data-calcium="${CALCIUM_FOR_TOPIC[id]}">${esc(STRINGS.followCalcium)}: ${esc(CONTENT.calcium.journeys[CALCIUM_FOR_TOPIC[id]].name)}</button></div></div>` : ""}
+      ${Object.values(EXPLORE_PAGES).filter(x => x.organs[id]).map(x => `<a class="deep-link" href="${esc(x.href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#${esc(x.organs[id])}"><div><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}`;
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
     const fig = root.querySelector("figure.ill");
     const restore = bindMarks(fig, fig.querySelector(".mk-tip"), i => esc(ctx.labels[i - 1]), pinned);

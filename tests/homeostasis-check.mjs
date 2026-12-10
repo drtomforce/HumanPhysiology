@@ -137,7 +137,7 @@ for (const scheme of ["light", "dark"]){
     const { wRun, WB } = window.__homeo;
     const { aRun, cRun } = window.__homeo;
     const c = (p, o) => { const r = cRun({ ...D, ...p }, o); const pick = x => ({ Ca: x.Ca, tot: x.tot, pth: x.pth, D: x.D, u: x.urine, fa: x.fa }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.caMin, max: r.caMax, pmax: r.pthMax }; };
-    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
+    const a = (p, o) => { const r = aRun({ ...D, ...p }, o); const pick = x => ({ ph: x.ph, P: x.P, B: x.B, po2: x.po2, R: x.R, Cl: x.Cl, gap: x.gap, clp: x.clp }); return { b: pick(r.base), one: pick(r.one), three: pick(r.three), min: r.phMin, max: r.phMax, gapMax: r.gapMax, kl: r.end.kl, d36: pick(r.pts.find(x => x.t === 36)), R: Math.max(...r.pts.map(x => x.R)), Rmin: Math.min(...r.pts.map(x => x.R)) }; };
     const w = p => { const r = wRun({ ...D, ...p }); return { na0: r.base.na, na: r.end.na, naMin: r.naMin, naMax: r.naMax, u2: r.two.uosm, out4: (r.urine4 - 240 * WB.V0) / 1000, ald: Math.max(...r.pts.map(o => o.ald)), pv: r.end.pv, pv0: WB.PV0, drunk: r.end.drunk / 1000, u8: r.end.uosm, ddU: r.ddU, rise: r.ddRise, adh2: r.two.adh }; };
     return {
       gH: g({}), gIR: g({ sens: 40 }), gT2: g({ beta: 60, sens: 40 }), gT1: g({ beta: 0 }),
@@ -155,11 +155,11 @@ for (const scheme of ["light", "dark"]){
       bH: b({}), bCut: b({ reflex: 0 }), bDry: b({ short: 1000 }), bBleedCut: b({ chal: "bleed", reflex: 0 }),
       tH: t({}), tRest: t({ work: 0 }), tFever: t({ work: 0, set: 39 }), tNoSweat: t({ sweat: 0 }), tDry: t({ short: 1000 }),
       wH: w({}), wDry: w({ wchal: "dry" }), wCdi: w({ wchal: "dry", adh: 0 }), wDdH: w({ wchal: "ddavp" }), wDdC: w({ wchal: "ddavp", adh: 0 }), wDdN: w({ wchal: "ddavp", renal: 10 }), wSiadh: w({ ext: 5 }), wPp: w({ habit: 10, wchal: "ddavp" }), wFlood: w({ habit: 16 }), wLoss: w({ wchal: "loss" }),
-      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }),
+      aH: a({}), aCut: a({}, true), aCopd: a({ lung: 35 }), aCkd: a({ akid: 50 }), aAlt: a({ achal: "alt" }), aVom: a({ achal: "vomit" }), aSal: a({ achal: "saline" }), aKeto: a({ achal: "keto" }),
       cH: c({}), cCut: c({}, true), cEdta: c({ cchal: "edta" }), cHypo: c({ pth: 0 }), cVitd: c({ vitd: 10 }), cCkd: c({ ckid: 25 }), cPhpt: c({ cset: 1.45 }), cAlb: c({ alb: 20 }), cAlk: c({ cchal: "alk" })
     };
   });
-  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
+  const { gH, gIR, gT2, gT1, gIns, gNoA, gNone, gSug, gSnk, gGcg, gNoRes, gDrinkRes, gDrinkEx, xH, xCut, xHard, xT1, xLow, xDrk, wSug, wGcg, gIv, gNoInc, gHiInc, gPump, gPumpH, gT1b, gTx, gTxNoK, gTxNoIns, gTxNoDex, gTxNoFl, gTxH, bH, bCut, bDry, bBleedCut, tH, tRest, tFever, tNoSweat, tDry, wH, wDry, wCdi, wDdH, wDdC, wDdN, wSiadh, wPp, wFlood, wLoss, aH, aCut, aCopd, aCkd, aAlt, aVom, aSal, aKeto, cH, cCut, cEdta, cHypo, cVitd, cCkd, cPhpt, cAlb, cAlk } = m;
   check(Math.abs(gH.fast - 5) < .3 && gH.peak < 9 && gH.peak > 7 && gH.g2 < 7.8 && gH.ipk > 200 && gH.ipk < 600,
     `healthy glucose test: fasting ${gH.fast.toFixed(1)}, peak ${gH.peak.toFixed(1)}, 2 h ${gH.g2.toFixed(1)} mmol/L, insulin ${Math.round(gH.ipk)} pmol/L`, `healthy glucose test out of range: ${JSON.stringify(gH)}`);
   check(gIR.g2 >= 7.8 && gIR.g2 < 11.1 && gIR.ipk > gH.ipk, `insulin resistance: impaired tolerance (2 h ${gIR.g2.toFixed(1)}) with more insulin`, `insulin resistance: ${JSON.stringify(gIR)}`);
@@ -247,6 +247,13 @@ for (const scheme of ["light", "dark"]){
     `a day of vomiting: HCO₃⁻ ${aVom.one.B.toFixed(1)}, pH ${aVom.max.toFixed(2)} at most, PaCO₂ +${vComp.toFixed(2)} mmHg per mmol/L; day 3 pH ${aVom.three.ph.toFixed(2)} with ${Math.round(aVom.three.Cl)} mmol of chloride missing`, `vomiting: ${JSON.stringify(aVom)}`);
   check(aSal.three.ph < 7.43 && aSal.three.B < aVom.three.B - 3 && aSal.three.Cl === 0 && aSal.Rmin < 0,
     `vomiting, then saline: day 3 pH ${aSal.three.ph.toFixed(2)}, HCO₃⁻ ${aSal.three.B.toFixed(1)}, bicarbonate excreted (${Math.round(aSal.Rmin)} mmol/day at most)`, `saline: ${JSON.stringify(aSal)}`);
+  /* the anion gap: normal with bicarbonate lost (chloride rises), high with ketoacids, which then close it before the bicarbonate returns */
+  check(Math.abs(aH.b.gap - 12) < .01 && Math.abs(aH.b.clp - 104) < .01 && aH.gapMax < 15 && aH.one.clp > 110,
+    `a day of acid: anion gap ${aH.gapMax.toFixed(1)} at most, chloride ${aH.one.clp.toFixed(0)} mmol/L at 24 h (normal gap, hyperchloraemic)`, `acid gap: ${JSON.stringify(aH)}`);
+  const dRatio = (aKeto.one.gap - 12) / (24 - aKeto.one.B);
+  check(aKeto.gapMax > 18 && aKeto.one.clp < 108 && Math.abs(aKeto.one.ph - aH.one.ph) < .005 && dRatio > .5 && dRatio < 1 && aKeto.kl > 100
+      && aKeto.d36.gap < 15 && aKeto.d36.B < 22 && aKeto.d36.clp > 105 && aKeto.three.ph >= aH.three.ph && aVom.one.clp < 100,
+    `ketoacids: gap ${aKeto.gapMax.toFixed(1)}, chloride ${aKeto.one.clp.toFixed(0)} at 24 h, pH as the day of acid's (${aKeto.one.ph.toFixed(2)}), delta ratio ${dRatio.toFixed(2)}; ${Math.round(aKeto.kl)} mmol lost in urine; at 36 h gap ${aKeto.d36.gap.toFixed(1)} with HCO₃⁻ ${aKeto.d36.B.toFixed(1)}; vomiting lowers chloride to ${aVom.one.clp.toFixed(0)}`, `ketoacids: ${JSON.stringify(aKeto)}`);
 
   check(Math.abs(cH.b.Ca - 1.2) < .01 && Math.abs(cH.b.pth - 3.4) < .2 && Math.abs(cH.b.D - 100) < 3 && Math.abs(cH.b.fa - .35) < .01,
     `calcium at rest: ${cH.b.Ca.toFixed(2)} mmol/L ionised, PTH ${cH.b.pth.toFixed(1)} pmol/L, calcitriol ${Math.round(cH.b.D)} pmol/L, ${Math.round(cH.b.fa * 100)}% absorbed`, `calcium at rest: ${JSON.stringify(cH.b)}`);

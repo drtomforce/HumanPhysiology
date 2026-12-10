@@ -157,17 +157,17 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
     <p class="progress" data-progress></p>
   </div>
 
+  <section class="sec wrap" id="organs" aria-labelledby="organsH">
+    <h2 id="organsH">Questions by organ</h2>
+    <p class="prose" data-organs-intro></p>
+    <div class="organs" data-organs></div>
+  </section>
+
   <section class="sec wrap" id="cases" aria-labelledby="casesH">
     <h2 id="casesH">Cases across organs</h2>
     <p class="prose" data-cases-intro></p>
     <div class="panel map" data-map></div>
     <div class="cases" data-cases></div>
-  </section>
-
-  <section class="sec wrap" id="organs" aria-labelledby="organsH">
-    <h2 id="organsH">Questions by organ</h2>
-    <p class="prose" data-organs-intro></p>
-    <div class="organs" data-organs></div>
   </section>
 
   <footer class="wrap foot">
@@ -1399,7 +1399,7 @@ function render(){
       <h3>${esc(c.title)}</h3>
       <p class="prose">${esc(lt(c.blurb))}</p>
       <ol class="stops">${c.stops.map((s, i) => `<li><div><a href="${esc(run ? stopHref(c, i) : pageHref(s.page))}"><b>${esc(pageName(s.page))}</b></a> · ${esc(lt(s.label))}${s.needs ? `<span class="need">Still to build: ${esc(s.needs)}.</span>` : ""}</div></li>`).join("")}</ol>
-      ${run ? `<div class="case-go"><a class="start" data-case-start href="${esc(stopHref(c, 0))}">Start the case →</a>${on ? "" : `<span>Its questions, below, make a good warm-up.</span>`}</div>` : ""}
+      ${run ? `<div class="case-go"><a class="start" data-case-start href="${esc(stopHref(c, 0))}">Start the case →</a>${on ? "" : `<span>Its questions, above, make a good warm-up.</span>`}</div>` : ""}
       <div class="parents"><span class="muted">Builds on</span>${c.parents.filter(id => Q[id]).map(id => `<a class="chip${d[id] ? " done" : ""}" href="${esc(qHref(Q[id]))}"><i aria-hidden="true"></i>${esc(Q[id].pageName)}: ${esc(lt(Q[id].title))}</a>`).join("")}</div>
     </article>`;
   }).join("");

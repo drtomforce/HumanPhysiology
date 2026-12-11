@@ -114,7 +114,7 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
 .chip.done i{ background:var(--accent); border-color:var(--accent); }
 .organs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; margin-top:16px; }
 .organ h3{ font-family:var(--serif); font-weight:400; font-size:21px; margin:0 0 8px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-/* a cross-organ exploration (dir "explore", e.g. homeostasis) closes the grid as a full-width row */
+/* a cross-organ exploration (dir "explore", e.g. homeostasis) gets a full-width row in its own section */
 .organ.wide{ grid-column:1 / -1; }
 .organ.wide .qs{ grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap:20px; }
 .organ h3 small{ font-family:var(--sans); font-size:12px; color:var(--muted); }
@@ -161,6 +161,12 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
     <h2 id="organsH">Questions by organ</h2>
     <p class="prose" data-organs-intro></p>
     <div class="organs" data-organs></div>
+  </section>
+
+  <section class="sec wrap" id="explorations" aria-labelledby="exploreH">
+    <h2 id="exploreH">Explorations across organs</h2>
+    <p class="prose" data-explore-intro></p>
+    <div class="organs" data-explore></div>
   </section>
 
   <section class="sec wrap" id="cases" aria-labelledby="casesH">
@@ -1423,6 +1429,7 @@ const stopHref = (c, i) => {
 const TEXT = {
   lede: { ms: "Each question tells you about a person and asks what will happen. Make your guess first, then the page runs its own model so you can see if you were right, and why.", college: "Each question sets up a case without naming the diagnosis and asks you to commit to a prediction. The organ page then runs that case on its own models, with the healthy reference beside it, and explains why your choice holds or where it fails." },
   cases: { ms: "Some cases don’t stay in one organ. They follow one person from organ to organ. Start one and each page opens on that person, with a button to the next organ. The case lights up once you have done the questions it builds on, so do those first if you can.", college: "Converging cases follow one person across several organ pages. Starting a case opens each page on that stop’s scenario, with a strip that leads on to the next stop. Each builds on single-organ questions, shown linked on the map; a case lights up when those are done. Cases with a stop still to build can’t be run yet." },
+  explore: { ms: "Some pages are about the whole body, not one organ. They show how organs work together to keep you steady, and what happens when that fails. Each has its own questions.", college: "Cross-organ pages model a system rather than an organ: the feedback loops that hold blood values in range, and the circulatory failure of shock with its compensation and treatment. Each has its own Predict section." },
   organs: { ms: "Two or three questions for each organ. A filled dot means you have done it on this device.", college: "Each organ page has its own Predict section. A filled dot means the question has been answered in this browser." }
 };
 
@@ -1435,15 +1442,18 @@ function render(){
   $("[data-lede]").textContent = lt(TEXT.lede);
   $("[data-cases-intro]").textContent = lt(TEXT.cases);
   $("[data-organs-intro]").textContent = lt(TEXT.organs);
+  $("[data-explore-intro]").textContent = lt(TEXT.explore);
   $("[data-progress]").innerHTML = `<span><b>${n}</b> of ${all.length} questions done</span>${n ? `<button type="button" data-clear>Forget my answers</button>` : ""}`;
   $$("[data-back]").forEach(a => { a.href = `../index.html?level=${level}`; });
 
-  /* by organ */
-  $("[data-organs]").innerHTML = [...PAGES.filter(p => p.dir !== "explore"), ...PAGES.filter(p => p.dir === "explore")].map(p => {
+  /* by organ, then the cross-organ explorations (dir "explore") in their own section */
+  const pageCard = p => {
     const k = p.questions.filter(q => d[q.id]).length;
     return `<article class="panel organ${p.dir === "explore" ? " wide" : ""}"><h3><a href="${esc(pageHref(p.page))}#predict" style="text-decoration:none">${esc(p.name)}</a><small>${k} of ${p.questions.length} done</small></h3><ul class="qs">${p.questions.map(q =>
       `<li data-hub-q="${esc(q.id)}" class="${d[q.id] ? "done" : ""}"><a href="${esc(qHref({ ...q, page: p.page }))}"><i aria-hidden="true"></i><div><b>${esc(lt(q.title))}</b><span>${esc(lt(q.ask))}</span>${d[q.id] ? `<span class="sr" style="position:absolute;left:-9999px">Done</span>` : ""}</div></a></li>`).join("")}</ul></article>`;
-  }).join("");
+  };
+  $("[data-organs]").innerHTML = PAGES.filter(p => p.dir !== "explore").map(pageCard).join("");
+  $("[data-explore]").innerHTML = PAGES.filter(p => p.dir === "explore").map(pageCard).join("");
 
   /* cases */
   const caseOn = c => c.parents.every(id => d[id]);

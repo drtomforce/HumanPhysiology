@@ -7,8 +7,12 @@
      - raises no page errors;
      - opens on the stop's scenario (the changes bar shows it as the active one);
      - shows the case strip at the right stop, and keeps the case in its address bar;
-   that the last stop's button leads back to the case on the hub, that "Leave the case" removes
-   the strip and the case parameters, and that a plain ?scenario=<id> link applies the scenario.
+     - is in case mode: the ways off the case (The whole body, the organ chips, the carry strip,
+       Scenarios, Export, Body systems) are hidden while the reading level stays;
+   that the last stop's button leads back to the case on the hub, that in a case a link to another
+   page asks before leaving ("Stay" keeps the page), that "Back to this stop" brings the stop's
+   scenario back after a change, that "Leave the case" removes the strip, the case parameters
+   and case mode, and that a plain ?scenario=<id> link applies the scenario.
    It also checks the lungs page's respiratory compensation: in its diabetic ketoacidosis
    scenario, PaCO₂ falls inside Winters' range (1.5 × HCO₃⁻ + 8 ± 2) with pH below 7.35.
    It serves the repository on a local port itself. Needs the playwright package. */
@@ -65,7 +69,10 @@ for (const c of runnable){
       const strip = document.querySelector(".op-case"), cur = strip && strip.querySelector('[aria-current="step"]');
       const dots = strip ? [...strip.querySelectorAll(".case-dots a")] : [];
       const on = document.querySelector("[data-alt-scen][aria-pressed=true]");
-      return { strip: !!strip, stop: cur ? dots.indexOf(cur) : -1, scen: on ? on.dataset.altScen : null, next: strip && strip.querySelector("a.next") ? strip.querySelector("a.next").getAttribute("href") : null };
+      const shown = sel => [...document.querySelectorAll(sel)].filter(n => n.getClientRects().length).length;
+      const leaks = [".op-back", "[data-see]", ".op-carry", "[data-alt-scen-toggle]", ".xp-btn", "#systems"].filter(shown);
+      return { strip: !!strip, stop: cur ? dots.indexOf(cur) : -1, scen: on ? on.dataset.altScen : null, next: strip && strip.querySelector("a.next") ? strip.querySelector("a.next").getAttribute("href") : null,
+               mode: document.documentElement.classList.contains("in-case"), leaks, level: shown("[data-controls]") > 0 };
     });
     const p = new URL(page.url()).searchParams;
     if (errors.length) fail(`${at}: page errors: ${errors.join("; ")}`);
@@ -74,6 +81,9 @@ for (const c of runnable){
     else if (s.scenario && info.scen !== s.scenario) fail(`${at}: the active scenario is ${info.scen}`);
     else if (p.get("case") !== c.id || p.get("stop") !== String(i)) fail(`${at}: the address bar lost the case (${page.url()})`);
     else if (p.has("scenario")) fail(`${at}: the address bar still has scenario= after applying it`);
+    else if (!info.mode) fail(`${at}: not in case mode`);
+    else if (info.leaks.length) fail(`${at}: case mode still shows ${info.leaks.join(", ")}`);
+    else if (!info.level) fail(`${at}: case mode hides the reading level`);
     else ok(at);
     errors.length = 0;
     if (!info.next){ fail(`${at}: no next button`); break; }
@@ -87,9 +97,28 @@ for (const c of runnable){
 
 /* leaving a case, and a plain scenario link */
 await page.goto(base + "organs/lungs.html?level=hs&scenario=dka&case=dka&ctitle=Test&stop=0&route=lungs.dka~brain.hyperK"); await settle();
-await page.click("[data-case-leave]"); await page.waitForTimeout(400);
+const here = page.url();
+const off = await page.evaluate(() => { const a = [...document.querySelectorAll("main a[href]")].find(a => a.getClientRects().length && !a.getAttribute("href").startsWith("#")); if (!a) return null; a.click(); return a.getAttribute("href"); });
+await page.waitForTimeout(300);
+if (!off) fail("no link off the page to try in case mode");
+else if (page.url() !== here) fail(`a link off the case (${off}) left without asking`);
+else if (!await page.$(".op-case [data-case-stay]")) fail(`a link off the case (${off}) did not ask`);
+else {
+  await page.click(".op-case [data-case-stay]"); await page.waitForTimeout(200);
+  if (await page.$(".op-case [data-case-stay]")) fail("Stay on the case kept the question"); else ok("a link off the case asks first, and Stay keeps the page");
+}
+await page.evaluate(() => { const x = document.querySelector("[data-alt-x]"); if (x) x.click(); }); await page.waitForTimeout(300);
+if (!await page.$("[data-alt-reset]")) fail("no Back to this stop after a change");
+else {
+  await page.click("[data-alt-reset]"); await page.waitForTimeout(300);
+  const sc = await page.evaluate(() => { const on = document.querySelector("[data-alt-scen][aria-pressed=true]"); return on && on.dataset.altScen; });
+  if (sc !== "dka") fail(`Back to this stop left ${sc} active`); else ok("Back to this stop brings the stop's scenario back");
+}
+await page.click(".op-case-in > .case-nav [data-case-leave]"); await page.waitForTimeout(400);
+const after = await page.evaluate(() => ({ mode: document.documentElement.classList.contains("in-case"), back: !!document.querySelector(".op-back")?.getClientRects().length, see: !!document.querySelector("[data-see]")?.getClientRects().length }));
 if (await page.$(".op-case")) fail("Leave the case kept the strip");
 else if (/[?&](case|route|stop|ctitle)=/.test(page.url())) fail(`Leave the case kept the case in the address bar (${page.url()})`);
+else if (after.mode || !after.back || !after.see) fail(`Leave the case kept case mode (${JSON.stringify(after)})`);
 else ok("Leave the case");
 await page.goto(base + "organs/lungs.html?level=hs&case=bad&stop=7&route=lungs.dka"); await settle();
 if (await page.$(".op-case")) fail("a stop outside the route still drew a strip"); else ok("a broken case link is ignored");

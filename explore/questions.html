@@ -24,7 +24,7 @@
    #questions  copied from the organ pages by `node explore/sync-questions.mjs` (don't edit)
    #case-data  written here: {id, title, blurb (levels), stops:[{page, label (levels),
                scenario? | needs?}], parents:[question ids]}. A stop with "needs" names what
-               is still to build. A case lights up once all its parent questions are done.
+               is still to build. A case opens (its Start button shows) once all its parent questions are done.
  Answers come from localStorage "humanphysiology.questions" ({id: {choice, page, t}}), which the
  organ pages write; the reading level is shared through "humanphysiology.level" and ?level=.
 -->
@@ -103,11 +103,29 @@ h2{ font-family:var(--serif); font-weight:400; font-size:clamp(24px, 3vw, 34px);
 .stops li::before{ content:counter(stop); width:20px; height:20px; border-radius:50%; background:var(--surface-2); font-size:11.5px; font-weight:600; display:grid; place-items:center; }
 .stops b{ font-weight:600; }
 .stops .need{ display:block; font-size:12.5px; color:var(--muted); }
+/* the key to a case: its questions as a checklist with a progress bar, above the stops */
+.unlock{ margin:12px 0 0; padding:10px 12px 12px; border:1px dashed var(--line-strong); border-radius:12px; background:var(--surface-2); }
+.case.on .unlock{ border-style:solid; border-color:var(--sel); background:transparent; }
+.unlock-h{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; margin:0; }
+.unlock-h svg{ flex:none; color:var(--muted); }
+.case.on .unlock-h svg{ color:var(--sel); }
+.unlock-h small{ margin-left:auto; font-size:12.5px; font-weight:500; color:var(--muted); white-space:nowrap; }
+.unlock-bar{ display:flex; gap:4px; margin:8px 0 6px; }
+.unlock-bar i{ flex:1; height:5px; border-radius:3px; background:var(--line-strong); opacity:.45; }
+.unlock-bar i.on{ opacity:1; }
+.unlock-bar i.on{ background:var(--sel); }
+.unlock ul{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.unlock a{ display:grid; grid-template-columns:18px 1fr; gap:8px; align-items:start; padding:4px 6px; margin:0 -6px; border-radius:8px; text-decoration:none; font-size:13.5px; line-height:1.35; }
+.unlock a:hover{ background:var(--surface); }
+.unlock .tick{ width:16px; height:16px; border-radius:50%; border:1.5px solid var(--line-strong); display:grid; place-items:center; margin-top:1px; }
+.unlock .done .tick{ background:var(--sel); border-color:var(--sel); color:#fff; }
+.unlock .done b{ font-weight:500; color:var(--muted); }
+.unlock b{ font-weight:600; }
+.unlock .todo-go{ margin-left:4px; font-size:12px; color:var(--accent); font-weight:600; }
 .case-go{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .case-go a.start{ background:var(--accent); color:#fff; border-radius:999px; padding:7px 16px; font-size:14px; font-weight:600; text-decoration:none; }
 .case-go a.start:hover{ filter:brightness(1.08); }
 .case-go span{ font-size:12.5px; color:var(--muted); }
-.parents{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; font-size:12.5px; align-items:center; }
 .chip{ border:1px solid var(--line-strong); background:transparent; border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
 .chip:hover{ background:var(--surface-2); }
 .chip i{ width:7px; height:7px; border-radius:50%; border:1.5px solid var(--muted); }
@@ -1428,7 +1446,7 @@ const stopHref = (c, i) => {
 };
 const TEXT = {
   lede: { ms: "Each question tells you about a person and asks what will happen. Make your guess first, then the page runs its own model so you can see if you were right, and why.", college: "Each question sets up a case without naming the diagnosis and asks you to commit to a prediction. The organ page then runs that case on its own models, with the healthy reference beside it, and explains why your choice holds or where it fails." },
-  cases: { ms: "Some cases don’t stay in one organ. They follow one person from organ to organ. Start one and each page opens on that person, with a button to the next organ. The case lights up once you have done the questions it builds on, so do those first if you can.", college: "Converging cases follow one person across several organ pages. Starting a case opens each page on that stop’s scenario, with a strip that leads on to the next stop. Each builds on single-organ questions, shown linked on the map; a case lights up when those are done. Cases with a stop still to build can’t be run yet." },
+  cases: { ms: "Some cases don’t stay in one organ. They follow one person from organ to organ. Start one and each page opens on that person, with a button to the next organ. A case opens once you have answered both of the questions it builds on.", college: "Converging cases follow one person across several organ pages. Starting a case opens each page on that stop’s scenario, with a strip that leads on to the next stop. Each builds on single-organ questions, shown linked on the map; a case opens only once those are answered. Cases with a stop still to build can’t be run yet." },
   explore: { ms: "Some pages are about the whole body, not one organ. They show how organs work together to keep you steady, and what happens when that fails. Each has its own questions.", college: "Cross-organ pages model a system rather than an organ: the feedback loops that hold blood values in range, and the circulatory failure of shock with its compensation and treatment. Each has its own Predict section." },
   organs: { ms: "Two or three questions for each organ. A filled dot means you have done it on this device.", college: "Each organ page has its own Predict section. A filled dot means the question has been answered in this browser." }
 };
@@ -1459,14 +1477,24 @@ function render(){
   const caseOn = c => c.parents.every(id => d[id]);
   $("[data-cases]").innerHTML = CASES.map(c => {
     const on = caseOn(c), needs = c.stops.filter(s => s.needs), run = caseRunnable(c);
-    const state = needs.length ? "Not yet available" : on ? "Open" : "Ready · best after its questions";
+    const state = needs.length ? "Not yet available" : on ? "Open" : "Locked · answer its questions to open";
+    const ps = c.parents.filter(id => Q[id]), k = ps.filter(id => d[id]).length;
+    const lock = on
+      ? `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6.5" width="9" height="6" rx="1.5" fill="currentColor"/><path d="M4.5 6.5V4.5a2.5 2.5 0 0 1 4.9-.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`
+      : `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6.5" width="9" height="6" rx="1.5" fill="currentColor"/><path d="M4.5 6.5V4.5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+    const all = ps.length === 2 ? "both questions" : ps.length === 1 ? "its question" : `all ${ps.length} questions`;
+    const unlock = `<div class="unlock" aria-label="${esc(`${k} of ${ps.length} questions answered`)}">
+        <p class="unlock-h">${lock}${esc(on ? `Open: you answered ${all}` : `Answer ${all} to open this case`)}<small>${k} of ${ps.length} done</small></p>
+        <div class="unlock-bar" aria-hidden="true">${ps.map(id => `<i class="${d[id] ? "on" : ""}"></i>`).join("")}</div>
+        <ul>${ps.map(id => `<li class="${d[id] ? "done" : ""}"><a href="${esc(qHref(Q[id]))}"><span class="tick" aria-hidden="true">${d[id] ? `<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 5.2 4.1 7.2 8 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</span><div><b>${esc(Q[id].pageName)}: ${esc(lt(Q[id].title))}</b>${d[id] ? `<span class="sr" style="position:absolute;left:-9999px">Done</span>` : `<span class="todo-go">Answer →</span>`}</div></a></li>`).join("")}</ul>
+      </div>`;
     return `<article class="panel case${on ? " on" : ""}" id="case-${esc(c.id)}" data-case="${esc(c.id)}">
       <p class="state"><i></i>${esc(on && needs.length ? "Its questions are done · not yet available" : state)}</p>
       <h3>${esc(c.title)}</h3>
       <p class="prose">${esc(lt(c.blurb))}</p>
+      ${unlock}
       <ol class="stops">${c.stops.map((s, i) => `<li><div><a href="${esc(run ? stopHref(c, i) : pageHref(s.page))}"><b>${esc(pageName(s.page))}</b></a> · ${esc(lt(s.label))}${s.needs ? `<span class="need">Still to build: ${esc(s.needs)}.</span>` : ""}</div></li>`).join("")}</ol>
-      ${run ? `<div class="case-go"><a class="start" data-case-start href="${esc(stopHref(c, 0))}">Start the case →</a>${on ? "" : `<span>Its questions, above, make a good warm-up.</span>`}</div>` : ""}
-      <div class="parents"><span class="muted">Builds on</span>${c.parents.filter(id => Q[id]).map(id => `<a class="chip${d[id] ? " done" : ""}" href="${esc(qHref(Q[id]))}"><i aria-hidden="true"></i>${esc(Q[id].pageName)}: ${esc(lt(Q[id].title))}</a>`).join("")}</div>
+      ${run && on ? `<div class="case-go"><a class="start" data-case-start href="${esc(stopHref(c, 0))}">Start the case →</a></div>` : ""}
     </article>`;
   }).join("");
   renderMap(d, caseOn);

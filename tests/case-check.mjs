@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Headless check of the converging cases that can be run (Playwright + Chromium):
      node tests/case-check.mjs
-   For each case on explore/questions.html whose stops all name a scenario, it clicks
+   For each case on explore/questions.html whose stops all name a scenario, it checks the card
+   has no Start button until the case's parent questions are answered, answers them, clicks
    "Start the case" and walks every stop with the strip's "Next" button, checking that each page:
      - raises no page errors;
      - opens on the stop's scenario (the changes bar shows it as the active one);
@@ -45,6 +46,12 @@ if (!runnable.length) fail("no case can be run");
 for (const c of runnable){
   console.log(`${c.id}: ${c.stops.length} stops`);
   await page.goto(base + "explore/questions.html?level=college"); await settle();
+  await page.evaluate(() => localStorage.removeItem("humanphysiology.questions"));
+  await page.reload(); await settle();
+  if (await page.$(`#case-${c.id} [data-case-start]`)) fail("a Start button shows before its questions are answered");
+  else ok("no Start button until its questions are answered");
+  await page.evaluate(ids => localStorage.setItem("humanphysiology.questions", JSON.stringify(Object.fromEntries(ids.map(id => [id, { choice: 0, t: 0 }])))), c.parents);
+  await page.reload(); await settle();
   const start = await page.$(`#case-${c.id} [data-case-start]`);
   if (!start){ fail("no Start button on its card"); continue; }
   errors.length = 0;

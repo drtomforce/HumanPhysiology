@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shock · HumanPhysiology</title>
-<meta name="description" content="Shock as four ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
+<meta name="description" content="Shock as five ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak, or a blockage. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon-32.png">
 <link rel="apple-touch-icon" href="../static/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanPhysiology">
 <meta property="og:title" content="Shock · HumanPhysiology">
-<meta property="og:description" content="Shock as four ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
+<meta property="og:description" content="Shock as five ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak, or a blockage. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
 <meta property="og:url" content="https://drtomforce.github.io/HumanPhysiology/explore/shock.html">
 <meta property="og:image" content="https://drtomforce.github.io/HumanPhysiology/static/images/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The HumanPhysiology logo above the words: A day in the life of the human body">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shock · HumanPhysiology">
-<meta name="twitter:description" content="Shock as four ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
+<meta name="twitter:description" content="Shock as five ways the circulation fails to deliver oxygen: blood lost, a failing pump, vessels that open up or leak, or a blockage. A live model of pressure, flow and lactate over six hours, with treatments, part of HumanPhysiology: a day in the life of the human body.">
 <meta name="twitter:image" content="https://drtomforce.github.io/HumanPhysiology/static/images/social-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -499,9 +499,9 @@ a{ color:inherit; }
 </style>
 <style>
 /* ---------- shock-specific styles ---------- */
-:root{ --bleed:#c2414b; --cardio:#3f6fd0; --septic:#c98a0c; --ana:#1f7a5a; --map:#c2414b; --co:#3f6fd0; --lac:#b0457a; --ok:#2f8f83; --warn:#d9473a; --vr:#1f7a5a; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bleed:#e0606a; --cardio:#7a9cf0; --septic:#f0c040; --ana:#4fb89a; --map:#e0606a; --co:#7a9cf0; --lac:#e07aa8; --ok:#45b0a2; --warn:#ec6a5c; --vr:#4fb89a; } }
-:root[data-theme="dark"]{ --bleed:#e0606a; --cardio:#7a9cf0; --septic:#f0c040; --ana:#4fb89a; --map:#e0606a; --co:#7a9cf0; --lac:#e07aa8; --ok:#45b0a2; --warn:#ec6a5c; --vr:#4fb89a; }
+:root{ --obstr:#7a4fb5; --bleed:#c2414b; --cardio:#3f6fd0; --septic:#c98a0c; --ana:#1f7a5a; --map:#c2414b; --co:#3f6fd0; --lac:#b0457a; --ok:#2f8f83; --warn:#d9473a; --vr:#1f7a5a; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --obstr:#b08ce8; --bleed:#e0606a; --cardio:#7a9cf0; --septic:#f0c040; --ana:#4fb89a; --map:#e0606a; --co:#7a9cf0; --lac:#e07aa8; --ok:#45b0a2; --warn:#ec6a5c; --vr:#4fb89a; } }
+:root[data-theme="dark"]{ --obstr:#b08ce8; --bleed:#e0606a; --cardio:#7a9cf0; --septic:#f0c040; --ana:#4fb89a; --map:#e0606a; --co:#7a9cf0; --lac:#e07aa8; --ok:#45b0a2; --warn:#ec6a5c; --vr:#4fb89a; }
 #shockFig{ display:block; width:100%; height:auto; max-height:420px; }
 .sf-t{ font:600 13px var(--sans); fill:var(--ink); pointer-events:none; }
 .sf-s{ font:500 11px var(--sans); fill:var(--muted); pointer-events:none; }
@@ -594,9 +594,11 @@ canvas.trace{ display:block; width:100%; }
         <div class="panel">
           <h3>Choose a shock</h3>
           <div class="ctl-line"><span>The kind of shock</span><div id="sType"></div></div>
+          <div class="ctl-line" id="sCauseLine" hidden><span>What blocks the flow</span><div id="sCause"></div></div>
           <div class="sliders" id="sSliders" style="margin-top:12px"></div>
           <h3 style="margin-top:16px">Treat it</h3>
           <div class="sliders" id="sTreat" style="margin-top:4px"></div>
+          <div class="ctl-line" id="sReliefLine" hidden><span id="sReliefName"></span><div id="sRelief"></div></div>
           <h3 style="margin-top:16px">After 30 minutes</h3>
           <div class="readouts" id="sRO30"></div>
           <h3 style="margin-top:16px">Over six hours</h3>
@@ -615,7 +617,7 @@ canvas.trace{ display:block; width:100%; }
       <p class="prose" data-text="sections.compare.intro"></p>
     </div>
     <div class="panel fig">
-      <canvas class="trace" id="cChart" data-export-name="The four kinds of shock at the same severity" height="420" aria-label="Six hours of each of the four kinds of shock at the severity set above, untreated: at the top mean arterial pressure in mmHg, at the bottom cardiac output in L/min."></canvas>
+      <canvas class="trace" id="cChart" data-export-name="The five kinds of shock at the same severity" height="420" aria-label="Six hours of each of the five kinds of shock at the severity set above, untreated: at the top mean arterial pressure in mmHg, at the bottom cardiac output in L/min."></canvas>
       <div class="legend" id="cLegend"></div>
       <div class="tbl-wrap" id="cTable"></div>
     </div>
@@ -644,7 +646,7 @@ canvas.trace{ display:block; width:100%; }
   "name": "Shock",
   "mainTopic": null,
   "kicker": "Cross-organ exploration",
-  "blurb": "Shock means the tissues are not getting the oxygen they need. It happens four different ways: blood lost, a pump that fails, vessels that open up or leak. Choose one, set how bad it is, then try treatments and watch pressure, flow, lactate and the kidneys over six hours.",
+  "blurb": "Shock means the tissues are not getting the oxygen they need. It happens five different ways: blood lost, a pump that fails, vessels that open up or leak, or something that blocks the flow. Choose one, set how bad it is, then try treatments and watch pressure, flow, lactate and the kidneys over six hours.",
   "stats": [
     {
       "id": "map30",
@@ -733,10 +735,10 @@ canvas.trace{ display:block; width:100%; }
       "kicker": "Oxygen delivery",
       "title": "Pump, pipes and volume",
       "intro": {
-        "ms": "Every cell needs oxygen. The blood brings it, and the heart pushes the blood round a loop of pipes. Shock is what happens when that stops being enough. Only four things can go wrong: not enough blood in the loop, a weak pump, pipes that open too wide, or pipes that leak. Tap a part of the loop.",
-        "hs": "Shock is a failure to deliver enough oxygen to the tissues. Oxygen delivery is the cardiac output times the oxygen in each litre of blood, so shock means the output is too low, the blood carries too little oxygen, or both. The output depends on three things: the pump (the heart), the filling (how much blood is in the veins) and the resistance (how open the small arteries are). Each kind of shock breaks one of them first.",
-        "college": "Oxygen delivery (DO₂) is cardiac output × haemoglobin × 1.34 × saturation, about 1000 mL/min at rest against a consumption of 250 mL/min. Shock is a state of inadequate tissue perfusion with a supply that falls below demand, whatever the blood pressure. The classical groups follow the part that fails: hypovolaemic (haemorrhage; loss of plasma), cardiogenic (pump failure), obstructive (a blocked outflow, not modelled here) and distributive (vasodilatation: sepsis, anaphylaxis).",
-        "phd": "Shock is a syndrome of cellular oxygen debt: DO₂ falls below the critical value at which oxygen consumption becomes supply-dependent (around 4–5 mL/kg/min, extraction about 0.6–0.7), anaerobic glycolysis rises and lactate accumulates. This page models the circulation as a Guyton venous return curve meeting a cardiac function curve (Guyton 1955), with a baroreflex that raises contractility and resistance and shrinks the unstressed volume; it does not model obstruction (tamponade, pulmonary embolism) or the microcirculation itself."
+        "ms": "Every cell needs oxygen. The blood brings it, and the heart pushes the blood round a loop of pipes. Shock is what happens when that stops being enough. Only a few things can go wrong: not enough blood in the loop, a weak pump, pipes that open too wide or leak, or something that blocks the way, like fluid squeezing the heart or a clot in the lungs. Tap a part of the loop.",
+        "hs": "Shock is a failure to deliver enough oxygen to the tissues. Oxygen delivery is the cardiac output times the oxygen in each litre of blood, so shock means the output is too low, the blood carries too little oxygen, or both. The output depends on three things: the pump (the heart), the filling (how much blood is in the veins) and the resistance (how open the small arteries are). Each kind of shock breaks one of them first, and in obstructive shock something outside the pump stops it filling or emptying.",
+        "college": "Oxygen delivery (DO₂) is cardiac output × haemoglobin × 1.34 × saturation, about 1000 mL/min at rest against a consumption of 250 mL/min. Shock is a state of inadequate tissue perfusion with a supply that falls below demand, whatever the blood pressure. The classical groups follow the part that fails: hypovolaemic (haemorrhage; loss of plasma), cardiogenic (pump failure), obstructive (the heart cannot fill or empty: tamponade, tension pneumothorax, a massive pulmonary embolism) and distributive (vasodilatation: sepsis, anaphylaxis).",
+        "phd": "Shock is a syndrome of cellular oxygen debt: DO₂ falls below the critical value at which oxygen consumption becomes supply-dependent (around 4–5 mL/kg/min, extraction about 0.6–0.7), anaerobic glycolysis rises and lactate accumulates. This page models the circulation as a Guyton venous return curve meeting a cardiac function curve (Guyton 1955), with a baroreflex that raises contractility and resistance and shrinks the unstressed volume. Obstruction enters as a pressure outside the heart (pericardial or intrathoracic), which shifts the cardiac function curve to the right because the heart fills on its transmural pressure, or as a right ventricular afterload that lowers it; the microcirculation itself is not modelled."
       }
     },
     "model": {
@@ -745,19 +747,19 @@ canvas.trace{ display:block; width:100%; }
       "title": "Choose a shock and treat it",
       "intro": {
         "ms": "Pick a kind of shock and how severe it is. The chart shows what happens over six hours: pressure, the blood pumped each minute, and lactate, the sign that cells are short of oxygen. The curve on the left is the heart meeting the veins: where they cross is how much blood is pumped. Then try a treatment at the time you choose.",
-        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too. The body compensates by squeezing its veins and arterioles and speeding the heart.",
-        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow.",
-        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
+        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart.",
+        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow.",
+        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
       }
     },
     "compare": {
       "nav": "Side by side",
-      "kicker": "Four kinds, same severity",
-      "title": "The four kinds of shock compared",
+      "kicker": "Five kinds, same severity",
+      "title": "The five kinds of shock compared",
       "intro": {
-        "ms": "The same severity of each kind of shock, with no treatment, side by side. They can all drop the pressure, but they look very different: a bleed leaves cold, pale skin and a thin, fast pulse; a failing pump leaves swollen neck veins; a sting or an infection leaves warm, flushed skin at first. The numbers show why.",
-        "hs": "Four kinds of shock at the same severity, untreated. The telling difference is the pressure in the central veins (CVP) and the resistance: low CVP with high resistance in a bleed, high CVP with high resistance in a failing pump, and low CVP with low resistance (warm skin) in sepsis and anaphylaxis. This is why a clinician examines the neck veins and the skin before choosing a treatment.",
-        "college": "The four profiles: hypovolaemic (low CVP, low CO, high SVR, cold periphery, haemoglobin falls only after fluid shifts), cardiogenic (high CVP, low CO, high SVR), septic (low SVR, CO normal or raised early, falling later with leak and myocardial depression, warm then cold) and anaphylactic (low SVR, low CVP from venous pooling, haemoconcentration from plasma leak within minutes). The table gives the extremes over the six hours.",
+        "ms": "The same severity of each kind of shock, with no treatment, side by side. They can all drop the pressure, but they look very different: a bleed leaves cold, pale skin and a thin, fast pulse; a failing pump leaves swollen neck veins; a sting or an infection leaves warm, flushed skin at first. A blockage also swells the neck veins, though the heart muscle may be healthy. The numbers show why.",
+        "hs": "Five kinds of shock at the same severity, untreated. The telling difference is the pressure in the central veins (CVP) and the resistance: low CVP with high resistance in a bleed, high CVP with high resistance in a failing pump or a blockage, and low CVP with low resistance (warm skin) in sepsis and anaphylaxis. This is why a clinician examines the neck veins and the skin before choosing a treatment.",
+        "college": "The five profiles: hypovolaemic (low CVP, low CO, high SVR, cold periphery, haemoglobin falls only after fluid shifts), cardiogenic (high CVP, low CO, high SVR), septic (low SVR, CO normal or raised early, falling later with leak and myocardial depression, warm then cold) anaphylactic (low SVR, low CVP from venous pooling, haemoconcentration from plasma leak within minutes) and obstructive (high CVP, low CO, high SVR like cardiogenic shock, with hypoxaemia in a pulmonary embolism or a tension pneumothorax; the column follows the cause chosen above). The table gives the extremes over the six hours.",
         "phd": "A haemodynamic classification of shock rests on four measures: cardiac index, filling pressure, systemic vascular resistance and the oxygen extraction (central or mixed venous saturation). Haemoglobin is a late and unreliable marker of blood loss (it falls only as interstitial fluid refills and crystalloid dilutes) and a rising marker of plasma leak. The comparison here uses the page's severity and baroreflex strength, with no treatment."
       }
     },
@@ -788,10 +790,10 @@ canvas.trace{ display:block; width:100%; }
         "href": "../organs/heart.html",
         "label": "The heart in depth"
       },
-      "ms": "The heart pumps out as much blood as comes back to it, up to a limit set by how strongly it squeezes. In shock from a failing pump it cannot keep up. In the other kinds it squeezes harder and faster to make up for the loss.",
+      "ms": "The heart pumps out as much blood as comes back to it, up to a limit set by how strongly it squeezes. In shock from a failing pump it cannot keep up, and fluid round the heart or air trapped in the chest can squeeze it so it cannot fill. In the other kinds it squeezes harder and faster to make up for the loss.",
       "hs": "The heart's output depends on how full it is before the beat (the preload), how strongly it squeezes (contractility) and the pressure it pumps against. A heart attack lowers contractility. In bleeding, sepsis and anaphylaxis the heart is healthy but under-filled, so it speeds up to keep the output, which is why a fast pulse is the commonest early sign.",
       "college": "Cardiac output follows the Frank–Starling relation: stroke volume rises with filling until a plateau set by contractility. In cardiogenic shock the plateau falls and filling pressure rises (CVP up, output down). In the others the heart works on the steep part of its curve, so a loss of filling lowers the output directly; sympathetic drive raises contractility and heart rate to compensate.",
-      "phd": "The model's cardiac function curve is CO = c·12·(1 − e^−(RAP+4)/11) L/min with c = 1 in health. c falls with infarction (c = 1 − 0.75·severity), with sepsis and anaphylaxis (myocardial depression) and with acidosis (−35% at a lactate of 14 mmol/L), and rises with sympathetic drive, inotropes and adrenaline. Afterload dependence of the failing ventricle is not modelled."
+      "phd": "The model's cardiac function curve is CO = c·12·(1 − e^−(RAP+4)/11) L/min with c = 1 in health. c falls with infarction (c = 1 − 0.75·severity), with sepsis and anaphylaxis (myocardial depression) and with acidosis (−35% at a lactate of 14 mmol/L), and rises with sympathetic drive, inotropes and adrenaline. In tamponade and tension pneumothorax the curve moves right by the pressure outside the heart; in a pulmonary embolism c falls by up to 70% as the right ventricle meets a sudden afterload. Afterload dependence of the failing left ventricle is not modelled."
     },
     "arterioles": {
       "name": "The small arteries (resistance)",
@@ -873,7 +875,7 @@ canvas.trace{ display:block; width:100%; }
   },
   "lens": {
     "circulatory": {
-      "ms": "Shock is a failure of the circulatory system's job, which is to deliver oxygen: the heart, the arteries and veins and the blood volume are the four things that can give way.",
+      "ms": "Shock is a failure of the circulatory system's job, which is to deliver oxygen: the heart, the arteries and veins and the blood volume can each give way, or something can block the flow through them.",
       "hs": "The circulation is the system being tested. Each kind of shock breaks a different link, and the compensations (a fast heart, narrowed vessels, squeezed veins) are all circulatory.",
       "college": "The circulatory system carries the whole response: baroreflex-driven tachycardia, arteriolar constriction, venoconstriction and transcapillary refill.",
       "phd": "Compensation draws on the baroreflex, the renin–angiotensin–aldosterone system and vasopressin, with a gain that falls with acidosis."
@@ -892,9 +894,9 @@ canvas.trace{ display:block; width:100%; }
     },
     "respiratory": {
       "ms": "Lactic acid makes the blood acidic, and the lungs answer by breathing deeper and faster. Meanwhile an allergic reaction can narrow the airways as well.",
-      "hs": "Lactic acidosis drives rapid, deep breathing. In anaphylaxis, airway swelling and wheeze add to the problem; in cardiogenic shock fluid backs up into the lungs.",
+      "hs": "Lactic acidosis drives rapid, deep breathing. In anaphylaxis, airway swelling and wheeze add to the problem; in cardiogenic shock fluid backs up into the lungs. A clot in the lungs or a tension pneumothorax is both a lung problem and a cause of shock, and lowers the oxygen in the blood too.",
       "college": "Respiratory compensation lowers PaCO₂ by about 1.2 mmHg for each 1 mmol/L fall in bicarbonate; pulmonary oedema complicates cardiogenic shock, and ARDS follows sepsis.",
-      "phd": "Not modelled on this page: gas exchange and the lungs' own response are handled on the lungs page."
+      "phd": "Gas exchange enters only as a fall in SaO₂ with a pulmonary embolism (ventilation–perfusion mismatch) or a tension pneumothorax (shunt through the collapsed lung); the lungs' own mechanics are on the lungs page."
     },
     "digestive": {
       "ms": "When blood is short, the gut is one of the first places the body shuts off to save blood for the heart and brain. A gut starved of blood can leak germs into the blood.",
@@ -1091,6 +1093,53 @@ canvas.trace{ display:block; width:100%; }
         "guyton14"
       ],
       "leadsTo": []
+    },
+    {
+      "id": "shock-tamponade",
+      "scenario": "tamponade",
+      "title": "Swollen neck veins and a healthy heart",
+      "background": [
+        "fail",
+        "model"
+      ],
+      "setting": {
+        "ms": "A young man is brought in after a stab wound just left of his breastbone. He has hardly bled on the outside. He is pale and sweaty, his pressure is low, and the veins in his neck are swollen even though he is sitting up. His heart muscle was healthy until today.",
+        "hs": "A 24-year-old with a stab wound to the left chest has a pressure of 80/60, a pulse of 110 and distended neck veins. Little blood has been lost externally. Blood is collecting in the pericardial sac.",
+        "college": "Penetrating chest trauma with suspected cardiac tamponade (severity 70% on the model's scale), untreated for the first half hour.",
+        "phd": "Acute tamponade: the pericardium's steep pressure–volume curve means a small volume of blood raises pericardial pressure sharply, and filling depends on the transmural pressure."
+      },
+      "ask": "What do the pressure in his central veins and the blood his heart pumps do in the first half hour?",
+      "hypotheses": [
+        {
+          "id": "bleed",
+          "text": "Both fall, as in any bleed: he is short of blood",
+          "reconcile": "In a bleed the venous pressure falls. Here it rises: the blood is there but cannot get into the squeezed heart."
+        },
+        {
+          "id": "backs-up",
+          "text": "The venous pressure rises while the output falls, though the heart muscle is healthy",
+          "reconcile": "Correct: the heart can only fill to the difference between the pressure inside and outside it, so blood backs up in the veins and the output falls."
+        },
+        {
+          "id": "both-up",
+          "text": "Both rise: a fuller venous system pushes more blood into the heart",
+          "reconcile": "More pressure in the veins does not help a heart squeezed from outside: the output falls, and only draining the fluid restores it."
+        }
+      ],
+      "correct": "backs-up",
+      "watch": [
+        "cvp30",
+        "co30"
+      ],
+      "expect": {
+        "cvp30": "up",
+        "co30": "down"
+      },
+      "deeper": "Beck's triad (low pressure, raised venous pressure and quiet heart sounds) is the classic sign of tamponade, though all three are present in only a minority of patients. The pericardium stretches slowly over weeks but hardly at all in minutes, so 100–200 mL of blood after a wound can be enough, where a slowly growing effusion can reach a litre or more (Spodick 2003). Fluid raises the venous pressure further and buys a little time; draining the pericardium (pericardiocentesis or surgery) treats the cause. Try it with Relieve it on the page.",
+      "sources": [
+        "guyton14"
+      ],
+      "leadsTo": []
     }
   ],
   "alter": {
@@ -1108,6 +1157,18 @@ canvas.trace{ display:block; width:100%; }
         "hs": "A failing pump leaves the filling pressure high and the output low: central venous pressure {cvp30} mmHg and a cardiac output of {co30} L/min.",
         "college": "Reduced contractility flattens the cardiac function curve: CVP {cvp30} mmHg, CO {co30} L/min.",
         "phd": "c = 1 − 0.75·severity: CVP {cvp30} mmHg and CO {co30} L/min at 30 min."
+      },
+      "failPress": {
+        "ms": "Something is pressing on the heart from outside ({cause}), so it cannot fill. Blood backs up in the veins (venous pressure {cvp30} mmHg) and the output falls to {co30} L/min, though the heart muscle itself is healthy.",
+        "hs": "With {cause} pressing on it, the heart can only fill to the difference between the pressure inside and outside it. The venous pressure rises to {cvp30} mmHg and the output falls to {co30} L/min: the neck veins swell and the pressure falls.",
+        "college": "External pressure shifts the cardiac function curve right: the venous return curve is met at a higher RAP ({cvp30} mmHg) and a lower CO ({co30} L/min). Fluid raises the filling pressure and buys time; only relief of the pressure restores the curve.",
+        "phd": "Transmural filling pressure = RAP − P_ext: CVP {cvp30} mmHg, CO {co30} L/min and SaO₂ {sat30}% at 30 min."
+      },
+      "failClot": {
+        "ms": "A clot blocks the arteries of the lungs, so the right side of the heart cannot push blood through. Blood backs up in the veins (venous pressure {cvp30} mmHg), the output falls to {co30} L/min and the oxygen in the blood falls to {sat30}%.",
+        "hs": "A large clot in the lungs raises the pressure the right ventricle must pump against. It fails, the venous pressure rises to {cvp30} mmHg and the output falls to {co30} L/min, while poorly matched air and blood flow lower the oxygen saturation to {sat30}%.",
+        "college": "Massive pulmonary embolism: an acute rise in right ventricular afterload lowers the cardiac function curve (CVP {cvp30} mmHg, CO {co30} L/min) and V/Q mismatch lowers SaO₂ to {sat30}%.",
+        "phd": "The right ventricle's afterload is lumped into c × (1 − 0.7 × severity): CVP {cvp30} mmHg, CO {co30} L/min, SaO₂ {sat30}% at 30 min."
       },
       "failDist": {
         "ms": "The vessels are wider and leaky, so the pressure falls to {map30} mmHg even though the pump is working.",
@@ -1192,6 +1253,32 @@ canvas.trace{ display:block; width:100%; }
         "hs": "Septic shock given 1.5 L of crystalloid and noradrenaline at 0.1 µg/kg/min from an hour: the pressure is held, but the leak continues.",
         "college": "The Surviving Sepsis bundle in the model: 30 mL/kg crystalloid (about 1.5 L here, since only a quarter stays) and a vasopressor to a MAP of 65 mmHg.",
         "phd": "Noradrenaline raises SVR by 0.9·d/(d + 0.2) = 0.3 at 0.1 µg/kg/min and shrinks Vu by 3%; crystalloid retention 0.25."
+      },
+      {
+        "id": "tamponade",
+        "name": "A stab wound to the chest (tamponade)",
+        "params": {
+          "type": "obstr",
+          "sev": "70"
+        },
+        "ms": "A knife wound lets blood leak into the sac round the heart. The sac cannot stretch, so the heart is squeezed and cannot fill. The neck veins swell, the pressure falls and lactate climbs. Nothing is done yet.",
+        "hs": "Blood collects in the pericardium after a stab wound: the heart is compressed, venous pressure rises, output and pressure fall, and lactate climbs with no treatment.",
+        "college": "Acute traumatic tamponade: Beck's triad of hypotension, raised venous pressure and (not modelled) muffled heart sounds, with a low output and a rising lactate.",
+        "phd": "Pericardial pressure 7 mmHg on the model's scale, rising with τ = 10 min; the function curve shifts right by that pressure."
+      },
+      {
+        "id": "pe-lysis",
+        "name": "A clot in the lungs given a clot-dissolving drug",
+        "params": {
+          "type": "obstr",
+          "cause": "pe",
+          "sev": "90",
+          "relieve": "1"
+        },
+        "ms": "A large clot from a leg vein lodges in the lungs. The pulse races, the oxygen falls and the neck veins swell. At an hour a drug is given to dissolve the clot, and over the next hours the heart recovers.",
+        "hs": "A massive pulmonary embolism: right heart strain, a low output and a low oxygen saturation. Thrombolysis at one hour slowly lifts the output and the oxygen.",
+        "college": "High-risk pulmonary embolism with hypotension, treated with systemic thrombolysis at 60 min, which reverses right ventricular failure over hours.",
+        "phd": "c × (1 − 0.7 × 0.9 × ramp) with a 0.108 fall in SaO₂; thrombolysis removes 60% of the effect with τ = 60 min."
       },
       {
         "id": "wasp",
@@ -1392,6 +1479,67 @@ canvas.trace{ display:block; width:100%; }
   "def": "Heart rate divided by systolic pressure; about 0.7 in health and above 1 in serious shock.",
   "match": [
    "shock index"
+  ]
+ },
+ "obstructive shock": {
+  "def": "Shock in which something outside the heart muscle blocks the flow: fluid or air squeezing the heart so it cannot fill, or a clot it cannot pump past.",
+  "match": [
+   "obstructive shock",
+   "obstructive",
+   "obstruction"
+  ]
+ },
+ "tamponade": {
+  "def": "Fluid or blood in the sac round the heart (the pericardium) under enough pressure to stop the heart filling.",
+  "match": [
+   "tamponade",
+   "cardiac tamponade"
+  ]
+ },
+ "pericardium": {
+  "def": "The tough sac round the heart; it stretches slowly over weeks but hardly at all in minutes.",
+  "match": [
+   "pericardium",
+   "pericardial"
+  ]
+ },
+ "pericardiocentesis": {
+  "def": "Draining fluid from the sac round the heart with a needle.",
+  "match": [
+   "pericardiocentesis"
+  ]
+ },
+ "tension pneumothorax": {
+  "def": "Air leaking into the space round a lung through a one-way flap, so the pressure in the chest builds with every breath, collapses the lung and squeezes the heart and great veins.",
+  "match": [
+   "tension pneumothorax"
+  ]
+ },
+ "pulmonary embolism": {
+  "def": "A clot, usually from a leg vein, that lodges in the arteries of the lungs.",
+  "match": [
+   "pulmonary embolism",
+   "embolism"
+  ]
+ },
+ "thrombolysis": {
+  "def": "Treatment with a drug that dissolves a clot, such as alteplase.",
+  "match": [
+   "thrombolysis",
+   "clot-dissolving drug"
+  ]
+ },
+ "oxygen saturation": {
+  "def": "The share of haemoglobin carrying oxygen, about 98% in arterial blood at rest; SaO₂.",
+  "match": [
+   "oxygen saturation",
+   "SaO₂"
+  ]
+ },
+ "Beck's triad": {
+  "def": "Low blood pressure, swollen neck veins and quiet heart sounds: the classic signs of cardiac tamponade.",
+  "match": [
+   "Beck's triad"
   ]
  }
 }
@@ -3396,7 +3544,7 @@ const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFix
    space, so 1 mmol/L at rest) + 8 per unit shortfall of DO₂ below 694 mL/min (a clinical threshold at an
    extraction of 0.36, below the 0.6–0.7 at which consumption itself falls, because flow is uneven) + 0.6·S
    (adrenergic aerobic glycolysis), and is cleared at 0.9·L·f where f falls with cardiac output and acidosis.
-   The four insults (severity 0…1; the numbers are model choices sized to textbook pictures, not fitted):
+   The five insults (severity 0…1; the numbers are model choices sized to textbook pictures, not fitted):
      haemorrhage  2500 mL × severity lost over 15 min at the current haematocrit (ATLS classes I–IV: 15–40% of
                   5 L); 0.6 of it is refilled from the tissues with a time constant of 150 min
      cardiogenic  contractility c = 1 − 0.75·severity within 2 min
@@ -3405,11 +3553,30 @@ const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFix
      anaphylaxis  SVR −75%, Vu +25%, c −20% (× severity, ramping with τ = 3 min, decaying with τ = 120 min as
                   the mediators clear) and 1200 mL × severity of plasma lost in a 12 min exponential (about 35% of
                   the 2.9 L plasma at 100%, Fisher 1986)
+     obstructive  three causes, each with an obstruction level ob = severity × ramp, multiplied by the relief:
+                  tamponade    a pericardial pressure Ppc = 10 mmHg × ob (τ = 10 min) presses on the heart from
+                               outside, so it fills on its transmural pressure: the cardiac function curve becomes
+                               CO = c·12·(1 − exp(−(RAP − Ppc + 4)/11)) and moves right, and RAP rises to meet it.
+                               In severe tamponade the diastolic pressures equalise around 15–20 mmHg (Spodick 2003),
+                               but this model's filling pressure can rise only to about 10 mmHg (no fluid retention, a
+                               venoconstriction of 12%), so the pericardial pressure is scaled to it: 10 mmHg at 100%
+                               is close to fatal here, as 15–20 mmHg is in a patient.
+                  tension      raised pressure in the chest, 9 mmHg × ob (τ = 10 min, scaled the same way), acting on the heart and great
+                  pneumothorax veins the same way as Ppc (Guyton: a rise in intrathoracic pressure shifts the cardiac
+                               function curve right by the same amount), with one lung collapsed: SaO₂ falls by
+                               0.15 × ob. How much of the collapse is the circulation and how much hypoxia, and in whom,
+                               is debated (Leigh-Smith & Harris 2005); this model takes the circulatory view.
+                  pulmonary    an acute rise in right ventricular afterload that a thin-walled right ventricle cannot
+                  embolism     meet, lumped into the one function curve: c × (1 − 0.7 × ob) (τ = 2 min), with
+                               ventilation–perfusion mismatch lowering SaO₂ by 0.12 × ob.
+                  relief (from tstart): draining the pericardium or decompressing the chest removes the pressure with
+                  τ = 3 min; a clot-dissolving drug takes 60% of the clot's effect away with τ = 60 min (thrombolysis
+                  improves right ventricular function over hours, not minutes; a model choice).
    Treatments (from minute tstart): crystalloid over 30 min, of which 0.25 stays in the blood (τ = 40 min);
    red cell units of 300 mL at a haematocrit of 0.6; noradrenaline d µg/kg/min: SVR +0.9·d/(d + 0.2), Vu −10%,
    c +20%; dobutamine d µg/kg/min: c +80%·d/(d + 5), SVR −10%; intramuscular adrenaline in doses 5 min apart, each
    decaying with τ = 10 min: SVR +80%, c +60%, Vu −10% and leak −60% at full effect.
-   Not modelled: obstruction (tamponade, embolism), the lungs (congestion in a failing pump, bronchospasm),
+   Not modelled: pulsus paradoxus and the breath-by-breath swing in obstruction, the lungs (congestion in a failing pump, bronchospasm),
    afterload dependence of a failing ventricle, the microcirculation, the kidney's own damage, ongoing
    bleeding (it stops at 15 min), source control and antibiotics. ========================================== */
 
@@ -3424,10 +3591,10 @@ const SH = {
   HR0: 70, HB0: 150, SAT: .98,
   VO2: 250, ERMAX: .36
 };
-function solveHeart(vs, c, svr, o){
-  // vs stressed volume mL; c contractility factor; returns {co, rap}
+function solveHeart(vs, c, svr, pext = 0){
+  // vs stressed volume mL; c contractility factor; pext pressure outside the heart (pericardium, chest), mmHg; returns {co, rap}
   const msfp = vs / SH.CV;
-  const f = r => c * SH.CMAX * (1 - Math.exp(-(r + SH.RA0) / SH.KC));
+  const f = r => c * SH.CMAX * (1 - Math.exp(-(r - pext + SH.RA0) / SH.KC));
   let lo = -3, hi = Math.max(msfp, -3) + 1e-6;  // RAP between -3 and msfp
   if (msfp <= lo) return { co: 0, rap: msfp, msfp };
   for (let i = 0; i < 40; i++){ const m = (lo + hi) / 2; (f(m) > (msfp - m) / SH.RVR) ? hi = m : lo = m; }
@@ -3437,13 +3604,20 @@ function solveHeart(vs, c, svr, o){
 
 const CS = .4, VS = .8, UV = .12;   /* contractility, resistance and unstressed-volume gains at full drive */
 const GAIN = 1.3, SET = 93;
-const DEF = { type: "none", sev: 60, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0 };
+const DEF = { type: "none", cause: "tamp", sev: 60, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0 };
+/* the three obstructions: external pressure at full severity (mmHg), loss of pump function, fall in SaO₂, onset τ (min) */
+const OBS = {
+  tamp: { pext: 10, c: 0, sat: 0, tau: 10, relief: 3, rest: 0 },
+  ptx:  { pext: 9,  c: 0, sat: .15, tau: 10, relief: 3, rest: 0 },
+  pe:   { pext: 0, c: .7, sat: .12, tau: 2, relief: 60, rest: .4 }
+};
 const TYPES = {
   none:  { name: "No shock" },
   bleed: { name: "Haemorrhagic" },
   cardio:{ name: "Cardiogenic" },
   septic:{ name: "Septic" },
-  ana:   { name: "Anaphylactic" }
+  ana:   { name: "Anaphylactic" },
+  obstr: { name: "Obstructive" }
 };
 const ramp = (t, tau) => 1 - Math.exp(-t / tau);
 const sat = (x, k) => x / (x + k);
@@ -3472,7 +3646,12 @@ function run(P, minutes = 360){
     const Vb = SH.V0 - Vlost - Vleak + Rf + Cr + Bl;
     const hct = RCM / Vb;
     // --- vascular state ---
-    let svrF = 1, vuF = 1, cF = 1, vaso = 1, veno = 1;
+    let svrF = 1, vuF = 1, cF = 1, vaso = 1, veno = 1, pext = 0, sao2 = SH.SAT, ob = 0;
+    if (T === "obstr"){
+      const k = OBS[P.cause] || OBS.tamp, rel = P.relieve && on ? k.rest + (1 - k.rest) * Math.exp(-tt / k.relief) : 1;
+      ob = sev * ramp(t, k.tau) * rel;
+      pext = k.pext * ob; cF *= 1 - k.c * ob; sao2 -= k.sat * ob;
+    }
     if (T === "cardio"){ const r = ramp(t, 2); cF = 1 - .75 * sev * r; }
     if (T === "septic"){ const r = ramp(t, 60) * sev; svrF = 1 - .65 * r; vuF = 1 + .12 * r; cF = 1 - .25 * r; vaso = 1 - .8 * r; }
     if (T === "ana"){ const r = ramp(t, 3) * sev * Math.exp(-t / 120); svrF = 1 - .75 * r; vuF = 1 + .25 * r; cF = 1 - .2 * r; vaso = 1 - .3 * r; }
@@ -3486,7 +3665,7 @@ function run(P, minutes = 360){
     cF *= 1 - .35 * acid;
     const f = s => {
       const c = cF * (1 + CS * s * rg * resp), svr = SH.SVR0 * svrF * (1 + VS * s * rg * vaso * resp), vu = SH.VU0 * vuF * (1 - UV * s * rg * veno * resp);
-      const vs = Math.max(0, Vb - vu), h = solveHeart(vs, c, svr);
+      const vs = Math.max(0, Vb - vu), h = solveHeart(vs, c, svr, pext);
       return { ...h, c, svr, vs, vu, map: Math.max(0, h.co * svr + h.rap) };
     };
     // the baroreflex: the drive S the brainstem settles on solves S = G*(set - MAP(S))/45; S then follows it with a 2 min lag
@@ -3498,13 +3677,13 @@ function run(P, minutes = 360){
     const sv = cur.co * 1000 / hr;
     const pp = sv / SH.CA, sbp = cur.map + 2 / 3 * pp, dbp = cur.map - 1 / 3 * pp;
     const Hb = hct / .42 * SH.HB0;
-    const DO2 = cur.co * Hb * 1.34 * SH.SAT / 1;      // mL O2/min: CO (L/min) x Hb (g/L) x 1.34 mL/g x SaO2
+    const DO2 = cur.co * Hb * 1.34 * sao2;           // mL O2/min: CO (L/min) x Hb (g/L) x 1.34 mL/g x SaO2
     const DO2c = SH.VO2 / SH.ERMAX;
     const a = clamp(1 - DO2 / DO2c);
     const prod = .9 + 8 * a + .6 * S + (T === "septic" ? .5 * sev * ramp(t, 60) : 0);
     const lf = clamp(cur.co / 4, .2, 1) * (1 - .6 * acid);
     out.push({ t, vs: cur.vs, vu: cur.vu, map: cur.map, co: cur.co, rap: cur.rap, svr: cur.svr, hr, sv, sbp, dbp, Hb, hct, DO2, L, S, vb: Vb, a,
-      uo: 60 * clamp((cur.map - 50) / 30), er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1) });
+      uo: 60 * clamp((cur.map - 50) / 30), er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob });
     L = Math.max(.5, L + (prod - .9 * L * lf) / 35);
     S += (Sstar - S) * (1 - Math.exp(-1 / 2));
   }
@@ -3572,20 +3751,24 @@ const DEFAULTS = { ...DEF, type: "none", sev: 50 };
 const P = { ...DEFAULTS };
 const REF = run(DEFAULTS);
 const MIN = 360;
-const KIND = { none: "No shock", bleed: "Bleeding", cardio: "Failing pump", septic: "Sepsis", ana: "Allergy" };
-const KINDS = ["bleed", "cardio", "septic", "ana"];
-const KCOL = { bleed: "--bleed", cardio: "--cardio", septic: "--septic", ana: "--ana" };
-const NAME = { bleed: "Haemorrhagic", cardio: "Cardiogenic", septic: "Septic", ana: "Anaphylactic" };
+const KIND = { none: "No shock", bleed: "Bleeding", cardio: "Failing pump", septic: "Sepsis", ana: "Allergy", obstr: "Obstruction" };
+const KINDS = ["bleed", "cardio", "septic", "ana", "obstr"];
+const KCOL = { bleed: "--bleed", cardio: "--cardio", septic: "--septic", ana: "--ana", obstr: "--obstr" };
+const NAME = { bleed: "Haemorrhagic", cardio: "Cardiogenic", septic: "Septic", ana: "Anaphylactic", obstr: "Obstructive" };
+const CAUSE = { tamp: "Tamponade", ptx: "Tension pneumothorax", pe: "Pulmonary embolism" };
+const CAUSE_SHORT = { tamp: "fluid round the heart", ptx: "air trapped in the chest", pe: "a clot in the lungs" };
+const RELIEF = { tamp: "Drain the fluid round the heart", ptx: "Let the trapped air out", pe: "A clot-dissolving drug" };
+const RELIEF_DONE = { tamp: "Pericardium drained", ptx: "Chest decompressed", pe: "Clot-dissolving drug given" };
 const Sim = {};
 function summarise(o){
   const mx = k => Math.max(...o.map(x => x[k])), mn = k => Math.min(...o.map(x => x[k]));
-  return { map30: o[30].map, hr30: o[30].hr, co30: o[30].co, cvp30: o[30].rap, svr30: o[30].svr, hb30: o[30].Hb, si30: o[30].si,
+  return { map30: o[30].map, hr30: o[30].hr, co30: o[30].co, cvp30: o[30].rap, svr30: o[30].svr, hb30: o[30].Hb, si30: o[30].si, sat30: o[30].sat * 100,
     map6: o[MIN].map, co6: o[MIN].co, lac6: o[MIN].L, uo6: o[MIN].uo, hb6: o[MIN].Hb, lacmax: mx("L"), cvpmax: mx("rap"), mapmin: mn("map"), hrmax: mx("hr") };
 }
 function recompute(){
   Sim.run = run(P); Sim.s = summarise(Sim.run);
   Sim.ref = REF; Sim.r = Sim.r || summarise(REF);
-  Sim.four = Object.fromEntries(KINDS.map(k => [k, run({ ...DEFAULTS, type: k, sev: P.sev, reflex: P.reflex, tstart: 999 })]));
+  Sim.four = Object.fromEntries(KINDS.map(k => [k, run({ ...DEFAULTS, type: k, cause: P.cause, sev: P.sev, reflex: P.reflex, tstart: 999 })]));
 }
 const PLAY = { v: 0 }, PLAY_S = 16;                 /* playhead: a share of the six hours, replayed over 16 s */
 const minuteAt = () => clamp(Math.floor((PLAY.v || 0) * (MIN + 1)), 0, MIN);
@@ -3594,7 +3777,9 @@ const minuteAt = () => clamp(Math.floor((PLAY.v || 0) * (MIN + 1)), 0, MIN);
    CONTROLS
    ========================================================================= */
 const S = {}, OUT = {};
-const sevLabel = () => P.type === "bleed" ? `${f1(2.5 * P.sev / 100)} L of blood lost` : P.type === "cardio" ? `Pump function lost: ${Math.round(75 * P.sev / 100)}%` : P.type === "none" ? "No shock chosen" : `Severity: ${P.sev}%`;
+const sevLabel = () => P.type === "bleed" ? `${f1(2.5 * P.sev / 100)} L of blood lost` : P.type === "cardio" ? `Pump function lost: ${Math.round(75 * P.sev / 100)}%`
+  : P.type === "obstr" && P.cause !== "pe" ? `Pressure on the heart: ${f1(OBS[P.cause].pext * P.sev / 100)} mmHg` : P.type === "obstr" ? `Right heart's pumping lost: ${Math.round(70 * P.sev / 100)}%`
+  : P.type === "none" ? "No shock chosen" : `Severity: ${P.sev}%`;
 const SLIDERS = [
   ["sev", "sSliders", "How severe", 10, 100, 10, ["mild", "severe"], () => sevLabel()],
   ["reflex", "sSliders", "The body's own response (baroreflex)", 0, 100, 10, ["none", "full"], v => v + "%"],
@@ -3605,10 +3790,14 @@ const SLIDERS = [
   ["ino", "sTreat", "Dobutamine (an inotrope)", 0, 10, 1, ["none", "10"], v => v ? v + " µg/kg/min" : "none"],
   ["adr", "sTreat", "Adrenaline into the thigh", 0, 4, 1, ["none", "4"], v => v ? v + (v === 1 ? " dose" : " doses, 5 min apart") : "none"]
 ];
-let typeSeg;
+let typeSeg, causeSeg, reliefSeg;
 function buildControls(){
-  typeSeg = O.choice($("#sType"), { label: "The kind of shock", options: [["none", "Healthy", "None"], ["bleed", "Bleeding", "Bleed"], ["cardio", "Failing pump", "Pump"], ["septic", "Sepsis", "Sepsis"], ["ana", "Allergy", "Allergy"]],
+  typeSeg = O.choice($("#sType"), { label: "The kind of shock", options: [["none", "Healthy", "None"], ["bleed", "Bleeding", "Bleed"], ["cardio", "Failing pump", "Pump"], ["septic", "Sepsis", "Sepsis"], ["ana", "Allergy", "Allergy"], ["obstr", "Obstruction", "Block"]],
     value: P.type, onChange: v => { P.type = v; changed(); } });
+  causeSeg = O.choice($("#sCause"), { label: "What blocks the flow", options: [["tamp", "Fluid round the heart", "Tamponade"], ["ptx", "Air in the chest", "Air"], ["pe", "Clot in the lungs", "Clot"]],
+    value: P.cause, onChange: v => { P.cause = v; changed(); } });
+  reliefSeg = O.choice($("#sRelief"), { label: "Relieve the obstruction", options: [["0", "Not yet", "No"], ["1", "Relieve it", "Yes"]],
+    value: String(P.relieve), onChange: v => { P.relieve = +v; changed(); } });
   for (const [k, host, label, min, max, step, ends, out] of SLIDERS){
     const node = slider($("#" + host), { id: "sl-" + k, label, min, max, step, value: P[k], ends });
     S[k] = node; OUT[k] = out;
@@ -3618,7 +3807,9 @@ function buildControls(){
 function syncUI(){
   for (const k of Object.keys(S)){ S[k].value = P[k]; $("#sl-" + k + "-o").textContent = OUT[k](P[k]); }
   S.sev.disabled = P.type === "none";
-  typeSeg.set(P.type);
+  typeSeg.set(P.type); causeSeg.set(P.cause); reliefSeg.set(String(P.relieve));
+  $("#sCauseLine").hidden = $("#sReliefLine").hidden = P.type !== "obstr";
+  $("#sReliefName").textContent = RELIEF[P.cause];
 }
 const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
 
@@ -3636,9 +3827,11 @@ function buildFig(){
   FIG.len = FIG.path.getTotalLength ? FIG.path.getTotalLength() : 600;
   /* the pump */
   const h = el("g", { "data-part": "heart" }, fig);
+  FIG.ring = el("circle", { cx: 112, cy: 128, r: 52, fill: "none", stroke: C("--obstr"), "stroke-width": 0, opacity: .55 }, h);
   FIG.heart = el("circle", { cx: 112, cy: 128, r: 46, fill: C("--map"), opacity: .88 }, h);
   el("text", { x: 112, y: 124, "text-anchor": "middle", class: "sf-t", fill: "#fff" }, h).textContent = "Pump";
   FIG.heartTxt = el("text", { x: 112, y: 142, "text-anchor": "middle", class: "sf-s", fill: "#fff" }, h);
+  FIG.ringTxt = el("text", { x: 112, y: 24, "text-anchor": "middle", class: "sf-s" }, h);
   /* the resistance: a vessel narrowed by the lumen between two walls */
   const a = el("g", { "data-part": "arterioles" }, fig);
   el("rect", { x: 292, y: 22, width: 76, height: 60, rx: 10, class: "sf-box" }, a);
@@ -3672,6 +3865,9 @@ function drawFig(m){
   const o = Sim.run[m];
   FIG.heart.setAttribute("r", (46 + 4 * Math.pow(Math.max(0, Math.sin(FIG.beat * Math.PI * 2)), 3)).toFixed(1));
   FIG.heartTxt.textContent = `${f0(o.hr)}/min`;
+  const rw = o.pext * 1.4, rr = 46 + 2 + rw / 2;
+  FIG.ring.setAttribute("stroke-width", rw.toFixed(1)); FIG.ring.setAttribute("r", rr.toFixed(1));
+  FIG.ringTxt.textContent = o.pext >= .5 ? `Pressed from outside: ${f1(o.pext)} mmHg` : P.type === "obstr" && P.cause === "pe" && o.ob > .02 ? "Pumping against a clot in the lungs" : "";
   const lh = clamp(10 * SH.SVR0 / o.svr, 3, 40);
   FIG.lumen.setAttribute("height", lh.toFixed(1)); FIG.lumen.setAttribute("y", (52 - lh / 2).toFixed(1));
   FIG.artTxt.textContent = `${f0(o.map)} mmHg`;
@@ -3684,7 +3880,7 @@ function drawFig(m){
   FIG.vs.setAttribute("height", hv.toFixed(1)); FIG.vs.setAttribute("y", (288 - Math.min(82, vu) - hv).toFixed(1));
   FIG.veinTxt.textContent = "";
   FIG.bloodTxt.textContent = `${f1(o.vb / 1000)} L · Hb ${f0(o.Hb)} g/L`;
-  FIG.bloodTxt2.textContent = `Output ${f1(o.co)} L/min`;
+  FIG.bloodTxt2.textContent = o.sat < .965 ? `Output ${f1(o.co)} · O₂ sat ${f0(o.sat * 100)}%` : `Output ${f1(o.co)} L/min`;
   if (FIG.path.getPointAtLength) FIG.dots.forEach((c, i) => {
     const f = (FIG.phase + i / FIG.dots.length) % 1, pt = FIG.path.getPointAtLength(f * FIG.len);
     c.setAttribute("cx", pt.x.toFixed(1)); c.setAttribute("cy", pt.y.toFixed(1)); c.setAttribute("opacity", (Math.min(1, o.co / 2.5) * .9).toFixed(2));
@@ -3722,11 +3918,11 @@ function drawGuyton(){
   for (const t of [0, 2, 4, 6, 8, 10, 12]){ line(ctx, L, Y(t), W - R, Y(t), grid, 1); txt(ctx, String(t), L - 6, Y(t) + 3.5, mut, "right"); }
   for (const t of [-4, 0, 4, 8, 12]){ txt(ctx, String(t), X(t), H - B + 15, mut, "center"); line(ctx, X(t), H - B, X(t), H - B + 4, mut, 1); }
   txt(ctx, "Right atrial pressure (mmHg)", W - R, H - 6, mut, "right"); txt(ctx, "Output and venous return (L/min)", L, T - 9, mut, "left", FONT_B);
-  const fn = (c, r) => c * SH.CMAX * (1 - Math.exp(-(r + SH.RA0) / SH.KC));
+  const fn = (c, r, pe = 0) => c * SH.CMAX * (1 - Math.exp(-(r - pe + SH.RA0) / SH.KC));
   const pts = (f, a = xa, b = xb) => { const p = []; for (let i = 0; i <= 60; i++){ const r = a + (b - a) * i / 60; p.push([X(r), Y(f(r))]); } return p; };
   poly(ctx, pts(r => fn(r0.c, r)), mut, 1.6, [5, 4], .8); poly(ctx, pts(r => (r0.msfp - r) / SH.RVR), mut, 1.6, [5, 4], .8);
-  poly(ctx, pts(r => fn(o.c, r)), C("--co"), 2.6); poly(ctx, pts(r => Math.max(0, (o.msfp - r) / SH.RVR), xa, Math.min(xb, o.msfp)), C("--vr"), 2.6);
-  txt(ctx, "Heart", X(11.5), Y(fn(o.c, 11.5)) - 7, C("--co"), "right", FONT_B);
+  poly(ctx, pts(r => Math.max(0, fn(o.c, r, o.pext))), C("--co"), 2.6); poly(ctx, pts(r => Math.max(0, (o.msfp - r) / SH.RVR), xa, Math.min(xb, o.msfp)), C("--vr"), 2.6);
+  txt(ctx, "Heart", X(11.5), Y(fn(o.c, 11.5, o.pext)) - 7, C("--co"), "right", FONT_B);
   txt(ctx, "Veins", X(Math.max(-3.5, o.msfp - 5.5)), Y(5.5) - 7, C("--vr"), "left", FONT_B);
   ctx.fillStyle = C("--surface"); ctx.beginPath(); ctx.arc(X(o.rap), Y(o.co), 7, 0, 7); ctx.fill();
   ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(X(o.rap), Y(o.co), 4.5, 0, 7); ctx.fill();
@@ -3748,28 +3944,29 @@ const skin = o => o.svr > SH.SVR0 * 1.25 ? "cold, pale" : o.svr < SH.SVR0 * .85 
 /* extremes over the six hours (resistance from minute 5, when the first compensation has begun), so the table does not depend on which minute is read */
 function extremes(o){
   const v = (k, from = 0) => o.slice(from).map(x => x[k]), lo = a => Math.min(...a), hi = a => Math.max(...a), low = o.reduce((m, x) => x.map < m.map ? x : m, o[1]);
-  return { mapLo: lo(v("map")), hrHi: hi(v("hr")), coLo: lo(v("co")), rapLo: lo(v("rap")), rapHi: hi(v("rap")), svrLo: lo(v("svr", 5)), svrHi: hi(v("svr", 5)), hbLo: lo(v("Hb")), hbHi: hi(v("Hb")), lacHi: hi(v("L")), uoLo: lo(v("uo")), skin: skin(low) };
+  return { mapLo: lo(v("map")), hrHi: hi(v("hr")), coLo: lo(v("co")), rapLo: lo(v("rap")), rapHi: hi(v("rap")), svrLo: lo(v("svr", 5)), svrHi: hi(v("svr", 5)), hbLo: lo(v("Hb")), hbHi: hi(v("Hb")), satLo: 100 * lo(v("sat")), lacHi: hi(v("L")), uoLo: lo(v("uo")), skin: skin(low) };
 }
 function compareTable(){
   const E = Object.fromEntries(KINDS.map(k => [k, extremes(Sim.four[k])]));
   const row = (label, unit, key, d = 0) => `<tr><td>${label}${unit ? `<span class="u">${unit}</span>` : ""}</td>${KINDS.map(k => `<td>${typeof E[k][key] === "number" ? E[k][key].toFixed(d) : E[k][key]}</td>`).join("")}</tr>`;
-  return `<table aria-label="The four kinds of shock: the extremes over six hours"><thead><tr><th>Over six hours</th>${KINDS.map(k => `<th style="color:var(${KCOL[k]})">${NAME[k]}</th>`).join("")}</tr></thead><tbody>
+  const head = k => k === "obstr" ? `${NAME[k]}<br><small>(${CAUSE[P.cause].toLowerCase()})</small>` : NAME[k];
+  return `<table aria-label="The five kinds of shock: the extremes over six hours"><thead><tr><th>Over six hours</th>${KINDS.map(k => `<th style="color:var(${KCOL[k]})">${head(k)}</th>`).join("")}</tr></thead><tbody>
     ${row("Lowest mean pressure", "mmHg", "mapLo")}${row("Highest heart rate", "/min", "hrHi")}${row("Lowest cardiac output", "L/min", "coLo", 1)}
     ${row("Lowest central venous pressure", "mmHg", "rapLo", 1)}${row("Highest central venous pressure", "mmHg", "rapHi", 1)}
     ${row("Lowest resistance", "mmHg·min/L", "svrLo", 1)}${row("Highest resistance", "mmHg·min/L", "svrHi", 1)}${row("Skin, at the lowest pressure", "", "skin")}
-    ${row("Lowest haemoglobin", "g/L", "hbLo")}${row("Highest haemoglobin", "g/L", "hbHi")}${row("Highest lactate", "mmol/L", "lacHi", 1)}${row("Lowest urine flow", "mL/h", "uoLo")}</tbody></table>`;
+    ${row("Lowest oxygen saturation", "%", "satLo")}${row("Lowest haemoglobin", "g/L", "hbLo")}${row("Highest haemoglobin", "g/L", "hbHi")}${row("Highest lactate", "mmol/L", "lacHi", 1)}${row("Lowest urine flow", "mL/h", "uoLo")}</tbody></table>`;
 }
 window.__extremes = extremes;
 
 /* =========================================================================
    READOUTS AND MESSAGES
    ========================================================================= */
-readouts("#sRO30", [["map30", "Mean pressure"], ["hr30", "Heart rate"], ["co30", "Cardiac output"], ["cvp30", "Central venous pressure"], ["svr30", "Resistance"], ["hb30", "Haemoglobin"]]);
+readouts("#sRO30", [["map30", "Mean pressure"], ["hr30", "Heart rate"], ["co30", "Cardiac output"], ["cvp30", "Central venous pressure"], ["svr30", "Resistance"], ["hb30", "Haemoglobin"], ["sat30", "Oxygen saturation"]]);
 readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"]]);
 function renderRO(){
   const s = Sim.s, r = Sim.r, D = O.delta;
   ro("map30", f0(s.map30), "mmHg", D(s.map30, r.map30)); ro("hr30", f0(s.hr30), "/min", D(s.hr30, r.hr30)); ro("co30", f1(s.co30), "L/min", D(s.co30, r.co30, 1));
-  ro("cvp30", f1(s.cvp30), "mmHg", D(s.cvp30, r.cvp30, 1)); ro("svr30", f1(s.svr30), "mmHg·min/L", D(s.svr30, r.svr30, 1)); ro("hb30", f0(s.hb30), "g/L", D(s.hb30, r.hb30));
+  ro("cvp30", f1(s.cvp30), "mmHg", D(s.cvp30, r.cvp30, 1)); ro("svr30", f1(s.svr30), "mmHg·min/L", D(s.svr30, r.svr30, 1)); ro("hb30", f0(s.hb30), "g/L", D(s.hb30, r.hb30)); ro("sat30", f0(s.sat30), "%", D(s.sat30, r.sat30));
   ro("map6", f0(s.map6), "mmHg", D(s.map6, r.map6)); ro("co6", f1(s.co6), "L/min", D(s.co6, r.co6, 1)); ro("lac6", f1(s.lac6), "mmol/L", D(s.lac6, r.lac6, 1));
   ro("lacmax", f1(s.lacmax), "mmol/L", D(s.lacmax, r.lacmax, 1)); ro("cvpmax", f1(s.cvpmax), "mmHg", D(s.cvpmax, r.cvpmax, 1)); ro("uo6", f0(s.uo6), "mL/h", D(s.uo6, r.uo6));
   const sub = (k, d = 0) => O.changed() ? `healthy ${r[k].toFixed(d)}` : "";
@@ -3780,6 +3977,7 @@ function renderMsg(){
   if (P.type === "none") out.push(`<div class="alert"><b>No shock chosen</b>A healthy circulation: pressure, output and lactate hold steady. Choose a kind of shock above.</div>`);
   else {
     if (s.si30 >= 1) out.push(`<div class="alert warn"><b>Shock index ${f1(s.si30)} at 30 minutes</b>A heart rate above the systolic pressure (index above 1) marks serious shock; below 0.7 is normal.</div>`);
+    if (P.type === "obstr" && s.cvp30 > 3) out.push(`<div class="alert warn"><b>Full neck veins, ${P.cause === "pe" ? "a strained right heart" : "a healthy heart muscle"}</b>The venous pressure is ${f1(s.cvp30)} mmHg at 30 minutes, high like a failing pump. ${P.relieve ? "Relieving the obstruction treats the cause." : "Only relieving the obstruction treats the cause: fluid and drugs buy time."}</div>`);
     if (P.reflex <= 20) out.push(`<div class="alert warn"><b>The body's response is blunted</b>With the response at ${P.reflex}%, the pulse hardly rises: do not rely on it.</div>`);
     if (s.lacmax >= 4) out.push(`<div class="alert warn"><b>Lactate reached ${f1(s.lacmax)} mmol/L</b>Cells were short of oxygen. Above 4 the responses of the heart and vessels to the body's own drive also weaken.</div>`);
     else if (s.mapmin >= 65 && s.lacmax < 2) out.push(`<div class="alert ok"><b>Compensated</b>The body's responses held the pressure and the lactate stayed low.</div>`);
@@ -3792,21 +3990,21 @@ function renderMsg(){
    THE CHANGES BAR
    ========================================================================= */
 const LABEL = {
-  type: () => `${KIND[P.type]}`, sev: () => sevLabel(), reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
+  type: () => `${KIND[P.type]}`, cause: () => CAUSE[P.cause], relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
   fluid: () => P.fluid ? `${(P.fluid / 1000).toFixed(2).replace(/0$/, "")} L of saline` : "No saline", blood: () => P.blood ? `${P.blood} red cell unit${P.blood > 1 ? "s" : ""}` : "No red cells",
   nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline"
 };
-const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr"];
+const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve"];
 const isChanged = k => P[k] !== DEFAULTS[k];
-const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged);
+const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve"));
 function noteVars(){
   const s = Sim.s;
-  return { vol: f0(2500 * P.sev / 100), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
+  return { vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat())).map(id => ({ id, section: "model", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr")).map(id => ({ id, section: "model", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -3815,9 +4013,9 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "fail"){
-      if (P.type === "bleed") N(["type", "sev"], "failBleed"); else if (P.type === "cardio") N(["type", "sev"], "failCardio"); else if (P.type !== "none") N(["type", "sev"], "failDist");
+      if (P.type === "bleed") N(["type", "sev"], "failBleed"); else if (P.type === "cardio") N(["type", "sev"], "failCardio"); else if (P.type === "obstr") N(["type", "cause", "sev"], P.cause === "pe" ? "failClot" : "failPress"); else if (P.type !== "none") N(["type", "sev"], "failDist");
       if (P.type !== "none") N("reflex", "reflex");
-      if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "tstart"], "treat");
+      if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "relieve", "tstart"], "treat");
     }
     if (sec === "compare" && P.type !== "none") N("reflex", "reflex");
     if (sec === "systems"){
@@ -3828,9 +4026,10 @@ O.alter({
   },
   toParams(){ const o = {}; for (const k of Object.keys(DEFAULTS)) o[k] = P[k] === DEFAULTS[k] ? "" : String(P[k]); return o; },
   fromParams(Q){
-    if (["bleed", "cardio", "septic", "ana"].includes(Q.get("type"))) P.type = Q.get("type");
+    if (["bleed", "cardio", "septic", "ana", "obstr"].includes(Q.get("type"))) P.type = Q.get("type");
+    if (Object.hasOwn(OBS, Q.get("cause") || "")) P.cause = Q.get("cause");
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 1000) / 1000; };
-    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1);
+    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1);
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
@@ -3838,9 +4037,9 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
 /* =========================================================================
    EXPORT DATA
    ========================================================================= */
-O.exportData(() => [{ name: P.type === "none" ? "Healthy circulation" : `${NAME[P.type]} shock`,
-  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
-  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.DO2), f2(o.L), f0(o.uo), f1(REF[o.t].map), f2(REF[o.t].co)]) }]);
+O.exportData(() => [{ name: P.type === "none" ? "Healthy circulation" : P.type === "obstr" ? `Obstructive shock (${CAUSE[P.cause].toLowerCase()})` : `${NAME[P.type]} shock`,
+  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
+  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f1(REF[o.t].map), f2(REF[o.t].co)]) }]);
 O.exportLengths(() => [{ id: "run", label: "The six hours replayed", seconds: PLAY_S }]);
 
 /* =========================================================================
@@ -3866,7 +4065,7 @@ O.onTick((dt, real) => {
 });
 recompute(); buildControls(); buildFig(); syncUI(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildFig(); dirty(); }));
-window.__shock = { P, Sim, run, DEF, DEFAULTS, SH, setPlay: v => { PLAY.v = v; } };
+window.__shock = { P, Sim, run, DEF, DEFAULTS, SH, OBS, setPlay: v => { PLAY.v = v; } };
 O.start();
 renderAll(); drawFig(minuteAt()); drawMain(); drawGuyton(); drawCompare();
 })();

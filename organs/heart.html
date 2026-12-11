@@ -212,6 +212,11 @@ a{ color:inherit; }
 .case-nav{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 .case-nav a, .case-nav button{ font:inherit; font-size:12.5px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); border-radius:999px; padding:4px 11px; text-decoration:none; cursor:pointer; white-space:nowrap; }
 .case-nav a.next{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+/* case mode: while a case is followed, hide the ways off it (Leave the case brings them back) */
+.in-case .op-back, .in-case [data-see], .in-case .op-carry, .in-case [data-alt-scen-toggle], .in-case .alt-scen, .in-case .xp-btn,
+.in-case #systems, .in-case [data-nav] a[href="#systems"], .in-case .q-next a[href*="questions.html"]{ display:none !important; }
+.case-ask{ display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; flex-basis:100%; margin:0; padding:7px 0 1px; border-top:1px solid var(--line); }
+.case-ask span{ flex:1; min-width:200px; }
 /* carry strip: where this condition came from, and the other pages it reaches */
 .op-carry{ background:color-mix(in srgb, var(--sel) 7%, var(--surface)); border-bottom:1px solid var(--line); }
 .op-carry-in{ display:grid; gap:6px; padding-top:7px; padding-bottom:8px; font-size:13px; }
@@ -2669,19 +2674,40 @@ const pageFile = id => {
   const dir = EXPLORE_PAGES.includes(id) ? "explore" : "organs", here = /\/explore\/[^/]*$/.test(location.pathname) ? "explore" : "organs";
   return (dir === here ? "" : `../${dir}/`) + `${encodeURIComponent(id)}.html`;
 };
+let caseAsk = null;   /* a link off the case the reader clicked: ask before following it */
+function leaveCase(){ CASE = null; caseAsk = null; renderCase(); renderAlter(); writeURL(true); }
 function renderCase(){
+  document.documentElement.classList.toggle("in-case", !!CASE);
   let strip = $(".op-case");
   if (!CASE){ if (strip) strip.remove(); return; }
   if (!strip){
     strip = document.createElement("nav"); strip.className = "op-case"; strip.setAttribute("aria-label", "Case");
     const after = $(".op-alter") || $(".op-top");
     if (after) after.after(strip); else document.body.prepend(strip);
-    strip.addEventListener("click", e => { if (e.target.closest("[data-case-leave]")){ CASE = null; renderCase(); writeURL(true); } });
+    strip.addEventListener("click", e => {
+      if (e.target.closest("[data-case-leave]")){ const to = e.target.closest("[data-case-leave]").dataset.caseLeave; leaveCase(); if (to) location.href = to; }
+      else if (e.target.closest("[data-case-stay]")){ caseAsk = null; renderCase(); }
+    });
   }
   const c = CASE, n = c.route.length, last = c.stop === n - 1, hub = `../explore/questions.html?level=${encodeURIComponent(state.level)}#case-${encodeURIComponent(c.id)}`;
   const dots = c.route.map((r, i) => `<a href="${esc(caseHref(i))}" class="${i === c.stop ? "on" : i < c.stop ? "past" : ""}" aria-label="Stop ${i + 1}: ${esc(casePage(r.page))}"${i === c.stop ? ` aria-current="step"` : ""}></a>`).join("");
   putHTML(strip, `<div class="wrap op-case-in"><p class="case-where" style="margin:0"><span class="case-k">Case</span><b>${esc(c.title)}</b><span class="muted">Stop ${c.stop + 1} of ${n}</span><span class="case-dots">${dots}</span></p>
-    <div class="case-nav">${c.stop > 0 ? `<a href="${esc(caseHref(c.stop - 1))}">← ${esc(casePage(c.route[c.stop - 1].page))}</a>` : ""}<a href="${esc(hub)}">All stops</a>${last ? `<a class="next" href="${esc(hub)}">Finish the case</a>` : `<a class="next" href="${esc(caseHref(c.stop + 1))}">Next: ${esc(casePage(c.route[c.stop + 1].page))} →</a>`}<button type="button" data-case-leave>Leave the case</button></div></div>`);
+    <div class="case-nav">${c.stop > 0 ? `<a href="${esc(caseHref(c.stop - 1))}">← ${esc(casePage(c.route[c.stop - 1].page))}</a>` : ""}<a href="${esc(hub)}">All stops</a>${last ? `<a class="next" href="${esc(hub)}">Finish the case</a>` : `<a class="next" href="${esc(caseHref(c.stop + 1))}">Next: ${esc(casePage(c.route[c.stop + 1].page))} →</a>`}<button type="button" data-case-leave>Leave the case</button></div>${caseAsk ? `<p class="case-ask case-nav" role="alert"><span>${esc(caseAsk.label ? `“${caseAsk.label}” leads` : "This link leads")} off the case <b>${esc(c.title)}</b>.</span><button type="button" data-case-stay>Stay on the case</button><button type="button" data-case-leave="${esc(caseAsk.href)}">Leave the case and go</button></p>` : ""}</div>`);
+  if (caseAsk){ const b = $("[data-case-stay]", strip); if (b) b.focus({ preventScroll: true }); }
+}
+/* in a case, a link to another page that is not one of the case's own asks first */
+function guardCaseLinks(){
+  document.addEventListener("click", e => {
+    const a = CASE && !e.defaultPrevented && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.closest(".op-case")) return;
+    let u; try { u = new URL(a.href, location.href); } catch(err){ return; }
+    if (u.origin === location.origin && u.pathname === location.pathname) return;
+    if (u.searchParams.get("case") === CASE.id) return;
+    e.preventDefault();
+    caseAsk = { href: u.href, label: (a.textContent || "").replace(/[›→←]/g, "").replace(/\s+/g, " ").trim().slice(0, 60) };
+    renderCase();
+    const strip = $(".op-case"); if (strip && strip.getBoundingClientRect().top < 0) strip.scrollIntoView({ block: "nearest" });
+  });
 }
 /* changes across pages: a scenario can name where the same condition reaches another organ,
      carry:[{page, scenario: <that page's scenario id>} or {page, params:{key: value}}, …levels}]
@@ -2746,7 +2772,7 @@ function buildAlter(){
     const go = e.target.closest("[data-alt-go]"), x = e.target.closest("[data-alt-x]");
     if (go){ const t = document.getElementById(go.dataset.altGo); if (t) t.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }); }
     else if (x){ ALT.clear(x.dataset.altX); altered(); const f = $("[data-alt-x]", bar) || $("[data-alt-reset]", bar); if (f) f.focus(); }
-    else if (e.target.closest("[data-alt-reset]")){ ALT.reset(); altered(); }
+    else if (e.target.closest("[data-alt-reset]")){ ALT.reset(); const st = CASE && CASE.route[CASE.stop].scenario; if (st && scenarios().some(x => x.id === st)) applyScenario(st); altered(); }
     else if (e.target.closest("[data-alt-scen-toggle]")){ scenOpen = !scenOpen; renderAlter(); const t = $("[data-alt-scen-toggle]", bar); if (t) t.focus(); }
     else if (e.target.closest("[data-alt-scen]")){ applyScenario(e.target.closest("[data-alt-scen]").dataset.altScen); scenOpen = false; altered(); const t = $("[data-alt-scen-toggle]", bar); if (t) t.focus(); }
     else if (e.target.closest("[data-alt-share]")){
@@ -2807,15 +2833,18 @@ function renderAlter(){
   });
   bar.classList.toggle("has", items.length > 0); bar.classList.toggle("empty", !items.length);
   const list = items.map(i => {
-    const to = [...(reach[i.id] || [])];
+    const to = [...(reach[i.id] || [])].filter(t => !(CASE && t === "systems"));   /* Body systems is hidden in a case */
     const where = to.length ? `→ ${to.map(t => `<a href="#${esc(t)}">${esc(secName(t))}</a>`).join(", ")}` : "→ only here";
     return `<li class="alt"><button type="button" class="alt-go" data-alt-go="${esc(i.section)}" title="Set in ${esc(secName(i.section))}">${esc(i.label)}</button><span class="alt-to">${where}</span><button type="button" class="alt-x" data-alt-x="${esc(i.id)}" aria-label="Undo: ${esc(i.label)}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2 2 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></li>`;
   }).join("");
   const scs = scenarios(), on = items.length ? activeScenario() : null;
+  /* in a case, Reset brings back the stop's own scenario, and shows whenever the page has moved off it */
+  const stopSc = CASE ? CASE.route[CASE.stop].scenario : "", atStop = stopSc ? !!(on && on.id === stopSc) : !items.length;
+  const resetBtn = CASE ? (atStop ? "" : `<button type="button" class="alt-btn strong" data-alt-reset>Back to this stop</button>`) : items.length ? `<button type="button" class="alt-btn strong" data-alt-reset>Reset all</button>` : "";
   const scenBtn = scs.length ? `<button type="button" class="alt-btn" data-alt-scen-toggle aria-expanded="${scenOpen}">Scenarios ${scenOpen ? "▴" : "▾"}</button>` : "";
   putHTML($("[data-alter]", bar), `<p class="alt-title"><i></i>${esc(altVal(ALT.title) || "Your changes")}<span class="muted" style="font-weight:400">${on ? ` · ${esc(on.name)}` : items.length ? ` · ${items.length} change${items.length > 1 ? "s" : ""}` : ""}</span></p>
     ${items.length ? `<ul class="alt-list">${list}</ul>` : `<p class="alt-empty">${esc(altVal(ALT.healthy) || "Nothing changed yet.")}</p>`}
-    <div class="alt-act">${scenBtn}${items.length ? `<button type="button" class="alt-btn" data-alt-share>Copy link</button><button type="button" class="alt-btn strong" data-alt-reset>Reset all</button>` : ""}</div>`);
+    <div class="alt-act">${scenBtn}${items.length ? `<button type="button" class="alt-btn" data-alt-share>Copy link</button>` : ""}${resetBtn}</div>`);
   let panel = $(".alt-scen", bar);
   if (!panel && scs.length){ panel = document.createElement("div"); panel.className = "wrap alt-scen"; bar.appendChild(panel); }
   if (panel){
@@ -3146,7 +3175,7 @@ function start(){
   document.body.appendChild(tip);
   $$("[data-organ-name]").forEach(n => n.textContent = META.name);
   buildPredict(); buildControls(); buildNav(); buildNow(); renderSee(); buildAlter(); mountExport();
-  bindParts(); bindGlossary();
+  bindParts(); bindGlossary(); guardCaseLinks();
   const all = () => { renderText(); renderNow(); renderInspectors(); renderLens(); renderBack(); markSelected(); renderAlter(); renderPredict(); renderCase(); };
   subscribe((s, p) => {
     if (s.level !== p.level) storage.set("humanphysiology.level", s.level);

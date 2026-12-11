@@ -747,9 +747,9 @@ canvas.trace{ display:block; width:100%; }
       "title": "Choose a shock and treat it",
       "intro": {
         "ms": "Pick a kind of shock and how severe it is. The chart shows what happens over six hours: pressure, the blood pumped each minute, and lactate, the sign that cells are short of oxygen. The curve on the left is the heart meeting the veins: where they cross is how much blood is pumped. Then try a treatment at the time you choose.",
-        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart.",
-        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow.",
-        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
+        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart. A bleed that goes on keeps moving the line left, and bleeds faster the higher the pressure, until it is stopped.",
+        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow. A bleed that goes on flows in proportion to the arterial pressure until it is stopped, which is why trauma teams accept a lower pressure until surgery (permissive hypotension).",
+        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Ongoing haemorrhage is a fixed hole: q = q₀·MAP/93 (capped at 1.3·q₀) until it is stopped, so raising the pressure before control raises the loss and dilutes the haemoglobin (Bickell et al. 1994; the European trauma guideline, Rossaint et al. 2023, targets a systolic of 80–90 mmHg until the bleeding is controlled, without brain injury). Coagulopathy and clot disruption, the larger harms of fluid in the bleeding patient, are not modelled. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
       }
     },
     "compare": {
@@ -1001,6 +1001,57 @@ canvas.trace{ display:block; width:100%; }
       "leadsTo": []
     },
     {
+      "id": "shock-slow-bleed",
+      "scenario": "slow-bleed",
+      "title": "Coping at half an hour",
+      "background": [
+        "fail",
+        "model"
+      ],
+      "setting": {
+        "ms": "A woman in her fifties falls from a ladder and breaks her pelvis. She has lost about a litre of blood inside, and it keeps oozing slowly. At half an hour her pressure is only a little low and she is talking. Nobody has found the bleeding yet.",
+        "hs": "A 55-year-old with a pelvic fracture has lost about 1 L of blood. Thirty minutes in, her mean pressure is about 80 mmHg and she is alert. The fracture keeps bleeding at around 5 mL/min, and no one stops it.",
+        "college": "Pelvic fracture: 1 L lost in the first 15 min, then ongoing bleeding of about 5 mL/min at a normal pressure. Compensated at 30 min (MAP ~80 mmHg); no haemorrhage control.",
+        "phd": "Ongoing low-rate haemorrhage after an initial class II loss: the baroreflex holds MAP at 30 min while the loss continues, a pattern behind delayed deaths from pelvic and abdominal bleeding."
+      },
+      "ask": "What will her pressure, her lactate and the blood she has lost be at six hours?",
+      "hypotheses": [
+        {
+          "id": "stable",
+          "text": "Much as at half an hour: her body has compensated, and refilling from the tissues will keep up",
+          "reconcile": "Refill replaces only part of the loss, and slowly. A bleed that goes on keeps lowering the filling, and compensation that held at 30 minutes cannot hold for ever."
+        },
+        {
+          "id": "worse",
+          "text": "Worse: more than twice the first loss is gone, the pressure falls and the lactate rises, though she looked stable at first",
+          "reconcile": "Correct: about 2.5 L is lost by six hours. Compensation hid the bleed at first, then ran out: the pressure falls, the lactate climbs and the urine dwindles."
+        },
+        {
+          "id": "better",
+          "text": "Better: as the pressure falls the bleeding stops on its own, so she recovers as after a single bleed",
+          "reconcile": "A lower pressure does slow the bleeding, which is the idea behind permissive hypotension, but it does not stop it. Only stopping the bleeding treats the cause."
+        }
+      ],
+      "correct": "worse",
+      "watch": [
+        "map6",
+        "lac6",
+        "lost6"
+      ],
+      "expect": {
+        "map6": "down",
+        "lac6": "up",
+        "lost6": "up"
+      },
+      "deeper": "Most deaths from bleeding after injury happen in the first hours, many from pelvic, abdominal and chest bleeding that is not visible from outside. A pressure held by compensation is no proof of safety: by the time the systolic pressure falls, around 30% of the blood volume may be gone (ATLS class III). Treatment is to find and stop the bleeding (a pelvic binder, surgery, angiographic embolisation), with blood products and tranexamic acid early, and, until the bleeding is controlled, a lower target pressure (a systolic of 80–90 mmHg without brain injury; Rossaint et al. 2023). Earlier trials of fluid before control (Bickell et al. 1994) found more deaths with immediate crystalloid than with delayed resuscitation in penetrating torso injury. The page's ongoing bleed flows in proportion to the arterial pressure, a model choice.",
+      "sources": [
+        "atls10",
+        "rossaint2023",
+        "bickell1994"
+      ],
+      "leadsTo": []
+    },
+    {
       "id": "shock-saline-cardiogenic",
       "scenario": "cardiogenic-saline",
       "title": "A litre of fluid for a weak heart",
@@ -1152,6 +1203,12 @@ canvas.trace{ display:block; width:100%; }
         "college": "A loss of {vol} mL lowers the mean systemic filling pressure and so the venous return; cardiac output falls to {co30} L/min after 30 minutes.",
         "phd": "Stressed volume falls by the loss less the autotransfusion; refill and the red cell loss follow the constants in the model comment."
       },
+      "bleedOn": {
+        "ms": "The wound keeps bleeding ({ongo} mL a minute at a normal pressure, less as the pressure falls), {stopTxt}: {lost6} L lost in all by six hours, and the haemoglobin is {hb6} g/L.",
+        "hs": "A bleed that goes on at {ongo} mL/min at a normal pressure, {stopTxt}, keeps lowering the filling: {lost6} L lost by six hours and a haemoglobin of {hb6} g/L. The higher the pressure, the faster it bleeds.",
+        "college": "Ongoing haemorrhage at {ongo} mL/min at a MAP of 93 mmHg, scaled with MAP, {stopTxt}: a total loss of {lost6} L and Hb {hb6} g/L at 6 h. Raising the pressure before control raises the loss.",
+        "phd": "q = {ongo}·MAP/93 mL/min (capped at 1.3×), {stopTxt}: {lost6} L lost, Hb {hb6} g/L at 6 h. No coagulopathy or clot disruption is modelled."
+      },
       "failCardio": {
         "ms": "The pump is weaker, so the blood backs up in the veins (central venous pressure {cvp30} mmHg) and the output falls to {co30} L/min.",
         "hs": "A failing pump leaves the filling pressure high and the output low: central venous pressure {cvp30} mmHg and a cardiac output of {co30} L/min.",
@@ -1226,6 +1283,51 @@ canvas.trace{ display:block; width:100%; }
         "hs": "The same 1.5 L bleed with the baroreflex response cut to 10% (beta-blocker, old age): the pulse hardly rises and the pressure falls further.",
         "college": "A 1.5 L bleed with a reflex at 10%: a blunted tachycardia and venoconstriction, a lower MAP and an earlier lactate rise.",
         "phd": "A reflex gain of 0.1 scales S in the contractility, SVR and unstressed-volume terms."
+      },
+      {
+        "id": "slow-bleed",
+        "name": "A bleed that does not stop",
+        "params": {
+          "type": "bleed",
+          "sev": "40",
+          "ongo": "5"
+        },
+        "ms": "A woman loses a litre of blood from a broken pelvis, and it keeps oozing, slowly. At half an hour she looks as if she is coping; nobody stops the bleeding.",
+        "hs": "A 1 L loss that goes on bleeding at about 5 mL/min: at 30 minutes the pressure is held by compensation, but by six hours 2.5 L is gone, the pressure is falling and the lactate is rising.",
+        "college": "Ongoing haemorrhage (a pelvic fracture) with 1 L lost at first and about 4–5 mL/min after: compensated at 30 min, decompensating by 6 h with a rising lactate and falling urine output.",
+        "phd": "q = 5·MAP/93 mL/min after the first 15 min, never stopped; refill (0.6 of the loss, τ = 150 min) cannot keep up."
+      },
+      {
+        "id": "bleed-saline",
+        "name": "Bleeding until surgery, given saline",
+        "params": {
+          "type": "bleed",
+          "sev": "40",
+          "ongo": "15",
+          "stop": "120",
+          "tstart": "30",
+          "fluid": "2000"
+        },
+        "ms": "A man with a stab wound in his belly keeps bleeding until an operation at two hours. At half an hour he is given two litres of salt water to lift his pressure.",
+        "hs": "A bleed that goes on at 15 mL/min until surgery at 2 h, with 2 L of saline from 30 min: the pressure rises, so the wound bleeds faster, and the blood is diluted.",
+        "college": "Uncontrolled haemorrhage with surgical control at 120 min and 2 L of crystalloid from 30 min: a higher MAP, a larger total loss and a lower haemoglobin than without the fluid.",
+        "phd": "Crystalloid raises MAP and so q = 15·MAP/93 before control; compare with the red-cell scenario, and with no fluid, for the loss and the haemoglobin."
+      },
+      {
+        "id": "bleed-blood",
+        "name": "Bleeding until surgery, given blood",
+        "params": {
+          "type": "bleed",
+          "sev": "40",
+          "ongo": "15",
+          "stop": "120",
+          "tstart": "30",
+          "blood": "4"
+        },
+        "ms": "The same stab wound, but this time he is given four bags of red cells instead of salt water while the surgeons get ready.",
+        "hs": "The same bleed until surgery at 2 h, with 4 units of red cells from 30 min: the pressure is held and the blood still carries oxygen.",
+        "college": "Damage-control resuscitation in the model: red cells rather than crystalloid before surgical control keep the haemoglobin and oxygen delivery up (plasma and platelets, given with them in practice, are not modelled).",
+        "phd": "Four 300 mL units at Hct 0.6 from 30 min, bleeding stopped at 120 min: compare the haemoglobin, oxygen delivery and lactate with the saline scenario."
       },
       {
         "id": "cardiogenic-saline",
@@ -1405,6 +1507,12 @@ canvas.trace{ display:block; width:100%; }
    "haemorrhagic",
    "bleed",
    "bleeding"
+  ]
+ },
+ "permissive hypotension": {
+  "def": "Accepting a lower blood pressure than normal in a patient who is still bleeding, until the bleeding is stopped, because a higher pressure makes the wound bleed faster.",
+  "match": [
+   "permissive hypotension"
   ]
  },
  "cardiogenic": {
@@ -3546,7 +3654,14 @@ const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFix
    (adrenergic aerobic glycolysis), and is cleared at 0.9·L·f where f falls with cardiac output and acidosis.
    The five insults (severity 0…1; the numbers are model choices sized to textbook pictures, not fitted):
      haemorrhage  2500 mL × severity lost over 15 min at the current haematocrit (ATLS classes I–IV: 15–40% of
-                  5 L); 0.6 of it is refilled from the tissues with a time constant of 150 min
+                  5 L); 0.6 of it is refilled from the tissues with a time constant of 150 min.
+                  Bleeding that goes on (ongo, mL/min at a normal MAP of 93 mmHg) flows through a fixed hole in
+                  proportion to the previous minute's MAP (q = ongo × MAP/93, capped at 1.3 × ongo): a model choice
+                  for the reason fluid and pressors that raise the pressure before the bleeding is controlled make
+                  it bleed faster (Bickell 1994; the European trauma guideline, Rossaint 2023, aims for a systolic of
+                  80–90 mmHg until then: permissive hypotension). Stopping it (surgery, a tourniquet) ends all
+                  bleeding at its own time (stop, min; 360 = never), apart from the other treatments' start, so
+                  fluid before surgery can be compared with none. No clotting, dilutional coagulopathy or clot pop-off.
      cardiogenic  contractility c = 1 − 0.75·severity within 2 min
      septic       SVR −65%, Vu +12%, c −25%, vascular responsiveness −80% (all × severity, ramping with
                   τ = 60 min) and leak 5 mL/min × severity (about 1.6 L over six hours at 100%)
@@ -3577,8 +3692,8 @@ const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFix
    c +20%; dobutamine d µg/kg/min: c +80%·d/(d + 5), SVR −10%; intramuscular adrenaline in doses 5 min apart, each
    decaying with τ = 10 min: SVR +80%, c +60%, Vu −10% and leak −60% at full effect.
    Not modelled: pulsus paradoxus and the breath-by-breath swing in obstruction, the lungs (congestion in a failing pump, bronchospasm),
-   afterload dependence of a failing ventricle, the microcirculation, the kidney's own damage, ongoing
-   bleeding (it stops at 15 min), source control and antibiotics. ========================================== */
+   afterload dependence of a failing ventricle, the microcirculation, the kidney's own damage, tranexamic acid,
+   the lethal triad, source control and antibiotics. ========================================== */
 
 const SH = {
   V0: 5000,      // blood volume, mL (70 kg adult, ~71 mL/kg)
@@ -3604,7 +3719,7 @@ function solveHeart(vs, c, svr, pext = 0){
 
 const CS = .4, VS = .8, UV = .12;   /* contractility, resistance and unstressed-volume gains at full drive */
 const GAIN = 1.3, SET = 93;
-const DEF = { type: "none", cause: "tamp", sev: 60, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0 };
+const DEF = { type: "none", cause: "tamp", sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0 };
 /* the three obstructions: external pressure at full severity (mmHg), loss of pump function, fall in SaO₂, onset τ (min) */
 const OBS = {
   tamp: { pext: 10, c: 0, sat: 0, tau: 10, relief: 3, rest: 0 },
@@ -3625,13 +3740,16 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 function run(P, minutes = 360){
   const sev = P.sev / 100, T = P.type, rg = P.reflex / 100;
-  let S = 0, L = 1.0, Vlost = 0, Vleak = 0, Rf = 0, Cr = 0, Cinf = 0, Bl = 0, RCM = 2100, Ad = 0, N = 0;
+  let S = 0, L = 1.0, Vlost = 0, Vleak = 0, Rf = 0, Cr = 0, Cinf = 0, Bl = 0, RCM = 2100, Ad = 0, N = 0, mapPrev = SET;
   const lostTot = T === "bleed" ? 2500 * sev : 0;          // mL lost in the first 15 min (a 100% setting is 2 L, class III-IV)
   const out = [];
   for (let t = 0; t <= minutes; t++){
     const tt = t - P.tstart, on = tt >= 0;
     // --- volume bookkeeping ---
-    if (T === "bleed" && t > 0 && t <= 15){ const d = lostTot / 15, Vb = SH.V0 - Vlost - Vleak + Rf + Cr + Bl, hct = RCM / Vb; Vlost += d; RCM -= hct * d; }
+    /* the first loss over 15 min, then bleeding that goes on at a rate set by the pressure, until it is stopped */
+    const stopped = T === "bleed" && t > (P.stop ?? 360);
+    const q = T !== "bleed" || stopped || t === 0 ? 0 : (t <= 15 ? lostTot / 15 : 0) + (P.ongo || 0) * Math.min(1.3, Math.max(0, mapPrev) / SET);
+    if (q > 0){ const Vb = SH.V0 - Vlost - Vleak + Rf + Cr + Bl, hct = RCM / Vb, d = Math.min(q, Math.max(0, Vb - 1500)); Vlost += d; RCM -= hct * d; }
     if (T === "bleed"){ Rf += (0.6 * Vlost - Rf) / 150; }
     let leak = 0;
     if (T === "ana") leak = 1200 * sev / 12 * Math.exp(-t / 12);
@@ -3683,8 +3801,9 @@ function run(P, minutes = 360){
     const prod = .9 + 8 * a + .6 * S + (T === "septic" ? .5 * sev * ramp(t, 60) : 0);
     const lf = clamp(cur.co / 4, .2, 1) * (1 - .6 * acid);
     out.push({ t, vs: cur.vs, vu: cur.vu, map: cur.map, co: cur.co, rap: cur.rap, svr: cur.svr, hr, sv, sbp, dbp, Hb, hct, DO2, L, S, vb: Vb, a,
-      uo: 60 * clamp((cur.map - 50) / 30), er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob });
+      uo: 60 * clamp((cur.map - 50) / 30), lost: Vlost, q, er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob });
     L = Math.max(.5, L + (prod - .9 * L * lf) / 35);
+    mapPrev = cur.map;
     S += (Sstar - S) * (1 - Math.exp(-1 / 2));
   }
   return out;
@@ -3763,7 +3882,7 @@ const Sim = {};
 function summarise(o){
   const mx = k => Math.max(...o.map(x => x[k])), mn = k => Math.min(...o.map(x => x[k]));
   return { map30: o[30].map, hr30: o[30].hr, co30: o[30].co, cvp30: o[30].rap, svr30: o[30].svr, hb30: o[30].Hb, si30: o[30].si, sat30: o[30].sat * 100,
-    map6: o[MIN].map, co6: o[MIN].co, lac6: o[MIN].L, uo6: o[MIN].uo, hb6: o[MIN].Hb, lacmax: mx("L"), cvpmax: mx("rap"), mapmin: mn("map"), hrmax: mx("hr") };
+    map6: o[MIN].map, co6: o[MIN].co, lost6: o[MIN].lost / 1000, lac6: o[MIN].L, uo6: o[MIN].uo, hb6: o[MIN].Hb, lacmax: mx("L"), cvpmax: mx("rap"), mapmin: mn("map"), hrmax: mx("hr") };
 }
 function recompute(){
   Sim.run = run(P); Sim.s = summarise(Sim.run);
@@ -3777,12 +3896,14 @@ const minuteAt = () => clamp(Math.floor((PLAY.v || 0) * (MIN + 1)), 0, MIN);
    CONTROLS
    ========================================================================= */
 const S = {}, OUT = {};
-const sevLabel = () => P.type === "bleed" ? `${f1(2.5 * P.sev / 100)} L of blood lost` : P.type === "cardio" ? `Pump function lost: ${Math.round(75 * P.sev / 100)}%`
+const sevLabel = () => P.type === "bleed" ? `${f1(2.5 * P.sev / 100)} L lost in the first 15 min` : P.type === "cardio" ? `Pump function lost: ${Math.round(75 * P.sev / 100)}%`
   : P.type === "obstr" && P.cause !== "pe" ? `Pressure on the heart: ${f1(OBS[P.cause].pext * P.sev / 100)} mmHg` : P.type === "obstr" ? `Right heart's pumping lost: ${Math.round(70 * P.sev / 100)}%`
   : P.type === "none" ? "No shock chosen" : `Severity: ${P.sev}%`;
 const SLIDERS = [
   ["sev", "sSliders", "How severe", 10, 100, 10, ["mild", "severe"], () => sevLabel()],
+  ["ongo", "sSliders", "Bleeding that goes on", 0, 20, 5, ["stops", "fast"], v => v ? v + " mL/min at a normal pressure" : "none: it stops at 15 min"],
   ["reflex", "sSliders", "The body's own response (baroreflex)", 0, 100, 10, ["none", "full"], v => v + "%"],
+  ["stop", "sTreat", "Stop the bleeding (surgery, a tourniquet) at", 15, 360, 15, ["15 min", "never"], v => v >= 360 ? "not stopped" : v + " min"],
   ["tstart", "sTreat", "Treatment starts at", 0, 180, 5, ["0 min", "3 h"], v => v + " min"],
   ["fluid", "sTreat", "Saline into a vein", 0, 4000, 250, ["none", "4 L"], v => v ? (v / 1000).toFixed(2).replace(/0$/, "") + " L over 30 min" : "none"],
   ["blood", "sTreat", "Red cell units", 0, 6, 1, ["none", "6"], v => v ? v + " × 300 mL" : "none"],
@@ -3807,6 +3928,8 @@ function buildControls(){
 function syncUI(){
   for (const k of Object.keys(S)){ S[k].value = P[k]; $("#sl-" + k + "-o").textContent = OUT[k](P[k]); }
   S.sev.disabled = P.type === "none";
+  S.ongo.closest(".sl").hidden = P.type !== "bleed";
+  S.stop.closest(".sl").hidden = !ongoing();
   typeSeg.set(P.type); causeSeg.set(P.cause); reliefSeg.set(String(P.relieve));
   $("#sCauseLine").hidden = $("#sReliefLine").hidden = P.type !== "obstr";
   $("#sReliefName").textContent = RELIEF[P.cause];
@@ -3962,13 +4085,14 @@ window.__extremes = extremes;
    READOUTS AND MESSAGES
    ========================================================================= */
 readouts("#sRO30", [["map30", "Mean pressure"], ["hr30", "Heart rate"], ["co30", "Cardiac output"], ["cvp30", "Central venous pressure"], ["svr30", "Resistance"], ["hb30", "Haemoglobin"], ["sat30", "Oxygen saturation"]]);
-readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"]]);
+readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"], ["lost6", "Blood lost"], ["hb6", "Haemoglobin"]]);
 function renderRO(){
   const s = Sim.s, r = Sim.r, D = O.delta;
   ro("map30", f0(s.map30), "mmHg", D(s.map30, r.map30)); ro("hr30", f0(s.hr30), "/min", D(s.hr30, r.hr30)); ro("co30", f1(s.co30), "L/min", D(s.co30, r.co30, 1));
   ro("cvp30", f1(s.cvp30), "mmHg", D(s.cvp30, r.cvp30, 1)); ro("svr30", f1(s.svr30), "mmHg·min/L", D(s.svr30, r.svr30, 1)); ro("hb30", f0(s.hb30), "g/L", D(s.hb30, r.hb30)); ro("sat30", f0(s.sat30), "%", D(s.sat30, r.sat30));
   ro("map6", f0(s.map6), "mmHg", D(s.map6, r.map6)); ro("co6", f1(s.co6), "L/min", D(s.co6, r.co6, 1)); ro("lac6", f1(s.lac6), "mmol/L", D(s.lac6, r.lac6, 1));
   ro("lacmax", f1(s.lacmax), "mmol/L", D(s.lacmax, r.lacmax, 1)); ro("cvpmax", f1(s.cvpmax), "mmHg", D(s.cvpmax, r.cvpmax, 1)); ro("uo6", f0(s.uo6), "mL/h", D(s.uo6, r.uo6));
+  ro("lost6", f2(s.lost6), "L", D(s.lost6, r.lost6, 2)); ro("hb6", f0(s.hb6), "g/L", D(s.hb6, r.hb6));
   const sub = (k, d = 0) => O.changed() ? `healthy ${r[k].toFixed(d)}` : "";
   O.setStat("map30", f0(s.map30), sub("map30")); O.setStat("co30", f1(s.co30), sub("co30", 1)); O.setStat("lac6", f1(s.lac6), sub("lac6", 1)); O.setStat("uo6", f0(s.uo6), sub("uo6"));
 }
@@ -3978,6 +4102,14 @@ function renderMsg(){
   else {
     if (s.si30 >= 1) out.push(`<div class="alert warn"><b>Shock index ${f1(s.si30)} at 30 minutes</b>A heart rate above the systolic pressure (index above 1) marks serious shock; below 0.7 is normal.</div>`);
     if (P.type === "obstr" && s.cvp30 > 3) out.push(`<div class="alert warn"><b>Full neck veins, ${P.cause === "pe" ? "a strained right heart" : "a healthy heart muscle"}</b>The venous pressure is ${f1(s.cvp30)} mmHg at 30 minutes, high like a failing pump. ${P.relieve ? "Relieving the obstruction treats the cause." : "Only relieving the obstruction treats the cause: fluid and drugs buy time."}</div>`);
+    if (ongoing()){
+      if (P.stop >= MIN) out.push(`<div class="alert warn"><b>The bleeding never stops: ${f1(s.lost6)} L lost by six hours</b>Fluid, blood and drugs buy time; only stopping the bleeding treats the cause.</div>`);
+      const fluidFirst = P.fluid && P.tstart < P.stop;
+      if (fluidFirst){
+        const dry = summarise(run({ ...P, fluid: 0 }));
+        out.push(`<div class="alert warn"><b>Saline before the bleeding is stopped</b>It raises the pressure, so the wound bleeds faster (${f0(1000 * (s.lost6 - dry.lost6))} mL more lost by six hours) and dilutes what is left (haemoglobin ${f0(s.hb6)} g/L against ${f0(dry.hb6)} without it). Until the bleeding is controlled, trauma teams accept a lower pressure (permissive hypotension) and give blood rather than saline.</div>`);
+      }
+    }
     if (P.reflex <= 20) out.push(`<div class="alert warn"><b>The body's response is blunted</b>With the response at ${P.reflex}%, the pulse hardly rises: do not rely on it.</div>`);
     if (s.lacmax >= 4) out.push(`<div class="alert warn"><b>Lactate reached ${f1(s.lacmax)} mmol/L</b>Cells were short of oxygen. Above 4 the responses of the heart and vessels to the body's own drive also weaken.</div>`);
     else if (s.mapmin >= 65 && s.lacmax < 2) out.push(`<div class="alert ok"><b>Compensated</b>The body's responses held the pressure and the lactate stayed low.</div>`);
@@ -3990,21 +4122,22 @@ function renderMsg(){
    THE CHANGES BAR
    ========================================================================= */
 const LABEL = {
-  type: () => `${KIND[P.type]}`, cause: () => CAUSE[P.cause], relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
+  type: () => `${KIND[P.type]}`, cause: () => CAUSE[P.cause], relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), ongo: () => `Bleeding goes on: ${P.ongo} mL/min`, stop: () => P.stop >= MIN ? "Bleeding not stopped" : `Bleeding stopped at ${P.stop} min`, reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
   fluid: () => P.fluid ? `${(P.fluid / 1000).toFixed(2).replace(/0$/, "")} L of saline` : "No saline", blood: () => P.blood ? `${P.blood} red cell unit${P.blood > 1 ? "s" : ""}` : "No red cells",
   nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline"
 };
-const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve"];
+const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve", "stop"];
 const isChanged = k => P[k] !== DEFAULTS[k];
+function ongoing(){ return P.type === "bleed" && P.ongo > 0; }
 const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve"));
 function noteVars(){
   const s = Sim.s;
-  return { vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
+  return { lost6: f1(s.lost6), hb6: f0(s.hb6), ongo: P.ongo, stopTxt: P.stop >= MIN ? "never stopped" : `stopped at ${P.stop} minutes`, vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr")).map(id => ({ id, section: "model", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing())).map(id => ({ id, section: "model", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -4013,7 +4146,7 @@ O.alter({
     const out = [], v = noteVars();
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "fail"){
-      if (P.type === "bleed") N(["type", "sev"], "failBleed"); else if (P.type === "cardio") N(["type", "sev"], "failCardio"); else if (P.type === "obstr") N(["type", "cause", "sev"], P.cause === "pe" ? "failClot" : "failPress"); else if (P.type !== "none") N(["type", "sev"], "failDist");
+      if (P.type === "bleed"){ N(["type", "sev"], "failBleed"); if (ongoing()) N(["ongo", "stop"], "bleedOn"); } else if (P.type === "cardio") N(["type", "sev"], "failCardio"); else if (P.type === "obstr") N(["type", "cause", "sev"], P.cause === "pe" ? "failClot" : "failPress"); else if (P.type !== "none") N(["type", "sev"], "failDist");
       if (P.type !== "none") N("reflex", "reflex");
       if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "relieve", "tstart"], "treat");
     }
@@ -4029,7 +4162,7 @@ O.alter({
     if (["bleed", "cardio", "septic", "ana", "obstr"].includes(Q.get("type"))) P.type = Q.get("type");
     if (Object.hasOwn(OBS, Q.get("cause") || "")) P.cause = Q.get("cause");
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 1000) / 1000; };
-    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1);
+    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15);
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
@@ -4038,8 +4171,8 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
    EXPORT DATA
    ========================================================================= */
 O.exportData(() => [{ name: P.type === "none" ? "Healthy circulation" : P.type === "obstr" ? `Obstructive shock (${CAUSE[P.cause].toLowerCase()})` : `${NAME[P.type]} shock`,
-  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
-  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f1(REF[o.t].map), f2(REF[o.t].co)]) }]);
+  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Blood lost (L)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
+  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f2(o.lost / 1000), f1(REF[o.t].map), f2(REF[o.t].co)]) }]);
 O.exportLengths(() => [{ id: "run", label: "The six hours replayed", seconds: PLAY_S }]);
 
 /* =========================================================================

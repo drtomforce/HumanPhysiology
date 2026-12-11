@@ -600,6 +600,8 @@ canvas.trace{ display:block; width:100%; }
           <h3 style="margin-top:16px">Treat it</h3>
           <div class="sliders" id="sTreat" style="margin-top:4px"></div>
           <div class="ctl-line" id="sReliefLine" hidden><span id="sReliefName"></span><div id="sRelief"></div></div>
+          <div class="ctl-line" id="sAvpLine" hidden><span>Vasopressin, 0.03 units/min</span><div id="sAvp"></div></div>
+          <div class="ctl-line" id="sHcLine" hidden><span>Hydrocortisone, 200 mg a day</span><div id="sHc"></div></div>
           <h3 style="margin-top:16px">After 30 minutes</h3>
           <div class="readouts" id="sRO30"></div>
           <h3 style="margin-top:16px">Over six hours</h3>
@@ -848,7 +850,7 @@ canvas.trace{ display:block; width:100%; }
       "ms": "The small arteries are like taps. Narrowing them raises the pressure and sends blood to the vital organs first; opening them wide, as in an infection or an allergic reaction, makes the pressure fall even if the heart pumps well.",
       "hs": "Pressure is flow times resistance, so a falling flow can be partly hidden by narrowing the small arteries. That is why skin is cold and pale in a bleed. In sepsis and anaphylaxis the signals that open the vessels (nitric oxide, histamine) win, resistance falls, the skin stays warm and the pressure drops. Noradrenaline narrows the vessels and raises the pressure.",
       "college": "Mean arterial pressure = cardiac output × systemic vascular resistance + right atrial pressure. Resistance rises in hypovolaemic and cardiogenic shock (sympathetic α₁ tone, angiotensin II, vasopressin) and falls in distributive shock (nitric oxide, prostanoids, histamine, a relative vasopressin deficiency). Raising the pressure with a vasopressor does not by itself raise the flow.",
-      "phd": "SVR₀ = 18.1 mmHg per L/min (about 1450 dyn·s·cm⁻⁵). Sympathetic drive raises it up to 100% (scaled by vascular responsiveness), sepsis lowers it by 65% and anaphylaxis by 75% at full severity, and noradrenaline raises it by 0.9·d/(d + 0.2) with d in µg/kg/min (the receptor reserve is lost as lactate rises)."
+      "phd": "SVR₀ = 18.1 mmHg per L/min (about 1450 dyn·s·cm⁻⁵). Sympathetic drive raises it up to 100% (scaled by vascular responsiveness), sepsis lowers it by 65% and anaphylaxis by 75% at full severity, and noradrenaline raises it by 0.9·d/(d + 0.2) with d in µg/kg/min (the receptor reserve is lost as lactate rises). In sepsis vasopressin adds 35% × the septic insult through V1 receptors, unblunted by acidosis, and hydrocortisone raises noradrenaline's effect over hours."
     },
     "veins": {
       "name": "The veins (the reservoir)",
@@ -1337,6 +1339,18 @@ canvas.trace{ display:block; width:100%; }
         "college": "Antibiotics without source control in a bowel perforation: poor penetration into pus and continued contamination leave the septic drive at {K6}% at 6 h (MAP {map6} mmHg, lactate {lac6} mmol/L). The Surviving Sepsis guideline asks for source control as soon as practical.",
         "phd": "With src = abdo and no drainage K relaxes only to 0.6 (a model choice) from minute {abx}: {K6}% at 6 h."
       },
+      "avp": {
+        "ms": "A second drug, vasopressin, narrows the vessels in a different way from noradrenaline. By six hours the pressure is {map6} mmHg instead of {mapNoAvp}, and the heart does not have to race as hard.",
+        "hs": "Vasopressin (0.03 units/min) narrows the small arteries through its own receptor, so it still works when acid in the blood blunts noradrenaline. In sepsis the body's own vasopressin runs low, so a small dose replaces it: {map6} mmHg at six hours against {mapNoAvp} without it.",
+        "college": "Vasopressin acts on V1 receptors, independent of adrenergic receptors and less affected by acidosis; septic shock has a relative vasopressin deficiency (Landry 1997). MAP {map6} against {mapNoAvp} mmHg at 6 h without it; raising noradrenaline to 0.50 µg/kg/min instead gives {mapMore}. Surviving Sepsis 2021 suggests adding it at 0.25–0.5 µg/kg/min of noradrenaline; it spares noradrenaline but did not lower mortality (VASST 2008, VANISH 2016).",
+        "phd": "SVR × (1 + 0.35·r), with r the septic insult and no acidosis factor (a model choice); the baroreflex eases as the pressure rises. MAP {map6} against {mapNoAvp} mmHg at 6 h; noradrenaline 0.50 instead of vasopressin, {mapMore}."
+      },
+      "hc": {
+        "ms": "A steroid, hydrocortisone, slowly helps the vessels answer noradrenaline again. It takes hours, not minutes: the pressure at six hours is {map6} mmHg instead of {mapNoHc}.",
+        "hs": "Hydrocortisone (200 mg a day) makes the vessels respond to noradrenaline and to the body's own drive again, over hours. By six hours the pressure is {map6} mmHg against {mapNoHc} without it. It shortens the shock; it does not treat the infection.",
+        "college": "Hydrocortisone restores catecholamine responsiveness (adrenergic receptor expression, less iNOS) over hours: MAP {map6} against {mapNoHc} mmHg at 6 h. Surviving Sepsis 2021 suggests 200 mg/day when noradrenaline ≥ 0.25 µg/kg/min has run for 4 h; shock resolved faster in ADRENAL (2018), with lower mortality only with fludrocortisone in APROCCHSS (2018).",
+        "phd": "Effect H = 1 − e^(−t/120 min) from the start of treatment ({hcAt}% at 4 h, a model choice): it restores half the reflex vasoconstriction that sepsis removes and raises noradrenaline's SVR effect by 0.5·H·r. MAP {map6} against {mapNoHc} mmHg at 6 h."
+      },
       "reflex": {
         "ms": "The body's response to the loss of pressure is only {reflex}% of normal, so the pulse and the vessels hardly react and the pressure falls further.",
         "hs": "With the baroreflex at {reflex}% (a beta-blocker, an autonomic problem, or old age) the heart speeds up less and the vessels narrow less, so a bleed is less visible at first and then falls further.",
@@ -1505,6 +1519,22 @@ canvas.trace{ display:block; width:100%; }
         "hs": "Septic shock from a perforated bowel given the bundle and antibiotics at one hour, with no surgery: the infection's drive stalls and the pressure drifts down again. Source control (surgery or a drain) treats the rest of the cause.",
         "college": "Antibiotics without source control in faecal peritonitis: the septic drive stalls at about three quarters by 6 h. Add drainage at 120 min to see the difference.",
         "phd": "With src = abdo and no drainage, K relaxes only to 0.6 from minute 60 (τ = 360 min); drainage takes the target to 0."
+      },
+      {
+        "id": "sepsis-refractory",
+        "name": "Septic shock that needs more than noradrenaline",
+        "params": {
+          "type": "septic",
+          "sev": "100",
+          "fluid": "2000",
+          "nora": "0.3",
+          "avp": "1",
+          "hc": "1"
+        },
+        "ms": "A very ill woman in septic shock needs a lot of noradrenaline, and her pressure still sags. At an hour two more drugs are added: vasopressin, which narrows the vessels another way, and a steroid, hydrocortisone. Turn each off to see what it adds, and add antibiotics to treat the cause.",
+        "hs": "Severe septic shock on fluid and noradrenaline at 0.3 µg/kg/min, with vasopressin and hydrocortisone added at an hour. Vasopressin works at once, hydrocortisone over hours. Raising noradrenaline instead adds little: it is near the top of its dose–response. Neither drug treats the infection.",
+        "college": "Refractory septic shock: noradrenaline 0.3 µg/kg/min plus vasopressin 0.03 units/min and hydrocortisone 200 mg/day (Surviving Sepsis 2021). Compare the nadir MAP with each turned off, and with noradrenaline at 0.5 instead.",
+        "phd": "Vasopressin: SVR × (1 + 0.35·r) without acidosis blunting; hydrocortisone: H rising with τ = 120 min, restoring half the lost reflex vasoconstriction and noradrenaline's effect × (1 + 0.5·H·r). No antibiotics, so the insult persists."
       },
       {
         "id": "tamponade",
@@ -1740,6 +1770,18 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "vasopressor",
    "vasopressors"
+  ]
+ },
+ "vasopressin": {
+  "def": "A hormone from the pituitary (also called antidiuretic hormone, ADH) that narrows the blood vessels through its own receptor and makes the kidneys keep water; a small dose is added to noradrenaline in septic shock.",
+  "match": [
+   "vasopressin"
+  ]
+ },
+ "hydrocortisone": {
+  "def": "A steroid drug, the body's own cortisol given as a medicine; in septic shock it helps the vessels respond to noradrenaline again, over hours.",
+  "match": [
+   "hydrocortisone"
   ]
  },
  "noradrenaline": {
@@ -3931,7 +3973,7 @@ function solveHeart(vs, c, svr, pext = 0){
 
 const CS = .4, VS = .8, UV = .12;   /* contractility, resistance and unstressed-volume gains at full drive */
 const GAIN = 1.3, SET = 93;
-const DEF = { type: "none", cause: "tamp", src: "lung", abx: 360, drain: 360, sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0, plr: 0, plrt: 30 };
+const DEF = { type: "none", cause: "tamp", src: "lung", abx: 360, drain: 360, sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0, plr: 0, plrt: 30, avp: 0, hc: 0 };
 /* the three obstructions: external pressure at full severity (mmHg), loss of pump function, fall in SaO₂, onset τ (min) */
 const OBS = {
   tamp: { pext: 10, c: 0, sat: 0, tau: 10, relief: 3, rest: 0 },
@@ -3977,6 +4019,27 @@ function legTest(o){
    each hour's delay in Kumar et al. 2006 (Crit Care Med, about 8% per hour after hypotension) and Seymour
    et al. 2017 (NEJM, odds ratio 1.04 per hour). Source control as soon as practical (Surviving Sepsis 2021). */
 const CURE = { tau: 360, abxOnly: .6, drainOnly: .6 };
+/* VASOPRESSIN AND HYDROCORTISONE: two additions when septic shock needs a lot of noradrenaline.
+   Vasopressin (avp, 0.03 units/min, the usual fixed dose) narrows arterioles through its own V1 receptor, so
+   the acidosis that blunts noradrenaline's adrenergic receptors does not blunt it (no resp factor below). In
+   septic shock the body's own vasopressin is inappropriately low after the first hours (Landry et al. 1997,
+   Circulation: about 3 pg/mL in septic against 23 pg/mL in cardiogenic shock), so a small replacement dose
+   raises the pressure, while in health the same dose hardly does. The model scales its effect by the septic
+   insult: SVR × (1 + ADJ.avp · r) with r the insult (0–1), onset τ = 5 min; ADJ.avp = 0.35 is a model choice
+   (a third more resistance at full severity, more than another 0.1 µg/kg/min adds near the top of
+   noradrenaline's dose–response), in keeping with the noradrenaline it spares in trials (VASST, Russell et al. 2008, NEJM; VANISH, Gordon et al. 2016, JAMA:
+   neither lowered mortality). With a higher pressure the baroreflex eases off, so the pulse slows.
+   Hydrocortisone (hc, 200 mg a day) restores the vessels' response to catecholamines (more adrenergic
+   receptors, less inducible nitric oxide) over hours, not minutes: an effect H = 1 − exp(−t/ADJ.hcTau)
+   from the start of treatment, τ = 120 min a model choice (pressure rises within hours in Annane's and Keh's
+   studies). At full effect it gives back ADJ.hcVaso (half) of the reflex vasoconstriction sepsis took away and
+   raises noradrenaline's effect on resistance by ADJ.hcNora × r, both scaled by the septic insult, so it does
+   nothing outside sepsis here. Trials: shock reverses about a day sooner (ADRENAL, Venkatesh et al. 2018,
+   NEJM), with lower 90-day mortality only with fludrocortisone added (APROCCHSS, Annane et al. 2018, NEJM).
+   Guidance: add vasopressin rather than raise noradrenaline further at 0.25–0.5 µg/kg/min, and give
+   hydrocortisone 200 mg a day when noradrenaline of 0.25 µg/kg/min or more has run for at least 4 hours
+   (Surviving Sepsis Campaign 2021). */
+const ADJ = { avp: .35, hcTau: 120, hcVaso: .5, hcNora: .5 };
 function cureTarget(P, t){
   const abx = P.abx < 360 && t >= P.abx, drained = P.src === "abdo" && P.drain < 360 && t >= P.drain;
   if (P.src !== "abdo") return abx ? 0 : 1;
@@ -4020,12 +4083,14 @@ function run(P, minutes = 360){
       pext = k.pext * ob; cF *= 1 - k.c * ob; sao2 -= k.sat * ob;
     }
     if (T === "cardio"){ const r = ramp(t, 2); cF = 1 - .75 * sev * r; }
-    if (T === "septic"){ const r = sepR; svrF = 1 - .65 * r; vuF = 1 + .12 * r; cF = 1 - .25 * r; vaso = 1 - .8 * r; }
+    const hcE = T === "septic" && P.hc && on ? ramp(tt, ADJ.hcTau) : 0;   /* hydrocortisone's effect, rising over hours */
+    if (T === "septic"){ const r = sepR; svrF = 1 - .65 * r; vuF = 1 + .12 * r; cF = 1 - .25 * r; vaso = 1 - .8 * r * (1 - ADJ.hcVaso * hcE);
+      if (P.avp && on) svrF *= 1 + ADJ.avp * r * ramp(tt, 5); }   /* vasopressin: its own receptor, so no acidosis factor */
     if (T === "ana"){ const r = ramp(t, 3) * sev * Math.exp(-t / 120); svrF = 1 - .75 * r; vuF = 1 + .25 * r; cF = 1 - .2 * r; vaso = 1 - .3 * r; }
     const acid = clamp((L - 4) / 10), resp = 1 - .6 * acid;
     // treatments
     const nd = P.nora * ramp(Math.max(0, tt), 5) * (on ? 1 : 0), id = P.ino * ramp(Math.max(0, tt), 5) * (on ? 1 : 0);
-    svrF *= 1 + .9 * sat(nd, .2) * resp - .1 * sat(id, 5);
+    svrF *= 1 + .9 * sat(nd, .2) * resp * (1 + ADJ.hcNora * hcE * sepR) - .1 * sat(id, 5);
     vuF *= 1 - .1 * sat(nd, .2) * resp;
     cF *= (1 + .2 * sat(nd, .2) * resp) * (1 + .8 * sat(id, 5) * resp);
     svrF *= 1 + .8 * adrE; cF *= 1 + .6 * adrE; vuF *= 1 - .1 * adrE;
@@ -4050,7 +4115,7 @@ function run(P, minutes = 360){
     const prod = .9 + 8 * a + .6 * S + (T === "septic" ? .5 * sepR : 0);
     const lf = clamp(cur.co / 4, .2, 1) * (1 - .6 * acid);
     out.push({ t, vs: cur.vs, vu: cur.vu, map: cur.map, co: cur.co, rap: cur.rap, svr: cur.svr, hr, sv, sbp, dbp, Hb, hct, DO2, L, S, vb: Vb, a,
-      uo: 60 * clamp((cur.map - 50) / 30), lost: Vlost, q, er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob, K });
+      uo: 60 * clamp((cur.map - 50) / 30), lost: Vlost, q, er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob, K, hcE });
     L = Math.max(.5, L + (prod - .9 * L * lf) / 35);
     mapPrev = cur.map;
     if (T === "septic") K += (cureTarget(P, t) - K) * (1 - Math.exp(-1 / CURE.tau));
@@ -4165,7 +4230,7 @@ const SLIDERS = [
   ["adr", "sTreat", "Adrenaline into the thigh", 0, 4, 1, ["none", "4"], v => v ? v + (v === 1 ? " dose" : " doses, 5 min apart") : "none"],
   ["plrt", "tSliders", "Raise them at", 0, 360, 5, ["0 min", "6 h"], v => v + " min"]
 ];
-let typeSeg, causeSeg, srcSeg, reliefSeg, legsSeg;
+let typeSeg, causeSeg, srcSeg, reliefSeg, legsSeg, avpSeg, hcSeg;
 function buildControls(){
   typeSeg = O.choice($("#sType"), { label: "The kind of shock", options: [["none", "Healthy", "None"], ["bleed", "Bleeding", "Bleed"], ["cardio", "Failing pump", "Pump"], ["septic", "Sepsis", "Sepsis"], ["ana", "Allergy", "Allergy"], ["obstr", "Obstruction", "Block"]],
     value: P.type, onChange: v => { P.type = v; changed(); } });
@@ -4175,6 +4240,10 @@ function buildControls(){
     value: P.src, onChange: v => { P.src = v; changed(); } });
   reliefSeg = O.choice($("#sRelief"), { label: "Relieve the obstruction", options: [["0", "Not yet", "No"], ["1", "Relieve it", "Yes"]],
     value: String(P.relieve), onChange: v => { P.relieve = +v; changed(); } });
+  avpSeg = O.choice($("#sAvp"), { label: "Vasopressin", options: [["0", "Not given", "No"], ["1", "Add it", "Yes"]],
+    value: String(P.avp), onChange: v => { P.avp = +v; changed(); } });
+  hcSeg = O.choice($("#sHc"), { label: "Hydrocortisone", options: [["0", "Not given", "No"], ["1", "Add it", "Yes"]],
+    value: String(P.hc), onChange: v => { P.hc = +v; changed(); } });
   legsSeg = O.choice($("#tLegs"), { label: "Raise the legs", options: [["0", "Not yet", "No"], ["1", "Raise them", "Yes"]],
     value: String(P.plr), onChange: v => { P.plr = +v; changed(); } });
   for (const [k, host, label, min, max, step, ends, out] of SLIDERS){
@@ -4190,7 +4259,8 @@ function syncUI(){
   S.stop.closest(".sl").hidden = !ongoing();
   S.abx.closest(".sl").hidden = P.type !== "septic";
   S.drain.closest(".sl").hidden = !(P.type === "septic" && P.src === "abdo");
-  $("#sSrcLine").hidden = P.type !== "septic";
+  $("#sSrcLine").hidden = $("#sAvpLine").hidden = $("#sHcLine").hidden = P.type !== "septic";
+  avpSeg.set(String(P.avp)); hcSeg.set(String(P.hc));
   typeSeg.set(P.type); causeSeg.set(P.cause); srcSeg.set(P.src); reliefSeg.set(String(P.relieve)); legsSeg.set(String(P.plr));
   S.plrt.closest(".sl").hidden = !P.plr;
   $("#sCauseLine").hidden = $("#sReliefLine").hidden = P.type !== "obstr";
@@ -4424,13 +4494,35 @@ function sepsisMsg(s){
   if (P.src === "abdo" && P.drain >= MIN) out.push(`<div class="alert warn"><b>The source is not drained</b>Antibiotics barely reach the pus, and the bowel keeps leaking, so the drive stalls at ${f0(100 * K6)}% by six hours. Surgery or a drain (source control) treats the rest of the cause.</div>`);
   return out;
 }
+/* vasopressin and hydrocortisone: what each adds, against the same run without it, and against more noradrenaline */
+function adjRuns(){
+  if (P.type !== "septic" || !(P.avp || P.hc)) return null;
+  const key = JSON.stringify(P);
+  if (Sim.adjKey === key) return Sim.adj;
+  const s = Sim.s, noA = P.avp ? summarise(run({ ...P, avp: 0 })) : null, noH = P.hc ? summarise(run({ ...P, hc: 0 })) : null,
+    more = summarise(run({ ...P, avp: 0, nora: .5 }));
+  Sim.adjKey = key; Sim.adj = { s, noA, noH, more };
+  return Sim.adj;
+}
+function adjVars(){
+  const a = adjRuns(); if (!a) return {};
+  return { mapNoAvp: a.noA ? f0(a.noA.map6) : "", mapNoHc: a.noH ? f0(a.noH.map6) : "",
+    mapMore: f0(a.more.map6), hcAt: P.tstart + 240 <= MIN ? f0(100 * Sim.run[P.tstart + 240].hcE) : "" };
+}
+function adjMsg(){
+  const a = adjRuns(), out = []; if (!a) return out;
+  if (!P.nora) out.push(`<div class="alert"><b>No noradrenaline</b>Vasopressin and hydrocortisone are added to noradrenaline, not used instead of it: noradrenaline is the first vasopressor in septic shock (Surviving Sepsis Campaign 2021).</div>`);
+  if (P.avp) out.push(`<div class="alert ok"><b>Vasopressin added</b>Mean pressure ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noA.map6)} without it${Math.abs(a.s.mapmin - a.s.map6) >= 2 ? ` (lowest ${f0(a.s.mapmin)} against ${f0(a.noA.mapmin)})` : ""}, and the pulse slows as the body's own drive eases. It works through its own receptor, so the acid that blunts noradrenaline does not blunt it, and in sepsis the body's own vasopressin runs low. ${P.nora ? `Raising noradrenaline to 0.50 µg/kg/min instead would give ${f0(a.more.map6)} mmHg at six hours: near the top of its dose–response, more adds little.` : ""}</div>`);
+  if (P.hc) out.push(`<div class="alert ok"><b>Hydrocortisone added</b>It works over hours, by restoring the vessels' response to noradrenaline and to the body's own drive: ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noH.map6)} without it. Shock reverses about a day sooner in trials; it does not treat the infection.</div>`);
+  return out;
+}
 function renderMsg(){
   const s = Sim.s, out = [];
   if (P.type === "none") out.push(`<div class="alert"><b>No shock chosen</b>A healthy circulation: pressure, output and lactate hold steady. Choose a kind of shock above.</div>`);
   else {
     if (s.si30 >= 1) out.push(`<div class="alert warn"><b>Shock index ${f1(s.si30)} at 30 minutes</b>A heart rate above the systolic pressure (index above 1) marks serious shock; below 0.7 is normal.</div>`);
     if (P.type === "obstr" && s.cvp30 > 3) out.push(`<div class="alert warn"><b>Full neck veins, ${P.cause === "pe" ? "a strained right heart" : "a healthy heart muscle"}</b>The venous pressure is ${f1(s.cvp30)} mmHg at 30 minutes, high like a failing pump. ${P.relieve ? "Relieving the obstruction treats the cause." : "Only relieving the obstruction treats the cause: fluid and drugs buy time."}</div>`);
-    if (P.type === "septic") out.push(...sepsisMsg(s));
+    if (P.type === "septic") out.push(...sepsisMsg(s), ...adjMsg());
     if (ongoing()){
       if (P.stop >= MIN) out.push(`<div class="alert warn"><b>The bleeding never stops: ${f1(s.lost6)} L lost by six hours</b>Fluid, blood and drugs buy time; only stopping the bleeding treats the cause.</div>`);
       const fluidFirst = P.fluid && P.tstart < P.stop;
@@ -4455,24 +4547,25 @@ const LABEL = {
   abx: () => P.abx >= MIN ? "No antibiotics" : `Antibiotics at ${P.abx} min`, drain: () => P.drain >= MIN ? "Source not drained" : `Source drained at ${P.drain} min`, relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), ongo: () => `Bleeding goes on: ${P.ongo} mL/min`, stop: () => P.stop >= MIN ? "Bleeding not stopped" : `Bleeding stopped at ${P.stop} min`, reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
   fluid: () => P.fluid ? `${(P.fluid / 1000).toFixed(2).replace(/0$/, "")} L of saline` : "No saline", blood: () => P.blood ? `${P.blood} red cell unit${P.blood > 1 ? "s" : ""}` : "No red cells",
   nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline",
+  avp: () => P.avp ? "Vasopressin 0.03 units/min" : "No vasopressin", hc: () => P.hc ? "Hydrocortisone 200 mg a day" : "No hydrocortisone",
   plr: () => P.plr ? "Legs raised" : "Legs down", plrt: () => `Legs raised at ${P.plrt} min`
 };
-const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve", "stop", "abx", "drain"];
+const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve", "stop", "abx", "drain", "avp", "hc"];
 const isChanged = k => P[k] !== DEFAULTS[k];
 function ongoing(){ return P.type === "bleed" && P.ongo > 0; }
-const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve"));
+const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve")) || (P.type === "septic" && ["avp", "hc"].some(isChanged));
 function noteVars(){
   const s = Sim.s, g = Sim.leg, yes = g.pct >= PLR_CUT;
   return { plrt: P.plrt, co0: f1(g.co0), co1: f1(g.co1), rap0: f1(g.rap0), rap1: f1(g.rap1), plrpct: (g.pct >= 0 ? "+" : "") + f0(g.pct), plrup: f0(Math.max(0, g.pct)),
     verdict: yes ? "A rise of 10% or more: fluid responsive." : "Under 10%: not fluid responsive.",
     verdictMs: yes ? "That is more than a tenth, so fluid would probably help." : "That is less than a tenth, so more fluid would not help much.",
     lost6: f1(s.lost6), hb6: f0(s.hb6), ongo: P.ongo, stopTxt: P.stop >= MIN ? "never stopped" : `stopped at ${P.stop} minutes`, vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax),
-    abx: P.abx, drain: P.drain, K6: f0(100 * Sim.run[MIN].K), where: P.src === "abdo" ? "a leak from the bowel" : "a pneumonia" };
+    ...adjVars(), abx: P.abx, drain: P.drain, K6: f0(100 * Sim.run[MIN].K), where: P.src === "abdo" ? "a leak from the bowel" : "a pneumonia" };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing()) && (!["src", "abx"].includes(k) || P.type === "septic") && (k !== "drain" || (P.type === "septic" && P.src === "abdo")) && (k !== "plrt" || P.plr)).map(id => ({ id, section: id === "plr" || id === "plrt" ? "test" : "model", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing()) && (!["src", "abx", "avp", "hc"].includes(k) || P.type === "septic") && (k !== "drain" || (P.type === "septic" && P.src === "abdo")) && (k !== "plrt" || P.plr)).map(id => ({ id, section: id === "plr" || id === "plrt" ? "test" : "model", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -4483,6 +4576,8 @@ O.alter({
     if (sec === "fail"){
       if (P.type === "bleed"){ N(["type", "sev"], "failBleed"); if (ongoing()) N(["ongo", "stop"], "bleedOn"); } else if (P.type === "cardio") N(["type", "sev"], "failCardio"); else if (P.type === "obstr") N(["type", "cause", "sev"], P.cause === "pe" ? "failClot" : "failPress"); else if (P.type !== "none") N(["type", "sev"], "failDist");
       if (P.type === "septic") N(["src", "abx", "drain"], P.abx >= MIN ? "noAbx" : P.src === "abdo" && P.drain >= MIN ? "abxUndrained" : "abx");
+      if (P.type === "septic" && P.avp) N(["avp", "tstart"], "avp");
+      if (P.type === "septic" && P.hc) N(["hc", "tstart"], "hc");
       if (P.type !== "none") N("reflex", "reflex");
       if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "relieve", "tstart"], "treat");
     }
@@ -4500,7 +4595,7 @@ O.alter({
     if (Object.hasOwn(OBS, Q.get("cause") || "")) P.cause = Q.get("cause");
     if (["lung", "abdo"].includes(Q.get("src"))) P.src = Q.get("src");
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 1000) / 1000; };
-    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15); num("plr", 0, 1, 1); num("plrt", 0, 360, 5); num("abx", 0, 360, 15); num("drain", 0, 360, 15);
+    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15); num("plr", 0, 1, 1); num("plrt", 0, 360, 5); num("abx", 0, 360, 15); num("drain", 0, 360, 15); num("avp", 0, 1, 1); num("hc", 0, 1, 1);
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }

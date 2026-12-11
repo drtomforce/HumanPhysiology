@@ -13,7 +13,9 @@
      - a failing pump: the central venous pressure rises and the output falls; a litre of saline raises the
        venous pressure further and does not raise the output; dobutamine raises the output;
      - sepsis: the resistance falls, the output holds early, and the pressure and lactate worsen over hours
-       without treatment; fluid and noradrenaline hold the pressure;
+       without treatment; fluid and noradrenaline hold the pressure; antibiotics treat the cause (the
+       infection's drive falls, the pressure recovers) and do better early than late; a leak from the
+       bowel that is not drained stalls, and draining it as well does better;
      - anaphylaxis: the pressure falls within minutes, the haemoglobin rises (plasma leaks), the venous
        pressure falls, and adrenaline given early does better than adrenaline given late;
      - obstruction: tamponade and a tension pneumothorax raise the central venous pressure and lower the output
@@ -92,6 +94,15 @@ for (const scheme of ["light", "dark"]){
   const s0 = await sim({ type: "septic", sev: 70, tstart: 999 }), st = await sim({ type: "septic", sev: 70, fluid: 1500, nora: .1 });
   ok(s0[120].svr < 16 && s0[30].co > 4.5 && s0[360].map < 65 && s0[360].L > 2, `sepsis: resistance ${f(s0[120].svr)} at 2 h, output held ${f(s0[30].co)}, then MAP ${Math.round(s0[360].map)} and lactate ${f(s0[360].L)} by 6 h`);
   ok(st[360].map > s0[360].map + 10, `fluid and noradrenaline hold the pressure (${Math.round(st[360].map)} against ${Math.round(s0[360].map)})`);
+  const B = { type: "septic", sev: 90, fluid: 1500, nora: .1 };
+  const sa = await sim({ ...B, abx: 60 }), sl = await sim({ ...B, abx: 180 }), sn = await sim(B);
+  ok(sn[360].K === 1 && sa[59].K === 1 && sa[360].K < .5 && sa[360].map > sn[360].map + 10 && sa[360].L < sn[360].L, `antibiotics at 1 h: drive ${f(sa[360].K)} at 6 h, MAP ${Math.round(sa[360].map)} against ${Math.round(sn[360].map)} without, lactate ${f(sa[360].L)} against ${f(sn[360].L)}`);
+  ok(min(sa, "map") > min(sl, "map") + 3 && sa[360].L < sl[360].L && sa[360].map > sl[360].map, `early beats late: lowest MAP ${Math.round(min(sa, "map"))} at 1 h against ${Math.round(min(sl, "map"))} at 3 h`);
+  const su = await sim({ ...B, src: "abdo", abx: 60 }), sd = await sim({ ...B, src: "abdo", abx: 60, drain: 120 }), sp = await sim({ ...B, src: "abdo", abx: 60, tstart: 999, fluid: 0, nora: 0 });
+  ok(su[360].K > .7 && sd[360].K < .55 && sd[360].map > su[360].map + 5 && su[360].map < sa[360].map - 5, `a bowel leak not drained stalls (drive ${f(su[360].K)}, MAP ${Math.round(su[360].map)}); drained at 2 h, drive ${f(sd[360].K)}, MAP ${Math.round(sd[360].map)}`);
+  ok(sp[360].K > .7 && (await sim({ type: "septic", sev: 90, src: "abdo", drain: 60 }))[360].K > .7, "antibiotics or draining alone each leave a bowel leak's drive high");
+  const sx = await sim({ type: "bleed", sev: 60, abx: 0, tstart: 999 }), sy = await sim({ type: "bleed", sev: 60, tstart: 999 });
+  ok(sx[360].map === sy[360].map, "antibiotics change nothing outside sepsis");
 
   /* anaphylaxis */
   const a0 = await sim({ type: "ana", sev: 70, tstart: 999 }), a1 = await sim({ type: "ana", sev: 70, adr: 2, tstart: 5 }), a2 = await sim({ type: "ana", sev: 70, adr: 2, tstart: 60 });
@@ -155,6 +166,17 @@ for (const scheme of ["light", "dark"]){
   await setRange("#sl-stop", 120); await pg.waitForTimeout(100);
   ok(await items() === 11 && /Saline before the bleeding is stopped/.test(await pg.$eval("#sMsg", n => n.innerText)), `the bleed that goes on and its stop are one change each (${await items()}), and saline before the stop is flagged`);
   await setRange("#sl-ongo", 0); await setRange("#sl-stop", 360); await pg.waitForTimeout(100);
+  ok(await pg.$eval("#sl-abx", n => n.closest(".sl").hidden) && await pg.$eval("#sSrcLine", n => n.hidden), "antibiotics and the source are hidden outside sepsis");
+  await pg.click('#sType [data-v="septic"]'); await pg.waitForTimeout(120);
+  const ns = await items();
+  ok(!(await pg.$eval("#sl-abx", n => n.closest(".sl").hidden)) && !(await pg.$eval("#sSrcLine", n => n.hidden)) && await pg.$eval("#sl-drain", n => n.closest(".sl").hidden) && /No antibiotics/.test(await pg.$eval("#sMsg", n => n.innerText)), "sepsis shows antibiotics and the source, hides the drain, and warns there are no antibiotics");
+  await setRange("#sl-abx", 60); await pg.click('#sSrc [data-v="abdo"]'); await pg.waitForTimeout(120);
+  ok(!(await pg.$eval("#sl-drain", n => n.closest(".sl").hidden)) && /not drained/.test(await pg.$eval("#sMsg", n => n.innerText)) && /Antibiotics at 60 min/.test(await pg.$eval("#sMsg", n => n.innerText)), "a bowel leak shows its drain and warns it is not drained");
+  await setRange("#sl-drain", 120); await pg.waitForTimeout(120);
+  ok(await items() === ns + 3, `antibiotics, the source and the drain are one change each (${await items() - ns})`);
+  ok(/Infection treated/.test(await pg.evaluate(() => { __shock.setPlay(.9); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure shows the infection being treated");
+  await setRange("#sl-abx", 360); await setRange("#sl-drain", 360); await pg.click('#sSrc [data-v="lung"]'); await pg.waitForTimeout(100);
+  ok(await items() === ns, "clearing antibiotics, the source and the drain removes their changes");
   await pg.click('#sType [data-v="obstr"]'); await pg.waitForTimeout(120);
   ok(!(await pg.$eval("#sCauseLine", n => n.hidden)), "choosing an obstruction shows its cause");
   await pg.click('#sCause [data-v="pe"]'); await pg.waitForTimeout(120);

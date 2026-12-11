@@ -19,6 +19,8 @@
      - obstruction: tamponade and a tension pneumothorax raise the central venous pressure and lower the output
        with a healthy heart muscle, fluid buys time and relieving the pressure restores the circulation within
        minutes; a pulmonary embolism lowers the oxygen saturation too, and a clot-dissolving drug helps over hours;
+     - a bleed that goes on: it bleeds faster at a higher pressure, a slow one decompensates over hours,
+       stopping it lets refill recover, and saline before it is stopped adds to the loss and dilutes the blood;
      - the five kinds side by side differ in the way the textbooks say (central venous pressure high only
        in the failing pump and the obstruction; resistance low only in sepsis and anaphylaxis);
      - the figure's parts open the inspector; each control registers exactly one change; every scenario applies,
@@ -105,6 +107,17 @@ for (const scheme of ["light", "dark"]){
   ok(e0[30].rap > 4 && e0[30].co < 3.5 && e0[30].c < .5 && e0[30].sat < .9, `pulmonary embolism: CVP ${f(e0[30].rap)} up, CO ${f(e0[30].co)} down, pump ${f(e0[30].c)}, saturation ${Math.round(e0[30].sat * 100)}%`);
   ok(el[90].co < el[240].co && el[240].co > e0[240].co + .8 && el[240].sat > e0[240].sat + .03 && el[70].co < e0[70].co + .5, `a clot-dissolving drug at 1 h helps over hours, not minutes (CO ${f(el[70].co)} at 70 min, ${f(el[240].co)} at 4 h against ${f(e0[240].co)})`);
 
+  /* a bleed that goes on */
+  const g0 = await sim({ type: "bleed", sev: 40, ongo: 5, tstart: 999 }), gs = await sim({ type: "bleed", sev: 40, ongo: 15, stop: 120, tstart: 999 }), gn = await sim({ type: "bleed", sev: 40, ongo: 15, tstart: 999 });
+  const gf = await sim({ type: "bleed", sev: 40, ongo: 15, stop: 120, tstart: 30, fluid: 2000 }), gb = await sim({ type: "bleed", sev: 40, ongo: 15, stop: 120, tstart: 30, blood: 4 });
+  ok(g0[30].map > 75 && g0[360].map < g0[30].map - 5 && g0[360].L > 3 && g0[360].lost > 2200, `a slow bleed that goes on: MAP ${Math.round(g0[30].map)} at 30 min, ${Math.round(g0[360].map)} at 6 h, lactate ${f(g0[360].L)}, ${f(g0[360].lost / 1000)} L lost`);
+  ok(near(g0[100].q / g0[100].map, 5 / 93, 1e-3) && g0[1].q > 30, `it bleeds in proportion to the pressure (${f(g0[100].q)} mL/min at ${Math.round(g0[100].map)} mmHg)`);
+  ok(gs[121].q === 0 && gs[360].lost === gs[121].lost && gs[360].map > gn[360].map + 15 && gs[360].L < gn[360].L, `stopped at 2 h: no more loss after it (${f(gs[360].lost / 1000)} L), MAP ${Math.round(gs[360].map)} against ${Math.round(gn[360].map)} never stopped`);
+  ok(gf[360].lost > gs[360].lost + 100 && gf[360].Hb < gs[360].Hb - 5 && gf[60].map > gs[60].map, `saline before control: MAP ${Math.round(gf[60].map)} against ${Math.round(gs[60].map)}, but ${f(gf[360].lost / 1000)} L lost against ${f(gs[360].lost / 1000)} and Hb ${Math.round(gf[360].Hb)} against ${Math.round(gs[360].Hb)}`);
+  ok(gb[360].Hb > gf[360].Hb + 20 && gb[360].DO2 > gf[360].DO2 + 150, `red cells instead: Hb ${Math.round(gb[360].Hb)} and DO₂ ${Math.round(gb[360].DO2)} against ${Math.round(gf[360].Hb)} and ${Math.round(gf[360].DO2)}`);
+  const ge = await sim({ type: "bleed", sev: 60, tstart: 999 });
+  ok(ge[360].lost === 1500 && ge[16].q === 0, "with no bleed that goes on, a bleed still stops at 15 min");
+
   /* the five side by side */
   const E = await pg.evaluate(() => Object.fromEntries(Object.entries(__shock.Sim.four).map(([k, r]) => [k, __extremes(r)])));
   ok(Object.keys(E).length === 5 && E.obstr.rapHi > 3 && E.obstr.svrHi > E.obstr.svrLo, `the obstruction joins the comparison with a raised venous pressure (${f(E.obstr.rapHi)})`);
@@ -124,6 +137,12 @@ for (const scheme of ["light", "dark"]){
   for (const [id, v] of [["sl-sev", 80], ["sl-reflex", 50], ["sl-tstart", 30], ["sl-fluid", 1000], ["sl-blood", 2], ["sl-nora", .1], ["sl-ino", 5], ["sl-adr", 2]]){ await setRange("#" + id, v); await pg.waitForTimeout(80); }
   ok(await items() === 9, `each control is one change (${await items()})`);
   ok(await pg.$eval("#sCauseLine", n => n.hidden) && await pg.$eval("#sReliefLine", n => n.hidden), "the cause and its relief are hidden unless the shock is an obstruction");
+  ok(!(await pg.$eval("#sl-ongo", n => n.closest(".sl").hidden)) && await pg.$eval("#sl-stop", n => n.closest(".sl").hidden), "a bleed shows the bleeding that goes on, and hides its stop until it is set");
+  await setRange("#sl-ongo", 10); await pg.waitForTimeout(100);
+  ok(!(await pg.$eval("#sl-stop", n => n.closest(".sl").hidden)) && /never stops/.test(await pg.$eval("#sMsg", n => n.innerText)), "a bleed that goes on shows its stop and warns that it never stops");
+  await setRange("#sl-stop", 120); await pg.waitForTimeout(100);
+  ok(await items() === 11 && /Saline before the bleeding is stopped/.test(await pg.$eval("#sMsg", n => n.innerText)), `the bleed that goes on and its stop are one change each (${await items()}), and saline before the stop is flagged`);
+  await setRange("#sl-ongo", 0); await setRange("#sl-stop", 360); await pg.waitForTimeout(100);
   await pg.click('#sType [data-v="obstr"]'); await pg.waitForTimeout(120);
   ok(!(await pg.$eval("#sCauseLine", n => n.hidden)), "choosing an obstruction shows its cause");
   await pg.click('#sCause [data-v="pe"]'); await pg.waitForTimeout(120);

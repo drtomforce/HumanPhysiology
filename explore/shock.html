@@ -599,6 +599,7 @@ canvas.trace{ display:block; width:100%; }
           <div class="sliders" id="sSliders" style="margin-top:12px"></div>
           <h3 style="margin-top:16px">Treat it</h3>
           <div class="sliders" id="sTreat" style="margin-top:4px"></div>
+          <div class="ctl-line" id="sTitrLine"><span>Noradrenaline</span><div id="sTitr"></div></div>
           <div class="ctl-line" id="sReliefLine" hidden><span id="sReliefName"></span><div id="sRelief"></div></div>
           <div class="ctl-line" id="sAvpLine" hidden><span>Vasopressin, 0.03 units/min</span><div id="sAvp"></div></div>
           <div class="ctl-line" id="sHcLine" hidden><span>Hydrocortisone, 200 mg a day</span><div id="sHc"></div></div>
@@ -773,10 +774,10 @@ canvas.trace{ display:block; width:100%; }
       "kicker": "Six hours, minute by minute",
       "title": "Choose a shock and treat it",
       "intro": {
-        "ms": "Pick a kind of shock and how severe it is. The chart shows what happens over six hours: pressure, the blood pumped each minute, and lactate, the sign that cells are short of oxygen. The curve on the left is the heart meeting the veins: where they cross is how much blood is pumped. Then try a treatment at the time you choose.",
-        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart. A bleed that goes on keeps moving the line left, and bleeds faster the higher the pressure, until it is stopped.",
-        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow. A bleed that goes on flows in proportion to the arterial pressure until it is stopped, which is why trauma teams accept a lower pressure until surgery (permissive hypotension).",
-        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Ongoing haemorrhage is a fixed hole: q = q₀·MAP/93 (capped at 1.3·q₀) until it is stopped, so raising the pressure before control raises the loss and dilutes the haemoglobin (Bickell et al. 1994; the European trauma guideline, Rossaint et al. 2023, targets a systolic of 80–90 mmHg until the bleeding is controlled, without brain injury). Coagulopathy and clot disruption, the larger harms of fluid in the bleeding patient, are not modelled. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
+        "ms": "Pick a kind of shock and how severe it is. The chart shows what happens over six hours: pressure, the blood pumped each minute, and lactate, the sign that cells are short of oxygen. The curve on the left is the heart meeting the veins: where they cross is how much blood is pumped. Then try a treatment at the time you choose. Noradrenaline can be given as a fixed dose, or turned up and down to keep the pressure at a target, as nurses do: watch how much it takes.",
+        "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart. A bleed that goes on keeps moving the line left, and bleeds faster the higher the pressure, until it is stopped. Noradrenaline can also be titrated to a target mean pressure: the dose it takes tells you how much the vessels have lost, and a pressure met this way says nothing about the flow.",
+        "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow. A bleed that goes on flows in proportion to the arterial pressure until it is stopped, which is why trauma teams accept a lower pressure until surgery (permissive hypotension). Noradrenaline titrated to a target MAP (65 mmHg to start with in septic shock) shows the vasopressor requirement, which vasopressin and hydrocortisone lower; a target met with a vasopressor in an empty circulation leaves the output, and the lactate, where they were.",
+        "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Ongoing haemorrhage is a fixed hole: q = q₀·MAP/93 (capped at 1.3·q₀) until it is stopped, so raising the pressure before control raises the loss and dilutes the haemoglobin (Bickell et al. 1994; the European trauma guideline, Rossaint et al. 2023, targets a systolic of 80–90 mmHg until the bleeding is controlled, without brain injury). Coagulopathy and clot disruption, the larger harms of fluid in the bleeding patient, are not modelled. Titration: every 5 min the noradrenaline rate moves by 0.01 µg/kg/min per mmHg of error (0.02–0.05 a step, a dead band up to 5 mmHg above the target, a ceiling of 1 µg/kg/min), against the previous minute's MAP; SEPSISPAM (Asfar et al. 2014) found no benefit from 80–85 over 65–70 mmHg, and the 65 trial (Lamontagne et al. 2020) no harm from 60–65 in people over 65. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
       }
     },
     "test": {
@@ -1090,6 +1091,58 @@ canvas.trace{ display:block; width:100%; }
       "leadsTo": []
     },
     {
+      "id": "shock-bleed-pressor",
+      "scenario": "bleed-pressor",
+      "title": "A pressure target met in a bleed",
+      "background": [
+        "fail",
+        "model"
+      ],
+      "setting": {
+        "ms": "A young woman has lost about half her blood in a crash. There is no blood to give her yet, so from half an hour the team starts a drip of a drug that tightens the blood vessels, and turns it up whenever her pressure falls below the target.",
+        "hs": "A 30-year-old has lost about 2.5 L of blood. From 30 minutes, with no blood or fluid, she is given noradrenaline, turned up and down to keep her mean pressure at 65 mmHg.",
+        "college": "Class IV haemorrhage (2.5 L in 15 min). From 30 min, noradrenaline only, titrated to a MAP of 65 mmHg; no volume and no haemorrhage control.",
+        "phd": "Class IV haemorrhage treated with a vasopressor titrated to a MAP of 65 mmHg and no volume replacement."
+      },
+      "ask": "Her pressure reaches the target. What happens to the blood her heart pumps, and to her lactate, over six hours?",
+      "hypotheses": [
+        {
+          "id": "rescued",
+          "text": "Both recover: with the pressure back at 65, blood reaches the organs again and the lactate falls",
+          "reconcile": "Pressure is flow times resistance. Noradrenaline raises the resistance, so the pressure rises with hardly any more flow, and the cells stay short of oxygen."
+        },
+        {
+          "id": "same",
+          "text": "The output stays about as low as with no drug and the lactate climbs almost as high: the pressure is met, the flow is not",
+          "reconcile": "Correct: the output stays between 2 and 3 L/min and the lactate climbs past 20 mmol/L, close to the untreated run. The pulse even slows, because the body's pressure sensors now read a pressure that looks safe."
+        },
+        {
+          "id": "worse",
+          "text": "Both get much worse than with no treatment, because the narrowed vessels cut off the flow",
+          "reconcile": "In this model the flow is set by how full the veins are, so narrowing the small arteries costs little output; it does not help either. In patients, high doses in an empty circulation can starve the gut and skin of blood, which the model leaves out."
+        }
+      ],
+      "correct": "same",
+      "watch": [
+        "map6",
+        "co6",
+        "lac6",
+        "nora6"
+      ],
+      "expect": {
+        "map6": "down",
+        "co6": "down",
+        "lac6": "up",
+        "nora6": "up"
+      },
+      "deeper": "In haemorrhage the problem is volume. The European trauma guideline (Rossaint et al. 2023) gives a vasopressor such as noradrenaline only for life-threatening hypotension, alongside fluid and blood, while the bleeding is being controlled. In septic shock, where the vessels themselves have lost their tone, noradrenaline is the first drug, titrated to a mean pressure of 65 mmHg (Surviving Sepsis Campaign 2021). A pressure met with a vasopressor can hide an empty circulation, so whether it is enough is judged on flow: the lactate and how fast it clears, the urine, capillary refill and the mind. The page's noradrenaline also tightens the veins (at most 10% of the unstressed volume), which is why it lifts the output a little; gut and skin ischaemia from high doses are not modelled.",
+      "sources": [
+        "rossaint2023",
+        "guyton14"
+      ],
+      "leadsTo": []
+    },
+    {
       "id": "shock-saline-cardiogenic",
       "scenario": "cardiogenic-saline",
       "title": "A litre of fluid for a weak heart",
@@ -1351,6 +1404,12 @@ canvas.trace{ display:block; width:100%; }
         "college": "Hydrocortisone restores catecholamine responsiveness (adrenergic receptor expression, less iNOS) over hours: MAP {map6} against {mapNoHc} mmHg at 6 h. Surviving Sepsis 2021 suggests 200 mg/day when noradrenaline ≥ 0.25 µg/kg/min has run for 4 h; shock resolved faster in ADRENAL (2018), with lower mortality only with fludrocortisone in APROCCHSS (2018).",
         "phd": "Effect H = 1 − e^(−t/120 min) from the start of treatment ({hcAt}% at 4 h, a model choice): it restores half the reflex vasoconstriction that sepsis removes and raises noradrenaline's SVR effect by 0.5·H·r. MAP {map6} against {mapNoHc} mmHg at 6 h."
       },
+      "titr": {
+        "ms": "Noradrenaline is turned up and down to keep the pressure near {target} mmHg. By six hours the drip runs at {nora6} µg/kg/min (the most was {noramax}). The pressure is {map6} mmHg, but the heart pumps {co6} L/min: narrowing the vessels raises the pressure, not the flow.",
+        "hs": "Noradrenaline titrated to a mean pressure of {target} mmHg runs at {nora6} µg/kg/min at six hours (highest {noramax}): the dose it takes shows how hard the vessels must be squeezed to hold it. A pressure held this way does not mean the tissues get enough blood: the output is {co6} L/min and the lactate {lac6} mmol/L.",
+        "college": "Noradrenaline titrated to a MAP of {target} mmHg every 5 min: {nora6} µg/kg/min at 6 h (peak {noramax}). In distributive shock the vasopressor requirement tracks the loss of vascular tone, and falls with vasopressin, hydrocortisone and treating the cause. MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L.",
+        "phd": "Rate changed every 5 min by 0.01 µg/kg/min per mmHg below {target} (0.02–0.05 a step; down only above the target + 5; ceiling 1.0), with the drug level lagging the rate (τ = 5 min): {nora6} at 6 h, peak {noramax}. MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L."
+      },
       "reflex": {
         "ms": "The body's response to the loss of pressure is only {reflex}% of normal, so the pulse and the vessels hardly react and the pressure falls further.",
         "hs": "With the baroreflex at {reflex}% (a beta-blocker, an autonomic problem, or old age) the heart speeds up less and the vessels narrow less, so a bleed is less visible at first and then falls further.",
@@ -1535,6 +1594,34 @@ canvas.trace{ display:block; width:100%; }
         "hs": "Severe septic shock on fluid and noradrenaline at 0.3 µg/kg/min, with vasopressin and hydrocortisone added at an hour. Vasopressin works at once, hydrocortisone over hours. Raising noradrenaline instead adds little: it is near the top of its dose–response. Neither drug treats the infection.",
         "college": "Refractory septic shock: noradrenaline 0.3 µg/kg/min plus vasopressin 0.03 units/min and hydrocortisone 200 mg/day (Surviving Sepsis 2021). Compare the nadir MAP with each turned off, and with noradrenaline at 0.5 instead.",
         "phd": "Vasopressin: SVR × (1 + 0.35·r) without acidosis blunting; hydrocortisone: H rising with τ = 120 min, restoring half the lost reflex vasoconstriction and noradrenaline's effect × (1 + 0.5·H·r). No antibiotics, so the insult persists."
+      },
+      {
+        "id": "sepsis-target",
+        "name": "Septic shock: noradrenaline to a target",
+        "params": {
+          "type": "septic",
+          "sev": "100",
+          "fluid": "2000",
+          "titr": "1"
+        },
+        "ms": "A very ill man in septic shock gets fluid and noradrenaline from an hour, and the drip is turned up whenever his pressure falls below 65. Watch the dose climb as the infection opens his vessels, until it reaches the top. Then add vasopressin or hydrocortisone and see how much noradrenaline they save.",
+        "hs": "Severe septic shock with 2 L of fluid and noradrenaline titrated to a mean pressure of 65 mmHg from an hour: the dose climbs to 1 µg/kg/min by six hours and the pressure still sags. Add vasopressin or hydrocortisone to spare noradrenaline, or antibiotics to treat the cause.",
+        "college": "Noradrenaline titrated to a MAP of 65 mmHg in septic shock without antibiotics: the requirement rises with the septic insult and the ongoing leak to the 1 µg/kg/min ceiling (refractory shock). Vasopressin or hydrocortisone roughly halves the dose at 6 h.",
+        "phd": "Rate +0.01 µg/kg/min per mmHg below 65 every 5 min (0.02–0.05 a step, ceiling 1.0); the requirement follows the septic insult (τ = 60 min), the leak (5 mL/min) and the acidosis term, and reaches the ceiling by six hours."
+      },
+      {
+        "id": "bleed-pressor",
+        "name": "A bleed given noradrenaline instead of blood",
+        "params": {
+          "type": "bleed",
+          "sev": "100",
+          "tstart": "30",
+          "titr": "1"
+        },
+        "ms": "A woman loses two and a half litres of blood. Instead of blood, from half an hour she gets a drug that narrows the vessels, turned up to keep her pressure at 65. Her pressure looks better. Do her tissues get more oxygen?",
+        "hs": "A 2.5 L haemorrhage treated from 30 minutes with noradrenaline titrated to a mean pressure of 65 mmHg and nothing else: the target is met, but the output stays between 2 and 3 L/min and the lactate keeps climbing. Try red cells instead.",
+        "college": "A vasopressor in place of volume in class IV haemorrhage: MAP held at the target, CO barely changed, a lactate nearly as high as untreated, and a slower pulse that hides the deficit. Red cells and haemorrhage control restore the flow.",
+        "phd": "With the stressed volume depleted, raising SVR raises MAP but hardly CO (noradrenaline's venoconstriction, at most 10% of Vu, recruits little), and the baroreflex unloads so the heart rate falls. Rossaint et al. 2023 reserve vasopressors for life-threatening hypotension alongside volume."
       },
       {
         "id": "tamponade",
@@ -1789,6 +1876,15 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "noradrenaline",
    "norepinephrine"
+  ]
+ },
+ "titrate": {
+  "def": "To adjust a drug's dose step by step to reach a target, such as turning a noradrenaline drip up or down to hold a chosen blood pressure.",
+  "match": [
+   "titrate",
+   "titrated",
+   "titrating",
+   "titration"
   ]
  },
  "adrenaline": {
@@ -3973,7 +4069,7 @@ function solveHeart(vs, c, svr, pext = 0){
 
 const CS = .4, VS = .8, UV = .12;   /* contractility, resistance and unstressed-volume gains at full drive */
 const GAIN = 1.3, SET = 93;
-const DEF = { type: "none", cause: "tamp", src: "lung", abx: 360, drain: 360, sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0, plr: 0, plrt: 30, avp: 0, hc: 0 };
+const DEF = { type: "none", cause: "tamp", src: "lung", abx: 360, drain: 360, sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0, plr: 0, plrt: 30, avp: 0, hc: 0, titr: 0, target: 65 };
 /* the three obstructions: external pressure at full severity (mmHg), loss of pump function, fall in SaO₂, onset τ (min) */
 const OBS = {
   tamp: { pext: 10, c: 0, sat: 0, tau: 10, relief: 3, rest: 0 },
@@ -4040,6 +4136,20 @@ const CURE = { tau: 360, abxOnly: .6, drainOnly: .6 };
    hydrocortisone 200 mg a day when noradrenaline of 0.25 µg/kg/min or more has run for at least 4 hours
    (Surviving Sepsis Campaign 2021). */
 const ADJ = { avp: .35, hcTau: 120, hcVaso: .5, hcNora: .5 };
+/* NORADRENALINE TITRATED TO A TARGET PRESSURE (titr = 1, target in mmHg), as a nurse at the bedside does it.
+   From the start of treatment the pump rate is reviewed every TITR.every minutes against the mean pressure the
+   minute before: below the target it goes up by TITR.gain µg/kg/min per mmHg short, at least TITR.minStep and at
+   most TITR.maxStep a time; more than TITR.band mmHg above the target it comes down by the same rule; in between it
+   is left alone. It never exceeds TITR.max. The drug in the blood follows the pump rate with the same 5 min time
+   constant as a fixed dose (a half-life of about 2–3 min, so a new rate settles within 5–10 min). The steps of
+   0.02–0.05 µg/kg/min every 5 min are typical of ICU titration protocols, which vary between units (a model choice).
+   1 µg/kg/min is used as the ceiling: doses above it are rare and mark refractory shock.
+   Targets: a mean pressure of 65 mmHg to start with in septic shock (Surviving Sepsis Campaign 2021); 80–85 did
+   not lower mortality and brought more atrial fibrillation (SEPSISPAM, Asfar et al. 2014, NEJM), and 60–65 did
+   no harm in people over 65 (65 trial, Lamontagne et al. 2020, JAMA). In bleeding after injury a vasopressor is
+   added only when fluid fails to hold the lower target (Rossaint et al. 2023). Raising the pressure this way
+   narrows the vessels around the blood there is; it does not add flow, which is the point the page makes. */
+const TITR = { every: 5, gain: .01, minStep: .02, maxStep: .05, band: 5, max: 1 };
 function cureTarget(P, t){
   const abx = P.abx < 360 && t >= P.abx, drained = P.src === "abdo" && P.drain < 360 && t >= P.drain;
   if (P.src !== "abdo") return abx ? 0 : 1;
@@ -4051,6 +4161,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 function run(P, minutes = 360){
   const sev = P.sev / 100, T = P.type, rg = P.reflex / 100;
+  let Nset = 0, Nd = 0;   /* titration: the pump rate and the drug in the blood, µg/kg/min */
   let K = 1, S = 0, L = 1.0, Vlost = 0, Vleak = 0, Rf = 0, Cr = 0, Cinf = 0, Bl = 0, RCM = 2100, Ad = 0, N = 0, mapPrev = SET;
   const lostTot = T === "bleed" ? 2500 * sev : 0;          // mL lost in the first 15 min (a 100% setting is 2 L, class III-IV)
   const out = [];
@@ -4089,7 +4200,16 @@ function run(P, minutes = 360){
     if (T === "ana"){ const r = ramp(t, 3) * sev * Math.exp(-t / 120); svrF = 1 - .75 * r; vuF = 1 + .25 * r; cF = 1 - .2 * r; vaso = 1 - .3 * r; }
     const acid = clamp((L - 4) / 10), resp = 1 - .6 * acid;
     // treatments
-    const nd = P.nora * ramp(Math.max(0, tt), 5) * (on ? 1 : 0), id = P.ino * ramp(Math.max(0, tt), 5) * (on ? 1 : 0);
+    if (P.titr && on){
+      if (tt % TITR.every === 0){
+        const err = P.target - mapPrev;
+        if (err > 0) Nset = Math.min(TITR.max, Nset + clamp(TITR.gain * err, TITR.minStep, TITR.maxStep));
+        else if (-err > TITR.band) Nset = Math.max(0, Nset - clamp(TITR.gain * (-err - TITR.band), TITR.minStep, TITR.maxStep));
+        Nset = Math.round(Nset * 100) / 100;
+      }
+      Nd += (Nset - Nd) * (1 - Math.exp(-1 / 5));
+    }
+    const nd = P.titr ? Nd : P.nora * ramp(Math.max(0, tt), 5) * (on ? 1 : 0), id = P.ino * ramp(Math.max(0, tt), 5) * (on ? 1 : 0);
     svrF *= 1 + .9 * sat(nd, .2) * resp * (1 + ADJ.hcNora * hcE * sepR) - .1 * sat(id, 5);
     vuF *= 1 - .1 * sat(nd, .2) * resp;
     cF *= (1 + .2 * sat(nd, .2) * resp) * (1 + .8 * sat(id, 5) * resp);
@@ -4115,7 +4235,7 @@ function run(P, minutes = 360){
     const prod = .9 + 8 * a + .6 * S + (T === "septic" ? .5 * sepR : 0);
     const lf = clamp(cur.co / 4, .2, 1) * (1 - .6 * acid);
     out.push({ t, vs: cur.vs, vu: cur.vu, map: cur.map, co: cur.co, rap: cur.rap, svr: cur.svr, hr, sv, sbp, dbp, Hb, hct, DO2, L, S, vb: Vb, a,
-      uo: 60 * clamp((cur.map - 50) / 30), lost: Vlost, q, er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob, K, hcE });
+      uo: 60 * clamp((cur.map - 50) / 30), lost: Vlost, q, er: SH.VO2 / Math.max(DO2, 1), msfp: cur.msfp, c: cur.c, si: hr / Math.max(sbp, 1), pext, sat: sao2, ob, K, hcE, nd, nset: P.titr ? Nset : on ? P.nora : 0 });
     L = Math.max(.5, L + (prod - .9 * L * lf) / 35);
     mapPrev = cur.map;
     if (T === "septic") K += (cureTarget(P, t) - K) * (1 - Math.exp(-1 / CURE.tau));
@@ -4197,7 +4317,8 @@ const Sim = {};
 function summarise(o){
   const mx = k => Math.max(...o.map(x => x[k])), mn = k => Math.min(...o.map(x => x[k]));
   return { map30: o[30].map, hr30: o[30].hr, co30: o[30].co, cvp30: o[30].rap, svr30: o[30].svr, hb30: o[30].Hb, si30: o[30].si, sat30: o[30].sat * 100,
-    map6: o[MIN].map, co6: o[MIN].co, lost6: o[MIN].lost / 1000, lac6: o[MIN].L, uo6: o[MIN].uo, hb6: o[MIN].Hb, lacmax: mx("L"), cvpmax: mx("rap"), mapmin: mn("map"), hrmax: mx("hr") };
+    map6: o[MIN].map, co6: o[MIN].co, lost6: o[MIN].lost / 1000, lac6: o[MIN].L, uo6: o[MIN].uo, hb6: o[MIN].Hb, lacmax: mx("L"), cvpmax: mx("rap"), mapmin: mn("map"), hrmax: mx("hr"),
+    nora6: o[MIN].nset, noramax: mx("nset"), nora25: o.filter(x => x.nset >= .25).length / 60 };
 }
 function recompute(){
   Sim.run = run(P); Sim.s = summarise(Sim.run);
@@ -4226,11 +4347,12 @@ const SLIDERS = [
   ["fluid", "sTreat", "Saline into a vein", 0, 4000, 250, ["none", "4 L"], v => v ? (v / 1000).toFixed(2).replace(/0$/, "") + " L over 30 min" : "none"],
   ["blood", "sTreat", "Red cell units", 0, 6, 1, ["none", "6"], v => v ? v + " × 300 mL" : "none"],
   ["nora", "sTreat", "Noradrenaline", 0, .5, .05, ["none", "0.5"], v => v ? f2(v) + " µg/kg/min" : "none"],
+  ["target", "sTreat", "Target mean pressure", 55, 85, 5, ["55", "85 mmHg"], v => v + " mmHg"],
   ["ino", "sTreat", "Dobutamine (an inotrope)", 0, 10, 1, ["none", "10"], v => v ? v + " µg/kg/min" : "none"],
   ["adr", "sTreat", "Adrenaline into the thigh", 0, 4, 1, ["none", "4"], v => v ? v + (v === 1 ? " dose" : " doses, 5 min apart") : "none"],
   ["plrt", "tSliders", "Raise them at", 0, 360, 5, ["0 min", "6 h"], v => v + " min"]
 ];
-let typeSeg, causeSeg, srcSeg, reliefSeg, legsSeg, avpSeg, hcSeg;
+let typeSeg, causeSeg, srcSeg, reliefSeg, legsSeg, avpSeg, hcSeg, titrSeg;
 function buildControls(){
   typeSeg = O.choice($("#sType"), { label: "The kind of shock", options: [["none", "Healthy", "None"], ["bleed", "Bleeding", "Bleed"], ["cardio", "Failing pump", "Pump"], ["septic", "Sepsis", "Sepsis"], ["ana", "Allergy", "Allergy"], ["obstr", "Obstruction", "Block"]],
     value: P.type, onChange: v => { P.type = v; changed(); } });
@@ -4244,6 +4366,8 @@ function buildControls(){
     value: String(P.avp), onChange: v => { P.avp = +v; changed(); } });
   hcSeg = O.choice($("#sHc"), { label: "Hydrocortisone", options: [["0", "Not given", "No"], ["1", "Add it", "Yes"]],
     value: String(P.hc), onChange: v => { P.hc = +v; changed(); } });
+  titrSeg = O.choice($("#sTitr"), { label: "Noradrenaline", options: [["0", "A fixed dose", "Fixed"], ["1", "Titrate it to a target pressure", "To a target"]],
+    value: String(P.titr), onChange: v => { P.titr = +v; changed(); } });
   legsSeg = O.choice($("#tLegs"), { label: "Raise the legs", options: [["0", "Not yet", "No"], ["1", "Raise them", "Yes"]],
     value: String(P.plr), onChange: v => { P.plr = +v; changed(); } });
   for (const [k, host, label, min, max, step, ends, out] of SLIDERS){
@@ -4251,6 +4375,7 @@ function buildControls(){
     S[k] = node; OUT[k] = out;
     node.addEventListener("input", () => { P[k] = Math.round(+node.value * 1000) / 1000; changed(); });
   }
+  S.nora.closest(".sl").before($("#sTitrLine"));   /* the fixed dose or a target, just above the noradrenaline controls */
 }
 function syncUI(){
   for (const k of Object.keys(S)){ S[k].value = P[k]; $("#sl-" + k + "-o").textContent = OUT[k](P[k]); }
@@ -4260,7 +4385,8 @@ function syncUI(){
   S.abx.closest(".sl").hidden = P.type !== "septic";
   S.drain.closest(".sl").hidden = !(P.type === "septic" && P.src === "abdo");
   $("#sSrcLine").hidden = $("#sAvpLine").hidden = $("#sHcLine").hidden = P.type !== "septic";
-  avpSeg.set(String(P.avp)); hcSeg.set(String(P.hc));
+  avpSeg.set(String(P.avp)); hcSeg.set(String(P.hc)); titrSeg.set(String(P.titr));
+  S.nora.closest(".sl").hidden = !!P.titr; S.target.closest(".sl").hidden = !P.titr;
   typeSeg.set(P.type); causeSeg.set(P.cause); srcSeg.set(P.src); reliefSeg.set(String(P.relieve)); legsSeg.set(String(P.plr));
   S.plrt.closest(".sl").hidden = !P.plr;
   $("#sCauseLine").hidden = $("#sReliefLine").hidden = P.type !== "obstr";
@@ -4351,16 +4477,21 @@ const dirty = () => { sC.dirty = gC.dirty = cC.dirty = tC.dirty = true; };
 const XT = { min: 0, max: MIN, ticks: [0, 60, 120, 180, 240, 300, 360], fmt: t => t === 360 ? "6 h" : t % 60 === 0 ? (t / 60) + " h" : t + "", label: "time after the start" };
 const series = (o, k, col, w = 2.4, dash, alpha) => ({ pts: o.map(x => [x.t, x[k]]), col, w, dash, alpha });
 function drawMain(){
-  const m = minuteAt(), treat = P.fluid || P.blood || P.nora || P.ino || P.adr;
+  const m = minuteAt(), treat = P.fluid || P.blood || P.nora || P.titr || P.ino || P.adr;
+  const tgt = P.titr ? [{ y: P.target, col: "--map", label: `target ${P.target}`, dash: [6, 3] }] : [];
+  /* with noradrenaline titrated, a fourth panel shows the rate the pump is set to */
+  const dose = P.titr ? [{ h: .6, min: 0, max: 1, unit: "Noradrenaline (µg/kg/min)", ticks: [0, .5, 1],
+    series: [series(Sim.run, "nset", "--septic", 2)], dots: [h => ({ y: Sim.run[h].nset, col: "--septic" })] }] : [];
   chart(sC, { x: XT, head: m,
     mark: treat ? { x: P.tstart, label: "treatment" } : null, marks: P.plr ? [{ x: P.plrt, label: "legs raised", col: "--vr" }] : [],
     panels: [
-      { h: 1.2, min: 0, max: 140, unit: "Mean arterial pressure (mmHg)", ticks: [0, 40, 80, 120], lines: [{ y: 65, col: "--warn", label: "65", dash: [2, 4] }],
+      { h: 1.2, min: 0, max: 140, unit: "Mean arterial pressure (mmHg)", ticks: [0, 40, 80, 120], lines: P.titr ? tgt : [{ y: 65, col: "--warn", label: "65", dash: [2, 4] }],
         series: [series(REF, "map", "--muted", 1.6, [5, 4], .8), series(Sim.run, "map", "--map")], dots: [h => ({ y: Sim.run[h].map, col: "--map" })] },
       { h: 1, min: 0, max: 10, unit: "Cardiac output (L/min)", ticks: [0, 2, 4, 6, 8, 10],
         series: [series(REF, "co", "--muted", 1.6, [5, 4], .8), series(Sim.run, "co", "--co")], dots: [h => ({ y: Sim.run[h].co, col: "--co" })] },
       { h: 1, min: 0, max: 16, unit: "Lactate (mmol/L)", ticks: [0, 4, 8, 12, 16], lines: [{ y: 2, col: "--warn", label: "2", dash: [2, 4] }],
-        series: [series(REF, "L", "--muted", 1.6, [5, 4], .8), series(Sim.run, "L", "--lac")], dots: [h => ({ y: Sim.run[h].L, col: "--lac" })] }
+        series: [series(REF, "L", "--muted", 1.6, [5, 4], .8), series(Sim.run, "L", "--lac")], dots: [h => ({ y: Sim.run[h].L, col: "--lac" })] },
+      ...dose
     ] });
   sC.dirty = false;
 }
@@ -4456,7 +4587,7 @@ window.__extremes = extremes;
    READOUTS AND MESSAGES
    ========================================================================= */
 readouts("#sRO30", [["map30", "Mean pressure"], ["hr30", "Heart rate"], ["co30", "Cardiac output"], ["cvp30", "Central venous pressure"], ["svr30", "Resistance"], ["hb30", "Haemoglobin"], ["sat30", "Oxygen saturation"]]);
-readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"], ["lost6", "Blood lost"], ["hb6", "Haemoglobin"]]);
+readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"], ["lost6", "Blood lost"], ["hb6", "Haemoglobin"], ["nora6", "Noradrenaline"]]);
 readouts("#tRO", [["plrco0", "Output before"], ["plrco1", "Output, legs raised"], ["plrpct", "Change in output"], ["plrrap", "Rise in venous pressure"]]);
 function renderLegs(){
   const g = Sim.leg, h = Sim.legRef, D = O.delta, sg = x => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0);
@@ -4478,6 +4609,7 @@ function renderRO(){
   ro("map6", f0(s.map6), "mmHg", D(s.map6, r.map6)); ro("co6", f1(s.co6), "L/min", D(s.co6, r.co6, 1)); ro("lac6", f1(s.lac6), "mmol/L", D(s.lac6, r.lac6, 1));
   ro("lacmax", f1(s.lacmax), "mmol/L", D(s.lacmax, r.lacmax, 1)); ro("cvpmax", f1(s.cvpmax), "mmHg", D(s.cvpmax, r.cvpmax, 1)); ro("uo6", f0(s.uo6), "mL/h", D(s.uo6, r.uo6));
   ro("lost6", f2(s.lost6), "L", D(s.lost6, r.lost6, 2)); ro("hb6", f0(s.hb6), "g/L", D(s.hb6, r.hb6));
+  ro("nora6", s.nora6 ? f2(s.nora6) : "none", s.nora6 ? "µg/kg/min" : "", s.nora6 ? D(s.nora6, r.nora6, 2) : "");
   const sub = (k, d = 0) => O.changed() ? `healthy ${r[k].toFixed(d)}` : "";
   O.setStat("map30", f0(s.map30), sub("map30")); O.setStat("co30", f1(s.co30), sub("co30", 1)); O.setStat("lac6", f1(s.lac6), sub("lac6", 1)); O.setStat("uo6", f0(s.uo6), sub("uo6"));
 }
@@ -4511,9 +4643,28 @@ function adjVars(){
 }
 function adjMsg(){
   const a = adjRuns(), out = []; if (!a) return out;
-  if (!P.nora) out.push(`<div class="alert"><b>No noradrenaline</b>Vasopressin and hydrocortisone are added to noradrenaline, not used instead of it: noradrenaline is the first vasopressor in septic shock (Surviving Sepsis Campaign 2021).</div>`);
-  if (P.avp) out.push(`<div class="alert ok"><b>Vasopressin added</b>Mean pressure ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noA.map6)} without it${Math.abs(a.s.mapmin - a.s.map6) >= 2 ? ` (lowest ${f0(a.s.mapmin)} against ${f0(a.noA.mapmin)})` : ""}, and the pulse slows as the body's own drive eases. It works through its own receptor, so the acid that blunts noradrenaline does not blunt it, and in sepsis the body's own vasopressin runs low. ${P.nora ? `Raising noradrenaline to 0.50 µg/kg/min instead would give ${f0(a.more.map6)} mmHg at six hours: near the top of its dose–response, more adds little.` : ""}</div>`);
-  if (P.hc) out.push(`<div class="alert ok"><b>Hydrocortisone added</b>It works over hours, by restoring the vessels' response to noradrenaline and to the body's own drive: ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noH.map6)} without it. Shock reverses about a day sooner in trials; it does not treat the infection.</div>`);
+  /* with noradrenaline titrated, what each adds shows as noradrenaline spared */
+  const spare = no => P.titr ? ` Titrated to ${P.target} mmHg, noradrenaline runs at ${f2(a.s.nora6)} µg/kg/min at six hours against ${f2(no.nora6)} without it: it spares noradrenaline.` : "";
+  if (!P.nora && !P.titr) out.push(`<div class="alert"><b>No noradrenaline</b>Vasopressin and hydrocortisone are added to noradrenaline, not used instead of it: noradrenaline is the first vasopressor in septic shock (Surviving Sepsis Campaign 2021).</div>`);
+  if (P.avp) out.push(`<div class="alert ok"><b>Vasopressin added</b>Mean pressure ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noA.map6)} without it${Math.abs(a.s.mapmin - a.s.map6) >= 2 ? ` (lowest ${f0(a.s.mapmin)} against ${f0(a.noA.mapmin)})` : ""}, and the pulse slows as the body's own drive eases. It works through its own receptor, so the acid that blunts noradrenaline does not blunt it, and in sepsis the body's own vasopressin runs low.${spare(a.noA)} ${P.nora && !P.titr ? `Raising noradrenaline to 0.50 µg/kg/min instead would give ${f0(a.more.map6)} mmHg at six hours: near the top of its dose–response, more adds little.` : ""}</div>`);
+  if (P.hc) out.push(`<div class="alert ok"><b>Hydrocortisone added</b>It works over hours, by restoring the vessels' response to noradrenaline and to the body's own drive: ${f0(a.s.map6)} mmHg at six hours against ${f0(a.noH.map6)} without it.${spare(a.noH)} Shock reverses about a day sooner in trials; it does not treat the infection.</div>`);
+  return out;
+}
+/* noradrenaline titrated to a target: the dose it took, what it cannot do, and what the guidance adds */
+function titrMsg(s){
+  if (!P.titr || P.type === "none") return [];
+  const out = [];
+  if (!s.noramax) out.push(`<div class="alert"><b>Titrated to ${P.target} mmHg: none needed</b>The pressure stayed above the target from the start of treatment, so the drip was never turned on.</div>`);
+  else out.push(`<div class="alert"><b>Titrated to ${P.target} mmHg: ${f2(s.nora6)} µg/kg/min at six hours</b>The rate was reviewed every 5 minutes, turned up while the mean pressure was below the target and down once it was well above it (highest ${f2(s.noramax)}).${["septic", "ana"].includes(P.type) ? " The dose it takes measures how much tone the vessels have lost." : ""}</div>`);
+  if (s.noramax >= TITR.max && s.map6 < P.target - 3) out.push(`<div class="alert warn"><b>Refractory: the target is not met at ${f2(TITR.max)} µg/kg/min</b>More noradrenaline adds little at the top of its dose–response, and acid in the blood blunts it further. ${P.type === "septic" ? "In septic shock vasopressin and hydrocortisone are added, fluid replaces the leak, and only antibiotics and source control treat the cause." : "Treating the cause matters more than the drip."}</div>`);
+  if (s.noramax && ["bleed", "ana", "obstr"].includes(P.type)){
+    const none = summarise(run({ ...P, titr: 0, nora: 0 }));
+    out.push(`<div class="alert warn"><b>A pressure, not a flow</b>Noradrenaline holds the pressure by narrowing the vessels around ${P.type === "obstr" ? "a heart that cannot fill" : "too little blood"}: at six hours the output is ${f1(s.co6)} L/min and the lactate ${f1(s.lac6)} mmol/L, against ${f1(none.co6)} and ${f1(none.lac6)} without it, and the pulse slows as the body's own alarm is quietened. ${P.type === "bleed" ? "Blood, and stopping the bleeding, raise the flow." : P.type === "obstr" ? "Relieving the obstruction raises the flow." : "Adrenaline treats the cause."}</div>`);
+  }
+  if (P.type === "septic" && s.nora25 >= 4 && !P.hc) out.push(`<div class="alert"><b>${f1(s.nora25)} hours at 0.25 µg/kg/min or more</b>Surviving Sepsis (2021) suggests hydrocortisone once noradrenaline of 0.25 or more has run for 4 hours${P.avp ? "" : ", and adding vasopressin rather than raising noradrenaline further"}.</div>`);
+  else if (P.type === "septic" && s.noramax >= .25 && !P.avp) out.push(`<div class="alert"><b>Noradrenaline at ${f2(s.noramax)} µg/kg/min</b>From 0.25–0.5 µg/kg/min, Surviving Sepsis (2021) suggests adding vasopressin rather than raising noradrenaline further.</div>`);
+  if (P.target >= 80) out.push(`<div class="alert"><b>A high target: ${P.target} mmHg</b>${P.type === "bleed" ? "Until the bleeding is stopped, trauma teams aim lower (permissive hypotension), since a higher pressure makes a wound bleed faster." : "In septic shock a target of 80–85 mmHg did no better than 65–70 and brought more atrial fibrillation (SEPSISPAM, 2014), though fewer people with long-standing high blood pressure needed dialysis."}</div>`);
+  else if (P.target <= 60) out.push(`<div class="alert"><b>A low target: ${P.target} mmHg</b>In people over 65 with vasodilatory shock, a target of 60–65 mmHg needed less noradrenaline and did no harm (the 65 trial, 2020). Watch the lactate and the urine, not the pressure alone.</div>`);
   return out;
 }
 function renderMsg(){
@@ -4523,6 +4674,7 @@ function renderMsg(){
     if (s.si30 >= 1) out.push(`<div class="alert warn"><b>Shock index ${f1(s.si30)} at 30 minutes</b>A heart rate above the systolic pressure (index above 1) marks serious shock; below 0.7 is normal.</div>`);
     if (P.type === "obstr" && s.cvp30 > 3) out.push(`<div class="alert warn"><b>Full neck veins, ${P.cause === "pe" ? "a strained right heart" : "a healthy heart muscle"}</b>The venous pressure is ${f1(s.cvp30)} mmHg at 30 minutes, high like a failing pump. ${P.relieve ? "Relieving the obstruction treats the cause." : "Only relieving the obstruction treats the cause: fluid and drugs buy time."}</div>`);
     if (P.type === "septic") out.push(...sepsisMsg(s), ...adjMsg());
+    out.push(...titrMsg(s));
     if (ongoing()){
       if (P.stop >= MIN) out.push(`<div class="alert warn"><b>The bleeding never stops: ${f1(s.lost6)} L lost by six hours</b>Fluid, blood and drugs buy time; only stopping the bleeding treats the cause.</div>`);
       const fluidFirst = P.fluid && P.tstart < P.stop;
@@ -4547,25 +4699,26 @@ const LABEL = {
   abx: () => P.abx >= MIN ? "No antibiotics" : `Antibiotics at ${P.abx} min`, drain: () => P.drain >= MIN ? "Source not drained" : `Source drained at ${P.drain} min`, relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), ongo: () => `Bleeding goes on: ${P.ongo} mL/min`, stop: () => P.stop >= MIN ? "Bleeding not stopped" : `Bleeding stopped at ${P.stop} min`, reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
   fluid: () => P.fluid ? `${(P.fluid / 1000).toFixed(2).replace(/0$/, "")} L of saline` : "No saline", blood: () => P.blood ? `${P.blood} red cell unit${P.blood > 1 ? "s" : ""}` : "No red cells",
   nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline",
+  titr: () => P.titr ? "Noradrenaline titrated to a target" : "Noradrenaline at a fixed dose", target: () => `Target mean pressure ${P.target} mmHg`,
   avp: () => P.avp ? "Vasopressin 0.03 units/min" : "No vasopressin", hc: () => P.hc ? "Hydrocortisone 200 mg a day" : "No hydrocortisone",
   plr: () => P.plr ? "Legs raised" : "Legs down", plrt: () => `Legs raised at ${P.plrt} min`
 };
-const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve", "stop", "abx", "drain", "avp", "hc"];
+const TREAT = ["tstart", "fluid", "blood", "nora", "titr", "target", "ino", "adr", "relieve", "stop", "abx", "drain", "avp", "hc"];
 const isChanged = k => P[k] !== DEFAULTS[k];
 function ongoing(){ return P.type === "bleed" && P.ongo > 0; }
-const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve")) || (P.type === "septic" && ["avp", "hc"].some(isChanged));
+const anyTreat = () => ["fluid", "blood", "nora", "titr", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve")) || (P.type === "septic" && ["avp", "hc"].some(isChanged));
 function noteVars(){
   const s = Sim.s, g = Sim.leg, yes = g.pct >= PLR_CUT;
   return { plrt: P.plrt, co0: f1(g.co0), co1: f1(g.co1), rap0: f1(g.rap0), rap1: f1(g.rap1), plrpct: (g.pct >= 0 ? "+" : "") + f0(g.pct), plrup: f0(Math.max(0, g.pct)),
     verdict: yes ? "A rise of 10% or more: fluid responsive." : "Under 10%: not fluid responsive.",
     verdictMs: yes ? "That is more than a tenth, so fluid would probably help." : "That is less than a tenth, so more fluid would not help much.",
     lost6: f1(s.lost6), hb6: f0(s.hb6), ongo: P.ongo, stopTxt: P.stop >= MIN ? "never stopped" : `stopped at ${P.stop} minutes`, vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax),
-    ...adjVars(), abx: P.abx, drain: P.drain, K6: f0(100 * Sim.run[MIN].K), where: P.src === "abdo" ? "a leak from the bowel" : "a pneumonia" };
+    ...adjVars(), target: P.target, nora6: f2(s.nora6), noramax: f2(s.noramax), abx: P.abx, drain: P.drain, K6: f0(100 * Sim.run[MIN].K), where: P.src === "abdo" ? "a leak from the bowel" : "a pneumonia" };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing()) && (!["src", "abx", "avp", "hc"].includes(k) || P.type === "septic") && (k !== "drain" || (P.type === "septic" && P.src === "abdo")) && (k !== "plrt" || P.plr)).map(id => ({ id, section: id === "plr" || id === "plrt" ? "test" : "model", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing()) && (!["src", "abx", "avp", "hc"].includes(k) || P.type === "septic") && (k !== "drain" || (P.type === "septic" && P.src === "abdo")) && (k !== "plrt" || P.plr) && (k !== "target" || P.titr) && (k !== "nora" || !P.titr)).map(id => ({ id, section: id === "plr" || id === "plrt" ? "test" : "model", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -4579,7 +4732,8 @@ O.alter({
       if (P.type === "septic" && P.avp) N(["avp", "tstart"], "avp");
       if (P.type === "septic" && P.hc) N(["hc", "tstart"], "hc");
       if (P.type !== "none") N("reflex", "reflex");
-      if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "relieve", "tstart"], "treat");
+      if (anyTreat()) N(["fluid", "blood", "nora", "titr", "ino", "adr", "relieve", "tstart"], "treat");
+      if (P.titr && P.type !== "none") N(["titr", "target", "tstart"], "titr");
     }
     if (sec === "test" && P.plr){ N(["plr", "plrt"], "legs"); if (P.type !== "none") N(["type", "sev"], "legsShock"); }
     if (sec === "compare" && P.type !== "none") N("reflex", "reflex");
@@ -4595,7 +4749,7 @@ O.alter({
     if (Object.hasOwn(OBS, Q.get("cause") || "")) P.cause = Q.get("cause");
     if (["lung", "abdo"].includes(Q.get("src"))) P.src = Q.get("src");
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 1000) / 1000; };
-    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15); num("plr", 0, 1, 1); num("plrt", 0, 360, 5); num("abx", 0, 360, 15); num("drain", 0, 360, 15); num("avp", 0, 1, 1); num("hc", 0, 1, 1);
+    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15); num("plr", 0, 1, 1); num("plrt", 0, 360, 5); num("abx", 0, 360, 15); num("drain", 0, 360, 15); num("avp", 0, 1, 1); num("hc", 0, 1, 1); num("titr", 0, 1, 1); num("target", 55, 85, 5);
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
@@ -4604,8 +4758,8 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
    EXPORT DATA
    ========================================================================= */
 O.exportData(() => [{ name: P.type === "none" ? "Healthy circulation" : P.type === "obstr" ? `Obstructive shock (${CAUSE[P.cause].toLowerCase()})` : `${NAME[P.type]} shock`,
-  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Blood lost (L)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
-  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f2(o.lost / 1000), f1(REF[o.t].map), f2(REF[o.t].co)]) },
+  columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Blood lost (L)", "Noradrenaline (µg/kg/min)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
+  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f2(o.lost / 1000), f2(o.nset), f1(REF[o.t].map), f2(REF[o.t].co)]) },
   ...(P.plr ? [{ name: `Passive leg raise at ${P.plrt} min`, columns: ["", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Mean systemic filling pressure (mmHg)", "Healthy cardiac output (L/min)", "Healthy right atrial pressure (mmHg)"],
     rows: [["Before", f2(Sim.leg.co0), f1(Sim.leg.rap0), f1(Sim.leg.msfp0), f2(Sim.legRef.co0), f1(Sim.legRef.rap0)], ["Legs raised", f2(Sim.leg.co1), f1(Sim.leg.rap1), f1(Sim.leg.msfp1), f2(Sim.legRef.co1), f1(Sim.legRef.rap1)]] }] : [])]);
 O.exportLengths(() => [{ id: "run", label: "The six hours replayed", seconds: PLAY_S }]);
@@ -4616,7 +4770,7 @@ O.exportLengths(() => [{ id: "run", label: "The six hours replayed", seconds: PL
 function renderAll(){
   renderRO(); renderMsg(); renderLegs();
   putHTML($("#cTable"), compareTable());
-  $("#sLegend").innerHTML = legend([["--map", "Pressure"], ["--co", "Cardiac output"], ["--lac", "Lactate"], ["--muted", "Healthy", "dash"]]);
+  $("#sLegend").innerHTML = legend([["--map", "Pressure"], ["--co", "Cardiac output"], ["--lac", "Lactate"], ...(P.titr ? [["--septic", "Noradrenaline rate"]] : []), ["--muted", "Healthy", "dash"]]);
   $("#gLegend").innerHTML = legend([["--co", "What the heart pumps"], ["--vr", "What the veins return"], ["--muted", "Healthy", "dash"]]);
   $("#tLegend").innerHTML = legend([["--co", "What the heart pumps"], ["--vr", "What the veins return, legs raised"], ["--vr", "Before", "dash"], ["--muted", "Healthy, legs raised", "dash"]]);
   $("#cLegend").innerHTML = legend([...COLS.map(([c, n]) => [c, n]), ["--muted", "Healthy", "dash"]]);

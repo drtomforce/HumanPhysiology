@@ -18,6 +18,10 @@
        bowel that is not drained stalls, and draining it as well does better; vasopressin raises the pressure at
        once and slows the pulse, doing more than raising noradrenaline to 0.5, hydrocortisone works over hours,
        both together do best, and neither acts before treatment starts or outside sepsis;
+     - noradrenaline titrated to a target: none is given while the pressure is above it or before treatment starts;
+       in severe sepsis the pressure is held near the target while the dose climbs to the ceiling, and vasopressin
+       or hydrocortisone spares a good part of it; in a bleed the target is met but the output and lactate are
+       hardly better than with nothing, and the pulse slows; the choice and the target are one change each;
      - anaphylaxis: the pressure falls within minutes, the haemoglobin rises (plasma leaks), the venous
        pressure falls, and adrenaline given early does better than adrenaline given late;
      - obstruction: tamponade and a tension pneumothorax raise the central venous pressure and lower the output
@@ -115,6 +119,18 @@ for (const scheme of ["light", "dark"]){
   const ra = await sim({ ...R, avp: 1, hc: 1, tstart: 999 });
   ok(ra[360].map === (await sim({ ...R, tstart: 999 }))[360].map && (await sim({ type: "bleed", sev: 60, avp: 1, hc: 1 }))[360].map === (await sim({ type: "bleed", sev: 60 }))[360].map, "vasopressin and hydrocortisone wait for the treatment's start and change nothing outside sepsis");
 
+  /* noradrenaline titrated to a target pressure */
+  const nh = await sim({ titr: 1 }), NT = { type: "septic", sev: 100, fluid: 2000, titr: 1 };
+  ok(max(nh, "nset") === 0 && nh[360].map === h[360].map, "titrated in health: no noradrenaline is needed");
+  const nr = await sim(NT), nv = await sim({ ...NT, avp: 1 }), nhc = await sim({ ...NT, hc: 1 }), n80 = await sim({ ...NT, target: 80 });
+  ok(max(nr.slice(0, 60), "nset") === 0 && nr.slice(120, 241).every(x => x.map > 60 && x.map < 72), `severe sepsis, titrated to 65: none before treatment starts, MAP ${Math.round(min(nr.slice(120, 241), "map"))}–${Math.round(max(nr.slice(120, 241), "map"))} from 2 to 4 h`);
+  ok(nr[180].nset < nr[300].nset && max(nr, "nset") >= .99 && nr[360].map < 60, `the dose climbs (${nr[180].nset.toFixed(2)} at 3 h, ${nr[300].nset.toFixed(2)} at 5 h) to the ceiling, and the pressure sags at 6 h (${Math.round(nr[360].map)}): refractory`);
+  ok(nv[360].nset < nr[360].nset - .3 && nhc[360].nset < nr[360].nset - .3, `vasopressin (${nv[360].nset.toFixed(2)}) and hydrocortisone (${nhc[360].nset.toFixed(2)}) spare noradrenaline at 6 h (against ${nr[360].nset.toFixed(2)})`);
+  ok(n80[120].nset > nr[120].nset && n80[90].map > nr[90].map + 3, `a target of 80 takes more noradrenaline (${n80[120].nset.toFixed(2)} against ${nr[120].nset.toFixed(2)} at 2 h)`);
+  const pb = await sim({ type: "bleed", sev: 100, tstart: 30, titr: 1 }), pu = await sim({ type: "bleed", sev: 100, tstart: 999 }), pk = await sim({ type: "bleed", sev: 100, tstart: 30, blood: 4 });
+  ok(min(pb.slice(60), "map") > min(pu.slice(60), "map") + 8 && max(pb, "nset") > .1 && pb[360].hr < pu[360].hr, `a bleed on noradrenaline alone: lowest MAP ${Math.round(min(pb.slice(60), "map"))} against ${Math.round(min(pu.slice(60), "map"))}, and a slower pulse (${Math.round(pb[360].hr)} against ${Math.round(pu[360].hr)})`);
+  ok(pb[360].co < pu[360].co + .4 && pb[360].L > pu[360].L - 3 && pk[360].L < 2 && pk[360].co > 4, `…but output ${f(pb[360].co)} against ${f(pu[360].co)} and lactate ${f(pb[360].L)} against ${f(pu[360].L)}; red cells instead: ${f(pk[360].co)} L/min, lactate ${f(pk[360].L)}`);
+
   /* anaphylaxis */
   const a0 = await sim({ type: "ana", sev: 70, tstart: 999 }), a1 = await sim({ type: "ana", sev: 70, adr: 2, tstart: 5 }), a2 = await sim({ type: "ana", sev: 70, adr: 2, tstart: 60 });
   ok(a0[5].map < 65 && a0[30].Hb > 165 && a0[30].rap < 1, `anaphylaxis: MAP ${Math.round(a0[5].map)} at 5 min, Hb ${Math.round(a0[30].Hb)} up, CVP ${f(a0[30].rap)} low`);
@@ -185,7 +201,7 @@ for (const scheme of ["light", "dark"]){
   ok(!(await pg.$eval("#sl-drain", n => n.closest(".sl").hidden)) && /not drained/.test(await pg.$eval("#sMsg", n => n.innerText)) && /Antibiotics at 60 min/.test(await pg.$eval("#sMsg", n => n.innerText)), "a bowel leak shows its drain and warns it is not drained");
   await setRange("#sl-drain", 120); await pg.waitForTimeout(120);
   ok(await items() === ns + 3, `antibiotics, the source and the drain are one change each (${await items() - ns})`);
-  ok(/Infection treated/.test(await pg.evaluate(() => { __shock.setPlay(.9); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure shows the infection being treated");
+  ok(/Infection treated/.test(await pg.evaluate(() => { document.querySelector("#shockFig").scrollIntoView({ block: "center" }); __shock.setPlay(.9); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure shows the infection being treated");
   await setRange("#sl-abx", 360); await setRange("#sl-drain", 360); await pg.click('#sSrc [data-v="lung"]'); await pg.waitForTimeout(100);
   ok(await items() === ns, "clearing antibiotics, the source and the drain removes their changes");
   ok(!(await pg.$eval("#sAvpLine", n => n.hidden)) && !(await pg.$eval("#sHcLine", n => n.hidden)), "sepsis shows vasopressin and hydrocortisone");
@@ -194,6 +210,14 @@ for (const scheme of ["light", "dark"]){
   ok(await items() === ns + 2 && /Vasopressin added/.test(adjMsgTxt) && /Hydrocortisone added/.test(adjMsgTxt), `vasopressin and hydrocortisone are one change each (${await items() - ns}), with a message each`);
   await pg.click('#sAvp [data-v="0"]'); await pg.click('#sHc [data-v="0"]'); await pg.waitForTimeout(100);
   ok(await items() === ns, "turning them off removes their changes");
+  ok(await pg.$eval("#sl-target", n => n.closest(".sl").hidden) && !(await pg.$eval("#sl-nora", n => n.closest(".sl").hidden)), "a fixed dose shows the dose and hides the target");
+  const nt = await items(), hadDose = await pg.evaluate(() => __shock.P.nora > 0);
+  await pg.click('#sTitr [data-v="1"]'); await pg.waitForTimeout(120);
+  await setRange("#sl-target", 75); await pg.waitForTimeout(120);
+  ok(await items() === nt + 2 - (hadDose ? 1 : 0) && !(await pg.$eval("#sl-target", n => n.closest(".sl").hidden)) && await pg.$eval("#sl-nora", n => n.closest(".sl").hidden), `titrating to a target and the target are one change each, the fixed dose's set aside (${await items() - nt} net), and show the target slider`);
+  ok(/Titrated to 75 mmHg/.test(await pg.$eval("#sMsg", n => n.innerText)) && /µg\/kg\/min|none/.test(await pg.$eval('[data-ro="nora6"]', n => n.innerText)), "titrating shows its message and the dose at six hours");
+  await pg.click('#sTitr [data-v="0"]'); await setRange("#sl-target", 65); await pg.waitForTimeout(120);
+  ok(await items() === nt, "back to a fixed dose removes the changes");
   await pg.click('#sType [data-v="obstr"]'); await pg.waitForTimeout(120);
   ok(!(await pg.$eval("#sCauseLine", n => n.hidden)), "choosing an obstruction shows its cause");
   await pg.click('#sCause [data-v="pe"]'); await pg.waitForTimeout(120);

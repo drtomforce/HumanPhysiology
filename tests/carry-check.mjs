@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Headless check of "changes across pages" (Playwright + Chromium):
-     node tests/carry-check.mjs            every scenario that carries to another page
+     node tests/carry-check.mjs            every scenario that carries to another page (organ pages
+                                           and the explore pages built on the engine)
      node tests/carry-check.mjs liver      only scenarios on pages whose name contains "liver"
    A scenario's content may list carry:[{page, scenario | params, …levels}]. For each one it checks:
      - the target page exists, and a named target scenario exists there;
@@ -30,12 +31,15 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
 
+const EXPLORE = ["shock", "homeostasis"];   // engine pages in explore/, as in the engine's pageFile()
+const dir = id => EXPLORE.includes(id) ? "explore" : "organs";
+const rel = (from, to) => (dir(from) === dir(to) ? "" : `../${dir(to)}/`) + encodeURIComponent(to) + ".html";
 const content = id => {
-  const h = readFileSync(join(root, "organs", id + ".html"), "utf8");
+  const h = readFileSync(join(root, dir(id), id + ".html"), "utf8");
   const m = h.match(/<script type="application\/json" id="organ-content">([\s\S]*?)<\/script>/);
   return JSON.parse(m[1]);
 };
-const pages = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => f.slice(0, -5));
+const pages = [...readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => f.slice(0, -5)), ...EXPLORE];
 const carries = [];
 for (const id of pages){
   if (!id.includes(only)) continue;
@@ -51,7 +55,7 @@ console.log(`${carries.length} carries`);
 for (const { from, sc, c } of carries){
   const label = `${from}.${sc.id} → ${c.page}${c.scenario ? "." + c.scenario : " " + JSON.stringify(c.params)}`;
   console.log(label);
-  if (!existsSync(join(root, "organs", c.page + ".html"))){ fail(`no page organs/${c.page}.html`); continue; }
+  if (!existsSync(join(root, dir(c.page), c.page + ".html"))){ fail(`no page ${dir(c.page)}/${c.page}.html`); continue; }
   if (c.scenario && !((content(c.page).alter || {}).scenarios || []).some(x => x.id === c.scenario)){ fail(`${c.page} has no scenario ${c.scenario}`); continue; }
   if (!c.scenario && !(c.params && Object.keys(c.params).length)){ fail("neither a scenario nor params"); continue; }
   if (!c.ms && !c.college) fail("no text saying what it does there");
@@ -60,15 +64,15 @@ for (const { from, sc, c } of carries){
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error" && !/fonts\.g|ERR_|net::/.test(m.text())) errors.push(m.text()); });
-  await page.goto(`${base}organs/${from}.html?level=college&scenario=${sc.id}`);
+  await page.goto(`${base}${dir(from)}/${from}.html?level=college&scenario=${sc.id}`);
   await page.waitForTimeout(700);
   const links = await page.$$eval(".op-carry .carry-to a", as => as.map(a => a.getAttribute("href")));
-  const href = links.find(h => h.startsWith(encodeURIComponent(c.page) + ".html?") && (!c.scenario || new URLSearchParams(h.split("?")[1]).get("scenario") === c.scenario));
+  const href = links.find(h => h.startsWith(rel(from, c.page) + "?") && (!c.scenario || new URLSearchParams(h.split("?")[1]).get("scenario") === c.scenario));
   if (!href){ fail(`no link to ${c.page} in the strip (found ${links.join(", ") || "none"})`); await page.close(); continue; }
   if (links.length !== sc.carry.length) fail(`${links.length} links for ${sc.carry.length} carries`);
 
   await page.click(`.op-carry .carry-to a[href="${href.replace(/"/g, '\\"')}"]`);
-  await page.waitForURL(u => u.pathname.endsWith(`/organs/${c.page}.html`));
+  await page.waitForURL(u => u.pathname.endsWith(`/${dir(c.page)}/${c.page}.html`));
   await page.waitForTimeout(800);
   const got = await page.evaluate(() => ({
     items: document.querySelectorAll(".alt-go").length,
@@ -83,7 +87,7 @@ for (const { from, sc, c } of carries){
   if (got.url.from !== `${from}.${sc.id}`) fail(`address bar has from=${got.url.from}`);
   if (got.title !== sc.name) fail(`the strip names "${got.title}", not "${sc.name}"`);
   const back = new URLSearchParams(got.back.split("?")[1] || "");
-  if (!got.back.startsWith(`${from}.html?`) || back.get("scenario") !== sc.id) fail(`the way back is "${got.back}"`);
+  if (!got.back.startsWith(rel(c.page, from) + "?") || back.get("scenario") !== sc.id) fail(`the way back is "${got.back}"`);
 
   await page.click(".op-carry .carry-x");
   await page.waitForTimeout(300);

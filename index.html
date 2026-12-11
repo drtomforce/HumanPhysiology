@@ -6612,7 +6612,9 @@ const ORGAN_QUESTIONS = {"blood":3,"bones":3,"brain":3,"ears":3,"eyes":3,"glands
 /* cross-organ explorations (explore/<id>.html) each organ takes part in, linked from its card */
 const EXPLORE_PAGES = {
   homeostasis: { href: "explore/homeostasis.html", label: "Homeostasis loops", blurb: "How the body holds glucose, blood pressure, temperature, water, pH and calcium steady: sensor, control centre and effector as live models you can break",
-    organs: { pancreas: "glucose", liver: "glucose", kidneys: "water", glands: "water", lungs: "ph", bones: "calcium", heart: "pressure", blood: "pressure", brain: "loop", skin: "temperature", muscles: "temperature" } }
+    organs: { pancreas: "glucose", liver: "glucose", kidneys: "water", glands: "water", lungs: "ph", bones: "calcium", heart: "pressure", blood: "pressure", brain: "loop", skin: "temperature", muscles: "temperature" } },
+  shock: { href: "explore/shock.html", label: "Shock", blurb: "Four ways the circulation fails to deliver oxygen (blood lost, a failing pump, vessels that open or leak): pressure, flow and lactate over six hours, and what each treatment does",
+    organs: { heart: "model", blood: "model", kidneys: "systems", skin: "systems", spleen: "fail" } }
 };
 const ORGAN_SYSTEMS = {
   brain: ["nervous", "endocrine", "respiratory"], heart: ["circulatory", "nervous"], lungs: ["respiratory", "circulatory"],

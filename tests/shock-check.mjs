@@ -16,8 +16,11 @@
        without treatment; fluid and noradrenaline hold the pressure;
      - anaphylaxis: the pressure falls within minutes, the haemoglobin rises (plasma leaks), the venous
        pressure falls, and adrenaline given early does better than adrenaline given late;
-     - the four kinds side by side differ in the way the textbooks say (central venous pressure high only
-       in the failing pump; resistance low only in sepsis and anaphylaxis);
+     - obstruction: tamponade and a tension pneumothorax raise the central venous pressure and lower the output
+       with a healthy heart muscle, fluid buys time and relieving the pressure restores the circulation within
+       minutes; a pulmonary embolism lowers the oxygen saturation too, and a clot-dissolving drug helps over hours;
+     - the five kinds side by side differ in the way the textbooks say (central venous pressure high only
+       in the failing pump and the obstruction; resistance low only in sepsis and anaphylaxis);
      - the figure's parts open the inspector; each control registers exactly one change; every scenario applies,
        and "Reset all" returns to healthy; the reading levels and parts of the day switch without errors;
    and that the page raises no console errors. It serves the repository on a local port itself. */
@@ -90,8 +93,21 @@ for (const scheme of ["light", "dark"]){
   ok(a0[5].map < 65 && a0[30].Hb > 165 && a0[30].rap < 1, `anaphylaxis: MAP ${Math.round(a0[5].map)} at 5 min, Hb ${Math.round(a0[30].Hb)} up, CVP ${f(a0[30].rap)} low`);
   ok(a1[30].map > a0[30].map + 5 && a1[30].map > a2[30].map, `early adrenaline: MAP ${Math.round(a1[30].map)} at 30 min against ${Math.round(a0[30].map)} untreated and ${Math.round(a2[30].map)} when late`);
 
-  /* the four side by side */
+  /* obstruction */
+  const t0 = await sim({ type: "obstr", cause: "tamp", sev: 70, tstart: 999 }), tf = await sim({ type: "obstr", cause: "tamp", sev: 70, fluid: 1000, tstart: 30 }), tr = await sim({ type: "obstr", cause: "tamp", sev: 70, relieve: 1, tstart: 30 });
+  ok(t0[30].rap > 4 && t0[30].co < 3.5 && t0[30].map < 80 && t0[30].c > .99 && near(t0[30].sat, .98, .001), `tamponade: CVP ${f(t0[30].rap)} up, CO ${f(t0[30].co)} down, MAP ${Math.round(t0[30].map)}, heart muscle and saturation untouched`);
+  ok(tf[60].co > t0[60].co + .5 && tf[60].rap > t0[60].rap && tf[360].L > 1.5, `fluid buys time in tamponade (CO ${f(tf[60].co)} against ${f(t0[60].co)} at 1 h), but the lactate is still ${f(tf[360].L)} at 6 h`);
+  ok(near(tr[50].co, 5, .2) && near(tr[50].rap, 2, .3) && tr[360].L < 1.2, `draining the pericardium at 30 min: CO ${f(tr[50].co)}, CVP ${f(tr[50].rap)} by 50 min, lactate ${f(tr[360].L)} at 6 h`);
+  const p0 = await sim({ type: "obstr", cause: "ptx", sev: 70, tstart: 999 }), pr = await sim({ type: "obstr", cause: "ptx", sev: 70, relieve: 1, tstart: 20 });
+  ok(p0[30].rap > 4 && p0[30].co < 3.5 && p0[30].sat < .92, `tension pneumothorax: CVP ${f(p0[30].rap)} up, CO ${f(p0[30].co)} down, saturation ${Math.round(p0[30].sat * 100)}%`);
+  ok(pr[40].co > 4.8 && pr[40].sat > .97, `decompression at 20 min: CO ${f(pr[40].co)}, saturation ${Math.round(pr[40].sat * 100)}% by 40 min`);
+  const e0 = await sim({ type: "obstr", cause: "pe", sev: 90, tstart: 999 }), el = await sim({ type: "obstr", cause: "pe", sev: 90, relieve: 1, tstart: 60 });
+  ok(e0[30].rap > 4 && e0[30].co < 3.5 && e0[30].c < .5 && e0[30].sat < .9, `pulmonary embolism: CVP ${f(e0[30].rap)} up, CO ${f(e0[30].co)} down, pump ${f(e0[30].c)}, saturation ${Math.round(e0[30].sat * 100)}%`);
+  ok(el[90].co < el[240].co && el[240].co > e0[240].co + .8 && el[240].sat > e0[240].sat + .03 && el[70].co < e0[70].co + .5, `a clot-dissolving drug at 1 h helps over hours, not minutes (CO ${f(el[70].co)} at 70 min, ${f(el[240].co)} at 4 h against ${f(e0[240].co)})`);
+
+  /* the five side by side */
   const E = await pg.evaluate(() => Object.fromEntries(Object.entries(__shock.Sim.four).map(([k, r]) => [k, __extremes(r)])));
+  ok(Object.keys(E).length === 5 && E.obstr.rapHi > 3 && E.obstr.svrHi > E.obstr.svrLo, `the obstruction joins the comparison with a raised venous pressure (${f(E.obstr.rapHi)})`);
   ok(E.cardio.rapHi > 3 && E.bleed.rapHi < 2.1 && E.septic.rapHi < 2.1 && E.ana.rapHi < 2.1, `central venous pressure is raised only in the failing pump (${f(E.cardio.rapHi)} against ${f(E.bleed.rapHi)}, ${f(E.septic.rapHi)}, ${f(E.ana.rapHi)})`);
   ok(E.septic.svrLo < E.bleed.svrLo - 2 && E.ana.svrLo < E.bleed.svrLo - 2 && E.septic.svrLo < E.cardio.svrLo - 2, `resistance falls lowest in sepsis (${f(E.septic.svrLo)}) and anaphylaxis (${f(E.ana.svrLo)}), not in a bleed (${f(E.bleed.svrLo)}) or a failing pump (${f(E.cardio.svrLo)})`);
   ok(E.bleed.skin === "cold, pale" && E.ana.skin === "warm, flushed" && E.ana.hbHi > E.bleed.hbHi + 15 && E.bleed.hbLo < 135, `skin and haemoglobin: bleed ${E.bleed.skin}, Hb ${Math.round(E.bleed.hbLo)}; anaphylaxis ${E.ana.skin}, Hb up to ${Math.round(E.ana.hbHi)}`);
@@ -107,6 +123,15 @@ for (const scheme of ["light", "dark"]){
   const n0 = await items();
   for (const [id, v] of [["sl-sev", 80], ["sl-reflex", 50], ["sl-tstart", 30], ["sl-fluid", 1000], ["sl-blood", 2], ["sl-nora", .1], ["sl-ino", 5], ["sl-adr", 2]]){ await setRange("#" + id, v); await pg.waitForTimeout(80); }
   ok(await items() === 9, `each control is one change (${await items()})`);
+  ok(await pg.$eval("#sCauseLine", n => n.hidden) && await pg.$eval("#sReliefLine", n => n.hidden), "the cause and its relief are hidden unless the shock is an obstruction");
+  await pg.click('#sType [data-v="obstr"]'); await pg.waitForTimeout(120);
+  ok(!(await pg.$eval("#sCauseLine", n => n.hidden)), "choosing an obstruction shows its cause");
+  await pg.click('#sCause [data-v="pe"]'); await pg.waitForTimeout(120);
+  await pg.click('#sRelief [data-v="1"]'); await pg.waitForTimeout(120);
+  ok(await items() === 11 && /clot-dissolving/i.test(await pg.$eval("#sReliefName", n => n.textContent)), `the cause and the relief are one change each (${await items()}), named for the cause`);
+  ok(/Pumping against a clot/.test(await pg.evaluate(() => { __shock.setPlay(.2); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure names the clot");
+  await pg.click('#sCause [data-v="tamp"]'); await pg.waitForTimeout(150);
+  ok(/Pressed from outside/.test(await pg.evaluate(() => { __shock.setPlay(.05); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure shows the pressure round the heart (before the relief at 30 min)");
   const txt30 = await pg.evaluate(() => document.querySelector('[data-ro="map30"]').innerText);
   ok(/\d/.test(txt30), `readouts fill (${txt30.replace(/\n/g, " ")})`);
   await pg.click("[data-alt-reset]"); await pg.waitForTimeout(300);

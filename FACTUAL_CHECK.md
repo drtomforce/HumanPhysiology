@@ -366,6 +366,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n | Homeostasis loops (`explore/homeostasis.html`): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -373,9 +374,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,494 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-10 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 452 verified, 10 failed, 252 partial | 2026-12-10 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,625 citations removed | 2026-12-10 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,504 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-11 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 462 verified, 11 failed, 260 partial | 2026-12-11 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,627 citations removed | 2026-12-11 |
 
 ## First steps
 

@@ -197,7 +197,7 @@ a{ color:inherit; }
 .alt-x{ border:0; background:transparent; cursor:pointer; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:var(--muted); padding:0; margin-right:1px; }
 .alt-x:hover{ background:var(--surface-2); color:var(--ink); }
 /* case strip: one stop of a converging case from the questions hub, with the way on */
-.op-case{ background:color-mix(in srgb, var(--accent) 9%, var(--surface)); border-bottom:1px solid var(--line); }
+.op-case{ position:sticky; top:var(--op-case-top, 0px); z-index:18; background:color-mix(in srgb, var(--accent) 9%, var(--surface)); border-bottom:1px solid var(--line); }
 .op-case-in{ display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px; font-size:13px; }
 .case-where{ display:flex; align-items:center; gap:8px; flex:1; min-width:220px; }
 .case-where b{ font-weight:600; }
@@ -211,7 +211,7 @@ a{ color:inherit; }
 .case-nav a.next{ background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
 /* case mode: while a case is followed, hide the ways off it (Leave the case brings them back) */
 .in-case .op-back, .in-case [data-see], .in-case .op-carry, .in-case [data-alt-scen-toggle], .in-case .alt-scen, .in-case .xp-btn,
-.in-case #systems, .in-case [data-nav] a[href="#systems"], .in-case .q-next a[href*="questions.html"]{ display:none !important; }
+.in-case #systems, .in-case [data-nav] a[href="#systems"], .in-case #predict, .in-case [data-nav] a[href="#predict"]{ display:none !important; }
 .case-ask{ display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; flex-basis:100%; margin:0; padding:7px 0 1px; border-top:1px solid var(--line); }
 .case-ask span{ flex:1; min-width:200px; }
 /* carry strip: where this condition came from, and the other pages it reaches */
@@ -324,6 +324,13 @@ a{ color:inherit; }
   .hero{ padding-top:22px; }
   html{ scroll-padding-top:12px; }
   .op-alter.empty{ position:static; }
+  /* the case strip stays in view while scrolling, so on a phone keep it to two short rows */
+  .op-case-in{ gap:4px 8px; padding-top:6px; padding-bottom:6px; }
+  .case-where{ min-width:0; }
+  .case-where b{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  .case-n, .case-all, .case-long{ display:none; }
+  .case-nav{ flex-wrap:nowrap; width:100%; }
+  .case-nav a.next{ margin-left:auto; }
   .op-alter-in{ flex-wrap:nowrap; }
   .alt-list{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
   .alt-list::-webkit-scrollbar{ display:none; }
@@ -2313,7 +2320,7 @@ function leaveCase(){ CASE = null; caseAsk = null; renderCase(); renderAlter(); 
 function renderCase(){
   document.documentElement.classList.toggle("in-case", !!CASE);
   let strip = $(".op-case");
-  if (!CASE){ if (strip) strip.remove(); return; }
+  if (!CASE){ if (strip){ strip.remove(); measureSticky(); } return; }
   if (!strip){
     strip = document.createElement("nav"); strip.className = "op-case"; strip.setAttribute("aria-label", "Case");
     const after = $(".op-alter") || $(".op-top");
@@ -2322,11 +2329,12 @@ function renderCase(){
       if (e.target.closest("[data-case-leave]")){ const to = e.target.closest("[data-case-leave]").dataset.caseLeave; leaveCase(); if (to) location.href = to; }
       else if (e.target.closest("[data-case-stay]")){ caseAsk = null; renderCase(); }
     });
+    stickyWatch($(".op-top")); stickyWatch(strip);
   }
   const c = CASE, n = c.route.length, last = c.stop === n - 1, hub = `../explore/questions.html?level=${encodeURIComponent(state.level)}#case-${encodeURIComponent(c.id)}`;
   const dots = c.route.map((r, i) => `<a href="${esc(caseHref(i))}" class="${i === c.stop ? "on" : i < c.stop ? "past" : ""}" aria-label="Stop ${i + 1}: ${esc(casePage(r.page))}"${i === c.stop ? ` aria-current="step"` : ""}></a>`).join("");
-  putHTML(strip, `<div class="wrap op-case-in"><p class="case-where" style="margin:0"><span class="case-k">Case</span><b>${esc(c.title)}</b><span class="muted">Stop ${c.stop + 1} of ${n}</span><span class="case-dots">${dots}</span></p>
-    <div class="case-nav">${c.stop > 0 ? `<a href="${esc(caseHref(c.stop - 1))}">← ${esc(casePage(c.route[c.stop - 1].page))}</a>` : ""}<a href="${esc(hub)}">All stops</a>${last ? `<a class="next" href="${esc(hub)}">Finish the case</a>` : `<a class="next" href="${esc(caseHref(c.stop + 1))}">Next: ${esc(casePage(c.route[c.stop + 1].page))} →</a>`}<button type="button" data-case-leave>Leave the case</button></div>${caseAsk ? `<p class="case-ask case-nav" role="alert"><span>${esc(caseAsk.label ? `“${caseAsk.label}” leads` : "This link leads")} off the case <b>${esc(c.title)}</b>.</span><button type="button" data-case-stay>Stay on the case</button><button type="button" data-case-leave="${esc(caseAsk.href)}">Leave the case and go</button></p>` : ""}</div>`);
+  putHTML(strip, `<div class="wrap op-case-in"><p class="case-where" style="margin:0"><span class="case-k">Case</span><b>${esc(c.title)}</b><span class="muted case-n">Stop ${c.stop + 1} of ${n}</span><span class="case-dots">${dots}</span></p>
+    <div class="case-nav">${c.stop > 0 ? `<a href="${esc(caseHref(c.stop - 1))}">← ${esc(casePage(c.route[c.stop - 1].page))}</a>` : ""}<a class="case-all" href="${esc(hub)}">All stops</a>${last ? `<a class="next" href="${esc(hub)}">Finish the case</a>` : `<a class="next" href="${esc(caseHref(c.stop + 1))}">Next: ${esc(casePage(c.route[c.stop + 1].page))} →</a>`}<button type="button" data-case-leave>Leave<span class="case-long"> the case</span></button></div>${caseAsk ? `<p class="case-ask case-nav" role="alert"><span>${esc(caseAsk.label ? `“${caseAsk.label}” leads` : "This link leads")} off the case <b>${esc(c.title)}</b>.</span><button type="button" data-case-stay>Stay on the case</button><button type="button" data-case-leave="${esc(caseAsk.href)}">Leave the case and go</button></p>` : ""}</div>`);
   if (caseAsk){ const b = $("[data-case-stay]", strip); if (b) b.focus({ preventScroll: true }); }
 }
 /* in a case, a link to another page that is not one of the case's own asks first */
@@ -2416,18 +2424,27 @@ function buildAlter(){
     }
   });
   /* keep sticky offsets right as the header and bar change height */
-  const measure = () => {
-    const th = top && getComputedStyle(top).position === "sticky" ? top.offsetHeight : 0;
-    const bh = getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0;
-    document.documentElement.style.setProperty("--op-top-h", th + "px");
-    document.documentElement.style.setProperty("--op-stick", (th + bh) + "px");
-    document.documentElement.style.scrollPaddingTop = (th + bh + 12) + "px";
-  };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && scenOpen){ scenOpen = false; renderAlter(); } });
   document.addEventListener("click", e => { if (scenOpen && e.target.isConnected && !e.target.closest(".op-alter")){ scenOpen = false; renderAlter(); } });
-  if (window.ResizeObserver){ const ro = new ResizeObserver(measure); if (top) ro.observe(top); ro.observe(bar); }
-  addEventListener("resize", measure); measure();
+  stickyWatch(top); stickyWatch(bar);
   setInterval(() => { if (!document.hidden) renderAlter(); }, 1000);
+}
+/* keep sticky offsets right as the header, the changes bar and the case strip change height:
+   --op-top-h is where the changes bar sticks, --op-case-top where the case strip sticks, and
+   --op-stick (side panels) and the scroll padding sit below all of them */
+function measureSticky(){
+  const h = n => n && getComputedStyle(n).position === "sticky" ? n.offsetHeight : 0;
+  const th = h($(".op-top")), bh = h($(".op-alter")), ch = h($(".op-case")), r = document.documentElement.style;
+  r.setProperty("--op-top-h", th + "px");
+  r.setProperty("--op-case-top", (th + bh) + "px");
+  r.setProperty("--op-stick", (th + bh + ch) + "px");
+  r.scrollPaddingTop = (th + bh + ch + 12) + "px";
+}
+let stickyRO = null;
+function stickyWatch(n){
+  if (!stickyRO){ stickyRO = window.ResizeObserver ? new ResizeObserver(measureSticky) : { observe(){} }; addEventListener("resize", measureSticky); }
+  if (n) stickyRO.observe(n);
+  measureSticky();
 }
 const scenarios = () => get("alter.scenarios") || [];
 /* a scenario is "on" when the current changes are exactly its params (hour and level aside) */
@@ -2467,7 +2484,7 @@ function renderAlter(){
   });
   bar.classList.toggle("has", items.length > 0); bar.classList.toggle("empty", !items.length);
   const list = items.map(i => {
-    const to = [...(reach[i.id] || [])].filter(t => !(CASE && t === "systems"));   /* Body systems is hidden in a case */
+    const to = [...(reach[i.id] || [])].filter(t => !(CASE && (t === "systems" || t === "predict")));   /* hidden in a case */
     const where = to.length ? `→ ${to.map(t => `<a href="#${esc(t)}">${esc(secName(t))}</a>`).join(", ")}` : "→ only here";
     return `<li class="alt"><button type="button" class="alt-go" data-alt-go="${esc(i.section)}" title="Set in ${esc(secName(i.section))}">${esc(i.label)}</button><span class="alt-to">${where}</span><button type="button" class="alt-x" data-alt-x="${esc(i.id)}" aria-label="Undo: ${esc(i.label)}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2 2 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></li>`;
   }).join("");

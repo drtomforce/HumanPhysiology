@@ -8,7 +8,7 @@
      - opens on the stop's scenario (the changes bar shows it as the active one);
      - shows the case strip at the right stop, and keeps the case in its address bar;
      - is in case mode: the ways off the case (The whole body, the organ chips, the carry strip,
-       Scenarios, Export, Body systems) are hidden while the reading level stays;
+       Scenarios, Export, Body systems, Predict) are hidden while the reading level stays;
    that the last stop's button leads back to the case on the hub, that in a case a link to another
    page asks before leaving ("Stay" keeps the page), that "Back to this stop" brings the stop's
    scenario back after a change, that "Leave the case" removes the strip, the case parameters
@@ -70,7 +70,7 @@ for (const c of runnable){
       const dots = strip ? [...strip.querySelectorAll(".case-dots a")] : [];
       const on = document.querySelector("[data-alt-scen][aria-pressed=true]");
       const shown = sel => [...document.querySelectorAll(sel)].filter(n => n.getClientRects().length).length;
-      const leaks = [".op-back", "[data-see]", ".op-carry", "[data-alt-scen-toggle]", ".xp-btn", "#systems"].filter(shown);
+      const leaks = [".op-back", "[data-see]", ".op-carry", "[data-alt-scen-toggle]", ".xp-btn", "#systems", "#predict"].filter(shown);
       return { strip: !!strip, stop: cur ? dots.indexOf(cur) : -1, scen: on ? on.dataset.altScen : null, next: strip && strip.querySelector("a.next") ? strip.querySelector("a.next").getAttribute("href") : null,
                mode: document.documentElement.classList.contains("in-case"), leaks, level: shown("[data-controls]") > 0 };
     });

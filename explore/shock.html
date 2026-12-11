@@ -610,6 +610,30 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <section class="sec wrap" id="test" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.test.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <canvas class="trace" id="tChart" data-export-name="Raising the legs: would fluid help?" height="330" aria-label="Cardiac output in L/min against right atrial pressure in mmHg at the minute of the test: the cardiac function curve, the venous return line before the legs are raised and the line moved right by the blood the raised legs send back, with the output before and during the test. Dashed lines show a healthy person's test."></canvas>
+        <div class="legend" id="tLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Test it</h3>
+          <div class="ctl-line"><span>Raise the legs</span><div id="tLegs"></div></div>
+          <div class="sliders" id="tSliders" style="margin-top:12px"></div>
+          <h3 style="margin-top:16px">With the legs raised</h3>
+          <div class="readouts" id="tRO"></div>
+          <div id="tMsg"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="sec wrap" id="compare" data-section>
     <div class="sec-head">
       <p class="kicker" data-kicker></p>
@@ -750,6 +774,17 @@ canvas.trace{ display:block; width:100%; }
         "hs": "The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart. A bleed that goes on keeps moving the line left, and bleeds faster the higher the pressure, until it is stopped.",
         "college": "Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow. A bleed that goes on flows in proportion to the arterial pressure until it is stopped, which is why trauma teams accept a lower pressure until surgery (permissive hypotension).",
         "phd": "Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Ongoing haemorrhage is a fixed hole: q = q₀·MAP/93 (capped at 1.3·q₀) until it is stopped, so raising the pressure before control raises the loss and dilutes the haemoglobin (Bickell et al. 1994; the European trauma guideline, Rossaint et al. 2023, targets a systolic of 80–90 mmHg until the bleeding is controlled, without brain injury). Coagulopathy and clot disruption, the larger harms of fluid in the bleeding patient, are not modelled. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study."
+      }
+    },
+    "test": {
+      "nav": "Would fluid help?",
+      "kicker": "A fluid test that gives no fluid",
+      "title": "Raise the legs: would fluid help?",
+      "intro": {
+        "ms": "Before giving fluid, doctors often lift the legs of a person lying down. Blood in the legs and belly runs back towards the heart, like a small drip of the body's own blood, and it pours back when the legs come down. If the heart pumps clearly more (one tenth more or better), fluid would probably help. If it hardly changes, the heart cannot use more blood, and fluid could do harm. Turn the test on and pick the minute.",
+        "hs": "A passive leg raise is a fluid test that gives no fluid. Tilting a patient from half sitting to lying with the legs up sends about 300 mL of blood from the legs and gut veins to the heart within a minute, and it all goes back when the legs come down. If the cardiac output rises by 10% or more, the heart is on the steep part of its curve and would pump more with fluid (fluid responsive). If not, the heart is on the flat part, and fluid would mostly raise the venous pressure. A healthy person responds too: responding to fluid is not the same as needing it.",
+        "college": "Fluid responsiveness asks whether stroke volume and cardiac output would rise with more preload. A passive leg raise moves about 300 mL of venous blood into the stressed volume, raising the mean systemic filling pressure: the venous return line moves right and meets the cardiac function curve again. On the steep part of the curve the output rises; on the flat part only the right atrial pressure does. A rise in cardiac output of at least 10%, measured within about a minute, predicts that a fluid bolus would raise it, and the test is reversible. Only about half of unstable patients respond, which is why a static central venous pressure is a poor guide to fluid.",
+        "phd": "The test is read off the model at the chosen minute: 300 mL is added to the stressed volume (Vs, so MSFP rises by 1.4 mmHg) with contractility, resistance, the pressure outside the heart and the baroreflex drive held as they are, because the effect is read within about a minute and may fade after it (Monnet & Teboul 2015); the new crossing of venous return and the cardiac function curve gives the output during the test. A rise of 10% or more counts as responsive (Monnet, Marik & Teboul, Intensive Care Med 2016, meta-analysis: pooled threshold 10 ± 2%, sensitivity 85% and specificity 91%). The Surviving Sepsis Campaign (2021) suggests dynamic measures such as this over static ones. Not modelled: the semi-recumbent start (which adds the splanchnic volume), intra-abdominal hypertension, which blunts the test, and the stroke volume alone rather than the output."
       }
     },
     "compare": {
@@ -1192,6 +1227,56 @@ canvas.trace{ display:block; width:100%; }
       ],
       "leadsTo": []
     }
+,
+    {
+      "id": "shock-legs-pump",
+      "scenario": "legs-pump",
+      "title": "Lift the legs before the drip",
+      "background": [
+        "model",
+        "test"
+      ],
+      "setting": {
+        "ms": "A woman of seventy has had a big heart attack. Half an hour later her blood pressure is low and her hands are cold. The nurse wants to run in a bag of fluid. The doctor first lowers the head of the bed and lifts her legs, and watches the heart's output on a monitor.",
+        "hs": "A 70-year-old woman is hypotensive 30 minutes after a large anterior myocardial infarction. Before giving a fluid bolus, the team does a passive leg raise, which returns about 300 mL of her own venous blood to the heart for a minute, and measures her cardiac output.",
+        "college": "Hypotension 30 min after a large infarct (pump function cut by 60% on the model's scale). A passive leg raise is used to test fluid responsiveness, with a threshold of a 10% rise in cardiac output.",
+        "phd": "A passive leg raise as a reversible preload challenge in suspected cardiogenic shock; the response is read as the change in cardiac output, threshold 10%."
+      },
+      "ask": "With her legs raised, how does her heart's output change, compared with the rise a healthy heart would give?",
+      "hypotheses": [
+        {
+          "id": "big",
+          "text": "It rises more than a healthy heart's: a weak heart needs filling most",
+          "reconcile": "A weak heart sits on the flat part of its curve, where more filling adds little. Look at the change in output: it is smaller than a healthy heart's, under the 10% that would predict a response to fluid."
+        },
+        {
+          "id": "small",
+          "text": "It rises less than a healthy heart's, while the venous pressure rises more",
+          "reconcile": "Correct: the failing heart works on the flat part of its curve, so the extra blood mostly raises the pressure behind it. Fluid would congest rather than help; her output needs the pump treated."
+        },
+        {
+          "id": "falls",
+          "text": "It falls: the extra blood overloads the heart at once",
+          "reconcile": "A Frank–Starling curve flattens but does not turn down within the range a leg raise reaches: the output still rises a little, just less than the 10% that predicts a response to fluid."
+        }
+      ],
+      "correct": "small",
+      "watch": [
+        "plrpct",
+        "plrrap"
+      ],
+      "expect": {
+        "plrpct": "down",
+        "plrrap": "up"
+      },
+      "deeper": "A rise in cardiac output of at least 10% during a passive leg raise predicts a response to a fluid bolus with a pooled sensitivity of 85% and specificity of 91% (Monnet, Marik & Teboul 2016). The test moves about 300 mL from the lower body and is read within a minute (Monnet & Teboul 2015); it needs a real-time measure of output, because the pulse pressure is a poor substitute. A healthy person is fluid responsive too, which is why the question is not whether output would rise but whether more output is needed. The model's 8% here is close to the threshold, because its depressed curve keeps the healthy curve's shape; real failing ventricles are often flatter still. Try the bleed scenario for the opposite answer.",
+      "sources": [
+        "monnet2016",
+        "monnet2015",
+        "guyton14"
+      ],
+      "leadsTo": []
+    }
   ],
   "alter": {
     "title": "Your shock",
@@ -1256,6 +1341,18 @@ canvas.trace{ display:block; width:100%; }
         "hs": "A lactate of {lacmax} mmol/L is a marker of an oxygen debt and an acidosis, to which the lungs respond with deeper breathing.",
         "college": "Peak lactate {lacmax} mmol/L, above 4 mmol/L in the model, which also lowers catecholamine responsiveness.",
         "phd": "At {lacmax} mmol/L the model has reduced vascular responsiveness (up to 60%) and contractility (up to 35%)."
+      },
+      "legs": {
+        "ms": "The legs are raised at {plrt} minutes. The heart pumps {plrup}% more ({co0} to {co1} L/min). {verdictMs}",
+        "hs": "Raising the legs at {plrt} minutes sends about 300 mL back to the heart: the output goes from {co0} to {co1} L/min ({plrpct}%), and the venous pressure from {rap0} to {rap1} mmHg. {verdict}",
+        "college": "Passive leg raise at {plrt} min: CO {co0} → {co1} L/min ({plrpct}%), RAP {rap0} → {rap1} mmHg. {verdict}",
+        "phd": "At {plrt} min, +300 mL stressed volume with the drive held: CO {co0} → {co1} L/min ({plrpct}%), RAP {rap0} → {rap1} mmHg against a 10% threshold."
+      },
+      "legsShock": {
+        "ms": "The test is read on the shock chosen above, at the minute you pick, with any treatment already given by then.",
+        "hs": "The test is read on the circulation from the section above at {plrt} minutes, with whatever has been lost or given by then.",
+        "college": "The leg raise reads the state of the run above at {plrt} min: the same function curve, resistance and drive.",
+        "phd": "The test uses the run's Vs, c, P_ext and S at {plrt} min; it does not change the run."
       }
     },
     "scenarios": [
@@ -1393,6 +1490,32 @@ canvas.trace{ display:block; width:100%; }
         "hs": "Anaphylaxis at 70% severity with no treatment: resistance and filling fall at once, and haemoglobin rises as plasma leaves the blood.",
         "college": "Anaphylactic shock: low SVR, low CVP from venous pooling, plasma leak, and haemoconcentration within 30 minutes.",
         "phd": "Mediators decay with τ = 120 min; the leak is 1200 mL·sev over a 12 min exponential."
+      },
+      {
+        "id": "legs-bleed",
+        "name": "Raise the legs after a bleed",
+        "params": {
+          "type": "bleed",
+          "sev": "60",
+          "plr": "1"
+        },
+        "ms": "Half an hour after losing a litre and a half of blood, the legs are raised. The heart pumps clearly more: it is short of blood, so fluid or blood would help.",
+        "hs": "A 1.5 L bleed tested with a passive leg raise at 30 minutes: the output rises by about a fifth, well over the 10% that marks a fluid responder.",
+        "college": "Hypovolaemia puts the heart on the steep part of its function curve: the leg raise raises CO by about 20%, predicting a response to volume.",
+        "phd": "Vs falls with the bleed and the operating point moves down the steep limb of the function curve, so +300 mL raises CO by about 23%."
+      },
+      {
+        "id": "legs-pump",
+        "name": "Raise the legs after a heart attack",
+        "params": {
+          "type": "cardio",
+          "sev": "80",
+          "plr": "1"
+        },
+        "ms": "Half an hour after a big heart attack, the legs are raised. The neck veins fill a little more, but the heart pumps hardly any more: more fluid would not help a weak pump.",
+        "hs": "Cardiogenic shock tested with a passive leg raise at 30 minutes: the venous pressure rises but the output rises by less than 10%, so the patient is not fluid responsive.",
+        "college": "A failing ventricle operates on the flat part of a depressed function curve: the leg raise raises RAP by about 1 mmHg and CO by under 10%.",
+        "phd": "With the function curve depressed (c = 1 − 0.75 × 0.8 before the reflex) the operating point sits at RAP 4.8 mmHg, where the curve's relative slope is about 0.07 per mmHg against 0.13 in health; +300 mL raises CO by about 8%."
       }
     ]
   }
@@ -1513,6 +1636,22 @@ canvas.trace{ display:block; width:100%; }
   "def": "Accepting a lower blood pressure than normal in a patient who is still bleeding, until the bleeding is stopped, because a higher pressure makes the wound bleed faster.",
   "match": [
    "permissive hypotension"
+  ]
+ },
+ "passive leg raise": {
+  "def": "A test for whether fluid would help: lifting the legs of a patient lying down returns about 300 mL of their own blood to the heart for a minute, and a rise in cardiac output of 10% or more predicts a response to fluid.",
+  "match": [
+   "passive leg raise",
+   "leg raise",
+   "raising the legs"
+  ]
+ },
+ "fluid responsive": {
+  "def": "Able to raise the cardiac output when given more fluid, because the heart works on the steep part of its Frank–Starling curve; healthy people are too, so it does not mean fluid is needed.",
+  "match": [
+   "fluid responsive",
+   "fluid responsiveness",
+   "fluid responder"
   ]
  },
  "cardiogenic": {
@@ -3691,6 +3830,7 @@ const f0 = x => String(Math.round(x)), f1 = x => (Math.round(x * 10) / 10).toFix
    red cell units of 300 mL at a haematocrit of 0.6; noradrenaline d µg/kg/min: SVR +0.9·d/(d + 0.2), Vu −10%,
    c +20%; dobutamine d µg/kg/min: c +80%·d/(d + 5), SVR −10%; intramuscular adrenaline in doses 5 min apart, each
    decaying with τ = 10 min: SVR +80%, c +60%, Vu −10% and leak −60% at full effect.
+   The passive leg raise (legTest, below) is a what-if read off one minute of the run.
    Not modelled: pulsus paradoxus and the breath-by-breath swing in obstruction, the lungs (congestion in a failing pump, bronchospasm),
    afterload dependence of a failing ventricle, the microcirculation, the kidney's own damage, tranexamic acid,
    the lethal triad, source control and antibiotics. ========================================== */
@@ -3719,7 +3859,7 @@ function solveHeart(vs, c, svr, pext = 0){
 
 const CS = .4, VS = .8, UV = .12;   /* contractility, resistance and unstressed-volume gains at full drive */
 const GAIN = 1.3, SET = 93;
-const DEF = { type: "none", cause: "tamp", sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0 };
+const DEF = { type: "none", cause: "tamp", sev: 60, ongo: 0, stop: 360, reflex: 100, tstart: 60, fluid: 0, blood: 0, nora: 0, ino: 0, adr: 0, relieve: 0, plr: 0, plrt: 30 };
 /* the three obstructions: external pressure at full severity (mmHg), loss of pump function, fall in SaO₂, onset τ (min) */
 const OBS = {
   tamp: { pext: 10, c: 0, sat: 0, tau: 10, relief: 3, rest: 0 },
@@ -3734,6 +3874,23 @@ const TYPES = {
   ana:   { name: "Anaphylactic" },
   obstr: { name: "Obstructive" }
 };
+/* THE PASSIVE LEG RAISE: a fluid test that gives no fluid, read off one minute of a run.
+   Raising the legs of a semi-recumbent patient moves about 300 mL of venous blood from the lower body to the
+   right heart, and the effect is read within about a minute because it may fade after it (Monnet & Teboul,
+   Crit Care 2015). The model adds PLR_ML to the stressed volume (MSFP +1.4 mmHg) with contractility,
+   resistance, the pressure outside the heart and the baroreflex drive held as they were that minute, and finds
+   the new crossing of venous return and the cardiac function curve. A rise in cardiac output of 10% or more
+   counts as fluid responsive (Monnet, Marik & Teboul, Intensive Care Med 2016: pooled threshold 10 ± 2%).
+   The test does not change the run: the blood goes back when the legs come down.
+   Not modelled: the starting posture (supine vs semi-recumbent), intra-abdominal pressure, which blunts the
+   test, and the stroke volume read apart from the heart rate. In this model a depressed curve keeps the
+   healthy curve's shape, so a failing pump responds by about 8%, close to the threshold (a model choice). */
+const PLR_ML = 300, PLR_CUT = 10;
+function legTest(o){
+  const a = solveHeart(o.vs + PLR_ML, o.c, o.svr, o.pext);
+  return { co0: o.co, rap0: o.rap, msfp0: o.msfp, co1: a.co, rap1: a.rap, msfp1: a.msfp, c: o.c, pext: o.pext,
+    pct: 100 * (a.co / Math.max(o.co, .01) - 1), drap: a.rap - o.rap };
+}
 const ramp = (t, tau) => 1 - Math.exp(-t / tau);
 const sat = (x, k) => x / (x + k);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -3888,6 +4045,7 @@ function recompute(){
   Sim.run = run(P); Sim.s = summarise(Sim.run);
   Sim.ref = REF; Sim.r = Sim.r || summarise(REF);
   Sim.four = Object.fromEntries(KINDS.map(k => [k, run({ ...DEFAULTS, type: k, cause: P.cause, sev: P.sev, reflex: P.reflex, tstart: 999 })]));
+  Sim.leg = legTest(Sim.run[P.plrt]); Sim.legRef = legTest(REF[P.plrt]);
 }
 const PLAY = { v: 0 }, PLAY_S = 16;                 /* playhead: a share of the six hours, replayed over 16 s */
 const minuteAt = () => clamp(Math.floor((PLAY.v || 0) * (MIN + 1)), 0, MIN);
@@ -3909,9 +4067,10 @@ const SLIDERS = [
   ["blood", "sTreat", "Red cell units", 0, 6, 1, ["none", "6"], v => v ? v + " × 300 mL" : "none"],
   ["nora", "sTreat", "Noradrenaline", 0, .5, .05, ["none", "0.5"], v => v ? f2(v) + " µg/kg/min" : "none"],
   ["ino", "sTreat", "Dobutamine (an inotrope)", 0, 10, 1, ["none", "10"], v => v ? v + " µg/kg/min" : "none"],
-  ["adr", "sTreat", "Adrenaline into the thigh", 0, 4, 1, ["none", "4"], v => v ? v + (v === 1 ? " dose" : " doses, 5 min apart") : "none"]
+  ["adr", "sTreat", "Adrenaline into the thigh", 0, 4, 1, ["none", "4"], v => v ? v + (v === 1 ? " dose" : " doses, 5 min apart") : "none"],
+  ["plrt", "tSliders", "Raise them at", 0, 360, 5, ["0 min", "6 h"], v => v + " min"]
 ];
-let typeSeg, causeSeg, reliefSeg;
+let typeSeg, causeSeg, reliefSeg, legsSeg;
 function buildControls(){
   typeSeg = O.choice($("#sType"), { label: "The kind of shock", options: [["none", "Healthy", "None"], ["bleed", "Bleeding", "Bleed"], ["cardio", "Failing pump", "Pump"], ["septic", "Sepsis", "Sepsis"], ["ana", "Allergy", "Allergy"], ["obstr", "Obstruction", "Block"]],
     value: P.type, onChange: v => { P.type = v; changed(); } });
@@ -3919,6 +4078,8 @@ function buildControls(){
     value: P.cause, onChange: v => { P.cause = v; changed(); } });
   reliefSeg = O.choice($("#sRelief"), { label: "Relieve the obstruction", options: [["0", "Not yet", "No"], ["1", "Relieve it", "Yes"]],
     value: String(P.relieve), onChange: v => { P.relieve = +v; changed(); } });
+  legsSeg = O.choice($("#tLegs"), { label: "Raise the legs", options: [["0", "Not yet", "No"], ["1", "Raise them", "Yes"]],
+    value: String(P.plr), onChange: v => { P.plr = +v; changed(); } });
   for (const [k, host, label, min, max, step, ends, out] of SLIDERS){
     const node = slider($("#" + host), { id: "sl-" + k, label, min, max, step, value: P[k], ends });
     S[k] = node; OUT[k] = out;
@@ -3930,7 +4091,8 @@ function syncUI(){
   S.sev.disabled = P.type === "none";
   S.ongo.closest(".sl").hidden = P.type !== "bleed";
   S.stop.closest(".sl").hidden = !ongoing();
-  typeSeg.set(P.type); causeSeg.set(P.cause); reliefSeg.set(String(P.relieve));
+  typeSeg.set(P.type); causeSeg.set(P.cause); reliefSeg.set(String(P.relieve)); legsSeg.set(String(P.plr));
+  S.plrt.closest(".sl").hidden = !P.plr;
   $("#sCauseLine").hidden = $("#sReliefLine").hidden = P.type !== "obstr";
   $("#sReliefName").textContent = RELIEF[P.cause];
 }
@@ -4013,14 +4175,14 @@ function drawFig(m){
 /* =========================================================================
    CHARTS
    ========================================================================= */
-const sC = makeCanvas($("#sChart")), gC = makeCanvas($("#gChart")), cC = makeCanvas($("#cChart"));
-const dirty = () => { sC.dirty = gC.dirty = cC.dirty = true; };
+const sC = makeCanvas($("#sChart")), gC = makeCanvas($("#gChart")), cC = makeCanvas($("#cChart")), tC = makeCanvas($("#tChart"));
+const dirty = () => { sC.dirty = gC.dirty = cC.dirty = tC.dirty = true; };
 const XT = { min: 0, max: MIN, ticks: [0, 60, 120, 180, 240, 300, 360], fmt: t => t === 360 ? "6 h" : t % 60 === 0 ? (t / 60) + " h" : t + "", label: "time after the start" };
 const series = (o, k, col, w = 2.4, dash, alpha) => ({ pts: o.map(x => [x.t, x[k]]), col, w, dash, alpha });
 function drawMain(){
   const m = minuteAt(), treat = P.fluid || P.blood || P.nora || P.ino || P.adr;
   chart(sC, { x: XT, head: m,
-    mark: treat ? { x: P.tstart, label: "treatment" } : null,
+    mark: treat ? { x: P.tstart, label: "treatment" } : null, marks: P.plr ? [{ x: P.plrt, label: "legs raised", col: "--vr" }] : [],
     panels: [
       { h: 1.2, min: 0, max: 140, unit: "Mean arterial pressure (mmHg)", ticks: [0, 40, 80, 120], lines: [{ y: 65, col: "--warn", label: "65", dash: [2, 4] }],
         series: [series(REF, "map", "--muted", 1.6, [5, 4], .8), series(Sim.run, "map", "--map")], dots: [h => ({ y: Sim.run[h].map, col: "--map" })] },
@@ -4051,6 +4213,44 @@ function drawGuyton(){
   ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(X(o.rap), Y(o.co), 4.5, 0, 7); ctx.fill();
   txt(ctx, `${f1(o.co)} L/min at ${f1(o.rap)} mmHg`, clamp(X(o.rap) + 10, L, W - R - 4), Y(o.co) + (o.co > 8 ? 18 : -10), ink, X(o.rap) > W - 150 ? "right" : "left", FONT_B);
   gC.dirty = false;
+}
+/* the leg raise at its minute: one function curve, the venous return line before and during the test */
+function drawTest(){
+  const ctx = tC.ctx, W = tC.w, H = tC.h, L = 46, R = 14, T = 22, B = 36;
+  ctx.clearRect(0, 0, W, H);
+  const g = Sim.leg, h = Sim.legRef, ink = C("--ink"), mut = C("--muted"), grid = C("--line"), vr = C("--vr");
+  const xa = -4, xb = 14, ya = 0, yb = 12;
+  const X = v => L + (v - xa) / (xb - xa) * (W - L - R), Y = v => H - B - (clamp(v, ya, yb) - ya) / (yb - ya) * (H - T - B);
+  for (const t of [0, 2, 4, 6, 8, 10, 12]){ line(ctx, L, Y(t), W - R, Y(t), grid, 1); txt(ctx, String(t), L - 6, Y(t) + 3.5, mut, "right"); }
+  for (const t of [-4, 0, 4, 8, 12]){ txt(ctx, String(t), X(t), H - B + 15, mut, "center"); line(ctx, X(t), H - B, X(t), H - B + 4, mut, 1); }
+  txt(ctx, "Right atrial pressure (mmHg)", W - R, H - 6, mut, "right"); txt(ctx, `Output and venous return (L/min) at ${P.plrt} min`, L, T - 9, mut, "left", FONT_B);
+  const fn = (c, r, pe = 0) => Math.max(0, c * SH.CMAX * (1 - Math.exp(-(r - pe + SH.RA0) / SH.KC)));
+  const pts = (f, a = xa, b = xb) => { const p = []; for (let i = 0; i <= 60; i++){ const r = a + (b - a) * i / 60; p.push([X(r), Y(f(r))]); } return p; };
+  const vrl = (m, col, w, dash, alpha) => poly(ctx, pts(r => Math.max(0, (m - r) / SH.RVR), xa, Math.min(xb, m)), col, w, dash, alpha);
+  /* a healthy person's test, dashed */
+  poly(ctx, pts(r => fn(h.c, r, h.pext)), mut, 1.6, [5, 4], .8); vrl(h.msfp1, mut, 1.6, [5, 4], .8);
+  poly(ctx, pts(r => fn(g.c, r, g.pext)), C("--co"), 2.6);
+  vrl(g.msfp0, vr, 1.8, [3, 3], .75);
+  if (P.plr) vrl(g.msfp1, vr, 2.6);
+  txt(ctx, "Heart", X(11.5), Y(fn(g.c, 11.5, g.pext)) - 7, C("--co"), "right", FONT_B);
+  { const m = P.plr ? g.msfp1 : g.msfp0, yl = clamp(Math.min(10.5, m - xa - 1.5), .5, 11); txt(ctx, P.plr ? "Veins, legs raised" : "Veins", X(m - yl) + 8, Y(yl), vr, "left", FONT_B); }
+  const dot = (x, y, col, r = 4.5) => { ctx.fillStyle = C("--surface"); ctx.beginPath(); ctx.arc(X(x), Y(y), r + 2.5, 0, 7); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(x), Y(y), r, 0, 7); ctx.fill(); };
+  dot(g.rap0, g.co0, mut, 4);
+  /* the verdict sits in the lower right corner, on a panel so it stays legible where the curves cross it on a phone */
+  const xr = W - R - 4, yv = Y(2.6);
+  const say = (lines) => {
+    ctx.font = FONT_B; const w = Math.max(...lines.map(l => ctx.measureText(l[0]).width)) + 12;
+    ctx.globalAlpha = .88; ctx.fillStyle = C("--surface"); ctx.fillRect(xr - w + 6, yv - 14, w, 15 * lines.length + 8); ctx.globalAlpha = 1;
+    lines.forEach(([t, col, font], i) => txt(ctx, t, xr, yv + 15 * i, col, "right", font));
+  };
+  if (P.plr){
+    line(ctx, X(g.rap0), Y(g.co0), X(g.rap1), Y(g.co1), ink, 1.4);
+    dot(g.rap1, g.co1, ink);
+    const yes = g.pct >= PLR_CUT, sg = x => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1);
+    say([[`Output ${f1(g.co0)} → ${f1(g.co1)} L/min (${sg(g.pct)}%)`, ink, FONT_B], [`Venous pressure ${sg(g.drap)} mmHg`, mut, FONT],
+      [yes ? "Fluid responsive (10% or more)" : "Not fluid responsive (under 10%)", C(yes ? "--ok" : "--warn"), FONT_B]]);
+  } else say([[`Output ${f1(g.co0)} L/min at ${f1(g.rap0)} mmHg`, ink, FONT_B], ["Raise the legs to test", mut, FONT]]);
+  tC.dirty = false;
 }
 const COLS = KINDS.map(k => [KCOL[k], NAME[k]]);
 function drawCompare(){
@@ -4086,6 +4286,20 @@ window.__extremes = extremes;
    ========================================================================= */
 readouts("#sRO30", [["map30", "Mean pressure"], ["hr30", "Heart rate"], ["co30", "Cardiac output"], ["cvp30", "Central venous pressure"], ["svr30", "Resistance"], ["hb30", "Haemoglobin"], ["sat30", "Oxygen saturation"]]);
 readouts("#sRO6", [["map6", "Mean pressure"], ["co6", "Cardiac output"], ["lac6", "Lactate"], ["lacmax", "Highest lactate"], ["cvpmax", "Highest venous pressure"], ["uo6", "Urine flow"], ["lost6", "Blood lost"], ["hb6", "Haemoglobin"]]);
+readouts("#tRO", [["plrco0", "Output before"], ["plrco1", "Output, legs raised"], ["plrpct", "Change in output"], ["plrrap", "Rise in venous pressure"]]);
+function renderLegs(){
+  const g = Sim.leg, h = Sim.legRef, D = O.delta, sg = x => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0);
+  ro("plrco0", f1(g.co0), "L/min", D(g.co0, h.co0, 1));
+  if (P.plr){
+    ro("plrco1", f1(g.co1), "L/min", D(g.co1, h.co1, 1)); ro("plrpct", sg(g.pct), "%", D(g.pct, h.pct, 1)); ro("plrrap", sg(g.drap), "mmHg", D(g.drap, h.drap, 1));
+  } else ["plrco1", "plrpct", "plrrap"].forEach(k => ro(k, "–", ""));
+  const out = [];
+  if (!P.plr) out.push(`<div class="alert"><b>Legs down</b>Raise the legs to move about 300 mL of blood to the heart for a minute, and see whether the output rises.</div>`);
+  else if (g.pct >= PLR_CUT){
+    out.push(`<div class="alert ok"><b>Fluid responsive: output ${sg(g.pct)}%</b>The heart is on the steep part of its curve, so more filling raises what it pumps. ${P.type === "none" ? "A healthy heart responds too: responding to fluid is not the same as needing it." : ongoing() && P.plrt < P.stop ? "Here the bleeding still goes on, so blood, and stopping the bleeding, matter more than saline." : "A bolus of fluid would probably raise the output."}</div>`);
+  } else out.push(`<div class="alert warn"><b>Not fluid responsive: output ${sg(g.pct)}%</b>The heart is on the flat part of its curve: the extra blood raises the venous pressure by ${f1(g.drap)} mmHg and the output hardly at all. ${P.type === "cardio" ? "Fluid would congest the lungs; the pump itself needs treating." : P.type === "obstr" ? "Relieving the obstruction treats the cause." : "More fluid would mostly raise the pressure behind the heart."}</div>`);
+  putHTML($("#tMsg"), out.join(""));
+}
 function renderRO(){
   const s = Sim.s, r = Sim.r, D = O.delta;
   ro("map30", f0(s.map30), "mmHg", D(s.map30, r.map30)); ro("hr30", f0(s.hr30), "/min", D(s.hr30, r.hr30)); ro("co30", f1(s.co30), "L/min", D(s.co30, r.co30, 1));
@@ -4124,20 +4338,24 @@ function renderMsg(){
 const LABEL = {
   type: () => `${KIND[P.type]}`, cause: () => CAUSE[P.cause], relieve: () => P.relieve ? RELIEF_DONE[P.cause] : "Not relieved", sev: () => sevLabel(), ongo: () => `Bleeding goes on: ${P.ongo} mL/min`, stop: () => P.stop >= MIN ? "Bleeding not stopped" : `Bleeding stopped at ${P.stop} min`, reflex: () => `Baroreflex ${P.reflex}%`, tstart: () => `Treatment starts at ${P.tstart} min`,
   fluid: () => P.fluid ? `${(P.fluid / 1000).toFixed(2).replace(/0$/, "")} L of saline` : "No saline", blood: () => P.blood ? `${P.blood} red cell unit${P.blood > 1 ? "s" : ""}` : "No red cells",
-  nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline"
+  nora: () => P.nora ? `Noradrenaline ${f2(P.nora)} µg/kg/min` : "No noradrenaline", ino: () => P.ino ? `Dobutamine ${P.ino} µg/kg/min` : "No dobutamine", adr: () => P.adr ? `${P.adr} dose${P.adr > 1 ? "s" : ""} of adrenaline` : "No adrenaline",
+  plr: () => P.plr ? "Legs raised" : "Legs down", plrt: () => `Legs raised at ${P.plrt} min`
 };
 const TREAT = ["tstart", "fluid", "blood", "nora", "ino", "adr", "relieve", "stop"];
 const isChanged = k => P[k] !== DEFAULTS[k];
 function ongoing(){ return P.type === "bleed" && P.ongo > 0; }
 const anyTreat = () => ["fluid", "blood", "nora", "ino", "adr"].some(isChanged) || (P.type === "obstr" && isChanged("relieve"));
 function noteVars(){
-  const s = Sim.s;
-  return { lost6: f1(s.lost6), hb6: f0(s.hb6), ongo: P.ongo, stopTxt: P.stop >= MIN ? "never stopped" : `stopped at ${P.stop} minutes`, vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
+  const s = Sim.s, g = Sim.leg, yes = g.pct >= PLR_CUT;
+  return { plrt: P.plrt, co0: f1(g.co0), co1: f1(g.co1), rap0: f1(g.rap0), rap1: f1(g.rap1), plrpct: (g.pct >= 0 ? "+" : "") + f0(g.pct), plrup: f0(Math.max(0, g.pct)),
+    verdict: yes ? "A rise of 10% or more: fluid responsive." : "Under 10%: not fluid responsive.",
+    verdictMs: yes ? "That is more than a tenth, so fluid would probably help." : "That is less than a tenth, so more fluid would not help much.",
+    lost6: f1(s.lost6), hb6: f0(s.hb6), ongo: P.ongo, stopTxt: P.stop >= MIN ? "never stopped" : `stopped at ${P.stop} minutes`, vol: f0(2500 * P.sev / 100), cause: CAUSE_SHORT[P.cause], sat30: f0(s.sat30), co30: f1(s.co30), cvp30: f1(s.cvp30), map30: f0(s.map30), reflex: P.reflex, map6: f0(s.map6), co6: f1(s.co6), lac6: f1(s.lac6), uo6: f0(s.uo6), tstart: P.tstart, lacmax: f1(s.lacmax) };
 }
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing())).map(id => ({ id, section: "model", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(k => isChanged(k) && (k !== "sev" || P.type !== "none") && (k !== "tstart" || anyTreat()) && (!["cause", "relieve"].includes(k) || P.type === "obstr") && (k !== "ongo" || P.type === "bleed") && (k !== "stop" || ongoing()) && (k !== "plrt" || P.plr)).map(id => ({ id, section: id === "plr" || id === "plrt" ? "test" : "model", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -4150,6 +4368,7 @@ O.alter({
       if (P.type !== "none") N("reflex", "reflex");
       if (anyTreat()) N(["fluid", "blood", "nora", "ino", "adr", "relieve", "tstart"], "treat");
     }
+    if (sec === "test" && P.plr){ N(["plr", "plrt"], "legs"); if (P.type !== "none") N(["type", "sev"], "legsShock"); }
     if (sec === "compare" && P.type !== "none") N("reflex", "reflex");
     if (sec === "systems"){
       if (Sim.s.uo6 < 35 && P.type !== "none") N(["type", "sev", "reflex", ...TREAT], "kidney");
@@ -4162,7 +4381,7 @@ O.alter({
     if (["bleed", "cardio", "septic", "ana", "obstr"].includes(Q.get("type"))) P.type = Q.get("type");
     if (Object.hasOwn(OBS, Q.get("cause") || "")) P.cause = Q.get("cause");
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(Math.round(clamp(x, lo, hi) / st) * st * 1000) / 1000; };
-    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15);
+    num("sev", 10, 100, 10); num("reflex", 0, 100, 10); num("tstart", 0, 180, 5); num("fluid", 0, 4000, 250); num("blood", 0, 6, 1); num("nora", 0, .5, .05); num("ino", 0, 10, 1); num("adr", 0, 4, 1); num("relieve", 0, 1, 1); num("ongo", 0, 20, 5); num("stop", 15, 360, 15); num("plr", 0, 1, 1); num("plrt", 0, 360, 5);
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
@@ -4172,17 +4391,20 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
    ========================================================================= */
 O.exportData(() => [{ name: P.type === "none" ? "Healthy circulation" : P.type === "obstr" ? `Obstructive shock (${CAUSE[P.cause].toLowerCase()})` : `${NAME[P.type]} shock`,
   columns: ["Minutes", "Mean arterial pressure (mmHg)", "Heart rate (beats/min)", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Systemic vascular resistance (mmHg·min/L)", "Blood volume (L)", "Haemoglobin (g/L)", "Oxygen saturation (%)", "Oxygen delivery (mL/min)", "Lactate (mmol/L)", "Urine flow (mL/h)", "Blood lost (L)", "Healthy mean arterial pressure (mmHg)", "Healthy cardiac output (L/min)"],
-  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f2(o.lost / 1000), f1(REF[o.t].map), f2(REF[o.t].co)]) }]);
+  rows: Sim.run.filter(o => o.t % 10 === 0).map(o => [o.t, f1(o.map), f0(o.hr), f2(o.co), f1(o.rap), f1(o.svr), f2(o.vb / 1000), f0(o.Hb), f0(o.sat * 100), f0(o.DO2), f2(o.L), f0(o.uo), f2(o.lost / 1000), f1(REF[o.t].map), f2(REF[o.t].co)]) },
+  ...(P.plr ? [{ name: `Passive leg raise at ${P.plrt} min`, columns: ["", "Cardiac output (L/min)", "Right atrial pressure (mmHg)", "Mean systemic filling pressure (mmHg)", "Healthy cardiac output (L/min)", "Healthy right atrial pressure (mmHg)"],
+    rows: [["Before", f2(Sim.leg.co0), f1(Sim.leg.rap0), f1(Sim.leg.msfp0), f2(Sim.legRef.co0), f1(Sim.legRef.rap0)], ["Legs raised", f2(Sim.leg.co1), f1(Sim.leg.rap1), f1(Sim.leg.msfp1), f2(Sim.legRef.co1), f1(Sim.legRef.rap1)]] }] : [])]);
 O.exportLengths(() => [{ id: "run", label: "The six hours replayed", seconds: PLAY_S }]);
 
 /* =========================================================================
    RENDER AND LOOP
    ========================================================================= */
 function renderAll(){
-  renderRO(); renderMsg();
+  renderRO(); renderMsg(); renderLegs();
   putHTML($("#cTable"), compareTable());
   $("#sLegend").innerHTML = legend([["--map", "Pressure"], ["--co", "Cardiac output"], ["--lac", "Lactate"], ["--muted", "Healthy", "dash"]]);
   $("#gLegend").innerHTML = legend([["--co", "What the heart pumps"], ["--vr", "What the veins return"], ["--muted", "Healthy", "dash"]]);
+  $("#tLegend").innerHTML = legend([["--co", "What the heart pumps"], ["--vr", "What the veins return, legs raised"], ["--vr", "Before", "dash"], ["--muted", "Healthy, legs raised", "dash"]]);
   $("#cLegend").innerHTML = legend([...COLS.map(([c, n]) => [c, n]), ["--muted", "Healthy", "dash"]]);
   $("#fLegend").innerHTML = legend([["--map", "Blood flowing round"], ["--vr", "Stressed volume in the veins", "dot"], ["--muted", "Unstressed volume", "dot"]]);
 }
@@ -4195,12 +4417,13 @@ O.onTick((dt, real) => {
   if (O.visible(sC.node)) drawMain();
   if (O.visible(gC.node)) drawGuyton();
   if (O.visible(cC.node)) drawCompare();
+  if (O.visible(tC.node)) drawTest();
 });
 recompute(); buildControls(); buildFig(); syncUI(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildFig(); dirty(); }));
-window.__shock = { P, Sim, run, DEF, DEFAULTS, SH, OBS, setPlay: v => { PLAY.v = v; } };
+window.__shock = { P, Sim, run, legTest, DEF, DEFAULTS, SH, OBS, setPlay: v => { PLAY.v = v; } };
 O.start();
-renderAll(); drawFig(minuteAt()); drawMain(); drawGuyton(); drawCompare();
+renderAll(); drawFig(minuteAt()); drawMain(); drawGuyton(); drawCompare(); drawTest();
 })();
 
 </script>

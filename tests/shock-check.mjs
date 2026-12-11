@@ -21,6 +21,9 @@
        minutes; a pulmonary embolism lowers the oxygen saturation too, and a clot-dissolving drug helps over hours;
      - a bleed that goes on: it bleeds faster at a higher pressure, a slow one decompensates over hours,
        stopping it lets refill recover, and saline before it is stopped adds to the loss and dilutes the blood;
+     - a passive leg raise (300 mL into the stressed volume) raises a healthy output by about 10%, a bled
+       person's by far more (fluid responsive) and a failing pump's by less than 10% while its venous pressure
+       rises more; it does not change the run; its toggle and minute are one change each, in their own section;
      - the five kinds side by side differ in the way the textbooks say (central venous pressure high only
        in the failing pump and the obstruction; resistance low only in sepsis and anaphylaxis);
      - the figure's parts open the inspector; each control registers exactly one change; every scenario applies,
@@ -118,6 +121,15 @@ for (const scheme of ["light", "dark"]){
   const ge = await sim({ type: "bleed", sev: 60, tstart: 999 });
   ok(ge[360].lost === 1500 && ge[16].q === 0, "with no bleed that goes on, a bleed still stops at 15 min");
 
+  /* the passive leg raise */
+  const leg = (o, t) => pg.evaluate(([o, t]) => __shock.legTest(__shock.run({ ...__shock.DEFAULTS, ...o })[t]), [o, t]);
+  const lh = await leg({}, 30), lb = await leg({ type: "bleed", sev: 60, tstart: 999 }, 30), lc = await leg({ type: "cardio", sev: 80, tstart: 999 }, 30);
+  ok(near(lh.pct, 11, 2) && near(lh.msfp1 - lh.msfp0, 1.4, .05), `leg raise, healthy: output +${f(lh.pct)}% (filling pressure +${f(lh.msfp1 - lh.msfp0)} mmHg)`);
+  ok(lb.pct > 15 && lb.pct > lh.pct + 5, `leg raise after a 1.5 L bleed: +${f(lb.pct)}%, fluid responsive`);
+  ok(lc.pct < 10 && lc.pct > 0 && lc.drap > lh.drap, `leg raise in a failing pump: +${f(lc.pct)}%, under 10%, venous pressure +${f(lc.drap)} against +${f(lh.drap)}`);
+  const lr = await sim({ type: "bleed", sev: 60, plr: 1, plrt: 30 }), ln = await sim({ type: "bleed", sev: 60 });
+  ok(lr[360].map === ln[360].map && lr[360].co === ln[360].co, "the leg raise does not change the run");
+
   /* the five side by side */
   const E = await pg.evaluate(() => Object.fromEntries(Object.entries(__shock.Sim.four).map(([k, r]) => [k, __extremes(r)])));
   ok(Object.keys(E).length === 5 && E.obstr.rapHi > 3 && E.obstr.svrHi > E.obstr.svrLo, `the obstruction joins the comparison with a raised venous pressure (${f(E.obstr.rapHi)})`);
@@ -153,8 +165,15 @@ for (const scheme of ["light", "dark"]){
   ok(/Pressed from outside/.test(await pg.evaluate(() => { __shock.setPlay(.05); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(document.querySelector("#shockFig").textContent)))); })), "the figure shows the pressure round the heart (before the relief at 30 min)");
   const txt30 = await pg.evaluate(() => document.querySelector('[data-ro="map30"]').innerText);
   ok(/\d/.test(txt30), `readouts fill (${txt30.replace(/\n/g, " ")})`);
+  const nl = await items();
+  ok(await pg.$eval("#sl-plrt", n => n.closest(".sl").hidden) && /Raise the legs/.test(await pg.$eval("#tMsg", n => n.innerText)), "the leg raise's minute is hidden until the legs are raised");
+  await pg.click('#tLegs [data-v="1"]'); await pg.waitForTimeout(120);
+  await setRange("#sl-plrt", 90); await pg.waitForTimeout(120);
+  const legItems = await pg.$$eval(".alt-go", ns => ns.filter(n => /Legs raised/.test(n.textContent)).length);
+  ok(await items() === nl + 2 && legItems === 2 && /fluid responsive/i.test(await pg.$eval("#tMsg", n => n.innerText)) && /%/.test(await pg.$eval('[data-ro="plrpct"]', n => n.innerText)), `raising the legs and its minute are one change each (${await items() - nl}), with a verdict and readouts`);
+  ok(/Legs raised/.test(await pg.$eval("#test", n => n.innerText)), "the test section explains the leg raise in the changes notes");
   await pg.click("[data-alt-reset]"); await pg.waitForTimeout(300);
-  ok(await items() === 0 && await pg.evaluate(() => __shock.P.type === "none" && __shock.P.fluid === 0), "Reset all returns to healthy");
+  ok(await items() === 0 && await pg.evaluate(() => __shock.P.type === "none" && __shock.P.fluid === 0 && __shock.P.plr === 0), "Reset all returns to healthy");
 
   /* every scenario applies and resets */
   const scen = await pg.evaluate(() => OrganPage.get("alter.scenarios").map(s => s.id));

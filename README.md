@@ -83,9 +83,36 @@ On every page:
 
 **The questions page** (`explore/questions.html`, the *Questions* button in the header) lists every question by organ, plus cases that follow one person across organs. Diabetic ketoacidosis runs: the pancreas, then the kidneys, the lungs and the brain, with a strip under the changes bar to move between the stops. Four more cases are sketched.
 
-**Homeostasis loops** (`explore/homeostasis.html`, linked from the organ cards that take part): the glucose, blood-pressure, temperature, water-and-salt, pH and calcium loops as live models with sensor, control centre and effector; break a part and watch the loop's gain fall. The glucose loop runs both ways: a glucose drink, the same glucose into a vein (where the gut's incretins are missing, so insulin is a third lower and glucose climbs higher), or an insulin injection with no food, where glucagon and the rest of counter-regulation have to answer; or stop the insulin pump of someone with type 1 diabetes and watch ketones climb into ketoacidosis over a day, then treat it with insulin, saline and potassium into a vein and watch potassium fall as insulin returns. A hypoglycaemia can be treated as it happens: 15 g of fast sugar by the rule of 15, the same with a starchy snack after it, or an injection of glucagon when the person cannot swallow, each wearing off on its own time scale. An hour's exercise shows the liver keeping pace with the muscles as insulin falls, adrenaline pushing glucose up in a hard effort, and a run with type 1 diabetes going low unless the pump is turned down beforehand or a sports drink is sipped. In the water loop, desmopressin at the end of eight hours without water tells a pituitary that makes no ADH from kidneys that cannot hear it, and from someone who drinks ten litres a day out of habit. In the pH loop, breathing slowed by sedation for two days shows the same carbon dioxide meaning two different things: a pH of 7.30 within the hour, when only the blood's own buffers can answer, and 7.34 two days on once the kidneys have kept more bicarbonate, with the blood left alkaline for a day when breathing returns (and, in lungs already damaged, a far steeper fall). Plasma potassium follows the pH and the body's store, so a day of diarrhoea leaves it normal while hundreds of mmol are already lost and vomiting empties it through the kidneys; a day of ketoacids raises the anion gap where the same acid lost as bicarbonate in diarrhoea raises chloride instead, and a day of vomiting leaves the blood alkaline for days until a saline drip gives the kidneys back the salt they need to let the bicarbonate go. In the calcium loop, a low albumin lowers the total calcium a lab reports while the free calcium the loop defends stays normal, and two hours of overbreathing move calcium onto albumin faster than PTH can answer; a tumour making PTHrP drives calcium up while the parathyroids switch their own PTH off, the one thing they can withdraw. With scenarios and *Predict* questions like an organ page.
+**Homeostasis loops** (`explore/homeostasis.html`, linked from the organ cards that take part). Six loops run as live models, each with a sensor, a control centre and an effector: glucose, blood pressure, temperature, water and salt, pH, and calcium. Break a part and watch the loop's gain fall. Like an organ page, it has scenarios and *Predict* questions.
 
-**Shock** (`explore/shock.html`, linked from the heart, blood & vessels, lungs, kidneys, skin and spleen cards): choose bleeding (once, or a bleed that goes on until you stop it), a failing pump, sepsis, an allergic reaction or an obstruction (fluid round the heart, air trapped in the chest or a clot in the lungs), set how severe it is and how strongly the body answers, treat it with saline, red cells, noradrenaline, an inotrope or adrenaline, relieve the obstruction, or give antibiotics and drain the source of an infection, and add vasopressin or hydrocortisone when noradrenaline is not enough, at a time you pick, or titrate noradrenaline to a target pressure and watch the dose it takes, and watch pressure, output, lactate and urine over six hours against the heart-meets-veins curve; raise the legs at any minute to test whether fluid would help; the five kinds sit side by side. With scenarios and *Predict* questions like an organ page.
+- **Glucose**, in both directions:
+  - *Glucose by mouth or by vein*: the same glucose into a vein misses the gut's incretins, so insulin is a third lower and glucose climbs higher.
+  - *Insulin with no food*: glucagon and the rest of counter-regulation have to answer.
+  - *Ketoacidosis*: stop the insulin pump of someone with type 1 diabetes and ketones climb over a day. Treat it with insulin, saline and potassium into a vein, and watch potassium fall as insulin returns.
+  - *Treating a hypo*: 15 g of fast sugar (the rule of 15), the same followed by a starchy snack, or a glucagon injection when the person cannot swallow. Each wears off on its own time scale.
+  - *An hour's exercise*: the liver keeps pace with the muscles as insulin falls, and adrenaline pushes glucose up in a hard effort. With type 1 diabetes the run goes low unless the pump is turned down beforehand or a sports drink is sipped.
+- **Water and salt**: desmopressin after eight hours without water tells apart a pituitary that makes no ADH, kidneys that cannot respond to it, and someone who drinks ten litres a day out of habit.
+- **pH**:
+  - *Two days of sedation*: the same carbon dioxide means two things. The pH is 7.30 within the hour, when only the blood's buffers can answer, and 7.34 two days later, once the kidneys have kept more bicarbonate. When breathing returns, the blood stays alkaline for a day. In lungs already damaged, the fall is far steeper.
+  - *Potassium* follows the pH and the body's store: after a day of diarrhoea it still reads normal though hundreds of mmol are lost, while vomiting drains it through the kidneys.
+  - *Anion gap*: a day of ketoacids raises the gap, while the same acid load from losing bicarbonate in diarrhoea raises chloride instead.
+  - *Vomiting* leaves the blood alkaline for days, until a saline drip gives the kidneys back the salt they need to let the bicarbonate go.
+- **Calcium**:
+  - *Low albumin* lowers the total calcium a lab reports, while the free calcium the loop defends stays normal.
+  - *Two hours of overbreathing* move calcium onto albumin faster than PTH can answer.
+  - *A tumour making PTHrP* drives calcium up while the parathyroids switch off their own PTH, the only thing they can withdraw.
+
+**Shock** (`explore/shock.html`, linked from the heart, blood & vessels, lungs, kidneys, skin and spleen cards). Six hours of shock, with scenarios and *Predict* questions like an organ page.
+
+- **Choose the cause**: bleeding (once, or ongoing until you stop it), a failing pump, sepsis, an allergic reaction, or an obstruction (fluid round the heart, air trapped in the chest, or a clot in the lungs). Set how severe it is and how strongly the body answers.
+- **Treat it**, at a time you pick:
+  - saline, red cells, noradrenaline, an inotrope or adrenaline;
+  - relieve the obstruction, or give antibiotics and drain the source of an infection;
+  - add vasopressin or hydrocortisone when noradrenaline is not enough;
+  - or titrate noradrenaline to a target pressure and watch the dose it takes.
+- **Watch** pressure, cardiac output, lactate and urine over six hours, against the curve where the heart meets the veins.
+- **Raise the legs** at any minute to test whether fluid would help.
+- **Compare** the five kinds of shock side by side.
 
 ## Everywhere
 

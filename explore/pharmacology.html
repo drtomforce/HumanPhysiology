@@ -1091,13 +1091,13 @@ canvas.trace{ display:block; width:100%; }
     "ms": "With {liver}, the liver takes {E}% of what passes through it on the first pass, the half-life is {th} hours, and the average level is {ratio} times the usual.",
     "hs": "With {liver}: the liver extracts {E}% of the portal blood's drug, {F}% of a dose reaches the blood, the half-life is {th} h (usual {thRef} h) and the average level {cavg} {unit}, {ratio} times the usual.",
     "college": "{liver}: E {E}% at the first dose, F {F}%, CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); average {cavg} {unit} ({ratio}× the usual {cavgRef}).",
-    "phd": "{liver}: hepatic extraction {E}%, F {F}%, CL {cl} L/h (usual {clRef}), t½ {th} h; steady-state average {cavg} {unit} ({ratio}× the usual); time in the window {win}% (usual {winRef}%)."
+    "phd": "{liver}: hepatic extraction {E}%, F {F}%, CL {cl} L/h (usual {clRef}), t½ {th} h; steady-state average {cavg} {unit} ({ratio}× the usual); time {inWin} {win}% (usual {winRef}%)."
    },
    "kidney": {
     "ms": "With a GFR of {gfr} mL/min, the kidneys clear less: the half-life is {th} hours and the average level is {ratio} times the usual.",
     "hs": "At a GFR of {gfr} mL/min the drug is cleared at {cl} L/h (usual {clRef}), so the half-life is {th} h (usual {thRef}), steady state takes {ss} and the average level is {cavg} {unit}, {ratio} times the usual.",
     "college": "GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.",
-    "phd": "GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, steady state after {ss}; average {cavg} {unit} ({ratio}×), time in the window {win}%."
+    "phd": "GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%."
    },
    "binding": {
     "ms": "With albumin at {alb} g/L, {fu}% of the drug is free instead of {fuRef}%. The level you measure reads {lowPct}% of usual, but the free drug, the part that works, is {freeRatio} times what it was.",
@@ -1106,10 +1106,10 @@ canvas.trace{ display:block; width:100%; }
     "phd": "fu = 1/(1 + (1/fu₀ − 1)·alb/40) = {fu}%; V2 scaled by fu/fu₀; the total level is {lowPct}% of usual while the free level is {freeRatio}×. A low-extraction drug's CL rises with fu."
    },
    "dose": {
-    "ms": "{dose} {tau} for {days}: the level swings between {cmin} and {cmax} {unit}, averaging {cavg}, and is in the window {win}% of the time.",
-    "hs": "{dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); in the window {win}% of the time; steady state after {ss}.",
-    "college": "{dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time in the window {win}%; accumulation ratio {accum}; steady state after {ss}.",
-    "phd": "{dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% in the window; R {accum}; steady state after {ss}; effect {effTr}–{effPk} {effU}."
+    "ms": "{dose} {tau} for {days}: the level swings between {cmin} and {cmax} {unit}, averaging {cavg}, and is {inWin} {win}% of the time.",
+    "hs": "{dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; steady state after {ss}.",
+    "college": "{dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; steady state after {ss}.",
+    "phd": "{dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; steady state after {ss}; effect {effTr}–{effPk} {effU}."
    },
    "sat": {
     "ms": "Phenytoin's enzymes are close to their limit, so a change in dose makes a bigger change in level: {dosePct}% of the usual dose gives {ratio} times the usual average level.",
@@ -1118,8 +1118,8 @@ canvas.trace{ display:block; width:100%; }
     "phd": "Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, steady state after {ss}."
    },
    "window": {
-    "ms": "The level reaches {cmax} {unit} at the peak and {cmin} at the trough; the window is {wlo} to {whi}. The effect ({eff}) moves between {effTr} and {effPk} {effU}.",
-    "college": "Level {cmin}–{cmax} {unit} against a window of {wlo}–{whi}: in it {win}% of the time (usual {winRef}%). {eff}: {effTr} to {effPk} {effU}; the effect site lags the blood by about {lag} min."
+    "ms": "The level reaches {cmax} {unit} at the peak and {cmin} at the trough; {winIs}. The effect ({eff}) moves between {effTr} and {effPk} {effU}.",
+    "college": "Level {cmin}–{cmax} {unit}; {winIs}, and the level is {inWin} {win}% of the time (usual {winRef}%). {eff}: {effTr} to {effPk} {effU}; the effect site lags the blood by about {lag} min."
    },
    "sens": {
     "ms": "A {sens} patient: the same level gives a different effect. The curve is shifted, and the window means something different for them.",
@@ -1178,7 +1178,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "Propranolol 80 mg twice a day, then a run. At steady state the drug is in the blood and the heart, and the heart rate on a run is about a fifth lower than without it.",
     "hs": "On the usual propranolol dose the level averages ~30 µg/L and lowers the exercise heart rate by about a fifth, which is what the exercise page's β-blocker setting does.",
     "college": "At steady state propranolol 80 mg bd gives a level of ~30 µg/L (window 20–100 µg/L) and an Emax effect of ~20% on the exercise heart rate (Emax 30%, EC50 12 µg/L), matching the exercise page's 0.8 × maximum heart rate.",
-    "phd": "The effect curve is linear in the window's lower half, so the effect tracks the level through the dosing interval: 13% at the trough, 25% at the peak."
+    "phd": "The EC50 (12 µg/L) lies below the window, so the whole window sits on the flattening part of the Emax curve: the effect still follows the level through the interval (13% at the trough, 25% at the peak), but tripling the level adds only a few percentage points of β-blockade."
    },
    {
     "id": "kidney",
@@ -1205,7 +1205,7 @@ canvas.trace{ display:block; width:100%; }
     ],
     "ms": "An 84-year-old with atrial fibrillation and kidney failure is given digoxin 250 µg a day, the dose that suited her younger sister. The drug leaves by the kidneys, so it builds up for weeks: nausea, yellow vision and a slow pulse follow.",
     "hs": "Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.",
-    "college": "At GFR 25, CL falls 7.2 → ~3.2 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, with a steady state after about 15 days: toxic (> 2 µg/L) from the second week.",
+    "college": "At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, with a steady state after about two weeks: toxic (> 2 µg/L) from the second week.",
     "phd": "Digoxin's ~70% renal clearance halves at GFR 25; with hypokalaemia (the 'sensitivity' control) the toxic threshold falls further. Reducing the dose (62.5–125 µg), checking the level at least 6 hours post-dose and the potassium are the standard measures."
    },
    {
@@ -1230,9 +1230,9 @@ canvas.trace{ display:block; width:100%; }
      "days": "28"
     },
     "ms": "A man on phenytoin has a seizure, and his doctor raises the dose by 15%. The level nearly doubles over the weeks that follow and he becomes unsteady, because the liver's enzymes can't keep up.",
-    "hs": "Phenytoin's enzymes are close to their limit. A 15% rise in dose (300 to 345 mg) lifts the average level from about 12 to about 21 mg/L, above the window, and the half-life lengthens as the level rises.",
-    "college": "Michaelis–Menten kinetics (Vmax ~5.7 mg/kg/day, Km 4 mg/L): Css = Km·R/(Vmax − R), so R/Vmax from 0.73 to 0.84 raises Css from ~11 to ~21 mg/L, and the half-life from 30 to ~48 h.",
-    "phd": "Richens & Dunlop (1975) showed that in individual patients the serum level rises disproportionately with the dose, so that a small increment can take it from the window to toxic; hence small increments and a level only after steady state (about two weeks)."
+    "hs": "Phenytoin's enzymes are close to their limit. A 15% rise in dose (300 to 345 mg) lifts the average level from about 12 to about 21 mg/L within four weeks, above the window, and it is still climbing towards about 25; the half-life lengthens as the level rises.",
+    "college": "Michaelis–Menten kinetics (Vmax ~5.7 mg/kg/day, Km 4 mg/L): Css = Km·R/(Vmax − R), so R/Vmax from 0.75 to 0.86 raises Css from ~12 to ~25 mg/L. Getting there is slow: four weeks in, the level is ~21 mg/L and the half-life has lengthened from 30 to ~48 h.",
+    "phd": "Richens & Dunlop (1975) showed that in individual patients the serum level rises disproportionately with the dose, so that a small increment can take it from the window to toxic; hence small increments and a level only after steady state, which takes about two weeks at the usual dose and longer the nearer the dose is to Vmax."
    },
    {
     "id": "lowalb",
@@ -1398,7 +1398,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Yes. Digoxin leaves mostly through the kidneys. With a quarter of the filtration, its half-life roughly doubles to about four days, and the level keeps rising for two weeks, past the point where it is safe.",
-      "college": "Correct. About 70% of digoxin's clearance is renal; at GFR 25 the total clearance falls from ~6.4 to ~3 L/h, the half-life doubles to ~100 h, and the steady state (after ~15 days) is ~2.6 µg/L, above the toxic threshold of 2 µg/L."
+      "college": "Correct. About 70% of digoxin's clearance is renal; at GFR 25 the total clearance falls from ~6.4 to ~3 L/h, the half-life doubles to ~100 h, and the steady state (after about two weeks) is ~2.6 µg/L, above the toxic threshold of 2 µg/L."
      }
     },
     {
@@ -1497,7 +1497,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Yes. At 300 mg a day the liver is working at three-quarters of its limit. Raising the dose pushes it close to the limit, so the clearance falls as the level climbs, and the level rises much more than the dose.",
-      "college": "Correct. Css = Km·R/(Vmax − R): R/Vmax goes from 0.73 to 0.84 and Css from ~11 to ~21 mg/L. Clearance falls as the level rises, so the half-life lengthens from ~30 to ~50 h and the steady state takes weeks."
+      "college": "Correct. Css = Km·R/(Vmax − R): R/Vmax goes from 0.75 to 0.86 and Css from ~12 to ~25 mg/L (four weeks in, the level is already ~21). Clearance falls as the level rises, so the half-life lengthens from ~30 to ~50 h and the steady state takes about five weeks."
      }
     },
     {
@@ -3797,7 +3797,7 @@ const QH0 = 87, ALB0 = 40, DT = .02, SPH = 10;       /* liver blood flow L/h, no
 const DRUGS = {
   paracetamol: { id: "paracetamol", name: "Paracetamol", kind: "A common painkiller", dose: 1000, tau: 6, d0: 2, loadX: 2, unit: "mg/L", uk: 1, du: "mg", dk: 1,
     fabs: 1, ka: 3, lag: .15, foodKa: .4, foodLag: .45, X0: 28, clr: .5, fu0: .85, alb: 0, V1: 40, V2: 26, Q12: 30, ke0: .6,
-    eff: { label: "Pain relief", unit: "%", emax: 100, ec50: 10, h: 1 }, win: [10, 20], toxic: null, oneH: 12, site: "Pain pathways" },
+    eff: { label: "Pain relief", unit: "%", emax: 100, ec50: 10, h: 1 }, win: [10, 20], target: true, maxDay: 4000, toxic: null, oneH: 12, site: "Pain pathways" },
   propranolol: { id: "propranolol", name: "Propranolol", kind: "A β-blocker", dose: 80, tau: 12, d0: 3, loadX: 2, unit: "µg/L", uk: 1000, du: "mg", dk: 1,
     fabs: .9, ka: 1.2, lag: .2, foodKa: .6, foodLag: .3, X0: 203, clr: .05, fu0: .1, alb: .3, V1: 110, V2: 170, Q12: 90, ke0: 1.2,
     eff: { label: "Exercise heart rate lowered", unit: "%", emax: 30, ec50: .012, h: 1 }, win: [.02, .1], toxic: null, oneH: 18, site: "Heart" },
@@ -3869,15 +3869,26 @@ function summarise(o, p){
   const f = o.flags, K = f.K, D = K.D, H = f.H, w = Math.min(f.tau, H), a = Math.round((H - w) * SPH), win = o.slice(a);
   const [lo, hi] = D.win, rd = D.after && D.after < f.tau ? win.filter(x => (x.t + 1e-6) % f.tau >= D.after) : win, mean = arr => arr.reduce((s, x) => s + x.C, 0) / arr.length;
   const peak = Math.max(...win.map(x => x.C)), trough = Math.min(...win.map(x => x.C)), avg = mean(win), free = avg * K.fu;
-  const inW = rd.filter(x => x.C >= lo && x.C <= hi).length / rd.length, above = rd.filter(x => x.C > hi).length / rd.length, tox = D.toxic ? rd.filter(x => x.C > D.toxic).length / rd.length : 0;
+  const inW = rd.filter(x => x.C >= lo && (D.target || x.C <= hi)).length / rd.length, above = rd.filter(x => x.C > hi).length / rd.length, tox = D.toxic ? rd.filter(x => x.C > D.toxic).length / rd.length : 0;
   const effs = win.map(x => x.eff);
   /* means over each dosing interval: how fast the level builds */
   const means = [];
   for (const d of f.dosing){ const i0 = Math.round(d.t * SPH), i1 = Math.min(o.length, Math.round((d.t + f.tau) * SPH)); if (i1 - i0 >= f.tau * SPH * .99 || !means.length) means.push(mean(o.slice(i0, Math.max(i1, i0 + 1)))); }
   const mf = means[means.length - 1], i90 = means.findIndex(m => m >= .9 * mf), rising = means.length > 2 && Math.pow(mf / means[means.length - 2], 24 / f.tau) > 1.03;
   const th = halfLife(K, avg);
+  /* when the level reaches 90% of its plateau, from the drug's own constants rather than the course's
+     last days (which call a slow climb steady): 3.3 half-lives for a first-order drug; for a saturable
+     one the Michaelis–Menten time to 90% (Winter: t90 = Km·V·(2.3·Vmax − 0.9·R)/(Vmax − R)²), with no
+     plateau at all if the dose reaches Vmax; a loading dose keeps the estimate from the run itself */
+  let ss = rising ? null : (i90 < 0 ? H : i90 * f.tau + th) / 24;
+  if (!p.load){
+    if (D.sat){
+      const vm = D.vmax * K.L.enz, km = D.km * D.fu0 / K.fu, R = D.dose * p.dose * 24 / f.tau * (f.iv ? 1 : D.fabs);
+      ss = R >= vm ? null : km * (K.V1 + K.V2) * (2.3 * vm - .9 * R) / Math.pow(vm - R, 2);
+    } else ss = 3.3 * th / 24;
+  }
   return { cmax: peak, cmin: trough, cavg: avg, cfree: free, win: 100 * inW, above: 100 * above, tox: 100 * tox, effPk: Math.max(...effs), effTr: Math.min(...effs), effAvg: effs.reduce((s, x) => s + x, 0) / effs.length,
-    tHalf: th, cl: o[o.length - 1].CL, vd: K.V1 + K.V2, fu: K.fu, accum: means.length > 1 ? mf / means[0] : 1, rising, ssDays: rising ? null : (i90 < 0 ? H : i90 * f.tau + th * 1.0) / 24, doses: f.dosing.length, tau: f.tau, H };
+    tHalf: th, cl: o[o.length - 1].CL, vd: K.V1 + K.V2, fu: K.fu, accum: means.length > 1 ? mf / means[0] : 1, rising, ssDays: ss, doses: f.dosing.length, tau: f.tau, H };
 }
 /* the first dose on its own: where it went */
 function summariseOne(o, p){
@@ -3988,6 +3999,11 @@ const daysText = d => d === 1 ? "1 day" : `${d} days`;
 const LIVER_NAME = { normal: "A healthy liver", cirrhosis: "Cirrhosis", inducer: "An enzyme inducer", inhibitor: "An enzyme inhibitor" };
 const LIVER_TEXT = { normal: "a healthy liver", cirrhosis: "cirrhosis (less blood flow, fewer working cells, shunts around the liver)", inducer: "an enzyme-inducing drug (such as rifampicin) switching on the liver's enzymes", inhibitor: "an enzyme-inhibiting drug (such as cimetidine) switching them down" };
 const SENS = { 1: "usual", .5: "more sensitive", 2: "less sensitive" };
+/* paracetamol has no monitored range: its 10 mg/L is a target for pain relief (target: true), and win[1] only scales the axes */
+const isTarget = () => !!D().target;
+const winWord = () => isTarget() ? "above the target" : "in the window";
+const WIN_LABEL = () => isTarget() ? "Time above the target" : "Time in the window";
+const ABOVE_LABEL = () => isTarget() ? `Time above ${fc(D().win[1])} ${D().unit}` : "Time above the window";
 
 /* =========================================================================
    CONTROLS
@@ -4102,7 +4118,7 @@ function drawFig(){
   FIG.lm.bar.setAttribute("width", (FIG.lm.w * clamp(d.sat ? o.satu : o.E)).toFixed(1));
   const ax = Math.max(d.win[1] * 1.6, d.toxic ? d.toxic * 1.1 : 0), xp = v => FIG.bm.w * clamp(v / ax);
   FIG.bm.bar.setAttribute("width", xp(o.C).toFixed(1));
-  FIG.win.setAttribute("x", (NODES.blood.x + 12 + xp(d.win[0])).toFixed(1)); FIG.win.setAttribute("width", Math.max(2, xp(d.win[1]) - xp(d.win[0])).toFixed(1));
+  FIG.win.setAttribute("x", (NODES.blood.x + 12 + xp(d.win[0])).toFixed(1)); FIG.win.setAttribute("width", (d.target ? 2 : Math.max(2, xp(d.win[1]) - xp(d.win[0]))).toFixed(1));
   /* where the dose is */
   let x = 16; const W = 688, tot = BAR.reduce((s, [k]) => s + Math.max(0, o[k]), 0) || 1;
   FIG.barT.textContent = `Where the ${doseText()} is`;
@@ -4135,7 +4151,7 @@ const dot = (o, k, col, f = x => x) => h => ({ y: f(at(o, h)[k]), col });
 const levelPanel = (hmax, h = 1.2) => {
   const d = D(), U = d.uk, top = Math.min(Math.max(hmax, d.win[1] * 1.3 * U), d.win[1] * 6 * U), a = axis(top);
   const lines = d.toxic ? [{ y: d.toxic * U, col: "--warn", label: "toxic" }] : [];
-  return { h, min: 0, max: a.max, unit: `Level in the blood (${d.unit})`, ticks: a.ticks, tick: a.tick, zone: { lo: d.win[0] * U, hi: d.win[1] * U, col: "--ok", label: "window" }, lines };
+  return { h, min: 0, max: a.max, unit: `Level in the blood (${d.unit})`, ticks: a.ticks, tick: a.tick, zone: d.target ? null : { lo: d.win[0] * U, hi: d.win[1] * U, col: "--ok", label: "window" }, lines: d.target ? [{ y: d.win[0] * U, col: "--ok", label: "target for pain relief" }, ...lines] : lines };
 };
 const effPanel = (h = .9) => { const e = D().eff; return { h, min: 0, max: e.emax, unit: `${e.label} (${e.unit})`, ticks: [0, .25, .5, .75, 1].map(f => +(f * e.emax).toFixed(1)) }; };
 function drawOne(){
@@ -4176,8 +4192,9 @@ function drawEff(){
   ctx.clearRect(0, 0, W, Hh);
   const a = axis(Math.max(s.cmax, d.win[1] * 1.7, d.toxic ? d.toxic * 1.2 : 0) * U), xm = a.max, X = v => L + clamp(v / xm) * (W - L - R), Y = v => T + (1 - clamp(v / e.emax)) * (Hh - T - B);
   const mut = C("--muted"), grid = C("--line");
-  ctx.globalAlpha = .13; ctx.fillStyle = C("--ok"); ctx.fillRect(X(d.win[0] * U), T, X(d.win[1] * U) - X(d.win[0] * U), Hh - T - B); ctx.globalAlpha = 1;
-  txt(ctx, "window", X(d.win[0] * U) + 4, T + 12, C("--ok"));
+  if (d.target){ line(ctx, X(d.win[0] * U), T, X(d.win[0] * U), Hh - B, C("--ok"), 1.2, [2, 3]); txt(ctx, "target", X(d.win[0] * U) + 4, T + 12, C("--ok")); }
+  else { ctx.globalAlpha = .13; ctx.fillStyle = C("--ok"); ctx.fillRect(X(d.win[0] * U), T, X(d.win[1] * U) - X(d.win[0] * U), Hh - T - B); ctx.globalAlpha = 1;
+    txt(ctx, "window", X(d.win[0] * U) + 4, T + 12, C("--ok")); }
   for (let k = 0; k <= 4; k++){ const v = e.emax * k / 4; line(ctx, L, Y(v), W - R, Y(v), grid, 1); txt(ctx, String(+v.toFixed(1)), L - 6, Y(v) + 3.5, mut, "right"); }
   a.ticks.forEach(t => { line(ctx, X(t), Hh - B, X(t), Hh - B + 4, mut, 1); txt(ctx, a.tick(t), X(t), Hh - B + 16, mut, "center"); });
   txt(ctx, `${e.label} (${e.unit})`, L, T - 9, mut, "left", FONT_B); txt(ctx, `level at the effect site, as a total level in the blood (${d.unit})`, W - R, Hh - 8, mut, "right");
@@ -4209,7 +4226,7 @@ function peopleTable(){
     const s = p.s, v = x => (x * U).toFixed(dp(Math.abs(x * U)));
     return `<tr><td><i class="sw" style="background:var(${PCOL[i]})"></i>${esc(p.name)}</td><td>${f0(p.o.F)}</td><td>${f1(s.tHalf)}</td><td>${f1(s.cl)}</td><td>${v(s.cmax)}</td><td>${v(s.cmin)}</td><td>${v(s.cavg)}</td><td>${v(s.cfree)}</td><td>${f0(s.win)}</td><td>${f0(s.effPk)}</td></tr>`;
   }).join("");
-  return `<table><caption class="sr-only">The same regimen in four people</caption><thead><tr><th>Who</th><th>Reaches the blood<span class="u">%</span></th><th>Half-life<span class="u">h</span></th><th>Clearance<span class="u">L/h</span></th><th>Highest level<span class="u">${d.unit}</span></th><th>Lowest level<span class="u">${d.unit}</span></th><th>Average<span class="u">${d.unit}</span></th><th>Free average<span class="u">${d.unit}</span></th><th>In the window<span class="u">%</span></th><th>Effect at the peak<span class="u">${esc(d.eff.unit)}</span></th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table><caption class="sr-only">The same regimen in four people</caption><thead><tr><th>Who</th><th>Reaches the blood<span class="u">%</span></th><th>Half-life<span class="u">h</span></th><th>Clearance<span class="u">L/h</span></th><th>Highest level<span class="u">${d.unit}</span></th><th>Lowest level<span class="u">${d.unit}</span></th><th>Average<span class="u">${d.unit}</span></th><th>Free average<span class="u">${d.unit}</span></th><th>${d.target ? "Above the target" : "In the window"}<span class="u">%</span></th><th>Effect at the peak<span class="u">${esc(d.eff.unit)}</span></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 /* =========================================================================
@@ -4228,25 +4245,31 @@ function renderRO(){
   ro("ke0", f0(Math.LN2 / d.ke0 * 60), "min half-time");
   const sub = (k, dd = 0) => O.changed() ? `usual ${k.toFixed(dd)}` : "";
   O.setStat("f", f0(o.F), sub(ro1.F)); O.setStat("th", f1(s.tHalf), sub(rs.tHalf, 1));
-  O.setStat("win", f0(s.win), sub(rs.win)); O.setStat("ss", s.ssDays == null ? "not yet" : f1(s.ssDays), rs.ssDays == null ? "" : sub(rs.ssDays, 1));
+  const tile = $('[data-stat="win"] .l'); if (tile) tile.textContent = d.target ? "Average pain relief" : "Time in the window";
+  $$('[data-ro="win"]').forEach(n => { const l = n.previousElementSibling; if (l) l.textContent = WIN_LABEL(); });
+  $$('[data-ro="above"]').forEach(n => { const l = n.previousElementSibling; if (l) l.textContent = ABOVE_LABEL(); });
+  if (d.target) O.setStat("win", f0(s.effAvg), sub(rs.effAvg)); else O.setStat("win", f0(s.win), sub(rs.win)); O.setStat("ss", s.ssDays == null ? "not yet" : f1(s.ssDays), rs.ssDays == null ? "" : sub(rs.ssDays, 1));
 }
 function renderMsg(){
   const d = D(), s = Sim.s, o = Sim.o, bits = [], U = d.uk, lvl = x => `${fc(x)} ${d.unit}`;
   bits.push(`<div class="alert"><b>${esc(d.name)} ${doseText()} ${tauText()} for ${daysText(P.days)}</b>${esc(d.kind)}. ${P.route === "iv" ? "Straight into the blood, so the whole dose arrives." : `${f0(o.F)}% of each tablet reaches the blood${o.fp > 15 ? `, ${f0(o.fp)}% is destroyed by the liver on its first pass` : ""}${o.lost > 5 ? `, ${f0(o.lost)}% is never absorbed` : ""}.`} The level swings between ${lvl(s.cmin)} and ${lvl(s.cmax)}, averaging ${lvl(s.cavg)}.</div>`);
   const mx = s.cmax;
-  if (d.id === "phenytoin" && mx > .04) bits.push(`<div class="alert warn"><b>${lvl(mx)}: drowsy and confused</b>Above about 40 mg/L phenytoin causes drowsiness and confusion on top of the unsteady walk and eye tremor of the lower levels.</div>`);
-  else if (d.id === "phenytoin" && mx > .03) bits.push(`<div class="alert warn"><b>${lvl(mx)}: unsteady</b>Above about 30 mg/L the walk becomes unsteady (ataxia); above 20 mg/L the eyes show a fine tremor (nystagmus).</div>`);
-  else if (d.id === "phenytoin" && mx > .02) bits.push(`<div class="alert warn"><b>${lvl(mx)}: above the window</b>Above about 20 mg/L the eyes show a fine tremor on looking to the side (nystagmus), the first sign of too much.</div>`);
+  if (d.id === "phenytoin" && mx > 40) bits.push(`<div class="alert warn"><b>${lvl(mx)}: drowsy and confused</b>Above about 40 mg/L phenytoin causes drowsiness and confusion on top of the unsteady walk and eye tremor of the lower levels.</div>`);
+  else if (d.id === "phenytoin" && mx > 30) bits.push(`<div class="alert warn"><b>${lvl(mx)}: unsteady</b>Above about 30 mg/L the walk becomes unsteady (ataxia); above 20 mg/L the eyes show a fine tremor (nystagmus).</div>`);
+  else if (d.id === "phenytoin" && mx > 20) bits.push(`<div class="alert warn"><b>${lvl(mx)}: above the window</b>Above about 20 mg/L the eyes show a fine tremor on looking to the side (nystagmus), the first sign of too much.</div>`);
   if (d.id === "digoxin" && s.tox > 0) bits.push(`<div class="alert warn"><b>Digoxin above 2 µg/L for ${f0(s.tox)}% of the time</b>Nausea, loss of appetite, confusion, yellow-green vision and a slow or irregular pulse: toxicity, which can be fatal. Cut the dose and check the potassium; the kidneys clear this drug, so it builds up when they fail.</div>`);
   else if (d.id === "digoxin" && s.above > 40) bits.push(`<div class="alert warn"><b>Above the window</b>Readings taken at least 6 hours after the dose are above 1 µg/L for ${f0(s.above)}% of the time: close to the toxic range, with little room for error.</div>`);
   if (s.rising) bits.push(`<div class="alert warn"><b>Still climbing at the end</b>${d.sat ? "At this dose the liver's enzymes are close to saturated, so the level keeps rising for weeks and might not stop." : "The level has not settled: a longer course would reach a higher steady state."}</div>`);
-  if (d.sat && s.tox === 0 && s.cavg > .014 && P.dose > 1.05) bits.push(`<div class="alert"><b>${f0(100 * (P.dose - 1))}% more drug, ${f1(s.cavg / Sim.ref.s.cavg)}× the level</b>Metabolism that saturates (Michaelis–Menten) turns a small rise in dose into a large rise in level; the clearance falls as the level rises.</div>`);
+  if (d.sat && s.tox === 0 && s.cavg > 14 && P.dose > 1.05) bits.push(`<div class="alert"><b>${f0(100 * (P.dose - 1))}% more drug, ${f1(s.cavg / Sim.ref.s.cavg)}× the level</b>Metabolism that saturates (Michaelis–Menten) turns a small rise in dose into a large rise in level; the clearance falls as the level rises.</div>`);
   if (o.fp >= 40 && P.route === "oral") bits.push(`<div class="alert"><b>Most of the dose is lost on the first pass</b>The portal blood goes through the liver before it reaches anywhere else, and the liver takes ${f0(100 * Sim.one[Sim.one.length - 1].E)}% of what passes. Anything that changes the liver's blood flow or enzymes changes how much gets through.</div>`);
   if (P.liver === "cirrhosis" && d.id !== "digoxin") bits.push(`<div class="alert"><b>Cirrhosis</b>Fewer working cells and shunts around the liver: a drug the liver clears well is cleared less (half-life ${f1(s.tHalf)} h) and more of an oral dose escapes the first pass (${f0(o.F)}% reaches the blood).</div>`);
   if (P.gfr < 60 && d.clr > 2) bits.push(`<div class="alert warn"><b>GFR ${P.gfr} mL/min</b>The kidneys clear ${d.name.toLowerCase()}: the half-life is ${f1(s.tHalf)} h and the steady-state level ${f1(s.cavg / Sim.ref.s.cavg)}× the usual. The dose has to be cut, or the interval stretched.</div>`);
   if (P.alb < 32 && d.alb > .5) bits.push(`<div class="alert"><b>Albumin ${P.alb} g/L</b>${d.name} is carried on albumin, so the total level reads ${f0(100 * s.cavg / Sim.ref.s.cavg)}% of usual while the free drug, the part that works, is ${(s.cfree / Sim.ref.s.cfree).toFixed(2)}× what it was. Treat the free level, not the total.</div>`);
   if (P.food && P.route === "oral") bits.push(`<div class="alert"><b>With a meal</b>Food slows gastric emptying (the peak comes later and lower) and raises the liver's blood flow for a few hours, so a drug that depends on that flow is cleared faster; ${f0(o.F)}% reaches the blood.</div>`);
-  if (s.win >= 60 && s.tox === 0 && !s.rising) bits.push(`<div class="alert ok"><b>In the window</b>${f0(s.win)}% of the last interval is between ${lvl(d.win[0])} and ${lvl(d.win[1])}.</div>`);
+  const perDay = dosePt() * 24 / P.tau;
+  if (d.maxDay && perDay > d.maxDay * 1.001) bits.push(`<div class="alert warn"><b>${f1(perDay / 1000)} g a day: above the 4 g limit</b>Paracetamol's danger is the total taken, not a level reached at normal doses: above about 4 g a day (less in someone who is small, malnourished, drinks heavily or has liver disease) the liver's safe pathways run short and a toxic metabolite builds up. After an overdose the level is judged on a separate chart, against the hours since it was taken; this model does not show that damage.</div>`);
+  if (d.target) bits.push(`<div class="alert${s.win >= 50 ? " ok" : ""}"><b>Relief comes and goes with each dose</b>The level is above the ${lvl(d.win[0])} target for pain relief ${f0(s.win)}% of the time, from shortly after each dose, and the effect lags behind it, so relief rises and fades between ${f0(s.effTr)}% and ${f0(s.effPk)}%. That is why it is taken regularly, and why it is a modest painkiller. Paracetamol has no monitored range: the target comes from pain studies, not from blood tests in patients.</div>`);
+  else if (s.win >= 60 && s.tox === 0 && !s.rising) bits.push(`<div class="alert ok"><b>In the window</b>${f0(s.win)}% of the last interval is between ${lvl(d.win[0])} and ${lvl(d.win[1])}.</div>`);
   else if (s.win < 30 && s.tox === 0 && s.cmax < d.win[0] * 1.5) bits.push(`<div class="alert warn"><b>Below the window</b>The level stays under ${lvl(d.win[0])} for most of the interval: expect little effect.</div>`);
   putHTML($("#xMsg"), bits.join(""));
 }
@@ -4274,7 +4297,7 @@ function noteVars(){
   const pk = Sim.run.slice(Math.round((s.H - winLen()) * SPH)).reduce((b, x) => x.C > b.C ? x : b);
   return { drug: d.name, kind: d.kind.charAt(0).toLowerCase() + d.kind.slice(1), usualDose: `${fa(d.dose)} ${d.du}`, usualTau: tauTextOf(usualTau(P.drug)), route: P.route === "iv" ? "a vein" : "mouth", dose: doseText(), dosePct: f0(100 * P.dose), tau: tauText(), days: daysText(P.days), unit: d.unit, du: d.du,
     F: f0(o.F), fp: f0(o.fp), lost: f0(o.lost), tmax: f1(o.tmax), cmax1: fc(o.cmax1), E: f0(100 * Sim.one[0].E), th: f1(s.tHalf), thRef: f1(r.tHalf), cl: f1(s.cl), clRef: f1(Sim.ref.s.cl),
-    cmax: fc(s.cmax), cmin: fc(s.cmin), cavg: fc(s.cavg), cavgRef: fc(r.cavg), ratio: f1(s.cavg / r.cavg), cfree: fc(s.cfree), win: f0(s.win), winRef: f0(r.win), ss: s.ssDays == null ? "more than the course" : f1(s.ssDays) + " days",
+    cmax: fc(s.cmax), cmin: fc(s.cmin), cavg: fc(s.cavg), cavgRef: fc(r.cavg), ratio: f1(s.cavg / r.cavg), cfree: fc(s.cfree), win: f0(s.win), winRef: f0(r.win), inWin: winWord(), winIs: d.target ? `the target for pain relief is ${fc(d.win[0])} ${d.unit}` : `the window is ${fc(d.win[0])} to ${fc(d.win[1])} ${d.unit}`, ss: s.ssDays == null ? "more than the course" : f1(s.ssDays) + " days",
     liver: LIVER_TEXT[P.liver], gfr: P.gfr, alb: P.alb, fu: f0(100 * K.fu), fuRef: f0(100 * d.fu0), effPk: f0(s.effPk), effTr: f0(s.effTr), eff: d.eff.label, effU: d.eff.unit, sens: SENS[P.sens], lag: f0(Math.LN2 / d.ke0 * 60),
     wlo: fc(d.win[0]), whi: fc(d.win[1]), accum: f1(s.accum), foodNote: P.food ? " with a meal" : "", loadX: d.loadX, lowPct: f0(100 * s.cavg / r.cavg), freeRatio: (s.cfree / Sim.ref.s.cfree).toFixed(2), tpk: f1(pk.t % P.tau) };
 }
@@ -4343,9 +4366,9 @@ function renderAll(){
   putHTML($("#pTable"), peopleTable());
   $("#mLegend").innerHTML = legend([["--c-gut", "From the gut"], ["--drug", "Past the liver"], ["--c-liv", "Cleared by the liver"], ["--c-kid", "In the urine"], ["--c-tis", "To and from the tissues"], ["--c-site", "Effect"]]);
   $("#oLegend").innerHTML = legend([["--drug", "Level in the blood"], ["--c-gut", "In the gut"], ["--c-blood", "In the blood"], ["--c-tis", "In the tissues"], ["--c-liv2", "Metabolised and excreted"], ["--muted", "Never absorbed or lost on the first pass", "dash"]]);
-  $("#cLegend").innerHTML = legend([["--drug", "Level in the blood"], ["--c-site", d.eff.label], ["--ok", "The window", "dot"], ["--muted", `The usual regimen of ${d.name.toLowerCase()}`, "dash"]]);
+  $("#cLegend").innerHTML = legend([["--drug", "Level in the blood"], ["--c-site", d.eff.label], d.target ? ["--ok", "The target for pain relief", "dash"] : ["--ok", "The window", "dot"], ["--muted", `The usual regimen of ${d.name.toLowerCase()}`, "dash"]]);
   $("#lLegend").innerHTML = legend([["--drug", "Level in the blood"], ["--c-site", d.eff.label], ["--muted", "Usual regimen", "dash"]]);
-  $("#eLegend").innerHTML = legend([["--c-site", "The last dosing interval"], ["--ink", "The Emax curve (steady state)", "dash"], ["--ok", "The window", "dot"]]);
+  $("#eLegend").innerHTML = legend([["--c-site", "The last dosing interval"], ["--ink", "The Emax curve (steady state)", "dash"], d.target ? ["--ok", "The target for pain relief", "dash"] : ["--ok", "The window", "dot"]]);
   $("#pLegend").innerHTML = legend(PEOPLE.map((p, i) => [PCOL[i], p.name]));
   const h0 = Sim.people[0].s, same = Sim.people.slice(1).filter(p => Math.abs(p.s.cavg - h0.cavg) < .01 * h0.cavg).map(p => p.name.replace(/ \(.*\)/, "").toLowerCase());
   putHTML($("#pNote"), same.length ? `Lines that lie on top of each other are the same level: for ${esc(d.name.toLowerCase())}, ${esc(same.join(", "))} change${same.length === 1 ? "s" : ""} nothing, because it is not cleared that way or carried on that protein.` : "");

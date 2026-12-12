@@ -18,6 +18,9 @@
      - saturation: phenytoin +15% gives 1.6–2.2 × the average level and a longer half-life;
      - binding: albumin 25 g/L lowers phenytoin's total level to under 75% of usual while the free
        level stays within 5%;
+     - the messages: paracetamol shows a target for pain relief (no window), its average relief as
+       the headline and a warning above 4 g a day; phenytoin in its window raises no toxicity alert,
+       and at 22–23 mg/L only "above the window"; its steady state does not depend on the course length;
      - the effect lags the blood, and a loading dose of digoxin reaches 0.4 µg/L inside a day;
      - the page: the figure's parts open the inspector, each control registers one change, every
        scenario applies and "Reset all" returns to the usual regimen, the levels switch;
@@ -159,6 +162,26 @@ for (const scheme of ["light", "dark"]){
   await page.waitForFunction(() => window.__pharm && window.__pharm.Sim.run);
   const url = await page.evaluate(() => ({ drug: window.__pharm.P.drug, gfr: window.__pharm.P.gfr, dose: window.__pharm.P.dose, days: window.__pharm.P.days, tau: window.__pharm.P.tau }));
   ok(url.drug === "digoxin" && url.gfr === 25 && url.dose === 2 && url.days === 21 && url.tau === 24, `a shared link restores the set-up (${JSON.stringify(url)})`);
+
+  /* the messages and tiles that depend on the drug: paracetamol's target, phenytoin's levels in mg/L */
+  const view1 = async q => {
+    await page.goto(base + "explore/pharmacology.html" + q);
+    await page.waitForFunction(() => window.__pharm && window.__pharm.Sim.run);
+    await page.waitForTimeout(250);
+    return page.evaluate(() => ({ msg: [...document.querySelectorAll("#xMsg b")].map(n => n.textContent).join(" / "),
+      tile: document.querySelector('[data-stat="win"] .l').textContent, legend: document.querySelector("#cLegend").textContent }));
+  };
+  const pv = await view1("?drug=paracetamol");
+  ok(pv.tile === "Average pain relief" && /target/.test(pv.legend) && !/window/i.test(pv.msg) && /Relief comes and goes/.test(pv.msg), `paracetamol: a target for pain relief, not a window (${pv.tile}; ${pv.msg})`);
+  const pv2 = await view1("?drug=paracetamol&dose=1.5");
+  ok(/above the 4 g limit/.test(pv2.msg), `paracetamol 6 g a day warns of the daily limit (${pv2.msg})`);
+  const hv = await view1("?drug=phenytoin");
+  ok(hv.tile === "Time in the window" && !/drowsy|unsteady|above the window/.test(hv.msg), `phenytoin 300 mg (in the window) raises no toxicity alert (${hv.msg})`);
+  const hv2 = await view1("?drug=phenytoin&dose=1.15&days=28");
+  ok(/above the window/.test(hv2.msg) && !/drowsy|unsteady/.test(hv2.msg), `phenytoin 345 mg at 22–23 mg/L: above the window, not yet ataxic (${hv2.msg})`);
+  /* steady state comes from the drug's constants, not from where the course stops */
+  const ss10 = await sim("phenytoin"), ss28 = await sim("phenytoin", { days: 28 }), ss345 = await sim("phenytoin", { dose: 1.15, days: 28 });
+  ok(Math.abs(ss10.ssDays - ss28.ssDays) < .1 && within(ss10.ssDays, 9, 15) && ss345.ssDays > 28, `phenytoin steady state: ${ss10.ssDays.toFixed(1)} days on 300 mg whatever the course, ${ss345.ssDays.toFixed(0)} days on 345 mg`);
 
   /* the reading levels and the parts of the day */
   for (const level of ["ms", "hs", "college", "phd"]){

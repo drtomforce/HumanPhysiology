@@ -114,6 +114,8 @@ On every page:
 - **Raise the legs** at any minute to test whether fluid would help.
 - **Compare** the five kinds of shock side by side.
 
+**Altitude** (`explore/altitude.html`, linked from the lungs, kidneys, blood & vessels, bones and brain cards). Set a sleeping altitude up to 6000 m, how many days the ascent takes and how strongly the body answers, then watch three weeks go by: breathing rises within minutes, the kidneys give up bicarbonate over days so the breathing can rise further, and erythropoietin and new red cells arrive over weeks. Four heights run side by side, with scenarios and *Predict* questions like an organ page.
+
 ## Everywhere
 
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
@@ -141,7 +143,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check` | One page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

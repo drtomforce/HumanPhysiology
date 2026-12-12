@@ -93,6 +93,8 @@ On every page:
 
 **Exercise, whole body** (`explore/exercise.html`, linked from the heart, lungs, muscles, skin, kidneys, liver, blood & vessels and brain cards). Pick an untrained, active or trained person, a pace from a stroll to a sprint and how long to keep it up, then the weather, what they drink and eat on the way, and whether they take a β-blocker. A map of the body shows where the blood goes minute by minute, and the charts show heart, lactate, heat, water and fuel over the session, so you can see what gives out first: the reserve above threshold, the glycogen (the wall), the cooling or the sodium. Four people go from a walk to a sprint side by side, with scenarios and *Predict* questions like an organ page.
 
+**Pharmacology, one drug through the body** (`explore/pharmacology.html`, linked from the stomach & gut, liver, kidneys, blood & vessels, heart and brain cards). Choose paracetamol, propranolol, digoxin or phenytoin, by mouth or into a vein, with or without a meal, at any dose and interval, for up to four weeks. A map follows one dose from the gut through the liver's first pass into the blood, the tissues, the kidneys and the place where it acts; the charts show the level building to a steady state against the window where the drug works, and the effect lagging behind the level. Set the kidneys, the liver (cirrhosis, an enzyme inducer or inhibitor) and the albumin, and see the same regimen in four patients side by side, with scenarios and *Predict* questions like an organ page.
+
 ## Everywhere
 
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
@@ -120,7 +122,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check` | One page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

@@ -2659,7 +2659,7 @@ let ALT = null, started = false, urlTimer = 0, scenOpen = false;
    the stops and the way to the next one, and keeps the case in its own address bar. */
 const CASE_PAGES = { heart: "Heart", lungs: "Lungs", brain: "Brain", kidneys: "Kidneys", gut: "Stomach & gut", liver: "Liver", pancreas: "Pancreas", muscles: "Muscles", bones: "Bones",
   skin: "Skin", eyes: "Eyes", ears: "Ears", throat: "Throat", spleen: "Spleen & lymph nodes", glands: "Endocrine glands", blood: "Blood & vessels", reproductive: "Reproductive organs",
-  shock: "Shock", homeostasis: "Homeostasis loops" };
+  shock: "Shock", homeostasis: "Homeostasis loops", altitude: "Altitude" };
 let CASE = (() => {
   const id = params.get("case"), route = (params.get("route") || "").split("~").filter(Boolean).map(x => { const [page, scenario = ""] = x.split("."); return { page, scenario }; });
   const i = parseInt(params.get("stop"), 10);
@@ -2676,7 +2676,7 @@ function caseHref(i){
 const casePage = id => CASE_PAGES[id] || (id.charAt(0).toUpperCase() + id.slice(1));
 /* organ pages live in organs/, the cross-organ explorations in explore/: a link to a page in the
    other folder goes up a level */
-const EXPLORE_PAGES = ["shock", "homeostasis"];
+const EXPLORE_PAGES = ["shock", "homeostasis", "altitude"];
 const pageFile = id => {
   const dir = EXPLORE_PAGES.includes(id) ? "explore" : "organs", here = /\/explore\/[^/]*$/.test(location.pathname) ? "explore" : "organs";
   return (dir === here ? "" : `../${dir}/`) + `${encodeURIComponent(id)}.html`;

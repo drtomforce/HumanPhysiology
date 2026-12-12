@@ -89,6 +89,8 @@ On every page:
 
 **Altitude** (`explore/altitude.html`, linked from the lungs, kidneys, blood & vessels, bones and brain cards). Set a sleeping altitude up to 6000 m, how many days the ascent takes and how strongly the body answers, then watch three weeks go by: breathing rises within minutes, the kidneys give up bicarbonate over days so the breathing can rise further, and erythropoietin and new red cells arrive over weeks. Four heights run side by side, with scenarios and *Predict* questions like an organ page.
 
+**Fasting and feeding** (`explore/fasting.html`, linked from the liver, pancreas, muscles, brain, stomach & gut and kidneys cards). Follow up to a week without food, then the meal that breaks it, for an adult, a five-year-old or a woman late in pregnancy, with any diet beforehand, any amount of walking and a glucose drink or drip. A fuel map shows who burns what, hour by hour: the liver's glycogen carries the first day, new glucose from protein, glycerol and lactate the second, and ketones build over the week until they feed half the brain, while urinary nitrogen shows the protein spared. Four people run side by side, with scenarios and *Predict* questions like an organ page.
+
 ## Everywhere
 
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
@@ -116,7 +118,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check` | One page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

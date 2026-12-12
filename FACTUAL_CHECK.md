@@ -346,7 +346,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1365 | 2026-12-10 | #55 |
+| 2 ✅ | Heart | 1375 | 2026-12-12 | #55 |
 | 3 ✅ | Lungs | 968 | 2026-12-02 | |
 | 4 ✅ | Kidneys | 1110 | 2026-11-21 | #21 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
@@ -367,6 +367,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n | Homeostasis loops (`explore/homeostasis.html`): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8p | Altitude page (`explore/altitude.html`, added 2026-12-12): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -374,9 +375,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,504 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-11 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 462 verified, 11 failed, 260 partial | 2026-12-11 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,627 citations removed | 2026-12-11 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,514 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-12 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 472 verified, 11 failed, 269 partial | 2026-12-12 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,674 citations removed | 2026-12-12 |
 
 ## First steps
 

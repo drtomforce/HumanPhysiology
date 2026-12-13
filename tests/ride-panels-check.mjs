@@ -3,13 +3,15 @@
      node tests/ride-panels-check.mjs
    For a few rides, on a computer screen and on phones (portrait and landscape), it checks that:
      - the panels over the body are see-through (body.riding) and only the journey card and
-       its steps start open: the vital signs and the body systems start folded to a pill;
-     - each pill unfolds and folds its panel, and the card folds to one line from its kicker;
+       its steps start open: on a computer the vital signs and the body systems start folded
+       to a pill (each pill unfolds and folds its panel); on a phone both are hidden all ride;
+     - the card folds to one line from its kicker;
      - on a computer the side panel of steps folds away and back ("Hide the steps");
      - on a phone the steps are a sheet over the body: the current stop (and, on a phone at
        least 700 px tall, its text) shows without scrolling, and a tap on the handle folds it to a peek;
      - the rider stays in view, clear of the card and the sheet;
-     - on a phone the ride holds the screen: scrolling moves neither the card nor the sheet;
+     - on a phone the ride holds the screen: scrolling moves neither the card nor the sheet,
+       and the sheet sits flush with the bottom of the screen;
      - stopping the ride brings every panel back as it was.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
@@ -63,9 +65,9 @@ for (const scr of SCREENS) for (const ride of RIDES){
       card: R(card), cardFolded: card?.classList.contains("folded"), cardBody: vis(card?.querySelector(".j-btns")),
       cardBg: card ? getComputedStyle(card).backgroundColor : "",
       vitalsFolded: document.querySelector("#vitals").classList.contains("folded"),
-      vtShown: vis(document.querySelector("#vitals .vt")),
+      vtShown: vis(document.querySelector("#vitals .vt")), vitalsShown: vis(document.querySelector("#vitals")),
       sysFolded: document.querySelector("#sysSwitch").classList.contains("folded"),
-      swShown: vis(document.querySelector("#sysSwitch .sw")),
+      swShown: vis(document.querySelector("#sysSwitch .sw")), sysShown: vis(document.querySelector("#sysSwitch")),
       panelShown: vis(panel), sheet: panel.classList.contains("sheet"), peek: panel.classList.contains("peek"), panelR: R(panel),
       step: R(document.querySelector("#panel .journey-steps li.on")), text: R(document.querySelector("#panel .reading .text")),
       dot: R(dot), scene: R(document.querySelector("#scene")), vh: innerHeight, vw: innerWidth
@@ -80,8 +82,13 @@ for (const scr of SCREENS) for (const ride of RIDES){
     const a = s.cardBg.match(/(?:,|\/)\s*([\d.]+)\s*\)$/);
     if (!(a && +a[1] < 1)) fail(`the journey card isn't see-through (${s.cardBg})`);
   }
-  if (!s.vitalsFolded || s.vtShown) fail("the vital signs don't start folded");
-  if (!s.sysFolded || s.swShown) fail("the body systems don't start folded");
+  if (s.phone){
+    if (s.vitalsShown) fail("the vital signs show on a phone during the ride");
+    if (s.sysShown) fail("the body systems show on a phone during the ride");
+  } else {
+    if (!s.vitalsFolded || s.vtShown) fail("the vital signs don't start folded");
+    if (!s.sysFolded || s.swShown) fail("the body systems don't start folded");
+  }
   const landscape = s.vw > s.vh;
   if (s.phone){
     if (!s.sheet) fail("the steps aren't a sheet over the body");
@@ -98,29 +105,28 @@ for (const scr of SCREENS) for (const ride of RIDES){
   } else if (!s.dot) fail("no rider found on the body");
 
   /* on a phone the ride holds the screen: scrolling moves neither the card nor the sheet,
-     and nothing of the page shows below the sheet but the systems row */
+     and the sheet sits flush with the bottom */
   if (s.phone){
     const at = { card: s.card, sheet: s.panelR };
     await page.mouse.move(s.vw / 2, s.vh / 2); await page.mouse.wheel(0, 300); await page.waitForTimeout(400);
     await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(200);
     s = await state();
     if (Math.abs(s.card.y - at.card.y) > 2 || Math.abs(s.panelR.y - at.sheet.y) > 2) fail(`scrolling moves the card or the sheet (card ${at.card.y.toFixed(0)} → ${s.card.y.toFixed(0)}, sheet ${at.sheet.y.toFixed(0)} → ${s.panelR.y.toFixed(0)})`);
-    const gap = await page.evaluate(() => {
-      const p = document.querySelector("#panel").getBoundingClientRect(), r = document.querySelector("#sysSwitch").getBoundingClientRect();
-      return document.querySelector("#panel").classList.contains("peek") || innerWidth > innerHeight ? 0 : Math.round(Math.abs(innerHeight - p.bottom - r.height));
-    });
-    if (gap > 2) fail(`the space under the sheet doesn't match the systems row (${gap} px off)`);
+    const gap = Math.round(Math.abs(s.vh - s.panelR.b));
+    if (gap > 2) fail(`the sheet isn't flush with the bottom of the screen (${gap} px off)`);
   }
 
-  /* the folds (on a phone the vitals' pill sits in the bottom row) */
-  await page.click(s.phone ? "#sysSwitch .fold-tab.dock" : "#vitals .fold-tab"); await page.waitForTimeout(150);
-  s = await state(); if (s.vitalsFolded || !s.vtShown) fail("the vital signs pill doesn't unfold them");
-  await page.click("#vitals .fold-tab"); await page.waitForTimeout(150);
-  s = await state(); if (!s.vitalsFolded) fail("the vital signs pill doesn't fold them again");
-  await page.click("#sysSwitch .fold-tab:not(.dock)"); await page.waitForTimeout(150);
-  s = await state(); if (s.sysFolded || !s.swShown) fail("the body systems pill doesn't unfold them");
-  await page.click("#sysSwitch .fold-tab:not(.dock)"); await page.waitForTimeout(150);
-  s = await state(); if (!s.sysFolded) fail("the body systems pill doesn't fold them again");
+  /* the folds (on a computer; on a phone the vitals and systems are hidden) */
+  if (!s.phone){
+    await page.click("#vitals .fold-tab"); await page.waitForTimeout(150);
+    s = await state(); if (s.vitalsFolded || !s.vtShown) fail("the vital signs pill doesn't unfold them");
+    await page.click("#vitals .fold-tab"); await page.waitForTimeout(150);
+    s = await state(); if (!s.vitalsFolded) fail("the vital signs pill doesn't fold them again");
+    await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
+    s = await state(); if (s.sysFolded || !s.swShown) fail("the body systems pill doesn't unfold them");
+    await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
+    s = await state(); if (!s.sysFolded) fail("the body systems pill doesn't fold them again");
+  }
   await page.click(".journey.on .j-kicker"); await page.waitForTimeout(150);
   s = await state(); if (!s.cardFolded || s.cardBody) fail("the kicker doesn't fold the card");
   await page.click(".journey.on .j-kicker"); await page.waitForTimeout(150);
@@ -141,7 +147,7 @@ for (const scr of SCREENS) for (const ride of RIDES){
   await page.click(".journey.on [data-j=stop]"); await page.waitForTimeout(500);
   s = await state();
   if (s.riding) fail("body.riding stays on after the ride stops");
-  if (s.vitalsFolded || s.sysFolded) fail("panels stay folded after the ride stops");
+  if (s.vitalsFolded || s.sysFolded || !s.vitalsShown || !s.sysShown) fail("the vital signs or body systems don't come back after the ride stops");
   if (s.sheet) fail("the sheet stays open after the ride stops");
   if (errors.length) fail(`page errors: ${errors.join(" | ")}`);
   if (failed === before) console.log(`✓ ${tag}`);

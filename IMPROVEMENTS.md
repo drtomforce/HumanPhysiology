@@ -311,3 +311,12 @@ An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, 
 - **Citations beside the claims**: each number in the data files carries its ledger key, so an agent can find its sources in `fact-check/ledger.json` without opening the Fact check page.
 - **Tests**: the build's `--check` in the one place that runs the whole suite (see Tests in [5](#5-shared-and-supporting-work)).
 - Simplified: the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
+
+## 9. Improve the 3D-models of organs
+The heart is the first, rather rough, 3D-model of an organ. Wee need to make a plan on how to formalize the 3D-modeling of organs. Try the ideas on a copy, so `organs/*.html` and the shared engine stay as they are.Use the `lab/` folder. 
+
+### 9.1 Create a plan for further development
+- **Improve the heart 3D-model**: Try improving the heart furher for a more aesthetic experience, while still anatomically and functionally correct.
+- **Create a blueprint**: Create a blueprint for further development that can be scheduled for the remaining organs on Claude Code on the web
+
+

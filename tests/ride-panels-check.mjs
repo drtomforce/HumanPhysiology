@@ -9,6 +9,7 @@
      - on a phone the steps are a sheet over the body: the current stop (and, on a phone at
        least 700 px tall, its text) shows without scrolling, and a tap on the handle folds it to a peek;
      - the rider stays in view, clear of the card and the sheet;
+     - on a phone the ride holds the screen: scrolling moves neither the card nor the sheet;
      - stopping the ride brings every panel back as it was.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
@@ -96,12 +97,29 @@ for (const scr of SCREENS) for (const ride of RIDES){
     if (s.sheet && cx > s.panelR.x && cy > s.panelR.y) fail("the rider is under the sheet");
   } else if (!s.dot) fail("no rider found on the body");
 
-  /* the folds */
-  await page.click("#vitals .fold-tab"); await page.waitForTimeout(150);
+  /* on a phone the ride holds the screen: scrolling moves neither the card nor the sheet,
+     and nothing of the page shows below the sheet but the systems row */
+  if (s.phone){
+    const at = { card: s.card, sheet: s.panelR };
+    await page.mouse.move(s.vw / 2, s.vh / 2); await page.mouse.wheel(0, 300); await page.waitForTimeout(400);
+    await page.evaluate(() => window.scrollBy(0, 300)); await page.waitForTimeout(200);
+    s = await state();
+    if (Math.abs(s.card.y - at.card.y) > 2 || Math.abs(s.panelR.y - at.sheet.y) > 2) fail(`scrolling moves the card or the sheet (card ${at.card.y.toFixed(0)} → ${s.card.y.toFixed(0)}, sheet ${at.sheet.y.toFixed(0)} → ${s.panelR.y.toFixed(0)})`);
+    const gap = await page.evaluate(() => {
+      const p = document.querySelector("#panel").getBoundingClientRect(), r = document.querySelector("#sysSwitch").getBoundingClientRect();
+      return document.querySelector("#panel").classList.contains("peek") || innerWidth > innerHeight ? 0 : Math.round(Math.abs(innerHeight - p.bottom - r.height));
+    });
+    if (gap > 2) fail(`the space under the sheet doesn't match the systems row (${gap} px off)`);
+  }
+
+  /* the folds (on a phone the vitals' pill sits in the bottom row) */
+  await page.click(s.phone ? "#sysSwitch .fold-tab.dock" : "#vitals .fold-tab"); await page.waitForTimeout(150);
   s = await state(); if (s.vitalsFolded || !s.vtShown) fail("the vital signs pill doesn't unfold them");
-  await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
+  await page.click("#vitals .fold-tab"); await page.waitForTimeout(150);
+  s = await state(); if (!s.vitalsFolded) fail("the vital signs pill doesn't fold them again");
+  await page.click("#sysSwitch .fold-tab:not(.dock)"); await page.waitForTimeout(150);
   s = await state(); if (s.sysFolded || !s.swShown) fail("the body systems pill doesn't unfold them");
-  await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
+  await page.click("#sysSwitch .fold-tab:not(.dock)"); await page.waitForTimeout(150);
   s = await state(); if (!s.sysFolded) fail("the body systems pill doesn't fold them again");
   await page.click(".journey.on .j-kicker"); await page.waitForTimeout(150);
   s = await state(); if (!s.cardFolded || s.cardBody) fail("the kicker doesn't fold the card");

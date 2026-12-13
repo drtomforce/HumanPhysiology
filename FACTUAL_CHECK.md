@@ -334,7 +334,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
-| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers) | 2602 | 2026-11-29 | #33, #52, #54 |
+| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers) | 2602 | 2026-12-13 | #33, #52, #54 |
 | 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |
@@ -346,7 +346,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1375 | 2026-12-12 | #55 |
+| 2 ✅ | Heart | 1375 | 2026-12-13 | #55 |
 | 3 ✅ | Lungs | 968 | 2026-12-02 | |
 | 4 ✅ | Kidneys | 1110 | 2026-11-21 | #21 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
@@ -368,6 +368,10 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8n | Homeostasis loops (`explore/homeostasis.html`): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 8p | Altitude page (`explore/altitude.html`, added 2026-12-12): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8r | Exercise page (`explore/exercise.html`, added 2026-12-12): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8s | Pharmacology page (`explore/pharmacology.html`, added 2026-12-12): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
+| 8t | Lifespan page (`explore/lifespan.html`, added 2026-12-13): unchecked; `fact-check/scan.mjs` doesn't read `explore/` pages yet | | | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-11-19 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -375,9 +379,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,514 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-12 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 472 verified, 11 failed, 269 partial | 2026-12-12 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,674 citations removed | 2026-12-12 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,524 re-checked, 42 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-13 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 482 verified, 12 failed, 277 partial | 2026-12-13 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,684 citations removed | 2026-12-13 |
 
 ## First steps
 

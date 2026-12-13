@@ -16,6 +16,14 @@
        below 60 in the 60s with untreated high blood pressure; women reach osteoporosis at 70–80,
        earlier after an early menopause and later on HRT, and men not before 90; an athlete
        stays above 18 mL/kg/min past 90;
+     - before and at birth: the fetal distribution of the combined ventricular output (lungs
+       10–20%, ductus 40–50%, foramen ovale 20–30%, placenta 25–35%), streaming (pre-ductal above
+       post-ductal) and PA above aortic pressure; after birth the pre-ductal saturation rises
+       along Dawson's centiles, the foramen shuts, the duct shunts left to right and is closed by
+       2 days, and Qp:Qs is 1 at 8 weeks; PPHN keeps right-to-left shunts with a pre/post gap
+       that inhaled nitric oxide halves; a preterm duct stays open (Qp:Qs > 1.3) unless ibuprofen
+       closes it; pulmonary atresia desaturates as the duct closes and alprostadil holds it;
+       clamping the cord before the first breath deepens the early dip;
      - the vital signs: a newborn's heart 130–150/min and breathing 35–50/min, an adult's 60–80
        and 12–16; body water 70–80% at birth;
      - the page: the figure's parts open the inspector, each control registers one change,
@@ -97,20 +105,65 @@ for (const scheme of ["light", "dark"]){
   const old = await life({ sex: "f" }, [80]);
   ok(within(f.adult - old.at[80].h, 6, 10), `a woman is ${(f.adult - old.at[80].h).toFixed(1)} cm shorter at 80 than at 25`);
 
+  /* ---- before and at birth ---- */
+  const nb = (o, mins) => page.evaluate(({ o, mins }) => { const L = window.__life.nb, R = L.run(o); return mins.map(m => { const s = L.at(R, m); return { t: s.t, pre: s.pre, post: s.post, qp: s.F.lung, da: s.F.da, fo: s.F.fo, plac: s.F.plac, rv: s.F.rv, lv: s.F.lv, pa: s.P.pa, ao: s.P.aa, r: s.r, qpqs: s.qpqs }; }); }, { o, mins });
+  const [fet, m3, m10, h1, d2, w8] = await nb({}, [0, 3, 10, 60, 2880, 80640]), cvo = fet.rv + fet.lv, pc = x => `${(100 * x / cvo).toFixed(0)}%`;
+  ok(within(cvo, 420, 480) && within(fet.rv / cvo, .55, .65) && within(fet.qp / cvo, .1, .2) && within(fet.da / cvo, .4, .5) && within(fet.fo / cvo, .2, .3) && within(fet.plac / cvo, .25, .35),
+    `the fetus: combined output ${cvo.toFixed(0)} mL/kg/min, right ventricle ${pc(fet.rv)}, lungs ${pc(fet.qp)}, duct ${pc(fet.da)}, foramen ovale ${pc(fet.fo)}, placenta ${pc(fet.plac)}`);
+  ok(within(fet.pre, 60, 70) && fet.post < fet.pre - 4 && fet.pa > fet.ao, `streaming: the left heart gets ${fet.pre.toFixed(0)}%, the lower body ${fet.post.toFixed(0)}%; PA ${fet.pa.toFixed(0)} above the aorta's ${fet.ao.toFixed(0)} mmHg`);
+  ok(within(m3.pre, 70, 88) && within(m10.pre, 92, 99), `after birth the oxygen rises: ${m3.pre.toFixed(0)}% at 3 min, ${m10.pre.toFixed(0)}% at 10 min`);
+  ok(h1.fo < 1 && h1.da < -20 && d2.r < .2 && Math.abs(d2.da) < 2 && Math.abs(w8.qpqs - 1) < .02 && within(w8.pa, 12, 22),
+    `the switch: foramen ovale shut and the duct left to right (${(-h1.da).toFixed(0)} mL/kg/min) at 1 h, closed at 2 days (radius ${(100 * d2.r).toFixed(0)}%); PA ${w8.pa.toFixed(0)} mmHg at 8 weeks`);
+  const [pp] = await nb({ pvr: "high", lung: "mec" }, [60]), [pn] = await nb({ pvr: "high", lung: "mec", med: "ino" }, [60]);
+  ok(pp.pre - pp.post >= 8 && pp.da > 0 && pp.fo > 0 && pn.pre - pn.post < (pp.pre - pp.post) / 2 && pn.pre > pp.pre,
+    `PPHN at 1 h: hand ${pp.pre.toFixed(0)}%, feet ${pp.post.toFixed(0)}%, duct ${pp.da.toFixed(0)} and foramen ${pp.fo.toFixed(0)} right to left; on nitric oxide ${pn.pre.toFixed(0)}/${pn.post.toFixed(0)}%`);
+  const [pre1w] = await nb({ gest: "pre" }, [10080]), [ibu1w] = await nb({ gest: "pre", med: "ibu" }, [10080]);
+  ok(pre1w.da < -50 && pre1w.qpqs > 1.3 && Math.abs(ibu1w.da) < 2, `born at 28 weeks: at 1 week ${(-pre1w.da).toFixed(0)} mL/kg/min left to right, Qp:Qs ${pre1w.qpqs.toFixed(2)}; on ibuprofen ${Math.abs(ibu1w.da).toFixed(0)}`);
+  const [pa1h, pa2d] = await nb({ heart: "pa" }, [60, 2880]), [pge2d] = await nb({ heart: "pa", med: "pge" }, [2880]);
+  ok(pa2d.rv === 0 && Math.abs(pa2d.pre - pa2d.post) < .5 && pa2d.pre < pa1h.pre - 10 && pge2d.pre > pa2d.pre + 15 && pge2d.qp > 2 * pa2d.qp,
+    `pulmonary atresia: ${pa1h.pre.toFixed(0)}% at 1 h, ${pa2d.pre.toFixed(0)}% at 2 days as the duct closes; on alprostadil ${pge2d.pre.toFixed(0)}%`);
+  const [ec] = await nb({ clamp: "early" }, [.9]), [lc] = await nb({}, [.9]);
+  ok(ec.pre < lc.pre - 15, `the cord clamped before the first breath: ${ec.pre.toFixed(0)}% at ${(ec.t * 60).toFixed(0)} s (clamped after it: ${lc.pre.toFixed(0)}%)`);
+
   /* ---- the page ---- */
   const view = await page.evaluate(() => ({
     parts: [...document.querySelectorAll("#bodyFig [data-part]")].map(n => n.dataset.part),
+    birthParts: [...document.querySelectorAll("#birthFig [data-part]")].map(n => n.dataset.part),
     lens: document.querySelectorAll("[data-lens] .lens-card").length,
     questions: document.querySelectorAll("[data-q]").length,
     scen: (OrganPage.get("alter.scenarios") || []).map(s => s.id)
   }));
   ok(new Set(view.parts).size === 8, `the figure has ${new Set(view.parts).size} parts to tap`);
   ok(view.lens === 10, `the body-systems lens has ${view.lens} cards`);
-  ok(view.questions === 3, `${view.questions} Predict questions`);
+  ok(new Set(view.birthParts).size === 5, `the birth figure has ${new Set(view.birthParts).size} parts to tap`);
+  ok(view.questions === 5, `${view.questions} Predict questions`);
   await page.click('#bodyFig [data-part="kidneys"]');
   await page.waitForTimeout(250);
   const insp = await page.$eval("#bodyInsp", n => n.textContent.trim());
   ok(/kidney/i.test(insp) && /GFR \d+/.test(insp), `tapping the kidneys' bar opens the inspector with this age's value ("${insp.replace(/\s+/g, " ").slice(0, 40)}…")`);
+
+  /* a real click on the duct's pipe, halfway along it (at 390, 150 in the figure's coordinates) */
+  await page.evaluate(() => document.getElementById("birthFig").scrollIntoView({ block: "center" }));
+  const daAt = await page.evaluate(() => { const svg = document.getElementById("birthFig"), p = svg.createSVGPoint(); p.x = 390; p.y = 150; const q = p.matrixTransform(svg.getScreenCTM()); return { x: q.x, y: q.y }; });
+  await page.mouse.click(daAt.x, daAt.y);
+  await page.waitForTimeout(250);
+  const bInsp = await page.$eval("#birthInsp", n => n.textContent.trim());
+  ok(/ductus arteriosus/i.test(bInsp) && /Before birth: \d+ mL\/kg\/min/.test(bInsp), `tapping the duct opens the inspector with its flow ("${bInsp.replace(/\s+/g, " ").slice(0, 40)}…")`);
+
+  /* the birth's controls are changes on the birth section, and play moves the time */
+  await page.evaluate(() => { const n = document.getElementById("sl-bt"); n.value = 60; n.dispatchEvent(new Event("input", { bubbles: true })); });
+  for (const [seg, v] of [["#pvrSeg", "high"], ["#medSeg", "ino"]]) await page.click(`${seg} button[data-v="${v}"]`);
+  await page.waitForTimeout(400);
+  const bItems = await page.evaluate(() => ({ n: document.querySelectorAll("[data-alt-x]").length, because: (document.getElementById("birth").innerText.match(/because of/gi) || []).length, msg: document.getElementById("birthMsg").textContent }));
+  ok(bItems.n === 3 && bItems.because >= 2, `the time, PPHN and nitric oxide are three changes, with ${bItems.because} notes on the birth section`);
+  await page.click("[data-alt-reset]");
+  await page.evaluate(() => document.getElementById("playBirth").click());
+  await page.waitForTimeout(800);
+  const bt = await page.evaluate(() => window.__life.P.bt);
+  await page.evaluate(() => document.getElementById("playBirth").click());
+  ok(bt > 0, `"Play the birth" moves the time (${bt} min)`);
+  await page.click("[data-alt-reset]");
+  await page.waitForTimeout(200);
 
   /* each control is one change */
   await page.click('#sexSeg button[data-v="m"]');

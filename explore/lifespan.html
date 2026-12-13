@@ -600,6 +600,39 @@ canvas.trace{ display:block; width:100%; }
     </div>
   </section>
 
+  <section class="sec wrap" id="birth" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.birth.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <svg id="birthFig" data-export-name="The circulation at birth" viewBox="0 0 720 500" role="img" aria-label="A diagram of the baby's circulation at the chosen time: the lungs at the top, the head and arms top right, the four chambers of the heart in the middle, the trunk and legs bottom right and the placenta bottom left. Each vessel's width shows its blood flow and its colour the oxygen, from dark blue to red; moving dots show the direction. Three shortcuts are labelled: the ductus venosus from the umbilical vein, the foramen ovale between the atria, and the ductus arteriosus from the pulmonary artery to the aorta, each with its flow, and the oxygen at the right hand and the feet."></svg>
+        <canvas class="trace" id="birthChart" data-export-name="Birth: oxygen, shunts and pressures" height="620" aria-label="Three charts against time on a log scale, from before birth through the first breath and the clamping of the cord to 8 weeks: the oxygen saturation at the right hand (pre-ductal) and the feet (post-ductal); blood flow through the lungs, the ductus arteriosus (positive towards the aorta) and the foramen ovale; and the mean pressures in the pulmonary artery and the aorta. Dashed lines are a healthy baby born at term, for comparison."></canvas>
+        <div class="legend" id="nLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel insp" data-inspector id="birthInsp"></div>
+        <div class="panel">
+          <h3>The birth</h3>
+          <div class="sliders" id="birthSliders"></div>
+          <div class="ctl-line"><button type="button" class="chip" id="playBirth" aria-pressed="false">Play the birth</button></div>
+          <div class="ctl-line"><span>Born at</span><div id="gestSeg"></div></div>
+          <div class="ctl-line"><span>The cord is clamped</span><div id="clampSeg"></div></div>
+          <div class="ctl-line"><span>The lungs' vessels at the first breath</span><div id="pvrSeg"></div></div>
+          <div class="ctl-line"><span>The airways</span><div id="lungSeg"></div></div>
+          <div class="ctl-line"><span>The heart</span><div id="heartSeg"></div></div>
+          <div class="ctl-line"><span>Medicine</span><div id="medSeg"></div></div>
+          <h3 style="margin-top:16px">Now</h3>
+          <div class="readouts" id="roBirth"></div>
+          <div id="birthMsg"></div>
+          <div class="organ-links" data-links="birth"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="sec wrap" id="growth" data-section>
     <div class="sec-head">
       <p class="kicker" data-kicker></p>
@@ -682,7 +715,7 @@ canvas.trace{ display:block; width:100%; }
  "name": "A whole lifespan",
  "mainTopic": null,
  "kicker": "Cross-organ exploration",
- "blurb": "The same body from birth to 90: it grows 25 cm in its first year, shoots up at puberty and then stops, and from the mid-20s its spare capacity starts to run down. Set an age, how the child grows and how the adult lives, and watch the heart, lungs, kidneys, muscle and bone change.",
+ "blurb": "The same body from before birth to 90: the circulation switches from the placenta to the lungs at the first breath, the baby grows 25 cm in its first year, shoots up at puberty and then stops, and from the mid-20s its spare capacity starts to run down. Set an age, how the child grows and how the adult lives, and watch the heart, lungs, kidneys, muscle and bone change.",
  "stats": [
   {
    "id": "height",
@@ -706,6 +739,10 @@ canvas.trace{ display:block; width:100%; }
   }
  ],
  "see": [
+  {
+   "href": "../organs/heart.html",
+   "label": "Heart"
+  },
   {
    "href": "../organs/bones.html",
    "label": "Bones"
@@ -783,6 +820,21 @@ canvas.trace{ display:block; width:100%; }
    "hint": {
     "ms": "Tap the body, its heart, lungs or knees, a bar or the ribbon of life to learn about it. Tap the ribbon to jump to an age.",
     "college": "Select the body, the heart, the lungs, the growth plates, a reserve bar or the life ribbon (clicking the ribbon also sets the age)."
+   }
+  },
+  "birth": {
+   "nav": "Birth",
+   "kicker": "Before and at birth",
+   "title": "The first breath: the circulation switches over",
+   "intro": {
+    "ms": "Before birth a baby gets its oxygen from the placenta, not its lungs, so most of its blood takes two shortcuts past them: a hole between the top chambers of the heart and a short tube to the aorta. At the first breath the lungs open up, the cord is clamped, and within a day or two both shortcuts close. Drag the time, or play the birth.",
+    "hs": "Before birth the placenta does the lungs' job. Blood rich in oxygen comes up the umbilical vein and is steered through the foramen ovale to the left heart and the brain, while most of the right heart's output skips the lungs through the ductus arteriosus. At the first breath the lungs' vessels open, the cord is clamped, the left atrium's pressure rises above the right's and shuts the foramen ovale, and over a day or two the duct closes. Probes on the right hand and a foot show where the blood is going.",
+    "college": "A per-kilogram model of the fetal and transitional circulation: two ventricles, the lungs, the placenta and two systemic beds, with three shunts (ductus venosus, foramen ovale, ductus arteriosus). Aeration lowers pulmonary vascular resistance, cord clamping removes the low-resistance placenta, the foramen's flap closes once LA pressure exceeds RA, and the duct constricts with oxygen and the fall in prostaglandin E₂. Pre- and post-ductal saturations show where the shunts send the blood.",
+    "phd": "Five pressure nodes solved as a linear conductance network, with ventricular outputs proportional to atrial pressure and the arch pressure held on a median curve; the foramen ovale is a flap valve and ductal conductance scales as r⁴. Saturations are flow-weighted mixtures with node volumes for the first 30 min, then steady state, with ductus venosus streaming across the foramen. The distribution of the combined ventricular output is calibrated to the near-term human fetus (Rudolph 2009; Mielke & Benda 2001); the time constants are illustrative."
+   },
+   "hint": {
+    "ms": "Tap the placenta, the lungs, the foramen ovale, the ductus arteriosus or the ductus venosus to learn about it.",
+    "college": "Select the placenta, the lungs or one of the three fetal shunts."
    }
   },
   "growth": {
@@ -968,14 +1020,114 @@ canvas.trace{ display:block; width:100%; }
    "hs": "The stages are not set by birthdays alone: puberty starts between about 8 and 13 in girls and 9 and 14 in boys, and the end of growth follows it. 'Older age' here starts at 65, a convention rather than a biological line.",
    "college": "Puberty onset (thelarche in girls, testicular enlargement in boys) varies normally over about 5 years; the page sets it relative to the age at peak height velocity, and ends growth at epiphyseal fusion. Adult and older stages are conventional labels.",
    "phd": "Stage boundaries: infancy to 1 year, toddler to 3, puberty from ~2 years before the PHV (10 in girls, 11.5 in boys, shifted by the timing control) to fusion, older age from 65."
+  },
+  "placenta": {
+   "name": "The placenta",
+   "kind": "The fetus's lungs, gut and kidneys",
+   "systems": [
+    "circulatory",
+    "respiratory",
+    "reproductive"
+   ],
+   "related": [
+    "dv",
+    "birthLungs"
+   ],
+   "link": {
+    "href": "../organs/reproductive.html",
+    "label": "Reproductive organs in depth"
+   },
+   "ms": "Before birth the placenta gives the baby oxygen and food from the mother's blood and takes away its waste. It takes about a third of the blood the baby's heart pumps, through two arteries in the cord, and sends it back through one vein. When the cord is clamped, that circuit stops for good.",
+   "hs": "The placenta is the fetus's organ of gas exchange: blood reaches it through the two umbilical arteries and comes back, about 80% saturated, in the umbilical vein. It is a large circuit with a low resistance, taking about a third of the two ventricles' combined output. Clamping the cord removes it, so the resistance of the baby's own circulation rises.",
+   "college": "Placental flow is ~30% of the combined ventricular output in this model (human estimates fall from about a third in mid-gestation to about a fifth at term: Kiserud & Acharya 2004). Umbilical venous blood is ~80% saturated at a PO₂ of only about 4 kPa, which fetal haemoglobin's left-shifted curve allows. Clamping removes a low-resistance bed, so systemic vascular resistance rises; deferring clamping until breathing has started keeps the left heart's preload up through the switch (Bhatt 2013).",
+   "phd": "A conductance from the descending aorta to the right atrium, returning blood at a fixed 80% saturation. Placental oxygen consumption, the umbilical arteries' own constriction after birth and the placental transfusion of deferred clamping (a change in blood volume) are not modelled."
+  },
+  "birthLungs": {
+   "name": "The lungs at birth",
+   "kind": "From fluid-filled to air-filled",
+   "systems": [
+    "respiratory",
+    "circulatory"
+   ],
+   "related": [
+    "da",
+    "fo"
+   ],
+   "link": {
+    "href": "../organs/lungs.html",
+    "label": "Lungs in depth"
+   },
+   "ms": "Before birth the lungs are full of fluid and take very little blood: their vessels are squeezed tight. With the first breaths air replaces the fluid, the vessels open, and within minutes the lungs take all the blood the right side of the heart pumps.",
+   "hs": "Fluid-filled lungs and low oxygen keep the lungs' vessels constricted, so their resistance is high and only about a sixth of the heart's output goes through them. Breathing in air stretches the lungs and raises their oxygen, which relaxes the vessels (helped by nitric oxide): resistance falls several-fold in the first minutes, and blood flow through the lungs rises about eight times.",
+   "college": "Fetal PVR is high from hypoxic vasoconstriction and fluid-filled alveoli; pulmonary blood flow is ~15% of the combined output here. Aeration, with the rise in alveolar PO₂, nitric oxide and prostacyclin, lowers PVR by ~80–90% within minutes, so pulmonary flow rises ~8-fold and LA pressure rises (Hooper 2015). PVR keeps falling over 6–8 weeks as the medial muscle of the small arteries thins.",
+   "phd": "PVR falls as one exponential (τ 1 min) after the first breath at 30 s, with gas exchange on a slower τ of 4 min and remodelling over weeks (τ 10 days). In PPHN the acute fall is 2-fold (3.5-fold on inhaled nitric oxide), completed over days (τ 4 days). Surfactant, lung liquid clearance and the work of breathing are not modelled."
+  },
+  "fo": {
+   "name": "The foramen ovale",
+   "kind": "A flap valve between the atria",
+   "systems": [
+    "circulatory"
+   ],
+   "related": [
+    "dv",
+    "da"
+   ],
+   "link": {
+    "href": "../organs/heart.html",
+    "label": "Heart in depth"
+   },
+   "ms": "A hole with a flap between the two top chambers of the heart. Before birth, the best blood from the placenta pushes through it to the left side, which pumps it to the brain. After birth the left side's pressure is higher, the flap is pushed shut, and later it seals.",
+   "hs": "In the fetus the right atrium's pressure is a little above the left's, and the stream of oxygen-rich blood from the ductus venosus is aimed straight at the foramen ovale, so it crosses to the left heart and the brain. After birth, blood coming back from the lungs raises the left atrial pressure, and the flap (the septum primum) is pressed against the opening. It seals in most children; in about a quarter of adults it stays 'patent' but closed.",
+   "college": "Flow across the foramen ovale is ~25% of the combined output here, preferentially from the ductus venosus stream (Kiserud & Acharya 2004). Functional closure follows aeration within minutes as LA pressure exceeds RA; anatomical fusion takes months, and ~25% of adults keep a probe-patent foramen (a route for paradoxical embolism). In PPHN it keeps shunting right to left.",
+   "phd": "A flap valve: a conductance of 110 mL/kg/min per mmHg while RA ≥ LA, zero otherwise, so left-to-right flow through a stretched foramen is not modelled. Streaming: the ductus venosus half of the umbilical return crosses first, then the rest of the inferior vena cava; superior vena cava blood goes to the right ventricle."
+  },
+  "da": {
+   "name": "The ductus arteriosus",
+   "kind": "The shortcut past the lungs",
+   "systems": [
+    "circulatory",
+    "respiratory"
+   ],
+   "related": [
+    "birthLungs",
+    "fo"
+   ],
+   "link": {
+    "href": "../organs/heart.html",
+    "label": "Heart in depth"
+   },
+   "ms": "A short tube from the lung artery to the aorta. Before birth it carries most of the right side's blood past the lungs to the lower body and the placenta. After birth it squeezes shut, usually within two days. In very early babies it often stays open, and with some heart defects a baby's life depends on it staying open.",
+   "hs": "Before birth the duct is as wide as the aorta and carries about 45% of the heart's output from the pulmonary artery to the descending aorta. After birth the rising oxygen and the fall in prostaglandin E₂ (made by the placenta and cleared by the lungs) make its muscle contract: it closes within a day or two and becomes a ligament. Ibuprofen helps it close; a prostaglandin drip keeps it open.",
+   "college": "Ductal patency in utero depends on low PO₂ and circulating PGE₂ (from the placenta, little cleared by the unperfused lungs). After birth, rising PO₂ and falling PGE₂ constrict it: functional closure in most term babies by 48–72 h, anatomical by 2–3 weeks. Preterm ducts are less sensitive to oxygen and more to prostaglandin, so a PDA is common below 28 weeks (Hamrick & Hansmann 2010). It shunts right to left before birth and left to right after.",
+   "phd": "Its radius sets its conductance as r⁴, with a fast oxygen-driven constriction (τ 30 min) and a slower PGE₂-dependent closure (τ 1 day), both scaled by maturity (0.35 at 28 weeks); the oxygen it senses is that of the blood flowing through it. Teaching rules tuned to close a term duct functionally within about 1–2 days, not a model of ductal smooth muscle."
+  },
+  "dv": {
+   "name": "The ductus venosus",
+   "kind": "The fast lane through the liver",
+   "systems": [
+    "circulatory",
+    "digestive"
+   ],
+   "related": [
+    "placenta",
+    "fo"
+   ],
+   "link": {
+    "href": "../organs/liver.html",
+    "label": "Liver in depth"
+   },
+   "ms": "A small vessel that lets part of the oxygen-rich blood from the placenta skip the liver and rush to the heart, where it is aimed through the foramen ovale to the left side and the brain. It closes in the first weeks after birth.",
+   "hs": "The umbilical vein brings blood from the placenta to the liver. Part of it (more early in pregnancy) takes the ductus venosus straight into the inferior vena cava as a fast jet that crosses the foramen ovale; the rest passes through the liver first. Once the cord is clamped its flow stops, and it closes over one to three weeks.",
+   "college": "The ductus venosus carries ~20–30% of umbilical venous blood near term (more at mid-gestation, and more in hypoxia) as a high-velocity stream directed across the foramen ovale (Kiserud & Acharya 2004). It closes functionally after cord clamping and structurally in 1–3 weeks, becoming the ligamentum venosum.",
+   "phd": "The model sends half the umbilical venous return through the ductus venosus (more than the human term fraction, standing in for the left hepatic venous blood that joins the same stream) and lets it cross the foramen first. Its closure has no effect once umbilical flow is zero."
   }
  },
  "lens": {
   "circulatory": {
-   "ms": "A baby's heart beats about 140 times a minute; an adult's about 70. With age the arteries stiffen, so blood pressure creeps up, and the heart's top speed falls.",
-   "hs": "Heart rate falls through childhood as the body grows and the heart gets bigger. In adults, stiffer arteries raise the systolic pressure (the top number) with age, and the highest heart rate falls by about 7 beats a minute each decade.",
-   "college": "Resting HR falls from ~140 at birth to ~70 as stroke volume grows; systolic pressure rises with arterial stiffening from middle age while diastolic falls after ~55, widening the pulse pressure (Franklin 1997). HRmax falls 0.7/min per year.",
-   "phd": "Blood pressure is a population-median curve, not a haemodynamic model: the systolic rise with age reflects aortic stiffening and earlier wave reflection. Untreated hypertension adds a fixed 22/12 mmHg from 40, linked to the GFR decline."
+   "ms": "Before birth, most of the blood skips the lungs through two shortcuts that close in the first days. A baby's heart beats about 140 times a minute; an adult's about 70. With age the arteries stiffen, so blood pressure creeps up, and the heart's top speed falls.",
+   "hs": "Before birth the placenta oxygenates the blood and the foramen ovale and ductus arteriosus send most of it past the lungs; at birth they close and the two circuits run in series. Heart rate falls through childhood as the body grows and the heart gets bigger. In adults, stiffer arteries raise the systolic pressure (the top number) with age, and the highest heart rate falls by about 7 beats a minute each decade.",
+   "college": "At birth the parallel fetal circulation (shunts at the foramen ovale and ductus arteriosus) becomes two circuits in series as PVR falls and the placenta is removed. Resting HR falls from ~140 at birth to ~70 as stroke volume grows; systolic pressure rises with arterial stiffening from middle age while diastolic falls after ~55, widening the pulse pressure (Franklin 1997). HRmax falls 0.7/min per year.",
+   "phd": "The birth section solves a lumped fetal-to-neonatal network over the first 8 weeks; the rest of the lifespan uses tabulated medians. Blood pressure is a population-median curve, not a haemodynamic model: the systolic rise with age reflects aortic stiffening and earlier wave reflection. Untreated hypertension adds a fixed 22/12 mmHg from 40, linked to the GFR decline."
   },
   "nervous": {
    "ms": "The brain is a quarter of its adult size at birth and nearly full-size by six. In old age reactions slow a little, but the brain keeps learning.",
@@ -990,10 +1142,10 @@ canvas.trace{ display:block; width:100%; }
    "phd": "Hormones are implicit: GH as the childhood component's gain, sex steroids as the spurt and fusion, oestrogen as the menopause's bone loss. The glands page models the HPA and thyroid axes; the reproductive page the HPG axis."
   },
   "respiratory": {
-   "ms": "Babies breathe about 40 times a minute, adults about 14. Lungs grow until the mid-twenties and slowly lose their spring after that, much faster in some smokers.",
-   "hs": "Breathing rate falls as the lungs grow. Lung function peaks at about 25 and falls about 30 mL a year; in susceptible smokers nearly three times faster, until breathlessness limits life.",
-   "college": "Alveoli multiply into early childhood and lung volumes grow with height; FEV₁ peaks in the mid-20s and declines with loss of elastic recoil. Smoking accelerates the decline in susceptible individuals; stopping restores the normal rate (Fletcher & Peto 1977).",
-   "phd": "FEV₁ scales with height cubed in children and declines linearly after 25. The lungs page models mechanics and gas exchange; this page only the age course of FEV₁."
+   "ms": "Before birth the lungs are full of fluid and get little blood; the first breaths open them up. Babies breathe about 40 times a minute, adults about 14. Lungs grow until the mid-twenties and slowly lose their spring after that, much faster in some smokers.",
+   "hs": "At the first breaths, air replaces the lung fluid and the lungs' vessels relax, so their blood flow rises about eight times. Breathing rate falls as the lungs grow. Lung function peaks at about 25 and falls about 30 mL a year; in susceptible smokers nearly three times faster, until breathlessness limits life.",
+   "college": "Aeration at birth lowers PVR ~8-fold within minutes; failure of that fall is PPHN. Alveoli multiply into early childhood and lung volumes grow with height; FEV₁ peaks in the mid-20s and declines with loss of elastic recoil. Smoking accelerates the decline in susceptible individuals; stopping restores the normal rate (Fletcher & Peto 1977).",
+   "phd": "In the birth section aeration sets PVR and gas exchange on separate time constants. FEV₁ scales with height cubed in children and declines linearly after 25. The lungs page models mechanics and gas exchange; this page only the age course of FEV₁."
   },
   "digestive": {
    "ms": "A baby lives on milk and uses much of its food to grow. Older people often eat less, and their muscles use protein less well.",
@@ -1066,6 +1218,16 @@ canvas.trace{ display:block; width:100%; }
     "href": "pharmacology.html",
     "label": "Pharmacology: the older patient's kidneys"
    }
+  ],
+  "birth": [
+   {
+    "href": "../organs/heart.html",
+    "label": "Heart: the pump on both sides"
+   },
+   {
+    "href": "../organs/lungs.html",
+    "label": "Lungs: resistance and oxygen"
+   }
   ]
  },
  "alter": {
@@ -1128,6 +1290,30 @@ canvas.trace{ display:block; width:100%; }
    "peak": {
     "ms": "A {peak} peak bone mass sets where the losses start from: osteoporosis at {boneAge} instead of {boneAgeRef}.",
     "college": "Peak bone mass {peak} (±1 SD = ±12%): T-score {t} vs {tRef}; osteoporosis at {boneAge} vs {boneAgeRef}."
+   },
+   "gest": {
+    "ms": "Born at 28 weeks: the duct is less sensitive to oxygen, so it stays open. {when}, {da} mL/kg/min flows from the aorta back into the lungs (usually {daRef}), and the lungs get {qpqs} times the body's blood.",
+    "college": "Preterm duct (maturity 0.35): radius {r}% of fetal, shunt {daAbs} mL/kg/min {daDir}, Qp:Qs {qpqs} (reference {qpqsRef}); LV output {lvo} vs {lvoRef} mL/kg/min."
+   },
+   "clamp": {
+    "ms": "Cord clamped before the first breath: for a few seconds neither the placenta nor the lungs bring oxygen, and the left heart's filling falls. The lowest oxygen in the first two minutes is {minSat}% (usually {minSatRef}%).",
+    "college": "Clamping at 15 s, before aeration: LV preload falls with neither placental nor pulmonary venous return, and the nadir pre-ductal SpO₂ in the first 2 min is {minSat}% vs {minSatRef}% with clamping at 60 s, after the first breath (Bhatt 2013)."
+   },
+   "pvr": {
+    "ms": "The lungs' vessels stay tight, so blood still bypasses the lungs: {when} the oxygen is {pre}% at the right hand and {post}% at the feet (usually {preRef}% and {postRef}%).",
+    "college": "PPHN: PA {ppa} vs aorta {pao} mmHg; duct {daAbs} mL/kg/min {daDir}, foramen ovale {fo} mL/kg/min; pre-/post-ductal SpO₂ {pre}/{post}% (reference {preRef}/{postRef}%)."
+   },
+   "lung": {
+    "ms": "Meconium in the lungs: blood leaves the lungs with less oxygen, so the oxygen at the hand is {pre}% instead of {preRef}%.",
+    "college": "Pulmonary venous saturation 88% (ventilation–perfusion mismatch from meconium): pre-ductal SpO₂ {pre}% vs {preRef}%."
+   },
+   "heart": {
+    "ms": "With no way out of the right ventricle, all the blood coming back crosses the foramen ovale, and the lungs get only what the duct sends from the aorta: {qp} mL/kg/min (usually {qpRef}), with the oxygen at {pre}%.",
+    "college": "Pulmonary atresia: RV output zero, obligatory R→L atrial shunt {fo} mL/kg/min, duct-dependent pulmonary flow {qp} mL/kg/min (duct radius {r}%), mixed systemic SpO₂ {pre}%."
+   },
+   "med": {
+    "ms": "{medName}: {medText} Now the duct is {r}% of its width before birth, the lungs get {qp} mL/kg/min and the oxygen is {pre}% at the hand and {post}% at the feet.",
+    "college": "{medName}: duct radius {r}% of fetal, Qp {qp} mL/kg/min, pre-/post-ductal SpO₂ {pre}/{post}%."
    }
   },
   "scenarios": [
@@ -1290,6 +1476,83 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Untreated hypertension from 40: the kidneys' GFR falls about 2.7 mL/min a year instead of 0.9. It is under 60 (chronic kidney disease) by about 61, and fails at about 77.",
     "college": "Hypertensive nephrosclerosis: GFR decline tripled to 2.7 mL/min/yr from 40; GFR < 60 at ~61 and < 15 at ~77. Treating the pressure slows the decline.",
     "phd": "The tripled slope is illustrative of a poorly controlled patient; decline in hypertensive CKD varies widely and depends on proteinuria and control."
+   },
+   {
+    "id": "pphn",
+    "name": "Meconium and PPHN",
+    "params": {
+     "pvr": "high",
+     "lung": "mec",
+     "bt": "61.4"
+    },
+    "ms": "A baby born at term through green, meconium-stained waters. The lungs' vessels stay squeezed tight, so an hour after birth blood is still bypassing the lungs: the oxygen is lower in the feet than in the right hand.",
+    "hs": "Persistent pulmonary hypertension of the newborn after meconium aspiration: the lungs' resistance stays high, so the pulmonary artery's pressure matches the aorta's, blood shunts right to left through the duct and the foramen ovale, and the post-ductal saturation is well below the pre-ductal.",
+    "college": "PPHN with meconium aspiration: PVR falls only 2-fold at birth; at 1 h PA ≈ aortic pressure, with R→L ductal and atrial shunts, pre-ductal SpO₂ ~84% and post-ductal ~70%. A pre/post difference of more than 3% is a red flag on newborn pulse-oximetry screening.",
+    "phd": "PVR completes its fall over days (τ 4 days); the duct stays open because the blood crossing it is desaturated. Lung disease is one pulmonary venous saturation (88%), not a ventilation–perfusion model."
+   },
+   {
+    "id": "pphnNO",
+    "name": "PPHN on inhaled nitric oxide",
+    "params": {
+     "pvr": "high",
+     "lung": "mec",
+     "med": "ino",
+     "bt": "61.4"
+    },
+    "ms": "The same baby breathing a little nitric oxide gas, which relaxes the lungs' vessels. More blood goes through the lungs, and the gap between hand and foot closes.",
+    "hs": "Inhaled nitric oxide reaches only the vessels of lung that is being ventilated, and relaxes them. Pulmonary resistance falls, the right-to-left shunts shrink, and the pre- and post-ductal saturations come together.",
+    "college": "Inhaled NO as a selective pulmonary vasodilator: PVR falls 3.5-fold instead of 2, the ductal R→L shunt shrinks and the foramen closes, pre-/post-ductal SpO₂ ~88/86% at 1 h. In term PPHN it reduces the need for ECMO (Abman 2015).",
+    "phd": "Modelled as a larger acute fall in PVR; the oxygenation index, ventilation strategy, surfactant, ECMO and rebound on stopping are not modelled."
+   },
+   {
+    "id": "pda",
+    "name": "Born at 28 weeks: an open duct",
+    "params": {
+     "gest": "pre",
+     "bt": "10000"
+    },
+    "ms": "A baby born three months early. Its duct doesn't close, so a week later blood is flowing backwards from the aorta into the lungs: the lungs get far too much blood and the heart has to work harder.",
+    "hs": "Patent ductus arteriosus of prematurity: the immature duct responds less to oxygen. As the lungs' resistance falls, blood shunts left to right from the aorta into the pulmonary artery: the lungs get about one and a half times the body's flow, and the left heart pumps the extra.",
+    "college": "Preterm PDA (maturity 0.35): at 1 week the duct is ~55% of its fetal radius, the L→R shunt ~150 mL/kg/min, Qp:Qs ~1.6 and LV output ~440 mL/kg/min, with a raised LA pressure. Consequences include pulmonary oedema and less post-ductal flow in diastole (gut, kidneys).",
+    "phd": "Pressures are means, so the diastolic steal and wide pulse pressure of a large PDA are not shown; the preterm baby uses the term haemodynamics apart from ductal maturity and a pulmonary venous saturation of 95%."
+   },
+   {
+    "id": "pdaIbu",
+    "name": "A preterm duct closed with ibuprofen",
+    "params": {
+     "gest": "pre",
+     "med": "ibu",
+     "bt": "10000"
+    },
+    "ms": "The same early baby given ibuprofen, which stops the body making the prostaglandin that keeps the duct open. The duct closes and the extra blood to the lungs stops.",
+    "hs": "Ibuprofen (or indometacin, or paracetamol) blocks cyclo-oxygenase, so prostaglandin E₂ falls and the duct constricts. The left-to-right shunt is gone within a day or two.",
+    "college": "COX inhibition removes PGE₂ (and in the model makes the duct as responsive as a term one): closed functionally by ~2 days, Qp:Qs back to 1. Ibuprofen closes most preterm PDAs; whether closing them improves outcomes is debated.",
+    "phd": "Treatment acts from birth, not from when a PDA is diagnosed; COX inhibition is modelled as PGE₂ = 0 and maturity 0.95."
+   },
+   {
+    "id": "ductDep",
+    "name": "Pulmonary atresia: lungs fed by the duct",
+    "params": {
+     "heart": "pa",
+     "bt": "2800"
+    },
+    "ms": "A baby born with no way for blood to get from the right side of the heart to the lungs. At first the duct feeds the lungs from the aorta and the baby is only a little blue. On day 2 the duct is closing, and the baby turns much bluer.",
+    "hs": "In pulmonary atresia the right ventricle's outflow is blocked, so all the blood returning from the body crosses the foramen ovale and mixes in the left heart, and the lungs get blood only backwards through the ductus arteriosus. As the duct closes in the first days, the lungs' blood flow falls and the baby becomes deeply blue: a duct-dependent heart.",
+    "college": "Duct-dependent pulmonary circulation: obligatory R→L atrial shunt, complete mixing (pre- = post-ductal SpO₂), and Qp set by the duct. At day 2 the duct is constricting: Qp ~120 mL/kg/min and SpO₂ ~62%. Babies typically present with deepening cyanosis and collapse as the duct closes.",
+    "phd": "Pulmonary atresia with an intact septum is reduced to zero RV output (no RV-dependent coronary circulation, no tricuspid regurgitation); the duct follows the normal closure rule, sensing the aortic blood it carries."
+   },
+   {
+    "id": "ductPGE",
+    "name": "Pulmonary atresia on a prostaglandin drip",
+    "params": {
+     "heart": "pa",
+     "med": "pge",
+     "bt": "2800"
+    },
+    "ms": "The same baby given a drip of prostaglandin, which keeps the duct open. The lungs keep getting blood and the oxygen stays in the 80s until an operation can make a lasting route.",
+    "hs": "An infusion of prostaglandin E₁ (alprostadil) keeps the duct open, so the lungs stay supplied from the aorta and the saturation stays around 85% while the baby is assessed for a stent or a surgical shunt.",
+    "college": "Alprostadil (PGE₁) maintains ductal patency: Qp ~390 mL/kg/min and SpO₂ ~85% at day 2. It is started on suspicion of a duct-dependent lesion; apnoea is a common side effect.",
+    "phd": "PGE₁ holds the radius at 1; over weeks the falling PVR raises pulmonary flow (Qp:Qs above 2 by 8 weeks), the overcirculation that limits how long a baby can stay on it."
    }
   ]
  },
@@ -1522,6 +1785,173 @@ canvas.trace{ display:block; width:100%; }
     "tanaka2001"
    ],
    "leadsTo": []
+  },
+  {
+   "id": "lifespan-pphn",
+   "scenario": "pphn",
+   "title": {
+    "ms": "Pink hands, bluer feet",
+    "college": "Pre- and post-ductal saturations"
+   },
+   "background": [
+    "birth"
+   ],
+   "setting": {
+    "ms": "A baby born at term through green, meconium-stained waters is breathing fast. An hour after birth, a probe on her right hand reads 84% oxygen and one on her foot reads 70%.",
+    "hs": "A baby born at term through meconium-stained waters is breathing fast an hour after birth. A pulse oximeter on the right hand reads 84%, and on a foot 70%. The cord was clamped at one minute.",
+    "college": "A term neonate born through meconium-stained liquor is tachypnoeic at 1 h. Pulse oximetry: right hand 84%, foot 70%. Cord clamped at 60 s.",
+    "phd": "Term neonate, meconium-stained liquor, tachypnoea; pre-ductal SpO₂ 84%, post-ductal 70% at 1 h."
+   },
+   "ask": {
+    "ms": "Why is the foot's reading lower than the hand's?",
+    "college": "What explains the difference between the pre- and post-ductal saturations?"
+   },
+   "hypotheses": [
+    {
+     "id": "cold",
+     "text": {
+      "ms": "Cold feet: the blood moves slowly through them",
+      "college": "Peripheral vasoconstriction in the feet"
+     },
+     "reconcile": {
+      "ms": "Cold feet can make a probe hard to read, but they don't lower the oxygen in the arteries. Here dark blood is joining the aorta before it reaches the legs: it comes from the lung artery, through the duct, below the branch to the right arm.",
+      "college": "Poor perfusion affects the signal, not the arterial saturation. The difference is anatomical: R→L ductal flow enters the aorta distal to the right subclavian artery, so only post-ductal territory gets the desaturated pulmonary arterial blood."
+     }
+    },
+    {
+     "id": "duct",
+     "text": {
+      "ms": "Dark blood is skipping the lungs through the duct, into the aorta after the arm's branch",
+      "college": "Right-to-left shunting through the ductus arteriosus"
+     },
+     "reconcile": {
+      "ms": "Yes. The lungs' vessels haven't relaxed, so the lung artery's pressure is as high as the aorta's and its dark blood takes the old shortcut through the duct. The duct joins the aorta after the branch to the right arm, so the hand gets better blood than the feet.",
+      "college": "Correct. PVR stays near systemic, so PA pressure ≈ aortic and blood shunts R→L through the duct into the descending aorta, distal to the right subclavian artery. The foramen ovale shunts too, which lowers the pre-ductal value as well. Pulmonary vasodilation (oxygen, inhaled nitric oxide) is the treatment."
+     }
+    },
+    {
+     "id": "hole",
+     "text": {
+      "ms": "A hole between the top chambers lets dark blood into the left heart",
+      "college": "Right-to-left shunting across the foramen ovale alone"
+     },
+     "reconcile": {
+      "ms": "The foramen ovale is open here too, but blood crossing it goes to the left heart and then to the hand and the feet alike: it can't make one lower than the other. Only the duct can.",
+      "college": "Atrial R→L shunting desaturates the whole left ventricular output, pre- and post-ductal equally: it explains why the pre-ductal value is low, not the difference."
+     }
+    },
+    {
+     "id": "lungs",
+     "text": {
+      "ms": "The meconium stops the lungs taking up oxygen",
+      "college": "Intrapulmonary shunt from meconium aspiration"
+     },
+     "reconcile": {
+      "ms": "The meconium does lower the oxygen a little, but for the whole body: blood leaving the lungs goes to the hand and the feet alike. A difference between them needs a shortcut that joins the aorta between the two.",
+      "college": "Parenchymal disease lowers the pulmonary venous saturation and so all arterial blood equally; it adds to the pre-ductal hypoxaemia, but a pre/post gradient places the shunt at the duct."
+     }
+    }
+   ],
+   "correct": "duct",
+   "watch": [
+    "preSat",
+    "postSat",
+    "satGap"
+   ],
+   "expect": {
+    "preSat": "down",
+    "postSat": "down",
+    "satGap": "up"
+   },
+   "deeper": "In persistent pulmonary hypertension of the newborn the normal fall in pulmonary vascular resistance at birth fails, from maladaptation (meconium aspiration, sepsis), maldevelopment or underdevelopment (congenital diaphragmatic hernia). With pulmonary arterial pressure at or above systemic, deoxygenated blood crosses the ductus arteriosus into the descending aorta and the foramen ovale into the left atrium. Because the duct inserts distal to the right subclavian artery, the right hand is pre-ductal and the feet post-ductal: a gradient of more than 3–5% places shunting at the duct, while atrial shunting lowers both. Oxygen, inhaled nitric oxide and treating the lung disease lower PVR (Abman 2015); newborn pulse-oximetry screening uses the same comparison of hand and foot.",
+   "sources": [
+    "abman2015",
+    "dawson2010"
+   ],
+   "leadsTo": []
+  },
+  {
+   "id": "lifespan-duct",
+   "scenario": "ductDep",
+   "title": {
+    "ms": "Fine at birth, blue on day 2",
+    "college": "A duct-dependent circulation"
+   },
+   "background": [
+    "birth"
+   ],
+   "setting": {
+    "ms": "A baby is born a little blue but feeds well, with an oxygen reading of about 80%. On the second day he becomes much bluer and breathes fast; his oxygen is now about 60%. His chest X-ray shows clear lungs.",
+    "hs": "A newborn has an oxygen saturation of about 80% after birth but is otherwise well. On day 2 he becomes bluer and breathless, with a saturation of about 60% that barely rises with oxygen. His lungs are clear on X-ray.",
+    "college": "A term neonate with SpO₂ ~80% after birth, otherwise well. On day 2: increasing cyanosis (SpO₂ ~60%, little response to oxygen) and tachypnoea; clear lung fields; identical pre- and post-ductal saturations.",
+    "phd": "Term neonate, SpO₂ ~80% at birth, ~60% on day 2 with a failed hyperoxia test, clear lung fields and no pre/post-ductal gradient."
+   },
+   "ask": {
+    "ms": "Why is he getting bluer on day 2?",
+    "college": "What explains the deterioration on day 2?"
+   },
+   "hypotheses": [
+    {
+     "id": "pneumonia",
+     "text": {
+      "ms": "His lungs have got an infection",
+      "college": "Pneumonia"
+     },
+     "reconcile": {
+      "ms": "His lungs are clear and would take up oxygen if blood reached them. The problem is how much blood gets there: less and less each hour.",
+      "college": "Clear lung fields and a failed hyperoxia test point away from parenchymal disease towards too little pulmonary blood flow."
+     }
+    },
+    {
+     "id": "duct",
+     "text": {
+      "ms": "The duct that feeds his lungs is closing",
+      "college": "Closure of the ductus arteriosus in a duct-dependent lesion"
+     },
+     "reconcile": {
+      "ms": "Yes. His right ventricle has no way out, so his lungs only get blood backwards from the aorta through the duct. The duct closes on its usual timetable, so less blood reaches the lungs each hour and he turns bluer. A prostaglandin drip opens it again.",
+      "college": "Correct. With pulmonary atresia, Qp depends on L→R ductal flow; the duct constricts as PGE₂ falls, so Qp and SpO₂ fall over the first days. Alprostadil restores patency (run the 'on a prostaglandin drip' scenario) until a stent or shunt."
+     }
+    },
+    {
+     "id": "hole",
+     "text": {
+      "ms": "The hole between the top chambers is closing",
+      "college": "Closure of the foramen ovale"
+     },
+     "reconcile": {
+      "ms": "Here that hole has to stay open, because all the blood coming back to the right side must cross it. It does: the right atrium's pressure keeps the flap pushed open. The trouble is further on, at the duct.",
+      "college": "The atrial communication is obligatory and stays open because RA pressure exceeds LA; restriction would cause venous congestion and low output, not the steady fall in Qp seen here."
+     }
+    },
+    {
+     "id": "pump",
+     "text": {
+      "ms": "His heart is getting tired",
+      "college": "Myocardial failure"
+     },
+     "reconcile": {
+      "ms": "His left ventricle is working hard, but it is pumping fine. Blue means too little blood is reaching the lungs, not that the heart is failing.",
+      "college": "Cyanosis with complete mixing tracks Qp:Qs; LV output is high here. Low output would show as poor perfusion and acidosis before a fall in saturation."
+     }
+    }
+   ],
+   "correct": "duct",
+   "watch": [
+    "preSat",
+    "qp",
+    "daFlow"
+   ],
+   "expect": {
+    "preSat": "down",
+    "qp": "down"
+   },
+   "deeper": "When the right ventricle has no outlet (pulmonary atresia, critical pulmonary stenosis, some forms of tricuspid atresia), the lungs are supplied only by left-to-right flow from the aorta through the ductus arteriosus. The duct closes on its normal timetable regardless, as oxygen and the loss of placental prostaglandin E₂ constrict it, so pulmonary blood flow falls over the first days and cyanosis deepens: the classic presentation of a duct-dependent lesion in the first week. An infusion of prostaglandin E₁ (alprostadil) reopens and holds it, buying time for a ductal stent or a systemic-to-pulmonary shunt (Rudolph 2009). Antenatal ultrasound and newborn pulse-oximetry screening aim to find these babies before the duct closes.",
+   "sources": [
+    "rudolph2009",
+    "kiserud2004"
+   ],
+   "leadsTo": []
   }
  ]
 }
@@ -1669,6 +2099,79 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "constitutional delay",
    "late bloomer"
+  ]
+ },
+ "foramen ovale": {
+  "def": "An oval opening with a flap between the heart's two atria. Before birth it lets oxygen-rich blood cross to the left heart; after birth the left atrium's higher pressure shuts the flap.",
+  "match": [
+   "foramen ovale"
+  ]
+ },
+ "ductus arteriosus": {
+  "def": "A short vessel from the pulmonary artery to the aorta that lets blood bypass the fetus's lungs. It closes in the first days after birth; if it stays open it is a patent ductus arteriosus (PDA).",
+  "match": [
+   "ductus arteriosus",
+   "PDA",
+   "patent ductus arteriosus"
+  ]
+ },
+ "ductus venosus": {
+  "def": "A fetal vein that carries part of the oxygen-rich blood from the umbilical vein past the liver into the inferior vena cava. It closes in the first weeks after birth.",
+  "match": [
+   "ductus venosus"
+  ]
+ },
+ "PPHN": {
+  "def": "Persistent pulmonary hypertension of the newborn: the lungs' vessels fail to relax at birth, so blood keeps bypassing the lungs through the fetal shunts and the baby stays blue.",
+  "match": [
+   "PPHN",
+   "persistent pulmonary hypertension"
+  ]
+ },
+ "pre-ductal": {
+  "def": "Blood from the aorta before the ductus arteriosus joins it, measured on the right hand; post-ductal blood, measured on a foot, comes after it. A difference shows blood shunting through the duct.",
+  "match": [
+   "pre-ductal",
+   "post-ductal"
+  ]
+ },
+ "alprostadil": {
+  "def": "A prostaglandin E₁ drug given by drip to keep the ductus arteriosus open in a baby whose lungs or body depend on it.",
+  "match": [
+   "alprostadil",
+   "prostaglandin E₁",
+   "PGE₁"
+  ]
+ },
+ "duct-dependent": {
+  "def": "A heart defect in which blood can reach the lungs (or the body) only through the ductus arteriosus, so the baby becomes very unwell when the duct closes.",
+  "match": [
+   "duct-dependent"
+  ]
+ },
+ "pulmonary atresia": {
+  "def": "A heart defect in which the pulmonary valve is sealed, so no blood can leave the right ventricle for the lungs.",
+  "match": [
+   "pulmonary atresia"
+  ]
+ },
+ "Qp:Qs": {
+  "def": "The ratio of blood flow through the lungs (Qp) to blood flow through the body (Qs). It is 1 when the circulation runs in series; above 1 when blood shunts from left to right.",
+  "match": [
+   "Qp:Qs"
+  ]
+ },
+ "meconium": {
+  "def": "A baby's first stool. Passed before birth, it can be breathed in and inflame the lungs (meconium aspiration).",
+  "match": [
+   "meconium"
+  ]
+ },
+ "inhaled nitric oxide": {
+  "def": "A gas breathed in at a few parts per million that relaxes the blood vessels of the lungs it reaches, used to treat PPHN.",
+  "match": [
+   "inhaled nitric oxide",
+   "nitric oxide"
   ]
  }
 }
@@ -3768,7 +4271,8 @@ const GROW = {
   f: { h0: 49.1, b: 25.63, c: 1.754, v0: 9.39, k: .0662, tau: 11.69, A: 3.66, s: .658, cl: 2.97, sd: 6.5 }
 };
 const GDT = .005, GEND = 25, AGE_MAX = 90;
-const DEFAULTS = { sex: "f", age: 30, gen: 0, pub: 0, gh: "normal", ghAge: 6, act: "avg", actFrom: 25, smoke: 0, quit: 90, bp: 0, meno: 51, hrt: 0, peak: "avg" };
+const DEFAULTS = { sex: "f", age: 30, gen: 0, pub: 0, gh: "normal", ghAge: 6, act: "avg", actFrom: 25, smoke: 0, quit: 90, bp: 0, meno: 51, hrt: 0, peak: "avg",
+  bt: 0, gest: "term", pvr: "normal", lung: "healthy", heart: "normal", med: "none", clamp: "late" };
 const ACT = { inactive: .85, avg: 1, active: 1.2, athlete: 1.45 };
 const ACT_MUSCLE = { inactive: 1.3, avg: 1, active: .7, athlete: .5 };
 const ACT_HR = { inactive: 74, avg: 70, active: 64, athlete: 55 };   /* resting heart rate of an adult, /min */
@@ -3912,6 +4416,161 @@ function at(R, a){
 }
 
 /* =========================================================================
+   BEFORE AND AT BIRTH: the fetal circulation and its switch to the adult one
+   A lumped, per-kilogram model (flows in mL/kg/min, pressures in mmHg).
+
+   PRESSURES AND FLOWS.  Five nodes: the right and left atria (RA, LA), the pulmonary artery
+     (PA), the ascending aorta and arch (AA) and the descending aorta (AD). Each vessel bed is
+     a conductance (flow = g × pressure drop): the lungs PA → LA, the ductus arteriosus PA ↔ AD,
+     the aortic isthmus AA ↔ AD, the head and arms AA → RA, the trunk and legs AD → RA, and
+     the placenta AD → RA (through the umbilical vein, the ductus venosus and the liver). Each
+     ventricle ejects in proportion to its atrial pressure (a linear Frank–Starling gain), and
+     the foramen ovale is a flap valve: it opens only while RA pressure is above LA pressure.
+     The arch pressure is held by the baroreflex at a mean of 46 mmHg before birth, rising to
+     about 50 in the first hours and 58 by 8 weeks (an illustrative median curve); the network
+     is solved for the other four pressures, with the flap open, then closed if LA > RA.
+   CALIBRATION (the human fetus near term, rounded from Rudolph 2009, Kiserud & Acharya 2004 and
+     Mielke & Benda 2001; human values vary between studies, so these are teaching values):
+     combined ventricular output 450 mL/kg/min, 60% from the right ventricle; the lungs ~15%,
+     the ductus ~45%, the foramen ovale ~25%, the placenta ~30% and the aortic isthmus ~10%;
+     PA 1–2 mmHg above the aorta, RA about 1 mmHg above LA.
+   AT BIRTH.  The first breath (at 30 s) aerates the lungs and their conductance rises 8-fold
+     with a time constant of 1 minute (PVR falls by ~80–90% in the first breaths: Hooper 2015),
+     then doubles again over weeks (time constant 10 days) as the vessels remodel. The lungs'
+     gas exchange comes up more slowly (time constant 4 minutes), so the pre-ductal saturation
+     rises over about 10 minutes, close to Dawson's (2010) centiles. The cord is clamped at
+     1 minute (or 15 s, before the first breath) and the placenta's conductance goes to zero.
+     • Persistent pulmonary hypertension (PPHN): the lungs' conductance rises only 2-fold
+       (3.5-fold on inhaled nitric oxide), and the rest of the fall comes over days (time
+       constant 4 days). Meconium aspiration: blood leaves the lungs 88% saturated, not 98%.
+     • Pulmonary atresia: the right ventricle has no outflow, so all the systemic venous return
+       crosses the foramen ovale and the lungs fill only from the aorta through the duct.
+   THE DUCTUS ARTERIOSUS.  Its radius r (1 = fetal) sets its conductance as r⁴ (Poiseuille).
+     Two stages: a fast constriction (time constant 30 min) towards 1 − 0.6·m·ox, driven by the
+     oxygen in the blood passing through it (ox = sigmoid of its saturation about 75%), and a
+     slower closure (time constant 1 day) towards 1 − m·(1 − PGE)·(0.6 + 0.3·ox) as the
+     prostaglandin E2 the placenta made falls (time constant 3 h after the cord is clamped).
+     m is the duct's maturity: 1 at term, 0.35 at 28 weeks (a preterm duct is less sensitive to
+     oxygen and more to prostaglandin: Hamrick & Hansmann 2010). Ibuprofen stops prostaglandin
+     synthesis (PGE = 0, m = 0.95); alprostadil (PGE1) holds it open (r = 1). Illustrative rules
+     chosen to close a term duct functionally within about 1–2 days.
+   OXYGEN.  Saturations are mixed at each node by flow, with blood volumes (mL/kg) giving them
+     time to change in the first 30 minutes; after that they are solved at steady state. The body
+     uses 7 mL O₂/kg/min before birth and 8 after (45% by the head and arms), carried by fetal
+     haemoglobin of 170 g/L (228 mL O₂ per litre when saturated). The umbilical vein returns
+     blood 80% saturated; half of it streams through the ductus venosus and, with the rest of
+     the inferior vena cava behind it, is the first to cross the foramen ovale, so the left
+     heart and the brain get the best blood (the 'streaming' of Kiserud & Acharya 2004).
+   ========================================================================= */
+const NB = { gP: 70 / 42.6, gD: 100, gI: 50, gUB: 130 / 41, gLB: 110 / 40, gU: 140 / 40, gF: 110, sR: 270 / 5, sL: 180 / 4.4, cap: 228, Suv: 80 };
+const NB_DEF = { gest: "term", pvr: "normal", lung: "healthy", heart: "normal", med: "none", clamp: "late" };
+const NB_BREATH = .5, NB_N = 120, NB_LO = Math.log10(5 / 60), NB_HI = Math.log10(56 * 1440);
+/* the time grid: index 0 is before birth, 1…120 run from 5 seconds to 8 weeks, evenly in log time */
+const NB_T = [0]; for (let i = 1; i <= NB_N; i++) NB_T.push(Math.pow(10, NB_LO + (NB_HI - NB_LO) * (i - 1) / (NB_N - 1)));
+const nbIndex = min => min <= 0 ? 0 : clamp(Math.round(1 + (NB_N - 1) * (Math.log10(min) - NB_LO) / (NB_HI - NB_LO)), 1, NB_N);
+const nbMap = t => t <= 0 ? 46 : 46 + 4 * (1 - Math.exp(-t / 60)) + 8 * (1 - Math.exp(-t / 10080));
+const NB_VOL = { aa: 6, ad: 9, vub: 20, vlb: 25, ivc: 4, rv: 6, pa: 4, la: 6 };
+function nbConfig(p, t, r){
+  const c = { ...NB }, born = t > 0, after = born && t > NB_BREATH;
+  c.map = nbMap(t);
+  const aer = after ? 1 - Math.exp(-(t - NB_BREATH) / 1) : 0;
+  c.ox = after ? 1 - Math.exp(-(t - NB_BREATH) / 4) : 0;
+  const fall = p.pvr === "high" ? (p.med === "ino" ? 3.5 : 2) : 8;
+  const heal = p.pvr === "high" && born ? 1 + (8 / fall - 1) * (1 - Math.exp(-t / 5760)) : 1;
+  c.gP = NB.gP * (1 + (fall - 1) * aer) * heal * (born ? 1 + 1.2 * (1 - Math.exp(-t / 14400)) : 1);
+  c.Slung = p.lung === "mec" ? 88 : p.gest === "pre" ? 95 : 98;
+  c.clampT = p.clamp === "early" ? .25 : 1;
+  c.gU = t > c.clampT ? 0 : NB.gU;
+  c.gD = NB.gD * Math.pow(r, 4);
+  if (p.heart === "pa") c.sR = 0;
+  c.VO2 = born ? 8 : 7;
+  return c;
+}
+/* Gaussian elimination with partial pivoting */
+function gauss(M, b){
+  const n = b.length, a = M.map((row, i) => [...row, b[i]]);
+  for (let i = 0; i < n; i++){
+    let q = i; for (let k = i + 1; k < n; k++) if (Math.abs(a[k][i]) > Math.abs(a[q][i])) q = k;
+    [a[i], a[q]] = [a[q], a[i]];
+    for (let k = i + 1; k < n; k++){ const f = a[k][i] / a[i][i]; for (let j = i; j <= n; j++) a[k][j] -= f * a[i][j]; }
+  }
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--){ let s = a[i][n]; for (let j = i + 1; j < n; j++) s -= a[i][j] * x[j]; x[i] = s / a[i][i]; }
+  return x;
+}
+/* pressures: unknowns RA, LA, PA, AD with the arch held at c.map */
+function nbSolve(c){
+  const A = c.map, gS = c.gLB + c.gU;
+  for (const open of [true, false]){
+    const gF = open ? c.gF : 0;
+    const x = gauss([
+      [-(c.gUB + gS) - c.sR - gF, gF, 0, gS],
+      [gF, -c.gP - gF - c.sL, c.gP, 0],
+      [c.sR, c.gP, -c.gP - c.gD, c.gD],
+      [gS, 0, c.gD, -c.gD - c.gI - gS]
+    ], [-c.gUB * A, 0, 0, -c.gI * A]);
+    if (!open || x[0] >= x[1]) return { ra: x[0], la: x[1], pa: x[2], ad: x[3], aa: A, fo: open };
+  }
+}
+function nbFlows(c, P){
+  return { rv: c.sR * P.ra, lv: c.sL * P.la, lung: c.gP * (P.pa - P.la), da: c.gD * (P.pa - P.ad), isth: c.gI * (P.aa - P.ad),
+    ub: c.gUB * (P.aa - P.ra), lb: c.gLB * (P.ad - P.ra), plac: c.gU * (P.ad - P.ra), fo: P.fo ? c.gF * (P.ra - P.la) : 0 };
+}
+/* each node's inflows [flow, saturation], and the oxygen the beds take out */
+function nbInflows(S, c, F){
+  const dv = .5 * F.plac, liv = F.plac - dv, foDV = Math.min(F.fo, dv), foIVC = Math.max(0, F.fo - foDV);
+  const pv = S.pa + (c.Slung - S.pa) * c.ox, k = 100 / (c.cap / 1000);
+  return { pv, foDV, foIVC, dv, liv,
+    T: { aa: [[F.lv, S.la], [-F.isth, S.ad]], ad: [[F.isth, S.aa], [F.da, S.pa]], vub: [[F.ub, S.aa]], vlb: [[F.lb, S.ad]],
+      ivc: [[liv, c.Suv], [F.lb, S.vlb]], rv: [[dv - foDV, c.Suv], [liv + F.lb - foIVC, S.ivc], [F.ub, S.vub]],
+      pa: [[F.rv, S.rv], [-F.da, S.ad]], la: [[F.lung, pv], [foDV, c.Suv], [foIVC, S.ivc]] },
+    use: { vub: k * c.VO2 * .45, vlb: k * c.VO2 * .55 } };
+}
+function nbStep(S, c, F, dt){
+  const { T, use } = nbInflows(S, c, F), N = {};
+  for (const n in NB_VOL){ let d = -(use[n] || 0); for (const [q, x] of T[n]) if (q > 0) d += q * (x - S[n]); N[n] = clamp(S[n] + d * dt / NB_VOL[n], 0, 100); }
+  return N;
+}
+function nbSteady(S, c, F, n = 400){
+  S = { ...S };
+  for (let it = 0; it < n; it++){
+    const { T, use } = nbInflows(S, c, F);
+    for (const k in NB_VOL){ let q = 0, s = 0; for (const [f, x] of T[k]) if (f > 0){ q += f; s += f * x; } if (q > 1e-6) S[k] = clamp((s - (use[k] || 0)) / q, 0, 100); }
+  }
+  return S;
+}
+function nbSnap(t, c, P, F, S, r){
+  const I = nbInflows(S, c, F), mix = arr => { let q = 0, s = 0; for (const [f, x] of arr) if (f > 0){ q += f; s += f * x; } return q > 0 ? s / q : null; };
+  return { t, c, P, F, S, r, pre: S.aa, post: S.ad, pv: I.pv, Sfo: mix([[I.foDV, c.Suv], [I.foIVC, S.ivc]]), Sivc: mix([[I.liv, c.Suv], [F.lb, S.vlb], [I.dv, c.Suv]]),
+    qpqs: F.lung / Math.max(1, F.ub + F.lb + F.plac) };
+}
+function nbRun(p){
+  const mat = p.gest === "pre" ? .35 : 1;
+  let r1 = 1, r2 = 1, r = 1, t = 0, c = nbConfig(p, 0, 1), P = nbSolve(c), F = nbFlows(c, P);
+  let S = nbSteady({ aa: 65, ad: 57, vub: 55, vlb: 42, ivc: 55, rv: 52, pa: 52, la: 65 }, c, F);
+  const out = [nbSnap(0, c, P, F, S, 1)];
+  for (let i = 1; i <= NB_N; i++){
+    const T = NB_T[i];
+    while (t < T - 1e-12){
+      const dt = Math.min(T - t, t < 30 ? .004 : 15);
+      t += dt;
+      c = nbConfig(p, t, r); P = nbSolve(c); F = nbFlows(c, P);
+      S = t < 30 ? nbStep(S, c, F, dt) : nbSteady(S, c, F, 30);
+      const pge = p.med === "ibu" ? 0 : t < c.clampT ? 1 : Math.exp(-(t - c.clampT) / 180);
+      const ox = sig(((F.da >= 0 ? S.pa : S.ad) - 75) / 4), m = p.med === "ibu" ? .95 : mat;
+      const t1 = p.med === "pge" ? 1 : 1 - .6 * m * ox, t2 = p.med === "pge" ? 1 : 1 - m * (1 - pge) * (.6 + .3 * ox);
+      if (t > NB_BREATH){ r1 += (t1 - r1) * (1 - Math.exp(-dt / 30)); r2 += (t2 - r2) * (1 - Math.exp(-dt / 1440)); }
+      r = r1 * r2;
+    }
+    out.push(nbSnap(t, c, P, F, S, r));
+  }
+  return out;
+}
+const NB_CACHE = {};
+const nbKey = p => Object.keys(NB_DEF).map(k => p[k]).join("|");
+const nbOf = p => NB_CACHE[nbKey(p)] ||= nbRun(p);
+
+/* =========================================================================
    DRAWING HELPERS (shared shapes with the other explore pages)
    ========================================================================= */
 function makeCanvas(node){
@@ -3977,6 +4636,7 @@ function recompute(){
   const rp = refParams(P), key = rp.sex;
   Sim.ref = (Sim.refCache ||= {})[key] ||= run(rp);
   Sim.now = at(Sim.R, P.age); Sim.refNow = at(Sim.ref, P.age);
+  nbRecompute();
 }
 /* the age alone moves: the model over the whole life is already computed */
 function reAge(){ Sim.now = at(Sim.R, P.age); Sim.refNow = at(Sim.ref, P.age); }
@@ -4021,6 +4681,11 @@ function buildControls(){
   readouts("#roBody", [["height", "Height"], ["weight", "Weight"], ["bmi", "Body-mass index"], ["hr", "Resting heart rate"], ["rr", "Breathing rate"], ["bp", "Blood pressure"], ["water", "Body water"], ["bvol", "Blood volume"], ["maxhr", "Highest heart rate"], ["gfrNow", "Kidney filtration"]]);
   readouts("#roGrow", [["adultH", "Adult height"], ["phv", "Peak growth"], ["phvAge", "Age at the peak"], ["h8", "Height at 8"], ["hv", "Growing now"], ["left", "Still to grow"]]);
   readouts("#roAge", [["vo2", "Fitness (V̇O₂max)"], ["fev1", "Lungs (FEV₁)"], ["fevRate", "FEV₁ falling by"], ["gfrA", "Kidneys (GFR)"], ["mus", "Muscle"], ["tscore", "Bone (T-score)"], ["vo2Age", "Fitness too low at"], ["fevAge", "Breathless at"], ["gfrAge", "Kidneys fail at"], ["musAge", "Low muscle at"], ["boneAge", "Osteoporosis at"]]);
+  seg("#gestSeg", GEST_OPT, "gest"); seg("#clampSeg", CLAMP_OPT, "clamp"); seg("#pvrSeg", PVR_OPT, "pvr"); seg("#lungSeg", LUNG_OPT, "lung"); seg("#heartSeg", HEART_OPT, "heart"); seg("#medSeg", MED_OPT, "med");
+  const bts = slider($("#birthSliders"), { id: "sl-bt", label: "Time", min: 0, max: NB_N, step: 1, value: nbIndex(P.bt), ends: ["before birth", "8 weeks"] });
+  bts.addEventListener("input", () => { P.bt = +NB_T[+bts.value].toPrecision(3); nbTimed(); });
+  readouts("#roBirth", [["preSat", "Oxygen, right hand"], ["postSat", "Oxygen, feet"], ["satGap", "Hand minus feet"], ["qp", "Blood through the lungs"], ["qpqs", "Lungs ÷ body (Qp:Qs)"], ["daFlow", "Ductus arteriosus"], ["foFlow", "Foramen ovale"], ["ppa", "Pulmonary artery"], ["pao", "Aorta"], ["lvo", "Left ventricle's output"], ["daOpen", "Duct's width"]]);
+  $("#playBirth").addEventListener("click", () => { NB_PLAY.on = !NB_PLAY.on; NB_PLAY.acc = 0; if (NB_PLAY.on && nbIndex(P.bt) >= NB_N){ P.bt = 0; nbTimed(); } nbSyncPlay(); });
   $("#playAge").addEventListener("click", () => { PLAYING.on = !PLAYING.on; if (PLAYING.on && P.age >= AGE_MAX - .01){ P.age = 0; aged(); } syncPlay(); });
 }
 function syncPlay(){ const b = $("#playAge"); b.setAttribute("aria-pressed", String(PLAYING.on)); b.textContent = PLAYING.on ? "Pause the life" : "Play a life"; }
@@ -4031,6 +4696,7 @@ function syncUI(){
   $("#ghSliders").classList.toggle("dim", P.gh !== "tx");
   $("#smokeSliders").classList.toggle("dim", !P.smoke);
   $("#actSliders").classList.toggle("dim", P.act === "avg");
+  $("#sl-bt").value = nbIndex(P.bt); $("#sl-bt-o").textContent = nbWhen(P.bt);
 }
 
 /* =========================================================================
@@ -4183,8 +4849,184 @@ function drawFig(){
    CHARTS
    ========================================================================= */
 const gC = makeCanvas($("#growChart")), aC = makeCanvas($("#ageChart"));
-const dirty = () => { gC.dirty = aC.dirty = true; };
+const dirty = () => { gC.dirty = aC.dirty = true; if (typeof nbC !== "undefined") nbC.dirty = true; };
 const ticksOf = (lo, hi, st) => { const t = []; for (let v = lo; v <= hi + 1e-9; v += st) t.push(+v.toFixed(6)); return t; };
+/* =========================================================================
+   BEFORE AND AT BIRTH: the figure, the chart and the readouts
+   ========================================================================= */
+const NBR = {};                                                  /* the current and reference runs */
+function nbRecompute(){ NBR.R = nbOf(P); NBR.ref = nbOf(NB_DEF); nbAt(); }
+function nbAt(){ const i = nbIndex(P.bt); NBR.i = i; NBR.now = NBR.R[i]; NBR.refNow = NBR.ref[i]; }
+/* "1 hour", "1.5 hours", "45 minutes": one decimal below ten, none above, no trailing ".0" */
+const nbQty = (v, unit) => { const t = v < 10 ? f1(v).replace(/\.0$/, "") : f0(v); return `${t} ${unit}${t === "1" ? "" : "s"}`; };
+const nbTimeText = m => m <= 0 ? "Before birth" : m < 1 ? nbQty(m * 60, "second") : m < 60 ? nbQty(m, "minute") : m < 1440 ? nbQty(m / 60, "hour") : m < 10080 ? nbQty(m / 1440, "day") : nbQty(m / 10080, "week");
+const nbWhen = m => m <= 0 ? "before birth" : `${nbTimeText(m)} after birth`;
+const GEST_OPT = [["term", "40 weeks"], ["pre", "28 weeks"]];
+const PVR_OPT = [["normal", "Relax"], ["high", "Stay tight (PPHN)"]];
+const LUNG_OPT = [["healthy", "Clear"], ["mec", "Meconium"]];
+const HEART_OPT = [["normal", "Normal"], ["pa", "Pulmonary atresia"]];
+const CLAMP_OPT = [["late", "After the first breaths (1 min)"], ["early", "Before the first breath (15 s)"]];
+const MED_OPT = [["none", "None"], ["ino", "Inhaled nitric oxide"], ["ibu", "Ibuprofen"], ["pge", "Alprostadil"]];
+const MED_TEXT = {
+  ino: ["Inhaled nitric oxide", "a gas that relaxes only the lungs' vessels, so more blood goes through the lungs."],
+  ibu: ["Ibuprofen", "it stops the body making the prostaglandin that keeps the duct open, so the duct closes sooner."],
+  pge: ["Alprostadil (prostaglandin E₁)", "a drip that keeps the duct open, whatever the oxygen."]
+};
+/* saturation as a colour, from dark blue (40%) to red (98%) */
+const satCol = s => { const k = clamp(((s ?? 60) - 40) / 58), a = [59, 92, 196], b = [208, 52, 58]; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`; };
+const nbFig = $("#birthFig");
+const NBF = { pipes: {}, phase: 0 };
+/* the pipes of the schematic: [points], the part they belong to, and a label */
+const PIPES = {
+  svc: { pts: [[575, 78], [575, 92], [262, 92], [262, 200]] },
+  ivc: { pts: [[560, 440], [165, 440], [165, 228], [180, 228]] },
+  uv: { pts: [[80, 400], [80, 385], [165, 385]], part: "dv" },
+  ua: { pts: [[572, 460], [572, 488], [100, 488], [100, 470]], part: "placenta" },
+  tric: { pts: [[222, 255], [222, 275]] },
+  fo: { pts: [[290, 228], [400, 228]], part: "fo" },
+  rvot: { pts: [[180, 312], [140, 312], [140, 150]] },
+  pal: { pts: [[140, 150], [140, 48], [250, 48]], part: "birthLungs" },
+  da: { pts: [[140, 150], [640, 150]], part: "da" },
+  pv: { pts: [[455, 78], [455, 200]], part: "birthLungs" },
+  mitral: { pts: [[478, 255], [478, 275]] },
+  asc: { pts: [[510, 312], [560, 312], [560, 100], [600, 100]] },
+  head: { pts: [[600, 100], [600, 78]] },
+  isth: { pts: [[600, 100], [640, 100], [640, 150]] },
+  desc: { pts: [[640, 150], [640, 400]] }
+};
+const PIPE_ORDER = ["ua", "uv", "ivc", "svc", "da", "tric", "fo", "rvot", "pal", "mitral", "head", "isth", "desc", "pv", "asc"];
+const pathD = pts => pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+const pathLen = pts => pts.slice(1).reduce((s, [x, y], i) => s + Math.hypot(x - pts[i][0], y - pts[i][1]), 0);
+function nbBuildFig(){
+  nbFig.innerHTML = "";
+  const box = (x, y, w, h, part, label, fill) => { const g = el("g", part ? { "data-part": part } : {}, nbFig); const r = el("rect", { x, y, width: w, height: h, rx: 10, fill: C(fill), "fill-opacity": .25, stroke: C(fill), "stroke-width": 1.4 }, g); const t = el("text", { x: x + w / 2, y: y + h / 2 + 4, class: "xf-t", "text-anchor": "middle" }, g); t.textContent = label; return { g, r, t }; };
+  NBF.lungs = box(250, 18, 220, 60, "birthLungs", "Lungs", "--c-lung");
+  NBF.headB = box(560, 18, 140, 60, null, "Head and arms", "--c-heart");
+  NBF.lower = box(560, 400, 140, 60, null, "Trunk and legs", "--c-heart");
+  NBF.plac = box(20, 400, 140, 70, "placenta", "Placenta", "--c-gh");
+  NBF.plac.t.setAttribute("y", 431); NBF.placS = el("text", { x: 90, y: 449, class: "xf-s", "text-anchor": "middle" }, NBF.plac.g);
+  /* the heart: four chambers, the septum with its oval window */
+  const hg = el("g", {}, nbFig);
+  el("rect", { x: 172, y: 192, width: 346, height: 162, rx: 26, fill: C("--c-heart"), "fill-opacity": .07, stroke: C("--line-strong"), "stroke-width": 1.2 }, hg);
+  [["RA", 180, 200, 110, 55], ["RV", 180, 275, 110, 72], ["LA", 400, 200, 110, 55], ["LV", 400, 275, 110, 72]].forEach(([l, x, y, w, h]) => {
+    el("rect", { x, y, width: w, height: h, rx: 8, class: "xf-box" }, hg);
+    el("text", { x: x + w / 2, y: y + h / 2 + 4, class: "xf-t", "text-anchor": "middle" }, hg).textContent = l;
+  });
+  NBF.pipes = {};
+  for (const id of PIPE_ORDER){
+    const p = PIPES[id], d = pathD(p.pts), g = el("g", p.part ? { "data-part": p.part } : {}, nbFig);
+    const hit = el("path", { d, fill: "none", stroke: "#000", "stroke-opacity": .0001, "stroke-width": 18 }, g);
+    const casing = el("path", { d, fill: "none", stroke: C("--surface"), "stroke-width": 8, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+    const main = el("path", { d, fill: "none", "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+    const dots = el("path", { d, fill: "none", stroke: "#fff", "stroke-opacity": .85, "stroke-width": 2, "stroke-linecap": "round", "stroke-dasharray": "0.1 11" }, g);
+    NBF.pipes[id] = { g, hit, casing, main, dots, len: pathLen(p.pts), off: 0 };
+  }
+  /* the atresia: a bar across the right ventricle's outflow */
+  NBF.atresia = el("path", { d: "M152 302 L152 322 M146 302 L146 322", stroke: C("--warn"), "stroke-width": 3 }, nbFig);
+  const lab = (x, y, s, anchor = "start", part) => { const t = el("text", { x, y, class: "xf-s", "text-anchor": anchor }, part ? el("g", { "data-part": part }, nbFig) : nbFig); t.textContent = s; return t; };
+  NBF.daT = lab(300, 143, "Ductus arteriosus", "start", "da");
+  NBF.foT = lab(345, 220, "Foramen ovale", "middle", "fo");
+  NBF.dvT = lab(172, 378, "Ductus venosus", "start", "dv");
+  lab(286, 432, "Inferior vena cava"); lab(270, 86, "Superior vena cava");
+  lab(132, 170, "Pulmonary artery", "end"); lab(568, 296, "Aorta");
+  lab(340, 482, "Umbilical arteries", "middle", "placenta"); lab(18, 380, "Umbilical vein", "start", "dv");
+  NBF.clock = el("text", { x: 405, y: 386, class: "xf-clock", "text-anchor": "middle" }, nbFig);
+  NBF.sub = el("text", { x: 405, y: 404, class: "xf-s", "text-anchor": "middle" }, nbFig);
+  NBF.preT = el("text", { x: 708, y: 11, class: "xf-s", "text-anchor": "end" }, nbFig);
+  NBF.postT = el("text", { x: 708, y: 476, class: "xf-s", "text-anchor": "end" }, nbFig);
+  O.bindParts(nbFig);
+}
+/* each pipe's flow (mL/kg/min, signed along its drawn direction) and saturation */
+function nbPipes(s){
+  const F = s.F, S = s.S;
+  return {
+    svc: [F.ub, S.vub], ivc: [F.lb + F.plac, s.Sivc], uv: [F.plac, NB.Suv], ua: [F.plac, S.ad], tric: [F.rv, S.rv], fo: [F.fo, s.Sfo],
+    rvot: [F.rv, S.rv], pal: [F.lung, S.pa], da: [F.da, F.da >= 0 ? S.pa : S.ad], pv: [F.lung, s.pv], mitral: [F.lv, S.la],
+    asc: [F.lv, S.aa], head: [F.ub, S.aa], isth: [F.isth, F.isth >= 0 ? S.aa : S.ad], desc: [F.lb + F.plac, S.ad]
+  };
+}
+function nbDrawFig(dt = 0){
+  const s = NBR.now, Q = nbPipes(s);
+  for (const id of PIPE_ORDER){
+    const p = NBF.pipes[id], [q, sat] = Q[id], a = Math.abs(q), w = a < .5 ? 0 : 2 + 9 * Math.sqrt(a / 450);
+    const dir = Math.sign(q);
+    p.main.setAttribute("stroke", a < .5 ? C("--line") : satCol(sat)); p.main.setAttribute("stroke-width", Math.max(1.2, w).toFixed(2));
+    p.main.setAttribute("stroke-dasharray", a < .5 ? "3 4" : "none");
+    p.casing.setAttribute("stroke-width", (Math.max(1.2, w) + 4).toFixed(2));
+    p.dots.style.display = a < .5 ? "none" : ""; p.dots.setAttribute("stroke-width", Math.max(1.6, w * .45).toFixed(2));
+    p.off = (p.off - dir * dt * (8 + 60 * Math.sqrt(a / 450))) % 1000;
+    p.dots.setAttribute("stroke-dashoffset", p.off.toFixed(1));
+  }
+  NBF.atresia.style.display = P.heart === "pa" ? "" : "none";
+  const t = s.t, born = t > 0, clamped = born && t > s.c.clampT;
+  NBF.plac.r.setAttribute("fill-opacity", clamped ? .06 : .25); NBF.placS.textContent = clamped ? "cord clamped" : `${f0(s.F.plac)} mL/kg/min`;
+  NBF.lungs.r.setAttribute("fill-opacity", (.08 + .3 * s.c.ox).toFixed(2)); NBF.lungs.t.textContent = !born || t <= NB_BREATH ? "Lungs (full of fluid)" : s.c.ox < .9 ? "Lungs (filling with air)" : "Lungs (air)";
+  const daQ = s.F.da, daTxt = Math.abs(daQ) < 1 ? "closed" : `${f0(Math.abs(daQ))} ${daQ > 0 ? "→ aorta" : "← aorta"}`;
+  NBF.daT.textContent = `Ductus arteriosus · ${daTxt}`;
+  NBF.foT.textContent = `Foramen ovale · ${s.F.fo < 1 ? "shut" : f0(s.F.fo)}`;
+  NBF.dvT.textContent = `Ductus venosus${s.F.plac < 1 ? " · no flow" : ""}`;
+  NBF.clock.textContent = born ? nbWhen(t).replace(/^./, c => c.toUpperCase()) : "Before birth";
+  NBF.sub.textContent = `${P.gest === "pre" ? "born at 28 weeks" : "born at term"} · flows in mL/kg/min`;
+  NBF.preT.textContent = `Right hand (pre-ductal) ${f0(s.pre)}%`; NBF.postT.textContent = `Feet (post-ductal) ${f0(s.post)}%`;
+}
+/* the chart: index 0 (before birth) drawn as a band on the left, then log time */
+const nbC = makeCanvas($("#birthChart"));
+const NB_TICKS = [[0, "fetus"], [1 / 6, "10 s"], [1, "1 min"], [10, "10 min"], [60, "1 h"], [360, "6 h"], [1440, "1 day"], [10080, "1 week"], [80640, "8 weeks"]];
+const nbX = m => m <= 0 ? -6 : 1 + (NB_N - 1) * (Math.log10(m) - NB_LO) / (NB_HI - NB_LO);
+function nbDrawChart(){
+  const R = NBR.R, Rf = NBR.ref, ch = O.changed();
+  const S = (Rr, f) => [[-9, f(Rr[0])], [-3, f(Rr[0])], ...Rr.slice(1).map((s, i) => [i + 1, f(s)])];
+  const both = (f, col, w = 2.2) => [...(ch ? [{ pts: S(Rf, f), col: "--muted", dash: [5, 4], w: 1.4 }] : []), { pts: S(R, f), col, w }];
+  const lab = Object.fromEntries(NB_TICKS.map(([m, l]) => [nbX(m).toFixed(4), l]));
+  const clampX = nbX(R[1].c.clampT);
+  chart(nbC, {
+    x: { min: -9, max: NB_N, ticks: NB_TICKS.map(([m]) => +nbX(m).toFixed(4)), fmt: t => lab[t.toFixed(4)] || "", label: "time since birth (log scale)" },
+    bands: [{ a: -9, b: 0, col: "--c-gh", label: "before birth" }],
+    marks: [{ x: nbX(NB_BREATH), label: "first breath", col: "--c-lung" }, { x: clampX, label: P.clamp === "early" ? "cord clamped" : "", col: "--c-gh" }],
+    head: NBR.i === 0 ? -6 : NBR.i,
+    panels: [
+      { h: 1.1, min: 20, max: 100, unit: "Oxygen saturation, %", ticks: [20, 40, 60, 80, 100], series: [...both(s => s.post, "--c-gh", 1.8), ...both(s => s.pre, "--c-heart")],
+        head: x => ({ y: NBR.now.pre, col: "--c-heart" }) },
+      { h: 1.2, min: -300, max: 500, unit: "Blood flow, mL/kg/min (duct: + towards the aorta)", ticks: [-200, 0, 200, 400],
+        lines: [{ y: 0, col: "--line-strong", dash: [1, 0] }],
+        series: [...both(s => s.F.fo, "--c-grow", 1.6), ...both(s => s.F.da, "--c-kid"), ...both(s => s.F.lung, "--c-lung")],
+        head: x => ({ y: NBR.now.F.lung, col: "--c-lung" }) },
+      { h: .9, min: 0, max: 60, unit: "Mean pressure, mmHg", ticks: [0, 20, 40, 60], series: [...both(s => s.P.aa, "--c-heart", 1.8), ...both(s => s.P.pa, "--c-lung")],
+        head: x => ({ y: NBR.now.P.pa, col: "--c-lung" }) }
+    ]
+  });
+}
+function nbRenderRO(){
+  const n = NBR.now, r = NBR.refNow, Dl = O.delta;
+  const RV = (k, v, u, rv, dd = 0) => ro(k, (+v).toFixed(dd), u, Dl(v, rv, dd));
+  RV("preSat", n.pre, "%", r.pre); RV("postSat", n.post, "%", r.post); RV("satGap", Math.max(0, n.pre - n.post), "%", Math.max(0, r.pre - r.post));
+  RV("qp", n.F.lung, "mL/kg/min", r.F.lung); RV("qpqs", n.qpqs, "", r.qpqs, 2);
+  const da = n.F.da; ro("daFlow", Math.abs(da) < 1 ? "closed" : f0(Math.abs(da)), Math.abs(da) < 1 ? "" : `mL/kg/min ${da > 0 ? "to the aorta" : "to the lungs"}`);
+  ro("foFlow", n.F.fo < 1 ? "shut" : f0(n.F.fo), n.F.fo < 1 ? "" : "mL/kg/min");
+  RV("ppa", n.P.pa, "mmHg", r.P.pa); RV("pao", n.P.aa, "mmHg", r.P.aa); RV("lvo", n.F.lv, "mL/kg/min", r.F.lv); RV("daOpen", 100 * n.r, "% of before birth", 100 * r.r);
+}
+function nbRenderMsg(){
+  const n = NBR.now, t = n.t, b = [];
+  const gap = n.pre - n.post, da = n.F.da;
+  if (t <= 0) b.push(`<div class="alert"><b>Before birth: the placenta is the lungs</b>Blood ${f0(NB.Suv)}% full of oxygen comes from the placenta; most of it is steered through the foramen ovale (${f0(n.F.fo)} mL/kg/min) to the left heart and the brain, which get ${f0(n.pre)}% blood, while ${f0(da)} mL/kg/min of the right heart's output skips the fluid-filled lungs through the duct. The lungs get only ${f0(100 * n.F.lung / (n.F.rv + n.F.lv))}% of the heart's output.</div>`);
+  else if (t <= NB_BREATH) b.push(`<div class="alert"><b>Born, not yet breathing</b>The placenta is still attached and still bringing oxygen; the lungs are full of fluid.</div>`);
+  if (t > 0 && P.heart === "pa") b.push(`<div class="alert${n.pre < 75 ? " warn" : P.med === "pge" ? " ok" : ""}"><b>${P.med === "pge" ? "The duct held open" : "The lungs depend on the duct"}</b>No blood can leave the right ventricle, so everything coming back crosses the foramen ovale (${f0(n.F.fo)} mL/kg/min) and the lungs fill backwards from the aorta through the duct: ${f0(n.F.lung)} mL/kg/min, with the duct ${f0(100 * n.r)}% as wide as before birth. Oxygen ${f0(n.pre)}%${P.med === "pge" ? ": alprostadil keeps it there until a stent or an operation." : n.pre < 75 ? ": as the duct closes, the baby turns blue. Alprostadil would reopen it." : "."}</div>`);
+  else if (t > NB_BREATH && gap > 3 && da > 1) b.push(`<div class="alert warn"><b>Blood is still bypassing the lungs</b>The lungs' vessels haven't relaxed: the pulmonary artery is at ${f0(n.P.pa)} mmHg against the aorta's ${f0(n.P.aa)}, so ${f0(da)} mL/kg/min of dark blood crosses the duct into the aorta below the right arm's branch. Hand ${f0(n.pre)}%, feet ${f0(n.post)}%: a ${f0(gap)}% difference.${n.F.fo > 1 ? ` The foramen ovale shunts ${f0(n.F.fo)} mL/kg/min too, which lowers the hand's value as well.` : ""}</div>`);
+  else if (t > 30 && da < -20) b.push(`<div class="alert${n.qpqs > 1.4 ? " warn" : ""}"><b>The duct ${t > 2880 ? "is still open" : "is closing"}: blood flows back to the lungs</b>The aorta's pressure is now above the pulmonary artery's, so ${f0(-da)} mL/kg/min runs from the aorta through the duct into the lungs: they get ${f2(n.qpqs)} times the body's flow, and the left ventricle pumps ${f0(n.F.lv)} mL/kg/min.${P.gest === "pre" ? " A preterm duct answers oxygen weakly, so it may stay open for weeks." : ""}</div>`);
+  else if (t > 0 && n.F.fo < 1 && Math.abs(da) < 1) b.push(`<div class="alert ok"><b>The adult pattern: two circuits in series</b>The foramen ovale's flap is held shut by the left atrium's higher pressure (${f1(n.P.la)} against ${f1(n.P.ra)} mmHg) and the duct has closed. Every drop the right heart pumps now goes through the lungs; the pulmonary artery's pressure is ${f0(n.P.pa)} mmHg and falling as the lungs' vessels remodel.</div>`);
+  else if (t > NB_BREATH && t <= 30) b.push(`<div class="alert"><b>The switch</b>Air in the lungs has relaxed their vessels: lung blood flow is ${f0(n.F.lung)} mL/kg/min (${f0(n.qpqs * 100)}% of the body's), the left atrium's pressure (${f1(n.P.la)} mmHg) ${n.F.fo < 1 ? "has pushed the foramen ovale's flap shut" : "is rising towards the right's"}, and the oxygen at the right hand is ${f0(n.pre)}%.</div>`);
+  if (P.clamp === "early" && t > 0 && t < 5) b.push(`<div class="alert warn"><b>Cord clamped before the first breath</b>For a few seconds neither the placenta nor the lungs bring oxygen, and the left heart loses the placenta's returning blood before the lungs' can replace it.</div>`);
+  putHTML($("#birthMsg"), b.join(""));
+}
+function nbRenderAll(){
+  nbRenderRO(); nbRenderMsg();
+  $("#nLegend").innerHTML = legend([["--c-heart", "Pre-ductal (right hand)"], ["--c-gh", "Post-ductal (feet)"], ["--c-lung", "Lungs"], ["--c-kid", "Ductus arteriosus"], ["--c-grow", "Foramen ovale"], ...(O.changed() ? [["--muted", "Without your changes", "dash"]] : [])]);
+  nbC.dirty = true;
+}
+const NB_PLAY = { on: false, acc: 0 };
+function nbSyncPlay(){ const b = $("#playBirth"); b.setAttribute("aria-pressed", String(NB_PLAY.on)); b.textContent = NB_PLAY.on ? "Pause" : "Play the birth"; }
+function nbTimed(){ nbAt(); syncUI(); nbRenderAll(); if (!ageTimer) ageTimer = setTimeout(() => { ageTimer = 0; O.altered(); }, 200); }
+
 function drawGrow(){
   const G = Sim.R.G, Gr = Sim.ref.G, ch = O.changed(), pts = (arr, step = .1, max = 20) => { const o = []; for (let a = 0; a <= max + 1e-9; a += step) o.push([a, arr(a)]); return o; };
   const hiH = Math.max(G.adult, Gr.adult) > 180 ? 200 : 180;
@@ -4316,9 +5158,24 @@ const LABEL = {
   bp: () => "High blood pressure, untreated",
   meno: () => `Menopause at ${P.meno}`,
   hrt: () => `HRT for ${P.hrt} years`,
-  peak: () => `${P.peak === "low" ? "A low" : "A high"} peak bone mass`
+  peak: () => `${P.peak === "low" ? "A low" : "A high"} peak bone mass`,
+  bt: () => nbWhen(P.bt).replace(/^./, c => c.toUpperCase()),
+  gest: () => "Born at 28 weeks",
+  clamp: () => "Cord clamped before the first breath",
+  pvr: () => "Lung vessels stay tight (PPHN)",
+  lung: () => "Meconium in the lungs",
+  heart: () => "Pulmonary atresia",
+  med: () => MED_TEXT[P.med][0]
 };
-const SECTION_OF = { sex: "body", age: "body", gen: "growth", pub: "growth", gh: "growth", ghAge: "growth" };
+const SECTION_OF = { sex: "body", age: "body", gen: "growth", pub: "growth", gh: "growth", ghAge: "growth", bt: "birth", gest: "birth", clamp: "birth", pvr: "birth", lung: "birth", heart: "birth", med: "birth" };
+/* the birth section's numbers for its notes, and the lowest oxygen in the first two minutes */
+function nbVars(){
+  const n = NBR.now, r = NBR.refNow, da = n.F.da, minSat = R => Math.min(...R.filter(s => s.t > 0 && s.t <= 2).map(s => s.pre));
+  return { pre: f0(n.pre), post: f0(n.post), preRef: f0(r.pre), postRef: f0(r.post), qp: f0(n.F.lung), qpRef: f0(r.F.lung), qpqs: f2(n.qpqs), qpqsRef: f2(r.qpqs),
+    daAbs: f0(Math.abs(da)), daDir: Math.abs(da) < 1 ? "(closed)" : da > 0 ? "right to left" : "left to right", da: f0(Math.max(0, -da)), daRef: f0(Math.max(0, -r.F.da)), fo: f0(n.F.fo),
+    ppa: f0(n.P.pa), pao: f0(n.P.aa), lvo: f0(n.F.lv), lvoRef: f0(r.F.lv), r: f0(100 * n.r), when: nbWhen(P.bt),
+    medName: P.med === "none" ? "" : MED_TEXT[P.med][0], medText: P.med === "none" ? "" : MED_TEXT[P.med][1], minSat: f0(minSat(NBR.R)), minSatRef: f0(minSat(NBR.ref)) };
+}
 function noteVars(){
   const n = Sim.now, r = Sim.refNow, R = Sim.R, Rf = Sim.ref, G = R.G, Gr = Rf.G, c = x => x == null ? "after 90" : f0(x);
   return { adult: f0(G.adult), adultRef: f0(Gr.adult), dAdult: f1(Math.abs(G.adult - Gr.adult)), phv: f1(G.phv), phvAge: f1(G.phvAge), phvRef: f1(Gr.phv), phvAgeRef: f1(Gr.phvAge), close: f0(G.close),
@@ -4327,7 +5184,7 @@ function noteVars(){
     gfr: f0(n.gfr), gfrRef: f0(r.gfr), ckd: c(R.cross.ckd), gfrAge: c(R.cross.gfr), mus: f0(n.mus), musRef: f0(r.mus), musAge: c(R.cross.mus), musAgeRef: c(Rf.cross.mus),
     t: f1(n.t), tRef: f1(r.t), boneAge: c(R.cross.bone), boneAgeRef: c(Rf.cross.bone), sbp: f0(n.sbp), dbp: f0(n.dbp),
     pub: Math.abs(P.pub), early: P.pub < 0 ? "early" : "late", ghAge: f1(P.ghAge), gen: Math.abs(P.gen), taller: P.gen > 0 ? "taller" : "shorter", act: ACT_NAME[P.act], actFrom: P.actFrom,
-    quit: P.quit >= 90 ? "never" : String(P.quit), meno: P.meno, hrt: P.hrt, peak: P.peak };
+    quit: P.quit >= 90 ? "never" : String(P.quit), meno: P.meno, hrt: P.hrt, peak: P.peak, ...nbVars() };
 }
 O.alter({
   title: () => O.get("alter.title"),
@@ -4343,6 +5200,7 @@ O.alter({
     const N = (cause, key) => { const c = [].concat(cause).filter(isChanged); if (c.length) out.push({ cause: c, html: O.fill(O.get(`alter.notes.${key}`), v) }); };
     if (sec === "body"){ N("sex", "sex"); N(["gen", "pub", "gh"], "bodyGrowth"); N(["act", "smoke", "bp", "meno", "hrt", "peak"], "bodyAge"); }
     if (sec === "growth"){ N("sex", "sex"); N("gen", "gen"); N("pub", "pub"); N(["gh", "ghAge"], "gh"); }
+    if (sec === "birth"){ N("gest", "gest"); N("clamp", "clamp"); N("pvr", "pvr"); N("lung", "lung"); N("heart", "heart"); N("med", "med"); }
     if (sec === "ageing"){
       N(["gen", "gh"], "ageHeight"); N("pub", "agePub");
       N(["act", "actFrom"], "act"); N(["smoke", "quit"], "smoke"); N("bp", "bp");
@@ -4361,6 +5219,8 @@ O.alter({
     const pick = (k, ok) => { const v = Q.get(k); if (v != null && ok.includes(v)) P[k] = typeof DEFAULTS[k] === "number" ? +v : v; };
     pick("sex", ["f", "m"]); num("age", 0, 90, .25); num("gen", -2, 2, .5); num("pub", -4, 3, .5); pick("gh", ["normal", "def", "tx"]); num("ghAge", 2, 14, .5);
     pick("act", Object.keys(ACT)); num("actFrom", 18, 70, 1); pick("smoke", ["0", "1"]); num("quit", 25, 90, 1); pick("bp", ["0", "1"]); num("meno", 40, 58, 1); pick("hrt", ["0", "5", "10"]); pick("peak", Object.keys(PEAK));
+    const bt = parseFloat(Q.get("bt")); if (Number.isFinite(bt)) P.bt = bt <= 0 ? 0 : +NB_T[nbIndex(bt)].toPrecision(3);
+    pick("gest", ["term", "pre"]); pick("clamp", ["late", "early"]); pick("pvr", ["normal", "high"]); pick("lung", ["healthy", "mec"]); pick("heart", ["normal", "pa"]); pick("med", Object.keys(MED_TEXT).concat("none"));
   }
 });
 function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
@@ -4383,7 +5243,11 @@ O.exportData(() => {
   { name: "When each reserve runs out",
     columns: ["Reserve", "Limit", "Age reached", "Reference: age reached"],
     rows: [["Fitness", "V̇O₂max below 18 mL/kg/min", R.cross.vo2 ?? "after 90", Rf.cross.vo2 ?? "after 90"], ["Lungs", "FEV₁ below 25% of the value at 25", R.cross.fev ?? "after 90", Rf.cross.fev ?? "after 90"],
-      ["Kidneys", "GFR below 15", R.cross.gfr ?? "after 90", Rf.cross.gfr ?? "after 90"], ["Muscle", "below 70% of the young adult's", R.cross.mus ?? "after 90", Rf.cross.mus ?? "after 90"], ["Bone", "T-score −2.5 or below", R.cross.bone ?? "after 90", Rf.cross.bone ?? "after 90"]] }];
+      ["Kidneys", "GFR below 15", R.cross.gfr ?? "after 90", Rf.cross.gfr ?? "after 90"], ["Muscle", "below 70% of the young adult's", R.cross.mus ?? "after 90", Rf.cross.mus ?? "after 90"], ["Bone", "T-score −2.5 or below", R.cross.bone ?? "after 90", Rf.cross.bone ?? "after 90"]] },
+  { name: "Birth: the first 8 weeks",
+    columns: ["Time after birth (min)", "Pre-ductal SpO₂ (%)", "Post-ductal SpO₂ (%)", "Lung blood flow (mL/kg/min)", "Ductus arteriosus flow, + to the aorta (mL/kg/min)", "Foramen ovale flow (mL/kg/min)", "Placental flow (mL/kg/min)", "Left ventricular output (mL/kg/min)", "Pulmonary artery mean (mmHg)", "Aortic mean (mmHg)", "Duct radius (% of fetal)",
+      "Reference: pre-ductal SpO₂ (%)", "Reference: post-ductal SpO₂ (%)", "Reference: lung blood flow (mL/kg/min)"],
+    rows: NBR.R.map((x, i) => { const y = NBR.ref[i]; return [i ? x.t.toPrecision(3) : "before birth", f1(x.pre), f1(x.post), f0(x.F.lung), f0(x.F.da), f0(x.F.fo), f0(x.F.plac), f0(x.F.lv), f1(x.P.pa), f1(x.P.aa), f0(100 * x.r), f1(y.pre), f1(y.post), f0(y.F.lung)]; }) }];
 });
 O.exportLengths(() => [{ id: "beat", label: "One heartbeat at this age", seconds: 60 / Sim.now.hr }, { id: "breath", label: "One breath at this age", seconds: 60 / Sim.now.rr }]);
 
@@ -4391,7 +5255,7 @@ O.exportLengths(() => [{ id: "beat", label: "One heartbeat at this age", seconds
    RENDER AND LOOP
    ========================================================================= */
 function renderAll(){
-  renderRO(); renderMsg();
+  renderRO(); renderMsg(); nbRenderAll();
   $("#gLegend").innerHTML = legend([["--c-grow", "Height and its growth"], ["--c-a1", "Infancy (nutrition)", "dash"], ["--c-gh", "Childhood (growth hormone)", "dash"], ["--c-a3", "Puberty (sex hormones)", "dash"], ...(O.changed() ? [["--muted", "Without your changes", "dash"]] : [])]);
   $("#aLegend").innerHTML = legend([["--c-heart", "Fitness"], ["--c-lung", "Lungs"], ["--c-kid", "Kidneys"], ["--c-mus", "Muscle"], ["--c-bone", "Bone"], ["--warn", "Below the line: not enough", "dot"], ...(O.changed() ? [["--muted", "Without your changes", "dash"]] : [])]);
   $("#bLegend").innerHTML = legend([["--warn", "The line where it is not enough"], ["--muted", "Without your changes", "dash"]]);
@@ -4407,19 +5271,32 @@ O.inspector($("#bodyInsp"), id => {
   }[id];
   return m ? `<p class="insp-now">${esc(m)}</p>` : "";
 });
+O.inspector($("#birthInsp"), id => {
+  const n = NBR.now, da = n.F.da, m = {
+    placenta: n.F.plac < 1 ? "The cord is clamped: no flow." : `${f0(n.F.plac)} mL/kg/min, ${f0(100 * n.F.plac / (n.F.rv + n.F.lv))}% of the heart's output, returning ${f0(NB.Suv)}% saturated.`,
+    birthLungs: `${f0(n.F.lung)} mL/kg/min (${f0(100 * n.qpqs)}% of the body's flow); pulmonary artery ${f0(n.P.pa)} mmHg; blood leaving them ${f0(n.pv)}% saturated.`,
+    fo: n.F.fo < 1 ? `Shut: left atrium ${f1(n.P.la)} mmHg, right ${f1(n.P.ra)}.` : `Open, right to left: ${f0(n.F.fo)} mL/kg/min at ${f0(n.Sfo)}% (right atrium ${f1(n.P.ra)} mmHg, left ${f1(n.P.la)}).`,
+    da: Math.abs(da) < 1 ? `Closed (${f0(100 * n.r)}% of its width before birth).` : `${f0(Math.abs(da))} mL/kg/min ${da > 0 ? "from the pulmonary artery to the aorta" : "from the aorta to the lungs"}; ${f0(100 * n.r)}% of its width before birth.`,
+    dv: n.F.plac < 1 ? "No flow: the cord is clamped, and it closes over 1–3 weeks." : `About ${f0(n.F.plac / 2)} mL/kg/min at ${f0(NB.Suv)}%, aimed at the foramen ovale.`
+  }[id];
+  return m ? `<p class="insp-now">${esc(nbWhen(P.bt).replace(/^./, c => c.toUpperCase()))}: ${esc(m)}</p>` : "";
+});
 O.onTick(dt => {
   const d = dt || 0;
+  if (NB_PLAY.on){ NB_PLAY.acc += d; if (NB_PLAY.acc > .12){ NB_PLAY.acc = 0; const i = nbIndex(P.bt) + 1; if (i > NB_N){ NB_PLAY.on = false; nbSyncPlay(); } else { P.bt = +NB_T[i].toPrecision(3); nbTimed(); } } }
+  if (O.visible(nbFig)) nbDrawFig(d);
+  if (O.visible(nbC.node) && nbC.dirty){ nbDrawChart(); nbC.dirty = false; }
   FIG.beat = (FIG.beat + d * Sim.now.hr / 60) % 1000; FIG.breath = (FIG.breath + d * Sim.now.rr / 60) % 1000;
   if (PLAYING.on){ P.age = Math.min(AGE_MAX, P.age + d * 3); if (P.age >= AGE_MAX){ PLAYING.on = false; syncPlay(); } aged(); }
   if (O.visible(fig)) drawFig();
   if (O.visible(gC.node) && (gC.dirty || PLAYING.on)){ drawGrow(); gC.dirty = false; }
   if (O.visible(aC.node) && (aC.dirty || PLAYING.on)){ drawAge(); aC.dirty = false; }
 });
-recompute(); buildControls(); buildFig(); syncUI(); syncPlay(); renderAll();
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildFig(); FIG.lifeKey = ""; dirty(); }));
-window.__life = { P, Sim, run, at, growth, refAdult, DEFAULTS, ofP: o => ({ ...DEFAULTS, ...o }) };
+recompute(); buildControls(); buildFig(); nbBuildFig(); syncUI(); syncPlay(); nbSyncPlay(); renderAll();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildFig(); nbBuildFig(); FIG.lifeKey = ""; dirty(); }));
+window.__life = { P, Sim, run, at, growth, refAdult, DEFAULTS, ofP: o => ({ ...DEFAULTS, ...o }), nb: { run: o => nbOf({ ...NB_DEF, ...o }), at: (R, min) => R[nbIndex(min)], T: NB_T, R: NBR } };
 O.start();
-renderAll(); drawFig(); drawGrow(); drawAge();
+renderAll(); drawFig(); drawGrow(); drawAge(); nbDrawFig(); nbDrawChart();
 })();
 </script>
 </body>

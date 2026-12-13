@@ -358,7 +358,9 @@ async function platelets(page, fail){
     const again = await page.evaluate(() => ({ seg: store.get().plateletSeg, id: store.get().platelet }));
     if (again.id !== "cut" || again.seg !== 0) fail(`platelet: Replay didn't start again (${JSON.stringify(again)})`);
   }
-  /* making another system live ends it */
+  /* making another system live ends it (during a ride the switches start folded to one pill) */
+  if (!(await page.evaluate(() => document.querySelector("#sysSwitch").classList.contains("folded")))) fail("platelet: the body systems didn't start folded during the ride");
+  await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
   await page.click('#sysSwitch [data-sys="nervous"] .sw-name'); await page.waitForTimeout(400);
   if (await page.evaluate(() => store.get().platelet != null || document.querySelector("#plateletCard").classList.contains("on"))) fail("making the nerves live didn't end the platelet ride");
   /* the blood and spleen panels offer it */
@@ -432,7 +434,9 @@ async function calciums(page, fail){
   await page.click("#panel [data-ct=ion]"); await page.waitForTimeout(400);
   const sw = await page.evaluate(() => ({ id: store.get().calcium, live: store.get().live }));
   if (sw.id !== "ion" || sw.live !== "musculoskeletal") fail(`the panel's switch didn't start the ion with the bones live (${JSON.stringify(sw)})`);
-  /* making another system live ends it */
+  /* making another system live ends it (during a ride the switches start folded to one pill) */
+  if (!(await page.evaluate(() => document.querySelector("#sysSwitch").classList.contains("folded")))) fail("calcium: the body systems didn't start folded during the ride");
+  await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
   await page.click('#sysSwitch [data-sys="nervous"] .sw-name'); await page.waitForTimeout(400);
   if (await page.evaluate(() => store.get().calcium != null || document.querySelector("#calciumCard").classList.contains("on"))) fail("making the nerves live didn't end the calcium ride");
   /* the muscles & skeleton card's button */

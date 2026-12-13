@@ -124,6 +124,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
+| `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open), the phone sheet of steps, the rider kept in view |
 | `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 

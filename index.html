@@ -816,9 +816,9 @@ body.riding .journey.folded .j-where{ min-height:0; margin-bottom:0; }
 body.riding .story-tab{ position:absolute; right:18px; top:58px; z-index:3; }
 body.riding .main.story-folded{ grid-template-columns:minmax(0,1fr); }
 body.riding .main.story-folded .panel{ display:none; }
-/* phones: the steps are a see-through sheet over the body, above the systems row */
+/* phones: the steps are a see-through sheet over the body, flush with the bottom */
 .phone body.riding .story-tab{ display:none; }
-.phone body.riding .panel.sheet{ bottom:var(--bar-bot); background:color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter:blur(12px) saturate(1.15); backdrop-filter:blur(12px) saturate(1.15); }
+.phone body.riding .panel.sheet{ bottom:0; background:color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter:blur(12px) saturate(1.15); backdrop-filter:blur(12px) saturate(1.15); }
 .phone body.riding .panel.sheet .sheet-handle{ background:transparent; }
 /* the steps sheet leads with where the journey is now: a row of numbered stops with only
    the current one named, then its text; the introduction moves to the end */
@@ -830,29 +830,19 @@ body.riding .main.story-folded .panel{ display:none; }
 .phone body.riding .panel.sheet .journey-steps li{ padding:3px; font-size:0; gap:0; }
 .phone body.riding .panel.sheet .journey-steps li.on{ font-size:14px; gap:8px; padding:3px 10px 3px 3px; flex-basis:100%; order:-1; margin-bottom:2px; }
 /* the ride holds the whole screen: the page doesn't scroll, so the card stays at the top
-   and the sheet and the systems row at the bottom, with only the body between them */
+   and the sheet at the bottom, with only the body between them. The vital signs and the
+   body systems are hidden for the whole ride: there is no room for them on a phone */
 .phone body.riding{ overflow:hidden; }
 .phone body.riding .scene-wrap{ position:fixed; left:0; right:0; top:env(safe-area-inset-top, 0px); bottom:0; height:auto; z-index:20; background:var(--bg); }
-/* the vital signs: a pill in the bottom row; opened, a see-through panel over the top */
-.fold-tab.dock{ display:none; }
-body.riding .fold-tab.dock{ display:none; }
-.phone body.riding .fold-tab.dock{ display:inline-flex; flex:none; min-height:40px; align-self:center; }
-.phone body.riding .vitals.folded{ display:none; }
-.phone body.riding .vitals{ align-content:start; position:fixed; z-index:31; top:calc(env(safe-area-inset-top, 0px) + 8px); left:8px; right:8px; margin:0; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--glass); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); grid-template-columns:repeat(2, minmax(0,1fr)); max-height:calc(100svh - 120px); overflow-y:auto; box-shadow:0 6px 22px rgba(0,0,0,.12); }
-.phone body.riding .vitals .vt-wide{ grid-template-columns:auto 1fr; }
+.phone body.riding .vitals, .phone body.riding .systems{ display:none; }
 /* the clock bar is empty while riding: the body and the card use the whole height */
 .phone body.riding .moment{ display:none; }
 .phone body.riding #scene{ top:0; height:100%; }
 .phone body.riding .journey{ top:8px; }
-.phone body.riding .systems{ background:color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-.phone body.riding .systems.folded{ background:transparent; border-top-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
-.phone body.riding .systems .fold-tab{ flex:none; min-height:40px; align-self:center; scroll-snap-align:start; }
-.phone body.riding .fold-tab .long{ display:none; } .phone body.riding .fold-tab .short{ display:inline; }
 @media (orientation: landscape){
-  .phone body.riding .panel.sheet{ bottom:0; width:min(380px, 46vw); }
+  .phone body.riding .panel.sheet{ width:min(380px, 46vw); }
   .phone body.riding .panel.sheet.peek{ width:64px; overflow:hidden; }
   .phone body.riding .panel.sheet.peek .panel-inner{ visibility:hidden; }
-  .phone body.riding .vitals{ grid-template-columns:repeat(4, minmax(0,1fr)); right:auto; width:min(560px, calc(100vw - 16px)); }
 }
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition:none !important; }
@@ -6898,7 +6888,6 @@ const STRINGS = {
   journeys: "Journeys",
   explorations: "Explorations across organs",
   foldVitals: "Vital signs",
-  foldVitalsShort: "Vitals",
   foldSystems: "Body systems",
   foldSystemsShort: "Systems",
   storyHide: "Hide the steps",
@@ -13543,13 +13532,14 @@ const Sheet = (() => {
 /* =========================================================================
    RIDE MODE — while a journey is followed, the panels over the body turn
    see-through (body.riding) and fold. Each ride starts with only the journey
-   card and its steps open; vital signs and body systems fold to a pill.
+   card and its steps open; vital signs and body systems fold to a pill
+   (on phones they are hidden for the whole ride).
    Tap the card's kicker to fold it to one line; on wide screens a pill folds
    the side panel of steps away; on phones the steps are a sheet (SHEET).
    ========================================================================= */
 const RideMode = (() => {
   const FOLDED = { card: false, vitals: true, systems: true, story: false };
-  let on = false, folded = { ...FOLDED }, vTab, vDock, sTab, storyTab;
+  let on = false, folded = { ...FOLDED }, vTab, sTab, storyTab;
   const chev = `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const tab = (long, short) => {
     const b = document.createElement("button");
@@ -13560,9 +13550,6 @@ const RideMode = (() => {
   function build(){
     vTab = tab(STRINGS.foldVitals); $("#vitals").prepend(vTab);
     sTab = tab(STRINGS.foldSystems, STRINGS.foldSystemsShort); $("#sysSwitch").prepend(sTab);
-    /* on phones the vitals' pill sits in the bottom row, beside the systems' */
-    vDock = tab(STRINGS.foldVitals, STRINGS.foldVitalsShort); vDock.classList.add("dock"); sTab.after(vDock);
-    vDock.addEventListener("click", e => { e.stopPropagation(); toggle("vitals"); });
     storyTab = document.createElement("button"); storyTab.type = "button"; storyTab.className = "story-tab";
     $("#sceneWrap").append(storyTab);
     vTab.addEventListener("click", () => toggle("vitals"));
@@ -13579,7 +13566,6 @@ const RideMode = (() => {
   function apply(){
     $("#vitals").classList.toggle("folded", on && folded.vitals);
     vTab.setAttribute("aria-expanded", String(!folded.vitals));
-    vDock.setAttribute("aria-expanded", String(!folded.vitals));
     $("#sysSwitch").classList.toggle("folded", on && folded.systems);
     sTab.setAttribute("aria-expanded", String(!folded.systems));
     for (const c of document.querySelectorAll(".journey")){
@@ -13598,7 +13584,6 @@ const RideMode = (() => {
   function toggle(k){
     folded[k] = !folded[k]; apply();
     if (k === "card") Sheet.cover();
-    if (k === "systems") $("#sysSwitch").scrollLeft = 0;   /* the phone row starts at its own pills */
   }
   function sync(s){
     const want = riding(s) && !s.topic;

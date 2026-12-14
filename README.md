@@ -99,6 +99,8 @@ On every page:
 
 **High blood pressure** (`explore/hypertension.html`, linked from the heart, blood & vessels, kidneys, brain and eyes cards). Set one man's pressure at 45, his salt, smoking and diabetes, then follow him to 85: the arteries stiffen and the pulse pressure widens, the heart wall thickens, the kidneys lose filtration and leak albumin, and the chances of a stroke, a heart attack, heart failure and atrial fibrillation add up year by year. Start treatment at any age and to any target, and compare four plans side by side, with scenarios and *Predict* questions like an organ page.
 
+**Obesity** (`explore/obesity.html`, linked from the pancreas, liver, throat, bones, heart, endocrine glands and stomach & gut cards). Set one woman's BMI at 40, how much she gains each year and whether she exercises, then follow her to 80: her fat sends out more leptin and less adiponectin, her body resists insulin, her liver fills with fat, her airway closes at night and her knees wear, and the chances of type 2 diabetes, osteoarthritis and a heart attack or stroke add up. Treat her with diet and exercise, semaglutide, tirzepatide or a gastric bypass, stop the drug and watch the weight return, and compare four plans side by side, with scenarios and *Predict* questions like an organ page.
+
 ## Everywhere
 
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
@@ -127,7 +129,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check` | One page's models and controls |
+| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

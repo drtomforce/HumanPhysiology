@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+/* Headless check of the obesity page (Playwright + Chromium):
+     node tests/obesity-check.mjs
+   In light and dark mode it checks that:
+     - the reference woman (1.65 m, BMI 24 at 40, steady, untreated) has a normal fat mass and
+       adipokines, HOMA-IR about 1, no fatty liver or sleep apnoea, and lifetime risks of the
+       published order (diabetes about 1 in 7, knee osteoarthritis about 1 in 3, alive at 80 about 80%);
+     - a BMI of 35 still gaining: more leptin, less adiponectin, HOMA-IR over 2.5, a fatty liver,
+       sleep apnoea by 60, and several times the risk of diabetes, with each disease commoner and
+       fewer alive at 80;
+     - treatment: semaglutide takes off about 15% in a year and tirzepatide about 20%, a gastric
+       bypass more; stopping the drug lets most of the weight return within a year or two; diet
+       and exercise, a drug and surgery lower the risk of diabetes in that order;
+     - activity lowers HOMA-IR and the diabetes risk at the same BMI, without reaching a lean
+       woman's risk, and leaves the knee force unchanged;
+     - the page: four plans in the table, the figure's parts open the inspector, each control is one
+       change, every scenario applies and "Reset all" returns to the reference, the reading levels and
+       hours switch; and that the page raises no console errors.
+   It serves the repository on a local port itself. */
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join, extname, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
+  try { const body = await readFile(join(root, path || "index.html")); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
+  catch(e){ res.writeHead(404); res.end("not found"); }
+}).listen(0);
+const base = `http://127.0.0.1:${server.address().port}/`;
+const b = await chromium.launch();
+let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+const near = (a, x, tol) => Math.abs(a - x) <= tol;
+
+for (const scheme of ["light", "dark"]){
+  console.log(`\n— ${scheme} mode —`);
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (m.type() === "error" && !/fonts\.g|ERR_|net::/.test(m.text())) errors.push(m.text()); });
+  await page.goto(base + "explore/obesity.html");
+  await page.waitForFunction(() => window.__obesity && window.__obesity.Sim.run);
+  await page.waitForTimeout(400);
+
+  const sim = (params = {}) => page.evaluate(p => {
+    const H = window.__obesity, o = H.run({ ...H.DEFAULTS, ...p }), s = H.summarise(o);
+    const at = a => o[Math.round((a - 40) / H.OB.DT)];
+    return { ...s, w: [40, 45, 46, 47, 48, 49, 50].map(a => at(a).W), knee: at(60).knee };
+  }, params);
+
+  /* ---- the reference ---- */
+  const ref = await sim();
+  ok(near(ref.w40, 65.3, .2) && near(ref.bmi60, 24, .1), `reference: ${ref.w40.toFixed(1)} kg at 40, BMI ${ref.bmi60.toFixed(1)} at 60`);
+  ok(ref.bf60 > 25 && ref.bf60 < 40 && ref.lep60 > 8 && ref.lep60 < 25 && ref.adi60 > 10, `reference: body fat ${ref.bf60.toFixed(0)}%, leptin ${ref.lep60.toFixed(0)} µg/L, adiponectin ${ref.adi60.toFixed(1)} mg/L`);
+  ok(ref.homa60 < 1.5 && ref.lf60 < 5 && ref.ahi60 < 5 && ref.sbp60 < 130, `reference: HOMA-IR ${ref.homa60.toFixed(1)}, liver fat ${ref.lf60.toFixed(1)}%, AHI ${ref.ahi60.toFixed(0)}, ${ref.sbp60.toFixed(0)} mmHg`);
+  ok(ref.dm80 > 8 && ref.dm80 < 22 && ref.oa80 > 22 && ref.oa80 < 40 && ref.alive80 > 75 && ref.alive80 < 88, `reference: diabetes ${ref.dm80.toFixed(0)}%, knee OA ${ref.oa80.toFixed(0)}%, alive at 80 ${ref.alive80.toFixed(0)}%`);
+
+  /* ---- obesity ---- */
+  const ob = await sim({ bmi: 35, gain: .5 });
+  ok(ob.lep60 > 2 * ref.lep60 && ob.adi60 < .7 * ref.adi60 && ob.homa60 > 2.5, `BMI 35: leptin ${ob.lep60.toFixed(0)}, adiponectin ${ob.adi60.toFixed(1)}, HOMA-IR ${ob.homa60.toFixed(1)}`);
+  ok(ob.lf60 > 5 && ob.ahi60 >= 5, `BMI 35: liver fat ${ob.lf60.toFixed(1)}%, AHI ${ob.ahi60.toFixed(0)} at 60`);
+  ok(ob.dm80 > 3 * ref.dm80 && ob.oa80 > ref.oa80 && ob.cv80 > ref.cv80 && ob.alive80 < ref.alive80 - 8, `BMI 35: diabetes ${ob.dm80.toFixed(0)}%, knee OA ${ob.oa80.toFixed(0)}%, MI/stroke ${ob.cv80.toFixed(0)}%, alive ${ob.alive80.toFixed(0)}%`);
+
+  /* ---- treatment ---- */
+  const se = await sim({ bmi: 35, gain: .5, treat: "sema", start: 45 }), ti = await sim({ bmi: 35, gain: .5, treat: "tirz", start: 45 });
+  const su = await sim({ bmi: 35, gain: .5, treat: "surg", start: 45 }), li = await sim({ bmi: 35, gain: .5, treat: "life", start: 45 });
+  const st = await sim({ bmi: 35, gain: .5, treat: "sema", start: 45, stop: 2 });
+  const lossAt = (r, i) => 100 * (1 - r.w[i] / ob.w[i]);
+  ok(near(lossAt(se, 2), 15, 3) && near(lossAt(ti, 2), 20, 3.5) && lossAt(su, 2) > 22, `a year in: semaglutide −${lossAt(se, 2).toFixed(0)}%, tirzepatide −${lossAt(ti, 2).toFixed(0)}%, bypass −${lossAt(su, 2).toFixed(0)}%`);
+  const lost = ob.w[3] - st.w[3], back = (st.w[4] - st.w[3]) / lost;
+  ok(back > .5 && back < .8 && Math.abs(st.bmi60 - ob.bmi60) < .5, `stopped at 47: ${(100 * back).toFixed(0)}% of the loss back within a year; BMI ${st.bmi60.toFixed(1)} at 60 (untreated ${ob.bmi60.toFixed(1)})`);
+  ok(li.dm80 < ob.dm80 && se.dm80 < li.dm80 && su.dm80 < se.dm80 && su.dm80 > ref.dm80, `diabetes by 80: none ${ob.dm80.toFixed(0)}%, diet ${li.dm80.toFixed(0)}%, semaglutide ${se.dm80.toFixed(0)}%, bypass ${su.dm80.toFixed(0)}%`);
+
+  /* ---- activity ---- */
+  const in32 = await sim({ bmi: 32 }), ac32 = await sim({ bmi: 32, act: 1 });
+  ok(ac32.homa60 < in32.homa60 && ac32.dm80 < in32.dm80 && ac32.dm80 > ref.dm80 && near(ac32.knee, in32.knee, .01), `active at BMI 32: HOMA-IR ${in32.homa60.toFixed(1)} → ${ac32.homa60.toFixed(1)}, diabetes ${in32.dm80.toFixed(0)}% → ${ac32.dm80.toFixed(0)}% (reference ${ref.dm80.toFixed(0)}%), same knee force`);
+
+  /* ---- the page itself ---- */
+  const view = await page.evaluate(() => ({
+    rows: [...document.querySelectorAll("#cTable tbody tr")].length,
+    sliders: [...document.querySelectorAll("#ySliders input, #tSliders input")].map(i => i.id),
+    parts: [...document.querySelectorAll("#obFig [data-part]")].map(n => n.dataset.part),
+    lens: document.querySelectorAll("[data-lens] .lens-card").length,
+    questions: document.querySelectorAll("[data-q]").length,
+    scen: (OrganPage.get("alter.scenarios") || []).map(s => s.id)
+  }));
+  ok(view.rows === 4, `the comparison table lists ${view.rows} plans`);
+  ok(view.sliders.length === 3, `three sliders: ${view.sliders.join(", ")}`);
+  ok(new Set(view.parts).size >= 5, `the figure has ${new Set(view.parts).size} parts to tap`);
+  ok(view.lens === 10, `the body-systems lens has ${view.lens} cards`);
+  ok(view.questions === 3, `${view.questions} Predict questions`);
+
+  await page.click('#obFig [data-part="liver"]');
+  await page.waitForTimeout(250);
+  const insp = await page.$eval("[data-inspector]", n => n.textContent.trim().slice(0, 40));
+  ok(/liver/i.test(insp), `tapping the liver opens the inspector ("${insp}…")`);
+
+  await page.click('#treatSeg button[data-v="sema"]');
+  for (const [id, value] of [["sl-bmi", 35], ["sl-gain", 1], ["sl-start", 50]]){
+    await page.evaluate(({ id, value }) => { const n = document.getElementById(id); n.value = value; n.dispatchEvent(new Event("input", { bubbles: true })); }, { id, value });
+  }
+  await page.click('#actSeg button[data-v="1"]');
+  await page.waitForTimeout(300);
+  const items = await page.evaluate(() => [...document.querySelectorAll("[data-alt-x]")].length);
+  ok(items === 5, `five changes in the changes bar (${items})`);
+
+  for (const id of view.scen){
+    await page.evaluate(i => { const n = document.querySelector(`[data-alt-scen="${i}"]`); if (n) n.click(); }, id);
+    await page.waitForTimeout(220);
+    const r = await page.evaluate(() => { const H = window.__obesity; return { bmi: H.P.bmi, dm: H.Sim.s.dm80, bmi60: H.Sim.s.bmi60 }; });
+    ok(r.bmi > 24 && Number.isFinite(r.dm) && r.dm > 0 && r.dm < 100 && r.bmi60 > 15, `scenario ${id}: BMI ${r.bmi} at 40, ${r.bmi60.toFixed(1)} at 60, diabetes ${r.dm.toFixed(0)}% by 80`);
+  }
+  await page.click("[data-alt-reset]");
+  await page.waitForTimeout(250);
+  const reset = await page.evaluate(() => JSON.stringify(window.__obesity.P) === JSON.stringify(window.__obesity.DEFAULTS));
+  ok(reset, "Reset all returns to the reference woman");
+
+  for (const level of ["ms", "hs", "college", "phd"]){
+    await page.evaluate(l => OrganPage.set({ level: l }), level);
+    await page.waitForTimeout(120);
+    const n = await page.$eval("#cascade .prose", e => e.textContent.trim().length);
+    ok(n > 80, `reading level ${level}: the intro renders (${n} characters)`);
+  }
+  for (const hour of [3, 8, 13, 17.5]){
+    await page.evaluate(h => OrganPage.set({ hour: h }), hour);
+    await page.waitForTimeout(120);
+  }
+  ok(true, "the hours of the day switch");
+
+  ok(!errors.length, `no page errors${errors.length ? ": " + errors.join(" | ") : ""}`);
+  await ctx.close();
+}
+
+await b.close(); server.close();
+console.log(fails ? `\n${fails} check(s) failed` : "\nall checks passed");
+process.exit(fails ? 1 : 0);

@@ -774,6 +774,10 @@ canvas.trace{ display:block; width:100%; }
   {
    "href": "homeostasis.html",
    "label": "Homeostasis loops"
+  },
+  {
+   "href": "hypertension.html",
+   "label": "High blood pressure"
   }
  ]
 }
@@ -1470,6 +1474,12 @@ canvas.trace{ display:block; width:100%; }
       "scenario": "htn",
       "ms": "a heart pumping against high pressure",
       "college": "hypertension's afterload on the heart page"
+     },
+     {
+      "page": "hypertension",
+      "scenario": "untreated",
+      "ms": "forty years of untreated high blood pressure, organ by organ",
+      "college": "the cascade of target-organ damage and events, 45 to 85"
      }
     ],
     "ms": "A woman whose high blood pressure was never treated. Over 30 years it slowly damages the small arteries in her kidneys, and their filtering falls much faster than normal.",
@@ -2778,7 +2788,7 @@ let ALT = null, started = false, urlTimer = 0, scenOpen = false;
    the stops and the way to the next one, and keeps the case in its own address bar. */
 const CASE_PAGES = { heart: "Heart", lungs: "Lungs", brain: "Brain", kidneys: "Kidneys", gut: "Stomach & gut", liver: "Liver", pancreas: "Pancreas", muscles: "Muscles", bones: "Bones",
   skin: "Skin", eyes: "Eyes", ears: "Ears", throat: "Throat", spleen: "Spleen & lymph nodes", glands: "Endocrine glands", blood: "Blood & vessels", reproductive: "Reproductive organs",
-  shock: "Shock", homeostasis: "Homeostasis loops", altitude: "Altitude", fasting: "Fasting and feeding", exercise: "Exercise, whole body", pharmacology: "Pharmacology, one drug", lifespan: "A whole lifespan" };
+  shock: "Shock", homeostasis: "Homeostasis loops", altitude: "Altitude", fasting: "Fasting and feeding", exercise: "Exercise, whole body", pharmacology: "Pharmacology, one drug", lifespan: "A whole lifespan", hypertension: "High blood pressure" };
 let CASE = (() => {
   const id = params.get("case"), route = (params.get("route") || "").split("~").filter(Boolean).map(x => { const [page, scenario = ""] = x.split("."); return { page, scenario }; });
   const i = parseInt(params.get("stop"), 10);
@@ -2795,7 +2805,7 @@ function caseHref(i){
 const casePage = id => CASE_PAGES[id] || (id.charAt(0).toUpperCase() + id.slice(1));
 /* organ pages live in organs/, the cross-organ explorations in explore/: a link to a page in the
    other folder goes up a level */
-const EXPLORE_PAGES = ["shock", "homeostasis", "altitude", "fasting", "exercise", "pharmacology", "lifespan"];
+const EXPLORE_PAGES = ["shock", "homeostasis", "altitude", "fasting", "exercise", "pharmacology", "lifespan", "hypertension"];
 const pageFile = id => {
   const dir = EXPLORE_PAGES.includes(id) ? "explore" : "organs", here = /\/explore\/[^/]*$/.test(location.pathname) ? "explore" : "organs";
   return (dir === here ? "" : `../${dir}/`) + `${encodeURIComponent(id)}.html`;

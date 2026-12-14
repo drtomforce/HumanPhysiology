@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const EXPLORE = ["shock", "homeostasis", "altitude", "fasting", "exercise", "pharmacology", "lifespan"];   // engine pages in explore/, as in the engine's pageFile()
+const EXPLORE = ["shock", "homeostasis", "altitude", "fasting", "exercise", "pharmacology", "lifespan", "hypertension"];   // engine pages in explore/, as in the engine's pageFile()
 const dir = id => EXPLORE.includes(id) ? "explore" : "organs";
 const rel = (from, to) => (dir(from) === dir(to) ? "" : `../${dir(to)}/`) + encodeURIComponent(to) + ".html";
 const content = id => {

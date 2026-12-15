@@ -13,6 +13,10 @@
        and exercise, a drug and surgery lower the risk of diabetes in that order;
      - activity lowers HOMA-IR and the diabetes risk at the same BMI, without reaching a lean
        woman's risk, and leaves the knee force unchanged;
+     - energy balance: the reference woman's weight holds; a diet kept up levels off within months
+       at a fraction of what a fixed appetite or the arithmetic of 32 MJ per kg predicts, with the
+       appetite raised, leptin down and ghrelin up; eased off after a year, most of the weight
+       returns within a year or two; a walk alone loses little;
      - the page: four plans in the table, the figure's parts open the inspector, each control is one
        change, every scenario applies and "Reset all" returns to the reference, the reading levels and
        hours switch; and that the page raises no console errors.
@@ -81,6 +85,19 @@ for (const scheme of ["light", "dark"]){
   const in32 = await sim({ bmi: 32 }), ac32 = await sim({ bmi: 32, act: 1 });
   ok(ac32.homa60 < in32.homa60 && ac32.dm80 < in32.dm80 && ac32.dm80 > ref.dm80 && near(ac32.knee, in32.knee, .01), `active at BMI 32: HOMA-IR ${in32.homa60.toFixed(1)} → ${ac32.homa60.toFixed(1)}, diabetes ${in32.dm80.toFixed(0)}% → ${ac32.dm80.toFixed(0)}% (reference ${ref.dm80.toFixed(0)}%), same knee force`);
 
+  /* ---- energy balance ---- */
+  const eb = (params = {}) => page.evaluate(p => {
+    const H = window.__obesity, o = H.energy({ ...H.DEFAULTS, ...p }), s = H.ebSum(o);
+    return { ...s, at2: o[0].W - o[Math.round(2 * 365 / H.EB.EVERY)].W };
+  }, params);
+  const e0 = await eb(), ed = await eb({ bmi: 35, cut: 3000 }), eo = await eb({ bmi: 35, cut: 3000, walk: 30, dur: 1 }), ew = await eb({ bmi: 35, walk: 30 });
+  ok(Math.abs(e0.lost4) < .05 && Math.abs(e0.app4) < .01 && e0.E0 > 7.5 && e0.E0 < 9.5, `energy balance, reference: ${e0.E0.toFixed(1)} MJ a day, weight steady (${e0.lost4.toFixed(2)} kg)`);
+  ok(ed.nadir > 4 && ed.nadir < 10 && ed.nadirT > .3 && ed.nadirT < .8 && Math.abs(ed.lost4 - ed.nadir) < 1.5, `a 3 MJ diet kept up: a plateau ${ed.nadir.toFixed(1)} kg down at ${(12 * ed.nadirT).toFixed(0)} months, ${ed.lost4.toFixed(1)} kg at four years`);
+  ok(ed.lostA1 > 4 * ed.lost1 && ed.lostN4 > 3 * ed.lost4, `the push-back: ${ed.lost1.toFixed(1)} kg at a year against ${ed.lostA1.toFixed(0)} kg by arithmetic; ${ed.lost4.toFixed(1)} kg at four years against ${ed.lostN4.toFixed(1)} kg with a fixed appetite`);
+  ok(ed.app4 > 1.5 && ed.lep4 < 97 && ed.ghr4 > 104 && ed.ee4 < 0, `kept up: appetite +${ed.app4.toFixed(1)} MJ/day, leptin ${ed.lep4.toFixed(0)}%, ghrelin ${ed.ghr4.toFixed(0)}%, expenditure ${ed.ee4.toFixed(1)} MJ/day`);
+  ok(eo.at2 < .5 * eo.lost1 && eo.lost4 < 1, `eased off after a year: ${eo.lost1.toFixed(1)} kg off at a year, ${eo.at2.toFixed(1)} at two, ${eo.lost4.toFixed(1)} at four`);
+  ok(ew.lost4 > .3 && ew.lost4 < 2, `a 30-minute walk alone: ${ew.lost4.toFixed(1)} kg at four years`);
+
   /* ---- the page itself ---- */
   const view = await page.evaluate(() => ({
     rows: [...document.querySelectorAll("#cTable tbody tr")].length,
@@ -94,7 +111,7 @@ for (const scheme of ["light", "dark"]){
   ok(view.sliders.length === 3, `three sliders: ${view.sliders.join(", ")}`);
   ok(new Set(view.parts).size >= 5, `the figure has ${new Set(view.parts).size} parts to tap`);
   ok(view.lens === 10, `the body-systems lens has ${view.lens} cards`);
-  ok(view.questions === 3, `${view.questions} Predict questions`);
+  ok(view.questions === 4, `${view.questions} Predict questions`);
 
   await page.click('#obFig [data-part="liver"]');
   await page.waitForTimeout(250);
@@ -109,6 +126,13 @@ for (const scheme of ["light", "dark"]){
   await page.waitForTimeout(300);
   const items = await page.evaluate(() => [...document.querySelectorAll("[data-alt-x]")].length);
   ok(items === 5, `five changes in the changes bar (${items})`);
+  const durHidden = await page.evaluate(() => document.getElementById("durLine").hidden);
+  await page.evaluate(() => { const n = document.getElementById("sl-cut"); n.value = 2500; n.dispatchEvent(new Event("input", { bubbles: true })); });
+  await page.click('#walkSeg button[data-v="30"]');
+  await page.waitForTimeout(300);
+  const bal = await page.evaluate(() => ({ items: [...document.querySelectorAll("[data-alt-x]")].length, dur: !document.getElementById("durLine").hidden,
+    note: !!document.querySelector("#balance .alt-note, #balance [class*=note]"), lost: document.querySelector('[data-ro="lost1"]').textContent }));
+  ok(durHidden && bal.dur && bal.items === 7, `the diet: the diet's length shows once there is one, seven changes listed (${bal.items}), lost after a year ${bal.lost}`);
 
   for (const id of view.scen){
     await page.evaluate(i => { const n = document.querySelector(`[data-alt-scen="${i}"]`); if (n) n.click(); }, id);

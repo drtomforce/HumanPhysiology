@@ -511,9 +511,9 @@ a{ color:inherit; }
 </style>
 <style>
 /* ---------- obesity-specific styles ---------- */
-:root{ --bmi:#c2414b; --fat:#d08a2a; --lep:#c98a0c; --adi:#2f8f83; --homa:#7a4fb5; --liv:#9a5b2e; --ahi:#3f6fd0; --sbp:#c2414b; --dm:#7a4fb5; --oa:#3f6fd0; --cv:#c2414b; --alive:#2f8f83; --ok:#2f8f83; --warn:#d9473a; --a1:#8a8070; --a2:#c98a0c; --a3:#2f8f83; --a4:#3f6fd0; --tissue:#e9b8b0; --fatcell:#f3d27a; --bone:#e8dfcc; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bmi:#e0606a; --fat:#e8a850; --lep:#f0c040; --adi:#45b0a2; --homa:#b08ce8; --liv:#d08a5a; --ahi:#7a9cf0; --sbp:#e0606a; --dm:#b08ce8; --oa:#7a9cf0; --cv:#e0606a; --alive:#45b0a2; --ok:#45b0a2; --warn:#ec6a5c; --a1:#a89f8e; --a2:#f0c040; --a3:#45b0a2; --a4:#7a9cf0; --tissue:#7a4a44; --fatcell:#8a7430; --bone:#6a6252; } }
-:root[data-theme="dark"]{ --bmi:#e0606a; --fat:#e8a850; --lep:#f0c040; --adi:#45b0a2; --homa:#b08ce8; --liv:#d08a5a; --ahi:#7a9cf0; --sbp:#e0606a; --dm:#b08ce8; --oa:#7a9cf0; --cv:#e0606a; --alive:#45b0a2; --ok:#45b0a2; --warn:#ec6a5c; --a1:#a89f8e; --a2:#f0c040; --a3:#45b0a2; --a4:#7a9cf0; --tissue:#7a4a44; --fatcell:#8a7430; --bone:#6a6252; }
+:root{ --bmi:#c2414b; --fat:#d08a2a; --lep:#c98a0c; --adi:#2f8f83; --homa:#7a4fb5; --liv:#9a5b2e; --ahi:#3f6fd0; --sbp:#c2414b; --dm:#7a4fb5; --oa:#3f6fd0; --cv:#c2414b; --alive:#2f8f83; --ok:#2f8f83; --warn:#d9473a; --a1:#8a8070; --a2:#c98a0c; --a3:#2f8f83; --a4:#3f6fd0; --tissue:#e9b8b0; --fatcell:#f3d27a; --bone:#e8dfcc; --ghr:#b5508f; --ein:#2f8f83; --eout:#c2414b; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bmi:#e0606a; --fat:#e8a850; --lep:#f0c040; --adi:#45b0a2; --homa:#b08ce8; --liv:#d08a5a; --ahi:#7a9cf0; --sbp:#e0606a; --dm:#b08ce8; --oa:#7a9cf0; --cv:#e0606a; --alive:#45b0a2; --ok:#45b0a2; --warn:#ec6a5c; --a1:#a89f8e; --a2:#f0c040; --a3:#45b0a2; --a4:#7a9cf0; --tissue:#7a4a44; --fatcell:#8a7430; --bone:#6a6252; --ghr:#e07ab8; --ein:#45b0a2; --eout:#e0606a; } }
+:root[data-theme="dark"]{ --bmi:#e0606a; --fat:#e8a850; --lep:#f0c040; --adi:#45b0a2; --homa:#b08ce8; --liv:#d08a5a; --ahi:#7a9cf0; --sbp:#e0606a; --dm:#b08ce8; --oa:#7a9cf0; --cv:#e0606a; --alive:#45b0a2; --ok:#45b0a2; --warn:#ec6a5c; --a1:#a89f8e; --a2:#f0c040; --a3:#45b0a2; --a4:#7a9cf0; --tissue:#7a4a44; --fatcell:#8a7430; --bone:#6a6252; --ghr:#e07ab8; --ein:#45b0a2; --eout:#e0606a; }
 #obFig{ display:block; width:100%; height:auto; max-height:440px; }
 .of-t{ font:600 13px var(--sans); fill:var(--ink); pointer-events:none; }
 .of-s{ font:500 11px var(--sans); fill:var(--muted); pointer-events:none; }
@@ -615,6 +615,32 @@ canvas.trace{ display:block; width:100%; }
           <div class="readouts" id="yRO60"></div>
           <div id="yMsg"></div>
           <div class="organ-links" data-links="years"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="balance" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.balance.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <canvas class="trace" id="balChart" data-export-name="A diet day by day, energy in and out" height="460" aria-label="Four years from the start of a diet, for the woman with the BMI set above: above, her weight in kg as it really goes, with thin lines for what the weight would do if her appetite didn't rise and for the arithmetic of 32 MJ per kilogram; in the middle, the energy she eats and burns each day in MJ, with what her appetite asks for as a dashed line; below, leptin and ghrelin as a percentage of their values at the start. Dashed grey lines show a woman with a steady BMI of 24."></canvas>
+        <div class="legend" id="eLegend"></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Her diet</h3>
+          <div class="sliders" id="eSliders" style="margin-top:12px"></div>
+          <div class="ctl-line"><span>A daily walk</span><div id="walkSeg"></div></div>
+          <div class="ctl-line" id="durLine"><span>The diet</span><div id="durSeg"></div></div>
+          <h3 style="margin-top:16px">After a year and after four</h3>
+          <div class="readouts" id="eRO"></div>
+          <div id="eMsg"></div>
+          <div class="organ-links" data-links="balance"></div>
         </div>
       </aside>
     </div>
@@ -778,7 +804,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "When you eat, the gut sends signals to the brain that say 'that's enough'. Over months, fat sends its own signal, leptin, saying how much is stored. In obesity the brain stops listening to leptin, so the 'enough' message is weaker.",
    "hs": "Short-term satiety comes from the gut: stretch, and hormones such as GLP-1, PYY and CCK. Long-term, leptin from fat cells tells the hypothalamus how big the stores are. People with obesity have plenty of leptin but respond less to it (leptin resistance). GLP-1 drugs copy the gut's satiety hormone in a much longer-lasting form.",
    "college": "The arcuate nucleus integrates leptin and insulin (long-term store signals) with ghrelin, GLP-1, PYY and vagal afferents (meal signals); POMC neurones suppress and AgRP/NPY neurones drive intake. Leptin resistance and hedonic eating shift the defended weight upwards. Semaglutide and tirzepatide act on GLP-1 (and GIP) receptors in the hindbrain and hypothalamus to reduce appetite and slow gastric emptying.",
-   "phd": "After weight loss, leptin falls more than fat mass and ghrelin rises, and these changes persist for at least a year (Sumithran 2011), with adaptive thermogenesis lowering expenditure below that predicted from body composition: the physiology of regain. The page models regain after a drug is stopped as a return to the untreated weight on a one-year time constant."
+   "phd": "After weight loss, leptin falls more than fat mass and ghrelin rises, and these changes persist for at least a year (Sumithran 2011), with adaptive thermogenesis lowering expenditure below that predicted from body composition: the physiology of regain. The forty-year model returns the weight to its untreated course on a one-year time constant when a drug is stopped; the energy-balance section shows the appetite drive behind it."
   },
   "exercise": {
    "ms": "Exercise burns energy, but not as much as you'd hope: a brisk half-hour walk burns about the energy in a small chocolate bar. Its big gift is to the muscles, which take up sugar better, whatever the weight.",
@@ -808,6 +834,17 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Set her BMI at 40 (she is 1.65 m tall), her yearly weight gain, her activity and a treatment, with the age it starts. The charts show her weight, what her fat tissue is signalling (leptin, adiponectin) and how her body is answering insulin, then her liver, her breathing at night and her blood pressure.",
     "college": "The untreated weight follows the gain you set until 65 and drifts down after. Each treatment moves the weight towards a fraction of the untreated weight: diet and exercise about 5%, semaglutide 15%, tirzepatide 20% and gastric bypass 27%, at the rates seen in the trials. Stopping a drug lets the weight return over about a year.",
     "phd": "Weight is the untreated trajectory × (1 − L), where L approaches each treatment's sustained loss on a time constant of 0.3–0.5 years (STEP 1, SURMOUNT-1, Look AHEAD, SOS) and decays to 0 on a one-year time constant when a drug is stopped (STEP 1 extension: two-thirds of the loss regained in a year). The adipokines, HOMA-IR, liver fat and AHI are functions of the current BMI."
+   }
+  },
+  "balance": {
+   "nav": "Energy balance",
+   "kicker": "Energy in, energy out",
+   "title": "Why a diet stops working, and the weight comes back",
+   "intro": {
+    "ms": "Put the woman you set up above on a diet: she eats less every day, and maybe walks too. Her weight falls, then stops falling, even though she keeps to the diet. Her body fights back: her fat sends out less leptin and her stomach more ghrelin, so she gets hungrier, and a lighter body burns less. Ease off the diet and watch the weight come back.",
+    "hs": "Weight changes when the energy you eat and the energy you burn don't match. Cut what she eats and her weight falls, but a lighter body burns less energy, and her appetite rises as leptin falls and ghrelin rises. So the weight levels off within months, far short of what simple arithmetic predicts, and she has to resist a stronger hunger every day to keep it off.",
+    "college": "An energy-balance model: weight changes by the gap between intake and expenditure, 32 MJ per kg. Expenditure falls with the weight (about 92 kJ a day per kg) and a little more by adaptive thermogenesis, while appetite rises by about 420 kJ a day for each kg lost. The thin lines show the same diet if her appetite never changed, and the arithmetic that ignores both.",
+    "phd": "After Hall 2011: dW/dt = (I − E)/ρ with ρ = 32 MJ/kg, E = E0 + 92 kJ/day per kg × ΔW − 0.14 × the cut in intake (adaptive thermogenesis), and intake = I0 + an appetite drive of 420 kJ/day per kg lost (Polidori 2016), built up on τ = 60 days, minus her effort. The feedback on intake is about four times that on expenditure, so the plateau comes at roughly a fifth of the loss with a fixed appetite, within about six months."
    }
   },
   "risk": {
@@ -968,7 +1005,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The brain decides how hungry we are, using signals from the gut and from fat. In obesity it stops listening to the fat's signal.",
    "hs": "The hypothalamus balances hunger and fullness using leptin, insulin, ghrelin and gut hormones. In obesity the brain becomes resistant to leptin, so it defends a higher weight. GLP-1 drugs act here.",
    "college": "Arcuate POMC and AgRP/NPY neurones integrate leptin, insulin, ghrelin and gut peptides; reward circuits add hedonic drive. Single-gene defects (leptin, its receptor, MC4R) cause severe early obesity. GLP-1 receptor agonists reduce appetite through the hindbrain and hypothalamus.",
-   "phd": "The page does not model appetite: weight follows the gain and treatments the reader sets, and the regain after stopping a drug stands in for the defended weight."
+   "phd": "The energy-balance section models appetite as a drive that rises by about 420 kJ a day for each kilogram lost (Polidori 2016), standing for the fall in leptin and the rise in ghrelin; the forty-year weight still follows the gain and treatments the reader sets."
   },
   "endocrine": {
    "ms": "Fat is a gland: it makes hormones that reach the whole body, and it makes the body ignore insulin.",
@@ -1054,6 +1091,20 @@ canvas.trace{ display:block; width:100%; }
    {
     "href": "../organs/heart.html?scenario=athero",
     "label": "The heart: atherosclerosis"
+   }
+  ],
+  "balance": [
+   {
+    "href": "fasting.html",
+    "label": "Fasting and feeding: a week without food"
+   },
+   {
+    "href": "../organs/gut.html",
+    "label": "Stomach & gut: gut hormones and appetite"
+   },
+   {
+    "href": "exercise.html?scenario=walk",
+    "label": "Exercise: a brisk walk"
    }
   ]
  },
@@ -1215,6 +1266,58 @@ canvas.trace{ display:block; width:100%; }
     "whitlock2009"
    ],
    "leadsTo": []
+  },
+  {
+   "id": "ob-plateau",
+   "scenario": "diet",
+   "title": "Sticking to the diet",
+   "background": [
+    "balance"
+   ],
+   "setting": {
+    "ms": "A woman with a BMI of 35 starts a diet. She eats about a third less than before, every single day, and she keeps it up for four whole years without cheating once.",
+    "hs": "A woman of 95 kg, 1.65 m tall, cuts what she eats by 3 MJ a day (about 30% of what she burns) and keeps exactly to that cut for four years.",
+    "college": "Class II obesity (95 kg); a sustained 3 MJ/day reduction from her weight-stable intake, with perfect adherence, for four years.",
+    "phd": "A constant 3 MJ/day effort below the weight-stable intake, adherence perfect, in class II obesity: consider the time course of weight."
+   },
+   "ask": "What happens to her weight over the four years?",
+   "hypotheses": [
+    {
+     "id": "steady",
+     "text": "It keeps falling steadily: 3 MJ a day is about 30 kg of fat a year",
+     "reconcile": "That is the arithmetic, and it leaves out the body. A lighter body burns less, and her appetite rises as her leptin falls and her ghrelin rises, so the gap between what she eats and burns closes within months."
+    },
+    {
+     "id": "plateau",
+     "text": "It falls for a few months, then levels off far short of that",
+     "reconcile": "Correct. She loses about 6 kg in six months and then holds steady. Her body burns less, and her appetite asks for about 2.4 MJ a day more than at the start, so keeping to the diet just holds the new weight."
+    },
+    {
+     "id": "back",
+     "text": "It falls, then comes back even though she sticks to the diet",
+     "reconcile": "Not while she keeps the cut. The weight levels off rather than coming back. It comes back when she eases off, because her hunger is still raised."
+    }
+   ],
+   "correct": "plateau",
+   "watch": [
+    "lost1",
+    "lost4",
+    "app4",
+    "ghr4"
+   ],
+   "expect": {
+    "lost1": "up",
+    "lost4": "up",
+    "app4": "up",
+    "ghr4": "up"
+   },
+   "deeper": "With ρ ≈ 32 MJ per kg, the old rule of 3500 kcal per pound predicts a steady loss, but expenditure falls by about 92 kJ/day per kg lost (Hall 2011) while appetite, measured indirectly through the glycosuria of an SGLT2 inhibitor, rises by about 420 kJ/day per kg (Polidori 2016). The intake feedback dominates, so a constant effort reaches a plateau at roughly effort ÷ (sum of the feedbacks) within months. Leptin falls and ghrelin rises after diet-induced loss and stay changed for at least a year (Sumithran 2011), which is why maintenance needs lasting effort or a treatment that lowers the drive.",
+   "sources": [
+    "hall2011",
+    "polidori2016",
+    "sumithran2011"
+   ],
+   "leadsTo": []
   }
  ],
  "alter": {
@@ -1273,6 +1376,24 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Each plan below starts from the woman you set: BMI {bmi40} at 40 with the same gain and activity, and begins at {pstart}.",
     "college": "The four plans share your woman's BMI, gain and activity and start at {pstart}; they differ only in the treatment.",
     "phd": "Plans share all settings except the treatment; start {pstart}."
+   },
+   "balstart": {
+    "ms": "At a BMI of {bmi40} she burns about {e0} MJ a day, and eats the same, so her weight holds steady.",
+    "hs": "At a BMI of {bmi40} ({w40} kg) she burns about {e0} MJ a day; a heavier body burns more, not less.",
+    "college": "Starting expenditure {e0} MJ/day (Mifflin–St Jeor × 1.5) at {w40} kg, matched by her intake.",
+    "phd": "E0 = I0 = {e0} MJ/day at W0 = {w40} kg."
+   },
+   "balance": {
+    "ms": "{diet}. After a year she has lost {lost1} kg, not the {lostA1} kg the sums predict. At four years she is {lost4} kg lighter, and her appetite asks for {app4} MJ a day more than at the start.",
+    "hs": "{diet}: {lost1} kg lost after a year (the arithmetic of 32 MJ per kg says {lostA1} kg). Her weight levels off at about {nadir} kg down within {nadirm} months; at four years she has lost {lost4} kg. Her leptin is {lep4}% and her ghrelin {ghr4}% of what they were, and her appetite asks for {app4} MJ a day more.",
+    "college": "{diet}: −{lost1} kg at a year against −{lostA1} kg by arithmetic and −{lostN1} kg with a fixed appetite; −{lost4} kg at four years (fixed appetite −{lostN4} kg). Expenditure {ee4} MJ/day from the start; appetite drive +{app4} MJ/day; leptin {lep4}%, ghrelin {ghr4}% of baseline.",
+    "phd": "{diet}: ΔW −{lost1} kg at 1 y (arithmetic −{lostA1}, fixed appetite −{lostN1}), nadir −{nadir} kg at {nadirm} months, −{lost4} kg at 4 y; ΔE {ee4} MJ/d, drive +{app4} MJ/d, leptin {lep4}%, ghrelin {ghr4}%."
+   },
+   "ease": {
+    "ms": "After a year she eases off. Her hunger is still there, so she eats more and the weight comes back.",
+    "hs": "Easing off after a year lets her effort fade over the next year or so. Her raised appetite is still there, so her intake climbs above what she burns and the weight returns: {lost4} kg off at four years.",
+    "college": "Effort fades on a one-year time constant after a year; the appetite drive, which is still raised, then sets the intake, and the weight returns towards the start: −{lost4} kg at four years.",
+    "phd": "Effort × e^(−(t − 1)/1 y) after a year; the drive returns the weight towards W0 (−{lost4} kg at 4 y)."
    }
   },
   "scenarios": [
@@ -1387,6 +1508,32 @@ canvas.trace{ display:block; width:100%; }
     "hs": "Middle-age spread: a kilo a year from a BMI of 25 takes her through overweight into obesity by her mid-fifties, and her risks rise year by year with it.",
     "college": "A 1 kg/yr gain from BMI 25, about the energy in a teaspoon of sugar a day kept up for years: obesity by about 54, with insulin resistance, liver fat and sleep apnoea following the weight.",
     "phd": "A slow positive energy balance from a normal BMI: about 32 MJ stored per kg of fat, so 1 kg/yr is about 90 kJ a day."
+   },
+   {
+    "id": "diet",
+    "name": "BMI 35, a diet kept up for four years",
+    "params": {
+     "bmi": 35,
+     "cut": 3000
+    },
+    "ms": "A woman with a BMI of 35 eats 3 MJ a day less, about a third less, and sticks to it for four years. Her weight falls for a few months, then stops.",
+    "hs": "A diet of 3 MJ a day less, kept up exactly: she loses about 6 kg in the first six months and then levels off, because her appetite rises and her lighter body burns less.",
+    "college": "A sustained 3 MJ/day cut in class II obesity: a plateau at about −6 to −7 kg within six months, against more than 30 kg a year by arithmetic and about 18 kg in a year (28 kg by four) with a fixed appetite.",
+    "phd": "Constant effort of 3 MJ/day: the plateau is set by the effort divided by the sum of the intake and expenditure feedbacks."
+   },
+   {
+    "id": "dietoff",
+    "name": "BMI 35, a diet eased off after a year",
+    "params": {
+     "bmi": 35,
+     "cut": 3000,
+     "walk": 30,
+     "dur": 1
+    },
+    "ms": "The same woman diets and walks every day for a year, then slowly slips back to her old habits. Her weight comes back.",
+    "hs": "A year of dieting and walking, then easing off: her appetite is still high, so she eats more than she burns and most of the weight returns within the next year or two.",
+    "college": "Diet and a daily walk for a year, then adherence fading on a one-year time constant: the persistent appetite drive returns the weight towards the start, as in most long-term follow-up of diets.",
+    "phd": "Effort decays after a year while the drive persists: the regain is driven by intake, not by a fall in expenditure."
    }
   ]
  }
@@ -1531,9 +1678,22 @@ canvas.trace{ display:block; width:100%; }
   ]
  },
  "ghrelin": {
-  "def": "A hormone from the stomach that rises before meals and makes us hungry.",
+  "def": "A hormone from the stomach that rises before meals and makes us hungry. It also rises after weight loss and stays up, which helps the weight come back.",
   "match": [
    "ghrelin"
+  ]
+ },
+ "energy balance": {
+  "def": "The difference between the energy taken in as food and the energy the body uses. When intake is higher the body stores the rest, mostly as fat; when it is lower the body draws on its stores.",
+  "match": [
+   "energy balance",
+   "energy-balance"
+  ]
+ },
+ "adaptive thermogenesis": {
+  "def": "A fall in the energy the body burns after weight loss that is larger than the smaller body alone explains. It is one way the body defends its weight.",
+  "match": [
+   "adaptive thermogenesis"
   ]
  }
 }
@@ -3609,7 +3769,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
      the effects that run through it. Treatments act only through the weight they remove.
 
    Not modelled: men and other heights, fat distribution and the waist, appetite and energy
-   expenditure (the weight is set, not balanced), β-cell failure, diabetes remission, steatohepatitis
+   expenditure here (the weight is set, not balanced; the energy-balance section below balances it
+   over four years but doesn't drive this model), β-cell failure, diabetes remission, steatohepatitis
    and fibrosis, the hip and the hands, heart failure and atrial fibrillation, kidney disease and
    cancers, the drugs' effects beyond weight (SELECT) and their side effects, lean-mass loss, the
    operation's risks and deficiencies, the menopause, pregnancy and childhood obesity.
@@ -3677,6 +3838,72 @@ function run(P){
 }
 
 /* =========================================================================
+   ENERGY BALANCE (the "Energy balance" section: a diet, day by day, for four years)
+   A one-compartment energy-balance model after Hall 2011, with an appetite that pushes back
+   (Polidori 2016). It starts from the woman's BMI at 40 (1.65 m) and runs on its own clock of
+   days; it does not yet drive the forty-year weight above.
+
+   START.  Weight-stable, so intake I0 = expenditure E0 = Mifflin–St Jeor resting expenditure for
+     a woman of 40 and 165 cm × a physical activity level of 1.5 (sedentary to light).
+   STORE.  dW/dt = (I − E)/ρ with ρ = 32 MJ per kg of weight changed (Hall 2011's long-term
+     energy density, about 7700 kcal/kg; early loss is partly glycogen and water and so faster,
+     which a single ρ leaves out).
+   EXPENDITURE.  E = E0 + ε·(W − W0) − adaptive thermogenesis + the walk, with ε = 92 kJ/day per
+     kg (about 22 kcal/day per kg: Hall 2011's rule that 100 kJ/day less intake ends about 1 kg
+     lighter), adaptive thermogenesis 0.14 × the cut in intake below I0 (Hall 2011's β_AT), and a
+     walk costing 2.5 MET above rest × weight × hours (brisk walking is 3.5–4 MET in all).
+   APPETITE.  The body pushes back: for each kg lost, appetite asks for about 420 kJ/day more than
+     at the start (Polidori 2016: about 100 kcal/day per kg, three times the fall in expenditure).
+     The extra drive follows the loss on τ = 60 days (a model choice: the drive builds over weeks
+     as leptin falls and ghrelin rises). There is no drive the other way when weight is gained.
+     Intake = I0 + drive − her effort, where her effort is the cut she sets; "eased off after a
+     year" lets the effort (and the walk) fade on τ = 1 year, a model choice that regains about
+     half the loss within a year of easing off and most of it by three (Anderson 2001: about half
+     regained within two years of a diet and four-fifths within five).
+   HORMONES (read out; the drive above stands for them).  Leptin follows fat mass (Deurenberg, at the
+     starting age) and falls further with the day's deficit, × e^(1.2·(I − E)/E0) (leptin falls ahead of fat
+     in a deficit; Sumithran 2011: −64% after a 10-week very-low-energy diet). Fasting ghrelin
+     rises 1.4% for each 1% of weight lost and stays up while the weight is down (Cummings 2002:
+     +24% after 17% diet-induced loss; Sumithran 2011: still raised at a year).
+   For contrast it also runs the same diet with an appetite that never changes, and the
+   arithmetic of 32 MJ per kg that leaves out both the falling expenditure and the appetite.
+   ========================================================================= */
+const EB = { RHO: 32000, EPS: 92, AT: .14, APP: 420, TAU_APP: 60, EASE: 1, PAL: 1.5, CM: 165, AGE: 40, MET: 2.5, LEPK: 1.2, GHRK: 1.4, YEARS: 4, EVERY: 7 };
+const ebStart = W => (10 * W + 6.25 * EB.CM - 5 * EB.AGE - 161) * 4.184 * EB.PAL;   /* kJ a day */
+function energy(P){
+  const W0 = P.bmi * H2, E0 = ebStart(W0), walkH = (P.walk || 0) / 60;
+  const fatMass = (W, a) => W * (OB.BFB * W / H2 + OB.BFA * a + OB.BF0) / 100;
+  const lep0 = OB.LEP * fatMass(W0, EB.AGE);
+  let W = W0, Wn = W0, Wa = W0, A = 0;
+  const out = [], days = Math.round(EB.YEARS * 365);
+  for (let d = 0; d <= days; d++){
+    const t = d / 365;
+    const keep = P.dur && t > 1 ? Math.exp(-(t - 1) / EB.EASE) : 1;        /* her effort, 1 while kept up */
+    const R = (P.cut || 0) * keep, walk = w => EB.MET * w * walkH * 4.184 * keep;
+    const lost = Math.max(0, W0 - W);
+    const I = E0 + A - R, AT = EB.AT * Math.max(0, E0 - I);
+    const E = E0 + EB.EPS * (W - W0) - AT + walk(W);
+    const In = E0 - R, En = E0 + EB.EPS * (Wn - W0) - EB.AT * R + walk(Wn);   /* an appetite that never changes */
+    if (d % EB.EVERY === 0 || d === days){
+      const lep = OB.LEP * fatMass(W, EB.AGE) * Math.exp(EB.LEPK * (I - E) / E0);
+      out.push({ t, W, Wn, Wa, lost, I: I / 1000, E: E / 1000, app: (E0 + A) / 1000, drive: A / 1000,
+        lep: 100 * lep / lep0, ghr: 100 * (1 + EB.GHRK * lost / W0), effort: R / 1000 });
+    }
+    W += (I - E) / EB.RHO; Wn += (In - En) / EB.RHO; Wa -= (R + walk(W0)) / EB.RHO;
+    A += (EB.APP * lost - A) / EB.TAU_APP;
+  }
+  return out;
+}
+function ebAt(o, t){ return o[clamp(Math.round(t * 365 / EB.EVERY), 0, o.length - 1)]; }
+function ebSum(o){
+  const a = o[0], y1 = ebAt(o, 1), y4 = o[o.length - 1];
+  const nadir = o.reduce((m, x) => x.W < m.W ? x : m, a);
+  const E0 = ebStart(a.W) / 1000;
+  return { W0: a.W, E0, lost1: a.W - y1.W, lost4: a.W - y4.W, lostN1: a.W - y1.Wn, lostN4: a.W - y4.Wn, lostA1: a.W - y1.Wa, lostA4: a.W - y4.Wa,
+    nadir: a.W - nadir.W, nadirT: nadir.t, app4: y4.drive, app1: y1.drive, ee4: y4.E - E0, ee1: y1.E - E0, lep1: y1.lep, lep4: y4.lep, ghr1: y1.ghr, ghr4: y4.ghr, effort1: y1.effort };
+}
+
+/* =========================================================================
    DRAWING HELPERS (shared shapes with the other explore pages)
    ========================================================================= */
 function makeCanvas(node){
@@ -3731,9 +3958,9 @@ function chart(c, { x, panels, marks, head }){
 /* =========================================================================
    STATE
    ========================================================================= */
-const DEFAULTS = { bmi: 24, gain: 0, act: 0, treat: "none", start: 45, stop: 0 };
+const DEFAULTS = { bmi: 24, gain: 0, act: 0, treat: "none", start: 45, stop: 0, cut: 0, walk: 0, dur: 0 };
 const P = { ...DEFAULTS };
-const REF = run(DEFAULTS);
+const REF = run(DEFAULTS), REFE = energy(DEFAULTS);
 const PLANS = [
   { id: "none", label: "No treatment", treat: "none" },
   { id: "life", label: "Diet and exercise", treat: "life" },
@@ -3754,7 +3981,9 @@ function recompute(){
   Sim.ref = REF; Sim.r = summarise(REF);
   Sim.untr = run({ ...P, treat: "none" }); Sim.u = summarise(Sim.untr);   /* the same woman untreated: the notes describe her course */
   Sim.cmp = PLANS.map(pl => run({ ...P, treat: pl.treat, stop: 0 }));
+  Sim.bal = energy(P); Sim.e = ebSum(Sim.bal); Sim.re = ebSum(REFE);
 }
+const dieting = () => P.cut > 0 || P.walk > 0;
 const PLAY = { v: 0 }, PLAY_S = 16;            /* playhead: a share of the forty years, replayed over 16 s */
 const ageAt = () => OB.A0 + clamp(PLAY.v || 0) * (OB.A1 - OB.A0);
 const now = () => at(Sim.run, ageAt());
@@ -3770,7 +3999,8 @@ const gainLabel = v => v === 0 ? "steady" : `${v > 0 ? "+" : "−"}${Math.abs(v)
 const SLIDERS = [
   ["#ySliders", "bmi", "BMI at 40", 20, 50, 1, ["20", "50 kg/m²"], v => `${v} kg/m² · ${f0(v * H2)} kg`],
   ["#ySliders", "gain", "Weight change each year, to 65", -0.5, 1.5, .25, ["−0.5", "+1.5 kg"], gainLabel],
-  ["#tSliders", "start", "Start at", 40, 75, 1, ["40", "75"], v => "age " + v]
+  ["#tSliders", "start", "Start at", 40, 75, 1, ["40", "75"], v => "age " + v],
+  ["#eSliders", "cut", "She eats less each day", 0, 5000, 250, ["0", "5 MJ"], v => v ? `${f1(v / 1000)} MJ · ${f0(100 * v / ebStart(P.bmi * H2))}% of what she burns` : "no diet"]
 ];
 function buildControls(){
   for (const [host, k, label, min, max, step, ends, out] of SLIDERS){
@@ -3780,13 +4010,17 @@ function buildControls(){
   }
   SEG.act = O.choice($("#actSeg"), { label: "Exercise", options: [["0", "Little"], ["1", "150 min a week", "150 min/wk"]], value: String(P.act), onChange: v => { P.act = +v; changed(); } });
   SEG.treat = O.choice($("#treatSeg"), { label: "Treatment", options: TREATS, value: P.treat, onChange: v => { P.treat = v; changed(); } });
+  SEG.walk = O.choice($("#walkSeg"), { label: "A daily walk", options: [["0", "None"], ["30", "30 min"], ["60", "60 min"]], value: String(P.walk), onChange: v => { P.walk = +v; changed(); } });
+  SEG.dur = O.choice($("#durSeg"), { label: "The diet", options: [["0", "Kept up"], ["1", "Eased off after a year", "Eased off at 1 y"]], value: String(P.dur), onChange: v => { P.dur = +v; changed(); } });
+  readouts("#eRO", [["lost1", "Lost after a year"], ["arith1", "The arithmetic says"], ["lost4", "Lost after four years"], ["app4", "Appetite above the start"], ["ee4", "Energy she burns"], ["lepb4", "Leptin, of the start"], ["ghr4", "Ghrelin, of the start"]]);
   SEG.stop = O.choice($("#stopSeg"), { label: "The drug", options: [["0", "Kept up"], ["2", "Stopped after 2 years", "Stopped at 2 y"]], value: String(P.stop), onChange: v => { P.stop = +v; changed(); } });
   readouts("#yRO60", [["w60", "Weight"], ["bmi60", "BMI"], ["bf60", "Body fat"], ["lep60", "Leptin"], ["adi60", "Adiponectin"], ["homa60", "Insulin resistance"], ["lf60", "Liver fat"], ["ahi60", "Sleep apnoea (AHI)"], ["sbp60", "Systolic pressure"], ["knee60", "Knee force a step"]]);
   readouts("#rRO", [["dm80", "Type 2 diabetes"], ["oa80", "Knee osteoarthritis"], ["cv80", "Heart attack or stroke"], ["alive80", "Alive"]]);
 }
 function syncUI(){
   for (const k of Object.keys(S)){ S[k].value = P[k]; $("#sl-" + k + "-o").textContent = OUT[k](P[k]); }
-  SEG.act.set(String(P.act)); SEG.treat.set(P.treat); SEG.stop.set(String(P.stop));
+  SEG.act.set(String(P.act)); SEG.treat.set(P.treat); SEG.stop.set(String(P.stop)); SEG.walk.set(String(P.walk)); SEG.dur.set(String(P.dur));
+  $("#durLine").hidden = !dieting();
   S.start.closest(".sl").hidden = P.treat === "none";
   $("#stopLine").hidden = !DRUGS.includes(P.treat);
 }
@@ -3898,8 +4132,8 @@ function drawFig(){
 /* =========================================================================
    CHARTS
    ========================================================================= */
-const bC = makeCanvas($("#bmiChart")), hC = makeCanvas($("#hormChart")), oC = makeCanvas($("#organChart")), rC = makeCanvas($("#riskChart")), cC = makeCanvas($("#cmpChart"));
-const CANVASES = [bC, hC, oC, rC, cC];
+const bC = makeCanvas($("#bmiChart")), hC = makeCanvas($("#hormChart")), oC = makeCanvas($("#organChart")), rC = makeCanvas($("#riskChart")), cC = makeCanvas($("#cmpChart")), eC = makeCanvas($("#balChart"));
+const CANVASES = [bC, hC, oC, rC, cC, eC];
 const dirty = () => CANVASES.forEach(c => { c.dirty = true; });
 const XT = { min: OB.A0, max: OB.A1, ticks: [40, 50, 60, 70, 80], fmt: t => String(t), label: "age, years" };
 const series = (o, k, col, w = 2.4, dash, alpha, mul = 1) => ({ pts: o.filter((x, i) => i % 2 === 0).map(x => [x.a, mul * x[k]]), col, w, dash, alpha });
@@ -3966,6 +4200,30 @@ function drawCompare(){
     ] });
   cC.dirty = false;
 }
+/* the energy-balance chart: four years from the start of the diet, weekly points */
+const range = (vals, step, pad) => { const lo = Math.min(...vals), hi = Math.max(...vals); return [Math.floor((lo - pad) / step) * step, Math.ceil((hi + pad) / step) * step]; };
+const ticksOf = (lo, hi, step) => { const t = []; for (let v = lo; v <= hi + 1e-9; v += step) t.push(+v.toFixed(3)); return t; };
+function drawBal(){
+  const o = Sim.bal, r = REFE, pts = (arr, f) => arr.map(x => [x.t, f(x)]);
+  const wv = [...o.map(x => x.W), ...o.map(x => x.Wn), r[0].W, o[0].W];
+  const wStep = Math.max(...wv) - Math.min(...wv) > 20 ? 10 : 5, [wLo, wHi] = range(wv, wStep, 2);
+  const ev = [...o.map(x => x.I), ...o.map(x => x.E), ...o.map(x => x.app), r[0].E], [eLo, eHi] = range(ev, 1, .3);
+  const diet = dieting();
+  const marks = diet && P.dur ? [{ x: 1, label: "eases off", col: "--warn" }] : [];
+  chart(eC, { x: { min: 0, max: EB.YEARS, ticks: [0, 1, 2, 3, 4], fmt: t => String(t), label: "years from the start of the diet" }, marks,
+    panels: [
+      { h: 1.3, min: wLo, max: wHi, unit: "Weight (kg)", ticks: ticksOf(wLo, wHi, wStep),
+        series: [{ pts: pts(r, x => x.W), col: "--muted", w: 1.6, dash: REFD, alpha: .8 },
+          ...(diet ? [{ pts: pts(o.filter(x => x.Wa >= wLo), x => x.Wa), col: "--muted", w: 1.2, dash: [1, 3] }, { pts: pts(o, x => x.Wn), col: "--bmi", w: 1.2, dash: [4, 3], alpha: .7 }] : []),
+          { pts: pts(o, x => x.W), col: "--bmi", w: 2.4 }] },
+      { h: 1, min: eLo, max: eHi, unit: "Energy a day (MJ)", ticks: ticksOf(eLo, eHi, eHi - eLo > 6 ? 2 : 1),
+        series: [{ pts: pts(r, x => x.E), col: "--muted", w: 1.6, dash: REFD, alpha: .8 }, { pts: pts(o, x => x.app), col: "--ein", w: 1.4, dash: [4, 3], alpha: .8 },
+          { pts: pts(o, x => x.E), col: "--eout", w: 2.2 }, { pts: pts(o, x => x.I), col: "--ein", w: 2.2 }] },
+      { h: .9, min: 0, max: 150, unit: "Hormones (% of the start)", ticks: [0, 50, 100, 150],
+        series: [{ pts: pts(r, x => x.lep), col: "--muted", w: 1.6, dash: REFD, alpha: .8 }, { pts: pts(o, x => x.lep), col: "--lep", w: 2.2 }, { pts: pts(o, x => x.ghr), col: "--ghr", w: 2.2 }] }
+    ] });
+  eC.dirty = false;
+}
 function compareTable(){
   const rows = Sim.cmp.map((o, i) => {
     const s = summarise(o);
@@ -3984,6 +4242,11 @@ function renderRO(){
   ro("lf60", f1(s.lf60), "%", D(s.lf60, r.lf60, 1)); ro("ahi60", f0(s.ahi60), "/h", D(s.ahi60, r.ahi60)); ro("sbp60", f0(s.sbp60), "mmHg", D(s.sbp60, r.sbp60));
   ro("knee60", f1(s.knee60), "kN", D(s.knee60, r.knee60, 1));
   for (const k of ["dm80", "oa80", "cv80", "alive80"]) ro(k, f0(s[k]), "%", D(s[k], r[k]));
+  const e = Sim.e, re = Sim.re;
+  ro("lost1", f1(e.lost1), "kg", D(e.lost1, re.lost1, 1)); ro("arith1", f0(e.lostA1), "kg", D(e.lostA1, re.lostA1)); ro("lost4", f1(e.lost4), "kg", D(e.lost4, re.lost4, 1));
+  const sg = x => (x > 0.05 ? "+" : x < -0.05 ? "−" : "") + f1(Math.abs(x));
+  ro("app4", sg(e.app4), "MJ/day", D(e.app4, re.app4, 1)); ro("ee4", sg(e.ee4), "MJ/day", D(e.ee4, re.ee4, 1));
+  ro("lepb4", f0(e.lep4), "%", D(e.lep4, re.lep4)); ro("ghr4", f0(e.ghr4), "%", D(e.ghr4, re.ghr4));
   const sub = (k, t) => O.changed() ? `healthy ${t != null ? t : f0(r[k])}` : "";
   O.setStat("bmi60", f1(s.bmi60), sub("bmi60", f1(r.bmi60))); O.setStat("dm80", f0(s.dm80), sub("dm80")); O.setStat("oa80", f0(s.oa80), sub("oa80")); O.setStat("alive80", f0(s.alive80), sub("alive80"));
 }
@@ -4005,6 +4268,14 @@ function renderMsg(){
   const rb = [`<div class="alert"><b>By 80</b>Type 2 diabetes ${f0(s.dm80)}% (a woman with a BMI of 24: ${f0(r.dm80)}%), knee osteoarthritis ${f0(s.oa80)}% (${f0(r.oa80)}%), a heart attack or stroke ${f0(s.cv80)}% (${f0(r.cv80)}%). Alive at 80: ${f0(s.alive80)}% (${f0(r.alive80)}%).</div>`];
   if (P.treat !== "none" && Sim.u.dm80 - s.dm80 >= 1) rb.push(`<div class="alert ok"><b>What treatment changed</b>Untreated, her chance of type 2 diabetes by 80 would be ${f0(Sim.u.dm80)}%, of knee osteoarthritis ${f0(Sim.u.oa80)}% and of being alive at 80 ${f0(Sim.u.alive80)}%.</div>`);
   putHTML($("#rMsg"), rb.join(""));
+  const e = Sim.e, eb = [];
+  if (!dieting()) eb.push(`<div class="alert"><b>No diet yet</b>She burns about ${f1(e.E0)} MJ a day and eats the same, so her weight holds at ${f0(e.W0)} kg. Set how much less she eats, or add a walk.</div>`);
+  else {
+    eb.push(`<div class="alert ok"><b>After a year: ${f1(e.lost1)} kg lost</b>The arithmetic of 32 MJ per kg says ${f0(e.lostA1)} kg. If her appetite never changed she would have lost ${f1(e.lostN1)} kg.</div>`);
+    if (P.dur) eb.push(`<div class="alert warn"><b>Easing off after a year</b>Her appetite is still ${f1(ebAt(Sim.bal, 1).drive)} MJ a day above the start, so as her effort fades she eats more than she burns: ${f1(e.lost4)} kg off at four years.</div>`);
+    else eb.push(`<div class="alert warn"><b>The plateau</b>Her weight levels off about ${f1(e.nadir)} kg down within ${f0(e.nadirT * 12)} months. To hold it she resists an appetite ${f1(e.app4)} MJ a day above the start, every day: her leptin is at ${f0(e.lep4)}% and her ghrelin at ${f0(e.ghr4)}% of where they began.</div>`);
+  }
+  putHTML($("#eMsg"), eb.join(""));
 }
 
 /* =========================================================================
@@ -4016,10 +4287,14 @@ const LABEL = {
   act: () => P.act ? "Active, 150 min a week" : "Little exercise",
   treat: () => TREAT_NAME[P.treat],
   start: () => `Treatment from ${P.start}`,
-  stop: () => P.stop ? `Drug stopped after ${P.stop} years` : "Drug kept up"
+  stop: () => P.stop ? `Drug stopped after ${P.stop} years` : "Drug kept up",
+  cut: () => P.cut ? `Eats ${f1(P.cut / 1000)} MJ a day less` : "No diet",
+  walk: () => P.walk ? `A ${P.walk}-minute walk a day` : "No walk",
+  dur: () => P.dur ? "Diet eased off after a year" : "Diet kept up"
 };
+const SECTION = { cut: "balance", walk: "balance", dur: "balance" };
 const isChanged = k => P[k] !== DEFAULTS[k];
-const shown = k => isChanged(k) && (k !== "start" || P.treat !== "none") && (k !== "stop" || DRUGS.includes(P.treat));
+const shown = k => isChanged(k) && (k !== "start" || P.treat !== "none") && (k !== "stop" || DRUGS.includes(P.treat)) && (k !== "dur" || dieting());
 function noteVars(){
   const s = Sim.s, r = Sim.r, u = Sim.u;
   const a1 = at(Sim.run, Math.min(OB.A1, P.start + 1)), sa = Math.min(OB.A1, P.start + P.stop), sa2 = Math.min(OB.A1, sa + 2);
@@ -4029,13 +4304,19 @@ function noteVars(){
     treatname: TREAT_NAME[P.treat], start: P.start, lossnow: f0(a1.loss), bmi60: f1(s.bmi60), a1: f0(a1.a), bmia1: f1(a1.bmi), bmia1u: f1(at(Sim.untr, a1.a).bmi),
     stopage: f0(sa), stopage2: f0(sa2), bmistop2: f1(at(Sim.run, sa2).bmi),
     dm80: f0(s.dm80), dm80ref: f0(r.dm80), oa80: f0(s.oa80), oa80ref: f0(r.oa80), cv80: f0(s.cv80), cv80ref: f0(r.cv80), alive80: f0(s.alive80), alive80ref: f0(r.alive80),
-    pstart: P.start };
+    pstart: P.start, ...balVars() };
 }
-const TREAT = ["treat", "start", "stop"], WOMAN = ["bmi", "gain", "act"];
+function balVars(){
+  const e = Sim.e, sgn = x => (x > 0.05 ? "+" : x < -0.05 ? "−" : "") + f1(Math.abs(x));
+  const bits = [P.cut ? `Eating ${f1(P.cut / 1000)} MJ a day less` : "", P.walk ? `${P.cut ? "w" : "W"}alking ${P.walk} minutes a day` : ""].filter(Boolean);
+  return { e0: f1(e.E0), diet: bits.join(" and "), lost1: f1(e.lost1), lostA1: f0(e.lostA1), lostN1: f1(e.lostN1), lostN4: f1(e.lostN4), lost4: f1(e.lost4),
+    nadir: f1(e.nadir), nadirm: f0(e.nadirT * 12), app4: f1(e.app4), ee4: sgn(e.ee4), lep4: f0(e.lep4), ghr4: f0(e.ghr4) };
+}
+const TREAT = ["treat", "start", "stop"], WOMAN = ["bmi", "gain", "act"], DIET = ["cut", "walk", "dur"];
 O.alter({
   title: () => O.get("alter.title"),
   healthy: () => O.levelText(O.get("alter.healthy")),
-  items: () => Object.keys(LABEL).filter(shown).map(id => ({ id, section: "years", label: LABEL[id]() })),
+  items: () => Object.keys(LABEL).filter(shown).map(id => ({ id, section: SECTION[id] || "years", label: LABEL[id]() })),
   clear(id){ P[id] = DEFAULTS[id]; changed(); },
   reset(){ Object.assign(P, DEFAULTS); recompute(); syncUI(); renderAll(); dirty(); },
   sync(){ recompute(); syncUI(); renderAll(); dirty(); },
@@ -4052,6 +4333,11 @@ O.alter({
       N([...WOMAN, ...TREAT], "hormones");
       N([...WOMAN, ...TREAT], "organs");
     }
+    if (sec === "balance"){
+      N("bmi", "balstart");
+      if (dieting()) N(DIET, "balance");
+      if (dieting() && P.dur) N("dur", "ease");
+    }
     if (sec === "risk") N([...WOMAN, ...TREAT], "events");
     if (sec === "compare") N([...WOMAN, "start"], "plans");
     return out;
@@ -4059,7 +4345,7 @@ O.alter({
   toParams(){ const o = {}; for (const k of Object.keys(DEFAULTS)) o[k] = P[k] === DEFAULTS[k] ? "" : String(P[k]); return o; },
   fromParams(Q){
     const num = (k, lo, hi, st) => { const x = parseFloat(Q.get(k)); if (Number.isFinite(x)) P[k] = Math.round(clamp(x, lo, hi) / st) * st; };
-    num("bmi", 20, 50, 1); num("gain", -0.5, 1.5, .25); num("act", 0, 1, 1); num("start", 40, 75, 1); num("stop", 0, 2, 2);
+    num("bmi", 20, 50, 1); num("gain", -0.5, 1.5, .25); num("act", 0, 1, 1); num("start", 40, 75, 1); num("stop", 0, 2, 2); num("cut", 0, 5000, 250); num("walk", 0, 60, 30); num("dur", 0, 1, 1);
     const t = Q.get("treat"); if (t && OB.TX[t]) P.treat = t;
   }
 });
@@ -4073,7 +4359,10 @@ O.exportData(() => [{ name: `BMI ${P.bmi} at 40, ${TREAT_NAME[P.treat].toLowerCa
   rows: Sim.run.filter(o => Number.isInteger(o.a)).map(o => [o.a, f1(o.W), f1(o.bmi), f1(o.bmiU), f1(o.bf), f1(o.lep), f1(o.adi), f1(o.homa), f1(o.lf), f1(o.ahi), f0(o.sbp), f1(o.knee), f1(100 * o.dm), f1(100 * o.oa), f1(100 * o.cv), f1(100 * o.alive)]) },
   { name: `Four plans from ${P.start}`,
     columns: ["Plan", "BMI at 60 (kg/m²)", "HOMA-IR at 60", "Liver fat at 60 (%)", "AHI at 60 (events/h)", "Type 2 diabetes by 80 (%)", "Knee osteoarthritis by 80 (%)", "Heart attack or stroke by 80 (%)", "Alive at 80 (%)"],
-    rows: Sim.cmp.map((o, i) => { const s = summarise(o); return [PLANS[i].label, f1(s.bmi60), f1(s.homa60), f1(s.lf60), f1(s.ahi60), f1(s.dm80), f1(s.oa80), f1(s.cv80), f1(s.alive80)]; }) }]);
+    rows: Sim.cmp.map((o, i) => { const s = summarise(o); return [PLANS[i].label, f1(s.bmi60), f1(s.homa60), f1(s.lf60), f1(s.ahi60), f1(s.dm80), f1(s.oa80), f1(s.cv80), f1(s.alive80)]; }) },
+  { name: `Energy balance: ${P.cut ? f1(P.cut / 1000) + " MJ a day less" : "no diet"}${P.walk ? ", a " + P.walk + "-minute walk" : ""}${dieting() && P.dur ? ", eased off after a year" : ""}`,
+    columns: ["Weeks", "Weight (kg)", "Weight with a fixed appetite (kg)", "Weight by arithmetic (kg)", "Intake (MJ/day)", "Expenditure (MJ/day)", "Appetite (MJ/day)", "Leptin (% of start)", "Ghrelin (% of start)"],
+    rows: Sim.bal.map(x => [Math.round(x.t * 365 / 7), f1(x.W), f1(x.Wn), f1(x.Wa), (Math.round(x.I * 100) / 100).toFixed(2), (Math.round(x.E * 100) / 100).toFixed(2), (Math.round(x.app * 100) / 100).toFixed(2), f0(x.lep), f0(x.ghr)]) }]);
 O.exportLengths(() => [{ id: "years", label: "Forty years replayed", seconds: PLAY_S }]);
 
 /* =========================================================================
@@ -4089,6 +4378,7 @@ function renderAll(){
   $("#oLegend").innerHTML = legend([["--liv", "Liver fat"], ["--ahi", "AHI"], ["--sbp", "Systolic pressure"], ref]);
   $("#rLegend").innerHTML = legend([["--dm", "Type 2 diabetes"], ["--oa", "Knee osteoarthritis"], ["--cv", "Heart attack or stroke"], ["--alive", "Alive"], ref]);
   $("#cLegend").innerHTML = legend(PLANS.map((p, i) => [CCOL[i], p.label]));
+  $("#eLegend").innerHTML = legend([["--bmi", "Weight"], ["--bmi", "With an appetite that never changed", "dash"], ["--muted", "Arithmetic, 32 MJ per kg", "dash"], ["--ein", "Eats"], ["--ein", "Appetite asks for", "dash"], ["--eout", "Burns"], ["--lep", "Leptin"], ["--ghr", "Ghrelin"], ref]);
 }
 $$("[data-links]").forEach(n => { n.innerHTML = (O.get(`links.${n.dataset.links}`) || []).map(l => `<a class="chip" href="${esc(l.href)}">${esc(l.label)} ›</a>`).join(""); });
 O.onTick(dt => {
@@ -4101,12 +4391,13 @@ O.onTick(dt => {
   if (O.visible(oC.node)) drawOrgans();
   if (O.visible(rC.node)) drawRisk();
   if (O.visible(cC.node)) drawCompare();
+  if (O.visible(eC.node) && eC.dirty) drawBal();
 });
 recompute(); buildControls(); buildFig(); syncUI(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildFig(); dirty(); }));
-window.__obesity = { P, Sim, run, summarise, OB, DEFAULTS, PLANS, setPlay: v => { PLAY.v = v; } };
+window.__obesity = { P, Sim, run, summarise, energy, ebSum, EB, OB, DEFAULTS, PLANS, setPlay: v => { PLAY.v = v; } };
 O.start();
-renderAll(); drawFig(); drawBMI(); drawHorm(); drawOrgans(); drawRisk(); drawCompare();
+renderAll(); drawFig(); drawBMI(); drawHorm(); drawOrgans(); drawRisk(); drawCompare(); drawBal();
 })();
 </script>
 </body>

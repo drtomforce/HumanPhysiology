@@ -9,7 +9,9 @@
        sleep apnoea by 60, and several times the risk of diabetes, with each disease commoner and
        fewer alive at 80;
      - treatment: semaglutide takes off about 15% in a year and tirzepatide about 20%, a gastric
-       bypass more; stopping the drug lets most of the weight return within a year or two; diet
+       bypass more; stopping the drug lets most of the weight return within a year or two, driven by
+       the appetite's push-back (the forty-year weight comes from energy balance, with the reader's
+       gain as her habit and each treatment acting on her appetite); diet
        and exercise, a drug and surgery lower the risk of diabetes in that order;
      - activity lowers HOMA-IR and the diabetes risk at the same BMI, without reaching a lean
        woman's risk, and leaves the knee force unchanged;
@@ -79,6 +81,19 @@ for (const scheme of ["light", "dark"]){
   ok(near(lossAt(se, 2), 15, 3) && near(lossAt(ti, 2), 20, 3.5) && lossAt(su, 2) > 22, `a year in: semaglutide −${lossAt(se, 2).toFixed(0)}%, tirzepatide −${lossAt(ti, 2).toFixed(0)}%, bypass −${lossAt(su, 2).toFixed(0)}%`);
   const lost = ob.w[3] - st.w[3], back = (st.w[4] - st.w[3]) / lost;
   ok(back > .5 && back < .8 && Math.abs(st.bmi60 - ob.bmi60) < .5, `stopped at 47: ${(100 * back).toFixed(0)}% of the loss back within a year; BMI ${st.bmi60.toFixed(1)} at 60 (untreated ${ob.bmi60.toFixed(1)})`);
+  /* ---- the forty-year weight from energy balance ---- */
+  const app = await page.evaluate(() => {
+    const H = window.__obesity, base = { ...H.DEFAULTS, bmi: 35, gain: .5, start: 45 };
+    const un = H.run(base), se = H.run({ ...base, treat: "sema" }), st = H.run({ ...base, treat: "sema", stop: 2 }), li = H.run({ ...base, treat: "life" });
+    const at = (o, a) => o[Math.round((a - 40) / H.OB.DT)], yr = (o, a0, a1) => o.filter(x => x.a >= a0 && x.a <= a1);
+    return { habit: Math.max(...un.map(x => Math.abs(x.W - x.Wu) + Math.abs(x.intake))),
+      cut0: -Math.min(...yr(se, 45, 46).map(x => x.intake)), push1: at(se, 46).push, kept: -at(se, 50).intake,
+      stopIn: Math.max(...yr(st, 47, 48).map(x => x.intake)) - at(st, 47).intake, stopPull: at(st, 48).pull - at(st, 47).pull, liEff: at(li, 50).effort, liPush: at(li, 50).push };
+  });
+  ok(app.habit < 1e-6, `untreated, her habit holds her on the course set by her gain (largest gap ${app.habit.toExponential(1)})`);
+  ok(app.cut0 > 3 && app.cut0 < 6 && app.push1 > 4 && app.kept > .5 && app.kept < app.cut0 / 2, `semaglutide: intake down ${app.cut0.toFixed(1)} MJ/day at first, the body pushing back ${app.push1.toFixed(1)} MJ/day a year in, intake ${app.kept.toFixed(1)} MJ/day below her habit once settled (a lighter body burns less)`);
+  ok(app.stopIn > 1 && app.stopPull > 1, `stopped at 47: as the drug's pull fades (${app.stopPull.toFixed(1)} MJ/day in a year), her intake climbs ${app.stopIn.toFixed(1)} MJ/day`);
+  ok(app.liEff > app.liPush && app.liPush > 1, `diet and exercise at 50: an effort of ${app.liEff.toFixed(1)} MJ/day holding off a push-back of ${app.liPush.toFixed(1)}`);
   ok(li.dm80 < ob.dm80 && se.dm80 < li.dm80 && su.dm80 < se.dm80 && su.dm80 > ref.dm80, `diabetes by 80: none ${ob.dm80.toFixed(0)}%, diet ${li.dm80.toFixed(0)}%, semaglutide ${se.dm80.toFixed(0)}%, bypass ${su.dm80.toFixed(0)}%`);
 
   /* ---- activity ---- */

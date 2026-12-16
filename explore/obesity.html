@@ -595,7 +595,7 @@ canvas.trace{ display:block; width:100%; }
     </div>
     <div class="sec-grid">
       <div class="panel fig">
-        <canvas class="trace" id="bmiChart" data-export-name="Weight and body fat from 40 to 80" height="380" aria-label="Forty years from age 40 to 80: above, the body mass index in kg/m², with the lines at 25, 30 and 40 and, once treatment starts, the BMI she would have had untreated as a thin line; below, body fat as a percentage of body weight. Dashed lines show a woman with a steady BMI of 24, and a thin line is the playhead."></canvas>
+        <canvas class="trace" id="bmiChart" data-export-name="Weight, body fat and appetite from 40 to 80" height="500" aria-label="Forty years from age 40 to 80: above, the body mass index in kg/m², with the lines at 25, 30 and 40 and, once treatment starts, the BMI she would have had untreated as a thin line; in the middle, body fat as a percentage of body weight; below, her appetite against her habit in MJ a day: what she eats compared with the habit that sets her untreated weight, with, once treatment starts, her body's push-back as she loses weight and the drug's or the operation's pull, or her effort on a diet. Dashed lines show a woman with a steady BMI of 24, and a thin line is the playhead."></canvas>
         <div class="legend" id="bLegend"></div>
         <canvas class="trace" id="hormChart" data-export-name="What the fat tissue signals from 40 to 80" height="420" aria-label="Forty years from age 40 to 80: leptin in µg/L, adiponectin in mg/L and insulin resistance as HOMA-IR. Dashed lines show a woman with a steady BMI of 24."></canvas>
         <div class="legend" id="hLegend"></div>
@@ -804,7 +804,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "When you eat, the gut sends signals to the brain that say 'that's enough'. Over months, fat sends its own signal, leptin, saying how much is stored. In obesity the brain stops listening to leptin, so the 'enough' message is weaker.",
    "hs": "Short-term satiety comes from the gut: stretch, and hormones such as GLP-1, PYY and CCK. Long-term, leptin from fat cells tells the hypothalamus how big the stores are. People with obesity have plenty of leptin but respond less to it (leptin resistance). GLP-1 drugs copy the gut's satiety hormone in a much longer-lasting form.",
    "college": "The arcuate nucleus integrates leptin and insulin (long-term store signals) with ghrelin, GLP-1, PYY and vagal afferents (meal signals); POMC neurones suppress and AgRP/NPY neurones drive intake. Leptin resistance and hedonic eating shift the defended weight upwards. Semaglutide and tirzepatide act on GLP-1 (and GIP) receptors in the hindbrain and hypothalamus to reduce appetite and slow gastric emptying.",
-   "phd": "After weight loss, leptin falls more than fat mass and ghrelin rises, and these changes persist for at least a year (Sumithran 2011), with adaptive thermogenesis lowering expenditure below that predicted from body composition: the physiology of regain. The forty-year model returns the weight to its untreated course on a one-year time constant when a drug is stopped; the energy-balance section shows the appetite drive behind it."
+   "phd": "After weight loss, leptin falls more than fat mass and ghrelin rises, and these changes persist for at least a year (Sumithran 2011), with adaptive thermogenesis lowering expenditure below that predicted from body composition: the physiology of regain. The forty-year model balances energy day by day: a drug lowers the weight her appetite defends, and when it is stopped the push-back of about 420 kJ a day per kilogram below that weight (Polidori 2016) drives the regain."
   },
   "exercise": {
    "ms": "Exercise burns energy, but not as much as you'd hope: a brisk half-hour walk burns about the energy in a small chocolate bar. Its big gift is to the muscles, which take up sugar better, whatever the weight.",
@@ -832,8 +832,8 @@ canvas.trace{ display:block; width:100%; }
    "intro": {
     "ms": "Set the woman's BMI at 40, how much weight she puts on each year, whether she exercises, and a treatment. Then watch forty years. Even a small gain each year adds up: half a kilo a year is over ten kilos by 65.",
     "hs": "Set her BMI at 40 (she is 1.65 m tall), her yearly weight gain, her activity and a treatment, with the age it starts. The charts show her weight, what her fat tissue is signalling (leptin, adiponectin) and how her body is answering insulin, then her liver, her breathing at night and her blood pressure.",
-    "college": "The untreated weight follows the gain you set until 65 and drifts down after. Each treatment moves the weight towards a fraction of the untreated weight: diet and exercise about 5%, semaglutide 15%, tirzepatide 20% and gastric bypass 27%, at the rates seen in the trials. Stopping a drug lets the weight return over about a year.",
-    "phd": "Weight is the untreated trajectory × (1 − L), where L approaches each treatment's sustained loss on a time constant of 0.3–0.5 years (STEP 1, SURMOUNT-1, Look AHEAD, SOS) and decays to 0 on a one-year time constant when a drug is stopped (STEP 1 extension: two-thirds of the loss regained in a year). The adipokines, HOMA-IR, liver fat and AHI are functions of the current BMI."
+    "college": "Her weight comes from her energy balance. The gain you set is her habit: half a kilo a year is eating only about 0.04 MJ a day more than she burns. A treatment acts on her appetite: a drug or a bypass lowers the weight her appetite defends, and a diet is an effort she keeps up against it. As she loses weight her body pushes back with about 0.4 MJ a day more appetite for each kilogram, so each treatment levels off: diet and exercise at about 5%, semaglutide 15%, tirzepatide 20% and gastric bypass 27%. Stop a drug and the push-back brings the weight back.",
+    "phd": "dx/dt = −(A − R + εx + 0.14·max(0, R − A))/ρ, with x the loss below the habitual course, ρ = 32 MJ/kg, ε = 92 kJ/day per kg, R a diet's effort and A the appetite above habit, which follows 420 kJ/day per kg × (x − d·Wu) on τ = 60 days (Hall 2011, Polidori 2016). Drugs and surgery lower the defended weight by d, sized for the trials' plateaus (STEP 1, SURMOUNT-1, SOS) and ramped with dose escalation; diet is an effort easing from 10% to 5% (Look AHEAD). After a drug stops d returns on τ = 0.75 years, fitted to the STEP 1 extension (two-thirds regained in a year). The adipokines, HOMA-IR, liver fat and AHI are functions of the current BMI."
    }
   },
   "balance": {
@@ -1005,7 +1005,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The brain decides how hungry we are, using signals from the gut and from fat. In obesity it stops listening to the fat's signal.",
    "hs": "The hypothalamus balances hunger and fullness using leptin, insulin, ghrelin and gut hormones. In obesity the brain becomes resistant to leptin, so it defends a higher weight. GLP-1 drugs act here.",
    "college": "Arcuate POMC and AgRP/NPY neurones integrate leptin, insulin, ghrelin and gut peptides; reward circuits add hedonic drive. Single-gene defects (leptin, its receptor, MC4R) cause severe early obesity. GLP-1 receptor agonists reduce appetite through the hindbrain and hypothalamus.",
-   "phd": "The energy-balance section models appetite as a drive that rises by about 420 kJ a day for each kilogram lost (Polidori 2016), standing for the fall in leptin and the rise in ghrelin; the forty-year weight still follows the gain and treatments the reader sets."
+   "phd": "The energy-balance section models appetite as a drive that rises by about 420 kJ a day for each kilogram lost (Polidori 2016), standing for the fall in leptin and the rise in ghrelin; the same drive sets the forty-year weight, where GLP-1 drugs and a bypass act by lowering the weight it defends."
   },
   "endocrine": {
    "ms": "Fat is a gland: it makes hormones that reach the whole body, and it makes the body ignore insulin.",
@@ -1355,15 +1355,15 @@ canvas.trace{ display:block; width:100%; }
    },
    "treat": {
     "ms": "{treatname} from {start}: a year later her weight is {lossnow}% lower, a BMI of {bmia1} instead of {bmia1u}.",
-    "hs": "{treatname} from {start} takes off {lossnow}% of her weight within a year: BMI {bmia1} at {a1} instead of {bmia1u}, and {bmi60} at 60 instead of {bmi60u}.",
-    "college": "{treatname} from {start}: {lossnow}% of body weight at a year (BMI {bmia1} against {bmia1u} untreated); BMI {bmi60} at 60 (untreated {bmi60u}).",
-    "phd": "{treatname} from {start}: loss {lossnow}% at one year (BMI {bmia1} vs {bmia1u}); {bmi60} vs {bmi60u} at 60."
+    "hs": "{treatname} from {start} cuts what she eats by up to {cut0} MJ a day and takes off {lossnow}% of her weight within a year: BMI {bmia1} at {a1} instead of {bmia1u}, and {bmi60} at 60 instead of {bmi60u}. The loss levels off as her body pushes back with {push1} MJ a day of extra appetite.",
+    "college": "{treatname} from {start}: intake at most {cut0} MJ/day below her habit; {lossnow}% of body weight at a year (BMI {bmia1} against {bmia1u} untreated), when her body is pushing back with {push1} MJ/day of appetite; BMI {bmi60} at 60 (untreated {bmi60u}).",
+    "phd": "{treatname} from {start}: peak intake −{cut0} MJ/d; loss {lossnow}% at one year (BMI {bmia1} vs {bmia1u}), push-back +{push1} MJ/d; {bmi60} vs {bmi60u} at 60."
    },
    "stop": {
     "ms": "She stops the drug at {stopage}. Her hunger comes back and so does the weight: by {stopage2} most of it has returned.",
-    "hs": "Stopping at {stopage}: two-thirds of the lost weight is back within a year, and her BMI at {stopage2} is {bmistop2}.",
-    "college": "Discontinued at {stopage}: weight returns on a one-year time constant (two-thirds in a year, STEP 1 extension); BMI {bmistop2} at {stopage2}.",
-    "phd": "Stopped at {stopage}: L decays with τ = 1 yr; BMI {bmistop2} at {stopage2}."
+    "hs": "Stopping at {stopage}: her body was pushing back with {pushstop} MJ a day of extra appetite, and the drug was holding it off. As the drug's pull fades she eats more than she burns: two-thirds of the lost weight is back within a year, and her BMI at {stopage2} is {bmistop2}.",
+    "college": "Discontinued at {stopage}: as the drug's pull fades it no longer holds off an appetite drive of {pushstop} MJ/day above her habit, so she eats more than she burns and two-thirds of the loss returns within a year (STEP 1 extension); BMI {bmistop2} at {stopage2}.",
+    "phd": "Stopped at {stopage}: push-back {pushstop} MJ/d, unopposed as d returns (τ 0.75 y); BMI {bmistop2} at {stopage2}."
    },
    "events": {
     "ms": "By 80 her chance of type 2 diabetes is {dm80}% (a lean woman's: {dm80ref}%), of worn knees {oa80}%, and of a heart attack or stroke {cv80}%.",
@@ -1448,7 +1448,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "The same woman starts a weekly semaglutide injection at 45 and keeps taking it. She loses about 15% of her weight in the first year and keeps most of it off.",
     "hs": "Semaglutide 2.4 mg a week from 45, continued: about 15% of her weight lost within a year, with lower insulin resistance, less liver fat, fewer pauses in her breathing and a much lower risk of diabetes.",
     "college": "Semaglutide from 45 in class II obesity, continued: about 15% weight loss (STEP 1), with improvements in HOMA-IR, liver fat, AHI and systolic pressure that last while the drug is taken.",
-    "phd": "Continued GLP-1 receptor agonist therapy: a sustained 15% loss from the untreated trajectory, with no effect beyond weight in the model."
+    "phd": "Continued GLP-1 receptor agonist therapy: the defended weight lowered over the 16 weeks of dose escalation, settling at a 15% loss from the untreated trajectory, with no effect beyond weight in the model."
    },
    {
     "id": "stopped",
@@ -1462,7 +1462,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "The same woman takes semaglutide from 45 but stops at 47. Her hunger comes back, and so does her weight.",
     "hs": "Semaglutide for two years, then stopped: most of the lost weight comes back within a year or two, and the benefits go with it.",
     "college": "Semaglutide discontinued after two years: two-thirds of the loss regained within a year (STEP 1 extension), and the metabolic improvements revert.",
-    "phd": "Discontinuation at 47: the loss decays on a one-year time constant to the untreated trajectory."
+    "phd": "Discontinuation at 47: the lowered defended weight returns on τ = 0.75 years and the push-back, no longer opposed, (420 kJ/day per kg) drives the regain to the untreated trajectory."
    },
    {
     "id": "surgery",
@@ -1475,7 +1475,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "A woman with a BMI of 42 has a gastric bypass operation at 45. She loses over a quarter of her weight, and it stays off.",
     "hs": "Class III obesity treated with a Roux-en-Y gastric bypass at 45: about 27% of her weight lost within a year or two and largely kept off, with big falls in insulin resistance, liver fat and sleep apnoea.",
     "college": "Gastric bypass at 45 for class III obesity: the largest and most durable weight loss of any treatment (about 25% at ten years in the SOS study), with lower mortality, though with an operation's risks and lifelong vitamin and mineral supplements.",
-    "phd": "Bariatric surgery: a sustained 27% loss on a 0.3-year time constant; diabetes remission, the operation's mortality and nutritional deficiencies are not modelled."
+    "phd": "Bariatric surgery: the defended weight lowered by a sustained share over a month, settling at a 27% loss; diabetes remission, the operation's mortality and nutritional deficiencies are not modelled."
    },
    {
     "id": "fit",
@@ -1694,6 +1694,14 @@ canvas.trace{ display:block; width:100%; }
   "def": "A fall in the energy the body burns after weight loss that is larger than the smaller body alone explains. It is one way the body defends its weight.",
   "match": [
    "adaptive thermogenesis"
+  ]
+ },
+ "defended weight": {
+  "def": "The weight the brain's appetite circuits work to keep. Below it, hunger rises and the body burns a little less; GLP-1 drugs and a gastric bypass lower it, which is why the weight returns when a drug is stopped.",
+  "match": [
+   "defended weight",
+   "weight her appetite defends",
+   "weight it defends"
   ]
  }
 }
@@ -3726,21 +3734,42 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* =========================================================================
    THE OBESITY MODEL (one woman, 1.65 m tall, from 40 to 80, in quarter-year steps)
-   A teaching model: weight follows the reader's gain and treatment; what the fat tissue signals
-   and each organ's state follow the BMI; each disease's yearly hazard follows a memory of the
-   BMI and the age. The values are textbook orders of magnitude, fitted to the sources named; the
-   hazard baselines are illustrative.
+   A teaching model: weight follows an energy balance, with the reader's gain as her habit and each
+   treatment acting on her appetite; what the fat tissue signals and each organ's state follow the
+   BMI; each disease's yearly hazard follows a memory of the BMI and the age. The values are
+   textbook orders of magnitude, fitted to the sources named; the hazard baselines are illustrative.
 
-   WEIGHT.  The untreated weight is W40 + gain·(age − 40) until 65 and falls OLDLOSS = 0.2 kg a
-     year after (weight usually drifts down in later life; a model choice). A treatment moves a
-     loss fraction L towards its sustained loss on its own time constant, and W = Wu·(1 − L):
-       diet and exercise 5% (Look AHEAD: 8.6% at a year, about 5% kept at eight years; DPP 7%),
-       semaglutide 2.4 mg 15% (STEP 1, Wilding 2021: −14.9% at 68 weeks),
-       tirzepatide 15 mg 20% (SURMOUNT-1, Jastreboff 2022: −20.9% at 72 weeks),
-       gastric bypass 27% (SOS, Sjöström 2007: about −32% at 1–2 years and −25% at ten),
-     with τ = 0.35 years for the drugs (the plateau at 60–70 weeks), 0.5 for diet and 0.3 for
-     surgery. Stopping a drug lets L fall back to 0 with τ = 1 year: two-thirds regained within a
-     year (STEP 1 extension, Wilding 2022). Lifestyle counts as activity while it is followed.
+   HER HABIT.  Untreated, her weight Wu is W40 + gain·(age − 40) until 65 and falls OLDLOSS = 0.2 kg
+     a year after (weight usually drifts down in later life; a model choice). Her habit is the
+     intake that produces exactly this course: what she burns at Wu plus ρ·dWu/dt (half a kilo a
+     year is a surplus of about 0.04 MJ a day). Exercise is folded into the habit: her appetite
+     matches what she burns, so activity alone leaves the untreated weight unchanged (it acts
+     through the multipliers below).
+   ENERGY BALANCE.  The same constants as the energy-balance section below (Hall 2011, Polidori
+     2016), stepped day by day. With x = Wu − W, the kilograms below her habit's course:
+       dx/dt = −(A − R + ε·x + AT·max(0, R − A))/ρ,
+     where ρ = 32 MJ/kg, ε = 92 kJ/day per kg (a lighter body burns less), AT = 0.14 (adaptive
+     thermogenesis, of the cut in intake below her habit), R her own effort (a diet), and A the
+     appetite above her habit. A follows, on τ = 60 days, APP·(x − d·Wu), with APP = 420 kJ/day per
+     kg: the body's push-back for every kilogram below the weight her appetite defends, and the
+     pull of a drug or an operation that lowers that defended weight by a share d. Above the
+     defended weight the drive is negative: she is less hungry.
+   TREATMENTS, each sized so that the loss it holds once settled is the trials' sustained loss f:
+       diet and exercise 5% (Look AHEAD: 8.6% at a year, about 5% kept at eight years; DPP 7%), as an
+         effort R that holds off f(t)·Wu against the push-back, with f(t) easing from 10% to 5% on
+         τ = 3 years (a model choice fitted to Look AHEAD's curve); lifestyle counts as activity
+         while it is followed;
+       semaglutide 2.4 mg 15% (STEP 1, Wilding 2021: −14.9% at 68 weeks), d ramping up over the
+         16 weeks of dose escalation;
+       tirzepatide 15 mg 20% (SURMOUNT-1, Jastreboff 2022: −20.9% at 72 weeks), over 20 weeks;
+       gastric bypass 27% (SOS, Sjöström 2007: about −32% at 1–2 years and −25% at ten), over a
+         month, and kept;
+     with d = f·(1 + ε/(APP·(1 − AT))), since part of the drug's pull is met by her falling
+     expenditure. At the start the drugs cut her intake by about 4–5 MJ a day, of the order of the
+     35% fall in ad libitum intake on semaglutide (Friedrichsen 2021). Stopping a drug lets d fall
+     back on τ = 0.75 years, a model choice fitted to the STEP 1 extension (Wilding 2022: two-thirds
+     regained within a year): the drug washes out within weeks, but the pace of regain is set by
+     how fast the lowered defended weight returns; the push-back then drives the regain.
    BODY FAT.  Deurenberg 1991, for a woman: fat % = 1.2·BMI + 0.23·age − 5.4.
    WHAT THE FAT SAYS.  Leptin LEP = 0.7 µg/L per kg of fat mass (the order of Considine 1996, where
      leptin rises with fat and is higher in women); adiponectin 13·e^(−0.04·(BMI − 24)) mg/L (women
@@ -3768,9 +3797,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
      Diabetes is not added to the cardiovascular or death hazards: Whitlock's slopes already carry
      the effects that run through it. Treatments act only through the weight they remove.
 
-   Not modelled: men and other heights, fat distribution and the waist, appetite and energy
-   expenditure here (the weight is set, not balanced; the energy-balance section below balances it
-   over four years but doesn't drive this model), β-cell failure, diabetes remission, steatohepatitis
+   Not modelled: men and other heights, fat distribution and the waist, glycogen and water in the
+   first weeks' loss and the loss of lean mass, β-cell failure, diabetes remission, steatohepatitis
    and fibrosis, the hip and the hands, heart failure and atrial fibrillation, kidney disease and
    cancers, the drugs' effects beyond weight (SELECT) and their side effects, lean-mass loss, the
    operation's risks and deficiencies, the menopause, pregnancy and childhood obesity.
@@ -3779,8 +3807,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const OB = {
   A0: 40, A1: 80, DT: .25, H: 1.65,
   OLD: 65, OLDLOSS: .2,
-  TX: { none: { f: 0, tau: 1 }, life: { f: .05, tau: .5 }, sema: { f: .15, tau: .35 }, tirz: { f: .20, tau: .35 }, surg: { f: .27, tau: .3 } },
-  REGAIN: 1,                                                     /* τ of regain after a drug stops, years */
+  TX: { none: { f: 0 }, life: { f: .05, peak: .10, tauE: 3, effort: true }, sema: { f: .15, ramp: 112 }, tirz: { f: .20, ramp: 140 }, surg: { f: .27, ramp: 30 } },   /* ramp in days */
+  REGAIN: .75,                                                   /* τ for the defended weight to return after a drug stops, years */
   BF0: -5.4, BFB: 1.2, BFA: .23,                                 /* Deurenberg, a woman */
   LEP: .7, ADI0: 13, ADIK: .04, HOMA0: 1.2, HOMAK: .065,         /* the fat's signals */
   LF0: 2.5, LFK: .12, LFMAX: 40, STEAT: 5,                       /* the liver */
@@ -3797,19 +3825,23 @@ const DRUGS = ["sema", "tirz"];
 const TREATS = [["none", "None", "None"], ["life", "Diet & exercise", "Diet"], ["sema", "Semaglutide", "Sema"], ["tirz", "Tirzepatide", "Tirz"], ["surg", "Gastric bypass", "Bypass"]];
 const TREAT_NAME = { none: "No treatment", life: "Diet and exercise", sema: "Semaglutide", tirz: "Tirzepatide", surg: "A gastric bypass" };
 const H2 = OB.H * OB.H;
+function treating(P, a){
+  if (P.treat === "none" || a < P.start) return false;
+  return !(P.stop > 0 && DRUGS.includes(P.treat) && a >= P.start + P.stop);
+}
 function run(P){
   const out = [], W40 = P.bmi * H2, tx = OB.TX[P.treat] || OB.TX.none;
-  let L = 0, b1 = P.bmi, b2 = P.bmi, b3 = P.bmi;
+  const habit = a => W40 + P.gain * (Math.min(a, OB.OLD) - OB.A0) - OB.OLDLOSS * Math.max(0, a - OB.OLD);
+  const K = 1 + EB.EPS / (EB.APP * (1 - EB.AT)), HOLD = (EB.APP * (1 - EB.AT) + EB.EPS) / (1 - EB.AT);
+  const SUB = Math.round(OB.DT * 365), h = OB.DT * 365 / SUB;     /* daily steps inside each quarter */
+  let x = 0, Ab = 0, Ad = 0, d = 0, R = 0, b1 = P.bmi, b2 = P.bmi, b3 = P.bmi;
   const surv = { dm: 1, oa: 1, cv: 1 }, cum = { dm: 0, oa: 0, cv: 0 };
   let alive = 1;
   const n = Math.round((OB.A1 - OB.A0) / OB.DT);
   for (let i = 0; i <= n; i++){
     const a = OB.A0 + i * OB.DT;
-    const Wu = W40 + P.gain * (Math.min(a, OB.OLD) - OB.A0) - OB.OLDLOSS * Math.max(0, a - OB.OLD);
-    const started = P.treat !== "none" && a >= P.start;
-    const stopped = started && P.stop > 0 && DRUGS.includes(P.treat) && a >= P.start + P.stop;
-    const on = started && !stopped;
-    const W = Wu * (1 - L), bmi = W / H2, act = P.act || (on && P.treat === "life");
+    const Wu = habit(a), on = treating(P, a);
+    const W = Wu - x, bmi = W / H2, act = P.act || (on && P.treat === "life");
     const bf = OB.BFB * bmi + OB.BFA * a + OB.BF0, fm = W * bf / 100;
     const lep = OB.LEP * fm, adi = OB.ADI0 * Math.exp(-OB.ADIK * (bmi - 24));
     const homa = OB.HOMA0 * Math.exp(OB.HOMAK * (bmi - 24)) * (act ? OB.ACT.homa : 1);
@@ -3823,15 +3855,24 @@ function run(P){
       cv: OB.CV.h * Math.pow(2, (a - OB.CV.a0) / OB.CV.D) * Math.pow(OB.CV.hr, Math.max(0, b3 - 25) / 5) * (act ? OB.ACT.cv : 1)
     };
     const death = OB.DEATH0 * Math.exp(OB.DEATHK * (a - OB.A0)) * Math.pow(OB.DEATHHR, Math.max(0, b3 - 25) / 5) * (act ? OB.ACT.death : 1);
-    out.push({ a, W, Wu, bmi, bmiU: Wu / H2, bf, fm, lep, adi, homa, lf, ahi, sbp, knee, on, loss: 100 * L,
+    out.push({ a, W, Wu, bmi, bmiU: Wu / H2, bf, fm, lep, adi, homa, lf, ahi, sbp, knee, on, loss: 100 * x / Wu,
+      push: Ab / 1000, pull: Ad / 1000, effort: R / 1000, intake: (Ab + Ad - R) / 1000,
       dm: cum.dm, oa: cum.oa, cv: cum.cv, alive, hzDm: hz.dm, hzCv: hz.cv });
     /* step: the incidences (death competing) and survival, then the weight and the memories */
     const dt = OB.DT;
     for (const k of ["dm", "oa", "cv"]){ cum[k] += surv[k] * hz[k] * dt; surv[k] *= Math.exp(-(hz[k] + death) * dt); }
     alive *= Math.exp(-death * dt);
-    /* surgery's loss lasts; a drug's or a diet's lasts while it is followed */
-    const target = on || (started && P.treat === "surg") ? tx.f : 0, tau = on || P.treat === "surg" ? tx.tau : OB.REGAIN;
-    L += (target - L) * dt / tau;
+    /* the energy balance, a day at a time: surgery's pull lasts; a drug's or a diet's lasts while it is followed */
+    for (let k = 1; k <= SUB; k++){
+      const ak = a + (k - 1) * h / 365, wu = habit(ak), t = ak - P.start, onk = treating(P, ak);
+      const ramp = tx.ramp ? clamp(t * 365 / tx.ramp) : 1;
+      if (tx.effort) R = onk ? (tx.f + (tx.peak - tx.f) * Math.exp(-t / tx.tauE)) * wu * HOLD : 0;
+      else if (onk || (t >= 0 && P.treat === "surg")) d = tx.f * K * ramp;
+      else d -= d * h / (OB.REGAIN * 365);
+      const A = Ab + Ad;
+      x -= (A - R + EB.EPS * x + EB.AT * Math.max(0, R - A)) * h / EB.RHO;
+      Ab += (EB.APP * x - Ab) * h / EB.TAU_APP; Ad += (-EB.APP * d * wu - Ad) * h / EB.TAU_APP;
+    }
     b1 += (bmi - b1) * dt / 1; b2 += (bmi - b2) * dt / 2; b3 += (bmi - b3) * dt / 3;
   }
   return out;
@@ -3841,7 +3882,8 @@ function run(P){
    ENERGY BALANCE (the "Energy balance" section: a diet, day by day, for four years)
    A one-compartment energy-balance model after Hall 2011, with an appetite that pushes back
    (Polidori 2016). It starts from the woman's BMI at 40 (1.65 m) and runs on its own clock of
-   days; it does not yet drive the forty-year weight above.
+   days. The forty-year model above uses the same constants on its own clock, with her habit as
+   the baseline; this section starts weight-stable at 40 and shows one diet in detail.
 
    START.  Weight-stable, so intake I0 = expenditure E0 = Mifflin–St Jeor resting expenditure for
      a woman of 40 and 165 cm × a physical activity level of 1.5 (sedentary to light).
@@ -4146,6 +4188,16 @@ function marksFor(){
   if (P.treat !== "none" && DRUGS.includes(P.treat) && P.stop) m.push({ x: P.start + P.stop, label: "stopped", col: "--warn", dy: 13 });
   return m;
 }
+/* her appetite against her habit: the body's push-back (+), a drug's or the operation's pull (−),
+   a diet's effort (−), and what she eats in the end; zero for a woman who keeps to her habit */
+function appPanel(){
+  const o = Sim.run, v = [0, ...o.map(x => x.push), ...o.map(x => x.pull), ...o.map(x => -x.effort), ...o.map(x => x.intake)];
+  const [lo, hi] = range(v, 2, .3), st = hi - lo > 12 ? 4 : 2;
+  const any = P.treat !== "none";
+  return { h: 1.1, min: lo, max: hi, unit: "Appetite against her habit (MJ/day)", ticks: ticksOf(lo, hi, st), lines: [{ y: 0, col: "--muted", dash: [1, 0] }],
+    series: [...(any ? [series(o, "push", "--ghr", 1.6), P.treat === "life" ? series(o, "effort", "--fat", 1.6, null, 1, -1) : series(o, "pull", "--ahi", 1.6)] : []), series(o, "intake", "--ein")],
+    dots: [dot("intake", "--ein")] };
+}
 function drawBMI(){
   const treated = P.treat !== "none";
   chart(bC, { x: XT, head: ageAt(), marks: marksFor(),
@@ -4153,7 +4205,8 @@ function drawBMI(){
       { h: 1.4, min: 15, max: 55, unit: "Body mass index (kg/m²)", ticks: [15, 25, 35, 45, 55],
         lines: [{ y: 25, col: "--muted", label: "25" }, { y: 30, col: "--warn", label: "30" }, { y: 40, col: "--warn", label: "40" }],
         series: [refS("bmi"), ...(treated ? [series(Sim.run, "bmiU", "--bmi", 1.2, [2, 3], .7)] : []), series(Sim.run, "bmi", "--bmi")], dots: [dot("bmi", "--bmi")] },
-      { h: 1, min: 20, max: 70, unit: "Body fat (%)", ticks: [20, 35, 50, 65], series: [refS("bf"), series(Sim.run, "bf", "--fat")], dots: [dot("bf", "--fat")] }
+      { h: 1, min: 20, max: 70, unit: "Body fat (%)", ticks: [20, 35, 50, 65], series: [refS("bf"), series(Sim.run, "bf", "--fat")], dots: [dot("bf", "--fat")] },
+      appPanel()
     ] });
   bC.dirty = false;
 }
@@ -4262,7 +4315,8 @@ function renderMsg(){
   if (P.treat !== "none"){
     const a1 = at(Sim.run, Math.min(OB.A1, P.start + 1)), stop = DRUGS.includes(P.treat) && P.stop ? at(Sim.run, Math.min(OB.A1, P.start + P.stop + 2)) : null;
     const a1u = at(Sim.untr, a1.a);
-    bits.push(`<div class="alert ok"><b>${esc(TREAT_NAME[P.treat])} from ${P.start}</b>${f0(a1.loss)}% of her weight lost a year later: BMI ${f1(a1.bmi)} at ${f0(a1.a)} instead of ${f1(a1u.bmi)}, and ${f1(s.bmi60)} at 60 instead of ${f1(u.bmi60)}.${stop ? ` Stopped after ${P.stop} years: by ${f0(stop.a)} her BMI is back to ${f1(stop.bmi)}.` : ""}</div>`);
+    const v = appVars();
+    bits.push(`<div class="alert ok"><b>${esc(TREAT_NAME[P.treat])} from ${P.start}</b>${f0(a1.loss)}% of her weight lost a year later: BMI ${f1(a1.bmi)} at ${f0(a1.a)} instead of ${f1(a1u.bmi)}, and ${f1(s.bmi60)} at 60 instead of ${f1(u.bmi60)}. At first she eats up to ${v.cut0} MJ a day less than her habit; a year in, her body pushes back with ${v.push1} MJ a day of extra appetite${P.treat === "life" ? ", which she has to resist every day" : ""}.${stop ? ` Stopped after ${P.stop} years, with that push-back at ${v.pushstop} MJ a day: as the drug's pull fades, she eats more than she burns, and by ${f0(stop.a)} her BMI is back to ${f1(stop.bmi)}.` : ""}</div>`);
   }
   putHTML($("#yMsg"), bits.join(""));
   const rb = [`<div class="alert"><b>By 80</b>Type 2 diabetes ${f0(s.dm80)}% (a woman with a BMI of 24: ${f0(r.dm80)}%), knee osteoarthritis ${f0(s.oa80)}% (${f0(r.oa80)}%), a heart attack or stroke ${f0(s.cv80)}% (${f0(r.cv80)}%). Alive at 80: ${f0(s.alive80)}% (${f0(r.alive80)}%).</div>`];
@@ -4302,9 +4356,14 @@ function noteVars(){
     lep60: f0(s.lep60), lep60ref: f0(r.lep60), adi60: f1(s.adi60), adi60ref: f1(r.adi60), homa60: f1(s.homa60), homaX: f1(s.homa60 / r.homa60),
     lf60: f1(s.lf60), lfword: lfWord(s.lf60), ahi60: f0(s.ahi60), ahiword: ahiWord(s.ahi60), sbp60: f0(s.sbp60), knee60: f1(s.knee60),
     treatname: TREAT_NAME[P.treat], start: P.start, lossnow: f0(a1.loss), bmi60: f1(s.bmi60), a1: f0(a1.a), bmia1: f1(a1.bmi), bmia1u: f1(at(Sim.untr, a1.a).bmi),
-    stopage: f0(sa), stopage2: f0(sa2), bmistop2: f1(at(Sim.run, sa2).bmi),
+    stopage: f0(sa), stopage2: f0(sa2), bmistop2: f1(at(Sim.run, sa2).bmi), ...appVars(),
     dm80: f0(s.dm80), dm80ref: f0(r.dm80), oa80: f0(s.oa80), oa80ref: f0(r.oa80), cv80: f0(s.cv80), cv80ref: f0(r.cv80), alive80: f0(s.alive80), alive80ref: f0(r.alive80),
     pstart: P.start, ...balVars() };
+}
+/* the appetite against her habit in the treatment's first year, and when a drug stops */
+function appVars(){
+  const first = Sim.run.filter(o => o.a >= P.start && o.a <= P.start + 1), a1 = at(Sim.run, Math.min(OB.A1, P.start + 1));
+  return { cut0: f1(Math.max(0, -Math.min(0, ...first.map(o => o.intake)))), push1: f1(a1.push), pushstop: f1(at(Sim.run, Math.min(OB.A1, P.start + P.stop)).push) };
 }
 function balVars(){
   const e = Sim.e, sgn = x => (x > 0.05 ? "+" : x < -0.05 ? "−" : "") + f1(Math.abs(x));
@@ -4355,8 +4414,8 @@ function changed(){ recompute(); syncUI(); renderAll(); dirty(); O.altered(); }
    EXPORT DATA
    ========================================================================= */
 O.exportData(() => [{ name: `BMI ${P.bmi} at 40, ${TREAT_NAME[P.treat].toLowerCase()}${P.treat !== "none" ? " from " + P.start : ""}`,
-  columns: ["Age (years)", "Weight (kg)", "BMI (kg/m²)", "Untreated BMI (kg/m²)", "Body fat (%)", "Leptin (µg/L)", "Adiponectin (mg/L)", "HOMA-IR", "Liver fat (%)", "AHI (events/h)", "Systolic pressure (mmHg)", "Peak knee force (kN)", "Type 2 diabetes so far (%)", "Knee osteoarthritis so far (%)", "Heart attack or stroke so far (%)", "Alive (%)"],
-  rows: Sim.run.filter(o => Number.isInteger(o.a)).map(o => [o.a, f1(o.W), f1(o.bmi), f1(o.bmiU), f1(o.bf), f1(o.lep), f1(o.adi), f1(o.homa), f1(o.lf), f1(o.ahi), f0(o.sbp), f1(o.knee), f1(100 * o.dm), f1(100 * o.oa), f1(100 * o.cv), f1(100 * o.alive)]) },
+  columns: ["Age (years)", "Weight (kg)", "BMI (kg/m²)", "Untreated BMI (kg/m²)", "Body fat (%)", "Leptin (µg/L)", "Adiponectin (mg/L)", "HOMA-IR", "Liver fat (%)", "AHI (events/h)", "Systolic pressure (mmHg)", "Peak knee force (kN)", "Type 2 diabetes so far (%)", "Knee osteoarthritis so far (%)", "Heart attack or stroke so far (%)", "Alive (%)", "Intake against her habit (MJ/day)", "Body's push-back (MJ/day)", "Treatment's pull (MJ/day)", "Diet effort (MJ/day)"],
+  rows: Sim.run.filter(o => Number.isInteger(o.a)).map(o => [o.a, f1(o.W), f1(o.bmi), f1(o.bmiU), f1(o.bf), f1(o.lep), f1(o.adi), f1(o.homa), f1(o.lf), f1(o.ahi), f0(o.sbp), f1(o.knee), f1(100 * o.dm), f1(100 * o.oa), f1(100 * o.cv), f1(100 * o.alive), f1(o.intake), f1(o.push), f1(o.pull), f1(o.effort)]) },
   { name: `Four plans from ${P.start}`,
     columns: ["Plan", "BMI at 60 (kg/m²)", "HOMA-IR at 60", "Liver fat at 60 (%)", "AHI at 60 (events/h)", "Type 2 diabetes by 80 (%)", "Knee osteoarthritis by 80 (%)", "Heart attack or stroke by 80 (%)", "Alive at 80 (%)"],
     rows: Sim.cmp.map((o, i) => { const s = summarise(o); return [PLANS[i].label, f1(s.bmi60), f1(s.homa60), f1(s.lf60), f1(s.ahi60), f1(s.dm80), f1(s.oa80), f1(s.cv80), f1(s.alive80)]; }) },
@@ -4373,7 +4432,8 @@ function renderAll(){
   putHTML($("#cTable"), compareTable());
   const ref = ["--muted", "BMI 24, steady", "dash"];
   $("#fLegend").innerHTML = legend([["--lep", "Leptin"], ["--adi", "Adiponectin"], ["--homa", "Insulin"], ["--fat", "Fat"], ["--ahi", "Airway"], ["--oa", "Cartilage"]]);
-  $("#bLegend").innerHTML = legend([["--bmi", "BMI"], ["--fat", "Body fat"], ref]);
+  $("#bLegend").innerHTML = legend([["--bmi", "BMI"], ["--fat", "Body fat"], ref, ["--ein", "Eats, against her habit"],
+    ...(P.treat === "none" ? [] : [["--ghr", "Her body's push-back"], P.treat === "life" ? ["--fat", "Her effort", ""] : ["--ahi", P.treat === "surg" ? "The operation's pull" : "The drug's pull"]])]);
   $("#hLegend").innerHTML = legend([["--lep", "Leptin"], ["--adi", "Adiponectin"], ["--homa", "HOMA-IR"], ref]);
   $("#oLegend").innerHTML = legend([["--liv", "Liver fat"], ["--ahi", "AHI"], ["--sbp", "Systolic pressure"], ref]);
   $("#rLegend").innerHTML = legend([["--dm", "Type 2 diabetes"], ["--oa", "Knee osteoarthritis"], ["--cv", "Heart attack or stroke"], ["--alive", "Alive"], ref]);

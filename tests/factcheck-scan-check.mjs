@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+/* Offline check of which pages fact-check/scan.mjs reads (no network, writes nothing):
+     node tests/factcheck-scan-check.mjs
+   - every organs/<id>.html and every explore/<id>.html built on the organ engine is a ledger page "<id>",
+     alongside "body" and "engine"
+   - explore/questions.html (the questions hub, whose questions are copied from the pages) is not one
+   - the explore pages' rows are in fact-check/ledger.json and in step with the pages (nothing new, changed or
+     removed), and each has its ledger.ignore list of drawing and UI names */
+import { readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+let failed = 0;
+const check = (ok, what, got) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}${ok || got === undefined ? "" : "\n     got: " + JSON.stringify(got)}`); if (!ok) failed++; };
+
+const onEngine = f => readFileSync(join(root, "explore", f), "utf8").includes("ORGAN ENGINE JS · BEGIN");
+const explore = readdirSync(join(root, "explore")).filter(f => f.endsWith(".html") && onEngine(f)).map(f => f.replace(/\.html$/, ""));
+const organs = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => f.replace(/\.html$/, ""));
+check(explore.length >= 9, `explore/ has pages built on the organ engine (${explore.length})`);
+check(!explore.includes("questions"), "explore/questions.html isn't built on the organ engine");
+
+/* the summary table: "<page> <items> <unchecked> … <new> <changed> <removed>" */
+let out;
+try { out = execFileSync(process.execPath, [join(root, "fact-check", "scan.mjs")], { encoding: "utf8" }); }
+catch (e){ out = e.stdout || ""; }   /* exits 0 either way today; keep the table if that changes */
+const rows = Object.fromEntries(out.split("\n").map(l => l.trim().split(/\s+/)).filter(c => c.length === 14 && /^\d+$/.test(c[1])).map(c => [c[0], c.slice(1).map(Number)]));
+for (const id of ["body", "engine", ...organs, ...explore]) check(id in rows, `scan.mjs reads page "${id}"`);
+check(!("questions" in rows), "scan.mjs doesn't read the questions hub as a page");
+
+const ledger = JSON.parse(readFileSync(join(root, "fact-check", "ledger.json"), "utf8"));
+for (const id of explore){
+  const r = rows[id];
+  if (!r) continue;
+  const [items, , , , , , , , , , fresh, changed, removed] = r;
+  check(items > 0 && Object.keys(ledger.pages[id] || {}).length === items, `${id}: ${items} rows, all in the ledger`, Object.keys(ledger.pages[id] || {}).length);
+  check(fresh === 0 && changed === 0 && removed === 0, `${id}: ledger in step with the page`, { fresh, changed, removed });
+  check(Array.isArray(ledger.ignore[id]) && ledger.ignore[id].length > 0, `${id}: has a ledger.ignore list`);
+}
+
+console.log(failed ? `\n${failed} failed` : "\nall passed");
+process.exit(failed ? 1 : 0);

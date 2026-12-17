@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Fact-check scan: keeps fact-check/ledger.json in step with the pages (see FACTUAL_CHECK.md).
 
-   What it reads, per page (index.html is page "body", organs/<id>.html is page "<id>", and the shared
-   ORGAN ENGINE JS block of organs/_template.html is page "engine"):
+   What it reads, per page (index.html is page "body", organs/<id>.html and each explore/<id>.html built on the
+   organ engine are page "<id>", and the shared ORGAN ENGINE JS block of organs/_template.html is page "engine"):
      - every string and number in the <script type="application/json"> blocks, keyed like the
        in-app reporter: "<block id>:<json path>", e.g. body-content:topics.heart.phases.exercise.college
      - every top-level `const UPPERCASE = [ … ]` or `{ … }` in the page's own scripts (the shared
@@ -215,9 +215,16 @@ if (lookArgs.length && markStatus && !flag("--no-link-check") && !flag("--no-quo
 /* ---------- reading the pages ---------- */
 function pageFiles(){
   const organs = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").sort();
-  return [{ id: "body", path: join(root, "index.html") }, ...organs.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "organs", f) })),
+  /* the explore/ pages built on the organ engine (shock, altitude, exercise, …), read like organ pages; the
+     questions hub (explore/questions.html) isn't one: its questions are copied from the pages that ask them */
+  const explore = readdirSync(join(root, "explore")).filter(f => f.endsWith(".html") && readFileSync(join(root, "explore", f), "utf8").includes("ORGAN ENGINE JS · BEGIN")).sort();
+  const files = [{ id: "body", path: join(root, "index.html") }, ...organs.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "organs", f) })),
+    ...explore.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "explore", f) })),
     /* the shared ORGAN ENGINE JS, once (it is synced into every organ page): phase vitals, schedule, rhythm */
     { id: "engine", path: join(root, "organs", "_template.html"), engine: true }];
+  const seen = new Set();
+  for (const { id, path } of files){ if (seen.has(id)) die(`two pages have the id "${id}" (${path.slice(root.length + 1)}): rename one`); seen.add(id); }
+  return files;
 }
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 12);
 const squash = s => s.replace(/\s+/g, " ").trim();

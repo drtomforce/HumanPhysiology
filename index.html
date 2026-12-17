@@ -752,6 +752,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 /* organ dots: 44 px tap targets, names on demand, leader lines to the organ */
 .phone .hs, .phone .hs.flip{ width:44px; height:44px; justify-content:center; transform:translate(-22px,-22px); }
 .phone .hs-label{ display:none; }
+/* half see-through, so the dots don't hide the organs under them; the picked one is solid */
+.phone .hs-dot{ opacity:.5; transition:opacity .2s; }
+.phone .hs.picked .hs-dot, .phone .hs:focus-visible .hs-dot{ opacity:1; }
 .hs-lead{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
 .hs-lead line{ stroke:var(--ink); stroke-width:1.2; stroke-dasharray:2 3; opacity:.55; }
 .hs-lead circle{ fill:var(--ink); opacity:.7; }

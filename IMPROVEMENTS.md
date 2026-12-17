@@ -11,7 +11,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 | Organs on the body (close-up + phase text) | 17: brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels, reproductive organs | Bladder, spinal cord ([3](#3-new-organs-for-the-body)) |
 | Organ deep-dive pages (`organs/<id>.html`) | 17: every organ above | Any new organs |
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
-| Journeys ("follow a …") | 12: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle, calcium (an ion and vitamin D), platelet | [4.3](#43-new-journeys-on-the-body) |
+| Journeys ("follow a …") | 16: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle, calcium (an ion and vitamin D), platelet, drug (propranolol, digoxin), old red cell, light (to the cortex, the pupil reflex), sound | [4.3](#43-new-journeys-on-the-body) |
 | Prediction questions | 106: three on each deep-dive page (five on the spleen), twenty-two on the homeostasis page, seven on the shock page, five on the lifespan page, four on the obesity page, three each on the altitude, fasting, exercise, pharmacology and high blood pressure pages, with the hub | Three on each new page |
 | Changes across pages | 88 links from one page's scenario to the same condition on another, the explore pages included | The conditions in [1.11](#111-carrying-conditions-across-pages) with nothing to set yet |
 | Cross-organ explorations (`explore/<id>.html`) | 9: homeostasis loops (glucose, blood pressure, temperature, water and salt, pH, calcium), shock (haemorrhagic, cardiogenic, septic, anaphylactic, obstructive), altitude (three weeks of acclimatisation), fasting and feeding (a week after the last meal), exercise (a walk to a sprint, minute by minute), pharmacology (four drugs from the gut to the effect), a whole lifespan (the switch at birth, growing up and growing old, birth to 90), high blood pressure (forty years of target-organ damage and events, with treatment), obesity (fat as an organ and its cascade from 40 to 80, with diet, GLP-1 drugs and surgery) | The open items on those pages, and the rest of [4.2](#42-cross-organ-explorations) |
@@ -249,8 +249,10 @@ These span several organs and are best built as their own pages (`explore/<id>.h
   - Facts not yet checked: the page's rows are in the ledger, unchecked (`FACTUAL_CHECK.md` item 8u).
 
 ### 4.3 New journeys on the body
-- Follow a drug (see Pharmacology in 4.2).
+- The drug ride's other drugs (paracetamol, phenytoin), an intravenous dose, and the pharmacology page's model driving the ride's times and the body's heart rate.
+- Light and sound from the other side, focusing on something near (accommodation), and the vestibular system as a ride of its own.
 - Simplified: the calcium rides read no calcium, PTH or vitamin D channels (the body has none) and change nothing on it; the ion reaches bone after one lap and its years there are one stop; vitamin D is always made in midday summer sun, whatever the season.
+- Simplified: the drug, old red cell, light and sound rides read no channels and change nothing on the body (the heart doesn't slow on propranolol); each drug's times are fixed from the pharmacology page's numbers, not run by its model; the red cell's gallbladder wait and the meal that empties it are fixed hours, not the body's meals; the light and sound rides follow one fibre, with the retina's and the cochlea's work as stops in place.
 - Simplified: the platelet ride reads no platelet count, clotting or wound channels (the body has none) and changes nothing on it; the cut happens at whatever hour the ride starts; the spleen's pool and the days on patrol are one stop each, and the plug, the thrombin burst and the fibrin are stops in sequence rather than the overlapping events they are; the blood page's clotting model doesn't drive it.
 
 ---

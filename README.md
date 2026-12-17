@@ -48,6 +48,10 @@ Tap something on the body (or the button in a system's card) and the camera ride
 | A cycle (time-lapse) | One 28-day menstrual cycle in twelve stops, from one period to the next. |
 | Calcium (time-lapse) | A calcium ion from lunch through the gut wall, the parathyroids and the kidney into the thigh bone for ten years; or sunlight to vitamin D, from the skin through the liver and kidney to the gut. |
 | A platelet (time-lapse) | One platelet from the hip's marrow, through the spleen and days on patrol, to a cut in the forearm: the plug, the thrombin burst, fibrin, the clot pulling tight and a week of repair. |
+| A drug (time-lapse) | A propranolol or digoxin tablet from the mouth through the gut wall and the liver's first pass to the heart, and out by the liver or the kidneys, timed like the pharmacology page's model. |
+| An old red cell (time-lapse) | A 120-day-old red cell caught in the spleen's slits: its iron back to the marrow, its haem to bilirubin, through the liver, bile and gut to brown stool and yellow urine. |
+| Light (bullet time) | A photon from a lamp through the cornea and lens to one cone, the retina's cascade, the chiasm and the thalamus to the visual cortex in about 0.1 s; or the pupil reflex, narrowing both pupils. |
+| A sound (bullet time) | A spoken word through the ear canal, eardrum, ossicles and cochlea to a hair cell, and up the brainstem, crossing to the auditory cortex on the other side. |
 
 ### Seventeen organs
 Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels and the reproductive organs. Each has a close-up and text for each phase of the day (Sleep, Rest, Meal, Exercise). The close-ups are live simulations driven by the same heartbeat, breathing and physiology as the body, and some panels offer a journey.

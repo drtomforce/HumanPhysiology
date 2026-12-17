@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
-const RIDES = ["follow", "breath:oxygenIn", "bite:carb", "impulse:motorLeg"];
+const RIDES = ["follow", "breath:oxygenIn", "bite:carb", "impulse:motorLeg", "light:photon"];
 const SCREENS = [
   { tag: "desktop 1400×860", viewport: { width: 1400, height: 860 } },
   { tag: "phone 390×844", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },

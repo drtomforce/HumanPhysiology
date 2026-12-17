@@ -14,10 +14,12 @@
    For the circulation it plays the platelet journey (?ride=platelet:cut) stop by stop: its
    text at four levels, that the rider reaches the hip's marrow, the spleen and the cut in the
    forearm, the arrival, Replay, that making another system live ends the ride, and the blood
-   and spleen panels' chips.
+   and spleen panels' chips. It plays the drug and old red cell journeys (?ride=drug:<id>,
+   ?ride=redcell:old) the same way, and for the nerves the light and sound journeys.
    For the immune system it also plays every infection journey (?ride=infection:<id>) stop by
    stop to the end, checks each stop's text at all four reading levels, the Vaccinated toggle
-   and "Another germ", and that tapping an armpit node starts the splinter journey.
+   (off for tetanus, met only vaccinated) and "Another germ", and that tapping an armpit node
+   starts the splinter journey.
    For the muscles & skeleton it plays the step journey (?ride=step:<id>) stop by stop from
    an hour outside the run (the clock must jump to the run), checks its text at four levels,
    that the foot lands and the bone bends when the ride says (the stride is pinned to it),
@@ -141,7 +143,8 @@ for (const id of ids.filter(x => x.includes(only))){
     if (!/^Journey of|^Follow/i.test(j.h2) && j.h2.length < 5) fail("the follow button did not open the journey in the panel");
   }
 
-  if (id === "circulatory") await platelets(page, fail);
+  if (id === "circulatory"){ await platelets(page, fail); await lapses(page, fail, "drug"); await lapses(page, fail, "redcell"); }
+  if (id === "nervous"){ await lapses(page, fail, "light"); await lapses(page, fail, "sound"); }
   if (id === "immune") await infections(page, fail);
   if (id === "musculoskeletal"){ await steps(page, fail); await calciums(page, fail); }
   if (id === "integumentary"){ await skin(page, fail); await heats(page, fail); }
@@ -201,6 +204,15 @@ async function infections(page, fail){
   const last = Object.keys(C.journeys).pop();
   if (a !== (last.endsWith("Vax") ? last.slice(0, -3) : last + "Vax")) fail(`Vaccinated turned ${last} into ${a}`);
   if (!b || b === a || b.endsWith("Vax") !== a.endsWith("Vax")) fail(`"Another germ" turned ${a} into ${b}`);
+  /* a germ met only vaccinated (tetanus) has no twin: the toggle is off, and "Another germ"
+     from it stays among the vaccinated rides */
+  await page.goto(base + `?hour=10&ride=infection:tetanusVax`); await page.waitForTimeout(900);
+  await page.evaluate(() => { window.store = HumanPhysiology.store; });
+  const tw = await page.evaluate(() => ({ off: document.querySelector("#infectionCard [data-j=vax]").disabled }));
+  if (!tw.off) fail("the Vaccinated toggle is not disabled for tetanus, which has no first-meeting ride");
+  await page.click("#infectionCard [data-j=another]", { force: true }); await page.waitForTimeout(300);
+  const nx = await page.evaluate(() => HumanPhysiology.store.get().infection);
+  if (!nx || nx === "tetanusVax" || !nx.endsWith("Vax")) fail(`"Another germ" from tetanus went to ${nx}`);
   /* a tap on an armpit node (the third node drawn) starts the splinter; the neck nodes sit
      under the throat's label in the whole-body view, where a tap opens the throat */
   await page.click("#infectionCard [data-j=stop]"); await page.waitForTimeout(600);
@@ -375,6 +387,84 @@ async function platelets(page, fail){
     }
   }
   console.log(`  ✓ the platelet journey at two levels, the rider in the marrow, the spleen and the cut, Replay, the blood and spleen chips`);
+}
+/* the LAPSE rides (a drug, an old red cell, light, sound), stop by stop: their text at
+   four levels, where the rider goes, the arrival, Replay, "Another ride", that making
+   another system live ends them, and the organ panels' chips */
+function lapseRuns(){ return {
+  drug: { runs: { propranolol: { firstPass: [550, 474], bound: [614, 372], cleared: [550, 474] },
+                  digoxin: { muscleStore: [552, 740], naK: [614, 372], filteredDig: [542, 512] } }, chips: ["liver", "kidneys"] },
+  redcell: { runs: { old: { slits: [705, 436], conjugate: [550, 474], gallbladder: [567, 489], urobilinogen: [566, 598] } }, chips: ["spleen", "liver"] },
+  light: { runs: { photon: { cornea: [578, 188], chiasm: [600, 160], v1: [606, 104] },
+                   pupil: { cornea: [578, 188], ewNucleus: [602, 148], sphincter: [578, 188] } }, chips: ["eyes", "brain"] },
+  sound: { runs: { voice: { pinna: [549, 172], cochlearNucleus: [592, 170], a1: [634, 138] } }, chips: ["ears", "brain"] }
+}; }
+async function lapses(page, fail, kind){
+  const R = lapseRuns()[kind];
+  const C = await page.evaluate(k => JSON.parse(document.getElementById("body-content").textContent)[k], kind);
+  for (const [k, st] of Object.entries(C.stops))
+    for (const lv of ["name", "ms", "hs", "college", "phd"]) if (!st[lv] || st[lv].length < (lv === "name" ? 3 : 40)) fail(`${kind} stop ${k} has no ${lv} text`);
+  const rider = () => page.evaluate(k => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(document.querySelector(`#s-${k}Ride .cas-dot`).getAttribute("transform")); return [+m[1], +m[2]]; }, kind);
+  const near = (p, q, d) => p && Math.hypot(p[0] - q[0], p[1] - q[1]) < d;
+  let sys = null;
+  for (const [id, AT] of Object.entries(R.runs)){
+    await page.goto(base + `?hour=12&level=${id === Object.keys(R.runs)[0] ? "ms" : "phd"}&ride=${kind}:${id}`);
+    await page.waitForTimeout(900);
+    await page.evaluate(() => { window.store = HumanPhysiology.store; });
+    const st = await page.evaluate(k => ({ id: store.get()[k], live: store.get().live, n: document.querySelectorAll(".journey-steps li").length,
+      card: document.querySelector(`#${k}Card`).classList.contains("on") }), kind);
+    if (st.id !== id || !st.card){ fail(`?ride=${kind}:${id} did not start it (${JSON.stringify(st)})`); continue; }
+    sys = st.live;
+    const at = {};
+    await page.evaluate(() => store.set({ ridePaused: true }));
+    for (let i = 0; i < st.n; i++){
+      await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+      await page.evaluate(() => store.set({ ridePaused: true })); await page.waitForTimeout(80);
+      const r = await page.evaluate(k => ({ seg: store.get()[k + "Seg"], where: document.querySelector(`#${k}Card .j-where`).textContent,
+        on: (document.querySelector(".journey-steps li.on") || {}).textContent, text: (document.querySelector("#panel .reading .text") || {}).textContent || "",
+        meta: document.querySelector(`#${k}Card .j-meta`).textContent }), kind);
+      if (r.where !== r.on) fail(`${kind}:${id}, stop ${i + 1}: the card says "${r.where}" but the panel marks "${r.on}"`);
+      if (r.text.length < 40) fail(`${kind}:${id}, stop ${i + 1}: no text in the panel`);
+      if (/undefined|NaN/.test(r.meta)) fail(`${kind}:${id}, stop ${i + 1}: the card's meta reads "${r.meta}"`);
+      if (r.seg !== i) fail(`${kind}:${id}: stop ${i + 1} shows as stop ${r.seg + 1}`);
+      at[r.where] = await rider();
+      await page.click(`#${kind}Card [data-j=next]`);
+      await page.waitForTimeout(120);
+    }
+    await page.evaluate(() => store.set({ ridePaused: false })); await page.waitForTimeout(300);
+    const end = await page.evaluate(k => ({ toast: document.querySelector(`#${k}Card .j-toast`).textContent, meta: document.querySelector(`#${k}Card .j-meta`).textContent }), kind);
+    if (end.toast !== C.journeys[id].effect) fail(`${kind}:${id}: arrival says "${end.toast}", not "${C.journeys[id].effect}"`);
+    if (!/of real time/.test(end.meta)) fail(`${kind}:${id}: the end says "${end.meta}", without the time it took`);
+    for (const [k, q] of Object.entries(AT)) if (!near(at[C.stops[k].name], q, 4)) fail(`${kind}:${id}: at "${C.stops[k].name}" the rider is at ${at[C.stops[k].name]}, not ${q}`);
+    /* Replay starts again from the first stop */
+    await page.click(`#${kind}Card [data-j=next]`); await page.waitForTimeout(300);
+    const again = await page.evaluate(k => ({ seg: store.get()[k + "Seg"], id: store.get()[k] }), kind);
+    if (again.id !== id || again.seg !== 0) fail(`${kind}:${id}: Replay didn't start again (${JSON.stringify(again)})`);
+    /* "Another ride" goes to the kind's next ride */
+    if (Object.keys(C.journeys).length > 1){
+      await page.click(`#${kind}Card [data-j=another]`); await page.waitForTimeout(300);
+      const other = await page.evaluate(k => store.get()[k], kind);
+      if (!other || other === id) fail(`${kind}:${id}: "Another ride" went to ${other}`);
+    }
+  }
+  /* making another system live ends it */
+  const other = sys === "nervous" ? "circulatory" : "nervous";
+  if (!(await page.evaluate(() => document.querySelector("#sysSwitch").classList.contains("folded")))) fail(`${kind}: the body systems didn't start folded during the ride`);
+  await page.click("#sysSwitch .fold-tab"); await page.waitForTimeout(150);
+  await page.click(`#sysSwitch [data-sys="${other}"] .sw-name`); await page.waitForTimeout(400);
+  if (await page.evaluate(k => store.get()[k] != null || document.querySelector(`#${k}Card`).classList.contains("on"), kind)) fail(`making ${other} live didn't end the ${kind} ride`);
+  /* the organ panels offer it */
+  for (const topic of R.chips){
+    await page.evaluate(t => store.set({ topic: t }), topic); await page.waitForTimeout(500);
+    const chip = await page.$(`#panel [data-lapse^="${kind}:"]`);
+    if (!chip) fail(`the ${topic} panel has no ${kind} chip`);
+    else {
+      await chip.click(); await page.waitForTimeout(600);
+      if (!(await page.evaluate(k => store.get()[k], kind))) fail(`the ${topic} panel's chip didn't start the ${kind} ride`);
+      await page.click(`#${kind}Card [data-j=stop]`); await page.waitForTimeout(300);
+    }
+  }
+  console.log(`  ✓ the ${kind} journeys (${Object.keys(R.runs).join(", ")}) stop by stop, the rider's stops, Replay, the ${R.chips.join(" and ")} chips`);
 }
 /* the calcium journeys, stop by stop: where the rider goes, Replay, the switch between them, the card's button and the organ chips */
 async function calciums(page, fail){

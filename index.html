@@ -100,12 +100,19 @@
                    marrow, a stay in the spleen, days on patrol, then a cut in the
                    forearm: caught, stuck, switched on, the plug, thrombin, fibrin,
                    the clot pulling tight and a week of repair; text in CONTENT.platelet.
+                   LAPSE holds four more kinds of ride on the same engine, card and
+                   panel (lapseRide, lapseCard, renderLapse): drug (propranolol and
+                   digoxin, from the mouth through the liver to the heart and out),
+                   redcell (an old red cell to bilirubin, bile, stool and urine),
+                   light (a photon to the visual cortex, and the pupil reflex) and
+                   sound (a spoken word to the auditory cortex); text in CONTENT.<kind>.
 
  3. STORE           Single source of truth {hour, level, topic, playing, shown, live,
                    follow, followSeg, impulse, impulseSeg, cascade, cascadeSeg, breath,
                    breathSeg, bite, biteSeg, drop, dropSeg, infection, infectionSeg,
                    step, stepSeg, heat, heatSeg, cycle, cycleSeg, calcium, calciumSeg, platelet,
-                   plateletSeg, ridePaused}. shown = which body systems
+                   plateletSeg, drug, drugSeg, redcell, redcellSeg, light, lightSeg, sound,
+                   soundSeg, ridePaused}. shown = which body systems
                    are drawn; live = the one that is animated (setSystem / setLive keep
                    the two consistent). follow = the red cell the camera tracks
                    (startFollow / stopFollow); followSeg = the leg of its journey.
@@ -120,7 +127,9 @@
                    heat journey (startHeat / stopHeat), cycle / cycleSeg for a cycle
                    journey (startCycle / stopCycle), calcium / calciumSeg for a
                    calcium journey (startCalcium / stopCalcium), platelet / plateletSeg
-                   for a platelet journey (startPlatelet / stopPlatelet); one ride at a time
+                   for a platelet journey (startPlatelet / stopPlatelet), and
+                   <kind> / <kind>Seg for the LAPSE rides (startLapse / stopLapse,
+                   kinds in LAPSE_IDS); one ride at a time
                    (stopRides), and riding(s) says whether one is on.
 
  4. SCENE           Stylised see-through body plus a window showing the sky.
@@ -644,9 +653,9 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .rp-dom.rp-cl{ fill:#f2c94c; stroke:#c99a1e; }
 .rp-egg{ fill:#fff6e0; stroke:#c9a06a; stroke-width:.5; }
 .rp-blood{ fill:#b3243a; }
-#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo, #s-calciumRide .imp-halo, #s-plateletRide .imp-halo{ opacity:.28; }
-#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot, #s-calciumRide .cas-dot, #s-plateletRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
-#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail, #s-calciumRide .imp-trail, #s-plateletRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-halo, #s-biteRide .imp-halo, #s-dropRide .imp-halo, #s-infectionRide .imp-halo, #s-heatRide .imp-halo, #s-cycleRide .imp-halo, #s-calciumRide .imp-halo, #s-plateletRide .imp-halo, #s-drugRide .imp-halo, #s-redcellRide .imp-halo, #s-lightRide .imp-halo, #s-soundRide .imp-halo{ opacity:.28; }
+#s-breathRide .cas-dot, #s-biteRide .cas-dot, #s-dropRide .cas-dot, #s-infectionRide .cas-dot, #s-heatRide .cas-dot, #s-cycleRide .cas-dot, #s-calciumRide .cas-dot, #s-plateletRide .cas-dot, #s-drugRide .cas-dot, #s-redcellRide .cas-dot, #s-lightRide .cas-dot, #s-soundRide .cas-dot{ stroke:#fff; stroke-width:1.4; vector-effect:non-scaling-stroke; }
+#s-breathRide .imp-trail, #s-biteRide .imp-trail, #s-dropRide .imp-trail, #s-infectionRide .imp-trail, #s-heatRide .imp-trail, #s-cycleRide .imp-trail, #s-calciumRide .imp-trail, #s-plateletRide .imp-trail, #s-drugRide .imp-trail, #s-redcellRide .imp-trail, #s-lightRide .imp-trail, #s-soundRide .imp-trail{ fill:none; stroke-width:3; stroke-opacity:.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 6; vector-effect:non-scaling-stroke; }
 #s-pins .mk{ cursor:pointer; outline:none; }
 #s-pins .mk circle{ fill:var(--pc, var(--ink)); stroke:var(--bg); stroke-width:2.4; }
 #s-pins .mk text{ fill:#fff; font:600 12px var(--sans); text-anchor:middle; pointer-events:none; }
@@ -997,6 +1006,10 @@ body.riding .main.story-folded .panel{ display:none; }
       <div class="journey" id="heatCard" aria-live="polite"></div>
       <div class="journey" id="calciumCard" aria-live="polite"></div>
       <div class="journey" id="plateletCard" aria-live="polite"></div>
+      <div class="journey" id="drugCard" aria-live="polite"></div>
+      <div class="journey" id="redcellCard" aria-live="polite"></div>
+      <div class="journey" id="lightCard" aria-live="polite"></div>
+      <div class="journey" id="soundCard" aria-live="polite"></div>
       <div class="journey" id="cycleCard" aria-live="polite"></div>
       <div class="hotspots" id="hotspots"></div>
       <button class="zoom-reset" id="zoomReset" type="button">Whole body</button>
@@ -4131,11 +4144,35 @@ body.riding .main.story-folded .panel{ display:none; }
         "blurb": "A flu virus lands in the nose and gets into the cells of its lining. Interferon slows it down, a dendritic cell carries it to a lymph node in the neck, and killer T cells and antibodies clear it in about a week, leaving memory cells behind.",
         "effect": "Flu cleared, and remembered"
       },
+      "cold": {
+        "name": "A cold virus → one strain remembered",
+        "group": "First meeting",
+        "blurb": "A rhinovirus from a door handle is rubbed into the nose. It grows in the cool lining at the back of the nose and harms few cells: the runny nose, sneezing and sore throat are the body’s own alarm. Antibodies clear it in about a week, but they know only this one of more than 160 kinds, which is why colds keep coming.",
+        "effect": "Cleared; this one strain remembered"
+      },
+      "gut": {
+        "name": "Salmonella → IgA in the gut",
+        "group": "First meeting",
+        "blurb": "Salmonella in an undercooked egg survives the stomach and slips through a gateway cell over a Peyer’s patch at the end of the small intestine. Neutrophils flood the gut wall, which gives the diarrhoea, while B cells in the patch learn to make IgA, travel round the body and come home to the gut to pour it onto the lining.",
+        "effect": "Cleared, with IgA on guard in the gut"
+      },
+      "uti": {
+        "name": "E. coli in the bladder → washed out",
+        "group": "First meeting",
+        "blurb": "E. coli from the gut climbs the short urethra into the bladder, grips its lining with hair-like pili and hides inside its surface cells. The lining calls in neutrophils, which spill into the urine, and every void washes bacteria out. It usually clears in days, but the bladder learns little, so it can happen again.",
+        "effect": "Washed out, but little remembered"
+      },
       "splinterVax": {
         "name": "A splinter, second time",
         "group": "Vaccinated, or met before",
         "blurb": "The same bacteria, but the body has met them before. Antibodies are already waiting in the blood, and memory cells answer within days instead of a week, so the bacteria are gone before an infection can take hold.",
         "effect": "Cleared in days"
+      },
+      "tetanusVax": {
+        "name": "A garden thorn, after tetanus jabs",
+        "group": "Vaccinated, or met before",
+        "blurb": "A rose thorn pushes soil and tetanus spores deep into the hand. In the airless wound they wake and make one of the most poisonous substances known. Antitoxin left by childhood jabs is already waiting in the tissue fluid and grips the toxin before it can reach a nerve ending, so nothing happens at all.",
+        "effect": "Toxin caught before it reached a nerve"
       },
       "fluVax": {
         "name": "A flu virus, after a flu jab",
@@ -4305,6 +4342,188 @@ body.riding .main.story-folded .panel{ display:none; }
         "hs": "A flu vaccine shows your immune system the virus’s haemagglutinin without making you ill, so you already have antibodies and memory cells. Antibodies in the lining of the nose and airways block many viruses before they can infect a cell.",
         "college": "Injected inactivated vaccines mainly raise serum IgG against haemagglutinin, which protects the lungs well and the nose less. A haemagglutination-inhibition titre of 1:40 or more is linked to about half the risk of infection.",
         "phd": "Seasonal vaccine effectiveness against medically attended influenza is typically 40–60% when the strains match, lower in older people and after antigenic drift. The nasal live attenuated vaccine also raises mucosal IgA and T cells. The strains are chosen twice a year, for each hemisphere, on WHO recommendations."
+      },
+      "inhaleCold": {
+        "name": "A cold virus reaches the nose",
+        "ms": "You touch a door handle that someone with a cold touched, then rub your nose. Tiny cold viruses ride in on your finger and land on the wet lining inside your nose.",
+        "hs": "Most colds are caused by rhinoviruses. They spread in droplets from coughs and sneezes, and by hands: from a runny nose to a surface or another hand, then to your own nose or eyes. Rhinoviruses grow best at about 33–35 °C, the temperature inside the nose, which is why they stay in the nose and throat rather than going deeper.",
+        "college": "Rhinoviruses are small non-enveloped positive-strand RNA picornaviruses, in three species (A, B and C) with more than 160 types. Most A and B types bind ICAM-1 on nasal epithelial cells (the ‘major group’), a minority bind the LDL receptor, and rhinovirus C uses CDHR3. Being non-enveloped, they survive on skin and surfaces for hours, so hands carry them as well as droplets and aerosols do.",
+        "phd": "Experimental studies disagree on the main route: Gwaltney and Hendley showed that self-inoculation from contaminated fingers onto the nasal or conjunctival mucosa transmits rhinovirus efficiently, while Dick and colleagues found aerosol transmission dominant among volunteers playing cards with infected men. The infectious dose is very small. Temperature-dependent replication has been tied to a weaker interferon response at nasal temperature (Foxman et al. 2015). Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "coldInfect": {
+        "name": "The virus copies itself",
+        "ms": "The virus gets into a few cells of the nose lining and uses them to make thousands of copies of itself. You don’t feel anything yet.",
+        "hs": "Inside a cell the virus turns the cell’s machinery to making new viruses. Within about a day the first new viruses are released and infect neighbouring cells. Unlike flu, a rhinovirus infects only a small share of the lining cells and kills few of them.",
+        "college": "After receptor binding and uncoating, the RNA genome is translated as one polyprotein, cleaved by the viral proteases 2A and 3C, and copied by the viral RNA polymerase 3D. Shedding starts within about a day and peaks around days 2–3. Biopsies show patchy infection of a small fraction of ciliated epithelial cells with little cytopathic damage, in contrast with influenza.",
+        "phd": "The scarcity of cell death in natural infection led to the view that rhinovirus illness is largely immunopathological. Viral proteases cleave host translation factors and nuclear pore proteins, and 3C interferes with interferon signalling. Rhinovirus is detected in a substantial share of asymptomatic people, especially children, which complicates attributing illness to it. Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Winther et al. 1986 (JAMA) on nasal biopsies."
+      },
+      "coldSymptoms": {
+        "name": "A runny nose: the body’s alarm",
+        "ms": "Now you feel it: a tickly throat, sneezing and a runny nose. These are not the virus hurting you. They are your body raising the alarm, washing the nose and bringing in helpers.",
+        "hs": "Infected cells release alarm signals (cytokines). They widen the small vessels so the nose swells and leaks fluid, make the glands pour out mucus and call in neutrophils. Bradykinin makes the throat sore. The mucus turns thick, yellow or green as neutrophils fill it: a sign of the immune system at work, not of a bacterial infection, so it does not need antibiotics. Symptoms start a day or two after infection and are worst on days 2–3.",
+        "college": "Infected epithelium releases IL-8 (CXCL8), IL-6, IL-1β and type I and III interferons; kinins (bradykinin) rise in nasal secretions and correlate with symptoms. Vasodilatation, plasma leakage and glandular secretion give rhinorrhoea and congestion; neutrophil myeloperoxidase colours the mucus. Sneezing is a trigeminal reflex. Fever is unusual in adults. A cold usually lasts 7–10 days, and a cough can persist longer.",
+        "phd": "Nasal lavage IL-8 concentrations track symptom scores in experimental colds (Turner et al. 1998), and intranasal bradykinin reproduces sore throat and nasal obstruction. Antihistamines help little beyond their anticholinergic drying effect, consistent with kinins rather than histamine being central. Rhinovirus triggers most asthma and COPD exacerbations, in part through impaired interferon responses of asthmatic epithelium (Wark et al. 2005). Key sources: Heikkinen and Järvinen 2003 (Lancet); Jacobs et al. 2013 (Clin Microbiol Rev)."
+      },
+      "clearCold": {
+        "name": "Cold cleared",
+        "ms": "After about a week the antibodies and T cells have caught the last of the virus. The nose stops running and the cells that were lost are replaced.",
+        "hs": "Antibodies in the blood and IgA on the lining of the nose bind the virus so it can no longer enter cells, and T cells clear the infected cells. Most colds are gone within 7–10 days, though a cough can linger. Antibiotics don’t help because colds are caused by viruses. Rest, fluids and paracetamol or ibuprofen for aches are what help.",
+        "college": "Serum neutralising IgG and nasal secretory IgA rise from about 1–2 weeks and are strain-specific; viral shedding falls over the first week but low-level shedding can last up to 2–3 weeks. Recovery of the ciliated epithelium and mucociliary clearance takes some weeks. Secondary bacterial sinusitis or otitis media complicates a minority, more often in children.",
+        "phd": "Pre-existing serotype-specific neutralising antibody protects against infection and illness on challenge, but heterotypic protection is weak, which together with the number of types explains frequent reinfection. Clearance can begin before the antibody rise, implicating innate and T-cell responses. Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "coldMemory": {
+        "name": "Remembered: this one strain",
+        "ms": "Memory cells now remember this cold virus. But there are more than 160 kinds of cold virus, and the memory only fits this one. That is why you can catch a cold again and again.",
+        "hs": "Memory B and T cells and antibodies against this rhinovirus last for years, so it is unlikely to make you ill again. But each of the 160 or so types has a different coat, and antibodies to one barely recognise the others. Adults catch two or three colds a year and young children six to eight. It is also why there is no cold vaccine.",
+        "college": "Protective immunity is directed at the variable capsid proteins VP1–VP3, so it is largely type-specific. The diversity of types (A, B and C) and their co-circulation, with several types active in a community each season, defeat a monovalent vaccine. Polyvalent inactivated vaccines covering 25–50 types have induced neutralising antibody in primates, but none is licensed.",
+        "phd": "Attempts at broadly protective vaccines target conserved regions (VP4, the N-terminus of VP1) or T-cell epitopes, with limited success so far. A 50-valent inactivated rhinovirus vaccine induced broad neutralising antibody in rhesus macaques (Lee et al. 2016, Nature Communications). Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "salmonellaIleum": {
+        "name": "Salmonella reaches the gut",
+        "ms": "An undercooked egg carries a few Salmonella bacteria. Most are killed by the acid in the stomach, but some get through and travel down the small intestine to its end.",
+        "hs": "Salmonella is caught from undercooked eggs, chicken and meat, or from food handled with unwashed hands. Stomach acid kills most of it, so it takes a fairly large number of bacteria to cause illness, and people whose stomach acid is reduced by medicines are more easily infected. The survivors move down to the last part of the small intestine, the ileum, where they meet the gut’s own lymph tissue. Illness starts about 12 to 72 hours after the meal.",
+        "college": "Non-typhoidal Salmonella enterica serovars (Enteritidis, Typhimurium) cause gastroenteritis after an incubation of about 6–72 hours, usually 12–36. Gastric acid is the first barrier, and acid suppression, recent antibiotics (which reduce colonisation resistance from the microbiota) and young or old age raise the risk. Salmonella’s acid tolerance response helps a fraction survive. Bile in the small intestine regulates its invasion genes.",
+        "phd": "The infectious dose varies widely with the food matrix (fatty foods such as chocolate and cheese protect bacteria from acid) and host factors; outbreak data suggest doses below 10³ can cause illness. Colonisation resistance by the microbiota, including short-chain fatty acids and competition for nutrients, is lost after antibiotics, which is exploited in the streptomycin-pretreated mouse model. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "mCell": {
+        "name": "Through a gateway cell",
+        "ms": "The gut wall has special gateway cells that let the immune system peek at what is in the gut. Salmonella sneaks in through one of these gates into a patch of immune cells.",
+        "hs": "Above each Peyer’s patch the gut lining has M cells, which have no thick mucus or brush border and pass samples of the gut contents to the immune cells underneath. Salmonella uses this route on purpose. It injects its own proteins into the cell with a tiny needle, which makes the cell swallow it.",
+        "college": "M (microfold) cells in the follicle-associated epithelium transcytose particles and microbes to the subepithelial dome of the Peyer’s patch, where dendritic cells and macrophages wait. Salmonella invades M cells and enterocytes using its SPI-1 type III secretion system, whose effectors (such as SopE and SipA) rearrange the host cell’s actin to make it engulf the bacterium. Inside cells it survives in a Salmonella-containing vacuole using a second system, SPI-2.",
+        "phd": "M cells express glycoprotein 2, which binds FimH-positive bacteria, and their differentiation depends on RANKL and the transcription factor Spi-B. Salmonella can also be sampled directly by dendritic cells extending dendrites between enterocytes (Rescigno et al. 2001). SPI-1 effectors also trigger inflammation through Rho GTPases and NOD1, which Salmonella exploits. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Mabbott et al. 2013 (Mucosal Immunol)."
+      },
+      "gutAlarm": {
+        "name": "Neutrophils flood the gut wall",
+        "ms": "The gut wall sounds the alarm, and neutrophils rush in from the blood. The fight makes the gut wall swollen and leaky, and you get stomach cramps, a fever and diarrhoea.",
+        "hs": "Infected lining cells and macrophages release alarm chemicals that call huge numbers of neutrophils into the gut wall and onto its surface. The inflamed wall leaks fluid and salt into the gut, giving diarrhoea, cramps and often a fever that lasts four to seven days. The main danger is losing water, so drinking enough (oral rehydration solution if needed) is the main treatment, and most healthy adults don’t need antibiotics.",
+        "college": "Epithelial and macrophage sensing (TLR5 for flagellin, NOD1 and NOD2, the NLRC4 inflammasome) drives IL-8 (CXCL8), IL-1β and IL-23 → IL-22 and IL-17, recruiting neutrophils and inducing antimicrobial peptides. The result is an inflammatory diarrhoea, often with neutrophils in the stool. Antibiotics are kept for severe illness, infants, older or immunocompromised people, or invasive disease, because in uncomplicated cases they don’t shorten illness and can prolong carriage.",
+        "phd": "Salmonella profits from the inflammation it provokes: neutrophil-generated reactive oxygen species oxidise thiosulphate to tetrathionate, which Salmonella can respire and commensal anaerobes cannot, giving it a growth edge in the inflamed gut (Winter et al. 2010, Nature). Lipocalin-2 and calprotectin sequester iron and zinc, but Salmonella resists both. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Winter et al. 2010 (Nature)."
+      },
+      "dcGut": {
+        "name": "To the gut’s lymph nodes",
+        "ms": "A dendritic cell picks up pieces of the Salmonella and carries them along the gut’s lymph vessels to lymph nodes tucked in the tissue that holds the gut in place.",
+        "hs": "Dendritic cells in the patch show Salmonella pieces to T and B cells right there, and others carry them through the lymph to the mesenteric lymph nodes, in the sheet of tissue that holds the intestine. These nodes act as a firewall: they stop bacteria from the gut from spreading into the rest of the body.",
+        "college": "CD103⁺ dendritic cells migrate via afferent lymphatics to the mesenteric lymph nodes in a CCR7-dependent way and prime naive T and B cells there, while antigen is also presented in the Peyer’s patch itself. The mesenteric nodes contain bacteria that cross the epithelium, so systemic spread is rare in healthy hosts but more common in infants, older people and those with impaired immunity.",
+        "phd": "Macpherson and Uhr (2004, Science) showed that dendritic cells carry live commensal bacteria only as far as the mesenteric lymph nodes, which therefore act as a barrier between mucosal and systemic immunity. Gut dendritic cells express RALDH and make retinoic acid, which imprints gut-homing receptors on the lymphocytes they prime. Key sources: Macpherson and Uhr 2004 (Science); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "igaSwitch": {
+        "name": "B cells learn to make IgA",
+        "ms": "In the gut’s lymph tissue, B cells are told to make a special antibody for the gut called IgA. They are also given an address label: ‘come back to the gut’.",
+        "hs": "Most B cells first make IgM. Here, signals from helper T cells and from the gut itself tell them to switch to making IgA, the antibody made for wet surfaces like the gut. Vitamin A from food, turned into retinoic acid by the gut’s dendritic cells, gives the new cells receptors that will steer them back to the gut wall. The body makes more IgA than all its other antibodies put together.",
+        "college": "Class switch recombination to IgA in Peyer’s patches and mesenteric nodes is driven by TGF-β with T follicular helper cells (CD40L, IL-21), and partly T-independently by APRIL and BAFF. Retinoic acid induces the integrin α4β7 and the chemokine receptor CCR9 on the activated B cells and plasmablasts, which bind MAdCAM-1 on gut venules and CCL25 made by the small-intestinal epithelium. Adults make several grams of IgA a day.",
+        "phd": "Retinoic acid from gut dendritic cells is required for the gut-homing imprint (Iwata et al. 2004; Mora et al. 2006, Science), and vitamin A deficiency depletes IgA plasma cells in the lamina propria. Germinal centres in Peyer’s patches are chronically active, driven by the microbiota. Key sources: Mora et al. 2006 (Science); Macpherson et al. 2008 (Mucosal Immunol); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "homeGut": {
+        "name": "Out and back home to the gut",
+        "ms": "The new IgA-making cells leave in the lymph, ride the blood all the way round the body, and use their address label to come back and settle in the wall of the gut.",
+        "hs": "The young plasma cells leave the nodes in the lymph, climb the thoracic duct and join the blood at the base of the neck. They circulate round the whole body, but only stick to the vessels of the gut wall, where their homing receptors fit. There they settle just under the lining, close to where the germ was met.",
+        "college": "Plasmablasts leave via efferent lymph and the thoracic duct, circulate, and extravasate into the lamina propria through α4β7–MAdCAM-1 adhesion and CCR9–CCL25 signalling. The common mucosal immune system means some IgA plasmablasts primed in the gut also reach other mucosae, such as the mammary gland, which is how breast milk carries IgA against the mother’s gut microbes.",
+        "phd": "Anti-α4β7 antibody (vedolizumab) blocks lymphocyte homing to the gut and is used in inflammatory bowel disease, which shows the specificity of this address system in humans. Gut-derived IgA plasmablasts can be detected in blood about a week after oral vaccination or infection, peaking at 7–10 days, and this is used to measure mucosal vaccine responses. Key sources: Mora et al. 2006 (Science); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "siga": {
+        "name": "IgA poured onto the lining",
+        "ms": "The plasma cells in the gut wall make IgA, and the lining cells carry it across and pour it out onto the inside of the gut. There it grabs the Salmonella before it can get in, and you get better.",
+        "hs": "Plasma cells under the lining make IgA in pairs. A receptor on the lining cells picks the pairs up, carries them through the cell and releases them into the gut with a piece of the receptor still attached, which protects them from being digested. This secretory IgA coats bacteria and stops them from sticking to and entering the lining. With it, and with neutrophils, most people clear Salmonella in four to seven days, though they can carry it in the stool for some weeks.",
+        "college": "Dimeric IgA, joined by the J chain, binds the polymeric immunoglobulin receptor (pIgR) on the basolateral surface of enterocytes, is transcytosed and cleaved at the apical surface, leaving the secretory component bound. Secretory IgA works mainly by immune exclusion: it agglutinates and entraps bacteria in mucus without triggering inflammation, as it fixes complement poorly. Faecal shedding of non-typhoidal Salmonella lasts about five weeks on average and is longer after antibiotics.",
+        "phd": "IgA can enchain dividing bacteria, so that daughter cells stay linked and are cleared with the faeces, which reduces colonisation and the emergence of invasive clones (Moor et al. 2017, Nature). IgA-deficient people (about 1 in 600 white Europeans) are mostly well because IgM can be secreted by pIgR instead. Key sources: Moor et al. 2017 (Nature); Macpherson et al. 2008 (Mucosal Immunol)."
+      },
+      "gutMemory": {
+        "name": "Gut memory, for a while",
+        "ms": "Some IgA-making cells and memory cells stay behind in the gut and its nodes. They give some protection against this Salmonella, but not perfect and not forever.",
+        "hs": "Memory B cells and long-lived plasma cells in the gut wall keep some IgA against this Salmonella. The protection is real but partial: there are many kinds of Salmonella, and gut immunity fades faster than the memory left in the blood by a jab. That is why vaccines given by mouth, like the cholera and typhoid ones, protect for a limited number of years.",
+        "college": "Memory B cells persist in Peyer’s patches and mesenteric nodes, and IgA plasma cells in the lamina propria can be long-lived. Protection is largely serovar-specific. Oral typhoid (Ty21a) and cholera vaccines induce secretory IgA and protect for a few years, while systemic infection with typhoidal Salmonella relies more on T-cell (Th1) and IgG immunity. Non-typhoidal Salmonella in healthy adults rarely recurs from the same source.",
+        "phd": "Lamina propria IgA plasma cells can persist for decades in humans, as shown by their carbon-14 dating and by antigen-specific cells after rotavirus exposure (Landsverk et al. 2017, J Exp Med), though their specificities are dominated by the microbiota. Re-exposure re-engages germinal centres in Peyer’s patches, where memory B cells are re-selected (Bergqvist et al. 2013). Key sources: Landsverk et al. 2017 (J Exp Med); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "utiClimb": {
+        "name": "E. coli climbs the urethra",
+        "ms": "E. coli bacteria that normally live in the gut find their way to the opening of the urethra, the tube urine leaves by. Slowly, they climb up it into the bladder.",
+        "hs": "Most urinary infections are caused by E. coli from the person’s own gut. The bacteria settle around the opening of the urethra and climb up into the bladder. Women get many more bladder infections than men because a woman’s urethra is only about 4 cm long and its opening is close to the anus; a man’s is about 20 cm.",
+        "college": "Uropathogenic E. coli (UPEC) causes about three-quarters of uncomplicated cystitis; others include Klebsiella, Proteus, Enterococcus and Staphylococcus saprophyticus. Infection ascends from colonisation of the periurethral area and vaginal introitus, which sexual intercourse, spermicides and low oestrogen after the menopause promote. Up to half of women have at least one urinary infection in their lifetime.",
+        "phd": "UPEC strains carry pathogenicity islands encoding adhesins (type 1 and P pili), toxins (α-haemolysin, CNF1) and siderophores, and are phylogenetically mostly from group B2. The gut is the reservoir, and the same strain is often found in stool and urine. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Foxman 2014 (Infect Dis Clin North Am)."
+      },
+      "fimbriae": {
+        "name": "Gripping the bladder lining",
+        "ms": "Normally urine washes germs out. But these bacteria have tiny hooks on their surface, and they hook on to the lining of the bladder so the urine can’t wash them away.",
+        "hs": "Each time you urinate, bacteria are washed out, so to stay the bacteria must hold on. E. coli has hundreds of hair-like pili, each tipped with a protein that grabs sugars on the bladder’s surface cells. Drinking more and urinating often helps wash them out before they get a grip.",
+        "college": "Type 1 pili end in the adhesin FimH, which binds mannose on uroplakin Ia on the superficial umbrella cells of the urothelium. FimH forms a catch bond that strengthens under the shear of flowing urine. P pili (PapG), which bind globosides in the kidney, matter more in pyelonephritis. Uromodulin (Tamm–Horsfall protein) in urine carries mannose and acts as a decoy that binds type 1 pili.",
+        "phd": "Small-molecule mannosides that block FimH reduce bladder colonisation in mice and are in development as non-antibiotic treatments; D-mannose itself has been studied, but a 2024 UK trial found it did not prevent recurrence. Uromodulin-knockout mice are more susceptible to type 1-piliated E. coli. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Mulvey et al. 1998 (Science)."
+      },
+      "ibc": {
+        "name": "Hiding inside the lining",
+        "ms": "Some bacteria push inside the big flat cells that line the bladder. There they multiply in a hidden ball, safe from the immune system for a while.",
+        "hs": "Gripping the cells makes them swallow some of the bacteria. Inside, the bacteria multiply into clumps of thousands, hidden from antibodies and neutrophils. The bladder fights back by shedding its infected surface cells into the urine, which removes many bacteria but exposes the cells underneath.",
+        "college": "FimH binding triggers invasion of umbrella cells, where UPEC forms intracellular bacterial communities (IBCs), biofilm-like aggregates that later burst out as filamentous bacteria. Infected umbrella cells exfoliate by apoptosis, and some bacteria persist in deeper transitional cells as quiescent intracellular reservoirs, a proposed source of recurrence with the same strain.",
+        "phd": "IBCs were described in mice (Anderson et al. 2003, Science) and then seen in exfoliated cells in the urine of women with cystitis (Rosen et al. 2007, PLoS Med). Quiescent reservoirs survive antibiotic courses that sterilise the urine and can re-emerge when the urothelium is injured. Key sources: Anderson et al. 2003 (Science); Flores-Mireles et al. 2015 (Nat Rev Microbiol)."
+      },
+      "utiAlarm": {
+        "name": "The bladder sounds the alarm",
+        "ms": "The bladder lining notices the bacteria and sends out alarm signals. Now it burns when you pee, and you feel you need to go all the time, even when there is little to come out.",
+        "hs": "Bladder cells sense a molecule on the bacteria’s outer coat and send out chemical alarm signals that call neutrophils and make the lining inflamed. The inflamed lining gives the symptoms of cystitis: burning on passing urine, needing to go often and urgently, and a dull ache low in the belly. A high fever or pain in the back would mean the infection has climbed to the kidney, which needs a doctor quickly.",
+        "college": "Urothelial TLR4, with CD14, senses lipopolysaccharide and drives IL-6 and IL-8 (CXCL8) secretion; IL-6 appears in urine and can cause a mild acute-phase response. Mast cells release histamine and TNF. Afferent C fibres sensitised by inflammation give urgency, frequency and dysuria. Fever, loin pain and rigors point to pyelonephritis, where P-piliated strains predominate.",
+        "phd": "Mice lacking TLR4 (C3H/HeJ) fail to recruit neutrophils and become chronic carriers, and in children low TLR4 expression is associated with asymptomatic bacteriuria rather than symptomatic infection (work by Svanborg and colleagues), so the symptoms reflect the host response as much as the bacteria. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Ragnarsdóttir et al. 2011 (Nat Rev Urol) on innate immunity in the urinary tract."
+      },
+      "utiNeutro": {
+        "name": "Neutrophils ride to the bladder",
+        "ms": "The bone marrow sends out neutrophils, and the blood carries them to the bladder wall in less than a minute.",
+        "hs": "Neutrophils from the bone marrow ride the blood to the bladder wall, squeeze out of the small vessels, and follow the alarm chemicals through the bladder lining towards the bacteria.",
+        "college": "Neutrophils are recruited by CXCL8 through CXCR1, roll and adhere on activated endothelium, and transmigrate across both the endothelium and the urothelium into the lumen. Neutrophil recruitment is the key early defence: mice lacking CXCR2 (the mouse IL-8 receptor) develop bacteraemia and kidney abscesses.",
+        "phd": "Low neutrophil CXCR1 expression is found in children prone to pyelonephritis and their families (Frendéus et al. 2000, J Exp Med), linking a genetic variant in neutrophil recruitment to susceptibility. Key sources: Frendéus et al. 2000 (J Exp Med); Flores-Mireles et al. 2015 (Nat Rev Microbiol)."
+      },
+      "pyuria": {
+        "name": "White cells in the urine",
+        "ms": "So many neutrophils cross into the urine that it can look cloudy. A test strip dipped in the urine changes colour, which tells the doctor there is an infection.",
+        "hs": "Neutrophils cross the bladder lining into the urine, where they swallow bacteria. White cells in the urine are called pyuria. A dipstick test detects an enzyme from them and nitrite, which bacteria like E. coli make from nitrate in the urine if it stays in the bladder for a few hours. In a woman under 65 with typical symptoms, the diagnosis is often made from the symptoms alone.",
+        "college": "Pyuria (above about 10 white cells per µL) is a sensitive marker of urinary infection. Dipstick leukocyte esterase detects neutrophil esterases; nitrite is produced by nitrate reductase of Enterobacterales and needs about four hours of bladder dwell time, so it is often negative in frequent voiders. UK guidance (NICE NG109 and the UKHSA guide) uses symptoms in women under 65 and urine culture in men, pregnancy, older people and treatment failure.",
+        "phd": "In women with typical symptoms, a negative dipstick lowers but does not exclude infection, which is why UK guidance advises against dipstick-only decisions; in people over 65, asymptomatic bacteriuria and pyuria are common and should not be treated. Key sources: UKHSA, Diagnosis of urinary tract infections (2020 update); NICE NG109 (2018)."
+      },
+      "utiFlush": {
+        "name": "Washed out",
+        "ms": "Every time you pee, bacteria, shed cells and neutrophils are washed out. With a few days of antibiotics, or sometimes on its own, the infection clears.",
+        "hs": "Urine flow is one of the bladder’s main defences: each void flushes out bacteria and the shed cells holding them. In women, cystitis often gets better on its own within a week, but a short course of an antibiotic clears it faster. In the UK it is usually three days of nitrofurantoin or pivmecillinam for a woman, and seven days for a man or in pregnancy.",
+        "college": "Voiding removes most bacteria, and the bladder empties to a small residual volume; incomplete emptying (prostatic enlargement, neurogenic bladder, stones, catheters) predisposes to infection. In women with lower UTI, NICE NG109 recommends nitrofurantoin (if eGFR ≥ 45 mL/min/1.73 m²) or pivmecillinam for 3 days, with a back-up prescription an option; men and pregnant women get 7 days.",
+        "phd": "Placebo arms of trials suggest about a quarter to a half of women with uncomplicated cystitis improve within a week without antibiotics, at the cost of slower relief and a small risk of pyelonephritis (Falagas et al. 2009). Ibuprofen alone reduced antibiotic use but led to more pyelonephritis than fosfomycin (Gágyor et al. 2015, BMJ). Key sources: NICE NG109 (2018); Gágyor et al. 2015 (BMJ)."
+      },
+      "utiNoMemory": {
+        "name": "Little remembered",
+        "ms": "This time the body doesn’t keep a strong memory of the germ. Bladder infections can come back, and about one woman in four gets another within six months.",
+        "hs": "Unlike flu or a splinter, a bladder infection leaves little lasting immunity. The infection stays on the surface, the bladder makes little antibody, and the gut keeps supplying new bacteria. About a quarter of women have another infection within six months. Drinking enough and not holding urine for long may help; women with frequent infections can be offered vaginal oestrogen after the menopause, or a preventive antibiotic.",
+        "college": "Cystitis induces only a weak, short-lived antibody response, in part because the bladder favours a tissue-repair response and IL-10, which limits adaptive immunity. Recurrence (about 25% within 6 months) may be reinfection from the gut or relapse from intracellular reservoirs. Prophylaxis options in NICE NG112 include methenamine hippurate, vaginal oestrogen after the menopause and low-dose antibiotics.",
+        "phd": "In mice, cystitis-induced IL-10 and mast cell-driven suppression limit antibody responses (Chan et al. 2013), and bladder-resident memory T cells form but protect poorly. Methenamine hippurate was non-inferior to antibiotic prophylaxis in the ALTAR trial (Harding et al. 2022, BMJ). Key sources: Foxman 2014 (Infect Dis Clin North Am); NICE NG112 (2018); Harding et al. 2022 (BMJ)."
+      },
+      "thorn": {
+        "name": "A thorn carries spores in",
+        "ms": "A rose thorn pricks your hand while you are gardening. It pushes a little soil deep into the skin, and in the soil are tiny, tough sleeping forms of the tetanus germ called spores.",
+        "hs": "The tetanus germ, Clostridium tetani, lives in soil and animal dung as spores: tough, dormant forms that survive heat, drying and disinfectants for years. A small, deep wound from a thorn, nail or splinter is the classic way in, and the wound can be so small it is forgotten.",
+        "college": "Clostridium tetani is a Gram-positive, strictly anaerobic, spore-forming bacillus found worldwide in soil. Tetanus-prone wounds are deep puncture wounds, wounds with soil or manure, devitalised tissue or a foreign body, burns and compound fractures, and wounds left untreated for more than six hours. In about a fifth of cases no wound is found.",
+        "phd": "Spores resist boiling and many disinfectants because of their dehydrated core, dipicolinic acid and protective coat; they are destroyed by autoclaving. Global tetanus deaths have fallen steeply with immunisation, maternal and neonatal tetanus most of all, and in the UK cases are now rare, mostly in older adults never fully vaccinated and in people who inject drugs. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017."
+      },
+      "germinate": {
+        "name": "Spores wake and make toxin",
+        "ms": "Deep in the wound there is no air. The spores wake up, turn into bacteria and start making a poison called tetanus toxin. It is one of the strongest poisons in the world.",
+        "hs": "In a deep wound with dead tissue there is very little oxygen, which is what tetanus bacteria need. The spores germinate, the bacteria multiply a little, and they release tetanus toxin. The bacteria themselves stay in the wound and do little harm; it is the toxin that makes people ill.",
+        "college": "Germination needs a low oxidation–reduction potential, found in necrotic or foreign-body-containing tissue. The bacteria release tetanospasmin, a 150 kDa zinc metalloprotease encoded on a plasmid, made of a heavy chain (binding and translocation) and a light chain (the protease). The estimated lethal dose for humans is about 2.5 ng per kg body weight. Incubation is 3–21 days, usually about 8, and shorter incubation means more severe disease.",
+        "phd": "The heavy chain binds polysialogangliosides and nidogens at the neuromuscular junction. Because the lethal dose is so small, the amount of toxin made in clinical tetanus is far below what is needed to induce antibodies, so recovery from tetanus does not confer immunity and survivors must be vaccinated. Key sources: UK Green Book chapter 30 (Tetanus); Yen and Thwaites 2019 (Lancet)."
+      },
+      "antitoxinReady": {
+        "name": "Antitoxin already waiting",
+        "ms": "Because you had your tetanus jabs as a child, antibodies against the toxin are already in your blood and in the fluid around the wound. They grab the toxin as soon as it is made.",
+        "hs": "Tetanus vaccine is toxoid: tetanus toxin made harmless with formaldehyde. It teaches the immune system to make antibodies (antitoxin) against the real toxin without causing disease. In the UK five doses, three as a baby, one before school and one as a teenager, are thought to protect for life, and the antibodies stay in the blood and leak into the tissue fluid around any wound.",
+        "college": "Toxoid induces IgG antitoxin, which neutralises tetanospasmin by blocking its binding to nerve terminals. A serum level of 0.01 IU/mL is usually taken as protective. The UK schedule gives three primary doses at 8, 12 and 16 weeks, a preschool booster and a teenage booster. IgG distributes into interstitial fluid, so antitoxin meets the toxin in the wound before it can be taken up.",
+        "phd": "Antitoxin can only neutralise toxin outside neurons: once internalised, the toxin is beyond reach. Tetanus antitoxin titres decay with a half-life of about 11 years (Amanna, Carlson and Slifka 2007), and the 0.01 IU/mL threshold comes from animal protection data, so boosters are given where protection may have lapsed. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017; Amanna, Carlson and Slifka 2007 (NEJM)."
+      },
+      "toxinBlocked": {
+        "name": "The toxin never reaches a nerve",
+        "ms": "Without the antibodies, the toxin would creep up the nerves into the spinal cord and make muscles lock tight. With them, it is caught in the wound. That is why there is no ‘first meeting’ version of this ride: tetanus is too dangerous to meet without a vaccine.",
+        "hs": "Unvaccinated, the toxin would enter the endings of the nerves that work the muscles, travel up them to the spinal cord over days, and block the nerve cells that tell muscles to relax. Muscles would stiffen and spasm: lockjaw first, then the back and breathing muscles. Even with intensive care, tetanus still kills about one in ten. And surviving it leaves no immunity, because the amount of toxin is too small to teach the immune system. Here, the antitoxin has already bound it, so none gets in.",
+        "college": "Untreated, tetanospasmin enters motor nerve terminals, is carried by retrograde axonal transport to the spinal cord and brainstem, and crosses into inhibitory interneurons, where its light chain cleaves synaptobrevin (VAMP2) and blocks release of glycine and GABA. Disinhibited motor neurons fire, giving rigidity, trismus, opisthotonus and spasms, with autonomic instability. Treatment is wound care, human tetanus immunoglobulin, metronidazole, sedation and ventilation; case fatality with intensive care is roughly 10–20%.",
+        "phd": "Schiavo et al. (1992, Nature) showed that tetanus and botulinum B toxins cleave synaptobrevin; the difference between the spastic tetanus and flaccid botulism lies in the toxins’ trafficking, tetanus toxin being sorted to retrograde carriers and released at the spinal cord. Key sources: Schiavo et al. 1992 (Nature); Yen and Thwaites 2019 (Lancet); UK Green Book chapter 30 (Tetanus)."
+      },
+      "tetanusMemory": {
+        "name": "Memory, and no booster needed",
+        "ms": "The wound heals and nothing else happens. Memory cells from your jabs are still there, so you don’t even need another jab for this wound.",
+        "hs": "Neutrophils clean up the wound and its bacteria, and the antitoxin and memory B cells from the vaccine remain. In the UK, someone who has had all five doses doesn’t need another for a wound like this, though the wound should still be cleaned well. Someone not fully vaccinated would be given a dose, and for a high-risk wound tetanus immunoglobulin as well.",
+        "college": "Memory B cells from the vaccine series persist for decades and respond to a booster within days. UK Green Book guidance: for a tetanus-prone wound in someone fully immunised (five doses) no further vaccine is needed, with human tetanus immunoglobulin only for high-risk wounds; if incompletely immunised or the status is unknown, a dose of vaccine is given and immunoglobulin for tetanus-prone wounds. Other countries give a booster if the last dose was more than 5–10 years ago.",
+        "phd": "Antitoxin persistence after a complete primary series and boosters supports lifelong protection in most people, and population data from the UK show tetanus almost exclusively in people with incomplete or unknown vaccination. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017; Amanna, Carlson and Slifka 2007 (NEJM)."
       }
     }
   },
@@ -4841,6 +5060,507 @@ body.riding .main.story-folded .panel{ display:none; }
         "hs": "The platelets' α-granules released PDGF, TGF-β and VEGF, which bring in neutrophils and macrophages within a day, then fibroblasts and new vessels over the following days. Meanwhile plasminogen trapped in the clot is turned into plasmin by tissue plasminogen activator from the vessel wall, and the fibrin is digested from the inside over one to two weeks. Tranexamic acid blocks this step and is used to hold a clot in place in heavy bleeding.",
         "college": "Haemostasis, inflammation, proliferation and remodelling overlap: granulation tissue by days 3–5, re-epithelialisation of a small clean wound in a few days, and collagen remodelling for months, with the wound reaching only about 80% of the skin's original strength. Fibrinolysis is local: tPA from endothelium, with plasminogen and tPA both bound to fibrin, and α2-antiplasmin and PAI-1 keeping plasmin from working in the plasma. D-dimer is a cross-linked fibrin degradation product and so rises whenever a clot is being broken down.",
         "phd": "Platelets are not only haemostatic: granule release gives a defined sequence of growth factors, and platelet-poor animals heal more slowly, which is the rationale (still of uncertain benefit) for platelet-rich plasma. Fibrinolysis is regulated at the fibre surface, where plasmin generation is accelerated by the ternary fibrin–plasminogen–tPA complex, and clot architecture, the degree of cross-linking and retraction all change the rate at which the clot is removed."
+      }
+    }
+  },
+  "drug": {
+    "journeys": {
+      "propranolol": {
+        "name": "Propranolol: a tablet to the heart",
+        "group": "Cleared by the liver",
+        "blurb": "An 80 mg propranolol tablet, swallowed with water. It dissolves in the stomach, is absorbed in the small intestine and goes straight to the liver, which destroys about two-thirds of the dose before it ever reaches the rest of the body. The quarter that gets through blocks the heart’s β₁ receptors for some hours, slowing the heart in exercise, while every pass through the liver removes more.",
+        "effect": "Cleared by the liver: half gone every 3–4 hours, the metabolites out in the urine"
+      },
+      "digoxin": {
+        "name": "Digoxin: a tablet into muscle and out by the kidneys",
+        "group": "Cleared by the kidneys",
+        "blurb": "A 125 µg digoxin tablet. Most of it gets past the gut wall and the liver unchanged, then soaks slowly into muscle all over the body, which holds almost all of it. At the heart it blocks the sodium pump, so each beat is a little stronger and the AV node slows the ventricles. The kidneys filter and pump it out unchanged, so it lasts about a day and a half, and longer if the kidneys are weak.",
+        "effect": "Filtered out by the kidneys: half gone in about 40 hours"
+      }
+    },
+    "stops": {
+      "swallowTab": {
+        "name": "A tablet is swallowed",
+        "ms": "You swallow a tablet with a glass of water. It slides down the gullet into the stomach in a few seconds.",
+        "hs": "A tablet holds the drug mixed with fillers that help it fall apart once it is wet. Taking it with a full glass of water, sitting or standing, gets it into the stomach quickly; a tablet that sticks in the gullet can irritate it.",
+        "college": "Oral dosing is convenient but makes the drug pass two barriers before it reaches the circulation: the gut wall and the liver. The fraction of a dose that reaches the systemic circulation unchanged is its bioavailability (F), the product of the fraction absorbed, the fraction escaping the gut wall and the fraction escaping the liver.",
+        "phd": "F = fa × fg × fh. For a high-extraction drug, fh = 1 − EH, where hepatic extraction EH follows hepatic blood flow and intrinsic clearance (the well-stirred model; Wilkinson and Shand 1975). Key sources: Rowland and Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Goodman & Gilman’s (13th ed.), ch. 2."
+      },
+      "dissolve": {
+        "name": "Dissolving in the stomach",
+        "ms": "In the stomach the tablet breaks up and the medicine dissolves in the stomach juice. Very little gets into the blood here.",
+        "hs": "The tablet falls apart within minutes and the drug dissolves. The stomach has a small surface and a thick mucus layer, so it absorbs little: most drugs wait until the stomach empties them into the small intestine. A meal slows that emptying, so a drug taken with food usually starts to work later.",
+        "college": "Disintegration and dissolution precede absorption; gastric emptying sets the lag before absorption starts. Many drugs are weak bases (propranolol, pKa about 9.5) that are ionised in acid, which further limits gastric absorption. Food delays the peak but can raise bioavailability of high-extraction drugs, as propranolol’s rises with a meal.",
+        "phd": "Gastric emptying of liquids and dispersed tablets fasting follows the migrating motor complex, so the lag before absorption varies from minutes to an hour. Melander et al. (1977) showed that food raises propranolol’s bioavailability, probably through a transient rise in hepatic blood flow that lowers first-pass extraction. Key sources: Rowland and Tozer (4th ed.); Melander et al. 1977."
+      },
+      "absorbDrug": {
+        "name": "Absorbed in the small intestine",
+        "ms": "The dissolved medicine reaches the small intestine, whose huge folded lining soaks it up into the tiny blood vessels in the gut wall.",
+        "hs": "The small intestine has an enormous surface, so this is where almost all of a tablet is absorbed. Propranolol is a fat-loving drug that slips straight through the lining cells’ membranes, and almost all of it gets in.",
+        "college": "Lipophilic drugs cross the enterocyte by passive transcellular diffusion; the unionised fraction, the surface area and the transit time determine the rate. Over 90% of an oral propranolol dose is absorbed, and absorption from the tablet peaks in about one to two hours.",
+        "phd": "Absorption is often modelled as first order with a lag. In this site’s pharmacology page propranolol has an absorption rate constant of 1.2 per hour and a lag of 0.2 h, which with its clearance gives a peak in the blood about 1½–2 hours after the dose. Key sources: Rowland and Tozer (4th ed.); Shand and Rangno 1972."
+      },
+      "portalDrug": {
+        "name": "The portal vein to the liver",
+        "ms": "Blood from the gut does not go straight to the heart. It goes first to the liver, carrying the medicine with it.",
+        "hs": "All the blood from the stomach and intestines drains into the portal vein, which leads to the liver. The liver gets the first look at everything absorbed from the gut, food and drugs alike, before the rest of the body does.",
+        "college": "The portal vein delivers about three-quarters of the liver’s blood flow (about 1.1 of 1.5 L/min). An orally absorbed drug therefore passes the hepatocytes once before reaching the systemic circulation, which is the anatomical basis of first-pass metabolism. Drugs given under the tongue, through the skin or rectally partly avoid it.",
+        "phd": "Total hepatic blood flow is about 1.45 L/min (87 L/h) at rest, the value the pharmacology page uses; it rises after a meal and falls in exercise, heart failure and with propranolol itself. Key sources: Rowland and Tozer (4th ed.); Guyton and Hall (14th ed.), ch. 71."
+      },
+      "firstPass": {
+        "name": "First pass: the liver takes most",
+        "ms": "The liver cells grab most of the medicine and break it down. Only about one part in four gets through. That is why a propranolol tablet holds much more medicine than an injection would.",
+        "hs": "Liver cells hold enzymes (the cytochrome P450 family) that change drugs so they can be removed. Propranolol is taken up so eagerly that about 70% of what arrives, two-thirds of the dose, is destroyed on this first pass. Only about a quarter reaches the rest of the body, and that share varies a lot from person to person, which is one reason doses are adjusted to the effect.",
+        "college": "Propranolol is a high-extraction drug: its hepatic extraction ratio is about 0.7, so clearance is limited by liver blood flow and oral bioavailability is about 25% (range roughly 10–30%). It is metabolised mainly by CYP2D6, CYP1A2 and glucuronidation. One metabolite, 4-hydroxypropranolol, is itself a β-blocker. In cirrhosis, portosystemic shunting bypasses the hepatocytes and bioavailability can rise several-fold.",
+        "phd": "Shand and Rangno (1972) showed that much less propranolol reaches the circulation after an oral dose than after an intravenous one, and that oral bioavailability rises with dose as extraction saturates. In the well-stirred model with the pharmacology page’s numbers (intrinsic clearance about 200 L/h, hepatic blood flow 87 L/h) the extraction is 0.7. Key sources: Shand and Rangno 1972; Wilkinson and Shand 1975; Rowland and Tozer (4th ed.)."
+      },
+      "toHeart": {
+        "name": "Into the circulation",
+        "ms": "The medicine that got past the liver joins the blood going to the heart. In about a minute it has been carried all round the body.",
+        "hs": "From the liver the drug rides the hepatic veins to the heart, through the lungs and back to the heart, and then out through the arteries to every organ. One trip round the body takes about a minute, so the drug spreads everywhere quickly; what takes time is it leaving the blood and building up in the tissues.",
+        "college": "Mixing in the circulation is fast compared with absorption and elimination; distribution into tissues follows blood flow and the drug’s ability to cross membranes and bind to tissue. A two-compartment model separates a central volume (blood and well-perfused organs) from a peripheral one that fills and empties more slowly.",
+        "phd": "The pharmacology page models each drug with two compartments, first-order absorption and an effect site following the plasma’s unbound concentration with a rate constant ke0 (Sheiner et al. 1979). Key sources: Rowland and Tozer (4th ed.); Sheiner et al. 1979."
+      },
+      "bound": {
+        "name": "Carried, and spread out",
+        "ms": "In the blood most of the medicine rides stuck to proteins. Only the small part that is free can work. Because propranolol likes fat, a lot of it also soaks into the body’s tissues.",
+        "hs": "About nine-tenths of the propranolol in blood is bound to proteins and only the free tenth can reach receptors. It also leaves the blood and spreads into tissues, including the brain, which is why some people get tiredness or vivid dreams. So much goes into the tissues that the amount in a litre of blood is tiny compared with the dose.",
+        "college": "Propranolol is about 90% bound, to α₁-acid glycoprotein and albumin, and has a volume of distribution of about 4 L/kg (around 280 L in a 70 kg adult): far more than body water, because of tissue binding. Its lipophilicity lets it cross the blood–brain barrier, unlike atenolol. Plasma levels after 80 mg are tens of µg/L.",
+        "phd": "Volume of distribution reflects the ratio of tissue to plasma binding, V = Vp + Vt·fu/fut. For a high-extraction drug a fall in binding raises the unbound level after oral dosing but not after an intravenous one, a classic result of the well-stirred model. Key sources: Rowland and Tozer (4th ed.); Goodman & Gilman’s (13th ed.), ch. 2 and 12."
+      },
+      "beta1": {
+        "name": "Blocking the heart’s β₁ receptors",
+        "ms": "At the heart, the medicine sits in the places where adrenaline normally fits. Now adrenaline cannot speed the heart up so much, so the heart beats more slowly and calmly, especially during exercise.",
+        "hs": "Adrenaline and noradrenaline speed up the heart and make it beat harder by acting on β₁ receptors. Propranolol blocks them, so the heart rate in exercise or stress is lower and the heart uses less oxygen, which helps angina, some fast heart rhythms and the shaking of anxiety. It also blocks β₂ receptors in the airways, which is why it must not be given to people with asthma.",
+        "college": "Propranolol is a non-selective competitive β-antagonist. Blocking β₁ in the SA node, AV node and myocardium lowers heart rate, conduction and contractility, most noticeably when sympathetic drive is high; resting rate falls less. β₁ blockade in the kidney lowers renin release. In the pharmacology page’s model the exercise heart rate falls by up to about 30%.",
+        "phd": "The effect lags the plasma level by minutes, modelled with an effect compartment (ke0 about 1.2 per hour for propranolol), and follows an Emax curve. Non-selective blockade of β₂ can cause bronchospasm, and β-blockers blunt the tremor and tachycardia that warn of hypoglycaemia. Key sources: Goodman & Gilman’s (13th ed.), ch. 12; Sheiner et al. 1979."
+      },
+      "backToLiver": {
+        "name": "Back to the liver, again and again",
+        "ms": "The blood keeps carrying the medicine round, and every time it passes the liver, the liver removes more of it.",
+        "hs": "About a quarter of the heart’s output goes through the liver each minute, so the drug keeps coming back to it. Each time, the liver takes out most of what passes. The more blood that flows through the liver, the faster propranolol is removed.",
+        "college": "For a high-extraction drug, systemic clearance approaches hepatic blood flow (CL ≈ QH·EH), so it is flow-limited: anything that lowers liver blood flow, including heart failure and propranolol’s own fall in cardiac output, slows its clearance. For a low-extraction drug clearance depends instead on enzyme activity and the unbound fraction.",
+        "phd": "Propranolol reduces its own clearance by reducing hepatic blood flow, a feedback the pharmacology page leaves out. Enzyme inducers (rifampicin) and inhibitors (fluvoxamine, a CYP1A2 inhibitor) change its levels, although less after intravenous than after oral dosing. Key sources: Wilkinson and Shand 1975; Rowland and Tozer (4th ed.)."
+      },
+      "cleared": {
+        "name": "Broken down over hours",
+        "ms": "Over the next hours the liver keeps breaking the medicine down. Every few hours, half of what is left is gone, which is why propranolol is taken two or three times a day.",
+        "hs": "The time it takes for the amount in the blood to halve is the drug’s half-life. For propranolol it is about 3–4 hours, so after a day almost none is left, and tablets are taken two or three times a day (or as a slow-release capsule once a day). It takes about four or five half-lives for a drug taken regularly to reach a steady level.",
+        "college": "Half-life follows from clearance and volume: t½ = 0.693 × V / CL. With V about 280 L and CL about 60 L/h, propranolol’s half-life is 3–4 hours (quoted range 3–6 h). Metabolism makes the drug more water-soluble, mostly as glucuronides and naphthoxylactic acid, which the kidneys can excrete.",
+        "phd": "Because clearance and volume vary independently, half-life alone says little about a drug’s handling: a change in binding can change V and t½ without any change in the unbound steady-state level. Key sources: Rowland and Tozer (4th ed.); Goodman & Gilman’s (13th ed.), ch. 2."
+      },
+      "metabolitesOut": {
+        "name": "Out in the urine",
+        "ms": "The broken-down pieces are washed out of the blood by the kidneys and leave in the urine. Almost none of the original medicine comes out unchanged.",
+        "hs": "The liver’s products are water-soluble, so the kidneys can filter them and send them out in the urine. Less than 1% of a propranolol dose leaves the body unchanged; nearly all of it leaves as metabolites. So weak kidneys barely change propranolol’s levels, unlike digoxin’s.",
+        "college": "Over 90% of a propranolol dose appears in urine as metabolites, under 1% unchanged; renal impairment therefore barely changes its kinetics but can let metabolites accumulate. In the pharmacology page its renal clearance is only 0.05 L/h against a hepatic clearance near 60 L/h.",
+        "phd": "Glucuronide conjugates can be hydrolysed in the gut after biliary excretion and reabsorbed, a small enterohepatic loop. Key sources: Goodman & Gilman’s (13th ed.); Rowland and Tozer (4th ed.)."
+      },
+      "absorbDig": {
+        "name": "Absorbed, with a pump pushing back",
+        "ms": "Digoxin is soaked up in the small intestine too, though some of it is pushed back into the gut by tiny pumps in the lining.",
+        "hs": "About three-quarters of a digoxin tablet gets into the blood. The lining cells have a pump, P-glycoprotein, that throws some drugs back into the gut; digoxin is one of them. Some antibiotics and heart drugs block this pump, so digoxin levels can rise when they are started.",
+        "college": "Digoxin tablets have an oral bioavailability of about 70–80%. Absorption is limited by intestinal P-glycoprotein (ABCB1) efflux. Inhibitors such as clarithromycin, verapamil, amiodarone and quinidine raise digoxin levels, partly by blocking P-glycoprotein in the gut and the kidney tubule.",
+        "phd": "The pharmacology page gives digoxin a fraction absorbed of 0.8 and almost no hepatic extraction, so F is about 0.78. Gut bacteria (Eggerthella lenta) can reduce digoxin to inactive dihydrodigoxin in some people. Key sources: Goodman & Gilman’s (13th ed.), ch. 29; Rowland and Tozer (4th ed.)."
+      },
+      "littleFirstPass": {
+        "name": "Through the liver almost untouched",
+        "ms": "Unlike propranolol, digoxin passes through the liver almost untouched. Nearly all of what was absorbed gets through.",
+        "hs": "Digoxin is not a good target for the liver’s enzymes, so the liver removes very little of it on the first pass, or later. That is why the kidneys, not the liver, decide how long it stays in the body.",
+        "college": "Digoxin’s hepatic extraction is only a few per cent, so first-pass loss is negligible and its oral bioavailability is set by absorption. Hepatic and biliary clearance contribute about a third of its total clearance, more when the kidneys fail.",
+        "phd": "In the pharmacology page’s model the liver’s intrinsic clearance for digoxin is 2 L/h against a hepatic blood flow of 87 L/h, an extraction of about 2%; its renal clearance is 4.4 L/h. Key sources: Rowland and Tozer (4th ed.); Reuning, Sams and Notari 1973."
+      },
+      "toMuscle": {
+        "name": "Into muscle all over the body",
+        "ms": "The blood carries digoxin to every muscle. It slowly soaks in and sticks there.",
+        "hs": "Digoxin binds tightly to sodium pumps in muscle, and the body has a lot of muscle, so almost all of the digoxin ends up there rather than in the blood. The blood level falls for several hours after a dose as it soaks in.",
+        "college": "Digoxin binds Na⁺/K⁺-ATPase in skeletal muscle, giving it a volume of distribution of about 5–7 L/kg. Distribution takes 6–8 hours, so a blood level taken sooner after a dose overestimates the level at the heart; levels are measured at least 6 hours after a dose.",
+        "phd": "Reuning, Sams and Notari (1973) showed that digoxin’s effect follows the slowly equilibrating tissue compartment rather than plasma, which is why the effect lags the plasma peak by hours. The pharmacology page gives it a peripheral volume of 330 L and an effect-site ke0 of 0.25 per hour. Key sources: Reuning, Sams and Notari 1973; Rowland and Tozer (4th ed.)."
+      },
+      "muscleStore": {
+        "name": "A big store in the muscles",
+        "ms": "Hours later most of the digoxin is stored in the muscles. It leaks back into the blood slowly, which helps it last a long time.",
+        "hs": "Because so much sits in the muscles, a single dose takes days to leave, and taking it every day builds it up for about a week before the level steadies. Doctors sometimes give a bigger first dose (a loading dose) to fill the store faster.",
+        "college": "The large volume of distribution means a loading dose is needed for a rapid effect (about 0.75–1.5 mg in divided doses), after which a daily maintenance dose of 62.5–250 µg replaces what is cleared. Steady state takes about five half-lives, roughly a week with normal kidneys. Low muscle mass in older people shrinks the volume, so levels run higher for the same dose.",
+        "phd": "Hypokalaemia increases digoxin binding to the Na⁺/K⁺-ATPase and its toxicity; hyperkalaemia does the opposite and is a feature of severe digoxin poisoning, when digoxin-specific antibody fragments are given. Key sources: Goodman & Gilman’s (13th ed.), ch. 29; Rowland and Tozer (4th ed.)."
+      },
+      "naK": {
+        "name": "At the heart: blocking the sodium pump",
+        "ms": "At the heart, digoxin jams some of the heart cells’ sodium pumps. This leaves a bit more calcium in the cells, so each beat is a little stronger. It also slows the signal through the heart’s middle relay, which slows a racing, irregular heart.",
+        "hs": "Blocking the sodium pump lets sodium build up a little inside heart muscle cells. The cells then push out less calcium, so more calcium is stored and released with each beat, and the beat is stronger. Digoxin also boosts the vagus nerve’s effect on the AV node, the relay between the upper and lower chambers, which is how it slows the heart in atrial fibrillation. The useful and the toxic doses are close: too much causes nausea, yellow-tinged vision and dangerous rhythms.",
+        "college": "Inhibition of Na⁺/K⁺-ATPase raises intracellular Na⁺, which reduces Ca²⁺ extrusion by the Na⁺/Ca²⁺ exchanger, loading the sarcoplasmic reticulum and increasing contractility. Increased vagal tone and direct effects slow AV conduction and lengthen its refractory period, controlling the ventricular rate in atrial fibrillation. A level of about 0.5–1.0 µg/L is the usual target; toxicity rises above about 2 µg/L, sooner with low potassium.",
+        "phd": "A post hoc analysis of the DIG trial (Rathore et al. 2003) found lower mortality in men with heart failure at levels of 0.5–0.8 µg/L and higher mortality at 1.2 µg/L or more, which moved targets down. Calcium overload at toxic levels causes delayed afterdepolarisations and triggered arrhythmias. Key sources: Rathore et al. 2003; Goodman & Gilman’s (13th ed.), ch. 29."
+      },
+      "toKidney": {
+        "name": "To the kidneys",
+        "ms": "Digoxin slowly leaks back out of the muscles into the blood, and the blood carries it to the kidneys.",
+        "hs": "As the blood level falls, digoxin moves back from the muscles into the blood, and every minute about a fifth of the heart’s output passes through the kidneys, which remove it.",
+        "college": "Renal clearance accounts for about two-thirds of digoxin’s total clearance and is roughly proportional to creatinine clearance, so doses are reduced in kidney disease and in older people, and levels are checked when kidney function changes.",
+        "phd": "In the pharmacology page renal clearance scales linearly with GFR, from 4.4 L/h at a GFR of 100 mL/min. Key sources: Rowland and Tozer (4th ed.); Goodman & Gilman’s (13th ed.)."
+      },
+      "filteredDig": {
+        "name": "Filtered and pumped out unchanged",
+        "ms": "The kidneys filter digoxin out of the blood and send it out in the urine unchanged. It takes about a day and a half for half of it to go, and much longer if the kidneys are weak.",
+        "hs": "Digoxin is filtered at the glomerulus and also pumped into the urine by the tubule’s P-glycoprotein. Its half-life is about 36–48 hours with healthy kidneys and can stretch to four or five days in kidney failure, so it builds up dangerously if the dose is not cut. A short illness with vomiting and dehydration can tip someone into digoxin toxicity.",
+        "college": "About 70% of digoxin is excreted unchanged in urine by glomerular filtration and P-glycoprotein-mediated tubular secretion. With the pharmacology page’s total clearance of about 6.4 L/h and volume of about 390 L, t½ = 0.693 × 390 / 6.4 ≈ 42 h. Acute kidney injury, P-glycoprotein inhibitors and hypokalaemia are the common routes to toxicity.",
+        "phd": "Digoxin’s long half-life and narrow window make it a classic subject of therapeutic drug monitoring; levels are interpreted only at least 6 hours after the last dose and with the potassium and creatinine. Key sources: Rowland and Tozer (4th ed.); Rathore et al. 2003; Goodman & Gilman’s (13th ed.), ch. 29."
+      }
+    }
+  },
+  "redcell": {
+    "journeys": {
+      "old": {
+        "name": "An old red cell → bilirubin → out",
+        "group": "Blood & vessels",
+        "blurb": "A red cell that has carried oxygen for about 120 days, and has stiffened with age, is caught in the spleen’s slits and eaten. Its iron goes back to the marrow for new red cells, while its haem becomes yellow bilirubin, which the liver makes soluble and sends out in the bile. Gut bacteria turn it into the pigments that colour stool brown and urine yellow.",
+        "effect": "Recycled: the iron back to the marrow, the pigment out in stool and urine"
+      }
+    },
+    "stops": {
+      "oldCell": {
+        "name": "A red cell, 120 days old",
+        "ms": "This red cell has been carrying oxygen for about four months and has gone round the body more than 100,000 times. It has no nucleus, so it cannot repair itself, and now it is getting stiff and tired.",
+        "hs": "A red cell has no nucleus or mitochondria, so it cannot make new proteins to fix its membrane. Over its life of about 120 days its membrane loses little pieces, its enzymes run down and it becomes smaller, denser and stiffer. It also starts showing ‘eat me’ signals on its surface, while losing the ‘don’t eat me’ protein CD47.",
+        "college": "Senescent red cells lose membrane by vesiculation, increase in density and haemoglobin concentration, and become less deformable. Band 3 clusters and binds natural IgG antibodies and complement, phosphatidylserine appears on the outer leaflet, and CD47 falls: all are signals for removal. About 2 million red cells are made each second, and as many are removed.",
+        "phd": "Which signal dominates removal in vivo is still debated; labelled-cell studies show a narrow distribution of life spans around 115–120 days, consistent with removal by a senescence process rather than at random. Methods include ⁵¹Cr labelling and biotinylated red cells. Key sources: Guyton and Hall (14th ed.), ch. 33; Boron and Boulpaep (3rd ed.), ch. 18."
+      },
+      "slits": {
+        "name": "Stuck in the spleen’s slits",
+        "ms": "In the spleen, red cells have to squeeze through tiny gaps to get back into the blood. Young cells bend and slip through. Our old, stiff cell gets stuck.",
+        "hs": "In the spleen’s red pulp, blood flows slowly through a sponge of tissue and must squeeze through narrow slits in the walls of the sinuses to get back into the veins. The slits are much narrower than a red cell, so only a flexible cell can fold itself through. Old, stiff cells, and those misshapen by disease, are held back.",
+        "college": "The interendothelial slits of the splenic sinuses are about 0.25–1.2 µm wide, against a red cell diameter of about 8 µm; passage needs a surface-area-to-volume ratio and membrane deformability that senescent cells lack. The spleen’s slow open circulation, with low glucose and pH, adds metabolic stress. In hereditary spherocytosis the same test removes cells early.",
+        "phd": "Microfluidic and ex vivo perfused-spleen studies (Buffet and colleagues) showed that cells with a lowered surface-to-volume ratio are retained in proportion to their sphericity, which is the basis of the spleen page’s slit model. Key sources: Boron and Boulpaep (3rd ed.), ch. 18; Guyton and Hall (14th ed.), ch. 33."
+      },
+      "eaten": {
+        "name": "Eaten by a macrophage",
+        "ms": "A big cleaning cell called a macrophage swallows the stuck red cell whole and starts taking it apart.",
+        "hs": "Red pulp macrophages engulf the trapped cells. The protein part of haemoglobin, globin, is broken into amino acids to be reused. The haem rings, which hold the iron, are taken apart separately. The liver’s macrophages (Kupffer cells) and the bone marrow’s do the same job, but the spleen does much of it.",
+        "college": "Erythrophagocytosis is mainly by splenic red pulp macrophages, with Kupffer cells and marrow macrophages contributing. Each day about 6–7 g of haemoglobin is broken down. Free haemoglobin released by cells that burst in the blood (intravascular haemolysis) is instead bound by haptoglobin and haem by haemopexin, and taken up by macrophages and hepatocytes.",
+        "phd": "Red pulp macrophages depend on the transcription factor SPI-C, which haem itself induces, so haem from engulfed cells sustains the macrophage population that handles it. Key sources: Guyton and Hall (14th ed.), ch. 33 and 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "haemSplit": {
+        "name": "Haem split: green, then yellow",
+        "ms": "Inside the macrophage, the ring that holds the iron is cut open. It turns green and then yellow: the same colours a bruise goes through. The yellow stuff is called bilirubin.",
+        "hs": "The enzyme haem oxygenase cuts the haem ring, releasing its iron, a molecule of carbon monoxide and green biliverdin. A second enzyme turns biliverdin into yellow bilirubin. A bruise turns from purple to green to yellow because this is happening in the skin. The carbon monoxide is breathed out, which is why there is always a trace of it in your breath.",
+        "college": "Haem oxygenase-1 opens the porphyrin ring at the α-methene bridge, giving biliverdin IXα, Fe²⁺ and CO; biliverdin reductase reduces it to unconjugated bilirubin. About 250–350 mg (roughly 4 mg/kg) of bilirubin is made a day, about 80% from senescent red cells and the rest from ineffective erythropoiesis and other haem proteins.",
+        "phd": "Endogenous CO production from haem catabolism is the basis of breath CO measurement of haemolysis rates. Bilirubin is a potent antioxidant at low concentrations, which has been proposed to explain the lower cardiovascular risk associated with Gilbert’s syndrome. Key sources: Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "ironBack": {
+        "name": "The iron goes back to the marrow",
+        "ms": "The iron is precious, so it is not thrown away. It is carried by a protein in the blood back to the bone marrow and built into new red cells.",
+        "hs": "The macrophage pushes the iron out through a channel called ferroportin, and transferrin in the blood carries it to the marrow, where it goes into new haemoglobin. About 20–25 mg of iron is recycled this way each day, compared with only 1–2 mg absorbed from food. The liver’s hormone hepcidin can close ferroportin, which is why inflammation lowers the iron available and causes anaemia.",
+        "college": "Ferroportin exports Fe²⁺, which ceruloplasmin oxidises for loading onto transferrin; erythroblasts take up transferrin-bound iron through transferrin receptor 1. Hepcidin binds and degrades ferroportin, so high hepcidin (inflammation) traps iron in macrophages, the mechanism of anaemia of inflammation, while low hepcidin lets iron flood out (haemochromatosis).",
+        "phd": "Macrophage iron recycling supplies over 90% of the iron used for erythropoiesis each day. Erythroferrone from erythroblasts suppresses hepcidin after bleeding, releasing stored iron for new red cells. Key sources: Boron and Boulpaep (3rd ed.), ch. 18 and 46; Guyton and Hall (14th ed.), ch. 33."
+      },
+      "albuminRide": {
+        "name": "Bilirubin rides on albumin to the liver",
+        "ms": "The yellow bilirubin can’t dissolve in blood on its own, so it hitches a ride on a blood protein called albumin, and travels to the liver.",
+        "hs": "Fresh bilirubin does not dissolve in water, so it travels tightly bound to albumin. Because it is stuck to albumin it is not filtered by the kidneys. Some drugs can push it off albumin, which matters in newborn babies, whose free bilirubin can harm the brain.",
+        "college": "Unconjugated bilirubin is lipophilic and almost entirely albumin-bound, so it does not appear in urine: haemolytic jaundice is ‘acholuric’. From the spleen it travels in the splenic and portal veins directly to the liver. The normal serum total bilirubin is below about 21 µmol/L, mostly unconjugated.",
+        "phd": "Unbound bilirubin can cross the blood–brain barrier and cause kernicterus in newborns, whose red cell turnover is high and whose conjugating capacity is immature; sulphonamides and ceftriaxone displace it from albumin. Phototherapy turns it into water-soluble photoisomers (lumirubin) that can be excreted without conjugation. Key sources: Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "conjugate": {
+        "name": "The liver makes it soluble",
+        "ms": "Liver cells pull the bilirubin off the albumin and stick a sugar onto it. Now it dissolves in water and can be sent out of the body.",
+        "hs": "Liver cells take up bilirubin and attach glucuronic acid, a sugar-like molecule, to it with the enzyme UGT1A1. This conjugated bilirubin dissolves in water. About one person in fifteen has Gilbert’s syndrome, a harmlessly lazy UGT1A1, and their eyes may turn a little yellow when they fast or are ill.",
+        "college": "Hepatocytes take up bilirubin through OATP1B1 and OATP1B3, bind it to ligandin in the cytosol, and conjugate it in the endoplasmic reticulum with UDP-glucuronic acid via UGT1A1, mostly to the diglucuronide. Gilbert’s syndrome (reduced UGT1A1 transcription) gives a mild unconjugated rise; Crigler–Najjar syndrome (absent or very low activity) gives severe unconjugated jaundice from birth.",
+        "phd": "Gilbert’s syndrome is usually homozygosity for an extra TA repeat in the UGT1A1 promoter (UGT1A1*28), present in roughly 5–10% of Europeans; it also slows the glucuronidation of irinotecan, causing toxicity. Key sources: Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "bile": {
+        "name": "Pumped into the bile",
+        "ms": "The liver cells pump the dissolved bilirubin into tiny tubes that collect bile. Bile flows out of the liver towards the gallbladder.",
+        "hs": "Conjugated bilirubin is pumped out of the liver cell into the bile canaliculi, tiny channels between liver cells that join up into the bile ducts. This pumping is the slowest step, so when the liver is damaged conjugated bilirubin leaks back into the blood. It then appears in the urine and makes it dark.",
+        "college": "Canalicular excretion of conjugated bilirubin by MRP2 (ABCC2) is the rate-limiting step of bilirubin clearance. Its loss causes Dubin–Johnson syndrome. In hepatitis or bile duct obstruction, conjugated bilirubin refluxes into blood; being water-soluble, it is filtered and darkens the urine (bilirubinuria).",
+        "phd": "In cholestasis, part of the conjugated bilirubin binds covalently to albumin (δ-bilirubin), which has the half-life of albumin, so jaundice can outlast the obstruction by weeks. Key sources: Boron and Boulpaep (3rd ed.), ch. 46; Guyton and Hall (14th ed.), ch. 71."
+      },
+      "gallbladder": {
+        "name": "Waiting in the gallbladder",
+        "ms": "Between meals, bile is stored in the gallbladder, a little bag under the liver, which squeezes water out of it so it gets stronger.",
+        "hs": "Between meals the sphincter at the end of the bile duct is closed, so bile backs up into the gallbladder. It holds about 30–50 mL and takes water and salt out of the bile, concentrating it up to about ten times. Too concentrated bile can form gallstones.",
+        "college": "The gallbladder absorbs Na⁺, Cl⁻ and water, concentrating bile 5–10-fold. Bilirubin precipitated with calcium forms black pigment stones, which are common in chronic haemolysis such as sickle cell disease and hereditary spherocytosis; most stones in Europe, though, are cholesterol stones.",
+        "phd": "Pigment gallstones in haemolytic disease arise because a greater bilirubin load raises the share of monoconjugated and unconjugated bilirubin in bile, which precipitates as calcium bilirubinate. Key sources: Boron and Boulpaep (3rd ed.), ch. 46; Guyton and Hall (14th ed.), ch. 71."
+      },
+      "toDuodenum": {
+        "name": "A meal squeezes it out",
+        "ms": "When you eat, a hormone tells the gallbladder to squeeze. Bile flows down the bile duct into the gut, where it helps digest fat, carrying the bilirubin with it.",
+        "hs": "Fat and protein arriving in the duodenum release the hormone CCK, which makes the gallbladder contract and the sphincter of Oddi relax. Bile pours into the duodenum, where its bile salts help digest fat. Bilirubin has no job there: it is simply being thrown out.",
+        "college": "Cholecystokinin from I cells contracts the gallbladder and relaxes the sphincter of Oddi; vagal input contributes. Conjugated bilirubin is not absorbed by the small intestine, so it travels on to the colon, whereas most bile salts are reabsorbed in the terminal ileum.",
+        "phd": "Because conjugated bilirubin is not reabsorbed in the small intestine, its enterohepatic cycling depends on bacterial deconjugation in the colon, unlike bile acids, which recirculate several times a day. Key sources: Boron and Boulpaep (3rd ed.), ch. 46; Guyton and Hall (14th ed.), ch. 71."
+      },
+      "smallIntBile": {
+        "name": "Down the small intestine",
+        "ms": "The bilirubin travels with the food through the long small intestine towards the large intestine.",
+        "hs": "The bilirubin passes along the small intestine for several hours without being absorbed. In a blocked bile duct none arrives at all, and the stool turns pale.",
+        "college": "Pale, putty-coloured stools with dark urine and itching indicate obstructive (posthepatic) jaundice, from gallstones or cancer of the pancreatic head, because no bilirubin reaches the gut.",
+        "phd": "Clay-coloured stools are an early sign of biliary atresia in infants, which is why stool colour cards are used in newborn screening in some countries; surgery before about 60 days of age gives the best outcome. Key sources: Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "urobilinogen": {
+        "name": "Gut bacteria change it",
+        "ms": "In the large intestine, bacteria snip the sugar off and change the bilirubin into a colourless substance called urobilinogen.",
+        "hs": "Bacteria in the colon remove the glucuronic acid and reduce bilirubin to urobilinogen, which has no colour. Newborn babies have few gut bacteria yet, so less of it is made, which is one reason their stools look different.",
+        "college": "Bacterial β-glucuronidases deconjugate bilirubin, and bacterial reduction gives urobilinogen. Broad-spectrum antibiotics, by killing these bacteria, reduce urobilinogen formation. A small fraction of deconjugated bilirubin is reabsorbed unchanged.",
+        "phd": "The bacterial enzyme that reduces bilirubin to urobilinogen, BilR, was identified only recently, mostly in Firmicutes, and is often missing in the gut microbiota of newborns and of adults with inflammatory bowel disease (Hall et al. 2024, Nature Microbiology). Key sources: Hall et al. 2024; Guyton and Hall (14th ed.), ch. 71."
+      },
+      "stercobilin": {
+        "name": "Brown stool",
+        "ms": "Most of the urobilinogen turns into a brown pigment called stercobilin. That is what makes poo brown.",
+        "hs": "Most urobilinogen is oxidised to stercobilin, the brown pigment of stool, and leaves the body a day or two after the meal that squeezed it out. All the bilirubin made in a day ends up as a few hundred milligrams of pigment.",
+        "college": "Urobilinogen in the colon is oxidised to stercobilin (and urobilin), giving stool its colour. Faecal stercobilin output rises in haemolysis, when more bilirubin is made, and falls to nothing in complete biliary obstruction.",
+        "phd": "Daily faecal urobilinoid output (about 50–250 mg) was used historically as an index of haemoglobin breakdown, though bacterial further degradation makes it an underestimate. Key sources: Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      },
+      "urobilin": {
+        "name": "Yellow urine",
+        "ms": "A little urobilinogen is soaked back into the blood. Most of that goes back to the liver, but some reaches the kidneys and leaves in the urine, helping to make it yellow.",
+        "hs": "About a tenth to a fifth of the urobilinogen is absorbed from the colon. The liver takes most of it back and returns it to the bile, but a few milligrams a day reach the kidneys. In the urine it turns into urobilin, a yellow pigment. Doctors test urine for urobilinogen: high in haemolysis, absent when the bile duct is blocked.",
+        "college": "About 10–20% of urobilinogen is reabsorbed and enters the portal blood; most is re-excreted in bile, and 1–4 mg a day appears in urine, where it oxidises to urobilin. Urine urobilinogen is raised in haemolysis and in liver disease that impairs its re-excretion, and absent in complete obstruction.",
+        "phd": "Identifying BilR (Hall et al. 2024) also named the bacterial step behind urobilin, long held to be the main yellow pigment of urine. Key sources: Hall et al. 2024 (Nature Microbiology); Guyton and Hall (14th ed.), ch. 71; Boron and Boulpaep (3rd ed.), ch. 46."
+      }
+    }
+  },
+  "light": {
+    "journeys": {
+      "photon": {
+        "name": "A photon → the visual cortex",
+        "group": "Seeing",
+        "blurb": "One photon from a lamp, followed into the eye: bent by the cornea and lens onto the fovea, it flips one molecule in one cone in a quadrillionth of a second. That starts a chemical cascade, the retina turns it into spikes, and the optic nerve carries them through the chiasm and the thalamus to the visual cortex at the back of the brain, about a tenth of a second after the light arrived.",
+        "effect": "Seen: the visual cortex answers about 100 ms after the light"
+      },
+      "pupil": {
+        "name": "Bright light → both pupils narrow",
+        "group": "Reflex",
+        "blurb": "A bright light shone into one eye. Special light-sensing ganglion cells, helped by the rods and cones, send the news not to the visual cortex but to the midbrain, which tells both pupils to narrow through the oculomotor nerve, in about a quarter of a second.",
+        "effect": "Both pupils narrow: the direct and the consensual reflex"
+      }
+    },
+    "stops": {
+      "lampPhoton": {
+        "name": "A photon leaves the lamp",
+        "ms": "Light is made of tiny packets of energy called photons. One leaves a lamp across the room and reaches your eye in a few billionths of a second.",
+        "hs": "Light travels at about 300,000 km a second, so it crosses a room in a few nanoseconds. A lamp sends out billions of billions of photons a second; your eye catches a tiny share of them. We follow just one.",
+        "college": "A photon of green light (about 530 nm) carries about 3.7 × 10⁻¹⁹ J. Visible light spans roughly 400–700 nm; shorter wavelengths are absorbed by the cornea and lens (which protects the retina from ultraviolet), and the water in the eye absorbs much of the infrared.",
+        "phd": "Hecht, Shlaer and Pirenne (1942) showed that a dark-adapted observer can detect a flash when only about 5–14 photons are absorbed by rods, each rod catching at most one, so a single rod responds to a single photon. Key sources: Hecht, Shlaer and Pirenne 1942; Kandel et al., Principles of Neural Science (6th ed.), ch. 22."
+      },
+      "cornea": {
+        "name": "The cornea bends it",
+        "ms": "The photon goes through the clear window at the front of the eye, the cornea. Its curved surface bends the light, and does most of the focusing.",
+        "hs": "The cornea is curved and clear, and because light slows down when it passes from air into the cornea, it bends. The cornea does about two-thirds of the eye’s focusing. That is why you can’t see clearly under water: water and cornea bend light almost equally, so the bending is lost.",
+        "college": "The air–cornea interface provides about 43 of the eye’s roughly 60 dioptres of refractive power, fixed; the lens adds about 20, and it can change. Astigmatism is mostly corneal curvature that differs between meridians. Refractive surgery reshapes the cornea for this reason.",
+        "phd": "In schematic eyes such as Gullstrand’s, the anterior corneal surface contributes about +48 D and the posterior surface about −6 D. Key sources: Atchison and Smith, Optics of the Human Eye (2000); Kandel et al. (6th ed.), ch. 22."
+      },
+      "pupilLens": {
+        "name": "Through the pupil and the lens",
+        "ms": "The photon passes through the black hole in the middle of the coloured iris, the pupil, and then through the lens, which fine-tunes the focus.",
+        "hs": "The iris changes the size of the pupil, from about 2 mm in bright light to about 8 mm in the dark, letting in more or less light. Behind it the lens changes shape to focus on near or far things. With age the lens stiffens, which is why people over about 45 need reading glasses.",
+        "college": "Ciliary muscle contraction relaxes the zonules and lets the lens round up for near vision (accommodation), adding up to about 10 D in a child and falling to near zero by the mid-50s (presbyopia). A smaller pupil also increases depth of focus and reduces aberrations.",
+        "phd": "Pupil diameter as a function of luminance, field size and age is captured by unified formulas such as Watson and Yellott’s (2012). Key sources: Atchison and Smith (2000); Watson and Yellott 2012; Kandel et al. (6th ed.), ch. 22."
+      },
+      "retinaFovea": {
+        "name": "Onto the fovea",
+        "ms": "The photon crosses the clear jelly inside the eye and lands on the retina at the back, right in the fovea: the small spot where you see sharpest.",
+        "hs": "The retina is a thin sheet of nerve tissue lining the back of the eye. Oddly, light has to pass through its layers of nerve cells before reaching the light-sensitive cells at the back. In the fovea those layers are pushed aside, and there are only cones, packed tightly, which is why we look straight at things to see them clearly.",
+        "college": "The fovea, about 1.5 mm across with its rod-free centre about 0.3 mm, contains the highest density of cones (up to about 200,000 per mm²). The human retina has about 92 million rods and 4.6 million cones (Curcio et al. 1990). Müller glia act as light guides through the inner retina.",
+        "phd": "Cone density falls more than tenfold within a few degrees of the fovea, which, with the convergence onto ganglion cells, sets the steep fall of acuity with eccentricity (Anstis 1974). Key sources: Curcio et al. 1990; Franze et al. 2007; Kandel et al. (6th ed.), ch. 22."
+      },
+      "isomerise": {
+        "name": "One molecule flips",
+        "ms": "In a cone, the photon is caught by a light-catching molecule called an opsin. The tiny part of it called retinal snaps into a new shape. That is the moment light turns into a signal.",
+        "hs": "Each cone is packed with opsin, a protein holding a molecule of retinal, made from vitamin A. When retinal absorbs a photon it straightens from a bent shape (11-cis) to a straight one (all-trans) in about 200 femtoseconds, one of the fastest reactions in nature. This changes the shape of the opsin and switches it on. Vitamin A deficiency causes night blindness because there isn’t enough retinal.",
+        "college": "Photoisomerisation of 11-cis-retinal to all-trans-retinal has a quantum efficiency of about 0.67 and converts the opsin to its active state (metarhodopsin II in rods). The three cone opsins peak near 420, 530 and 560 nm; colour comes from comparing their signals, not from any one cone.",
+        "phd": "The isomerisation occurs in about 200 fs through a conical intersection, making it one of the fastest photochemical reactions known. All-trans-retinal is recycled to 11-cis by the retinal pigment epithelium (with RPE65) or, for cones, partly by Müller cells. Key sources: Lamb and Pugh 1992; Kandel et al. (6th ed.), ch. 22."
+      },
+      "cascade": {
+        "name": "The cascade: the cell goes quiet",
+        "ms": "The switched-on opsin starts a chain reaction inside the cone. Tiny channels in its membrane close, and the cone actually becomes less active when light hits it.",
+        "hs": "In the dark, channels in a photoreceptor’s membrane stay open and let sodium leak in, so the cell steadily releases its transmitter, glutamate. The active opsin switches on a G protein, transducin, which switches on an enzyme that breaks down cGMP, the molecule holding the channels open. The channels close, the cell becomes more negative inside and releases less glutamate. Each step multiplies the signal.",
+        "college": "Activated opsin catalyses GTP exchange on many transducins; transducin-α activates PDE6, which hydrolyses cGMP; cGMP-gated cation channels close, the dark current falls and the photoreceptor hyperpolarises in a graded way. Cones respond faster and recover faster than rods but are less sensitive; a cone’s response to a flash peaks within tens of milliseconds.",
+        "phd": "Lamb and Pugh (1992) described the activation steps quantitatively, giving a response rising with the square of time early on. Recovery needs rhodopsin kinase, arrestin and RGS9 acceleration of transducin’s GTPase, and Ca²⁺ feedback through guanylate cyclase-activating proteins. Key sources: Lamb and Pugh 1992; Kandel et al. (6th ed.), ch. 22."
+      },
+      "bipolar": {
+        "name": "Bipolar cells pass it on",
+        "ms": "The cone talks to bipolar cells. Some of them get excited when light comes on, others when it goes off.",
+        "hs": "Bipolar cells sit between the photoreceptors and the ganglion cells. Because the cone releases less glutamate in light, ‘ON’ bipolar cells, which are switched off by glutamate, become more active, while ‘OFF’ bipolar cells become less active. Like photoreceptors, they work with graded voltage changes, not spikes.",
+        "college": "ON bipolars express mGluR6, which closes TRPM1 channels via G₀; less glutamate opens them and depolarises the cell. OFF bipolars use ionotropic AMPA and kainate receptors. Horizontal cells feed back onto photoreceptor terminals, creating centre–surround receptive fields. In the fovea a midget pathway links one cone to one bipolar and one ganglion cell.",
+        "phd": "Loss of mGluR6 or TRPM1 abolishes the ON pathway and causes complete congenital stationary night blindness, with a ‘negative’ ERG lacking the b-wave. Key sources: Kandel et al. (6th ed.), ch. 22; Purves et al., Neuroscience."
+      },
+      "ganglion": {
+        "name": "The first spikes",
+        "ms": "Ganglion cells collect the signals and turn them into electrical spikes, the language the brain understands. Their long fibres gather at the back of the eye and leave as the optic nerve.",
+        "hs": "Retinal ganglion cells are the only retinal cells that send signals out of the eye, and the first to fire action potentials. Their axons, about a million in each eye, run across the retina to the optic disc, where they leave as the optic nerve. The disc has no photoreceptors, which is the blind spot.",
+        "college": "There are about 20 types of ganglion cell, including midget (fine detail, colour), parasol (motion, contrast) and intrinsically photosensitive cells. Each human optic nerve carries roughly 1–1.2 million axons, which are unmyelinated in the retina and become myelinated behind the eye.",
+        "phd": "Ganglion cell loss in glaucoma precedes detectable field loss: Quigley et al. (1989) found that a quarter to a half of the cells may be lost before standard perimetry shows a defect. Key sources: Kandel et al. (6th ed.), ch. 22; Quigley et al. 1989."
+      },
+      "opticNerve": {
+        "name": "Along the optic nerve",
+        "ms": "The signal speeds along the optic nerve, from the back of the eye towards the middle of the brain.",
+        "hs": "The optic nerve runs about 5 cm from the back of the eye to the optic chiasm, just in front of the pituitary gland. It is really part of the brain, wrapped in the same membranes, which is why raised pressure in the skull makes the optic disc swell.",
+        "college": "The optic nerve is a central white-matter tract myelinated by oligodendrocytes, which is why it is involved in multiple sclerosis (optic neuritis) and does not regenerate. Conduction velocities are a few to about 20 m/s.",
+        "phd": "Delayed visual evoked potentials after optic neuritis reflect demyelination and can persist after acuity recovers. Key sources: Kandel et al. (6th ed.), ch. 22–23; Purves et al., Neuroscience."
+      },
+      "chiasm": {
+        "name": "Half of the fibres cross",
+        "ms": "Where the two optic nerves meet, at the chiasm, about half of the fibres cross over to the other side. That way each side of the brain sees the opposite half of the world.",
+        "hs": "Fibres from the nasal half of each retina (the half nearest the nose) cross at the chiasm; fibres from the outer half stay on the same side. So everything you see to your left ends up in the right side of the brain, and the other way round. A pituitary tumour pressing on the chiasm from below damages the crossing fibres first, and the person loses the outer half of the field in both eyes.",
+        "college": "About 53% of the fibres in humans cross. Lesions give characteristic field defects: optic nerve, one eye; chiasm, bitemporal hemianopia; optic tract or radiation, homonymous hemianopia. The degree of crossing matches the overlap of the two eyes’ fields, needed for stereopsis.",
+        "phd": "The crossing is set during development by guidance cues at the midline (ephrin-B2 repelling uncrossed EphB1-positive axons); in albinism, lack of melanin in the retinal pigment epithelium increases crossing, which disrupts binocular vision. Key sources: Kandel et al. (6th ed.), ch. 23; Purves et al., Neuroscience."
+      },
+      "lgn": {
+        "name": "A relay in the thalamus",
+        "ms": "The signal reaches a relay station in the middle of the brain, the thalamus, and is passed on to the cortex.",
+        "hs": "Most fibres end in the lateral geniculate nucleus (LGN) of the thalamus. Its six layers keep the two eyes and the different kinds of ganglion cell apart. The LGN is not just a relay: most of its input actually comes back from the cortex and the brainstem, which lets attention and alertness turn the signal up or down.",
+        "college": "The LGN has magnocellular layers (1–2), parvocellular layers (3–6) and koniocellular cells between them, each with ipsilateral or contralateral eye input. Only about 10% of synapses onto relay cells are retinal; the rest are corticothalamic, brainstem and local inhibitory inputs.",
+        "phd": "Thalamic relay cells switch between tonic and burst firing with membrane potential, through T-type Ca²⁺ channels, so the same retinal input is passed on differently in drowsiness and alertness. Key sources: Kandel et al. (6th ed.), ch. 23; Purves et al., Neuroscience."
+      },
+      "radiation": {
+        "name": "The optic radiation",
+        "ms": "From the thalamus, a broad fan of fibres sweeps back through the brain to the very back of the head.",
+        "hs": "The optic radiation carries the signal from the LGN to the occipital lobe. Part of it loops forward through the temporal lobe (Meyer’s loop), so a stroke or surgery there can cut out the upper corner of vision on the other side.",
+        "college": "Fibres for the upper visual field run through Meyer’s loop in the temporal lobe and those for the lower field through the parietal lobe, so temporal lesions give a contralateral upper quadrantanopia (‘pie in the sky’), and parietal lesions a lower one.",
+        "phd": "Meyer’s loop reaches to within about 3–5 cm of the temporal pole, with considerable variation between people, which is why tractography is used before temporal lobe epilepsy surgery. Key sources: Kandel et al. (6th ed.), ch. 23; Purves et al., Neuroscience."
+      },
+      "v1": {
+        "name": "The visual cortex",
+        "ms": "The signal arrives in the visual cortex at the back of the brain. Here, and in the areas beyond it, the brain builds up edges, colours, shapes and movement into what you see.",
+        "hs": "The primary visual cortex (V1) is in the occipital lobe at the back of the head. Its cells respond best to edges at particular angles, a discovery by Hubel and Wiesel. A large share of V1 deals with the small fovea. From V1, information flows forward to areas for recognising objects and faces and for seeing where things are and how they move. A recording of the brain’s response to a flash shows the first wave about 100 milliseconds after the light.",
+        "college": "V1 (striate cortex) lies along the calcarine sulcus, with the fovea represented at the occipital pole. Its neurons are tuned for orientation, spatial frequency, direction, binocular disparity and colour, arranged in columns and ocular dominance bands. The ventral stream (to the temporal lobe) serves recognition, the dorsal stream (to the parietal lobe) location and action.",
+        "phd": "The pattern-reversal visual evoked potential peaks at about 100 ms (P100); delays indicate demyelination. Cortical magnification is roughly inversely proportional to eccentricity, so the central few degrees occupy a large fraction of V1. Key sources: Kandel et al. (6th ed.), ch. 24–25; Purves et al., Neuroscience."
+      },
+      "ipRGC": {
+        "name": "Light-sensing ganglion cells",
+        "ms": "A few special cells in the retina can sense light themselves. They don’t help you see shapes; they measure how bright it is.",
+        "hs": "A few thousand of the eye’s million or so ganglion cells contain their own light-catching pigment, melanopsin. They also get input from rods and cones. They report overall brightness to the parts of the brain that set the body clock and control the pupil, rather than to the visual cortex.",
+        "college": "Intrinsically photosensitive retinal ganglion cells (ipRGCs) express melanopsin (peak about 480 nm) and project to the suprachiasmatic nucleus and the olivary pretectal nucleus. Their intrinsic response is slow and sustained, while rod and cone input drives the fast onset of the pupil reflex.",
+        "phd": "Berson, Dunn and Takao (2002) and Hattar et al. (2002) showed that these cells are directly photosensitive; mice lacking rods and cones keep a pupil reflex at high light levels through melanopsin. Key sources: Berson, Dunn and Takao 2002; Hattar et al. 2002."
+      },
+      "toPretectum": {
+        "name": "To the midbrain, not the cortex",
+        "ms": "This signal takes a short cut: it leaves the optic tract before the thalamus and goes to the midbrain.",
+        "hs": "Fibres for the pupil reflex travel in the optic nerve and tract like the others, but branch off to the pretectal area of the midbrain. Because the reflex skips the visual cortex, it works even when someone is unconscious, and doctors check it in head injuries.",
+        "college": "Pupillary afferents leave the optic tract before the LGN and synapse in the olivary pretectal nucleus, which projects to both Edinger–Westphal nuclei. A relative afferent pupillary defect (the swinging-flashlight test) reveals a lesion of one optic nerve.",
+        "phd": "The pupil’s response to a flash has a latency of about 200–250 ms, longer in dim light, and is used to measure afferent function in optic nerve disease. Key sources: Kandel et al. (6th ed.), ch. 22; Purves et al., Neuroscience."
+      },
+      "ewNucleus": {
+        "name": "Both sides are told",
+        "ms": "The midbrain sends the message to both sides at once, so both pupils will narrow, even if the light shines into only one eye.",
+        "hs": "Each pretectal area connects to the Edinger–Westphal nuclei on both sides. That is why light in one eye narrows both pupils: the direct reflex in the lit eye and the consensual reflex in the other.",
+        "college": "The bilateral projection gives the consensual response. An optic nerve lesion abolishes both direct and consensual responses to light in the affected eye, while an oculomotor nerve lesion abolishes constriction of that pupil whichever eye is lit.",
+        "phd": "In Argyll Robertson pupils (neurosyphilis) the light reflex is lost but the near response preserved, attributed to a lesion of the pretectal pathway sparing the more ventral accommodation fibres. Key sources: Kandel et al. (6th ed.); Purves et al., Neuroscience."
+      },
+      "oculomotor": {
+        "name": "Along the oculomotor nerve",
+        "ms": "The command travels out from the brainstem along a nerve back towards the eye.",
+        "hs": "Parasympathetic fibres from the Edinger–Westphal nucleus run in the oculomotor nerve (cranial nerve III) to the back of the orbit. They lie on the outside of the nerve, so pressure on it, as from a bleed or swollen brain, enlarges the pupil early: a warning sign doctors look for.",
+        "college": "The preganglionic fibres run superficially on the oculomotor nerve, which explains why compressive lesions (posterior communicating artery aneurysm, uncal herniation) cause a fixed dilated pupil, while diabetic microvascular palsies often spare the pupil.",
+        "phd": "A ‘blown’ pupil with ptosis and a down-and-out eye after head injury signals transtentorial herniation and needs urgent imaging and decompression. Key sources: Kandel et al. (6th ed.); Purves et al., Neuroscience."
+      },
+      "ciliaryGanglion": {
+        "name": "The ciliary ganglion",
+        "ms": "Behind the eye, the signal is passed to a second nerve cell in a small knot of nerve cells.",
+        "hs": "The fibres end in the ciliary ganglion behind the eyeball, where they release acetylcholine onto the next neurons. Short ciliary nerves then carry the signal into the eye.",
+        "college": "The ciliary ganglion’s postganglionic neurons send short ciliary nerves to the sphincter pupillae and ciliary muscle. Damage to the ganglion (Adie’s tonic pupil) gives a large pupil that reacts poorly to light but slowly to near effort.",
+        "phd": "In Adie’s pupil, aberrant regeneration of fibres meant for the ciliary muscle to the sphincter explains the light–near dissociation, and denervation supersensitivity lets dilute pilocarpine (about 0.1%) constrict it. Key sources: Kandel et al. (6th ed.); Purves et al., Neuroscience."
+      },
+      "sphincter": {
+        "name": "The pupil narrows",
+        "ms": "A ring of muscle in the iris tightens, and the pupil gets smaller. Less light gets in, which protects the retina and sharpens the picture.",
+        "hs": "Acetylcholine makes the circular sphincter muscle of the iris contract, and the pupil narrows within about a second. Eye drops that block acetylcholine (as used for eye examinations) stop this and leave the pupil wide; opioids make pupils very small.",
+        "college": "The sphincter pupillae is smooth muscle acting through muscarinic M3 receptors; the dilator pupillae is driven by sympathetic α₁ receptors. Tropicamide and atropine block constriction; pilocarpine causes it. Horner’s syndrome (loss of sympathetic supply) gives a small pupil with ptosis.",
+        "phd": "Constriction reaches its maximum about 0.5–1 s after the flash and partly redilates under sustained light, the redilation slowed by melanopsin’s sustained drive: the post-illumination pupil response used to test ipRGC function. Key sources: Kandel et al. (6th ed.); Hattar et al. 2002."
+      }
+    }
+  },
+  "sound": {
+    "journeys": {
+      "voice": {
+        "name": "A spoken word → the auditory cortex",
+        "group": "Hearing",
+        "blurb": "A friend says your name from a metre away. The pressure wave reaches your right ear in 3 ms, the eardrum and three tiny bones push it into the fluid of the cochlea, and a travelling wave peaks at the place tuned to its pitch. Hair cells there turn the movement into nerve signals, which climb through the brainstem, where the two ears are compared, to the auditory cortex on the opposite side.",
+        "effect": "Heard: the auditory cortex answers within tens of milliseconds"
+      }
+    },
+    "stops": {
+      "soundWave": {
+        "name": "A pressure wave in the air",
+        "ms": "When your friend speaks, their voice pushes the air in waves of slightly higher and lower pressure. The waves spread out and reach your ear in about three thousandths of a second.",
+        "hs": "Sound is a pressure wave: the air molecules themselves only jiggle back and forth, but the wave travels at about 343 m/s. Speech mostly carries energy from about 250 to 4,000 Hz. Ordinary speech is about 60 dB, a pressure change of only a few hundredths of a pascal on top of the atmosphere’s 100,000.",
+        "college": "Sound pressure level in dB = 20 log₁₀(p/20 µPa); 60 dB is 20 mPa, a millionth of atmospheric pressure. The ear’s dynamic range is about 120 dB, a millionfold in pressure. Each doubling of distance from a small source lowers the level by about 6 dB.",
+        "phd": "The threshold of hearing near 1–4 kHz corresponds to eardrum displacements smaller than the diameter of a hydrogen atom, close to the limit set by the thermal noise of the air molecules. Key sources: Kandel et al., Principles of Neural Science (6th ed.), ch. 26; Purves et al., Neuroscience."
+      },
+      "pinna": {
+        "name": "The outer ear gathers it",
+        "ms": "The outer ear catches the sound and funnels it down the ear canal, which makes the sounds of speech a bit louder.",
+        "hs": "The folds of the outer ear (the pinna) change the sound slightly depending on where it comes from, which helps you tell whether it is above, below, in front or behind. The ear canal, about 2.5 cm long, resonates like an organ pipe and boosts sounds around 3,000 Hz by about 10–15 dB, right where many consonants are.",
+        "college": "The ear canal’s quarter-wavelength resonance at about 2.5–3.5 kHz and the concha’s resonance give about 10–20 dB of gain at the eardrum. Pinna filtering produces spectral notches that vary with elevation, the main cue for vertical localisation and for front–back discrimination.",
+        "phd": "Head-related transfer functions differ between individuals; listening through someone else’s pinna cues degrades elevation judgements, and listeners can relearn localisation after their pinnae are altered with moulds over weeks. Key sources: Kandel et al. (6th ed.), ch. 26 and 28; Purves et al., Neuroscience."
+      },
+      "eardrum": {
+        "name": "The eardrum vibrates",
+        "ms": "At the end of the canal, the eardrum, a thin skin stretched across the canal, starts to shake back and forth with the sound.",
+        "hs": "The eardrum (tympanic membrane) vibrates in step with the pressure wave. For ordinary speech it moves only a few nanometres, less than the width of a few atoms. A hole in the eardrum, or fluid behind it in a glue ear, stops it moving well and dulls hearing.",
+        "college": "The tympanic membrane is a cone about 9 mm across with an effective vibrating area of roughly 55 mm². The malleus handle is embedded in it. A middle-ear effusion or perforation causes a conductive hearing loss of typically 20–40 dB.",
+        "phd": "At high frequencies the eardrum vibrates in complex modal patterns rather than as a piston, and its conical shape helps transmit high frequencies to the malleus. Key sources: Kandel et al. (6th ed.), ch. 26; Purves et al., Neuroscience."
+      },
+      "ossicles": {
+        "name": "Three tiny bones",
+        "ms": "The eardrum pushes on three tiny bones: the hammer, the anvil and the stirrup. They pass the push on, making it much stronger, to the inner ear.",
+        "hs": "The malleus, incus and stapes (the smallest bone in the body) carry the vibration across the air-filled middle ear to the oval window of the cochlea. Without them, most of the sound would bounce off the fluid of the inner ear, like your voice off a swimming pool’s surface. The big eardrum pushing on the small footplate of the stapes, with a little lever action, raises the pressure about twentyfold.",
+        "college": "Impedance matching: the area ratio of eardrum to stapes footplate (about 17) times the ossicular lever (about 1.3) gives a pressure gain of about 22, roughly 25–30 dB. Without the middle ear about 99.9% of airborne sound energy would be reflected. The stapedius muscle contracts reflexly to loud sounds above about 80 dB, stiffening the chain.",
+        "phd": "Measured middle-ear pressure gain in human temporal bones peaks at about 20–25 dB near 1 kHz and falls at higher frequencies (Puria, Peake and Rosowski 1997). In otosclerosis the stapes footplate fuses to the oval window, giving a conductive loss treated by stapedotomy. Key sources: Puria, Peake and Rosowski 1997; Kandel et al. (6th ed.), ch. 26."
+      },
+      "travellingWave": {
+        "name": "A travelling wave in the cochlea",
+        "ms": "The stirrup pushes on the fluid of the cochlea, a snail-shaped tube. A wave runs along a membrane inside it and grows biggest at one spot: high notes near the start, low notes near the far end.",
+        "hs": "The stapes rocks the oval window, sending pressure through the fluid. A wave travels along the basilar membrane, which is narrow and stiff at the base of the cochlea and wide and floppy at the apex. Each frequency makes the wave peak at its own place: about 20,000 Hz at the base, 20 Hz at the apex. The cochlea works like a prism that splits sound into its frequencies.",
+        "college": "The basilar membrane’s graded stiffness creates a tonotopic map, described by Greenwood’s frequency–position function. The travelling wave, first described by von Békésy in cadaver cochleae, takes from a fraction of a millisecond (high frequencies) to several milliseconds (low frequencies) to reach its peak. Active amplification by outer hair cells sharpens the peak far beyond the passive response.",
+        "phd": "In living cochleae the basilar membrane response is compressive and sharply tuned near threshold, with gains of 40–60 dB at the characteristic frequency that are lost after death or outer hair cell damage (Ruggero et al. 1997; Robles and Ruggero 2001). Key sources: Robles and Ruggero 2001; Greenwood 1990; Kandel et al. (6th ed.), ch. 26."
+      },
+      "hairCell": {
+        "name": "A hair cell opens its channels",
+        "ms": "Tiny hair cells sit on the membrane. When the wave bends their hairs, little gates open and the cell sends a signal. Loud noise can break these hairs, and they never grow back.",
+        "hs": "Each cochlea has about 3,500 inner hair cells, which send almost all the signals to the brain, and about 12,000 outer hair cells, which amplify the movement. When the hair bundle bends, tiny links between the hairs pull open ion channels, potassium flows in and the cell releases glutamate onto the auditory nerve. Hair cells cannot be replaced in humans, so noise and age damage are permanent.",
+        "college": "Deflection toward the tallest stereocilia tensions tip links (cadherin-23 and protocadherin-15) that open mechanotransduction channels within microseconds; K⁺ enters from endolymph, driven by the +80 mV endocochlear potential. Outer hair cells change length with voltage through prestin, feeding energy back into the basilar membrane, the cochlear amplifier.",
+        "phd": "Prestin-knockout mice lose about 40–60 dB of sensitivity and frequency selectivity (Liberman et al. 2002; Dallos et al. 2008). Otoacoustic emissions, sounds the cochlea itself makes, depend on outer hair cells and are used to screen newborns’ hearing. Key sources: Liberman et al. 2002; Dallos et al. 2008; Kandel et al. (6th ed.), ch. 26."
+      },
+      "auditoryNerve": {
+        "name": "Along the auditory nerve",
+        "ms": "The signal travels along the auditory nerve from the cochlea into the brainstem.",
+        "hs": "About 30,000 nerve fibres leave each cochlea. Each inner hair cell talks to 10–20 of them, and each fibre is tuned to the frequency of the place it comes from. For low sounds the fibres fire in time with the wave itself, carrying the timing of the sound as well as its pitch.",
+        "college": "Type I spiral ganglion neurons (about 95%) contact inner hair cells; type II contact outer hair cells. Fibres phase-lock to frequencies up to about 4 kHz in mammals. Low-spontaneous-rate fibres code loud sounds and are the most vulnerable to noise (cochlear synaptopathy).",
+        "phd": "Kujawa and Liberman (2009) showed that noise causing only a temporary threshold shift can permanently destroy up to half of the synapses between inner hair cells and auditory nerve fibres, a 'hidden hearing loss’ not seen on the audiogram. Key sources: Kujawa and Liberman 2009; Kandel et al. (6th ed.), ch. 26–27."
+      },
+      "cochlearNucleus": {
+        "name": "The cochlear nucleus",
+        "ms": "In the brainstem, the signal reaches the first relay, the cochlear nucleus, still on the same side as the ear.",
+        "hs": "The cochlear nucleus is the only stop that hears just one ear. From here the signal splits into several parallel paths, some keeping precise timing, some analysing the shape of the sound. A hearing test called the ABR records waves from these brainstem relays within a few milliseconds of a click.",
+        "college": "Auditory nerve fibres branch to the anteroventral, posteroventral and dorsal cochlear nuclei. Bushy cells preserve timing through large endbulbs of Held; stellate cells encode the spectrum; the dorsal nucleus integrates spectral notches for elevation. A unilateral deafness implies a lesion at or before this level.",
+        "phd": "The auditory brainstem response’s waves I–V arise from the distal and proximal auditory nerve, the cochlear nucleus, the superior olive and the lateral lemniscus to the inferior colliculus, with wave V at about 5.5–6 ms after a loud click. A delayed wave V on one side can reveal a vestibular schwannoma. Key sources: Kandel et al. (6th ed.), ch. 27; Purves et al., Neuroscience."
+      },
+      "olive": {
+        "name": "Crossing over: the two ears compared",
+        "ms": "The signal crosses to the other side of the brainstem, where it meets the signal from your other ear. Comparing the two tells you where the sound came from.",
+        "hs": "In the superior olive, neurons compare when the sound reached each ear and how loud it was. A voice on your right reaches your right ear a fraction of a millisecond earlier and a little louder, because your head is in the way of the left. The brain can detect timing differences of about 10 microseconds. From here most of the signal travels up the opposite side of the brain.",
+        "college": "The medial superior olive detects interaural time differences, the cue for low frequencies, with coincidence detectors; the lateral superior olive compares interaural level differences, the cue for high frequencies, using excitation from one ear and glycinergic inhibition from the other (via the medial nucleus of the trapezoid body). Pathways above this level are bilateral, with a contralateral bias.",
+        "phd": "Humans can discriminate interaural time differences of about 10–20 µs, against a maximum of about 650 µs for a sound directly to one side. Whether the medial superior olive works as a Jeffress-type delay line in mammals or by inhibitory timing remains debated. Key sources: Kandel et al. (6th ed.), ch. 28; Purves et al., Neuroscience."
+      },
+      "colliculus": {
+        "name": "Up to the inferior colliculus",
+        "ms": "The signal climbs to a relay in the midbrain, which also helps you turn your head and eyes towards a sudden sound.",
+        "hs": "The lateral lemniscus carries the signal up to the inferior colliculus in the midbrain, where almost all the auditory paths meet. It combines the location cues into a map of sound space and links to the superior colliculus, which turns your eyes and head towards a sudden noise.",
+        "college": "The inferior colliculus is an obligatory relay for nearly all ascending auditory input. It integrates time, level and spectral cues and is the generator of ABR wave V (with the lateral lemniscus).",
+        "phd": "In the barn owl, a topographic map of auditory space in the external nucleus of the inferior colliculus is calibrated by vision and can be realigned by prisms in young birds (Knudsen), a classic model of experience-dependent plasticity. Key sources: Kandel et al. (6th ed.), ch. 28; Purves et al., Neuroscience."
+      },
+      "mgn": {
+        "name": "A relay in the thalamus",
+        "ms": "Like vision, hearing passes through the thalamus before reaching the cortex.",
+        "hs": "The medial geniculate nucleus of the thalamus relays the signal to the cortex, next to the lateral geniculate nucleus that does the same for vision.",
+        "college": "The ventral division of the medial geniculate body is tonotopic and projects to primary auditory cortex; the dorsal and medial divisions are more broadly tuned and project to belt areas and the amygdala, a fast route for emotionally significant sounds.",
+        "phd": "The medial division’s projection to the lateral amygdala carries the conditioned stimulus in auditory fear conditioning (LeDoux). Key sources: Kandel et al. (6th ed.), ch. 28 and 42; Purves et al., Neuroscience."
+      },
+      "a1": {
+        "name": "The auditory cortex",
+        "ms": "The signal reaches the auditory cortex in the side of the brain. Nearby areas recognise it as a voice, then as a word, then as your name.",
+        "hs": "The primary auditory cortex lies in Heschl’s gyrus, on the upper surface of the temporal lobe, with frequencies laid out in order like the cochlea. The first cortical response comes within about 20–30 ms; understanding the word takes a few hundred milliseconds, in nearby areas including Wernicke’s area, usually on the left. Because each cortex gets input from both ears, a stroke on one side does not make you deaf in one ear.",
+        "college": "A1 in Heschl’s gyrus is tonotopic, surrounded by belt and parabelt areas. A ventral ‘what’ stream to the anterior temporal lobe identifies sounds and speech; a dorsal ‘where/how’ stream to parietal and frontal areas serves localisation and links speech to articulation. Cortical evoked responses include Pa at about 25–30 ms and N1 at about 100 ms.",
+        "phd": "Speech processing is bilateral at the acoustic level but becomes left-lateralised for phonology and syntax in most people; the N400 at about 400 ms indexes semantic processing. Your own name evokes a larger response than other names even in light sleep. Key sources: Kandel et al. (6th ed.), ch. 28 and 55; Purves et al., Neuroscience."
       }
     }
   }
@@ -5384,7 +6104,71 @@ body.riding .main.story-folded .panel{ display:none; }
   "Glanzmann thrombasthenia": {"def": "An inherited lack of the GPIIb/IIIa receptor: platelets stick to a wound but cannot stick to each other.", "match": ["Glanzmann thrombasthenia"]},
   "Bernard–Soulier syndrome": {"def": "An inherited lack of GPIb, so platelets cannot be caught on von Willebrand factor at a wound.", "match": ["Bernard–Soulier syndrome", "Bernard-Soulier syndrome"]},
   "haemophilia": {"def": "The inherited loss of clotting factor VIII (A) or IX (B). The platelet plug forms but is never made firm, so bleeding restarts.", "match": ["haemophilia A and B", "haemophilia A", "haemophilia B", "haemophilia", "hemophilia"]},
-  "granulation tissue": {"def": "The soft pink tissue of new vessels and fibroblasts that fills a wound under the scab in the first days.", "match": ["granulation tissue"]}
+  "granulation tissue": {"def": "The soft pink tissue of new vessels and fibroblasts that fills a wound under the scab in the first days.", "match": ["granulation tissue"]},
+  "rhinovirus": {"def": "The virus behind most colds. It grows in the cool lining of the nose, and there are more than 160 kinds.", "match": ["rhinoviruses", "rhinovirus"]},
+  "ICAM-1": {"def": "A sticky protein on cell surfaces that most cold viruses use as their door into nose cells.", "match": ["ICAM-1"]},
+  "bradykinin": {"def": "A short protein made in inflamed tissue that widens vessels, makes them leaky and causes pain, such as a cold’s sore throat.", "match": ["bradykinin"]},
+  "Salmonella": {"def": "A gut bacterium caught from undercooked eggs, poultry or meat that causes diarrhoea, cramps and fever for about a week.", "match": ["Salmonella"]},
+  "M cells": {"def": "Gateway cells in the gut lining over Peyer’s patches that pass samples of the gut contents to immune cells below.", "match": ["M cells", "M cell", "microfold cells"]},
+  "secretory IgA": {"def": "IgA carried across the lining of the gut or airways and released onto it, with a piece of its carrier still attached that protects it from digestion.", "match": ["secretory IgA"]},
+  "class switching": {"def": "A B cell changing the kind of antibody it makes (from IgM to IgG, IgA or IgE) while keeping what it recognises.", "match": ["class switch recombination", "class switching", "class switch"]},
+  "retinoic acid": {"def": "A signal made from vitamin A. In the gut it tells new immune cells to come back to the gut wall.", "match": ["retinoic acid"]},
+  "E. coli": {"def": "Escherichia coli, a bacterium that lives harmlessly in the gut, but some strains cause urinary infections or food poisoning.", "match": ["E. coli", "Escherichia coli"]},
+  "pili": {"def": "Hair-like strands on a bacterium’s surface, tipped with a protein that grips the cells it infects.", "match": ["pili", "pilus"]},
+  "cystitis": {"def": "Inflammation of the bladder, usually from a bacterial infection: burning, frequent and urgent urination.", "match": ["cystitis"]},
+  "pyuria": {"def": "White blood cells in the urine, a sign of infection or inflammation of the urinary tract.", "match": ["pyuria"]},
+  "pyelonephritis": {"def": "An infection that has climbed to the kidney, with fever and pain in the back. It needs prompt treatment.", "match": ["pyelonephritis"]},
+  "nitrofurantoin": {"def": "An antibiotic that concentrates in the urine, used for bladder infections.", "match": ["nitrofurantoin"]},
+  "tetanus": {"def": "A disease caused by a toxin from soil bacteria in a wound, making muscles lock in spasm. Vaccination prevents it.", "match": ["tetanus"]},
+  "spores": {"def": "Tough, dormant forms of some bacteria that survive heat, drying and disinfectants for years and wake when conditions suit.", "match": ["spores", "spore"]},
+  "toxoid": {"def": "A bacterial toxin made harmless, used as a vaccine so the body learns to make antitoxin.", "match": ["toxoid"]},
+  "antitoxin": {"def": "Antibodies that bind a toxin and stop it working.", "match": ["antitoxin"]},
+  "tetanospasmin": {"def": "The tetanus toxin. It travels up nerves to the spinal cord and stops the nerve cells that let muscles relax.", "match": ["tetanospasmin", "tetanus toxin"]},
+  "lockjaw": {"def": "Spasm of the jaw muscles, so the mouth cannot open: often the first sign of tetanus.", "match": ["lockjaw", "trismus"]},
+  "retrograde transport": {"def": "Carriage of material back along a nerve fibre from its ending to the cell body.", "match": ["retrograde axonal transport", "retrograde transport"]},
+  "first-pass metabolism": {"def": "The share of an oral drug that the gut wall and liver destroy before it reaches the rest of the body.", "match": ["first-pass metabolism", "first pass", "first-pass"]},
+  "bioavailability": {"def": "The fraction of a dose that reaches the bloodstream unchanged. An injection into a vein has 100%.", "match": ["bioavailability"]},
+  "volume of distribution": {"def": "How much blood the drug in the body would need to fill to match its blood level. A drug stored in tissues has a volume far bigger than the body.", "match": ["volume of distribution"]},
+  "cytochrome P450": {"def": "A family of liver enzymes that change drugs so that they can be removed. Some drugs speed them up or slow them down.", "match": ["cytochrome P450", "CYP2D6", "CYP1A2"]},
+  "P-glycoprotein": {"def": "A pump in the gut lining and the kidney that pushes some drugs, such as digoxin, back out of the body.", "match": ["P-glycoprotein"]},
+  "β₁ receptors": {"def": "The receptors through which adrenaline and noradrenaline speed up the heart and make it beat harder. β-blockers block them.", "match": ["β₁ receptors", "β₁ receptor"]},
+  "propranolol": {"def": "A β-blocker taken by mouth, for angina, fast heart rhythms, migraine and the shaking of anxiety.", "match": ["propranolol"]},
+  "digoxin": {"def": "A heart drug from the foxglove that slows the heart in atrial fibrillation and makes each beat a little stronger.", "match": ["digoxin"]},
+  "loading dose": {"def": "A larger first dose that fills a drug’s store in the body quickly, followed by smaller doses to keep it topped up.", "match": ["loading dose"]},
+  "steady state": {"def": "The level a drug settles at when it is taken regularly and as much is removed between doses as each dose adds.", "match": ["steady state"]},
+  "therapeutic drug monitoring": {"def": "Measuring a drug’s blood level to adjust the dose, for drugs whose useful and toxic levels are close.", "match": ["therapeutic drug monitoring"]},
+  "biliverdin": {"def": "The green pigment made when haem is first cut open, quickly turned into yellow bilirubin.", "match": ["biliverdin"]},
+  "haem oxygenase": {"def": "The enzyme that cuts the haem ring, freeing its iron and making biliverdin and a little carbon monoxide.", "match": ["haem oxygenase-1", "haem oxygenase"]},
+  "transferrin": {"def": "The blood protein that carries iron to the bone marrow and other tissues.", "match": ["transferrin"]},
+  "conjugated bilirubin": {"def": "Bilirubin with glucuronic acid attached by the liver, so that it dissolves in water and can go into bile.", "match": ["conjugated bilirubin"]},
+  "Gilbert’s syndrome": {"def": "A common, harmless slowness of the liver’s bilirubin enzyme, giving a mild yellow tinge when fasting or ill.", "match": ["Gilbert’s syndrome"]},
+  "jaundice": {"def": "Yellow skin and eyes from too much bilirubin in the blood.", "match": ["jaundice"]},
+  "urobilinogen": {"def": "The colourless substance gut bacteria make from bilirubin. Most becomes stercobilin, some is absorbed and leaves in urine.", "match": ["urobilinogen"]},
+  "stercobilin": {"def": "The brown pigment of stool, made from bilirubin by gut bacteria.", "match": ["stercobilin"]},
+  "urobilin": {"def": "A yellow pigment in urine, made from bilirubin by gut bacteria and the air.", "match": ["urobilin"]},
+  "kernicterus": {"def": "Brain damage in a newborn from very high levels of unbound bilirubin.", "match": ["kernicterus"]},
+  "photon": {"def": "A single packet of light energy.", "match": ["photons", "photon"]},
+  "fovea": {"def": "The small central pit of the retina, packed with cones, where vision is sharpest.", "match": ["fovea", "foveal"]},
+  "opsin": {"def": "A light-catching protein in rods and cones that holds a molecule of retinal.", "match": ["opsins", "opsin"]},
+  "transducin": {"def": "The G protein in rods and cones that passes on the signal from a light-activated opsin.", "match": ["transducin"]},
+  "bipolar cells": {"def": "Retinal cells that carry signals from rods and cones to ganglion cells.", "match": ["bipolar cells", "bipolar cell", "bipolars"]},
+  "retinal ganglion cells": {"def": "The retina’s output cells, whose axons make up the optic nerve.", "match": ["retinal ganglion cells", "ganglion cells", "ganglion cell"]},
+  "optic chiasm": {"def": "Where the two optic nerves meet under the brain and the fibres from the nasal half of each retina cross.", "match": ["optic chiasm", "chiasm"]},
+  "lateral geniculate nucleus": {"def": "The relay in the thalamus that passes visual signals from the eyes to the visual cortex.", "match": ["lateral geniculate nucleus", "LGN"]},
+  "visual cortex": {"def": "The part of the occipital lobe that first receives signals from the eyes, V1.", "match": ["primary visual cortex", "visual cortex"]},
+  "Edinger–Westphal nucleus": {"def": "Nerve cells in the midbrain that send the command to narrow the pupil and to focus near.", "match": ["Edinger–Westphal nuclei", "Edinger–Westphal nucleus", "Edinger-Westphal"]},
+  "oculomotor nerve": {"def": "Cranial nerve III, which moves most eye muscles, lifts the lid and narrows the pupil.", "match": ["oculomotor nerve"]},
+  "consensual reflex": {"def": "The narrowing of one pupil when light shines into the other eye.", "match": ["consensual reflex", "consensual response"]},
+  "pinna": {"def": "The visible outer ear, whose folds help locate sounds.", "match": ["pinnae", "pinna"]},
+  "eardrum": {"def": "The thin membrane across the end of the ear canal that vibrates with sound.", "match": ["eardrum", "tympanic membrane"]},
+  "stapes": {"def": "The smallest bone in the body, the last of the three middle-ear bones, which pushes on the oval window.", "match": ["stapes"]},
+  "basilar membrane": {"def": "The membrane along the cochlea whose stiffness changes from base to apex, so each pitch makes it vibrate most at its own place.", "match": ["basilar membrane"]},
+  "tip links": {"def": "Fine protein strands between a hair cell’s stereocilia that pull ion channels open when the bundle bends.", "match": ["tip links", "tip link"]},
+  "prestin": {"def": "The motor protein that makes outer hair cells change length, amplifying soft sounds.", "match": ["prestin"]},
+  "superior olive": {"def": "A brainstem relay that compares the two ears’ timing and loudness to locate sounds.", "match": ["superior olivary complex", "superior olive"]},
+  "inferior colliculus": {"def": "A midbrain relay where nearly all auditory pathways meet.", "match": ["inferior colliculus"]},
+  "auditory cortex": {"def": "The part of the temporal lobe that first receives hearing signals, in Heschl’s gyrus.", "match": ["primary auditory cortex", "auditory cortex"]},
+  "decibel": {"def": "A logarithmic unit of sound level: every 20 dB is a tenfold change in sound pressure.", "match": ["decibels", "decibel"]}
 }
 </script>
 
@@ -6582,8 +7366,8 @@ const wrapH = h => ((h % 24) + 24) % 24;
 const pad2 = n => String(n).padStart(2, "0");
 /* a real duration in ms: 0.6 ms, 27.4 ms, 286 ms, 1.13 s */
 const fmtMs = ms => ms < 100 ? `${ms.toFixed(1)} ms` : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`;
-/* a real duration in seconds, from milliseconds to years */
-const fmtDur = s => s <= 0 ? "0 s" : s < 1 ? fmtMs(s * 1000) : s < 60 ? `${s < 10 ? s.toFixed(1) : Math.round(s)} s`
+/* a real duration in seconds, from nanoseconds to years */
+const fmtDur = s => s <= 0 ? "0 s" : s < 1e-6 ? `${(s * 1e9).toFixed(1)} ns` : s < 1e-4 ? `${(s * 1e6).toFixed(1)} µs` : s < 1 ? fmtMs(s * 1000) : s < 60 ? `${s < 10 ? s.toFixed(1) : Math.round(s)} s`
   : s < 3600 ? `${Math.floor(s / 60)} min ${pad2(Math.floor(s % 60))} s`
   : s < 86400 ? `${Math.floor(s / 3600)} h ${pad2(Math.floor(s % 3600 / 60))} min`
   : s < 60 * 86400 ? `${(s / 86400).toFixed(1)} days`
@@ -6832,9 +7616,11 @@ const STRINGS = {
   infectionHint: "Tip: with the immune system live, tap a lymph node, the tonsils or a moving white cell to start a ride.",
   infectionJourneys: "Pick an infection",
   anotherInfection: "Another germ",
+  anotherRide: "Another ride",
   vaccinated: "Vaccinated",
   infectionDone: t => `Done after ${t} of real time`,
-  infectionKind: { step: "cells at work", blood: "riding the blood", lymph: "in the lymph" },
+  noTwin: "This germ has only one version of the ride",
+  infectionKind: { step: "cells at work", blood: "riding the blood", lymph: "in the lymph", urine: "in the urine" },
   followStep: "Follow a step",
   followingStep: "Step ride · bullet time",
   stepTitle: "Journey of a step",
@@ -6892,6 +7678,26 @@ const STRINGS = {
   plateletHint: "Tip: the blood & vessels card offers this ride; so do the blood, skin, bones and spleen panels.",
   plateletDone: t => `Done after ${t} of real time`,
   plateletKind: { step: "cells at work", blood: "riding the blood", wound: "in the wound" },
+  lapseDone: t => `Done after ${t} of real time`,
+  pharmLink: "Explore this drug on the pharmacology page",
+  lapse: {
+    drug: { follow: "Follow a drug", following: "Drug ride · time-lapse", title: "Journey of a drug", whole: "The whole journey of the drug",
+      lede: "Follow one tablet from the mouth to where it works and out of the body. Minutes in the gut, seconds in the blood and hours while the liver or the kidneys clear it pass in a few seconds each, and the day clock really moves.",
+      hint: "Tip: the liver, gut, heart and kidneys panels offer these rides, and the pharmacology page models the same drugs.",
+      kind: { step: "at work", blood: "riding the blood", gut: "in the gut" } },
+    redcell: { follow: "Follow an old red cell", following: "Red cell ride · time-lapse", title: "Journey of an old red cell", whole: "The whole journey of the old red cell",
+      lede: "Follow one red cell at the end of its 120-day life, and what becomes of it: its iron back to the marrow, its haem through the liver, the bile and the gut. Minutes and hours pass in a few seconds each, and the day clock really moves.",
+      hint: "Tip: the blood & vessels card offers this ride; so do the spleen, liver and blood panels.",
+      kind: { step: "at work", blood: "riding the blood", bile: "in the bile", gut: "in the gut" } },
+    light: { follow: "Follow light into the eye", following: "Light ride · bullet time", title: "Journey of light", whole: "The whole journey of the light",
+      lede: "Follow light into the eye and on into the brain, slowed down billions of times: a photon crosses the room in nanoseconds, the retina works in milliseconds, and the visual cortex answers in about a tenth of a second.",
+      hint: "Tip: the nervous system card offers these rides; so do the eyes and brain panels.",
+      kind: { step: "at work", light: "as light", nerve: "along a nerve" } },
+    sound: { follow: "Follow a sound", following: "Sound ride · bullet time", title: "Journey of a sound", whole: "The whole journey of the sound",
+      lede: "Follow a spoken word from the air into the ear and up to the cortex, slowed down hundreds of times: the eardrum, the ossicles and the cochlea work in fractions of a millisecond, and the brain hears it within tens of milliseconds.",
+      hint: "Tip: the nervous system card offers this ride; so do the ears and brain panels.",
+      kind: { step: "at work", air: "in the air", nerve: "along a nerve" } }
+  },
   journeys: "Journeys",
   explorations: "Explorations across organs",
   foldVitals: "Vital signs",
@@ -7287,6 +8093,8 @@ function loadSystems(){
   if (live && !shown[live]) live = SYSTEMS.map(s => s.id).find(id => shown[id]) || null;
   return { shown, live };
 }
+/* the other time-lapse rides, which share one engine, card and panel (LAPSE) */
+const LAPSE_IDS = ["drug", "redcell", "light", "sound"];
 const store = createStore({
   hour: Number.isFinite(urlHour) ? wrapH(urlHour) : now.getHours() + now.getMinutes() / 60,
   level: LEVEL_INDEX[savedLevel] !== undefined ? savedLevel : "hs",
@@ -7319,12 +8127,14 @@ const store = createStore({
   calciumSeg: null, /* which leg of that journey the ion or vitamin is on */
   platelet: null,   /* id of the platelet journey being followed, or null */
   plateletSeg: null, /* which leg of that journey the platelet is on */
+  /* drug, redcell, light, sound: the id of that journey being followed, or null; <kind>Seg its leg */
+  ...Object.fromEntries(LAPSE_IDS.flatMap(k => [[k, null], [k + "Seg", null]])),
   ridePaused: false, /* the ride (and the whole body with it) is frozen so you can read */
   ...loadSystems()
 });
 cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
-/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle, calcium or a platelet)? */
-const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null || s.platelet != null;
+/* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle, calcium, a platelet, a drug, an old red cell, light or sound)? */
+const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null || s.platelet != null || LAPSE_IDS.some(k => s[k] != null);
 /* System switches. Switching a system on makes it live; switching off the
    live one hands "live" to another shown system (or to none). */
 function setSystem(id, on){
@@ -8113,8 +8923,20 @@ Object.assign(MOLECULES, {
   bacteria: ["#7f9a2e", "Bacteria"], histamine: ["#e0688c", "Histamine and cytokines"], neutrophil: ["#c9a0dc", "Neutrophils"],
   dendritic: ["#d99a3a", "Dendritic cell"], tcell: ["#6f7fd8", "T cells"], bcell: ["#3fa3c9", "B cells"],
   plasma: ["#2f7fb3", "Plasma cells"], antibody: ["#2a9d8f", "Antibodies"], memory: ["#9b6fd8", "Memory cells"],
-  virus: ["#c8503f", "Flu virus"], interferon: ["#e3a335", "Interferon"]
+  virus: ["#c8503f", "Flu virus"], interferon: ["#e3a335", "Interferon"],
+  rhino: ["#d0784a", "Cold virus"], salmonella: ["#a07a2a", "Salmonella"], iga: ["#1f8a9a", "IgA"],
+  ecoli: ["#8a8f2e", "E. coli"], tetanus: ["#6b7a3a", "Tetanus spores and bacteria"], toxin: ["#b0324e", "Tetanus toxin"]
 });
+/* the other germs: a cold in the nose; Salmonella through a Peyer's patch at the
+   end of the ileum to the mesenteric nodes, whose IgA plasmablasts climb the
+   thoracic duct to the left venous angle and home back to the gut wall; E. coli
+   up the urethra into the bladder, met by neutrophils from the marrow; and
+   tetanus spores in a thorn wound in the same hand as the splinter, whose toxin
+   the vaccinated person's antitoxin catches in the wound. */
+const GUT_PATCH = bodyPt(...PEYER[0]), GUT_WALL = bodyPt(...PEYER[1]), GUT_NODE = bodyPt(...MESENTERIC[1]);
+const GUT_LYMPH = "M612 612 C612 598 611 584 610 572";                                      /* Peyer's patch → mesenteric node */
+const GUT_NODE_OUT = "M610 572 C607 568 604 564 602 560 L602 300 C604 290 612 284 624 284"; /* → thoracic duct → left venous angle */
+const BLADDER_IN = bodyPt(...BLADDER_PT);
 const NEUTRO_RIDE = { stop: "neutroRide", m: "neutrophil", t: 20, b: 1, jump: true, path: [cP(STERNUM), ...TO_HAND] };
 const DC_ARM = { stop: "dcLymph", m: "dendritic", t: 18 * HOUR, k: "lymph", path: [cD(ARM_LYMPH)] };
 const DC_NOSE = { stop: "dcFlu", m: "dendritic", t: 18 * HOUR, k: "lymph", path: [cD(NOSE_LYMPH)] };
@@ -8147,6 +8969,35 @@ const INFECTIONS = [
     { stop: "clearFlu", m: "antibody", t: 2 * DAY, step: true },
     { stop: "memory", m: "memory", t: 4 * DAY, step: true, at: NECK_NODE }
   ] },
+  { id: "cold", base: "cold", vax: false, effect: "memory", legs: [
+    { stop: "inhaleCold", m: "rhino", t: 5, step: true, at: NOSE_PT },
+    { stop: "coldInfect", m: "rhino", t: 10 * HOUR, step: true },
+    { stop: "coldSymptoms", m: "histamine", t: 2 * DAY, step: true },
+    DC_NOSE,
+    { stop: "abFlu", m: "antibody", t: 30, b: 1, path: AB_NOSE.path },
+    { stop: "clearCold", m: "antibody", t: 4 * DAY, step: true },
+    { stop: "coldMemory", m: "memory", t: 3 * DAY, step: true, at: NECK_NODE }
+  ] },
+  { id: "gut", base: "gut", vax: false, effect: "iga", legs: [
+    { stop: "salmonellaIleum", m: "salmonella", t: DAY, step: true, at: GUT_PATCH },
+    { stop: "mCell", m: "salmonella", t: 2 * HOUR, step: true },
+    { stop: "gutAlarm", m: "neutrophil", t: DAY, step: true },
+    { stop: "dcGut", m: "dendritic", t: 12 * HOUR, k: "lymph", path: [cD(GUT_LYMPH)] },
+    { stop: "igaSwitch", m: "bcell", t: 4 * DAY, step: true, at: GUT_NODE },
+    { stop: "homeGut", m: "plasma", t: DAY, k: "lymph", path: [cD(GUT_NODE_OUT), cV(RT.brain, VENOUS_ANGLE), ...LUNGS, cA(RT.gut, 0, GUT_WALL), cP(GUT_WALL)] },
+    { stop: "siga", m: "iga", t: 2 * DAY, step: true, at: GUT_WALL },
+    { stop: "gutMemory", m: "memory", t: 3 * DAY, step: true, at: GUT_NODE }
+  ] },
+  { id: "uti", base: "uti", vax: false, effect: "washed", legs: [
+    { stop: "utiClimb", m: "ecoli", t: 12 * HOUR, k: "urine", path: [cD(URETHRA_D, true), cP(BLADDER_IN)] },
+    { stop: "fimbriae", m: "ecoli", t: 6 * HOUR, step: true, at: BLADDER_IN },
+    { stop: "ibc", m: "ecoli", t: 12 * HOUR, step: true },
+    { stop: "utiAlarm", m: "histamine", t: 6 * HOUR, step: true },
+    { stop: "utiNeutro", m: "neutrophil", t: 20, b: 1, jump: true, path: [cP(STERNUM), ...LUNGS, cA(RT.legL, 0, BLADDER_IN), cP(BLADDER_IN)] },
+    { stop: "pyuria", m: "neutrophil", t: DAY, step: true },
+    { stop: "utiFlush", m: "neutrophil", t: 2 * DAY, k: "urine", path: [cD(URETHRA_D)] },
+    { stop: "utiNoMemory", m: "antibody", t: 2 * DAY, step: true, at: BLADDER_IN }
+  ] },
   { id: "splinterVax", base: "splinter", vax: true, effect: "memory", legs: [
     { stop: "splinter", m: "bacteria", t: 10, step: true, at: HAND_PT },
     { stop: "alarm", m: "histamine", t: 30 * 60, step: true },
@@ -8159,6 +9010,15 @@ const INFECTIONS = [
     AB_ARM,
     { stop: "clearFast", m: "antibody", t: DAY, step: true },
     { stop: "memory", m: "memory", t: 2 * DAY, step: true, at: ARM_NODE }
+  ] },
+  { id: "tetanusVax", base: "tetanus", vax: true, effect: "memory", legs: [
+    { stop: "thorn", m: "tetanus", t: 10, step: true, at: HAND_PT },
+    { stop: "germinate", m: "toxin", t: 2 * DAY, step: true },
+    { stop: "antitoxinReady", m: "antibody", t: 6 * HOUR, step: true },
+    { stop: "toxinBlocked", m: "toxin", t: DAY, step: true },
+    NEUTRO_RIDE,
+    { stop: "neutrophils", m: "neutrophil", t: DAY, step: true },
+    { stop: "tetanusMemory", m: "memory", t: 3 * DAY, step: true, at: ARM_NODE }
   ] },
   { id: "fluVax", base: "flu", vax: true, effect: "memory", legs: [
     { stop: "inhale", m: "virus", t: 5, step: true, at: NOSE_PT },
@@ -8174,8 +9034,16 @@ const INFECTIONS = [
 const INFECTION_BY_ID = Object.fromEntries(INFECTIONS.map(x => [x.id, x]));
 /* the same germ, first meeting or vaccinated */
 const infectionId = (base, vax) => base + (vax ? "Vax" : "");
+/* the germ's twin with the other setting, or null if it has none (tetanus is met only vaccinated) */
+const infectionTwin = x => INFECTION_BY_ID[infectionId(x.base, !x.vax)] ? infectionId(x.base, !x.vax) : null;
+/* the next germ that has a ride with this setting */
+function nextInfection(x){
+  const bases = [...new Set(INFECTIONS.map(y => y.base))], i = bases.indexOf(x.base);
+  for (let k = 1; k <= bases.length; k++){ const id = infectionId(bases[(i + k) % bases.length], x.vax); if (INFECTION_BY_ID[id]) return id; }
+  return x.id;
+}
 /* organ panels offer the infection journey that passes through */
-const INFECTION_FOR_TOPIC = { throat: "flu", lungs: "flu", skin: "splinter", bones: "splinter", spleen: "splinter" };
+const INFECTION_FOR_TOPIC = { throat: "cold", lungs: "flu", skin: "splinter", bones: "splinter", spleen: "splinter", gut: "gut", kidneys: "uti" };
 /* tapping a lymph node, the tonsils, the spleen, the thymus or a moving cell on the body */
 function tapInfection(id, h){
   return id === "arm" ? "splinter" : id === "neck" ? "flu" : id ? defaultInfection(h) : null;
@@ -8315,6 +9183,158 @@ const PLATELETS = [
 const PLATELET_BY_ID = Object.fromEntries(PLATELETS.map(x => [x.id, x]));
 /* organ panels that offer the platelet journey */
 const PLATELET_FOR_TOPIC = { blood: "cut", skin: "cut", bones: "cut", spleen: "cut" };
+
+/* The other time-lapse rides (LAPSE): a drug, an old red cell, light and sound.
+   They share one ride engine (lapseRide), one card, one panel and one start and
+   stop (lapseKind, startLapse, stopLapse); LAPSE[kind] holds each one's rides
+   (list, legs as for PLATELETS: stop, m, t, step, at, b, path, k, jump), the
+   panels that offer them (forTopic), the system card that offers them (sysCard),
+   the default kind of leg, the camera's width and the arrival effect. */
+const LAPSE = {};
+
+/* Drug journeys (DRUG RIDE): a tablet swallowed, dissolved in the stomach,
+   absorbed in the small intestine, carried by the portal vein through the liver
+   (first pass), into the circulation, to its target and out. The times follow
+   the pharmacology page's DRUGS (explore/pharmacology.html): propranolol absorbed
+   over ~1-2 h, ~70% extracted on the first pass, t½ ~3-4 h, cleared by the liver;
+   digoxin ~80% absorbed, ~2% extracted, 6-8 h into muscle (V ~390 L), t½ ~40 h,
+   two-thirds cleared unchanged by the kidneys. */
+const HEART_PT = [614, 372];
+Object.assign(MOLECULES, {
+  tablet: ["#bdb4a0", "Tablet"], propranolol: ["#4f6fd0", "Propranolol"], digoxin: ["#8a4fb8", "Digoxin"], metabolite: ["#8f969e", "Metabolites"]
+});
+const SWALLOW_TAB = { stop: "swallowTab", m: "tablet", t: 8, k: "gut", path: [cP(MOUTH_PT), cD(ORG.eso)] };
+const DISSOLVE = { stop: "dissolve", m: "tablet", t: 20 * 60, k: "gut", path: [cD(STOMACH_RIDE)] };
+LAPSE.drug = { sysCard: null, kindDefault: "gut", width: 240, forTopic: { liver: "propranolol", gut: "propranolol", heart: "propranolol", kidneys: "digoxin" }, list: [
+  { id: "propranolol", sys: "circulatory", effect: "cleared", legs: [
+    SWALLOW_TAB, DISSOLVE,
+    { stop: "absorbDrug", m: "propranolol", t: 45 * 60, k: "gut", path: [cD(DUODENUM_D), cD(SI_A)] },
+    { stop: "portalDrug", m: "propranolol", t: 6, b: 1, path: [cV(RT.gut, 0, LIVER)] },
+    { stop: "firstPass", m: "propranolol", t: 30, step: true, at: LIVER },
+    { stop: "toHeart", m: "propranolol", t: 8, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS] },
+    { stop: "bound", m: "propranolol", t: 75 * 60, step: true, at: HEART_PT },
+    { stop: "beta1", m: "propranolol", t: 2 * HOUR, step: true },
+    { stop: "backToLiver", m: "propranolol", t: 6, b: 1, path: [cA(RT.gut, 0, LIVER), cP(LIVER)] },
+    { stop: "cleared", m: "metabolite", t: 8 * HOUR, step: true },
+    { stop: "metabolitesOut", m: "metabolite", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.kidL), cP(GLOM)] }
+  ] },
+  { id: "digoxin", sys: "circulatory", effect: "cleared", legs: [
+    SWALLOW_TAB, DISSOLVE,
+    { stop: "absorbDig", m: "digoxin", t: HOUR, k: "gut", path: [cD(DUODENUM_D), cD(SI_A)] },
+    { stop: "portalDrug", m: "digoxin", t: 6, b: 1, path: [cV(RT.gut, 0, LIVER)] },
+    { stop: "littleFirstPass", m: "digoxin", t: 30, step: true, at: LIVER },
+    { stop: "toHeart", m: "digoxin", t: 8, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS] },
+    { stop: "toMuscle", m: "digoxin", t: 10, b: 1, path: [cA(RT.legL, 0, QUAD), cP(QUAD)] },
+    { stop: "muscleStore", m: "digoxin", t: 6 * HOUR, step: true, at: QUAD },
+    { stop: "naK", m: "digoxin", t: 6 * HOUR, step: true, at: HEART_PT },
+    { stop: "toKidney", m: "digoxin", t: 15, b: 1, path: [...LUNGS, cA(RT.kidL), cP(GLOM)] },
+    { stop: "filteredDig", m: "digoxin", t: 40 * HOUR, step: true, at: GLOM }
+  ] }
+] };
+
+/* Red cell journeys (RED CELL RIDE): a red cell at the end of its ~120 days is
+   held in the spleen's slits and eaten by a red pulp macrophage; its iron rides
+   transferrin to the hip's marrow, while its haem becomes bilirubin, which rides
+   albumin through the portal vein to the liver, is conjugated (UGT1A1), pumped
+   into the bile, stored in the gallbladder and squeezed into the duodenum by a
+   meal; colon bacteria make urobilinogen, most of it leaves as stercobilin and a
+   little, reabsorbed, reaches the kidney as urobilin. Real times: minutes in the
+   slits and the macrophage, hours to bilirubin, minutes to conjugate, hours in
+   the gallbladder and the small intestine, a day or so in the colon. */
+Object.assign(MOLECULES, {
+  rbc: ["#c8323c", "An old red cell"], iron: ["#9a6a3a", "Iron on transferrin"], bilirubin: ["#d9a91a", "Bilirubin on albumin"],
+  conj: ["#a89a1a", "Conjugated bilirubin"], urobilinogen: ["#b8b08a", "Urobilinogen"], stercobilin: ["#8a5a2a", "Stercobilin"], urobilin: ["#e3c83a", "Urobilin"]
+});
+LAPSE.redcell = { sysCard: "circulatory", kindDefault: "gut", width: 240, forTopic: { spleen: "old", liver: "old", blood: "old" }, list: [
+  { id: "old", sys: "circulatory", effect: "recycled", legs: [
+    { stop: "oldCell", m: "rbc", t: 20, b: 1, path: [...LUNGS, cA(RT.gut, 0, [606, 470]), cP(SPLEEN_AT)] },
+    { stop: "slits", m: "rbc", t: 2 * 60, step: true, at: SPLEEN_AT },
+    { stop: "eaten", m: "rbc", t: 30 * 60, step: true },
+    { stop: "haemSplit", m: "bilirubin", t: 2 * HOUR, step: true },
+    { stop: "ironBack", m: "iron", t: 25, b: 1, path: [cV(RT.gut, SPLEEN_AT), ...LUNGS, cA(RT.legL, 0, bodyPt(544, 650)), cP(HIP_MARROW)] },
+    { stop: "albuminRide", m: "bilirubin", t: 8, b: 1, jump: true, path: [cP(SPLEEN_AT), cV(RT.gut, SPLEEN_AT, LIVER), cP(LIVER)] },
+    { stop: "conjugate", m: "conj", t: 20 * 60, step: true, at: LIVER },
+    { stop: "bile", m: "conj", t: 2 * HOUR, k: "bile", path: [cP(LIVER, GB_AT)] },
+    { stop: "gallbladder", m: "conj", t: 5 * HOUR, step: true, at: GB_AT },
+    { stop: "toDuodenum", m: "conj", t: 20 * 60, k: "bile", path: [cD(BILE_DUCT_D)] },
+    { stop: "smallIntBile", m: "conj", t: 6 * HOUR, k: "gut", path: [cD(ORG.smallInt), cD(ILEUM_END)] },
+    { stop: "urobilinogen", m: "urobilinogen", t: 12 * HOUR, step: true, at: CAECUM },
+    { stop: "stercobilin", m: "stercobilin", t: DAY, k: "gut", path: [cD(COLON_UP), cD(COLON_DOWN)] },
+    { stop: "urobilin", m: "urobilin", t: 30, b: 1, jump: true, path: [cP(CAECUM), cV(RT.gut, 0, LIVER), cV(RT.gut, LIVER), ...LUNGS, cA(RT.kidL), cP(GLOM)] }
+  ] }
+] };
+
+/* Light journeys (LIGHT RIDE), in bullet time like the heat ride's nerve legs:
+   a photon from a lamp crosses the room in nanoseconds into the viewer's-left
+   eye (the person's right eye), is focused onto the fovea, isomerises one
+   cone's retinal in ~200 fs; the cascade, bipolar and ganglion cells take tens
+   of milliseconds; a nasal fibre crosses at the chiasm to the opposite LGN and
+   the optic radiation reaches V1 at the back of the brain ~60 ms after the
+   light, where the evoked response peaks ~100 ms (P100). The pupil ride leaves
+   the tract for the pretectum and both Edinger–Westphal nuclei; the oculomotor
+   nerve and the ciliary ganglion narrow the pupil ~0.2 s after the light. */
+const LAMP_PT = [520, 150], EYE_IN = [578, 188], EYE_OTHER = [622, 188];
+const CHIASM_PT = [600, 160], LGN_PT = [610, 142], V1_PT = [606, 104], PRETECTUM = [602, 148], CILIARY_PT = [583, 184];
+Object.assign(MOLECULES, {
+  photon: ["#e8c42a", "Photon"], opsin: ["#c86a8a", "Opsin and its cascade"], graded: ["#9a7fd0", "Graded signal"],
+  spikes: [NERVE_COLOR.sensory, "Nerve impulses"], pupilCmd: [NERVE_COLOR.vagus, "Parasympathetic command"]
+});
+LAPSE.light = { sysCard: "nervous", kindDefault: "nerve", width: 120, forTopic: { eyes: "photon", brain: "photon" }, list: [
+  { id: "photon", sys: "nervous", effect: "seen", legs: [
+    { stop: "lampPhoton", m: "photon", t: 2e-9, k: "light", path: [cP(LAMP_PT, EYE_IN)] },
+    { stop: "cornea", m: "photon", t: 2e-11, step: true, at: EYE_IN },
+    { stop: "pupilLens", m: "photon", t: 2e-11, step: true },
+    { stop: "retinaFovea", m: "photon", t: 1e-10, step: true },
+    { stop: "isomerise", m: "opsin", t: 2e-13, step: true },
+    { stop: "cascade", m: "opsin", t: .03, step: true },
+    { stop: "bipolar", m: "graded", t: .01, step: true },
+    { stop: "ganglion", m: "spikes", t: .005, step: true },
+    { stop: "opticNerve", m: "spikes", t: .004, path: [cD("M578 188 C584 180 592 168 600 160")] },
+    { stop: "chiasm", m: "spikes", t: .0005, step: true, at: CHIASM_PT },
+    { stop: "lgn", m: "spikes", t: .004, path: [cD("M600 160 C604 156 608 150 610 142")] },
+    { stop: "radiation", m: "spikes", t: .01, path: [cD("M610 142 C614 132 612 116 606 104")] },
+    { stop: "v1", m: "spikes", t: .04, step: true, at: V1_PT }
+  ] },
+  { id: "pupil", sys: "nervous", effect: "constrict", legs: [
+    { stop: "lampPhoton", m: "photon", t: 2e-9, k: "light", path: [cP(LAMP_PT, EYE_IN)] },
+    { stop: "cornea", m: "photon", t: 2e-11, step: true, at: EYE_IN },
+    { stop: "ipRGC", m: "spikes", t: .1, step: true },
+    { stop: "toPretectum", m: "spikes", t: .01, path: [cD("M578 188 C584 180 592 168 600 160 C602 156 603 152 602 148")] },
+    { stop: "ewNucleus", m: "pupilCmd", t: .02, step: true, at: PRETECTUM },
+    { stop: "oculomotor", m: "pupilCmd", t: .02, path: [cD("M602 148 C596 160 588 174 583 184")] },
+    { stop: "ciliaryGanglion", m: "pupilCmd", t: .005, step: true, at: CILIARY_PT },
+    { stop: "sphincter", m: "pupilCmd", t: .6, step: true, at: EYE_IN }
+  ] }
+] };
+
+/* Sound journeys (SOUND RIDE), in bullet time: a voice 1 m away reaches the
+   viewer's-left ear (the person's right) in ~3 ms; the canal, eardrum and
+   ossicles take tenths of a millisecond, the travelling wave ~2 ms; the hair
+   cell and the auditory nerve reach the cochlear nucleus, the signal crosses to
+   the opposite superior olive and climbs to the inferior colliculus, the medial
+   geniculate and the auditory cortex in the opposite temporal lobe, ~10 ms after
+   the eardrum, where the word is understood over the next ~100 ms and more. */
+const SPEAKER_PT = [500, 176], EAR_IN = [549, 172], CN_PT = [592, 170], A1_PT = [634, 138];
+Object.assign(MOLECULES, {
+  soundwave: ["#6fa8d6", "Sound wave"], vibration: ["#c99a4a", "Vibration"], cochlearWave: ["#2f9fc4", "Travelling wave"]
+});
+LAPSE.sound = { sysCard: "nervous", kindDefault: "nerve", width: 140, forTopic: { ears: "voice", brain: "voice" }, list: [
+  { id: "voice", sys: "nervous", effect: "heard", legs: [
+    { stop: "soundWave", m: "soundwave", t: .003, k: "air", path: [cP(SPEAKER_PT, EAR_IN)] },
+    { stop: "pinna", m: "soundwave", t: 7e-5, step: true, at: EAR_IN },
+    { stop: "eardrum", m: "vibration", t: 1e-4, step: true },
+    { stop: "ossicles", m: "vibration", t: 1e-4, step: true },
+    { stop: "travellingWave", m: "cochlearWave", t: .002, step: true },
+    { stop: "hairCell", m: "graded", t: 5e-4, step: true },
+    { stop: "auditoryNerve", m: "spikes", t: .001, path: [cD("M549 172 C566 172 580 171 592 170")] },
+    { stop: "cochlearNucleus", m: "spikes", t: 8e-4, step: true, at: CN_PT },
+    { stop: "olive", m: "spikes", t: 7e-4, path: [cD("M592 170 C598 170 602 169 606 168")] },
+    { stop: "colliculus", m: "spikes", t: .001, path: [cD("M606 168 C607 162 607 156 606 150")] },
+    { stop: "mgn", m: "spikes", t: .003, path: [cD("M606 150 C608 148 610 145 610 142 C618 138 626 138 634 138")] },
+    { stop: "a1", m: "spikes", t: .1, step: true, at: A1_PT }
+  ] }
+] };
+for (const k of LAPSE_IDS){ const L = LAPSE[k]; L.byId = Object.fromEntries(L.list.map(x => [x.id, x])); }
 
 /* Cycle journeys (CYCLE RIDE), timed like CASCADES and on the same engine
    (lapseRide): stop (text in CONTENT.cycleRide.stops), m (the messenger or the
@@ -8780,6 +9800,7 @@ const Scene = (() => {
       <g id="s-repro" class="sys sys-reproductive">${reproLayer()}</g>
       <g id="s-calciumRide"></g>
       <g id="s-plateletRide"></g>
+      ${LAPSE_IDS.map(k => `<g id="s-${k}Ride"></g>`).join("")}
       <ellipse id="s-cheekL" cx="566" cy="204" rx="10" ry="6" fill="#e2707a"/><ellipse id="s-cheekR" cx="634" cy="204" rx="10" ry="6" fill="#e2707a"/>
       <g id="s-eyesOpen" fill="var(--ink)"><ellipse cx="578" cy="188" rx="5.5" ry="6.5"/><ellipse cx="622" cy="188" rx="5.5" ry="6.5"/></g>
       <g id="s-eyesShut" class="face"><path d="M571 189 Q578 194 585 189"/><path d="M615 189 Q622 194 629 189"/></g>
@@ -8792,7 +9813,7 @@ const Scene = (() => {
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
     ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
-     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide", "plateletRide"]
+     "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide", "plateletRide", ...LAPSE_IDS.map(k => k + "Ride")]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
@@ -9794,7 +10815,7 @@ function piece(p){
 }
 
 /* =========================================================================
-   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE, CYCLE RIDE, CALCIUM RIDE and PLATELET RIDE share this engine. One signal (a
+   TIME-LAPSE RIDES — CASCADE, BITE RIDE, DROP RIDE, INFECTION RIDE, HEAT RIDE, CYCLE RIDE, CALCIUM RIDE, PLATELET RIDE and the LAPSE rides share this engine. One signal (a
    hormone, a bite of food) is followed leg by leg, and each leg plays for a
    few seconds on screen, so the speed-up changes from leg to leg. The options
    say where to draw (ref), which ride is which (byId), a leg's colour (col),
@@ -10024,6 +11045,8 @@ const InfectionRide = lapseRide({
   restart: id => startInfection(id, true),
   effect(e, p, col, { ring, dots }){
     if (e === "memory"){ ring(p.x, p.y, MOLECULES.memory[0], 22, .3); ring(p.x, p.y, MOLECULES.memory[0], 38, .7); dots(p.x, p.y, MOLECULES.antibody[0], 12, false); }
+    if (e === "iga"){ ring(p.x, p.y, MOLECULES.iga[0], 20, .3); ring(p.x, p.y, MOLECULES.iga[0], 34, .7); dots(p.x, p.y, MOLECULES.iga[0], 14, false); }
+    if (e === "washed"){ ring(p.x, p.y, MOLECULES.neutrophil[0], 20, .3); dots(p.x, p.y, MOLECULES.ecoli[0], 10, false); }
   }
 });
 
@@ -10070,6 +11093,28 @@ const PlateletRide = lapseRide({
     if (e === "sealed"){ ring(p.x, p.y, MOLECULES.fibrin[0], 22, .3); ring(p.x, p.y, MOLECULES.growth[0], 34, .7); dots(p.x, p.y, MOLECULES.growth[0], 12, false); }
   }
 });
+
+/* DRUG, RED CELL, LIGHT and SOUND RIDES — the LAPSE rides on the same engine.
+   On arrival: a drug's metabolites (or the drug itself) burst from the kidney,
+   the old red cell's pigment and iron are recycled, the visual cortex lights
+   up, both pupils narrow, or the auditory cortex answers. */
+const LAPSE_EFFECTS = {
+  cleared(p, { ring, dots }){ ring(p.x, p.y, MOLECULES.metabolite[0], 20, .3); dots(p.x, p.y, MOLECULES.metabolite[0], 12, false); },
+  recycled(p, { ring, dots }){ ring(p.x, p.y, MOLECULES.urobilin[0], 20, .3); dots(p.x, p.y, MOLECULES.urobilin[0], 10, false); },
+  seen(p, { ring, dots }){ ring(p.x, p.y, MOLECULES.photon[0], 14, .3); ring(p.x, p.y, MOLECULES.spikes[0], 24, .7); dots(p.x, p.y, MOLECULES.spikes[0], 10, false); },
+  constrict(p, { ring }){ for (const [x, y] of [EYE_IN, EYE_OTHER]){ ring(x, y, MOLECULES.pupilCmd[0], 12, .3); ring(x, y, MOLECULES.pupilCmd[0], 7, .7); } },
+  heard(p, { ring, dots }){ ring(p.x, p.y, MOLECULES.soundwave[0], 14, .3); ring(p.x, p.y, MOLECULES.spikes[0], 24, .7); dots(p.x, p.y, MOLECULES.spikes[0], 10, false); }
+};
+for (const k of LAPSE_IDS){
+  const L = LAPSE[k];
+  L.ride = lapseRide({
+    ref: k + "Ride", byId: L.byId,
+    col: l => MOLECULES[l.m][0],
+    kindOf: l => l.k || L.kindDefault,
+    restart: id => startLapse(k, id, true),
+    effect(e, p, col, fx){ if (LAPSE_EFFECTS[e]) LAPSE_EFFECTS[e](p, fx); }
+  });
+}
 
 /* CYCLE RIDE — one menstrual cycle in time-lapse: days at the ovary, the
    pituitary and the womb pass in a few seconds each (up to ~8 s for a week),
@@ -13858,6 +14903,7 @@ const Panel = (() => {
         <p class="sys-blurb">${esc(data.blurb)}</p>
         <ul class="sys-legend" aria-label="${esc(STRINGS.legend)}">${legend}</ul>
         ${id === "circulatory" ? `<button type="button" class="chip primary follow-btn" data-follow>${esc(STRINGS.followCell)}</button> <button type="button" class="chip follow-btn" data-platelet="cut">${esc(STRINGS.followPlatelet)}</button>` : ""}
+        ${LAPSE_IDS.filter(k => LAPSE[k].sysCard === id).map(k => `<button type="button" class="chip follow-btn" data-lapse="${k}:">${esc(STRINGS.lapse[k].follow)}</button>`).join(" ")}
         ${id === "nervous" ? `<button type="button" class="chip primary follow-btn" data-impulse="">${esc(STRINGS.followImpulse)}</button>` : ""}
         ${id === "endocrine" ? `<button type="button" class="chip primary follow-btn" data-cascade="">${esc(STRINGS.followCascade)}</button>` : ""}
         ${id === "respiratory" ? `<button type="button" class="chip primary follow-btn" data-breath="">${esc(STRINGS.followBreath)}</button>` : ""}
@@ -13909,6 +14955,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
     root.querySelectorAll("[data-platelet]").forEach(b => b.addEventListener("click", () => startPlatelet(b.dataset.platelet || null)));
+    bindLapse(root);
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
     cyLast = ""; bindCycle();
@@ -13935,7 +14982,9 @@ const Panel = (() => {
       (HEAT_FOR_TOPIC[id] ? `<button type="button" class="chip" data-heat="${HEAT_FOR_TOPIC[id]}">${esc(STRINGS.followHeat)}: ${esc(CONTENT.heat.journeys[HEAT_FOR_TOPIC[id]].name)}</button>` : ""),
       (CYCLE_FOR_TOPIC[id] ? `<button type="button" class="chip" data-cycleride="${CYCLE_FOR_TOPIC[id]}">${esc(STRINGS.followCycle)}: ${esc(CONTENT.cycleRide.journeys[CYCLE_FOR_TOPIC[id]].name)}</button>` : ""),
       (CALCIUM_FOR_TOPIC[id] ? `<button type="button" class="chip" data-calcium="${CALCIUM_FOR_TOPIC[id]}">${esc(STRINGS.followCalcium)}: ${esc(CONTENT.calcium.journeys[CALCIUM_FOR_TOPIC[id]].name)}</button>` : ""),
-      (PLATELET_FOR_TOPIC[id] ? `<button type="button" class="chip" data-platelet="${PLATELET_FOR_TOPIC[id]}">${esc(STRINGS.followPlatelet)}</button>` : "")
+      (PLATELET_FOR_TOPIC[id] ? `<button type="button" class="chip" data-platelet="${PLATELET_FOR_TOPIC[id]}">${esc(STRINGS.followPlatelet)}</button>` : ""),
+      ...LAPSE_IDS.filter(k => LAPSE[k].forTopic[id]).map(k => { const j = LAPSE[k].forTopic[id];
+        return `<button type="button" class="chip" data-lapse="${k}:${j}">${esc(STRINGS.lapse[k].follow)}: ${esc(CONTENT[k].journeys[j].name)}</button>`; })
     ].join("");
     const explorations = Object.values(EXPLORE_PAGES).filter(x => x.organs[id]).map(x => `<a class="deep-link" href="${esc(x.href)}?level=${encodeURIComponent(s.level)}&amp;hour=${(Math.round(s.hour * 100) / 100)}#${esc(x.organs[id])}"><div><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("");
     root.className = "panel-inner enter";
@@ -13990,6 +15039,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-cycleride]").forEach(b => b.addEventListener("click", () => startCycle(b.dataset.cycleride || null)));
     root.querySelectorAll("[data-calcium]").forEach(b => b.addEventListener("click", () => startCalcium(b.dataset.calcium || null)));
     root.querySelectorAll("[data-platelet]").forEach(b => b.addEventListener("click", () => startPlatelet(b.dataset.platelet || null)));
+    bindLapse(root);
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
   }
 
@@ -14146,6 +15196,51 @@ const Panel = (() => {
     root.querySelectorAll("[data-infection]").forEach(b => b.addEventListener("click", () => startInfection(b.dataset.infection)));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
   }
+  /* while following a LAPSE ride (a drug, an old red cell, light or sound): its
+     legs as numbered stops, the current one explained, and the kind's other rides */
+  function renderLapse(k, s){
+    const L = LAPSE[k], S = STRINGS.lapse[k], C = CONTENT[k], j = L.byId[s[k]], jc = C.journeys[j.id], seg = s[k + "Seg"] || 0, li = LEVEL_INDEX[s.level];
+    const text = levelText(C.stops[j.legs[seg].stop], s.level);
+    const steps = j.legs.map((l, i) => `<li style="--c:${MOLECULES[l.m][0]}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(C.stops[l.stop].name)}</li>`).join("");
+    const others = L.list.length > 1 ? `<div class="related"><div class="depth">${L.list.map(x =>
+      `<button type="button" class="chip${x.id === j.id ? " primary" : ""}" data-lapse="${k}:${x.id}"${x.id === j.id ? ` aria-pressed="true"` : ""}>${esc(C.journeys[x.id].name)}</button>`).join("")}</div></div>` : "";
+    const pharm = k === "drug" ? `<div class="related"><div class="depth"><a class="chip" href="explore/pharmacology.html?drug=${encodeURIComponent(j.id)}&amp;level=${encodeURIComponent(s.level)}&amp;hour=${Math.round(s.hour * 100) / 100}">${esc(STRINGS.pharmLink)}</a></div></div>` : "";
+    sim = null;
+    root.className = "panel-inner enter";
+    root.innerHTML = `
+      <div class="crumb">
+        <button type="button" class="link" data-home>
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
+        </button>
+        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+      </div>
+      <h2>${esc(S.title)}</h2>
+      <p class="lede">${esc(S.lede)}</p>
+      <section class="sys-card" style="--sc:${SYSTEM_BY_ID[j.sys].color}">
+        <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(jc.name)}</h3><span class="when">${esc(jc.group)}</span></div>
+        <p class="sys-blurb">${esc(jc.blurb)}</p>
+      </section>
+      <ol class="journey-steps">${steps}</ol>
+      <div class="reading">
+        <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
+        <p class="text">${text ? Glossary.linkify(text) : esc(STRINGS.missing)}</p>
+        <div class="depth">${depthChips(li)}</div>
+      </div>
+      ${others}${pharm}
+      <div class="related"><div class="depth">
+        <button type="button" class="chip" data-stop>${esc(STRINGS.stopFollowing)}</button>
+      </div></div>
+      <p class="hint">${esc(S.hint)}</p>`;
+    root.querySelector("[data-home]").addEventListener("click", () => stopLapse(k));
+    root.querySelector("[data-stop]").addEventListener("click", () => stopLapse(k));
+    bindLapse(root);
+    root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
+  }
+  /* chips that start a LAPSE ride: data-lapse="<kind>:<id>" (an empty id = the kind's first) */
+  function bindLapse(root){
+    root.querySelectorAll("[data-lapse]").forEach(b => b.addEventListener("click", () => { const [k, id] = b.dataset.lapse.split(":"); startLapse(k, id || null); }));
+  }
+
 
   /* while following calcium: its legs as numbered stops, the current one explained, and the other journey */
   function renderCalcium(s){
@@ -14484,8 +15579,9 @@ const Panel = (() => {
 
   function render(s, force){
     const stage = sleepMinute(s.hour) >= 0 ? sleepAt(s.hour).stage + HYPNO.segs.findIndex(g => sleepMinute(s.hour) < g.to) : "";
-    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic, liming = s.calcium != null && !s.topic, plugging = s.platelet != null && !s.topic;
-    const key = plugging ? `platelet:${s.platelet}|${s.level}|${s.plateletSeg}`
+    const following = s.follow != null && !s.topic, riding = s.impulse != null && !s.topic, lapse = s.cascade != null && !s.topic, breathing = s.breath != null && !s.topic, eating = s.bite != null && !s.topic, peeing = s.drop != null && !s.topic, fighting = s.infection != null && !s.topic, stepping = s.step != null && !s.topic, cooling = s.heat != null && !s.topic, cycling = s.cycle != null && !s.topic, liming = s.calcium != null && !s.topic, plugging = s.platelet != null && !s.topic, lapsing = s.topic ? null : LAPSE_IDS.find(k => s[k] != null) || null;
+    const key = lapsing ? `${lapsing}:${s[lapsing]}|${s.level}|${s[lapsing + "Seg"]}`
+              : plugging ? `platelet:${s.platelet}|${s.level}|${s.plateletSeg}`
               : liming ? `calcium:${s.calcium}|${s.level}|${s.calciumSeg}`
               : cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
               : cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
@@ -14502,7 +15598,7 @@ const Panel = (() => {
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
-    plugging ? renderPlatelet(s) : liming ? renderCalcium(s) : cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
+    lapsing ? renderLapse(lapsing, s) : plugging ? renderPlatelet(s) : liming ? renderCalcium(s) : cycling ? renderCycle(s) : cooling ? renderHeat(s) : stepping ? renderStep(s) : fighting ? renderInfection(s) : peeing ? renderDrop(s) : eating ? renderBite(s) : breathing ? renderBreath(s) : lapse ? renderCascade(s) : riding ? renderImpulse(s) : following ? renderJourney(s) : s.topic ? renderTopic(s) : renderIntro(s);
     if (!animate) root.classList.remove("enter");
     if (animate) $("#panel").scrollTop = 0;
   }
@@ -15206,11 +16302,8 @@ const InfectionCard = (() => {
       const b = e.target.closest("[data-j]"); if (!b) return;
       const cur = INFECTION_BY_ID[store.get().infection];
       if (b.dataset.j === "stop") stopInfection();
-      else if (b.dataset.j === "another"){
-        const bases = [...new Set(INFECTIONS.map(x => x.base))], i = bases.indexOf(cur.base);
-        startInfection(infectionId(bases[(i + 1) % bases.length], cur.vax));
-      }
-      else if (b.dataset.j === "vax") startInfection(infectionId(cur.base, !cur.vax));
+      else if (b.dataset.j === "another") startInfection(nextInfection(cur));
+      else if (b.dataset.j === "vax"){ if (infectionTwin(cur)) startInfection(infectionTwin(cur)); }
       else { InfectionRide.next(); tick(); }
     });
   }
@@ -15222,6 +16315,7 @@ const InfectionCard = (() => {
     const L = q.leg, col = MOLECULES[L.m][0];
     set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
     set("vax", INFECTION_BY_ID[q.id].vax, v => { els.vax.setAttribute("aria-pressed", v); els.vax.classList.toggle("primary", v); });
+    set("twin", !!infectionTwin(INFECTION_BY_ID[q.id]), v => { els.vax.disabled = !v; els.vax.title = v ? "" : STRINGS.noTwin; });
     set("where", CONTENT.infection.stops[L.stop].name, v => els.where.textContent = v);
     set("time", fmtDur(q.real), v => els.time.textContent = v);
     set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");
@@ -15605,6 +16699,91 @@ function stopPlatelet(){
   PlateletRide.stop();
   store.set({ platelet: null, plateletSeg: null, ridePaused: false });
 }
+
+/* =========================================================================
+   LAPSE CARDS — one card per LAPSE ride (a drug, an old red cell, light,
+   sound), built like the platelet card: where it is, what carries the story,
+   the kind of leg, real time elapsed and the time-lapse or slow motion
+   ========================================================================= */
+function lapseCard(k){
+  const L = LAPSE[k], S = STRINGS.lapse[k], Ride = L.ride, box = $("#" + k + "Card");
+  let els = null, last = {}, li = -1, arrived = false, scrub = null;
+  function build(){
+    box.innerHTML = `
+      <p class="j-kicker">${esc(S.following)}</p>
+      <p class="j-where"></p>
+      <div class="j-sat"><span>${esc(STRINGS.realTime)}</span><div class="j-bar"><i></i></div><b></b></div>
+      <p class="j-meta"></p>
+      <p class="j-toast"></p>
+      <div class="j-btns">
+        <button type="button" class="chip" data-j="next">${esc(STRINGS.nextStop)}</button>
+        ${L.list.length > 1 ? `<button type="button" class="chip" data-j="another">${esc(STRINGS.anotherRide)}</button>` : ""}
+        <button type="button" class="chip primary" data-j="stop">${esc(STRINGS.stopFollow)}</button>
+      </div>`;
+    els = { where: box.querySelector(".j-where"), bar: box.querySelector(".j-bar i"), time: box.querySelector(".j-sat b"),
+            meta: box.querySelector(".j-meta"), toast: box.querySelector(".j-toast"), next: box.querySelector("[data-j=next]") };
+    scrub = rideScrub(box, Ride, STRINGS.scrubRide, lapseClock(Ride));
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-j]"); if (!b) return;
+      if (b.dataset.j === "stop") stopLapse(k);
+      else if (b.dataset.j === "another"){ const i = L.list.findIndex(x => x.id === store.get()[k]); startLapse(k, L.list[(i + 1) % L.list.length].id); }
+      else { Ride.next(); tick(); }
+    });
+  }
+  const set = (key, v, f) => { if (last[key] !== v){ last[key] = v; f(v); } };
+  function tick(){
+    const s = store.get(); if (s[k] == null) return;
+    const q = Ride.info(); if (!q) return;
+    if (q.li !== li){ li = q.li; if (s[k + "Seg"] !== li) store.set({ [k + "Seg"]: li }); }
+    const leg = q.leg, col = MOLECULES[leg.m][0];
+    set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
+    set("where", CONTENT[k].stops[leg.stop].name, v => els.where.textContent = v);
+    set("time", fmtDur(q.real), v => els.time.textContent = v);
+    set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");
+    const f = q.factor, speed = f < 1 ? STRINGS.slowed(1 / f) : STRINGS.sped(f);
+    const meta = q.done ? STRINGS.lapseDone(fmtDur(q.total)) : `${MOLECULES[leg.m][1]} · ${S.kind[leg.kind]} · ${speed}`;
+    set("meta", meta, v => els.meta.textContent = v);
+    if (q.done !== arrived){
+      arrived = q.done;
+      els.toast.textContent = arrived ? CONTENT[k].journeys[q.id].effect : "";
+      els.toast.classList.toggle("on", arrived);
+      els.next.textContent = arrived ? STRINGS.replay : STRINGS.nextStop;
+    }
+    scrub.sync();
+  }
+  function reset(){ last = {}; li = -1; arrived = false; if (scrub) scrub.reset(); if (els){ els.toast.classList.remove("on"); els.next.textContent = STRINGS.nextStop; } }
+  function sync(s){
+    const on = s[k] != null && !s.topic;
+    if (on !== box.classList.contains("on")){
+      box.classList.toggle("on", on);
+      if (on){ reset(); tick(); }
+    }
+  }
+  return { build, tick, sync, reset };
+}
+for (const k of LAPSE_IDS) LAPSE[k].card = lapseCard(k);
+
+/* Start following a LAPSE ride (a given one, or the kind's first). Drugs are
+   taken, red cells removed, light seen and sounds heard at any hour, so the
+   clock stays where it is; the ride makes its system live. replay = start
+   again from the same hour. */
+function startLapse(k, id, replay = false){
+  const L = LAPSE[k];
+  stopRides(k);
+  id = L.byId[id] ? id : L.list[0].id;
+  if (store.get().live !== L.byId[id].sys) setLive(L.byId[id].sys);
+  const hour = replay ? L.ride.startHour() : store.get().hour;
+  store.set({ hour, playing: false });
+  L.ride.start(id, hour); L.card.reset();
+  store.set({ [k]: id, [k + "Seg"]: 0, topic: null, ridePaused: false });
+  L.card.tick();
+  showScene();
+}
+function stopLapse(k){
+  if (store.get()[k] == null) return;
+  LAPSE[k].ride.stop();
+  store.set({ [k]: null, [k + "Seg"]: null, ridePaused: false });
+}
 /* =========================================================================
    CYCLE CARD — over the body while a cycle is followed: where the ride is, the
    messenger, the cycle day, the hormone reading of the stop and the time-lapse
@@ -15692,7 +16871,8 @@ function stopCycle(){
 }
 /* end every ride except one (a new ride starting, or Back / Escape ending them all) */
 function stopRides(except){
-  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle, calcium: stopCalcium, platelet: stopPlatelet };
+  const stops = { follow: stopFollow, impulse: stopImpulse, cascade: stopCascade, breath: stopBreath, bite: stopBite, drop: stopDrop, infection: stopInfection, step: stopStep, heat: stopHeat, cycle: stopCycle, calcium: stopCalcium, platelet: stopPlatelet,
+    ...Object.fromEntries(LAPSE_IDS.map(k => [k, () => stopLapse(k)])) };
   for (const k in stops) if (k !== except) stops[k]();
 }
 
@@ -15726,6 +16906,7 @@ function cameraFor(s){
   if (s.cycle != null && !s.topic) return Camera.focusView(Scene.toView(CycleRide.pos()), CYCLE_W);
   if (s.calcium != null && !s.topic) return Camera.focusView(Scene.toView(CalciumRide.pos()), CALCIUM_W);
   if (s.platelet != null && !s.topic) return Camera.focusView(Scene.toView(PlateletRide.pos()), PLATELET_W);
+  for (const k of LAPSE_IDS) if (s[k] != null && !s.topic) return Camera.focusView(Scene.toView(LAPSE[k].ride.pos()), LAPSE[k].width);
   if (!s.topic) return Camera.homeView();
   const t = Topics.get(s.topic), p = Scene.toView(Scene.focusPoints[s.topic]), k = t.pull || 0, c = CONFIG.focusCenter;
   return Camera.focusView({ x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) }, t.zoom || 300);
@@ -15748,7 +16929,7 @@ store.subscribe((s, prev) => {
   }
   Pins.render(s);
   const free = !s.topic && !riding(s);
-  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle || s.calcium !== prev.calcium || s.platelet !== prev.platelet){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
+  if (s.follow !== prev.follow || s.impulse !== prev.impulse || s.cascade !== prev.cascade || s.breath !== prev.breath || s.bite !== prev.bite || s.drop !== prev.drop || s.infection !== prev.infection || s.step !== prev.step || s.heat !== prev.heat || s.cycle !== prev.cycle || s.calcium !== prev.calcium || s.platelet !== prev.platelet || LAPSE_IDS.some(k => s[k] !== prev[k])){ if (riding(s)) Camera.resetZoom(); Camera.go(cameraFor(s)); Hotspots.setVisible(free); }
   /* opening an organ, or animating another system, ends the ride */
   if (s.follow != null && (s.topic || s.live !== "circulatory")) queueMicrotask(stopFollow);
   if (s.impulse != null && (s.topic || s.live !== "nervous")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "nervous") stopImpulse(); });
@@ -15762,6 +16943,8 @@ store.subscribe((s, prev) => {
   if (s.cycle != null && (s.topic || s.live !== "reproductive" || s.sex !== "f")) queueMicrotask(() => { const t = store.get(); if (t.topic || t.live !== "reproductive" || t.sex !== "f") stopCycle(); });
   if (s.calcium != null && (s.topic || s.live !== CALCIUM_BY_ID[s.calcium].sys)) queueMicrotask(() => { const t = store.get(); if (t.calcium != null && (t.topic || t.live !== CALCIUM_BY_ID[t.calcium].sys)) stopCalcium(); });
   if (s.platelet != null && (s.topic || s.live !== PLATELET_BY_ID[s.platelet].sys)) queueMicrotask(() => { const t = store.get(); if (t.platelet != null && (t.topic || t.live !== PLATELET_BY_ID[t.platelet].sys)) stopPlatelet(); });
+  for (const k of LAPSE_IDS) if (s[k] != null && (s.topic || s.live !== LAPSE[k].byId[s[k]].sys))
+    queueMicrotask(() => { const t = store.get(); if (t[k] != null && (t.topic || t.live !== LAPSE[k].byId[t[k]].sys)) stopLapse(k); });
   Journey.sync(s);
   ImpulseCard.sync(s);
   CascadeCard.sync(s);
@@ -15774,6 +16957,7 @@ store.subscribe((s, prev) => {
   CycleCard.sync(s);
   CalciumCard.sync(s);
   PlateletCard.sync(s);
+  for (const k of LAPSE_IDS) LAPSE[k].card.sync(s);
   RideMode.sync(s);
   if (s.topic !== prev.topic){
     if (s.topic) Camera.resetZoom();
@@ -15799,7 +16983,7 @@ function applySystems(s){
    EXPORT — the adapter for the shared Export menu (EXPORT ENGINE, synced from
    organs/_template.html): figures, caption, link, settings, data and the clock
    ========================================================================= */
-const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle", "calcium", "platelet"];
+const RIDE_KINDS = ["follow", "impulse", "cascade", "breath", "bite", "drop", "infection", "step", "heat", "cycle", "calcium", "platelet", ...LAPSE_IDS];
 function rideEngines(){
   return {
     follow: { eng: { progress: Particles.lapProgress, seek: Particles.lapSeek }, start: id => startFollow(id), label: "One lap of the red cell" },
@@ -15813,7 +16997,8 @@ function rideEngines(){
     heat: { eng: HeatRide, start: id => startHeat(id), label: "The whole journey of the heat" },
     cycle: { eng: CycleRide, start: id => startCycle(id), label: "The whole cycle" },
     calcium: { eng: CalciumRide, start: id => startCalcium(id), label: "The whole journey of the calcium" },
-    platelet: { eng: PlateletRide, start: id => startPlatelet(id), label: "The whole journey of the platelet" }
+    platelet: { eng: PlateletRide, start: id => startPlatelet(id), label: "The whole journey of the platelet" },
+    ...Object.fromEntries(LAPSE_IDS.map(k => [k, { eng: LAPSE[k].ride, start: id => startLapse(k, id), label: STRINGS.lapse[k].whole }]))
   };
 }
 const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
@@ -15956,6 +17141,7 @@ function init(){
   CycleRide.init();
   CalciumRide.init();
   PlateletRide.init();
+  for (const k of LAPSE_IDS) LAPSE[k].ride.init();
   Hotspots.build();
   Controls.build();
   Journey.build();
@@ -15970,6 +17156,7 @@ function init(){
   CycleCard.build();
   CalciumCard.build();
   PlateletCard.build();
+  for (const k of LAPSE_IDS) LAPSE[k].card.build();
   RideMode.build();
   /* tap a red cell on the body to follow it */
   $("#scene").addEventListener("click", e => {
@@ -16050,7 +17237,7 @@ function init(){
     /* bullet time: while an impulse is followed the body (and the clock) run slowed down.
        Time-lapse: while a hormone cascade is followed the clock runs at the real
        time of the signal (capped), and the body faster (capped harder) */
-    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : st.calcium != null ? CalciumRide : st.platelet != null ? PlateletRide : null;
+    const lapse = st.cascade != null ? Cascade : st.bite != null ? BiteRide : st.drop != null ? DropRide : st.infection != null ? InfectionRide : st.heat != null ? HeatRide : st.calcium != null ? CalciumRide : st.platelet != null ? PlateletRide : (LAPSE[LAPSE_IDS.find(k => st[k] != null)] || {}).ride || null;
     const k = st.impulse != null ? Impulse.timeScale() : st.step != null ? StepRide.timeScale() : lapse ? lapse.timeScale() : st.breath != null ? BreathRide.timeScale() : 1;
     /* a paused ride freezes everything: the rider, the body and the clock */
     const paused = st.ridePaused && riding(st) && !st.topic;
@@ -16119,6 +17306,7 @@ function init(){
     CalciumCard.tick();
     PlateletRide.tick(brdt);
     PlateletCard.tick();
+    for (const k of LAPSE_IDS){ LAPSE[k].ride.tick(brdt); LAPSE[k].card.tick(); }
   }
   requestAnimationFrame(frame);
   /* the Export menu holds the loop and steps the body frame by frame */
@@ -16145,7 +17333,8 @@ function init(){
 }
 /* the view as URL parameters (read back by the store on start and by startRideFromURL):
    ?level=&hour=&topic=&shown=&live=&ride=<kind>:<id> */
-const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID, calcium: CALCIUM_BY_ID, platelet: PLATELET_BY_ID };
+const RIDES = { follow: null, impulse: IMPULSE_BY_ID, cascade: CASCADE_BY_ID, breath: BREATH_BY_ID, bite: BITE_BY_ID, drop: URINE_BY_ID, infection: INFECTION_BY_ID, step: STEP_BY_ID, heat: HEAT_BY_ID, cycle: CYCLE_BY_ID, calcium: CALCIUM_BY_ID, platelet: PLATELET_BY_ID,
+  ...Object.fromEntries(LAPSE_IDS.map(k => [k, LAPSE[k].byId])) };
 function rideOf(s){
   for (const kind of Object.keys(RIDES)) if (s[kind] != null)
     return { kind, id: kind === "follow" ? null : s[kind], seg: s[kind + "Seg"] ?? null };
@@ -16167,7 +17356,8 @@ function startRideFromURL(){
   const v = URLP.get("ride"); if (!v) return;
   const [kind, id] = v.split(":");
   if (!(kind in RIDES) || (RIDES[kind] && !RIDES[kind][id])) return;
-  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id), calcium: () => startCalcium(id), platelet: () => startPlatelet(id) };
+  const start = { follow: () => startFollow(), impulse: () => startImpulse(id), cascade: () => startCascade(id), breath: () => startBreath(id), bite: () => startBite(id), drop: () => startDrop(id), infection: () => startInfection(id), step: () => startStep(id), heat: () => startHeat(id), cycle: () => startCycle(id), calcium: () => startCalcium(id), platelet: () => startPlatelet(id),
+    ...Object.fromEntries(LAPSE_IDS.map(k => [k, () => startLapse(k, id)])) };
   requestAnimationFrame(() => start[kind]());
 }
 init();

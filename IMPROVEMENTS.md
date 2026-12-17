@@ -101,7 +101,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 ### 2.1 Immune & lymphatic
 - No infection state: an `infection` channel driven by the ride could feed core temperature, the white-cell counts, IL-6 and node size.
 - The ride shows one thread in sequence; in reality B- and T-cell responses overlap.
-- More germs: a cold virus, tetanus, a gut infection through the Peyer's patches with IgA, a urinary infection.
+- Simplified: the cold, gut, bladder and tetanus rides have no vaccinated or first-meeting twin of their own (tetanus has no first meeting by design), the gut's IgA cells home through the brain route's vein as a stand-in for the left venous angle, and the bladder's neutrophils reach it along the leg's artery.
 - Vaccinated is per ride, not a body-wide setting.
 - The neck nodes sit under the throat's label, so a tap there opens the throat.
 - The fat bite journey and the lymph layer draw separate chylomicron paths; they could share the lymph dots.

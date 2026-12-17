@@ -17,7 +17,8 @@
    and spleen panels' chips.
    For the immune system it also plays every infection journey (?ride=infection:<id>) stop by
    stop to the end, checks each stop's text at all four reading levels, the Vaccinated toggle
-   and "Another germ", and that tapping an armpit node starts the splinter journey.
+   (off for tetanus, met only vaccinated) and "Another germ", and that tapping an armpit node
+   starts the splinter journey.
    For the muscles & skeleton it plays the step journey (?ride=step:<id>) stop by stop from
    an hour outside the run (the clock must jump to the run), checks its text at four levels,
    that the foot lands and the bone bends when the ride says (the stride is pinned to it),
@@ -201,6 +202,15 @@ async function infections(page, fail){
   const last = Object.keys(C.journeys).pop();
   if (a !== (last.endsWith("Vax") ? last.slice(0, -3) : last + "Vax")) fail(`Vaccinated turned ${last} into ${a}`);
   if (!b || b === a || b.endsWith("Vax") !== a.endsWith("Vax")) fail(`"Another germ" turned ${a} into ${b}`);
+  /* a germ met only vaccinated (tetanus) has no twin: the toggle is off, and "Another germ"
+     from it stays among the vaccinated rides */
+  await page.goto(base + `?hour=10&ride=infection:tetanusVax`); await page.waitForTimeout(900);
+  await page.evaluate(() => { window.store = HumanPhysiology.store; });
+  const tw = await page.evaluate(() => ({ off: document.querySelector("#infectionCard [data-j=vax]").disabled }));
+  if (!tw.off) fail("the Vaccinated toggle is not disabled for tetanus, which has no first-meeting ride");
+  await page.click("#infectionCard [data-j=another]", { force: true }); await page.waitForTimeout(300);
+  const nx = await page.evaluate(() => HumanPhysiology.store.get().infection);
+  if (!nx || nx === "tetanusVax" || !nx.endsWith("Vax")) fail(`"Another germ" from tetanus went to ${nx}`);
   /* a tap on an armpit node (the third node drawn) starts the splinter; the neck nodes sit
      under the throat's label in the whole-body view, where a tap opens the throat */
   await page.click("#infectionCard [data-j=stop]"); await page.waitForTimeout(600);

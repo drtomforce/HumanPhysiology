@@ -42,7 +42,7 @@ Tap something on the body (or the button in a system's card) and the camera ride
 | A breath | Oxygen to a mitochondrion, CO₂ out, the chemoreflex, and dust swept up by cilia, locked to the body's own breathing. |
 | A bite (time-lapse) | Starch, fat, protein or fibre from the mouth to where it ends up. |
 | A drop (time-lapse) | Water, urea, glucose or the renin–angiotensin–aldosterone chain through the kidney. |
-| An infection (time-lapse) | A splinter or a flu virus from the first germ to immune memory, each with a vaccinated twin. |
+| An infection (time-lapse) | A splinter or a flu virus from the first germ to immune memory, each with a vaccinated twin; a cold that leaves memory for one strain only; Salmonella through a Peyer's patch to IgA in the gut; E. coli in the bladder, washed out but little remembered; and a garden thorn whose tetanus toxin is caught by the antitoxin of childhood jabs. |
 | A step (bullet time) | One stride of the run, from the motor cortex to the strain in the shin bone. |
 | The heat | Heat made in a running thigh, carried to the brain's thermostat and out through a sweat gland. |
 | A cycle (time-lapse) | One 28-day menstrual cycle in twelve stops, from one period to the next. |

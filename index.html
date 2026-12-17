@@ -4131,11 +4131,35 @@ body.riding .main.story-folded .panel{ display:none; }
         "blurb": "A flu virus lands in the nose and gets into the cells of its lining. Interferon slows it down, a dendritic cell carries it to a lymph node in the neck, and killer T cells and antibodies clear it in about a week, leaving memory cells behind.",
         "effect": "Flu cleared, and remembered"
       },
+      "cold": {
+        "name": "A cold virus → one strain remembered",
+        "group": "First meeting",
+        "blurb": "A rhinovirus from a door handle is rubbed into the nose. It grows in the cool lining at the back of the nose and harms few cells: the runny nose, sneezing and sore throat are the body’s own alarm. Antibodies clear it in about a week, but they know only this one of more than 160 kinds, which is why colds keep coming.",
+        "effect": "Cleared; this one strain remembered"
+      },
+      "gut": {
+        "name": "Salmonella → IgA in the gut",
+        "group": "First meeting",
+        "blurb": "Salmonella in an undercooked egg survives the stomach and slips through a gateway cell over a Peyer’s patch at the end of the small intestine. Neutrophils flood the gut wall, which gives the diarrhoea, while B cells in the patch learn to make IgA, travel round the body and come home to the gut to pour it onto the lining.",
+        "effect": "Cleared, with IgA on guard in the gut"
+      },
+      "uti": {
+        "name": "E. coli in the bladder → washed out",
+        "group": "First meeting",
+        "blurb": "E. coli from the gut climbs the short urethra into the bladder, grips its lining with hair-like pili and hides inside its surface cells. The lining calls in neutrophils, which spill into the urine, and every void washes bacteria out. It usually clears in days, but the bladder learns little, so it can happen again.",
+        "effect": "Washed out, but little remembered"
+      },
       "splinterVax": {
         "name": "A splinter, second time",
         "group": "Vaccinated, or met before",
         "blurb": "The same bacteria, but the body has met them before. Antibodies are already waiting in the blood, and memory cells answer within days instead of a week, so the bacteria are gone before an infection can take hold.",
         "effect": "Cleared in days"
+      },
+      "tetanusVax": {
+        "name": "A garden thorn, after tetanus jabs",
+        "group": "Vaccinated, or met before",
+        "blurb": "A rose thorn pushes soil and tetanus spores deep into the hand. In the airless wound they wake and make one of the most poisonous substances known. Antitoxin left by childhood jabs is already waiting in the tissue fluid and grips the toxin before it can reach a nerve ending, so nothing happens at all.",
+        "effect": "Toxin caught before it reached a nerve"
       },
       "fluVax": {
         "name": "A flu virus, after a flu jab",
@@ -4305,6 +4329,188 @@ body.riding .main.story-folded .panel{ display:none; }
         "hs": "A flu vaccine shows your immune system the virus’s haemagglutinin without making you ill, so you already have antibodies and memory cells. Antibodies in the lining of the nose and airways block many viruses before they can infect a cell.",
         "college": "Injected inactivated vaccines mainly raise serum IgG against haemagglutinin, which protects the lungs well and the nose less. A haemagglutination-inhibition titre of 1:40 or more is linked to about half the risk of infection.",
         "phd": "Seasonal vaccine effectiveness against medically attended influenza is typically 40–60% when the strains match, lower in older people and after antigenic drift. The nasal live attenuated vaccine also raises mucosal IgA and T cells. The strains are chosen twice a year, for each hemisphere, on WHO recommendations."
+      },
+      "inhaleCold": {
+        "name": "A cold virus reaches the nose",
+        "ms": "You touch a door handle that someone with a cold touched, then rub your nose. Tiny cold viruses ride in on your finger and land on the wet lining inside your nose.",
+        "hs": "Most colds are caused by rhinoviruses. They spread in droplets from coughs and sneezes, and by hands: from a runny nose to a surface or another hand, then to your own nose or eyes. Rhinoviruses grow best at about 33–35 °C, the temperature inside the nose, which is why they stay in the nose and throat rather than going deeper.",
+        "college": "Rhinoviruses are small non-enveloped positive-strand RNA picornaviruses, in three species (A, B and C) with more than 160 types. Most A and B types bind ICAM-1 on nasal epithelial cells (the ‘major group’), a minority bind the LDL receptor, and rhinovirus C uses CDHR3. Being non-enveloped, they survive on skin and surfaces for hours, so hands carry them as well as droplets and aerosols do.",
+        "phd": "Experimental studies disagree on the main route: Gwaltney and Hendley showed that self-inoculation from contaminated fingers onto the nasal or conjunctival mucosa transmits rhinovirus efficiently, while Dick and colleagues found aerosol transmission dominant among volunteers playing cards with infected men. The infectious dose is very small. Temperature-dependent replication has been tied to a weaker interferon response at nasal temperature (Foxman et al. 2015). Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "coldInfect": {
+        "name": "The virus copies itself",
+        "ms": "The virus gets into a few cells of the nose lining and uses them to make thousands of copies of itself. You don’t feel anything yet.",
+        "hs": "Inside a cell the virus turns the cell’s machinery to making new viruses. Within about a day the first new viruses are released and infect neighbouring cells. Unlike flu, a rhinovirus infects only a small share of the lining cells and kills few of them.",
+        "college": "After receptor binding and uncoating, the RNA genome is translated as one polyprotein, cleaved by the viral proteases 2A and 3C, and copied by the viral RNA polymerase 3D. Shedding starts within about a day and peaks around days 2–3. Biopsies show patchy infection of a small fraction of ciliated epithelial cells with little cytopathic damage, in contrast with influenza.",
+        "phd": "The scarcity of cell death in natural infection led to the view that rhinovirus illness is largely immunopathological. Viral proteases cleave host translation factors and nuclear pore proteins, and 3C interferes with interferon signalling. Rhinovirus is detected in a substantial share of asymptomatic people, especially children, which complicates attributing illness to it. Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Winther et al. 1986 (JAMA) on nasal biopsies."
+      },
+      "coldSymptoms": {
+        "name": "A runny nose: the body’s alarm",
+        "ms": "Now you feel it: a tickly throat, sneezing and a runny nose. These are not the virus hurting you. They are your body raising the alarm, washing the nose and bringing in helpers.",
+        "hs": "Infected cells release alarm signals (cytokines). They widen the small vessels so the nose swells and leaks fluid, make the glands pour out mucus and call in neutrophils. Bradykinin makes the throat sore. The mucus turns thick, yellow or green as neutrophils fill it: a sign of the immune system at work, not of a bacterial infection, so it does not need antibiotics. Symptoms start a day or two after infection and are worst on days 2–3.",
+        "college": "Infected epithelium releases IL-8 (CXCL8), IL-6, IL-1β and type I and III interferons; kinins (bradykinin) rise in nasal secretions and correlate with symptoms. Vasodilatation, plasma leakage and glandular secretion give rhinorrhoea and congestion; neutrophil myeloperoxidase colours the mucus. Sneezing is a trigeminal reflex. Fever is unusual in adults. A cold usually lasts 7–10 days, and a cough can persist longer.",
+        "phd": "Nasal lavage IL-8 concentrations track symptom scores in experimental colds (Turner et al. 1998), and intranasal bradykinin reproduces sore throat and nasal obstruction. Antihistamines help little beyond their anticholinergic drying effect, consistent with kinins rather than histamine being central. Rhinovirus triggers most asthma and COPD exacerbations, in part through impaired interferon responses of asthmatic epithelium (Wark et al. 2005). Key sources: Heikkinen and Järvinen 2003 (Lancet); Jacobs et al. 2013 (Clin Microbiol Rev)."
+      },
+      "clearCold": {
+        "name": "Cold cleared",
+        "ms": "After about a week the antibodies and T cells have caught the last of the virus. The nose stops running and the cells that were lost are replaced.",
+        "hs": "Antibodies in the blood and IgA on the lining of the nose bind the virus so it can no longer enter cells, and T cells clear the infected cells. Most colds are gone within 7–10 days, though a cough can linger. Antibiotics don’t help because colds are caused by viruses. Rest, fluids and paracetamol or ibuprofen for aches are what help.",
+        "college": "Serum neutralising IgG and nasal secretory IgA rise from about 1–2 weeks and are strain-specific; viral shedding falls over the first week but low-level shedding can last up to 2–3 weeks. Recovery of the ciliated epithelium and mucociliary clearance takes some weeks. Secondary bacterial sinusitis or otitis media complicates a minority, more often in children.",
+        "phd": "Pre-existing serotype-specific neutralising antibody protects against infection and illness on challenge, but heterotypic protection is weak, which together with the number of types explains frequent reinfection. Clearance can begin before the antibody rise, implicating innate and T-cell responses. Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "coldMemory": {
+        "name": "Remembered: this one strain",
+        "ms": "Memory cells now remember this cold virus. But there are more than 160 kinds of cold virus, and the memory only fits this one. That is why you can catch a cold again and again.",
+        "hs": "Memory B and T cells and antibodies against this rhinovirus last for years, so it is unlikely to make you ill again. But each of the 160 or so types has a different coat, and antibodies to one barely recognise the others. Adults catch two or three colds a year and young children six to eight. It is also why there is no cold vaccine.",
+        "college": "Protective immunity is directed at the variable capsid proteins VP1–VP3, so it is largely type-specific. The diversity of types (A, B and C) and their co-circulation, with several types active in a community each season, defeat a monovalent vaccine. Polyvalent inactivated vaccines covering 25–50 types have induced neutralising antibody in primates, but none is licensed.",
+        "phd": "Attempts at broadly protective vaccines target conserved regions (VP4, the N-terminus of VP1) or T-cell epitopes, with limited success so far. A 50-valent inactivated rhinovirus vaccine induced broad neutralising antibody in rhesus macaques (Lee et al. 2016, Nature Communications). Key sources: Jacobs et al. 2013 (Clin Microbiol Rev); Heikkinen and Järvinen 2003 (Lancet)."
+      },
+      "salmonellaIleum": {
+        "name": "Salmonella reaches the gut",
+        "ms": "An undercooked egg carries a few Salmonella bacteria. Most are killed by the acid in the stomach, but some get through and travel down the small intestine to its end.",
+        "hs": "Salmonella is caught from undercooked eggs, chicken and meat, or from food handled with unwashed hands. Stomach acid kills most of it, so it takes a fairly large number of bacteria to cause illness, and people whose stomach acid is reduced by medicines are more easily infected. The survivors move down to the last part of the small intestine, the ileum, where they meet the gut’s own lymph tissue. Illness starts about 12 to 72 hours after the meal.",
+        "college": "Non-typhoidal Salmonella enterica serovars (Enteritidis, Typhimurium) cause gastroenteritis after an incubation of about 6–72 hours, usually 12–36. Gastric acid is the first barrier, and acid suppression, recent antibiotics (which reduce colonisation resistance from the microbiota) and young or old age raise the risk. Salmonella’s acid tolerance response helps a fraction survive. Bile in the small intestine regulates its invasion genes.",
+        "phd": "The infectious dose varies widely with the food matrix (fatty foods such as chocolate and cheese protect bacteria from acid) and host factors; outbreak data suggest doses below 10³ can cause illness. Colonisation resistance by the microbiota, including short-chain fatty acids and competition for nutrients, is lost after antibiotics, which is exploited in the streptomycin-pretreated mouse model. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "mCell": {
+        "name": "Through a gateway cell",
+        "ms": "The gut wall has special gateway cells that let the immune system peek at what is in the gut. Salmonella sneaks in through one of these gates into a patch of immune cells.",
+        "hs": "Above each Peyer’s patch the gut lining has M cells, which have no thick mucus or brush border and pass samples of the gut contents to the immune cells underneath. Salmonella uses this route on purpose. It injects its own proteins into the cell with a tiny needle, which makes the cell swallow it.",
+        "college": "M (microfold) cells in the follicle-associated epithelium transcytose particles and microbes to the subepithelial dome of the Peyer’s patch, where dendritic cells and macrophages wait. Salmonella invades M cells and enterocytes using its SPI-1 type III secretion system, whose effectors (such as SopE and SipA) rearrange the host cell’s actin to make it engulf the bacterium. Inside cells it survives in a Salmonella-containing vacuole using a second system, SPI-2.",
+        "phd": "M cells express glycoprotein 2, which binds FimH-positive bacteria, and their differentiation depends on RANKL and the transcription factor Spi-B. Salmonella can also be sampled directly by dendritic cells extending dendrites between enterocytes (Rescigno et al. 2001). SPI-1 effectors also trigger inflammation through Rho GTPases and NOD1, which Salmonella exploits. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Mabbott et al. 2013 (Mucosal Immunol)."
+      },
+      "gutAlarm": {
+        "name": "Neutrophils flood the gut wall",
+        "ms": "The gut wall sounds the alarm, and neutrophils rush in from the blood. The fight makes the gut wall swollen and leaky, and you get stomach cramps, a fever and diarrhoea.",
+        "hs": "Infected lining cells and macrophages release alarm chemicals that call huge numbers of neutrophils into the gut wall and onto its surface. The inflamed wall leaks fluid and salt into the gut, giving diarrhoea, cramps and often a fever that lasts four to seven days. The main danger is losing water, so drinking enough (oral rehydration solution if needed) is the main treatment, and most healthy adults don’t need antibiotics.",
+        "college": "Epithelial and macrophage sensing (TLR5 for flagellin, NOD1 and NOD2, the NLRC4 inflammasome) drives IL-8 (CXCL8), IL-1β and IL-23 → IL-22 and IL-17, recruiting neutrophils and inducing antimicrobial peptides. The result is an inflammatory diarrhoea, often with neutrophils in the stool. Antibiotics are kept for severe illness, infants, older or immunocompromised people, or invasive disease, because in uncomplicated cases they don’t shorten illness and can prolong carriage.",
+        "phd": "Salmonella profits from the inflammation it provokes: neutrophil-generated reactive oxygen species oxidise thiosulphate to tetrathionate, which Salmonella can respire and commensal anaerobes cannot, giving it a growth edge in the inflamed gut (Winter et al. 2010, Nature). Lipocalin-2 and calprotectin sequester iron and zinc, but Salmonella resists both. Key sources: Haraga, Ohlson and Miller 2008 (Nat Rev Microbiol); Winter et al. 2010 (Nature)."
+      },
+      "dcGut": {
+        "name": "To the gut’s lymph nodes",
+        "ms": "A dendritic cell picks up pieces of the Salmonella and carries them along the gut’s lymph vessels to lymph nodes tucked in the tissue that holds the gut in place.",
+        "hs": "Dendritic cells in the patch show Salmonella pieces to T and B cells right there, and others carry them through the lymph to the mesenteric lymph nodes, in the sheet of tissue that holds the intestine. These nodes act as a firewall: they stop bacteria from the gut from spreading into the rest of the body.",
+        "college": "CD103⁺ dendritic cells migrate via afferent lymphatics to the mesenteric lymph nodes in a CCR7-dependent way and prime naive T and B cells there, while antigen is also presented in the Peyer’s patch itself. The mesenteric nodes contain bacteria that cross the epithelium, so systemic spread is rare in healthy hosts but more common in infants, older people and those with impaired immunity.",
+        "phd": "Macpherson and Uhr (2004, Science) showed that dendritic cells carry live commensal bacteria only as far as the mesenteric lymph nodes, which therefore act as a barrier between mucosal and systemic immunity. Gut dendritic cells express RALDH and make retinoic acid, which imprints gut-homing receptors on the lymphocytes they prime. Key sources: Macpherson and Uhr 2004 (Science); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "igaSwitch": {
+        "name": "B cells learn to make IgA",
+        "ms": "In the gut’s lymph tissue, B cells are told to make a special antibody for the gut called IgA. They are also given an address label: ‘come back to the gut’.",
+        "hs": "Most B cells first make IgM. Here, signals from helper T cells and from the gut itself tell them to switch to making IgA, the antibody made for wet surfaces like the gut. Vitamin A from food, turned into retinoic acid by the gut’s dendritic cells, gives the new cells receptors that will steer them back to the gut wall. The body makes more IgA than all its other antibodies put together.",
+        "college": "Class switch recombination to IgA in Peyer’s patches and mesenteric nodes is driven by TGF-β with T follicular helper cells (CD40L, IL-21), and partly T-independently by APRIL and BAFF. Retinoic acid induces the integrin α4β7 and the chemokine receptor CCR9 on the activated B cells and plasmablasts, which bind MAdCAM-1 on gut venules and CCL25 made by the small-intestinal epithelium. Adults make several grams of IgA a day.",
+        "phd": "Retinoic acid from gut dendritic cells is required for the gut-homing imprint (Iwata et al. 2004; Mora et al. 2006, Science), and vitamin A deficiency depletes IgA plasma cells in the lamina propria. Germinal centres in Peyer’s patches are chronically active, driven by the microbiota. Key sources: Mora et al. 2006 (Science); Macpherson et al. 2008 (Mucosal Immunol); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "homeGut": {
+        "name": "Out and back home to the gut",
+        "ms": "The new IgA-making cells leave in the lymph, ride the blood all the way round the body, and use their address label to come back and settle in the wall of the gut.",
+        "hs": "The young plasma cells leave the nodes in the lymph, climb the thoracic duct and join the blood at the base of the neck. They circulate round the whole body, but only stick to the vessels of the gut wall, where their homing receptors fit. There they settle just under the lining, close to where the germ was met.",
+        "college": "Plasmablasts leave via efferent lymph and the thoracic duct, circulate, and extravasate into the lamina propria through α4β7–MAdCAM-1 adhesion and CCR9–CCL25 signalling. The common mucosal immune system means some IgA plasmablasts primed in the gut also reach other mucosae, such as the mammary gland, which is how breast milk carries IgA against the mother’s gut microbes.",
+        "phd": "Anti-α4β7 antibody (vedolizumab) blocks lymphocyte homing to the gut and is used in inflammatory bowel disease, which shows the specificity of this address system in humans. Gut-derived IgA plasmablasts can be detected in blood about a week after oral vaccination or infection, peaking at 7–10 days, and this is used to measure mucosal vaccine responses. Key sources: Mora et al. 2006 (Science); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "siga": {
+        "name": "IgA poured onto the lining",
+        "ms": "The plasma cells in the gut wall make IgA, and the lining cells carry it across and pour it out onto the inside of the gut. There it grabs the Salmonella before it can get in, and you get better.",
+        "hs": "Plasma cells under the lining make IgA in pairs. A receptor on the lining cells picks the pairs up, carries them through the cell and releases them into the gut with a piece of the receptor still attached, which protects them from being digested. This secretory IgA coats bacteria and stops them from sticking to and entering the lining. With it, and with neutrophils, most people clear Salmonella in four to seven days, though they can carry it in the stool for some weeks.",
+        "college": "Dimeric IgA, joined by the J chain, binds the polymeric immunoglobulin receptor (pIgR) on the basolateral surface of enterocytes, is transcytosed and cleaved at the apical surface, leaving the secretory component bound. Secretory IgA works mainly by immune exclusion: it agglutinates and entraps bacteria in mucus without triggering inflammation, as it fixes complement poorly. Faecal shedding of non-typhoidal Salmonella lasts about five weeks on average and is longer after antibiotics.",
+        "phd": "IgA can enchain dividing bacteria, so that daughter cells stay linked and are cleared with the faeces, which reduces colonisation and the emergence of invasive clones (Moor et al. 2017, Nature). IgA-deficient people (about 1 in 600 white Europeans) are mostly well because IgM can be secreted by pIgR instead. Key sources: Moor et al. 2017 (Nature); Macpherson et al. 2008 (Mucosal Immunol)."
+      },
+      "gutMemory": {
+        "name": "Gut memory, for a while",
+        "ms": "Some IgA-making cells and memory cells stay behind in the gut and its nodes. They give some protection against this Salmonella, but not perfect and not forever.",
+        "hs": "Memory B cells and long-lived plasma cells in the gut wall keep some IgA against this Salmonella. The protection is real but partial: there are many kinds of Salmonella, and gut immunity fades faster than the memory left in the blood by a jab. That is why vaccines given by mouth, like the cholera and typhoid ones, protect for a limited number of years.",
+        "college": "Memory B cells persist in Peyer’s patches and mesenteric nodes, and IgA plasma cells in the lamina propria can be long-lived. Protection is largely serovar-specific. Oral typhoid (Ty21a) and cholera vaccines induce secretory IgA and protect for a few years, while systemic infection with typhoidal Salmonella relies more on T-cell (Th1) and IgG immunity. Non-typhoidal Salmonella in healthy adults rarely recurs from the same source.",
+        "phd": "Lamina propria IgA plasma cells can persist for decades in humans, as shown by their carbon-14 dating and by antigen-specific cells after rotavirus exposure (Landsverk et al. 2017, J Exp Med), though their specificities are dominated by the microbiota. Re-exposure re-engages germinal centres in Peyer’s patches, where memory B cells are re-selected (Bergqvist et al. 2013). Key sources: Landsverk et al. 2017 (J Exp Med); Murphy’s Janeway’s Immunobiology (10th ed.)."
+      },
+      "utiClimb": {
+        "name": "E. coli climbs the urethra",
+        "ms": "E. coli bacteria that normally live in the gut find their way to the opening of the urethra, the tube urine leaves by. Slowly, they climb up it into the bladder.",
+        "hs": "Most urinary infections are caused by E. coli from the person’s own gut. The bacteria settle around the opening of the urethra and climb up into the bladder. Women get many more bladder infections than men because a woman’s urethra is only about 4 cm long and its opening is close to the anus; a man’s is about 20 cm.",
+        "college": "Uropathogenic E. coli (UPEC) causes about three-quarters of uncomplicated cystitis; others include Klebsiella, Proteus, Enterococcus and Staphylococcus saprophyticus. Infection ascends from colonisation of the periurethral area and vaginal introitus, which sexual intercourse, spermicides and low oestrogen after the menopause promote. Up to half of women have at least one urinary infection in their lifetime.",
+        "phd": "UPEC strains carry pathogenicity islands encoding adhesins (type 1 and P pili), toxins (α-haemolysin, CNF1) and siderophores, and are phylogenetically mostly from group B2. The gut is the reservoir, and the same strain is often found in stool and urine. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Foxman 2014 (Infect Dis Clin North Am)."
+      },
+      "fimbriae": {
+        "name": "Gripping the bladder lining",
+        "ms": "Normally urine washes germs out. But these bacteria have tiny hooks on their surface, and they hook on to the lining of the bladder so the urine can’t wash them away.",
+        "hs": "Each time you urinate, bacteria are washed out, so to stay the bacteria must hold on. E. coli has hundreds of hair-like pili, each tipped with a protein that grabs sugars on the bladder’s surface cells. Drinking more and urinating often helps wash them out before they get a grip.",
+        "college": "Type 1 pili end in the adhesin FimH, which binds mannose on uroplakin Ia on the superficial umbrella cells of the urothelium. FimH forms a catch bond that strengthens under the shear of flowing urine. P pili (PapG), which bind globosides in the kidney, matter more in pyelonephritis. Uromodulin (Tamm–Horsfall protein) in urine carries mannose and acts as a decoy that binds type 1 pili.",
+        "phd": "Small-molecule mannosides that block FimH reduce bladder colonisation in mice and are in development as non-antibiotic treatments; D-mannose itself has been studied, but a 2024 UK trial found it did not prevent recurrence. Uromodulin-knockout mice are more susceptible to type 1-piliated E. coli. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Mulvey et al. 1998 (Science)."
+      },
+      "ibc": {
+        "name": "Hiding inside the lining",
+        "ms": "Some bacteria push inside the big flat cells that line the bladder. There they multiply in a hidden ball, safe from the immune system for a while.",
+        "hs": "Gripping the cells makes them swallow some of the bacteria. Inside, the bacteria multiply into clumps of thousands, hidden from antibodies and neutrophils. The bladder fights back by shedding its infected surface cells into the urine, which removes many bacteria but exposes the cells underneath.",
+        "college": "FimH binding triggers invasion of umbrella cells, where UPEC forms intracellular bacterial communities (IBCs), biofilm-like aggregates that later burst out as filamentous bacteria. Infected umbrella cells exfoliate by apoptosis, and some bacteria persist in deeper transitional cells as quiescent intracellular reservoirs, a proposed source of recurrence with the same strain.",
+        "phd": "IBCs were described in mice (Anderson et al. 2003, Science) and then seen in exfoliated cells in the urine of women with cystitis (Rosen et al. 2007, PLoS Med). Quiescent reservoirs survive antibiotic courses that sterilise the urine and can re-emerge when the urothelium is injured. Key sources: Anderson et al. 2003 (Science); Flores-Mireles et al. 2015 (Nat Rev Microbiol)."
+      },
+      "utiAlarm": {
+        "name": "The bladder sounds the alarm",
+        "ms": "The bladder lining notices the bacteria and sends out alarm signals. Now it burns when you pee, and you feel you need to go all the time, even when there is little to come out.",
+        "hs": "Bladder cells sense a molecule on the bacteria’s outer coat and send out chemical alarm signals that call neutrophils and make the lining inflamed. The inflamed lining gives the symptoms of cystitis: burning on passing urine, needing to go often and urgently, and a dull ache low in the belly. A high fever or pain in the back would mean the infection has climbed to the kidney, which needs a doctor quickly.",
+        "college": "Urothelial TLR4, with CD14, senses lipopolysaccharide and drives IL-6 and IL-8 (CXCL8) secretion; IL-6 appears in urine and can cause a mild acute-phase response. Mast cells release histamine and TNF. Afferent C fibres sensitised by inflammation give urgency, frequency and dysuria. Fever, loin pain and rigors point to pyelonephritis, where P-piliated strains predominate.",
+        "phd": "Mice lacking TLR4 (C3H/HeJ) fail to recruit neutrophils and become chronic carriers, and in children low TLR4 expression is associated with asymptomatic bacteriuria rather than symptomatic infection (work by Svanborg and colleagues), so the symptoms reflect the host response as much as the bacteria. Key sources: Flores-Mireles et al. 2015 (Nat Rev Microbiol); Ragnarsdóttir et al. 2011 (Nat Rev Urol) on innate immunity in the urinary tract."
+      },
+      "utiNeutro": {
+        "name": "Neutrophils ride to the bladder",
+        "ms": "The bone marrow sends out neutrophils, and the blood carries them to the bladder wall in less than a minute.",
+        "hs": "Neutrophils from the bone marrow ride the blood to the bladder wall, squeeze out of the small vessels, and follow the alarm chemicals through the bladder lining towards the bacteria.",
+        "college": "Neutrophils are recruited by CXCL8 through CXCR1, roll and adhere on activated endothelium, and transmigrate across both the endothelium and the urothelium into the lumen. Neutrophil recruitment is the key early defence: mice lacking CXCR2 (the mouse IL-8 receptor) develop bacteraemia and kidney abscesses.",
+        "phd": "Low neutrophil CXCR1 expression is found in children prone to pyelonephritis and their families (Frendéus et al. 2000, J Exp Med), linking a genetic variant in neutrophil recruitment to susceptibility. Key sources: Frendéus et al. 2000 (J Exp Med); Flores-Mireles et al. 2015 (Nat Rev Microbiol)."
+      },
+      "pyuria": {
+        "name": "White cells in the urine",
+        "ms": "So many neutrophils cross into the urine that it can look cloudy. A test strip dipped in the urine changes colour, which tells the doctor there is an infection.",
+        "hs": "Neutrophils cross the bladder lining into the urine, where they swallow bacteria. White cells in the urine are called pyuria. A dipstick test detects an enzyme from them and nitrite, which bacteria like E. coli make from nitrate in the urine if it stays in the bladder for a few hours. In a woman under 65 with typical symptoms, the diagnosis is often made from the symptoms alone.",
+        "college": "Pyuria (above about 10 white cells per µL) is a sensitive marker of urinary infection. Dipstick leukocyte esterase detects neutrophil esterases; nitrite is produced by nitrate reductase of Enterobacterales and needs about four hours of bladder dwell time, so it is often negative in frequent voiders. UK guidance (NICE NG109 and the UKHSA guide) uses symptoms in women under 65 and urine culture in men, pregnancy, older people and treatment failure.",
+        "phd": "In women with typical symptoms, a negative dipstick lowers but does not exclude infection, which is why UK guidance advises against dipstick-only decisions; in people over 65, asymptomatic bacteriuria and pyuria are common and should not be treated. Key sources: UKHSA, Diagnosis of urinary tract infections (2020 update); NICE NG109 (2018)."
+      },
+      "utiFlush": {
+        "name": "Washed out",
+        "ms": "Every time you pee, bacteria, shed cells and neutrophils are washed out. With a few days of antibiotics, or sometimes on its own, the infection clears.",
+        "hs": "Urine flow is one of the bladder’s main defences: each void flushes out bacteria and the shed cells holding them. In women, cystitis often gets better on its own within a week, but a short course of an antibiotic clears it faster. In the UK it is usually three days of nitrofurantoin or pivmecillinam for a woman, and seven days for a man or in pregnancy.",
+        "college": "Voiding removes most bacteria, and the bladder empties to a small residual volume; incomplete emptying (prostatic enlargement, neurogenic bladder, stones, catheters) predisposes to infection. In women with lower UTI, NICE NG109 recommends nitrofurantoin (if eGFR ≥ 45 mL/min/1.73 m²) or pivmecillinam for 3 days, with a back-up prescription an option; men and pregnant women get 7 days.",
+        "phd": "Placebo arms of trials suggest about a quarter to a half of women with uncomplicated cystitis improve within a week without antibiotics, at the cost of slower relief and a small risk of pyelonephritis (Falagas et al. 2009). Ibuprofen alone reduced antibiotic use but led to more pyelonephritis than fosfomycin (Gágyor et al. 2015, BMJ). Key sources: NICE NG109 (2018); Gágyor et al. 2015 (BMJ)."
+      },
+      "utiNoMemory": {
+        "name": "Little remembered",
+        "ms": "This time the body doesn’t keep a strong memory of the germ. Bladder infections can come back, and about one woman in four gets another within six months.",
+        "hs": "Unlike flu or a splinter, a bladder infection leaves little lasting immunity. The infection stays on the surface, the bladder makes little antibody, and the gut keeps supplying new bacteria. About a quarter of women have another infection within six months. Drinking enough and not holding urine for long may help; women with frequent infections can be offered vaginal oestrogen after the menopause, or a preventive antibiotic.",
+        "college": "Cystitis induces only a weak, short-lived antibody response, in part because the bladder favours a tissue-repair response and IL-10, which limits adaptive immunity. Recurrence (about 25% within 6 months) may be reinfection from the gut or relapse from intracellular reservoirs. Prophylaxis options in NICE NG112 include methenamine hippurate, vaginal oestrogen after the menopause and low-dose antibiotics.",
+        "phd": "In mice, cystitis-induced IL-10 and mast cell-driven suppression limit antibody responses (Chan et al. 2013), and bladder-resident memory T cells form but protect poorly. Methenamine hippurate was non-inferior to antibiotic prophylaxis in the ALTAR trial (Harding et al. 2022, BMJ). Key sources: Foxman 2014 (Infect Dis Clin North Am); NICE NG112 (2018); Harding et al. 2022 (BMJ)."
+      },
+      "thorn": {
+        "name": "A thorn carries spores in",
+        "ms": "A rose thorn pricks your hand while you are gardening. It pushes a little soil deep into the skin, and in the soil are tiny, tough sleeping forms of the tetanus germ called spores.",
+        "hs": "The tetanus germ, Clostridium tetani, lives in soil and animal dung as spores: tough, dormant forms that survive heat, drying and disinfectants for years. A small, deep wound from a thorn, nail or splinter is the classic way in, and the wound can be so small it is forgotten.",
+        "college": "Clostridium tetani is a Gram-positive, strictly anaerobic, spore-forming bacillus found worldwide in soil. Tetanus-prone wounds are deep puncture wounds, wounds with soil or manure, devitalised tissue or a foreign body, burns and compound fractures, and wounds left untreated for more than six hours. In about a fifth of cases no wound is found.",
+        "phd": "Spores resist boiling and many disinfectants because of their dehydrated core, dipicolinic acid and protective coat; they are destroyed by autoclaving. Global tetanus deaths have fallen steeply with immunisation, maternal and neonatal tetanus most of all, and in the UK cases are now rare, mostly in older adults never fully vaccinated and in people who inject drugs. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017."
+      },
+      "germinate": {
+        "name": "Spores wake and make toxin",
+        "ms": "Deep in the wound there is no air. The spores wake up, turn into bacteria and start making a poison called tetanus toxin. It is one of the strongest poisons in the world.",
+        "hs": "In a deep wound with dead tissue there is very little oxygen, which is what tetanus bacteria need. The spores germinate, the bacteria multiply a little, and they release tetanus toxin. The bacteria themselves stay in the wound and do little harm; it is the toxin that makes people ill.",
+        "college": "Germination needs a low oxidation–reduction potential, found in necrotic or foreign-body-containing tissue. The bacteria release tetanospasmin, a 150 kDa zinc metalloprotease encoded on a plasmid, made of a heavy chain (binding and translocation) and a light chain (the protease). The estimated lethal dose for humans is about 2.5 ng per kg body weight. Incubation is 3–21 days, usually about 8, and shorter incubation means more severe disease.",
+        "phd": "The heavy chain binds polysialogangliosides and nidogens at the neuromuscular junction. Because the lethal dose is so small, the amount of toxin made in clinical tetanus is far below what is needed to induce antibodies, so recovery from tetanus does not confer immunity and survivors must be vaccinated. Key sources: UK Green Book chapter 30 (Tetanus); Yen and Thwaites 2019 (Lancet)."
+      },
+      "antitoxinReady": {
+        "name": "Antitoxin already waiting",
+        "ms": "Because you had your tetanus jabs as a child, antibodies against the toxin are already in your blood and in the fluid around the wound. They grab the toxin as soon as it is made.",
+        "hs": "Tetanus vaccine is toxoid: tetanus toxin made harmless with formaldehyde. It teaches the immune system to make antibodies (antitoxin) against the real toxin without causing disease. In the UK five doses, three as a baby, one before school and one as a teenager, are thought to protect for life, and the antibodies stay in the blood and leak into the tissue fluid around any wound.",
+        "college": "Toxoid induces IgG antitoxin, which neutralises tetanospasmin by blocking its binding to nerve terminals. A serum level of 0.01 IU/mL is usually taken as protective. The UK schedule gives three primary doses at 8, 12 and 16 weeks, a preschool booster and a teenage booster. IgG distributes into interstitial fluid, so antitoxin meets the toxin in the wound before it can be taken up.",
+        "phd": "Antitoxin can only neutralise toxin outside neurons: once internalised, the toxin is beyond reach. Tetanus antitoxin titres decay with a half-life of about 11 years (Amanna, Carlson and Slifka 2007), and the 0.01 IU/mL threshold comes from animal protection data, so boosters are given where protection may have lapsed. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017; Amanna, Carlson and Slifka 2007 (NEJM)."
+      },
+      "toxinBlocked": {
+        "name": "The toxin never reaches a nerve",
+        "ms": "Without the antibodies, the toxin would creep up the nerves into the spinal cord and make muscles lock tight. With them, it is caught in the wound. That is why there is no ‘first meeting’ version of this ride: tetanus is too dangerous to meet without a vaccine.",
+        "hs": "Unvaccinated, the toxin would enter the endings of the nerves that work the muscles, travel up them to the spinal cord over days, and block the nerve cells that tell muscles to relax. Muscles would stiffen and spasm: lockjaw first, then the back and breathing muscles. Even with intensive care, tetanus still kills about one in ten. And surviving it leaves no immunity, because the amount of toxin is too small to teach the immune system. Here, the antitoxin has already bound it, so none gets in.",
+        "college": "Untreated, tetanospasmin enters motor nerve terminals, is carried by retrograde axonal transport to the spinal cord and brainstem, and crosses into inhibitory interneurons, where its light chain cleaves synaptobrevin (VAMP2) and blocks release of glycine and GABA. Disinhibited motor neurons fire, giving rigidity, trismus, opisthotonus and spasms, with autonomic instability. Treatment is wound care, human tetanus immunoglobulin, metronidazole, sedation and ventilation; case fatality with intensive care is roughly 10–20%.",
+        "phd": "Schiavo et al. (1992, Nature) showed that tetanus and botulinum B toxins cleave synaptobrevin; the difference between the spastic tetanus and flaccid botulism lies in the toxins’ trafficking, tetanus toxin being sorted to retrograde carriers and released at the spinal cord. Key sources: Schiavo et al. 1992 (Nature); Yen and Thwaites 2019 (Lancet); UK Green Book chapter 30 (Tetanus)."
+      },
+      "tetanusMemory": {
+        "name": "Memory, and no booster needed",
+        "ms": "The wound heals and nothing else happens. Memory cells from your jabs are still there, so you don’t even need another jab for this wound.",
+        "hs": "Neutrophils clean up the wound and its bacteria, and the antitoxin and memory B cells from the vaccine remain. In the UK, someone who has had all five doses doesn’t need another for a wound like this, though the wound should still be cleaned well. Someone not fully vaccinated would be given a dose, and for a high-risk wound tetanus immunoglobulin as well.",
+        "college": "Memory B cells from the vaccine series persist for decades and respond to a booster within days. UK Green Book guidance: for a tetanus-prone wound in someone fully immunised (five doses) no further vaccine is needed, with human tetanus immunoglobulin only for high-risk wounds; if incompletely immunised or the status is unknown, a dose of vaccine is given and immunoglobulin for tetanus-prone wounds. Other countries give a booster if the last dose was more than 5–10 years ago.",
+        "phd": "Antitoxin persistence after a complete primary series and boosters supports lifelong protection in most people, and population data from the UK show tetanus almost exclusively in people with incomplete or unknown vaccination. Key sources: UK Green Book chapter 30 (Tetanus); WHO tetanus vaccines position paper 2017; Amanna, Carlson and Slifka 2007 (NEJM)."
       }
     }
   },
@@ -5384,7 +5590,28 @@ body.riding .main.story-folded .panel{ display:none; }
   "Glanzmann thrombasthenia": {"def": "An inherited lack of the GPIIb/IIIa receptor: platelets stick to a wound but cannot stick to each other.", "match": ["Glanzmann thrombasthenia"]},
   "Bernard–Soulier syndrome": {"def": "An inherited lack of GPIb, so platelets cannot be caught on von Willebrand factor at a wound.", "match": ["Bernard–Soulier syndrome", "Bernard-Soulier syndrome"]},
   "haemophilia": {"def": "The inherited loss of clotting factor VIII (A) or IX (B). The platelet plug forms but is never made firm, so bleeding restarts.", "match": ["haemophilia A and B", "haemophilia A", "haemophilia B", "haemophilia", "hemophilia"]},
-  "granulation tissue": {"def": "The soft pink tissue of new vessels and fibroblasts that fills a wound under the scab in the first days.", "match": ["granulation tissue"]}
+  "granulation tissue": {"def": "The soft pink tissue of new vessels and fibroblasts that fills a wound under the scab in the first days.", "match": ["granulation tissue"]},
+  "rhinovirus": {"def": "The virus behind most colds. It grows in the cool lining of the nose, and there are more than 160 kinds.", "match": ["rhinoviruses", "rhinovirus"]},
+  "ICAM-1": {"def": "A sticky protein on cell surfaces that most cold viruses use as their door into nose cells.", "match": ["ICAM-1"]},
+  "bradykinin": {"def": "A short protein made in inflamed tissue that widens vessels, makes them leaky and causes pain, such as a cold’s sore throat.", "match": ["bradykinin"]},
+  "Salmonella": {"def": "A gut bacterium caught from undercooked eggs, poultry or meat that causes diarrhoea, cramps and fever for about a week.", "match": ["Salmonella"]},
+  "M cells": {"def": "Gateway cells in the gut lining over Peyer’s patches that pass samples of the gut contents to immune cells below.", "match": ["M cells", "M cell", "microfold cells"]},
+  "secretory IgA": {"def": "IgA carried across the lining of the gut or airways and released onto it, with a piece of its carrier still attached that protects it from digestion.", "match": ["secretory IgA"]},
+  "class switching": {"def": "A B cell changing the kind of antibody it makes (from IgM to IgG, IgA or IgE) while keeping what it recognises.", "match": ["class switch recombination", "class switching", "class switch"]},
+  "retinoic acid": {"def": "A signal made from vitamin A. In the gut it tells new immune cells to come back to the gut wall.", "match": ["retinoic acid"]},
+  "E. coli": {"def": "Escherichia coli, a bacterium that lives harmlessly in the gut, but some strains cause urinary infections or food poisoning.", "match": ["E. coli", "Escherichia coli"]},
+  "pili": {"def": "Hair-like strands on a bacterium’s surface, tipped with a protein that grips the cells it infects.", "match": ["pili", "pilus"]},
+  "cystitis": {"def": "Inflammation of the bladder, usually from a bacterial infection: burning, frequent and urgent urination.", "match": ["cystitis"]},
+  "pyuria": {"def": "White blood cells in the urine, a sign of infection or inflammation of the urinary tract.", "match": ["pyuria"]},
+  "pyelonephritis": {"def": "An infection that has climbed to the kidney, with fever and pain in the back. It needs prompt treatment.", "match": ["pyelonephritis"]},
+  "nitrofurantoin": {"def": "An antibiotic that concentrates in the urine, used for bladder infections.", "match": ["nitrofurantoin"]},
+  "tetanus": {"def": "A disease caused by a toxin from soil bacteria in a wound, making muscles lock in spasm. Vaccination prevents it.", "match": ["tetanus"]},
+  "spores": {"def": "Tough, dormant forms of some bacteria that survive heat, drying and disinfectants for years and wake when conditions suit.", "match": ["spores", "spore"]},
+  "toxoid": {"def": "A bacterial toxin made harmless, used as a vaccine so the body learns to make antitoxin.", "match": ["toxoid"]},
+  "antitoxin": {"def": "Antibodies that bind a toxin and stop it working.", "match": ["antitoxin"]},
+  "tetanospasmin": {"def": "The tetanus toxin. It travels up nerves to the spinal cord and stops the nerve cells that let muscles relax.", "match": ["tetanospasmin", "tetanus toxin"]},
+  "lockjaw": {"def": "Spasm of the jaw muscles, so the mouth cannot open: often the first sign of tetanus.", "match": ["lockjaw", "trismus"]},
+  "retrograde transport": {"def": "Carriage of material back along a nerve fibre from its ending to the cell body.", "match": ["retrograde axonal transport", "retrograde transport"]}
 }
 </script>
 
@@ -6834,7 +7061,8 @@ const STRINGS = {
   anotherInfection: "Another germ",
   vaccinated: "Vaccinated",
   infectionDone: t => `Done after ${t} of real time`,
-  infectionKind: { step: "cells at work", blood: "riding the blood", lymph: "in the lymph" },
+  noTwin: "This germ has only one version of the ride",
+  infectionKind: { step: "cells at work", blood: "riding the blood", lymph: "in the lymph", urine: "in the urine" },
   followStep: "Follow a step",
   followingStep: "Step ride · bullet time",
   stepTitle: "Journey of a step",
@@ -8113,8 +8341,20 @@ Object.assign(MOLECULES, {
   bacteria: ["#7f9a2e", "Bacteria"], histamine: ["#e0688c", "Histamine and cytokines"], neutrophil: ["#c9a0dc", "Neutrophils"],
   dendritic: ["#d99a3a", "Dendritic cell"], tcell: ["#6f7fd8", "T cells"], bcell: ["#3fa3c9", "B cells"],
   plasma: ["#2f7fb3", "Plasma cells"], antibody: ["#2a9d8f", "Antibodies"], memory: ["#9b6fd8", "Memory cells"],
-  virus: ["#c8503f", "Flu virus"], interferon: ["#e3a335", "Interferon"]
+  virus: ["#c8503f", "Flu virus"], interferon: ["#e3a335", "Interferon"],
+  rhino: ["#d0784a", "Cold virus"], salmonella: ["#a07a2a", "Salmonella"], iga: ["#1f8a9a", "IgA"],
+  ecoli: ["#8a8f2e", "E. coli"], tetanus: ["#6b7a3a", "Tetanus spores and bacteria"], toxin: ["#b0324e", "Tetanus toxin"]
 });
+/* the other germs: a cold in the nose; Salmonella through a Peyer's patch at the
+   end of the ileum to the mesenteric nodes, whose IgA plasmablasts climb the
+   thoracic duct to the left venous angle and home back to the gut wall; E. coli
+   up the urethra into the bladder, met by neutrophils from the marrow; and
+   tetanus spores in a thorn wound in the same hand as the splinter, whose toxin
+   the vaccinated person's antitoxin catches in the wound. */
+const GUT_PATCH = bodyPt(...PEYER[0]), GUT_WALL = bodyPt(...PEYER[1]), GUT_NODE = bodyPt(...MESENTERIC[1]);
+const GUT_LYMPH = "M612 612 C612 598 611 584 610 572";                                      /* Peyer's patch → mesenteric node */
+const GUT_NODE_OUT = "M610 572 C607 568 604 564 602 560 L602 300 C604 290 612 284 624 284"; /* → thoracic duct → left venous angle */
+const BLADDER_IN = bodyPt(...BLADDER_PT);
 const NEUTRO_RIDE = { stop: "neutroRide", m: "neutrophil", t: 20, b: 1, jump: true, path: [cP(STERNUM), ...TO_HAND] };
 const DC_ARM = { stop: "dcLymph", m: "dendritic", t: 18 * HOUR, k: "lymph", path: [cD(ARM_LYMPH)] };
 const DC_NOSE = { stop: "dcFlu", m: "dendritic", t: 18 * HOUR, k: "lymph", path: [cD(NOSE_LYMPH)] };
@@ -8147,6 +8387,35 @@ const INFECTIONS = [
     { stop: "clearFlu", m: "antibody", t: 2 * DAY, step: true },
     { stop: "memory", m: "memory", t: 4 * DAY, step: true, at: NECK_NODE }
   ] },
+  { id: "cold", base: "cold", vax: false, effect: "memory", legs: [
+    { stop: "inhaleCold", m: "rhino", t: 5, step: true, at: NOSE_PT },
+    { stop: "coldInfect", m: "rhino", t: 10 * HOUR, step: true },
+    { stop: "coldSymptoms", m: "histamine", t: 2 * DAY, step: true },
+    DC_NOSE,
+    { stop: "abFlu", m: "antibody", t: 30, b: 1, path: AB_NOSE.path },
+    { stop: "clearCold", m: "antibody", t: 4 * DAY, step: true },
+    { stop: "coldMemory", m: "memory", t: 3 * DAY, step: true, at: NECK_NODE }
+  ] },
+  { id: "gut", base: "gut", vax: false, effect: "iga", legs: [
+    { stop: "salmonellaIleum", m: "salmonella", t: DAY, step: true, at: GUT_PATCH },
+    { stop: "mCell", m: "salmonella", t: 2 * HOUR, step: true },
+    { stop: "gutAlarm", m: "neutrophil", t: DAY, step: true },
+    { stop: "dcGut", m: "dendritic", t: 12 * HOUR, k: "lymph", path: [cD(GUT_LYMPH)] },
+    { stop: "igaSwitch", m: "bcell", t: 4 * DAY, step: true, at: GUT_NODE },
+    { stop: "homeGut", m: "plasma", t: DAY, k: "lymph", path: [cD(GUT_NODE_OUT), cV(RT.brain, VENOUS_ANGLE), ...LUNGS, cA(RT.gut, 0, GUT_WALL), cP(GUT_WALL)] },
+    { stop: "siga", m: "iga", t: 2 * DAY, step: true, at: GUT_WALL },
+    { stop: "gutMemory", m: "memory", t: 3 * DAY, step: true, at: GUT_NODE }
+  ] },
+  { id: "uti", base: "uti", vax: false, effect: "washed", legs: [
+    { stop: "utiClimb", m: "ecoli", t: 12 * HOUR, k: "urine", path: [cD(URETHRA_D, true), cP(BLADDER_IN)] },
+    { stop: "fimbriae", m: "ecoli", t: 6 * HOUR, step: true, at: BLADDER_IN },
+    { stop: "ibc", m: "ecoli", t: 12 * HOUR, step: true },
+    { stop: "utiAlarm", m: "histamine", t: 6 * HOUR, step: true },
+    { stop: "utiNeutro", m: "neutrophil", t: 20, b: 1, jump: true, path: [cP(STERNUM), ...LUNGS, cA(RT.legL, 0, BLADDER_IN), cP(BLADDER_IN)] },
+    { stop: "pyuria", m: "neutrophil", t: DAY, step: true },
+    { stop: "utiFlush", m: "neutrophil", t: 2 * DAY, k: "urine", path: [cD(URETHRA_D)] },
+    { stop: "utiNoMemory", m: "antibody", t: 2 * DAY, step: true, at: BLADDER_IN }
+  ] },
   { id: "splinterVax", base: "splinter", vax: true, effect: "memory", legs: [
     { stop: "splinter", m: "bacteria", t: 10, step: true, at: HAND_PT },
     { stop: "alarm", m: "histamine", t: 30 * 60, step: true },
@@ -8159,6 +8428,15 @@ const INFECTIONS = [
     AB_ARM,
     { stop: "clearFast", m: "antibody", t: DAY, step: true },
     { stop: "memory", m: "memory", t: 2 * DAY, step: true, at: ARM_NODE }
+  ] },
+  { id: "tetanusVax", base: "tetanus", vax: true, effect: "memory", legs: [
+    { stop: "thorn", m: "tetanus", t: 10, step: true, at: HAND_PT },
+    { stop: "germinate", m: "toxin", t: 2 * DAY, step: true },
+    { stop: "antitoxinReady", m: "antibody", t: 6 * HOUR, step: true },
+    { stop: "toxinBlocked", m: "toxin", t: DAY, step: true },
+    NEUTRO_RIDE,
+    { stop: "neutrophils", m: "neutrophil", t: DAY, step: true },
+    { stop: "tetanusMemory", m: "memory", t: 3 * DAY, step: true, at: ARM_NODE }
   ] },
   { id: "fluVax", base: "flu", vax: true, effect: "memory", legs: [
     { stop: "inhale", m: "virus", t: 5, step: true, at: NOSE_PT },
@@ -8174,8 +8452,16 @@ const INFECTIONS = [
 const INFECTION_BY_ID = Object.fromEntries(INFECTIONS.map(x => [x.id, x]));
 /* the same germ, first meeting or vaccinated */
 const infectionId = (base, vax) => base + (vax ? "Vax" : "");
+/* the germ's twin with the other setting, or null if it has none (tetanus is met only vaccinated) */
+const infectionTwin = x => INFECTION_BY_ID[infectionId(x.base, !x.vax)] ? infectionId(x.base, !x.vax) : null;
+/* the next germ that has a ride with this setting */
+function nextInfection(x){
+  const bases = [...new Set(INFECTIONS.map(y => y.base))], i = bases.indexOf(x.base);
+  for (let k = 1; k <= bases.length; k++){ const id = infectionId(bases[(i + k) % bases.length], x.vax); if (INFECTION_BY_ID[id]) return id; }
+  return x.id;
+}
 /* organ panels offer the infection journey that passes through */
-const INFECTION_FOR_TOPIC = { throat: "flu", lungs: "flu", skin: "splinter", bones: "splinter", spleen: "splinter" };
+const INFECTION_FOR_TOPIC = { throat: "cold", lungs: "flu", skin: "splinter", bones: "splinter", spleen: "splinter", gut: "gut", kidneys: "uti" };
 /* tapping a lymph node, the tonsils, the spleen, the thymus or a moving cell on the body */
 function tapInfection(id, h){
   return id === "arm" ? "splinter" : id === "neck" ? "flu" : id ? defaultInfection(h) : null;
@@ -10024,6 +10310,8 @@ const InfectionRide = lapseRide({
   restart: id => startInfection(id, true),
   effect(e, p, col, { ring, dots }){
     if (e === "memory"){ ring(p.x, p.y, MOLECULES.memory[0], 22, .3); ring(p.x, p.y, MOLECULES.memory[0], 38, .7); dots(p.x, p.y, MOLECULES.antibody[0], 12, false); }
+    if (e === "iga"){ ring(p.x, p.y, MOLECULES.iga[0], 20, .3); ring(p.x, p.y, MOLECULES.iga[0], 34, .7); dots(p.x, p.y, MOLECULES.iga[0], 14, false); }
+    if (e === "washed"){ ring(p.x, p.y, MOLECULES.neutrophil[0], 20, .3); dots(p.x, p.y, MOLECULES.ecoli[0], 10, false); }
   }
 });
 
@@ -15206,11 +15494,8 @@ const InfectionCard = (() => {
       const b = e.target.closest("[data-j]"); if (!b) return;
       const cur = INFECTION_BY_ID[store.get().infection];
       if (b.dataset.j === "stop") stopInfection();
-      else if (b.dataset.j === "another"){
-        const bases = [...new Set(INFECTIONS.map(x => x.base))], i = bases.indexOf(cur.base);
-        startInfection(infectionId(bases[(i + 1) % bases.length], cur.vax));
-      }
-      else if (b.dataset.j === "vax") startInfection(infectionId(cur.base, !cur.vax));
+      else if (b.dataset.j === "another") startInfection(nextInfection(cur));
+      else if (b.dataset.j === "vax"){ if (infectionTwin(cur)) startInfection(infectionTwin(cur)); }
       else { InfectionRide.next(); tick(); }
     });
   }
@@ -15222,6 +15507,7 @@ const InfectionCard = (() => {
     const L = q.leg, col = MOLECULES[L.m][0];
     set("col", col, v => { box.style.setProperty("--jc", v); els.bar.style.background = v; });
     set("vax", INFECTION_BY_ID[q.id].vax, v => { els.vax.setAttribute("aria-pressed", v); els.vax.classList.toggle("primary", v); });
+    set("twin", !!infectionTwin(INFECTION_BY_ID[q.id]), v => { els.vax.disabled = !v; els.vax.title = v ? "" : STRINGS.noTwin; });
     set("where", CONTENT.infection.stops[L.stop].name, v => els.where.textContent = v);
     set("time", fmtDur(q.real), v => els.time.textContent = v);
     set("bar", Math.round(q.real / q.total * 200), v => els.bar.style.width = v / 2 + "%");

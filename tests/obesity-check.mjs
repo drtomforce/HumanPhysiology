@@ -103,7 +103,9 @@ for (const scheme of ["light", "dark"]){
   /* ---- energy balance ---- */
   const eb = (params = {}) => page.evaluate(p => {
     const H = window.__obesity, o = H.energy({ ...H.DEFAULTS, ...p }), s = H.ebSum(o);
-    return { ...s, at2: o[0].W - o[Math.round(2 * 365 / H.EB.EVERY)].W };
+    const days = o.map(x => x.d), at = d => o.find(x => x.d >= d);
+    return { ...s, at2: o[0].W - at(730).W, daily: [1, 2, 3, 4, 5, 6].every(d => days.includes(d)),
+      sums: o.every(x => Math.abs(o[0].W - x.W - (x.lostF + x.lostL + x.lostG)) < 1e-6), g3: at(3).lostG, g90: at(90).lostG };
   }, params);
   const e0 = await eb(), ed = await eb({ bmi: 35, cut: 3000 }), eo = await eb({ bmi: 35, cut: 3000, walk: 30, dur: 1 }), ew = await eb({ bmi: 35, walk: 30 });
   ok(Math.abs(e0.lost4) < .05 && Math.abs(e0.app4) < .01 && e0.E0 > 7.5 && e0.E0 < 9.5, `energy balance, reference: ${e0.E0.toFixed(1)} MJ a day, weight steady (${e0.lost4.toFixed(2)} kg)`);
@@ -111,6 +113,10 @@ for (const scheme of ["light", "dark"]){
   ok(ed.lostA1 > 4 * ed.lost1 && ed.lostN4 > 3 * ed.lost4, `the push-back: ${ed.lost1.toFixed(1)} kg at a year against ${ed.lostA1.toFixed(0)} kg by arithmetic; ${ed.lost4.toFixed(1)} kg at four years against ${ed.lostN4.toFixed(1)} kg with a fixed appetite`);
   ok(ed.app4 > 1.5 && ed.lep4 < 97 && ed.ghr4 > 104 && ed.ee4 < 0, `kept up: appetite +${ed.app4.toFixed(1)} MJ/day, leptin ${ed.lep4.toFixed(0)}%, ghrelin ${ed.ghr4.toFixed(0)}%, expenditure ${ed.ee4.toFixed(1)} MJ/day`);
   ok(eo.at2 < .5 * eo.lost1 && eo.lost4 < 1, `eased off after a year: ${eo.lost1.toFixed(1)} kg off at a year, ${eo.at2.toFixed(1)} at two, ${eo.lost4.toFixed(1)} at four`);
+  ok(ed.daily && ed.sums && ed.wk1 > 2 * (ed.lost1 / 52) && ed.gw1 > .15 && ed.gw1 < .6 && ed.g3 > .8 * ed.gw1, `the first week: ${ed.wk1.toFixed(2)} kg, ${ed.gw1.toFixed(2)} kg of it glycogen and water (gone within three days: ${ed.g3.toFixed(2)} kg), against ${(ed.lost1 / 52).toFixed(2)} kg a week over the year; fat + lean + glycogen and water add up to the weight lost`);
+  const el = await eb({ bmi: 24, cut: 2000 });
+  ok(ed.lean1 > .15 && ed.lean1 < .3 && el.lean1 > ed.lean1 + .08, `Forbes: lean tissue is ${(100 * ed.lean1).toFixed(0)}% of a year's loss at BMI 35, ${(100 * el.lean1).toFixed(0)}% at BMI 24`);
+  ok(ed.nadir > 4 && Math.abs(ed.lostA1 / ed.lostA4 - .25) < .01, `the arithmetic line stays at 32 MJ per kg`);
   ok(ew.lost4 > .3 && ew.lost4 < 2, `a 30-minute walk alone: ${ew.lost4.toFixed(1)} kg at four years`);
 
   /* ---- the page itself ---- */
@@ -146,8 +152,8 @@ for (const scheme of ["light", "dark"]){
   await page.click('#walkSeg button[data-v="30"]');
   await page.waitForTimeout(300);
   const bal = await page.evaluate(() => ({ items: [...document.querySelectorAll("[data-alt-x]")].length, dur: !document.getElementById("durLine").hidden,
-    note: !!document.querySelector("#balance .alt-note, #balance [class*=note]"), lost: document.querySelector('[data-ro="lost1"]').textContent }));
-  ok(durHidden && bal.dur && bal.items === 7, `the diet: the diet's length shows once there is one, seven changes listed (${bal.items}), lost after a year ${bal.lost}`);
+    note: !!document.querySelector("#balance .alt-note, #balance [class*=note]"), lost: document.querySelector('[data-ro="lost1"]').textContent, gw: document.querySelector('[data-ro="gw1"]').textContent, lean: document.querySelector('[data-ro="lean1"]').textContent }));
+  ok(durHidden && bal.dur && bal.items === 7, `the diet: the diet's length shows once there is one, seven changes listed (${bal.items}), lost after a year ${bal.lost}, of it glycogen and water ${bal.gw} in the first week and lean tissue ${bal.lean}`);
 
   for (const id of view.scen){
     await page.evaluate(i => { const n = document.querySelector(`[data-alt-scen="${i}"]`); if (n) n.click(); }, id);

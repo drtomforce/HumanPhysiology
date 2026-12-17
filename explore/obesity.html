@@ -628,7 +628,7 @@ canvas.trace{ display:block; width:100%; }
     </div>
     <div class="sec-grid">
       <div class="panel fig">
-        <canvas class="trace" id="balChart" data-export-name="A diet day by day, energy in and out" height="460" aria-label="Four years from the start of a diet, for the woman with the BMI set above: above, her weight in kg as it really goes, with thin lines for what the weight would do if her appetite didn't rise and for the arithmetic of 32 MJ per kilogram; in the middle, the energy she eats and burns each day in MJ, with what her appetite asks for as a dashed line; below, leptin and ghrelin as a percentage of their values at the start. Dashed grey lines show a woman with a steady BMI of 24."></canvas>
+        <canvas class="trace" id="balChart" data-export-name="A diet day by day, energy in and out" height="560" aria-label="Four years from the start of a diet, for the woman with the BMI set above: above, her weight in kg as it really goes, with thin lines for what the weight would do if her appetite didn't rise and for the arithmetic of 32 MJ per kilogram; in the middle, the energy she eats and burns each day in MJ, with what her appetite asks for as a dashed line; then leptin and ghrelin as a percentage of their values at the start; at the bottom, what she has lost in kg as fat, lean tissue, and glycogen with its water. Dashed grey lines show a woman with a steady BMI of 24."></canvas>
         <div class="legend" id="eLegend"></div>
       </div>
       <aside class="side">
@@ -841,10 +841,10 @@ canvas.trace{ display:block; width:100%; }
    "kicker": "Energy in, energy out",
    "title": "Why a diet stops working, and the weight comes back",
    "intro": {
-    "ms": "Put the woman you set up above on a diet: she eats less every day, and maybe walks too. Her weight falls, then stops falling, even though she keeps to the diet. Her body fights back: her fat sends out less leptin and her stomach more ghrelin, so she gets hungrier, and a lighter body burns less. Ease off the diet and watch the weight come back.",
-    "hs": "Weight changes when the energy you eat and the energy you burn don't match. Cut what she eats and her weight falls, but a lighter body burns less energy, and her appetite rises as leptin falls and ghrelin rises. So the weight levels off within months, far short of what simple arithmetic predicts, and she has to resist a stronger hunger every day to keep it off.",
-    "college": "An energy-balance model: weight changes by the gap between intake and expenditure, 32 MJ per kg. Expenditure falls with the weight (about 92 kJ a day per kg) and a little more by adaptive thermogenesis, while appetite rises by about 420 kJ a day for each kg lost. The thin lines show the same diet if her appetite never changed, and the arithmetic that ignores both.",
-    "phd": "After Hall 2011: dW/dt = (I − E)/ρ with ρ = 32 MJ/kg, E = E0 + 92 kJ/day per kg × ΔW − 0.14 × the cut in intake (adaptive thermogenesis), and intake = I0 + an appetite drive of 420 kJ/day per kg lost (Polidori 2016), built up on τ = 60 days, minus her effort. The feedback on intake is about four times that on expenditure, so the plateau comes at roughly a fifth of the loss with a fixed appetite, within about six months."
+    "ms": "Put the woman you set up above on a diet: she eats less every day, and maybe walks too. Her weight falls, then stops falling, even though she keeps to the diet. Her body fights back: her fat sends out less leptin and her stomach more ghrelin, so she gets hungrier, and a lighter body burns less. Ease off the diet and watch the weight come back. The first week she loses weight fast, but much of that is water stored with her sugar reserve, not fat.",
+    "hs": "Weight changes when the energy you eat and the energy you burn don't match. Cut what she eats and her weight falls, but a lighter body burns less energy, and her appetite rises as leptin falls and ghrelin rises. So the weight levels off within months, far short of what simple arithmetic predicts, and she has to resist a stronger hunger every day to keep it off. The first week's loss is fast because she uses up some of her glycogen, which is stored with about three times its weight of water; after that she loses mostly fat, and some muscle and other lean tissue.",
+    "college": "An energy-balance model: weight changes by the gap between intake and expenditure, 32 MJ per kg. Expenditure falls with the weight (about 92 kJ a day per kg) and a little more by adaptive thermogenesis, while appetite rises by about 420 kJ a day for each kg lost. The thin lines show the same diet if her appetite never changed, and the arithmetic that ignores both. The bottom panel splits the loss: glycogen and its water go in the first days, then fat and lean tissue, with a larger lean share the leaner she is (Forbes's rule).",
+    "phd": "After Hall 2011: dW/dt = (I − E)/ρ with ρ = 32 MJ/kg, E = E0 + 92 kJ/day per kg × ΔW − 0.14 × the cut in intake (adaptive thermogenesis), and intake = I0 + an appetite drive of 420 kJ/day per kg lost (Polidori 2016), built up on τ = 60 days, minus her effort. The feedback on intake is about four times that on expenditure, so the plateau comes at roughly a fifth of the loss with a fixed appetite, within about six months. Weight is fat + lean + glycogen × 3.7 (2.7 kg water per kg): glycogen follows carbohydrate intake as dG/dt = CI − kG² (Hall 2008), and the rest splits by Forbes's dL/dF = 10.4 kg / F (Hall 2007) at 39.5 and 7.6 MJ/kg, which averages about 32 MJ/kg at 40 kg of fat."
    }
   },
   "risk": {
@@ -1385,9 +1385,9 @@ canvas.trace{ display:block; width:100%; }
    },
    "balance": {
     "ms": "{diet}. After a year she has lost {lost1} kg, not the {lostA1} kg the sums predict. At four years she is {lost4} kg lighter, and her appetite asks for {app4} MJ a day more than at the start.",
-    "hs": "{diet}: {lost1} kg lost after a year (the arithmetic of 32 MJ per kg says {lostA1} kg). Her weight levels off at about {nadir} kg down within {nadirm} months; at four years she has lost {lost4} kg. Her leptin is {lep4}% and her ghrelin {ghr4}% of what they were, and her appetite asks for {app4} MJ a day more.",
-    "college": "{diet}: −{lost1} kg at a year against −{lostA1} kg by arithmetic and −{lostN1} kg with a fixed appetite; −{lost4} kg at four years (fixed appetite −{lostN4} kg). Expenditure {ee4} MJ/day from the start; appetite drive +{app4} MJ/day; leptin {lep4}%, ghrelin {ghr4}% of baseline.",
-    "phd": "{diet}: ΔW −{lost1} kg at 1 y (arithmetic −{lostA1}, fixed appetite −{lostN1}), nadir −{nadir} kg at {nadirm} months, −{lost4} kg at 4 y; ΔE {ee4} MJ/d, drive +{app4} MJ/d, leptin {lep4}%, ghrelin {ghr4}%."
+    "hs": "{diet}: {lost1} kg lost after a year (the arithmetic of 32 MJ per kg says {lostA1} kg). Her weight levels off at about {nadir} kg down within {nadirm} months; at four years she has lost {lost4} kg. Her leptin is {lep4}% and her ghrelin {ghr4}% of what they were, and her appetite asks for {app4} MJ a day more. Of the {wk1} kg she lost in the first week, {gw1} kg was glycogen and its water; by a year, {lean1}% of the loss is lean tissue.",
+    "college": "{diet}: −{lost1} kg at a year against −{lostA1} kg by arithmetic and −{lostN1} kg with a fixed appetite; −{lost4} kg at four years (fixed appetite −{lostN4} kg). Expenditure {ee4} MJ/day from the start; appetite drive +{app4} MJ/day; leptin {lep4}%, ghrelin {ghr4}% of baseline. Week 1: −{wk1} kg, {gw1} kg of it glycogen and bound water; lean tissue {lean1}% of the loss at a year.",
+    "phd": "{diet}: ΔW −{lost1} kg at 1 y (arithmetic −{lostA1}, fixed appetite −{lostN1}), nadir −{nadir} kg at {nadirm} months, −{lost4} kg at 4 y; ΔE {ee4} MJ/d, drive +{app4} MJ/d, leptin {lep4}%, ghrelin {ghr4}%; week 1 −{wk1} kg ({gw1} kg glycogen + water), ΔFFM/ΔW {lean1}% at 1 y."
    },
    "ease": {
     "ms": "After a year she eases off. Her hunger is still there, so she eats more and the weight comes back.",
@@ -1688,6 +1688,19 @@ canvas.trace{ display:block; width:100%; }
   "match": [
    "energy balance",
    "energy-balance"
+  ]
+ },
+ "glycogen": {
+  "def": "The body's store of glucose, packed into branched chains: about 100 g in the liver and 400 g in the muscles. Each gram is stored with about three grams of water, so using it up in the first days of a diet takes off weight quickly.",
+  "match": [
+   "glycogen"
+  ]
+ },
+ "lean tissue": {
+  "def": "Everything in the body that isn't fat: muscle, organs, bone and water. A diet takes off some lean tissue with the fat, more of it the leaner the person.",
+  "match": [
+   "lean tissue",
+   "lean mass"
   ]
  },
  "adaptive thermogenesis": {
@@ -3797,8 +3810,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
      Diabetes is not added to the cardiovascular or death hazards: Whitlock's slopes already carry
      the effects that run through it. Treatments act only through the weight they remove.
 
-   Not modelled: men and other heights, fat distribution and the waist, glycogen and water in the
-   first weeks' loss and the loss of lean mass, β-cell failure, diabetes remission, steatohepatitis
+   Not modelled: men and other heights, fat distribution and the waist, glycogen, water and lean
+   mass in the forty-year weight (the energy-balance section has them), β-cell failure, diabetes remission, steatohepatitis
    and fibrosis, the hip and the hands, heart failure and atrial fibrillation, kidney disease and
    cancers, the drugs' effects beyond weight (SELECT) and their side effects, lean-mass loss, the
    operation's risks and deficiencies, the menopause, pregnancy and childhood obesity.
@@ -3887,9 +3900,16 @@ function run(P){
 
    START.  Weight-stable, so intake I0 = expenditure E0 = Mifflin–St Jeor resting expenditure for
      a woman of 40 and 165 cm × a physical activity level of 1.5 (sedentary to light).
-   STORE.  dW/dt = (I − E)/ρ with ρ = 32 MJ per kg of weight changed (Hall 2011's long-term
-     energy density, about 7700 kcal/kg; early loss is partly glycogen and water and so faster,
-     which a single ρ leaves out).
+   STORE.  Weight is fat F + lean tissue L + glycogen G with the water bound to it, after Hall
+     2008 and 2011. The day's balance pays first for the change in glycogen, at 17.6 MJ per kg;
+     glycogen follows carbohydrate intake, dG/dt = CI − k·G², so its steady state goes as √CI
+     (Hall 2008), with G0 = 0.5 kg in liver and muscle, carbohydrate a fixed half of her intake (a
+     model choice) and 2.7 kg of water bound to each kg (Hall's value; 3–4 is also quoted). The
+     rest is fat and lean tissue in Forbes's ratio, dL/dF = C/F with C = 10.4 kg (Hall 2007), at
+     39.5 MJ per kg of fat and 7.6 per kg of lean (Hall 2008). At a fat mass of about 40 kg that
+     averages about 32 MJ per kg (Hall 2011's long-term figure, kept as the arithmetic line); a
+     leaner woman loses more lean tissue per kg and so more weight per MJ. Fat starts from
+     Deurenberg at 40; sodium and the water outside cells are left out.
    EXPENDITURE.  E = E0 + ε·(W − W0) − adaptive thermogenesis + the walk, with ε = 92 kJ/day per
      kg (about 22 kcal/day per kg: Hall 2011's rule that 100 kJ/day less intake ends about 1 kg
      lighter), adaptive thermogenesis 0.14 × the cut in intake below I0 (Hall 2011's β_AT), and a
@@ -3910,39 +3930,51 @@ function run(P){
    For contrast it also runs the same diet with an appetite that never changes, and the
    arithmetic of 32 MJ per kg that leaves out both the falling expenditure and the appetite.
    ========================================================================= */
-const EB = { RHO: 32000, EPS: 92, AT: .14, APP: 420, TAU_APP: 60, EASE: 1, PAL: 1.5, CM: 165, AGE: 40, MET: 2.5, LEPK: 1.2, GHRK: 1.4, YEARS: 4, EVERY: 7 };
+const EB = { RHO: 32000, RF: 39500, RL: 7600, RG: 17600, G0: .5, HYD: 2.7, CHO: .5, FORBES: 10.4, GSUB: 8, EPS: 92, AT: .14, APP: 420, TAU_APP: 60, EASE: 1, PAL: 1.5, CM: 165, AGE: 40, MET: 2.5, LEPK: 1.2, GHRK: 1.4, YEARS: 4, EVERY: 7 };
 const ebStart = W => (10 * W + 6.25 * EB.CM - 5 * EB.AGE - 161) * 4.184 * EB.PAL;   /* kJ a day */
 function energy(P){
   const W0 = P.bmi * H2, E0 = ebStart(W0), walkH = (P.walk || 0) / 60;
-  const fatMass = (W, a) => W * (OB.BFB * W / H2 + OB.BFA * a + OB.BF0) / 100;
-  const lep0 = OB.LEP * fatMass(W0, EB.AGE);
-  let W = W0, Wn = W0, Wa = W0, A = 0;
+  const F0 = W0 * (OB.BFB * W0 / H2 + OB.BFA * EB.AGE + OB.BF0) / 100, Gw0 = EB.G0 * (1 + EB.HYD), L0 = W0 - F0 - Gw0;
+  const lep0 = OB.LEP * F0, CI0 = EB.CHO * E0 / EB.RG;       /* carbohydrate, kg of glycogen's worth a day */
+  /* a body: fat, lean, glycogen; step(I − E, I) moves it a day */
+  const body = () => ({ F: F0, L: L0, G: EB.G0, get W(){ return this.F + this.L + this.G * (1 + EB.HYD); },
+    step(net, I){
+      const CI = EB.CHO * Math.max(0, I) / EB.RG, h = 1 / EB.GSUB, Gs = this.G;
+      for (let k = 0; k < EB.GSUB; k++) this.G = Math.max(0, this.G + (CI - CI0 * (this.G / EB.G0) ** 2) * h);
+      const p = EB.FORBES / (EB.FORBES + this.F), dT = (net - EB.RG * (this.G - Gs)) / (p * EB.RL + (1 - p) * EB.RF);
+      this.L += p * dT; this.F += (1 - p) * dT;
+    } });
+  const B = body(), Bn = body();
+  let Wa = W0, A = 0;
   const out = [], days = Math.round(EB.YEARS * 365);
   for (let d = 0; d <= days; d++){
-    const t = d / 365;
+    const t = d / 365, W = B.W, Wn = Bn.W;
     const keep = P.dur && t > 1 ? Math.exp(-(t - 1) / EB.EASE) : 1;        /* her effort, 1 while kept up */
     const R = (P.cut || 0) * keep, walk = w => EB.MET * w * walkH * 4.184 * keep;
     const lost = Math.max(0, W0 - W);
     const I = E0 + A - R, AT = EB.AT * Math.max(0, E0 - I);
     const E = E0 + EB.EPS * (W - W0) - AT + walk(W);
     const In = E0 - R, En = E0 + EB.EPS * (Wn - W0) - EB.AT * R + walk(Wn);   /* an appetite that never changes */
-    if (d % EB.EVERY === 0 || d === days){
-      const lep = OB.LEP * fatMass(W, EB.AGE) * Math.exp(EB.LEPK * (I - E) / E0);
-      out.push({ t, W, Wn, Wa, lost, I: I / 1000, E: E / 1000, app: (E0 + A) / 1000, drive: A / 1000,
-        lep: 100 * lep / lep0, ghr: 100 * (1 + EB.GHRK * lost / W0), effort: R / 1000 });
+    if (d % EB.EVERY === 0 || d === days || d < EB.EVERY){
+      const lep = OB.LEP * B.F * Math.exp(EB.LEPK * (I - E) / E0);
+      out.push({ d, t, W, Wn, Wa, lost, I: I / 1000, E: E / 1000, app: (E0 + A) / 1000, drive: A / 1000,
+        lep: 100 * lep / lep0, ghr: 100 * (1 + EB.GHRK * lost / W0), effort: R / 1000,
+        F: B.F, L: B.L, gly: B.G, lostF: F0 - B.F, lostL: L0 - B.L, lostG: Gw0 - B.G * (1 + EB.HYD) });
     }
-    W += (I - E) / EB.RHO; Wn += (In - En) / EB.RHO; Wa -= (R + walk(W0)) / EB.RHO;
+    B.step(I - E, I); Bn.step(In - En, In); Wa -= (R + walk(W0)) / EB.RHO;
     A += (EB.APP * lost - A) / EB.TAU_APP;
   }
   return out;
 }
-function ebAt(o, t){ return o[clamp(Math.round(t * 365 / EB.EVERY), 0, o.length - 1)]; }
+function ebAt(o, t){ const d = Math.round(t * 365); return o.reduce((b, x) => Math.abs(x.d - d) < Math.abs(b.d - d) ? x : b, o[0]); }
 function ebSum(o){
   const a = o[0], y1 = ebAt(o, 1), y4 = o[o.length - 1];
-  const nadir = o.reduce((m, x) => x.W < m.W ? x : m, a);
+  const nadir = o.reduce((m, x) => x.W < m.W ? x : m, a), w1 = o.find(x => x.d === 7);
+  const wk1 = a.W - w1.W, gw1 = w1.lostG, lean1 = y1.lostL / Math.max(1e-6, y1.lostF + y1.lostL);
   const E0 = ebStart(a.W) / 1000;
   return { W0: a.W, E0, lost1: a.W - y1.W, lost4: a.W - y4.W, lostN1: a.W - y1.Wn, lostN4: a.W - y4.Wn, lostA1: a.W - y1.Wa, lostA4: a.W - y4.Wa,
-    nadir: a.W - nadir.W, nadirT: nadir.t, app4: y4.drive, app1: y1.drive, ee4: y4.E - E0, ee1: y1.E - E0, lep1: y1.lep, lep4: y4.lep, ghr1: y1.ghr, ghr4: y4.ghr, effort1: y1.effort };
+    nadir: a.W - nadir.W, nadirT: nadir.t, app4: y4.drive, app1: y1.drive, ee4: y4.E - E0, ee1: y1.E - E0, lep1: y1.lep, lep4: y4.lep, ghr1: y1.ghr, ghr4: y4.ghr, effort1: y1.effort,
+    wk1, gw1, gwShare1: wk1 > .01 ? gw1 / wk1 : 0, lean1, lostL1: y1.lostL, lostF1: y1.lostF };
 }
 
 /* =========================================================================
@@ -4054,7 +4086,7 @@ function buildControls(){
   SEG.treat = O.choice($("#treatSeg"), { label: "Treatment", options: TREATS, value: P.treat, onChange: v => { P.treat = v; changed(); } });
   SEG.walk = O.choice($("#walkSeg"), { label: "A daily walk", options: [["0", "None"], ["30", "30 min"], ["60", "60 min"]], value: String(P.walk), onChange: v => { P.walk = +v; changed(); } });
   SEG.dur = O.choice($("#durSeg"), { label: "The diet", options: [["0", "Kept up"], ["1", "Eased off after a year", "Eased off at 1 y"]], value: String(P.dur), onChange: v => { P.dur = +v; changed(); } });
-  readouts("#eRO", [["lost1", "Lost after a year"], ["arith1", "The arithmetic says"], ["lost4", "Lost after four years"], ["app4", "Appetite above the start"], ["ee4", "Energy she burns"], ["lepb4", "Leptin, of the start"], ["ghr4", "Ghrelin, of the start"]]);
+  readouts("#eRO", [["wk1", "Lost in the first week"], ["gw1", "Of it glycogen and water"], ["lost1", "Lost after a year"], ["arith1", "The arithmetic says"], ["lean1", "Of it lean tissue"], ["lost4", "Lost after four years"], ["app4", "Appetite above the start"], ["ee4", "Energy she burns"], ["lepb4", "Leptin, of the start"], ["ghr4", "Ghrelin, of the start"]]);
   SEG.stop = O.choice($("#stopSeg"), { label: "The drug", options: [["0", "Kept up"], ["2", "Stopped after 2 years", "Stopped at 2 y"]], value: String(P.stop), onChange: v => { P.stop = +v; changed(); } });
   readouts("#yRO60", [["w60", "Weight"], ["bmi60", "BMI"], ["bf60", "Body fat"], ["lep60", "Leptin"], ["adi60", "Adiponectin"], ["homa60", "Insulin resistance"], ["lf60", "Liver fat"], ["ahi60", "Sleep apnoea (AHI)"], ["sbp60", "Systolic pressure"], ["knee60", "Knee force a step"]]);
   readouts("#rRO", [["dm80", "Type 2 diabetes"], ["oa80", "Knee osteoarthritis"], ["cv80", "Heart attack or stroke"], ["alive80", "Alive"]]);
@@ -4261,7 +4293,8 @@ function drawBal(){
   const wv = [...o.map(x => x.W), ...o.map(x => x.Wn), r[0].W, o[0].W];
   const wStep = Math.max(...wv) - Math.min(...wv) > 20 ? 10 : 5, [wLo, wHi] = range(wv, wStep, 2);
   const ev = [...o.map(x => x.I), ...o.map(x => x.E), ...o.map(x => x.app), r[0].E], [eLo, eHi] = range(ev, 1, .3);
-  const diet = dieting();
+  const diet = dieting(), lmax = Math.max(1, ...o.map(x => Math.max(x.lostF, x.lostL, x.lostG)));
+  const lHi = lmax > 10 ? Math.ceil(lmax / 5) * 5 : lmax > 4 ? Math.ceil(lmax / 2) * 2 : Math.ceil(lmax);
   const marks = diet && P.dur ? [{ x: 1, label: "eases off", col: "--warn" }] : [];
   chart(eC, { x: { min: 0, max: EB.YEARS, ticks: [0, 1, 2, 3, 4], fmt: t => String(t), label: "years from the start of the diet" }, marks,
     panels: [
@@ -4273,7 +4306,9 @@ function drawBal(){
         series: [{ pts: pts(r, x => x.E), col: "--muted", w: 1.6, dash: REFD, alpha: .8 }, { pts: pts(o, x => x.app), col: "--ein", w: 1.4, dash: [4, 3], alpha: .8 },
           { pts: pts(o, x => x.E), col: "--eout", w: 2.2 }, { pts: pts(o, x => x.I), col: "--ein", w: 2.2 }] },
       { h: .9, min: 0, max: 150, unit: "Hormones (% of the start)", ticks: [0, 50, 100, 150],
-        series: [{ pts: pts(r, x => x.lep), col: "--muted", w: 1.6, dash: REFD, alpha: .8 }, { pts: pts(o, x => x.lep), col: "--lep", w: 2.2 }, { pts: pts(o, x => x.ghr), col: "--ghr", w: 2.2 }] }
+        series: [{ pts: pts(r, x => x.lep), col: "--muted", w: 1.6, dash: REFD, alpha: .8 }, { pts: pts(o, x => x.lep), col: "--lep", w: 2.2 }, { pts: pts(o, x => x.ghr), col: "--ghr", w: 2.2 }] },
+      { h: .9, min: 0, max: lHi, unit: "What she has lost (kg)", ticks: ticksOf(0, lHi, lHi > 10 ? 5 : lHi > 4 ? 2 : 1),
+        series: [{ pts: pts(o, x => x.lostG), col: "--ahi", w: 2.2 }, { pts: pts(o, x => x.lostL), col: "--homa", w: 2.2 }, { pts: pts(o, x => x.lostF), col: "--liv", w: 2.2 }] }
     ] });
   eC.dirty = false;
 }
@@ -4297,6 +4332,7 @@ function renderRO(){
   for (const k of ["dm80", "oa80", "cv80", "alive80"]) ro(k, f0(s[k]), "%", D(s[k], r[k]));
   const e = Sim.e, re = Sim.re;
   ro("lost1", f1(e.lost1), "kg", D(e.lost1, re.lost1, 1)); ro("arith1", f0(e.lostA1), "kg", D(e.lostA1, re.lostA1)); ro("lost4", f1(e.lost4), "kg", D(e.lost4, re.lost4, 1));
+  ro("wk1", f1(e.wk1), "kg", D(e.wk1, re.wk1, 1)); ro("gw1", f1(e.gw1), "kg", D(e.gw1, re.gw1, 1)); ro("lean1", f1(e.lostL1), "kg", D(e.lostL1, re.lostL1, 1));
   const sg = x => (x > 0.05 ? "+" : x < -0.05 ? "−" : "") + f1(Math.abs(x));
   ro("app4", sg(e.app4), "MJ/day", D(e.app4, re.app4, 1)); ro("ee4", sg(e.ee4), "MJ/day", D(e.ee4, re.ee4, 1));
   ro("lepb4", f0(e.lep4), "%", D(e.lep4, re.lep4)); ro("ghr4", f0(e.ghr4), "%", D(e.ghr4, re.ghr4));
@@ -4326,6 +4362,7 @@ function renderMsg(){
   if (!dieting()) eb.push(`<div class="alert"><b>No diet yet</b>She burns about ${f1(e.E0)} MJ a day and eats the same, so her weight holds at ${f0(e.W0)} kg. Set how much less she eats, or add a walk.</div>`);
   else {
     eb.push(`<div class="alert ok"><b>After a year: ${f1(e.lost1)} kg lost</b>The arithmetic of 32 MJ per kg says ${f0(e.lostA1)} kg. If her appetite never changed she would have lost ${f1(e.lostN1)} kg.</div>`);
+    if (e.wk1 > .05) eb.push(`<div class="alert"><b>The first week: ${f1(e.wk1)} kg</b>${e.gw1 > .05 ? `${f1(e.gw1)} kg of it (${f0(100 * e.gwShare1)}%) is glycogen and the water stored with it, which comes back as soon as she eats more carbohydrate. ` : ""}Of what she has lost by a year, ${f0(100 * e.lean1)}% (${f1(e.lostL1)} kg) is lean tissue and the rest fat: the leaner she starts, the larger the lean share.</div>`);
     if (P.dur) eb.push(`<div class="alert warn"><b>Easing off after a year</b>Her appetite is still ${f1(ebAt(Sim.bal, 1).drive)} MJ a day above the start, so as her effort fades she eats more than she burns: ${f1(e.lost4)} kg off at four years.</div>`);
     else eb.push(`<div class="alert warn"><b>The plateau</b>Her weight levels off about ${f1(e.nadir)} kg down within ${f0(e.nadirT * 12)} months. To hold it she resists an appetite ${f1(e.app4)} MJ a day above the start, every day: her leptin is at ${f0(e.lep4)}% and her ghrelin at ${f0(e.ghr4)}% of where they began.</div>`);
   }
@@ -4369,7 +4406,8 @@ function balVars(){
   const e = Sim.e, sgn = x => (x > 0.05 ? "+" : x < -0.05 ? "−" : "") + f1(Math.abs(x));
   const bits = [P.cut ? `Eating ${f1(P.cut / 1000)} MJ a day less` : "", P.walk ? `${P.cut ? "w" : "W"}alking ${P.walk} minutes a day` : ""].filter(Boolean);
   return { e0: f1(e.E0), diet: bits.join(" and "), lost1: f1(e.lost1), lostA1: f0(e.lostA1), lostN1: f1(e.lostN1), lostN4: f1(e.lostN4), lost4: f1(e.lost4),
-    nadir: f1(e.nadir), nadirm: f0(e.nadirT * 12), app4: f1(e.app4), ee4: sgn(e.ee4), lep4: f0(e.lep4), ghr4: f0(e.ghr4) };
+    nadir: f1(e.nadir), nadirm: f0(e.nadirT * 12), app4: f1(e.app4), ee4: sgn(e.ee4), lep4: f0(e.lep4), ghr4: f0(e.ghr4),
+    wk1: f1(e.wk1), gw1: f1(e.gw1), lean1: f0(100 * e.lean1) };
 }
 const TREAT = ["treat", "start", "stop"], WOMAN = ["bmi", "gain", "act"], DIET = ["cut", "walk", "dur"];
 O.alter({
@@ -4420,8 +4458,8 @@ O.exportData(() => [{ name: `BMI ${P.bmi} at 40, ${TREAT_NAME[P.treat].toLowerCa
     columns: ["Plan", "BMI at 60 (kg/m²)", "HOMA-IR at 60", "Liver fat at 60 (%)", "AHI at 60 (events/h)", "Type 2 diabetes by 80 (%)", "Knee osteoarthritis by 80 (%)", "Heart attack or stroke by 80 (%)", "Alive at 80 (%)"],
     rows: Sim.cmp.map((o, i) => { const s = summarise(o); return [PLANS[i].label, f1(s.bmi60), f1(s.homa60), f1(s.lf60), f1(s.ahi60), f1(s.dm80), f1(s.oa80), f1(s.cv80), f1(s.alive80)]; }) },
   { name: `Energy balance: ${P.cut ? f1(P.cut / 1000) + " MJ a day less" : "no diet"}${P.walk ? ", a " + P.walk + "-minute walk" : ""}${dieting() && P.dur ? ", eased off after a year" : ""}`,
-    columns: ["Weeks", "Weight (kg)", "Weight with a fixed appetite (kg)", "Weight by arithmetic (kg)", "Intake (MJ/day)", "Expenditure (MJ/day)", "Appetite (MJ/day)", "Leptin (% of start)", "Ghrelin (% of start)"],
-    rows: Sim.bal.map(x => [Math.round(x.t * 365 / 7), f1(x.W), f1(x.Wn), f1(x.Wa), (Math.round(x.I * 100) / 100).toFixed(2), (Math.round(x.E * 100) / 100).toFixed(2), (Math.round(x.app * 100) / 100).toFixed(2), f0(x.lep), f0(x.ghr)]) }]);
+    columns: ["Day", "Weight (kg)", "Weight with a fixed appetite (kg)", "Weight by arithmetic (kg)", "Fat lost (kg)", "Lean tissue lost (kg)", "Glycogen and water lost (kg)", "Intake (MJ/day)", "Expenditure (MJ/day)", "Appetite (MJ/day)", "Leptin (% of start)", "Ghrelin (% of start)"],
+    rows: Sim.bal.map(x => [x.d, f1(x.W), f1(x.Wn), f1(x.Wa), f1(x.lostF), f1(x.lostL), f1(x.lostG), (Math.round(x.I * 100) / 100).toFixed(2), (Math.round(x.E * 100) / 100).toFixed(2), (Math.round(x.app * 100) / 100).toFixed(2), f0(x.lep), f0(x.ghr)]) }]);
 O.exportLengths(() => [{ id: "years", label: "Forty years replayed", seconds: PLAY_S }]);
 
 /* =========================================================================
@@ -4438,7 +4476,7 @@ function renderAll(){
   $("#oLegend").innerHTML = legend([["--liv", "Liver fat"], ["--ahi", "AHI"], ["--sbp", "Systolic pressure"], ref]);
   $("#rLegend").innerHTML = legend([["--dm", "Type 2 diabetes"], ["--oa", "Knee osteoarthritis"], ["--cv", "Heart attack or stroke"], ["--alive", "Alive"], ref]);
   $("#cLegend").innerHTML = legend(PLANS.map((p, i) => [CCOL[i], p.label]));
-  $("#eLegend").innerHTML = legend([["--bmi", "Weight"], ["--bmi", "With an appetite that never changed", "dash"], ["--muted", "Arithmetic, 32 MJ per kg", "dash"], ["--ein", "Eats"], ["--ein", "Appetite asks for", "dash"], ["--eout", "Burns"], ["--lep", "Leptin"], ["--ghr", "Ghrelin"], ref]);
+  $("#eLegend").innerHTML = legend([["--bmi", "Weight"], ["--bmi", "With an appetite that never changed", "dash"], ["--muted", "Arithmetic, 32 MJ per kg", "dash"], ["--ein", "Eats"], ["--ein", "Appetite asks for", "dash"], ["--eout", "Burns"], ["--lep", "Leptin"], ["--ghr", "Ghrelin"], ["--liv", "Fat lost"], ["--homa", "Lean lost"], ["--ahi", "Glycogen and water lost"], ref]);
 }
 $$("[data-links]").forEach(n => { n.innerHTML = (O.get(`links.${n.dataset.links}`) || []).map(l => `<a class="chip" href="${esc(l.href)}">${esc(l.label)} ›</a>`).join(""); });
 O.onTick(dt => {

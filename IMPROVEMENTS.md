@@ -19,10 +19,16 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 ## Suggested order
 
-1. Cross-organ explorations ([4.2](#42-cross-organ-explorations)).
-2. The extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)).
-3. The files for AI agents and search ([8](#8-readable-by-ai-agents-and-search)), which are small and change no page.
-4. The other open items below, by teaching value. The desktop work on a parallel heart page ([7](#7-desktop-seeing-what-a-change-does)) can run alongside, since it changes no existing page.
+Check and show what exists before adding more.
+
+1. Check the facts on the nine explore pages (`FACTUAL_CHECK.md` items 8n–8v) before building another one. A wrong number does more harm than a missing feature.
+2. Seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): live copies, Predict results with pictures, then the effects dock. It changes no existing page until it is adopted.
+3. Small fixes: one command that runs the whole test suite (Tests in [5](#5-shared-and-supporting-work)), links that keep the view ([8.2](#82-links-that-keep-the-view)), and the *Other leg* bug ([2.2](#22-muscles--skeleton)).
+4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
+5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
+6. The files for AI agents and search ([8.1](#81-generated-files-node-toolsbuild-agent-filesmjs---check-says-when-they-are-stale), [8.3](#83-structured-data-and-citations)), which are small and change no page.
+7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
+8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([9](#9-improve-the-3d-models-of-organs)).
 
 ## What a finished deep-dive page includes
 

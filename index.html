@@ -7554,7 +7554,7 @@ const cD = (d, rev = false) => ({ d, rev }), cV = (r, from = 0, to = 1) => ({ r,
 /* CIRC route indices */
 const RT = { brain: 0, gut: 3, kidL: 4, kidR: 5, legL: 6, lung: 8 };
 const LUNGS = [cA(RT.lung), cV(RT.lung)];
-const ADRENAL = [556, 499], ISLETS = [618, 516], LIVER = [550, 474], HYPO = [600, 152], PITUITARY = [600, 164], SCN = [598, 160], FEMUR = [556, 730];
+const ADRENAL = [556, 499], ISLETS = [618, 516], LIVER = [550, 474], HYPO = [600, 152], PITUITARY = [600, 164], SCN = [598, 160], FEMUR = [556, 730], QUAD = [552, 740];
 const PORTAL_HYPO = "M600 152 C603 156 603 160 600 164";
 const CASCADES = [
   { id: "adrenaline", at: 17.05, win: [16.9, 18.3], effect: "fast", legs: [
@@ -7568,7 +7568,7 @@ const CASCADES = [
     { stop: "glp1Ride", h: "glp1", t: 22, b: 1, path: [cV(RT.gut), ...LUNGS, cA(RT.gut, 0, ISLETS)] },
     { stop: "betaCell", h: "insulin", t: 120, step: true, at: ISLETS },
     { stop: "liverFirstPass", h: "insulin", t: 6, b: 1, path: [cV(RT.gut, ISLETS, LIVER)] },
-    { stop: "insulinRide", h: "insulin", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL)] },
+    { stop: "insulinRide", h: "insulin", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL, 0, QUAD)] },
     { stop: "capillaryWall", h: "insulin", t: 1200, step: true },
     { stop: "glut4", h: "insulin", t: 600, step: true }
   ] },
@@ -7576,7 +7576,7 @@ const CASCADES = [
     { stop: "alphaCell", h: "glucagon", t: 90, step: true, at: ISLETS },
     { stop: "glucagonPortal", h: "glucagon", t: 6, b: 1, path: [cV(RT.gut, ISLETS, LIVER)] },
     { stop: "liverGlucagon", h: "glucose", t: 180, step: true },
-    { stop: "glucoseRide", h: "glucose", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL)] },
+    { stop: "glucoseRide", h: "glucose", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL, 0, QUAD)] },
     { stop: "muscleFuel", h: "glucose", t: 60, step: true }
   ] },
   { id: "stress", at: 6.5, win: [6.4, 7], effect: "feedback", legs: [
@@ -7673,7 +7673,7 @@ const MOLECULES = {
   muscle: ["#e0473c", "Diaphragm muscle"], dust: ["#9a7a52", "Dust speck"], mucus: ["#b3a83c", "Mucus"]
 };
 const cP = (...pts) => ({ pts });                  /* a straight hop between world points */
-const QUAD = [552, 740], MITO = [560, 746], ALV = [530, 368], LUNG_CAP = [540, 368];
+const MITO = [560, 746], ALV = [530, 368], LUNG_CAP = [540, 368];
 const BRONCH_RIDE = bronchusTo(...ALV);
 const legPO2 = ph => hillPO2(ph.spo2 * (1 - ph.extract.legs));
 const BREATHS = [
@@ -7780,7 +7780,7 @@ const BITES = [
     { stop: "sglt1", m: "glucose", t: .5, step: true },
     { stop: "portalCarb", m: "glucose", t: 6, b: 1, path: [cV(RT.gut, 0, LIVER)] },
     { stop: "liverGlycogen", m: "glucose", t: 300, step: true },
-    { stop: "glucoseOut", m: "glucose", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL)] },
+    { stop: "glucoseOut", m: "glucose", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL, 0, QUAD)] },
     { stop: "glut4Bite", m: "glucose", t: 600, step: true }
   ] },
   { id: "fat", effect: "fat", legs: [
@@ -7793,7 +7793,7 @@ const BITES = [
     { stop: "chylomicron", m: "chylo", t: 1800, step: true },
     { stop: "lacteal", m: "chylo", t: 900, lymph: true, path: [cP(VILLUS, CISTERNA)] },
     { stop: "thoracicDuct", m: "chylo", t: 600, lymph: true, path: [cD(THORACIC_D)] },
-    { stop: "chyloRide", m: "chylo", t: 22, b: 1, path: [cV(2, VENOUS_ANGLE), ...LUNGS, cA(RT.legL)] },
+    { stop: "chyloRide", m: "chylo", t: 22, b: 1, path: [cV(2, VENOUS_ANGLE), ...LUNGS, cA(RT.legL, 0, QUAD)] },
     { stop: "lpl", m: "fat", t: 900, step: true }
   ] },
   { id: "protein", effect: "build", legs: [
@@ -7805,7 +7805,7 @@ const BITES = [
     { stop: "pept1", m: "amino", t: .5, step: true },
     { stop: "portalProt", m: "amino", t: 6, b: 1, path: [cV(RT.gut, 0, LIVER)] },
     { stop: "liverAmino", m: "amino", t: 600, step: true },
-    { stop: "aminoRide", m: "amino", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL)] },
+    { stop: "aminoRide", m: "amino", t: 22, b: 1, path: [cV(RT.gut, LIVER), ...LUNGS, cA(RT.legL, 0, QUAD)] },
     { stop: "mps", m: "amino", t: 10800, step: true }
   ] },
   { id: "fibre", effect: "out", legs: [

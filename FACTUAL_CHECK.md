@@ -334,7 +334,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
-| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers) | 2602 | 2026-12-16 | #33, #52, #54 |
+| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers) | 2602 | 2026-12-17 | #33, #52, #54 |
 | 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |
@@ -381,9 +381,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,554 re-checked, 43 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-16 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 512 verified, 14 failed, 300 partial | 2026-12-16 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,727 citations removed | 2026-12-16 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,564 re-checked, 43 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-17 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 520 verified, 14 failed, 305 partial | 2026-12-17 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,732 citations removed | 2026-12-17 |
 
 ## First steps
 

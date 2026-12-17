@@ -23,7 +23,7 @@ Check and show what exists before adding more.
 
 1. Check the facts on the nine explore pages (`FACTUAL_CHECK.md` items 8n–8v) before building another one. A wrong number does more harm than a missing feature.
 2. Seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): live copies, Predict results with pictures, then the effects dock. It changes no existing page until it is adopted.
-3. Small fixes: one command that runs the whole test suite (Tests in [5](#5-shared-and-supporting-work)), links that keep the view ([8.2](#82-links-that-keep-the-view)), and the *Other leg* bug ([2.2](#22-muscles--skeleton)).
+3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
 6. The files for AI agents and search ([8.1](#81-generated-files-node-toolsbuild-agent-filesmjs---check-says-when-they-are-stale), [8.3](#83-structured-data-and-citations)), which are small and change no page.
@@ -271,7 +271,6 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
 - **Accessibility**: keyboard access to every figure and slider, text alternatives for the animated figures, a reduced-motion mode, and colour-blind-safe system colours.
 - **Performance**: `index.html` is ~1.4 MB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.
-- **Tests**: one place that runs the whole suite, including `node organs/sync-engine.mjs --check` and `node explore/sync-questions.mjs --check`.
 - **Glossary**: add every new term from the pages above, with its match forms.
 
 ## 6. Questions: predict, then watch
@@ -326,13 +325,10 @@ An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, 
 - **`sitemap.xml`**: the body, the 17 organ pages, the hub, Fact check and the data files. On a project site (`drtomforce.github.io/HumanPhysiology/`) crawlers don't find it on their own: submit it in Google Search Console.
 - Not `robots.txt`: crawlers read it only at the domain root, so one in this folder is ignored, and without one everything may be crawled.
 
-### 8.2 Links that keep the view
-- `init()` clears the query string after reading it (`history.replaceState`), so a copied URL gives the default view. Keep `topic`, `level`, `hour`, `live`, `shown` and `day` in the URL instead, updated with `replaceState` as the view changes.
-
 ### 8.3 Structured data and citations
 - **JSON-LD**: a `LearningResource` (with `educationalLevel` for the four reading levels) on the body and each organ page, linking to `data/` and the fact-check sources.
 - **Citations beside the claims**: each number in the data files carries its ledger key, so an agent can find its sources in `fact-check/ledger.json` without opening the Fact check page.
-- **Tests**: the build's `--check` in the one place that runs the whole suite (see Tests in [5](#5-shared-and-supporting-work)).
+- **Tests**: the build's `--check` among the quick checks in `tests/run-all.mjs`.
 - Simplified: the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
 
 ## 9. Improve the 3D-models of organs

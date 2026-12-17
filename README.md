@@ -119,11 +119,13 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 - **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
 - **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`) and the reporter (`REPORTER`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page (organ pages, explore pages built on the engine) and `index.html` (`--check` reports pages that are out of date).
 - **Questions**: a page's questions live in its content JSON under `questions` and name a scenario by id. `node explore/sync-questions.mjs` copies them into the questions page and the main page's side panel.
-- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
-- **Checks** (in `tests/`, most with Playwright): run `node tests/<name>.mjs`.
+- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`, and keeps the address bar in step with the view (all but `play`), so a copied link reopens it. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
+- **Checks** (in `tests/`, most with Playwright): `node tests/run-all.mjs` runs them all (`--quick` for the checks without a browser, a name to pick checks, `-j <n>` for how many browsers at a time), or run one with `node tests/<name>.mjs`.
 
 | Check | Covers |
 |---|---|
+| `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `fact-check/scan.mjs --in-step` and the offline fact-check checks, then every other `tests/*-check.mjs` |
+| `url-state-check` | The body view's address keeping the view, and reopening it |
 | `systems-check` | Each body system and its journey, the `?live=` link (`systems-check <system>` for one) |
 | `topics-check` | Every organ close-up at each phase and reading level |
 | `scenario-check` | The scenarios and the changes bar on every organ page |

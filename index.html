@@ -223,7 +223,8 @@
                    organs/sync-engine.mjs; don't edit them here) add "Report a
                    problem". init() gives it the store as settings, and
                    viewParams() / startRideFromURL() turn the view into a link
-                   (?level=&hour=&topic=&shown=&live=&ride=) and back.
+                   (?level=&hour=&topic=&shown=&live=&ride=) and back; keepViewInURL()
+                   keeps that link in the address bar as the view changes.
 
  8. ORGAN PAGES     Deep dives live in organs/<id>.html, one standalone file per
                    organ built from organs/_template.html (shared engine + JSON data
@@ -17117,8 +17118,6 @@ function mountExport(clock){
 }
 
 function init(){
-  /* arrived from an organ page: the query has been read into the store */
-  if (location.search) history.replaceState(null, "", location.pathname + location.hash);
   Scene.build();
   Particles.init();
   Nerves.init();
@@ -17315,6 +17314,7 @@ function init(){
     step(dt){ virtual += dt * 1000; advance(dt, virtual); }
   });
   startRideFromURL();
+  keepViewInURL();
   /* "Report a problem" (REPORTER block): where the reader is and a link back to this view */
   if (window.HPReport) HPReport.provide(() => {
     const s = store.get(), r = rideOf(s);
@@ -17350,6 +17350,19 @@ function viewParams(s){
   const r = rideOf(s);
   if (r) p.set("ride", r.kind + (r.id ? ":" + r.id : ""));
   return p;
+}
+/* the address bar follows the view, so a copied or bookmarked link reopens it (a ride from its first leg).
+   It is written a second after a change, at most once a second while the clock plays (browsers limit
+   replaceState), and the first time after any ride in the link has started; the hash is kept. */
+function keepViewInURL(){
+  let timer = 0;
+  const write = () => {
+    timer = 0;
+    const q = "?" + viewParams(store.get()).toString().replace(/%2C/g, ",");
+    if (location.search !== q) history.replaceState(history.state, "", location.pathname + q + location.hash);
+  };
+  timer = setTimeout(write, 1000);
+  store.subscribe(() => { if (!timer) timer = setTimeout(write, 1000); });
 }
 /* ?ride=impulse:<id> (or follow) starts that ride from its first leg */
 function startRideFromURL(){

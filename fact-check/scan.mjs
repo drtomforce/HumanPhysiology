@@ -20,6 +20,7 @@
      node fact-check/scan.mjs                     summary: new / changed / removed since the ledger, and counts
      node fact-check/scan.mjs --update            write new and changed items into the ledger as "unchecked"
      node fact-check/scan.mjs --check             exit 1 if any item is unchecked, or the ledger or status.js is out of date
+     node fact-check/scan.mjs --in-step           exit 1 only if the ledger or status.js is out of date (unchecked rows are fine)
      node fact-check/scan.mjs --status            rewrite fact-check/status.js, the per-section summary that fact-check.html
                                                   draws (--update, --mark and --verify rewrite it too)
      node fact-check/scan.mjs --list              print unchecked items with their text
@@ -762,5 +763,6 @@ if (!flag("--list")){
   if (viaFixed) console.log(`\n"via" brought into line with the citations on ${viaFixed} row(s)`);
   if (dirty && !flag("--update")) console.log("\nThe ledger is out of date: run with --update.");
 }
-if (flag("--check") && !flag("--update") && statusStale()){ console.log("\nfact-check/status.js is out of date: run with --status."); process.exit(1); }
-if (flag("--check") && (unchecked || (dirty && !flag("--update")))) process.exit(1);
+const checking = flag("--check") || flag("--in-step");
+if (checking && !flag("--update") && statusStale()){ console.log("\nfact-check/status.js is out of date: run with --status."); process.exit(1); }
+if (checking && ((flag("--check") && unchecked) || (dirty && !flag("--update")))) process.exit(1);

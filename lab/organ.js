@@ -13,7 +13,9 @@
       lens shows the organ's main partners first.
    4. Three starter scenarios, the rest grouped behind "Show all".
    It uses only the DOM, the public OrganPage API and window.HPGuide (the
-   guide's state, so disclosures are remembered with the guide's).
+   guide's state, so disclosures are remembered with the guide's). It gives
+   lab/focus.js its folds as window.HPCalm, and asks window.HPFocus which
+   sections a running scenario opens or folds.
    Per-page hints (start section, starter scenarios, groups) come from
    <script type="application/json" id="page-hints">.
    ========================================================================= */
@@ -55,7 +57,8 @@
   }
   function fold(){
     for (const { id, box, btn } of bodies){
-      const show = !calm() || isOpen(id);
+      const base = !calm() || isOpen(id), f = window.HPFocus;
+      const show = f ? f.more(id, base) : base;   /* focus mode (lab/focus.js) opens what a scenario reaches and folds the rest */
       if (show) box.removeAttribute("hidden"); else if (box.getAttribute("hidden") !== "until-found") box.setAttribute("hidden", "until-found");
       btn.setAttribute("aria-expanded", String(show));
       btn.querySelector("b").textContent = show ? "Less about this" : "More about this";
@@ -73,6 +76,7 @@
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) reveal(byHash(a.getAttribute("href"))); }, true);
   addEventListener("hashchange", () => { const t = byHash(location.hash); if (t){ reveal(t); t.scrollIntoView(); } });
   fold();
+  window.HPCalm = { fold, reveal };   /* for lab/focus.js */
 
   /* ---------- everything else waits for the page's own scripts ---------- */
   function init(){

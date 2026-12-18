@@ -2,9 +2,10 @@
      node lab/build.mjs          write lab/index.html and lab/heart.html
      node lab/build.mjs --check  exit 1 if either is stale
    The copies are never edited by hand: change index.html, organs/heart.html,
-   lab/guide.js, lab/guide.css, lab/guide-paths.json, lab/organ.js, lab/organ.css or
-   lab/page-hints.json, then run this again.
-   - Organ pages also get lab/organ.js and lab/organ.css, the calm organ page (§10.3).
+   lab/guide.js, lab/guide.css, lab/guide-paths.json, lab/organ.js, lab/organ.css,
+   lab/focus.js, lab/focus.css or lab/page-hints.json, then run this again.
+   - Organ pages also get lab/organ.js and lab/organ.css, the calm organ page (§10.3),
+     and lab/focus.js and lab/focus.css, its focus mode (§10.3, §7.2).
    - lab/index.html gets <base href="../"> so every relative link, picture and
      URL in the body page still resolves from the site's root.
    - lab/heart.html sits at the same depth as organs/, so its ../ links work as they are.
@@ -23,11 +24,11 @@ const NOTE = "<!-- Built by lab/build.mjs from the live page: do not edit. -->";
 function build(src, { base, assets, page, rootRel }){
   let s = readFileSync(join(root, src), "utf8");
   const head = s.indexOf("<head>"); if (head < 0) throw new Error(src + ": no <head>");
-  const inHead = `\n${NOTE}\n${base ? `<base href="${base}">\n` : ""}<meta name="robots" content="noindex">\n<link rel="stylesheet" href="${assets}guide.css">${page !== "body" ? `\n<link rel="stylesheet" href="${assets}organ.css">` : ""}`;
+  const inHead = `\n${NOTE}\n${base ? `<base href="${base}">\n` : ""}<meta name="robots" content="noindex">\n<link rel="stylesheet" href="${assets}guide.css">${page !== "body" ? `\n<link rel="stylesheet" href="${assets}organ.css">\n<link rel="stylesheet" href="${assets}focus.css">` : ""}`;
   s = s.slice(0, head + 6) + inHead + s.slice(head + 6);
   const end = s.lastIndexOf("</body>"); if (end < 0) throw new Error(src + ": no </body>");
   const tail = `<script type="application/json" id="guide-paths">${json}</script>\n<script src="${assets}guide.js" data-page="${page}" data-root="${rootRel}"></script>\n`
-    + (page !== "body" ? `<script type="application/json" id="page-hints">${hints}</script>\n<script src="${assets}organ.js"></script>\n` : "");
+    + (page !== "body" ? `<script type="application/json" id="page-hints">${hints}</script>\n<script src="${assets}organ.js"></script>\n<script src="${assets}focus.js"></script>\n` : "");
   return s.slice(0, end) + tail + s.slice(end);
 }
 

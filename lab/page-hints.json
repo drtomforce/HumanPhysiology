@@ -1,5 +1,5 @@
 {
-  "_note": "Per-page hints for the calm organ page (lab/organ.js, IMPROVEMENTS.md §10.3) until it is adopted, when they become starter: true and group: on alter.scenarios. start: the section the On this page cards mark Start here. starter: the scenarios Simple shows first (the rest behind Show all). groups: headings for the rest, in order; a scenario in no group goes under Other. A page with no entry starts at its first section and shows its first three scenarios.",
+  "_note": "Per-page hints for the calm organ page (lab/organ.js, lab/focus.js, IMPROVEMENTS.md §10.3) until it is adopted, when they become starter: true, group: and watch: on alter.scenarios. start: the section the On this page cards mark Start here. starter: the scenarios Simple shows first (the rest behind Show all). groups: headings for the rest, in order; a scenario in no group goes under Other. watch: by scenario, the readouts and figures focus mode's dock shows (watch keys, as a question's); a scenario with none gets the readouts that differ from healthy and the first figure of each section it reaches. A page with no entry starts at its first section and shows its first three scenarios.",
   "heart": {
     "start": "anatomy",
     "starter": ["inferiorMI", "fastAF", "agedAS"],
@@ -9,6 +9,11 @@
       "Rhythm": ["fastAF"],
       "Valves": ["agedAS", "msAF"],
       "Healthy hearts": ["athlete"]
+    },
+    "watch": {
+      "inferiorMI": ["ecg12", "bullseye", "hr", "co", "bp"],
+      "agedAS": ["pvloop", "bp", "ef"],
+      "fastAF": ["apStrip", "hr", "co"]
     }
   }
 }

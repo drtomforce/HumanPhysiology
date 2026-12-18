@@ -883,7 +883,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "ms": "The kidneys also notice the low oxygen and send out a hormone, erythropoietin, that tells the marrow to build more red cells. The message goes out within hours, but a red cell takes days to make, so the extra blood takes weeks to arrive. Most of the early rise in haemoglobin is not new cells at all: the body simply loses some of the water in the blood, so what is left is more concentrated.",
    "hs": "The kidney's oxygen sensors raise erythropoietin within hours, peaking at 24–48 h. Red cell mass then rises slowly over weeks. In the first days the haemoglobin concentration rises for a different reason: a 5–10% contraction of plasma volume, which concentrates the cells already there.",
-   "college": "Hypoxia stabilises hypoxia-inducible factor in the renal interstitial fibroblasts, raising EPO transcription; plasma EPO rises several-fold within 24–48 h and falls back as arterial oxygen content recovers. Red cell volume rises by perhaps 5–10% over three weeks at 4300 m, while the early haemoconcentration from plasma volume contraction is larger and faster.",
+   "college": "Hypoxia stabilises hypoxia-inducible factor in the renal interstitial fibroblasts, raising EPO transcription; plasma EPO rises several-fold within 24–48 h and falls back as arterial oxygen content recovers. Red cell volume changes little in the first weeks (a few per cent by three weeks at 4300 m) and expands only with longer acclimatisation, while the early haemoconcentration from plasma volume contraction, within hours to days, is larger and faster.",
    "phd": "The model drives EPO from the deficit in arterial oxygen content (a feedback that reproduces the observed peak and decline without a fixed decay term), with a 12 h lag; red cell mass integrates the EPO excess. Chronic mountain sickness, neocytolysis on descent and the iron supply that limits the response in real expeditions are not modelled."
   }
  },
@@ -922,7 +922,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The kidneys do two jobs: they let bicarbonate go so the breathing can speed up, and they send out the hormone that builds red cells.",
    "hs": "The kidneys are the slow partner in acclimatisation: excreting bicarbonate over days to free the breathing, and making erythropoietin. They also pass more urine on arrival, which is part of why the blood becomes concentrated.",
    "college": "Renal bicarbonate excretion compensates the respiratory alkalosis over 2–5 days; EPO production rises with hypoxia; suppression of aldosterone and ADH gives an early diuresis and a 5–10% fall in plasma volume. A brisk altitude diuresis marks those who acclimatise well.",
-   "phd": "The model holds the kidney's two altitude jobs: the bicarbonate trajectory and EPO. Glomerular filtration, the diuresis itself and the acid excretion that goes with it are not modelled; the plasma volume contraction is a fixed 9% with a two-day time constant."
+   "phd": "The model holds the kidney's two altitude jobs: the bicarbonate trajectory and EPO. Glomerular filtration, the diuresis itself and the acid excretion that goes with it are not modelled; the plasma volume contraction raises the haemoglobin concentration by up to 9%, in proportion to the desaturation, with a two-day time constant."
   },
   "immune": {
    "ms": "Cuts heal more slowly high up, and infections are commoner on long expeditions.",
@@ -939,7 +939,7 @@ canvas.trace{ display:block; width:100%; }
   "integumentary": {
    "ms": "Lips and fingers can look blue when the blood is less full of oxygen, and the sun is fierce: there is less air to block it.",
    "hs": "Visible cyanosis appears once the saturation falls far enough. Ultraviolet exposure rises about 10% per 1000 m, and skin and eyes burn fast on snow.",
-   "college": "Cyanosis depends on the absolute amount of deoxygenated haemoglobin (about 15–20 g/L), so it appears earlier in a polycythaemic acclimatised climber than in an anaemic one at the same saturation. UV irradiance rises roughly 10% per 1000 m, doubled again by reflection off snow.",
+   "college": "Cyanosis depends on the absolute amount of deoxygenated haemoglobin (classically about 50 g/L in the capillary blood), so it appears earlier in a polycythaemic acclimatised climber than in an anaemic one at the same saturation. UV irradiance rises roughly 10% per 1000 m, doubled again by reflection off snow.",
    "phd": "Not modelled. The model does report the deoxygenated haemoglobin concentration implicitly through saturation and haemoglobin, which is the quantity cyanosis follows."
   },
   "reproductive": {
@@ -978,7 +978,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "A woman flies from the coast to a city 3400 m up for work. She arrives in the evening with a headache and finds herself breathing hard just walking to the taxi.",
     "hs": "A 34-year-old flies from sea level to 3400 m in a few hours. On arrival she is breathing 1.1 times her usual resting ventilation and has a headache.",
     "college": "A healthy adult arrives at 3400 m with no staged ascent. Her hypoxic ventilatory response is normal. Consider her arterial blood gas on the first evening.",
-    "phd": "An acute hypoxic exposure to a P_IO₂ of about 90 mmHg in an unacclimatised adult with a normal HVR."
+    "phd": "An acute hypoxic exposure to a P_IO₂ of about 95 mmHg in an unacclimatised adult with a normal HVR."
    },
    "ask": "What does her arterial carbon dioxide and her blood pH do on that first day?",
    "hypotheses": [
@@ -1082,7 +1082,7 @@ canvas.trace{ display:block; width:100%; }
     "compare"
    ],
    "setting": {
-    "ms": "A trekker walks up to 5000 m over ten days and then stays three weeks. Her saturation on the first night at the top is in the low 80s. She wants to know whether her body will ever get it back to normal.",
+    "ms": "A trekker walks up to 5000 m over ten days and then stays three weeks. Her saturation on the first night at the top is in the mid-70s. She wants to know whether her body will ever get it back to normal.",
     "hs": "A trekker reaches 5000 m over ten days and stays for three weeks in all. Consider her saturation and the amount of oxygen each litre of her blood carries at the end.",
     "college": "A staged ascent to 5000 m with three weeks of residence: follow saturation, haemoglobin and arterial oxygen content to day 21.",
     "phd": "At 5000 m the steady state after three weeks has a lower P_aCO₂, a lower bicarbonate and a raised haemoglobin concentration; the quantity that recovers most is the arterial oxygen content, not the saturation."
@@ -1116,7 +1116,7 @@ canvas.trace{ display:block; width:100%; }
     "hb21": "up",
     "cao221": "down"
    },
-   "deeper": "Arterial oxygen content is Hb × 1.34 × SaO₂. At 5000 m after three weeks the saturation is still some ten points below sea level, but haemoglobin is 10–15% higher (plasma volume contraction in the first days, red cell mass over weeks), so the content deficit is far smaller than the saturation deficit — and it is content, with cardiac output, that sets oxygen delivery. The readouts compare both with sea level, so the ▼ on content is smaller than the ▼ on saturation. Iron supply limits the red-cell part of the response in real expeditions.",
+   "deeper": "Arterial oxygen content is Hb × 1.34 × SaO₂. At 5000 m after three weeks the saturation is still some twenty points below sea level, but haemoglobin is 10–15% higher (plasma volume contraction in the first days, red cell mass over weeks), so the content deficit is far smaller than the saturation deficit — and it is content, with cardiac output, that sets oxygen delivery. The readouts compare both with sea level, so the ▼ on content is smaller than the ▼ on saturation. Iron supply limits the red-cell part of the response in real expeditions.",
    "sources": [
     "west11",
     "guyton14",
@@ -1204,9 +1204,9 @@ canvas.trace{ display:block; width:100%; }
      }
     ],
     "ms": "Landing at an airport 3400 m up, straight from sea level. The first day is the hardest: a headache, a pounding heart and no appetite. It gets much better over the week.",
-    "hs": "A flight to a city at 3400 m with no staged ascent: the sharpest hypoxic stimulus of the common travel scenarios, with a high risk of acute mountain sickness on the first two days.",
-    "college": "3400 m, no acclimatisation: SaO₂ in the mid-80s on day 1, a respiratory alkalosis, and the renal response over the following days taking it several points higher.",
-    "phd": "3400 m with an immediate ascent is the classic high-risk profile in the guidelines: sleeping altitude above 2800 m reached in one day."
+    "hs": "A flight to a city at 3400 m with no staged ascent: the sharpest hypoxic stimulus of the common travel scenarios. By the usual rules the risk of acute mountain sickness is moderate (high for anyone who has had it before), and worst on the first two days.",
+    "college": "3400 m, no acclimatisation: SaO₂ in the mid-80s on day 1, a respiratory alkalosis, and the renal response over the following days lowering P_aCO₂ further and taking the saturation a point or so higher.",
+    "phd": "3400 m with an immediate ascent crosses the guidelines' first threshold: a sleeping altitude above 2800 m reached in one day is moderate risk in the Wilderness Medical Society categories, and high risk with a history of acute mountain sickness or above 3500 m."
    },
    {
     "id": "trek",
@@ -1224,7 +1224,7 @@ canvas.trace{ display:block; width:100%; }
      }
     ],
     "ms": "Walking up to 5000 m over ten days, the way trekkers do. Going slowly gives the body time: by the time the air is at its thinnest, the breathing and the kidneys have already answered.",
-    "hs": "A staged ascent to 5000 m over ten days. Compare the first night at the top with the same altitude reached in a day: the saturation is several points higher and the risk of sickness much lower.",
+    "hs": "A staged ascent to 5000 m over ten days. Compare the first night at the top with the same altitude reached in a day: the saturation is a couple of points higher and the risk of sickness much lower.",
     "college": "5000 m over ten days: the bicarbonate falls as the altitude rises, so the ventilatory response is largely in place on arrival. The end point at three weeks is the same as a rapid ascent; the journey is not.",
     "phd": "A ten-day linear ramp to 5000 m. The model's steady state is altitude-determined, so the profile changes only the trajectory — which is exactly the clinical point about ascent rate."
    },
@@ -1245,7 +1245,7 @@ canvas.trace{ display:block; width:100%; }
     ],
     "ms": "Getting to 5300 m in a day, as a helicopter flight would. This is far too fast: the oxygen in the blood drops a long way, and the body has three weeks of catching up to do.",
     "hs": "5300 m reached in a day. The saturation falls into the 70s, the alkalosis is marked, and acclimatisation over three weeks recovers only part of it.",
-    "college": "5300 m with no staged ascent: SaO₂ in the 70s on day 1 and the low 80s by three weeks, with P_aCO₂ falling below 30 mmHg and bicarbonate to about 18 mmol/L.",
+    "college": "5300 m with no staged ascent: SaO₂ near 70% on day 1 and the mid-70s by three weeks, with P_aCO₂ falling below 30 mmHg and bicarbonate to about 18 mmol/L.",
     "phd": "At 5300 m the arterial point is well onto the steep part of the curve, so the ventilatory gain buys a large change in saturation; this is where the model's lack of exercise, sleep and pulmonary vascular responses starts to matter."
    },
    {

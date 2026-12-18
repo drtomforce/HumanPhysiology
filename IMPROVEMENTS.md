@@ -21,7 +21,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 Check and show what exists before adding more.
 
-1. Check the facts on the nine explore pages (`FACTUAL_CHECK.md` items 8n–8v) before building another one. A wrong number does more harm than a missing feature.
+1. Check the facts on the eight explore pages still unchecked (`FACTUAL_CHECK.md` items 8n, 8o and 8q–8v) before building another one. A wrong number does more harm than a missing feature.
 2. Seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): live copies, Predict results with pictures, then the effects dock. It changes no existing page until it is adopted.
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
@@ -225,7 +225,7 @@ These span several organs and are best built as their own pages (`explore/<id>.h
   - Facts not yet checked: the page's rows are in the ledger, unchecked (`FACTUAL_CHECK.md` item 8o).
 - **Altitude** (`explore/altitude.html`), open: acetazolamide, and supplementary oxygen; exercise at altitude (V̇O₂max is a rule here, not a model) and the fall in maximal cardiac output; sleep, periodic breathing and nocturnal desaturation, with "climb high, sleep low"; hypoxic pulmonary vasoconstriction, the right heart and high-altitude pulmonary oedema, and cerebral blood flow with acute mountain sickness scored rather than ruled; 2,3-DPG and the in-vivo P₅₀; the altitude diuresis and iron supply; highland populations' own adaptations; the summit of Everest, which needs a central bicarbonate of its own.
   - Simplified: one chemoreflex fixed point solved each hour at rest, with the rise in carotid-body sensitivity lumped into the pH restraint and the central bicarbonate following the plasma's completely; the kidney's answer is the textbook chronic rule on one time constant; the plasma volume contracts by a fixed share; EPO follows the oxygen-content deficit and red cell mass integrates it, with no iron limit; the ascent and descent are linear ramps and the sickness risk and V̇O₂max are rules.
-  - Facts not yet checked: the page's rows are in the ledger, unchecked (`FACTUAL_CHECK.md` item 8p).
+  - Facts: the model's saturations at 5000–5300 m (ICAO atmosphere) and the plasma volume contraction are open questions (#156, #135).
 - **A whole lifespan** (`explore/lifespan.html`), open:
   - Slices still to build: pregnancy as its own stage (blood volume, cardiac output, GFR and glucose, shared with the reproductive page); four ages side by side (a newborn, a child, an adult and an older person answering the same challenge).
   - At birth: the placental transfusion of deferred clamping (blood volume); oxygen therapy and a hyperoxia test; the breath-by-breath fall in PVR and the first breath's pressures (shared with the lungs page); a stretched foramen ovale with left-to-right flow; hypoplastic left heart, coarctation and transposition (duct-dependent body, mixing); a preterm baby's own haemodynamics, surfactant and its gut and kidneys after a PDA's steal; the ductus venosus closing; newborn pulse-oximetry screening as a task.

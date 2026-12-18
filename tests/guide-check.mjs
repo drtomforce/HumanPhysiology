@@ -17,7 +17,10 @@
        time): a one-row header with a Sections menu, On this page with Start here on the hinted section,
        Related pages at the end, three starter scenarios and Show all under the hinted groups, the same
        words in Simple with every disclosure open as in Full, at most 120 px of chrome on a phone with
-       a scenario on and the header row fitting it, and no page errors.
+       a scenario on and the header row fitting it, and no page errors;
+     - on a phone the guide never hides the page: the ring dims nothing, the sheet takes at most 35% of the
+       screen and leaves what each step is about visible and tappable, it folds to a pill when the reader
+       touches the page on a "Your turn" step (and with its chevron), and opens again on the next step.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
@@ -49,7 +52,28 @@ const PATHS = JSON.parse(await readFile(join(root, "lab/guide-paths.json"), "utf
 
 const browser = await chromium.launch();
 const visible = (page, sel) => page.evaluate(s => [...document.querySelectorAll(s)].some(n => { const r = n.getBoundingClientRect(); return r.width > 0 || r.height > 0; }), sel);
-const stepOf = page => page.evaluate(() => { const k = document.querySelector(".gx-coach:not([hidden]) .gx-k"); const m = k && k.textContent.match(/step (\d+) of (\d+)/); return m ? +m[1] : 0; });
+const stepOf = page => page.evaluate(() => { const k = document.querySelector(".gx-coach:not([hidden]) .gx-k, .gx-coach:not([hidden]) .gx-pill"); const m = k && k.textContent.match(/(\d+) of (\d+)/); return m ? +m[1] : 0; });
+const settled = page => page.waitForFunction(() => new Promise(r => { const y = scrollY; setTimeout(() => r(scrollY === y), 250); }), null, { polling: 300, timeout: 5000 }).catch(() => {});
+/* on a phone, what the guide leaves of the page: the ring's dim, the sheet's height, and whether what the
+   step is about (the target if it fits in half the screen, else the control it asks for) is clear of the sheet */
+const phoneView = (page, step) => page.evaluate(s => {
+  const c = document.querySelector(".gx-coach"), ring = document.querySelector(".gx-ring");
+  const first = sel => [...document.querySelectorAll(sel)].find(n => { const r = n.getBoundingClientRect(); return r.width || r.height; });
+  const half = innerHeight / 2, t = first(s.target);
+  let k = t && t.getBoundingClientRect().height < half ? t : null;
+  if (!k && (s.do.type === "click" || s.do.type === "nav")){ const d = first(s.do.sel); if (d && d.getBoundingClientRect().height < half) k = d; }
+  const cr = c.getBoundingClientRect();
+  let clear = true;
+  if (k){
+    const r = k.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    if (vis > 0){
+      const under = Math.max(0, Math.min(r.bottom, cr.bottom) - Math.max(r.top, cr.top));
+      const x = r.left + r.width / 2, y = Math.max(r.top, 0) + vis / 2, hit = document.elementFromPoint(x, y);
+      clear = under <= r.height / 2 && !!hit && !c.contains(hit);
+    }
+  }
+  return { dim: !ring.hidden && /9999px/.test(getComputedStyle(ring).boxShadow), h: cr.height, mini: c.classList.contains("gx-mini"), clear, key: k ? (k.id || k.className || k.tagName) : null };
+}, step);
 async function until(page, fn, ms = 6000){ const t = Date.now(); while (Date.now() - t < ms){ if (await fn()) return true; await wait(150); } return false; }
 
 /* what a reader does at each step, by path and step number (1-based) */
@@ -90,22 +114,55 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   await page.click(".gx-welcome [data-gx-tour]");
   for (const path of PATHS.paths){
     const n = path.steps.length;
-    let reached = 0, targets = [];
+    let reached = 0, targets = [], dim = [], tall = [], covered = [];
     for (let i = 1; i <= n; i++){
       if (!await until(page, async () => await stepOf(page) === i)) break;
       reached = i;
       if (!await visible(page, path.steps[i - 1].target)) targets.push(i);
+      if (phone){
+        await settled(page); await wait(400);
+        const v = await phoneView(page, path.steps[i - 1]);
+        if (v.dim) dim.push(i);
+        if (!v.mini && v.h > 844 * .35) tall.push(`${i} (${Math.round(v.h)} px)`);
+        if (!v.clear) covered.push(`${i} (${v.key})`);
+      }
       await DO[path.id][i](page, phone);
       if (path.id === "first-day" && i === n) await page.waitForLoadState("load");
     }
     ok(reached === n, `"${path.title}": all ${n} steps followed by doing what they ask${reached < n ? ` (stuck at step ${reached})` : ""}`);
     ok(!targets.length, `"${path.title}": every step's target is on the page${targets.length ? ` (missing at step ${targets.join(", ")})` : ""}`);
+    if (phone){
+      ok(!dim.length, `"${path.title}": the ring dims nothing on a phone${dim.length ? ` (step ${dim.join(", ")})` : ""}`);
+      ok(!tall.length, `"${path.title}": the guide's sheet takes at most 35% of the screen${tall.length ? ` (step ${tall.join(", ")})` : ""}`);
+      ok(!covered.length, `"${path.title}": the sheet leaves what each step is about visible and tappable${covered.length ? ` (step ${covered.join(", ")})` : ""}`);
+    }
   }
   ok(await until(page, () => visible(page, ".gx-coach.gx-end")), "the last tour ends with a What next card");
   await Promise.all([page.waitForURL(/lab\/index\.html/), page.click(".op-back")]); await wait(1200);
   await page.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
   ok(!await visible(page, ".gx-cont"), "back on the body after finishing, the Guide panel offers nothing to continue");
   ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
+  await ctx.close();
+}
+
+console.log("phone: folding the guide away");
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
+  const page = await ctx.newPage();
+  await page.goto(site + "lab/index.html?hour=12&guide=first-day&step=1"); await until(page, async () => await stepOf(page) === 2); await settled(page);
+  const state = () => page.evaluate(() => { const c = document.querySelector(".gx-coach"); return { mini: c.classList.contains("gx-mini"), h: c.getBoundingClientRect().height }; });
+  ok(!(await state()).mini, "a step opens with the sheet unfolded");
+  await page.touchscreen.tap(200, 300); await wait(400);
+  let s = await state();
+  ok(s.mini && s.h <= 50, `touching the page on a "Your turn" step folds the sheet to a pill (${Math.round(s.h)} px)`);
+  await page.click(".gx-pill"); await wait(300);
+  ok(!(await state()).mini, "tapping the pill unfolds it");
+  await page.click("[data-gx-mini]"); await wait(300);
+  ok((await state()).mini, "the chevron folds it");
+  await page.click(".gx-pill"); await wait(200);
+  await page.click("#playBtn"); await until(page, async () => await stepOf(page) === 3);
+  ok(!(await state()).mini, "the next step opens unfolded again");
   await ctx.close();
 }
 

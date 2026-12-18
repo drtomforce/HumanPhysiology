@@ -182,8 +182,7 @@ async function check(id, tag, vp, F, { ok, out }){
     const r = await page.evaluate(async id => {
       const q = OrganPage.predict.questions().find(x => x.id === id);
       const figs = q.watch.map(k => OrganPage.predict.find(k)).filter(w => w && !w.v);
-      const first = figs[0] || OrganPage.predict.find(q.watch[0]);
-      const box = first.box.getBoundingClientRect();
+      const box = document.querySelector(`#q-${id} .q-verdict`).getBoundingClientRect();
       const d = document.querySelector(".gx-dock"); if (d && !d.classList.contains("open") && getComputedStyle(d.querySelector(".gx-dk-tog svg")).display !== "none") d.querySelector(".gx-dk-tog").click();
       await new Promise(r => setTimeout(r, 400));
       const pin = document.querySelector(".gx-dk-pin");
@@ -192,7 +191,7 @@ async function check(id, tag, vp, F, { ok, out }){
       return { inView: box.top < innerHeight && box.bottom > 0, pinned: !!(pin && !pin.hidden && pin.textContent.includes(document.querySelector(`#q-${id} .q-title`).textContent.slice(0, 20))),
         figs: figs.length, copies: copies.length, drawn: copies.every(c => drawn(c.querySelector("canvas"))) };
     }, qid);
-    ok(r.inView, `${qid}: Run it goes to the first watched figure`);
+    ok(r.inView, `${qid}: Run it goes to its answer, just below the question`);
     ok(r.pinned, `${qid}: the question is pinned in the dock`);
     ok(r.copies === r.figs && r.drawn, `${qid}: the result shows a live copy of each of its ${r.figs} watched figures (${r.copies}), drawn`);
     await page.click(".gx-dk-pin [data-gx-back]");

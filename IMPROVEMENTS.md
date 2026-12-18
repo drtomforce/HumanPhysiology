@@ -303,7 +303,7 @@ Try the ideas on a copy, so `organs/heart.html` and the shared engine stay as th
 - **Unlisted**: nothing on the body or the hub links to it until it is adopted. It shares the heart's question ids, so answers are shared too.
 
 ### 7.2 What to try there
-- Built in `lab/` on every organ and explore page as focus mode ([10.3](#103-organ-and-explore-pages)): live copies of readouts and figures, Predict results with live copies of the watched figures, an effects dock (a column at ≥ 1280 px, a tray below that), a scenario tour in the changes bar, and the question pinned in the dock after *Run it*.
+- Built in `lab/` on every organ and explore page as focus mode ([10.3](#103-organ-and-explore-pages)): live copies of readouts and figures, Predict results with live copies of the watched figures, an effects dock (a column at ≥ 1280 px, a tray below that), a scenario tour in the changes bar, and the question pinned in the dock after *Run it*, which scrolls to the answer just below the question.
 - Open: `watch` hints where the fallback (the changed readouts and the first figure of each section a scenario reaches) misses the figure that matters; only three heart scenarios have one, and `tests/lab-check.mjs` checks only that every dock shows a figure.
 - Not for the lab: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
 

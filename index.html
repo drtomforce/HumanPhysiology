@@ -363,7 +363,9 @@ button{ font:inherit; color:inherit; }
 .hotspots.off .hs{ pointer-events:none; }
 .hs[hidden]{ display:none; }
 .hs{ position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer; display:flex; align-items:center; gap:7px; border:0; background:none; padding:0; transform:translate(-11px,-11px); }
-.hs-dot{ width:22px; height:22px; border-radius:50%; position:relative; flex:none; background:var(--surface); box-shadow:0 0 0 1.5px var(--ink) inset; }
+.hs-dot{ width:22px; height:22px; border-radius:50%; position:relative; flex:none; background:var(--surface); box-shadow:0 0 0 1.5px var(--ink) inset; opacity:.5; transition:opacity .2s; }
+/* half see-through, so the dots don't hide the organs under them; the one pointed at, focused or picked is solid */
+.hs:hover .hs-dot, .hs:focus-visible .hs-dot, .hs.picked .hs-dot{ opacity:1; }
 .hs-dot::after{ content:""; position:absolute; inset:6px; border-radius:50%; background:var(--ink); transition:inset .2s; }
 .hs:hover .hs-dot::after, .hs:focus-visible .hs-dot::after{ inset:4px; }
 .hs-label{ font-size:12.5px; font-weight:500; background:var(--surface); padding:3px 9px; border-radius:6px; box-shadow:0 0 0 1px var(--line); white-space:nowrap; opacity:0; visibility:hidden; transition:opacity .15s, visibility .15s; }
@@ -762,9 +764,6 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 /* organ dots: 44 px tap targets, names on demand, leader lines to the organ */
 .phone .hs, .phone .hs.flip{ width:44px; height:44px; justify-content:center; transform:translate(-22px,-22px); }
 .phone .hs-label{ display:none; }
-/* half see-through, so the dots don't hide the organs under them; the picked one is solid */
-.phone .hs-dot{ opacity:.5; transition:opacity .2s; }
-.phone .hs.picked .hs-dot, .phone .hs:focus-visible .hs-dot{ opacity:1; }
 .hs-lead{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
 .hs-lead line{ stroke:var(--ink); stroke-width:1.2; stroke-dasharray:2 3; opacity:.55; }
 .hs-lead circle{ fill:var(--ink); opacity:.7; }

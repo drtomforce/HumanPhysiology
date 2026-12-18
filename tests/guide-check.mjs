@@ -185,6 +185,98 @@ console.log("reading level, the way back, and state");
   await ctx.close();
 }
 
+console.log("calm organ page (lab/heart.html)");
+{
+  const HINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8")).heart;
+  const fresh = async (vp, state, url, phone = false) => {
+    const ctx = await browser.newContext({ viewport: vp, isMobile: phone, hasTouch: phone });
+    await ctx.addInitScript(v => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", "1"); localStorage.setItem("hp.guide", v); } }, JSON.stringify(state));
+    const page = await ctx.newPage(), errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.goto(site + url); await wait(1500);
+    return { ctx, page, errors };
+  };
+  const D = { width: 1440, height: 900 }, P = { width: 390, height: 844 };
+  const { ctx, page, errors } = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs");
+  ok(await page.evaluate(() => document.querySelector(".op-top").offsetHeight <= 64), `the header is one row (${await page.evaluate(() => document.querySelector(".op-top").offsetHeight)} px, was 141)`);
+  ok(!await visible(page, ".op-nav") && await visible(page, ".gx-secbtn"), "the section row folds into a Sections menu");
+  const nSec = await page.evaluate(() => document.querySelectorAll("[data-section]").length);
+  ok(await page.evaluate(n => document.querySelectorAll(".gx-otp .gx-card").length === n && document.querySelectorAll(".gx-card.start").length === 1, nSec), `On this page has a card for each of the ${nSec} sections, one marked Start here`);
+  ok(await page.evaluate(() => { const r = document.querySelector(".gx-related"), last = [...document.querySelectorAll("[data-section]")].pop();
+    return !!(r && !r.hidden && r.querySelector("[data-see] a") && last.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING); }), "the related-page chips are in Related pages, after the last section");
+  ok(await page.evaluate(() => document.getElementById("gx-more-physiology")?.getAttribute("hidden") === "until-found"), "a section's further figures fold behind More about this (hidden until found, so Ctrl+F still finds them)");
+  /* scenarios: three to start with, then all of them under their groups */
+  await page.click("[data-alt-scen-toggle]"); await wait(300);
+  const shown = () => page.evaluate(() => [...document.querySelectorAll(".alt-scen-list > [data-alt-scen]")].filter(b => b.getBoundingClientRect().width).length);
+  const total = await page.evaluate(() => document.querySelectorAll(".alt-scen-list > [data-alt-scen]").length);
+  ok(await shown() === 3 && (await page.textContent(".gx-sall")).includes(`Show all ${total}`), `Scenarios shows three to start with and Show all ${total}`);
+  await page.click(".gx-sall"); await wait(300);
+  const heads = await page.evaluate(() => [...document.querySelectorAll(".gx-sg")].filter(n => n.getBoundingClientRect().width).map(n => n.textContent));
+  ok(await shown() === total && heads.join() === Object.keys(HINTS.groups).join(), `Show all lists all ${total} under their groups (${heads.join(", ")})`);
+  await page.click(".gx-sall"); await page.click("[data-alt-scen-toggle]"); await wait(200);
+  /* View: the engine's own part-of-day and speed controls still work from the popover */
+  await page.click(".gx-viewbtn"); await wait(200);
+  await page.click('.gx-viewpop [data-v="exercise"]'); await wait(300);
+  const paused0 = await page.evaluate(() => OrganPage.state().paused);
+  await page.click(".gx-viewpop .op-play"); await wait(200);
+  ok(await page.evaluate(p => OrganPage.state().phase === "exercise" && OrganPage.state().paused !== p, paused0) && (await page.textContent(".gx-viewbtn")).includes("Exercise"),
+    "the View popover changes the part of the day and pauses, and its button says so");
+  await page.keyboard.press("Escape");
+  /* a link the page follows into a fold opens it: every watch link of the first question */
+  await page.locator("#predict .q-choices button").first().click(); await wait(200);
+  await page.locator("#predict .q-run").first().click(); await wait(4000);
+  const gos = await page.evaluate(() => [...document.querySelectorAll("#predict .q [data-q-go]")].map(b => b.dataset.qGo));
+  let landed = 0;
+  for (const g of gos){
+    await page.locator(`#predict .q [data-q-go="${g}"]`).first().click(); await wait(700);
+    if (await page.evaluate(k => { const w = OrganPage.predict.find(k); if (!w) return false; const r = w.box.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !w.box.closest(".gx-more-body[hidden]"); }, g)) landed++;
+  }
+  ok(gos.length && landed === gos.length, `each of the first question's ${gos.length} watch links lands on a figure that shows (${landed})`);
+  await ctx.close();
+  ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
+
+  /* a link into a fold, PhD / MD, and Full */
+  const h = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs#sounds");
+  ok(await h.page.evaluate(() => !document.getElementById("gx-more-physiology").hasAttribute("hidden") && document.getElementById("phono").getBoundingClientRect().width > 0), "#sounds in the address opens its fold, and the canvas inside it is drawn at full width");
+  await h.ctx.close();
+  const phd = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=phd");
+  ok(await phd.page.evaluate(() => [...document.querySelectorAll(".gx-more-body")].every(b => !b.hasAttribute("hidden"))), "at PhD / MD every fold starts open");
+  await phd.ctx.close();
+
+  /* nothing removed: Simple with every disclosure open has every word Full has */
+  const words = async (page, simple) => page.evaluate(simple => {
+    /* what Simple keeps in its menus: the sections, the reading levels, the part of the day and the speed */
+    const extra = simple ? [...document.querySelectorAll(".gx-secmenu button, .gx-lvmenu, .gx-viewpop .op-ctl")].map(n => { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t = []; while (w.nextNode()) t.push(w.currentNode.data); return t.join(" "); }).join(" ") : "";
+    for (const n of document.querySelectorAll(".gx-btn, .gx-hb, .gx-chip, .gx-rm, .gx-menu, .gx-coach, .gx-panel, .gx-lvbtn, .gx-otp, .gx-more-btn, .gx-related > h2, .gx-sall, .gx-sg")) n.remove();
+    return [...new Set(((document.querySelector("header.op-top").innerText + " " + document.querySelector("main").innerText + " " + extra).match(/[A-Za-zÀ-ž₂’'-]+/g) || []))].sort();
+  }, simple);
+  const OPEN = Object.fromEntries(["physiology", "coronary", "conduction"].map(s => [`gx-more:heart:${s}`, true]).concat([["gx-intro-open", true], ["gx-lens-open", true]]));
+  const full = await fresh(D, { seen: true, view: "full" }, "lab/heart.html?level=hs&hour=12");
+  ok(await visible(full.page, ".gx-tosimple") && await visible(full.page, ".op-nav"), "Full is the page as it was, with a Simple view button");
+  const nFull = await full.page.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], [role=radio]")].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight; }).length);
+  const fullWords = await words(full.page, false);
+  await full.ctx.close();
+  const s2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, "lab/heart.html?level=hs&hour=12");
+  const simpleWords = await words(s2.page, true);
+  await s2.ctx.close();
+  const missing = fullWords.filter(w => !simpleWords.includes(w));
+  ok(!missing.length, `Simple with every disclosure open has every word Full has${missing.length ? ": missing " + missing.slice(0, 12).join(", ") : ""}`);
+  const s3 = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs&hour=12");
+  const nSimple = await s3.page.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], [role=radio]")].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom <= 0 || r.top >= innerHeight) return false; return getComputedStyle(e).visibility !== "hidden"; }).length);
+  ok(nSimple < nFull, `Simple shows fewer controls on the first screen (${nSimple} against ${nFull} in Full)`);
+  await s3.ctx.close();
+
+  /* phones: with a scenario on and the page scrolled down, the chrome stays small */
+  const ph = await fresh(P, { seen: true, view: "simple" }, "lab/heart.html?level=hs&scenario=inferiorMI", true);
+  await ph.page.evaluate(() => scrollTo(0, 1500)); await wait(200); await ph.page.evaluate(() => scrollTo(0, 2600)); await wait(700);
+  const chrome = await ph.page.evaluate(() => Math.max(0, ...[...document.querySelectorAll(".op-top, .op-alter, .op-case")].map(n => n.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < 300).map(r => Math.round(r.bottom))));
+  ok(chrome <= 120, `on a phone, scrolled down with a scenario on, the chrome takes ${chrome} px (at most 120)`);
+  const fits = await ph.page.evaluate(() => { scrollTo(0, 0); return [...document.querySelectorAll(".op-bar > *, .op-ctrls > *")].filter(n => n.getBoundingClientRect().width).every(n => n.getBoundingClientRect().right <= innerWidth + 0.5); });
+  ok(fits, "on a phone the header row fits the screen");
+  ok(!ph.errors.length, `no page errors on the phone${ph.errors.length ? ": " + ph.errors.slice(0, 3).join(" | ") : ""}`);
+  await ph.ctx.close();
+}
+
 await browser.close(); server.close();
 console.log(failed ? `\n${failed} failed` : "\nall passed");
 process.exit(failed ? 1 : 0);

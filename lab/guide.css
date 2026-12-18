@@ -92,12 +92,13 @@
 .gx-menu button:hover{ background:var(--surface-2); }
 .gx-menu hr{ border:0; border-top:1px solid var(--line); margin:4px 6px; }
 
-/* ---------- the reading level as one button (Simple on the body; always on the lab's organ page) ---------- */
+/* ---------- the reading level as one button (Simple, on every page) ---------- */
 .gx-lvbtn{ display:none; align-items:center; gap:6px; padding:6px 10px 6px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
 .gx-lvbtn:hover{ border-color:var(--ink); }
 .gx-lvbtn:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
-html.calm .gx-lvbtn, html.gx-lv-compact .gx-lvbtn{ display:inline-flex; }
-html.calm .gx-lvseg, html.gx-lv-compact .gx-lvseg{ display:none !important; }
+html.calm .gx-lvbtn{ display:inline-flex; }
+html.calm .gx-lvseg{ display:none !important; }
+.gx-lvbtn .gx-lvs{ display:none; }   /* the short name, for an organ page's header on a phone (lab/organ.css) */
 .gx-mh{ margin:4px 10px 6px; font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 .gx-lvmenu button[aria-checked="true"]{ font-weight:700; }
 .gx-lvmenu button[aria-checked="true"]::after{ content:"✓"; margin-left:auto; color:var(--gx); }

@@ -22,7 +22,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 Check and show what exists before adding more.
 
 1. Check the facts on the eight explore pages still unchecked (`FACTUAL_CHECK.md` items 8n, 8o and 8q–8v) before building another one. A wrong number does more harm than a missing feature.
-2. Getting started and decluttering ([10](#10-getting-started-and-decluttering)), with seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): the guide and the calm body view in `lab/`, then the one-row header, disclosures and focus mode, which take in the live copies, the effects dock, the scenario tour and the pinned question. They change no existing page until adopted.
+2. Getting started and decluttering ([10](#10-getting-started-and-decluttering)), with seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): the guide, the calm body view and the calm heart page are in `lab/`; next is focus mode, which takes in the live copies, the effects dock, the scenario tour and the pinned question, then the calm page on the other organ and explore pages. Nothing changes on an existing page until it is adopted.
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
@@ -355,14 +355,17 @@ The first view shows too much and nothing says where to start: about 70 controls
 - Simple shows 54 controls on the first desktop screen against 72 in Full (phone 26 against 34); 17 are organ dots and 10 the timeline, so a lower budget needs the side panel folded further.
 
 ### 10.3 Organ and explore pages
-- A one-row header (back, title, reading level, Guide, a **View** popover for part of day, speed and export), hidden on scroll down on phones; the changes bar on one line.
-- *On this page* cards under the title with *Start here*; the related-page chips moved to *Related pages* at the end.
-- Each section: its figure and a short paragraph, the rest behind *More about this* (open by default at PhD / MD).
-- Scenarios: three marked `starter: true`, the rest grouped by `group:`, with *Show all*; the body-systems lens shows the organ's main partners first.
+- Built in `lab/` on the heart page (`lab/organ.js`, `lab/organ.css`, with `lab/page-hints.json` for the start section, starter scenarios and groups): *Simple* by default and *Full* (today's page). Simple has:
+  - a one-row header: back, title, a Sections menu naming the section in view, the reading level, Guide, **View** (part of day and speed), Export. It shrinks from 141 to 51 px and hides on scroll down on phones.
+  - the changes bar on one line;
+  - *On this page* cards with *Start here*, and the related-page chips in *Related pages* at the end;
+  - intros clamped with *Read more*, and each section's later figures behind *More about this*. The figures are hidden until found, open for any link, scroll or watch link into them and for print, and start open at PhD / MD.
+  - the lens's three main partners first;
+  - three starter scenarios, with *Show all* by group.
+- Open: the other organ and explore pages in the lab (each with a `page-hints` entry); Export stays in the header row rather than in View, since its menu is placed from its button.
 - Focus mode: with a scenario or question running, sections it doesn't reach fold to their title, the ones it does get a step-through tour, and the question stays pinned ([7.2](#72-what-to-try-there-in-order) items 3–5).
 
 ### 10.4 Adopting it
-- Built: `tests/guide-check.mjs` (1440 × 900 and 390 × 844) follows both tours by doing what each step asks, checks every target, the cross-page step and the site map, that Simple with every disclosure open has the same words as Full, and that `lab/` is up to date.
-- Open: a test for ≤ 120 px of chrome on an organ page on a phone (with 10.3).
-- Move `guide.js` into `index.html` and the template's engine block, sync `guide-paths` beside `sync-questions.mjs`, update the README and convention 14, then delete the lab's copies.
+- Built: `tests/guide-check.mjs` (1440 × 900 and 390 × 844) follows both tours by doing what each step asks, checks every target, the cross-page step and the site map, that Simple with every disclosure open has the same words as Full on the body and the heart page, and that `lab/` is up to date. On the heart page it also checks the one-row header, the folds (opened by a link, a watch link and at PhD / MD), the starter and grouped scenarios, the View popover, and ≤ 120 px of chrome on a phone.
+- Move `guide.js` and `organ.js` into `index.html` and the template's engine block, the hints onto `alter.scenarios` as `starter: true` and `group:`, sync `guide-paths` beside `sync-questions.mjs`, update the README and convention 14, then delete the lab's copies.
 

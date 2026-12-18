@@ -155,17 +155,18 @@
       "minutes": 6,
       "steps": [
         {
-          "target": "h1[data-meta=name]",
+          "target": ".gx-otp",
           "text": {
-            "ms": "This is the heart's own page. It reads from top to bottom, and the tabs at the top jump to each part.",
-            "hs": "This is the heart's own page. Each part below is something you can play with. The tabs at the top jump straight to a part.",
-            "college": "The heart's deep dive: anatomy, then working models of each beat, the coronary arteries and the conduction system.",
-            "phd": "The heart's deep dive: anatomy, an elastance model of the cycle, coronary flow and conduction, all on the body's clock."
+            "ms": "This is the heart's own page. It reads from top to bottom. The cards here jump to each part: start with the first one.",
+            "hs": "This is the heart's own page. Each part below is something you can play with. The cards here jump straight to a part; the first is the place to start.",
+            "college": "The heart's deep dive: anatomy, then working models of each beat, the coronary arteries and the conduction system. The cards jump to each section.",
+            "phd": "The heart's deep dive: anatomy, an elastance model of the cycle, coronary flow and conduction, all on the body's clock. The cards jump to each section."
           },
           "do": {
             "type": "next",
             "label": "Start"
-          }
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
         },
         {
           "target": "#anatomy svg",

@@ -94,9 +94,9 @@
       return `<li class="gx-path${done ? " done" : ""}"><div><b>${esc(p.title)}</b><span>${esc(p.blurb)}</span><em>${done ? "Done ✓" : going ? `Step ${st.step + 1} of ${p.steps.length}` : `About ${p.minutes} min`}</em></div>
         <button type="button" class="gx-b${done ? "" : " primary"}" data-gx-start="${esc(p.id)}">${going ? "Continue" : done ? "Again" : "Start"}</button></li>`;
     }).join("");
-    const view = PAGE === "body" ? `<p class="gx-h">How much to show</p><div class="gx-seg" role="radiogroup" aria-label="How much to show">
+    const view = `<p class="gx-h">How much to show</p><div class="gx-seg" role="radiogroup" aria-label="How much to show">
         <button type="button" role="radio" aria-checked="${st.view === "simple"}" data-gx-view="simple"><b>Simple</b><span>The essentials, more on request</span></button>
-        <button type="button" role="radio" aria-checked="${st.view === "full"}" data-gx-view="full"><b>Full</b><span>Everything at once</span></button></div>` : "";
+        <button type="button" role="radio" aria-checked="${st.view === "full"}" data-gx-view="full"><b>Full</b><span>Everything at once</span></button></div>`;
     panel.innerHTML = `<div class="gx-ph"><h2>Guide</h2><button type="button" class="gx-x" data-gx-close aria-label="Close">×</button></div>
       ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
       <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
@@ -250,7 +250,7 @@
   let moreBtn = null;
   function closeMenu(){ menu.hidden = true; moreBtn && moreBtn.setAttribute("aria-expanded", "false"); }
   function setOpen(k, on){ st.open[k] = on; save(); html.classList.toggle(k, on); labels(); }
-  function setView(v){ st.view = v; save(); html.classList.toggle("calm", v === "simple"); closeMenu(); }
+  function setView(v){ st.view = v; save(); html.classList.toggle("calm", v === "simple"); closeMenu(); dispatchEvent(new Event("gx-view")); }
   function labels(){
     const t = (sel, open, a, b) => { const n = $(sel); if (n){ n.querySelector("span").textContent = open ? b : a; n.setAttribute("aria-expanded", String(open)); } };
     t("button.gx-vmore", st.open["gx-vitals-open"], "More vitals", "Fewer vitals");
@@ -335,12 +335,18 @@
       top.after(h);
     }
     labels();
-    /* print and save everything */
-    addEventListener("beforeprint", () => html.classList.remove("calm"));
-    addEventListener("afterprint", () => html.classList.toggle("calm", st.view === "simple"));
   }
   const _setOpen = setOpen;
   setOpen = function(k, on){ _setOpen(k, on); dispatchEvent(new Event("gx-open")); };
+  /* both views, on every page: Simple and its disclosures; printing shows everything */
+  Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
+  html.classList.toggle("calm", st.view === "simple");
+  addEventListener("beforeprint", () => html.classList.remove("calm"));
+  addEventListener("afterprint", () => html.classList.toggle("calm", st.view === "simple"));
+  /* for lab/organ.js, the calm organ page: the same state and switches.
+     has(k) says whether the reader ever opened or closed k, so a default can apply until then */
+  window.HPGuide = { page: PAGE, level, view: () => st.view, setView: v => setView(v),
+    has: k => Object.prototype.hasOwnProperty.call(st.open, k), open: k => !!st.open[k], setOpen: (k, on) => setOpen(k, on) };
 
   /* ---------- the reading level: the current one, the others on click ---------- */
   function levelPicker(){
@@ -356,7 +362,8 @@
     const name = b => (b.querySelector(".long, .f") || b).textContent.trim();
     const paint = () => {
       const on = opts().find(b => b.getAttribute("aria-checked") === "true") || opts()[1];
-      btn.innerHTML = `<span>${esc(name(on))}</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const short = (on.querySelector(".s") || on).textContent.trim();
+      btn.innerHTML = `<span class="gx-lvl">${esc(name(on))}</span><span class="gx-lvs">${esc(short)}</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       btn.setAttribute("aria-label", "Reading level: " + name(on) + ". Change it");
       m.innerHTML = `<p class="gx-mh">Reading level</p>` + opts().map((b, i) => `<button type="button" role="menuitemradio" aria-checked="${b === on}" data-i="${i}"><span>${esc(name(b))}</span></button>`).join("");
     };
@@ -373,7 +380,6 @@
     m.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; opts()[+b.dataset.i].click(); m.hidden = true; btn.setAttribute("aria-expanded", "false"); });
     document.addEventListener("click", e => { if (!m.hidden && !m.contains(e.target) && e.target !== btn){ m.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
     addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden){ m.hidden = true; btn.focus(); } });
-    if (PAGE !== "body") html.classList.add("gx-lv-compact"); /* the organ page has no Full view yet */
   }
 
   /* ---------- the welcome card, on the first visit ---------- */

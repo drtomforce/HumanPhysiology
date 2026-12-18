@@ -302,9 +302,9 @@
     setTimeout(() => {
       if (!calm()) return;
       pin = q.id; left = null; sync();
-      const first = (q.watch || []).map(k => O.predict.find(k) && resolve(k)).filter(Boolean);
-      const t = first.find(r => r.kind !== "tile") || first[0];
-      if (t && !guiding()){ C.reveal(t.box); unfoldAt(t.box); t.box.scrollIntoView({ behavior: smooth(), block: "center" }); }
+      /* the answer sits right below the question, with live copies of its figures: go there, not to the figures */
+      const c = document.getElementById("q-" + q.id), res = c && $(".q-res", c);
+      if (res && !guiding()){ C.reveal(res); unfoldAt(res); res.scrollIntoView({ behavior: smooth(), block: "start" }); }
     }, 60);
   }, true);
 

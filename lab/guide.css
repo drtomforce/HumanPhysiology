@@ -1,0 +1,134 @@
+/* GUIDE (lab prototype, IMPROVEMENTS.md §10): the guide, the coach and the calm body view.
+   Uses the pages' own colour and font variables, so dark mode follows. */
+
+/* the guide's own colour: a blue the site uses nowhere else, so the guide never blends in with the page
+   (the page's --accent changes with the part of the day) */
+:root{ --gx:#2563eb; --gx-ink:#fff; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --gx:#7aa2ff; --gx-ink:#0b1430; } }
+:root[data-theme="dark"]{ --gx:#7aa2ff; --gx-ink:#0b1430; }
+
+/* ---------- buttons ---------- */
+.gx-btn{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
+.gx-btn:hover{ background:var(--surface-2); border-color:var(--ink); }
+.gx-btn:focus-visible, .gx-b:focus-visible, .gx-chip:focus-visible, .gx-menu button:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-b{ display:inline-flex; align-items:center; gap:4px; padding:7px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; text-decoration:none; }
+.gx-b:hover{ border-color:var(--ink); }
+.gx-b.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.gx-b.primary span{ opacity:.7; font-weight:400; }
+.gx-coach .gx-b.primary, .gx-wcard .gx-b.primary, .gx-hero .gx-b.primary, .gx-panel .gx-b.primary{ background:var(--gx); border-color:var(--gx); color:var(--gx-ink); }
+.gx-btn:not(.gx-more){ border-color:var(--gx); color:var(--gx); }
+.gx-b.ghost{ border-color:transparent; background:none; color:var(--muted); padding:7px 8px; }
+.gx-b.ghost:hover{ color:var(--ink); }
+.gx-chip{ display:inline-flex; align-items:center; gap:4px; padding:5px 11px; border:1px dashed var(--line-strong); border-radius:999px; background:none; color:var(--muted); font:500 12.5px var(--sans); cursor:pointer; }
+.gx-chip:hover{ color:var(--ink); border-color:var(--ink); }
+.gx-chip::after{ content:"▾"; font-size:10px; }
+.gx-chip[aria-expanded="true"]::after{ content:"▴"; }
+.gx-h{ margin:18px 0 8px; font:600 11px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.gx-k{ margin:0 0 6px; font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); }
+
+/* ---------- the guide panel ---------- */
+.gx-scrim{ position:fixed; inset:0; z-index:90; background:rgba(20,14,10,.28); }
+.gx-panel{ position:fixed; top:0; right:0; bottom:0; z-index:91; width:min(420px, 100vw); overflow:auto; padding:18px 22px 40px; background:var(--bg); color:var(--ink); border-left:1px solid var(--line); box-shadow:-12px 0 40px rgba(0,0,0,.12); font-family:var(--sans); }
+.gx-ph{ display:flex; align-items:center; justify-content:space-between; }
+.gx-ph h2{ margin:0; font:500 26px var(--serif); }
+.gx-x{ width:34px; height:34px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+.gx-cont{ margin-top:14px; padding:12px 14px; border-radius:14px; background:color-mix(in srgb, var(--gx) 12%, var(--surface)); }
+.gx-panel .gx-fine{ margin:0 0 8px; }
+.gx-cont p{ margin:0 0 8px; font-size:14px; }
+.gx-paths{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.gx-path{ display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.gx-path div{ flex:1; min-width:0; }
+.gx-path b{ display:block; font-size:15px; }
+.gx-path span{ display:block; font-size:13px; color:var(--muted); margin:2px 0 4px; }
+.gx-path em{ font-style:normal; font-size:12px; color:var(--gx); font-weight:600; }
+.gx-path.done em{ color:var(--muted); }
+.gx-seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.gx-seg button{ text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+.gx-seg button[aria-checked="true"]{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.gx-seg b{ display:block; font-size:14px; }
+.gx-seg span{ font-size:12px; color:var(--muted); }
+.gx-map{ list-style:none; margin:0; padding:0; columns:2; column-gap:14px; }
+.gx-map li{ break-inside:avoid; }
+.gx-map a{ display:block; padding:5px 0; color:var(--ink); font-size:14px; text-decoration:none; border-bottom:1px solid var(--line); }
+.gx-map a:hover{ color:var(--accent); }
+
+/* ---------- the coach ---------- */
+.gx-ring{ position:fixed; z-index:80; border-radius:14px; pointer-events:none; box-shadow:0 0 0 3px var(--gx), 0 0 0 7px color-mix(in srgb, var(--gx) 25%, transparent), 0 0 0 9999px rgba(20,14,10,.26); transition:left .25s, top .25s, width .25s, height .25s; }
+.gx-coach{ position:fixed; z-index:85; width:360px; max-width:calc(100vw - 24px); padding:12px 16px 12px; border-radius:16px; background:color-mix(in srgb, var(--gx) 9%, var(--surface)); color:var(--ink); border:2px solid var(--gx); box-shadow:0 16px 44px rgba(0,0,0,.24); font-family:var(--sans); }
+.gx-badge{ display:inline-flex; align-items:center; gap:5px; margin:0 0 8px; padding:3px 9px 3px 7px; border-radius:999px; background:var(--gx); color:var(--gx-ink); font:600 11.5px var(--sans); letter-spacing:.04em; }
+.gx-coach .gx-t{ margin:0; font:400 16px/1.45 var(--serif); }
+.gx-coach .gx-t b{ font-family:var(--sans); font-weight:600; }
+.gx-coach .gx-n{ margin:8px 0 0; font-size:13px; color:var(--muted); }
+.gx-bar{ height:3px; margin:12px 0 10px; border-radius:2px; background:var(--line); overflow:hidden; }
+.gx-bar i{ display:block; height:100%; background:var(--gx); transition:width .3s; }
+.gx-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.gx-sp{ flex:1; }
+.gx-wait{ font-size:12.5px; font-weight:600; color:var(--gx); }
+.gx-wait::before{ content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:var(--gx); animation:gx-pulse 1.4s infinite; vertical-align:1px; }
+@keyframes gx-pulse{ 50%{ opacity:.25; } }
+.gx-coach.gx-end{ left:50% !important; top:auto !important; bottom:24px; transform:translateX(-50%); width:420px; }
+.gx-coach.gx-end .gx-t{ margin-bottom:12px; font-size:19px; }
+/* phones: a bottom sheet */
+.gx-coach.gx-sheet{ left:8px !important; right:8px; top:auto !important; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; max-width:none; max-height:42vh; overflow:auto; transform:none; }
+.gx-coach.gx-sheet .gx-t{ font-size:15px; }
+/* during a ride the card stays small and low */
+.gx-coach.gx-solo:not(.gx-sheet){ width:300px; left:auto !important; right:24px; top:auto !important; bottom:104px; }
+@media (prefers-reduced-motion: reduce){ .gx-ring, .gx-bar i{ transition:none; } .gx-wait::before{ animation:none; } }
+
+/* ---------- the welcome card ---------- */
+.gx-welcome{ position:fixed; inset:0; z-index:95; display:grid; place-items:center; padding:16px; background:rgba(20,14,10,.34); }
+.gx-wcard{ width:min(520px, 100%); max-height:100%; overflow:auto; padding:26px 28px 22px; border-radius:22px; border:2px solid var(--gx); background:var(--bg); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.25); font-family:var(--sans); }
+.gx-wcard h2{ margin:0 0 10px; font:500 30px/1.1 var(--serif); }
+.gx-wcard > p:not(.gx-k):not(.gx-h):not(.gx-fine){ margin:0; font:400 16px/1.5 var(--serif); }
+.gx-lv{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:20px; }
+.gx-lv button{ padding:9px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+.gx-lv button[aria-pressed="true"]{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.gx-fine{ margin:14px 0 0; font-size:12.5px; color:var(--muted); }
+@media (max-width: 480px){ .gx-lv{ grid-template-columns:1fr 1fr; } .gx-wcard{ padding:20px; } .gx-wcard h2{ font-size:25px; } }
+
+/* ---------- the More menu ---------- */
+.gx-menu{ position:fixed; z-index:92; min-width:220px; padding:6px; border-radius:14px; background:var(--surface); border:1px solid var(--line-strong); box-shadow:0 12px 32px rgba(0,0,0,.16); font-family:var(--sans); }
+.gx-menu button{ display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:0; border-radius:9px; background:none; color:var(--ink); font:500 14px var(--sans); text-align:left; cursor:pointer; }
+.gx-menu button:hover{ background:var(--surface-2); }
+.gx-menu hr{ border:0; border-top:1px solid var(--line); margin:4px 6px; }
+
+/* ---------- the reading level as one button (Simple, on every page) ---------- */
+.gx-lvbtn{ display:none; align-items:center; gap:6px; padding:6px 10px 6px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
+.gx-lvbtn:hover{ border-color:var(--ink); }
+.gx-lvbtn:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+html.calm .gx-lvbtn{ display:inline-flex; }
+html.calm .gx-lvseg{ display:none !important; }
+.gx-lvbtn .gx-lvs{ display:none; }   /* the short name, for an organ page's header on a phone (lab/organ.css) */
+.gx-mh{ margin:4px 10px 6px; font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.gx-lvmenu button[aria-checked="true"]{ font-weight:700; }
+.gx-lvmenu button[aria-checked="true"]::after{ content:"✓"; margin-left:auto; color:var(--gx); }
+.gx-tosimple{ display:none; }
+html:not(.calm) .gx-tosimple{ display:inline-flex; }
+html:not(.calm) .gx-more{ display:none; }
+
+/* ---------- the calm body view ("Simple"): hidden, never removed ---------- */
+.gx-more, .gx-chip, .gx-hero, .gx-rm{ display:none; }
+html.calm .gx-more{ display:inline-flex; }
+html.calm .gx-tucked{ display:none !important; }
+html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
+html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
+#vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
+html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
+#sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
+html.calm:not(.gx-pins) #s-pins{ display:none; }
+html.calm:not(.gx-pins) #panelInner .hint{ display:none; }
+/* the side panel's long text: a few lines, then Read more */
+html.calm .gx-rm{ display:inline-block; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--accent); font:600 13px var(--sans); cursor:pointer; }
+html.calm .gx-rm[hidden]{ display:none; }
+html.calm:not(.gx-read-open) #panelInner .lede{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
+/* phones: the intro and the tour above the body */
+@media (max-width: 860px){
+  html.calm body:not(.riding) .gx-hero{ display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface); font-family:var(--sans); }
+  .gx-hero p{ flex:1; margin:0; font-size:13.5px; line-height:1.4; }
+  .gx-hero .gx-b{ flex:none; }
+  /* the Guide and More buttons keep only their icons beside the levels */
+  .levels .gx-btn span{ display:none; }
+  .levels .gx-btn{ padding:6px 9px; }
+}
+@media print{ .gx-btn, .gx-coach, .gx-ring, .gx-panel, .gx-scrim, .gx-menu, .gx-welcome, .gx-chip, .gx-hero, .gx-rm{ display:none !important; } }

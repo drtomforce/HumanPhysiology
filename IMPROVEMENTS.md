@@ -22,7 +22,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 Check and show what exists before adding more.
 
 1. Check the facts on the eight explore pages still unchecked (`FACTUAL_CHECK.md` items 8n, 8o and 8q–8v) before building another one. A wrong number does more harm than a missing feature.
-2. Seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): live copies, Predict results with pictures, then the effects dock. It changes no existing page until it is adopted.
+2. Getting started and decluttering ([10](#10-getting-started-and-decluttering)), with seeing what a change does ([7](#7-desktop-seeing-what-a-change-does)): the guide, the calm body view, and the calm page with focus mode on every organ and explore page are in `lab/`; next are the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view), then adopting it ([10.4](#104-adopting-it)). Nothing changes on an existing page until it is adopted.
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
@@ -47,6 +47,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 11. **Facts checked** (see `FACTUAL_CHECK.md`): the page's numbers agree with the consistency registry there, the PhD / MD text names its key sources, every ledger row it approves cites sources from `fact-check/sources.json`, with `--by claude-nightly-<date>`, as `--lookup <id>:<locator> --url <the page it fetched> --quote "<text copied from that page>"` only for a passage it actually fetched and read in the session, and as `--memory <id>` otherwise, and after `node fact-check/scan.mjs --update`, `node fact-check/scan.mjs --check --page <id>` passes, or the page is listed as unchecked in `FACTUAL_CHECK.md`. Add the page's drawing and UI constants and functions to `ledger.ignore` in `fact-check/ledger.json`.
 12. **European setting and SI units only**: lab values, readouts, axes, CSV headers and text use SI units alone (glucose and urea in mmol/L, bilirubin and creatinine in µmol/L), with no US conventional units in brackets. Blood pressure stays in mmHg. Where a rule differs by country (a legal limit, a guideline), show the UK value and the usual European one.
 13. **Predict section**: 2–3 questions built on the page's own scenarios, in the format documented above `buildPredict()` in `organs/_template.html`, with `node explore/sync-questions.mjs` run so the hub and the body's side panel list them, and `node tests/questions-check.mjs <page>` passing.
+14. **Shown gradually, never removed** (from [10](#10-getting-started-and-decluttering) once adopted): one obvious next step on every screen; content at three depths (a glance, *Read more*, everything), with disclosures that hide but never remove and that open for search and print; a focus mode while a scenario or question runs; a guide path for the page in `guide-paths`.
 
 ---
 
@@ -297,21 +298,18 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens). 
 ### 7.1 A parallel heart page (`lab/heart.html`)
 Try the ideas on a copy, so `organs/heart.html` and the shared engine stay as they are.
 - **Outside `organs/`**: `sync-engine.mjs`, `sync-questions.mjs` and the organ tests take every `organs/*.html`, so a copy there would have its engine overwritten and list the heart's questions twice on the hub. `lab/` is at the same depth, so the `../` links keep working.
-- **Built, not hand-edited**: `node lab/build.mjs` makes `lab/heart.html` from `organs/heart.html` and adds `lab/desk.css` and `lab/desk.js`, so the copy never drifts; `--check` says when it is stale.
-- **An add-on, not an engine fork**: `desk.js` uses only the public `OrganPage` API (`predict.find`, `subscribe`, `onTick`, `altered`, `delta`), so what works can move into the template's engine block later.
+- **Built, not hand-edited**: `node lab/build.mjs` makes `lab/heart.html` from `organs/heart.html` and adds the lab's scripts and styles (`organ.js`, `focus.js` and their CSS), so the copy never drifts; `--check` says when it is stale.
+- **An add-on, not an engine fork**: `focus.js` uses the public `OrganPage` API (`predict.find`, `predict.questions`, `subscribe`, `visible`, `get`) and the DOM the engine renders, so what works can move into the template's engine block later.
 - **Unlisted**: nothing on the body or the hub links to it until it is adopted. It shares the heart's question ids, so answers are shared too.
 
-### 7.2 What to try there, in order
-1. **Live copies** (`mirror(key)`): a small live copy of any readout or figure by its `watch` key, with the dashed healthy trace. Canvases are drawn from the source each frame; SVG figures are refreshed a few times a second. The building block for 2 and 3.
-2. **Predict results with pictures**: the result box shows live copies of the watched figures beside "Your prediction holds", not only number tiles.
-3. **An effects dock**: with a scenario on, a panel on the right (≥ 1280 px wide; a bottom tray below that) holds live copies of what changed, picked from the readouts that differ from healthy (`delta`) or from an optional `watch` list per scenario. Clicking one jumps to the full figure.
-4. **A scenario tour**: "Step 1 of 4 ›" in the changes bar scrolls to each section a scenario reaches, flashes it and opens its "Because of …" note.
-5. **The question pinned**: on "Run it" the question shrinks to a corner card while the page scrolls to the first watched figure; one click goes back.
+### 7.2 What to try there
+- Built in `lab/` on every organ and explore page as focus mode ([10.3](#103-organ-and-explore-pages)): live copies of readouts and figures, Predict results with live copies of the watched figures, an effects dock (a column at ≥ 1280 px, a tray below that), a scenario tour in the changes bar, and the question pinned in the dock after *Run it*.
+- Open: `watch` hints where the fallback (the changed readouts and the first figure of each section a scenario reaches) misses the figure that matters; only three heart scenarios have one, and `tests/lab-check.mjs` checks only that every dock shows a figure.
 - Not for the lab: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
 
 ### 7.3 Adopting it
-- `tests/lab-check.mjs`: the dock and the live copies for every scenario and question, no console errors, the phone layout unchanged.
-- Move what works into `_template.html` and run `sync-engine.mjs`; add `watch` to scenarios where `delta` picks the wrong things; update the README and the conventions above; then delete `lab/`.
+- Built: `tests/lab-check.mjs` checks the hints and focus mode for every scenario and question of every lab page at 1440 × 900 and 390 × 844 (`--page=<id>` for one).
+- Move what works into `_template.html` and run `sync-engine.mjs`; move the hints' `watch` onto `alter.scenarios`, adding it where `delta` picks the wrong things; update the README and the conventions above; then delete `lab/`.
 
 ## 8. Readable by AI agents and search
 
@@ -338,4 +336,33 @@ The heart is the first, rather rough, 3D-model of an organ. Wee need to make a p
 - **Improve the heart 3D-model**: Try improving the heart furher for a more aesthetic experience, while still anatomically and functionally correct.
 - **Create a blueprint**: Create a blueprint for further development that can be scheduled for the remaining organs on Claude Code on the web
 
+## 10. Getting started and decluttering
+
+The first view shows too much and nothing says where to start: about 70 controls on the body's first desktop screen; on a phone the intro sits ~1,500 px below the body and the organ pages' sticky chrome takes ~300 of 844 px. Seven explore pages are reachable only through chips on other pages. Nothing is to be removed: show it gradually, lead a beginner by the hand, and focus the page on the task at hand. Tried in `lab/` first (`node lab/build.mjs`, as in [7.1](#71-a-parallel-heart-page-labhearthtml)).
+
+### 10.1 The guide
+- Built in `lab/`: a welcome card on the first visit (reading level, *Take the tour* or *Explore on my own*), a **Guide** button, paths as JSON (`#guide-paths`) whose steps advance when the reader does the action, a coach card in the guide's own blue so it never blends in with the page (a bottom sheet on phones), cross-page steps by `?guide=<path>&step=<n>`, and a guide panel with *Continue where you left off*, path progress (*Again* reruns a tour), the Simple / Full switch and *Start over*. Steps can make a body system live first (`live`) or wait for one more of something (`more`). Paths: *Your first day* (body) and *Inside the heart*.
+- Open: a way to reach the seven explore pages that only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
+- Open: *When things go wrong* (the DKA case), *Keeping the balance* (homeostasis), a path for each explore page; *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
+- Open: `data/guide.json` from the same paths and a link in `llms.txt` ([8.1](#81-generated-files-node-toolsbuild-agent-filesmjs---check-says-when-they-are-stale)), so an AI tutor leads the same route.
+
+### 10.2 A calm body view
+- Built in `lab/`: *Simple* by default and *Full* (today's layout), with a *Simple view* button in Full's header; the reading level as one button with the current level and a menu (also on the lab's heart page); a **⋯ More** menu that holds Fact check, Videos, Report a problem and Export; heart, breathing and glucose with *More vitals*; the systems switched on with *All 10 systems*; the numbered fact pins with *Show numbered facts*; the side panel's intro and text clamped with *Read more*; on phones a one-line intro and *Start the tour* above the body. Disclosures remember their state; printing shows everything.
+- Open: a system card's first journey with *more journeys*; *Today's plan* (it repeats the timeline's bands) and *Look closer* folded; the vitals as a swipeable strip on phones; Ctrl+F doesn't find what Simple hides (`hidden="until-found"` would).
+- Simple shows 54 controls on the first desktop screen against 72 in Full (phone 26 against 34); 17 are organ dots and 10 the timeline, so a lower budget needs the side panel folded further.
+
+### 10.3 Organ and explore pages
+- Built in `lab/` on every organ and explore page (`lab/<id>.html`; `lab/organ.js`, `lab/organ.css`, with `lab/page-hints.json` for each page's start section, starter scenarios and groups): *Simple* by default and *Full* (today's page). Simple has:
+  - a one-row header: back, title, a Sections menu naming the section in view, the reading level, Guide, **View** (part of day and speed), Export. It shrinks from 141 to 51 px and hides on scroll down on phones.
+  - the changes bar on one line;
+  - *On this page* cards with *Start here*, and the related-page chips in *Related pages* at the end;
+  - intros clamped with *Read more*, and each section's later figures behind *More about this*. The figures are hidden until found, open for any link, scroll or watch link into them and for print, and start open at PhD / MD.
+  - the lens's three main partners first;
+  - three starter scenarios, with *Show all* by group.
+- Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.
+- Focus mode, built in `lab/` on every organ and explore page (`lab/focus.js`, `lab/focus.css`, `watch` in `lab/page-hints.json`): with a scenario on in Simple, sections it doesn't reach fold to their title (hidden until found), the ones it does open, with the dock and the tour of [7.2](#72-what-to-try-there); *Leave focus* unfolds the page and keeps the scenario.
+
+### 10.4 Adopting it
+- Built: `tests/guide-check.mjs` (1440 × 900 and 390 × 844) follows both tours by doing what each step asks, checks every target, the cross-page step and the site map, that Simple with every disclosure open has the same words as Full on the body, and that `lab/` is up to date. On every organ and explore page it checks the one-row header, On this page, Related pages, the starter and grouped scenarios, the same words in Simple and Full, and ≤ 120 px of chrome on a phone; on the heart page also the folds (opened by a link, a watch link and at PhD / MD) and the View popover.
+- Move `guide.js`, `organ.js` and `focus.js` into `index.html` and the template's engine block, the hints onto `alter.scenarios` as `starter: true`, `group:` and `watch:`, sync `guide-paths` beside `sync-questions.mjs`, update the README and convention 14, then delete the lab's copies.
 

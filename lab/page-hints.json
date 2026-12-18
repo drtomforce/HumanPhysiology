@@ -1,0 +1,233 @@
+{
+  "_note": "Per-page hints for the calm organ and explore pages (lab/organ.js, lab/focus.js, IMPROVEMENTS.md §10.3) until it is adopted, when they become starter: true, group: and watch: on alter.scenarios. start: the section the On this page cards mark Start here. starter: the scenarios Simple shows first (the rest behind Show all). groups: headings for the rest, in order; a scenario in no group goes under Other. watch: by scenario, the readouts and figures focus mode's dock shows (watch keys, as a question's); a scenario with none gets the readouts that differ from healthy and the first figure of each section it reaches. A page with no entry starts at its first section and shows its first three scenarios.",
+  "heart": {
+    "start": "anatomy",
+    "starter": ["inferiorMI", "fastAF", "agedAS"],
+    "groups": {
+      "Coronary arteries": ["inferiorMI", "inferiorCHB", "anteriorMI", "angina", "unstable", "marginal", "lbbbMI", "athero"],
+      "Pump and pressure": ["failure", "htn", "sepsis"],
+      "Rhythm": ["fastAF"],
+      "Valves": ["agedAS", "msAF"],
+      "Healthy hearts": ["athlete"]
+    },
+    "watch": {
+      "inferiorMI": ["ecg12", "bullseye", "hr", "co", "bp"],
+      "agedAS": ["pvloop", "bp", "ef"],
+      "fastAF": ["apStrip", "hr", "co"]
+    }
+  },
+  "altitude": {
+    "starter": ["ski", "trek", "everest-bc"],
+    "groups": {
+      "Going up": ["ski", "fly-high", "trek", "everest-bc"],
+      "A weak response, and the cure": ["blunted", "descend"]
+    }
+  },
+  "blood": {
+    "starter": ["donation", "bleed1000", "flight"],
+    "groups": {
+      "Losing blood": ["donation", "bleed1000", "bleed1500", "transfused"],
+      "Vessels and pressure": ["autonomic", "htn", "claudication", "critical", "varicose"],
+      "Fluid and swelling": ["hf", "lymphoedema", "albumin", "leaky"],
+      "Bleeding and clotting": ["haemophilia", "warfarin", "aspirin", "itp", "doac", "cirrhosis", "flight", "surgery", "factorV"],
+      "Anaemia": ["anaemia", "ironDef", "gutBleed", "pernicious", "ckd", "spherocytosis", "sickleCell", "thalTrait", "inflammation"]
+    }
+  },
+  "bones": {
+    "starter": ["postmeno", "astronaut", "fracture"],
+    "groups": {
+      "Bone loss": ["postmeno", "postmenoTx", "steroids", "astronaut"],
+      "Calcium and vitamin D": ["rickets", "hpt", "ckd"],
+      "Healing": ["fracture"],
+      "Marrow": ["aplastic", "chemo", "donation"]
+    }
+  },
+  "brain": {
+    "starter": ["faint", "allNighter", "mca"],
+    "groups": {
+      "Blood supply": ["mca", "basilar", "carotid", "faint", "panic", "htnDrop"],
+      "Nerve signals": ["ms", "hyperK", "lidocaine"],
+      "Sleep": ["allNighter", "lateCoffee"]
+    }
+  },
+  "ears": {
+    "starter": ["noise", "glue", "bppv"],
+    "groups": {
+      "Hearing": ["noise", "presby", "concert", "implant"],
+      "The middle ear": ["glue", "otoscl", "plane"],
+      "Balance": ["menieres", "bppv", "neuritis", "genta"]
+    }
+  },
+  "exercise": {
+    "starter": ["walk", "sprint", "wall"],
+    "groups": {
+      "Effort": ["walk", "sprint", "race"],
+      "The marathon": ["wall", "wallFuel", "overdrink"],
+      "Heat and drugs": ["heat", "beta"]
+    }
+  },
+  "eyes": {
+    "starter": ["myopia", "cataract", "colour"],
+    "groups": {
+      "Focusing": ["myopia", "presbyopia", "cataract"],
+      "Pressure in the eye": ["glaucoma", "angle"],
+      "Light and the retina": ["nightblind", "colour", "amd"],
+      "Pathways to the brain": ["pituitary", "stroke", "neuritis"]
+    }
+  },
+  "fasting": {
+    "starter": ["day", "fast3", "week"],
+    "groups": {
+      "Healthy adults": ["day", "fast3", "week", "lowcarb"],
+      "Special cases": ["child", "preg", "drip"]
+    }
+  },
+  "glands": {
+    "starter": ["graves", "hashimoto", "addison"],
+    "groups": {
+      "Pituitary": ["prolactinoma", "prlcab", "macro", "acromegaly", "cushingd"],
+      "Thyroid": ["hashimoto", "hashit4", "graves", "gravescbz", "iodine"],
+      "Adrenal": ["addison", "addisonhc", "predstop", "adrad", "phaeo"]
+    }
+  },
+  "gut": {
+    "starter": ["lactose", "hpylori", "cholera"],
+    "groups": {
+      "Stomach": ["hpylori", "nsaidPpi"],
+      "Absorption": ["lactose", "coeliac", "cholera", "ors"],
+      "Movement": ["gastroparesis", "opioid", "glp1", "runFull"],
+      "Diet and microbes": ["abx", "highFibre"]
+    }
+  },
+  "homeostasis": {
+    "starter": ["exrun", "dehydrated", "fever"],
+    "groups": {
+      "Glucose": ["t1", "insulin", "nocounter", "pump", "exrun", "exhard", "t1run", "t1runlow", "t1rundrink", "rule15", "rule15snack", "glucagonshot", "dkatreat", "dkanok", "noinc", "iv", "t2"],
+      "Blood pressure": ["autonomic", "dehydrated"],
+      "Temperature": ["fever", "heat"],
+      "Water and salt": ["cdi", "ndi", "cdidd", "ndidd", "pp", "ppdd", "siadh"],
+      "pH": ["copd", "ckd", "keto", "vomit", "vomitsaline", "sedate", "sedcopd", "althvr"],
+      "Calcium": ["hypopara", "vitd", "phpt", "lowalb", "hhm", "ckdca"]
+    }
+  },
+  "hypertension": {
+    "starter": ["untreated", "early", "salt"],
+    "groups": {
+      "Untreated": ["untreated", "risky"],
+      "Treated": ["early", "late", "intensive", "salt"]
+    }
+  },
+  "kidneys": {
+    "starter": ["dry", "stone", "loop"],
+    "groups": {
+      "Blood flow and filtration": ["dry", "bleed", "stone", "ckd", "rasAce"],
+      "Drugs": ["sglt2", "loop"],
+      "Water": ["cdi", "ndi", "siadh"],
+      "Acid and salts": ["diabetes", "copd", "vomit"]
+    }
+  },
+  "lifespan": {
+    "starter": ["earlyPuberty", "smoker", "athlete"],
+    "groups": {
+      "Birth": ["pphn", "pphnNO", "pda", "pdaIbu", "ductDep", "ductPGE"],
+      "Growing up": ["earlyPuberty", "lateBloomer", "ghd", "ghdTx"],
+      "Growing old": ["smoker", "quit", "earlyMeno", "athlete", "lateStart", "bp"]
+    }
+  },
+  "liver": {
+    "starter": ["fatty", "alcohol", "stone"],
+    "groups": {
+      "Liver damage": ["fatty", "alcohol", "hepatitis", "cirrhosis"],
+      "Poisons and antidotes": ["overdose", "nac"],
+      "Fuel": ["fast"],
+      "Bile and bilirubin": ["stone", "gilbert", "haem"]
+    }
+  },
+  "lungs": {
+    "starter": ["asthma", "pneumonia", "everest"],
+    "groups": {
+      "Airways": ["asthma", "copdPlane"],
+      "Gas exchange": ["fibrosisRun", "pneumonia", "pe"],
+      "Altitude": ["everest", "acclimatised"],
+      "Control of breathing": ["dka", "fever"]
+    }
+  },
+  "muscles": {
+    "starter": ["cramp", "trained", "bedrest"],
+    "groups": {
+      "Nerve to muscle": ["mg", "mgNeo", "botox"],
+      "Contraction": ["cramp", "rigor", "mh", "mhDan"],
+      "Fuel": ["wall", "wallFuel"],
+      "Training and disuse": ["trained", "bedrest", "downhill"]
+    }
+  },
+  "obesity": {
+    "starter": ["obese", "glp1", "diet"],
+    "groups": {
+      "Untreated": ["obese", "fit", "spread"],
+      "Diet": ["diet", "dietoff"],
+      "Drugs and surgery": ["glp1", "stopped", "surgery"]
+    }
+  },
+  "pancreas": {
+    "starter": ["t1d", "t2d", "hypo"],
+    "groups": {
+      "Type 1 diabetes": ["t1dka", "t1d", "hypo"],
+      "Type 2 diabetes": ["ir", "t2d", "t2dglp", "t2dsu", "clamp"],
+      "Digestive juice": ["panc", "cf", "cfpert"]
+    }
+  },
+  "pharmacology": {
+    "starter": ["meal", "iv", "betablock"],
+    "groups": {
+      "Propranolol": ["cirrhosis", "inducer", "betablock"],
+      "Digoxin": ["kidney", "loading"],
+      "Phenytoin": ["phenytoin", "lowalb"],
+      "Paracetamol": ["meal", "iv"]
+    }
+  },
+  "reproductive": {
+    "starter": ["pill", "pregnancy", "menopause"],
+    "groups": {
+      "The cycle": ["pill", "pcos", "fha", "menopause", "pregnancy"],
+      "The hormone axis": ["kallmann", "pump", "agonist", "fast", "steroids", "primary"],
+      "Sperm": ["klinefelter", "varicocele", "vasectomy"]
+    }
+  },
+  "shock": {
+    "starter": ["bleed", "sepsis-treated", "wasp"],
+    "groups": {
+      "Bleeding": ["bleed", "betablock", "slow-bleed", "bleed-saline", "bleed-blood", "bleed-pressor"],
+      "The heart": ["cardiogenic-saline"],
+      "Infection": ["sepsis-abx", "sepsis-treated", "sepsis-target", "sepsis-refractory", "sepsis-undrained"],
+      "Allergy": ["wasp"],
+      "Blocked flow": ["tamponade", "pe-lysis"],
+      "Raise the legs": ["legs-bleed", "legs-pump"]
+    }
+  },
+  "skin": {
+    "starter": ["run", "sunburn", "burn"],
+    "groups": {
+      "Heat and cold": ["run", "heatstroke", "hypothermia", "fever"],
+      "Sun": ["sunburn", "wintersun"],
+      "Barrier and wounds": ["eczema", "diabfoot", "burn"]
+    }
+  },
+  "spleen": {
+    "starter": ["splenectomy", "malaria", "sickle"],
+    "groups": {
+      "Filtering red cells": ["spherocytosis", "hsSurgery", "sickle", "hypersplenism", "malaria", "splenectomy"],
+      "Lymphocyte traffic": ["fingolimod"],
+      "Making antibodies": ["hyperigm", "aid", "bigdose"]
+    }
+  },
+  "throat": {
+    "starter": ["choking", "gord", "osa"],
+    "groups": {
+      "Swallowing": ["choking", "stroke", "thick", "older", "achalasia"],
+      "Heartburn": ["gord", "ppi"],
+      "Voice": ["laryngitis", "palsy", "helium"],
+      "Sleep": ["osa", "cpap", "tonsils"]
+    }
+  }
+}

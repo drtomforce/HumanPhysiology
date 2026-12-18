@@ -1,0 +1,92 @@
+/* FOCUS MODE (lab prototype, IMPROVEMENTS.md §10.3 and §7.2): lab/focus.js's live copies, dock, tour and folds.
+   Only in the Simple view (html.calm); Full is the page as it is. Uses the page's and the guide's variables. */
+
+/* ---------- 1. live copies ---------- */
+.gx-mc{ display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:7px 8px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.gx-mc:hover{ border-color:var(--ink); }
+.gx-mc:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-mc-pic{ display:block; width:100%; min-height:20px; }
+.gx-mc-pic canvas, .gx-mc-pic svg{ display:block; width:100%; height:auto; pointer-events:none; }
+.gx-mc-pic svg{ max-height:180px; }
+.gx-mc-cap{ font:500 12px var(--sans); color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-mc-tile{ padding:7px 10px 8px; }
+.gx-mc-tile .l{ font:500 11.5px var(--sans); color:var(--muted); }
+.gx-mc-tile .v{ font:500 18px/1.15 var(--serif); }
+.gx-mc-tile .v .delta{ display:inline; margin-left:6px; }
+
+/* ---------- 2. Predict: pictures above the number tiles ---------- */
+.gx-q-figs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; margin:10px 0 8px; }
+html.calm .q-ro.fig{ display:none; }
+
+/* ---------- 3. the dock: a column on the right (≥ 1280 px), a tray at the bottom below that ---------- */
+.gx-dock{ display:none; }
+html.calm.gx-focus .gx-dock{ display:flex; flex-direction:column; position:fixed; z-index:40; font-family:var(--sans); background:var(--bg); color:var(--ink); }
+.gx-dk-head{ display:flex; align-items:center; gap:8px; padding:10px 12px 8px; }
+.gx-dk-tog{ flex:1; min-width:0; display:flex; align-items:center; gap:6px; padding:0; border:0; background:none; color:inherit; font:600 13px var(--sans); text-align:left; cursor:pointer; }
+.gx-dk-t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-dk-t span{ font-weight:400; color:var(--muted); }
+.gx-dk-t em{ font-style:normal; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--gx); color:var(--gx-ink); font-size:11px; }
+.gx-dk-leave{ flex:none; padding:5px 10px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 12px var(--sans); cursor:pointer; }
+.gx-dk-leave:hover{ border-color:var(--ink); }
+.gx-dk-list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; padding:4px 12px 12px; overflow:auto; }   /* minmax(0, …): a long caption ellipsises instead of widening the column */
+.gx-dk-none{ margin:0; font-size:13px; color:var(--muted); }
+.gx-dk-pin[hidden]{ display:none !important; }
+.gx-dk-pin{ margin:0 12px 8px; padding:10px 12px; border:2px solid var(--gx); border-radius:14px; background:color-mix(in srgb, var(--gx) 8%, var(--surface)); }
+.gx-dk-pin p{ margin:0; }
+.gx-pk{ font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); }
+.gx-pt{ font:500 16px/1.25 var(--serif); margin-top:2px !important; }
+.gx-pc{ font-size:13px; margin-top:6px !important; }
+.gx-pc span{ color:var(--muted); }
+.gx-pv{ font:600 13px var(--sans); margin-top:4px !important; }
+.gx-pv.ok{ color:var(--ok, #15803d); }
+.gx-pv.no{ color:var(--warn, #b45309); }
+.gx-pb{ margin-top:8px; padding:5px 11px; border:1px solid var(--gx); border-radius:999px; background:none; color:var(--gx); font:600 12.5px var(--sans); cursor:pointer; }
+.gx-pb:focus-visible, .gx-dk-leave:focus-visible, .gx-dk-tog:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+
+@media (min-width: 1280px){
+  html.calm.gx-focus .gx-dock{ top:calc(var(--op-stick, 0px) + 10px); right:12px; bottom:12px; width:296px; border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+  .gx-dk-tog{ cursor:default; pointer-events:none; }
+  .gx-dk-tog svg{ display:none; }
+  html.calm.gx-docked body{ padding-right:320px; }
+}
+@media (max-width: 1279.98px){
+  html.calm.gx-focus .gx-dock{ left:0; right:0; bottom:0; max-height:60vh; border-top:1px solid var(--line-strong); box-shadow:0 -8px 24px rgba(0,0,0,.12); }
+  .gx-dk-head{ padding:8px 12px; }
+  .gx-dk-tog svg{ flex:none; transition:transform .2s; }
+  .gx-dock.open .gx-dk-tog svg{ transform:rotate(180deg); }
+  .gx-dock:not(.open) .gx-dk-list{ display:none; }
+  .gx-dk-list{ grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); }
+  .gx-dock:not(.open) .gx-dk-pin{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:6px 10px; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pk, .gx-dock:not(.open) .gx-dk-pin .gx-pc{ display:none; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pt{ flex:1; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:0 !important; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pv{ margin:0 !important; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pb{ margin:0; }
+  html.calm.gx-trayed body{ padding-bottom:calc(var(--gx-tray-h, 48px) + 16px); }
+}
+@media (prefers-reduced-motion: reduce){ .gx-dk-tog svg{ transition:none; } }
+
+/* ---------- 4. the tour, in the changes bar ---------- */
+.gx-tour{ display:none; }
+html.calm.gx-focus .gx-tour{ display:flex; align-items:center; gap:6px; padding-top:2px; padding-bottom:8px; font-family:var(--sans); }
+.gx-tk{ font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); margin-right:4px; white-space:nowrap; }
+.gx-tour button{ display:inline-flex; align-items:center; gap:6px; min-width:0; padding:4px 10px; border:1px solid var(--gx); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+.gx-tour button[disabled]{ opacity:.35; cursor:default; }
+.gx-tour .gx-tgo b{ color:var(--gx); white-space:nowrap; }
+.gx-tour .gx-tgo span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-tour button:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+@media (max-width: 640px){ .gx-tk{ display:none; } .gx-tour{ padding-bottom:6px; } .gx-tour .gx-tgo{ flex:1; } }
+
+/* ---------- 5. a section it doesn't reach: its title and a Show button ---------- */
+.gx-ffbtn{ display:none; }
+html.calm.gx-focus .gx-ff .gx-ffbtn{ display:inline-flex; align-items:center; gap:10px; margin:8px 0 0; padding:6px 12px; border:1px dashed var(--line-strong); border-radius:999px; background:none; color:var(--muted); font:500 13px var(--sans); cursor:pointer; }
+.gx-ffbtn b{ color:var(--ink); font-weight:600; }
+.gx-ffbtn:hover{ border-color:var(--ink); }
+.gx-ffbtn:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+html.calm.gx-focus .gx-ff .gx-irm, html.calm.gx-focus .gx-ff .gx-more-btn, html.calm.gx-focus .gx-ff .gx-lmore{ display:none !important; }
+html.calm.gx-focus section.gx-ff{ padding-top:28px; padding-bottom:12px; }
+
+@media print{
+  .gx-dock, .gx-tour, .gx-ffbtn, .gx-q-figs{ display:none !important; }
+  [data-gx-ff]{ content-visibility:visible !important; display:block !important; }
+  html.calm.gx-docked body{ padding-right:0; }
+}

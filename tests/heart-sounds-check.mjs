@@ -76,7 +76,7 @@ for (const scheme of ['light', 'dark']){
     ok(ar.rvol >= 55 && ar.pp > 70, `severe AR: ${Math.round(ar.rvol)} mL a beat, pulse pressure ${Math.round(ar.pp)} mmHg`);
     const rb = await run(pg, 'none', .8, 'rbbb', 10000);
     ok(Math.min(...rb.splits) > .05, `RBBB keeps S2 widely split (min ${Math.round(Math.min(...rb.splits) * 1000)} ms)`);
-    const pr = await run(pg, 'none', .8, 'avb1', 8000);
+    const pr = await run(pg, 'none', .8, 'avb1', 9000);   /* longer than the 8 s read, so no beat from before the switch is in it */
     ok(pr.S1 < .75 * h.S1, `a long PR softens S1 (${pr.S1.toFixed(2)} vs ${h.S1.toFixed(2)})`);
     const lb = await run(pg, 'none', .8, 'lbbb', 10000);
     ok(Math.min(...lb.splits) < 0, `LBBB reverses S2 (min ${Math.round(Math.min(...lb.splits) * 1000)} ms)`);

@@ -1,5 +1,5 @@
 {
-  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each step: page (body | heart), target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began), has (do.sel exists), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live. Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). doneOn: on the last step, following this link also finishes the tour.",
+  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each step: page (body | heart), target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began), has (do.sel exists), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live. Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
   "paths": [
     {
       "id": "first-day",
@@ -23,7 +23,7 @@
           }
         },
         {
-          "target": "#playBtn",
+          "target": "#playBtn", "phoneAbove": true,
           "text": {
             "ms": "Press play. The whole day goes by in 30 seconds. Watch the clock, the heart and the breathing change.",
             "hs": "Press play: a whole day runs in 30 seconds. Watch the heart rate and breathing change as the person sleeps, eats and runs.",
@@ -36,7 +36,7 @@
           }
         },
         {
-          "target": ".timeline",
+          "target": ".timeline", "phoneAbove": true,
           "text": {
             "ms": "That's too fast to read! Press pause, then drag the slider to the evening run: the red band just after 17:00.",
             "hs": "The day flies by too fast to read. Pause it, then drag the slider to the evening run: the red band just after 17:00.",
@@ -57,7 +57,7 @@
           }
         },
         {
-          "target": "#vitals .vt",
+          "target": "#vitals .vt", "phoneAbove": true,
           "text": {
             "ms": "Look at the heart. It is beating {@vHr} times a minute now. Running muscles need more blood, so the heart beats faster.",
             "hs": "Look at the heart rate: {@vHr} beats a minute now. Working muscles need more oxygen, so the heart beats faster and pumps more with each beat.",

@@ -72,6 +72,8 @@
   st.last = { href: location.href, title: document.title.replace(/\s*[·|–-].*$/, "") }; save();
 
   /* ---------- the Guide button and panel ---------- */
+  const UP = `<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const DOWN = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const ICON = `<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m9.4 4.6-1.5 3.3-3.3 1.5 1.5-3.3Z" fill="currentColor"/></svg>`;
   const gbtn = document.createElement("button");
   gbtn.type = "button"; gbtn.className = "gx-btn"; gbtn.innerHTML = `${ICON}<span>Guide</span>`;
@@ -124,6 +126,9 @@
   coach.setAttribute("role", "dialog"); coach.setAttribute("aria-live", "polite"); coach.setAttribute("aria-label", "Guided tour");
   document.body.append(ring, coach);
   let cur = null, curIdx = 0, doneFlag = false, lastHTML = "", target = null;
+  /* phones, for the step on screen only: the sheet folded to a pill (mini), opened again by the reader (opened),
+     and its extra note shown (info) */
+  let mini = false, opened = false, info = false;
 
   function start(id, i = 0){
     const p = pathById(id); if (!p) return;
@@ -146,13 +151,14 @@
   }
   function show(i){
     curIdx = i; st.step = i; st.at = Date.now(); save(); doneFlag = false; lastHTML = "";
+    mini = opened = info = false;
     const s = cur.steps[i];
     html.classList.add("gx-touring");
     if (s.open) setOpen(s.open, true);
     if (s.live) makeLive(s.live);
     if (s.do.type === "more") s.do._from = $$(s.do.sel).length;
     if (s.scroll === "top") scrollTo({ top: 0, behavior: "smooth" });
-    else if (s.scroll){ const n = $(s.scroll); n && n.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (s.scroll){ const n = $(s.scroll); if (n){ if (PHONE()) toTop(n); else n.scrollIntoView({ behavior: "smooth", block: "start" }); } }
     if (s.do.type === "nav") armNav(s);
     render(true);
   }
@@ -163,13 +169,55 @@
     const b = sw.querySelector(".sw-name"); b && b.click();
   }
   function findTarget(sel){ for (const n of $$(sel)){ const r = n.getBoundingClientRect(); if (r.width || r.height) return n; } return null; }
+
+  /* ---------- phones: what the sheet must leave free ---------- */
+  /* the bottom of the bars stuck to the top of the screen (the clock bar, the vitals, an organ page's header) */
+  function topInset(){
+    let y = 0;
+    for (let i = 0; i < 4; i++){
+      let hit = y;
+      for (const el of document.elementsFromPoint(innerWidth / 2, y + 1)){
+        if (coach.contains(el)) continue;
+        for (let a = el; a && a !== document.body && a !== html; a = a.parentElement){
+          const p = getComputedStyle(a).position;
+          if (p === "fixed" || p === "sticky"){ const r = a.getBoundingClientRect(); if (r.top <= y + 1 && r.bottom > y + 1) hit = Math.max(hit, r.bottom); }
+        }
+      }
+      if (hit <= y) break;
+      y = hit;
+    }
+    return Math.min(y, innerHeight * .5);
+  }
+  const pinned = n => { for (let a = n; a && a !== document.body; a = a.parentElement){ const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
+  /* scroll a node to just below the stuck bars */
+  function toTop(n){ scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
+  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  /* what the reader must see or tap in this step: the target if it fits in half the screen, else the
+     control the step asks them to use */
+  function keyEl(s){
+    const half = innerHeight * .5;
+    if (target && target.getBoundingClientRect().height < half) return target;
+    if ((s.do.type === "click" || s.do.type === "nav") && s.do.sel){ const k = findTarget(s.do.sel); if (k && k.getBoundingClientRect().height < half) return k; }
+    return null;
+  }
+  /* the sheet's height: measured once it is on screen, else about what a step takes */
+  const sheetH = () => !coach.hidden && coach.classList.contains("gx-sheet") && !coach.classList.contains("gx-mini") ? coach.offsetHeight : 170;
+  function phoneScroll(s){
+    if (s.scroll) return;                              /* the step has scrolled already */
+    const k = keyEl(s); if (!k || pinned(k)) return;
+    const r = k.getBoundingClientRect();
+    /* phoneAbove: the target just above the sheet, with what lies above it in view */
+    if (s.phoneAbove){ scrollTo({ top: Math.max(0, scrollY + r.bottom - (innerHeight - 8 - sheetH() - 12)), behavior: O_SMOOTH() }); return; }
+    if (r.top < topInset() + 4 || r.bottom > innerHeight - sheetH() - 20) toTop(k);
+  }
+
   function render(scroll){
     if (!cur) return;
-    const s = cur.steps[curIdx], n = cur.steps.length;
+    const s = cur.steps[curIdx], n = cur.steps.length, phone = PHONE();
     target = findTarget(s.target);
-    if (scroll && target && !s.scroll){ const r = target.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight * (PHONE() ? .55 : .95)) target.scrollIntoView({ behavior: "smooth", block: PHONE() ? "start" : "center" }); }
+    if (!phone && scroll && target && !s.scroll){ const r = target.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight * .95) target.scrollIntoView({ behavior: "smooth", block: "center" }); }
     const act = s.do.type === "next" ? `<button type="button" class="gx-b primary" data-gx-next>${esc(s.do.label || "Next")}</button>` : `<span class="gx-wait">Your turn</span>`;
-    const h = `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(cur.title)} · step ${curIdx + 1} of ${n}</p>
+    const h = phone ? phoneHTML(s, n, act) : `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(cur.title)} · step ${curIdx + 1} of ${n}</p>
       <p class="gx-t">${fill(pick(s.text))}</p>
       ${s.notice ? `<p class="gx-n">${fill(pick(s.notice))}</p>` : ""}
       ${s.touch && matchMedia("(hover: none)").matches ? `<p class="gx-n">${esc(s.touch)}</p>` : ""}
@@ -180,19 +228,60 @@
         ${s.do.type !== "next" ? `<button type="button" class="gx-b ghost" data-gx-skip>Skip</button>` : ""}
         <button type="button" class="gx-b ghost" data-gx-leave>Leave tour</button></div>`;
     if (h !== lastHTML){ coach.innerHTML = h; lastHTML = h; }
-    coach.className = "gx-coach" + (s.solo ? " gx-solo" : "");
+    coach.className = "gx-coach" + (s.solo ? " gx-solo" : "") + (phone ? " gx-sheet" : "") + (phone && mini ? " gx-mini" : "") + (phone && !mini && coach.dataset.dock === "top" ? " gx-top" : "");
+    coach.setAttribute("aria-label", phone && mini ? "Guided tour, folded" : "Guided tour");
     coach.hidden = false;
+    if (scroll && phone) phoneScroll(s);   /* after the sheet is drawn, so its height is this step's */
     place();
+  }
+  /* phones: a compact sheet (the step in one header row, the extra note behind ⓘ), or folded to a pill */
+  function phoneHTML(s, n, act){
+    const turn = s.do.type !== "next";
+    if (mini) return `<button type="button" class="gx-pill" data-gx-restore aria-expanded="false">${ICON}<span><b>Guide</b> · ${curIdx + 1} of ${n}${turn ? " · Your turn" : ""}</span>${UP}</button>`;
+    const note = s.notice ? fill(pick(s.notice)) : "";
+    return `<div class="gx-head"><span class="gx-badge">${ICON}<span>Guide</span></span><span class="gx-k">${esc(cur.title)} · ${curIdx + 1} of ${n}</span>
+        <button type="button" class="gx-min" data-gx-mini aria-label="Fold the guide away" aria-expanded="true">${DOWN}</button></div>
+      <div class="gx-bar" aria-hidden="true"><i style="width:${Math.round((curIdx + 1) / n * 100)}%"></i></div>
+      <p class="gx-t">${fill(pick(s.text))}</p>
+      ${s.touch && matchMedia("(hover: none)").matches ? `<p class="gx-n">${esc(s.touch)}</p>` : ""}
+      ${!target && s.fallback ? `<p class="gx-n">${esc(s.fallback)}</p>` : ""}
+      ${note && info ? `<p class="gx-n">${note}</p>` : ""}
+      <div class="gx-acts">${act}<span class="gx-sp"></span>
+        ${note ? `<button type="button" class="gx-b ghost gx-info" data-gx-info aria-expanded="${info}" aria-label="${info ? "Hide the note" : "A note on this step"}">ⓘ</button>` : ""}
+        ${curIdx ? `<button type="button" class="gx-b ghost" data-gx-back>Back</button>` : ""}
+        ${turn ? `<button type="button" class="gx-b ghost" data-gx-skip>Skip</button>` : ""}
+        <button type="button" class="gx-b ghost" data-gx-leave>Leave</button></div>`;
+  }
+  /* phones: dock the sheet at the bottom, or at the top (below the stuck bars) when the bottom would cover
+     what the step is about; if both would, fold it to a pill until the reader opens it */
+  function dock(){
+    coach.style.left = coach.style.top = "";
+    const top = topInset() + 8;
+    coach.style.setProperty("--gx-top", top + "px");
+    let at = "bottom";
+    if (!cur || mini){ coach.dataset.dock = at; coach.classList.remove("gx-top"); return; }
+    const k = keyEl(cur.steps[curIdx]);
+    if (k){
+      const r = k.getBoundingClientRect(), H = coach.offsetHeight;
+      const covers = (y0, y1) => r.bottom > y0 + 4 && r.top < y1 - 4;
+      if (covers(innerHeight - 8 - H, innerHeight - 8)){
+        if (!covers(top, top + H)) at = "top";
+        else if (!opened){ mini = true; lastHTML = ""; render(false); return; }
+      }
+    }
+    coach.dataset.dock = at;
+    coach.classList.toggle("gx-top", at === "top");
   }
   function place(){
     if (coach.hidden) return;
     const phone = PHONE();
     coach.classList.toggle("gx-sheet", phone);
-    if (!target || !cur){ ring.hidden = true; if (!phone){ coach.style.left = Math.max(16, (innerWidth - coach.offsetWidth) / 2) + "px"; coach.style.top = Math.max(16, (innerHeight - coach.offsetHeight) / 2) + "px"; } else coach.style.left = coach.style.top = ""; return; }
+    if (!phone) coach.classList.remove("gx-top", "gx-mini");
+    if (!target || !cur){ ring.hidden = true; if (!phone){ coach.style.left = Math.max(16, (innerWidth - coach.offsetWidth) / 2) + "px"; coach.style.top = Math.max(16, (innerHeight - coach.offsetHeight) / 2) + "px"; } else dock(); return; }
     const r = target.getBoundingClientRect(), pad = 6;
     ring.hidden = false;
     Object.assign(ring.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
-    if (phone){ coach.style.left = coach.style.top = ""; return; }
+    if (phone){ dock(); return; }
     const w = coach.offsetWidth, h = coach.offsetHeight, gap = 14, M = 12;
     /* beside the target if there is room (right, then left), else below, else above */
     let x, y;
@@ -209,9 +298,17 @@
     else if (t.dataset.gxSkip != null) advance();
     else if (t.dataset.gxBack != null) show(Math.max(0, curIdx - 1));
     else if (t.dataset.gxLeave != null){ stop(); }
+    else if (t.dataset.gxMini != null){ mini = true; lastHTML = ""; render(false); }
+    else if (t.dataset.gxRestore != null){ mini = false; opened = true; lastHTML = ""; render(false); const f = $("[data-gx-mini]", coach); f && f.focus(); }
+    else if (t.dataset.gxInfo != null){ info = !info; lastHTML = ""; render(false); }
     else if (t.dataset.gxGo){ coach.hidden = true; start(t.dataset.gxGo, 0); }
     else if (t.dataset.gxPanel != null){ coach.hidden = true; openPanel(); }
   });
+  /* phones: on a step that asks the reader to do something, the sheet folds away as soon as they touch the page */
+  document.addEventListener("pointerdown", e => {
+    if (!cur || mini || !PHONE() || coach.contains(e.target) || cur.steps[curIdx].do.type === "next") return;
+    mini = true; lastHTML = ""; render(false);
+  }, true);
   function advance(){ if (!cur) return; if (curIdx + 1 < cur.steps.length) show(curIdx + 1); else finish(); }
 
   /* did the reader do what the step asks? */

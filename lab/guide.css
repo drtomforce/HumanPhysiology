@@ -70,7 +70,26 @@
 .gx-coach.gx-end .gx-t{ margin-bottom:12px; font-size:19px; }
 /* phones: a bottom sheet */
 .gx-coach.gx-sheet{ left:8px !important; right:8px; top:auto !important; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; max-width:none; max-height:42vh; overflow:auto; transform:none; }
-.gx-coach.gx-sheet .gx-t{ font-size:15px; }
+.gx-coach.gx-sheet .gx-t{ font-size:15px; line-height:1.4; }
+/* the compact sheet: the step in one header row, a thin bar, the text and one row of actions */
+.gx-coach.gx-sheet{ padding:8px 10px 6px 14px; max-height:46vh; }
+.gx-coach.gx-sheet.gx-top{ top:var(--gx-top, 8px) !important; bottom:auto; }
+.gx-head{ display:flex; align-items:center; gap:8px; }
+.gx-head .gx-badge{ margin:0; flex:none; }
+.gx-head .gx-k{ flex:1; min-width:0; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gx-min{ flex:none; display:grid; place-items:center; width:36px; height:36px; margin:-4px -4px -4px 0; border:0; border-radius:50%; background:none; color:var(--muted); cursor:pointer; }
+.gx-min:focus-visible, .gx-pill:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-coach.gx-sheet .gx-bar{ height:2px; margin:6px 0 8px; }
+.gx-coach.gx-sheet .gx-n{ margin:6px 0 0; }
+.gx-coach.gx-sheet .gx-acts{ flex-wrap:nowrap; gap:2px; margin-top:6px; }
+.gx-coach.gx-sheet .gx-b.ghost{ padding:9px 7px; }
+.gx-coach.gx-sheet .gx-info{ font-size:16px; line-height:1; padding:7px 8px; }
+/* folded: a pill in the corner, one tap from the step */
+.gx-coach.gx-sheet.gx-mini{ left:auto !important; right:10px; width:auto; padding:0; border-radius:999px; overflow:visible; }
+.gx-pill{ display:flex; align-items:center; gap:7px; min-height:44px; padding:0 14px; border:0; border-radius:999px; background:none; color:var(--gx); font:500 13px var(--sans); cursor:pointer; }
+.gx-pill b{ font-weight:600; }
+/* phones: the ring marks the target without dimming the rest, so the page stays in view */
+@media (max-width: 700px){ .gx-ring{ box-shadow:0 0 0 3px var(--gx), 0 0 0 7px color-mix(in srgb, var(--gx) 25%, transparent); } }
 /* during a ride the card stays small and low */
 .gx-coach.gx-solo:not(.gx-sheet){ width:300px; left:auto !important; right:24px; top:auto !important; bottom:104px; }
 @media (prefers-reduced-motion: reduce){ .gx-ring, .gx-bar i{ transition:none; } .gx-wait::before{ animation:none; } }

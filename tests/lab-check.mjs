@@ -1,10 +1,15 @@
 #!/usr/bin/env node
-/* Headless check of focus mode on the lab's heart page (IMPROVEMENTS.md §10.3, §7.2), Playwright + Chromium:
-     node tests/lab-check.mjs
-   On a desktop (1440 × 900, the dock on the right) and a phone (390 × 844, the tray at the bottom) it checks that:
+/* Headless check of focus mode on the lab's organ and explore pages (IMPROVEMENTS.md §10.3, §7.2), Playwright + Chromium:
+     node tests/lab-check.mjs                       every lab page
+     node tests/lab-check.mjs --page=lungs --page=shock   just those
+   Pages run a few at a time (--jobs=<n>, 4 by default); each page's lines are printed when it is done.
+   For each page, on a desktop (1440 × 900, the dock on the right) and a phone (390 × 844, the tray at the bottom) it checks that:
      - lab/ is up to date (node lab/build.mjs --check);
-     - every scenario of the heart page puts the Simple view in focus: the dock lists live copies, and every
-       canvas copy has something drawn in it; the sections it doesn't reach fold to their title, hidden until
+     - every hint in lab/page-hints.json (start, starter, groups, watch) names a section, scenario or
+       watch key the page has;
+     - every scenario of the page puts the Simple view in focus: the dock lists live copies, and every
+       canvas copy has something drawn in it, the copies fit the dock's width, and at least one copy is a figure, not only readouts (else
+       the scenario needs a watch hint); the sections it doesn't reach fold to their title, hidden until
        found (so Ctrl+F still finds them), and include none with a "Because of …" note; each step of the tour
        brings its section into view; Reset leaves focus and gives back every folded node as it was;
      - Leave focus keeps the scenario but unfolds the page, and Full shows no focus at all;
@@ -13,7 +18,7 @@
      - no page raises an error.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
@@ -31,13 +36,16 @@ const server = createServer(async (req, res) => {
 const site = `http://127.0.0.1:${server.address().port}/`;
 
 let failed = 0;
-const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };
+/* a log for one task: its lines are printed together when it ends, so pages checked side by side don't mix */
+const logger = () => { const lines = []; return { lines, out: m => lines.push(m), ok: (cond, msg) => { if (cond) lines.push(`  ✓ ${msg}`); else { failed++; lines.push(`  ✗ ${msg}`); } } }; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
+/* poll fn(arg) in the page until it is true or ms pass: a smooth scroll ends later on a busy machine */
+const until = (page, fn, arg, ms = 4000) => page.waitForFunction(fn, arg, { timeout: ms, polling: 100 }).then(() => true, () => false);
 
 console.log("lab copies");
 let fresh = true;
 try { execFileSync(process.execPath, [join(root, "lab/build.mjs"), "--check"], { stdio: "pipe" }); } catch(e){ fresh = false; }
-ok(fresh, "lab/ is up to date (node lab/build.mjs --check)");
+{ const L = logger(); L.ok(fresh, "lab/ is up to date (node lab/build.mjs --check)"); console.log(L.lines.join("\n")); }
 
 const browser = await chromium.launch();
 async function open(vp, url, view = "simple"){
@@ -45,8 +53,13 @@ async function open(vp, url, view = "simple"){
   const ctx = await browser.newContext({ viewport: vp, isMobile: phone, hasTouch: phone });
   await ctx.addInitScript(v => { localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: v })); }, view);
   const page = await ctx.newPage(), errors = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.goto(site + url); await wait(1800);
+  page.on("pageerror", e => errors.push(e.message + ((e.stack || "").split("\n")[1] || "").replace(/\s+at /, " at ").replace(site, "")));
+  /* ready: the page's scripts and lab/organ.js have run, and a scenario in the address has put Simple in focus;
+     then a few frames so the figures and live copies are drawn */
+  await page.goto(site + url);
+  await page.waitForFunction(() => document.readyState === "complete" && document.querySelector(".gx-otp"), null, { timeout: 20000 });
+  if (view === "simple" && /[?&]scenario=/.test(url)) await until(page, () => document.documentElement.classList.contains("gx-focus"), null, 3000);
+  await wait(600);
   return { ctx, page, errors };
 }
 /* the dock's live copies, opening the tray first on a narrow screen */
@@ -56,7 +69,8 @@ const dockState = page => page.evaluate(async () => {
   await new Promise(r => setTimeout(r, 400));
   const copies = [...d.querySelectorAll(".gx-dk-list .gx-mc")];
   const drawn = c => { const x = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < x.length; i += 16) if (x[i]) return true; return false; };
-  return { n: copies.length, canvases: copies.filter(c => c.querySelector("canvas")).length, blank: copies.filter(c => { const cv = c.querySelector("canvas"); return cv && !drawn(cv); }).map(c => c.textContent.trim()) };
+  const l = d.querySelector(".gx-dk-list");
+  return { wide: l.scrollWidth > l.clientWidth + 1, n: copies.length, figs: copies.filter(c => !c.classList.contains("gx-mc-tile")).length, canvases: copies.filter(c => c.querySelector("canvas")).length, blank: copies.filter(c => { const cv = c.querySelector("canvas"); return cv && !drawn(cv); }).map(c => c.textContent.trim()) };
 });
 const foldState = page => page.evaluate(() => {
   const secs = [...document.querySelectorAll("[data-section]")];
@@ -69,46 +83,75 @@ const foldState = page => page.evaluate(() => {
 });
 const snapshot = page => page.evaluate(() => [...document.querySelectorAll("[data-section] *")].filter(n => n.hasAttribute("hidden")).map(n => (n.id || n.className || n.tagName) + "=" + n.getAttribute("hidden")).join("|"));
 
-const SCENS = await (async () => { const { ctx, page } = await open({ width: 1440, height: 900 }, "lab/heart.html?level=hs"); const s = await page.evaluate(() => OrganPage.get("alter.scenarios").map(x => x.id)); await ctx.close(); return s; })();
-const QS = await (async () => { const { ctx, page } = await open({ width: 1440, height: 900 }, "lab/heart.html?level=hs"); const q = await page.evaluate(() => OrganPage.predict.questions().map(x => x.id)); await ctx.close(); return q; })();
+const arg = k => process.argv.filter(a => a.startsWith(`--${k}=`)).map(a => a.slice(k.length + 3));
+const HINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8"));
+const PAGES = arg("page").length ? arg("page") : (await readdir(join(root, "lab"))).filter(f => f.endsWith(".html") && f !== "index.html").map(f => f.slice(0, -5)).sort();
+const JOBS = +(arg("jobs")[0] || 4);
 
-for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]){
-  console.log(`${tag}: every scenario`);
+/* the page's scenarios, questions, sections and watch keys, and whether every hint names one of them */
+async function facts(id){
+  const { ctx, page } = await open({ width: 1440, height: 900 }, `lab/${id}.html?level=hs`);
+  const h = HINTS[id] || {};
+  const f = await page.evaluate(h => {
+    const scens = OrganPage.get("alter.scenarios").map(x => x.id), ids = new Set(scens);
+    const bad = [];
+    if (h.start && !document.getElementById(h.start)?.matches("[data-section]")) bad.push("start " + h.start);
+    for (const x of h.starter || []) if (!ids.has(x)) bad.push("starter " + x);
+    for (const [g, m] of Object.entries(h.groups || {})) for (const x of m) if (!ids.has(x)) bad.push(`${g}: ${x}`);
+    for (const [x, keys] of Object.entries(h.watch || {})){ if (!ids.has(x)) bad.push("watch " + x); for (const k of keys) if (!OrganPage.predict.find(k)) bad.push(`watch ${x}: ${k}`); }
+    return { scens, qs: OrganPage.predict.questions().map(x => x.id), bad };
+  }, h);
+  await ctx.close();
+  return f;
+}
+
+async function check(id, tag, vp, F, { ok, out }){
+  const URL0 = `lab/${id}.html?level=hs`, SCENS = F.scens, QS = F.qs;
+  const one = (HINTS[id] && HINTS[id].starter && HINTS[id].starter[0]) || SCENS[0];
+  out(`${id}, ${tag}: every scenario`);
   const errors = [];
-  const bad = { focus: [], dock: [], blank: [], findable: [], noted: [], tour: [], reset: [] };
+  const bad = { focus: [], dock: [], wide: [], figs: [], blank: [], findable: [], noted: [], tour: [], reset: [] };
   /* the folds as they are with nothing on, to compare after Reset */
-  const base = await open(vp, "lab/heart.html?level=hs");
+  const base = await open(vp, URL0);
   const before = await snapshot(base.page);
   await base.ctx.close();
-  for (const id of SCENS){
-    const { ctx, page, errors: e } = await open(vp, `lab/heart.html?level=hs&scenario=${id}`);
-    if (!await page.evaluate(() => document.documentElement.classList.contains("gx-focus"))){ bad.focus.push(id); errors.push(...e); await ctx.close(); continue; }
+  for (const sid of SCENS){
+    const { ctx, page, errors: e } = await open(vp, `${URL0}&scenario=${sid}`);
+    if (!await page.evaluate(() => document.documentElement.classList.contains("gx-focus"))){ bad.focus.push(sid); errors.push(...e); await ctx.close(); continue; }
     const d = await dockState(page);
-    if (!d || !d.n) bad.dock.push(id);
-    if (d && d.blank.length) bad.blank.push(`${id} (${d.blank.join(", ")})`);
+    if (!d || !d.n) bad.dock.push(sid);
+    else if (!d.figs) bad.figs.push(sid);
+    if (d && d.wide) bad.wide.push(sid);
+    if (d && d.blank.length) bad.blank.push(`${sid} (${d.blank.join(", ")})`);
     const f = await foldState(page);
-    if (!f.findable) bad.findable.push(id);
-    if (f.noted.some(s => f.folded.includes(s))) bad.noted.push(id);
-    /* the tour: one step per open section, and each brings its section into view */
-    const n = await page.evaluate(() => { const b = document.querySelector(".gx-tour .gx-tgo b"); const m = b && b.textContent.match(/of (\d+)/); return m ? +m[1] : 0; });
-    let seen = 0;
-    if (n === f.open.length){
-      for (let i = 0; i < n; i++){
-        if (i) await page.click('.gx-tour [data-gx-step="next"]'); else await page.click(".gx-tour .gx-tgo");
-        await wait(900);
-        if (await page.evaluate(sid => { const r = document.getElementById(sid).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, f.open[i])) seen++;
-      }
+    if (!f.findable) bad.findable.push(sid);
+    if (f.noted.some(s => f.folded.includes(s))) bad.noted.push(sid);
+    /* the tour: one step per open section, and each brings its section into view. A scenario that plays out
+       over time can reach more sections as it goes, so the tour is followed as it is at each step. */
+    const tour = () => page.evaluate(() => { const b = document.querySelector(".gx-tour .gx-tgo"), m = b && b.querySelector("b").textContent.match(/(\d+) of (\d+)/), nx = document.querySelector('.gx-tour [data-gx-step="next"]');
+      return b ? { sec: b.dataset.gxSec, i: +m[1], n: +m[2], last: !nx || nx.disabled } : null; });
+    let seen = 0, steps = 0, t = await tour();
+    for (let i = 0; t && i < 12; i++){
+      if (i) await page.click('.gx-tour [data-gx-step="next"]'); else await page.click(".gx-tour .gx-tgo");
+      t = await tour(); if (!t) break;
+      steps++;
+      if (await until(page, s => { const r = document.getElementById(s).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, t.sec)) seen++;
+      await wait(300);
+      t = await tour(); if (!t || t.last) break;
     }
-    if (!n || n !== f.open.length || seen !== n) bad.tour.push(`${id} (${seen}/${n} steps, ${f.open.length} open)`);
+    const f2 = await foldState(page);
+    if (!t || !steps || seen !== steps || t.n !== f2.open.length) bad.tour.push(`${sid} (${seen}/${steps} steps in view, ${t ? t.n : 0} steps for ${f2.open.length} open)`);
     await page.evaluate(() => document.querySelector("[data-alt-reset]").click()); await wait(600);
     const gone = await page.evaluate(() => !document.documentElement.classList.contains("gx-focus") && !document.querySelector(".gx-dock, .gx-tour, [data-gx-ff], .gx-ff"));
-    if (!gone || await snapshot(page) !== before) bad.reset.push(id);
+    if (!gone || await snapshot(page) !== before) bad.reset.push(sid);
     errors.push(...e);
     await ctx.close();
   }
   const N = SCENS.length;
   ok(!bad.focus.length, `all ${N} scenarios put the page in focus${bad.focus.length ? " (not: " + bad.focus.join(", ") + ")" : ""}`);
   ok(!bad.dock.length, `the dock lists live copies for each${bad.dock.length ? " (none: " + bad.dock.join(", ") + ")" : ""}`);
+  ok(!bad.wide.length, `the dock's copies fit its width${bad.wide.length ? " (too wide: " + bad.wide.join(", ") + ")" : ""}`);
+  ok(!bad.figs.length, `each dock shows a figure, not only readouts${bad.figs.length ? " (only readouts: " + bad.figs.join(", ") + ")" : ""}`);
   ok(!bad.blank.length, `every canvas copy has something drawn${bad.blank.length ? " (blank: " + bad.blank.join("; ") + ")" : ""}`);
   ok(!bad.findable.length, `unreached sections fold hidden until found${bad.findable.length ? " (not: " + bad.findable.join(", ") + ")" : ""}`);
   ok(!bad.noted.length, `no section with a "Because of …" note is folded${bad.noted.length ? " (" + bad.noted.join(", ") + ")" : ""}`);
@@ -116,22 +159,22 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   ok(!bad.reset.length, `Reset leaves focus and gives every folded node back as it was${bad.reset.length ? " (not: " + bad.reset.join(", ") + ")" : ""}`);
   ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
 
-  console.log(`${tag}: Leave focus, and Full`);
+  out(`${id}, ${tag}: Leave focus, and Full`);
   {
-    const { ctx, page, errors: e } = await open(vp, "lab/heart.html?level=hs&scenario=inferiorMI");
+    const { ctx, page, errors: e } = await open(vp, `${URL0}&scenario=${one}`);
     await page.click(".gx-dk-leave"); await wait(1500);
-    ok(await page.evaluate(() => !document.documentElement.classList.contains("gx-focus") && !document.querySelector(".gx-dock, [data-gx-ff]") && !!document.querySelector('.op-alter [data-alt-scen="inferiorMI"][aria-pressed="true"]')),
+    ok(await page.evaluate(s => !document.documentElement.classList.contains("gx-focus") && !document.querySelector(".gx-dock, [data-gx-ff]") && !!document.querySelector(`.op-alter [data-alt-scen="${s}"][aria-pressed="true"]`), one),
       "Leave focus unfolds the page and keeps the scenario, and focus stays off");
     await ctx.close();
-    const full = await open(vp, "lab/heart.html?level=hs&scenario=inferiorMI", "full");
+    const full = await open(vp, `${URL0}&scenario=${one}`, "full");
     ok(await full.page.evaluate(() => !document.documentElement.classList.contains("gx-focus") && !document.querySelector(".gx-dock, .gx-tour, [data-gx-ff]")), "Full shows no focus mode");
     ok(!e.length && !full.errors.length, "no page errors");
     await full.ctx.close();
   }
 
-  console.log(`${tag}: every question`);
+  out(`${id}, ${tag}: every question`);
   for (const qid of QS){
-    const { ctx, page, errors: e } = await open(vp, "lab/heart.html?level=hs");
+    const { ctx, page, errors: e } = await open(vp, URL0);
     const card = `#q-${qid}`;
     await page.evaluate(c => document.querySelector(c).scrollIntoView(), card);
     await page.locator(`${card} .q-choices button`).first().click(); await wait(200);
@@ -152,12 +195,25 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
     ok(r.inView, `${qid}: Run it goes to the first watched figure`);
     ok(r.pinned, `${qid}: the question is pinned in the dock`);
     ok(r.copies === r.figs && r.drawn, `${qid}: the result shows a live copy of each of its ${r.figs} watched figures (${r.copies}), drawn`);
-    await page.click(".gx-dk-pin [data-gx-back]"); await wait(1200);
-    ok(await page.evaluate(c => { const r = document.querySelector(c).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && document.querySelector(".gx-dk-pin").hidden; }, card), `${qid}: Back to the question returns to it and unpins it`);
+    await page.click(".gx-dk-pin [data-gx-back]");
+    ok(await until(page, c => { const r = document.querySelector(c).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && document.querySelector(".gx-dk-pin").hidden; }, card), `${qid}: Back to the question returns to it and unpins it`);
     ok(!e.length, `${qid}: no page errors${e.length ? ": " + e.slice(0, 3).join(" | ") : ""}`);
     await ctx.close();
   }
 }
+
+/* one task per page and screen size, JOBS at a time */
+const VPS = [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]];
+const FACTS = {};
+const tasks = PAGES.flatMap(id => VPS.map(([tag, vp]) => async () => {
+  const L = logger();
+  FACTS[id] ||= facts(id);
+  const F = await FACTS[id];
+  if (tag === "desktop"){ L.out(`${id}: hints`); L.ok(!F.bad.length, `every hint names something on the page${F.bad.length ? " (not: " + F.bad.join("; ") + ")" : ""}`); }
+  try { await check(id, tag, vp, F, L); } catch(e){ L.ok(false, `${id}, ${tag}: ${e.message.split("\n")[0]}`); }
+  console.log(L.lines.join("\n"));
+}));
+await Promise.all(Array.from({ length: Math.min(JOBS, tasks.length) }, async () => { while (tasks.length) await tasks.shift()(); }));
 
 await browser.close(); server.close();
 console.log(failed ? `\n${failed} failed` : "\nall passed");

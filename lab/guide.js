@@ -12,11 +12,12 @@
 (() => {
   "use strict";
   const ME = document.currentScript;
-  const PAGE = ME.dataset.page;          /* body | heart */
+  const PAGE = ME.dataset.page;          /* body, or an organ or explore page's id */
   const ROOT = ME.dataset.root || "";    /* from this page to the site's root */
   const DATA = JSON.parse(document.getElementById("guide-paths").textContent);
-  /* the lab's own copies: a link to one of these pages goes to its lab copy */
-  const LAB = { "index.html": "lab/index.html", "organs/heart.html": "lab/heart.html" };
+  /* the lab's own copies (lab/build.mjs writes the map): a link to one of these pages goes to its lab copy */
+  const LAB = (() => { try { return JSON.parse(document.getElementById("lab-pages").textContent); } catch(e){ return { "index.html": "lab/index.html" }; } })();
+  const pageFile = id => id === "body" ? "index.html" : Object.keys(LAB).find(k => k.replace(/^.*\/|\.html$/g, "") === id) || `organs/${id}.html`;
   const LEVELS = [["ms", "Middle school"], ["hs", "High school"], ["college", "College"], ["phd", "PhD / MD"]];
   const PHONE = () => innerWidth <= 700;
   const $ = (s, r = document) => r.querySelector(s);
@@ -126,7 +127,7 @@
 
   function start(id, i = 0){
     const p = pathById(id); if (!p) return;
-    if (p.page !== PAGE){ location.href = href((p.page === "body" ? "index.html" : `organs/${p.page}.html`) + `?level=${level()}&guide=${id}&step=${i}`); return; }
+    if (p.page !== PAGE){ location.href = href(pageFile(p.page) + `?level=${level()}&guide=${id}&step=${i}`); return; }
     st.path = id; st.step = Math.max(0, Math.min(i, p.steps.length - 1)); st.seen = true; st.at = Date.now(); save();
     cur = p; show(st.step);
   }

@@ -2,7 +2,7 @@
 /* Headless check of the guide and the calm body view in lab/ (IMPROVEMENTS.md §10), Playwright + Chromium:
      node tests/guide-check.mjs
    It checks that:
-     - lab/index.html and lab/heart.html are up to date with the live pages (node lab/build.mjs --check);
+     - lab/ is up to date with the live pages (node lab/build.mjs --check);
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, both
        tours ("Your first day" on the body, "Inside the heart" on the heart page) can be followed to the
        end by doing what each step asks, every step's target is on the page, the first tour carries on
@@ -12,10 +12,15 @@
      - Simple shows fewer controls on the first screen than Full;
      - the reading level shows as one button whose menu changes the level, and Full has a way back to Simple;
      - after a tour hands over to the next page, the page brought back by Back doesn't offer to continue it;
-     - the red cell step makes Circulatory live first, so its button and text match.
+     - the red cell step makes Circulatory live first, so its button and text match;
+     - the calm page on the heart in detail, and on every other lab organ and explore page (a few at a
+       time): a one-row header with a Sections menu, On this page with Start here on the hinted section,
+       Related pages at the end, three starter scenarios and Show all under the hinted groups, the same
+       words in Simple with every disclosure open as in Full, at most 120 px of chrome on a phone with
+       a scenario on and the header row fitting it, and no page errors.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
@@ -39,7 +44,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 console.log("lab copies");
 let fresh = true;
 try { execFileSync(process.execPath, [join(root, "lab/build.mjs"), "--check"], { stdio: "pipe" }); } catch(e){ fresh = false; }
-ok(fresh, "lab/index.html and lab/heart.html are up to date (node lab/build.mjs --check)");
+ok(fresh, "lab/ is up to date (node lab/build.mjs --check)");
 const PATHS = JSON.parse(await readFile(join(root, "lab/guide-paths.json"), "utf8"));
 
 const browser = await chromium.launch();
@@ -62,7 +67,8 @@ const DO = {
   },
   "inside-heart": {
     1: p => p.click("[data-gx-next]"),
-    2: p => p.locator("#anatomy svg path").nth(3).click({ force: true }),
+    /* a tap lands where the figure is, so wait for the guide's smooth scroll to end first */
+    2: async p => { await p.waitForFunction(() => new Promise(r => { const y = scrollY; setTimeout(() => r(scrollY === y), 250); }), null, { polling: 300, timeout: 5000 }).catch(() => {}); await p.locator("#anatomy svg path").nth(3).click({ force: true }); },
     3: p => p.click("[data-gx-next]"),
     4: async p => { await p.click("[data-alt-scen-toggle]"); await wait(300); await p.click("[data-alt-scen]"); },
     5: p => p.click("[data-gx-next]"),
@@ -187,9 +193,10 @@ console.log("reading level, the way back, and state");
 
 console.log("calm organ page (lab/heart.html)");
 {
-  const HINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8")).heart;
-  const fresh = async (vp, state, url, phone = false) => {
-    const ctx = await browser.newContext({ viewport: vp, isMobile: phone, hasTouch: phone });
+  const ALLHINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8")), HINTS = ALLHINTS.heart;
+  /* still: reduced motion, so the engine starts paused and live text can't change between two snapshots */
+  const fresh = async (vp, state, url, phone = false, still = false) => {
+    const ctx = await browser.newContext({ viewport: vp, isMobile: phone, hasTouch: phone, ...(still ? { reducedMotion: "reduce" } : {}) });
     await ctx.addInitScript(v => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", "1"); localStorage.setItem("hp.guide", v); } }, JSON.stringify(state));
     const page = await ctx.newPage(), errors = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -275,6 +282,63 @@ console.log("calm organ page (lab/heart.html)");
   ok(fits, "on a phone the header row fits the screen");
   ok(!ph.errors.length, `no page errors on the phone${ph.errors.length ? ": " + ph.errors.slice(0, 3).join(" | ") : ""}`);
   await ph.ctx.close();
+
+  /* every other organ and explore page: the same calm page, checked a few at a time */
+  const OTHERS = (await readdir(join(root, "lab"))).filter(f => f.endsWith(".html") && f !== "index.html" && f !== "heart.html").map(f => f.slice(0, -5)).sort();
+  console.log(`calm page on the other ${OTHERS.length} lab pages`);
+  const one = async id => {
+    const lines = [], k = (c, m) => { if (c) lines.push(`  ✓ ${id}: ${m}`); else { failed++; lines.push(`  ✗ ${id}: ${m}`); } };
+    const H = ALLHINTS[id] || {}, errs = [];
+    const a = await fresh(D, { seen: true, view: "simple" }, `lab/${id}.html?level=hs`);
+    const r = await a.page.evaluate(h => {
+      const secs = [...document.querySelectorAll("[data-section]")], start = h.start || secs[0].id;
+      const see = document.querySelector("[data-see]"), rel = document.querySelector(".gx-related"), last = secs[secs.length - 1];
+      return {
+        top: document.querySelector(".op-top").offsetHeight,
+        nav: !!document.querySelector(".gx-secbtn") && getComputedStyle(document.querySelector(".op-nav") || document.body).display === "none",
+        cards: document.querySelectorAll(".gx-otp .gx-card").length === secs.length && document.querySelector(".gx-card.start")?.getAttribute("href") === "#" + start,
+        related: !see || see.hidden || !!(rel && !rel.hidden && rel.contains(see) && last.compareDocumentPosition(rel) & Node.DOCUMENT_POSITION_FOLLOWING),
+        total: document.querySelectorAll(".alt-scen-list > [data-alt-scen]").length,
+        open: [...document.querySelectorAll(".gx-more-body")].map(b => b.id.replace(/^gx-more-/, ""))
+      };
+    }, H);
+    k(r.top <= 64, `the header is one row (${r.top} px)`);
+    k(r.nav, "the section row folds into a Sections menu");
+    k(r.cards, `On this page has a card per section, Start here on ${H.start || "the first"}`);
+    k(r.related, "the related-page chips are in Related pages, after the last section");
+    await a.page.click("[data-alt-scen-toggle]"); await wait(300);
+    /* in the order they show (organ.js orders them with CSS) */
+    const shown = () => a.page.evaluate(() => [...document.querySelectorAll(".alt-scen-list > [data-alt-scen]")].map(b => [b, b.getBoundingClientRect()]).filter(([, r]) => r.width)
+      .sort(([, p], [, q]) => Math.abs(p.top - q.top) > 4 ? p.top - q.top : p.left - q.left).map(([b]) => b.dataset.altScen));
+    const s0 = await shown();
+    k(s0.join() === (H.starter || s0.slice(0, 3)).join() && s0.length === Math.min(3, r.total), `Scenarios shows its starters first (${s0.join(", ")})`);
+    if (r.total > 3){
+      await a.page.click(".gx-sall"); await wait(300);
+      const heads = await a.page.evaluate(() => [...document.querySelectorAll(".gx-sg")].filter(n => n.getBoundingClientRect().width).map(n => n.textContent));
+      k((await shown()).length === r.total && heads.join() === Object.keys(H.groups || {}).join(), `Show all lists all ${r.total} under their groups (${heads.join(", ")})`);
+    }
+    errs.push(...a.errors); await a.ctx.close();
+    /* nothing removed */
+    const OPEN = Object.fromEntries(r.open.map(x => [`gx-more:${id}:${x}`, true]).concat([["gx-intro-open", true], ["gx-lens-open", true]]));
+    const full = await fresh(D, { seen: true, view: "full" }, `lab/${id}.html?level=hs&hour=12`, false, true);
+    const fw = await words(full.page, false); errs.push(...full.errors); await full.ctx.close();
+    const sw2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, `lab/${id}.html?level=hs&hour=12`, false, true);
+    const sw = await words(sw2.page, true); errs.push(...sw2.errors); await sw2.ctx.close();
+    const miss = fw.filter(w => !sw.includes(w));
+    k(!miss.length, `Simple with every disclosure open has every word Full has${miss.length ? ": missing " + miss.slice(0, 12).join(", ") : ""}`);
+    /* a phone, with a scenario on, scrolled down */
+    const sc = (H.starter || [])[0] || "";
+    const ph = await fresh(P, { seen: true, view: "simple" }, `lab/${id}.html?level=hs${sc ? "&scenario=" + sc : ""}`, true);
+    await ph.page.evaluate(() => scrollTo(0, 1500)); await wait(200); await ph.page.evaluate(() => scrollTo(0, 2600)); await wait(700);
+    const chrome = await ph.page.evaluate(() => Math.max(0, ...[...document.querySelectorAll(".op-top, .op-alter, .op-case")].map(n => n.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < 300).map(r => Math.round(r.bottom))));
+    k(chrome <= 120, `on a phone, scrolled down with a scenario on, the chrome takes ${chrome} px (at most 120)`);
+    k(await ph.page.evaluate(() => { scrollTo(0, 0); return [...document.querySelectorAll(".op-bar > *, .op-ctrls > *")].filter(n => n.getBoundingClientRect().width).every(n => n.getBoundingClientRect().right <= innerWidth + 0.5); }), "on a phone the header row fits the screen");
+    errs.push(...ph.errors); await ph.ctx.close();
+    k(!errs.length, `no page errors${errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""}`);
+    console.log(lines.join("\n"));
+  };
+  const queue = [...OTHERS];
+  await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length){ const id = queue.shift(); try { await one(id); } catch(e){ failed++; console.log(`  ✗ ${id}: ${e.message.split("\n")[0]}`); } } }));
 }
 
 await browser.close(); server.close();

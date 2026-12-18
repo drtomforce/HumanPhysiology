@@ -28,6 +28,9 @@ const jAt = args.findIndex(a => a === "-j" || a === "--jobs");
 const jobs = jAt >= 0 ? Math.max(1, Number(args[jAt + 1]) || 1) : 2;
 const names = args.filter((a, i) => !a.startsWith("-") && !(jAt >= 0 && i === jAt + 1));
 const LIMIT_MS = 30 * 60 * 1000;   /* a check that hangs is stopped and counted as failed */
+/* longer for checks that are slow by design: lab-check runs every scenario and question of every lab page
+   at two sizes (about 20 min on its own, more beside other browsers) */
+const LIMITS = { "lab-check": 60 * 60 * 1000 };
 
 const OFFLINE = ["factcheck-fetch-check", "factcheck-net-check", "factcheck-scan-check"];
 const quick = [
@@ -54,7 +57,8 @@ function run(c){
     let out = "";
     p.stdout.on("data", d => out += d);
     p.stderr.on("data", d => out += d);
-    const timer = setTimeout(() => { out += `\n(stopped after ${LIMIT_MS / 60000} min)`; p.kill("SIGKILL"); }, LIMIT_MS);
+    const limit = LIMITS[c.name] || LIMIT_MS;
+    const timer = setTimeout(() => { out += `\n(stopped after ${limit / 60000} min)`; p.kill("SIGKILL"); }, limit);
     p.on("close", code => { clearTimeout(timer); resolve({ ...c, ok: code === 0, code, out, s: (Date.now() - t0) / 1000 }); });
   });
 }

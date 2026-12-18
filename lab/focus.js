@@ -269,7 +269,7 @@
       });
     }
     step = Math.min(step, ss.length - 1);
-    const h = `<span class="gx-tk">Where it acts</span><button type="button" data-gx-step="prev" aria-label="Previous step"${step ? "" : " disabled"}>‹</button><button type="button" class="gx-tgo" data-gx-step="go"><b>Step ${step + 1} of ${ss.length}</b><span>${esc(secName(ss[step]))}</span></button><button type="button" data-gx-step="next" aria-label="Next step"${step < ss.length - 1 ? "" : " disabled"}>›</button>`;
+    const h = `<span class="gx-tk">Where it acts</span><button type="button" data-gx-step="prev" aria-label="Previous step"${step ? "" : " disabled"}>‹</button><button type="button" class="gx-tgo" data-gx-step="go" data-gx-sec="${esc(ss[step])}"><b>Step ${step + 1} of ${ss.length}</b><span>${esc(secName(ss[step]))}</span></button><button type="button" data-gx-step="next" aria-label="Next step"${step < ss.length - 1 ? "" : " disabled"}>›</button>`;
     if (t.dataset.h !== h){ const f = document.activeElement && t.contains(document.activeElement) ? document.activeElement.dataset.gxStep : null; t.innerHTML = h; t.dataset.h = h; if (f){ const b = $(`[data-gx-step="${f}"]`, t); (b && !b.disabled ? b : $(".gx-tgo", t)).focus(); } }
   }
   function go(i){

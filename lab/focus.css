@@ -2,7 +2,7 @@
    Only in the Simple view (html.calm); Full is the page as it is. Uses the page's and the guide's variables. */
 
 /* ---------- 1. live copies ---------- */
-.gx-mc{ display:flex; flex-direction:column; gap:4px; width:100%; padding:7px 8px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.gx-mc{ display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:7px 8px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
 .gx-mc:hover{ border-color:var(--ink); }
 .gx-mc:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
 .gx-mc-pic{ display:block; width:100%; min-height:20px; }
@@ -28,7 +28,7 @@ html.calm.gx-focus .gx-dock{ display:flex; flex-direction:column; position:fixed
 .gx-dk-t em{ font-style:normal; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--gx); color:var(--gx-ink); font-size:11px; }
 .gx-dk-leave{ flex:none; padding:5px 10px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 12px var(--sans); cursor:pointer; }
 .gx-dk-leave:hover{ border-color:var(--ink); }
-.gx-dk-list{ display:grid; gap:8px; padding:4px 12px 12px; overflow:auto; }
+.gx-dk-list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; padding:4px 12px 12px; overflow:auto; }   /* minmax(0, …): a long caption ellipsises instead of widening the column */
 .gx-dk-none{ margin:0; font-size:13px; color:var(--muted); }
 .gx-dk-pin[hidden]{ display:none !important; }
 .gx-dk-pin{ margin:0 12px 8px; padding:10px 12px; border:2px solid var(--gx); border-radius:14px; background:color-mix(in srgb, var(--gx) 8%, var(--surface)); }

@@ -3509,7 +3509,8 @@ function visible(node){ if (!seen.has(node)){ seen.set(node, true); vio.observe(
 function loop(){
   let last = performance.now();
   function frame(t){
-    const real = Math.min(.05, (t - last) / 1000); last = t;
+    /* never below 0: the first frame's time can be earlier than the performance.now() the loop started at */
+    const real = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t;
     const dt = state.paused ? 0 : real * state.speed;
     if (!held) for (const f of ticks) f(dt, real);
     requestAnimationFrame(frame);

@@ -153,7 +153,7 @@
     coach.innerHTML = `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(p.title)} · done</p><p class="gx-t">Well done. What next?</p>
       <div class="gx-acts">${nx && !st.done[nx.id] ? `<button type="button" class="gx-b primary" data-gx-go="${esc(nx.id)}">${esc(nx.title)} ›</button>` : ""}
       <a class="gx-b" href="${esc(href("explore/questions.html?level=" + level()))}">Try a question</a>
-      <button type="button" class="gx-b" data-gx-panel>All tours and pages</button>
+      <button type="button" class="gx-b" data-gx-panel>All tours</button>
       <button type="button" class="gx-b ghost" data-gx-leave>Close</button></div>`;
     coach.hidden = false; place();
   }
@@ -507,7 +507,7 @@
       <p class="gx-h">How should we explain things?</p>
       <div class="gx-lv">${LEVELS.map(([id, l], i) => `<button type="button" data-gx-lv="${i}" aria-pressed="${id === cur}">${esc(l)}</button>`).join("")}</div>
       <div class="gx-acts"><button type="button" class="gx-b primary" data-gx-tour>Take the tour <span>· about 4 min</span></button><button type="button" class="gx-b" data-gx-own>Explore on my own</button></div>
-      <p class="gx-fine">The Guide button at the top brings this back, with every page on the site.</p></div>`;
+      <p class="gx-fine">The Guide button at the top brings the tours back at any time.</p></div>`;
     document.body.append(w);
     w.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;

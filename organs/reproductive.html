@@ -1161,6 +1161,7 @@ canvas.trace{ display:block; width:100%; }
     <span>Values are typical for a healthy adult and simplified for teaching. This is not medical advice.</span>
     <button data-report></button>
     <a href="../llms.txt" title="This site as plain text and data, for AI agents and other tools">For AI agents</a>
+    <a href="../skills/" title="A skill that makes Claude a tutor for this site, answering only from its checked text">Tutor skill for Claude</a>
     <a data-back href="../index.html">Back to the whole body</a>
   </footer>
 </main>
@@ -7157,7 +7158,7 @@ drawChart(); drawPulse(); drawWeek(); drawCycleChart(); drawSperm();
     Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
     html.classList.toggle("calm", st.view === "simple");
     /* the header: its links and buttons move into a More menu */
-    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], ["#agentsBtn", "For AI agents"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
+    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], ["#agentsBtn", "For AI agents"], ["#skillBtn", "Tutor skill for Claude"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
       .map(([s, l]) => [$(s), l]).filter(([n]) => n);
     tuck.forEach(([n]) => n.classList.add("gx-tucked"));
     moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "gx-btn gx-more";

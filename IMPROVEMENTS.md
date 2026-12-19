@@ -272,6 +272,7 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
 - **Accessibility**: keyboard access to every figure and slider, text alternatives for the animated figures, a reduced-motion mode, and colour-blind-safe system colours.
 - **Performance**: `index.html` is ~1.4 MB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.
+- **Pixelated blocks during rides on phones**: the ride's camera (`Camera.apply`) changes the body SVG's `viewBox` every frame, so the whole figure is redrawn each frame, and the phone's browser shows square blocks of it at low resolution until it catches up (seen following a red blood cell). Lighten the redraw: coarser zoom steps or fewer frames while the camera moves, the static anatomy drawn once into its own layer apart from the moving cells, or a CSS transform for the zoom with a sharp redraw when it settles.
 - **Glossary**: add every new term from the pages above, with its match forms.
 
 ## 6. Questions: predict, then watch

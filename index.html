@@ -1064,6 +1064,7 @@ body.riding .main.story-folded .panel{ display:none; }
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition:none !important; }
 }
+html.rm *{ animation:none !important; transition:none !important; }
 /* ===== EXPORT ENGINE CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
 .xp-btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px 6px 10px; font:inherit; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer; white-space:nowrap; min-height:32px; }
 .xp-btn:hover{ background:var(--surface-2); }
@@ -1200,7 +1201,7 @@ body.riding .main.story-folded .panel{ display:none; }
 <div class="main">
   <section class="stage" aria-label="The human body through the day">
     <div class="scene-wrap" id="sceneWrap">
-      <svg id="scene" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A see-through human body at the selected time of day"></svg>
+      <svg id="scene" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A see-through human body at the selected time of day"></svg>
       <div class="moment" aria-live="polite">
         <p class="moment-time" id="mTime">07:30</p>
         <p class="moment-phase" id="mPhase">Rest</p>
@@ -6447,7 +6448,9 @@ const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 };
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* less motion: the device asks for it, or the reader chose it in the Guide panel (humanphysiology.motion) */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("humanphysiology.motion") === "reduce"; } catch(e){ return false; } })();
+if (reducedMotion) document.documentElement.classList.add("rm");
 let A = null;
 class Cancelled extends Error {}
 
@@ -7567,7 +7570,9 @@ const storage = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 };
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* less motion: the device asks for it, or the reader chose it in the Guide panel (humanphysiology.motion) */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("humanphysiology.motion") === "reduce"; } catch(e){ return false; } })();
+if (reducedMotion) document.documentElement.classList.add("rm");
 /* phones: portrait up to 640 px wide, or landscape up to 500 px tall. Sets html.phone,
    which the CSS uses for the bar layout, dots for labels and the bottom sheet */
 const PHONE_MQ = window.matchMedia("(max-width: 640px), (max-width: 960px) and (max-height: 500px)");
@@ -7620,31 +7625,31 @@ const PHASE_BY_ID = Object.fromEntries(PHASES.map(p => [p.id, p]));
    only one is "live" (animated) at a time. Text and fact pins live in
    CONTENT.systems; here are the colours and what the moving dots mean. */
 const SYSTEMS = [
-  { id: "circulatory", short: "Blood", color: "#c2414b",
+  { id: "circulatory", short: "Blood", color: "#fa3865",
     legend: [["#d63340", "Oxygen-rich blood"], ["#5a68bd", "Oxygen-poor blood"]] },
-  { id: "nervous", short: "Nerves", color: "#d9a21b",
+  { id: "nervous", short: "Nerves", color: "#db9813",
     legend: [["#f2c230", "Motor: commands out to muscles"], ["#4fb8d0", "Sensory: signals back to the brain"],
              ["#5fb37a", "Vagus: rest and digest"], ["#ef7d3c", "Sympathetic: fight or flight"], ["#d97bb6", "Gut nerves"]] },
-  { id: "endocrine", short: "Hormones", color: "#8a5cc4",
+  { id: "endocrine", short: "Hormones", color: "#8077f4",
     legend: [] /* filled from HORMONES below */ },
-  { id: "respiratory", short: "Air", color: "#3f8fe0",
+  { id: "respiratory", short: "Air", color: "#4575b4",
     legend: [["#5cb6f2", "Fresh air: oxygen in"], ["#98a0ae", "Used air: carbon dioxide out"], ["#e0705a", "Diaphragm and breathing muscles"]] },
-  { id: "digestive", short: "Food", color: "#c4702e",
+  { id: "digestive", short: "Food", color: "#ad6f1f",
     legend: [["#c98a52", "Food and chyme"], ["#c4702e", "Squeezing waves (peristalsis)"], ["#7da33a", "Bile from the gallbladder"],
              ["#e3a13c", "Pancreatic juice"], ["#b3a52e", "Nutrients to the liver"], ["#8a5a3a", "Waste in the colon"]] },
-  { id: "urinary", short: "Urine", color: "#1597a8",
+  { id: "urinary", short: "Urine", color: "#1b98a9",
     legend: [["#7fd3dc", "Filtrate from the glomeruli"], ["#e8cf5a", "Urine: pale by day, dark at night"], ["#1597a8", "Ureter squeezes"],
              ["#c2569a", "Renin from the kidney"]] },
-  { id: "immune", short: "Immune", color: "#5f9e4b",
+  { id: "immune", short: "Immune", color: "#67855a",
     legend: [["#a9d37f", "Lymph flowing back to the blood"], ["#f2dc9a", "Milky lymph (chyle) after a meal"], ["#6f7fd8", "Lymphocytes homing to nodes"],
              ["#c9a0dc", "Neutrophils leaving the marrow"], ["#e56b3d", "IL-6 from working muscle"]] },
-  { id: "musculoskeletal", short: "Muscles", color: "#b0603a",
+  { id: "musculoskeletal", short: "Muscles", color: "#a14a2d",
     legend: [["#e0473c", "Muscles at work"], ["#f2c230", "Motor units firing"], ["#4a6fd1", "Ground pushing back at each footstep"],
              ["#2fb3a3", "Bones bending under the load"], ["#8e6bd1", "Lactate leaving working muscle"]] },
-  { id: "integumentary", short: "Skin", color: "#c98a6b",
+  { id: "integumentary", short: "Skin", color: "#ae9388",
     legend: [["#5f8fd0", "Skin temperature: blue cooler, red warmer"], ["#e05a4f", "Blood flowing through the skin"], ["#4aa3df", "Sweat glands and their pores"],
              ["#9fc9e8", "Water evaporating from the skin"], ["#f08a3c", "Heat radiating away (infrared)"], ["#d9b44a", "Heat carried off by the air (convection)"]] },
-  { id: "reproductive", short: "Reproductive", color: "#c2569a",
+  { id: "reproductive", short: "Reproductive", color: "#8e5385",
     legend: [["#c46aa8", "GnRH pulses from the hypothalamus"], ["#e08a3a", "LH from the pituitary"], ["#3f8fd0", "FSH from the pituitary"],
              ["#d9579a", "Oestradiol from the ovary (female)"], ["#d9a521", "Progesterone from the corpus luteum (female, after ovulation)"], ["#3a6fb0", "Testosterone from the testis (male)"], ["#8a8f9a", "Inhibins: hold FSH back"]] }
 ];
@@ -17725,8 +17730,21 @@ init();
       ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
       <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
       ${view}
+      ${motion()}
       <p class="gx-h">Start over</p><p class="gx-fine">Forget the tours you have done and what you opened, and show the welcome again. Your reading level and Predict answers are kept.</p>
       <button type="button" class="gx-b" data-gx-reset>Start over</button>`;
+  }
+  /* motion: the reader's own choice, remembered on this browser; the page reloads to apply it */
+  const MK = "humanphysiology.motion";
+  const deviceStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chosenStill = () => { try { return localStorage.getItem(MK) === "reduce"; } catch(e){ return false; } };
+  function setMotion(still){ try { still ? localStorage.setItem(MK, "reduce") : localStorage.removeItem(MK); } catch(e){} location.reload(); }
+  function motion(){
+    const still = chosenStill() || deviceStill();
+    return `<p class="gx-h">Motion</p><div class="gx-seg" role="radiogroup" aria-label="Motion">
+        <button type="button" role="radio" aria-checked="${!still}" data-gx-motion="move"${deviceStill() ? " disabled" : ""}><b>Moving</b><span>Figures animate as the day plays</span></button>
+        <button type="button" role="radio" aria-checked="${still}" data-gx-motion="still"><b>Reduce motion</b><span>Figures start paused, with no transitions</span></button></div>
+      ${deviceStill() ? `<p class="gx-fine">Your device asks for less motion, so the site keeps it reduced.</p>` : ""}`;
   }
   function openPanel(){ closeMenu(); if (!cur){ coach.hidden = true; reread(); } renderPanel(); panel.hidden = scrim.hidden = false; gbtn.setAttribute("aria-expanded", "true"); const f = $("[data-gx-start], [data-gx-close]", panel); f && f.focus(); }
   function closePanel(){ panel.hidden = scrim.hidden = true; gbtn.setAttribute("aria-expanded", "false"); }
@@ -17735,6 +17753,7 @@ init();
     if (t.dataset.gxClose != null) closePanel();
     else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
     else if (t.dataset.gxView){ setView(t.dataset.gxView); renderPanel(); }
+    else if (t.dataset.gxMotion){ const still = t.dataset.gxMotion === "still"; if (still !== (chosenStill() || deviceStill())) setMotion(still); }
     else if (t.dataset.gxReset != null){
       try { localStorage.removeItem(K); } catch(e){}
       location.href = href("index.html?level=" + level()); /* the welcome lives on the body */
@@ -17813,7 +17832,7 @@ init();
   const pinned = n => { for (let a = n; a && a !== document.body; a = a.parentElement){ const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
   /* scroll a node to just below the stuck bars */
   function toTop(n){ scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
-  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches || html.classList.contains("rm") ? "auto" : "smooth";
   /* what the reader must see or tap in this step: the target if it fits in half the screen, else the
      control the step asks them to use */
   function keyEl(s){
@@ -18002,7 +18021,8 @@ init();
     back.addEventListener("click", () => setView("simple"));
     moreBtn.after(back);
     menu.innerHTML = tuck.map(([n, l], i) => `<button type="button" role="menuitem" data-gx-proxy="${i}">${n.querySelector("svg") ? n.querySelector("svg").outerHTML : ""}<span>${esc(l)}</span></button>`).join("")
-      + `<hr><button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
+      + `<hr><button type="button" role="menuitemcheckbox" aria-checked="${chosenStill() || deviceStill()}" data-gx-still${deviceStill() ? " disabled" : ""}><span>Reduce motion</span></button>`
+      + `<button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
     document.body.append(menu);
     moreBtn.addEventListener("click", e => {
       e.stopPropagation();
@@ -18015,6 +18035,7 @@ init();
     menu.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; closeMenu();
       if (b.dataset.gxFull != null) setView("full");
+      else if (b.dataset.gxStill != null) setMotion(!chosenStill());
       else { const n = tuck[+b.dataset.gxProxy][0]; n.click(); }
     });
     /* vitals: heart, breathing and glucose first */

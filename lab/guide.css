@@ -139,6 +139,9 @@ html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:n
    ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,
    into one big layer redrawn every frame, which phones show as garbled blocks over the torso */
 .phone .scene-wrap{ z-index:0; }
+/* and the body figure, redrawn every frame (the cells, the halos, the breaths), is a layer of its own: only it is
+   rasterised each frame, never the tiles of the page, the switches or the dots around it */
+.phone #scene{ will-change:transform; }
 #sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
 html.calm:not(.gx-pins) #s-pins{ display:none; }
 html.calm:not(.gx-pins) #panelInner .hint{ display:none; }

@@ -14,6 +14,13 @@ The pages are built with JavaScript, and their text sits in JSON blocks that mos
 - On an organ or explore page: `scenario=<id>` starts a ready-made case (the ids are in the page's data file, under organ-content.alter.scenarios).
 - `view=full` shows everything at once rather than the Simple view.
 
+## Operating the pages in a browser
+
+- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.
+- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*).
+- **An organ or explore page:** the header has a *Sections* menu and *View* (the part of the day and the speed). *Scenarios* opens ready-made cases (three to start with, *Show all* for the rest); each control you change is listed in the changes bar, with *Undo*, *Reset* and *Copy link*. Each section's figure is driven by a model with sliders beside it, and its readouts show the healthy value for comparison. *Predict, then watch* asks a question, and *Run it* runs the page's model on it. *Back to the whole body* returns at the same hour and level.
+- Many figures are drawn on canvas: read their numbers from the page's text and data files below, or from the CSV in the *Export* menu, rather than from the picture.
+
 ## The body
 
 - [The body through a day](https://drtomforce.github.io/HumanPhysiology/): A see-through human body runs through a healthy adult's 24-hour day, organ by organ and system by system, at the reading level you choose. Text: https://drtomforce.github.io/HumanPhysiology/llms-full.txt · Data: https://drtomforce.github.io/HumanPhysiology/data/body.json

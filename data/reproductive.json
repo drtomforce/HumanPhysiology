@@ -1,0 +1,1738 @@
+{
+ "organ-meta": {
+  "id": "reproductive",
+  "name": "The reproductive organs",
+  "mainTopic": "reproductive",
+  "kicker": "Organ deep dive",
+  "blurb": "The hypothalamus, the pituitary and the gonads work as one axis, kept going by pulses. Switch between the female and male organs, open any part, and watch the pulses run at the body's own hour.",
+  "stats": [
+   {
+    "id": "lh",
+    "label": "LH",
+    "unit": "IU/L"
+   },
+   {
+    "id": "fsh",
+    "label": "FSH",
+    "unit": "IU/L"
+   },
+   {
+    "id": "e2",
+    "label": "Oestradiol",
+    "unit": "pmol/L"
+   },
+   {
+    "id": "testo",
+    "label": "Testosterone",
+    "unit": "nmol/L"
+   }
+  ],
+  "see": [
+   {
+    "href": "glands.html",
+    "label": "The endocrine glands"
+   },
+   {
+    "href": "brain.html",
+    "label": "The brain"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "blood.html",
+    "label": "Blood & vessels"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "Night is busy for this axis. In a man, testosterone climbs while he sleeps and is highest just after waking. In a woman early in her cycle, the pituitary's pulses slow down in sleep, so there are fewer of them than by day.",
+    "hs": "Testosterone follows sleep: it rises through the night, peaks around 07:00–08:00 and is roughly a fifth lower in the evening. Early in the menstrual cycle, LH pulses slow in sleep (about one every two hours instead of every 90 minutes), so the night is the quietest part of the cycle for the ovary.",
+    "college": "The gonadal axis is sleep-dependent. In men, testosterone rises with the first hours of sleep, peaks around waking at roughly 20 nmol/L and falls ~20% by late evening; broken sleep flattens the rise. In the early follicular phase, LH pulse frequency slows during sleep, the clearest adult remnant of the sleep-entrained LH rise of puberty.",
+    "phd": "Nocturnal testosterone rise is tied to sleep itself rather than to clock time, and recovers with sleep after a shifted night (Leproult & Van Cauter 2011). Sleep-associated slowing of LH pulse frequency in the early follicular phase is the mirror image of the sleep-entrained pulse amplification of puberty; GnRH pulse generator activity in the arcuate KNDy network is the common substrate (Herbison 2016). Key sources: Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "rest": {
+    "ms": "Nothing dramatic happens from minute to minute, but the pituitary keeps sending its pulses — roughly one every hour and a half — and the ovary or testis answers each one.",
+    "hs": "At rest the axis ticks over: a pulse of GnRH about every 90 minutes, a matching pulse of LH into the blood, and a steady output of oestradiol from the growing follicle or testosterone from the testis.",
+    "college": "At rest the axis runs on its pulse generator: GnRH every 60–90 minutes in the follicular phase, each pulse followed within minutes by an LH pulse. FSH changes more smoothly, because it has a longer half-life (hours against about 20 minutes for LH) and is held back by inhibin B.",
+    "phd": "Pulsatility is the requirement, not a detail: the gonadotrophs answer hourly GnRH and shut down when it is given continuously (Belchetz et al. 1978), which is why GnRH agonists suppress the axis after an initial flare. Key sources: Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "meal": {
+    "ms": "Meals matter to this axis over months, not minutes: it needs enough food to run. One lunch changes nothing you could measure here.",
+    "hs": "Eating does not switch the axis on and off, but energy balance over weeks does. Too little food for the amount of training slows the pulses down, and the cycle becomes irregular or stops.",
+    "college": "Energy availability, not any single meal, sets pulse frequency. Leptin, insulin and ghrelin signal the state of the stores to the hypothalamus; under about 30 kcal per kg of fat-free mass a day, LH pulse frequency falls within days.",
+    "phd": "Loucks & Thuma (2003) lowered LH pulse frequency in regularly menstruating women by restricting energy availability below ~30 kcal/kg fat-free mass/day while holding exercise constant, which separates the energy signal from the exercise itself; the clinical end of the same spectrum is functional hypothalamic amenorrhoea and RED-S (Mountjoy et al. 2018). Key sources: Guyton & Hall; Endotext."
+   },
+   "exercise": {
+    "ms": "One evening run leaves the axis much as it was. It is weeks of hard training with too little food that slows the pulses.",
+    "hs": "A single run raises testosterone a little for an hour or so, mostly because less blood plasma and slower clearance concentrate it. Months of hard training on too little food do the opposite: the pulses slow and periods may stop.",
+    "college": "Acute exercise raises testosterone transiently (haemoconcentration and reduced hepatic clearance, with some gonadal stimulation), with no lasting change. The chronic picture depends on energy balance rather than on the training load itself.",
+    "phd": "The acute testosterone rise with resistance and endurance work is modest and short-lived (Kraemer & Ratamess 2005); the chronic suppression seen in athletes tracks energy availability rather than training volume (Loucks & Thuma 2003). Key sources: Guyton & Hall; Endotext."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "The organs, and the axis above them",
+    "intro": {
+     "ms": "Pick the female or the male organs, then tap any part to read about it. At the top are the hypothalamus and the pituitary, which send out pulses; the dots riding down the tracks are those pulses, sped up so you can see them. Beside the organs, one ovary or one tube inside the testis is magnified.",
+     "hs": "The reproductive organs are the bottom level of a three-level axis: the hypothalamus sends GnRH in pulses to the pituitary, the pituitary answers with LH and FSH, and the gonad answers with its own hormones, which feed back on both levels above. Choose the female or male organs and tap any part. The pulses are sped up 900 times: one dot every six seconds stands for one pulse every 90 minutes.",
+     "college": "The hypothalamic–pituitary–gonadal axis is drawn here as one picture: GnRH neurons releasing into the hypophyseal portal vessels, gonadotrophs answering in pulses, and the gonad answering with steroids and with inhibin B, which selectively restrains FSH. The organ view shows the female organs (womb, tubes and ovaries) or the male organs (testis, epididymis, vas deferens, seminal vesicle and prostate), with one ovary or one seminiferous tubule magnified beside it. The female view opens at day 8 of a 28-day cycle and follows the day set in the cycle section; the pulses run at the cycle's own pulse interval, sped up 900×.",
+     "phd": "The axis is shown at the level of its cells: KNDy neurons in the arcuate nucleus pacing GnRH release into the median eminence, gonadotrophs translating pulse frequency into the LH:FSH ratio, and the gonad returning oestradiol or testosterone and inhibin B. The magnified views carry the two gonadal units: the ovarian follicle with its theca and granulosa (the two-cell model of oestradiol synthesis) and the seminiferous tubule with its Sertoli cells, blood–testis barrier and the germ-cell stages it carries, with Leydig cells in the interstitium. Key sources: Guyton & Hall; Boron & Boulpaep; Endotext; Herbison 2016."
+    },
+    "sexNote": {
+     "ms": "This switch changes the organs you see and the numbers beside them. It is the same choice as on the body view.",
+     "college": "The switch sets the organ view, the magnified view and the readouts. It is the same choice (`store.sex`) as the reproductive organs' close-up and the reproductive system on the body view, remembered between visits and carried in this page's link as `?sex=`."
+    },
+    "tableNote": {
+     "ms": "Typical numbers for a healthy adult. The row for right now is highlighted.",
+     "hs": "Typical values for a healthy adult, with the row for the day or the hour on screen highlighted. Reference ranges differ a little between laboratories.",
+     "college": "Typical values within adult reference ranges: the female columns by cycle phase, the male columns through the day. The highlighted row is the one the figure is showing.",
+     "phd": "The female table is the cycle table the body view uses (typical values inside the daily reference ranges of Stricker et al. 2006, with inhibin B after Groome et al. 1996 and pulse intervals after Filicori et al. 1986); the male table is the body view's testosterone rhythm scaled to a morning peak of 20 nmol/L, with LH and FSH as flat typical values."
+    },
+    "soon": {
+     "ms": "Further down this page: a pulse generator you can speed up and slow down, the cycle day by day, and how sperm are made.",
+     "college": "Further down this page: the HPG axis as a pulse generator you can drive, with feedback and the scenarios in the changes bar; the menstrual cycle day by day as a model rather than this reference table; and spermatogenesis over 2–2½ months. The sex, the labels and the hour are views, not changes."
+    }
+   },
+   "axis": {
+    "nav": "The axis",
+    "kicker": "How it works",
+    "title": "A pulse generator, and what answers it",
+    "intro": {
+     "ms": "The hypothalamus sends its signal in pulses, like someone knocking on a door. Change how often it knocks, or give the body sex hormones from outside, and watch what the pituitary and the gonad do. The surprise: knocking all the time works worse than knocking now and then.",
+     "hs": "GnRH is released in pulses, and the pituitary reads the rhythm, not just the amount. Here you can set the pulse interval, damage the gonad, give a steroid from outside, or hold GnRH on continuously — and watch LH, FSH and the gonad's own hormones answer over hours and over weeks.",
+     "college": "The axis is a frequency-coded control loop. Pulse interval sets the LH:FSH ratio; the gonadotrophs' response depends on receptor availability, which collapses under continuous stimulation; the gonad's steroid feeds back on both levels above, while inhibin B restrains FSH alone. The hours chart shows the pulses; the weeks chart shows the slow variables — receptor availability, steroid and inhibin — settling after a change made at week 0.",
+     "phd": "Two time scales, one model: a minute-by-minute pulse model (GnRH pulse → LH pulse with a 20-minute half-life, FSH smoothed by a ~3-hour half-life) sitting on a day-by-day model of GnRH-receptor availability, gonadal output and inhibin B. Continuous agonist exposure desensitises the gonadotroph over about three weeks after an initial flare (Belchetz et al. 1978), which is the mechanism of GnRH-agonist treatment; negative feedback is split, so steroid restrains both LH and FSH while inhibin B restrains FSH selectively, which is why primary gonadal failure raises FSH more than LH. Key sources: Belchetz et al. 1978; Herbison 2016; Guyton & Hall; Boron & Boulpaep; Endotext."
+    },
+    "pulseNote": {
+     "ms": "Twelve hours of signals. Each spike of LH follows a knock from the hypothalamus; FSH is the smooth line, because it lasts much longer in the blood.",
+     "hs": "Twelve hours at the settings you have chosen. LH is spiky because each pulse is cleared within about 20 minutes; FSH barely ripples, because it lasts about three hours and is held down by inhibin B.",
+     "college": "Twelve hours of the fast model at the current steady state. LH pulses follow GnRH within minutes (t½ ≈ 20 min); FSH is smoothed by its ~3-hour half-life, so its pulses are small ripples on a plateau. A single LH sample in a person therefore depends on where in a pulse it is taken — which is why pulse studies sample every 10 minutes.",
+     "phd": "Sampling implication: with a 20-minute half-life and 60–120-minute pulses, a random LH is a sample from a wide distribution, so clinical practice uses FSH (or pooled samples) when a single value must be interpreted. The model's pulse amplitude is set so that mean LH matches the steady state the weeks model gives."
+    },
+    "weekNote": {
+     "ms": "Fourteen weeks: two before the change and twelve after it. The dashed lines are what would have happened with nothing changed.",
+     "hs": "The change you make starts at week 0. The dashed lines show a person who changed nothing, so you can see how far the axis has moved and how long it takes.",
+     "college": "Two weeks of baseline, then twelve weeks from the change at week 0, with the untouched axis dashed. The slow variables are GnRH-receptor availability (days to weeks), the gonad's steroid output (hours to days) and inhibin B (days), so the shape of the curve, not only its end point, says which mechanism is at work.",
+     "phd": "A GnRH agonist shows the signature two-phase course: a flare over the first days (continuous stimulation of a still-sensitive gonadotroph) and then castrate levels by about three to four weeks as receptor availability falls — the reason an antiandrogen covers the flare when the drug is used for prostate cancer, and the reason an antagonist is chosen when suppression must be immediate."
+    },
+    "tableNote": {
+     "ms": "What a doctor would see in the blood, and what it means.",
+     "hs": "The pattern of the three numbers — the gonadotrophins, the sex hormone and inhibin B — tells you which level of the axis is at fault, which is exactly how these tests are read in a clinic.",
+     "college": "Reading the axis is reading a pattern: low steroid with high gonadotrophins is primary gonadal failure; low steroid with low or normal gonadotrophins is hypothalamic or pituitary; high steroid from outside with suppressed gonadotrophins is exogenous. Inhibin B separates a tubular (or follicular) problem from a steroid one."
+    }
+   },
+   "cycle": {
+    "nav": "The cycle",
+    "kicker": "How it works",
+    "title": "One cycle, day by day",
+    "intro": {
+     "ms": "Pick a day and watch what the ovary and the womb are doing. A few follicles start growing, one takes over, and when it is big enough the egg is released. What is left behind makes the hormone that gets the womb ready — and when that stops, the period comes.",
+     "hs": "Nothing here is on a timer: the cycle is the loop running. Follicles grow while FSH is high enough for them; the one that gets ahead makes so much oestradiol that FSH falls and the others die; and when its oestradiol has been high for about a day and a half to two days the same hormone stops holding LH back and starts driving it — the surge. Drag the day, or press play and watch two months go by.",
+     "college": "The cycle is an emergent property of the model, not a table: a cohort with a spread of FSH thresholds, selection as FSH falls under oestradiol and inhibin B, the switch from negative to positive feedback above about 700 pmol/L of oestradiol sustained for about 36–48 hours, ovulation 36 hours after the surge begins, a corpus luteum with a fixed 14-day life, and a period when its progesterone goes. Change the follicle count, the androgens, the energy available or let a pregnancy happen, and the cycle changes shape — or stops.",
+     "phd": "Follicle selection here is the classic FSH-threshold–FSH-window mechanism: a cohort with graded FSH requirements, a falling FSH under the leader's oestradiol and inhibin B, and the leader's growing LH-receptor expression modelled as a falling effective threshold, which is what lets it continue while its sisters become atretic. The surge is generated by a sustained-oestradiol criterion rather than by an explicit GnRH-surge generator, so the model reproduces the timing without claiming the kisspeptin mechanism (Herbison 2016). The luteal phase is fixed-length by construction, so cycle length varies with the follicular phase alone; in life the follicular phase carries most of the variation, though not all of it (Fehring et al. 2006). Key sources: Guyton & Hall; Boron & Boulpaep; Endotext; Stricker et al. 2006 for the reference ranges the output is held against."
+    },
+    "chartNote": {
+     "ms": "Two months of the model. The pink bands are periods; the dotted lines mark the day an egg is released.",
+     "college": "Two cycles of the model at the current settings: gonadotrophins, the ovary's steroids, and the lining with basal body temperature. Period bands and ovulation marks come from the model's own events, not from a calendar."
+    },
+    "whatNote": {
+     "ms": "Four things you can change, and what each one stands for.",
+     "hs": "Each control stands for something real: how many follicles are ready, how much androgen the ovary is making, how much energy is left after exercise, and whether an egg is fertilised this month.",
+     "college": "The follicle count is the antral follicle count (ovarian reserve); androgens drive the follicular arrest of polycystic ovary syndrome; energy availability below about 30 kcal per kg of fat-free mass a day slows the pulse generator (Loucks & Thuma 2003); and a fertilised egg means hCG from about eight days after ovulation, rescuing the corpus luteum. What the axis section does — the pill, an agonist, GnRH deficiency — reaches this model too, as the gain on the pituitary's output."
+    }
+   },
+   "sperm": {
+    "nav": "Making sperm",
+    "kicker": "How it works",
+    "title": "A production line seventy-four days long",
+    "intro": {
+     "ms": "Every day the testis starts a new batch of cells, and every batch takes about two and a half months to finish. That is why anything that goes wrong — a fever, a hot job, a drug — only shows up in a sample months later, and why it takes just as long to get better.",
+     "hs": "Spermatogenesis is a conveyor belt: a cohort commits each day, spends 74 days crossing the wall of the tubule, and then another five maturing in the epididymis. Every day on the line, the cells are thinned by the conditions of that day — the testosterone inside the testis, FSH on the Sertoli cells, how many Sertoli cells there are, and the temperature. Change something and watch the semen answer two to three months later.",
+     "college": "The line is modelled as a 74-day delay with a daily survival term, so the output on any day is the cohort that committed 74 days earlier multiplied by every day's conditions since. Intratesticular testosterone (LH-dependent, and 50–100× serum), FSH on the Sertoli cells, Sertoli number as the capacity of the epithelium, and scrotal temperature all act on survival; the epididymis adds a five-day transit and a store. The semen analysis is read against the WHO sixth-edition lower reference limits.",
+     "phd": "The delay-line formulation makes the clinically important property explicit: semen parameters are a lagged, time-integrated readout of the testis, so a single analysis reports the previous two to three months and a repeat is conventionally taken at twelve weeks. Germ cells carry no androgen receptor, so testosterone acts through Sertoli and peritubular cells, which is why the model drives survival from intratesticular rather than serum testosterone — and why exogenous androgen, which raises the serum level and collapses the intratesticular one, is contraceptive rather than fertility-enhancing. Key sources: Boron & Boulpaep; Endotext; Guyton & Hall."
+    },
+    "chartNote": {
+     "ms": "The change happens on day 0. Watch how long the two lines take to move, and how long to come back.",
+     "college": "A month before the change and five months after it, with the untouched testis dashed: the cohort released each day and what reaches the semen. The 74-day line plus five days of transit and the epididymal store set the delay you see."
+    },
+    "whatNote": {
+     "ms": "Three things you can change here, and two of them take months to show.",
+     "college": "Tubular function stands for anything that takes out the seminiferous epithelium (chemotherapy, radiation, mumps orchitis); the temperature control is the varicocele and the hot job; the vasectomy blocks the duct while leaving the testis making sperm, and Klinefelter syndrome removes the germ cells from the start. What the axis section does — exogenous testosterone, an agonist — reaches this line through the testosterone inside the testis."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "Through the lens of every body system",
+    "intro": {
+     "ms": "The reproductive organs are not a world of their own. Here is how they touch every other system in the body.",
+     "hs": "One organ, ten systems: the same gonads that make eggs or sperm also make the hormones that shape bone, blood, skin and brain.",
+     "college": "The gonads are both germ-cell organs and endocrine glands, so the axis reaches almost every system: bone mass, haemoglobin, clotting, skin, lipids, salt and water, and behaviour all move with the sex steroids."
+    }
+   }
+  },
+  "parts": {
+   "hypothalamus": {
+    "name": "Hypothalamus (GnRH neurons)",
+    "kind": "Brain region",
+    "systems": [
+     "reproductive",
+     "endocrine",
+     "nervous"
+    ],
+    "link": {
+     "href": "brain.html",
+     "label": "The brain"
+    },
+    "ms": "A small part of the brain that acts as the clock for the whole system. Every hour and a half or so it sends out a short pulse of a hormone called GnRH.",
+    "hs": "About a thousand GnRH neurons, scattered through the hypothalamus, fire together in brief bursts. Each burst releases GnRH into tiny blood vessels that run straight down to the pituitary. The rhythm matters more than the amount: the pulses are the message.",
+    "college": "GnRH neurons are few and scattered, but they are synchronised by the arcuate nucleus into a pulse generator. Each pulse releases GnRH into the median eminence, where it enters the hypophyseal portal vessels. Pulse frequency is the variable the rest of the axis reads: fast pulses favour LH, slow pulses favour FSH.",
+    "phd": "Synchronisation comes from the arcuate KNDy population (kisspeptin, neurokinin B and dynorphin), which drives episodic GnRH secretion into the median eminence; kisspeptin signalling through KISS1R is required for puberty and for adult pulsatility, and loss-of-function mutations cause hypogonadotropic hypogonadism (Herbison 2016). GnRH neurons are born in the olfactory placode and migrate into the hypothalamus, which is why their failure to migrate (Kallmann syndrome) pairs absent puberty with anosmia. Key sources: Herbison 2016; Guyton & Hall; Endotext."
+   },
+   "portal": {
+    "name": "Hypophyseal portal veins",
+    "kind": "Blood vessels",
+    "systems": [
+     "reproductive",
+     "endocrine",
+     "circulatory"
+    ],
+    "ms": "A short set of blood vessels, a few millimetres long, that carry each pulse of GnRH from the brain straight to the pituitary gland below.",
+    "hs": "These vessels are a private delivery route. Because the hypothalamus's hormone goes straight to the pituitary instead of round the whole body, a tiny amount is enough — and the pulse arrives sharp, not smeared out.",
+    "college": "The portal system drains the median eminence into the sinusoids of the anterior pituitary, so GnRH reaches the gonadotrophs at concentrations perhaps a thousand times those in peripheral blood. Peripheral GnRH is therefore not measurable in a useful way; pulse frequency is inferred from LH pulses instead.",
+    "phd": "The two-step portal circuit (fenestrated capillaries of the median eminence → long portal veins → pituitary sinusoids) is what makes GnRH a hypophysiotropic rather than a systemic hormone. Clinically this is why LH is the readout of the pulse generator: in the stalk's absence or after its compression (the stalk effect on the glands page), gonadotrophin secretion fails although GnRH neurons are intact. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "pituitary": {
+    "name": "Anterior pituitary (gonadotrophs)",
+    "kind": "Gland cells",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "link": {
+     "href": "glands.html",
+     "label": "The endocrine glands"
+    },
+    "ms": "A pea-sized gland under the brain. The cells drawn here answer each pulse from above by firing two hormones, LH and FSH, into the blood.",
+    "hs": "Gonadotrophs make up about a tenth of the anterior pituitary. Each GnRH pulse makes them release a pulse of LH within minutes; FSH comes out more smoothly, because it hangs around in the blood far longer and because inhibin from the gonad holds it back.",
+    "college": "Gonadotrophs translate GnRH pulse frequency into the LH:FSH ratio. LH has a half-life of about 20 minutes, so its pulses stay visible in blood; FSH, more heavily glycosylated, lasts hours and is smoothed into a near-steady level. Both are restrained by gonadal steroids, and FSH additionally by inhibin B.",
+    "phd": "Frequency decoding happens at the level of GnRH-receptor signalling and gonadotrophin subunit transcription: faster pulses favour LHβ, slower pulses FSHβ, and continuous stimulation downregulates the receptor and desensitises the cell (Belchetz et al. 1978). Differential sialylation explains the half-life difference, and follistatin and the activin–inhibin system set FSH independently of LH. Key sources: Belchetz et al. 1978; Guyton & Hall; Endotext."
+   },
+   "ovary": {
+    "name": "Ovary",
+    "kind": "Gonad",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "An organ about the size of an almond, one on each side of the womb. It holds the eggs a person is born with and makes the hormone oestradiol.",
+    "hs": "The ovary does two jobs at once: it ripens one egg a month and it is an endocrine gland. A baby girl is born with one to two million resting follicles; by puberty about 300,000 are left, and only around 400 will ever release an egg.",
+    "college": "The ovary carries a fixed, falling store of primordial follicles in its cortex, with the stroma and vessels in the medulla. Each cycle a cohort of follicles is recruited; one is selected and the rest die, so the organ's endocrine output is dominated by whichever follicle is in charge at that moment. Oestradiol output rises through the follicular phase, and after ovulation the same cells become the corpus luteum and switch to progesterone.",
+    "phd": "Follicular recruitment from the resting pool is continuous and gonadotrophin-independent until the antral stage; thereafter FSH-dependence makes selection possible. Ovarian reserve falls steeply after the mid-thirties, and its exhaustion is the menopause. The two-cell model (theca makes androgen under LH, granulosa aromatises it under FSH) locates oestradiol synthesis across two cell layers. Key sources: Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "follicle": {
+    "name": "Resting and growing follicles",
+    "kind": "Follicles",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "Tiny sacs in the ovary, each with one egg inside. Most of them sit still for years. A few start growing every month, and nearly all of those die before they finish.",
+    "hs": "A resting (primordial) follicle is one egg wrapped in a single layer of flat cells, too small to see without a microscope. Once it starts to grow it becomes a primary, then a secondary follicle, and then develops a fluid-filled space called the antrum.",
+    "college": "The stages drawn here are primordial (flat granulosa, ~30 µm), primary (cuboidal granulosa), secondary (several granulosa layers with a theca outside) and antral (a fluid-filled antrum, from about 0.2 mm). Growth to the antral stage takes several months and does not need gonadotrophins; from the antral stage on, FSH decides which follicles survive.",
+    "phd": "Initial recruitment is governed locally (anti-Müllerian hormone from growing follicles restrains it, which is why serum AMH indexes the growing pool), while cyclic recruitment of antral follicles is FSH-dependent. Atresia by apoptosis removes well over 99% of all follicles; only the follicle that becomes FSH-independent soon enough escapes. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "dominant": {
+    "name": "Dominant follicle",
+    "kind": "Follicle",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "The one follicle each month that keeps growing while the others stop. By the time the egg is released it is about 2 cm across — big enough to see on an ultrasound scan.",
+    "hs": "Around day 7 of the cycle one follicle becomes the dominant one. It grows about 2 mm a day, pours out oestradiol, and its own oestradiol and inhibin lower FSH, which starves its rivals. That is why humans usually release one egg at a time.",
+    "college": "Selection happens because the leading follicle has the most FSH receptors, acquires LH receptors on its granulosa, and can therefore keep growing as FSH falls — a fall its own oestradiol and inhibin B produce. It reaches 18–22 mm before ovulation and makes oestradiol of the order of 1,000 pmol/L on its own.",
+    "phd": "Dominance is a self-reinforcing loop: granulosa FSH-receptor density and aromatase activity set oestradiol output, which (with inhibin B) suppresses FSH below the threshold the cohort needs, while LH-receptor acquisition on the granulosa makes the leader independent of that fall. Exogenous FSH in assisted reproduction overrides the mechanism and lets a cohort mature together. Key sources: Guyton & Hall; Endotext."
+   },
+   "granulosa": {
+    "name": "Granulosa cells",
+    "kind": "Cells",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "The cells that line the inside of a follicle and look after the egg. They are the ones that make oestradiol.",
+    "hs": "Granulosa cells answer FSH. They turn androgens handed to them by the layer outside into oestradiol, feed the egg, and make inhibin B, which tells the pituitary to ease off on FSH.",
+    "college": "Granulosa cells carry the FSH receptor and aromatase (CYP19A1): they aromatise theca-derived androstenedione and testosterone to oestrone and oestradiol. They also secrete inhibin B in the follicular phase and, after the LH surge, luteinise into the progesterone-making cells of the corpus luteum.",
+    "phd": "Granulosa cells lack CYP17A1, so they cannot make androgen precursor themselves — hence the two-cell model. FSH drives aromatase and its own receptor; late in the follicular phase FSH and oestradiol induce granulosa LH receptors, the step that lets the surge trigger luteinisation rather than atresia. Cumulus granulosa cells differentiate separately and remain with the oocyte at ovulation. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "theca": {
+    "name": "Theca cells",
+    "kind": "Cells",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "A layer of cells wrapped round the outside of a growing follicle. They answer LH and make the raw material the inner cells turn into oestradiol.",
+    "hs": "Theca cells are the follicle's LH-sensitive outer layer, with their own blood supply. They make androgens, which cross into the granulosa cells next door to be converted into oestradiol — two cell types, one hormone.",
+    "college": "Theca interna cells express the LH receptor and the enzymes of androgen synthesis (CYP11A1, CYP17A1, 3β-HSD), supplying androstenedione and testosterone to the granulosa. They are vascularised, while the granulosa layer is not, so the theca is also the follicle's route for cholesterol and oxygen.",
+    "phd": "The two-cell model's division of labour has a clinical correlate: when LH drive to the theca is high and granulosa aromatisation lags, as in polycystic ovary syndrome, androgen output rises and follicles arrest at 2–9 mm. After ovulation the theca contributes the small luteal cells of the corpus luteum. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "oocyte": {
+    "name": "Oocyte (the egg)",
+    "kind": "Germ cell",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "The egg itself: the largest cell in the body, about 0.1 mm across — just about visible as a speck. It waited inside its follicle from before birth.",
+    "hs": "Every egg a person will ever have was already made before birth, and each one paused partway through its final cell division. It finishes that division only when the LH surge arrives, decades later.",
+    "college": "Oocytes enter meiosis in fetal life and arrest in prophase I until the LH surge, which lifts the arrest and lets the first meiotic division complete; the second arrests again at metaphase II until fertilisation. The oocyte is about 100–120 µm across, surrounded by the zona pellucida and its cumulus cells.",
+    "phd": "Prophase I arrest is maintained by cAMP and cGMP delivered through gap junctions from the cumulus; the LH surge closes that supply and allows maturation-promoting factor activation. The long arrest explains the age-related rise in meiotic non-disjunction: cohesion in the arrested bivalent decays over decades, so aneuploidy rates climb steeply after the mid-thirties. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "corpusLuteum": {
+    "name": "Corpus luteum",
+    "kind": "Endocrine tissue",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "What is left of the follicle after the egg leaves. It turns yellow, makes progesterone for about two weeks, and then fades away — which is what starts the next period.",
+    "hs": "The corpus luteum is a temporary gland. Its progesterone turns the womb's lining into something an embryo could settle in, and it raises body temperature by a few tenths of a degree. If no pregnancy starts it dies on schedule after about 14 days.",
+    "college": "After ovulation the granulosa and theca luteinise into large and small luteal cells, which make progesterone (peaking around 45 nmol/L mid-luteal) with oestradiol alongside it. Its lifespan of 14 ± 2 days is remarkably fixed; luteolysis withdraws progesterone, and that withdrawal is what brings on menstruation.",
+    "phd": "The corpus luteum depends on continuing LH pulses; its demise follows a programmed loss of LH responsiveness. hCG from an implanting trophoblast rescues it by acting on the same LH receptor, so progesterone continues until the placenta takes over at 7–9 weeks (the luteal–placental shift). Because the luteal phase is nearly fixed in length, variation in cycle length comes almost entirely from the follicular phase. Key sources: Guyton & Hall; Endotext."
+   },
+   "tube": {
+    "name": "Fallopian tube",
+    "kind": "Duct",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "A tube about 10 cm long on each side, joining the womb to the space beside the ovary. It is where an egg meets sperm, and it carries the egg to the womb.",
+    "hs": "The tube is lined with cells carrying tiny beating hairs, and its wall squeezes gently in waves. Together they move the egg along over three or four days. Fertilisation, when it happens, happens in the wide part of the tube rather than in the womb.",
+    "college": "The tube has four parts (interstitial, isthmus, ampulla, infundibulum). Fertilisation occurs in the ampulla; ciliary beating and smooth-muscle peristalsis then move the embryo to the uterine cavity over about 72–96 hours; it arrives as a morula and becomes a blastocyst there. Scarring after infection is a leading cause of tubal infertility and of ectopic pregnancy.",
+    "phd": "Transport is ciliary and myogenic, and oestradiol- and progesterone-dependent: the isthmic sphincter holds the embryo until progesterone relaxes it. Chlamydial salpingitis damages the ciliated epithelium, which is why tubal factor infertility and ampullary ectopic implantation share a cause. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "fimbriae": {
+    "name": "Fimbriae",
+    "kind": "Duct opening",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "The fringed, finger-like end of the tube. It sweeps over the ovary and catches the egg when it is released — the egg is never inside a tube until this moment.",
+    "hs": "The tube does not join the ovary; it opens into the belly cavity right beside it. The fimbriae sweep the ovary's surface and pick up the egg with its cloud of cells within seconds of release.",
+    "college": "The infundibulum's fimbriae are densely ciliated and apposed to the ovary at ovulation; the oocyte–cumulus complex is retrieved from the peritoneal cavity by ciliary currents. The route is open, which is why peritoneal infection can reach the tubes and why an egg can occasionally implant outside them.",
+    "phd": "The open peritoneal route explains both ascending pelvic inflammatory disease and the fimbrial origin now accepted for most high-grade serous 'ovarian' carcinomas, which arise in fimbrial epithelium (the basis for opportunistic salpingectomy). Key sources: Endotext; Guyton & Hall."
+   },
+   "uterus": {
+    "name": "Uterus (the womb)",
+    "kind": "Muscular organ",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "A hollow muscle about the size and shape of a small pear, sitting low in the front of the pelvis. Its lining builds up every month, ready in case a pregnancy starts.",
+    "hs": "The womb is mostly muscle, with a thin lining inside. It weighs about 60 g when not pregnant and can grow to over a kilogram during a pregnancy, stretching to hold a full-grown baby.",
+    "college": "The uterus has three layers: endometrium, myometrium and a thin outer serosa. Non-pregnant it is about 7–8 cm long and 50–70 g; by term the myometrium has grown roughly twentyfold in mass, mostly by hypertrophy rather than new cells.",
+    "phd": "Myometrial growth in pregnancy is mainly hypertrophic and stretch- plus steroid-driven; the organ is quiescent until term because progesterone, and the cells' low gap-junction density, keep it electrically uncoupled. Labour follows a switch to a coupled, oxytocin-sensitive state (connexin-43 and oxytocin-receptor upregulation). Key sources: Guyton & Hall; Boron & Boulpaep."
+   },
+   "endometrium": {
+    "name": "Endometrium (the lining)",
+    "kind": "Epithelium",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "The soft lining inside the womb. Oestradiol makes it grow thicker through the first half of the cycle; if no pregnancy starts, it comes away as a period.",
+    "hs": "The lining is rebuilt every cycle. Under oestradiol it grows from about 4 mm to 10 mm with straight glands; under progesterone the glands become coiled and start to secrete, which is what an embryo would need. When progesterone falls, the top layer breaks down and is shed.",
+    "college": "The functional layer proliferates under oestradiol (proliferative phase, 4 → ~10 mm on ultrasound), then differentiates under progesterone (secretory phase, up to ~14 mm, with coiled glands, spiral arterioles and stromal decidualisation). Progesterone withdrawal at luteolysis causes spiral-arteriole vasoconstriction, breakdown of the functional layer and bleeding; the basal layer stays and regenerates it.",
+    "phd": "The implantation window is a progesterone-dependent 4–5 day period around days 20–24 of an idealised cycle. Shedding is an inflammatory, matrix-metalloproteinase-mediated event triggered by progesterone withdrawal; prostaglandin F2α drives both the cramping and much of the blood loss, which is why NSAIDs reduce pain and loss together, while tranexamic acid works on local fibrinolysis. Key sources: Guyton & Hall; Endotext."
+   },
+   "myometrium": {
+    "name": "Myometrium",
+    "kind": "Smooth muscle",
+    "systems": [
+     "reproductive",
+     "musculoskeletal"
+    ],
+    "link": {
+     "href": "muscles.html",
+     "label": "The muscles"
+    },
+    "ms": "The thick muscle wall of the womb. It is quiet most of the time, cramps a little during a period, and does the pushing in labour.",
+    "hs": "Smooth muscle in three interwoven directions, so when it contracts it squeezes from every side at once. Its gentle waves help move things along; strong, coordinated waves are labour.",
+    "college": "Interlacing smooth-muscle bundles with few gap junctions outside labour, so contractions stay local and weak. Progesterone keeps it quiescent; oestradiol, oxytocin and prostaglandins raise excitability. Period pain comes from prostaglandin-driven contractions strong enough to reduce their own blood supply.",
+    "phd": "Excitability is set by gap-junction (connexin-43) density, oxytocin-receptor expression and the resting potential of the myocytes; term labour follows a functional progesterone withdrawal in humans without the systemic fall seen in other species. Dysmenorrhoea correlates with endometrial PGF2α output and resolves with cyclo-oxygenase inhibition. Key sources: Boron & Boulpaep; Guyton & Hall."
+   },
+   "cervix": {
+    "name": "Cervix",
+    "kind": "Duct",
+    "systems": [
+     "reproductive",
+     "immune"
+    ],
+    "ms": "The firm neck at the bottom of the womb, with a narrow channel through it. The mucus in that channel changes through the month: thick most of the time, thin and watery around the time an egg is released.",
+    "hs": "The cervix is a gatekeeper. Its mucus is a barrier to bacteria for most of the cycle; for a few days around ovulation, oestradiol makes it thin, stretchy and alkaline, so sperm can get through.",
+    "college": "Cervical mucus is oestradiol-dependent: abundant, watery and with aligned glycoprotein micelles around ovulation, scant and viscous under progesterone. The transformation zone between squamous and columnar epithelium is where cervical cancer arises, which is what screening samples.",
+    "phd": "Mucus rheology is the first selective filter on sperm, and progestogen-thickened mucus is part of how progestogen-only contraception works. The squamocolumnar junction's metaplastic epithelium is the site of persistent high-risk HPV infection and of CIN, the rationale for HPV-based screening and vaccination. Key sources: Endotext; Guyton & Hall."
+   },
+   "vagina": {
+    "name": "Vagina",
+    "kind": "Canal",
+    "systems": [
+     "reproductive",
+     "immune"
+    ],
+    "ms": "The muscular passage that leads from the cervix to the outside of the body. It is where period blood leaves and the route a baby takes at birth.",
+    "hs": "Its wall is folded and stretchy, lined with tough layers of cells and kept acidic (about pH 4) by its own bacteria, mostly lactobacilli. That acidity is part of how the body keeps infection out.",
+    "college": "A distensible fibromuscular canal with stratified squamous epithelium whose thickness is oestrogen-dependent. Lactobacilli ferment epithelial glycogen to lactic acid, holding the pH near 3.8–4.5; loss of that flora raises the pH and predisposes to bacterial vaginosis. After the menopause, low oestradiol thins the epithelium and raises the pH.",
+    "phd": "Glycogen deposition in the epithelium is oestrogen-driven, so the lactobacillus-dominated, acidic state is itself a hormonal phenotype — absent before puberty and after the menopause unless oestrogen is replaced. Genitourinary syndrome of the menopause responds to local oestrogen at doses with negligible systemic exposure. Key sources: Endotext; Guyton & Hall."
+   },
+   "testis": {
+    "name": "Testis",
+    "kind": "Gonad",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "An organ about 4–5 cm long, one on each side, held outside the body in the scrotum. It makes sperm and the hormone testosterone.",
+    "hs": "Inside each testis are about 250 m of tightly coiled tubes. Sperm are made in the walls of those tubes; testosterone is made in small clusters of cells in the spaces between them. So one organ has two factories side by side, each answering a different pituitary hormone.",
+    "college": "Each testis is 15–25 mL in volume, around 80–90% of it seminiferous tubules, with the Leydig cells in the interstitium. FSH acts on Sertoli cells, LH on Leydig cells; the testis makes roughly 6 mg of testosterone a day and of the order of 100–200 million sperm a day. Testicular volume is therefore a clinical readout of the tubular compartment.",
+    "phd": "The two compartments can fail separately: tubular damage (chemotherapy, radiation, mumps orchitis) lowers inhibin B and raises FSH with preserved testosterone, while Leydig failure raises LH; Klinefelter syndrome usually does both. Intratesticular testosterone runs 50–100 times the serum concentration, which is why spermatogenesis cannot be supported by exogenous testosterone — it suppresses LH and so the local concentration collapses, the basis of hormonal male contraception and of the infertility of anabolic steroid use. Key sources: Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "tubule": {
+    "name": "Seminiferous tubule",
+    "kind": "Duct",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "One of the coiled tubes where sperm are made. Cells start at the outside wall and move inwards as they develop, so the tube is a production line pointing inwards.",
+    "hs": "The wall of the tubule is a layered sheet: the youngest cells sit on the outside, and each generation moves inwards as it matures, until finished sperm are released into the hollow middle and carried away in fluid.",
+    "college": "The seminiferous epithelium is a stratified arrangement of germ cells embedded in Sertoli cells, with a peritubular myoid layer outside. Spermatogonia divide at the basement membrane, spermatocytes complete meiosis in the adluminal compartment, and spermatids differentiate and are released into the lumen. The whole sequence takes about 74 days, and neighbouring segments run out of step, so output is continuous.",
+    "phd": "One cycle of the seminiferous epithelium (the spermatogenic cycle) takes about 16 days in humans, and a spermatogonium needs about four and a half cycles (~74 days) to become a sperm. The cycle is organised into associations (stages) along the tubule — the wave of the seminiferous epithelium — so a cross-section shows a characteristic set of generations together. Human tubules are less strictly organised than rodent ones, which is one reason human sperm output per gram of testis is comparatively low. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "sertoli": {
+    "name": "Sertoli cell",
+    "kind": "Support cell",
+    "systems": [
+     "reproductive",
+     "endocrine",
+     "immune"
+    ],
+    "ms": "A tall 'nurse' cell that stretches from the outside of the tube to the middle. Each one looks after many developing sperm cells, feeding them and holding them in place.",
+    "hs": "Sertoli cells answer FSH. They feed the developing sperm cells, carry them along as they mature, and make inhibin B, the hormone that tells the pituitary how well the production line is running. Their number, fixed in childhood, sets how many sperm an adult testis can make.",
+    "college": "Sertoli cells span the epithelium, carry the FSH receptor and the androgen receptor, secrete the tubular fluid, androgen-binding protein and inhibin B, and phagocytose residual bodies. Their population is set before puberty; adult sperm output is proportional to it. Inhibin B is the clinical marker of Sertoli-cell and spermatogenic function, and it is the specific brake on FSH.",
+    "phd": "Germ cells have no androgen receptor: testosterone acts on spermatogenesis entirely through Sertoli cells (and peritubular myoid cells), which is why Sertoli-cell androgen-receptor knockouts arrest meiosis. Inhibin B and FSH form a closed loop, so FSH is the sensitive index of tubular damage. In fetal life the same cell makes anti-Müllerian hormone, which regresses the Müllerian ducts. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "barrier": {
+    "name": "Blood–testis barrier",
+    "kind": "Cell junctions",
+    "systems": [
+     "reproductive",
+     "immune"
+    ],
+    "ms": "A tight seal between the nurse cells that keeps blood, and the body's own immune cells, away from the developing sperm.",
+    "hs": "Developing sperm carry half a set of chromosomes and surface proteins the immune system has never met, so they would be attacked as foreign. Tight junctions between Sertoli cells seal them off in their own compartment with its own fluid.",
+    "college": "Tight junctions between adjacent Sertoli cells divide the epithelium into basal and adluminal compartments, excluding plasma proteins and lymphocytes and creating a distinct tubular fluid. Germ cells past the spermatocyte stage are immunologically privileged; breaching the barrier (trauma, vasectomy, infection) can provoke anti-sperm antibodies.",
+    "phd": "The junctions are dynamic: preleptotene spermatocytes must translocate across them, which requires coordinated disassembly and reassembly under androgen and cytokine control. The barrier also excludes many drugs, limiting pharmacological access to the adluminal compartment. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "germ": {
+    "name": "Spermatogonia and spermatocytes",
+    "kind": "Germ cells",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "The young cells that will become sperm. Unlike eggs, these are made fresh all through adult life, from stem cells that keep dividing.",
+    "hs": "Stem cells at the outside of the tubule divide: some keep the stock going, others commit to becoming sperm. Those then go through the special division that halves the chromosome number, so each finished sperm carries 23 instead of 46.",
+    "college": "Spermatogonial stem cells divide mitotically to self-renew and to produce differentiating spermatogonia; these become primary spermatocytes, which complete meiosis I (the long prophase dominates the ~74-day sequence) and then meiosis II, giving four haploid spermatids from each primary spermatocyte.",
+    "phd": "Continuous mitosis makes the male germ line more mutable with age (paternal age effect on de novo point mutations) but far less prone to aneuploidy than the long-arrested oocyte. Because the stem-cell pool is mitotically active, it is also the compartment most vulnerable to alkylating chemotherapy and radiation, with recovery depending on surviving stem cells. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "spermatid": {
+    "name": "Spermatids and finished sperm",
+    "kind": "Germ cells",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "The last stage: a round cell reshapes itself into a head with a long tail, throws away most of its contents, and is released into the middle of the tube. It cannot swim yet.",
+    "hs": "Spermiogenesis is remodelling rather than dividing: the nucleus condenses, a cap of enzymes forms over the head, a tail grows, and nearly all the cell's remaining contents are discarded. The cells released into the tubule are shaped like sperm but are not yet able to swim or to fertilise.",
+    "college": "In spermiogenesis the spermatid's chromatin condenses (histones replaced by protamines), the acrosome forms from the Golgi, the flagellum grows from the distal centriole, mitochondria gather in the midpiece and the residual cytoplasm is shed. Sperm released at spermiation are immotile; motility is acquired in the epididymis and fertilising ability only after capacitation in the female tract.",
+    "phd": "Protamine packaging leaves the sperm genome nearly transcriptionally silent and vulnerable to oxidative DNA damage, which is the mechanism proposed for the semen changes with varicocele and with heat. Capacitation — cholesterol efflux, bicarbonate-dependent cAMP rise, hyperactivated motility — occurs only in the female tract, which is why freshly ejaculated sperm cannot fertilise and why in vitro fertilisation requires a capacitating medium. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "leydig": {
+    "name": "Leydig cell",
+    "kind": "Endocrine cell",
+    "systems": [
+     "reproductive",
+     "endocrine"
+    ],
+    "ms": "Clusters of cells in the spaces between the tubes. When LH from the pituitary reaches them, they make testosterone.",
+    "hs": "Leydig cells sit outside the tubules, next to the blood vessels. Each pulse of LH makes them convert cholesterol into testosterone, which goes two ways: into the blood for the rest of the body, and straight into the tubules next door, where it is needed in much higher concentrations.",
+    "college": "Leydig cells carry the LH receptor and make about 6 mg of testosterone a day, with the rate-limiting step the StAR-mediated delivery of cholesterol into the mitochondrion. Intratesticular testosterone is 50–100× serum, and spermatogenesis depends on that local concentration rather than on the circulating one.",
+    "phd": "LH pulses, not mean LH, drive steroidogenesis; continuous LH downregulates the receptor. Testosterone's peripheral actions are partly through conversion by 5α-reductase to dihydrotestosterone (prostate, hair, skin) and by aromatase to oestradiol (bone, feedback on the hypothalamus), so a man's negative feedback is partly oestrogenic — which is why aromatase inhibitors raise LH and testosterone. Key sources: Guyton & Hall; Boron & Boulpaep; Endotext."
+   },
+   "epididymis": {
+    "name": "Epididymis",
+    "kind": "Duct",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "A tightly coiled tube on the back of each testis, about 6 m long if unwound. Sperm spend a few days in it, learning to swim, and are stored at its far end.",
+    "hs": "Sperm leave the testis unable to swim. During the days they spend travelling through the epididymis they gain motility and the ability to bind an egg, and most are then stored in its tail until they are needed.",
+    "college": "The epididymal duct is 5–6 m coiled into a few centimetres. Transit takes about 2–11 days, during which the luminal fluid is progressively acidified and concentrated and sperm acquire progressive motility and zona-binding capacity. The cauda stores the mature population; the duct's function is androgen-dependent.",
+    "phd": "Maturation is driven by segment-specific secretions and by an acidic, low-bicarbonate luminal environment that keeps sperm quiescent in storage. Because maturation and storage take days, any insult to the testis shows in the semen only after a delay of weeks to months — the practical reason semen analysis is repeated at 3 months, and why a vasectomy needs a clearance sample. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "vas": {
+    "name": "Vas deferens (sperm duct)",
+    "kind": "Duct",
+    "systems": [
+     "reproductive",
+     "musculoskeletal"
+    ],
+    "ms": "A firm tube, about 45 cm long, that carries sperm from the epididymis up into the pelvis. Its thick muscle wall squeezes them along.",
+    "hs": "The vas deferens runs up from the scrotum in the spermatic cord, loops over into the pelvis and joins the duct from the seminal vesicle behind the bladder. It has an unusually thick layer of smooth muscle, which contracts strongly to propel sperm.",
+    "college": "A 40–45 cm muscular duct with three smooth-muscle layers under dense sympathetic (noradrenergic) control, running in the spermatic cord through the inguinal canal to the prostate, where it joins the seminal-vesicle duct as the ejaculatory duct. Its accessibility in the scrotum is what makes vasectomy a minor procedure.",
+    "phd": "Sympathetic α1-adrenergic contraction of the vas and the seminal vesicles produces the emission phase, which is why α-blockers and some antidepressants cause ejaculatory failure and why retrograde ejaculation follows autonomic neuropathy or bladder-neck surgery. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "seminalVesicle": {
+    "name": "Seminal vesicle",
+    "kind": "Gland",
+    "systems": [
+     "reproductive"
+    ],
+    "ms": "A pair of pouched glands behind the bladder. They make most of the fluid that carries sperm, including the sugar the sperm use as fuel.",
+    "hs": "The seminal vesicles contribute roughly two thirds of the volume of semen: an alkaline, fructose-rich fluid with prostaglandins and the protein that makes semen clot briefly after it is released.",
+    "college": "Paired glands supplying about 60–70% of the ejaculate: fructose (the sperm's energy substrate), prostaglandins, and semenogelin, which gels the ejaculate before prostatic enzymes liquefy it. Their secretion is androgen-dependent, and absent fructose in semen points to obstruction or absence of the vesicles or their ducts.",
+    "phd": "The gel-then-liquefy sequence is a timing device: semenogelin immobilises sperm until prostate-specific antigen cleaves it over 15–20 minutes. Congenital bilateral absence of the vas deferens, which usually comes with absent or hypoplastic vesicles, is associated with CFTR mutations, linking male infertility to cystic fibrosis (the pancreas page's CFTR). Key sources: Boron & Boulpaep; Endotext."
+   },
+   "prostate": {
+    "name": "Prostate",
+    "kind": "Gland",
+    "systems": [
+     "reproductive",
+     "urinary"
+    ],
+    "link": {
+     "href": "kidneys.html",
+     "label": "The kidneys"
+    },
+    "ms": "A gland the size of a walnut, just under the bladder, with the urine tube running through the middle of it. It adds fluid to semen — and if it grows with age, it can squeeze that tube.",
+    "hs": "The prostate surrounds the first part of the urethra, so anything that enlarges it narrows the outlet from the bladder. Its own secretion is thin, slightly acidic and rich in enzymes, including the one that un-clots semen (PSA) and zinc and citrate.",
+    "college": "About 20–30% of the ejaculate: a thin, citrate- and zinc-rich fluid containing PSA, which liquefies the coagulum. Growth of the transition zone (benign prostatic hyperplasia) causes bladder outflow obstruction, while cancer arises mostly in the peripheral zone; both depend on androgens, hence 5α-reductase inhibitors and androgen-deprivation treatment.",
+    "phd": "The prostate depends on dihydrotestosterone produced locally by 5α-reductase type 2, the target of finasteride and dutasteride; androgen deprivation with a GnRH agonist exploits the desensitisation of gonadotrophs to continuous GnRH (Belchetz et al. 1978), with an initial testosterone flare that an antiandrogen covers. PSA is organ-specific but not cancer-specific, which is why screening is contested. Key sources: Endotext; Guyton & Hall."
+   },
+   "urethra": {
+    "name": "Urethra",
+    "kind": "Duct",
+    "systems": [
+     "reproductive",
+     "urinary"
+    ],
+    "ms": "The tube that carries urine out of the body, and in the male also carries semen. It is the one shared route for both.",
+    "hs": "In the male the urethra is about 20 cm long and shared between the urinary and reproductive systems, so the two have to be kept apart in time: during ejaculation the bladder neck closes, so nothing goes the wrong way.",
+    "college": "The male urethra runs from the bladder neck through the prostate and the pelvic floor to the external meatus, around 18–20 cm. Emission deposits semen in the prostatic urethra; internal sphincter (bladder-neck) closure prevents retrograde flow into the bladder, and rhythmic bulbospongiosus contraction expels it.",
+    "phd": "Bladder-neck closure is sympathetic (α1); its failure after transurethral prostate surgery or in autonomic neuropathy gives retrograde ejaculation, recognised by a low-volume or absent ejaculate with sperm in post-ejaculatory urine. The female urethra, by contrast, is 3–4 cm and purely urinary — a length difference that explains the far higher female incidence of urinary tract infection. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "scrotum": {
+    "name": "Scrotum",
+    "kind": "Skin and muscle",
+    "systems": [
+     "reproductive",
+     "integumentary"
+    ],
+    "link": {
+     "href": "skin.html",
+     "label": "The skin"
+    },
+    "ms": "The pouch of skin that holds the testes outside the body, where it is about 2–3 °C cooler. Sperm cannot be made properly at full body temperature.",
+    "hs": "The scrotum is a temperature regulator: a thin skin with little fat, a muscle that wrinkles it to pull the testes closer when cold, and a network of veins wrapped round the artery that cools the incoming blood with the outgoing blood.",
+    "college": "Testicular temperature is held about 2–4 °C below core by scrotal position, the dartos and cremaster muscles, sweating, and counter-current heat exchange in the pampiniform plexus. Spermatogenesis is heat-sensitive: cryptorchidism, varicocele and prolonged heat exposure all impair it.",
+    "phd": "Counter-current exchange in the pampiniform plexus cools arterial blood before it reaches the testis; a varicocele raises scrotal temperature and oxidative stress, the mechanism usually invoked for its effect on semen quality. The same thermal dependence underlies the historical interest in heat-based male contraception and the arrest seen in undescended testes, which is why orchidopexy is done in infancy. Key sources: Boron & Boulpaep; Endotext."
+   }
+  },
+  "lens": {
+   "reproductive": {
+    "ms": "This is the system's own page. Two gonads make the egg or sperm cells and the sex hormones; the ducts and the womb carry and shelter them; and the brain and pituitary above decide when it all runs.",
+    "hs": "The system is three levels deep, and only works as a whole: hypothalamus, pituitary, gonad. The gonad is the only organ in the body whose job is to make a whole new cell line, and it does that alongside being an endocrine gland.",
+    "college": "The reproductive system is unique in being dispensable to the individual and essential to the species, and in running on pulses rather than levels. Its two outputs — gametes and steroids — are produced by neighbouring compartments of the same organ (granulosa/theca and follicle, or tubule and interstitium), each answering a different gonadotrophin.",
+    "phd": "Reading the axis clinically means reading two ratios: LH against FSH (pulse frequency, inhibin B) and gonadotrophins against gonadal steroid (where the lesion is). Low steroid with high gonadotrophins is primary gonadal failure; low steroid with low gonadotrophins is hypothalamic or pituitary. Key sources: Guyton & Hall; Endotext."
+   },
+   "endocrine": {
+    "ms": "The gonads are endocrine glands as well as egg or sperm factories. Their hormones travel in the blood and change bone, muscle, skin, brain and mood.",
+    "hs": "The gonads are the bottom of one of the pituitary's axes, alongside the thyroid and adrenal axes. Sex steroids are made from cholesterol, like cortisol and aldosterone, and share some of the same enzymes.",
+    "college": "The HPG axis shares its architecture with the HPT and HPA axes on the endocrine glands page: hypothalamic releasing hormone, pituitary trophic hormone, peripheral gland, negative feedback. It differs in running on pulse frequency and, in the female, in switching to positive feedback for a few days each cycle.",
+    "phd": "Steroidogenesis is shared with the adrenal (CYP11A1, CYP17A1, 3β-HSD), which is why congenital adrenal hyperplasia presents with androgen excess and why adrenal androgens contribute to the female androgen pool. Oestradiol made locally by aromatase mediates part of the male axis's negative feedback and of testosterone's effect on bone. Key sources: Boron & Boulpaep; Endotext."
+   },
+   "nervous": {
+    "ms": "The whole system starts in the brain. A small group of brain cells sets the rhythm, and nerves control the muscle in the ducts and the blood flow to the organs.",
+    "hs": "GnRH neurons are the link between the nervous and endocrine systems: nerve cells that release a hormone instead of talking to another neuron. Stress, light, exercise and weight all reach the axis through the brain.",
+    "college": "The pulse generator is neural (arcuate kisspeptin neurons), and so is the reflex control of the pelvic organs, through sympathetic (emission, duct contraction), parasympathetic (vasodilatation) and somatic (pelvic floor) pathways. Sex steroids act back on the brain, including on the hypothalamus, hippocampus and cortex.",
+    "phd": "Kisspeptin neurons in the arcuate nucleus pace pulses and mediate oestradiol's negative feedback, while the preoptic population mediates the positive feedback that generates the LH surge (Herbison 2016). Autonomic control of the pelvic organs explains the sexual dysfunction of autonomic neuropathy, spinal cord injury and α-blockade. Key sources: Herbison 2016; Boron & Boulpaep."
+   },
+   "circulatory": {
+    "ms": "Hormones need the blood to get anywhere. Each pulse of LH travels from the pituitary to the gonad in the blood, and the gonad's answer comes back the same way.",
+    "hs": "The route is long: down the neck veins, through the heart, out through the aorta and down a gonadal artery — and back up a gonadal vein to the vena cava. A pulse takes about a minute to make the trip.",
+    "college": "The gonads have their own long vessels from the abdominal aorta (they developed high up and descended). Sex steroids in turn shape the circulation: oestradiol raises HDL and lowers LDL and is vasodilating, while oestrogen-containing contraception and pregnancy both raise venous thromboembolism risk through clotting-factor changes.",
+    "phd": "The left gonadal vein drains into the left renal vein rather than the vena cava, the anatomical reason varicoceles are predominantly left-sided. Oral oestrogen's first-pass hepatic effect on clotting factors and SHBG is larger than transdermal's, which is the pharmacological basis for the lower thrombotic risk of transdermal routes (the blood page's clotting section). Key sources: Endotext; Guyton & Hall."
+   },
+   "respiratory": {
+    "ms": "Breathing and these organs barely touch — except that after an egg is released, the hormone progesterone makes a person breathe a little more than usual.",
+    "hs": "Progesterone is a respiratory stimulant. In the second half of the cycle it lowers the level of carbon dioxide the brain settles for, so breathing is slightly deeper. In pregnancy, when progesterone is far higher, the effect is large.",
+    "college": "Progesterone raises central chemoreflex sensitivity, lowering PaCO₂ by roughly 2–3 mmHg in the luteal phase and by 8–10 mmHg in pregnancy, with a compensated respiratory alkalosis. The body view applies the luteal shift to PaCO₂ and ventilation when the female is shown.",
+    "phd": "The progesterone effect is on the medullary chemoreflex set point, probably via oestradiol-induced progesterone receptors; it is the mechanism behind the mild chronic hyperventilation of pregnancy and the therapeutic use of progestogens in some hypoventilation syndromes. Key sources: Boron & Boulpaep; the lungs page's chemoreflex."
+   },
+   "digestive": {
+    "ms": "Food and these organs are connected through energy: the system needs the body to be well fed to keep running. If there is too little food over weeks, it slows down or stops.",
+    "hs": "The gut and fat tissue report on energy stores through hormones such as leptin, insulin and ghrelin. The hypothalamus reads them and sets the pulse rate accordingly, which is why eating too little stops periods.",
+    "college": "Energy availability sets GnRH pulse frequency; leptin is permissive for puberty and for adult cyclicity, and its absence (lipodystrophy, severe energy deficit) causes hypogonadotropic hypogonadism. Nausea in early pregnancy and the slowing of gut transit by progesterone run the other way.",
+    "phd": "Restricting energy availability below ~30 kcal/kg fat-free mass/day slows LH pulses within five days with exercise held constant (Loucks & Thuma 2003), and leptin replacement restores cyclicity in hypothalamic amenorrhoea — strong evidence the signal is metabolic rather than psychological. Key sources: Loucks & Thuma 2003; Mountjoy et al. 2018."
+   },
+   "urinary": {
+    "ms": "In the male the two systems share one outlet, the urethra, and the prostate sits around it. In the female they are separate but close neighbours in the pelvis.",
+    "hs": "Sharing a tube means the male system has to switch between jobs, closing the bladder neck during ejaculation. The two systems also start from the same embryonic tissue, which is why kidney and reproductive malformations often come together.",
+    "college": "The gonads and kidneys arise from adjacent intermediate mesoderm, and the mesonephric (Wolffian) ducts become the epididymis and vas; unilateral renal agenesis therefore commonly accompanies Müllerian or Wolffian anomalies. Prostatic enlargement is a urinary problem arising from a reproductive organ.",
+    "phd": "Shared embryological origin explains the clustering of Müllerian anomalies with renal agenesis (as in Mayer–Rokitansky–Küster–Hauser syndrome) and of congenital bilateral absence of the vas with CFTR mutations. Oestradiol also maintains the urethral and bladder-trigone epithelium, which is why genitourinary atrophy after the menopause brings urinary as well as vaginal symptoms. Key sources: Endotext; the kidneys page."
+   },
+   "immune": {
+    "ms": "These organs have to let some cells in and keep others out. Developing sperm are hidden behind a seal, and the cervix and vagina keep germs out with mucus and acid.",
+    "hs": "The immune system has an unusual job here: it must tolerate cells it would otherwise attack — developing sperm, and in pregnancy a fetus carrying another person's genes — while still defending an opening to the outside.",
+    "college": "The blood–testis barrier gives germ cells immunological privilege; the cervix and the acidic, lactobacillus-dominated vagina form the female tract's first defence; and pregnancy requires maternal tolerance of a semi-allogeneic fetus. Ascending infection causes pelvic inflammatory disease, with tubal scarring and infertility.",
+    "phd": "Maternal–fetal tolerance involves trophoblast HLA-G, uterine natural killer cells and regulatory T cells rather than simple immunosuppression. Breaching the blood–testis barrier can provoke anti-sperm antibodies, and autoimmune oophoritis and orchitis are recognised, if uncommon, causes of primary gonadal failure. Key sources: Endotext; Boron & Boulpaep."
+   },
+   "musculoskeletal": {
+    "ms": "Sex hormones build bone and muscle. They are the reason the skeleton changes so much at puberty — and the reason bone is lost quickly after the menopause.",
+    "hs": "Oestradiol is the main brake on bone breakdown in both sexes. When it falls at the menopause, bone is lost fast for several years. Testosterone adds muscle mass and, through the oestradiol made from it, protects the male skeleton too.",
+    "college": "Sex steroids close the growth plates at the end of puberty (through oestradiol in both sexes) and restrain bone resorption thereafter; oestradiol withdrawal at the menopause raises turnover with a negative balance, the bones page's menopause scenario. Testosterone increases muscle mass and strength dose-dependently.",
+    "phd": "That oestradiol, not testosterone, mediates epiphyseal fusion and the skeletal protection of both sexes is established by aromatase deficiency and oestrogen-receptor-α mutations in men (tall stature, unfused plates, osteopenia). Hypogonadism of any cause is a secondary osteoporosis risk, which is why a GnRH agonist for prostate cancer calls for bone protection. Key sources: the bones page; Endotext."
+   },
+   "integumentary": {
+    "ms": "Hormones from these organs change the skin and hair: the hair that appears in puberty, oily skin and spots, and the flushes that come with the menopause.",
+    "hs": "Androgens act on skin through a stronger form, dihydrotestosterone, made in the skin itself. They enlarge sebaceous glands (acne) and change how hair grows — more body hair, less scalp hair. The scrotum's thin skin, meanwhile, is a temperature regulator.",
+    "college": "Skin is an androgen target organ, converting testosterone to dihydrotestosterone by 5α-reductase: sebum production, terminal hair growth and androgenetic alopecia follow. Oestradiol maintains dermal collagen and thickness. Hot flushes after the menopause are a thermoregulatory instability of the hypothalamic set point, shown as sweating and skin vasodilatation.",
+    "phd": "Hot flushes are now attributed to hypertrophied arcuate KNDy neurons after oestradiol withdrawal projecting to the median preoptic thermoregulatory area, which is the rationale for neurokinin-3 receptor antagonists as non-hormonal treatment — the same neurons that pace GnRH pulses. Key sources: Herbison 2016; the skin page's heat model."
+   }
+  },
+  "now": {
+   "female": {
+    "ms": "Day {day} of a 28-day cycle: one follicle is growing and making oestradiol, and the womb's lining is building up again after the last period. A pulse of LH leaves the pituitary about every {pulse} minutes.",
+    "hs": "Day {day} of the cycle, in the follicular phase. The dominant follicle is about {foll} mm across and the lining about {lining} mm thick. LH pulses arrive roughly every {pulse} minutes; oestradiol is {e2} pmol/L and progesterone is still low at {prog} nmol/L.",
+    "college": "Day {day}, mid-follicular: the selected follicle ({foll} mm) is making most of the oestradiol ({e2} pmol/L), its inhibin B ({inhb} ng/L) is holding FSH down to {fsh} IU/L, and the endometrium is proliferative at {lining} mm. The pulse interval is {pulse} min — longer in sleep, as it is now set to the body's hour.",
+    "phd": "Day {day}, mid-follicular phase: FSH {fsh} IU/L already falling under granulosa inhibin B ({inhb} ng/L) and oestradiol ({e2} pmol/L) negative feedback, LH {lh} IU/L pulsing every {pulse} min, progesterone {prog} nmol/L, endometrium {lining} mm proliferative. The organ view is held at day 8 until the cycle model is built (slice 3); the pulse interval follows the cycle table and slows in sleep."
+   },
+   "male": {
+    "ms": "Testosterone is {testo} nmol/L right now. It rises through the night and is highest just after waking. A pulse of LH leaves the pituitary about every {pulse} minutes, and the testis is making around {sperm} million sperm a day.",
+    "hs": "Testosterone is {testo} nmol/L — it follows sleep, peaking around 07:00–08:00 and about a fifth lower in the evening. LH pulses arrive roughly every {pulse} minutes, FSH sits steady at {fsh} IU/L, and inhibin B of {inhb} ng/L reports on the production line inside the tubules.",
+    "college": "Testosterone {testo} nmol/L on its diurnal rhythm (morning peak ~20, evening ~20% lower), LH {lh} IU/L in pulses every {pulse} min, FSH {fsh} IU/L held by Sertoli-cell inhibin B ({inhb} ng/L). Output is of the order of {sperm} million sperm a day, each one about 74 days in the making.",
+    "phd": "Testosterone {testo} nmol/L (sleep-entrained rhythm after Leproult & Van Cauter 2011, scaled to a 20 nmol/L morning peak), LH {lh} IU/L at a {pulse} min pulse interval, FSH {fsh} IU/L under inhibin B feedback ({inhb} ng/L). Intratesticular testosterone is 50–100× this serum value, which is what spermatogenesis actually depends on; output ~{sperm} million sperm a day with 74 days of spermatogenesis and days of epididymal transit, so the semen lags any insult by two to three months."
+   }
+  },
+  "phase": {
+   "period": {
+    "ms": "The period",
+    "college": "Menstruation"
+   },
+   "follicular": {
+    "ms": "A follicle is growing",
+    "college": "The follicular phase"
+   },
+   "surge": {
+    "ms": "The surge — the egg is on its way",
+    "college": "The LH surge"
+   },
+   "ovulation": {
+    "ms": "The egg is released",
+    "college": "Ovulation"
+   },
+   "luteal": {
+    "ms": "Getting the womb ready",
+    "college": "The luteal phase"
+   },
+   "late": {
+    "ms": "The corpus luteum is fading",
+    "college": "The late luteal phase"
+   },
+   "none": {
+    "ms": "No cycle is running",
+    "college": "No cycle"
+   }
+  },
+  "msgs": {
+   "healthy": {
+    "title": "A working axis",
+    "ms": "Pulses arrive, the pituitary answers, the gonad answers it, and the hormones coming back keep the whole thing steady.",
+    "college": "Pulsatile GnRH, a proportionate gonadotrophin response and intact negative feedback: the loop sits at its set point."
+   },
+   "flare": {
+    "title": "The flare, before the shutdown",
+    "ms": "Right now the drug is still pushing the pituitary hard, so the hormones are higher than usual. Give it two or three weeks and they will fall a long way.",
+    "college": "Continuous GnRH is still stimulating a sensitive gonadotroph, so LH and the steroid are above baseline. Receptor availability is falling; castrate levels follow at about three to four weeks. This is why an antiandrogen is given alongside the first weeks of a GnRH agonist for prostate cancer."
+   },
+   "suppressed": {
+    "title": "The axis is shut down",
+    "ms": "The pituitary has stopped answering the constant signal, so almost no LH or FSH is going out and the gonad has little to do.",
+    "college": "Receptor availability has collapsed under continuous stimulation: LH and FSH are low and the gonadal steroid is at or near castrate levels. The effect is reversible — the receptors recover over weeks once the drug stops."
+   },
+   "exogenous": {
+    "title": "Hormone from outside, axis switched off",
+    "ms": "The sex hormone in the blood is high, but it is coming from outside. The brain reads it as “enough” and stops asking, so the gonad goes quiet.",
+    "college": "A high circulating steroid with suppressed LH and FSH is the fingerprint of an exogenous source. In a man this collapses intratesticular testosterone, which is what spermatogenesis actually needs, so sperm output falls although the blood testosterone looks high — the infertility of anabolic steroid use and the principle behind hormonal male contraception."
+   },
+   "pill": {
+    "title": "No follicle is being selected",
+    "ms": "The hormones in the pill keep the signals low, so no follicle grows big enough to release an egg.",
+    "college": "Oestrogen and progestogen together hold GnRH pulse frequency and gonadotrophin output down: FSH never reaches the threshold a dominant follicle needs, and no mid-cycle LH surge can be generated. Thicker cervical mucus and a thin endometrium are the secondary mechanisms."
+   },
+   "primary": {
+    "title": "The gonad is the problem",
+    "ms": "The brain and pituitary are shouting — LH and FSH are high — but the gonad cannot answer.",
+    "college": "Low steroid with high gonadotrophins is primary (hypergonadotropic) hypogonadism: the feedback signal has gone, so the pituitary is disinhibited. FSH rises further than LH because inhibin B, the selective FSH brake, has gone with it. The menopause is the universal example."
+   },
+   "central": {
+    "title": "The signal never arrives",
+    "ms": "Without pulses the pituitary has nothing to answer, so both its hormones and the gonad's hormones are low.",
+    "college": "Low steroid with low or inappropriately normal gonadotrophins is secondary (hypogonadotropic) hypogonadism. The gonad is intact: pulses of GnRH from a pump restore the whole axis, which is both the proof of the mechanism and the treatment that restores fertility in GnRH deficiency."
+   },
+   "pump": {
+    "title": "The rhythm restored",
+    "ms": "A pump that gives GnRH every 90 minutes does what the hypothalamus could not, and the pituitary answers normally again.",
+    "college": "Pulsatile GnRH replacement restores gonadotrophin secretion and gonadal function in GnRH deficiency — the clinical counterpart of Belchetz's experiment, and the reason the same molecule can either drive the axis or shut it down depending only on how it is given."
+   },
+   "fast": {
+    "title": "Pulses too fast",
+    "ms": "Knocking much too often tires the door: the pituitary answers less, and it makes relatively less FSH.",
+    "college": "Very high pulse frequency lowers receptor availability and shifts the gonadotroph towards LHβ, so the LH:FSH ratio rises and FSH falls — the pattern associated with polycystic ovary syndrome, where a fast pulse generator keeps LH high while FSH stays low and follicles arrest."
+   },
+   "slow": {
+    "title": "Pulses too slow",
+    "ms": "Slow knocking favours FSH over LH, and if it gets slow enough the cycle cannot run at all.",
+    "college": "Slowing pulse frequency raises FSH relative to LH. Below about one pulse in three hours the follicular phase cannot progress: this is the pattern of functional hypothalamic amenorrhoea, driven by low energy availability rather than by anything wrong with the pituitary or the ovary."
+   },
+   "cycleOk": {
+    "title": "A cycle that runs",
+    "ms": "Follicles grow, one is chosen, the egg is released about two weeks in, and the period comes two weeks after that.",
+    "college": "A regular ovulatory cycle: selection of a single dominant follicle, a mid-cycle surge, a corpus luteum of fixed length and a period at its demise. The length of the whole cycle is set mainly by the follicular phase."
+   },
+   "anov": {
+    "title": "No egg is being released",
+    "ms": "No follicle is getting big enough to release an egg, so there is no corpus luteum and no period on time.",
+    "college": "An anovulatory state: FSH never carries a follicle past the selection threshold, so no surge is generated, no corpus luteum forms and the endometrium is under unopposed oestradiol — which, continued for months, is what makes anovulation a risk for endometrial hyperplasia."
+   },
+   "pcos": {
+    "title": "Many small follicles, none chosen",
+    "ms": "The ovary is full of small follicles that start but never finish. Periods come late or not at all.",
+    "college": "The polycystic pattern: androgens hold the small antral follicles back, so a cohort of 2–9 mm follicles accumulates, LH runs high against a low-normal FSH, and ovulation is infrequent. Weight loss, letrozole or metformin work by shifting the same variables you have set here."
+   },
+   "fha": {
+    "title": "Not enough energy to run a cycle",
+    "ms": "With too little food for the amount of exercise, the brain slows its pulses and the whole cycle stops.",
+    "college": "Functional hypothalamic amenorrhoea: below about 30 kcal per kg of fat-free mass a day the pulse generator slows, LH falls further than FSH, no follicle is selected and oestradiol stays low — with the bone loss that follows. It reverses when energy availability is restored, which is the treatment."
+   },
+   "menopause": {
+    "title": "The follicles have run out",
+    "ms": "There are no follicles left to grow, so there is no oestradiol and no cycle — and the pituitary shouts into the silence.",
+    "college": "The menopause: with the follicle pool exhausted there is no oestradiol and no inhibin B, so FSH rises furthest and LH follows. The high FSH is the laboratory marker; the symptoms come from the oestradiol that has gone."
+   },
+   "cyclePill": {
+    "title": "The axis above is switched off",
+    "ms": "What you set in the axis section — the pill, or a drug, or no GnRH at all — is keeping the signals too low for a cycle to run.",
+    "college": "The gonadotrophin output set in the axis section is too low to carry a follicle to selection, so the cycle does not run. This is how combined contraception works, and what a GnRH agonist does on purpose."
+   },
+   "pregnancy": {
+    "title": "The corpus luteum has been rescued",
+    "ms": "The embryo is making hCG, which keeps the corpus luteum alive. Progesterone stays high, so no period comes.",
+    "college": "hCG from the implanting trophoblast acts on the LH receptor of the corpus luteum, so progesterone continues to rise instead of falling when the corpus luteum's 14 days are up. The placenta takes over at 7–9 weeks — the luteal–placental shift — and the first missed period is the usual first sign."
+   },
+   "male": {
+    "title": "This section follows the female cycle",
+    "ms": "Switch the anatomy to Female to run a cycle. The male axis has no cycle: it runs at much the same level every day.",
+    "college": "There is no male counterpart: the male axis is tonic rather than cyclical, with only the diurnal testosterone rhythm on the anatomy section's chart. Switch to Female to run this model."
+   },
+   "spermOk": {
+    "title": "A line running at full rate",
+    "ms": "About 150 million sperm a day, and a sample well inside the normal range.",
+    "college": "Full output: ~150 million a day, a concentration and total count comfortably above the WHO lower reference limits, and normal testis volume."
+   },
+   "lowCount": {
+    "title": "Too few in the sample",
+    "ms": "The number in the semen has fallen below what is usually needed to father a child easily.",
+    "college": "Oligozoospermia: the concentration is below the WHO lower reference limit of 16 million/mL. The limit is the fifth centile of men who fathered a child within a year, not a threshold of sterility — below it, conception takes longer on average."
+   },
+   "tubules": {
+    "title": "Fewer tubules working",
+    "ms": "Part of the production line is gone, so fewer cells can be carried — and the testis is smaller.",
+    "college": "Loss of seminiferous epithelium reduces both output and testis volume, since the tubules are 80–90% of the organ. Inhibin B falls and FSH rises: the tubular compartment reporting its own damage."
+   },
+   "heat": {
+    "title": "Too warm for the line",
+    "ms": "The testis works about three degrees cooler than the rest of the body. Warm it up and fewer cells get through.",
+    "college": "Spermatogenesis is heat-sensitive: a varicocele, a hot occupation or an undescended testis raises scrotal temperature and lowers output, probably through oxidative stress on the germ cells. Correcting it improves semen quality over the following three to six months: no change can reach the semen until the 74 days of spermatogenesis and the epididymal transit have passed, so it is judged on semen analyses after that."
+   },
+   "vasWait": {
+    "title": "Still clearing",
+    "ms": "The tubes are cut, but sperm already past the cut are still being stored. It takes about three months, or twenty or so ejaculations, before a sample is clear.",
+    "college": "After vasectomy the testis goes on making sperm at the same rate — they are simply reabsorbed — while the sperm already downstream of the cut are cleared over weeks. A post-vasectomy semen analysis at about twelve weeks is what confirms it, and contraception continues until then."
+   },
+   "vasDone": {
+    "title": "Clear, and everything else unchanged",
+    "ms": "No sperm in the sample now. Testosterone, the hormones and the way you feel are the same as before: only the tube was cut.",
+    "college": "Azoospermia with an unchanged axis: LH, testosterone and intratesticular testosterone are untouched, since the Leydig cells are not involved. Semen volume barely changes, because the testis contributes only a small share of it."
+   },
+   "klinefelter": {
+    "title": "No germ cells to start with",
+    "ms": "Without germ cells there is nothing for the line to carry: the testes stay small and firm and there are no sperm in the semen.",
+    "college": "Klinefelter syndrome (47,XXY): progressive loss of germ cells leaves small, firm testes of 3–5 mL, azoospermia and a high FSH from the lost inhibin B, with testosterone low-normal and LH raised. Testicular sperm extraction finds sperm in a little under half of men (44% per attempt in a meta-analysis), which is why the diagnosis is not the end of the fertility conversation."
+   },
+   "female": {
+    "title": "This section follows the male testis",
+    "ms": "Switch the anatomy to Male to run the production line.",
+    "college": "There is no female counterpart: oocytes are made once, before birth, and arrest. Switch to Male to run this model."
+   },
+   "axisDown": {
+    "title": "The axis above has reached the line",
+    "ms": "The testis is fine, but it is getting less of the signal it needs, so fewer sperm are finishing — and it took months to show.",
+    "college": "Output has fallen without anything being wrong in the tubules: the intratesticular testosterone that spermatogenesis depends on has fallen with LH. Exogenous androgen, a GnRH agonist or any cause of secondary hypogonadism does this, and the semen follows two to three months behind."
+   }
+  },
+  "verdict": {
+   "normal": {
+    "ms": "A working axis",
+    "college": "Eugonadal: a normal axis"
+   },
+   "primary": {
+    "ms": "The gonad cannot answer",
+    "college": "Primary (hypergonadotropic) hypogonadism"
+   },
+   "central": {
+    "ms": "The signal from above is missing",
+    "college": "Secondary (hypogonadotropic) hypogonadism"
+   },
+   "exogenous": {
+    "ms": "Hormone from outside",
+    "college": "Exogenous steroid, axis suppressed"
+   },
+   "flare": {
+    "ms": "The flare before the shutdown",
+    "college": "Agonist flare"
+   }
+  },
+  "alter": {
+   "title": "Your axis",
+   "healthy": {
+    "ms": "A healthy axis: nothing changed yet. Anything you change in the axis section shows up here, with the other sections it reaches.",
+    "college": "An untouched axis: pulses at the usual interval, an intact gonad and no hormone from outside. Every change you make is listed here, with the sections it reaches and a note there explaining why."
+   },
+   "notes": {
+    "anatInterval": {
+     "ms": "The pulses in the figure are arriving every {interval} minutes instead of the usual {usual}, so the dots come {faster}.",
+     "college": "The figure's pulses run at the interval you set ({interval} min against the usual {usual}), sped up 900× as on the body. Pulse frequency sets the LH:FSH ratio, so the mix of dots leaving the pituitary changes with it."
+    },
+    "anatGonad": {
+     "ms": "The gonad is working at {gonad}% , so it sends back much less of its own hormone — and the pituitary shouts louder: LH {lh} IU/L.",
+     "college": "With the gonad at {gonad}% of normal, steroid and inhibin B feedback fall away, so the gonadotrophins rise (LH {lh}, FSH {fsh} IU/L): the hypergonadotropic pattern. In the figure, fewer hormone dots ride back up the vein."
+    },
+    "anatPump": {
+     "ms": "The pulses in the figure now come from a small pump, not from the hypothalamus. The pituitary can't tell the difference, so it answers just as it would to the brain's own pulses: LH {lh} and FSH {fsh} IU/L.",
+     "college": "The GnRH pulses reaching the pituitary come from a pump every 90 minutes, not from the hypothalamic pulse generator. Given in pulses, the same molecule that shuts the axis down when given continuously restores gonadotrophin secretion (LH {lh}, FSH {fsh} IU/L), and with it the gonad."
+    },
+    "anatCentral": {
+     "ms": "No pulses are leaving the hypothalamus, so the pituitary has nothing to answer and the organs below get almost no signal.",
+     "college": "Without GnRH pulses the gonadotrophs are silent (LH {lh}, FSH {fsh} IU/L), so the gonad is unstimulated: the follicle stays small, or the tubules lose their drive. Everything below the hypothalamus is structurally intact."
+    },
+    "anatExo": {
+     "ms": "The sex hormone in the blood is coming from outside, so the brain stops asking and the gonad gets quiet.",
+     "college": "Exogenous steroid holds LH at {lh} and FSH at {fsh} IU/L. The organs in the figure are intact but unstimulated: in the female the follicle is not selected and the lining stays thin; in the male intratesticular testosterone ({itt} nmol/L) falls far below what the tubules need."
+    },
+    "sysBone": {
+     "ms": "Low sex hormones mean bone is lost faster — that is why this matters far beyond the organs on this page.",
+     "college": "A sex steroid of {steroid} means accelerated bone resorption: the bones page's menopause scenario is the same physiology, and it is why a GnRH agonist for prostate cancer calls for bone protection."
+    },
+    "sysFertile": {
+     "ms": "With the axis like this, no egg is released, so a pregnancy cannot start this month.",
+     "college": "No follicle reaches the size and oestradiol output a surge needs, so there is no ovulation. The effect is contraceptive when it is wanted and infertility when it is not."
+    },
+    "sysSperm": {
+     "ms": "Sperm production has fallen to about {sperm} million a day, and it takes two to three months for any change to show in a sample.",
+     "college": "Sperm output is about {sperm} million a day. Because spermatogenesis takes 74 days and epididymal transit several more, the semen lags any change in the axis by two to three months."
+    },
+    "anatCycle": {
+     "ms": "The figure is drawn on day {day} of the cycle: the lining is {lining} mm and the biggest follicle is {foll} mm.",
+     "college": "The anatomy figure follows the cycle day you set ({day}): lining {lining} mm, dominant follicle {foll} mm, oestradiol {e2} pmol/L. The reference chart beside it stays a typical 28-day cycle, so you can see where this one differs."
+    },
+    "cycleStopped": {
+     "ms": "With these settings no egg is released, so there is no corpus luteum and the periods stop.",
+     "college": "No follicle reaches selection, so there is no surge, no corpus luteum and no progesterone — anovulation, with the endometrium left under oestradiol alone."
+    },
+    "cyclePreg": {
+     "ms": "An egg was fertilised, so the corpus luteum keeps going and the period does not come.",
+     "college": "hCG rescues the corpus luteum: progesterone keeps rising past the corpus luteum's 14 days, the lining is held, and the cycle stops where it is."
+    },
+    "anatCycleStop": {
+     "ms": "No follicle in the ovary grows big enough to release an egg, so there is no progesterone and the lining of the womb never matures or comes away: it stays at {lining} mm.",
+     "college": "The cycle has stopped, so the ovary carries no dominant follicle and no corpus luteum: the endometrium stays at {lining} mm with no secretory change. It is thin when oestradiol is low (the menopause, hypothalamic amenorrhoea), but proliferative and unopposed when oestradiol stays up without ovulation, as in polycystic ovaries."
+    },
+    "sysCycleLow": {
+     "ms": "With oestradiol this low ({e2c} pmol/L) month after month, bone is lost and no egg is released.",
+     "college": "Oestradiol of {e2c} pmol/L sustained over months means accelerated bone resorption (the bones page) and anovulatory infertility — the two consequences that make hypo-oestrogenism worth treating whatever its cause."
+    },
+    "anatSperm": {
+     "ms": "The tubule in the figure is working at {yield}% of its usual rate, so about {made} million sperm are finished today.",
+     "college": "The seminiferous epithelium is running at {yield}% of normal: {made} million released today, {conc} million/mL in the semen, testis volume {vol} mL."
+    },
+    "sysSpermLag": {
+     "ms": "Anything done to the testis takes two to three months to show in a sample — and as long again to come back.",
+     "college": "The 74 days of spermatogenesis plus epididymal transit mean semen parameters lag the testis by two to three months: the reason a semen analysis is repeated at twelve weeks, and the reason recovery after stopping a harmful exposure is counted in months."
+    }
+   },
+   "scenarios": [
+    {
+     "id": "pill",
+     "starter": true,
+     "group": "The cycle",
+     "name": "On the combined pill",
+     "params": {
+      "exo": "pill"
+     },
+     "ms": "Oestrogen and progestogen from outside hold the signals down, so no follicle is selected and no egg is released.",
+     "college": "Combined oral contraception: steroid feedback suppresses pulse frequency and gonadotrophin output, so FSH never reaches the follicular threshold and no LH surge can be generated."
+    },
+    {
+     "id": "kallmann",
+     "group": "The hormone axis",
+     "name": "GnRH that never arrives",
+     "params": {
+      "gnrh": "off"
+     },
+     "ms": "The hypothalamus sends no pulses at all. Everything below it is intact — and silent.",
+     "college": "GnRH deficiency (as in Kallmann syndrome): no pulse generator, so LH and FSH are low and the gonad is unstimulated. The classic hypogonadotropic pattern."
+    },
+    {
+     "id": "pump",
+     "group": "The hormone axis",
+     "name": "A pump every 90 minutes",
+     "params": {
+      "gnrh": "pump"
+     },
+     "ms": "A pump gives the missing pulses, and the whole axis comes back to life.",
+     "college": "Pulsatile GnRH replacement in GnRH deficiency: hourly-to-90-minute pulses restore gonadotrophin secretion and gonadal function, and with them fertility."
+    },
+    {
+     "id": "agonist",
+     "group": "The hormone axis",
+     "name": "A week into a GnRH agonist",
+     "params": {
+      "sex": "m",
+      "gnrh": "agonist"
+     },
+     "ms": "A drug that gives GnRH all the time. For the first week or two it pushes harder than ever — then the pituitary stops answering.",
+     "college": "A GnRH agonist given continuously: the flare phase, before receptor availability falls and the axis reaches castrate levels at about three to four weeks. Drag the week slider to watch the whole course."
+    },
+    {
+     "id": "steroids",
+     "group": "The hormone axis",
+     "name": "Testosterone from a vial",
+     "params": {
+      "sex": "m",
+      "exo": "testo"
+     },
+     "ms": "Plenty of testosterone in the blood, none of it made by the testis — and sperm production falls away.",
+     "college": "Exogenous androgen suppresses LH and FSH, so intratesticular testosterone collapses although serum testosterone is high: the mechanism of anabolic-steroid infertility and of hormonal male contraception."
+    },
+    {
+     "id": "primary",
+     "group": "The hormone axis",
+     "name": "A gonad that cannot answer",
+     "params": {
+      "gonad": "12"
+     },
+     "ms": "The gonad has almost stopped working, so the pituitary shouts: LH and FSH climb high.",
+     "college": "Primary gonadal failure: steroid and inhibin B feedback are lost, so gonadotrophins rise, FSH furthest. The menopause and primary testicular failure are the same pattern."
+    },
+    {
+     "id": "fast",
+     "group": "The hormone axis",
+     "name": "Pulses twice as fast",
+     "params": {
+      "interval": "45"
+     },
+     "ms": "Knocking twice as often tilts the pituitary towards LH and away from FSH.",
+     "college": "A fast pulse generator raises LH relative to FSH — the gonadotrophin pattern of polycystic ovary syndrome, in which follicles arrest because FSH never reaches the selection threshold."
+    },
+    {
+     "id": "pcos",
+     "group": "The cycle",
+     "name": "Polycystic ovaries",
+     "params": {
+      "afc": "22",
+      "androgen": "70"
+     },
+     "ms": "Lots of small follicles, too much androgen, and none of them finishes. Periods come rarely.",
+     "college": "Polycystic ovary syndrome: a large antral cohort arrested by androgens, LH high against a low-normal FSH, anovulation and infrequent periods."
+    },
+    {
+     "id": "fha",
+     "group": "The cycle",
+     "name": "Training hard, eating too little",
+     "params": {
+      "energy": "18"
+     },
+     "ms": "Not enough food for the training, so the brain slows the pulses and the cycle stops.",
+     "college": "Functional hypothalamic amenorrhoea and RED-S: energy availability of 18 kcal per kg of fat-free mass a day slows the pulse generator, LH falls below FSH and nothing is selected."
+    },
+    {
+     "id": "menopause",
+     "starter": true,
+     "group": "The cycle",
+     "carry": [
+      {
+       "page": "bones",
+       "params": {
+        "meno": "1"
+       },
+       "ms": "less oestrogen: faster bone loss",
+       "college": "oestrogen loss: resorption rises"
+      }
+     ],
+     "name": "The menopause",
+     "params": {
+      "afc": "0"
+     },
+     "ms": "The ovaries have no follicles left: no oestradiol, no cycle, and the pituitary's hormones climb.",
+     "college": "Exhaustion of the follicle pool: oestradiol and inhibin B gone, FSH high and LH following — the laboratory picture of the menopause."
+    },
+    {
+     "id": "pregnancy",
+     "starter": true,
+     "group": "The cycle",
+     "name": "An egg is fertilised",
+     "params": {
+      "pregnant": "1"
+     },
+     "ms": "The embryo's own hormone keeps the corpus luteum alive, so progesterone stays high and the period never comes.",
+     "college": "Conception and implantation: hCG rescues the corpus luteum through the LH receptor, progesterone keeps rising, and the first missed period follows."
+    },
+    {
+     "id": "klinefelter",
+     "group": "Sperm",
+     "name": "Klinefelter syndrome",
+     "params": {
+      "sex": "m",
+      "klinefelter": "1",
+      "sertoli": "15",
+      "gonad": "45"
+     },
+     "ms": "Small firm testes, no sperm in the semen, and the pituitary shouting because the tubules cannot answer.",
+     "college": "47,XXY: germ cells lost, tubular volume gone, azoospermia with a high FSH from absent inhibin B and a low-normal testosterone."
+    },
+    {
+     "id": "varicocele",
+     "group": "Sperm",
+     "name": "A varicocele",
+     "params": {
+      "sex": "m",
+      "heat": "2"
+     },
+     "ms": "Enlarged veins warm the testis by a couple of degrees, and the count falls over the next few months.",
+     "college": "A varicocele raising scrotal temperature by about 2 °C: output falls over the 74 days of spermatogenesis, and repair is judged on a semen analysis three to six months later."
+    },
+    {
+     "id": "vasectomy",
+     "group": "Sperm",
+     "name": "A vasectomy",
+     "params": {
+      "sex": "m",
+      "vasectomy": "1"
+     },
+     "ms": "The tube is cut on day 0. The testis carries on as before, but the sample takes about three months to clear.",
+     "college": "Vasectomy: unchanged production, unchanged hormones, and clearance of the sperm already downstream over about twelve weeks — which is what the confirmatory semen analysis checks."
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "repro-agonist",
+    "scenario": "agonist",
+    "title": {
+     "ms": "The drug that first makes it worse",
+     "college": "Seven days into a GnRH agonist"
+    },
+    "background": [
+     "axis"
+    ],
+    "setting": {
+     "ms": "A man is given a drug for prostate cancer. The aim is to take his testosterone away — the cancer grows on it. The drug is GnRH, the same signal his own brain sends, but given all the time instead of in pulses. A week later his bone pain is worse, not better.",
+     "college": "A 71-year-old man with metastatic prostate cancer is started on a depot GnRH agonist, intended to achieve castrate testosterone. Seven days later his bone pain has increased. He has not yet been given anything else."
+    },
+    "ask": {
+     "ms": "What is his testosterone doing a week in?",
+     "college": "What have LH and testosterone done by day 7?"
+    },
+    "hypotheses": [
+     {
+      "id": "down",
+      "text": "Both have already fallen: the drug switches the axis off from the first dose",
+      "reconcile": "Not yet. Switching off takes the gonadotroph's receptors out of action, and that takes weeks; for the first days the drug is simply a very strong, unrelenting stimulus."
+     },
+     {
+      "id": "up",
+      "text": "Both have risen above where they started",
+      "reconcile": "Yes — the flare. Continuous GnRH drives a still-sensitive gonadotroph hard, so LH and testosterone go up before they come down."
+     },
+     {
+      "id": "split",
+      "text": "LH is suppressed but testosterone is still high from the testis's own store",
+      "reconcile": "The testis has no store worth the name: testosterone tracks LH within hours, so the two move together here."
+     }
+    ],
+    "correct": "up",
+    "watch": [
+     "xLh",
+     "xSteroid",
+     "xRecep"
+    ],
+    "expect": {
+     "xLh": "up",
+     "xSteroid": "up",
+     "xRecep": "down"
+    },
+    "deeper": "Continuous GnRH exposure first maximally stimulates the gonadotroph and only then desensitises it, through GnRH-receptor downregulation and uncoupling — the two-phase response Belchetz et al. (1978) demonstrated in the ovariectomised monkey, where hourly pulses sustained gonadotrophin secretion and continuous infusion abolished it. Clinically, the flare lasts one to two weeks and castrate testosterone follows at three to four; in a man with vertebral metastases or bladder outflow obstruction it can cause harm, so an antiandrogen is started before or with the agonist, or a GnRH antagonist (no flare) is used instead. Drag the week slider on this page to week 6 or 12 to see the second phase.",
+    "sources": [
+     "belchetz1978",
+     "endotext",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "repro-steroids",
+    "scenario": "steroids",
+    "title": {
+     "ms": "Plenty of testosterone, no sperm",
+     "college": "Exogenous androgen and the semen analysis"
+    },
+    "background": [
+     "axis",
+     "anatomy"
+    ],
+    "setting": {
+     "ms": "A 28-year-old man has been injecting testosterone for a year to build muscle. He and his partner have been trying for a baby for six months with no luck. His blood testosterone is high — higher than most men's.",
+     "college": "A 28-year-old man using 250 mg of testosterone enanthate fortnightly for a year attends with his partner after six months of trying to conceive. Serum total testosterone is well above the reference range; he feels well."
+    },
+    "ask": {
+     "ms": "What is happening inside his testes?",
+     "college": "What will his intratesticular testosterone and sperm output be?"
+    },
+    "hypotheses": [
+     {
+      "id": "up",
+      "text": "Both are high: more testosterone everywhere means more sperm",
+      "reconcile": "The opposite. The testis does not take testosterone up from the blood in any useful amount; it has to make its own, locally, at fifty to a hundred times the blood level."
+     },
+     {
+      "id": "same",
+      "text": "Sperm production is normal — testosterone from a vial does the same job as his own",
+      "reconcile": "It cannot, because what the tubules need is the concentration inside the testis, and that depends entirely on LH reaching the Leydig cells."
+     },
+     {
+      "id": "down",
+      "text": "Both have collapsed, although his blood testosterone is high",
+      "reconcile": "Yes. Exogenous androgen suppresses LH and FSH, so the Leydig cells stop making testosterone where it is needed and spermatogenesis fails."
+     }
+    ],
+    "correct": "down",
+    "watch": [
+     "xLh",
+     "xFsh",
+     "xSteroid"
+    ],
+    "expect": {
+     "xLh": "down",
+     "xFsh": "down",
+     "xSteroid": "up"
+    },
+    "deeper": "Intratesticular testosterone runs 50–100 times the serum concentration and is generated locally by LH-driven Leydig cells; germ cells themselves have no androgen receptor, so the signal is relayed through Sertoli and peritubular cells. Exogenous androgen suppresses gonadotrophins, intratesticular testosterone falls towards serum levels, and spermatogenesis arrests — the same mechanism exploited deliberately in hormonal male contraception trials. Recovery takes months after stopping, tracking the 74 days of spermatogenesis plus epididymal transit; hCG (an LH analogue) or a selective oestrogen-receptor modulator is used to restore intratesticular testosterone when fertility is wanted.",
+    "sources": [
+     "endotext",
+     "boron3",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "repro-pump",
+    "scenario": "pump",
+    "title": {
+     "ms": "The same molecule, given differently",
+     "college": "Pulsatile GnRH in GnRH deficiency"
+    },
+    "background": [
+     "axis"
+    ],
+    "setting": {
+     "ms": "A young woman has never had a period. Her ovaries and womb are normal on a scan, but her LH and FSH are very low: her hypothalamus does not send GnRH. She is given exactly the same molecule she is missing, from a small pump that delivers a dose every 90 minutes.",
+     "college": "A 23-year-old woman with congenital GnRH deficiency (primary amenorrhoea, anosmia, normal pelvic ultrasound, LH and FSH both low) starts pulsatile GnRH by subcutaneous pump, one pulse every 90 minutes."
+    },
+    "ask": {
+     "ms": "What will her LH, FSH and oestradiol do?",
+     "college": "What happens to her gonadotrophins and oestradiol on the pump?"
+    },
+    "hypotheses": [
+     {
+      "id": "down",
+      "text": "They stay low: GnRH given as a drug shuts the axis down, as it does in prostate cancer",
+      "reconcile": "Only when it is given continuously. Delivered in pulses, the same molecule drives the axis instead of silencing it — the rhythm is the message."
+     },
+     {
+      "id": "same",
+      "text": "They return to normal, and she can ovulate",
+      "reconcile": "Yes. Her pituitary and ovary were always intact; restoring the rhythm restores the whole loop."
+     },
+     {
+      "id": "up",
+      "text": "They overshoot far above normal, because the pump never tires",
+      "reconcile": "No: her own negative feedback is intact, so oestradiol and inhibin B hold the response at a normal level."
+     }
+    ],
+    "correct": "same",
+    "watch": [
+     "lh",
+     "fsh",
+     "e2"
+    ],
+    "expect": {
+     "lh": "same",
+     "fsh": "same",
+     "e2": "same"
+    },
+    "deeper": "Belchetz et al. (1978) showed in the ovariectomised monkey with a hypothalamic lesion that one-hourly GnRH pulses sustain gonadotrophin secretion while continuous infusion abolishes it, and that the effect is reversible — the experiment that made pulsatility a principle rather than a curiosity. Pulsatile GnRH remains the physiological treatment of hypogonadotropic hypogonadism, restoring ovulation with lower multiple-pregnancy rates than gonadotrophin injection, because the intact feedback loop still limits the response. The mirror image is the GnRH agonist of the first question on this page: same molecule, opposite outcome, decided only by how it is given.",
+    "sources": [
+     "belchetz1978",
+     "herbison2016",
+     "endotext"
+    ],
+    "leadsTo": []
+   }
+  ]
+ },
+ "organ-glossary": {
+  "hypothalamus": {
+   "def": "A small brain region that controls hunger, temperature, hormones and the body clock.",
+   "match": [
+    "hypothalamus",
+    "hypothalamic"
+   ]
+  },
+  "pituitary": {
+   "def": "A pea-sized gland under the brain that controls many other glands.",
+   "match": [
+    "pituitary"
+   ]
+  },
+  "anterior pituitary": {
+   "def": "The front lobe of the pituitary. Its gland cells make six hormones (ACTH, TSH, GH, prolactin, LH and FSH) when signals from the hypothalamus reach them through the portal vessels.",
+   "match": [
+    "anterior pituitary"
+   ]
+  },
+  "hypophyseal portal system": {
+   "def": "Tiny blood vessels that carry hormones straight from the hypothalamus to the pituitary.",
+   "match": [
+    "hypophyseal portal vessels",
+    "hypophyseal portal veins",
+    "hypophyseal portal system",
+    "hypophyseal portal",
+    "portal vessels",
+    "portal veins"
+   ]
+  },
+  "median eminence": {
+   "def": "The floor of the hypothalamus, where GnRH and the other releasing hormones are released into the portal vessels.",
+   "match": [
+    "median eminence"
+   ]
+  },
+  "HPG axis": {
+   "def": "The hypothalamic–pituitary–gonadal axis: the three-level chain of hypothalamus, pituitary and gonad, with feedback from the gonad to both levels above.",
+   "match": [
+    "hypothalamic–pituitary–gonadal axis",
+    "HPG axis"
+   ]
+  },
+  "GnRH": {
+   "def": "Gonadotropin-releasing hormone: sent from the hypothalamus to the pituitary in pulses. It makes the pituitary release LH and FSH.",
+   "match": [
+    "GnRH",
+    "gonadotropin-releasing hormone"
+   ]
+  },
+  "kisspeptin": {
+   "def": "A hypothalamic signal, from the KNDy neurons of the arcuate nucleus, that paces the pulses of GnRH. Without it puberty does not start.",
+   "match": [
+    "kisspeptin",
+    "KNDy"
+   ]
+  },
+  "pulse generator": {
+   "def": "The group of hypothalamic neurons that fire together in bursts, so GnRH leaves in pulses rather than steadily. Pulse frequency, not amount, is the message the pituitary reads.",
+   "match": [
+    "pulse generator"
+   ]
+  },
+  "gonadotrophs": {
+   "def": "The cells in the front of the pituitary that make LH and FSH.",
+   "match": [
+    "gonadotrophs",
+    "gonadotroph"
+   ]
+  },
+  "LH": {
+   "def": "Luteinising hormone: a pituitary hormone that makes the testes produce testosterone and, in a surge, makes the ovary release an egg.",
+   "match": [
+    "LH",
+    "luteinising hormone",
+    "LH surge"
+   ]
+  },
+  "FSH": {
+   "def": "Follicle-stimulating hormone: a pituitary hormone that makes ovarian follicles grow and helps the testes make sperm.",
+   "match": [
+    "FSH",
+    "follicle-stimulating hormone"
+   ]
+  },
+  "gonadotrophin": {
+   "def": "Either of the two pituitary hormones that act on the gonads: LH and FSH.",
+   "match": [
+    "gonadotrophin",
+    "gonadotrophins",
+    "gonadotropin",
+    "gonadotropins"
+   ]
+  },
+  "oestradiol": {
+   "def": "The main oestrogen: a female sex hormone made by the growing ovarian follicle. It thickens the lining of the womb and protects the bones.",
+   "match": [
+    "oestradiol",
+    "oestrogen",
+    "oestrogens",
+    "oestrogenic"
+   ]
+  },
+  "progesterone": {
+   "def": "A hormone from the corpus luteum after ovulation. It readies the lining of the womb for pregnancy and raises body temperature a little.",
+   "match": [
+    "progesterone",
+    "progestogen",
+    "progestogens"
+   ]
+  },
+  "testosterone": {
+   "def": "The main male sex hormone, made by the testes (and a little by the ovaries and adrenals). It builds muscle and bone and is needed to make sperm.",
+   "match": [
+    "testosterone"
+   ]
+  },
+  "inhibin B": {
+   "def": "A hormone from Sertoli cells and growing follicles that holds back FSH from the pituitary.",
+   "match": [
+    "inhibin B",
+    "inhibin"
+   ]
+  },
+  "anti-Müllerian hormone": {
+   "def": "A hormone from the small growing follicles of the ovary, and from the fetal testis. Its level in blood indexes how many growing follicles are left.",
+   "match": [
+    "anti-Müllerian hormone",
+    "AMH"
+   ]
+  },
+  "aromatase": {
+   "def": "The enzyme that turns androgens into oestrogens. It works in the ovary's granulosa cells, and also in fat, bone and brain.",
+   "match": [
+    "aromatase",
+    "aromatise",
+    "aromatises",
+    "aromatisation"
+   ]
+  },
+  "dihydrotestosterone": {
+   "def": "A stronger form of testosterone, made in the skin, hair follicles and prostate by the enzyme 5α-reductase.",
+   "match": [
+    "dihydrotestosterone",
+    "5α-reductase"
+   ]
+  },
+  "ovarian follicle": {
+   "def": "A small fluid-filled sac in the ovary in which an egg grows, surrounded by cells that make oestradiol.",
+   "match": [
+    "ovarian follicles",
+    "ovarian follicle",
+    "follicle",
+    "follicles"
+   ]
+  },
+  "antrum": {
+   "def": "The fluid-filled space that opens up inside a growing ovarian follicle. Once the follicle has grown to about 2 mm, it can be seen on an ultrasound scan.",
+   "match": [
+    "antrum",
+    "antral"
+   ]
+  },
+  "atresia": {
+   "def": "The death of an ovarian follicle before it finishes growing. It is the fate of more than 99 in 100 follicles.",
+   "match": [
+    "atresia",
+    "atretic"
+   ]
+  },
+  "ovulation": {
+   "def": "The release of a mature egg from its follicle, triggered by the LH surge, about 14 days before the next period.",
+   "match": [
+    "ovulation",
+    "ovulated",
+    "ovulatory"
+   ]
+  },
+  "corpus luteum": {
+   "def": "The ‘yellow body’ that forms from a follicle after ovulation and makes progesterone for about 14 days.",
+   "match": [
+    "corpus luteum",
+    "luteal cells",
+    "luteinise",
+    "luteinisation",
+    "luteolysis"
+   ]
+  },
+  "oocyte": {
+   "def": "An egg cell. Every one a person has was already made before birth, and each waits part-way through its final division until the LH surge.",
+   "match": [
+    "oocyte",
+    "oocytes"
+   ]
+  },
+  "zona pellucida": {
+   "def": "The clear shell around an egg that sperm must bind to and get through.",
+   "match": [
+    "zona pellucida",
+    "zona-binding"
+   ]
+  },
+  "menstrual cycle": {
+   "def": "The monthly cycle of the ovaries and womb, about 28 days: follicles grow, an egg is released, and the womb’s lining builds up and is shed.",
+   "match": [
+    "menstrual cycle",
+    "menstruation"
+   ]
+  },
+  "follicular phase": {
+   "def": "The first half of the menstrual cycle, from the period to ovulation, when a follicle grows and makes oestradiol.",
+   "match": [
+    "follicular phase"
+   ]
+  },
+  "luteal phase": {
+   "def": "The second half of the menstrual cycle, after ovulation, when the corpus luteum makes progesterone.",
+   "match": [
+    "luteal phase"
+   ]
+  },
+  "endometrium": {
+   "def": "The lining of the womb, which thickens under oestradiol, matures under progesterone and is shed in a period.",
+   "match": [
+    "endometrium",
+    "endometrial",
+    "lining of the womb"
+   ]
+  },
+  "uterus": {
+   "def": "The womb: a muscular organ whose lining thickens each cycle, ready for a pregnancy, and comes away as a period if none starts.",
+   "match": [
+    "uterus",
+    "uterine",
+    "womb"
+   ]
+  },
+  "meiosis": {
+   "def": "The cell division that halves the number of chromosomes to make eggs and sperm. An egg pauses partway through it until the LH surge.",
+   "match": [
+    "meiosis",
+    "meiotic"
+   ]
+  },
+  "seminiferous tubules": {
+   "def": "The long, coiled tubes inside the testes where sperm are made.",
+   "match": [
+    "seminiferous tubules",
+    "seminiferous tubule",
+    "seminiferous epithelium"
+   ]
+  },
+  "Sertoli cells": {
+   "def": "Tall ‘nurse’ cells in the tubules of the testis that support developing sperm and make inhibin B.",
+   "match": [
+    "Sertoli cells",
+    "Sertoli cell",
+    "Sertoli"
+   ]
+  },
+  "Leydig cells": {
+   "def": "Cells between the tubules of the testis that make testosterone when LH reaches them.",
+   "match": [
+    "Leydig cells",
+    "Leydig cell",
+    "Leydig"
+   ]
+  },
+  "blood–testis barrier": {
+   "def": "A seal of tight junctions between Sertoli cells that keeps the blood and immune cells away from developing sperm.",
+   "match": [
+    "blood–testis barrier",
+    "blood-testis barrier"
+   ]
+  },
+  "spermatogenesis": {
+   "def": "Making sperm, which takes about 2½ months in the tubules of the testis.",
+   "match": [
+    "spermatogenesis",
+    "spermatogenic"
+   ]
+  },
+  "spermatogonia": {
+   "def": "The stem cells at the outer wall of a seminiferous tubule from which all sperm come. They keep dividing throughout adult life.",
+   "match": [
+    "spermatogonia",
+    "spermatogonial",
+    "spermatogonium"
+   ]
+  },
+  "spermatid": {
+   "def": "A young sperm cell that has finished dividing and is reshaping itself into a head and a tail.",
+   "match": [
+    "spermatids",
+    "spermatid",
+    "spermiogenesis"
+   ]
+  },
+  "acrosome": {
+   "def": "A cap of enzymes over a sperm’s head that it uses to get through the shell around an egg.",
+   "match": [
+    "acrosome",
+    "acrosomal"
+   ]
+  },
+  "capacitation": {
+   "def": "The final change sperm go through inside the female tract, without which they cannot fertilise an egg.",
+   "match": [
+    "capacitation",
+    "capacitating"
+   ]
+  },
+  "epididymis": {
+   "def": "A coiled tube on the back of each testis where sperm mature and are stored.",
+   "match": [
+    "epididymis",
+    "epididymal"
+   ]
+  },
+  "vas deferens": {
+   "def": "The muscular duct that carries sperm from the epididymis to the prostate, where it joins the duct from the seminal vesicle.",
+   "match": [
+    "vas deferens",
+    "sperm duct"
+   ]
+  },
+  "semen": {
+   "def": "The fluid released at ejaculation: sperm from the testes in fluid from the seminal vesicles and the prostate.",
+   "match": [
+    "semen",
+    "ejaculate",
+    "seminal fluid"
+   ]
+  },
+  "pampiniform plexus": {
+   "def": "The net of veins wrapped round the testis’s artery. It cools the incoming blood with the outgoing blood, keeping the testis below body temperature.",
+   "match": [
+    "pampiniform plexus"
+   ]
+  },
+  "varicocele": {
+   "def": "Enlarged veins around the testis, usually on the left. They raise the testis’s temperature and can lower semen quality.",
+   "match": [
+    "varicocele",
+    "varicoceles"
+   ]
+  },
+  "hypogonadotropic hypogonadism": {
+   "def": "Low sex hormones because the hypothalamus or pituitary sends too little GnRH, LH and FSH.",
+   "match": [
+    "hypogonadotropic hypogonadism"
+   ]
+  },
+  "polycystic ovary syndrome": {
+   "def": "A common condition with irregular ovulation, higher androgens and many small follicles in the ovaries, often with insulin resistance.",
+   "match": [
+    "polycystic ovary syndrome",
+    "PCOS"
+   ]
+  },
+  "menopause": {
+   "def": "The end of the ovaries’ follicle store, and so of cycles: oestradiol falls and the gonadotrophins rise. The average age is about 51.",
+   "match": [
+    "menopause",
+    "menopausal"
+   ]
+  },
+  "GnRH agonist": {
+   "def": "A long-acting copy of GnRH. Given continuously it shuts the axis down, after a brief flare, because the pituitary’s cells stop answering.",
+   "match": [
+    "GnRH agonist",
+    "GnRH agonists"
+   ]
+  },
+  "GnRH antagonist": {
+   "def": "A drug that blocks the GnRH receptor outright, so the axis is switched off within days and without the flare an agonist causes.",
+   "match": [
+    "GnRH antagonist"
+   ]
+  },
+  "combined oral contraception": {
+   "def": "The combined pill: an oestrogen and a progestogen taken together. They hold the pituitary's signals down, so no follicle is selected and no egg is released.",
+   "match": [
+    "combined oral contraception",
+    "combined oral contraceptive",
+    "the combined pill",
+    "combined pill"
+   ]
+  },
+  "intratesticular testosterone": {
+   "def": "The testosterone concentration inside the testis, 50–100 times that in blood. Spermatogenesis depends on this local level, not on the level in the blood.",
+   "match": [
+    "intratesticular testosterone"
+   ]
+  },
+  "flare": {
+   "def": "The first weeks of a GnRH agonist, when the continuous signal still stimulates the pituitary and the hormones rise before they fall.",
+   "match": [
+    "flare"
+   ]
+  },
+  "castrate level": {
+   "def": "A testosterone low enough to match that of a man without testes (below about 1.7 nmol/L), the target of treatment that takes androgen away from a prostate cancer.",
+   "match": [
+    "castrate levels",
+    "castrate level",
+    "castrate testosterone"
+   ]
+  },
+  "primary hypogonadism": {
+   "def": "Low sex hormones because the gonad itself has failed. The pituitary answers by raising LH and FSH, so the gonadotrophins are high.",
+   "match": [
+    "primary (hypergonadotropic) hypogonadism",
+    "primary hypogonadism",
+    "hypergonadotropic"
+   ]
+  },
+  "secondary hypogonadism": {
+   "def": "Low sex hormones because the hypothalamus or pituitary is not signalling. LH and FSH are low or inappropriately normal.",
+   "match": [
+    "secondary (hypogonadotropic) hypogonadism",
+    "secondary hypogonadism"
+   ]
+  },
+  "pulsatile GnRH": {
+   "def": "GnRH given as a pulse every 60–120 minutes from a pump, which drives the axis normally — unlike the same molecule given continuously, which shuts it down.",
+   "match": [
+    "pulsatile GnRH",
+    "pulsatile GnRH replacement"
+   ]
+  },
+  "spermatogenic cycle": {
+   "def": "One turn of the cycle of cells in the wall of a seminiferous tubule, about 16 days in humans. A stem cell needs about four and a half turns (about 74 days) to become a finished sperm.",
+   "match": [
+    "spermatogenic cycle",
+    "cycle of the seminiferous epithelium"
+   ]
+  },
+  "energy availability": {
+   "def": "What is left of the food eaten once exercise has taken its share. Below about 30 kcal per kg of lean mass a day, GnRH pulses slow and periods become irregular or stop.",
+   "match": [
+    "energy availability"
+   ]
+  },
+  "antral follicle count": {
+   "def": "How many follicles of 2–9 mm can be counted in the ovaries on a scan: a measure of how many are ready to be recruited, and so of ovarian reserve.",
+   "match": [
+    "antral follicle count",
+    "follicle count"
+   ]
+  },
+  "hCG": {
+   "def": "Human chorionic gonadotrophin: the hormone an implanting embryo makes. It acts on the corpus luteum's LH receptor and keeps it alive, and it is what a pregnancy test detects.",
+   "match": [
+    "hCG",
+    "human chorionic gonadotrophin"
+   ]
+  },
+  "anovulation": {
+   "def": "A cycle in which no egg is released. There is no corpus luteum, so no progesterone and no period on time.",
+   "match": [
+    "anovulation",
+    "anovulatory"
+   ]
+  },
+  "basal body temperature": {
+   "def": "The temperature on waking. It rises by about 0.3 °C after ovulation, because progesterone raises the body's set point, and stays up until the period.",
+   "match": [
+    "basal body temperature"
+   ]
+  },
+  "endometrial hyperplasia": {
+   "def": "A lining that thickens too far under oestradiol with no progesterone to mature it — the risk of months of anovulation.",
+   "match": [
+    "endometrial hyperplasia"
+   ]
+  },
+  "selection": {
+   "def": "The moment one follicle becomes independent enough of FSH to keep growing while the falling FSH starves the rest of its cohort.",
+   "match": [
+    "selection threshold",
+    "selection"
+   ]
+  },
+  "oligozoospermia": {
+   "def": "Fewer sperm in the semen than the usual lower limit of 16 million per millilitre.",
+   "match": [
+    "oligozoospermia"
+   ]
+  },
+  "azoospermia": {
+   "def": "No sperm at all in the semen — after a vasectomy, or when the testis cannot make them.",
+   "match": [
+    "azoospermia",
+    "azoospermic"
+   ]
+  },
+  "vasectomy": {
+   "def": "Cutting the sperm ducts. The testis goes on making sperm and the hormones do not change; the sperm are simply reabsorbed.",
+   "match": [
+    "vasectomy",
+    "post-vasectomy"
+   ]
+  },
+  "semen analysis": {
+   "def": "A laboratory count of how many sperm there are, how many swim forwards and what shape they are. It reports the last two to three months of the testis.",
+   "match": [
+    "semen analysis",
+    "semen parameters"
+   ]
+  },
+  "Klinefelter syndrome": {
+   "def": "An extra X chromosome (47,XXY): the germ cells are already few at birth and are lost fastest through puberty, so the testes stay small and firm and there are usually no sperm in the semen.",
+   "match": [
+    "Klinefelter syndrome",
+    "Klinefelter"
+   ]
+  }
+ }
+}

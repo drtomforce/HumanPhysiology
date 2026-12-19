@@ -1,0 +1,752 @@
+{
+ "organ-meta": {
+  "id": "altitude",
+  "name": "Altitude",
+  "mainTopic": null,
+  "kicker": "Cross-organ exploration",
+  "blurb": "The air at 4000 m holds the same share of oxygen as the air at the beach, but there is far less of it in every breath. Choose a height and a way up, then watch three weeks of acclimatisation: breathing deepens within minutes, the kidneys answer over days, and the marrow over weeks.",
+  "stats": [
+   {
+    "id": "sat1",
+    "label": "Oxygen saturation on day 1",
+    "unit": "%"
+   },
+   {
+    "id": "sat21",
+    "label": "Oxygen saturation after three weeks",
+    "unit": "%"
+   },
+   {
+    "id": "ve21",
+    "label": "Breathing after three weeks",
+    "unit": "L/min"
+   },
+   {
+    "id": "hb21",
+    "label": "Haemoglobin after three weeks",
+    "unit": "g/L"
+   }
+  ],
+  "see": [
+   {
+    "href": "../organs/lungs.html",
+    "label": "Lungs"
+   },
+   {
+    "href": "../organs/kidneys.html",
+    "label": "Kidneys"
+   },
+   {
+    "href": "../organs/blood.html",
+    "label": "Blood & vessels"
+   },
+   {
+    "href": "../organs/bones.html",
+    "label": "Bones (marrow)"
+   },
+   {
+    "href": "../organs/brain.html",
+    "label": "Brain"
+   },
+   {
+    "href": "homeostasis.html",
+    "label": "Homeostasis loops"
+   },
+   {
+    "href": "shock.html",
+    "label": "Shock"
+   },
+   {
+    "href": "fasting.html",
+    "label": "Fasting and feeding"
+   },
+   {
+    "href": "exercise.html",
+    "label": "Exercise, whole body"
+   },
+   {
+    "href": "pharmacology.html",
+    "label": "Pharmacology"
+   },
+   {
+    "href": "lifespan.html",
+    "label": "A whole lifespan"
+   },
+   {
+    "href": "hypertension.html",
+    "label": "High blood pressure"
+   },
+   {
+    "href": "obesity.html",
+    "label": "Obesity"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "Asleep, breathing is shallower and the oxygen in the blood dips further. That is why altitude sickness is often worst in the morning, and why climbers say: climb high, sleep low.",
+    "hs": "Asleep, the hypoxic drive is blunted and breathing becomes periodic, so the saturation swings and dips lower than it does awake. The sleeping altitude, not the highest point reached, is what the body has to acclimatise to.",
+    "college": "Sleep lowers the ventilatory response and brings periodic breathing with central apnoeas at altitude, so nocturnal desaturation is deeper than anything seen awake. Acclimatisation is driven by the sleeping altitude.",
+    "phd": "Non-REM sleep removes the wakefulness drive to breathe and unmasks the loop gain of the chemoreflexes, which hypoxia raises: periodic breathing with central apnoeas is usual above about 3000 m, with oscillations in SaO₂ of 10% or more. This page models the resting, awake steady state only."
+   },
+   "rest": {
+    "ms": "At rest the body uses about a quarter of a litre of oxygen a minute. Up high, each breath brings less in, so the body has to breathe more to get the same amount.",
+    "hs": "At rest oxygen consumption is about 250 mL/min whatever the altitude: the body's demand does not fall, so the whole of acclimatisation is about supply.",
+    "college": "Resting oxygen consumption (about 250 mL/min) is unchanged by altitude; delivery falls with the inspired oxygen partial pressure, so ventilation, cardiac output and later haemoglobin have to make up the difference.",
+    "phd": "Resting V̇O₂ is altitude-independent, so the oxygen cascade is squeezed entirely from the supply side: a lower P_IO₂ lowers P_AO₂ and hence SaO₂, and the arterial oxygen content falls until ventilation, cardiac output and haemoglobin concentration compensate."
+   },
+   "meal": {
+    "ms": "After a meal more blood goes to the gut, and digesting food uses oxygen too. High up, appetite usually falls, and people lose weight on a long stay.",
+    "hs": "Digestion adds to oxygen demand at a time when supply is limited. Appetite falls at altitude, and weight loss over weeks is usual above about 5000 m.",
+    "college": "The thermic effect of feeding adds to oxygen demand. Appetite is suppressed at altitude (leptin and the hypoxic anorexia of acute mountain sickness), and energy balance is usually negative above 5000 m.",
+    "phd": "Hypoxic anorexia, malabsorption and a raised resting metabolic rate give a negative energy balance at high altitude, with loss of both fat and muscle; this page models neither."
+   },
+   "exercise": {
+    "ms": "Any effort feels harder up high: the muscles still want the same oxygen, but there is less to give them. The top speed a person can manage falls by roughly a tenth for every 1000 m above about 1500 m.",
+    "hs": "Maximal exercise capacity falls with altitude even though resting work does not: the fall is roughly 6–8% of V̇O₂max per 1000 m above about 300–1500 m, and acclimatisation recovers only part of it.",
+    "college": "V̇O₂max falls with altitude in proportion to the fall in arterial oxygen content and the limit on convective oxygen delivery: roughly 6% per 1000 m above 300 m in trained people. Submaximal heart rate rises; maximal heart rate and maximal cardiac output fall with acclimatisation.",
+    "phd": "At altitude V̇O₂max is limited by convective and diffusive oxygen transport rather than by mitochondrial capacity; acclimatisation raises arterial oxygen content but lowers maximal cardiac output, so V̇O₂max recovers only partly. This page shows the resting state and estimates V̇O₂max from a rule, not from a model of exercise."
+   }
+  },
+  "sections": {
+   "air": {
+    "nav": "Thinner air",
+    "kicker": "The oxygen cascade",
+    "title": "The same air, less of it",
+    "intro": {
+     "ms": "Air is about a fifth oxygen everywhere, at the beach and on a mountain. What changes with height is the pressure: the whole column of air above you is lighter, so every breath holds fewer molecules. Follow the oxygen down the chain, from the air outside to the blood, and tap each step.",
+     "hs": "The fraction of oxygen in air is 20.9% at every altitude. What falls is the barometric pressure, and with it the partial pressure of oxygen in the air you breathe. Each step of the oxygen cascade — inspired air, alveolar gas, arterial blood, the saturation of haemoglobin — starts lower. Tap a step to see what it does.",
+     "college": "Barometric pressure falls roughly exponentially with altitude, so the inspired oxygen partial pressure P_IO₂ = 0.209 × (P_B − 47) falls with it. The alveolar gas equation then sets P_AO₂, and the dissociation curve turns the arterial P_O₂ into a saturation. The three responses that follow — ventilation in minutes, the kidneys in days, the marrow in weeks — each work on a different step of the cascade.",
+     "phd": "The cascade at the summit of Everest (P_B about 253 mmHg) leaves P_IO₂ at about 43 mmHg, and the extreme hyperventilation it provokes (P_aCO₂ near 8 mmHg, pH above 7.7) is what keeps P_aO₂ around 28–30 mmHg: measurements from the 1981 American Medical Research Expedition to Everest and Operation Everest II. This page models 0–6000 m, where the respiratory alkalosis is far smaller."
+    }
+   },
+   "weeks": {
+    "nav": "Three weeks",
+    "kicker": "Minutes, days, weeks",
+    "title": "Three weeks of acclimatisation",
+    "intro": {
+     "ms": "Pick a height and how fast you get there, then watch three weeks go by. Breathing picks up straight away. That blows off carbon dioxide, which makes the blood alkaline and holds the breathing back, so the first day's gain is small. Over the next few days the kidneys let bicarbonate go, the blood turns less alkaline, and the breathing is free to climb further. Only after a week or two does the marrow add red cells.",
+     "hs": "Set the sleeping altitude, how many days the ascent takes, and how strong the body's own hypoxic drive is. Three things then happen on three time scales: the hypoxic ventilatory response within minutes, renal loss of bicarbonate over days (which releases the brake the respiratory alkalosis puts on breathing: ventilatory acclimatisation), and erythropoietin and new red cells over weeks. Watch which readout moves when.",
+     "college": "The model solves the chemoreflex steady state each hour: ventilation is driven by desaturation and restrained by the alkalosis it causes, P_aCO₂ follows the alveolar ventilation, and the kidneys move plasma bicarbonate towards the value expected for a chronic respiratory alkalosis. Erythropoietin follows the deficit in arterial oxygen content, and the red cell mass follows erythropoietin, while an early contraction of plasma volume raises the haemoglobin concentration before any new cell is made.",
+     "phd": "Ventilatory acclimatisation is modelled here as the loss of the alkaline restraint on the chemoreflexes as plasma (and, by assumption, central) bicarbonate falls. In people a rise in carotid-body sensitivity itself contributes, which this model folds into the same term; the time course (most of the change in 3–5 days) matches the classic descriptions. Erythropoietin peaks at 24–48 h and falls back as oxygen content recovers, a feedback this model reproduces because EPO follows the content deficit rather than a fixed decay."
+    }
+   },
+   "compare": {
+    "nav": "Side by side",
+    "kicker": "Four heights",
+    "title": "Four altitudes compared",
+    "intro": {
+     "ms": "The same three weeks at four different heights. Up to about 1500 m almost nothing changes. By 2500 m — many ski resorts — the saturation is clearly lower. At 3500 m and 5000 m the body is working hard to keep up, and acclimatisation matters more than fitness.",
+     "hs": "Three weeks at 1600, 2500, 3500 and 5000 m, with the same hypoxic drive. The lower panels show how far acclimatisation closes the gap at each height: a good deal at 2500 m, far less at 5000 m, where the saturation sits on the steep part of the dissociation curve.",
+     "college": "The same model run at four altitudes. The saturation on day 1 and after three weeks shows where on the dissociation curve each height sits: above about 3000 m small changes in P_aO₂ move the saturation a long way, so the same ventilatory gain buys more there, while the absolute saturation is still much lower.",
+     "phd": "The four runs also show the limit of this model: it has no exercise, no sleep-disordered breathing and no pulmonary vascular response, so the deterioration seen above about 5500 m — where acclimatisation gives way to high-altitude deterioration — is not reproduced."
+    }
+   },
+   "systems": {
+    "nav": "Every system",
+    "kicker": "Body systems",
+    "title": "Altitude through every system",
+    "intro": {
+     "ms": "Almost every system has something to do at altitude. Tap one to see it at work on the whole body.",
+     "hs": "Acclimatisation is a whole-body affair: the lungs and the breathing muscles, the kidneys, the marrow, the heart and vessels, the gut and the brain all change. Each card links to that system animated on the body.",
+     "college": "Each system's card below says what altitude does to it, and links to that system animated on the whole body.",
+     "phd": "Each system's card links back to the body view with that system live."
+    }
+   }
+  },
+  "parts": {
+   "air": {
+    "name": "The air outside",
+    "kind": "Where it starts",
+    "systems": [
+     "respiratory"
+    ],
+    "related": [
+     "alveoli"
+    ],
+    "ms": "Air is a fifth oxygen whether you are at the sea or on a mountain. What changes is how squashed together the molecules are. High up there is less air pressing down from above, so each breath holds fewer oxygen molecules, even though the air is just as 'oxygen-rich' by share.",
+    "hs": "The oxygen fraction of dry air is 20.9% at every altitude. Barometric pressure falls from 760 mmHg at sea level to about 560 mmHg at 2500 m and 380 mmHg at 5500 m, so the partial pressure of oxygen falls in step. Water vapour in the airways takes a fixed 47 mmHg, which matters more and more as the total pressure falls.",
+    "college": "P_IO₂ = F_IO₂ × (P_B − P_H₂O) = 0.209 × (P_B − 47) mmHg. Because the saturated water vapour pressure at 37 °C is fixed, it takes a growing share of the total: at 760 mmHg it is 6%, at 253 mmHg (the Everest summit) 19%.",
+    "phd": "This page uses the ICAO standard atmosphere, P_B = 760 × (1 − 2.25577 × 10⁻⁵ h)^5.25588, which is close enough below 6000 m. Real barometric pressure is higher than the standard atmosphere near the equator and in summer, which is why the Everest summit is barely possible without oxygen in May and not in January."
+   },
+   "alveoli": {
+    "name": "The air sacs (alveoli)",
+    "kind": "Organ",
+    "systems": [
+     "respiratory",
+     "nervous"
+    ],
+    "related": [
+     "blood"
+    ],
+    "link": {
+     "href": "../organs/lungs.html",
+     "label": "The lungs in depth"
+    },
+    "ms": "In the air sacs, the oxygen coming in mixes with carbon dioxide going out. Breathing more deeply and often clears more carbon dioxide, which leaves more room for oxygen. That is the body's first and fastest answer to altitude, and it starts within minutes.",
+    "hs": "Alveolar oxygen is what is left of the inspired oxygen after carbon dioxide has taken its place: P_AO₂ = P_IO₂ − P_ACO₂/R. Hyperventilation lowers P_ACO₂, so it raises P_AO₂ — the only way the body can raise its own alveolar oxygen at a given altitude.",
+    "college": "The alveolar gas equation, with a respiratory exchange ratio R of about 0.85, sets P_AO₂. At 4300 m a fall in P_aCO₂ from 40 to 30 mmHg buys about 12 mmHg of P_AO₂, which on the steep part of the dissociation curve is worth several per cent of saturation.",
+    "phd": "The model takes a fixed R of 0.85 and an alveolar–arterial difference that scales with P_AO₂ (8 mmHg at sea level, about 5 mmHg at 4000 m), ignoring the diffusion limitation that widens it during exercise and at extreme altitude, and the ventilation–perfusion inequality that hypoxic pulmonary vasoconstriction both worsens and evens out."
+   },
+   "blood": {
+    "name": "The blood",
+    "kind": "Tissue",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "marrow"
+    ],
+    "link": {
+     "href": "../organs/blood.html",
+     "label": "Blood & vessels in depth"
+    },
+    "ms": "Haemoglobin picks up oxygen in the lungs. The useful thing about it is that it is nearly full even when there is less oxygen about: at 2500 m the saturation is still about 90%. Below about 90% the curve turns steep, and each step higher costs a lot more.",
+    "hs": "The oxygen dissociation curve is flat at the top and steep below about 60 mmHg. That flat top is what makes moderate altitude tolerable; above about 3000 m the arterial P_O₂ is on the steep part, so saturation falls quickly with height. The respiratory alkalosis shifts the curve left, which helps loading in the lungs.",
+    "college": "Arterial oxygen content CaO₂ = Hb × 1.34 × SaO₂ (plus a little dissolved oxygen). At altitude all three terms move: SaO₂ falls, Hb rises over weeks, and the alkalosis shifts P₅₀ left (Bohr effect, Δlog P₅₀/ΔpH ≈ −0.48), favouring uptake in the lung at the cost of unloading in the tissue. 2,3-DPG rises over days and pushes the other way.",
+    "phd": "The model uses the Severinghaus (1979) standard curve with a pH correction of 10^0.48(pH − 7.4) applied to P_O₂, and does not model 2,3-DPG, temperature, or the right shift at exercise. The net in-vivo P₅₀ at altitude changes little, as the two shifts largely cancel."
+   },
+   "kidneys": {
+    "name": "The kidneys",
+    "kind": "Organ",
+    "systems": [
+     "urinary",
+     "respiratory"
+    ],
+    "related": [
+     "alveoli"
+    ],
+    "link": {
+     "href": "../organs/kidneys.html",
+     "label": "The kidneys in depth"
+    },
+    "ms": "Breathing hard makes the blood alkaline, and the body does not like that: the brain's breathing centre pulls back. Over a few days the kidneys pour bicarbonate into the urine. The blood comes back towards normal, the brake comes off, and the breathing can finally go as fast as the low oxygen is asking for.",
+    "hs": "Hyperventilation causes a respiratory alkalosis, which restrains the chemoreflexes. Over 2–5 days the kidneys excrete bicarbonate, the pH falls back towards normal, and ventilation rises further: ventilatory acclimatisation. The kidneys also lose water and salt in the first days, which contracts the plasma volume.",
+    "college": "The renal response is the compensation for a chronic respiratory alkalosis: plasma bicarbonate falls by roughly 4–5 mmol/L for each 10 mmHg fall in P_aCO₂, leaving the pH slightly alkaline. Acetazolamide, a carbonic anhydrase inhibitor, produces the same bicarbonate loss within hours, which is why it speeds acclimatisation and prevents acute mountain sickness.",
+    "phd": "This model moves plasma bicarbonate towards 24 − 0.45 × (40 − P_aCO₂) mmol/L with a time constant of three days, and assumes central (CSF) bicarbonate follows it completely. In people the central compartment is partly independent, and the rise in carotid-body hypoxic sensitivity contributes as much to ventilatory acclimatisation as the pH change does; the two are lumped here. Acetazolamide is not yet modelled."
+   },
+   "marrow": {
+    "name": "The marrow",
+    "kind": "Organ",
+    "systems": [
+     "circulatory",
+     "endocrine",
+     "musculoskeletal"
+    ],
+    "related": [
+     "blood"
+    ],
+    "link": {
+     "href": "../organs/bones.html",
+     "label": "The bones and marrow in depth"
+    },
+    "ms": "The kidneys also notice the low oxygen and send out a hormone, erythropoietin, that tells the marrow to build more red cells. The message goes out within hours, but a red cell takes days to make, so the extra blood takes weeks to arrive. Most of the early rise in haemoglobin is not new cells at all: the body simply loses some of the water in the blood, so what is left is more concentrated.",
+    "hs": "The kidney's oxygen sensors raise erythropoietin within hours, peaking at 24–48 h. Red cell mass then rises slowly over weeks. In the first days the haemoglobin concentration rises for a different reason: a 5–10% contraction of plasma volume, which concentrates the cells already there.",
+    "college": "Hypoxia stabilises hypoxia-inducible factor in the renal interstitial fibroblasts, raising EPO transcription; plasma EPO rises several-fold within 24–48 h and falls back as arterial oxygen content recovers. Red cell volume changes little in the first weeks (a few per cent by three weeks at 4300 m) and expands only with longer acclimatisation, while the early haemoconcentration from plasma volume contraction, within hours to days, is larger and faster.",
+    "phd": "The model drives EPO from the deficit in arterial oxygen content (a feedback that reproduces the observed peak and decline without a fixed decay term), with a 12 h lag; red cell mass integrates the EPO excess. Chronic mountain sickness, neocytolysis on descent and the iron supply that limits the response in real expeditions are not modelled."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "The heart beats faster from the first day, and the blood itself slowly gets thicker with red cells.",
+    "hs": "Heart rate and cardiac output rise at once (sympathetic drive), then output settles as the haemoglobin rises. In the lungs the vessels narrow in response to low oxygen, which raises the pressure the right heart pumps against.",
+    "college": "Acute altitude raises heart rate and cardiac output with sympathetic activation; over weeks output falls back as arterial oxygen content rises, while maximal output falls. Hypoxic pulmonary vasoconstriction raises pulmonary artery pressure, unevenly, and in a few people that unevenness leads to high-altitude pulmonary oedema.",
+    "phd": "Sympathetic outflow rises and stays raised for weeks, with downregulation of β-receptors; plasma volume contracts; pulmonary vascular resistance rises with hypoxic vasoconstriction and remodelling. This page models none of the circulation: it takes a fixed cardiac output of 5 L/min to turn content into delivery."
+   },
+   "nervous": {
+    "ms": "Sensors in the neck feel the low oxygen and tell the brain to breathe harder. Low oxygen also brings the headache, poor sleep and dullness of altitude sickness.",
+    "hs": "The carotid bodies sense low oxygen and drive the breathing; over days they become more sensitive still. The brain is the organ that suffers: headache, nausea and poor sleep are acute mountain sickness, and in a few people the brain swells (high-altitude cerebral oedema).",
+    "college": "The carotid body's glomus cells depolarise in hypoxia and drive the medullary respiratory centres; their sensitivity rises over days. Central effects range from acute mountain sickness through to cerebral oedema, with a rise in cerebral blood flow from hypoxia opposed by the hypocapnia of hyperventilation.",
+    "phd": "Carotid body sensitisation involves HIF-dependent changes in the glomus cell, and the central chemoreflex is reset as CSF bicarbonate falls. Cerebral blood flow is the product of competing hypoxic vasodilatation and hypocapnic vasoconstriction, which this page does not model; the sickness scores shown are a rule based on sleeping altitude and ascent rate."
+   },
+   "endocrine": {
+    "ms": "A hormone from the kidneys, erythropoietin, tells the marrow to make more red cells. Stress hormones rise too, and appetite falls.",
+    "hs": "Erythropoietin from the kidneys is the signal that drives the whole red-cell response. Adrenaline and noradrenaline rise, aldosterone and ADH fall (which is why people pass more urine on arriving), and appetite is suppressed.",
+    "college": "EPO rises within hours via HIF stabilisation; catecholamines rise; the renin–angiotensin–aldosterone axis and ADH are suppressed on acute exposure, giving the altitude diuresis, while failure of that diuresis marks those who develop acute mountain sickness. Thyroid hormone and cortisol rise modestly.",
+    "phd": "HIF-2α in renal interstitial fibroblasts is the proximate control of EPO. This page models EPO and the red cell mass it drives; the other axes, and the altitude diuresis, are not modelled."
+   },
+   "respiratory": {
+    "ms": "Breathing is the body's first answer: deeper and faster, within minutes, and more still over the following days.",
+    "hs": "Resting ventilation rises within minutes of arrival and keeps climbing for days as the kidneys clear the alkalosis. That is the single biggest part of acclimatisation.",
+    "college": "The hypoxic ventilatory response raises ventilation acutely; the hypocapnic alkalosis restrains it until renal bicarbonate loss removes the restraint and carotid body sensitivity rises. Resting ventilation at 4300 m is 30–50% above sea level after a week.",
+    "phd": "This page's model is a ventilatory one: the chemoreflex steady state is solved each hour against the alkalosis it produces, so the whole of ventilatory acclimatisation emerges from the bicarbonate trajectory. Periodic breathing in sleep, the work of breathing and exercise ventilation are not modelled."
+   },
+   "digestive": {
+    "ms": "Appetite drops high up, and food is less appealing: people usually lose weight on a long stay.",
+    "hs": "Hypoxia suppresses appetite, and absorption is less complete. Weight loss over weeks is usual above about 5000 m, and some of it is muscle.",
+    "college": "Hypoxic anorexia (partly leptin-mediated), reduced intestinal absorption and a raised resting metabolic rate give a negative energy balance; loss of lean mass follows at extreme altitude.",
+    "phd": "Not modelled here. The gut's own hypoxic tolerance and the splanchnic vasoconstriction of exercise at altitude matter in expedition medicine but are outside this page."
+   },
+   "urinary": {
+    "ms": "The kidneys do two jobs: they let bicarbonate go so the breathing can speed up, and they send out the hormone that builds red cells.",
+    "hs": "The kidneys are the slow partner in acclimatisation: excreting bicarbonate over days to free the breathing, and making erythropoietin. They also pass more urine on arrival, which is part of why the blood becomes concentrated.",
+    "college": "Renal bicarbonate excretion compensates the respiratory alkalosis over 2–5 days; EPO production rises with hypoxia; suppression of aldosterone and ADH gives an early diuresis and a 5–10% fall in plasma volume. A brisk altitude diuresis marks those who acclimatise well.",
+    "phd": "The model holds the kidney's two altitude jobs: the bicarbonate trajectory and EPO. Glomerular filtration, the diuresis itself and the acid excretion that goes with it are not modelled; the plasma volume contraction raises the haemoglobin concentration by up to 9%, in proportion to the desaturation, with a two-day time constant."
+   },
+   "immune": {
+    "ms": "Cuts heal more slowly high up, and infections are commoner on long expeditions.",
+    "hs": "Wound healing slows with low tissue oxygen, and respiratory infections are commoner on expeditions. Inflammatory markers rise with hard exercise at altitude.",
+    "college": "Hypoxia impairs neutrophil oxidative killing and collagen synthesis in wounds; expeditions report more respiratory infection, with cold, dry air and crowding contributing. Circulating inflammatory markers rise.",
+    "phd": "Not modelled. Immune and inflammatory effects of chronic hypoxia are closely tied to HIF biology in leukocytes."
+   },
+   "musculoskeletal": {
+    "ms": "The marrow inside the bones makes the extra red cells. Muscles get weaker on a long stay high up.",
+    "hs": "The marrow is the factory for the extra red cells. Muscle mass falls over weeks at high altitude, and muscle work at any given effort is harder because oxygen delivery is lower.",
+    "college": "The marrow expands its erythroid output under EPO. Skeletal muscle at extreme altitude loses cross-sectional area and mitochondrial volume, with no gain in capillary density per fibre.",
+    "phd": "The marrow's response is modelled as red cell mass; the muscle changes are not. Bone marrow iron stores limit the real response, and iron is given on expeditions for that reason."
+   },
+   "integumentary": {
+    "ms": "Lips and fingers can look blue when the blood is less full of oxygen, and the sun is fierce: there is less air to block it.",
+    "hs": "Visible cyanosis appears once the saturation falls far enough. Ultraviolet exposure rises about 10% per 1000 m, and skin and eyes burn fast on snow.",
+    "college": "Cyanosis depends on the absolute amount of deoxygenated haemoglobin (classically about 50 g/L in the capillary blood), so it appears earlier in a polycythaemic acclimatised climber than in an anaemic one at the same saturation. UV irradiance rises roughly 10% per 1000 m, doubled again by reflection off snow.",
+    "phd": "Not modelled. The model does report the deoxygenated haemoglobin concentration implicitly through saturation and haemoglobin, which is the quantity cyanosis follows."
+   },
+   "reproductive": {
+    "ms": "Babies born very high up tend to be smaller, and women living at altitude have adapted in ways that help.",
+    "hs": "Pregnancy at high altitude is associated with lower birth weight and more pre-eclampsia; populations long resident at altitude show adaptations that protect uterine blood flow.",
+    "college": "Birth weight falls with altitude of residence, with a smaller effect in long-resident Andean and Tibetan populations; uterine artery blood flow and the maternal ventilatory response differ between populations.",
+    "phd": "Not modelled. Highland populations differ genetically (EPAS1 variants in Tibetans, with a smaller haemoglobin rise than in Andeans), which is why a single model cannot stand for everyone at altitude."
+   }
+  },
+  "links": {
+   "weeks": [
+    {
+     "href": "../organs/lungs.html?scenario=acclimatised",
+     "label": "The lungs: a week at altitude"
+    },
+    {
+     "href": "../organs/kidneys.html",
+     "label": "The kidneys"
+    },
+    {
+     "href": "../organs/blood.html",
+     "label": "Blood & vessels"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "altitude-first-day",
+    "scenario": "fly-high",
+    "title": "The first day in a high city",
+    "background": [
+     "air",
+     "weeks"
+    ],
+    "setting": {
+     "ms": "A woman flies from the coast to a city 3400 m up for work. She arrives in the evening with a headache and finds herself breathing hard just walking to the taxi.",
+     "hs": "A 34-year-old flies from sea level to 3400 m in a few hours. On arrival she is breathing 1.1 times her usual resting ventilation and has a headache.",
+     "college": "A healthy adult arrives at 3400 m with no staged ascent. Her hypoxic ventilatory response is normal. Consider her arterial blood gas on the first evening.",
+     "phd": "An acute hypoxic exposure to a P_IO₂ of about 95 mmHg in an unacclimatised adult with a normal HVR."
+    },
+    "ask": "What does her arterial carbon dioxide and her blood pH do on that first day?",
+    "hypotheses": [
+     {
+      "id": "co2up",
+      "text": "Carbon dioxide rises and the blood turns acid, because she cannot get enough air",
+      "reconcile": "It is the other way round. There is plenty of air to move; what is missing is oxygen. Breathing harder clears carbon dioxide faster than the body makes it, so the carbon dioxide falls and the blood turns alkaline."
+     },
+     {
+      "id": "co2down",
+      "text": "Carbon dioxide falls and the blood turns alkaline",
+      "reconcile": "Correct. The low oxygen drives her to breathe more, and the extra breathing washes out carbon dioxide: the arterial carbon dioxide falls below 40 mmHg and the pH rises above 7.40. That alkalosis is also the brake that limits how much she can breathe on the first day."
+     },
+     {
+      "id": "same",
+      "text": "Both stay normal: only the oxygen changes",
+      "reconcile": "Ventilation is a single pump for both gases. Raising it to help the oxygen inevitably lowers the carbon dioxide, so the pH cannot stay put."
+     },
+     {
+      "id": "acid",
+      "text": "The blood turns acid from lactic acid, because the tissues are short of oxygen",
+      "reconcile": "At rest at 3400 m oxygen delivery is still enough for the tissues, so no lactate accumulates. Lactic acidosis at altitude belongs to hard exercise, not to sitting in a taxi."
+     }
+    ],
+    "correct": "co2down",
+    "watch": [
+     "paco21",
+     "ph1",
+     "sat1"
+    ],
+    "expect": {
+     "paco21": "down",
+     "ph1": "up",
+     "sat1": "down"
+    },
+    "deeper": "The acute hypoxic ventilatory response is mediated by the carotid bodies and is restrained by the hypocapnic alkalosis it creates: this is why day-1 ventilation at 3400 m rises by only about 10–15% although the hypoxic stimulus is large. Over the next days renal bicarbonate excretion lowers the pH towards normal and carotid-body sensitivity rises, and ventilation climbs further. Measured values at 3400–4300 m give a day-1 P_aCO₂ of 32–35 mmHg and a pH of 7.45–7.48.",
+    "sources": [
+     "west11",
+     "guyton14",
+     "boron3"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "altitude-blunted",
+    "scenario": "blunted",
+    "title": "Two climbers, one mountain",
+    "background": [
+     "air",
+     "weeks"
+    ],
+    "setting": {
+     "ms": "Two friends arrive together at a hut 4300 m up. One is panting; the other says he feels fine and his breathing is hardly different from home. By the evening the quiet one has the worse headache and a blue tinge to his lips.",
+     "hs": "Two adults arrive at 4300 m together. One has a brisk hypoxic ventilatory response; the other's is about 30% of normal, so his resting ventilation is barely above his sea-level value.",
+     "college": "At 4300 m, compare an adult with a normal hypoxic ventilatory response with one whose HVR is 30% of normal. Both have healthy lungs.",
+     "phd": "The chemoreflex gain varies several-fold between healthy people, and a low HVR is associated with poor acclimatisation and more acute mountain sickness."
+    },
+    "ask": "Whose blood carries more oxygen, and why?",
+    "hypotheses": [
+     {
+      "id": "quiet",
+      "text": "The one who is not panting: he is calm, so his body needs less",
+      "reconcile": "Resting oxygen demand is the same for both. Not breathing harder does not lower the need; it only lowers the supply."
+     },
+     {
+      "id": "panting",
+      "text": "The one who is panting: his extra breathing raises the oxygen in his air sacs",
+      "reconcile": "Correct. The only way the body can raise its own alveolar oxygen at a fixed altitude is to clear more carbon dioxide out of the air sacs and leave more room for oxygen. The blunted responder's carbon dioxide stays near 37 mmHg, so his alveolar and arterial oxygen stay low and his saturation sits around 72%."
+     },
+     {
+      "id": "same",
+      "text": "The same: the altitude sets the oxygen, not the breathing",
+      "reconcile": "The altitude sets the inspired oxygen, but the alveolar oxygen depends on the carbon dioxide too, and that is set by breathing. Watch the saturation move when the response is turned down."
+     }
+    ],
+    "correct": "panting",
+    "watch": [
+     "sat1",
+     "pao21",
+     "ve1"
+    ],
+    "expect": {
+     "sat1": "down",
+     "pao21": "down",
+     "ve1": "up"
+    },
+    "deeper": "The hypoxic ventilatory response varies several-fold among healthy people and is low in some elite endurance athletes, in whom a blunted response plus a high workload is a recognised route to altitude illness. A low HVR gives a higher P_aCO₂, a lower P_AO₂ by the alveolar gas equation, and a saturation several points lower at the same altitude; it predicts poorer performance and more acute mountain sickness. Measuring it is not routine, but a resting saturation much lower than companions' at the same altitude is the clinical clue.",
+    "sources": [
+     "west11",
+     "guyton14",
+     "boron3"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "altitude-three-weeks",
+    "scenario": "trek",
+    "title": "Three weeks on the mountain",
+    "background": [
+     "weeks",
+     "compare"
+    ],
+    "setting": {
+     "ms": "A trekker walks up to 5000 m over ten days and then stays three weeks. Her saturation on the first night at the top is in the mid-70s. She wants to know whether her body will ever get it back to normal.",
+     "hs": "A trekker reaches 5000 m over ten days and stays for three weeks in all. Consider her saturation and the amount of oxygen each litre of her blood carries at the end.",
+     "college": "A staged ascent to 5000 m with three weeks of residence: follow saturation, haemoglobin and arterial oxygen content to day 21.",
+     "phd": "At 5000 m the steady state after three weeks has a lower P_aCO₂, a lower bicarbonate and a raised haemoglobin concentration; the quantity that recovers most is the arterial oxygen content, not the saturation."
+    },
+    "ask": "What has three weeks of acclimatisation done for the oxygen her blood carries?",
+    "hypotheses": [
+     {
+      "id": "sat-normal",
+      "text": "Her saturation comes back to a normal 97%, as the body adapts fully",
+      "reconcile": "Acclimatisation cannot put oxygen back into the air. The saturation rises by a few points as she breathes more, but at 5000 m it stays well below sea-level values, for as long as she stays."
+     },
+     {
+      "id": "content",
+      "text": "The saturation rises only a little, but each litre of blood carries far more oxygen, because there is more haemoglobin in it",
+      "reconcile": "Correct. Two things change: breathing raises the saturation by a few points, and the haemoglobin concentration rises — first because plasma volume contracts, then because the marrow makes more cells. The content is the product of the two, so it recovers much more than the saturation alone."
+     },
+     {
+      "id": "nothing",
+      "text": "Nothing much changes after the first few days",
+      "reconcile": "The first days are the ventilatory and renal response; the marrow's answer is still arriving at three weeks. Watch the haemoglobin and the oxygen content readouts over the run."
+     }
+    ],
+    "correct": "content",
+    "watch": [
+     "sat21",
+     "hb21",
+     "cao221"
+    ],
+    "expect": {
+     "sat21": "down",
+     "hb21": "up",
+     "cao221": "down"
+    },
+    "deeper": "Arterial oxygen content is Hb × 1.34 × SaO₂. At 5000 m after three weeks the saturation is still some twenty points below sea level, but haemoglobin is 10–15% higher (plasma volume contraction in the first days, red cell mass over weeks), so the content deficit is far smaller than the saturation deficit — and it is content, with cardiac output, that sets oxygen delivery. The readouts compare both with sea level, so the ▼ on content is smaller than the ▼ on saturation. Iron supply limits the red-cell part of the response in real expeditions.",
+    "sources": [
+     "west11",
+     "guyton14",
+     "boron3"
+    ],
+    "leadsTo": []
+   }
+  ],
+  "alter": {
+   "title": "Your climb",
+   "healthy": {
+    "ms": "Sea level, nothing changed yet. Set a height, a way up or the strength of the body's own response, and the changes will appear here with the sections they reach.",
+    "hs": "Sea level with a normal hypoxic drive: nothing changed. Any change you make is listed here with the sections it reaches.",
+    "college": "The reference run is sea level with a normal hypoxic ventilatory response. Once anything is changed, the dashed traces and ▲/▼ readouts compare your run with it.",
+    "phd": "The reference run is 0 m with HVR = 100%, P_aCO₂ 40 mmHg, pH 7.40 and HCO₃⁻ 24 mmol/L held for 21 days."
+   },
+   "notes": {
+    "height": {
+     "ms": "At {alt} m the air holds {pio2} mmHg of oxygen instead of {pio2sl}, so when you get up there the blood is only {sat1}% full.",
+     "hs": "At {alt} m the inspired oxygen pressure is {pio2} mmHg (sea level {pio2sl}), which leaves an arterial P_O₂ of {pao21} mmHg and a saturation of {sat1}% on arrival at the top.",
+     "college": "P_B {pb} mmHg at {alt} m gives P_IO₂ {pio2} mmHg; on arrival P_aCO₂ is {paco21} mmHg, P_aO₂ {pao21} mmHg and SaO₂ {sat1}%.",
+     "phd": "P_B {pb} mmHg (ICAO standard atmosphere), P_IO₂ {pio2} mmHg: on arrival P_aCO₂ {paco21}, P_aO₂ {pao21}, pH {ph1}, SaO₂ {sat1}%."
+    },
+    "ascent": {
+     "ms": "Taking {up} to get up means the body meets the thin air a bit at a time, so it is further on by the time it arrives.",
+     "hs": "An ascent over {up} spreads the hypoxic stimulus out, so some of the acclimatisation is already done on arrival: the saturation on the first night at the top is higher than it would be flying straight up.",
+     "college": "The ascent profile ({up}) changes the trajectory, not the end point: bicarbonate is already falling by the time the sleeping altitude is reached, so the first night's saturation and the sickness risk are both better.",
+     "phd": "The ascent is a linear ramp of altitude over {up}; the steady-state end point at three weeks is unchanged, which is the model's point."
+    },
+    "hvr": {
+     "ms": "The body's own answer to thin air is set to {hvr}%, so the breathing {hvrdir}: the saturation on arrival is {sat1}%.",
+     "hs": "A hypoxic ventilatory response of {hvr}% {hvrdir2}: ventilation reaches {ve1} L/min on arrival and the saturation {sat1}%.",
+     "college": "HVR {hvr}% of normal: on arrival ventilation {ve1} L/min, P_aCO₂ {paco21} mmHg and SaO₂ {sat1}%. A low response is the commonest reason a fit person does badly at altitude.",
+     "phd": "The gain on the desaturation term is scaled by {hvr}%: the fixed point moves to V̇E {ve1} L/min, P_aCO₂ {paco21} mmHg, SaO₂ {sat1}% on arrival."
+    },
+    "descend": {
+     "ms": "Going down on day {down} is the one treatment that always works: the oxygen comes straight back.",
+     "hs": "Descent on day {down} removes the stimulus at once: the saturation returns within minutes, while the bicarbonate and the extra red cells take days and weeks to unwind.",
+     "college": "Descent on day {down}: SaO₂ recovers immediately, but the low bicarbonate persists for days (a mild metabolic acidosis on return) and the raised red cell mass for weeks.",
+     "phd": "Descent is modelled as a one-day ramp back to sea level; bicarbonate returns on its three-day time constant and the red cell mass on a 60-day one, so a brief post-descent acidosis appears."
+    },
+    "weeks": {
+     "ms": "Three weeks in, the breathing has settled at {ve21} L/min, the blood carries {hb21} g/L of haemoglobin, and the saturation has climbed from {sat1}% on arrival to {sat21}%.",
+     "hs": "By day 21 ventilation is {ve21} L/min, bicarbonate {hco321} mmol/L, haemoglobin {hb21} g/L, and the saturation has risen from {sat1}% on arrival to {sat21}%.",
+     "college": "At day 21: V̇E {ve21} L/min, P_aCO₂ {paco221} mmHg, pH {ph21}, HCO₃⁻ {hco321} mmol/L, Hb {hb21} g/L, SaO₂ {sat21}% and an arterial oxygen content of {cao221} mL/L (sea level {cao2sl}).",
+     "phd": "Day 21: V̇E {ve21}, P_aCO₂ {paco221}, pH {ph21}, HCO₃⁻ {hco321}, Hb {hb21}, SaO₂ {sat21}%, CaO₂ {cao221} mL/L. The content, not the saturation, is what acclimatisation defends."
+    },
+    "epo": {
+     "ms": "The red-cell hormone peaked at {epomax} units, about {epoday} into the stay, then faded as the blood caught up.",
+     "hs": "Erythropoietin peaked at {epomax} mU/mL on {epoday}, then fell back as the arterial oxygen content recovered: the signal switches itself off.",
+     "college": "EPO peaked at {epomax} mU/mL on {epoday} and declined as CaO₂ rose, the negative feedback that makes the response self-limiting.",
+     "phd": "EPO follows the CaO₂ deficit with a 12 h lag, so its peak at {epoday} and decline to {epo21} mU/mL by day 21 are produced by the feedback, not by an imposed decay."
+    },
+    "risk": {
+     "ms": "Going up this fast to this height, altitude sickness is {risk}. The old advice holds: above 3000 m, climb no more than 500 m a day to sleep, and take a rest day every few days.",
+     "hs": "At this sleeping altitude and rate of ascent the risk of acute mountain sickness is {risk}. Above 3000 m the usual advice is to raise the sleeping altitude by no more than 500 m a day, with a rest day every 3–4 days.",
+     "college": "Risk of acute mountain sickness: {risk}, from the sleeping altitude and the rate of ascent (Wilderness Medical Society practice guidelines). This page scores the risk by rule; it does not model the illness.",
+     "phd": "The risk shown is a rule on sleeping altitude and mean ascent rate, in the shape of the Wilderness Medical Society risk categories; acetazolamide prophylaxis, the illness itself and its severe forms are not modelled."
+    }
+   },
+   "scenarios": [
+    {
+     "id": "ski",
+     "starter": true,
+     "group": "Going up",
+     "name": "A week in a ski resort (2500 m)",
+     "params": {
+      "alt": 2500
+     },
+     "ms": "Flying to a mountain village at 2500 m for a holiday. The first night feels breathless and the sleep is poor, but by the third day most people feel fine.",
+     "hs": "A flight to 2500 m with no gradual ascent: the saturation falls to the low 90s, breathing rises a little, and most of the acclimatisation is done within three days.",
+     "college": "2500 m, immediate ascent: SaO₂ about 90–92% on day 1, a small rise in ventilation and a modest fall in bicarbonate. Mild acute mountain sickness is common at this height but usually settles.",
+     "phd": "2500 m: P_IO₂ about 108 mmHg. The arterial point sits at the top of the dissociation curve, so content falls little and the ventilatory response is small."
+    },
+    {
+     "id": "fly-high",
+     "group": "Going up",
+     "name": "Flying straight to 3400 m",
+     "params": {
+      "alt": 3400
+     },
+     "carry": [
+      {
+       "page": "lungs",
+       "scenario": "acclimatised",
+       "ms": "the lungs after a week up high",
+       "college": "the acclimatised chemoreflex and blood gases"
+      }
+     ],
+     "ms": "Landing at an airport 3400 m up, straight from sea level. The first day is the hardest: a headache, a pounding heart and no appetite. It gets much better over the week.",
+     "hs": "A flight to a city at 3400 m with no staged ascent: the sharpest hypoxic stimulus of the common travel scenarios. By the usual rules the risk of acute mountain sickness is moderate (high for anyone who has had it before), and worst on the first two days.",
+     "college": "3400 m, no acclimatisation: SaO₂ in the mid-80s on day 1, a respiratory alkalosis, and the renal response over the following days lowering P_aCO₂ further and taking the saturation a point or so higher.",
+     "phd": "3400 m with an immediate ascent crosses the guidelines' first threshold: a sleeping altitude above 2800 m reached in one day is moderate risk in the Wilderness Medical Society categories, and high risk with a history of acute mountain sickness or above 3500 m."
+    },
+    {
+     "id": "trek",
+     "starter": true,
+     "group": "Going up",
+     "name": "Trekking to 5000 m over ten days",
+     "params": {
+      "alt": 5000,
+      "up": 10
+     },
+     "carry": [
+      {
+       "page": "lungs",
+       "scenario": "acclimatised",
+       "ms": "the lungs after a week up high",
+       "college": "the acclimatised chemoreflex and blood gases"
+      }
+     ],
+     "ms": "Walking up to 5000 m over ten days, the way trekkers do. Going slowly gives the body time: by the time the air is at its thinnest, the breathing and the kidneys have already answered.",
+     "hs": "A staged ascent to 5000 m over ten days. Compare the first night at the top with the same altitude reached in a day: the saturation is a couple of points higher and the risk of sickness much lower.",
+     "college": "5000 m over ten days: the bicarbonate falls as the altitude rises, so the ventilatory response is largely in place on arrival. The end point at three weeks is the same as a rapid ascent; the journey is not.",
+     "phd": "A ten-day linear ramp to 5000 m. The model's steady state is altitude-determined, so the profile changes only the trajectory — which is exactly the clinical point about ascent rate."
+    },
+    {
+     "id": "everest-bc",
+     "starter": true,
+     "group": "Going up",
+     "name": "Straight to Everest base camp (5300 m)",
+     "params": {
+      "alt": 5300,
+      "up": 1
+     },
+     "carry": [
+      {
+       "page": "lungs",
+       "scenario": "everest",
+       "ms": "the lungs at the summit of Everest",
+       "college": "the summit: extreme hypoxia and hypocapnia"
+      }
+     ],
+     "ms": "Getting to 5300 m in a day, as a helicopter flight would. This is far too fast: the oxygen in the blood drops a long way, and the body has three weeks of catching up to do.",
+     "hs": "5300 m reached in a day. The saturation falls into the 70s, the alkalosis is marked, and acclimatisation over three weeks recovers only part of it.",
+     "college": "5300 m with no staged ascent: SaO₂ near 70% on day 1 and the mid-70s by three weeks, with P_aCO₂ falling below 30 mmHg and bicarbonate to about 18 mmol/L.",
+     "phd": "At 5300 m the arterial point is well onto the steep part of the curve, so the ventilatory gain buys a large change in saturation; this is where the model's lack of exercise, sleep and pulmonary vascular responses starts to matter."
+    },
+    {
+     "id": "blunted",
+     "group": "A weak response, and the cure",
+     "name": "A blunted response at 4300 m",
+     "params": {
+      "alt": 4300,
+      "hvr": 30
+     },
+     "ms": "Two people fly to the same mountain. One breathes hard straight away; the other's body hardly answers. The second one's blood carries much less oxygen, and feels much worse, at exactly the same height.",
+     "hs": "4300 m with a hypoxic ventilatory response at 30% of normal: ventilation barely rises, P_aCO₂ stays near normal, and the saturation is far lower than in someone who responds well.",
+     "college": "A low HVR at 4300 m: ventilation rises little, so P_AO₂ stays low and SaO₂ sits around 70%. A low hypoxic response predicts poor acclimatisation and more acute mountain sickness.",
+     "phd": "Scaling the hypoxic gain to 0.3 moves the chemoreflex fixed point: P_aCO₂ stays near 37 mmHg and SaO₂ near 72% on day 1, a difference of some eight points from a normal response at the same altitude."
+    },
+    {
+     "id": "descend",
+     "group": "A weak response, and the cure",
+     "name": "Up to 4300 m, down on day three",
+     "params": {
+      "alt": 4300,
+      "down": 3
+     },
+     "ms": "Going high, then coming down after three days because of a bad headache. The oxygen comes back at once, but the changes the kidneys made take days to fade.",
+     "hs": "4300 m for three days, then descent to sea level. The saturation recovers at once; the low bicarbonate leaves a mild acidosis for a few days afterwards.",
+     "college": "Three days at 4300 m with descent: SaO₂ and P_aCO₂ normalise within hours, while bicarbonate takes days to return, leaving a transient metabolic acidosis — the mirror image of the compensation.",
+     "phd": "Descent is the only certain treatment for altitude illness. The model's one-day descent ramp shows the asymmetry of the time constants: minutes for the gas exchange, days for the kidney, weeks for the marrow."
+    }
+   ]
+  }
+ },
+ "organ-glossary": {
+  "barometric pressure": {
+   "def": "The weight of the whole column of air above you, pressing down. It falls with height: about 760 mmHg at sea level and 380 mmHg at 5500 m.",
+   "match": [
+    "barometric pressure",
+    "barometric"
+   ]
+  },
+  "partial pressure": {
+   "def": "The share of the total gas pressure that belongs to one gas. Oxygen is 20.9% of air at every altitude, so its partial pressure falls as the total pressure falls.",
+   "match": [
+    "partial pressure",
+    "partial pressures"
+   ]
+  },
+  "alveolar gas equation": {
+   "def": "The sum that gives the oxygen pressure in the air sacs: the inspired oxygen pressure less the carbon dioxide pressure divided by the respiratory exchange ratio.",
+   "match": [
+    "alveolar gas equation"
+   ]
+  },
+  "hypoxic ventilatory response": {
+   "def": "How much harder a person breathes when the oxygen in the blood falls. It is set by the carotid bodies, varies several-fold between healthy people, and rises over days at altitude.",
+   "match": [
+    "hypoxic ventilatory response",
+    "hypoxic drive",
+    "HVR"
+   ]
+  },
+  "ventilatory acclimatisation": {
+   "def": "The further rise in breathing over the first days at altitude, as the kidneys clear the bicarbonate that the alkalosis of hyperventilation had raised, and the carotid bodies become more sensitive.",
+   "match": [
+    "ventilatory acclimatisation"
+   ]
+  },
+  "respiratory alkalosis": {
+   "def": "Blood that is too alkaline because breathing has cleared too much carbon dioxide. It is the price of breathing hard at altitude, and the brake on breathing harder still.",
+   "match": [
+    "respiratory alkalosis",
+    "hypocapnic alkalosis"
+   ]
+  },
+  "bicarbonate": {
+   "def": "The blood's main buffer, HCO₃⁻. The kidneys let it go over days at altitude, which brings the pH back towards normal and frees the breathing to rise further.",
+   "match": [
+    "bicarbonate",
+    "HCO₃⁻"
+   ]
+  },
+  "erythropoietin": {
+   "def": "The hormone the kidneys release when oxygen is low. It tells the marrow to make more red cells, and it switches itself off as the blood's oxygen content recovers.",
+   "match": [
+    "erythropoietin",
+    "EPO"
+   ]
+  },
+  "haematocrit": {
+   "def": "The share of blood volume that is red cells, about 45% at sea level. It rises at altitude, first because plasma is lost and then because new cells are made.",
+   "match": [
+    "haematocrit"
+   ]
+  },
+  "oxygen content": {
+   "def": "How much oxygen a litre of blood actually carries: the haemoglobin concentration times its saturation (times 1.34). It is what acclimatisation defends, more than the saturation itself.",
+   "match": [
+    "oxygen content",
+    "arterial oxygen content"
+   ]
+  },
+  "oxygen saturation": {
+   "def": "The share of haemoglobin's oxygen-carrying sites that are full, about 97% at sea level. Below about 90% the dissociation curve turns steep, so it falls fast with height.",
+   "match": [
+    "oxygen saturation",
+    "saturation"
+   ]
+  },
+  "dissociation curve": {
+   "def": "The S-shaped relation between the oxygen pressure in the blood and how full haemoglobin is. Its flat top is what makes moderate altitude tolerable.",
+   "match": [
+    "dissociation curve",
+    "oxygen dissociation curve"
+   ]
+  },
+  "acute mountain sickness": {
+   "def": "Headache with nausea, tiredness or poor sleep in the first day or two after going up too fast. It settles with rest, and always with going down.",
+   "match": [
+    "acute mountain sickness",
+    "altitude sickness"
+   ]
+  },
+  "plasma volume": {
+   "def": "The liquid part of the blood. It contracts by 5–10% in the first days at altitude, which concentrates the red cells already there before any new ones are made.",
+   "match": [
+    "plasma volume"
+   ]
+  },
+  "carotid bodies": {
+   "def": "Two specks of tissue beside the carotid arteries in the neck that sense low oxygen in the blood and drive the breathing.",
+   "match": [
+    "carotid bodies",
+    "carotid body"
+   ]
+  }
+ }
+}

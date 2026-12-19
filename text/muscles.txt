@@ -1,0 +1,1317 @@
+# The muscles
+
+> More than 600 skeletal muscles, a third to two-fifths of your weight, turn chemical energy into force. Zoom from a whole muscle to one sarcomere, follow calcium into a fibre and watch myosin heads pull, recruit 120 motor units from a whisper to all-out, and run until the glycogen runs out.
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/muscles.html · Data: https://drtomforce.github.io/HumanPhysiology/data/muscles.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** While you sleep your muscles rest and repair. They use very little energy and very little blood. In dream sleep almost all of them go completely floppy, so you don’t act out your dreams. Only your breathing muscles and the muscles that move your eyes keep working.
+
+**High school:** At night skeletal muscle gets only about 0.8 L of blood a minute and uses about 45 mL of oxygen. In REM sleep the brainstem switches off nearly every skeletal muscle (REM atonia); the diaphragm and the eye muscles are spared. Growth hormone, released in deep sleep, helps the repair of the small amounts of damage done during the day.
+
+**College:** Resting muscle accounts for about a fifth of the body’s resting energy use, a share that falls a little in sleep. REM atonia comes from glycinergic and GABAergic inhibition of motor neurons driven from the sublaterodorsal nucleus. Overnight, without food, muscle protein breakdown slightly exceeds synthesis; glycogen in muscle hardly falls, because muscle lacks glucose-6-phosphatase and can’t give its glucose to the blood.
+
+**PhD / MD:** Muscle clocks (BMAL1, CLOCK) gate glucose uptake, mitochondrial function and protein turnover across the day; muscle-specific Bmal1 deletion impairs insulin-stimulated glucose uptake. Failure of REM atonia (REM sleep behaviour disorder) is a prodrome of α-synucleinopathies. Pre-sleep casein is digested overnight and raises overnight muscle protein synthesis after evening resistance exercise (Res et al. 2012).
+
+### Rest
+
+**Middle school:** Even sitting still, some muscles are quietly working: keeping your head up, your back straight and your balance steady. Muscles also store sugar, called glycogen, ready for action, and they make heat that keeps you warm.
+
+**High school:** Postural muscles fire a few motor units all the time, at low rates. At rest, muscle burns mostly fat and gets about 1 L of blood a minute, a fifth of what the heart pumps. It holds about 400–500 g of glycogen. Muscle is the body’s biggest store of protein, too, and its heat production rises when you shiver.
+
+**College:** Resting skeletal muscle uses ~60 mL O₂/min with an arteriovenous O₂ difference of ~60 mL/L, so its blood flow is ~1 L/min (~20% of cardiac output). Most of its fuel at rest is fatty acids. It holds ~15 g of glycogen per kg (~420 g in 28 kg of muscle) and ~20 mmol/kg of phosphocreatine, but only ~6 mmol/kg of ATP, enough for a couple of seconds of hard work.
+
+**PhD / MD:** Resting muscle metabolic rate is ~13 kcal/kg/day (Wang et al. 2010), low per kilogram but large in total. Postural tone is a mixture of low-rate firing in low-threshold units and passive stiffness from titin and connective tissue. Skeletal muscle also secretes myokines (IL-6, irisin and others), and acts as an amino-acid reservoir for gluconeogenesis during fasting.
+
+### Meal
+
+**Middle school:** After a meal your muscles soak up sugar from your blood, helped by insulin, and store it as glycogen for later. Protein from food gives them the building blocks to repair and grow.
+
+**High school:** Insulin moves GLUT4 glucose transporters to the surface of muscle fibres, so they take sugar from the blood. Muscle takes up most of the glucose that insulin clears after a meal. Amino acids, especially leucine, switch on muscle protein building.
+
+**College:** In a hyperinsulinaemic clamp, skeletal muscle accounts for ~70–80% of insulin-stimulated glucose disposal (DeFronzo et al. 1981). Insulin signals through IRS-1, PI3K and Akt to AS160, releasing GLUT4 vesicles to the sarcolemma and T-tubules. Glycogen synthase is activated and most of the glucose is stored. Leucine activates mTORC1; ~20–25 g of high-quality protein maximally stimulates synthesis in young adults.
+
+**PhD / MD:** Muscle insulin resistance, from intramyocellular diacylglycerol activating PKCθ and impairing IRS-1 (Samuel & Shulman 2012), is an early defect in type 2 diabetes. Synthesis peaks 45–90 min after protein and then falls back to baseline despite raised amino acids, the ‘muscle full’ effect (Atherton et al. 2010). The pancreas page models whole-body glucose disposal with a minimal model in which this uptake is the insulin-dependent term.
+
+### Exercise
+
+**Middle school:** On the evening run your leg muscles work hard. They need about 30 times more oxygen than at rest, so the heart sends them most of its blood. They burn sugar and fat, get warm, and after a hard effort they may burn a little. Training makes them better at it.
+
+**High school:** On a jog at about 7.5 km/h the working muscles use around 1.7 L of oxygen a minute and receive about 11 L of blood a minute, most of the heart’s output. About two-thirds of the energy comes from carbohydrate (muscle glycogen and blood glucose) and a third from fat. Lactate rises a little above its resting level of about 1 mmol/L.
+
+**College:** At ~67% of VO₂max (2.0 L/min), leg blood flow rises ~10-fold through metabolic and flow-mediated dilation, and oxygen extraction widens to ~150 mL/L. Carbohydrate supplies ~60–65% of the energy (the crossover concept), and leg glycogen falls by about a third in an hour. Contraction moves GLUT4 to the membrane without insulin, through AMPK and Ca²⁺/calmodulin signalling.
+
+**PhD / MD:** Exercise hyperaemia combines functional sympatholysis, K⁺, adenosine, NO, ATP released from red cells and the muscle pump; the relative roles are still debated. Above the critical power VO₂ and lactate never settle (Poole & Jones 2012). Fatigue in prolonged exercise tracks glycogen depletion within fibres (Bergström et al. 1967), and glycogen localised near the SR supports Ca²⁺ release (Ørtenblad et al. 2013).
+
+## From a whole muscle to one sarcomere
+
+**Middle school:** A muscle is a bundle of bundles. Inside it are long cells called muscle fibres, and inside each fibre are thin threads packed with tiny repeating units called sarcomeres. When the muscle works, every sarcomere gets a little shorter at the same time. Tap any part to learn about it.
+
+**High school:** A muscle is wrapped in connective tissue and joined to bone by tendons. Inside are bundles called fascicles, each holding many muscle fibres. A fibre is one long cell with many nuclei, filled with myofibrils. Each myofibril is a chain of sarcomeres, where thick filaments of myosin and thin filaments of actin overlap. Contraction is the filaments sliding past each other.
+
+**College:** Connective tissue wraps every level: epimysium around the muscle, perimysium around fascicles and endomysium around each fibre, all merging into the tendon. A fibre is a syncytium, 10–100 µm across and up to many centimetres long, with peripheral nuclei, satellite cells under its basal lamina, and a T-tubule and SR network that reaches every myofibril. The sarcomere (Z-line to Z-line, ~2–3 µm) shortens by filament sliding; the A band stays the same width while the I band and H zone narrow.
+
+**PhD / MD:** Filament lengths set the length–tension relation: in humans thick filaments are ~1.6 µm and thin filaments ~1.27 µm (Walker & Schrodt 1974), giving an optimum near 2.6–2.8 µm, longer than the frog’s 2.0–2.2 µm. Titin (~3.8 MDa) spans half a sarcomere and sets passive tension; nebulin rules thin-filament length. Muscle architecture (pennation angle, fibre length, physiological cross-sectional area) matters as much as fibre properties for force and speed (Lieber & Fridén 2000).
+
+### Now
+
+**Middle school:** The figure follows the body’s day: relaxed in sleep, holding posture at rest, and squeezing with every stride in the run.
+
+**College:** The sarcomere animates with the phase of the day (one stride ~1.4 times a second in the run). Readouts follow the body’s hour: blood flow by the Fick principle from muscle O₂ use, glycogen from the run model and its refilling afterwards.
+
+### Hint
+
+**Middle school:** Tap or hover over a part of the muscle, the fascicle, the fibre or the sarcomere.
+
+## Calcium, cross-bridges and sliding filaments
+
+**Middle school:** A nerve signal runs over the muscle fibre and dives into it through tiny tubes. That makes a store inside the fibre release calcium. Calcium is the ‘go’ signal: it uncovers grip points on the actin threads, and little myosin heads grab them and pull, again and again, using ATP for each pull. When the signals stop, pumps put the calcium away and the muscle relaxes.
+
+**High school:** The action potential runs down the T-tubules. Voltage sensors there (DHPRs) open calcium channels (RyR1) in the sarcoplasmic reticulum. Calcium binds troponin, which shifts tropomyosin off the myosin-binding sites on actin. Myosin heads then bind, pull (the power stroke), and let go when a new ATP binds. SERCA pumps use ATP to return calcium to the store. Without ATP the heads can’t let go: that is rigor mortis.
+
+**College:** In skeletal muscle, DHPR (Cav1.1) is a voltage sensor mechanically coupled to RyR1, so Ca²⁺ entry from outside is not needed. Free Ca²⁺ rises from ~0.05 µM to a brief peak of ~10–20 µM in a fast fibre (~10 µM in a slow one) within milliseconds; troponin C’s regulatory sites switch the thin filament on (pCa₅₀ ≈ 6). The cross-bridge cycle (Lymn & Taylor 1971) runs below: binding, Pi release and the power stroke, ADP release, then ATP binding and detachment. Below the cycle, the length–tension and force–velocity relations follow from the same filaments.
+
+**PhD / MD:** The model: Ca²⁺ released at each action potential and pumped back by SERCA (Hill 2, K 0.35 µM); troponin activation with Hill 3, K 0.8 µM; a four-state scheme D → A1 → A2 → R → D with rates 40·θ, 30, 50 and 150/s (ATP-dependent), played 20× slower in the figure; its Ca²⁺ is a smoothed average that peaks near 1.5 µM, below the brief peaks measured with fast dyes (Baylor & Hollingworth 2003). Force is the strongly bound share, scaled to a fused tetanus. Charge movement (Schneider & Chandler 1973) and the tetrad arrangement of DHPRs over alternate RyR1s (Block et al. 1988) underpin the mechanical coupling.
+
+### Hint
+
+**Middle school:** Tap or hover over a part: the T-tubule, the calcium store, its channels and pumps, troponin, tropomyosin or a myosin head.
+
+## Recruiting motor units: from a whisper to all-out
+
+**Middle school:** Each nerve cell in your spinal cord controls its own group of muscle fibres: a motor unit. To lift a pencil, your brain switches on just a few small units. To lift something heavy, it adds bigger and bigger ones and makes them all fire faster. Slide the effort and watch them join in.
+
+**High school:** A motor unit is one motor neuron and all the fibres it supplies, from a few in an eye muscle to over a thousand in a thigh muscle. Units are recruited in order of size: small, slow, tireless units first, large, fast, fatiguing ones last (Henneman’s size principle). Force rises both by recruiting more units and by firing each one faster (rate coding), so its twitches merge into a smooth tetanus.
+
+**College:** The pool below has 120 units whose recruitment thresholds span 30-fold and twitch forces 100-fold, with contraction times from 90 ms (slow) to 30 ms (fast), all recruited by 80% of maximal effort, then firing faster up to 30–50 Hz (after Fuglevand et al. 1993). Each impulse must also cross the neuromuscular junction: acetylcholine opens receptors on the end plate, and the end-plate potential is normally 3–4 times what is needed to fire the fibre.
+
+**PhD / MD:** Units are typed by fibre: type I by ~46% of the force, IIa ~34%, IIx ~20%, close to vastus lateralis fibre areas (~50 : 35 : 15), with type II fibres a little stronger per area. Each junction has a safety factor of 3.5 × receptor share × release share (× 1.5 on neostigmine), spread ±20% between junctions; transmitter ready for release runs down by 0.3% per impulse and refills with τ ≈ 5 s, so firing fails when the safety factor nears 1, as in myasthenia gravis, where anti-AChR antibodies cut receptor numbers (Patrick & Lindstrom 1973; Drachman 1994).
+
+### Tet note
+
+**Middle school:** At low rates each twitch is separate. Faster, they pile up. Slow units fuse into a smooth pull at about 20–30 a second; fast units need 60 or more.
+
+**College:** Twitches summate because each lasts longer than the interval between impulses. The fusion frequency is set by the contraction time: ~20–30 Hz for a 90 ms slow unit, ~60–80 Hz for a 30 ms fast one. Fused tetanic force is ~4× the twitch here, as in human units.
+
+### Hint
+
+**Middle school:** Tap or hover over a part of the nerve ending or the end plate.
+
+## Fuel, fatigue and training
+
+**Middle school:** Muscles only store enough ATP for a couple of seconds, so they keep remaking it. Fast systems give a quick burst; slow systems that use oxygen keep you going for hours. On a long run your muscles burn their stored sugar (glycogen) and fat. If the glycogen runs out, your legs feel like lead: runners call it hitting the wall.
+
+**High school:** ATP is remade three ways: phosphocreatine (instant, lasts ~10 s of sprinting), glycolysis (fast, makes lactate) and oxidation in mitochondria (slow to start, lasts for hours). The faster you run, the more carbohydrate you burn compared with fat. Leg glycogen lasts about 2–3 hours at marathon pace; drinking carbohydrate and carbohydrate loading make it last longer. Training adds mitochondria and capillaries.
+
+**College:** The run model works minute by minute: O₂ cost from the ACSM running equation, VO₂max 43 mL/kg/min (untrained), a carbohydrate share that rises with intensity, fat oxidation capped near 0.5–0.7 g/min, blood glucose from the liver and drinks, and the rest from leg glycogen. Lactate starts rising at the lactate threshold (~60% VO₂max untrained, ~72% trained) and runs away above the critical speed. Change the pace, the distance, the drinks and the training.
+
+**PhD / MD:** Calibration: 7.5 km/h ≈ 2.0 L/min (67% VO₂max), HR ~150, ~36% fat, leg glycogen down ~32% in an hour; a trained runner at 10.5 km/h (78% VO₂max) without carbohydrate hits the wall near 28 km, and finishes with 60 g/h and loading (Bergström et al. 1967; Coyle et al. 1986; Jeukendrup 2004). Hepatic output is 0.3–0.45 g/min until ~90 g of liver glycogen is gone, then gluconeogenesis only. PCr kinetics: on-transient τ ≈ 30 s untrained (≈ 18 s trained).
+
+### Doms note
+
+**Middle school:** Soreness peaks a day or two after a run, especially an unaccustomed downhill one, then fades. The next time it is much milder.
+
+**College:** Delayed-onset muscle soreness follows eccentric work: soreness peaks at 24–72 h, strength dips at once and recovers over days, and creatine kinase rises. One bout protects against the next for weeks (the repeated-bout effect, here a 45% smaller response in trained muscle).
+
+### Hint
+
+**Middle school:** Change the run and see how the muscles fuel it.
+
+## Through the lens of every body system
+
+**Middle school:** Muscles move you, but they also warm you, store fuel, pump blood back to the heart and even send messages to other organs. Here is how they work with every system.
+
+**College:** How skeletal muscle serves, and depends on, each of the body’s systems.
+
+## Parts
+
+### Muscle belly
+
+**Middle school:** The fleshy middle of a muscle, the part that bulges when it works. It gets shorter and fatter when it pulls, because muscle keeps the same volume.
+
+**High school:** The belly is where the fibres are. As they shorten, the belly gets thicker (muscle volume stays about the same) and pulls on the tendons at each end. A muscle can only pull, never push, so muscles work in opposing pairs, like the biceps and triceps.
+
+**College:** Force depends on the physiological cross-sectional area (PCSA), about 25 N per cm² of fibres (specific tension ~25 N/cm²; values of 20–30 are quoted), and on how the fibres are arranged: pennate muscles pack more fibres at an angle to the tendon, trading speed and range for force. The quadriceps’ PCSA is over 100 cm².
+
+**PhD / MD:** Muscle volume is conserved during shortening, and the radial expansion is coupled to force transmission through the extracellular matrix. In pennate muscles the gearing (fibre shortening vs muscle shortening) changes with load (Azizi et al. 2008). Specific tension of human fibres is lower than older whole-muscle estimates, ~15–25 N/cm² in single fibres.
+
+### Tendon
+
+**Middle school:** A tough cord that joins muscle to bone, like a rope. When the muscle pulls, the tendon pulls the bone.
+
+**High school:** Tendons are made of tightly packed collagen. They are strong but slightly springy: in running, the Achilles tendon stretches as you land and recoils as you push off, giving back energy like a pogo stick.
+
+**College:** Type I collagen fibrils in parallel bundles give an ultimate stress of ~100 MPa and a stiffness that lets tendons stretch ~4–8% before damage. Elastic energy return in the Achilles tendon saves a large share of the work of running. Tendons adapt slowly to load because their cells are sparse and their blood supply is poor.
+
+**PhD / MD:** Tendon collagen turnover in adults is extremely slow: bomb-pulse ¹⁴C dating shows the core of the human Achilles is essentially not renewed after adolescence (Heinemeier et al. 2013). Tendon compliance shifts muscle fibres along their length–tension curve, and the series elasticity explains why whole-muscle force develops more slowly than fibre force.
+
+**Kind:** Connective tissue
+
+### Epimysium
+
+**Middle school:** A smooth wrapping around the whole muscle, like the skin on a sausage.
+
+**High school:** Three layers of connective tissue wrap muscle at every level: the epimysium round the whole muscle, the perimysium round each bundle and the endomysium round each fibre. They all join together into the tendon, so every fibre’s pull reaches the bone.
+
+**College:** Dense irregular collagen surrounding the muscle, continuous with the deep fascia, the perimysium and the tendon. It lets muscles slide past each other and limits how far they can swell; a rise of pressure inside a tight fascial compartment is the basis of compartment syndrome.
+
+**PhD / MD:** Intramuscular connective tissue transmits force laterally between fibres and fascicles (myofascial force transmission), so fibres that end within a fascicle still contribute. Its stiffness and composition change with age and disuse, and its fibroblasts are key players in the regenerative niche with satellite cells.
+
+**Kind:** Connective tissue
+
+### Fascicle
+
+**Middle school:** A bundle of muscle fibres, like a bundle of straws. A muscle has many of them. You can see them as the ‘grain’ in a piece of meat.
+
+**High school:** Each fascicle holds from tens to a few hundred muscle fibres, wrapped in perimysium. Blood vessels and nerves run between the fascicles to reach every fibre.
+
+**College:** Fascicle arrangement defines architecture: parallel (sartorius, long and fast), fusiform (biceps) or pennate (vastus lateralis, gastrocnemius, many short fibres for force). Fascicle length, measurable by ultrasound, sets the range and speed of shortening and increases with eccentric training.
+
+**PhD / MD:** Fascicle length and pennation angle predict function better than muscle size alone; ultrasound studies show fascicle lengthening after eccentric training and shortening after immobilisation. A single motor unit’s fibres are scattered across many fascicles in a mosaic.
+
+**Kind:** Bundle of fibres
+
+### Perimysium
+
+**Middle school:** The wrapping around each bundle of fibres.
+
+**High school:** The perimysium surrounds each fascicle and carries the larger blood vessels and nerves into the muscle.
+
+**College:** A collagen sheath around each fascicle carrying arterioles, venules, nerve branches and muscle spindles. It is the main source of the toughness of meat.
+
+**PhD / MD:** Perimysial collagen is cross-linked with age, which stiffens the muscle; the perimysium also hosts the fibro-adipogenic progenitors that become fat and scar when muscle is chronically damaged, as in muscular dystrophy.
+
+**Kind:** Connective tissue
+
+### Muscle spindle
+
+**Middle school:** A tiny sensor inside the muscle that tells the brain how long the muscle is and how fast it is being stretched. It makes the knee-jerk reflex happen.
+
+**High school:** Muscle spindles lie parallel to the fibres. When the muscle is stretched, the spindle is stretched too, and its sensory nerve fires faster. In the spinal cord this directly excites the same muscle: the stretch reflex, tested by tapping the knee.
+
+**College:** Each spindle holds 4–12 intrafusal fibres (nuclear bag and chain) supplied by Ia and II afferents and by γ motor neurons that keep them taut as the muscle shortens (α–γ co-activation). The Ia afferent synapses directly on α motor neurons of the same muscle: the monosynaptic stretch reflex.
+
+**PhD / MD:** Spindle density is highest in small muscles for fine control (hand, neck, extraocular). Fusimotor drive can be static or dynamic, setting length and velocity sensitivity. The Ia–α circuit is modulated by presynaptic inhibition, so reflex gain changes with task, posture and phase of the step cycle.
+
+**Kind:** Sense organ
+
+### Golgi tendon organ
+
+**Middle school:** A sensor where muscle joins tendon. It measures how hard the muscle is pulling.
+
+**High school:** Tendon organs sit at the junction of muscle and tendon and sense tension. Their signals inhibit the same muscle in the spinal cord, which helps to smooth force. Stretching a cramping muscle uses this to help it relax.
+
+**College:** Encapsulated Ib endings woven between collagen strands in series with ~10–20 motor units each. Ib afferents act through inhibitory interneurons on homonymous α motor neurons (autogenic inhibition); the reflex is not a simple safety cut-out but part of force regulation, and it reverses to excitation during locomotion.
+
+**PhD / MD:** Ib interneurons receive convergent input from cutaneous, joint and descending pathways, so they integrate rather than simply limit force. Stretch and tendon-organ discharge, with reciprocal inhibition from the antagonist, are thought to be why stretching ends a cramp within seconds (Minetto et al. 2013).
+
+**Kind:** Sense organ
+
+### Motor nerve
+
+**Middle school:** The nerve that carries ‘squeeze!’ messages from the spinal cord to the muscle. The dots show messages flowing when the muscle works.
+
+**High school:** The motor nerve enters the muscle at the motor point and branches to reach every fibre. Each branch ends on one fibre at a neuromuscular junction. The same nerve also carries sensory fibres back from the spindles and tendon organs.
+
+**College:** A mixed nerve of large myelinated α motor axons (Aα, 70–120 m/s), γ motor axons, Ia, Ib and II afferents, group III and IV afferents (pain, metabolites) and sympathetic axons to the vessels. Each α axon branches to supply its motor unit.
+
+**PhD / MD:** After nerve injury, surviving axons sprout and adopt orphaned fibres, enlarging motor units (the basis of large, long EMG potentials in chronic denervation). Group III/IV afferents feed the exercise pressor reflex and the sense of effort (Amann et al. 2011).
+
+### Muscle fibre
+
+**Middle school:** One muscle cell. It is very long and thin, like a hair, and can be as long as the muscle itself. It has many nuclei because it formed from many cells joining together.
+
+**High school:** A muscle fibre is a single giant cell, 10–100 micrometres wide and up to many centimetres long. It formed by hundreds of cells fusing, so it has hundreds of nuclei. Fibres don’t divide: muscles grow by making each fibre thicker.
+
+**College:** A multinucleated syncytium formed by myoblast fusion. Fibre types (I, IIa, IIx) differ in myosin isoform, speed, mitochondria and fatigue resistance (see the motor units section). Hypertrophy is mainly an increase in fibre cross-section from added myofibrils; each nucleus serves a ‘myonuclear domain’, and satellite cells add nuclei during growth.
+
+**PhD / MD:** Whether hyperplasia contributes in adult humans is still debated; most evidence favours hypertrophy alone. Myonuclei are retained after atrophy in rodents, which may underlie ‘muscle memory’ (Bruusgaard et al. 2010), though human data are mixed. Fibre-type transitions follow the order I ↔ IIa ↔ IIx, driven by activity through calcineurin–NFAT and PGC-1α.
+
+### Endomysium
+
+**Middle school:** A very thin wrapping around each single fibre. Tiny blood vessels run in it.
+
+**High school:** The endomysium is a delicate layer around each fibre, holding the capillaries that bring oxygen and fuel right up to the fibre.
+
+**College:** A fine network of collagen (types I, III, IV) and the basal lamina around each fibre, carrying capillaries and nerve terminals. Satellite cells sit between the basal lamina and the sarcolemma.
+
+**PhD / MD:** The basal lamina contains laminin-211, which binds dystroglycan in the dystrophin–glycoprotein complex; mutations anywhere in this chain (dystrophin, laminin α2, sarcoglycans) weaken the link between the cytoskeleton and the matrix and cause muscular dystrophies.
+
+**Kind:** Connective tissue
+
+### Capillaries
+
+**Middle school:** The tiniest blood vessels, running alongside every fibre and bringing oxygen and sugar. They carry much more blood when you run.
+
+**High school:** Each fibre has several capillaries beside it. At rest many carry only a trickle; in exercise they all open, and blood flow to the muscle can rise more than tenfold. Endurance training adds more capillaries.
+
+**College:** Around 300–500 capillaries per mm² in human muscle, 3–5 around each fibre. Flow rises from ~1 L/min for all muscle at rest to ~11 L/min in the run (and over 20 in elite athletes), and O₂ extraction widens from ~60 to ~150 mL/L. Training adds capillaries (by ~20% here), which lengthens red-cell transit time and helps extraction.
+
+**PhD / MD:** Exercise hyperaemia involves functional sympatholysis (local metabolites blunting α-adrenergic vasoconstriction), K⁺ and adenosine, NO and prostanoids, ATP released from deoxygenating red cells, and the muscle pump. Angiogenesis with training is driven by VEGF downstream of PGC-1α and shear stress.
+
+**Kind:** Blood vessel
+
+### Myofibril
+
+**Middle school:** Long threads inside the fibre, packed side by side. Each is a chain of thousands of tiny units called sarcomeres. Their stripes make muscle look striped under a microscope.
+
+**High school:** A fibre holds hundreds to thousands of myofibrils, each about 1 micrometre wide. They are lined up so their sarcomeres sit side by side, which is why skeletal muscle looks striped (striated).
+
+**College:** Myofibrils fill ~80% of fibre volume. Sarcomeres in series add up shortening and speed; myofibrils in parallel add up force. Strength training adds myofibrils in parallel; a long-term stretch adds sarcomeres in series.
+
+**PhD / MD:** Myofibrils split longitudinally as they grow, a proposed mechanism of hypertrophy. Desmin intermediate filaments link neighbouring Z-discs and anchor the myofibrils to costameres at the sarcolemma, keeping sarcomeres in register.
+
+### Sarcolemma
+
+**Middle school:** The outer skin of the muscle cell. Electrical signals run along it.
+
+**High school:** The sarcolemma is the fibre’s cell membrane. An action potential spreads along it from the neuromuscular junction at about 4–5 m/s, and dips into the fibre through the T-tubules.
+
+**College:** Excitable membrane with a resting potential near −85 mV and a high Cl⁻ conductance (ClC-1) that stabilises it. Loss of ClC-1 (myotonia congenita) makes the membrane fire repetitively, so muscles stay contracted after a voluntary effort. Muscle conduction velocity is ~3–5 m/s.
+
+**PhD / MD:** About 80% of the sarcolemma’s area is in the T-tubule system. K⁺ accumulating in the T-tubule lumen during intense firing depolarises the membrane and can reduce excitability; the Na⁺/K⁺-ATPase and Cl⁻ conductance regulation protect it (Pedersen et al. 2004).
+
+### Myonuclei
+
+**Middle school:** A muscle fibre has hundreds of nuclei, the cell’s control centres, lined up just under its skin.
+
+**High school:** Because a fibre formed from many cells, it keeps all their nuclei, pushed to its edge. Each nucleus looks after the part of the fibre around it.
+
+**College:** Peripheral nuclei are a hallmark of healthy adult fibres; central nuclei mark regenerating fibres or myopathies. Each myonucleus supports a myonuclear domain of cytoplasm.
+
+**PhD / MD:** Myonuclei are transcriptionally specialised: those under the neuromuscular junction express AChR subunit and rapsyn genes, and those at the myotendinous junction express their own set, as single-nucleus RNA sequencing shows.
+
+### Satellite cell
+
+**Middle school:** A muscle stem cell that sits on the outside of the fibre. When the muscle is damaged, it wakes up and helps repair it.
+
+**High school:** Satellite cells are muscle stem cells. After an injury or a hard workout they divide, and some join the damaged fibre to repair it or to add new nuclei as it grows.
+
+**College:** Pax7⁺ cells between the sarcolemma and the basal lamina. After damage they activate, proliferate as myoblasts (MyoD, myogenin) and fuse; some return to quiescence to keep the pool. Their numbers fall with age.
+
+**PhD / MD:** Pax7 is essential for regeneration: its ablation abolishes repair after injury (Lepper et al. 2011). Ageing satellite cells lose quiescence and respond poorly to niche signals (FGF2, Notch, p38 MAPK), contributing to sarcopenia.
+
+**Kind:** Stem cell
+
+### Mitochondria
+
+**Middle school:** The power stations of the cell. They use oxygen to turn sugar and fat into ATP. Endurance training gives you more of them.
+
+**High school:** Mitochondria lie between the myofibrils and under the membrane. They make most of the ATP in any effort lasting more than a minute or two. Twelve weeks of endurance training can increase them by 40% or more, so the muscle burns more fat and makes less lactate.
+
+**College:** Mitochondria take up ~3–8% of fibre volume (more in type I). Their content and enzymes (citrate synthase, cytochrome oxidase) rise by 40–100% with endurance training (Holloszy 1967), which shifts fuel use towards fat, lowers lactate at a given pace and speeds VO₂ kinetics.
+
+**PhD / MD:** Muscle mitochondria form a connected reticulum that conducts the membrane potential across the fibre (Glancy et al. 2015). Biogenesis is driven by AMPK, CaMKII and p38 converging on PGC-1α; mitochondrial content predicts endurance more closely than VO₂max in trained athletes.
+
+### Glycogen
+
+**Middle school:** Stored sugar, packed into tiny grains inside the fibre. Muscles keep about 400–500 g of it, enough for about two hours of hard running.
+
+**High school:** Glycogen is chains of glucose stored as granules. Muscle can only use its own glycogen: it has no enzyme to release glucose back to the blood. The dots fade as the run uses it up and come back after meals.
+
+**College:** ~15 g/kg wet muscle (~90 mmol glucosyl units/kg), ~420 g in total here, about four times the liver’s. Insulin after meals and contraction both activate glycogen synthase; carbohydrate loading can raise stores by ~50–100% (Bergström et al. 1967). Muscle lacks glucose-6-phosphatase, so its glycogen serves only itself.
+
+**PhD / MD:** Glycogen sits in three pools (subsarcolemmal, intermyofibrillar and intramyofibrillar); the intramyofibrillar pool supports SR Ca²⁺ release and its depletion correlates with fatigue (Ørtenblad et al. 2013). Glycogen also regulates signalling: low glycogen amplifies AMPK and PGC-1α responses (‘train low’).
+
+**Kind:** Fuel store
+
+### T-tubule
+
+**Middle school:** Tiny tubes that carry the electrical signal from the surface deep into the fibre, so every part of the fibre gets the message at once.
+
+**High school:** Transverse tubules are inward folds of the cell membrane. They run across the fibre at each sarcomere, next to the calcium store, so the signal reaches the middle of a thick fibre within a millisecond or two.
+
+**College:** In mammalian muscle T-tubules lie at each A–I junction, two per sarcomere, each flanked by two SR terminal cisternae: a triad. The action potential travels into the T-tubules, where DHPRs sense the voltage.
+
+**PhD / MD:** T-tubule membrane is enriched in DHPRs, Na⁺ channels and ClC-1. Its narrow lumen limits diffusion, so ions accumulate during high-frequency firing; detubulation abolishes contraction in the fibre core.
+
+### Sarcoplasmic reticulum
+
+**Middle school:** The calcium store. It wraps around every myofibril like a lacy sleeve and releases calcium when the signal arrives.
+
+**High school:** The SR is a network of membrane sacs that stores calcium at high concentration. It lets calcium out through channels when the fibre is excited, and pumps it back in to relax the muscle.
+
+**College:** Free [Ca²⁺] in the SR is ~0.5–1 mM, bound largely to calsequestrin, against ~0.05 µM in the resting cytosol. Release is through RyR1 in the terminal cisternae; uptake by SERCA1 (fast fibres) or SERCA2a (slow fibres) along the longitudinal SR, 2 Ca²⁺ per ATP.
+
+**PhD / MD:** SR Ca²⁺ release falls in fatigue from inorganic phosphate entering the SR and precipitating with Ca²⁺ (Allen, Lamb & Westerblad 2008), from RyR1 oxidation and from local glycogen depletion. The SR’s pump works against a ten-thousand-fold gradient and can use a large share of resting ATP turnover in thermogenesis (sarcolipin uncoupling).
+
+### Sarcomere
+
+**Middle school:** The tiny repeating unit that does the pulling. It is about 2.5 thousandths of a millimetre long. When the muscle works, every sarcomere shortens a little at the same moment.
+
+**High school:** A sarcomere runs from one Z-line to the next. Thin actin filaments are anchored at the Z-lines, and thick myosin filaments sit in the middle. When myosin pulls actin, the Z-lines move closer together. A thigh muscle has billions of sarcomeres working at once.
+
+**College:** Sarcomere length here is ~2.85 µm relaxed and ~2.3 µm working, within the human working range of ~2.3–3.3 µm. The A band (thick filament length, 1.6 µm) stays constant; the I band and H zone shorten, as the sliding filament theory predicts (Huxley & Niedergerke 1954; Huxley & Hanson 1954).
+
+**PhD / MD:** Sarcomere lengths measured in vivo by microendoscopy in the human extensor digitorum were ~3.0–3.4 µm and shifted with finger posture (Llewellyn et al. 2008); non-uniformity between sarcomeres and ‘popping’ on the descending limb are proposed causes of eccentric damage (Morgan 1990).
+
+**Kind:** Contractile unit
+
+### Z-line
+
+**Middle school:** The border at each end of a sarcomere, where the thin threads are anchored.
+
+**High school:** Z-lines (Z-discs) anchor the actin filaments and the springy titin molecules. Neighbouring sarcomeres share each Z-line.
+
+**College:** A lattice of α-actinin cross-linking antiparallel thin filaments, with titin’s N-terminus, nebulin and desmin attached. Z-line streaming is a sign of eccentric damage on electron microscopy.
+
+**PhD / MD:** The Z-disc is also a signalling hub (calsarcins, muscle LIM protein, FHL proteins) that senses mechanical load; Z-disc gene mutations cause myofibrillar myopathies.
+
+### M-line
+
+**Middle school:** The middle line of the sarcomere, where the thick threads are held together.
+
+**High school:** The M-line holds the thick filaments in a neat lattice at the centre of the sarcomere.
+
+**College:** Myomesin and M-protein cross-link the thick filaments at the centre of the A band; titin’s C-terminus overlaps here.
+
+**PhD / MD:** The M-band contains titin’s kinase domain, a candidate mechanosensor that signals through nbr1, p62 and MuRF to protein turnover.
+
+### A band
+
+**Middle school:** The dark stripe: the length of the thick filaments. It stays the same width when the muscle shortens.
+
+**High school:** The A (anisotropic) band is dark because thick and thin filaments overlap there. Its width equals the thick filament’s length, about 1.6 µm, and doesn’t change in contraction: the key clue to the sliding filament theory.
+
+**College:** Length 1.6 µm, birefringent under polarised light. Constant A band width with a shrinking I band showed that filaments slide rather than shorten (Huxley & Hanson 1954).
+
+**PhD / MD:** X-ray diffraction of the A band’s myosin layer lines shows heads switching from an ordered, ‘OFF’ state on the backbone to actin-facing positions during activation, a thick-filament regulation added to the thin-filament switch (Linari et al. 2015).
+
+### I band
+
+**Middle school:** The light stripe, where there are only thin threads. It gets narrower when the muscle shortens.
+
+**High school:** The I (isotropic) band holds only thin filaments and titin. It narrows as the thin filaments slide in over the thick ones.
+
+**College:** I band width = sarcomere length − A band length. It disappears at ~1.6 µm, where thick filaments meet the Z-lines.
+
+**PhD / MD:** The extensible I-band region of titin (PEVK and tandem Ig segments) carries the passive force; its isoform length differs between muscles and sets their passive stiffness.
+
+### H zone
+
+**Middle school:** A paler gap in the middle of the dark stripe, where the thin threads don’t reach. It closes up when the muscle shortens.
+
+**High school:** The H zone is the middle of the A band with myosin only. As actin slides inwards it narrows and vanishes.
+
+**College:** Width = A band − 2 × overlap. It closes as sarcomere length approaches 2 × thin filament length (~2.6 µm in humans).
+
+**PhD / MD:** Below ~2.6 µm thin filaments from opposite halves overlap and interfere (double overlap), the cause of the shallow ascending limb of the length–tension curve.
+
+### Actin (thin filament)
+
+**Middle school:** The thin threads. Myosin heads grab and pull them towards the middle.
+
+**High school:** Thin filaments are two twisted strings of actin beads with tropomyosin and troponin along them. They are fixed at the Z-lines and slide towards the M-line in contraction.
+
+**College:** F-actin double helix, ~1.27 µm long in human muscle (plus half a Z-line), with tropomyosin along each groove and a troponin complex every seven actins (~38.5 nm). Nebulin sets its length.
+
+**PhD / MD:** Thin filament length varies between human muscles and with nebulin isoforms; nemaline myopathy from nebulin mutations shortens thin filaments and weakens force at long lengths (Ottenheijm et al. 2009).
+
+### Myosin (thick filament)
+
+**Middle school:** The thick threads, covered in tiny heads that act like oars, pulling on the thin threads.
+
+**High school:** Each thick filament holds about 300 myosin molecules. Their heads stick out towards the thin filaments, and each head is an engine that uses ATP.
+
+**College:** Myosin II: two heavy chains (heads with the ATPase and actin site, a lever arm and a coiled-coil tail) and four light chains. ~300 molecules per thick filament, with a bare zone of ~0.16 µm in the middle without heads. The heavy-chain isoform (I, IIa, IIx) sets ATPase rate and shortening speed.
+
+**PhD / MD:** Human limb muscle lacks the IIb isoform found in rodents; human ‘IIb’ in older literature is IIx. Mavacamten and other small molecules that stabilise the super-relaxed state of cardiac myosin show that head sequestration is a druggable regulator.
+
+### Titin
+
+**Middle school:** A giant springy protein, the biggest in the body. It holds the thick threads in the middle and stops the sarcomere being pulled apart.
+
+**High school:** Titin runs from the Z-line to the M-line like a spring. It gives muscle its passive stretchiness and pulls the sarcomere back after it is stretched.
+
+**College:** ~3–3.8 MDa, over 1 µm long, the largest known protein. Its extensible I-band segments give passive tension that rises steeply beyond ~3 µm (the yellow curve below), and it keeps the thick filament centred.
+
+**PhD / MD:** Ca²⁺-dependent titin–actin interaction and stiffening may contribute to residual force enhancement after active stretch (Herzog 2014). Truncating TTN variants are the commonest genetic cause of dilated cardiomyopathy.
+
+### DHPR (voltage sensor)
+
+**Middle school:** Sensors in the tiny tubes that feel the electrical signal and pull open the calcium gates next door.
+
+**High school:** The dihydropyridine receptor is a calcium channel in the T-tubule membrane, but in skeletal muscle it works mainly as a voltage sensor: when the membrane depolarises, it changes shape and mechanically opens RyR1.
+
+**College:** Cav1.1, the L-type channel named for the drugs that block it. Four DHPRs (a tetrad) sit opposite every other RyR1. Its voltage-driven charge movement opens RyR1 directly; Ca²⁺ influx is not needed, unlike in the heart (where Ca²⁺-induced Ca²⁺ release through RyR2 dominates).
+
+**PhD / MD:** Mechanical coupling was inferred from charge movement (Schneider & Chandler 1973) and from contraction persisting without external Ca²⁺. STAC3 is required to couple Cav1.1 to RyR1; its mutation causes Native American myopathy with MH susceptibility.
+
+**Kind:** Ion channel
+
+### RyR1 (calcium release channel)
+
+**Middle school:** The gates that let calcium flood out of the store. In malignant hyperthermia they leak and won’t close.
+
+**High school:** Ryanodine receptors are huge channels in the SR membrane. When the DHPR tugs on them, they open and calcium pours into the cytosol. Some people inherit a faulty version that opens too easily when exposed to certain anaesthetic gases.
+
+**College:** A homotetramer of ~2.2 MDa, opened by DHPR coupling and modulated by Ca²⁺, Mg²⁺, ATP and redox state. RYR1 variants (most MH cases) make it hypersensitive to volatile anaesthetics and suxamethonium; dantrolene inhibits it.
+
+**PhD / MD:** MH susceptibility is autosomal dominant with variable penetrance; ~50–70% of families carry RYR1 variants, a few CACNA1S or STAC3 (MacLennan et al. 1990). Central core disease and some exertional heat stroke share RYR1 mechanisms. Cryo-EM structures show dantrolene binding the N-terminal domain.
+
+**Kind:** Ion channel
+
+### SERCA pump
+
+**Middle school:** Pumps that push calcium back into its store using ATP, so the muscle can relax.
+
+**High school:** SERCA pumps sit along the SR and use ATP to move calcium back inside. Relaxation needs ATP just as much as contraction does.
+
+**College:** 2 Ca²⁺ per ATP against a ~10,000-fold gradient. SERCA can use a large share of the ATP of a contracting fibre (often quoted as 30–40%). Fast fibres (SERCA1) relax quicker than slow ones (SERCA2a).
+
+**PhD / MD:** Sarcolipin uncouples SERCA ATP hydrolysis from Ca²⁺ transport, generating heat; it is a mechanism of non-shivering thermogenesis in muscle (Bal et al. 2012). Brody disease (ATP2A1 loss) causes exercise-induced stiffness from slow relaxation.
+
+### Troponin
+
+**Middle school:** The calcium sensor on the thin thread. When calcium sticks to it, it pulls the blocking strand out of the way.
+
+**High school:** Troponin has three parts: TnC binds calcium, TnI inhibits binding, and TnT ties it to tropomyosin. Calcium on TnC moves tropomyosin off the sites where myosin binds.
+
+**College:** One troponin complex per seven actins. Skeletal TnC has two regulatory Ca²⁺ sites; activation is cooperative (Hill coefficient ~3–4, pCa₅₀ ~6). Cardiac troponin I and T differ from the skeletal forms, which is why a troponin blood test is specific for heart damage.
+
+**PhD / MD:** Fast skeletal troponin activators (reldesemtiv, tirasemtiv) sensitise the thin filament to Ca²⁺ and were tested in ALS and spinal muscular atrophy; the cardiac counterpart omecamtiv mecarbil targets myosin instead.
+
+### Tropomyosin
+
+**Middle school:** A thin strand that lies along the actin and covers the grip points. Calcium makes it roll aside.
+
+**High school:** Tropomyosin is a long coiled protein lying in the groove of the actin filament. At rest it blocks myosin’s binding sites; when troponin binds calcium, it rolls aside.
+
+**College:** A coiled-coil dimer spanning seven actins. The three-state model (blocked, closed, open; McKillop & Geeves 1993) describes its movement by Ca²⁺ and then by bound myosin heads, which push it further and recruit neighbours.
+
+**PhD / MD:** Strong-binding cross-bridges activate the thin filament cooperatively, so force–pCa curves are steeper than Ca²⁺ binding alone. Tropomyosin mutations cause nemaline and cap myopathies and some distal arthrogryposes.
+
+### Myosin head (cross-bridge)
+
+**Middle school:** A tiny motor. It grabs actin, pulls, lets go when a new ATP arrives, and pulls again, many times a second.
+
+**High school:** Each myosin head binds actin, swings its lever about 10 nm (the power stroke), then needs a new ATP to let go. In the figure green dots are ATP, grey ones ADP; a head without a dot is in rigor.
+
+**College:** The cycle (Lymn & Taylor 1971): ATP binding detaches the head; hydrolysis re-primes it; weak binding to switched-on actin; Pi release drives the stroke; ADP release leaves the rigor state. Each head spends only part of each cycle attached (its duty ratio), so many heads per filament keep tension smooth.
+
+**PhD / MD:** A.F. Huxley’s 1957 two-state model with strain-dependent rates explains the force–velocity curve: faster shortening drags heads past their working range before they detach. Single-molecule optical traps give a step of ~5–11 nm and a few pN per head (Finer, Simmons & Spudich 1994 measured ~11 nm and 3–4 pN).
+
+### Motor neuron
+
+**Middle school:** A nerve cell in your spinal cord that tells a group of muscle fibres when to squeeze. The motor neuron and its fibres are a motor unit.
+
+**High school:** Each α motor neuron sits in the spinal cord’s front (ventral) horn and sends one long axon to a muscle, where it branches to many fibres. Every impulse makes all its fibres twitch together.
+
+**College:** Motor neuron size scales with motor unit size, input resistance falls with size, so a common synaptic drive recruits small units first (Henneman 1957). Firing rates run from ~6–8 Hz at recruitment to 30–50 Hz, higher in brief ballistic efforts.
+
+**PhD / MD:** Persistent inward currents from dendritic Ca²⁺ and Na⁺ channels, set by serotonin and noradrenaline from the brainstem, amplify and prolong motor neuron firing; their excess is implicated in spasticity and cramps (Heckman et al. 2009). ALS kills large, fast motor units first.
+
+**Kind:** Nerve cell
+
+### Neuromuscular junction
+
+**Middle school:** The place where the nerve meets the muscle fibre. The nerve squirts a chemical called acetylcholine (ACh) across a tiny gap, and that switches the fibre on.
+
+**High school:** When an impulse reaches the nerve ending, calcium enters it and ACh is released from vesicles. ACh crosses the 50-nanometre cleft and opens receptors on the muscle, making the end-plate potential. Normally this is far more than needed, so every impulse fires the fibre.
+
+**College:** One junction per fibre. Each impulse releases ~50–60 quanta (vesicles) of ~10,000 ACh molecules; the end-plate potential exceeds threshold several-fold (the safety factor). Botulinum toxin and Lambert–Eaton syndrome reduce release; myasthenia gravis reduces receptors.
+
+**PhD / MD:** Safety factor and its run-down with repetitive firing underlie the decrement on repetitive nerve stimulation in myasthenia and its increment in Lambert–Eaton (anti-VGCC antibodies). The agrin–LRP4–MuSK pathway clusters AChRs; anti-MuSK and anti-LRP4 antibodies cause seronegative myasthenia.
+
+### ACh vesicles
+
+**Middle school:** Tiny bubbles in the nerve ending, each full of acetylcholine. Some burst open at every impulse.
+
+**High school:** Vesicles fuse with the membrane at active zones when calcium enters. Botulinum toxin cuts the proteins (SNAREs) that make them fuse, so no ACh is released and the muscle is paralysed.
+
+**College:** Fusion needs the SNARE complex (synaptobrevin, syntaxin, SNAP-25) and the Ca²⁺ sensor synaptotagmin. Botulinum toxins are proteases: A and E cleave SNAP-25, B, D, F and G synaptobrevin, C syntaxin.
+
+**PhD / MD:** Botulinum light chains were shown to be zinc endopeptidases cleaving SNAREs (Schiavo et al. 1992). Quantal release follows binomial statistics; quantal content at the human NMJ is lower than in rodents, but its small but deeply folded end plate may compensate.
+
+### Calcium channels (nerve ending)
+
+**Middle school:** Gates in the nerve ending that let calcium in when the signal arrives. Calcium is the trigger for release.
+
+**High school:** Voltage-gated calcium channels open when the action potential reaches the terminal. Calcium entry triggers vesicles to fuse within a fraction of a millisecond.
+
+**College:** P/Q-type (Cav2.1) channels sit at the active zones. Release rises with roughly the fourth power of Ca²⁺ entry, so small changes in Ca²⁺ influx strongly change release.
+
+**PhD / MD:** In Lambert–Eaton myasthenic syndrome, antibodies against P/Q channels (often paraneoplastic with small-cell lung cancer) reduce release; facilitation with repetitive stimulation gives the characteristic increment.
+
+**Kind:** Ion channel
+
+### ACh receptors
+
+**Middle school:** Receptors on the muscle that open when acetylcholine lands on them. In myasthenia gravis the immune system attacks them, so there are fewer.
+
+**High school:** Nicotinic ACh receptors are channels on the crests of the folds of the end plate. Two ACh molecules open each one, letting Na⁺ in. In myasthenia gravis, antibodies destroy receptors, so the signal is often too weak, especially when the muscle is used again and again.
+
+**College:** Muscle-type nicotinic receptors (α₂βδε in adults) are packed at ~10,000/µm² on fold crests. Myasthenia gravis: anti-AChR antibodies in ~85% cause complement attack, receptor internalisation and simplified folds; fatigable weakness of eye, face, throat and limb muscles follows.
+
+**PhD / MD:** Anti-AChR IgG1/IgG3 activate complement; the C5 inhibitors eculizumab and ravulizumab and the FcRn blocker efgartigimod (which lowers IgG) are now used in generalised myasthenia. The thymus is central: thymectomy improves non-thymomatous MG (MGTX trial, Wolfe et al. 2016).
+
+**Kind:** Ion channel
+
+### Acetylcholinesterase
+
+**Middle school:** An enzyme in the gap that breaks acetylcholine down very fast, so each signal is short. Neostigmine slows it.
+
+**High school:** AChE destroys ACh within about a millisecond. Drugs that block it, such as neostigmine and pyridostigmine, make each signal last longer and are used to treat myasthenia. Nerve agents and some insecticides block it permanently.
+
+**College:** One of the fastest enzymes known (~10⁴ ACh per second per molecule), anchored to the basal lamina by collagen Q. Pyridostigmine is the standard symptomatic treatment for myasthenia; neostigmine reverses non-depolarising neuromuscular blockers after anaesthesia.
+
+**PhD / MD:** Excess AChE inhibition depolarises the end plate persistently and causes a depolarising block, the cholinergic crisis, with fasciculations then weakness and muscarinic effects; organophosphates phosphorylate the catalytic serine and the bond ‘ages’ irreversibly.
+
+### End plate
+
+**Middle school:** The patch of muscle membrane under the nerve ending, folded to fit in lots of receptors.
+
+**High school:** The end plate is folded into junctional folds, with receptors on the crests and sodium channels in the troughs, so the end-plate potential reliably starts an action potential.
+
+**College:** Junctional folds amplify the end-plate potential by concentrating Nav1.4 channels in the troughs. In myasthenia the folds are simplified and lose receptors, lowering the safety factor (shown here as fewer folds and receptors).
+
+**PhD / MD:** End-plate structure differs between species: human end plates are small and highly folded, which may raise the safety factor despite low quantal content (Jones et al. 2017).
+
+## Cycle
+
+### Stuck on (no ATP)
+
+**Middle school:** The head is stuck tight to actin. Only a new ATP can free it. With no ATP left, it stays stuck: rigor.
+
+**College:** Actomyosin with an empty nucleotide site: the strongest bond. ATP binding lowers myosin’s affinity for actin a thousand-fold and the head detaches.
+
+### Let go and re-cock
+
+**Middle school:** ATP lands on the head, it lets go, and it splits the ATP to cock itself like a spring.
+
+**College:** ATP is hydrolysed on the detached head (M·ADP·Pi) and the lever arm swings to its primed, pre-stroke position.
+
+### Grab, if calcium allows
+
+**Middle school:** If calcium has moved tropomyosin aside, the cocked head grabs the next spot on actin.
+
+**College:** Binding to actin needs the thin filament switched on: Ca²⁺ on troponin C moves tropomyosin away from the myosin sites (the steric blocking model).
+
+### Pull: the power stroke
+
+**Middle school:** The head lets go of a phosphate and swings, pulling actin about 10 nanometres towards the middle. Then the ADP leaves too.
+
+**College:** Pi release drives the ~10 nm lever-arm swing (about 2–6 pN per head); ADP then leaves, returning the head to rigor, ready for the next ATP.
+
+## Fibres
+
+### Head
+
+**Middle school:** ; Type I; Type IIa; Type IIx
+
+### Rows
+
+#### Nickname
+
+##### V
+
+**Middle school:** slow, red; fast, red; fast, white
+
+#### Myosin
+
+##### V
+
+**Middle school:** slow; fast; fastest
+
+**College:** MyHC-I (β); MyHC-IIa; MyHC-IIx
+
+#### Top speed
+
+##### V
+
+**Middle school:** 1×; ~3.5×; ~8×
+
+#### Twitch
+
+##### V
+
+**Middle school:** ~90 ms; ~50 ms; ~30 ms
+
+#### Mitochondria
+
+##### V
+
+**Middle school:** many; many; few
+
+#### Tiring
+
+##### V
+
+**Middle school:** hardly; slowly; fast
+
+#### Unit size
+
+##### V
+
+**Middle school:** small; medium; large
+
+#### Healthy thigh
+
+##### V
+
+**Middle school:** ~50%; ~35%; ~15%
+
+### You
+
+**Middle school:** This muscle
+
+**College:** This muscle (area)
+
+## Adapt
+
+### Healthy
+
+**Middle school:** Untrained
+
+### You
+
+**Middle school:** This muscle
+
+### Vo2
+
+**Middle school:** Most oxygen you can use
+
+**College:** VO₂max
+
+### Lt
+
+**Middle school:** Where lactate starts rising
+
+**College:** Lactate threshold (% VO₂max)
+
+### Mito
+
+**Middle school:** Mitochondria
+
+**College:** Mitochondrial content
+
+### Capil
+
+**Middle school:** Capillaries
+
+**College:** Capillary density
+
+### Size
+
+**Middle school:** Muscle size
+
+**College:** Fibre cross-section
+
+### Str
+
+**Middle school:** Strength
+
+**College:** Maximal force
+
+### Hr
+
+**Middle school:** Resting heart rate
+
+**College:** Resting HR
+
+### Gly
+
+**Middle school:** Glycogen store
+
+**College:** Muscle glycogen
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** Working muscles need lots of blood, so in a run the heart sends most of its output to them. Leg muscles also squeeze the veins with every step and push blood back up to the heart: the muscle pump.
+
+**High school:** Muscle blood flow rises from about 1 L/min at rest to about 11 L/min on the jog. Local chemicals widen the arterioles in working muscle while the sympathetic nerves narrow vessels elsewhere. Valves in the leg veins and the squeeze of the calf muscles return blood to the heart, which is why standing still for a long time can make you faint.
+
+**College:** Muscle takes ~20% of cardiac output at rest and up to ~80–85% in maximal exercise. Exercise hyperaemia begins within a second of contraction (muscle pump, K⁺) and is sustained by metabolites, NO, ATP from red cells and functional sympatholysis. The calf pump can generate pressures of ~200 mmHg in the deep veins.
+
+**PhD / MD:** If all muscle dilated maximally at once, the vascular conductance would exceed what the heart can supply, so sympathetic vasoconstriction must restrain active muscle to defend blood pressure (Secher et al. 1977; Saltin 2007). The muscle metaboreflex raises blood pressure when flow is inadequate.
+
+### Nervous
+
+**Middle school:** Every movement starts as a signal from your brain and spinal cord. Sensors in the muscle tell the brain how long and how tense each muscle is, so you can move smoothly without looking.
+
+**High school:** Motor neurons in the spinal cord drive the muscles; the motor cortex, basal ganglia and cerebellum plan and correct the movement. Spindles and tendon organs feed back length and tension, and the stretch reflex keeps posture steady.
+
+**College:** Upper motor neuron lesions (stroke) give weakness with spasticity and brisk reflexes; lower motor neuron lesions give weakness with wasting, fasciculations and lost reflexes. Group III/IV muscle afferents signal metabolites and drive the exercise pressor reflex and the sensation of fatigue.
+
+**PhD / MD:** Central fatigue, a fall in voluntary activation measured by twitch interpolation, contributes in prolonged exercise and is modulated by group III/IV feedback, serotonin and core temperature (Gandevia 2001). The brain page models the action potential that these motor neurons fire.
+
+### Endocrine
+
+**Middle school:** Hormones tell muscles what to do with fuel: insulin says ‘store sugar’, adrenaline says ‘use it now’. Growth hormone and testosterone help muscles grow. Muscles even make hormones of their own.
+
+**High school:** Insulin drives glucose into muscle after meals; adrenaline breaks down glycogen during exercise. Growth hormone, IGF-1 and testosterone build muscle; cortisol in excess breaks it down. Working muscle releases messenger molecules called myokines, such as IL-6.
+
+**College:** Muscle is the main site of insulin-stimulated glucose disposal and of insulin resistance in type 2 diabetes; contraction moves GLUT4 independently of insulin, so exercise lowers glucose even when insulin works poorly. IL-6 from contracting muscle rises up to 100-fold in long exercise and raises hepatic glucose output and lipolysis.
+
+**PhD / MD:** Exercise-induced IL-6 is larger when muscle glycogen is low (Steensberg et al. 2001), consistent with a glycogen-sensing myokine. Thyroid hormone sets myosin isoform expression and SERCA levels; hyperthyroidism shifts fibres towards fast types and causes proximal myopathy.
+
+### Respiratory
+
+**Middle school:** Your breathing is done by muscles: the diaphragm and the muscles between your ribs. When your leg muscles work, you breathe harder to bring them oxygen and get rid of carbon dioxide.
+
+**High school:** The diaphragm is a skeletal muscle that never gets a rest; it keeps working even in REM sleep. In the run, working muscles make lots of CO₂, and breathing rises to blow it off. Diseases that weaken muscle, such as myasthenia or botulism, can stop breathing.
+
+**College:** The diaphragm is ~55% type I and highly oxidative; its fibres are recruited at a low share of their capacity in quiet breathing. Ventilation tracks muscle CO₂ output; above the lactate threshold, buffered lactic acid adds CO₂ and ventilation rises faster (the ventilatory threshold, see the lungs page). A myasthenic crisis is a fall in vital capacity below ~15–20 mL/kg needing ventilation.
+
+**PhD / MD:** Respiratory muscle work can take 10–15% of VO₂ at maximum, and a respiratory metaboreflex can redistribute blood flow away from the legs (Dempsey et al. 2006). In brain-dead donors, the diaphragm’s fibres had already shrunk by about half after 18–69 hours of mechanical ventilation (Levine et al. 2008).
+
+### Digestive
+
+**Middle school:** The gut feeds your muscles: sugar for glycogen and protein for building. Your muscles and gut compete for blood, which is why running right after a big meal is uncomfortable.
+
+**High school:** Carbohydrate from food refills muscle glycogen; protein supplies amino acids for repair. In exercise, blood flow to the gut falls as it rises in muscle. The gut can absorb about 60 g of glucose an hour during a race, more with a glucose–fructose mix.
+
+**College:** Intestinal SGLT1 limits glucose absorption to ~1 g/min; adding fructose (GLUT5) raises total carbohydrate oxidation to ~1.5 g/min (Jeukendrup 2004). Splanchnic blood flow falls by up to 80% in hard exercise, and gut symptoms in endurance races are common. The muscles of the gut wall are smooth muscle, not skeletal, and work differently.
+
+**PhD / MD:** Smooth muscle uses calmodulin and myosin light-chain kinase instead of troponin, and a latch state keeps tone at low ATP cost. The gut page models its slow waves. Muscle-derived glutamine fuels enterocytes and immune cells, especially in critical illness.
+
+### Urinary
+
+**Middle school:** The kidneys clear waste from working muscles, like creatinine. After very hard exercise, damaged muscle can release proteins that strain the kidneys.
+
+**High school:** Muscle makes creatinine at a steady rate from creatine, so blood creatinine is used to estimate kidney function; muscular people have higher values. When muscle is badly damaged (rhabdomyolysis), myoglobin leaks into the blood and can block the kidney tubules.
+
+**College:** Creatinine production is proportional to muscle mass (~1–2% of the creatine pool a day), so eGFR equations include age and sex, and cystatin C is used when muscle mass is unusual. Rhabdomyolysis (CK often > 5,000–10,000 U/L) can cause acute kidney injury through myoglobin cast nephropathy and hypovolaemia; treatment is generous fluids.
+
+**PhD / MD:** Haem from myoglobin generates oxidative injury in the proximal tubule, made worse by acidic urine and volume depletion. In MH and exertional heat stroke, rhabdomyolysis, hyperkalaemia and AKI travel together. The kidneys page models GFR and the tubule.
+
+### Immune
+
+**Middle school:** After a hard workout, the immune system helps repair muscle. In some illnesses it attacks muscle or the nerve–muscle junction by mistake.
+
+**High school:** Immune cells clean up and help rebuild damaged fibres after exercise. In myasthenia gravis, antibodies attack the acetylcholine receptors on muscle. In myositis, the immune system attacks the muscle itself.
+
+**College:** Macrophages switch from pro-inflammatory (clearing debris) to anti-inflammatory (supporting satellite cells) a few days after damage; blocking this slows repair. Myasthenia gravis is antibody-mediated, often with thymic hyperplasia or thymoma. Muscle IL-6 has anti-inflammatory effects (IL-10, IL-1ra) after exercise.
+
+**PhD / MD:** Regulatory T cells accumulate in injured muscle and promote regeneration through amphiregulin (Burzyn et al. 2013). Idiopathic inflammatory myopathies are typed by autoantibodies (anti-Jo-1, anti-HMGCR after statins, anti-MDA5).
+
+### Musculoskeletal
+
+**Middle school:** Muscles and bones work as a team. Muscles pull on bones through tendons, and bones act as levers. Pulling on bones also makes them stronger.
+
+**High school:** Muscles cross joints and pull bones round them like levers; most work at a mechanical disadvantage that gains speed and range. Muscle force is the biggest load on bones and keeps them strong; bed rest and space flight weaken both.
+
+**College:** Most limb muscles act through short moment arms (the biceps ~4–5 cm), so muscle force is several times the load in the hand. Bone adapts to the strain muscles impose (the mechanostat). Bed rest costs ~0.5% of muscle a day and also loses bone, mostly in the legs.
+
+**PhD / MD:** Muscle and bone signal to each other: irisin, myostatin and IL-6 from muscle, osteocalcin and sclerostin from bone. Microgravity loses ~1–2% of hip bone a month despite exercise countermeasures on the ISS.
+
+### Integumentary
+
+**Middle school:** Muscles make heat, and the skin gets rid of it by sweating. Shivering is your muscles making heat on purpose when you are cold. Tiny muscles in your skin make goosebumps.
+
+**High school:** About three-quarters of the energy muscles use becomes heat. In a run the skin flushes and sweats to lose it. In the cold, muscles shiver to make heat. Goosebumps come from arrector pili muscles, which are smooth muscle.
+
+**College:** Muscle is only ~20–25% efficient, so most of the energy of a run becomes heat; core temperature rises ~1 °C until sweating balances it. Shivering can raise heat production 3–5-fold. In MH, the same heat is produced uncontrolled at rest, faster than the skin can lose it.
+
+**PhD / MD:** Non-shivering thermogenesis in muscle via sarcolipin-uncoupled SERCA complements brown fat. In exertional heat stroke, core temperatures above 40 °C with CNS dysfunction can cause rhabdomyolysis; some cases share RYR1 variants with MH.
+
+### Reproductive
+
+**Middle school:** Hormones made by the ovaries and testes affect muscles. Testosterone helps muscles grow bigger, which is one reason men and women differ in muscle size on average.
+
+**High school:** Testosterone increases muscle protein synthesis and the number of nuclei in fibres. Oestrogen helps muscle repair and its sensitivity to insulin. Pregnancy and childbirth depend on muscles too: the uterus is smooth muscle, and the pelvic floor is skeletal muscle.
+
+**College:** Men have on average ~55% more skeletal muscle than women (about 33 vs 21 kg, or 38% vs 31% of body mass), with the gap largest in the upper body, largely from testosterone. Muscle loss after menopause is linked to falling oestrogen. The pelvic floor muscles (levator ani) support the pelvic organs and are stretched or injured in vaginal birth.
+
+**PhD / MD:** Androgens act through the androgen receptor in muscle fibres and satellite cells, and supraphysiological doses raise strength even without training (Bhasin et al. 1996). Uterine smooth muscle uses oxytocin receptors and gap junctions (connexin 43) that rise at term.
+
+## Predict, then watch
+
+### Drooping eyelids by the evening
+
+#### Setting
+
+**Middle school:** Anita, 34, finds her eyelids droop and her voice fades by the evening, and her arms get heavy when she hangs out washing. After a rest she is better. Her immune system has destroyed most of the receptors that catch the nerve’s chemical messenger on her muscle fibres.
+
+**High school:** Anita, 34, has antibodies against the acetylcholine receptors on the muscle side of her neuromuscular junctions, so most of them are gone. Her nerves fire normally and her muscles themselves are healthy. She is asked to hold a sustained contraction.
+
+**College:** A 34-year-old with anti-AChR antibodies: receptor density at the end plate is greatly reduced, lowering the safety factor of transmission to about 1.4×. Nerve conduction and muscle fibres are otherwise normal. She performs a sustained contraction.
+
+**PhD / MD:** Anti-AChR myasthenia gravis: complement-mediated loss of junctional folds and receptors, safety factor ~1.4×, tested with sustained voluntary contraction and repetitive stimulation.
+
+#### Ask
+
+**Middle school:** What happens to her strength as she keeps holding on?
+
+**College:** What happens to force over repeated stimulation?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** She is weak from the first moment, and stays equally weak.
+
+**College:** Force is low from the start and stays constant.
+
+###### Reconcile
+
+**Middle school:** The first pull is almost normal. The weakness builds up as she keeps going, because each nerve signal releases a little less messenger than the one before.
+
+**College:** The first response is near-normal because the first volley releases the most transmitter. Normal rundown of quantal release over the first few stimuli then pushes end-plate potentials below threshold in more and more fibres, so force fades.
+
+##### Hypothesis 2
+
+**Middle school:** She starts nearly normal and fades, and a rest brings her strength back.
+
+**College:** Force starts near-normal and decrements with repeated stimulation, recovering with rest.
+
+###### Reconcile
+
+**Middle school:** Yes. The nerve always releases a bit less messenger with each signal in a burst. Normally there is plenty to spare, so nothing shows. With most receptors gone, there is no spare, so fibre after fibre stops responding and her force fades. Resting lets the nerve restock.
+
+**College:** Yes. Quantal release normally runs down over the first few stimuli of a train, but the safety factor (normally 3–4×) hides it. With the safety factor at about 1.4×, the rundown drops more and more end plates below threshold: the raster shows impulses blocked and force decrements. Rest restores the readily releasable pool.
+
+##### Hypothesis 3
+
+**Middle school:** She gets stronger as she keeps going, as the muscle warms up.
+
+**College:** Force increases with repetition (facilitation).
+
+###### Reconcile
+
+**Middle school:** That happens in a different illness, where the problem is at the nerve end rather than the muscle end: there, fast repeated effort briefly helps. Here it goes the other way.
+
+**College:** Facilitation with rapid repetitive stimulation is the Lambert–Eaton pattern, where presynaptic calcium channels are the target and calcium accumulation boosts release. In postsynaptic myasthenia the response decrements.
+
+**Deeper:** The safety factor of neuromuscular transmission is the ratio of the end-plate potential to the threshold needed to fire the fibre, normally 3–4×. Anti-AChR antibodies act by complement-mediated destruction of the junctional folds, cross-linking and internalisation of receptors, and direct block, cutting receptor density and the folds' sodium channel density. Because quantal content falls physiologically over the first few stimuli of a train, a reduced safety factor converts this into a measurable decrement: a fall of more than 10% in compound muscle action potential amplitude at 3 Hz is diagnostic, and single-fibre EMG shows increased jitter and blocking. Sources: Drachman 1994; Kandel, 6th ed.
+
+### A tablet that makes the signal last longer
+
+#### Setting
+
+**Middle school:** Anita is given a drug that slows down the enzyme that clears away the nerve’s chemical messenger from the gap. Her receptors are still missing.
+
+**High school:** Anita is given neostigmine, which inhibits acetylcholinesterase in the synaptic cleft. The number of receptors she has is unchanged, and the antibodies are still there.
+
+**College:** The same patient is given a cholinesterase inhibitor (neostigmine). Receptor density is unchanged; acetylcholine now lingers in the cleft.
+
+**PhD / MD:** The same patient on a cholinesterase inhibitor: prolonged acetylcholine dwell time in the cleft, raising the end-plate potential without altering receptor number or the autoimmune process.
+
+#### Ask
+
+**Middle school:** Why does that help?
+
+**College:** Why does inhibiting the enzyme restore transmission?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** It makes the nerve release more messenger.
+
+**College:** It increases transmitter release from the nerve terminal.
+
+###### Reconcile
+
+**Middle school:** The nerve releases the same amount. What changes is how long the messenger stays in the gap before it is cleared away.
+
+**College:** Quantal content is unchanged. The drug acts in the cleft, prolonging the dwell time of acetylcholine so that each quantum has more chances to bind.
+
+##### Hypothesis 2
+
+**Middle school:** The messenger hangs around longer, so it finds the few receptors left.
+
+**College:** Acetylcholine lingers, so it binds more of the remaining receptors: the end-plate potential clears threshold again.
+
+###### Reconcile
+
+**Middle school:** Yes. With fewer receptors, a lot of the messenger used to be swept away before it found one. Slowing the clean-up gives each release more chances, so the blocked signals disappear and her force is back to normal. The receptors are still missing, though: this helps today, it doesn’t cure her.
+
+**College:** Yes. Prolonged acetylcholine dwell time raises the probability of binding the remaining receptors, so the end-plate potential rises back above threshold: blocked impulses fall to zero and force returns to the healthy value, which is why the readouts carry no ▲/▼ tag here. It is symptomatic only: receptor numbers and the antibodies are untouched, which is why immunosuppression or thymectomy is also needed. Too much of it causes a cholinergic crisis, with depolarisation block.
+
+##### Hypothesis 3
+
+**Middle school:** It stops her immune system attacking the receptors.
+
+**College:** It suppresses the antibody response.
+
+###### Reconcile
+
+**Middle school:** It doesn’t touch the immune system at all. It makes each signal work better today, but the receptors are still missing tomorrow.
+
+**College:** The drug has no immunological effect. Disease-modifying treatment needs corticosteroids, steroid-sparing immunosuppression, thymectomy, or complement and FcRn inhibitors.
+
+**Deeper:** Acetylcholinesterase in the basal lamina normally hydrolyses acetylcholine within about a millisecond, so each molecule binds roughly once. Inhibiting it lets transmitter diffuse further and rebind, raising the amplitude and duration of the end-plate potential: effective when some receptors remain, useless in botulism, where no acetylcholine is released at all. Overdose produces depolarisation block at the end plate with muscarinic effects (salivation, bradycardia, bronchorrhoea), the cholinergic crisis that must be distinguished from a myasthenic crisis. Sources: Drachman 1994; Kandel, 6th ed.
+
+### Hitting the wall at 30 km
+
+#### Setting
+
+**Middle school:** Tom runs a marathon at a pace he has trained for, but he takes no drinks or gels: just water. For two hours he feels fine. Then, somewhere around 30 km, his legs go heavy and he slows right down, even though he is trying just as hard.
+
+**High school:** Tom runs a marathon at about 78% of his maximum oxygen uptake, taking no carbohydrate during the race. He starts with a normal muscle glycogen store. After about two and a half hours his pace falls sharply.
+
+**College:** A trained runner at ~78% VO₂max with no exogenous carbohydrate. Muscle glycogen is the rate-limiting store, and fat oxidation has a ceiling well below the rate needed at this intensity.
+
+**PhD / MD:** A trained runner at ~78% VO₂max without carbohydrate intake: leg glycogen exhausted at ~160 min, after which pace is limited by maximal fat oxidation plus hepatic glucose output.
+
+#### Ask
+
+**Middle school:** Why does he have to slow down, when fat still has plenty of energy left?
+
+**College:** Why must pace fall once glycogen is gone, when fat stores are ample?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** He has run out of energy altogether.
+
+**College:** Total energy stores are exhausted.
+
+###### Reconcile
+
+**Middle school:** He still carries tens of thousands of kilojoules as fat: enough to run for days. The trouble is how fast he can use it, not how much there is.
+
+**College:** Fat stores hold far more energy than any race demands. The constraint is the maximal rate of fat oxidation, roughly 0.5–1.0 g/min, which is well below the rate of energy use at this intensity.
+
+##### Hypothesis 2
+
+**Middle school:** Fat can only be burned slowly, so without stored sugar he can’t keep the pace up.
+
+**College:** Fat oxidation has a maximum rate too low for this pace, so speed falls to what fat and blood glucose can fuel.
+
+###### Reconcile
+
+**Middle school:** Yes. Burning fat takes more oxygen and more steps than burning sugar, and the body can only do it at a certain rate. Once the sugar stored in his legs is gone, the fastest he can go is whatever fat can pay for, so he drops to a slower pace. Look at the leg glycogen line going to almost nothing.
+
+**College:** Yes. Maximal fat oxidation peaks around 0.5–1.0 g/min, roughly 20–35 kJ/min, far below the ~70–80 kJ/min this pace needs. Once leg glycogen is gone (the model shows about 6% left), power output must fall to what fat oxidation plus hepatic glucose output can sustain. The share of energy from fat rises to about 78% as a consequence, not a cause.
+
+##### Hypothesis 3
+
+**Middle school:** Lactic acid has built up in his legs.
+
+**College:** Lactate accumulation causes the slowing.
+
+###### Reconcile
+
+**Middle school:** At marathon pace his lactate stays low: look at the readout, around 1 mmol/L. Lactate builds up in short, fast efforts, not in a long steady one.
+
+**College:** At this intensity lactate is low and stable (about 0.9 mmol/L in the model), below the lactate threshold. Lactate accumulation limits much shorter, harder efforts; here the limit is substrate availability.
+
+**Deeper:** Bergström and Hultman's biopsy studies tied endurance capacity directly to starting muscle glycogen, and Coyle (1986) showed that carbohydrate feeding during exercise delays fatigue by maintaining blood glucose and carbohydrate oxidation rather than by sparing muscle glycogen. Exogenous carbohydrate oxidation saturates near 1.0–1.1 g/min for a single transportable carbohydrate (SGLT1-limited), rising to about 1.5 g/min with glucose–fructose mixtures using GLUT5 as well, which is the basis of the 60–90 g/h recommendation. Hepatic glycogen depletion adds hypoglycaemia and a central component of fatigue. Sources: Bergström et al. 1967; Coyle et al. 1986; Jeukendrup and Jentjens 2003/2004.
+
+## Changes and ready-made scenarios
+
+### Healthy
+
+**Middle school:** A healthy, untrained muscle: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.
+
+**College:** Healthy untrained adult muscle. Changes appear here with the other sections they reach; ▲/▼ compare with a healthy untrained muscle on the same run.
+
+### Notes
+
+#### Anat bed
+
+**Middle school:** After {bed} days in bed the fibres have shrunk to {mass}% of their size, with fewer mitochondria and capillaries.
+
+**College:** {bed} days of bed rest: fibre cross-section {mass}%, mitochondria {mito}%, more IIx ({iix}%). Muscle protein synthesis falls and insulin resistance sets in within days.
+
+#### Anat end
+
+**Middle school:** Endurance training has packed the fibres with mitochondria ({mito}%) and added capillaries around them.
+
+**College:** Endurance training: mitochondria {mito}%, capillaries ~120%, IIx → IIa shift, more glycogen stored.
+
+#### Anat str
+
+**Middle school:** Strength training has made each fibre thicker ({mass}%), so the muscle is bigger and stronger.
+
+**College:** Resistance training: fibre cross-section {mass}% (myofibrils added in parallel), strength {str}% (size plus better neural drive).
+
+#### Anat cramp
+
+**Middle school:** The cramp has pulled the muscle short and bunched it up: the sarcomeres are squeezed together.
+
+**College:** Cramp: sustained involuntary contraction at short length; stretching the muscle stops it.
+
+#### Anat ecc
+
+**Middle school:** A downhill run stretches the muscles while they work. Some sarcomeres get overstretched and damaged, which causes the soreness later.
+
+**College:** Eccentric loading: non-uniform sarcomere lengthening on the descending limb (‘popping’), Z-line streaming and membrane damage, with CK leak peaking ~{ck} U/L.
+
+#### Ec nmj
+
+**Middle school:** Many nerve signals fail to reach the fibre, so the calcium chain is fine but rarely gets started.
+
+**College:** Safety factor {sf}× (normal 3.5×): the coupling machinery is intact; the failure is upstream, at the junction.
+
+#### Ec size
+
+**Middle school:** The fibres’ size has changed, so their force is {str}% of normal at every length, but the shape of the curves is the same.
+
+**College:** Absolute force scales with cross-section ({str}%); specific tension, the length–tension shape and Vmax per fibre type are unchanged.
+
+#### Ec cramp
+
+**Middle school:** A cramp holds the muscle short, on the crowded side of the length–tension curve.
+
+**College:** Cramps start at short lengths, on the ascending limb, where tendon-organ inhibition is weakest; fatigue adds to this by raising spindle drive and lowering tendon-organ inhibition, so motor neurons can fire on their own (the altered neuromuscular control theory).
+
+#### Ec fibre
+
+**Middle school:** Training or bed rest has changed the fibre mix, so the whole muscle’s speed curve has shifted.
+
+**College:** Type IIx share now {iix}% of fibre area: the whole muscle’s Vmax shifts with its fast-fibre share.
+
+#### Mu rigor
+
+**Middle school:** With no ATP, the motor units can fire but the fibres can’t relax or pull: the muscle is locked.
+
+**College:** Rigor: excitation is irrelevant; cross-bridges are locked in the strongly bound state.
+
+#### Mu mh
+
+**Middle school:** In malignant hyperthermia the fibres contract on their own, without any nerve signals.
+
+**College:** MH contracture is independent of motor unit firing: neuromuscular blockers do not relieve it; dantrolene does.
+
+#### Mu bed
+
+**Middle school:** After {bed} days in bed the same effort makes less force: the maximum is now {str}%.
+
+**College:** Bed rest lowers maximal force to {str}% (size {mass}%, plus loss of neural drive), so every effort recruits a larger share of the pool.
+
+#### Mu str
+
+**Middle school:** Strength training makes each unit stronger and lets the brain drive them harder.
+
+**College:** Early strength gains are mostly neural (more complete recruitment, higher rates); hypertrophy follows over weeks. Maximum {str}%.
+
+#### En nmj
+
+**Middle school:** Myasthenia makes muscles tire because the nerve signal fails, not because they run out of fuel.
+
+**College:** Myasthenic fatigue is transmission failure; muscle metabolism, glycogen and lactate are normal.
+
+#### En mh
+
+**Middle school:** In malignant hyperthermia the muscles burn ATP flat out without moving, making heat, CO₂ and lactate.
+
+**College:** MH hypermetabolism: ATP turnover by SERCA and cycling at rest, so VO₂, CO₂, lactate and heat rise; ATP eventually falls and rigidity and rhabdomyolysis follow.
+
+#### En cramp
+
+**Middle school:** Cramps are common late in long runs, when muscles are tired; they are probably caused by tired nerves rather than salt loss.
+
+**College:** Exercise-associated cramps correlate with fatigue and intensity more than with dehydration or serum electrolytes (Schwellnus 2009).
+
+#### En rigor
+
+**Middle school:** With no ATP, none of the three energy systems can help: the fibre is locked.
+
+**College:** ATP depletion of this degree occurs only after death (or in severe ischaemia): rigor.
+
+#### Sys mh
+
+**Middle school:** Malignant hyperthermia: by 20 minutes the body is at {temp} °C, breathing out lots of CO₂, and potassium leaks from damaged muscle. An emergency.
+
+**College:** MH at 20 min: core {temp} °C, end-tidal CO₂ {etco2} mmHg, K⁺ {k} mmol/L; then acidosis, arrhythmias, rhabdomyolysis and kidney injury. Stop the trigger, give dantrolene, cool.
+
+#### Sys mh dan
+
+**Middle school:** Dantrolene stopped the crisis: the temperature is coming back down.
+
+**College:** Dantrolene and stopping the trigger end the hypermetabolism; monitor for recrudescence for 24 h and test the family.
+
+#### Sys rigor
+
+**Middle school:** Rigor mortis: all the muscles stiffen a few hours after death and loosen again a day or two later.
+
+**College:** Rigor mortis begins 2–6 h after death, from small muscles to large, and resolves in 1–3 days with proteolysis; it is used to estimate time of death.
+
+#### Sys mg
+
+**Middle school:** Myasthenia often affects the eyes first (droopy lids, double vision), then swallowing and breathing.
+
+**College:** Ocular onset in ~50%; bulbar and respiratory weakness can cause a myasthenic crisis. Receptors at {achr}%: watch vital capacity.
+
+#### Sys botox
+
+**Middle school:** Botulinum toxin everywhere (botulism) paralyses breathing and dries the mouth and eyes, because it also blocks the nerves of the autonomic system.
+
+**College:** Botulism: descending flaccid paralysis with autonomic block (dry mouth, fixed pupils, ileus); ventilation and antitoxin. Local injections of tiny doses treat spasticity, dystonia and wrinkles.
+
+#### Sys bed
+
+**Middle school:** {bed} days in bed weakens bones too, and the heart and blood vessels: standing up afterwards can make you faint.
+
+**College:** Bed rest: VO₂max ~{vo2} mL/kg/min, orthostatic intolerance from lower plasma volume, bone loss, insulin resistance and venous thrombosis risk.
+
+#### Sys wall
+
+**Middle school:** When the legs’ glycogen runs out the brain feels it too: everything feels harder, and with low blood sugar you can feel dizzy or confused.
+
+**College:** Glycogen depletion raises perceived exertion; liver glycogen exhaustion brings hypoglycaemia and central fatigue. Carbohydrate during exercise maintains blood glucose and spares liver glycogen.
+
+#### Sys doms
+
+**Middle school:** Damaged fibres leak an enzyme called CK into the blood, up to about {ck} U/L here. The kidneys clear it.
+
+**College:** CK peaks ~{ck} U/L at ~1–2 days; very high values with dark urine suggest rhabdomyolysis and a risk of kidney injury.
+
+#### Sys end
+
+**Middle school:** Endurance training also changes the heart: it pumps more per beat, so the resting heart rate falls.
+
+**College:** Central adaptations: plasma volume +10–15% within days, larger stroke volume and lower resting HR; VO₂max {vo2} mL/kg/min.
+
+### Scenarios
+
+#### Myasthenia gravis
+
+**Middle school:** The immune system has destroyed most of the receptors for the nerve’s messenger. Muscles tire quickly, then recover with rest.
+
+**College:** Anti-AChR myasthenia: safety factor ~1.4×; fatigable weakness with sustained effort.
+
+#### Myasthenia on neostigmine
+
+**Middle school:** A drug that slows the breakdown of acetylcholine gives each signal a better chance.
+
+**College:** Cholinesterase inhibition raises the EPP towards normal safety; symptomatic, not disease-modifying.
+
+#### Botulinum toxin
+
+**Middle school:** The toxin stops the nerve releasing acetylcholine, so the muscle can’t contract at all.
+
+**College:** SNARE cleavage: release ~10% of normal; flaccid paralysis that neostigmine cannot reverse.
+
+#### A cramp
+
+**Middle school:** Part of the muscle fires on its own and won’t stop. Try ‘Stretch it’ in the motor units section.
+
+**College:** Involuntary high-rate discharge of low-threshold units, relieved by stretch.
+
+#### Rigor mortis
+
+**Middle school:** After death ATP runs out, so the myosin heads stay stuck to actin and the muscles go stiff.
+
+**College:** ATP 0: all cross-bridges in rigor, SERCA stopped, Ca²⁺ high.
+
+#### Malignant hyperthermia
+
+**Middle school:** An inherited faulty calcium channel opens wide under anaesthetic gas: the muscles contract and overheat.
+
+**College:** RYR1 variant + volatile anaesthetic: uncontrolled Ca²⁺ release, contracture and hypermetabolism.
+
+#### Malignant hyperthermia, treated
+
+**Middle school:** Dantrolene closes the leaky channels and the crisis settles.
+
+**College:** Dantrolene at ~10 min: Ca²⁺ back to rest, temperature falling.
+
+#### A marathon without fuel
+
+**Middle school:** A trained runner sets off at marathon pace with no drinks or gels and runs out of glycogen near 28 km.
+
+**College:** 78% VO₂max, no carbohydrate: leg glycogen gone at ~160 min, then pace limited by fat oxidation.
+
+#### A fuelled marathon
+
+**Middle school:** The same runner, carbohydrate-loaded and taking 60 g of carbohydrate an hour, finishes without hitting the wall.
+
+**College:** Loading (~+60% glycogen) and 60 g/h exogenous carbohydrate spare glycogen and liver glycogen.
+
+#### Twelve weeks of endurance training
+
+**Middle school:** More mitochondria and capillaries: the same evening run now feels easier, with less lactate and a lower heart rate.
+
+**College:** VO₂max +15%, lactate threshold 60 → 72%, more fat oxidation at the same pace.
+
+#### Three weeks in bed
+
+**Middle school:** Lying in bed for three weeks: muscles shrink and weaken, and the same jog becomes hard work.
+
+**College:** 21 days: ~10% smaller, ~22% weaker, VO₂max ~−10%, higher lactate and HR on the same run.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** no weight on the bones either
+
+**College:** disuse: resorption outpaces formation
+
+#### An unaccustomed downhill run
+
+**Middle school:** Running downhill stretches the thigh muscles while they work. The next two days they are sore.
+
+**College:** Eccentric damage: DOMS peaking at 1–2 days, a strength dip and a CK rise.
+
+## See also
+
+- [The heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [The lungs](https://drtomforce.github.io/HumanPhysiology/organs/lungs.html)
+- [The brain](https://drtomforce.github.io/HumanPhysiology/organs/brain.html)
+- [The liver](https://drtomforce.github.io/HumanPhysiology/organs/liver.html)
+- [The pancreas](https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html)
+- [The bones](https://drtomforce.github.io/HumanPhysiology/organs/bones.html)
+- [The skin](https://drtomforce.github.io/HumanPhysiology/organs/skin.html)
+- [Blood & vessels](https://drtomforce.github.io/HumanPhysiology/organs/blood.html)
+
+## Glossary
+
+- **skeletal muscle**: Muscle attached to bones that you move on purpose; striped (striated) under the microscope.
+- **muscle fibre**: One muscle cell: long, thin and with many nuclei.
+- **fascicle**: A bundle of muscle fibres wrapped in perimysium.
+- **myofibril**: A long thread inside a muscle fibre made of sarcomeres joined end to end.
+- **sarcomere**: The repeating contractile unit of a myofibril, from one Z-line to the next (~2–3 µm).
+- **actin**: The protein of the thin filaments that myosin pulls on.
+- **myosin**: The motor protein of the thick filaments; its heads bind actin and pull, using ATP.
+- **titin**: A giant spring-like protein spanning half a sarcomere that sets passive tension.
+- **troponin**: The calcium-sensing protein complex on the thin filament that switches contraction on.
+- **tropomyosin**: A strand along the actin filament that blocks myosin’s binding sites until calcium arrives.
+- **cross-bridge**: A myosin head attached to actin; its cycle of binding, pulling and letting go makes force.
+- **power stroke**: The swing of a myosin head that pulls the thin filament about 10 nm.
+- **sliding filament theory**: The explanation that muscles shorten because thin and thick filaments slide past each other, not because they shorten.
+- **ATP**: Adenosine triphosphate: the cell’s energy currency, split to power the myosin heads and the calcium pumps.
+- **T-tubule**: A tube of cell membrane that carries the action potential deep into the fibre.
+- **sarcoplasmic reticulum**: The muscle fibre’s internal calcium store (SR).
+- **triad**: A T-tubule with an SR terminal cisterna on each side, where excitation is coupled to calcium release.
+- **DHPR**: The dihydropyridine receptor (Cav1.1): the voltage sensor in the T-tubule that opens RyR1.
+- **RyR1**: The ryanodine receptor of skeletal muscle: the channel that releases calcium from the SR.
+- **SERCA**: The pump that returns calcium to the SR, using one ATP for two calcium ions.
+- **excitation–contraction coupling**: The chain from an action potential on the fibre to calcium release and contraction.
+- **rigor**: A state in which myosin heads stay locked to actin because there is no ATP to release them.
+- **motor unit**: One motor neuron and all the muscle fibres it supplies.
+- **motor neuron**: A nerve cell in the spinal cord or brainstem whose axon drives muscle fibres.
+- **size principle**: Henneman’s rule: motor units are recruited from small to large as effort rises.
+- **rate coding**: Raising force by making each motor unit fire faster.
+- **twitch**: A muscle fibre’s brief contraction after one action potential.
+- **tetanus**: A sustained contraction from impulses so frequent that twitches fuse (not the infection of the same name).
+- **neuromuscular junction**: The synapse between a motor nerve ending and a muscle fibre.
+- **acetylcholine**: The chemical messenger (ACh) released by motor nerves onto muscle.
+- **acetylcholinesterase**: The enzyme in the synaptic cleft that breaks down acetylcholine (AChE).
+- **end-plate potential**: The depolarisation of the muscle membrane under the nerve ending when ACh opens its receptors.
+- **safety factor**: How many times bigger the end-plate potential is than needed to fire the fibre (normally 3–4).
+- **myasthenia gravis**: An autoimmune disease in which antibodies destroy acetylcholine receptors, causing weakness that worsens with use.
+- **botulinum toxin**: A bacterial toxin that stops nerves releasing acetylcholine by cutting SNARE proteins.
+- **malignant hyperthermia**: An inherited reaction to some anaesthetics in which RyR1 leaks calcium, causing rigidity and dangerous heating.
+- **dantrolene**: A drug that blocks RyR1 calcium release; the antidote for malignant hyperthermia.
+- **glycogen**: The stored form of glucose: chains of glucose packed into granules.
+- **phosphocreatine**: A high-energy store in muscle that remakes ATP instantly for a few seconds (PCr).
+- **glycolysis**: Breaking glucose down to pyruvate without needing oxygen, making ATP fast; pyruvate becomes lactate when the pace is high.
+- **lactate**: A product of fast glycolysis that is also a fuel for the heart, other muscles and the liver.
+- **lactate threshold**: The exercise intensity at which blood lactate begins to rise above its resting level.
+- **VO₂max**: The most oxygen the body can take up and use each minute in all-out exercise.
+- **mitochondria**: The organelles that make most ATP using oxygen.
+- **eccentric**: A contraction in which the muscle lengthens while it resists, as in going downhill.
+- **DOMS**: Delayed-onset muscle soreness: the stiffness and pain 1–3 days after unaccustomed, mostly eccentric, exercise.
+- **creatine kinase**: An enzyme that leaks from damaged muscle into the blood (CK).
+- **rhabdomyolysis**: Breakdown of muscle releasing myoglobin, potassium and CK into the blood; it can damage the kidneys.
+- **satellite cell**: A stem cell on the surface of a muscle fibre that repairs it and adds nuclei.
+- **muscle spindle**: A stretch sensor inside a muscle that signals its length and how fast it changes.
+- **Golgi tendon organ**: A sensor at the muscle–tendon junction that signals tension.
+- **GLUT4**: The glucose transporter that insulin and contraction move to the surface of muscle and fat cells.
+- **atrophy**: Shrinkage of a muscle (or other tissue) from disuse, illness or ageing.
+- **hypertrophy**: Growth of a muscle by enlarging its fibres.
+- **REM atonia**: The loss of tone in almost all skeletal muscles during REM sleep.
+- **carbohydrate loading**: Eating extra carbohydrate for a few days before a long race to fill muscle glycogen.

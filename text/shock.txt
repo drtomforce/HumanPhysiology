@@ -1,0 +1,974 @@
+# Shock
+
+> Shock means the tissues are not getting the oxygen they need. It happens five different ways: blood lost, a pump that fails, vessels that open up or leak, or something that blocks the flow. Choose one, set how bad it is, then try treatments and watch pressure, flow, lactate and the kidneys over six hours.
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/shock.html · Data: https://drtomforce.github.io/HumanPhysiology/data/shock.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** Asleep, blood pressure is a little lower and the body has less reserve to lose. A bleed or an allergic reaction at night is still shock.
+
+**High school:** Asleep, sympathetic tone and pressure are lower, so the first compensations of shock start from a lower baseline.
+
+**College:** Asleep, sympathetic tone and pressure are lower, so the first compensations of shock start from a lower baseline.
+
+**PhD / MD:** Asleep, sympathetic tone and pressure are lower, so the first compensations of shock start from a lower baseline.
+
+### Rest
+
+**Middle school:** At rest the heart pumps about five litres a minute, and the tissues take up only a quarter of the oxygen it carries. That spare oxygen is what shock uses up first.
+
+**High school:** At rest oxygen delivery is about 1000 mL/min and consumption about 250 mL/min, an extraction ratio of 25%: the reserve that shock draws on before lactate rises.
+
+**College:** At rest oxygen delivery is about 1000 mL/min and consumption about 250 mL/min, an extraction ratio of 25%: the reserve that shock draws on before lactate rises.
+
+**PhD / MD:** At rest oxygen delivery is about 1000 mL/min and consumption about 250 mL/min, an extraction ratio of 25%: the reserve that shock draws on before lactate rises.
+
+### Meal
+
+**Middle school:** After a meal more blood goes to the gut, which leaves a little less for everything else if something goes wrong.
+
+**High school:** After a meal splanchnic flow rises, so a fall in cardiac output reaches the gut and the rest of the venous reservoir earlier.
+
+**College:** After a meal splanchnic flow rises, so a fall in cardiac output reaches the gut and the rest of the venous reservoir earlier.
+
+**PhD / MD:** After a meal splanchnic flow rises, so a fall in cardiac output reaches the gut and the rest of the venous reservoir earlier.
+
+### Exercise
+
+**Middle school:** In the run the muscles take far more oxygen, so a body that is already losing blood runs out of reserve much sooner.
+
+**High school:** In exercise oxygen consumption is several times higher, so the same fall in cardiac output crosses the critical delivery threshold sooner.
+
+**College:** In exercise oxygen consumption is several times higher, so the same fall in cardiac output crosses the critical delivery threshold sooner.
+
+**PhD / MD:** In exercise oxygen consumption is several times higher, so the same fall in cardiac output crosses the critical delivery threshold sooner.
+
+## Pump, pipes and volume
+
+**Middle school:** Every cell needs oxygen. The blood brings it, and the heart pushes the blood round a loop of pipes. Shock is what happens when that stops being enough. Only a few things can go wrong: not enough blood in the loop, a weak pump, pipes that open too wide or leak, or something that blocks the way, like fluid squeezing the heart or a clot in the lungs. Tap a part of the loop.
+
+**High school:** Shock is a failure to deliver enough oxygen to the tissues. Oxygen delivery is the cardiac output times the oxygen in each litre of blood, so shock means the output is too low, the blood carries too little oxygen, or both. The output depends on three things: the pump (the heart), the filling (how much blood is in the veins) and the resistance (how open the small arteries are). Each kind of shock breaks one of them first, and in obstructive shock something outside the pump stops it filling or emptying.
+
+**College:** Oxygen delivery (DO₂) is cardiac output × haemoglobin × 1.34 × saturation, about 1000 mL/min at rest against a consumption of 250 mL/min. Shock is a state of inadequate tissue perfusion with a supply that falls below demand, whatever the blood pressure. The classical groups follow the part that fails: hypovolaemic (haemorrhage; loss of plasma), cardiogenic (pump failure), obstructive (the heart cannot fill or empty: tamponade, tension pneumothorax, a massive pulmonary embolism) and distributive (vasodilatation: sepsis, anaphylaxis).
+
+**PhD / MD:** Shock is a syndrome of cellular oxygen debt: DO₂ falls below the critical value at which oxygen consumption becomes supply-dependent (around 4–5 mL/kg/min, extraction about 0.6–0.7), anaerobic glycolysis rises and lactate accumulates. This page models the circulation as a Guyton venous return curve meeting a cardiac function curve (Guyton 1955), with a baroreflex that raises contractility and resistance and shrinks the unstressed volume. Obstruction enters as a pressure outside the heart (pericardial or intrathoracic), which shifts the cardiac function curve to the right because the heart fills on its transmural pressure, or as a right ventricular afterload that lowers it; the microcirculation itself is not modelled.
+
+## Choose a shock and treat it
+
+**Middle school:** Pick a kind of shock and how severe it is. The chart shows what happens over six hours: pressure, the blood pumped each minute, and lactate, the sign that cells are short of oxygen. The curve on the left is the heart meeting the veins: where they cross is how much blood is pumped. Then try a treatment at the time you choose. Noradrenaline can be given as a fixed dose, or turned up and down to keep the pressure at a target, as nurses do: watch how much it takes.
+
+**High school:** The left figure is the circulation's balance. The heart pumps out whatever the veins send back, and the veins send back more when they are fuller. The flat line is how much blood returns at each filling pressure; the curve is how much the heart pumps. They cross at the cardiac output you get. A bleed lowers the filling, so the line moves left; a weak pump flattens the curve; a vasodilated body shifts the line too; fluid or air squeezing the heart pushes the curve to the right, so the veins must fill harder for the same output. The body compensates by squeezing its veins and arterioles and speeding the heart. A bleed that goes on keeps moving the line left, and bleeds faster the higher the pressure, until it is stopped. Noradrenaline can also be titrated to a target mean pressure: the dose it takes tells you how much the vessels have lost, and a pressure met this way says nothing about the flow.
+
+**College:** Steady-state circulation is the intersection of the venous return curve, VR = (MSFP − RAP) / RVR, with the cardiac function curve. Haemorrhage lowers the mean systemic filling pressure (MSFP) by lowering stressed volume; heart failure lowers the plateau of the function curve; vasodilatation lowers resistance and raises the unstressed volume; tamponade and a tension pneumothorax shift the function curve right by the pressure outside the heart, and a pulmonary embolism lowers it. Each minute the sympathetic drive is solved from the arterial baroreflex, and it changes contractility, resistance and unstressed volume. Lactate is produced when oxygen delivery falls below a critical value and cleared by the liver at a rate that falls with its blood flow. A bleed that goes on flows in proportion to the arterial pressure until it is stopped, which is why trauma teams accept a lower pressure until surgery (permissive hypotension). Noradrenaline titrated to a target MAP (65 mmHg to start with in septic shock) shows the vasopressor requirement, which vasopressin and hydrocortisone lower; a target met with a vasopressor in an empty circulation leaves the output, and the lactate, where they were.
+
+**PhD / MD:** Model (per-minute steps over 6 h): MSFP = (V − Vu)/Cv with Cv = 214 mL/mmHg; cardiac function CO = c·12·(1 − exp(−(RAP + 4)/11)) L/min, so the healthy pair reaches 5.0 L/min at RAP 2 mmHg; MAP = CO·SVR + RAP. The baroreflex drive S solves S = G(MAP_set − MAP(S))/45, bounded to −0.5…1, and follows it with a 2 min lag. Lactate: production 0.9 + 8a + 0.6S mmol/min (a = shortfall of DO₂ below 694 mL/min), clearance 0.9·L·f(CO) in a 35 L space. Catecholamine responsiveness falls and contractility is depressed as lactate rises above 4 mmol/L, the vicious circle of late shock. In tamponade and tension pneumothorax the function curve is CO = c·12·(1 − exp(−(RAP − P_ext + 4)/11)), with P_ext the pressure outside the heart. Ongoing haemorrhage is a fixed hole: q = q₀·MAP/93 (capped at 1.3·q₀) until it is stopped, so raising the pressure before control raises the loss and dilutes the haemoglobin (Bickell et al. 1994; the European trauma guideline, Rossaint et al. 2023, targets a systolic of 80–90 mmHg until the bleeding is controlled, without brain injury). Coagulopathy and clot disruption, the larger harms of fluid in the bleeding patient, are not modelled. Titration: every 5 min the noradrenaline rate moves by 0.01 µg/kg/min per mmHg of error (0.02–0.05 a step, a dead band up to 5 mmHg above the target, a ceiling of 1 µg/kg/min), against the previous minute's MAP; SEPSISPAM (Asfar et al. 2014) found no benefit from 80–85 over 65–70 mmHg, and the 65 trial (Lamontagne et al. 2020) no harm from 60–65 in people over 65. Values follow standard references (Guyton & Hall; Surviving Sepsis 2021; ATLS), not one study.
+
+## Raise the legs: would fluid help?
+
+**Middle school:** Before giving fluid, doctors often lift the legs of a person lying down. Blood in the legs and belly runs back towards the heart, like a small drip of the body's own blood, and it pours back when the legs come down. If the heart pumps clearly more (one tenth more or better), fluid would probably help. If it hardly changes, the heart cannot use more blood, and fluid could do harm. Turn the test on and pick the minute.
+
+**High school:** A passive leg raise is a fluid test that gives no fluid. Tilting a patient from half sitting to lying with the legs up sends about 300 mL of blood from the legs and gut veins to the heart within a minute, and it all goes back when the legs come down. If the cardiac output rises by 10% or more, the heart is on the steep part of its curve and would pump more with fluid (fluid responsive). If not, the heart is on the flat part, and fluid would mostly raise the venous pressure. A healthy person responds too: responding to fluid is not the same as needing it.
+
+**College:** Fluid responsiveness asks whether stroke volume and cardiac output would rise with more preload. A passive leg raise moves about 300 mL of venous blood into the stressed volume, raising the mean systemic filling pressure: the venous return line moves right and meets the cardiac function curve again. On the steep part of the curve the output rises; on the flat part only the right atrial pressure does. A rise in cardiac output of at least 10%, measured within about a minute, predicts that a fluid bolus would raise it, and the test is reversible. Only about half of unstable patients respond, which is why a static central venous pressure is a poor guide to fluid.
+
+**PhD / MD:** The test is read off the model at the chosen minute: 300 mL is added to the stressed volume (Vs, so MSFP rises by 1.4 mmHg) with contractility, resistance, the pressure outside the heart and the baroreflex drive held as they are, because the effect is read within about a minute and may fade after it (Monnet & Teboul 2015); the new crossing of venous return and the cardiac function curve gives the output during the test. A rise of 10% or more counts as responsive (Monnet, Marik & Teboul, Intensive Care Med 2016, meta-analysis: pooled threshold 10 ± 2%, sensitivity 85% and specificity 91%). The Surviving Sepsis Campaign (2021) suggests dynamic measures such as this over static ones. Not modelled: the semi-recumbent start (which adds the splanchnic volume), intra-abdominal hypertension, which blunts the test, and the stroke volume alone rather than the output.
+
+## The five kinds of shock compared
+
+**Middle school:** The same severity of each kind of shock, with no treatment, side by side. They can all drop the pressure, but they look very different: a bleed leaves cold, pale skin and a thin, fast pulse; a failing pump leaves swollen neck veins; a sting or an infection leaves warm, flushed skin at first. A blockage also swells the neck veins, though the heart muscle may be healthy. The numbers show why.
+
+**High school:** Five kinds of shock at the same severity, untreated. The telling difference is the pressure in the central veins (CVP) and the resistance: low CVP with high resistance in a bleed, high CVP with high resistance in a failing pump or a blockage, and low CVP with low resistance (warm skin) in sepsis and anaphylaxis. This is why a clinician examines the neck veins and the skin before choosing a treatment.
+
+**College:** The five profiles: hypovolaemic (low CVP, low CO, high SVR, cold periphery, haemoglobin falls only after fluid shifts), cardiogenic (high CVP, low CO, high SVR), septic (low SVR, CO normal or raised early, falling later with leak and myocardial depression, warm then cold) anaphylactic (low SVR, low CVP from venous pooling, haemoconcentration from plasma leak within minutes) and obstructive (high CVP, low CO, high SVR like cardiogenic shock, with hypoxaemia in a pulmonary embolism or a tension pneumothorax; the column follows the cause chosen above). The table gives the extremes over the six hours.
+
+**PhD / MD:** A haemodynamic classification of shock rests on four measures: cardiac index, filling pressure, systemic vascular resistance and the oxygen extraction (central or mixed venous saturation). Haemoglobin is a late and unreliable marker of blood loss (it falls only as interstitial fluid refills and crystalloid dilutes) and a rising marker of plasma leak. The comparison here uses the page's severity and baroreflex strength, with no treatment.
+
+## Through the lens of every body system
+
+**Middle school:** Shock reaches every organ, because every organ needs oxygen. Here is what it does through each body system.
+
+**High school:** Shock is a whole-body event: each system both suffers from it and takes part in the response.
+
+**College:** Each system contributes to compensation and is injured by hypoperfusion, in an order set by the organ's share of cardiac output and its reserve.
+
+**PhD / MD:** Organ dysfunction follows the distribution of flow: the splanchnic bed and kidneys are sacrificed first by sympathetic vasoconstriction, the brain and heart last through autoregulation and a high extraction.
+
+## Parts
+
+### The pump (heart)
+
+**Middle school:** The heart pumps out as much blood as comes back to it, up to a limit set by how strongly it squeezes. In shock from a failing pump it cannot keep up, and fluid round the heart or air trapped in the chest can squeeze it so it cannot fill. In the other kinds it squeezes harder and faster to make up for the loss.
+
+**High school:** The heart's output depends on how full it is before the beat (the preload), how strongly it squeezes (contractility) and the pressure it pumps against. A heart attack lowers contractility. In bleeding, sepsis and anaphylaxis the heart is healthy but under-filled, so it speeds up to keep the output, which is why a fast pulse is the commonest early sign.
+
+**College:** Cardiac output follows the Frank–Starling relation: stroke volume rises with filling until a plateau set by contractility. In cardiogenic shock the plateau falls and filling pressure rises (CVP up, output down). In the others the heart works on the steep part of its curve, so a loss of filling lowers the output directly; sympathetic drive raises contractility and heart rate to compensate.
+
+**PhD / MD:** The model's cardiac function curve is CO = c·12·(1 − e^−(RAP+4)/11) L/min with c = 1 in health. c falls with infarction (c = 1 − 0.75·severity), with sepsis and anaphylaxis (myocardial depression) and with acidosis (−35% at a lactate of 14 mmol/L), and rises with sympathetic drive, inotropes and adrenaline. In tamponade and tension pneumothorax the curve moves right by the pressure outside the heart; in a pulmonary embolism c falls by up to 70% as the right ventricle meets a sudden afterload. Afterload dependence of the failing left ventricle is not modelled.
+
+### The small arteries (resistance)
+
+**Middle school:** The small arteries are like taps. Narrowing them raises the pressure and sends blood to the vital organs first; opening them wide, as in an infection or an allergic reaction, makes the pressure fall even if the heart pumps well.
+
+**High school:** Pressure is flow times resistance, so a falling flow can be partly hidden by narrowing the small arteries. That is why skin is cold and pale in a bleed. In sepsis and anaphylaxis the signals that open the vessels (nitric oxide, histamine) win, resistance falls, the skin stays warm and the pressure drops. Noradrenaline narrows the vessels and raises the pressure.
+
+**College:** Mean arterial pressure = cardiac output × systemic vascular resistance + right atrial pressure. Resistance rises in hypovolaemic and cardiogenic shock (sympathetic α₁ tone, angiotensin II, vasopressin) and falls in distributive shock (nitric oxide, prostanoids, histamine, a relative vasopressin deficiency). Raising the pressure with a vasopressor does not by itself raise the flow.
+
+**PhD / MD:** SVR₀ = 18.1 mmHg per L/min (about 1450 dyn·s·cm⁻⁵). Sympathetic drive raises it up to 100% (scaled by vascular responsiveness), sepsis lowers it by 65% and anaphylaxis by 75% at full severity, and noradrenaline raises it by 0.9·d/(d + 0.2) with d in µg/kg/min (the receptor reserve is lost as lactate rises). In sepsis vasopressin adds 35% × the septic insult through V1 receptors, unblunted by acidosis, and hydrocortisone raises noradrenaline's effect over hours.
+
+### The veins (the reservoir)
+
+**Middle school:** About two thirds of your blood sits in the veins, mostly as a reserve that only fills them and does no pushing. Only the part that stretches the walls pushes blood back to the heart. Squeezing the veins moves some of the reserve into use.
+
+**High school:** Most of the blood in the veins is the unstressed volume: it fills the vessels without stretching them. Only the stressed volume (about a third) creates the pressure that drives blood back to the heart. Squeezing the veins turns unstressed volume into stressed, like a self-transfusion of up to half a litre. In anaphylaxis and sepsis the veins widen, so the reserve grows and the same blood is no longer enough.
+
+**College:** Mean systemic filling pressure (MSFP, about 7 mmHg) = stressed volume / compliance. Venous return = (MSFP − RAP)/RVR. Haemorrhage lowers the stressed volume directly; venoconstriction (sympathetic, noradrenaline) lowers the unstressed volume and so raises MSFP; vasodilatation raises it.
+
+**PhD / MD:** V = 5000 mL, Vu = 3500 mL, Cv = 214 mL/mmHg (stressed volume 1500 mL), RVR = 1.0 mmHg per L/min. The baroreflex shrinks Vu by up to 12% (about 420 mL), noradrenaline by up to 10%, and sepsis and anaphylaxis raise it by 12% and 25% at full severity.
+
+### The tissues (oxygen and leak)
+
+**Middle school:** The tissues take the oxygen from the blood. When too little arrives they switch to a back-up way of making energy that makes lactic acid, and the kidneys, which need a good pressure to make urine, are among the first to complain. In sepsis and allergy the small vessels also leak fluid into the tissues.
+
+**High school:** Normally the tissues take up a quarter of the oxygen the blood carries, so there is a large reserve. Once delivery falls below about half its normal value they cannot take more and start making lactate. Lactate is both a marker (a high value means the tissues are in trouble) and a source of acid. The kidneys stop filtering when the pressure falls below about 65 mmHg, so little urine is passed.
+
+**College:** Oxygen extraction rises from 25% to a ceiling of about 60–70% as delivery falls; below the critical delivery oxygen consumption becomes supply-dependent and lactate rises, with an acidosis that lowers catecholamine responsiveness. Capillary leak (endothelial glycocalyx damage in sepsis, histamine in anaphylaxis) moves plasma into the interstitium, raising haemoglobin while the filling falls.
+
+**PhD / MD:** DO₂ = CO·Hb·1.34·SaO₂ (SaO₂ 0.98). The model sets the critical DO₂ at 694 mL/min (extraction 0.36), a clinical, not a mitochondrial, threshold that reflects uneven regional flow; lactate production rises by 8 mmol/min per unit of shortfall. Urine flow is 60 mL/h at MAP ≥ 80 mmHg and falls to zero at 50 mmHg (renal autoregulation gives way below about 80).
+
+### The blood itself (volume and haemoglobin)
+
+**Middle school:** The blood is about five litres, with red cells to carry the oxygen. A bleed loses both. Salt water given into a vein quickly leaves the blood; only a quarter stays after half an hour. Red cell units carry more oxygen and stay.
+
+**High school:** Five litres of blood, about 45% red cells. Losing blood loses volume and oxygen carriers together. At first the haemoglobin does not change because plain blood is lost; it falls later as fluid from the tissues refills the vessels and as salt-water drips dilute what is left. A drip of saline spreads through the whole fluid of the body, so only about a quarter stays in the blood.
+
+**College:** Blood volume is about 70 mL/kg (5 L). Haemorrhage lowers it at constant haematocrit; transcapillary refill (about 0.6 of the loss over several hours) and crystalloid dilute the red cells. Isotonic crystalloid distributes through the extracellular space, so about 25% of it stays in the plasma after 30–40 minutes; red cell concentrate (about 300 mL at a haematocrit of 0.6 per unit here) stays.
+
+**PhD / MD:** In the model haemoglobin = 150 g/L × (Hct/0.42), Hct = red cell mass/volume. Haemorrhage removes red cells at the current haematocrit over 15 min; refill is 0.6 × the loss with a time constant of 150 min; crystalloid retention is 0.25 of the volume infused with a time constant of 40 min; leak in sepsis is 5 mL/min × severity and in anaphylaxis 1200 mL × severity over a 12 min exponential.
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** Shock is a failure of the circulatory system's job, which is to deliver oxygen: the heart, the arteries and veins and the blood volume can each give way, or something can block the flow through them.
+
+**High school:** The circulation is the system being tested. Each kind of shock breaks a different link, and the compensations (a fast heart, narrowed vessels, squeezed veins) are all circulatory.
+
+**College:** The circulatory system carries the whole response: baroreflex-driven tachycardia, arteriolar constriction, venoconstriction and transcapillary refill.
+
+**PhD / MD:** Compensation draws on the baroreflex, the renin–angiotensin–aldosterone system and vasopressin, with a gain that falls with acidosis.
+
+### Nervous
+
+**Middle school:** The brain notices a fall in pressure and tells the heart to speed up and the vessels to squeeze. If the pressure falls too far the brain itself goes short of blood, and the person becomes confused and drowsy.
+
+**High school:** The baroreceptors tell the brainstem within seconds, and sympathetic nerves speed the heart and narrow the vessels. A confused or drowsy patient is a warning sign of poor brain perfusion.
+
+**College:** Sympathetic discharge raises heart rate, contractility and vascular tone; cerebral autoregulation holds flow until the MAP falls below about 60 mmHg.
+
+**PhD / MD:** The arterial baroreflex acts within seconds; beta-blockade or autonomic neuropathy blunts the tachycardia that is normally the earliest sign.
+
+### Endocrine
+
+**Middle school:** Hormones back up the nerves: adrenaline speeds the heart, and others hold on to salt and water and narrow the vessels. In an allergic reaction, adrenaline is also the treatment.
+
+**High school:** Adrenaline and noradrenaline, cortisol, renin and angiotensin, aldosterone and vasopressin all rise in shock; a drug dose of adrenaline treats anaphylaxis by reversing the mediators' effects.
+
+**College:** The endocrine response includes catecholamines, the RAAS, ADH and cortisol; stress hyperglycaemia and relative adrenal insufficiency complicate prolonged septic shock.
+
+**PhD / MD:** Vasopressin and corticosteroids are second-line agents in refractory septic shock (Surviving Sepsis 2021).
+
+### Respiratory
+
+**Middle school:** Lactic acid makes the blood acidic, and the lungs answer by breathing deeper and faster. Meanwhile an allergic reaction can narrow the airways as well.
+
+**High school:** Lactic acidosis drives rapid, deep breathing. In anaphylaxis, airway swelling and wheeze add to the problem; in cardiogenic shock fluid backs up into the lungs. A clot in the lungs or a tension pneumothorax is both a lung problem and a cause of shock, and lowers the oxygen in the blood too.
+
+**College:** Respiratory compensation lowers PaCO₂ by about 1.2 mmHg for each 1 mmol/L fall in bicarbonate; pulmonary oedema complicates cardiogenic shock, and ARDS follows sepsis.
+
+**PhD / MD:** Gas exchange enters only as a fall in SaO₂ with a pulmonary embolism (ventilation–perfusion mismatch) or a tension pneumothorax (shunt through the collapsed lung); the lungs' own mechanics are on the lungs page.
+
+### Digestive
+
+**Middle school:** When blood is short, the gut is one of the first places the body shuts off to save blood for the heart and brain. A gut starved of blood can leak germs into the blood.
+
+**High school:** Splanchnic flow is cut early by sympathetic vasoconstriction, so the gut is injured in prolonged shock and its barrier may fail.
+
+**College:** Splanchnic vasoconstriction diverts flow to the brain and heart; mucosal ischaemia causes bacterial translocation, and the hepatic clearance of lactate falls with the fall in liver blood flow.
+
+**PhD / MD:** In the model hepatic lactate clearance falls with cardiac output (0.2 of normal at a CO of 0.8 L/min) and with acidosis.
+
+### Urinary
+
+**Middle school:** The kidneys need a good pressure to make urine. When the pressure falls, they make less, and passing little urine is one of the best bedside signs that blood flow is poor.
+
+**High school:** Below a mean pressure of about 65–80 mmHg the kidneys cannot keep their filtering steady. Urine flow below about 35 mL/h in an adult is a sign of poor perfusion, and prolonged shock damages the kidneys.
+
+**College:** Renal autoregulation fails below a MAP of about 80 mmHg, and urine output below 0.5 mL/kg/h is a marker of hypoperfusion; acute tubular injury follows prolonged ischaemia.
+
+**PhD / MD:** The model's urine flow falls linearly from 60 mL/h at 80 mmHg to zero at 50 mmHg, and it ignores ADH and the tubule's own damage.
+
+### Immune
+
+**Middle school:** In an infection, the immune system's own signals make the vessels widen and leak. In an allergic reaction, the signals are different but the result is the same.
+
+**High school:** Cytokines in sepsis and histamine in anaphylaxis open the vessels and make them leak. The spleen squeezes a reserve of red cells into the blood in a bleed.
+
+**College:** Distributive shock is mediated by cytokines, nitric oxide and endothelial glycocalyx damage (sepsis) or by mast cell mediators (histamine, tryptase) in anaphylaxis; antibiotics, source control or adrenaline treat the cause.
+
+**PhD / MD:** The model sets leak as a fixed function of severity; the immune response itself is not modelled.
+
+### Musculoskeletal
+
+**Middle school:** Muscle holds a big share of the body's blood supply, and when blood is short it is shut off to protect the vital organs. Muscles then make lactic acid, and a broken thigh bone can bleed a litre or more.
+
+**High school:** A broken femur or pelvis can lose one to several litres of blood into the surrounding muscle, so a fracture is a common cause of hypovolaemic shock.
+
+**College:** Muscle holds about 20% of cardiac output at rest and is a major source of lactate in shock; major fractures (pelvis, femur) can lose 1–2 L or more.
+
+**PhD / MD:** Not modelled: the skeletal source of bleeding and the muscle's own lactate.
+
+### Integumentary
+
+**Middle school:** The skin shows what is going on: cold, pale, clammy skin means narrowed vessels, as in a bleed or a failing pump; warm, flushed skin can mean wide-open vessels, as in an infection or an allergic reaction.
+
+**High school:** Skin is the first place the body saves blood from. Cold, pale, clammy skin and a slow return of colour after pressing (capillary refill) point to a bleed or a failing pump; warm flushed skin, hives and swelling suggest distributive shock.
+
+**College:** Capillary refill time of more than 2–3 s and cool mottled skin reflect sympathetic vasoconstriction; vasodilated warm skin is typical of early sepsis and anaphylaxis (with urticaria and angioedema).
+
+**PhD / MD:** Not modelled quantitatively: skin is described from the vascular resistance at each moment.
+
+### Reproductive
+
+**Middle school:** In a pregnant woman shock needs special care: the baby's blood supply depends on the mother's, and a large womb can press on the big veins when she lies on her back.
+
+**High school:** Pregnancy changes the picture: blood volume is higher, so a bleed can be hidden for longer, and the womb can reduce venous return when the mother lies flat.
+
+**College:** Obstetric haemorrhage and septic abortion are leading causes of shock in women of childbearing age; blood volume is 40–50% higher in late pregnancy and the pulse and pressure change late.
+
+**PhD / MD:** Not modelled: the pregnant circulation and the placental flow.
+
+## Predict, then watch
+
+### A bleed hidden by a normal pulse
+
+#### Setting
+
+**Middle school:** A man in his sixties takes a beta-blocker for his heart. He is knocked off his bike and is bleeding into his thigh from a broken femur, about a litre and a half by the time the ambulance comes. His pulse is only a little faster than usual.
+
+**High school:** A 64-year-old man on bisoprolol has lost about 1.5 L of blood from a closed femoral fracture. His heart rate is 78 beats/min. The paramedic must decide whether his normal-looking pulse means he is safe.
+
+**College:** A 64-year-old on bisoprolol has lost about 1.5 L (30%) of his blood volume into the thigh. His heart rate is 78/min and his blood pressure is lower than his usual. The model sets his baroreflex response to 10%.
+
+**PhD / MD:** Beta-blockade blunts the chronotropic response to hypovolaemia, as in older patients on rate-limiting drugs (ATLS 10th ed. cautions that heart rate is an unreliable guide).
+
+**Ask:** What has happened to his pressure and the blood his heart pumps?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+Nothing much: a pulse that is hardly faster means the loss is small
+
+**Reconcile:** The pulse is the body's response to a loss, not a measure of it. With the response blunted the loss still lowers the filling and the output; look at the output and pressure readouts.
+
+##### Hypothesis 2
+
+His pressure and his cardiac output both fall, though the pulse barely shows it
+
+**Reconcile:** Correct: the filling falls whatever the pulse does, so the output and the pressure fall, and without the compensation they fall further.
+
+##### Hypothesis 3
+
+His pressure rises, because the beta-blocker narrows his vessels
+
+**Reconcile:** Beta-blockers do not narrow the arteries. They blunt the compensation, so the pressure falls further.
+
+**Deeper:** Heart rate is a poor guide to blood loss, particularly in older patients, on beta-blockers or calcium channel blockers, and in athletes; a rise is absent in a substantial share of hypotensive trauma patients. Pressure, lactate and base deficit, shock index and urine flow are less affected. ATLS (10th ed., American College of Surgeons) lists the physiologic response to haemorrhage by class. This page's 10% reflex is a model choice for near-complete blockade.
+
+### Coping at half an hour
+
+#### Setting
+
+**Middle school:** A woman in her fifties falls from a ladder and breaks her pelvis. She has lost about a litre of blood inside, and it keeps oozing slowly. At half an hour her pressure is only a little low and she is talking. Nobody has found the bleeding yet.
+
+**High school:** A 55-year-old with a pelvic fracture has lost about 1 L of blood. Thirty minutes in, her mean pressure is about 80 mmHg and she is alert. The fracture keeps bleeding at around 5 mL/min, and no one stops it.
+
+**College:** Pelvic fracture: 1 L lost in the first 15 min, then ongoing bleeding of about 5 mL/min at a normal pressure. Compensated at 30 min (MAP ~80 mmHg); no haemorrhage control.
+
+**PhD / MD:** Ongoing low-rate haemorrhage after an initial class II loss: the baroreflex holds MAP at 30 min while the loss continues, a pattern behind delayed deaths from pelvic and abdominal bleeding.
+
+**Ask:** What will her pressure, her lactate and the blood she has lost be at six hours?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+Much as at half an hour: her body has compensated, and refilling from the tissues will keep up
+
+**Reconcile:** Refill replaces only part of the loss, and slowly. A bleed that goes on keeps lowering the filling, and compensation that held at 30 minutes cannot hold for ever.
+
+##### Hypothesis 2
+
+Worse: more than twice the first loss is gone, the pressure falls and the lactate rises, though she looked stable at first
+
+**Reconcile:** Correct: about 2.5 L is lost by six hours. Compensation hid the bleed at first, then ran out: the pressure falls, the lactate climbs and the urine dwindles.
+
+##### Hypothesis 3
+
+Better: as the pressure falls the bleeding stops on its own, so she recovers as after a single bleed
+
+**Reconcile:** A lower pressure does slow the bleeding, which is the idea behind permissive hypotension, but it does not stop it. Only stopping the bleeding treats the cause.
+
+**Deeper:** Most deaths from bleeding after injury happen in the first hours, many from pelvic, abdominal and chest bleeding that is not visible from outside. A pressure held by compensation is no proof of safety: by the time the systolic pressure falls, around 30% of the blood volume may be gone (ATLS class III). Treatment is to find and stop the bleeding (a pelvic binder, surgery, angiographic embolisation), with blood products and tranexamic acid early, and, until the bleeding is controlled, a lower target pressure (a systolic of 80–90 mmHg without brain injury; Rossaint et al. 2023). Earlier trials of fluid before control (Bickell et al. 1994) found more deaths with immediate crystalloid than with delayed resuscitation in penetrating torso injury. The page's ongoing bleed flows in proportion to the arterial pressure, a model choice.
+
+### A pressure target met in a bleed
+
+#### Setting
+
+**Middle school:** A young woman has lost about half her blood in a crash. There is no blood to give her yet, so from half an hour the team starts a drip of a drug that tightens the blood vessels, and turns it up whenever her pressure falls below the target.
+
+**High school:** A 30-year-old has lost about 2.5 L of blood. From 30 minutes, with no blood or fluid, she is given noradrenaline, turned up and down to keep her mean pressure at 65 mmHg.
+
+**College:** Class IV haemorrhage (2.5 L in 15 min). From 30 min, noradrenaline only, titrated to a MAP of 65 mmHg; no volume and no haemorrhage control.
+
+**PhD / MD:** Class IV haemorrhage treated with a vasopressor titrated to a MAP of 65 mmHg and no volume replacement.
+
+**Ask:** Her pressure reaches the target. What happens to the blood her heart pumps, and to her lactate, over six hours?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+Both recover: with the pressure back at 65, blood reaches the organs again and the lactate falls
+
+**Reconcile:** Pressure is flow times resistance. Noradrenaline raises the resistance, so the pressure rises with hardly any more flow, and the cells stay short of oxygen.
+
+##### Hypothesis 2
+
+The output stays about as low as with no drug and the lactate climbs almost as high: the pressure is met, the flow is not
+
+**Reconcile:** Correct: the output stays between 2 and 3 L/min and the lactate climbs past 20 mmol/L, close to the untreated run. The pulse even slows, because the body's pressure sensors now read a pressure that looks safe.
+
+##### Hypothesis 3
+
+Both get much worse than with no treatment, because the narrowed vessels cut off the flow
+
+**Reconcile:** In this model the flow is set by how full the veins are, so narrowing the small arteries costs little output; it does not help either. In patients, high doses in an empty circulation can starve the gut and skin of blood, which the model leaves out.
+
+**Deeper:** In haemorrhage the problem is volume. The European trauma guideline (Rossaint et al. 2023) gives a vasopressor such as noradrenaline only for life-threatening hypotension, alongside fluid and blood, while the bleeding is being controlled. In septic shock, where the vessels themselves have lost their tone, noradrenaline is the first drug, titrated to a mean pressure of 65 mmHg (Surviving Sepsis Campaign 2021). A pressure met with a vasopressor can hide an empty circulation, so whether it is enough is judged on flow: the lactate and how fast it clears, the urine, capillary refill and the mind. The page's noradrenaline also tightens the veins (at most 10% of the unstressed volume), which is why it lifts the output a little; gut and skin ischaemia from high doses are not modelled.
+
+### A litre of fluid for a weak heart
+
+#### Setting
+
+**Middle school:** A woman in her seventies has a large heart attack. Her pressure is low and her skin is cold and damp, and the veins in her neck are swollen. A junior doctor gives her a litre of saline as they would for a bleed.
+
+**High school:** A 74-year-old woman with an anterior myocardial infarction has a pressure of 70 mmHg, cold clammy skin and a raised jugular venous pressure. A litre of saline is started at the hour mark.
+
+**College:** Large anterior STEMI with cardiogenic shock: severity 80% (contractility to 40% of normal), 1 L of crystalloid started at 60 min.
+
+**PhD / MD:** Cardiogenic shock after a large infarct: the venous return curve meets a depressed cardiac function curve at a high right atrial pressure, so more filling mostly raises the pressure behind the heart.
+
+**Ask:** What does the saline do to the pressure in her veins and to the blood she pumps six hours later?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+Her pressure in the veins rises and her output rises too
+
+**Reconcile:** In a bleed, yes. Here the veins are already full: the extra fluid raises the venous pressure but a weak heart cannot pump more, so the output does not improve.
+
+##### Hypothesis 2
+
+The venous pressure rises higher and her output is no better: her lactate is still high at six hours
+
+**Reconcile:** Correct: the filling pressure was already high, and the failing pump cannot use more of it.
+
+##### Hypothesis 3
+
+Nothing changes, because a litre of saline is too small to matter
+
+**Reconcile:** A litre does change the filling: about a quarter stays in the blood and it is enough to raise the venous pressure measurably.
+
+**Deeper:** In cardiogenic shock after myocardial infarction the right atrial pressure is already high, and the treatment is reperfusion with inotropes or mechanical support rather than fluid, unless the patient is also hypovolaemic (SHOCK trial, Hochman et al. 1999, for revascularisation; ESC 2023 acute coronary syndromes guideline). A dobutamine dose or noradrenaline on the page raises the pressure without much change in output.
+
+### No blood lost, yet the haemoglobin is high
+
+#### Setting
+
+**Middle school:** A woman is stung by a wasp in the garden. Within minutes her face swells, she is dizzy and she collapses. She has not lost a drop of blood. A blood test half an hour later shows a haemoglobin that is not low.
+
+**High school:** A 30-year-old with a known wasp allergy collapses ten minutes after a sting, with hives, a pulse of 130 and a pressure of 60. No blood has been lost. Her haemoglobin is measured half an hour later.
+
+**College:** Severe anaphylaxis (severity 70%) with plasma leak into the tissues of about 800 mL over the first half hour, and no treatment yet.
+
+**PhD / MD:** Anaphylaxis: mast-cell mediators raise vascular permeability, plasma leaves the circulation, and haemoconcentration appears within minutes (up to 35% of plasma volume shifts in 10 min).
+
+**Ask:** What does her haemoglobin do?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+It falls, as it does in a bleed
+
+**Reconcile:** No blood was lost, so no red cells were lost; and plain blood loss does not lower the haemoglobin at first anyway.
+
+##### Hypothesis 2
+
+It stays the same, because she has not bled
+
+**Reconcile:** The red cells are all still there, but plasma has leaked out, so they are more concentrated.
+
+##### Hypothesis 3
+
+It rises, because plasma has left the blood
+
+**Reconcile:** Correct: the red cells stay and the plasma shrinks, so the same haemoglobin is carried in a smaller volume of blood.
+
+**Deeper:** Haemoconcentration is a feature of the plasma shift in anaphylaxis and capillary leak syndromes: up to a third of the circulating volume may leave in minutes (Fisher 1986). A rising haemoglobin or haematocrit with hypotension and no bleeding points to a leak, while after a bleed the haemoglobin falls later, once the vessels refill from the tissues and are diluted by treatment. Adrenaline into the thigh is the first-line treatment in resuscitation guidelines.
+
+### Swollen neck veins and a healthy heart
+
+#### Setting
+
+**Middle school:** A young man is brought in after a stab wound just left of his breastbone. He has hardly bled on the outside. He is pale and sweaty, his pressure is low, and the veins in his neck are swollen even though he is sitting up. His heart muscle was healthy until today.
+
+**High school:** A 24-year-old with a stab wound to the left chest has a pressure of 80/60, a pulse of 110 and distended neck veins. Little blood has been lost externally. Blood is collecting in the pericardial sac.
+
+**College:** Penetrating chest trauma with suspected cardiac tamponade (severity 70% on the model's scale), untreated for the first half hour.
+
+**PhD / MD:** Acute tamponade: the pericardium's steep pressure–volume curve means a small volume of blood raises pericardial pressure sharply, and filling depends on the transmural pressure.
+
+**Ask:** What do the pressure in his central veins and the blood his heart pumps do in the first half hour?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+Both fall, as in any bleed: he is short of blood
+
+**Reconcile:** In a bleed the venous pressure falls. Here it rises: the blood is there but cannot get into the squeezed heart.
+
+##### Hypothesis 2
+
+The venous pressure rises while the output falls, though the heart muscle is healthy
+
+**Reconcile:** Correct: the heart can only fill to the difference between the pressure inside and outside it, so blood backs up in the veins and the output falls.
+
+##### Hypothesis 3
+
+Both rise: a fuller venous system pushes more blood into the heart
+
+**Reconcile:** More pressure in the veins does not help a heart squeezed from outside: the output falls, and only draining the fluid restores it.
+
+**Deeper:** Beck's triad (low pressure, raised venous pressure and quiet heart sounds) is the classic sign of tamponade, though all three are present in only a minority of patients. The pericardium stretches slowly over weeks but hardly at all in minutes, so 100–200 mL of blood after a wound can be enough, where a slowly growing effusion can reach a litre or more (Spodick 2003). Fluid raises the venous pressure further and buys a little time; draining the pericardium (pericardiocentesis or surgery) treats the cause. Try it with Relieve it on the page.
+
+### Lift the legs before the drip
+
+#### Setting
+
+**Middle school:** A woman of seventy has had a big heart attack. Half an hour later her blood pressure is low and her hands are cold. The nurse wants to run in a bag of fluid. The doctor first lowers the head of the bed and lifts her legs, and watches the heart's output on a monitor.
+
+**High school:** A 70-year-old woman is hypotensive 30 minutes after a large anterior myocardial infarction. Before giving a fluid bolus, the team does a passive leg raise, which returns about 300 mL of her own venous blood to the heart for a minute, and measures her cardiac output.
+
+**College:** Hypotension 30 min after a large infarct (pump function cut by 60% on the model's scale). A passive leg raise is used to test fluid responsiveness, with a threshold of a 10% rise in cardiac output.
+
+**PhD / MD:** A passive leg raise as a reversible preload challenge in suspected cardiogenic shock; the response is read as the change in cardiac output, threshold 10%.
+
+**Ask:** With her legs raised, how does her heart's output change, compared with the rise a healthy heart would give?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+It rises more than a healthy heart's: a weak heart needs filling most
+
+**Reconcile:** A weak heart sits on the flat part of its curve, where more filling adds little. Look at the change in output: it is smaller than a healthy heart's, under the 10% that would predict a response to fluid.
+
+##### Hypothesis 2
+
+It rises less than a healthy heart's, while the venous pressure rises more
+
+**Reconcile:** Correct: the failing heart works on the flat part of its curve, so the extra blood mostly raises the pressure behind it. Fluid would congest rather than help; her output needs the pump treated.
+
+##### Hypothesis 3
+
+It falls: the extra blood overloads the heart at once
+
+**Reconcile:** A Frank–Starling curve flattens but does not turn down within the range a leg raise reaches: the output still rises a little, just less than the 10% that predicts a response to fluid.
+
+**Deeper:** A rise in cardiac output of at least 10% during a passive leg raise predicts a response to a fluid bolus with a pooled sensitivity of 85% and specificity of 91% (Monnet, Marik & Teboul 2016). The test moves about 300 mL from the lower body and is read within a minute (Monnet & Teboul 2015); it needs a real-time measure of output, because the pulse pressure is a poor substitute. A healthy person is fluid responsive too, which is why the question is not whether output would rise but whether more output is needed. The model's 8% here is close to the threshold, because its depressed curve keeps the healthy curve's shape; real failing ventricles are often flatter still. Try the bleed scenario for the opposite answer.
+
+## Changes and ready-made scenarios
+
+**Healthy:** A healthy circulation: nothing changed yet. Choose a kind of shock, set its severity or try a treatment, and the changes will appear here with the sections they reach.
+
+### Notes
+
+#### Fail bleed
+
+**Middle school:** Blood is lost, so the veins hold less: the pump has less to push and the output falls by {co30} L/min here.
+
+**High school:** A haemorrhage of {vol} mL leaves a smaller stressed volume, so the heart's output falls to {co30} L/min.
+
+**College:** A loss of {vol} mL lowers the mean systemic filling pressure and so the venous return; cardiac output falls to {co30} L/min after 30 minutes.
+
+**PhD / MD:** Stressed volume falls by the loss less the autotransfusion; refill and the red cell loss follow the constants in the model comment.
+
+#### Bleed on
+
+**Middle school:** The wound keeps bleeding ({ongo} mL a minute at a normal pressure, less as the pressure falls), {stopTxt}: {lost6} L lost in all by six hours, and the haemoglobin is {hb6} g/L.
+
+**High school:** A bleed that goes on at {ongo} mL/min at a normal pressure, {stopTxt}, keeps lowering the filling: {lost6} L lost by six hours and a haemoglobin of {hb6} g/L. The higher the pressure, the faster it bleeds.
+
+**College:** Ongoing haemorrhage at {ongo} mL/min at a MAP of 93 mmHg, scaled with MAP, {stopTxt}: a total loss of {lost6} L and Hb {hb6} g/L at 6 h. Raising the pressure before control raises the loss.
+
+**PhD / MD:** q = {ongo}·MAP/93 mL/min (capped at 1.3×), {stopTxt}: {lost6} L lost, Hb {hb6} g/L at 6 h. No coagulopathy or clot disruption is modelled.
+
+#### Fail cardio
+
+**Middle school:** The pump is weaker, so the blood backs up in the veins (central venous pressure {cvp30} mmHg) and the output falls to {co30} L/min.
+
+**High school:** A failing pump leaves the filling pressure high and the output low: central venous pressure {cvp30} mmHg and a cardiac output of {co30} L/min.
+
+**College:** Reduced contractility flattens the cardiac function curve: CVP {cvp30} mmHg, CO {co30} L/min.
+
+**PhD / MD:** c = 1 − 0.75·severity: CVP {cvp30} mmHg and CO {co30} L/min at 30 min.
+
+#### Fail press
+
+**Middle school:** Something is pressing on the heart from outside ({cause}), so it cannot fill. Blood backs up in the veins (venous pressure {cvp30} mmHg) and the output falls to {co30} L/min, though the heart muscle itself is healthy.
+
+**High school:** With {cause} pressing on it, the heart can only fill to the difference between the pressure inside and outside it. The venous pressure rises to {cvp30} mmHg and the output falls to {co30} L/min: the neck veins swell and the pressure falls.
+
+**College:** External pressure shifts the cardiac function curve right: the venous return curve is met at a higher RAP ({cvp30} mmHg) and a lower CO ({co30} L/min). Fluid raises the filling pressure and buys time; only relief of the pressure restores the curve.
+
+**PhD / MD:** Transmural filling pressure = RAP − P_ext: CVP {cvp30} mmHg, CO {co30} L/min and SaO₂ {sat30}% at 30 min.
+
+#### Fail clot
+
+**Middle school:** A clot blocks the arteries of the lungs, so the right side of the heart cannot push blood through. Blood backs up in the veins (venous pressure {cvp30} mmHg), the output falls to {co30} L/min and the oxygen in the blood falls to {sat30}%.
+
+**High school:** A large clot in the lungs raises the pressure the right ventricle must pump against. It fails, the venous pressure rises to {cvp30} mmHg and the output falls to {co30} L/min, while poorly matched air and blood flow lower the oxygen saturation to {sat30}%.
+
+**College:** Massive pulmonary embolism: an acute rise in right ventricular afterload lowers the cardiac function curve (CVP {cvp30} mmHg, CO {co30} L/min) and V/Q mismatch lowers SaO₂ to {sat30}%.
+
+**PhD / MD:** The right ventricle's afterload is lumped into c × (1 − 0.7 × severity): CVP {cvp30} mmHg, CO {co30} L/min, SaO₂ {sat30}% at 30 min.
+
+#### Fail dist
+
+**Middle school:** The vessels are wider and leaky, so the pressure falls to {map30} mmHg even though the pump is working.
+
+**High school:** Vasodilatation and leak lower the resistance and the filling: a pressure of {map30} mmHg with the output at {co30} L/min.
+
+**College:** The fall in SVR and the rise in unstressed volume lower the pressure to {map30} mmHg while the output stays at {co30} L/min.
+
+**PhD / MD:** SVR and unstressed volume follow the severity; leak is exponential in anaphylaxis and steady in sepsis.
+
+#### No abx
+
+**Middle school:** The infection ({where}) gets no antibiotics, so the germs keep making the vessels wide and leaky. Fluid and drugs only buy time.
+
+**High school:** Without antibiotics the infection ({where}) keeps driving the shock: by six hours the pressure is {map6} mmHg and the lactate {lac6} mmol/L. Fluid and noradrenaline support the circulation but do not treat the cause.
+
+**College:** Untreated infection ({where}) sustains the vasodilatation, leak and myocardial depression: MAP {map6} mmHg and lactate {lac6} mmol/L at 6 h. Supportive care buys time; antibiotics and source control treat the cause.
+
+**PhD / MD:** The infection's drive K stays at 1 (antibiotics never given): MAP {map6} mmHg, lactate {lac6} mmol/L at 6 h.
+
+#### Abx
+
+**Middle school:** Antibiotics at {abx} minutes start to kill the germs in {where}. Slowly the vessels tighten and stop leaking: by six hours the infection's push is down to {K6}%, and the pressure is {map6} mmHg.
+
+**High school:** Antibiotics at {abx} minutes treat the cause: the infection's drive falls to {K6}% by six hours, the resistance and the pressure recover (mean pressure {map6} mmHg) and the lactate is {lac6} mmol/L. The later they come, the more fluid has leaked and the more lactate has built up first.
+
+**College:** Antibiotics at {abx} min ({where}, with any source drained): the septic drive falls to {K6}% by 6 h, SVR and vascular responsiveness recover, MAP {map6} mmHg, lactate {lac6} mmol/L. Mortality rises with each hour's delay (Kumar 2006; Seymour 2017), hence the one-hour target.
+
+**PhD / MD:** K relaxes to 0 from minute {abx} with τ = 360 min (a model choice; real shock reversal takes days): K = {K6}% at 6 h, MAP {map6} mmHg, lactate {lac6} mmol/L.
+
+#### Abx undrained
+
+**Middle school:** Antibiotics at {abx} minutes help, but the bowel is still leaking into the belly and the pus is not drained, so the infection's push only falls to {K6}%.
+
+**High school:** Antibiotics at {abx} minutes cannot clear a collection of pus that is still being fed by a leaking bowel: the infection's drive stalls at {K6}% by six hours. Surgery or a drain (source control) is needed as well.
+
+**College:** Antibiotics without source control in a bowel perforation: poor penetration into pus and continued contamination leave the septic drive at {K6}% at 6 h (MAP {map6} mmHg, lactate {lac6} mmol/L). The Surviving Sepsis guideline asks for source control as soon as practical.
+
+**PhD / MD:** With src = abdo and no drainage K relaxes only to 0.6 (a model choice) from minute {abx}: {K6}% at 6 h.
+
+#### Avp
+
+**Middle school:** A second drug, vasopressin, narrows the vessels in a different way from noradrenaline. By six hours the pressure is {map6} mmHg instead of {mapNoAvp}, and the heart does not have to race as hard.
+
+**High school:** Vasopressin (0.03 units/min) narrows the small arteries through its own receptor, so it still works when acid in the blood blunts noradrenaline. In sepsis the body's own vasopressin runs low, so a small dose replaces it: {map6} mmHg at six hours against {mapNoAvp} without it.
+
+**College:** Vasopressin acts on V1 receptors, independent of adrenergic receptors and less affected by acidosis; septic shock has a relative vasopressin deficiency (Landry 1997). MAP {map6} against {mapNoAvp} mmHg at 6 h without it; raising noradrenaline to 0.50 µg/kg/min instead gives {mapMore}. Surviving Sepsis 2021 suggests adding it at 0.25–0.5 µg/kg/min of noradrenaline; it spares noradrenaline but did not lower mortality (VASST 2008, VANISH 2016).
+
+**PhD / MD:** SVR × (1 + 0.35·r), with r the septic insult and no acidosis factor (a model choice); the baroreflex eases as the pressure rises. MAP {map6} against {mapNoAvp} mmHg at 6 h; noradrenaline 0.50 instead of vasopressin, {mapMore}.
+
+#### Hc
+
+**Middle school:** A steroid, hydrocortisone, slowly helps the vessels answer noradrenaline again. It takes hours, not minutes: the pressure at six hours is {map6} mmHg instead of {mapNoHc}.
+
+**High school:** Hydrocortisone (200 mg a day) makes the vessels respond to noradrenaline and to the body's own drive again, over hours. By six hours the pressure is {map6} mmHg against {mapNoHc} without it. It shortens the shock; it does not treat the infection.
+
+**College:** Hydrocortisone restores catecholamine responsiveness (adrenergic receptor expression, less iNOS) over hours: MAP {map6} against {mapNoHc} mmHg at 6 h. Surviving Sepsis 2021 suggests 200 mg/day when noradrenaline ≥ 0.25 µg/kg/min has run for 4 h; shock resolved faster in ADRENAL (2018), with lower mortality only with fludrocortisone in APROCCHSS (2018).
+
+**PhD / MD:** Effect H = 1 − e^(−t/120 min) from the start of treatment ({hcAt}% at 4 h, a model choice): it restores half the reflex vasoconstriction that sepsis removes and raises noradrenaline's SVR effect by 0.5·H·r. MAP {map6} against {mapNoHc} mmHg at 6 h.
+
+#### Titr
+
+**Middle school:** Noradrenaline is turned up and down to keep the pressure near {target} mmHg. By six hours the drip runs at {nora6} µg/kg/min (the most was {noramax}). The pressure is {map6} mmHg, but the heart pumps {co6} L/min: narrowing the vessels raises the pressure, not the flow.
+
+**High school:** Noradrenaline titrated to a mean pressure of {target} mmHg runs at {nora6} µg/kg/min at six hours (highest {noramax}): the dose it takes shows how hard the vessels must be squeezed to hold it. A pressure held this way does not mean the tissues get enough blood: the output is {co6} L/min and the lactate {lac6} mmol/L.
+
+**College:** Noradrenaline titrated to a MAP of {target} mmHg every 5 min: {nora6} µg/kg/min at 6 h (peak {noramax}). In distributive shock the vasopressor requirement tracks the loss of vascular tone, and falls with vasopressin, hydrocortisone and treating the cause. MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L.
+
+**PhD / MD:** Rate changed every 5 min by 0.01 µg/kg/min per mmHg below {target} (0.02–0.05 a step; down only above the target + 5; ceiling 1.0), with the drug level lagging the rate (τ = 5 min): {nora6} at 6 h, peak {noramax}. MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L.
+
+#### Reflex
+
+**Middle school:** The body's response to the loss of pressure is only {reflex}% of normal, so the pulse and the vessels hardly react and the pressure falls further.
+
+**High school:** With the baroreflex at {reflex}% (a beta-blocker, an autonomic problem, or old age) the heart speeds up less and the vessels narrow less, so a bleed is less visible at first and then falls further.
+
+**College:** A response of {reflex}% means smaller rises in heart rate, SVR and venoconstriction: a lower MAP ({map30} mmHg here) and an earlier lactate rise.
+
+**PhD / MD:** The reflex gain scales S in the contractility, SVR and unstressed-volume terms; the drive is still computed from the pressure.
+
+#### Treat
+
+**Middle school:** Treatment starts {tstart} minutes in. By six hours the pressure is {map6} mmHg and the lactate {lac6} mmol/L.
+
+**High school:** Treatment at {tstart} minutes: by six hours the mean pressure is {map6} mmHg, the cardiac output {co6} L/min and the lactate {lac6} mmol/L.
+
+**College:** After treatment at {tstart} min: MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L at 6 h.
+
+**PhD / MD:** At 6 h: MAP {map6} mmHg, CO {co6} L/min, lactate {lac6} mmol/L, urine {uo6} mL/h.
+
+#### Kidney
+
+**Middle school:** Urine flow falls to {uo6} mL/h, a sign that the kidneys are short of blood.
+
+**High school:** Urine flow of {uo6} mL/h at six hours is below the 35 mL/h that marks poor perfusion in an adult.
+
+**College:** Urine output of {uo6} mL/h indicates hypoperfusion (< 0.5 mL/kg/h) and risks acute kidney injury.
+
+**PhD / MD:** Urine flow is a function of MAP alone in the model (60 mL/h at 80 mmHg, 0 at 50 mmHg).
+
+#### Acid
+
+**Middle school:** Lactate climbs to {lacmax} mmol/L. The cells have been short of oxygen, and the blood turns acidic.
+
+**High school:** A lactate of {lacmax} mmol/L is a marker of an oxygen debt and an acidosis, to which the lungs respond with deeper breathing.
+
+**College:** Peak lactate {lacmax} mmol/L, above 4 mmol/L in the model, which also lowers catecholamine responsiveness.
+
+**PhD / MD:** At {lacmax} mmol/L the model has reduced vascular responsiveness (up to 60%) and contractility (up to 35%).
+
+#### Legs
+
+**Middle school:** The legs are raised at {plrt} minutes. The heart pumps {plrup}% more ({co0} to {co1} L/min). {verdictMs}
+
+**High school:** Raising the legs at {plrt} minutes sends about 300 mL back to the heart: the output goes from {co0} to {co1} L/min ({plrpct}%), and the venous pressure from {rap0} to {rap1} mmHg. {verdict}
+
+**College:** Passive leg raise at {plrt} min: CO {co0} → {co1} L/min ({plrpct}%), RAP {rap0} → {rap1} mmHg. {verdict}
+
+**PhD / MD:** At {plrt} min, +300 mL stressed volume with the drive held: CO {co0} → {co1} L/min ({plrpct}%), RAP {rap0} → {rap1} mmHg against a 10% threshold.
+
+#### Legs shock
+
+**Middle school:** The test is read on the shock chosen above, at the minute you pick, with any treatment already given by then.
+
+**High school:** The test is read on the circulation from the section above at {plrt} minutes, with whatever has been lost or given by then.
+
+**College:** The leg raise reads the state of the run above at {plrt} min: the same function curve, resistance and drive.
+
+**PhD / MD:** The test uses the run's Vs, c, P_ext and S at {plrt} min; it does not change the run.
+
+### Scenarios
+
+#### A road-traffic bleed (1.5 L)
+
+**Middle school:** A man loses about a litre and a half of blood, and gets no treatment until an hour in. His pulse speeds up, his skin goes cold, and his lactate climbs before the body's own refilling slowly rescues him.
+
+**High school:** 1.5 L (30%) of blood lost in 15 minutes with no treatment for an hour: tachycardia, a cool periphery and a rising lactate, with a slow recovery from transcapillary refill.
+
+**College:** A class III haemorrhage (about 1.5 L): MAP held by compensation, CO and CVP down, lactate up, and partial recovery by refill.
+
+**PhD / MD:** A 30% blood loss in 15 min: S ≈ 1 holds MAP near 75 mmHg at the cost of a CO of 3 L/min; refill (0.6 of the loss, τ = 150 min) brings partial recovery.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the bleed, minute by minute
+
+**College:** haemorrhage and the baroreflex
+
+###### Carry 2
+
+**Middle school:** less blood reaching the kidneys
+
+**College:** prerenal: low perfusion pressure
+
+#### A bleed on beta-blockers
+
+**Middle school:** The same bleed in a man on beta-blockers: the pulse barely rises, so it hides how much blood was lost.
+
+**High school:** The same 1.5 L bleed with the baroreflex response cut to 10% (beta-blocker, old age): the pulse hardly rises and the pressure falls further.
+
+**College:** A 1.5 L bleed with a reflex at 10%: a blunted tachycardia and venoconstriction, a lower MAP and an earlier lactate rise.
+
+**PhD / MD:** A reflex gain of 0.1 scales S in the contractility, SVR and unstressed-volume terms.
+
+#### A bleed that does not stop
+
+**Middle school:** A woman loses a litre of blood from a broken pelvis, and it keeps oozing, slowly. At half an hour she looks as if she is coping; nobody stops the bleeding.
+
+**High school:** A 1 L loss that goes on bleeding at about 5 mL/min: at 30 minutes the pressure is held by compensation, but by six hours 2.5 L is gone, the pressure is falling and the lactate is rising.
+
+**College:** Ongoing haemorrhage (a pelvic fracture) with 1 L lost at first and about 4–5 mL/min after: compensated at 30 min, decompensating by 6 h with a rising lactate and falling urine output.
+
+**PhD / MD:** q = 5·MAP/93 mL/min after the first 15 min, never stopped; refill (0.6 of the loss, τ = 150 min) cannot keep up.
+
+#### Bleeding until surgery, given saline
+
+**Middle school:** A man with a stab wound in his belly keeps bleeding until an operation at two hours. At half an hour he is given two litres of salt water to lift his pressure.
+
+**High school:** A bleed that goes on at 15 mL/min until surgery at 2 h, with 2 L of saline from 30 min: the pressure rises, so the wound bleeds faster, and the blood is diluted.
+
+**College:** Uncontrolled haemorrhage with surgical control at 120 min and 2 L of crystalloid from 30 min: a higher MAP, a larger total loss and a lower haemoglobin than without the fluid.
+
+**PhD / MD:** Crystalloid raises MAP and so q = 15·MAP/93 before control; compare with the red-cell scenario, and with no fluid, for the loss and the haemoglobin.
+
+#### Bleeding until surgery, given blood
+
+**Middle school:** The same stab wound, but this time he is given four bags of red cells instead of salt water while the surgeons get ready.
+
+**High school:** The same bleed until surgery at 2 h, with 4 units of red cells from 30 min: the pressure is held and the blood still carries oxygen.
+
+**College:** Damage-control resuscitation in the model: red cells rather than crystalloid before surgical control keep the haemoglobin and oxygen delivery up (plasma and platelets, given with them in practice, are not modelled).
+
+**PhD / MD:** Four 300 mL units at Hct 0.6 from 30 min, bleeding stopped at 120 min: compare the haemoglobin, oxygen delivery and lactate with the saline scenario.
+
+#### A heart attack given a litre of saline
+
+**Middle school:** The same heart attack, but a litre of saline is given at an hour: the pressure in the veins rises further, but the output does not improve.
+
+**High school:** A failing pump given a litre of saline at one hour: venous pressure rises further and the output does not improve.
+
+**College:** Fluid in cardiogenic shock raises the CVP without improving the CO; the lactate stays high.
+
+**PhD / MD:** The extra stressed volume moves along the flat part of the function curve: CVP up, CO about unchanged.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the blocked artery behind it
+
+**College:** a large anterior infarct
+
+#### Sepsis treated with fluid and noradrenaline
+
+**Middle school:** The same infection, with 1.5 litres of fluid and a drug (noradrenaline) that narrows the vessels, started at an hour.
+
+**High school:** Septic shock given 1.5 L of crystalloid and noradrenaline at 0.1 µg/kg/min from an hour: the pressure is held, but the leak continues.
+
+**College:** The Surviving Sepsis bundle in the model: 30 mL/kg crystalloid (about 1.5 L here, since only a quarter stays) and a vasopressor to a MAP of 65 mmHg.
+
+**PhD / MD:** Noradrenaline raises SVR by 0.9·d/(d + 0.2) = 0.3 at 0.1 µg/kg/min and shrinks Vu by 3%; crystalloid retention 0.25.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the heart racing against floppy arteries
+
+**College:** low SVR, high output
+
+#### Pneumonia given antibiotics within the hour
+
+**Middle school:** A man with pneumonia is in septic shock. At an hour he gets fluid, noradrenaline and antibiotics into a vein. Over the next hours the germs die off, the vessels tighten and the pressure recovers. Try the antibiotics at three hours instead.
+
+**High school:** Septic shock from pneumonia, given fluid, noradrenaline and antibiotics at one hour: the infection's drive falls, the resistance recovers and the pressure stays up. Move the antibiotics later and the pressure falls further before it turns.
+
+**College:** The one-hour bundle with antibiotics: support plus treatment of the cause. Compare antibiotics at 60 and 180 min for the nadir MAP and the lactate.
+
+**PhD / MD:** K relaxes to 0 from minute 60 with τ = 360 min, so the septic SVR fall, venodilatation, leak and myocardial depression all recede over the six hours.
+
+#### A leak from the bowel, antibiotics but no drain
+
+**Middle school:** A woman's bowel has burst and leaks into her belly. She gets fluid, noradrenaline and antibiotics at an hour, but nobody operates. The antibiotics help only a little. Try draining the source at two hours.
+
+**High school:** Septic shock from a perforated bowel given the bundle and antibiotics at one hour, with no surgery: the infection's drive stalls and the pressure drifts down again. Source control (surgery or a drain) treats the rest of the cause.
+
+**College:** Antibiotics without source control in faecal peritonitis: the septic drive stalls at about three quarters by 6 h. Add drainage at 120 min to see the difference.
+
+**PhD / MD:** With src = abdo and no drainage, K relaxes only to 0.6 from minute 60 (τ = 360 min); drainage takes the target to 0.
+
+#### Septic shock that needs more than noradrenaline
+
+**Middle school:** A very ill woman in septic shock needs a lot of noradrenaline, and her pressure still sags. At an hour two more drugs are added: vasopressin, which narrows the vessels another way, and a steroid, hydrocortisone. Turn each off to see what it adds, and add antibiotics to treat the cause.
+
+**High school:** Severe septic shock on fluid and noradrenaline at 0.3 µg/kg/min, with vasopressin and hydrocortisone added at an hour. Vasopressin works at once, hydrocortisone over hours. Raising noradrenaline instead adds little: it is near the top of its dose–response. Neither drug treats the infection.
+
+**College:** Refractory septic shock: noradrenaline 0.3 µg/kg/min plus vasopressin 0.03 units/min and hydrocortisone 200 mg/day (Surviving Sepsis 2021). Compare the nadir MAP with each turned off, and with noradrenaline at 0.5 instead.
+
+**PhD / MD:** Vasopressin: SVR × (1 + 0.35·r) without acidosis blunting; hydrocortisone: H rising with τ = 120 min, restoring half the lost reflex vasoconstriction and noradrenaline's effect × (1 + 0.5·H·r). No antibiotics, so the insult persists.
+
+#### Septic shock: noradrenaline to a target
+
+**Middle school:** A very ill man in septic shock gets fluid and noradrenaline from an hour, and the drip is turned up whenever his pressure falls below 65. Watch the dose climb as the infection opens his vessels, until it reaches the top. Then add vasopressin or hydrocortisone and see how much noradrenaline they save.
+
+**High school:** Severe septic shock with 2 L of fluid and noradrenaline titrated to a mean pressure of 65 mmHg from an hour: the dose climbs to 1 µg/kg/min by six hours and the pressure still sags. Add vasopressin or hydrocortisone to spare noradrenaline, or antibiotics to treat the cause.
+
+**College:** Noradrenaline titrated to a MAP of 65 mmHg in septic shock without antibiotics: the requirement rises with the septic insult and the ongoing leak to the 1 µg/kg/min ceiling (refractory shock). Vasopressin or hydrocortisone roughly halves the dose at 6 h.
+
+**PhD / MD:** Rate +0.01 µg/kg/min per mmHg below 65 every 5 min (0.02–0.05 a step, ceiling 1.0); the requirement follows the septic insult (τ = 60 min), the leak (5 mL/min) and the acidosis term, and reaches the ceiling by six hours.
+
+#### A bleed given noradrenaline instead of blood
+
+**Middle school:** A woman loses two and a half litres of blood. Instead of blood, from half an hour she gets a drug that narrows the vessels, turned up to keep her pressure at 65. Her pressure looks better. Do her tissues get more oxygen?
+
+**High school:** A 2.5 L haemorrhage treated from 30 minutes with noradrenaline titrated to a mean pressure of 65 mmHg and nothing else: the target is met, but the output stays between 2 and 3 L/min and the lactate keeps climbing. Try red cells instead.
+
+**College:** A vasopressor in place of volume in class IV haemorrhage: MAP held at the target, CO barely changed, a lactate nearly as high as untreated, and a slower pulse that hides the deficit. Red cells and haemorrhage control restore the flow.
+
+**PhD / MD:** With the stressed volume depleted, raising SVR raises MAP but hardly CO (noradrenaline's venoconstriction, at most 10% of Vu, recruits little), and the baroreflex unloads so the heart rate falls. Rossaint et al. 2023 reserve vasopressors for life-threatening hypotension alongside volume.
+
+#### A stab wound to the chest (tamponade)
+
+**Middle school:** A knife wound lets blood leak into the sac round the heart. The sac cannot stretch, so the heart is squeezed and cannot fill. The neck veins swell, the pressure falls and lactate climbs. Nothing is done yet.
+
+**High school:** Blood collects in the pericardium after a stab wound: the heart is compressed, venous pressure rises, output and pressure fall, and lactate climbs with no treatment.
+
+**College:** Acute traumatic tamponade: Beck's triad of hypotension, raised venous pressure and (not modelled) muffled heart sounds, with a low output and a rising lactate.
+
+**PhD / MD:** Pericardial pressure 7 mmHg on the model's scale, rising with τ = 10 min; the function curve shifts right by that pressure.
+
+#### A clot in the lungs given a clot-dissolving drug
+
+**Middle school:** A large clot from a leg vein lodges in the lungs. The pulse races, the oxygen falls and the neck veins swell. At an hour a drug is given to dissolve the clot, and over the next hours the heart recovers.
+
+**High school:** A massive pulmonary embolism: right heart strain, a low output and a low oxygen saturation. Thrombolysis at one hour slowly lifts the output and the oxygen.
+
+**College:** High-risk pulmonary embolism with hypotension, treated with systemic thrombolysis at 60 min, which reverses right ventricular failure over hours.
+
+**PhD / MD:** c × (1 − 0.7 × 0.9 × ramp) with a 0.108 fall in SaO₂; thrombolysis removes 60% of the effect with τ = 60 min.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the clot in the lungs
+
+**College:** pulmonary embolism
+
+#### A wasp sting in someone allergic
+
+**Middle school:** Minutes after a sting the vessels open and leak. The pressure falls and the pulse races, though not a drop of blood is lost. No treatment is given.
+
+**High school:** Anaphylaxis at 70% severity with no treatment: resistance and filling fall at once, and haemoglobin rises as plasma leaves the blood.
+
+**College:** Anaphylactic shock: low SVR, low CVP from venous pooling, plasma leak, and haemoconcentration within 30 minutes.
+
+**PhD / MD:** Mediators decay with τ = 120 min; the leak is 1200 mL·sev over a 12 min exponential.
+
+#### Raise the legs after a bleed
+
+**Middle school:** Half an hour after losing a litre and a half of blood, the legs are raised. The heart pumps clearly more: it is short of blood, so fluid or blood would help.
+
+**High school:** A 1.5 L bleed tested with a passive leg raise at 30 minutes: the output rises by about a fifth, well over the 10% that marks a fluid responder.
+
+**College:** Hypovolaemia puts the heart on the steep part of its function curve: the leg raise raises CO by about 20%, predicting a response to volume.
+
+**PhD / MD:** Vs falls with the bleed and the operating point moves down the steep limb of the function curve, so +300 mL raises CO by about 23%.
+
+#### Raise the legs after a heart attack
+
+**Middle school:** Half an hour after a big heart attack, the legs are raised. The neck veins fill a little more, but the heart pumps hardly any more: more fluid would not help a weak pump.
+
+**High school:** Cardiogenic shock tested with a passive leg raise at 30 minutes: the venous pressure rises but the output rises by less than 10%, so the patient is not fluid responsive.
+
+**College:** A failing ventricle operates on the flat part of a depressed function curve: the leg raise raises RAP by about 1 mmHg and CO by under 10%.
+
+**PhD / MD:** With the function curve depressed (c = 1 − 0.75 × 0.8 before the reflex) the operating point sits at RAP 4.8 mmHg, where the curve's relative slope is about 0.07 per mmHg against 0.13 in health; +300 mL raises CO by about 8%.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the blocked artery behind it
+
+**College:** a large anterior infarct
+
+## See also
+
+- [Heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [Blood & vessels](https://drtomforce.github.io/HumanPhysiology/organs/blood.html)
+- [Kidneys](https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html)
+- [Lungs](https://drtomforce.github.io/HumanPhysiology/organs/lungs.html)
+- [Skin](https://drtomforce.github.io/HumanPhysiology/organs/skin.html)
+- [Spleen & lymph nodes](https://drtomforce.github.io/HumanPhysiology/organs/spleen.html)
+- [Homeostasis loops](https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html)
+- [Altitude](https://drtomforce.github.io/HumanPhysiology/explore/altitude.html)
+- [Fasting and feeding](https://drtomforce.github.io/HumanPhysiology/explore/fasting.html)
+- [Exercise, whole body](https://drtomforce.github.io/HumanPhysiology/explore/exercise.html)
+- [Pharmacology](https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html)
+- [A whole lifespan](https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html)
+- [High blood pressure](https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html)
+- [Obesity](https://drtomforce.github.io/HumanPhysiology/explore/obesity.html)
+
+## Glossary
+
+- **shock**: A state in which the tissues do not get enough oxygen because the circulation is failing; it is not the same as a fright.
+- **cardiac output**: The volume of blood the heart pumps each minute: about 5 L/min at rest.
+- **mean arterial pressure**: The average pressure in the arteries over a heartbeat, about 93 mmHg at rest; the pressure that drives blood through the organs.
+- **central venous pressure**: The pressure in the large veins close to the heart, about 2 mmHg at rest; high when the pump is failing, low when blood is lost.
+- **preload**: How much the heart is filled just before it squeezes.
+- **contractility**: How strongly the heart muscle squeezes at a given filling.
+- **stroke volume**: The blood pumped out with each heartbeat, about 70 mL at rest.
+- **systemic vascular resistance**: How hard the body's small arteries resist the flow of blood: the 'tightness' of the taps.
+- **mean systemic filling pressure**: The pressure the blood would settle at in all the vessels if the heart stopped; it drives blood back to the heart.
+- **unstressed volume**: The part of the blood that fills the veins without stretching them; it creates no pressure but can be squeezed into use.
+- **stressed volume**: The part of the blood that stretches the vessel walls and so creates the pressure that drives venous return.
+- **venous return**: The blood flowing back to the heart each minute from the veins.
+- **baroreflex**: The reflex that senses pressure in the neck and chest arteries and changes the heart rate and the tone of the vessels within seconds.
+- **oxygen delivery**: How much oxygen the blood brings to the tissues each minute: cardiac output times the oxygen carried in each litre of blood.
+- **lactate**: A by-product of making energy without oxygen; a rising level in the blood means the tissues are short of oxygen.
+- **haemorrhage**: Loss of blood from the circulation.
+- **permissive hypotension**: Accepting a lower blood pressure than normal in a patient who is still bleeding, until the bleeding is stopped, because a higher pressure makes the wound bleed faster.
+- **passive leg raise**: A test for whether fluid would help: lifting the legs of a patient lying down returns about 300 mL of their own blood to the heart for a minute, and a rise in cardiac output of 10% or more predicts a response to fluid.
+- **fluid responsive**: Able to raise the cardiac output when given more fluid, because the heart works on the steep part of its Frank–Starling curve; healthy people are too, so it does not mean fluid is needed.
+- **cardiogenic**: Caused by failure of the heart as a pump.
+- **sepsis**: A life-threatening response of the body to an infection, which can widen and damage the blood vessels.
+- **source control**: Removing or draining the place an infection comes from (an abscess, a leaking bowel, an infected line), by surgery or a drain, as well as giving antibiotics.
+- **anaphylaxis**: A severe, sudden allergic reaction that can narrow the airway and open the vessels so the pressure falls.
+- **vasopressor**: A drug that narrows the blood vessels to raise the pressure, such as noradrenaline.
+- **vasopressin**: A hormone from the pituitary (also called antidiuretic hormone, ADH) that narrows the blood vessels through its own receptor and makes the kidneys keep water; a small dose is added to noradrenaline in septic shock.
+- **hydrocortisone**: A steroid drug, the body's own cortisol given as a medicine; in septic shock it helps the vessels respond to noradrenaline again, over hours.
+- **noradrenaline**: A hormone and drug that narrows the blood vessels and so raises the pressure; the usual first choice in septic shock. Called norepinephrine in the US.
+- **titrate**: To adjust a drug's dose step by step to reach a target, such as turning a noradrenaline drip up or down to hold a chosen blood pressure.
+- **adrenaline**: A hormone and drug that speeds the heart, narrows vessels and stops mast cells leaking; the first treatment of anaphylaxis. Called epinephrine in the US.
+- **inotrope**: A drug that makes the heart muscle squeeze more strongly, such as dobutamine.
+- **crystalloid**: A salt-water drip such as saline; it spreads through all the fluid of the body so only about a quarter stays in the blood.
+- **capillary leak**: Fluid escaping from the smallest vessels into the tissues, as in sepsis and anaphylaxis.
+- **haemoconcentration**: A rise in the haemoglobin because plasma has left the blood while the red cells stay.
+- **shock index**: Heart rate divided by systolic pressure; about 0.7 in health and above 1 in serious shock.
+- **obstructive shock**: Shock in which something outside the heart muscle blocks the flow: fluid or air squeezing the heart so it cannot fill, or a clot it cannot pump past.
+- **tamponade**: Fluid or blood in the sac round the heart (the pericardium) under enough pressure to stop the heart filling.
+- **pericardium**: The tough sac round the heart; it stretches slowly over weeks but hardly at all in minutes.
+- **pericardiocentesis**: Draining fluid from the sac round the heart with a needle.
+- **tension pneumothorax**: Air leaking into the space round a lung through a one-way flap, so the pressure in the chest builds with every breath, collapses the lung and squeezes the heart and great veins.
+- **pulmonary embolism**: A clot, usually from a leg vein, that lodges in the arteries of the lungs.
+- **thrombolysis**: Treatment with a drug that dissolves a clot, such as alteplase.
+- **oxygen saturation**: The share of haemoglobin carrying oxygen, about 98% in arterial blood at rest; SaO₂.
+- **Beck's triad**: Low blood pressure, swollen neck veins and quiet heart sounds: the classic signs of cardiac tamponade.

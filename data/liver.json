@@ -1,0 +1,1887 @@
+{
+ "organ-meta": {
+  "id": "liver",
+  "name": "The liver",
+  "mainTopic": "liver",
+  "kicker": "Organ deep dive",
+  "blurb": "One and a half kilograms of chemical factory that gets the first look at everything you absorb. It banks sugar after meals and spends it overnight, makes new glucose and ketones when you fast, defuses drugs and alcohol, and turns the colour of old red cells into bile. Watch the blood flow through a lobule, fast for three days, take too much paracetamol, and make someone yellow in three different ways.",
+  "stats": [
+   {
+    "id": "gly",
+    "label": "Liver glycogen",
+    "unit": "g"
+   },
+   {
+    "id": "hgo",
+    "label": "Glucose out",
+    "unit": "mg/kg/min"
+   },
+   {
+    "id": "glu",
+    "label": "Blood glucose",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "ket",
+    "label": "Ketones",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "bili",
+    "label": "Bilirubin",
+    "unit": "µmol/L"
+   },
+   {
+    "id": "hvpg",
+    "label": "Portal pressure",
+    "unit": "mmHg"
+   }
+  ],
+  "see": [
+   {
+    "href": "gut.html",
+    "label": "The stomach & gut"
+   },
+   {
+    "href": "kidneys.html",
+    "label": "The kidneys"
+   },
+   {
+    "href": "heart.html",
+    "label": "The heart"
+   },
+   {
+    "href": "brain.html",
+    "label": "The brain"
+   },
+   {
+    "href": "pancreas.html",
+    "label": "The pancreas"
+   },
+   {
+    "href": "muscles.html",
+    "label": "The muscles"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "spleen.html",
+    "label": "Spleen & lymph nodes"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "While you sleep and don’t eat, your liver keeps your blood sugar steady. During the day it stored some sugar as a starchy fuel called glycogen. At night it slowly breaks that store down and releases the sugar into your blood, so your brain has fuel until breakfast.",
+    "hs": "The liver stores about 100 grams of glucose as glycogen. Overnight the pancreas releases the hormone glucagon. This signals the liver to break down glycogen and also to make new glucose from building blocks such as amino acids and lactate. By morning, much of the liver’s glycogen has been used up. The liver also cleans the blood by breaking down drugs and toxins.",
+    "college": "After an overnight fast, hepatic glucose output is about 2 mg/kg/min, with glycogenolysis supplying rather more than half of it and gluconeogenesis the rest. The share from gluconeogenesis rises the longer the fast lasts. Glucagon raises cAMP in hepatocytes, which activates glycogen phosphorylase and inhibits glycogen synthase. Cortisol and growth hormone rise in the early morning and add to hepatic glucose output (the ‘dawn phenomenon’).",
+    "phd": "A large fraction of the hepatic transcriptome oscillates with the circadian clock, and feeding is the dominant zeitgeber for the liver: food at the ‘wrong’ time can decouple it from the SCN (Damiola et al. 2000). ¹³C-NMR studies (Rothman et al. 1991; Landau et al. 1996) put gluconeogenesis at about half of glucose output after 14 hours of fasting and over 90% after 40 hours."
+   },
+   "rest": {
+    "ms": "Your liver is the biggest organ inside your body, weighing about 1.5 kilograms. It does hundreds of jobs. It stores fuel and vitamins, makes bile to help digest fat, and cleans harmful substances out of your blood.",
+    "hs": "Blood from your intestines goes straight to the liver through the hepatic portal vein, so the liver gets the first look at everything you absorb. Liver cells, called hepatocytes, process nutrients and break down drugs and alcohol. They also make proteins for your blood, such as albumin and clotting factors. The liver can even regrow: if part of it is removed, the rest can grow back.",
+    "college": "The liver receives about 25% of cardiac output: roughly 75% through the portal vein and 25% through the hepatic artery. Blood flows through sinusoids from the portal triads to the central veins, past plates of hepatocytes, which creates oxygen and metabolic zones. Periportal hepatocytes favour gluconeogenesis and β-oxidation; pericentral ones favour glycolysis, lipogenesis and drug metabolism by cytochrome P450 enzymes.",
+    "phd": "Zonation is set by Wnt/β-catenin signals from the central-vein endothelium and by the oxygen gradient (about 65 mmHg periportal to 35 mmHg pericentral). Single-cell sequencing (Halpern et al. 2017) found about half of hepatocyte genes zonated. After partial hepatectomy, existing hepatocytes proliferate and restore mass within weeks, with the Hippo–YAP pathway setting organ size."
+   },
+   "meal": {
+    "ms": "After a meal, sugar from your food arrives at the liver. The liver soaks some of it up and stores it as glycogen for later, like putting leftovers in the fridge. It also sends bile to your intestines to help break down the fats in your meal.",
+    "hs": "When blood sugar rises after a meal, the pancreas releases insulin. Insulin tells the liver to stop releasing glucose and to store it as glycogen instead. Sugar beyond what can be stored can be turned into fat. The gallbladder, a small pouch under the liver, squeezes out bile. Bile breaks fat into tiny droplets so enzymes can digest it.",
+    "college": "Portal insulin is 2–3 times higher than systemic insulin, so the liver is insulin’s first target. Through Akt and FOXO1, insulin activates glycogen synthase and suppresses gluconeogenic genes such as PEPCK and G6Pase. The liver takes up about a third of an oral glucose load, directly and by the ‘indirect pathway’ (glucose → lactate → glycogen). About 95% of bile acids are reabsorbed in the ileum and return to the liver.",
+    "phd": "‘Selective hepatic insulin resistance’ is a puzzle of type 2 diabetes: insulin fails to suppress gluconeogenesis yet still drives lipogenesis through SREBP-1c, feeding fatty liver and hypertriglyceridaemia. Explanations include a split in signalling downstream of Akt/mTORC1, a ‘substrate push’ of fatty acids, and insulin acting indirectly by restraining adipose lipolysis. Bile acids also act as hormones through FXR and TGR5."
+   },
+   "exercise": {
+    "ms": "When you exercise, your muscles burn through sugar quickly. Your liver helps by releasing more sugar from its stores into your blood, so your muscles and brain don’t run out. On a long run, the liver is one of your most important helpers.",
+    "hs": "During exercise, glucagon and adrenaline signal the liver to break down glycogen fast and release glucose. The liver can release glucose several times faster than at rest. Muscles produce lactate, which travels to the liver and is turned back into glucose. When glycogen stores run low on a long race, athletes can ‘hit the wall’.",
+    "college": "During exercise hepatic glucose production rises two- to five-fold. A falling insulin:glucagon ratio, sensed directly in the portal vein, matches it to muscle uptake. The Cori cycle returns lactate to the liver for gluconeogenesis and the glucose–alanine cycle does the same for amino-acid nitrogen. Blood flow to the liver falls by about half, so it extracts more oxygen.",
+    "phd": "In dogs, Wasserman and colleagues showed that the exercise rise in glucagon accounts for most of the increase in hepatic glucose production, permitted by the fall in insulin; catecholamines matter more in intense or prolonged work. Carbohydrate eaten during exercise can largely suppress hepatic glucose output (Jeukendrup et al. 1999), sparing liver glycogen in endurance events."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "Two blood supplies, one way out",
+    "intro": {
+     "ms": "The liver sits under your right ribs. Blood comes in from two pipes: one full of food from your gut, and one full of oxygen from your heart. It leaves through veins at the top. Tap any part to learn about it.",
+     "hs": "The liver has two blood supplies: the portal vein brings nutrient-rich blood from the gut and spleen (about three-quarters of the flow) and the hepatic artery brings oxygen (about a quarter). Both mix in tiny channels called sinusoids and drain into the hepatic veins. Bile flows the other way, out to the gallbladder and gut.",
+     "college": "About 1.5 L/min, a quarter of the cardiac output, enters the liver: ~1.1 L/min portal and ~0.35 L/min arterial, though the artery supplies about half the oxygen. Surgeons divide the liver into eight Couinaud segments, each with its own portal pedicle and biliary drainage, separated by the hepatic veins. Scarring raises resistance to portal flow: change it below.",
+     "phd": "The hepatic arterial buffer response (adenosine washout) dilates the artery when portal flow falls, but portal flow cannot buffer arterial changes. The portal system is low pressure (HVPG 1–5 mmHg); sinusoidal resistance in cirrhosis comes from fibrosis, nodules, sinusoidal capillarisation and a dynamic, reversible component of stellate-cell contraction and low NO."
+    },
+    "lobCap": {
+     "ms": "Blood (red and purple) flows in from the corners to the middle. Bile (green) flows the other way, out to the corners.",
+     "college": "The classic lobule is a hexagon around a central vein; the functional unit is the acinus, oriented on the portal tract, with zones 1–3 from portal tract to central vein."
+    },
+    "zonesTitle": {
+     "ms": "Three zones",
+     "college": "Zones of the acinus"
+    },
+    "hint": {
+     "ms": "Tap or hover over a part of the liver, its vessels or the lobule."
+    }
+   },
+   "metabolism": {
+    "nav": "Metabolism",
+    "kicker": "Fuel through the day",
+    "title": "Banking sugar, spending it, and making more",
+    "intro": {
+     "ms": "After meals your liver saves sugar as glycogen. Between meals and overnight it spends that store to keep your blood sugar steady. If you don’t eat for a long time, it makes brand-new sugar and another fuel, ketones, for your brain.",
+     "hs": "Insulin after a meal tells the liver to store glucose as glycogen and make fat from any extra. Glucagon between meals tells it to break glycogen down and make new glucose (gluconeogenesis) from lactate, amino acids and glycerol. In a long fast, glycogen runs out and the liver burns fat into ketone bodies, which the brain can use instead of glucose.",
+     "college": "One model runs the whole day minute by minute: meals add glucose to the portal vein, a simple pancreas sets insulin and glucagon, and the liver decides between glycogen synthesis, glycogenolysis, gluconeogenesis, de novo lipogenesis, β-oxidation, ketogenesis and VLDL export. Switch to a three-day fast to watch the hand-over from glycogen to gluconeogenesis to ketones.",
+     "phd": "The model is a teaching simplification calibrated to human isotope data: hepatic glucose output ~2 mg/kg/min after an overnight fast with ~37% of it from gluconeogenesis (a little below the ~50% the isotope studies report at 14 h, because the model leans on glycogenolysis while the store is full), ~97% by 40 h; liver glycogen ~50–110 g over a mixed-diet day; β-hydroxybutyrate ~0.1 fed, ~2–3 mmol/L after three days. Hepatic insulin resistance from steatosis is a single gain; alcohol’s NADH load halves gluconeogenesis while ethanol is in the blood."
+    },
+    "hormoneNote": {
+     "ms": "Insulin (blue) is the ‘store it’ signal and glucagon (orange) is the ‘release it’ signal. After a meal insulin wins; overnight and in the run, glucagon wins.",
+     "hs": "The liver listens to the ratio of insulin to glucagon in the portal vein, which carries both hormones straight from the pancreas. High insulin: store glycogen, make fat, stop releasing glucose. High glucagon: break glycogen down, make new glucose, burn fat into ketones.",
+     "college": "Glucagon acts through Gs–cAMP–PKA: phosphorylase kinase activates glycogen phosphorylase, PFK-2/FBPase-2 lowers fructose-2,6-bisphosphate (so gluconeogenesis wins over glycolysis), and CREB/CRTC2 induce PEPCK and G6Pase. Insulin opposes all of these and inhibits lipolysis in fat tissue, cutting the fatty-acid supply that drives ketogenesis.",
+     "phd": "Ketogenesis is gated by malonyl-CoA inhibition of CPT1: when insulin falls and glucagon rises, ACC is inhibited, malonyl-CoA falls and fatty acyl-CoA enters mitochondria; HMG-CoA synthase 2 is induced by PPARα and FGF21. This is why ketosis in type 1 diabetes without insulin is extreme while starvation ketosis is self-limiting: ketones stimulate a little insulin."
+    }
+   },
+   "detox": {
+    "nav": "Drugs and toxins",
+    "kicker": "Detoxification",
+    "title": "Defusing drugs, and when it goes wrong",
+    "intro": {
+     "ms": "Your liver changes medicines and poisons into forms that your body can get rid of. Usually that is safe, but too much paracetamol makes a poison faster than the liver can clean it up. Try it below, then try the antidote.",
+     "hs": "Phase I enzymes (cytochrome P450) change a drug’s chemistry, and phase II enzymes attach a tag such as glucuronide or sulfate so the kidneys or bile can remove it. Paracetamol is mostly tagged safely, but a little becomes a toxic compound, NAPQI, that is neutralised by glutathione. An overdose uses up the glutathione and NAPQI kills liver cells around the central veins.",
+     "college": "At therapeutic doses ~55% of paracetamol is glucuronidated, ~30% sulfated, ~5–10% oxidised by CYP2E1 (and 3A4) to NAPQI, which glutathione conjugates, and a few % leave unchanged in urine. Sulfation saturates first. Above ~150 mg/kg glutathione falls below ~30% and NAPQI arylates mitochondrial proteins: necrosis in zone 3, where CYP2E1 is richest and oxygen is lowest. N-acetylcysteine refills glutathione.",
+     "phd": "The model uses Michaelis–Menten sulfation and glucuronidation, linear CYP2E1 oxidation, a glutathione pool that NAPQI depletes and cysteine refills (much faster with NAC), protein adducts that commit to necrosis over ~6 h unless NAC rescues them (mitochondrial oxidant stress, JNK, MPT), and ALT released with a 47 h half-life. The UK treatment line (100 mg/L at 4 h, half-life 4 h) is drawn."
+    },
+    "firstPass": {
+     "ms": "Pills you swallow go to the liver before the rest of the body, and the liver breaks some of them down straight away. A sick liver lets more through.",
+     "hs": "Everything absorbed from the gut passes the liver first. For some drugs the liver removes most of the dose on that first pass, so the oral dose has to be much bigger than an injected dose. In cirrhosis less is removed, and blood can bypass the liver, so the same pill has a bigger effect.",
+     "college": "Oral bioavailability F ≈ (1 − E_H) for a drug fully absorbed, where the hepatic extraction ratio E_H follows the well-stirred model, fu·CLint / (Q + fu·CLint). In cirrhosis CLint falls with functioning hepatocyte mass and portosystemic shunts let blood skip the liver altogether, so high-extraction drugs rise most.",
+     "phd": "Shunting can raise the bioavailability of high-extraction drugs (morphine, propranolol, midazolam, simvastatin) several-fold, while their systemic clearance, which is flow-limited, falls less. For low-extraction drugs it is CLint and protein binding that matter. The figures here are illustrative: real values vary widely between people."
+    },
+    "etohNote": {
+     "ms": "Your liver can only break down about one unit of alcohol an hour, no matter how much you drink. Drinking more just makes it take longer. A unit is less than a drink: a pint of beer or a big glass of wine is more than 2 units. Here a 70 kg man eating dinner goes over the UK driving limit at about 7 units (3 pints). A woman, a smaller person or someone with an empty stomach needs less. No number of drinks makes driving safe.",
+     "hs": "Alcohol dehydrogenase works flat out even at low blood alcohol, so the level falls by a fixed amount each hour (zero-order kinetics), about one UK unit (8 g, 10 mL of pure alcohol) an hour. Coffee, cold showers and sleep don’t speed it up. A pint (568 mL) of 4% beer or a 175 mL glass of 13% wine is about 2.3 units; a 25 mL spirit is 1. With dinner, a 70 kg man in this model passes the UK limit (80 mg/100 mL) at about 7 units and the European limit (50) at about 5. Women, lighter people and anyone drinking on an empty stomach reach the limits on less, and a level under the limit still slows reactions.",
+     "college": "ADH has a Km of ~0.05–0.1 g/L, so above ~0.2 g/L elimination is saturated at ~0.15 g/L/h (Widmark β). Ethanol → acetaldehyde (ADH, and CYP2E1 when induced) → acetate (ALDH2), turning NAD⁺ into NADH; the high NADH/NAD⁺ blocks gluconeogenesis and fatty-acid oxidation, causing hypoglycaemia in a fast and fat in the liver. Peak blood alcohol ≈ dose ÷ (r × body mass) minus what is cleared while absorbing: r is ~0.68 L/kg in men and ~0.55 in women, and food slows absorption and lowers the peak by roughly a third. So the same number of units gives women and lighter people a higher peak.",
+     "phd": "The model uses a Widmark volume of 0.68 L/kg, first-order absorption slowed by food, and Michaelis–Menten elimination (Vmax 0.15 g/L/h, Km 0.08 g/L). ALDH2*2 carriers accumulate acetaldehyde (flushing, cancer risk); chronic drinking induces CYP2E1, which speeds ethanol clearance and paracetamol bioactivation alike."
+    }
+   },
+   "bile": {
+    "nav": "Bile and bilirubin",
+    "kicker": "Bile",
+    "title": "Old red cells, yellow skin",
+    "intro": {
+     "ms": "When old red blood cells are recycled, their red colour turns into a yellow pigment called bilirubin. Your liver packs it into bile, which goes to your gut and makes poo brown. If something goes wrong anywhere along the way, bilirubin builds up and skin and eyes turn yellow: jaundice.",
+     "hs": "Haem from old red cells becomes unconjugated bilirubin, which travels on albumin to the liver. Hepatocytes conjugate it so it dissolves in water and pump it into bile. In the gut, bacteria turn it into urobilinogen; most leaves as brown stercobilin and a little is reabsorbed and leaves in urine. Where the chain breaks decides the type of jaundice.",
+     "college": "About 300 mg (0.5 mmol) of bilirubin is made each day, 80% from senescent red cells. Uptake (OATP1B1/1B3), conjugation by UGT1A1 to the diglucuronide and canalicular export by MRP2 (the rate-limiting step) carry it into bile. Pre-hepatic jaundice raises unconjugated bilirubin; hepatic and post-hepatic jaundice raise conjugated bilirubin, which spills into urine.",
+     "phd": "Steady-state levels here come from production ÷ clearance at each step: haemolysis raises production, Gilbert’s cuts UGT1A1 to ~30% (a TATA-box repeat, UGT1A1*28) and fasting slows uptake further, hepatocellular injury limits MRP2 export so conjugated bilirubin refluxes through MRP3, and obstruction stops bile entering the gut. Numbers are what you would see after several days."
+    },
+    "tableCap": {
+     "ms": "The column on the right is the person on this page right now.",
+     "college": "The ‘Now’ column is filled in from the model; the others are typical patterns."
+    },
+    "acidsNote": {
+     "ms": "Bile also has bile salts, which work like washing-up liquid on fat. Your body reuses them again and again.",
+     "hs": "Bile salts are made from cholesterol. After helping to absorb fat they are taken back up at the end of the small intestine and returned to the liver in the portal vein, so the same few grams go round several times a day.",
+     "college": "The bile-acid pool (~3 g) cycles 6–10 times a day; ~95% is reabsorbed by ASBT in the terminal ileum and only ~0.5 g/day is lost in stool and replaced by synthesis (CYP7A1, braked by FGF19 through FXR). Blocked bile flow causes fat malabsorption, low vitamin K (a high INR) and itching from retained bile acids.",
+     "phd": "Cholestatic pruritus correlates poorly with serum bile acids; autotaxin and lysophosphatidic acid have been implicated. IBAT inhibitors (odevixibat, maralixibat) interrupt the enterohepatic loop to treat itch in PFIC and Alagille syndrome."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "Through the lens of every body system",
+    "intro": {
+     "ms": "The liver works with every system in your body. Here is how.",
+     "college": "How the liver serves, and depends on, each of the body’s systems."
+    }
+   }
+  },
+  "parts": {
+   "rightLobe": {
+    "name": "Right lobe",
+    "kind": "Lobe",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "leftLobe",
+     "couinaud",
+     "gallbladder"
+    ],
+    "ms": "The big right part of the liver, tucked under your right ribs. It is several times bigger than the left lobe.",
+    "hs": "The right lobe is the largest, taking up most of the space under the right ribs and the dome of the diaphragm. The gallbladder sits in a hollow on its underside.",
+    "college": "Anatomically the right lobe lies to the right of the falciform ligament; functionally (Cantlie’s line, from the gallbladder fossa to the IVC) the right liver is segments V–VIII, about 60% of the volume, supplied by the right portal vein and hepatic artery.",
+    "phd": "The functional, not the surface, division guides resection: a right hepatectomy removes V–VIII along the middle hepatic vein plane. Living donors give the right lobe to adults, with the remnant needing ≥30% of the volume to avoid post-hepatectomy liver failure."
+   },
+   "leftLobe": {
+    "name": "Left lobe",
+    "kind": "Lobe",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "rightLobe",
+     "falciform",
+     "couinaud"
+    ],
+    "ms": "The smaller, flatter part of the liver that reaches over towards your stomach.",
+    "hs": "The left lobe is thinner and reaches across the midline over the stomach. It is separated from the right lobe on the front by the falciform ligament.",
+    "college": "Functionally the left liver is segments II–IV, supplied by the left portal vein. The anatomical left lobe (II and III) lies left of the falciform ligament; segment IV (the quadrate lobe below) lies between it and the gallbladder.",
+    "phd": "Segments II–III (the left lateral section) are the usual graft for a child from a living donor. The left lobe’s surface position makes it the usual site for ultrasound-guided liver biopsy in some centres and for measuring stiffness with elastography in others (more often the right lobe through an intercostal space)."
+   },
+   "caudate": {
+    "name": "Caudate lobe (segment I)",
+    "kind": "Lobe",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "ivc",
+     "hepaticVeins"
+    ],
+    "ms": "A small piece of liver at the back that hugs the big vein going to your heart.",
+    "hs": "The caudate lobe sits at the back, wrapped around the inferior vena cava. It drains straight into the vena cava instead of through the main hepatic veins.",
+    "college": "Segment I gets portal and arterial branches from both sides and drains by small veins directly into the IVC. That is why it often enlarges when the main hepatic veins clot (Budd–Chiari syndrome) while the rest of the liver suffers.",
+    "phd": "A caudate-to-right-lobe width ratio above ~0.65 on imaging suggests cirrhosis: the right lobe atrophies while segment I, with its separate supply, hypertrophies."
+   },
+   "falciform": {
+    "name": "Falciform ligament",
+    "kind": "Ligament",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "leftLobe",
+     "varices"
+    ],
+    "ms": "A thin sheet that holds the liver to the inside of your tummy wall, like a hammock string.",
+    "hs": "A fold of peritoneum that attaches the liver to the front of the abdominal wall. Its lower edge holds the round ligament, the remains of the umbilical vein that brought blood from the placenta before birth.",
+    "college": "The ligamentum teres runs in its free edge to the umbilicus with small paraumbilical veins. In portal hypertension these can reopen and carry portal blood to the abdominal wall veins: the caput medusae.",
+    "phd": "Recanalisation of the paraumbilical vein (Cruveilhier–Baumgarten) is a spontaneous portosystemic shunt; a venous hum may be heard over it. The falciform ligament is the surface boundary between segments III and IV."
+   },
+   "gallbladder": {
+    "name": "Gallbladder",
+    "kind": "Bile store",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "bileDucts",
+     "rightLobe"
+    ],
+    "ms": "A small green bag under the liver that stores bile and squeezes it into your gut when you eat fatty food.",
+    "hs": "The gallbladder stores and concentrates bile between meals. After a meal the hormone CCK makes it contract and the sphincter of Oddi relax, so bile flows into the duodenum.",
+    "college": "It holds 30–50 mL and concentrates bile 5–10-fold by absorbing salt and water. Supersaturation with cholesterol, stasis and nucleation proteins make gallstones; a stone that leaves can lodge in the common bile duct.",
+    "phd": "Lithogenic bile follows Admirand–Small triangle physics (cholesterol vs bile salts vs lecithin). Pregnancy, rapid weight loss, GLP-1 agonists and somatostatin analogues raise stone risk through stasis. A palpable, painless gallbladder with jaundice points to a tumour rather than a stone (Courvoisier’s law)."
+   },
+   "bileDucts": {
+    "name": "Bile ducts",
+    "kind": "Duct",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "gallbladder",
+     "canaliculus"
+    ],
+    "ms": "Little tubes that carry bile out of the liver to the gallbladder and the gut.",
+    "hs": "Bile collects in the right and left hepatic ducts, which join to form the common hepatic duct. The cystic duct from the gallbladder joins it to make the common bile duct, which empties into the duodenum.",
+    "college": "The common bile duct (≤6 mm wide, more after cholecystectomy or with age) joins the pancreatic duct at the ampulla of Vater, controlled by the sphincter of Oddi. A stone here causes obstructive jaundice, and if it blocks the pancreatic duct too, gallstone pancreatitis.",
+    "phd": "Cholangiocytes modify bile: secretin drives CFTR-dependent Cl⁻ and AE2-mediated HCO₃⁻ secretion (the ‘bicarbonate umbrella’ that protects them from bile acids). Diseases of cholangiocytes (PBC, PSC) are the cholangiopathies."
+   },
+   "portalVein": {
+    "name": "Hepatic portal vein",
+    "kind": "Vein in",
+    "systems": [
+     "circulatory",
+     "digestive"
+    ],
+    "related": [
+     "hepaticArtery",
+     "portalTriad",
+     "varices"
+    ],
+    "ms": "A big vein that brings blood full of digested food from your gut straight to the liver.",
+    "hs": "The portal vein is formed by the splenic and superior mesenteric veins behind the pancreas. It brings about three-quarters of the liver’s blood, rich in nutrients but low in oxygen.",
+    "college": "Portal flow ~1.1 L/min (more after meals, about half that in hard exercise) at 5–10 mmHg. It carries nutrients, insulin and glucagon straight from the pancreas, gut hormones, bacterial products and drugs, all of which meet the liver before the rest of the body.",
+    "phd": "The portal venous system has no valves, so raised portal pressure is transmitted backwards to every portosystemic junction (oesophageal, rectal, paraumbilical, retroperitoneal). HVPG (wedged minus free hepatic venous pressure) measures the sinusoidal gradient."
+   },
+   "hepaticArtery": {
+    "name": "Hepatic artery",
+    "kind": "Artery in",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "portalVein",
+     "portalTriad"
+    ],
+    "ms": "A smaller pipe that brings fresh, oxygen-rich blood from your heart to the liver.",
+    "hs": "The hepatic artery, a branch of the coeliac trunk, brings about a quarter of the liver’s blood but about half its oxygen. It also feeds the bile ducts.",
+    "college": "About 0.35 L/min. It pulses with the heartbeat and dilates when portal flow falls (the hepatic arterial buffer response), helping to keep total flow steady. Bile ducts depend on it alone, so arterial thrombosis after a transplant damages them.",
+    "phd": "The buffer response works by adenosine washout from the space of Mall: less portal flow, more adenosine, arterial dilation. It can compensate for ~25–60% of a fall in portal flow."
+   },
+   "hepaticVeins": {
+    "name": "Hepatic veins",
+    "kind": "Vein out",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "ivc",
+     "centralVein"
+    ],
+    "ms": "Three veins at the top of the liver that take used blood out to the big vein going to your heart.",
+    "hs": "The right, middle and left hepatic veins collect blood from the central veins of the lobules and empty into the inferior vena cava just below the heart.",
+    "college": "They run between the Couinaud segments and define them. Blood leaving here has given up oxygen and taken on glucose, ketones, VLDL, urea and plasma proteins. Their pressure follows the right atrium, so right heart failure congests the liver (‘nutmeg liver’).",
+    "phd": "Hepatic venous outflow obstruction (Budd–Chiari) or sinusoidal obstruction syndrome (after busulfan or pyrrolizidine alkaloids) cause post-sinusoidal portal hypertension with tender hepatomegaly and ascites with high protein."
+   },
+   "ivc": {
+    "name": "Inferior vena cava",
+    "kind": "Vein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "hepaticVeins",
+     "caudate"
+    ],
+    "ms": "The body’s biggest vein, which carries blood from your legs and belly back up to your heart.",
+    "hs": "The inferior vena cava runs up behind the liver and through the diaphragm into the right atrium, collecting the hepatic veins on the way.",
+    "college": "It lies in a groove on the bare area at the back of the liver. Because the hepatic veins join it just below the right atrium, central venous pressure is transmitted straight into the sinusoids.",
+    "phd": "Tricuspid regurgitation makes the liver pulsate with each systole, and a raised JVP with hepatojugular reflux reflects this coupling."
+   },
+   "couinaud": {
+    "name": "Couinaud segments",
+    "kind": "Surgical anatomy",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "rightLobe",
+     "leftLobe",
+     "caudate"
+    ],
+    "ms": "Doctors divide the liver into eight pieces. Each piece has its own pipes, so a surgeon can remove one and leave the rest working.",
+    "hs": "The liver has eight segments, numbered I to VIII. Each has its own branch of the portal vein, hepatic artery and bile duct, and they are separated by the hepatic veins. Surgeons can remove whole segments safely.",
+    "college": "Segments are defined by the portal pedicles (Glissonian sheaths) in the centre and the hepatic veins at their borders: the middle hepatic vein splits right from left liver; the right hepatic vein splits the anterior sector (V, VIII) from the posterior sector (VI, VII); the plane of the portal bifurcation splits the upper segments (VII, VIII) from the lower (V, VI).",
+    "phd": "Brisbane 2000 terminology names resections by segment (e.g. right hemihepatectomy, V–VIII). Portal vein embolisation of the side to be removed makes the remnant grow beforehand."
+   },
+   "varices": {
+    "name": "Portosystemic collaterals",
+    "kind": "Veins (only when pressure is high)",
+    "systems": [
+     "circulatory",
+     "digestive"
+    ],
+    "related": [
+     "portalVein",
+     "falciform"
+    ],
+    "ms": "When blood can’t get through a scarred liver, it finds other ways round. The veins it uses swell up and can burst.",
+    "hs": "If the liver is scarred, portal blood is pushed into small veins that link to the rest of the body, such as those at the bottom of the oesophagus. They swell into varices, which can bleed badly. Others appear around the belly button.",
+    "college": "Collaterals open at HVPG ≥10 mmHg (clinically significant portal hypertension); varices bleed mainly above 12 mmHg. Left gastric → oesophageal veins (varices), superior → middle/inferior rectal veins, paraumbilical → epigastric veins (caput medusae), and splenorenal shunts.",
+    "phd": "Non-selective β-blockers (carvedilol, propranolol) lower portal inflow and HVPG; a fall of ≥10% or to <12 mmHg cuts bleeding risk. TIPS lowers HVPG directly but raises the risk of hepatic encephalopathy because ammonia bypasses the liver."
+   },
+   "ascites": {
+    "name": "Ascites",
+    "kind": "Fluid (only when pressure is high)",
+    "systems": [
+     "circulatory",
+     "urinary"
+    ],
+    "related": [
+     "varices",
+     "portalVein"
+    ],
+    "ms": "Fluid that collects in the tummy when the liver is badly scarred, making it swell.",
+    "hs": "In cirrhosis, high pressure in the liver’s vessels and low albumin in the blood push fluid out into the abdomen. The kidneys hold on to salt and water, which makes it worse.",
+    "college": "Sinusoidal hypertension plus splanchnic vasodilation (NO) cause effective arterial underfilling, which activates renin–angiotensin–aldosterone, the sympathetic system and vasopressin: the kidney retains Na⁺ and water. A serum–ascites albumin gradient ≥11 g/L points to portal hypertension.",
+    "phd": "Ascites rarely forms with HVPG <12 mmHg. Spironolactone with furosemide is first line; refractory ascites leads to large-volume paracentesis with albumin, TIPS or transplant. Hepatorenal syndrome is the extreme of renal vasoconstriction."
+   },
+   "portalTriad": {
+    "name": "Portal triad",
+    "kind": "Lobule corner",
+    "systems": [
+     "circulatory",
+     "digestive"
+    ],
+    "related": [
+     "sinusoid",
+     "canaliculus",
+     "zone1"
+    ],
+    "ms": "At each corner of a lobule sit three tiny tubes together: one bringing food-filled blood, one bringing oxygen-rich blood, and one taking bile away.",
+    "hs": "Each portal triad has a branch of the portal vein, a branch of the hepatic artery and a bile ductule, wrapped in connective tissue (and a lymph vessel). Blood leaves the triad into the sinusoids; bile arrives at it.",
+    "college": "Portal tracts are where inflammation starts in viral hepatitis (interface hepatitis spills into the limiting plate of hepatocytes) and where ductular reactions appear in biliary disease. Lymph from the space of Disse drains here.",
+    "phd": "Bridging fibrosis links portal tracts to each other or to central veins (Ishak 3–4, METAVIR F3); nodules surrounded by septa define cirrhosis (F4). Hepatic progenitor cells sit in the canals of Hering at the ductule–hepatocyte junction."
+   },
+   "centralVein": {
+    "name": "Central vein",
+    "kind": "Lobule centre",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "hepaticVeins",
+     "zone3"
+    ],
+    "ms": "The vein in the middle of each lobule. All the blood flows towards it, then leaves the liver.",
+    "hs": "Blood from all the sinusoids drains into the central vein (terminal hepatic venule), which joins others to form the hepatic veins.",
+    "college": "Hepatocytes around the central vein (zone 3) see the least oxygen and the most CYP2E1 and glutamine synthetase, so they are first to die in shock, heart failure and paracetamol poisoning, and first to fill with fat in alcohol use.",
+    "phd": "Central-vein endothelium secretes Wnt2/Wnt9b and R-spondin, which keep pericentral hepatocytes β-catenin-active (Axin2⁺) and able to renew the lobule in homeostasis (Wang et al. 2015)."
+   },
+   "sinusoid": {
+    "name": "Sinusoid",
+    "kind": "Leaky capillary",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "hepatocyte",
+     "kupffer",
+     "disse"
+    ],
+    "ms": "A very leaky tiny blood vessel between rows of liver cells. Blood seeps slowly past the cells so they can grab what they need.",
+    "hs": "Sinusoids are wide capillaries with holes in their walls (fenestrations), so plasma can reach the hepatocytes directly. Blood from the portal vein and the hepatic artery mixes here and takes about 10 seconds to cross a lobule.",
+    "college": "Fenestrated endothelium without a basement membrane lets lipoproteins, albumin and drugs reach the space of Disse. Low pressure (2–3 mmHg) and slow flow suit exchange. In cirrhosis the sinusoids ‘capillarise’: they lose fenestrae and gain a basement membrane.",
+    "phd": "Liver sinusoidal endothelial cells are scavengers (stabilin receptors) and tolerogenic antigen presenters; loss of fenestrae with age impairs chylomicron-remnant clearance. Defenestration precedes fibrosis and is driven by VEGF loss and capillarisation signals."
+   },
+   "hepatocyte": {
+    "name": "Hepatocyte",
+    "kind": "Cell",
+    "systems": [
+     "digestive",
+     "endocrine",
+     "circulatory"
+    ],
+    "related": [
+     "sinusoid",
+     "canaliculus",
+     "disse"
+    ],
+    "ms": "The main liver cell. Each one is a tiny chemical factory that stores sugar, makes proteins and breaks down poisons.",
+    "hs": "Hepatocytes make up about 80% of the liver’s volume. They store glycogen, make albumin and clotting factors, make bile, and break down drugs, hormones and alcohol. One side faces the blood, the other side the bile canaliculus.",
+    "college": "A polarised epithelial cell: the basolateral (sinusoidal) membrane takes up nutrients, bile acids (NTCP) and bilirubin (OATP), the apical (canalicular) membrane exports bile (BSEP, MRP2). It is packed with smooth ER for P450s, mitochondria and peroxisomes, and many are polyploid.",
+    "phd": "About 25–30% of human hepatocytes are polyploid, which may buffer against mutagenic injury. Hepatocytes divide rarely (lifespan ~200–300 days) but can re-enter the cycle en masse after resection."
+   },
+   "kupffer": {
+    "name": "Kupffer cell",
+    "kind": "Macrophage",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "sinusoid"
+    ],
+    "ms": "A guard cell that lives in the blood channels and eats bacteria and old red blood cells.",
+    "hs": "Kupffer cells are macrophages that sit inside the sinusoids. They catch bacteria and toxins coming from the gut in the portal blood and remove old or damaged red cells.",
+    "college": "They are the largest population of tissue macrophages in the body (~80%). Gut-derived endotoxin (LPS) activates them through TLR4, and their cytokines (TNF-α, IL-1β) drive inflammation in alcohol-related and fatty liver disease.",
+    "phd": "Kupffer cells are self-renewing and embryonically derived, replaced from monocytes after depletion. They capture blood-borne bacteria in a ‘flypaper’ manner assisted by complement and platelets."
+   },
+   "stellate": {
+    "name": "Stellate cell",
+    "kind": "Storage cell",
+    "systems": [
+     "immune",
+     "musculoskeletal"
+    ],
+    "related": [
+     "disse",
+     "sinusoid"
+    ],
+    "ms": "A star-shaped cell that stores vitamin A. When the liver is hurt again and again, it starts making scar tissue.",
+    "hs": "Stellate cells live in the space of Disse and store vitamin A in fat droplets. With repeated injury they change into scar-making cells, laying down collagen: this is fibrosis.",
+    "college": "Quiescent stellate cells hold ~80% of the body’s vitamin A. Activated by TGF-β, PDGF and damage signals, they become contractile myofibroblasts that deposit type I collagen and constrict sinusoids, raising portal pressure.",
+    "phd": "Fibrosis regresses if the injury stops (e.g. after hepatitis C cure) as activated stellate cells undergo apoptosis or senescence and macrophages degrade matrix with MMPs; established cirrhosis with thick, cross-linked septa regresses much less."
+   },
+   "disse": {
+    "name": "Space of Disse",
+    "kind": "Gap",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "sinusoid",
+     "stellate",
+     "hepatocyte"
+    ],
+    "ms": "A thin gap between the blood channel and the liver cells, where the cells reach out to take things from the blood.",
+    "hs": "The narrow space between the sinusoid lining and the hepatocytes. Plasma fills it through the holes in the sinusoid, and microvilli of the hepatocytes reach into it to exchange substances.",
+    "college": "The perisinusoidal space is the site of exchange between plasma and hepatocytes and the origin of hepatic lymph (a third to a half of the body’s lymph). Stellate cells live here; collagen deposited here in fibrosis blocks exchange.",
+    "phd": "High hepatic lymph flow and protein-rich lymph explain the exudative ascites of post-sinusoidal obstruction. Capillarisation of the space of Disse is an early, functionally important lesion of cirrhosis."
+   },
+   "canaliculus": {
+    "name": "Bile canaliculus",
+    "kind": "Bile channel",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "hepatocyte",
+     "portalTriad",
+     "bileDucts"
+    ],
+    "ms": "A tiny channel between liver cells where bile is made. Bile flows out to the corners of the lobule, the opposite way to the blood.",
+    "hs": "Bile canaliculi are tiny channels formed between neighbouring hepatocytes. Bile flows along them towards the portal triads, opposite to the blood, into the bile ductules.",
+    "college": "The canalicular membrane, sealed by tight junctions, pumps bile acids (BSEP), conjugated bilirubin (MRP2) and phospholipid (MDR3) into the lumen; water follows osmotically. Bile-salt-dependent and -independent flow together make ~600–1,000 mL/day.",
+    "phd": "Mutations in BSEP (ABCB11), MDR3 (ABCB4) or FIC1 (ATP8B1) cause the progressive familial intrahepatic cholestases; drugs that inhibit BSEP (bosentan, some antibiotics) cause cholestatic drug injury. Dubin–Johnson syndrome is MRP2 deficiency."
+   },
+   "zone1": {
+    "name": "Zone 1 (periportal)",
+    "kind": "Acinar zone",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "portalTriad",
+     "zone2",
+     "zone3"
+    ],
+    "ms": "The liver cells closest to the incoming blood. They get the most oxygen and food.",
+    "hs": "Cells nearest the portal triads get blood first, rich in oxygen and nutrients. They do most of the gluconeogenesis and fat burning, and make urea.",
+    "college": "Periportal hepatocytes (pO₂ ~60–65 mmHg) are rich in PEPCK, CPT1, carbamoyl-phosphate synthetase and the urea cycle. They take up most bile acids and are injured first by toxins that are direct poisons (iron, phosphorus) and in viral and autoimmune hepatitis.",
+    "phd": "Zonation is dynamic: in fasting gluconeogenic genes spread centrally, and glucagon signalling sets periportal identity in opposition to Wnt. Single-cell maps divide the lobule into ~9 layers rather than 3."
+   },
+   "zone2": {
+    "name": "Zone 2 (midzonal)",
+    "kind": "Acinar zone",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "zone1",
+     "zone3"
+    ],
+    "ms": "The middle liver cells, between the incoming blood and the central vein.",
+    "hs": "The middle zone does a mix of what zones 1 and 3 do. It is where new hepatocytes come from in everyday renewal.",
+    "college": "Zone 2 is intermediate in oxygen and enzymes. It is selectively injured in yellow fever (Councilman bodies) and is a major source of new hepatocytes in homeostasis.",
+    "phd": "Lineage tracing (Wei et al. 2021) found that zone 2 hepatocytes, marked by Hamp2/Igfbp2, preferentially repopulate the lobule in health and after injury to either zone 1 or zone 3."
+   },
+   "zone3": {
+    "name": "Zone 3 (pericentral)",
+    "kind": "Acinar zone",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "centralVein",
+     "zone2"
+    ],
+    "ms": "The liver cells nearest the central vein. They get the least oxygen, and they do most of the drug-breaking. That is why they are hurt first by a paracetamol overdose.",
+    "hs": "Cells nearest the central vein get blood last, with the least oxygen. They have the most drug-breaking P450 enzymes and make glycogen from glucose and fat from sugar. They die first in a paracetamol overdose and in shock.",
+    "college": "Pericentral hepatocytes (pO₂ ~30–35 mmHg) express CYP2E1, CYP1A2, glutamine synthetase and glycolytic and lipogenic enzymes. Their low oxygen and high bioactivation explain centrilobular necrosis in paracetamol and halothane poisoning, shock (‘ischaemic hepatitis’) and congestion.",
+    "phd": "Glutamine synthetase in the last 1–2 cell layers scavenges ammonia that escapes the periportal urea cycle: a ‘perivenous scavenger’ arrangement (Häussinger). Steatosis and ballooning in NASH also start pericentrally."
+   },
+   "glut2": {
+    "name": "GLUT2 and glucokinase",
+    "kind": "Glucose door",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "glycogen",
+     "gng"
+    ],
+    "ms": "A door that lets sugar in or out of the liver cell, whichever way it is needed.",
+    "hs": "GLUT2 lets glucose move in after meals and out between meals, depending on which side has more. Glucokinase traps incoming glucose by adding a phosphate.",
+    "college": "GLUT2 is a high-capacity, low-affinity facilitative transporter (Km ~17 mM), so hepatic glucose flux follows portal glucose. Glucokinase (Km ~8 mM, no product inhibition) acts as the glucose sensor; its regulatory protein holds it in the nucleus when fasting.",
+    "phd": "Glucose-6-phosphatase sits in the ER lumen; its deficiency (von Gierke, GSD Ia) causes fasting hypoglycaemia, lactic acidosis and huge glycogen-filled livers. GCKR variants associate with high triglycerides and fatty liver."
+   },
+   "glycogen": {
+    "name": "Glycogen",
+    "kind": "Fuel store",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "glut2",
+     "gng"
+    ],
+    "ms": "A store of sugar packed into tight bundles, like a pantry. The liver fills it after meals and empties it overnight.",
+    "hs": "Glycogen is a branched chain of glucose. The liver holds up to about 100 g, enough for about a day of brain fuel. Insulin turns on glycogen synthase; glucagon and adrenaline turn on glycogen phosphorylase.",
+    "college": "Liver glycogen ranges ~50–110 g over a mixed-diet day (up to ~150 g on a high-carbohydrate diet). Unlike muscle, the liver has glucose-6-phosphatase, so its glycogen can leave as free glucose. About a third of post-meal glycogen is made by the indirect pathway from lactate and alanine.",
+    "phd": "Glycogen synthase is activated by dephosphorylation (PP1 bound by GL, which glycogen phosphorylase a inhibits), so phosphorylase must be inactivated before synthase can turn on, a glucose-sensing switch in the hepatocyte. ¹³C-MRS measures liver glycogen non-invasively."
+   },
+   "gng": {
+    "name": "Gluconeogenesis",
+    "kind": "Pathway",
+    "systems": [
+     "endocrine",
+     "musculoskeletal"
+    ],
+    "related": [
+     "glycogen",
+     "betaOx"
+    ],
+    "ms": "Making brand-new sugar from leftovers, such as bits of protein and the lactate from your muscles.",
+    "hs": "Gluconeogenesis makes glucose from lactate, amino acids such as alanine, and glycerol from fat. It keeps blood sugar up when glycogen runs low, and it is switched on by glucagon and cortisol.",
+    "college": "It reverses glycolysis around three irreversible steps (pyruvate carboxylase and PEPCK, fructose-1,6-bisphosphatase, glucose-6-phosphatase). Energy and acetyl-CoA, the allosteric activator of pyruvate carboxylase, come from fatty-acid oxidation. The kidney adds about a fifth of glucose output after an overnight fast and about half after weeks of starvation.",
+    "phd": "Substrate supply limits flux in a fast: muscle proteolysis provides alanine and glutamine. Alcohol’s NADH load converts pyruvate to lactate and oxaloacetate to malate, starving the pathway, hence alcohol-induced fasting hypoglycaemia. Metformin lowers gluconeogenesis partly through redox changes (mitochondrial glycerophosphate dehydrogenase)."
+   },
+   "dnl": {
+    "name": "Fat made from sugar",
+    "kind": "Pathway (de novo lipogenesis)",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "vldl",
+     "glycogen"
+    ],
+    "ms": "When the liver’s sugar store is full, it turns extra sugar into fat.",
+    "hs": "Extra glucose that can’t be stored as glycogen is turned into fatty acids (de novo lipogenesis), mostly when insulin is high after big, sugary meals. The fat is packed into VLDL and sent out, or stored in the liver.",
+    "college": "Insulin (via SREBP-1c) and glucose (via ChREBP) induce acetyl-CoA carboxylase and fatty-acid synthase. Normally DNL is a small share of liver fat, but it rises several-fold with high-sugar (especially fructose) diets and in NAFLD, where it supplies ~25% of liver triglyceride.",
+    "phd": "Fructose bypasses phosphofructokinase via fructokinase and aldolase B, feeding lipogenesis unregulated. ACC inhibitors (firsocostat) and FASN inhibitors lower liver fat in trials, but raise plasma triglycerides via reduced PUFA signalling."
+   },
+   "vldl": {
+    "name": "VLDL",
+    "kind": "Lipoprotein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "dnl",
+     "betaOx"
+    ],
+    "ms": "Tiny fat parcels the liver sends out into the blood to feed muscles and fat stores.",
+    "hs": "The liver packs fat and cholesterol into very-low-density lipoproteins (VLDL) with a protein called apoB-100, and sends them into the blood. Muscle and fat tissue take the fat; what is left becomes LDL.",
+    "college": "VLDL assembly needs apoB-100 and MTP; secretion is ~15–20 g of triglyceride a day, roughly double in NAFLD. Lipoprotein lipase strips triglyceride to IDL and LDL. When export can’t keep up with fatty-acid supply, fat stays in the liver.",
+    "phd": "Insulin acutely suppresses VLDL secretion by promoting apoB degradation; this suppression is lost in insulin resistance, causing the atherogenic triad (high TG, low HDL, small dense LDL). PNPLA3 I148M and TM6SF2 E167K variants trap fat in hepatocytes by impairing lipid droplet remodelling and VLDL lipidation."
+   },
+   "betaOx": {
+    "name": "Fat burning and ketones",
+    "kind": "Pathway",
+    "systems": [
+     "nervous",
+     "endocrine"
+    ],
+    "related": [
+     "gng",
+     "vldl"
+    ],
+    "ms": "When you haven’t eaten for a long time, the liver burns fat and makes ketones, an emergency fuel for your brain.",
+    "hs": "The liver breaks fatty acids down (β-oxidation) to power gluconeogenesis. When insulin is low for long, it turns the surplus into ketone bodies (acetoacetate and β-hydroxybutyrate), which brain, heart and muscle can burn.",
+    "college": "Fatty acids enter mitochondria via CPT1 (inhibited by malonyl-CoA when insulin is high); acetyl-CoA beyond what the TCA cycle takes becomes HMG-CoA and then ketone bodies. The liver lacks SCOT, so it can’t use the ketones it makes. After 3 days the brain gets ~25% of its energy from ketones, rising to ~60% in weeks.",
+    "phd": "Starvation ketosis plateaus at ~5–7 mmol/L because ketones stimulate a little insulin, which restrains lipolysis; without insulin (type 1 diabetes) ketones exceed 10–20 mmol/L, overwhelming buffers (DKA). SGLT2 inhibitors lower insulin and raise glucagon, causing ‘euglycaemic’ ketoacidosis."
+   },
+   "cyp": {
+    "name": "Phase I: cytochrome P450",
+    "kind": "Enzymes",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "phase2",
+     "napqi"
+    ],
+    "ms": "Enzymes that change the shape of a drug or poison, the first step in getting rid of it.",
+    "hs": "Cytochrome P450 enzymes in the smooth ER oxidise drugs, often making them more water-soluble. Some drugs, alcohol and smoking ‘induce’ them (make more), and others inhibit them, which causes drug interactions.",
+    "college": "About a dozen P450s handle most drugs: CYP3A4 (~50%), 2D6, 2C9, 2C19, 1A2 and 2E1 (alcohol, paracetamol bioactivation). Induction (rifampicin, carbamazepine, St John’s wort via PXR/CAR) and inhibition (clarithromycin, azoles, grapefruit for gut 3A4) change drug levels several-fold.",
+    "phd": "Genetic polymorphism matters: CYP2D6 ultra-rapid metabolisers convert codeine to morphine dangerously; CYP2C19 poor metabolisers activate clopidogrel poorly; CYP2C9/VKORC1 set warfarin dose. CYP2E1 is induced by ethanol, fasting and isoniazid by protein stabilisation rather than transcription."
+   },
+   "phase2": {
+    "name": "Phase II: conjugation",
+    "kind": "Enzymes",
+    "systems": [
+     "digestive",
+     "urinary"
+    ],
+    "related": [
+     "cyp",
+     "gsh"
+    ],
+    "ms": "Enzymes that stick a tag on a drug so your kidneys or bile can carry it away.",
+    "hs": "Phase II enzymes attach a water-loving group to a drug: glucuronide (UGT), sulfate (SULT) or glutathione (GST). The tagged drug is usually harmless and leaves in urine or bile.",
+    "college": "UGTs (ER) and SULTs (cytosol) conjugate most paracetamol; sulfation has low capacity (it is limited by PAPS) and saturates first, so in overdose more goes to glucuronidation and CYP2E1. Phase III transporters (MRP2 into bile, MRP3/4 back to blood) complete elimination.",
+    "phd": "Neonates have low UGT1A1 activity, hence ‘grey baby’ chloramphenicol toxicity and physiological jaundice. UGT1A1*28 (Gilbert’s) predicts irinotecan neutropenia because its active metabolite SN-38 is glucuronidated by UGT1A1."
+   },
+   "gsh": {
+    "name": "Glutathione",
+    "kind": "Antioxidant",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "napqi",
+     "nac"
+    ],
+    "ms": "A cleaning molecule that grabs dangerous chemicals and makes them safe. The liver has a store of it, but the store can run out.",
+    "hs": "Glutathione is a small peptide (glutamate, cysteine, glycine) that neutralises reactive chemicals such as NAPQI and free radicals. The liver has a lot, but a big overdose uses it up faster than it can be remade.",
+    "college": "Hepatocytes hold 5–10 mM GSH. NAPQI is conjugated spontaneously and by GSTs; when GSH falls below ~30% of normal, NAPQI binds cysteine residues on proteins. Synthesis is limited by cysteine supply and γ-glutamylcysteine ligase. Fasting and malnutrition lower the store.",
+    "phd": "Mitochondrial GSH is the critical pool; its loss lets peroxynitrite form, activating JNK, which translocates to mitochondria, amplifying oxidant stress until the permeability transition kills the cell by necrosis (not apoptosis)."
+   },
+   "napqi": {
+    "name": "NAPQI",
+    "kind": "Toxic metabolite",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "cyp",
+     "gsh",
+     "zone3"
+    ],
+    "ms": "A poisonous chemical made from a little bit of every paracetamol tablet. Normally it is cleaned up straight away.",
+    "hs": "N-acetyl-p-benzoquinone imine is made from paracetamol by CYP2E1. Glutathione normally neutralises it at once. In an overdose, once glutathione runs out, NAPQI sticks to proteins in liver cells and kills them.",
+    "college": "A highly reactive electrophile that arylates cysteines, especially on mitochondrial proteins. Protein adducts appear in blood before ALT rises and confirm paracetamol exposure. Because CYP2E1 is pericentral, the necrosis is centrilobular (zone 3).",
+    "phd": "Adduct levels and miR-122 are being studied as earlier biomarkers than ALT. Fomepizole (a CYP2E1 inhibitor) also blocks JNK activation and is being trialled as an adjunct to NAC in massive overdoses."
+   },
+   "nac": {
+    "name": "N-acetylcysteine (NAC)",
+    "kind": "Antidote",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "gsh",
+     "napqi"
+    ],
+    "ms": "The antidote for a paracetamol overdose. It helps the liver remake its cleaning molecule, glutathione. It works best if given early.",
+    "hs": "N-acetylcysteine provides cysteine, the building block the liver needs to make glutathione. Given within 8 hours of an overdose it prevents almost all liver damage; later it still helps, but less.",
+    "college": "NAC replenishes GSH, provides substrate for sulfation and directly reduces NAPQI. A 21-hour intravenous regimen is standard (the UK uses a shorter 12-hour SNAP regimen in many centres). Hepatotoxicity is <5% if started within 8 h, rising steeply after.",
+    "phd": "Late NAC (after 15–24 h) still improves survival in established liver failure, probably by scavenging radicals, improving mitochondrial energetics and microcirculation rather than through GSH. Anaphylactoid reactions are histamine-mediated and dose-rate dependent."
+   },
+   "adh": {
+    "name": "Alcohol dehydrogenase",
+    "kind": "Enzyme",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "cyp",
+     "gng"
+    ],
+    "ms": "The enzyme that breaks down alcohol. It works at a fixed speed, so the liver can only clear about one unit (8 g of alcohol) an hour.",
+    "hs": "ADH turns ethanol into acetaldehyde, which ALDH turns into acetate. Both steps turn NAD⁺ into NADH. The enzyme is saturated even at low blood alcohol, so it removes a fixed amount each hour.",
+    "college": "Cytosolic ADH handles ~80–90% of ethanol at ~7 g/h in a 70 kg adult; CYP2E1 (the MEOS) adds more in chronic drinkers. The high NADH/NAD⁺ ratio blocks gluconeogenesis, the TCA cycle and β-oxidation, and promotes lipogenesis: hypoglycaemia, lactic acidosis, ketoacidosis and fatty liver.",
+    "phd": "ADH1B*2 (fast ADH) and ALDH2*2 (inactive ALDH) both raise acetaldehyde, causing flushing and protecting against alcohol dependence but raising oesophageal cancer risk in those who drink. Disulfiram inhibits ALDH."
+   },
+   "rbc": {
+    "name": "Red cell recycling",
+    "kind": "Spleen and macrophages",
+    "systems": [
+     "immune",
+     "circulatory"
+    ],
+    "related": [
+     "ucb"
+    ],
+    "ms": "Red blood cells wear out after about four months. Cells in your spleen eat them and recycle the parts.",
+    "hs": "Macrophages in the spleen (and Kupffer cells in the liver) break down old red cells. Iron is kept; haem is turned into biliverdin (green) and then bilirubin (yellow-orange).",
+    "college": "~2 × 10¹¹ red cells are removed daily; haem oxygenase-1 cleaves haem to biliverdin, CO and Fe²⁺, and biliverdin reductase makes bilirubin. Haemolysis raises production several-fold: a bruise turning green then yellow shows the same steps in the skin.",
+    "phd": "Endogenous CO production from haem oxygenase is measured clinically (end-tidal CO) to detect neonatal haemolysis. Bilirubin itself is a potent antioxidant; mildly raised levels (Gilbert’s) associate with lower cardiovascular risk."
+   },
+   "ucb": {
+    "name": "Unconjugated bilirubin",
+    "kind": "Pigment in blood",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "rbc",
+     "ugt"
+    ],
+    "ms": "The yellow pigment from old red cells, carried in the blood to the liver. It doesn’t dissolve in water, so it rides on a protein.",
+    "hs": "Unconjugated bilirubin doesn’t dissolve in water, so it travels bound to albumin. It can’t pass into urine. Too much of it, especially in newborn babies, can enter the brain.",
+    "college": "Normally ~10 µmol/L. It is lipophilic and tightly albumin-bound; free bilirubin crosses the blood–brain barrier, causing kernicterus in neonates with very high levels (phototherapy converts it to water-soluble isomers). Displacement by sulfonamides raises the risk.",
+    "phd": "Reported as the ‘indirect’ fraction (total minus the conjugated fraction that reacts directly with diazo reagent). Crigler–Najjar type I (no UGT1A1) gives levels of 300–800 µmol/L and needs lifelong phototherapy or transplant."
+   },
+   "ugt": {
+    "name": "Conjugation (UGT1A1)",
+    "kind": "Enzyme",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "ucb",
+     "mrp2"
+    ],
+    "ms": "The liver sticks two sugar tags onto bilirubin so it dissolves in water and can leave in bile.",
+    "hs": "The enzyme UGT1A1 joins bilirubin to glucuronic acid. This conjugated bilirubin dissolves in water. In Gilbert’s syndrome the enzyme works at about a third of normal, so unconjugated bilirubin rises a little, especially when fasting or ill.",
+    "college": "Bilirubin is taken up by OATP1B1/1B3, bound to ligandin (GST) and conjugated to mono- and diglucuronides in the ER. Gilbert’s (UGT1A1*28, ~5–10% of people) gives harmless intermittent unconjugated hyperbilirubinaemia that doubles with fasting.",
+    "phd": "The fasting rise in Gilbert’s reflects both reduced hepatic uptake and increased haem oxygenase activity; a 400 kcal/day diet for 2 days was once a diagnostic test. Rotor syndrome (OATP1B1/1B3 deficiency) is a mild conjugated hyperbilirubinaemia."
+   },
+   "mrp2": {
+    "name": "Export into bile (MRP2)",
+    "kind": "Pump",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "ugt",
+     "canaliculus"
+    ],
+    "ms": "A pump that pushes the packed bilirubin out of the liver cell into the bile.",
+    "hs": "Conjugated bilirubin is pumped into the bile canaliculus. This is the slowest step, so when liver cells are damaged it is the first to fail and conjugated bilirubin leaks back into the blood.",
+    "college": "MRP2 (ABCC2) on the canalicular membrane exports conjugated bilirubin against a steep gradient; it is the rate-limiting step. When it fails (hepatitis, cholestasis, Dubin–Johnson) conjugates leave via basolateral MRP3 into blood and appear in urine.",
+    "phd": "In prolonged cholestasis some conjugated bilirubin binds albumin covalently (δ-bilirubin), which has the half-life of albumin (~3 weeks), so jaundice fades slowly after obstruction is relieved and bilirubinuria stops first."
+   },
+   "gutBact": {
+    "name": "Gut bacteria",
+    "kind": "Microbes",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "mrp2",
+     "uro"
+    ],
+    "ms": "Bacteria in your large intestine change bilirubin into the chemicals that make poo brown.",
+    "hs": "In the colon, bacteria remove the sugar tags and turn bilirubin into urobilinogen. Most of that becomes stercobilin, which colours stool brown.",
+    "college": "Bacterial β-glucuronidases deconjugate bilirubin and bilirubin reductase (BilR, identified in 2024 in Firmicutes) reduces it to urobilinogen. Newborns and people on broad-spectrum antibiotics lack these bacteria, so more bilirubin is reabsorbed.",
+    "phd": "Hall et al. (2024) identified BilR as the gut microbial bilirubin reductase; it is nearly universal in healthy adults but often absent in neonates and in inflammatory bowel disease."
+   },
+   "uro": {
+    "name": "Urobilinogen and urobilin",
+    "kind": "Pigment in urine",
+    "systems": [
+     "urinary",
+     "digestive"
+    ],
+    "related": [
+     "gutBact",
+     "sterco"
+    ],
+    "ms": "A little of the bilirubin from the gut goes back into the blood and out in your wee, making it yellow.",
+    "hs": "About 10–20% of urobilinogen is reabsorbed into the portal blood. The liver re-excretes most of it, and a little is filtered by the kidneys and oxidised to yellow urobilin in urine.",
+    "college": "Urine urobilinogen rises when production rises (haemolysis) or when the liver fails to re-excrete it (hepatitis), and disappears when no bile reaches the gut (complete obstruction). Dipsticks detect it.",
+    "phd": "Urobilin is the main yellow pigment of urine (urochrome); its intensity tracks urine concentration as much as bilirubin turnover, which is why dipstick urobilinogen is semi-quantitative at best."
+   },
+   "sterco": {
+    "name": "Stercobilin",
+    "kind": "Pigment in stool",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "gutBact",
+     "uro"
+    ],
+    "ms": "The brown colour of poo. If no bile reaches the gut, poo turns pale, almost white.",
+    "hs": "Stercobilin, made from urobilinogen by bacteria, makes stool brown. Pale (clay-coloured) stools mean bile isn’t reaching the gut, as when a gallstone blocks the bile duct.",
+    "college": "Acholic stools with dark urine and pruritus are the triad of obstructive jaundice; in infants they are an urgent sign of biliary atresia (screened with stool colour cards). Fat malabsorption without bile also makes stools pale, bulky and greasy.",
+    "phd": "Stool colour cards used in Taiwan’s national screening programme cut the age at Kasai portoenterostomy for biliary atresia and improved native-liver survival."
+   }
+  },
+  "zones": {
+   "zone1": {
+    "ms": "Gets the freshest blood. Makes new sugar, burns fat, makes urea.",
+    "college": "pO₂ ~60–65 mmHg. Gluconeogenesis, β-oxidation, urea cycle, bile-acid uptake. Hurt first by direct toxins and in hepatitis."
+   },
+   "zone2": {
+    "ms": "In between. A source of new liver cells.",
+    "college": "Intermediate. Renews the lobule; injured in yellow fever."
+   },
+   "zone3": {
+    "ms": "Gets blood last, with the least oxygen. Breaks down drugs and alcohol, makes fat. Hurt first by paracetamol.",
+    "college": "pO₂ ~30–35 mmHg. Glycolysis, lipogenesis, CYP2E1, glutamine synthetase. Necrosis in paracetamol poisoning, shock and congestion."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "A quarter of all the blood your heart pumps goes through your liver every minute. The liver also makes the proteins that let your blood clot.",
+    "hs": "The liver gets about 1.5 litres of blood a minute through two inlets and makes most plasma proteins, including albumin (which holds water in the blood) and clotting factors. It also clears old platelets and hormones.",
+    "college": "Albumin (~12 g/day, half-life ~3 weeks) sets plasma oncotic pressure; factors II, VII, IX and X need vitamin K for γ-carboxylation. A raised INR is the fastest sign of failing synthetic function because factor VII has a half-life of ~6 h. Cirrhosis brings a hyperdynamic circulation with low systemic resistance.",
+    "phd": "Cirrhosis rebalances haemostasis: both pro- (II, V, VII, X) and anticoagulant (protein C, S, antithrombin) factors fall, with high factor VIII and von Willebrand factor, so a high INR doesn’t mean protection from thrombosis (portal vein thrombosis is common). Thrombopoietin is made by hepatocytes; splenic sequestration and low TPO cause thrombocytopenia."
+   },
+   "nervous": {
+    "ms": "Your brain needs sugar all the time, even when you sleep. Your liver makes sure it never runs out. If the liver fails, waste builds up and makes people confused.",
+    "hs": "The liver supplies glucose to the brain between meals, and ketones in a long fast. It removes ammonia by turning it into urea. When the liver fails, ammonia and other toxins reach the brain and cause confusion and drowsiness: hepatic encephalopathy.",
+    "college": "Hepatic encephalopathy follows ammonia that escapes the urea cycle (and shunts past the liver), which astrocytes detoxify to glutamine, causing swelling; inflammation and false neurotransmitters add to it. Lactulose (acidifies the colon, traps NH₄⁺) and rifaximin are the treatments. Autonomic nerves fine-tune hepatic glucose output.",
+    "phd": "Portal glucose sensors and vagal afferents feed back to the hypothalamus; hypothalamic insulin and leptin signalling suppress hepatic glucose production through vagal efferents (Pocai et al. 2005). Minimal hepatic encephalopathy, found only on psychometric tests, impairs driving."
+   },
+   "endocrine": {
+    "ms": "Hormones from your pancreas tell your liver when to store sugar and when to release it. The liver also gets rid of old hormones.",
+    "hs": "Insulin and glucagon reach the liver first, in the portal vein, and decide whether it stores or releases glucose. The liver makes IGF-1 in response to growth hormone, activates vitamin D (the first step) and breaks down hormones such as oestrogen and insulin itself.",
+    "college": "The liver clears ~50% of insulin on first pass, so peripheral insulin is lower than portal insulin; injected insulin reverses this gradient. It makes IGF-1, angiotensinogen, thyroxine-binding globulin, SHBG and hepcidin (iron control), converts T4 to T3 and performs 25-hydroxylation of vitamin D. Cirrhosis causes gynaecomastia through reduced oestrogen clearance.",
+    "phd": "Hepatokines (FGF21, fetuin-A, selenoprotein P) signal metabolic state to other tissues; FGF21 rises in fasting and ketogenic diets and with alcohol, acting on the brain to raise sugar aversion and water intake. Hepatic insulin clearance (CEACAM1) falls in insulin resistance and contributes to hyperinsulinaemia."
+   },
+   "respiratory": {
+    "ms": "The liver sits just under your diaphragm, the muscle you breathe with, so it moves down a little every time you breathe in.",
+    "hs": "The liver lies under the right dome of the diaphragm and moves down a few centimetres with each deep breath, which is how a doctor feels its edge. Severe liver disease can cause shortness of breath.",
+    "college": "Hepatopulmonary syndrome (intrapulmonary vasodilation, hypoxaemia worse on standing: orthodeoxia) and portopulmonary hypertension (pulmonary arterial hypertension with portal hypertension) complicate cirrhosis; tense ascites splints the diaphragm. The liver also clears lactate made by breathing muscles in hard exercise.",
+    "phd": "In hepatopulmonary syndrome, NO from pulmonary endothelial eNOS and macrophage iNOS (driven by endothelin-1 and bacterial translocation) dilates capillaries to 15–100 µm, creating a diffusion–perfusion defect that responds to 100% O₂ and resolves after transplant."
+   },
+   "digestive": {
+    "ms": "The liver makes bile, which helps you digest fat, and it is the first stop for all the food you absorb.",
+    "hs": "The liver makes about 600 mL to a litre of bile a day, some of it stored in the gallbladder and released after meals to help digest fat. All the nutrients absorbed from the gut (except most fat) pass through the liver in the portal vein before reaching the rest of the body.",
+    "college": "Bile acids emulsify fat and form micelles that carry fat-soluble vitamins; without them steatorrhoea follows. The liver is the first pass for glucose, amino acids (it makes urea from their nitrogen), fructose, drugs and bacterial products. Chylomicrons skip it, entering via the lymph.",
+    "phd": "Bile acids shape the microbiome and signal through FXR (ileal FGF19 → hepatic CYP7A1 repression) and TGR5 (GLP-1 release, brown-fat thermogenesis). Gut barrier failure delivers endotoxin to the portal vein and drives Kupffer-cell inflammation in alcohol-related and fatty liver disease."
+   },
+   "urinary": {
+    "ms": "Your liver turns poisonous ammonia from protein into urea, and your kidneys get rid of the urea in your wee.",
+    "hs": "The liver makes urea from the nitrogen in amino acids; the kidneys excrete it. Water-soluble drug conjugates made by the liver leave in urine. Dark urine can mean conjugated bilirubin is spilling over because bile isn’t flowing.",
+    "college": "The urea cycle (periportal) makes ~25–30 g of urea a day; a low urea with high ammonia signals liver failure. In cirrhosis the kidneys retain sodium (secondary hyperaldosteronism) and, at the extreme, hepatorenal syndrome causes functional renal failure with avid Na⁺ retention despite normal kidneys.",
+    "phd": "Hepatorenal syndrome–AKI is treated with terlipressin plus albumin, reversing splanchnic vasodilation; it resolves after transplant. Bile-cast nephropathy (cholemic nephrosis) shows that very high bilirubin can injure tubules directly."
+   },
+   "immune": {
+    "ms": "The liver is full of guard cells that eat germs coming from your gut before they can spread around your body.",
+    "hs": "Kupffer cells in the sinusoids catch bacteria and toxins arriving from the gut. The liver also makes complement and ‘acute-phase’ proteins such as CRP when you have an infection, and it is a place where the immune system learns to tolerate food.",
+    "college": "The liver makes CRP, fibrinogen, serum amyloid A and complement in response to IL-6 (and lowers albumin and transferrin). Its tolerogenic environment helps accept liver transplants with less rejection. Viruses that target it (hepatitis A–E) cause inflammation by immune attack on infected hepatocytes.",
+    "phd": "Liver-resident NKT and MAIT cells patrol the sinusoids; LSECs and Kupffer cells promote tolerance through PD-L1 and IL-10. Hepcidin, made by hepatocytes in response to IL-6 and iron, degrades ferroportin and causes the anaemia of inflammation."
+   },
+   "musculoskeletal": {
+    "ms": "When your muscles work hard, they send lactate to your liver, which turns it back into sugar for them.",
+    "hs": "The liver feeds muscles glucose during exercise and recycles their lactate (the Cori cycle) and alanine (the glucose–alanine cycle). It also activates vitamin D for your bones and makes the proteins that carry hormones to muscle.",
+    "college": "The Cori cycle costs the liver 6 ATP per glucose remade from 2 lactate. Muscle protein provides alanine and glutamine for gluconeogenesis in a fast. In cirrhosis, sarcopenia is common and predicts mortality; muscle also takes over some ammonia removal.",
+    "phd": "Hepatic osteodystrophy (osteoporosis in chronic liver disease, especially cholestatic) reflects low vitamin D and K, hypogonadism and inflammation. Myostatin rises in cirrhosis, driven partly by hyperammonaemia, which may underlie sarcopenia."
+   },
+   "integumentary": {
+    "ms": "If bilirubin builds up, skin and the whites of the eyes turn yellow. That is called jaundice.",
+    "hs": "Jaundice shows first in the whites of the eyes, then the skin. Blocked bile can make skin itch. Long-standing liver disease can show as red palms, small spider-shaped blood vessels and easy bruising.",
+    "college": "Scleral icterus appears at ~40–50 µmol/L. Spider naevi and palmar erythema reflect high oestrogen; bruising reflects low clotting factors and platelets. Cholestatic itch, xanthelasma (high cholesterol in PBC) and the skin of chronic alcohol use are other clues.",
+    "phd": "Elastin in the sclera binds bilirubin avidly, which is why icterus appears early and fades late. Porphyria cutanea tarda (UROD deficiency, triggered by iron, alcohol, hepatitis C) is a liver disease that shows on the skin as blisters on sun-exposed areas."
+   },
+   "reproductive": {
+    "ms": "The liver breaks down the body’s sex hormones once they have done their job.",
+    "hs": "The liver clears oestrogen and testosterone and makes the protein that carries them in the blood (SHBG). In pregnancy the liver works harder, and a few liver problems happen only in pregnancy.",
+    "college": "Reduced oestrogen clearance and raised SHBG in cirrhosis cause gynaecomastia, testicular atrophy and menstrual changes. Pregnancy-specific liver diseases include intrahepatic cholestasis of pregnancy (itch, high bile acids), HELLP syndrome and acute fatty liver of pregnancy.",
+    "phd": "Acute fatty liver of pregnancy is linked to fetal LCHAD deficiency, which loads the mother with long-chain fatty acid intermediates. Oral oestrogens raise hepatic synthesis of clotting factors, angiotensinogen and binding globulins, which transdermal routes avoid."
+   }
+  },
+  "nacOpts": [
+   [
+    "-1",
+    "None"
+   ],
+   [
+    "4",
+    "At 4 h"
+   ],
+   [
+    "8",
+    "At 8 h"
+   ],
+   [
+    "16",
+    "At 16 h"
+   ],
+   [
+    "24",
+    "At 24 h"
+   ]
+  ],
+  "drugs": [
+   {
+    "id": "simva",
+    "name": "Simvastatin",
+    "E": 0.95
+   },
+   {
+    "id": "morph",
+    "name": "Morphine",
+    "E": 0.7
+   },
+   {
+    "id": "prop",
+    "name": "Propranolol",
+    "E": 0.7
+   },
+   {
+    "id": "para",
+    "name": "Paracetamol",
+    "E": 0.2
+   }
+  ],
+  "jaundice": {
+   "rows": [
+    [
+     "Where it goes wrong",
+     "Too much made (haemolysis)",
+     "In the liver cells (hepatitis)",
+     "Bile can’t get out (a stone)"
+    ],
+    [
+     "Bilirubin in blood",
+     "Unconjugated ↑",
+     "Both ↑",
+     "Conjugated ↑↑"
+    ],
+    [
+     "Urine",
+     "Normal colour, urobilinogen ↑",
+     "Dark, bilirubin +",
+     "Dark, bilirubin ++, no urobilinogen"
+    ],
+    [
+     "Stool",
+     "Normal or dark",
+     "Normal or a little pale",
+     "Pale, clay-coloured"
+    ],
+    [
+     "ALT / ALP",
+     "Normal",
+     "ALT ↑↑",
+     "ALP ↑↑"
+    ]
+   ],
+   "head": [
+    "",
+    "Pre-hepatic",
+    "Hepatic",
+    "Post-hepatic",
+    "Now"
+   ]
+  },
+  "verdicts": {
+   "none": {
+    "name": "No jaundice",
+    "ms": "Bilirubin is normal: the loop is keeping up.",
+    "college": "Total bilirubin is within the reference range (<21 µmol/L)."
+   },
+   "mild": {
+    "name": "Raised bilirubin, not yet yellow",
+    "ms": "Bilirubin is up, but not enough to see yet.",
+    "college": "Hyperbilirubinaemia below the level of clinical jaundice (~40–50 µmol/L)."
+   },
+   "pre": {
+    "name": "Pre-hepatic (unconjugated) jaundice",
+    "ms": "Too much bilirubin is being made, or the liver can’t tag it fast enough. Urine stays normal-coloured because this kind can’t get into urine.",
+    "college": "Unconjugated hyperbilirubinaemia: haemolysis or reduced uptake/conjugation (Gilbert’s, Crigler–Najjar). No bilirubinuria; urobilinogen raised with haemolysis."
+   },
+   "hep": {
+    "name": "Hepatic jaundice",
+    "ms": "The liver cells are hurt, so they can’t push bilirubin into bile. It leaks back into the blood, and some comes out in dark urine.",
+    "college": "Mixed hyperbilirubinaemia from hepatocellular dysfunction: conjugated bilirubin refluxes (bilirubinuria) with high ALT; urobilinogen raised because the liver can’t re-excrete it."
+   },
+   "post": {
+    "name": "Post-hepatic (obstructive) jaundice",
+    "ms": "Bile is blocked on its way out, so bilirubin backs up into the blood. Urine goes dark, poo goes pale, and skin can itch.",
+    "college": "Conjugated hyperbilirubinaemia with pale stools, dark urine, absent urobilinogen, ALP and GGT ↑↑. Image the ducts (ultrasound, MRCP) and remove the stone (ERCP)."
+   }
+  },
+  "questions": [
+   {
+    "id": "liver-overdose",
+    "scenario": "overdose",
+    "title": {
+     "ms": "Far too many painkillers",
+     "college": "A large paracetamol overdose, untreated"
+    },
+    "background": [
+     "detox",
+     "anatomy"
+    ],
+    "setting": {
+     "ms": "Someone has taken a very large amount of paracetamol at once, far more than a safe dose, and no antidote is given. Two or three days later they are unwell and blood tests show the liver is badly damaged.",
+     "hs": "A very large single paracetamol overdose, with no antidote given. Most of the drug is handled safely, but a small share is turned into a reactive chemical that the liver normally mops up with glutathione. Two to three days later, liver enzymes in the blood are in the thousands.",
+     "college": "A large single paracetamol overdose (about 340 mg/kg) presenting late, with no acetylcysteine given. The usual conjugation routes are saturated, CYP2E1 produces NAPQI faster than glutathione can detoxify it, and ALT peaks at 2–3 days.",
+     "phd": "A ~340 mg/kg single paracetamol ingestion, untreated: saturated glucuronidation and sulfation, NAPQI formation exceeding hepatic glutathione, ALT peaking in the thousands at 48–72 h with a rising INR."
+    },
+    "ask": {
+     "ms": "Which part of the liver is damaged first?",
+     "college": "Which zone of the acinus dies first, and why?"
+    },
+    "hypotheses": [
+     {
+      "id": "zone1",
+      "text": {
+       "ms": "The part nearest the incoming blood, which meets the drug first.",
+       "college": "Zone 1 (periportal): it sees the highest drug concentration."
+      },
+      "reconcile": {
+       "ms": "It is not about which cells meet the drug first. The damage happens where the drug is turned into the harmful form, and that enzyme sits at the far end, near the outflow vein.",
+       "college": "Exposure is highest in zone 1, but the injury follows the enzyme, not the concentration. CYP2E1 is concentrated in zone 3, so that is where NAPQI is made and where glutathione runs out first."
+      }
+     },
+     {
+      "id": "even",
+      "text": {
+       "ms": "All of it equally: the blood reaches every cell.",
+       "college": "Uniform necrosis across the lobule."
+      },
+      "reconcile": {
+       "ms": "The liver is not the same all the way through. Cells at different points along the blood’s path do different jobs, and the ones near the outflow are the ones that make the harmful chemical.",
+       "college": "The acinus is zonated: oxygen, substrate and enzyme expression all change along the sinusoid. Centrilobular necrosis, sparing the periportal rim, is the classic pattern."
+      }
+     },
+     {
+      "id": "zone3",
+      "text": {
+       "ms": "The part nearest the outflow vein, where the harmful chemical is made.",
+       "college": "Zone 3 (centrilobular): CYP2E1 is concentrated there, and oxygen is lowest."
+      },
+      "reconcile": {
+       "ms": "Yes. The enzyme that turns paracetamol into the harmful form sits mostly in the cells near the central vein. They also get the least oxygen, so they are already the most fragile. Their protective glutathione runs out first and they die.",
+       "college": "Yes. CYP2E1 is centrilobular, so NAPQI is generated in zone 3, where oxygen tension and glutathione reserves are lowest. Glutathione falls, NAPQI binds cysteine residues on mitochondrial proteins, and centrilobular necrosis follows, with ALT peaking at 2–3 days and the INR rising as synthesis fails."
+      }
+     }
+    ],
+    "correct": "zone3",
+    "watch": [
+     "nec",
+     "alt",
+     "inr",
+     "gsh",
+     "func",
+     "detoxFig"
+    ],
+    "expect": {
+     "func": "down"
+    },
+    "deeper": "At therapeutic doses, 85–90% of paracetamol is glucuronidated or sulfated and only ~5–10% goes through CYP2E1 (with CYP1A2 and CYP3A4) to NAPQI, which glutathione conjugates. In overdose, sulfation saturates first, the CYP fraction rises, and hepatic glutathione falls below ~30%, letting NAPQI form protein adducts, above all on mitochondrial proteins, triggering JNK activation, the mitochondrial permeability transition and oncotic necrosis. Zonation (CYP2E1 centrilobular, low zone-3 PO₂) explains the centrilobular pattern; chronic alcohol induces CYP2E1 and depletes glutathione, and prolonged fasting lowers glucuronidation substrate and glutathione. The King's College criteria (pH < 7.3, or INR > 6.5 with creatinine > 300 µmol/L and grade III–IV encephalopathy) identify those needing transplantation. Sources: Boron and Boulpaep, 3rd ed., ch. 46; Guyton and Hall, 14th ed., ch. 71.",
+    "sources": [
+     "boron3",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "liver-nac",
+    "scenario": "nac",
+    "title": {
+     "ms": "The antidote, eight hours later",
+     "college": "The same overdose, with acetylcysteine at 8 hours"
+    },
+    "background": [
+     "detox"
+    ],
+    "setting": {
+     "ms": "The same very large overdose, but this time the person reaches hospital and the antidote drip is started eight hours after the tablets were taken.",
+     "hs": "The same very large overdose, but acetylcysteine is started 8 hours after the tablets were swallowed, before most of the liver cells have been committed to dying.",
+     "college": "The same large overdose, with intravenous acetylcysteine started at 8 hours, within the window in which it is most effective.",
+     "phd": "The same ~340 mg/kg ingestion, with intravenous acetylcysteine commenced at 8 h post-ingestion."
+    },
+    "ask": {
+     "ms": "What does the antidote change?",
+     "college": "What does acetylcysteine at 8 hours change, and what does it not?"
+    },
+    "hypotheses": [
+     {
+      "id": "clears",
+      "text": {
+       "ms": "It washes the paracetamol out of the blood, so the level drops.",
+       "college": "It accelerates clearance of paracetamol from the blood."
+      },
+      "reconcile": {
+       "ms": "The drug level follows its own course either way: look at the level at 4 hours, which is the same. The antidote works inside the liver cells, by refilling what protects them.",
+       "college": "Acetylcysteine does not change paracetamol pharmacokinetics; the 4-hour level is identical in both runs. It supplies cysteine for glutathione synthesis, so NAPQI is conjugated as it forms."
+      }
+     },
+     {
+      "id": "nothing",
+      "text": {
+       "ms": "Nothing much: by eight hours the damage is already done.",
+       "college": "Little: injury is already committed by 8 hours."
+      },
+      "reconcile": {
+       "ms": "Eight hours is still in good time. Compare the two runs: with the antidote, far fewer cells die and the liver keeps working.",
+       "college": "Within about 8 hours the benefit is near-complete. The model shows glutathione restored, cell loss falling from about a third to under a tenth, a much lower ALT peak and an INR near normal."
+      }
+     },
+     {
+      "id": "refills",
+      "text": {
+       "ms": "It refills the liver’s protective chemical, so far fewer cells die.",
+       "college": "It replenishes glutathione: much less necrosis, a far lower ALT peak and a near-normal INR."
+      },
+      "reconcile": {
+       "ms": "Yes. The antidote gives the liver the building block it needs to make more of its protective chemical, so the harmful form of the drug is mopped up as fast as it appears. Some cells are still lost after a dose this big, but the liver doesn’t fail.",
+       "college": "Yes. Acetylcysteine provides cysteine for glutathione synthesis, and also scavenges NAPQI directly and improves microcirculatory oxygen delivery. Here glutathione returns to full, cell loss drops from ~31% to ~7%, ALT peaks far lower and the INR stays near 1. After a more typical overdose treated this early there would be almost no rise at all."
+      }
+     }
+    ],
+    "correct": "refills",
+    "watch": [
+     "gsh",
+     "nec",
+     "alt",
+     "inr",
+     "func",
+     "paraChart"
+    ],
+    "expect": {
+     "func": "down"
+    },
+    "deeper": "Acetylcysteine is a cysteine donor for glutathione synthesis, and also conjugates NAPQI directly, supplies sulfate and improves hepatic and systemic oxygen delivery. Started within 8–10 hours of ingestion, hepatotoxicity is rare (Prescott 1979; Smilkstein 1988); benefit falls off thereafter but it is still given in late presentation and in established liver failure. The UK no longer uses a high-risk treatment line: everyone above the 100 mg/L-at-4-hours line is treated, and the standard infusion is now given over 12 hours (SNAP regimen) to reduce anaphylactoid reactions. Sources: Boron and Boulpaep, 3rd ed., ch. 46.",
+    "sources": [
+     "boron3"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "liver-fast",
+    "scenario": "fast",
+    "title": {
+     "ms": "Three days without food",
+     "college": "Three days of fasting"
+    },
+    "background": [
+     "metabolism"
+    ],
+    "setting": {
+     "ms": "Nadia takes part in a study and eats nothing for three days, drinking only water. The brain needs a lot of fuel, and it cannot burn fat the way muscles can.",
+     "hs": "Nadia eats nothing for three days, drinking only water. The brain uses about 120 g of glucose a day and cannot use fatty acids directly, because they don’t cross the blood–brain barrier in useful amounts.",
+     "college": "A healthy adult fasts for 72 hours on water alone. Hepatic glycogen stores are limited (~70–100 g) and the brain cannot oxidise long-chain fatty acids.",
+     "phd": "A healthy adult after 72 h of total fasting: hepatic glycogen exhausted by ~36 h, gluconeogenesis supplying essentially all glucose output, with rising ketogenesis."
+    },
+    "ask": {
+     "ms": "What is her brain running on by day three?",
+     "college": "What fuels the brain at 72 hours?"
+    },
+    "hypotheses": [
+     {
+      "id": "glycogen",
+      "text": {
+       "ms": "The sugar stored in her liver, which lasts for days.",
+       "college": "Hepatic glycogen, which lasts the three days."
+      },
+      "reconcile": {
+       "ms": "The liver’s store is small: about a day’s worth. Watch the glycogen line fall to nothing on the first day of the fast.",
+       "college": "Hepatic glycogen is only 70–100 g, about a day of brain demand, and the model shows it exhausted by around 36 hours. After that, output is gluconeogenic."
+      }
+     },
+     {
+      "id": "fat",
+      "text": {
+       "ms": "Fat from her body, burned directly by the brain.",
+       "college": "Fatty acids, oxidised directly by neurons."
+      },
+      "reconcile": {
+       "ms": "Fat does supply most of her body’s energy, but the brain can’t burn fat directly. The liver turns fat into something else the brain can use: ketones.",
+       "college": "Long-chain fatty acids are albumin-bound and do not cross the blood–brain barrier in useful amounts. The liver converts them to ketone bodies, which do cross on monocarboxylate transporters."
+      }
+     },
+     {
+      "id": "both",
+      "text": {
+       "ms": "Partly new sugar the liver makes, and partly ketones made from fat.",
+       "college": "Gluconeogenic glucose plus ketone bodies, which the liver makes from fat."
+      },
+      "reconcile": {
+       "ms": "Yes. The liver’s sugar store is gone by day one. After that it makes new sugar from other building blocks, and it also turns fat into ketones, which the brain can burn. That spares protein: the body doesn’t have to break down as much muscle.",
+       "college": "Yes. By 72 hours essentially all hepatic glucose output is gluconeogenic (from lactate, glycerol and amino acids), and β-hydroxybutyrate has risen enough to supply a growing share of the brain’s fuel. The model shows glycogen gone, the gluconeogenic share rising and ketones climbing. Ketone use spares glucose and so spares muscle protein."
+      }
+     }
+    ],
+    "correct": "both",
+    "watch": [
+     "gly",
+     "gngp",
+     "ket",
+     "hgo",
+     "dayChart"
+    ],
+    "expect": {
+     "gly": "down",
+     "gngp": "up",
+     "ket": "up",
+     "hgo": "down"
+    },
+    "deeper": "Owen et al. (1967, 1969) showed by arteriovenous difference across the brain that after several weeks of fasting β-hydroxybutyrate and acetoacetate supply about two-thirds of the brain's fuel, with glucose the rest; by 72 hours the shift is well under way but far from complete. Falling insulin and rising glucagon drive lipolysis, hepatic fatty-acid oxidation and ketogenesis, while gluconeogenesis runs on glycerol, lactate and alanine. Ketone adaptation cuts urinary nitrogen loss from ~12 g/day to ~4 g/day, the protein-sparing effect that makes prolonged fasting survivable. Sources: Owen et al. 1969; Gerich 2001; Boron and Boulpaep, 3rd ed., ch. 58.",
+    "sources": [
+     "owen1969",
+     "gerich2001",
+     "boron3"
+    ],
+    "leadsTo": [
+     "marathon-wall"
+    ]
+   }
+  ],
+  "alter": {
+   "title": "Your liver",
+   "healthy": {
+    "ms": "A healthy liver: nothing changed yet. Change something in any section (or pick a scenario) and it shows up here, with the other sections it reaches.",
+    "college": "A healthy liver on a 250 g/day carbohydrate diet. Changes made in any section appear here with the sections they reach; an unchanged liver runs alongside for comparison."
+   },
+   "notes": {
+    "anatFat": {
+     "ms": "Fat fills {fat}% of the liver, so it looks pale, yellow and a little swollen, and fat droplets sit in the hepatocytes (zone 3 first).",
+     "college": "Steatosis ({fat}% fat; >5% defines it): macrovesicular droplets, pericentral first. Fat alone barely changes portal pressure ({hvpg} mmHg)."
+    },
+    "anatPara": {
+     "ms": "Paracetamol has killed {nec}% of the liver’s cells, almost all around the central veins (zone 3, dark in the lobule).",
+     "college": "Centrilobular necrosis of {nec}% of hepatocyte mass {tp} h after the dose; zone 1 is spared because CYP2E1 is pericentral."
+    },
+    "anatStone": {
+     "ms": "A gallstone blocks the common bile duct, so bile backs up and the ducts widen.",
+     "college": "Choledocholithiasis: the common bile duct dilates above the stone; bile flow into the duodenum stops."
+    },
+    "anatFast": {
+     "ms": "{h} hours without food: the hepatocytes have used up most of their glycogen (pale in the lobule).",
+     "college": "{h} h fasted: glycogen {gly} g, so hepatocytes are glycogen-depleted (most in zone 1, where glucagon acts most)."
+    },
+    "anatEtoh": {
+     "ms": "Alcohol is being broken down in zone 3, where alcohol dehydrogenase and CYP2E1 are busiest.",
+     "college": "Ethanol oxidation is pericentral, and its NADH and acetaldehyde load zone 3 first."
+    },
+    "metFunc": {
+     "ms": "Only {func}% of the liver is working, so it can store at most {cap} g of glycogen (healthy {hcap} g) and makes less new glucose: blood sugar falls to {gmin} mmol/L.",
+     "college": "Functioning mass {func}%: glycogen capacity {cap} g (healthy {hcap} g) and gluconeogenesis scaled down; nadir glucose {gmin} mmol/L. Hypoglycaemia is a late sign of liver failure."
+    },
+    "metEtoh": {
+     "ms": "Alcohol makes the liver stop making new sugar while it is being broken down, so when glycogen is low, blood sugar can drop: {gmin} mmol/L.",
+     "college": "Ethanol’s NADH load halves gluconeogenesis while it is in the blood; with glycogen at {gly} g, glucose falls to {gmin} mmol/L. Drinking on an empty stomach is a classic cause of hypoglycaemia."
+    },
+    "metPortal": {
+     "ms": "Blood is bypassing the scarred liver through collaterals ({shunt}%), carrying nutrients and insulin past it.",
+     "college": "Portosystemic shunting of {shunt}% of portal flow: less first-pass uptake of glucose and insulin, so higher peripheral insulin and glucose after meals."
+    },
+    "detFunc": {
+     "ms": "With {func}% of the liver working, paracetamol lasts longer in the blood (half-life {t12} h, healthy {ht12} h).",
+     "college": "Reduced hepatocyte mass ({func}%) lengthens paracetamol’s half-life to {t12} h (healthy {ht12} h) and, with {shunt}% shunting, raises oral bioavailability of high-extraction drugs."
+    },
+    "detFast": {
+     "ms": "Fasting has lowered the liver’s glutathione to {g0}% and made more of the enzyme that makes NAPQI, so the same dose is more dangerous.",
+     "college": "Fasting lowers hepatic GSH (to {g0}%) and induces CYP2E1, so NAPQI rises and is mopped up less: a recognised risk factor for toxicity at doses near the threshold."
+    },
+    "detMetab": {
+     "ms": "Paracetamol has killed so many liver cells that the liver can’t keep blood sugar up any more: {gmin} mmol/L.",
+     "college": "Massive necrosis ({nec}%) removes glycogen stores and gluconeogenic capacity: hypoglycaemia {gmin} mmol/L, a marker of acute liver failure (with INR {inr})."
+    },
+    "bileFunc": {
+     "ms": "The damaged liver can’t pump enough bilirubin into bile, so it leaks back into the blood ({cb} µmol/L).",
+     "college": "Hepatocellular dysfunction limits canalicular export: conjugated bilirubin {cb} µmol/L refluxes via MRP3, with bilirubinuria."
+    },
+    "bileFast": {
+     "ms": "Fasting slows the liver’s uptake of bilirubin, so unconjugated bilirubin rises to {ucb} µmol/L.",
+     "college": "Fasting raises unconjugated bilirubin to {ucb} µmol/L (reduced uptake, more haem oxygenase activity); the effect is much bigger in Gilbert’s."
+    },
+    "bileStone": {
+     "ms": "No bile reaches the gut, so fat is poorly absorbed and the vitamin K needed for clotting runs short.",
+     "college": "Without bile acids in the gut, fat and vitamin K malabsorption raise the INR; it corrects with intravenous vitamin K, unlike failing synthesis."
+    },
+    "sysHaem": {
+     "ms": "Red cells are being broken down faster than usual, so the spleen and the liver’s own guard cells are busy recycling them, and the bone marrow works harder to replace them.",
+     "hs": "Faster red-cell breakdown gives the liver three or four times its usual bilirubin load. The spleen enlarges with the extra work, and the marrow makes more red cells to keep up.",
+     "college": "Haemolysis raises bilirubin production to {prod}× normal. Splenomegaly, raised LDH, low haptoglobin and reticulocytosis go with it, and the steady turnover of pigment makes pigment gallstones more likely.",
+     "phd": "Chronic haemolysis depletes haptoglobin and releases free haem, which scavengers (hemopexin, CD163 on macrophages) and haem oxygenase handle; the carbon monoxide this releases can be measured in the breath as a marker of haemolysis."
+    },
+    "sysFail": {
+     "ms": "The liver is failing: clotting is slow (INR {inr}), and ammonia can build up and affect the brain.",
+     "college": "Acute liver failure: INR {inr}, hypoglycaemia risk, rising ammonia and encephalopathy. King’s College criteria (pH, INR, creatinine, encephalopathy) guide transplant listing."
+    }
+   },
+   "groups": [
+    "Liver damage",
+    "Poisons and antidotes",
+    "Fuel",
+    "Bile and bilirubin"
+   ],
+   "scenarios": [
+    {
+     "id": "fatty",
+     "starter": true,
+     "group": "Liver damage",
+     "carry": [
+      {
+       "page": "pancreas",
+       "scenario": "ir",
+       "ms": "the body resisting insulin",
+       "college": "insulin resistance, still compensated"
+      }
+     ],
+     "name": "Fatty liver from too much sugar",
+     "params": {
+      "fat": "25",
+      "carb": "420"
+     },
+     "ms": "Lots of sugary food fills the liver with fat. It still works, but it stops listening to insulin, so blood sugar runs higher.",
+     "college": "MASLD: steatosis 25% with hepatic insulin resistance, higher fasting glucose and insulin, raised DNL and roughly doubled VLDL export."
+    },
+    {
+     "id": "cirrhosis",
+     "group": "Liver damage",
+     "carry": [
+      {
+       "page": "spleen",
+       "scenario": "hypersplenism",
+       "ms": "a big spleen from the back-pressure",
+       "college": "congestive splenomegaly, hypersplenism"
+      },
+      {
+       "page": "blood",
+       "scenario": "cirrhosis",
+       "ms": "bleeding more easily",
+       "college": "fewer clotting factors and platelets"
+      }
+     ],
+     "name": "Cirrhosis with portal hypertension",
+     "params": {
+      "fib": "4"
+     },
+     "ms": "Years of damage have scarred the liver. Blood can’t get through easily, so it takes other routes: veins in the gullet swell and fluid fills the tummy.",
+     "college": "F4 fibrosis: HVPG above 12 mmHg with varices, ascites and shunting, fewer working hepatocytes, smaller glycogen store and prolonged drug half-lives."
+    },
+    {
+     "id": "alcohol",
+     "starter": true,
+     "group": "Liver damage",
+     "name": "Alcohol-related liver disease",
+     "params": {
+      "fib": "3",
+      "fat": "18",
+      "etoh": "10"
+     },
+     "ms": "Heavy drinking over years has made the liver fatty and scarred. Ten units tonight (about four pints) take the liver all night to clear.",
+     "college": "Steatosis with bridging fibrosis (F3) and 10 units at dinner: zero-order clearance over ~10 h, NADH-driven suppression of gluconeogenesis and raised portal pressure."
+    },
+    {
+     "id": "hepatitis",
+     "group": "Liver damage",
+     "name": "Acute viral hepatitis",
+     "params": {
+      "hep": "1"
+     },
+     "ms": "A virus inflames the liver. The cells can’t push bilirubin into bile, so the person turns yellow and their urine goes dark.",
+     "college": "Hepatocellular jaundice with ALT in the hundreds to thousands, mixed hyperbilirubinaemia, bilirubinuria and raised urobilinogen; glycogen stores fall."
+    },
+    {
+     "id": "stone",
+     "starter": true,
+     "group": "Bile and bilirubin",
+     "name": "A gallstone in the common bile duct",
+     "params": {
+      "stone": "1"
+     },
+     "ms": "A stone blocks the bile duct. Bile backs up: yellow skin, dark urine and pale poo.",
+     "college": "Obstructive jaundice: conjugated hyperbilirubinaemia, acholic stools, absent urinary urobilinogen, ALP ↑↑ and a dilated duct."
+    },
+    {
+     "id": "overdose",
+     "group": "Poisons and antidotes",
+     "name": "A paracetamol overdose, no treatment",
+     "params": {
+      "para": "24"
+     },
+     "ms": "24 grams of paracetamol (48 tablets) uses up the liver’s glutathione. Two to three days later, many liver cells have died.",
+     "college": "~340 mg/kg: GSH depletion within hours, centrilobular necrosis, ALT peaking at 2–3 days in the thousands, INR rising: acute liver failure."
+    },
+    {
+     "id": "nac",
+     "group": "Poisons and antidotes",
+     "name": "The same overdose, NAC at 8 hours",
+     "params": {
+      "para": "24",
+      "nac": "8"
+     },
+     "ms": "The same overdose, but the antidote is started 8 hours later. Glutathione refills, and although some cells are still lost, the liver does not fail.",
+     "college": "NAC within 8 h repletes GSH before most adducts commit to necrosis. Even after this very large dose the ALT rise is modest and the INR stays near normal; after a more typical overdose there would be almost none."
+    },
+    {
+     "id": "fast",
+     "group": "Fuel",
+     "name": "Three days without food",
+     "params": {
+      "fast": "1"
+     },
+     "ms": "No food for three days: the liver uses up its sugar store in about a day, then makes new sugar and ketones for the brain.",
+     "college": "Glycogen exhausted by ~36 h, gluconeogenesis ~100% of output, β-hydroxybutyrate ~2.5 mmol/L, and lower GSH (a paracetamol risk)."
+    },
+    {
+     "id": "gilbert",
+     "group": "Bile and bilirubin",
+     "name": "Gilbert’s syndrome, fasting",
+     "params": {
+      "gilbert": "1",
+      "fast": "1"
+     },
+     "ms": "A common, harmless gene change slows bilirubin tagging. A few days without food makes the eyes a little yellow.",
+     "college": "UGT1A1*28 with fasting: unconjugated bilirubin roughly doubles, LFTs otherwise normal."
+    },
+    {
+     "id": "haem",
+     "group": "Bile and bilirubin",
+     "name": "Haemolytic anaemia",
+     "params": {
+      "haem": "1"
+     },
+     "ms": "Red cells are breaking down too fast, so the liver gets more bilirubin than it can handle.",
+     "college": "Pre-hepatic jaundice: unconjugated bilirubin ↑, urobilinogen ↑, no bilirubinuria, normal ALT and ALP."
+    }
+   ]
+  }
+ },
+ "organ-glossary": {
+  "hepatocyte": {
+   "def": "The main working cell of the liver, about 80% of its volume.",
+   "match": [
+    "hepatocyte",
+    "hepatocytes"
+   ]
+  },
+  "sinusoid": {
+   "def": "A wide, leaky capillary between plates of hepatocytes, where portal and arterial blood mix.",
+   "match": [
+    "sinusoid",
+    "sinusoids",
+    "sinusoidal"
+   ]
+  },
+  "portal vein": {
+   "def": "The vein that brings blood from the gut, spleen and pancreas to the liver.",
+   "match": [
+    "portal vein",
+    "hepatic portal vein"
+   ]
+  },
+  "hepatic artery": {
+   "def": "The artery that brings oxygen-rich blood to the liver (about a quarter of its flow).",
+   "match": [
+    "hepatic artery"
+   ]
+  },
+  "portal triad": {
+   "def": "A corner of a lobule with a portal venule, a hepatic arteriole and a bile ductule.",
+   "match": [
+    "portal triad",
+    "portal triads",
+    "portal tract",
+    "portal tracts"
+   ]
+  },
+  "central vein": {
+   "def": "The vein at the centre of a lobule that collects blood from its sinusoids.",
+   "match": [
+    "central vein",
+    "central veins"
+   ]
+  },
+  "lobule": {
+   "def": "The hexagonal unit of liver structure around a central vein.",
+   "match": [
+    "lobule",
+    "lobules"
+   ]
+  },
+  "acinus": {
+   "def": "The liver’s functional unit, centred on a portal tract, with zones 1–3 out to the central veins.",
+   "match": [
+    "acinus",
+    "acinar"
+   ]
+  },
+  "Kupffer cell": {
+   "def": "A macrophage that lives in the liver sinusoids.",
+   "match": [
+    "Kupffer cell",
+    "Kupffer cells"
+   ]
+  },
+  "stellate cell": {
+   "def": "A vitamin A-storing cell in the space of Disse that makes scar tissue when activated.",
+   "match": [
+    "stellate cell",
+    "stellate cells"
+   ]
+  },
+  "space of Disse": {
+   "def": "The narrow gap between the sinusoid lining and the hepatocytes, where exchange happens.",
+   "match": [
+    "space of Disse"
+   ]
+  },
+  "bile canaliculus": {
+   "def": "A tiny channel between hepatocytes where bile is secreted.",
+   "match": [
+    "bile canaliculus",
+    "bile canaliculi",
+    "canaliculus",
+    "canalicular"
+   ]
+  },
+  "bile": {
+   "def": "A greenish fluid made by the liver, with bile acids that help digest fat and waste such as bilirubin.",
+   "match": [
+    "bile"
+   ]
+  },
+  "glycogen": {
+   "def": "A branched store of glucose in liver and muscle.",
+   "match": [
+    "glycogen"
+   ]
+  },
+  "glycogenolysis": {
+   "def": "Breaking glycogen down to glucose.",
+   "match": [
+    "glycogenolysis"
+   ]
+  },
+  "gluconeogenesis": {
+   "def": "Making new glucose from lactate, amino acids and glycerol.",
+   "match": [
+    "gluconeogenesis",
+    "gluconeogenic"
+   ]
+  },
+  "ketone bodies": {
+   "def": "Acetoacetate and β-hydroxybutyrate, fuels the liver makes from fat in a long fast.",
+   "match": [
+    "ketone bodies",
+    "ketones",
+    "ketone",
+    "ketosis"
+   ]
+  },
+  "β-oxidation": {
+   "def": "Breaking fatty acids into acetyl-CoA inside mitochondria.",
+   "match": [
+    "β-oxidation",
+    "fatty-acid oxidation"
+   ]
+  },
+  "VLDL": {
+   "def": "Very-low-density lipoprotein: the parcel the liver uses to export fat into the blood.",
+   "match": [
+    "VLDL"
+   ]
+  },
+  "de novo lipogenesis": {
+   "def": "Making new fatty acids from sugar.",
+   "match": [
+    "de novo lipogenesis",
+    "lipogenesis",
+    "DNL"
+   ]
+  },
+  "insulin": {
+   "def": "The pancreatic hormone that tells the liver to store glucose and stop releasing it.",
+   "match": [
+    "insulin"
+   ]
+  },
+  "glucagon": {
+   "def": "The pancreatic hormone that tells the liver to release glucose and make new glucose.",
+   "match": [
+    "glucagon"
+   ]
+  },
+  "cytochrome P450": {
+   "def": "A family of enzymes that oxidise drugs and toxins (phase I).",
+   "match": [
+    "cytochrome P450",
+    "P450",
+    "P450s",
+    "CYP2E1",
+    "CYP3A4"
+   ]
+  },
+  "conjugation": {
+   "def": "Attaching a water-soluble tag (glucuronide, sulfate, glutathione) to a molecule so it can be excreted.",
+   "match": [
+    "conjugation",
+    "conjugated",
+    "conjugates",
+    "glucuronidation",
+    "glucuronidated",
+    "sulfation",
+    "sulfated"
+   ]
+  },
+  "NAPQI": {
+   "def": "The toxic metabolite of paracetamol, made by CYP2E1 and neutralised by glutathione.",
+   "match": [
+    "NAPQI"
+   ]
+  },
+  "glutathione": {
+   "def": "A small antioxidant peptide that neutralises reactive chemicals such as NAPQI.",
+   "match": [
+    "glutathione",
+    "GSH"
+   ]
+  },
+  "N-acetylcysteine": {
+   "def": "The paracetamol antidote: it supplies cysteine to remake glutathione.",
+   "match": [
+    "N-acetylcysteine",
+    "NAC"
+   ]
+  },
+  "first-pass metabolism": {
+   "def": "Removal of a swallowed drug by the gut wall and liver before it reaches the rest of the body.",
+   "match": [
+    "first-pass metabolism",
+    "first pass",
+    "first-pass"
+   ]
+  },
+  "alcohol dehydrogenase": {
+   "def": "The enzyme that turns ethanol into acetaldehyde.",
+   "match": [
+    "alcohol dehydrogenase",
+    "ADH"
+   ]
+  },
+  "acetaldehyde": {
+   "def": "The toxic first product of alcohol breakdown, turned into acetate by ALDH.",
+   "match": [
+    "acetaldehyde"
+   ]
+  },
+  "zero-order kinetics": {
+   "def": "Elimination at a fixed amount per hour, whatever the concentration, because the enzyme is saturated.",
+   "match": [
+    "zero-order kinetics",
+    "zero-order"
+   ]
+  },
+  "bilirubin": {
+   "def": "The yellow pigment made from the haem of old red cells.",
+   "match": [
+    "bilirubin"
+   ]
+  },
+  "urobilinogen": {
+   "def": "What gut bacteria make from bilirubin; some is reabsorbed and leaves in urine.",
+   "match": [
+    "urobilinogen"
+   ]
+  },
+  "stercobilin": {
+   "def": "The brown pigment of stool, made from urobilinogen.",
+   "match": [
+    "stercobilin"
+   ]
+  },
+  "jaundice": {
+   "def": "Yellow skin and eyes from too much bilirubin in the blood.",
+   "match": [
+    "jaundice",
+    "icterus",
+    "jaundiced"
+   ]
+  },
+  "haemolysis": {
+   "def": "Breakdown of red blood cells.",
+   "match": [
+    "haemolysis",
+    "haemolytic"
+   ]
+  },
+  "Gilbert’s syndrome": {
+   "def": "A common, harmless inherited reduction in UGT1A1 that raises unconjugated bilirubin, especially when fasting.",
+   "match": [
+    "Gilbert’s syndrome",
+    "Gilbert’s"
+   ]
+  },
+  "fibrosis": {
+   "def": "Scar tissue laid down by activated stellate cells after repeated injury.",
+   "match": [
+    "fibrosis",
+    "scarring"
+   ]
+  },
+  "cirrhosis": {
+   "def": "The end stage of fibrosis: nodules of hepatocytes surrounded by scar, distorting blood flow.",
+   "match": [
+    "cirrhosis",
+    "cirrhotic"
+   ]
+  },
+  "portal hypertension": {
+   "def": "High pressure in the portal vein, usually because a scarred liver resists flow.",
+   "match": [
+    "portal hypertension"
+   ]
+  },
+  "varices": {
+   "def": "Swollen collateral veins, especially at the lower oesophagus, that can bleed.",
+   "match": [
+    "varices",
+    "collaterals",
+    "collateral"
+   ]
+  },
+  "ascites": {
+   "def": "Fluid in the abdominal cavity.",
+   "match": [
+    "ascites"
+   ]
+  },
+  "caput medusae": {
+   "def": "Swollen veins radiating from the belly button in portal hypertension.",
+   "match": [
+    "caput medusae"
+   ]
+  },
+  "HVPG": {
+   "def": "Hepatic venous pressure gradient: the pressure drop across the liver (normal 1–5 mmHg).",
+   "match": [
+    "HVPG"
+   ]
+  },
+  "ALT": {
+   "def": "Alanine aminotransferase, an enzyme that leaks from damaged hepatocytes.",
+   "match": [
+    "ALT"
+   ]
+  },
+  "ALP": {
+   "def": "Alkaline phosphatase, raised when bile flow is blocked.",
+   "match": [
+    "ALP"
+   ]
+  },
+  "INR": {
+   "def": "International normalised ratio: how slowly blood clots compared with normal; rises when the liver can’t make clotting factors.",
+   "match": [
+    "INR"
+   ]
+  },
+  "albumin": {
+   "def": "The main plasma protein, made by the liver; it carries bilirubin and holds water in the blood.",
+   "match": [
+    "albumin"
+   ]
+  },
+  "steatosis": {
+   "def": "Fat in more than 5% of hepatocytes: fatty liver.",
+   "match": [
+    "steatosis",
+    "fatty liver",
+    "MASLD",
+    "NAFLD"
+   ]
+  },
+  "hepatitis": {
+   "def": "Inflammation of the liver, often from a virus, alcohol or drugs.",
+   "match": [
+    "hepatitis"
+   ]
+  },
+  "Cori cycle": {
+   "def": "Lactate from muscle is turned back into glucose by the liver.",
+   "match": [
+    "Cori cycle"
+   ]
+  },
+  "enterohepatic circulation": {
+   "def": "The loop of bile acids (and some drugs) from liver to gut and back in the portal vein.",
+   "match": [
+    "enterohepatic circulation",
+    "enterohepatic"
+   ]
+  },
+  "Couinaud segments": {
+   "def": "The eight surgical segments of the liver, each with its own vessels and bile duct.",
+   "match": [
+    "Couinaud segments",
+    "Couinaud"
+   ]
+  },
+  "urea": {
+   "def": "The nitrogen waste the liver makes from ammonia, excreted by the kidneys.",
+   "match": [
+    "urea"
+   ]
+  }
+ }
+}

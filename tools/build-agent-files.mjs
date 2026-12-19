@@ -1,0 +1,344 @@
+#!/usr/bin/env node
+/* Files for AI agents and search (IMPROVEMENTS.md §8), built from the pages' own JSON blocks, never by hand.
+
+     node tools/build-agent-files.mjs           write them
+     node tools/build-agent-files.mjs --check   exit 1, naming each file, if any is missing or stale
+
+   Run it after changing any page's <script type="application/json"> blocks, adding a page, or editing
+   organs/guide-paths.json. It writes:
+     llms.txt               the map an agent reads first (llmstxt.org): what the site is, how its links work,
+                            and where everything below is
+     llms-full.txt          the body view's text as markdown, at all four reading levels
+     text/<page>.txt        the same for each organ and explore page (markdown in .txt, so GitHub Pages
+                            serves it as it is rather than turning it into HTML)
+     data/<page>.json       the page's JSON blocks copied as they are, keyed by block id
+     data/index.json        the pages, the files for each, and a short schema note
+     data/guide.json        the guided paths (organs/guide-paths.json)
+     sitemap.xml            every page and text file, for search engines
+     and, in each page's <head>, a JSON-LD LearningResource between the AGENT LD markers.
+   The pages are found the way fact-check/scan.mjs finds them, so a new organ or explore page is picked up
+   without editing this file. */
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const CHECK = process.argv.includes("--check");
+const SITE = "https://drtomforce.github.io/HumanPhysiology/";
+const REPO = "https://github.com/drtomforce/HumanPhysiology";
+
+const LEVELS = [["ms", "Middle school"], ["hs", "High school"], ["college", "College"], ["phd", "PhD / MD"]];
+const LEVEL_IDS = LEVELS.map(([id]) => id);
+const PHASES = [["sleep", "Sleep"], ["rest", "Rest"], ["meal", "Meal"], ["exercise", "Exercise"]];
+const PHASE_IDS = PHASES.map(([id]) => id);
+/* the body's ride kinds (?ride=<kind>:<id>) where they differ from the content key that holds their text */
+const RIDE_KIND = { journey: "follow", urine: "drop", cycleRide: "cycle" };
+/* the rides' names as the body's menu gives them; a new ride falls back to its content key */
+const RIDE_TITLE = { journey: "Follow a red blood cell", impulse: "Follow a nerve impulse", cascade: "Follow a hormone cascade",
+  breath: "Follow a breath", bite: "Follow a bite", urine: "Follow a drop", infection: "Follow an infection", step: "Follow a step",
+  heat: "Follow the heat", cycleRide: "Follow a cycle", calcium: "Follow calcium", platelet: "Follow a platelet to a cut",
+  drug: "Follow a drug", redcell: "Follow an old red cell", light: "Follow light into the eye", sound: "Follow a sound" };
+
+const read = p => readFileSync(join(root, p), "utf8");
+
+/* ---------- the pages ---------- */
+function pages(){
+  const organs = readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").sort();
+  const explore = readdirSync(join(root, "explore")).filter(f => f.endsWith(".html") && read(`explore/${f}`).includes("ORGAN ENGINE JS · BEGIN")).sort();
+  return [{ id: "body", path: "index.html", kind: "body" },
+    ...organs.map(f => ({ id: f.slice(0, -5), path: `organs/${f}`, kind: "organ" })),
+    ...explore.map(f => ({ id: f.slice(0, -5), path: `explore/${f}`, kind: "explore" }))]
+    .map(p => ({ ...p, html: read(p.path) }))
+    .map(p => ({ ...p, blocks: blocks(p) }));
+}
+function blocks(p){
+  const out = {};
+  for (const m of p.html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g)){
+    if (m[1] === "guide-paths") continue;
+    try { out[m[1]] = JSON.parse(m[2]); }
+    catch (e){ console.error(`${p.path}: JSON block #${m[1]} does not parse: ${e.message}`); process.exit(2); }
+  }
+  return out;
+}
+const pageName = p => p.kind === "body" ? "The body through a day" : p.blocks["organ-meta"]?.name || p.id;
+const pageBlurb = p => p.kind === "body"
+  ? "A see-through human body runs through a healthy adult's 24-hour day, organ by organ and system by system, at the reading level you choose."
+  : p.blocks["organ-meta"]?.blurb || "";
+const textPath = p => p.kind === "body" ? "llms-full.txt" : `text/${p.id}.txt`;
+const dataPath = p => `data/${p.id}.json`;
+
+/* ---------- JSON → markdown ---------- */
+/* keys that hold ids, settings, drawing or UI rather than text a reader is meant to read */
+const SKIP = new Set(["id", "ids", "params", "watch", "starter", "group", "groups", "scenario", "background", "related",
+  "systems", "see", "href", "x", "y", "dx", "dy", "w", "h", "r", "col", "color", "colour", "match", "stats", "mainTopic",
+  "kicker", "pins", "unit", "units", "min", "max", "step", "value", "default", "path", "at", "pos", "anchor", "icon"]);
+const TITLE_KEYS = ["title", "name", "label", "nav", "term"];
+const squash = s => String(s).replace(/\s+/g, " ").trim();
+const isText = s => typeof s === "string" && /\s/.test(squash(s)) && squash(s).length > 2;
+const isLevels = o => o && typeof o === "object" && !Array.isArray(o) && LEVEL_IDS.some(k => k in o);
+const isPhases = o => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length && Object.keys(o).every(k => PHASE_IDS.includes(k));
+const humanize = k => { const s = String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+/* a title may itself be given per level: take the high-school one (the default level), else the first */
+function titleOf(o){
+  for (const k of TITLE_KEYS){
+    const v = o?.[k];
+    if (typeof v === "string" && squash(v)) return squash(v);
+    if (isLevels(v)){ const t = v.hs ?? v[LEVEL_IDS.find(l => typeof v[l] === "string")]; if (typeof t === "string") return squash(t); }
+  }
+  return null;
+}
+const singular = w => /eses$/.test(w) ? w.replace(/es$/, "is") : /ies$/.test(w) ? w.replace(/ies$/, "y") : w.replace(/(?<!s)s$/, "");
+/* a per-level text at one level, falling back to the nearest lower one and then to any (as the pages do) */
+function levelText(o, id){
+  const i = LEVEL_IDS.indexOf(id);
+  for (let j = i; j >= 0; j--) if (typeof o[LEVEL_IDS[j]] === "string") return o[LEVEL_IDS[j]];
+  for (const l of LEVEL_IDS) if (typeof o[l] === "string") return o[l];
+  return "";
+}
+const hashes = n => "#".repeat(Math.min(6, n));
+
+const PARA = ["blurb", "intro", "text", "desc", "def", "body", "effect"];
+function md(v, depth, out, key){
+  if (typeof v === "string"){ if (isText(v)) out.push(squash(v), ""); return; }
+  if (Array.isArray(v)){
+    /* short labels given per level (a list of fibre types, a table row): one line per level */
+    if (v.length && v.every(x => isLevels(x) && Object.keys(x).every(k => LEVEL_IDS.includes(k) && typeof x[k] === "string"))){
+      for (const [id, label] of LEVELS) if (v.some(x => x[id])) out.push(`**${label}:** ${v.map(x => squash(levelText(x, id))).join("; ")}`, "");
+      return;
+    }
+    const strs = v.filter(isText);
+    if (strs.length === v.length && strs.length){ strs.forEach(s => out.push(`- ${squash(s)}`)); out.push(""); return; }
+    /* untitled items (a question's hypotheses, a list of steps) are numbered under their list's name */
+    const item = key ? singular(humanize(key)) : "Item";
+    v.forEach((x, i) => section(titleOf(x) || `${item} ${i + 1}`, x, depth, out, null));
+    return;
+  }
+  if (!v || typeof v !== "object") return;
+  /* a table: { head: [...], rows: [[...], ...] }, cells as strings or per level; printed at High school */
+  if (Array.isArray(v.head) && Array.isArray(v.rows) && v.rows.every(Array.isArray)){
+    const cell = c => squash(typeof c === "string" || typeof c === "number" ? c : isLevels(c) ? levelText(c, "hs") : "").replace(/\|/g, "\\|");
+    out.push(`| ${v.head.map(cell).join(" | ")} |`, `|${v.head.map(() => " --- ").join("|")}|`, ...v.rows.map(r => `| ${r.map(cell).join(" | ")} |`), "");
+    for (const [k, x] of Object.entries(v)) if (k !== "head" && k !== "rows" && !SKIP.has(k)) section(humanize(k), x, depth, out, k);
+    return;
+  }
+  const used = new Set();
+  if (isLevels(v)){
+    for (const [id, label] of LEVELS){
+      used.add(id);
+      const t = v[id];
+      if (typeof t === "string"){ if (squash(t)) out.push(`**${label}:** ${squash(t)}`, ""); }
+      else if (t && typeof t === "object"){ out.push(`**${label}:**`, ""); md(t, depth, out); }
+    }
+  }
+  if (isPhases(v)){
+    for (const [id, label] of PHASES) if (v[id] != null) section(label, v[id], depth, out);
+    return;
+  }
+  for (const k of TITLE_KEYS) if (typeof v[k] === "string" || isLevels(v[k])) used.add(k);
+  for (const [k, x] of Object.entries(v)){
+    if (used.has(k) || SKIP.has(k)) continue;
+    if (typeof x === "string"){
+      if (!isText(x)) continue;
+      if (PARA.includes(k)) out.push(squash(x), "");
+      else out.push(`**${humanize(k)}:** ${squash(x)}`, "");
+    }
+    else if (PARA.includes(k) && isLevels(x)) md(x, depth, out);
+    else if (x && typeof x === "object") section(titleOf(x) && !Array.isArray(x) ? titleOf(x) : humanize(k), x, depth, out, k);
+  }
+}
+function section(title, v, depth, out, key){
+  const body = [];
+  md(v, depth + 1, body, key);
+  if (!body.some(l => l.trim())) return;
+  if (title) out.push(`${hashes(depth)} ${title}`, "");
+  out.push(...body);
+}
+const glossary = (g, depth) => {
+  const out = [`${hashes(depth)} Glossary`, ""];
+  for (const [term, e] of Object.entries(g || {})){ const d = typeof e === "string" ? e : e?.def; if (d) out.push(`- **${term}**: ${squash(d)}`); }
+  return out.length > 2 ? [...out, ""] : [];
+};
+const tidy = lines => lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+
+const LEVEL_NOTE = "Text is given at four reading levels: Middle school, High school, College and PhD / MD. " +
+  "Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).";
+
+function pageText(p){
+  const meta = p.blocks["organ-meta"] || {}, c = p.blocks["organ-content"] || {};
+  const out = [`# ${pageName(p)}`, "", `> ${squash(pageBlurb(p))}`, "",
+    `Page: ${SITE}${p.path} · Data: ${SITE}${dataPath(p)} · Part of HumanPhysiology (${SITE}llms.txt)`, "", LEVEL_NOTE, ""];
+  const TOP = { phases: "Through the day", parts: "Parts", lens: "Every body system", alter: "Changes and ready-made scenarios",
+    questions: "Predict, then watch", links: "Links to other pages" };
+  for (const [k, v] of Object.entries(c)){
+    if (k === "sections"){ for (const s of Object.values(v)) section(titleOf(s) || "Section", s, 2, out); continue; }
+    section(TOP[k] || humanize(k), v, 2, out);
+  }
+  if (Array.isArray(meta.see) && meta.see.length){
+    out.push("## See also", "");
+    meta.see.forEach(s => out.push(`- [${s.label}](${new URL(s.href, SITE + p.path).href})`));
+    out.push("");
+  }
+  out.push(...glossary(p.blocks["organ-glossary"], 2));
+  return tidy(out);
+}
+
+function bodyText(p){
+  const c = p.blocks["body-content"], hours = p.blocks["body-hours"] || [];
+  const out = [`# HumanPhysiology: ${pageName(p)}`, "", `> ${squash(pageBlurb(p))}`, "",
+    `Page: ${SITE} · Data: ${SITE}${dataPath(p)} · Map of the site: ${SITE}llms.txt`, "",
+    `Subject: ${c.subject}. The day has four phases: sleep (23:00–06:30), rest, three meals and an evening run (17:00–18:15).`, "",
+    LEVEL_NOTE, "", "## The day, hour by hour", ""];
+  hours.forEach((t, h) => out.push(`- **${String(h).padStart(2, "0")}:00** ${squash(t)}`));
+  out.push("", "## Organs", "");
+  for (const [id, t] of Object.entries(c.topics || {})){
+    out.push(`### ${t.name}`, "", `Open: ${SITE}index.html?topic=${id}`, "");
+    if (t.blurb) out.push(squash(t.blurb), "");
+    section(null, t.phases, 4, out);
+  }
+  out.push("## Body systems", "");
+  for (const [id, s] of Object.entries(c.systems || {})){
+    out.push(`### ${s.name}`, "", `Open: ${SITE}index.html?live=${id}`, "");
+    if (s.blurb) out.push(squash(s.blurb), "");
+    section(null, s.phases, 4, out);
+  }
+  if (c.sleepStages) section("Sleep stages", c.sleepStages, 2, out);
+  out.push("## Journeys", "", "Rides that follow one thing (a red cell, a nerve impulse, a hormone, a bite…) through the body. " +
+    "Each journey opens with ?ride=<kind>:<id>; its stops are listed after the journeys.", "");
+  for (const [k, v] of Object.entries(c)){
+    if (["subject", "topics", "systems", "sleepStages"].includes(k) || !v || typeof v !== "object") continue;
+    const kind = RIDE_KIND[k] || k;
+    out.push(`### ${RIDE_TITLE[k] || humanize(k)}`, "");
+    if (v.journeys){
+      for (const [id, j] of Object.entries(v.journeys)){
+        out.push(`#### ${squash(j.name || id)}`, "", `Open: ${SITE}index.html?ride=${kind}:${id}`, "");
+        md(j, 5, out);
+      }
+      if (v.stops) section("Stops", v.stops, 4, out);
+      for (const [x, y] of Object.entries(v)) if (x !== "journeys" && x !== "stops") section(humanize(x), y, 4, out);
+    } else {
+      out.push(`Open: ${SITE}index.html?ride=${kind}`, "");
+      md(v, 4, out);
+    }
+  }
+  out.push(...glossary(p.blocks["body-glossary"], 2));
+  return tidy(out);
+}
+
+/* ---------- llms.txt, data/index.json, sitemap ---------- */
+function llms(ps){
+  const body = ps.find(p => p.kind === "body");
+  const line = p => `- [${pageName(p)}](${SITE}${p.kind === "body" ? "" : p.path}): ${squash(pageBlurb(p))} Text: ${SITE}${textPath(p)} · Data: ${SITE}${dataPath(p)}`;
+  return tidy([
+    "# HumanPhysiology", "",
+    `> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. ${ps.filter(p => p.kind === "organ").length} organ pages and ${ps.filter(p => p.kind === "explore").length} cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.`, "",
+    "It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
+    "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels.", "",
+    "## How the links work", "",
+    "- `level=ms|hs|college|phd`: the reading level, on every page (default hs).",
+    "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
+    "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
+    "- On an organ or explore page: `scenario=<id>` starts a ready-made case (the ids are in the page's data file, under organ-content.alter.scenarios).",
+    "- `view=full` shows everything at once rather than the Simple view.", "",
+    "## The body", "", line(body), "",
+    "## Organ pages", "", ...ps.filter(p => p.kind === "organ").map(line), "",
+    "## Cross-organ explorations", "", ...ps.filter(p => p.kind === "explore").map(line), "",
+    "## Data and sources", "",
+    `- [Index of the data files](${SITE}data/index.json): every page with its files, and how the JSON is laid out.`,
+    `- [Guided paths](${SITE}data/guide.json): the step-by-step tours the site's Guide runs.`,
+    `- [Fact check](${SITE}fact-check.html): how far each page's facts are checked.`,
+    `- [Fact-check ledger](${SITE}fact-check/ledger.json): one row per text or number, keyed \`<block id>:<json path>\` as in the data files, with its status and the sources it cites.`,
+    `- [Sources](${SITE}fact-check/sources.json): the textbooks, guidelines and papers the ledger cites.`, "",
+    "## Optional", "",
+    `- [Prediction questions](${SITE}explore/questions.html): questions to answer before watching a scenario run.`,
+    `- [Source code](${REPO}): MIT licence. Report a problem with the Report button on any page, or as a GitHub issue.`
+  ]);
+}
+function dataIndex(ps){
+  return {
+    _note: "Files for AI agents, generated by tools/build-agent-files.mjs from the pages' JSON blocks: don't edit by hand.",
+    site: SITE,
+    levels: Object.fromEntries(LEVELS),
+    phases: Object.fromEntries(PHASES),
+    schema: {
+      "data/<page>.json": "The page's <script type=\"application/json\"> blocks, keyed by block id, copied as they are. Body: body-content (topics → phases → levels; systems → phases → levels, with fact pins; the journeys and their stops), body-glossary (term → def + match forms), body-hours (24 hourly notes). Organ and explore pages: organ-meta (name, blurb, headline stats), organ-content (phases, sections, parts, lens, alter.scenarios, questions…), organ-glossary.",
+      text: "Any object with ms / hs / college / phd keys gives the same text at the four reading levels. Words in braces, such as {mg}, are numbers the page's model fills in live.",
+      citations: "Every string and number has a fact-check ledger key, \"<block id>:<json path>\" (for example body-content:topics.heart.phases.exercise.college), under pages[<page id>] in fact-check/ledger.json, which gives its status and cites sources by id from fact-check/sources.json."
+    },
+    pages: ps.map(p => ({ id: p.id, kind: p.kind, name: pageName(p), blurb: squash(pageBlurb(p)),
+      page: SITE + (p.kind === "body" ? "" : p.path), text: SITE + textPath(p), data: SITE + dataPath(p) })),
+    guide: SITE + "data/guide.json",
+    ledger: SITE + "fact-check/ledger.json",
+    sources: SITE + "fact-check/sources.json"
+  };
+}
+function sitemap(ps){
+  const urls = [SITE, ...ps.filter(p => p.kind !== "body").map(p => SITE + p.path), SITE + "explore/questions.html", SITE + "fact-check.html",
+    SITE + "llms.txt", ...ps.map(p => SITE + textPath(p))];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
+}
+
+/* ---------- JSON-LD in each page's head ---------- */
+const LD_BEGIN = "<!-- AGENT LD · BEGIN (generated by node tools/build-agent-files.mjs) -->";
+const LD_END = "<!-- AGENT LD · END -->";
+function jsonLD(p){
+  const url = SITE + (p.kind === "body" ? "" : p.path);
+  const ld = {
+    "@context": "https://schema.org", "@type": "LearningResource",
+    name: p.kind === "body" ? "HumanPhysiology: a day in the life of the human body" : `${pageName(p)} · HumanPhysiology`,
+    description: squash(pageBlurb(p)), url, inLanguage: "en-GB",
+    learningResourceType: p.kind === "explore" ? "Interactive simulation (cross-organ exploration)" : "Interactive simulation",
+    educationalLevel: LEVELS.map(([, l]) => l), about: "Human physiology", isAccessibleForFree: true,
+    license: "https://opensource.org/licenses/MIT",
+    isPartOf: { "@type": "WebSite", name: "HumanPhysiology", url: SITE },
+    encoding: [
+      { "@type": "MediaObject", contentUrl: SITE + textPath(p), encodingFormat: "text/markdown", description: "The page's whole text at four reading levels" },
+      { "@type": "MediaObject", contentUrl: SITE + dataPath(p), encodingFormat: "application/json", description: "The page's content as JSON; each value's fact-check ledger key is <block id>:<json path>" }
+    ],
+    citation: SITE + "fact-check/sources.json"
+  };
+  return `${LD_BEGIN}\n<script type="application/ld+json">${JSON.stringify(ld)}</script>\n${LD_END}`;
+}
+function withLD(p){
+  const block = jsonLD(p);
+  const re = /<!-- AGENT LD · BEGIN[^\n]*-->\n[\s\S]*?<!-- AGENT LD · END -->/;
+  if (re.test(p.html)) return p.html.replace(re, () => block);
+  if (!p.html.includes("</head>")){ console.error(`${p.path} has no </head>`); process.exit(2); }
+  return p.html.replace("</head>", () => `${block}\n</head>`);
+}
+
+/* ---------- build, then write or check ---------- */
+const ps = pages();
+const files = new Map();
+const json = o => JSON.stringify(o, null, 1) + "\n";
+for (const p of ps){
+  files.set(dataPath(p), json(p.blocks));
+  files.set(textPath(p), p.kind === "body" ? bodyText(p) : pageText(p));
+  files.set(p.path, withLD(p));
+}
+files.set("data/index.json", json(dataIndex(ps)));
+files.set("data/guide.json", read("organs/guide-paths.json"));
+files.set("llms.txt", llms(ps));
+files.set("sitemap.xml", sitemap(ps));
+
+let stale = 0;
+for (const [path, text] of files){
+  const full = join(root, path);
+  const now = existsSync(full) ? readFileSync(full, "utf8") : null;
+  if (now === text) continue;
+  stale++;
+  if (CHECK) console.log(`${now == null ? "missing" : "stale  "}  ${path}`);
+  else { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, text); console.log(`wrote  ${path}`); }
+}
+/* a page removed since the last build leaves its files behind */
+for (const dir of ["data", "text"]){
+  if (!existsSync(join(root, dir))) continue;
+  for (const f of readdirSync(join(root, dir))){
+    if (files.has(`${dir}/${f}`)) continue;
+    stale++;
+    console.log(`orphan   ${dir}/${f} (no page builds it: delete it)`);
+  }
+}
+if (CHECK){
+  if (stale){ console.log(`\n${stale} agent file(s) out of date: run node tools/build-agent-files.mjs`); process.exit(1); }
+  console.log(`Agent files up to date (${files.size} files).`);
+} else console.log(stale ? `\n${stale} file(s) changed.` : "Nothing to change.");

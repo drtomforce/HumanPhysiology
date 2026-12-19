@@ -1,0 +1,2151 @@
+{
+ "organ-meta": {
+  "id": "heart",
+  "name": "The heart",
+  "mainTopic": "heart",
+  "kicker": "Organ deep dive",
+  "blurb": "A fist-sized double pump that beats about 100,000 times a day. Open it up, watch one beat in slow motion, follow its own blood supply and the electrical wiring that keeps it in time, then see how it works with every other system in the body.",
+  "stats": [
+   {
+    "id": "hr",
+    "label": "Heart rate",
+    "unit": "/min"
+   },
+   {
+    "id": "bp",
+    "label": "Blood pressure",
+    "unit": "mmHg"
+   },
+   {
+    "id": "sv",
+    "label": "Stroke volume",
+    "unit": "mL"
+   },
+   {
+    "id": "co",
+    "label": "Cardiac output",
+    "unit": "L/min"
+   },
+   {
+    "id": "ef",
+    "label": "Ejection fraction",
+    "unit": "%"
+   }
+  ],
+  "see": [
+   {
+    "href": "lungs.html",
+    "label": "The lungs"
+   },
+   {
+    "href": "kidneys.html",
+    "label": "The kidneys"
+   },
+   {
+    "href": "gut.html",
+    "label": "The stomach & gut"
+   },
+   {
+    "href": "liver.html",
+    "label": "The liver"
+   },
+   {
+    "href": "pancreas.html",
+    "label": "The pancreas"
+   },
+   {
+    "href": "muscles.html",
+    "label": "The muscles"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "blood.html",
+    "label": "Blood & vessels"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "You’re asleep. The vagus nerve holds the heart back to about 50 beats a minute, and each beat pushes out a little more blood because you are lying down.",
+    "hs": "Asleep, vagal tone is high and sympathetic tone low, so heart rate falls to about 50/min and blood pressure dips 10–15%. Lying flat brings more blood back to the heart, so each beat is slightly bigger.",
+    "college": "In non-REM sleep parasympathetic activity dominates: heart rate ~50/min, nocturnal BP dip of 10–20%, and a slightly larger stroke volume from supine venous return. REM brings bursts of sympathetic activity and heart-rate surges.",
+    "phd": "Loss of the nocturnal BP dip (‘non-dipping’) predicts cardiovascular events independently of daytime BP. Sleep-disordered breathing causes repeated hypoxic surges in sympathetic activity and afterload, and is linked to atrial fibrillation."
+   },
+   "rest": {
+    "ms": "Sitting still, your heart beats about 70 times a minute and pumps around 5 litres of blood a minute: all of your blood, once every minute.",
+    "hs": "At rest the heart beats ~70/min with a stroke volume of ~70 mL, so cardiac output is about 5 L/min. Blood pressure is around 120/75 mmHg.",
+    "college": "Resting cardiac output ≈ 5 L/min (HR 70 × SV 70 mL), with an ejection fraction of 55–65%. The SA node’s intrinsic rate (~100/min) is held down by tonic vagal activity.",
+    "phd": "At rest the heart is under net vagal restraint: atropine raises heart rate to ~100–110/min, the intrinsic rate (which declines with age, roughly 118 − 0.57 × age). Myocardial O₂ extraction is already ~70–75%, so any extra demand must be met by more flow."
+   },
+   "meal": {
+    "ms": "After eating, your heart beats a little faster to send extra blood to your gut to help digest the food.",
+    "hs": "After a meal, blood flow to the gut rises by a third or more, and heart rate and cardiac output rise a little to supply it without letting blood pressure fall.",
+    "college": "Postprandial splanchnic hyperaemia (mesenteric flow up 30–100%) is met by a modest rise in heart rate and cardiac output and by vasoconstriction elsewhere. In older people this can fail, causing postprandial hypotension.",
+    "phd": "Postprandial hypotension affects up to a third of older adults and is driven by splanchnic pooling, insulin-mediated vasodilation and blunted baroreflex compensation; slowing gastric emptying or glucose absorption (e.g. with acarbose) lessens it."
+   },
+   "exercise": {
+    "ms": "You’re running! Your heart beats about 150 times a minute and squeezes harder, pumping three times as much blood as at rest.",
+    "hs": "In the run, sympathetic nerves and adrenaline raise heart rate to ~150/min and make each beat stronger. Cardiac output triples to ~15 L/min, and systolic pressure climbs to ~165 mmHg while diastolic stays about the same.",
+    "college": "Exercise withdraws vagal tone and adds sympathetic drive: HR ~150/min, SV ~105 mL (stronger contraction plus more venous return), cardiac output ~15 L/min. Muscle vasodilation lowers total peripheral resistance, so diastolic pressure barely changes.",
+    "phd": "Cardiac output rises roughly linearly with VO₂ (about 5–6 L/min per L/min of O₂). Stroke volume plateaus at 40–50% of VO₂max in untrained people but may keep rising in endurance athletes. Coronary flow rises 3–5-fold, mostly via metabolic vasodilation (adenosine, K⁺-ATP and H₂O₂)."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "Four chambers, four valves, two pumps",
+    "intro": {
+     "ms": "The heart is a muscle with four rooms. The two on the right send blood to the lungs; the two on the left send it to the rest of the body. Doors called valves keep blood moving one way. Tap any part to learn more.",
+     "hs": "The heart is two pumps side by side. The right atrium and ventricle pump oxygen-poor blood to the lungs; the left atrium and ventricle pump oxygen-rich blood to the body. Four one-way valves keep the flow forward. Tap a part to explore it.",
+     "college": "Two pumps in series share one muscular organ: a low-pressure right heart (pulmonary circuit) and a high-pressure left heart (systemic circuit). Atrioventricular and semilunar valves, anchored in a fibrous skeleton, enforce one-way flow. Select a structure for detail.",
+     "phd": "The organ’s form follows its two pressure regimes: a thin, crescentic right ventricle wrapped around a thick, conical left ventricle, joined at the septum and the fibrous skeleton, which also electrically insulates atria from ventricles. Select a structure for detail."
+    },
+    "hint": {
+     "ms": "Tap a chamber, a valve or a blood vessel to find out what it does."
+    }
+   },
+   "physiology": {
+    "nav": "Physiology",
+    "kicker": "How it works",
+    "title": "One beat, in slow motion",
+    "intro": {
+     "ms": "Every heartbeat has two halves: squeezing (systole) and relaxing to fill up again (diastole). The traces below show the pressure in the heart and the arteries going up and down with each beat. Slow it down with the speed buttons at the top.",
+     "hs": "Each cardiac cycle has systole (contraction and ejection) and diastole (relaxation and filling). Valves open and close whenever the pressure on one side becomes higher than on the other. Use the sliders to change how full the heart is, how hard it pushes against the arteries, and how strongly it squeezes.",
+     "college": "The cycle is driven by pressure gradients: valves open passively when upstream pressure exceeds downstream. The Wiggers diagram and pressure–volume loop come from a time-varying elastance model of the left ventricle, coupled to the left atrium and a Windkessel aorta. Vary preload, afterload and contractility and watch the loop respond.",
+     "phd": "The model treats the ventricle as a time-varying elastance E(t) = P/(V − V₀) (Suga & Sagawa): its peak, Ees, is the slope of the end-systolic pressure–volume relation and a load-independent index of contractility. Arterial elastance Ea ≈ Pes/SV indexes afterload; ventricular–arterial coupling Ea/Ees ≈ 0.5–1 sets efficiency. Key sources: Suga & Sagawa 1974 (time-varying elastance); Weiss et al. 1976 (the time constant of relaxation); Klabunde, Cardiovascular Physiology Concepts, 3rd ed. 2021; Guyton and Hall Textbook of Medical Physiology, 14th ed. 2021."
+    },
+    "loopNote": {
+     "ms": "Fill the heart more and it squeezes harder: that’s Starling’s law of the heart.",
+     "hs": "More filling (preload) stretches the muscle so the next beat is stronger: the Frank–Starling law. Higher afterload makes ejection harder and the beat smaller. Stronger contractility steepens the dashed line and empties the ventricle more.",
+     "college": "Preload shifts the loop’s right edge along the end-diastolic curve (Frank–Starling); afterload raises the ejection pressure and narrows the loop; contractility rotates the end-systolic line (dashed) upward. Stroke work is the loop’s area.",
+     "phd": "Preload-recruitable stroke work and the slope of ESPVR (Ees) are the most load-independent contractility indices. The ESPVR is in reality curvilinear and its V₀ is load-dependent; the linear model is a teaching approximation."
+    },
+    "steps": [
+     {
+      "name": "Isovolumic contraction",
+      "ms": "The ventricle starts to squeeze. All valves are shut, so pressure shoots up.",
+      "hs": "The ventricle contracts with all four valves closed; volume stays the same while pressure rises steeply. The mitral valve closing makes the first heart sound (S1).",
+      "college": "From mitral closure (S1) to aortic opening: pressure rises at maximal dP/dt (~1,500 mmHg/s) at constant volume.",
+      "phd": "dP/dt max during isovolumic contraction is a classic, though preload-sensitive, index of contractility."
+     },
+     {
+      "name": "Ejection",
+      "ms": "The pressure pushes the aortic valve open and blood rushes out into the body.",
+      "hs": "When ventricular pressure exceeds aortic pressure, the aortic valve opens and about 70 mL of blood is ejected, fast at first and then more slowly.",
+      "college": "Rapid then reduced ejection; ventricular and aortic pressures track each other, separated by a small gradient. Ends soon after ventricular pressure falls below aortic pressure, when the aortic valve closes.",
+      "phd": "Late in ejection flow continues briefly against a reversed gradient owing to blood inertia; the dicrotic notch marks aortic closure."
+     },
+     {
+      "name": "Isovolumic relaxation",
+      "ms": "The ventricle relaxes and the aortic valve snaps shut. All valves are closed again.",
+      "hs": "The ventricle relaxes with all valves closed; pressure falls fast. The aortic valve shutting makes the second heart sound (S2) and the notch in the aortic trace.",
+      "college": "From aortic closure (S2) to mitral opening; pressure decays roughly exponentially, with time constant τ ≈ 30–40 ms.",
+      "phd": "τ (Weiss) quantifies active, energy-dependent relaxation (SERCA2a re-uptake of Ca²⁺); it lengthens with ischaemia, hypertrophy and ageing, an early sign of diastolic dysfunction."
+     },
+     {
+      "name": "Filling",
+      "ms": "The mitral valve opens and blood pours in from the atrium. At the end the atrium gives a little extra push.",
+      "hs": "When ventricular pressure falls below atrial pressure the mitral valve opens. Most filling is passive and early; atrial contraction (the ‘atrial kick’) adds the last 20% or so.",
+      "college": "Rapid early filling (E wave), diastasis, then atrial systole (A wave, after the P wave). The atrial contribution rises at high heart rates and with stiff ventricles.",
+      "phd": "The E/A ratio and tissue-Doppler e′ grade diastolic function; atrial fibrillation abolishes the A wave, which matters most when the ventricle is stiff."
+     }
+    ]
+   },
+   "coronary": {
+    "nav": "Coronary arteries",
+    "kicker": "The heart’s own blood supply",
+    "title": "Coronary arteries: feeding the pump",
+    "intro": {
+     "ms": "The heart can’t use the blood inside it. It has its own arteries, the coronary arteries, that wrap around it like a crown. If one gets blocked, part of the heart muscle runs out of oxygen: that’s a heart attack.",
+     "hs": "Two coronary arteries leave the aorta just above the aortic valve. The left one splits into the left anterior descending (LAD) and the circumflex; the right one runs in the groove on the right. Tap an artery to see what it feeds, then block it to see what happens to the heart and the ECG.",
+     "college": "The left main splits into the LAD (anterior wall, anterior two-thirds of the septum, apex) and the circumflex (lateral wall); the RCA feeds the right ventricle and usually the inferior wall and the SA and AV nodes. Whichever artery gives the posterior descending artery is ‘dominant’. Block a segment to see its territory, ST changes and the effect on pumping.",
+     "phd": "Coronary anatomy is variable: ~70% right-dominant, ~10% left-dominant, ~20% co-dominant. ECG localisation by ST elevation is probabilistic and modified by dominance, collaterals and wraparound LADs. The model shows the textbook mapping onto the AHA 17-segment model. Key sources: Klabunde, Cardiovascular Physiology Concepts (coronary anatomy and flow, angina, ischaemic ST changes); Guyton & Hall, 14th ed., ch. 21."
+    },
+    "angina": {
+     "ms": "Fatty plaques narrow arteries slowly. Narrow one here, then change the effort: the heart needs more blood when it works harder, and a narrowed artery may not let enough through.",
+     "hs": "A narrowed artery can still feed the heart at rest, because the tiny vessels beyond it open up. During effort the heart needs more blood than can squeeze through: the muscle runs short of oxygen and hurts. That is angina, and it goes away with rest. The left main is the most dangerous place: it feeds most of the left ventricle, so even a half-narrowed left main counts as serious.",
+     "college": "Resting flow is preserved until a stenosis narrows ~85% of the diameter (~75% in the left main, which feeds three quarters of the left ventricle, so ≥50% there counts as significant; ~88% in small side branches, which carry little flow), because arterioles dilate to compensate; what is lost first is the coronary flow reserve. When demand (heart rate × systolic pressure) exceeds the capped supply, the subendocardium becomes ischaemic: ST depression, hypokinesis, angina.",
+     "phd": "The model uses Gould’s stenosis relation (ΔP = fQ + sQ², viscous and separation losses), a microvascular resistance that can fall to a quarter of rest (CFR 4) and a diastolic-time factor for the left ventricle. The left main’s loss coefficients are ×10, for the combined LAD and circumflex flow through one lesion, and the side branches’ ×0.5 (FFR depends on the myocardial mass supplied). Subendocardial ST depression scales with the ischaemic territory and is halved over the circumflex’s electrically silent wall. FFR is distal over aortic pressure at maximal hyperaemia; ≤ 0.80 predicts benefit from revascularisation better than angiographic percent stenosis."
+    },
+    "hint": {
+     "ms": "Tap one of the coloured arteries.",
+     "hs": "Tap an artery to learn what it feeds. You can then block it."
+    },
+    "bullNote": {
+     "ms": "This target is the left ventricle unrolled flat: the middle is the tip of the heart, the outside ring is near the valves.",
+     "hs": "The bull’s-eye flattens the left ventricle: the centre is the apex and the outer ring the base. Colours show which artery usually supplies each segment.",
+     "college": "AHA 17-segment model: basal (1–6), mid (7–12), apical (13–16) rings and the apex (17). Colours show the typical supply; dominance changes the inferior and inferoseptal segments.",
+     "phd": "Assignment of segments to arteries is the AHA 2002 standard; individual variation is large, especially for the apex (17) and the inferolateral wall."
+    },
+    "flowNote": {
+     "ms": "The heart muscle squeezes its own arteries shut when it beats, so it gets most of its blood between beats.",
+     "hs": "When the left ventricle contracts it squeezes its own arteries, so most left coronary flow happens in diastole. That’s why a very fast heart rate, which shortens diastole, can starve the heart of blood.",
+     "college": "Left coronary flow is phasic and mostly diastolic, because systolic intramyocardial pressure compresses vessels, most in the subendocardium. The right coronary artery, facing lower RV pressures, flows through both systole and diastole.",
+     "phd": "Subendocardial perfusion depends on the diastolic pressure–time index relative to the tension–time index (Buckberg ratio). Autoregulation holds flow constant from ~60 to ~140 mmHg; below that, the subendocardium is the first to become ischaemic."
+    }
+   },
+   "conduction": {
+    "nav": "Conduction system",
+    "kicker": "The heart’s wiring",
+    "title": "The conduction system: a beat starts with a spark",
+    "intro": {
+     "ms": "Each heartbeat starts with a tiny electrical spark in the heart’s own pacemaker, the SA node. The signal spreads over the top chambers, pauses at the AV node, then races down special wires to make the bottom chambers squeeze from the tip up.",
+     "hs": "The SA node fires on its own. The wave spreads across the atria (P wave), is delayed at the AV node so the atria can finish emptying, then speeds through the bundle of His, the bundle branches and the Purkinje fibres (QRS complex). Pick a rhythm to see what happens when part of the system fails.",
+     "college": "Pacemaker cells depolarise spontaneously (If, T-type and L-type Ca²⁺ currents); the AV node delays conduction ~100 ms (slow, Ca²⁺-dependent action potentials); the His–Purkinje system conducts at 2–4 m/s, activating the septum first, then endocardium to epicardium and apex to base.",
+     "phd": "Automaticity arises from a coupled ‘membrane clock’ (HCN4/If) and ‘Ca²⁺ clock’ (spontaneous RyR2 release driving NCX). Each pacemaker tier has a slower intrinsic rate (SA 60–100, junction 40–60, Purkinje 20–40/min), so hierarchy is maintained by overdrive suppression."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "The heart through the lens of every body system",
+    "intro": {
+     "ms": "The heart doesn’t work alone. Every system in the body depends on it, and many of them help control it.",
+     "hs": "The heart serves every body system, and almost every system feeds back on the heart. Here is how each one connects. Seven of them can be watched live on the main body page.",
+     "college": "Cardiac function is integrated with every organ system through shared circulation, autonomic and endocrine control, and mechanical coupling. Each card summarises the key interactions.",
+     "phd": "Integrative cardiology: each card notes the main physiological couplings and a clinically important example of their failure."
+    }
+   }
+  },
+  "parts": {
+   "ra": {
+    "name": "Right atrium",
+    "kind": "Chamber",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "svc",
+     "ivc",
+     "tricuspid",
+     "saNode"
+    ],
+    "ms": "The right atrium is the first room blood enters. Oxygen-poor blood from the body flows in from two big veins and waits here before going down to the right ventricle.",
+    "hs": "The right atrium collects oxygen-poor blood from the body through the superior and inferior venae cavae and from the heart’s own veins through the coronary sinus. It holds the SA node, the heart’s pacemaker.",
+    "college": "A thin-walled, low-pressure reservoir (mean 2–6 mmHg). Its pressure waves (a, c, v) are visible in the neck veins. It contains the SA node, the AV node (in Koch’s triangle) and the coronary sinus ostium; stretch of its wall releases ANP.",
+    "phd": "Right atrial pressure is the back-pressure for venous return (Guyton) and approximates central venous pressure. Koch’s triangle (tendon of Todaro, septal tricuspid leaflet, coronary sinus ostium) is the landmark for slow-pathway ablation in AV nodal re-entrant tachycardia."
+   },
+   "rv": {
+    "name": "Right ventricle",
+    "kind": "Chamber",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "tricuspid",
+     "pulmonaryValve",
+     "moderator",
+     "septum"
+    ],
+    "ms": "The right ventricle pumps blood a short way, to the lungs, so its wall is thin. It wraps around the left ventricle like a crescent moon.",
+    "hs": "The right ventricle pumps the same volume as the left, but only into the lungs, at about 25 mmHg instead of 120. Its wall is thin (3–5 mm) and it wraps around the left ventricle.",
+    "college": "A crescent-shaped, compliant chamber matched to the low-resistance pulmonary circulation (~25/10 mmHg). It ejects by a bellows-like motion of the free wall towards the septum and by shortening along its long axis.",
+    "phd": "The RV is exquisitely afterload-sensitive: an acute rise in pulmonary artery pressure (e.g. massive pulmonary embolism) dilates it, shifts the septum leftward and under-fills the LV (ventricular interdependence). TAPSE is a simple echocardiographic index of its function."
+   },
+   "la": {
+    "name": "Left atrium",
+    "kind": "Chamber",
+    "systems": [
+     "circulatory",
+     "respiratory",
+     "endocrine"
+    ],
+    "related": [
+     "pulmonaryVeins",
+     "mitral",
+     "bachmann"
+    ],
+    "ms": "The left atrium receives fresh, oxygen-rich blood coming back from the lungs.",
+    "hs": "The left atrium receives oxygen-rich blood from the four pulmonary veins and passes it through the mitral valve. Its contraction tops up the left ventricle at the end of each filling phase.",
+    "college": "The LA acts as reservoir (during ventricular systole), conduit (early diastole) and booster pump (atrial systole). Mean pressure ~8–10 mmHg reflects LV filling pressure; stretch releases ANP.",
+    "phd": "Muscle sleeves that extend into the pulmonary veins are the usual source of the ectopic triggers of atrial fibrillation, hence pulmonary-vein isolation. The left atrial appendage is where most AF-related thrombi form."
+   },
+   "lv": {
+    "name": "Left ventricle",
+    "kind": "Chamber",
+    "systems": [
+     "circulatory",
+     "musculoskeletal"
+    ],
+    "related": [
+     "mitral",
+     "aorticValve",
+     "papillary",
+     "septum"
+    ],
+    "ms": "The left ventricle is the strongest part of the heart. Its thick wall squeezes blood out to the whole body, from your head to your toes.",
+    "hs": "The left ventricle has the thickest wall (about 1 cm) because it pushes blood around the whole body at about 120 mmHg. At rest it ejects about 60% of the blood it holds with each beat.",
+    "college": "A thick-walled cone (wall 8–11 mm) that ejects by thickening, shortening and twisting. Its helically arranged fibres wring the cavity like a towel; ejection fraction is normally 55–70%.",
+    "phd": "LV torsion (base clockwise, apex counter-clockwise from the apex view) stores elastic energy released as early diastolic untwisting, aiding suction. Laplace’s law (wall stress ∝ P·r/2h) explains concentric hypertrophy in pressure overload and eccentric hypertrophy in volume overload."
+   },
+   "septum": {
+    "name": "Interventricular septum",
+    "kind": "Muscle wall",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "his",
+     "lbb",
+     "rbb",
+     "lad"
+    ],
+    "ms": "The septum is the wall down the middle that keeps the blue blood on the right and the red blood on the left from mixing.",
+    "hs": "The septum separates the two ventricles. The bundle branches of the conduction system run down each side of it, and it is the first part of the ventricles to be activated.",
+    "college": "Mostly muscular, with a small membranous part near the aortic valve. Septal perforators from the LAD feed its anterior two-thirds, the PDA its posterior third. It contracts with the LV and is activated left-to-right first (septal q waves in I, V5–V6).",
+    "phd": "Asymmetric septal hypertrophy in hypertrophic cardiomyopathy can obstruct LV outflow with systolic anterior motion of the mitral valve; alcohol septal ablation infarcts it deliberately via a septal perforator."
+   },
+   "myocardium": {
+    "name": "Heart wall (myocardium)",
+    "kind": "Tissue",
+    "systems": [
+     "musculoskeletal",
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "septum",
+     "lv",
+     "lad"
+    ],
+    "ms": "The heart wall is a special muscle that never gets tired. It works your whole life without a rest.",
+    "hs": "Cardiac muscle is striated like skeletal muscle, but its cells branch and are joined by intercalated discs with gap junctions, so the electrical signal spreads from cell to cell and the heart contracts as one.",
+    "college": "Cardiomyocytes are packed with mitochondria (~30% of cell volume) and rely almost entirely on aerobic metabolism of fatty acids, glucose and lactate. A long refractory period prevents tetanus. The wall has three layers: endocardium, myocardium and epicardium.",
+    "phd": "Excitation–contraction coupling is Ca²⁺-induced Ca²⁺ release: L-type channel Ca²⁺ triggers RyR2. Force is graded by Ca²⁺ transient size and myofilament Ca²⁺ sensitivity (length-dependent activation underlies Frank–Starling). Adult cardiomyocyte renewal is ~1% per year (Bergmann et al. 2009)."
+   },
+   "epicardium": {
+    "name": "Epicardium",
+    "kind": "Wall layer",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "pericardium",
+     "myocardium",
+     "lad"
+    ],
+    "ms": "The epicardium is the thin outer skin of the heart. The coronary arteries run on it, cushioned in fat.",
+    "hs": "The epicardium is the outer layer of the heart wall (also the inner layer of the pericardium). The coronary arteries and veins run through it, padded by fat.",
+    "college": "The visceral layer of serous pericardium: mesothelium over connective tissue and epicardial fat, carrying the epicardial coronary arteries, veins, lymphatics and autonomic nerves.",
+    "phd": "Epicardial adipose tissue is metabolically active and shares the coronary microcirculation; its volume correlates with coronary atherosclerosis and atrial fibrillation, probably through paracrine inflammatory signalling."
+   },
+   "endocardium": {
+    "name": "Endocardium",
+    "kind": "Wall layer",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "myocardium",
+     "purkinje",
+     "mitral"
+    ],
+    "ms": "The endocardium is the smooth inner lining of the heart, so blood slides past without sticking.",
+    "hs": "A smooth lining of endothelial cells covers the inside of the chambers and the valves. The Purkinje fibres run just beneath it.",
+    "college": "Endothelium plus a thin subendocardial layer containing Purkinje fibres. Damage to it or to valve surfaces lets clots and bacteria stick (thrombus, infective endocarditis).",
+    "phd": "Endocardial endothelium modulates the contractility and relaxation of the myocardium beneath it via NO and endothelin. The subendocardium is the layer most vulnerable to ischaemia."
+   },
+   "pericardium": {
+    "name": "Pericardium",
+    "kind": "Sac",
+    "systems": [
+     "immune",
+     "musculoskeletal"
+    ],
+    "related": [
+     "myocardium"
+    ],
+    "ms": "The pericardium is a tough bag around the heart, with a little slippery fluid inside so the heart can beat without rubbing.",
+    "hs": "A double-layered sac. The tough outer fibrous layer anchors the heart and stops it overstretching; between the two thin serous layers about 20–50 mL of fluid lets the heart glide as it beats.",
+    "college": "Fibrous pericardium (attached to the diaphragm and great vessels) and serous pericardium (parietal and visceral; the visceral layer is the epicardium). It limits acute dilation and couples the filling of the two ventricles.",
+    "phd": "Because the pericardium is stiff, rapid effusion of even 150–200 mL can cause tamponade (equalised diastolic pressures, pulsus paradoxus), whereas slowly accumulating effusions of a litre may be tolerated. Constrictive pericarditis shows ventricular interdependence and Kussmaul’s sign."
+   },
+   "tricuspid": {
+    "name": "Tricuspid valve",
+    "kind": "Valve",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "ra",
+     "rv",
+     "papillary"
+    ],
+    "ms": "The tricuspid valve is a door with three flaps between the right atrium and right ventricle. It lets blood go down but not back up.",
+    "hs": "The tricuspid valve has three leaflets tethered by chordae tendineae to papillary muscles. It opens during filling and closes as the right ventricle contracts.",
+    "college": "An atrioventricular valve with anterior, posterior and septal leaflets. Closure contributes to S1. Its annulus is the least supported of the four and dilates with RV enlargement, causing functional regurgitation.",
+    "phd": "Functional tricuspid regurgitation is driven by annular dilation and leaflet tethering; it is often ‘silent’ but independently predicts mortality, prompting transcatheter edge-to-edge and annuloplasty devices."
+   },
+   "pulmonaryValve": {
+    "name": "Pulmonary valve",
+    "kind": "Valve",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "rv",
+     "pulmonaryTrunk"
+    ],
+    "ms": "The pulmonary valve lets blood out of the right ventricle into the artery to the lungs, and stops it coming back.",
+    "hs": "A semilunar valve with three pocket-like cusps. It opens when the right ventricle pushes harder than the pulmonary artery and snaps shut at the start of relaxation.",
+    "college": "Semilunar valves have no chordae: cusps close passively as backflow fills their sinuses. Pulmonary closure (P2) follows aortic closure (A2); the gap widens on inspiration (physiological splitting of S2).",
+    "phd": "Inspiration delays P2 because increased venous return prolongs RV ejection and lower pulmonary impedance raises the ‘hang-out interval’. Fixed splitting suggests an atrial septal defect."
+   },
+   "mitral": {
+    "name": "Mitral valve",
+    "kind": "Valve",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "la",
+     "lv",
+     "papillary"
+    ],
+    "ms": "The mitral valve is a two-flap door between the left atrium and left ventricle. Its closing is part of the ‘lub’ of ‘lub-dub’.",
+    "hs": "The mitral valve has two leaflets, held by chordae tendineae to two papillary muscles so they don’t flip back into the atrium when the ventricle squeezes hard. Its closing makes most of the first heart sound.",
+    "college": "Anterior and posterior leaflets share fibrous continuity with the aortic valve. Papillary muscles contract in systole to keep the leaflets coapted. It opens when LV pressure falls below LA pressure in early diastole.",
+    "phd": "Mitral valve prolapse (2–3% of people) and ischaemic papillary muscle dysfunction are common causes of regurgitation. Posteromedial papillary muscle rupture is more common after MI because it usually has a single blood supply (the PDA)."
+   },
+   "aorticValve": {
+    "name": "Aortic valve",
+    "kind": "Valve",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lv",
+     "aorta",
+     "rca",
+     "lm"
+    ],
+    "ms": "The aortic valve lets blood out of the left ventricle into the body’s main artery. The coronary arteries start just above it.",
+    "hs": "Three cusps open as the left ventricle ejects and shut when it relaxes, making the ‘dub’ of the heartbeat. The coronary arteries branch off just above two of the cusps, in pockets called sinuses.",
+    "college": "Right, left and non-coronary cusps sit in the sinuses of Valsalva; the coronary ostia arise from the right and left sinuses. Vortices in the sinuses help close the cusps, and diastolic backpressure fills the coronaries.",
+    "phd": "Calcific aortic stenosis is an active, inflammatory, osteogenic process (lipoprotein(a) is a causal risk factor). A bicuspid valve (1–2%) accelerates it and associates with aortopathy. Transcatheter replacement (TAVI) now rivals surgery across risk groups."
+   },
+   "papillary": {
+    "name": "Papillary muscles and chordae",
+    "kind": "Valve support",
+    "systems": [
+     "circulatory",
+     "musculoskeletal"
+    ],
+    "related": [
+     "mitral",
+     "tricuspid",
+     "lv"
+    ],
+    "ms": "Little muscles inside the ventricles hold the valve flaps with strings, like a parachute, so the flaps don’t blow backwards.",
+    "hs": "Papillary muscles are finger-like muscles in the ventricles. Strong cords, the chordae tendineae, run from them to the edges of the AV valve leaflets and stop them flipping into the atria.",
+    "college": "The LV has anterolateral and posteromedial papillary muscles; they are activated early by the left bundle fascicles so they tense before peak ventricular pressure.",
+    "phd": "The anterolateral papillary muscle usually has dual supply (LAD diagonal and LCx marginal); the posteromedial typically depends on the PDA alone, explaining its vulnerability in inferior MI."
+   },
+   "moderator": {
+    "name": "Moderator band",
+    "kind": "Muscle bridge",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "rbb",
+     "rv",
+     "septum"
+    ],
+    "ms": "A little bridge of muscle across the right ventricle that carries an electrical wire.",
+    "hs": "The moderator band crosses the right ventricle from the septum to the front wall. It carries the right bundle branch so the far wall of the right ventricle is activated quickly.",
+    "college": "The septomarginal trabecula carries the right bundle branch to the base of the anterior papillary muscle, shortening the conduction path to the RV free wall.",
+    "phd": "Purkinje fibres in the moderator band can trigger idiopathic ventricular fibrillation and are an ablation target."
+   },
+   "svc": {
+    "name": "Superior vena cava",
+    "kind": "Vein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "ra",
+     "saNode"
+    ],
+    "ms": "The big vein that brings used blood back from your head and arms.",
+    "hs": "Returns oxygen-poor blood from the head, neck and arms to the right atrium. The SA node sits where it joins the atrium.",
+    "college": "Formed by the two brachiocephalic veins; it receives the azygos vein and has no valve. The SA node lies in the sulcus terminalis at the cavo-atrial junction.",
+    "phd": "SVC obstruction (most often from tumour) causes facial swelling and venous collaterals; muscle sleeves in the SVC can trigger atrial fibrillation."
+   },
+   "ivc": {
+    "name": "Inferior vena cava",
+    "kind": "Vein",
+    "systems": [
+     "circulatory",
+     "digestive",
+     "urinary"
+    ],
+    "related": [
+     "ra"
+    ],
+    "ms": "The biggest vein, bringing used blood back from your legs and tummy.",
+    "hs": "Returns blood from the legs, kidneys, liver and gut to the right atrium. Breathing in lowers chest pressure and sucks blood up it.",
+    "college": "Its diameter and inspiratory collapse on ultrasound estimate right atrial pressure. Hepatic veins join it just below the diaphragm.",
+    "phd": "Respiratory variation of IVC diameter predicts fluid responsiveness only in passive, mechanically ventilated patients; in spontaneous breathing it is unreliable."
+   },
+   "aorta": {
+    "name": "Aorta",
+    "kind": "Artery",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "aorticValve",
+     "lm",
+     "rca"
+    ],
+    "ms": "The body’s biggest artery. It carries fresh blood from the left ventricle to everywhere else.",
+    "hs": "The aorta arches over the heart and gives off arteries to the head and arms before running down to the belly. Its stretchy wall stores some of each beat and keeps blood flowing between beats.",
+    "college": "The elastic aorta is the Windkessel: it stores ~50% of stroke volume in systole and releases it in diastole. Baroreceptors in the arch (and carotid sinus) sense pressure and reflexly adjust heart rate and vascular tone.",
+    "phd": "Aortic stiffening with age raises pulse-wave velocity, so reflected waves return in systole, raise systolic pressure and afterload, and lower diastolic coronary perfusion pressure: the basis of isolated systolic hypertension."
+   },
+   "pulmonaryTrunk": {
+    "name": "Pulmonary trunk and arteries",
+    "kind": "Artery",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "pulmonaryValve",
+     "rv"
+    ],
+    "link": {
+     "href": "lungs.html#exchange",
+     "label": "Follow the blood into the lungs"
+    },
+    "ms": "These arteries carry blue, oxygen-poor blood to the lungs to pick up oxygen. They are the only arteries with oxygen-poor blood.",
+    "hs": "The pulmonary trunk splits into right and left pulmonary arteries that carry oxygen-poor blood to the lungs at low pressure (about 25/10 mmHg).",
+    "college": "The pulmonary circulation is a low-pressure, low-resistance, high-compliance circuit; recruitment and distension of capillaries let it take a 3–5-fold rise in flow with little rise in pressure.",
+    "phd": "Hypoxic pulmonary vasoconstriction matches perfusion to ventilation; when global (altitude, COPD) it raises pulmonary artery pressure and RV afterload, leading to cor pulmonale."
+   },
+   "pulmonaryVeins": {
+    "name": "Pulmonary veins",
+    "kind": "Vein",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "la"
+    ],
+    "link": {
+     "href": "lungs.html#exchange",
+     "label": "See where this blood picks up oxygen"
+    },
+    "ms": "Four veins that bring fresh, red, oxygen-rich blood from the lungs back to the heart.",
+    "hs": "Usually four pulmonary veins, two from each lung, carry oxygen-rich blood to the left atrium. They are the only veins that carry oxygen-rich blood.",
+    "college": "They have no valves, so LA pressure is transmitted back to the pulmonary capillaries; above ~20 mmHg fluid leaks into the lungs (pulmonary oedema).",
+    "phd": "Pulmonary capillary wedge pressure estimates LA pressure. Myocardial sleeves extending 1–3 cm into the veins generate the triggers for paroxysmal AF."
+   },
+   "lm": {
+    "name": "Left main coronary artery",
+    "kind": "Coronary artery",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lad",
+     "lcx",
+     "aorticValve"
+    ],
+    "ms": "The left main is the short trunk where the heart’s biggest blood supply starts. It quickly splits in two.",
+    "hs": "The left main coronary artery leaves the aorta behind the pulmonary trunk and, after 1–2 cm, divides into the LAD and the circumflex. Together they feed about three-quarters of the left ventricle.",
+    "college": "A short trunk (about 4–5 mm across) supplying LAD and LCx territories. Significant left main disease is a classic indication for revascularisation.",
+    "phd": "Acute left main occlusion often presents as cardiogenic shock or arrest; the ECG may show widespread ST depression with ST elevation in aVR. In ~30% of people a ramus intermedius trifurcation is present."
+   },
+   "lad": {
+    "name": "Left anterior descending (LAD)",
+    "kind": "Coronary artery",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "lm",
+     "septum",
+     "d1"
+    ],
+    "ms": "The LAD runs down the front of the heart. It feeds more heart muscle than any other artery, so doctors call a block at its top ‘the widow-maker’.",
+    "hs": "The LAD runs down the groove between the ventricles on the front of the heart to the tip. Its diagonal branches feed the front wall and its septal branches feed most of the septum and the bundle branches.",
+    "college": "Supplies the anterior LV wall, anterior two-thirds of the septum (septal perforators, including the bundle branches) and usually the apex. Proximal occlusion causes anterior ST elevation (V1–V4) and may cause bundle branch block.",
+    "phd": "A ‘wraparound’ LAD that continues round the apex onto the inferior wall can give simultaneous anterior and inferior ST elevation. Myocardial bridging (the LAD diving into muscle) is seen in up to a third of autopsies and is usually benign."
+   },
+   "d1": {
+    "name": "Diagonal branches",
+    "kind": "Coronary branch",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lad"
+    ],
+    "ms": "Branches off the LAD that cross the front of the left ventricle.",
+    "hs": "Diagonal branches leave the LAD at an angle and supply the front-side (anterolateral) wall of the left ventricle.",
+    "college": "D1 typically feeds the high anterolateral wall; isolated occlusion gives ST elevation in I, aVL and V2 with reciprocal change in III.",
+    "phd": "The ‘South African flag’ pattern (ST elevation in I, aVL and V2, depression in III) localises a first diagonal occlusion."
+   },
+   "lcx": {
+    "name": "Circumflex artery (LCx)",
+    "kind": "Coronary artery",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lm",
+     "om",
+     "la"
+    ],
+    "ms": "The circumflex curls around the left side of the heart toward the back.",
+    "hs": "The circumflex runs in the left groove between the atrium and ventricle round to the back of the heart. Its marginal branches feed the side wall of the left ventricle.",
+    "college": "Supplies the lateral (and in left-dominant hearts the inferior) LV wall and the left atrium; in ~40% it gives the SA nodal artery. Its territory is ‘electrically silent’ on the standard ECG, so infarcts are missed more often.",
+    "phd": "Posterior-lateral infarction shows as ST depression and tall R waves in V1–V3 (the mirror image); posterior leads V7–V9 reveal the elevation. Up to half of acute LCx occlusions don’t meet STEMI criteria."
+   },
+   "om": {
+    "name": "Obtuse marginal branches",
+    "kind": "Coronary branch",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lcx",
+     "papillary"
+    ],
+    "ms": "Branches of the circumflex that run down the left side of the heart.",
+    "hs": "Obtuse marginal branches run down the left (obtuse) edge of the heart and feed the lateral wall.",
+    "college": "Supply the lateral wall and the anterolateral papillary muscle (shared with the diagonals).",
+    "phd": "OM occlusion gives lateral ST elevation (I, aVL, V5–V6) when it is seen at all; dual supply protects the anterolateral papillary muscle."
+   },
+   "rca": {
+    "name": "Right coronary artery (RCA)",
+    "kind": "Coronary artery",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "aorticValve",
+     "pda",
+     "saNode",
+     "avNode",
+     "rv"
+    ],
+    "ms": "The right coronary artery runs around the right side of the heart. It also feeds the heart’s pacemaker.",
+    "hs": "The RCA runs in the right groove between atrium and ventricle. It feeds the right ventricle and, in most people, the bottom of the left ventricle and the SA and AV nodes, so a block can slow the heart.",
+    "college": "Branches: conus, SA nodal (~60%), acute marginals to the RV, and in right-dominant hearts (~70%) the PDA and AV nodal artery at the crux. Occlusion causes inferior ST elevation (II, III, aVF, III > II), bradycardia and AV block.",
+    "phd": "Proximal RCA occlusion can infarct the RV (ST elevation in V4R, hypotension with clear lungs, preload dependence: avoid nitrates). The Bezold–Jarisch reflex contributes to bradycardia and hypotension in inferior MI."
+   },
+   "pda": {
+    "name": "Posterior descending artery (PDA)",
+    "kind": "Coronary branch",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "rca",
+     "lcx",
+     "septum",
+     "papillary"
+    ],
+    "ms": "An artery on the back of the heart. Whichever big artery gives it decides which side is ‘dominant’.",
+    "hs": "The PDA runs down the groove on the underside of the heart and feeds the back third of the septum and the bottom wall. If it comes from the RCA the heart is ‘right-dominant’ (most people).",
+    "college": "Supplies the inferior septum, inferior wall and posteromedial papillary muscle. Dominance is defined by its origin: right (~70%), left (~10%, from the LCx) or co-dominant (~20%).",
+    "phd": "Left dominance concentrates more myocardium on the left system, so left main disease carries a worse prognosis; it is also more frequent in bicuspid aortic valve."
+   },
+   "gcv": {
+    "name": "Great cardiac vein",
+    "kind": "Cardiac vein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "lad",
+     "cs"
+    ],
+    "ms": "Used blood from the heart muscle drains into veins on its surface. This one runs beside the LAD.",
+    "hs": "The great cardiac vein runs up beside the LAD and then round with the circumflex to the back of the heart, where it becomes the coronary sinus.",
+    "college": "Drains the territory of the left coronary artery into the coronary sinus; it runs alongside the LAD and then the LCx.",
+    "phd": "The coronary venous system is the route for left-ventricular leads in cardiac resynchronisation therapy and for retrograde cardioplegia in surgery."
+   },
+   "cs": {
+    "name": "Coronary sinus",
+    "kind": "Cardiac vein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "gcv",
+     "ra"
+    ],
+    "ms": "A wide vein on the back of the heart that empties the heart muscle’s used blood into the right atrium.",
+    "hs": "The coronary sinus collects most of the heart’s venous blood and empties into the right atrium. Its blood is the most oxygen-poor in the body.",
+    "college": "Coronary sinus blood has an O₂ saturation of only ~30%, because the myocardium extracts ~70% of delivered O₂ even at rest.",
+    "phd": "Because extraction is near-maximal, myocardial O₂ supply depends on flow; sampling the coronary sinus (lactate, O₂) was how myocardial metabolism was first measured in humans."
+   },
+   "acv": {
+    "name": "Anterior and small cardiac veins",
+    "kind": "Cardiac vein",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "rv",
+     "ra"
+    ],
+    "ms": "Small veins that drain the right ventricle straight into the right atrium.",
+    "hs": "Anterior cardiac veins cross the right ventricle and empty straight into the right atrium; the small cardiac vein runs with the RCA.",
+    "college": "Some myocardial blood drains directly into the chambers via Thebesian veins, a small physiological shunt that slightly lowers arterial O₂.",
+    "phd": "Thebesian and bronchial venous drainage into the left heart make up part of the normal 2–5% anatomical shunt."
+   },
+   "saNode": {
+    "name": "Sinoatrial (SA) node",
+    "kind": "Pacemaker",
+    "systems": [
+     "nervous",
+     "endocrine",
+     "circulatory"
+    ],
+    "related": [
+     "internodal",
+     "bachmann",
+     "rca",
+     "svc"
+    ],
+    "ms": "The SA node is the heart’s own pacemaker. It makes a little electrical spark all by itself, 60 to 100 times a minute.",
+    "hs": "A small cluster of pacemaker cells where the superior vena cava joins the right atrium. Its cells slowly leak positive charge in between beats until they fire. Sympathetic nerves and adrenaline speed it up; the vagus slows it down.",
+    "college": "Pacemaker cells have no stable resting potential: the funny current (If, HCN4), T- and L-type Ca²⁺ currents drive diastolic depolarisation to threshold (~−40 mV). Noradrenaline (β1, cAMP) steepens the slope; acetylcholine (M2, IK,ACh) hyperpolarises and flattens it.",
+    "phd": "The SA node is a heterogeneous, insulated structure with exit pathways and a leading pacemaker site that shifts with autonomic tone. Ivabradine blocks If to slow the rate without affecting contractility. Its artery comes from the RCA in ~60% and the LCx in ~40%."
+   },
+   "internodal": {
+    "name": "Atrial conduction pathways",
+    "kind": "Conduction",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "saNode",
+     "avNode",
+     "bachmann"
+    ],
+    "ms": "The spark spreads across the walls of the top chambers, making them squeeze.",
+    "hs": "The wave spreads across the atrial muscle to the AV node, faster along thicker muscle bundles. Atrial activation makes the P wave on the ECG.",
+    "college": "Preferential conduction along the crista terminalis and interatrial bands reaches the AV node in ~40 ms; whether discrete ‘internodal tracts’ exist is debated: they are muscle bundles, not insulated tracts.",
+    "phd": "Anisotropic conduction through the crista terminalis and cavotricuspid isthmus forms the circuit of typical atrial flutter, cured by isthmus ablation."
+   },
+   "bachmann": {
+    "name": "Bachmann’s bundle",
+    "kind": "Conduction",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "saNode",
+     "la"
+    ],
+    "ms": "A shortcut that carries the spark across to the left atrium.",
+    "hs": "Bachmann’s bundle carries the signal from the right atrium across to the left atrium so both atria contract almost together.",
+    "college": "The main interatrial connection; delay here widens and notches the P wave (P mitrale) and is called interatrial block.",
+    "phd": "Advanced interatrial block (Bayés syndrome: biphasic P in II, III, aVF) predicts atrial fibrillation and embolic stroke."
+   },
+   "avNode": {
+    "name": "Atrioventricular (AV) node",
+    "kind": "Gatekeeper",
+    "systems": [
+     "nervous",
+     "circulatory"
+    ],
+    "related": [
+     "his",
+     "internodal",
+     "rca",
+     "pda"
+    ],
+    "ms": "The AV node is the gatekeeper. It holds the signal back for a moment so the top chambers can finish filling the bottom ones.",
+    "hs": "The AV node is the only electrical path from atria to ventricles. It holds the signal for about a tenth of a second, most of the PR interval, and protects the ventricles from beating too fast if the atria go haywire.",
+    "college": "Slow, Ca²⁺-dependent action potentials and few gap junctions produce ~100 ms of delay and decremental conduction. Its long refractory period limits the ventricular rate in atrial fibrillation; vagal tone and adenosine slow it.",
+    "phd": "Dual AV nodal pathways (fast and slow) are the substrate for AVNRT. Its blood supply comes from the dominant artery at the crux, so inferior MI often causes transient, vagally mediated AV block."
+   },
+   "his": {
+    "name": "Bundle of His",
+    "kind": "Conduction",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "avNode",
+     "lbb",
+     "rbb"
+    ],
+    "ms": "A short cable that carries the signal through the heart’s insulating layer into the ventricles.",
+    "hs": "The bundle of His pierces the fibrous skeleton that insulates the atria from the ventricles and then splits into the left and right bundle branches.",
+    "college": "The only normal electrical connection through the fibrous skeleton; it then runs along the crest of the muscular septum. Damage here causes infranodal (Mobitz II or complete) block with slow, unreliable escape rhythms.",
+    "phd": "His-bundle pacing recruits the native conduction system for a narrow QRS and physiological activation; left bundle branch area pacing is an easier alternative."
+   },
+   "rbb": {
+    "name": "Right bundle branch",
+    "kind": "Conduction",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "his",
+     "moderator",
+     "rv"
+    ],
+    "ms": "The wire that carries the signal down the right side.",
+    "hs": "The right bundle branch runs down the right side of the septum and through the moderator band to the right ventricle.",
+    "college": "A thin, cord-like branch; if blocked, the RV is activated late by spread from the LV, giving a wide QRS with rSR′ in V1 and a wide S in I and V6.",
+    "phd": "Right bundle branch block is common and often benign; with left axis deviation (bifascicular block) or in Brugada-like patterns it carries more risk."
+   },
+   "lbb": {
+    "name": "Left bundle branch and fascicles",
+    "kind": "Conduction",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "his",
+     "papillary",
+     "lv",
+     "lad"
+    ],
+    "ms": "The wire that carries the signal down the left side to the big left ventricle.",
+    "hs": "The left bundle branch fans out down the left side of the septum into front and back fascicles that reach the papillary muscles and the left ventricle wall.",
+    "college": "Divides into anterior and posterior fascicles (sometimes a septal one). Left bundle branch block delays LV activation: wide QRS, broad notched R in I and V6, deep QS in V1, and dyssynchronous contraction.",
+    "phd": "LBBB-induced dyssynchrony lowers LV efficiency and can cause cardiomyopathy; cardiac resynchronisation therapy benefits patients with LBBB and QRS ≥ 150 ms most."
+   },
+   "purkinje": {
+    "name": "Purkinje fibres",
+    "kind": "Conduction",
+    "systems": [
+     "nervous",
+     "musculoskeletal"
+    ],
+    "related": [
+     "lbb",
+     "rbb"
+    ],
+    "ms": "Purkinje fibres are the fastest wires in the heart. They spread the signal everywhere in the bottom chambers in a flash, so they squeeze together, from the tip upwards.",
+    "hs": "Large, fast-conducting cells (up to 4 m/s) form a web under the inner lining of the ventricles, activating them from the apex upwards so blood is squeezed toward the valves.",
+    "college": "Wide cells with many gap junctions (Cx40) and a fast Na⁺ upstroke conduct at 2–4 m/s. Ventricular activation runs endocardium → epicardium, apex → base; the whole ventricle depolarises in ~80 ms (the QRS).",
+    "phd": "Purkinje cells have long action potentials and are prone to early and delayed afterdepolarisations, so they trigger torsades and some VF; their intrinsic rate (20–40/min) provides the last-resort escape rhythm."
+   }
+  },
+  "rhythms": {
+   "sinus": {
+    "name": "Normal sinus rhythm",
+    "ms": "Every beat starts in the SA node and follows the normal path. Each P wave is followed by a QRS.",
+    "hs": "Sinus rhythm: P before every QRS, PR interval 0.12–0.20 s, QRS under 0.12 s. The rate changes with the part of the day and the autonomic slider.",
+    "college": "Normal sinus rhythm with rate set by the balance of vagal and sympathetic tone. Notice the PR interval shorten at higher rates as sympathetic tone speeds AV conduction.",
+    "phd": "Heart rate variability, including respiratory sinus arrhythmia, reflects vagal modulation of the SA node and is reduced in heart failure, diabetes and ageing."
+   },
+   "avb1": {
+    "name": "First-degree AV block",
+    "ms": "The AV node holds the signal a bit too long, but every beat still gets through.",
+    "hs": "The PR interval is longer than 0.20 s, but every P wave is followed by a QRS. Usually harmless.",
+    "college": "Prolonged AV nodal conduction (PR > 200 ms) with 1:1 conduction. Causes: high vagal tone (athletes), drugs (β-blockers, calcium-channel blockers, digoxin), ageing of the conduction system.",
+    "phd": "Marked PR prolongation (> 300 ms) can cause ‘pseudo-pacemaker syndrome’: atrial contraction against closed AV valves and diastolic mitral regurgitation."
+   },
+   "wenck": {
+    "name": "Second-degree block, Mobitz I (Wenckebach)",
+    "ms": "The AV node gets more and more tired with each beat until it lets one signal drop, then starts over.",
+    "hs": "The PR interval gets longer each beat until one P wave isn’t followed by a QRS; then the cycle repeats. You can feel the pause as a skipped beat.",
+    "college": "Decremental AV nodal conduction: progressive PR prolongation, then a dropped QRS (here 4:3). Usually nodal and benign; common during sleep and in athletes.",
+    "phd": "The largest PR increment occurs on the second beat, so RR intervals shorten before the pause: the classic ‘group beating’. A wide QRS suggests infranodal Wenckebach, which carries more risk."
+   },
+   "mobitz2": {
+    "name": "Second-degree block, Mobitz II",
+    "ms": "Some signals are suddenly blocked without warning, so the heart misses beats.",
+    "hs": "The PR interval stays the same, but some P waves suddenly fail to conduct (here every third). This is more dangerous because it can turn into complete block.",
+    "college": "All-or-none conduction failure below the AV node (His–Purkinje), constant PR, often with a wide QRS. It usually needs a pacemaker.",
+    "phd": "Mobitz II reflects infranodal disease with an unstable escape mechanism; 2:1 block cannot be classified as type I or II from the surface ECG alone."
+   },
+   "avb3": {
+    "name": "Third-degree (complete) heart block",
+    "ms": "No signals get through. The top and bottom chambers beat on their own, out of step. The bottom ones beat very slowly.",
+    "hs": "P waves march along at the sinus rate, but none reach the ventricles. A backup pacemaker in the AV junction takes over at about 40/min. Cardiac output falls, especially in exercise.",
+    "college": "AV dissociation: atrial and ventricular rhythms are independent. A junctional escape gives a narrow QRS at 40–60/min; a ventricular escape (wide QRS, 20–40/min) is less reliable. Atrial contraction sometimes lands on a closed tricuspid valve (cannon a waves).",
+    "phd": "Escape rate cannot rise much with exercise, so stroke volume rises instead; long pauses can cause syncope (Stokes–Adams attacks). Treatment is pacing."
+   },
+   "rbbb": {
+    "name": "Right bundle branch block",
+    "ms": "The wire on the right side is broken, so the right ventricle gets the signal a little late.",
+    "hs": "The QRS becomes wide (≥ 0.12 s) because the right ventricle is activated late by spread from the left. Pumping is barely affected.",
+    "college": "Late RV activation adds a terminal component: rSR′ in V1–V2, wide S in I, aVL and V6. Septal activation is normal.",
+    "phd": "New RBBB with anterior MI implies proximal LAD occlusion (septal perforator ischaemia) and a large infarct."
+   },
+   "lbbb": {
+    "name": "Left bundle branch block",
+    "ms": "The wire on the left side is broken, so the big left ventricle gets the signal late and squeezes out of step.",
+    "hs": "The QRS is wide and the left ventricle is activated late and unevenly, so it pumps a little less well.",
+    "college": "The septum is activated right-to-left and the LV late through slow muscle-to-muscle conduction: wide QRS, broad notched R in I and V6, QS in V1, discordant ST–T. The model reduces LV efficiency for the dyssynchrony.",
+    "phd": "LBBB masks ischaemic ST changes (Sgarbossa criteria help). Dyssynchrony causes septal flash and stretches the late-activated lateral wall, wasting work."
+   },
+   "afib": {
+    "name": "Atrial fibrillation",
+    "ms": "The top chambers quiver instead of beating, so the heartbeat becomes completely irregular.",
+    "hs": "Chaotic electrical activity in the atria replaces the P waves with a wavy baseline. The AV node lets through signals at random, so the heartbeat is irregularly irregular, and the atria no longer give their extra push.",
+    "college": "Multiple re-entrant wavelets and pulmonary-vein triggers drive the atria at 350–600/min; AV nodal refractoriness filters this to an irregular ventricular rate. Loss of the atrial kick lowers stroke volume, and stasis in the left atrial appendage risks stroke.",
+    "phd": "Stroke risk is estimated with CHA₂DS₂-VA; anticoagulation cuts it by about two-thirds. Early rhythm control (EAST-AFNET 4) and catheter ablation in heart failure (CASTLE-AF) improve outcomes."
+   },
+   "saArrest": {
+    "name": "Sinus arrest with junctional escape",
+    "ms": "The main pacemaker stops. A backup pacemaker lower down takes over, but more slowly.",
+    "hs": "The SA node stops firing, so there are no P waves. After a pause, cells in the AV junction take over at about 45/min with normal-looking QRS complexes.",
+    "college": "Pacemaker hierarchy in action: when the SA node fails, the next fastest tissue (AV junction, 40–60/min) escapes. Causes include sick sinus syndrome, high vagal tone and drugs.",
+    "phd": "Sick sinus syndrome often alternates with atrial tachyarrhythmias (tachy–brady syndrome); overdrive suppression explains the long pause before escape after a fast run."
+   }
+  },
+  "occlusions": {
+   "lm": {
+    "ms": "The main trunk is blocked, so most of the left ventricle loses its blood. This is very dangerous.",
+    "hs": "Left main occlusion cuts off both the LAD and circumflex territories: most of the left ventricle stops contracting and pumping collapses.",
+    "college": "Massive anterior and lateral ischaemia: ST elevation across V1–V6, I and aVL, and in aVR; stroke volume collapses (cardiogenic shock)."
+   },
+   "ladProx": {
+    "ms": "The top of the LAD is blocked: the front wall and tip of the heart run out of oxygen.",
+    "hs": "A proximal LAD block causes a large anterior heart attack: ST elevation in V1–V4, I and aVL. The front wall stops contracting and stroke volume falls.",
+    "college": "Proximal LAD occlusion (before D1 and S1): anterior, anteroseptal, anterolateral and apical ischaemia, ST elevation V1–V4, I and aVL, reciprocal inferior depression."
+   },
+   "ladMid": {
+    "ms": "The middle of the LAD is blocked: the front wall below it runs out of oxygen.",
+    "hs": "A mid-LAD block causes ST elevation in V2–V4 and stops part of the front wall and the tip of the heart.",
+    "college": "Mid-LAD occlusion spares the first diagonal and septal branches: ST elevation V2–V4, less lateral involvement."
+   },
+   "d1": {
+    "ms": "A side branch is blocked: a small patch on the front-left side runs short of oxygen.",
+    "hs": "A diagonal branch block affects the anterolateral wall: ST elevation in I, aVL and V2.",
+    "college": "Isolated D1 occlusion: high lateral ST elevation (I, aVL) with V2, reciprocal ST depression in III."
+   },
+   "lcx": {
+    "ms": "The circumflex is blocked: the side wall of the heart runs out of oxygen. It can be hard to see on the ECG.",
+    "hs": "A circumflex block affects the side (lateral) wall. ST elevation in I, aVL, V5–V6 may be small; ST depression in V1–V3 is the mirror image of the back wall.",
+    "college": "LCx occlusion: lateral ST elevation, often subtle, with posterior ST depression in V1–V3. In a left-dominant heart the inferior wall is included."
+   },
+   "om": {
+    "ms": "A branch on the left side is blocked: a small part of the side wall runs short of oxygen.",
+    "hs": "An obtuse marginal block affects the lateral wall: small ST elevation in V5–V6.",
+    "college": "Lateral ischaemia with modest ST elevation in V5–V6, I."
+   },
+   "rcaProx": {
+    "ms": "The RCA is blocked near its start: the bottom of the heart, the right ventricle and the pacemaker lose blood. The heart slows down.",
+    "hs": "A proximal RCA block causes an inferior heart attack (ST elevation in II, III and aVF), can infarct the right ventricle, and can slow the heart because the SA and AV nodes lose their supply.",
+    "college": "Proximal RCA occlusion: inferior STEMI (III > II), right ventricular involvement (ST elevation V1/V4R), sinus bradycardia (SA nodal artery) and AV block (AV nodal artery, if right-dominant)."
+   },
+   "rcaDist": {
+    "ms": "The far end of the RCA is blocked: the bottom wall of the heart runs short of oxygen.",
+    "hs": "A distal RCA block causes ST elevation in II, III and aVF, and may slow conduction through the AV node.",
+    "college": "Distal RCA (after the RV branches): inferior and inferolateral ischaemia with reciprocal change in I and aVL; the AV nodal artery is at risk in right-dominant hearts."
+   },
+   "pda": {
+    "ms": "The artery under the heart is blocked: the bottom of the septum runs short of oxygen.",
+    "hs": "A PDA block affects the inferior septum and wall: ST elevation in II, III and aVF.",
+    "college": "Inferoseptal ischaemia; the posteromedial papillary muscle is at risk of rupture."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "The heart is the engine of the circulatory system. It pumps blood through two loops: one to the lungs and back, and one to the whole body and back.",
+    "hs": "The heart drives two circuits in series, pulmonary and systemic, so its two sides must pump exactly the same amount over time. Arteries store and smooth each beat; veins hold about two-thirds of the blood and return it.",
+    "college": "Cardiac output is set where the cardiac function curve meets the venous return curve (Guyton). Baroreflexes adjust heart rate, contractility and vascular tone beat by beat to hold mean arterial pressure near 90 mmHg.",
+    "phd": "Series coupling means a transient imbalance between RV and LV output shifts blood between circuits: a few beats of LV failure can move hundreds of millilitres into the lungs. Mean systemic filling pressure (~7 mmHg) drives venous return."
+   },
+   "nervous": {
+    "ms": "Your brain can speed up or slow down your heart through nerves, like a car’s accelerator and brake.",
+    "hs": "Sympathetic nerves speed the heart and make it squeeze harder; the vagus nerve slows it. Pressure sensors in the aorta and neck tell the brainstem how hard to press each pedal.",
+    "college": "The medullary cardiovascular centres integrate baroreceptor, chemoreceptor and cortical input. Vagal (M2) effects are fast and dominate at rest; sympathetic (β1) effects take seconds and dominate in exercise. Cardiac sensory nerves carry ischaemic pain referred to the chest, arm and jaw.",
+    "phd": "Intrinsic cardiac ganglionated plexi form a ‘little brain’ on the heart that modulates SA and AV nodal function and atrial electrophysiology; their ablation is studied as an AF treatment. Heart rate variability indexes vagal tone."
+   },
+   "endocrine": {
+    "ms": "Hormones like adrenaline make your heart race. The heart even makes its own hormone.",
+    "hs": "Adrenaline and thyroid hormone speed the heart and strengthen its beat. When the atria are stretched by too much blood, the heart releases natriuretic peptides that tell the kidneys to get rid of salt and water.",
+    "college": "Catecholamines act via β1-receptors (cAMP, PKA). Thyroid hormone up-regulates β1-receptors, SERCA2a and α-myosin. The heart secretes ANP (atria) and BNP (ventricles); angiotensin II and aldosterone drive hypertrophy and fibrosis.",
+    "phd": "NT-proBNP is a key diagnostic and prognostic marker in heart failure; neprilysin inhibition (sacubitril) boosts natriuretic peptides and reduces mortality. Blocking the RAAS (ACE inhibitors, mineralocorticoid antagonists) is foundational therapy."
+   },
+   "respiratory": {
+    "ms": "The right side of the heart sends blood to the lungs to pick up oxygen, and the left side gets it back. Breathing even changes your heart rate a little.",
+    "hs": "Every drop of blood passes through the lungs between the right and left sides of the heart. Breathing in speeds the heart slightly and breathing out slows it (respiratory sinus arrhythmia), and breathing in sucks blood back into the chest.",
+    "college": "The pulmonary circuit receives the whole cardiac output. Inspiration lowers intrathoracic pressure, raising venous return to the right heart and transiently lowering LV stroke volume (the normal small fall in systolic pressure).",
+    "phd": "Exaggerated inspiratory fall in systolic pressure (pulsus paradoxus > 10 mmHg) signals tamponade or severe asthma. Positive-pressure ventilation reverses these interactions, which is the basis of pulse-pressure-variation tests of fluid responsiveness."
+   },
+   "digestive": {
+    "ms": "After you eat, the heart sends extra blood to your stomach and gut so they can digest and soak up food.",
+    "hs": "About a quarter of the resting cardiac output goes to the gut and liver, and this rises after a meal. In the run, blood is diverted away from the gut to the muscles.",
+    "college": "Splanchnic blood flow (~1.5 L/min at rest) rises after meals and falls by up to 80% in hard exercise. The splanchnic veins are also a blood reservoir that sympathetic constriction can mobilise.",
+    "phd": "Splanchnic venous capacitance mobilisation can add ~500 mL to the effective circulating volume; failure of this mechanism contributes to orthostatic and postprandial hypotension. Gut-microbial TMAO is linked to atherosclerosis."
+   },
+   "urinary": {
+    "ms": "The kidneys clean your blood, and they need a strong heartbeat to do it. In return they control how much water is in your blood.",
+    "hs": "The kidneys get about 20% of cardiac output. They control blood volume, and so how much the heart fills, by keeping or getting rid of salt and water. The heart’s natriuretic peptides ask them to lose salt.",
+    "college": "Renal perfusion drives GFR; falling pressure triggers renin release, angiotensin II and aldosterone (salt retention, vasoconstriction). This raises preload and afterload, the RAAS loop that is over-activated in heart failure.",
+    "phd": "Cardiorenal syndrome: venous congestion (raised renal venous pressure) worsens GFR as much as low output does. SGLT2 inhibitors improve heart failure outcomes partly through natriuresis and haemodynamic effects on the kidney."
+   },
+   "immune": {
+    "ms": "White blood cells fight germs, and they also help the heart heal after an injury. But inflammation can hurt arteries too.",
+    "hs": "The immune system clears dead cells and forms a scar after a heart attack. Long-term inflammation in artery walls helps build the fatty plaques that block coronary arteries. Lymph vessels drain fluid from the heart wall.",
+    "college": "Atherosclerosis is a chronic inflammatory disease: LDL in the intima recruits monocytes that become foam cells. After MI, neutrophils then macrophages clear necrotic tissue before fibroblasts lay down scar. Infections can inflame the heart (myocarditis, endocarditis, rheumatic fever).",
+    "phd": "CANTOS showed that blocking IL-1β reduces cardiovascular events independently of LDL, and low-dose colchicine (COLCOT, LoDoCo2) does too. Clonal haematopoiesis (CHIP) raises coronary risk via inflammatory macrophages."
+   },
+   "musculoskeletal": {
+    "ms": "Heart muscle is one of three kinds of muscle. When your leg muscles squeeze, they also help push blood back up to your heart.",
+    "hs": "Cardiac muscle is striated like skeletal muscle but is involuntary and never tires. During the run, the ‘muscle pump’ of the legs squeezes veins and drives blood back to the heart, helping raise stroke volume. Bone marrow makes the red cells the heart pumps.",
+    "college": "Skeletal-muscle contraction plus venous valves form the muscle pump, which raises venous return in exercise. Exercise training enlarges the LV (athlete’s heart) and raises stroke volume; muscle metaboreflexes raise blood pressure during sustained effort.",
+    "phd": "The exercise pressor reflex (group III/IV muscle afferents) raises sympathetic outflow in proportion to metabolite build-up; it is exaggerated in heart failure and contributes to exercise intolerance."
+   },
+   "integumentary": {
+    "ms": "When you get hot, your heart pumps more blood to your skin so the heat can escape. That’s why you go red when you run.",
+    "hs": "Skin blood flow can rise from a few hundred millilitres to several litres a minute to shed heat, so the heart must pump extra to supply both skin and muscles in a hot run. Pale or blue skin can be a sign the heart isn’t pumping enough.",
+    "college": "Thermoregulatory skin vasodilation competes with muscle for cardiac output; with dehydration, falling central blood volume causes ‘cardiovascular drift’ (rising HR, falling SV). Capillary refill time and skin mottling are bedside signs of perfusion.",
+    "phd": "Active cutaneous vasodilation (sympathetic cholinergic, with NO and VIP) can direct up to 6–8 L/min to the skin in severe heat stress, a major load in heat stroke and for patients with heart failure during heat waves."
+   },
+   "reproductive": {
+    "ms": "When a woman is pregnant, her heart works much harder to feed the growing baby. The baby’s heart is wired differently before birth.",
+    "hs": "In pregnancy blood volume rises by about 40% and cardiac output by 30–50%. Before birth the baby’s lungs are bypassed by a hole between the atria (foramen ovale) and a duct to the aorta (ductus arteriosus), which close at birth.",
+    "college": "Pregnancy raises plasma volume, heart rate and stroke volume and lowers systemic vascular resistance; aortocaval compression in late pregnancy can lower venous return when lying flat. Oestrogen is cardioprotective before menopause.",
+    "phd": "Peripartum cardiomyopathy is linked to a cleaved 16-kDa prolactin fragment and is treated with bromocriptine in trials. A patent foramen ovale persists in ~25% of adults and enables paradoxical embolism."
+   }
+  },
+  "sounds": {
+   "intro": {
+    "ms": "Press Listen and put the stethoscope on the chest. Each beat goes “lub-dub”: lub is the valves between the atria and ventricles shutting, dub is the valves out of the heart shutting. A sick valve adds a whooshing sound, a murmur.",
+    "hs": "The sounds come from the model above. S1 (“lub”) is the mitral and tricuspid valves shutting at the start of systole, S2 (“dub”) the aortic and pulmonary valves shutting at its end. Breathe in and S2 splits in two. A narrowed or leaking valve makes the blood swirl, and you hear it as a murmur.",
+    "college": "Each sound is triggered by the model's valve events: S1 at mitral closure, A2 at aortic closure, P2 timed from activation and split by respiration, S3 and S4 from filling, and murmurs from the flow and pressure lost across a diseased valve. Change the site, the chest piece, the valve or the rhythm and listen to how the timing and loudness change.",
+    "phd": "A phonocardiogram synthesised from the lumped model: transients at valve events (S1 scaled by the mitral flow just before closure, A2 by aortic pressure), P2 placed by the reference ejection time plus a respiratory split, and murmur intensity taken as √(Q·ΔP) through the lesion. It shows timing and relative loudness. It is not an acoustic model of the chest wall."
+   },
+   "listenNote": {
+    "ms": "The sounds are made by your browser, not recorded. Turn the volume down first, and use headphones: small speakers can't play the lowest notes.",
+    "college": "Synthesised with Web Audio and not calibrated. Heart sounds are mostly below 200 Hz, so laptop and phone speakers lose much of S3, S4 and the mitral rumble; headphones help. At ¼ or ⅒ speed the sounds come further apart but keep their pitch."
+   },
+   "hearLabel": "What you hear:",
+   "louder": "It is loudest at the {site}.",
+   "grades": {
+    "mild": "Mild",
+    "moderate": "Moderate",
+    "severe": "Severe"
+   },
+   "sites": {
+    "aortic": {
+     "name": "Aortic area",
+     "short": "Aortic",
+     "ms": "Right of the top of the breastbone. Here the second sound (dub) is loudest.",
+     "college": "2nd right intercostal space at the sternal edge: A2 and aortic stenosis are loudest here, and the murmur carries up into the carotids."
+    },
+    "pulmonic": {
+     "name": "Pulmonary area",
+     "short": "Pulmonary",
+     "ms": "Left of the top of the breastbone. This is where you hear the second sound split in two when breathing in.",
+     "college": "2nd left intercostal space: P2 is heard almost only here, so this is where to judge the splitting of S2."
+    },
+    "tricuspid": {
+     "name": "Lower left sternal edge",
+     "short": "Sternal edge",
+     "ms": "Low down at the left edge of the breastbone. The leaking aortic valve's murmur is clearest here.",
+     "college": "4th–5th left intercostal space at the sternal edge (the tricuspid area): aortic regurgitation is often clearest here or one space higher, best with the patient sitting forward and breathing out."
+    },
+    "mitral": {
+     "name": "Apex",
+     "short": "Apex",
+     "ms": "Under the left nipple, where the tip of the heart taps the chest wall. The first sound (lub) is loudest here.",
+     "college": "5th intercostal space in the mid-clavicular line: S1, S3, S4, mitral regurgitation (spreading to the armpit) and the mitral rumble, best with the bell and the patient lying on the left side."
+    }
+   },
+   "valves": {
+    "none": {
+     "name": "Healthy",
+     "ms": "Healthy valves shut cleanly and silently let blood through. All you hear is lub-dub. When you breathe in, the dub splits into two clicks very close together.",
+     "hs": "S1 is the mitral and tricuspid valves closing, S2 the aortic (A2) and pulmonary (P2) valves. Breathing in draws more blood into the right heart and the lungs hold on to it, so the right ventricle ejects a little longer and P2 comes later: the split widens to about 30–50 ms on the in-breath and nearly closes on the out-breath.",
+     "college": "Physiological splitting: inspiration raises right-sided return and pulmonary capacitance (longer 'hangout'), delaying P2, and slightly shortens LV ejection. Try the rhythms in the conduction section: right bundle branch block delays P2 (a wide split that still moves with breathing), left bundle branch block delays A2 (reversed splitting, widest on breathing out), a long PR interval softens S1, and atrial fibrillation or complete heart block make S1 vary from beat to beat.",
+     "phd": "S1 loudness here follows mitral flow just before closure, a proxy for how far apart the leaflets are when the ventricle starts to contract: a short PR interval or high flow (mitral stenosis, exercise) gives a loud S1 and a long PR a soft one. P2 is placed by the healthy reference's ejection time, so anything that prolongs LV ejection (aortic stenosis, LBBB) narrows or reverses the split.",
+     "hear": {
+      "ms": "Lub-dub, lub-dub. At the pulmonary area the dub splits on each in-breath.",
+      "college": "Normal S1 and S2 with physiological splitting at the pulmonary area; in the run, a faint S3 can be normal in the young."
+     }
+    },
+    "as": {
+     "name": "Aortic stenosis",
+     "ms": "The aortic valve has gone stiff and narrow, often from calcium in older people. The ventricle has to squeeze much harder to push blood through the small gap, and its wall grows thick.",
+     "hs": "The narrowed valve makes the ventricle build a much higher pressure than the aorta (the gap between the red and grey traces in the Wiggers diagram is the gradient). The blood jets through fast and turbulent. The thickened wall is stiff, so the atrium has to push harder at the end of filling (S4). Severe disease gives chest pain, fainting and breathlessness on effort.",
+     "college": "Severe: valve area < 1.0 cm², mean gradient ≥ 40 mmHg, peak jet ≥ 4 m/s. The murmur is ejection systolic, crescendo–decrescendo, harsh, loudest at the aortic area and radiating to the carotids; it peaks later as the stenosis worsens. A2 fades as the valve stops moving, and the longer ejection narrows or reverses the S2 split. Concentric hypertrophy stiffens the ventricle (S4). Try the run: the gradient soars and the lungs back up.",
+     "phd": "Gradient here follows ΔP = 4v² through the orifice, so it rises with the square of flow: low-flow, low-gradient severe stenosis (low stroke volume) can hide a tight valve. Hypertrophy is a fixed rule (stiffer EDPVR, higher Emax); there is no fibrosis, coronary flow reserve loss or afterload mismatch, and LV pressure saturates near 300 mmHg.",
+     "hear": {
+      "ms": "A harsh whoosh between lub and dub, rising and falling like a diamond, loudest at the top right of the breastbone.",
+      "college": "Ejection systolic crescendo–decrescendo murmur at the aortic area, soft A2, narrow or reversed split, S4 at the apex with the bell."
+     }
+    },
+    "ar": {
+     "name": "Aortic regurgitation",
+     "ms": "The aortic valve doesn't shut properly, so after each beat some blood falls back into the heart. The heart grows bigger to pump the extra blood again.",
+     "hs": "Blood leaks back from the aorta into the ventricle all through diastole, so the pressure in the arteries falls low before the next beat. To keep enough blood going forward, the ventricle grows and pumps out a big stroke volume: a wide pulse pressure, with high systolic and low diastolic pressure. Watch the aortic trace sink between beats.",
+     "college": "Severe: effective regurgitant orifice ≥ 0.3 cm², regurgitant volume ≥ 60 mL, fraction ≥ 50%. The murmur is early diastolic, decrescendo and high-pitched (blowing), heard best with the diaphragm at the left sternal edge with the patient sitting forward in held expiration. Eccentric hypertrophy dilates the ventricle. The big stroke volume can add an ejection flow murmur.",
+     "phd": "The leak follows the aorta–LV gradient, so the murmur fades as the pressures equalise (decrescendo); in acute severe AR, with no time to dilate, LV diastolic pressure rises to meet the aorta and the murmur shortens. The Austin Flint rumble (the jet hitting the anterior mitral leaflet) and the peripheral signs are not modelled.",
+     "hear": {
+      "ms": "A soft, high, blowing sound straight after the dub, fading away, clearest low down at the left edge of the breastbone.",
+      "college": "Early diastolic decrescendo blowing murmur at the left sternal edge, with the diaphragm; wide pulse pressure."
+     }
+    },
+    "ms": {
+     "name": "Mitral stenosis",
+     "ms": "The mitral valve has become narrow, almost always after rheumatic fever. Blood struggles to get from the atrium into the ventricle, so it backs up into the lungs.",
+     "hs": "The atrium needs a high pressure to push blood through the narrow valve, and that pressure backs up into the lungs (look at the mean LA pressure). Filling takes longer, so a fast heart in the run fills it even less: breathlessness on effort. The stiff valve snaps open (the opening snap) and then blood rumbles through it.",
+     "college": "Severe: area ≤ 1.5 cm² (very severe ≤ 1.0), mean gradient usually > 10 mmHg at a normal heart rate. Loud S1 (the valve is held wide open until the ventricle slams it), an opening snap after A2 that comes sooner the tighter the valve (higher LA pressure), then a low-pitched mid-diastolic rumble at the apex, best with the bell with the patient on the left side, with presystolic accentuation from the atrial kick that is lost in atrial fibrillation.",
+     "phd": "The gradient scales with the square of flow and with diastolic time, which is why tachycardia (exercise, AF, pregnancy) decompensates mitral stenosis. The LA dilates (a fixed compliance rule) but here does not fibrillate unless you choose AF; pulmonary venous pressure rises until forward output nears the healthy heart's, up to a ceiling.",
+     "hear": {
+      "ms": "A loud lub, a dub then a click, and a low rumble before the next lub, at the apex with the bell.",
+      "college": "Loud S1, opening snap after S2, mid-diastolic rumble with presystolic accentuation at the apex (bell, left lateral)."
+     }
+    },
+    "mr": {
+     "name": "Mitral regurgitation",
+     "ms": "The mitral valve leaks, so each time the ventricle squeezes, some blood squirts backwards into the atrium as well as forwards into the aorta.",
+     "hs": "Part of each beat leaks back into the atrium, so the ventricle has to pump more in total to keep enough going forward. It grows bigger and the ejection fraction looks high, even though less goes forward. The leak runs the whole of systole because the ventricle's pressure is far above the atrium's from the moment it squeezes.",
+     "college": "Severe: effective regurgitant orifice ≥ 0.4 cm², regurgitant volume ≥ 60 mL, fraction ≥ 50%. Pansystolic (holosystolic) blowing murmur at the apex, radiating to the axilla, with a soft S1. A2 comes early as the ventricle empties two ways, widening the S2 split. A big volume of blood rushes back in early diastole and gives an S3. EF stays high until the ventricle fails.",
+     "phd": "The regurgitant flow follows the LV–LA gradient, which is large from mitral closure to aortic closure, so the murmur is plateau-shaped and runs through both isovolumic periods. The atrium here dilates (a fixed rule), so the v wave is modest, as in chronic MR; acute MR into a small, stiff atrium (papillary muscle rupture) is not modelled.",
+     "hear": {
+      "ms": "A steady blowing whoosh filling the whole gap between lub and dub, loudest at the apex.",
+      "college": "Pansystolic murmur at the apex radiating to the axilla, soft S1, wide split S2, S3."
+     }
+    }
+   }
+  },
+  "pulse": {
+   "roNote": {
+    "ms": "The oximeter here only listens to the heart and arteries; the oxygen number assumes healthy lungs.",
+    "college": "SpO₂ is fixed near normal on this page because the heart model has no lungs; see the lungs page for gas exchange. Stiffness index uses a height of 1.75 m. Reflection index is the diastolic peak (or inflection) as a share of the systolic peak.",
+    "phd": "SpO₂ is fixed because this page has no gas-exchange model. Stiffness index = height (1.75 m) / ΔT; reflection index = b/a height ratio; both are measured on the simulated waveform each beat, so they inherit the model's simplifications (a single lumped reflection site, set timing)."
+   },
+   "intro": {
+    "ms": "The wiggly line on a pulse oximeter isn’t just a beat counter. Its shape tells you about the heart, the arteries and the small blood vessels in your finger. Here is what each part means.",
+    "hs": "The pleth curve is a record of how much blood is in your fingertip from moment to moment. Its parts come from different places: the push of the heart, the echo of the pulse from the lower body, and the tone of the small vessels in the skin.",
+    "college": "The fingertip photoplethysmogram (PPG, ‘pleth’) is a volume pulse. Its shape is the forward wave from left-ventricular ejection, transmitted and smoothed along the arm, plus waves reflected from the lower body and from the arm’s own branch points, filtered by the compliance of the small vessels. Each feature below has been linked, more or less firmly, to a part of the circulation.",
+    "phd": "Pulse-wave analysis of the PPG borrows the vocabulary of central pressure analysis (forward and reflected waves), but the PPG is a volume signal from a compliant, sympathetically controlled vascular bed, so its features mix arterial stiffness, wave reflection and local vasomotor tone. The wave-separation view used here is a teaching model; reservoir–wave and transmission-line models explain the same shapes differently."
+   },
+   "features": [
+    {
+     "name": "What the oximeter actually measures",
+     "ms": "The clip shines red and infrared light through your finger. Each heartbeat pushes a little extra blood in, so a little less light gets through. That flicker, turned upside down, is the pulse curve.",
+     "hs": "Oxygen-rich and oxygen-poor haemoglobin absorb red and infrared light differently. Comparing the pulsing part of the signal at the two colours gives SpO₂; the pulsing infrared signal, flipped so more blood points up, is the pleth.",
+     "college": "PPG measures the change in tissue blood volume, mostly in small arteries, arterioles and arteriovenous anastomoses. SpO₂ comes from the ‘ratio of ratios’, R = (AC/DC)red ÷ (AC/DC)infrared, read off an empirical calibration curve. Because it is volume rather than pressure, the pleth is smoother and later than an arterial-line trace.",
+     "phd": "Clinical monitors band-pass filter and auto-scale the pleth, so its height on screen means little and its shape can be distorted; shape analysis needs research-grade PPG with flat filters. Probe contact pressure changes transmural pressure and with it the shape, and venous and non-pulsatile tissue signals add to the light path."
+    },
+    {
+     "name": "Foot, upstroke and crest time",
+     "ms": "The curve starts to climb when the pulse reaches your finger. In healthy young people it climbs fast.",
+     "hs": "The foot is the moment the pulse wave arrives. The steep climb that follows is blood surging in during the heart’s squeeze. The time from foot to peak (crest time) is about 0.1–0.2 s and gets longer when the arteries are stiff or narrowed.",
+     "college": "The upstroke (anacrotic limb) follows left-ventricular ejection, low-pass filtered by the arterial tree. Crest time lengthens with arterial stiffness, because the late reflected wave builds the peak, and with an upstream stenosis, which slows filling. It is one of the better single PPG features for classifying high versus low pulse wave velocity (Alty et al., 2007).",
+     "phd": "Maximal upslope correlates loosely with dP/dt and contractility but is dominated by local compliance and filtering. Foot detection (intersecting tangents, or the peak of the second derivative) sets every timing feature, so its method matters more than is often reported."
+    },
+    {
+     "name": "Systolic peak",
+     "ms": "The top of the first bump is the main push of blood from the heart.",
+     "hs": "The systolic peak is mainly the forward wave: blood ejected by the left ventricle, carried down the arm. Its height (compared with the steady background) is the perfusion index.",
+     "college": "The first (systolic) peak is formed mainly by the forward pressure wave transmitted from the aortic root along the subclavian and brachial arteries. In young people it is the highest point; with stiffening, the merged reflected wave can make a later, higher peak.",
+     "phd": "The PPG systolic peak corresponds roughly to the brachial–radial pressure peak, which in the young is amplified relative to central pressure. PPG-derived estimates of central augmentation index assume this transfer is stable, which it is not across vasomotor states."
+    },
+    {
+     "name": "Dicrotic notch",
+     "ms": "The little dip after the first bump happens around the time the aortic valve snaps shut.",
+     "hs": "The dicrotic notch is the dip between the two humps. It roughly marks the end of the heart’s squeeze, when the aortic valve closes, smoothed and delayed by the time it reaches the finger. It fades as arteries stiffen.",
+     "college": "In the aorta the incisura is a sharp dip at valve closure; at the finger the notch is softened and shaped by the timing of the reflected wave. Dawber graded it from class 1 (a distinct notch) to class 4 (no notch) and found the higher classes more often in people with coronary heart disease (Dawber et al., 1973).",
+     "phd": "The PPG notch is not a direct marker of aortic valve closure: it is a trough between forward and reflected components, so its timing shifts with reflection timing and vasomotor tone. Ejection-time estimates from it are biased compared with central recordings."
+    },
+    {
+     "name": "Diastolic peak: the reflected wave",
+     "ms": "The second, smaller bump is an echo. The pulse bounces back from where the big arteries split in your belly and legs.",
+     "hs": "Part of each pulse reflects from places where arteries branch and narrow, mostly in the lower body, and comes back up. In stretchy arteries the echo arrives late, after the heart has stopped squeezing, so you see a second hump.",
+     "college": "The diastolic peak is attributed mainly to the wave reflected from the lower body (aortic bifurcation and lower-limb resistance vessels), returning up the aorta and down the arm. Its delay after the systolic peak, ΔT, falls as aortic pulse wave velocity rises.",
+     "phd": "Millasseau et al. (2002) showed ΔT scales with body height and correlates with carotid–femoral PWV (r ≈ 0.65); the interpretation as a single discrete reflection is debated, since distributed reflections and the Windkessel reservoir produce similar shapes."
+    },
+    {
+     "name": "Stiffness index (SI)",
+     "ms": "Stiff arteries make the echo come back sooner. Dividing your height by that delay gives a rough speed of the pulse: faster means stiffer.",
+     "hs": "SI = height ÷ ΔT. It is roughly the speed of the pulse wave along the aorta: around 5–7 m/s in healthy young adults and 10 m/s or more in people with stiff arteries.",
+     "college": "SI (m/s) = body height ÷ time between systolic and diastolic peaks (or inflection). It rises with age and with cardiovascular risk factors and correlates moderately with carotid–femoral PWV, the reference measure of aortic stiffness. It is a screening and research index, not a validated replacement.",
+     "phd": "Path length is assumed proportional to height, ΔT detection fails when the diastolic peak is absent (common in older and stiffer subjects, exactly where SI matters most), and vasomotor tone shifts the inflection point. Agreement with cfPWV at the individual level is limited."
+    },
+    {
+     "name": "Reflection index (RI)",
+     "ms": "How big the echo is compared with the main bump. Tight small vessels make a bigger echo.",
+     "hs": "RI is the height of the diastolic hump as a percentage of the systolic peak. It goes up when small arteries tighten and down when they relax.",
+     "college": "RI (b/a × 100%) reflects mainly the tone of small arteries rather than large-artery stiffness: it falls after nitroglycerin and rises with vasoconstrictors (Millasseau et al., 2000). It has been used to study endothelial function by giving salbutamol and nitroglycerin.",
+     "phd": "Because RI depends on vasomotor tone, room temperature, posture and time since the last meal must be controlled; even then its reproducibility is modest. The PPG ‘reflection’ amplitude may partly reflect microvascular compliance rather than reflected pressure."
+    },
+    {
+     "name": "Pulse transit time (PTT)",
+     "ms": "The time from the heart’s electrical spark (the ECG spike) to the pulse arriving at your finger. Stiff, hard arteries carry it faster.",
+     "hs": "PTT is the delay between the ECG R wave and the foot of the pleth, about 200–300 ms. It includes the time the ventricle takes to build up pressure and the time the wave takes to travel to the finger. It gets shorter when blood pressure rises or arteries stiffen.",
+     "college": "ECG-to-PPG transit time = pre-ejection period + arterial transit time. Because PWV rises with distending pressure, PTT falls as blood pressure rises, which is the basis of cuffless blood-pressure devices. The pre-ejection period varies with contractility and loading, which blurs the link.",
+     "phd": "Cuffless BP from PTT or pulse arrival time needs per-person calibration that drifts within hours to days, and it tracks vasomotor changes poorly; current standards (ISO 81060-3, IEEE 1708) set validation requirements few devices meet. Sudden PTT lengthening during sleep is used as a marker of arousals."
+    },
+    {
+     "name": "Amplitude and perfusion index (PI)",
+     "ms": "The height of each bump shows how much blood surges into the fingertip. Warm fingers give big bumps; cold or squeezed fingers give tiny ones.",
+     "hs": "PI is the pulsing part of the signal as a percentage of the steady part. It mostly shows how open the small vessels in the skin are, and only partly how strong the heartbeat is.",
+     "college": "PI = AC/DC × 100% (infrared). It ranges widely between people, from under 0.5% to over 10%, and depends far more on sympathetic skin vasomotor tone than on stroke volume. A sudden fall suggests vasoconstriction (cold, pain, hypovolaemia); a rise follows vasodilation and successful regional nerve blocks.",
+     "phd": "A low PI is the main cause of SpO₂ dropout and error, and of the false readings that occur with motion. PI has some prognostic value in critical illness (low PI after resuscitation is linked to poor outcome), but its between-person variability limits absolute thresholds."
+    },
+    {
+     "name": "Beat-to-beat changes",
+     "ms": "The bumps may get a bit bigger and smaller as you breathe. Big swings, or bumps of random sizes, can be a sign of trouble.",
+     "hs": "Breathing changes the pressure in the chest and so the filling of the heart, making the pulse swell and shrink slightly. Large swings suggest low blood volume. Random heights and gaps suggest atrial fibrillation; in that rhythm some weak beats don’t reach the finger at all.",
+     "college": "Respiratory variation of pleth amplitude (ΔPOP, or the pleth variability index) above about 13–15% predicts fluid responsiveness in mechanically ventilated patients with regular rhythm (Cannesson et al., 2007). Pulsus paradoxus (tamponade, severe asthma) is an exaggerated fall on inspiration; pulsus alternans (alternating strong and weak beats) signals severe left-ventricular failure.",
+     "phd": "PVI is unreliable with spontaneous breathing, low tidal volumes, arrhythmias, an open chest or a raised intra-abdominal pressure, and is confounded by changes in vasomotor tone. In atrial fibrillation, short RR intervals yield small or absent pulses (a pulse deficit), so the oximeter’s pulse rate can read well below the ECG heart rate."
+    },
+    {
+     "name": "Second derivative (APG)",
+     "ms": "Scientists also look at how fast the curve’s slope changes. That gives a pattern of up-and-down waves that changes with age.",
+     "hs": "Taking the ‘acceleration’ of the pleth (its second derivative) brings out five waves, called a to e. Their pattern changes steadily with age and with stiff arteries.",
+     "college": "The acceleration plethysmogram has four waves in systole (a and b early, c and d late) and an e wave in early diastole. The b/a ratio rises (becomes less negative) and d/a falls with age; Takazawa et al. (1998) combined them as an ‘ageing index’, (b − c − d − e)/a, that tracks age and arterial stiffness.",
+     "phd": "Second-derivative indices are very sensitive to noise and to the device’s filtering, so values from different devices aren’t comparable. Machine-learning models on raw PPG now estimate ‘vascular age’ and detect atrial fibrillation from smartwatches, the latter well enough for regulatory clearance."
+    }
+   ],
+   "diseaseIntro": {
+    "ms": "These sketches show how some illnesses change the pulse curve. The ones marked ‘try it’ can be switched on in the simulation above.",
+    "hs": "Each sketch shows a few seconds of pleth on the same scale. Those marked ‘try it’ you can set above with the artery buttons or the rhythm buttons in the conduction section.",
+    "college": "Stylised waveforms on a common scale (healthy peak = 1). ‘Try it’ marks the ones the simulation produces from its own heart and artery model; the others are drawn from the literature.",
+    "phd": "Stylised waveforms on a common scale. Where marked ‘try it’, the simulation generates them from the lumped heart model and the reflection/filter model of the arm; the others are sketched from published recordings."
+   },
+   "diseases": [
+    {
+     "id": "healthy",
+     "name": "Healthy young adult",
+     "sim": "young",
+     "ms": "A sharp first bump, a clear dip, then a smaller second bump.",
+     "college": "Fast upstroke, distinct dicrotic notch (Dawber class 1), clear diastolic peak about 0.3 s after the systolic one: SI ≈ 6 m/s."
+    },
+    {
+     "id": "athero",
+     "name": "Widespread atherosclerosis",
+     "sim": "athero",
+     "ms": "Stiff, hardened arteries: one pointed, triangular hill, no dip and no second bump.",
+     "hs": "Stiff arteries bring the echo back during the squeeze, so the two humps merge into one late, triangular peak with no notch and a straight slope down. The pulse also arrives at the finger sooner.",
+     "college": "Arterial stiffening, which accompanies diffuse atherosclerosis, hypertension, diabetes and chronic kidney disease, raises PWV: the reflected wave merges into late systole, the notch and diastolic peak vanish (Dawber class 4), crest time lengthens, SI rises above 10 m/s and PTT shortens. Dillon and Hertzman described this triangular, notchless finger pulse in arteriosclerosis and hypertension in 1941.",
+     "phd": "These changes mark stiffness (arteriosclerosis) more than plaque itself; the two usually travel together, and ageing alone does much the same. Prospective data link loss of the notch and a high SI with cardiovascular events, but the predictive gain over standard risk factors is small, and PPG has no place in diagnosing coronary disease."
+    },
+    {
+     "id": "stenosis",
+     "name": "Narrowed artery before the probe",
+     "sim": "stenosis",
+     "ms": "A blocked-up artery on the way to the finger or toe: the bump is small, late and rounded.",
+     "hs": "A narrowing upstream (subclavian artery for a finger, leg arteries for a toe) damps the pulse: smaller, later, slower to rise and rounded, with no notch. The difference between left and right is the giveaway.",
+     "college": "A significant stenosis acts as a low-pass filter: lower amplitude, longer rise time and transit time, a rounded monophasic shape. Comparing toe or finger PPGs side to side detects peripheral arterial disease with useful accuracy (Allen et al., 2008), but the ankle–brachial index and duplex ultrasound remain the standard tests."
+    },
+    {
+     "id": "as",
+     "name": "Aortic stenosis",
+     "ms": "A tight aortic valve lets blood out slowly: a small, slow, late bump.",
+     "college": "Pulsus parvus et tardus: low amplitude and a slow upstroke with a delayed peak, because ejection through the narrowed valve is prolonged. At the finger the effect is muted, since the arm’s filtering already slows the upstroke.",
+     "phd": "Upstroke time and ejection duration from PPG correlate with valve gradient in small series, but heart rate, LV function and coexisting stiffness confound them; echocardiography is the test."
+    },
+    {
+     "id": "ar",
+     "name": "Aortic regurgitation",
+     "ms": "A leaky aortic valve: big, bounding beats that rise and fall very fast.",
+     "college": "A large stroke volume and diastolic backflow into the ventricle give a tall, steep upstroke and a rapid collapse (the ‘water-hammer’ pulse), sometimes with two systolic peaks (pulsus bisferiens). The diastolic part sinks toward the baseline."
+    },
+    {
+     "id": "alternans",
+     "name": "Severe heart failure",
+     "ms": "A weak heart: small bumps, and sometimes every other beat is weaker.",
+     "college": "Low stroke volume and intense vasoconstriction give a small, damped pleth. Pulsus alternans, alternate strong and weak beats in a regular rhythm, reflects alternating calcium cycling in failing myocytes and is a sign of severe left-ventricular dysfunction."
+    },
+    {
+     "id": "hypo",
+     "name": "Low blood volume on a ventilator",
+     "ms": "Not enough blood: the bumps swell and shrink a lot with each breath.",
+     "college": "In ventilated patients with hypovolaemia, each breath lowers venous return and stroke volume, so the pleth amplitude swings in time with ventilation. A swing (ΔPOP or PVI) above about 13–15% predicts that a fluid bolus will raise cardiac output. Pulsus paradoxus in tamponade or severe asthma looks similar during spontaneous breathing."
+    },
+    {
+     "id": "af",
+     "name": "Atrial fibrillation",
+     "simRhythm": "afib",
+     "ms": "The beats come at random, with random sizes. Some are so weak they hardly show.",
+     "college": "Irregular intervals and amplitudes: after a short RR interval the ventricle has little time to fill (Frank–Starling), so the pulse is small or missing, creating a pulse deficit. Smartwatch PPG detects AF from this irregularity."
+    }
+   ],
+   "caveat": {
+    "ms": "The pulse curve gives clues, not diagnoses. Doctors use other tests to check arteries and valves.",
+    "hs": "The shape of the pleth varies a lot between healthy people and with temperature, posture and how tightly the clip is attached. It gives useful hints, but stiff arteries, narrowed arteries and valve disease are diagnosed with other tests.",
+    "college": "What is established: SpO₂ measurement; the effects of vasomotor tone on PI and RI; side-to-side damping with peripheral arterial disease; the loss of notch and earlier reflection with age and stiffness. What is uncertain: how well single-site PPG indices estimate aortic PWV or cardiovascular risk in an individual. The reference tests are carotid–femoral PWV, ankle–brachial index, echocardiography and imaging.",
+    "phd": "Key sources: Dillon & Hertzman 1941; Dawber et al. 1973; Takazawa et al. 1998; Millasseau et al. 2000, 2002; Allen 2007 (review); Allen et al. 2008; Cannesson et al. 2007; Charlton et al. 2022 (PPG pulse-wave analysis review). Most PPG morphology studies are small, single-device and cross-sectional; external validation and device-independent standards are still lacking."
+   },
+   "arts": {
+    "young": {
+     "name": "Healthy, 25",
+     "ms": "Young arteries are stretchy. The pulse shoots up, then a second, smaller bump arrives: an echo of the same pulse bouncing back from the legs.",
+     "hs": "Elastic arteries carry the pulse slowly (about 5–6 m/s), so the wave reflected from the lower body gets back late, after the heart has stopped squeezing. That gives two humps, a sharp systolic peak and a smaller diastolic peak, with a notch between them.",
+     "college": "Low pulse wave velocity means the reflected wave returns about 0.3 s after the systolic peak, in diastole: a clear diastolic peak and notch (Dawber class 1). Stiffness index ≈ height/ΔT ≈ 5–7 m/s.",
+     "phd": "In young adults the reflected wave adds to diastolic rather than systolic pressure, which lowers ventricular afterload and supports coronary perfusion. The large-to-small artery stiffness gradient also shields the microcirculation from pulsatile energy."
+    },
+    "older": {
+     "name": "Healthy, 70",
+     "ms": "With age, arteries get stiffer, like an old rubber band. The echo comes back sooner and the two bumps start to run together.",
+     "hs": "Stiffer arteries carry the pulse faster, so the reflected wave returns earlier and lands closer to the systolic peak. The notch gets shallower and the second hump becomes a shoulder. The top number of the blood pressure rises.",
+     "college": "Elastin fragmentation and collagen build-up in the aortic wall roughly double aortic PWV between 20 and 80 years. ΔT shortens, the notch flattens (Dawber class 2–3) and pulse pressure widens (in the model, aortic compliance is set to 70%).",
+     "phd": "Ageing stiffens the aorta far more than muscular arteries, so the stiffness gradient narrows or reverses; less pulsatile energy is reflected back and more reaches high-flow, low-resistance organs such as the brain and kidney (Mitchell’s hypothesis for small-vessel disease)."
+    },
+    "athero": {
+     "name": "Widespread atherosclerosis",
+     "ms": "Hardened arteries are stiff pipes. The echo comes back almost at once and merges with the main pulse, so the curve turns into one pointed hill with no dip.",
+     "hs": "In widespread atherosclerosis, often with high blood pressure, diabetes or kidney disease, the big arteries are stiff. The pulse travels fast, the reflected wave arrives during the squeeze and adds to it: one late, triangular peak, no dicrotic notch and a straight slope down. Systolic pressure and pulse pressure go up (see the Wiggers diagram).",
+     "college": "Arterial stiffening (arteriosclerosis) accompanies diffuse atherosclerosis. High PWV brings the reflected wave into late systole: the diastolic peak and notch disappear (Dawber class 4), crest time lengthens, ΔT shortens so SI rises above 10 m/s, and ECG-to-finger transit time shortens. Here aortic compliance is cut to 45%, which widens pulse pressure in the whole page’s heart model.",
+     "phd": "Late-systolic augmentation raises left-ventricular afterload and lowers diastolic coronary perfusion pressure, linking stiffness to hypertrophy and subendocardial ischaemia. On the second derivative, b/a rises and d/a falls, as with ageing. In this model the reflection timing is set directly, not derived from a transmission-line model."
+    },
+    "stenosis": {
+     "name": "+ narrowed arm artery",
+     "ms": "Now plaque also narrows the artery leading to the hand. The pulse squeezes through a bottleneck and arrives late, small and smoothed out, like a wave behind a harbour wall.",
+     "hs": "Stiff arteries plus a narrowing (stenosis) upstream of the probe, such as in the subclavian artery. The pulse is damped: smaller, later, slower to rise, rounded, with no notch. The perfusion index falls. The other arm would look different, which is how this is spotted.",
+     "college": "A haemodynamically significant stenosis acts as a resistor–capacitor low-pass filter: amplitude falls, rise time and pulse transit time lengthen, and the waveform turns monophasic. Subclavian stenosis also gives a lower blood pressure in that arm (> 15 mmHg difference between arms is a marker of vascular disease). Same logic applies to toe PPG in leg PAD.",
+     "phd": "Side-to-side differences in amplitude and timing are more informative than absolute shape, because shape varies widely between people. Distal to a stenosis, resting SpO₂ usually stays correct as long as the signal is strong enough to read; the damping changes the shape, not the red/infrared ratio."
+    },
+    "cold": {
+     "name": "Cold hands",
+     "ms": "Cold fingers squeeze their small blood vessels nearly shut to save heat. The pulse gets tiny and the oximeter may struggle to read.",
+     "hs": "Vasoconstriction (cold, pain, fear, shock) narrows the skin’s small arteries. The pulse’s size and the perfusion index fall sharply and the signal gets noisy; the oximeter may say ‘low signal’. The second hump gets relatively bigger.",
+     "college": "Sympathetic α-adrenergic constriction of digital arterioles and arteriovenous anastomoses cuts the pulsatile signal (PI well under 1%). Reflection index rises with vasoconstriction. Warming the hand or moving the probe to the earlobe or forehead helps.",
+     "phd": "Because finger PI is dominated by sympathetic skin tone, a sudden fall is an early sign of nociception or hypovolaemia, and a rise after a brachial plexus block shows the block is working. Low perfusion is the main cause of SpO₂ dropout and error."
+    },
+    "warm": {
+     "name": "Warm, vasodilated",
+     "ms": "Warm, relaxed fingers open their vessels wide. The pulse is big and the second bump almost disappears.",
+     "hs": "Vasodilation (warmth, after exercise, some drugs, septic shock) makes the pulse large, with a high perfusion index. Less of the wave reflects back, so the second hump and the notch sink toward the bottom.",
+     "college": "Vasodilation lowers wave reflection from the small arteries: RI falls and the notch moves down the downslope, as after sublingual nitroglycerin. The PI rises, often above 5%.",
+     "phd": "A high finger PI in a hypotensive patient favours distributive over cardiogenic or hypovolaemic shock, though PI alone is not specific. Pleth variability with ventilation is still interpretable if vasomotor tone is stable."
+    }
+   }
+  },
+  "questions": [
+   {
+    "id": "heart-inferiorMI",
+    "scenario": "inferiorMI",
+    "title": {
+     "ms": "Chest pain, and a blocked artery at the bottom of the heart",
+     "college": "Occlusion of the proximal right coronary artery"
+    },
+    "background": [
+     "coronary",
+     "anatomy"
+    ],
+    "setting": {
+     "ms": "Bill, 64, has crushing chest pain and feels sick and sweaty. A clot has blocked the artery that runs round the right side of his heart and feeds its bottom wall. An ECG is recorded with twelve leads, each looking at the heart from a different angle.",
+     "hs": "Bill, 64, has an acute coronary occlusion of the right coronary artery near its origin, so the inferior wall of the left ventricle loses its blood supply. A 12-lead ECG is recorded: each lead views the heart’s electrical activity from a different direction.",
+     "college": "A 64-year-old with proximal right coronary artery occlusion causing inferior (and right ventricular) transmural ischaemia. A 12-lead ECG is recorded.",
+     "phd": "A 64-year-old with proximal RCA occlusion: inferior and right ventricular transmural ischaemia, with AV-nodal involvement."
+    },
+    "ask": {
+     "ms": "Which ECG leads show it?",
+     "college": "Which leads show ST elevation?"
+    },
+    "hypotheses": [
+     {
+      "id": "chest",
+      "text": {
+       "ms": "The leads on the front of the chest, because that is where the heart is.",
+       "college": "The anterior chest leads V1–V4."
+      },
+      "reconcile": {
+       "ms": "Those leads look at the front of the heart, which a different artery feeds. The bottom wall is seen from below, by the leads that look up from the legs and the left hip.",
+       "college": "V1–V4 face the anterior wall, supplied by the left anterior descending artery. The inferior wall is viewed by the leads whose axes point down and to the right."
+      }
+     },
+     {
+      "id": "inferior",
+      "text": {
+       "ms": "Leads II, III and aVF, which look at the heart from below.",
+       "college": "The inferior leads II, III and aVF, often with reciprocal depression in I and aVL."
+      },
+      "reconcile": {
+       "ms": "Yes. Each lead is like a camera pointing at the heart from one direction. The injured bottom wall faces the leads that look up from below, so they show the change. The leads looking from the opposite side show a mirror image.",
+       "college": "Yes. II, III and aVF have axes directed inferiorly, so the injury current from the inferior wall points towards them: ST elevation. The high lateral leads I and aVL face the opposite way and show reciprocal depression. With a proximal RCA lesion, right-sided leads (V4R) should also be checked for right ventricular infarction, which changes management: those patients are preload-dependent and nitrates can drop their blood pressure badly."
+      }
+     },
+     {
+      "id": "all",
+      "text": {
+       "ms": "All twelve, since the whole heart is affected.",
+       "college": "All leads, since the whole heart is ischaemic."
+      },
+      "reconcile": {
+       "ms": "Only one artery is blocked, so only part of the heart loses its supply. The leads pointing at that part change; the others don’t, or show the mirror image.",
+       "college": "A single-vessel occlusion causes regional, not global, ischaemia: the pattern of leads localises the territory. Widespread ST depression with elevation in aVR is a different picture (left main or severe three-vessel disease)."
+      }
+     }
+    ],
+    "correct": "inferior",
+    "watch": [
+     "ecg12",
+     "bullseye",
+     "sv",
+     "co",
+     "bp"
+    ],
+    "expect": {
+     "sv": "down",
+     "co": "down",
+     "bp": "down"
+    },
+    "deeper": "ST elevation reflects the injury current between ischaemic and normal myocardium during transmural ischaemia; leads whose axes face the injured region record it as elevation, and those facing away record reciprocal depression. The RCA supplies the inferior wall in roughly 85% of people (right dominance), and also gives the AV nodal artery in about 90%, which is why inferior infarction so often brings bradycardia and AV block; the Bezold–Jarisch reflex adds vagal tone. In left-dominant circulations, the left circumflex supplies the inferior wall instead. Sources: Klabunde (cardiovascular physiology); Guyton and Hall, 14th ed., ch. 12 and 22.",
+    "sources": [
+     "klabunde-web",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "heart-inferiorCHB",
+    "scenario": "inferiorCHB",
+    "title": {
+     "ms": "The same blocked artery, and a very slow pulse",
+     "college": "The same occlusion, now with complete heart block"
+    },
+    "background": [
+     "conduction"
+    ],
+    "setting": {
+     "ms": "A few hours later Bill’s pulse has dropped to about 40 a minute and he feels faint. The same artery that feeds the bottom of his heart also feeds the little relay station that passes each beat from the upper chambers to the lower ones, and no signals are getting through it now.",
+     "hs": "A few hours later, Bill’s heart rate falls to about 40/min. The right coronary artery also supplies the AV node in most people. No atrial impulses now reach the ventricles: the atria and ventricles beat independently.",
+     "college": "The same patient develops third-degree AV block: AV dissociation with a narrow-complex escape rhythm at about 40/min. The AV nodal artery arises from the RCA in about 90% of people.",
+     "phd": "Inferior STEMI complicated by third-degree AV block: AV dissociation with a narrow junctional escape, usually nodal, reversible, and vagally mediated in part."
+    },
+    "ask": {
+     "ms": "Why does his heart still beat at all, and what happens to the blood he pumps each minute?",
+     "college": "What keeps the ventricles beating, and what happens to cardiac output?"
+    },
+    "hypotheses": [
+     {
+      "id": "stops",
+      "text": {
+       "ms": "Only the top of the heart beats; the bottom would stop without a pacemaker.",
+       "college": "The ventricles would be asystolic without pacing."
+      },
+      "reconcile": {
+       "ms": "Cells further down the heart’s wiring can set their own slow rhythm if nothing reaches them. That backup is what keeps him alive, and it is why his rate is about 40 rather than zero.",
+       "college": "Subsidiary pacemakers take over: the AV junction at 40–60/min, the His–Purkinje system at 20–40. Here the escape is junctional and narrow, which is the more stable kind."
+      }
+     },
+     {
+      "id": "escape",
+      "text": {
+       "ms": "A backup pacemaker lower down takes over slowly, and he pumps less blood each minute.",
+       "college": "A junctional escape rhythm takes over; cardiac output falls because rate falls more than stroke volume rises."
+      },
+      "reconcile": {
+       "ms": "Yes. Heart muscle cells further down can start beats on their own, just much more slowly. Each beat fills a bit more because there is more time to fill, but not nearly enough to make up for so few beats, so the blood pumped each minute drops and his blood pressure falls.",
+       "college": "Yes. A junctional escape maintains ventricular activity at about 40–45/min. Longer diastole raises end-diastolic volume and so stroke volume a little (Frank–Starling), but output is rate × stroke volume, and the fall in rate dominates: the model shows cardiac output falling by roughly a third with blood pressure down. Atrial systole no longer times with ventricular filling either, costing the atrial kick."
+      }
+     },
+     {
+      "id": "same",
+      "text": {
+       "ms": "Each beat gets bigger, so he pumps just as much blood as before.",
+       "college": "Stroke volume rises enough to keep cardiac output constant."
+      },
+      "reconcile": {
+       "ms": "Each beat does get a little bigger, because the heart has longer to fill. But going from about 65 beats a minute to 40 is too big a drop for that to make up.",
+       "college": "Compensation is partial. Stroke volume rises modestly with the longer filling time, but a rate fall of this size cannot be offset; output and mean pressure both fall. Inferior-infarct block is usually transient and responds to atropine, while block complicating an anterior infarct implies extensive septal necrosis and needs pacing."
+      }
+     }
+    ],
+    "correct": "escape",
+    "watch": [
+     "co",
+     "bp",
+     "sv",
+     "edv",
+     "apStrip"
+    ],
+    "expect": {
+     "co": "down",
+     "bp": "down",
+     "edv": "down"
+    },
+    "deeper": "AV block after inferior infarction is usually nodal: the escape is narrow, the rate 40–60/min, it responds to atropine and it generally resolves within days, reflecting both ischaemia of the AV nodal artery territory and vagal activation through the Bezold–Jarisch reflex from inferior wall receptors. Block after anterior infarction is infra-nodal, with a wide, slow and unreliable escape, implies extensive septal necrosis and carries a much worse prognosis. The model's escape here is narrow and junctional, and reperfusion is the definitive treatment. Sources: Klabunde (cardiovascular physiology); Guyton and Hall, 14th ed., ch. 13.",
+    "sources": [
+     "klabunde-web",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "heart-sepsis",
+    "scenario": "sepsis",
+    "title": {
+     "ms": "A dangerous infection, warm hands and a low blood pressure",
+     "college": "Septic shock: a warm patient with a low pressure"
+    },
+    "background": [
+     "physiology"
+    ],
+    "setting": {
+     "ms": "Maya, 47, has a severe infection. Her blood pressure is low and her heart is racing, but unlike someone who has lost blood she is warm and flushed, not cold and pale. Chemicals released in the infection have made her small arteries go slack.",
+     "hs": "Maya, 47, has septic shock. Inflammatory mediators (nitric oxide among them) relax the arterioles throughout her body, and the capillaries leak fluid into the tissues. Her heart itself is not damaged.",
+     "college": "A 47-year-old in septic shock: inflammatory vasodilatation markedly lowers systemic vascular resistance, and capillary leak reduces effective circulating volume. Myocardial contractility is relatively preserved early.",
+     "phd": "Distributive shock from sepsis: low systemic vascular resistance with reduced venous return from capillary leak and venodilatation; reflex tachycardia, with variable septic cardiomyopathy."
+    },
+    "ask": {
+     "ms": "What happens to her blood pressure, her heart rate and the blood her heart pumps each minute?",
+     "college": "What happens to systemic vascular resistance, heart rate and cardiac output?"
+    },
+    "hypotheses": [
+     {
+      "id": "pump",
+      "text": {
+       "ms": "Her heart has become too weak to pump, which is why her pressure is low.",
+       "college": "Pump failure: low output from reduced contractility."
+      },
+      "reconcile": {
+       "ms": "Her heart muscle is working: in fact it is squeezing out a bigger share of what is in it than usual. The pressure is low because the pipes are too wide and too empty, not because the pump has failed.",
+       "college": "Contractility is preserved early: the model's ejection fraction rises rather than falls. The pressure is low because resistance has collapsed and preload has fallen, not because of pump failure (though septic cardiomyopathy can develop later)."
+      }
+     },
+     {
+      "id": "slack",
+      "text": {
+       "ms": "The arteries are slack and the blood volume is low, so pressure falls and her heart races to keep up.",
+       "college": "Systemic vascular resistance falls and venous return drops: pressure falls, and reflex tachycardia follows."
+      },
+      "reconcile": {
+       "ms": "Yes. Her arteries are too wide, so the same amount of blood can’t fill them at a normal pressure, and fluid leaking out of the capillaries means there is less blood coming back to the heart. Each beat is therefore smaller, and her heart beats much faster to make up for it. This is why the first treatment is fluid, and then a drug to tighten the arteries.",
+       "college": "Yes. Pressure is output × resistance: a collapse in resistance drops pressure directly, and the capillary leak and venodilatation cut venous return, so end-diastolic volume and stroke volume fall. Baroreflex tachycardia partly defends output. Treatment follows the mechanism: fluid to restore preload, then a vasopressor (noradrenaline) to restore resistance."
+      }
+     },
+     {
+      "id": "high",
+      "text": {
+       "ms": "Her blood pressure stays normal, because her heart beats so much faster.",
+       "college": "Blood pressure is maintained by the tachycardia."
+      },
+      "reconcile": {
+       "ms": "The faster rate helps, but it isn’t enough: her pressure still falls a long way, which is what makes this shock.",
+       "college": "The tachycardia is compensatory but insufficient. Shock is defined by the failure of this compensation: the model shows mean pressure falling substantially despite a rate near 100/min."
+      }
+     }
+    ],
+    "correct": "slack",
+    "watch": [
+     "bp",
+     "hr",
+     "sv",
+     "edv",
+     "ef",
+     "pvloop"
+    ],
+    "expect": {
+     "bp": "down",
+     "hr": "up",
+     "sv": "down",
+     "edv": "down"
+    },
+    "deeper": "Septic shock is distributive: inducible nitric oxide synthase, prostanoids and ATP-sensitive potassium channel opening in vascular smooth muscle produce vasoplegia, often with catecholamine resistance, while endothelial glycocalyx damage causes capillary leak and venodilatation shifts blood into the unstressed volume. Classical teaching calls it high-output shock, and after fluid resuscitation output often is high, but before filling the output can be normal or low because venous return limits it: this model shows the under-filled state. Surviving Sepsis guidance recommends about 30 mL/kg of crystalloid then noradrenaline to a mean arterial pressure of 65 mmHg. Septic cardiomyopathy, a reversible fall in ejection fraction, develops in a substantial minority. Sources: Klabunde (cardiovascular physiology); Guyton and Hall, 14th ed., ch. 24.",
+    "sources": [
+     "klabunde-web",
+     "guyton14"
+    ],
+    "leadsTo": [
+     "heart-failure"
+    ]
+   }
+  ],
+  "alter": {
+   "groups": [
+    "Coronary arteries",
+    "Pump and pressure",
+    "Rhythm",
+    "Valves",
+    "Healthy hearts"
+   ],
+   "scenarios": [
+    {
+     "id": "inferiorMI",
+     "starter": true,
+     "group": "Coronary arteries",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "hr",
+      "co",
+      "bp"
+     ],
+     "name": "Inferior heart attack",
+     "params": {
+      "occl": "rcaProx"
+     },
+     "ms": "The right coronary artery is blocked: the bottom wall dies, the heart slows and signals take longer to reach the ventricles.",
+     "college": "Proximal RCA occlusion: inferior and RV infarction with sinus bradycardia and AV-nodal delay; ST elevation in II, III and aVF."
+    },
+    {
+     "id": "inferiorCHB",
+     "group": "Coronary arteries",
+     "name": "Inferior heart attack with complete heart block",
+     "params": {
+      "occl": "rcaProx",
+      "rhythm": "avb3"
+     },
+     "ms": "Same blocked artery, but now no signals get through the AV node: a slow backup pacemaker keeps the ventricles going.",
+     "college": "Inferior STEMI with third-degree AV block: AV dissociation and a narrow junctional escape rhythm, usually nodal and transient."
+    },
+    {
+     "id": "anteriorMI",
+     "group": "Coronary arteries",
+     "carry": [
+      {
+       "page": "shock",
+       "params": {
+        "type": "cardio",
+        "sev": "80"
+       },
+       "ms": "if too little blood is pumped",
+       "college": "cardiogenic shock over six hours"
+      }
+     ],
+     "name": "Large anterior heart attack",
+     "params": {
+      "occl": "ladProx"
+     },
+     "ms": "The main artery down the front is blocked near its start, so a big part of the pump stops squeezing.",
+     "college": "Proximal LAD occlusion: anterior, septal and apical infarction with a large fall in Emax, EF and stroke volume; ST elevation V1–V4."
+    },
+    {
+     "id": "angina",
+     "group": "Coronary arteries",
+     "name": "Angina on exercise",
+     "params": {
+      "occl": "ladProx",
+      "sten": "75",
+      "hour": 17.5
+     },
+     "ms": "A fatty plaque narrows the LAD by three quarters. At rest it is fine, but during exercise the heart needs more blood than can get through: chest pain that goes away with rest.",
+     "college": "75% proximal LAD stenosis with exertion: demand (rate–pressure product) outgrows the capped flow, causing subendocardial ischaemia with ST depression and anterior hypokinesis. Switch the effort to Rest to watch it resolve."
+    },
+    {
+     "id": "unstable",
+     "group": "Coronary arteries",
+     "name": "Angina at rest",
+     "params": {
+      "occl": "rcaProx",
+      "sten": "90"
+     },
+     "ms": "The right coronary artery is narrowed by 90%: the bottom wall is short of blood even at rest.",
+     "college": "Critical 90% RCA stenosis: maximal flow falls below resting demand, giving ischaemia at rest, the picture of unstable angina."
+    },
+    {
+     "id": "marginal",
+     "group": "Coronary arteries",
+     "name": "Narrowed side branch on exercise",
+     "params": {
+      "occl": "om",
+      "sten": "80",
+      "hour": 17.5
+     },
+     "ms": "A small side branch on the left side of the heart is 80% narrowed. During exercise a strip of the side wall runs short of blood, but the ECG hardly shows it: look at the bull’s-eye.",
+     "college": "80% obtuse marginal stenosis on exertion: lateral subendocardial ischaemia (segments 5, 11, 12, 16) with mild hypokinesis, yet near-normal ST segments, because the circumflex territory is electrically silent and the territory small. Ischaemia can be real and hard to see; imaging or FFR finds it."
+    },
+    {
+     "id": "lbbbMI",
+     "group": "Coronary arteries",
+     "name": "Heart attack hidden by LBBB",
+     "params": {
+      "occl": "ladProx",
+      "rhythm": "lbbb"
+     },
+     "ms": "A heart attack in someone whose left bundle branch is blocked: the wall is starved but the ECG can’t show it clearly.",
+     "college": "LBBB masks ischaemic ST elevation; the bull’s-eye shows the infarct, the 12-lead does not (think Sgarbossa)."
+    },
+    {
+     "id": "failure",
+     "group": "Pump and pressure",
+     "carry": [
+      {
+       "page": "blood",
+       "scenario": "hf",
+       "ms": "swollen ankles",
+       "college": "raised venous pressure: oedema"
+      }
+     ],
+     "name": "Heart failure",
+     "params": {
+      "p": "1.4",
+      "a": "1.3",
+      "c": "0.5"
+     },
+     "ms": "A weak, overfilled heart: it squeezes poorly, the body holds on to fluid and tightens the arteries to keep up the pressure.",
+     "college": "HFrEF: low contractility with compensatory preload (fluid retention) and afterload (sympathetic and RAAS vasoconstriction); low EF, high EDV."
+    },
+    {
+     "id": "htn",
+     "group": "Pump and pressure",
+     "carry": [
+      {
+       "page": "blood",
+       "scenario": "htn",
+       "ms": "stiff, narrowed arteries",
+       "college": "arterial tone and stiffness"
+      }
+     ],
+     "name": "High blood pressure",
+     "params": {
+      "a": "1.8"
+     },
+     "ms": "Tight arteries make the heart push against a much higher pressure, so each beat ejects less.",
+     "college": "Raised afterload: the loop narrows and rises, ESV increases and SV falls at fixed contractility (until hypertrophy compensates)."
+    },
+    {
+     "id": "fastAF",
+     "starter": true,
+     "group": "Rhythm",
+     "watch": [
+      "apStrip",
+      "hr",
+      "co"
+     ],
+     "name": "Fast atrial fibrillation",
+     "params": {
+      "rhythm": "afib",
+      "tone": "0.6"
+     },
+     "ms": "The atria quiver and stress hormones push the rate up: fast, irregular beats with little time to fill.",
+     "college": "AF with rapid ventricular response: loss of atrial kick plus short, irregular diastolic filling times lower SV and CO."
+    },
+    {
+     "id": "athero",
+     "group": "Coronary arteries",
+     "name": "Widespread atherosclerosis",
+     "params": {
+      "art": "athero"
+     },
+     "ms": "Hardened, stiff arteries: blood pressure swings wider and the fingertip pulse loses its notch and second bump.",
+     "college": "Aortic compliance ×0.45 and early wave reflection: wide pulse pressure, a triangular notchless pleth, short ΔT and a high stiffness index."
+    },
+    {
+     "id": "athlete",
+     "group": "Healthy hearts",
+     "name": "Athlete’s heart at rest",
+     "params": {
+      "tone": "-0.6",
+      "p": "1.3"
+     },
+     "ms": "A trained heart beats slowly at rest but pumps a lot with each beat.",
+     "college": "High vagal tone and a larger, compliant ventricle: resting bradycardia with a large EDV and stroke volume."
+    },
+    {
+     "id": "sepsis",
+     "group": "Pump and pressure",
+     "carry": [
+      {
+       "page": "shock",
+       "params": {
+        "type": "septic",
+        "sev": "70"
+       },
+       "ms": "six hours of it, and how it is treated",
+       "college": "distributive shock: fluid, noradrenaline, antibiotics"
+      }
+     ],
+     "name": "Septic shock",
+     "params": {
+      "a": "0.55",
+      "p": "0.7",
+      "tone": "0.8"
+     },
+     "ms": "Infection makes the arteries go floppy and fluid leaks out of the blood: the heart races to keep the pressure up.",
+     "college": "Distributive shock: low SVR and reduced venous return with reflex tachycardia; high output but low arterial pressure."
+    },
+    {
+     "id": "agedAS",
+     "starter": true,
+     "group": "Valves",
+     "watch": [
+      "pvloop",
+      "bp",
+      "ef"
+     ],
+     "name": "Aortic stenosis in an older person",
+     "params": {
+      "valve": "as",
+      "vsev": "0.85",
+      "art": "older"
+     },
+     "ms": "A 78-year-old's aortic valve has stiffened with calcium. Listen at the aortic area for the harsh murmur, then try the run: the heart can't push enough blood through, and the lungs back up.",
+     "college": "Calcific aortic stenosis (area ~0.8 cm²) with stiff, ageing arteries: ejection systolic murmur, soft A2, S4, and a gradient that climbs steeply with flow on exertion."
+    },
+    {
+     "id": "msAF",
+     "group": "Valves",
+     "name": "Mitral stenosis with atrial fibrillation",
+     "params": {
+      "valve": "ms",
+      "vsev": "0.85",
+      "rhythm": "afib"
+     },
+     "ms": "A narrow mitral valve after rheumatic fever, and the stretched atrium has started to fibrillate. The heart beats fast and irregularly, so it has less time to fill through the narrow valve.",
+     "college": "Severe rheumatic mitral stenosis with AF: no atrial kick (no presystolic accentuation), short irregular diastoles that raise the gradient and LA pressure, and S1 that varies beat to beat."
+    }
+   ],
+   "title": "Your heart",
+   "healthy": "A healthy heart: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.",
+   "notes": {
+    "valve_as": {
+     "ms": "The narrow aortic valve: the ventricle's pressure climbs far above the aorta's (the gap is the gradient, about {mg} mmHg on average), and the loop gets taller. Its thick wall is stiff, so the filling curve is steeper.",
+     "college": "Aortic stenosis: mean gradient {mg} mmHg (LV systolic pressure far above aortic), a taller PV loop and a steeper end-diastolic curve from concentric hypertrophy; mean LA pressure {la} mmHg."
+    },
+    "valve_ar": {
+     "ms": "The leaking aortic valve: blood falls back into the ventricle all through filling, so the loop is wide (a big stroke volume) and the aortic pressure sinks low between beats ({bp} mmHg).",
+     "college": "Aortic regurgitation: regurgitant volume {rvol} mL per beat, so no true isovolumic relaxation, a wide loop shifted right (eccentric dilation) and a wide pulse pressure ({bp} mmHg)."
+    },
+    "valve_ms": {
+     "ms": "The narrow mitral valve: the atrium's pressure stays above the ventricle's all through filling (the gradient, about {mg} mmHg), and the pressure backs up into the lungs (mean LA {la} mmHg).",
+     "college": "Mitral stenosis: a mean diastolic gradient of {mg} mmHg, mean LA pressure {la} mmHg, and a small, normally shaped loop (the ventricle is underfilled, not diseased)."
+    },
+    "valve_mr": {
+     "ms": "The leaking mitral valve: some blood goes back into the atrium as soon as the ventricle squeezes, so the loop has no straight side on the right: volume falls before the aortic valve even opens ({rvol} mL leak per beat).",
+     "college": "Mitral regurgitation: {rvol} mL regurgitant volume, no true isovolumic contraction (volume falls before aortic opening), a wide loop shifted right and a high EF despite normal forward output."
+    },
+    "lbbbSplit": {
+     "ms": "With left bundle branch block the left ventricle squeezes late, so its valve shuts after the right one: listen at the pulmonary area, the second sound splits on breathing out, not in.",
+     "college": "LBBB delays LV contraction and A2, reversing the order of S2 (P2 before A2): paradoxical splitting, widest in expiration."
+    },
+    "rbbbSplit": {
+     "ms": "With right bundle branch block the right ventricle squeezes late, so the second sound is split all the time, more on breathing in.",
+     "college": "RBBB delays RV ejection and P2: a wide split that persists in expiration but still widens on inspiration."
+    },
+    "s1Vary": {
+     "ms": "The beats come at uneven times after the atria, so the first heart sound changes loudness from beat to beat.",
+     "college": "Variable mitral leaflet position at the onset of systole (variable PR or no atrial contraction) makes S1 intensity vary beat to beat."
+    },
+    "pump": {
+     "ms": "{n} of the 17 wall segments of the left ventricle get no blood, so it squeezes with only {pct}% of its normal strength. The loop gets narrower and less blood leaves with each beat.",
+     "college": "Ischaemia in {n} of 17 segments lowers end-systolic elastance (Emax ×{emax}). The end-systolic pressure–volume line flattens, so at the same preload the end-systolic volume rises and stroke volume and ejection fraction fall."
+    },
+    "pumpIsch": {
+     "ms": "{n} of the 17 wall segments are short of blood, so the left ventricle squeezes with {pct}% of its strength until the effort eases.",
+     "college": "Ischaemia of the subendocardium in {n} of 17 segments makes them hypokinetic (Emax ×{emax}): end-systolic volume rises and stroke volume falls while demand exceeds supply, and recovers with rest."
+    },
+    "stenOk": {
+     "ms": "The {artery} is {pct}% narrowed, but at this effort the tiny vessels beyond it open wider to make up for it: the wall gets enough blood. Turn up the effort to see if it still can.",
+     "college": "{pct}% diameter stenosis of the {artery}: resting flow is preserved by arteriolar dilation (autoregulation), at the cost of coronary flow reserve. Supply can reach {get}× resting flow against a demand of {need}× (FFR {ffr})."
+    },
+    "angina": {
+     "ms": "The heart is working harder, so its wall needs {need}× its resting blood, but only {get}× can get through the {pct}% narrowed {artery}. The inner layer runs short of oxygen: that is angina, felt as chest pressure. Rest and it goes away.",
+     "college": "Demand ischaemia: the rate–pressure product raises oxygen demand to {need}× rest, while the {pct}% stenosis caps flow at {get}× (FFR {ffr}). The subendocardium suffers first (highest wall stress, perfused only in a shortened diastole), giving ST depression, hypokinesis and stable angina that resolves when demand falls."
+    },
+    "anginaRest": {
+     "ms": "The {artery} is so narrow ({pct}%) that even at rest not enough blood gets through. Chest pain at rest is a warning that a heart attack may be close.",
+     "college": "Critical stenosis ({pct}%): maximal flow ({get}×) no longer covers resting demand ({need}×), so ischaemia occurs at rest. Rest angina is unstable angina, an acute coronary syndrome usually caused by a ruptured plaque with a non-occlusive thrombus."
+    },
+    "rv": {
+     "ms": "The right ventricle is short of blood too, so it pushes less blood through the lungs and the left side fills less.",
+     "college": "Right-ventricular ischaemia lowers left-ventricular filling pressure (pulmonary venous pressure ×0.88), so end-diastolic volume and stroke volume fall: the low output with clear lungs of a right-ventricular infarct."
+    },
+    "afibMech": {
+     "ms": "The upper chambers only quiver, so they no longer give the ventricle a last push of blood, and the beats come at random. Watch each loop come out a different size.",
+     "college": "With no atrial kick, the A wave and late-diastolic filling disappear, and irregular RR intervals make end-diastolic volume, and with it stroke volume, vary from beat to beat (Frank–Starling)."
+    },
+    "lbbbMech": {
+     "ms": "The left ventricle is switched on late and unevenly, so its squeeze is weaker (about 86% of normal).",
+     "college": "Activation spreads slowly through the muscle instead of the Purkinje network, so the left ventricle contracts out of step and its effective contractility falls (Emax ×0.86)."
+    },
+    "dropMech": {
+     "ms": "{rhythm}: the long pauses give the ventricle extra time to fill, so the next beat is bigger. But with fewer beats, less blood leaves the heart each minute.",
+     "college": "{rhythm}: long RR intervals raise end-diastolic volume, so the next stroke volume rises (Frank–Starling), but cardiac output (heart rate × stroke volume) falls."
+    },
+    "symMech": {
+     "ms": "Sympathetic nerves don’t only speed the heart up: they make each beat stronger (+{pct}%) and shorter, leaving more time to fill.",
+     "college": "β1 stimulation is inotropic (Emax +{pct}%), lusitropic (shorter systole, faster relaxation) and chronotropic, which is why the loop grows taller and wider."
+    },
+    "vagMech": {
+     "ms": "The vagus nerve slows the heart. Longer gaps between beats give more time to fill, but the squeeze itself stays the same.",
+     "college": "Vagal (M2) tone is chronotropic but hardly inotropic, because the ventricles have few vagal fibres. The longer diastole raises end-diastolic volume a little."
+    },
+    "loadFlow": {
+     "ms": "The coronary arteries are fed by the pressure in the aorta, now {bp} mmHg after you changed the heart’s load.",
+     "college": "Coronary perfusion pressure follows aortic pressure ({bp} mmHg), which you set with the load sliders. Left coronary flow comes mostly in diastole, because the contracting wall squeezes its vessels, and a stronger contraction squeezes them more."
+    },
+    "fastFlow": {
+     "ms": "A faster heart ({hr} beats a minute) leaves less resting time between beats, and that is when the left coronary artery fills.",
+     "college": "Tachycardia ({hr}/min) shortens diastole more than systole, cutting the time for left-ventricular, and especially subendocardial, perfusion."
+    },
+    "ecgRhythm": {
+     "ms": "The 12-lead ECG shows the rhythm you chose: {rhythm}."
+    },
+    "lbbbMask": {
+     "ms": "With left bundle branch block the whole ECG looks different, so it no longer shows the ST changes of the blocked artery, even though the wall is still starved (see the bull’s-eye).",
+     "college": "LBBB causes secondary ST–T changes and masks ischaemic ST elevation: the infarct is still on the bull’s-eye but hidden on the 12-lead, which is why the Sgarbossa criteria exist."
+    },
+    "saArtery": {
+     "ms": "The blocked {artery} fed the SA node, so the pacemaker fires about 18% slower.",
+     "college": "The SA nodal artery arises from the proximal RCA in about 60% of people. Its ischaemia slows the sinus rate (×0.82): the sinus bradycardia of an inferior infarct."
+    },
+    "avArtery": {
+     "ms": "The blocked {artery} fed the AV node, so each signal waits about 80 ms longer there: the PR interval gets longer.",
+     "college": "The AV nodal artery comes from the dominant artery at the crux. Its ischaemia slows AV conduction (PR +80 ms); blocks in an inferior infarct are usually nodal and pass off."
+    },
+    "stiffMech": {
+     "ms": "Stiff arteries can’t stretch to soak up each beat (here they stretch only {pct}% as much as young ones), so the top number of the blood pressure goes up and the bottom number falls: {bp} mmHg. Look at the wide swing of the aortic trace.",
+     "college": "Aortic compliance ×{pct}%: the same stroke volume enters a stiffer Windkessel, so pulse pressure widens (now {bp} mmHg), the pattern of isolated systolic hypertension. Afterload rises while mean pressure barely changes. Real stiff aortas add late-systolic augmentation from early wave reflection, which this lumped model leaves out."
+    },
+    "stiffFlow": {
+     "ms": "Stiff arteries let the pressure between beats drop to {dbp} mmHg, and the left coronary artery fills between beats, so it gets a little less blood.",
+     "college": "With a stiff aorta diastolic pressure falls (now {dbp} mmHg), and with it the driving pressure for diastolic left-coronary flow, while systolic load rises: a mismatch that favours subendocardial ischaemia."
+    },
+    "afibPleth": {
+     "ms": "Look at the fingertip pulse: with random gaps, some beats are too weak to feel, so the pulse counted at the finger can be lower than the heart rate.",
+     "college": "Short RR intervals give small stroke volumes that barely reach the finger: the oximeter’s pulse rate can read below the ECG rate (pulse deficit)."
+    },
+    "afibAnat": {
+     "ms": "The atria are fibrillating, so here they no longer squeeze just before the ventricles contract.",
+     "college": "In atrial fibrillation the atria are electrically chaotic and mechanically still, so the atrial systole seen in sinus rhythm is gone."
+    }
+   }
+  }
+ },
+ "organ-glossary": {
+  "dicrotic notch": {
+   "def": "The small dip in an arterial pulse curve between its systolic and diastolic parts, around the time the aortic valve closes.",
+   "match": [
+    "dicrotic notch",
+    "notch"
+   ]
+  },
+  "perfusion index": {
+   "def": "The pulsing part of a pulse oximeter signal as a percentage of the steady part: how strongly blood pulses into the tissue under the probe.",
+   "match": [
+    "perfusion index"
+   ]
+  },
+  "pulse wave velocity": {
+   "def": "How fast the pressure pulse travels along the arteries: about 5–6 m/s in a young aorta, faster when arteries are stiff.",
+   "match": [
+    "pulse wave velocity",
+    "PWV"
+   ]
+  },
+  "reflected wave": {
+   "def": "Part of the pulse that bounces back from where arteries branch and narrow, mostly in the lower body.",
+   "match": [
+    "reflected wave",
+    "echo"
+   ]
+  },
+  "systole": {
+   "def": "The part of the heartbeat when the ventricles contract and push blood out.",
+   "match": [
+    "systole",
+    "systolic"
+   ]
+  },
+  "diastole": {
+   "def": "The part of the heartbeat when the ventricles relax and fill with blood.",
+   "match": [
+    "diastole",
+    "diastolic"
+   ]
+  },
+  "stroke volume": {
+   "def": "The amount of blood one ventricle pumps out in one beat, about 70 mL at rest.",
+   "match": [
+    "stroke volume"
+   ]
+  },
+  "cardiac output": {
+   "def": "How much blood the heart pumps each minute: heart rate × stroke volume.",
+   "match": [
+    "cardiac output"
+   ]
+  },
+  "ejection fraction": {
+   "def": "The share of the blood in the ventricle that is pumped out each beat, normally 55–70%.",
+   "match": [
+    "ejection fraction"
+   ]
+  },
+  "preload": {
+   "def": "How much the ventricle is stretched by filling before it contracts.",
+   "match": [
+    "preload"
+   ]
+  },
+  "afterload": {
+   "def": "The pressure the ventricle has to push against to eject blood.",
+   "match": [
+    "afterload"
+   ]
+  },
+  "contractility": {
+   "def": "How strongly the heart muscle squeezes at a given stretch.",
+   "match": [
+    "contractility"
+   ]
+  },
+  "Frank–Starling": {
+   "def": "The more the heart fills, the harder it contracts, so output matches what comes in.",
+   "match": [
+    "Frank–Starling",
+    "Starling’s law"
+   ]
+  },
+  "atrium": {
+   "def": "One of the two upper chambers of the heart that receive blood.",
+   "match": [
+    "atrium",
+    "atria",
+    "atrial"
+   ]
+  },
+  "ventricle": {
+   "def": "One of the two lower, pumping chambers of the heart.",
+   "match": [
+    "ventricle",
+    "ventricles",
+    "ventricular"
+   ]
+  },
+  "chordae tendineae": {
+   "def": "Strong cords that tie the AV valve leaflets to the papillary muscles.",
+   "match": [
+    "chordae tendineae",
+    "chordae"
+   ]
+  },
+  "vagus": {
+   "def": "The main parasympathetic nerve; it slows the heart.",
+   "match": [
+    "vagus",
+    "vagal"
+   ]
+  },
+  "sympathetic": {
+   "def": "The ‘fight or flight’ part of the nervous system; it speeds the heart and strengthens its beat.",
+   "match": [
+    "sympathetic"
+   ]
+  },
+  "ECG": {
+   "def": "Electrocardiogram: the heart’s electrical activity recorded from the skin.",
+   "match": [
+    "ECG"
+   ]
+  },
+  "P wave": {
+   "def": "The bump on the ECG made by the atria depolarising.",
+   "match": [
+    "P wave",
+    "P waves"
+   ]
+  },
+  "QRS": {
+   "def": "The spike on the ECG made by the ventricles depolarising.",
+   "match": [
+    "QRS"
+   ]
+  },
+  "PR interval": {
+   "def": "Time from the start of the P wave to the start of the QRS: mostly the AV node delay.",
+   "match": [
+    "PR interval"
+   ]
+  },
+  "ST elevation": {
+   "def": "A raised segment between the QRS and T wave, a sign of injury from blocked blood supply.",
+   "match": [
+    "ST elevation"
+   ]
+  },
+  "depolarise": {
+   "def": "When the inside of a cell becomes less negative, firing an electrical signal.",
+   "match": [
+    "depolarise",
+    "depolarises",
+    "depolarising",
+    "depolarisation"
+   ]
+  },
+  "ischaemia": {
+   "def": "Too little blood flow for a tissue’s needs.",
+   "match": [
+    "ischaemia",
+    "ischaemic"
+   ]
+  },
+  "angina": {
+   "def": "Chest pain or pressure when the heart muscle gets less blood than it needs, typically during effort; it eases with rest.",
+   "match": [
+    "angina"
+   ]
+  },
+  "stenosis": {
+   "def": "A narrowing of a vessel or valve.",
+   "match": [
+    "stenosis"
+   ]
+  },
+  "FFR": {
+   "def": "Fractional flow reserve: blood pressure beyond a narrowing divided by aortic pressure, with the vessels fully widened. Below 0.80 the narrowing limits flow.",
+   "match": [
+    "FFR",
+    "fractional flow reserve"
+   ]
+  },
+  "ST depression": {
+   "def": "A lowered segment between the QRS and T wave, the usual ECG sign of ischaemia of the inner layer of the heart wall.",
+   "match": [
+    "ST depression"
+   ]
+  },
+  "dominant": {
+   "def": "The coronary artery that gives off the posterior descending artery.",
+   "match": [
+    "dominant",
+    "dominance"
+   ]
+  },
+  "Windkessel": {
+   "def": "German for ‘air chamber’: the stretchy aorta storing part of each beat and releasing it between beats.",
+   "match": [
+    "Windkessel"
+   ]
+  },
+  "baroreceptors": {
+   "def": "Stretch sensors in the aorta and carotid arteries that measure blood pressure.",
+   "match": [
+    "baroreceptors",
+    "baroreceptor",
+    "baroreflexes"
+   ]
+  },
+  "natriuretic peptides": {
+   "def": "Hormones made by the stretched heart (ANP, BNP) that make the kidneys excrete salt and water.",
+   "match": [
+    "natriuretic peptides",
+    "ANP",
+    "BNP"
+   ]
+  },
+  "funny current": {
+   "def": "If: an inward current through HCN channels that drives pacemaker cells toward threshold.",
+   "match": [
+    "funny current"
+   ]
+  }
+ }
+}

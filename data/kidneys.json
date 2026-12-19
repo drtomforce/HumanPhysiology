@@ -1,0 +1,2188 @@
+{
+ "organ-meta": {
+  "id": "kidneys",
+  "name": "The kidneys",
+  "mainTopic": "kidneys",
+  "kicker": "Organ deep dive",
+  "blurb": "Two fist-sized filters that clean your whole blood plasma about 60 times a day, keep almost all of it, and from what is left make exactly the urine you need: dilute after a big drink, dark and concentrated after a night or a run. Watch a nephron at work, squeeze the glomerulus, build the gradient that saves water, and see how the kidneys keep your blood’s salt, water and acid in balance.",
+  "stats": [
+   {
+    "id": "gfr",
+    "label": "Filtration (GFR)",
+    "unit": "mL/min"
+   },
+   {
+    "id": "rbf",
+    "label": "Kidney blood flow",
+    "unit": "L/min"
+   },
+   {
+    "id": "uflow",
+    "label": "Urine flow",
+    "unit": "mL/min"
+   },
+   {
+    "id": "uosm",
+    "label": "Urine concentration",
+    "unit": "mOsm/kg"
+   },
+   {
+    "id": "na",
+    "label": "Blood sodium",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "ph",
+    "label": "Blood pH",
+    "unit": ""
+   }
+  ],
+  "see": [
+   {
+    "href": "heart.html",
+    "label": "The heart"
+   },
+   {
+    "href": "lungs.html",
+    "label": "The lungs"
+   },
+   {
+    "href": "brain.html",
+    "label": "The brain"
+   },
+   {
+    "href": "gut.html",
+    "label": "The stomach & gut"
+   },
+   {
+    "href": "liver.html",
+    "label": "The liver"
+   },
+   {
+    "href": "pancreas.html",
+    "label": "The pancreas"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "glands.html",
+    "label": "The endocrine glands"
+   },
+   {
+    "href": "blood.html",
+    "label": "Blood & vessels"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "You’re asleep. Your brain sends out more of a hormone called ADH, so your kidneys save water and make only a little dark urine. That’s why you don’t usually need to pee all night.",
+    "hs": "At night ADH (antidiuretic hormone) rises, so the collecting ducts take back more water: urine falls to about 0.5 mL a minute and becomes concentrated (around 900 mOsm/kg). Filtration also dips about 10–15%.",
+    "college": "Nocturnal ADH secretion follows a circadian rhythm; urine flow falls by roughly half and osmolality approaches the medulla’s maximum. GFR and renal plasma flow fall modestly at night, and sodium excretion follows the lower aldosterone-independent natriuretic drive.",
+    "phd": "Loss of the nocturnal ADH rise, or nocturnal natriuresis from heart failure or sleep apnoea (ANP from atrial stretch), causes nocturnal polyuria. Desmopressin at bedtime treats nocturnal enuresis by restoring the antidiuresis."
+   },
+   "rest": {
+    "ms": "Sitting still, your kidneys filter about 125 mL of fluid a minute, enough to fill a bath in a day, and send almost all of it back into your blood. Only about 1 mL a minute becomes urine.",
+    "hs": "At rest the kidneys get about a fifth of the heart’s output (around 1 L of blood a minute) and filter 125 mL/min (180 L a day). More than 99% is taken back; about 1–1.5 L of urine a day remains.",
+    "college": "Renal blood flow ~1.1 L/min (≈20% of cardiac output), renal plasma flow ~600 mL/min, GFR ~125 mL/min, so the filtration fraction is ~20%. Autoregulation holds these steady over a mean arterial pressure of roughly 80–180 mmHg.",
+    "phd": "The kidneys use ~8% of whole-body O₂ despite a low arteriovenous O₂ difference, because flow is set by filtration, not metabolism; most of the O₂ powers basolateral Na⁺/K⁺-ATPase driving sodium reabsorption, so O₂ use scales with GFR."
+   },
+   "meal": {
+    "ms": "After a meal, and the drink that goes with it, your kidneys filter a bit more and make more, paler urine.",
+    "hs": "A protein meal raises GFR by 10–20% for a few hours. Drinking with the meal lowers ADH, so urine becomes more dilute and more plentiful. Glucose from the meal is filtered but taken straight back.",
+    "college": "Postprandial hyperfiltration comes from afferent dilation (amino acids increase proximal Na⁺ reabsorption with them, so less salt reaches the macula densa and tubuloglomerular feedback relaxes). Filtered glucose stays well below the transport maximum, so none spills.",
+    "phd": "Amino-acid-induced glomerular hyperfiltration, mediated by tubuloglomerular feedback and glucagon, underlies the ‘renal functional reserve’ test and the argument for protein restriction in chronic kidney disease."
+   },
+   "exercise": {
+    "ms": "You’re running! Blood rushes to your legs instead, so your kidneys get less and filter less. They also save water and salt, because you’re losing a lot in sweat.",
+    "hs": "In hard exercise, sympathetic nerves narrow the kidney’s arterioles: renal blood flow falls by about a third and GFR by about a quarter. ADH and renin rise, so urine is scarce and concentrated, and salt is kept.",
+    "college": "Sympathetic vasoconstriction redistributes cardiac output to muscle; filtration fraction rises because the efferent arteriole (with angiotensin II) constricts relatively more. Renin, aldosterone and ADH all rise, protecting plasma volume against sweat losses.",
+    "phd": "Exercise-induced proteinuria and haematuria are benign; exertional rhabdomyolysis with myoglobin, dehydration, heat and NSAIDs together are a classic route to acute tubular injury in endurance events."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "A million filters in a bean",
+    "intro": {
+     "ms": "Each kidney is the size of your fist and shaped like a bean. Cut in half, it has a reddish outer layer (the cortex), darker cone-shaped pyramids inside (the medulla), and a funnel (the pelvis) that collects urine and sends it down a tube, the ureter, to your bladder. Tap any part to learn more.",
+     "hs": "The kidney has an outer cortex, where the filters (glomeruli) sit, and an inner medulla made of 8–18 pyramids full of tubules. Urine drips from the tip of each pyramid (the papilla) into a minor calyx, then a major calyx, the renal pelvis and the ureter. Each kidney has about a million nephrons. Tap a part to explore it.",
+     "college": "The renal artery branches into segmental, interlobar, arcuate and interlobular (cortical radiate) arteries, which feed afferent arterioles, glomeruli, efferent arterioles and then a second capillary bed: peritubular capillaries in the cortex and vasa recta in the medulla. That portal arrangement lets one organ both filter and reabsorb. Select a structure for detail.",
+     "phd": "Juxtamedullary nephrons (~15%) have long loops reaching the inner medulla and efferent arterioles that become the vasa recta; superficial nephrons have short loops. Medullary blood flow is only ~10% of renal blood flow and medullary PO₂ is as low as 10–20 mmHg, which makes the thick ascending limb and S3 segment vulnerable to ischaemia. Select a structure for detail."
+    },
+    "hint": {
+     "ms": "Tap a part of the kidney or the nephron to find out what it does."
+    },
+    "nephronCap": {
+     "ms": "Each dot is a bit of filtrate. Watch how most of the dots disappear as the nephron takes them back, and how their colour changes as they get more or less concentrated.",
+     "hs": "Dots enter at a rate set by the GFR and vanish as water is reabsorbed: about two thirds in the proximal tubule. Colour shows osmolality: the loop concentrates and then dilutes the fluid, and ADH decides how concentrated it ends up in the collecting duct.",
+     "college": "Dot density is proportional to tubular flow: 100% at Bowman’s capsule, ~35% after the proximal tubule, ~20% after the descending limb, then flat (the ascending limb and distal tubule are water-tight) until ADH-dependent reabsorption in the collecting duct leaves ~1%. The medulla is shaded by interstitial osmolality.",
+     "phd": "Tubular fluid becomes hypo-osmotic (~100 mOsm/kg) in the thick ascending limb regardless of ADH: the ‘diluting segment’. Free-water clearance is then set by collecting-duct water permeability (AQP2) and the interstitial gradient, which the model computes from the multiplier’s steady state plus urea recycling."
+    }
+   },
+   "filtration": {
+    "nav": "Filtration",
+    "kicker": "How it works",
+    "title": "Filtration: blood pressure pushes plasma through a sieve",
+    "intro": {
+     "ms": "In each glomerulus, blood pressure pushes water and small things like salt and sugar out of the blood through a very fine sieve. Blood cells and proteins are too big and stay behind. Two little arteries, one in and one out, act like taps that control the pressure.",
+     "hs": "Filtration depends on a balance of pressures (Starling forces): blood pressure in the glomerular capillary pushes fluid out, while the pressure in Bowman’s capsule and the pull of the proteins left in the blood (oncotic pressure) push back. Narrowing the afferent arteriole lowers filtration; narrowing the efferent arteriole raises it. Move the sliders and watch.",
+     "college": "GFR = Kf × net filtration pressure, where NFP = (P_GC − P_BS) − π_GC. As plasma is filtered along the capillary, its protein concentrates and π_GC rises (Landis–Pappenheimer), so NFP falls towards zero. Afferent and efferent resistances set P_GC and renal plasma flow; here both are solved together, with autoregulation and angiotensin II acting on them.",
+     "phd": "Whether the capillary reaches filtration equilibrium decides whether GFR is plasma-flow-dependent: near equilibrium, raising plasma flow raises GFR almost proportionally. Efferent constriction raises P_GC but lowers plasma flow, so its effect on GFR is biphasic. The model integrates the Starling forces along the capillary to show both."
+    },
+    "hint": {
+     "ms": "Tap an arteriole, the filter or Bowman’s space in the figure to learn about it."
+    },
+    "autoNote": {
+     "ms": "Your blood pressure goes up and down all day, but your kidneys keep filtering at almost the same rate. They do it by tightening or relaxing the little artery going into each filter.",
+     "hs": "Two reflexes keep GFR steady: the afferent arteriole’s muscle tightens when it is stretched (myogenic response), and the macula densa tightens it when too much salt reaches it (tubuloglomerular feedback). Below about 80 mmHg they can’t keep up, and the kidney releases renin.",
+     "college": "Myogenic and tubuloglomerular feedback adjust afferent resistance in seconds, flattening RBF and GFR between ~80 and 180 mmHg. When glomerular pressure falls further, renin rises and angiotensin II constricts the efferent arteriole, propping up P_GC at the cost of plasma flow. Switch autoregulation off to see the raw pressure dependence.",
+     "phd": "A loop diuretic blinds the macula densa (NKCC2 is its salt sensor), abolishing tubuloglomerular feedback and stimulating renin; ACE inhibitors remove efferent angiotensin II tone, which is why GFR falls when perfusion pressure is low (bilateral renal artery stenosis, volume depletion) and why they slow progression of proteinuric CKD."
+    },
+    "clearNote": {
+     "ms": "Doctors measure how well kidneys work by checking how fast they clear a substance like creatinine from the blood.",
+     "hs": "Clearance is the volume of plasma completely cleaned of a substance each minute: (urine concentration × urine flow) ÷ plasma concentration. A substance that is filtered but not reabsorbed or secreted, like inulin, has a clearance equal to the GFR.",
+     "college": "Clearance below GFR means net reabsorption (glucose, urea, sodium); above GFR means net secretion (creatinine slightly, PAH almost completely, so PAH clearance ≈ renal plasma flow). eGFR equations estimate GFR from plasma creatinine, age and sex.",
+     "phd": "Creatinine overestimates GFR by 10–20% from tubular secretion (OCT2/MATE), more so as GFR falls; trimethoprim and cimetidine raise creatinine by blocking secretion without changing GFR. Cystatin C avoids the muscle-mass dependence."
+    }
+   },
+   "concentrate": {
+    "nav": "Concentrating",
+    "kicker": "Saving water",
+    "title": "Concentrating urine: a salty gradient and a hormone",
+    "intro": {
+     "ms": "Your kidneys can make urine four times more concentrated than your blood, or much more dilute. The trick is a hairpin-shaped tube, the loop of Henle, that piles up salt deep in the kidney. When a hormone called ADH opens water channels, water is pulled out of the urine by that salt, and you save water.",
+     "hs": "The ascending limb of the loop pumps salt out but lets no water follow, so the deep medulla becomes very salty (up to ~1200 mOsm/kg). The collecting duct then passes through that salty region. With ADH, its water channels (aquaporins) open and water leaves; without ADH, the dilute fluid passes straight through. Step through the multiplier, then try the water experiments below.",
+     "college": "The countercurrent multiplier: the thick ascending limb (NKCC2) creates a ~200 mOsm/kg ‘single effect’ at each level, and flow round the hairpin multiplies it into an axial gradient. Urea recycling (UT-A1, ADH-dependent) adds to the inner medulla, and the vasa recta act as countercurrent exchangers so blood doesn’t wash the gradient away.",
+     "phd": "How the inner medulla, where the thin ascending limb has no active transport, is concentrated remains debated: passive models need urea and NaCl separation, and 3D tubule–vessel architecture may matter. The model uses the classic single-effect stepping for the gradient and adds an ADH-dependent urea term."
+    },
+    "hint": {
+     "ms": "Tap the loop, the collecting duct or the space between them."
+    },
+    "steps": [
+     {
+      "name": "Pump",
+      "ms": "The ascending limb pumps salt out, so the fluid around it and in the descending limb gets saltier.",
+      "hs": "At each level, the thick ascending limb pumps NaCl into the interstitium until it is 200 mOsm/kg more concentrated than the fluid inside. Water leaves the descending limb to match.",
+      "college": "NKCC2 and Na⁺/K⁺-ATPase establish a transverse 200 mOsm/kg gradient; the descending limb (AQP1) equilibrates with the interstitium by losing water.",
+      "phd": "The single effect is limited by back-leak and by the TAL’s maximal transport rate; furosemide abolishes it."
+     },
+     {
+      "name": "Flow",
+      "ms": "New fluid comes in at the top and everything moves along the hairpin.",
+      "hs": "Fluid moves down the descending limb, round the bend and up the ascending limb, carrying the extra salt deeper with each step.",
+      "college": "Axial flow carries each level’s fluid to the next, so repeated small transverse differences multiply into a large corticomedullary gradient.",
+      "phd": "The steady-state gradient scales with loop length and single-effect size and falls with flow rate (osmotic diuresis washes it out)."
+     }
+    ],
+    "waterNote": {
+     "ms": "Drink a big glass of water and ADH falls, so you make lots of pale urine. Go without water and ADH rises, so you save every drop you can.",
+     "hs": "ADH is released by the posterior pituitary when the blood gets even 1–2% more concentrated, and also when blood pressure falls a lot. In diabetes insipidus there is no ADH, or the kidney ignores it, so huge amounts of dilute urine are made. In SIADH there is too much ADH, so water is kept and the blood becomes dilute.",
+     "college": "Osmoreceptors in the hypothalamus raise ADH ~0.5 pg/mL per mOsm/kg above a threshold of ~284; ADH acts on V2 receptors → cAMP → AQP2 insertion. Urine flow = osmole excretion ÷ urine osmolality, so the same ~800 mOsm/day leaves in 0.7 L or 13 L depending on ADH. A water deprivation test separates central DI (responds to desmopressin) from nephrogenic DI (does not).",
+     "phd": "The model lags AQP2 insertion by ~20 min and lets thirst set intake above a habitual floor. Hyponatraemia in SIADH develops only if intake exceeds the fixed excretion capacity; treatment is fluid restriction, raising solute load (urea) or vaptans. Lithium causes nephrogenic DI by downregulating AQP2 via GSK3β."
+    }
+   },
+   "balance": {
+    "nav": "Acid–base",
+    "kicker": "Keeping blood just right",
+    "title": "Acid–base: the kidneys and lungs share the job",
+    "intro": {
+     "ms": "Your blood has to stay very slightly alkaline, at a pH of about 7.4. Your lungs help by breathing out carbon dioxide (an acid gas), and your kidneys help by keeping bicarbonate (a base) and getting rid of extra acid in the urine.",
+     "hs": "pH depends on the ratio of bicarbonate (HCO₃⁻, controlled by the kidneys) to carbon dioxide (CO₂, controlled by the lungs). When one changes, the other adjusts to bring pH back: the lungs within minutes to hours, the kidneys over days. Pick a disturbance and watch both respond.",
+     "college": "Henderson–Hasselbalch: pH = 6.1 + log₁₀([HCO₃⁻] ÷ 0.03·PaCO₂). The kidneys reclaim all ~4,300 mmol/day of filtered bicarbonate (mostly in the proximal tubule) and make new bicarbonate by excreting ~50–70 mmol/day of acid as ammonium and titratable acid. The Davenport diagram shows primary disturbances and their compensation.",
+     "phd": "Expected compensation: metabolic acidosis, PaCO₂ = 1.5·HCO₃⁻ + 8 ± 2 (Winter); acute respiratory acidosis +1 HCO₃⁻ per 10 mmHg, chronic +3.5; acute respiratory alkalosis −2, chronic −5. A result outside these ranges means a mixed disorder. Ammoniagenesis from glutamine is the adaptable part of renal acid excretion."
+    },
+    "hint": {
+     "ms": "Tap a cell or a transporter in the figure."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "The kidneys through the lens of every body system",
+    "intro": {
+     "ms": "Your kidneys don’t just make urine. They help control your blood pressure, make hormones, keep your bones strong and work with almost every other organ.",
+     "hs": "The kidneys are part of the urinary system, but they also make hormones (renin, EPO, active vitamin D), control blood volume and pressure, and balance salt, water, potassium, calcium and acid for every other system.",
+     "college": "Through the renin–angiotensin–aldosterone system, EPO, 1,25-dihydroxyvitamin D and their control of extracellular fluid volume, the kidneys are as much an endocrine and cardiovascular organ as an excretory one.",
+     "phd": "Chronic kidney disease illustrates the reach: hypertension, anaemia, mineral bone disease, metabolic acidosis, hyperkalaemia, accelerated atherosclerosis and immune dysfunction."
+    }
+   }
+  },
+  "segments": [
+   {
+    "id": "glom",
+    "part": "glomerulus",
+    "name": "Glomerulus and Bowman’s capsule",
+    "ms": "The filter: water, salt and sugar pass through, blood cells and proteins stay in.",
+    "hs": "Plasma is filtered into Bowman’s space: everything small, nothing as big as albumin.",
+    "college": "Filtrate is an ultrafiltrate of plasma, iso-osmotic (~290 mOsm/kg), essentially protein-free.",
+    "phd": "Sieving depends on size, charge and shape; albumin’s sieving coefficient is ~0.0006."
+   },
+   {
+    "id": "pct",
+    "part": "pct",
+    "name": "Proximal tubule",
+    "ms": "Takes back most of the water and salt, and all the sugar.",
+    "hs": "Reabsorbs about two thirds of the water and salt, all the glucose and amino acids, and most bicarbonate. The fluid stays as concentrated as blood.",
+    "college": "Iso-osmotic reabsorption of ~65% of filtered Na⁺ and water (NHE3, SGLT2, AQP1), ~80% of HCO₃⁻, nearly all glucose and amino acids; secretion of organic acids and bases.",
+    "phd": "Glomerulotubular balance keeps fractional proximal reabsorption constant as GFR changes (peritubular Starling forces, filtered-load-dependent cotransport)."
+   },
+   {
+    "id": "tdl",
+    "part": "tdl",
+    "name": "Descending limb",
+    "ms": "Dips down into the salty middle, and water leaks out.",
+    "hs": "Permeable to water but not salt, so water leaves into the salty medulla and the fluid gets more concentrated.",
+    "college": "AQP1-rich, so tubular fluid equilibrates osmotically with the rising interstitial osmolality.",
+    "phd": "Long-looped descending limbs lose AQP1 in their lower part; urea and NaCl handling there is still debated."
+   },
+   {
+    "id": "tal",
+    "part": "tal",
+    "name": "Ascending limb",
+    "ms": "Pumps salt out but keeps water in, so the fluid gets more dilute.",
+    "hs": "Water-tight but pumps out NaCl, so the fluid leaving is more dilute than blood: the ‘diluting segment’.",
+    "college": "NKCC2 in the thick ascending limb reabsorbs ~25% of filtered NaCl, creating the medullary gradient; also Ca²⁺ and Mg²⁺ reabsorption paracellularly.",
+    "phd": "ROMK recycling of K⁺ makes the lumen positive, driving paracellular cation reabsorption; Bartter syndrome mimics a loop diuretic."
+   },
+   {
+    "id": "dct",
+    "part": "dct",
+    "name": "Distal tubule",
+    "ms": "Fine-tunes the salt.",
+    "hs": "Reabsorbs a little more salt (and calcium) and stays water-tight, so the fluid gets even more dilute.",
+    "college": "NCC (thiazide-sensitive) reabsorbs ~5% of filtered NaCl; PTH-regulated Ca²⁺ reabsorption.",
+    "phd": "WNK kinases link K⁺ status to NCC activity, coordinating NaCl and K⁺ excretion (Gordon syndrome)."
+   },
+   {
+    "id": "cd",
+    "part": "cd",
+    "name": "Collecting duct",
+    "ms": "Here a hormone called ADH decides how much water you save.",
+    "hs": "With ADH, water channels open and water is pulled into the salty medulla, making concentrated urine. Aldosterone decides how much salt is kept and potassium is lost.",
+    "college": "Principal cells (ENaC, ROMK, AQP2) are regulated by aldosterone and ADH; intercalated cells secrete H⁺ or HCO₃⁻.",
+    "phd": "Final urine osmolality ranges from ~50 to ~1200 mOsm/kg; maximal values need both ADH and an intact medullary gradient."
+   }
+  ],
+  "adh": {
+   "normal": {
+    "name": "Normal",
+    "ms": "ADH rises when your blood is too concentrated and falls when it is too dilute.",
+    "hs": "Osmoreceptors release ADH in proportion to plasma osmolality, keeping it near 287 mOsm/kg."
+   },
+   "central": {
+    "name": "Central DI",
+    "ms": "The brain makes almost no ADH, so the kidneys can’t save water: lots of dilute urine and a lot of thirst.",
+    "hs": "Central diabetes insipidus: the hypothalamus or pituitary makes little ADH (after head injury, surgery or a tumour). Urine is dilute and plentiful whatever the blood is like.",
+    "college": "Central DI: inappropriately dilute urine with high-normal or high plasma osmolality; desmopressin concentrates the urine, which is the diagnostic test.",
+    "phd": "Polyuria >3 L/day with Uosm <300; copeptin after hypertonic saline or arginine now distinguishes central DI from primary polydipsia better than water deprivation."
+   },
+   "nephro": {
+    "name": "Nephrogenic DI",
+    "ms": "The brain makes ADH but the kidneys can’t respond to it, so urine stays dilute.",
+    "hs": "Nephrogenic diabetes insipidus: ADH is high, but the collecting duct ignores it (lithium, high calcium, or faulty V2 receptors or aquaporins). Desmopressin doesn’t help.",
+    "college": "V2 receptor (X-linked) or AQP2 mutations, lithium, hypercalcaemia or hypokalaemia reduce collecting-duct response; thiazides paradoxically reduce urine volume by lowering distal delivery.",
+    "phd": "Thiazides work by mild volume contraction increasing proximal reabsorption; amiloride prevents lithium entry via ENaC in lithium-induced NDI."
+   },
+   "siadh": {
+    "name": "SIADH",
+    "ms": "Too much ADH all the time, so the body keeps too much water and the blood becomes watery.",
+    "hs": "Syndrome of inappropriate ADH: ADH stays high (from some lung tumours, brain conditions or drugs), so urine stays concentrated even when the blood is dilute, and blood sodium falls.",
+    "college": "Euvolaemic hyponatraemia with inappropriately concentrated urine (>100 mOsm/kg) and urinary Na⁺ >30 mmol/L; the degree depends on water intake.",
+    "phd": "Escape from antidiuresis (AQP2 downregulation) limits the fall in sodium; correct chronic hyponatraemia slowly (<8–10 mmol/L per day) to avoid osmotic demyelination."
+   }
+  },
+  "water": {
+   "drink": {
+    "ms": "You drank a litre of water. Watch the blood get a little more dilute, ADH drop and a flood of pale urine about an hour later.",
+    "hs": "The water is absorbed over about half an hour, plasma osmolality falls a few mOsm/kg, ADH switches off and urine flow peaks within an hour or two.",
+    "college": "A water load suppresses ADH within minutes; AQP2 is removed from the apical membrane over ~20–30 min, so free-water clearance rises and the load is excreted in ~2–3 h.",
+    "phd": "With fixed ADH (SIADH) the load is retained almost entirely, which is the basis of the (now rarely used) water-loading test."
+   },
+   "deprive": {
+    "ms": "No water to drink. Your blood slowly gets more concentrated, ADH rises and your urine becomes small and dark.",
+    "hs": "Without water, you still lose water in breath, sweat and urine. Plasma osmolality creeps up, ADH rises, and urine becomes as concentrated as the medulla allows.",
+    "college": "This is the water deprivation test: in health Uosm rises above ~800 and plateaus; in DI it stays low while plasma osmolality and sodium climb, and body weight falls. Stop when 3–5% of weight is lost.",
+    "phd": "A plateau in Uosm (<30 mOsm/kg change over 3 h) or Posm >295 ends the deprivation phase; then desmopressin separates central (Uosm rises >50%) from nephrogenic DI."
+   },
+   "ddavp": {
+    "ms": "You took desmopressin, a medicine that works like ADH. If your kidneys can respond, urine gets concentrated for about 8–12 hours.",
+    "hs": "Desmopressin acts on the same V2 receptors as ADH. It works in central DI but not in nephrogenic DI.",
+    "college": "dDAVP is a V2-selective analogue with a longer half-life; drinking normally while on it risks water retention and hyponatraemia.",
+    "phd": "In central DI Uosm rises >50% after desmopressin; <10% suggests nephrogenic DI; partial forms fall in between."
+   },
+   "ddavpNephro": {
+    "ms": "Desmopressin doesn’t work here: the kidneys can’t respond to it, just like they can’t respond to the body’s own ADH.",
+    "hs": "In nephrogenic DI the receptor or the water channels don’t work, so even a big dose of desmopressin barely changes the urine.",
+    "college": "The lack of response to dDAVP is diagnostic of nephrogenic DI."
+   },
+   "skip": {
+    "ms": "Jumped six hours ahead.",
+    "hs": "Jumped six hours ahead."
+   }
+  },
+  "ab": {
+   "none": {
+    "name": "Balanced",
+    "ms": "pH 7.4: just right. Bicarbonate and carbon dioxide are in their usual ratio of 20 to 1.",
+    "hs": "Normal: pH 7.35–7.45, PaCO₂ ~40 mmHg, HCO₃⁻ ~24 mmol/L. The kidneys reclaim all filtered bicarbonate and excrete the day’s acid as ammonium and titratable acid.",
+    "college": "Each day the diet and metabolism produce ~1 mmol/kg of non-volatile acid; the kidneys excrete it and regenerate the bicarbonate it consumed."
+   },
+   "keto": {
+    "name": "Ketoacidosis",
+    "ms": "In uncontrolled diabetes, the body makes acids called ketones. They use up bicarbonate and the blood becomes acidic. You breathe deeply to blow off CO₂.",
+    "hs": "Diabetic ketoacidosis: ketoacids consume bicarbonate (metabolic acidosis with a high anion gap). The lungs compensate with deep, fast Kussmaul breathing; the kidneys make more ammonium.",
+    "college": "High-anion-gap metabolic acidosis: unmeasured anions (β-hydroxybutyrate, acetoacetate) replace HCO₃⁻. Expected PaCO₂ = 1.5·HCO₃⁻ + 8. K⁺ shifts out of cells despite total-body depletion from osmotic diuresis.",
+    "phd": "Ketoacid anions are filtered and excreted with Na⁺ and K⁺, so the anion gap can underestimate the acid load; insulin drives K⁺ into cells, so replace K⁺ before it falls."
+   },
+   "diarr": {
+    "name": "Diarrhoea",
+    "ms": "Diarrhoea loses bicarbonate from the gut, so the blood becomes acidic.",
+    "hs": "Losing bicarbonate-rich gut fluid causes metabolic acidosis with a normal anion gap (chloride rises instead). The kidneys respond by making lots of ammonium.",
+    "college": "Normal-anion-gap (hyperchloraemic) acidosis; a negative urine anion gap shows appropriate renal NH₄⁺ excretion, which separates GI loss from renal tubular acidosis.",
+    "phd": "Urine osmolal gap is a better surrogate of NH₄⁺ than the urine anion gap when unusual anions (ketones, hippurate) are present."
+   },
+   "vomit": {
+    "name": "Vomiting",
+    "ms": "Vomiting loses stomach acid, so the blood becomes too alkaline.",
+    "hs": "Losing gastric acid leaves extra bicarbonate (metabolic alkalosis). Breathing slows a little to keep CO₂. Normally the kidneys would dump the bicarbonate, but dehydration and low chloride make them hold on to it.",
+    "college": "Generation by HCl loss; maintenance by volume depletion, hypochloraemia and hyperaldosteronism (proximal HCO₃⁻ reabsorption up, pendrin down). Urine Cl⁻ <20 mmol/L shows it will respond to saline.",
+    "phd": "Paradoxical aciduria: with severe hypokalaemia and volume depletion, H⁺ secretion continues despite systemic alkalosis."
+   },
+   "hypo": {
+    "name": "Under-breathing (CO₂ kept)",
+    "ms": "If you can’t breathe out enough carbon dioxide, it builds up and the blood becomes acidic. Over a few days, your kidneys keep more bicarbonate to help.",
+    "hs": "Respiratory acidosis (COPD, drugs that slow breathing, weak muscles): CO₂ rises. Within minutes blood buffers raise bicarbonate a little; over 3–5 days the kidneys add much more.",
+    "college": "Acute: HCO₃⁻ rises ~1 mmol/L per 10 mmHg PaCO₂. Chronic: ~3.5 mmol/L per 10 mmHg, through increased proximal HCO₃⁻ reabsorption and NH₄⁺ excretion.",
+    "phd": "Post-hypercapnic metabolic alkalosis follows rapid correction of chronic CO₂ retention (e.g. on a ventilator) until the kidneys excrete the retained bicarbonate."
+   },
+   "hyper": {
+    "name": "Over-breathing (CO₂ blown off)",
+    "ms": "Breathing too fast blows off carbon dioxide, so the blood becomes alkaline. You may feel tingly. If it lasts days, like at high altitude, the kidneys let bicarbonate go.",
+    "hs": "Respiratory alkalosis (anxiety, altitude, pain, fever): CO₂ falls. The kidneys compensate over days by excreting bicarbonate.",
+    "college": "Acute: HCO₃⁻ falls ~2 mmol/L per 10 mmHg; chronic: ~5 mmol/L per 10 mmHg. Low ionised calcium (more bound to albumin) explains tingling and cramps.",
+    "phd": "Chronic respiratory alkalosis is the only disorder in which compensation can return pH to normal; acetazolamide speeds altitude acclimatisation by causing bicarbonaturia."
+   }
+  },
+  "parts": {
+   "capsule": {
+    "name": "Renal capsule",
+    "kind": "Connective tissue",
+    "systems": [
+     "urinary",
+     "immune"
+    ],
+    "related": [
+     "cortex"
+    ],
+    "ms": "A tough, thin skin wrapped tightly around the kidney that protects it.",
+    "hs": "A tough fibrous layer around the kidney. Outside it are fat and a fascia that hold the kidney in place against the back wall of the abdomen.",
+    "college": "Fibrous capsule, then perirenal fat and Gerota’s fascia; the capsule is poorly distensible, so a swollen kidney (obstruction, pyelonephritis) stretches it and causes flank pain.",
+    "phd": "Low capsular compliance means interstitial oedema raises intrarenal pressure, compressing peritubular capillaries and tubules, a contributor to ‘renal compartment syndrome’ in congestion."
+   },
+   "cortex": {
+    "name": "Renal cortex",
+    "kind": "Tissue",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "glomerulus",
+     "pct",
+     "column"
+    ],
+    "ms": "The outer layer. All of the kidney’s million tiny filters sit here.",
+    "hs": "The cortex holds the glomeruli, proximal and distal tubules. It gets about 90% of the kidney’s blood flow.",
+    "college": "Contains glomeruli and convoluted tubules; its fluid is iso-osmotic (~300 mOsm/kg). It extends between the pyramids as renal columns.",
+    "phd": "Cortical blood flow, ~4 mL/min/g, is among the highest per gram of any organ; cortical thinning on ultrasound is a marker of chronic kidney disease."
+   },
+   "pyramid": {
+    "name": "Renal pyramid (medulla)",
+    "kind": "Tissue",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "papilla",
+     "tal",
+     "cd",
+     "vasa"
+    ],
+    "ms": "Cone-shaped parts of the inner kidney, striped because they are full of tubes running to the tip. It is very salty in here.",
+    "hs": "The medulla is made of 8–18 pyramids, striped with loops of Henle and collecting ducts. Its salty gradient, rising to ~1200 mOsm/kg at the tip, lets the kidney concentrate urine.",
+    "college": "Outer and inner medulla contain loops of Henle, collecting ducts and vasa recta arranged in parallel, the countercurrent architecture that builds and preserves the osmotic gradient.",
+    "phd": "Low medullary blood flow and high transport make the outer medulla chronically hypoxic; papillary necrosis follows analgesic abuse, sickle cell disease or diabetes."
+   },
+   "column": {
+    "name": "Renal column",
+    "kind": "Tissue",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "cortex",
+     "arcuate"
+    ],
+    "ms": "Strips of the outer layer that dip down between the pyramids.",
+    "hs": "Extensions of the cortex between pyramids, carrying the interlobar blood vessels.",
+    "college": "Columns of Bertin carry interlobar arteries and veins towards the corticomedullary junction.",
+    "phd": "A prominent column of Bertin can mimic a tumour on imaging."
+   },
+   "papilla": {
+    "name": "Renal papilla",
+    "kind": "Tissue",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "pyramid",
+     "minorCalyx",
+     "cd"
+    ],
+    "ms": "The tip of each pyramid, where urine drips out.",
+    "hs": "Collecting ducts open at the papilla into a minor calyx. It is the most concentrated part of the kidney.",
+    "college": "Ducts of Bellini open on the area cribrosa; the papillary interstitium reaches the medulla’s highest osmolality.",
+    "phd": "Randall’s plaques (calcium phosphate in the papillary interstitium) seed most calcium oxalate stones."
+   },
+   "minorCalyx": {
+    "name": "Minor calyx",
+    "kind": "Collecting system",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "papilla",
+     "majorCalyx"
+    ],
+    "ms": "A little cup that catches urine from a pyramid.",
+    "hs": "A cup around each papilla. Its muscle wall starts the waves that push urine onwards.",
+    "college": "Pacemaker cells near the calyces initiate ureteric peristalsis.",
+    "phd": "Atypical smooth muscle (interstitial-like) cells at the pelvicalyceal junction set peristaltic frequency, which rises with urine flow."
+   },
+   "majorCalyx": {
+    "name": "Major calyx",
+    "kind": "Collecting system",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "minorCalyx",
+     "pelvis"
+    ],
+    "ms": "Bigger cups made by joining small cups. There are two or three.",
+    "hs": "Two or three major calyces collect from the minor calyces and empty into the renal pelvis.",
+    "college": "Upper, middle and lower major calyces drain into the pelvis.",
+    "phd": "Stones lodge in lower-pole calyces, whose geometry limits clearance after lithotripsy."
+   },
+   "pelvis": {
+    "name": "Renal pelvis",
+    "kind": "Collecting system",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "majorCalyx",
+     "ureter"
+    ],
+    "ms": "The funnel that collects all the urine and pours it into the ureter.",
+    "hs": "The funnel where the calyces meet. If the ureter is blocked (by a stone, for example), urine backs up and the pelvis swells: hydronephrosis.",
+    "college": "When the outflow is obstructed, pelvic and tubular pressure rise, opposing filtration (raised P_BS) and causing hydronephrosis.",
+    "phd": "Most antenatal hydronephrosis is transient; pelviureteric junction obstruction is its commonest obstructive cause."
+   },
+   "ureter": {
+    "name": "Ureter",
+    "kind": "Tube",
+    "systems": [
+     "urinary",
+     "nervous"
+    ],
+    "related": [
+     "pelvis"
+    ],
+    "ms": "A thin tube that carries urine from the kidney to the bladder. It squeezes it down in waves.",
+    "hs": "A muscular tube about 25–30 cm long. Peristaltic waves, 2–6 a minute, push urine down to the bladder.",
+    "college": "Peristalsis is myogenic, modulated by autonomic nerves; it enters the bladder obliquely, forming a valve that stops reflux.",
+    "phd": "Renal colic: a stone stretches the ureter, and the pain is referred along T11–L2 dermatomes, from loin to groin."
+   },
+   "renalArtery": {
+    "name": "Renal artery",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "arcuate",
+     "afferent"
+    ],
+    "ms": "Brings blood straight from the main artery, the aorta. About a fifth of all your blood goes to your kidneys.",
+    "hs": "Carries about 1 L of blood a minute, a fifth of the cardiac output, even though the kidneys are only 0.5% of body weight.",
+    "college": "Divides into segmental (end) arteries; narrowing (atherosclerosis, fibromuscular dysplasia) lowers renal perfusion pressure and activates renin.",
+    "phd": "Renovascular hypertension: Goldblatt’s clipped-kidney models; bilateral stenosis makes GFR angiotensin-II-dependent, so ACE inhibitors can precipitate acute kidney injury."
+   },
+   "renalVein": {
+    "name": "Renal vein",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "renalArtery"
+    ],
+    "ms": "Takes the cleaned blood back to the heart.",
+    "hs": "Drains into the inferior vena cava. Blood leaving the kidney has given up waste and the right amount of water and salt.",
+    "college": "Renal venous blood is only slightly desaturated (high flow, modest O₂ use) and carries newly made bicarbonate and EPO.",
+    "phd": "Raised renal venous pressure (venous congestion in heart failure) lowers GFR more than equivalent falls in arterial pressure: the cardiorenal syndrome."
+   },
+   "arcuate": {
+    "name": "Interlobar and arcuate arteries",
+    "kind": "Blood vessels",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "renalArtery",
+     "afferent",
+     "column"
+    ],
+    "ms": "Branches of the artery that spread out all through the kidney.",
+    "hs": "Interlobar arteries run between pyramids, arch over their bases as arcuate arteries, and send interlobular branches up into the cortex to the glomeruli.",
+    "college": "Segmental → interlobar → arcuate → interlobular (cortical radiate) → afferent arterioles: a tree with no anastomoses, so a blocked branch infarcts its territory.",
+    "phd": "Renal infarcts are wedge-shaped because of this end-arterial anatomy; cholesterol emboli lodge in arcuate and interlobular arteries."
+   },
+   "adrenal": {
+    "name": "Adrenal gland",
+    "kind": "Gland",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "cd"
+    ],
+    "link": {
+     "href": "../index.html?live=endocrine",
+     "label": "See its hormones in the body"
+    },
+    "ms": "A little hat on top of each kidney that makes hormones like adrenaline and cortisol.",
+    "hs": "Sits on the kidney but is a separate gland. Its outer layer makes aldosterone, which tells the kidney to keep salt and lose potassium.",
+    "college": "Zona glomerulosa aldosterone secretion is driven by angiotensin II and plasma K⁺; aldosterone acts on the principal cells of the collecting duct.",
+    "phd": "Primary aldosteronism (Conn’s) causes hypertension with hypokalaemia and suppressed renin; screening uses the aldosterone-to-renin ratio."
+   },
+   "sinus": {
+    "name": "Renal sinus",
+    "kind": "Space",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "pelvis",
+     "renalArtery"
+    ],
+    "ms": "A space filled with fat around the pelvis, where blood vessels come in and out.",
+    "hs": "A fat-filled space inside the hilum holding the calyces, pelvis, vessels, nerves and lymphatics.",
+    "college": "The hilum faces medially; from front to back sit the renal vein, artery and pelvis.",
+    "phd": "Renal sinus fat increases with visceral obesity and has been linked to hypertension and CKD."
+   },
+   "glomerulus": {
+    "name": "Glomerulus",
+    "kind": "Capillary tuft",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "bowman",
+     "afferent",
+     "efferent",
+     "barrier"
+    ],
+    "ms": "A tiny ball of blood vessels that works as a filter. You have about two million of them.",
+    "hs": "A knot of capillaries with leaky walls. Blood pressure pushes plasma (but not blood cells or proteins) through them into Bowman’s capsule.",
+    "college": "Fenestrated endothelium, basement membrane and podocyte slit diaphragms form the filtration barrier; P_GC (~55 mmHg) is high because the capillary sits between two arterioles.",
+    "phd": "Glomerular hyperfiltration in remaining nephrons (diabetes, nephron loss) raises single-nephron GFR and P_GC, causing podocyte stress and glomerulosclerosis: the Brenner hypothesis."
+   },
+   "bowman": {
+    "name": "Bowman’s capsule",
+    "kind": "Epithelium",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "glomerulus",
+     "pct"
+    ],
+    "ms": "A cup around the filter that catches the fluid and sends it into the tubule.",
+    "hs": "Collects the filtrate. The pressure inside it (about 10 mmHg) pushes back against filtration; it rises if urine can’t drain away.",
+    "college": "Hydrostatic pressure in Bowman’s space opposes filtration; ureteric obstruction raises it, lowering GFR.",
+    "phd": "Crescents (parietal epithelial cell proliferation in Bowman’s space) mark rapidly progressive glomerulonephritis."
+   },
+   "barrier": {
+    "name": "Filtration barrier",
+    "kind": "Three layers",
+    "systems": [
+     "urinary",
+     "immune"
+    ],
+    "related": [
+     "glomerulus",
+     "podocyte"
+    ],
+    "ms": "Three very fine layers that let water and small things through but keep blood cells and proteins in.",
+    "hs": "Capillary wall with holes, a basement membrane, and the feet of podocyte cells. It stops albumin, so protein in the urine is a sign of damage.",
+    "college": "Size- and charge-selective: molecules under ~7 kDa (a radius under about 2 nm, like inulin) pass freely, myoglobin (17 kDa) about three-quarters as freely, albumin (66 kDa, negative) barely. Kf = hydraulic permeability × area, ~12 mL/min/mmHg per two kidneys.",
+    "phd": "Nephrin and podocin form the slit diaphragm; mutations cause congenital nephrotic syndrome. Proximal tubule megalin–cubilin reclaims the small amount of albumin that is filtered."
+   },
+   "podocyte": {
+    "name": "Podocyte",
+    "kind": "Cell",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "barrier"
+    ],
+    "ms": "Cells with little feet that wrap around the capillaries and make the final, finest part of the sieve.",
+    "hs": "Their interlocking ‘foot processes’ leave narrow slits; damage to podocytes lets protein leak into the urine.",
+    "college": "Foot-process effacement is the hallmark of minimal change disease and FSGS.",
+    "phd": "Podocytes are terminally differentiated; loss beyond ~20–40% leads to progressive glomerulosclerosis."
+   },
+   "afferent": {
+    "name": "Afferent arteriole",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "glomerulus",
+     "jga",
+     "efferent"
+    ],
+    "ms": "The little artery going into the filter. Narrowing it is like turning a tap down: less pressure, less filtering.",
+    "hs": "Its muscle tightens when blood pressure rises (myogenic response) and when the macula densa senses too much salt, so filtration stays steady. Sympathetic nerves tighten it in exercise and shock.",
+    "college": "Constriction lowers P_GC and RPF, so GFR falls; dilation does the reverse. NSAIDs remove prostaglandin dilation, risky when perfusion is low.",
+    "phd": "TGF is mediated by adenosine (A1 receptors) and ATP from the macula densa; the myogenic response responds within seconds, TGF over ~30 s, and the two interact non-linearly."
+   },
+   "efferent": {
+    "name": "Efferent arteriole",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory",
+     "endocrine"
+    ],
+    "related": [
+     "glomerulus",
+     "ptc",
+     "vasa"
+    ],
+    "ms": "The little artery leaving the filter. Narrowing it backs up the pressure, so more is filtered.",
+    "hs": "Angiotensin II tightens it more than the afferent arteriole, which props up filtration when blood pressure is low. ACE inhibitors relax it.",
+    "college": "Constriction raises P_GC and filtration fraction but lowers plasma flow; very strong constriction lowers GFR as the capillary approaches filtration equilibrium.",
+    "phd": "Efferent outflow becomes the peritubular capillaries, whose high oncotic and low hydrostatic pressure favour proximal reabsorption, coupling filtration fraction to reabsorption."
+   },
+   "jga": {
+    "name": "Juxtaglomerular cells",
+    "kind": "Cells",
+    "systems": [
+     "endocrine",
+     "circulatory"
+    ],
+    "related": [
+     "afferent",
+     "macula"
+    ],
+    "ms": "Cells in the wall of the incoming artery that release renin when blood pressure falls.",
+    "hs": "They release renin when the pressure in the afferent arteriole falls, when the macula densa senses too little salt, or when sympathetic nerves fire.",
+    "college": "Baroreceptor, macula densa (via prostaglandins, NO) and β1-adrenergic inputs control renin, which starts angiotensin II and aldosterone production.",
+    "phd": "Renin is the rate-limiting step of the RAAS; plasma renin activity separates high-renin (renovascular, diuretics) from low-renin (primary aldosteronism, Liddle) hypertension."
+   },
+   "macula": {
+    "name": "Macula densa",
+    "kind": "Sensor cells",
+    "systems": [
+     "urinary",
+     "endocrine"
+    ],
+    "related": [
+     "tal",
+     "jga",
+     "afferent"
+    ],
+    "ms": "Sensor cells where the tubule touches its own filter. They taste the salt in the fluid and tell the filter to speed up or slow down.",
+    "hs": "If too much salt reaches them, they tighten the afferent arteriole (tubuloglomerular feedback). If too little, they release signals that raise renin.",
+    "college": "They sense NaCl through NKCC2; increased delivery → adenosine → afferent constriction. SGLT2 inhibitors raise distal NaCl delivery, restoring TGF and lowering hyperfiltration.",
+    "phd": "Loop diuretics block macula densa NKCC2, so they abolish TGF and stimulate renin despite volume expansion."
+   },
+   "pct": {
+    "name": "Proximal convoluted tubule",
+    "kind": "Tubule",
+    "systems": [
+     "urinary",
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "bowman",
+     "tdl",
+     "nhe3"
+    ],
+    "ms": "The first, twisty part of the tubule. It takes back most of the water and salt and all the sugar.",
+    "hs": "Reabsorbs about 65% of water and salt, all glucose and amino acids, and most bicarbonate. Its cells have a brush border and are packed with mitochondria.",
+    "college": "Na⁺-coupled transport (SGLT2, NHE3, amino acid and phosphate cotransporters) drives iso-osmotic reabsorption; it also makes ammonia from glutamine and activates vitamin D (1α-hydroxylase).",
+    "phd": "Fanconi syndrome (generalised proximal dysfunction) causes glycosuria, aminoaciduria, phosphaturia and type 2 RTA."
+   },
+   "tdl": {
+    "name": "Descending limb of Henle",
+    "kind": "Tubule",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "pct",
+     "atl",
+     "interstitium"
+    ],
+    "ms": "Dips down into the salty middle of the kidney. Water leaks out, so the fluid inside gets more concentrated.",
+    "hs": "Permeable to water (aquaporin-1) but not to salt, so it loses water to the salty medulla.",
+    "college": "Tubular fluid osmolality rises to match the interstitium, reaching ~1200 mOsm/kg at the hairpin of long loops.",
+    "phd": "Water loss here concentrates NaCl for passive exit in the thin ascending limb in the ‘passive model’ of inner medullary concentration."
+   },
+   "atl": {
+    "name": "Thin ascending limb",
+    "kind": "Tubule",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "tdl",
+     "tal"
+    ],
+    "ms": "The tube comes back up. It lets salt out but not water.",
+    "hs": "Water-tight, so salt passes out of it passively into the inner medulla.",
+    "college": "Highly permeable to NaCl, impermeable to water; no active transport.",
+    "phd": "Passive NaCl exit here, with urea entering, is the core of the Kokko–Rector/Stephenson passive mechanism."
+   },
+   "tal": {
+    "name": "Thick ascending limb",
+    "kind": "Tubule",
+    "systems": [
+     "urinary",
+     "musculoskeletal"
+    ],
+    "related": [
+     "atl",
+     "macula",
+     "dct",
+     "interstitium"
+    ],
+    "ms": "The salt pump. It pumps salt out of the tube but keeps the water in, which makes the middle of the kidney salty.",
+    "hs": "Pumps out NaCl using the NKCC2 transporter, the target of loop diuretics like furosemide. It also takes back calcium and magnesium.",
+    "college": "Reabsorbs ~25% of filtered NaCl and dilutes tubular fluid to ~100 mOsm/kg; it makes uromodulin and is the single effect of the multiplier.",
+    "phd": "Paracellular Ca²⁺/Mg²⁺ reabsorption via claudin-16/19 depends on the lumen-positive voltage; the calcium-sensing receptor here explains hypercalcaemia’s diuresis."
+   },
+   "dct": {
+    "name": "Distal convoluted tubule",
+    "kind": "Tubule",
+    "systems": [
+     "urinary",
+     "musculoskeletal"
+    ],
+    "related": [
+     "tal",
+     "cd"
+    ],
+    "ms": "A twisty bit that fine-tunes the salt and calcium.",
+    "hs": "Takes back a little more salt (blocked by thiazide diuretics) and calcium, under parathyroid hormone. It stays water-tight.",
+    "college": "NCC reabsorbs ~5% of NaCl; TRPV5 Ca²⁺ reabsorption is PTH- and vitamin D-regulated; thiazides lower urinary calcium.",
+    "phd": "Gitelman syndrome (NCC loss) mimics thiazides: hypokalaemic alkalosis, hypomagnesaemia, hypocalciuria."
+   },
+   "cd": {
+    "name": "Collecting duct",
+    "kind": "Tubule",
+    "systems": [
+     "urinary",
+     "endocrine"
+    ],
+    "related": [
+     "dct",
+     "papilla",
+     "principal",
+     "aIC"
+    ],
+    "ms": "The last tube. A hormone called ADH opens water channels here so water is saved. Many nephrons share one.",
+    "hs": "ADH inserts aquaporin-2 water channels, so water is drawn into the salty medulla and urine becomes concentrated. Aldosterone makes it keep sodium and lose potassium.",
+    "college": "Principal cells (AQP2, ENaC, ROMK) and intercalated cells (H⁺ or HCO₃⁻ secretion); inner medullary cells carry UT-A1 urea channels.",
+    "phd": "Collecting-duct ENaC is the target of amiloride and triamterene; Liddle syndrome (gain of function) causes low-renin hypertension."
+   },
+   "vasa": {
+    "name": "Vasa recta",
+    "kind": "Blood vessels",
+    "systems": [
+     "circulatory",
+     "urinary"
+    ],
+    "related": [
+     "efferent",
+     "tdl",
+     "interstitium"
+    ],
+    "ms": "Hairpin blood vessels that run beside the loops. They feed the deep kidney without washing away its salt.",
+    "hs": "They take up salt going down and give it back coming up (countercurrent exchange), so the medulla stays salty while still getting blood.",
+    "college": "Countercurrent exchangers: slow flow and the hairpin shape preserve the gradient; high medullary blood flow (osmotic or pressure natriuresis) washes it out.",
+    "phd": "Pressure natriuresis is partly mediated by increased medullary blood flow and interstitial pressure; vasa recta pericytes regulate flow."
+   },
+   "ptc": {
+    "name": "Peritubular capillaries",
+    "kind": "Blood vessels",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "efferent",
+     "pct"
+    ],
+    "ms": "A second set of tiny vessels around the tubules that soak up everything the tubules take back.",
+    "hs": "Low pressure and high protein (left behind after filtration) pull reabsorbed fluid back into the blood.",
+    "college": "Their Starling forces favour uptake; raising filtration fraction raises their oncotic pressure and so proximal reabsorption.",
+    "phd": "Peritubular fibroblasts make EPO in response to low O₂, sensed by HIF prolyl hydroxylases; HIF-PH inhibitors (daprodustat) treat renal anaemia."
+   },
+   "interstitium": {
+    "name": "Medullary interstitium",
+    "kind": "Space",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "tal",
+     "cd",
+     "vasa"
+    ],
+    "ms": "The space between the tubes, which gets saltier the deeper you go.",
+    "hs": "Its osmolality rises from 300 in the cortex to about 1200 mOsm/kg at the papilla, half from salt and, deep down, half from urea.",
+    "college": "Gradient = NaCl (outer medulla, active) + urea (inner medulla, recycled via UT-A1 and the vasa recta).",
+    "phd": "Medullary interstitial cells make prostaglandin E2, which opposes ADH and limits medullary NaCl transport."
+   },
+   "utA1": {
+    "name": "Urea recycling",
+    "kind": "Transport",
+    "systems": [
+     "urinary",
+     "digestive"
+    ],
+    "related": [
+     "cd",
+     "interstitium"
+    ],
+    "ms": "Urea, a waste from protein, is let out deep in the kidney to make it even saltier, which helps save water.",
+    "hs": "ADH opens urea channels deep in the collecting duct. Urea moves into the medulla, adding to the gradient, and some re-enters the loop.",
+    "college": "UT-A1/3 (ADH-dependent) and UT-B (vasa recta) recycle urea; low-protein diets lower maximal concentrating ability.",
+    "phd": "UT-A1/3 knockout mice can’t concentrate urea-rich urine but handle NaCl normally, confirming urea’s specific inner medullary role."
+   },
+   "ptCell": {
+    "name": "Proximal tubule cell",
+    "kind": "Cell",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "nhe3",
+     "carbonic",
+     "nbc",
+     "ammonia"
+    ],
+    "ms": "A cell that takes back bicarbonate (a base) from the filtrate so you don’t lose it in your urine.",
+    "hs": "Secretes H⁺ into the lumen, where it combines with filtered bicarbonate; the CO₂ formed enters the cell and becomes bicarbonate again, which goes to the blood. About 80% of filtered bicarbonate is reclaimed here.",
+    "college": "Luminal NHE3 and carbonic anhydrase IV/II recycle HCO₃⁻; basolateral NBCe1 exports it with Na⁺. Ammoniagenesis from glutamine makes new HCO₃⁻.",
+    "phd": "Proximal (type 2) RTA lowers the HCO₃⁻ threshold; carbonic anhydrase inhibitors mimic it."
+   },
+   "nhe3": {
+    "name": "Na⁺/H⁺ exchanger (NHE3)",
+    "kind": "Transporter",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "ptCell"
+    ],
+    "ms": "Swaps sodium in for acid out.",
+    "hs": "Uses the sodium gradient to push H⁺ into the tubule.",
+    "college": "Main route of proximal Na⁺ and HCO₃⁻ reabsorption; stimulated by angiotensin II and acidosis.",
+    "phd": "Tenapanor, an intestinal NHE3 inhibitor, lowers phosphate absorption in CKD."
+   },
+   "carbonic": {
+    "name": "Carbonic anhydrase",
+    "kind": "Enzyme",
+    "systems": [
+     "urinary",
+     "respiratory"
+    ],
+    "related": [
+     "ptCell",
+     "aIC"
+    ],
+    "ms": "A fast helper that turns carbon dioxide and water into acid and bicarbonate, and back again.",
+    "hs": "Speeds up CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ in the lumen and the cell.",
+    "college": "CA IV (brush border) and CA II (cytosol); acetazolamide blocks them, causing bicarbonaturia.",
+    "phd": "Acetazolamide’s mild metabolic acidosis is exploited for altitude sickness and in central sleep apnoea."
+   },
+   "nbc": {
+    "name": "Na⁺–HCO₃⁻ cotransporter (NBCe1)",
+    "kind": "Transporter",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "ptCell"
+    ],
+    "ms": "The exit door that sends bicarbonate back into your blood.",
+    "hs": "Carries bicarbonate out of the cell into the blood together with sodium.",
+    "college": "Electrogenic 1 Na⁺ : 3 HCO₃⁻ cotransport across the basolateral membrane.",
+    "phd": "NBCe1 mutations cause proximal RTA with eye abnormalities (band keratopathy, cataracts)."
+   },
+   "ammonia": {
+    "name": "Ammoniagenesis",
+    "kind": "Metabolism",
+    "systems": [
+     "urinary",
+     "digestive"
+    ],
+    "related": [
+     "ptCell",
+     "aIC"
+    ],
+    "ms": "The cell breaks down an amino acid, glutamine, to make ammonium (to get rid of acid) and new bicarbonate (for the blood).",
+    "hs": "Each glutamine gives two NH₄⁺ to the urine and two new HCO₃⁻ to the blood. In acidosis this can rise five- to tenfold over days.",
+    "college": "The adaptable part of acid excretion: NH₄⁺ is secreted, recycled in the TAL into the medullary interstitium, and trapped in the acidified collecting-duct lumen.",
+    "phd": "Hyperkalaemia suppresses ammoniagenesis (type 4 RTA); CKD limits it by nephron loss, the main cause of its metabolic acidosis."
+   },
+   "aIC": {
+    "name": "α-intercalated cell",
+    "kind": "Cell",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "hATPase",
+     "ae1",
+     "cd"
+    ],
+    "ms": "A cell in the collecting duct that pumps acid into the urine.",
+    "hs": "Pumps H⁺ into the urine, making it as acidic as pH 4.5, and sends new bicarbonate to the blood.",
+    "college": "Apical H⁺-ATPase and H⁺/K⁺-ATPase; basolateral AE1 Cl⁻/HCO₃⁻ exchange. Titratable acid (phosphate) and trapped NH₄⁺ carry the H⁺. β-intercalated cells do the reverse (pendrin) in alkalosis.",
+    "phd": "Distal (type 1) RTA: inability to acidify urine (<5.5) despite acidosis, with hypokalaemia and nephrocalcinosis; AE1 or H⁺-ATPase subunit mutations."
+   },
+   "hATPase": {
+    "name": "H⁺-ATPase pump",
+    "kind": "Pump",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "aIC"
+    ],
+    "ms": "A pump that uses energy to push acid into the urine.",
+    "hs": "Pumps H⁺ against a thousandfold gradient; aldosterone helps it.",
+    "college": "Vacuolar-type ATPase, stimulated by aldosterone and acidosis; it establishes the minimum urine pH of ~4.5.",
+    "phd": "ATP6V1B1 and ATP6V0A4 mutations cause distal RTA with sensorineural deafness (B1)."
+   },
+   "ae1": {
+    "name": "Cl⁻/HCO₃⁻ exchanger (AE1)",
+    "kind": "Transporter",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "aIC"
+    ],
+    "ms": "Sends new bicarbonate to the blood in swap for chloride.",
+    "hs": "The same protein that red blood cells use for carrying CO₂ (band 3).",
+    "college": "Basolateral AE1 (kidney isoform of band 3) completes transepithelial HCO₃⁻ generation.",
+    "phd": "Some AE1 mutations cause both distal RTA and red cell disorders (Southeast Asian ovalocytosis)."
+   },
+   "principal": {
+    "name": "Principal cell",
+    "kind": "Cell",
+    "systems": [
+     "urinary",
+     "endocrine"
+    ],
+    "related": [
+     "enac",
+     "romk",
+     "nakatpase",
+     "cd"
+    ],
+    "ms": "The collecting duct’s main cell. It keeps sodium, lets potassium go, and opens water channels when ADH says so.",
+    "hs": "Aldosterone makes it reabsorb more sodium and secrete more potassium; ADH makes it insert aquaporin-2 water channels.",
+    "college": "Na⁺ entry via ENaC makes the lumen negative, driving K⁺ secretion via ROMK and BK channels; flow and aldosterone set K⁺ excretion.",
+    "phd": "Spironolactone and amiloride are K⁺-sparing; trimethoprim blocks ENaC and can cause hyperkalaemia."
+   },
+   "enac": {
+    "name": "Epithelial Na⁺ channel (ENaC)",
+    "kind": "Channel",
+    "systems": [
+     "urinary",
+     "endocrine"
+    ],
+    "related": [
+     "principal"
+    ],
+    "ms": "A door that lets sodium back into the body.",
+    "hs": "Opened by aldosterone; blocked by amiloride.",
+    "college": "The final regulated step of Na⁺ reabsorption (~2–3% of filtered load), electrogenic.",
+    "phd": "Proteolytic activation of ENaC by filtered plasmin contributes to Na⁺ retention in nephrotic syndrome."
+   },
+   "romk": {
+    "name": "K⁺ channel (ROMK)",
+    "kind": "Channel",
+    "systems": [
+     "urinary",
+     "circulatory"
+    ],
+    "related": [
+     "principal"
+    ],
+    "ms": "A door that lets potassium out into the urine.",
+    "hs": "Potassium is secreted here; more sodium arriving, faster flow and aldosterone all increase it.",
+    "college": "Distal Na⁺ delivery and flow (loop and thiazide diuretics) increase K⁺ secretion, causing hypokalaemia.",
+    "phd": "High-K⁺ diets turn down WNK–SPAK signalling in the distal convoluted tubule, so NCC is switched off and more Na⁺ reaches ENaC, favouring K⁺ secretion (the potassium switch)."
+   },
+   "nakatpase": {
+    "name": "Na⁺/K⁺-ATPase",
+    "kind": "Pump",
+    "systems": [
+     "urinary"
+    ],
+    "related": [
+     "principal",
+     "ptCell"
+    ],
+    "ms": "The engine that powers almost everything the kidney does, by pushing sodium out of cells into the blood.",
+    "hs": "Pumps 3 Na⁺ out and 2 K⁺ in on the blood side of every tubule cell, keeping cell sodium low so it can flow in from the urine.",
+    "college": "Basolateral Na⁺/K⁺-ATPase uses most of the kidney’s ATP; aldosterone increases its number.",
+    "phd": "Renal O₂ consumption is almost linear with Na⁺ reabsorption, ~29 Na⁺ per O₂ in the kidney overall thanks to paracellular and secondary active transport."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "Your kidneys control how much water and salt is in your blood, which sets your blood pressure. They get a fifth of all the blood your heart pumps.",
+    "hs": "By controlling sodium and water, the kidneys set blood volume and so long-term blood pressure. Renin and angiotensin II narrow blood vessels; pressure natriuresis gets rid of salt when pressure is high.",
+    "college": "Guyton’s model: the kidney’s pressure–natriuresis curve sets long-term arterial pressure; almost all forms of hypertension involve a rightward shift of it. EPO from the kidney sets red cell mass.",
+    "phd": "Renal denervation, SGLT2 inhibitors and mineralocorticoid receptor antagonists all target renal mechanisms of hypertension and heart failure."
+   },
+   "nervous": {
+    "ms": "Your brain tells your kidneys to save water by releasing ADH. Nerves tighten the kidney’s arteries when you exercise.",
+    "hs": "The hypothalamus senses blood concentration and releases ADH; thirst also comes from there. Sympathetic nerves cut kidney blood flow and raise renin in exercise or blood loss.",
+    "college": "Renal sympathetic nerves act on afferent arterioles (α1), JG cells (β1) and proximal tubule (Na⁺ reabsorption); low blood sodium causes brain swelling and confusion.",
+    "phd": "Uraemic encephalopathy and neuropathy, and osmotic demyelination from rapid correction of hyponatraemia, show the brain’s dependence on renal homeostasis."
+   },
+   "endocrine": {
+    "ms": "Your kidneys make hormones too: one to make more red blood cells, one for strong bones, and renin for blood pressure.",
+    "hs": "The kidneys make renin, EPO and active vitamin D (calcitriol), and respond to ADH, aldosterone, PTH and natriuretic peptides from the heart.",
+    "college": "The RAAS, EPO (peritubular fibroblasts, hypoxia-driven), 1α-hydroxylation of vitamin D (PTH-stimulated, FGF23-inhibited) and the kidney’s degradation of insulin.",
+    "phd": "Insulin requirements fall as CKD progresses because the kidney clears ~30% of insulin; FGF23 rises early in CKD."
+   },
+   "respiratory": {
+    "ms": "Your lungs and kidneys share the job of keeping your blood’s acid just right. The lungs work fast, the kidneys slowly.",
+    "hs": "The lungs adjust CO₂ within minutes; the kidneys adjust bicarbonate over days. Angiotensin I is turned into angiotensin II mainly in the lungs. At altitude the kidneys let go of bicarbonate and make EPO.",
+    "college": "Respiratory compensation for metabolic disturbances (Winter’s formula) and renal compensation for respiratory ones; pulmonary ACE converts angiotensin I.",
+    "phd": "Pulmonary–renal syndromes (anti-GBM disease, ANCA vasculitis) attack the basement membranes or small vessels of both organs."
+   },
+   "digestive": {
+    "ms": "Water and salt you eat and drink are absorbed by your gut and then balanced by your kidneys. The liver makes urea, which the kidneys get rid of.",
+    "hs": "The kidneys excrete the urea made by the liver from protein, and the acid made by metabolism. Diarrhoea and vomiting change the salt, water and acid that the kidneys must correct.",
+    "college": "The proximal tubule shares many transporters with the gut (SGLT1/2, PepT, NHE3); renal gluconeogenesis supplies about a fifth of glucose after an overnight fast and about half after weeks of fasting.",
+    "phd": "Hepatorenal syndrome: splanchnic vasodilation in cirrhosis causes intense renal vasoconstriction with structurally normal kidneys."
+   },
+   "urinary": {
+    "ms": "The kidneys are where urine starts. It flows down the ureters to the bladder, which stores it until you go to the toilet.",
+    "hs": "Kidneys make urine; ureters carry it; the bladder stores it; the urethra lets it out. Blockage anywhere backs pressure up into the kidney.",
+    "college": "Urine flow sets ureteric peristalsis and bladder filling; the micturition reflex is controlled by the pons and spinal cord.",
+    "phd": "Postrenal AKI requires bilateral obstruction (or a single functioning kidney); post-obstructive diuresis follows relief."
+   },
+   "immune": {
+    "ms": "Your kidneys can be attacked by infections from the bladder, or by your own immune system.",
+    "hs": "Bacteria can climb up from the bladder to the kidney (pyelonephritis). Some immune diseases damage the glomeruli, letting blood and protein into the urine.",
+    "college": "Glomerulonephritis from immune complexes (post-streptococcal, lupus), anti-GBM antibodies or ANCA vasculitis; the kidney clears small proteins such as light chains and β2-microglobulin.",
+    "phd": "Complement dysregulation causes atypical HUS and C3 glomerulopathy, now treated with complement inhibitors (eculizumab, iptacopan)."
+   },
+   "musculoskeletal": {
+    "ms": "Your kidneys help keep your bones strong by making active vitamin D and keeping the right amount of calcium.",
+    "hs": "They activate vitamin D, which lets the gut absorb calcium, and balance calcium and phosphate under parathyroid hormone. Muscle breakdown makes creatinine, which the kidneys filter.",
+    "college": "CKD–mineral bone disease: phosphate retention, low calcitriol and high PTH and FGF23; creatinine production tracks muscle mass.",
+    "phd": "Rhabdomyolysis releases myoglobin, which causes AKI by tubular obstruction, oxidative injury and vasoconstriction."
+   },
+   "integumentary": {
+    "ms": "When you sweat, you lose water and salt, so your kidneys save more.",
+    "hs": "Sweat losses raise ADH and aldosterone, so urine becomes scarce and concentrated. In kidney failure, skin can itch and look sallow.",
+    "college": "Insensible and sweat losses (0.5–10 L/day) are matched by renal water conservation within limits; heat stress lowers renal blood flow.",
+    "phd": "Uraemic pruritus and calciphylaxis are skin manifestations of advanced CKD; gadolinium in CKD can cause nephrogenic systemic fibrosis."
+   },
+   "reproductive": {
+    "ms": "In pregnancy, your kidneys work harder because there is more blood to clean.",
+    "hs": "In pregnancy GFR rises by about 50% and the urinary tract widens. The kidneys and gonads develop from neighbouring tissue in the embryo.",
+    "college": "Pregnancy lowers plasma creatinine (higher GFR) and the osmotic threshold for ADH; pre-eclampsia damages glomerular endothelium (endotheliosis).",
+    "phd": "Relaxin mediates gestational renal vasodilation; sFlt-1 excess in pre-eclampsia causes glomerular endothelial injury and proteinuria."
+   }
+  },
+  "questions": [
+   {
+    "id": "kidneys-dry",
+    "scenario": "dry",
+    "title": {
+     "ms": "A long run in the heat, and nothing to drink",
+     "college": "Two hours of running in the heat without drinking"
+    },
+    "background": [
+     "concentrate"
+    ],
+    "setting": {
+     "ms": "Sam ran for two hours on a hot afternoon and forgot her water bottle. She sweated a lot and hasn’t drunk anything since. It is now six in the evening.",
+     "hs": "Sam ran for two hours on a hot afternoon without drinking. She has sweated out more than a litre of fairly dilute sweat, so her blood has lost more water than salt. It is now 18:00 and she still hasn’t drunk anything.",
+     "college": "A 24-year-old runner finishes two hours in the heat without fluids. Sweat is hypotonic, so she has lost more water than solute: about 1 L of body water. She has not drunk since. It is 18:00.",
+     "phd": "A 24-year-old runner after two hours in the heat with no fluid intake: about 1 L net water deficit (1.4% of body weight) from hypotonic sweat losses, normal renal function, no medication. 18:00, still not drinking."
+    },
+    "ask": {
+     "ms": "What do her kidneys do with her urine?",
+     "college": "What happens to her urine volume and osmolality?"
+    },
+    "hypotheses": [
+     {
+      "id": "same",
+      "text": {
+       "ms": "Not much changes. The water she lost went out as sweat, so the kidneys carry on as usual.",
+       "college": "Little change: the deficit is a skin loss, and the kidney keeps its usual output."
+      },
+      "reconcile": {
+       "ms": "The kidneys don’t know where the water went, but they feel the result: her blood is saltier. That switches on ADH, and the urine changes a lot. Look at the urine and ADH readouts.",
+       "college": "The kidney responds to the plasma, not to the route of loss. Osmolality has risen (▲ in the readouts), ADH has followed, and the collecting duct has become highly permeable to water: urine flow falls and osmolality climbs towards the medullary maximum."
+      }
+     },
+     {
+      "id": "stop",
+      "text": {
+       "ms": "They stop making urine until she drinks again.",
+       "college": "Urine output stops: every drop of water is kept."
+      },
+      "reconcile": {
+       "ms": "Close, but the kidneys can’t stop completely. Each day the body has waste (like urea and salt) that must leave in water, and urine can only get about four times saltier than blood. So a small, dark trickle keeps coming: about half a litre a day at least.",
+       "college": "Output falls but cannot reach zero. The daily solute load (~600–900 mOsm) must be excreted, and urine osmolality is capped near the medullary maximum (~1,100–1,200 mOsm/kg), so there is an obligatory volume of roughly 0.5 L/day. The model’s urine flow falls to about 0.5 mL/min here, not to nothing."
+      }
+     },
+     {
+      "id": "conc",
+      "text": {
+       "ms": "There is less urine, and it is much more concentrated than her blood.",
+       "college": "Urine flow falls and urine osmolality rises far above plasma."
+      },
+      "reconcile": {
+       "ms": "Yes. Her blood got a little saltier, so her brain released more ADH. ADH opens water channels in the collecting ducts, the salty inner kidney pulls water back out of the urine, and what is left is a small amount of dark urine, about three or four times saltier than her blood.",
+       "college": "Yes. A rise in plasma osmolality of a few mOsm/kg is enough to raise ADH several-fold. V2 receptors put aquaporin-2 into the collecting duct, water leaves down the medullary gradient, and urine approaches the interstitial maximum. Volume loss adds renin and angiotensin II, which lower GFR a little and keep more sodium."
+      }
+     },
+     {
+      "id": "dilute",
+      "text": {
+       "ms": "There is less urine, and it is more watery than usual, to keep salt in.",
+       "college": "Urine becomes more dilute, to conserve sodium."
+      },
+      "reconcile": {
+       "ms": "It goes the other way. Her problem is too little water, not too little salt, so the kidneys keep water and let the urine get saltier. Watery urine is what you make after drinking a lot.",
+       "college": "The deficit is mainly water, so the signal is hypertonicity, not hypovolaemia alone. ADH dominates, and urine osmolality rises. A dilute urine (down to ~60 mOsm/kg) is the response to a water load, when ADH is suppressed."
+      }
+     }
+    ],
+    "correct": "conc",
+    "watch": [
+     "posm",
+     "adhv",
+     "uosm3",
+     "v"
+    ],
+    "expect": {
+     "posm": "up",
+     "adhv": "up",
+     "uosm3": "up",
+     "v": "down"
+    },
+    "deeper": "Osmoregulation is the sharper of the two signals here: osmoreceptors in the lamina terminalis (OVLT and subfornical organ) drive supraoptic and paraventricular vasopressin release from a threshold near 280–285 mOsm/kg, and a 1–2% rise in plasma osmolality raises plasma AVP by a few pg/mL, enough for near-maximal antidiuresis. Hypovolaemia shifts the osmotic threshold lower and steepens the response, and adds renin–angiotensin–aldosterone activation (renin ×3.7 in the model). Maximal urine osmolality is set by the inner-medullary interstitium (urea recycling via UT-A1/UT-A3 and the countercurrent multiplier), so minimum urine volume = daily osmolar excretion ÷ Umax. Sources: Guyton and Hall, 14th ed., ch. 29; Boron and Boulpaep, 3rd ed., ch. 38 and 40.",
+    "sources": [
+     "guyton14",
+     "boron3"
+    ],
+    "leadsTo": [
+     "cholera-shock"
+    ]
+   },
+   {
+    "id": "kidneys-sglt2",
+    "scenario": "sglt2",
+    "title": {
+     "ms": "A new tablet, and normal blood sugar",
+     "college": "A new tablet and a normal blood glucose"
+    },
+    "background": [
+     "filtration",
+     "anatomy"
+    ],
+    "setting": {
+     "ms": "Mo, 58, has type 2 diabetes and his kidneys are starting to struggle. His doctor adds a new tablet that blocks the pump that takes sugar back into the blood in the first part of the kidney’s tubes. His blood sugar is now normal.",
+     "hs": "Mo, 58, has type 2 diabetes and early kidney disease. He starts a tablet that blocks SGLT2, the transporter that takes back most of the filtered glucose in the first part of the proximal tubule. His blood glucose is now in the normal range.",
+     "college": "A 58-year-old man with type 2 diabetes and early diabetic kidney disease starts a once-daily SGLT2 inhibitor. His blood glucose is normal at the time of the test.",
+     "phd": "A 58-year-old man with type 2 diabetes and CKD G2 A2 (albuminuria) starts dapagliflozin 10 mg once daily. Plasma glucose is in the normal range during the test."
+    },
+    "ask": {
+     "ms": "Is there sugar in his urine?",
+     "college": "How much glucose is in his urine?"
+    },
+    "hypotheses": [
+     {
+      "id": "none",
+      "text": {
+       "ms": "No. His blood sugar is normal, so no sugar spills over into the urine.",
+       "college": "None: plasma glucose is below the renal threshold, so all of it is reabsorbed."
+      },
+      "reconcile": {
+       "ms": "That would be true for a normal kidney, but the tablet has blocked most of the pumps. Even normal blood sugar is now too much for the few pumps left, so sugar leaks out. Look at ‘In the urine’.",
+       "college": "The threshold is not fixed: it is set by the tubule’s transport maximum. Blocking SGLT2 removes most of it (Tmax ▼ in the readouts), so even a normal filtered load exceeds what is left, and glucose appears in the urine."
+      }
+     },
+     {
+      "id": "meals",
+      "text": {
+       "ms": "Only after meals, when his blood sugar goes up.",
+       "college": "Only after meals, when plasma glucose rises above the threshold."
+      },
+      "reconcile": {
+       "ms": "After meals there is more, but the sugar keeps leaking all day, even when his blood sugar is normal. The tablet has lowered the level at which sugar spills over below his normal blood sugar.",
+       "college": "Excretion rises after meals, but it does not wait for them: with the transport maximum this low, glucose spills at normal fasting levels too. The model shows tens of grams a day at a normal plasma glucose."
+      }
+     },
+     {
+      "id": "lots",
+      "text": {
+       "ms": "Yes, a lot: tens of grams of sugar a day, even though his blood sugar is normal.",
+       "college": "Yes, about 50–80 g/day, at a normal plasma glucose."
+      },
+      "reconcile": {
+       "ms": "Yes. The kidney filters about 170 g of sugar a day and normally takes it all back. With most of the pumps blocked, it only manages part of it, so about 60 g a day ends up in the urine. The tablet also makes the kidney filter a little less hard, which protects it.",
+       "college": "Yes. SGLT2 normally takes back ~90% of the filtered load; SGLT1 further down the proximal tubule takes up some of the rest, so excretion settles near 60 g/day rather than the whole load. More sodium reaches the macula densa, which restores tubuloglomerular feedback: the afferent arteriole constricts and GFR falls by about a tenth, relieving glomerular hyperfiltration."
+      }
+     }
+    ],
+    "correct": "lots",
+    "watch": [
+     "gE",
+     "gR",
+     "gTm",
+     "gfr2"
+    ],
+    "expect": {
+     "gE": "up",
+     "gR": "down",
+     "gTm": "down",
+     "gfr2": "down"
+    },
+    "deeper": "In proximal S1–S2, SGLT2 (high capacity, 1 Na⁺ : 1 glucose) normally takes back ~90% of filtered glucose, and SGLT1 in S3 (2 Na⁺ : 1 glucose, high affinity) the rest. With SGLT2 inhibited, SGLT1 is unmasked and reabsorbs up to ~40–50% of the filtered load, which is why glycosuria is ~60–80 g/day rather than the whole 160–180 g. The fall in proximal Na⁺ uptake raises distal NaCl delivery to the macula densa, restoring tubuloglomerular feedback and lowering intraglomerular pressure: an acute dip of ~3–5 mL/min in eGFR that is followed by slower decline over years (DAPA-CKD, EMPA-KIDNEY). Euglycaemic ketoacidosis is the hazard when insulin is cut. Sources: Boron and Boulpaep, 3rd ed., ch. 36; KDIGO 2024 CKD guideline.",
+    "sources": [
+     "boron3",
+     "kdigo2024"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "kidneys-siadh",
+    "scenario": "siadh",
+    "title": {
+     "ms": "A cough, a scan and a hormone that won’t switch off",
+     "college": "Normal drinking, and ADH that won’t switch off"
+    },
+    "background": [
+     "concentrate"
+    ],
+    "setting": {
+     "ms": "Ken, 67, is a smoker with a cough. A growth in his lung is making ADH, the hormone that saves water, all the time, whatever his body needs. He drinks his usual two litres a day.",
+     "hs": "Ken, 67, a smoker, has a lung tumour that releases ADH on its own, without any signal from his blood. For three days he has drunk his usual 2 L a day. His blood pressure and heart are normal.",
+     "college": "A 67-year-old smoker with a small-cell lung tumour secreting ADH autonomously. He has kept up his usual 2 L/day fluid intake for three days. He is clinically euvolaemic, with normal blood pressure, heart, liver and thyroid.",
+     "phd": "A 67-year-old smoker with small-cell carcinoma and ectopic AVP secretion, clinically euvolaemic, normal cardiac, hepatic, adrenal and thyroid function, no diuretics. Habitual intake 2 L/day for three days."
+    },
+    "ask": {
+     "ms": "What happens to the salt (sodium) in his blood?",
+     "college": "What happens to his plasma sodium?"
+    },
+    "hypotheses": [
+     {
+      "id": "up",
+      "text": {
+       "ms": "It goes up: keeping water means keeping salt too.",
+       "college": "It rises: water retention carries sodium with it."
+      },
+      "reconcile": {
+       "ms": "ADH saves water only, not salt. The water he keeps has no salt in it, so it waters down the salt already in his blood.",
+       "college": "ADH acts on aquaporin-2, a water channel: the water retained is solute-free. Total body sodium changes little (if anything, the mild volume expansion makes him lose a little), so the concentration falls."
+      }
+     },
+     {
+      "id": "same",
+      "text": {
+       "ms": "It stays normal, because the kidneys just make more urine.",
+       "college": "It stays normal: the kidney excretes the extra water."
+      },
+      "reconcile": {
+       "ms": "That is what a healthy body would do: when the blood gets watery, ADH switches off and lots of watery urine comes out. Here ADH can’t switch off, so the urine stays small and concentrated.",
+       "college": "That is the normal response to a water load: suppressed ADH and a urine osmolality near 60 mOsm/kg. Here ADH is autonomous, so urine stays concentrated (▲ in the readouts) despite a dilute plasma, and the water is kept."
+      }
+     },
+     {
+      "id": "down",
+      "text": {
+       "ms": "It goes down, because the extra water he keeps dilutes it.",
+       "college": "It falls: solute-free water is retained."
+      },
+      "reconcile": {
+       "ms": "Yes. His kidneys keep pulling water out of the urine, so about three litres of extra water build up in his body over a few days. The salt is the same, but it is spread through more water, so its level in the blood falls.",
+       "college": "Yes. With AVP fixed high, urine osmolality stays far above plasma whatever he drinks, so a normal intake becomes a positive water balance: ~3 L over three days in the model, plasma osmolality and sodium fall together. Most of the water is inside cells, so there is no oedema: the picture is euvolaemic hyponatraemia."
+      }
+     }
+    ],
+    "correct": "down",
+    "watch": [
+     "na2",
+     "posm",
+     "uosm3",
+     "bw"
+    ],
+    "expect": {
+     "na2": "down",
+     "posm": "down",
+     "uosm3": "up",
+     "bw": "up"
+    },
+    "deeper": "SIAD is diagnosed by exclusion: plasma osmolality < 275 mOsm/kg with an inappropriately concentrated urine (> 100 mOsm/kg) and urine Na⁺ > 30 mmol/L on a normal salt intake, in a clinically euvolaemic patient with normal thyroid and adrenal function and no recent diuretics. Mild volume expansion suppresses renin and raises natriuretic peptides, so some sodium is lost too and the water gain plateaus (‘vasopressin escape’, through reduced AQP2 expression). Fluid restriction works only when urine osmolality is modest; with a urine-to-plasma electrolyte ratio above 1, it fails, and urea or a vaptan is used. Correction should not exceed ~10 mmol/L in 24 h, to avoid osmotic demyelination. Sources: Guyton and Hall, 14th ed., ch. 29; Boron and Boulpaep, 3rd ed., ch. 40.",
+    "sources": [
+     "guyton14",
+     "boron3"
+    ],
+    "leadsTo": []
+   }
+  ],
+  "alter": {
+   "title": "Your kidneys",
+   "healthy": "Healthy kidneys: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.",
+   "groups": [
+    "Blood flow and filtration",
+    "Drugs",
+    "Water",
+    "Acid and salts"
+   ],
+   "scenarios": [
+    {
+     "id": "dry",
+     "starter": true,
+     "group": "Blood flow and filtration",
+     "name": "Dehydrated after a long run",
+     "params": {
+      "drink": "none",
+      "hour": 18
+     },
+     "ms": "No water during and after a run in the heat: ADH and renin high, urine scarce and dark, blood getting more concentrated.",
+     "college": "Hypertonic dehydration with maximal antidiuresis; watch plasma osmolality climb in the time-lapse."
+    },
+    {
+     "id": "bleed",
+     "group": "Blood flow and filtration",
+     "carry": [
+      {
+       "page": "blood",
+       "scenario": "bleed1500",
+       "ms": "the bleed and the baroreflex",
+       "college": "haemorrhage and the baroreflex"
+      },
+      {
+       "page": "shock",
+       "scenario": "bleed",
+       "ms": "the whole circulation in shock",
+       "college": "hypovolaemic shock: pressure, output and lactate"
+      }
+     ],
+     "name": "Bleeding: shock",
+     "params": {
+      "map": "55",
+      "hour": 10.5
+     },
+     "ms": "Blood pressure falls below what autoregulation can handle: filtration collapses, renin and ADH soar, almost no urine (prerenal kidney injury).",
+     "college": "MAP below the autoregulatory range; non-osmotic ADH release and sympathetic activation make oliguria."
+    },
+    {
+     "id": "stone",
+     "starter": true,
+     "group": "Blood flow and filtration",
+     "name": "A kidney stone blocking the ureter",
+     "params": {
+      "pbs": "22",
+      "hour": 10.5
+     },
+     "ms": "Urine can’t drain, so pressure backs up into Bowman’s capsule: filtration falls and the pelvis swells (hydronephrosis).",
+     "college": "Postrenal obstruction raises P_BS; GFR falls although glomerular blood pressure is unchanged."
+    },
+    {
+     "id": "ckd",
+     "group": "Blood flow and filtration",
+     "carry": [
+      {
+       "page": "bones",
+       "params": {
+        "gfr": "45"
+       },
+       "ms": "the kidneys’ part in calcium and phosphate",
+       "college": "GFR ~56 mL/min for the calcium model"
+      }
+     ],
+     "name": "Chronic kidney disease",
+     "params": {
+      "kf": "0.3",
+      "hour": 10.5
+     },
+     "ms": "Most nephrons lost: GFR low, urine can’t be concentrated or diluted much, and acid builds up in the blood.",
+     "college": "Reduced Kf from nephron loss: isosthenuria, metabolic acidosis from limited ammoniagenesis, a smaller kidney."
+    },
+    {
+     "id": "rasAce",
+     "group": "Blood flow and filtration",
+     "name": "Narrowed renal artery + ACE inhibitor",
+     "params": {
+      "aff": "1.8",
+      "acei": "1",
+      "hour": 10.5
+     },
+     "ms": "With a narrow artery, angiotensin II squeezing the outflow arteriole keeps filtration going. Block it and GFR falls.",
+     "college": "Angiotensin-II-dependent GFR: try switching the ACE inhibitor off in the filtration section."
+    },
+    {
+     "id": "diabetes",
+     "group": "Acid and salts",
+     "carry": [
+      {
+       "page": "pancreas",
+       "scenario": "t1dka",
+       "ms": "the missing insulin behind it",
+       "college": "type 1 diabetes without insulin"
+      },
+      {
+       "page": "lungs",
+       "scenario": "dka",
+       "ms": "deep, fast breathing",
+       "college": "Kussmaul respiration"
+      }
+     ],
+     "name": "Uncontrolled diabetes (DKA)",
+     "params": {
+      "glu": "350",
+      "ab": "keto",
+      "sev": "0.8",
+      "comp": "hours",
+      "hour": 10.5
+     },
+     "ms": "Too much sugar to take back: it spills into the urine, drags water with it, and ketoacids make the blood acidic.",
+     "college": "Glycosuria above the transport maximum, osmotic diuresis washing out the medulla, high-anion-gap acidosis with respiratory compensation."
+    },
+    {
+     "id": "sglt2",
+     "group": "Drugs",
+     "name": "An SGLT2 inhibitor",
+     "params": {
+      "sglt2": "1",
+      "hour": 10.5
+     },
+     "ms": "A diabetes and kidney medicine: the kidney lets about 60 g of sugar a day go, and filtration settles a little lower, which protects it.",
+     "college": "Glycosuria at normal glucose and restored tubuloglomerular feedback lowering hyperfiltration."
+    },
+    {
+     "id": "loop",
+     "starter": true,
+     "group": "Drugs",
+     "name": "A loop diuretic (furosemide)",
+     "params": {
+      "loop": "1",
+      "hour": 10.5
+     },
+     "ms": "The salt pump in the loop is blocked: the medulla loses its salt, lots of urine is made, and potassium is lost.",
+     "college": "NKCC2 blockade: washed-out medulla, near-isotonic polyuria, blinded macula densa (renin up), hypokalaemic alkalosis."
+    },
+    {
+     "id": "cdi",
+     "group": "Water",
+     "name": "Central diabetes insipidus",
+     "params": {
+      "adh": "central",
+      "hour": 10.5
+     },
+     "ms": "No ADH: litres of dilute urine and a raging thirst. Try desmopressin, then try stopping drinking.",
+     "college": "Then run a water deprivation test and give desmopressin."
+    },
+    {
+     "id": "ndi",
+     "group": "Water",
+     "name": "Nephrogenic DI (lithium)",
+     "params": {
+      "adh": "nephro",
+      "hour": 10.5
+     },
+     "ms": "Plenty of ADH, but the kidney can’t respond. Desmopressin doesn’t help.",
+     "college": "Compare the desmopressin response with central DI."
+    },
+    {
+     "id": "siadh",
+     "group": "Water",
+     "name": "SIADH",
+     "params": {
+      "adh": "siadh",
+      "hour": 10.5
+     },
+     "ms": "Too much ADH for days: water is kept and blood sodium falls. Try drinking a litre and see how little comes out.",
+     "college": "Euvolaemic hyponatraemia after three days of habitual drinking."
+    },
+    {
+     "id": "copd",
+     "group": "Acid and salts",
+     "name": "COPD: years of CO₂ retention",
+     "params": {
+      "ab": "hypo",
+      "sev": "0.5",
+      "comp": "days",
+      "hour": 10.5
+     },
+     "ms": "The lungs can’t blow off enough CO₂, but over days the kidneys keep extra bicarbonate, so pH is nearly normal.",
+     "college": "Chronic respiratory acidosis with renal compensation (+3.5 HCO₃⁻ per 10 mmHg)."
+    },
+    {
+     "id": "vomit",
+     "group": "Acid and salts",
+     "name": "Days of vomiting",
+     "params": {
+      "ab": "vomit",
+      "sev": "0.6",
+      "comp": "days",
+      "hour": 10.5
+     },
+     "ms": "Stomach acid is lost and bicarbonate builds up; breathing slows a little to compensate.",
+     "college": "Metabolic alkalosis maintained by volume and chloride depletion."
+    }
+   ],
+   "notes": {
+    "anatObstr": {
+     "ms": "Urine can’t drain away, so the pelvis and calyces have swollen (hydronephrosis) and filtration has fallen to {gfr} mL/min.",
+     "college": "Raised Bowman’s and pelvic pressure ({pbs} mmHg) oppose filtration: GFR {gfr} mL/min; the calyces dilate and the papillae flatten."
+    },
+    "anatKf": {
+     "ms": "With fewer working filters, the kidney is smaller and filters only {gfr} mL/min.",
+     "college": "Nephron loss lowers Kf: GFR {gfr} mL/min; scarring thins the cortex and shrinks the kidney."
+    },
+    "anatDI": {
+     "ms": "Without working ADH, the collecting duct stays water-tight: the urine is dilute ({uosm} mOsm/kg) and there’s lots of it ({v} mL/min).",
+     "college": "No AQP2 in the collecting duct: tubular fluid stays as dilute as it left the diluting segment ({uosm} mOsm/kg) at {v} mL/min."
+    },
+    "anatSiadh": {
+     "ms": "ADH is stuck on high, so the collecting duct keeps pulling water out: urine stays concentrated ({uosm} mOsm/kg) even though the blood is dilute.",
+     "college": "Maximal AQP2 regardless of plasma osmolality: urine {uosm} mOsm/kg."
+    },
+    "anatGfr": {
+     "ms": "The filters are making {gfr} mL/min instead of the usual 125, so fewer dots enter the nephron.",
+     "college": "Haemodynamic change: GFR {gfr} mL/min and renal blood flow {rbf} L/min, so fewer dots enter Bowman’s capsule."
+    },
+    "anatLoop": {
+     "ms": "The salt pump in the ascending limb is blocked, so the deep kidney isn’t salty any more (tip {tip} mOsm/kg) and urine can’t be concentrated.",
+     "college": "NKCC2 blocked: the gradient collapses to a tip of {tip} mOsm/kg, and the diluting segment stops diluting."
+    },
+    "anatGlu": {
+     "ms": "Sugar is left in the tubule ({exc} g a day in the urine), and it holds water in with it.",
+     "college": "Glucose escaping the proximal tubule ({exc} g/day) holds water in the lumen: an osmotic diuresis."
+    },
+    "filtLoop": {
+     "ms": "The loop diuretic also blinds the salt sensor at the filter, so the kidney thinks salt is low and releases lots of renin ({renin}× normal).",
+     "college": "Macula densa NKCC2 blocked: tubuloglomerular feedback off (autoregulation weaker) and renin {renin}× normal."
+    },
+    "filtSglt2": {
+     "ms": "More salt reaches the sensor at the filter, so it narrows the incoming arteriole a little: filtration {gfr} mL/min. Gentler filtering protects the kidney.",
+     "college": "Less proximal Na⁺ reabsorption → more NaCl at the macula densa → TGF constricts the afferent arteriole: GFR {gfr} mL/min, P_GC {pgc} mmHg."
+    },
+    "concGlu": {
+     "ms": "Sugar in the tubule holds water in, so you make more urine ({v} mL/min) and the deep kidney is washed out a bit.",
+     "college": "Osmotic diuresis: extra non-reabsorbed solute raises urine flow to {v} mL/min and washes the medullary gradient to {tip} mOsm/kg."
+    },
+    "concGfr": {
+     "ms": "With filtration at {gfr} mL/min, the kidney holds on to salt and makes very little urine ({v} mL/min).",
+     "college": "Low GFR and avid Na⁺ reabsorption lower osmole excretion, so urine flow is {v} mL/min even at the same ADH."
+    },
+    "concKf": {
+     "ms": "A scarred kidney can’t make very concentrated or very dilute urine: the most it manages is about {umax} mOsm/kg.",
+     "college": "Nephron loss and medullary damage limit both concentrating and diluting: urine osmolality is confined near {umax} mOsm/kg (isosthenuria)."
+    },
+    "concMap": {
+     "ms": "Low blood pressure makes the brain release ADH whatever the blood’s concentration (ADH {adh} pg/mL), to save water.",
+     "college": "Baroreceptor-driven, non-osmotic ADH release: {adh} pg/mL."
+    },
+    "abCkd": {
+     "ms": "With so few nephrons, the kidney can’t make enough ammonium to get rid of the day’s acid, so bicarbonate falls to {hco3} mmol/L.",
+     "college": "Limited ammoniagenesis in CKD: net acid excretion falls short and HCO₃⁻ drifts to {hco3} mmol/L; K⁺ {k} mmol/L."
+    },
+    "abLoop": {
+     "ms": "The diuretic washes out salt, water and potassium, so bicarbonate rises (alkalosis) and potassium falls to {k} mmol/L.",
+     "college": "Contraction alkalosis with secondary aldosteronism and high distal flow: HCO₃⁻ {hco3}, K⁺ {k} mmol/L."
+    },
+    "abAcei": {
+     "ms": "Less angiotensin II means less aldosterone, so the kidney keeps more potassium: {k} mmol/L.",
+     "college": "Lower aldosterone reduces ENaC and ROMK activity: K⁺ {k} mmol/L."
+    },
+    "anatDry": {
+     "ms": "With nothing to drink, ADH rises to {adh} pg/mL. The collecting ducts open their water channels and pull water back into the salty deep kidney, so the urine becomes scarce ({v} mL/min) and dark ({uosm} mOsm/kg).",
+     "college": "Rising plasma osmolality lifts ADH to {adh} pg/mL: AQP2 inserts into the collecting duct, water leaves into the hypertonic medulla and urine falls to {v} mL/min at {uosm} mOsm/kg."
+    },
+    "anatAcid": {
+     "ms": "The tubules get rid of the extra acid: the proximal tubule makes more ammonium from glutamine ({nh4} mmol a day instead of about 40), and the collecting duct pumps acid into the urine (pH {uph}).",
+     "college": "Proximal ammoniagenesis from glutamine rises ({nh4} mmol/day NH₄⁺), each NH₄⁺ excreted returning a new HCO₃⁻ to the blood, while α-intercalated cells secrete H⁺ (urine pH {uph})."
+    },
+    "anatRespAcid": {
+     "ms": "Over days the tubules answer the extra CO₂: they pump more acid into the urine (pH {uph}) and keep more bicarbonate, which rises to {hco3} mmol/L and brings the pH back towards normal.",
+     "college": "Chronic hypercapnia raises tubular H⁺ secretion and HCO₃⁻ reclamation and generation: plasma HCO₃⁻ {hco3} mmol/L, urine pH {uph}."
+    },
+    "anatRespAlk": {
+     "ms": "Over days the tubules answer the low CO₂ by letting bicarbonate escape into the urine (pH {uph}), so blood bicarbonate falls to {hco3} mmol/L and the pH comes back towards normal.",
+     "college": "Chronic hypocapnia reduces proximal HCO₃⁻ reclamation and distal H⁺ secretion: plasma HCO₃⁻ {hco3} mmol/L, a more alkaline urine (pH {uph})."
+    },
+    "anatVomit": {
+     "ms": "Losing stomach acid leaves extra bicarbonate in the blood ({hco3} mmol/L). The kidney would normally pass it out, but vomiting also costs salt, water and chloride, so the tubules hold on to sodium, and with it bicarbonate; potassium is lost in the urine ({k} mmol/L) and the urine stays acidic (pH {uph}).",
+     "college": "Generation by gastric H⁺ loss (HCO₃⁻ {hco3} mmol/L), maintenance by volume and Cl⁻ depletion: avid proximal Na⁺–HCO₃⁻ reabsorption, too little Cl⁻ for pendrin to secrete HCO₃⁻, renal K⁺ wasting ({k} mmol/L) and a paradoxically acidic urine (pH {uph})."
+    }
+   }
+  }
+ },
+ "organ-glossary": {
+  "nephron": {
+   "def": "The kidney’s working unit: a filter (glomerulus) and a long tubule. Each kidney has about a million.",
+   "match": [
+    "nephron",
+    "nephrons"
+   ]
+  },
+  "glomerulus": {
+   "def": "A tuft of leaky capillaries that filters plasma into Bowman’s capsule.",
+   "match": [
+    "glomerulus",
+    "glomeruli",
+    "glomerular"
+   ]
+  },
+  "Bowman’s capsule": {
+   "def": "The cup around the glomerulus that collects the filtrate.",
+   "match": [
+    "Bowman’s capsule",
+    "Bowman’s space",
+    "Bowman’s pressure",
+    "P_BS"
+   ]
+  },
+  "GFR": {
+   "def": "Glomerular filtration rate: how much fluid all the glomeruli filter each minute, about 125 mL.",
+   "match": [
+    "GFR",
+    "glomerular filtration rate",
+    "eGFR"
+   ]
+  },
+  "filtration fraction": {
+   "def": "The share of plasma flowing through the kidney that is filtered, normally about 20%.",
+   "match": [
+    "filtration fraction"
+   ]
+  },
+  "renal plasma flow": {
+   "def": "The plasma (blood minus cells) flowing through the kidneys, about 600 mL a minute.",
+   "match": [
+    "renal plasma flow",
+    "RPF",
+    "plasma flow"
+   ]
+  },
+  "afferent arteriole": {
+   "def": "The small artery that carries blood into a glomerulus.",
+   "match": [
+    "afferent arteriole",
+    "afferent arterioles",
+    "afferent"
+   ]
+  },
+  "efferent arteriole": {
+   "def": "The small artery that carries blood out of a glomerulus, on to the peritubular capillaries or vasa recta.",
+   "match": [
+    "efferent arteriole",
+    "efferent arterioles",
+    "efferent"
+   ]
+  },
+  "Starling forces": {
+   "def": "The hydrostatic and oncotic pressures that move fluid across a capillary wall.",
+   "match": [
+    "Starling forces",
+    "net filtration pressure",
+    "NFP"
+   ]
+  },
+  "oncotic pressure": {
+   "def": "The pull of proteins in the blood that holds water in, about 25 mmHg in plasma.",
+   "match": [
+    "oncotic pressure",
+    "oncotic",
+    "π_GC"
+   ]
+  },
+  "Kf": {
+   "def": "The filtration coefficient: how leaky the glomerular filter is times its area.",
+   "match": [
+    "Kf",
+    "filtration coefficient"
+   ]
+  },
+  "podocytes": {
+   "def": "Cells whose foot processes wrap the glomerular capillaries and form the finest layer of the filter.",
+   "match": [
+    "podocytes",
+    "podocyte"
+   ]
+  },
+  "autoregulation": {
+   "def": "The kidney keeping its blood flow and filtration steady as blood pressure changes.",
+   "match": [
+    "autoregulation",
+    "autoregulatory"
+   ]
+  },
+  "myogenic response": {
+   "def": "Arteriole muscle tightening when it is stretched by higher pressure.",
+   "match": [
+    "myogenic response",
+    "myogenic"
+   ]
+  },
+  "tubuloglomerular feedback": {
+   "def": "The macula densa tightening its own afferent arteriole when too much salt reaches it.",
+   "match": [
+    "tubuloglomerular feedback",
+    "TGF"
+   ]
+  },
+  "macula densa": {
+   "def": "Sensor cells where the tubule touches its own glomerulus. They measure the salt arriving and control renin and filtration.",
+   "match": [
+    "macula densa"
+   ]
+  },
+  "juxtaglomerular cells": {
+   "def": "Cells in the wall of the afferent arteriole that release renin.",
+   "match": [
+    "juxtaglomerular cells",
+    "JG cells",
+    "juxtaglomerular"
+   ]
+  },
+  "renin": {
+   "def": "An enzyme from the kidney, released when blood pressure or salt falls. It starts the chain that makes angiotensin II and aldosterone.",
+   "match": [
+    "renin",
+    "RAAS"
+   ]
+  },
+  "angiotensin II": {
+   "def": "A hormone that narrows blood vessels (especially the efferent arteriole), releases aldosterone and makes you thirsty.",
+   "match": [
+    "angiotensin II",
+    "angiotensin I",
+    "angiotensin"
+   ]
+  },
+  "ACE inhibitor": {
+   "def": "A blood-pressure medicine that stops angiotensin I becoming angiotensin II.",
+   "match": [
+    "ACE inhibitor",
+    "ACE inhibitors",
+    "ACE"
+   ]
+  },
+  "aldosterone": {
+   "def": "An adrenal hormone that makes the collecting duct keep sodium and lose potassium.",
+   "match": [
+    "aldosterone",
+    "aldosteronism"
+   ]
+  },
+  "ADH": {
+   "def": "Antidiuretic hormone (vasopressin). It makes the kidneys keep water, so urine becomes more concentrated.",
+   "match": [
+    "ADH",
+    "antidiuretic hormone",
+    "vasopressin"
+   ]
+  },
+  "aquaporins": {
+   "def": "Water channels in cell membranes. Aquaporin-2 in the collecting duct is opened by ADH.",
+   "match": [
+    "aquaporins",
+    "aquaporin",
+    "aquaporin-2",
+    "aquaporin-1",
+    "water channels",
+    "AQP2",
+    "AQP1"
+   ]
+  },
+  "proximal tubule": {
+   "def": "The first part of the tubule, which takes back about two thirds of the filtrate.",
+   "match": [
+    "proximal tubule",
+    "proximal convoluted tubule",
+    "proximal"
+   ]
+  },
+  "loop of Henle": {
+   "def": "The hairpin part of the nephron that dips into the medulla and builds its salty gradient.",
+   "match": [
+    "loop of Henle",
+    "loops of Henle",
+    "loop",
+    "loops"
+   ]
+  },
+  "thick ascending limb": {
+   "def": "The part of the loop that pumps salt out (with NKCC2) but lets no water follow.",
+   "match": [
+    "thick ascending limb",
+    "TAL",
+    "diluting segment"
+   ]
+  },
+  "NKCC2": {
+   "def": "The Na⁺–K⁺–2Cl⁻ transporter of the thick ascending limb, blocked by loop diuretics.",
+   "match": [
+    "NKCC2"
+   ]
+  },
+  "loop diuretic": {
+   "def": "A medicine such as furosemide that blocks NKCC2, causing a big salt and water loss.",
+   "match": [
+    "loop diuretic",
+    "loop diuretics",
+    "furosemide"
+   ]
+  },
+  "collecting duct": {
+   "def": "The last tube of the nephron, where ADH and aldosterone fine-tune how much water and salt are kept.",
+   "match": [
+    "collecting duct",
+    "collecting ducts"
+   ]
+  },
+  "countercurrent multiplier": {
+   "def": "The way the loop of Henle turns a small salt difference at each level into a large gradient from cortex to papilla.",
+   "match": [
+    "countercurrent multiplier",
+    "multiplier",
+    "single effect"
+   ]
+  },
+  "vasa recta": {
+   "def": "Hairpin capillaries in the medulla that feed it without washing away its gradient.",
+   "match": [
+    "vasa recta",
+    "countercurrent exchange",
+    "countercurrent exchangers"
+   ]
+  },
+  "osmolality": {
+   "def": "How concentrated a fluid is in dissolved particles. Blood is about 290 mOsm/kg; urine ranges from about 50 to 1200.",
+   "match": [
+    "osmolality",
+    "osmolarity",
+    "mOsm/kg",
+    "osmoles",
+    "osmole"
+   ]
+  },
+  "osmotic diuresis": {
+   "def": "Extra urine made because something that isn’t reabsorbed (such as glucose) holds water in the tubule.",
+   "match": [
+    "osmotic diuresis"
+   ]
+  },
+  "SGLT2": {
+   "def": "The sodium–glucose transporter that takes back most filtered glucose in the proximal tubule; SGLT2 inhibitors block it.",
+   "match": [
+    "SGLT2",
+    "SGLT2 inhibitor",
+    "SGLT2 inhibitors",
+    "SGLT1"
+   ]
+  },
+  "transport maximum": {
+   "def": "The fastest a tubule can take something back; above it, the extra spills into the urine.",
+   "match": [
+    "transport maximum",
+    "Tm",
+    "renal threshold"
+   ]
+  },
+  "clearance": {
+   "def": "The volume of plasma cleaned of a substance each minute.",
+   "match": [
+    "clearance",
+    "clearances"
+   ]
+  },
+  "creatinine": {
+   "def": "A waste product from muscle, filtered by the kidneys; its blood level is used to estimate GFR.",
+   "match": [
+    "creatinine"
+   ]
+  },
+  "inulin": {
+   "def": "A plant sugar that is filtered but not reabsorbed or secreted, so its clearance equals GFR.",
+   "match": [
+    "inulin"
+   ]
+  },
+  "urea": {
+   "def": "The main nitrogen waste, made by the liver from protein and recycled in the medulla to help concentrate urine.",
+   "match": [
+    "urea",
+    "UT-A1",
+    "urea recycling"
+   ]
+  },
+  "diabetes insipidus": {
+   "def": "Too little ADH, or kidneys that ignore it, so lots of dilute urine is made.",
+   "match": [
+    "diabetes insipidus",
+    "DI",
+    "central DI",
+    "nephrogenic DI"
+   ]
+  },
+  "SIADH": {
+   "def": "The syndrome of inappropriate ADH: too much ADH, so water is kept and blood sodium falls.",
+   "match": [
+    "SIADH"
+   ]
+  },
+  "desmopressin": {
+   "def": "A medicine that acts like ADH on the kidney (dDAVP).",
+   "match": [
+    "desmopressin",
+    "dDAVP"
+   ]
+  },
+  "hydronephrosis": {
+   "def": "Swelling of the renal pelvis and calyces when urine can’t drain.",
+   "match": [
+    "hydronephrosis"
+   ]
+  },
+  "acidosis": {
+   "def": "Too much acid in the blood (pH below 7.35).",
+   "match": [
+    "acidosis",
+    "ketoacidosis",
+    "DKA"
+   ]
+  },
+  "alkalosis": {
+   "def": "Too little acid in the blood (pH above 7.45).",
+   "match": [
+    "alkalosis"
+   ]
+  },
+  "bicarbonate": {
+   "def": "HCO₃⁻, the blood’s main base, kept and made by the kidneys.",
+   "match": [
+    "bicarbonate",
+    "HCO₃⁻",
+    "bicarbonaturia"
+   ]
+  },
+  "anion gap": {
+   "def": "Na⁺ − (Cl⁻ + HCO₃⁻): a rise means unmeasured acids such as ketones or lactate.",
+   "match": [
+    "anion gap"
+   ]
+  },
+  "carbonic anhydrase": {
+   "def": "The enzyme that turns CO₂ and water into H⁺ and bicarbonate, and back.",
+   "match": [
+    "carbonic anhydrase"
+   ]
+  },
+  "ammonium": {
+   "def": "NH₄⁺, the main form in which the kidney gets rid of acid.",
+   "match": [
+    "ammonium",
+    "NH₄⁺",
+    "ammoniagenesis",
+    "ammonia"
+   ]
+  },
+  "titratable acid": {
+   "def": "Acid carried in the urine by buffers such as phosphate.",
+   "match": [
+    "titratable acid"
+   ]
+  },
+  "intercalated cells": {
+   "def": "Collecting-duct cells that secrete acid (α) or bicarbonate (β).",
+   "match": [
+    "intercalated cells",
+    "intercalated cell",
+    "α-intercalated cell",
+    "β-intercalated cells"
+   ]
+  },
+  "principal cells": {
+   "def": "The main collecting-duct cells, which handle sodium, potassium and water.",
+   "match": [
+    "principal cells",
+    "principal cell"
+   ]
+  },
+  "ENaC": {
+   "def": "The epithelial sodium channel of the collecting duct, opened by aldosterone.",
+   "match": [
+    "ENaC"
+   ]
+  },
+  "Henderson–Hasselbalch": {
+   "def": "pH = 6.1 + log(HCO₃⁻ ÷ 0.03 × PaCO₂).",
+   "match": [
+    "Henderson–Hasselbalch"
+   ]
+  },
+  "Davenport diagram": {
+   "def": "A chart of bicarbonate against pH with lines of equal CO₂, used to read acid–base disturbances.",
+   "match": [
+    "Davenport diagram"
+   ]
+  },
+  "compensation": {
+   "def": "The lungs or kidneys changing CO₂ or bicarbonate to bring pH back towards normal.",
+   "match": [
+    "compensation",
+    "compensate",
+    "compensates"
+   ]
+  },
+  "cortex": {
+   "def": "The outer layer of the kidney, where the glomeruli are.",
+   "match": [
+    "cortex",
+    "cortical"
+   ]
+  },
+  "medulla": {
+   "def": "The inner part of the kidney, made of pyramids, where urine is concentrated.",
+   "match": [
+    "medulla",
+    "medullary"
+   ]
+  },
+  "papilla": {
+   "def": "The tip of a renal pyramid, where urine drips into a calyx.",
+   "match": [
+    "papilla",
+    "papillae",
+    "papillary"
+   ]
+  },
+  "calyx": {
+   "def": "A cup that collects urine from a papilla.",
+   "match": [
+    "calyx",
+    "calyces",
+    "minor calyx",
+    "major calyx"
+   ]
+  },
+  "renal pelvis": {
+   "def": "The funnel inside the kidney where the calyces join, draining into the ureter.",
+   "match": [
+    "renal pelvis",
+    "pelvis"
+   ]
+  },
+  "ureter": {
+   "def": "The muscular tube that carries urine from the kidney to the bladder.",
+   "match": [
+    "ureter",
+    "ureters",
+    "ureteric"
+   ]
+  },
+  "EPO": {
+   "def": "Erythropoietin, a hormone from the kidney that makes bone marrow produce red blood cells.",
+   "match": [
+    "EPO",
+    "erythropoietin"
+   ]
+  },
+  "PaCO₂": {
+   "def": "The pressure of carbon dioxide in arterial blood, normally about 40 mmHg.",
+   "match": [
+    "PaCO₂"
+   ]
+  },
+  "potassium": {
+   "def": "K⁺, kept between about 3.5 and 5 mmol/L in the blood, mostly by the collecting duct.",
+   "match": [
+    "potassium",
+    "hypokalaemia",
+    "hyperkalaemia"
+   ]
+  },
+  "isosthenuria": {
+   "def": "Urine with about the same concentration as blood, because the kidney can’t concentrate or dilute it.",
+   "match": [
+    "isosthenuria",
+    "isosthenuric"
+   ]
+  },
+  "oliguria": {
+   "def": "Making very little urine (less than about 0.3 mL a minute).",
+   "match": [
+    "oliguria",
+    "oliguric"
+   ]
+  },
+  "acute kidney injury": {
+   "def": "A sudden fall in kidney function: prerenal (too little blood), renal (damage) or postrenal (blockage).",
+   "match": [
+    "acute kidney injury",
+    "AKI",
+    "prerenal",
+    "postrenal"
+   ]
+  },
+  "chronic kidney disease": {
+   "def": "Long-lasting loss of kidney function, usually from losing nephrons.",
+   "match": [
+    "chronic kidney disease",
+    "CKD"
+   ]
+  }
+ }
+}

@@ -131,6 +131,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 |---|---|
 | `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `build-agent-files --check`, `fact-check/scan.mjs --in-step` and the offline fact-check checks, then every other `tests/*-check.mjs`. The checks of the whole page open it in Full (`tests/full-view.mjs`); `?view=full` or `?view=simple` picks the view by hand |
 | `vitals-check` | `data/vitals.json` matches the body's model (`tools/build-vitals.mjs --check`) |
+| `header-check` | The body's header on one row, inside the window, from 861 px up, in Full and Simple (`fitHeader()` drops labels step by step) |
 | `url-state-check` | The body view's address keeping the view, and reopening it |
 | `systems-check` | Each body system and its journey, the `?live=` link (`systems-check <system>` for one) |
 | `topics-check` | Every organ close-up at each phase and reading level |

@@ -367,7 +367,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
-| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the glucose loop's prediction questions | 968 of 2,539 | 2026-12-18 | #157 |
+| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the blood pressure loop | 1,256 of 2,539 | 2026-12-19 | #157 |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked, in the ledger since 2026-12-17 | 896 | | |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |
@@ -383,8 +383,8 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,584 re-checked, 43 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-18 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 540 verified, 16 failed, 317 partial | 2026-12-18 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,594 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-19 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 550 verified, 17 failed, 322 partial | 2026-12-19 |
 | 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,762 citations removed | 2026-12-18 |
 
 ## First steps

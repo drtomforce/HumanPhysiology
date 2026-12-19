@@ -23,6 +23,7 @@
        touches the page on a "Your turn" step (and with its chevron), and opens again on the next step;
      - the phones' intro with Start the tour shows until a tour has started, then stays hidden, and the guide
        names the body systems as the phone's switches do (Air, Nerves).
+     - "Switch on another system" goes on when the system is on already and is made live, or switched off and on.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
@@ -182,6 +183,22 @@ console.log("phone: the intro's Start the tour");
   await page.goto(site + "lab/index.html?hour=12&level=hs&guide=first-day&step=6"); await until(page, async () => await stepOf(page) === 7);
   const t = await page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
   ok(/\bAir\b/.test(t) && /\bNerves\b/.test(t) && !/Respiratory|Nervous/.test(t), `the guide names the body systems as the phone's switches do ("${t.trim()}")`);
+  await ctx.close();
+}
+
+console.log("switching on another system when it is on already");
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
+  const page = await ctx.newPage();
+  const at7 = async () => { await page.goto(site + "lab/index.html?hour=12&live=circulatory&shown=circulatory,respiratory,nervous&guide=first-day&step=6"); return until(page, async () => await stepOf(page) === 7); };
+  ok(await at7(), "with Air and Nerves on already, the step opens");
+  await page.click('#sysSwitch [data-sys="respiratory"] .sw-name');
+  ok(await until(page, async () => await stepOf(page) === 8), "making one of them live counts as switching on another");
+  await at7();
+  await page.click('#sysSwitch [data-sys="respiratory"] .sw-tog'); await wait(500);
+  await page.click('#sysSwitch [data-sys="respiratory"] .sw-tog');
+  ok(await until(page, async () => await stepOf(page) === 8), "so does switching one off and on again");
   await ctx.close();
 }
 

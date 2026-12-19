@@ -26,7 +26,7 @@ Check and show what exists before adding more.
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-6. The vitals file for AI agents ([8](#8-readable-by-ai-agents-and-search)).
+6. Check the vitals file's reference ranges ([8](#8-readable-by-ai-agents-and-search)).
 7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
 8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([9](#9-improve-the-3d-models-of-organs)).
 
@@ -301,10 +301,10 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), 
 
 ## 8. Readable by AI agents and search
 
-`llms.txt`, the text and data files, the sitemap and the JSON-LD are built by `node tools/build-agent-files.mjs` (see the README). Open:
-- **`data/vitals.json`**: the vitals model run every 30 min over the day, with units and reference ranges per channel and each channel's ledger key (`const:PHYSIO.<channel>`). It needs a browser to run `Physio.at()` (reuse `bodyData()` and `EXPORT_VITALS` in `index.html`), and the reference ranges are new numbers to check.
+`llms.txt`, the text and data files, the sitemap and the JSON-LD are built by `node tools/build-agent-files.mjs`, and `data/vitals.json` by `node tools/build-vitals.mjs` (see the README). Open:
 - Submit `sitemap.xml` in Google Search Console: on a project site crawlers don't find it on their own (and a `robots.txt` here would be ignored, since crawlers read it only at the domain root).
-- Simplified: the text files print every level of every text, and tables at High school only; the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
+- Facts not yet checked: the reference ranges in `VITAL_RANGES` (`index.html`) are in the ledger, unchecked.
+- Simplified: the text files print every level of every text, and tables at High school only; vitals.json is the healthy day only, at cycle day 8, with no scenarios; the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
 
 ## 9. Improve the 3D-models of organs
 The heart is the first, rather rough, 3D-model of an organ. Wee need to make a plan on how to formalize the 3D-modeling of organs. Try the ideas on a copy, so `organs/*.html` and the shared engine stay as they are.Use the `lab/` folder. 

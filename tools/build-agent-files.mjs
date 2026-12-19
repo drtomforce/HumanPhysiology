@@ -244,6 +244,7 @@ function llms(ps){
     "## Cross-organ explorations", "", ...ps.filter(p => p.kind === "explore").map(line), "",
     "## Data and sources", "",
     `- [Index of the data files](${SITE}data/index.json): every page with its files, and how the JSON is laid out.`,
+    `- [Vitals through the day](${SITE}data/vitals.json): the body's model every 30 minutes (heart rate, pressure, breathing, gases, glucose, temperature, hormones, kidneys, heat, the cycle), with units, each channel's lowest and highest, adult reference ranges and ledger keys.`,
     `- [Guided paths](${SITE}data/guide.json): the step-by-step tours the site's Guide runs.`,
     `- [Fact check](${SITE}fact-check.html): how far each page's facts are checked.`,
     `- [Fact-check ledger](${SITE}fact-check/ledger.json): one row per text or number, keyed \`<block id>:<json path>\` as in the data files, with its status and the sources it cites.`,
@@ -266,6 +267,7 @@ function dataIndex(ps){
     },
     pages: ps.map(p => ({ id: p.id, kind: p.kind, name: pageName(p), blurb: squash(pageBlurb(p)),
       page: SITE + (p.kind === "body" ? "" : p.path), text: SITE + textPath(p), data: SITE + dataPath(p) })),
+    vitals: SITE + "data/vitals.json",
     guide: SITE + "data/guide.json",
     ledger: SITE + "fact-check/ledger.json",
     sources: SITE + "fact-check/sources.json"
@@ -333,7 +335,7 @@ for (const [path, text] of files){
 for (const dir of ["data", "text"]){
   if (!existsSync(join(root, dir))) continue;
   for (const f of readdirSync(join(root, dir))){
-    if (files.has(`${dir}/${f}`)) continue;
+    if (files.has(`${dir}/${f}`) || `${dir}/${f}` === "data/vitals.json") continue;   /* built by tools/build-vitals.mjs */
     stale++;
     console.log(`orphan   ${dir}/${f} (no page builds it: delete it)`);
   }

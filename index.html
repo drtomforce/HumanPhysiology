@@ -17259,6 +17259,28 @@ const EXPORT_VITALS = [
   ["progesterone", "Progesterone (female)", "nmol/L", 1], ["inhibinB", "Inhibin B (female)", "ng/L", 0], ["inhibinA", "Inhibin A (female)", "ng/L", 0],
   ["lining", "Endometrium thickness", "mm", 1], ["follicle", "Dominant follicle or corpus luteum", "mm", 0], ["testosteroneNmol", "Testosterone (male)", "nmol/L", 1], ["pelvicFlow", "Pelvic blood flow", "relative to rest", 2]
 ];
+/* adult reference ranges to read the channels against, by EXPORT_VITALS key: low, high (null = no limit), when they
+   apply, and a note. Not drawn on the page: tools/build-vitals.mjs copies them into data/vitals.json for AI agents. */
+const VITAL_RANGES = {
+  heartRate: { low: 60, high: 100, when: "awake, at rest", note: "Lower in sleep and in endurance athletes." },
+  sbp: { low: 90, high: 120, when: "seated, at rest", note: "Hypertension is diagnosed from 140/90 mmHg in clinic (NICE, ESC/ESH)." },
+  dbp: { low: 60, high: 80, when: "seated, at rest" },
+  breathRate: { low: 12, high: 20, when: "awake, at rest" },
+  ve: { low: 5, high: 8, when: "at rest" },
+  spo2: { low: 95, high: 100, when: "breathing air at sea level" },
+  svo2: { low: 65, high: 75, when: "at rest" },
+  paco2: { low: 35, high: 45, when: "arterial blood", note: "4.7–6.0 kPa." },
+  co: { low: 4, high: 8, when: "at rest" },
+  strokeVol: { low: 60, high: 100, when: "at rest" },
+  glucose: { low: 4.0, high: 7.8, when: "any time of day", note: "Fasting 4.0–6.0 mmol/L; under 7.8 mmol/L two hours after a meal." },
+  coreTemp: { low: 36.5, high: 37.5, when: "core, at rest" },
+  lactate: { low: 0.5, high: 2.0, when: "at rest" },
+  neutrophils: { low: 2.0, high: 7.5, when: "adult" },
+  lymphocytes: { low: 1.0, high: 4.0, when: "adult" },
+  gfr: { low: 90, high: null, when: "adult", note: "Per 1.73 m² of body surface; below 60 for three months is chronic kidney disease." },
+  urineOsm: { low: 50, high: 1200, when: "the kidneys' full range, from a water load to a day without drinking" },
+  testosteroneNmol: { low: 8.6, high: 29, when: "adult men, morning", note: "Laboratories' ranges differ." }
+};
 function bodyData(){
   const probe = Physio.at(12), cols = EXPORT_VITALS.filter(([k]) => Number.isFinite(probe[k]));
   const round = (v, d) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);

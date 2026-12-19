@@ -882,7 +882,8 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .focus-ring.on{ opacity:.75; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px){ :root{ --panel-w:380px; } .levels-label{ display:none; } }
+@media (max-width: 1100px){ :root{ --panel-w:380px; } }
+@media (max-width: 860px){ .levels-label{ display:none; } }
 /* "Fact check" (header link to fact-check.html): looks like the Report a problem button next to it, and is the
    first to drop its label when the header gets tight */
 #factCheckBtn, #questionsBtn, #videosBtn{ text-decoration:none; white-space:nowrap; }
@@ -890,9 +891,18 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 #agentsBtn{ display:none !important; }
 .levels .hpr-open{ white-space:nowrap; }
 @media (max-width: 430px){ .levels .xp-btn > span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } .levels .xp-btn{ padding:6px 9px; } }
-@media (max-width: 1180px){ #questionsBtn .hpr-open-t, #factCheckBtn .hpr-open-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } #factCheckBtn{ padding:6px; } #questionsBtn{ padding:6px; } }
-/* "Videos" (YouTube playlists): the header only wraps below 860px, so between that and 1360px there is no room for it */
-@media (min-width: 861px) and (max-width: 1359px){ #videosBtn{ display:none; } }
+@media (max-width: 860px){ #questionsBtn .hpr-open-t, #factCheckBtn .hpr-open-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); } #factCheckBtn{ padding:6px; } #questionsBtn{ padding:6px; } }
+/* a desktop header that doesn't fit on one row: fitHeader() (at the end of the page) adds .hf1, then .hf2 … until it
+   does, each step keeping the ones before it. A label it hides stays readable to screen readers. */
+header.top.hf1 .levels-label{ display:none; }
+header.top.hf2 #questionsBtn .hpr-open-t, header.top.hf2 #factCheckBtn .hpr-open-t,
+header.top.hf3 #videosBtn .hpr-open-t, header.top.hf3 .levels [data-report] .hpr-open-t,
+header.top.hf4 .levels .gx-btn:not(.gx-tosimple) > span, header.top.hf4 .levels .xp-btn > span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+header.top.hf2 #questionsBtn, header.top.hf2 #factCheckBtn, header.top.hf3 #videosBtn, header.top.hf3 .levels [data-report]{ padding:6px; }
+header.top.hf4 .levels .gx-btn:not(.gx-tosimple), header.top.hf4 .levels .xp-btn{ padding:6px 9px; }
+header.top.hf5 #levelSeg .long{ display:none; } header.top.hf5 #levelSeg .short{ display:inline; }
+header.top.hf6 .brand-sub{ display:none; }
+header.top.hf7 .brand-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 @media (max-width: 860px){
   body{ height:auto; display:block; }
   .main{ display:block; }
@@ -18172,6 +18182,38 @@ init();
   if (document.readyState === "complete") init(); else addEventListener("load", init);
 })();
 /* ===== GUIDE JS · END ===== */
+</script>
+<script>
+/* Keep the body's header on one row on a desktop screen. Buttons come and go (the guide adds its own, Simple tucks
+   some into a menu, a label changes with the level), so rather than breakpoints for one set of buttons this measures:
+   it clears the steps, then adds .hf1, .hf2 … (CSS above) until nothing overflows. Phones (860 px and less) wrap
+   the header instead and are left alone. */
+(() => {
+  const h = document.querySelector("header.top"), levels = h && h.querySelector(".levels");
+  if (!h || !levels) return;
+  const STEPS = 7, wide = matchMedia("(min-width: 861px)");
+  let busy = false, queued = 0;
+  /* the header grows with its buttons rather than overflowing itself, so compare it with the window */
+  const over = () => Math.max(h.scrollWidth, h.getBoundingClientRect().width) > document.documentElement.clientWidth + 1;
+  function fitHeader(){
+    queued = 0;
+    if (busy) return; busy = true;
+    for (let i = 1; i <= STEPS; i++) h.classList.remove("hf" + i);
+    if (wide.matches) for (let i = 1; i <= STEPS && over(); i++) h.classList.add("hf" + i);
+    busy = false;
+  }
+  const later = () => { if (!queued) queued = requestAnimationFrame(fitHeader); };
+  /* some buttons rewrite themselves every frame with the same text (the reading-level button as the clock plays):
+     refit only when the header's text or the view really changes */
+  let sig = "";
+  const changed = () => { const s = levels.textContent + "|" + levels.childElementCount + "|" + document.documentElement.classList.contains("calm");
+    if (s !== sig){ sig = s; later(); } };
+  new ResizeObserver(later).observe(h);
+  new MutationObserver(changed).observe(levels, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(changed).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  if (document.fonts) document.fonts.ready.then(later);
+  fitHeader();
+})();
 </script>
 </body>
 </html>

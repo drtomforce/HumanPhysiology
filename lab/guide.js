@@ -52,7 +52,14 @@
     return "hs";
   };
   const pick = t => t == null ? "" : typeof t === "string" ? t : (t[level()] || t.hs || "");
-  const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; });
+  /* a body system by the name its switch shows now: Respiratory on a wide screen, Air on a phone */
+  const sysName = id => {
+    const b = document.querySelector(`#sysSwitch [data-sys="${CSS.escape(id)}"] .sw-name`); if (!b) return id;
+    const shown = [...b.querySelectorAll(".long, .short")].find(n => getComputedStyle(n).display !== "none") || b.querySelector(".long");
+    return (shown || b).textContent.trim();
+  };
+  const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; })
+    .replace(/\{sys:([\w-]+)\}/g, (m, id) => `<b>${esc(sysName(id))}</b>`);
 
   /* ---------- links: the site's root, and the lab's copies ---------- */
   const rootURL = new URL(ROOT || "./", document.baseURI).href;

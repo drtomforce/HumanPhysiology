@@ -83,6 +83,16 @@ html.calm .gx-related:not([hidden]){ display:block; padding-top:32px; padding-bo
   .gx-card{ flex:0 0 70%; scroll-snap-align:start; }
 }
 
+/* phones: the page's intro is three lines with Read more (§3's intros), the Right now card two lines,
+   and its figures two to a row so their names and units fit */
+@media (max-width: 640px){
+  html.calm [data-hero] .kicker{ display:none; }
+  html.calm:not(.gx-intro-open) [data-hero] .lede{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+  html.calm [data-hero] .now p.t{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  html.calm [data-hero] .now .stats{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  html.calm [data-hero] .now .stat .v{ overflow-wrap:anywhere; }
+}
+
 /* ---------- 3. More about this, the intros and the lens ---------- */
 html.calm .gx-more-btn{ display:flex; align-items:center; gap:10px; width:100%; margin:18px 0 0; padding:11px 16px; border:1px dashed var(--line-strong); border-radius:14px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
 .gx-more-btn:hover{ border-color:var(--ink); background:var(--surface); }

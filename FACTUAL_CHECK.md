@@ -325,6 +325,8 @@ The Source column uses ids from [`fact-check/sources.json`](#sources). Fill in e
 
 ### After a fix
 - Change all four reading levels together, and any model number, hero stat and glossary entry that says the same thing.
+- The guide's text (rows on the body under `guide-paths`) is fixed in `organs/guide-paths.json`, then `node organs/sync-engine.mjs` copies it into every page. Don't edit it in a page.
+- Pages open in Simple; to see a fix at every reading level in a browser, open the page with `?view=full`.
 - Run `node organs/sync-engine.mjs --check` and the checks in `tests/`.
 - Run `node fact-check/scan.mjs --update`, then set the fixed rows to `fixed` with their source: `--mark fixed --by <you> --lookup "<id>:<locator>" --url <link> --quote "…" --note "<old> → <new>"` (or `--memory <id>` if it wasn't opened).
 

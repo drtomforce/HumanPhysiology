@@ -983,6 +983,7 @@ a{ color:inherit; }
   <footer class="wrap foot">
     <span>Values are typical for a healthy adult and simplified for teaching. This is not medical advice.</span>
     <button data-report></button>
+    <a href="../llms.txt" title="This site as plain text and data, for AI agents and other tools">For AI agents</a>
     <a data-back href="../index.html">Back to the whole body</a>
   </footer>
 </main>
@@ -3466,8 +3467,8 @@ return {
   function calm(){
     Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
     html.classList.toggle("calm", st.view === "simple");
-    /* the header: four buttons move into a More menu */
-    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
+    /* the header: its links and buttons move into a More menu */
+    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], ["#agentsBtn", "For AI agents"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
       .map(([s, l]) => [$(s), l]).filter(([n]) => n);
     tuck.forEach(([n]) => n.classList.add("gx-tucked"));
     moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "gx-btn gx-more";

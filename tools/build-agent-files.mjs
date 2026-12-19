@@ -15,7 +15,8 @@
      data/index.json        the pages, the files for each, and a short schema note
      data/guide.json        the guided paths (organs/guide-paths.json)
      sitemap.xml            every page and text file, for search engines
-     and, in each page's <head>, a JSON-LD LearningResource between the AGENT LD markers.
+     and, in each page's <head> between the AGENT LD markers, links to its text and data files and a JSON-LD
+                            LearningResource.
    The pages are found the way fact-check/scan.mjs finds them, so a new organ or explore page is picked up
    without editing this file. */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
@@ -239,6 +240,11 @@ function llms(ps){
     "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
     "- On an organ or explore page: `scenario=<id>` starts a ready-made case (the ids are in the page's data file, under organ-content.alter.scenarios).",
     "- `view=full` shows everything at once rather than the Simple view.", "",
+    "## Operating the pages in a browser", "",
+    "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
+    "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*).",
+    "- **An organ or explore page:** the header has a *Sections* menu and *View* (the part of the day and the speed). *Scenarios* opens ready-made cases (three to start with, *Show all* for the rest); each control you change is listed in the changes bar, with *Undo*, *Reset* and *Copy link*. Each section's figure is driven by a model with sliders beside it, and its readouts show the healthy value for comparison. *Predict, then watch* asks a question, and *Run it* runs the page's model on it. *Back to the whole body* returns at the same hour and level.",
+    "- Many figures are drawn on canvas: read their numbers from the page's text and data files below, or from the CSV in the *Export* menu, rather than from the picture.", "",
     "## The body", "", line(body), "",
     "## Organ pages", "", ...ps.filter(p => p.kind === "organ").map(line), "",
     "## Cross-organ explorations", "", ...ps.filter(p => p.kind === "explore").map(line), "",
@@ -298,7 +304,11 @@ function jsonLD(p){
     ],
     citation: SITE + "fact-check/sources.json"
   };
-  return `${LD_BEGIN}\n<script type="application/ld+json">${JSON.stringify(ld)}</script>\n${LD_END}`;
+  /* the same files as links, relative so they work from a copy of the site too */
+  const up = p.path.includes("/") ? "../" : "";
+  const links = `<link rel="alternate" type="text/markdown" href="${up}${textPath(p)}" title="This page's text for AI agents, at four reading levels">\n` +
+    `<link rel="alternate" type="application/json" href="${up}${dataPath(p)}" title="This page's content as JSON">`;
+  return `${LD_BEGIN}\n${links}\n<script type="application/ld+json">${JSON.stringify(ld)}</script>\n${LD_END}`;
 }
 function withLD(p){
   const block = jsonLD(p);

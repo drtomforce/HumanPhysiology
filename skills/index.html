@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutor skill for Claude · HumanPhysiology</title>
+<meta name="description" content="A skill that makes Claude a tutor for HumanPhysiology: it answers only from the site's checked text and shows the answer on the pages.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon-32.png">
+<link rel="apple-touch-icon" href="../static/images/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="physiology-site-tutor.txt" title="The skill (SKILL.md)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The tutor skill's page, written by hand. physiology-site-tutor.txt and .zip next to it are built from
+     .claude/skills/physiology-site-tutor/SKILL.md by node tools/build-agent-files.mjs: edit the skill there. -->
+<style>
+:root{
+  --bg:#EFEAE5; --surface:#F8F5F1; --surface-2:#E6DFD8; --ink:#261D1B; --muted:#6D615B;
+  --line:#DCD2C9; --line-strong:#A99B91; --accent:#2f8f83;
+  --serif:"Literata", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans:"Schibsted Grotesk", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151210; --surface:#1C1815; --surface-2:#29221E; --ink:#EEE6DE; --muted:#A8998F;
+    --line:#342B26; --line-strong:#5A4B42; --accent:#4fb3a6;
+    color-scheme: dark;
+  }
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; }
+:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:4px; }
+.wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
+.top{ border-bottom:1px solid var(--line); }
+.bar{ display:flex; align-items:center; gap:14px; padding-top:10px; padding-bottom:10px; }
+.back{ display:inline-flex; align-items:center; gap:6px; text-decoration:none; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:500; }
+.back:hover{ background:var(--surface-2); }
+.kicker{ margin:36px 0 6px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1{ font-family:var(--serif); font-weight:400; font-size:clamp(32px, 5vw, 48px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px; text-wrap:balance; }
+h2{ font-family:var(--serif); font-weight:500; font-size:22px; margin:32px 0 8px; }
+.lede{ font-family:var(--serif); font-size:18px; margin:0; text-wrap:pretty; }
+.get{ display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 0; }
+.btn{ display:inline-flex; align-items:center; text-decoration:none; border-radius:999px; padding:9px 18px; font-weight:500; border:1px solid var(--line-strong); background:var(--surface); }
+.btn.main{ background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn:hover{ filter:brightness(1.05); }
+ol, ul{ padding-left:22px; }
+li{ margin:4px 0; }
+code{ font-size:13.5px; background:var(--surface-2); border-radius:4px; padding:1px 5px; overflow-wrap:anywhere; }
+.foot{ border-top:1px solid var(--line); margin-top:40px; padding-top:20px; padding-bottom:40px; color:var(--muted); font-size:13px; display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar"><a class="back" href="../index.html">← Back to the whole body</a></div>
+</header>
+<main class="wrap">
+  <p class="kicker">For Claude</p>
+  <h1>Tutor skill for Claude</h1>
+  <p class="lede">Add this skill to Claude and it becomes a tutor for this site. It answers only from the site's checked text, and shows you the answer: it sets the time of day, switches on a body system, opens an organ or runs a scenario.</p>
+  <p class="get">
+    <a class="btn main" href="physiology-site-tutor.zip" download>Download the skill (zip)</a>
+    <a class="btn" href="physiology-site-tutor.txt">Read it first</a>
+  </p>
+
+  <h2>Add it to Claude</h2>
+  <ol>
+    <li>Download the zip above. Don't unzip it.</li>
+    <li>In Claude, open <b>Settings</b>, then <b>Capabilities</b>, and under <b>Skills</b> choose <b>Upload skill</b>.</li>
+    <li>Choose the zip, and check that <b>physiology-site-tutor</b> is switched on.</li>
+    <li>Open this site and ask Claude about it, for example “Show me what my heart does on the evening run.” With Claude in Chrome it can see and work the page you have open.</li>
+  </ol>
+  <p>The names in Claude's settings can change: if you can't find them, look for Skills in Claude's help.</p>
+
+  <h2>With Claude Code</h2>
+  <ul>
+    <li>Clone <a href="https://github.com/drtomforce/HumanPhysiology">the site's repository</a>: the skill is in <code>.claude/skills/physiology-site-tutor/</code> and Claude Code finds it on its own.</li>
+    <li>Or, to use it anywhere, save <a href="physiology-site-tutor.txt">the skill</a> as <code>~/.claude/skills/physiology-site-tutor/SKILL.md</code>.</li>
+  </ul>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>It reads the site's text files and vitals before it answers, and doesn't answer from memory.</li>
+    <li>It says so when the site doesn't cover a question, and points you to the nearest page.</li>
+    <li>It matches your reading level, shows one thing at a time and checks you've understood with a short question.</li>
+    <li>For a question about your own health, it says to ask a doctor. The site is an educational model, not medical advice.</li>
+  </ul>
+</main>
+<footer class="wrap foot">
+  <span>Values are typical for a healthy adult and simplified for teaching. This is not medical advice.</span>
+  <a href="../llms.txt" title="This site as plain text and data, for AI agents and other tools">For AI agents</a>
+  <a href="../index.html">Back to the whole body</a>
+</footer>
+</body>
+</html>

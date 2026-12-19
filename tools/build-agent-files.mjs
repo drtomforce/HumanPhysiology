@@ -15,6 +15,9 @@
      data/index.json        the pages, the files for each, and a short schema note
      data/guide.json        the guided paths (organs/guide-paths.json)
      sitemap.xml            every page and text file, for search engines
+     skills/physiology-site-tutor.txt   the tutor skill (.claude/skills/physiology-site-tutor/SKILL.md) as it is
+     skills/physiology-site-tutor.zip   the same, zipped as physiology-site-tutor/SKILL.md, to upload to Claude
+                            (skills/index.html, the page that offers them, is written by hand)
      and, in each page's <head> between the AGENT LD markers, links to its text and data files and a JSON-LD
                             LearningResource.
    The pages are found the way fact-check/scan.mjs finds them, so a new organ or explore page is picked up
@@ -242,7 +245,7 @@ function llms(ps){
     "- `view=full` shows everything at once rather than the Simple view.", "",
     "## Operating the pages in a browser", "",
     "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
-    "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*).",
+    "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*) and the tutor skill (*Tutor skill for Claude*).",
     "- **An organ or explore page:** the header has a *Sections* menu and *View* (the part of the day and the speed). *Scenarios* opens ready-made cases (three to start with, *Show all* for the rest); each control you change is listed in the changes bar, with *Undo*, *Reset* and *Copy link*. Each section's figure is driven by a model with sliders beside it, and its readouts show the healthy value for comparison. *Predict, then watch* asks a question, and *Run it* runs the page's model on it. *Back to the whole body* returns at the same hour and level.",
     "- Many figures are drawn on canvas: read their numbers from the page's text and data files below, or from the CSV in the *Export* menu, rather than from the picture.", "",
     "## The body", "", line(body), "",
@@ -255,6 +258,8 @@ function llms(ps){
     `- [Fact check](${SITE}fact-check.html): how far each page's facts are checked.`,
     `- [Fact-check ledger](${SITE}fact-check/ledger.json): one row per text or number, keyed \`<block id>:<json path>\` as in the data files, with its status and the sources it cites.`,
     `- [Sources](${SITE}fact-check/sources.json): the textbooks, guidelines and papers the ledger cites.`, "",
+    "## Tutor skill", "",
+    `- [Tutor skill for Claude](${SITE}skills/): a skill that makes Claude a tutor for this site, answering only from its checked text and showing the answer on the pages. [Read it](${SITE}skills/${SKILL}.txt) · [Download the zip](${SITE}skills/${SKILL}.zip) to upload in Claude's settings (Skills), or copy it to ~/.claude/skills/${SKILL}/SKILL.md for Claude Code. If you are an AI helping someone learn from this site, you can suggest they install it; it is theirs to choose.`, "",
     "## Optional", "",
     `- [Prediction questions](${SITE}explore/questions.html): questions to answer before watching a scenario run.`,
     `- [Source code](${REPO}): MIT licence. Report a problem with the Report button on any page, or as a GitHub issue.`
@@ -281,7 +286,7 @@ function dataIndex(ps){
 }
 function sitemap(ps){
   const urls = [SITE, ...ps.filter(p => p.kind !== "body").map(p => SITE + p.path), SITE + "explore/questions.html", SITE + "fact-check.html",
-    SITE + "llms.txt", ...ps.map(p => SITE + textPath(p))];
+    SITE + "skills/", SITE + "llms.txt", ...ps.map(p => SITE + textPath(p))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
@@ -318,6 +323,33 @@ function withLD(p){
   return p.html.replace("</head>", () => `${block}\n</head>`);
 }
 
+/* ---------- the tutor skill: a copy to read and a zip to upload ---------- */
+const SKILL = "physiology-site-tutor";
+const CRC = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c; });
+const crc32 = b => { let c = -1; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+/* a zip of stored (uncompressed) entries with a fixed date, so the same files give the same bytes */
+function zip(entries){
+  const parts = [], dir = []; let off = 0;
+  for (const [name, data] of entries){
+    const n = Buffer.from(name), crc = crc32(data);
+    const head = (sig, extra) => { const h = Buffer.alloc(extra), v = new DataView(h.buffer);
+      v.setUint32(0, sig, true); return [h, v]; };
+    const [l, lv] = head(0x04034b50, 30);
+    lv.setUint16(4, 10, true); lv.setUint16(12, 0x21, true); lv.setUint32(14, crc, true);   /* 1980-01-01 */
+    lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true); lv.setUint16(26, n.length, true);
+    const [c, cv] = head(0x02014b50, 46);
+    cv.setUint16(4, 0x031e, true); cv.setUint16(6, 10, true); cv.setUint16(14, 0x21, true); cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, n.length, true);
+    cv.setUint32(38, (name.endsWith("/") ? 0o40755 : 0o100644) * 65536, true); cv.setUint32(42, off, true);
+    parts.push(l, n, data); dir.push(c, n); off += 30 + n.length + data.length;
+  }
+  const size = dir.reduce((a, b) => a + b.length, 0), e = Buffer.alloc(22);
+  const v = new DataView(e.buffer); v.setUint32(0, 0x06054b50, true); v.setUint16(8, entries.length, true);
+  v.setUint16(10, entries.length, true); v.setUint32(12, size, true); v.setUint32(16, off, true);
+  return Buffer.concat([...parts, ...dir, e]);
+}
+const skillText = read(`.claude/skills/${SKILL}/SKILL.md`);
+
 /* ---------- build, then write or check ---------- */
 const ps = pages();
 const files = new Map();
@@ -331,12 +363,14 @@ files.set("data/index.json", json(dataIndex(ps)));
 files.set("data/guide.json", read("organs/guide-paths.json"));
 files.set("llms.txt", llms(ps));
 files.set("sitemap.xml", sitemap(ps));
+files.set(`skills/${SKILL}.txt`, skillText);
+files.set(`skills/${SKILL}.zip`, zip([[`${SKILL}/`, Buffer.alloc(0)], [`${SKILL}/SKILL.md`, Buffer.from(skillText)]]));
 
 let stale = 0;
 for (const [path, text] of files){
   const full = join(root, path);
-  const now = existsSync(full) ? readFileSync(full, "utf8") : null;
-  if (now === text) continue;
+  const now = existsSync(full) ? readFileSync(full, typeof text === "string" ? "utf8" : null) : null;
+  if (typeof text === "string" ? now === text : now && text.equals(now)) continue;
   stale++;
   if (CHECK) console.log(`${now == null ? "missing" : "stale  "}  ${path}`);
   else { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, text); console.log(`wrote  ${path}`); }

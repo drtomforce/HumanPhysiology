@@ -152,5 +152,18 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
   /* the Guide and More buttons keep only their icons beside the levels */
   .levels .gx-btn span{ display:none; }
   .levels .gx-btn{ padding:6px 9px; }
+  /* one header row: the logo, then the buttons; the wordmark stays for screen readers */
+  html.calm header.top{ flex-wrap:nowrap; gap:10px; }
+  html.calm .brand .brand-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  html.calm .brand-logo{ height:28px; }
+  html.calm .levels{ margin-left:auto; flex-wrap:nowrap; }
+  /* the panel under the body: no Today's plan (the timeline jumps there), the organs two to a row */
+  html.calm #panelInner .follow-label:has(+ .sched), html.calm #panelInner .sched{ display:none; }
+  html.calm #panelInner .topic-list{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:12px; }
+  html.calm #panelInner .topic-list button{ grid-template-columns:auto minmax(0,1fr); gap:0 9px; min-height:48px; padding:6px 2px; height:100%; }
+  html.calm #panelInner .topic-list .tl-glyph{ grid-row:auto; width:28px; height:28px; }
+  html.calm #panelInner .topic-list .tl-glyph svg{ width:18px; height:18px; }
+  html.calm #panelInner .topic-list .tl-name{ font-size:13.5px; line-height:1.25; }
+  html.calm #panelInner .topic-list .tl-blurb, html.calm #panelInner .topic-list .tl-arrow{ display:none; }
 }
 @media print{ .gx-btn, .gx-coach, .gx-ring, .gx-panel, .gx-scrim, .gx-menu, .gx-welcome, .gx-chip, .gx-hero, .gx-rm{ display:none !important; } }

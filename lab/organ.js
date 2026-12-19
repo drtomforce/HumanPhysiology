@@ -221,7 +221,7 @@
 
   /* ---------- 3. the intros: three lines, then Read more ---------- */
   function intros(){
-    for (const p of $$("[data-section] > .sec-head > .prose")){
+    for (const p of $$("[data-hero] .lede, [data-section] > .sec-head > .prose")){
       const b = document.createElement("button"); b.type = "button"; b.className = "gx-rm gx-irm";
       b.addEventListener("click", () => G.setOpen("gx-intro-open", !G.open("gx-intro-open")));
       p.after(b);

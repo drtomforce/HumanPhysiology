@@ -441,10 +441,10 @@
       deco();
       addEventListener("gx-open", deco); /* refresh Read more when the state changes */
     }
-    /* phones: a short intro and the tour above the body, not 1,500 px below it; gone once a tour has started
-       (the Guide button still starts one) */
+    /* phones: a short intro and the tour above the body, not 1,500 px below it, only until the welcome
+       card is closed or a tour has started (the Guide button still starts one) */
     const top = $("header.top");
-    if (top && !st.toured && !st.path && !Object.keys(st.done).length){
+    if (top && !st.seen && !st.toured && !st.path && !Object.keys(st.done).length){
       const h = document.createElement("div"); h.className = "gx-hero";
       h.innerHTML = `<p><b>One person's day, hour by hour.</b> Press play, tap an organ, or let the guide show you round.</p><button type="button" class="gx-b primary" data-gx-tour>Start the tour</button>`;
       h.querySelector("button").addEventListener("click", () => start(DATA.paths[0].id, 0));
@@ -517,6 +517,7 @@
         return;
       }
       st.seen = true; save(); w.remove();
+      const hero = $(".gx-hero"); if (hero) hero.remove();   /* the welcome card has offered the tour */
       if (b.dataset.gxTour != null) start(DATA.paths[0].id, 0);
     });
     setTimeout(() => { const f = $("[data-gx-tour]", w); f && f.focus(); }, 50);

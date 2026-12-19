@@ -812,6 +812,7 @@ a{ color:inherit; }
   .alt-scen-list{ max-height:50vh; overflow-y:auto; }
 }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+html.rm *{ transition:none !important; animation:none !important; }
 /* ===== ORGAN ENGINE CSS · END ===== */
 /* ===== EXPORT ENGINE CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
 .xp-btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px 6px 10px; font:inherit; font-size:13px; font-weight:500; color:var(--ink); cursor:pointer; white-space:nowrap; min-height:32px; }
@@ -2285,7 +2286,9 @@ const storage = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 };
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* less motion: the device asks for it, or the reader chose it in the Guide panel (humanphysiology.motion) */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("humanphysiology.motion") === "reduce"; } catch(e){ return false; } })();
+if (reducedMotion) document.documentElement.classList.add("rm");
 const wrapH = h => ((h % 24) + 24) % 24;
 
 const META = readJSON("organ-meta"), CONTENT = readJSON("organ-content"), GLOSSARY = readJSON("organ-glossary");
@@ -2315,16 +2318,16 @@ function phaseAt(h){ h = wrapH(h); for (const e of SCHEDULE) if (inRange(h, e.fr
 
 /* every body system; main = it can be animated on the main page (same id there) */
 const SYSTEMS = [
-  { id: "circulatory", name: "Circulatory", color: "#c2414b", main: true },
-  { id: "nervous", name: "Nervous", color: "#d9a21b", main: true },
-  { id: "endocrine", name: "Endocrine", color: "#8a5cc4", main: true },
-  { id: "respiratory", name: "Respiratory", color: "#3f8fe0", main: true },
-  { id: "digestive", name: "Digestive", color: "#c4702e", main: true },
-  { id: "urinary", name: "Urinary", color: "#1597a8", main: true },
-  { id: "immune", name: "Immune & lymphatic", color: "#5f9e4b", main: true },
-  { id: "musculoskeletal", name: "Muscles & skeleton", color: "#b0603a", main: true },
-  { id: "integumentary", name: "Skin", color: "#c98a6b", main: true },
-  { id: "reproductive", name: "Reproductive", color: "#c2569a", main: true }
+  { id: "circulatory", name: "Circulatory", color: "#fa3865", main: true },
+  { id: "nervous", name: "Nervous", color: "#db9813", main: true },
+  { id: "endocrine", name: "Endocrine", color: "#8077f4", main: true },
+  { id: "respiratory", name: "Respiratory", color: "#4575b4", main: true },
+  { id: "digestive", name: "Digestive", color: "#ad6f1f", main: true },
+  { id: "urinary", name: "Urinary", color: "#1b98a9", main: true },
+  { id: "immune", name: "Immune & lymphatic", color: "#67855a", main: true },
+  { id: "musculoskeletal", name: "Muscles & skeleton", color: "#a14a2d", main: true },
+  { id: "integumentary", name: "Skin", color: "#ae9388", main: true },
+  { id: "reproductive", name: "Reproductive", color: "#8e5385", main: true }
 ];
 const SYSTEM_BY_ID = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 
@@ -2421,6 +2424,7 @@ function bindParts(root = document){
     n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); select(sectionOf(n), n.dataset.part); } });
   });
   markSelected();
+  rove();
 }
 function select(section, part){ set({ sel: { ...state.sel, [section]: part } }); }
 function markSelected(){
@@ -3137,8 +3141,87 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
+  a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
+
+/* ---------- accessibility: keyboard, sliders and figures (IMPROVEMENTS.md §5) ----------
+   Pattern-based, so a new page gets it without code of its own:
+   - a figure's parts ([data-part]) are one tab stop: the arrow keys (and Home / End) move between them, Tab leaves
+     the figure, and a figure with parts is a labelled group rather than an image (an image hides its parts from
+     screen readers);
+   - anything in a figure that looks clickable (a pointer cursor) but can't be reached by keyboard, such as the
+     stethoscope's listening places, gets a tab stop, a name from its <title> and Enter / Space as a click;
+   - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
+     as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
+   - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
+     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+function rove(){
+  const groups = new Map();
+  for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
+  for (const [g, list] of groups){
+    const seen = new Set(), order = list.filter(n => !seen.has(n.dataset.part) && seen.add(n.dataset.part));
+    g.__rove = order;
+    const want = g.__rovePart || ($(".is-sel[data-part]", g) || order[0]).dataset.part;
+    const stop = order.find(n => n.dataset.part === want) || order[0];
+    list.forEach(n => n.setAttribute("tabindex", n === stop ? "0" : "-1"));
+    if (g.getAttribute("role") === "img") g.setAttribute("role", "group");
+  }
+}
+document.addEventListener("focusin", e => {
+  const n = e.target.closest && e.target.closest("[data-part]"); if (!n) return;
+  const g = n.closest("svg") || n.parentElement;
+  if (g.__rovePart !== n.dataset.part){ g.__rovePart = n.dataset.part; (g.__rove || []).forEach(x => x.setAttribute("tabindex", x === n ? "0" : "-1")); }
+});
+document.addEventListener("keydown", e => {
+  const n = e.target.closest && e.target.closest("[data-part]"); if (!n) return;
+  const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: "first", End: "last" }[e.key]; if (!k) return;
+  const g = n.closest("svg") || n.parentElement, order = (g.__rove || []).filter(x => x.isConnected && x.getClientRects().length);
+  if (!order.length) return;
+  const i = Math.max(0, order.findIndex(x => x.dataset.part === n.dataset.part));
+  const next = k === "first" ? order[0] : k === "last" ? order[order.length - 1] : order[(i + k + order.length) % order.length];
+  e.preventDefault(); next.focus();
+});
+function keyable(){
+  for (const n of $$("svg [data-site], svg [data-burn], svg :is(g, circle, ellipse, path, rect, polygon):has(> title)")){
+    if (n.__key || n.hasAttribute("data-part") || n.closest("a[href], button, [tabindex]")) continue;
+    if (getComputedStyle(n).cursor !== "pointer" || getComputedStyle(n).pointerEvents === "none") continue;
+    n.__key = true;
+    const t = $(":scope > title", n);
+    n.setAttribute("tabindex", "0"); n.setAttribute("role", "button");
+    if (t && !n.hasAttribute("aria-label")) n.setAttribute("aria-label", t.textContent.trim());
+    const fig = n.closest("svg[role=img]"); if (fig) fig.setAttribute("role", "group");
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); n.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); } });
+  }
+}
+function sliderText(r){
+  const lab = r.labels && r.labels[0], out = lab ? $("output", lab) : r.parentElement && $("output", r.parentElement);
+  if (!r.__a11y && lab && out){
+    r.__a11y = true;
+    const c = lab.cloneNode(true); $$("output", c).forEach(o => o.remove());
+    const name = c.textContent.replace(/\s+/g, " ").trim(); if (name) r.setAttribute("aria-label", name);
+    new MutationObserver(() => sliderText(r)).observe(out, { childList: true, characterData: true, subtree: true });
+  }
+  const v = out && out.textContent.replace(/\s+/g, " ").trim();
+  if (v && r.getAttribute("aria-valuetext") !== v) r.setAttribute("aria-valuetext", v);
+}
+function describeFigures(){
+  for (const f of $$("[data-section] svg[data-export-name], [data-section] canvas[data-export-name]")){
+    if (f instanceof HTMLCanvasElement && !f.getAttribute("role")) f.setAttribute("role", "img");
+    if (f.hasAttribute("aria-describedby")) continue;
+    const sec = f.closest("[data-section]");
+    let a = f.parentElement, ro = null;
+    while (a && !(ro = $(".readouts", a)) && a !== sec) a = a.parentElement;
+    if (!ro) continue;
+    if (!ro.id) ro.id = (f.id || "fig") + "-ro";
+    f.setAttribute("aria-describedby", ro.id);
+  }
+}
+let a11yT = 0;
+function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
+function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
+document.addEventListener("input", e => { if (e.target.matches && e.target.matches("input[type=range]")) requestAnimationFrame(() => sliderText(e.target)); }, true);
+new MutationObserver(a11yLater).observe(document.body, { childList: true, subtree: true });
 
 return {
   META, CONTENT, GLOSSARY, LEVELS, PHASES, SYSTEMS, SYSTEM_BY_ID, reducedMotion,
@@ -3187,7 +3270,9 @@ const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 };
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* less motion: the device asks for it, or the reader chose it in the Guide panel (humanphysiology.motion) */
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (() => { try { return localStorage.getItem("humanphysiology.motion") === "reduce"; } catch(e){ return false; } })();
+if (reducedMotion) document.documentElement.classList.add("rm");
 let A = null;
 class Cancelled extends Error {}
 
@@ -4731,8 +4816,21 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
       ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
       <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
       ${view}
+      ${motion()}
       <p class="gx-h">Start over</p><p class="gx-fine">Forget the tours you have done and what you opened, and show the welcome again. Your reading level and Predict answers are kept.</p>
       <button type="button" class="gx-b" data-gx-reset>Start over</button>`;
+  }
+  /* motion: the reader's own choice, remembered on this browser; the page reloads to apply it */
+  const MK = "humanphysiology.motion";
+  const deviceStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chosenStill = () => { try { return localStorage.getItem(MK) === "reduce"; } catch(e){ return false; } };
+  function setMotion(still){ try { still ? localStorage.setItem(MK, "reduce") : localStorage.removeItem(MK); } catch(e){} location.reload(); }
+  function motion(){
+    const still = chosenStill() || deviceStill();
+    return `<p class="gx-h">Motion</p><div class="gx-seg" role="radiogroup" aria-label="Motion">
+        <button type="button" role="radio" aria-checked="${!still}" data-gx-motion="move"${deviceStill() ? " disabled" : ""}><b>Moving</b><span>Figures animate as the day plays</span></button>
+        <button type="button" role="radio" aria-checked="${still}" data-gx-motion="still"><b>Reduce motion</b><span>Figures start paused, with no transitions</span></button></div>
+      ${deviceStill() ? `<p class="gx-fine">Your device asks for less motion, so the site keeps it reduced.</p>` : ""}`;
   }
   function openPanel(){ closeMenu(); if (!cur){ coach.hidden = true; reread(); } renderPanel(); panel.hidden = scrim.hidden = false; gbtn.setAttribute("aria-expanded", "true"); const f = $("[data-gx-start], [data-gx-close]", panel); f && f.focus(); }
   function closePanel(){ panel.hidden = scrim.hidden = true; gbtn.setAttribute("aria-expanded", "false"); }
@@ -4741,6 +4839,7 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
     if (t.dataset.gxClose != null) closePanel();
     else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
     else if (t.dataset.gxView){ setView(t.dataset.gxView); renderPanel(); }
+    else if (t.dataset.gxMotion){ const still = t.dataset.gxMotion === "still"; if (still !== (chosenStill() || deviceStill())) setMotion(still); }
     else if (t.dataset.gxReset != null){
       try { localStorage.removeItem(K); } catch(e){}
       location.href = href("index.html?level=" + level()); /* the welcome lives on the body */
@@ -4819,7 +4918,7 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
   const pinned = n => { for (let a = n; a && a !== document.body; a = a.parentElement){ const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
   /* scroll a node to just below the stuck bars */
   function toTop(n){ scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
-  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches || html.classList.contains("rm") ? "auto" : "smooth";
   /* what the reader must see or tap in this step: the target if it fits in half the screen, else the
      control the step asks them to use */
   function keyEl(s){
@@ -5008,7 +5107,8 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
     back.addEventListener("click", () => setView("simple"));
     moreBtn.after(back);
     menu.innerHTML = tuck.map(([n, l], i) => `<button type="button" role="menuitem" data-gx-proxy="${i}">${n.querySelector("svg") ? n.querySelector("svg").outerHTML : ""}<span>${esc(l)}</span></button>`).join("")
-      + `<hr><button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
+      + `<hr><button type="button" role="menuitemcheckbox" aria-checked="${chosenStill() || deviceStill()}" data-gx-still${deviceStill() ? " disabled" : ""}><span>Reduce motion</span></button>`
+      + `<button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
     document.body.append(menu);
     moreBtn.addEventListener("click", e => {
       e.stopPropagation();
@@ -5021,6 +5121,7 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
     menu.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return; closeMenu();
       if (b.dataset.gxFull != null) setView("full");
+      else if (b.dataset.gxStill != null) setMotion(!chosenStill());
       else { const n = tuck[+b.dataset.gxProxy][0]; n.click(); }
     });
     /* vitals: heart, breathing and glucose first */

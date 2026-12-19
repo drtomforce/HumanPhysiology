@@ -24,7 +24,7 @@ Check and show what exists before adding more.
 1. Check the facts on the eight explore pages still unchecked (`FACTUAL_CHECK.md` items 8n, 8o and 8q–8v) before building another one. A wrong number does more harm than a missing feature.
 2. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view), and `watch` hints for focus mode ([7.2](#72-focus-mode)).
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
-4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
+4. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
 6. Check the vitals file's reference ranges ([8](#8-readable-by-ai-agents-and-search)).
 7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
@@ -270,7 +270,7 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 - **Body view scenarios**: bring the organ pages' scenarios (an asthma attack, a heart attack, dehydration, heat stroke, a cold day) to the whole body, so every vital, system and journey responds.
 - **Export**: the body's overlays (labels, clock, journey cards) in the export; embedded font subsets; canvas traces as SVG; the gut's meal-clock traces and the body's ECG strip in the CSV; stable ids for controls in settings files; check the files in Inkscape, PowerPoint and Keynote and the menu in Safari and Firefox. MP4 depends on Safari's `MediaRecorder`.
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
-- **Accessibility**: keyboard access to every figure and slider, text alternatives for the animated figures, a reduced-motion mode, and colour-blind-safe system colours.
+- **Accessibility**, open: the colours inside each system's layer on the body (the nerve fibres' five, the gut's six…) checked for colour blindness, as the system colours were; a live description of what an animated figure without readouts shows (the anatomy figures and the body itself have a fixed label only); glossary words as one tab stop per paragraph rather than one each (the heart's text has about 100); a screen-reader pass with NVDA and VoiceOver. Simplified: no ten colours stay apart for every reader, so four system colours (circulatory, digestive, immune, muscles & skeleton) still look alike with deuteranopia and the name beside each is what tells them apart.
 - **Performance**: `index.html` is ~1.4 MB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.
 - **Glossary**: add every new term from the pages above, with its match forms.
 

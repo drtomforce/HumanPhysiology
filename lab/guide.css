@@ -135,9 +135,10 @@ html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
 html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
 #vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
 html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
-/* phones: with the off switches hidden the bar no longer scrolls, so it loses the layer a scroller gets, and its
-   pulsing live dot pulls the body figure above it into one big layer that phones draw as garbled blocks: keep its own */
-.phone .systems{ will-change:transform; }
+/* phones: the scene is its own stacking group. Otherwise its clock bar, switches and dots paint after the vitals'
+   ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,
+   into one big layer redrawn every frame, which phones show as garbled blocks over the torso */
+.phone .scene-wrap{ z-index:0; }
 #sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
 html.calm:not(.gx-pins) #s-pins{ display:none; }
 html.calm:not(.gx-pins) #panelInner .hint{ display:none; }

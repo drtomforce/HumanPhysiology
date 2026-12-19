@@ -523,9 +523,37 @@
     setTimeout(() => { const f = $("[data-gx-tour]", w); f && f.focus(); }, 50);
   }
 
+  /* ---------- phones: a ride runs alone ----------
+     While a journey is followed on a phone, the day stops playing and every body system but the ride's own
+     (the live one) is switched off, so the figure the camera moves every frame is lighter to redraw. When the
+     ride ends they come back as they were: the day plays again, the systems are on again and the same one is live. */
+  function rideAlone(){
+    let saved = null;
+    const rows = () => $$("#sysSwitch [data-sys]");
+    const row = id => $(`#sysSwitch [data-sys="${id}"]`);
+    const sync = () => {
+      const on = document.body.classList.contains("riding");
+      if (on && !saved && html.classList.contains("phone")){
+        const pb = $("#playBtn"), live = rows().find(r => r.classList.contains("live"));
+        saved = { play: !!pb && pb.getAttribute("aria-label") === "Pause", live: live && live.dataset.sys, off: [] };
+        if (saved.play) pb.click();
+        for (const r of rows()) if (r.classList.contains("on") && !r.classList.contains("live")){ saved.off.push(r.dataset.sys); r.querySelector(".sw-tog").click(); }
+      }
+      else if (!on && saved){
+        const s = saved; saved = null;
+        /* a system switched on becomes live, so the one that was live is made live again afterwards */
+        for (const id of s.off){ const r = row(id); if (r && !r.classList.contains("on")) r.querySelector(".sw-tog").click(); }
+        const l = s.live && row(s.live); if (l && !l.classList.contains("live")) l.querySelector(".sw-name").click();
+        const pb = $("#playBtn"); if (s.play && pb && pb.getAttribute("aria-label") !== "Pause") pb.click();
+      }
+    };
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
+
   /* ---------- start ---------- */
   function init(){
-    if (PAGE === "body") calm();
+    if (PAGE === "body"){ calm(); rideAlone(); }
     levelPicker();
     const u = new URLSearchParams(location.search), g = u.get("guide");
     if (g && pathById(g)){

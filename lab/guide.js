@@ -52,7 +52,14 @@
     return "hs";
   };
   const pick = t => t == null ? "" : typeof t === "string" ? t : (t[level()] || t.hs || "");
-  const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; });
+  /* a body system by the name its switch shows now: Respiratory on a wide screen, Air on a phone */
+  const sysName = id => {
+    const b = document.querySelector(`#sysSwitch [data-sys="${CSS.escape(id)}"] .sw-name`); if (!b) return id;
+    const shown = [...b.querySelectorAll(".long, .short")].find(n => getComputedStyle(n).display !== "none") || b.querySelector(".long");
+    return (shown || b).textContent.trim();
+  };
+  const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; })
+    .replace(/\{sys:([\w-]+)\}/g, (m, id) => `<b>${esc(sysName(id))}</b>`);
 
   /* ---------- links: the site's root, and the lab's copies ---------- */
   const rootURL = new URL(ROOT || "./", document.baseURI).href;
@@ -133,7 +140,8 @@
   function start(id, i = 0){
     const p = pathById(id); if (!p) return;
     if (p.page !== PAGE){ location.href = href(pageFile(p.page) + `?level=${level()}&guide=${id}&step=${i}`); return; }
-    st.path = id; st.step = Math.max(0, Math.min(i, p.steps.length - 1)); st.seen = true; st.at = Date.now(); save();
+    st.path = id; st.step = Math.max(0, Math.min(i, p.steps.length - 1)); st.seen = true; st.toured = true; st.at = Date.now(); save();
+    const hero = $(".gx-hero"); if (hero) hero.hidden = true;   /* the phones' Start the tour has done its job */
     cur = p; show(st.step);
   }
   function stop(){ cur = null; st.path = null; save(); ring.hidden = coach.hidden = true; html.classList.remove("gx-touring"); }
@@ -424,9 +432,10 @@
       deco();
       addEventListener("gx-open", deco); /* refresh Read more when the state changes */
     }
-    /* phones: a short intro and the tour above the body, not 1,500 px below it */
+    /* phones: a short intro and the tour above the body, not 1,500 px below it; gone once a tour has started
+       (the Guide button still starts one) */
     const top = $("header.top");
-    if (top){
+    if (top && !st.toured && !st.path && !Object.keys(st.done).length){
       const h = document.createElement("div"); h.className = "gx-hero";
       h.innerHTML = `<p><b>One person's day, hour by hour.</b> Press play, tap an organ, or let the guide show you round.</p><button type="button" class="gx-b primary" data-gx-tour>Start the tour</button>`;
       h.querySelector("button").addEventListener("click", () => start(DATA.paths[0].id, 0));

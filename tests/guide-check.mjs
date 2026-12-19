@@ -20,7 +20,9 @@
        a scenario on and the header row fitting it, and no page errors;
      - on a phone the guide never hides the page: the ring dims nothing, the sheet takes at most 35% of the
        screen and leaves what each step is about visible and tappable, it folds to a pill when the reader
-       touches the page on a "Your turn" step (and with its chevron), and opens again on the next step.
+       touches the page on a "Your turn" step (and with its chevron), and opens again on the next step;
+     - the phones' intro with Start the tour shows until a tour has started, then stays hidden, and the guide
+       names the body systems as the phone's switches do (Air, Nerves).
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
@@ -163,6 +165,23 @@ console.log("phone: folding the guide away");
   await page.click(".gx-pill"); await wait(200);
   await page.click("#playBtn"); await until(page, async () => await stepOf(page) === 3);
   ok(!(await state()).mini, "the next step opens unfolded again");
+  await ctx.close();
+}
+
+console.log("phone: the intro's Start the tour");
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", 1); localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); } });
+  const page = await ctx.newPage();
+  await page.goto(site + "lab/index.html?hour=12"); await wait(1200);
+  ok(await visible(page, ".gx-hero"), "before any tour, the intro with Start the tour shows above the body");
+  await page.click(".gx-hero [data-gx-tour]"); await wait(500);
+  ok(!await visible(page, ".gx-hero"), "starting the tour hides it");
+  await page.click("[data-gx-leave]"); await page.reload(); await wait(1200);
+  ok(!await visible(page, ".gx-hero"), "and it stays hidden on the next visit (the Guide button still starts a tour)");
+  await page.goto(site + "lab/index.html?hour=12&level=hs&guide=first-day&step=6"); await until(page, async () => await stepOf(page) === 7);
+  const t = await page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
+  ok(/\bAir\b/.test(t) && /\bNerves\b/.test(t) && !/Respiratory|Nervous/.test(t), `the guide names the body systems as the phone's switches do ("${t.trim()}")`);
   await ctx.close();
 }
 

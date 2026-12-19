@@ -73,6 +73,8 @@
 .gx-coach.gx-sheet .gx-t{ font-size:15px; line-height:1.4; }
 /* the compact sheet: the step in one header row, a thin bar, the text and one row of actions */
 .gx-coach.gx-sheet{ padding:8px 10px 6px 14px; max-height:46vh; }
+/* see-through, so the page under it stays in view; the blur keeps the text readable over a moving figure */
+.gx-coach.gx-sheet{ background:color-mix(in srgb, color-mix(in srgb, var(--gx) 9%, var(--surface)) 72%, transparent); -webkit-backdrop-filter:blur(6px) saturate(1.2); backdrop-filter:blur(6px) saturate(1.2); box-shadow:0 8px 28px rgba(0,0,0,.16); }
 .gx-coach.gx-sheet.gx-top{ top:var(--gx-top, 8px) !important; bottom:auto; }
 .gx-head{ display:flex; align-items:center; gap:8px; }
 .gx-head .gx-badge{ margin:0; flex:none; }
@@ -144,6 +146,7 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
 /* phones: the intro and the tour above the body */
 @media (max-width: 860px){
   html.calm body:not(.riding) .gx-hero{ display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface); font-family:var(--sans); }
+  .gx-hero[hidden]{ display:none !important; }
   .gx-hero p{ flex:1; margin:0; font-size:13.5px; line-height:1.4; }
   .gx-hero .gx-b{ flex:none; }
   /* the Guide and More buttons keep only their icons beside the levels */

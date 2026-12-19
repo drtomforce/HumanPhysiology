@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-/* Headless check of the guide and the calm body view in lab/ (IMPROVEMENTS.md §10), Playwright + Chromium:
+/* Headless check of the guide and the calm body view (IMPROVEMENTS.md §10), Playwright + Chromium:
      node tests/guide-check.mjs
    It checks that:
-     - lab/ is up to date with the live pages (node lab/build.mjs --check);
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, both
        tours ("Your first day" on the body, "Inside the heart" on the heart page) can be followed to the
        end by doing what each step asks, every step's target is on the page, the first tour carries on
@@ -13,7 +12,7 @@
      - the reading level shows as one button whose menu changes the level, and Full has a way back to Simple;
      - after a tour hands over to the next page, the page brought back by Back doesn't offer to continue it;
      - the red cell step makes Circulatory live first, so its button and text match;
-     - the calm page on the heart in detail, and on every other lab organ and explore page (a few at a
+     - the calm page on the heart in detail, and on every other organ and explore page (a few at a
        time): a one-row header with a Sections menu, On this page with Start here on the hinted section,
        Related pages at the end, three starter scenarios and Show all under the hinted groups, the same
        words in Simple with every disclosure open as in Full, at most 120 px of chrome on a phone with
@@ -21,13 +20,12 @@
      - on a phone the guide never hides the page: the ring dims nothing, the sheet takes at most 35% of the
        screen and leaves what each step is about visible and tappable, it folds to a pill when the reader
        touches the page on a "Your turn" step (and with its chevron), and opens again on the next step;
-     - the phones' intro with Start the tour shows until a tour has started, then stays hidden, and the guide
+     - on phones, once the welcome card is closed no intro strip repeats its offer, and the guide
        names the body systems as the phone's switches do (Air, Nerves).
      - "Switch on another system" goes on when the system is on already and is made live, or switched off and on.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,11 +45,21 @@ let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-console.log("lab copies");
-let fresh = true;
-try { execFileSync(process.execPath, [join(root, "lab/build.mjs"), "--check"], { stdio: "pipe" }); } catch(e){ fresh = false; }
-ok(fresh, "lab/ is up to date (node lab/build.mjs --check)");
-const PATHS = JSON.parse(await readFile(join(root, "lab/guide-paths.json"), "utf8"));
+const PATHS = JSON.parse(await readFile(join(root, "organs/guide-paths.json"), "utf8"));
+/* every organ and explore page built on the engine, by id: organs/<id>.html or explore/<id>.html */
+const FILE = Object.fromEntries((await Promise.all(["organs", "explore"].map(async d => (await readdir(join(root, d)))
+  .filter(f => f.endsWith(".html") && !f.startsWith("_") && f !== "questions.html").map(f => [f.slice(0, -5), `${d}/${f}`])))).flat());
+/* a page's own hints (IMPROVEMENTS.md §10.3), as {start, starter, groups: {heading: [ids]}}: data-start on a section, and
+   starter, group and alter.groups on its scenarios */
+async function hintsOf(id){
+  const html = await readFile(join(root, FILE[id]), "utf8");
+  const alter = JSON.parse(html.match(/<script type="application\/json" id="organ-content">([\s\S]*?)<\/script>/)[1]).alter || {};
+  const sc = alter.scenarios || [], groups = Object.fromEntries((alter.groups || []).map(g => [g, []]));
+  for (const x of sc) if (x.group) (groups[x.group] = groups[x.group] || []).push(x.id);
+  const start = (html.match(/<section\b[^>]*\bdata-start\b[^>]*>/) || [""])[0].match(/\bid="([^"]+)"/);
+  const starter = sc.filter(x => x.starter).map(x => x.id);
+  return { start: start && start[1], starter: starter.length ? starter : null, groups };
+}
 
 const browser = await chromium.launch();
 const visible = (page, sel) => page.evaluate(s => [...document.querySelectorAll(s)].some(n => { const r = n.getBoundingClientRect(); return r.width > 0 || r.height > 0; }), sel);
@@ -90,7 +98,7 @@ const DO = {
     6: p => p.evaluate(() => [...document.querySelectorAll("#backBtn, .crumb .link")].find(b => b.getBoundingClientRect().width).click()),
     7: p => p.click("#sysSwitch .sw:not(.on) .sw-tog"),
     8: async (p, phone) => { const h = p.locator(".hs", { hasText: "Heart" }).first(); await h.click(); if (phone){ await wait(500); await h.click(); } },
-    9: p => Promise.all([p.waitForURL(/lab\/heart\.html/), p.click("a.deep-link")])
+    9: p => Promise.all([p.waitForURL(/organs\/heart\.html/), p.click("a.deep-link")])
   },
   "inside-heart": {
     1: p => p.click("[data-gx-next]"),
@@ -112,7 +120,7 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto(site + "lab/index.html");
+  await page.goto(site + "index.html");
   ok(await until(page, () => visible(page, ".gx-welcome")), "the welcome card shows on the first visit");
   await page.click(".gx-welcome [data-gx-tour]");
   for (const path of PATHS.paths){
@@ -141,7 +149,7 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
     }
   }
   ok(await until(page, () => visible(page, ".gx-coach.gx-end")), "the last tour ends with a What next card");
-  await Promise.all([page.waitForURL(/lab\/index\.html/), page.click(".op-back")]); await wait(1200);
+  await Promise.all([page.waitForURL(/\/index\.html/), page.click(".op-back")]); await wait(1200);
   await page.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
   ok(!await visible(page, ".gx-cont"), "back on the body after finishing, the Guide panel offers nothing to continue");
   ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
@@ -153,7 +161,7 @@ console.log("phone: folding the guide away");
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
   const page = await ctx.newPage();
-  await page.goto(site + "lab/index.html?hour=12&guide=first-day&step=1"); await until(page, async () => await stepOf(page) === 2); await settled(page);
+  await page.goto(site + "index.html?hour=12&guide=first-day&step=1"); await until(page, async () => await stepOf(page) === 2); await settled(page);
   const state = () => page.evaluate(() => { const c = document.querySelector(".gx-coach"); return { mini: c.classList.contains("gx-mini"), h: c.getBoundingClientRect().height }; });
   ok(!(await state()).mini, "a step opens with the sheet unfolded");
   await page.touchscreen.tap(200, 300); await wait(400);
@@ -172,15 +180,15 @@ console.log("phone: folding the guide away");
 console.log("phone: the intro's Start the tour");
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await ctx.addInitScript(() => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", 1); localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); } });
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", 1); localStorage.removeItem("hp.guide"); } });
   const page = await ctx.newPage();
-  await page.goto(site + "lab/index.html?hour=12"); await wait(1200);
-  ok(await visible(page, ".gx-hero"), "before any tour, the intro with Start the tour shows above the body");
-  await page.click(".gx-hero [data-gx-tour]"); await wait(500);
-  ok(!await visible(page, ".gx-hero"), "starting the tour hides it");
-  await page.click("[data-gx-leave]"); await page.reload(); await wait(1200);
-  ok(!await visible(page, ".gx-hero"), "and it stays hidden on the next visit (the Guide button still starts a tour)");
-  await page.goto(site + "lab/index.html?hour=12&level=hs&guide=first-day&step=6"); await until(page, async () => await stepOf(page) === 7);
+  await page.goto(site + "index.html?hour=12"); await wait(1200);
+  ok(await visible(page, ".gx-welcome [data-gx-tour]"), "on the first visit the welcome card offers the tour");
+  await page.click(".gx-welcome [data-gx-own]"); await wait(500);
+  ok(!await visible(page, ".gx-hero"), "once the welcome is closed, no intro strip repeats the offer");
+  await page.reload(); await wait(1200);
+  ok(!await visible(page, ".gx-hero") && await visible(page, ".gx-btn"), "nor on the next visit (the Guide button still starts a tour)");
+  await page.goto(site + "index.html?hour=12&level=hs&guide=first-day&step=6"); await until(page, async () => await stepOf(page) === 7);
   const t = await page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
   ok(/\bAir\b/.test(t) && /\bNerves\b/.test(t) && !/Respiratory|Nervous/.test(t), `the guide names the body systems as the phone's switches do ("${t.trim()}")`);
   await ctx.close();
@@ -191,7 +199,7 @@ console.log("switching on another system when it is on already");
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
   const page = await ctx.newPage();
-  const at7 = async () => { await page.goto(site + "lab/index.html?hour=12&live=circulatory&shown=circulatory,respiratory,nervous&guide=first-day&step=6"); return until(page, async () => await stepOf(page) === 7); };
+  const at7 = async () => { await page.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory,respiratory,nervous&guide=first-day&step=6"); return until(page, async () => await stepOf(page) === 7); };
   ok(await at7(), "with Air and Nerves on already, the step opens");
   await page.click('#sysSwitch [data-sys="respiratory"] .sw-name');
   ok(await until(page, async () => await stepOf(page) === 8), "making one of them live counts as switching on another");
@@ -218,12 +226,12 @@ console.log("calm body view");
     const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden";
   }).length);
   await set({ seen: true, view: "full" });
-  await page.goto(site + "lab/index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
+  await page.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
   const nFull = await controls(), full = await words();
   const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p2 = await ctx2.newPage();
   await p2.addInitScript(v => localStorage.setItem("hp.guide", v), JSON.stringify({ seen: true, view: "simple" }));
-  await p2.goto(site + "lab/index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
+  await p2.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
   const nSimple = await p2.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], #s-pins .mk")].filter(e => {
     const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return false;
     const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden";
@@ -234,7 +242,7 @@ console.log("calm body view");
   const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p3 = await ctx3.newPage();
   await p3.addInitScript(v => localStorage.setItem("hp.guide", v), JSON.stringify({ seen: true, view: "simple", open: ALL }));
-  await p3.goto(site + "lab/index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
+  await p3.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
   const simple = await p3.evaluate(() => {
     const levels = [...document.querySelectorAll(".gx-lvmenu button")].map(b => b.textContent).join(" "); /* the other reading levels are in the level menu */
     for (const n of document.querySelectorAll(".gx-btn, .gx-chip, .gx-rm, .gx-hero, .gx-menu, .gx-coach, .gx-panel, .gx-lvbtn")) n.remove();
@@ -252,7 +260,7 @@ console.log("reading level, the way back, and state");
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.addInitScript(() => { if (!sessionStorage.getItem("x")){ sessionStorage.setItem("x", "1"); localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); } });
-  await page.goto(site + "lab/index.html?hour=12"); await wait(1200);
+  await page.goto(site + "index.html?hour=12"); await wait(1200);
   ok(await visible(page, ".gx-lvbtn") && !await visible(page, "#levelSeg"), "the body shows one reading-level button, not all four");
   await page.click(".gx-lvbtn"); await page.click('.gx-lvmenu [data-i="2"]'); await wait(400);
   ok((await page.textContent(".gx-lvbtn")).includes("College") && await page.getAttribute('#levelSeg [data-level="college"]', "aria-checked") === "true", "choosing College in its menu sets the level");
@@ -263,7 +271,7 @@ console.log("reading level, the way back, and state");
   /* Respiratory live, then the red cell step: Circulatory comes back */
   await page.click("button.gx-smore"); await wait(200);
   await page.locator("#sysSwitch .sw", { hasText: "Respiratory" }).locator(".sw-tog").click(); await wait(400);
-  await page.goto(site + "lab/index.html?hour=12&guide=first-day&step=4"); await wait(1500);
+  await page.goto(site + "index.html?hour=12&guide=first-day&step=4"); await wait(1500);
   const live = await page.evaluate(() => document.querySelector("#sysSwitch .sw.live .sw-name").textContent);
   const btn = await page.evaluate(() => document.querySelector(".sys-card .follow-btn.primary")?.textContent || "");
   ok(/Circulatory/.test(live) && /red blood cell/.test(btn), `the red cell step makes Circulatory live (live: ${live.replace(/live$/, "").trim()}; button: ${btn})`);
@@ -272,11 +280,11 @@ console.log("reading level, the way back, and state");
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("hp.guide")); s.path = "inside-heart"; s.step = 0; s.at = Date.now() - 60000; localStorage.setItem("hp.guide", JSON.stringify(s)); });
   await page.reload(); await wait(1200);                       /* the stale page, holding "Inside the heart, step 1" */
   const other = await ctx.newPage();
-  await other.goto(site + "lab/heart.html?level=hs"); await wait(800);
+  await other.goto(site + "organs/heart.html?level=hs"); await wait(800);
   await other.evaluate(() => { const s = JSON.parse(localStorage.getItem("hp.guide")); s.path = null; s.done["inside-heart"] = Date.now(); localStorage.setItem("hp.guide", JSON.stringify(s)); });
   await page.click("button.gx-vmore"); await wait(300);        /* the stale page saves */
   const fresh = await ctx.newPage();
-  await fresh.goto(site + "lab/index.html?hour=12"); await wait(1200);
+  await fresh.goto(site + "index.html?hour=12"); await wait(1200);
   await fresh.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
   ok(!await visible(fresh, ".gx-cont") && !await visible(fresh, ".gx-coach:not([hidden])"), "a stale page saving later doesn't bring back a finished tour");
   await page.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
@@ -284,9 +292,9 @@ console.log("reading level, the way back, and state");
   await ctx.close();
 }
 
-console.log("calm organ page (lab/heart.html)");
+console.log("calm organ page (organs/heart.html)");
 {
-  const ALLHINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8")), HINTS = ALLHINTS.heart;
+  const HINTS = await hintsOf("heart");
   /* still: reduced motion, so the engine starts paused and live text can't change between two snapshots */
   const fresh = async (vp, state, url, phone = false, still = false) => {
     const ctx = await browser.newContext({ viewport: vp, isMobile: phone, hasTouch: phone, ...(still ? { reducedMotion: "reduce" } : {}) });
@@ -297,7 +305,7 @@ console.log("calm organ page (lab/heart.html)");
     return { ctx, page, errors };
   };
   const D = { width: 1440, height: 900 }, P = { width: 390, height: 844 };
-  const { ctx, page, errors } = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs");
+  const { ctx, page, errors } = await fresh(D, { seen: true, view: "simple" }, "organs/heart.html?level=hs");
   ok(await page.evaluate(() => document.querySelector(".op-top").offsetHeight <= 64), `the header is one row (${await page.evaluate(() => document.querySelector(".op-top").offsetHeight)} px, was 141)`);
   ok(!await visible(page, ".op-nav") && await visible(page, ".gx-secbtn"), "the section row folds into a Sections menu");
   const nSec = await page.evaluate(() => document.querySelectorAll("[data-section]").length);
@@ -336,10 +344,10 @@ console.log("calm organ page (lab/heart.html)");
   ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
 
   /* a link into a fold, PhD / MD, and Full */
-  const h = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs#sounds");
+  const h = await fresh(D, { seen: true, view: "simple" }, "organs/heart.html?level=hs#sounds");
   ok(await h.page.evaluate(() => !document.getElementById("gx-more-physiology").hasAttribute("hidden") && document.getElementById("phono").getBoundingClientRect().width > 0), "#sounds in the address opens its fold, and the canvas inside it is drawn at full width");
   await h.ctx.close();
-  const phd = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=phd");
+  const phd = await fresh(D, { seen: true, view: "simple" }, "organs/heart.html?level=phd");
   ok(await phd.page.evaluate(() => [...document.querySelectorAll(".gx-more-body")].every(b => !b.hasAttribute("hidden"))), "at PhD / MD every fold starts open");
   await phd.ctx.close();
 
@@ -351,23 +359,23 @@ console.log("calm organ page (lab/heart.html)");
     return [...new Set(((document.querySelector("header.op-top").innerText + " " + document.querySelector("main").innerText + " " + extra).match(/[A-Za-zÀ-ž₂’'-]+/g) || []))].sort();
   }, simple);
   const OPEN = Object.fromEntries(["physiology", "coronary", "conduction"].map(s => [`gx-more:heart:${s}`, true]).concat([["gx-intro-open", true], ["gx-lens-open", true]]));
-  const full = await fresh(D, { seen: true, view: "full" }, "lab/heart.html?level=hs&hour=12");
+  const full = await fresh(D, { seen: true, view: "full" }, "organs/heart.html?level=hs&hour=12");
   ok(await visible(full.page, ".gx-tosimple") && await visible(full.page, ".op-nav"), "Full is the page as it was, with a Simple view button");
   const nFull = await full.page.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], [role=radio]")].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight; }).length);
   const fullWords = await words(full.page, false);
   await full.ctx.close();
-  const s2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, "lab/heart.html?level=hs&hour=12");
+  const s2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, "organs/heart.html?level=hs&hour=12");
   const simpleWords = await words(s2.page, true);
   await s2.ctx.close();
   const missing = fullWords.filter(w => !simpleWords.includes(w));
   ok(!missing.length, `Simple with every disclosure open has every word Full has${missing.length ? ": missing " + missing.slice(0, 12).join(", ") : ""}`);
-  const s3 = await fresh(D, { seen: true, view: "simple" }, "lab/heart.html?level=hs&hour=12");
+  const s3 = await fresh(D, { seen: true, view: "simple" }, "organs/heart.html?level=hs&hour=12");
   const nSimple = await s3.page.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], [role=radio]")].filter(e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom <= 0 || r.top >= innerHeight) return false; return getComputedStyle(e).visibility !== "hidden"; }).length);
   ok(nSimple < nFull, `Simple shows fewer controls on the first screen (${nSimple} against ${nFull} in Full)`);
   await s3.ctx.close();
 
   /* phones: with a scenario on and the page scrolled down, the chrome stays small */
-  const ph = await fresh(P, { seen: true, view: "simple" }, "lab/heart.html?level=hs&scenario=inferiorMI", true);
+  const ph = await fresh(P, { seen: true, view: "simple" }, "organs/heart.html?level=hs&scenario=inferiorMI", true);
   await ph.page.evaluate(() => scrollTo(0, 1500)); await wait(200); await ph.page.evaluate(() => scrollTo(0, 2600)); await wait(700);
   const chrome = await ph.page.evaluate(() => Math.max(0, ...[...document.querySelectorAll(".op-top, .op-alter, .op-case")].map(n => n.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < 300).map(r => Math.round(r.bottom))));
   ok(chrome <= 120, `on a phone, scrolled down with a scenario on, the chrome takes ${chrome} px (at most 120)`);
@@ -377,12 +385,12 @@ console.log("calm organ page (lab/heart.html)");
   await ph.ctx.close();
 
   /* every other organ and explore page: the same calm page, checked a few at a time */
-  const OTHERS = (await readdir(join(root, "lab"))).filter(f => f.endsWith(".html") && f !== "index.html" && f !== "heart.html").map(f => f.slice(0, -5)).sort();
-  console.log(`calm page on the other ${OTHERS.length} lab pages`);
+  const OTHERS = Object.keys(FILE).filter(id => id !== "heart").sort();
+  console.log(`calm page on the other ${OTHERS.length} organ and explore pages`);
   const one = async id => {
     const lines = [], k = (c, m) => { if (c) lines.push(`  ✓ ${id}: ${m}`); else { failed++; lines.push(`  ✗ ${id}: ${m}`); } };
-    const H = ALLHINTS[id] || {}, errs = [];
-    const a = await fresh(D, { seen: true, view: "simple" }, `lab/${id}.html?level=hs`);
+    const H = await hintsOf(id), errs = [];
+    const a = await fresh(D, { seen: true, view: "simple" }, `${FILE[id]}?level=hs`);
     const r = await a.page.evaluate(h => {
       const secs = [...document.querySelectorAll("[data-section]")], start = h.start || secs[0].id;
       const see = document.querySelector("[data-see]"), rel = document.querySelector(".gx-related"), last = secs[secs.length - 1];
@@ -413,15 +421,15 @@ console.log("calm organ page (lab/heart.html)");
     errs.push(...a.errors); await a.ctx.close();
     /* nothing removed */
     const OPEN = Object.fromEntries(r.open.map(x => [`gx-more:${id}:${x}`, true]).concat([["gx-intro-open", true], ["gx-lens-open", true]]));
-    const full = await fresh(D, { seen: true, view: "full" }, `lab/${id}.html?level=hs&hour=12`, false, true);
+    const full = await fresh(D, { seen: true, view: "full" }, `${FILE[id]}?level=hs&hour=12`, false, true);
     const fw = await words(full.page, false); errs.push(...full.errors); await full.ctx.close();
-    const sw2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, `lab/${id}.html?level=hs&hour=12`, false, true);
+    const sw2 = await fresh(D, { seen: true, view: "simple", open: OPEN }, `${FILE[id]}?level=hs&hour=12`, false, true);
     const sw = await words(sw2.page, true); errs.push(...sw2.errors); await sw2.ctx.close();
     const miss = fw.filter(w => !sw.includes(w));
     k(!miss.length, `Simple with every disclosure open has every word Full has${miss.length ? ": missing " + miss.slice(0, 12).join(", ") : ""}`);
     /* a phone, with a scenario on, scrolled down */
     const sc = (H.starter || [])[0] || "";
-    const ph = await fresh(P, { seen: true, view: "simple" }, `lab/${id}.html?level=hs${sc ? "&scenario=" + sc : ""}`, true);
+    const ph = await fresh(P, { seen: true, view: "simple" }, `${FILE[id]}?level=hs${sc ? "&scenario=" + sc : ""}`, true);
     await ph.page.evaluate(() => scrollTo(0, 1500)); await wait(200); await ph.page.evaluate(() => scrollTo(0, 2600)); await wait(700);
     const chrome = await ph.page.evaluate(() => Math.max(0, ...[...document.querySelectorAll(".op-top, .op-alter, .op-case")].map(n => n.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < 300).map(r => Math.round(r.bottom))));
     k(chrome <= 120, `on a phone, scrolled down with a scenario on, the chrome takes ${chrome} px (at most 120)`);

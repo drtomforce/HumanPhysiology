@@ -19,6 +19,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -39,7 +40,7 @@ const SCREENS = [
   { tag: "phone 844×390", viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }
 ];
 
-const browser = await chromium.launch();
+const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 let failed = 0;
 for (const scr of SCREENS) for (const ride of RIDES){
   const tag = `${scr.tag} ${ride}`, before = failed;

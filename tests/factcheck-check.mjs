@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -34,7 +35,7 @@ const ledgerRows = Object.values(ledger.pages).reduce((n, rows) => n + Object.ke
 
 let failed = 0;
 const fail = (tag, msg) => { failed++; console.log(`FAIL ${tag}: ${msg}`); };
-const browser = await chromium.launch();
+const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 
 async function open(url, opts){
   const ctx = await browser.newContext(opts);

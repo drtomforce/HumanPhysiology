@@ -19,6 +19,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -30,7 +31,7 @@ const server = createServer(async (req, res) => {
   catch(e){ res.writeHead(404); res.end("not found"); }
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+const b = fullView(await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] }));   /* the whole page: Full, welcome seen */
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 /* run the model for ms of page time with a lesion and rhythm, then read the beat and the sounds of the last 8 s */
 const run = (pg, valve, vsev, rhythm, ms) => pg.evaluate(async ([valve, vsev, rhythm, ms]) => {

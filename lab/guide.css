@@ -146,6 +146,7 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
 /* phones: the intro and the tour above the body */
 @media (max-width: 860px){
   html.calm body:not(.riding) .gx-hero{ display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface); font-family:var(--sans); }
+  .gx-hero[hidden]{ display:none !important; }
   .gx-hero p{ flex:1; margin:0; font-size:13.5px; line-height:1.4; }
   .gx-hero .gx-b{ flex:none; }
   /* the Guide and More buttons keep only their icons beside the levels */

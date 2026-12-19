@@ -13,6 +13,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -32,7 +33,7 @@ const enginePages = () => readdirSync(join(root, "explore")).filter(f => f.endsW
 const pages = ["index.html", ...readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => "organs/" + f), ...enginePages()]
   .filter(p => p.includes(only));
 
-const browser = await chromium.launch();
+const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 let failed = 0;
 const fail = (page, msg) => { failed++; console.log(`  ✗ ${msg}`); };
 for (const path of pages){

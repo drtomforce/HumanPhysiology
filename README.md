@@ -107,6 +107,9 @@ On every page:
 
 ## Everywhere
 
+- **Simple and Full**: every page opens in *Simple*, which shows the essentials and puts the rest one click away. On the body, three vitals are shown with *More vitals*, the systems that are on with *All 10 systems*, and Fact check, Videos, Report and Export sit in a *⋯ More* menu. On an organ or explore page there is a one-row header with a Sections menu and *View* (part of the day and speed), *On this page* cards with *Start here*, intros and later figures behind *Read more* and *More about this*, and three starter scenarios with *Show all*. *Full* shows the whole page at once. Nothing is removed: Ctrl+F, a link and printing open what Simple folds.
+- **Guide** (the *Guide* button): guided tours whose steps go on when you do what they ask (*Your first day* on the body, *Inside the heart*), with *Continue where you left off*, the Simple / Full switch and *Start over*. The body offers the tour on the first visit.
+- **Focus mode**: with a scenario on in Simple, the sections it changes open and the rest fold to their titles, a dock (a column on wide screens, a tray on narrow ones) shows live copies of what changed, and the changes bar steps through each section it reaches. A *Predict* answer shows live copies of the figures it watches.
 - **Export** (the *Export* button in the top bar): any figure as SVG or PNG with a caption; a heartbeat, a breath, a few seconds or a whole journey as WebM, GIF or PNG frames; the view as a settings file (*Save* / *Load settings*), a link, CSV data, or a ZIP of everything.
 - **On phones**: the body fills the screen, organ labels become tap targets, organs open in a bottom sheet (a side sheet in landscape), and you can pinch to zoom.
 - **Report a problem**: select any text and press *Report this*, or use the flag button. The form opens a GitHub issue filled in with the text, its JSON key, the settings on screen and a link that reopens the page as you saw it.
@@ -116,15 +119,15 @@ On every page:
 
 The structure follows the [Oak Year](../OakYear) template. See the architecture notes at the top of `index.html`.
 
-- **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
-- **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`) and the reporter (`REPORTER`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page (organ pages, explore pages built on the engine) and `index.html` (`--check` reports pages that are out of date).
+- **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`, with `starter: true` on the three Simple shows first, a `group` heading for the rest, and a `watch` list where focus mode's dock should show particular figures) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
+- **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`), the reporter (`REPORTER`), the guide with Simple and Full (`GUIDE`), the calm organ page (`CALM`) and focus mode (`FOCUS`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page (organ pages, explore pages built on the engine) and `index.html`, which gets the export menu, the reporter and the guide (`--check` reports pages that are out of date). The guide's tours are written in `organs/guide-paths.json`, and the same command copies them into every page.
 - **Questions**: a page's questions live in its content JSON under `questions` and name a scenario by id. `node explore/sync-questions.mjs` copies them into the questions page and the main page's side panel.
 - **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`, and keeps the address bar in step with the view (all but `play`), so a copied link reopens it. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
 - **Checks** (in `tests/`, most with Playwright): `node tests/run-all.mjs` runs them all (`--quick` for the checks without a browser, a name to pick checks, `-j <n>` for how many browsers at a time), or run one with `node tests/<name>.mjs`.
 
 | Check | Covers |
 |---|---|
-| `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `fact-check/scan.mjs --in-step` and the offline fact-check checks, then every other `tests/*-check.mjs` |
+| `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `fact-check/scan.mjs --in-step` and the offline fact-check checks, then every other `tests/*-check.mjs`. The checks of the whole page open it in Full (`tests/full-view.mjs`); `?view=full` or `?view=simple` picks the view by hand |
 | `url-state-check` | The body view's address keeping the view, and reopening it |
 | `systems-check` | Each body system and its journey, the `?live=` link (`systems-check <system>` for one) |
 | `topics-check` | Every organ close-up at each phase and reading level |
@@ -133,6 +136,8 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `case-check` | The converging cases that can be run |
 | `questions-check` | Every question's scenario, text, readouts and memory, and the questions page |
 | `export-check` | Every figure as SVG and PNG, video, GIF, frames, settings and CSV |
+| `guide-check` | The welcome card, both tours followed step by step, Simple against Full (the same words), and the calm page on every organ and explore page, at desktop and phone sizes |
+| `focus-check` | Focus mode for every scenario and question of every organ and explore page, at desktop and phone sizes (`--page=<id>` for one; about 20 min) |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
 | `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |

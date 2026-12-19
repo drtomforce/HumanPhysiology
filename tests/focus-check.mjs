@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Headless check of focus mode on the lab's organ and explore pages (IMPROVEMENTS.md §10.3, §7.2), Playwright + Chromium:
-     node tests/lab-check.mjs                       every lab page
-     node tests/lab-check.mjs --page=lungs --page=shock   just those
+/* Headless check of focus mode on the organ and explore pages (IMPROVEMENTS.md §10.3, §7.2), Playwright + Chromium:
+     node tests/focus-check.mjs                       every organ and explore page
+     node tests/focus-check.mjs --page=lungs --page=shock   just those
    Pages run a few at a time (--jobs=<n>, 4 by default); each page's lines are printed when it is done.
    For each page, on a desktop (1440 × 900, the dock on the right) and a phone (390 × 844, the tray at the bottom) it checks that:
-     - lab/ is up to date (node lab/build.mjs --check);
-     - every hint in lab/page-hints.json (start, starter, groups, watch) names a section, scenario or
-       watch key the page has;
+     - the page's hints are sound: at most three scenarios with starter: true, alter.groups (if any)
+       names every group the scenarios use and no other, at most one section with data-start, and every
+       key in a scenario's watch is a watch key the page has;
      - every scenario of the page puts the Simple view in focus: the dock lists live copies, and every
        canvas copy has something drawn in it, the copies fit the dock's width, and at least one copy is a figure, not only readouts (else
        the scenario needs a watch hint); the sections it doesn't reach fold to their title, hidden until
@@ -19,7 +19,6 @@
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,10 +41,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* poll fn(arg) in the page until it is true or ms pass: a smooth scroll ends later on a busy machine */
 const until = (page, fn, arg, ms = 4000) => page.waitForFunction(fn, arg, { timeout: ms, polling: 100 }).then(() => true, () => false);
 
-console.log("lab copies");
-let fresh = true;
-try { execFileSync(process.execPath, [join(root, "lab/build.mjs"), "--check"], { stdio: "pipe" }); } catch(e){ fresh = false; }
-{ const L = logger(); L.ok(fresh, "lab/ is up to date (node lab/build.mjs --check)"); console.log(L.lines.join("\n")); }
 
 const browser = await chromium.launch();
 async function open(vp, url, view = "simple"){
@@ -54,7 +49,7 @@ async function open(vp, url, view = "simple"){
   await ctx.addInitScript(v => { localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: v })); }, view);
   const page = await ctx.newPage(), errors = [];
   page.on("pageerror", e => errors.push(e.message + ((e.stack || "").split("\n")[1] || "").replace(/\s+at /, " at ").replace(site, "")));
-  /* ready: the page's scripts and lab/organ.js have run, and a scenario in the address has put Simple in focus;
+  /* ready: the page's scripts and the calm page (CALM JS) have run, and a scenario in the address has put Simple in focus;
      then a few frames so the figures and live copies are drawn */
   await page.goto(site + url);
   await page.waitForFunction(() => document.readyState === "complete" && document.querySelector(".gx-otp"), null, { timeout: 20000 });
@@ -84,30 +79,32 @@ const foldState = page => page.evaluate(() => {
 const snapshot = page => page.evaluate(() => [...document.querySelectorAll("[data-section] *")].filter(n => n.hasAttribute("hidden")).map(n => (n.id || n.className || n.tagName) + "=" + n.getAttribute("hidden")).join("|"));
 
 const arg = k => process.argv.filter(a => a.startsWith(`--${k}=`)).map(a => a.slice(k.length + 3));
-const HINTS = JSON.parse(await readFile(join(root, "lab/page-hints.json"), "utf8"));
-const PAGES = arg("page").length ? arg("page") : (await readdir(join(root, "lab"))).filter(f => f.endsWith(".html") && f !== "index.html").map(f => f.slice(0, -5)).sort();
+/* every organ and explore page built on the engine, by id: organs/<id>.html or explore/<id>.html */
+const FILE = Object.fromEntries((await Promise.all(["organs", "explore"].map(async d => (await readdir(join(root, d)))
+  .filter(f => f.endsWith(".html") && !f.startsWith("_") && f !== "questions.html").map(f => [f.slice(0, -5), `${d}/${f}`])))).flat());
+const PAGES = arg("page").length ? arg("page") : Object.keys(FILE).sort();
 const JOBS = +(arg("jobs")[0] || 4);
 
 /* the page's scenarios, questions, sections and watch keys, and whether every hint names one of them */
 async function facts(id){
-  const { ctx, page } = await open({ width: 1440, height: 900 }, `lab/${id}.html?level=hs`);
-  const h = HINTS[id] || {};
-  const f = await page.evaluate(h => {
-    const scens = OrganPage.get("alter.scenarios").map(x => x.id), ids = new Set(scens);
-    const bad = [];
-    if (h.start && !document.getElementById(h.start)?.matches("[data-section]")) bad.push("start " + h.start);
-    for (const x of h.starter || []) if (!ids.has(x)) bad.push("starter " + x);
-    for (const [g, m] of Object.entries(h.groups || {})) for (const x of m) if (!ids.has(x)) bad.push(`${g}: ${x}`);
-    for (const [x, keys] of Object.entries(h.watch || {})){ if (!ids.has(x)) bad.push("watch " + x); for (const k of keys) if (!OrganPage.predict.find(k)) bad.push(`watch ${x}: ${k}`); }
-    return { scens, qs: OrganPage.predict.questions().map(x => x.id), bad };
-  }, h);
+  const { ctx, page } = await open({ width: 1440, height: 900 }, `${FILE[id]}?level=hs`);
+  const f = await page.evaluate(() => {
+    const all = OrganPage.get("alter.scenarios"), scens = all.map(x => x.id), order = OrganPage.get("alter.groups");
+    const bad = [], used = [...new Set(all.map(x => x.group).filter(Boolean))];
+    const starters = all.filter(x => x.starter).map(x => x.id);
+    if (starters.length > 3) bad.push("more than three starters: " + starters.join(", "));
+    if (order && (order.length !== used.length || used.some(g => !order.includes(g)))) bad.push(`alter.groups ${order.join(", ")} against ${used.join(", ")}`);
+    if (document.querySelectorAll("[data-section][data-start]").length > 1) bad.push("more than one data-start");
+    for (const x of all) for (const k of x.watch || []) if (!OrganPage.predict.find(k)) bad.push(`watch ${x.id}: ${k}`);
+    return { scens, starter: starters, qs: OrganPage.predict.questions().map(x => x.id), bad };
+  });
   await ctx.close();
   return f;
 }
 
 async function check(id, tag, vp, F, { ok, out }){
-  const URL0 = `lab/${id}.html?level=hs`, SCENS = F.scens, QS = F.qs;
-  const one = (HINTS[id] && HINTS[id].starter && HINTS[id].starter[0]) || SCENS[0];
+  const URL0 = `${FILE[id]}?level=hs`, SCENS = F.scens, QS = F.qs;
+  const one = F.starter[0] || SCENS[0];
   out(`${id}, ${tag}: every scenario`);
   const errors = [];
   const bad = { focus: [], dock: [], wide: [], figs: [], blank: [], findable: [], noted: [], tour: [], reset: [] };

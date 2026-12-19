@@ -58,6 +58,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -78,7 +79,7 @@ const CHANNELS = { urinary: ["gfr", "urineFlow", "urineOsm", "renin", "bladder"]
   integumentary: ["skinTemp", "skinFlow", "sweatRate", "tewl", "heatMade", "heatRad", "heatConv", "heatEvap", "heatResp", "goose"],
   reproductive: ["cycleDay", "lhPulseF", "lhPulseM", "lh", "fsh", "oestradiol", "progesterone", "inhibinA", "inhibinB", "lining", "follicle", "testosterone", "testosteroneNmol", "pelvicFlow"] };
 
-const browser = await chromium.launch();
+const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 let failed = 0;
 const ids = await (async () => {
   const p = await browser.newPage(); await p.goto(base); await p.waitForTimeout(600);

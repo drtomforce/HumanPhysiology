@@ -28,9 +28,9 @@ const jAt = args.findIndex(a => a === "-j" || a === "--jobs");
 const jobs = jAt >= 0 ? Math.max(1, Number(args[jAt + 1]) || 1) : 2;
 const names = args.filter((a, i) => !a.startsWith("-") && !(jAt >= 0 && i === jAt + 1));
 const LIMIT_MS = 30 * 60 * 1000;   /* a check that hangs is stopped and counted as failed */
-/* longer for checks that are slow by design: lab-check runs every scenario and question of every lab page
+/* longer for checks that are slow by design: focus-check runs every scenario and question of every organ and explore page
    at two sizes (about 20 min on its own, more beside other browsers) */
-const LIMITS = { "lab-check": 60 * 60 * 1000 };
+const LIMITS = { "focus-check": 60 * 60 * 1000 };
 
 const OFFLINE = ["factcheck-fetch-check", "factcheck-net-check", "factcheck-scan-check"];
 const quick = [

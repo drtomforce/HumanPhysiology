@@ -39,6 +39,416 @@
 ================================================================================
 -->
 <style>
+/* ===== GUIDE CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* GUIDE (IMPROVEMENTS.md §10): the guide, the coach and the calm body view.
+   Uses the pages' own colour and font variables, so dark mode follows. */
+
+/* the guide's own colour: a blue the site uses nowhere else, so the guide never blends in with the page
+   (the page's --accent changes with the part of the day) */
+:root{ --gx:#2563eb; --gx-ink:#fff; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --gx:#7aa2ff; --gx-ink:#0b1430; } }
+:root[data-theme="dark"]{ --gx:#7aa2ff; --gx-ink:#0b1430; }
+
+/* ---------- buttons ---------- */
+.gx-btn{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
+.gx-btn:hover{ background:var(--surface-2); border-color:var(--ink); }
+.gx-btn:focus-visible, .gx-b:focus-visible, .gx-chip:focus-visible, .gx-menu button:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-b{ display:inline-flex; align-items:center; gap:4px; padding:7px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; text-decoration:none; }
+.gx-b:hover{ border-color:var(--ink); }
+.gx-b.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.gx-b.primary span{ opacity:.7; font-weight:400; }
+.gx-coach .gx-b.primary, .gx-wcard .gx-b.primary, .gx-hero .gx-b.primary, .gx-panel .gx-b.primary{ background:var(--gx); border-color:var(--gx); color:var(--gx-ink); }
+.gx-btn:not(.gx-more){ border-color:var(--gx); color:var(--gx); }
+.gx-b.ghost{ border-color:transparent; background:none; color:var(--muted); padding:7px 8px; }
+.gx-b.ghost:hover{ color:var(--ink); }
+.gx-chip{ display:inline-flex; align-items:center; gap:4px; padding:5px 11px; border:1px dashed var(--line-strong); border-radius:999px; background:none; color:var(--muted); font:500 12.5px var(--sans); cursor:pointer; }
+.gx-chip:hover{ color:var(--ink); border-color:var(--ink); }
+.gx-chip::after{ content:"▾"; font-size:10px; }
+.gx-chip[aria-expanded="true"]::after{ content:"▴"; }
+.gx-h{ margin:18px 0 8px; font:600 11px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.gx-k{ margin:0 0 6px; font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); }
+
+/* ---------- the guide panel ---------- */
+.gx-scrim{ position:fixed; inset:0; z-index:90; background:rgba(20,14,10,.28); }
+.gx-panel{ position:fixed; top:0; right:0; bottom:0; z-index:91; width:min(420px, 100vw); overflow:auto; padding:18px 22px 40px; background:var(--bg); color:var(--ink); border-left:1px solid var(--line); box-shadow:-12px 0 40px rgba(0,0,0,.12); font-family:var(--sans); }
+.gx-ph{ display:flex; align-items:center; justify-content:space-between; }
+.gx-ph h2{ margin:0; font:500 26px var(--serif); }
+.gx-x{ width:34px; height:34px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); font-size:20px; line-height:1; cursor:pointer; }
+.gx-cont{ margin-top:14px; padding:12px 14px; border-radius:14px; background:color-mix(in srgb, var(--gx) 12%, var(--surface)); }
+.gx-panel .gx-fine{ margin:0 0 8px; }
+.gx-cont p{ margin:0 0 8px; font-size:14px; }
+.gx-paths{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.gx-path{ display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.gx-path div{ flex:1; min-width:0; }
+.gx-path b{ display:block; font-size:15px; }
+.gx-path span{ display:block; font-size:13px; color:var(--muted); margin:2px 0 4px; }
+.gx-path em{ font-style:normal; font-size:12px; color:var(--gx); font-weight:600; }
+.gx-path.done em{ color:var(--muted); }
+.gx-seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.gx-seg button{ text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
+.gx-seg button[aria-checked="true"]{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.gx-seg b{ display:block; font-size:14px; }
+.gx-seg span{ font-size:12px; color:var(--muted); }
+.gx-map{ list-style:none; margin:0; padding:0; columns:2; column-gap:14px; }
+.gx-map li{ break-inside:avoid; }
+.gx-map a{ display:block; padding:5px 0; color:var(--ink); font-size:14px; text-decoration:none; border-bottom:1px solid var(--line); }
+.gx-map a:hover{ color:var(--accent); }
+
+/* ---------- the coach ---------- */
+.gx-ring{ position:fixed; z-index:80; border-radius:14px; pointer-events:none; box-shadow:0 0 0 3px var(--gx), 0 0 0 7px color-mix(in srgb, var(--gx) 25%, transparent), 0 0 0 9999px rgba(20,14,10,.26); transition:left .25s, top .25s, width .25s, height .25s; }
+.gx-coach{ position:fixed; z-index:85; width:360px; max-width:calc(100vw - 24px); padding:12px 16px 12px; border-radius:16px; background:color-mix(in srgb, var(--gx) 9%, var(--surface)); color:var(--ink); border:2px solid var(--gx); box-shadow:0 16px 44px rgba(0,0,0,.24); font-family:var(--sans); }
+.gx-badge{ display:inline-flex; align-items:center; gap:5px; margin:0 0 8px; padding:3px 9px 3px 7px; border-radius:999px; background:var(--gx); color:var(--gx-ink); font:600 11.5px var(--sans); letter-spacing:.04em; }
+.gx-coach .gx-t{ margin:0; font:400 16px/1.45 var(--serif); }
+.gx-coach .gx-t b{ font-family:var(--sans); font-weight:600; }
+.gx-coach .gx-n{ margin:8px 0 0; font-size:13px; color:var(--muted); }
+.gx-bar{ height:3px; margin:12px 0 10px; border-radius:2px; background:var(--line); overflow:hidden; }
+.gx-bar i{ display:block; height:100%; background:var(--gx); transition:width .3s; }
+.gx-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.gx-sp{ flex:1; }
+.gx-wait{ font-size:12.5px; font-weight:600; color:var(--gx); }
+.gx-wait::before{ content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:var(--gx); animation:gx-pulse 1.4s infinite; vertical-align:1px; }
+@keyframes gx-pulse{ 50%{ opacity:.25; } }
+.gx-coach.gx-end{ left:50% !important; top:auto !important; bottom:24px; transform:translateX(-50%); width:420px; }
+.gx-coach.gx-end .gx-t{ margin-bottom:12px; font-size:19px; }
+/* phones: a bottom sheet */
+.gx-coach.gx-sheet{ left:8px !important; right:8px; top:auto !important; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); width:auto; max-width:none; max-height:42vh; overflow:auto; transform:none; }
+.gx-coach.gx-sheet .gx-t{ font-size:15px; line-height:1.4; }
+/* the compact sheet: the step in one header row, a thin bar, the text and one row of actions */
+.gx-coach.gx-sheet{ padding:8px 10px 6px 14px; max-height:46vh; }
+/* see-through, so the page under it stays in view; the blur keeps the text readable over a moving figure */
+.gx-coach.gx-sheet{ background:color-mix(in srgb, color-mix(in srgb, var(--gx) 9%, var(--surface)) 72%, transparent); -webkit-backdrop-filter:blur(6px) saturate(1.2); backdrop-filter:blur(6px) saturate(1.2); box-shadow:0 8px 28px rgba(0,0,0,.16); }
+.gx-coach.gx-sheet.gx-top{ top:var(--gx-top, 8px) !important; bottom:auto; }
+.gx-head{ display:flex; align-items:center; gap:8px; }
+.gx-head .gx-badge{ margin:0; flex:none; }
+.gx-head .gx-k{ flex:1; min-width:0; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gx-min{ flex:none; display:grid; place-items:center; width:36px; height:36px; margin:-4px -4px -4px 0; border:0; border-radius:50%; background:none; color:var(--muted); cursor:pointer; }
+.gx-min:focus-visible, .gx-pill:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-coach.gx-sheet .gx-bar{ height:2px; margin:6px 0 8px; }
+.gx-coach.gx-sheet .gx-n{ margin:6px 0 0; }
+.gx-coach.gx-sheet .gx-acts{ flex-wrap:nowrap; gap:2px; margin-top:6px; }
+.gx-coach.gx-sheet .gx-b.ghost{ padding:9px 7px; }
+.gx-coach.gx-sheet .gx-info{ font-size:16px; line-height:1; padding:7px 8px; }
+/* folded: a pill in the corner, one tap from the step */
+.gx-coach.gx-sheet.gx-mini{ left:auto !important; right:10px; width:auto; padding:0; border-radius:999px; overflow:visible; }
+.gx-pill{ display:flex; align-items:center; gap:7px; min-height:44px; padding:0 14px; border:0; border-radius:999px; background:none; color:var(--gx); font:500 13px var(--sans); cursor:pointer; }
+.gx-pill b{ font-weight:600; }
+/* phones: the ring marks the target without dimming the rest, so the page stays in view */
+@media (max-width: 700px){ .gx-ring{ box-shadow:0 0 0 3px var(--gx), 0 0 0 7px color-mix(in srgb, var(--gx) 25%, transparent); } }
+/* during a ride the card stays small and low */
+.gx-coach.gx-solo:not(.gx-sheet){ width:300px; left:auto !important; right:24px; top:auto !important; bottom:104px; }
+@media (prefers-reduced-motion: reduce){ .gx-ring, .gx-bar i{ transition:none; } .gx-wait::before{ animation:none; } }
+
+/* ---------- the welcome card ---------- */
+.gx-welcome{ position:fixed; inset:0; z-index:95; display:grid; place-items:center; padding:16px; background:rgba(20,14,10,.34); }
+.gx-wcard{ width:min(520px, 100%); max-height:100%; overflow:auto; padding:26px 28px 22px; border-radius:22px; border:2px solid var(--gx); background:var(--bg); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.25); font-family:var(--sans); }
+.gx-wcard h2{ margin:0 0 10px; font:500 30px/1.1 var(--serif); }
+.gx-wcard > p:not(.gx-k):not(.gx-h):not(.gx-fine){ margin:0; font:400 16px/1.5 var(--serif); }
+.gx-lv{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:20px; }
+.gx-lv button{ padding:9px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+.gx-lv button[aria-pressed="true"]{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.gx-fine{ margin:14px 0 0; font-size:12.5px; color:var(--muted); }
+@media (max-width: 480px){ .gx-lv{ grid-template-columns:1fr 1fr; } .gx-wcard{ padding:20px; } .gx-wcard h2{ font-size:25px; } }
+
+/* ---------- the More menu ---------- */
+.gx-menu{ position:fixed; z-index:92; min-width:220px; padding:6px; border-radius:14px; background:var(--surface); border:1px solid var(--line-strong); box-shadow:0 12px 32px rgba(0,0,0,.16); font-family:var(--sans); }
+.gx-menu button{ display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:0; border-radius:9px; background:none; color:var(--ink); font:500 14px var(--sans); text-align:left; cursor:pointer; }
+.gx-menu button:hover{ background:var(--surface-2); }
+.gx-menu hr{ border:0; border-top:1px solid var(--line); margin:4px 6px; }
+
+/* ---------- the reading level as one button (Simple, on every page) ---------- */
+.gx-lvbtn{ display:none; align-items:center; gap:6px; padding:6px 10px 6px 13px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; }
+.gx-lvbtn:hover{ border-color:var(--ink); }
+.gx-lvbtn:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+html.calm .gx-lvbtn{ display:inline-flex; }
+html.calm .gx-lvseg{ display:none !important; }
+.gx-lvbtn .gx-lvs{ display:none; }   /* the short name, for an organ page's header on a phone (CALM CSS) */
+.gx-mh{ margin:4px 10px 6px; font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.gx-lvmenu button[aria-checked="true"]{ font-weight:700; }
+.gx-lvmenu button[aria-checked="true"]::after{ content:"✓"; margin-left:auto; color:var(--gx); }
+.gx-tosimple{ display:none; }
+html:not(.calm) .gx-tosimple{ display:inline-flex; }
+/* phones in Full: the reading level as one button, as in Simple, and the Guide button as an icon, so the body's
+   header fits the screen instead of widening the page and zooming it out */
+html.phone:not(.calm) .levels .gx-lvbtn{ display:inline-flex; }
+html.phone:not(.calm) .levels .gx-lvseg{ display:none !important; }
+html.phone:not(.calm) .levels .gx-btn:not(.gx-tosimple){ padding:6px 8px; }
+html.phone:not(.calm) .levels .gx-btn:not(.gx-tosimple) > span{ display:none; }
+html:not(.calm) .gx-more{ display:none; }
+
+/* ---------- the calm body view ("Simple"): hidden, never removed ---------- */
+.gx-more, .gx-chip, .gx-hero, .gx-rm{ display:none; }
+html.calm .gx-more{ display:inline-flex; }
+html.calm .gx-tucked{ display:none !important; }
+html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
+html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
+#vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
+html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
+/* phones: the scene is its own stacking group. Otherwise its clock bar, switches and dots paint after the vitals'
+   ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,
+   into one big layer redrawn every frame, which phones show as garbled blocks over the torso */
+.phone .scene-wrap{ z-index:0; }
+/* and the body figure, redrawn every frame (the cells, the halos, the breaths), is a layer of its own: only it is
+   rasterised each frame, never the tiles of the page, the switches or the dots around it */
+.phone #scene{ will-change:transform; }
+/* during a ride the camera moves the whole figure every frame, so a blur behind the card and the sheets would be
+   recomputed every frame over it, and phones show blocks: no blur then, a more solid panel instead */
+html.phone body.riding{ --glass:color-mix(in srgb, var(--surface) 90%, transparent); }
+html.phone body.riding .journey, html.phone body.riding .back, html.phone body.riding .panel.sheet, html.phone body.riding .gx-coach.gx-sheet{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+html.phone body.riding .panel.sheet{ background:color-mix(in srgb, var(--surface) 93%, transparent); }
+html.phone body.riding .gx-coach.gx-sheet{ background:color-mix(in srgb, var(--gx) 9%, var(--surface)); }
+#sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
+html.calm:not(.gx-pins) #s-pins{ display:none; }
+html.calm:not(.gx-pins) #panelInner .hint{ display:none; }
+/* the side panel's long text: a few lines, then Read more */
+html.calm .gx-rm{ display:inline-block; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--accent); font:600 13px var(--sans); cursor:pointer; }
+html.calm .gx-rm[hidden]{ display:none; }
+html.calm:not(.gx-read-open) #panelInner .lede{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
+/* phones: the intro and the tour above the body */
+@media (max-width: 860px){
+  html.calm body:not(.riding) .gx-hero{ display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface); font-family:var(--sans); }
+  .gx-hero[hidden]{ display:none !important; }
+  .gx-hero p{ flex:1; margin:0; font-size:13.5px; line-height:1.4; }
+  .gx-hero .gx-b{ flex:none; }
+  /* the Guide and More buttons keep only their icons beside the levels */
+  .levels .gx-btn span{ display:none; }
+  .levels .gx-btn{ padding:6px 9px; }
+  /* one header row: the logo, then the buttons; the wordmark stays for screen readers */
+  html.calm header.top{ flex-wrap:nowrap; gap:10px; }
+  html.calm .brand .brand-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  html.calm .brand-logo{ height:28px; }
+  html.calm .levels{ margin-left:auto; flex-wrap:nowrap; }
+  /* the panel under the body: no Today's plan (the timeline jumps there), the organs two to a row */
+  html.calm #panelInner .follow-label:has(+ .sched), html.calm #panelInner .sched{ display:none; }
+  html.calm #panelInner .topic-list{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:12px; }
+  html.calm #panelInner .topic-list button{ grid-template-columns:auto minmax(0,1fr); gap:0 9px; min-height:48px; padding:6px 2px; height:100%; }
+  html.calm #panelInner .topic-list .tl-glyph{ grid-row:auto; width:28px; height:28px; }
+  html.calm #panelInner .topic-list .tl-glyph svg{ width:18px; height:18px; }
+  html.calm #panelInner .topic-list .tl-name{ font-size:13.5px; line-height:1.25; }
+  html.calm #panelInner .topic-list .tl-blurb, html.calm #panelInner .topic-list .tl-arrow{ display:none; }
+}
+@media print{ .gx-btn, .gx-coach, .gx-ring, .gx-panel, .gx-scrim, .gx-menu, .gx-welcome, .gx-chip, .gx-hero, .gx-rm{ display:none !important; } }
+/* ===== GUIDE CSS · END ===== */
+/* ===== CALM CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* CALM ORGAN PAGE (IMPROVEMENTS.md §10.3): CALM JS's header, cards and folds.
+   Everything is scoped to html.calm (the Simple view); Full is the page as it is.
+   Uses the page's own colour and font variables, and the guide's (GUIDE CSS). */
+
+/* things Simple adds: none of them show in Full */
+.gx-hb, .gx-otp, .gx-related, .gx-more-btn, .gx-lmore, .gx-sg, .gx-sall{ display:none; }
+
+/* ---------- 1. one header row ---------- */
+html.calm .op-nav{ display:none; }
+html.calm .op-bar{ flex-wrap:nowrap; gap:10px; padding-top:8px; padding-bottom:8px; }
+html.calm .op-ctrls{ flex-wrap:nowrap; gap:8px; }
+html.calm .op-ctrls > .op-ctl > span{ display:none; }
+html.calm .gx-hb{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px 6px 12px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; min-width:0; }
+.gx-hb:hover{ border-color:var(--ink); }
+.gx-hb:focus-visible, .gx-more-btn:focus-visible, .gx-card:focus-visible, .gx-sall:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-secbtn{ border-style:dashed !important; color:var(--muted) !important; }
+.gx-secbtn span{ overflow:hidden; text-overflow:ellipsis; max-width:22ch; }
+.gx-viewbtn i{ width:9px; height:9px; border-radius:50%; flex:none; }
+.gx-viewbtn .gx-vp{ font-size:9px; color:var(--muted); letter-spacing:-.05em; }
+/* the View popover holds the engine's own part-of-day and speed controls */
+.gx-viewpop{ padding:8px 12px 12px; min-width:0; width:max-content; max-width:calc(100vw - 16px); }
+.gx-viewpop .seg{ flex-wrap:nowrap; }
+.gx-vfoot{ margin-top:10px; padding-top:6px; border-top:1px solid var(--line); }
+.gx-vfoot button{ font-size:13px !important; padding:7px 6px !important; color:var(--muted) !important; }
+.gx-viewpop .op-ctl{ display:grid; grid-template-columns:7.5em auto; align-items:center; gap:8px; margin-top:8px; }
+.gx-viewpop .op-ctl > span{ display:block; font-size:12px; color:var(--muted); }
+.gx-viewpop .op-ctl:last-child{ grid-template-columns:7.5em auto auto; }
+.gx-viewpop .seg button{ padding:5px 10px; }
+.gx-secmenu button[aria-checked="true"]{ font-weight:700; }
+.gx-secmenu button[aria-checked="true"]::after{ content:"●"; margin-left:auto; font-size:9px; color:var(--gx); }
+
+/* the changes bar on one line: changes scroll sideways, the actions stay at the right */
+html.calm .op-alter-in{ flex-wrap:nowrap; }
+html.calm .alt-list{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+html.calm .alt-list::-webkit-scrollbar{ display:none; }
+@media (min-width: 641px){ html.calm .alt-title span{ display:inline-block; max-width:26ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; } }
+html.calm .alt-empty{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.calm .alt-act{ flex:none; }
+
+/* phones: one row, the header slides away on scroll down */
+@media (max-width: 640px){
+  html.calm .op-top{ position:sticky; transition:transform .25s ease; }
+  html.calm.gx-hdr-hide .op-top{ transform:translateY(-100%); }
+  html.calm.gx-hdr-hide .op-alter{ top:0 !important; }
+  html.calm .op-logo{ display:none; }
+  html.calm .op-bar{ gap:6px; }
+  html.calm .op-bar > *, html.calm .op-ctrls > *{ flex:none; }
+  html.calm .op-ctrls{ flex:0 1 auto; min-width:0; }
+  html.calm .gx-secbtn{ flex:0 1 auto; }
+  html.calm .gx-lvbtn .gx-lvl{ display:none; }
+  html.calm .gx-lvbtn .gx-lvs{ display:inline; }
+  html.calm .op-ctrls{ width:auto; margin-left:auto; gap:6px; }
+  html.calm .op-back{ font-size:0; gap:4px; padding:6px 11px 6px 9px; }
+  html.calm .op-back::after{ content:"Body"; font-size:13px; }
+  html.calm .gx-hb{ padding:6px 9px; }
+  html.calm .gx-secbtn span{ display:none; }
+  html.calm .gx-viewbtn .gx-vl, html.calm .op-ctrls .gx-btn span, html.calm .op-ctrls .xp-btn > :not(svg){ display:none; }
+  html.calm .op-ctrls .gx-btn, html.calm .op-ctrls .xp-btn{ padding:6px 9px; font-size:0; gap:0; }
+  html.calm .gx-lvbtn{ padding:6px 8px 6px 10px; }
+  .gx-viewpop .op-ctl{ grid-template-columns:1fr; gap:4px; }
+  .gx-viewpop .op-ctl:last-child{ grid-template-columns:auto 1fr; }
+  .gx-viewpop .op-ctl:last-child > span{ grid-column:1 / -1; }
+}
+@media (prefers-reduced-motion: reduce){ html.calm .op-top{ transition:none; } }
+
+/* ---------- 2. On this page, and Related pages ---------- */
+html.calm .gx-otp{ display:block; padding-top:18px; padding-bottom:4px; }
+.gx-otp-h{ margin:0 0 8px; font:600 11px var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.gx-otp-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; }
+.gx-card{ display:flex; flex-direction:column; gap:3px; padding:11px 13px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink); text-decoration:none; }
+.gx-card:hover{ border-color:var(--ink); }
+.gx-card b{ font:500 17px/1.2 var(--serif); }
+.gx-ck{ font:600 11px var(--sans); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+.gx-ck em{ font-style:normal; color:var(--gx); }
+.gx-ct{ font-size:13px; line-height:1.4; color:var(--muted); }
+.gx-card.start{ border-color:var(--gx); box-shadow:inset 0 0 0 1px var(--gx); }
+html.calm [data-hero] [data-see]:empty{ display:none; }
+html.calm .gx-related:not([hidden]){ display:block; padding-top:32px; padding-bottom:12px; border-top:1px solid var(--line); margin-top:28px; }
+.gx-related h2{ margin:0; font:400 26px/1.1 var(--serif); letter-spacing:-.02em; }
+@media (max-width: 640px){
+  .gx-otp-list{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px; }
+  .gx-otp-list::-webkit-scrollbar{ display:none; }
+  .gx-card{ flex:0 0 70%; scroll-snap-align:start; }
+}
+
+/* phones: the page's intro is three lines with Read more (§3's intros), the Right now card two lines,
+   and its figures two to a row so their names and units fit */
+@media (max-width: 640px){
+  html.calm [data-hero] .kicker{ display:none; }
+  html.calm:not(.gx-intro-open) [data-hero] .lede{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+  html.calm [data-hero] .now p.t{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  html.calm [data-hero] .now .stats{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  html.calm [data-hero] .now .stat .v{ overflow-wrap:anywhere; }
+}
+
+/* ---------- 3. More about this, the intros and the lens ---------- */
+html.calm .gx-more-btn{ display:flex; align-items:center; gap:10px; width:100%; margin:18px 0 0; padding:11px 16px; border:1px dashed var(--line-strong); border-radius:14px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.gx-more-btn:hover{ border-color:var(--ink); background:var(--surface); }
+.gx-more-btn b{ font:600 14px var(--sans); white-space:nowrap; }
+.gx-more-btn span{ flex:1; min-width:0; font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-more-btn svg{ flex:none; margin-left:auto; transition:transform .2s; }
+.gx-more-btn[aria-expanded="true"] svg{ transform:rotate(180deg); }
+html.calm .gx-more-btn[aria-expanded="true"]{ border-style:solid; border-color:var(--line); }
+@media (max-width: 640px){ .gx-more-btn{ flex-wrap:wrap; } .gx-more-btn span{ order:3; flex-basis:100%; white-space:normal; } }
+html.calm:not(.gx-intro-open) [data-section] > .sec-head > .prose{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+html.calm .gx-irm{ margin:4px 0 0; }
+html.calm [data-lens] > *{ order:var(--gx-o, 0); }
+html.calm:not(.gx-lens-open) [data-lens] > .gx-extra{ display:none; }
+html.calm .gx-lmore{ display:inline-flex; margin-top:12px; }
+
+/* ---------- 4. scenarios: three to start with, the rest grouped ---------- */
+html.calm .alt-scen-list > *{ order:var(--gx-o1, 999); }
+html.calm.gx-scen-all .alt-scen-list > *{ order:var(--gx-o2, 0); }
+html.calm:not(.gx-scen-all) .alt-scen-list > [data-alt-scen]:not(.gx-starter):not([aria-pressed="true"]){ display:none; }
+html.calm.gx-scen-all .gx-sg{ display:block; grid-column:1 / -1; margin:6px 0 -2px; font:600 11px var(--sans); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+html.calm .gx-sall{ display:flex; align-items:center; justify-content:center; --gx-o1:500; --gx-o2:99999; border:1px dashed var(--line-strong); background:none; border-radius:12px; padding:8px 11px; font:600 13px var(--sans); color:var(--ink); cursor:pointer; }
+.gx-sall:hover{ border-color:var(--ink); }
+
+@media print{
+  .gx-more-body{ content-visibility:visible !important; display:block !important; }
+  .gx-hb, .gx-more-btn, .gx-otp, .gx-lmore, .gx-sall{ display:none !important; }
+}
+/* ===== CALM CSS · END ===== */
+/* ===== FOCUS CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* FOCUS MODE (IMPROVEMENTS.md §10.3 and §7.2): FOCUS JS's live copies, dock, tour and folds.
+   Only in the Simple view (html.calm); Full is the page as it is. Uses the page's and the guide's variables. */
+
+/* ---------- 1. live copies ---------- */
+.gx-mc{ display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:7px 8px 6px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+.gx-mc:hover{ border-color:var(--ink); }
+.gx-mc:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-mc-pic{ display:block; width:100%; min-height:20px; }
+.gx-mc-pic canvas, .gx-mc-pic svg{ display:block; width:100%; height:auto; pointer-events:none; }
+.gx-mc-pic svg{ max-height:180px; }
+.gx-mc-cap{ font:500 12px var(--sans); color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-mc-tile{ padding:7px 10px 8px; }
+.gx-mc-tile .l{ font:500 11.5px var(--sans); color:var(--muted); }
+.gx-mc-tile .v{ font:500 18px/1.15 var(--serif); }
+.gx-mc-tile .v .delta{ display:inline; margin-left:6px; }
+
+/* ---------- 2. Predict: pictures above the number tiles ---------- */
+.gx-q-figs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; margin:10px 0 8px; }
+html.calm .q-ro.fig{ display:none; }
+
+/* ---------- 3. the dock: a column on the right (≥ 1280 px), a tray at the bottom below that ---------- */
+.gx-dock{ display:none; }
+html.calm.gx-focus .gx-dock{ display:flex; flex-direction:column; position:fixed; z-index:40; font-family:var(--sans); background:var(--bg); color:var(--ink); }
+.gx-dk-head{ display:flex; align-items:center; gap:8px; padding:10px 12px 8px; }
+.gx-dk-tog{ flex:1; min-width:0; display:flex; align-items:center; gap:6px; padding:0; border:0; background:none; color:inherit; font:600 13px var(--sans); text-align:left; cursor:pointer; }
+.gx-dk-t{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-dk-t span{ font-weight:400; color:var(--muted); }
+.gx-dk-t em{ font-style:normal; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--gx); color:var(--gx-ink); font-size:11px; }
+.gx-dk-leave{ flex:none; padding:5px 10px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 12px var(--sans); cursor:pointer; }
+.gx-dk-leave:hover{ border-color:var(--ink); }
+.gx-dk-list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; padding:4px 12px 12px; overflow:auto; }   /* minmax(0, …): a long caption ellipsises instead of widening the column */
+.gx-dk-none{ margin:0; font-size:13px; color:var(--muted); }
+.gx-dk-pin[hidden]{ display:none !important; }
+.gx-dk-pin{ margin:0 12px 8px; padding:10px 12px; border:2px solid var(--gx); border-radius:14px; background:color-mix(in srgb, var(--gx) 8%, var(--surface)); }
+.gx-dk-pin p{ margin:0; }
+.gx-pk{ font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); }
+.gx-pt{ font:500 16px/1.25 var(--serif); margin-top:2px !important; }
+.gx-pc{ font-size:13px; margin-top:6px !important; }
+.gx-pc span{ color:var(--muted); }
+.gx-pv{ font:600 13px var(--sans); margin-top:4px !important; }
+.gx-pv.ok{ color:var(--ok, #15803d); }
+.gx-pv.no{ color:var(--warn, #b45309); }
+.gx-pb{ margin-top:8px; padding:5px 11px; border:1px solid var(--gx); border-radius:999px; background:none; color:var(--gx); font:600 12.5px var(--sans); cursor:pointer; }
+.gx-pb:focus-visible, .gx-dk-leave:focus-visible, .gx-dk-tog:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+
+@media (min-width: 1280px){
+  html.calm.gx-focus .gx-dock{ top:calc(var(--op-stick, 0px) + 10px); right:12px; bottom:12px; width:296px; border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+  .gx-dk-tog{ cursor:default; pointer-events:none; }
+  .gx-dk-tog svg{ display:none; }
+  html.calm.gx-docked body{ padding-right:320px; }
+}
+@media (max-width: 1279.98px){
+  html.calm.gx-focus .gx-dock{ left:0; right:0; bottom:0; max-height:60vh; border-top:1px solid var(--line-strong); box-shadow:0 -8px 24px rgba(0,0,0,.12); }
+  .gx-dk-head{ padding:8px 12px; }
+  .gx-dk-tog svg{ flex:none; transition:transform .2s; }
+  .gx-dock.open .gx-dk-tog svg{ transform:rotate(180deg); }
+  .gx-dock:not(.open) .gx-dk-list{ display:none; }
+  .gx-dk-list{ grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); }
+  .gx-dock:not(.open) .gx-dk-pin{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:6px 10px; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pk, .gx-dock:not(.open) .gx-dk-pin .gx-pc{ display:none; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pt{ flex:1; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:0 !important; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pv{ margin:0 !important; }
+  .gx-dock:not(.open) .gx-dk-pin .gx-pb{ margin:0; }
+  html.calm.gx-trayed body{ padding-bottom:calc(var(--gx-tray-h, 48px) + 16px); }
+}
+@media (prefers-reduced-motion: reduce){ .gx-dk-tog svg{ transition:none; } }
+
+/* ---------- 4. the tour, in the changes bar ---------- */
+.gx-tour{ display:none; }
+html.calm.gx-focus .gx-tour{ display:flex; align-items:center; gap:6px; padding-top:2px; padding-bottom:8px; font-family:var(--sans); }
+.gx-tk{ font:600 11px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--gx); margin-right:4px; white-space:nowrap; }
+.gx-tour button{ display:inline-flex; align-items:center; gap:6px; min-width:0; padding:4px 10px; border:1px solid var(--gx); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; }
+.gx-tour button[disabled]{ opacity:.35; cursor:default; }
+.gx-tour .gx-tgo b{ color:var(--gx); white-space:nowrap; }
+.gx-tour .gx-tgo span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gx-tour button:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+@media (max-width: 640px){ .gx-tk{ display:none; } .gx-tour{ padding-bottom:6px; } .gx-tour .gx-tgo{ flex:1; } }
+
+/* ---------- 5. a section it doesn't reach: its title and a Show button ---------- */
+.gx-ffbtn{ display:none; }
+html.calm.gx-focus .gx-ff .gx-ffbtn{ display:inline-flex; align-items:center; gap:10px; margin:8px 0 0; padding:6px 12px; border:1px dashed var(--line-strong); border-radius:999px; background:none; color:var(--muted); font:500 13px var(--sans); cursor:pointer; }
+.gx-ffbtn b{ color:var(--ink); font-weight:600; }
+.gx-ffbtn:hover{ border-color:var(--ink); }
+.gx-ffbtn:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+html.calm.gx-focus .gx-ff .gx-irm, html.calm.gx-focus .gx-ff .gx-more-btn, html.calm.gx-focus .gx-ff .gx-lmore{ display:none !important; }
+html.calm.gx-focus section.gx-ff{ padding-top:28px; padding-bottom:12px; }
+
+@media print{
+  .gx-dock, .gx-tour, .gx-ffbtn, .gx-q-figs{ display:none !important; }
+  [data-gx-ff]{ content-visibility:visible !important; display:block !important; }
+  html.calm.gx-docked body{ padding-right:0; }
+}
+/* ===== FOCUS CSS · END ===== */
+</style>
+<style>
 /* ===== ORGAN ENGINE CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
 :root{
   --bg:#EFEAE5; --surface:#F8F5F1; --surface-2:#E6DFD8; --ink:#261D1B; --muted:#6D615B;
@@ -2221,9 +2631,12 @@ canvas.trace{ display:block; width:100%; }
     "phd": "The anaemia model's month-24 Hb ({hb} g/L) scales the circulation's haemoglobin: CO {co} L/min, DO₂ {do2} mL/min."
    }
   },
+  "groups": ["Losing blood", "Vessels and pressure", "Fluid and swelling", "Bleeding and clotting", "Anaemia"],
   "scenarios": [
    {
     "id": "donation",
+    "starter": true,
+    "group": "Losing blood",
     "name": "Giving a unit of blood",
     "params": {
      "loss": "500"
@@ -2235,6 +2648,8 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bleed1000",
+    "starter": true,
+    "group": "Losing blood",
     "name": "A litre lost at the roadside",
     "params": {
      "loss": "1000"
@@ -2246,6 +2661,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bleed1500",
+    "group": "Losing blood",
     "carry": [{"page": "kidneys", "scenario": "bleed", "ms": "less blood reaching the kidneys", "college": "prerenal: low perfusion pressure"}, {"page": "shock", "scenario": "bleed", "ms": "six hours of it, and how it is treated", "college": "hypovolaemic shock: fluid, blood and lactate"}],
     "name": "Heavy bleeding",
     "params": {
@@ -2258,6 +2674,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "transfused",
+    "group": "Losing blood",
     "name": "Heavy bleeding, four units given",
     "params": {
      "loss": "1500",
@@ -2270,6 +2687,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "anaemia",
+    "group": "Anaemia",
     "name": "Severe anaemia",
     "params": {
      "hb": "70"
@@ -2281,6 +2699,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "autonomic",
+    "group": "Vessels and pressure",
     "name": "Failing nerves: faint on standing",
     "params": {
      "baro": "0"
@@ -2292,6 +2711,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "htn",
+    "group": "Vessels and pressure",
     "carry": [{"page": "heart", "scenario": "htn", "ms": "a heart pumping against it", "college": "raised afterload"}],
     "name": "High blood pressure in an older person",
     "params": {
@@ -2305,6 +2725,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "claudication",
+    "group": "Vessels and pressure",
     "name": "Cramps in the calf on walking",
     "params": {
      "sten": "70",
@@ -2317,6 +2738,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "critical",
+    "group": "Vessels and pressure",
     "name": "Pain at rest in the foot",
     "params": {
      "sten": "88"
@@ -2328,6 +2750,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "varicose",
+    "group": "Vessels and pressure",
     "name": "Varicose veins: failed valves, walking",
     "params": {
      "valves": "0",
@@ -2340,6 +2763,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hf",
+    "group": "Fluid and swelling",
     "carry": [{"page": "heart", "scenario": "failure", "ms": "the weak heart behind it", "college": "the failing ventricle"}],
     "name": "Heart failure: swollen ankles",
     "params": {
@@ -2353,6 +2777,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "lymphoedema",
+    "group": "Fluid and swelling",
     "name": "Lymphoedema: the drain is blocked",
     "params": {
      "lymph": "15",
@@ -2365,6 +2790,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "albumin",
+    "group": "Fluid and swelling",
     "name": "Low albumin",
     "params": {
      "alb": "18",
@@ -2377,6 +2803,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "leaky",
+    "group": "Fluid and swelling",
     "name": "Leaky capillaries, standing",
     "params": {
      "leak": "70",
@@ -2389,6 +2816,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "haemophilia",
+    "group": "Bleeding and clotting",
     "name": "Haemophilia A",
     "params": {
      "f8": "0"
@@ -2400,6 +2828,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "warfarin",
+    "group": "Bleeding and clotting",
     "name": "On warfarin",
     "params": {
      "vk": "30"
@@ -2411,6 +2840,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "aspirin",
+    "group": "Bleeding and clotting",
     "name": "Taking aspirin",
     "params": {
      "pfun": "60"
@@ -2422,6 +2852,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "itp",
+    "group": "Bleeding and clotting",
     "name": "Very few platelets (ITP)",
     "params": {
      "plt": "15"
@@ -2433,6 +2864,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "doac",
+    "group": "Bleeding and clotting",
     "name": "A blood-thinner tablet",
     "params": {
      "doac": "60"
@@ -2444,6 +2876,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cirrhosis",
+    "group": "Bleeding and clotting",
     "carry": [{"page": "liver", "scenario": "cirrhosis", "ms": "the scarred liver itself", "college": "cirrhosis and portal hypertension"}],
     "name": "A failing liver",
     "params": {
@@ -2458,6 +2891,8 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "flight",
+    "starter": true,
+    "group": "Bleeding and clotting",
     "carry": [{"page": "lungs", "scenario": "pe", "ms": "if a clot breaks off: the lungs", "college": "pulmonary embolism"}],
     "name": "A long flight",
     "params": {
@@ -2470,6 +2905,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "surgery",
+    "group": "Bleeding and clotting",
     "carry": [{"page": "lungs", "scenario": "pe", "ms": "if a clot breaks off: the lungs", "college": "pulmonary embolism"}],
     "name": "After a hip operation",
     "params": {
@@ -2484,6 +2920,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "factorV",
+    "group": "Bleeding and clotting",
     "name": "Factor V Leiden",
     "params": {
      "hyper": "80"
@@ -2495,6 +2932,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ironDef",
+    "group": "Anaemia",
     "name": "Heavy periods",
     "params": {
      "bleedD": "8",
@@ -2507,6 +2945,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "gutBleed",
+    "group": "Anaemia",
     "name": "A bleeding bowel tumour",
     "params": {
      "bleedD": "12"
@@ -2518,6 +2957,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pernicious",
+    "group": "Anaemia",
     "name": "Pernicious anaemia",
     "params": {
      "b12": "10"
@@ -2529,6 +2969,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ckd",
+    "group": "Anaemia",
     "name": "Kidney disease",
     "params": {
      "kidney": "15"
@@ -2540,6 +2981,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "spherocytosis",
+    "group": "Anaemia",
     "carry": [{"page": "spleen", "scenario": "spherocytosis", "ms": "where the round cells get stuck", "college": "splenic slits and culling"}, {"page": "liver", "scenario": "haem", "ms": "yellow skin from the broken red cells", "college": "unconjugated hyperbilirubinaemia"}],
     "name": "Hereditary spherocytosis",
     "params": {
@@ -2552,6 +2994,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "sickleCell",
+    "group": "Anaemia",
     "carry": [{"page": "spleen", "scenario": "sickle", "ms": "sickled cells stuck in the spleen", "college": "splenic filtration and autoinfarction"}],
     "name": "Sickle cell disease",
     "params": {
@@ -2564,6 +3007,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "thalTrait",
+    "group": "Anaemia",
     "name": "Thalassaemia trait",
     "params": {
      "gene": "thal"
@@ -2575,6 +3019,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "inflammation",
+    "group": "Anaemia",
     "name": "Long-lasting inflammation",
     "params": {
      "inflam": "90"
@@ -6457,6 +6902,1218 @@ O.start();
 drawCharts();
 })();
 
+</script>
+<script type="application/json" id="guide-paths">{"_note":"touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each step: page (body | heart), target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live; {sys:\u003cid>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.","paths":[{"id":"first-day","page":"body","title":"Your first day","blurb":"Play one person's day, watch the heart speed up in a run, ride along with a red blood cell and switch on a second body system.","minutes":4,"next":"inside-heart","steps":[{"target":".moment","text":{"ms":"This is one person's day, from midnight to midnight. The big clock says what time it is in their day.","hs":"This is one person's day, from midnight to midnight. The clock shows the hour, and under it what the body is doing right now.","college":"One healthy adult over 24 hours. The clock shows the simulated hour and the current phase of the day (sleep, rest, a meal or exercise).","phd":"One healthy adult over 24 hours. The clock shows the simulated hour and phase; every vital, system and close-up is driven from it."},"do":{"type":"next","label":"Show me"}},{"target":"#playBtn","phoneAbove":true,"text":{"ms":"Press play. The whole day goes by in 30 seconds. Watch the clock, the heart and the breathing change.","hs":"Press play: a whole day runs in 30 seconds. Watch the heart rate and breathing change as the person sleeps, eats and runs.","college":"Press play: the day runs at 24 hours in 30 seconds. Heartbeat, breathing and flow all follow the clock.","phd":"Press play (24 h in 30 s). Heartbeat, ventilation and flow are animated from the same channels the vitals read."},"do":{"type":"click","sel":"#playBtn"}},{"target":".timeline","phoneAbove":true,"text":{"ms":"That's too fast to read! Press pause, then drag the slider to the evening run: the red band just after 17:00.","hs":"The day flies by too fast to read. Pause it, then drag the slider to the evening run: the red band just after 17:00.","college":"Too fast to read: pause, then drag the slider into the evening run (the red band, 17:00 to 18:15).","phd":"Pause, then scrub into the evening run (the red band, 17:00 to 18:15)."},"do":{"type":"hour","from":17,"to":18.25,"paused":true},"notice":{"ms":"The guide goes on when the clock stands still in the run.","hs":"The guide goes on when the clock is paused in the run.","college":"The step completes when the clock is paused inside the run.","phd":"Completes when the clock is paused inside the run."}},{"target":"#vitals .vt","phoneAbove":true,"text":{"ms":"Look at the heart. It is beating {@vHr} times a minute now. Running muscles need more blood, so the heart beats faster.","hs":"Look at the heart rate: {@vHr} beats a minute now. Working muscles need more oxygen, so the heart beats faster and pumps more with each beat.","college":"Heart rate is now {@vHr}/min, with a stroke volume of {@vSv}. Cardiac output rises to meet the muscles' oxygen demand.","phd":"Heart rate {@vHr}/min, stroke volume {@vSv}: sympathetic drive and venous return raise cardiac output to meet the muscles' demand."},"notice":{"ms":"Drag back to the afternoon and the number falls again.","hs":"Drag back to the afternoon and compare.","college":"Compare with the afternoon rest before the run.","phd":"Compare with rest; More vitals adds pressure, output and saturations."},"do":{"type":"next","label":"Got it"}},{"target":".follow-btn.primary","text":{"ms":"Now ride along with one red blood cell. Press the button.","hs":"Now follow one red blood cell around the body. Press the button.","college":"Follow one red cell through both circuits of the circulation. Press the button.","phd":"Follow one red cell through the pulmonary and systemic circuits, with its O₂ saturation. Press the button."},"do":{"type":"click","sel":".sys-card .follow-btn.primary"},"live":"Circulatory"},{"target":"#backBtn, .crumb .link","text":{"ms":"The camera follows the cell. Read the card as it goes. When you are done, press Whole body.","hs":"The camera rides with the cell, and the card says where it is. Watch it turn red in the lungs. When you are done, press Whole body.","college":"The card shows each stop and the real elapsed time. Note where the cell loads and unloads oxygen. Press Whole body when you are done.","phd":"The card shows each stop, elapsed time and saturation. Press Whole body when you are done."},"do":{"type":"gone","sel":"body.riding"},"solo":true},{"target":"#sysSwitch","text":{"ms":"The body has more systems than blood. Switch on another one, like {sys:respiratory} (breathing) or {sys:nervous}.","hs":"Blood is one of ten body systems. Switch on another one, for example {sys:respiratory} or {sys:nervous}.","college":"Ten systems run at once; one at a time is animated (live). Switch on another system.","phd":"Ten systems share the same channels; the live one is animated and pinned. Switch on another system."},"do":{"type":"more","sel":"#sysSwitch .sw.on","also":"#sysSwitch .sw.live"},"open":"gx-sys-open"},{"target":"#hotspots","text":{"ms":"Every organ has its own story. Tap the heart on the body.","hs":"Each dot on the body is an organ. Tap the heart.","college":"Each dot opens an organ's close-up for the current part of the day. Tap the heart.","phd":"Each dot opens a live close-up of an organ for the current phase. Tap the heart."},"touch":"On a touch screen, tap the heart's dot, then Look closer.","do":{"type":"has","sel":"a.deep-link[href*='heart']"}},{"target":"a.deep-link","text":{"ms":"There is a whole page about the heart. Open it, and the guide comes with you.","hs":"The heart has its own page, with things you can change. Open it, and the guide comes with you.","college":"Each organ has a deep-dive page with working models. Open the heart's, and the guide comes with you.","phd":"Each organ has a deep-dive page driven by its own models. Open the heart's; the guide continues there."},"do":{"type":"nav","sel":"a.deep-link","to":"inside-heart"}}]},{"id":"inside-heart","page":"heart","title":"Inside the heart","blurb":"Open the heart up, change it with a ready-made case, then predict what happens to a patient before the page runs it.","minutes":6,"steps":[{"target":".gx-otp","text":{"ms":"This is the heart's own page. It reads from top to bottom. The cards here jump to each part: start with the first one.","hs":"This is the heart's own page. Each part below is something you can play with. The cards here jump straight to a part; the first is the place to start.","college":"The heart's deep dive: anatomy, then working models of each beat, the coronary arteries and the conduction system. The cards jump to each section.","phd":"The heart's deep dive: anatomy, an elastance model of the cycle, coronary flow and conduction, all on the body's clock. The cards jump to each section."},"do":{"type":"next","label":"Start"},"fallback":"In the Full view the row of section names in the header does the same."},{"target":"#anatomy svg","text":{"ms":"Tap a part of the heart to find out what it does.","hs":"Tap a chamber, a valve or a blood vessel to find out what it does.","college":"Tap any structure; the inspector beside it explains it at your reading level.","phd":"Tap any structure for the inspector's text at your level."},"do":{"type":"click","sel":"#anatomy svg path, #anatomy svg [data-part], #anatomy svg g"},"scroll":"#anatomy"},{"target":"#anatomy .insp","text":{"ms":"Here is what that part does. Read it, then tap another part. Try Middle school or PhD / MD at the top and watch the same text change.","hs":"The box explains the part you tapped. Read it, then tap another part. The words with dotted lines have short definitions.","college":"The inspector explains the part at your reading level. Tap a few more, and switch the reading level to see the same part told more simply or in more depth.","phd":"The inspector gives the part at your reading level. Tap a few more parts, or step the level down to see how it is told to a beginner."},"do":{"type":"next","label":"Next"}},{"target":"[data-alt-scen-toggle]","text":{"ms":"Now make something go wrong. Open Scenarios and pick one.","hs":"Now change the heart. Open Scenarios and pick a ready-made case, like a heart attack.","college":"Apply a ready-made case. Open Scenarios and pick one; it sets several controls at once.","phd":"Apply a scenario: it sets several controls across sections at once."},"do":{"type":"has","sel":".op-alter.has"},"scroll":"top"},{"target":".op-alter","text":{"ms":"This bar shows what you changed. Tap a change to jump to it, or the cross to undo it.","hs":"The bar lists each change and the parts of the page it reaches. Tap one to jump there; the cross undoes it.","college":"The changes bar lists every change and the sections it reaches; each section adds a 'Because of …' note. Undo, reset and a shareable link all work here.","phd":"The changes bar lists each change and the sections it reaches, with undo, reset and a link that carries the state."},"do":{"type":"next","label":"Next"}},{"target":"#predict .q","text":{"ms":"Time for a question. Read about the person, pick what you think will happen, then press Run it.","hs":"Now a question: read about the person, pick your answer, then press Run it. The page runs its own model so you can see if you were right.","college":"Predict, then watch: choose an answer and press Run it. The page runs the scenario and checks your prediction against its model.","phd":"Predict, then watch: choose, then Run it; the result is the model's own output, not a stored answer."},"do":{"type":"click","sel":"#predict .q-run"},"scroll":"#predict"},{"target":"#predict .q-res","text":{"ms":"Here is the answer. The page ran its own model on this person. Read why, then go on.","hs":"Were you right? The page ran its own model on this person, and the box says what it found and why. Read it before you go on.","college":"The result comes from the page's own model run on this case, not from a stored answer. Read the explanation; the links open the figures it changed.","phd":"The result is the model's output for this case, with the reasoning and links to the figures it changed."},"notice":{"ms":"Wrong? That's how you learn. You can try the question again.","hs":"Wrong is fine: the explanation is the point. You can try again.","college":"A wrong guess is the most useful one: compare your reasoning with the explanation.","phd":"Compare your reasoning with the explanation."},"do":{"type":"next","label":"Next"}},{"target":".op-back","text":{"ms":"Well done! You can go back to the whole body any time, or try another question.","hs":"That's the tour. Go back to the whole body: every other organ starts there. The Guide has the tours.","college":"That's the tour. The back link returns to the body at the same hour and level, where every other organ starts; the Guide has the tours.","phd":"End of the tour. The back link keeps your hour and level; every other page is reached from the body, and the Guide holds the tours."},"do":{"type":"next","label":"Finish"},"scroll":"top","doneOn":".op-back"}]}],"pages":{"blood":"organs/blood.html","bones":"organs/bones.html","brain":"organs/brain.html","ears":"organs/ears.html","eyes":"organs/eyes.html","glands":"organs/glands.html","gut":"organs/gut.html","heart":"organs/heart.html","kidneys":"organs/kidneys.html","liver":"organs/liver.html","lungs":"organs/lungs.html","muscles":"organs/muscles.html","pancreas":"organs/pancreas.html","reproductive":"organs/reproductive.html","skin":"organs/skin.html","spleen":"organs/spleen.html","throat":"organs/throat.html","altitude":"explore/altitude.html","exercise":"explore/exercise.html","fasting":"explore/fasting.html","homeostasis":"explore/homeostasis.html","hypertension":"explore/hypertension.html","lifespan":"explore/lifespan.html","obesity":"explore/obesity.html","pharmacology":"explore/pharmacology.html","shock":"explore/shock.html"}}</script>
+<script>
+/* ===== GUIDE JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* =========================================================================
+   GUIDE (IMPROVEMENTS.md §10)
+   A guide that leads a beginner through the site, and a calm first view
+   ("Simple") with the whole page one switch away ("Full"). On the body and
+   on every organ and explore page; it uses only the DOM, so it needs nothing
+   from the page's own scripts.
+   - Paths come from the page's JSON block #guide-paths, which
+     node organs/sync-engine.mjs writes from organs/guide-paths.json, with a
+     map of page ids to files (pages).
+   - A step goes on when the reader does what it asks (do.type), not on Next.
+   - ?guide=<path>&step=<n> starts or resumes a path on load (cross-page steps);
+     ?view=full or ?view=simple picks the view.
+   - State is kept in localStorage under "hp.guide".
+   ========================================================================= */
+(() => {
+  "use strict";
+  /* the page: an organ or explore page by its file (organs/<id>.html, explore/<id>.html), else the body */
+  const IN = location.pathname.match(/\/(?:organs|explore)\/([^/]+?)(?:\.html)?$/);
+  const PAGE = IN ? IN[1] : "body";
+  const ROOT = IN ? "../" : "";          /* from this page to the site's root */
+  const DATA = (() => { try { return JSON.parse(document.getElementById("guide-paths").textContent); } catch(e){ return {}; } })();
+  DATA.paths = DATA.paths || [];
+  const pageFile = id => id === "body" ? "index.html" : (DATA.pages || {})[id] || `organs/${id}.html`;
+  const LEVELS = [["ms", "Middle school"], ["hs", "High school"], ["college", "College"], ["phd", "PhD / MD"]];
+  const PHONE = () => innerWidth <= 700;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const html = document.documentElement;
+
+  /* ---------- state ---------- */
+  const K = "hp.guide";
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch(e){ return {}; } };
+  let st = Object.assign({ seen: false, path: null, step: 0, done: {}, view: "simple", open: {}, last: null }, load());
+  { const v = new URLSearchParams(location.search).get("view"); if (v === "full" || v === "simple") st.view = v; }
+  /* Saving never undoes a finish written by another page: a page left open in another tab, or brought back
+     by the Back button, still holds the old state in memory, so the finished tours in storage are merged in.
+     done[id] is the time a tour was finished, at the time a tour last started or moved on. */
+  const save = () => {
+    const f = load();
+    for (const [k, v] of Object.entries(f.done || {})) st.done[k] = Math.max(+st.done[k] || 0, +v || 0);
+    try { localStorage.setItem(K, JSON.stringify(st)); } catch(e){}
+  };
+  /* the tour the reader is part way through, if it moved on after it was last finished */
+  const going = () => { const p = st.path && DATA.paths.find(x => x.id === st.path); return p && !((+st.done[p.id] || 0) >= (st.at || 0)) ? p : null; };
+  /* a page brought back by the browser's Back button keeps its old state in memory: read it again */
+  const reread = () => { st = Object.assign({ seen: false, path: null, step: 0, done: {}, view: "simple", open: {}, last: null }, load()); };
+  addEventListener("pageshow", e => { if (e.persisted){ reread(); if (!cur) coach.hidden = ring.hidden = true; } });
+  addEventListener("storage", e => { if (e.key === K && !cur) reread(); });
+
+  const level = () => {
+    const u = new URLSearchParams(location.search).get("level");
+    if (LEVELS.some(l => l[0] === u)) return u;
+    try { const o = window.OrganPage && OrganPage.get && OrganPage.get(); if (o && o.level) return o.level; } catch(e){}
+    try { const s = localStorage.getItem("humanphysiology.level"); if (s) return s; } catch(e){}
+    return "hs";
+  };
+  const pick = t => t == null ? "" : typeof t === "string" ? t : (t[level()] || t.hs || "");
+  /* a body system by the name its switch shows now: Respiratory on a wide screen, Air on a phone */
+  const sysName = id => {
+    const b = document.querySelector(`#sysSwitch [data-sys="${CSS.escape(id)}"] .sw-name`); if (!b) return id;
+    const shown = [...b.querySelectorAll(".long, .short")].find(n => getComputedStyle(n).display !== "none") || b.querySelector(".long");
+    return (shown || b).textContent.trim();
+  };
+  const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; })
+    .replace(/\{sys:([\w-]+)\}/g, (m, id) => `<b>${esc(sysName(id))}</b>`);
+
+  /* ---------- links: from the site's root ---------- */
+  const rootURL = new URL(ROOT || "./", document.baseURI).href;
+  const href = rel => rootURL + rel;
+  /* a link the guide follows carries the reading level and, across pages, the tour (extra) */
+  function carry(a, extra){
+    const u = new URL(a.href, document.baseURI);
+    if (extra) Object.entries(extra).forEach(([k, v]) => u.searchParams.set(k, v));
+    if (!u.searchParams.has("level")) u.searchParams.set("level", level());
+    a.href = u.href;
+  }
+
+  /* remember where the reader was, for "Continue where you left off" */
+  st.last = { href: location.href, title: document.title.replace(/\s*[·|–-].*$/, "") }; save();
+
+  /* ---------- the Guide button and panel ---------- */
+  const UP = `<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const DOWN = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ICON = `<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m9.4 4.6-1.5 3.3-3.3 1.5 1.5-3.3Z" fill="currentColor"/></svg>`;
+  const gbtn = document.createElement("button");
+  gbtn.type = "button"; gbtn.className = "gx-btn"; gbtn.innerHTML = `${ICON}<span>Guide</span>`;
+  gbtn.setAttribute("aria-haspopup", "dialog"); gbtn.setAttribute("aria-label", "Guide"); gbtn.title = "Guided tours, and Simple or Full view";
+  gbtn.addEventListener("click", () => openPanel());
+  if (PAGE === "body"){ const q = $("#questionsBtn"); q ? q.before(gbtn) : $(".levels").append(gbtn); }
+  else { const b = $(".op-back"); b ? b.after(gbtn) : $(".op-top").prepend(gbtn); }
+
+  const panel = document.createElement("aside");
+  panel.className = "gx-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Guide"); panel.hidden = true;
+  document.body.append(panel);
+  const scrim = document.createElement("div"); scrim.className = "gx-scrim"; scrim.hidden = true; document.body.append(scrim);
+  scrim.addEventListener("click", closePanel);
+  addEventListener("keydown", e => { if (e.key === "Escape"){ if (!panel.hidden) closePanel(); else if (!menu.hidden) closeMenu(); } });
+
+  function pathById(id){ return DATA.paths.find(p => p.id === id); }
+  function renderPanel(){
+    const cur = going();
+    const paths = DATA.paths.map(p => {
+      const done = st.done[p.id], going = cur === p;
+      return `<li class="gx-path${done ? " done" : ""}"><div><b>${esc(p.title)}</b><span>${esc(p.blurb)}</span><em>${done ? "Done ✓" : going ? `Step ${st.step + 1} of ${p.steps.length}` : `About ${p.minutes} min`}</em></div>
+        <button type="button" class="gx-b${done ? "" : " primary"}" data-gx-start="${esc(p.id)}">${going ? "Continue" : done ? "Again" : "Start"}</button></li>`;
+    }).join("");
+    const view = `<p class="gx-h">How much to show</p><div class="gx-seg" role="radiogroup" aria-label="How much to show">
+        <button type="button" role="radio" aria-checked="${st.view === "simple"}" data-gx-view="simple"><b>Simple</b><span>The essentials, more on request</span></button>
+        <button type="button" role="radio" aria-checked="${st.view === "full"}" data-gx-view="full"><b>Full</b><span>Everything at once</span></button></div>`;
+    panel.innerHTML = `<div class="gx-ph"><h2>Guide</h2><button type="button" class="gx-x" data-gx-close aria-label="Close">×</button></div>
+      ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
+      <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
+      ${view}
+      <p class="gx-h">Start over</p><p class="gx-fine">Forget the tours you have done and what you opened, and show the welcome again. Your reading level and Predict answers are kept.</p>
+      <button type="button" class="gx-b" data-gx-reset>Start over</button>`;
+  }
+  function openPanel(){ closeMenu(); if (!cur){ coach.hidden = true; reread(); } renderPanel(); panel.hidden = scrim.hidden = false; gbtn.setAttribute("aria-expanded", "true"); const f = $("[data-gx-start], [data-gx-close]", panel); f && f.focus(); }
+  function closePanel(){ panel.hidden = scrim.hidden = true; gbtn.setAttribute("aria-expanded", "false"); }
+  panel.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.gxClose != null) closePanel();
+    else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
+    else if (t.dataset.gxView){ setView(t.dataset.gxView); renderPanel(); }
+    else if (t.dataset.gxReset != null){
+      try { localStorage.removeItem(K); } catch(e){}
+      location.href = href("index.html?level=" + level()); /* the welcome lives on the body */
+    }
+  });
+
+  /* ---------- the coach: a ring round the target and a card beside it ---------- */
+  const ring = document.createElement("div"); ring.className = "gx-ring"; ring.hidden = true;
+  const coach = document.createElement("div"); coach.className = "gx-coach"; coach.hidden = true;
+  coach.setAttribute("role", "dialog"); coach.setAttribute("aria-live", "polite"); coach.setAttribute("aria-label", "Guided tour");
+  document.body.append(ring, coach);
+  let cur = null, curIdx = 0, doneFlag = false, lastHTML = "", target = null;
+  /* phones, for the step on screen only: the sheet folded to a pill (mini), opened again by the reader (opened),
+     and its extra note shown (info) */
+  let mini = false, opened = false, info = false;
+
+  function start(id, i = 0){
+    const p = pathById(id); if (!p) return;
+    if (p.page !== PAGE){ location.href = href(pageFile(p.page) + `?level=${level()}&guide=${id}&step=${i}`); return; }
+    st.path = id; st.step = Math.max(0, Math.min(i, p.steps.length - 1)); st.seen = true; st.toured = true; st.at = Date.now(); save();
+    const hero = $(".gx-hero"); if (hero) hero.hidden = true;   /* the phones' Start the tour has done its job */
+    cur = p; show(st.step);
+  }
+  function stop(){ cur = null; st.path = null; save(); ring.hidden = coach.hidden = true; html.classList.remove("gx-touring"); }
+  function finish(){
+    const p = cur; st.done[p.id] = Date.now(); st.path = null; save();
+    const nx = p.next && pathById(p.next);
+    cur = null; ring.hidden = true; target = null;
+    coach.className = "gx-coach gx-end";
+    coach.innerHTML = `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(p.title)} · done</p><p class="gx-t">Well done. What next?</p>
+      <div class="gx-acts">${nx && !st.done[nx.id] ? `<button type="button" class="gx-b primary" data-gx-go="${esc(nx.id)}">${esc(nx.title)} ›</button>` : ""}
+      <a class="gx-b" href="${esc(href("explore/questions.html?level=" + level()))}">Try a question</a>
+      <button type="button" class="gx-b" data-gx-panel>All tours</button>
+      <button type="button" class="gx-b ghost" data-gx-leave>Close</button></div>`;
+    coach.hidden = false; place();
+  }
+  function show(i){
+    curIdx = i; st.step = i; st.at = Date.now(); save(); doneFlag = false; lastHTML = "";
+    mini = opened = info = false;
+    const s = cur.steps[i];
+    html.classList.add("gx-touring");
+    if (s.open) setOpen(s.open, true);
+    if (s.live) makeLive(s.live);
+    if (s.do.type === "more"){ s.do._from = $$(s.do.sel).length; s.do._was = [s.do.sel, s.do.also].filter(Boolean).map(q => new Set($$(q))); }
+    if (s.scroll === "top") scrollTo({ top: 0, behavior: "smooth" });
+    else if (s.scroll){ const n = $(s.scroll); if (n){ if (PHONE()) toTop(n); else n.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+    if (s.do.type === "nav") armNav(s);
+    render(true);
+  }
+  /* make a body system live (its switch's name), so a step's button and text match */
+  function makeLive(name){
+    const sw = $$("#sysSwitch .sw").find(x => (x.querySelector(".sw-name .long") || x).textContent.trim().startsWith(name));
+    if (!sw || sw.classList.contains("live")) return;
+    const b = sw.querySelector(".sw-name"); b && b.click();
+  }
+  function findTarget(sel){ for (const n of $$(sel)){ const r = n.getBoundingClientRect(); if (r.width || r.height) return n; } return null; }
+
+  /* ---------- phones: what the sheet must leave free ---------- */
+  /* the bottom of the bars stuck to the top of the screen (the clock bar, the vitals, an organ page's header) */
+  function topInset(){
+    let y = 0;
+    for (let i = 0; i < 4; i++){
+      let hit = y;
+      for (const el of document.elementsFromPoint(innerWidth / 2, y + 1)){
+        if (coach.contains(el)) continue;
+        for (let a = el; a && a !== document.body && a !== html; a = a.parentElement){
+          const p = getComputedStyle(a).position;
+          if (p === "fixed" || p === "sticky"){ const r = a.getBoundingClientRect(); if (r.top <= y + 1 && r.bottom > y + 1) hit = Math.max(hit, r.bottom); }
+        }
+      }
+      if (hit <= y) break;
+      y = hit;
+    }
+    return Math.min(y, innerHeight * .5);
+  }
+  const pinned = n => { for (let a = n; a && a !== document.body; a = a.parentElement){ const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
+  /* scroll a node to just below the stuck bars */
+  function toTop(n){ scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
+  const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  /* what the reader must see or tap in this step: the target if it fits in half the screen, else the
+     control the step asks them to use */
+  function keyEl(s){
+    const half = innerHeight * .5;
+    if (target && target.getBoundingClientRect().height < half) return target;
+    if ((s.do.type === "click" || s.do.type === "nav") && s.do.sel){ const k = findTarget(s.do.sel); if (k && k.getBoundingClientRect().height < half) return k; }
+    return null;
+  }
+  /* the sheet's height: measured once it is on screen, else about what a step takes */
+  const sheetH = () => !coach.hidden && coach.classList.contains("gx-sheet") && !coach.classList.contains("gx-mini") ? coach.offsetHeight : 170;
+  function phoneScroll(s){
+    if (s.scroll) return;                              /* the step has scrolled already */
+    const k = keyEl(s); if (!k || pinned(k)) return;
+    const r = k.getBoundingClientRect();
+    /* phoneAbove: the target just above the sheet, with what lies above it in view */
+    if (s.phoneAbove){ scrollTo({ top: Math.max(0, scrollY + r.bottom - (innerHeight - 8 - sheetH() - 12)), behavior: O_SMOOTH() }); return; }
+    if (r.top < topInset() + 4 || r.bottom > innerHeight - sheetH() - 20) toTop(k);
+  }
+
+  function render(scroll){
+    if (!cur) return;
+    const s = cur.steps[curIdx], n = cur.steps.length, phone = PHONE();
+    target = findTarget(s.target);
+    if (!phone && scroll && target && !s.scroll){ const r = target.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight * .95) target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    const act = s.do.type === "next" ? `<button type="button" class="gx-b primary" data-gx-next>${esc(s.do.label || "Next")}</button>` : `<span class="gx-wait">Your turn</span>`;
+    const h = phone ? phoneHTML(s, n, act) : `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(cur.title)} · step ${curIdx + 1} of ${n}</p>
+      <p class="gx-t">${fill(pick(s.text))}</p>
+      ${s.notice ? `<p class="gx-n">${fill(pick(s.notice))}</p>` : ""}
+      ${s.touch && matchMedia("(hover: none)").matches ? `<p class="gx-n">${esc(s.touch)}</p>` : ""}
+      ${!target && s.fallback ? `<p class="gx-n">${esc(s.fallback)}</p>` : ""}
+      <div class="gx-bar" aria-hidden="true"><i style="width:${Math.round((curIdx + 1) / n * 100)}%"></i></div>
+      <div class="gx-acts">${act}<span class="gx-sp"></span>
+        ${curIdx ? `<button type="button" class="gx-b ghost" data-gx-back>Back</button>` : ""}
+        ${s.do.type !== "next" ? `<button type="button" class="gx-b ghost" data-gx-skip>Skip</button>` : ""}
+        <button type="button" class="gx-b ghost" data-gx-leave>Leave tour</button></div>`;
+    if (h !== lastHTML){ coach.innerHTML = h; lastHTML = h; }
+    coach.className = "gx-coach" + (s.solo ? " gx-solo" : "") + (phone ? " gx-sheet" : "") + (phone && mini ? " gx-mini" : "") + (phone && !mini && coach.dataset.dock === "top" ? " gx-top" : "");
+    coach.setAttribute("aria-label", phone && mini ? "Guided tour, folded" : "Guided tour");
+    coach.hidden = false;
+    if (scroll && phone) phoneScroll(s);   /* after the sheet is drawn, so its height is this step's */
+    place();
+  }
+  /* phones: a compact sheet (the step in one header row, the extra note behind ⓘ), or folded to a pill */
+  function phoneHTML(s, n, act){
+    const turn = s.do.type !== "next";
+    if (mini) return `<button type="button" class="gx-pill" data-gx-restore aria-expanded="false">${ICON}<span><b>Guide</b> · ${curIdx + 1} of ${n}${turn ? " · Your turn" : ""}</span>${UP}</button>`;
+    const note = s.notice ? fill(pick(s.notice)) : "";
+    return `<div class="gx-head"><span class="gx-badge">${ICON}<span>Guide</span></span><span class="gx-k">${esc(cur.title)} · ${curIdx + 1} of ${n}</span>
+        <button type="button" class="gx-min" data-gx-mini aria-label="Fold the guide away" aria-expanded="true">${DOWN}</button></div>
+      <div class="gx-bar" aria-hidden="true"><i style="width:${Math.round((curIdx + 1) / n * 100)}%"></i></div>
+      <p class="gx-t">${fill(pick(s.text))}</p>
+      ${s.touch && matchMedia("(hover: none)").matches ? `<p class="gx-n">${esc(s.touch)}</p>` : ""}
+      ${!target && s.fallback ? `<p class="gx-n">${esc(s.fallback)}</p>` : ""}
+      ${note && info ? `<p class="gx-n">${note}</p>` : ""}
+      <div class="gx-acts">${act}<span class="gx-sp"></span>
+        ${note ? `<button type="button" class="gx-b ghost gx-info" data-gx-info aria-expanded="${info}" aria-label="${info ? "Hide the note" : "A note on this step"}">ⓘ</button>` : ""}
+        ${curIdx ? `<button type="button" class="gx-b ghost" data-gx-back>Back</button>` : ""}
+        ${turn ? `<button type="button" class="gx-b ghost" data-gx-skip>Skip</button>` : ""}
+        <button type="button" class="gx-b ghost" data-gx-leave>Leave</button></div>`;
+  }
+  /* phones: dock the sheet at the bottom, or at the top (below the stuck bars) when the bottom would cover
+     what the step is about; if both would, fold it to a pill until the reader opens it */
+  function dock(){
+    coach.style.left = coach.style.top = "";
+    const top = topInset() + 8;
+    coach.style.setProperty("--gx-top", top + "px");
+    let at = "bottom";
+    if (!cur || mini){ coach.dataset.dock = at; coach.classList.remove("gx-top"); return; }
+    const k = keyEl(cur.steps[curIdx]);
+    if (k){
+      const r = k.getBoundingClientRect(), H = coach.offsetHeight;
+      const covers = (y0, y1) => r.bottom > y0 + 4 && r.top < y1 - 4;
+      if (covers(innerHeight - 8 - H, innerHeight - 8)){
+        if (!covers(top, top + H)) at = "top";
+        else if (!opened){ mini = true; lastHTML = ""; render(false); return; }
+      }
+    }
+    coach.dataset.dock = at;
+    coach.classList.toggle("gx-top", at === "top");
+  }
+  function place(){
+    if (coach.hidden) return;
+    const phone = PHONE();
+    coach.classList.toggle("gx-sheet", phone);
+    if (!phone) coach.classList.remove("gx-top", "gx-mini");
+    if (!target || !cur){ ring.hidden = true; if (!phone){ coach.style.left = Math.max(16, (innerWidth - coach.offsetWidth) / 2) + "px"; coach.style.top = Math.max(16, (innerHeight - coach.offsetHeight) / 2) + "px"; } else dock(); return; }
+    const r = target.getBoundingClientRect(), pad = 6;
+    ring.hidden = false;
+    Object.assign(ring.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+    if (phone){ dock(); return; }
+    const w = coach.offsetWidth, h = coach.offsetHeight, gap = 14, M = 12;
+    /* beside the target if there is room (right, then left), else below, else above */
+    let x, y;
+    if (r.right + gap + w < innerWidth - M){ x = r.right + gap; y = r.top + r.height / 2 - h / 2; }
+    else if (r.left - gap - w > M){ x = r.left - gap - w; y = r.top + r.height / 2 - h / 2; }
+    else if (r.bottom + gap + h < innerHeight - M){ x = r.left + r.width / 2 - w / 2; y = r.bottom + gap; }
+    else { x = r.left + r.width / 2 - w / 2; y = r.top - gap - h; }
+    coach.style.left = Math.round(Math.max(M, Math.min(x, innerWidth - w - M))) + "px";
+    coach.style.top = Math.round(Math.max(M, Math.min(y, innerHeight - h - M))) + "px";
+  }
+  coach.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.gxNext != null) advance();
+    else if (t.dataset.gxSkip != null) advance();
+    else if (t.dataset.gxBack != null) show(Math.max(0, curIdx - 1));
+    else if (t.dataset.gxLeave != null){ stop(); }
+    else if (t.dataset.gxMini != null){ mini = true; lastHTML = ""; render(false); }
+    else if (t.dataset.gxRestore != null){ mini = false; opened = true; lastHTML = ""; render(false); const f = $("[data-gx-mini]", coach); f && f.focus(); }
+    else if (t.dataset.gxInfo != null){ info = !info; lastHTML = ""; render(false); }
+    else if (t.dataset.gxGo){ coach.hidden = true; start(t.dataset.gxGo, 0); }
+    else if (t.dataset.gxPanel != null){ coach.hidden = true; openPanel(); }
+  });
+  /* phones: on a step that asks the reader to do something, the sheet folds away as soon as they touch the page */
+  document.addEventListener("pointerdown", e => {
+    if (!cur || mini || !PHONE() || coach.contains(e.target) || cur.steps[curIdx].do.type === "next") return;
+    mini = true; lastHTML = ""; render(false);
+  }, true);
+  function advance(){ if (!cur) return; if (curIdx + 1 < cur.steps.length) show(curIdx + 1); else finish(); }
+
+  /* did the reader do what the step asks? */
+  document.addEventListener("click", e => {
+    if (!cur || doneFlag || coach.contains(e.target)) return;
+    const s = cur.steps[curIdx];
+    if (s.do.type === "click" && e.target.closest && e.target.closest(s.do.sel)){ doneFlag = true; setTimeout(advance, 600); }
+    else if (s.doneOn && e.target.closest && e.target.closest(s.doneOn) && curIdx === cur.steps.length - 1){ st.done[cur.id] = Date.now(); st.path = null; save(); }
+  }, true);
+  function armNav(s){
+    /* the link the step asks for carries the next path along */
+    const h = e => {
+      const a = e.target.closest && e.target.closest(s.do.sel); if (!a || !cur || cur.steps[curIdx] !== s) return;
+      st.done[cur.id] = Date.now(); st.path = s.do.to; st.step = 0; st.at = Date.now() + 1; save();
+      carry(a, { guide: s.do.to, step: 0 });
+    };
+    document.addEventListener("click", h, true);
+  }
+  function check(){
+    if (!cur || doneFlag) return;
+    const d = cur.steps[curIdx].do; let ok = false;
+    if (d.type === "hour"){
+      const r = $("#hourRange"), v = r ? parseFloat(r.value) : NaN, pb = $("#playBtn");
+      ok = v >= d.from && v <= d.to && !(d.paused && pb && pb.getAttribute("aria-label") === "Pause");
+    }
+    else if (d.type === "count") ok = $$(d.sel).length >= d.min;
+    else if (d.type === "more"){
+      /* one more than at the start, or one that newly matches since the last look: a system switched off and
+         on again, or (do.also) one already on made live */
+      ok = $$(d.sel).length > (d._from || 0);
+      d._was = [d.sel, d.also].filter(Boolean).map((q, i) => {
+        const now = new Set($$(q)), was = (d._was || [])[i] || now;
+        if ([...now].some(n => !was.has(n))) ok = true;
+        return now;
+      });
+    }
+    else if (d.type === "has") ok = !!$(d.sel);
+    else if (d.type === "gone") ok = !$(d.sel);
+    if (ok){ doneFlag = true; setTimeout(advance, 700); }
+  }
+  setInterval(() => { if (cur){ check(); render(false); } }, 300);
+  addEventListener("resize", place); addEventListener("scroll", place, { passive: true });
+
+  /* ---------- the calm body view (Simple / Full) ---------- */
+  const menu = document.createElement("div"); menu.className = "gx-menu"; menu.hidden = true; menu.setAttribute("role", "menu");
+  let moreBtn = null;
+  function closeMenu(){ menu.hidden = true; moreBtn && moreBtn.setAttribute("aria-expanded", "false"); }
+  function setOpen(k, on){ st.open[k] = on; save(); html.classList.toggle(k, on); labels(); }
+  function setView(v){ st.view = v; save(); html.classList.toggle("calm", v === "simple"); closeMenu(); dispatchEvent(new Event("gx-view")); }
+  function labels(){
+    const t = (sel, open, a, b) => { const n = $(sel); if (n){ n.querySelector("span").textContent = open ? b : a; n.setAttribute("aria-expanded", String(open)); } };
+    t("button.gx-vmore", st.open["gx-vitals-open"], "More vitals", "Fewer vitals");
+    t("button.gx-smore", st.open["gx-sys-open"], "All 10 systems", "Only the ones on");
+    t("button.gx-pins", st.open["gx-pins"], "Show numbered facts", "Hide numbered facts");
+  }
+  function calm(){
+    Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
+    html.classList.toggle("calm", st.view === "simple");
+    /* the header: four buttons move into a More menu */
+    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
+      .map(([s, l]) => [$(s), l]).filter(([n]) => n);
+    tuck.forEach(([n]) => n.classList.add("gx-tucked"));
+    moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "gx-btn gx-more";
+    moreBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/></svg><span>More</span>`;
+    moreBtn.setAttribute("aria-haspopup", "menu"); moreBtn.setAttribute("aria-expanded", "false");
+    (($("#questionsBtn") || gbtn)).after(moreBtn);
+    const back = document.createElement("button"); back.type = "button"; back.className = "gx-btn gx-tosimple";
+    back.innerHTML = `<span>Simple view</span>`; back.title = "Show the essentials, with more on request";
+    back.addEventListener("click", () => setView("simple"));
+    moreBtn.after(back);
+    menu.innerHTML = tuck.map(([n, l], i) => `<button type="button" role="menuitem" data-gx-proxy="${i}">${n.querySelector("svg") ? n.querySelector("svg").outerHTML : ""}<span>${esc(l)}</span></button>`).join("")
+      + `<hr><button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
+    document.body.append(menu);
+    moreBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!menu.hidden) return closeMenu();
+      const r = moreBtn.getBoundingClientRect(); menu.hidden = false; moreBtn.setAttribute("aria-expanded", "true");
+      menu.style.top = r.bottom + 6 + "px"; menu.style.left = Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8)) + "px";
+      const f = $("button", menu); f && f.focus();
+    });
+    document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+    menu.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return; closeMenu();
+      if (b.dataset.gxFull != null) setView("full");
+      else { const n = tuck[+b.dataset.gxProxy][0]; n.click(); }
+    });
+    /* vitals: heart, breathing and glucose first */
+    const vit = $("#vitals");
+    if (vit){
+      $$(".vt", vit).forEach((v, i) => { if (i >= 3) v.classList.add("gx-extra"); });
+      const b = document.createElement("button"); b.type = "button"; b.className = "gx-chip gx-vmore"; b.innerHTML = "<span></span>";
+      b.addEventListener("click", () => setOpen("gx-vitals-open", !st.open["gx-vitals-open"]));
+      vit.append(b);
+    }
+    /* systems: the ones switched on, then all ten on request; the numbered fact pins on request */
+    const sw = $("#sysSwitch");
+    if (sw){
+      const b = document.createElement("button"); b.type = "button"; b.className = "gx-chip gx-smore"; b.innerHTML = "<span></span>";
+      b.addEventListener("click", e => { e.stopPropagation(); setOpen("gx-sys-open", !st.open["gx-sys-open"]); });
+      const p = document.createElement("button"); p.type = "button"; p.className = "gx-chip gx-pins"; p.innerHTML = "<span></span>";
+      p.addEventListener("click", e => { e.stopPropagation(); setOpen("gx-pins", !st.open["gx-pins"]); });
+      sw.append(b, p);
+    }
+    /* the side panel: long text folds to a few lines with Read more */
+    const inner = $("#panelInner");
+    if (inner){
+      let t = 0;
+      const deco = () => {
+        for (const p of $$(".lede, .reading .text", inner)){
+          if (p.nextElementSibling && p.nextElementSibling.classList.contains("gx-rm")) continue;
+          const b = document.createElement("button"); b.type = "button"; b.className = "gx-rm";
+          b.addEventListener("click", () => setOpen("gx-read-open", !st.open["gx-read-open"]));
+          p.after(b);
+        }
+        for (const b of $$(".gx-rm", inner)){
+          const p = b.previousElementSibling, open = !!st.open["gx-read-open"];
+          b.textContent = open ? "Show less" : "Read more";
+          b.hidden = !open && !(p && p.scrollHeight > p.clientHeight + 2);
+        }
+      };
+      new MutationObserver(() => { clearTimeout(t); t = setTimeout(deco, 30); }).observe(inner, { childList: true, subtree: true });
+      deco();
+      addEventListener("gx-open", deco); /* refresh Read more when the state changes */
+    }
+    /* phones: a short intro and the tour above the body, not 1,500 px below it, only until the welcome
+       card is closed or a tour has started (the Guide button still starts one) */
+    const top = $("header.top");
+    if (top && !st.seen && !st.toured && !st.path && !Object.keys(st.done).length){
+      const h = document.createElement("div"); h.className = "gx-hero";
+      h.innerHTML = `<p><b>One person's day, hour by hour.</b> Press play, tap an organ, or let the guide show you round.</p><button type="button" class="gx-b primary" data-gx-tour>Start the tour</button>`;
+      h.querySelector("button").addEventListener("click", () => start(DATA.paths[0].id, 0));
+      top.after(h);
+    }
+    labels();
+  }
+  const _setOpen = setOpen;
+  setOpen = function(k, on){ _setOpen(k, on); dispatchEvent(new Event("gx-open")); };
+  /* both views, on every page: Simple and its disclosures; printing shows everything */
+  Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
+  html.classList.toggle("calm", st.view === "simple");
+  addEventListener("beforeprint", () => html.classList.remove("calm"));
+  addEventListener("afterprint", () => html.classList.toggle("calm", st.view === "simple"));
+  /* for CALM JS, the calm organ page: the same state and switches.
+     has(k) says whether the reader ever opened or closed k, so a default can apply until then */
+  window.HPGuide = { page: PAGE, level, view: () => st.view, setView: v => setView(v),
+    has: k => Object.prototype.hasOwnProperty.call(st.open, k), open: k => !!st.open[k], setOpen: (k, on) => setOpen(k, on) };
+
+  /* ---------- the reading level: the current one, the others on click ---------- */
+  function levelPicker(){
+    const seg = $$("[role=radiogroup]").find(g => g.querySelector('[data-level="phd"], [data-v="phd"]') && g.querySelector('[data-level="ms"], [data-v="ms"]'));
+    if (!seg) return;
+    seg.classList.add("gx-lvseg");
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "gx-lvbtn";
+    btn.setAttribute("aria-haspopup", "menu"); btn.setAttribute("aria-expanded", "false"); btn.title = "Change the reading level";
+    seg.after(btn);
+    const m = document.createElement("div"); m.className = "gx-menu gx-lvmenu"; m.hidden = true; m.setAttribute("role", "menu");
+    document.body.append(m);
+    const opts = () => $$("[role=radio]", seg);
+    const name = b => (b.querySelector(".long, .f") || b).textContent.trim();
+    const paint = () => {
+      const on = opts().find(b => b.getAttribute("aria-checked") === "true") || opts()[1];
+      const short = (on.querySelector(".s") || on).textContent.trim();
+      btn.innerHTML = `<span class="gx-lvl">${esc(name(on))}</span><span class="gx-lvs">${esc(short)}</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      btn.setAttribute("aria-label", "Reading level: " + name(on) + ". Change it");
+      m.innerHTML = `<p class="gx-mh">Reading level</p>` + opts().map((b, i) => `<button type="button" role="menuitemradio" aria-checked="${b === on}" data-i="${i}"><span>${esc(name(b))}</span></button>`).join("");
+    };
+    paint();
+    new MutationObserver(paint).observe(seg, { attributes: true, subtree: true, attributeFilter: ["aria-checked"] });
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!m.hidden){ m.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+      closeMenu();
+      const r = btn.getBoundingClientRect(); m.hidden = false; btn.setAttribute("aria-expanded", "true");
+      m.style.top = r.bottom + 6 + "px"; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px";
+      const f = $('[aria-checked="true"]', m); f && f.focus();
+    });
+    m.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (!b) return; opts()[+b.dataset.i].click(); m.hidden = true; btn.setAttribute("aria-expanded", "false"); });
+    document.addEventListener("click", e => { if (!m.hidden && !m.contains(e.target) && e.target !== btn){ m.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden){ m.hidden = true; btn.focus(); } });
+  }
+
+  /* ---------- the welcome card, on the first visit ---------- */
+  function welcome(){
+    const w = document.createElement("div"); w.className = "gx-welcome"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "gxWT");
+    const cur = level();
+    w.innerHTML = `<div class="gx-wcard"><p class="gx-k">Welcome</p><h2 id="gxWT">A day in the life of the human body</h2>
+      <p>Watch one person's body through 24 hours: sleep, meals and an evening run. Every organ has a page of its own you can change and test.</p>
+      <p class="gx-h">How should we explain things?</p>
+      <div class="gx-lv">${LEVELS.map(([id, l], i) => `<button type="button" data-gx-lv="${i}" aria-pressed="${id === cur}">${esc(l)}</button>`).join("")}</div>
+      <div class="gx-acts"><button type="button" class="gx-b primary" data-gx-tour>Take the tour <span>· about 4 min</span></button><button type="button" class="gx-b" data-gx-own>Explore on my own</button></div>
+      <p class="gx-fine">The Guide button at the top brings the tours back at any time.</p></div>`;
+    document.body.append(w);
+    w.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.gxLv != null){
+        const lb = $$("#levelSeg button")[+b.dataset.gxLv]; lb && lb.click();
+        $$("[data-gx-lv]", w).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        return;
+      }
+      st.seen = true; save(); w.remove();
+      const hero = $(".gx-hero"); if (hero) hero.remove();   /* the welcome card has offered the tour */
+      if (b.dataset.gxTour != null) start(DATA.paths[0].id, 0);
+    });
+    setTimeout(() => { const f = $("[data-gx-tour]", w); f && f.focus(); }, 50);
+  }
+
+  /* ---------- phones: a ride runs alone ----------
+     While a journey is followed on a phone, the day stops playing and every body system but the ride's own
+     (the live one) is switched off, so the figure the camera moves every frame is lighter to redraw. When the
+     ride ends they come back as they were: the day plays again, the systems are on again and the same one is live. */
+  function rideAlone(){
+    let saved = null;
+    const rows = () => $$("#sysSwitch [data-sys]");
+    const row = id => $(`#sysSwitch [data-sys="${id}"]`);
+    const sync = () => {
+      const on = document.body.classList.contains("riding");
+      if (on && !saved && html.classList.contains("phone")){
+        const pb = $("#playBtn"), live = rows().find(r => r.classList.contains("live"));
+        saved = { play: !!pb && pb.getAttribute("aria-label") === "Pause", live: live && live.dataset.sys, off: [] };
+        if (saved.play) pb.click();
+        for (const r of rows()) if (r.classList.contains("on") && !r.classList.contains("live")){ saved.off.push(r.dataset.sys); r.querySelector(".sw-tog").click(); }
+      }
+      else if (!on && saved){
+        const s = saved; saved = null;
+        /* a system switched on becomes live, so the one that was live is made live again afterwards */
+        for (const id of s.off){ const r = row(id); if (r && !r.classList.contains("on")) r.querySelector(".sw-tog").click(); }
+        const l = s.live && row(s.live); if (l && !l.classList.contains("live")) l.querySelector(".sw-name").click();
+        const pb = $("#playBtn"); if (s.play && pb && pb.getAttribute("aria-label") !== "Pause") pb.click();
+      }
+    };
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
+
+  /* ---------- start ---------- */
+  function init(){
+    if (PAGE === "body"){ calm(); rideAlone(); }
+    levelPicker();
+    const u = new URLSearchParams(location.search), g = u.get("guide");
+    if (g && pathById(g)){
+      const i = parseInt(u.get("step"), 10) || 0;
+      u.delete("guide"); u.delete("step");
+      history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash);
+      setTimeout(() => start(g, i), 400);
+    }
+    else if (going() && going().page === PAGE) setTimeout(() => start(st.path, st.step), 400);
+    else if (PAGE === "body" && !st.seen) welcome();
+  }
+  if (document.readyState === "complete") init(); else addEventListener("load", init);
+})();
+/* ===== GUIDE JS · END ===== */
+</script>
+<script>
+/* ===== CALM JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* =========================================================================
+   CALM ORGAN PAGE (IMPROVEMENTS.md §10.3)
+   Runs after GUIDE JS on every organ and explore page. In the
+   Simple view (html.calm) the page shows a little at a time; Full is the page
+   as it is. Nothing is removed: what Simple folds away is one click, Ctrl+F,
+   a link or printing away.
+   1. A one-row header: the section in view as a menu, the reading level,
+      Guide, and View (part of the day and speed, the engine's own controls,
+      moved there, not copied). On phones it hides on scroll down.
+   2. "On this page" cards under the title; the related-page chips at the end.
+   3. In each section the intro and the first figure; the rest behind
+      "More about this" (open from the start at PhD / MD). The body-systems
+      lens shows the organ's main partners first.
+   4. Three starter scenarios, the rest grouped behind "Show all".
+   It uses only the DOM, the public OrganPage API and window.HPGuide (the
+   guide's state, so disclosures are remembered with the guide's). It gives
+   FOCUS JS its folds as window.HPCalm, and asks window.HPFocus which
+   sections a running scenario opens or folds.
+   The page's own hints: data-start on the section On this page marks
+   Start here (else the first), and on alter.scenarios, starter: true for the
+   three Simple shows first (else the first three) and group: "<heading>"
+   for Show all (in the order of alter.groups, else as they first appear;
+   the rest go under Other).
+   ========================================================================= */
+(() => {
+  "use strict";
+  const O = window.OrganPage, G = window.HPGuide;
+  if (!O || !G) return;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const html = document.documentElement;
+  const PAGE = G.page;
+  const SCEN = () => O.get("alter.scenarios") || [];
+  const calm = () => html.classList.contains("calm");
+  const PHONE = () => matchMedia("(max-width: 640px)").matches;
+  const level = () => O.state().level;
+  const smooth = () => O.reducedMotion ? "auto" : "smooth";
+  const LIST = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3h9M1.5 6h9M1.5 9h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  const CHEV = `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  /* ---------- 3. More about this: built at once, so a link or the engine's first scroll finds it ---------- */
+  const moreKey = id => `gx-more:${PAGE}:${id}`;
+  const isOpen = id => G.has(moreKey(id)) ? G.open(moreKey(id)) : level() === "phd";
+  const shortName = t => t.split(/:\s/)[0].trim();
+  const bodies = [];
+  for (const s of $$("[data-section]")){
+    const head = $(":scope > .sec-head", s); if (!head) continue;
+    const rest = [...s.children].filter(n => n !== head).slice(1);
+    if (!rest.length) continue;
+    const names = rest.map(n => { const h = $(".panel.fig > h3", n) || $("h3", n) || (n.matches("h3") ? n : null); return h ? shortName(h.textContent) : ""; }).filter(Boolean);
+    const box = document.createElement("div"); box.className = "gx-more-body"; box.id = "gx-more-" + s.id;
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "gx-more-btn";
+    btn.setAttribute("aria-controls", box.id);
+    btn.innerHTML = `<b>More about this</b>${names.length ? `<span>${esc(names.slice(0, 4).join(" · "))}</span>` : ""}${CHEV}`;
+    rest[0].before(btn); btn.after(box); box.append(...rest);
+    btn.addEventListener("click", () => { G.setOpen(moreKey(s.id), !isOpen(s.id)); fold(); });
+    box.addEventListener("beforematch", () => { G.setOpen(moreKey(s.id), true); setTimeout(fold); });  /* Ctrl+F found something inside */
+    bodies.push({ id: s.id, box, btn });
+  }
+  function fold(){
+    for (const { id, box, btn } of bodies){
+      const base = !calm() || isOpen(id), f = window.HPFocus;
+      const show = f ? f.more(id, base) : base;   /* focus mode (FOCUS JS) opens what a scenario reaches and folds the rest */
+      if (show) box.removeAttribute("hidden"); else if (box.getAttribute("hidden") !== "until-found") box.setAttribute("hidden", "until-found");
+      btn.setAttribute("aria-expanded", String(show));
+      btn.querySelector("b").textContent = show ? "Less about this" : "More about this";
+    }
+  }
+  /* anything the page scrolls to, or a link points into, opens its fold first */
+  function reveal(n){
+    const b = n && n.closest && n.closest(".gx-more-body");
+    if (!b || !b.hasAttribute("hidden")) return;
+    G.setOpen(moreKey(b.id.replace(/^gx-more-/, "")), true); fold();
+  }
+  const siv = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function(...a){ reveal(this); return siv.apply(this, a); };
+  const byHash = h => { try { return h && h.length > 1 ? document.getElementById(decodeURIComponent(h.slice(1))) : null; } catch(e){ return null; } };
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) reveal(byHash(a.getAttribute("href"))); }, true);
+  addEventListener("hashchange", () => { const t = byHash(location.hash); if (t){ reveal(t); t.scrollIntoView(); } });
+  fold();
+  window.HPCalm = { fold, reveal };   /* for FOCUS JS */
+
+  /* ---------- everything else waits for the page's own scripts ---------- */
+  function init(){
+    header();
+    onThisPage();
+    related();
+    intros();
+    lens();
+    scenarios();
+    layout();
+    addEventListener("gx-view", () => { layout(); fold(); });
+    addEventListener("gx-open", fold);
+    let lv = level();
+    O.subscribe(s => { if (s.level !== lv){ lv = s.level; fold(); setTimeout(() => { cards(); clampBtns(); }, 0); } paintView(s); });
+    const t = byHash(location.hash); if (t){ reveal(t); requestAnimationFrame(() => t.scrollIntoView()); }
+  }
+
+  /* ---------- 1. the one-row header ---------- */
+  let ctrls, ctls, gbtn, back, secBtn, secMenu, viewBtn, viewPop;
+  const home = new Map();   /* where each moved node came from, for Full */
+  function header(){
+    const bar = $(".op-bar"); ctrls = $(".op-ctrls"); if (!bar || !ctrls) return;
+    ctls = $$(":scope > .op-ctl", ctrls); gbtn = $(".gx-btn", bar); back = $(".op-back", bar);
+    /* the section in view, and a menu of them all (the nav row, folded) */
+    const nav = $(".op-nav");
+    secBtn = document.createElement("button"); secBtn.type = "button"; secBtn.className = "gx-hb gx-secbtn";
+    secBtn.setAttribute("aria-haspopup", "menu"); secBtn.setAttribute("aria-expanded", "false");
+    ($(".op-name", bar) || back).after(secBtn);
+    secMenu = document.createElement("div"); secMenu.className = "gx-menu gx-secmenu"; secMenu.hidden = true; secMenu.setAttribute("role", "menu");
+    document.body.append(secMenu);
+    const paintSec = () => {
+      const links = nav ? $$("a", nav) : [];
+      const on = links.find(a => a.getAttribute("aria-current") === "true");
+      secBtn.innerHTML = `${LIST}<span>${esc(on ? on.textContent : "Sections")}</span>${CHEV}`;
+      secBtn.setAttribute("aria-label", `Sections${on ? ": " + on.textContent + " in view" : ""}. Jump to another`);
+      secMenu.innerHTML = `<p class="gx-mh">On this page</p>` + links.map(a => `<button type="button" role="menuitemradio" aria-checked="${a === on}" data-gx-sec="${esc(a.getAttribute("href").slice(1))}"><span>${esc(a.textContent)}</span></button>`).join("");
+    };
+    paintSec();
+    if (nav) new MutationObserver(paintSec).observe(nav, { attributes: true, subtree: true, childList: true, attributeFilter: ["aria-current"] });
+    popover(secBtn, secMenu);
+    secMenu.addEventListener("click", e => { const b = e.target.closest("[data-gx-sec]"); if (!b) return; close(secMenu); const t = document.getElementById(b.dataset.gxSec); t && t.scrollIntoView({ behavior: smooth() }); });
+    /* View: the part of the day and the speed, in a popover */
+    viewBtn = document.createElement("button"); viewBtn.type = "button"; viewBtn.className = "gx-hb gx-viewbtn";
+    viewBtn.setAttribute("aria-haspopup", "dialog"); viewBtn.setAttribute("aria-expanded", "false");
+    viewPop = document.createElement("div"); viewPop.className = "gx-menu gx-viewpop"; viewPop.hidden = true;
+    viewPop.setAttribute("role", "dialog"); viewPop.setAttribute("aria-label", "View: part of the day and speed");
+    viewPop.innerHTML = `<p class="gx-mh">View</p><div class="gx-vfoot"><button type="button" data-gx-full><span>Show everything (Full view)</span></button></div>`;
+    document.body.append(viewPop);
+    viewPop.querySelector("[data-gx-full]").addEventListener("click", () => { close(viewPop); G.setView("full"); });
+    /* Full: a way back to Simple, as on the body */
+    const toSimple = document.createElement("button"); toSimple.type = "button"; toSimple.className = "gx-btn gx-tosimple";
+    toSimple.innerHTML = "<span>Simple view</span>"; toSimple.title = "Show the essentials, with more on request";
+    toSimple.addEventListener("click", () => G.setView("simple"));
+    ($(".op-name", bar) || back).before(toSimple);
+    popover(viewBtn, viewPop);
+    paintView(O.state());
+    /* phones: the header slides away on scroll down and comes back on scroll up */
+    let y = scrollY;
+    addEventListener("scroll", () => {
+      const dy = scrollY - y; if (Math.abs(dy) < 8) return; y = scrollY;
+      const hide = calm() && PHONE() && dy > 0 && scrollY > 120;
+      if (hide !== html.classList.contains("gx-hdr-hide")){ html.classList.toggle("gx-hdr-hide", hide); if (hide){ close(secMenu); close(viewPop); } }
+    }, { passive: true });
+  }
+  function paintView(s){
+    if (!viewBtn) return;
+    const p = (O.PHASES || []).find(x => x.id === s.phase) || { label: s.phase, color: "currentColor" };
+    viewBtn.innerHTML = `<i style="background:${esc(p.color)}"></i><span class="gx-vl">${esc(p.label)}</span><span class="gx-vp" aria-hidden="true">${s.paused ? "❚❚" : "▶"}</span>${CHEV}`;
+    viewBtn.setAttribute("aria-label", `View: ${p.label}, ${s.paused ? "paused" : "playing"}. Change the part of the day or the speed`);
+  }
+  /* a button and its popover: one open at a time, closed by a click outside or Escape */
+  const pops = [];
+  function close(m){ if (!m || m.hidden) return; m.hidden = true; const p = pops.find(x => x.m === m); p && p.b.setAttribute("aria-expanded", "false"); }
+  function popover(b, m){
+    pops.push({ b, m });
+    b.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!m.hidden) return close(m);
+      pops.forEach(p => close(p.m));
+      m.hidden = false; b.setAttribute("aria-expanded", "true");
+      const r = b.getBoundingClientRect();
+      m.style.top = Math.round(r.bottom + 6) + "px";
+      m.style.left = Math.round(Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8))) + "px";
+      const f = $('[aria-checked="true"], button', m); f && f.focus();
+    });
+    document.addEventListener("click", e => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) close(m); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden){ close(m); b.focus(); } });
+  }
+  function remember(n){ if (n && !home.has(n)) home.set(n, { parent: n.parentNode, next: n.nextSibling }); }
+  function putBack(n){ const h = n && home.get(n); if (!h) return; h.next && h.next.parentNode === h.parent ? h.parent.insertBefore(n, h.next) : h.parent.append(n); }
+  /* Simple or Full: move the header's controls and the related chips; everything else is CSS */
+  function layout(){
+    const on = calm();
+    const see = $("[data-see]"), rel = $(".gx-related");
+    const moving = [...(ctls || []).slice(1), gbtn, see].filter(Boolean);
+    moving.forEach(remember);
+    if (on){
+      if (ctrls){
+        const lv = ctls[0], xp = $(":scope > .xp-btn", ctrls);
+        const mine = [gbtn, viewBtn].filter(Boolean);
+        lv ? lv.after(...mine) : ctrls.prepend(...mine);
+        ctls.slice(1).forEach(c => $(".gx-vfoot", viewPop).before(c));
+        if (xp) ctrls.append(xp);
+      }
+      if (see && rel) rel.append(see);
+    } else {
+      [...moving].reverse().forEach(putBack);
+      viewBtn && viewBtn.remove();
+      close(viewPop); close(secMenu);
+      html.classList.remove("gx-hdr-hide");
+    }
+    if (rel) rel.hidden = !on || !see || see.hidden;
+    clampBtns();
+    dispatchEvent(new Event("resize"));   /* the engine re-measures its sticky header and changes bar */
+  }
+
+  /* ---------- 2. On this page, and Related pages at the end ---------- */
+  let otp;
+  function onThisPage(){
+    const hero = $("[data-hero]"); if (!hero) return;
+    otp = document.createElement("nav"); otp.className = "wrap gx-otp"; otp.setAttribute("aria-label", "On this page");
+    hero.after(otp);
+    cards();
+    otp.addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (!a) return; e.preventDefault(); const t = byHash(a.getAttribute("href")); t && t.scrollIntoView({ behavior: smooth() }); });
+  }
+  const firstSentence = t => { t = t.replace(/\s+/g, " ").trim(); const m = t.match(/^.{20,}?[.!?](?=\s+[A-Z“"(]|$)/); t = m ? m[0] : t; return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, "") + " …" : t; };
+  function cards(){
+    if (!otp) return;
+    const secs = $$("[data-section]"), start = ($("[data-section][data-start]") || secs[0] || {}).id;
+    otp.innerHTML = `<p class="gx-otp-h">On this page</p><div class="gx-otp-list">${secs.map((s, i) => {
+      const k = $("[data-kicker]", s), t = $("[data-title]", s), p = $(".sec-head > .prose", s);
+      return `<a class="gx-card${s.id === start ? " start" : ""}" href="#${esc(s.id)}"><span class="gx-ck">${s.id === start ? "<em>Start here</em>" : esc(String(i + 1))}${k && k.textContent.trim() ? " · " + esc(k.textContent.trim()) : ""}</span><b>${esc(t ? t.textContent : s.id)}</b><span class="gx-ct">${esc(p ? firstSentence(p.textContent) : "")}</span></a>`;
+    }).join("")}</div>`;
+  }
+  function related(){
+    const see = $("[data-see]"); if (!see) return;
+    const last = $$("[data-section]").pop(); if (!last) return;
+    const sec = document.createElement("section"); sec.className = "wrap gx-related"; sec.setAttribute("aria-labelledby", "gxRelH");
+    sec.innerHTML = `<h2 id="gxRelH">Related pages</h2>`;
+    last.after(sec);
+  }
+
+  /* ---------- 3. the intros: three lines, then Read more ---------- */
+  function intros(){
+    for (const p of $$("[data-hero] .lede, [data-section] > .sec-head > .prose")){
+      const b = document.createElement("button"); b.type = "button"; b.className = "gx-rm gx-irm";
+      b.addEventListener("click", () => G.setOpen("gx-intro-open", !G.open("gx-intro-open")));
+      p.after(b);
+    }
+    addEventListener("gx-open", clampBtns); addEventListener("resize", () => { clearTimeout(intros.t); intros.t = setTimeout(clampBtns, 120); });
+    clampBtns();
+  }
+  function clampBtns(){
+    const open = G.open("gx-intro-open");
+    for (const b of $$(".gx-irm")){
+      const p = b.previousElementSibling;
+      b.textContent = open ? "Show less" : "Read more";
+      b.hidden = !calm() || (!open && !(p && p.scrollHeight > p.clientHeight + 2));
+    }
+  }
+
+  /* ---------- 3. the lens: the organ's main partners first ---------- */
+  function lens(){
+    const box = $("[data-lens]"); if (!box) return;
+    const n = {};
+    for (const p of Object.values((O.CONTENT && O.CONTENT.parts) || {})) for (const s of p.systems || []) n[s] = (n[s] || 0) + 1;
+    const main = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 3);
+    const mark = () => $$(":scope > .lens-card", box).forEach(c => {
+      const i = main.indexOf(c.id.replace(/^lens-/, ""));
+      c.classList.toggle("gx-extra", i < 0); c.style.setProperty("--gx-o", i < 0 ? 0 : i - 10);
+    });
+    new MutationObserver(mark).observe(box, { childList: true }); mark();
+    const total = $$(":scope > .lens-card", box).length;
+    if (total <= main.length) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "gx-chip gx-lmore"; b.innerHTML = "<span></span>";
+    const paint = () => { const o = G.open("gx-lens-open"); b.querySelector("span").textContent = o ? "Only the main partners" : `All ${total} systems`; b.setAttribute("aria-expanded", String(o)); };
+    b.addEventListener("click", () => G.setOpen("gx-lens-open", !G.open("gx-lens-open")));
+    addEventListener("gx-open", paint); paint();
+    box.after(b);
+  }
+
+  /* ---------- 4. scenarios: three to start with, the rest grouped behind Show all ---------- */
+  function scenarios(){
+    const bar = $(".op-alter"); if (!bar) return;
+    const groups = (O.get("alter.groups") || []).map(h => [h, []]);   /* [heading, ids]: alter.groups' order, then as they first appear */
+    for (const s of SCEN()) if (s.group){ let g = groups.find(x => x[0] === s.group); if (!g) groups.push(g = [s.group, []]); g[1].push(s.id); }
+    const marked = SCEN().filter(s => s.starter).map(s => s.id);
+    const deco = () => {
+      const list = $(".alt-scen-list", bar); if (!list || $(".gx-sall", list)) return;
+      const btns = $$(":scope > [data-alt-scen]", list), ids = btns.map(b => b.dataset.altScen);
+      const starter = (marked.length ? marked : ids.slice(0, 3)).filter(id => ids.includes(id));
+      const where = id => { const g = groups.findIndex(([, m]) => m.includes(id)); return g < 0 ? groups.length : g; };
+      const heads = [...groups.map(([name]) => name), "Other"];
+      btns.forEach((b, i) => {
+        const s = starter.indexOf(b.dataset.altScen), g = where(b.dataset.altScen);
+        b.classList.toggle("gx-starter", s >= 0);
+        b.style.setProperty("--gx-o1", s >= 0 ? s : 50 + i);          /* Simple: the starters first */
+        b.style.setProperty("--gx-o2", 100 + g * 100 + 1 + i);       /* Show all: under each group */
+      });
+      heads.forEach((h, g) => {
+        if (!btns.some(b => where(b.dataset.altScen) === g)) return;
+        const p = document.createElement("p"); p.className = "gx-sg"; p.textContent = h; p.style.setProperty("--gx-o2", 100 + g * 100);
+        list.append(p);
+      });
+      const all = document.createElement("button"); all.type = "button"; all.className = "gx-sall";
+      all.innerHTML = "<span></span>";
+      all.addEventListener("click", e => { e.stopPropagation(); G.setOpen("gx-scen-all", !G.open("gx-scen-all")); paintAll(); });
+      list.append(all);
+      paintAll();
+    };
+    const paintAll = () => {
+      const b = $(".gx-sall", bar); if (!b) return;
+      const n = $$(".alt-scen-list > [data-alt-scen]", bar).length, o = G.open("gx-scen-all");
+      b.querySelector("span").textContent = o ? "Only the three to start with" : `Show all ${n} ›`;
+      b.setAttribute("aria-expanded", String(o));
+    };
+    new MutationObserver(deco).observe(bar, { childList: true, subtree: true });
+    deco();
+  }
+
+  if (document.readyState === "complete") init(); else addEventListener("load", init);
+})();
+/* ===== CALM JS · END ===== */
+</script>
+<script>
+/* ===== FOCUS JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* =========================================================================
+   FOCUS MODE (IMPROVEMENTS.md §10.3 and §7.2)
+   Runs after CALM JS on every organ and explore page. In the
+   Simple view, while a ready-made scenario is on, the page shows what it does:
+   1. Live copies (mirror): a small live copy of a readout or figure, by its
+      watch key or its node. Canvases are copied every frame, SVG figures and
+      readouts a few times a second, and the source keeps drawing off screen.
+   2. Predict results with pictures: live copies of a question's watched
+      figures above its number tiles.
+   3. An effects dock: what changed, as live copies, in a column on the right
+      (at least 1280 px wide) or a tray at the bottom that opens.
+   4. A scenario tour: "Step 1 of 4" in the changes bar goes to each section
+      the scenario reaches and flashes its "Because of …" note.
+   5. Sections it doesn't reach fold to their title (hidden until found, so
+      Ctrl+F, a link or the tour still opens them); the ones it reaches open
+      their "More about this". On Run it, the page goes to the first watched
+      figure and the question stays pinned in the dock, one click from it.
+   Focus starts when a scenario is picked (the menu, ?scenario= or a question)
+   and ends on Reset, on a change that leaves it, or with Leave focus.
+   It uses only the DOM, the public OrganPage API, window.HPGuide and
+   window.HPCalm (CALM JS's folds). A scenario's watch: [keys] on
+   alter.scenarios names the readouts and figures the dock shows (watch keys,
+   as a question's); without one, the dock shows the readouts that differ from
+   healthy and the first figure of each section the scenario reaches.
+   ========================================================================= */
+(() => {
+  "use strict";
+  const O = window.OrganPage, G = window.HPGuide, C = window.HPCalm;
+  if (!O || !G || !C) return;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const html = document.documentElement;
+  const calm = () => html.classList.contains("calm");
+  const WIDE = matchMedia("(min-width: 1280px)");
+  const smooth = () => O.reducedMotion ? "auto" : "smooth";
+  const scenarios = () => O.get("alter.scenarios") || [];
+  const flash = n => { if (!n) return; n.classList.remove("q-flash"); void n.getBoundingClientRect(); n.classList.add("q-flash"); setTimeout(() => n.classList.remove("q-flash"), 1900); };
+  const secName = id => { const a = $(`.op-nav a[href="#${CSS.escape(id)}"]`), s = document.getElementById(id), t = s && $("[data-title]", s); return ((a && a.textContent) || (t && t.textContent) || id).trim(); };
+  const guiding = () => !!$(".gx-coach:not([hidden])");
+
+  /* ---------- 1. live copies ---------- */
+  const live = new Set();          /* {node, src, kind, paint} */
+  const sources = new Set();       /* canvases and SVGs that must keep drawing */
+  const vis0 = O.visible;
+  O.visible = n => (sources.has(n) && !document.hidden) || vis0(n);
+  /* what a key or a node stands for: a readout tile, a canvas or an SVG figure */
+  function resolve(src){
+    let w = typeof src === "string" ? O.predict.find(src) : null, n = w ? w.node : src;
+    if (!n) return null;
+    const tile = n.closest(".ro, .stat");
+    if (tile) return { kind: "tile", el: tile, box: tile, label: (($(".l", tile) || {}).textContent || "").trim() };
+    const el = n.matches("canvas, svg") ? n : $("canvas, svg", n);
+    if (!el) return null;
+    const box = el.closest(".panel") || el;
+    const label = (n.dataset.exportName || el.dataset.exportName || n.getAttribute("aria-label") || el.getAttribute("aria-label") || (w && w.label) || "").trim();
+    return { kind: el.tagName.toLowerCase() === "canvas" ? "canvas" : "svg", el, box, label };
+  }
+  const keyOf = src => typeof src === "string" ? src : (src.id || (src.dataset && (src.dataset.ro || src.dataset.stat)) || "");
+  /* mirror(src, {go}) → {node, r} | null: go is the data-q-go key for a copy inside a question card
+     (the engine then handles its click); otherwise a click scrolls to the source and flashes it */
+  function mirror(src, opt = {}){
+    const r = resolve(src); if (!r) return null;
+    const b = document.createElement("button"); b.type = "button"; b.className = `gx-mc gx-mc-${r.kind}`;
+    if (opt.go) b.dataset.qGo = opt.go;
+    b.title = `Show it on the page${r.label ? ": " + r.label : ""}`;
+    if (r.kind === "tile") b.innerHTML = `<span class="l">${esc(r.label)}</span><span class="v"></span>`;
+    else b.innerHTML = `<span class="gx-mc-pic"></span><span class="gx-mc-cap">${esc(r.label)} ›</span>`;
+    const pic = $(".gx-mc-pic", b), v = $(".v", b);
+    let cv, x, last = "";
+    if (r.kind === "canvas"){ cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); pic.append(cv); x = cv.getContext("2d"); }
+    if (r.kind === "svg") pic.setAttribute("aria-label", r.label), pic.setAttribute("role", "img");
+    const m = { node: b, r, t: 0, paint(now){
+      const s = r.el;
+      if (r.kind === "canvas"){
+        if (!s.width || !s.height) return;
+        const w = Math.max(1, Math.round(pic.clientWidth * (devicePixelRatio || 1))), h = Math.max(1, Math.round(w * s.height / s.width));
+        if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+        x.clearRect(0, 0, w, h); x.drawImage(s, 0, 0, w, h);
+        return;
+      }
+      if (now - m.t < 250) return; m.t = now;
+      if (r.kind === "tile"){ const sv = $(".v", r.el); const h = sv ? sv.innerHTML : ""; if (h !== last){ v.innerHTML = h; last = h; } return; }
+      const c = s.cloneNode(true);
+      for (const n of [c, ...c.querySelectorAll("[id], [data-part], [tabindex], [role]")]){ n.removeAttribute("id"); n.removeAttribute("data-part"); n.removeAttribute("tabindex"); if (n !== c) n.removeAttribute("role"); }
+      c.removeAttribute("width"); c.removeAttribute("height"); c.setAttribute("aria-hidden", "true"); c.setAttribute("focusable", "false");
+      pic.replaceChildren(c);
+    } };
+    if (!opt.go) b.addEventListener("click", () => { C.reveal(r.box); unfoldAt(r.box); r.box.scrollIntoView({ behavior: smooth(), block: "center" }); flash(r.box); });
+    live.add(m); if (r.kind !== "tile") sources.add(r.el);
+    m.paint(performance.now()); run();
+    return m;
+  }
+  let raf = 0;
+  function run(){ if (!raf) raf = requestAnimationFrame(tick); }
+  function tick(now){
+    raf = 0;
+    for (const m of live){ if (!m.node.isConnected){ live.delete(m); continue; } try { m.paint(now); } catch(e){} }
+    sources.clear(); for (const m of live) if (m.r.kind !== "tile") sources.add(m.r.el);
+    if (live.size) run();
+  }
+
+  /* ---------- state: the scenario on, the sections it reaches ---------- */
+  let cur = null, left = null, reached = new Set(), opened = new Set(), pin = null, step = 0;
+  const activeId = () => { const b = $('.op-alter [data-alt-scen][aria-pressed="true"]'); return b ? b.dataset.altScen : null; };
+  const focusOn = () => !!cur;
+  const qOf = id => O.predict.questions().find(q => q.id === id);
+  const hintWatch = id => ((scenarios().find(s => s.id === id) || {}).watch || []).filter(k => O.predict.find(k));
+  function computeReached(id){
+    const s = new Set();
+    for (const b of $$("[data-section] [data-because]")) if (b.children.length) s.add(b.closest("[data-section]").id);
+    for (const a of $$(".op-alter [data-alt-go]")) s.add(a.dataset.altGo);
+    for (const k of hintWatch(id)){ const w = O.predict.find(k); if (w && w.section) s.add(w.section); }
+    if (O.predict.questions().some(q => q.scenario === id)) s.add("predict");
+    if (pin){ const q = qOf(pin); for (const k of (q && q.watch) || []){ const w = O.predict.find(k); if (w && w.section) s.add(w.section); } }
+    return s;
+  }
+  const folded = id => focusOn() && !reached.has(id) && !opened.has(id);
+  /* CALM JS asks this whether a section's More about this shows */
+  window.HPFocus = { more: (id, base) => !focusOn() ? base : folded(id) ? false : reached.has(id) ? true : base, mirror, on: focusOn };
+
+  function sync(){
+    const id = calm() ? activeId() : null;
+    if (id !== cur){
+      if (id && id === left) return;
+      left = null; opened.clear(); step = 0;
+      if (pin && (!id || !qOf(pin) || qOf(pin).scenario !== id)) pin = null;
+      cur = id;
+    }
+    if (!cur){ exit(); return; }
+    const r = computeReached(cur);
+    const same = r.size === reached.size && [...r].every(x => reached.has(x));
+    reached = r;
+    html.classList.add("gx-focus");
+    if (!same) applyFolds();
+    dock(); tour();
+  }
+  function exit(){
+    if (!html.classList.contains("gx-focus") && !$(".gx-dock")) return;
+    cur = null; reached = new Set(); opened.clear(); pin = null;
+    html.classList.remove("gx-focus", "gx-docked", "gx-trayed");
+    applyFolds();
+    const d = $(".gx-dock"); if (d) d.remove();
+    const t = $(".gx-tour"); if (t) t.remove();
+    dockKeys = ""; dispatchEvent(new Event("resize"));
+  }
+  let timer = 0;
+  const later = () => { clearTimeout(timer); timer = setTimeout(sync, 150); };
+
+  /* ---------- 5. folds: a section it doesn't reach shows its title only ---------- */
+  function applyFolds(){
+    for (const s of $$("[data-section]")){
+      const f = folded(s.id), head = $(":scope > .sec-head", s);
+      const parts = [...[...s.children].filter(n => n !== head && !n.classList.contains("gx-more-body")), ...(head ? $$(":scope > .prose", head) : [])];
+      let btn = head && $(":scope > .gx-ffbtn", head);
+      if (f){
+        for (const n of parts){
+          if (n.hasAttribute("data-gx-ff")) continue;
+          n.setAttribute("data-gx-ff", n.getAttribute("hidden") ?? "\u0000");
+          n.setAttribute("hidden", "until-found");
+          n.addEventListener("beforematch", onMatch);
+        }
+        if (head && !btn){
+          btn = document.createElement("button"); btn.type = "button"; btn.className = "gx-ffbtn";
+          btn.addEventListener("click", () => unfold(s.id));
+          ($("[data-title]", head) || head.lastChild).after(btn);
+        }
+        if (btn){ const sc = scenarios().find(x => x.id === cur); btn.innerHTML = `<span>Not changed by ${esc(sc ? sc.name : "this scenario")}</span><b>Show</b>`; }
+        s.classList.add("gx-ff");
+      } else {
+        for (const n of $$("[data-gx-ff]", s)){
+          const was = n.getAttribute("data-gx-ff");
+          n.removeAttribute("data-gx-ff"); n.removeEventListener("beforematch", onMatch);
+          if (was === "\u0000") n.removeAttribute("hidden"); else n.setAttribute("hidden", was);
+        }
+        if (btn) btn.remove();
+        s.classList.remove("gx-ff");
+      }
+    }
+    C.fold();
+  }
+  function onMatch(e){ const s = e.target.closest("[data-section]"); if (s) setTimeout(() => unfold(s.id)); }
+  function unfold(id){ if (!folded(id)) return; opened.add(id); applyFolds(); }
+  function unfoldAt(n){ const s = n && n.closest && n.closest("[data-section]"); if (s) unfold(s.id); }
+  /* anything the page scrolls to, or a link points into, unfolds its section first (organ.js then opens its More about this) */
+  const siv = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function(...a){ if (focusOn()) unfoldAt(this); return siv.apply(this, a); };
+  document.addEventListener("click", e => {
+    const a = focusOn() && e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    let t = null; try { t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch(err){}
+    if (t){ unfoldAt(t); C.reveal(t); }
+  }, true);
+
+  /* ---------- 3. the effects dock ---------- */
+  let dockKeys = "";
+  function picks(){
+    const out = [], seen = new Set(), add = (src, k) => { k = k || keyOf(src); if (!k || seen.has(k)) return; const r = resolve(src); if (!r || seen.has(r.el)) return; seen.add(k); seen.add(r.el); out.push({ src, k }); };
+    const q = pin && qOf(pin);
+    for (const k of (q && q.watch) || []) add(k, k);
+    const hw = hintWatch(cur);
+    if (hw.length) hw.forEach(k => add(k, k));
+    else {
+      $$(".stat, .ro").filter(t => { const d = $(".delta", t); return d && d.textContent.trim() && t.getBoundingClientRect().width; }).slice(0, 6).forEach(t => add(t, "t:" + ((($(".l", t) || {}).textContent) || "").trim()));
+      for (const s of $$("[data-section]")){
+        if (!reached.has(s.id) || s.id === "predict" || s.id === "systems") continue;
+        const f = $$("[data-export-name]", s).find(n => n.id && resolve(n) && resolve(n).kind !== "tile");
+        if (f) add(f.id, f.id);
+      }
+    }
+    return out;
+  }
+  function dock(){
+    let d = $(".gx-dock");
+    if (!d){
+      d = document.createElement("aside"); d.className = "gx-dock"; d.setAttribute("role", "complementary"); d.setAttribute("aria-label", "What changed");
+      d.innerHTML = `<div class="gx-dk-head"><button type="button" class="gx-dk-tog" aria-expanded="false"><span class="gx-dk-t"></span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="gx-dk-leave">Leave focus</button></div><div class="gx-dk-pin" hidden></div><div class="gx-dk-list"></div>`;
+      document.body.append(d);
+      $(".gx-dk-tog", d).addEventListener("click", () => { const o = !d.classList.contains("open"); d.classList.toggle("open", o); $(".gx-dk-tog", d).setAttribute("aria-expanded", String(o)); pad(); });
+      $(".gx-dk-leave", d).addEventListener("click", () => { left = cur; exit(); });
+      $(".gx-dk-pin", d).addEventListener("click", e => { if (e.target.closest("[data-gx-back]")){ const id = pin; pin = null; paintPin(); const c = document.getElementById("q-" + id); if (c){ C.reveal(c); c.scrollIntoView({ behavior: smooth(), block: "start" }); flash(c); } } });
+    }
+    const sc = scenarios().find(x => x.id === cur), list = picks();
+    const keys = list.map(p => p.k).join("|");
+    $(".gx-dk-t", d).innerHTML = `What changed <span>· ${esc(sc ? sc.name : "")}</span><em>${list.length}</em>`;
+    if (keys !== dockKeys){
+      dockKeys = keys;
+      const box = $(".gx-dk-list", d); box.replaceChildren();
+      for (const p of list){ const m = mirror(p.src); if (m) box.append(m.node); }
+      if (!list.length) box.innerHTML = `<p class="gx-dk-none">Nothing measurable has moved yet.</p>`;
+    }
+    paintPin(); pad();
+  }
+  /* the page makes room for the column, or for the folded tray */
+  function pad(){
+    const d = $(".gx-dock"), wide = WIDE.matches;
+    const was = html.classList.contains("gx-docked") + "," + html.classList.contains("gx-trayed");
+    html.classList.toggle("gx-docked", !!d && wide);
+    html.classList.toggle("gx-trayed", !!d && !wide);
+    if (d && !wide) html.style.setProperty("--gx-tray-h", $(".gx-dk-head", d).offsetHeight + ($(".gx-dk-pin", d).hidden ? 0 : $(".gx-dk-pin", d).offsetHeight) + "px");
+    if (was !== html.classList.contains("gx-docked") + "," + html.classList.contains("gx-trayed")) dispatchEvent(new Event("resize"));
+  }
+  WIDE.addEventListener("change", () => { if (focusOn()) pad(); });
+  function paintPin(){
+    const p = $(".gx-dock .gx-dk-pin"); if (!p) return;
+    const q = pin && qOf(pin), card = q && document.getElementById("q-" + q.id);
+    if (!q || !card){ p.hidden = true; p.replaceChildren(); return; }
+    const qs = O.predict.questions(), i = qs.indexOf(q);
+    const ch = $("[data-q-pick][aria-checked='true'] span", card), v = $(".q-verdict", card);
+    const h = `<p class="gx-pk">Question ${i + 1} of ${qs.length}</p><p class="gx-pt">${$(".q-title", card) ? $(".q-title", card).innerHTML : ""}</p>${ch ? `<p class="gx-pc"><span>You predicted</span> ${ch.innerHTML}</p>` : ""}${v ? `<p class="gx-pv ${v.classList.contains("ok") ? "ok" : "no"}">${esc(v.textContent)}</p>` : ""}<button type="button" class="gx-pb" data-gx-back>‹ Back to the question</button>`;
+    if (p.dataset.h !== h){ p.innerHTML = h; p.dataset.h = h; }
+    p.hidden = false;
+  }
+
+  /* ---------- 4. the scenario tour ---------- */
+  function steps(){ return $$("[data-section]").map(s => s.id).filter(id => reached.has(id) && id !== "systems"); }
+  function tour(){
+    const bar = $(".op-alter"); if (!bar) return;
+    let t = $(".gx-tour", bar);
+    const ss = steps();
+    if (!ss.length){ if (t) t.remove(); return; }
+    if (!t){
+      t = document.createElement("div"); t.className = "wrap gx-tour"; t.setAttribute("role", "group"); t.setAttribute("aria-label", "Where it acts");
+      const scen = $(".alt-scen", bar); scen ? scen.before(t) : bar.append(t);
+      t.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        const n = steps().length;
+        if (b.dataset.gxStep === "prev") go(Math.max(0, step - 1));
+        else if (b.dataset.gxStep === "next") go(Math.min(n - 1, step + 1));
+        else go(step);
+      });
+    }
+    step = Math.min(step, ss.length - 1);
+    const h = `<span class="gx-tk">Where it acts</span><button type="button" data-gx-step="prev" aria-label="Previous step"${step ? "" : " disabled"}>‹</button><button type="button" class="gx-tgo" data-gx-step="go" data-gx-sec="${esc(ss[step])}"><b>Step ${step + 1} of ${ss.length}</b><span>${esc(secName(ss[step]))}</span></button><button type="button" data-gx-step="next" aria-label="Next step"${step < ss.length - 1 ? "" : " disabled"}>›</button>`;
+    if (t.dataset.h !== h){ const f = document.activeElement && t.contains(document.activeElement) ? document.activeElement.dataset.gxStep : null; t.innerHTML = h; t.dataset.h = h; if (f){ const b = $(`[data-gx-step="${f}"]`, t); (b && !b.disabled ? b : $(".gx-tgo", t)).focus(); } }
+  }
+  function go(i){
+    const ss = steps(); if (!ss[i]) return;
+    step = i; tour();
+    const s = document.getElementById(ss[i]); unfold(s.id);
+    const b = $("[data-because]", s), t = b && b.children.length ? b : ($(":scope > .sec-head", s) || s);
+    t.scrollIntoView({ behavior: smooth(), block: "start" });
+    flash(t);
+  }
+
+  /* ---------- 2. Predict results with pictures, and the pinned question ---------- */
+  function qFigs(){
+    if (!calm()) return;
+    for (const box of $$("#predict [data-q-mirror]")){
+      const card = box.closest("[data-q]"), q = card && qOf(card.dataset.q); if (!q) continue;
+      const keys = (q.watch || []).filter(k => { const r = O.predict.find(k) && resolve(k); return r && r.kind !== "tile"; });
+      let row = box.previousElementSibling && box.previousElementSibling.classList.contains("gx-q-figs") ? box.previousElementSibling : null;
+      if (row && row.dataset.k === keys.join("|")) continue;
+      if (row) row.remove();
+      if (!keys.length) continue;
+      row = document.createElement("div"); row.className = "gx-q-figs"; row.dataset.k = keys.join("|");
+      for (const k of keys){ const m = mirror(k, { go: k }); if (m) row.append(m.node); }
+      box.before(row);
+    }
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("#predict [data-q-run], #predict [data-q-again]"); if (!b || b.disabled) return;
+    const card = b.closest("[data-q]"), q = card && qOf(card.dataset.q); if (!q) return;
+    setTimeout(() => {
+      if (!calm()) return;
+      pin = q.id; left = null; sync();
+      /* the answer sits right below the question, with live copies of its figures: go there, not to the figures */
+      const c = document.getElementById("q-" + q.id), res = c && $(".q-res", c);
+      if (res && !guiding()){ C.reveal(res); unfoldAt(res); res.scrollIntoView({ behavior: smooth(), block: "start" }); }
+    }, 60);
+  }, true);
+
+  /* ---------- wiring ---------- */
+  function init(){
+    const bar = $(".op-alter");
+    if (bar) new MutationObserver(later).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    for (const b of $$("[data-because]")) new MutationObserver(later).observe(b, { childList: true });
+    const pr = $("#predict [data-predict]");
+    if (pr) new MutationObserver(() => requestAnimationFrame(() => { qFigs(); paintPin(); })).observe(pr, { childList: true, subtree: true });
+    addEventListener("gx-view", () => { sync(); qFigs(); });
+    O.subscribe(later);
+    setInterval(() => { if (focusOn() && !document.hidden) dock(); }, 1000);
+    sync(); qFigs();
+  }
+  if (document.readyState === "complete") setTimeout(init); else addEventListener("load", () => setTimeout(init));
+})();
+/* ===== FOCUS JS · END ===== */
 </script>
 </body>
 </html>

@@ -14,6 +14,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -28,7 +29,7 @@ const base = `http://127.0.0.1:${server.address().port}/index.html`;
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };
-const browser = await chromium.launch();
+const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 const page = await (await browser.newContext({ viewport: { width: 1400, height: 860 } })).newPage();
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));

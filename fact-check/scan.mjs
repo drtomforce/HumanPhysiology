@@ -230,11 +230,17 @@ function pageFiles(){
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 12);
 const squash = s => s.replace(/\s+/g, " ").trim();
 
-function jsonItems(html, out){
+/* what the Simple view and focus mode read (IMPROVEMENTS.md §10.3): headings and keys, not facts */
+const UI_KEY = /^alter\.(groups|scenarios\.\d+\.(starter|group|watch))(\.|$)/;
+/* #guide-paths is the same on every page (organs/sync-engine.mjs copies organs/guide-paths.json there), so it is read
+   on the body only (once) */
+function jsonItems(html, out, page){
   for (const m of html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g)){
+    if (m[1] === "guide-paths" && page !== "body") continue;
     let data;
     try { data = JSON.parse(m[2]); } catch (e){ die(`JSON block #${m[1]} does not parse: ${e.message}`); }
     const walk = (v, path) => {
+      if (UI_KEY.test(path.join("."))) return;
       if (typeof v === "string" || typeof v === "number"){
         const text = String(v);
         if (squash(text)) out.set(`${m[1]}:${path.join(".")}`, text);
@@ -371,7 +377,7 @@ for (const { id: page, path, engine } of pageFiles()){
   if (!selected(page)) continue;
   const html = readFileSync(path, "utf8");
   const items = new Map();
-  if (!engine) jsonItems(html, items);
+  if (!engine) jsonItems(html, items, page);
   codeItems(html, new Set(ledger.ignore[page] || []), items, engine);
 
   const rows = ledger.pages[page] || {};

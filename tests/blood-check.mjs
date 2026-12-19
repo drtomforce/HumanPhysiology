@@ -29,6 +29,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -40,7 +41,7 @@ const server = createServer(async (req, res) => {
   catch(e){ res.writeHead(404); res.end("not found"); }
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const b = await chromium.launch();
+const b = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 for (const scheme of ['light', 'dark']){
   const pg = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });

@@ -135,6 +135,9 @@ html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
 html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
 #vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
 html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
+/* phones: with the off switches hidden the bar no longer scrolls, so it loses the layer a scroller gets, and its
+   pulsing live dot pulls the body figure above it into one big layer that phones draw as garbled blocks: keep its own */
+.phone .systems{ will-change:transform; }
 #sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
 html.calm:not(.gx-pins) #s-pins{ display:none; }
 html.calm:not(.gx-pins) #panelInner .hint{ display:none; }

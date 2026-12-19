@@ -164,7 +164,7 @@
     html.classList.add("gx-touring");
     if (s.open) setOpen(s.open, true);
     if (s.live) makeLive(s.live);
-    if (s.do.type === "more") s.do._from = $$(s.do.sel).length;
+    if (s.do.type === "more"){ s.do._from = $$(s.do.sel).length; s.do._was = [s.do.sel, s.do.also].filter(Boolean).map(q => new Set($$(q))); }
     if (s.scroll === "top") scrollTo({ top: 0, behavior: "smooth" });
     else if (s.scroll){ const n = $(s.scroll); if (n){ if (PHONE()) toTop(n); else n.scrollIntoView({ behavior: "smooth", block: "start" }); } }
     if (s.do.type === "nav") armNav(s);
@@ -343,7 +343,16 @@
       ok = v >= d.from && v <= d.to && !(d.paused && pb && pb.getAttribute("aria-label") === "Pause");
     }
     else if (d.type === "count") ok = $$(d.sel).length >= d.min;
-    else if (d.type === "more") ok = $$(d.sel).length > (d._from || 0);
+    else if (d.type === "more"){
+      /* one more than at the start, or one that newly matches since the last look: a system switched off and
+         on again, or (do.also) one already on made live */
+      ok = $$(d.sel).length > (d._from || 0);
+      d._was = [d.sel, d.also].filter(Boolean).map((q, i) => {
+        const now = new Set($$(q)), was = (d._was || [])[i] || now;
+        if ([...now].some(n => !was.has(n))) ok = true;
+        return now;
+      });
+    }
     else if (d.type === "has") ok = !!$(d.sel);
     else if (d.type === "gone") ok = !$(d.sel);
     if (ok){ doneFlag = true; setTimeout(advance, 700); }

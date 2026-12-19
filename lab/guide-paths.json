@@ -1,5 +1,5 @@
 {
-  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each step: page (body | heart), target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began), has (do.sel exists), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
+  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each step: page (body | heart), target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
   "paths": [
     {
       "id": "first-day",
@@ -113,7 +113,8 @@
           },
           "do": {
             "type": "more",
-            "sel": "#sysSwitch .sw.on"
+            "sel": "#sysSwitch .sw.on",
+            "also": "#sysSwitch .sw.live"
           },
           "open": "gx-sys-open"
         },

@@ -1,0 +1,1898 @@
+{
+ "organ-meta": {
+  "id": "pancreas",
+  "name": "The pancreas",
+  "mainTopic": "pancreas",
+  "kicker": "Organ deep dive",
+  "blurb": "A soft, 80-gram gland behind the stomach that does two jobs at once. Most of it makes a litre of digestive juice a day; scattered through it, a million tiny islets sense your blood sugar and answer with insulin and glucagon within seconds. Follow glucose into a β-cell, run a glucose tolerance test, take the β-cells away, clog the ducts with cystic fibrosis and watch the juice respond to a meal.",
+  "stats": [
+   {
+    "id": "glu",
+    "label": "Blood glucose",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "ins",
+    "label": "Insulin",
+    "unit": "µU/mL"
+   },
+   {
+    "id": "gcg",
+    "label": "Glucagon",
+    "unit": "pg/mL"
+   },
+   {
+    "id": "ket",
+    "label": "Ketones",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "juice",
+    "label": "Juice a day",
+    "unit": "L"
+   },
+   {
+    "id": "fat",
+    "label": "Fat digested",
+    "unit": "%"
+   }
+  ],
+  "see": [
+   {
+    "href": "liver.html",
+    "label": "The liver"
+   },
+   {
+    "href": "gut.html",
+    "label": "The stomach & gut"
+   },
+   {
+    "href": "kidneys.html",
+    "label": "The kidneys"
+   },
+   {
+    "href": "lungs.html",
+    "label": "The lungs"
+   },
+   {
+    "href": "brain.html",
+    "label": "The brain"
+   },
+   {
+    "href": "muscles.html",
+    "label": "The muscles"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "glands.html",
+    "label": "The endocrine glands"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "The pancreas is a long, flat organ tucked behind your stomach. At night, while you’re not eating, it releases a hormone called glucagon. Glucagon tells your liver to put sugar into your blood, so your blood sugar doesn’t drop too low before breakfast.",
+    "hs": "The pancreas has two jobs: it makes digestive enzymes, and it makes hormones in tiny clusters of cells called islets. Alpha cells in the islets release glucagon, which raises blood sugar. Beta cells release insulin, which lowers it. Overnight, insulin is low and glucagon helps keep blood glucose at around 4–5.5 mmol/L.",
+    "college": "Islets of Langerhans make up only 1–2% of pancreatic mass, yet they receive a disproportionate share of its blood flow. Basal insulin secretion continues during fasting, pulsing roughly every 5–10 minutes. It restrains lipolysis and hepatic glucose output. Insulin sensitivity is lower in the evening and at night than in the morning, so the same meal produces a bigger glucose rise late in the day.",
+    "phd": "β-cells have their own circadian clocks. In mice, Clock or Bmal1 mutations impair insulin secretion, and deleting Bmal1 in the pancreas causes diabetes through a late defect in insulin exocytosis (Marcheva et al. 2010). Pulsatile insulin delivery to the liver works better than continuous delivery, and losing this pulsatility is an early feature of type 2 diabetes. Paracrine signalling also shapes counter-regulatory responses, for example somatostatin from δ-cells and insulin acting on α-cells."
+   },
+   "rest": {
+    "ms": "Between meals, your pancreas quietly measures your blood sugar. It releases just enough of two hormones to keep it steady, a bit like a thermostat for sugar instead of temperature. It also stores up digestive juices for your next meal.",
+    "hs": "Blood sugar is kept in a narrow range by negative feedback. When it rises, beta cells release insulin; when it falls, alpha cells release glucagon. In type 1 diabetes, the immune system destroys the beta cells, so people need insulin injections. In type 2 diabetes, the body stops responding well to insulin and the beta cells can’t keep up.",
+    "college": "The exocrine pancreas, made of acinar and duct cells, is about 98% of the organ. It secretes 1–1.5 L of juice a day containing amylase, lipase and bicarbonate, plus proteases as inactive zymogens such as trypsinogen. The proteases stay inactive until they reach the duodenum, where enteropeptidase activates trypsin. This protects the pancreas from digesting itself, and premature activation contributes to pancreatitis.",
+    "phd": "Glucose-stimulated insulin secretion follows the ‘triggering pathway’. Glucose enters through GLUT transporters (mainly GLUT1 in human β-cells, GLUT2 in rodents), and glucokinase acts as the glucose sensor. Rising ATP/ADP closes K_ATP channels, which depolarises the cell and lets Ca²⁺ in through voltage-gated channels. Sulfonylureas close K_ATP directly. Activating mutations in the K_ATP subunits (KCNJ11, ABCC8) cause neonatal diabetes that can be treated with sulfonylureas instead of insulin (Pearson et al. 2006)."
+   },
+   "meal": {
+    "ms": "After you eat, sugar from your food enters your blood. Within minutes the pancreas notices and releases insulin. Insulin works like a key that lets sugar into your muscle, fat and liver cells. The pancreas also sends digestive juice into your intestine to break down your meal.",
+    "hs": "Insulin release starts even before food is absorbed: the sight, smell and taste of food trigger a small early burst. Then, as blood glucose rises, beta cells release much more. Gut hormones called incretins boost insulin release even further. This is why swallowing glucose triggers more insulin than the same glucose injected into a vein.",
+    "college": "Insulin secretion is biphasic: a fast first phase from readily releasable granules, then a sustained second phase. The incretins GLP-1 (from L-cells) and GIP (from K-cells) amplify glucose-stimulated insulin secretion through cAMP. They account for up to 70% of the insulin response after a meal, the incretin effect. Insulin drives GLUT4 translocation in muscle and fat, and glucose usually returns to baseline within 2–3 hours.",
+    "phd": "The incretin effect is measured by comparing oral glucose with isoglycaemic intravenous glucose. It is markedly reduced in type 2 diabetes, mostly because β-cells respond poorly to GIP while still responding to GLP-1. That insight led to GLP-1 receptor agonists and DPP-4 inhibitors. Continuous glucose monitoring has shown large differences between individuals in their responses to identical meals. These responses are partly predictable from microbiome features (Zeevi et al. 2015)."
+   },
+   "exercise": {
+    "ms": "When you exercise, your pancreas lowers its insulin output and releases more glucagon. That might sound backwards, but it helps. Muscles can soak up sugar during exercise without much insulin, and the glucagon makes sure the liver keeps the blood supplied with sugar.",
+    "hs": "During exercise, adrenaline and the sympathetic nervous system tell the pancreas to release less insulin and more glucagon. Working muscles can take up glucose without insulin, because contraction itself moves glucose transporters to the cell surface. This is why people with type 1 diabetes often need less insulin, or extra snacks, when they exercise.",
+    "college": "Exercise suppresses insulin secretion through α2-adrenergic receptors on β-cells, while sympathetic and β-adrenergic input raise glucagon. Contraction stimulates GLUT4 translocation independently of insulin signalling, through pathways involving AMPK, Ca²⁺/calmodulin and Rac1. Insulin sensitivity in the trained muscle stays raised for 24–48 hours after exercise, which helps refill glycogen.",
+    "phd": "Contraction-stimulated glucose uptake bypasses proximal insulin signalling, so it is preserved in insulin-resistant muscle. This underpins exercise as a therapy for type 2 diabetes. The insulin sensitisation after exercise is local to the exercised muscle and involves AMPK-dependent phosphorylation of TBC1D4 (AS160). In type 1 diabetes, circulating insulin cannot be lowered during exercise, and this is a key cause of exercise-associated hypoglycaemia."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "Two glands in one",
+    "intro": {
+     "ms": "The pancreas is a long, soft gland tucked behind your stomach. Its fat end, the head, sits in the curve of your small intestine. Most of it makes digestive juice that flows down a tube into the gut. Tiny islands of cells scattered through it make hormones that go into the blood. Tap any part to learn about it.",
+     "hs": "The pancreas is about 15 cm long and lies across the back of your abdomen. Its head sits in the C-shaped curve of the duodenum, and its tail reaches the spleen. About 98% of it is exocrine: it makes enzymes and bicarbonate that drain through the pancreatic duct into the duodenum. The other 1–2% are the islets of Langerhans, which release insulin and glucagon into the blood.",
+     "college": "A retroperitoneal gland of 70–100 g at the level of L1–L2, divided into head (with the uncinate process), neck, body and tail. The main duct of Wirsung joins the common bile duct at the hepatopancreatic ampulla, guarded by the sphincter of Oddi; the accessory duct of Santorini drains to the minor papilla. Islet blood drains through the splenic and superior mesenteric veins into the portal vein, so the liver sees the hormones first.",
+     "phd": "The gland forms from dorsal and ventral buds that rotate and fuse; failed duct fusion (pancreas divisum, ~7–10%) leaves most juice to drain through the minor papilla. Islet density is highest in the tail, and PP cells are concentrated in the ventrally derived posterior head. Islets receive 5–15% of pancreatic blood flow from ~1–2% of its mass, and an insulo-acinar portal system exposes nearby acini to high hormone levels."
+    },
+    "twoGlands": {
+     "ms": "The juice side and the hormone side do very different jobs, but they work together after every meal: one digests the food, the other decides what to do with the sugar it releases.",
+     "hs": "Exocrine means secreting into a duct (here, into the gut). Endocrine means secreting into the blood. The pancreas does both, and the two halves talk to each other: islet hormones flow past the acini on their way out.",
+     "college": "Readouts below show the juice flowing now (on the meal clock in the juice section) and the hormones leaving now (on the test clock in the glucose section). Switch on acute pancreatitis to see the gland swell.",
+     "phd": "Exocrine and endocrine disease travel together: pancreatitis and cystic fibrosis cause diabetes (type 3c), and type 1 diabetes shrinks the exocrine pancreas, which may reflect loss of trophic insulin signalling through the insulo-acinar portal system."
+    },
+    "isletCap": {
+     "ms": "The enzyme-making cells (left) pour their juice into a tiny tube. The islet (right) sends its hormones into the blood vessels running through it.",
+     "college": "Acinar cells store zymogens in apical granules and release them into the lumen; centroacinar cells begin the duct. Human islets mix α-, β- and δ-cells along their capillaries rather than keeping β-cells in a core, as rodent islets do."
+    },
+    "cellsTitle": {
+     "ms": "Who lives in an islet",
+     "college": "Cell types of the human islet"
+    },
+    "hint": {
+     "ms": "Tap or hover over a part of the pancreas, its ducts and vessels, or the islet."
+    }
+   },
+   "beta": {
+    "nav": "The β-cell",
+    "kicker": "Sensing sugar",
+    "title": "From glucose to insulin in a few seconds",
+    "intro": {
+     "ms": "A β-cell is a tiny sugar meter. When sugar floods in, the cell burns it and makes extra energy (ATP). The ATP shuts little doors that let potassium leak out. That makes the cell fire electrical signals, calcium rushes in, and the calcium tells packets of insulin to burst out of the cell.",
+     "hs": "Glucose enters the β-cell and is broken down to make ATP. ATP closes potassium channels (K_ATP channels) in the membrane, so the inside of the cell becomes less negative (it depolarises). That opens voltage-gated calcium channels. Calcium flows in and makes insulin granules fuse with the membrane and release insulin. Medicines can act on this chain: sulfonylureas close the K_ATP channels directly, and GLP-1 drugs boost the release.",
+     "college": "Glucose enters by GLUT1 (GLUT2 in rodents) and glucokinase phosphorylates it at a rate set by glucose itself (S0.5 ≈ 8 mmol/L). The rising ATP/ADP ratio closes K_ATP channels (Kir6.2 with SUR1), the cell fires bursts of Ca²⁺ action potentials, and Ca²⁺ triggers exocytosis. A step of glucose gives a first phase from the readily releasable pool of granules, then a second phase as the pool is refilled. The model below follows that chain from glucose to granules.",
+     "phd": "The K_ATP-dependent triggering pathway sets the Ca²⁺ signal; the K_ATP-independent amplifying pathway (anaplerotic metabolites, glutamate, NADPH) raises the efficacy of Ca²⁺ on exocytosis. GLP-1 and GIP act through Gs, cAMP, PKA and Epac2 to prime granules. The bursts are drawn from a plateau-fraction model, not solved from channel kinetics; the two-pool secretion model follows Grodsky (1972)."
+    },
+    "doseNote": {
+     "ms": "Below about 5 mmol/L the β-cells barely make insulin. Above it, release climbs steeply. The dashed line is a healthy islet.",
+     "college": "Steady (second-phase) release against glucose: threshold ~5 mmol/L, half-maximal ~7 mmol/L, saturating above ~15. A sulfonylurea lifts the left end (release at low glucose, so hypoglycaemia); GLP-1 lifts only the right end (glucose-dependent)."
+    },
+    "hint": {
+     "ms": "Tap or hover over a part of the β-cell."
+    }
+   },
+   "glucose": {
+    "nav": "Glucose control",
+    "kicker": "Feedback",
+    "title": "Holding blood sugar between 4 and 8",
+    "intro": {
+     "ms": "Your blood sugar stays between about 4 and 8 mmol/L almost all the time, even after a big sugary drink. Insulin pulls sugar into your cells and tells your liver to stop making it. Glucagon does the opposite when sugar runs low. Try a glucose drink test, then break the system in different ways.",
+     "hs": "In a glucose tolerance test you drink 75 g of glucose and blood sugar is measured for two hours. In a healthy person it peaks at about 7–8 mmol/L and is back below 7.8 by two hours. In diabetes it stays high, either because the β-cells make too little insulin (type 1) or because the body responds poorly to insulin and the β-cells can’t make up for it (type 2).",
+     "college": "One model runs every test: an extended Bergman minimal model with gut absorption, incretins, β-cell secretion (from the β-cell section’s model), hepatic insulin extraction, remote insulin action, glucagon, hepatic glucose output, renal glucose spill above ~10 mmol/L and ketones, after a 24-hour run-in. Change insulin sensitivity and β-cell function, add injected insulin, or switch to the same glucose by vein (no incretins) or a hyperinsulinaemic–euglycaemic clamp.",
+     "phd": "Calibration: fasting glucose 4.9 mmol/L and insulin 8 µU/mL, OGTT glucose ~7.6 mmol/L at 30 min (peak ~7.8 at ~35 min), 2-h glucose 6.0, insulin peak ~90 µU/mL at ~45 min; clamp M ≈ 9 mg/kg/min at ~110 µU/mL. Insulin sensitivity also scales hepatic suppression (as SI^0.8). The incretin gain falls with β-cell function, a stand-in for the reduced incretin effect in type 2 diabetes. Ketoacid titrates bicarbonate 1.8:1 (acetoacetate and lactate unmeasured), and Winter’s formula sets PaCO₂."
+    },
+    "switchNote": {
+     "ms": "Insulin and glucagon work like a see-saw. When sugar is high, insulin goes up and glucagon goes down. When sugar is low, it flips. Insulin made inside the islet also helps switch glucagon off, which is why glucagon stays high after a meal when β-cells are gone.",
+     "college": "The α-cell is restrained by insulin, zinc and GABA from neighbouring β-cells and by somatostatin from δ-cells. Without β-cells (type 1 diabetes) glucagon is not suppressed after meals and paradoxically fails to rise in hypoglycaemia, because the fall in intra-islet insulin is a key signal that switches it on. The table compares this test with the WHO criteria."
+    },
+    "hint": {
+     "ms": "Choose a test and change the sliders to see how the pancreas copes."
+    }
+   },
+   "juice": {
+    "nav": "Pancreatic juice",
+    "kicker": "Digestion",
+    "title": "A litre of juice a day, made to order",
+    "intro": {
+     "ms": "When food arrives in your small intestine, the gut sends two messages to the pancreas. One says “send something to calm this acid down”, and the pancreas sends a watery juice full of bicarbonate, like a natural antacid. The other says “send enzymes”, and out come the enzymes that cut up fat, protein and starch.",
+     "hs": "Acid entering the duodenum releases the hormone secretin, which tells the duct cells to send water and bicarbonate. Fat and protein release CCK, which (with the vagus nerve) makes the acinar cells release enzymes. The bicarbonate raises the pH so the enzymes can work. In cystic fibrosis, a faulty CFTR channel stops the duct cells making watery juice, the ducts clog and the enzymes never reach the gut.",
+     "college": "A meal runs minute by minute: gastric emptying delivers acid and fat; secretin (threshold pH ~4.5) drives duct secretion through cAMP and CFTR, and CCK and vagal acetylcholine drive acinar enzyme release. Juice flow sets its bicarbonate concentration, the bicarbonate sets the duodenal pH, and the pH and lipase output set how much fat is digested. Change CFTR function, add enzyme capsules or start acute pancreatitis.",
+     "phd": "Duct HCO₃⁻ secretion uses basolateral NBCe1-B and CA II, with apical CFTR and SLC26A6 (in proximal ducts) secreting HCO₃⁻ up to ~140 mmol/L; WNK–SPAK signalling switches CFTR’s anion selectivity towards HCO₃⁻ at low luminal Cl⁻. In humans CCK acts mainly through vagal afferents and acetylcholine rather than on acinar CCK1 receptors. Fat malabsorption appears only below ~10% of normal lipase output (DiMagno et al. 1973)."
+    },
+    "flowNote": {
+     "ms": "The faster the juice flows, the more bicarbonate it carries.",
+     "college": "Na⁺ and K⁺ stay near plasma levels while HCO₃⁻ rises and Cl⁻ falls with flow: slow juice has time to swap its HCO₃⁻ back for Cl⁻ in the ducts. Without CFTR the curve flattens near plasma levels."
+    },
+    "hint": {
+     "ms": "Tap or hover over a part of the acinar or duct cell."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "Through the lens of every body system",
+    "intro": {
+     "ms": "The pancreas works with every system in your body. Here is how.",
+     "college": "How the pancreas serves, and depends on, each of the body’s systems."
+    }
+   }
+  },
+  "parts": {
+   "head": {
+    "name": "Head of the pancreas",
+    "kind": "Region",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "duodenum",
+     "cbd",
+     "uncinate"
+    ],
+    "ms": "The wide end of the pancreas, tucked into the C-shaped curve of the small intestine.",
+    "hs": "The head sits in the curve of the duodenum. The common bile duct runs through it on its way to the gut, so a swelling or a tumour here can block bile and make someone yellow (jaundiced).",
+    "college": "The head lies to the right of the superior mesenteric vessels, within the duodenal C-loop, and is supplied by the superior and inferior pancreaticoduodenal arcades (from the gastroduodenal artery and the SMA). Tumours of the head present with painless obstructive jaundice and a palpable gallbladder (Courvoisier’s sign).",
+    "phd": "About two-thirds of pancreatic ductal adenocarcinomas arise in the head. A pancreaticoduodenectomy (Whipple procedure) removes the head, duodenum, distal bile duct and gallbladder because they share a blood supply."
+   },
+   "uncinate": {
+    "name": "Uncinate process",
+    "kind": "Region",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "head",
+     "smv"
+    ],
+    "ms": "A small hook of pancreas that curls behind a big vein.",
+    "hs": "The uncinate process hooks from the lower head behind the superior mesenteric vein and artery.",
+    "college": "Derived from the ventral bud, it lies behind the superior mesenteric vessels. It is rich in PP cells, which make pancreatic polypeptide.",
+    "phd": "The ventral-bud-derived posterior head and uncinate process contain most PP cells and fewer glucagon cells than the dorsally derived tail, so islet composition differs along the gland."
+   },
+   "neck": {
+    "name": "Neck",
+    "kind": "Region",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "portalVein",
+     "head",
+     "body"
+    ],
+    "ms": "The thin part of the pancreas between the head and the body. A big vein runs just behind it.",
+    "hs": "Behind the neck, the splenic vein joins the superior mesenteric vein to form the portal vein, which carries blood from the gut and pancreas to the liver.",
+    "college": "The neck overlies the portal–splenic confluence, the landmark surgeons use to separate the head from the body. Hormones from the islets enter the portal circulation here.",
+    "phd": "The portal confluence is the key resectability landmark in pancreatic cancer: tumour contact with the SMV–portal vein or the SMA decides between upfront surgery, neoadjuvant therapy and unresectable disease."
+   },
+   "body": {
+    "name": "Body",
+    "kind": "Region",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "splenicArtery",
+     "splenicVein",
+     "tail"
+    ],
+    "ms": "The long middle part of the pancreas, lying across your spine behind the stomach.",
+    "hs": "The body crosses in front of the aorta and the spine. Because it lies against the spine, a blow to the upper belly (like a bicycle handlebar) can injure it.",
+    "college": "The body crosses the aorta and L1, with the splenic artery running tortuously along its upper border and the splenic vein in a groove behind it. Pain from the pancreas is felt in the upper abdomen and often goes through to the back.",
+    "phd": "Visceral pain from the pancreas travels with sympathetic afferents through the coeliac plexus (T5–T12), which is why coeliac plexus block can relieve pain in pancreatic cancer and chronic pancreatitis."
+   },
+   "tail": {
+    "name": "Tail",
+    "kind": "Region",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "spleen",
+     "islets",
+     "body"
+    ],
+    "ms": "The narrow end of the pancreas, which reaches all the way to your spleen. It has the most hormone-making islands.",
+    "hs": "The tail reaches the spleen. It contains more islets than the head, so removing the tail is more likely to cause diabetes.",
+    "college": "The tail lies in the splenorenal ligament near the splenic hilum. Islet density is highest here, with relatively more α-cells than in the head.",
+    "phd": "Distal pancreatectomy carries a higher risk of new-onset diabetes than pancreaticoduodenectomy, consistent with the tail’s higher islet density. Partial pancreatectomy studies show that β-cell mass in adult humans regenerates very little."
+   },
+   "mainDuct": {
+    "name": "Main pancreatic duct",
+    "kind": "Duct",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "oddi",
+     "accDuct",
+     "cbd"
+    ],
+    "ms": "The tube that runs the length of the pancreas and carries its juice to the small intestine.",
+    "hs": "The main pancreatic duct (the duct of Wirsung) collects juice from thousands of small ducts and joins the bile duct just before it opens into the duodenum.",
+    "college": "About 3 mm wide in the head, narrowing towards the tail. It joins the common bile duct at the hepatopancreatic ampulla of Vater and opens at the major duodenal papilla. A gallstone stuck at the shared opening can block both, a common cause of acute pancreatitis.",
+    "phd": "Duct pressure (~15–30 cmH₂O) normally exceeds bile duct pressure, preventing reflux. Obstruction raises intraductal pressure and acinar Ca²⁺, one of the triggers for intracellular trypsinogen activation (Opie’s common-channel and duct-obstruction hypotheses)."
+   },
+   "accDuct": {
+    "name": "Accessory pancreatic duct",
+    "kind": "Duct",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "mainDuct",
+     "duodenum"
+    ],
+    "ms": "A second, smaller tube that lets some juice out a little higher up in the gut.",
+    "hs": "The accessory duct (the duct of Santorini) drains part of the head into the duodenum through its own small opening, the minor papilla.",
+    "college": "It is the remnant of the dorsal-bud duct and opens at the minor papilla about 2 cm above the major papilla. In pancreas divisum the two ducts never fuse and most juice must use this small opening.",
+    "phd": "Pancreas divisum (7–10% of people) is usually harmless; whether it causes recurrent pancreatitis on its own is debated, and it may act mainly as a cofactor with CFTR or SPINK1 variants."
+   },
+   "cbd": {
+    "name": "Common bile duct",
+    "kind": "Duct",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "oddi",
+     "head"
+    ],
+    "link": {
+     "href": "liver.html",
+     "label": "The liver"
+    },
+    "ms": "The tube that brings bile from the liver and gallbladder. It runs through the pancreas to reach the gut.",
+    "hs": "Bile from the liver and gallbladder flows down the common bile duct, through the head of the pancreas, and meets the pancreatic duct. Bile and pancreatic juice enter the gut together.",
+    "college": "The distal common bile duct runs in a groove on, or through, the back of the pancreatic head. Swelling in pancreatitis or a tumour in the head compresses it and causes obstructive jaundice.",
+    "phd": "In ~70% of people the bile and pancreatic ducts share a common channel of a few millimetres; a long common channel (pancreaticobiliary maljunction) lets pancreatic juice reflux into the bile duct and predisposes to gallbladder cancer."
+   },
+   "oddi": {
+    "name": "Ampulla and sphincter of Oddi",
+    "kind": "Sphincter",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "mainDuct",
+     "cbd",
+     "duodenum"
+    ],
+    "ms": "A ring of muscle that opens to let juice and bile into the gut when you eat, and closes between meals.",
+    "hs": "The bile duct and pancreatic duct open together into the duodenum through a small bump (the major papilla). The sphincter of Oddi around it relaxes when CCK is released after a meal.",
+    "college": "The sphincter of Oddi has separate choledochal and pancreatic segments. CCK relaxes it (through inhibitory nitrergic and VIP neurons) while contracting the gallbladder, so bile and juice arrive with the meal. Opioids contract it.",
+    "phd": "Basal sphincter pressure is ~10–15 mmHg above duodenal pressure with phasic contractions ~3 per minute. Sphincter of Oddi dysfunction is now viewed sceptically after the EPISOD trial, in which sphincterotomy did not beat sham for pain without objective findings."
+   },
+   "duodenum": {
+    "name": "Duodenum",
+    "kind": "Organ",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "oddi",
+     "head"
+    ],
+    "link": {
+     "href": "gut.html",
+     "label": "The stomach & gut"
+    },
+    "ms": "The first part of the small intestine. It wraps around the head of the pancreas and receives its juice.",
+    "hs": "The duodenum is the first 25 cm of the small intestine. Acidic food arrives from the stomach and mixes with pancreatic juice and bile, which neutralise the acid and digest the food.",
+    "college": "Its S cells release secretin when the pH falls below ~4.5, and its I cells release CCK in response to fat and protein. Enteropeptidase on its brush border switches on trypsinogen, starting the enzyme cascade.",
+    "phd": "Duodenal pH after a meal fluctuates between ~2 and 7 as acid pulses are neutralised; luminal pH sensing involves acid-sensing ion channels, and secretin release is also triggered by bile acids and fatty acids."
+   },
+   "spleen": {
+    "name": "Spleen",
+    "kind": "Neighbour",
+    "systems": [
+     "immune",
+     "circulatory"
+    ],
+    "related": [
+     "tail",
+     "splenicVein"
+    ],
+    "ms": "An organ that filters the blood, right next to the tail of the pancreas.",
+    "hs": "The spleen sits at the tip of the pancreas’s tail. Its vein runs along the back of the pancreas, so pancreatitis can cause a clot in it.",
+    "college": "The splenic vein lies in a groove behind the pancreas, so inflammation can cause splenic vein thrombosis and isolated gastric varices (left-sided, or sinistral, portal hypertension).",
+    "phd": "Sinistral portal hypertension complicates up to ~20% of chronic pancreatitis cases with splenic vein thrombosis; splenectomy is curative when the isolated gastric varices bleed."
+   },
+   "splenicVein": {
+    "name": "Splenic vein",
+    "kind": "Vein",
+    "systems": [
+     "circulatory",
+     "endocrine"
+    ],
+    "related": [
+     "portalVein",
+     "spleen",
+     "body"
+    ],
+    "ms": "A vein that runs behind the pancreas and collects its blood, carrying the hormones towards the liver.",
+    "hs": "The splenic vein drains the spleen and the body and tail of the pancreas, and joins the superior mesenteric vein to form the portal vein.",
+    "college": "Blood from most islets (body and tail) leaves through small veins into the splenic vein, so insulin and glucagon go straight to the liver in the portal vein.",
+    "phd": "Insulin is secreted in pulses every ~5–10 minutes. The liver extracts more of each pulse than of a steady level, and loss of pulsatility in type 2 diabetes reduces hepatic insulin action."
+   },
+   "smv": {
+    "name": "Superior mesenteric vein",
+    "kind": "Vein",
+    "systems": [
+     "circulatory",
+     "digestive"
+    ],
+    "related": [
+     "portalVein",
+     "uncinate"
+    ],
+    "ms": "A big vein carrying blood full of digested food from your intestines up towards the liver.",
+    "hs": "The superior mesenteric vein drains the small intestine and joins the splenic vein behind the neck of the pancreas.",
+    "college": "It carries absorbed nutrients and gut hormones (GLP-1, GIP) and drains the head of the pancreas through the pancreaticoduodenal veins.",
+    "phd": "Most secreted GLP-1 is degraded by DPP-4 in the intestinal capillaries and the liver before reaching the systemic circulation, so it may act partly on vagal afferents near the gut rather than as a classical circulating hormone."
+   },
+   "portalVein": {
+    "name": "Portal vein",
+    "kind": "Vein",
+    "systems": [
+     "circulatory",
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "splenicVein",
+     "smv",
+     "neck"
+    ],
+    "link": {
+     "href": "liver.html",
+     "label": "The liver"
+    },
+    "ms": "The vein that carries blood from the gut and pancreas straight to the liver, so the liver gets the first dose of insulin.",
+    "hs": "Because the portal vein carries islet hormones to the liver first, the liver sees two to three times more insulin than the rest of the body. It removes about half the insulin on its first pass.",
+    "college": "Portal insulin is ~2–3× peripheral insulin, and the liver clears ~50% on first pass; C-peptide, secreted 1:1 with insulin, is not cleared by the liver and is used to measure secretion. Injected insulin reverses this gradient, leaving the liver under-insulinised relative to muscle.",
+    "phd": "Hepatic insulin clearance by CEACAM1-mediated endocytosis falls in insulin resistance and accounts for part of fasting hyperinsulinaemia. Hepatopreferential insulin analogues and intraperitoneal delivery aim to restore the portal–peripheral gradient."
+   },
+   "splenicArtery": {
+    "name": "Splenic artery",
+    "kind": "Artery",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "body",
+     "tail"
+    ],
+    "ms": "A wiggly artery along the top of the pancreas that brings it oxygen-rich blood.",
+    "hs": "The splenic artery comes from the coeliac trunk and runs along the upper edge of the pancreas to the spleen, sending branches into the body and tail.",
+    "college": "It supplies the body and tail through the dorsal, great and caudal pancreatic arteries. The head is supplied by the pancreaticoduodenal arcades. Inside the gland, arterioles feed the islets first, and islet capillaries then drain to the surrounding acini.",
+    "phd": "Pseudoaneurysm of the splenic artery is a dangerous late complication of pancreatitis, caused by enzymatic erosion of the vessel wall into a pseudocyst."
+   },
+   "islets": {
+    "name": "Islets of Langerhans",
+    "kind": "Endocrine tissue",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "betaCell",
+     "alphaCell",
+     "tail"
+    ],
+    "ms": "Tiny clumps of hormone-making cells, sprinkled through the pancreas like raisins in a bun. There are about a million of them.",
+    "hs": "The islets are only 1–2% of the pancreas. Each contains a few thousand cells, mostly β-cells (insulin) and α-cells (glucagon). They have a rich blood supply so their hormones reach the blood quickly.",
+    "college": "About one million islets, 50–300 µm across, make up 1–2% of pancreatic mass yet receive 5–15% of its blood flow through fenestrated capillaries. Insulin secretion is ~30–50 units a day, about half of it basal.",
+    "phd": "Human β-cell mass is ~0.5–1.5 g and is largely fixed after early childhood, with very slow turnover. In type 2 diabetes β-cell mass is reduced by ~25–50%, and loss of function and identity (dedifferentiation) matters as much as loss of cells."
+   },
+   "acinarCell": {
+    "name": "Acinar cell",
+    "kind": "Cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "zymogen",
+     "centroacinar",
+     "cckR"
+    ],
+    "ms": "The main worker of the pancreas. Each one makes a big batch of digestive enzymes and keeps them in little packets until a meal comes.",
+    "hs": "Acinar cells are arranged in grape-like clusters (acini). They make more protein per gram than almost any other cell in the body: enzymes for fat, protein and starch. They release them when CCK and the vagus nerve signal that food has arrived.",
+    "college": "Pyramidal cells with basal rough ER and apical zymogen granules. Stimulus–secretion coupling uses Ca²⁺ waves that start at the apical pole (driven by acetylcholine through M3 receptors and by CCK), triggering granule exocytosis into the acinar lumen.",
+    "phd": "Pathological sustained Ca²⁺ rises (from bile acids, alcohol metabolites or duct obstruction) activate calcineurin, impair autophagy and let cathepsin B convert trypsinogen to trypsin inside the cell, initiating pancreatitis (Petersen and colleagues)."
+   },
+   "zymogen": {
+    "name": "Zymogen granules",
+    "kind": "Organelle",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "acinarCell",
+     "trypsinogen"
+    ],
+    "ms": "Little packets of enzymes, packed in a switched-off form so they can’t digest the pancreas itself.",
+    "hs": "The protein-cutting enzymes are stored as inactive precursors (zymogens) such as trypsinogen. They only become active in the gut, which protects the pancreas from digesting itself.",
+    "college": "Granules hold trypsinogen, chymotrypsinogen, proelastase, procarboxypeptidases and prophospholipase A₂ as inactive zymogens, plus active amylase and lipase and the trypsin inhibitor SPINK1. A cell may hold thousands of granules.",
+    "phd": "Zymogen granule formation involves condensation in the trans-Golgi with sulfated glycoproteins (GP2); the granule pH is mildly acidic, which keeps trypsinogen auto-activation slow."
+   },
+   "centroacinar": {
+    "name": "Centroacinar cell",
+    "kind": "Cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "intercalated",
+     "acinarCell"
+    ],
+    "ms": "Small cells at the very start of the tube that drains each cluster of enzyme cells.",
+    "hs": "Centroacinar cells sit in the middle of each acinus and begin the duct. Like duct cells, they add water and bicarbonate.",
+    "college": "They are the first duct cells, continuous with the intercalated duct, and carry CFTR and carbonic anhydrase. They wash the enzymes out of the acinus with a bicarbonate-rich fluid.",
+    "phd": "Centroacinar and terminal duct cells show progenitor features (high ALDH1 activity, Notch signalling) and have been proposed as a source of new β-cells after injury, though lineage tracing in adult mice mostly argues against duct-to-β conversion."
+   },
+   "intercalated": {
+    "name": "Intercalated duct",
+    "kind": "Duct",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "centroacinar",
+     "ductCell"
+    ],
+    "ms": "The tiny first tube that collects juice from a cluster of enzyme cells.",
+    "hs": "Juice flows from each acinus into an intercalated duct, then into bigger ducts that join to form the main pancreatic duct.",
+    "college": "Intercalated and intralobular ducts secrete most of the bicarbonate; flow converges through interlobular ducts to the main duct.",
+    "phd": "Proximal ducts express SLC26A6 and CFTR; distal ducts reabsorb Cl⁻ less, and the luminal Cl⁻ fall along the tree switches CFTR towards HCO₃⁻ conduction."
+   },
+   "alphaCell": {
+    "name": "α-cell (alpha cell)",
+    "kind": "Islet cell",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "betaCell",
+     "deltaCell",
+     "isletCap"
+    ],
+    "ms": "Makes glucagon, the hormone that tells the liver to put sugar into the blood when it gets low.",
+    "hs": "α-cells release glucagon when blood glucose falls, between meals and overnight, and during exercise. Glucagon makes the liver break down glycogen and make new glucose.",
+    "college": "About 30–40% of human islet cells. Glucagon secretion rises when glucose falls and with amino acids and sympathetic input; it is restrained by insulin, zinc and GABA from β-cells and by somatostatin. Glucagon also drives hepatic amino-acid breakdown.",
+    "phd": "α-cells express K_ATP channels and fire action potentials at low glucose; how glucose suppresses them (intrinsic K_ATP-dependent mechanisms versus paracrine signals) is still debated. The liver–α-cell axis links glucagon to amino acids: blocking glucagon receptors raises amino acids and causes α-cell hyperplasia."
+   },
+   "betaCell": {
+    "name": "β-cell (beta cell)",
+    "kind": "Islet cell",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "alphaCell",
+     "isletCap",
+     "granule"
+    ],
+    "ms": "Makes insulin, the hormone that helps sugar get out of the blood and into your cells. This is the cell that is lost in type 1 diabetes.",
+    "hs": "β-cells make up more than half of each islet. They sense blood glucose and release insulin when it rises. In type 1 diabetes the immune system destroys them; in type 2 diabetes they become worn out and fewer.",
+    "college": "About 50–60% of human islet cells. Each holds ~10,000 insulin granules. Insulin is made as proinsulin and cut into insulin and C-peptide; amylin is released with it. The β-cell section follows its stimulus–secretion coupling.",
+    "phd": "In type 1 diabetes, autoreactive CD8⁺ T cells against preproinsulin, GAD65, IA-2 and ZnT8 destroy β-cells; residual β-cells and C-peptide often persist for decades. In type 2 diabetes, islet amyloid (from amylin), ER stress and dedifferentiation contribute to failure."
+   },
+   "deltaCell": {
+    "name": "δ-cell (delta cell)",
+    "kind": "Islet cell",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "alphaCell",
+     "betaCell"
+    ],
+    "ms": "Makes somatostatin, a hormone that tells the other islet cells to calm down.",
+    "hs": "δ-cells release somatostatin, which acts locally to dampen both insulin and glucagon release.",
+    "college": "About 10% of islet cells. Somatostatin-14 acts on SSTR2 (α-cells) and SSTR5 (β-cells) as a paracrine brake. δ-cells have long processes (filopodia) reaching many neighbours.",
+    "phd": "Urocortin 3 from β-cells drives δ-cell somatostatin release in a negative-feedback loop that sets the glucose set point. Somatostatin analogues (octreotide) suppress insulin and are used for some hypoglycaemic disorders."
+   },
+   "ppCell": {
+    "name": "PP cell",
+    "kind": "Islet cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "deltaCell",
+     "uncinate"
+    ],
+    "ms": "A rare islet cell that makes pancreatic polypeptide, a hormone involved in feeling full.",
+    "hs": "PP cells release pancreatic polypeptide after meals. It slows gut activity and helps you feel full.",
+    "college": "Under 5% of islet cells, concentrated in the posterior head and uncinate process. Pancreatic polypeptide release is almost entirely under vagal control, so it is used as a test of vagal integrity.",
+    "phd": "PP acts on Y4 receptors in the area postrema and the vagal complex to reduce food intake. A fifth islet cell type, the ε-cell, makes ghrelin and is most abundant in the fetal pancreas."
+   },
+   "isletCap": {
+    "name": "Islet capillaries",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory",
+     "endocrine"
+    ],
+    "related": [
+     "betaCell",
+     "alphaCell"
+    ],
+    "ms": "Tiny leaky blood vessels running through the islet that carry its hormones away.",
+    "hs": "Each islet is packed with capillaries. Their thin, leaky walls let hormones pass straight into the blood.",
+    "college": "Fenestrated capillaries give each endocrine cell direct contact with blood. Islet blood flow per gram is ~10× that of the exocrine tissue and rises with glucose.",
+    "phd": "In human islets the cells are arranged around folded vessels in trilaminar plates, so most α-, β- and δ-cells face both a capillary and each other, allowing paracrine signalling independent of flow direction."
+   },
+   "glut": {
+    "name": "Glucose transporter (GLUT1/GLUT2)",
+    "kind": "Transporter",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "gk"
+    ],
+    "ms": "A doorway that lets sugar into the β-cell, so the cell can measure how much sugar is in the blood.",
+    "hs": "Glucose moves into the β-cell by facilitated diffusion through GLUT transporters, so the sugar level inside quickly matches the level in the blood.",
+    "college": "Human β-cells rely mainly on GLUT1 (and GLUT3), rodent β-cells on GLUT2. Transport is fast and not rate-limiting, so the inside glucose concentration tracks the blood.",
+    "phd": "Human GLUT2 (SLC2A2) loss-of-function causes Fanconi–Bickel syndrome, which affects the liver and kidney far more than the β-cell, consistent with GLUT1 dominance in human islets (De Vos et al. 1995)."
+   },
+   "gk": {
+    "name": "Glucokinase",
+    "kind": "Enzyme",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "glut",
+     "mito"
+    ],
+    "ms": "The enzyme that acts as the β-cell’s sugar sensor: the more sugar, the faster it works.",
+    "hs": "Glucokinase is the first step in using glucose. Unlike other versions of the enzyme, it speeds up across the normal range of blood sugar, so it acts as the β-cell’s glucose meter.",
+    "college": "Hexokinase IV with S0.5 ≈ 8 mmol/L, a Hill coefficient of ~1.7 and no inhibition by its product, so flux through glycolysis rises steeply over 4–10 mmol/L. It sets the threshold for insulin secretion.",
+    "phd": "Heterozygous inactivating GCK mutations cause GCK-MODY (stable fasting glucose ~5.5–8 mmol/L that needs no treatment); activating mutations cause congenital hyperinsulinism. Glucokinase activators were tested as diabetes drugs."
+   },
+   "mito": {
+    "name": "Mitochondria",
+    "kind": "Organelle",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "gk",
+     "katp"
+    ],
+    "ms": "The cell’s power plants. They burn the sugar and make ATP, the cell’s energy currency.",
+    "hs": "In the mitochondria, glucose-derived fuel is burned to make ATP. The more glucose comes in, the more ATP the β-cell makes and the less ADP it has.",
+    "college": "β-cells have low lactate dehydrogenase, so almost all pyruvate enters the mitochondria and is oxidised; the ATP/ADP ratio therefore tracks glucose. Metabolites leaving the mitochondria (the amplifying signals) also boost exocytosis.",
+    "phd": "‘Disallowed genes’ (LDHA, the monocarboxylate transporter MCT1) are silenced in β-cells to keep coupling tight; MCT1 expression causes exercise-induced hyperinsulinism, because lactate and pyruvate then trigger insulin release."
+   },
+   "katp": {
+    "name": "K_ATP channel",
+    "kind": "Ion channel",
+    "systems": [
+     "endocrine",
+     "nervous"
+    ],
+    "related": [
+     "mito",
+     "vgcc"
+    ],
+    "ms": "A tiny gate that lets potassium leak out. Extra ATP closes it, and that is what switches the β-cell on. Some diabetes pills close it too.",
+    "hs": "At low glucose, K_ATP channels are open and potassium leaking out keeps the cell’s inside negative. When ATP rises, the channels close, potassium stays in, and the membrane depolarises. Sulfonylurea drugs close these channels directly, even at low glucose.",
+    "college": "An octamer of four Kir6.2 pores and four SUR1 subunits. ATP binding to Kir6.2 closes it; MgADP acting on SUR1 opens it. Sulfonylureas (gliclazide, glibenclamide) bind SUR1 and close it; diazoxide opens it.",
+    "phd": "Activating KCNJ11 or ABCC8 mutations cause permanent neonatal diabetes, and most patients switch from insulin to high-dose sulfonylureas with better control (Pearson et al. 2006). Loss-of-function mutations cause diazoxide-resistant congenital hyperinsulinism."
+   },
+   "vgcc": {
+    "name": "Voltage-gated Ca²⁺ channel",
+    "kind": "Ion channel",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "katp",
+     "granule"
+    ],
+    "ms": "A gate that opens when the cell gets an electrical charge, letting calcium flood in.",
+    "hs": "When the membrane depolarises, voltage-gated calcium channels open. Calcium rushes in and is the direct trigger for insulin release.",
+    "college": "Mainly L-type (CaV1.2, CaV1.3) and P/Q-type (CaV2.1) channels in human β-cells, which also use voltage-gated Na⁺ channels for their action potentials. The cell fires in bursts whose length grows with glucose, so the average Ca²⁺ rises smoothly.",
+    "phd": "Channels sit close to docked granules in nanodomains, so exocytosis needs local Ca²⁺ of ~10 µM while the cytosol averages 0.2–0.6 µM. Islets are electrically coupled by connexin-36 gap junctions, which synchronise bursts and sharpen the dose–response."
+   },
+   "granule": {
+    "name": "Insulin granules",
+    "kind": "Organelle",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "vgcc",
+     "glp1r"
+    ],
+    "ms": "Tiny packets of insulin waiting at the edge of the cell. Calcium makes them pop open and release insulin into the blood.",
+    "hs": "A few granules wait right next to the membrane, ready to go. They are released in the first few minutes (the first phase). After that, new granules have to move up from deeper in the cell, which gives a slower, steady second phase.",
+    "college": "Of ~10,000 granules, only ~1% form the readily releasable pool docked at the membrane. Its rapid release makes the first phase (~5–10 min); refilling from the reserve pool, driven by the amplifying pathway, sets the second phase. Each granule holds insulin crystallised with zinc.",
+    "phd": "First-phase loss is among the earliest defects in impaired glucose tolerance and type 2 diabetes. Exocytosis uses SNAREs (syntaxin-1A, SNAP-25, VAMP2) and the Ca²⁺ sensors synaptotagmin-7 and -9; granule age and cytoskeletal (actin) remodelling also gate supply."
+   },
+   "glp1r": {
+    "name": "GLP-1 receptor and cAMP",
+    "kind": "Receptor",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "granule",
+     "katp"
+    ],
+    "ms": "A receiver for a gut hormone called GLP-1. When food is in the gut, GLP-1 tells the β-cell to release more insulin, but only if sugar is high.",
+    "hs": "After a meal the gut releases GLP-1 and GIP (incretins). They bind receptors on the β-cell and raise cAMP, which boosts insulin release. They only work when glucose is already raised, so GLP-1 drugs rarely cause low blood sugar.",
+    "college": "A Gs-coupled receptor: cAMP activates PKA and Epac2, which prime granules and enlarge the readily releasable pool. It amplifies glucose-triggered secretion but cannot trigger it, because the Ca²⁺ signal still needs K_ATP closure. GLP-1 also suppresses glucagon and slows gastric emptying.",
+    "phd": "Native GLP-1 lasts ~2 minutes (DPP-4). Agonists (semaglutide, liraglutide) and the dual GIP/GLP-1 agonist tirzepatide resist DPP-4; much of their weight effect is central. Biased agonism favouring cAMP over β-arrestin may prolong β-cell signalling."
+   },
+   "cftr": {
+    "name": "CFTR channel",
+    "kind": "Ion channel",
+    "systems": [
+     "digestive",
+     "respiratory"
+    ],
+    "related": [
+     "ae",
+     "secretinR",
+     "mucusPlug"
+    ],
+    "link": {
+     "href": "lungs.html",
+     "label": "The lungs"
+    },
+    "ms": "A gate that lets chloride (a part of salt) out of the duct cell. Water follows. When it is broken, as in cystic fibrosis, the juice becomes thick and sticky.",
+    "hs": "CFTR is a chloride channel opened by secretin’s signal. Chloride and bicarbonate leave the cell through it, and water follows by osmosis. In cystic fibrosis CFTR doesn’t work, so too little water and bicarbonate are made, and the thick juice blocks the ducts.",
+    "college": "An ATP-gated anion channel opened by PKA phosphorylation (secretin → cAMP). It secretes Cl⁻ that the SLC26A6 exchanger swaps back for HCO₃⁻, and conducts HCO₃⁻ itself. About 85% of people with cystic fibrosis are pancreatic insufficient, most of them from birth or within the first year.",
+    "phd": "CFTR modulators (elexacaftor–tezacaftor–ivacaftor) restore enough function in F508del carriers that some young children regain exocrine function and faecal elastase rises. Pancreatic phenotype tracks residual CFTR function more closely than lung disease does."
+   },
+   "ae": {
+    "name": "Cl⁻/HCO₃⁻ exchanger (SLC26A6)",
+    "kind": "Transporter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "cftr",
+     "carbAnh"
+    ],
+    "ms": "A swapping machine that trades chloride back into the cell for bicarbonate, the pancreas’s natural antacid.",
+    "hs": "This exchanger takes chloride back in from the duct and pushes bicarbonate out. Together with CFTR it fills the juice with bicarbonate.",
+    "college": "SLC26A6 swaps 1 Cl⁻ for 2 HCO₃⁻ at the apical membrane, recycling the Cl⁻ that leaves through CFTR. It works best in proximal ducts, where luminal Cl⁻ is still high.",
+    "phd": "CFTR and SLC26 exchangers bind each other through their STAS and R domains, which mutually activates them; WNK1/OSR1 signalling at low luminal Cl⁻ increases CFTR’s HCO₃⁻ permeability so the distal duct can reach ~140 mmol/L."
+   },
+   "carbAnh": {
+    "name": "Carbonic anhydrase and NBC",
+    "kind": "Enzyme and transporter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "ae",
+     "ductCell"
+    ],
+    "ms": "The duct cell makes bicarbonate from carbon dioxide and water, and also pulls it in from the blood.",
+    "hs": "Carbonic anhydrase turns CO₂ and water into bicarbonate and H⁺. The H⁺ is sent back to the blood, and the bicarbonate goes into the juice. A co-transporter (NBC) also brings bicarbonate in from the blood with sodium.",
+    "college": "Basolateral NBCe1-B imports Na⁺ with 2 HCO₃⁻; carbonic anhydrase II makes more inside; H⁺ leaves basolaterally through NHE1 and H⁺-ATPase. For every HCO₃⁻ sent to the gut, H⁺ goes to the blood: the ‘acid tide’ after a meal, mirroring the stomach’s alkaline tide.",
+    "phd": "IRBIT releases NBCe1-B and CFTR from autoinhibition when IP₃ receptors are activated, coupling Ca²⁺ (vagal) and cAMP (secretin) signalling for synergistic HCO₃⁻ secretion."
+   },
+   "secretinR": {
+    "name": "Secretin receptor",
+    "kind": "Receptor",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "cftr",
+     "ductCell"
+    ],
+    "ms": "A receiver on the duct cell for secretin, the gut hormone that says “send bicarbonate”.",
+    "hs": "When acid reaches the duodenum, S cells release secretin into the blood. Secretin binds to receptors on duct cells and turns on bicarbonate secretion.",
+    "college": "A Gs-coupled receptor (class B, like the GLP-1 receptor): cAMP and PKA open CFTR. Secretin release begins when duodenal pH falls below ~4.5, a negative-feedback loop that holds the pH up.",
+    "phd": "Secretin was the first hormone ever described (Bayliss and Starling 1902). Secretin-stimulated MRCP and the secretin test of duct HCO₃⁻ output are used to assess chronic pancreatitis."
+   },
+   "cckR": {
+    "name": "CCK and acetylcholine receptors",
+    "kind": "Receptor",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "acinarCell",
+     "zymogen"
+    ],
+    "ms": "Receivers on the enzyme cell for signals that say “food is here, send enzymes”.",
+    "hs": "Fat and protein in the duodenum release CCK. CCK and the vagus nerve (through acetylcholine) tell acinar cells to release their enzymes, and CCK also squeezes the gallbladder.",
+    "college": "Acetylcholine acts on M3 receptors and CCK on CCK1 receptors, both through Gq, IP₃ and Ca²⁺. Enzyme output follows mostly CCK and the vagus, while water and HCO₃⁻ follow mostly secretin; each potentiates the other.",
+    "phd": "Human acinar cells express few functional CCK1 receptors, so in humans physiological CCK probably acts mainly through vagal afferents and a vago-vagal reflex; atropine blocks much of the enzyme response to physiological CCK levels (Ji et al. 2001)."
+   },
+   "ductCell": {
+    "name": "Duct cell",
+    "kind": "Cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "cftr",
+     "ae",
+     "carbAnh"
+    ],
+    "ms": "Cells lining the tubes of the pancreas. They add a watery, alkaline fluid that washes the enzymes out to the gut.",
+    "hs": "Duct cells make most of the water and almost all of the bicarbonate in pancreatic juice. Bicarbonate neutralises stomach acid so pancreatic enzymes can work in the duodenum.",
+    "college": "Duct cells are only ~5% of the gland but produce most of its ~1–1.5 L/day of fluid. Water follows through aquaporins (AQP1) and Na⁺ moves between the cells, so the juice stays isotonic.",
+    "phd": "Duct cell dysfunction precedes acinar loss in cystic fibrosis: protein hyperconcentration in a low-volume, acidic juice precipitates in the ductules, causing obstruction, acinar atrophy and fibrosis that start in utero."
+   },
+   "mucusPlug": {
+    "name": "Protein plugs (cystic fibrosis)",
+    "kind": "Disease",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "cftr",
+     "ductCell"
+    ],
+    "ms": "Without enough water, the juice turns thick and sticky and plugs the tubes, like toothpaste dried in the tube.",
+    "hs": "In cystic fibrosis the enzymes are still made, but the juice is too thick to flow. It blocks the small ducts, and the trapped enzymes damage the pancreas, which slowly turns to scar and fat. That is how the disease got its name: cysts and fibrosis of the pancreas.",
+    "college": "Precipitated protein in acidic, low-volume juice obstructs ductules; acinar cells atrophy and are replaced by fibrosis and fat. Raised immunoreactive trypsinogen in newborn blood reflects this damage and is the basis of CF newborn screening.",
+    "phd": "Pancreatic-sufficient CF patients (milder alleles with residual function) are at higher risk of recurrent acute pancreatitis than insufficient ones, because they keep enough acinar tissue to become inflamed."
+   },
+   "trypsinogen": {
+    "name": "Trypsinogen and trypsin",
+    "kind": "Enzyme",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "zymogen",
+     "duodenum"
+    ],
+    "ms": "A protein-cutting enzyme stored in an off state. It is switched on only in the gut, and then switches on the other enzymes.",
+    "hs": "Enteropeptidase, made by the duodenum, snips trypsinogen into active trypsin. Trypsin then activates all the other protein-cutting enzymes, like the first domino in a row.",
+    "college": "Enteropeptidase cleaves the trypsinogen activation peptide; trypsin activates chymotrypsinogen, proelastase, procarboxypeptidases and prophospholipase A₂. SPINK1 inside the pancreas inhibits any trypsin activated by mistake.",
+    "phd": "Gain-of-function PRSS1 mutations (R122H prevents trypsin autolysis) cause hereditary pancreatitis; loss-of-function SPINK1, CTRC (chymotrypsin C, which degrades trypsinogen) and CFTR variants raise risk. Trypsin activation peptide in urine marks severity."
+   }
+  },
+  "cells": [
+   {
+    "id": "betaCell",
+    "color": "--ins",
+    "pct": "50–60%",
+    "name": "β-cells: insulin",
+    "ms": "Release insulin when sugar is high. Also release amylin.",
+    "college": "Insulin, C-peptide and amylin; glucose-sensing through glucokinase and K_ATP."
+   },
+   {
+    "id": "alphaCell",
+    "color": "--gcg",
+    "pct": "30–40%",
+    "name": "α-cells: glucagon",
+    "ms": "Release glucagon when sugar is low.",
+    "college": "Glucagon (and GLP-1 when stressed); stimulated by low glucose, amino acids and adrenaline."
+   },
+   {
+    "id": "deltaCell",
+    "color": "--som",
+    "pct": "~10%",
+    "name": "δ-cells: somatostatin",
+    "ms": "Release somatostatin, which calms the other cells.",
+    "college": "Somatostatin-14, a paracrine brake on α- and β-cells."
+   },
+   {
+    "id": "ppCell",
+    "color": "--pp",
+    "pct": "<5%",
+    "name": "PP cells: pancreatic polypeptide",
+    "ms": "Release a hormone that helps you feel full.",
+    "college": "Pancreatic polypeptide, vagally controlled; mostly in the posterior head."
+   }
+  ],
+  "cascade": [
+   {
+    "name": "Trypsinogen → trypsin",
+    "ms": "Switched on in the gut by enteropeptidase, made by the duodenum.",
+    "college": "Enteropeptidase on the duodenal brush border removes the activation peptide."
+   },
+   {
+    "name": "Trypsin → the other proteases",
+    "ms": "Trypsin then switches on the other protein-cutters.",
+    "college": "Chymotrypsinogen, proelastase, procarboxypeptidases A and B, prophospholipase A₂ and procolipase."
+   },
+   {
+    "name": "Amylase and lipase",
+    "ms": "These two are released already switched on: they don’t digest the gland’s own cells.",
+    "college": "Secreted active; lipase needs colipase and bile salts, and is destroyed below pH ~4."
+   },
+   {
+    "name": "SPINK1, the safety catch",
+    "ms": "A blocker inside the pancreas that stops any trypsin switched on by mistake.",
+    "college": "Serine protease inhibitor Kazal type 1 inhibits ~20% of potential trypsin activity; CTRC and trypsin’s own autolysis clear the rest."
+   },
+   {
+    "id": "panc",
+    "name": "Pancreatitis: switched on too early",
+    "ms": "If trypsin switches on inside the pancreas, it starts digesting the pancreas itself.",
+    "college": "Intra-acinar trypsinogen activation by cathepsin B overwhelms SPINK1; autodigestion, inflammation and SIRS follow."
+   }
+  ],
+  "dx": {
+   "head": [
+    "Measure",
+    "Normal",
+    "Prediabetes",
+    "Diabetes",
+    "This test"
+   ],
+   "rows": [
+    [
+     "Fasting glucose",
+     "< 6.1",
+     "6.1–6.9 (impaired fasting)",
+     "≥ 7.0"
+    ],
+    [
+     "2 h after 75 g",
+     "< 7.8",
+     "7.8–11.0 (impaired tolerance)",
+     "≥ 11.1"
+    ],
+    [
+     "HOMA-IR",
+     "~1–2",
+     "rises with resistance",
+     "often > 3"
+    ]
+   ]
+  },
+  "verdicts": {
+   "normal": {
+    "name": "Normal glucose tolerance",
+    "ms": "Blood sugar rose and came back down in time.",
+    "college": "Fasting < 6.1 and 2-h < 7.8 mmol/L (WHO)."
+   },
+   "ifg": {
+    "name": "Impaired fasting glucose",
+    "ms": "Blood sugar is a bit high even before the drink: a warning sign.",
+    "college": "Fasting 6.1–6.9 mmol/L: prediabetes, mostly hepatic insulin resistance."
+   },
+   "igt": {
+    "name": "Impaired glucose tolerance",
+    "ms": "Blood sugar stayed too high for too long after the drink: a warning sign of diabetes.",
+    "college": "2-h glucose 7.8–11.0 mmol/L: prediabetes, with muscle insulin resistance and a lost first phase."
+   },
+   "diabetes": {
+    "name": "Diabetes",
+    "ms": "Blood sugar is too high: the pancreas can’t keep up.",
+    "college": "Fasting ≥ 7.0 or 2-h ≥ 11.1 mmol/L (WHO)."
+   },
+   "dka": {
+    "name": "Diabetic ketoacidosis",
+    "ms": "With no insulin, the body burns fat so fast that acids build up in the blood. This is an emergency.",
+    "college": "Glucose > 11, ketones ≥ 3 mmol/L and bicarbonate < 15 mmol/L or pH < 7.3: fluids, insulin and potassium."
+   },
+   "hypo": {
+    "name": "Hypoglycaemia",
+    "ms": "Blood sugar fell too low: shaky, sweaty and confused. Eat or drink some sugar.",
+    "college": "Glucose < 3.9 mmol/L (< 3.0 is level 2). Treat with 15–20 g fast-acting carbohydrate."
+   },
+   "clamp": {
+    "name": "Insulin clamp",
+    "ms": "Insulin is held high and sugar is dripped in to stop blood sugar falling. The more sugar needed, the better insulin works.",
+    "college": "Glucose infusion rate at steady state (M) measures whole-body insulin sensitivity."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "The pancreas sends its hormones into the blood, and the blood carries them to the liver first. Too much sugar in the blood for years damages blood vessels.",
+    "hs": "Islet hormones drain into the portal vein, so the liver gets the first and biggest dose. Long-term high blood glucose damages small vessels (in the eyes, kidneys and nerves) and large ones, so diabetes doubles the risk of heart attack and stroke.",
+    "college": "Islets get 5–15% of pancreatic blood flow. Insulin is a vasodilator (endothelial NO) and its loss of action in insulin resistance contributes to hypertension. Diabetes causes microvascular disease through glycation (AGEs), the polyol pathway and PKC activation, and accelerates atherosclerosis.",
+    "phd": "In DKA, osmotic diuresis causes 5–8 L of water loss and hypovolaemia. Severe acute pancreatitis causes capillary leak and SIRS, with third-space fluid loss that can lead to shock and acute kidney injury; early goal-directed (moderate) fluid resuscitation is the mainstay."
+   },
+   "nervous": {
+    "ms": "Your brain runs on sugar, so the pancreas’s job of keeping blood sugar steady protects your brain. Nerves also tell the pancreas what to do.",
+    "hs": "The vagus nerve tells the pancreas to release insulin and enzymes when you see or smell food (the cephalic phase). During stress or exercise, sympathetic nerves cut insulin and raise glucagon. Low blood sugar quickly affects the brain: shakiness, confusion and, if severe, seizures.",
+    "college": "Parasympathetic (vagal, ACh) input stimulates insulin, glucagon and enzyme secretion; sympathetic input (α2-adrenergic) inhibits insulin and (β-adrenergic) raises glucagon. Hypoglycaemia triggers autonomic symptoms at ~3.0–3.5 mmol/L and neuroglycopenia below ~2.8. Long-term hyperglycaemia causes peripheral and autonomic neuropathy.",
+    "phd": "Hypothalamic and portal-vein glucose sensors drive counter-regulation; recurrent hypoglycaemia lowers the glycaemic threshold for the autonomic response (hypoglycaemia-associated autonomic failure), causing impaired awareness, which can be partly reversed by strict hypoglycaemia avoidance for 2–3 weeks."
+   },
+   "endocrine": {
+    "ms": "The islets are part of the endocrine system. Their hormones, insulin and glucagon, decide whether your body stores fuel or uses it.",
+    "hs": "Insulin is the body’s main ‘store fuel’ hormone; glucagon, adrenaline, cortisol and growth hormone all push the other way. The gut hormones GLP-1 and GIP tell the pancreas that food is coming.",
+    "college": "Insulin acts through its receptor tyrosine kinase, IRS proteins, PI3K and Akt to drive GLUT4 translocation, glycogen and lipid synthesis and protein synthesis, and to suppress lipolysis and gluconeogenesis. Glucagon acts on the liver through Gs and cAMP. Counter-regulatory hormones (cortisol, growth hormone, adrenaline) cause insulin resistance.",
+    "phd": "Endocrine diseases elsewhere cause secondary diabetes: Cushing’s syndrome, acromegaly, phaeochromocytoma and glucagonoma. Pancreatic neuroendocrine tumours include insulinomas (Whipple’s triad: hypoglycaemic symptoms, glucose < 3.0 mmol/L and relief with glucose), gastrinomas and VIPomas."
+   },
+   "respiratory": {
+    "ms": "In a diabetes emergency the blood turns acidic, and you breathe deep and fast to blow out the acid. The same broken gene that clogs the pancreas in cystic fibrosis clogs the lungs.",
+    "hs": "In DKA the acid in the blood makes you breathe deeply and quickly (Kussmaul breathing) to blow off CO₂, and the breath smells of acetone. In cystic fibrosis, sticky mucus blocks both the pancreatic ducts and the airways.",
+    "college": "Metabolic acidosis from ketoacids triggers respiratory compensation (Winter’s formula: PaCO₂ ≈ 1.5 × HCO₃⁻ + 8 ± 2). CFTR loss dehydrates airway surface liquid, impairing mucociliary clearance. Severe acute pancreatitis is a classic cause of ARDS.",
+    "phd": "In pancreatitis-associated lung injury, circulating phospholipase A₂ degrades surfactant and neutrophil activation drives ARDS. Inhaled insulin was briefly marketed (Exubera), and insulin has also been delivered by the lung in later formulations (Afrezza)."
+   },
+   "digestive": {
+    "ms": "The pancreas makes the strongest digestive juice in the body. Without it, fat and protein pass through undigested.",
+    "hs": "Pancreatic juice contains enzymes for all three main foods: amylase for starch, lipase for fat and proteases for protein. Bicarbonate neutralises stomach acid. If the pancreas fails (cystic fibrosis, chronic pancreatitis), stools become pale, greasy and smelly (steatorrhoea), and enzyme capsules taken with meals help.",
+    "college": "About 1–1.5 L/day of juice with HCO₃⁻ up to 140 mmol/L. Cephalic (~20–25%), gastric (~10%) and intestinal (~70%) phases. Exocrine insufficiency appears when lipase output falls below ~10% of normal, and is diagnosed by low faecal elastase (< 200 µg/g). Fat-soluble vitamins (A, D, E, K) are lost with the fat.",
+    "phd": "Lipase is irreversibly inactivated below pH 4 and bile acids precipitate below ~pH 5, so acidic duodenal contents (CF, gastrinoma) worsen fat malabsorption; PPIs can improve the response to enteric-coated enzyme capsules, whose coating dissolves only above pH ~5.5."
+   },
+   "urinary": {
+    "ms": "When blood sugar is very high, sugar spills into the urine and pulls water with it, so you pee a lot and get very thirsty.",
+    "hs": "The kidneys can only take back so much glucose. Above about 10 mmol/L in the blood, glucose spills into the urine and drags water with it (polyuria), causing thirst. Diabetes over many years is the commonest cause of kidney failure.",
+    "college": "The renal threshold (~10 mmol/L) is where filtered glucose exceeds SGLT2/SGLT1 reabsorption (Tm ~375 mg/min). Glycosuria causes osmotic diuresis, sodium and potassium loss. Diabetic kidney disease starts with hyperfiltration and albuminuria. SGLT2 inhibitors lower glucose by lowering the threshold.",
+    "phd": "SGLT2 inhibitors protect the kidney partly by restoring tubuloglomerular feedback (more Na⁺ reaching the macula densa constricts the afferent arteriole), lowering intraglomerular pressure. They can cause euglycaemic DKA, with ketoacidosis at near-normal glucose."
+   },
+   "immune": {
+    "ms": "In type 1 diabetes, the body’s own defence cells attack the β-cells by mistake.",
+    "hs": "Type 1 diabetes is an autoimmune disease: T cells destroy the β-cells. Antibodies against islet proteins can appear years before symptoms. In pancreatitis, the immune system’s response to the injured gland can spread inflammation through the whole body.",
+    "college": "Islet autoantibodies (GAD65, IA-2, ZnT8, insulin) predict type 1 diabetes; two or more mean an eventual lifetime risk near 100%. Insulitis (lymphocytes around and in islets) is patchy. Acute pancreatitis triggers a cytokine storm (IL-1, IL-6, TNF) that can cause SIRS and organ failure.",
+    "phd": "Teplizumab (anti-CD3) delays the onset of clinical type 1 diabetes by ~2–3 years in high-risk relatives (Herold et al. 2019). Immune checkpoint inhibitors (anti-PD-1) can cause a fulminant autoimmune diabetes."
+   },
+   "musculoskeletal": {
+    "ms": "Insulin helps your muscles take in sugar after meals. When you exercise, muscles can take in sugar even without insulin.",
+    "hs": "Muscle takes up most of the glucose after a meal, under the control of insulin. During exercise, contraction itself moves glucose transporters to the surface, so muscles can take up glucose without insulin. Diabetes can weaken bones and slow healing.",
+    "college": "Skeletal muscle accounts for ~80% of insulin-stimulated glucose disposal in a clamp, so muscle insulin resistance dominates type 2 diabetes. Contraction recruits GLUT4 through AMPK and Ca²⁺ independently of insulin. Insulin is anabolic for muscle protein; its absence in type 1 diabetes causes weight and muscle loss.",
+    "phd": "Type 1 diabetes lowers bone density and type 2 diabetes raises fracture risk despite normal or high density, through AGE cross-links in collagen and low bone turnover. Insulin and amylin signalling in osteoblasts link the pancreas and bone."
+   },
+   "integumentary": {
+    "ms": "When blood sugar is low you get sweaty and pale. Diabetes can make cuts on the feet heal slowly.",
+    "hs": "Hypoglycaemia triggers sweating through the sympathetic nervous system. Long-term diabetes damages nerves and small vessels in the feet, so injuries go unnoticed and heal slowly. Insulin injections are given into the fat under the skin.",
+    "college": "Sweating in hypoglycaemia is sympathetic cholinergic. Diabetic foot ulcers arise from neuropathy and ischaemia. Acanthosis nigricans (dark, velvety skin in skin folds) marks insulin resistance. Repeated injections in one spot cause lipohypertrophy, which slows insulin absorption.",
+    "phd": "Severe acute pancreatitis can cause flank (Grey Turner’s) and periumbilical (Cullen’s) bruising from retroperitoneal haemorrhage tracking along fascial planes, and pancreatic panniculitis from circulating lipase."
+   },
+   "reproductive": {
+    "ms": "During pregnancy, the pancreas has to work extra hard because the baby needs sugar too.",
+    "hs": "Pregnancy hormones make the body resistant to insulin, so the mother’s β-cells must make more. If they can’t, gestational diabetes develops. Insulin resistance in polycystic ovary syndrome can disturb ovulation.",
+    "college": "Placental hormones (hPL, progesterone, cortisol) lower insulin sensitivity by ~50% by the third trimester, and β-cell mass expands (prolactin and hPL acting through serotonin). Gestational diabetes affects ~5–15% of pregnancies and raises fetal insulin, fetal size and later type 2 diabetes risk in the mother.",
+    "phd": "In polycystic ovary syndrome, hyperinsulinaemia acts with LH on theca cells to raise androgen production and lowers SHBG; metformin and weight loss can restore ovulation. Maternal hyperglycaemia causes fetal hyperinsulinism and neonatal hypoglycaemia after birth (the Pedersen hypothesis)."
+   }
+  },
+  "questions": [
+   {
+    "id": "pancreas-t1dka",
+    "scenario": "t1dka",
+    "title": {
+     "ms": "A day without insulin",
+     "college": "Type 1 diabetes, 24 hours without insulin"
+    },
+    "background": [
+     "glucose",
+     "beta"
+    ],
+    "setting": {
+     "ms": "Ellie, 19, has type 1 diabetes: the cells in her pancreas that make insulin are gone, so she injects insulin every day. She has been vomiting since yesterday and has missed a whole day of injections.",
+     "hs": "Ellie, 19, has type 1 diabetes and makes almost no insulin of her own. She has been vomiting since yesterday with a stomach bug and has missed a day of injections. Her blood sugar is high and she is breathing deeply.",
+     "college": "A 19-year-old with type 1 diabetes, β-cell function near zero, has missed 24 hours of insulin during an intercurrent illness. She is hyperglycaemic, polyuric and breathing deeply.",
+     "phd": "A 19-year-old with type 1 diabetes and absolute insulin deficiency for 24 h during an intercurrent illness: hyperglycaemia, osmotic diuresis, unsuppressed glucagon and Kussmaul respiration."
+    },
+    "ask": {
+     "ms": "What is happening to her blood sugar, her ketones and her blood’s acidity?",
+     "college": "What happens to glucose, ketones and pH?"
+    },
+    "hypotheses": [
+     {
+      "id": "sugar",
+      "text": {
+       "ms": "Her blood sugar is high, but everything else is fine: sugar is the whole problem.",
+       "college": "Hyperglycaemia alone; ketones and pH are unaffected."
+      },
+      "reconcile": {
+       "ms": "High sugar is only half of it. Without insulin her body also breaks down fat for fuel, and the liver turns that fat into acids called ketones. Those make her blood acidic, which is the dangerous part.",
+       "college": "Insulin deficiency does two things at once: it stops glucose entering muscle and fat, and it releases lipolysis. Free fatty acids reach the liver, where unopposed glucagon drives ketogenesis. The readouts show ketones ▲ and pH ▼ alongside the high glucose."
+      }
+     },
+     {
+      "id": "alkaline",
+      "text": {
+       "ms": "Sugar and ketones are both high, and her blood becomes more alkaline from breathing fast.",
+       "college": "Hyperglycaemia and ketosis, with an alkalosis from hyperventilation."
+      },
+      "reconcile": {
+       "ms": "She breathes deeply because her blood is already too acidic: the fast breathing is the body trying to fix it, not the cause. Her blood still ends up acidic.",
+       "college": "Kussmaul breathing is the respiratory compensation for a metabolic acidosis, not a primary respiratory alkalosis. It lowers PaCO₂ and pulls pH back towards normal, but pH remains below 7.4."
+      }
+     },
+     {
+      "id": "all",
+      "text": {
+       "ms": "Sugar is very high, ketones are very high, and her blood turns acidic.",
+       "college": "Hyperglycaemia, ketonaemia and a metabolic acidosis."
+      },
+      "reconcile": {
+       "ms": "Yes. Without insulin, sugar can’t get into her cells and the liver keeps making more, so blood sugar climbs. At the same time her body burns fat, and the liver turns that fat into ketones, which are acids. Her blood’s pH falls, and she breathes deeply to blow off acid as carbon dioxide.",
+       "college": "Yes. Absolute insulin deficiency with unopposed glucagon raises hepatic glucose output and drives hepatic ketogenesis: the model shows glucose above 20 mmol/L, β-hydroxybutyrate around 7 mmol/L and pH near 7.28. The ketoacids are the anions of a high anion gap acidosis, and deep breathing is the respiratory compensation."
+      }
+     }
+    ],
+    "correct": "all",
+    "watch": [
+     "gNow",
+     "kNow",
+     "ph",
+     "nNow",
+     "iNow"
+    ],
+    "expect": {
+     "gNow": "up",
+     "kNow": "up",
+     "ph": "down",
+     "nNow": "up",
+     "iNow": "down"
+    },
+    "deeper": "DKA needs both insulin deficiency and a rise in counter-regulatory hormones. Low insulin releases hormone-sensitive lipase, so free fatty acids flood the liver; glucagon lowers malonyl-CoA, which disinhibits CPT-1 and routes those fatty acids into β-oxidation and ketogenesis rather than re-esterification. Total body potassium is depleted by the osmotic diuresis even though the measured plasma K⁺ is often normal or high, because acidosis and insulin lack shift K⁺ out of cells: when insulin is given, K⁺ falls fast and must be replaced. UK guidance (JBDS) treats with fixed-rate intravenous insulin at 0.1 units/kg/h, measuring blood ketones, with potassium in the fluids once K⁺ is below 5.5 mmol/L. Sources: JBDS DKA guideline 2023; Boron and Boulpaep, 3rd ed., ch. 51.",
+    "sources": [
+     "jbds-dka2023",
+     "boron3"
+    ],
+    "leadsTo": [
+     "dka"
+    ]
+   },
+   {
+    "id": "pancreas-hypo",
+    "scenario": "hypo",
+    "title": {
+     "ms": "Too much insulin before a small meal",
+     "college": "An insulin dose too large for the meal"
+    },
+    "background": [
+     "glucose"
+    ],
+    "setting": {
+     "ms": "Ellie takes her usual injection but then eats much less than she planned. An hour later her blood sugar is falling fast and she feels shaky and sweaty.",
+     "hs": "Ellie injects her usual mealtime dose but eats much less than planned. Her blood sugar falls below 3 mmol/L. In a person without diabetes, falling glucose would switch off insulin and switch on glucagon from the alpha cells next door.",
+     "college": "A patient with long-standing type 1 diabetes takes a mealtime insulin dose far in excess of the carbohydrate eaten. Plasma glucose falls below 3 mmol/L.",
+     "phd": "Iatrogenic hypoglycaemia in long-standing type 1 diabetes: exogenous insulin cannot be switched off, and the intra-islet insulin signal that normally gates alpha-cell glucagon release is absent."
+    },
+    "ask": {
+     "ms": "Why doesn’t her body rescue her blood sugar by itself?",
+     "college": "Why is the glucagon response absent?"
+    },
+    "hypotheses": [
+     {
+      "id": "alpha",
+      "text": {
+       "ms": "Her glucagon cells have been destroyed too.",
+       "college": "The alpha cells have been destroyed along with the beta cells."
+      },
+      "reconcile": {
+       "ms": "Her glucagon cells are still there and still work: they answer other alarms, like adrenaline. What they have lost is the local signal from the insulin cells beside them.",
+       "college": "Alpha cells survive in type 1 diabetes and respond normally to other stimuli, such as adrenaline and amino acids. What is lost is the intra-islet signal."
+      }
+     },
+     {
+      "id": "switch",
+      "text": {
+       "ms": "The injected insulin can’t be switched off, and the glucagon alarm next door has lost its trigger.",
+       "college": "Injected insulin cannot be withdrawn, and the fall in intra-islet insulin that normally triggers glucagon never happens."
+      },
+      "reconcile": {
+       "ms": "Yes. Normally, falling sugar first switches insulin off, and that drop is itself the signal that tells the neighbouring cells to release glucagon. With no insulin cells of her own, there is no drop to signal, and the injected insulin keeps working whatever her sugar does.",
+       "college": "Yes. Two defences fail at once. Exogenous insulin keeps acting regardless of glucose, and the fall in intra-islet insulin that normally disinhibits alpha cells cannot occur, so glucagon does not rise appropriately. The model shows glucose near 2 mmol/L with insulin still high."
+      }
+     },
+     {
+      "id": "liver",
+      "text": {
+       "ms": "Her liver has run out of stored sugar.",
+       "college": "Hepatic glycogen is exhausted."
+      },
+      "reconcile": {
+       "ms": "Her liver still has sugar stored. The problem is the signal: high insulin tells the liver to hold on to it rather than let it out.",
+       "college": "Glycogen stores are not the limit here. High circulating insulin suppresses glycogenolysis and gluconeogenesis, so hepatic glucose output stays low despite the falling plasma glucose."
+      }
+     }
+    ],
+    "correct": "switch",
+    "watch": [
+     "gNow",
+     "iNow",
+     "nNow",
+     "kNow"
+    ],
+    "expect": {
+     "gNow": "down",
+     "iNow": "up",
+     "nNow": "up",
+     "kNow": "down"
+    },
+    "deeper": "Cryer's hierarchy of defences: insulin falls at about 4.5 mmol/L, glucagon and adrenaline rise at about 3.8, and symptoms appear at about 3.0. In type 1 diabetes the first two fail within a few years of diagnosis, leaving adrenaline the sole defence, and repeated hypoglycaemia blunts that too: hypoglycaemia-associated autonomic failure, with impaired awareness. Several weeks of scrupulous hypoglycaemia avoidance restores awareness. The model's glucagon still rises a little here through the stress channel, but not enough to correct the fall. Sources: Cryer 2013; Boron and Boulpaep, 3rd ed., ch. 51.",
+    "sources": [
+     "cryer2013",
+     "boron3"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "pancreas-su-glp1",
+    "scenario": "t2dsu",
+    "title": {
+     "ms": "Two tablets for the same diabetes",
+     "college": "A sulfonylurea or a GLP-1 drug"
+    },
+    "background": [
+     "beta",
+     "glucose"
+    ],
+    "setting": {
+     "ms": "Two people have type 2 diabetes with the same blood sugar. One is given a tablet that makes the pancreas release insulin by closing a channel in the cells. The other is given a drug that copies a gut hormone, which boosts insulin only when sugar is high.",
+     "hs": "Two people with type 2 diabetes and the same control. One takes a sulfonylurea, which closes the K_ATP channel in beta cells directly. The other takes a GLP-1 receptor agonist, which amplifies insulin release only when glucose is already raised, and also lowers glucagon and slows the stomach.",
+     "college": "Two patients with type 2 diabetes, matched for insulin sensitivity and beta-cell function. One is started on a sulfonylurea (direct K_ATP closure), the other on a GLP-1 receptor agonist (glucose-dependent amplification, glucagon suppression, slower gastric emptying).",
+     "phd": "Matched type 2 diabetes: sulfonylurea (glucose-independent K_ATP closure) versus GLP-1 receptor agonist (cAMP amplification of glucose-stimulated secretion, alpha-cell suppression, delayed gastric emptying)."
+    },
+    "ask": {
+     "ms": "Which one can make blood sugar drop too low, and why?",
+     "college": "Which can cause hypoglycaemia, and why?"
+    },
+    "hypotheses": [
+     {
+      "id": "glp1",
+      "text": {
+       "ms": "The gut-hormone drug, because it raises insulin the most.",
+       "college": "The GLP-1 agonist: it produces the higher insulin level."
+      },
+      "reconcile": {
+       "ms": "It does raise insulin, and in this model even a bit more than the tablet. But it only does so while sugar is high. As sugar comes down, its push fades away, so it doesn’t drive sugar below normal.",
+       "college": "Peak insulin can indeed be higher on the GLP-1 agonist, but the effect is glucose-dependent: cAMP amplifies secretion only when glucose is already raising ATP. As glucose falls, the amplification falls with it, so hypoglycaemia is rare unless it is combined with insulin or a sulfonylurea."
+      }
+     },
+     {
+      "id": "su",
+      "text": {
+       "ms": "The tablet that closes the channel, because it works whatever the sugar level is.",
+       "college": "The sulfonylurea: K_ATP closure is glucose-independent."
+      },
+      "reconcile": {
+       "ms": "Yes. The tablet closes the channel itself, so the cells keep releasing insulin even when sugar has already come down. If a meal is missed, sugar can fall too low. The gut-hormone drug only works while sugar is high, so it lets go as sugar falls.",
+       "college": "Yes. Sulfonylureas bind SUR1 and close K_ATP directly, bypassing the glucose–ATP step, so secretion continues at any glucose: the readouts show K_ATP open ▼ and time firing ▲ even at normal glucose. GLP-1 acts through cAMP to amplify glucose-stimulated secretion, so its effect wanes as glucose falls. It also suppresses glucagon only when glucose is high."
+      }
+     },
+     {
+      "id": "neither",
+      "text": {
+       "ms": "Neither: only injected insulin can do that.",
+       "college": "Neither: only exogenous insulin causes hypoglycaemia."
+      },
+      "reconcile": {
+       "ms": "Sulfonylureas are a common cause of blood sugar dropping too low, especially in older people or when a meal is missed; the effect can last many hours.",
+       "college": "Sulfonylurea hypoglycaemia is common and can be prolonged, especially with renal impairment, missed meals or in older adults, sometimes needing admission and glucose infusion."
+      }
+     }
+    ],
+    "correct": "su",
+    "watch": [
+     "bK",
+     "bAct",
+     "bCa",
+     "iNow",
+     "gNow"
+    ],
+    "expect": {
+     "bK": "down",
+     "bAct": "up",
+     "bCa": "up",
+     "iNow": "up",
+     "gNow": "up"
+    },
+    "deeper": "Sulfonylureas bind SUR1 and close K_ATP independently of the ATP/ADP ratio, so the beta cell depolarises and secretes at any glucose; the effect of the drug is therefore uncoupled from the signal that should stop it. GLP-1 acts through its Gs-coupled receptor to raise cAMP, working through PKA and Epac2 to increase calcium-triggered exocytosis and refill the readily releasable pool: amplification, not initiation, so it needs a glucose-driven calcium signal to act on. Its glucagon suppression is likewise glucose-dependent and is lost in hypoglycaemia. (Run the t2dglp scenario from the Scenarios menu to compare the two side by side.) Sources: Boron and Boulpaep, 3rd ed., ch. 51; ADA Standards of Care 2026.",
+    "sources": [
+     "boron3",
+     "ada2026"
+    ],
+    "leadsTo": []
+   }
+  ],
+  "alter": {
+   "title": "Your pancreas",
+   "healthy": {
+    "ms": "A healthy pancreas: nothing changed yet. Change something in any section (or pick a scenario) and it shows up here, with the other sections it reaches.",
+    "college": "A healthy pancreas running a 75 g oral glucose tolerance test and a mixed meal. Changes made in any section appear here with the sections they reach; an unchanged pancreas runs alongside for comparison."
+   },
+   "notes": {
+    "anatT1d": {
+     "ms": "Only {beta}% of the β-cells are working, so the islets have lost most of their β-cells. Defence cells (blue) are still gathered around them.",
+     "college": "β-cell function {beta}%: islets depleted of β-cells, leaving α- and δ-cells, with residual insulitis (lymphocytes)."
+    },
+    "anatT2d": {
+     "ms": "The islets have fewer β-cells, and clumps of a stuck protein (amyloid, pink) sit between them.",
+     "college": "β-cell function {beta}% with insulin sensitivity {si}%: reduced β-cell mass with islet amyloid (from amylin), as in type 2 diabetes."
+    },
+    "anatComp": {
+     "ms": "The body isn’t listening well to insulin, so the islets have grown bigger to make more.",
+     "college": "Insulin sensitivity {si}%: compensatory β-cell expansion (β-cell function {beta}%) keeps glucose near normal at the cost of high insulin."
+    },
+    "anatCf": {
+     "ms": "With CFTR at {cftr}%, the juice is thick: it plugs the small ducts, and much of the pancreas has turned into scar and fat.",
+     "college": "CFTR {cftr}%: inspissated protein plugs, acinar atrophy with fibrosis and fatty replacement; working acinar tissue {mass}%."
+    },
+    "anatGlp1": {
+     "ms": "The GLP-1 drug slows the stomach, so food (and the juice it calls for) arrives in the gut more gradually.",
+     "college": "GLP-1 agonism delays gastric emptying, so secretin and CCK, and with them juice flow, rise later and lower."
+    },
+    "betaSi": {
+     "ms": "These β-cells face fasting blood sugar of {g0} mmol/L and {gpk} mmol/L at the peak after a meal, so they have to make more insulin.",
+     "college": "With insulin sensitivity {si}%, the β-cells see fasting glucose {g0} and a peak of {gpk} mmol/L in the test; secretion here is shown at the bath glucose you choose."
+    },
+    "betaFn": {
+     "ms": "Only {beta}% of normal β-cell function: fewer granules are ready, so the first burst of insulin is {fp}% of a healthy one.",
+     "college": "β-cell function {beta}%: readily releasable pool scaled to {beta2}%, first-phase peak {fp}% of healthy. First-phase loss is an early defect in type 2 diabetes."
+    },
+    "betaCf": {
+     "ms": "Cystic fibrosis has scarred the pancreas around the islets, so the β-cells work less well.",
+     "college": "CF-related islet damage (fibrosis, amyloid and inflammation around islets) lowers effective β-cell function to {betaEff}%."
+    },
+    "betaPanc": {
+     "ms": "The inflamed pancreas and stress hormones hold insulin release back.",
+     "college": "Acute pancreatitis: islet inflammation and stress hormones lower effective β-cell function to {betaEff}% and insulin sensitivity by 30%."
+    },
+    "gluSu": {
+     "ms": "The sulfonylurea makes β-cells release insulin even when sugar is normal, so fasting sugar falls to {g0} mmol/L, and the lowest is {gmin}.",
+     "college": "Sulfonylurea: K_ATP closure lifts insulin release at all glucose levels, lowering fasting glucose to {g0} and the nadir to {gmin} mmol/L. The risk of hypoglycaemia is the price."
+    },
+    "gluGlp1": {
+     "ms": "The GLP-1 drug boosts insulin only when sugar is high, lowers glucagon and slows the stomach: the 2-hour sugar is {g120} mmol/L.",
+     "college": "GLP-1 agonist: glucose-dependent amplification, glucagon suppression and slower gastric emptying; 2-h glucose {g120} mmol/L, glucagon {n60} pg/mL at 60 min."
+    },
+    "gluCf": {
+     "ms": "Cystic fibrosis has scarred the islets too, so insulin comes out later and smaller: {g120} mmol/L at 2 hours (healthy {hg120}). Over the years, many people with CF develop CF-related diabetes.",
+     "college": "CF-related islet damage: effective β-cell function {betaEff}%, 2-h glucose {g120} mmol/L (healthy {hg120}). CF-related diabetes affects ~20% of adolescents and 40–50% of adults with CF."
+    },
+    "gluPanc": {
+     "ms": "Pancreatitis and the stress it causes push blood sugar up: {g120} mmol/L at 2 hours.",
+     "college": "Stress hyperglycaemia in acute pancreatitis (β-cell injury, cortisol, catecholamines and glucagon): 2-h glucose {g120} mmol/L."
+    },
+    "juiceGlp1": {
+     "ms": "The GLP-1 drug slows the stomach, so secretin and CCK rise later and less, and the juice comes more slowly.",
+     "college": "Delayed gastric emptying spreads the acid and fat load: peak secretin {sec} pmol/L (healthy {hsec}), peak flow {fpk} mL/min."
+    },
+    "juicePanc": {
+     "ms": "The swollen, inflamed pancreas makes less juice and leaks its enzymes into the blood: lipase {lip} U/L.",
+     "college": "Acute pancreatitis: acinar output ~35%, duct flow halved, serum lipase {lip} U/L (> 3× the upper limit of normal is diagnostic)."
+    },
+    "sysDka": {
+     "ms": "No insulin: the body burns fat into ketones ({ket} mmol/L), the blood turns acidic (pH {ph}), breathing becomes deep and fast, and lots of sugar and water are lost in the urine.",
+     "college": "DKA: β-hydroxybutyrate {ket} mmol/L, HCO₃⁻ {hco3} mmol/L, pH {ph}, PaCO₂ {pco2} mmHg (Kussmaul); glycosuria and osmotic diuresis deplete water, sodium and total-body potassium."
+    },
+    "sysHypo": {
+     "ms": "Blood sugar fell to {gmin} mmol/L. The brain is running short of fuel: shaking, sweating, a racing heart and confusion.",
+     "college": "Nadir glucose {gmin} mmol/L: autonomic (adrenergic and cholinergic) then neuroglycopenic symptoms. Glucagon peaked at only {nmax} pg/mL, so counter-regulation relies on adrenaline."
+    },
+    "sysMal": {
+     "ms": "Only {fat}% of the fat in a meal is digested. The rest comes out in pale, greasy stools, taking vitamins A, D, E and K with it.",
+     "college": "Fat absorption {fat}%: steatorrhoea, with malabsorption of fat-soluble vitamins (A, D, E, K) and poor growth in children."
+    },
+    "sysPanc": {
+     "ms": "Pancreatitis inflames the whole body: fever, a fast heart and fluid leaking out of the blood vessels.",
+     "college": "SIRS from cytokine release, capillary leak and third-space fluid loss; hypocalcaemia from fat saponification; risk of ARDS and acute kidney injury."
+    },
+    "sysCf": {
+     "ms": "The same faulty CFTR makes the mucus in the lungs thick, so it traps germs.",
+     "college": "CFTR {cftr}%: airway surface liquid depletion, mucus stasis and chronic infection (Pseudomonas), plus high sweat chloride (> 60 mmol/L)."
+    }
+   },
+   "scenarios": [
+    {
+     "id": "t1dka",
+     "group": "Type 1 diabetes",
+     "carry": [
+      {
+       "page": "kidneys",
+       "scenario": "diabetes",
+       "ms": "sugar and acid in the urine",
+       "college": "osmotic diuresis and ketoacidosis"
+      },
+      {
+       "page": "lungs",
+       "scenario": "dka",
+       "ms": "deep, fast breathing",
+       "college": "Kussmaul respiration"
+      }
+     ],
+     "name": "Type 1 diabetes, a day without insulin",
+     "params": {
+      "beta": "2"
+     },
+     "ms": "The β-cells are gone and no insulin has been injected for a day. Sugar is high and acids (ketones) build up.",
+     "college": "Absolute insulin deficiency for 24 h: hyperglycaemia, glycosuria, unsuppressed glucagon and ketoacidosis."
+    },
+    {
+     "id": "t1d",
+     "starter": true,
+     "group": "Type 1 diabetes",
+     "name": "Type 1 diabetes on insulin",
+     "params": {
+      "beta": "2",
+      "basal": "10",
+      "bolus": "4"
+     },
+     "ms": "Long-acting insulin plus a dose with the glucose drink keep sugar close to normal.",
+     "college": "Basal 10 U/day plus a 4 U rapid-acting bolus: near-normal glucose, but a higher peak (subcutaneous insulin is slower than a β-cell) and a late fall as the insulin outlasts the drink; no portal insulin gradient."
+    },
+    {
+     "id": "hypo",
+     "starter": true,
+     "group": "Type 1 diabetes",
+     "name": "Too much insulin: a hypo",
+     "params": {
+      "beta": "2",
+      "basal": "16",
+      "bolus": "16"
+     },
+     "ms": "Too big an insulin dose for the drink: sugar crashes, and glucagon fails to rescue it.",
+     "college": "Insulin excess in type 1 diabetes: glucose falls below 3 mmol/L with an absent glucagon response (no intra-islet insulin switch-off)."
+    },
+    {
+     "id": "ir",
+     "group": "Type 2 diabetes",
+     "carry": [
+      {
+       "page": "liver",
+       "scenario": "fatty",
+       "ms": "fat building up in the liver",
+       "college": "hepatic steatosis (MASLD)"
+      }
+     ],
+     "name": "Insulin resistance, still compensated",
+     "params": {
+      "si": "35",
+      "beta": "180"
+     },
+     "ms": "The body barely listens to insulin, but the β-cells make much more, so sugar stays nearly normal.",
+     "college": "SI 35% with β-cell compensation (180%): normal tolerance at the cost of fasting and post-load hyperinsulinaemia, close to the healthy disposition-index hyperbola."
+    },
+    {
+     "id": "t2d",
+     "starter": true,
+     "group": "Type 2 diabetes",
+     "carry": [
+      {
+       "page": "skin",
+       "scenario": "diabfoot",
+       "ms": "years later: a numb, hurt foot",
+       "college": "neuropathy and a foot ulcer"
+      },
+      {
+       "page": "liver",
+       "scenario": "fatty",
+       "ms": "fat building up in the liver",
+       "college": "hepatic steatosis (MASLD)"
+      }
+     ],
+     "name": "Type 2 diabetes",
+     "params": {
+      "si": "30",
+      "beta": "35"
+     },
+     "ms": "The body is resistant to insulin and the β-cells can no longer keep up.",
+     "college": "SI 30%, β-cell function 35%: disposition index ~10% of normal, 2-h glucose above 11.1 mmol/L, first phase lost."
+    },
+    {
+     "id": "t2dglp",
+     "group": "Type 2 diabetes",
+     "name": "Type 2 diabetes on a GLP-1 drug",
+     "params": {
+      "si": "30",
+      "beta": "35",
+      "glp1": "1"
+     },
+     "ms": "A GLP-1 drug boosts insulin when sugar is high, lowers glucagon and slows the stomach.",
+     "college": "GLP-1 agonist: glucose-dependent amplification, glucagon suppression and slower gastric emptying lower the post-load excursion without hypoglycaemia."
+    },
+    {
+     "id": "t2dsu",
+     "group": "Type 2 diabetes",
+     "name": "Type 2 diabetes on a sulfonylurea",
+     "params": {
+      "si": "30",
+      "beta": "35",
+      "su": "1"
+     },
+     "ms": "A tablet that forces β-cells to release insulin, whatever the sugar level.",
+     "college": "Sulfonylurea: K_ATP closure raises secretion at every glucose level, lowering fasting glucose more than the post-load peak."
+    },
+    {
+     "id": "clamp",
+     "group": "Type 2 diabetes",
+     "name": "Measuring insulin resistance with a clamp",
+     "params": {
+      "si": "30",
+      "beta": "35",
+      "test": "clamp"
+     },
+     "ms": "Insulin is held high and sugar is dripped in to hold blood sugar steady. This person needs far less sugar than a healthy person.",
+     "college": "Hyperinsulinaemic–euglycaemic clamp in type 2 diabetes: M ≈ 2–3 mg/kg/min against ≈ 9 in health."
+    },
+    {
+     "id": "panc",
+     "group": "Digestive juice",
+     "name": "Acute pancreatitis",
+     "params": {
+      "panc": "1"
+     },
+     "ms": "Enzymes switched on too early start digesting the pancreas. It swells, leaks enzymes into the blood and makes less juice.",
+     "college": "Acute pancreatitis: lipase > 3× ULN, reduced exocrine output, stress hyperglycaemia and systemic inflammation."
+    },
+    {
+     "id": "cf",
+     "group": "Digestive juice",
+     "name": "Cystic fibrosis",
+     "params": {
+      "cftr": "3"
+     },
+     "ms": "A faulty CFTR channel makes the juice thick. The ducts clog, the gland scars, and fat passes through undigested.",
+     "college": "Severe CFTR mutations: low-volume, acidic, protein-rich juice, acinar loss, pancreatic insufficiency (fat absorption ~50%) and CF-related diabetes."
+    },
+    {
+     "id": "cfpert",
+     "group": "Digestive juice",
+     "name": "Cystic fibrosis with enzyme capsules",
+     "params": {
+      "cftr": "3",
+      "pert": "1"
+     },
+     "ms": "Capsules of pancreatic enzymes taken with the meal do the missing job.",
+     "college": "Pancreatic enzyme replacement restores most fat absorption, limited by the acidic duodenum dissolving the enteric coating late."
+    }
+   ]
+  }
+ },
+ "organ-glossary": {
+  "pancreas": {
+   "def": "A gland behind the stomach that makes digestive juice and the hormones insulin and glucagon.",
+   "match": [
+    "pancreas",
+    "pancreatic"
+   ]
+  },
+  "islets of Langerhans": {
+   "def": "Small clusters of hormone-making cells scattered through the pancreas, about 1–2% of its mass.",
+   "match": [
+    "islets of Langerhans",
+    "islets",
+    "islet"
+   ]
+  },
+  "β-cell": {
+   "def": "The islet cell that senses glucose and releases insulin.",
+   "match": [
+    "beta cells",
+    "beta cell"
+   ]
+  },
+  "α-cell": {
+   "def": "The islet cell that releases glucagon when glucose is low.",
+   "match": [
+    "alpha cells",
+    "alpha cell"
+   ]
+  },
+  "δ-cell": {
+   "def": "The islet cell that releases somatostatin, a local brake on the others.",
+   "match": [
+    "delta cells"
+   ]
+  },
+  "acinus": {
+   "def": "A grape-like cluster of enzyme-making cells around the start of a duct.",
+   "match": [
+    "acini",
+    "acinus",
+    "acinar"
+   ]
+  },
+  "exocrine": {
+   "def": "Secreting into a duct (for the pancreas, into the gut) rather than into the blood.",
+   "match": [
+    "exocrine"
+   ]
+  },
+  "endocrine": {
+   "def": "Secreting hormones into the blood.",
+   "match": [
+    "endocrine"
+   ]
+  },
+  "insulin": {
+   "def": "The hormone from β-cells that lowers blood glucose: it drives uptake into muscle and fat and tells the liver to store glucose.",
+   "match": [
+    "insulin"
+   ]
+  },
+  "glucagon": {
+   "def": "The hormone from α-cells that raises blood glucose by making the liver release it.",
+   "match": [
+    "glucagon"
+   ]
+  },
+  "somatostatin": {
+   "def": "A hormone from δ-cells (and the gut and brain) that inhibits the release of other hormones.",
+   "match": [
+    "somatostatin"
+   ]
+  },
+  "amylin": {
+   "def": "A hormone released with insulin that slows stomach emptying; it can clump into amyloid in type 2 diabetes.",
+   "match": [
+    "amylin"
+   ]
+  },
+  "C-peptide": {
+   "def": "The piece cut from proinsulin and released in equal amounts with insulin; used to measure how much insulin the pancreas makes.",
+   "match": [
+    "C-peptide"
+   ]
+  },
+  "incretin": {
+   "def": "A gut hormone (GLP-1 or GIP) that boosts insulin release after a meal.",
+   "match": [
+    "incretins",
+    "incretin"
+   ]
+  },
+  "GLP-1": {
+   "def": "Glucagon-like peptide-1: a gut hormone that boosts glucose-triggered insulin release, lowers glucagon and slows the stomach.",
+   "match": [
+    "GLP-1"
+   ]
+  },
+  "GIP": {
+   "def": "Glucose-dependent insulinotropic polypeptide: an incretin made by K cells in the upper small intestine.",
+   "match": [
+    "GIP"
+   ]
+  },
+  "DPP-4": {
+   "def": "An enzyme that breaks down GLP-1 and GIP within minutes.",
+   "match": [
+    "DPP-4"
+   ]
+  },
+  "sulfonylurea": {
+   "def": "A diabetes drug that closes K_ATP channels so β-cells release insulin whatever the glucose.",
+   "match": [
+    "sulfonylureas",
+    "sulfonylurea"
+   ]
+  },
+  "K_ATP channel": {
+   "def": "A potassium channel closed by ATP; its closure switches the β-cell on.",
+   "match": [
+    "K_ATP channels",
+    "K_ATP channel",
+    "K_ATP"
+   ]
+  },
+  "glucokinase": {
+   "def": "The enzyme that traps glucose in β-cells and liver cells at a rate set by the glucose level, making it a glucose sensor.",
+   "match": [
+    "glucokinase"
+   ]
+  },
+  "depolarise": {
+   "def": "To make the inside of a cell less negative, which can open voltage-gated channels.",
+   "match": [
+    "depolarises",
+    "depolarise",
+    "depolarisation"
+   ]
+  },
+  "exocytosis": {
+   "def": "Release of a vesicle’s contents when it fuses with the cell membrane.",
+   "match": [
+    "exocytosis"
+   ]
+  },
+  "first phase": {
+   "def": "The burst of insulin in the first 5–10 minutes after glucose rises, from granules already docked at the membrane.",
+   "match": [
+    "first phase",
+    "first-phase"
+   ]
+  },
+  "cAMP": {
+   "def": "Cyclic AMP, a messenger inside cells made when certain hormones (GLP-1, secretin, glucagon) bind their receptors.",
+   "match": [
+    "cAMP"
+   ]
+  },
+  "insulin resistance": {
+   "def": "A weaker response of muscle, fat and liver to insulin, so more insulin is needed for the same effect.",
+   "match": [
+    "insulin resistance",
+    "insulin-resistant",
+    "insulin resistant"
+   ]
+  },
+  "insulin sensitivity": {
+   "def": "How strongly the body responds to insulin; the opposite of insulin resistance.",
+   "match": [
+    "insulin sensitivity"
+   ]
+  },
+  "glucose tolerance test": {
+   "def": "Drinking 75 g of glucose and measuring blood glucose for two hours.",
+   "match": [
+    "glucose tolerance test",
+    "OGTT"
+   ]
+  },
+  "clamp": {
+   "def": "A test that holds insulin high and drips in glucose to keep blood glucose steady; the drip rate measures insulin sensitivity.",
+   "match": [
+    "clamp"
+   ]
+  },
+  "minimal model": {
+   "def": "Bergman’s simple equations for glucose and insulin, used to estimate insulin sensitivity.",
+   "match": [
+    "minimal model"
+   ]
+  },
+  "disposition index": {
+   "def": "Insulin sensitivity multiplied by insulin secretion; it falls as type 2 diabetes develops.",
+   "match": [
+    "disposition index",
+    "disposition-index"
+   ]
+  },
+  "HOMA-IR": {
+   "def": "Fasting glucose (mmol/L) × fasting insulin (µU/mL) ÷ 22.5, a simple index of insulin resistance.",
+   "match": [
+    "HOMA-IR"
+   ]
+  },
+  "type 1 diabetes": {
+   "def": "Diabetes from autoimmune destruction of the β-cells; insulin is needed for life.",
+   "match": [
+    "type 1 diabetes"
+   ]
+  },
+  "type 2 diabetes": {
+   "def": "Diabetes from insulin resistance with β-cells that can no longer compensate.",
+   "match": [
+    "type 2 diabetes"
+   ]
+  },
+  "ketones": {
+   "def": "Fuels (β-hydroxybutyrate, acetoacetate) made from fat by the liver when insulin is low; they are acids.",
+   "match": [
+    "ketones",
+    "ketone",
+    "ketoacids"
+   ]
+  },
+  "diabetic ketoacidosis": {
+   "def": "A dangerous state of high glucose, high ketones and acidic blood caused by a lack of insulin.",
+   "match": [
+    "diabetic ketoacidosis",
+    "ketoacidosis",
+    "DKA"
+   ]
+  },
+  "hypoglycaemia": {
+   "def": "Blood glucose below 3.9 mmol/L.",
+   "match": [
+    "hypoglycaemia",
+    "hypoglycaemic",
+    "hypo"
+   ]
+  },
+  "hyperglycaemia": {
+   "def": "Blood glucose above the normal range.",
+   "match": [
+    "hyperglycaemia"
+   ]
+  },
+  "Kussmaul breathing": {
+   "def": "Deep, rapid breathing that blows off CO₂ to compensate for metabolic acidosis.",
+   "match": [
+    "Kussmaul breathing",
+    "Kussmaul"
+   ]
+  },
+  "secretin": {
+   "def": "A hormone from the duodenum, released by acid, that makes the pancreas send bicarbonate.",
+   "match": [
+    "secretin"
+   ]
+  },
+  "CCK": {
+   "def": "Cholecystokinin: a hormone from the duodenum, released by fat and protein, that triggers enzyme release and gallbladder contraction.",
+   "match": [
+    "CCK",
+    "cholecystokinin"
+   ]
+  },
+  "CFTR": {
+   "def": "A chloride and bicarbonate channel in duct and airway cells; faulty in cystic fibrosis.",
+   "match": [
+    "CFTR"
+   ]
+  },
+  "cystic fibrosis": {
+   "def": "An inherited disease of the CFTR channel that makes secretions thick, clogging the pancreas and lungs.",
+   "match": [
+    "cystic fibrosis"
+   ]
+  },
+  "bicarbonate": {
+   "def": "HCO₃⁻, an alkali that neutralises acid.",
+   "match": [
+    "bicarbonate"
+   ]
+  },
+  "zymogen": {
+   "def": "An inactive enzyme precursor, switched on by cutting.",
+   "match": [
+    "zymogens",
+    "zymogen"
+   ]
+  },
+  "trypsin": {
+   "def": "A protein-cutting enzyme from the pancreas that is switched on in the small intestine.",
+   "match": [
+    "trypsinogen",
+    "trypsin"
+   ]
+  },
+  "enteropeptidase": {
+   "def": "An enzyme on the duodenal lining that switches trypsinogen on.",
+   "match": [
+    "enteropeptidase"
+   ]
+  },
+  "lipase": {
+   "def": "An enzyme that splits fats; high blood levels signal pancreatitis.",
+   "match": [
+    "lipase"
+   ]
+  },
+  "amylase": {
+   "def": "An enzyme that splits starch into sugars.",
+   "match": [
+    "amylase"
+   ]
+  },
+  "sphincter of Oddi": {
+   "def": "The ring of muscle where the bile and pancreatic ducts open into the duodenum.",
+   "match": [
+    "sphincter of Oddi"
+   ]
+  },
+  "duodenum": {
+   "def": "The first part of the small intestine, which curves around the head of the pancreas.",
+   "match": [
+    "duodenum",
+    "duodenal"
+   ]
+  },
+  "portal vein": {
+   "def": "The vein that brings blood from the gut, spleen and pancreas to the liver.",
+   "match": [
+    "portal vein"
+   ]
+  },
+  "steatorrhoea": {
+   "def": "Pale, greasy, foul-smelling stools from undigested fat.",
+   "match": [
+    "steatorrhoea"
+   ]
+  },
+  "pancreatitis": {
+   "def": "Inflammation of the pancreas, often when its enzymes are switched on too early inside it.",
+   "match": [
+    "pancreatitis"
+   ]
+  },
+  "enzyme capsules": {
+   "def": "Pancreatic enzyme replacement therapy: capsules of pig pancreatic enzymes taken with meals.",
+   "match": [
+    "enzyme capsules",
+    "enzyme replacement"
+   ]
+  },
+  "gluconeogenesis": {
+   "def": "Making new glucose from lactate, amino acids and glycerol, mainly in the liver.",
+   "match": [
+    "gluconeogenesis"
+   ]
+  },
+  "glycogen": {
+   "def": "The branched store of glucose in liver and muscle.",
+   "match": [
+    "glycogen"
+   ]
+  },
+  "insulitis": {
+   "def": "Immune cells gathered around and inside islets in type 1 diabetes.",
+   "match": [
+    "insulitis"
+   ]
+  }
+ }
+}

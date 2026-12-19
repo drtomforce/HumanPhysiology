@@ -1,0 +1,1067 @@
+# A whole lifespan
+
+> The same body from before birth to 90: the circulation switches from the placenta to the lungs at the first breath, the baby grows 25 cm in its first year, shoots up at puberty and then stops, and from the mid-20s its spare capacity starts to run down. Set an age, how the child grows and how the adult lives, and watch the heart, lungs, kidneys, muscle and bone change.
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html · Data: https://drtomforce.github.io/HumanPhysiology/data/lifespan.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** Deep sleep is when a child grows: the pituitary sends out its biggest pulse of growth hormone soon after falling asleep. Older people get less deep sleep, and less of that pulse.
+
+**High school:** Most of the day's growth hormone comes in one large pulse in the first deep (slow-wave) sleep of the night. Children and teenagers have the most; by middle age the pulse is a fraction of a teenager's, as deep sleep itself shrinks.
+
+**College:** GH secretion is pulsatile, with the largest pulse coupled to the first episode of slow-wave sleep; 24-h GH output peaks in puberty (sex steroids amplify pulse amplitude) and falls roughly 14% per decade after young adulthood (the 'somatopause'), in step with the loss of slow-wave sleep.
+
+**PhD / MD:** The model's growth is a function of age alone: GH is represented only by the childhood component's gain, not by its pulses or by sleep. Sleep-linked GH release and its age decline (Takahashi 1968; Van Cauter 2000) explain why growth happens at night, not how fast.
+
+### Rest
+
+**Middle school:** At rest the body hardly shows its age: a 70-year-old's heart and lungs do the resting job almost as well as a 20-year-old's. What age takes away is the spare, the extra the body can call on.
+
+**High school:** Resting heart rate, blood oxygen and blood glucose barely change with age. What falls is reserve: the highest heart rate, the most oxygen the body can use, the kidneys' filtering capacity and the strength of muscle and bone.
+
+**College:** Homeostasis at rest is well preserved into old age; ageing is a loss of reserve (homeostenosis): maximal cardiac output, V̇O₂max, FEV₁, GFR and muscle mass all decline, so a given stress uses a larger share of what is left.
+
+**PhD / MD:** The page plots maximal capacities against age with functional thresholds (V̇O₂max ≈ 18 mL/kg/min for independent living, FEV₁ at 25% of its age-25 value, GFR 15, a T-score of −2.5) rather than resting values, which change little.
+
+### Meal
+
+**Middle school:** A growing child needs food for building as well as for running the body: a baby uses about a third of its food energy just to grow.
+
+**High school:** Infants spend roughly a third of their energy intake on growth in the first months; by the second year it is a few per cent. In old age appetite and muscle's response to protein both fall, which speeds the loss of muscle.
+
+**College:** The energy cost of growth is ~35% of intake at 1 month and ~3% by 12 months; the infancy component of growth is nutrition-dependent (IGF-1 and insulin follow intake). In older adults, anabolic resistance blunts muscle protein synthesis after a meal, contributing to sarcopenia.
+
+**PhD / MD:** Nutrition enters only implicitly: the infancy component is the nutrition-driven one in Karlberg's ICP model, and the median body-mass index for age sets weight. Undernutrition, obesity and anabolic resistance are not modelled.
+
+### Exercise
+
+**Middle school:** A run at 80 is a bigger effort than the same run at 20: the heart's top speed falls by about 7 beats a minute every ten years, so there is less to spare.
+
+**High school:** The highest heart rate falls with age, roughly 208 minus 0.7 times the age, whatever your fitness. Fitness (V̇O₂max) falls too, but training keeps it higher at every age, so an active 70-year-old can be as fit as an inactive 40-year-old.
+
+**College:** HRmax ≈ 208 − 0.7 × age (Tanaka 2001) is independent of training; V̇O₂max declines through lower HRmax, stroke volume and peripheral extraction, about 5% per decade in the 30s and over 20% per decade in the 70s (Fleg 2005). Endurance training shifts the curve up but does not change its shape.
+
+**PhD / MD:** V̇O₂max here is a quadratic in age scaled by an activity factor; it does not drive the exercise page's cardiovascular model. The decline in HRmax, stroke volume and arteriovenous O₂ difference is lumped into one curve.
+
+## The same body at any age
+
+**Middle school:** Drag the age, or play a whole life. Watch the body grow, then watch its five reserves (fitness, lungs, kidneys, muscle and bone) rise to a peak and slowly run down towards the red line where they are no longer enough.
+
+**High school:** Set an age from birth to 90. The figure grows with the age's height and proportions, the heart and breathing run at that age's rates, and five bars show the body's spare capacity against the line where it stops being enough for everyday life.
+
+**College:** One person from birth to 90: height and proportions from a growth model, vital signs from age-specific medians, and five reserves (V̇O₂max, FEV₁, GFR, muscle mass and bone density) each against a functional threshold. Changes to growth or to a life's habits act through the sections below.
+
+**PhD / MD:** The age slider indexes precomputed trajectories: growth from an ICP-type velocity model integrated from birth, reserves from closed-form age functions with lifestyle modifiers, and vital signs from tabulated medians. Thresholds are conventional and illustrative.
+
+### Hint
+
+**Middle school:** Tap the body, its heart, lungs or knees, a bar or the ribbon of life to learn about it. Tap the ribbon to jump to an age.
+
+**College:** Select the body, the heart, the lungs, the growth plates, a reserve bar or the life ribbon (clicking the ribbon also sets the age).
+
+## The first breath: the circulation switches over
+
+**Middle school:** Before birth a baby gets its oxygen from the placenta, not its lungs, so most of its blood takes two shortcuts past them: a hole between the top chambers of the heart and a short tube to the aorta. At the first breath the lungs open up, the cord is clamped, and within a day or two both shortcuts close. Drag the time, or play the birth.
+
+**High school:** Before birth the placenta does the lungs' job. Blood rich in oxygen comes up the umbilical vein and is steered through the foramen ovale to the left heart and the brain, while most of the right heart's output skips the lungs through the ductus arteriosus. At the first breath the lungs' vessels open, the cord is clamped, the left atrium's pressure rises above the right's and shuts the foramen ovale, and over a day or two the duct closes. Probes on the right hand and a foot show where the blood is going.
+
+**College:** A per-kilogram model of the fetal and transitional circulation: two ventricles, the lungs, the placenta and two systemic beds, with three shunts (ductus venosus, foramen ovale, ductus arteriosus). Aeration lowers pulmonary vascular resistance, cord clamping removes the low-resistance placenta, the foramen's flap closes once LA pressure exceeds RA, and the duct constricts with oxygen and the fall in prostaglandin E₂. Pre- and post-ductal saturations show where the shunts send the blood.
+
+**PhD / MD:** Five pressure nodes solved as a linear conductance network, with ventricular outputs proportional to atrial pressure and the arch pressure held on a median curve; the foramen ovale is a flap valve and ductal conductance scales as r⁴. Saturations are flow-weighted mixtures with node volumes for the first 30 min, then steady state, with ductus venosus streaming across the foramen. The distribution of the combined ventricular output is calibrated to the near-term human fetus (Rudolph 2009; Mielke & Benda 2001); the time constants are illustrative.
+
+### Hint
+
+**Middle school:** Tap the placenta, the lungs, the foramen ovale, the ductus arteriosus or the ductus venosus to learn about it.
+
+**College:** Select the placenta, the lungs or one of the three fetal shunts.
+
+## Growing up: infancy, childhood and the pubertal spurt
+
+**Middle school:** A child grows in three overlapping stages: very fast as a baby (fed by food), steadily in childhood (driven by growth hormone) and in a burst at puberty (driven by sex hormones), which then stop growth for good. Change the parents' height, when puberty comes and whether there is enough growth hormone.
+
+**High school:** Growth is the sum of three parts: infancy, which runs on nutrition and fades by about three; childhood, which needs growth hormone; and puberty, a spurt from the sex hormones that then fuse the growth plates. The lower chart shows each part's contribution in centimetres a year.
+
+**College:** Height velocity as the sum of infancy, childhood and puberty components (Karlberg's ICP model), fitted to UK 1990 medians. Pubertal timing moves both the spurt and epiphyseal fusion; growth hormone deficiency attenuates the childhood component; the mid-parental target scales the whole curve.
+
+**PhD / MD:** Velocity components: b·c·e^(−ct) (infancy), v₀e^(−kt) gated on at ~9 months and off at fusion (childhood), and a Gaussian spurt centred on the age at PHV (puberty), integrated at 0.005-year steps. Fitted to UK90 medians within 0.6 cm and PHV 9.3 cm/yr at 13.7 (boys) and 8.0 at 11.7 (girls).
+
+## Growing old: five reserves and the lines they cross
+
+**Middle school:** From your twenties the body's spare capacity slowly shrinks. Each chart shows one reserve and the line below which it is no longer enough. What you do (being active, smoking, your blood pressure) changes how soon each line is crossed.
+
+**High school:** Fitness, lung function, kidney filtration, muscle and bone each peak in early adulthood and then fall. Each has a line where it becomes a problem: too unfit to live independently, disabled by breathlessness, kidney failure, too little muscle to stand up safely, bones that break from a fall. Change a life's habits and see which line moves.
+
+**College:** Five reserves from age 5 to 90 with functional thresholds: V̇O₂max (18 mL/kg/min, independent living), FEV₁ (25% of the age-25 value, Fletcher–Peto disability), GFR (15, failure; 60 marked), muscle mass (70% of the young adult's) and bone T-score (−2.5, osteoporosis). Activity, smoking, untreated hypertension, the menopause, HRT and peak bone mass act on their slopes.
+
+**PhD / MD:** Closed-form declines: V̇O₂max quadratic in age (Fleg 2005), FEV₁ linear at 30 or 80 mL/yr (Fletcher & Peto 1977), GFR linear at 0.9 mL/min/yr from 35 (Lindeman 1985), muscle piecewise linear (Janssen 2000), bone with a perimenopausal fast phase (Recker 2000). Thresholds are conventional; crossing ages are read in 0.1-year steps.
+
+## A lifetime in every system
+
+**Middle school:** Every system grows up and grows old in its own way.
+
+**College:** How each of the ten body systems changes from birth to old age, and where this page models it.
+
+## Parts
+
+**Middle school:** A newborn's head is a quarter of its length; an adult's is about an eighth. Babies are three-quarters water; adults about half to 60%. In old age the spine shortens and people lose a few centimetres.
+
+**High school:** Proportions change because different parts grow at different times: the head grows early, the legs mostly in childhood and the trunk at puberty. Body water falls from about 75% at birth to 60% in men and 50% in women, and lower in old age as fat replaces muscle.
+
+**College:** Cephalocaudal growth: head height falls from ~25% of length at birth to ~13% in adults, leg length rises from ~34% to ~47%. Total body water ~75% at birth, ~60% (men) and ~50% (women) as adults, falling with age as fat-free mass declines. Height falls ~3 cm (men) and ~5 cm (women) by 70 from disc thinning and vertebral loss.
+
+**PhD / MD:** The silhouette's proportions are interpolated from typical ratios; height comes from the growth model and the age-related loss from a power law in the years past 40 (fitted to Sorkin 1999). Weight is the median BMI for age times height squared, so the page has no individual body composition.
+
+**Kind:** Shape and proportion
+
+### The growth plates
+
+**Middle school:** Near the ends of the long bones are discs of cartilage, the growth plates. They make new bone to lengthen the legs and arms. At the end of puberty they close for good, and you stop growing taller.
+
+**High school:** Each growth plate is cartilage whose cells multiply, swell and are replaced by bone. Growth hormone (through IGF-1) keeps them working; at puberty oestrogen (made from testosterone in boys too) first speeds them up and then closes them, a few years after the spurt.
+
+**College:** Endochondral growth at the physis: resting, proliferative and hypertrophic chondrocyte zones, driven by GH–IGF-1, thyroid hormone and sex steroids. Oestrogen, via ERα, accelerates and then terminates growth by exhausting the proliferative zone; fusion follows peak height velocity by about 2–3 years (later in boys).
+
+**PhD / MD:** Fusion is modelled as a logistic switch on the childhood component at τ + ~3 years (τ the age at PHV), so earlier puberty shortens childhood growth. Men with oestrogen receptor or aromatase deficiency keep open plates and grow into adulthood, the evidence that oestrogen, not testosterone, closes them.
+
+**Kind:** Where height is made
+
+### Heart and fitness
+
+**Middle school:** Fitness is the most oxygen the body can use in hard exercise. It is highest in your twenties and falls with age, faster after 60. Below about 18 (millilitres per kilogram each minute), ordinary jobs like climbing stairs become exhausting.
+
+**High school:** V̇O₂max is set by the heart's top output, the blood's oxygen and the muscles' ability to use it. It falls with age partly because the highest heart rate falls (about 208 − 0.7 × age). Training raises it at every age, and active older people stay above the independence line for years longer.
+
+**College:** V̇O₂max = HRmax × SVmax × (a–v̄)O₂ difference. With age, HRmax falls (Tanaka 2001), stroke volume and peripheral extraction fall, and the decline accelerates from ~5% per decade in the 30s to over 20% per decade in the 70s (Fleg 2005). About 18 mL/kg/min is needed for independent living (Paterson 1999).
+
+**PhD / MD:** Modelled as V̇O₂max(peak) × (1 − 0.004x − 0.0001x²), x = age − 25, times an activity factor (0.85 to 1.45) whose gain shrinks when training is taken up late. Children's values per kg are level in boys and fall in girls through puberty as fat mass rises.
+
+**Kind:** The aerobic reserve
+
+### The lungs
+
+**Middle school:** Lungs grow with the body until the mid-twenties, then slowly lose their spring. In most people that never matters. In some smokers it falls three times as fast, until breathing becomes a struggle. Stopping slows the fall back to normal.
+
+**High school:** FEV₁, how much air you can blow out in one second, peaks at about 25 and then falls about 30 mL a year. In smokers whose lungs are damaged by smoke it falls about 80 mL a year. Stopping does not give back what is lost, but the decline returns to the normal pace.
+
+**College:** FEV₁ grows with height in childhood (roughly with its cube here), peaks in the mid-20s and falls ~25–30 mL/yr in never-smokers. Fletcher and Peto (1977) showed that susceptible smokers lose it two to three times faster and that stopping returns the rate to normal, so stopping at any age postpones disability.
+
+**PhD / MD:** Linear declines of 30 and 80 mL/yr from 25; the 'disability' line at 25% of the age-25 value follows Fletcher and Peto's figure. Reference equations (GLI 2012) describe an accelerating decline with age that the linear model ignores, and most smokers decline less steeply than the susceptible minority modelled.
+
+**Kind:** The breathing reserve
+
+### The kidneys
+
+**Middle school:** A newborn's kidneys filter only a fifth as much as an adult's (for its size) and catch up by age 2. From about 35, filtering slowly falls. High blood pressure that is not treated makes it fall much faster.
+
+**High school:** GFR, the volume of blood plasma the kidneys filter each minute, is about 120 mL/min in a young adult. It falls about 1 mL/min a year from the late 30s as nephrons are lost. Untreated high blood pressure scars the small arteries and speeds the fall; below 15 the kidneys have failed.
+
+**College:** GFR (per 1.73 m²) matures over the first two years, plateaus near 120 mL/min, then declines with nephron loss and glomerulosclerosis, on average ~0.75 mL/min/yr, though a third of people in Lindeman's study had no decline. Hypertension accelerates it. CKD is a GFR below 60 for more than 3 months.
+
+**PhD / MD:** GFR = 120(1 − 0.8e^(−age/0.45)) in infancy, 120 to 35, then −0.9 mL/min/yr, or −2.7 with untreated hypertension from 40 (illustrative for a poorly controlled patient). An age-related fall to 60–70 without proteinuria is debated as disease versus normal ageing.
+
+**Kind:** The filtering reserve
+
+### Muscle
+
+**Middle school:** Muscle grows with the body and stays steady until about 40, then is lost slowly, faster after 60. Staying active, especially lifting weights, slows the loss a lot.
+
+**High school:** From about 40, muscle mass falls about half a per cent a year, then about 1% a year after 60, and strength falls faster still. This loss (sarcopenia) makes falls and frailty more likely. Exercise slows it at any age.
+
+**College:** Skeletal muscle mass is stable to ~45 then declines ~0.5–1% per year (Janssen 2000), with a preferential loss of type II fibres and motor units; strength falls ~2–3% per year. Resistance training increases mass and strength even in the very old.
+
+**PhD / MD:** Muscle % = 100 to 40, −0.5%/yr to 60, −1%/yr after, with the rate scaled 0.5–1.3 by activity. Children's values follow body weight. The 70% threshold for low muscle mass is illustrative; EWGSOP2 defines sarcopenia by strength first, then mass.
+
+**Kind:** The strength reserve
+
+### Bone
+
+**Middle school:** We build bone until about 30, and the more we build the longer it lasts. After that, bone is slowly lost, and for women much faster for a few years after the menopause, when oestrogen falls. Very thin bone (osteoporosis) breaks easily.
+
+**High school:** About a quarter of adult bone is laid down in the two years around the growth spurt, and the peak is reached by about 30. Women lose about 2% a year for several years after the menopause, then less; men lose about 0.5% a year from 50. A higher peak means more years before the bone becomes osteoporotic.
+
+**College:** Peak bone mass by ~30 depends on genes, loading, calcium and puberty. Oestrogen loss at the menopause raises remodelling and bone loss to ~2% per year for 5–8 years (Recker 2000). The T-score compares density with the young adult mean in SDs; −2.5 or below is osteoporosis (Kanis 1994). HRT prevents the loss while taken.
+
+**PhD / MD:** Bone is a percentage of the young-adult mean, T = (% − 100)/12: a logistic accrual centred on puberty, a peak of 88/100/112 (±1 SD), then piecewise-linear losses with a 6-year 2%/yr postmenopausal phase deferred by HRT. The remodelling biology is on the bones page.
+
+**Kind:** The skeletal reserve
+
+### The stages of life
+
+**Middle school:** Infancy, childhood, puberty, adulthood and old age. Tap the ribbon to jump to an age. Puberty moves if you make it earlier or later, and the growth plates close at its end.
+
+**High school:** The stages are not set by birthdays alone: puberty starts between about 8 and 13 in girls and 9 and 14 in boys, and the end of growth follows it. 'Older age' here starts at 65, a convention rather than a biological line.
+
+**College:** Puberty onset (thelarche in girls, testicular enlargement in boys) varies normally over about 5 years; the page sets it relative to the age at peak height velocity, and ends growth at epiphyseal fusion. Adult and older stages are conventional labels.
+
+**PhD / MD:** Stage boundaries: infancy to 1 year, toddler to 3, puberty from ~2 years before the PHV (10 in girls, 11.5 in boys, shifted by the timing control) to fusion, older age from 65.
+
+**Kind:** A timeline
+
+### The placenta
+
+**Middle school:** Before birth the placenta gives the baby oxygen and food from the mother's blood and takes away its waste. It takes about a third of the blood the baby's heart pumps, through two arteries in the cord, and sends it back through one vein. When the cord is clamped, that circuit stops for good.
+
+**High school:** The placenta is the fetus's organ of gas exchange: blood reaches it through the two umbilical arteries and comes back, about 80% saturated, in the umbilical vein. It is a large circuit with a low resistance, taking about a third of the two ventricles' combined output. Clamping the cord removes it, so the resistance of the baby's own circulation rises.
+
+**College:** Placental flow is ~30% of the combined ventricular output in this model (human estimates fall from about a third in mid-gestation to about a fifth at term: Kiserud & Acharya 2004). Umbilical venous blood is ~80% saturated at a PO₂ of only about 4 kPa, which fetal haemoglobin's left-shifted curve allows. Clamping removes a low-resistance bed, so systemic vascular resistance rises; deferring clamping until breathing has started keeps the left heart's preload up through the switch (Bhatt 2013).
+
+**PhD / MD:** A conductance from the descending aorta to the right atrium, returning blood at a fixed 80% saturation. Placental oxygen consumption, the umbilical arteries' own constriction after birth and the placental transfusion of deferred clamping (a change in blood volume) are not modelled.
+
+**Kind:** The fetus's lungs, gut and kidneys
+
+### The lungs at birth
+
+**Middle school:** Before birth the lungs are full of fluid and take very little blood: their vessels are squeezed tight. With the first breaths air replaces the fluid, the vessels open, and within minutes the lungs take all the blood the right side of the heart pumps.
+
+**High school:** Fluid-filled lungs and low oxygen keep the lungs' vessels constricted, so their resistance is high and only about a sixth of the heart's output goes through them. Breathing in air stretches the lungs and raises their oxygen, which relaxes the vessels (helped by nitric oxide): resistance falls several-fold in the first minutes, and blood flow through the lungs rises about eight times.
+
+**College:** Fetal PVR is high from hypoxic vasoconstriction and fluid-filled alveoli; pulmonary blood flow is ~15% of the combined output here. Aeration, with the rise in alveolar PO₂, nitric oxide and prostacyclin, lowers PVR by ~80–90% within minutes, so pulmonary flow rises ~8-fold and LA pressure rises (Hooper 2015). PVR keeps falling over 6–8 weeks as the medial muscle of the small arteries thins.
+
+**PhD / MD:** PVR falls as one exponential (τ 1 min) after the first breath at 30 s, with gas exchange on a slower τ of 4 min and remodelling over weeks (τ 10 days). In PPHN the acute fall is 2-fold (3.5-fold on inhaled nitric oxide), completed over days (τ 4 days). Surfactant, lung liquid clearance and the work of breathing are not modelled.
+
+**Kind:** From fluid-filled to air-filled
+
+### The foramen ovale
+
+**Middle school:** A hole with a flap between the two top chambers of the heart. Before birth, the best blood from the placenta pushes through it to the left side, which pumps it to the brain. After birth the left side's pressure is higher, the flap is pushed shut, and later it seals.
+
+**High school:** In the fetus the right atrium's pressure is a little above the left's, and the stream of oxygen-rich blood from the ductus venosus is aimed straight at the foramen ovale, so it crosses to the left heart and the brain. After birth, blood coming back from the lungs raises the left atrial pressure, and the flap (the septum primum) is pressed against the opening. It seals in most children; in about a quarter of adults it stays 'patent' but closed.
+
+**College:** Flow across the foramen ovale is ~25% of the combined output here, preferentially from the ductus venosus stream (Kiserud & Acharya 2004). Functional closure follows aeration within minutes as LA pressure exceeds RA; anatomical fusion takes months, and ~25% of adults keep a probe-patent foramen (a route for paradoxical embolism). In PPHN it keeps shunting right to left.
+
+**PhD / MD:** A flap valve: a conductance of 110 mL/kg/min per mmHg while RA ≥ LA, zero otherwise, so left-to-right flow through a stretched foramen is not modelled. Streaming: the ductus venosus half of the umbilical return crosses first, then the rest of the inferior vena cava; superior vena cava blood goes to the right ventricle.
+
+**Kind:** A flap valve between the atria
+
+### The ductus arteriosus
+
+**Middle school:** A short tube from the lung artery to the aorta. Before birth it carries most of the right side's blood past the lungs to the lower body and the placenta. After birth it squeezes shut, usually within two days. In very early babies it often stays open, and with some heart defects a baby's life depends on it staying open.
+
+**High school:** Before birth the duct is as wide as the aorta and carries about 45% of the heart's output from the pulmonary artery to the descending aorta. After birth the rising oxygen and the fall in prostaglandin E₂ (made by the placenta and cleared by the lungs) make its muscle contract: it closes within a day or two and becomes a ligament. Ibuprofen helps it close; a prostaglandin drip keeps it open.
+
+**College:** Ductal patency in utero depends on low PO₂ and circulating PGE₂ (from the placenta, little cleared by the unperfused lungs). After birth, rising PO₂ and falling PGE₂ constrict it: functional closure in most term babies by 48–72 h, anatomical by 2–3 weeks. Preterm ducts are less sensitive to oxygen and more to prostaglandin, so a PDA is common below 28 weeks (Hamrick & Hansmann 2010). It shunts right to left before birth and left to right after.
+
+**PhD / MD:** Its radius sets its conductance as r⁴, with a fast oxygen-driven constriction (τ 30 min) and a slower PGE₂-dependent closure (τ 1 day), both scaled by maturity (0.35 at 28 weeks); the oxygen it senses is that of the blood flowing through it. Teaching rules tuned to close a term duct functionally within about 1–2 days, not a model of ductal smooth muscle.
+
+**Kind:** The shortcut past the lungs
+
+### The ductus venosus
+
+**Middle school:** A small vessel that lets part of the oxygen-rich blood from the placenta skip the liver and rush to the heart, where it is aimed through the foramen ovale to the left side and the brain. It closes in the first weeks after birth.
+
+**High school:** The umbilical vein brings blood from the placenta to the liver. Part of it (more early in pregnancy) takes the ductus venosus straight into the inferior vena cava as a fast jet that crosses the foramen ovale; the rest passes through the liver first. Once the cord is clamped its flow stops, and it closes over one to three weeks.
+
+**College:** The ductus venosus carries ~20–30% of umbilical venous blood near term (more at mid-gestation, and more in hypoxia) as a high-velocity stream directed across the foramen ovale (Kiserud & Acharya 2004). It closes functionally after cord clamping and structurally in 1–3 weeks, becoming the ligamentum venosum.
+
+**PhD / MD:** The model sends half the umbilical venous return through the ductus venosus (more than the human term fraction, standing in for the left hepatic venous blood that joins the same stream) and lets it cross the foramen first. Its closure has no effect once umbilical flow is zero.
+
+**Kind:** The fast lane through the liver
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** Before birth, most of the blood skips the lungs through two shortcuts that close in the first days. A baby's heart beats about 140 times a minute; an adult's about 70. With age the arteries stiffen, so blood pressure creeps up, and the heart's top speed falls.
+
+**High school:** Before birth the placenta oxygenates the blood and the foramen ovale and ductus arteriosus send most of it past the lungs; at birth they close and the two circuits run in series. Heart rate falls through childhood as the body grows and the heart gets bigger. In adults, stiffer arteries raise the systolic pressure (the top number) with age, and the highest heart rate falls by about 7 beats a minute each decade.
+
+**College:** At birth the parallel fetal circulation (shunts at the foramen ovale and ductus arteriosus) becomes two circuits in series as PVR falls and the placenta is removed. Resting HR falls from ~140 at birth to ~70 as stroke volume grows; systolic pressure rises with arterial stiffening from middle age while diastolic falls after ~55, widening the pulse pressure (Franklin 1997). HRmax falls 0.7/min per year.
+
+**PhD / MD:** The birth section solves a lumped fetal-to-neonatal network over the first 8 weeks; the rest of the lifespan uses tabulated medians. Blood pressure is a population-median curve, not a haemodynamic model: the systolic rise with age reflects aortic stiffening and earlier wave reflection. Untreated hypertension adds a fixed 22/12 mmHg from 40, linked to the GFR decline.
+
+### Nervous
+
+**Middle school:** The brain is a quarter of its adult size at birth and nearly full-size by six. In old age reactions slow a little, but the brain keeps learning.
+
+**High school:** Brain weight quadruples in the first years as connections and myelin are laid down; the teenage years prune and refine them. With age, processing speed falls, but knowledge and vocabulary keep growing into the 60s and 70s.
+
+**College:** Synaptogenesis peaks in infancy and pruning continues through adolescence, with prefrontal myelination into the 20s. Ageing brings loss of white-matter integrity and slower processing, with preserved crystallised intelligence. Not modelled on this page.
+
+**PhD / MD:** Neural development and ageing are not modelled; the brain page holds the neuron and sleep models. Slow-wave sleep, which couples to GH release, declines with age.
+
+### Endocrine
+
+**Middle school:** Hormones run growing up: growth hormone for childhood growth, sex hormones for puberty. Later, some hormones fall, like oestrogen at the menopause.
+
+**High school:** Growth hormone, thyroid hormone and, at puberty, oestrogen and testosterone drive growth. In midlife oestrogen falls sharply at the menopause and testosterone slowly in men; growth hormone falls through adult life.
+
+**College:** Childhood growth needs GH–IGF-1 and thyroid hormone; puberty adds sex steroids, which amplify GH pulses and then fuse the plates. The menopause (median ~51) ends ovarian oestrogen; GH secretion falls ~14% per decade in adults.
+
+**PhD / MD:** Hormones are implicit: GH as the childhood component's gain, sex steroids as the spurt and fusion, oestrogen as the menopause's bone loss. The glands page models the HPA and thyroid axes; the reproductive page the HPG axis.
+
+### Respiratory
+
+**Middle school:** Before birth the lungs are full of fluid and get little blood; the first breaths open them up. Babies breathe about 40 times a minute, adults about 14. Lungs grow until the mid-twenties and slowly lose their spring after that, much faster in some smokers.
+
+**High school:** At the first breaths, air replaces the lung fluid and the lungs' vessels relax, so their blood flow rises about eight times. Breathing rate falls as the lungs grow. Lung function peaks at about 25 and falls about 30 mL a year; in susceptible smokers nearly three times faster, until breathlessness limits life.
+
+**College:** Aeration at birth lowers PVR ~8-fold within minutes; failure of that fall is PPHN. Alveoli multiply into early childhood and lung volumes grow with height; FEV₁ peaks in the mid-20s and declines with loss of elastic recoil. Smoking accelerates the decline in susceptible individuals; stopping restores the normal rate (Fletcher & Peto 1977).
+
+**PhD / MD:** In the birth section aeration sets PVR and gas exchange on separate time constants. FEV₁ scales with height cubed in children and declines linearly after 25. The lungs page models mechanics and gas exchange; this page only the age course of FEV₁.
+
+### Digestive
+
+**Middle school:** A baby lives on milk and uses much of its food to grow. Older people often eat less, and their muscles use protein less well.
+
+**High school:** In the first months a third of a baby's food energy goes into growth. With age, appetite falls and muscles respond less to protein in a meal, which speeds muscle loss.
+
+**College:** Infant energy partition favours growth early (~35% of intake at 1 month). In older adults, reduced appetite and anabolic resistance to dietary protein contribute to sarcopenia. Not modelled.
+
+**PhD / MD:** Nutrition is implicit in the infancy component and the BMI-for-age curve; undernutrition, obesity and anabolic resistance are not modelled.
+
+### Urinary
+
+**Middle school:** Newborn kidneys work at a fraction of an adult's pace and grow up by age 2. From about 35, they slowly lose filtering power.
+
+**High school:** GFR matures over the first two years, peaks around 120 mL/min, and falls about 1 mL/min a year after the late 30s. High blood pressure speeds the fall.
+
+**College:** Neonatal GFR is ~20–40 mL/min/1.73 m², reaching adult values by 2 years. Nephron number is fixed at birth, so loss with age is not replaced; hypertension and diabetes accelerate decline. Drug doses often need cutting in older people for this reason.
+
+**PhD / MD:** GFR follows a maturation exponential and a linear decline; the kidneys page models filtration, concentration and acid–base. The pharmacology page's GFR control shows why the older patient's doses change.
+
+### Immune
+
+**Middle school:** Babies borrow antibodies from their mother; children build their own memory with every infection and vaccine. In old age the immune system answers more slowly.
+
+**High school:** Maternal antibodies protect a baby for the first months. The thymus is largest in childhood and shrinks after puberty, so older people make fewer new T cells and respond less well to new germs and some vaccines.
+
+**College:** Passive maternal IgG wanes by ~6 months; the thymus involutes from puberty, narrowing the naive T-cell repertoire. Immunosenescence and chronic low-grade inflammation ('inflammageing') reduce vaccine responses in older adults. Not modelled.
+
+**PhD / MD:** Immune ageing is not modelled; the spleen page has a germinal-centre model of a vaccine response.
+
+### Musculoskeletal
+
+**Middle school:** Bones and muscles grow with you, peak around 30 and are slowly lost after that. Being active slows the loss of both.
+
+**High school:** Bone mass peaks at about 30 and muscle stays steady until about 40. After that both fall; women lose bone fast for a few years after the menopause. Loading bones and muscles through exercise slows the losses at any age.
+
+**College:** Peak bone mass and muscle mass set the reserve; losses follow (bone ~0.5–2%/yr, muscle ~0.5–1%/yr), and their combination drives frailty and fracture. Mechanical loading is anabolic for both.
+
+**PhD / MD:** Bone and muscle are separate closed-form curves; they do not interact here (in reality muscle loading drives bone formation). The bones page models remodelling and the hip over ten years.
+
+### Integumentary
+
+**Middle school:** A baby's skin is thin and loses heat easily. Old skin is thinner, drier and heals more slowly.
+
+**High school:** Infants have a large skin surface for their weight, so they lose heat fast. With age the dermis thins, collagen falls, sweating lessens and wounds heal more slowly; old skin also makes less vitamin D in the sun.
+
+**College:** Surface area to mass ratio is ~3× an adult's at birth. Dermal collagen falls ~1% per year in adults; vitamin D synthesis per unit of UV exposure falls with age. Not modelled.
+
+**PhD / MD:** Skin ageing is not modelled; the skin page has heat balance, vitamin D and wound healing.
+
+### Reproductive
+
+**Middle school:** Puberty turns a child's body into an adult's and brings the growth spurt. Women's fertility ends at the menopause, around 51.
+
+**High school:** Puberty, driven by GnRH from the brain, starts at about 10 in girls and 11–12 in boys. Its timing sets when the spurt comes and when growth stops. The menopause ends the ovaries' oestrogen, which speeds bone loss.
+
+**College:** Reactivation of the GnRH pulse generator starts puberty; sex steroids drive the spurt and fusion. Precocious puberty (before 8 in girls, 9 in boys) shortens adult height unless paused with a GnRH analogue (Carel 2009). The menopause follows depletion of ovarian follicles.
+
+**PhD / MD:** Puberty is a timing shift of the spurt and fusion; the menopause an age that starts the fast bone loss. The reproductive page models the HPG axis and the cycle.
+
+## Changes and ready-made scenarios
+
+### Healthy
+
+**Middle school:** Nothing changed: a woman of 30, average height, puberty on time, averagely active, never smoked, with normal blood pressure and a menopause at 51.
+
+**High school:** Nothing changed. The reference is the same sex at the same age, with an average inherited height, puberty on time, normal growth hormone, average activity, no smoking, normal blood pressure, an average peak bone mass and a menopause at 51 without HRT.
+
+**College:** Reference: same sex and age, z = 0, puberty on time, normal GH, average activity, never-smoker, normotensive, average peak bone mass, menopause at 51, no HRT. Dashed traces and ▲/▼ compare with it.
+
+**PhD / MD:** The reference run shares sex and age and takes every other parameter at its default; ▲/▼ compare at the selected age, and crossing ages are compared directly.
+
+### Notes
+
+#### Sex
+
+**Middle school:** As a {sex}: an adult height of about {adultRef} cm on average, and a different course for bone after 40.
+
+**College:** Sex sets the growth parameters (median adult height {adultRef} cm, PHV {phvRef} cm/yr at {phvAgeRef}), the peak V̇O₂max and FEV₁, body water, and the bone-loss pattern (the menopause in women).
+
+#### Body growth
+
+**Middle school:** The way this {child} grows changes the height at every age: {h} cm now instead of {hRef}, and {adult} cm as an adult.
+
+**College:** Growth changes move the height at this age ({h} vs {hRef} cm) and the adult height ({adult} vs {adultRef} cm); FEV₁ scales with the height squared.
+
+#### Body age
+
+**Middle school:** The life's habits change the reserves on the bars: fitness {vo2} (usually {vo2Ref}), kidneys {gfr} (usually {gfrRef}), bone T-score {t} (usually {tRef}).
+
+**College:** At this age: V̇O₂max {vo2} vs {vo2Ref} mL/kg/min, FEV₁ {fev} vs {fevRef} L, GFR {gfr} vs {gfrRef}, muscle {mus}% vs {musRef}%, T-score {t} vs {tRef}.
+
+#### Gen
+
+**Middle school:** Parents {gen} SD {taller} than average: the child follows the same curve, scaled, to {adult} cm instead of {adultRef}.
+
+**College:** Mid-parental target {gen} SD {taller}: all post-natal growth scaled, adult height {adult} vs {adultRef} cm.
+
+#### Pub
+
+**Middle school:** Puberty {pub} years {early}: the spurt peaks at {phv} cm a year at {phvAge} (usually {phvRef} at {phvAgeRef}), and the growth plates close at about {close}, for an adult height of {adult} cm instead of {adultRef}.
+
+**College:** Pubertal timing {pub} yr {early}: PHV {phv} cm/yr at {phvAge} (reference {phvRef} at {phvAgeRef}); fusion at ~{close}; adult height {adult} vs {adultRef} cm (Δ {dAdult} cm).
+
+#### Gh
+
+**Middle school:** Not enough growth hormone slows childhood growth to a few centimetres a year. With treatment from {ghAge} the child catches up partly: {adult} cm as an adult instead of {adultRef}.
+
+**College:** GH deficiency scales the childhood component by 0.45; with treatment from {ghAge}, catch-up at 1.6× for two years. Adult height {adult} vs {adultRef} cm.
+
+#### Age height
+
+**Middle school:** A different adult height changes the size of the lungs: FEV₁ grows with the height squared.
+
+**College:** Peak FEV₁ scales with adult height squared, so growth changes shift the lung curve: {fev} vs {fevRef} L at this age.
+
+#### Age pub
+
+**Middle school:** Puberty's timing moves when bone is built: the bone curve shifts with it.
+
+**College:** Bone accrual is centred on puberty, so the timing shifts the bone curve before 30 (no effect on the adult peak in this model).
+
+#### Act
+
+**Middle school:** Being {act} from {actFrom} changes fitness to {vo2} (usually {vo2Ref}) and how long it lasts: below the independence line at {vo2Age} instead of {vo2AgeRef}. Muscle is lost at a different pace too.
+
+**College:** Activity ({act}, from {actFrom}) scales V̇O₂max and the rate of muscle loss: V̇O₂max {vo2} vs {vo2Ref}; the 18 mL/kg/min line at {vo2Age} vs {vo2AgeRef}; low muscle at {musAge} vs {musAgeRef}.
+
+#### Smoke
+
+**Middle school:** Smoking from 18 (stopping: {quit}) makes the lungs lose air three times as fast while it lasts: FEV₁ {fev} L instead of {fevRef}, and disabling breathlessness at {fevAge}.
+
+**College:** Susceptible smoker from 18, stopping {quit}: FEV₁ declines 80 mL/yr while smoking, then 30; FEV₁ {fev} vs {fevRef} L; disability at {fevAge} (reference {fevAgeRef}).
+
+#### Bp
+
+**Middle school:** Untreated high blood pressure ({sbp}/{dbp} at this age) wears out the kidneys' filters: GFR {gfr} instead of {gfrRef}, below 60 at {ckd} and failing at {gfrAge}.
+
+**College:** Untreated hypertension from 40: BP {sbp}/{dbp}; GFR falls 2.7 mL/min/yr: {gfr} vs {gfrRef}, below 60 at {ckd}, below 15 at {gfrAge}.
+
+#### Meno
+
+**Middle school:** The menopause at {meno}, with {hrt} years of HRT: bone is lost fast for six years once oestrogen goes. T-score {t} (usually {tRef}); osteoporosis at {boneAge} instead of {boneAgeRef}.
+
+**College:** Menopause {meno}, HRT {hrt} years: the 2%/yr phase starts when oestrogen is lost (at the menopause, or when HRT stops). T-score {t} vs {tRef}; T ≤ −2.5 at {boneAge} vs {boneAgeRef}.
+
+#### Peak
+
+**Middle school:** A {peak} peak bone mass sets where the losses start from: osteoporosis at {boneAge} instead of {boneAgeRef}.
+
+**College:** Peak bone mass {peak} (±1 SD = ±12%): T-score {t} vs {tRef}; osteoporosis at {boneAge} vs {boneAgeRef}.
+
+#### Gest
+
+**Middle school:** Born at 28 weeks: the duct is less sensitive to oxygen, so it stays open. {when}, {da} mL/kg/min flows from the aorta back into the lungs (usually {daRef}), and the lungs get {qpqs} times the body's blood.
+
+**College:** Preterm duct (maturity 0.35): radius {r}% of fetal, shunt {daAbs} mL/kg/min {daDir}, Qp:Qs {qpqs} (reference {qpqsRef}); LV output {lvo} vs {lvoRef} mL/kg/min.
+
+#### Clamp
+
+**Middle school:** Cord clamped before the first breath: for a few seconds neither the placenta nor the lungs bring oxygen, and the left heart's filling falls. The lowest oxygen in the first two minutes is {minSat}% (usually {minSatRef}%).
+
+**College:** Clamping at 15 s, before aeration: LV preload falls with neither placental nor pulmonary venous return, and the nadir pre-ductal SpO₂ in the first 2 min is {minSat}% vs {minSatRef}% with clamping at 60 s, after the first breath (Bhatt 2013).
+
+#### Pvr
+
+**Middle school:** The lungs' vessels stay tight, so blood still bypasses the lungs: {when} the oxygen is {pre}% at the right hand and {post}% at the feet (usually {preRef}% and {postRef}%).
+
+**College:** PPHN: PA {ppa} vs aorta {pao} mmHg; duct {daAbs} mL/kg/min {daDir}, foramen ovale {fo} mL/kg/min; pre-/post-ductal SpO₂ {pre}/{post}% (reference {preRef}/{postRef}%).
+
+#### Lung
+
+**Middle school:** Meconium in the lungs: blood leaves the lungs with less oxygen, so the oxygen at the hand is {pre}% instead of {preRef}%.
+
+**College:** Pulmonary venous saturation 88% (ventilation–perfusion mismatch from meconium): pre-ductal SpO₂ {pre}% vs {preRef}%.
+
+#### Heart
+
+**Middle school:** With no way out of the right ventricle, all the blood coming back crosses the foramen ovale, and the lungs get only what the duct sends from the aorta: {qp} mL/kg/min (usually {qpRef}), with the oxygen at {pre}%.
+
+**College:** Pulmonary atresia: RV output zero, obligatory R→L atrial shunt {fo} mL/kg/min, duct-dependent pulmonary flow {qp} mL/kg/min (duct radius {r}%), mixed systemic SpO₂ {pre}%.
+
+#### Med
+
+**Middle school:** {medName}: {medText} Now the duct is {r}% of its width before birth, the lungs get {qp} mL/kg/min and the oxygen is {pre}% at the hand and {post}% at the feet.
+
+**College:** {medName}: duct radius {r}% of fetal, Qp {qp} mL/kg/min, pre-/post-ductal SpO₂ {pre}/{post}%.
+
+### Scenarios
+
+#### Puberty at 7: precocious puberty
+
+**Middle school:** A girl whose puberty starts at about 7. She shoots up and is the tallest in her class, but her growth plates close early, and she ends up much shorter than her parents' height would suggest.
+
+**High school:** Central precocious puberty: puberty four years early. The spurt comes at about 8, so she is tall for her age, but the sex hormones fuse her growth plates by about 11, cutting short years of childhood growth.
+
+**College:** Central precocious puberty (Δ −4 yr): PHV at ~7.7 and larger; fusion ~4 yr early; adult height ~12 cm below target, close to untreated series (Carel 2009). GnRH analogues delay fusion and recover much of the loss.
+
+**PhD / MD:** Earlier τ and fusion with the spurt scaled by 1.6; the net loss (~2.5 cm per year of advance, ~12 cm at 4 years) is a teaching rule rather than a fitted relation.
+
+#### A late bloomer
+
+**Middle school:** A boy whose puberty comes two years late. At 14 he is one of the shortest of his friends, but he keeps growing for longer and catches up.
+
+**High school:** Constitutional delay of growth and puberty: short in the early teens, a smaller spurt two years later, but more years of childhood growth, so the adult height ends close to (here a little above) the expected.
+
+**College:** Constitutional delay (Δ +2 yr): height at 14 well below the median, PHV smaller and later, adult height ~+4 cm in this model (in practice usually near target, sometimes slightly below).
+
+**PhD / MD:** The model's symmetric timing rule makes delay add height; real cohorts with constitutional delay often finish slightly below the mid-parental target.
+
+#### Growth hormone deficiency
+
+**Middle school:** A boy whose pituitary makes too little growth hormone. He grows normally as a baby, then only a few centimetres a year, and falls further behind his friends each year.
+
+**High school:** Isolated growth hormone deficiency: infancy growth is normal, because it runs on nutrition, but the childhood component needs GH. He grows about 2–3 cm a year instead of 5–6, and untreated would be a very short adult.
+
+**College:** Isolated GHD: the childhood component scaled to 0.45, velocity ~2.5–3 cm/yr from ~1 year; untreated adult height far below target. The normal first year illustrates the ICP model's GH-independent infancy component.
+
+**PhD / MD:** In reality severe congenital GHD can also slow infancy growth and cause neonatal hypoglycaemia; the model's infancy component is GH-independent by construction.
+
+#### Growth hormone deficiency, treated from 5
+
+**Middle school:** The same boy, given daily growth hormone injections from age 5. He grows fast for two years (catch-up growth) and then normally.
+
+**High school:** With growth hormone from 5, he catches up at about 1.6 times the normal rate for two years, then grows normally. Starting earlier recovers more of the lost height.
+
+**College:** GH replacement from 5: catch-up at 1.6× the childhood component for two years. Adult height approaches the target; the deficit is proportional to the years untreated.
+
+**PhD / MD:** Catch-up is a fixed 1.6× for two years; real catch-up depends on dose, the severity of deficiency and age at start.
+
+#### A lifelong smoker
+
+**Middle school:** A man who started smoking at 18 and never stopped, whose lungs are badly damaged by smoke. By his mid-60s even walking makes him breathless.
+
+**High school:** A susceptible smoker: FEV₁ falls 80 mL a year instead of 30. He reaches the disabling line (a quarter of his best lung function) at about 65.
+
+**College:** Fletcher–Peto susceptible smoker from 18: FEV₁ −80 mL/yr from 25; FEV₁ ~1.1 L at 65, disability at ~65.
+
+**PhD / MD:** Only a minority of smokers decline this fast; the mean excess decline in smokers is smaller (~10–20 mL/yr). The model shows the susceptible phenotype Fletcher and Peto highlighted.
+
+#### A smoker who stops at 45
+
+**Middle school:** The same smoker, but he stops at 45. The lung he lost does not come back, but from then on it falls at a non-smoker's pace.
+
+**High school:** Stopping at 45: FEV₁ is lower than a never-smoker's for the rest of his life, but it falls at 30 mL a year again, so he never reaches the disabling line before 90.
+
+**College:** Quitting at 45 returns the decline to 30 mL/yr; FEV₁ at 65 ~2.1 L vs 3.1 L in a never-smoker; no disability before 90. Fletcher and Peto's central message: stopping helps at any age.
+
+**PhD / MD:** No recovery of lost FEV₁ is modelled (a small early improvement after quitting is reported); the rate returns fully to the never-smoker's.
+
+#### An early menopause
+
+**Middle school:** A woman whose periods stop at 42. Without oestrogen her bones thin fast for several years, nine years earlier than usual, and she reaches osteoporosis years sooner.
+
+**High school:** An early menopause at 42 starts the fast bone loss (about 2% a year for six years) nine years early, so her bones become osteoporotic at about 70 rather than 75.
+
+**College:** Menopause at 42 without HRT: the postmenopausal fast phase begins 9 years early; T ≤ −2.5 is reached at ~70 instead of ~75 (the slower premenopausal loss is replaced by the faster late postmenopausal one for those 9 years). HRT until the usual age of the menopause is recommended after an early menopause.
+
+**PhD / MD:** The fast phase is fixed at 6 years of 2%/yr whatever the age; the bones page's remodelling model shows the cellular basis.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the hip after the menopause, year by year
+
+**College:** postmenopausal bone loss on the bones page
+
+#### A lifelong runner at 80
+
+**Middle school:** An 80-year-old man who has run all his life. His fitness still falls with age, but from much higher, so at 80 he is as fit as an inactive man in his 50s.
+
+**High school:** Endurance training raises V̇O₂max by nearly half at every age. The fall with age has the same shape, but he stays above the independence line past 90, and keeps more muscle.
+
+**College:** Lifelong endurance training: V̇O₂max ×1.45, the 18 mL/kg/min threshold not reached before 90 (vs ~85 at average activity); muscle loss halved. HRmax is unchanged (Tanaka 2001).
+
+**PhD / MD:** A multiplicative activity factor preserves the curve's shape; masters athletes may show larger absolute but similar relative declines. The model holds HRmax independent of training.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** what training does inside the muscle
+
+**College:** endurance training's effect on the muscle page
+
+#### Active from 60
+
+**Middle school:** A man who was never sporty takes up brisk walking and cycling at 60. Being active still raises his fitness and slows his loss of muscle, though less than if he had started young.
+
+**High school:** Taking up regular exercise at 60 raises fitness by about a tenth and slows the loss of muscle. Move 'Active from age' back to 25 to see what a lifetime of activity would have bought.
+
+**College:** Activity ×1.2 on V̇O₂max and ×0.7 on the rate of muscle loss, taken up at 60: the V̇O₂max gain shrinks to about half (~11%), in line with the ~15% gains of training trials in older adults. The independence threshold moves later by a few years.
+
+**PhD / MD:** The late-start penalty is a linear rule on the activity gain (full at 25, half by 65), illustrative only.
+
+#### Untreated high blood pressure
+
+**Middle school:** A woman whose high blood pressure was never treated. Over 30 years it slowly damages the small arteries in her kidneys, and their filtering falls much faster than normal.
+
+**High school:** Untreated hypertension from 40: the kidneys' GFR falls about 2.7 mL/min a year instead of 0.9. It is under 60 (chronic kidney disease) by about 61, and fails at about 77.
+
+**College:** Hypertensive nephrosclerosis: GFR decline tripled to 2.7 mL/min/yr from 40; GFR < 60 at ~61 and < 15 at ~77. Treating the pressure slows the decline.
+
+**PhD / MD:** The tripled slope is illustrative of a poorly controlled patient; decline in hypertensive CKD varies widely and depends on proteinuria and control.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** kidneys with too few working nephrons
+
+**College:** chronic kidney disease on the kidneys page
+
+###### Carry 2
+
+**Middle school:** a heart pumping against high pressure
+
+**College:** hypertension's afterload on the heart page
+
+###### Carry 3
+
+**Middle school:** forty years of untreated high blood pressure, organ by organ
+
+**College:** the cascade of target-organ damage and events, 45 to 85
+
+#### Meconium and PPHN
+
+**Middle school:** A baby born at term through green, meconium-stained waters. The lungs' vessels stay squeezed tight, so an hour after birth blood is still bypassing the lungs: the oxygen is lower in the feet than in the right hand.
+
+**High school:** Persistent pulmonary hypertension of the newborn after meconium aspiration: the lungs' resistance stays high, so the pulmonary artery's pressure matches the aorta's, blood shunts right to left through the duct and the foramen ovale, and the post-ductal saturation is well below the pre-ductal.
+
+**College:** PPHN with meconium aspiration: PVR falls only 2-fold at birth; at 1 h PA ≈ aortic pressure, with R→L ductal and atrial shunts, pre-ductal SpO₂ ~84% and post-ductal ~70%. A pre/post difference of more than 3% is a red flag on newborn pulse-oximetry screening.
+
+**PhD / MD:** PVR completes its fall over days (τ 4 days); the duct stays open because the blood crossing it is desaturated. Lung disease is one pulmonary venous saturation (88%), not a ventilation–perfusion model.
+
+#### PPHN on inhaled nitric oxide
+
+**Middle school:** The same baby breathing a little nitric oxide gas, which relaxes the lungs' vessels. More blood goes through the lungs, and the gap between hand and foot closes.
+
+**High school:** Inhaled nitric oxide reaches only the vessels of lung that is being ventilated, and relaxes them. Pulmonary resistance falls, the right-to-left shunts shrink, and the pre- and post-ductal saturations come together.
+
+**College:** Inhaled NO as a selective pulmonary vasodilator: PVR falls 3.5-fold instead of 2, the ductal R→L shunt shrinks and the foramen closes, pre-/post-ductal SpO₂ ~88/86% at 1 h. In term PPHN it reduces the need for ECMO (Abman 2015).
+
+**PhD / MD:** Modelled as a larger acute fall in PVR; the oxygenation index, ventilation strategy, surfactant, ECMO and rebound on stopping are not modelled.
+
+#### Born at 28 weeks: an open duct
+
+**Middle school:** A baby born three months early. Its duct doesn't close, so a week later blood is flowing backwards from the aorta into the lungs: the lungs get far too much blood and the heart has to work harder.
+
+**High school:** Patent ductus arteriosus of prematurity: the immature duct responds less to oxygen. As the lungs' resistance falls, blood shunts left to right from the aorta into the pulmonary artery: the lungs get about one and a half times the body's flow, and the left heart pumps the extra.
+
+**College:** Preterm PDA (maturity 0.35): at 1 week the duct is ~55% of its fetal radius, the L→R shunt ~150 mL/kg/min, Qp:Qs ~1.6 and LV output ~440 mL/kg/min, with a raised LA pressure. Consequences include pulmonary oedema and less post-ductal flow in diastole (gut, kidneys).
+
+**PhD / MD:** Pressures are means, so the diastolic steal and wide pulse pressure of a large PDA are not shown; the preterm baby uses the term haemodynamics apart from ductal maturity and a pulmonary venous saturation of 95%.
+
+#### A preterm duct closed with ibuprofen
+
+**Middle school:** The same early baby given ibuprofen, which stops the body making the prostaglandin that keeps the duct open. The duct closes and the extra blood to the lungs stops.
+
+**High school:** Ibuprofen (or indometacin, or paracetamol) blocks cyclo-oxygenase, so prostaglandin E₂ falls and the duct constricts. The left-to-right shunt is gone within a day or two.
+
+**College:** COX inhibition removes PGE₂ (and in the model makes the duct as responsive as a term one): closed functionally by ~2 days, Qp:Qs back to 1. Ibuprofen closes most preterm PDAs; whether closing them improves outcomes is debated.
+
+**PhD / MD:** Treatment acts from birth, not from when a PDA is diagnosed; COX inhibition is modelled as PGE₂ = 0 and maturity 0.95.
+
+#### Pulmonary atresia: lungs fed by the duct
+
+**Middle school:** A baby born with no way for blood to get from the right side of the heart to the lungs. At first the duct feeds the lungs from the aorta and the baby is only a little blue. On day 2 the duct is closing, and the baby turns much bluer.
+
+**High school:** In pulmonary atresia the right ventricle's outflow is blocked, so all the blood returning from the body crosses the foramen ovale and mixes in the left heart, and the lungs get blood only backwards through the ductus arteriosus. As the duct closes in the first days, the lungs' blood flow falls and the baby becomes deeply blue: a duct-dependent heart.
+
+**College:** Duct-dependent pulmonary circulation: obligatory R→L atrial shunt, complete mixing (pre- = post-ductal SpO₂), and Qp set by the duct. At day 2 the duct is constricting: Qp ~120 mL/kg/min and SpO₂ ~62%. Babies typically present with deepening cyanosis and collapse as the duct closes.
+
+**PhD / MD:** Pulmonary atresia with an intact septum is reduced to zero RV output (no RV-dependent coronary circulation, no tricuspid regurgitation); the duct follows the normal closure rule, sensing the aortic blood it carries.
+
+#### Pulmonary atresia on a prostaglandin drip
+
+**Middle school:** The same baby given a drip of prostaglandin, which keeps the duct open. The lungs keep getting blood and the oxygen stays in the 80s until an operation can make a lasting route.
+
+**High school:** An infusion of prostaglandin E₁ (alprostadil) keeps the duct open, so the lungs stay supplied from the aorta and the saturation stays around 85% while the baby is assessed for a stent or a surgical shunt.
+
+**College:** Alprostadil (PGE₁) maintains ductal patency: Qp ~390 mL/kg/min and SpO₂ ~85% at day 2. It is started on suspicion of a duct-dependent lesion; apnoea is a common side effect.
+
+**PhD / MD:** PGE₁ holds the radius at 1; over weeks the falling PVR raises pulmonary flow (Qp:Qs above 2 by 8 weeks), the overcirculation that limits how long a baby can stay on it.
+
+## Predict, then watch
+
+### Tallest in the class at 8
+
+#### Setting
+
+**Middle school:** Mia is 8. She has started to develop breasts and is suddenly the tallest girl in her class, taller than her friends by a head. Her parents are of average height.
+
+**High school:** An 8-year-old girl has breast development that began a year ago and is growing fast: she is well above the average height for her age. Her parents are average height.
+
+**College:** An 8-year-old girl with breast development from age 7 and rapid linear growth (height well above the median); bone age is advanced. Mid-parental height is average.
+
+**PhD / MD:** A girl with thelarche at 7 and accelerated growth velocity, advanced skeletal maturation and an average mid-parental target.
+
+#### Ask
+
+**Middle school:** How tall will she be as an adult?
+
+**College:** What happens to her final adult height without treatment?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Taller than average: she is ahead already
+
+**College:** Above target: the early advantage persists
+
+###### Reconcile
+
+**Middle school:** She is tall now, but she is spending her growing time early. The same hormones that bring the spurt also close the growth plates, and hers close years before her friends'. They keep growing after she has stopped.
+
+**College:** The early height advantage is transient: sex steroids advance skeletal maturation and epiphyseal fusion, so the years of childhood growth before fusion are lost. Final height falls below target.
+
+##### Hypothesis 2
+
+**Middle school:** Shorter than average: she will stop growing early
+
+**College:** Below target: early epiphyseal fusion
+
+###### Reconcile
+
+**Middle school:** Yes. The sex hormones of puberty make her shoot up, then close her growth plates. Starting four years early, she stops growing at about 11, and ends up roughly 12 cm shorter than expected. Medicine that pauses puberty can give back much of that.
+
+**College:** Correct. Precocious puberty advances both the spurt and fusion; untreated, adult height is reduced (here ~12 cm below target). GnRH analogue treatment suppresses the axis and recovers much of the loss when started early (Carel 2009).
+
+##### Hypothesis 3
+
+**Middle school:** Average: it all evens out
+
+**College:** At target: timing does not affect final height
+
+###### Reconcile
+
+**Middle school:** Small differences in timing do roughly even out, but four years is too much: she loses several years of childhood growth that the extra spurt can't make up.
+
+**College:** Within the normal range timing changes final height only modestly; a four-year advance removes far more childhood growth than the larger spurt adds.
+
+##### Hypothesis 4
+
+**Middle school:** Taller, because she must have extra growth hormone
+
+**College:** Above target: excess GH
+
+###### Reconcile
+
+**Middle school:** Growth hormone is not the cause here: it is the sex hormones of puberty, which come too early. They speed growth now and stop it early.
+
+**College:** The acceleration comes from sex steroids (which also amplify GH pulses), not primary GH excess; GH excess (gigantism) would not advance puberty or close the plates early.
+
+**Deeper:** In central precocious puberty, early reactivation of the hypothalamic GnRH pulse generator raises gonadal sex steroids, which accelerate growth (partly through amplified GH–IGF-1 pulses) and, through oestrogen acting on the growth plate, advance skeletal maturation faster than height. The epiphyses fuse early and adult height falls below the genetic target, by an average of about 10 cm or more in untreated girls with onset before 6–8 years. GnRH analogues, which desensitise pituitary GnRH receptors, halt progression and improve final height most when started young (Carel 2009). In Karlberg's ICP model the loss is the childhood component cut off by early fusion.
+
+### Is it too late to stop?
+
+#### Setting
+
+**Middle school:** Dave started smoking at 18. At 45 his doctor finds his lungs are already worse than they should be, and he stops for good. He is now 65.
+
+**High school:** A man smoked from 18 and his lung function was falling fast. At 45 he stopped. Now 65, he wonders whether stopping made any difference.
+
+**College:** A man who smoked from 18, with an accelerated FEV₁ decline on spirometry, stopped at 45. He is reviewed at 65.
+
+**PhD / MD:** A susceptible smoker (FEV₁ declining ~80 mL/yr) who quit at 45, reviewed at 65.
+
+#### Ask
+
+**Middle school:** What has stopping done to his lungs?
+
+**College:** What is the effect of cessation on his FEV₁ trajectory?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Nothing: the damage was done, his lungs keep falling fast
+
+**College:** No change: the decline continues at the smoker's rate
+
+###### Reconcile
+
+**Middle school:** That is the common fear, but the lungs answer quickly: from the day he stopped they lost air at a non-smoker's pace.
+
+**College:** Fletcher and Peto showed the opposite: after cessation the rate of decline returns to that of a never-smoker. The model's rate at 65 is 30 mL/yr.
+
+##### Hypothesis 2
+
+**Middle school:** His lungs heal back to normal
+
+**College:** FEV₁ recovers to the never-smoker's value
+
+###### Reconcile
+
+**Middle school:** The lung lost while smoking doesn't come back: his FEV₁ stays about a litre below a never-smoker's for the rest of his life.
+
+**College:** Lost FEV₁ is largely not regained (a small early improvement aside); the curve runs parallel to the never-smoker's, about 1 L lower.
+
+##### Hypothesis 3
+
+**Middle school:** The loss slows to normal, so he may never be disabled
+
+**College:** The decline returns to normal: disability is postponed or avoided
+
+###### Reconcile
+
+**Middle school:** Yes. What he lost stays lost, but from 45 his lungs lost air at the normal pace, so he never reaches the disabling line before 90. Had he kept smoking he would have been disabled at about 65.
+
+**College:** Correct. FEV₁ at 65 is ~2.1 L (vs ~3.1 L never-smoker, ~1.1 L if he had continued); with a 30 mL/yr slope it does not reach 25% of its age-25 value before 90.
+
+**Deeper:** Fletcher and Peto's eight-year study of London working men (1977) found that FEV₁ in never-smokers falls slowly and steadily, that a susceptible minority of smokers lose it several times faster, and that after stopping the rate of decline reverts to that of non-smokers, without recovery of the function already lost. Their figure of FEV₁ as a percentage of its value at 25 against age, with lines for disability and death, is the basis of this chart: stopping at 45 bends the curve parallel to the never-smoker's, postponing disability, while stopping at 65 only slows a curve already near the line. The Lung Health Study later confirmed the slower decline after quitting.
+
+### Still running at 80
+
+#### Setting
+
+**Middle school:** Arthur has run several times a week all his life and still runs at 80. His neighbour, the same age, has never exercised much.
+
+**High school:** An 80-year-old man has trained for endurance running since his twenties. His neighbour of the same age has been averagely active.
+
+**College:** An 80-year-old lifelong endurance athlete is compared with an age-matched man of average activity.
+
+**PhD / MD:** A lifelong masters endurance athlete aged 80 versus an age-matched control of average activity.
+
+#### Ask
+
+**Middle school:** What has a life of running done for his fitness?
+
+**College:** How does lifelong training change his aerobic reserve?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** He hasn't aged: still as fit as at 25
+
+**College:** Training abolishes the age-related decline
+
+###### Reconcile
+
+**Middle school:** Even athletes lose fitness with age: his fell by more than half since 25, like everyone's. But he started so much higher that he is still far above his neighbour.
+
+**College:** V̇O₂max declines with age in athletes too, with the same accelerating shape; training shifts the curve upward rather than flattening it.
+
+##### Hypothesis 2
+
+**Middle school:** Still aging, but from higher, so he stays independent for years longer
+
+**College:** Same decline from a higher peak: the independence threshold is crossed much later
+
+###### Reconcile
+
+**Middle school:** Yes. His fitness falls with age like his neighbour's, but from nearly half as much again, so he stays above the line needed to live independently past 90, and he keeps more muscle.
+
+**College:** Correct. V̇O₂max ×1.45 at every age: ~31 vs ~22 mL/kg/min at 80; the 18 mL/kg/min line is not reached before 90 (vs ~85), and muscle is lost at half the rate.
+
+##### Hypothesis 3
+
+**Middle school:** By 80 it makes no difference
+
+**College:** Training benefits are lost by old age
+
+###### Reconcile
+
+**Middle school:** The difference is still large at 80: he is as fit as an average man in his 50s.
+
+**College:** Cross-sectional and longitudinal data show masters athletes keep a large V̇O₂max advantage into their 80s.
+
+**Deeper:** V̇O₂max is the product of maximal cardiac output and arteriovenous O₂ difference. With age, maximal heart rate falls (about 208 − 0.7 × age, independent of training: Tanaka 2001), and stroke volume and peripheral extraction decline; longitudinal data show the decline accelerates from ~3–6% per decade in the 20s–30s to over 20% per decade in the 70s, in active and sedentary people alike (Fleg 2005). Training raises the curve at every age. Because about 18 mL/kg/min is needed to live independently (Paterson 1999), a higher curve postpones the age at which that line is crossed by a decade or more: the case for exercise as the most effective intervention against frailty.
+
+### Pink hands, bluer feet
+
+#### Setting
+
+**Middle school:** A baby born at term through green, meconium-stained waters is breathing fast. An hour after birth, a probe on her right hand reads 84% oxygen and one on her foot reads 70%.
+
+**High school:** A baby born at term through meconium-stained waters is breathing fast an hour after birth. A pulse oximeter on the right hand reads 84%, and on a foot 70%. The cord was clamped at one minute.
+
+**College:** A term neonate born through meconium-stained liquor is tachypnoeic at 1 h. Pulse oximetry: right hand 84%, foot 70%. Cord clamped at 60 s.
+
+**PhD / MD:** Term neonate, meconium-stained liquor, tachypnoea; pre-ductal SpO₂ 84%, post-ductal 70% at 1 h.
+
+#### Ask
+
+**Middle school:** Why is the foot's reading lower than the hand's?
+
+**College:** What explains the difference between the pre- and post-ductal saturations?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Cold feet: the blood moves slowly through them
+
+**College:** Peripheral vasoconstriction in the feet
+
+###### Reconcile
+
+**Middle school:** Cold feet can make a probe hard to read, but they don't lower the oxygen in the arteries. Here dark blood is joining the aorta before it reaches the legs: it comes from the lung artery, through the duct, below the branch to the right arm.
+
+**College:** Poor perfusion affects the signal, not the arterial saturation. The difference is anatomical: R→L ductal flow enters the aorta distal to the right subclavian artery, so only post-ductal territory gets the desaturated pulmonary arterial blood.
+
+##### Hypothesis 2
+
+**Middle school:** Dark blood is skipping the lungs through the duct, into the aorta after the arm's branch
+
+**College:** Right-to-left shunting through the ductus arteriosus
+
+###### Reconcile
+
+**Middle school:** Yes. The lungs' vessels haven't relaxed, so the lung artery's pressure is as high as the aorta's and its dark blood takes the old shortcut through the duct. The duct joins the aorta after the branch to the right arm, so the hand gets better blood than the feet.
+
+**College:** Correct. PVR stays near systemic, so PA pressure ≈ aortic and blood shunts R→L through the duct into the descending aorta, distal to the right subclavian artery. The foramen ovale shunts too, which lowers the pre-ductal value as well. Pulmonary vasodilation (oxygen, inhaled nitric oxide) is the treatment.
+
+##### Hypothesis 3
+
+**Middle school:** A hole between the top chambers lets dark blood into the left heart
+
+**College:** Right-to-left shunting across the foramen ovale alone
+
+###### Reconcile
+
+**Middle school:** The foramen ovale is open here too, but blood crossing it goes to the left heart and then to the hand and the feet alike: it can't make one lower than the other. Only the duct can.
+
+**College:** Atrial R→L shunting desaturates the whole left ventricular output, pre- and post-ductal equally: it explains why the pre-ductal value is low, not the difference.
+
+##### Hypothesis 4
+
+**Middle school:** The meconium stops the lungs taking up oxygen
+
+**College:** Intrapulmonary shunt from meconium aspiration
+
+###### Reconcile
+
+**Middle school:** The meconium does lower the oxygen a little, but for the whole body: blood leaving the lungs goes to the hand and the feet alike. A difference between them needs a shortcut that joins the aorta between the two.
+
+**College:** Parenchymal disease lowers the pulmonary venous saturation and so all arterial blood equally; it adds to the pre-ductal hypoxaemia, but a pre/post gradient places the shunt at the duct.
+
+**Deeper:** In persistent pulmonary hypertension of the newborn the normal fall in pulmonary vascular resistance at birth fails, from maladaptation (meconium aspiration, sepsis), maldevelopment or underdevelopment (congenital diaphragmatic hernia). With pulmonary arterial pressure at or above systemic, deoxygenated blood crosses the ductus arteriosus into the descending aorta and the foramen ovale into the left atrium. Because the duct inserts distal to the right subclavian artery, the right hand is pre-ductal and the feet post-ductal: a gradient of more than 3–5% places shunting at the duct, while atrial shunting lowers both. Oxygen, inhaled nitric oxide and treating the lung disease lower PVR (Abman 2015); newborn pulse-oximetry screening uses the same comparison of hand and foot.
+
+### Fine at birth, blue on day 2
+
+#### Setting
+
+**Middle school:** A baby is born a little blue but feeds well, with an oxygen reading of about 80%. On the second day he becomes much bluer and breathes fast; his oxygen is now about 60%. His chest X-ray shows clear lungs.
+
+**High school:** A newborn has an oxygen saturation of about 80% after birth but is otherwise well. On day 2 he becomes bluer and breathless, with a saturation of about 60% that barely rises with oxygen. His lungs are clear on X-ray.
+
+**College:** A term neonate with SpO₂ ~80% after birth, otherwise well. On day 2: increasing cyanosis (SpO₂ ~60%, little response to oxygen) and tachypnoea; clear lung fields; identical pre- and post-ductal saturations.
+
+**PhD / MD:** Term neonate, SpO₂ ~80% at birth, ~60% on day 2 with a failed hyperoxia test, clear lung fields and no pre/post-ductal gradient.
+
+#### Ask
+
+**Middle school:** Why is he getting bluer on day 2?
+
+**College:** What explains the deterioration on day 2?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** His lungs have got an infection
+
+**College:** Pneumonia
+
+###### Reconcile
+
+**Middle school:** His lungs are clear and would take up oxygen if blood reached them. The problem is how much blood gets there: less and less each hour.
+
+**College:** Clear lung fields and a failed hyperoxia test point away from parenchymal disease towards too little pulmonary blood flow.
+
+##### Hypothesis 2
+
+**Middle school:** The duct that feeds his lungs is closing
+
+**College:** Closure of the ductus arteriosus in a duct-dependent lesion
+
+###### Reconcile
+
+**Middle school:** Yes. His right ventricle has no way out, so his lungs only get blood backwards from the aorta through the duct. The duct closes on its usual timetable, so less blood reaches the lungs each hour and he turns bluer. A prostaglandin drip opens it again.
+
+**College:** Correct. With pulmonary atresia, Qp depends on L→R ductal flow; the duct constricts as PGE₂ falls, so Qp and SpO₂ fall over the first days. Alprostadil restores patency (run the 'on a prostaglandin drip' scenario) until a stent or shunt.
+
+##### Hypothesis 3
+
+**Middle school:** The hole between the top chambers is closing
+
+**College:** Closure of the foramen ovale
+
+###### Reconcile
+
+**Middle school:** Here that hole has to stay open, because all the blood coming back to the right side must cross it. It does: the right atrium's pressure keeps the flap pushed open. The trouble is further on, at the duct.
+
+**College:** The atrial communication is obligatory and stays open because RA pressure exceeds LA; restriction would cause venous congestion and low output, not the steady fall in Qp seen here.
+
+##### Hypothesis 4
+
+**Middle school:** His heart is getting tired
+
+**College:** Myocardial failure
+
+###### Reconcile
+
+**Middle school:** His left ventricle is working hard, but it is pumping fine. Blue means too little blood is reaching the lungs, not that the heart is failing.
+
+**College:** Cyanosis with complete mixing tracks Qp:Qs; LV output is high here. Low output would show as poor perfusion and acidosis before a fall in saturation.
+
+**Deeper:** When the right ventricle has no outlet (pulmonary atresia, critical pulmonary stenosis, some forms of tricuspid atresia), the lungs are supplied only by left-to-right flow from the aorta through the ductus arteriosus. The duct closes on its normal timetable regardless, as oxygen and the loss of placental prostaglandin E₂ constrict it, so pulmonary blood flow falls over the first days and cyanosis deepens: the classic presentation of a duct-dependent lesion in the first week. An infusion of prostaglandin E₁ (alprostadil) reopens and holds it, buying time for a ductal stent or a systemic-to-pulmonary shunt (Rudolph 2009). Antenatal ultrasound and newborn pulse-oximetry screening aim to find these babies before the duct closes.
+
+## See also
+
+- [Heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [Bones](https://drtomforce.github.io/HumanPhysiology/organs/bones.html)
+- [Muscles](https://drtomforce.github.io/HumanPhysiology/organs/muscles.html)
+- [Lungs](https://drtomforce.github.io/HumanPhysiology/organs/lungs.html)
+- [Kidneys](https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html)
+- [Endocrine glands](https://drtomforce.github.io/HumanPhysiology/organs/glands.html)
+- [Reproductive organs](https://drtomforce.github.io/HumanPhysiology/organs/reproductive.html)
+- [Exercise, whole body](https://drtomforce.github.io/HumanPhysiology/explore/exercise.html)
+- [Homeostasis loops](https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html)
+- [High blood pressure](https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html)
+- [Obesity](https://drtomforce.github.io/HumanPhysiology/explore/obesity.html)
+
+## Glossary
+
+- **growth plate**: A disc of cartilage near each end of a long bone where new bone is made, lengthening it. The plates close (fuse) at the end of puberty, and growth in height stops.
+- **growth hormone**: A hormone from the pituitary, released in pulses, mostly in deep sleep. Through IGF-1 from the liver it drives childhood growth; too little gives slow growth, too much in childhood gives gigantism.
+- **IGF-1**: Insulin-like growth factor 1: made mainly by the liver in answer to growth hormone, it carries much of GH's growth-promoting effect to the growth plates and tissues.
+- **peak height velocity**: The fastest growth of the pubertal spurt, in centimetres a year: about 8 in girls at about 11.5 to 12 and about 9 to 10 in boys at about 13.5 to 14.
+- **puberty**: The years in which a child's body becomes an adult's, started by GnRH pulses from the hypothalamus and driven by the sex hormones; it brings the growth spurt and then ends growth.
+- **precocious puberty**: Puberty that starts unusually early: before 8 in girls or 9 in boys. It makes a child tall early but can leave them short as an adult, because the growth plates close early.
+- **mid-parental height**: The expected adult height from the parents' heights: their average, plus 6.5 cm for a boy or minus 6.5 cm for a girl. Most children end within about 8.5 cm of it.
+- **V̇O₂max**: The most oxygen the body can take up and use each minute in all-out exercise, per kilogram of body weight: a measure of aerobic fitness. About 45 mL/kg/min in a young man of average fitness.
+- **FEV₁**: Forced expiratory volume in one second: how much air you can blow out in the first second of a hard breath out, from full lungs. About 4 litres in a young man.
+- **GFR**: Glomerular filtration rate: how much blood plasma the kidneys filter each minute, about 120 mL/min in a young adult (per 1.73 m² of body surface). Below 60 for three months is chronic kidney disease; below 15 is kidney failure.
+- **sarcopenia**: The loss of muscle mass and strength with age, enough to make everyday tasks hard and falls more likely.
+- **T-score**: Bone density compared with a healthy young adult's, in standard deviations. −1 to −2.5 is osteopenia (thin bone); −2.5 or below is osteoporosis.
+- **osteoporosis**: Bone so thin (a T-score of −2.5 or below) that it breaks from a fall from standing height or less, most often the wrist, the spine and the hip.
+- **osteopenia**: Bone thinner than a young adult's but not yet osteoporotic: a T-score between −1 and −2.5.
+- **menopause**: The end of menstrual periods, when the ovaries run out of follicles and stop making oestrogen; at a median age of about 51 in Europe. Before 45 it is called early.
+- **HRT**: Hormone replacement therapy: oestrogen (with a progestogen if the womb is still there) taken after the menopause. It relieves symptoms and prevents bone loss while it is taken.
+- **reserve**: The capacity an organ has beyond what it needs at rest: the extra the heart, lungs, kidneys or muscles can give in effort or illness. Ageing shrinks reserve long before it changes resting function.
+- **GnRH analogue**: A drug like the hypothalamus's GnRH that, given continuously, switches the pituitary's response off: used to pause precocious puberty.
+- **infancy component**: In Karlberg's ICP model, the part of growth that runs from before birth and fades over the first 2–3 years, driven mainly by nutrition.
+- **constitutional delay**: A healthy child whose growth and puberty run later than average (often like a parent's): short in the early teens, with growth that continues longer.
+- **foramen ovale**: An oval opening with a flap between the heart's two atria. Before birth it lets oxygen-rich blood cross to the left heart; after birth the left atrium's higher pressure shuts the flap.
+- **ductus arteriosus**: A short vessel from the pulmonary artery to the aorta that lets blood bypass the fetus's lungs. It closes in the first days after birth; if it stays open it is a patent ductus arteriosus (PDA).
+- **ductus venosus**: A fetal vein that carries part of the oxygen-rich blood from the umbilical vein past the liver into the inferior vena cava. It closes in the first weeks after birth.
+- **PPHN**: Persistent pulmonary hypertension of the newborn: the lungs' vessels fail to relax at birth, so blood keeps bypassing the lungs through the fetal shunts and the baby stays blue.
+- **pre-ductal**: Blood from the aorta before the ductus arteriosus joins it, measured on the right hand; post-ductal blood, measured on a foot, comes after it. A difference shows blood shunting through the duct.
+- **alprostadil**: A prostaglandin E₁ drug given by drip to keep the ductus arteriosus open in a baby whose lungs or body depend on it.
+- **duct-dependent**: A heart defect in which blood can reach the lungs (or the body) only through the ductus arteriosus, so the baby becomes very unwell when the duct closes.
+- **pulmonary atresia**: A heart defect in which the pulmonary valve is sealed, so no blood can leave the right ventricle for the lungs.
+- **Qp:Qs**: The ratio of blood flow through the lungs (Qp) to blood flow through the body (Qs). It is 1 when the circulation runs in series; above 1 when blood shunts from left to right.
+- **meconium**: A baby's first stool. Passed before birth, it can be breathed in and inflame the lungs (meconium aspiration).
+- **inhaled nitric oxide**: A gas breathed in at a few parts per million that relaxes the blood vessels of the lungs it reaches, used to treat PPHN.

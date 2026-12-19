@@ -7,6 +7,7 @@
    The quick checks, in order:
      - node organs/sync-engine.mjs --check       every page has the template's shared engine
      - node explore/sync-questions.mjs --check   the hub and the body's side panel list every question
+     - node tools/build-agent-files.mjs --check  llms.txt, text/, data/, the sitemap and the pages' JSON-LD are current
      - node fact-check/scan.mjs --in-step        the ledger and status.js are in step with the pages
                                                  (rows still unchecked are fine)
      - the offline fact-check tool checks (factcheck-fetch, -net, -scan)
@@ -36,6 +37,7 @@ const OFFLINE = ["factcheck-fetch-check", "factcheck-net-check", "factcheck-scan
 const quick = [
   { name: "sync-engine", cmd: ["organs/sync-engine.mjs", "--check"] },
   { name: "sync-questions", cmd: ["explore/sync-questions.mjs", "--check"] },
+  { name: "agent-files", cmd: ["tools/build-agent-files.mjs", "--check"] },
   { name: "fact-check ledger", cmd: ["fact-check/scan.mjs", "--in-step"] },
   ...OFFLINE.map(n => ({ name: n, cmd: [`tests/${n}.mjs`] })),
 ];

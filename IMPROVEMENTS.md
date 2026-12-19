@@ -26,7 +26,7 @@ Check and show what exists before adding more.
 3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
 4. Accessibility ([5](#5-shared-and-supporting-work)): keyboard access, reduced motion and colour-blind-safe system colours.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-6. The files for AI agents and search ([8.1](#81-generated-files-node-toolsbuild-agent-filesmjs---check-says-when-they-are-stale), [8.3](#83-structured-data-and-citations)), which are small and change no page.
+6. Check the vitals file's reference ranges ([8](#8-readable-by-ai-agents-and-search)).
 7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
 8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([9](#9-improve-the-3d-models-of-organs)).
 
@@ -41,7 +41,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 5. **Changes bar** through `OrganPage.alter()`: every control registers a change, lists the sections it reaches, and adds a "Because of …" note there. Undo, reset and a shareable link all work.
 6. **Scenarios** (`alter.scenarios`): 4–6 ready-made cases that set several controls at once.
 7. **Healthy reference** through `OrganPage.delta()`: dashed healthy traces, ▲/▼ readouts and the healthy value in the hero stats.
-8. **Wired into `index.html`**: an entry in `ORGAN_PAGES`, links in both directions that carry `level` and `hour`, and glossary terms for every new word.
+8. **Wired into `index.html`**: an entry in `ORGAN_PAGES`, links in both directions that carry `level` and `hour`, and glossary terms for every new word; then `node tools/build-agent-files.mjs`, so the page has its text and data files and is in `llms.txt`.
 9. **README** updated with a row for the page in the organ table: one line, what you can do there.
 10. **Export**: every figure has an id, an `aria-label` and a `data-export-name`; canvases are sized by a helper that reads `window.__exportDpr` and sets `node.__fit`; live recordings are added to the CSV with `OrganPage.exportData()`, and `node tests/export-check.mjs <page>` passes.
 11. **Facts checked** (see `FACTUAL_CHECK.md`): the page's numbers agree with the consistency registry there, the PhD / MD text names its key sources, every ledger row it approves cites sources from `fact-check/sources.json`, with `--by claude-nightly-<date>`, as `--lookup <id>:<locator> --url <the page it fetched> --quote "<text copied from that page>"` only for a passage it actually fetched and read in the session, and as `--memory <id>` otherwise, and after `node fact-check/scan.mjs --update`, `node fact-check/scan.mjs --check --page <id>` passes, or the page is listed as unchecked in `FACTUAL_CHECK.md`. Add the page's drawing and UI constants and functions to `ledger.ignore` in `fact-check/ledger.json`.
@@ -301,21 +301,10 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), 
 
 ## 8. Readable by AI agents and search
 
-An agent that fetches the site sees almost none of it. `index.html` is ~1.4 MB, more than most agent fetchers read, and its text sits in `<script type="application/json">` blocks, which many of them drop. The vitals are computed in JavaScript, so they appear nowhere as plain text. The fix is small files beside the app, built from the sources that already exist, never written by hand.
-
-### 8.1 Generated files (`node tools/build-agent-files.mjs`, `--check` says when they are stale)
-- **`data/*.json`**: `#body-content`, `#body-glossary` and `#body-hours` from `index.html`, and each organ page's JSON blocks, copied out as they are, with a short schema note.
-- **`data/vitals.json`**: the vitals model run at fixed times (every 30 min over the day, at rest and in the run), with units and reference ranges per channel (`heart_rate_bpm`, `stroke_volume_ml`, `cardiac_output_l_min`, `blood_pressure_mmhg`, `spo2_pct`, `glucose_mmol_l`, `core_temp_c`, the hormones). Reuse the CSV export's code rather than a second model.
-- **`llms-full.txt`**: all the text as markdown, organ by organ and system by system, each part of the day at all four reading levels, with the baselines and the glossary. One fetch, no JavaScript.
-- **`llms.txt`**: what the site is, the organ pages, Questions, Fact check, and links to the files above and to `fact-check/ledger.json` and `fact-check/sources.json`.
-- **`sitemap.xml`**: the body, the 17 organ pages, the hub, Fact check and the data files. On a project site (`drtomforce.github.io/HumanPhysiology/`) crawlers don't find it on their own: submit it in Google Search Console.
-- Not `robots.txt`: crawlers read it only at the domain root, so one in this folder is ignored, and without one everything may be crawled.
-
-### 8.3 Structured data and citations
-- **JSON-LD**: a `LearningResource` (with `educationalLevel` for the four reading levels) on the body and each organ page, linking to `data/` and the fact-check sources.
-- **Citations beside the claims**: each number in the data files carries its ledger key, so an agent can find its sources in `fact-check/ledger.json` without opening the Fact check page.
-- **Tests**: the build's `--check` among the quick checks in `tests/run-all.mjs`.
-- Simplified: the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
+`llms.txt`, the text and data files, the sitemap and the JSON-LD are built by `node tools/build-agent-files.mjs`, and `data/vitals.json` by `node tools/build-vitals.mjs` (see the README). Open:
+- Submit `sitemap.xml` in Google Search Console: on a project site crawlers don't find it on their own (and a `robots.txt` here would be ignored, since crawlers read it only at the domain root).
+- Facts not yet checked: the reference ranges in `VITAL_RANGES` (`index.html`) are in the ledger, unchecked.
+- Simplified: the text files print every level of every text, and tables at High school only; vitals.json is the healthy day only, at cycle day 8, with no scenarios; the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
 
 ## 9. Improve the 3D-models of organs
 The heart is the first, rather rough, 3D-model of an organ. Wee need to make a plan on how to formalize the 3D-modeling of organs. Try the ideas on a copy, so `organs/*.html` and the shared engine stay as they are.Use the `lab/` folder. 
@@ -331,7 +320,6 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 ### 10.1 The guide
 - A way to reach the seven explore pages that only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
 - *When things go wrong* (the DKA case), *Keeping the balance* (homeostasis), a path for each explore page; *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
-- `data/guide.json` from the same paths and a link in `llms.txt` ([8.1](#81-generated-files-node-toolsbuild-agent-filesmjs---check-says-when-they-are-stale)), so an AI tutor leads the same route.
 
 ### 10.2 A calm body view
 - A system card's first journey with *more journeys*; *Today's plan* (it repeats the timeline's bands) and *Look closer* folded; the vitals as a swipeable strip on phones; Ctrl+F doesn't find what Simple hides on the body (`hidden="until-found"` would, as on the organ pages).

@@ -1,0 +1,777 @@
+# Exercise, whole body
+
+> A walk, the evening run, a race or a marathon: the same few minutes of effort reach every organ at once. Set a pace, a person and a day, and watch the heart, lungs, muscles, liver, skin and kidneys answer together, and see which one gives out first.
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/exercise.html · Data: https://drtomforce.github.io/HumanPhysiology/data/exercise.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** Asleep, the body is at its least active: the heart pumps about 5 litres a minute and the muscles take only a fifth of it. Exercise can multiply that four or five times within a minute.
+
+**High school:** At rest the cardiac output is about 5 L/min and the muscles take about a fifth of it. In a hard effort output rises four- to fivefold and the muscles take more than four-fifths.
+
+**College:** Resting oxygen uptake is about 3.5 mL/kg/min (one MET); maximal uptake is 10–20 times higher. The range between them, the aerobic reserve, sets how hard any pace feels.
+
+**PhD / MD:** Resting VO₂ of ~250 mL/min against a VO₂max of 2.3–4 L/min in healthy adults (and over 5 L/min in elite endurance athletes) gives a metabolic scope of 10–20.
+
+### Rest
+
+**Middle school:** Sitting still, your heart beats about 65 times a minute and you breathe about 7 litres of air a minute. Stand up and start walking, and both rise within seconds.
+
+**High school:** At rest the gut, liver and kidneys get almost half of the blood. Start to exercise and that share shrinks as the muscles take more.
+
+**College:** At rest splanchnic and renal circulations take ~45% of a 5.6 L/min cardiac output; with exercise sympathetic vasoconstriction there and metabolic vasodilatation in muscle redistribute it.
+
+**PhD / MD:** The redistribution is mostly sympathetic: renal and splanchnic flows fall roughly in proportion to heart rate above rest, while functional sympatholysis lets contracting muscle escape the same vasoconstriction (Rowell 1974; Saltin 2007).
+
+### Meal
+
+**Middle school:** Right after a big meal, the gut needs a lot of blood. That's one reason a hard run on a full stomach can feel awful.
+
+**High school:** After a meal the gut's blood flow nearly doubles. Hard exercise then competes with digestion, and the gut usually loses.
+
+**College:** Postprandial splanchnic hyperaemia competes with exercise hyperaemia; strenuous exercise reduces splanchnic flow by up to 80%, slowing gastric emptying and absorption.
+
+**PhD / MD:** Exercise above ~70% VO₂max slows gastric emptying and reduces splanchnic perfusion enough to cause gastrointestinal symptoms in many endurance athletes (de Oliveira 2014).
+
+### Exercise
+
+**Middle school:** This is the body's evening run: a steady jog at 8 km/h. The heart beats about 150 times a minute, pumping three times as much blood as at rest, and most of it goes to the legs.
+
+**High school:** The evening run: about 70% of VO₂max for an active person. Heart rate ~150/min, cardiac output ~16 L/min, about 70% of it to the working muscles, lactate around 2–3 mmol/L and core temperature rising towards 38 °C.
+
+**College:** A steady run at about 72% VO₂max, between the two lactate thresholds: oxygen uptake ~2.1 L/min, cardiac output ~16 L/min, RER ~0.93, lactate ~3 mmol/L, core temperature ~38.2 °C after 45 minutes.
+
+**PhD / MD:** The reference session: an active 35-year-old (VO₂max 42 mL/kg/min) running 45 min at 8 km/h in 20 °C air, drinking to thirst. Every ▲/▼ on this page compares with it.
+
+## Where the blood goes
+
+**Middle school:** When you start to run, almost every organ changes what it is doing. The heart pumps faster and harder, the lungs breathe more, the muscles take most of the blood, the skin sweats, and the gut and kidneys make do with less. Watch the session play, and tap any organ to see what it is doing and why.
+
+**High school:** The heart sits in the middle: everything it pumps goes through the lungs and then out to the organs, each flow drawn as wide as the blood it carries. As the effort rises the muscles' share grows from a fifth to more than four-fifths, the skin's rises with the body's heat, and the gut and kidneys are squeezed. The bar at the bottom shows the split.
+
+**College:** Cardiac output and its distribution at the playhead. Muscle flow is what remains after the brain (autoregulated, falling a little with hypocapnia), the coronary circulation (following the rate–pressure product), the kidneys and splanchnic bed (vasoconstricted in proportion to effort), the skin (thermoregulatory, competing with muscle near maximal effort) and other tissue.
+
+**PhD / MD:** Flows follow the model's rules for each bed (see the inspector for each). Muscle perfusion is computed as the residual, which captures the near-linear rise of leg blood flow with work rate (Saltin 2007) while letting skin flow compete for cardiac output in the heat.
+
+## A session, minute by minute
+
+**Middle school:** Choose who is exercising, how fast and for how long, the weather and what they drink, then watch the minutes go by. Some things answer in seconds (the heart and breathing), some over half an hour (heat and sweat), and some over hours (the muscles' sugar store). Whichever runs out first sets how long you can keep going.
+
+**High school:** Set the pace, the person and the conditions. Oxygen uptake and heart rate settle within a few minutes; above the lactate threshold a reserve drains and lactate climbs; over an hour heat and sweat raise the heart rate (drift); over two or three hours glycogen runs out (the wall). The readouts compare your session with the body's usual evening run.
+
+**College:** The model steps every five seconds through five minutes' rest, the session and thirty minutes' recovery. Oxygen-uptake kinetics, a critical-intensity reserve (D′) with lactate, cardiac output from the Fick relation, a heat balance with sweat limited by air humidity, water and sodium balance, and a fuel model with muscle and liver glycogen and blood glucose all run together.
+
+**PhD / MD:** Fatigue enters in four ways, each a rule: D′ exhaustion above critical intensity, muscle glycogen below 6% of the start (pace capped near the crossover point), blood glucose below 3.2 mmol/L and core temperature above 39.7 °C (pace capped at a walk). The first to arrive sets the outcome.
+
+## From a walk to a sprint
+
+**Middle school:** The same paces for four people: someone who never exercises, someone who is active, a trained runner and the active person taking a β-blocker. Each pace is held for eight minutes. Fitter people use less of their maximum at the same pace, so their heart rate and lactate stay lower and they burn more fat.
+
+**High school:** Each line is one person from a walk at 4 km/h up to a sprint, each pace held for eight minutes. Oxygen uptake levels off at each person's VO₂max; heart rate climbs to the maximum; lactate stays low and then turns sharply upward at the threshold; fat burning rises and then falls. A line stops at the fastest pace that person can hold for eight minutes.
+
+**College:** Steady-state responses at each pace (the value at eight minutes). Training raises VO₂max and maximal stroke volume (not maximal heart rate), shifts the lactate thresholds and the crossover to a higher fraction of VO₂max, and raises peak fat oxidation (Fatmax). A β-blocker lowers maximal heart rate and, a little, VO₂max.
+
+**PhD / MD:** The oxygen cost of each pace is the ACSM metabolic equation; the curves differ only through each person's parameters (VO₂max, resting heart rate, thresholds, crossover, D′ and the β-blocker's chronotropic effect). The table reads the pace at 4 mmol/L, peak fat oxidation and its pace, and the fastest pace held for eight minutes.
+
+## Exercise through every system
+
+**Middle school:** Exercise is not just muscles. Tap a system to see it at work on the whole body.
+
+**High school:** Every system takes part: the nervous system sets the pace and the heart rate, the hormones release fuel, the heart, lungs and blood deliver oxygen, the skin gets rid of heat, and the kidneys hold on to water. Each card links to that system animated on the body.
+
+**College:** Each system's card says what exercise does to it, and links to that system animated on the whole body.
+
+**PhD / MD:** Each system's card links back to the body view with that system live.
+
+## Parts
+
+### The heart
+
+**Middle school:** Each beat pumps a bit more blood when you exercise, and the heart beats much faster. Together that makes three to four times as much blood a minute. The heart muscle itself needs more blood too, so its own arteries open wide.
+
+**High school:** Cardiac output is heart rate × stroke volume. Heart rate rises in step with oxygen uptake up to a maximum of about 208 − 0.7 × age; stroke volume rises early (more blood returned by the muscle pump, stronger contraction) and then levels off. Training makes stroke volume bigger, not the maximum heart rate.
+
+**College:** Cardiac output rises about 5–6 L/min for each L/min of extra oxygen uptake. Stroke volume increases through the Frank–Starling mechanism and sympathetic inotropy and plateaus at 40–60% VO₂max in most people. Coronary flow follows myocardial oxygen demand, roughly the rate–pressure product, rising four- to fivefold. Over a long session in the heat, stroke volume falls and heart rate drifts up.
+
+**PhD / MD:** The model sets heart rate from the oxygen-uptake reserve and cardiac output by Q = 5.6 + 5.5·ΔVO₂ L/min, so stroke volume follows as their ratio. Drift adds 12/min per °C of core temperature above 37.8 and 3.5/min per % body mass lost, with output falling 1.2% per % lost (Coyle & González-Alonso 2001). A β-blocker scales resting and maximal heart rate by about 0.8.
+
+**Kind:** The pump
+
+### The lungs
+
+**Middle school:** You breathe deeper first and then faster. In a hard run you can move more than 100 litres of air a minute, fifteen times as much as at rest. All the blood the heart pumps goes through the lungs to pick up oxygen.
+
+**High school:** Ventilation rises in proportion to oxygen use until the lactate threshold, then faster: the extra CO₂ from buffering lactate drives breathing harder. Tidal volume rises to about half the vital capacity, then the breathing rate takes over. In healthy people the lungs keep the blood almost fully saturated even at maximal effort.
+
+**College:** Below the first ventilatory threshold VE/VO₂ is ~24. Above it, CO₂ from bicarbonate buffering of lactic acid adds to the drive; above the second threshold (respiratory compensation point) ventilation outstrips CO₂ output and PaCO₂ falls, partly compensating the metabolic acidosis. Highly trained athletes can desaturate at maximal effort because pulmonary transit time becomes too short.
+
+**PhD / MD:** Ventilation is VO₂ × (24 + 2.6 × (lactate − 2)) plus dead-space ventilation; tidal volume approaches 2.5 L exponentially. PaCO₂ falls 0.9 mmHg per mmol/L of lactate above 3.5. Exercise-induced arterial hypoxaemia (Dempsey 2006) is a rule for the trained runner above 90% VO₂max.
+
+**Kind:** The air pump
+
+### The working muscles
+
+**Middle school:** Your leg muscles turn fuel into movement, and most of the energy ends up as heat. At an easy pace they burn mostly fat; as you go faster they burn more sugar from their own store. They call on slow, tireless fibres first and fast, powerful ones only when you push hard.
+
+**High school:** Working muscle takes glucose and fatty acids from the blood and burns its own glycogen. The faster the pace, the greater the share of carbohydrate (the crossover). Slow type I fibres are recruited first; type IIa join at moderate effort, type IIx only near maximal effort or when the others are running out of glycogen.
+
+**College:** Muscle blood flow rises almost linearly with work rate, up to 300–400 mL/100 g/min in the quadriceps. The crossover concept: the carbohydrate share of energy rises with relative intensity, shifted to the right by training. Muscle glycogen (≈ 15 g/kg) is the main fuel above ~65% VO₂max; when it runs out the pace that can be held drops to what fat oxidation and blood glucose can supply.
+
+**PhD / MD:** Carbohydrate share is 0.2 + 0.8 × a logistic in relative intensity (width 0.14) centred on the crossover point, scaled down as glycogen empties; muscle glucose uptake is (0.08 + 0.4·intensity) g/min, raised as glycogen falls (Richter & Hargreaves 2013). Fibre recruitment is drawn from intensity alone and is a picture, not part of the model.
+
+**Kind:** The engine
+
+### The skin
+
+**Middle school:** Running makes a lot of heat, enough to raise your temperature by a degree every ten minutes if you couldn't get rid of it. The skin's blood vessels open to carry heat out, and sweat cools you as it dries. In humid air sweat can't dry, so it just drips.
+
+**High school:** About three-quarters of the energy used turns into heat. Core temperature rises until sweating and skin blood flow lose heat as fast as it is made: about 38 °C on a mild day for the evening run. Sweat only cools when it evaporates, so in humid air the body keeps heating up. The blood sent to the skin is blood the muscles can't have.
+
+**College:** Heat loss is dry (convection and radiation, falling as air temperature approaches skin temperature) and evaporative. Sweating is driven by core (and skin) temperature; evaporation is limited by the water-vapour pressure gradient from skin to air. When required evaporation exceeds the maximum, heat storage is uncompensable and core temperature rises without a plateau.
+
+**PhD / MD:** Sweat output is 300–450 W/°C above 36.9 °C core (higher when trained), with a 3-minute lag; evaporation is capped at 180 W/kPa × (5.6 kPa − ambient vapour pressure), and dry loss is 9 W/°C × (34 °C − air temperature), scaled by skin vasodilatation. Skin flow rises with core temperature and is squeezed near maximal effort (Kenney & Johnson 1992).
+
+**Kind:** The radiator
+
+### The gut and liver
+
+**Middle school:** During exercise the gut gets less blood and digestion slows down. The liver's job is to keep the blood sugar steady by releasing sugar from its store, about a day's worth at rest but only two or three hours' worth in a long run.
+
+**High school:** The liver holds about 90 g of glycogen in the afternoon. It releases glucose as fast as the muscles take it up, from glycogen and from new glucose made from lactate, glycerol and amino acids. When the store runs out in a long run without food, blood sugar falls. Sugar eaten during exercise is absorbed at up to about 60 g an hour.
+
+**College:** Hepatic glucose output can rise four- to fivefold during prolonged exercise, driven by falling insulin and rising glucagon and adrenaline. Splanchnic blood flow falls with intensity, but hepatic oxygen extraction rises. In intense exercise glucose output overshoots uptake and blood glucose rises; in prolonged exercise without carbohydrate, hepatic glycogen depletion leads to hypoglycaemia.
+
+**PhD / MD:** Output is matched to uptake plus a proportional correction, from gluconeogenesis (0.12 + 0.1·intensity g/min, plus lactate and a rise as glucose falls) and glycogen at up to 1.3 g/min, tapering as the store empties; a feed-forward term adds up to 0.5 g/min above 80% VO₂max. Exogenous glucose is absorbed with a 20-minute lag at up to 1 g/min (Jeukendrup 2004).
+
+**Kind:** The fuel depot
+
+### The kidneys
+
+**Middle school:** The kidneys normally get a fifth of all the blood. In a hard run they get much less, and they make very little urine, holding on to water you are losing as sweat.
+
+**High school:** Renal blood flow falls as sympathetic nerves narrow the kidneys' arteries, to about a quarter of normal at maximal effort. Antidiuretic hormone and aldosterone rise, so urine flow falls and water and salt are kept. That is also why drinking far more than you sweat can dilute the blood.
+
+**College:** Renal plasma flow falls in proportion to exercise intensity; GFR falls less, so filtration fraction rises. Vasopressin is released non-osmotically during exercise (by nausea, pain, low blood volume), so free water excretion is limited and excess drinking causes dilutional hyponatraemia.
+
+**PhD / MD:** Renal flow is 1.1 × (1 − 0.75·reserve^1.2) L/min, falling 2% per % body mass lost; urine is a fixed 0.03 L/h during exercise and 0.06 L/h after. Non-osmotic vasopressin release, the reason water excretion fails during prolonged exercise (Hew-Butler 2015), is represented by that fixed trickle.
+
+**Kind:** The water keepers
+
+### The brain
+
+**Middle school:** The brain decides how fast to go and sends the orders to the muscles and the heart at the same moment. It also senses how hard things are getting, and when you are very hot or out of sugar it makes you slow down, whether you want to or not.
+
+**High school:** Central command from the motor cortex raises heart rate and breathing as soon as you start, before the muscles' signals arrive. The brain keeps its own blood flow steady, rising a little with effort, falling a little when hard breathing lowers CO₂. Perceived exertion (the Borg scale, 6–20) tracks the share of VO₂max, lactate, heat and low glycogen.
+
+**College:** Cardiovascular control in exercise combines central command, the muscle metaboreflex and mechanoreflex, and the arterial baroreflex reset to a higher pressure. Cerebral blood flow rises ~20% at moderate intensity and returns towards rest near maximal effort as hyperventilation lowers PaCO₂. Hyperthermia and hypoglycaemia reduce central drive (central fatigue).
+
+**PhD / MD:** Brain flow is 0.75 × (1 + 0.2·min(reserve, 0.6)) × (1 + 0.03·ΔPaCO₂) L/min. The rating of perceived exertion is a weighted sum of relative intensity, D′ depletion, core temperature above 38.6 °C, glycogen depletion and low glucose. Central fatigue in the heat (Nybo & Nielsen 2001) is the rule that caps the pace above 39.7 °C.
+
+**Kind:** The pace setter
+
+### The adrenals and pancreas
+
+**Middle school:** As soon as exercise starts, the adrenal glands release adrenaline, which speeds the heart and tells the liver and fat to release fuel. The pancreas makes less insulin, so stored fuel can come out.
+
+**High school:** Adrenaline and noradrenaline rise steeply as exercise gets harder. Insulin falls and glucagon rises, especially as the session goes on, so the liver releases glucose and fat tissue releases fatty acids. Cortisol and growth hormone rise in long or hard sessions.
+
+**College:** Catecholamines rise exponentially above ~50% VO₂max, about tenfold at maximal effort. The falling insulin-to-glucagon ratio drives hepatic glucose output and lipolysis; contracting muscle takes up glucose without insulin (GLUT4 translocation by contraction). Cortisol rises above ~60% VO₂max (Hill 2008).
+
+**PhD / MD:** Adrenaline is 0.25·exp(2.8·reserve) nmol/L (and higher as glucose falls), noradrenaline 1.5·exp(2.6·reserve), insulin falls by up to 55% with a lag and glucagon rises with effort and time. These are read out; their effects enter the model as rules on the liver and fuel use.
+
+**Kind:** The fuel signals
+
+### The blood
+
+**Middle school:** The blood carries oxygen to the muscles, and carries away carbon dioxide, lactate and heat. In a hard effort some of its water moves into the muscles, and sweat takes more, so the blood gets thicker and there is a little less of it.
+
+**High school:** Plasma volume falls by up to about 13% at maximal effort as fluid moves into working muscle, and further as sweat is lost. Lactate is buffered by bicarbonate, so pH falls only when lactate is high. Sodium stays steady unless more water is drunk than lost, when it falls (hyponatraemia).
+
+**College:** Blood lactate is a balance of release and clearance (by heart, liver and oxidative muscle); bicarbonate falls about 1 mmol/L per mmol/L of lactate, and pH is set by bicarbonate and PaCO₂. Plasma sodium reflects total exchangeable sodium over total body water (Edelman), so it falls with water excess, not with sweat sodium loss alone.
+
+**PhD / MD:** pH is Henderson–Hasselbalch on bicarbonate (24 − 0.9·(lactate − 1)) and PaCO₂; sodium is (140 × 42 − sweat sodium lost) / (42 − net water lost), with sweat sodium 40 mmol/L; plasma volume falls 13% × reserve^1.5 and 0.12 L per litre of net water loss.
+
+**Kind:** The carrier
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** The heart pumps up to four times as much blood, and most of it goes to the working muscles.
+
+**High school:** Cardiac output rises from about 5.6 to 20 L/min or more; the muscles' share rises from a fifth to over four-fifths, while the gut and kidneys get less.
+
+**College:** Heart rate and stroke volume rise, systolic pressure rises while diastolic stays level (vasodilatation in muscle), and flow is redistributed by sympathetic vasoconstriction and local metabolic vasodilatation.
+
+**PhD / MD:** The circulation's limit (maximal cardiac output) sets VO₂max in healthy people (Bassett 2000).
+
+### Nervous
+
+**Middle school:** The brain sets the pace, speeds up the heart and breathing, and makes you slow down when you are too hot or out of fuel.
+
+**High school:** Central command, signals from working muscle and a reset baroreflex raise heart rate and blood pressure. Sympathetic nerves narrow the vessels of the gut, kidneys and resting muscle.
+
+**College:** Central command and the exercise pressor reflex set sympathetic outflow; parasympathetic withdrawal raises heart rate first. Central fatigue limits drive in hyperthermia and hypoglycaemia.
+
+**PhD / MD:** This page models no nerves directly: heart rate and flow distribution follow the oxygen-uptake reserve, and fatigue enters as rules.
+
+### Endocrine
+
+**Middle school:** Adrenaline rises and insulin falls, so stored fuel can come out.
+
+**High school:** Adrenaline, noradrenaline, glucagon and cortisol rise; insulin falls. Fuel is released from the liver and fat tissue.
+
+**College:** The falling insulin-to-glucagon ratio and rising catecholamines drive hepatic glucose output and lipolysis; muscle glucose uptake is largely insulin-independent during contraction.
+
+**PhD / MD:** Hormones are read out from the effort and glucose, and act through the model's rules on the liver and fuel use.
+
+### Respiratory
+
+**Middle school:** You breathe deeper and faster, up to fifteen times as much air a minute.
+
+**High school:** Ventilation follows oxygen use until the lactate threshold, then rises faster to blow off the extra CO₂ from buffering lactate.
+
+**College:** Ventilatory thresholds mark the start of bicarbonate buffering and of respiratory compensation for the metabolic acidosis.
+
+**PhD / MD:** In healthy untrained people the lungs are not the limit; in highly trained athletes, arterial desaturation at maximal effort can be.
+
+### Digestive
+
+**Middle school:** The gut gets less blood during exercise, and digestion slows. The liver keeps the blood sugar up.
+
+**High school:** Splanchnic blood flow can fall by three-quarters. The liver's glycogen lasts two to three hours in a hard run without food; sugar eaten during exercise spares it.
+
+**College:** Hepatic glucose output rises four- to fivefold; exogenous carbohydrate is oxidised at up to about 1 g/min from glucose alone.
+
+**PhD / MD:** Gastrointestinal symptoms in endurance exercise follow splanchnic hypoperfusion (de Oliveira 2014); this page doesn't model absorption failing.
+
+### Urinary
+
+**Middle school:** The kidneys get less blood and make little urine, holding on to water.
+
+**High school:** Renal blood flow falls with effort; vasopressin and aldosterone rise. Urine flow falls, keeping water and salt.
+
+**College:** Non-osmotic vasopressin release during prolonged exercise limits free-water excretion, the basis of exercise-associated hyponatraemia when drinking exceeds losses.
+
+**PhD / MD:** Urine is a fixed trickle in this model.
+
+### Immune
+
+**Middle school:** Exercise sends white blood cells into the blood for a while.
+
+**High school:** During exercise lymphocytes and neutrophils pour into the blood; after it, lymphocytes leave for the tissues for a few hours.
+
+**College:** Adrenaline mobilises NK cells and lymphocytes during exercise; they redistribute to tissues afterwards, a change once misread as immune suppression (Campbell 2018).
+
+**PhD / MD:** This page models no immune cells; the body view's immune layer shows the evening run's white-cell counts.
+
+### Musculoskeletal
+
+**Middle school:** The leg muscles do the work, using sugar and fat.
+
+**High school:** Working muscle takes most of the blood and oxygen, burns glycogen, glucose and fat, and recruits fibre types in order of size.
+
+**College:** Muscle glycogen, the crossover point and the lactate thresholds set how long a pace can be held; training raises all three.
+
+**PhD / MD:** Bones are loaded by every step; the bones page models the strain that keeps them strong.
+
+### Integumentary
+
+**Middle school:** The skin turns red and sweats to get rid of heat.
+
+**High school:** Skin blood flow and sweating rise with core temperature; evaporation of sweat is the main heat loss in exercise.
+
+**College:** In humid heat evaporation is limited and heat storage becomes uncompensable; skin flow competes with muscle for cardiac output.
+
+**PhD / MD:** The skin page models the heat balance in more detail, with clothing, wind and sun.
+
+### Reproductive
+
+**Middle school:** Very hard training without enough food can switch off the menstrual cycle.
+
+**High school:** Low energy availability, not exercise itself, suppresses the hormone pulses that drive the cycle (RED-S).
+
+**College:** Energy availability below ~30 kcal per kg of fat-free mass a day suppresses LH pulsatility (Loucks 1998); in men it can lower testosterone.
+
+**PhD / MD:** The reproductive page has a scenario for hard training on too little food.
+
+## Predict, then watch
+
+### The wall at 34 km
+
+#### Setting
+
+**Middle school:** Erik has trained for months and starts his first marathon at 12 km/h, a pace he has held for two hours in training. He drinks only water. Somewhere after 34 km his legs feel empty and he can barely jog, though he isn't out of breath.
+
+**High school:** A trained runner starts a marathon at 12 km/h, about 75% of his VO₂max, and drinks only water. After nearly three hours he can no longer hold the pace, although his breathing is easy.
+
+**College:** A trained runner (VO₂max 58 mL/kg/min) runs at 75% VO₂max, taking water but no carbohydrate. At about 170 minutes his pace falls sharply; he is not breathless.
+
+**PhD / MD:** Steady running at 75% VO₂max without exogenous carbohydrate: consider the cause of the abrupt fall in sustainable pace after ~2.8 h.
+
+#### Ask
+
+**Middle school:** What has run out?
+
+**College:** What limits his pace now?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Lactic acid has built up in his legs
+
+**College:** Accumulated lactate and acidosis in the working muscle
+
+###### Reconcile
+
+**Middle school:** Lactate stays low the whole way, below where it was in the evening run: the pace is under his threshold. When he slows, it falls further.
+
+**College:** At 75% VO₂max the trained runner is below his lactate threshold; blood lactate stays under 2 mmol/L and falls further when he slows.
+
+##### Hypothesis 2
+
+**Middle school:** His heart can't deliver enough oxygen any more
+
+**College:** Cardiac output can no longer meet the oxygen demand
+
+###### Reconcile
+
+**Middle school:** His heart still has plenty in reserve: he uses only three-quarters of his maximum, and his breathing is easy.
+
+**College:** He is at 75% VO₂max with cardiac output well below maximal; oxygen delivery is not the limit.
+
+##### Hypothesis 3
+
+**Middle school:** The sugar stored in his muscles and liver
+
+**College:** Muscle glycogen, with hepatic glycogen soon after
+
+###### Reconcile
+
+**Middle school:** Yes. The muscles' glycogen is almost gone, and then the liver's. Fat burns too slowly to keep the pace on its own, so he has to slow down: the wall.
+
+**College:** Correct. Muscle glycogen falls below 6% of the start at about 170 minutes, the liver's store is gone and glucose falls; fat oxidation alone supports only about 60% VO₂max.
+
+##### Hypothesis 4
+
+**Middle school:** He is dehydrated
+
+**College:** Dehydration reducing plasma volume
+
+###### Reconcile
+
+**Middle school:** He has lost some water, under 2% of his weight on a mild day while drinking to thirst: enough to raise his heart rate a little, not to stop him.
+
+**College:** Body mass loss is under 2% with ad libitum drinking in 20 °C; it adds some drift but doesn't explain an abrupt fall in pace.
+
+**Deeper:** Bergström and colleagues showed in 1967 that time to exhaustion at about 75% VO₂max is proportional to the starting muscle glycogen, and that a high-carbohydrate diet after depletion roughly doubles both. Carbohydrate oxidation at this intensity is 2.5–3 g/min, of which blood glucose supplies 0.5–1 g/min; when the working muscle's glycogen is gone, fat oxidation and glucose can sustain only about 60% VO₂max. Carbohydrate feeding (Coyle 1986) maintains glucose and carbohydrate oxidation late in exercise; it spares hepatic glycogen more than muscle glycogen. Try the fuelled marathon scenario.
+
+### The same pace, a racing heart
+
+#### Setting
+
+**Middle school:** Maja does her usual evening jog on a hot, sticky day and leaves her water bottle at home. She keeps exactly the same pace, but her heart rate on her watch climbs and climbs, from 150 to almost 170.
+
+**High school:** An active woman runs her usual 8 km/h for 70 minutes at 30 °C and 80% humidity without drinking. Her pace is constant, but her heart rate rises steadily through the run.
+
+**College:** An active runner holds 72% VO₂max for 70 minutes at 30 °C, 80% relative humidity, with no fluid. Heart rate drifts from about 150 to 170/min at constant oxygen uptake.
+
+**PhD / MD:** Constant-workload exercise at 72% VO₂max under uncompensable humid heat stress with progressive hypohydration: explain the upward drift of heart rate.
+
+#### Ask
+
+**Middle school:** Why does her heart rate keep climbing?
+
+**College:** What explains the rise in heart rate at a constant workload?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Lactic acid is building up and pushing it up
+
+**College:** Accumulating lactate driving the heart rate
+
+###### Reconcile
+
+**Middle school:** Her lactate stays where it was in the evening run: the pace hasn't changed, so neither has the effort her muscles make.
+
+**College:** Lactate is unchanged from the reference at the same relative intensity; metabolic demand is constant.
+
+##### Hypothesis 2
+
+**Middle school:** Her heart muscle is getting tired
+
+**College:** Myocardial fatigue reducing contractility
+
+###### Reconcile
+
+**Middle school:** The heart isn't tiring. It is being filled with less blood each beat, so it has to beat faster to pump the same amount.
+
+**College:** Contractility is preserved; stroke volume falls because filling falls (reduced central blood volume), not because the myocardium fails.
+
+##### Hypothesis 3
+
+**Middle school:** More blood goes to her skin and she has lost water, so each beat pumps less
+
+**College:** Skin blood flow and lost plasma volume reduce stroke volume; heart rate rises to hold output
+
+###### Reconcile
+
+**Middle school:** Yes. Hot skin needs lots of blood to lose heat, and sweat she doesn't replace shrinks her blood volume. Less blood comes back to the heart, so each beat pumps less, and the heart beats faster to make up for it.
+
+**College:** Correct. Rising skin blood flow and core temperature, with plasma volume falling as sweat isn't replaced, reduce venous return and stroke volume; heart rate rises to keep cardiac output near the oxygen demand (cardiovascular drift).
+
+##### Hypothesis 4
+
+**Middle school:** She's really running faster without noticing
+
+**College:** The oxygen cost of her pace has risen
+
+###### Reconcile
+
+**Middle school:** Her pace and her oxygen use stay the same the whole way. The extra beats aren't for her muscles.
+
+**College:** Oxygen uptake is constant; the drift is a cardiovascular, not a metabolic, change.
+
+**Deeper:** Cardiovascular drift (Rowell 1974; Coyle & González-Alonso 2001) is the progressive rise in heart rate and fall in stroke volume during prolonged moderate exercise, larger in the heat and with dehydration. Hyperthermia raises skin blood flow and compliance, displacing blood from the central circulation; hypohydration lowers plasma volume; and the rise in heart rate itself shortens filling time. In the model heart rate rises 12/min per °C above 37.8 °C and 3.5/min per % body mass lost while cardiac output falls slightly, so stroke volume falls. Humid air limits evaporation, so heat storage is uncompensable and the core keeps warming (Sawka 2012).
+
+### Heavier at the finish
+
+#### Setting
+
+**Middle school:** Sofia runs her first marathon slowly, in about five hours. She was told never to get thirsty, so she drinks a big cup of water at every station. At the finish she has a bad headache, feels sick, and the scales say she is 2 kg heavier than at the start.
+
+**High school:** A slow marathon runner drinks water at every station, about 1.2 L an hour for five hours. At the finish she is confused and vomiting, and weighs 2 kg more than at the start.
+
+**College:** A runner completes five hours at 7.5 km/h drinking 1.2 L/h of water, with energy gels. She presents with headache, nausea and confusion; body mass is 2 kg above baseline.
+
+**PhD / MD:** Prolonged low-intensity exercise with water intake of 1.2 L/h exceeding sweat losses, body mass +2 kg: predict plasma sodium and its mechanism.
+
+#### Ask
+
+**Middle school:** What has happened to the salt in her blood?
+
+**College:** What is her plasma sodium, and why?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** It's low because she sweated out her salt
+
+**College:** Low, from sodium lost in sweat
+
+###### Reconcile
+
+**Middle school:** Sweat does carry some salt, but she would have to lose far more sweat than she did. Her weight went up, not down: the problem is extra water.
+
+**College:** Sweat sodium losses over five hours are under 150 mmol, a small fraction of the ~5900 mmol in body water; alone they would barely lower plasma sodium. The weight gain shows water excess.
+
+##### Hypothesis 2
+
+**Middle school:** It's low because she drank more water than she lost
+
+**College:** Low, from water intake exceeding losses (dilution)
+
+###### Reconcile
+
+**Middle school:** Yes. She drank much more than she sweated, and during exercise the kidneys can't get rid of extra water fast enough. The same salt is spread through more water, so the blood is diluted: hyponatraemia.
+
+**College:** Correct. Intake exceeded sweat and urine losses by ~3% of body mass; with non-osmotic vasopressin limiting free-water excretion, total body water rose and plasma sodium fell below 130 mmol/L (dilutional hyponatraemia).
+
+##### Hypothesis 3
+
+**Middle school:** It's high, because exercise dehydrates you
+
+**College:** High, from dehydration
+
+###### Reconcile
+
+**Middle school:** That's what happens to someone who doesn't drink enough. She drank more than she lost, so the opposite happened.
+
+**College:** Hypernatraemia follows net water loss; she has a net water gain.
+
+##### Hypothesis 4
+
+**Middle school:** It's normal: the kidneys keep it steady
+
+**College:** Normal: renal regulation keeps sodium constant
+
+###### Reconcile
+
+**Middle school:** Usually they would, by making lots of dilute urine. During long exercise a hormone tells the kidneys to keep water, so they can't.
+
+**College:** Normally a water load is excreted within hours; during prolonged exercise non-osmotic vasopressin release prevents this.
+
+**Deeper:** In the 2002 Boston Marathon, 13% of finishers sampled had plasma sodium of 135 mmol/L or less and 0.6% below 120; the strongest predictor was weight gain during the race, with racing time over four hours and drinking at every mile also associated (Almond 2005). Plasma sodium follows exchangeable sodium and potassium over total body water, so water excess, not sweat sodium loss, is the usual cause. Non-osmotic vasopressin release during exercise limits free-water excretion. The consensus advice is to drink to thirst (Hew-Butler 2015). Symptomatic hyponatraemia is treated with hypertonic saline, not more fluid.
+
+## Changes and ready-made scenarios
+
+### Healthy
+
+**Middle school:** The body's evening run: an active person jogging at 8 km/h for 45 minutes on a mild day, drinking when thirsty. Change the pace, the person, the weather or the fuel and the changes will appear here with the sections they reach.
+
+**High school:** The reference is the body's evening run: an active person at 8 km/h for 45 minutes, 20 °C, drinking to thirst, with normal glycogen and no medicine. Any change you make is listed here, with the sections it reaches.
+
+**College:** The reference session is an active 35-year-old (VO₂max 42 mL/kg/min) at 8 km/h (72% VO₂max) for 45 min in 20 °C, 50% humidity, drinking two-thirds of sweat losses. The dashed traces and ▲/▼ readouts compare with it.
+
+**PhD / MD:** Reference: active, 8 km/h, 45 min, 20 °C at 50% relative humidity, ad libitum drinking, normal glycogen, no carbohydrate, no β-blocker.
+
+### Notes
+
+#### Effort
+
+**Middle school:** {who} at {pace}: that is {pct}% of their maximum. The heart reaches {hrPk} beats a minute and pumps {coPk} litres a minute, {musPk}% of it to the muscles.
+
+**High school:** {who}, {pace}: {pct}% of VO₂max. Peak heart rate {hrPk}/min, stroke volume {svPk} mL, cardiac output {coPk} L/min with {musPk}% to the working muscles; lactate peaks at {lacPk} mmol/L.
+
+**College:** {who} at {pace} ({pct}% VO₂max): HR {hrPk}/min, SV {svPk} mL, Q {coPk} L/min ({musPk}% to muscle), VE {vePk} L/min, peak lactate {lacPk} mmol/L.
+
+**PhD / MD:** {pace} at {pct}% VO₂max for {who}: HR {hrPk}, SV {svPk}, Q {coPk} L/min, muscle {musPk}%, VE {vePk} L/min, lactate {lacPk}, pH {phMin}.
+
+#### Spent
+
+**Middle school:** This pace is above what can be kept up: the body runs out of its reserve at {exh}, and lactate reaches {lacPk}.
+
+**High school:** Above the critical intensity the reserve runs out at {exh}; lactate peaks at {lacPk} mmol/L and pH falls to {phMin}, and the pace has to drop.
+
+**College:** Above critical intensity D′ is exhausted at {exh}: lactate {lacPk} mmol/L, pH {phMin}.
+
+**PhD / MD:** D′ exhausted at {exh}; peak lactate {lacPk} mmol/L, nadir pH {phMin}.
+
+#### Wall
+
+**Middle school:** After {wall} the muscles' sugar store is nearly gone, and the blood sugar falls to {gluMin}. The legs can't keep the pace.
+
+**High school:** Muscle glycogen is almost gone at {wall} ({glyM}% left at the end) and the liver's store is down to {glyL} g; glucose falls to {gluMin} mmol/L. Fat alone can't supply energy fast enough for the pace.
+
+**College:** Glycogen depletion at {wall}: muscle {glyM}% of the start, liver {glyL} g, nadir glucose {gluMin} mmol/L; {choG} g of carbohydrate and {fatG} g of fat burned.
+
+**PhD / MD:** Muscle glycogen below 6% at {wall}; end muscle glycogen {glyM}%, liver {glyL} g, nadir glucose {gluMin} mmol/L; carbohydrate {choG} g, fat {fatG} g oxidised.
+
+#### Fuel
+
+**Middle school:** With {gly} and {carbs}, the muscles finish with {glyM}% of their store and the blood sugar never drops below {gluMin}.
+
+**High school:** With {gly} and {carbs}, muscle glycogen ends at {glyM}% and the liver's at {glyL} g; the lowest glucose is {gluMin} mmol/L.
+
+**College:** With {gly} and {carbs}: end muscle glycogen {glyM}%, liver {glyL} g, nadir glucose {gluMin} mmol/L.
+
+**PhD / MD:** With {gly} and {carbs}: muscle {glyM}%, liver {glyL} g, glucose nadir {gluMin} mmol/L.
+
+#### Heat
+
+**Middle school:** In {weather}, {drink}: the body reaches {tcPk} °C, sweats {sweat} litres and loses {bm}% of its weight. The heart rate drifts up by {drift} beats a minute.
+
+**High school:** In {weather} with {drink}, core temperature peaks at {tcPk} °C, {sweat} L of sweat is lost ({bm}% of body mass), and heart rate drifts up {drift}/min while stroke volume falls to {svEnd} mL.
+
+**College:** In {weather}, {drink}: peak core {tcPk} °C, sweat {sweat} L, body mass lost {bm}%, cardiovascular drift +{drift}/min with SV {svEnd} mL at the end.
+
+**PhD / MD:** In {weather}, {drink}: core {tcPk} °C; sweat {sweat} L; body mass lost {bm}%; HR drift {drift}/min; end SV {svEnd} mL.
+
+#### Sodium
+
+**Middle school:** Drinking more than you sweat dilutes the blood: sodium falls to {na}.
+
+**High school:** More water was drunk than lost, so plasma sodium falls to {na} mmol/L: exercise-associated hyponatraemia.
+
+**College:** Net water gain dilutes plasma sodium to {na} mmol/L despite sweat sodium losses being modest.
+
+**PhD / MD:** Plasma sodium nadir {na} mmol/L, from water excess over total exchangeable sodium.
+
+#### Beta
+
+**Middle school:** A β-blocker keeps the heart slower: it can't go above about {hrMax} beats a minute, so the same pace feels harder.
+
+**High school:** On a β-blocker maximal heart rate is about {hrMax}/min; stroke volume rises a little to compensate, but VO₂max falls slightly, so the same pace is a larger share of it.
+
+**College:** β-blockade: HRmax ~{hrMax}/min, peak HR {hrPk}, peak SV {svPk} mL; the same pace is {pct}% of a lower VO₂max.
+
+**PhD / MD:** β1-blockade lowers HR at every workload; HRmax {hrMax}; VO₂max reduced ~7%; heart-rate-based training zones no longer apply.
+
+#### Who
+
+**Middle school:** {who}: VO₂max {vo2max}. The fitter the person, the less of their maximum each pace takes.
+
+**High school:** {who} (VO₂max {vo2max} mL/kg/min): the dashed line on the chart marks your pace on each person's curves.
+
+**College:** {who}: VO₂max {vo2max} mL/kg/min.
+
+**PhD / MD:** {who}: VO₂max {vo2max} mL/kg/min.
+
+### Scenarios
+
+#### A brisk walk
+
+**Middle school:** Forty-five minutes of brisk walking. The heart speeds up a little, the muscles burn mostly fat, and nothing runs out.
+
+**High school:** A 45-minute walk at 5.5 km/h: about a third of VO₂max. Heart rate near 100, lactate unchanged, fat supplies about half of the energy.
+
+**College:** Walking at 5.5 km/h (~33% VO₂max): below the first lactate threshold, RER ~0.8, minimal thermal or fluid load.
+
+**PhD / MD:** Moderate-intensity exercise as recommended for health: ~3.5–4 METs.
+
+#### Three minutes flat out
+
+**Middle school:** Three minutes as fast as possible. The heart hits its maximum, breathing goes through the roof, and lactate keeps rising for a few minutes after you stop.
+
+**High school:** Three minutes at 16 km/h, well above VO₂max. Heart rate reaches the maximum, lactate peaks a few minutes after the end near 9 mmol/L and pH falls to about 7.27.
+
+**College:** Severe-intensity exercise above VO₂max: oxygen uptake reaches its maximum within the bout, D′ is largely used, lactate peaks 1–3 min after the end.
+
+**PhD / MD:** A 3-minute all-out effort approximates the critical power test; blood lactate peaks after exercise because efflux from muscle lags production.
+
+#### A 10 km race, trained
+
+**Middle school:** A trained runner races 10 km in 41 minutes. Close to her maximum the whole way, with lactate building slowly, but she just makes it.
+
+**High school:** An endurance-trained runner at 14.5 km/h, about 89% of VO₂max, just above her critical intensity: the reserve drains slowly and lactate climbs to 7–8 mmol/L by the finish.
+
+**College:** 10 km at ~89% VO₂max, slightly above critical intensity: D′ is nearly spent at the finish; cardiac output ~25 L/min, stroke volume ~138 mL.
+
+**PhD / MD:** Race pace for 10 km sits just above critical speed, so time to exhaustion ≈ D′/(speed − critical speed) matches the race distance.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the athlete's heart at rest
+
+**College:** the athlete's heart: resting bradycardia and a large stroke volume
+
+###### Carry 2
+
+**Middle school:** what twelve weeks of training does to the muscles
+
+**College:** the muscle adaptations to endurance training
+
+#### A marathon without fuel
+
+**Middle school:** A trained runner sets off at marathon pace with only water. Somewhere after two and a half hours, the legs go empty: the wall.
+
+**High school:** A marathon at 12 km/h (75% of VO₂max) with water only. Muscle glycogen runs out after about 2 h 50 min and the liver's soon after, so the pace drops sharply.
+
+**College:** 75% VO₂max for 3.5 h without carbohydrate: muscle glycogen below 6% at ~170 min, hepatic glycogen exhausted, glucose falls towards 3 mmol/L.
+
+**PhD / MD:** Bergström's classic finding: endurance at 75% VO₂max is set by the starting muscle glycogen (Bergström 1967).
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the muscles running out of glycogen
+
+**College:** muscle glycogen depletion in a marathon
+
+#### A fuelled marathon
+
+**Middle school:** The same marathon after three days of extra carbohydrate, with sports drinks on the way. No wall.
+
+**High school:** Carbohydrate-loaded, with 60 g of carbohydrate an hour during the race: the glycogen lasts the distance and glucose stays steady.
+
+**College:** Glycogen supercompensation (×1.6) plus 60 g/h exogenous glucose: muscle glycogen remains above 6% and hepatic glycogen is spared.
+
+**PhD / MD:** Carbohydrate feeding maintains glucose and carbohydrate oxidation late in exercise and delays fatigue (Coyle 1986).
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** a fuelled marathon in the muscles
+
+**College:** carbohydrate loading and feeding in the muscles
+
+#### A humid day, no water
+
+**Middle school:** The usual run, a bit longer, on a hot, muggy day with nothing to drink. The sweat drips instead of drying, the body heats up and the heart rate keeps climbing.
+
+**High school:** The evening run for 70 minutes at 30 °C and 80% humidity, without drinking: sweat can't evaporate fast enough, core temperature passes 39.5 °C, and heart rate drifts up while stroke volume falls.
+
+**College:** Uncompensable heat stress: required evaporation exceeds the humid air's capacity, core temperature rises without a plateau, and dehydration adds to cardiovascular drift.
+
+**PhD / MD:** Humidity, not air temperature alone, sets the evaporative limit; hyperthermia with hypohydration reduces stroke volume and raises heart rate (Sawka 2012).
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the skin on a hot, humid day
+
+**College:** the heat balance in humid heat
+
+###### Carry 2
+
+**Middle school:** the kidneys after a long run without drinking
+
+**College:** renal water conservation after exercise dehydration
+
+###### Carry 3
+
+**Middle school:** the temperature loop in the heat
+
+**College:** thermoregulation in the heat without fluid
+
+#### Five hours, drinking at every station
+
+**Middle school:** A slow marathon runner who drinks a big cup of water at every station because she was told to. She finishes heavier than she started, with a headache and feeling sick.
+
+**High school:** Five hours at 7.5 km/h, drinking 1.2 L of water an hour against about 0.7 L of sweat: the body gains water, and plasma sodium falls below 130 mmol/L.
+
+**College:** Fluid intake exceeding sweat and urine losses over hours, with non-osmotic vasopressin limiting free-water excretion: dilutional hyponatraemia and weight gain.
+
+**PhD / MD:** Exercise-associated hyponatraemia correlates with weight gain during the race, long finishing times and drinking at every station (Almond 2005).
+
+#### The evening run on a β-blocker
+
+**Middle school:** The same run, but the runner now takes a β-blocker for her blood pressure. Her heart rate is much lower, but the run feels harder.
+
+**High school:** On a β-blocker the heart rate at the same pace is about 25 beats lower. Stroke volume rises to make up some of the difference, but the maximum is lower, so the same pace is a bigger share of it.
+
+**College:** β1-blockade lowers heart rate at every workload; stroke volume and oxygen extraction partly compensate, and VO₂max falls modestly.
+
+**PhD / MD:** Heart-rate-based exercise prescription fails on β-blockers; perceived exertion is the better guide.
+
+## See also
+
+- [Heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [Lungs](https://drtomforce.github.io/HumanPhysiology/organs/lungs.html)
+- [Muscles](https://drtomforce.github.io/HumanPhysiology/organs/muscles.html)
+- [Skin](https://drtomforce.github.io/HumanPhysiology/organs/skin.html)
+- [Kidneys](https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html)
+- [Liver](https://drtomforce.github.io/HumanPhysiology/organs/liver.html)
+- [Homeostasis loops](https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html)
+- [Shock](https://drtomforce.github.io/HumanPhysiology/explore/shock.html)
+- [Altitude](https://drtomforce.github.io/HumanPhysiology/explore/altitude.html)
+- [Fasting and feeding](https://drtomforce.github.io/HumanPhysiology/explore/fasting.html)
+- [Pharmacology](https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html)
+- [A whole lifespan](https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html)
+- [High blood pressure](https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html)
+- [Obesity](https://drtomforce.github.io/HumanPhysiology/explore/obesity.html)
+
+## Glossary
+
+- **VO₂max**: Maximal oxygen uptake: the most oxygen the body can take up and use in a minute, in mL per kg of body mass. About 30–45 mL/kg/min in most adults, 60–85 in endurance athletes.
+- **cardiac output**: The blood the heart pumps in a minute: heart rate × stroke volume. About 5–6 L/min at rest, 20–25 in a fit adult at maximal effort.
+- **stroke volume**: The blood pumped by one beat of the left ventricle, about 70–100 mL at rest, more in exercise and in trained people.
+- **lactate threshold**: The exercise intensity above which blood lactate starts to rise. The first threshold is where it first rises above resting; the second (about 4 mmol/L, close to the critical intensity) is the highest that can be held at a steady lactate.
+- **critical intensity**: The boundary between exercise that can reach a steady state and exercise that can't: above it, oxygen uptake and lactate keep rising until exhaustion. In cycling it is called critical power, in running critical speed.
+- **D′**: The fixed amount of work (or distance) that can be done above the critical intensity before exhaustion, like a battery that refills slowly below it.
+- **cardiovascular drift**: The slow rise in heart rate and fall in stroke volume during long exercise at the same pace, larger in the heat and with dehydration.
+- **crossover**: The exercise intensity above which carbohydrate supplies more energy than fat. Training moves it to a higher intensity.
+- **respiratory exchange ratio**: CO₂ breathed out ÷ oxygen taken up: about 0.7 burning fat, 1.0 burning carbohydrate, and above 1 when lactate is being buffered.
+- **the wall**: The sudden fatigue late in a long race when the muscles' glycogen (and the liver's) runs out, so the pace falls to what fat can supply.
+- **hyponatraemia**: A low sodium concentration in the blood, below 135 mmol/L. After long exercise it usually comes from drinking more water than is lost.
+- **central command**: Signals from the brain's motor areas that raise heart rate, blood pressure and breathing at the moment exercise starts, before any signal from the muscles.
+- **Borg scale**: A 6–20 rating of perceived exertion: 6 is no effort, 13 somewhat hard, 17 very hard, 20 maximal.
+- **β-blocker**: A medicine that blocks β-adrenergic receptors, mainly to slow the heart and lower blood pressure; it lowers heart rate at every level of exercise.
+- **plasma volume**: The volume of the liquid part of the blood, about 3 L in an adult. It falls in hard exercise as water moves into muscle, and with sweat that isn't replaced.
+- **rate–pressure product**: Heart rate × systolic blood pressure: an index of how much oxygen the heart muscle itself needs.
+- **functional sympatholysis**: The blunting of sympathetic vasoconstriction in contracting muscle by local metabolites, so working muscle keeps its blood flow while other beds are narrowed.
+- **glycogen**: The body's store of glucose. The liver holds about 100 g and releases it into the blood; the muscles hold about 400 g but keep it for themselves.

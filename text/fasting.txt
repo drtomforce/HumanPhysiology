@@ -1,0 +1,685 @@
+# Fasting and feeding
+
+> The body never stops burning fuel, but it only eats now and then. Follow a week after the last meal: the liver's sugar store carries the first day, new glucose and ketones the next few, and fat the rest, while the brain changes its diet and the muscles give up as little protein as they can.
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/fasting.html · Data: https://drtomforce.github.io/HumanPhysiology/data/fasting.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** Overnight is a short fast that everyone does. While you sleep the liver hands out sugar from its store, a little at a time, to keep the brain going until breakfast.
+
+**High school:** Sleep is the body's nightly fast. Insulin falls after the evening meal, the liver breaks down glycogen and starts making new glucose, and fat begins to be burned. By morning about half the glucose leaving the liver is newly made.
+
+**College:** The overnight post-absorptive state: insulin falls to basal, glucagon is relatively unopposed, and hepatic glucose output (about 2 mg/kg/min, some 200 g a day) comes roughly half from glycogenolysis and half from gluconeogenesis. Ketones stay below about 0.3 mmol/L.
+
+**PhD / MD:** After an overnight fast hepatic glucose production is about 10–12 µmol/kg/min; ¹³C-NMR and deuterated-water studies put gluconeogenesis at around half of it after 12–14 h, rising to two-thirds by 22 h as the glycogen pool shrinks (Rothman 1991; Landau 1996).
+
+### Rest
+
+**Middle school:** Between meals the body runs on a mix: some sugar, mostly fat. The brain is the fussy eater: it wants sugar, and it gets first call on it.
+
+**High school:** Between meals fat supplies most of the body's energy, but the brain still burns about 120 g of glucose a day and the red cells about 40 g. The liver's job is to keep enough glucose in the blood for them.
+
+**College:** In the post-absorptive state muscle and heart run largely on fatty acids, sparing glucose for the obligate users: the brain (about 120 g/day), red cells and the renal medulla. The respiratory quotient falls towards 0.8.
+
+**PhD / MD:** Fuel partitioning between meals follows the insulin–glucagon ratio: lipolysis and hepatic fatty-acid oxidation rise as insulin falls, and the glucose–fatty acid cycle (Randle) shifts muscle away from glucose.
+
+### Meal
+
+**Middle school:** After a meal sugar floods into the blood, insulin rises, and the body stores what it can: sugar in the liver and muscles, fat in fat tissue. This is what the fasting body will spend later.
+
+**High school:** In the fed state insulin rises several-fold. The liver takes up about a third of the meal's glucose and stores it as glycogen; muscles take up much of the rest; fat breakdown stops and dietary fat is stored.
+
+**College:** Feeding raises insulin (with help from the incretins), suppressing hepatic glucose output and lipolysis and driving glucose into liver and muscle glycogen. The respiratory quotient rises towards 0.9–1.0 as carbohydrate becomes the main fuel.
+
+**PhD / MD:** Hepatic glycogen is replenished both directly from portal glucose and indirectly via gluconeogenesis from three-carbon precursors (the indirect pathway), which supplies a substantial share of post-prandial glycogen synthesis.
+
+### Exercise
+
+**Middle school:** Exercise burns sugar from the muscles' own store and fat from fat tissue. On an empty stomach the body leans more on fat.
+
+**High school:** Working muscles burn their own glycogen and take glucose and fatty acids from the blood. Fasted, they burn a greater share of fat, and the liver has to work harder to keep the blood sugar up.
+
+**College:** Muscle glycogen (about 400 g) cannot be released as glucose, because muscle lacks glucose-6-phosphatase: it fuels only the muscle that holds it. Fasting shifts exercise fuel towards fat and raises the demand on hepatic gluconeogenesis.
+
+**PhD / MD:** Exercise in the fasted state raises fat oxidation and the rate of appearance of glucose, mostly through gluconeogenesis once hepatic glycogen is low; this page models walking as an energy cost with a carbohydrate share that falls as insulin falls and muscle glycogen empties.
+
+## Who burns what, hour by hour
+
+**Middle school:** Every organ is burning fuel all the time, even in your sleep. Food comes in only a few times a day, so the body keeps stores and passes fuel between organs. Watch the map change as the hours since the last meal go by, and tap an organ to see what it is doing.
+
+**High school:** The arrows are flows of fuel between organs, as wide as the flow. After a meal glucose pours in from the gut and is stored. As the hours pass the liver's glycogen runs down, new glucose is made from lactate, glycerol and amino acids, fat is released, and the liver turns some of it into ketones for the brain. Tap an organ to see its part.
+
+**College:** The map shows the inter-organ fluxes of the fed-to-fasted transition: dietary glucose, hepatic and renal glucose output split into glycogenolysis and gluconeogenesis, the Cori cycle with the red cells, glycerol and fatty acids from adipose tissue, amino acids from muscle, and ketone bodies from the liver to brain and muscle. Arrow widths follow the model at the playhead.
+
+**PhD / MD:** The scheme is Cahill's: the obligate glucose users are supplied first by hepatic glycogen, then by gluconeogenesis from muscle protein, glycerol and recycled lactate, and finally spared by ketone bodies, which cut the brain's glucose need and with it the protein that must be burned to make glucose (Cahill 2006; Owen 1967, 1969).
+
+## A week after the last meal
+
+**Middle school:** Pick who is fasting and for how long, then watch the days go by. On the first day the liver's sugar store does the work. By the second day it is empty, and the body makes new sugar from other building blocks, some of them taken from muscle. Over the next days the liver turns fat into ketones, the brain learns to burn them, and the muscles are spared.
+
+**High school:** Set how many days without food, who is fasting, what they ate before, how much they walk and whether they get any glucose at all. Three things happen on three time scales: glycogen carries the first day, gluconeogenesis takes over on the second, and ketosis builds over the week. Watch the nitrogen in the urine: it shows how much protein is being burned, and it falls as the ketones rise.
+
+**College:** The model runs in six-minute steps from the evening meal. A simple pancreas sets insulin from glucose (with a gut term after meals); the liver keeps glucose near its set point from gluconeogenic substrate first and glycogen for the rest; protein is broken down as insulin falls and as glucose falls below about 4.8 mmol/L; and hepatic ketogenesis adapts over days as insulin falls and glycogen empties, while muscle slowly stops taking up ketones, leaving more for the brain.
+
+**PhD / MD:** Fuel is accounted for in energy: total expenditure is resting expenditure plus walking plus the thermic effect of food, carbohydrate and protein oxidation are computed from the fluxes, and fat oxidation is the remainder, from which the respiratory quotient follows. Ketone production follows fatty-acid supply and a slowly adapting hepatic ketogenic capacity; clearance is by muscle (falling over days), brain (rising with the blood level) and urine.
+
+## Four people, three days without food
+
+**Middle school:** The same three days without food, for four different people. A small child runs out of stored sugar much sooner than an adult, because the brain is big and the liver small. A woman late in pregnancy is feeding a baby too, so her ketones rise faster. And a little sugar each day, like a hospital drip, changes almost everything.
+
+**High school:** Three days without food for an adult, a five-year-old, a woman in late pregnancy and an adult given 100 g of glucose a day. The child's glucose falls lowest and the ketones rise first; the pregnant woman shows accelerated starvation; the glucose drip keeps ketones low and spares protein.
+
+**College:** Fasting tolerance depends on the ratio of brain glucose demand to glycogen and gluconeogenic reserve. A five-year-old has a brain nearly the size of an adult's on a fifth of the body mass, so glycogen is exhausted within a day and ketosis follows sooner. In late pregnancy the fetus takes about 30 g of glucose a day and placental hormones raise insulin resistance and lipolysis. A glucose infusion of 100 g a day raises insulin enough to suppress ketogenesis and cut protein loss by half or more.
+
+**PhD / MD:** The four runs share the walking and diet settings above. The child is a 20 kg five-year-old with brain glucose use of about 90 g/day and a liver glycogen store of about 45 g; the pregnancy is in the third trimester, with fetal glucose uptake of 1.4 g/h, peripheral insulin sensitivity at 60% and a lipolytic gain of 1.5; the drip delivers 100 g of glucose a day as a steady infusion.
+
+## Fasting through every system
+
+**Middle school:** Fasting is not just about the stomach. Tap a system to see it at work on the whole body.
+
+**High school:** Every system takes part in fasting and feeding: the hormones set the switch, the liver, muscle and fat do the work, the kidneys make glucose too, and the brain changes its fuel. Each card links to that system animated on the body.
+
+**College:** Each system's card below says what fasting and feeding do to it, and links to that system animated on the whole body.
+
+**PhD / MD:** Each system's card links back to the body view with that system live.
+
+## Parts
+
+### The gut
+
+**Middle school:** Food is broken down and soaked up here. Sugar goes straight to the liver in the portal vein; fat takes a different road, through the lymph, and is mostly stored. During a fast the gut is quiet, and the stores take over.
+
+**High school:** Absorbed glucose and amino acids travel in the portal vein to the liver first; fat is packed into chylomicrons and enters the blood through the lymph, bypassing the liver, and is stored in fat tissue. A mixed meal is mostly absorbed within about four hours.
+
+**College:** Carbohydrate is absorbed as glucose, galactose and fructose and reaches the liver in the portal vein, with a rate of appearance that peaks within an hour of a meal. The gut hormones GLP-1 and GIP amplify insulin secretion (the incretin effect), so oral glucose raises insulin more than the same glucose by vein.
+
+**PhD / MD:** The model's gut delivers each meal's carbohydrate, protein and fat as gamma-shaped appearance curves (time constants 36, 60 and 96 minutes), with an incretin term that scales insulin secretion to the rate of glucose appearance. During a fast the migrating motor complex keeps the empty gut swept, which this page does not draw.
+
+**Kind:** Where fuel comes in
+
+### The pancreas
+
+**Middle school:** The pancreas is the switch between storing and spending. After a meal it sends out insulin, which says 'store'. As the hours go by insulin falls, and the other hormone, glucagon, says 'spend'.
+
+**High school:** Insulin rises after meals and falls during a fast; glucagon does the opposite. Falling insulin is the main signal of fasting: it releases fat from fat tissue, lets the liver make glucose and ketones, and lets muscle protein be broken down.
+
+**College:** The insulin-to-glucagon ratio sets the liver's direction: high after meals (glycogen synthesis, lipogenesis), low in fasting (glycogenolysis, gluconeogenesis, ketogenesis). Insulin also restrains lipolysis at very low concentrations, which is why a little insulin, or a little glucose, prevents ketosis.
+
+**PhD / MD:** Insulin is modelled from glucose with a gut amplification term and a small stimulatory effect of ketone bodies, a real negative feedback that limits ketosis in health. Glucagon is not modelled separately: the fasting signal is 30/(30 + insulin in pmol/L), standing in for the falling insulin-to-glucagon ratio.
+
+**Kind:** The switch
+
+### The liver
+
+**Middle school:** The liver keeps about a day's worth of sugar for the brain, stored as glycogen. When that runs out it makes new sugar from leftovers: lactate from the red cells, glycerol from fat and amino acids from muscle. It also turns fat into ketones, a fuel the brain can use instead of sugar.
+
+**High school:** The liver holds about 100 g of glycogen in an adult, enough for roughly a day. Gluconeogenesis supplies a growing share of its glucose output from the first night, and essentially all of it once the glycogen is gone. From the second day it also makes ketone bodies from fatty acids.
+
+**College:** Hepatic glycogen (70–110 g) supplies about half of glucose output overnight and is largely gone within 24–36 hours. Gluconeogenesis from lactate, alanine, glutamine and glycerol then carries the load. Falling insulin lowers malonyl-CoA, opening CPT1 so that fatty acids enter mitochondria for oxidation and ketogenesis.
+
+**PhD / MD:** Rothman and colleagues measured liver glycogen by ¹³C-NMR during a 64-hour fast: net glycogenolysis supplied about a third of glucose output in the first 22 hours and fell to almost nothing by the third day (Rothman 1991). Ketogenic capacity rises over days as HMG-CoA synthase is induced; this page lumps it into one capacity with a time constant of 80 hours.
+
+**Kind:** The fuel depot
+
+### The brain
+
+**Middle school:** The brain is only a fiftieth of the body but burns about a fifth of its energy, and it cannot burn fat. It runs on sugar, about 120 g a day. During a long fast it learns to burn ketones instead, which is what saves the muscles.
+
+**High school:** The brain uses about 120 g of glucose a day. Fatty acids barely cross the blood–brain barrier, but ketones do, and the brain takes them up in proportion to their level in the blood. After several weeks of fasting ketones supply about two-thirds of its fuel.
+
+**College:** Ketone bodies cross the blood–brain barrier on monocarboxylate transporters, so cerebral uptake rises with the arterial concentration. Owen and colleagues showed by arteriovenous difference that after five to six weeks of fasting β-hydroxybutyrate and acetoacetate supply about two-thirds of the brain's oxygen consumption.
+
+**PhD / MD:** The model gives ketones a share of the brain's energy of 0.85·K/(K + 3), with K the blood ketone concentration in mmol/L: about 40% at 3 mmol/L and close to the two-thirds of Owen et al. (1967) at the 7–8 mmol/L of prolonged starvation. Brain glucose use falls with it, and so does the protein that would otherwise be burned to make that glucose.
+
+**Kind:** The fussy eater
+
+### The muscles
+
+**Middle school:** Muscles keep their own sugar store for themselves and cannot share it. In a fast they run on fat and, at first, on ketones. They also hold the body's protein, and some of it is broken down to make new sugar, which is why a long fast costs muscle.
+
+**High school:** Muscle glycogen (about 400 g) fuels only the muscle it is in. During a fast, muscle burns fatty acids and ketones, and releases amino acids, mainly alanine and glutamine, that the liver and kidneys turn into glucose. Over days muscle uses fewer ketones, leaving them for the brain.
+
+**College:** Protein breakdown supplies the gluconeogenic amino acids: about 75 g of protein a day in the first days of a fast, 12 g of urinary nitrogen. As ketones rise the loss falls, to about 4–5 g of nitrogen a day after several weeks (Cahill 2006). Muscle ketone uptake falls over the first week as fatty-acid oxidation takes over.
+
+**PhD / MD:** Net proteolysis is modelled as two terms: one driven by falling insulin and damped by ketones, one by glucose below 4.8 mmol/L (the counter-regulatory hormones). Urinary nitrogen is protein oxidised ÷ 6.25. Muscle ketone uptake is Michaelis–Menten, damped by fatty acids and by an adaptation with a 96-hour time constant.
+
+**Kind:** Store and reserve
+
+### Fat tissue
+
+**Middle school:** Fat is the body's big store: an average adult carries enough for a month or more. When insulin falls, fat cells release their fat into the blood for the muscles and the liver to burn.
+
+**High school:** An adult with 15 kg of fat holds over 100,000 kcal, against about 2000 kcal in glycogen. Falling insulin releases fatty acids and glycerol from fat. Fatty acids are burned by muscle and turned into ketones by the liver; glycerol is made into glucose.
+
+**College:** Lipolysis by adipose triglyceride lipase and hormone-sensitive lipase is exquisitely sensitive to insulin. Plasma fatty acids rise from about 0.5 mmol/L overnight to over 1 mmol/L by the third day. Each 100 g of triglyceride oxidised releases about 10 g of glycerol, a gluconeogenic substrate; the fatty acids themselves cannot become glucose.
+
+**PhD / MD:** Fat oxidation is the remainder of energy expenditure after carbohydrate and protein oxidation, glycerol release is 20% of it by weight (allowing for re-esterification), and plasma fatty acids follow the fasting signal. Even-chain fatty acids yield acetyl-CoA, which cannot give net glucose: the brain's glucose must come from glycerol, lactate and protein.
+
+**Kind:** The big store
+
+### The red cells
+
+**Middle school:** Red cells have no power stations inside them, so they can only half-burn sugar. They send the leftover, lactate, back to the liver, which turns it back into sugar. It is a loop: nothing is lost.
+
+**High school:** Red cells have no mitochondria and rely on glycolysis, turning glucose into lactate. The liver turns the lactate back into glucose: the Cori cycle. This uses energy but no carbon, so it costs the body's protein nothing.
+
+**College:** Red cells, the renal medulla and parts of the retina are obligate glycolytic tissues. The Cori cycle recycles their lactate to glucose in the liver at the cost of 6 ATP per glucose, so this glucose use, about 40 g a day, is not a net drain on gluconeogenic precursors.
+
+**PhD / MD:** The model recycles 95% of obligate glycolysis back to glucose through the Cori cycle (and the glucose–alanine cycle, lumped here), so only the brain's oxidation, plus a little elsewhere, needs new carbon.
+
+**Kind:** Sugar only
+
+### The kidneys
+
+**Middle school:** The kidneys make some new sugar too, more and more as a fast goes on. They also lose a few ketones into the urine, which is why a urine test strip can show a fast.
+
+**High school:** The kidneys make about a fifth of the body's new glucose after an overnight fast and more as fasting goes on, mainly from glutamine. They also excrete ammonium made from that glutamine, which helps buffer the acid of ketosis, and some ketones spill into the urine.
+
+**College:** Renal gluconeogenesis from glutamine, lactate and glycerol supplies about 20% of glucose release after an overnight fast and up to about 40% after weeks of fasting (Gerich 2001; Owen 1969). Glutamine's nitrogen leaves as ammonium, buffering the ketoacid load.
+
+**PhD / MD:** The renal share of gluconeogenesis is a rule in this model (20% rising to 40% with the fasting signal); it does not change the total, only where it is drawn. Urinary ketone loss is linear in the blood level. Fasting natriuresis and the water lost with glycogen are not modelled as such: weight lost counts glycogen and protein with three times their weight of water.
+
+**Kind:** The second glucose maker
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** The blood carries every fuel between organs. Red cells burn sugar only, so they need the liver to keep the blood sugar up.
+
+**High school:** Blood carries glucose, fatty acids, ketones and lactate between organs. Heart muscle switches easily between fuels and burns ketones and fatty acids well in a fast.
+
+**College:** The heart oxidises fatty acids, lactate, glucose and ketones in proportion to their supply; in fasting its fuel is mostly fat-derived. Red cells are obligate glycolytic users, recycled through the Cori cycle.
+
+**PhD / MD:** Blood pressure and heart rate fall a little in prolonged fasting as sympathetic tone and plasma volume fall; this page models no circulation.
+
+### Nervous
+
+**Middle school:** The brain runs on sugar, and in a long fast it learns to burn ketones too. Hunger comes and goes in waves, and is often less on day three than on day one.
+
+**High school:** The brain needs about 120 g of glucose a day and switches partly to ketones as they rise. The hypothalamus senses falling insulin and leptin and drives hunger, which often eases as ketosis sets in.
+
+**College:** Cerebral ketone uptake rises with the blood level, sparing glucose. Hunger is driven by ghrelin before habitual meals and by falling leptin over days; many fasting people report less hunger once ketosis is established.
+
+**PhD / MD:** This page models the brain's fuel share only. Hypothalamic sensing of nutrients and hormones, and the cognitive effects of hypoglycaemia or ketosis, are not modelled.
+
+### Endocrine
+
+**Middle school:** Insulin is the 'store' signal and falls when you fast. Glucagon, adrenaline, cortisol and growth hormone are the 'spend' signals.
+
+**High school:** Insulin falls and glucagon rises in a fast. Cortisol and growth hormone help release fat and break down protein, and thyroid hormone falls over days, which slows the metabolic rate a little.
+
+**College:** The fasting state is defined by low insulin; glucagon, catecholamines, cortisol and growth hormone support glucose production and lipolysis. Active thyroid hormone (T3) falls over days, lowering resting energy expenditure, and leptin falls with it.
+
+**PhD / MD:** Here insulin is the only hormone modelled; counter-regulation below 4.8 mmol/L appears as a proteolytic drive. The T3-driven fall in expenditure is not modelled, so the energy cost of a long fast is slightly overstated.
+
+### Respiratory
+
+**Middle school:** Your breath tells what you are burning. After a fast, some people's breath smells a little of pear drops: that is acetone, from ketones.
+
+**High school:** The ratio of carbon dioxide breathed out to oxygen taken in (the respiratory quotient) is about 1 when burning sugar and 0.7 when burning fat, so it falls during a fast. Acetone from ketones is breathed out too.
+
+**College:** The respiratory quotient falls from about 0.85 on a mixed diet towards 0.7 in established fasting as fat oxidation dominates. Acetone, formed by spontaneous decarboxylation of acetoacetate, is exhaled and gives the characteristic smell.
+
+**PhD / MD:** The model computes the respiratory quotient from carbohydrate, fat and protein oxidation (RQ 1.0, 0.70 and 0.80). Ketoacids that accumulate or are excreted shift the measured value a little, which the model ignores.
+
+### Digestive
+
+**Middle school:** The gut brings fuel in; the liver stores it and hands it out. During a fast the gut rests.
+
+**High school:** After meals the gut and liver store the fuel; during a fast the liver is the body's glucose and ketone factory.
+
+**College:** Portal delivery of nutrients lets the liver store glucose as glycogen after meals; in fasting the liver releases glucose and ketones. The gut's own cells take glutamine as their main fuel.
+
+**PhD / MD:** Enterocyte glutamine use and the gut's role in fasting nitrogen metabolism are not modelled; the migrating motor complex continues through a fast.
+
+### Urinary
+
+**Middle school:** The kidneys make some new sugar and let a few ketones out into the urine.
+
+**High school:** The kidneys make glucose from glutamine and excrete ammonium, which helps the body cope with the acid of ketones. Some ketones spill into the urine.
+
+**College:** Renal gluconeogenesis rises in fasting, and ammoniagenesis buffers the mild ketoacidosis. Uric acid excretion falls as ketones compete for the same transporters, which can bring on gout in prolonged fasting.
+
+**PhD / MD:** Urinary ketone loss and the renal share of gluconeogenesis are modelled; the acid–base consequences, ammonium excretion and fasting natriuresis are not.
+
+### Immune
+
+**Middle school:** Immune cells burn fuel too, and a short fast does them no harm. A long one does.
+
+**High school:** White cells use glucose and glutamine. Short fasts are well tolerated, but prolonged starvation weakens immune defences.
+
+**College:** Lymphocytes and macrophages rely heavily on glucose and glutamine. Protein-energy malnutrition impairs cell-mediated immunity, while short fasts in healthy people have little measurable effect.
+
+**PhD / MD:** Not modelled. Ketone bodies have immunomodulatory effects (β-hydroxybutyrate inhibits the NLRP3 inflammasome), an area of active research.
+
+### Musculoskeletal
+
+**Middle school:** Muscles keep their own sugar and hold the body's protein. A long fast costs some muscle, but less than you might think, because ketones protect it.
+
+**High school:** Muscle protein supplies amino acids for new glucose, about 75 g a day at first, falling as ketones rise. That fall is what lets a person survive weeks without food.
+
+**College:** Protein loss is highest in the first days of fasting and falls as the brain switches to ketones (the protein-sparing adaptation). Muscle glycogen is used only by exercise.
+
+**PhD / MD:** The model's protein loss is the integral of net proteolysis; it does not distinguish muscle from visceral protein or model the falling metabolic rate that also spares protein.
+
+### Integumentary
+
+**Middle school:** Fat under the skin is part of the body's store. In a long fast some people feel cold.
+
+**High school:** Subcutaneous fat is the largest part of the fat store. Heat production falls a little in a long fast, and cold intolerance is common.
+
+**College:** Subcutaneous and visceral fat are mobilised together; lower thyroid hormone and sympathetic tone in prolonged fasting reduce heat production.
+
+**PhD / MD:** Not modelled. The page's energy expenditure is held at its resting value plus walking.
+
+### Reproductive
+
+**Middle school:** In pregnancy the baby takes sugar all the time, so a mother's body switches to fat and ketones faster when she misses meals.
+
+**High school:** In late pregnancy the fetus takes about 30 g of glucose a day. The mother's glucose falls lower and her ketones rise faster after an overnight fast: accelerated starvation.
+
+**College:** Freinkel described 'accelerated starvation' in late pregnancy: after 12–18 hours without food, maternal glucose is lower and ketones higher than outside pregnancy, because the fetoplacental unit draws glucose continuously and placental hormones increase insulin resistance and lipolysis.
+
+**PhD / MD:** The pregnancy run adds 1.4 g/h of fetal glucose uptake, scales insulin sensitivity to 60% and lipolysis and ketogenesis by 1.5. In long-term undernutrition, low leptin and energy availability suppress the reproductive axis, which is not modelled here.
+
+## Predict, then watch
+
+### A week on water
+
+#### Setting
+
+**Middle school:** Sam joins a supervised study and drinks only water for a week. By the seventh day he feels surprisingly clear-headed, and his breath smells faintly of pear drops.
+
+**High school:** A healthy adult fasts for seven days on water alone, under supervision. Consider where his energy comes from on the seventh day, and what his brain is running on.
+
+**College:** A healthy 70 kg adult completes a seven-day water-only fast. Hepatic glycogen was exhausted early on day 2; he has walked an hour a day throughout.
+
+**PhD / MD:** Day 7 of total fasting in a healthy adult: consider the fuel mix by indirect calorimetry and the substrates for cerebral metabolism.
+
+#### Ask
+
+**Middle school:** Where is most of his energy coming from by day seven?
+
+**College:** What supplies most of his energy expenditure on day 7?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** His muscles: the body is eating itself
+
+**College:** Muscle protein, broken down for fuel
+
+###### Reconcile
+
+**Middle school:** Some protein is burned, but less each day, not more. By day seven it is a small share of his energy. The body protects muscle by switching the brain to ketones.
+
+**College:** Protein oxidation supplies under a fifth of expenditure and is falling by day 7: rising ketones cut the brain's glucose demand, and with it the amino acids that must be burned to make glucose.
+
+##### Hypothesis 2
+
+**Middle school:** His fat, burned directly and turned into ketones for the brain
+
+**College:** Fat: fatty acids oxidised directly, and as ketone bodies made from them
+
+###### Reconcile
+
+**Middle school:** Yes. Fat supplies most of his energy, about four-fifths of it. Muscles burn the fat directly, and the liver turns some of it into ketones, which by now give his brain about half of its fuel.
+
+**College:** Correct. Fat oxidation supplies about four-fifths of energy expenditure (the respiratory quotient is near 0.74), partly as fatty acids oxidised in muscle and partly as ketone bodies, which now meet about half of the brain's needs.
+
+##### Hypothesis 3
+
+**Middle school:** Sugar stored in his liver and muscles
+
+**College:** Hepatic and muscle glycogen
+
+###### Reconcile
+
+**Middle school:** The liver's sugar store was empty on the second day. The muscles' store can't be shared with the rest of the body; walking slowly uses it up.
+
+**College:** Hepatic glycogen was exhausted on day 2. Muscle glycogen lacks glucose-6-phosphatase, so it fuels only the muscle that holds it, and walking slowly runs it down.
+
+##### Hypothesis 4
+
+**Middle school:** Almost nothing: his body slows right down to save energy
+
+**College:** Very little: metabolic rate falls to a fraction of normal
+
+###### Reconcile
+
+**Middle school:** His body does slow down a little, but only by a few per cent. He still burns nearly as much energy as before, and most of it is fat.
+
+**College:** Resting expenditure falls by only a few per cent in a week (lower T3 and sympathetic tone; this model leaves it unchanged). Nearly all the usual energy is still spent, mostly from fat.
+
+**Deeper:** Cahill's balance sheet for prolonged starvation: fat supplies about 85–90% of expenditure after several weeks, with the brain taking about two-thirds of its energy from β-hydroxybutyrate and acetoacetate (Owen et al. 1967), so that hepatic and renal gluconeogenesis need only about 80 g of glucose a day and urinary nitrogen falls from about 12 g to 4–5 g a day. At one week the change is half done: ketones near 4–5 mmol/L and supplying about half of cerebral fuel. The model reaches this by energy accounting, with fat oxidation as the remainder after carbohydrate and protein.
+
+### A small child who cannot keep food down
+
+#### Setting
+
+**Middle school:** Leo is five. He has had a stomach bug since yesterday and has kept nothing down for a day. This morning he is pale, sleepy and grumpy, and his father, who skipped meals to look after him, feels fine.
+
+**High school:** A five-year-old with gastroenteritis has eaten nothing for about 24 hours. He is drowsy. His father has eaten nothing for the same time and is well.
+
+**College:** A healthy 20 kg five-year-old has been unable to eat for 24 hours. Consider his blood glucose and ketones compared with the same child eating normally, and why an adult tolerates the same fast so much better.
+
+**PhD / MD:** A 24-hour fast in a healthy 20 kg child: consider the ratio of cerebral glucose demand to hepatic glycogen and gluconeogenic precursor supply.
+
+#### Ask
+
+**Middle school:** Why is Leo so much more affected than his father?
+
+**College:** Why is the child's fasting tolerance so much shorter?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Children are just less tough than adults
+
+**College:** Children have a weaker stress-hormone response
+
+###### Reconcile
+
+**Middle school:** Children's hormones answer a fast very well. The problem is arithmetic: a big brain to feed from a small store.
+
+**College:** Counter-regulation in healthy children is brisk. The limit is supply: a brain almost adult-sized drawing on a liver and muscle mass a fraction of an adult's.
+
+##### Hypothesis 2
+
+**Middle school:** His brain is nearly as big as his dad's, but his liver's sugar store is far smaller
+
+**College:** High brain glucose demand per kilogram, against a small glycogen store and little muscle protein
+
+###### Reconcile
+
+**Middle school:** Yes. His brain needs almost as much sugar as an adult's, but his liver holds less than half the store and he has much less muscle to make new sugar from. The store runs out overnight, his sugar falls, and his body makes ketones fast.
+
+**College:** Correct. Glucose production per kilogram in young children is two to three times the adult rate, because the brain takes most of it. Glycogen is exhausted within the first day and gluconeogenic precursors from a small muscle mass cannot keep up, so glucose falls towards 3 mmol/L and ketogenesis rises steeply.
+
+##### Hypothesis 3
+
+**Middle school:** The stomach bug itself is lowering his sugar
+
+**College:** The infection is consuming his glucose
+
+###### Reconcile
+
+**Middle school:** Fever and infection add to what his body needs, but a healthy child who simply doesn't eat for a day shows much the same change. The model has no infection in it at all.
+
+**College:** Infection raises expenditure a little, but the model contains none, and the fall in glucose and rise in ketones still appear: it is the fast that does it.
+
+**Deeper:** Fasting tolerance rises with age because glucose demand is set largely by brain mass, which approaches adult size in early childhood, while hepatic glycogen and muscle mass grow with the body. Healthy young children commonly reach β-hydroxybutyrate levels of 1–3 mmol/L after a day without food, and some fall below 3 mmol/L of glucose (ketotic hypoglycaemia), which is why paediatric 'sick day' advice stresses sugary fluids. A child who becomes hypoglycaemic with low ketones needs investigation for a disorder of fatty-acid oxidation or hyperinsulinism.
+
+### Nil by mouth, with a glucose drip
+
+#### Setting
+
+**Middle school:** After an operation on his bowel, Mr Ahmed can't eat for three days. He is given a drip with two litres of 5% glucose a day: just 100 g of sugar, a fraction of what he would normally eat.
+
+**High school:** A man is nil by mouth for three days after bowel surgery. His only fuel is 100 g of glucose a day by drip, about a fifth of his energy needs.
+
+**College:** An adult is nil by mouth for 72 hours with 2 L of 5% glucose a day (100 g, about 400 kcal). Compare him in your head with the same man fasting on water alone.
+
+**PhD / MD:** A 72-hour fast supplemented with 100 g/day of intravenous glucose: consider ketogenesis and urinary nitrogen.
+
+#### Ask
+
+**Middle school:** What does such a small amount of sugar do?
+
+**College:** What does 100 g of glucose a day do to his ketones and his protein loss?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Very little: it is far too little sugar to matter
+
+**College:** Little: 400 kcal is too small a share of his needs to change much
+
+###### Reconcile
+
+**Middle school:** It is only a fifth of his energy, but it matters a lot, because it is just enough to keep insulin up and to feed his brain.
+
+**College:** It is a fifth of his energy, but enough to cover most of the brain's glucose need and keep insulin above the level that releases fat and drives ketogenesis.
+
+##### Hypothesis 2
+
+**Middle school:** It keeps ketones low and his muscles lose much less protein
+
+**College:** It suppresses ketosis and cuts protein loss by half or more
+
+###### Reconcile
+
+**Middle school:** Yes. The sugar feeds his brain directly, so his body doesn't need to break down muscle to make new sugar, and the little insulin it brings out stops the liver making ketones. His protein loss is half or less of what it would be on water alone.
+
+**College:** Correct. Supplying most of the brain's glucose removes the need for gluconeogenesis from amino acids, and the small rise in insulin restrains lipolysis and hepatic ketogenesis. Urinary nitrogen falls to half or less of a water-only fast's, and ketones stay at fed levels.
+
+##### Hypothesis 3
+
+**Middle school:** His blood sugar goes too high, because sugar is going straight into his vein
+
+**College:** Hyperglycaemia, from glucose delivered directly into the blood
+
+###### Reconcile
+
+**Middle school:** 100 g spread over a whole day is a slow trickle, about 4 g an hour. His blood sugar stays normal, a little below his usual level when eating.
+
+**College:** 100 g over 24 hours is about 4 g/h, below the brain's own glucose use; in a person without diabetes glucose stays in the normal range.
+
+**Deeper:** Gamble's wartime studies of life-raft rations showed that 100 g of glucose a day halves the nitrogen lost in starvation and abolishes ketosis, and this protein-sparing effect is why maintenance fluids contain glucose. The readouts compare him with eating normally: nitrogen and glucose are a little lower, and ketones as low as when eating. On water alone, set in the 'Three days without food' scenario, ketones would be near 3 mmol/L and nitrogen loss two to three times as high. A drip like this is not nutrition: after five days with little or nothing to eat, NICE guidance counts a person at risk of refeeding syndrome.
+
+## Changes and ready-made scenarios
+
+### Healthy
+
+**Middle school:** Eating normally: three meals a day, and an hour's walk each morning. Set some days without food, a different person or a little sugar while fasting, and the changes will appear here with the sections they reach.
+
+**High school:** The reference run is the same person eating three meals a day. Any change you make is listed here, with the sections it reaches.
+
+**College:** The reference run is the same person, diet and walking with meals at 07:00, 12:00 and 19:00 throughout. Once anything is changed, the dashed traces and ▲/▼ readouts compare your run with it.
+
+**PhD / MD:** The reference is the same parameters with no fast: three meals a day at the chosen diet, and the readouts are taken at 18:30, before the evening meal, on days 1, 3 and 7.
+
+### Notes
+
+#### Days
+
+**Middle school:** {days} without food: the liver's sugar store is {gone}, the blood sugar settles at {glc3} mmol/L, and ketones reach {ket3} by day three.
+
+**High school:** After {days} without food: liver glycogen {gone}; by day three glucose is {glc3} mmol/L, ketones {ket3} mmol/L, and ketones give the brain {bk3}% of its fuel.
+
+**College:** Fasting for {days}: glycogen {gone}; at 72 h glucose {glc3} mmol/L, insulin {ins3} pmol/L, ketones {ket3} mmol/L, fatty acids {ffa3} mmol/L, {bk3}% of cerebral fuel from ketones, urinary nitrogen {n3} g/day.
+
+**PhD / MD:** Fast of {days}: glycogen {gone}; at 72 h glucose {glc3}, insulin {ins3} pmol/L, ketones {ket3}, FFA {ffa3} mmol/L, ketone share of brain energy {bk3}%, N {n3} g/day, RQ {rq3}.
+
+#### Week
+
+**Middle school:** Over the week, the body burned {fatkg7} kg of fat and lost about {prot7} g of protein. The scales show {wt7} kg less, partly water.
+
+**High school:** By day seven fat supplies {fs7}% of the energy, ketones are {ket7} mmol/L and urinary nitrogen is {n7} g a day. In all, {fatkg7} kg of fat and {prot7} g of protein are gone, and {wt7} kg of weight, counting the water stored with glycogen and protein.
+
+**College:** Day 7: fat {fs7}% of expenditure, ketones {ket7} mmol/L, brain {bk7}% from ketones, nitrogen {n7} g/day. Losses over the week: fat {fatkg7} kg, protein {prot7} g, weight {wt7} kg.
+
+**PhD / MD:** Day 7: fat oxidation {fs7}% of expenditure, ketones {ket7} mmol/L, ketone share of brain energy {bk7}%, urinary N {n7} g/day; cumulative fat {fatkg7} kg, protein {prot7} g, weight {wt7} kg (glycogen and protein with three parts water).
+
+#### Refeed
+
+**Middle school:** Eating again on day {dayN}: insulin comes back within the hour, the ketones fade within hours, and the liver's sugar store fills up again within a day.
+
+**High school:** Breaking the fast on day {dayN}: the first meal raises insulin, which stops fat release and ketone making at once, so ketones fall within hours and glycogen refills over the next day.
+
+**College:** Refeeding on day {dayN}: insulin returns with the first meal, lipolysis and ketogenesis stop, and hepatic glycogen is refilled within about a day. After five or more days of little or no food, refeeding brings a risk of low phosphate, potassium and magnesium as insulin drives them into cells (refeeding syndrome), which this model does not include.
+
+**PhD / MD:** Refeeding on day {dayN}: insulin returns with the meal, so lipolysis, ketogenesis and proteolysis stop within hours. Refeeding syndrome (hypophosphataemia, hypokalaemia, hypomagnesaemia and thiamine deficiency) is a clinical risk after more than five days of little or no intake and is not modelled.
+
+#### Who
+
+**Middle school:** {who}: {whoMs}
+
+**High school:** {who}: {whoHs}
+
+**College:** {who}: {whoHs}
+
+**PhD / MD:** {who}: {whoHs}
+
+#### Sugar
+
+**Middle school:** {sugar} g of sugar a day during the fast is a small amount, but it keeps ketones at {ket3} by day three and cuts the protein burned to {n3} g of nitrogen a day.
+
+**High school:** {sugar} g of glucose a day keeps insulin up enough to hold ketones at {ket3} mmol/L on day three, and protein loss at {n3} g of nitrogen a day: the protein-sparing effect of glucose.
+
+**College:** A glucose supply of {sugar} g/day during the fast: ketones {ket3} mmol/L and urinary nitrogen {n3} g/day at 72 h, against a fast on water alone.
+
+**PhD / MD:** {sugar} g/day of glucose, given as a steady infusion: at 72 h ketones {ket3} mmol/L, N {n3} g/day, insulin {ins3} pmol/L.
+
+#### Walk
+
+**Middle school:** Walking {walk} a day uses more fuel, mostly from the muscles' own sugar store and fat.
+
+**High school:** Walking {walk} a day adds to the energy used each day; muscle glycogen falls to {mgly7}% of full by day seven, and fat supplies most of the extra.
+
+**College:** {walk} of walking a day: the carbohydrate share of walking falls as insulin falls and muscle glycogen empties ({mgly7}% of full at day 7).
+
+**PhD / MD:** Walking is modelled as a fixed energy cost per hour with a carbohydrate share of (0.25 + 0.45 × (1 − fasting signal)), 70% of it from muscle glycogen; muscle glycogen at day 7 is {mgly7}% of full.
+
+#### Diet
+
+**Middle school:** {dietName} before the fast: the liver starts with {gly0} g of stored sugar, so ketones {dietDir}.
+
+**High school:** {dietName} before the fast fills the liver with {gly0} g of glycogen at the start, so the switch to ketones {dietDir}.
+
+**College:** {dietName}: hepatic glycogen at the start of the fast {gly0} g; ketones at 24 h {ket1} mmol/L.
+
+**PhD / MD:** {dietName}: initial hepatic glycogen {gly0} g, muscle glycogen scaled likewise; ketones at 24 h {ket1} mmol/L.
+
+### Scenarios
+
+#### Skipping a day of meals
+
+**Middle school:** No breakfast, no lunch, and dinner at the usual time the next day: a 24-hour fast. Most of it is carried by the liver's sugar store, and by the evening ketones are only just starting to rise.
+
+**High school:** A 24-hour fast from dinner to dinner. Liver glycogen does most of the work; glucose falls a little and ketones are only starting to rise when the next meal comes.
+
+**College:** A 24-hour fast: glycogenolysis and gluconeogenesis share the load, hepatic glycogen falls to a small fraction, glucose drifts to about 4.3 mmol/L and ketones stay below 0.5 mmol/L.
+
+**PhD / MD:** A 24-hour fast ends just as glycogen depletion would start the ketogenic adaptation in earnest.
+
+#### Three days without food
+
+**Middle school:** Three days on water alone. The liver's sugar store is gone early on the second day, and from then on the body makes new sugar and burns fat and ketones.
+
+**High school:** A 72-hour fast. Glycogen is gone on day 2, gluconeogenesis carries glucose output, and ketones climb to 2–3 mmol/L by the third evening.
+
+**College:** 72 hours of fasting: glucose about 3.8 mmol/L, insulin low, fatty acids over 0.8 mmol/L, ketones 2–3 mmol/L, urinary nitrogen near its peak.
+
+**PhD / MD:** The 72-hour fast is the classic clinical test for hypoglycaemia (for an insulinoma) because a healthy adult's glucose settles above about 3 mmol/L by then, with insulin suppressed and β-hydroxybutyrate high.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the liver over three days without food
+
+**College:** the hepatocyte's fuel map over a 72-hour fast
+
+#### A week on water
+
+**Middle school:** Seven days without food, then a meal. Watch the ketones climb all week and the protein loss fall as they do, then everything reset within a day of eating.
+
+**High school:** A seven-day fast and the meal that breaks it: ketones rise all week, nitrogen loss falls after its early peak, and the first meal switches it all off.
+
+**College:** Seven days of fasting: ketones 4–5 mmol/L, brain fuel half from ketones, nitrogen falling, and a refeed at day 7.
+
+**PhD / MD:** Seven days is about the point at which the protein-sparing adaptation is half complete; the remaining fall in nitrogen excretion takes several weeks.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the liver over the first three days
+
+**College:** the hepatocyte's fuel map over the first 72 hours
+
+#### A five-year-old who can't eat
+
+**Middle school:** A small child with a stomach bug who keeps nothing down for two days. The sugar store runs out overnight, the blood sugar falls, and ketones rise quickly.
+
+**High school:** A five-year-old fasting for two days: glycogen is gone within the first day, glucose falls towards 3 mmol/L and ketones climb steeply.
+
+**College:** A 20 kg child: high brain glucose demand per kilogram, small glycogen and muscle reserves, so ketotic hypoglycaemia threatens within 24 hours.
+
+**PhD / MD:** Fasting tolerance in young children is limited by brain-to-body mass ratio; this is the physiological basis of ketotic hypoglycaemia.
+
+#### Late pregnancy, a missed day of meals
+
+**Middle school:** In the last months of pregnancy, a day without meals. The baby keeps taking sugar, so the mother's sugar falls further and her ketones rise sooner.
+
+**High school:** A 24-hour fast in late pregnancy: accelerated starvation, with lower glucose and ketones several times higher than outside pregnancy.
+
+**College:** Third-trimester fasting: fetal glucose uptake and placental insulin antagonism bring the fasting state on hours earlier.
+
+**PhD / MD:** Freinkel's accelerated starvation: after an overnight fast in late pregnancy, glucose is lower and β-hydroxybutyrate higher than in non-pregnant women.
+
+#### Nil by mouth on a glucose drip
+
+**Middle school:** Three days unable to eat after an operation, with two litres of 5% glucose a day. Only a fifth of the energy needed, but it keeps the ketones down and saves muscle.
+
+**High school:** A 72-hour fast with 100 g of glucose a day by drip: ketosis is suppressed and protein loss cut by half or more.
+
+**College:** Nil by mouth with 2 L of 5% glucose a day: the protein-sparing effect of glucose.
+
+**PhD / MD:** 100 g/day of glucose suppresses ketogenesis and at least halves urinary nitrogen compared with total fasting (Gamble).
+
+#### Fasting after a low-carbohydrate diet
+
+**Middle school:** Two days without food after a week of very little carbohydrate. The sugar stores were low to begin with, so ketones rise from the very first night.
+
+**High school:** A 48-hour fast after a low-carbohydrate diet: glycogen starts low, so ketosis begins at once.
+
+**College:** Low-carbohydrate diet then fasting: glycogen at the start of the fast is low and ketones are already raised, so the fasting adaptation begins earlier.
+
+**PhD / MD:** A carbohydrate-restricted diet leaves the body already partly adapted: low hepatic glycogen and raised ketogenic capacity.
+
+## See also
+
+- [Liver](https://drtomforce.github.io/HumanPhysiology/organs/liver.html)
+- [Pancreas](https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html)
+- [Muscles](https://drtomforce.github.io/HumanPhysiology/organs/muscles.html)
+- [Brain](https://drtomforce.github.io/HumanPhysiology/organs/brain.html)
+- [Stomach & gut](https://drtomforce.github.io/HumanPhysiology/organs/gut.html)
+- [Homeostasis loops](https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html)
+- [Shock](https://drtomforce.github.io/HumanPhysiology/explore/shock.html)
+- [Altitude](https://drtomforce.github.io/HumanPhysiology/explore/altitude.html)
+- [Exercise, whole body](https://drtomforce.github.io/HumanPhysiology/explore/exercise.html)
+- [Pharmacology](https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html)
+- [A whole lifespan](https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html)
+- [High blood pressure](https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html)
+- [Obesity](https://drtomforce.github.io/HumanPhysiology/explore/obesity.html)
+
+## Glossary
+
+- **glycogen**: The body's store of glucose, packed into branched chains. The liver holds about 100 g, enough for about a day; the muscles hold about 400 g but keep it for themselves.
+- **glycogenolysis**: Breaking glycogen down to release glucose.
+- **gluconeogenesis**: Making new glucose from smaller molecules: lactate, glycerol and amino acids. It happens in the liver and the kidneys.
+- **ketone bodies**: Acetoacetate and β-hydroxybutyrate (and the acetone breathed out), fuels the liver makes from fat when insulin is low. The brain can burn them instead of glucose.
+- **ketosis**: A raised level of ketones in the blood, normal in fasting and on very low-carbohydrate diets. It is not the same as ketoacidosis, in which a lack of insulin lets ketones rise high enough to make the blood acid.
+- **lipolysis**: Releasing stored fat from fat cells as fatty acids and glycerol. Insulin holds it back; it rises as insulin falls.
+- **fatty acids**: The long carbon chains that fat is made of. Muscles and the heart burn them; the liver turns some into ketones. They cannot be turned into glucose.
+- **glycerol**: The small backbone that holds three fatty acids together in a fat molecule. Released with them, it is one of the few parts of fat that can become glucose.
+- **Cori cycle**: The loop in which red cells and muscle turn glucose into lactate and the liver turns the lactate back into glucose. It costs energy but no carbon.
+- **respiratory quotient**: Carbon dioxide breathed out divided by oxygen taken in. About 1.0 when burning carbohydrate, 0.7 when burning fat, so it shows which fuel the body is using.
+- **protein sparing**: The fall in protein breakdown as a fast goes on, because ketones replace much of the brain's glucose and so less glucose has to be made from amino acids.
+- **urinary nitrogen**: Nitrogen lost in the urine, mostly as urea. Each gram comes from about 6.25 g of protein burned, so it measures protein breakdown.
+- **accelerated starvation**: The faster switch to burning fat and ketones after missing meals in late pregnancy, because the baby keeps taking glucose.
+- **ketotic hypoglycaemia**: Low blood sugar with high ketones in a young child after a fast, usually during an illness. It comes from a big brain drawing on small stores.
+- **refeeding syndrome**: Dangerous falls in phosphate, potassium and magnesium when someone starts eating after a long time with little or no food, as insulin drives them into cells.
+- **insulin**: The pancreas's 'store' hormone. It rises after meals and falls in a fast, and its fall is the main signal that releases fat and lets the liver make glucose and ketones.
+- **glucagon**: The pancreas's 'spend' hormone. It rises in a fast and tells the liver to release glucose.

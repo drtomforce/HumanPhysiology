@@ -1,0 +1,751 @@
+# Pharmacology, one drug through the body
+
+> A tablet is swallowed and the body goes to work on it: the gut absorbs, the liver takes its share before anything else, the blood carries, the tissues store, the kidneys clear and, somewhere, the drug does what it is for. Pick one of four drugs, a route, a dose and a patient, and follow it from the first dose to a steady level.
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html · Data: https://drtomforce.github.io/HumanPhysiology/data/pharmacology.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** At night the gut empties a little more slowly, the liver gets a bit less blood and the kidneys filter a bit less. A drug taken at bedtime is absorbed more slowly and cleared more slowly than the same dose at midday.
+
+**High school:** Gastric emptying, hepatic blood flow and GFR all dip at night, so absorption slows and clearance falls a little. The differences are small for most drugs, but matter for a few (some blood-pressure and cholesterol drugs are timed to the evening for this reason).
+
+**College:** Circadian variation in gastric emptying (slower in the evening), hepatic blood flow (lower supine and asleep) and GFR (lower at night) alters the rate and extent of absorption and clearance modestly; chronopharmacokinetics is clinically relevant mainly for a few drugs.
+
+**PhD / MD:** The model's rates are constant across the day: it does not read the body's clock, only the dose times. A meal's effect on hepatic flow is the one time-varying term.
+
+### Rest
+
+**Middle school:** Sitting quietly, the liver gets about a quarter of the blood the heart pumps and the kidneys a fifth. That sets how fast a drug can be cleared, however well it is absorbed.
+
+**High school:** At rest the liver receives about 1.5 L/min (a quarter of the cardiac output) and the kidneys 1.1 L/min. A drug the liver clears completely is limited by this flow, not by the enzymes.
+
+**College:** Hepatic blood flow (~1.45 L/min, 87 L/h) is the ceiling on the clearance of high-extraction drugs such as propranolol; renal plasma flow (~0.6 L/min) and GFR (~100 mL/min) set renal clearance.
+
+**PhD / MD:** The well-stirred liver gives CLh = Q·fu·CLint/(Q + fu·CLint): for fu·CLint ≫ Q it tends to Q, for fu·CLint ≪ Q it tends to fu·CLint (Wilkinson & Shand 1975).
+
+### Meal
+
+**Middle school:** A meal slows the stomach, so a tablet takes longer to get absorbed, and it sends more blood through the gut and liver. Some drugs are absorbed better with food, some worse.
+
+**High school:** After a meal the liver's blood flow rises by half or more for a few hours and the stomach empties more slowly. Paracetamol's peak comes later and lower; propranolol, which depends on that flow, shows more of the dose reaching the blood.
+
+**College:** Postprandial splanchnic hyperaemia raises hepatic blood flow by up to ~50–100%, lowering the extraction of high-extraction drugs (propranolol's bioavailability rises by about half with food: Melander 1977). Delayed gastric emptying lowers and delays Cmax without necessarily changing AUC.
+
+**PhD / MD:** Here a meal delays absorption (ka × 0.4–0.8, lag +0.2–0.45 h) and lifts hepatic flow with a 0.2 h rise and 1.5 h decay to a peak of +60%; the 'food' control applies it at every dose.
+
+### Exercise
+
+**Middle school:** In hard exercise the muscles take most of the blood and the liver and gut get much less. A drug that the liver clears quickly is then cleared more slowly. Propranolol, a β-blocker, also holds the heart rate down on a run.
+
+**High school:** Exercise cuts the blood flow to the gut and liver by up to half or more and raises the muscle's. Drugs the liver clears by flow (propranolol) are cleared more slowly; propranolol itself lowers the maximum heart rate by about a fifth.
+
+**College:** Hepatic flow falls roughly in proportion to heart rate above rest during exercise, so high-extraction drugs accumulate slightly; a β-blocker lowers exercise heart rate by ~15–25%, which the exercise page models as a 20% lower maximum.
+
+**PhD / MD:** The model's liver flow is constant but for the meal term; exercise would act like the inverse of a meal on high-extraction drugs, and is a listed extension. The 20% reduction in exercise heart rate at the usual propranolol dose is the page's link to the exercise page's β-blocker.
+
+## From the gut to the kidneys: where does one dose go?
+
+**Middle school:** Pick a drug and a way of taking it. One dose goes into the gut, through the liver, into the blood, out into the tissues, to the place where it works and out through the liver and kidneys. The bar shows where the whole dose is at each moment, and the playhead replays the hours that follow.
+
+**High school:** A tablet is absorbed in the gut and goes into the portal vein, which takes it through the liver before anywhere else: the first pass. What survives is spread through the blood and the tissues, reaches the site of action with a short delay, and is cleared by the liver (metabolism) and the kidneys (urine). The page follows each milligram.
+
+**College:** A two-compartment model with first-order absorption: gut → portal vein → liver (extraction E, from the well-stirred model) → central compartment ↔ tissues, with hepatic and renal clearance from the central compartment and an effect compartment with its own delay. The flows are drawn at the playhead, and the bar below shows the cumulative mass balance.
+
+**PhD / MD:** Absorption is first-order (ka) after a lag, with a bioavailable fraction Fabs; the first-pass loss is E·(1 − shunt) of the portal flux, with E = X/(Q + X) from the well-stirred model; systemic hepatic clearance is Q·X/(Q + X) with X = fu·CLint (or Michaelis–Menten for phenytoin). Mass is conserved to rounding: gut + lost + first pass + metabolised + urine + body = dose.
+
+## Repeating the dose: the level builds to a steady state
+
+**Middle school:** Each dose adds to what is left of the last one, so the level climbs until what leaves between doses equals what each dose adds. Change the dose, the interval, the kidneys, the liver or the albumin and watch the level move against the window where the drug works.
+
+**High school:** After about four to five half-lives a regular dose reaches steady state: the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance. A drug with a short half-life swings widely, one with a long half-life barely moves. The window is the range where the drug works without harm.
+
+**College:** Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives, accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.
+
+**PhD / MD:** Clearance has hepatic and renal components that respond to the liver's flow and enzymes, the GFR and the unbound fraction. Phenytoin's hepatic clearance falls with level (Michaelis–Menten on the unbound drug), so its average is Km·R/(Vmax − R) and the dose–level relation is steeply non-linear (Richens 1975).
+
+## The level is not the effect
+
+**Middle school:** What matters is the effect, and it lags behind the level in the blood: the drug takes time to reach the place where it works. Plotting the effect against the level draws a loop, and the same level gives a different effect on the way up and on the way down.
+
+**High school:** The effect follows the level at the site of action, which trails the blood by a delay set by the drug. The relation between level and effect is an S-shaped curve with a ceiling: past a point more drug adds little effect but more harm. The window is chosen where the curve is steep enough and the harm is small.
+
+**College:** Effect = Emax·Ce^h/(EC50^h + Ce^h), driven by an effect-site level Ce that follows the unbound plasma level with rate ke0 (Sheiner 1979). The loop is the hysteresis of effect against plasma level: counter-clockwise because the effect lags. A more or less sensitive patient shifts EC50.
+
+**PhD / MD:** dCe/dt = ke0·(Cu/fu₀ − Ce), with Cu/fu₀ the plasma level a patient with normal binding would need for the same unbound level; the effect curve then depends on free drug alone. The EC50s (paracetamol 10 mg/L, propranolol 12 µg/L, digoxin 1 µg/L, phenytoin 8 mg/L with Hill 2.5) are illustrative values near each window; paracetamol has no monitored range, and its 10–20 mg/L is the one usually quoted for antipyresis (Prescott 1980).
+
+## The same dose in four people
+
+**Middle school:** The regimen you set above is given to four people: a healthy one, one whose kidneys have failed, one with cirrhosis and one with too little albumin. The organs you changed above are replaced here, so you can compare like with like.
+
+**High school:** A dose that suits a healthy adult is too much for someone whose kidneys or liver clear the drug more slowly, and too little for someone whose liver is switched up. Low albumin changes how much of the drug is free and so how the total level should be read.
+
+**College:** The four rows use your drug, route, dose and schedule with GFR 100 or 25 mL/min, a healthy liver or cirrhosis, and albumin 40 or 25 g/L. Each table row gives bioavailability, half-life, clearance, the peak, trough and average of the total level, the average free level, the time in the window and the effect at the peak.
+
+**PhD / MD:** Cirrhosis here is flow × 0.6, enzyme capacity × 0.5 and a 30% portosystemic shunt of the portal flow: it raises the oral bioavailability of a high-extraction drug and lowers its clearance (propranolol's AUC rises about threefold), whereas it barely touches a drug cleared by the kidneys.
+
+## A drug through every system
+
+**Middle school:** A drug is a visitor to the whole body. Tap a system to see how it takes part, and to see that system at work on the whole body.
+
+**High school:** Every system plays a part: the gut absorbs, the liver clears, the blood carries, the tissues store, the kidneys excrete, and the brain or heart is where the drug acts. Each card links to that system animated on the body.
+
+**College:** Each card says what the system does to a drug, or what the drug does to it, and links to that system animated on the whole body.
+
+**PhD / MD:** Each card links back to the body view with that system live.
+
+## Parts
+
+### The stomach and gut
+
+**Middle school:** A tablet breaks up in the stomach and the drug crosses the gut wall into the blood that leaves the gut. A meal slows the stomach, so the drug arrives later. Some of it is never absorbed and leaves in the stool.
+
+**High school:** Absorption depends on the tablet dissolving, the stomach emptying and the drug crossing the gut wall into the portal vein. A meal slows emptying, so the peak is later and lower. Everything absorbed goes to the liver before it reaches the rest of the body.
+
+**College:** Absorption is modelled as first-order (ka) after a lag, with a bioavailable fraction (Fabs: paracetamol ~1, propranolol 0.9, digoxin 0.8, phenytoin ~1). The portal vein takes what is absorbed to the liver. A meal slows gastric emptying (ka × 0.4–0.8) and raises hepatic flow.
+
+**PhD / MD:** Fabs is a single number per drug, lumping solubility, gut-wall metabolism and efflux (P-glycoprotein, which limits digoxin); the lag stands for gastric emptying and dissolution. Gut-wall CYP3A4 and enterohepatic cycling are not modelled.
+
+**Kind:** The door
+
+### The liver
+
+**Middle school:** Everything absorbed from the gut goes through the liver first. The liver changes the drug into something the kidneys can remove, and for some drugs it destroys most of it before it ever reaches the rest of the body. That is the first-pass effect.
+
+**High school:** The liver clears a drug in two ways: on the first pass, before the drug reaches the general circulation, and on every later circuit of the blood. How much it takes depends on its blood flow and its enzymes. A drug the liver takes almost completely (propranolol) is very sensitive to both.
+
+**College:** The well-stirred model: hepatic clearance CLh = Q·X/(Q + X), extraction E = X/(Q + X), where Q is hepatic blood flow (87 L/h) and X = fu·CLint is what the enzymes can clear. Oral bioavailability is Fabs × (1 − E). Propranolol E ≈ 0.7 (F 27%); paracetamol E ≈ 0.25; digoxin ≈ 0.02.
+
+**PhD / MD:** For high-extraction drugs CLh ≈ Q and F is very sensitive to Q and X (cirrhosis, shunts, induction, food); for low-extraction drugs CLh ≈ fu·CLint and clearance is sensitive to binding and enzymes but not to flow. Phenytoin's X = fu·Vmax/(Km,u + Cu) falls as the level rises (Michaelis–Menten).
+
+**Kind:** The gatekeeper
+
+### The blood
+
+**Middle school:** The blood carries the drug to every organ. Part of the drug is stuck to the proteins in the blood, mostly albumin, and only the free part can leave the blood, act, or be cleared.
+
+**High school:** Albumin carries many drugs: phenytoin is about 90% bound, propranolol about 90%, digoxin only about a quarter. Only the unbound drug passes into the tissues and onto its target. If albumin is low, more of the drug is free, so the same total level means a stronger effect.
+
+**College:** The unbound fraction is fu = 1/(1 + (1/fu₀ − 1)·albumin/40): phenytoin 0.10 at 40 g/L and 0.15 at 25 g/L. A fall in albumin lowers the total level of a highly bound drug but not the free one, so a 'low' phenytoin level in a low-albumin patient may be therapeutic.
+
+**PhD / MD:** The tissue volume scales with fu (V2 × fu/fu₀), so a binding change dilutes the total level; the effect site is driven by Cu/fu₀. Clearance of a low-extraction drug is proportional to fu; of a high-extraction drug nearly independent of it. Propranolol also binds α₁-acid glycoprotein (a 0.3 albumin dependence stands for both).
+
+**Kind:** The carrier
+
+### The tissues
+
+**Middle school:** From the blood the drug spreads into muscle, fat and organs. A drug that sinks into the tissues has to come back out into the blood before it can be removed, so it lasts a long time. Digoxin is like that.
+
+**High school:** The volume of distribution says how widely a drug spreads: paracetamol about 66 L, more than the body's water, propranolol 280 L, digoxin 390 L, which is far more than the body's water because it sticks to the muscle. A big volume means a slow fall and a need to fill it with a loading dose.
+
+**College:** A second compartment exchanges with the blood at Q12. The steady-state volume is V1 + V2 (paracetamol 66 L, propranolol 280 L, digoxin 390 L, phenytoin 45 L). A large Vd lowers the early level for the same dose and lengthens the terminal half-life: t½ = 0.693·Vd/CL.
+
+**PhD / MD:** Distribution is a two-compartment model with V2 scaled by fu/fu₀. The terminal half-life comes from the eigenvalues of the two-compartment matrix at the current clearance (for phenytoin at the average level).
+
+**Kind:** The store
+
+### The kidneys
+
+**Middle school:** The kidneys filter the blood and the urine carries off what is dissolved. Digoxin leaves almost only this way, so when the kidneys fail it builds up and becomes poisonous.
+
+**High school:** Drugs that are small and dissolve in water are filtered into the urine; others are first changed by the liver. When the filtration rate (GFR) falls, a kidney-cleared drug stays in the body longer, so the dose has to be cut or given less often.
+
+**College:** Renal clearance is CLr,0 × GFR/100: digoxin 4.4 L/h at 100 mL/min (about 70% of its total clearance), paracetamol 0.5 L/h and propranolol almost none. In CKD stage 4 (GFR 15–29) digoxin's half-life roughly doubles, and the maintenance dose is halved or less.
+
+**PhD / MD:** Filtration only, in proportion to GFR; the active secretion of digoxin by P-glycoprotein and its competition with drugs such as amiodarone, verapamil and clarithromycin (which raise the level) are not modelled.
+
+**Kind:** The drain
+
+### Where it acts
+
+**Middle school:** At last the drug reaches the place where it works: the heart for digoxin and propranolol, the brain for phenytoin and paracetamol. It gets there a little after the level in the blood peaks, so the effect lags behind.
+
+**High school:** The target is not the blood but a tissue the drug has to reach, which takes minutes to hours. The effect rises along an S-shaped curve with the level at the target: little at low levels, steep in the middle, a ceiling at the top.
+
+**College:** An effect compartment (Sheiner 1979) with half-time 0.693/ke0: paracetamol 70 min, propranolol 35 min, digoxin 2.8 h, phenytoin 83 min. The effect is an Emax curve on it, so the effect–concentration plot is a loop.
+
+**PhD / MD:** ke0 and EC50 are illustrative. Digoxin's slow ke0 stands for the time its binding to the Na⁺/K⁺-ATPase takes to follow the level in the tissues, why levels are sampled at least 6 hours after a dose.
+
+**Kind:** The target
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** The blood carries the drug everywhere, and how much blood the liver and kidneys get decides how fast it is cleared. The heart is where digoxin and propranolol act.
+
+**High school:** Blood flow sets clearance: the liver gets about a quarter of the cardiac output and the kidneys a fifth. In heart failure or shock the flow falls, so drugs the liver clears quickly are cleared more slowly.
+
+**College:** Hepatic clearance of a high-extraction drug follows liver blood flow (about 1.5 L/min), renal clearance follows GFR. Cardiac output also sets how fast a bolus mixes and how quickly the central compartment equilibrates with the tissues.
+
+**PhD / MD:** For a high-extraction drug CLh ≈ Q; a fall in hepatic flow from heart failure, a meal's rise of up to 60% (modelled here) or a β-blocker lowers or raises it directly. Propranolol itself lowers hepatic flow by cutting cardiac output, reducing its own clearance.
+
+### Nervous
+
+**Middle school:** The brain is where phenytoin works, and where too much shows first: shaky eyes, an unsteady walk, then drowsiness. Paracetamol's relief also happens in the brain and spinal cord.
+
+**High school:** Phenytoin steadies the over-excitable neurons that cause seizures. When the level is too high the cerebellum and eye-movement circuits go first, which is why unsteadiness and jerking eyes (nystagmus) are the warning signs.
+
+**College:** Phenytoin blocks voltage-gated sodium channels in a use-dependent way, so fast firing is damped more than normal firing. Toxicity follows the level: nystagmus above ~20 mg/L, ataxia above ~30, drowsiness and confusion above ~40. Paracetamol acts centrally (a COX and serotonergic route), with an effect-site delay of about an hour.
+
+**PhD / MD:** The page treats the effect site as a single compartment with a first-order delay ke0 and an Emax curve (Sheiner 1979). Phenytoin's effect uses a steep Hill coefficient (2.5) to make the window real; the true concentration–response relation varies between people and seizure types.
+
+### Endocrine
+
+**Middle school:** Hormones change how the body handles a drug, and a drug can change the hormones. Thyroid hormone, for instance, speeds up the liver's work.
+
+**High school:** Thyroid hormone raises drug clearance and in thyroid disease doses may need to change; pregnancy and the menopause shift enzyme activity too. Digoxin is more toxic when potassium is low.
+
+**College:** Hyperthyroidism increases renal clearance and metabolism (digoxin dose needs rise); hypothyroidism does the reverse. Low potassium, low magnesium and high calcium sensitise the heart to digoxin: the 'sensitivity' control stands for these.
+
+**PhD / MD:** Digoxin binds the Na⁺/K⁺-ATPase at the site K⁺ also uses, so hypokalaemia raises binding and effect at a given level. The model has no endocrine feedback; sensitivity is a fixed multiplier of EC50.
+
+### Respiratory
+
+**Middle school:** The lungs are not where these four drugs go, but drugs given by inhaler are the same story: some of the dose is swallowed and goes through the liver first.
+
+**High school:** An inhaled drug is partly swallowed and partly absorbed through the lungs. The lungs also take up and clear some drugs, and a few drugs (and alcohol) are breathed out.
+
+**College:** Pulmonary absorption avoids the first pass, so inhaled doses are small; the swallowed fraction does go through the liver. The lungs' own first pass matters for some basic drugs (propranolol's lung uptake is large).
+
+**PhD / MD:** The pulmonary first-pass uptake of lipophilic bases (propranolol, lidocaine, fentanyl) delays and lowers the peak after an intravenous bolus; the central compartment here lumps the lungs with the blood.
+
+### Digestive
+
+**Middle school:** The gut absorbs the drug, and the liver beside it takes its share first. Food changes both: it slows the stomach and sends more blood to the gut and liver.
+
+**High school:** Absorption depends on how fast the stomach empties and on the drug dissolving and crossing the gut wall. A meal delays the peak, and by raising the blood flow through the liver it can change how much of a drug survives its first pass.
+
+**College:** Gastric emptying sets ka for most tablets (a meal can double the time to the peak); fed state also raises splanchnic and hepatic blood flow by up to ~50–100%. Propranolol's bioavailability rises with food (Melander 1977) because a higher flow lowers its extraction.
+
+**PhD / MD:** The model takes first-order absorption with a lag, slowed by a meal (ka × 0.4–0.8, lag +0.2–0.45 h), and a postprandial hepatic flow bump of up to +60% with a 1.5 h decay. It has no gut-wall metabolism, transporters (P-glycoprotein for digoxin) or enterohepatic circulation.
+
+### Urinary
+
+**Middle school:** The kidneys clear digoxin, and any drug the liver turns into something water-soluble ends up in the urine. If they fail, a drug they clear builds up.
+
+**High school:** Some drugs leave in the urine as they are (digoxin), others only after the liver has changed them. When the kidneys filter less, a drug cleared by the kidneys stays longer and the usual dose becomes too much.
+
+**College:** Renal clearance scales with GFR for filtered drugs: digoxin's CLr is ~4–5 L/h at GFR 100 mL/min (its half-life roughly doubles at GFR 25). Doses of renally cleared, narrow-window drugs are reduced in CKD, or the interval is stretched.
+
+**PhD / MD:** CLr = CLr,0 × GFR/100 here (digoxin 4.4 L/h; ignoring secretion by P-glycoprotein and tubular reabsorption, and the dependence on unbound fraction). Creatinine-based GFR overestimates in older, light patients.
+
+### Immune
+
+**Middle school:** The immune system is not part of this model, but some drugs change it, and infection changes the liver's enzymes.
+
+**High school:** Infection and inflammation lower the activity of some liver enzymes and raise the binding proteins that carry drugs, so levels of some drugs creep up in a serious illness.
+
+**College:** Inflammatory cytokines (IL-6) down-regulate CYP enzymes; α₁-acid glycoprotein rises in the acute phase, binding basic drugs (propranolol) more tightly, while albumin falls.
+
+**PhD / MD:** Not modelled; albumin is a control, α₁-acid glycoprotein is not. Propranolol's modest albumin dependence (0.3) stands for both carriers.
+
+### Musculoskeletal
+
+**Middle school:** Muscle and bone hold some of the drug: a drug that spreads into the tissues has a big 'volume' and leaves the blood slowly. Digoxin loves muscle.
+
+**High school:** Digoxin binds to the sodium pump in muscle, so most of it is in the tissues, not in the blood: its volume is like a 400-litre tank. That is why a loading dose is needed to fill it, and why it takes days to fall.
+
+**College:** Skeletal muscle holds most of the body's digoxin (Vd ~5–7 L/kg, over a hundred times the plasma volume), so the tissue compartment is slow to fill and to empty (distribution takes 6–8 h, hence the rule to sample at least 6 hours after a dose).
+
+**PhD / MD:** V2 is 330 L for digoxin in the model (Vss 390 L, 5.6 L/kg), with Q12 = 20 L/h, so the distribution phase has a half-time of about an hour and the post-distribution level is a better guide than the peak.
+
+### Integumentary
+
+**Middle school:** The skin is a route too: a patch puts a drug straight into the blood, skipping the gut and the liver's first pass.
+
+**High school:** A skin patch, like an injection or a tablet under the tongue, avoids the first pass through the liver, which is why glyceryl trinitrate is given that way.
+
+**College:** Transdermal and sublingual routes bypass the portal circulation; the model's 'into a vein' choice shows what avoiding the first pass would do for the same dose.
+
+**PhD / MD:** Absorption through skin is slow and rate-limited by the stratum corneum; the page offers only oral and intravenous routes.
+
+### Reproductive
+
+**Middle school:** Pregnancy changes how the body handles drugs: more blood, more water, a kidney that filters more and an enzyme system that shifts.
+
+**High school:** In pregnancy the plasma volume rises by about half, GFR by up to 50% and some enzymes speed up (phenytoin's free level can fall while the total falls too), so doses often need to be adjusted.
+
+**College:** Pregnancy raises Vd, renal clearance (GFR +50%), and the activity of CYP3A4, CYP2D6 and UGT1A4, while lowering albumin: phenytoin's total level falls and its free fraction rises (the 'low albumin' patient shows part of this).
+
+**PhD / MD:** No pregnancy parameter set exists on this page; the low-albumin patient is the closest illustration of the binding change.
+
+## Changes and ready-made scenarios
+
+### Healthy
+
+**Middle school:** The comparison is the usual regimen of the drug you chose: the usual dose and interval, by mouth, fasting, in a healthy adult. Change anything and the changes appear here, with the sections they reach, and the ▲/▼ show the difference.
+
+**High school:** The reference is the usual regimen of the chosen drug in a healthy 70 kg adult: usual dose, usual interval, by mouth, fasting, GFR 100 mL/min, a healthy liver and albumin 40 g/L. The ▲/▼ readouts and the dashed lines compare with it.
+
+**College:** Reference: the drug's usual adult regimen (paracetamol 1 g every 6 h, propranolol 80 mg every 12 h, digoxin 125 µg daily, phenytoin 300 mg daily) in a 70 kg adult with GFR 100 mL/min, albumin 40 g/L and normal hepatic flow, fasting, oral, the same number of days.
+
+**PhD / MD:** Reference regimen per drug as above, normal organ function; ▲/▼ compare with the same drug at its usual regimen over the same number of days, not with another drug.
+
+### Notes
+
+#### Drug
+
+**Middle school:** {drug}: {kind}. By mouth, {F}% of a dose reaches the blood and the half-life is about {th} hours, so it is dosed {tau}.
+
+**College:** {drug}, {kind}: bioavailability {F}%, half-life {th} h, volume and clearance as in the readouts; the usual regimen is {usualDose} {usualTau}.
+
+#### Gut
+
+**Middle school:** Taken {foodNote} by {route}: {F}% of the dose reaches the blood, and the peak after one dose is {cmax1} {unit} at about {tmax} hours.
+
+**High school:** By {route}{foodNote}: {F}% of the dose reaches the blood ({fp}% is lost on the first pass, {lost}% is never absorbed); the peak after one dose is {cmax1} {unit} after {tmax} h.
+
+**College:** By {route}{foodNote}: F = {F}%, first-pass loss {fp}%, unabsorbed {lost}%; Cmax {cmax1} {unit} at tmax {tmax} h after one dose.
+
+**PhD / MD:** Route {route}{foodNote}: F {F}% (Fabs·(1 − E·(1 − shunt))), first-pass {fp}%, faecal {lost}%; Cmax1 {cmax1} {unit}, tmax {tmax} h.
+
+#### Liver
+
+**Middle school:** With {liver}, the liver takes {E}% of what passes through it on the first pass, the half-life is {th} hours, and the average level is {ratio} times the usual.
+
+**High school:** With {liver}: the liver extracts {E}% of the portal blood's drug, {F}% of a dose reaches the blood, the half-life is {th} h (usual {thRef} h) and the average level {cavg} {unit}, {ratio} times the usual.
+
+**College:** {liver}: E {E}% at the first dose, F {F}%, CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); average {cavg} {unit} ({ratio}× the usual {cavgRef}).
+
+**PhD / MD:** {liver}: hepatic extraction {E}%, F {F}%, CL {cl} L/h (usual {clRef}), t½ {th} h; steady-state average {cavg} {unit} ({ratio}× the usual); time {inWin} {win}% (usual {winRef}%).
+
+#### Kidney
+
+**Middle school:** With a GFR of {gfr} mL/min, the kidneys clear less: the half-life is {th} hours and the average level is {ratio} times the usual.
+
+**High school:** At a GFR of {gfr} mL/min the drug is cleared at {cl} L/h (usual {clRef}), so the half-life is {th} h (usual {thRef}), steady state takes {ss} and the average level is {cavg} {unit}, {ratio} times the usual.
+
+**College:** GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.
+
+**PhD / MD:** GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%.
+
+#### Binding
+
+**Middle school:** With albumin at {alb} g/L, {fu}% of the drug is free instead of {fuRef}%. The level you measure reads {lowPct}% of usual, but the free drug, the part that works, is {freeRatio} times what it was.
+
+**High school:** Albumin {alb} g/L: the free fraction is {fu}% (usual {fuRef}%). The total average level is {cavg} {unit} ({lowPct}% of usual) while the free level is {freeRatio} times usual: judge by the free level.
+
+**College:** Albumin {alb} g/L: fu {fu}% (usual {fuRef}%); total average {cavg} {unit} ({lowPct}% of usual), free average {freeRatio}× usual.
+
+**PhD / MD:** fu = 1/(1 + (1/fu₀ − 1)·alb/40) = {fu}%; V2 scaled by fu/fu₀; the total level is {lowPct}% of usual while the free level is {freeRatio}×. A low-extraction drug's CL rises with fu.
+
+#### Dose
+
+**Middle school:** {dose} {tau} for {days}: the level swings between {cmin} and {cmax} {unit}, averaging {cavg}, and is {inWin} {win}% of the time.
+
+**High school:** {dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; steady state after {ss}.
+
+**College:** {dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; steady state after {ss}.
+
+**PhD / MD:** {dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; steady state after {ss}; effect {effTr}–{effPk} {effU}.
+
+#### Sat
+
+**Middle school:** Phenytoin's enzymes are close to their limit, so a change in dose makes a bigger change in level: {dosePct}% of the usual dose gives {ratio} times the usual average level.
+
+**High school:** Phenytoin's liver enzymes saturate, so clearance falls as the level rises: {dosePct}% of the usual dose gives {ratio} times the usual level, and the half-life lengthens to {th} h.
+
+**College:** Saturable (Michaelis–Menten) metabolism: {dosePct}% of the dose gives {ratio}× the average level (Css = Km·R/(Vmax − R)), t½ {th} h (usual {thRef}).
+
+**PhD / MD:** Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, steady state after {ss}.
+
+#### Window
+
+**Middle school:** The level reaches {cmax} {unit} at the peak and {cmin} at the trough; {winIs}. The effect ({eff}) moves between {effTr} and {effPk} {effU}.
+
+**College:** Level {cmin}–{cmax} {unit}; {winIs}, and the level is {inWin} {win}% of the time (usual {winRef}%). {eff}: {effTr} to {effPk} {effU}; the effect site lags the blood by about {lag} min.
+
+#### Sens
+
+**Middle school:** A {sens} patient: the same level gives a different effect. The curve is shifted, and the window means something different for them.
+
+**College:** A {sens} patient (EC50 shifted): the Emax curve moves, so the same level gives {effPk} {effU} at the peak. A drug with a narrow window has little room for this.
+
+### Scenarios
+
+#### Propranolol in cirrhosis
+
+**Middle school:** The usual propranolol dose, in a patient with cirrhosis. The liver has less blood flowing through it, fewer working cells and shunts around it, so it destroys less on the first pass and clears less afterwards. Much more drug reaches the blood.
+
+**High school:** Propranolol 80 mg twice a day in cirrhosis: the liver extracts less on the first pass (F rises from 27% to about half) and clears it more slowly, so the average level is about three times the usual and the pulse can slow dangerously.
+
+**College:** Cirrhosis (flow × 0.6, enzyme capacity × 0.5, 30% shunt): the first-pass loss falls from 63% to ~42% of the dose, F 27% → ~48%, CL 61 → ~34 L/h, t½ 4 → 6.5 h, average level ~3× (the usual starting dose is lower).
+
+**PhD / MD:** A high-extraction drug is flow- and shunt-dependent on first pass and capacity-dependent on clearance, so oral exposure rises roughly 3–4-fold in cirrhosis, more than a low-extraction drug's; BNF advice is to start low.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the liver with cirrhosis, shunts and all
+
+**College:** the cirrhotic liver on the liver page
+
+#### Propranolol and rifampicin
+
+**Middle school:** The usual propranolol dose in someone taking rifampicin, a drug that switches the liver's enzymes up. The liver destroys more on the first pass, so little reaches the blood and the heart is hardly slowed.
+
+**High school:** Rifampicin raises the liver's enzymes about two- to threefold. For propranolol that cuts bioavailability to about 13% and the average level to about 40% of the usual, so the dose has little effect.
+
+**College:** Enzyme induction (X × 2.5): E rises 0.70 → 0.85 (F 27% → 13%) but CL, limited by hepatic flow, rises only ~20% (t½ 4.1 → 3.5 h), so the oral dose loses most of its effect while an intravenous dose would change little.
+
+**PhD / MD:** For a high-extraction drug induction raises first-pass loss much more than systemic clearance (CL → Q), so oral AUC falls steeply: rifampicin lowers propranolol exposure markedly in practice; the model gives a ~60% fall in the average level.
+
+#### A β-blocker before a run
+
+**Middle school:** Propranolol 80 mg twice a day, then a run. At steady state the drug is in the blood and the heart, and the heart rate on a run is about a fifth lower than without it.
+
+**High school:** On the usual propranolol dose the level averages ~30 µg/L and lowers the exercise heart rate by about a fifth, which is what the exercise page's β-blocker setting does.
+
+**College:** At steady state propranolol 80 mg bd gives a level of ~30 µg/L (window 20–100 µg/L) and an Emax effect of ~20% on the exercise heart rate (Emax 30%, EC50 12 µg/L), matching the exercise page's 0.8 × maximum heart rate.
+
+**PhD / MD:** The EC50 (12 µg/L) lies below the window, so the whole window sits on the flattening part of the Emax curve: the effect still follows the level through the interval (13% at the trough, 25% at the peak), but tripling the level adds only a few percentage points of β-blockade.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the run, with the heart held back by the same drug
+
+**College:** the exercise model's β-blocker: the same ~20% lower heart rate
+
+#### Digoxin in kidney failure
+
+**Middle school:** An 84-year-old with atrial fibrillation and kidney failure is given digoxin 250 µg a day, the dose that suited her younger sister. The drug leaves by the kidneys, so it builds up for weeks: nausea, yellow vision and a slow pulse follow.
+
+**High school:** Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.
+
+**College:** At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, with a steady state after about two weeks: toxic (> 2 µg/L) from the second week.
+
+**PhD / MD:** Digoxin's ~70% renal clearance halves at GFR 25; with hypokalaemia (the 'sensitivity' control) the toxic threshold falls further. Reducing the dose (62.5–125 µg), checking the level at least 6 hours post-dose and the potassium are the standard measures.
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** the failing kidneys that cannot clear it
+
+**College:** the kidneys page's chronic kidney disease
+
+###### Carry 2
+
+**Middle school:** the rhythm it was prescribed for
+
+**College:** fast atrial fibrillation, the indication
+
+#### Digoxin: a loading dose
+
+**Middle school:** Digoxin takes more than a week to reach a steady level on the usual dose, because it spreads into the muscles and leaves slowly. A bigger first dose, a loading dose, fills the stores at once, so the effect comes in a day or two.
+
+**High school:** On the usual dose the level creeps up for a week. A first dose four times the usual (a loading dose) reaches the working level within a day or two, and the usual daily dose then keeps it there.
+
+**College:** A loading dose of 4× the maintenance dose fills the large volume (Vd ~390 L) at once: the level reaches the working range within the first day instead of the seventh, and the maintenance dose (set by clearance) then holds it.
+
+**PhD / MD:** Loading dose = target level × Vd/F ≈ 0.8 µg/L × 390 L/0.78 ≈ 0.4 mg, i.e. about 3–4× a 125 µg maintenance dose; given in divided doses to allow distribution, since the early peak is above the post-distribution level.
+
+#### Phenytoin: 15% more
+
+**Middle school:** A man on phenytoin has a seizure, and his doctor raises the dose by 15%. The level nearly doubles over the weeks that follow and he becomes unsteady, because the liver's enzymes can't keep up.
+
+**High school:** Phenytoin's enzymes are close to their limit. A 15% rise in dose (300 to 345 mg) lifts the average level from about 12 to about 21 mg/L within four weeks, above the window, and it is still climbing towards about 25; the half-life lengthens as the level rises.
+
+**College:** Michaelis–Menten kinetics (Vmax ~5.7 mg/kg/day, Km 4 mg/L): Css = Km·R/(Vmax − R), so R/Vmax from 0.75 to 0.86 raises Css from ~12 to ~25 mg/L. Getting there is slow: four weeks in, the level is ~21 mg/L and the half-life has lengthened from 30 to ~48 h.
+
+**PhD / MD:** Richens & Dunlop (1975) showed that in individual patients the serum level rises disproportionately with the dose, so that a small increment can take it from the window to toxic; hence small increments and a level only after steady state, which takes about two weeks at the usual dose and longer the nearer the dose is to Vmax.
+
+#### Phenytoin with low albumin
+
+**Middle school:** A very ill patient with low albumin is on phenytoin. The level in the blood test looks low, but more of the drug is free, so the part that works is the same as usual. Raising the dose because the number looks low would be a mistake.
+
+**High school:** With albumin at 25 g/L the free fraction rises from 10% to 15%. The total level reads about two-thirds of the usual while the free level, which decides the effect, is unchanged.
+
+**College:** fu 0.10 → 0.15: total Cavg 7.9 mg/L (68% of 11.7) against a free level of 1.2 mg/L, the same as usual. The effect is unchanged; treating the total level (raising the dose) would push the free level into the toxic range.
+
+**PhD / MD:** With elimination acting on the free drug, the free steady state is set by dose and Vmax alone; the total is free/fu. Corrected-level formulae exist, but the free level is the better measure, particularly in the critically ill (Anderson & Hakimian 2014).
+
+##### Carry
+
+###### Carry 1
+
+**Middle school:** low albumin, from the blood page
+
+**College:** the blood page's low albumin
+
+#### Paracetamol with breakfast
+
+**Middle school:** Paracetamol with a meal. The stomach empties more slowly, so the drug is absorbed later, the peak is lower and relief comes a little later. The total taken in is much the same.
+
+**High school:** A meal delays gastric emptying: paracetamol's peak after one dose falls from about 11 to 8 mg/L and comes later, while the amount absorbed is about the same.
+
+**College:** ka × 0.4 and a 0.6 h lag: after a single dose tmax 0.7 → 1.6 h and Cmax 10.7 → 8.0 mg/L (a quarter lower); AUC similar. If fast relief matters, take it on an empty stomach.
+
+**PhD / MD:** Gastric emptying controls paracetamol's absorption rate (it is absorbed in the small intestine): paracetamol's absorption rate is used as a marker of gastric emptying.
+
+#### Paracetamol into a vein
+
+**Middle school:** The same paracetamol dose given into a vein. Nothing has to be swallowed, absorbed or filtered by the liver first, so the whole dose is in the blood at once and relief comes faster.
+
+**High school:** Intravenously the whole dose reaches the blood immediately: the peak is about twice that of a tablet and comes at once, and the liver's first-pass loss disappears.
+
+**College:** Bolus into the central compartment: F 100%, Cmax = D/V1 = 25 mg/L at t = 0 against ~11 mg/L at 0.7 h by mouth. In practice IV paracetamol is infused over 15 minutes.
+
+**PhD / MD:** The effect-site delay (ke0 0.6/h, half-time 70 min) still holds back the effect: the faster peak shortens the time to the effect only to the extent that absorption was slow.
+
+## Predict, then watch
+
+### Slow and faint on the usual dose
+
+#### Setting
+
+**Middle school:** Alan, 62, has cirrhosis from years of drinking. His doctor starts the usual propranolol, 80 mg twice a day, to lower the pressure in the veins of his gullet. A week later his pulse is 44 and he feels faint. The same dose suited his brother, who is healthy.
+
+**High school:** A 62-year-old with cirrhosis is started on propranolol 80 mg twice daily to lower portal pressure. After a week his pulse is 44 and he is light-headed. Healthy people tolerate the dose.
+
+**College:** A man with cirrhosis (GFR normal) is started on propranolol 80 mg bd for variceal prophylaxis; at one week heart rate is 44/min with presyncope. The same dose in a healthy adult gives a heart rate in the 50s–60s with exercise blunted.
+
+**PhD / MD:** Propranolol 80 mg bd in a patient with cirrhosis and a normal GFR: bradycardia and presyncope at one week.
+
+#### Ask
+
+**Middle school:** Why does the usual dose hit him so hard?
+
+**College:** Why is his exposure to the same oral dose so much greater?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** His kidneys can't clear it
+
+**College:** Reduced renal clearance
+
+###### Reconcile
+
+**Middle school:** Propranolol is cleared by the liver, not the kidneys. His kidneys filter normally here, and nothing about the drug's level changes with them.
+
+**College:** Propranolol is eliminated by hepatic metabolism (renal clearance < 1%); the page's kidney setting does not touch it. The explanation is in the liver.
+
+##### Hypothesis 2
+
+**Middle school:** His liver destroys less of each tablet, so far more arrives, and it clears it more slowly
+
+**College:** Less first-pass extraction and lower hepatic clearance
+
+###### Reconcile
+
+**Middle school:** Yes. The liver normally destroys about two-thirds of a propranolol tablet before it reaches the rest of the body. With less blood through the liver, fewer working cells and shunts around it, nearly half gets through, and what arrives is cleared more slowly: the level triples.
+
+**College:** Correct. Cirrhosis cuts hepatic flow and enzymes and shunts part of the portal flow around the liver: first-pass loss falls from 63% to ~42% (F 27% → 48%) and CL falls from 61 to ~34 L/h; Cavg rises about threefold, and the half-life from 4 to 6.5 h.
+
+##### Hypothesis 3
+
+**Middle school:** He absorbs more from his gut
+
+**College:** Greater gastrointestinal absorption
+
+###### Reconcile
+
+**Middle school:** The gut takes up about the same amount; the difference lies in what the liver does next. Nine-tenths of the tablet is absorbed in both of them.
+
+**College:** Fabs is 0.9 in both; the difference lies in extraction by the liver. Portal hypertension may alter absorption a little, but not by enough to explain a threefold change.
+
+##### Hypothesis 4
+
+**Middle school:** His heart is more sensitive to it
+
+**College:** Increased pharmacodynamic sensitivity
+
+###### Reconcile
+
+**Middle school:** His heart may be a little more fragile, but the main difference is the level: in the model the heart's sensitivity is the same, yet the drug's effect rises because there is much more of it.
+
+**College:** The effect-site sensitivity is unchanged here; the Emax effect rises (more beta-blockade at the peak) because the level rises, not because EC50 moved.
+
+**Deeper:** Propranolol is a high-extraction drug (E ≈ 0.7): its hepatic clearance approaches liver blood flow, and its oral bioavailability is the fraction that survives the first pass, 1 − E (Shand & Rangno 1972). In the well-stirred model (Wilkinson & Shand 1975) both E and the clearance depend on blood flow Q and on the capacity X = fu·CLint; cirrhosis lowers X (fewer functioning hepatocytes), lowers Q and adds portosystemic shunts that carry portal blood around the liver, so a large share of an oral dose enters the systemic circulation unchanged. Oral exposure of a high-extraction drug in cirrhosis rises several-fold, which is why the usual starting dose of a non-selective β-blocker is low and titrated to the heart rate.
+
+### Nausea and yellow vision
+
+#### Setting
+
+**Middle school:** Mrs Berg, 84, has an irregular heartbeat (atrial fibrillation) and failing kidneys. She is given digoxin 250 µg once a day, the dose that suited her younger sister. After two weeks she has no appetite, feels sick, sees yellow-green halos and her pulse is 48.
+
+**High school:** An 84-year-old woman with atrial fibrillation and a GFR of 25 mL/min is started on digoxin 250 µg daily. Two weeks later she has nausea, loss of appetite, yellow-green visual disturbance and a pulse of 48.
+
+**College:** An 84-year-old with AF and CKD (GFR 25 mL/min) takes digoxin 250 µg daily, the standard dose for normal renal function; at two weeks she has anorexia, nausea, xanthopsia and a ventricular rate of 48/min.
+
+**PhD / MD:** AF, eGFR 25 mL/min, digoxin 250 µg daily: toxicity at two weeks.
+
+#### Ask
+
+**Middle school:** Why has this dose become poison for her?
+
+**College:** What explains digoxin toxicity at a dose that is safe in normal renal function?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** Her kidneys clear it slowly, so it builds up for weeks
+
+**College:** Reduced renal clearance causing accumulation
+
+###### Reconcile
+
+**Middle school:** Yes. Digoxin leaves mostly through the kidneys. With a quarter of the filtration, its half-life roughly doubles to about four days, and the level keeps rising for two weeks, past the point where it is safe.
+
+**College:** Correct. About 70% of digoxin's clearance is renal; at GFR 25 the total clearance falls from ~6.4 to ~3 L/h, the half-life doubles to ~100 h, and the steady state (after about two weeks) is ~2.6 µg/L, above the toxic threshold of 2 µg/L.
+
+##### Hypothesis 2
+
+**Middle school:** She absorbs more of each tablet
+
+**College:** Increased absorption of the tablet
+
+###### Reconcile
+
+**Middle school:** A tablet is absorbed the same way whatever the kidneys do: about four-fifths of it reaches the blood in her as in her sister.
+
+**College:** Bioavailability (~78%) is independent of renal function; the difference is on the clearance side.
+
+##### Hypothesis 3
+
+**Middle school:** Digoxin has leaked out of her muscles into her blood
+
+**College:** Release of digoxin from tissue stores
+
+###### Reconcile
+
+**Middle school:** The stores in her muscles do not suddenly empty. They do, however, fill more than usual because the level in the blood is higher for longer.
+
+**College:** The tissue compartment follows the plasma; there is no sudden release. In renal failure the volume of distribution falls a little, which raises the level further, but the cause is clearance.
+
+##### Hypothesis 4
+
+**Middle school:** Her heart has simply become more sensitive
+
+**College:** Increased myocardial sensitivity
+
+###### Reconcile
+
+**Middle school:** Old hearts and low potassium can raise the sensitivity (there is a control for that), but here the level itself has gone above the toxic mark, and that is the main cause.
+
+**College:** A low potassium or magnesium would lower the toxic threshold, and old age may too; but here the level exceeds 2 µg/L, which is toxic in most patients.
+
+**Deeper:** Digoxin has a narrow therapeutic index: about 0.5–1 µg/L, measured at least 6 hours after a dose, is the usual aim in heart failure (Rathore 2003) and toxicity becomes common above about 2 µg/L. It is distributed over a very large volume (about 7 L/kg; Reuning 1973) and about 70% is excreted unchanged by the kidneys, so its clearance falls with GFR and its half-life lengthens from about 40 hours to several days in renal failure. Maintenance doses in older patients and in CKD are therefore 62.5–125 µg daily, and levels are measured after steady state. Hypokalaemia, hypomagnesaemia and hypercalcaemia sensitise the heart, and amiodarone, verapamil and clarithromycin raise the level.
+
+### A small step up
+
+#### Setting
+
+**Middle school:** Joe, 34, has epilepsy. On 300 mg a day his level was 12 mg/L, in the window, but he had a seizure last month. His doctor raises the dose by 15%, to 345 mg. Weeks later he is unsteady, his eyes jerk when he looks sideways, and the level is 22 mg/L.
+
+**High school:** A 34-year-old on phenytoin 300 mg daily has a level of 12 mg/L but a recent seizure. The dose is raised by 15%. Several weeks later he is unsteady and has nystagmus, with a level of 22 mg/L.
+
+**College:** A 34-year-old with epilepsy on phenytoin 300 mg daily (level 12 mg/L) has a breakthrough seizure; the dose is increased by 15% to 345 mg. At 4 weeks he has ataxia and nystagmus and the level is 22 mg/L.
+
+**PhD / MD:** Phenytoin 300 → 345 mg daily: level 12 → 22 mg/L with nystagmus at 4 weeks.
+
+#### Ask
+
+**Middle school:** Why did 15% more drug nearly double the level?
+
+**College:** Why is the rise in level out of proportion to the rise in dose?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** It didn't: he must be taking extra tablets
+
+**College:** Non-adherence in the other direction (extra tablets)
+
+###### Reconcile
+
+**Middle school:** Nothing says he is. For most drugs 15% more drug does give 15% more level, but not for this one.
+
+**College:** For a first-order drug, +15% in dose gives +15% in level; the discrepancy here is a property of the drug, not a sign of non-adherence.
+
+##### Hypothesis 2
+
+**Middle school:** The liver's enzymes are almost full, so each bit extra is cleared more slowly
+
+**College:** Saturable (Michaelis–Menten) metabolism
+
+###### Reconcile
+
+**Middle school:** Yes. At 300 mg a day the liver is working at three-quarters of its limit. Raising the dose pushes it close to the limit, so the clearance falls as the level climbs, and the level rises much more than the dose.
+
+**College:** Correct. Css = Km·R/(Vmax − R): R/Vmax goes from 0.75 to 0.86 and Css from ~12 to ~25 mg/L (four weeks in, the level is already ~21). Clearance falls as the level rises, so the half-life lengthens from ~30 to ~50 h and the steady state takes about five weeks.
+
+##### Hypothesis 3
+
+**Middle school:** The bigger dose is absorbed better
+
+**College:** Increased absorption at the higher dose
+
+###### Reconcile
+
+**Middle school:** Almost all of phenytoin is absorbed at either dose; the extra goes where the first 300 mg did.
+
+**College:** Bioavailability is ~97% at both doses; absorption is not the limiting step (it is slow, with tmax 4–12 h, but complete).
+
+##### Hypothesis 4
+
+**Middle school:** His albumin has dropped
+
+**College:** A fall in plasma albumin
+
+###### Reconcile
+
+**Middle school:** A fall in albumin would make the total level read lower, not higher. The total level here has gone up because the drug really is building up.
+
+**College:** Low albumin lowers the total phenytoin level at a given free level; it cannot explain a rise in the total level with an unchanged albumin.
+
+**Deeper:** Phenytoin is metabolised by CYP2C9 (and 2C19) with a Michaelis–Menten Km (about 4 mg/L, with a range of 1–15) that sits inside the therapeutic range, so the clearance falls as the level rises into it: the Vmax is about 7 mg/kg/day in adults, and the relation between dose and steady-state level is very steep and different in each patient (Richens & Dunlop 1975). The usual window is 10–20 mg/L total (Patsalos 2008), with nystagmus above about 20 mg/L, ataxia above 30 and drowsiness and confusion above 40. Dose increments are therefore small (30–50 mg), and a level is taken after steady state, which takes about two weeks.
+
+## See also
+
+- [Liver](https://drtomforce.github.io/HumanPhysiology/organs/liver.html)
+- [Kidneys](https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html)
+- [Stomach & gut](https://drtomforce.github.io/HumanPhysiology/organs/gut.html)
+- [Blood & vessels](https://drtomforce.github.io/HumanPhysiology/organs/blood.html)
+- [Heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [Homeostasis loops](https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html)
+- [Exercise, whole body](https://drtomforce.github.io/HumanPhysiology/explore/exercise.html)
+- [Fasting and feeding](https://drtomforce.github.io/HumanPhysiology/explore/fasting.html)
+- [A whole lifespan](https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html)
+- [High blood pressure](https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html)
+- [Obesity](https://drtomforce.github.io/HumanPhysiology/explore/obesity.html)
+
+## Glossary
+
+- **first pass**: The loss of a drug on its first journey from the gut through the liver, before it reaches the rest of the body. For propranolol about two-thirds of an oral dose; a drug with a high first-pass loss is given in a much larger dose by mouth than into a vein.
+- **bioavailability**: The share of a dose that reaches the blood unchanged: 100% for a drug given into a vein, less by mouth because some is not absorbed and some is lost on the first pass.
+- **clearance**: The volume of blood from which the body removes the drug each hour (L/h). The steady-state level of a regular dose is dose ÷ (clearance × interval).
+- **volume of distribution**: The volume the drug would fill if it were at the same level as in the blood everywhere: dose ÷ level. A drug that sinks into the tissues has a volume far larger than the body (digoxin: 390 L in a 70 kg adult).
+- **half-life**: The time for the level to fall by half once the drug has distributed. A regular dose reaches steady state after about four to five half-lives.
+- **steady state**: When the drug that goes in with each dose equals what is cleared between doses, so the level repeats from dose to dose. It takes four to five half-lives to reach.
+- **trough**: The lowest level, just before the next dose. The peak is the highest, shortly after a dose.
+- **therapeutic window**: The range of levels in which a drug works without harm: below it the effect is weak, above it side effects take over. Narrow for digoxin and phenytoin.
+- **loading dose**: A bigger first dose that fills the drug's volume of distribution at once, so the working level is reached in a day or two instead of after several half-lives.
+- **unbound fraction**: The share of a drug in the blood that is free, not stuck to albumin or other proteins. Only the free drug leaves the blood, acts or is cleared.
+- **extraction ratio**: The fraction of the drug the liver removes from the blood passing through it in one pass. High (> 0.7) for propranolol, low (< 0.3) for paracetamol and digoxin.
+- **well-stirred model**: A simple model of the liver as one well-mixed pool, giving hepatic clearance = Q × X/(Q + X), where Q is its blood flow and X what its enzymes could clear; it explains why a drug's behaviour depends on flow or on enzymes depending on its extraction.
+- **enzyme induction**: A drug (rifampicin, carbamazepine) that switches on the liver's enzymes so other drugs are cleared faster. The opposite, inhibition, slows them (cimetidine, fluconazole).
+- **Michaelis–Menten**: Metabolism that saturates: the rate rises with the level but levels off at a maximum (Vmax). Past that point a small increase in dose gives a large increase in level, as with phenytoin.
+- **effect compartment**: A model of the delay between the level in the blood and the effect: the drug reaches the site of action at a rate ke0, so the effect follows the level a little later.
+- **hysteresis**: A loop in a plot of effect against level: for the same level the effect differs on the way up and the way down, because the effect lags behind the blood.
+- **Emax model**: An S-shaped relation between level and effect: Emax is the ceiling and EC50 the level that gives half of it.
+- **AUC**: The area under the level–time curve: the total exposure to a drug over a period. For a regular dose the average level × interval.
+- **portal vein**: The vein that carries blood from the gut to the liver, so everything absorbed from the gut goes through the liver before the rest of the body.
+- **first-order**: Absorption or clearance whose rate is proportional to how much drug there is: a constant half-life, whatever the dose.
+- **albumin**: The main protein in blood plasma (normal about 35–50 g/L), which carries many drugs, hormones and fatty acids.
+- **cirrhosis**: Scarring of the liver that reduces its blood flow and working cells and lets blood bypass it (portosystemic shunts), so it handles drugs less well.
+- **β-blocker**: A drug (propranolol) that blocks the receptors for adrenaline on the heart, slowing and weakening it; it lowers the heart rate on exercise by about a fifth.
+- **atrial fibrillation**: A fast, irregular heart rhythm from the upper chambers; digoxin slows the rate at which the ventricles respond.
+- **nystagmus**: A fine jerking of the eyes when looking sideways, the first sign of too much phenytoin.

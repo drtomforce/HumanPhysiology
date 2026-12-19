@@ -1,0 +1,1435 @@
+# The brain
+
+> Eighty-six billion neurons in 1.4 kilograms of soft tissue, running on the power of a dim light bulb and never fully switching off. Explore its regions, slow an impulse down to see the ions move, record its brain waves through a night’s sleep and see what happens when its blood supply fails.
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/brain.html · Data: https://drtomforce.github.io/HumanPhysiology/data/brain.json · Part of HumanPhysiology (https://drtomforce.github.io/HumanPhysiology/llms.txt)
+
+Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
+
+## Through the day
+
+### Sleep
+
+**Middle school:** You’re asleep, but your brain isn’t off. It cycles between light sleep, deep sleep and dreaming sleep about every 90 minutes, sorting today’s memories and rinsing away waste.
+
+**High school:** In sleep the brain runs through about five 90-minute cycles of light (N1, N2), deep (N3) and REM sleep. Deep sleep comes early in the night and REM grows towards morning. Melatonin is high and the body clock holds alertness low.
+
+**College:** NREM sleep lowers cerebral glucose use by up to 40% in N3, where thalamocortical slow oscillations, spindles and hippocampal ripples support memory consolidation. REM restores near-waking metabolism with cholinergic cortical activation and brainstem-driven muscle atonia.
+
+**PhD / MD:** Slow-wave activity tracks homeostatic sleep pressure (Process S) and decays across the night; REM propensity follows the circadian rhythm and peaks near the core-temperature minimum. Synaptic homeostasis (Tononi & Cirelli) proposes net synaptic downscaling in slow-wave sleep.
+
+### Rest
+
+**Middle school:** Sitting still, your brain is still one of the hungriest organs you have: 2% of your weight but a fifth of your energy. Its waves are fast and small, with a 10-per-second alpha rhythm when you close your eyes.
+
+**High school:** Awake and relaxed, the brain uses about 50 mL of oxygen and 75 mg of glucose a minute, carried by 700 mL of blood. The EEG shows low, fast beta waves with eyes open and alpha waves at the back of the head when the eyes close.
+
+**College:** Resting cerebral blood flow is ~50 mL/100 g/min (≈700 mL/min, 14% of cardiac output), CMRO₂ ~3.3 mL/100 g/min and glucose use ~5.5 mg/100 g/min. Even at rest the default-mode network (medial prefrontal, posterior cingulate, angular gyrus) is busy.
+
+**PhD / MD:** Task-evoked increases in metabolism are small (<5%) compared with the brain’s ongoing ‘dark energy’ (Raichle). During activation blood flow and glucose uptake rise far more than O₂ use (aerobic glycolysis); the excess of flow over O₂ use is what makes the BOLD signal.
+
+### Meal
+
+**Middle school:** After a meal your brain is watching the food arrive. Messages from your stomach and gut tell it when you’re full, and it may make you feel a little sleepy.
+
+**High school:** The hypothalamus reads hunger and fullness signals: ghrelin from an empty stomach, stretch signals through the vagus nerve, and gut hormones such as GLP-1. A post-lunch dip in alertness comes partly from the body clock, not just the food.
+
+**College:** Vagal afferents relay stretch and nutrient signals to the nucleus of the solitary tract; arcuate POMC neurons are activated and AgRP/NPY neurons silenced. Brain glucose use itself barely changes, because GLUT1 transport keeps neurons supplied whatever the blood sugar.
+
+**PhD / MD:** AgRP neurons are inhibited within seconds of food being seen, before any nutrient is absorbed (Chen et al. 2015). The early-afternoon dip reflects a circadian trough in alertness that coincides with lunch rather than being caused by it.
+
+### Exercise
+
+**Middle school:** You’re running! Your motor cortex sends signals down your spinal cord to your legs, your cerebellum keeps you balanced, and your brainstem speeds up your heart and breathing.
+
+**High school:** In the run the motor and sensory strips and the cerebellum are busy, the sympathetic system drives the heart and lungs, and blood flow to the brain rises about 15%. Endorphins and endocannabinoids may help explain the runner’s high.
+
+**College:** Central command from motor areas raises heart rate and ventilation in parallel with movement. Cerebral blood flow rises 10–20% in moderate exercise, then falls back in very hard exercise as hyperventilation lowers PaCO₂. The brain takes up lactate as an extra fuel.
+
+**PhD / MD:** During intense exercise the brain’s uptake of lactate can rival glucose, lowering the cerebral O₂–carbohydrate index. Aerobic training raises BDNF and hippocampal volume (Erickson et al. 2011), though the mediators (irisin, cathepsin B, lactate) are debated.
+
+## Four lobes, a little brain and a stalk
+
+**Middle school:** Your brain has two halves joined in the middle. Each half has four lobes for different jobs. Underneath sit the cerebellum, which keeps you balanced, and the brainstem, which runs your heart and breathing. Tap any part, or cut the brain down the middle to look inside.
+
+**High school:** The cerebrum has two hemispheres, each with frontal, parietal, temporal and occipital lobes, folded into ridges (gyri) and grooves (sulci). The cerebellum coordinates movement and the brainstem links the brain to the spinal cord. Inside are the thalamus, hypothalamus, hippocampus and fluid-filled ventricles. The glow shows which regions are busy now.
+
+**College:** The cortex is a 2–4 mm sheet of grey matter (~16 billion neurons) folded to ~2,000 cm²; beneath it, white-matter tracts connect regions. The cerebellum holds ~69 billion neurons, most of them tiny granule cells. Deep nuclei (thalamus, basal ganglia, hypothalamus) and the brainstem run loops with the cortex. Region glow follows the current part of the day.
+
+**PhD / MD:** Neuron counts by isotropic fractionation (Azevedo et al. 2009): ~86 billion, 80% in the cerebellum, with glia roughly equal in number, not tenfold. Cortical areas are defined by cytoarchitecture (Brodmann), connectivity and function; the multimodal HCP parcellation (Glasser et al. 2016) gives 180 areas per hemisphere.
+
+### Hint
+
+**Middle school:** Tap a lobe, a coloured area, something inside the brain or a part of the neuron and synapse to find out what it does.
+
+## The action potential: a spark carried by salt
+
+**Middle school:** Neurons send messages as tiny electric pulses. A pulse happens when little gates in the cell’s skin open and let salt (sodium) rush in, then other gates let potassium out to reset it. Push the neuron and watch it fire.
+
+**High school:** At rest the inside of a neuron is about −65 mV. A big enough push opens voltage-gated Na⁺ channels: Na⁺ floods in and the voltage shoots up to about +40 mV. Then Na⁺ channels close and K⁺ channels open, bringing the voltage back down. Change the stimulus, block the channels or raise the potassium outside.
+
+**College:** Hodgkin and Huxley’s model: the membrane is a capacitor with Na⁺, K⁺ and leak conductances in parallel. Fast m gates open Na⁺ channels, slower h gates inactivate them and n gates open K⁺ channels. The positive feedback of Na⁺ entry gives a threshold; inactivation and K⁺ efflux give the refractory period.
+
+**PhD / MD:** C·dV/dt = I − ḡNa·m³h(V − ENa) − ḡK·n⁴(V − EK) − gL(V − EL), with each gate following first-order kinetics with voltage-dependent α and β. Steady current gives type II excitability: repetitive firing starts abruptly, at a non-zero rate, at ~6.3 µA/cm² (rest stays stable alongside it up to a subcritical Hopf bifurcation at ~9.8 µA/cm²); raised extracellular K⁺ depolarises EK and leads to depolarisation block.
+
+### Steps
+
+#### Resting
+
+**Middle school:** The neuron waits, slightly negative inside.
+
+**High school:** The membrane sits near −65 mV, mostly set by K⁺ leaking out. The Na⁺/K⁺ pump keeps Na⁺ high outside and K⁺ high inside.
+
+**College:** Resting potential lies near EK because resting K⁺ permeability dominates; the Goldman–Hodgkin–Katz equation weights each ion by its permeability.
+
+**PhD / MD:** The electrogenic Na⁺/K⁺-ATPase contributes a few mV directly; its main role is to maintain the gradients that the channels dissipate.
+
+#### Rising phase
+
+**Middle school:** Sodium gates open. Salt rushes in and the inside turns positive.
+
+**High school:** Past threshold (about −55 mV) Na⁺ channels open, Na⁺ rushes in and the voltage rockets towards +40 mV in under a millisecond.
+
+**College:** Depolarisation opens more Na⁺ channels (m gates), which depolarises further: regenerative positive feedback, so the spike is all-or-none.
+
+**PhD / MD:** Threshold is where inward Na⁺ current first exceeds outward K⁺ and leak current; it depends on the rate of depolarisation because of h-gate accommodation.
+
+#### Falling phase
+
+**Middle school:** Sodium gates shut and potassium gates open. Potassium flows out and the inside goes negative again.
+
+**High school:** Na⁺ channels inactivate and slower K⁺ channels open; K⁺ leaves and the voltage falls back.
+
+**College:** h gates close the Na⁺ channels while n gates open delayed-rectifier K⁺ channels, so outward current dominates and repolarises the membrane.
+
+**PhD / MD:** Fast inactivation is a hinged lid: the IFM motif of the Nav channel’s III–IV linker (the ball-and-chain is the N-type inactivation of Shaker K⁺ channels); Kv channels lack fast inactivation in the HH formulation.
+
+#### Undershoot and reset
+
+**Middle school:** For a moment it’s extra negative and can’t fire again, so pulses only go one way.
+
+**High school:** K⁺ channels stay open a little too long, so the voltage dips below rest. During this refractory period another spike is hard or impossible.
+
+**College:** The absolute refractory period (Na⁺ channels inactivated) is followed by a relative one (K⁺ conductance still high), limiting firing rate and making propagation one-way.
+
+**PhD / MD:** Refractoriness sets maximum firing frequency: several hundred Hz in fast-spiking interneurons, whose Kv3 channels repolarise each spike quickly; a resurgent Na⁺ current helps Purkinje cells fire fast in the same way.
+
+### Race note
+
+**Middle school:** Fatty wrapping called myelin lets signals jump from gap to gap, so they travel 50 to 100 times faster. Without it, a message to your toe would take a whole second.
+
+**High school:** Myelinated axons conduct by saltatory conduction: the impulse jumps between nodes of Ranvier. Speed rises with axon diameter. Thin unmyelinated C fibres (slow, burning pain) crawl at about 1 m/s; thick Aα fibres (muscle commands) race at 80–120 m/s.
+
+**College:** In myelinated fibres conduction velocity ≈ 6 m/s per µm of outer diameter; in unmyelinated fibres it rises only with √diameter. Myelin lowers membrane capacitance and raises resistance, so current spreads farther and only nodes need to regenerate the spike.
+
+**PhD / MD:** Demyelination raises internodal capacitance and leak, causing slowing, temporal dispersion and conduction block; redistribution of Nav1.2/1.6 channels along demyelinated axons can restore slow continuous conduction at a high energy cost.
+
+## Sleep: the brain’s night shift
+
+**Middle school:** Sleep isn’t one thing. Your brain dips into light sleep, sinks into deep sleep with big slow waves, then floats up into dreaming REM sleep, again and again through the night. Move through the day and watch the brain waves change.
+
+**High school:** Sleep labs record brain waves (EEG), eye movements and chin muscle tone. Each stage has a signature: alpha when relaxed awake, theta in N1, spindles and K-complexes in N2, big delta waves in N3, and in REM fast waves, darting eyes and paralysed muscles. Drag the time or press time-lapse.
+
+**College:** Staging follows AASM rules on 30-s epochs. Slow-wave sleep dominates early cycles, REM later. The EEG reflects summed postsynaptic currents of pyramidal cells; synchrony (thalamocortical bursting in NREM) makes waves big and slow, while desynchronised activity (wake, REM) makes them small and fast.
+
+**PhD / MD:** NREM rhythms arise from thalamocortical circuits: spindles from the reticular nucleus’s rebound bursting, slow oscillations from cortical up/down states, delta from thalamocortical cells’ intrinsic pacemaking. REM is gated by a flip-flop switch between mutually inhibitory GABAergic ‘REM-on’ neurons in the dorsal pons and ‘REM-off’ neurons in the ventrolateral periaqueductal grey (Lu, Saper et al. 2006); pontine cholinergic cells, and monoaminergic cells that fall silent in REM, modulate it (the older reciprocal-interaction model).
+
+### Proc note
+
+**Middle school:** Two things make you sleepy: a chemical called adenosine that builds up the longer you’re awake, and your body clock, which knows it’s night.
+
+**High school:** Sleep pressure (adenosine) builds while you’re awake and clears while you sleep. The body clock pushes alertness up through the day, which is why you can feel more awake in the evening than mid-afternoon. Caffeine blocks adenosine receptors, hiding the pressure, not removing it.
+
+**College:** Borbély’s two-process model: sleep starts when Process S reaches an upper limit shaped by Process C and ends when it falls to a lower one. The SCN’s alerting signal peaks in the evening (the ‘wake maintenance zone’), opposing the high sleep pressure just before bedtime.
+
+**PhD / MD:** Adenosine acts through A1 receptors (inhibiting wake-promoting basal forebrain neurons) and A2A receptors (activating sleep-promoting circuits in the nucleus accumbens shell and VLPO). Caffeine’s half-life is ~5 h (longer in pregnancy and with CYP1A2 inhibitors).
+
+## Blood supply: four arteries and a ring
+
+**Middle school:** Your brain can’t store energy, so it needs blood every second. If blood stops, you faint in seconds and brain cells start dying in minutes. Four arteries feed a ring under the brain that shares blood around. Block one and see what happens.
+
+**High school:** Two internal carotid arteries and two vertebral arteries (which join into the basilar) feed the circle of Willis, which sends out the anterior, middle and posterior cerebral arteries. Each feeds its own territory, so a stroke in each causes different problems. The brain also keeps its blood flow steady when blood pressure changes.
+
+**College:** Cerebral blood flow ≈ 50 mL/100 g/min; below ~20 neurons stop working (the penumbra) and below ~10 they die (the core). Autoregulation keeps flow constant over a mean pressure of ~60–150 mmHg, while CO₂ is a powerful vasodilator: flow changes ~3% per mmHg of PaCO₂.
+
+**PhD / MD:** CBF = CPP/CVR, with CPP = MAP − ICP. Myogenic, metabolic, neurogenic and endothelial mechanisms underlie autoregulation; its lower limit varies widely between people and is likely nearer 70 mmHg than 50. Thrombectomy within 24 h benefits selected patients with salvageable penumbra on perfusion imaging.
+
+### Hint
+
+**Middle school:** Tap an artery in the circle to learn what it supplies.
+
+### Auto note
+
+**Middle school:** Your brain keeps its blood flow steady whether your blood pressure is a bit high or a bit low. But breathing fast lowers carbon dioxide and squeezes its arteries, which is why over-breathing can make you dizzy.
+
+**High school:** Within the autoregulation range, small arteries narrow when pressure rises and widen when it falls. Outside it, flow follows pressure: too low and you faint, too high and the brain can swell. Carbon dioxide widens brain arteries; hyperventilating lowers CO₂ and brain flow.
+
+**College:** Chronic hypertension shifts the autoregulation curve to the right, so lowering blood pressure quickly in such patients can cause brain ischaemia at pressures that would be safe for others. Hyperventilation is used briefly to lower intracranial pressure by shrinking cerebral blood volume.
+
+**PhD / MD:** The CO₂ response is mediated by perivascular pH acting on smooth-muscle K⁺ channels and endothelial NO; it adapts over hours as CSF bicarbonate is adjusted, which is why prolonged hyperventilation loses its ICP effect.
+
+## The brain through the lens of every body system
+
+**Middle school:** The brain talks to every part of your body, and every part sends messages back.
+
+**High school:** The brain controls the other systems through nerves and hormones, and it depends on them for oxygen, fuel and a steady environment. Here is how each one connects. Seven of them can be watched live on the main body page.
+
+**College:** The brain integrates sensory input, issues motor and autonomic output, and runs the neuroendocrine axes. Each card summarises the key couplings.
+
+**PhD / MD:** Each card notes the main physiological couplings and a clinically important example of their failure.
+
+## Stages
+
+### Awake
+
+#### Rest
+
+**Middle school:** Awake and calm. Your brain waves are small and fast. Close your eyes and a calm 10-per-second rhythm called alpha appears.
+
+**High school:** Relaxed wakefulness: low-voltage beta (13–30 Hz) with eyes open and alpha (8–12 Hz) over the back of the head with eyes closed. Eye blinks show on the eye channel and the chin muscle has steady tone.
+
+**College:** Alpha is generated by thalamocortical circuits in visual cortex and blocks when the eyes open or attention is engaged (Berger’s ‘alpha block’). Muscle tone and eye blinks mark wakefulness for sleep scoring.
+
+**PhD / MD:** Alpha power is thought to reflect functional inhibition of task-irrelevant cortex (Jensen & Mazaheri 2010); posterior alpha frequency slows with age and in encephalopathy.
+
+#### Meal
+
+**Middle school:** Awake and digesting. Your brain is calm but alert, keeping track of how full you are.
+
+**High school:** Relaxed wake with a mix of alpha and beta. Vagus nerve signals from the gut reach the brainstem and hypothalamus.
+
+**College:** A normal waking EEG. Satiety signals reach the NTS and hypothalamus without changing the global EEG.
+
+**PhD / MD:** Post-prandial sleepiness relates to the circadian afternoon dip and possibly orexin inhibition by glucose (Burdakov et al. 2006).
+
+#### Exercise
+
+**Middle school:** Running! Brain waves are fast, your eyes scan the path and your muscles are working hard.
+
+**High school:** Alert, aroused brain: fast beta waves, frequent eye movements and lots of muscle activity (which shows on the EEG as noise).
+
+**College:** Arousal from the locus coeruleus (noradrenaline) and other ascending systems desynchronises the cortex. Movement and muscle artefact make EEG during running hard to record.
+
+**PhD / MD:** Mobile EEG studies show changes in alpha and beta power with locomotion; gamma activity in motor cortex couples to the gait cycle.
+
+### Brief awakening
+
+**Middle school:** You woke up for a moment. You probably won’t remember it in the morning.
+
+**High school:** Short awakenings between late cycles are normal; brain waves become fast and muscle tone returns.
+
+**College:** Brief arousals (<3 min) are rarely remembered because memory encoding needs a few minutes of wake.
+
+**PhD / MD:** Wake after sleep onset rises with age; arousal index is increased in sleep apnoea and periodic limb movements.
+
+### Light sleep (N1)
+
+**Middle school:** Drifting off. The brain waves slow down and your eyes roll slowly. You might feel like you’re falling and twitch.
+
+**High school:** N1 is the doorway into sleep: alpha fades into slower theta waves (4–7 Hz), the eyes roll slowly and muscle tone drops a little. Sudden jerks (hypnic jerks) are common.
+
+**College:** N1 shows low-amplitude mixed-frequency theta, vertex sharp waves and slow rolling eye movements. It is ~5% of the night and increases with fragmented sleep.
+
+**PhD / MD:** Hypnagogic imagery and hypnic jerks arise at the wake–sleep transition as thalamocortical gating changes; N1 is the least reliably scored stage (inter-rater κ ≈ 0.4).
+
+### Light sleep (N2)
+
+**Middle school:** Proper sleep. Every few seconds the brain makes a quick burst called a spindle that helps keep you asleep and store memories.
+
+**High school:** N2 is about half the night. It has sleep spindles (bursts of 11–16 Hz waves lasting about a second) and K-complexes (big single waves), which help block out noise.
+
+**College:** Spindles are generated by the thalamic reticular nucleus and synchronised by thalamocortical loops; their density correlates with memory consolidation and IQ. K-complexes are large down-states that can be evoked by sounds.
+
+**PhD / MD:** Spindle density is reduced in schizophrenia and is a candidate biomarker; coupling of spindles to slow-oscillation up-states predicts overnight memory retention (Helfrich et al. 2018).
+
+### Deep sleep (N3)
+
+**Middle school:** Deep sleep! Big, slow waves roll across the brain. You are very hard to wake now, and your body releases growth hormone.
+
+**High school:** N3 or slow-wave sleep has big delta waves (0.5–2 Hz). It’s deepest in the first part of the night. Heart rate and breathing are calm and regular, growth hormone is released, and fluid may flush waste from the brain.
+
+**College:** Slow oscillations (<1 Hz) of cortical up and down states group spindles and hippocampal sharp-wave ripples, which replay the day’s experiences and transfer them to the cortex. Brain glucose use falls by ~30–40%.
+
+**PhD / MD:** Slow-wave activity is the marker of Process S; it is enhanced locally in areas used heavily during the day (Huber et al. 2004). CSF pulsations coupled to slow waves have been imaged in humans (Fultz et al. 2019).
+
+### REM sleep (dreaming)
+
+**Middle school:** Dreaming! Your brain is almost as busy as when you’re awake and your eyes dart around, but your body is switched off so you don’t act out your dreams.
+
+**High school:** REM (rapid eye movement) sleep has fast, small brain waves like waking, quick eye movements and almost no muscle tone. Most vivid dreams happen now. REM periods get longer towards morning.
+
+**College:** REM shows sawtooth theta waves, rapid eye movements and atonia from glycinergic and GABAergic inhibition of motor neurons by the medulla. Breathing and heart rate become irregular; thermoregulation is suspended.
+
+**PhD / MD:** In REM sleep behaviour disorder the atonia pathway (sublaterodorsal nucleus) fails; it often precedes Parkinson’s disease or Lewy body dementia by years. Acetylcholine is high and noradrenaline and serotonin almost silent in REM.
+
+## Strokes
+
+### All arteries open
+
+**Middle school:** All the arteries are open and blood flows to every part of the brain.
+
+**High school:** Every territory gets its share of the 700 mL a minute. Choose an artery to block and see which part of the brain loses its blood.
+
+**College:** Normal perfusion, about 50 mL/100 g/min on average: ~80 in grey matter and ~20 in white matter.
+
+**PhD / MD:** Grey matter flow is ~80, white matter ~20 mL/100 g/min; ischaemic thresholds are time-dependent: tissue survives lower flow for shorter periods.
+
+### Left middle cerebral artery blocked
+
+**Middle school:** This is the most common kind of stroke. The left side of the brain controls the right side of the body and, for most people, speech.
+
+**High school:** The MCA feeds most of the outer side of the hemisphere, including the motor and sensory strips for the face and arm and, on the left, the language areas.
+
+**College:** Left MCA syndrome: contralateral face and arm weakness and sensory loss (worse than the leg, which the ACA supplies), aphasia and a right visual-field defect, with gaze deviation towards the lesion.
+
+**PhD / MD:** Proximal M1 occlusion also infarcts the lenticulostriate territory (internal capsule, basal ganglia). Large-vessel occlusion is the main indication for thrombectomy; NIHSS commonly >15.
+
+#### Deficits
+
+- Weak right face and arm
+- Numb right face and arm
+- Trouble speaking or understanding words (aphasia)
+- Can’t see to the right in both eyes
+- Eyes look towards the left
+
+### Left anterior cerebral artery blocked
+
+**Middle school:** This artery feeds the middle strip of the brain that controls the leg.
+
+**High school:** The ACA supplies the inner surface of the frontal and parietal lobes, where the motor and sensory strips control the leg and foot, and parts of the frontal lobe for motivation.
+
+**College:** Contralateral leg weakness and sensory loss more than arm, abulia (lack of initiative), urinary incontinence and sometimes a grasp reflex.
+
+**PhD / MD:** Isolated ACA strokes are uncommon (~2%) because the anterior communicating artery provides collateral flow; bilateral ACA infarction (e.g. from an azygos ACA) causes akinetic mutism.
+
+#### Deficits
+
+- Weak and numb right leg
+- Lack of drive or motivation
+- Trouble controlling the bladder
+
+### Left posterior cerebral artery blocked
+
+**Middle school:** This artery feeds the back of the brain where you see. A stroke here makes you lose half of what you see.
+
+**High school:** The PCA supplies the occipital lobe (vision), the lower temporal lobe and the thalamus. A stroke here causes loss of the right half of vision in both eyes and sometimes memory problems.
+
+**College:** Contralateral homonymous hemianopia with macular sparing (the MCA often supplies the occipital pole), thalamic sensory loss and, on the dominant side, alexia without agraphia.
+
+**PhD / MD:** Bilateral PCA infarction causes cortical blindness, sometimes with denial (Anton syndrome); hippocampal involvement gives anterograde amnesia.
+
+#### Deficits
+
+- Can’t see to the right in both eyes
+- Trouble reading
+- Numbness from the thalamus
+- Memory problems
+
+### Basilar artery blocked
+
+**Middle school:** This artery feeds the brainstem and cerebellum, which run breathing, consciousness and balance. It is one of the most dangerous strokes.
+
+**High school:** The basilar supplies the brainstem, the cerebellum and, through the PCAs, the back of the brain. Blocking it can cause dizziness, double vision, weakness on both sides, coma or ‘locked-in’ syndrome.
+
+**College:** Basilar occlusion causes bilateral motor signs, cranial-nerve palsies, ataxia, reduced consciousness and can progress to locked-in syndrome (ventral pons) with preserved vertical eye movements.
+
+**PhD / MD:** Without recanalisation most patients die or are left severely disabled (older series quote mortality of 80–90%); the ATTENTION (within 12 h) and BAOCHE (6–24 h) trials (2022) showed benefit of thrombectomy.
+
+#### Deficits
+
+- Dizziness and loss of balance
+- Double vision
+- Weakness on both sides
+- Trouble swallowing and speaking
+- Drowsiness or coma
+
+### Left internal carotid blocked
+
+**Middle school:** A big artery is blocked, but the ring of arteries under the brain shares blood from the other side, so the brain may be fine.
+
+**High school:** This is why the circle of Willis matters: blood crosses from the right carotid through the anterior communicating artery and from the basilar through the posterior communicating artery, so the left hemisphere can still be fed.
+
+**College:** With a complete circle, ICA occlusion may be silent; with a hypoplastic ACom or PCom (common, ~50% have an incomplete circle) the watershed zones between territories infarct first.
+
+**PhD / MD:** Collateral status, including leptomeningeal anastomoses between ACA, MCA and PCA, is a major determinant of infarct growth rate (‘fast’ vs ‘slow progressors’).
+
+#### Deficits
+
+- Often none if the circle is complete
+- At risk: the borders between territories (watershed zones)
+
+## Parts
+
+### Frontal lobe
+
+**Middle school:** The front lobe is where you plan, decide and control yourself. Its back edge sends the commands that move your body.
+
+**High school:** The frontal lobe holds the primary motor cortex, the premotor areas, Broca’s speech area and the prefrontal cortex for planning, attention, decisions and personality. It is the last part of the brain to mature, in the mid-20s.
+
+**College:** Frontal cortex runs executive functions through loops with the basal ganglia and thalamus. Damage causes weakness, aphasia, disinhibition or apathy depending on site (the case of Phineas Gage, 1848).
+
+**PhD / MD:** A rostro-caudal hierarchy of control has been proposed, with more abstract goals represented more anteriorly (Badre & D’Esposito 2009). Myelination of prefrontal tracts continues into the third decade.
+
+**Kind:** Lobe of the cerebrum
+
+### Parietal lobe
+
+**Middle school:** The top-back lobe feels touch and works out where your body is in space.
+
+**High school:** The parietal lobe holds the primary somatosensory cortex (touch, pain, position) and combines senses to guide movement and attention: reaching, spatial awareness and maths.
+
+**College:** Posterior parietal cortex builds body-centred maps of space for action (the dorsal ‘where/how’ stream). Right parietal damage causes neglect of the left side of space.
+
+**PhD / MD:** Neurons in the lateral intraparietal area encode priority maps and accumulate evidence for saccadic decisions (Shadlen & Newsome 2001).
+
+**Kind:** Lobe of the cerebrum
+
+### Temporal lobe
+
+**Middle school:** The side lobe hears sounds, understands words and helps you remember things and recognise faces.
+
+**High school:** The temporal lobe has the auditory cortex, Wernicke’s area for understanding language and, deep inside, the hippocampus (memory) and amygdala (emotion). Its lower surface recognises objects and faces.
+
+**College:** The ventral ‘what’ stream runs along the inferior temporal cortex, with the fusiform face area. Medial temporal lobe structures are essential for forming new episodic memories (patient H.M.).
+
+**PhD / MD:** Temporal lobe epilepsy, often from hippocampal sclerosis, is the commonest focal epilepsy in adults; auras of déjà vu or rising epigastric sensation reflect mesial temporal onset.
+
+**Kind:** Lobe of the cerebrum
+
+### Occipital lobe
+
+**Middle school:** The back lobe is where you see. Your eyes send pictures here to be turned into shapes, colours and movement.
+
+**High school:** The occipital lobe is the visual cortex. Each side sees the opposite half of the world. Different areas handle edges, colour and motion.
+
+**College:** Primary visual cortex (V1, striate cortex) holds a retinotopic map with the fovea hugely over-represented; V2–V5 extract form, colour (V4) and motion (V5/MT).
+
+**PhD / MD:** Orientation-selective simple and complex cells (Hubel & Wiesel) are organised in pinwheel orientation columns and ocular-dominance columns shaped by early visual experience.
+
+**Kind:** Lobe of the cerebrum
+
+### Prefrontal cortex
+
+**Middle school:** Your ‘brakes and planner’: it helps you think ahead, focus and stop yourself doing things you shouldn’t.
+
+**High school:** The prefrontal cortex handles working memory, planning, self-control and social behaviour. Stress hormones and lack of sleep weaken it first.
+
+**College:** Dorsolateral PFC supports working memory and cognitive control; orbitofrontal and ventromedial PFC value options and regulate emotion via the amygdala. It also tempers the stress axis.
+
+**PhD / MD:** Persistent delay-period firing (Goldman-Rakic) and, more recently, activity-silent synaptic mechanisms are proposed substrates of working memory; dopamine D1 tuning follows an inverted-U.
+
+**Kind:** Functional area
+
+### Primary motor cortex
+
+**Middle school:** A strip that sends ‘move!’ messages to your muscles. Each bit controls a body part, and the left side moves the right side of your body.
+
+**High school:** The motor strip holds a map of the body (the homunculus) with large areas for the hands and face. Its neurons send axons down the corticospinal tract, which crosses in the medulla, to the spinal cord.
+
+**College:** Upper motor neurons in layer 5 (including giant Betz cells) project via the internal capsule and pyramids; lesions cause contralateral weakness with spasticity and brisk reflexes.
+
+**PhD / MD:** M1 neurons encode movement direction as population vectors (Georgopoulos 1986) and, more recently, as low-dimensional rotational dynamics (Churchland et al. 2012), which brain–computer interfaces decode.
+
+**Kind:** Functional area (precentral gyrus)
+
+### Primary somatosensory cortex
+
+**Middle school:** A strip right behind the motor strip that feels touch. Your lips and fingers get the biggest share.
+
+**High school:** Touch, temperature, pain and body position from the opposite side arrive here via the thalamus, laid out as a body map like the motor strip.
+
+**College:** Areas 3a, 3b, 1 and 2 receive proprioceptive and cutaneous input from the VPL/VPM thalamus. After amputation the map reorganises, which may contribute to phantom limb sensations.
+
+**PhD / MD:** Cortical magnification follows receptor density; columns respond to single submodalities (Mountcastle 1957), the original description of the cortical column.
+
+**Kind:** Functional area (postcentral gyrus)
+
+### Broca’s area
+
+**Middle school:** Helps you put words together and say them. Damage here makes speaking slow and hard.
+
+**High school:** Broca’s area, usually on the left, plans the movements and grammar of speech. Broca’s aphasia: understanding is good but speech is effortful and broken.
+
+**College:** Connected to Wernicke’s area by the arcuate fasciculus; damage to that tract causes conduction aphasia (poor repetition). Language is left-lateralised in ~95% of right-handers.
+
+**PhD / MD:** Modern models replace the classic Broca–Wernicke scheme with dorsal (sound-to-articulation) and ventral (sound-to-meaning) streams (Hickok & Poeppel 2007).
+
+**Kind:** Functional area (left inferior frontal gyrus)
+
+### Wernicke’s area
+
+**Middle school:** Helps you understand words. Damage here makes speech fluent but full of mixed-up words.
+
+**High school:** Wernicke’s area turns sounds into meaning. Wernicke’s aphasia: speech flows easily but makes little sense, and understanding is poor.
+
+**College:** Posterior superior temporal cortex maps speech sounds onto lexical representations; lesions cause fluent aphasia with paraphasias and poor comprehension.
+
+**PhD / MD:** Lesion–symptom mapping suggests comprehension deficits depend more on posterior middle temporal gyrus and underlying white matter than on classical Wernicke’s area.
+
+**Kind:** Functional area (left superior temporal gyrus)
+
+### Primary visual cortex
+
+**Middle school:** The first stop for pictures from your eyes.
+
+**High school:** Signals from the retina reach V1 via the thalamus. It detects edges and lines, then passes the picture on for colour, shape and motion.
+
+**College:** V1 receives input from the lateral geniculate nucleus in layer 4C; it has a stripe of myelin visible to the eye (the stria of Gennari).
+
+**PhD / MD:** Blindsight after V1 lesions shows residual visual processing via the superior colliculus and pulvinar to extrastriate cortex.
+
+**Kind:** Functional area (V1)
+
+### Primary auditory cortex
+
+**Middle school:** Where you hear sounds. Low notes and high notes go to different spots.
+
+**High school:** Sound signals from the cochlea pass through the brainstem and thalamus to the auditory cortex, laid out from low to high pitch.
+
+**College:** A1 is tonotopic and receives from the medial geniculate nucleus; each ear projects to both sides, so one-sided cortical damage rarely causes deafness.
+
+**PhD / MD:** Hierarchical processing from core to belt and parabelt fields extracts spectrotemporal features; cortical responses phase-lock to the syllable rhythm (~4–8 Hz) of speech.
+
+**Kind:** Functional area (Heschl’s gyrus)
+
+### Cerebellum
+
+**Middle school:** The ‘little brain’ at the back keeps you balanced and makes movements smooth. It holds more neurons than the rest of the brain together.
+
+**High school:** The cerebellum compares the movement you planned with what actually happens and corrects it. Damage causes clumsy, shaky movements and unsteady walking (ataxia). Alcohol affects it early.
+
+**College:** Purkinje cells, the sole output of the cortex, inhibit deep nuclei; climbing fibres from the inferior olive signal errors and drive learning. The cerebellum also contributes to timing and cognition.
+
+**PhD / MD:** Cerebellar learning is modelled as supervised learning of internal forward models (Marr–Albus–Ito), with climbing-fibre-dependent LTD at parallel fibre–Purkinje synapses as one mechanism.
+
+**Kind:** Little brain
+
+### Brainstem
+
+**Middle school:** The stalk that joins the brain to the spinal cord. It keeps you breathing and your heart beating, even when you’re asleep.
+
+**High school:** Midbrain, pons and medulla: all the nerve traffic between brain and body passes through, and they hold the centres for breathing, heart rate, blood pressure, swallowing and waking up.
+
+**College:** Ten of twelve cranial nerves arise from the brainstem; the reticular activating system projects to the thalamus and cortex to maintain arousal.
+
+**PhD / MD:** Brain death is diagnosed by loss of all brainstem reflexes and apnoea despite a raised PaCO₂.
+
+**Kind:** Stalk of the brain
+
+### Midbrain
+
+**Middle school:** The top of the brainstem. It helps move your eyes and holds cells that make dopamine.
+
+**High school:** The midbrain controls eye movements and pupil size, relays hearing and vision reflexes, and holds the substantia nigra, whose dopamine cells are lost in Parkinson’s disease.
+
+**College:** The superior and inferior colliculi run visual and auditory orienting reflexes; the cerebral aqueduct passes through it; the VTA sends dopamine to reward circuits.
+
+**PhD / MD:** By the time motor signs of Parkinson’s appear, roughly half of the nigral dopamine neurons and most (~60–80%) of their striatal terminals and dopamine are lost; α-synuclein pathology may begin in the gut or olfactory bulb (Braak staging).
+
+### Pons
+
+**Middle school:** The bulge of the brainstem. It is a bridge to the cerebellum and helps switch on dreaming sleep.
+
+**High school:** The pons relays signals from the cortex to the cerebellum, holds nerves for the face and chewing, helps smooth breathing and starts REM sleep.
+
+**College:** Pontine nuclei relay corticopontocerebellar fibres; the locus coeruleus provides most of the brain’s noradrenaline; REM-on cells in the sublaterodorsal nucleus drive atonia.
+
+**PhD / MD:** Ventral pontine infarction causes locked-in syndrome; central pontine myelinolysis follows over-rapid correction of chronic hyponatraemia.
+
+### Medulla
+
+**Middle school:** The lowest part of the brainstem. It runs your breathing, heartbeat, swallowing and vomiting.
+
+**High school:** The medulla holds the breathing rhythm generator, the cardiovascular centre and the reflex centres for swallowing, coughing and vomiting. Motor fibres cross here, so each side of the brain moves the opposite side of the body.
+
+**College:** The preBötzinger complex generates the respiratory rhythm; the nucleus of the solitary tract receives baroreceptor, chemoreceptor and gut afferents; the RVLM drives sympathetic tone; the area postrema triggers vomiting.
+
+**PhD / MD:** The area postrema lacks a blood–brain barrier and senses circulating toxins and GLP-1 analogues; the baroreflex arc runs NTS → CVLM (GABA) → RVLM.
+
+### Spinal cord
+
+**Middle school:** A thick cable down your back carrying messages between brain and body. It can also do simple reflexes on its own.
+
+**High school:** The spinal cord carries sensory signals up and motor signals down, and has its own reflex circuits (like the knee jerk) and rhythm generators for walking.
+
+**College:** Grey matter (dorsal horn sensory, ventral horn motor) is surrounded by tracts: dorsal columns (touch, position), spinothalamic (pain, temperature) and corticospinal (movement).
+
+**PhD / MD:** Central pattern generators for locomotion in the lumbar cord can be driven by epidural stimulation, restoring stepping in some people with spinal cord injury (Wagner et al. 2018).
+
+**Kind:** Central nervous system
+
+### Corpus callosum
+
+**Middle school:** A thick bridge of 200 million wires that lets the two halves of the brain talk.
+
+**High school:** The corpus callosum connects matching areas of the two hemispheres. When it is cut to treat severe epilepsy, each half can work almost on its own (‘split brain’).
+
+**College:** The largest commissure, with ~200 million axons, mostly myelinated; the genu links prefrontal areas and the splenium visual areas.
+
+**PhD / MD:** Sperry and Gazzaniga’s split-brain studies showed lateralised language and the left hemisphere’s ‘interpreter’ that confabulates explanations for right-hemisphere actions.
+
+**Kind:** White-matter bridge
+
+### Cingulate gyrus
+
+**Middle school:** A curved strip that helps you notice mistakes and feel how unpleasant pain is.
+
+**High school:** The cingulate gyrus wraps around the corpus callosum. Its front part tracks errors, conflict and the emotional side of pain; its back part is a hub of daydreaming.
+
+**College:** Anterior cingulate monitors conflict and effort and influences autonomic output; posterior cingulate is a core node of the default-mode network.
+
+**PhD / MD:** Subgenual anterior cingulate (area 25) hyperactivity is associated with depression and was an early deep-brain-stimulation target (Mayberg et al. 2005).
+
+**Kind:** Limbic cortex
+
+### Thalamus
+
+**Middle school:** The brain’s switchboard. Almost every sense passes through here before reaching the cortex.
+
+**High school:** Each thalamus relays signals for vision, hearing, touch, taste and movement to the right part of the cortex, and helps control sleep and attention. Smell is the only sense that skips it.
+
+**College:** Relay nuclei (LGN, MGN, VPL/VPM, VL) project to specific cortical areas; the reticular nucleus gates them and generates sleep spindles; higher-order nuclei (pulvinar, mediodorsal) link cortical areas.
+
+**PhD / MD:** Thalamic neurons switch between tonic (relay) and burst (T-type Ca²⁺) firing modes, gating sensory transmission in wake versus NREM sleep.
+
+**Kind:** Deep grey matter
+
+### Hypothalamus
+
+**Middle school:** A tiny area the size of an almond that controls hunger, thirst, temperature, sleep and hormones.
+
+**High school:** The hypothalamus keeps the body steady: it sets temperature, hunger, thirst and the body clock (the suprachiasmatic nucleus), and controls the pituitary gland, the master hormone gland.
+
+**College:** It integrates autonomic, endocrine and behavioural control: SCN (circadian), arcuate (feeding), paraventricular (CRH, TRH, oxytocin), supraoptic (ADH), preoptic (temperature, sleep) and lateral (orexin, wakefulness).
+
+**PhD / MD:** Loss of orexin (hypocretin) neurons, likely autoimmune, causes narcolepsy type 1 with cataplexy; the VLPO’s GABAergic sleep-active neurons inhibit the arousal systems (flip-flop switch).
+
+**Kind:** Deep grey matter
+
+### Pituitary gland
+
+**Middle school:** A pea-sized gland under the brain that sends hormones to control growth, other glands and how much you pee.
+
+**High school:** The front pituitary releases growth hormone, TSH, ACTH, prolactin, FSH and LH on orders from the hypothalamus. The back pituitary releases ADH and oxytocin made in the hypothalamus.
+
+**College:** The anterior lobe is controlled by releasing hormones carried in the portal vessels of the stalk; the posterior lobe is neural tissue storing hypothalamic hormones.
+
+**PhD / MD:** Pituitary adenomas cause hormone excess (acromegaly, Cushing’s disease) or mass effect, classically bitemporal hemianopia from chiasmal compression.
+
+**Kind:** Endocrine gland
+
+### Pineal gland
+
+**Middle school:** A tiny gland that makes melatonin when it gets dark, telling your body it’s night.
+
+**High school:** The pineal gland releases melatonin in darkness, on orders from the body clock in the hypothalamus. Bright light, especially blue light, switches it off.
+
+**College:** SCN → paraventricular nucleus → spinal cord → superior cervical ganglion → pineal: noradrenaline at night activates AANAT, the rate-limiting enzyme for melatonin.
+
+**PhD / MD:** Dim-light melatonin onset (DLMO) is the gold-standard circadian phase marker, ~2 h before habitual sleep; melatonin acts via MT1/MT2 receptors, including in the SCN itself.
+
+**Kind:** Endocrine gland
+
+### Hippocampus
+
+**Middle school:** A seahorse-shaped part deep inside that turns today’s experiences into lasting memories and helps you find your way.
+
+**High school:** The hippocampus forms new memories of events and places. People who lose both cannot make new memories. It is one of the few places where new neurons may still be born, and exercise helps it.
+
+**College:** Place cells encode location; during sleep, sharp-wave ripples replay sequences to the cortex. Glucocorticoid receptors make it sensitive to stress; it is one of the first areas hit in Alzheimer’s disease.
+
+**PhD / MD:** Whether adult human hippocampal neurogenesis is meaningful is contested (Sorrells et al. 2018 vs Boldrini et al. 2018). Grid cells in entorhinal cortex supply a spatial metric (Moser & Moser, Nobel 2014).
+
+**Kind:** Limbic structure (deep in the temporal lobe)
+
+### Amygdala
+
+**Middle school:** An almond-shaped alarm that spots danger and makes you feel afraid.
+
+**High school:** The amygdala tags experiences with emotion, especially fear, and triggers the fight-or-flight response through the hypothalamus and brainstem.
+
+**College:** The basolateral amygdala learns cue–threat associations (fear conditioning); the central nucleus drives autonomic and endocrine responses. The prefrontal cortex can damp it.
+
+**PhD / MD:** Patient S.M. with bilateral amygdala damage showed absent fear and impaired recognition of fearful faces, yet felt panic when inhaling CO₂, an interoceptive fear route (Feinstein et al. 2013).
+
+**Kind:** Limbic structure
+
+### Basal ganglia
+
+**Middle school:** Deep clusters that help you start and stop movements and form habits.
+
+**High school:** The basal ganglia (striatum, globus pallidus and others) select which movements to make and which to hold back. Too little dopamine (Parkinson’s) makes moving slow; damage elsewhere causes extra movements (Huntington’s).
+
+**College:** Direct (D1, ‘go’) and indirect (D2, ‘no-go’) pathways from the striatum regulate thalamic drive to the cortex; dopamine from the substantia nigra tilts the balance towards movement.
+
+**PhD / MD:** Dopamine neurons signal reward prediction errors (Schultz 1997); deep-brain stimulation of the subthalamic nucleus treats advanced Parkinson’s disease.
+
+**Kind:** Deep grey matter
+
+### Ventricles
+
+**Middle school:** Hollow spaces inside the brain full of clear fluid that cushions it.
+
+**High school:** Four connected ventricles (two lateral, the third and the fourth) hold cerebrospinal fluid. It flows out of the fourth ventricle to bathe the brain and spinal cord.
+
+**College:** CSF passes lateral ventricles → foramina of Monro → third ventricle → cerebral aqueduct → fourth ventricle → foramina of Luschka and Magendie → subarachnoid space. A block causes hydrocephalus.
+
+**PhD / MD:** Total CSF volume ~150 mL is renewed 3–4 times a day; communicating hydrocephalus reflects impaired absorption, and normal-pressure hydrocephalus presents with gait, cognition and urinary problems.
+
+**Kind:** Fluid spaces
+
+### Choroid plexus
+
+**Middle school:** Frilly tissue inside the ventricles that makes the brain’s fluid from blood.
+
+**High school:** The choroid plexus makes most of the cerebrospinal fluid, about half a litre a day in all, by actively pumping salt out of the blood, with water following. It is secreted, not filtered.
+
+**College:** Its epithelium (the blood–CSF barrier) actively secretes Na⁺, Cl⁻ and HCO₃⁻ with water following, using Na⁺/K⁺-ATPase and carbonic anhydrase (blocked by acetazolamide).
+
+**PhD / MD:** Recent work suggests the NKCC1 cotransporter moves water directly with ions (Steffensen et al. 2018), challenging purely osmotic models of CSF secretion.
+
+**Kind:** Secretory tissue
+
+### Cerebrospinal fluid
+
+**Middle school:** Clear fluid around the brain. The brain floats in it, so it feels 50 grams instead of 1.4 kilograms.
+
+**High school:** CSF cushions the brain, removes waste and carries signals. It drains into the veins through arachnoid granulations at the top of the head. Doctors sample it with a lumbar puncture.
+
+**College:** Buoyancy cuts the brain’s effective weight to ~50 g. CSF also drains along cranial nerves and meningeal lymphatics to cervical lymph nodes.
+
+**PhD / MD:** The glymphatic hypothesis proposes CSF influx along periarterial spaces via astrocytic AQP4 and clearance of solutes such as amyloid-β, enhanced in sleep; the bulk-flow mechanism is debated.
+
+### Meninges
+
+**Middle school:** Three thin layers that wrap the brain like cling film inside the skull.
+
+**High school:** The tough dura mater, the web-like arachnoid and the delicate pia mater. CSF flows between the arachnoid and pia. Infection of these layers is meningitis.
+
+**College:** Bleeds are named by layer: epidural (arterial, middle meningeal artery, lucid interval), subdural (bridging veins, elderly) and subarachnoid (ruptured aneurysm, ‘worst headache of my life’).
+
+**PhD / MD:** Meningeal lymphatic vessels in the dura (rediscovered by Louveau et al. 2015) drain CSF macromolecules and immune cells to deep cervical nodes; their function declines with age.
+
+**Kind:** Protective layers
+
+### Skull
+
+**Middle school:** A hard helmet of bone that protects your brain.
+
+**High school:** The cranium is made of plates joined at sutures that stay open in babies (the soft spots) so the head can grow.
+
+**College:** Because the skull is rigid, brain, blood and CSF volumes must balance (the Monro–Kellie doctrine): a mass or swelling raises intracranial pressure.
+
+**PhD / MD:** Calvarial bone marrow sends immune cells to the meninges through channels, without entering the blood (Herisson et al. 2018).
+
+### Dendrites
+
+**Middle school:** Branches that collect messages from other neurons.
+
+**High school:** Dendrites receive signals from thousands of synapses, often on tiny spines. Some signals push the neuron to fire, others hold it back.
+
+**College:** Excitatory and inhibitory postsynaptic potentials spread passively and sum at the axon initial segment; spines compartmentalise Ca²⁺ and change shape with learning.
+
+**PhD / MD:** Active dendritic conductances (NMDA spikes, Ca²⁺ plateaus) let single pyramidal neurons compute non-linear functions; in human layer 2/3 neurons, graded dendritic Ca²⁺ action potentials can even compute XOR (Gidon et al. 2020).
+
+**Kind:** Part of a neuron
+
+### Cell body
+
+**Middle school:** The neuron’s control centre, with the nucleus inside.
+
+**High school:** The cell body holds the nucleus and makes the proteins the neuron needs, which are shipped down the axon.
+
+**College:** Neurons are post-mitotic and long-lived; fast and slow axonal transport on microtubules supply the distant axon.
+
+**PhD / MD:** Defects in axonal transport (e.g. kinesin, dynein mutations) cause hereditary neuropathies and motor neuron disease.
+
+**Kind:** Part of a neuron
+
+### Axon hillock
+
+**Middle school:** The spot where the neuron decides to fire.
+
+**High school:** The start of the axon has the most sodium channels, so it is the trigger zone where action potentials begin.
+
+**College:** The axon initial segment has a dense cluster of Nav1.6 channels anchored by ankyrin-G, giving it the lowest threshold.
+
+**PhD / MD:** AIS length and position change with activity (structural plasticity), tuning excitability (Grubb & Burrone 2010).
+
+**Kind:** Part of a neuron
+
+### Axon
+
+**Middle school:** The long wire that carries the neuron’s message away. Some are a metre long.
+
+**High school:** The axon carries action potentials from the cell body to its terminals, without them getting weaker.
+
+**College:** Conduction velocity depends on diameter and myelination; axons from motor neurons to the foot exceed 1 m.
+
+**PhD / MD:** Axonal energy use is dominated by Na⁺/K⁺-ATPase activity at nodes; myelin also provides metabolic support via oligodendrocyte lactate transport.
+
+**Kind:** Part of a neuron
+
+### Myelin
+
+**Middle school:** A fatty wrapping that makes signals travel much faster.
+
+**High school:** Myelin is made by oligodendrocytes in the brain and Schwann cells in nerves. In multiple sclerosis the immune system attacks it.
+
+**College:** Compact myelin lamellae raise membrane resistance and reduce capacitance, allowing saltatory conduction between nodes.
+
+**PhD / MD:** Activity-dependent myelination is a form of plasticity: learning new motor skills requires new oligodendrocytes in mice (McKenzie et al. 2014).
+
+**Kind:** Insulating sheath
+
+### Nodes of Ranvier
+
+**Middle school:** Little gaps in the wrapping where the signal is boosted.
+
+**High school:** At each node the action potential is regenerated, so it jumps from node to node.
+
+**College:** Nodes hold dense Nav channels; paranodal junctions keep the internodal K⁺ channels hidden under the myelin.
+
+**PhD / MD:** Antibodies against nodal and paranodal proteins (neurofascin, contactin-1, Caspr1) cause autoimmune nodopathies with conduction block.
+
+**Kind:** Gaps in the myelin
+
+### Axon terminals
+
+**Middle school:** The ends of the axon, where messages are passed to the next cell.
+
+**High school:** When the action potential arrives, calcium flows in and the terminal releases neurotransmitter.
+
+**College:** Voltage-gated Ca²⁺ channels open; Ca²⁺ binds synaptotagmin and SNARE proteins fuse vesicles with the membrane within ~0.2 ms.
+
+**PhD / MD:** Release probability varies widely between synapses and with recent activity, producing short-term facilitation or depression.
+
+**Kind:** Part of a neuron
+
+### Synaptic vesicles
+
+**Middle school:** Tiny bubbles full of messenger chemicals.
+
+**High school:** Each vesicle holds thousands of neurotransmitter molecules such as glutamate, GABA or dopamine, released all at once.
+
+**College:** Quantal release (Katz): each vesicle produces a miniature postsynaptic potential; botulinum and tetanus toxins cleave SNARE proteins and block release.
+
+**PhD / MD:** Vesicles are recycled by clathrin-mediated endocytosis and faster ‘kiss-and-run’ or ultrafast endocytosis within ~50 ms.
+
+**Kind:** Part of a synapse
+
+### Synaptic cleft
+
+**Middle school:** The tiny gap the chemical messengers float across.
+
+**High school:** Neurotransmitter crosses the 20 nm gap in less than a millisecond, then is cleared away so the next message is clear.
+
+**College:** Clearance is by reuptake (e.g. SERT, the target of SSRIs), enzymatic breakdown (acetylcholinesterase) or diffusion.
+
+**PhD / MD:** Glutamate spillover between synapses is limited by astrocytic EAAT1/2 transporters, preserving synapse independence.
+
+**Kind:** Part of a synapse
+
+### Receptors
+
+**Middle school:** Locks on the next neuron that open when the messenger fits.
+
+**High school:** Receptors open ion channels or start chemical signals. Glutamate receptors excite; GABA receptors inhibit. Many drugs act on receptors.
+
+**College:** AMPA receptors give fast excitation; NMDA receptors need glutamate plus depolarisation (Mg²⁺ block) and let in Ca²⁺, triggering long-term potentiation.
+
+**PhD / MD:** LTP inserts AMPA receptors at the synapse via CaMKII signalling; ketamine’s antidepressant effect involves NMDA receptor block and downstream BDNF/mTOR signalling.
+
+**Kind:** Part of a synapse
+
+### Astrocyte
+
+**Middle school:** A star-shaped helper cell that feeds neurons and tidies up the synapse.
+
+**High school:** Astrocytes clear neurotransmitter and potassium, wrap blood vessels, help maintain the blood–brain barrier (formed by the capillary walls) and help control blood flow.
+
+**College:** Astrocyte end-feet ensheath capillaries; they recycle glutamate via glutamine, buffer K⁺ and store glycogen, the brain’s only fuel reserve.
+
+**PhD / MD:** Astrocytes signal with Ca²⁺ waves and may modulate synapses (the ‘tripartite synapse’), though gliotransmission in vivo is debated.
+
+**Kind:** Glial cell
+
+### Internal carotid artery
+
+**Middle school:** One of two big arteries in the front of your neck that feed the brain.
+
+**High school:** Each internal carotid carries about 40% of the brain’s blood and splits into the anterior and middle cerebral arteries.
+
+**College:** Atherosclerosis at the carotid bifurcation is a major source of emboli; symptomatic stenosis >70% is treated with endarterectomy.
+
+**PhD / MD:** Carotid flow is ~250 mL/min each; vertebrobasilar ~200 mL/min in total. Transient monocular blindness (amaurosis fugax) reflects emboli to the ophthalmic branch.
+
+### Middle cerebral artery
+
+**Middle school:** The biggest brain artery. It feeds most of the side of the brain.
+
+**High school:** The MCA supplies the outer side of the frontal, parietal and temporal lobes, including the face and arm areas and language. It is the commonest site of stroke.
+
+**College:** Lenticulostriate branches from M1 feed the basal ganglia and internal capsule and are prone to small-vessel (lacunar) strokes in hypertension.
+
+**PhD / MD:** A hyperdense MCA sign on non-contrast CT indicates thrombus; transcranial Doppler of the MCA monitors vasospasm after subarachnoid haemorrhage.
+
+### Anterior cerebral artery
+
+**Middle school:** Feeds the inner side of the front of the brain, including the part that moves your legs.
+
+**High school:** The two ACAs run between the hemispheres along the corpus callosum and are joined by the anterior communicating artery.
+
+**College:** Supplies medial frontal and parietal cortex (leg area of the homunculus) and the anterior corpus callosum.
+
+**PhD / MD:** The ACom is the most common site of berry aneurysms (~30%).
+
+### Posterior cerebral artery
+
+**Middle school:** Feeds the back of the brain, where you see.
+
+**High school:** The PCAs branch from the top of the basilar artery and supply the occipital lobe, the lower temporal lobe and the thalamus.
+
+**College:** Thalamoperforating branches supply the thalamus; in ~20% (fetal PCA) the PCA arises mainly from the ICA via the PCom.
+
+**PhD / MD:** An artery of Percheron (single thalamoperforator) occlusion causes bilateral paramedian thalamic infarcts with sudden coma.
+
+### Basilar artery
+
+**Middle school:** Two arteries from the back of your neck join into this one, which feeds the brainstem and cerebellum.
+
+**High school:** The basilar runs up the front of the pons, sending branches to the brainstem and cerebellum, then splits into the two PCAs.
+
+**College:** Its paramedian, short and long circumferential branches feed the pons; the superior cerebellar and AICA arise from it.
+
+**PhD / MD:** Top-of-the-basilar syndrome affects midbrain, thalami and occipital lobes: altered consciousness, vertical gaze palsy and visual loss.
+
+### Vertebral arteries
+
+**Middle school:** Two arteries that climb up through the bones of your neck.
+
+**High school:** They run through holes in the neck vertebrae, enter the skull and join to form the basilar artery.
+
+**College:** The PICA arises from each vertebral; its occlusion causes lateral medullary (Wallenberg) syndrome.
+
+**PhD / MD:** Vertebral artery dissection after neck trauma or manipulation is an important cause of stroke in young adults.
+
+### Anterior communicating artery
+
+**Middle school:** A tiny bridge that lets blood cross from one side to the other at the front.
+
+**High school:** It joins the two ACAs, so if one carotid is blocked the other can help feed both sides.
+
+**College:** One of the two cross-connections that make the circle of Willis a collateral ring.
+
+**PhD / MD:** ACom aneurysm rupture can damage the basal forebrain, causing amnesia and confabulation.
+
+**Kind:** Connecting artery
+
+### Posterior communicating arteries
+
+**Middle school:** Bridges between the front and back blood supplies.
+
+**High school:** They connect each carotid with the PCA, linking the carotid and vertebrobasilar systems.
+
+**College:** Often small or absent; an incomplete circle is found in about half of people.
+
+**PhD / MD:** A PCom aneurysm can compress the oculomotor nerve, giving a painful third-nerve palsy with a dilated pupil.
+
+**Kind:** Connecting arteries
+
+## Every body system
+
+### Circulatory
+
+**Middle school:** The brain gets about a seventh of your heart’s blood every minute. It also controls your heart rate and blood pressure.
+
+**High school:** About 15% of cardiac output goes to the brain. The brainstem sets heart rate and blood pressure through autonomic nerves and the baroreflex, and the blood–brain barrier protects neurons from what’s in the blood.
+
+**College:** Medullary centres integrate baroreceptor input (NTS) and drive sympathetic (RVLM) and vagal (nucleus ambiguus) output. Cerebral autoregulation and neurovascular coupling match local flow to activity.
+
+**PhD / MD:** The neurovascular unit (endothelium, pericytes, astrocytes, neurons) controls capillary flow; pericyte constriction after ischaemia contributes to no-reflow despite recanalisation (Hall et al. 2014).
+
+### Nervous
+
+**Middle school:** The brain is the boss of the nervous system. It takes in messages from your senses and sends commands to your muscles and organs.
+
+**High school:** The brain and spinal cord form the central nervous system; nerves carry signals to and from the body. The autonomic system runs the organs automatically.
+
+**College:** Sensory, motor and autonomic pathways, cranial nerves and the enteric nervous system all connect through the brain and brainstem.
+
+**PhD / MD:** Interoceptive signals from the body (vagal, spinal, humoral) reach the insula and shape emotion and decision-making (Craig 2002).
+
+### Endocrine
+
+**Middle school:** The brain controls many hormones through the hypothalamus and pituitary, and makes melatonin at night.
+
+**High school:** The hypothalamus and pituitary control the thyroid, adrenal glands, growth and reproduction. Hormones such as cortisol, leptin and insulin also act on the brain.
+
+**College:** Hypothalamic–pituitary axes (HPA, HPT, HPG, GH) use negative feedback; the brain also senses circulating hormones at circumventricular organs that lack a blood–brain barrier.
+
+**PhD / MD:** Glucocorticoid feedback acts on hippocampal MR and GR receptors; chronic stress impairs this feedback and remodels dendrites in hippocampus and prefrontal cortex.
+
+### Respiratory
+
+**Middle school:** The brainstem makes you breathe all day and night without thinking about it.
+
+**High school:** The medulla generates the breathing rhythm and adjusts it to CO₂ levels. You can override it for a while, to speak, sing or hold your breath.
+
+**College:** The preBötzinger complex, central chemoreceptors (retrotrapezoid nucleus) and carotid-body input set ventilation; cortical pathways allow voluntary control.
+
+**PhD / MD:** Opioids depress the preBötzinger complex via μ-opioid receptors, the cause of death in overdose; the RTN’s Phox2b neurons are lost in congenital central hypoventilation syndrome.
+
+### Digestive
+
+**Middle school:** Your brain decides when you are hungry or full and tells your gut to get ready when you smell food.
+
+**High school:** The hypothalamus controls appetite; the vagus nerve links brain and gut both ways. Seeing and smelling food starts saliva and stomach acid (the cephalic phase).
+
+**College:** Gut hormones (ghrelin, GLP-1, PYY, CCK) and vagal afferents signal to the hypothalamus and NTS; the enteric nervous system can run the gut on its own.
+
+**PhD / MD:** The gut microbiome may influence brain function through vagal signalling, metabolites and immune pathways (the microbiota–gut–brain axis), though human causal evidence is limited.
+
+### Urinary
+
+**Middle school:** Your brain controls when you pee and how much water your kidneys save.
+
+**High school:** The hypothalamus releases ADH when you’re short of water and makes you thirsty; the brainstem coordinates bladder emptying, and the cortex lets you wait.
+
+**College:** Osmoreceptors in the OVLT drive ADH release from the posterior pituitary; the pontine micturition centre coordinates bladder contraction and sphincter relaxation.
+
+**PhD / MD:** Central diabetes insipidus results from loss of ADH-secreting neurons; frontal lesions cause urge incontinence without awareness.
+
+### Immune
+
+**Middle school:** The brain has its own cleaner cells and a barrier that keeps most germs out.
+
+**High school:** Microglia are the brain’s immune cells. The blood–brain barrier keeps most germs and toxins out. When you’re ill, signals from the immune system make you tired and feverish.
+
+**College:** Cytokines (IL-1, IL-6, TNF) act on the hypothalamus to cause fever and sickness behaviour; microglia prune synapses during development.
+
+**PhD / MD:** The vagal inflammatory reflex dampens cytokine release via the spleen (Tracey 2002); microglial genes (TREM2) are risk factors for Alzheimer’s disease.
+
+### Musculoskeletal
+
+**Middle school:** Every move you make starts in your brain. The skull protects it.
+
+**High school:** The motor cortex, basal ganglia and cerebellum plan, start and smooth movements; muscles and joints send position signals back. The skull and spine protect the brain and spinal cord.
+
+**College:** Motor control is hierarchical: cortex, brainstem and spinal circuits; proprioceptive feedback from muscle spindles and tendon organs closes the loop.
+
+**PhD / MD:** Exercise-induced myokines and lactate signal to the brain; conversely, motor neuron diseases (ALS) cause muscle wasting.
+
+### Integumentary
+
+**Middle school:** Your skin is packed with sensors that send touch, heat and pain to the brain.
+
+**High school:** Skin receptors feed the somatosensory cortex. The hypothalamus controls sweating and skin blood flow to keep your temperature steady.
+
+**College:** Thermoregulation by the preoptic area adjusts skin vasomotor tone and sweating; dermatomes map skin areas to spinal nerves.
+
+**PhD / MD:** C-tactile afferents signal affective, pleasant touch to the insula, a pathway distinct from discriminative touch.
+
+### Reproductive
+
+**Middle school:** The brain starts puberty and controls the hormones of growing up.
+
+**High school:** The hypothalamus releases GnRH, which makes the pituitary release FSH and LH, controlling the ovaries and testes. Sex hormones in turn act on the brain.
+
+**College:** Kisspeptin neurons trigger the GnRH pulse generator at puberty; oxytocin drives labour and milk let-down and influences bonding.
+
+**PhD / MD:** Hypothalamic amenorrhoea from energy deficit (in athletes) reflects suppressed GnRH pulsatility signalled by low leptin.
+
+## Predict, then watch
+
+### The dentist’s injection
+
+#### Setting
+
+**Middle school:** At the dentist, an injection goes in next to the nerve to a tooth. Within minutes the tooth and the lip go numb, but the jaw can still move and the skin can still feel pressure.
+
+**High school:** A local anaesthetic is injected next to a mixed nerve. The drug blocks voltage-gated sodium channels. Within minutes pain goes, while touch, pressure and movement are still there for a while.
+
+**College:** Lidocaine is infiltrated around a mixed peripheral nerve, blocking voltage-gated sodium channels from the intracellular side in a use-dependent way. Pain is lost before touch, pressure and motor function.
+
+**PhD / MD:** Lidocaine infiltration around a mixed nerve: use-dependent open-state block of Nav channels, with differential onset across fibre classes.
+
+#### Ask
+
+**Middle school:** Why does pain go first, while movement is still fine?
+
+**College:** Which fibres stop conducting first, and why?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** The pain nerves happen to be closest to the needle.
+
+**College:** The pain fibres lie nearest the injection site.
+
+###### Reconcile
+
+**Middle school:** Their position isn’t what decides it. It is their size and their covering: small, thin nerves without thick insulation are blocked by much less drug than big insulated ones.
+
+**College:** Fibre geometry, not position, sets the order. Small, thinly or unmyelinated fibres need a far shorter length of nerve to be blocked than large myelinated ones, and they also fire often, which favours use-dependent block.
+
+##### Hypothesis 2
+
+**Middle school:** The pain nerves are the thinnest and have the least insulation, so they are blocked first.
+
+**College:** Small, thinly myelinated and unmyelinated fibres (Aδ and C) are blocked first; large myelinated motor fibres last.
+
+###### Reconcile
+
+**Middle school:** Yes. The drug plugs the sodium channels, so no spike can start. In a thick, well-insulated nerve the signal jumps from gap to gap and can skip over a short blocked stretch, so a lot more of the nerve has to be blocked. Thin pain nerves have no such margin, so they go quiet first.
+
+**College:** Yes. Blocking requires a critical length of nerve (about three successive nodes in a myelinated fibre) to be silenced. Large myelinated fibres have widely spaced nodes, so a longer segment must be covered, while small Aδ and C fibres have short internodes or none. Their high firing frequency also favours use-dependent block, since lidocaine binds the open and inactivated channel. The model shows the stimulus making only a small bump: no sodium rush, no action potential.
+
+##### Hypothesis 3
+
+**Middle school:** The drug stops the pain signal in the brain, not in the nerve.
+
+**College:** The block is central, not peripheral.
+
+###### Reconcile
+
+**Middle school:** It works right where it is injected, at the nerve. It never gets to the brain in any useful amount, which is why only that one part of the mouth goes numb.
+
+**College:** Infiltration anaesthesia acts locally on axonal conduction. Systemic lidocaine levels after a dental dose are far below those with central effects, and indeed central effects (perioral tingling, seizures) are signs of toxicity.
+
+**Deeper:** Lidocaine is a weak base: the uncharged form crosses the membrane and the protonated form binds the local-anaesthetic site in domain IV S6 of the pore, preferentially in the open and inactivated states, which is why block deepens with firing frequency (use-dependence). This is also why infected, acidic tissue anaesthetises poorly: less of the drug is in the uncharged, membrane-crossing form. Differential block is only partly explained by diameter; Gasser and Erlanger's classical order (autonomic B, then Aδ and C pain and temperature, then touch and pressure, then Aα motor) also reflects internodal distance and firing pattern. Sources: Kandel, 6th ed.; Boron and Boulpaep, 3rd ed., ch. 7.
+
+### Breathing too fast, with tingling fingers
+
+#### Setting
+
+**Middle school:** During a panic attack, Jo breathes very fast for several minutes. She feels light-headed, and her fingers and the skin round her mouth start to tingle. Her oxygen is completely normal.
+
+**High school:** During a panic attack, Jo hyperventilates for several minutes and blows her arterial CO₂ down to about 22 mmHg. Her oxygen saturation is normal. She feels dizzy and her fingers and lips tingle.
+
+**College:** An acute panic attack with hyperventilation to a PaCO₂ of about 22 mmHg. Oxygenation is normal. The patient reports light-headedness and peripheral and perioral paraesthesiae.
+
+**PhD / MD:** Acute hypocapnia (PaCO₂ ~22 mmHg) with respiratory alkalosis in a panic attack; normal oxygenation.
+
+#### Ask
+
+**Middle school:** Why does she feel dizzy, when her oxygen is fine?
+
+**College:** Why the light-headedness, with normal oxygenation?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** She isn’t getting enough oxygen.
+
+**College:** Hypoxaemia from rapid, shallow breathing.
+
+###### Reconcile
+
+**Middle school:** Her blood is fully loaded with oxygen: breathing fast can’t add much more, because it is nearly full already. The problem is the carbon dioxide she is blowing away.
+
+**College:** Saturation is already near 100%, so hyperventilation cannot meaningfully raise arterial oxygen content. The symptoms come from hypocapnia, not hypoxia.
+
+##### Hypothesis 2
+
+**Middle school:** Blowing off carbon dioxide narrows the brain’s arteries, so less blood reaches the brain.
+
+**College:** Hypocapnia causes cerebral vasoconstriction: cerebral blood flow falls.
+
+###### Reconcile
+
+**Middle school:** Yes. Carbon dioxide is the strongest signal that sets how wide the brain’s arteries are. Blowing it off makes them narrow, and blood flow to the brain drops by roughly a third, which is what makes her feel faint. The tingling comes from the blood turning alkaline, which makes nerves fire more easily.
+
+**College:** Yes. Cerebral blood flow changes by roughly 2–4% per mmHg of PaCO₂ over the physiological range: at 22 mmHg the model shows flow falling from 700 to about 410 mL/min, with oxygen extraction rising to compensate. The alkalosis lowers ionised calcium (more bound to albumin), which raises excitability of peripheral nerves and causes the paraesthesiae and carpopedal spasm.
+
+##### Hypothesis 3
+
+**Middle school:** Her blood sugar has dropped from the stress.
+
+**College:** Stress-induced hypoglycaemia.
+
+###### Reconcile
+
+**Middle school:** Stress raises blood sugar, if anything: adrenaline tells the liver to release it. The dizziness here comes from the brain’s blood flow, not sugar.
+
+**College:** Catecholamines raise glucose through glycogenolysis and gluconeogenesis. The model ties the symptoms to cerebral blood flow: the CO₂ reactivity curve is the one to watch.
+
+**Deeper:** CO₂ reactivity is mediated largely by perivascular pH acting on smooth muscle, with nitric oxide and prostanoids as modulators; it is preserved across the autoregulatory range and is clinically exploited (and abused) as hyperventilation for raised intracranial pressure, where the vasoconstriction lowers cerebral blood volume but risks ischaemia and is no longer recommended prophylactically. The tingling of hyperventilation reflects reduced ionised calcium as alkalosis increases calcium binding to albumin, raising nerve excitability; Trousseau's and Chvostek's signs can appear. Sources: Kandel, 6th ed.; Cipolla 2009.
+
+### Potassium far too high
+
+#### Setting
+
+**Middle school:** A patient’s blood potassium is dangerously high. Potassium sits mostly inside cells, and the difference between inside and outside is what sets a cell’s resting voltage. Here, the outside level has risen a long way.
+
+**High school:** A patient has severe hyperkalaemia: extracellular potassium is far above normal. The potassium equilibrium potential (E_K) sets the resting membrane potential, and it depends on the ratio of potassium inside to outside the cell.
+
+**College:** Severe hyperkalaemia: extracellular K⁺ raised far above 5 mmol/L. E_K becomes much less negative, depolarising the resting membrane of excitable cells.
+
+**PhD / MD:** Severe hyperkalaemia modelled in a Hodgkin–Huxley membrane: E_K shifted from about −77 mV to about −50 mV, with resting depolarisation and voltage-gated sodium channel inactivation.
+
+#### Ask
+
+**Middle school:** What happens to a nerve or muscle cell’s ability to fire?
+
+**College:** What happens to excitability as extracellular K⁺ rises?
+
+#### Hypotheses
+
+##### Hypothesis 1
+
+**Middle school:** It takes a much bigger push to make the cell fire, because the resting voltage moves away from the firing line.
+
+**College:** The cell becomes less excitable from the start: the resting potential moves further from threshold.
+
+###### Reconcile
+
+**Middle school:** The resting voltage moves towards the firing line, not away from it. At first that actually makes the cell fire more easily, which is why mildly high potassium makes cells twitchy.
+
+**College:** Raising extracellular K⁺ makes E_K less negative, so the resting potential moves towards threshold, not away from it. Mild hyperkalaemia therefore increases excitability.
+
+##### Hypothesis 2
+
+**Middle school:** It fires more easily, and keeps firing more easily however high the potassium goes.
+
+**College:** Excitability rises progressively with extracellular K⁺.
+
+###### Reconcile
+
+**Middle school:** It is true at first, but it doesn’t keep going. Once the cell sits too far up, the sodium gates that start each spike lock shut, and the cell goes quiet instead.
+
+**College:** Only up to a point. Sustained depolarisation inactivates voltage-gated sodium channels, which need repolarisation to recover: beyond about 9 mmol/L the model shows depolarisation block, and the cell falls silent.
+
+##### Hypothesis 3
+
+**Middle school:** First it fires more easily, then at very high levels it can’t fire at all.
+
+**College:** Excitability first rises, then fails: depolarisation block.
+
+###### Reconcile
+
+**Middle school:** Yes. More potassium outside means less leaks out, so the resting voltage creeps up towards the firing line and the cell fires easily. But if it creeps too far, the sodium gates that start each spike stay stuck shut, and the cell can’t fire at all. That is why very high potassium can stop the heart.
+
+**College:** Yes. E_K rises from about −77 to about −50 mV, taking the resting potential with it: the gap to threshold narrows and firing becomes easier. Beyond that, maintained depolarisation holds Nav channels in the inactivated state, since recovery needs repolarisation, so action potentials fail: depolarisation block. In the heart this appears as peaked T waves, then a widening QRS, a sine wave and asystole.
+
+**Deeper:** The Goldman–Hodgkin–Katz equation explains why extracellular K⁺ dominates the resting potential: at rest the membrane is most permeable to K⁺, so Vm tracks E_K = (RT/F)·ln([K⁺]o/[K⁺]i), and a change in the small extracellular pool moves the ratio far more than the same change inside. Emergency treatment follows the mechanism: intravenous calcium raises the threshold back away from the resting potential and stabilises the myocardium within minutes without changing K⁺; insulin with glucose and a nebulised β2 agonist shift K⁺ into cells; only dialysis, a binder or a diuretic removes it from the body. The model's readouts show E_K and the resting voltage moving together. Sources: Kandel, 6th ed.; Boron and Boulpaep, 3rd ed., ch. 6 and 7.
+
+## Changes and ready-made scenarios
+
+### Scenarios
+
+#### Stroke: left middle cerebral artery
+
+**Middle school:** The most common big stroke: weakness and numbness of the right face and arm, and trouble speaking.
+
+**College:** Left M1 occlusion: right face–arm > leg hemiparesis and sensory loss, aphasia (Broca’s and Wernicke’s areas), and deep infarction from the lenticulostriate branches.
+
+#### Basilar artery stroke
+
+**Middle school:** The artery to the brainstem and the back of the brain is blocked: dizziness, double vision, and in the worst case coma.
+
+**College:** Basilar occlusion: brainstem, cerebellar and bilateral occipital ischaemia; locked-in syndrome or coma, high mortality without recanalisation.
+
+#### Blocked carotid, saved by the circle
+
+**Middle school:** A whole carotid artery is blocked, yet the circle of Willis sends blood across from the other side.
+
+**College:** With a complete circle, ICA occlusion is often silent: flow reverses in A1 and the communicating arteries; only watershed zones are at risk if pressure falls.
+
+#### Fainting
+
+**Middle school:** Blood pressure drops below what the brain can cope with, so blood flow falls and you black out.
+
+**College:** MAP below the lower autoregulatory limit: flow becomes pressure-passive, and when it falls to about half of normal (~20–25 mL/100 g/min) consciousness is lost (syncope).
+
+#### Panic attack (over-breathing)
+
+**Middle school:** Breathing fast blows off CO₂, the brain’s arteries narrow and you feel dizzy and tingly.
+
+**College:** Hypocapnia (PaCO₂ 22 mmHg) causes cerebral vasoconstriction: flow falls by ~2–3% per mmHg, producing light-headedness and paraesthesiae.
+
+#### High blood pressure lowered too fast
+
+**Middle school:** After years of high pressure, the brain is used to it. A ‘normal’ pressure is now too low for it.
+
+**College:** Chronic hypertension shifts the autoregulation curve right; an abrupt fall to a normal MAP lands below the new lower limit and risks cerebral hypoperfusion.
+
+#### Multiple sclerosis
+
+**Middle school:** The immune system strips myelin off axons, so signals slow down or fail.
+
+**College:** Demyelination abolishes saltatory conduction: velocity falls, conduction can block, especially when warm (Uhthoff’s phenomenon).
+
+#### Very high potassium
+
+**Middle school:** Too much potassium outside the cells raises their resting voltage until they can’t fire at all.
+
+**College:** Severe hyperkalaemia depolarises the membrane, inactivating Na⁺ channels: depolarisation block (most dangerous for the heart).
+
+#### Local anaesthetic
+
+**Middle school:** The dentist’s injection blocks the sodium channels, so no signal can start: the tooth goes numb.
+
+**College:** Lidocaine blocks voltage-gated Na⁺ channels from the inside (use-dependent), preventing action potentials in small pain fibres first.
+
+#### An all-nighter
+
+**Middle school:** 3 am and still awake: the brain stays busy while sleep pressure keeps rising.
+
+**College:** Sleep deprivation: no N3 slow oscillation, continued adenosine build-up and a circadian trough around 4–6 am.
+
+#### Coffee at 4 pm
+
+**Middle school:** Bedtime, but a lot of the afternoon’s caffeine is still in your blood, hiding how sleepy you are.
+
+**College:** With a ~5 h half-life, more than a third of a 4 pm dose remains at 11 pm, antagonising adenosine A1/A2A receptors and delaying sleep onset.
+
+**Healthy:** A healthy brain: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.
+
+### Areas
+
+**Mca l:** the motor and sensory strips, Broca’s and Wernicke’s areas, the hearing area and the deep basal ganglia
+
+**Aca l:** the inner surface of the frontal lobe and the cingulate gyrus
+
+**Pca l:** the vision area at the back, the hippocampus and the thalamus
+
+**Basilar:** the brainstem, the cerebellum and both vision areas
+
+### Notes
+
+#### Stroke anat
+
+**Middle school:** The blocked artery feeds {areas}. Starved of blood, they go dark in the figure.
+
+**College:** The occluded artery supplies {areas}; their activity collapses within seconds of ischaemia, so they go dark in the figure. Brain O₂ and glucose use in the stats fall with them.
+
+#### Ica anat
+
+**Middle school:** The circle of Willis reroutes blood from the other side, so no whole area goes dark, only the thin borders between territories are at risk.
+
+**College:** Collateral flow through the anterior and posterior communicating arteries perfuses both territories; only the watershed zones between them are at risk, so no region goes dark in the figure.
+
+#### Flow anat
+
+**Middle school:** Brain blood flow is down to {cbf} mL per 100 g each minute, so the outer layer of the brain goes quiet. At about 20–25 you faint.
+
+**College:** Cerebral blood flow of {cbf} mL/100 g/min is well below normal: protein synthesis falters below ~35, and near ~20 synaptic transmission fails, the EEG flattens and consciousness is lost.
+
+#### Night anat
+
+**Middle school:** You are staying up all night, so the brain shows waking activity instead of sleep: no slow waves wash over the cortex.
+
+**College:** With sleep skipped the cortex stays in a waking state: no slow oscillation in N3 and no REM pattern, while sleep pressure keeps building.
+
+#### Night blood
+
+**Middle school:** Awake all night, the brain keeps using blood at the waking rate ({cbf} mL a minute) instead of following the night’s sleep stages: less in deep sleep, as much or more in REM.
+
+**College:** Skipping sleep keeps cerebral metabolism and blood flow ({cbf} mL/min) at waking levels, instead of falling in deep sleep (O₂ use by about a quarter in N3) and rising again in REM.
+
+#### Night sleep
+
+**Middle school:** It’s daytime now, so staying up all night changes nothing yet. Move to the night (or press a ‘Deep sleep’ button) to see the brain stay awake.
+
+**College:** The all-nighter only acts during the sleep hours; move the clock into the night to see its effect on activity, the EEG and blood flow.
+
+#### Zone anat
+
+**Middle school:** The pressure ({map} mmHg) is below the range where the brain can keep its blood flow steady (from {ll} mmHg). Flow has dropped to {cbf} mL per 100 g each minute: the cortex still works, but there is no reserve left, and the thin borders between artery territories are the first to suffer.
+
+**College:** MAP {map} mmHg is below the lower autoregulatory limit ({ll} mmHg), so flow is pressure-passive at {cbf} mL/100 g/min. Function is preserved for now, but the vasodilator reserve is exhausted and the watershed zones are at risk of ischaemia.
+
+#### Coffee anat
+
+**Middle school:** About {pct}% of the 4 pm coffee is still in your blood. Caffeine blocks the adenosine receptors all over the brain, so the cortex stays alert and the sleep-promoting nerve cells in the hypothalamus are held back.
+
+**College:** About {pct}% of the 4 pm dose remains. Caffeine antagonises A1 and A2A adenosine receptors: it disinhibits cortical and basal-forebrain arousal neurons and blunts the adenosine signal to the sleep-promoting ventrolateral preoptic nucleus.
+
+#### Ms anat
+
+**Middle school:** MS damages the white matter, the bundles of myelinated axons under the cortex. The patches (plaques) are typically around the fluid-filled ventricles, in the optic nerves, the brainstem, the cerebellum and the spinal cord.
+
+**College:** Demyelinating plaques form in the white matter: classically periventricular (Dawson’s fingers), juxtacortical, infratentorial (brainstem and cerebellum), in the optic nerves and in the spinal cord, disseminated in space and time.
+
+#### Ms sys
+
+**Middle school:** Which signals slow down depends on where the plaques are: blurred, painful vision (optic nerve), weakness or numbness of the limbs, poor balance, double vision and bladder trouble. A hot bath or exercise can make it worse for a while.
+
+**College:** Symptoms follow plaque location: optic neuritis, internuclear ophthalmoplegia, limb weakness and sensory loss, ataxia, Lhermitte’s sign and bladder dysfunction. Heat lowers the safety factor of demyelinated axons (Uhthoff’s phenomenon).
+
+#### High ksys
+
+**Middle school:** With potassium at {ko} mM outside the cells, every excitable cell in the body is affected, not just nerves. The heart is the most at risk: its rhythm can slow, become chaotic or stop. That is why high potassium is an emergency.
+
+**College:** Extracellular K⁺ {ko} mM depolarises all excitable tissue. The heart is most vulnerable: peaked T waves, a wide QRS and then a sine-wave pattern, ventricular fibrillation or asystole. Calcium stabilises the membrane while insulin and glucose shift K⁺ into cells.
+
+#### Low ksys
+
+**Middle school:** With potassium at {ko} mM outside the cells, the cells’ resting voltage goes more negative and they are harder to fire. Muscles become weak and cramp, the gut slows down and the heart can beat irregularly.
+
+**College:** Hypokalaemia ({ko} mM) hyperpolarises excitable cells: muscle weakness and cramps, ileus, U waves and a long QU interval, and a higher risk of arrhythmias, especially with digoxin.
+
+#### Na banat
+
+**Middle school:** With the sodium channels blocked, nothing from the numb area reaches the brain. A dental injection blocks a branch of the trigeminal nerve, so the face area of the sensory strip receives no signal from that side of the mouth.
+
+**College:** Conduction block in the trigeminal branch means no afferent volleys reach the trigeminal nucleus, thalamus (VPM) and face area of the primary somatosensory cortex.
+
+#### Na bsys
+
+**Middle school:** A local anaesthetic only works where it is injected: pain fibres switch off first, then touch, then movement. If too much reaches the blood, it can block sodium channels in the brain (twitching, seizures) and in the heart.
+
+**College:** Differential block: thin, unmyelinated C and Aδ fibres block first, then Aβ and motor fibres. Systemic toxicity (high plasma levels) acts on cerebral and cardiac Na⁺ channels: perioral tingling, seizures, arrhythmias and cardiovascular collapse.
+
+## See also
+
+- [The heart](https://drtomforce.github.io/HumanPhysiology/organs/heart.html)
+- [The lungs](https://drtomforce.github.io/HumanPhysiology/organs/lungs.html)
+- [The kidneys](https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html)
+- [The stomach & gut](https://drtomforce.github.io/HumanPhysiology/organs/gut.html)
+- [The liver](https://drtomforce.github.io/HumanPhysiology/organs/liver.html)
+- [The pancreas](https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html)
+- [The muscles](https://drtomforce.github.io/HumanPhysiology/organs/muscles.html)
+- [The bones](https://drtomforce.github.io/HumanPhysiology/organs/bones.html)
+- [The skin](https://drtomforce.github.io/HumanPhysiology/organs/skin.html)
+- [The eyes](https://drtomforce.github.io/HumanPhysiology/organs/eyes.html)
+- [The ears](https://drtomforce.github.io/HumanPhysiology/organs/ears.html)
+- [The endocrine glands](https://drtomforce.github.io/HumanPhysiology/organs/glands.html)
+
+## Glossary
+
+- **neurons**: Nerve cells that carry electrical signals.
+- **synapse**: The junction where one neuron passes a signal to another cell, usually with a chemical.
+- **neurotransmitter**: A chemical messenger released at a synapse, such as glutamate, GABA or dopamine.
+- **action potential**: A brief all-or-none electrical pulse that travels along an axon.
+- **axon**: The long fibre that carries signals away from a neuron.
+- **myelin**: A fatty insulating wrap around axons that speeds up signals.
+- **cortex**: The thin outer layer of grey matter on the brain’s surface.
+- **hemispheres**: The left and right halves of the cerebrum.
+- **gyri**: The ridges on the brain’s surface (one is a gyrus); the grooves are sulci.
+- **cerebellum**: The ‘little brain’ at the back that coordinates movement and balance.
+- **brainstem**: Midbrain, pons and medulla: the stalk joining the brain to the spinal cord.
+- **hypothalamus**: A small region under the thalamus that controls hormones, temperature, hunger and the body clock.
+- **hippocampus**: A seahorse-shaped structure in the temporal lobe needed for new memories.
+- **EEG**: Electroencephalogram: brain waves recorded from the scalp.
+- **REM**: Rapid eye movement sleep, when most vivid dreams happen.
+- **spindles**: Bursts of 11–16 Hz waves lasting about a second, typical of N2 sleep.
+- **muscle spindles**: Stretch receptors inside a muscle that tell the spinal cord and brain how long the muscle is and how fast it is changing (nothing to do with sleep spindles).
+- **delta waves**: Big, slow brain waves (below 4 Hz); those of 0.5–2 Hz mark deep (N3) sleep.
+- **adenosine**: A molecule that builds up while awake and makes you sleepy; caffeine blocks its receptors.
+- **melatonin**: The darkness hormone made by the pineal gland at night.
+- **circle of Willis**: A ring of arteries under the brain that links the carotid and vertebral supplies.
+- **autoregulation**: The brain’s ability to keep blood flow steady when blood pressure changes.
+- **stroke**: Brain damage from a blocked or burst artery.
+- **aphasia**: Loss of the ability to produce or understand language.
+- **cerebrospinal fluid**: Clear fluid that cushions the brain and spinal cord (CSF).
+- **blood–brain barrier**: Tight walls of brain capillaries that keep most substances in the blood out of the brain.
+- **threshold**: The voltage at which a neuron fires an action potential.
+- **refractory period**: A short time after a spike when a neuron cannot fire again, or only with a bigger push.
+- **saltatory conduction**: Signals jumping from node to node along a myelinated axon.
+- **nodes of Ranvier**: Gaps in the myelin where the action potential is regenerated.
+- **vagus nerve**: Cranial nerve X, linking the brainstem with the heart, lungs and gut.
+- **suprachiasmatic nucleus**: The master body clock in the hypothalamus, set by light.

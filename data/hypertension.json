@@ -1,0 +1,837 @@
+{
+ "organ-meta": {
+  "id": "hypertension",
+  "name": "High blood pressure",
+  "mainTopic": null,
+  "kicker": "Cross-organ exploration",
+  "blurb": "High blood pressure hurts nothing for years, which is why it is called the silent killer. Set one man's pressure at 45, then follow him to 85: his arteries stiffen, his heart wall thickens, his kidneys wear out, and the strokes, heart attacks, heart failure and atrial fibrillation start to come. Then start treatment at any age and see what it saves, and what it can no longer give back.",
+  "stats": [
+   {
+    "id": "bp70",
+    "label": "Blood pressure at 70",
+    "unit": "mmHg"
+   },
+   {
+    "id": "st85",
+    "label": "Chance of a stroke by 85",
+    "unit": "%"
+   },
+   {
+    "id": "gfr85",
+    "label": "Kidney filtration at 85",
+    "unit": "mL/min"
+   },
+   {
+    "id": "free85",
+    "label": "Alive and free of all four at 85",
+    "unit": "%"
+   }
+  ],
+  "see": [
+   {
+    "href": "../organs/heart.html",
+    "label": "Heart"
+   },
+   {
+    "href": "../organs/blood.html",
+    "label": "Blood & vessels"
+   },
+   {
+    "href": "../organs/kidneys.html",
+    "label": "Kidneys"
+   },
+   {
+    "href": "../organs/brain.html",
+    "label": "Brain"
+   },
+   {
+    "href": "../organs/eyes.html",
+    "label": "Eyes"
+   },
+   {
+    "href": "homeostasis.html",
+    "label": "Homeostasis loops"
+   },
+   {
+    "href": "shock.html",
+    "label": "Shock"
+   },
+   {
+    "href": "altitude.html",
+    "label": "Altitude"
+   },
+   {
+    "href": "fasting.html",
+    "label": "Fasting and feeding"
+   },
+   {
+    "href": "exercise.html",
+    "label": "Exercise, whole body"
+   },
+   {
+    "href": "pharmacology.html",
+    "label": "Pharmacology"
+   },
+   {
+    "href": "lifespan.html",
+    "label": "A whole lifespan"
+   },
+   {
+    "href": "obesity.html",
+    "label": "Obesity"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "Asleep, blood pressure should fall by about a tenth. In many people with high blood pressure it doesn't, and a pressure that stays up all night is harder on the heart and brain than the same pressure by day.",
+    "hs": "Blood pressure normally dips by 10–20% during sleep. People whose pressure does not dip (\"non-dippers\"), common with kidney disease, sleep apnoea and diabetes, have more strokes and heart damage than their daytime readings suggest.",
+    "college": "Nocturnal dipping of 10–20% is normal; non-dipping and nocturnal hypertension, found on 24-hour ambulatory monitoring, predict cardiovascular events better than clinic readings. Obstructive sleep apnoea is a common, treatable cause.",
+    "phd": "Night-time ambulatory systolic pressure is the strongest blood-pressure predictor of events in the ambulatory cohorts (IDACO). This page uses one usual systolic pressure per year and does not model the daily rhythm."
+   },
+   "rest": {
+    "ms": "Sitting quietly is when blood pressure is measured: a cuff round the arm, after five minutes' rest. Two numbers come out, like 120 over 80: the top one when the heart squeezes, the bottom one between beats.",
+    "hs": "Clinic blood pressure is taken seated after five minutes' rest, as the average of two or three readings. Hypertension is a clinic pressure of 140/90 mmHg or more on repeated visits, or 135/85 at home.",
+    "college": "The diagnosis rests on repeated clinic readings (≥140/90 mmHg) confirmed out of the office by home or ambulatory monitoring, which also finds white-coat and masked hypertension. The ESC 2024 guideline adds an \"elevated\" band of 120–139/70–89 mmHg.",
+    "phd": "Usual blood pressure, the long-term average that drives risk, is what the epidemiology relates to outcomes; single readings regress to the mean. This page's pressures are usual seated pressures for each year of life."
+   },
+   "meal": {
+    "ms": "Most of the salt we eat is already in bread, cheese, ready meals and takeaways. Salt makes the body hold water, and in many people that pushes the pressure up.",
+    "hs": "Salt intake raises blood pressure, more in older people and in those who already have high pressure. Most adults eat about 9–12 g a day; the WHO advises under 5 g. Potassium, from fruit and vegetables, does the opposite.",
+    "college": "Sodium raises pressure by expanding extracellular volume and, over time, through vascular and neural effects; the sensitivity rises with age, hypertension and kidney disease. A 4–5 g/day cut lowers systolic pressure by about 5 mmHg in hypertensive people and 2–3 mmHg in others (He 2013).",
+    "phd": "Salt sensitivity reflects the slope of the renal pressure–natriuresis relation (Guyton): a kidney that needs a higher pressure to excrete a given sodium load sets a higher long-term pressure. This page applies the He 2013 dose–response to the systolic pressure, larger the higher the pressure."
+   },
+   "exercise": {
+    "ms": "Exercise makes the pressure go up while you do it, and down for hours afterwards. Regular exercise lowers it for good, by about as much as one tablet.",
+    "hs": "Systolic pressure rises during exercise and falls below the resting value for several hours afterwards. Regular aerobic exercise lowers resting pressure by about 5–8 mmHg in people with hypertension.",
+    "college": "Aerobic training lowers resting systolic pressure by roughly 5–8 mmHg in hypertension, through lower sympathetic tone, better endothelial function and lower peripheral resistance. An exaggerated pressure rise on exercise predicts future hypertension.",
+    "phd": "Post-exercise hypotension follows histamine-mediated vasodilatation and a reset baroreflex. Exercise is not yet a control on this page; its effect would sit beside salt as a fall in the usual pressure."
+   }
+  },
+  "sections": {
+   "cascade": {
+    "nav": "The cascade",
+    "kicker": "One pressure, many organs",
+    "title": "What a high pressure does, organ by organ",
+    "intro": {
+     "ms": "Blood pressure is the push of blood against the walls of the arteries. When it stays too high for years, everything the blood goes through takes the strain: the big arteries, the heart that pumps against them, the tiny filters in the kidneys and the small vessels of the brain. Play the years from 45 to 85 and tap each organ.",
+     "hs": "A raised pressure does its damage slowly and silently. The arteries stiffen, which raises the pressure further; the heart's wall thickens to pump against it; the kidneys' filters scar and leak protein; the small vessels of the brain narrow and break. Each step feeds the next. Tap an organ to see what is happening to it at the age shown.",
+     "college": "Hypertension is a cascade of target-organ damage: large-artery stiffening, left ventricular hypertrophy, nephrosclerosis with albuminuria, and small-vessel disease in the brain and retina. Several of these loops feed back, so a raised pressure and its damage reinforce each other with age.",
+     "phd": "The figure shows one man's state at the playhead: pressure, aortic pulse wave velocity, left ventricular mass index, eGFR and albuminuria, and the annual hazard of stroke. Each organ responds to a different memory of the pressure: the heart over about two years, the arteries over five, the kidneys' losses for good."
+    }
+   },
+   "years": {
+    "nav": "Forty years",
+    "kicker": "From 45 to 85",
+    "title": "The pressure and its damage over forty years",
+    "intro": {
+     "ms": "Set the man's blood pressure at 45, how much salt he eats, whether he smokes or has diabetes, and when he starts treatment. Then watch forty years. Even with a normal pressure at 45, the top number creeps up with age as the arteries stiffen; with a high one, everything happens sooner and harder.",
+     "hs": "Systolic pressure rises steadily with age while diastolic pressure peaks around 60 and then falls, so the gap between them, the pulse pressure, widens: the sign of stiffening arteries. Set the pressure at 45, the salt and the risk factors, and when treatment starts and to what target, then follow the heart and kidneys.",
+     "college": "Systolic pressure rises with age as the aorta stiffens; diastolic pressure falls after about 60, so isolated systolic hypertension dominates late life (Franklin 1997). Left ventricular mass follows the recent systolic load, the eGFR falls faster above about 125 mmHg, and albuminuria rises with the pressure. Treatment is titrated drug by drug to the target you set.",
+     "phd": "Each year the untreated pressure is built from a mean pressure that rises to 60 and a pulse pressure that scales with aortic pulse wave velocity (age, smoking and five years' memory of the mean pressure). Drugs are added one at a time, each lowering systolic pressure by about 10 mmHg (more at higher pressure, after Law 2009), until the target is met or four are used."
+    }
+   },
+   "risk": {
+    "nav": "The events",
+    "kicker": "Strokes, heart attacks, heart failure, atrial fibrillation",
+    "title": "When the damage turns into events",
+    "intro": {
+     "ms": "For years nothing happens. Then, often suddenly, something does: a stroke, a heart attack, a heart that can no longer keep up, or a heartbeat that goes irregular. The higher the pressure, the sooner and more likely. Here is his chance of each by every age.",
+     "hs": "Every 20 mmHg of systolic pressure above about 115 roughly doubles the risk of dying of a stroke or a heart attack in middle age (Lewington 2002). This chart adds up the chance of a first stroke, heart attack, heart failure and atrial fibrillation year by year, and the chance of reaching each age alive and free of all four.",
+     "college": "Each event's yearly hazard rises with age and with the systolic pressure, by the hazard ratios per 10 mmHg from the trials (Ettehad 2016: stroke 1.37, coronary disease 1.20, heart failure 1.39), with a smaller relative effect in old age as in the observational data. Stroke and heart attacks follow the pressure of the last year or so; heart failure and atrial fibrillation follow the heart's structural load.",
+     "phd": "Cause-specific hazards are Gompertz-like in age and log-linear in systolic pressure, scaled by smoking and diabetes; the cumulative incidence of each is computed with death as a competing risk, and event-free survival with all of them. Death from other causes and cardiovascular death are their own hazards. The baselines are illustrative, chosen so a normotensive man's lifetime risks are of the published order."
+    }
+   },
+   "compare": {
+    "nav": "Four plans",
+    "kicker": "When to start, and how low to go",
+    "title": "The same man, four plans",
+    "intro": {
+     "ms": "Here is the same man four times: never treated, treated from 70, treated from 50, and treated from 50 to a lower target. The earlier the treatment, the more of his heart, kidneys and brain he keeps.",
+     "hs": "Four plans for the man you set up above: no treatment, treatment from 70, from 50 to under 140 mmHg, and from 50 to under 130. Compare the pressure and the chance of reaching each age free of a stroke, a heart attack, heart failure and atrial fibrillation.",
+     "college": "The four plans differ in when treatment starts and in its target. Stroke risk falls within a year or two of lowering the pressure; the thickened heart remodels back over years; the kidney function already lost does not come back. The lower target (SPRINT) buys a little more, at the cost of more drugs.",
+     "phd": "The table reads each plan at 85. The difference between starting at 50 and at 70 is the legacy of twenty years of untreated load: in this model it lives in the lost eGFR and in the delayed regression of left ventricular mass and arterial stiffness."
+    }
+   },
+   "systems": {
+    "nav": "Every system",
+    "kicker": "Body systems",
+    "title": "High blood pressure through every system",
+    "intro": {
+     "ms": "High blood pressure touches almost every system in the body. Tap one to see it at work on the whole body.",
+     "hs": "Hypertension is a disease of the circulation that the kidneys, the nerves and the hormones all help to set, and that the brain, the eyes and the kidneys pay for. Each card links to that system animated on the body.",
+     "college": "Each system's card below says what it does to blood pressure, or what blood pressure does to it, and links to that system animated on the whole body.",
+     "phd": "Each system's card links back to the body view with that system live."
+    }
+   }
+  },
+  "parts": {
+   "pressure": {
+    "name": "The blood pressure",
+    "kind": "What is measured",
+    "systems": [
+     "circulatory",
+     "nervous",
+     "urinary"
+    ],
+    "related": [
+     "arteries",
+     "kidneys"
+    ],
+    "ms": "Blood pressure has two numbers. The top one, systolic, is the peak push when the heart squeezes; the bottom one, diastolic, is what is left between beats. Below 120 over 80 is ideal; 140 over 90 or more, again and again, is high blood pressure. It feels like nothing at all, which is why it has to be measured.",
+    "hs": "Systolic pressure is the peak in the arteries during ejection; diastolic is the minimum just before the next beat; the difference is the pulse pressure. Hypertension is a usual pressure of 140/90 mmHg or more. In about nine people in ten no single cause is found (primary or essential hypertension); the rest have a cause such as kidney disease or a hormone excess.",
+    "college": "Mean arterial pressure is cardiac output × total peripheral resistance, and in established primary hypertension the raised resistance carries it. In the long run the pressure is set where the kidneys excrete the salt and water taken in (pressure natriuresis), so anything that shifts that relation, from salt sensitivity to aldosterone excess, raises it. Systolic pressure, not diastolic, is the better predictor after about 50.",
+    "phd": "This page builds the untreated pressure each year from a mean pressure that rises about 0.35 mmHg a year until 60 and falls a little after, and a pulse pressure that scales with aortic pulse wave velocity; systolic = mean + ⅔ × pulse pressure. Salt shifts it by the He 2013 dose–response; falling kidney function below an eGFR of 60 adds to it."
+   },
+   "arteries": {
+    "name": "The big arteries",
+    "kind": "Organ",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "heart",
+     "pressure"
+    ],
+    "link": {
+     "href": "../organs/blood.html?scenario=htn",
+     "label": "Blood & vessels: high pressure in an older person"
+    },
+    "ms": "The aorta, the body's main artery, is stretchy when we are young: it balloons a little with each beat and springs back, smoothing the flow. With age, and faster with high pressure, it stiffens like an old garden hose. A stiff aorta makes the top number go up and the bottom number go down.",
+    "hs": "Elastic fibres in the aortic wall fray with a lifetime of beats and are replaced by stiffer collagen; high pressure and smoking speed this up. The stiffer the aorta, the faster the pulse wave runs along it (pulse wave velocity), and the earlier the reflected wave returns from the legs: it lands during systole instead of diastole, raising the systolic peak and lowering the diastolic.",
+    "college": "Carotid–femoral pulse wave velocity, the reference measure of aortic stiffness, rises from about 6–7 m/s in young adults to over 10 m/s by 70, more with hypertension (Reference Values for Arterial Stiffness' Collaboration 2010); above 10 m/s it marks target-organ damage. Stiffening widens the pulse pressure, the hallmark of isolated systolic hypertension, and raised pressure stiffens the wall further: a vicious circle.",
+    "phd": "Pulse wave velocity relates to wall stiffness by the Moens–Korteweg equation, PWV = √(Eh/2rρ). The model takes PWV as a quadratic in age (7.2 m/s at 45, about 11 at 75 in a normotensive man), plus 0.06 m/s per mmHg of a five-year memory of mean pressure and 0.5 m/s for smoking; pulse pressure scales in proportion to it."
+   },
+   "heart": {
+    "name": "The heart",
+    "kind": "Organ",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "arteries"
+    ],
+    "link": {
+     "href": "../organs/heart.html?scenario=htn",
+     "label": "The heart: high blood pressure"
+    },
+    "ms": "Pumping against a high pressure is like lifting a heavier weight every second of every day. The heart's main pumping chamber, the left ventricle, answers like any muscle that works harder: its wall gets thicker. But a thick wall is stiff, fills badly and needs more blood itself. Years later it can fail, or the top chamber stretches and the rhythm goes irregular (atrial fibrillation).",
+    "hs": "The left ventricle meets a raised afterload by thickening its wall (left ventricular hypertrophy), which keeps the stress on each fibre normal. The price is a stiff ventricle that relaxes slowly, so filling depends on a higher pressure in the left atrium. That stretches the atrium, which is where atrial fibrillation starts, and in time leads to heart failure with a preserved ejection fraction.",
+    "college": "By Laplace's law, wall stress = P × r / 2h: a thicker wall (h) offsets a higher pressure (P). Concentric hypertrophy is diagnosed when the left ventricular mass index exceeds 115 g/m² in men or 95 g/m² in women (ASE/EACVI 2015). It impairs relaxation, reduces coronary flow reserve, and raises the risk of heart failure, atrial fibrillation, ventricular arrhythmia and sudden death; it regresses with treatment over one to two years.",
+    "phd": "The model sets left ventricular mass index to 85 g/m² + 0.8 g/m² per mmHg of a two-year memory of systolic pressure above 120, plus 0.15 g/m² per year of age, for a man. The hazards of heart failure and atrial fibrillation follow that same two-year memory, so they fall over years, not weeks, once the pressure is controlled."
+   },
+   "kidneys": {
+    "name": "The kidneys",
+    "kind": "Organ",
+    "systems": [
+     "urinary",
+     "endocrine",
+     "circulatory"
+    ],
+    "related": [
+     "pressure"
+    ],
+    "link": {
+     "href": "../organs/kidneys.html?scenario=ckd",
+     "label": "The kidneys: chronic kidney disease"
+    },
+    "ms": "Each kidney has about a million tiny filters, the glomeruli. A pressure that is too high batters them; one by one they scar and stop working, and the ones left start to leak protein (albumin) into the urine. Lost filters do not grow back. And a weaker kidney is worse at getting rid of salt, which pushes the pressure up further.",
+    "hs": "The small arteries of the kidney thicken (nephrosclerosis) and the glomeruli scar. The filtration rate (eGFR) falls faster than with age alone, and albumin appears in the urine: a urine albumin-to-creatinine ratio of 3 mg/mmol or more is an early sign of damage, in the kidney and in the vessels everywhere. Kidney disease in turn raises the pressure: a vicious circle.",
+    "college": "Hypertensive nephrosclerosis is arteriolar hyalinosis with ischaemic glomerular loss; diabetes and hypertension together cause most kidney failure. Albuminuria (ACR ≥ 3 mg/mmol) and an eGFR under 60 mL/min/1.73 m² both mark chronic kidney disease (KDIGO 2024) and both raise cardiovascular risk. ACE inhibitors and ARBs lower intraglomerular pressure and albuminuria beyond their effect on blood pressure.",
+    "phd": "The model lets eGFR fall 0.8 mL/min a year from 95 at 45, plus 0.02 mL/min a year per mmHg of a three-year memory of systolic pressure above 125 (in proportion to the remaining eGFR) and 0.5 for diabetes; the loss is never regained. ACR is 0.8 mg/mmol × e^(0.035 × (SBP − 120)), tripled by diabetes. Below an eGFR of 60, the mean pressure rises 0.15 mmHg per unit lost."
+   },
+   "brain": {
+    "name": "The brain",
+    "kind": "Organ",
+    "systems": [
+     "nervous",
+     "circulatory"
+    ],
+    "related": [
+     "arteries"
+    ],
+    "link": {
+     "href": "../organs/brain.html?scenario=mca",
+     "label": "The brain: a stroke"
+    },
+    "ms": "The brain is where high blood pressure most often strikes. A blood vessel can block (a clot) or burst (a bleed), and the part of the brain it feeds dies: a stroke. Small vessels deep in the brain also narrow over the years, which can slowly blunt memory and thinking.",
+    "hs": "Hypertension is the biggest single cause of stroke, both ischaemic (a blocked artery) and haemorrhagic (a burst one). Lowering systolic pressure by 10 mmHg cuts the risk of stroke by about a quarter, and the benefit comes within a year or two. Damage to the brain's small vessels also builds up silently and is a major cause of vascular dementia.",
+    "college": "Hypertension drives large-artery atherosclerosis, cardioembolism via atrial fibrillation, lipohyalinosis of the small penetrating arteries (lacunar infarcts and white-matter disease), and intracerebral haemorrhage. Stroke is the outcome most sensitive to the pressure: a hazard ratio of 1.37 per 10 mmHg in the trials (Ettehad 2016), more in middle age.",
+    "phd": "The stroke hazard here is 0.8 per 1000 a year at 55 with a systolic pressure of 120, doubling every 9 years of age, times 1.37 per 10 mmHg of a one-year memory of systolic pressure, with the log hazard ratio larger in middle age and smaller in old age (after Lewington 2002). Cognitive decline and dementia are not yet modelled."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "The heart pumps against a higher pressure, its wall thickens, and the arteries stiffen.",
+    "hs": "Hypertension is a disease of the circulation: raised peripheral resistance, stiffening large arteries, a thickening left ventricle, and atherosclerosis speeded up in the coronary, carotid and leg arteries.",
+    "college": "Raised total peripheral resistance sustains established hypertension; large-artery stiffening widens pulse pressure with age; left ventricular hypertrophy, coronary and peripheral artery disease, aortic aneurysm and dissection all follow.",
+    "phd": "The page models systolic, diastolic and pulse pressure, aortic pulse wave velocity and left ventricular mass, and the hazards of coronary disease, heart failure and atrial fibrillation. Peripheral artery disease and aortic disease are not yet modelled."
+   },
+   "nervous": {
+    "ms": "The brain helps set the pressure, and it is also where high pressure does its worst: strokes.",
+    "hs": "The sympathetic nerves tighten the arteries and drive the kidneys to keep salt; the baroreflex resets to the higher pressure. The brain pays for it with strokes and small-vessel disease.",
+    "college": "Sympathetic overactivity contributes to primary hypertension, especially with obesity and sleep apnoea; the baroreceptors reset within days to defend the raised pressure. The brain is the main target: stroke, white-matter disease and vascular cognitive impairment.",
+    "phd": "Renal sympathetic nerves raise renin release and tubular sodium reabsorption, the basis of renal denervation. The page models stroke risk; the autonomic contribution and cognitive decline are not modelled."
+   },
+   "endocrine": {
+    "ms": "Hormones from the kidneys and the adrenal glands tell the body to hold on to salt and squeeze the arteries, which raises the pressure.",
+    "hs": "The renin–angiotensin–aldosterone system narrows arteries and holds salt and water; many of the drugs for high pressure block it. In about one person in ten with hypertension a hormone excess, most often too much aldosterone, is the cause.",
+    "college": "Angiotensin II constricts arterioles and, with aldosterone, drives sodium retention and cardiac and vascular fibrosis. Primary aldosteronism causes 5–10% of hypertension and more of resistant hypertension; phaeochromocytoma, Cushing's syndrome and thyroid disease are rarer causes.",
+    "phd": "ACE inhibitors, ARBs and mineralocorticoid antagonists act on this axis, with benefits on the heart and kidney beyond the pressure. The page treats drugs as a fall in pressure per drug and does not model the hormones."
+   },
+   "respiratory": {
+    "ms": "Snoring with pauses in breathing at night (sleep apnoea) is a common hidden cause of high blood pressure.",
+    "hs": "Obstructive sleep apnoea raises the pressure through repeated falls in oxygen and surges of adrenaline overnight, and is common in people whose hypertension is hard to treat. A stiff, failing left heart can back up into the lungs and make them wet.",
+    "college": "Obstructive sleep apnoea is the commonest secondary contributor in resistant hypertension; CPAP lowers pressure modestly. Heart failure with preserved ejection fraction raises pulmonary venous pressure and causes exertional breathlessness.",
+    "phd": "Not modelled here. The throat page scores the airway in sleep; nocturnal hypertension from apnoea would add to the usual pressure on this page."
+   },
+   "digestive": {
+    "ms": "What we eat matters: too much salt pushes the pressure up, and fruit and vegetables bring it down.",
+    "hs": "Salt raises pressure, potassium lowers it, and alcohol raises it. The DASH diet, rich in fruit, vegetables and low-fat dairy, lowers systolic pressure by about 8–11 mmHg in hypertension.",
+    "college": "Dietary sodium, potassium, alcohol and overall pattern (DASH) all shift pressure; weight loss lowers systolic pressure by about 1 mmHg per kilogram. Salt is the one dietary control on this page.",
+    "phd": "The page applies a salt effect of about 0.55 mmHg per g/day in normotensive and up to 1.2 mmHg per g/day in hypertensive people (He 2013). Potassium, alcohol and weight are not yet controls."
+   },
+   "urinary": {
+    "ms": "The kidneys set the pressure in the long run, by deciding how much salt and water to keep, and they are damaged by high pressure too.",
+    "hs": "The kidneys keep the pressure where they can excrete the salt and water you take in. A kidney that needs a higher pressure to do that sets a higher pressure; and high pressure scars the kidneys, which makes it worse.",
+    "college": "Renal pressure natriuresis sets the long-term pressure (Guyton); salt sensitivity and kidney disease shift it upwards. Hypertensive nephrosclerosis lowers eGFR and causes albuminuria, which in turn raises the pressure and cardiovascular risk.",
+    "phd": "The page models eGFR loss and albuminuria from the pressure, and the rise in pressure as eGFR falls below 60. Renovascular hypertension (the kidneys page's narrowed renal artery) is a separate cause not modelled here."
+   },
+   "immune": {
+    "ms": "Inflammation in the artery walls helps fatty plaques grow, and high pressure makes that worse.",
+    "hs": "High pressure damages the lining of arteries, and white cells move in: this inflammation drives atherosclerosis, the cause of most heart attacks and many strokes.",
+    "college": "T cells and macrophages infiltrate the kidney and vessel wall in experimental hypertension and amplify sodium retention and stiffening; endothelial injury and inflammation drive atherosclerosis.",
+    "phd": "Not modelled here. The immune contribution to hypertension (Guzik and Harrison) is an active research field."
+   },
+   "musculoskeletal": {
+    "ms": "Moving the muscles every day is one of the best ways to bring blood pressure down.",
+    "hs": "Regular aerobic exercise lowers resting pressure by about 5–8 mmHg in hypertension, and strong, fit muscles keep the arteries more supple.",
+    "college": "Aerobic and dynamic resistance training lower systolic pressure by about 5–8 mmHg; fitness slows arterial stiffening with age.",
+    "phd": "Exercise is not yet a control on this page; the exercise page models the pressure during exertion."
+   },
+   "integumentary": {
+    "ms": "The skin gives no warning: high blood pressure has no rash, no colour and no feeling.",
+    "hs": "Nothing shows on the skin. In very severe hypertension the small vessels at the back of the eye bleed and swell, which a doctor can see with an ophthalmoscope.",
+    "college": "There are no skin signs of primary hypertension; the retina is the place to see small-vessel damage (arteriolar narrowing, nipping, haemorrhages and, in malignant hypertension, papilloedema).",
+    "phd": "Not modelled. Hypertensive retinopathy would sit naturally beside the brain's small-vessel disease."
+   },
+   "reproductive": {
+    "ms": "Some women first get high blood pressure in pregnancy, and it can be dangerous for mother and baby.",
+    "hs": "Pre-eclampsia, high pressure with protein in the urine after 20 weeks of pregnancy, comes from a poorly formed placenta. Women who have had it have a higher risk of hypertension and heart disease later in life. Some drugs for high pressure must not be used in pregnancy.",
+    "college": "Hypertensive disorders complicate about one pregnancy in ten; pre-eclampsia doubles later cardiovascular risk. ACE inhibitors and ARBs are contraindicated in pregnancy; labetalol, nifedipine and methyldopa are used. Erectile dysfunction is an early sign of vascular damage in men.",
+    "phd": "This page models a man; pregnancy and sex differences in the pressure's trajectory (women's systolic pressure rising faster after the menopause) are not yet modelled."
+   }
+  },
+  "links": {
+   "years": [
+    {
+     "href": "../organs/heart.html?scenario=htn",
+     "label": "The heart: high blood pressure"
+    },
+    {
+     "href": "../organs/blood.html?scenario=htn",
+     "label": "Blood & vessels: an older person's pressure"
+    },
+    {
+     "href": "../organs/kidneys.html?scenario=ckd",
+     "label": "The kidneys: chronic kidney disease"
+    },
+    {
+     "href": "lifespan.html?scenario=bp",
+     "label": "A whole lifespan: untreated high pressure"
+    }
+   ],
+   "risk": [
+    {
+     "href": "../organs/brain.html?scenario=mca",
+     "label": "The brain: a stroke"
+    },
+    {
+     "href": "../organs/brain.html?scenario=htnDrop",
+     "label": "The brain: pressure lowered too fast"
+    },
+    {
+     "href": "../organs/heart.html?scenario=fastAF",
+     "label": "The heart: atrial fibrillation"
+    },
+    {
+     "href": "../organs/heart.html?scenario=failure",
+     "label": "The heart: heart failure"
+    }
+   ]
+  },
+  "questions": [
+   {
+    "id": "htn-heart",
+    "scenario": "untreated",
+    "title": "Nothing to feel",
+    "background": [
+     "cascade",
+     "years"
+    ],
+    "setting": {
+     "ms": "A man of 45 has a blood pressure of 160 over 100 at a check-up. He feels perfectly well, so he doesn't go back. Twenty-five years later, at 70, he has never had a day's illness from it.",
+     "hs": "A 45-year-old man has a usual pressure of 160/100 mmHg and no symptoms. He takes no treatment. Consider his heart at 70.",
+     "college": "A man with untreated stage 2 hypertension from the age of 45 (160/100 mmHg), no other risk factors, reaches 70 without symptoms. An echocardiogram is done.",
+     "phd": "Untreated sustained systolic hypertension of 160–180 mmHg for 25 years in a man, with no symptoms: consider the left ventricle's adaptation."
+    },
+    "ask": "What will the echocardiogram show about his heart at 70?",
+    "hypotheses": [
+     {
+      "id": "normal",
+      "text": "A normal heart: he has had no symptoms, so there has been no damage",
+      "reconcile": "High blood pressure does its damage silently. The heart has been pumping against an extra 40–60 mmHg with every beat for 25 years, and has changed to cope long before any symptom appears."
+     },
+     {
+      "id": "thick",
+      "text": "A thick-walled left ventricle",
+      "reconcile": "Correct. Like any muscle given more work, the left ventricle has thickened (left ventricular hypertrophy). The thick wall keeps the stress on each fibre normal, but it is stiff, fills poorly and needs more blood itself, which is why his chance of heart failure and atrial fibrillation in the years ahead is several times a normal man's."
+     },
+     {
+      "id": "thin",
+      "text": "A large, thin-walled, baggy ventricle",
+      "reconcile": "That is what a heart looks like after a big heart attack or in dilated cardiomyopathy, or at the very end of untreated hypertension. Pressure overload first makes the wall thicker, not thinner: concentric hypertrophy."
+     },
+     {
+      "id": "small",
+      "text": "A smaller, weaker heart, worn out by the effort",
+      "reconcile": "The heart muscle grows in response to load rather than shrinking. Its pumping fraction usually stays normal for years; it is the filling, not the emptying, that suffers first."
+     }
+    ],
+    "correct": "thick",
+    "watch": [
+     "lvmi70",
+     "sbp70",
+     "hf85"
+    ],
+    "expect": {
+     "lvmi70": "up",
+     "sbp70": "up",
+     "hf85": "up"
+    },
+    "deeper": "By Laplace's law, wall stress is proportional to pressure × radius / wall thickness, so a thicker wall normalises the stress of a raised afterload. Concentric left ventricular hypertrophy (a mass index above 115 g/m² in men) impairs relaxation and coronary flow reserve, raises filling pressure and stretches the left atrium: the substrate for heart failure with preserved ejection fraction and for atrial fibrillation. It regresses over one to two years of good pressure control, which the page shows when treatment starts.",
+    "sources": [
+     "lang2015",
+     "guyton14",
+     "esh2023"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "htn-late",
+    "scenario": "late",
+    "title": "Better late than never?",
+    "background": [
+     "years",
+     "risk",
+     "compare"
+    ],
+    "setting": {
+     "ms": "The same man, 160 over 100 at 45, finally starts tablets at 70 after a scare. His pressure comes down to normal within months and stays there.",
+     "hs": "A man untreated from 45 with a pressure of 160/100 mmHg starts treatment at 70 and reaches a systolic pressure under 140 mmHg within a few months.",
+     "college": "Twenty-five years of untreated stage 2 hypertension, then effective treatment from 70 to a target under 140 mmHg, sustained to 85.",
+     "phd": "Delayed but effective treatment after 25 years of exposure. Consider which consequences are reversible."
+    },
+    "ask": "What does starting at 70 do for him, compared with a man who never had high blood pressure?",
+    "hypotheses": [
+     {
+      "id": "all",
+      "text": "Everything goes back to normal once the pressure is normal",
+      "reconcile": "Not everything. The pressure falls, and the stroke risk with it, but kidney filters that have scarred do not grow back, and his eGFR at 85 stays well below a man who never had high pressure."
+     },
+     {
+      "id": "mixed",
+      "text": "His stroke risk falls quickly, but his lost kidney function stays lost",
+      "reconcile": "Correct. Stroke follows the pressure of the last year or two, so the risk falls soon after the pressure does. The thickened heart remodels back over a couple of years. But the kidney function lost in 25 years stays lost, and his chance of a stroke by 85 is still above the man who was never hypertensive, because of the years he spent at risk before 70."
+     },
+     {
+      "id": "none",
+      "text": "Nothing: after 25 years the damage is done",
+      "reconcile": "Treatment at any age still helps. The trials in people over 80 (HYVET) showed fewer strokes and deaths within two years. The years of untreated pressure leave a legacy, but the risk from today onwards still falls."
+     },
+     {
+      "id": "kidney",
+      "text": "His kidneys recover, but his stroke risk stays high",
+      "reconcile": "The other way round. The stroke risk responds quickly to a lower pressure; the kidneys' lost filters do not come back."
+     }
+    ],
+    "correct": "mixed",
+    "watch": [
+     "st85",
+     "gfr85",
+     "lvmi85"
+    ],
+    "expect": {
+     "st85": "up",
+     "gfr85": "down"
+    },
+    "deeper": "The trials show stroke and coronary benefit within one to three years of lowering the pressure (Ettehad 2016; HYVET in people over 80), so the events that follow the current pressure respond quickly. Structural changes are slower: left ventricular hypertrophy regresses over one to two years and arterial stiffness only partly. Nephron loss is permanent: the eGFR lost before treatment is not regained, which is the kidney's share of the legacy of untreated years.",
+    "sources": [
+     "ettehad2016",
+     "kdigo2024",
+     "esc2024-htn"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "htn-together",
+    "scenario": "risky",
+    "title": "Three risks in one man",
+    "background": [
+     "years",
+     "risk"
+    ],
+    "setting": {
+     "ms": "A man of 45 has a blood pressure of 150 over 95. He also smokes, and he has type 2 diabetes. None of them bothers him.",
+     "hs": "A 45-year-old man has a pressure of 150/95 mmHg, smokes, and has type 2 diabetes. None is treated.",
+     "college": "A 45-year-old man with untreated stage 1–2 hypertension (150/95 mmHg), current smoking and type 2 diabetes.",
+     "phd": "Three independent risk factors in one man: consider how their effects on the hazards combine."
+    },
+    "ask": "How do his three risks combine?",
+    "hypotheses": [
+     {
+      "id": "worst",
+      "text": "Only the worst one counts: the others add nothing",
+      "reconcile": "Each one adds its own damage. Smoking stiffens the arteries and inflames their lining, diabetes damages the small vessels and the kidneys, and pressure strains everything."
+     },
+     {
+      "id": "add",
+      "text": "They add up: three small risks make one medium risk",
+      "reconcile": "Worse than that. Each risk multiplies the others: a hazard twice as high from smoking and twice from diabetes is four times as high together, before the pressure is counted."
+     },
+     {
+      "id": "multiply",
+      "text": "They multiply: together they are far worse than any one alone",
+      "reconcile": "Correct. Each risk factor multiplies the yearly hazard, so together they compound. His chance of reaching 85 alive and free of a stroke, a heart attack, heart failure and atrial fibrillation is a small fraction of a healthy man's, and his kidneys fail decades earlier, because diabetes and high pressure attack the same filters."
+     }
+    ],
+    "correct": "multiply",
+    "watch": [
+     "free85",
+     "mi85",
+     "gfr85"
+    ],
+    "expect": {
+     "free85": "down",
+     "mi85": "up",
+     "gfr85": "down"
+    },
+    "deeper": "Cardiovascular risk factors act multiplicatively on the hazard, which is why risk scores (SCORE2, Framingham) are built on log-linear models, and why treating the pressure matters most in those at highest absolute risk. Diabetes and hypertension together are the leading causes of kidney failure; albuminuria marks the damage early, and ACE inhibitors or ARBs, SGLT2 inhibitors and stopping smoking all slow it.",
+    "sources": [
+     "esc2024-htn",
+     "kdigo2024",
+     "lewington2002"
+    ],
+    "leadsTo": []
+   }
+  ],
+  "alter": {
+   "title": "Your patient",
+   "healthy": {
+    "ms": "A man of 45 with a normal blood pressure of 120 over 80, who eats an ordinary amount of salt, doesn't smoke and has no diabetes. Change anything and it will appear here with the sections it reaches.",
+    "hs": "The reference man: 120/80 mmHg at 45, 9 g of salt a day, a non-smoker without diabetes, never treated. Any change you make is listed here.",
+    "college": "The reference run is a man with a usual pressure of 120/80 mmHg at 45, 9 g/day of salt, no smoking, no diabetes and no treatment. Once anything is changed, the dashed traces and ▲/▼ readouts compare your man with him.",
+    "phd": "Reference: SBP 120 mmHg at 45, salt 9 g/day, non-smoker, no diabetes, untreated, run yearly (in quarter-year steps) to 85. His own pressure still rises with age to about 146/71 mmHg at 85."
+   },
+   "notes": {
+    "pressure": {
+     "ms": "Starting at {sbp45} over {dbp45} at 45, his pressure climbs to {sbp70} over {dbp70} by 70 if nothing is done about it.",
+     "hs": "Left untreated, a usual pressure of {sbp45}/{dbp45} mmHg at 45 becomes {sbp70}/{dbp70} at 70 as the arteries stiffen: the pulse pressure widens to {pp70} mmHg.",
+     "college": "Untreated, from {sbp45}/{dbp45} mmHg at 45: {sbp70}/{dbp70} at 70 (pulse pressure {pp70} mmHg, pulse wave velocity {pwv70} m/s).",
+     "phd": "Untreated course: SBP {sbp45} at 45 → {sbp70}/{dbp70} at 70; PWV {pwv70} m/s, PP {pp70} mmHg; at 85 {sbp85}/{dbp85}."
+    },
+    "salt": {
+     "ms": "Eating {salt} g of salt a day instead of 9 moves his pressure by {saltdelta} mmHg at 45.",
+     "hs": "At {salt} g of salt a day (9 g is usual) his systolic pressure is {saltdelta} mmHg different at 45; the effect is bigger the higher the pressure.",
+     "college": "{salt} g/day of salt shifts systolic pressure by {saltdelta} mmHg at 45 (He 2013: about 1.2 mmHg per g/day in hypertension, 0.55 in normotension).",
+     "phd": "Salt {salt} g/day: ΔSBP {saltdelta} mmHg at 45, scaled with the untreated pressure."
+    },
+    "smoke": {
+     "ms": "Smoking stiffens his arteries and roughly doubles his chance of a stroke or a heart attack.",
+     "hs": "Smoking adds to arterial stiffness and multiplies the hazard of stroke and heart attack by about 1.8.",
+     "college": "Smoking adds 0.5 m/s to pulse wave velocity and multiplies the stroke and coronary hazards by 1.8, heart failure by 1.4 and non-cardiovascular death by 1.8.",
+     "phd": "Smoking: PWV +0.5 m/s; hazard ratios stroke 1.8, CHD 1.8, HF 1.4, AF 1.3, illustrative of the cohort literature."
+    },
+    "dm": {
+     "ms": "Diabetes damages the same small vessels as high pressure, especially in the kidneys: his kidney function at 85 is {gfr85}.",
+     "hs": "Type 2 diabetes triples the albumin leaking into his urine and speeds the loss of kidney function: {gfr85} mL/min at 85.",
+     "college": "Diabetes multiplies albuminuria threefold, adds 0.5 mL/min a year to the eGFR decline, and multiplies the stroke, coronary and heart-failure hazards by 1.8. eGFR at 85: {gfr85}.",
+     "phd": "Diabetes: ACR ×3, eGFR −0.5 mL/min/yr, hazard ratios 1.8 (stroke, CHD, HF) and 1.3 (AF). eGFR at 85: {gfr85}."
+    },
+    "treat": {
+     "ms": "Treatment from {start} brings his pressure under {target}. He needs {drugs70} at 70.",
+     "hs": "From age {start}, drugs are added one at a time until his systolic pressure is under {target} mmHg: {drugs70} at 70 and {drugs85} at 85.",
+     "college": "Treatment from {start} to a systolic target under {target} mmHg: {drugs70} at 70 and {drugs85} at 85, each standard-dose drug lowering systolic pressure by about 10 mmHg.",
+     "phd": "Titrated from {start} to SBP < {target}: {drugs70} at 70, {drugs85} at 85 (about 10 mmHg each, scaled with the untreated pressure, after Law 2009; four at most)."
+    },
+    "resistant": {
+     "ms": "Even four tablets aren't enough to reach the target by {resage}: his pressure is resistant.",
+     "hs": "By {resage}, four drugs no longer bring the pressure under {target} mmHg: resistant hypertension, which calls for a search for a cause such as too much aldosterone.",
+     "college": "Resistant hypertension from {resage}: above target on four drugs. Primary aldosteronism, sleep apnoea, poor adherence and salt intake are the usual reasons to look for.",
+     "phd": "Target not met on four drugs from {resage}: resistant hypertension (ESC 2024: uncontrolled on three including a diuretic). Spironolactone is the usual fourth drug."
+    },
+    "heart": {
+     "ms": "His heart wall has thickened to {lvmi70} at 70 (normal is under 115): {lvh70}.",
+     "hs": "Left ventricular mass index {lvmi70} g/m² at 70 and {lvmi85} at 85, against a limit of 115 g/m² for men: {lvh70}.",
+     "college": "LV mass index {lvmi70} g/m² at 70, {lvmi85} at 85 (hypertrophy above 115 g/m² in men): {lvh70}. Heart failure by 85: {hf85}%; atrial fibrillation: {af85}%.",
+     "phd": "LVMI {lvmi70} → {lvmi85} g/m² (two-year memory of SBP); HF {hf85}%, AF {af85}% by 85."
+    },
+    "kidney": {
+     "ms": "His kidneys filter {gfr85} at 85 (a healthy man of 85 filters about {gfr85ref}), and albumin is leaking into his urine.",
+     "hs": "eGFR {gfr70} at 70 and {gfr85} at 85 (reference {gfr85ref}); urine albumin-to-creatinine ratio {acr70} mg/mmol at 70.",
+     "college": "eGFR {gfr70} → {gfr85} mL/min/1.73 m² (reference {gfr85ref} at 85); ACR {acr70} mg/mmol at 70 (≥3 is albuminuria).",
+     "phd": "eGFR {gfr70} at 70, {gfr85} at 85 (reference {gfr85ref}); ACR {acr70} mg/mmol at 70. Lost nephrons are not regained."
+    },
+    "events": {
+     "ms": "By 85 his chance of a stroke is {st85}% and of a heart attack {mi85}%. His chance of reaching 85 alive and free of all four is {free85}% (a healthy man's: {free85ref}%).",
+     "hs": "By 85: stroke {st85}%, heart attack {mi85}%, heart failure {hf85}%, atrial fibrillation {af85}%. Alive and free of all four: {free85}% (reference {free85ref}%).",
+     "college": "Cumulative incidence by 85, with death as a competing risk: stroke {st85}%, myocardial infarction {mi85}%, heart failure {hf85}%, atrial fibrillation {af85}%; event-free survival {free85}% (reference {free85ref}%).",
+     "phd": "By 85: stroke {st85}%, MI {mi85}%, HF {hf85}%, AF {af85}%; event-free survival {free85}% vs {free85ref}%."
+    },
+    "plans": {
+     "ms": "The four plans below all start from this man: {sbp45} over {dbp45} at 45.",
+     "hs": "Each plan below starts from the man you set: {sbp45}/{dbp45} mmHg at 45, with the same salt, smoking and diabetes.",
+     "college": "The four plans share your man's pressure, salt, smoking and diabetes and differ only in the start and target of treatment.",
+     "phd": "Plans share all settings except start age and target."
+    }
+   },
+   "scenarios": [
+    {
+     "id": "untreated",
+     "starter": true,
+     "group": "Untreated",
+     "name": "160/100 at 45, never treated",
+     "params": {
+      "sbp": 160
+     },
+     "carry": [
+      {
+       "page": "heart",
+       "scenario": "htn",
+       "ms": "the heart pumping against high pressure",
+       "college": "the pressure–volume loop with a raised afterload"
+      },
+      {
+       "page": "blood",
+       "scenario": "htn",
+       "ms": "an older person's high pressure",
+       "college": "stiff arteries and the pulse pressure"
+      }
+     ],
+     "ms": "A man whose blood pressure is 160 over 100 at 45 and who never takes treatment, because he feels fine. Watch his heart thicken, his kidneys slow down and his risks climb.",
+     "hs": "Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about twice as fast as with age alone.",
+     "college": "Stage 2 hypertension (160/100 mmHg at 45), untreated: progressive stiffening and isolated systolic hypertension later, left ventricular hypertrophy from the start, albuminuria and a falling eGFR, and several times the risk of each event.",
+     "phd": "SBP 160 at 45, untreated: the cascade without intervention, the reference for the other plans."
+    },
+    {
+     "id": "early",
+     "starter": true,
+     "group": "Treated",
+     "name": "Treated from 50",
+     "params": {
+      "sbp": 160,
+      "start": 50
+     },
+     "ms": "The same man starts tablets at 50. His pressure comes down to under 140, his heart wall thins back towards normal, and his risks fall most of the way to a healthy man's.",
+     "hs": "Treatment from 50 to a systolic pressure under 140 mmHg, with three to four drugs as he ages: hypertrophy regresses, the eGFR decline slows and most of the excess risk is gone.",
+     "college": "Stage 2 hypertension treated from 50 to under 140 mmHg: hypertrophy regresses within two years, albuminuria falls, and the excess event risk is largely removed. Five years of untreated pressure leave a small legacy in the kidney.",
+     "phd": "Treatment from 50 to SBP < 140, titrated: the gap between this and a normotensive man is the legacy of five untreated years and the residual risk of treated pressure."
+    },
+    {
+     "id": "late",
+     "group": "Treated",
+     "name": "Treated from 70",
+     "params": {
+      "sbp": 160,
+      "start": 70
+     },
+     "carry": [
+      {
+       "page": "kidneys",
+       "scenario": "ckd",
+       "ms": "kidneys that have lost filters",
+       "college": "chronic kidney disease: a lower filtration coefficient"
+      }
+     ],
+     "ms": "The same man waits until 70 to start treatment. His pressure comes down just as well, but some of the damage has already been done.",
+     "hs": "Treatment from 70: the pressure is controlled and the stroke risk falls within a couple of years, but 25 years of lost kidney function do not come back.",
+     "college": "Treatment from 70 after 25 untreated years: stroke and coronary hazards fall with the pressure, hypertrophy regresses over years, but the eGFR lost is permanent and the cumulative risk carries the untreated years.",
+     "phd": "Delayed treatment: the legacy effect of untreated exposure, in this model carried by the irreversible eGFR loss and the lagged structural memories."
+    },
+    {
+     "id": "intensive",
+     "group": "Treated",
+     "name": "Treated from 50, under 130",
+     "params": {
+      "sbp": 160,
+      "start": 50,
+      "target": 130
+     },
+     "ms": "Treatment from 50 again, but aiming lower: under 130. It takes more tablets, and it saves a little more.",
+     "hs": "A lower target, under 130 mmHg systolic, as in the SPRINT trial: more drugs, a little less risk of each event.",
+     "college": "Intensive treatment to under 130 mmHg from 50 (SPRINT, ESC 2024 target of 120–129 mmHg where tolerated): fewer events than the standard target, with more drugs and more side effects such as falls in pressure on standing and a first dip in eGFR.",
+     "phd": "Target SBP < 130: the marginal benefit over < 140 at the cost of more drugs, which the model counts; the haemodynamic eGFR dip and adverse events are not modelled."
+    },
+    {
+     "id": "salt",
+     "starter": true,
+     "group": "Treated",
+     "name": "150/95, salt cut to 5 g",
+     "params": {
+      "sbp": 150,
+      "salt": 5
+     },
+     "ms": "A man with a pressure of 150 over 95 who cuts his salt from the usual 9 g a day to 5 g. His pressure falls a few points, about as much as half a tablet, and stays lower for life.",
+     "hs": "Stage 1 hypertension and a salt intake cut from 9 to 5 g a day: systolic pressure about 5 mmHg lower, for life, without a drug.",
+     "college": "A 4 g/day cut in salt in stage 1 hypertension lowers systolic pressure by about 5 mmHg (He 2013): worth roughly a 15% fall in stroke risk if sustained, though not enough alone to reach target.",
+     "phd": "Salt 5 g/day at SBP 150: the He 2013 dose–response applied for life, without drugs."
+    },
+    {
+     "id": "risky",
+     "group": "Untreated",
+     "name": "150/95, a smoker with diabetes",
+     "params": {
+      "sbp": 150,
+      "smoke": 1,
+      "dm": 1
+     },
+     "carry": [
+      {
+       "page": "kidneys",
+       "scenario": "ckd",
+       "ms": "kidneys that have lost filters",
+       "college": "chronic kidney disease: a lower filtration coefficient"
+      },
+      {
+       "page": "brain",
+       "scenario": "mca",
+       "ms": "a stroke in the left side of the brain",
+       "college": "a left middle cerebral artery stroke"
+      }
+     ],
+     "ms": "A man with a pressure of 150 over 95 who also smokes and has type 2 diabetes. The three risks multiply each other.",
+     "hs": "Hypertension, smoking and diabetes together, all untreated: the hazards multiply, the kidneys fail decades early and few such men reach 85 free of an event.",
+     "college": "Untreated hypertension with smoking and type 2 diabetes: multiplicative hazards, albuminuria from the start and a steep eGFR decline. The setting in which treating the pressure prevents the most events.",
+     "phd": "Three multiplicative risk factors: the absolute risk, and hence the absolute benefit of treatment, is highest here."
+    }
+   ]
+  }
+ },
+ "organ-glossary": {
+  "hypertension": {
+   "def": "High blood pressure: a usual pressure of 140/90 mmHg or more, measured again and again. It causes no symptoms for years.",
+   "match": [
+    "hypertension",
+    "hypertensive",
+    "high blood pressure"
+   ]
+  },
+  "systolic pressure": {
+   "def": "The top number: the peak pressure in the arteries when the heart squeezes.",
+   "match": [
+    "systolic pressure",
+    "systolic"
+   ]
+  },
+  "diastolic pressure": {
+   "def": "The bottom number: the lowest pressure in the arteries, just before the next beat.",
+   "match": [
+    "diastolic pressure",
+    "diastolic"
+   ]
+  },
+  "pulse pressure": {
+   "def": "Systolic minus diastolic pressure. It widens as the big arteries stiffen with age.",
+   "match": [
+    "pulse pressure"
+   ]
+  },
+  "pulse wave velocity": {
+   "def": "How fast the pressure wave of each beat runs along the aorta, measured from the neck to the groin. The stiffer the artery, the faster: about 7 m/s at 45, over 10 m/s in old age.",
+   "match": [
+    "pulse wave velocity",
+    "PWV"
+   ]
+  },
+  "arterial stiffness": {
+   "def": "Loss of the big arteries' stretch, as elastic fibres fray and collagen replaces them. It raises the systolic and lowers the diastolic pressure.",
+   "match": [
+    "arterial stiffness",
+    "stiffening",
+    "stiffen",
+    "stiffens",
+    "stiffer"
+   ]
+  },
+  "isolated systolic hypertension": {
+   "def": "A high systolic pressure with a normal or low diastolic one: the usual kind of high blood pressure after about 60, from stiff arteries.",
+   "match": [
+    "isolated systolic hypertension"
+   ]
+  },
+  "left ventricular hypertrophy": {
+   "def": "A thickened wall of the heart's main pumping chamber, from pumping against a high pressure. Above a mass index of 115 g/m² in men and 95 in women.",
+   "match": [
+    "left ventricular hypertrophy",
+    "hypertrophy",
+    "LVH"
+   ]
+  },
+  "heart failure with preserved ejection fraction": {
+   "def": "Heart failure in which the ventricle empties normally but is too stiff to fill well, so the pressure behind it rises. High blood pressure is its commonest cause.",
+   "match": [
+    "heart failure with preserved ejection fraction",
+    "HFpEF"
+   ]
+  },
+  "atrial fibrillation": {
+   "def": "A fast, irregular rhythm that starts in the upper chambers, often when the left atrium is stretched. It can throw clots to the brain.",
+   "match": [
+    "atrial fibrillation"
+   ]
+  },
+  "albuminuria": {
+   "def": "Albumin, a blood protein, leaking into the urine: an early sign of damage to the kidneys' filters and to small vessels everywhere. A urine albumin-to-creatinine ratio of 3 mg/mmol or more.",
+   "match": [
+    "albuminuria",
+    "albumin-to-creatinine ratio",
+    "ACR"
+   ]
+  },
+  "eGFR": {
+   "def": "Estimated glomerular filtration rate: how much blood the kidneys filter a minute, worked out from a blood test. About 95 mL/min at 45, falling with age; under 60 is chronic kidney disease.",
+   "match": [
+    "eGFR",
+    "filtration rate"
+   ]
+  },
+  "nephrosclerosis": {
+   "def": "Scarring of the kidney's small arteries and filters from years of high pressure.",
+   "match": [
+    "nephrosclerosis"
+   ]
+  },
+  "resistant hypertension": {
+   "def": "A pressure above target despite three or four drugs at good doses, one of them a diuretic.",
+   "match": [
+    "resistant hypertension",
+    "resistant"
+   ]
+  },
+  "pressure natriuresis": {
+   "def": "The kidneys' way of setting the long-term pressure: a higher pressure makes them pass more salt and water, which brings the pressure back down.",
+   "match": [
+    "pressure natriuresis"
+   ]
+  },
+  "legacy effect": {
+   "def": "The lasting effect of years of untreated (or treated) risk, which carries on after the risk itself has changed.",
+   "match": [
+    "legacy effect",
+    "legacy"
+   ]
+  }
+ }
+}

@@ -1,0 +1,2541 @@
+{
+ "organ-meta": {
+  "id": "gut",
+  "name": "The stomach & gut",
+  "mainTopic": "gut",
+  "kicker": "Organ deep dive",
+  "blurb": "About five metres of muscular tube that grinds your food, dissolves it in acid and enzymes, soaks it up through a surface the size of a small flat, and tells your brain when you’ve had enough. Follow a meal from stomach to colon, watch the muscle’s pacemakers at work, turn the acid up and down, and meet the trillions of microbes that live at the far end.",
+  "stats": [
+   {
+    "id": "vol",
+    "label": "Stomach contents",
+    "unit": "mL"
+   },
+   {
+    "id": "ph",
+    "label": "Stomach pH",
+    "unit": ""
+   },
+   {
+    "id": "acid",
+    "label": "Acid output",
+    "unit": "mmol/h"
+   },
+   {
+    "id": "t50",
+    "label": "Meal half emptied",
+    "unit": "min"
+   },
+   {
+    "id": "full",
+    "label": "Fullness",
+    "unit": "/10"
+   },
+   {
+    "id": "stool",
+    "label": "Stool water",
+    "unit": "mL/day"
+   }
+  ],
+  "see": [
+   {
+    "href": "heart.html",
+    "label": "The heart"
+   },
+   {
+    "href": "lungs.html",
+    "label": "The lungs"
+   },
+   {
+    "href": "brain.html",
+    "label": "The brain"
+   },
+   {
+    "href": "kidneys.html",
+    "label": "The kidneys"
+   },
+   {
+    "href": "liver.html",
+    "label": "The liver"
+   },
+   {
+    "href": "pancreas.html",
+    "label": "The pancreas"
+   },
+   {
+    "href": "bones.html",
+    "label": "The bones"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "throat.html",
+    "label": "The throat"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "You’re asleep and your stomach is empty. Every hour and a half or so, a strong wave of squeezing sweeps along your gut like a cleaning crew. Trillions of bacteria in your large intestine keep eating the fibre from yesterday’s food.",
+    "hs": "Overnight the stomach is empty and the gut runs its fasting ‘housekeeper’ pattern, the migrating motor complex: a burst of strong contractions sweeps from the stomach to the end of the small intestine every 90–120 minutes. The colon is quietest at night, and its microbes ferment fibre into short-chain fatty acids.",
+    "college": "Fasting motility cycles through the MMC (phase I quiescence, phase II irregular contractions, phase III a 5–10 minute band of maximal contractions migrating aborally), timed by motilin and ghrelin. Basal acid output is at its highest around midnight. Colonic motor activity is suppressed in sleep and surges on waking.",
+    "phd": "The nocturnal acid peak reflects circadian vagal tone; it is why H₂ blockers were given at bedtime. Phase III of the MMC is motilin-driven in the stomach (erythromycin is a motilin agonist) and largely enteric in the small bowel; its absence predisposes to small-intestinal bacterial overgrowth."
+   },
+   "rest": {
+    "ms": "Between meals your stomach is small and folded, and your small intestine is busy soaking up the last of your breakfast. Your large intestine slowly takes water out of what is left.",
+    "hs": "A few hours after a meal the stomach has mostly emptied. The small intestine absorbs the last nutrients, and the colon absorbs water and salt from the leftovers. Acid secretion falls back to a low basal rate and the stomach pH drops to about 2.",
+    "college": "Late postprandially the stomach has emptied its solids and returns to fasting motility; the small intestine continues to absorb at its brush border, and the colon salvages about 1.4 L of water a day by Na⁺ absorption through ENaC and SCFA-coupled transport. Basal acid output is 1–5 mmol/h.",
+    "phd": "The switch from fed to fasting motility occurs once nutrient feedback from the duodenum ends; until then CCK, GLP-1 and PYY maintain the fed pattern and slow gastric emptying (the ileal brake). The colonic epithelium gets about 70% of its energy from luminal butyrate."
+   },
+   "meal": {
+    "ms": "You’re eating! Even before the first bite, the smell of food tells your stomach to make acid. Your stomach stretches to hold the meal, churns it into a thick soup, and squirts a little at a time into your small intestine.",
+    "hs": "Eating triggers three phases of acid secretion: cephalic (the sight, smell and taste of food, through the vagus nerve), gastric (stretch and protein in the stomach, through gastrin) and intestinal (food reaching the duodenum, which mostly slows things down). The stomach relaxes to hold the meal, grinds it, and releases chyme a little at a time.",
+    "college": "The cephalic phase gives ~30% of meal-stimulated acid, the gastric phase ~60% and the intestinal phase ~10%. Receptive relaxation and accommodation let the fundus hold a litre with little rise in pressure. Antral peristalsis at 3/min against a nearly closed pylorus grinds solids to <2 mm before they can leave. The gastrocolic reflex wakes the colon.",
+    "phd": "Accommodation is a vagovagal reflex mediated by nitrergic and VIPergic inhibitory motor neurons; its loss (functional dyspepsia, fundoplication, vagotomy) causes early satiety. Gastric emptying of nutrients is regulated to deliver about 2–4 kcal/min to the duodenum, through duodenal osmoreceptors and nutrient sensors acting via CCK, GLP-1 and vagal afferents."
+   },
+   "exercise": {
+    "ms": "When you run, your body sends blood to your muscles and away from your gut. Digestion slows right down, which is why running after a big meal can give you a stitch or a sore tummy.",
+    "hs": "In hard exercise, blood flow to the gut can fall by more than half and the sympathetic nervous system slows digestion. Food stays longer in the stomach. Light exercise, like a walk after a meal, can actually help, but a fast run on a full stomach often feels bad.",
+    "college": "Splanchnic blood flow falls roughly in proportion to exercise intensity, by up to 80% near VO₂max, through sympathetic vasoconstriction. Gastric emptying is maintained up to about 70% VO₂max and slows above it; small-intestinal absorption falls with the reduced perfusion.",
+    "phd": "Prolonged splanchnic hypoperfusion injures the epithelium (rising I-FABP, endotoxin translocation), the ‘exercise-induced gastrointestinal syndrome’. Gut training with repeated carbohydrate intake can upregulate SGLT1; adding fructose (GLUT5) raises total carbohydrate oxidation above the ~60 g/h ceiling of glucose alone."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "A tube five metres long, folded into your belly",
+    "intro": {
+     "ms": "Your digestive tract is one long tube from your mouth to your bottom. Food goes down the oesophagus into the stomach, through about 3 metres of small intestine, then the large intestine (colon) and out. The dots show your last meal moving through it. Tap any part to learn about it.",
+     "hs": "The tract runs from the oesophagus through the stomach (fundus, body, antrum and pylorus), the small intestine (duodenum, jejunum and ileum) and the large intestine (caecum and appendix, colon and rectum). The liver, gallbladder and pancreas pour their juices into the duodenum. The dots are your latest meal, moving at the real pace of digestion in time-lapse.",
+     "college": "From the oesophagus to the anal canal the tract has the same four-layered wall, specialised along its length: a stratified squamous oesophagus, an acid-secreting stomach, a small intestine whose folds, villi and microvilli give ~30 m² of absorptive surface, and a colon that salvages water and hosts the microbiota. The meal’s position comes from the gastric-emptying and transit model below.",
+     "phd": "The foregut (to the ampulla), midgut (to two-thirds along the transverse colon) and hindgut have separate arterial supplies (coeliac, superior and inferior mesenteric) and autonomic innervation, which shapes referred pain and ischaemic territories. The model distributes the meal between stomach, three small-intestinal stages and the colon minute by minute."
+    },
+    "hint": {
+     "ms": "Tap a part of the gut, or of the close-up, to find out what it does."
+    },
+    "zoomCap": {
+     "ms": "Switch between the three close-ups. The villus changes if you give the gut coeliac disease or cholera in the digestion section.",
+     "hs": "These are views a few millimetres or less across. The villus responds to the changes you make: coeliac disease flattens it, cholera makes its crypts pour out salt and water.",
+     "college": "Scale: the wall section spans about 3 mm, the gastric gland about 0.5 mm, the villus about 1 mm. Villous height and crypt depth follow the coeliac slider (Marsh grade), and crypt Cl⁻ secretion follows the cholera toxin switch."
+    }
+   },
+   "motility": {
+    "nav": "Motility",
+    "kicker": "How it works",
+    "title": "Motility: the muscle that mixes and moves",
+    "intro": {
+     "ms": "The gut wall is made of muscle that squeezes in waves, pushing food along like toothpaste in a tube. Special pacemaker cells set the rhythm, and the gut’s own nerves decide how hard each squeeze is.",
+     "hs": "Pacemaker cells (the interstitial cells of Cajal) make the smooth muscle’s voltage rise and fall in slow waves, about 3 a minute in the stomach and 12 in the duodenum. A wave only makes a strong contraction if nerves and hormones push it over the threshold for spikes. Different patterns either push food along (peristalsis) or mix it (segmentation).",
+     "college": "Slow waves are generated by ICC through ANO1 Ca²⁺-activated Cl⁻ channels and spread electrotonically into the smooth muscle. Action potentials (L-type Ca²⁺ spikes) fire on the plateau when excitatory input (ACh, substance P) lowers the threshold or raises the plateau, so the slow-wave frequency sets the maximum contraction rate. Gastric emptying is then limited by the duodenum’s feedback.",
+     "phd": "Peristalsis is a polarised enteric reflex (ascending excitation through cholinergic neurons, descending inhibition through NO and VIP), coordinated with the ICC slow-wave gradient that sets a frequency gradient along the small bowel. The trace below runs in real time; the meal clock runs as a time-lapse (one second is two minutes)."
+    },
+    "swCap": {
+     "ms": "This trace runs in real time. Each bump is a slow wave; the spikes on top make the muscle squeeze.",
+     "hs": "Each slow wave is a chance to contract. Spikes appear only when the wave crosses the threshold, which drops when nerves excite the muscle after a meal and rises in a run or with an opioid.",
+     "college": "The stomach’s plateau itself gives a weak contraction; spikes on top strengthen it. Lowering ICC health shrinks and scrambles the slow waves (gastric dysrhythmia), as in diabetic gastroparesis."
+    }
+   },
+   "digest": {
+    "nav": "Digestion",
+    "kicker": "How it works",
+    "title": "Secretion and digestion: acid, enzymes and a huge surface",
+    "intro": {
+     "ms": "Your stomach makes acid strong enough to dissolve metal, and a coat of slime to stop it digesting itself. In the small intestine, juices from the pancreas and liver break food into tiny pieces, and the cells of the lining pull them into the blood.",
+     "hs": "Parietal cells pump hydrogen ions into the stomach using the proton pump, driven by three messengers: acetylcholine from nerves, the hormone gastrin and histamine. In the small intestine, enzymes from the pancreas and the brush border break food into sugars, amino acids and fats, which transporters carry into the cells. About 9 litres of fluid enter the gut each day, and almost all of it is taken back.",
+     "college": "The H⁺/K⁺-ATPase builds a million-fold H⁺ gradient (pH 0.8 in the canaliculus vs 7.2 in the cell), with apical K⁺ and Cl⁻ channels and basolateral Cl⁻/HCO₃⁻ exchange (the alkaline tide). ACh (M3), gastrin (CCK2) and histamine (H2) act synergistically, and somatostatin brakes them. Absorption is mostly Na⁺-coupled: SGLT1 for glucose and galactose, Na⁺-dependent amino acid carriers, and NHE3 for NaCl.",
+     "phd": "Potentiation between the Ca²⁺ pathways (M3, CCK2) and the cAMP pathway (H2) explains why blocking histamine alone reduces responses to gastrin and ACh. Cholera toxin ADP-ribosylates Gsα, locking cAMP high: CFTR secretes Cl⁻ from the crypts while NHE3 is inhibited, but SGLT1 still works, which is the basis of oral rehydration solution."
+    },
+    "ulcerNote": {
+     "ms": "An ulcer is a sore where acid has eaten through the stomach’s protective slime. Germs called H. pylori and painkillers like ibuprofen are the usual causes.",
+     "hs": "The lining is protected by mucus, bicarbonate, a good blood supply and prostaglandins. H. pylori and NSAIDs (aspirin, ibuprofen) weaken these defences, and an ulcer forms where acid wins. Proton-pump inhibitors let ulcers heal; antibiotics cure H. pylori.",
+     "college": "Antral H. pylori suppresses D cells, so gastrin and acid rise and duodenal ulcers follow; NSAIDs block COX-1, cutting prostaglandin-driven mucus, bicarbonate and blood flow, so gastric ulcers form. The gauge compares acid load (from the model) with defence; the dashed mark is a healthy stomach.",
+     "phd": "H. pylori urease buffers its microenvironment with ammonia; CagA⁺ strains cause more inflammation, more gastrin and more ulceration, and corpus-predominant gastritis instead lowers acid and raises cancer risk. Ulcer healing with PPIs depends on keeping intragastric pH above about 3 for most of the day."
+    }
+   },
+   "axis": {
+    "nav": "Gut–brain & microbes",
+    "kicker": "How it works",
+    "title": "The gut–brain axis and the microbes that live with you",
+    "intro": {
+     "ms": "Your gut tells your brain when you are hungry and when you are full, using hormones and a big nerve called the vagus. Your large intestine is also home to trillions of bacteria that eat the fibre you can’t digest and make useful chemicals for you.",
+     "hs": "Cells in the gut lining release hormones: ghrelin from the empty stomach makes you hungry, while CCK, GLP-1 and PYY released by food make you feel full. The vagus nerve carries stretch and hormone signals to the brainstem and hypothalamus. In the colon, about 38 trillion bacteria ferment fibre into short-chain fatty acids that feed the cells of the colon.",
+     "college": "Enteroendocrine cells (about 1% of the epithelium) sense nutrients and release peptides that act locally on vagal afferent terminals and in the circulation. Vagal afferents end in the nucleus of the solitary tract, which projects to the hypothalamus (arcuate nucleus, POMC and AgRP neurons). Microbial fermentation produces a few hundred mmol (about 300–600) of short-chain fatty acids a day, depending on fibre intake, mostly acetate, propionate and butyrate.",
+     "phd": "Some enteroendocrine cells synapse directly on vagal afferents (‘neuropods’, Kaelberer et al. 2018), signalling within milliseconds by glutamate. SCFAs act on FFAR2/3 receptors on L cells to release GLP-1 and PYY, and butyrate is a histone deacetylase inhibitor that promotes regulatory T cells, tying diet to immune tone."
+    },
+    "satNote": {
+     "ms": "When you start eating, your stomach stretches and your gut releases ‘I’m full’ hormones. It takes about 20 minutes for these messages to build up, which is why eating slowly helps you notice when you’re full.",
+     "hs": "Fullness builds from stomach stretch (fast, through the vagus), CCK from the duodenum (within minutes) and GLP-1 and PYY from the end of the small intestine (later, and longer lasting). Ghrelin, the hunger hormone, falls after a meal and rises again as the next one approaches.",
+     "college": "Satiation (ending a meal) relies mostly on gastric distension and CCK; satiety (delaying the next) on GLP-1, PYY and the ileal brake. GLP-1 receptor agonists act on the area postrema and hypothalamus and slow gastric emptying, which is why nausea is their commonest side effect.",
+     "phd": "Pharmacological GLP-1 agonism (semaglutide) reaches concentrations orders of magnitude above postprandial GLP-1 and acts on brainstem and hypothalamic receptors; tachyphylaxis of its gastric-emptying effect develops over weeks while weight loss persists. Bariatric surgery raises postprandial GLP-1 and PYY several-fold by delivering nutrients to the distal gut sooner."
+    },
+    "microbeCap": {
+     "ms": "Each dot is a kind of bacterium. Feed them more fibre and the useful fibre-eaters grow. Antibiotics wipe many of them out.",
+     "hs": "The coloured bar shows the community now; the thin bar under it is a healthy community on 25 g of fibre a day. Fibre feeds butyrate makers and bifidobacteria; with too little, mucus-eating bacteria thin the gut’s protective mucus.",
+     "college": "Group shares are a simplified, phylum-to-genus picture of the faecal microbiota. Fibre deprivation shifts the community towards mucin degraders (Desai et al. 2016); broad-spectrum antibiotics cut diversity and SCFA production and open a niche for C. difficile."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "Through the lens of every body system",
+    "intro": {
+     "ms": "Your gut works with every other system in your body. Here’s how.",
+     "hs": "The gut feeds every other system, but it also depends on them: blood to carry away what it absorbs, nerves and hormones to run it, and immune cells to guard its huge surface.",
+     "college": "The gut is the body’s largest endocrine organ, holds most of its immune cells and has more neurons than the spinal cord. Each card shows how it works with one system.",
+     "phd": "System-level interactions, from the enterohepatic circulation and the incretin axis to gut-associated lymphoid tissue and the microbiota–immune dialogue."
+    }
+   }
+  },
+  "zoom": {
+   "wall": {
+    "name": "The wall",
+    "title": "The four layers of the gut wall",
+    "ms": "The wall of your gut has four layers. The inside lining (mucosa) touches the food. Under it is a cushion with blood vessels (submucosa). Then come two layers of muscle that squeeze, and a slippery outer coat (serosa).",
+    "hs": "The mucosa absorbs and secretes, the submucosa carries blood vessels and a nerve network (Meissner’s plexus), and the muscularis has an inner circular and an outer longitudinal layer with another nerve network between them (Auerbach’s plexus). The serosa covers the outside.",
+    "college": "The submucosal plexus mainly controls secretion and blood flow; the myenteric plexus controls motility. Networks of ICC sit within and between the muscle layers and pace the slow waves. Together the plexuses form the enteric nervous system, with about 500 million neurons.",
+    "phd": "ICC-MY (myenteric) are the dominant pacemakers; ICC-IM (intramuscular) transduce enteric neural input and stretch. PDGFRα⁺ fibroblast-like cells mediate purinergic inhibition. Loss of ICC is a hallmark of diabetic gastroparesis, and absent ganglia in the distal colon cause Hirschsprung disease."
+   },
+   "gland": {
+    "name": "Gastric gland",
+    "title": "A gastric gland: the stomach’s acid factory",
+    "ms": "The stomach lining is full of tiny pits. Down in each pit are cells that make acid, cells that make a digesting enzyme, and cells that make protective slime.",
+    "hs": "Each gastric pit leads into glands lined with different cells: mucous cells (protective mucus), parietal cells (acid and intrinsic factor), chief cells (pepsinogen), and hormone cells: G cells (gastrin, in the antrum), D cells (somatostatin) and ECL cells (histamine).",
+    "college": "Oxyntic glands of the body and fundus contain parietal, chief, ECL and D cells; antral (pyloric) glands contain G and D cells. Gastrin reaches ECL and parietal cells through the blood; histamine and somatostatin act as paracrine signals within the gland.",
+    "phd": "Parietal cells transform on stimulation: tubulovesicles carrying H⁺/K⁺-ATPase fuse with the apical canalicular membrane, expanding its area up to tenfold. Chronic hypergastrinaemia (PPIs, atrophic gastritis, gastrinoma) causes ECL-cell hyperplasia."
+   },
+   "villus": {
+    "name": "Villus",
+    "title": "A villus and its crypt",
+    "ms": "The small intestine is lined with millions of tiny finger-like bumps called villi. They make a huge surface for soaking up food. New cells are made in pits at the bottom and slide up to the tip.",
+    "hs": "Each villus is about 1 mm tall, covered in enterocytes with a brush border of microvilli, and has blood capillaries and a lymph vessel (the lacteal) inside. Crypts at the base hold stem cells that renew the whole lining every 3–5 days, Paneth cells that make antimicrobial proteins, and hormone cells.",
+    "college": "Enterocytes migrate from the crypt to the villus tip over 3–5 days and are shed. Crypt cells secrete Cl⁻ (through CFTR) and water; villus cells absorb. In coeliac disease, gluten-driven T-cell injury flattens the villi and lengthens the crypts, shrinking the absorptive surface.",
+    "phd": "Lgr5⁺ crypt-base columnar stem cells, interspersed with Paneth cells that supply Wnt and EGF, divide daily (Barker et al. 2007). Marsh grading: 1, intraepithelial lymphocytosis; 2, crypt hyperplasia; 3a–c, partial to total villous atrophy."
+   }
+  },
+  "meals": {
+   "water": {
+    "name": "Water",
+    "short": "Water",
+    "ms": "Half a litre of water: no food at all.",
+    "college": "500 mL, 0 kcal. Empties exponentially with a half-time of about 12 minutes."
+   },
+   "milk": {
+    "name": "A glass of milk",
+    "short": "Milk",
+    "ms": "Half a litre of milk, with its sugar, lactose.",
+    "college": "500 mL whole milk: ~330 kcal, 24 g lactose, about half the energy as fat."
+   },
+   "toast": {
+    "name": "Toast and jam",
+    "short": "Toast",
+    "ms": "A starchy breakfast with very little fat.",
+    "college": "~450 kcal, 73% carbohydrate, 15% fat. A short lag, then fast emptying."
+   },
+   "mixed": {
+    "name": "A mixed meal",
+    "short": "Mixed",
+    "ms": "A typical lunch: some starch, some protein, some fat.",
+    "college": "~700 kcal: 45% carbohydrate, 20% protein, 35% fat."
+   },
+   "fryup": {
+    "name": "A fry-up",
+    "short": "Fry-up",
+    "ms": "A big, greasy meal that sits in your stomach.",
+    "college": "~950 kcal, 58% fat. Fat in the duodenum releases CCK and slows emptying."
+   }
+  },
+  "sites": {
+   "stomach": {
+    "name": "Stomach",
+    "short": "Stomach"
+   },
+   "duodenum": {
+    "name": "Duodenum",
+    "short": "Duod."
+   },
+   "ileum": {
+    "name": "Ileum",
+    "short": "Ileum"
+   },
+   "colon": {
+    "name": "Colon",
+    "short": "Colon"
+   }
+  },
+  "patterns": {
+   "antral": {
+    "name": "Grinding in the antrum",
+    "ms": "The bottom of the stomach squeezes in waves towards the exit. The exit is nearly shut, so most of the food is squirted back and mashed up again. Only a little, finely ground, gets through.",
+    "hs": "Antral waves at 3 a minute push chyme towards the pylorus, which closes as each wave arrives. Most of it is thrown back (retropulsion), grinding solids until the pieces are small enough to pass, under 2 mm.",
+    "college": "The terminal antral contraction closes the pylorus ahead of each peristaltic wave, so retropulsion through the narrowing ring triturates solids. Liquids and small particles are sieved through between contractions.",
+    "phd": "Antropyloroduodenal coordination is set by ICC and enteric reflexes; duodenal nutrient feedback raises isolated pyloric pressure waves (CCK, GLP-1) to slow emptying."
+   },
+   "segment": {
+    "name": "Segmentation: mixing",
+    "ms": "After a meal, the small intestine squeezes in rings here and there, then in between, again and again. This mixes the food with digestive juices and presses it against the lining, without pushing it along much.",
+    "hs": "In the fed state the small intestine contracts in rings that alternate position with each slow wave. Contents are pushed both ways, so they mix and touch the absorbing surface, with only slow net movement.",
+    "college": "Segmentation is a fed-state pattern of non-propagating circular contractions phase-locked to slow waves. Net aboral flow comes from the frequency gradient (duodenum faster than ileum) and short peristaltic runs.",
+    "phd": "Segmentation can be evoked by luminal nutrients (fatty acids) in the absence of slow-wave gradients, through enteric circuits; it maximises contact time at the unstirred layer."
+   },
+   "peristalsis": {
+    "name": "Peristalsis: pushing along",
+    "ms": "A ring of squeezing travels along the tube with a relaxed part ahead of it, pushing the food in front like your hand along a tube of toothpaste.",
+    "hs": "Peristalsis is a wave of contraction behind the food and relaxation in front of it. It carries contents along, in the small intestine at about 1–2 cm a second.",
+    "college": "The peristaltic reflex: mucosal stretch or stroking activates intrinsic primary afferent neurons, producing ascending excitation (ACh, substance P) and descending inhibition (NO, VIP).",
+    "phd": "Flow in a peristaltic pump follows from mass conservation: ∂A/∂t + ∂Q/∂x = 0, so a travelling constriction drives Q = c(A₀ − A); the animation computes flow that way."
+   },
+   "mmc1": {
+    "name": "Fasting, phase I: quiet",
+    "ms": "Your stomach is empty and the gut is resting. Slow waves keep ticking but nothing squeezes.",
+    "hs": "In phase I of the migrating motor complex, which lasts 40–60% of each cycle, the slow waves continue but rarely trigger contractions.",
+    "college": "MMC phase I: motor quiescence, with slow waves below spike threshold."
+   },
+   "mmc2": {
+    "name": "Fasting, phase II: stirring",
+    "ms": "The gut starts to squeeze now and then, getting ready for a big cleaning sweep.",
+    "hs": "In phase II contractions become frequent but irregular.",
+    "college": "MMC phase II: intermittent, irregular contractions, increasing in frequency, as motilin rises."
+   },
+   "mmc3": {
+    "name": "Fasting, phase III: the housekeeper",
+    "ms": "A strong wave sweeps along, squeezing with every slow wave and clearing out leftovers and bacteria. This is often when your tummy growls!",
+    "hs": "Phase III is a band of strong contractions at the maximum slow-wave rate that moves down the intestine, sweeping out undigested debris and bacteria. Borborygmi (stomach growls) often come with it.",
+    "college": "MMC phase III: 5–10 minutes of regular contractions at the slow-wave frequency, migrating from the stomach to the terminal ileum every 90–120 min; a meal abolishes it.",
+    "phd": "Gastric phase III is triggered by motilin peaks; duodenal phase III may start without gastric involvement. Absent phase III is associated with SIBO and is a sign of enteric neuropathy."
+   },
+   "haustral": {
+    "name": "Haustral churning",
+    "ms": "The large intestine squeezes slowly in pouches, rolling the waste around so the lining can soak up water.",
+    "hs": "The colon contracts in slow, localised segments (haustra) that knead its contents back and forth, giving time to absorb water and salt.",
+    "college": "Colonic motility is mostly non-propagating segmental activity; transit takes 30–40 h, interrupted by a few high-amplitude propagated contractions a day."
+   },
+   "mass": {
+    "name": "A mass movement",
+    "ms": "A meal wakes up the large intestine: a big squeeze pushes waste along towards the rectum. That’s why you may need the toilet after breakfast.",
+    "hs": "The gastrocolic reflex: food in the stomach triggers strong colonic contractions that sweep contents a long way in one go, often after breakfast.",
+    "college": "High-amplitude propagated contractions (>100 mmHg) occur a few times a day, mostly after waking and after meals (gastrocolic reflex), and can lead to defaecation.",
+    "phd": "The gastrocolic response is mediated by vagal and spinal pathways and by gut hormones; it is exaggerated in diarrhoea-predominant IBS and blunted by opioids."
+   },
+   "quiet": {
+    "name": "Squeezing weakly",
+    "ms": "The muscle is barely squeezing, so food hardly moves.",
+    "hs": "With little excitation the slow waves stay below threshold, so contractions are weak and rare.",
+    "college": "Below spike threshold: opioids (μ receptors on enteric neurons), sympathetic drive or ICC loss leave slow waves without contractions."
+   }
+  },
+  "hp": {
+   "none": {
+    "name": "Healthy"
+   },
+   "hpylori": {
+    "name": "H. pylori"
+   },
+   "nsaid": {
+    "name": "On NSAIDs"
+   }
+  },
+  "msgs": {
+   "ulcerOk": {
+    "ms": "The lining is winning: plenty of mucus and bicarbonate to keep the acid off.",
+    "college": "Acid load {acid} mmol/day against a healthy defence: no injury."
+   },
+   "ulcerRisk": {
+    "ms": "Danger zone: the defences are struggling. The lining is inflamed (gastritis).",
+    "college": "Aggression exceeds defence: gastritis or erosions, {acid} mmol/day of acid."
+   },
+   "ulcerYes": {
+    "ms": "An ulcer has formed: acid has eaten a hole in the lining of the {where}. It hurts, and it can bleed.",
+    "college": "Peptic ulcer in the {where}: acid {acid} mmol/day against weakened defences."
+   },
+   "ulcerHeal": {
+    "ms": "The cause is still there, but the acid is so low that the ulcer can heal.",
+    "college": "Acid suppression has tipped the balance back: the ulcer heals while the cause persists (treat H. pylori, stop the NSAID)."
+   },
+   "nausea": {
+    "ms": "Your stomach is still full hours later: you feel sick and bloated, and too full to eat.",
+    "college": "Delayed gastric emptying: {left}% of the meal still in the stomach at 4 h (a healthy stomach: {hleft}%; over 10% of a standard low-fat test meal is abnormal), with nausea and early satiety."
+   },
+   "glp1": {
+    "ms": "The GLP-1 medicine makes you feel full sooner and for longer, and slows your stomach.",
+    "college": "GLP-1 receptor agonism: satiety and slower gastric emptying; incretin action on insulin ×{inc}."
+   },
+   "abx": {
+    "ms": "Antibiotics have wiped out many gut bacteria. Fibre isn’t fermented as well, stools get looser, and harmful bacteria can move in.",
+    "college": "Diversity down to ~{rich} species, SCFA {scfa} mmol/day; antibiotic-associated diarrhoea and a niche for C. difficile."
+   },
+   "lowFibre": {
+    "ms": "Very little fibre: the good bacteria go hungry and some start eating the protective mucus instead.",
+    "college": "Fibre deprivation: fewer butyrate producers, a bloom of mucin degraders, and slower transit."
+   },
+   "lactose": {
+    "ms": "The milk sugar wasn’t digested, so the bacteria feast on it: gas, bloating and runny stools. The hydrogen in your breath shows it.",
+    "college": "Lactose malabsorption: colonic fermentation raises breath H₂ by {h2} ppm (positive above 20) and draws water in osmotically."
+   },
+   "ppi": {
+    "ms": "With less acid in the stomach, more bacteria from your mouth survive the trip to your colon.",
+    "college": "Acid suppression lets oral taxa (Streptococcus, Veillonella) colonise the distal gut, a marker of PPI use."
+   }
+  },
+  "parts": {
+   "oesophagus": {
+    "name": "Oesophagus",
+    "kind": "Tube",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "les",
+     "fundus"
+    ],
+    "ms": "The food pipe: a muscular tube about 25 cm long that carries food from your throat to your stomach. It squeezes food down even if you are upside down.",
+    "hs": "A wave of peristalsis carries each swallow down in about 8 seconds. Its upper part is skeletal muscle and its lower part smooth muscle. It does no digesting.",
+    "college": "Lined by stratified squamous epithelium, which tolerates abrasion but not acid. Primary peristalsis follows a swallow; secondary peristalsis clears refluxed material, triggered by distension.",
+    "phd": "Manometry (Chicago classification) grades peristaltic vigour by the distal contractile integral; achalasia is loss of inhibitory neurons, with absent peristalsis and a sphincter that fails to relax."
+   },
+   "les": {
+    "name": "Lower oesophageal sphincter",
+    "kind": "Sphincter",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "oesophagus",
+     "fundus"
+    ],
+    "ms": "A ring of muscle at the bottom of the food pipe that opens to let food into the stomach and closes to keep acid out. If it leaks, you get heartburn.",
+    "hs": "It stays squeezed shut (about 20 mmHg) except when you swallow. The diaphragm wraps around it and helps. When it relaxes at the wrong times, acid splashes up: reflux.",
+    "college": "Tonic contraction is largely myogenic, relaxation is vagally mediated by NO and VIP. Transient LES relaxations, triggered by gastric distension, cause most reflux episodes.",
+    "phd": "GORD arises from transient relaxations, a hypotensive sphincter or hiatus hernia that separates the LES from the crural diaphragm; the post-prandial acid pocket floats on the meal just below the junction."
+   },
+   "fundus": {
+    "name": "Fundus",
+    "kind": "Stomach region",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "gastricBody",
+     "les",
+     "xcell"
+    ],
+    "ms": "The dome at the top of your stomach. It relaxes to make room when you eat, like a balloon that stretches without pushing back.",
+    "hs": "The fundus relaxes as food arrives (receptive relaxation and accommodation), so a full litre fits without much rise in pressure. Swallowed air collects here. Its glands make acid and the hunger hormone ghrelin.",
+    "college": "Accommodation is a vagovagal reflex through nitrergic neurons; its tone then slowly presses contents towards the antrum. Oxyntic glands here contain parietal, chief and ECL cells, plus ghrelin-secreting X/A cells.",
+    "phd": "Impaired accommodation (measured by barostat or SPECT) underlies early satiety in functional dyspepsia and after fundoplication or vagotomy."
+   },
+   "gastricBody": {
+    "name": "Body of the stomach",
+    "kind": "Stomach region",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "fundus",
+     "antrum",
+     "parietal"
+    ],
+    "ms": "The main part of your stomach. Its lining makes acid and an enzyme called pepsin, which starts digesting protein.",
+    "hs": "The body holds most of the meal. Its glands are packed with parietal cells (acid) and chief cells (pepsinogen). The pacemaker for the stomach’s 3-a-minute waves sits high on its greater curve.",
+    "college": "Oxyntic mucosa: about a billion parietal cells, secreting up to ~30 mmol H⁺/h at peak, and intrinsic factor for vitamin B₁₂. The gastric pacemaker region lies on the greater curvature of the proximal body.",
+    "phd": "Autoimmune atrophic gastritis destroys body mucosa (anti-parietal-cell and anti-intrinsic-factor antibodies), giving achlorhydria, hypergastrinaemia and pernicious anaemia."
+   },
+   "antrum": {
+    "name": "Antrum",
+    "kind": "Stomach region",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "pylorus",
+     "gastricBody",
+     "gcell"
+    ],
+    "ms": "The lower part of your stomach, which grinds food. It squeezes hard and mashes food into a thick soup.",
+    "hs": "Strong waves at 3 a minute sweep through the antrum, pushing food against the nearly closed pylorus and grinding it. Its glands make the hormone gastrin, which tells the stomach to make acid.",
+    "college": "Antral (pyloric) glands contain G cells (gastrin) and D cells (somatostatin) rather than parietal cells. Antral peristalsis triturates solids; the antrum is where H. pylori settles first.",
+    "phd": "Antral D cells sense luminal acid (pH < 3) and release somatostatin, the main negative feedback on gastrin; antral H. pylori disrupts it, raising gastrin and duodenal acid load."
+   },
+   "pylorus": {
+    "name": "Pylorus",
+    "kind": "Sphincter",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "antrum",
+     "duodenum"
+    ],
+    "ms": "The stomach’s exit: a ring of muscle that lets out only a little food at a time, and only when it is mashed fine enough.",
+    "hs": "The pylorus opens a little between antral waves and shuts as each one arrives, so only liquid and small particles get through. Food in the duodenum makes it squeeze tighter.",
+    "college": "Its tone and phasic pressure waves rise with duodenal nutrient feedback (CCK, GLP-1, vagal reflexes), regulating emptying to ~2–4 kcal/min. In infants, a thickened pylorus causes projectile vomiting (pyloric stenosis).",
+    "phd": "Pyloric botulinum injection or G-POEM (gastric peroral endoscopic myotomy) is used for refractory gastroparesis with pylorospasm, selected by EndoFLIP distensibility."
+   },
+   "duodenum": {
+    "name": "Duodenum",
+    "kind": "Small intestine",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "pylorus",
+     "pancreas",
+     "gallbladder",
+     "icell"
+    ],
+    "ms": "The first 25 cm of the small intestine, curved like a C. Juices from your pancreas and bile from your liver pour in here to digest food.",
+    "hs": "Chyme from the stomach is acidic, so the duodenum and pancreas neutralise it with bicarbonate. Bile and pancreatic enzymes enter through the ampulla. Its cells release secretin and CCK, which also slow the stomach.",
+    "college": "Brunner’s glands secrete alkaline mucus; S cells release secretin (pH < 4.5) and I cells CCK (fat, protein), driving pancreatic bicarbonate and enzymes and gallbladder contraction. Iron and calcium are absorbed mainly here.",
+    "phd": "Duodenal nutrient sensing is a key regulator of glucose homeostasis: bypassing it (Roux-en-Y bypass, duodenal mucosal resurfacing) improves glycaemia beyond what weight loss explains."
+   },
+   "jejunum": {
+    "name": "Jejunum",
+    "kind": "Small intestine",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "duodenum",
+     "ileum",
+     "villus"
+    ],
+    "ms": "The middle part of the small intestine, where most of your food is soaked up into the blood.",
+    "hs": "About a metre long in life (it stretches to nearly twice that after death, when its muscle relaxes), with tall villi and deep folds. Most sugars, amino acids and fats are absorbed here.",
+    "college": "The jejunum has the tallest villi, the most plicae circulares and the highest density of SGLT1, GLUT5 and PepT1; it absorbs the bulk of carbohydrate, protein and lipid.",
+    "phd": "Jejunal absorptive capacity adapts: SGLT1 expression rises with luminal sugar and after resection (intestinal adaptation, GLP-2-mediated)."
+   },
+   "ileum": {
+    "name": "Ileum",
+    "kind": "Small intestine",
+    "systems": [
+     "digestive",
+     "immune",
+     "endocrine"
+    ],
+    "related": [
+     "jejunum",
+     "icv",
+     "lcell"
+    ],
+    "ms": "The last part of the small intestine. It soaks up vitamin B₁₂ and the bile salts so they can be used again.",
+    "hs": "About 2 metres long in life, the longest part of the small intestine. It absorbs vitamin B₁₂ and bile salts and has patches of immune tissue (Peyer’s patches). Its L cells release GLP-1 and PYY when food reaches them.",
+    "college": "Specialised for B₁₂–intrinsic factor (cubilin) and conjugated bile acid uptake (ASBT); about 95% of bile acids are recycled. Nutrients reaching the ileum release GLP-1 and PYY, which slow the stomach: the ileal brake.",
+    "phd": "Resecting less than ~100 cm of ileum causes bile-acid diarrhoea; resecting more runs down the bile-acid pool, so fat malabsorption (steatorrhoea) takes over; FGF19 from ileal enterocytes feeds back on hepatic CYP7A1."
+   },
+   "icv": {
+    "name": "Ileocaecal valve",
+    "kind": "Sphincter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "ileum",
+     "caecum"
+    ],
+    "ms": "A one-way door between the small and large intestine that stops bacteria and waste going backwards.",
+    "hs": "It lets contents into the colon a little at a time and stops colonic bacteria flowing back into the small intestine.",
+    "college": "Its tone rises with caecal distension and falls after meals (the gastroileal reflex), so a meal pushes ileal contents into the colon."
+   },
+   "caecum": {
+    "name": "Caecum",
+    "kind": "Large intestine",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "icv",
+     "appendix",
+     "colon"
+    ],
+    "ms": "A pouch where the large intestine starts. Bacteria get busy here eating the leftovers.",
+    "hs": "The caecum receives about 1.5 litres of liquid contents a day. Fermentation by bacteria is most active here.",
+    "college": "The proximal colon is the main site of saccharolytic fermentation, with the highest SCFA concentrations (~100 mmol/L) and lowest pH (~5.5–6)."
+   },
+   "appendix": {
+    "name": "Appendix",
+    "kind": "Large intestine",
+    "systems": [
+     "immune",
+     "digestive"
+    ],
+    "related": [
+     "caecum"
+    ],
+    "ms": "A small finger-shaped pouch off the caecum. It can get inflamed (appendicitis), but it may also help keep a store of good bacteria.",
+    "hs": "It is rich in immune tissue. If blocked, it can swell and become infected, appendicitis, which needs urgent treatment.",
+    "college": "Lymphoid-rich, it may act as a biofilm-protected reservoir that reseeds the colon after diarrhoeal illness. Appendicitis pain starts around the umbilicus (visceral, midgut) and moves to the right iliac fossa."
+   },
+   "colon": {
+    "name": "Colon",
+    "kind": "Large intestine",
+    "systems": [
+     "digestive",
+     "immune",
+     "urinary"
+    ],
+    "related": [
+     "caecum",
+     "sigmoid",
+     "microbiota"
+    ],
+    "ms": "The large intestine, about 1.5 metres long. It soaks up water from leftovers and turns them into poo. It is home to trillions of bacteria.",
+    "hs": "The colon absorbs most of the remaining water and salt, so 1.5 litres a day of liquid becomes about 150 g of stool. Its bacteria ferment fibre into short-chain fatty acids that feed the colon’s own cells.",
+    "college": "Ascending, transverse and descending segments, with taeniae coli and haustra. Na⁺ absorption through ENaC (aldosterone-sensitive) and SCFA-coupled transport drives water uptake of up to ~4.5 L/day when needed. Transit takes 30–40 h.",
+    "phd": "Colonic salvage capacity limits how much small-bowel diarrhoea can be compensated; beyond about 4–5 L/day of ileal effluent, stool volume rises steeply."
+   },
+   "sigmoid": {
+    "name": "Sigmoid colon",
+    "kind": "Large intestine",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "colon",
+     "rectum"
+    ],
+    "ms": "An S-shaped bend near the end of the large intestine, where stool waits before going into the rectum.",
+    "hs": "It stores stool and pushes it into the rectum with strong contractions. Small pouches (diverticula) often form here in later life, especially with a low-fibre diet.",
+    "college": "High intraluminal pressures in segmenting sigmoid colon promote diverticulosis; it is also the commonest site of volvulus."
+   },
+   "rectum": {
+    "name": "Rectum",
+    "kind": "Large intestine",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "sigmoid",
+     "anus"
+    ],
+    "ms": "The last part of the large intestine. When it fills with poo, it stretches and tells you that you need the toilet.",
+    "hs": "Rectal stretch triggers the urge to defaecate and relaxes the internal anal sphincter (the rectoanal inhibitory reflex), while you keep the external sphincter shut until you are ready.",
+    "college": "Sensation of filling at ~50 mL, urge at ~100–150 mL, maximum tolerated ~250–300 mL; the rectoanal inhibitory reflex is absent in Hirschsprung disease."
+   },
+   "anus": {
+    "name": "Anal canal",
+    "kind": "Sphincter",
+    "systems": [
+     "digestive",
+     "nervous",
+     "musculoskeletal"
+    ],
+    "related": [
+     "rectum"
+    ],
+    "ms": "The exit, with two rings of muscle. You control the outer one.",
+    "hs": "The internal sphincter (smooth muscle, automatic) and the external sphincter (skeletal muscle, voluntary) keep you continent.",
+    "college": "Continence depends on the internal (70–85% of resting tone) and external sphincters, the puborectalis sling and rectal sensation; the pudendal nerve supplies the external sphincter."
+   },
+   "liver": {
+    "name": "Liver",
+    "kind": "Neighbour",
+    "systems": [
+     "digestive",
+     "circulatory",
+     "endocrine"
+    ],
+    "related": [
+     "gallbladder",
+     "duodenum"
+    ],
+    "link": {
+     "href": "../index.html?topic=liver",
+     "label": "The liver on the body"
+    },
+    "ms": "Your biggest internal organ. Most of what is absorbed from the gut goes to the liver first, and it makes bile to help digest fat.",
+    "hs": "The portal vein carries blood from the gut straight to the liver, which stores sugar, processes nutrients and removes toxins. It makes about 500 mL of bile a day.",
+    "college": "First-pass metabolism: portal blood (~75% of hepatic flow) passes the hepatocytes before reaching the systemic circulation. Bile acids made by the liver are recycled from the ileum several times a day (enterohepatic circulation)."
+   },
+   "gallbladder": {
+    "name": "Gallbladder",
+    "kind": "Neighbour",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "liver",
+     "duodenum",
+     "icell"
+    ],
+    "ms": "A little bag under the liver that stores bile and squirts it into the gut when you eat something fatty.",
+    "hs": "It concentrates bile between meals and contracts when CCK is released by fat in the duodenum. Gallstones can block its exit and cause pain after fatty meals.",
+    "college": "CCK contracts the gallbladder and relaxes the sphincter of Oddi; bile salts form micelles that carry fat digestion products to the brush border."
+   },
+   "pancreas": {
+    "name": "Pancreas",
+    "kind": "Neighbour",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "duodenum",
+     "icell"
+    ],
+    "link": {
+     "href": "../index.html?topic=pancreas",
+     "label": "The pancreas on the body"
+    },
+    "ms": "A gland behind the stomach that makes strong digestive juices, and insulin to control blood sugar.",
+    "hs": "It sends about 1.5 litres a day of juice into the duodenum: bicarbonate to neutralise acid, and enzymes that digest starch, protein and fat. Secretin and CCK tell it when.",
+    "college": "Duct cells secrete HCO₃⁻ (CFTR, secretin), acinar cells secrete zymogens (CCK, ACh): trypsinogen, chymotrypsinogen, proelastase, procarboxypeptidase, plus active amylase and lipase, and procolipase."
+   },
+   "mucosa": {
+    "name": "Mucosa",
+    "kind": "Wall layer",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "submucosa",
+     "villus",
+     "pit"
+    ],
+    "ms": "The inside lining of the gut: it makes juices and soaks up food.",
+    "hs": "It has three thin layers: the epithelium (one layer of cells facing the food), the lamina propria (with blood vessels and immune cells) and a thin muscle layer (muscularis mucosae) that ripples the surface.",
+    "college": "The epithelium is replaced every 3–7 days; the lamina propria holds much of the body’s lymphocytes and plasma cells (making secretory IgA)."
+   },
+   "submucosa": {
+    "name": "Submucosa",
+    "kind": "Wall layer",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "mucosa",
+     "meissner"
+    ],
+    "ms": "A soft cushion under the lining, full of blood vessels.",
+    "hs": "Dense connective tissue with the larger blood and lymph vessels and the submucosal nerve plexus. It gives the wall its strength.",
+    "college": "It contains Meissner’s plexus, Brunner’s glands in the duodenum and, in the oesophagus, the veins that become varices in portal hypertension."
+   },
+   "meissner": {
+    "name": "Submucosal (Meissner’s) plexus",
+    "kind": "Enteric nerves",
+    "systems": [
+     "nervous",
+     "digestive"
+    ],
+    "related": [
+     "myenteric",
+     "submucosa"
+    ],
+    "ms": "A net of nerves in the gut wall that tells the lining when to make juices.",
+    "hs": "Part of the enteric nervous system, it controls secretion and local blood flow in the mucosa.",
+    "college": "Secretomotor neurons (ACh, VIP) drive crypt Cl⁻ secretion; they amplify cholera and rotavirus diarrhoea, and are the target of the antisecretory drug racecadotril (via enkephalins)."
+   },
+   "circular": {
+    "name": "Circular muscle",
+    "kind": "Muscle layer",
+    "systems": [
+     "digestive",
+     "musculoskeletal"
+    ],
+    "related": [
+     "longitudinal",
+     "icc",
+     "myenteric"
+    ],
+    "ms": "Muscle wrapped around the gut like rings. When it squeezes, the tube gets narrower.",
+    "hs": "Contraction of the circular layer narrows the lumen; travelling rings of it make peristalsis, standing rings make segmentation.",
+    "college": "Smooth muscle cells coupled by gap junctions into a syncytium; force follows Ca²⁺ entry through L-type channels during spikes, so calcium-channel blockers cause constipation."
+   },
+   "myenteric": {
+    "name": "Myenteric (Auerbach’s) plexus",
+    "kind": "Enteric nerves",
+    "systems": [
+     "nervous",
+     "digestive"
+    ],
+    "related": [
+     "circular",
+     "longitudinal",
+     "meissner"
+    ],
+    "ms": "A net of nerves between the two muscle layers that runs the squeezing. It can work even without the brain.",
+    "hs": "It coordinates peristalsis: excite the muscle behind the food, relax it in front. The vagus and sympathetic nerves adjust it, but it can run on its own.",
+    "college": "Contains sensory (IPANs), interneurons and motor neurons: excitatory (ACh, substance P) and inhibitory (NO, VIP, ATP). Lost in achalasia (oesophagus) and Hirschsprung disease (colon).",
+    "phd": "The enteric nervous system has ~500 million neurons and more than 30 transmitters; serotonin from enterochromaffin cells activates IPAN terminals (5-HT₃ and 5-HT₄ receptors, the targets of ondansetron and prucalopride)."
+   },
+   "longitudinal": {
+    "name": "Longitudinal muscle",
+    "kind": "Muscle layer",
+    "systems": [
+     "digestive",
+     "musculoskeletal"
+    ],
+    "related": [
+     "circular",
+     "myenteric"
+    ],
+    "ms": "Muscle running along the gut. When it squeezes, the tube gets shorter.",
+    "hs": "It shortens the segment ahead of a contraction, widening it to receive the contents. In the colon it is gathered into three bands, the taeniae coli.",
+    "college": "Longitudinal shortening ahead of the bolus increases the local cross-section and so the efficiency of peristaltic transport."
+   },
+   "serosa": {
+    "name": "Serosa",
+    "kind": "Wall layer",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "longitudinal"
+    ],
+    "ms": "A thin slippery coat on the outside so the loops of gut can slide past each other.",
+    "hs": "The visceral peritoneum: a smooth layer of cells that makes a little fluid so organs glide. The oesophagus has none, just a loose adventitia.",
+    "college": "Inflammation of the parietal peritoneum gives sharp, well-localised pain (peritonism), unlike the dull midline visceral pain from the gut wall itself."
+   },
+   "icc": {
+    "name": "Interstitial cells of Cajal",
+    "kind": "Pacemaker cells",
+    "systems": [
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "circular",
+     "myenteric"
+    ],
+    "ms": "Tiny pacemaker cells in the muscle that set the beat for the gut’s squeezing, like the heart’s pacemaker.",
+    "hs": "They make the slow electrical waves that set how often the muscle can contract: 3 a minute in the stomach, 12 in the duodenum. If they are lost, as in long-term diabetes, the stomach empties too slowly (gastroparesis).",
+    "college": "c-Kit⁺ cells that generate slow waves through ANO1 Ca²⁺-activated Cl⁻ channels and T-type Ca²⁺ channels, conducting them into smooth muscle through gap junctions.",
+    "phd": "ICC loss in diabetic gastroparesis follows loss of heme oxygenase-1⁺ M2 macrophages and oxidative stress; gastrointestinal stromal tumours arise from ICC lineage (c-KIT mutations, treated with imatinib)."
+   },
+   "pit": {
+    "name": "Gastric pit and surface mucus cells",
+    "kind": "Gland",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "parietal",
+     "chief",
+     "mucosa"
+    ],
+    "ms": "The top of each gland is lined with cells that make a thick slime. It sticks to the stomach lining so acid can’t burn it.",
+    "hs": "Surface mucous cells make a gel layer, rich in bicarbonate, that keeps the pH at the cell surface near 7 even when the stomach is at pH 2. Prostaglandins keep this going.",
+    "college": "The mucus–bicarbonate barrier, tight junctions, rapid restitution and mucosal blood flow make up mucosal defence. NSAIDs block COX-1 and the prostaglandin E₂ that sustains them.",
+    "phd": "H. pylori lives in this mucus layer, swimming with flagella and using urease to buffer itself with ammonia; it binds Lewis b antigens on the surface cells."
+   },
+   "parietal": {
+    "name": "Parietal cell",
+    "kind": "Gland cell",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "pump",
+     "ecl",
+     "gcell"
+    ],
+    "ms": "The cell that makes the stomach’s acid. It is packed with tiny pumps.",
+    "hs": "Parietal cells pump hydrogen ions into the stomach with the proton pump (H⁺/K⁺-ATPase). They also make intrinsic factor, needed to absorb vitamin B₁₂.",
+    "college": "Stimulated by ACh (M3), gastrin (CCK2) and histamine (H2); inhibited by somatostatin and prostaglandins. Each H⁺ secreted sends one HCO₃⁻ into the blood (the alkaline tide).",
+    "phd": "Mitochondria fill ~35% of the cell; stimulation triggers fusion of H⁺/K⁺-ATPase-rich tubulovesicles with the canalicular membrane, via ezrin and PKA phosphorylation."
+   },
+   "chief": {
+    "name": "Chief cell",
+    "kind": "Gland cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "parietal",
+     "pit"
+    ],
+    "ms": "Cells at the bottom of the gland that make pepsin, an enzyme that starts digesting protein.",
+    "hs": "Chief cells release pepsinogen, which acid turns into active pepsin. Pepsin works best below pH 3. They also make a little gastric lipase.",
+    "college": "Pepsinogen is autocatalytically cleaved at low pH; pepsin digests ~10–20% of dietary protein. Gastric lipase contributes ~10–30% of fat digestion in adults, more in infants."
+   },
+   "gcell": {
+    "name": "G cell (gastrin)",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "dcell",
+     "ecl",
+     "parietal",
+     "antrum"
+    ],
+    "ms": "Cells in the bottom of the stomach that make gastrin, a hormone that tells the stomach to make acid.",
+    "hs": "G cells in the antrum release gastrin into the blood when they sense protein, stretch and nerve signals. Gastrin tells ECL cells to make histamine and parietal cells to make acid.",
+    "college": "Stimulated by amino acids and peptides (open-type cells sensing the lumen), vagal GRP and distension; inhibited by somatostatin from neighbouring D cells when antral pH falls below ~3.",
+    "phd": "Gastrin is also trophic: hypergastrinaemia (PPIs, H. pylori, gastrinoma in Zollinger–Ellison syndrome) expands ECL cells and parietal mass, and acid rebounds when PPIs stop."
+   },
+   "dcell": {
+    "name": "D cell (somatostatin)",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "gcell",
+     "ecl",
+     "parietal"
+    ],
+    "ms": "Cells that act as the brake: when there is enough acid, they tell the others to slow down.",
+    "hs": "D cells release somatostatin when the stomach is very acidic, which turns down gastrin, histamine and acid. It is a negative feedback loop.",
+    "college": "Antral D cells (open-type, acid-sensing) restrain G cells; fundic D cells restrain ECL and parietal cells. Vagal ACh inhibits D cells, which helps the cephalic phase."
+   },
+   "ecl": {
+    "name": "ECL cell (histamine)",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "parietal",
+     "gcell",
+     "h2r"
+    ],
+    "ms": "Cells next to the acid cells that release histamine, which turns the acid up.",
+    "hs": "Enterochromaffin-like cells release histamine when gastrin or nerves stimulate them. Histamine is the strongest single signal for acid, which is why H₂ blockers (like famotidine) work.",
+    "college": "ECL cells carry CCK2 receptors; gastrin’s acid effect is mostly through histamine release. Histamine acts on parietal H2 receptors (Gs → cAMP → PKA)."
+   },
+   "pump": {
+    "name": "H⁺/K⁺-ATPase (proton pump)",
+    "kind": "Pump",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "parietal",
+     "kcl",
+     "ae2"
+    ],
+    "ms": "The tiny pump that pushes acid into the stomach, swapping it for potassium. Proton-pump inhibitor medicines block it.",
+    "hs": "It uses ATP to push one H⁺ out into the stomach and bring one K⁺ in. It is the final step for every signal that makes acid, so blocking it (with omeprazole, for example) is the most powerful way to cut acid.",
+    "college": "A P-type ATPase that builds a 10⁶-fold H⁺ gradient. PPIs are prodrugs, concentrated and activated in the acidic canaliculus, binding cysteines covalently; they block only active pumps, so they are taken before meals.",
+    "phd": "Irreversible inhibition means recovery needs new pump synthesis (half-life ~54 h); full effect takes 3–5 days. Potassium-competitive acid blockers (vonoprazan) bind reversibly and act faster."
+   },
+   "kcl": {
+    "name": "K⁺ and Cl⁻ channels",
+    "kind": "Channels",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "pump"
+    ],
+    "ms": "Channels that let potassium go back out and chloride follow the acid, so the stomach ends up with hydrochloric acid.",
+    "hs": "K⁺ recycles out through channels so the pump always has K⁺ to swap; Cl⁻ leaves through its own channels, so the cell secretes HCl.",
+    "college": "Apical KCNQ1/KCNE2 recycles K⁺ and CLIC6/CFTR-like channels release Cl⁻; the net secretion is ~150 mmol/L HCl."
+   },
+   "ae2": {
+    "name": "Cl⁻/HCO₃⁻ exchanger (alkaline tide)",
+    "kind": "Transporter",
+    "systems": [
+     "digestive",
+     "circulatory",
+     "urinary"
+    ],
+    "related": [
+     "pump",
+     "ca2"
+    ],
+    "ms": "For every bit of acid the stomach makes, a bit of base goes into the blood. After a big meal, your blood and urine get a little less acidic.",
+    "hs": "Bicarbonate leaves the back of the cell into the blood in exchange for chloride. This ‘alkaline tide’ makes urine less acidic after a meal.",
+    "college": "Basolateral AE2 exports HCO₃⁻ and imports the Cl⁻ that the apical membrane secretes. Prolonged vomiting removes the H⁺ but leaves the HCO₃⁻: metabolic alkalosis.",
+    "phd": "In vomiting the alkalosis is maintained by volume depletion and chloride depletion, which drive bicarbonate reabsorption in the kidney; it corrects with saline (chloride-responsive)."
+   },
+   "ca2": {
+    "name": "Carbonic anhydrase",
+    "kind": "Enzyme",
+    "systems": [
+     "digestive",
+     "respiratory"
+    ],
+    "related": [
+     "ae2",
+     "pump"
+    ],
+    "ms": "An enzyme that makes the acid’s raw materials from carbon dioxide and water.",
+    "hs": "It turns CO₂ and water into H⁺ and bicarbonate: the H⁺ goes to the pump and the bicarbonate goes to the blood.",
+    "college": "CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻, catalysed by CA II; the same reaction carries CO₂ in red cells and moves acid in the kidney."
+   },
+   "m3": {
+    "name": "M3 receptor (acetylcholine)",
+    "kind": "Receptor",
+    "systems": [
+     "nervous",
+     "digestive"
+    ],
+    "related": [
+     "parietal",
+     "vagusAff"
+    ],
+    "ms": "Where nerve signals from your brain switch the acid on, even before you start eating.",
+    "hs": "The vagus nerve releases acetylcholine onto these receptors in the cephalic phase (thinking about, smelling and tasting food) and when the stomach stretches.",
+    "college": "Gq → IP₃ → Ca²⁺. Vagal efferents also release GRP onto G cells and inhibit D cells; atropine reduces acid but too little to be useful clinically."
+   },
+   "cck2r": {
+    "name": "CCK2 receptor (gastrin)",
+    "kind": "Receptor",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "parietal",
+     "gcell",
+     "ecl"
+    ],
+    "ms": "Where the hormone gastrin tells the cell to make acid.",
+    "hs": "Gastrin from the blood acts here on parietal cells, and more strongly on ECL cells, releasing histamine.",
+    "college": "Gq-coupled; gastrin’s direct parietal effect is modest compared with its histamine-releasing effect on ECL cells."
+   },
+   "h2r": {
+    "name": "H2 receptor (histamine)",
+    "kind": "Receptor",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "ecl",
+     "parietal"
+    ],
+    "ms": "Where histamine turns the acid up. H₂-blocker medicines block it.",
+    "hs": "Histamine from ECL cells binds here. H₂ blockers such as famotidine block it and cut acid by about two thirds, less than a proton-pump inhibitor.",
+    "college": "Gs → cAMP → PKA, potentiating the Ca²⁺ signals of ACh and gastrin; H₂ blockade therefore blunts responses to all three stimuli."
+   },
+   "villus": {
+    "name": "Villus",
+    "kind": "Mucosal fold",
+    "systems": [
+     "digestive",
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "enterocyte",
+     "crypt",
+     "lacteal"
+    ],
+    "ms": "A tiny finger sticking out of the intestine lining. Millions of them make a huge surface to soak up food.",
+    "hs": "About 1 mm tall. Folds, villi and microvilli together multiply the surface by about 60–120 times, to roughly 30 m². In coeliac disease the villi flatten.",
+    "college": "Villus height to crypt depth ratio is normally ~3–5:1; in coeliac disease it falls below 1 (villous atrophy with crypt hyperplasia), shrinking absorption of iron, folate, fat and sugars.",
+    "phd": "A countercurrent arrangement of villus arterioles and venules makes the tip relatively hypoxic, so the tips are the first to be injured in low-flow states."
+   },
+   "enterocyte": {
+    "name": "Enterocyte",
+    "kind": "Cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "brush",
+     "sglt1",
+     "pept1",
+     "micelle"
+    ],
+    "ms": "The cell that absorbs food. It takes nutrients in from the gut side and passes them to the blood side.",
+    "hs": "Enterocytes have transporters on the gut side (apical) and the blood side (basolateral). A sodium pump at the base keeps sodium low inside, which powers many of the transporters.",
+    "college": "Polarised absorptive cells joined by tight junctions; Na⁺/K⁺-ATPase basolaterally sets the Na⁺ gradient for SGLT1, Na⁺-coupled amino acid transport and NHE3.",
+    "phd": "Enterocyte lifespan is 3–5 days; their gradient of maturation along the crypt–villus axis also changes their transporter expression, with secretory capacity at the base and absorptive capacity at the tip."
+   },
+   "brush": {
+    "name": "Brush border",
+    "kind": "Cell surface",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "lactase",
+     "enterocyte"
+    ],
+    "ms": "Microscopic hairs on each absorbing cell, called microvilli, carrying the last digestive enzymes.",
+    "hs": "Each enterocyte has thousands of microvilli. Enzymes on them split disaccharides (lactose, sucrose, maltose) and small peptides right where they are absorbed.",
+    "college": "Brush-border hydrolases: lactase-phlorizin hydrolase, sucrase-isomaltase, maltase-glucoamylase, aminopeptidase N and enteropeptidase (duodenum), which activates trypsinogen."
+   },
+   "goblet": {
+    "name": "Goblet cell",
+    "kind": "Cell",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "enterocyte",
+     "microbiota"
+    ],
+    "ms": "A cell shaped like a wine glass that makes slippery mucus.",
+    "hs": "Goblet cells release mucin, which forms a protective gel. In the colon it forms a dense inner layer that bacteria can’t get through.",
+    "college": "MUC2 mucin forms a two-layered gel in the colon: a sterile inner layer and a loose outer layer colonised by bacteria. Fibre-deprived microbes erode the inner layer."
+   },
+   "lacteal": {
+    "name": "Lacteal",
+    "kind": "Lymph vessel",
+    "systems": [
+     "immune",
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "chylo",
+     "villus"
+    ],
+    "ms": "A tiny lymph tube in each villus that carries absorbed fat away.",
+    "hs": "Fat is packaged into droplets called chylomicrons, too big for blood capillaries, so it goes into the lacteal and the lymph, and reaches the blood near the neck.",
+    "college": "Chylomicrons enter the lacteal through button-like junctions and reach the venous system through the thoracic duct, bypassing the liver; after a fatty meal lymph turns milky (chyle)."
+   },
+   "villusCap": {
+    "name": "Villus capillaries",
+    "kind": "Blood vessel",
+    "systems": [
+     "circulatory",
+     "digestive"
+    ],
+    "related": [
+     "villus",
+     "glut2"
+    ],
+    "ms": "Tiny blood vessels inside the villus that carry absorbed sugars and amino acids away to the liver.",
+    "hs": "Sugars, amino acids, water and salts enter these fenestrated capillaries and travel in the portal vein to the liver.",
+    "college": "Fenestrated capillaries drain to the hepatic portal vein; mesenteric blood flow doubles after a meal (postprandial hyperaemia), and falls by up to 80% in hard exercise."
+   },
+   "crypt": {
+    "name": "Crypt",
+    "kind": "Gland",
+    "systems": [
+     "digestive",
+     "immune"
+    ],
+    "related": [
+     "stem",
+     "paneth",
+     "cftr"
+    ],
+    "ms": "A pit between the villi where new cells are made and where salty fluid is released.",
+    "hs": "Crypts secrete chloride and water that keep the surface moist; cholera toxin switches this on full blast, causing huge watery diarrhoea.",
+    "college": "Crypt cells secrete Cl⁻ through apical CFTR (cAMP- and Ca²⁺-activated), with Na⁺ and water following paracellularly; in cystic fibrosis the loss of this secretion causes meconium ileus."
+   },
+   "stem": {
+    "name": "Stem cells",
+    "kind": "Cell",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "crypt",
+     "paneth"
+    ],
+    "ms": "Cells at the bottom of each crypt that keep dividing to make new lining cells. Your whole gut lining is replaced every few days!",
+    "hs": "They divide every day; their daughters move up, mature into enterocytes, goblet cells and hormone cells, and are shed at the tip after 3–5 days.",
+    "college": "Lgr5⁺ crypt-base columnar cells, supported by Wnt from Paneth and mesenchymal cells. Their high turnover is why chemotherapy and radiation cause diarrhoea and mucositis."
+   },
+   "paneth": {
+    "name": "Paneth cells",
+    "kind": "Cell",
+    "systems": [
+     "immune",
+     "digestive"
+    ],
+    "related": [
+     "stem",
+     "crypt"
+    ],
+    "ms": "Guard cells at the bottom of the crypts that make germ-killing proteins.",
+    "hs": "They release defensins and lysozyme that keep bacteria out of the crypts where the stem cells live.",
+    "college": "α-defensins, lysozyme and phospholipase A₂; Paneth cell dysfunction (NOD2, ATG16L1 variants) is linked to ileal Crohn’s disease."
+   },
+   "eec": {
+    "name": "Enteroendocrine cell",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive",
+     "nervous"
+    ],
+    "related": [
+     "icell",
+     "lcell",
+     "vagusAff"
+    ],
+    "ms": "Rare cells in the lining that taste the food and send hormone messages.",
+    "hs": "About 1 in 100 lining cells is a hormone cell. They sense sugars, fats and amino acids and release hormones such as CCK, GLP-1, PYY and serotonin.",
+    "college": "Open-type cells with apical nutrient receptors (GPR40/120 for fatty acids, SGLT1 for glucose, CaSR for amino acids) and basal secretory granules; enterochromaffin cells make ~90% of the body’s serotonin.",
+    "phd": "Neuropod cells form synapses with vagal afferents, transducing sugar into glutamatergic signals within milliseconds and guiding sugar preference (Buchanan et al. 2022)."
+   },
+   "sglt1": {
+    "name": "SGLT1",
+    "kind": "Transporter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "glut2",
+     "lactase",
+     "nak"
+    ],
+    "ms": "A door that brings sugar into the cell together with salt. It is why oral rehydration drinks have sugar and salt in them.",
+    "hs": "SGLT1 carries glucose (or galactose) together with two sodium ions into the enterocyte, and water follows. It keeps working in cholera, so a drink of salt and sugar can save lives.",
+    "college": "Secondary active transport: 2 Na⁺ per glucose, energised by the basolateral Na⁺/K⁺-ATPase; ~260 water molecules move with each cycle. It is the basis of oral rehydration solution, perhaps the most important medical advance of the 20th century (The Lancet, 1978).",
+    "phd": "Glucose–galactose malabsorption (SLC5A1 mutations) causes life-threatening neonatal diarrhoea that resolves on a fructose-based formula."
+   },
+   "glut5": {
+    "name": "GLUT5",
+    "kind": "Transporter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "glut2",
+     "sglt1"
+    ],
+    "ms": "A door just for fructose, the sugar in fruit.",
+    "hs": "Fructose enters by facilitated diffusion through GLUT5, without sodium. Its capacity is limited, so too much fructose can cause bloating.",
+    "college": "Facilitated transport down a concentration gradient; GLUT5 is induced by luminal fructose. Fructose malabsorption is common when intake exceeds glucose (glucose co-absorption helps)."
+   },
+   "glut2": {
+    "name": "GLUT2",
+    "kind": "Transporter",
+    "systems": [
+     "digestive",
+     "circulatory"
+    ],
+    "related": [
+     "sglt1",
+     "glut5",
+     "villusCap"
+    ],
+    "ms": "The door on the blood side that lets the sugars out of the cell into the blood.",
+    "hs": "Glucose, galactose and fructose leave the enterocyte through GLUT2 into the capillaries.",
+    "college": "Basolateral facilitated transporter; at high luminal glucose GLUT2 may also be recruited apically, increasing uptake."
+   },
+   "pept1": {
+    "name": "PepT1 and amino acid carriers",
+    "kind": "Transporter",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "enterocyte",
+     "nhe3"
+    ],
+    "ms": "Doors that bring the building blocks of protein, amino acids and tiny pieces of protein, into the cell.",
+    "hs": "Most protein is absorbed as di- and tripeptides through PepT1 and the rest as single amino acids through several sodium-linked carriers. Inside the cell, peptides are split into amino acids.",
+    "college": "PepT1 is H⁺-coupled (powered by the H⁺ gradient that NHE3 keeps up); free amino acids use Na⁺-dependent systems (B⁰AT1 for neutral amino acids, defective in Hartnup disease).",
+    "phd": "PepT1 also absorbs β-lactam antibiotics and ACE inhibitors, and the prodrug valaciclovir."
+   },
+   "nhe3": {
+    "name": "NHE3",
+    "kind": "Transporter",
+    "systems": [
+     "digestive",
+     "urinary"
+    ],
+    "related": [
+     "pept1",
+     "cftr"
+    ],
+    "ms": "A swap door that brings salt into the cell. Water follows the salt.",
+    "hs": "NHE3 swaps Na⁺ in for H⁺ out; with a Cl⁻/HCO₃⁻ exchanger next to it, the result is NaCl absorption, the main way the gut takes back salt and water between meals.",
+    "college": "Electroneutral NaCl absorption (NHE3 + DRA) is inhibited by cAMP, so cholera both stimulates secretion and blocks this route; tenapanor, an NHE3 inhibitor, treats constipation."
+   },
+   "micelle": {
+    "name": "Micelles",
+    "kind": "Particle",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "chylo",
+     "gallbladder"
+    ],
+    "ms": "Tiny bubbles made with bile that carry fat to the cells.",
+    "hs": "Lipase breaks fat into fatty acids and monoglycerides, which bile salts wrap into micelles small enough to reach the brush border.",
+    "college": "Mixed micelles (bile salts, phospholipid, cholesterol, fatty acids, 2-monoacylglycerol) cross the unstirred water layer; fatty acids enter by diffusion and CD36/FATP4, while bile salts stay behind for the ileum."
+   },
+   "chylo": {
+    "name": "Chylomicrons",
+    "kind": "Particle",
+    "systems": [
+     "digestive",
+     "immune",
+     "circulatory"
+    ],
+    "related": [
+     "micelle",
+     "lacteal"
+    ],
+    "ms": "Fat rebuilt inside the cell and packed into droplets that go into the lymph.",
+    "hs": "Inside the cell, fatty acids are rebuilt into triglycerides and packed with protein (apoB-48) into chylomicrons, which leave into the lacteal.",
+    "college": "Re-esterification in the ER, packaging with apoB-48 by MTP; abetalipoproteinaemia (MTP deficiency) blocks this, causing fat malabsorption and acanthocytes."
+   },
+   "lactase": {
+    "name": "Lactase",
+    "kind": "Enzyme",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "brush",
+     "sglt1"
+    ],
+    "ms": "The enzyme that splits milk sugar so it can be absorbed. Many adults stop making it, and then milk upsets their tummy.",
+    "hs": "Lactase splits lactose into glucose and galactose. Most of the world’s adults make much less lactase after childhood (lactase non-persistence); undigested lactose reaches the colon, where bacteria ferment it into gas and acids.",
+    "college": "Lactase-phlorizin hydrolase declines after weaning in ~65–70% of adults worldwide. Persistence arose through several independent mutations upstream of LCT (e.g. −13910 C>T in Europeans) under selection in dairying populations.",
+    "phd": "Symptoms depend on dose, gut transit and colonic adaptation; most people with non-persistence tolerate ~12 g of lactose (a cup of milk) with food. Diagnosis: a breath-hydrogen rise > 20 ppm after 25–50 g lactose."
+   },
+   "cftr": {
+    "name": "CFTR",
+    "kind": "Channel",
+    "systems": [
+     "digestive",
+     "respiratory"
+    ],
+    "related": [
+     "crypt",
+     "nhe3"
+    ],
+    "ms": "A chloride door in the crypt cells. Cholera toxin jams it open, and the gut pours out water.",
+    "hs": "When CFTR opens, chloride leaves into the gut and sodium and water follow. Cholera toxin keeps it open, so up to 20 litres a day can be lost. In cystic fibrosis, CFTR doesn’t work.",
+    "college": "A cAMP/PKA-gated anion channel; cholera toxin’s A1 subunit ADP-ribosylates Gsα, so adenylate cyclase stays on. Heterozygous CF carriers may have been protected against cholera.",
+    "phd": "CFTR also secretes bicarbonate in the pancreatic duct and duodenum; CFTR modulators (elexacaftor/tezacaftor/ivacaftor) partly restore pancreatic and intestinal function."
+   },
+   "nak": {
+    "name": "Na⁺/K⁺-ATPase",
+    "kind": "Pump",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "sglt1",
+     "enterocyte"
+    ],
+    "ms": "The pump at the back of the cell that keeps the sodium low inside. It powers the sugar and salt doors.",
+    "hs": "It pumps three Na⁺ out and two K⁺ in, using ATP. The low sodium inside the cell drives sodium, and the things that travel with it, in from the gut.",
+    "college": "Basolateral and primary active; essentially all nutrient absorption is ultimately powered by it, which is why the gut uses ~20% of whole-body O₂ after a meal."
+   },
+   "vagusAff": {
+    "name": "Vagal afferents",
+    "kind": "Nerve",
+    "systems": [
+     "nervous",
+     "digestive"
+    ],
+    "related": [
+     "nts",
+     "eec",
+     "icell"
+    ],
+    "ms": "Nerve fibres that carry messages from your gut up to your brain: ‘I’m stretched’, ‘fat has arrived’, ‘I’m full’.",
+    "hs": "Most of the vagus nerve’s fibres (about 80%) carry signals up from the organs, not down. In the gut they sense stretch and respond to CCK, GLP-1 and serotonin.",
+    "college": "Intraganglionic laminar endings sense tension; mucosal endings sense chemicals. Cell bodies in the nodose ganglion; central terminals in the nucleus of the solitary tract. CCK acts on CCK1 receptors on these terminals.",
+    "phd": "Genetically defined vagal afferent classes (GLP1R⁺ stretch, GPR65⁺ nutrient) separately control satiation and gastric motility (Williams et al. 2016)."
+   },
+   "nts": {
+    "name": "Nucleus of the solitary tract",
+    "kind": "Brainstem",
+    "systems": [
+     "nervous"
+    ],
+    "related": [
+     "vagusAff",
+     "arcuate"
+    ],
+    "link": {
+     "href": "brain.html#anatomy",
+     "label": "The brain page"
+    },
+    "ms": "A spot in the brainstem where gut messages arrive first.",
+    "hs": "The NTS collects signals from the gut, combines them and passes them on to the hypothalamus. Next door, the area postrema senses toxins in the blood and can make you vomit.",
+    "college": "Integrates vagal afferent input, projects to the parabrachial nucleus and hypothalamus, and drives vagovagal reflexes through the dorsal motor nucleus of the vagus (accommodation, acid, motility)."
+   },
+   "arcuate": {
+    "name": "Hypothalamus (arcuate nucleus)",
+    "kind": "Brain",
+    "systems": [
+     "nervous",
+     "endocrine"
+    ],
+    "related": [
+     "nts",
+     "xcell"
+    ],
+    "ms": "The part of the brain that decides whether you feel hungry or full.",
+    "hs": "In the arcuate nucleus, one set of neurons makes you hungry (AgRP/NPY) and another makes you full (POMC). Ghrelin switches on the hunger ones; PYY, GLP-1 and the fat hormone leptin switch on the full ones.",
+    "college": "AgRP/NPY neurons are activated by ghrelin and inhibited by PYY₃₋₃₆ (Y2 receptors) and leptin; POMC neurons release α-MSH onto MC4R, whose mutation is the commonest monogenic cause of obesity."
+   },
+   "xcell": {
+    "name": "Ghrelin cells",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "fundus",
+     "arcuate"
+    ],
+    "ms": "Cells in your empty stomach that make the hunger hormone, ghrelin.",
+    "hs": "Ghrelin rises before meals and falls after eating. It makes you hungry and also starts the stomach’s housekeeping waves.",
+    "college": "X/A-like cells in oxyntic mucosa; ghrelin (acylated by GOAT) acts on GHS-R1a in the arcuate nucleus and vagal afferents, and also releases growth hormone."
+   },
+   "icell": {
+    "name": "I cells (CCK)",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "duodenum",
+     "gallbladder",
+     "pancreas"
+    ],
+    "ms": "Cells in the duodenum that release CCK when fat and protein arrive. CCK says ‘slow down, I’m busy’.",
+    "hs": "CCK makes the gallbladder squeeze out bile, the pancreas release enzymes and the stomach empty more slowly. It also makes you feel full.",
+    "college": "CCK is released within minutes of fat and protein entering the duodenum, has a half-life of a few minutes and acts mainly locally on vagal afferent CCK1 receptors."
+   },
+   "lcell": {
+    "name": "L cells (GLP-1, PYY)",
+    "kind": "Hormone cell",
+    "systems": [
+     "endocrine",
+     "digestive"
+    ],
+    "related": [
+     "ileum",
+     "microbiota"
+    ],
+    "ms": "Cells near the end of the small intestine and in the colon that release ‘I’m full’ hormones and help control blood sugar.",
+    "hs": "When nutrients reach the ileum, L cells release GLP-1, which boosts insulin and slows the stomach, and PYY, which reduces appetite. Short-chain fatty acids from bacteria also stimulate them.",
+    "college": "GLP-1 is an incretin, amplifying glucose-stimulated insulin secretion; it is degraded by DPP-4 within minutes (hence gliptins and long-acting agonists). PYY₃₋₃₆ acts on Y2 receptors to reduce food intake.",
+    "phd": "The ‘incretin effect’ (oral vs IV glucose) accounts for ~50–70% of the insulin response to a meal and is reduced in type 2 diabetes."
+   },
+   "microbiota": {
+    "name": "Gut microbiota",
+    "kind": "Community",
+    "systems": [
+     "digestive",
+     "immune",
+     "endocrine"
+    ],
+    "related": [
+     "colon",
+     "goblet",
+     "lcell"
+    ],
+    "ms": "Trillions of bacteria living in your large intestine. They digest fibre for you and help keep out germs.",
+    "hs": "About 38 trillion bacteria of hundreds of species. They ferment fibre into short-chain fatty acids, make vitamin K and some B vitamins, train the immune system and crowd out harmful microbes.",
+    "college": "Dominated by Bacillota (Firmicutes) and Bacteroidota; fermentation yields acetate, propionate and butyrate (~60:20:20), H₂, CO₂ and methane. Colonisation resistance against C. difficile depends on secondary bile acids made by microbes.",
+    "phd": "Diet reshapes the community within days (David et al. 2014), but long-term fibre loss can extinguish taxa across generations (Sonnenburg et al. 2016); faecal microbiota transplantation cures recurrent C. difficile in ~90% of cases."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "Everything your gut absorbs goes into the blood. After a meal, extra blood rushes to your gut to carry it away.",
+    "hs": "Gut blood flow doubles after a meal and falls by more than half in hard exercise. Blood from the intestine goes first to the liver through the portal vein.",
+    "college": "The splanchnic circulation takes ~25% of cardiac output at rest and holds a large blood reservoir that sympathetic venoconstriction can mobilise in haemorrhage or exercise. Absorbed nutrients pass the liver first (first-pass metabolism).",
+    "phd": "Postprandial hyperaemia is driven by nutrients (especially fat and glucose) via local metabolites, NO and gut peptides; mesenteric ischaemia (‘intestinal angina’) causes pain after meals for the same reason."
+   },
+   "nervous": {
+    "ms": "Your gut has its own nervous system, sometimes called the ‘second brain’. It can run digestion even without your brain.",
+    "hs": "The enteric nervous system has about 500 million neurons. The vagus nerve connects it to the brain: ‘rest and digest’ signals speed digestion; ‘fight or flight’ signals slow it.",
+    "college": "Parasympathetic (vagal, sacral) input excites motility and secretion; sympathetic (prevertebral ganglia) input inhibits them and constricts vessels. Most vagal fibres are afferent, carrying satiety, nausea and pain signals.",
+    "phd": "The ENS develops from vagal and sacral neural crest; failure of migration (RET, EDNRB mutations) leaves an aganglionic colon in Hirschsprung disease, and α-synuclein pathology may start in enteric neurons in Parkinson’s disease."
+   },
+   "endocrine": {
+    "ms": "Your gut makes more kinds of hormones than any other organ. They control digestion, hunger and even blood sugar.",
+    "hs": "Gastrin, secretin, CCK, GLP-1, PYY and ghrelin come from cells scattered in the gut lining. GLP-1 helps the pancreas release insulin after a meal.",
+    "college": "Gut hormones coordinate the phases of digestion (gastrin, secretin, CCK), appetite (ghrelin, PYY, GLP-1) and glucose homeostasis (the incretins GLP-1 and GIP). The gut is the largest endocrine organ by cell number.",
+    "phd": "Incretin-based drugs (GLP-1 and dual GIP/GLP-1 agonists) have transformed treatment of diabetes and obesity; neuroendocrine tumours of the gut can secrete gastrin, VIP or serotonin (carcinoid syndrome)."
+   },
+   "respiratory": {
+    "ms": "The diaphragm, your breathing muscle, sits right on top of your stomach. A very full stomach can make it harder to take deep breaths.",
+    "hs": "A full stomach pushes up on the diaphragm. Acid reflux can reach the airways and trigger coughing or asthma. Bacteria ferment fibre and make hydrogen, which is breathed out.",
+    "college": "Breath tests exploit gut–lung exchange: hydrogen and methane from fermentation (lactose intolerance, SIBO) and ¹³CO₂ from urea split by H. pylori urease. Aspiration of gastric contents causes pneumonitis.",
+    "phd": "The swallow–breath cycle is coordinated in the brainstem so swallows fall in expiration; this is impaired after stroke and in COPD, raising the risk of aspiration."
+   },
+   "digestive": {
+    "ms": "The stomach and gut are the heart of the digestive system, with help from the mouth, liver, gallbladder and pancreas.",
+    "hs": "Digestion is mechanical (chewing, churning) and chemical (acid and enzymes), and absorption happens mostly in the small intestine. The liver and pancreas add bile and enzymes.",
+    "college": "Digestion and absorption are coordinated by the ENS and gut hormones in cephalic, gastric and intestinal phases, with the pancreas and liver as accessory glands.",
+    "phd": "Nutrient sensing throughout the tract feeds back on upstream function (the duodenal and ileal brakes), so the whole tract behaves as a regulated delivery system."
+   },
+   "urinary": {
+    "ms": "Your gut and kidneys work together to keep the right amount of water and salt in your body.",
+    "hs": "The gut absorbs about 9 litres of fluid a day; the kidneys then get rid of the extra. Severe diarrhoea or vomiting dehydrates you, and the kidneys respond by saving water and salt.",
+    "college": "The alkaline tide makes urine more alkaline after meals; diarrhoea loses bicarbonate (a normal anion gap acidosis) and vomiting loses acid (metabolic alkalosis). Oxalate absorption from the gut drives kidney stones, especially with fat malabsorption.",
+    "phd": "Enteric hyperoxaluria follows ileal resection or bariatric surgery: unabsorbed fatty acids bind calcium, freeing oxalate for colonic absorption."
+   },
+   "immune": {
+    "ms": "Your gut holds most of your body’s immune cells. They let food and friendly bacteria through but fight germs.",
+    "hs": "Stomach acid kills many germs; the gut lining has Peyer’s patches and immune cells that make antibodies (IgA). Friendly bacteria help train the immune system.",
+    "college": "Gut-associated lymphoid tissue makes more IgA than all other antibodies combined (~3 g/day). Oral tolerance prevents reactions to food; its failure contributes to coeliac disease (HLA-DQ2/DQ8, anti-tissue transglutaminase) and food allergy.",
+    "phd": "Butyrate and other SCFAs induce colonic regulatory T cells through HDAC inhibition and FFAR2; segmented filamentous bacteria induce Th17 cells, showing that specific microbes tune immune tone."
+   },
+   "musculoskeletal": {
+    "ms": "Your gut needs muscles to swallow and push food, and your bones need calcium and vitamin D from food.",
+    "hs": "Calcium is absorbed mostly in the duodenum, helped by vitamin D. Coeliac disease and other malabsorption can weaken bones. The muscles of your belly help push during a bowel movement.",
+    "college": "Calcium absorption (TRPV6, calbindin) is vitamin D-dependent; malabsorption causes osteomalacia and osteoporosis. The pelvic floor and abdominal muscles coordinate defaecation (dyssynergia causes constipation).",
+    "phd": "Gut-derived serotonin inhibits bone formation through osteoblast Htr1b receptors, and the microbiota influence bone mass via immune and SCFA pathways (mostly from animal models)."
+   },
+   "integumentary": {
+    "ms": "Sometimes gut problems show on the skin. Coeliac disease can cause an itchy rash.",
+    "hs": "Dermatitis herpetiformis is an itchy blistering rash caused by coeliac disease. A shortage of iron, zinc or vitamins from poor absorption can affect skin, hair and nails.",
+    "college": "Dermatitis herpetiformis (IgA against epidermal transglutaminase) responds to a gluten-free diet; inflammatory bowel disease is associated with erythema nodosum and pyoderma gangrenosum."
+   },
+   "reproductive": {
+    "ms": "In pregnancy, hormones slow the gut down, and the growing baby squashes the stomach, so heartburn and constipation are common.",
+    "hs": "Progesterone relaxes smooth muscle, slowing the gut and loosening the sphincter at the bottom of the oesophagus. Some gut bacteria help recycle oestrogen.",
+    "college": "Progesterone slows transit and lowers LES pressure; the ‘oestrobolome’ (bacterial β-glucuronidases) deconjugates oestrogens for reabsorption. Untreated coeliac disease is associated with infertility and miscarriage.",
+    "phd": "Hyperemesis gravidarum is linked to GDF15 signalling on the area postrema (Fejzo et al. 2024)."
+   }
+  },
+  "questions": [
+   {
+    "id": "gut-cholera",
+    "scenario": "cholera",
+    "title": {
+     "ms": "Litres of watery diarrhoea",
+     "college": "Profuse watery diarrhoea after drinking unsafe water"
+    },
+    "background": [
+     "digest",
+     "motility"
+    ],
+    "setting": {
+     "ms": "Amir, 30, drank water from a well after a flood. A day later he has diarrhoea that looks like rice water: many litres of it, much more than he has drunk.",
+     "hs": "Amir, 30, drank unsafe water after a flood. A bacterium in his small intestine releases a toxin into the cells lining it. He now passes several litres of watery stool a day, far more than he drinks.",
+     "college": "A 30-year-old after drinking contaminated water in a flood zone. A toxin-producing bacterium colonises his small intestine. Stool output is many litres a day, painless and watery, and exceeds his intake.",
+     "phd": "A 30-year-old with acute painless ‘rice-water’ diarrhoea after drinking contaminated water, a toxigenic Vibrio infection of the small intestine, stool output several litres a day."
+    },
+    "ask": {
+     "ms": "Where does all that water come from?",
+     "college": "What is the source of the stool water?"
+    },
+    "hypotheses": [
+     {
+      "id": "drink",
+      "text": {
+       "ms": "From the water he drinks: it just isn’t soaked up and runs straight through.",
+       "college": "Ingested fluid that is no longer absorbed: a pure failure of absorption."
+      },
+      "reconcile": {
+       "ms": "He loses far more than he drinks, so it can’t all be his drinks. The extra water comes out of his own body.",
+       "college": "Stool output exceeds intake many times over, so this is not just failed absorption: there is active secretion into the lumen. The water balance readout shows the deficit."
+      }
+     },
+     {
+      "id": "colon",
+      "text": {
+       "ms": "His large bowel has stopped soaking water back up.",
+       "college": "The colon has stopped absorbing water."
+      },
+      "reconcile": {
+       "ms": "The large bowel still works, and can soak up a few litres a day. The trouble is that far more than that arrives from the small intestine above it.",
+       "college": "The colon can salvage several litres a day, but the small intestine is delivering more than that maximum. The colon is overwhelmed, not broken."
+      }
+     },
+     {
+      "id": "secrete",
+      "text": {
+       "ms": "From his blood: the gut lining pumps salt into the gut, and water follows the salt.",
+       "college": "Active chloride secretion by the small intestine, with water following from the blood."
+      },
+      "reconcile": {
+       "ms": "Yes. The toxin switches on a salt pump in the gut lining and keeps it on. Salt pours into the gut, water follows it out of his blood, and he loses litres a day. That is why he can get dehydrated so fast.",
+       "college": "Yes. The toxin keeps cAMP high in enterocytes: CFTR chloride channels stay open (secretion) and NHE3 is inhibited (less sodium absorption). Water follows the salt out of the extracellular fluid, so stool output outruns colonic salvage and the body loses water quickly."
+      }
+     }
+    ],
+    "correct": "secrete",
+    "watch": [
+     "stool",
+     "bal",
+     "bristol"
+    ],
+    "expect": {
+     "stool": "up",
+     "bal": "down",
+     "bristol": "up"
+    },
+    "deeper": "Cholera toxin ADP-ribosylates Gsα, locking adenylyl cyclase on; the rise in cAMP activates PKA, which opens apical CFTR (Cl⁻ secretion from crypts) and inhibits NHE3-mediated Na⁺ absorption in villi. The epithelium is not damaged, so Na⁺–glucose cotransport through SGLT1 still works: the basis of oral rehydration. The stool is isotonic with high Na⁺ and K⁺ and bicarbonate loss, so untreated cases develop hypovolaemic shock, hypokalaemia and a metabolic acidosis. Sources: Boron and Boulpaep, 3rd ed., ch. 44; Guyton and Hall, 14th ed., ch. 66.",
+    "sources": [
+     "boron3",
+     "guyton14"
+    ],
+    "leadsTo": [
+     "cholera-shock"
+    ]
+   },
+   {
+    "id": "gut-ors",
+    "scenario": "ors",
+    "title": {
+     "ms": "A cheap drink that saves lives",
+     "college": "Salt and sugar in clean water"
+    },
+    "background": [
+     "digest"
+    ],
+    "setting": {
+     "ms": "Amir still has the toxin in his gut. The nurse gives him a drink of clean water with a little salt and a little sugar in it, and he sips it all day.",
+     "hs": "Amir still has the toxin in his gut, so the salt pump is still switched on. He is given oral rehydration solution: clean water with sodium and glucose in measured amounts, and he drinks it steadily.",
+     "college": "The same patient, toxin still present, is given oral rehydration solution (sodium and glucose in near-equimolar amounts) and drinks it continuously.",
+     "phd": "The same patient on reduced-osmolarity oral rehydration solution (Na⁺ 75 mmol/L, glucose 75 mmol/L), toxin still active."
+    },
+    "ask": {
+     "ms": "What does the drink do?",
+     "college": "How does oral rehydration change the picture?"
+    },
+    "hypotheses": [
+     {
+      "id": "worse",
+      "text": {
+       "ms": "It makes the diarrhoea worse: more water in means more water out.",
+       "college": "It worsens the diarrhoea: added fluid simply runs through."
+      },
+      "reconcile": {
+       "ms": "Plain water would mostly run through. The salt and sugar together change that: they are taken in by a pump the toxin doesn’t switch off, and water follows them into the body.",
+       "college": "Without solute coupling, much of the fluid would be lost. Na⁺–glucose cotransport is intact, so water is absorbed with the solute and balance turns positive."
+      }
+     },
+     {
+      "id": "stops",
+      "text": {
+       "ms": "It stops the diarrhoea by fixing the gut.",
+       "college": "It stops the secretion and cures the diarrhoea."
+      },
+      "reconcile": {
+       "ms": "The diarrhoea goes on, because the toxin is still there. The drink doesn’t stop the water coming out; it puts more water back in than comes out.",
+       "college": "Secretion continues while the toxin acts: stool output stays high. ORS works by replacing the loss, not by stopping it."
+      }
+     },
+     {
+      "id": "replace",
+      "text": {
+       "ms": "The diarrhoea goes on, but the body takes in more water than it loses.",
+       "college": "Stool output stays high, but absorption outpaces loss: water balance turns positive."
+      },
+      "reconcile": {
+       "ms": "Yes. Sugar and salt are carried into the gut lining together by a pump that still works, and water follows them. He still has diarrhoea, but now he takes in more water than he loses, so he doesn’t dry out.",
+       "college": "Yes. SGLT1 couples Na⁺ and glucose uptake and is untouched by cAMP, so water follows the absorbed solute. Stool output is still raised, but the balance readout turns positive. This is why ORS cut cholera deaths so sharply."
+      }
+     }
+    ],
+    "correct": "replace",
+    "watch": [
+     "stool",
+     "bal",
+     "scfa"
+    ],
+    "expect": {
+     "stool": "up",
+     "bal": "up"
+    },
+    "deeper": "Two glucose-coupled Na⁺ ions per SGLT1 cycle carry water both osmotically and, it has been argued, by cotransport; the transporter is independent of the cAMP pathway that drives secretion. Reduced-osmolarity ORS (245 mOsm/L, WHO 2002) lowers stool output and the need for unscheduled intravenous fluid compared with the older 311 mOsm/L formula. Severe dehydration still needs intravenous fluid first. Sources: Boron and Boulpaep, 3rd ed., ch. 44; Guyton and Hall, 14th ed., ch. 66.",
+    "sources": [
+     "boron3",
+     "guyton14"
+    ],
+    "leadsTo": [
+     "cholera-shock"
+    ]
+   },
+   {
+    "id": "gut-lactose",
+    "scenario": "lactose",
+    "title": {
+     "ms": "A big glass of milk",
+     "college": "A glass of milk without lactase"
+    },
+    "background": [
+     "digest",
+     "axis"
+    ],
+    "setting": {
+     "ms": "Lin, 22, rarely drinks milk. Like most adults in the world, her gut no longer makes much of the enzyme that splits milk sugar. Today she drinks a big glass of milk.",
+     "hs": "Lin, 22, has lactase non-persistence: like most adults worldwide, her small intestine makes little lactase, the enzyme that splits lactose into glucose and galactose. She drinks a large glass of milk.",
+     "college": "A 22-year-old with lactase non-persistence (low brush-border lactase) drinks about 500 mL of milk, roughly 25 g of lactose.",
+     "phd": "A 22-year-old with adult-type hypolactasia ingests ~25 g of lactose in milk; no small-intestinal disease."
+    },
+    "ask": {
+     "ms": "What happens to the milk sugar?",
+     "college": "What happens to the lactose, and what would a breath test show?"
+    },
+    "hypotheses": [
+     {
+      "id": "allergy",
+      "text": {
+       "ms": "Her immune system attacks the milk, like an allergy.",
+       "college": "An immune reaction to milk protein."
+      },
+      "reconcile": {
+       "ms": "That is milk allergy, which is something different. Here nothing is wrong with her immune system: she just can’t split the sugar.",
+       "college": "Cow’s milk protein allergy is immune-mediated. Lactose intolerance is a sugar-handling problem: no immune reaction is involved."
+      }
+     },
+     {
+      "id": "pass",
+      "text": {
+       "ms": "The sugar just passes through and comes out unchanged.",
+       "college": "The lactose passes out in the stool unchanged."
+      },
+      "reconcile": {
+       "ms": "It doesn’t get that far unchanged. When it reaches the large bowel, the bacteria there eat it.",
+       "college": "Colonic bacteria ferment almost all of it before it can be excreted, which is why breath hydrogen rises and stool pH falls."
+      }
+     },
+     {
+      "id": "ferment",
+      "text": {
+       "ms": "It reaches the large bowel, where bacteria eat it and make gas, and stools get looser.",
+       "college": "Unabsorbed lactose reaches the colon: fermentation, hydrogen on the breath, acidic and looser stools."
+      },
+      "reconcile": {
+       "ms": "Yes. The sugar isn’t taken in, so it carries on to the large bowel. Bacteria there eat it and make gas, including hydrogen, which goes into her blood and out in her breath. The sugar also holds water in the gut, so stools get looser.",
+       "college": "Yes. Lactose stays in the lumen, holding water osmotically, and colonic bacteria ferment it to short-chain fatty acids, hydrogen, CO₂ and methane. Breath H₂ rises (> 20 ppm is the usual positive test), stool pH falls and stools loosen."
+      }
+     }
+    ],
+    "correct": "ferment",
+    "watch": [
+     "h2",
+     "scfa",
+     "fph",
+     "stool"
+    ],
+    "expect": {
+     "h2": "up",
+     "scfa": "up",
+     "fph": "down",
+     "stool": "up"
+    },
+    "deeper": "Lactase (LCT) expression falls after weaning in most mammals; persistence into adulthood is due to cis-regulatory variants upstream of LCT (e.g. −13910 C>T in Europeans), under strong recent selection in dairying populations. Symptoms depend on the dose, gastric emptying and colonic adaptation: many people with non-persistence tolerate ~12 g of lactose (a glass of milk) with little trouble. A hydrogen breath test rise of ≥ 20 ppm over baseline is positive; methane producers can give false negatives. Sources: Boron and Boulpaep, 3rd ed., ch. 45; den Besten et al. 2013.",
+    "sources": [
+     "boron3",
+     "denbesten2013"
+    ],
+    "leadsTo": []
+   }
+  ],
+  "alter": {
+   "title": "Your gut",
+   "healthy": "A healthy gut eating a mixed meal: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.",
+   "scenarios": [
+    {
+     "id": "hpylori",
+     "starter": true,
+     "group": "Stomach",
+     "name": "A duodenal ulcer from H. pylori",
+     "params": {
+      "hp": "hpylori"
+     },
+     "ms": "Bacteria in the stomach turn the acid up and weaken the lining: an ulcer forms just past the pylorus.",
+     "college": "Antral gastritis suppresses D cells; gastrin and acid rise and the duodenum is overwhelmed."
+    },
+    {
+     "id": "nsaidPpi",
+     "group": "Stomach",
+     "name": "NSAIDs, protected by a PPI",
+     "params": {
+      "hp": "nsaid",
+      "ppi": "1"
+     },
+     "ms": "Painkillers weaken the stomach lining, but a proton-pump inhibitor keeps acid so low that the ulcer heals.",
+     "college": "COX-1 blockade cuts prostaglandin defence; PPI co-therapy keeps intragastric pH high. Note the hypergastrinaemia and the oral bacteria in the colon."
+    },
+    {
+     "id": "lactose",
+     "starter": true,
+     "group": "Absorption",
+     "name": "Lactose intolerance and a glass of milk",
+     "params": {
+      "lactase": "0",
+      "meal": "milk"
+     },
+     "ms": "No lactase: the milk sugar reaches the colon, where bacteria ferment it into gas. Watch the breath hydrogen rise.",
+     "college": "Lactase non-persistence: positive breath-hydrogen test, osmotic diarrhoea and a bifidobacterial bloom."
+    },
+    {
+     "id": "coeliac",
+     "group": "Absorption",
+     "name": "Coeliac disease",
+     "params": {
+      "coeliac": "0.85",
+      "meal": "toast"
+     },
+     "ms": "Gluten in the toast damages the villi: less is absorbed, more reaches the colon, and the stools are loose.",
+     "college": "Marsh 3b villous atrophy: malabsorption, fermentation of unabsorbed carbohydrate and faster transit."
+    },
+    {
+     "id": "cholera",
+     "starter": true,
+     "group": "Absorption",
+     "name": "Cholera",
+     "params": {
+      "cholera": "1",
+      "meal": "water"
+     },
+     "ms": "Cholera toxin makes the gut pour out salt and water: many litres a day. Add oral rehydration to see what saves lives.",
+     "college": "cAMP-driven CFTR secretion with NHE3 inhibition; stool output exceeds colonic salvage."
+    },
+    {
+     "id": "ors",
+     "group": "Absorption",
+     "name": "Cholera treated with oral rehydration",
+     "params": {
+      "cholera": "1",
+      "ors": "1",
+      "meal": "water"
+     },
+     "ms": "The toxin is still there, but sugar and salt in the drink pull water back in through SGLT1.",
+     "college": "SGLT1-coupled absorption is preserved, so glucose–salt solution replaces most of the loss."
+    },
+    {
+     "id": "gastroparesis",
+     "group": "Movement",
+     "name": "Diabetic gastroparesis",
+     "params": {
+      "icc": "0.35"
+     },
+     "ms": "Long-term diabetes has damaged the pacemaker cells: the stomach empties far too slowly, and you feel sick and full.",
+     "college": "ICC loss: dysrhythmic slow waves, weak antral contractions, over 10% retained at 4 h."
+    },
+    {
+     "id": "opioid",
+     "group": "Movement",
+     "name": "Opioids on a low-fibre diet",
+     "params": {
+      "opioid": "1",
+      "fibre": "10"
+     },
+     "ms": "Strong painkillers quieten the gut’s nerves and little fibre gives little bulk: hard stools, a slow colon.",
+     "college": "μ-opioid inhibition of enteric neurons plus low fibre: colonic transit over 60 h, Bristol type 1–2."
+    },
+    {
+     "id": "abx",
+     "group": "Diet and microbes",
+     "name": "A course of antibiotics",
+     "params": {
+      "abx": "1"
+     },
+     "ms": "Antibiotics kill gut bacteria as well as germs: less fermentation, looser stools.",
+     "college": "Lower diversity and SCFA production, antibiotic-associated diarrhoea, C. difficile risk."
+    },
+    {
+     "id": "glp1",
+     "group": "Movement",
+     "name": "A GLP-1 drug and a fry-up",
+     "params": {
+      "glp1": "1",
+      "meal": "fryup"
+     },
+     "ms": "The medicine slows the stomach and makes you full fast: a big greasy meal sits there for hours.",
+     "college": "Pharmacological GLP-1 agonism plus a high-fat meal: markedly delayed emptying, high satiety, nausea."
+    },
+    {
+     "id": "runFull",
+     "group": "Movement",
+     "name": "A run straight after a fry-up",
+     "params": {
+      "meal": "fryup",
+      "hour": 17.5
+     },
+     "ms": "The fry-up meets a hard run: blood is sent to the legs and the stomach barely empties.",
+     "college": "Exercise above ~70% VO₂max cuts splanchnic flow and slows gastric emptying, worst with fat."
+    },
+    {
+     "id": "highFibre",
+     "group": "Diet and microbes",
+     "name": "A high-fibre diet",
+     "params": {
+      "fibre": "50"
+     },
+     "ms": "Plenty of fibre feeds the good bacteria, makes more of their useful acids and keeps things moving.",
+     "college": "More butyrate producers and SCFA, faster colonic transit, softer stools."
+    }
+   ],
+   "notes": {
+    "anatUlcer": {
+     "ms": "An ulcer has formed in the {where}: you can see it on the stomach map.",
+     "college": "Peptic ulcer in the {where}, drawn on the tract; acid load {acid} mmol/day against weakened defences."
+    },
+    "anatHeal": {
+     "ms": "The ulcer in the {where} is healing because the acid is so low.",
+     "college": "Acid suppression is letting the {where} ulcer heal."
+    },
+    "anatCoeliac": {
+     "ms": "The villi in the close-up are flattened to {vh}% of their normal height, so there is much less surface to absorb food.",
+     "college": "Villous atrophy: villus height {vh}% of normal with deeper crypts; absorptive surface down to {area}%."
+    },
+    "anatCholera": {
+     "ms": "The crypts in the villus close-up are pouring out salt and water: about {sec} litres a day.",
+     "college": "Crypt Cl⁻ secretion through CFTR adds ~{sec} L/day to the small-intestinal load."
+    },
+    "anatSlow": {
+     "ms": "Two hours after the meal, the stomach on the map is still {left2}% full (a healthy one: {hleft2}%).",
+     "college": "Slower gastric emptying: {left2}% retained at 2 h (healthy {hleft2}%)."
+    },
+    "anatPpi": {
+     "ms": "The acid cells in the gastric gland are resting, but gastrin is high ({gas} pg/mL) because the stomach isn’t acidic enough to switch it off.",
+     "college": "Acid suppression removes the somatostatin brake: fasting gastrin {gas} pg/mL (healthy {hgas})."
+    },
+    "motGlp1": {
+     "ms": "The GLP-1 medicine slows the stomach: half the meal takes {t50} minutes to leave instead of {ht50}.",
+     "college": "GLP-1 receptor agonism slows gastric emptying: T½ {t50} min (healthy {ht50})."
+    },
+    "motMalabs": {
+     "ms": "Food that isn’t absorbed holds water in the gut, so stools are looser: about {stool} mL of water a day.",
+     "college": "Osmotic load from malabsorbed carbohydrate: stool water {stool} mL/day, Bristol type {bristol}."
+    },
+    "motOrs": {
+     "ms": "Oral rehydration doesn’t stop the diarrhoea (still {stoolL} litres a day), but sugar and salt pull enough water back in to replace it: you gain {bal} litres a day instead of losing it.",
+     "college": "ORS leaves stool output high ({stoolL} L/day) but SGLT1-coupled absorption restores a positive water balance of {bal} L/day."
+    },
+    "motRun": {
+     "ms": "You’re running: blood is sent to your legs, and two hours after eating your stomach still holds {left2}% of the meal.",
+     "college": "Exercise above ~70% VO₂max cuts splanchnic flow and slows emptying: {left2}% retained at 2 h, T½ {t50} min."
+    },
+    "motCholera": {
+     "ms": "With the cholera toxin, stool water is about {stoolL} litres a day: far more than the colon can soak up.",
+     "college": "Stool output {stoolL} L/day: secretion exceeds colonic salvage (~4.5 L/day max)."
+    },
+    "motFibre": {
+     "ms": "With {fibre} g of fibre a day, waste takes about {ctt} hours to get through the colon.",
+     "college": "Colonic transit {ctt} h on {fibre} g/day of fibre (healthy ~35 h)."
+    },
+    "motAbx": {
+     "ms": "Fewer bacteria make less of the acids that help the colon soak up water, so stools are looser.",
+     "college": "Reduced SCFA-coupled Na⁺ absorption: stool water {stool} mL/day."
+    },
+    "digVagus": {
+     "ms": "Without the vagus nerve, the smell and taste of food no longer switch acid on: the peak is {peak} instead of {hpeak} mmol an hour.",
+     "college": "Vagotomy abolishes the cephalic phase and blunts gastric-phase reflexes: peak acid output {peak} mmol/h (healthy {hpeak})."
+    },
+    "digSlow": {
+     "ms": "Food stays in the stomach longer, so the stomach keeps making acid for longer.",
+     "college": "Delayed emptying prolongs the gastric phase: acid {acid} mmol over the 12 h after the meal (healthy {hacid})."
+    },
+    "digMeal": {
+     "ms": "This meal has {prot} g of protein, so gastrin peaks at {gpk} pg/mL.",
+     "college": "Peptides drive antral G cells: gastrin peak {gpk} pg/mL; fat drives CCK and pancreatic enzymes."
+    },
+    "axisPpi": {
+     "ms": "With less acid, more mouth bacteria survive the trip and settle in the colon.",
+     "college": "Oral taxa make up {oral}% of the colonic community (healthy <1%)."
+    },
+    "axisLactose": {
+     "ms": "Undigested milk sugar feeds the colon’s bacteria: breath hydrogen rises by {h2} ppm.",
+     "college": "Lactose fermentation raises breath H₂ by {h2} ppm (a positive test is > 20)."
+    },
+    "axisCoeliac": {
+     "ms": "Food the damaged villi couldn’t absorb reaches the colon and is fermented.",
+     "college": "Malabsorbed carbohydrate adds {mal} g/day of substrate for fermentation; breath H₂ rises {h2} ppm."
+    },
+    "axisSlow": {
+     "ms": "The stomach stays stretched, so you still feel full and a bit sick hours later.",
+     "college": "Persistent distension: fullness {full}/10 at 4 h (healthy {hfull})."
+    },
+    "axisCholera": {
+     "ms": "The flood of water washes many of the colon’s bacteria out.",
+     "college": "Rapid transit and dilution shrink the colonic community and its fermentation."
+    },
+    "axisMeal": {
+     "ms": "With {meal}, CCK peaks at {cck} pmol/L and you feel {full}/10 full an hour later.",
+     "college": "After {meal}, CCK peaks at {cck} pmol/L and GLP-1 at {glp} pmol/L; fullness is {full}/10 at 1 h."
+    }
+   }
+  }
+ },
+ "organ-glossary": {
+  "chyme": {
+   "def": "The thick, soupy mix of partly digested food, acid and juices that the stomach passes to the small intestine.",
+   "match": [
+    "chyme"
+   ]
+  },
+  "peristalsis": {
+   "def": "A wave of muscle contraction with relaxation ahead of it that pushes contents along a tube.",
+   "match": [
+    "peristalsis",
+    "peristaltic"
+   ]
+  },
+  "segmentation": {
+   "def": "Standing ring contractions that switch position with each slow wave, mixing the contents without moving them far.",
+   "match": [
+    "segmentation"
+   ]
+  },
+  "migrating motor complex": {
+   "def": "The fasting ‘housekeeper’ pattern: every 90–120 minutes a band of strong contractions sweeps from the stomach to the end of the small intestine.",
+   "match": [
+    "migrating motor complex",
+    "MMC"
+   ]
+  },
+  "slow waves": {
+   "def": "Rhythmic rises and falls of the smooth muscle’s voltage, set by pacemaker cells. Each one is a chance to contract.",
+   "match": [
+    "slow waves",
+    "slow wave",
+    "slow-wave"
+   ]
+  },
+  "interstitial cells of Cajal": {
+   "def": "Pacemaker cells in the gut wall that generate slow waves (ICC).",
+   "match": [
+    "interstitial cells of Cajal",
+    "ICC"
+   ]
+  },
+  "enteric nervous system": {
+   "def": "The gut’s own network of about 500 million neurons, in two plexuses, which can run digestion on its own.",
+   "match": [
+    "enteric nervous system",
+    "ENS"
+   ]
+  },
+  "myenteric plexus": {
+   "def": "Auerbach’s plexus, the nerve network between the muscle layers that controls motility.",
+   "match": [
+    "myenteric plexus",
+    "Auerbach’s plexus"
+   ]
+  },
+  "submucosal plexus": {
+   "def": "Meissner’s plexus, the nerve network in the submucosa that controls secretion and blood flow.",
+   "match": [
+    "submucosal plexus",
+    "Meissner’s plexus"
+   ]
+  },
+  "vagus nerve": {
+   "def": "The 10th cranial nerve, linking the brainstem and the gut in both directions; most of its fibres carry signals up to the brain.",
+   "match": [
+    "vagus nerve",
+    "vagus",
+    "vagal"
+   ]
+  },
+  "vagotomy": {
+   "def": "Cutting the vagus nerve to the stomach, once a treatment for ulcers.",
+   "match": [
+    "vagotomy"
+   ]
+  },
+  "gastroparesis": {
+   "def": "A stomach that empties too slowly without any blockage, often from diabetes damaging nerves and pacemaker cells.",
+   "match": [
+    "gastroparesis"
+   ]
+  },
+  "gastric emptying": {
+   "def": "How fast the stomach passes its contents on to the duodenum; often given as the time for half of a meal to leave (T½).",
+   "match": [
+    "gastric emptying"
+   ]
+  },
+  "gastrocolic reflex": {
+   "def": "Food entering the stomach wakes up the colon, often causing an urge to go to the toilet after meals.",
+   "match": [
+    "gastrocolic reflex",
+    "gastrocolic"
+   ]
+  },
+  "ileal brake": {
+   "def": "Nutrients reaching the ileum release GLP-1 and PYY, which slow the stomach and small intestine.",
+   "match": [
+    "ileal brake"
+   ]
+  },
+  "accommodation": {
+   "def": "The stomach’s relaxation as it fills, so it can hold a meal without much rise in pressure.",
+   "match": [
+    "accommodation",
+    "receptive relaxation"
+   ]
+  },
+  "retropulsion": {
+   "def": "Chyme being squirted back from the closing pylorus into the stomach, which grinds the food.",
+   "match": [
+    "retropulsion"
+   ]
+  },
+  "parietal cells": {
+   "def": "Stomach cells that secrete hydrochloric acid and intrinsic factor.",
+   "match": [
+    "parietal cells",
+    "parietal cell"
+   ]
+  },
+  "chief cells": {
+   "def": "Stomach cells that secrete pepsinogen, the precursor of pepsin.",
+   "match": [
+    "chief cells",
+    "chief cell"
+   ]
+  },
+  "pepsin": {
+   "def": "A stomach enzyme that digests protein; it is released as pepsinogen and activated by acid.",
+   "match": [
+    "pepsin",
+    "pepsinogen"
+   ]
+  },
+  "gastrin": {
+   "def": "A hormone from G cells in the antrum that stimulates acid secretion.",
+   "match": [
+    "gastrin"
+   ]
+  },
+  "histamine": {
+   "def": "In the stomach, a signal from ECL cells that strongly stimulates parietal cells through H2 receptors.",
+   "match": [
+    "histamine"
+   ]
+  },
+  "somatostatin": {
+   "def": "An inhibitory hormone from D cells that turns down gastrin, histamine and acid.",
+   "match": [
+    "somatostatin"
+   ]
+  },
+  "ECL cells": {
+   "def": "Enterochromaffin-like cells, which release histamine next to parietal cells.",
+   "match": [
+    "ECL cells",
+    "ECL cell",
+    "ECL"
+   ]
+  },
+  "proton pump": {
+   "def": "H⁺/K⁺-ATPase, the pump in parietal cells that secretes acid.",
+   "match": [
+    "proton pump",
+    "H⁺/K⁺-ATPase"
+   ]
+  },
+  "PPI": {
+   "def": "Proton-pump inhibitor (such as omeprazole), a drug that blocks the proton pump.",
+   "match": [
+    "PPI",
+    "PPIs",
+    "proton-pump inhibitor",
+    "proton-pump inhibitors"
+   ]
+  },
+  "H₂ blocker": {
+   "def": "A drug (such as famotidine) that blocks histamine’s H2 receptor on parietal cells.",
+   "match": [
+    "H₂ blocker",
+    "H₂ blockers"
+   ]
+  },
+  "alkaline tide": {
+   "def": "The bicarbonate that enters the blood as the stomach secretes acid, making blood and urine slightly more alkaline after a meal.",
+   "match": [
+    "alkaline tide"
+   ]
+  },
+  "cephalic phase": {
+   "def": "Acid secretion triggered by the sight, smell, taste and thought of food, through the vagus nerve.",
+   "match": [
+    "cephalic phase",
+    "cephalic"
+   ]
+  },
+  "secretin": {
+   "def": "A hormone from the duodenum released by acid; it makes the pancreas secrete bicarbonate.",
+   "match": [
+    "secretin"
+   ]
+  },
+  "CCK": {
+   "def": "Cholecystokinin, a hormone from the duodenum released by fat and protein; it releases bile and pancreatic enzymes, slows the stomach and signals fullness.",
+   "match": [
+    "CCK",
+    "cholecystokinin"
+   ]
+  },
+  "H. pylori": {
+   "def": "Helicobacter pylori, a spiral bacterium living in the stomach’s mucus; it causes most peptic ulcers.",
+   "match": [
+    "H. pylori",
+    "Helicobacter pylori"
+   ]
+  },
+  "NSAIDs": {
+   "def": "Non-steroidal anti-inflammatory drugs such as aspirin and ibuprofen; they block prostaglandins that protect the stomach.",
+   "match": [
+    "NSAIDs",
+    "NSAID"
+   ]
+  },
+  "prostaglandins": {
+   "def": "Local signalling lipids; in the stomach they keep up mucus, bicarbonate and blood flow.",
+   "match": [
+    "prostaglandins",
+    "prostaglandin"
+   ]
+  },
+  "peptic ulcer": {
+   "def": "A sore where acid and pepsin have eaten through the lining of the stomach or duodenum.",
+   "match": [
+    "peptic ulcer",
+    "peptic ulcers",
+    "ulcer",
+    "ulcers"
+   ]
+  },
+  "mucosa": {
+   "def": "The inner lining of the gut: epithelium, lamina propria and a thin muscle layer.",
+   "match": [
+    "mucosa",
+    "mucosal"
+   ]
+  },
+  "submucosa": {
+   "def": "The layer of connective tissue under the mucosa, with larger vessels and the submucosal plexus.",
+   "match": [
+    "submucosa"
+   ]
+  },
+  "serosa": {
+   "def": "The smooth outer coat of the gut, part of the peritoneum.",
+   "match": [
+    "serosa"
+   ]
+  },
+  "villi": {
+   "def": "Finger-like projections of the small-intestinal lining, about 1 mm tall, that increase its surface.",
+   "match": [
+    "villi",
+    "villus",
+    "villous"
+   ]
+  },
+  "brush border": {
+   "def": "The microvilli on each enterocyte, carrying the final digestive enzymes.",
+   "match": [
+    "brush border",
+    "microvilli"
+   ]
+  },
+  "crypts": {
+   "def": "Pits between the villi, with stem cells and secretory cells.",
+   "match": [
+    "crypts",
+    "crypt"
+   ]
+  },
+  "enterocytes": {
+   "def": "The absorbing cells of the intestinal lining.",
+   "match": [
+    "enterocytes",
+    "enterocyte"
+   ]
+  },
+  "goblet cells": {
+   "def": "Cells that secrete mucus.",
+   "match": [
+    "goblet cells",
+    "goblet cell"
+   ]
+  },
+  "Paneth cells": {
+   "def": "Crypt cells that make antimicrobial proteins and support the stem cells.",
+   "match": [
+    "Paneth cells",
+    "Paneth cell"
+   ]
+  },
+  "lacteal": {
+   "def": "The lymph vessel in each villus that carries absorbed fat away.",
+   "match": [
+    "lacteal",
+    "lacteals"
+   ]
+  },
+  "chylomicrons": {
+   "def": "Fat droplets packaged by enterocytes and sent into the lymph.",
+   "match": [
+    "chylomicrons",
+    "chylomicron"
+   ]
+  },
+  "micelles": {
+   "def": "Tiny clusters of bile salts and fat-digestion products that carry fat to the brush border.",
+   "match": [
+    "micelles",
+    "micelle"
+   ]
+  },
+  "bile": {
+   "def": "A greenish fluid made by the liver and stored in the gallbladder; its bile salts help digest and absorb fat.",
+   "match": [
+    "bile",
+    "bile salts"
+   ]
+  },
+  "SGLT1": {
+   "def": "Sodium–glucose co-transporter 1, which carries glucose or galactose into enterocytes with two sodium ions.",
+   "match": [
+    "SGLT1"
+   ]
+  },
+  "GLUT5": {
+   "def": "The fructose transporter on the brush border.",
+   "match": [
+    "GLUT5"
+   ]
+  },
+  "GLUT2": {
+   "def": "The transporter that lets sugars leave the enterocyte into the blood.",
+   "match": [
+    "GLUT2"
+   ]
+  },
+  "PepT1": {
+   "def": "The transporter that absorbs di- and tripeptides, powered by H⁺.",
+   "match": [
+    "PepT1"
+   ]
+  },
+  "NHE3": {
+   "def": "The sodium–hydrogen exchanger that absorbs salt (and so water) in the intestine.",
+   "match": [
+    "NHE3"
+   ]
+  },
+  "CFTR": {
+   "def": "A chloride channel in crypt cells that drives fluid secretion; faulty in cystic fibrosis, jammed open by cholera toxin.",
+   "match": [
+    "CFTR"
+   ]
+  },
+  "lactase": {
+   "def": "The brush-border enzyme that splits lactose into glucose and galactose.",
+   "match": [
+    "lactase"
+   ]
+  },
+  "lactose intolerance": {
+   "def": "Symptoms (gas, bloating, diarrhoea) after milk sugar when lactase is low; most adults worldwide have low lactase (lactase non-persistence).",
+   "match": [
+    "lactose intolerance",
+    "lactase non-persistence"
+   ]
+  },
+  "coeliac disease": {
+   "def": "An immune reaction to gluten that flattens the villi of the small intestine.",
+   "match": [
+    "coeliac disease",
+    "coeliac"
+   ]
+  },
+  "gluten": {
+   "def": "Proteins in wheat, barley and rye that trigger coeliac disease.",
+   "match": [
+    "gluten"
+   ]
+  },
+  "cholera": {
+   "def": "An infection whose toxin makes the small intestine secrete litres of salty water a day.",
+   "match": [
+    "cholera",
+    "cholera toxin"
+   ]
+  },
+  "oral rehydration solution": {
+   "def": "A drink of water, salt and glucose that is absorbed through SGLT1 even in cholera.",
+   "match": [
+    "oral rehydration solution",
+    "oral rehydration"
+   ]
+  },
+  "trypsinogen": {
+   "def": "The inactive form of the pancreatic enzyme trypsin, activated in the duodenum by enteropeptidase.",
+   "match": [
+    "trypsinogen",
+    "trypsin"
+   ]
+  },
+  "enteropeptidase": {
+   "def": "A brush-border enzyme that activates trypsinogen, starting the cascade of pancreatic enzymes.",
+   "match": [
+    "enteropeptidase"
+   ]
+  },
+  "enteroendocrine cells": {
+   "def": "Hormone cells scattered in the gut lining that sense nutrients.",
+   "match": [
+    "enteroendocrine cells",
+    "enteroendocrine"
+   ]
+  },
+  "ghrelin": {
+   "def": "The hunger hormone, made mostly by the empty stomach.",
+   "match": [
+    "ghrelin"
+   ]
+  },
+  "GLP-1": {
+   "def": "Glucagon-like peptide-1, from L cells: it boosts insulin, slows the stomach and makes you feel full. Long-acting copies are used as medicines.",
+   "match": [
+    "GLP-1"
+   ]
+  },
+  "PYY": {
+   "def": "Peptide YY, from L cells in the ileum and colon: it reduces appetite.",
+   "match": [
+    "PYY"
+   ]
+  },
+  "incretin": {
+   "def": "A gut hormone (GLP-1, GIP) that makes the pancreas release more insulin after eating than the same glucose would by vein.",
+   "match": [
+    "incretin",
+    "incretins"
+   ]
+  },
+  "satiety": {
+   "def": "The feeling of fullness that keeps you from eating again; satiation is what ends a meal.",
+   "match": [
+    "satiety",
+    "satiation"
+   ]
+  },
+  "nucleus of the solitary tract": {
+   "def": "The brainstem area that receives the vagus nerve’s signals from the gut (NTS).",
+   "match": [
+    "nucleus of the solitary tract",
+    "NTS"
+   ]
+  },
+  "arcuate nucleus": {
+   "def": "A part of the hypothalamus with hunger (AgRP) and fullness (POMC) neurons.",
+   "match": [
+    "arcuate nucleus",
+    "arcuate"
+   ]
+  },
+  "microbiota": {
+   "def": "The community of microbes living in the gut, mostly in the colon.",
+   "match": [
+    "microbiota",
+    "microbiome",
+    "microbes"
+   ]
+  },
+  "short-chain fatty acids": {
+   "def": "Acetate, propionate and butyrate, made by bacteria fermenting fibre (SCFAs).",
+   "match": [
+    "short-chain fatty acids",
+    "SCFAs",
+    "SCFA"
+   ]
+  },
+  "butyrate": {
+   "def": "A short-chain fatty acid that is the main fuel of colon cells.",
+   "match": [
+    "butyrate"
+   ]
+  },
+  "fibre": {
+   "def": "Plant carbohydrate that human enzymes can’t digest; bacteria ferment much of it in the colon.",
+   "match": [
+    "fibre"
+   ]
+  },
+  "fermentation": {
+   "def": "Bacteria breaking down carbohydrate without oxygen, making short-chain fatty acids and gases.",
+   "match": [
+    "fermentation",
+    "ferment",
+    "fermented"
+   ]
+  },
+  "Bristol stool scale": {
+   "def": "A 7-point chart of stool form, from hard lumps (1) to watery (7); 3–4 is normal.",
+   "match": [
+    "Bristol stool scale",
+    "Bristol type",
+    "Bristol"
+   ]
+  },
+  "breath hydrogen": {
+   "def": "Hydrogen made by colonic bacteria and breathed out; it rises when carbohydrate isn’t absorbed.",
+   "match": [
+    "breath hydrogen",
+    "breath H₂"
+   ]
+  },
+  "opioids": {
+   "def": "Strong painkillers (morphine, codeine) that also quieten the gut’s nerves and cause constipation.",
+   "match": [
+    "opioids",
+    "opioid"
+   ]
+  },
+  "motilin": {
+   "def": "A duodenal hormone that triggers phase III of the migrating motor complex.",
+   "match": [
+    "motilin"
+   ]
+  },
+  "pylorus": {
+   "def": "The muscular valve at the stomach’s exit.",
+   "match": [
+    "pylorus",
+    "pyloric"
+   ]
+  },
+  "antrum": {
+   "def": "The lower, grinding part of the stomach.",
+   "match": [
+    "antrum",
+    "antral"
+   ]
+  },
+  "duodenum": {
+   "def": "The first part of the small intestine, about 25 cm long.",
+   "match": [
+    "duodenum",
+    "duodenal"
+   ]
+  },
+  "ileum": {
+   "def": "The last part of the small intestine.",
+   "match": [
+    "ileum",
+    "ileal"
+   ]
+  },
+  "transit time": {
+   "def": "How long contents take to travel through part of the gut.",
+   "match": [
+    "transit time",
+    "transit"
+   ]
+  }
+ }
+}

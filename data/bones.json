@@ -1,0 +1,1909 @@
+{
+ "organ-meta": {
+  "id": "bones",
+  "name": "The bones",
+  "mainTopic": "bones",
+  "kicker": "Organ deep dive",
+  "blurb": "206 living bones hold you up, bank 99% of your calcium and make about 2 million red cells every second. Look inside a long bone, watch one remodelling unit dig and refill a pit, follow ten years of the hip with load, hormones and drugs, steer blood calcium with PTH and vitamin D, heal a broken shin, and push the marrow to its limits.",
+  "stats": [
+   {
+    "id": "ca",
+    "label": "Blood calcium",
+    "unit": "mmol/L"
+   },
+   {
+    "id": "pth",
+    "label": "PTH",
+    "unit": "pmol/L"
+   },
+   {
+    "id": "ctx",
+    "label": "Bone resorption (CTX)",
+    "unit": "ng/L"
+   },
+   {
+    "id": "rbc",
+    "label": "Red cells made",
+    "unit": "million/s"
+   },
+   {
+    "id": "bmd",
+    "label": "Hip T-score",
+    "unit": ""
+   }
+  ],
+  "see": [
+   {
+    "href": "muscles.html",
+    "label": "The muscles"
+   },
+   {
+    "href": "kidneys.html",
+    "label": "The kidneys"
+   },
+   {
+    "href": "gut.html",
+    "label": "The stomach & gut"
+   },
+   {
+    "href": "liver.html",
+    "label": "The liver"
+   },
+   {
+    "href": "heart.html",
+    "label": "The heart"
+   },
+   {
+    "href": "skin.html",
+    "label": "The skin"
+   },
+   {
+    "href": "glands.html",
+    "label": "The endocrine glands"
+   },
+   {
+    "href": "blood.html",
+    "label": "Blood & vessels"
+   },
+   {
+    "href": "reproductive.html",
+    "label": "The reproductive organs"
+   },
+   {
+    "href": "spleen.html",
+    "label": "Spleen & lymph nodes"
+   }
+  ]
+ },
+ "organ-content": {
+  "phases": {
+   "sleep": {
+    "ms": "While you sleep, your bones are quietly being rebuilt. Bone-eating cells clear away old bone and bone-building cells lay down new bone. Overnight, without food, your body borrows a little calcium from your bones. The marrow inside keeps making blood cells all night.",
+    "hs": "Bone breakdown is highest at night and in the early morning, partly because you aren’t eating: the body takes the calcium it needs from the skeleton. PTH rises a little overnight. In children and teenagers, growth hormone released in deep sleep makes the growth plates add length. The legs carry no weight, so they hardly bend at all.",
+    "college": "Serum CTX, a marker of resorption, peaks in the early morning and falls by about half to an afternoon low; much of the rhythm comes from fasting, since it is blunted when people eat through the night. PTH shows a small nocturnal rise. Growth hormone, directly and through IGF-1, drives chondrocyte proliferation in the growth plate. Haematopoiesis runs on: stem-cell release into the blood peaks at night in mice and in the morning in humans.",
+    "phd": "Osteoblasts and osteoclasts carry their own clocks; Bmal1 deletion alters bone mass in mice. In humans, three weeks of sleep restriction with circadian disruption lowered the formation marker P1NP without changing CTX, uncoupling formation from resorption (Swanson et al. 2017). HSC egress follows sympathetic β3-adrenergic signals that lower CXCL12 in the niche (Méndez-Ferrer et al. 2008), with the rhythm inverted in diurnal humans."
+   },
+   "rest": {
+    "ms": "Your bones hold you up and protect your brain, heart and lungs. They are alive: they have blood vessels and nerves, and cells that keep repairing them. They store almost all of your body’s calcium, like a bank, and the soft marrow inside them makes your blood.",
+    "hs": "Bone is collagen fibres, which make it slightly bendy, hardened with crystals of calcium phosphate, which make it stiff. A hard outer shell of compact bone surrounds light spongy bone. About 99% of the body’s calcium is in the skeleton, and PTH and vitamin D keep the 1% in the blood steady. Red marrow in the hips, spine, ribs and breastbone makes about 2 million red blood cells every second.",
+    "college": "About 10% of the adult skeleton is replaced each year by roughly a million remodelling units: cortical bone turns over at ~3–5% a year, trabecular bone at ~25%. Bone is ~60% mineral (carbonated hydroxyapatite), ~30% organic matrix (90% type I collagen) and ~10% water by weight. Total serum calcium is held at 2.2–2.6 mmol/L, about half of it ionised. The marrow makes ~2 × 10¹¹ red cells, ~1 × 10¹¹ platelets and ~10¹¹ neutrophils a day.",
+    "phd": "Osteocytes, ~42 billion of them (Buenzli & Sims 2015), are the skeleton’s orchestrators: they make RANKL, sclerostin and FGF23, linking remodelling to load and the skeleton to the kidney. The skeleton is also endocrine: FGF23 sets renal phosphate excretion and calcitriol synthesis. Mouse work assigned osteocalcin roles in glucose metabolism and male fertility (Lee et al. 2007), but genetic studies in other mouse lines did not reproduce them (Diegel et al. 2020)."
+   },
+   "meal": {
+    "ms": "After a meal, calcium from foods like milk, cheese, yogurt, tofu and green vegetables soaks into your blood, and your bones stop borrowing it. Eating also tells the bone-eating cells to slow down for a few hours.",
+    "hs": "Calcium is absorbed in the small intestine with the help of vitamin D, but only about a third of the calcium in food gets in. Within a few hours of a meal, bone breakdown drops by up to half: gut hormones released when you eat, such as GLP-2, tell osteoclasts to ease off. Rising blood calcium switches off PTH.",
+    "college": "Active transcellular uptake in the duodenum (TRPV6, calbindin-D9k and the basolateral pump PMCA1b) depends on calcitriol; further down the gut, uptake is mostly passive and paracellular. Typically 25–35% of dietary calcium is absorbed. CTX falls by ~50% after a meal. The parathyroid calcium-sensing receptor detects the rise in ionised Ca²⁺ and PTH falls within minutes; its half-life is only ~2–4 minutes.",
+    "phd": "Henriksen et al. (2003) found that glucose, fat and protein each lower resorption (serum CTX) by 39–52% within hours, and that injected GLP-2 lowers it in a dose-dependent way; GIP and GLP-1 given by vein did not, which ruled them out as the main signal of this gut–bone axis. Fractional absorption rises when intake is low or calcitriol is high, which buffers changes in intake. Proton-pump inhibitors may lower the absorption of calcium carbonate, which needs acid, more than of calcium citrate."
+   },
+   "exercise": {
+    "ms": "Running is great for your bones. Each time your foot lands, your leg bones bend a tiny amount. Cells inside the bone feel the bending and tell the bone to stay strong, or get stronger. That is why running and jumping build strong bones, and why astronauts lose bone in space.",
+    "hs": "Each stride sends a force of 2–3 times your body weight through your leg bones. Osteocytes, cells buried in the bone, sense the bending as fluid is squeezed through the tiny channels around them, and signal the bone to keep or add bone where the load is greatest. This is Wolff’s law: bone adapts to the loads it carries. Without loading, as in bed rest or space, bone is lost at about 1% a month.",
+    "college": "In Frost’s mechanostat, bone adapts to keep peak strain within a set range: below ~100 microstrain disuse remodelling removes bone, above ~1,500 modelling adds it, and above ~3,000 microdamage accumulates. Walking bends the shin by roughly 400–800 microstrain, running 1,000–2,000 (Burr et al. 1996). Loading lowers osteocyte sclerostin, releasing Wnt/β-catenin signalling to drive formation. Fast, varied, high-impact loads build more bone than slow or static ones.",
+    "phd": "In the isolated turkey ulna, just 4 loading cycles a day prevented disuse bone loss, 36 added bone, and 1,800 added no more (Rubin & Lanyon 1984): bone desensitises within a few dozen cycles, so short bouts with rest between them work best. Piezo1 is one of the osteocyte’s mechanosensors. Repeated loading without recovery lets microdamage build into stress fractures, and low energy availability (RED-S) adds to the risk by lowering oestrogen and formation."
+   }
+  },
+  "sections": {
+   "anatomy": {
+    "nav": "Anatomy",
+    "kicker": "Structure",
+    "title": "A long bone, inside and out",
+    "intro": {
+     "ms": "A long bone like your thigh bone is a tube with knobbly ends. The tube is made of hard, dense bone; the ends are spongy inside, like a honeycomb, and filled with red marrow that makes blood. Smooth cartilage covers the ends where they meet at a joint. Tap any part to learn about it.",
+     "hs": "A long bone has a shaft (the diaphysis) and two ends (the epiphyses). The shaft is a thick wall of compact bone around a cavity of fatty yellow marrow. The ends are spongy bone, a lattice of struts called trabeculae with red marrow between them. In children a growth plate of cartilage near each end lets the bone grow longer. The periosteum, a tough skin full of nerves, covers the outside.",
+     "college": "Compact (cortical) bone is built of osteons: concentric lamellae around a Haversian canal carrying vessels and nerves, linked by Volkmann’s canals. Osteocytes sit in lacunae between lamellae and touch each other through canaliculi. Spongy (trabecular) bone is ~20% of skeletal mass but has most of the surface, so it remodels and responds to hormones and drugs fastest. Red marrow fills its spaces, with sinusoids where new blood cells leave.",
+     "phd": "Bone is a hierarchical composite: mineralised collagen fibrils (~100 nm) form lamellae (~3–7 µm) with rotating fibril orientation, which form osteons (~200 µm). Stiffness comes from mineral, toughness from collagen and its cross-links, and fracture resistance from crack deflection at cement lines. Trabeculae align with principal stresses (as Wolff and Culmann noted), and the lacunar–canalicular network holds a surface area of ~215 m² (Buenzli & Sims 2015)."
+    },
+    "now": {
+     "ms": "The figure follows the body’s day: still in sleep, a few steps now and then at rest, and a strain pulse with every stride in the run.",
+     "college": "Strain follows the body’s hour and the loading you choose in the next section: ~1.4 loading cycles a second per leg on the run, short walks at rest, none in sleep. CTX follows its daily rhythm (early-morning peak, dips after meals); calcium, turnover and red-cell output come from the models below."
+    },
+    "hint": {
+     "ms": "Tap or hover over a part of the long bone, the compact bone or the spongy bone."
+    }
+   },
+   "remodelling": {
+    "nav": "Remodelling",
+    "kicker": "Renewal",
+    "title": "Remodelling, load and fractures",
+    "intro": {
+     "ms": "Your skeleton is always being rebuilt. Teams of cells dig out small pits of old bone and fill them with new bone, so about a tenth of your skeleton is replaced every year. If the diggers win, bones get thinner: that is osteoporosis. Bones also listen to how hard you use them, and they can mend themselves when they break.",
+     "hs": "Osteoclasts dissolve old bone and osteoblasts build new bone in its place. Hormones set the balance: oestrogen holds osteoclasts back, so bone is lost quickly after the menopause; steroid medicines stop osteoblasts working. Loading the bone keeps or adds bone, disuse removes it. Change the load, the hormones and the medicines and follow the hip over ten years.",
+     "college": "Density depends on turnover (how many remodelling units start) times balance (how much each one leaves behind), on the remodelling space (pits open at any moment), on mineral, and on the mechanostat. Antiresorptives (alendronate, denosumab) cut turnover; anabolic drugs (teriparatide, romosozumab) add bone. The model starts at age 50 with the hip at 95% of the young-adult mean (T −0.4) and loses ~0.5% a year with age.",
+     "phd": "Calibration (hip): menopause ~2%/yr loss at first, fading over ~6 years, plus a remodelling-space transient; prednisolone 20 mg/day ~8% in year 1; bed rest ~1% and space ~1.1% a month (LeBlanc et al. 2000; Lang et al. 2004); alendronate +4% (FIT) and denosumab +6% (FREEDOM) at 3 years; romosozumab +7% at 12 months (FRAME), then alendronate; teriparatide with an early dip at the hip. T-score = (density − 100)/12, hip fracture risk ×2.6 per SD (Marshall et al. 1996)."
+    },
+    "bmuNote": {
+     "ms": "Each unit takes about four months. A healthy one refills almost exactly what it removed.",
+     "college": "Activation ~8 days, resorption ~3 weeks to ~50 µm, reversal ~10 days, formation ~3 months, mineralisation lag ~15 days, then rest until the next unit; the rest is longer when turnover is low. A deficit of a micrometre per unit, repeated across a million units, is the slow loss of ageing.",
+     "phd": "Units in trabecular bone are hemi-osteons on the surface; in cortical bone they are cutting cones ~200 µm wide that tunnel at ~20–40 µm a day. Eriksen (1986) gives trabecular erosion depths of ~40–60 µm and wall thickness of ~40–50 µm. The reversal phase is now seen as the first phase of formation, with osteoprogenitors recruited along the eroded surface (Delaissé 2014)."
+    },
+    "fxNote": {
+     "ms": "Most broken shins in healthy adults knit in about three to four months, then keep reshaping for a year or more.",
+     "college": "Stages follow secondary (callus) healing of a tibial shaft fracture held in a cast: haematoma and inflammation (days), soft callus (weeks 1–3), hard callus (weeks 3–12), remodelling (months to years). ‘Healed’ here means 80% of the intact stiffness. Smoking, steroids, osteomalacia and space flight slow it; too much movement can stop it.",
+     "phd": "Perren’s strain theory: interfragmentary strain above ~10% allows only granulation tissue, ~2–10% cartilage (endochondral ossification), below ~2% direct bone formation, as in compression plating (primary healing, no callus). BMP-2 and Wnt drive the callus; NSAIDs may delay union, mostly in animal data."
+    }
+   },
+   "calcium": {
+    "nav": "Calcium",
+    "kicker": "Minerals",
+    "title": "Calcium, PTH and vitamin D",
+    "intro": {
+     "ms": "Your nerves, muscles and heart need just the right amount of calcium in the blood. Your bones are the bank. Tiny glands in your neck, the parathyroids, watch the calcium level all the time. When it dips, they send out a hormone that takes calcium from the bones, keeps it in the kidneys, and, with vitamin D made in your skin, gets more from food.",
+     "hs": "Blood calcium is held between 2.2 and 2.6 mmol/L. When it falls, the parathyroid glands release PTH, which frees calcium from bone, makes the kidneys keep calcium and get rid of phosphate, and switches on the kidneys’ enzyme that turns vitamin D into its active form, calcitriol. Calcitriol makes the gut absorb more calcium. Change the diet, the vitamin D, the glands and the kidneys and see what happens.",
+     "college": "The model runs day by day: PTH is a steep inverse sigmoid of ionised Ca²⁺ (set point ~1.1 mmol/L); calcitriol is made from 25(OH)D in proximal tubule cells, driven by PTH and inhibited by phosphate; the gut absorbs ~35% of 900 mg/day; the kidneys filter ~250 mmol/day and reabsorb ~98%; bone exchanges ~7.5 mmol/day by remodelling, plus a fast PTH-driven pool. Phosphate rises when GFR falls.",
+     "phd": "Brown (1983) described the PTH–Ca²⁺ curve: maximal secretion several times basal, and steep around the set point. Tubular Ca²⁺ reabsorption is 65% proximal (paracellular), 20–25% in the thick ascending limb (claudin-16/19, regulated by the basolateral CaSR) and 10–15% distal (TRPV5, PTH-regulated). FGF23 from osteocytes and its co-receptor Klotho close the bone–kidney loop for phosphate; calcitonin matters little in adult humans."
+    },
+    "chartNote": {
+     "ms": "Most changes settle within a few weeks: the hormones shift until calcium comes back into range, if they can.",
+     "college": "Every case starts from the healthy steady state and runs for 90 days. PTH answers in minutes, calcitriol in a day or so, absorption over days and bone over weeks: when resorption is cut suddenly by a drug, calcium dips until formation slows too. Normal ranges: total Ca 2.2–2.6 mmol/L, PTH ~1.6–6.9 pmol/L, calcitriol ~48–190 pmol/L (they vary by laboratory)."
+    }
+   },
+   "marrow": {
+    "nav": "Blood formation",
+    "kicker": "Marrow",
+    "title": "Making blood in the marrow",
+    "intro": {
+     "ms": "Inside your bones is a blood factory. A few special stem cells make all of your blood cells: red cells that carry oxygen, white cells that fight germs, and platelets that plug leaks. Every second about 2 million new red cells leave your marrow. When you lose blood, your kidneys send a hormone called EPO to speed the factory up.",
+     "hs": "Blood stem cells in the red marrow divide into progenitors, which become red cells, platelets and the different white cells. Red cells live about 120 days, platelets about 9 days, and neutrophils less than a day in the blood, so the marrow never stops. Hormones adjust each line: EPO from the kidneys for red cells, TPO from the liver for platelets and G-CSF for neutrophils.",
+     "college": "The model runs day by day: red-cell output follows EPO (which rises exponentially as Hb falls) with ~5 days from CFU-E to reticulocyte and ~1 day ripening in the blood; iron sets how far output can rise. Neutrophils take ~6 days to divide and ~5 days in the marrow store, then live ~7 h in the blood; platelets take ~5 days and live ~9. Lower the working marrow, give chemotherapy, give blood or cut EPO.",
+     "phd": "HSCs are rare (~1 in 10⁴–10⁵ marrow cells), mostly quiescent, and kept in perivascular niches by CXCL12 and stem cell factor from leptin-receptor⁺ stromal cells and endothelium. Lineage trees are now seen as a continuum rather than strict binary branches (Laurenti & Göttgens 2018). Neutrophil life in the blood is debated: ~7–10 h by older labelling, longer in some deuterium studies (Pillay et al. 2010; Tak et al. 2013)."
+    },
+    "chartNote": {
+     "ms": "Red cells live so long that their count changes slowly. Neutrophils and platelets change within days.",
+     "college": "The lifespans decide the order of a marrow failure: neutrophils fall within a week or two, platelets over one to two weeks, haemoglobin over months. Ranges shaded: Hb 130–170 g/L (WHO anaemia <130 in men, <120 in women), reticulocytes 0.5–2.5%, neutrophils 2–7.5, platelets 150–400 ×10⁹/L.",
+     "phd": "Calibration: a 470 mL donation lowers Hb by ~14 g/L; 80% recovery takes ~1 month with iron and ~2½ months without (Kiss et al. 2015); after a cycle of myelosuppressive chemotherapy the neutrophil nadir falls at ~day 10–14 and recovers by ~day 21; EPO is ~10 IU/L at Hb 150 and rises ~e^0.045 per g/L lost."
+    }
+   },
+   "systems": {
+    "nav": "Body systems",
+    "kicker": "Connections",
+    "title": "Through the lens of every body system",
+    "intro": {
+     "ms": "Bones do much more than hold you up. They store minerals, make blood, protect organs and even send messages to the kidneys. Here is how they work with every system in your body.",
+     "college": "How the skeleton and its marrow serve, and depend on, each of the body’s systems."
+    }
+   }
+  },
+  "parts": {
+   "cortical": {
+    "name": "Compact (cortical) bone",
+    "kind": "Tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteon",
+     "periosteum",
+     "diaphysis"
+    ],
+    "ms": "The hard, heavy outer layer of a bone. It is very dense, so it is strong when you push or bend it.",
+    "hs": "Compact bone makes up about 80% of the skeleton’s weight. It forms the thick walls of the shafts of long bones and a thin shell everywhere else. It is built of tiny tubes called osteons packed side by side.",
+    "college": "Cortical bone has a porosity of ~5–10% and turns over slowly (~3–5% a year). Its strength is in bending and compression; in the femoral shaft it is several millimetres thick. With age it gets more porous from inside (trabecularisation of the endocortical surface) and thinner, which makes up most late-life bone loss.",
+    "phd": "Cortical porosity, not trabecular loss, accounts for most bone lost after 65 (Zebaze et al. 2010). Toughness depends on collagen quality, its enzymatic and non-enzymatic (AGE) cross-links, and on microcracks being stopped at cement lines. Periosteal apposition continues slowly through life, partly offsetting endocortical loss."
+   },
+   "trabecular": {
+    "name": "Spongy (trabecular) bone",
+    "kind": "Tissue",
+    "systems": [
+     "musculoskeletal",
+     "endocrine"
+    ],
+    "related": [
+     "redmarrow",
+     "osteoclast",
+     "osteoblast"
+    ],
+    "ms": "Light, holey bone inside the ends of long bones and in the spine, like a honeycomb. Its struts are lined up to take the loads. The spaces are full of marrow.",
+    "hs": "Spongy bone is a lattice of thin struts called trabeculae, lined up along the lines of stress. It is light but strong, and it has a huge surface, so it is remodelled much faster than compact bone. That is why the spine and wrist lose bone first in osteoporosis. It is also the skeleton’s calcium bank, which the body draws on when blood calcium falls.",
+    "college": "Trabecular bone is ~20% of skeletal mass but ~80% of bone surface, turning over at ~25% a year. Strength depends on volume fraction, trabecular thickness and connectivity: once a strut is cut through (perforated), it is not rebuilt, so loss of connectivity is permanent even if density is later regained.",
+    "phd": "Apparent elastic modulus scales roughly with the square to cube of apparent density (Carter & Hayes 1977). Plate-like trabeculae convert to rods with age and oestrogen deficiency, which µCT and HR-pQCT can show and DXA cannot. Bone Ca²⁺ exchange also includes a rapid, labile surface pool regulated by PTH."
+   },
+   "longbone": {
+    "name": "Long bone",
+    "kind": "Organ",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "diaphysis",
+     "epiphysis",
+     "cortical"
+    ],
+    "ms": "A bone longer than it is wide, like the thigh bone, the shin bone or the bones of your arms and fingers.",
+    "hs": "Long bones act as levers that muscles pull on. Each has a shaft and two ends, and grows in length at the growth plates.",
+    "college": "The femur is the longest and strongest bone, about a quarter of body height; its neck is the site of the hip fractures of osteoporosis.",
+    "phd": "Long bones form by endochondral ossification: a cartilage model is invaded by vessels at the primary ossification centre in the shaft and later at secondary centres in the epiphyses."
+   },
+   "diaphysis": {
+    "name": "Diaphysis (shaft)",
+    "kind": "Region",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "longbone",
+     "cortical",
+     "medulla",
+     "nutrient"
+    ],
+    "ms": "The long middle part of the bone, a strong tube.",
+    "hs": "The shaft is a tube of compact bone. A tube is lighter than a solid rod but almost as strong in bending, because the material is far from the centre.",
+    "college": "Bending strength depends on the cross-section’s second moment of area, which grows with the fourth power of the radius: a little bone added on the outside (periosteum) strengthens the shaft far more than the same amount inside. Loading in youth adds bone on the outer surface.",
+    "phd": "Kannus et al. (1995) found that the side-to-side difference in arm bone mineral content of female racquet players was two to four times greater when they had started before menarche, showing that the growing skeleton responds most to loading."
+   },
+   "epiphysis": {
+    "name": "Epiphysis (end)",
+    "kind": "Region",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "cartilage",
+     "growthplate",
+     "trabecular"
+    ],
+    "ms": "The wide knob at each end of a long bone, where it meets another bone at a joint.",
+    "hs": "The ends are wide to spread the load over a big joint surface. Inside is spongy bone filled with red marrow, covered by a thin shell of compact bone and, at the joint, by smooth cartilage.",
+    "college": "Epiphyses ossify from secondary centres after birth. The metaphysis, the flared zone between the growth plate and the shaft, is where bone is remodelled fastest and where infections and some tumours of childhood tend to start.",
+    "phd": "Metaphyseal vessels form loops with slow flow in children, which is why haematogenous osteomyelitis favours the metaphysis. Type H endothelium (CD31hi Emcnhi) couples angiogenesis with osteogenesis there (Kusumbe et al. 2014)."
+   },
+   "cartilage": {
+    "name": "Articular cartilage",
+    "kind": "Tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "epiphysis"
+    ],
+    "ms": "A smooth, slippery cap on the ends of the bones that lets joints glide without grinding.",
+    "hs": "Joint cartilage is a few millimetres of rubbery tissue with no blood vessels or nerves. Joint fluid lubricates it and brings it nutrients. Because it heals poorly, wear and damage lead to arthritis.",
+    "college": "Hyaline cartilage is type II collagen and the proteoglycan aggrecan, which holds water: under load, fluid pressure carries most of the force and friction is extremely low. Chondrocytes are sparse and get their nutrients by diffusion from synovial fluid, which loading and unloading helps pump.",
+    "phd": "Osteoarthritis is a disease of the whole joint (cartilage, subchondral bone, synovium, menisci). Matrix degradation by ADAMTS-5 and MMP-13 and subchondral bone remodelling go together; no drug has yet been shown to modify the disease."
+   },
+   "growthplate": {
+    "name": "Growth plate",
+    "kind": "Cartilage",
+    "systems": [
+     "musculoskeletal",
+     "endocrine"
+    ],
+    "related": [
+     "epiphysis",
+     "diaphysis"
+    ],
+    "ms": "A thin layer of cartilage near each end of a child’s bone, where the bone grows longer. When you stop growing it turns into bone and leaves a line.",
+    "hs": "In the growth plate, cartilage cells divide, swell and are replaced by bone, pushing the end of the bone away from the shaft. Growth hormone, thyroid hormone and sex hormones control it. At the end of puberty oestrogen closes the plates, in both sexes, and only a thin epiphyseal line is left.",
+    "college": "The physis has resting, proliferative, hypertrophic and calcifying zones. Chondrocytes in columns proliferate under GH/IGF-1, and hypertrophic cells (type X collagen, VEGF) recruit vessels and osteoblasts. The plates close around 14–16 years in girls and 16–19 in boys. In rickets the hypertrophic zone fails to mineralise and widens.",
+    "phd": "Indian hedgehog and PTHrP form a feedback loop that sets the pace of hypertrophy. Men with aromatase deficiency or oestrogen-receptor-α loss keep open growth plates and keep growing into adulthood, showing that oestrogen, not testosterone, closes the physis (Smith et al. 1994)."
+   },
+   "medulla": {
+    "name": "Marrow cavity (yellow marrow)",
+    "kind": "Space",
+    "systems": [
+     "musculoskeletal",
+     "endocrine"
+    ],
+    "related": [
+     "diaphysis",
+     "adipocyte",
+     "redmarrow"
+    ],
+    "ms": "The hollow middle of the shaft, filled with yellow, fatty marrow.",
+    "hs": "In adults the cavity of long bones holds yellow marrow, which is mostly fat. In a severe blood loss or anaemia it can turn back into red marrow and make blood again.",
+    "college": "At birth all marrow is red; it converts to yellow from the ends of the limbs inwards, so by adulthood red marrow is mainly in the axial skeleton and the tops of the femur and humerus. Marrow fat grows with age, with anorexia and with oestrogen deficiency.",
+    "phd": "Marrow adipose tissue is a distinct depot: it expands in calorie restriction rather than shrinking, secretes adiponectin and may supply energy to the marrow; regulated (constitutive vs regulated MAT) depots respond differently to cold and diet (Scheller et al. 2015)."
+   },
+   "redmarrow": {
+    "name": "Red marrow",
+    "kind": "Tissue",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "hsc",
+     "sinusoid",
+     "trabecular"
+    ],
+    "ms": "The soft, red tissue in spongy bone that makes all your blood cells.",
+    "hs": "Red marrow makes red cells, white cells and platelets. In adults it is in the hips, spine, ribs, breastbone and skull, and the upper ends of the thigh and arm bones. Doctors take samples from the back of the hip bone.",
+    "college": "Red marrow is about half haematopoietic cells and half fat by volume in young adults, with stromal cells, macrophages and sinusoids. It weighs ~1–1.5 kg. Marrow biopsy is taken from the posterior iliac crest.",
+    "phd": "The marrow also houses long-lived plasma cells and memory T cells, which makes it an immune organ as well as a blood factory. Radiotherapy and chemotherapy target it as a dose-limiting tissue."
+   },
+   "periosteum": {
+    "name": "Periosteum",
+    "kind": "Membrane",
+    "systems": [
+     "musculoskeletal",
+     "nervous"
+    ],
+    "related": [
+     "cortical",
+     "callus"
+    ],
+    "ms": "A tough skin on the outside of the bone. It has nerves, which is why a broken bone hurts so much.",
+    "hs": "The periosteum has an outer fibrous layer, where tendons and ligaments anchor, and an inner layer of bone-forming cells. It lets bones grow wider and is where much of the healing callus comes from after a fracture.",
+    "college": "The inner cambium layer holds osteoprogenitors that make the external (periosteal) callus. Sharpey’s fibres anchor the periosteum to bone. It is densely innervated by sensory fibres (CGRP, substance P), the source of fracture and bone-tumour pain.",
+    "phd": "Periosteal stem cells (Cathepsin K⁺ / Ctsk-lineage periosteal stem cells, Debnath et al. 2018) are distinct from marrow skeletal stem cells and contribute more to fracture callus."
+   },
+   "nutrient": {
+    "name": "Nutrient artery",
+    "kind": "Vessel",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "diaphysis",
+     "haversian"
+    ],
+    "ms": "A small artery that goes through a hole in the shaft to bring blood to the marrow and the inside of the bone.",
+    "hs": "Bones have a rich blood supply. The nutrient artery enters through the nutrient foramen in the shaft and branches up and down the marrow cavity. Other vessels enter at the ends and through the periosteum.",
+    "college": "The inner two-thirds of the cortex is fed from the marrow (centrifugal flow), the outer third from periosteal vessels. Damage to the supply of the femoral head, as in a displaced neck fracture, can cause avascular necrosis.",
+    "phd": "Trans-cortical vessels, discovered by Grüneboom et al. (2019) in mice and seen in humans, cross the cortex perpendicularly and carry most arterial and venous flow of long bones."
+   },
+   "osteon": {
+    "name": "Osteon (Haversian system)",
+    "kind": "Structure",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "haversian",
+     "lamellae",
+     "osteocyte"
+    ],
+    "ms": "A tiny tube of bone made of rings, like the rings of a tree, with a blood vessel down the middle. Compact bone is made of millions of them.",
+    "hs": "Each osteon is about 0.2 mm across and runs along the bone. It is made of layers of bone wrapped around a central canal with blood vessels and nerves. Each one was made by a remodelling unit that tunnelled through the bone and filled the tunnel back in.",
+    "college": "Secondary osteons are the footprints of cortical remodelling: a cutting cone of osteoclasts tunnels ~200 µm wide, and a closing cone of osteoblasts fills it in lamellae, leaving a Haversian canal of ~50 µm. A cement line marks its border. Older osteons are cut through by newer ones, leaving interstitial lamellae.",
+    "phd": "The density of osteons and their population age are used in forensic age estimation. Cement lines are relatively compliant and deflect cracks, contributing to toughness."
+   },
+   "haversian": {
+    "name": "Haversian canal",
+    "kind": "Canal",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "osteon",
+     "volkmann"
+    ],
+    "ms": "The channel down the middle of an osteon, with a tiny blood vessel and nerve inside.",
+    "hs": "The Haversian canal carries the blood vessels that feed the osteocytes around it, which can be no more than about a tenth of a millimetre from a vessel.",
+    "college": "Each canal holds a capillary or venule and a nerve, linked to the periosteum and marrow through Volkmann’s canals. Cortical porosity is largely the volume of these canals; it rises with age and hyperparathyroidism as canals widen and merge.",
+    "phd": "Canal diameter and connectivity (by synchrotron or HR-pQCT) predict fracture risk independently of density in some studies."
+   },
+   "volkmann": {
+    "name": "Volkmann’s canal",
+    "kind": "Canal",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "haversian",
+     "periosteum"
+    ],
+    "ms": "A side channel that links the blood vessels of neighbouring osteons and the outside of the bone.",
+    "hs": "Volkmann’s canals run across the bone and connect the Haversian canals to each other, to the periosteum and to the marrow.",
+    "college": "Unlike Haversian canals, Volkmann’s canals are not surrounded by concentric lamellae; they carry the perforating vessels between periosteal, osteonal and medullary circulations.",
+    "phd": "They are the routes along which trans-cortical vessels and new remodelling cones are thought to branch."
+   },
+   "lamellae": {
+    "name": "Lamellae",
+    "kind": "Matrix",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteon",
+     "osteocyte"
+    ],
+    "ms": "Thin layers of bone, stacked like the layers of plywood, which make it strong.",
+    "hs": "Bone is laid down in thin layers. In each layer collagen fibres run in one direction, and the direction changes from layer to layer, like plywood, so the bone resists twisting and bending in every direction.",
+    "college": "Lamellae are 3–7 µm thick, with mineralised collagen fibrils rotating between layers (twisted plywood). New lamellar bone made by a remodelling unit is less mineralised at first and fills with mineral over months to years (secondary mineralisation), so younger bone is softer.",
+    "phd": "Woven bone, made fast in fractures, growth and Paget’s disease, has randomly arranged fibrils and is weaker; it is later replaced by lamellar bone. Bone mineral is plate-like carbonated apatite only a few nanometres thick, mostly outside the fibrils."
+   },
+   "osteocyte": {
+    "name": "Osteocyte",
+    "kind": "Cell",
+    "systems": [
+     "musculoskeletal",
+     "endocrine",
+     "urinary"
+    ],
+    "related": [
+     "canaliculi",
+     "sclerostin",
+     "osteoblast"
+    ],
+    "ms": "A bone cell buried inside the hard bone. It feels how much the bone bends and tells other cells when to add or remove bone.",
+    "hs": "Osteocytes are former osteoblasts that got buried in the bone they made. They make up more than 90% of bone cells and can live for decades. Through long thin arms in tiny channels they touch each other and sense the fluid squeezed past them when the bone is loaded. They send out signals such as sclerostin, which stops bone formation, and RANKL, which calls in osteoclasts.",
+    "college": "Osteocytes sense fluid shear in the lacunar–canalicular network; loading lowers their sclerostin (SOST) and disuse raises it. They are a major source of RANKL in remodelling, and of FGF23, which makes the kidneys excrete phosphate and lowers calcitriol. When they die (after microdamage, steroids or loss of oestrogen), osteoclasts are drawn to remove the dead bone.",
+    "phd": "Osteocytes can remove and replace perilacunar matrix (osteocytic osteolysis), notably in lactation (Qing et al. 2012). Sclerostin deficiency causes sclerosteosis and van Buchem disease, with very dense bones, which led to romosozumab. Piezo1 and primary cilia are among their mechanosensors."
+   },
+   "canaliculi": {
+    "name": "Canaliculi",
+    "kind": "Channels",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteocyte",
+     "haversian"
+    ],
+    "ms": "Tiny channels in the bone that let osteocytes reach out and touch each other. They glow in the figure when a footstep squeezes fluid through them.",
+    "hs": "Canaliculi carry the thin arms of osteocytes and a film of fluid. When the bone bends with each step, fluid flows through them, and the osteocytes feel it.",
+    "college": "Canaliculi are a few hundred nanometres wide; the network links each osteocyte to dozens of neighbours and to the bone surface and vessels. Load-driven fluid flow, rather than the tiny strain itself, is thought to be the main signal osteocytes sense.",
+    "phd": "Buenzli & Sims (2015) estimated ~3.7 × 10¹² osteocyte connections in the human skeleton. Canalicular fluid flow under physiological strain rates gives shear stresses of order 1 Pa (Weinbaum et al. 1994)."
+   },
+   "sinusoid": {
+    "name": "Marrow sinusoid",
+    "kind": "Vessel",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "redmarrow",
+     "reticulocyte",
+     "megakaryocyte"
+    ],
+    "ms": "A wide, leaky blood vessel in the marrow where new blood cells squeeze into the blood.",
+    "hs": "Sinusoids are thin-walled vessels. Young red cells push through their walls to enter the blood; megakaryocytes poke arms into them and shed platelets.",
+    "college": "Marrow sinusoids have a fenestrated endothelium and an incomplete basement membrane. Reticulocytes cross by squeezing through endothelial pores, leaving the nucleus behind earlier in the marrow; megakaryocytes extend proplatelets into the lumen.",
+    "phd": "Sinusoidal and arteriolar niches differ: arteriolar niches (NG2⁺ cells) may keep HSCs quiescent, sinusoidal niches (LepR⁺ cells) serve more active HSCs (Kunisaki et al. 2013), though this split is debated."
+   },
+   "hsc": {
+    "name": "Haematopoietic stem cell",
+    "kind": "Stem cell",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "progenitor",
+     "redmarrow"
+    ],
+    "ms": "A rare, special cell that can make copies of itself and every kind of blood cell.",
+    "hs": "Blood stem cells divide rarely. When they do, one daughter may stay a stem cell while others become progenitors that multiply hugely. A bone-marrow (stem-cell) transplant works because a few of these cells can rebuild a whole blood system.",
+    "college": "HSCs (CD34⁺ CD38⁻ in humans) sit in niches near sinusoids and arterioles, held by CXCL12 and stem cell factor. G-CSF, or the CXCR4 blocker plerixafor, moves them into the blood so they can be collected for transplant.",
+    "phd": "Clonal haematopoiesis of indeterminate potential (CHIP), driven by mutations in DNMT3A, TET2 or ASXL1, affects ~10% of people over 70 and raises the risk of blood cancers and of cardiovascular disease (Jaiswal et al. 2017)."
+   },
+   "adipocyte": {
+    "name": "Marrow fat cell",
+    "kind": "Cell",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "medulla",
+     "redmarrow"
+    ],
+    "ms": "A fat cell in the marrow. There are more of them as you get older.",
+    "hs": "Marrow fat cells fill space that blood-making cells don’t need. They come from the same stem cells as bone-forming cells, so when more fat is made, less bone may be.",
+    "college": "Skeletal stem cells choose between the osteoblast (RUNX2) and adipocyte (PPARγ) fates. Ageing, glucocorticoids, oestrogen loss, disuse and thiazolidinediones push towards fat.",
+    "phd": "Whether marrow fat actively harms bone or merely fills space is unresolved; in anorexia nervosa marrow fat rises while other fat stores shrink."
+   },
+   "megakaryocyte": {
+    "name": "Megakaryocyte",
+    "kind": "Cell",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "sinusoid",
+     "progenitor"
+    ],
+    "ms": "A giant cell in the marrow that breaks into thousands of tiny pieces called platelets, which help blood clot.",
+    "hs": "Megakaryocytes copy their DNA many times without dividing, grow huge, then push long arms into a sinusoid that break off into platelets. Platelets live about 7–10 days.",
+    "college": "Megakaryocytes are polyploid (up to 64N) and each releases ~1,000–3,000 platelets as proplatelets. Thrombopoietin (TPO) from the liver drives them; platelets clear TPO through its receptor, so fewer platelets leave more TPO, a feedback that the model uses.",
+    "phd": "Megakaryocytes also sit next to HSCs and help keep them quiescent (CXCL4, TGF-β1). Some platelet production may occur in the lung from megakaryocytes that leave the marrow (Lefrançais et al. 2017)."
+   },
+   "osteoclast": {
+    "name": "Osteoclast",
+    "kind": "Cell",
+    "systems": [
+     "musculoskeletal",
+     "immune"
+    ],
+    "related": [
+     "rankl",
+     "osteoblast",
+     "lining"
+    ],
+    "ms": "A big bone-eating cell with many nuclei. It sticks to old bone and dissolves a little pit in it.",
+    "hs": "Osteoclasts are formed when several precursor cells from the blood fuse. They seal themselves onto the bone and pump out acid, which dissolves the mineral, and enzymes, which digest the collagen. The calcium they free goes into the blood.",
+    "college": "Osteoclasts come from the monocyte–macrophage line, driven by M-CSF and RANKL. A sealing zone of αvβ3 integrin and actin rings encloses a ruffled border where a V-ATPase pumps H⁺ (with Cl⁻ through ClC-7), dissolving hydroxyapatite; cathepsin K digests the collagen. Bisphosphonates are taken up here and poison the cell’s mevalonate pathway.",
+    "phd": "Osteoclasts also arise from erythro-myeloid progenitors in development and can split into osteomorphs that later re-fuse into new osteoclasts (McDonald et al. 2021), which may explain the rebound after stopping denosumab. Loss-of-function in CLCN7, TCIRG1 or CTSK causes osteopetrosis or pycnodysostosis."
+   },
+   "osteoblast": {
+    "name": "Osteoblast",
+    "kind": "Cell",
+    "systems": [
+     "musculoskeletal",
+     "endocrine"
+    ],
+    "related": [
+     "osteoid",
+     "osteocyte",
+     "lining"
+    ],
+    "ms": "A bone-building cell. Osteoblasts work in teams to fill the pits with new bone.",
+    "hs": "Osteoblasts make osteoid, a mesh of collagen, and then help harden it with calcium phosphate. When they finish, some are buried and become osteocytes, some flatten into lining cells and the rest die.",
+    "college": "Osteoblasts come from skeletal stem cells (RUNX2, then osterix), driven by Wnt and BMP. They secrete type I collagen, osteocalcin and alkaline phosphatase, and make RANKL and its decoy OPG, so they help steer resorption too. About 10–30% become osteocytes; many undergo apoptosis, which glucocorticoids accelerate.",
+    "phd": "Intermittent PTH, as with teriparatide, activates lining cells and prolongs osteoblast life (remodelling- and modelling-based formation), while continuous PTH raises RANKL and resorption. P1NP in the blood reflects collagen synthesis."
+   },
+   "lining": {
+    "name": "Bone lining cells",
+    "kind": "Cell",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteoblast",
+     "osteoclast"
+    ],
+    "ms": "Flat resting cells that cover the surface of the bone like a carpet, until it is time to remodel.",
+    "hs": "Lining cells are retired osteoblasts. They cover quiet bone surfaces and lift off when a remodelling unit starts, letting osteoclasts reach the bone.",
+    "college": "Lining cells form a canopy over remodelling sites (the bone remodelling compartment) and can be reactivated into osteoblasts, for example by teriparatide or sclerostin blockade.",
+    "phd": "The canopy, described by Hauge et al. (2001), may confine the coupling factors between resorption and formation within the remodelling compartment."
+   },
+   "osteoid": {
+    "name": "Osteoid",
+    "kind": "Matrix",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteoblast",
+     "lamellae"
+    ],
+    "ms": "New, soft bone that hasn’t hardened yet. Calcium and phosphate settle into it over a couple of weeks and make it hard.",
+    "hs": "Osteoid is the collagen mesh that osteoblasts make. It stays soft for about two weeks before minerals crystallise in it. If there isn’t enough calcium and phosphate, it stays soft: that is osteomalacia, or rickets in children.",
+    "college": "The mineralisation lag time is ~10–20 days; osteoid seams are ~10 µm thick. Mineral apposition runs at ~0.6–0.8 µm/day, with primary mineralisation to ~70% of the final mineral within days and secondary mineralisation over months to years. Osteomalacia shows wide seams and a long lag on tetracycline-labelled biopsy.",
+    "phd": "Mineralisation needs adequate Ca × P and removal of the inhibitor pyrophosphate by tissue-nonspecific alkaline phosphatase; its loss causes hypophosphatasia. Excess FGF23 (X-linked hypophosphataemia, tumour-induced osteomalacia) causes osteomalacia through phosphate wasting."
+   },
+   "rankl": {
+    "name": "RANKL and OPG",
+    "kind": "Signals",
+    "systems": [
+     "musculoskeletal",
+     "immune",
+     "endocrine"
+    ],
+    "related": [
+     "osteoclast",
+     "osteocyte",
+     "osteoblast"
+    ],
+    "ms": "Two chemical messages. RANKL says ‘make more bone-eating cells’; OPG says ‘stop’. The balance between them decides how much bone is broken down.",
+    "hs": "RANKL is made by osteocytes and osteoblasts and switches on the formation of osteoclasts. OPG is a decoy that grabs RANKL before it can act. Oestrogen raises OPG, so after the menopause RANKL wins and bone is lost faster. The medicine denosumab is an antibody that works like OPG.",
+    "college": "RANKL binds RANK on osteoclast precursors and drives NF-κB and NFATc1 signalling. PTH, calcitriol, glucocorticoids and inflammatory cytokines (TNF, IL-1, IL-6) raise the RANKL:OPG ratio; oestrogen and loading lower it. In the readouts the ratio is shown relative to healthy.",
+    "phd": "RANKL is also made by activated T cells, which links inflammation to bone erosion in rheumatoid arthritis, and it controls lymph node formation and mammary gland development in pregnancy. Denosumab binds RANKL with high affinity, causing near-complete suppression of resorption (CTX ↓ ~85%) within days."
+   },
+   "sclerostin": {
+    "name": "Sclerostin",
+    "kind": "Signal",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "osteocyte",
+     "osteoblast"
+    ],
+    "ms": "A ‘stop building’ message sent by osteocytes when the bone isn’t being used much. Exercise turns it down.",
+    "hs": "Sclerostin is made by osteocytes. It blocks the Wnt signal that tells osteoblasts to build bone. Loading the bone lowers it; bed rest and space raise it. Romosozumab, an antibody against sclerostin, builds bone quickly.",
+    "college": "Sclerostin (SOST) binds LRP5/6 and blocks canonical Wnt/β-catenin signalling. Blocking it raises formation and briefly lowers resorption. In the figure, the pink dots rise from osteocytes; there are fewer when the bone is loaded and none with romosozumab.",
+    "phd": "In ARCH, romosozumab followed by alendronate cut fractures more than alendronate alone but had more serious cardiovascular events (Saag et al. 2017), so it is avoided after a heart attack or stroke."
+   },
+   "haematoma": {
+    "name": "Fracture haematoma",
+    "kind": "Healing stage",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "callus",
+     "periosteum"
+    ],
+    "ms": "A blood clot that fills the break in the first days. It brings the cells and signals that start the repair.",
+    "hs": "Bones have many blood vessels, so a break bleeds. The clot fills the gap and causes swelling and pain. White cells clear dead tissue and send out signals that call in the stem cells that will build the repair.",
+    "college": "The haematoma is hypoxic and inflammatory (IL-1, IL-6, TNF peak in the first 24 h); macrophages and platelets release PDGF, TGF-β and VEGF. The inflammatory phase lasts ~a week. Blocking it too strongly, as with high-dose NSAIDs or steroids, may slow healing.",
+    "phd": "Removing the early haematoma impairs healing in animal models, and transplanting it can induce bone ectopically (Grundnes & Reikerås 1993; Mizuno et al. 1990)."
+   },
+   "callus": {
+    "name": "Callus",
+    "kind": "Healing tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "haematoma",
+     "periosteum",
+     "lamellae"
+    ],
+    "ms": "The new tissue that grows around a break and joins the pieces: first soft cartilage, then rough new bone, which is slowly reshaped.",
+    "hs": "Within a week or two, a soft callus of cartilage and fibrous tissue bridges the gap. Over the next weeks it is replaced by woven bone, the hard callus, which you can feel as a bump. Over months to years it is remodelled into compact bone and the bump shrinks.",
+    "college": "Secondary healing recapitulates endochondral ossification: periosteal progenitors form cartilage in the gap and hard callus by intramembranous ossification further out. Callus size depends on movement: some micromotion stimulates it, too much prevents bridging.",
+    "phd": "Remodelling of the callus follows Wolff’s law: bone is resorbed where it carries little load and added where strain is high, and in children angulation can correct itself in the plane of joint motion."
+   },
+   "parathyroid": {
+    "name": "Parathyroid glands",
+    "kind": "Gland",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "kidneyCa",
+     "bloodCa",
+     "trabecular"
+    ],
+    "ms": "Four tiny glands, each the size of a grain of rice, behind the thyroid. They keep blood calcium just right.",
+    "hs": "The parathyroids release PTH within seconds when calcium falls. PTH takes calcium from bone, makes the kidneys keep calcium and lose phosphate, and switches on active vitamin D. An adenoma, a benign growth in one gland, can make too much PTH.",
+    "college": "Chief cells sense ionised Ca²⁺ through the calcium-sensing receptor (CaSR); PTH secretion is a steep inverse sigmoid of Ca²⁺ with a set point around 1.1 mmol/L. Calcitriol and high phosphate act on the PTH gene and gland growth. Primary hyperparathyroidism: high Ca with unsuppressed PTH, ~80–85% from a single adenoma.",
+    "phd": "Cinacalcet is a calcimimetic that sensitises the CaSR. Familial hypocalciuric hypercalcaemia (inactivating CASR mutations) mimics hyperparathyroidism but with low urinary calcium and needs no surgery."
+   },
+   "thyroidC": {
+    "name": "Thyroid C cells (calcitonin)",
+    "kind": "Cells",
+    "systems": [
+     "endocrine"
+    ],
+    "related": [
+     "parathyroid"
+    ],
+    "ms": "Cells in the thyroid gland that make calcitonin, a hormone that slows the bone-eating cells. In adults it does very little.",
+    "hs": "Calcitonin is released when calcium rises and tells osteoclasts to stop. In fish and young animals it matters; in adult humans, removing the thyroid or having huge amounts of calcitonin from a tumour hardly changes blood calcium.",
+    "college": "Parafollicular C cells derive from neural crest and secrete calcitonin when Ca²⁺ rises. Osteoclasts have calcitonin receptors and shrink within minutes, but they escape the effect. Calcitonin is a tumour marker for medullary thyroid cancer.",
+    "phd": "Salmon calcitonin was used for osteoporosis and Paget’s disease; a small rise in cancer risk in trials led European regulators to restrict it (EMA 2012)."
+   },
+   "skinD": {
+    "name": "Skin: vitamin D",
+    "kind": "Source",
+    "systems": [
+     "integumentary",
+     "endocrine"
+    ],
+    "related": [
+     "liverD",
+     "kidneyCa"
+    ],
+    "ms": "When sunlight shines on your skin, it makes vitamin D. You also get some from oily fish, eggs and supplements.",
+    "hs": "Ultraviolet B light turns a form of cholesterol in the skin into vitamin D₃. In the UK and much of northern Europe, the sun is too low from about October to March to make much, so many people run low in winter.",
+    "college": "UVB (290–315 nm) converts 7-dehydrocholesterol to previtamin D₃, which isomerises to vitamin D₃. Darker skin, sunscreen, covering clothing, age and latitude reduce synthesis. UK advice (SACN 2016): 10 µg (400 IU) a day for everyone in autumn and winter.",
+    "phd": "Excess sun does not cause vitamin D toxicity: previtamin D₃ photo-isomerises to inactive lumisterol and tachysterol. Population studies at latitudes above ~50° find that cutaneous synthesis stops for several months of the year."
+   },
+   "liverD": {
+    "name": "Liver: 25-hydroxyvitamin D",
+    "kind": "Step",
+    "systems": [
+     "digestive",
+     "endocrine"
+    ],
+    "related": [
+     "skinD",
+     "kidneyCa"
+    ],
+    "ms": "The liver changes vitamin D into the storage form that doctors measure in a blood test.",
+    "hs": "The liver adds a chemical group to vitamin D to make 25-hydroxyvitamin D, which lasts weeks in the blood. Its level shows how much vitamin D you have.",
+    "college": "25-hydroxylation (mainly CYP2R1) is little regulated, so 25(OH)D reflects supply. Its half-life is ~2–3 weeks. UK: deficient below 25 nmol/L; EFSA and many European guidelines aim for at least 50 nmol/L.",
+    "phd": "Vitamin D-binding protein carries most 25(OH)D; the free fraction, and genetic variants of DBP, may matter for interpreting levels across populations."
+   },
+   "kidneyCa": {
+    "name": "Kidney: calcium and calcitriol",
+    "kind": "Organ",
+    "systems": [
+     "urinary",
+     "endocrine"
+    ],
+    "related": [
+     "parathyroid",
+     "liverD",
+     "gutCa"
+    ],
+    "ms": "The kidneys decide how much calcium to keep and how much to lose in urine. They also make the active form of vitamin D.",
+    "hs": "The kidneys filter about 10 g of calcium a day and take nearly all of it back; only about 200 mg is lost in urine. PTH makes them keep more calcium and lose more phosphate. They also make calcitriol, the active vitamin D. When the kidneys fail, phosphate builds up, calcitriol falls and PTH rises.",
+    "college": "Proximal tubule 1α-hydroxylase (CYP27B1) turns 25(OH)D into calcitriol; PTH stimulates it, while phosphate, FGF23 and calcitriol itself inhibit it. In chronic kidney disease, loss of nephrons, high phosphate and FGF23 lower calcitriol, driving secondary hyperparathyroidism and renal bone disease (CKD-MBD).",
+    "phd": "24-Hydroxylase (CYP24A1) inactivates calcitriol; its loss-of-function causes infantile hypercalcaemia. In CKD, FGF23 rises early (from stage 2–3), before PTH and phosphate (Isakova et al. 2011)."
+   },
+   "gutCa": {
+    "name": "Gut: calcium absorption",
+    "kind": "Organ",
+    "systems": [
+     "digestive"
+    ],
+    "related": [
+     "kidneyCa",
+     "skinD"
+    ],
+    "ms": "The small intestine takes calcium from your food into your blood, with help from vitamin D.",
+    "hs": "Only about a third of the calcium in food is absorbed. Calcitriol makes the gut absorb more, so with too little vitamin D, less calcium gets in however much you eat.",
+    "college": "Active, saturable transport in the duodenum (TRPV6, calbindin-D9k, PMCA1b) is calcitriol-dependent; passive paracellular uptake along the small intestine depends on the amount eaten. Some calcium is secreted into the gut (~3 mmol/day). Fractional absorption here: 12% + up to 46% with calcitriol.",
+    "phd": "Phytate and oxalate (spinach) bind calcium and lower its bioavailability. In pregnancy, absorption roughly doubles, driven by a rise in calcitriol."
+   },
+   "bloodCa": {
+    "name": "Blood calcium",
+    "kind": "Pool",
+    "systems": [
+     "circulatory",
+     "nervous"
+    ],
+    "related": [
+     "parathyroid",
+     "kidneyCa"
+    ],
+    "ms": "The small amount of calcium dissolved in your blood. Nerves, muscles, the heart and blood clotting all need it to be just right.",
+    "hs": "Total blood calcium is about 2.4 mmol/L. About half is free (ionised), which is the part that matters; the rest is stuck to albumin or other molecules. Too little makes nerves twitch and muscles cramp; too much makes you thirsty, tired and confused.",
+    "college": "~45–50% ionised, ~40% protein-bound (mostly albumin) and ~10% complexed with citrate and phosphate. Alkalosis raises binding and lowers ionised Ca²⁺, which is why hyperventilation causes tingling. The extracellular fluid holds only ~1 g of calcium, about 0.1% of the body’s total.",
+    "phd": "Corrected calcium formulas adjust for albumin but are unreliable in critical illness and kidney disease; ionised Ca²⁺ is better measured directly. In hypocalcaemia the threshold of Nav channels falls, giving Chvostek’s and Trousseau’s signs."
+   },
+   "progenitor": {
+    "name": "Progenitor cells",
+    "kind": "Cells",
+    "systems": [
+     "circulatory",
+     "immune"
+    ],
+    "related": [
+     "hsc",
+     "erythroblast",
+     "neutrophil",
+     "lymphocyte"
+    ],
+    "ms": "Cells in between: they come from stem cells and multiply many times on their way to becoming blood cells.",
+    "hs": "Progenitors split into two big families: myeloid (red cells, platelets, most white cells) and lymphoid (lymphocytes). Each step makes more cells but fewer choices.",
+    "college": "Multipotent progenitors give common myeloid and lymphoid progenitors; myeloid ones give megakaryocyte–erythroid (MEP) and granulocyte–monocyte (GMP) progenitors. Most expansion happens at this stage, which is why it is hit hardest by chemotherapy.",
+    "phd": "Single-cell transcriptomics shows early lineage priming and a continuous landscape rather than discrete branch points; megakaryocyte-biased HSCs may bypass the MEP stage (Notta et al. 2016)."
+   },
+   "erythroblast": {
+    "name": "Erythroblast",
+    "kind": "Cell",
+    "systems": [
+     "circulatory"
+    ],
+    "related": [
+     "reticulocyte",
+     "epo"
+    ],
+    "ms": "A young red cell growing in the marrow. It fills up with haemoglobin, then pushes out its nucleus.",
+    "hs": "Erythroblasts cluster around a ‘nurse’ macrophage that feeds them iron. EPO keeps them alive. As they mature they make haemoglobin and lose their nucleus, which the macrophage eats.",
+    "college": "CFU-E cells and early erythroblasts depend on EPO (through JAK2–STAT5) to avoid apoptosis; CFU-E to reticulocyte takes ~5 days. Iron arrives as transferrin; low iron (or hepcidin blocking it) limits haemoglobin synthesis and makes small, pale cells.",
+    "phd": "Erythroferrone from erythroblasts suppresses liver hepcidin, freeing iron after blood loss or EPO. Ineffective erythropoiesis in thalassaemia keeps erythroferrone high and causes iron overload."
+   },
+   "reticulocyte": {
+    "name": "Reticulocyte and red cell",
+    "kind": "Cell",
+    "systems": [
+     "circulatory",
+     "respiratory"
+    ],
+    "related": [
+     "erythroblast",
+     "sinusoid"
+    ],
+    "ms": "A brand-new red cell. After a day in the blood it becomes an ordinary red cell, which lives about 120 days.",
+    "hs": "Reticulocytes still contain a little RNA. Counting them shows how fast the marrow is making red cells: about 1% of red cells are reticulocytes normally, more when the marrow is working hard.",
+    "college": "Normal reticulocyte count ~0.5–2.5%, rising from day 3–4 after a stimulus and peaking around days 7–10. A low count in anaemia means the marrow is not responding (marrow failure, iron, B12 or folate deficiency, or low EPO).",
+    "phd": "Under strong EPO drive, ‘stress’ reticulocytes are released early and stay reticulocytes longer in the blood (‘shift’ cells), so the reticulocyte production index corrects the count for this."
+   },
+   "neutrophil": {
+    "name": "Neutrophil",
+    "kind": "Cell",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "progenitor",
+     "monocyte"
+    ],
+    "ms": "The most common white blood cell. Neutrophils rush to infections and eat germs, but only live about a day.",
+    "hs": "The marrow makes about 100 billion neutrophils a day and keeps a big store of ready ones. They spend only hours in the blood before entering tissues. With too few, as after chemotherapy, infections become dangerous.",
+    "college": "Myeloblasts divide for ~6 days, then mature in a post-mitotic store for ~5 days before release; G-CSF speeds both. A count below 1.5 ×10⁹/L is neutropenia, below 0.5 severe. Steroids and adrenaline raise the count by releasing marginated and stored cells.",
+    "phd": "Old neutrophils return to the marrow via CXCR4 and are cleared by macrophages, which also sets a circadian rhythm of niche factors (Casanova-Acebes et al. 2013). Recombinant G-CSF (filgrastim) shortens chemotherapy-induced neutropenia."
+   },
+   "monocyte": {
+    "name": "Monocyte",
+    "kind": "Cell",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "neutrophil",
+     "osteoclast"
+    ],
+    "ms": "A white blood cell that becomes a big germ-eater in the tissues. Its relatives in bone fuse to make osteoclasts.",
+    "hs": "Monocytes circulate for a day or two, then enter tissues and become macrophages. Osteoclasts come from the same family.",
+    "college": "Monocytes share the GMP with neutrophils; M-CSF drives them. Classical monocytes (CD14⁺⁺) make up ~85%; in tissues they become macrophages or dendritic cells, and in bone, with RANKL, osteoclasts.",
+    "phd": "Many tissue macrophages (microglia, Kupffer cells) come from embryonic precursors and renew themselves rather than coming from blood monocytes."
+   },
+   "lymphocyte": {
+    "name": "Lymphocytes",
+    "kind": "Cells",
+    "systems": [
+     "immune"
+    ],
+    "related": [
+     "progenitor",
+     "hsc"
+    ],
+    "ms": "White blood cells that remember germs: B cells make antibodies and T cells kill infected cells.",
+    "hs": "B cells mature in the marrow; T-cell precursors travel to the thymus to mature. NK cells kill infected and cancer cells without needing to learn.",
+    "college": "Common lymphoid progenitors give B, T and NK cells and innate lymphoid cells. Lymphocytes live for months to years, so marrow failure lowers them slowly. Long-lived plasma cells return to the marrow to make antibody for decades.",
+    "phd": "The marrow is the main site of long-lived plasma cells, which sit in CXCL12- and IL-6-rich niches and keep vaccine antibodies up for decades (Halliley et al. 2015)."
+   },
+   "epo": {
+    "name": "EPO (erythropoietin)",
+    "kind": "Hormone",
+    "systems": [
+     "urinary",
+     "endocrine",
+     "circulatory"
+    ],
+    "related": [
+     "erythroblast",
+     "kidneyCa"
+    ],
+    "ms": "A hormone from the kidneys that tells the marrow to make more red cells when the blood carries too little oxygen.",
+    "hs": "When oxygen in the blood falls, after a bleed, in anaemia or at altitude, cells in the kidney make more EPO. A few days later the marrow sends out more red cells. Failing kidneys make too little EPO, so kidney disease causes anaemia.",
+    "college": "Peritubular interstitial cells in the renal cortex make EPO under HIF-2α. Normal EPO is ~4–26 IU/L and it rises roughly exponentially as haemoglobin falls, up to 100–1,000-fold in severe anaemia. In CKD EPO is inappropriately low for the degree of anaemia.",
+    "phd": "HIF prolyl-hydroxylase inhibitors such as roxadustat raise endogenous EPO; roxadustat is licensed in Europe for renal anaemia. Too high a haemoglobin target with ESAs in CKD doubled the risk of stroke (TREAT, Pfeffer et al. 2009) and raised cardiovascular events (CHOIR, Singh et al. 2006)."
+   }
+  },
+  "lens": {
+   "circulatory": {
+    "ms": "Your blood is made in your bones: red cells, white cells and platelets all come from the marrow. Bones also get a good blood supply of their own, which is why a broken bone bleeds.",
+    "hs": "Red marrow makes about 2 million red cells a second, enough to replace the whole red-cell mass every four months. Bones are well supplied with blood through nutrient arteries and the periosteum. Calcium from bone is needed for the heart to beat and for blood to clot.",
+    "college": "Haematopoiesis replaces ~1% of red cells a day; its output follows EPO from the kidney. Bone receives a few per cent of cardiac output, through medullary, periosteal and trans-cortical vessels. Ionised Ca²⁺ is clotting factor IV and sets the plateau of the cardiac action potential.",
+    "phd": "Vascular calcification shares mechanisms with bone formation (RUNX2, BMP-2 in smooth muscle cells); low bone density and arterial calcification travel together in CKD and ageing, the ‘calcification paradox’."
+   },
+   "nervous": {
+    "ms": "Your skull and spine protect your brain and spinal cord. Nerves in bone make a fracture hurt, and your nerves need the right amount of calcium to work.",
+    "hs": "The skull, the vertebrae and the ribs are shields for the nervous system. Too little calcium makes nerves fire on their own (tingling and cramps); too much slows them (tiredness, confusion). The sympathetic nerves also reach bone and the marrow.",
+    "college": "Low ionised Ca²⁺ lowers the threshold of Nav channels: tetany, Chvostek’s and Trousseau’s signs. Sympathetic β2 signalling in osteoblasts raises RANKL and lowers formation in mice; β-blocker use is linked to slightly lower fracture risk in some cohorts.",
+    "phd": "Leptin acting in the hypothalamus lowers bone mass via sympathetic output in mice (Takeda et al. 2002). Sensory nerves in the periosteum release CGRP, which may help fracture healing; ‘neuro-osteology’ is a growing field."
+   },
+   "endocrine": {
+    "ms": "Hormones keep your bones and your blood calcium in balance. Bones even make a hormone of their own that talks to the kidneys.",
+    "hs": "PTH, vitamin D and calcitonin control calcium. Oestrogen and testosterone protect bone, so bone is lost quickly after the menopause. Growth hormone and thyroid hormone make children’s bones grow. Steroid medicines and an overactive thyroid thin bones.",
+    "college": "Oestrogen restrains osteoclasts (raising OPG, lowering RANKL and IL-6) and closes growth plates in both sexes. Glucocorticoid excess (Cushing’s, prednisolone) causes the commonest secondary osteoporosis. Bone is endocrine: osteocyte FGF23 controls phosphate and calcitriol.",
+    "phd": "Thyrotoxicosis raises turnover with net loss; TSH may act on bone directly. In men, much of testosterone’s protection of bone is through aromatisation to oestradiol."
+   },
+   "respiratory": {
+    "ms": "Your ribs and breastbone make a cage that protects your lungs and moves when you breathe. Red cells from your marrow carry the oxygen your lungs breathe in.",
+    "hs": "The ribs swing up and out as you breathe in. Spine fractures from osteoporosis bend the back forward and squash the chest, which can make breathing harder. At altitude, lower oxygen raises EPO and the marrow makes more red cells.",
+    "college": "Multiple vertebral fractures and kyphosis lower vital capacity. Red-cell mass rises over weeks at altitude (an EPO-driven response, part of acclimatisation). Hyperventilation lowers ionised Ca²⁺ by alkalosis.",
+    "phd": "Respiratory acidosis and alkalosis shift Ca²⁺ binding to albumin by ~0.05 mmol/L per 0.1 pH unit; chronic metabolic acidosis buffers H⁺ in bone and dissolves mineral."
+   },
+   "digestive": {
+    "ms": "Your gut takes calcium from food, with help from vitamin D, and your liver gets vitamin D ready to use. Without them your bones can’t stay hard.",
+    "hs": "Milk, cheese, yogurt, tofu, nuts and green vegetables provide calcium; only about a third of it is absorbed. Coeliac disease and other gut diseases that damage absorption can cause soft bones. The liver turns vitamin D into its storage form.",
+    "college": "Calcitriol-driven duodenal absorption adapts to intake. Malabsorption (coeliac disease, after bariatric surgery, Crohn’s disease) is a cause of vitamin D deficiency, secondary hyperparathyroidism and osteomalacia. The liver page covers 25-hydroxylation.",
+    "phd": "Gut hormones (GLP-2, GIP) lower resorption after meals; the microbiome affects bone mass in germ-free mice through immune and short-chain fatty acid signals."
+   },
+   "urinary": {
+    "ms": "Your kidneys decide how much calcium to keep and make active vitamin D. They also send EPO to your marrow when you need more red cells.",
+    "hs": "The kidneys filter calcium and phosphate and take back what the body needs, under the control of PTH. They make calcitriol, the active vitamin D, and EPO. When kidneys fail, bones weaken and anaemia follows. Too much calcium in the urine can form kidney stones.",
+    "college": "CKD-MBD: phosphate retention, high FGF23, low calcitriol and secondary hyperparathyroidism, with renal osteodystrophy and vascular calcification. Bed rest and space flight raise urinary calcium and stone risk. Renal anaemia comes from too little EPO.",
+    "phd": "Thiazides lower urinary calcium (distal reabsorption) and are linked to fewer fractures; loop diuretics raise it. Hypercalciuria is the commonest metabolic abnormality in calcium stone formers."
+   },
+   "immune": {
+    "ms": "Your white blood cells are made in your bone marrow, and some of them grow up there too. The bone-eating cells are relatives of germ-eating white cells.",
+    "hs": "All white cells start in the marrow; B cells finish growing there, T cells in the thymus. Osteoclasts come from the same family as macrophages. Inflammation in arthritis makes the immune system eat away at bone.",
+    "college": "RANKL links T cells to osteoclasts (osteoimmunology); TNF, IL-1 and IL-6 drive bone erosion in rheumatoid arthritis and bone loss in inflammatory disease. The marrow houses long-lived plasma cells and memory T cells.",
+    "phd": "Oestrogen deficiency raises T-cell TNF and RANKL in mice (Pacifici); in humans, the effect of the immune system on postmenopausal bone loss is less certain."
+   },
+   "musculoskeletal": {
+    "ms": "Bones and muscles are a team: muscles pull on bones through tendons, and bones act as levers. Using your muscles keeps your bones strong.",
+    "hs": "Muscles make the biggest forces on bones, much bigger than body weight, because they work through short levers. Bone adapts to those forces, so strong muscles go with strong bones. Bed rest and space flight weaken both.",
+    "college": "Bone strength tracks muscle force through the mechanostat (the ‘muscle–bone unit’). Falls and the force of the impact, not only density, decide fractures, so muscle strength and balance training reduce fracture risk. The muscles page covers muscle loss in bed rest.",
+    "phd": "Muscle and bone signal to each other: myostatin, irisin and IL-6 from muscle; osteocalcin, sclerostin and RANKL from bone. Sarcopenia and osteoporosis often go together (osteosarcopenia)."
+   },
+   "integumentary": {
+    "ms": "Your skin makes vitamin D when sunlight falls on it, and vitamin D helps your bones take in calcium.",
+    "hs": "UVB light on the skin makes vitamin D₃. In the UK and northern Europe there isn’t enough UVB to make much from about October to March, so supplements are advised in winter. Darker skin needs more sun to make the same amount.",
+    "college": "Cutaneous synthesis depends on UVB dose, skin type, age and clothing; a short midday exposure of forearms and face in summer makes several µg. Skin also loses calcium in sweat (tens of mg in a long, hot run).",
+    "phd": "Skin and bone share collagen disorders: osteogenesis imperfecta and Ehlers–Danlos variants. Topical calcipotriol for psoriasis is a vitamin D analogue."
+   },
+   "reproductive": {
+    "ms": "Sex hormones help keep bones strong. After the menopause, when oestrogen falls, bones can get thinner faster.",
+    "hs": "Oestrogen holds back the bone-eating cells. After the menopause bone is lost quickly for 5–10 years, which is why osteoporosis is commoner in women. In pregnancy and breastfeeding the body takes extra calcium from the diet and, while breastfeeding, from the bones too; it is put back afterwards.",
+    "college": "Oestrogen loss raises turnover and opens the remodelling space: hip density falls ~2% a year in the first years. HRT prevents this. Lactation mobilises 3–10% of bone mineral via PTHrP and low oestrogen, regained after weaning. Testosterone deficiency and androgen-deprivation therapy cause bone loss in men.",
+    "phd": "In late pregnancy and lactation the placenta and breast release PTHrP, and osteocytic osteolysis contributes; pregnancy- and lactation-associated osteoporosis is rare but can cause vertebral fractures (Kovacs 2016)."
+   }
+  },
+  "questions": [
+   {
+    "id": "bones-hpt",
+    "scenario": "hpt",
+    "title": {
+     "ms": "A high calcium found by chance",
+     "college": "Hypercalcaemia on a routine blood test"
+    },
+    "background": [
+     "calcium"
+    ],
+    "setting": {
+     "ms": "Margaret, 62, has a blood test for something else, and her calcium comes back high. One of the four small glands in her neck that control calcium has grown a lump and is making its hormone all the time, without listening to the calcium level.",
+     "hs": "Margaret, 62, has an incidental high calcium. One of her four parathyroid glands has a benign adenoma that secretes PTH without being switched off by calcium, so the normal negative feedback is broken.",
+     "college": "A 62-year-old with incidental hypercalcaemia. A single parathyroid adenoma secretes PTH autonomously: the calcium-sensing receptor's suppression of PTH is lost in the adenomatous tissue.",
+     "phd": "A 62-year-old with primary hyperparathyroidism from a single adenoma: non-suppressed PTH with hypercalcaemia, a rightward shift of the calcium–PTH set point in the adenomatous gland."
+    },
+    "ask": {
+     "ms": "What happens to the calcium and the phosphate in her blood?",
+     "college": "Which way do serum calcium and phosphate go?"
+    },
+    "hypotheses": [
+     {
+      "id": "both",
+      "text": {
+       "ms": "Both go up: the hormone pulls both of them out of bone together.",
+       "college": "Both rise: bone mineral releases calcium and phosphate together."
+      },
+      "reconcile": {
+       "ms": "Bone does release both together, but the hormone also tells the kidney to throw phosphate away in the urine. That wins, so phosphate ends up low while calcium is high.",
+       "college": "Resorption does release both, but PTH also inhibits proximal tubular phosphate reabsorption (NaPi-IIa and IIc, through PTH1R and FGF23-independent signalling). Renal phosphate wasting outweighs the skeletal release, so phosphate falls."
+      }
+     },
+     {
+      "id": "caupplow",
+      "text": {
+       "ms": "Calcium goes up and phosphate goes down.",
+       "college": "Calcium rises, phosphate falls."
+      },
+      "reconcile": {
+       "ms": "Yes. The hormone raises calcium in three ways: it takes it from bone, it makes the kidney keep it, and it makes active vitamin D so the gut absorbs more. At the same time it makes the kidney dump phosphate in the urine, so phosphate falls. She also loses calcium in her urine, which is why kidney stones can form.",
+       "college": "Yes. PTH raises calcium through osteoclastic resorption (indirectly, through RANKL on osteoblasts), distal tubular calcium reabsorption and 1α-hydroxylase-driven calcitriol synthesis, which raises intestinal absorption. It simultaneously causes phosphaturia, so phosphate falls. Despite enhanced tubular reabsorption, the filtered load is so high that urine calcium rises, hence the stone risk."
+      }
+     },
+     {
+      "id": "calow",
+      "text": {
+       "ms": "Calcium goes down, because it is all locked into bone.",
+       "college": "Calcium falls as mineral is deposited in bone."
+      },
+      "reconcile": {
+       "ms": "This hormone does the opposite: it takes calcium out of bone, rather than putting it in. Her bones slowly thin as a result.",
+       "college": "PTH at continuously raised levels is net catabolic for cortical bone: resorption exceeds formation, turnover markers rise and hip density falls. (Intermittent PTH, as in teriparatide, is anabolic instead.)"
+      }
+     }
+    ],
+    "correct": "caupplow",
+    "watch": [
+     "cCa",
+     "cP",
+     "cPth",
+     "cU",
+     "rCtx"
+    ],
+    "expect": {
+     "cCa": "up",
+     "cP": "down",
+     "cPth": "up",
+     "cU": "up",
+     "rCtx": "up"
+    },
+    "deeper": "Primary hyperparathyroidism is now most often found incidentally and is mild. The adenoma's calcium-sensing receptor set point is shifted right, so PTH is not suppressed at a calcium that would silence a normal gland; the remaining glands are suppressed. Cortical bone (distal radius, hip) is lost preferentially while trabecular bone is relatively spared, which is why the forearm is a useful DXA site. The distinction from familial hypocalciuric hypercalcaemia rests on the calcium–creatinine clearance ratio (< 0.01 in FHH), since both give hypercalcaemia with a non-suppressed PTH. Parathyroidectomy cures it and partly restores density. Sources: Boron and Boulpaep, 3rd ed., ch. 52; Guyton and Hall, 14th ed., ch. 80.",
+    "sources": [
+     "boron3",
+     "guyton14"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "bones-astronaut",
+    "scenario": "astronaut",
+    "title": {
+     "ms": "Six months in orbit",
+     "college": "Six months in microgravity"
+    },
+    "background": [
+     "remodelling",
+     "calcium"
+    ],
+    "setting": {
+     "ms": "An astronaut spends six months on a space station. She exercises every day, but nothing she does puts her body weight through her legs, because she is weightless.",
+     "hs": "An astronaut spends six months in microgravity. Her bones are never loaded by body weight: the strain the osteocytes in her hip normally feel with every step is almost absent.",
+     "college": "An astronaut after six months in microgravity. Peak daily strain at the hip falls far below the remodelling set point, despite in-flight exercise.",
+     "phd": "Six months of microgravity exposure: hip strain far below the mechanostat threshold, raised sclerostin and RANKL, suppressed formation markers."
+    },
+    "ask": {
+     "ms": "What happens to her bones, and where does the calcium go?",
+     "college": "What happens to bone density, and where does the released calcium go?"
+    },
+    "hypotheses": [
+     {
+      "id": "nothing",
+      "text": {
+       "ms": "Nothing much, as long as she exercises every day.",
+       "college": "Little change, because in-flight exercise preserves bone."
+      },
+      "reconcile": {
+       "ms": "Exercise helps, but bone listens for the squeeze of body weight through the skeleton, and in orbit that is missing. The hip still loses about 1% of its density a month.",
+       "college": "Exercise helps but does not fully substitute: without ground reaction force the peak strain stays below the set point. The model shows hip density falling and the T-score worsening."
+      }
+     },
+     {
+      "id": "lost",
+      "text": {
+       "ms": "Bone is lost, and the calcium leaves in her urine, so she can get kidney stones.",
+       "college": "Density falls; the released calcium is excreted in the urine, raising stone risk."
+      },
+      "reconcile": {
+       "ms": "Yes. The cells inside bone sense that it isn’t being loaded, and call for bone to be removed. The calcium released goes into her blood, where it switches off PTH, so the kidney stops holding on to calcium and lets it out in the urine. That is why kidney stones are a real risk on long missions.",
+       "college": "Yes. With strain below the mechanostat threshold, sclerostin rises (inhibiting Wnt signalling and formation) and RANKL-driven resorption increases: about 1–1.5% of hip bone mineral density a month. The released calcium raises serum calcium slightly, which suppresses PTH and calcitriol, so intestinal absorption falls and urinary calcium rises: a well-documented renal stone risk in spaceflight."
+      }
+     },
+     {
+      "id": "stored",
+      "text": {
+       "ms": "Bone is lost, but the calcium is stored in other bones, so her blood calcium stays the same.",
+       "college": "Density falls, but the calcium is redistributed to other bones and blood calcium is unchanged."
+      },
+      "reconcile": {
+       "ms": "All her weight-bearing bones are unloaded at once, so there is nowhere to move the calcium to. It goes into the blood, and out in the urine.",
+       "college": "Unloading is systemic for the weight-bearing skeleton, so there is no loading gradient to redistribute to. Serum calcium rises slightly, PTH and calcitriol are suppressed, and the calcium is excreted."
+      }
+     }
+    ],
+    "correct": "lost",
+    "watch": [
+     "rBmd",
+     "rStrain",
+     "cU",
+     "cPth",
+     "cD3"
+    ],
+    "expect": {
+     "rBmd": "down",
+     "rStrain": "down",
+     "cU": "up",
+     "cPth": "down",
+     "cD3": "down"
+    },
+    "deeper": "Frost's mechanostat frames remodelling as strain-driven: below roughly 200–400 µε the signal to maintain bone is lost and resorption dominates. Osteocytes are the sensors; unloading raises sclerostin (SOST), which blocks Wnt/β-catenin signalling in osteoblasts, and raises the RANKL:OPG ratio. Lang et al. (2004) measured ~1.5%/month hip BMD loss on the ISS; advanced resistive exercise plus bisphosphonates has since largely prevented it (Sibonga et al.). Recovery after return is slower than the loss and may be incomplete. Sources: Rubin and Lanyon 1984; Boron and Boulpaep, 3rd ed., ch. 52.",
+    "sources": [
+     "rubin1984",
+     "boron3"
+    ],
+    "leadsTo": []
+   },
+   {
+    "id": "bones-ckd",
+    "scenario": "ckd",
+    "title": {
+     "ms": "Failing kidneys, aching bones and tiredness",
+     "college": "Advanced chronic kidney disease"
+    },
+    "background": [
+     "calcium",
+     "marrow"
+    ],
+    "setting": {
+     "ms": "Joseph, 68, has kidneys that work at about a seventh of normal. He is tired, pale and short of breath when he walks upstairs, and his bones ache.",
+     "hs": "Joseph, 68, has advanced chronic kidney disease (GFR about 19 mL/min). The kidney has two jobs here: it gets rid of phosphate and it turns vitamin D into its active form. It also makes the hormone that tells the marrow to produce red cells.",
+     "college": "A 68-year-old with CKD stage 4–5 (GFR about 19 mL/min), not yet on dialysis: phosphate retention, reduced 1α-hydroxylation and reduced erythropoietin production.",
+     "phd": "A 68-year-old with CKD G4–G5: hyperphosphataemia, low calcitriol, secondary hyperparathyroidism (CKD-MBD) and renal anaemia from relative EPO deficiency."
+    },
+    "ask": {
+     "ms": "What is happening to his PTH, his bones and his blood count?",
+     "college": "What happens to PTH, bone turnover and haemoglobin?"
+    },
+    "hypotheses": [
+     {
+      "id": "down",
+      "text": {
+       "ms": "PTH falls, because the kidney is too weak to drive it.",
+       "college": "PTH falls with failing renal function."
+      },
+      "reconcile": {
+       "ms": "It goes the other way. Phosphate builds up and active vitamin D runs short, and both of those push the parathyroid glands to make more PTH, not less.",
+       "college": "PTH is driven by the parathyroid glands, not the kidney. Phosphate retention and low calcitriol (with reduced calcium absorption) both stimulate secretion: PTH rises, and the glands eventually become hyperplastic."
+      }
+     },
+     {
+      "id": "up",
+      "text": {
+       "ms": "PTH rises, his bones are broken down faster, and he is anaemic.",
+       "college": "PTH rises, bone turnover increases, and haemoglobin falls."
+      },
+      "reconcile": {
+       "ms": "Yes. Phosphate piles up and active vitamin D runs short, so the glands make more PTH, which takes calcium from bone: turnover goes up and bone weakens. At the same time the damaged kidney makes less of the hormone that tells the marrow to make red cells, so he is anaemic, which is why he is tired and pale.",
+       "college": "Yes. Phosphate retention and reduced 1α-hydroxylase activity (with FGF23 further suppressing calcitriol) drive secondary hyperparathyroidism: the model shows PTH more than doubled, CTX and P1NP up, density and T-score falling. Separately, reduced peritubular interstitial EPO production lowers red cell production, so haemoglobin falls: renal anaemia."
+      }
+     },
+     {
+      "id": "bone",
+      "text": {
+       "ms": "PTH rises and bones are affected, but his blood count is normal: that is a different organ’s job.",
+       "college": "Secondary hyperparathyroidism only; the anaemia must have another cause."
+      },
+      "reconcile": {
+       "ms": "The kidney does both jobs. As well as handling calcium and phosphate, it makes the hormone that tells the bone marrow to make red cells, so failing kidneys cause anaemia too.",
+       "college": "The kidney is also the main source of erythropoietin. In CKD its production falls relative to the degree of anaemia, and the model shows EPO and red cell production down with haemoglobin around 122 g/L."
+      }
+     }
+    ],
+    "correct": "up",
+    "watch": [
+     "cPth",
+     "cP",
+     "cD3",
+     "rCtx",
+     "mHb",
+     "mEpo"
+    ],
+    "expect": {
+     "cPth": "up",
+     "cP": "up",
+     "cD3": "down",
+     "rCtx": "up",
+     "mHb": "down",
+     "mEpo": "down"
+    },
+    "deeper": "In CKD-MBD, FGF23 rises earliest, maintaining phosphate excretion at the cost of suppressing 1α-hydroxylase and so calcitriol; hyperphosphataemia and hypocalcaemia then drive PTH, and the glands become nodular and less suppressible. High-turnover osteitis fibrosa and low-turnover adynamic bone both occur, and both raise fracture risk, so bone turnover markers and sometimes biopsy guide treatment. Renal anaemia is treated to a target haemoglobin around 100–120 g/L, not to normal: the CHOIR and TREAT trials showed harm from normalising haemoglobin with erythropoiesis-stimulating agents. Sources: KDIGO 2024 CKD guideline; Singh et al. 2006 (CHOIR); Pfeffer et al. 2009 (TREAT).",
+    "sources": [
+     "kdigo2024",
+     "singh2006",
+     "pfeffer2009"
+    ],
+    "leadsTo": [
+     "altitude"
+    ]
+   }
+  ],
+  "alter": {
+   "title": "Your bones",
+   "healthy": {
+    "ms": "A healthy skeleton, marrow and parathyroids: nothing changed yet. Anything you change in a section shows up here, with the other sections it reaches.",
+    "college": "Healthy adult: hip at T −0.4 at 50, calcium 2.4 mmol/L, PTH 3.4 pmol/L, Hb 150 g/L. Changes appear here with the other sections they reach; ▲/▼ compare with the healthy skeleton."
+   },
+   "notes": {
+    "anatBone": {
+     "ms": "At {age} the hip is {bmd}% as dense as a young adult’s, so the struts of spongy bone are drawn thinner.",
+     "college": "At {age}: hip density {bmd}% (T {t}), turnover {a}× healthy. Trabeculae thin and lose connections first, because their surface remodels fastest."
+    },
+    "anatOsteoid": {
+     "ms": "Without enough calcium and phosphate, new bone stays soft: the pale seams on the trabeculae are unmineralised osteoid.",
+     "college": "Ca × P too low to mineralise ({mineral}% of normal mineralisation): osteoid seams widen (osteomalacia; rickets at the growth plate in children)."
+    },
+    "anatMarrow": {
+     "ms": "The marrow is making fewer blood cells, so fewer new red cells leave through the sinusoid.",
+     "college": "Marrow output is down; fewer reticulocytes cross the sinusoid wall."
+    },
+    "anatDisuse": {
+     "ms": "The bones hardly bend, so the strain pulse is tiny and the osteocytes call for bone to be removed.",
+     "college": "Peak strain ~{strain} µε, below the ~100 µε disuse threshold."
+    },
+    "remPth": {
+     "ms": "PTH is {pth} pmol/L, so the bone is being renewed faster than normal, and more is lost than refilled.",
+     "college": "PTH {pth} pmol/L raises activation frequency to {a}×, mostly costing cortical bone. Continuous PTH is catabolic; intermittent PTH (teriparatide) is anabolic."
+    },
+    "remMineral": {
+     "ms": "Too little calcium and phosphate: new bone stays soft and the density falls.",
+     "college": "Mineralisation {mineral}% of normal: osteoid accumulates and DXA density falls, though matrix volume may not. Treat the vitamin D deficiency before giving an antiresorptive."
+    },
+    "remCkd": {
+     "ms": "Failing kidneys upset calcium, phosphate and PTH, and the bones suffer.",
+     "college": "CKD-MBD at GFR {gfr}%: high PTH and phosphate, low calcitriol. Bone disease ranges from high-turnover osteitis fibrosa to adynamic bone; DXA predicts fracture less well."
+    },
+    "caDrug": {
+     "ms": "The drug suddenly slows bone breakdown, so blood calcium dips (to {camin}) for a few weeks and PTH rises to make up.",
+     "college": "Resorption falls at once but formation only weeks later, so Ca²⁺ dips to {camin} mmol/L and PTH rises. Replace vitamin D before denosumab; hypocalcaemia is a real risk in CKD."
+    },
+    "caTeri": {
+     "ms": "Teriparatide acts like PTH, so calcium can rise a little after each injection.",
+     "college": "Daily teriparatide adds PTH-like action: calcium peaks at {camax} mmol/L, calcitriol rises and urine calcium changes; a transient hypercalcaemia 4–6 h after a dose is common."
+    },
+    "caDisuse": {
+     "ms": "Bone dissolving in bed rest or space puts extra calcium in the urine, which can form kidney stones.",
+     "college": "Disuse resorption raises urine Ca²⁺ to {u} mmol/day, suppresses PTH and calcitriol and raises stone risk. A young patient immobilised after injury can even become hypercalcaemic."
+    },
+    "caMeno": {
+     "ms": "Faster bone breakdown after the menopause releases a little more calcium, so PTH settles slightly lower.",
+     "college": "Higher resorption after oestrogen loss slightly lowers PTH (now {pth} pmol/L) and raises urine calcium."
+    },
+    "maCkd": {
+     "ms": "Failing kidneys also make less EPO, so anaemia often follows. Turn EPO down in this section to see it.",
+     "college": "GFR {gfr}%: interstitial EPO production fails with nephron loss; renal anaemia appears from about stage 3b–4. Set EPO here to model it."
+    },
+    "maSpace": {
+     "ms": "In space the body breaks down more red cells than usual: ‘space anaemia’.",
+     "college": "Astronauts destroy ~54% more red cells in space and stay anaemic for months after landing (Trudel et al. 2022); not modelled here."
+    },
+    "maPred": {
+     "ms": "Steroids raise the neutrophil count in a blood test, by releasing them from the marrow and the vessel walls.",
+     "college": "Glucocorticoids raise neutrophils (demargination, faster release) and lower lymphocytes and eosinophils; not modelled here."
+    },
+    "sysOsteo": {
+     "ms": "With osteoporosis, a simple fall can break a hip, a wrist or a bone in the spine.",
+     "college": "T {t} at {age}: osteoporosis. Hip fracture risk ~{risk}× healthy; vertebral fractures cause height loss and kyphosis, and hip fractures carry high mortality in the following year."
+    },
+    "sysHyperCa": {
+     "ms": "High blood calcium affects the whole body: thirst, kidney stones, constipation, tiredness and low mood.",
+     "college": "Ca {ca} mmol/L: polyuria (nephrogenic DI), stones and nephrocalcinosis, constipation, pancreatitis, a short QT and confusion."
+    },
+    "sysHypoCa": {
+     "ms": "Low blood calcium makes nerves and muscles twitch and cramp.",
+     "college": "Ca {ca} mmol/L: tetany, paraesthesia, a long QT, laryngospasm and seizures if severe."
+    },
+    "sysOsteomalacia": {
+     "ms": "Soft bones ache and bend; in children the legs bow and growth slows.",
+     "college": "Osteomalacia: bone pain, proximal muscle weakness, Looser zones; rickets in children (widened growth plates, bowed legs, a rachitic rosary)."
+    },
+    "sysCkd": {
+     "ms": "Kidney failure affects bones, blood vessels and red cells all at once.",
+     "college": "CKD-MBD with vascular calcification (Ca × P), secondary hyperparathyroidism and anaemia from low EPO."
+    },
+    "sysAnaemia": {
+     "ms": "With fewer red cells (down to {hbmin} g/L), the heart beats faster and you get out of breath more easily.",
+     "college": "Hb nadir {hbmin} g/L: lower O₂ content; cardiac output rises, exercise capacity falls."
+    },
+    "sysNeutro": {
+     "ms": "With so few neutrophils (down to {nmin}), infections can spread fast.",
+     "college": "Neutrophil nadir {nmin} ×10⁹/L: high risk of bacterial and fungal infection; fever needs urgent antibiotics."
+    },
+    "sysSpace": {
+     "ms": "In space, astronauts lose bone and muscle, and their blood and fluids shift towards the head.",
+     "college": "Microgravity: ~1–1.5% hip bone a month, muscle atrophy, cephalad fluid shift, raised urinary calcium and stones, and space anaemia; recovery of bone takes years and may be incomplete."
+    },
+    "sysSteroid": {
+     "ms": "Steroid tablets affect much more than bone: muscles, blood sugar and the immune system too.",
+     "college": "Glucocorticoid excess: myopathy, hyperglycaemia, immune suppression, skin thinning and adrenal suppression alongside osteoporosis."
+    },
+    "sysFracture": {
+     "ms": "A slow-healing break keeps the leg weak and painful for longer.",
+     "college": "Delayed union (×{slow}) or non-union prolongs immobility, with muscle wasting and disuse bone loss in the limb."
+    },
+    "sysDonation": {
+     "ms": "After giving blood, the body has a little less oxygen-carrying capacity for a few weeks: you may feel puffed out sooner on a run.",
+     "college": "Hb {hbmin} g/L at its lowest: O₂ content ~{o2drop}% lower, so VO₂max falls a few per cent until the red-cell mass recovers; donors are advised to avoid hard exercise for a day."
+    }
+   },
+   "scenarios": [
+    {
+     "id": "postmeno",
+     "starter": true,
+     "group": "Bone loss",
+     "name": "Osteoporosis after the menopause",
+     "params": {
+      "peak": "low",
+      "meno": "1",
+      "load": "desk"
+     },
+     "ms": "A woman who built less bone when young, sits most of the day and goes through the menopause at 50: by 60 the hip is in the osteoporosis range.",
+     "college": "Low peak bone mass + oestrogen loss + little loading: T falls from −1.5 to about −2.6 by 60."
+    },
+    {
+     "id": "postmenoTx",
+     "group": "Bone loss",
+     "name": "The same, treated with alendronate",
+     "params": {
+      "peak": "low",
+      "meno": "1",
+      "load": "desk",
+      "drug": "alendronate"
+     },
+     "ms": "The same woman takes a weekly bisphosphonate tablet: bone breakdown slows and the hip stays out of the osteoporosis range.",
+     "college": "Turnover falls by about two-thirds; the remodelling space refills and mineral rises, which offsets the menopausal loss, so density stays about where it started."
+    },
+    {
+     "id": "steroids",
+     "group": "Bone loss",
+     "carry": [
+      {
+       "page": "glands",
+       "scenario": "predstop",
+       "ms": "if the tablets are stopped suddenly",
+       "college": "HPA suppression: abrupt withdrawal"
+      }
+     ],
+     "name": "Long-term steroid tablets",
+     "params": {
+      "pred": "20"
+     },
+     "ms": "Prednisolone 20 mg a day for an inflammatory disease: bone is lost fastest in the first year.",
+     "college": "Glucocorticoid-induced osteoporosis: formation falls and osteoblasts die; ~8% of hip density in year 1, then ~2–3% a year."
+    },
+    {
+     "id": "rickets",
+     "group": "Calcium and vitamin D",
+     "name": "Vitamin D deficiency: osteomalacia",
+     "params": {
+      "vitd": "10",
+      "diet": "300"
+     },
+     "ms": "Little sun and little calcium in the diet: PTH rises, phosphate falls and new bone can’t harden. In a child this is rickets.",
+     "college": "25(OH)D 10 nmol/L and 300 mg/day: secondary hyperparathyroidism, low phosphate, low Ca × P and osteoid accumulation."
+    },
+    {
+     "id": "hpt",
+     "group": "Calcium and vitamin D",
+     "name": "Primary hyperparathyroidism",
+     "params": {
+      "para": "adenoma"
+     },
+     "ms": "A benign growth in one parathyroid gland makes too much PTH: calcium is too high and bone is slowly lost.",
+     "college": "Unsuppressed PTH with hypercalcaemia (~3 mmol/L here), hypercalciuria and cortical bone loss; cured by removing the adenoma."
+    },
+    {
+     "id": "ckd",
+     "group": "Calcium and vitamin D",
+     "carry": [
+      {
+       "page": "blood",
+       "params": {
+        "kidney": "20"
+       },
+       "ms": "too little EPO: anaemia",
+       "college": "renal anaemia, kidney EPO at 20%"
+      }
+     ],
+     "name": "Chronic kidney disease",
+     "params": {
+      "gfr": "15",
+      "epo": "20"
+     },
+     "ms": "Badly failing kidneys keep phosphate, make too little active vitamin D and too little EPO: PTH rises, bones weaken and anaemia follows.",
+     "college": "GFR ~19 mL/min: hyperphosphataemia, low calcitriol, secondary hyperparathyroidism (CKD-MBD) and renal anaemia from low EPO."
+    },
+    {
+     "id": "astronaut",
+     "starter": true,
+     "group": "Bone loss",
+     "name": "Six months in space",
+     "params": {
+      "load": "space"
+     },
+     "ms": "Without gravity the leg bones aren’t loaded, so the osteocytes call for bone to be removed: about 1% of the hip is lost every month.",
+     "college": "Disuse: strain below the remodelling threshold, sclerostin and RANKL up, resorption up, formation down; urine calcium rises."
+    },
+    {
+     "id": "fracture",
+     "starter": true,
+     "group": "Healing",
+     "name": "A smoker’s broken shin",
+     "params": {
+      "fwk": "12",
+      "smoke": "1"
+     },
+     "ms": "Twelve weeks after breaking the shin, a smoker’s bone is still less stiff than a non-smoker’s would be.",
+     "college": "Smoking slows angiogenesis and callus formation: union is delayed by about a third."
+    },
+    {
+     "id": "aplastic",
+     "group": "Marrow",
+     "name": "Marrow failure (aplastic anaemia)",
+     "params": {
+      "marrow": "10"
+     },
+     "ms": "The marrow loses most of its blood-making cells. Neutrophils fall first, then platelets, then, slowly, red cells.",
+     "college": "Pancytopenia in the order of lifespans: neutrophils within ~2 weeks, platelets over ~2–4 weeks, Hb over months; EPO very high, reticulocytes low."
+    },
+    {
+     "id": "chemo",
+     "group": "Marrow",
+     "name": "A cycle of chemotherapy",
+     "params": {
+      "chemo": "1"
+     },
+     "ms": "Five days of chemotherapy stop the marrow dividing: neutrophils hit their lowest about two weeks later, then recover.",
+     "college": "Myelosuppression on days 1–5: neutrophil nadir ~day 12 as the marrow store runs out, recovery by ~day 21; platelets dip too, haemoglobin falls only a little."
+    },
+    {
+     "id": "donation",
+     "group": "Marrow",
+     "name": "Giving blood",
+     "params": {
+      "donate": "1"
+     },
+     "ms": "One donation of 470 mL: EPO rises and the marrow speeds up, but without extra iron it takes about two and a half months to recover.",
+     "college": "Hb −14 g/L; EPO up, reticulocytes peak at ~2 weeks; 80% recovery in ~2½ months, ~1 month with iron tablets."
+    }
+   ]
+  }
+ },
+ "organ-glossary": {
+  "osteoblast": {
+   "def": "A bone-building cell that makes osteoid and helps it mineralise.",
+   "match": [
+    "osteoblast",
+    "osteoblasts"
+   ]
+  },
+  "osteoclast": {
+   "def": "A large bone-dissolving cell with many nuclei, formed from blood-cell precursors.",
+   "match": [
+    "osteoclast",
+    "osteoclasts"
+   ]
+  },
+  "osteocyte": {
+   "def": "A former osteoblast buried in bone; it senses load and steers remodelling.",
+   "match": [
+    "osteocyte",
+    "osteocytes"
+   ]
+  },
+  "lining cells": {
+   "def": "Flat resting cells that cover quiet bone surfaces.",
+   "match": [
+    "lining cells",
+    "lining cell"
+   ]
+  },
+  "osteon": {
+   "def": "The unit of compact bone: rings of bone (lamellae) around a central canal.",
+   "match": [
+    "osteon",
+    "osteons"
+   ]
+  },
+  "Haversian canal": {
+   "def": "The central canal of an osteon, carrying blood vessels and nerves.",
+   "match": [
+    "Haversian canal",
+    "Haversian canals"
+   ]
+  },
+  "Volkmann’s canal": {
+   "def": "A canal running across compact bone that links Haversian canals with each other and the outside.",
+   "match": [
+    "Volkmann’s canal",
+    "Volkmann’s canals",
+    "Volkmann canal"
+   ]
+  },
+  "lamellae": {
+   "def": "Thin layers of bone, with collagen fibres turning from layer to layer like plywood.",
+   "match": [
+    "lamellae",
+    "lamellar"
+   ]
+  },
+  "canaliculi": {
+   "def": "Tiny channels in bone that hold the thin arms of osteocytes and a film of fluid.",
+   "match": [
+    "canaliculi",
+    "canalicular"
+   ]
+  },
+  "lacunae": {
+   "def": "Small spaces in bone where osteocytes sit.",
+   "match": [
+    "lacunae",
+    "lacuna",
+    "lacunar"
+   ]
+  },
+  "periosteum": {
+   "def": "The tough, nerve-rich membrane covering the outside of a bone.",
+   "match": [
+    "periosteum",
+    "periosteal"
+   ]
+  },
+  "epiphysis": {
+   "def": "The wide end of a long bone.",
+   "match": [
+    "epiphysis",
+    "epiphyses",
+    "epiphyseal"
+   ]
+  },
+  "diaphysis": {
+   "def": "The shaft of a long bone.",
+   "match": [
+    "diaphysis"
+   ]
+  },
+  "metaphysis": {
+   "def": "The flared part of a long bone between the shaft and the growth plate.",
+   "match": [
+    "metaphysis",
+    "metaphyseal"
+   ]
+  },
+  "growth plate": {
+   "def": "A disc of cartilage near the end of a child’s long bone where it grows in length; it closes after puberty.",
+   "match": [
+    "growth plate",
+    "growth plates",
+    "physis"
+   ]
+  },
+  "articular cartilage": {
+   "def": "The smooth, slippery cartilage that covers bone ends at a joint.",
+   "match": [
+    "articular cartilage"
+   ]
+  },
+  "compact bone": {
+   "def": "Dense bone (cortical bone) that forms the shafts of long bones and the shell of all bones.",
+   "match": [
+    "compact bone",
+    "cortical bone"
+   ]
+  },
+  "spongy bone": {
+   "def": "Light bone made of a lattice of struts (trabeculae), with marrow in the spaces; also called trabecular or cancellous bone.",
+   "match": [
+    "spongy bone",
+    "trabecular bone",
+    "cancellous bone"
+   ]
+  },
+  "trabeculae": {
+   "def": "The thin struts of spongy bone.",
+   "match": [
+    "trabeculae",
+    "trabecula"
+   ]
+  },
+  "red marrow": {
+   "def": "Marrow that makes blood cells.",
+   "match": [
+    "red marrow"
+   ]
+  },
+  "yellow marrow": {
+   "def": "Marrow that is mostly fat.",
+   "match": [
+    "yellow marrow"
+   ]
+  },
+  "haematopoiesis": {
+   "def": "The making of blood cells.",
+   "match": [
+    "haematopoiesis",
+    "haematopoietic",
+    "erythropoiesis"
+   ]
+  },
+  "stem cell": {
+   "def": "A cell that can renew itself and make other kinds of cell.",
+   "match": [
+    "stem cell",
+    "stem cells"
+   ]
+  },
+  "remodelling": {
+   "def": "The constant replacement of old bone by new: osteoclasts remove a packet of bone and osteoblasts refill it.",
+   "match": [
+    "remodelling",
+    "remodelled",
+    "remodelling unit",
+    "remodelling units"
+   ]
+  },
+  "BMU": {
+   "def": "Basic multicellular unit: the team of osteoclasts and osteoblasts that remodels one packet of bone.",
+   "match": [
+    "BMU",
+    "basic multicellular unit"
+   ]
+  },
+  "RANKL": {
+   "def": "A signal from osteocytes and osteoblasts that makes osteoclasts form and work.",
+   "match": [
+    "RANKL"
+   ]
+  },
+  "OPG": {
+   "def": "Osteoprotegerin, a decoy receptor that blocks RANKL.",
+   "match": [
+    "OPG",
+    "osteoprotegerin"
+   ]
+  },
+  "sclerostin": {
+   "def": "A signal from osteocytes that stops bone formation by blocking Wnt; loading lowers it.",
+   "match": [
+    "sclerostin"
+   ]
+  },
+  "osteoid": {
+   "def": "New bone matrix, mostly collagen, before it is mineralised.",
+   "match": [
+    "osteoid"
+   ]
+  },
+  "hydroxyapatite": {
+   "def": "The calcium phosphate crystal that makes bone hard.",
+   "match": [
+    "hydroxyapatite",
+    "apatite"
+   ]
+  },
+  "PTH": {
+   "def": "Parathyroid hormone: raises blood calcium by acting on bone, kidney and (through calcitriol) gut.",
+   "match": [
+    "PTH",
+    "parathyroid hormone"
+   ]
+  },
+  "calcitriol": {
+   "def": "1,25-dihydroxyvitamin D, the active form of vitamin D, made in the kidney; it raises calcium absorption from the gut.",
+   "match": [
+    "calcitriol",
+    "active vitamin D"
+   ]
+  },
+  "25(OH)D": {
+   "def": "25-hydroxyvitamin D, the storage form of vitamin D made in the liver; the blood test for vitamin D status.",
+   "match": [
+    "25(OH)D",
+    "25-hydroxyvitamin D"
+   ]
+  },
+  "calcitonin": {
+   "def": "A thyroid hormone that inhibits osteoclasts; minor in adult humans.",
+   "match": [
+    "calcitonin"
+   ]
+  },
+  "FGF23": {
+   "def": "A hormone from osteocytes that makes the kidneys excrete phosphate and lowers calcitriol.",
+   "match": [
+    "FGF23"
+   ]
+  },
+  "calcium-sensing receptor": {
+   "def": "The receptor on parathyroid and kidney cells that detects blood calcium.",
+   "match": [
+    "calcium-sensing receptor",
+    "CaSR"
+   ]
+  },
+  "ionised calcium": {
+   "def": "The free, active calcium in blood, about half of the total.",
+   "match": [
+    "ionised calcium",
+    "ionised Ca²⁺"
+   ]
+  },
+  "T-score": {
+   "def": "Bone density compared with a healthy young adult, in standard deviations; −2.5 or below is osteoporosis.",
+   "match": [
+    "T-score",
+    "T-scores"
+   ]
+  },
+  "DXA": {
+   "def": "Dual-energy X-ray absorptiometry, the scan that measures bone density.",
+   "match": [
+    "DXA"
+   ]
+  },
+  "osteoporosis": {
+   "def": "Low bone mass and weakened structure, so bones break easily.",
+   "match": [
+    "osteoporosis",
+    "osteoporotic"
+   ]
+  },
+  "osteopenia": {
+   "def": "Bone density lower than normal but not low enough to be called osteoporosis (T −1 to −2.5).",
+   "match": [
+    "osteopenia"
+   ]
+  },
+  "osteomalacia": {
+   "def": "Soft bones from poor mineralisation, usually from lack of vitamin D.",
+   "match": [
+    "osteomalacia"
+   ]
+  },
+  "rickets": {
+   "def": "Osteomalacia in a growing child, affecting the growth plates.",
+   "match": [
+    "rickets"
+   ]
+  },
+  "mechanostat": {
+   "def": "Frost’s idea that bone adds or removes material to keep its strain within a set range.",
+   "match": [
+    "mechanostat"
+   ]
+  },
+  "Wolff’s law": {
+   "def": "Bone adapts its mass and shape to the loads it carries.",
+   "match": [
+    "Wolff’s law"
+   ]
+  },
+  "microstrain": {
+   "def": "A millionth of a change in length: 1,000 microstrain means a bone shortens by 0.1%.",
+   "match": [
+    "microstrain",
+    "µε"
+   ]
+  },
+  "callus": {
+   "def": "The tissue that forms around a fracture and joins the ends: soft (cartilage), then hard (woven bone).",
+   "match": [
+    "callus",
+    "soft callus",
+    "hard callus"
+   ]
+  },
+  "woven bone": {
+   "def": "Quickly made bone with randomly arranged collagen, later replaced by lamellar bone.",
+   "match": [
+    "woven bone"
+   ]
+  },
+  "haematoma": {
+   "def": "A collection of clotted blood.",
+   "match": [
+    "haematoma"
+   ]
+  },
+  "non-union": {
+   "def": "A fracture that fails to heal.",
+   "match": [
+    "non-union"
+   ]
+  },
+  "EPO": {
+   "def": "Erythropoietin, the kidney hormone that drives red-cell production.",
+   "match": [
+    "EPO",
+    "erythropoietin"
+   ]
+  },
+  "reticulocyte": {
+   "def": "A newly made red cell that still holds some RNA.",
+   "match": [
+    "reticulocyte",
+    "reticulocytes"
+   ]
+  },
+  "erythroblast": {
+   "def": "A developing red cell in the marrow, still with a nucleus.",
+   "match": [
+    "erythroblast",
+    "erythroblasts"
+   ]
+  },
+  "megakaryocyte": {
+   "def": "A giant marrow cell that sheds platelets.",
+   "match": [
+    "megakaryocyte",
+    "megakaryocytes"
+   ]
+  },
+  "platelets": {
+   "def": "Small cell fragments that plug leaks and start clots.",
+   "match": [
+    "platelets",
+    "platelet"
+   ]
+  },
+  "neutrophil": {
+   "def": "The commonest white blood cell, a short-lived germ-eater.",
+   "match": [
+    "neutrophil",
+    "neutrophils"
+   ]
+  },
+  "neutropenia": {
+   "def": "Too few neutrophils in the blood.",
+   "match": [
+    "neutropenia",
+    "neutropenic"
+   ]
+  },
+  "G-CSF": {
+   "def": "Granulocyte colony-stimulating factor, the hormone that drives neutrophil production.",
+   "match": [
+    "G-CSF"
+   ]
+  },
+  "TPO": {
+   "def": "Thrombopoietin, the liver hormone that drives platelet production.",
+   "match": [
+    "TPO",
+    "thrombopoietin"
+   ]
+  },
+  "anaemia": {
+   "def": "Too little haemoglobin in the blood.",
+   "match": [
+    "anaemia",
+    "anaemic"
+   ]
+  },
+  "bisphosphonate": {
+   "def": "A drug that binds bone mineral and stops osteoclasts, such as alendronate.",
+   "match": [
+    "bisphosphonate",
+    "bisphosphonates",
+    "alendronate"
+   ]
+  },
+  "denosumab": {
+   "def": "An antibody against RANKL, injected every 6 months to stop bone resorption.",
+   "match": [
+    "denosumab"
+   ]
+  },
+  "romosozumab": {
+   "def": "An antibody against sclerostin that builds bone, given monthly for a year.",
+   "match": [
+    "romosozumab"
+   ]
+  },
+  "teriparatide": {
+   "def": "A daily injection of part of PTH that builds bone when given intermittently.",
+   "match": [
+    "teriparatide"
+   ]
+  },
+  "antiresorptive": {
+   "def": "A drug that slows bone resorption.",
+   "match": [
+    "antiresorptive",
+    "antiresorptives"
+   ]
+  },
+  "CTX": {
+   "def": "C-terminal telopeptide of type I collagen, a blood marker of bone resorption.",
+   "match": [
+    "CTX"
+   ]
+  },
+  "P1NP": {
+   "def": "Procollagen type 1 N-terminal propeptide, a blood marker of bone formation.",
+   "match": [
+    "P1NP"
+   ]
+  },
+  "secondary hyperparathyroidism": {
+   "def": "High PTH as a response to low calcium or calcitriol, as in vitamin D deficiency or kidney failure.",
+   "match": [
+    "secondary hyperparathyroidism"
+   ]
+  },
+  "hypercalcaemia": {
+   "def": "Too much calcium in the blood.",
+   "match": [
+    "hypercalcaemia",
+    "hypercalcaemic"
+   ]
+  },
+  "hypocalcaemia": {
+   "def": "Too little calcium in the blood.",
+   "match": [
+    "hypocalcaemia"
+   ]
+  },
+  "parathyroid glands": {
+   "def": "Four small glands behind the thyroid that make PTH.",
+   "match": [
+    "parathyroid glands",
+    "parathyroids"
+   ]
+  }
+ }
+}

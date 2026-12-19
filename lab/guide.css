@@ -142,6 +142,12 @@ html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:n
 /* and the body figure, redrawn every frame (the cells, the halos, the breaths), is a layer of its own: only it is
    rasterised each frame, never the tiles of the page, the switches or the dots around it */
 .phone #scene{ will-change:transform; }
+/* during a ride the camera moves the whole figure every frame, so a blur behind the card and the sheets would be
+   recomputed every frame over it, and phones show blocks: no blur then, a more solid panel instead */
+html.phone body.riding{ --glass:color-mix(in srgb, var(--surface) 90%, transparent); }
+html.phone body.riding .journey, html.phone body.riding .back, html.phone body.riding .panel.sheet, html.phone body.riding .gx-coach.gx-sheet{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+html.phone body.riding .panel.sheet{ background:color-mix(in srgb, var(--surface) 93%, transparent); }
+html.phone body.riding .gx-coach.gx-sheet{ background:color-mix(in srgb, var(--gx) 9%, var(--surface)); }
 #sysSwitch .gx-chip{ align-self:flex-end; margin-top:4px; }
 html.calm:not(.gx-pins) #s-pins{ display:none; }
 html.calm:not(.gx-pins) #panelInner .hint{ display:none; }

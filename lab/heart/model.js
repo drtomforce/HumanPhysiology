@@ -52,7 +52,7 @@ function w2h(p){
   return [p[0] * Math.cos(TILT_A) + y * Math.sin(TILT_A), -p[0] * Math.sin(TILT_A) + y * Math.cos(TILT_A), z];
 }
 /* fixed landmarks (heart coordinates) */
-const RA_C = [-.8, .3, .02], LA_C = [.04, .4, -.52], AO_ROOT = [-.12, .1, .16], PT_ROOT = [.32, .1, .58];
+const RA_C = [-.74, .29, .01], LA_C = [.06, .37, -.5], AO_ROOT = [-.12, .1, .16], PT_ROOT = [.32, .1, .58];
 const OST = { rca: [-.24, .16, .42], lm: [.08, .17, .3] };
 /* the coronary tree as curves over the wall. Points are [u, θ] on the surface or { p } fixed in heart coordinates. */
 function vesselDefs(dom){
@@ -94,9 +94,12 @@ const Cor3D = (() => {
     R3D.scene(cam, h2w, DC);
   let F = 1;
   // Cache radial components separately from the offset of the apex.
+  // Rotate progressively toward the apex, fading across the RV boundary.
+  function twist(q) { return -K*q.twist; }
   function rest(u, th) {
     const r = shapeR(u, th), offset = .2 * Math.pow(Math.max(0,u), 1.5);
-    return { x:r*Math.sin(th*D2R)*1.06, y:-u*VH, z:r*Math.cos(th*D2R)*.9,
+    const twist = smooth(.04,.93,u) * smooth(-.45,.18,Math.cos((th-110)*D2R));
+    return { twist, x:r*Math.sin(th*D2R)*1.06, y:-u*VH, z:r*Math.cos(th*D2R)*.9,
       dx:offset*.87, dz:offset*.5 };
   }
   const segIsch = seg => seg === "rv" ? rvVal : seg ? segVal[seg] : 0;
@@ -126,15 +129,15 @@ const Cor3D = (() => {
     // Fat follows the coronary grooves. Recesses catch less ambient light.
     vent.ao = Float32Array.from(vAttr, a => 1 - .16*a.fat);
     const wall = vU.map((u,k) => rest(u,vT[k]));
-    sphere("ra", RA_C, [.5, .56, .52], 12, 20, 2.5);
-    sphere("la", LA_C, [.7, .4, .46], 12, 22, 2.8);
-    sphere("la", [-.36, .4, -.3], [.42, .38, .36], 8, 14, 2.4);   /* the interatrial groove, so the two atria read as one block */
+    sphere("ra", RA_C, [.48, .55, .50], 12, 20, 2.15);
+    sphere("la", LA_C, [.66, .43, .47], 12, 22, 2.25);
+    sphere("la", [-.34, .3, -.29], [.38, .33, .34], 8, 14, 2.4);   /* the interatrial groove, so the two atria read as one block */
     /* a tube whose path is given in heart coordinates */
     const htube = (part, pts, r, col, per, nr, o) => tube(part, [0, 0, 0], pts.map(h2w), r, col, per, nr, o);
     const taper = (a, b) => t => lerp(a, b, smooth(0, 1, t)), flare = (k, w = .2) => t => 1 + (k - 1) * (1 - smooth(0, w, t));
     /* auricles: short curved, tapering pouches */
-    htube("ra", [[-.6, .52, .3], [-.5, .5, .5], [-.36, .42, .64], [-.22, .34, .7]], .17, "o2", 4, 12, { rf: t => .35 + .65 * (1 - t * t), tone: "atrium" });
-    htube("la", [[.56, .5, -.24], [.78, .46, 0], [.8, .4, .24], [.7, .34, .4]], .15, "o2", 4, 12, { rf: t => .35 + .65 * (1 - t * t), tone: "atrium" });
+    htube("ra", [[-.6, .52, .3], [-.5, .5, .5], [-.36, .42, .64], [-.18, .28, .68]], .17, "o2", 4, 12, { rf: t => Math.sqrt(1-t*t)*(1+.14*Math.sin(3*Math.PI*t)), caps:false, tone: "atrium" });
+    htube("la", [[.56, .5, -.24], [.78, .46, 0], [.8, .4, .24], [.59, .28, .46]], .15, "o2", 4, 12, { rf: t => Math.sqrt(1-t*t)*(1+.14*Math.sin(3*Math.PI*t)), caps:false, tone: "atrium" });
     /* pulmonary veins: two from each lung, running out sideways from the back of the left atrium
        (in front of the descending aorta on the left, behind the right atrium on the right) */
     for (const [y, dy] of [[.52, .04], [.24, -.04]]){
@@ -164,9 +167,10 @@ const Cor3D = (() => {
       const P = vent.hp;
       for (let k = 0; k < vent.n; k++) {
         const q = wall[k], sq = squeeze(vU[k], vSeg[k]);
-        P[k*3] = q.x * sq + q.dx;
+        const angle = twist(q), c = Math.cos(angle), s = Math.sin(angle);
+        P[k*3] = (q.x*c+q.z*s) * sq + q.dx;
         P[k*3+1] = q.y * (vU[k] > 0 ? LNG : 1);
-        P[k*3+2] = q.z * sq + q.dz;
+        P[k*3+2] = (q.z*c-q.x*s) * sq + q.dz;
       }
     }
     function buildSpheres(){
@@ -258,9 +262,12 @@ const Cor3D = (() => {
       const nx=-az*by, ny=az*bx-ax*bz, nz=ax*by;
       const scale=(nx*q.x+nz*q.z<0 ? -1 : 1)/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
       const n=s.n, h=v.w*.75;
-      n[0]=nx*scale; n[1]=ny*scale; n[2]=nz*scale;
+      const angle=twist(q), c=Math.cos(angle), sn=Math.sin(angle);
+      n[0]=(nx*c+nz*sn)*scale; n[1]=ny*scale; n[2]=(nz*c-nx*sn)*scale;
       const p=v.hp, j=i*3;
-      p[j]=x+n[0]*h; p[j+1]=y+n[1]*h; p[j+2]=z+n[2]*h;
+      p[j]=q.dx+(q.x*c+q.z*sn)*sq+n[0]*h;
+      p[j+1]=y+n[1]*h;
+      p[j+2]=q.dz+(q.z*c-q.x*sn)*sq+n[2]*h;
       if (s.t3>0) for(let k=0;k<3;k++) p[j+k]=lerp(p[j+k],s.P3[k],s.t3);
     }
   }

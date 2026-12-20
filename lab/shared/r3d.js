@@ -137,7 +137,7 @@ function scene(cam, localToWorld, DC = 7) {
         if (!item.visible) continue;
         items.push(item);
         const base=material(m,i,col);
-        if(i>=end) { item.col=rgbs(base,.36); continue; }
+        if(i>=end) { item.rim=rgbs(base,.94); item.col=rgbs(base,.36); continue; }
         let nx=0, ny=0, nz=0;
         for(const v of item.f) {
           nx+=normals[v*3]; ny+=normals[v*3+1]; nz+=normals[v*3+2];
@@ -166,7 +166,7 @@ function scene(cam, localToWorld, DC = 7) {
         const S = it.m.sp, f = it.f;
         ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
         for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
-        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.rim || it.col; ctx.lineWidth = it.rim ? 2 : .9; ctx.stroke();
       } else drawChunk(ctx, it, col, selPart);
     }
   }

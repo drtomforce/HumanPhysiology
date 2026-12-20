@@ -101,8 +101,6 @@ Run both checks in rule 8 before merging, including on the setup run.
 
 Take the items in order.
 
-1. **Set up `lab/`**: `index.html`, `shared/stubs.js` with a beating `Heart.S` (a simple elastance curve at a chosen rate) and controls for rate, blocked segment, stenosis and dominance, the baseline `Cor3D` copied unchanged and running standalone in `lab/heart/index.html`, and `lab/tests/lab-check.mjs`.
-   Remaining work: update `lab-check.mjs` to report baseline timing overruns without failing setup, then rerun both checks.
 2. **Extract the renderer** from the baseline into `lab/shared/r3d.js`, so the lab model uses it with no visible change (its screenshots match the baseline's).
 3. **Performance**. Profile at both CPU speeds, cache geometry, reduce per-frame allocations and adapt mesh resolution on small or slow screens. Test at phone size and meet both frame-time limits.
 4. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.

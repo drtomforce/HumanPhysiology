@@ -67,6 +67,9 @@ try {
       }
     }
   }
+  // Only the unchanged pair qualifies for setup's informational timings.
+  const baselineOnly = await page.evaluate(() =>
+    panels.length === 2 && panels.every(panel => panel.create === siteModel));
   const session = await page.context().newCDPSession(page);
   for (const [rate, limit] of [[1,4],[4,12]]) {
     await session.send("Emulation.setCPUThrottlingRate", {rate});
@@ -83,7 +86,12 @@ try {
       return (performance.now() - start) / 100;
     });
     console.log(rate + "× CPU slowdown", ms.toFixed(2), "ms/frame");
-    if (ms > limit) errors.push(rate + "× exceeded " + limit + " ms/frame");
+    assert(Number.isFinite(ms) && ms > 0, "Invalid frame timing");
+    if (ms > limit) {
+      const overrun = rate + "× exceeded " + limit + " ms/frame";
+      if (baselineOnly) console.log("Baseline only (informational):", overrun);
+      else errors.push(overrun);
+    }
   }
   assert.deepEqual(errors, []);
 } finally {

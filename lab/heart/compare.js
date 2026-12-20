@@ -40,7 +40,7 @@ function mount(root, prefix, create) {
   motion.addEventListener("change", respectMotion);
   respectMotion();
   let total = 0, count = 0;
-  return { model, frame(dt, real) {
+  return { model, create, frame(dt, real) {
     if (!O.visible(model.node)) return;
     const start = performance.now();
     model.step(dt, real);

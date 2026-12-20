@@ -53,7 +53,7 @@ function scene(cam, localToWorld, DC = 7) {
   const LIGHT = v3.norm([-.45, .6, .75]);
   /* ---------- meshes ---------- */
   const meshes = [];
-  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; meshes.push(m); return m; }
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
   function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
     const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
     for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
@@ -105,7 +105,8 @@ function scene(cam, localToWorld, DC = 7) {
 
   // The model supplies the material. All visible faces share the lighting pass.
   function faces(material, col, selPart, hover) {
-    const items = [];
+    const items = faceItems;
+    items.length = 0;
     /* faces */
     for (const m of meshes){
       const P = m.cp;
@@ -116,13 +117,16 @@ function scene(cam, localToWorld, DC = 7) {
         cx /= f.length; cy /= f.length; cz /= f.length;
         const s = m.sign[i], L = Math.hypot(nx, ny, nz) || 1; nx *= s / L; ny *= s / L; nz *= s / L;
         if (nx * -cx + ny * -cy + nz * (DC - cz) <= 0) continue;
+        const item = m.drawItems[i];
+        item.z = cz;
+        items.push(item);
         const base = material(m, i, col);
-        if (m.caps && i >= m.faces.length - 2 && !m.tone){ items.push({ z: cz, t: 0, m, f, col: rgbs(base, .42) }); continue; }   /* a cut end shows the dark lumen */
+        if (m.caps && i >= m.faces.length - 2 && !m.tone){ item.col = rgbs(base, .42); continue; }   /* a cut end shows the dark lumen */
         const lam = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]), spec = Math.pow(Math.max(0, nz * .3 + lam * .7), 24) * .25;
         let shade = (.5 + .62 * lam) * (.8 + .2 * nz) * (m.ao ? m.ao[i] : 1);   /* rim darkening, and shadow where it meets the ventricles */
         if (m.part === selPart || hover === m.part) shade *= 1.12;
         const c = cmix(base, [255, 255, 255], spec);
-        items.push({ z: cz, t: 0, m, f, col: rgbs(c, shade) });
+        item.col = rgbs(c, shade);
       }
     }
     return items;

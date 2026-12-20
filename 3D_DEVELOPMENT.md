@@ -99,12 +99,9 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
-## Queue: the heart
+## Queue: the lungs
 
-**Awaiting owner review.** Stop here until the owner promotes the heart or requests revisions. Check these claims at promotion.
-
-   - Fact: During systole the left ventricle shortens, twists and thickens its wall. The lab slice illustrates approximate conservation of muscle volume.
-   - Fact: Atrial contraction helps finish ventricular filling. Left coronary flow increases during relaxation.
+Compare the existing anatomy diagram with a five-lobe model driven by the same breath. Verify healthy and obstructed breathing at end inspiration and end expiration, including the phone layout, selection, reduced motion and both frame budgets. Stop for owner review before promotion.
 
 ## Blueprint for the other organs
 

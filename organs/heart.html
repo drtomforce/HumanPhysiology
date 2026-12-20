@@ -5740,6 +5740,246 @@ setSite(HS.site); renderValve();
 /* =========================================================================
    CORONARY FIGURE, bull's-eye, 12-lead ECG and coronary flow
    ========================================================================= */
+// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth - (node.offsetLeft - node.parentElement.offsetLeft > 0 ? 0 : 0);
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+const { v3, catmull, rgb, cmix, rgbs, newell, centroid } = R3D;
 /* -------------------------------------------------------------------------
    3D CORONARY MODEL: a beating heart drawn in software 3D on a canvas
    (no WebGL, no library). Painter's algorithm over a few thousand faces.
@@ -5791,25 +6031,8 @@ function w2h(p){
   const y = p[1] * Math.cos(TILT_B) + p[2] * Math.sin(TILT_B), z = -p[1] * Math.sin(TILT_B) + p[2] * Math.cos(TILT_B);
   return [p[0] * Math.cos(TILT_A) + y * Math.sin(TILT_A), -p[0] * Math.sin(TILT_A) + y * Math.cos(TILT_A), z];
 }
-const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
-  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
-  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
-  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
-function catmull(p0, p1, p2, p3, t){
-  const t2 = t * t, t3 = t2 * t;
-  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
-}
-function spline(pts, per){
-  const out = [];
-  for (let i = 0; i < pts.length - 1; i++){
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
-  }
-  out.push(pts[pts.length - 1].slice());
-  return out;
-}
 /* fixed landmarks (heart coordinates) */
-const RA_C = [-.8, .3, .02], LA_C = [.04, .4, -.52], AO_ROOT = [-.12, .1, .16], PT_ROOT = [.32, .1, .58];
+const RA_C = [-.74, .29, .01], LA_C = [.06, .37, -.5], AO_ROOT = [-.12, .1, .16], PT_ROOT = [.32, .1, .58];
 const OST = { rca: [-.24, .16, .42], lm: [.08, .17, .3] };
 /* the coronary tree as curves over the wall. Points are [u, θ] on the surface or { p } fixed in heart coordinates. */
 function vesselDefs(dom){
@@ -5838,162 +6061,171 @@ function vesselDefs(dom){
   W("acv", .026, [[.5, -70], [.25, -75], [.03, -82], { p: [RA_C[0] - .05, RA_C[1] - .1, RA_C[2] + .44] }]);
   return V;
 }
-const rgbMemo = new Map();
-function rgb(cssColor){
-  let v = rgbMemo.get(cssColor);
-  if (!v){
-    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
-    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-    if (v.some(Number.isNaN)) v = [136, 136, 136];
-    rgbMemo.set(cssColor, v);
-  }
-  return v;
-}
-const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
 
 const Cor3D = (() => {
   const node = $("#corCanvas"), cv = makeCanvas(node);
-  const LIGHT = v3.norm([-.45, .6, .75]);
   const DC = 7;
-  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: true, veins: true, labels: true };
-  let vessels = [], dom = null, hover = null, drag = null, pickSegs = [], faceItems = [];
+  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: false, veins: true, labels: true };
+  let vessels = [], dom = null, hover = null, drag = null, pickSegs = [];
   const segVal = new Float32Array(18); let rvVal = 0;
   let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
 
-  /* ---------- meshes ---------- */
-  const meshes = [];
-  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; meshes.push(m); return m; }
-  /* ventricles */
-  const NU = 34, NT = 52;
-  const vU = [], vT = [];
-  for (let i = 0; i <= NU; i++){ const s = i / NU, u = U_TOP + (1 - U_TOP) * (s < .25 ? s * s / .25 * .6 + s * .4 : s); for (let j = 0; j < NT; j++){ vU.push(Math.min(.999, u)); vT.push(j * 360 / NT); } }
-  const vFaces = [], vAttr = [];
-  for (let i = 0; i < NU; i++) for (let j = 0; j < NT; j++){
-    const a = i * NT + j, b = i * NT + (j + 1) % NT, c = (i + 1) * NT + (j + 1) % NT, d = (i + 1) * NT + j;
-    vFaces.push([a, b, c, d]);
-    const um = (vU[a] + vU[d]) / 2, tm = (j + .5) * 360 / NT;
-    const fat = Math.max(gauss(angD(tm, TH_ANT), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(angD(tm, TH_POST), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(um, 0, .05), um < 0 ? 1 : 0);
-    vAttr.push({ seg: segmentAt(um, tm), fat: clamp(fat), noise: mulb(i * 131 + j * 7) });
-  }
-  const vent = mesh("vent", "myocardium", vU.length, vFaces, { attr: vAttr });
-  const vSq = new Float32Array(vU.length), vSeg = vU.map((u, k) => segmentAt(u, vT[k]));
-  function surf(u, th, sq){
-    const r = shapeR(u, th) * sq, off = .2 * Math.pow(Math.max(0, u), 1.5), s = Math.sin(th * D2R), c = Math.cos(th * D2R);
-    return [r * s * 1.06 + off * .87, -u * VH * (u > 0 ? LNG : 1), r * c * .9 + off * .5];
+  const { meshes, mesh, sphere: makeSphere, tube: makeTube, begin, xform, rotN, faceDir, faces, paint, topFace } =
+    R3D.scene(cam, h2w, DC);
+  let F = 1;
+  // Cache radial components separately from the offset of the apex.
+  // Rotate progressively toward the apex, fading across the RV boundary.
+  function twist(q) { return -K*q.twist; }
+  function rest(u, th) {
+    const r = shapeR(u, th), offset = .2 * Math.pow(Math.max(0,u), 1.5);
+    const twist = smooth(.04,.93,u) * smooth(-.45,.18,Math.cos((th-110)*D2R));
+    return { twist, x:r*Math.sin(th*D2R)*1.06, y:-u*VH, z:r*Math.cos(th*D2R)*.9,
+      dx:offset*.87, dz:offset*.5 };
   }
   const segIsch = seg => seg === "rv" ? rvVal : seg ? segVal[seg] : 0;
   function squeeze(u, seg){
     const w = smooth(-.04, .18, u), v = segIsch(seg), k = seg === "rv" ? KR : K;
     return 1 - k * w * (1 - 1.45 * v);
   }
-  /* atria: superellipsoids (boxier than spheres, e = 2 is a sphere) in heart coordinates */
-  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
-    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
-    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
-    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
-    return mesh("sphere", part, dirs.length, faces, { c, dirs });
-  }
-  sphere("ra", RA_C, [.5, .56, .52], 12, 20, 2.5);
-  sphere("la", LA_C, [.7, .4, .46], 12, 22, 2.8);
-  sphere("la", [-.36, .4, -.3], [.42, .38, .36], 8, 14, 2.4);   /* the interatrial groove, so the two atria read as one block */
-  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
-     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
-  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
-    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
-    let ref = [0, 0, 1];
-    pts.forEach((p, i) => {
-      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
-      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
-      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
-      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+  function geometry(low) {
+    const detail = low ? .46 : .72;
+    const sphere = (part,c,r,a,b,e) => makeSphere(part,c,r,Math.round(a*detail),Math.round(b*detail),e);
+    const tube = (part,c,path,r,col,per,nr,o) => makeTube(part,c,path,r,col,
+      Math.max(1,Math.round(per*(low ? .35 : .6))), Math.max(6,Math.round(nr*detail)),o);
+    /* ventricles */
+    const NU = low ? 12 : 22, NT = low ? 24 : 38;
+    const vU = [], vT = [];
+    for (let i = 0; i <= NU; i++){ const s = i / NU, u = U_TOP + (1 - U_TOP) * (s < .25 ? s * s / .25 * .6 + s * .4 : s); for (let j = 0; j < NT; j++){ vU.push(Math.min(.999, u)); vT.push(j * 360 / NT); } }
+    const vFaces = [], vAttr = [];
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NT; j++){
+      const a = i * NT + j, b = i * NT + (j + 1) % NT, c = (i + 1) * NT + (j + 1) % NT, d = (i + 1) * NT + j;
+      vFaces.push([a, b, c, d]);
+      const um = (vU[a] + vU[d]) / 2, tm = (j + .5) * 360 / NT;
+      const fat = Math.max(gauss(angD(tm, TH_ANT), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(angD(tm, TH_POST), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(um, 0, .05), gauss(um, -.05, .06));
+      vAttr.push({ seg: segmentAt(um, tm), fat: clamp(fat), noise: mulb(i * 131 + j * 7) });
+    }
+    const vent = mesh("vent", "myocardium", vU.length, vFaces, { attr: vAttr });
+    const vSeg = vU.map((u, k) => segmentAt(u, vT[k]));
+    // Fat follows the coronary grooves. Recesses catch less ambient light.
+    vent.ao = Float32Array.from(vAttr, a => 1 - .16*a.fat);
+    const wall = vU.map((u,k) => rest(u,vT[k]));
+    sphere("ra", RA_C, [.48, .55, .50], 12, 20, 2.15);
+    sphere("la", LA_C, [.66, .43, .47], 12, 22, 2.25);
+    sphere("la", [-.34, .3, -.29], [.38, .33, .34], 8, 14, 2.4);   /* the interatrial groove, so the two atria read as one block */
+    /* a tube whose path is given in heart coordinates */
+    const htube = (part, pts, r, col, per, nr, o) => tube(part, [0, 0, 0], pts.map(h2w), r, col, per, nr, o);
+    const taper = (a, b) => t => lerp(a, b, smooth(0, 1, t)), flare = (k, w = .2) => t => 1 + (k - 1) * (1 - smooth(0, w, t));
+    /* auricles: short curved, tapering pouches */
+    htube("ra", [[-.6, .52, .3], [-.5, .5, .5], [-.36, .42, .64], [-.18, .28, .68]], .17, "o2", 4, 12, { rf: t => Math.sqrt(1-t*t)*(1+.14*Math.sin(3*Math.PI*t)), caps:false, tone: "atrium" });
+    htube("la", [[.56, .5, -.24], [.78, .46, 0], [.8, .4, .24], [.59, .28, .46]], .15, "o2", 4, 12, { rf: t => Math.sqrt(1-t*t)*(1+.14*Math.sin(3*Math.PI*t)), caps:false, tone: "atrium" });
+    /* pulmonary veins: two from each lung, running out sideways from the back of the left atrium
+       (in front of the descending aorta on the left, behind the right atrium on the right) */
+    for (const [y, dy] of [[.52, .04], [.24, -.04]]){
+      tube("pulmonaryVeins", h2w([-.24, y, -.66]), [[0, 0, 0], [-.36, dy, -.02], [-.68, 2 * dy, -.02]], .1, "o2", 3, 12, { rf: flare(1.35) });
+      tube("pulmonaryVeins", h2w([.46, y, -.62]), [[0, 0, 0], [.36, dy, .06], [.68, 2 * dy, .12]], .1, "o2", 3, 12, { rf: flare(1.35) });
+    }
+    /* great vessels */
+    const aoStart = v3.add(h2w(AO_ROOT), [0, -.05, 0]), ptStart = v3.add(h2w(PT_ROOT), [0, -.05, 0]), raW = h2w(RA_C);
+    /* the aorta: a root bulging with the sinuses of Valsalva, the ascending aorta, the arch passing over the right
+       pulmonary artery, and the descending aorta running down behind the left atrium */
+    const ao = tube("aorta", aoStart, [
+      [0,0,0], [-.055,.36,.025], [-.1,.82,.01], [-.06,1.28,-.1],
+      [.11,1.62,-.39], [.38,1.71,-.76], [.57,1.48,-1.09],
+      [.64,1,-1.26], [.65,.32,-1.33], [.59,-.34,-1.4], [.5,-.87,-1.52]
+    ], .29, "o2", 4, 18, {
+      rf: t => 1 + .16*gauss(t,.04,.034) - .17*smooth(.17,.85,t)
     });
-    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
-    const last = pts.length - 1, caps = o.caps !== false;
-    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
-    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
-  }
-  /* a tube whose path is given in heart coordinates */
-  const htube = (part, pts, r, col, per, nr, o) => tube(part, [0, 0, 0], pts.map(h2w), r, col, per, nr, o);
-  const taper = (a, b) => t => lerp(a, b, smooth(0, 1, t)), flare = (k, w = .2) => t => 1 + (k - 1) * (1 - smooth(0, w, t));
-  /* auricles: short curved, tapering pouches */
-  htube("ra", [[-.6, .52, .3], [-.5, .5, .5], [-.36, .42, .64], [-.22, .34, .7]], .17, "o2", 4, 12, { rf: t => .35 + .65 * (1 - t * t), tone: "atrium" });
-  htube("la", [[.56, .5, -.24], [.78, .46, 0], [.8, .4, .24], [.7, .34, .4]], .15, "o2", 4, 12, { rf: t => .35 + .65 * (1 - t * t), tone: "atrium" });
-  /* pulmonary veins: two from each lung, running out sideways from the back of the left atrium
-     (in front of the descending aorta on the left, behind the right atrium on the right) */
-  for (const [y, dy] of [[.52, .04], [.24, -.04]]){
-    tube("pulmonaryVeins", h2w([-.24, y, -.66]), [[0, 0, 0], [-.36, dy, -.02], [-.68, 2 * dy, -.02]], .1, "o2", 3, 12, { rf: flare(1.35) });
-    tube("pulmonaryVeins", h2w([.46, y, -.62]), [[0, 0, 0], [.36, dy, .06], [.68, 2 * dy, .12]], .1, "o2", 3, 12, { rf: flare(1.35) });
-  }
-  /* great vessels */
-  const aoStart = v3.add(h2w(AO_ROOT), [0, -.05, 0]), ptStart = v3.add(h2w(PT_ROOT), [0, -.05, 0]), raW = h2w(RA_C);
-  /* the aorta: a root bulging with the sinuses of Valsalva, the ascending aorta, the arch passing over the right
-     pulmonary artery, and the descending aorta running down behind the left atrium */
-  const ao = tube("aorta", aoStart, [[0, 0, 0], [-.03, .35, .02], [-.08, .8, 0], [-.04, 1.28, -.12], [.12, 1.66, -.42], [.38, 1.74, -.78], [.56, 1.5, -1.1], [.64, 1, -1.26], [.66, .3, -1.34], [.64, -.45, -1.36], [.6, -1.05, -1.36]], .29, "o2", 5, 16,
-    { rf: t => 1 + .17 * gauss(t, .035, .025) - .04 * smooth(.5, 1, t) });
-  /* the three arch branches: brachiocephalic trunk, left common carotid, left subclavian */
-  [[.36, [-.1, .55, .06], .12], [.43, [.02, .55, 0], .085], [.5, [.1, .52, -.04], .095]].forEach(([t, d, r]) => {
-    const c = ao.pts[Math.round(t * (ao.pts.length - 1))];
-    tube("aorta", v3.add(c, [0, .1, 0]), [[0, 0, 0], v3.mul(d, .5), d], r, "o2", 3, 10, { rf: flare(1.3, .3) });
-  });
-  const ptEnd = [.26, .9, -.5];
-  tube("pulmonaryTrunk", ptStart, [[0, 0, 0], [.07, .4, -.04], [.18, .74, -.24], ptEnd], .27, "co2", 4, 14, { rf: t => 1 + .1 * gauss(t, .04, .04) });
-  tube("pulmonaryTrunk", v3.add(ptStart, ptEnd), [[0, 0, 0], [.32, .02, -.22], [.66, -.06, -.36]], .17, "co2", 3, 12);
-  tube("pulmonaryTrunk", v3.add(ptStart, ptEnd), [[0, 0, 0], [-.36, -.08, -.3], [-.95, -.16, -.36]], .17, "co2", 3, 12);
-  tube("svc", v3.add(raW, [.02, .18, -.06]), [[0, 0, 0], [-.03, .7, -.04], [-.06, 1.42, -.06]], .21, "co2", 3, 12, { rf: flare(1.3) });
-  tube("ivc", v3.add(raW, [0, -.16, -.14]), [[0, 0, 0], [.02, -.57, -.12], [.04, -1.07, -.2]], .23, "co2", 3, 12, { rf: flare(1.3) });
-  /* outward-facing sign of each face, from the resting shape */
-  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
-  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+    // Sample the arch continuously so branch origins stay put at both resolutions.
+    const branches = [
+      [.356, [-.055,.31,.05], [-.22,.65,.29], .119],
+      [.434, [.005,.34,.03], [.035,.71,.24], .083],
+      [.515, [.09,.3,-.03], [.25,.58,-.07], .098]
+    ];
+    for (const [t, bend, tip, radius] of branches) {
+      const u=t*(ao.pts.length-1), i=Math.floor(u);
+      const origin=ao.pts[i].map((x,k)=>lerp(x,ao.pts[i+1][k],u-i));
+      tube("aorta",origin,[[0,0,0],bend,tip],radius,"o2",3,12,
+        {rf:t=>1.36-.42*smooth(.18,.75,t)});
+    }
 
-  /* ---------- per-frame geometry ---------- */
-  function buildVent(){
-    const P = vent.hp;
-    for (let k = 0; k < vent.n; k++){ const sq = squeeze(vU[k], vSeg[k]); vSq[k] = sq; const p = surf(vU[k], vT[k], sq); P[k * 3] = p[0]; P[k * 3 + 1] = p[1]; P[k * 3 + 2] = p[2]; }
-  }
-  function buildSpheres(){
-    for (const m of meshes) if (m.kind === "sphere"){
-      const s = m.auricle ? atr * 1.04 : atr;
-      m.dirs.forEach((d, k) => { m.hp[k * 3] = m.c[0] + d[0] * s; m.hp[k * 3 + 1] = m.c[1] + d[1] * s; m.hp[k * 3 + 2] = m.c[2] + d[2] * s; });
+    // Bury the taper in the fork. Only the two distal ends expose a lumen.
+    const fork=[.28,.94,-.59];
+    tube("pulmonaryTrunk",ptStart,[
+      [0,0,0],[.045,.33,-.02],[.13,.64,-.15],[.23,.86,-.37],fork
+    ],.266,"co2",5,18,{caps:false,rf:t=>1+.1*gauss(t,.06,.055)-.32*smooth(.59,1,t)});
+    tube("pulmonaryTrunk",v3.add(ptStart,fork),[
+      [-1.17,-.16,-.6],[-.81,-.085,-.55],[-.4,-.01,-.4],
+      [-.17,.01,-.16],[0,0,0],[.23,.025,-.08],[.51,.055,-.23],[.70,.115,-.25]
+    ],.167,"co2",3,15,{rf:t=>.94+.39*gauss(t,.56,.14)});
+
+    tube("svc",v3.add(raW,[.02,.18,-.06]),[
+      [0,0,0],[-.055,.49,-.05],[-.1,1,-.04],[-.14,1.45,.11]
+    ],.21,"co2",3,14,{rf:t=>1.26-.36*smooth(0,.78,t)});
+    tube("ivc",v3.add(raW,[0,-.16,-.14]),[
+      [0,0,0],[.015,-.55,-.14],[.1,-.99,-.29]
+    ],.23,"co2",3,14,{rf:t=>1.22-.3*smooth(0,.84,t)});
+
+    /* ---------- per-frame geometry ---------- */
+    function buildVent(){
+      const P = vent.hp;
+      for (let k = 0; k < vent.n; k++) {
+        const q = wall[k], sq = squeeze(vU[k], vSeg[k]);
+        const angle = twist(q), c = Math.cos(angle), s = Math.sin(angle);
+        P[k*3] = (q.x*c+q.z*s) * sq + q.dx;
+        P[k*3+1] = q.y * (vU[k] > 0 ? LNG : 1);
+        P[k*3+2] = (q.z*c-q.x*s) * sq + q.dz;
+      }
     }
-  }
-  function buildTubes(){
-    for (const m of meshes) if (m.kind === "tube"){
-      const r = m.r * (m.part === "aorta" ? aoPulse : 1);
-      m.rings.forEach((q, k) => { const rr = r * q.s; m.hp[k * 3] = q.c[0] + q.e[0] * rr; m.hp[k * 3 + 1] = q.c[1] + q.e[1] * rr; m.hp[k * 3 + 2] = q.c[2] + q.e[2] * rr; });
+    function buildSpheres(){
+      for (const m of meshes) if (m.kind === "sphere"){
+        const s = m.auricle ? atr * 1.04 : atr;
+        m.dirs.forEach((d, k) => { m.hp[k * 3] = m.c[0] + d[0] * s; m.hp[k * 3 + 1] = m.c[1] + d[1] * s; m.hp[k * 3 + 2] = m.c[2] + d[2] * s; });
+      }
     }
-  }
-  /* world centre and size, from the resting pose */
-  buildVent(); buildSpheres(); buildTubes();
-  const CEN = (() => {
-    let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
-    for (const m of meshes) for (let k = 0; k < m.n; k++){ const p = [m.hp[k * 3], m.hp[k * 3 + 1], m.hp[k * 3 + 2]], w = m.kind === "tube" ? p : h2w(p); for (let i = 0; i < 3; i++){ lo[i] = Math.min(lo[i], w[i]); hi[i] = Math.max(hi[i], w[i]); } }
-    const c = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2 - .05, (lo[2] + hi[2]) / 2];
-    let r = 0; for (const m of meshes) for (let k = 0; k < m.n; k++){ const p = [m.hp[k * 3], m.hp[k * 3 + 1], m.hp[k * 3 + 2]], w = m.kind === "tube" ? p : h2w(p); r = Math.max(r, Math.hypot(w[0] - c[0], w[1] - c[1], w[2] - c[2])); }
-    return { c, r };
-  })();
-  for (const m of meshes){
-    m.faces.forEach((f, i) => {
-      const n = newell(m.hp, f), c = centroid(m.hp, f);
-      let ref;
-      if (m.kind === "vent"){ const u = vU[f[0]]; ref = [.2 * Math.pow(Math.max(0, u), 1.5) * .87, c[1], .2 * Math.pow(Math.max(0, u), 1.5) * .5]; }
-      else if (m.kind === "sphere") ref = m.c;
-      else ref = m.caps && i === m.faces.length - 2 ? m.pts[1] : m.caps && i === m.faces.length - 1 ? m.pts[m.pts.length - 2] : m.rings[f[0]].c;
-      m.sign[i] = v3.dot(n, v3.sub(c, ref)) >= 0 ? 1 : -1;
-    });
-    /* contact shadow: atria and great vessels darken just above the atrioventricular groove */
-    if (m.kind !== "vent"){
-      m.ao = new Float32Array(m.faces.length);
-      m.faces.forEach((f, i) => { const c = centroid(m.hp, f), yh = m.kind === "tube" ? w2h(c)[1] : c[1]; m.ao[i] = .74 + .26 * smooth(-.05, .32, yh); });
+    function buildTubes(){
+      for (const m of meshes) if (m.kind === "tube"){
+        const r = m.r * (m.part === "aorta" ? aoPulse : m.tone ? atr : 1);
+        if (m.radius === r) continue;
+        m.radius = r;
+        m.rings.forEach((q, k) => { const rr = r * q.s; m.hp[k * 3] = q.c[0] + q.e[0] * rr; m.hp[k * 3 + 1] = q.c[1] + q.e[1] * rr; m.hp[k * 3 + 2] = q.c[2] + q.e[2] * rr; });
+      }
     }
+    /* world centre and size, from the resting pose */
+    buildVent(); buildSpheres(); buildTubes();
+    const CEN = (() => {
+      let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (const m of meshes) for (let k = 0; k < m.n; k++){ const p = [m.hp[k * 3], m.hp[k * 3 + 1], m.hp[k * 3 + 2]], w = m.kind === "tube" ? p : h2w(p); for (let i = 0; i < 3; i++){ lo[i] = Math.min(lo[i], w[i]); hi[i] = Math.max(hi[i], w[i]); } }
+      const c = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2 - .05, (lo[2] + hi[2]) / 2];
+      let r = 0; for (const m of meshes) for (let k = 0; k < m.n; k++){ const p = [m.hp[k * 3], m.hp[k * 3 + 1], m.hp[k * 3 + 2]], w = m.kind === "tube" ? p : h2w(p); r = Math.max(r, Math.hypot(w[0] - c[0], w[1] - c[1], w[2] - c[2])); }
+      return { c, r };
+    })();
+    for (const m of meshes){
+      m.faces.forEach((f, i) => {
+        const n = newell(m.hp, f), c = centroid(m.hp, f);
+        let ref;
+        if (m.kind === "vent"){ const u = vU[f[0]]; ref = [.2 * Math.pow(Math.max(0, u), 1.5) * .87, c[1], .2 * Math.pow(Math.max(0, u), 1.5) * .5]; }
+        else if (m.kind === "sphere") ref = m.c;
+        else ref = m.caps && i === m.faces.length - 2 ? m.pts[1] : m.caps && i === m.faces.length - 1 ? m.pts[m.pts.length - 2] : m.rings[f[0]].c;
+        m.sign[i] = v3.dot(n, v3.sub(c, ref)) >= 0 ? 1 : -1;
+      });
+      /* contact shadow: atria and great vessels darken just above the atrioventricular groove */
+      if (m.kind !== "vent"){
+        m.ao = new Float32Array(m.faces.length);
+        m.faces.forEach((f, i) => { const c = centroid(m.hp, f), yh = m.kind === "tube" ? w2h(c)[1] : c[1]; m.ao[i] = m.kind === "tube" ? .86 + .14*smooth(-.4,.65,yh) : .74 + .26*smooth(-.05,.32,yh); });
+      }
+    }
+    return { CEN, buildVent, buildSpheres, buildTubes, low,
+      count: meshes.reduce((n,m) => n + m.faces.length, 0) };
   }
+  let slow = false, samples = 0, cost = 0;
+  let shape = geometry(cv.w < 480);
   /* ---------- vessels ---------- */
   function buildVessels(d){
     dom = d;
     vessels = vesselDefs(d).map(v => {
       const S = [];
       for (let i = 0; i < v.pts.length - 1; i++){
-        const a = v.pts[i], b = v.pts[i + 1], per = 7;
+        const a = v.pts[i], b = v.pts[i + 1], per = 4;
         if (Array.isArray(a) && Array.isArray(b)){
           const p0 = v.pts[Math.max(0, i - 1)], p3 = v.pts[Math.min(v.pts.length - 1, i + 2)];
           const q0 = Array.isArray(p0) ? p0 : a, q3 = Array.isArray(p3) ? p3 : b;
@@ -6005,7 +6237,12 @@ const Cor3D = (() => {
       }
       const e = v.pts[v.pts.length - 1];
       S.push(Array.isArray(e) ? { u: e[0], th: e[1], t3: 0 } : { u: v.pts[v.pts.length - 2][0], th: v.pts[v.pts.length - 2][1], t3: 1, P3: e.p });
-      S.forEach(s => { s.seg = segmentAt(s.u, s.th); });
+      S.forEach(s => { s.seg = segmentAt(s.u, s.th);
+        const u = Math.min(.97,s.u);
+        s.base = rest(u,s.th);
+        s.up = rest(u+.012,s.th);
+        s.side = rest(u,s.th+1.5);
+        s.n = [0,0,0]; });
       const n = S.length, out = { ...v, S, n, hp: new Float32Array(n * 3), cp: new Float32Array(n * 3), sp: new Float32Array(n * 2), face: new Float32Array(n), len: 1 };
       return out;
     });
@@ -6017,43 +6254,25 @@ const Cor3D = (() => {
       v.par = Float32Array.from({ length: np }, (_, i) => (i + mulb(i * 17 + v.n) * .6) / np);
     });
   }
-  const nrm = new Float32Array(3);
-  function placeVessel(v){
-    for (let i = 0; i < v.n; i++){
-      const s = v.S[i], sq = squeeze(s.u, s.seg), u = Math.min(.97, s.u);
-      const p0 = surf(u, s.th, sq), pu = surf(u + .012, s.th, sq), pt = surf(u, s.th + 1.5, sq);
-      let n = v3.norm(v3.cross(v3.sub(pt, p0), v3.sub(pu, p0)));
-      const ax = [.2 * Math.pow(Math.max(0, u), 1.5) * .87, p0[1], .2 * Math.pow(Math.max(0, u), 1.5) * .5];
-      if (v3.dot(n, v3.sub(p0, ax)) < 0) n = v3.mul(n, -1);
-      let p = v3.add(p0, v3.mul(n, v.w * .75));
-      if (s.t3 > 0) p = [lerp(p[0], s.P3[0], s.t3), lerp(p[1], s.P3[1], s.t3), lerp(p[2], s.P3[2], s.t3)];
-      v.hp[i * 3] = p[0]; v.hp[i * 3 + 1] = p[1]; v.hp[i * 3 + 2] = p[2];
-      s.n = n;
+  function placeVessel(v) {
+    for (let i=0; i<v.n; i++) {
+      const s=v.S[i], q=s.base, sq=squeeze(s.u,s.seg);
+      const x=q.x*sq+q.dx, y=q.y*(s.u>0 ? LNG : 1), z=q.z*sq+q.dz;
+      // Surface tangents at adjacent samples give the moving wall normal.
+      const ax=(s.side.x-q.x)*sq, az=(s.side.z-q.z)*sq;
+      const bx=s.up.x*sq+s.up.dx-x, by=s.up.y*(s.u+.012>0 ? LNG : 1)-y;
+      const bz=s.up.z*sq+s.up.dz-z;
+      const nx=-az*by, ny=az*bx-ax*bz, nz=ax*by;
+      const scale=(nx*q.x+nz*q.z<0 ? -1 : 1)/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+      const n=s.n, h=v.w*.75;
+      const angle=twist(q), c=Math.cos(angle), sn=Math.sin(angle);
+      n[0]=(nx*c+nz*sn)*scale; n[1]=ny*scale; n[2]=(nz*c-nx*sn)*scale;
+      const p=v.hp, j=i*3;
+      p[j]=q.dx+(q.x*c+q.z*sn)*sq+n[0]*h;
+      p[j+1]=y+n[1]*h;
+      p[j+2]=q.dz+(q.z*c-q.x*sn)*sq+n[2]*h;
+      if (s.t3>0) for(let k=0;k<3;k++) p[j+k]=lerp(p[j+k],s.P3[k],s.t3);
     }
-  }
-  /* ---------- camera ---------- */
-  let MX = null;
-  function camMatrix(){
-    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
-    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
-    const Hm = [W(h2w([1, 0, 0])), W(h2w([0, 1, 0])), W(h2w([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
-    MX = { Hm, Wm, c };
-  }
-  let F = 1, CX = 0, CY = 0;
-  function xform(src, dst, scr, n, heart){
-    const M = heart ? MX.Hm : MX.Wm, c = MX.c;
-    for (let k = 0; k < n; k++){
-      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
-      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
-      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
-      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
-    }
-  }
-  const rotN = (n, heart) => { const M = heart ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
-  /* the camera direction that looks straight at a heart-frame normal */
-  function faceDir(nh){
-    const d = h2w(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
-    return { yaw: yaw / D2R, pitch: clamp(Math.atan2(d[1], z1) / D2R, -70, 70) };
   }
   function turnTo(t){
     let y = t.yaw; while (y - cam.yaw > 180) y -= 360; while (y - cam.yaw < -180) y += 360;
@@ -6094,13 +6313,16 @@ const Cor3D = (() => {
     for (let n = 1; n <= 17; n++) segVal[n] += ((segsNow.has(n) ? depth : 0) - segVal[n]) * k;
     rvVal += ((tr && aff.has("rcaProx") ? 1 : 0) - rvVal) * k;
     const kl = clamp((b.edv - S.Vlv) / Math.max(20, b.edv - b.esv));
-    K = .12 * kl; KR = .1 * kl; LNG = 1 - .07 * kl;
-    atr = 1 - .07 * clamp((S.Pla - 6) / 6) * (S.rhythm === "afib" ? .2 : 1);
+    K = .12 * kl; KR = .1 * kl; LNG = 1 - .11 * kl;
+    // Distinguish the late pressure wave from passive filling during ejection.
+    const kick = S.rhythm === "afib" ? 0 : (1-smooth(.2,.6,kl))*clamp((S.Pla-6)/6);
+    atr = 1 + .045*kl - .105*kick;
     aoPulse = 1 + .05 * clamp((S.Pa - 80) / 40, -.5, 1.2);
     clock += dt; lastDt = dt;
     vessels.forEach(v => {
+      v.flow = flowOf(v);
       if (!dt) return;
-      const sp = flowOf(v) * (v.kind === "a" ? .95 : .45) * dt / v.len;
+      const sp = v.flow * (v.kind === "a" ? .95 : .45) * dt / v.len;
       for (let i = 0; i < v.par.length; i++){ v.par[i] += sp; if (v.par[i] >= 1) v.par[i] -= 1; }
     });
     if (cam.spin && !drag) cam.ty += real * 9;
@@ -6109,12 +6331,56 @@ const Cor3D = (() => {
   }
 
   /* ---------- drawing ---------- */
-  const CHUNK = 5;
+  const CHUNK = 8;
+  function material(m, i, col) {
+    let base;
+    if (m.kind === "vent"){
+      const at = m.attr[i], v = segIsch(at.seg);
+      base = col.myo;
+      if (v > .01) base = cmix(base, col.isch, v * (.78 + .06 * at.noise));
+      if (at.fat > .05) base = cmix(base, col.fat, at.fat * .54);
+    } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(col.atrium, col.myo, .3) : col.atrium;
+    else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .29);
+    return base;
+  }
+  // Schematic short axis. Conserve wall volume as the long axis shortens.
+  function drawSection(ctx, w, h, col) {
+    const radius = Math.min(42,w*.087), x=w-radius-14, y=h-radius-29;
+    const cavity = .72*Math.sqrt(clamp(Heart.S.Vlv/Heart.beat.edv)/LNG);
+    const outer = Math.sqrt(cavity*cavity+(1-.72*.72)/LNG);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.fillStyle=col.surface;
+    ctx.beginPath(); ctx.arc(0,0,radius+4,0,2*Math.PI); ctx.fill();
+    const tissue=ctx.createRadialGradient(0,0,radius*cavity,0,0,radius*outer);
+    tissue.addColorStop(0,rgbs(col.myo2,.84));
+    tissue.addColorStop(.42,rgbs(col.myo,1.08));
+    tissue.addColorStop(1,rgbs(col.myo,.92));
+    // Mid-ventricular LV segments, anterior first, then septal.
+    for(let i=0;i<6;i++) {
+      const loss=segVal[7+i], a=-Math.PI/3-i*Math.PI/3;
+      const inner=cavity+loss*K*1.25;
+      ctx.fillStyle=loss>.01 ? rgbs(cmix(col.myo,col.isch,loss*.8)) : tissue;
+      ctx.beginPath();
+      ctx.arc(0,0,radius*(outer+loss*K),a,a-Math.PI/3-.01,true);
+      ctx.arc(0,0,radius*inner,a-Math.PI/3-.01,a);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.font="600 11px system-ui"; ctx.textAlign="center"; ctx.fillStyle=col.ink;
+    ctx.fillText("LV wall",0,radius+16);
+    ctx.restore();
+  }
   function draw(){
     const { ctx, w, h } = cv;
     ctx.clearRect(0, 0, w, h);
-    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
-    camMatrix(); buildVent(); buildSpheres(); buildTubes();
+    const low = slow || w < 480;
+    if (low !== shape.low) {
+      meshes.length = 0;
+      shape = geometry(low);
+    }
+    const start = performance.now();
+    F = begin(w, h, shape.CEN);
+    shape.buildVent(); shape.buildSpheres(); shape.buildTubes();
     for (const m of meshes) xform(m.hp, m.cp, m.sp, m.n, m.kind !== "tube");
     vessels.forEach(v => { placeVessel(v); xform(v.hp, v.cp, v.sp, v.n, true); for (let i = 0; i < v.n; i++){ const s = v.S[i]; if (s.t3 > .5){ v.face[i] = 1; continue; } const n = rotN(s.n, true), p = [v.cp[i * 3], v.cp[i * 3 + 1], v.cp[i * 3 + 2]]; v.face[i] = n[0] * -p[0] + n[1] * -p[1] + n[2] * (DC - p[2]) > 0 ? 1 : 0; } });
     const col = {
@@ -6122,34 +6388,8 @@ const Cor3D = (() => {
       o2: rgb(O.color("--blood-o2")), co2: rgb(O.color("--blood-co2")), peri: rgb(O.color("--peri")), sel: rgb(O.color("--sel")),
       vein: rgb(O.color("--vein-c")), vein2: rgb(O.color("--vein-2")), surf: rgb(O.color("--surface")), grey: rgb(O.color("--line-strong")), ink: O.color("--ink"), muted: O.color("--muted"), surface: O.color("--surface")
     };
-    const atrium = cmix(col.myo, col.myo2, .55), selPart = (O.state().sel || {}).coronary;
-    const items = [];
-    /* faces */
-    for (const m of meshes){
-      const P = m.cp;
-      for (let i = 0; i < m.faces.length; i++){
-        const f = m.faces[i];
-        let nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0;
-        for (let a = 0; a < f.length; a++){ const p = f[a] * 3, q = f[(a + 1) % f.length] * 3; nx += (P[p + 1] - P[q + 1]) * (P[p + 2] + P[q + 2]); ny += (P[p + 2] - P[q + 2]) * (P[p] + P[q]); nz += (P[p] - P[q]) * (P[p + 1] + P[q + 1]); cx += P[p]; cy += P[p + 1]; cz += P[p + 2]; }
-        cx /= f.length; cy /= f.length; cz /= f.length;
-        const s = m.sign[i], L = Math.hypot(nx, ny, nz) || 1; nx *= s / L; ny *= s / L; nz *= s / L;
-        if (nx * -cx + ny * -cy + nz * (DC - cz) <= 0) continue;
-        let base;
-        if (m.kind === "vent"){
-          const at = m.attr[i], v = segIsch(at.seg);
-          base = col.myo;
-          if (v > .01) base = cmix(base, col.isch, v * (.78 + .06 * at.noise));
-          if (at.fat > .05) base = cmix(base, col.fat, at.fat * .42);
-        } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(atrium, col.myo, .3) : atrium;
-        else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .38);
-        if (m.caps && i >= m.faces.length - 2 && !m.tone){ items.push({ z: cz, t: 0, m, f, col: rgbs(base, .42) }); continue; }   /* a cut end shows the dark lumen */
-        const lam = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]), spec = Math.pow(Math.max(0, nz * .3 + lam * .7), 24) * .25;
-        let shade = (.5 + .62 * lam) * (.8 + .2 * nz) * (m.ao ? m.ao[i] : 1);   /* rim darkening, and shadow where it meets the ventricles */
-        if (m.part === selPart || hover === m.part) shade *= 1.12;
-        const c = cmix(base, [255, 255, 255], spec);
-        items.push({ z: cz, t: 0, m, f, col: rgbs(c, shade) });
-      }
-    }
+    col.atrium = cmix(col.myo, col.myo2, .55); const selPart = (O.state().sel || {}).coronary;
+    const items = faces(material, col, selPart, hover, ctx);
     /* vessel chunks */
     const ghosts = [];
     for (const v of vessels){
@@ -6160,55 +6400,65 @@ const Cor3D = (() => {
         let j = i + 1;
         while (j < v.n - 1 && j - i < CHUNK && (v.face[j + 1] ? 1 : 0) === (vis ? 1 : 0) && (v.face[j] ? 1 : 0) === (vis ? 1 : 0)) j++;
         if (vis){ let z = -1e9; for (let k = i; k <= j; k++) z = Math.max(z, v.cp[k * 3 + 2]); items.push({ z: z + .14, t: 1, v, i0: i, i1: j }); }
-        else ghosts.push({ v, i0: i, i1: j });
+        else if (cam.ghost) ghosts.push({ v, i0: i, i1: j });
         i = j;
       }
     }
-    items.sort((a, b) => a.z - b.z);
-    faceItems = items; pickSegs = [];
-    ctx.lineJoin = "round";
-    for (const it of items){
-      if (it.t === 0){
-        const S = it.m.sp, f = it.f;
-        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
-        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
-        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
-      } else drawChunk(ctx, it, col, selPart);
-    }
+    pickSegs = [];
+    paint(ctx, items, drawChunk, col, selPart);
     if (cam.ghost) for (const g of ghosts) drawGhost(ctx, g, col);
     drawClot(ctx, col);
     if (cam.labels) drawLabels(ctx, col);
     if (Heart.S.occl && Heart.S.sten > 0) drawLumen(ctx, col);
+    drawSection(ctx,w,h,col);
+    // Ignore isolated stalls and avoid oscillating between tiers.
+    if (!low) {
+      cost += Math.min(20, performance.now()-start);
+      if (++samples === 24) {
+        slow = cost / samples > 6;
+        cost = samples = 0;
+      }
+    }
   }
   function vesselRGB(v, col){
     if (v.kind === "v") return v.part === "acv" ? col.vein2 : col.vein;
     const own = ownerOf(v), c = rgb(O.color(ART_VAR[own]));
-    return tr && aff.has(v.seg) ? cmix(c, col.grey, .72) : c;
+    if (tr && aff.has(v.seg)) return cmix(c, col.grey, .72);
+    return cmix(c, col.isch, .36*(1-clamp(v.flow ?? 1)));
   }
   function pxW(v, i){ return Math.max(1.4, v.w * 1.15 * F * DC / (DC - v.cp[i * 3 + 2])); }
-  function path(ctx, v, i0, i1){ ctx.beginPath(); ctx.moveTo(v.sp[i0 * 2], v.sp[i0 * 2 + 1]); for (let k = i0 + 1; k <= i1; k++) ctx.lineTo(v.sp[k * 2], v.sp[k * 2 + 1]); }
+  function path(ctx, v, i0, i1){
+    const p=v.sp;
+    ctx.beginPath();
+    ctx.moveTo(p[i0*2],p[i0*2+1]);
+    for (let k=i0+1;k<i1;k++) {
+      const i=k*2;
+      ctx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])*.5,(p[i+1]+p[i+3])*.5);
+    }
+    ctx.lineTo(p[i1*2],p[i1*2+1]);
+  }
   function drawChunk(ctx, it, col, selPart){
     const { v, i0, i1 } = it, c = vesselRGB(v, col), wpx = pxW(v, Math.round((i0 + i1) / 2)), part = partOf(v);
-    const ends = i0 === 0 || i1 === v.n - 1;
-    ctx.lineCap = ends ? "round" : "butt";
-    if (part === selPart || part === hover){ path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(col.sel, 1, part === selPart ? .95 : .55); ctx.lineWidth = wpx + 7; ctx.stroke(); }
-    /* a surface-coloured outline lifts the red arteries off the red heart wall */
-    path(ctx, v, i0, i1); ctx.strokeStyle = v.kind === "v" ? rgbs(c, .6) : rgbs(col.surf, 1, .85); ctx.lineWidth = wpx + 2.2; ctx.stroke();
-    path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx; ctx.stroke();
+    ctx.lineCap = "round";
+    path(ctx, v, i0, i1);
+    if (part === selPart || part === hover){ ctx.strokeStyle = rgbs(col.sel, 1, part === selPart ? .95 : .55); ctx.lineWidth = wpx + 7; ctx.stroke(); }
+    /* A narrow contact shadow separates vessels from the wall. */
+    ctx.strokeStyle = v.kind === "v" ? rgbs(c, .6) : rgbs(col.isch, .78, .48); ctx.lineWidth = wpx + 1.8; ctx.stroke();
+    ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx; ctx.stroke();
     /* a stripe down the middle tells the arteries apart without colour: LAD solid, circumflex dashed,
        RCA double; veins have none */
     if (v.kind === "a"){
-      const st = rgbs(cmix(c, [255, 255, 255], .6), 1, .85), fam = ownerOf(v), sw = Math.max(.8, wpx * .26);
+      const st = rgbs(cmix(c, [255, 255, 255], .55), 1, .64), fam = ownerOf(v), sw = Math.max(.8, wpx * .26);
       ctx.save(); ctx.strokeStyle = st;
-      if (fam === "rca" && wpx > 4){ path(ctx, v, i0, i1); ctx.lineWidth = wpx * .62; ctx.stroke(); path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx * .3; ctx.stroke(); }
-      else { if (fam === "lcx") ctx.setLineDash([Math.max(3, wpx * .9), Math.max(2, wpx * .6)]); path(ctx, v, i0, i1); ctx.lineWidth = sw; ctx.stroke(); }
+      if (fam === "rca" && wpx > 4){ ctx.lineWidth = wpx * .62; ctx.stroke(); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx * .3; ctx.stroke(); }
+      else { if (fam === "lcx") ctx.setLineDash([Math.max(3, wpx * .9), Math.max(2, wpx * .6)]); ctx.lineWidth = sw; ctx.stroke(); }
       ctx.restore();
     }
     for (let k = i0; k < i1; k++) pickSegs.push({ x0: v.sp[k * 2], y0: v.sp[k * 2 + 1], x1: v.sp[k * 2 + 2], y1: v.sp[k * 2 + 3], w: wpx, part, z: it.z });
     /* blood in the vessel */
     const stalled = v.kind === "a" && tr && aff.has(v.seg);
     ctx.fillStyle = v.kind === "v" ? rgbs(cmix(col.vein, [255, 255, 255], .55), 1, .9) : stalled ? rgbs(col.isch, 1.4, .9) : "rgba(255,255,255,.92)";
-    const rr = Math.max(.9, wpx * .22);
+    const rr = Math.max(.9, wpx * .18);
     for (const s of v.par){
       const x = s * (v.n - 1); if (x < i0 || x >= i1) continue;
       const k = Math.floor(x), t = x - k;
@@ -6238,40 +6488,59 @@ const Cor3D = (() => {
     ctx.restore();
   }
   function drawLabels(ctx, col){
-    ctx.font = '600 11.5px "Schibsted Grotesk", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.lineJoin = "round";
-    const boxes = [], hits = (x, y, w) => boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 4 && Math.abs(b.y - y) < 15);
-    const put = (s, x, y) => { boxes.push({ x, y, w: ctx.measureText(s).width }); ctx.lineWidth = 3.5; ctx.strokeStyle = col.surface; ctx.strokeText(s, x, y); ctx.fillStyle = col.ink; ctx.fillText(s, x, y); };
+    const {w,h}=cv, compact=w<480;
+    ctx.save();
+    ctx.font=compact ? "600 10px system-ui" : "600 12px system-ui";
+    ctx.lineJoin="round";
+    const labels=[];
+    function add(name,x,y) {
+      labels.push({name,x,y,right:x>w/2});
+    }
     for (const v of vessels){
       if (!v.label) continue;
       const i = Math.round((v.la || .5) * (v.n - 1)); if (!v.face[i]) continue;
       const top = topFace(v.sp[i * 2], v.sp[i * 2 + 1], true); if (top && top.z > v.cp[i * 3 + 2] + .25) continue;   /* hidden behind a great vessel */
-      const n = rotN(v.S[i].n, true), q = Math.hypot(n[0], n[1]) || 1, wpx = pxW(v, i);
-      put(v.label === "PDA" ? "PDA" : v.label, v.sp[i * 2] + n[0] / q * (wpx + 14), v.sp[i * 2 + 1] - n[1] / q * (wpx + 14) + 4);
+      add(v.label,v.sp[i*2],v.sp[i*2+1]);
     }
-    /* great-vessel labels go on the first spot along the vessel where it is the frontmost surface and the label fits */
-    const GREAT = [["aorta", "Aorta", [.2, .26, .16, .34, .42, .6, .7, .8]], ["pulmonaryTrunk", "Pulmonary trunk", [.7, .5, .85, .3]]];
+    // Anchor each callout to a visible part of the great vessel.
+    const GREAT = [["aorta", "Aorta", [.26, .34, .42, .6, .7, .8, .2, .16]], ["pulmonaryTrunk", "Pulmonary trunk", [.7, .5, .85, .3]]];
     for (const [part, name, ts] of GREAT){
-      const m = meshes.find(x => x.kind === "tube" && x.part === part && x.r > .2), nr = m.rings.length / m.pts.length, w = ctx.measureText(name).width;
+      const m = meshes.find(x => x.kind === "tube" && x.part === part && x.r > .2), nr = m.rings.length / m.pts.length;
       for (const t of ts){
         const k = Math.round((m.pts.length - 1) * t) * nr;
         let x = 0, y = 0; for (let j = 0; j < nr; j++){ x += m.sp[(k + j) * 2]; y += m.sp[(k + j) * 2 + 1]; }
         let z = 0; for (let j = 0; j < nr; j++) z += m.cp[(k + j) * 3 + 2];
         x /= nr; y /= nr; z /= nr;
-        const on = dx => { const top = topFace(x + dx, y, true); return top && top.m === m && Math.abs(top.z - z) < m.r * 1.6; }, d = Math.min(w / 2, 14);
-        if (!on(0) || !on(-d) || !on(d) || hits(x, y + 4, w)) continue;
-        put(name, x, y + 4); break;
+        const on = dx => { const top = topFace(x + dx, y, true); return top && top.m === m && Math.abs(top.z - z) < m.r * 1.6; }, d = 5;
+        if (!on(0) || !on(-d) || !on(d)) continue;
+        add(compact && part==="pulmonaryTrunk" ? "Pulm. trunk" : name,x,y); break;
       }
     }
-  }
-  /* the mesh drawn on top at a screen point */
-  function topFace(x, y, item){
-    for (let i = faceItems.length - 1; i >= 0; i--){
-      const it = faceItems[i]; if (it.t) continue;
-      const S = it.m.sp, f = it.f; let inside = false;
-      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
-      if (inside) return item ? it : it.m;
+    // Keep callouts ordered by their attachment points during rotation.
+    labels.sort((a,b)=>a.y-b.y);
+    const gap=compact ? 20 : 26;
+    for (const right of [false,true]) {
+      const side=labels.filter(l=>l.right===right);
+      const bottom=h-(right ? 114 : Heart.S.occl ? Math.min(250,w*.44)*.58+30 : 18);
+      let next=16;
+      for (let i=0;i<side.length;i++) {
+        const {name,x,y}=side[i];
+        const row=clamp(y+(y-h*.5)*.24,next,bottom-(side.length-i-1)*gap);
+        next=row+gap;
+        const edge=right ? w-6 : 6, dir=right ? -1 : 1;
+        const end=edge+dir*(ctx.measureText(name).width+6);
+        ctx.beginPath(); ctx.moveTo(x,y);
+        ctx.lineTo(end+dir*9,row); ctx.lineTo(end,row);
+        ctx.strokeStyle=col.surface; ctx.lineWidth=2; ctx.stroke();
+        ctx.strokeStyle=col.muted; ctx.lineWidth=.85; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x,y,2.4,0,Math.PI*2);
+        ctx.fillStyle=col.ink; ctx.fill(); ctx.strokeStyle=col.surface; ctx.lineWidth=1; ctx.stroke();
+        ctx.textAlign=right ? "right" : "left";
+        ctx.lineWidth=3; ctx.strokeText(name,edge,row+4);
+        ctx.fillText(name,edge,row+4);
+      }
     }
-    return null;
+    ctx.restore();
   }
   /* close-up of the blocked artery: plaque, ruptured cap, clot, red cells piling up. When it is only narrowed:
      a plaque under an intact cap, and red cells speeding up through the gap (the same flow through less area). */
@@ -6384,7 +6653,7 @@ const Cor3D = (() => {
   spinBtn = toggle("Spin", "spin");
   toggle("Far side", "ghost"); toggle("Labels", "labels");
   buildVessels(Heart.S.dom);
-  return { node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };
+  return { get low(){return shape.low;}, get faceCount(){return shape.count;}, node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };
 })();
 let domChoice = null;
 (() => {

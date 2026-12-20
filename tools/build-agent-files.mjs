@@ -9,6 +9,8 @@
      llms.txt               the map an agent reads first (llmstxt.org): what the site is, how its links work,
                             and where everything below is
      llms-full.txt          the body view's text as markdown, at all four reading levels
+     llms-contents.txt      what every organ and explore page offers: sections, parts, scenarios with their
+                            ids, prediction questions (each text/<page>.txt starts with its own part of it)
      text/<page>.txt        the same for each organ and explore page (markdown in .txt, so GitHub Pages
                             serves it as it is rather than turning it into HTML)
      data/<page>.json       the page's JSON blocks copied as they are, keyed by block id
@@ -167,10 +169,50 @@ const tidy = lines => lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 const LEVEL_NOTE = "Text is given at four reading levels: Middle school, High school, College and PhD / MD. " +
   "Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).";
 
+/* What a page offers, as a short list an agent can read before (or instead of) the whole text: its sections
+   with their anchors, its parts, its ready-made scenarios with the link that starts each, and its prediction
+   questions with the scenario each runs. The ids are what the text below leaves out. */
+const firstSentence = s => { const t = squash(s); const m = t.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t; };
+function contents(p, depth, withParts = true){
+  const c = p.blocks["organ-content"] || {}, url = SITE + p.path, h = hashes(depth), out = [];
+  const secs = Object.entries(c.sections || {});
+  if (secs.length){
+    out.push(`${h} Sections`, "", `Each opens at ${url}#<id> (add ?view=full to unfold everything).`, "");
+    for (const [id, s] of secs){
+      const intro = isLevels(s.intro) ? firstSentence(levelText(s.intro, "hs")) : "";
+      out.push(`- **${titleOf(s) || id}** (#${id})${intro ? `: ${intro}` : ""}`);
+    }
+    out.push("");
+  }
+  const parts = Object.values(c.parts || {}).map(titleOf).filter(Boolean);
+  if (withParts && parts.length) out.push(`${h} Parts you can open`, "", parts.join(", ") + ".", "");
+  const sc = Object.values(c.alter?.scenarios || {}).filter(s => s.id);
+  if (sc.length){
+    out.push(`${h} Scenarios`, "", `Ready-made cases the page's model runs. Each starts with ${url}?scenario=<id>.`, "");
+    const groups = [...new Set(sc.map(s => s.group || ""))];
+    for (const g of groups){
+      if (g) out.push(`- ${g}:`);
+      for (const s of sc.filter(s => (s.group || "") === g)){
+        const what = isLevels(s) ? firstSentence(levelText(s, "hs")) : "";
+        out.push(`${g ? "  " : ""}- **${squash(s.name || s.id)}** (\`scenario=${s.id}\`)${what ? `: ${what}` : ""}`);
+      }
+    }
+    out.push("");
+  }
+  const qs = (c.questions || []).filter(q => q.title);
+  if (qs.length){
+    out.push(`${h} Predict, then watch`, "", "Questions to answer before running the scenario named; the answers are under Predict, then watch below.", "");
+    qs.forEach(q => out.push(`- ${squash(isLevels(q.title) ? levelText(q.title, "hs") : q.title)}${q.scenario ? ` (\`scenario=${q.scenario}\`)` : ""}`));
+    out.push("");
+  }
+  return out;
+}
+
 function pageText(p){
   const meta = p.blocks["organ-meta"] || {}, c = p.blocks["organ-content"] || {};
   const out = [`# ${pageName(p)}`, "", `> ${squash(pageBlurb(p))}`, "",
-    `Page: ${SITE}${p.path} · Data: ${SITE}${dataPath(p)} · Part of HumanPhysiology (${SITE}llms.txt)`, "", LEVEL_NOTE, ""];
+    `Page: ${SITE}${p.path} · Data: ${SITE}${dataPath(p)} · Part of HumanPhysiology (${SITE}llms.txt)`, "", LEVEL_NOTE, "",
+    "## On this page", "", ...contents(p, 3)];
   const TOP = { phases: "Through the day", parts: "Parts", lens: "Every body system", alter: "Changes and ready-made scenarios",
     questions: "Predict, then watch", links: "Links to other pages" };
   for (const [k, v] of Object.entries(c)){
@@ -228,7 +270,18 @@ function bodyText(p){
   return tidy(out);
 }
 
-/* ---------- llms.txt, data/index.json, sitemap ---------- */
+/* ---------- llms-contents.txt, llms.txt, data/index.json, sitemap ---------- */
+function llmsContents(ps){
+  const out = ["# HumanPhysiology: what each page offers", "",
+    `> The sections, ready-made scenarios and prediction questions of every organ page and cross-organ exploration, with the ids that open them. Use it to find which page shows what; then read that page's text file for the explanations. Map of the site: ${SITE}llms.txt`, ""];
+  for (const [kind, title] of [["organ", "Organ pages"], ["explore", "Cross-organ explorations"]]){
+    out.push(`## ${title}`, "");
+    for (const p of ps.filter(p => p.kind === kind))
+      out.push(`### ${pageName(p)}`, "", `Page: ${SITE}${p.path} · Text: ${SITE}${textPath(p)}`, "", squash(pageBlurb(p)), "", ...contents(p, 4, false));
+  }
+  return tidy(out);
+}
+
 function llms(ps){
   const body = ps.find(p => p.kind === "body");
   const line = p => `- [${pageName(p)}](${SITE}${p.kind === "body" ? "" : p.path}): ${squash(pageBlurb(p))} Text: ${SITE}${textPath(p)} · Data: ${SITE}${dataPath(p)}`;
@@ -236,12 +289,13 @@ function llms(ps){
     "# HumanPhysiology", "",
     `> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. ${ps.filter(p => p.kind === "organ").length} organ pages and ${ps.filter(p => p.kind === "explore").length} cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.`, "",
     "It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
-    "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels.", "",
+    "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
+    `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
     "## How the links work", "",
     "- `level=ms|hs|college|phd`: the reading level, on every page (default hs).",
     "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
     "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
-    "- On an organ or explore page: `scenario=<id>` starts a ready-made case (the ids are in the page's data file, under organ-content.alter.scenarios).",
+    "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
     "- `view=full` shows everything at once rather than the Simple view.", "",
     "## Operating the pages in a browser", "",
     "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
@@ -286,7 +340,7 @@ function dataIndex(ps){
 }
 function sitemap(ps){
   const urls = [SITE, ...ps.filter(p => p.kind !== "body").map(p => SITE + p.path), SITE + "explore/questions.html", SITE + "fact-check.html",
-    SITE + "skills/", SITE + "llms.txt", ...ps.map(p => SITE + textPath(p))];
+    SITE + "skills/", SITE + "llms.txt", SITE + "llms-contents.txt", ...ps.map(p => SITE + textPath(p))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
@@ -362,6 +416,7 @@ for (const p of ps){
 files.set("data/index.json", json(dataIndex(ps)));
 files.set("data/guide.json", read("organs/guide-paths.json"));
 files.set("llms.txt", llms(ps));
+files.set("llms-contents.txt", llmsContents(ps));
 files.set("sitemap.xml", sitemap(ps));
 files.set(`skills/${SKILL}.txt`, skillText);
 files.set(`skills/${SKILL}.zip`, zip([[`${SKILL}/`, Buffer.alloc(0)], [`${SKILL}/SKILL.md`, Buffer.from(skillText)]]));

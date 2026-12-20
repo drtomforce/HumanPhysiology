@@ -6,6 +6,105 @@ Page: https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html · D
 
 Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
 
+## On this page
+
+### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html#<id> (add ?view=full to unfold everything).
+
+- **Sensor, control centre, effector** (#loop): Homeostasis means keeping the internal environment steady.
+- **Blood glucose, pushed up and pushed down** (#glucose): Six challenges.
+- **Blood pressure when you stand up** (#pressure): Standing up pools about half a litre of blood in the legs.
+- **Core temperature in a run, a fever or the heat** (#temperature): The hypothalamus is the body's thermostat.
+- **Water and salt: ADH, thirst and aldosterone** (#water): The body holds the concentration of its fluids (osmolality, about 287 mOsm/kg) within 1–2%.
+- **pH: the lungs' fast loop and the kidneys' slow one** (#ph): Blood pH is held between 7.35 and 7.45.
+- **Calcium: PTH, vitamin D and the skeleton's bank** (#calcium): Only the free (ionised) calcium in the blood counts, about 1.2 mmol/L, and it is held within a few per cent.
+- **Through the lens of every body system** (#systems): Every body system takes part in keeping things steady.
+
+### Parts you can open
+
+Controlled variable, Disturbance, Sensor, Afferent signal, Control centre, Set point, Efferent signal, Effector, Negative feedback.
+
+### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html?scenario=<id>.
+
+- Glucose:
+  - **Type 1 diabetes, untreated** (`scenario=t1`): No insulin at all: the glucose loop's control centre is gone.
+  - **Insulin taken, meal missed** (`scenario=insulin`): Ten units of insulin before a meal that never came.
+  - **Type 1 for 20 years, insulin and no food** (`scenario=nocounter`): No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either.
+  - **Type 1, the pump stops** (`scenario=pump`): No insulin of her own; a pump drips 0.6 units an hour under her skin.
+  - **An hour's run, no breakfast** (`scenario=exrun`): A healthy person runs for an hour at a steady pace before breakfast.
+  - **A hard hour** (`scenario=exhard`): The same hour, but as hard as she can keep it up.
+  - **Type 1, a run on the usual pump rate** (`scenario=t1run`): No insulin of her own; a pump drips 0.8 units an hour under her skin.
+  - **Type 1, pump turned down first** (`scenario=t1runlow`): The same run, but she halves the pump's rate an hour and a half before she sets off.
+  - **Type 1, a sports drink** (`scenario=t1rundrink`): The same run on the usual pump rate, sipping a sports drink on the way.
+  - **A hypo treated with sugar alone** (`scenario=rule15`): The same insulin with no food, but this time he treats each low with 15 g of fast sugar and nothing else.
+  - **Sugar, then a starchy snack** (`scenario=rule15snack`): The same low treated with fast sugar, then a slice of toast once he is back above 4.
+  - **A severe hypo: glucagon injected** (`scenario=glucagonshot`): Twenty units of insulin and no food: he is too confused to swallow, so someone injects glucagon into his thigh.
+  - **Ketoacidosis, treated** (`scenario=dkatreat`): Lena's pump stopped a day ago and she arrives in hospital in ketoacidosis.
+  - **Ketoacidosis, no potassium in the drip** (`scenario=dkanok`): The same treatment, but nobody adds potassium to the bags: her potassium was high when she arrived.
+  - **A drink with no incretin effect** (`scenario=noinc`): The drink is swallowed as usual, but the gut's hormones don't reach the pancreas: the same as putting the glucose straight into a vein.
+  - **The same glucose into a vein** (`scenario=iv`): The same 75 g of glucose, but straight into a vein instead of swallowed: the gut never sees it.
+  - **Type 2 diabetes** (`scenario=t2`): The body listens poorly to insulin and the pancreas can't make enough extra.
+- Blood pressure:
+  - **Autonomic failure** (`scenario=autonomic`): The nerves from the brainstem to the heart and vessels don't work: standing up drops the pressure.
+  - **Short of a litre** (`scenario=dehydrated`): A day of diarrhoea or not drinking: a litre less fluid in the blood and around the cells.
+- Temperature:
+  - **A fever, lying still** (`scenario=fever`): The brain's thermostat turned up to 39 °C, resting in a warm room.
+  - **A run in the heat, not drinking** (`scenario=heat`): Running on a 35 °C day after losing a litre of sweat without drinking.
+- Water and salt:
+  - **Diabetes insipidus, no water** (`scenario=cdi`): After an operation near the pituitary there is no ADH.
+  - **Lithium and the kidneys, no water** (`scenario=ndi`): Years of lithium have made the kidneys almost deaf to ADH.
+  - **Diabetes insipidus, then desmopressin** (`scenario=cdidd`): The same eight hours without water after the pituitary operation, then an injection of desmopressin, a medicine that works like ADH.
+  - **Lithium, then desmopressin** (`scenario=ndidd`): Years of lithium, eight hours without water, then an injection of desmopressin.
+  - **Ten litres a day, no water** (`scenario=pp`): Someone who drinks about ten litres of water a day out of habit.
+  - **Ten litres a day, then desmopressin** (`scenario=ppdd`): The same habit of ten litres a day, eight hours without water, then an injection of desmopressin.
+  - **SIADH and a litre of water** (`scenario=siadh`): A lung tumour makes ADH all the time.
+- pH:
+  - **Severe COPD, then a day of acid** (`scenario=copd`): Badly damaged lungs that can't move enough air, whatever the effort.
+  - **Kidney disease, then a day of acid** (`scenario=ckd`): Kidneys that can pass only half the usual acid.
+  - **A day of ketoacids** (`scenario=keto`): A day when the liver makes ketoacids faster than the body can burn them, as when someone with type 1 diabetes misses insulin while ill.
+  - **A day of vomiting** (`scenario=vomit`): A stomach bug: a day of vomiting, with only sips of water kept down afterwards.
+  - **Vomiting, then a saline drip** (`scenario=vomitsaline`): The same day of vomiting, then 3 litres of salt water into a vein over the next day.
+  - **Two days of breathing slowed** (`scenario=sedate`): Breathing is slowed by sedation for two days, then goes back to normal.
+  - **Breathing slowed in severe COPD** (`scenario=sedcopd`): The same slowed breathing in lungs already badly damaged, which were only just keeping the pH right to begin with.
+  - **Altitude with a weak oxygen response** (`scenario=althvr`): Four days at 4,000 m in someone whose oxygen sensors barely respond.
+- Calcium:
+  - **No parathyroids, after thyroid surgery** (`scenario=hypopara`): The parathyroid glands were removed with the thyroid, so there is no PTH.
+  - **Vitamin D deficiency** (`scenario=vitd`): Almost no vitamin D (10 nmol/L) after a dark winter indoors.
+  - **Primary hyperparathyroidism** (`scenario=phpt`): A parathyroid gland has grown into a lump that only switches off at a high calcium.
+  - **Low albumin** (`scenario=lowalb`): Kidneys leaking protein, or a scarred liver making too little, leave only half the usual albumin in the blood.
+  - **A cancer making PTHrP** (`scenario=hhm`): A lung cancer releases a look-alike of PTH that the parathyroids can't switch off.
+  - **Kidney disease and calcium** (`scenario=ckdca`): Kidneys working at a quarter of normal make little active vitamin D.
+
+### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A kidney stone and a high calcium (`scenario=phpt`)
+- Aching legs after a dark winter (`scenario=vitd`)
+- A low calcium on a swollen patient's blood test (`scenario=lowalb`)
+- A smoker with a cough, thirst and a high calcium (`scenario=hhm`)
+- An insulin dose and no breakfast (`scenario=nocounter`)
+- A boy who is always thirsty (`scenario=t1`)
+- Why a drink beats a drip (`scenario=noinc`)
+- Sugar for a low, and then? (`scenario=rule15`)
+- A run before breakfast with type 1 diabetes (`scenario=t1run`)
+- A kinked tube overnight (`scenario=pump`)
+- The drip without potassium (`scenario=dkanok`)
+- Dizzy every time he stands up (`scenario=autonomic`)
+- Shivering with a fever in a warm room (`scenario=fever`)
+- Thirsty all day after an operation (`scenario=cdi`)
+- Lithium, and a medicine that works like ADH (`scenario=ndidd`)
+- Ten litres a day, and the same test (`scenario=ppdd`)
+- A smoker's blood on an ordinary day (`scenario=copd`)
+- After a day of being sick (`scenario=vomit`)
+- A stomach bug with tired kidneys (`scenario=ckd`)
+- Two acids, one pH (`scenario=keto`)
+- Sleepy breathing in damaged lungs (`scenario=sedcopd`)
+- Weak after three days of being sick (`scenario=vomit`)
+
 ## Through the day
 
 ### Sleep

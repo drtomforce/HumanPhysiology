@@ -6,6 +6,62 @@ Page: https://drtomforce.github.io/HumanPhysiology/explore/shock.html · Data: h
 
 Text is given at four reading levels: Middle school, High school, College and PhD / MD. Words in braces, such as {mg}, are numbers the page's model fills in live. SI units throughout (blood pressure in mmHg).
 
+## On this page
+
+### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/shock.html#<id> (add ?view=full to unfold everything).
+
+- **Pump, pipes and volume** (#fail): Shock is a failure to deliver enough oxygen to the tissues.
+- **Choose a shock and treat it** (#model): The left figure is the circulation's balance.
+- **Raise the legs: would fluid help?** (#test): A passive leg raise is a fluid test that gives no fluid.
+- **The five kinds of shock compared** (#compare): Five kinds of shock at the same severity, untreated.
+- **Through the lens of every body system** (#systems): Shock is a whole-body event: each system both suffers from it and takes part in the response.
+
+### Parts you can open
+
+The pump (heart), The small arteries (resistance), The veins (the reservoir), The tissues (oxygen and leak), The blood itself (volume and haemoglobin).
+
+### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/shock.html?scenario=<id>.
+
+- Bleeding:
+  - **A road-traffic bleed (1.5 L)** (`scenario=bleed`): 1.5 L (30%) of blood lost in 15 minutes with no treatment for an hour: tachycardia, a cool periphery and a rising lactate, with a slow recovery from transcapillary refill.
+  - **A bleed on beta-blockers** (`scenario=betablock`): The same 1.5 L bleed with the baroreflex response cut to 10% (beta-blocker, old age): the pulse hardly rises and the pressure falls further.
+  - **A bleed that does not stop** (`scenario=slow-bleed`): A 1 L loss that goes on bleeding at about 5 mL/min: at 30 minutes the pressure is held by compensation, but by six hours 2.5 L is gone, the pressure is falling and the lactate is rising.
+  - **Bleeding until surgery, given saline** (`scenario=bleed-saline`): A bleed that goes on at 15 mL/min until surgery at 2 h, with 2 L of saline from 30 min: the pressure rises, so the wound bleeds faster, and the blood is diluted.
+  - **Bleeding until surgery, given blood** (`scenario=bleed-blood`): The same bleed until surgery at 2 h, with 4 units of red cells from 30 min: the pressure is held and the blood still carries oxygen.
+  - **A bleed given noradrenaline instead of blood** (`scenario=bleed-pressor`): A 2.5 L haemorrhage treated from 30 minutes with noradrenaline titrated to a mean pressure of 65 mmHg and nothing else: the target is met, but the output stays between 2 and 3 L/min and the lactate keeps climbing.
+- The heart:
+  - **A heart attack given a litre of saline** (`scenario=cardiogenic-saline`): A failing pump given a litre of saline at one hour: venous pressure rises further and the output does not improve.
+- Infection:
+  - **Sepsis treated with fluid and noradrenaline** (`scenario=sepsis-treated`): Septic shock given 1.5 L of crystalloid and noradrenaline at 0.1 µg/kg/min from an hour: the pressure is held, but the leak continues.
+  - **Pneumonia given antibiotics within the hour** (`scenario=sepsis-abx`): Septic shock from pneumonia, given fluid, noradrenaline and antibiotics at one hour: the infection's drive falls, the resistance recovers and the pressure stays up.
+  - **A leak from the bowel, antibiotics but no drain** (`scenario=sepsis-undrained`): Septic shock from a perforated bowel given the bundle and antibiotics at one hour, with no surgery: the infection's drive stalls and the pressure drifts down again.
+  - **Septic shock that needs more than noradrenaline** (`scenario=sepsis-refractory`): Severe septic shock on fluid and noradrenaline at 0.3 µg/kg/min, with vasopressin and hydrocortisone added at an hour.
+  - **Septic shock: noradrenaline to a target** (`scenario=sepsis-target`): Severe septic shock with 2 L of fluid and noradrenaline titrated to a mean pressure of 65 mmHg from an hour: the dose climbs to 1 µg/kg/min by six hours and the pressure still sags.
+- Blocked flow:
+  - **A stab wound to the chest (tamponade)** (`scenario=tamponade`): Blood collects in the pericardium after a stab wound: the heart is compressed, venous pressure rises, output and pressure fall, and lactate climbs with no treatment.
+  - **A clot in the lungs given a clot-dissolving drug** (`scenario=pe-lysis`): A massive pulmonary embolism: right heart strain, a low output and a low oxygen saturation.
+- Allergy:
+  - **A wasp sting in someone allergic** (`scenario=wasp`): Anaphylaxis at 70% severity with no treatment: resistance and filling fall at once, and haemoglobin rises as plasma leaves the blood.
+- Raise the legs:
+  - **Raise the legs after a bleed** (`scenario=legs-bleed`): A 1.5 L bleed tested with a passive leg raise at 30 minutes: the output rises by about a fifth, well over the 10% that marks a fluid responder.
+  - **Raise the legs after a heart attack** (`scenario=legs-pump`): Cardiogenic shock tested with a passive leg raise at 30 minutes: the venous pressure rises but the output rises by less than 10%, so the patient is not fluid responsive.
+
+### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A bleed hidden by a normal pulse (`scenario=betablock`)
+- Coping at half an hour (`scenario=slow-bleed`)
+- A pressure target met in a bleed (`scenario=bleed-pressor`)
+- A litre of fluid for a weak heart (`scenario=cardiogenic-saline`)
+- No blood lost, yet the haemoglobin is high (`scenario=wasp`)
+- Swollen neck veins and a healthy heart (`scenario=tamponade`)
+- Lift the legs before the drip (`scenario=legs-pump`)
+
 ## Through the day
 
 ### Sleep

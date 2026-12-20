@@ -7,25 +7,35 @@
 svg{display:block;width:100%} .l-label{font-size:15px}
 canvas{cursor:grab} canvas:active{cursor:grabbing}
 p{color:var(--muted)} #reading{font-variant-numeric:tabular-nums}
+#lab{position:relative}
+#tip[hidden]{display:none}
+#tip{position:fixed;pointer-events:none;z-index:5;max-width:min(295px,85vw);padding:.7rem;background:var(--ink);color:var(--surface);border-radius:10px;font-size:13px}
+#tip strong,#info strong{display:block}
+#info{display:block;min-height:6em;padding:.75rem;border-radius:10px;background:var(--bg);font-size:14px}
+#parts button{font-size:12px}
+#views,#layers,#parts{gap:.3rem}
+[data-part]{cursor:pointer}
 </style>
 <header><h1>Lungs · One breath</h1><a href="../index.html">3D lab</a></header>
-<p>Watch the lobes expand as air enters. Blue dots travel inward, grey dots outward. Compare how quickly the lungs empty at the same breathing rate.</p>
+<p>Drag or use the arrow keys to rotate. Hover for details or tap to keep them open. Blue dots travel inward, grey dots outward. Compare how quickly the lungs empty at the same breathing rate.</p>
 <form onsubmit="return false">
 <label>Airways <select id="condition"><option value="healthy">Healthy</option><option value="asthma">Obstructed · asthma</option></select></label>
 <button id="play">Pause</button><button id="in">End inspiration</button><button id="out">End expiration</button>
 <output id="reading" aria-live="off"></output>
 </form>
 <main>
-<section id="anatomy"><h2>Site · Front view</h2>
+<section id="anatomy"><h2>Reference · Front view</h2>
 <svg id="anatomyFig" data-export-name="Airways and lungs" viewBox="0 0 560 560" role="img" aria-label="The airways and lungs seen from the front, breathing"></svg>
 <div data-tools></div></section>
-<section id="lab"><header><h2>Lab · Five lobes</h2><output id="stats"></output></header>
+<section id="lab"><header><h2>Lab · Thorax in 3D</h2><output id="stats"></output></header>
 <canvas height="560" id="lungCanvas" tabindex="0" role="img" data-export-name="Lung lobes" aria-label="Lung lobes with airways visible through the surface. Drag or use arrow keys to rotate."></canvas>
-<div id="views"><button data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="180">Back</button>
-<button id="air" aria-pressed="true">Airways</button></div>
-<div><label>Highlight <select id="part"><option value="">All lobes</option><option value="rul">Right upper</option><option value="rml">Right middle</option><option value="rll">Right lower</option><option value="lul">Left upper</option><option value="lll">Left lower</option><option value="trachea">Trachea</option><option value="mainBronchi">Main bronchi</option><option value="bronchi">Lobar bronchi</option></select></label> Drag or use arrow keys to turn.</div>
+<div id="views"><button data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="90">Right</button><button data-angle="180">Back</button><button data-angle="0" data-pitch="-68">Below</button><button data-layer="spin">Spin</button></div>
+<div id="layers"><button data-layer="glass">See through</button><button data-layer="air">Airways</button><button data-layer="vessels">Blood vessels</button><button data-layer="ribs">Ribs</button><button data-layer="labels">Labels</button></div>
+<div id="info" aria-live="polite"></div>
+<div id="parts" aria-label="Explore anatomy"></div>
+<div id="tip" role="tooltip" hidden></div>
 </section></main>
-<p>Volume is measured above resting equilibrium (FRC). The airways are drawn through the lobes to show flow. Motion and airway widths are schematic.</p>
-<script src="../shared/r3d.js"></script><script src="state.js"></script>
+<p>Volume is measured above resting equilibrium (FRC). Turn off See through to examine the lung surface. Motion and airway widths are schematic.</p>
+<script src="../shared/r3d.js"></script><script src="parts.js"></script><script src="state.js"></script>
 <script src="reference.js"></script><script src="model.js"></script><script src="compare.js"></script>
 </html>

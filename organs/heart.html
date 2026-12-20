@@ -6651,6 +6651,13 @@ const Cor3D = (() => {
   VIEWS.forEach(([id, label, f]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label; b.onclick = () => turnTo(f()); viewHost.appendChild(b); });
   const toggle = (label, key, after) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", String(cam[key])); b.onclick = () => { cam[key] = !cam[key]; b.setAttribute("aria-pressed", String(cam[key])); if (after) after(); }; viewHost.appendChild(b); return b; };
   spinBtn = toggle("Spin", "spin");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const respectMotion = () => {
+    spinBtn.disabled = motion.matches || O.reducedMotion;
+    if (spinBtn.disabled) { cam.spin = false; syncSpin(); }
+  };
+  motion.addEventListener("change", respectMotion);
+  respectMotion();
   toggle("Far side", "ghost"); toggle("Labels", "labels");
   buildVessels(Heart.S.dom);
   return { get low(){return shape.low;}, get faceCount(){return shape.count;}, node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };

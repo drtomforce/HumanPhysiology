@@ -369,7 +369,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
-| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the blood pressure loop | 1,256 of 2,539 | 2026-12-19 | #157 |
+| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the water and salt loop | 1,358 of 2,539 | 2026-12-20 | #157, #158 |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked, in the ledger since 2026-12-17 | 896 | | |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |

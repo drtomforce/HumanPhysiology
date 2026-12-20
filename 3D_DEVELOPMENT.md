@@ -107,6 +107,10 @@ The heart and first lung model are live.
 
 **Awaiting owner review.** Compare solid and see-through views in the lung lab. Check rotation, the moving diaphragm, airways, blood vessels, ribs and the 17 anatomy descriptions on hover or tap. Stop here until the owner promotes this revision or requests changes.
 
+Review the pulmonary trunk and four vein connections from the front and back at both breath endpoints. Use Below to inspect the continuous diaphragm.
+
+Fact: The pulmonary trunk leaves the right ventricle. Typically four pulmonary veins enter the left atrium. The diaphragm is a continuous muscle-tendon sheet with two domes that descend and flatten during inspiration.
+
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
 ## Blueprint for the other organs

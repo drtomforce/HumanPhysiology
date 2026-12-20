@@ -23,7 +23,7 @@ function lungModel(node,Lung) {
         const notch=side>0 ? .19*medial*Math.exp(-((t-.72)**2)/.027)*(1+z) : 0;
         const edge=.43+.23*t;
         xyz.push(side*edge+.57*radius*x+notch,
-          1.04-2.25*t+(.12*medial-.055*x*x)*t*t, .68*radius*z);
+          1.04-2.22*t+(.10*medial-.035*x*x)*t*t, .68*radius*z);
         if(i===3*bands) continue;
         const k=i*n+j, b=i*n+(j+1)%n;
         faces.push([k,b,b+n,k+n]);
@@ -58,25 +58,49 @@ function lungModel(node,Lung) {
   }
   recolor();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",recolor);
-  function sphere(id,color,c,r) {
-    const m=scene.sphere(id,c,r,id==="carina"?3:low?5:6,id==="carina"?6:low?9:12);
+  function sphere(id,color,c,r,rows,cols) {
+    const m=scene.sphere(id,c,r,rows??(id==="carina"?3:low?5:6),cols??(id==="carina"?6:low?9:12));
     m.color=color;
     m.sign.fill(1);
     m.rest=new Float32Array(m.hp.length);
     m.dirs.forEach((v,i)=>m.rest.set(R3D.v3.add(c,v),3*i));
     return m;
   }
-  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32]);
+  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?7:10,low?10:14);
   for(let i=0;i<heart.n;i++){
     const y=heart.rest[3*i+1]+.58;
     heart.rest[3*i]=.1+(heart.rest[3*i]-.1)*(1+.52*y)-.42*y;
   }
+  // Posterior left atrial contour receives two veins from each lung.
+  sphere("heart","myo",[.035,-.37,-.012],[.237,.176,.164],low?4:6,low?8:10);
+
+  // One continuous oval sheet with a shallow central saddle. Both surfaces
+  // follow the same profile so the underside stays joined as the domes flatten.
+  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?8:10,low?16:24);
+  const relief=new Float32Array(diaphragm.n);
+  for(let i=0;i<diaphragm.n;i++) {
+    const [x,y,z]=diaphragm.dirs[i];
+    const lateral=1-Math.exp(-10*x*x);
+    relief[i]=Math.abs(y)*(.137+.172*lateral-.028*x);
+    diaphragm.rest[3*i]=1.34*x;
+    diaphragm.rest[3*i+1]=-1.392+relief[i]+.032*Math.tanh(7*y);
+    diaphragm.rest[3*i+2]=.785*z*(1+.16*x*x);
+  }
   const fork=[0,.41,-.04];
-  function pipe(id,color,r,points) {
+  function pipe(id,color,r,points,anchored=false) {
     const airway=color==="airway";
     const m=scene.tube(id,[0,0,0],points,r,color,1,low?5:6,
       {caps:false,rf:t=>1-.18*t});
     m.color=color;
+    // Anchor each cardiac ostium while the distal tree follows its lung.
+    if(anchored) {
+      m.follow=new Float32Array(m.n);
+      for(let i=0;i<m.n;i++) {
+        const c=m.rings[i].c;
+        const t=id==="pulmonaryVeins" ? (Math.abs(c[0])-.16)/.27 : (c[1]+.28)/.29;
+        m.follow[i]=clamp(t);
+      }
+    }
     m.layer=airway?"air":"vessels";
     m.sign.fill(1);
     (airway?airways:vessels).push(m);
@@ -88,12 +112,20 @@ function lungModel(node,Lung) {
   pipe("trachea","airway",.067,[[0,1.42,-.07],[0,.91,-.06],fork]);
   const carina=sphere("carina","airway-line",fork,[.067,.057,.063]);
   carina.layer="air";
+  // A single trunk leaves the anterior right ventricle, curves back and
+  // bifurcates below the carina. Each branch begins inside the trunk.
+  const split=[.075,.035,.09];
+  pipe("pulmonaryArteries","blood-co2",.083,[
+    [-.075,-.415,.26],[-.075,-.39,.327],[-.07,-.365,.402],[-.062,-.325,.45],[-.055,-.286,.459],[-.042,-.244,.455],
+    [.006,-.158,.408],[.055,-.074,.322],[.074,-.005,.202],split
+  ],true);
   for(const s of [-1,1]) {
     const root=[s*(s<0 ? .29 : .4),s<0?.04:.09,-.07];
     pipe("mainBronchi","airway",s<0 ? .056 : .048,[fork,root]);
     const targets=[[.56,.44,.17],[.73,-.76,-.29],[.52,-.39,.34]];
-    const artery=[s*.36,-.04,.054];
-    pipe("pulmonaryArteries","blood-co2",.041,[[.04,-.35,.27],[.02,-.04,.18],artery]);
+    const artery=[s*.36,s<0?-.04:.028,.054];
+    pipe("pulmonaryArteries","blood-co2",.055,[split,
+      [s<0?-.073:.18,.053,.085],[s<0?-.22:.275,artery[1]+.026,.066],artery]);
     for(const [x,y,z] of targets) {
       const end=[s*x,y,z];
       const bend=[s*(x-.13),lerp(root[1],y,.52),z*.7];
@@ -108,14 +140,15 @@ function lungModel(node,Lung) {
         pipe("bronchioles","airway",.015,[end,tip]);
       }
     }
-    for(const y of [.23,-.83]) {
-      pipe("pulmonaryVeins","blood-o2",.033,[[.03,-.39,.02],[s*.41,-.28,-.04],[s*.68,y*.65-.10,.01],[s*.85,y,.11]]);
-    }
-    // Shallow paired domes descend and flatten with inspiration.
-    const dome=sphere("diaphragm","diaphragm",[s*.61,-1.34,0],[.71,.19,.76]);
-    for(let i=0;i<dome.n;i++) {
-      const y=dome.rest[3*i+1]+1.34;
-      dome.rest[3*i+1]=-1.34+Math.abs(y)*.85+(y<0?-.045:0);
+    for(const upper of [true,false]) {
+      const y=upper ? .23:-.83;
+      pipe("pulmonaryVeins","blood-o2",.041,[
+        [.035+s*.114,upper?-.319:-.425,-.06],
+        [.035+s*.205,upper?-.284:-.447,-.118],
+        [s*.32,upper?-.236:-.475,-.118],
+        [s*.435,upper?-.163:-.528,-.073],
+        [s*.68,y*.65-.10,.01],[s*.85,y,.11]
+      ],true);
     }
     // Curved ribs sampled from posterior to anterior, split for occlusion.
     for(let row=0;row<7;row++) {
@@ -154,12 +187,20 @@ function lungModel(node,Lung) {
     }
     for(let i=0;i<p.length;i+=3) {
       if(r) {p[i]=r[i]; p[i+1]=r[i+1]; p[i+2]=r[i+2];}
-      if(m===heart) continue;
+      if(m.part==="heart") continue;
+      if(m.follow) {
+        const weight=m.follow[i/3];
+        p[i]*=1+weight*(scale-1);
+        p[i+1]+=(p[i+1]-1.04)*weight*(length-1);
+        p[i+2]*=1+weight*(scale-1);
+        continue;
+      }
       p[i]*=scale;
       p[i+2]*=scale;
-      if(m.segments) p[i+1]+=.08*Lung.S.V;
+      if(m===diaphragm) {
+        p[i+1]-=.028*Lung.S.V+relief[i/3]*.56*Lung.S.V;
+      } else if(m.segments) p[i+1]+=.08*Lung.S.V;
       else p[i+1]=1.04+(p[i+1]-1.04)*length;
-      if(m.part==="diaphragm") p[i+1]-=(r[i+1]+1.34)*Lung.S.V*.34;
     }
     scene.xform(p,m.cp,m.sp,p.length/3,false);
   }
@@ -215,6 +256,12 @@ function lungModel(node,Lung) {
       dot.x=dotScreen[0]; dot.y=dotScreen[1]; dot.z=dotCamera[2]+m.r*1.1;
       items.push(dot);
     }
+    // In see-through mode put the rim behind the exposed anatomy. Otherwise
+    // use its actual depth, including when looking up at the diaphragm.
+    for(const edge of outlines) if(rim(edge)) {
+      edge.z=cam.glass ? -3 : (edge.depth[edge.za]+edge.depth[edge.zb])*.5+.01;
+      items.push(edge);
+    }
     items.sort((a,b)=>a.z-b.z);
     ctx.lineJoin=ctx.lineCap="round";
     const active=hover||selected;
@@ -248,8 +295,15 @@ function lungModel(node,Lung) {
       }
       ctx.globalAlpha=1;
     }
+    if(cam.glass) drawFissures(active);
     for(const it of items) {
-      if(it.t===1) {
+      if(it.t===3) {
+        ctx.strokeStyle=palette[active==="pleura"?"sel":"pleura"];
+        ctx.lineWidth=active==="pleura"?5:2.5;
+        ctx.beginPath();
+        ctx.moveTo(it.p[it.a],it.p[it.a+1]);ctx.lineTo(it.p[it.b],it.p[it.b+1]);
+        ctx.stroke();
+      } else if(it.t===1) {
         ctx.fillStyle=palette[Lung.S.flow>0?"air":"air-used"];
         ctx.beginPath(); ctx.arc(it.x,it.y,unit*Math.min(.019,it.m.r*.53),0,Math.PI*2); ctx.fill();
       } else if(it.t===2) {
@@ -272,6 +326,10 @@ function lungModel(node,Lung) {
         ctx.globalAlpha=1;
       }
     }
+    if(!cam.glass) drawFissures(active);
+    annotate(w,h,active);
+  }
+  function drawFissures(active) {
     ctx.strokeStyle=palette[active==="fissures"?"sel":"lung-line"];
     ctx.lineWidth=active==="fissures"?3:1.35;
     ctx.beginPath();
@@ -280,7 +338,6 @@ function lungModel(node,Lung) {
       ctx.moveTo(p[a],p[a+1]);ctx.lineTo(p[b],p[b+1]);
     }
     ctx.stroke();
-    annotate(w,h,active);
   }
   const dotPoint=new Float32Array(3),dotScreen=new Float32Array(2),dotCamera=new Float32Array(3);
   // Edges between a front and a back face trace the pleural contour.
@@ -289,7 +346,7 @@ function lungModel(node,Lung) {
     const edges=new Map();
     for(const it of m.drawItems) for(let j=0;j<4;j++) {
       const a=it.f[j],b=it.f[(j+1)%4],key=Math.min(a,b)*m.n+Math.max(a,b);
-      if(edges.has(key) && a!==m.n-1 && b!==m.n-1) outlines.push({a:a*2,b:b*2,p:m.sp,left:edges.get(key),right:it,side:m.side});
+      if(edges.has(key) && a!==m.n-1 && b!==m.n-1) outlines.push({t:3,z:0,depth:m.cp,za:a*3+2,zb:b*3+2,a:a*2,b:b*2,p:m.sp,left:edges.get(key),right:it,side:m.side});
       else edges.set(key,it);
     }
   }
@@ -309,13 +366,6 @@ function lungModel(node,Lung) {
   const lobeHeight={rul:.59,lul:.51,rml:-.40,rll:-.99,lll:-.94};
   const columns=[[],[]];
   function annotate(w,h,active) {
-    ctx.strokeStyle=palette[active==="pleura"?"sel":"pleura"];
-    ctx.lineWidth=active==="pleura"?5:2.5;
-    ctx.beginPath();
-    for(const e of outlines) if(rim(e)) {
-      ctx.moveTo(e.p[e.a],e.p[e.a+1]);ctx.lineTo(e.p[e.b],e.p[e.b+1]);
-    }
-    ctx.stroke();
     columns[0].length=columns[1].length=0;
     for(const l of labels) {
       l.shown=false;
@@ -372,17 +422,25 @@ function lungModel(node,Lung) {
   }
   function pick(x,y) {
     for(const l of labels) if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<10) return l.id;
-    for(const e of outlines) if(rim(e) && distance(x,y,e.p,e.a,e.b)<3) return "pleura";
+
     let fallback="";
     for(let i=items.length-1;i>=0;i--) {
       const it=items[i];
       if(it.t===1) continue;
+      if(it.t===3) {
+        if(distance(x,y,it.p,it.a,it.b)<3) return "pleura";
+        continue;
+      }
       if(it.t===2) {
         if(distance(x,y,it.rib.sp,it.i*2,it.i*2+2)<unit*.021) return "ribs";
         continue;
       }
       const p=it.m.sp,f=it.f;
-      if(it.seam && it.m.side*Math.sin(cam.yaw*Math.PI/180)<.48 && distance(x,y,p,2*f[0],2*f[1])<3) return "fissures";
+      if(it.seam && it.m.side*Math.sin(cam.yaw*Math.PI/180)<.48 && distance(x,y,p,2*f[0],2*f[1])<3) {
+        if(!cam.glass) return "fissures";
+        fallback="fissures";
+        continue;
+      }
       let inside=false;
       for(let j=0,k=f.length-1;j<f.length;k=j++) {
         const a=2*f[j],b=2*f[k];

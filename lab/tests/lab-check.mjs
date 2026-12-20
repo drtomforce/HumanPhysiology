@@ -1,3 +1,4 @@
+import { checkLungs } from "./lungs.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -149,6 +150,7 @@ try {
   }, yaw);
   await page.locator("#lab").screenshot({path:join(dir,"phone-dark.png")});
   assert.deepEqual(errors, []);
+  await checkLungs(browser,"http://127.0.0.1:"+server.address().port,dir);
 } finally {
   await browser.close();
   server.close();

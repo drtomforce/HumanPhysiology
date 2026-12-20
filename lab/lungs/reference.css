@@ -1,0 +1,39 @@
+:root{
+  --lung:#efb3ad; --lung-2:#e39a94; --lung-line:#b8625b; --airway:#f7ecdc; --airway-line:#b9a586;
+  --pleura:#cfe3ea; --diaphragm:#c46a5e; --dia-line:#8e4239; --rib:#e9dfcf; --rib-line:#bfae92;
+  --blood-o2:#d9464f; --blood-co2:#6f72bf; --air:#3f8fe0; --air-used:#98a0ae;
+  --muscle:#c46a5e; --cartilage:#dfe7ef; --mucus:#d9cf7a; --cilia:#7a6b5a; --goblet:#f3f0e6;
+  --nerve-c:#d9a21b; --chemo:#8a5cc4; --consol:#a8805e; --clot:#3b2321;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --paper:#fbefee; --paper-line:#efc9c6; --paper-bold:#e3a9a5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --lung:#8a4f4a; --lung-2:#7a433f; --lung-line:#d48f87; --airway:#d9ccb6; --airway-line:#8f7d62;
+    --pleura:#2f454d; --diaphragm:#9c4c43; --dia-line:#d07a6e; --rib:#5a5145; --rib-line:#7d705c;
+    --blood-o2:#e0606a; --blood-co2:#8090e0; --air:#5ea6f0; --air-used:#a8aebb;
+    --muscle:#9c4c43; --cartilage:#4a5560; --mucus:#a39a4a; --cilia:#c9b9a3; --goblet:#3a3630;
+    --nerve-c:#e8bc45; --chemo:#a98ae0; --consol:#7d6046; --clot:#f0d8d5;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --paper:#201a18; --paper-line:#3a2b29; --paper-bold:#57403c;
+  }
+}
+.l-lobe{ stroke:var(--lung-line); stroke-width:1; }
+.l-out{ fill:none; stroke:var(--lung-line); stroke-width:2; }
+.l-pleura{ fill:none; stroke:var(--pleura); stroke-width:14; stroke-linejoin:round; }
+.l-fissure{ fill:none; stroke:var(--lung-line); stroke-width:2; stroke-dasharray:6 4; }
+.l-air{ fill:none; stroke:var(--airway-line); stroke-linecap:round; }
+.l-air-in{ fill:none; stroke:var(--airway); stroke-linecap:round; }
+.l-ring{ stroke:var(--airway-line); stroke-width:1.5; opacity:.7; }
+.l-dia{ fill:none; stroke:var(--diaphragm); stroke-width:12; stroke-linecap:round; }
+.l-rib{ fill:none; stroke:var(--rib); stroke-width:8; stroke-linecap:round; opacity:.5; }
+.l-rib-line{ fill:none; stroke:var(--rib-line); stroke-width:1; opacity:.6; }
+.v-o2{ fill:none; stroke:var(--blood-o2); stroke-linecap:round; }
+.v-co2{ fill:none; stroke:var(--blood-co2); stroke-linecap:round; }
+.l-heart{ fill:var(--lung-line); opacity:.22; }
+.l-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.l-label.in{ fill:var(--ink); font-weight:600; }
+.hide-labels .l-label{ display:none; }
+.hide-vessels .l-vessels{ display:none; }
+.hide-ribs .l-ribs{ display:none; }
+.hide-air .l-airdots{ display:none; }

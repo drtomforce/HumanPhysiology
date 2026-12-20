@@ -103,6 +103,10 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 Compare the existing anatomy diagram with a five-lobe model driven by the same breath. Verify healthy and obstructed breathing at end inspiration and end expiration, including the phone layout, selection, reduced motion and both frame budgets. Stop for owner review before promotion.
 
+Blocked: The combined lab check stops in the heart benchmark. It switched from 2,218 to 791 faces during desktop timing. A separate full-detail run measured 3.80 ms on desktop but 16.23 ms at 4× slowdown (limit 12 ms). Rerun both checks before merging the lung comparison.
+
+Fact: At the same breathing rate, increased expiratory resistance can delay emptying and leave more air above the resting equilibrium volume.
+
 ## Blueprint for the other organs
 
 After heart promotion, open one organ queue at a time. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.

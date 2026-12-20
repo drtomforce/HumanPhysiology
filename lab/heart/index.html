@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coronary circulation · 3D lab</title><link rel="stylesheet" href="../shared/style.css">
+<a href="../index.html">3D physiology lab</a>
+<h1>Coronary circulation</h1>
+Both hearts use the original site model and the same simulated beat. Drag or use arrow keys to turn each heart.
+<form>
+<label>Rate <input id="rate" type="range" min="40" max="160" value="72"> <output id="bpm"></output></label>
+<label>Blocked segment <select id="segment"><option value="">None</option></select></label>
+<label>Stenosis <input id="sten" type="range" value="100"> <output id="percent"></output></label>
+<label>Dominance <select id="dom"><option value="right">Right</option><option value="co">Co-dominant</option><option value="left">Left</option></select></label>
+<button type="button" id="pause">Pause beat</button>
+</form>
+<main>
+<section id="lab">
+<header><h2>Lab</h2><output></output></header>
+        <canvas id="corCanvas" data-export-name="3D heart and coronary arteries" class="cor3d" height="560" tabindex="0" role="img" aria-label="A beating 3D heart with its coronary arteries and veins. Drag or use the arrow keys to turn it; the buttons below pick each vessel."></canvas>
+<div id="corViews"></div><div id="corParts" aria-label="Vessels on the model"></div>
+</section>
+</main>
+<p>White dots show blood flow. Block the proximal LAD to see the affected wall darken and bulge as the heart contracts. Partial narrowing is illustrative.</p>
+<script src="../shared/stubs.js"></script>
+<script src="baseline.js"></script>
+<script src="compare.js"></script>
+</html>

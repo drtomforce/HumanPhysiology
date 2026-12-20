@@ -74,7 +74,14 @@ When the owner moves a lab model into the page, it should be a swap, not a rewri
 
 ## Budgets
 
-Measured by `lab-check`:
+Apply these frame-time rules when deciding whether a run passes under rule 8. Functional checks and the quick suite must pass at every stage.
+
+- **Lab setup.** Measure and record the unchanged site model at both speeds. Exceeding a frame-time target is informational. The initial Chromium run measured 3.82 ms/frame on desktop and 18.71 ms/frame at 4× slowdown.
+- **Renderer extraction.** Require matching fixed-view screenshots and no significant slowdown at either speed. Compare repeated, warmed-up runs of both models on the same machine with identical views and quality. Block a repeatable slowdown beyond normal run-to-run variation.
+- **Performance optimisation and all later work.** Enforce both absolute frame-time limits on the lab model. Keep the unchanged site model as a reference only. Complete optimisation before starting visual changes.
+
+### Renderer budgets
+
 - ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
 - ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
@@ -85,22 +92,21 @@ Measured by `lab-check`:
 `node lab/tests/lab-check.mjs` must, for every lab page:
 - load it with no console errors;
 - check the canvas isn't blank and the API above is present;
-- measure the frame time at both speeds against the budget;
+- measure frame time at both speeds and apply the acceptance criteria for the current stage;
 - save screenshots of fixed views (front, left, back; end-diastole and end-systole; healthy and with the LAD blocked) for the baseline and the lab model, side by side, in a folder it prints (outside the repo).
 
-The first queue item builds this check. Until it exists, the run that builds it runs `node tests/run-all.mjs --quick` only.
+Run both checks in rule 8 before merging, including on the setup run.
 
 ## Queue: the heart
 
 Take the items in order.
 
-1. **Set up `lab/`**: `index.html`, `shared/stubs.js` with a beating `Heart.S` (a simple elastance curve at a chosen rate) and controls for rate, blocked segment, stenosis and dominance, the baseline `Cor3D` copied unchanged and running standalone in `lab/heart/index.html`, and `lab/tests/lab-check.mjs`.
 2. **Extract the renderer** from the baseline into `lab/shared/r3d.js`, so the lab model uses it with no visible change (its screenshots match the baseline's).
-3. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
-4. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.
-5. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.
-6. **Performance**: quality tiers, cached geometry, profiling with the CPU slowed 4×, and a check at a phone's size.
-7. **Ready for review**: list the differences from the baseline at the top of `lab/heart/index.html`, and stop. Nightly runs don't promote. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
+3. **Performance**. Profile at both CPU speeds, cache geometry, reduce per-frame allocations and adapt mesh resolution on small or slow screens. Test at phone size and meet both frame-time limits.
+4. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
+5. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.
+6. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.
+7. **Ready for review**. Verify all functional checks, visual comparisons and budgets. List the differences from the baseline at the top of `lab/heart/index.html`, and stop. Nightly runs don't promote. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
 
 ## Blueprint for the other organs
 

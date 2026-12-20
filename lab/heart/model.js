@@ -148,19 +148,42 @@ const Cor3D = (() => {
     const aoStart = v3.add(h2w(AO_ROOT), [0, -.05, 0]), ptStart = v3.add(h2w(PT_ROOT), [0, -.05, 0]), raW = h2w(RA_C);
     /* the aorta: a root bulging with the sinuses of Valsalva, the ascending aorta, the arch passing over the right
        pulmonary artery, and the descending aorta running down behind the left atrium */
-    const ao = tube("aorta", aoStart, [[0, 0, 0], [-.03, .35, .02], [-.08, .8, 0], [-.04, 1.28, -.12], [.12, 1.66, -.42], [.38, 1.74, -.78], [.56, 1.5, -1.1], [.64, 1, -1.26], [.66, .3, -1.34], [.64, -.45, -1.36], [.6, -1.05, -1.36]], .29, "o2", 5, 16,
-      { rf: t => 1 + .17 * gauss(t, .035, .025) - .04 * smooth(.5, 1, t) });
-    /* the three arch branches: brachiocephalic trunk, left common carotid, left subclavian */
-    [[.36, [-.1, .55, .06], .12], [.43, [.02, .55, 0], .085], [.5, [.1, .52, -.04], .095]].forEach(([t, d, r]) => {
-      const c = ao.pts[Math.round(t * (ao.pts.length - 1))];
-      tube("aorta", v3.add(c, [0, .1, 0]), [[0, 0, 0], v3.mul(d, .5), d], r, "o2", 3, 10, { rf: flare(1.3, .3) });
+    const ao = tube("aorta", aoStart, [
+      [0,0,0], [-.055,.36,.025], [-.1,.82,.01], [-.06,1.28,-.1],
+      [.11,1.62,-.39], [.38,1.71,-.76], [.57,1.48,-1.09],
+      [.64,1,-1.26], [.65,.32,-1.33], [.59,-.34,-1.4], [.5,-.87,-1.52]
+    ], .29, "o2", 4, 18, {
+      rf: t => 1 + .16*gauss(t,.04,.034) - .17*smooth(.17,.85,t)
     });
-    const ptEnd = [.26, .9, -.5];
-    tube("pulmonaryTrunk", ptStart, [[0, 0, 0], [.07, .4, -.04], [.18, .74, -.24], ptEnd], .27, "co2", 4, 14, { rf: t => 1 + .1 * gauss(t, .04, .04) });
-    tube("pulmonaryTrunk", v3.add(ptStart, ptEnd), [[0, 0, 0], [.32, .02, -.22], [.66, -.06, -.36]], .17, "co2", 3, 12);
-    tube("pulmonaryTrunk", v3.add(ptStart, ptEnd), [[0, 0, 0], [-.36, -.08, -.3], [-.95, -.16, -.36]], .17, "co2", 3, 12);
-    tube("svc", v3.add(raW, [.02, .18, -.06]), [[0, 0, 0], [-.03, .7, -.04], [-.06, 1.42, -.06]], .21, "co2", 3, 12, { rf: flare(1.3) });
-    tube("ivc", v3.add(raW, [0, -.16, -.14]), [[0, 0, 0], [.02, -.57, -.12], [.04, -1.07, -.2]], .23, "co2", 3, 12, { rf: flare(1.3) });
+    // Sample the arch continuously so branch origins stay put at both resolutions.
+    const branches = [
+      [.356, [-.055,.31,.05], [-.22,.65,.29], .119],
+      [.434, [.005,.34,.03], [.035,.71,.24], .083],
+      [.515, [.09,.3,-.03], [.25,.58,-.07], .098]
+    ];
+    for (const [t, bend, tip, radius] of branches) {
+      const u=t*(ao.pts.length-1), i=Math.floor(u);
+      const origin=ao.pts[i].map((x,k)=>lerp(x,ao.pts[i+1][k],u-i));
+      tube("aorta",origin,[[0,0,0],bend,tip],radius,"o2",3,12,
+        {rf:t=>1.36-.42*smooth(.18,.75,t)});
+    }
+
+    // Bury the taper in the fork. Only the two distal ends expose a lumen.
+    const fork=[.28,.94,-.59];
+    tube("pulmonaryTrunk",ptStart,[
+      [0,0,0],[.045,.33,-.02],[.13,.64,-.15],[.23,.86,-.37],fork
+    ],.266,"co2",5,18,{caps:false,rf:t=>1+.1*gauss(t,.06,.055)-.32*smooth(.59,1,t)});
+    tube("pulmonaryTrunk",v3.add(ptStart,fork),[
+      [-1.17,-.16,-.6],[-.81,-.085,-.55],[-.4,-.01,-.4],
+      [-.17,.01,-.16],[0,0,0],[.23,.025,-.08],[.51,.055,-.23],[.70,.115,-.25]
+    ],.167,"co2",3,15,{rf:t=>.94+.39*gauss(t,.56,.14)});
+
+    tube("svc",v3.add(raW,[.02,.18,-.06]),[
+      [0,0,0],[-.055,.49,-.05],[-.1,1,-.04],[-.14,1.45,.11]
+    ],.21,"co2",3,14,{rf:t=>1.26-.36*smooth(0,.78,t)});
+    tube("ivc",v3.add(raW,[0,-.16,-.14]),[
+      [0,0,0],[.015,-.55,-.14],[.1,-.99,-.29]
+    ],.23,"co2",3,14,{rf:t=>1.22-.3*smooth(0,.84,t)});
 
     /* ---------- per-frame geometry ---------- */
     function buildVent(){
@@ -208,7 +231,7 @@ const Cor3D = (() => {
       /* contact shadow: atria and great vessels darken just above the atrioventricular groove */
       if (m.kind !== "vent"){
         m.ao = new Float32Array(m.faces.length);
-        m.faces.forEach((f, i) => { const c = centroid(m.hp, f), yh = m.kind === "tube" ? w2h(c)[1] : c[1]; m.ao[i] = .74 + .26 * smooth(-.05, .32, yh); });
+        m.faces.forEach((f, i) => { const c = centroid(m.hp, f), yh = m.kind === "tube" ? w2h(c)[1] : c[1]; m.ao[i] = m.kind === "tube" ? .86 + .14*smooth(-.4,.65,yh) : .74 + .26*smooth(-.05,.32,yh); });
       }
     }
     return { CEN, buildVent, buildSpheres, buildTubes, low,
@@ -337,7 +360,7 @@ const Cor3D = (() => {
       if (v > .01) base = cmix(base, col.isch, v * (.78 + .06 * at.noise));
       if (at.fat > .05) base = cmix(base, col.fat, at.fat * .54);
     } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(col.atrium, col.myo, .3) : col.atrium;
-    else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .38);
+    else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .29);
     return base;
   }
   // Schematic short axis. Conserve wall volume as the long axis shortens.
@@ -500,7 +523,7 @@ const Cor3D = (() => {
       add(v.label,v.sp[i*2],v.sp[i*2+1]);
     }
     // Anchor each callout to a visible part of the great vessel.
-    const GREAT = [["aorta", "Aorta", [.2, .26, .16, .34, .42, .6, .7, .8]], ["pulmonaryTrunk", "Pulmonary trunk", [.7, .5, .85, .3]]];
+    const GREAT = [["aorta", "Aorta", [.26, .34, .42, .6, .7, .8, .2, .16]], ["pulmonaryTrunk", "Pulmonary trunk", [.7, .5, .85, .3]]];
     for (const [part, name, ts] of GREAT){
       const m = meshes.find(x => x.kind === "tube" && x.part === part && x.r > .2), nr = m.rings.length / m.pts.length;
       for (const t of ts){
@@ -510,7 +533,7 @@ const Cor3D = (() => {
         x /= nr; y /= nr; z /= nr;
         const on = dx => { const top = topFace(x + dx, y, true); return top && top.m === m && Math.abs(top.z - z) < m.r * 1.6; }, d = 5;
         if (!on(0) || !on(-d) || !on(d)) continue;
-        add(name,x,y); break;
+        add(compact && part==="pulmonaryTrunk" ? "Pulm. trunk" : name,x,y); break;
       }
     }
     // Keep callouts ordered by their attachment points during rotation.

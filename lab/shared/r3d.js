@@ -149,7 +149,7 @@ function scene(cam, localToWorld, DC = 7) {
         if (!item.visible) continue;
         items.push(item);
         const base=material(m,i,col);
-        if(i>=end) { item.rim=rgbs(base,1.08); item.col=rgbs(base,.36); continue; }
+        if(i>=end) { item.rim=base; continue; }
         const f=item.f, S=m.sp;
         const gain=boost*(m.ao ? m.ao[i] : 1);
         const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
@@ -182,6 +182,27 @@ function scene(cam, localToWorld, DC = 7) {
     return items;
   }
 
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
   // Custom strokes and opaque polygons share the same depth order.
   function paint(ctx, items, drawChunk, col, selPart) {
     items.sort((a, b) => a.z - b.z);
@@ -190,9 +211,10 @@ function scene(cam, localToWorld, DC = 7) {
     for (const it of items){
       if (it.t === 0){
         const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
         ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
         for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
-        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.rim || it.col; ctx.lineWidth = it.rim ? 2 : .9; ctx.stroke();
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
       } else drawChunk(ctx, it, col, selPart);
     }
   }

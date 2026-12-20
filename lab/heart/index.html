@@ -4,7 +4,12 @@
 <title>Coronary circulation · 3D lab</title><link rel="stylesheet" href="../shared/style.css">
 <a href="../index.html">3D physiology lab</a>
 <h1>Coronary circulation</h1>
-The lab uses the shared renderer. Both hearts follow the same simulated beat. Drag or use arrow keys to turn each heart.
+<details open><summary>What changed in the lab heart</summary>
+<ul>
+<li>The shared renderer adjusts detail on small or slow displays. Softer highlights and shaded grooves help distinguish the vessels from the heart wall.</li>
+<li>Compare the rounded atria, tapered auricles and vessel openings. The arteries turn with the contracting ventricle.</li>
+<li>The lab adds a wall cross-section, a late atrial squeeze and changes in artery brightness with flow.</li>
+</ul></details> Both hearts follow the same simulated beat. Drag or use arrow keys to turn each heart.
 <form>
 <label>Rate <input id="rate" type="range" min="40" max="160" value="72"> <output id="bpm"></output></label>
 <label>Blocked segment <select id="segment"><option value="">None</option></select></label>
@@ -19,6 +24,7 @@ The lab uses the shared renderer. Both hearts follow the same simulated beat. Dr
 <div id="corViews"></div><div id="corParts" aria-label="Vessels on the model"></div>
 </section>
 </main>
+<p>In the lab, the ring shows a schematic slice through the left ventricle (LV). Its wall thickens as the chamber empties. Watch the atria give a final push before the next squeeze. Brighter arteries and faster dots show greater flow as the left ventricle relaxes.</p>
 <p>White dots show blood flow. Block the proximal LAD to see the affected wall darken and bulge as the heart contracts. Partial narrowing is illustrative.</p>
 <script src="../shared/r3d.js"></script>
 <script src="../shared/stubs.js"></script>

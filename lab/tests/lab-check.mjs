@@ -13,7 +13,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
 // Switch to "performance" when optimisation starts, before changing geometry.
-const stage = "extraction";
+const stage = "performance";
 const median = values => [...values].sort((a,b) => a-b)[Math.floor(values.length/2)];
 const dir = mkdtempSync(join(tmpdir(), "heart-lab-"));
 console.log("Screenshots:", dir);
@@ -75,6 +75,9 @@ try {
       }
     }
   }
+  const full = await page.evaluate(() => __cor3d.faceCount);
+  assert(full > 0 && full <= 5000);
+  assert((await readFile(new URL("../heart/model.js", import.meta.url))).length <= 60000);
   const session = await page.context().newCDPSession(page);
   for (const [rate, limit] of [[1,4],[4,12]]) {
     await session.send("Emulation.setCPUThrottlingRate", {rate});
@@ -95,6 +98,9 @@ try {
       }
       return samples;
     });
+    const count = await page.evaluate(() => __cor3d.faceCount);
+    console.log("Lab faces", count);
+    if (rate === 1) assert.equal(count, full, "Desktop timing must use full quality");
     assert([...site, ...lab].every(ms => Number.isFinite(ms) && ms > 0));
     console.log(rate + "× median ms/frame, site", median(site).toFixed(2), "lab", median(lab).toFixed(2));
     if (stage === "extraction") {
@@ -108,6 +114,40 @@ try {
       errors.push(rate + "× exceeded " + limit + " ms/frame");
     }
   }
+  await session.send("Emulation.setCPUThrottlingRate", {rate:1});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("http://127.0.0.1:" + server.address().port + "/heart/index.html?fixed");
+  await page.locator("#corCanvas").scrollIntoViewIfNeeded();
+  assert(await page.evaluate(full => {
+    const m = window.__cor3d;
+    m.step(0,1);
+    m.draw();
+    const c = m.node;
+    return m.low && m.faceCount > 0 && m.faceCount < full &&
+      document.documentElement.scrollWidth <= innerWidth &&
+      c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x => x);
+  }, full));
+  await page.locator("#lab").screenshot({path:join(dir,"phone.png")});
+  await page.emulateMedia({colorScheme:"dark", reducedMotion:"reduce"});
+  await page.waitForFunction(() => !window.__cor3d.cam.spin);
+  const yaw = await page.evaluate(() => window.__cor3d.cam.ty);
+  await page.locator("#corCanvas").press("ArrowRight");
+  await page.selectOption("#dom","co");
+  await page.selectOption("#segment","ladProx");
+  await page.locator("#corCanvas").scrollIntoViewIfNeeded();
+  await page.evaluate(yaw => {
+    const m = window.__cor3d;
+    if (m.cam.spin || m.cam.ty !== yaw + 20 || S.dom !== "co") throw Error("Input mismatch");
+    sampleBeat(.4);
+    m.step(0,20);
+    m.draw();
+    // The top panel must be completely outside the phone viewport.
+    const site = panels[0];
+    if (site.model.node.getBoundingClientRect().bottom > 0) throw Error("Site still visible");
+    site.model.draw = () => { throw Error("Offscreen draw"); };
+    site.frame(.016,.016);
+  }, yaw);
+  await page.locator("#lab").screenshot({path:join(dir,"phone-dark.png")});
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

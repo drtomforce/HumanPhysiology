@@ -30,9 +30,9 @@ const beat = { edv: 120, esv: 50 };
 // Synthetic display inputs. Phase 0 and .4 are the two fixed volume extremes.
 function sampleBeat(phase) {
   const el = Math.sin(Math.PI * Math.min(1, phase / .6)) ** 2;
-  const squeeze = smooth(.06, .4, phase) - smooth(.48, 1, phase);
+  const squeeze = smooth(.06, .4, phase) - (.8*smooth(.48,.78,phase) + .2*smooth(.84,1,phase));
   Object.assign(S, { el, Vlv: lerp(beat.edv, beat.esv, squeeze),
-    Plv: 8 + 112 * el, Pa: 80 + 40 * el, Pla: 6 + 6 * squeeze });
+    Plv: 8 + 112 * el, Pa: 80 + 40 * el, Pla: 6 + 5 * squeeze + 6 * gauss(phase,.93,.038) });
 }
 sampleBeat(0);
 const affected = () => new Set(S.occl && S.sten ? downstream(S.occl, S.dom) : []);

@@ -118,11 +118,13 @@ const Cor3D = (() => {
       const a = i * NT + j, b = i * NT + (j + 1) % NT, c = (i + 1) * NT + (j + 1) % NT, d = (i + 1) * NT + j;
       vFaces.push([a, b, c, d]);
       const um = (vU[a] + vU[d]) / 2, tm = (j + .5) * 360 / NT;
-      const fat = Math.max(gauss(angD(tm, TH_ANT), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(angD(tm, TH_POST), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(um, 0, .05), um < 0 ? 1 : 0);
+      const fat = Math.max(gauss(angD(tm, TH_ANT), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(angD(tm, TH_POST), 0, 7) * (1 - .8 * Math.max(0, um)), gauss(um, 0, .05), gauss(um, -.05, .06));
       vAttr.push({ seg: segmentAt(um, tm), fat: clamp(fat), noise: mulb(i * 131 + j * 7) });
     }
     const vent = mesh("vent", "myocardium", vU.length, vFaces, { attr: vAttr });
     const vSeg = vU.map((u, k) => segmentAt(u, vT[k]));
+    // Fat follows the coronary grooves. Recesses catch less ambient light.
+    vent.ao = Float32Array.from(vAttr, a => 1 - .16*a.fat);
     const wall = vU.map((u,k) => rest(u,vT[k]));
     sphere("ra", RA_C, [.5, .56, .52], 12, 20, 2.5);
     sphere("la", LA_C, [.7, .4, .46], 12, 22, 2.8);
@@ -323,7 +325,7 @@ const Cor3D = (() => {
       const at = m.attr[i], v = segIsch(at.seg);
       base = col.myo;
       if (v > .01) base = cmix(base, col.isch, v * (.78 + .06 * at.noise));
-      if (at.fat > .05) base = cmix(base, col.fat, at.fat * .42);
+      if (at.fat > .05) base = cmix(base, col.fat, at.fat * .54);
     } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(col.atrium, col.myo, .3) : col.atrium;
     else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .38);
     return base;

@@ -53,7 +53,7 @@ function mount(root, prefix, create) {
   }};
 }
 
-const panels = [mount(site, "site-", siteModel), mount($("#lab"), "", siteModel)];
+const panels = [mount(site, "site-", siteModel), mount($("#lab"), "", labModel)];
 window.__cor3d = panels[1].model;
 for (const [id, label] of Object.entries(OCCL_LABEL)) $("#segment").add(new Option(label, id));
 function configure() {

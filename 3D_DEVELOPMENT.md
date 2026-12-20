@@ -101,8 +101,7 @@ Run both checks in rule 8 before merging, including on the setup run.
 
 Take the items in order.
 
-2. **Extract the renderer** from the baseline into `lab/shared/r3d.js`, so the lab model uses it with no visible change (its screenshots match the baseline's).
-3. **Performance**. Profile at both CPU speeds, cache geometry, reduce per-frame allocations and adapt mesh resolution on small or slow screens. Test at phone size and meet both frame-time limits.
+3. **Performance**. First switch `stage` in `lab/tests/lab-check.mjs` to `"performance"` to enforce the absolute limits. Profile at both CPU speeds, cache geometry, reduce per-frame allocations and adapt mesh resolution on small or slow screens. Test at phone size and meet both frame-time limits.
 4. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
 5. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.
 6. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.

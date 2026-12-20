@@ -12,6 +12,9 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
+// Switch to "performance" when optimisation starts, before changing geometry.
+const stage = "extraction";
+const median = values => [...values].sort((a,b) => a-b)[Math.floor(values.length/2)];
 const dir = mkdtempSync(join(tmpdir(), "heart-lab-"));
 console.log("Screenshots:", dir);
 const browser = await chromium.launch(existsSync("/usr/bin/chromium") ?
@@ -45,11 +48,13 @@ try {
   assert(await page.evaluate(() => window.__cor3d === panels[1].model &&
     panels.every(({model:m}) => m.node instanceof HTMLCanvasElement && m.cam &&
       ["step","draw","syncOccl","focusPart","toggleVeins"].every(k => typeof m[k] === "function"))));
+  assert(await page.evaluate(() => panels[0].create === siteModel && panels[1].create === labModel));
   for (const segment of ["", "ladProx"]) {
     await page.selectOption("#segment", segment);
     for (const view of ["Front", "Left side", "Back"]) {
       for (const phase of [0, .4]) {
-        await page.evaluate(({view, phase}) => {
+        const identical = await page.evaluate(({view, phase}) => {
+          let reference;
           sampleBeat(phase);
           for (const {model} of panels) {
             const panel = model.node.closest("section");
@@ -60,37 +65,47 @@ try {
             const data = c.getContext("2d").getImageData(0,0,c.width,c.height).data;
             const colors = new Set(new Uint32Array(data.buffer));
             if (colors.size < 20) throw Error("Blank canvas");
+            if (reference) return data.length === reference.length && data.every((v,i) => v === reference[i]);
+            reference = data;
           }
         }, {view, phase});
         const name = [view.split(" ")[0], phase ? "systole" : "diastole", segment || "healthy"];
         await page.locator("main").screenshot({path:join(dir, name.join("-") + ".png")});
+        if (stage === "extraction" && !identical) errors.push("Pixel mismatch " + name.join("-"));
       }
     }
   }
-  // Only the unchanged pair qualifies for setup's informational timings.
-  const baselineOnly = await page.evaluate(() =>
-    panels.length === 2 && panels.every(panel => panel.create === siteModel));
   const session = await page.context().newCDPSession(page);
   for (const [rate, limit] of [[1,4],[4,12]]) {
     await session.send("Emulation.setCPUThrottlingRate", {rate});
-    const ms = await page.evaluate(() => {
-      const m = window.__cor3d;
-      function frame(i) {
-        sampleBeat(i % 50 / 50);
-        m.step(1/60, 1/60);
-        m.draw();
+    // Alternate order to distribute warm-up and scheduling effects across models.
+    const [site, lab] = await page.evaluate(() => {
+      const samples = [[], []];
+      for (let round = -1; round < 7; round++) {
+        for (const index of round % 2 ? [1,0] : [0,1]) {
+          const m = panels[index].model;
+          const start = performance.now();
+          for (let i=0; i<50; i++) {
+            sampleBeat(i / 50);
+            m.step(1/60, 1/60);
+            m.draw();
+          }
+          if (round >= 0) samples[index].push((performance.now() - start) / 50);
+        }
       }
-      for (let i=0; i<20; i++) frame(i);
-      const start = performance.now();
-      for (let i=0; i<100; i++) frame(i);
-      return (performance.now() - start) / 100;
+      return samples;
     });
-    console.log(rate + "× CPU slowdown", ms.toFixed(2), "ms/frame");
-    assert(Number.isFinite(ms) && ms > 0, "Invalid frame timing");
-    if (ms > limit) {
-      const overrun = rate + "× exceeded " + limit + " ms/frame";
-      if (baselineOnly) console.log("Baseline only (informational):", overrun);
-      else errors.push(overrun);
+    assert([...site, ...lab].every(ms => Number.isFinite(ms) && ms > 0));
+    console.log(rate + "× median ms/frame, site", median(site).toFixed(2), "lab", median(lab).toFixed(2));
+    if (stage === "extraction") {
+      // Require consistent direction and a gap larger than twice the typical paired variation.
+      const gaps = lab.map((ms,i) => ms - site[i]);
+      const gap = median(gaps);
+      const noise = median(gaps.map(d => Math.abs(d - gap)));
+      if (gaps.filter(d => d > 0).length >= 6 && gap > 2 * noise)
+        errors.push(rate + "× repeatable slowdown: " + gap.toFixed(2) + " ms/frame");
+    } else if (median(lab) > limit) {
+      errors.push(rate + "× exceeded " + limit + " ms/frame");
     }
   }
   assert.deepEqual(errors, []);

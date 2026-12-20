@@ -12,7 +12,7 @@ const O = {
   bindParts(svg) {
     svg.addEventListener("click", e => {
       const id=e.target.dataset.part;
-      if (id && $("#part option[value="+id+"]")) choosePart(id);
+      if (parts[id]) choosePart(id,true);
     });
   }
 };

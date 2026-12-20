@@ -17,11 +17,49 @@ export async function checkLungs(browser, base, dir, timed = true) {
   });
   assert(full>0 && full<=5000);
   assert((await readFile(new URL("../lungs/model.js",import.meta.url))).length<=60000);
+  // Check geometry independently of the clickable callouts.
+  await page.click('[data-layer="labels"]');
+  const hits=await page.evaluate(()=>{
+    const ids=new Set();
+    for(let x=0;x<node.clientWidth;x+=5) for(let y=0;y<node.clientHeight;y+=5) {
+      ids.add(model.pick(x,y));
+    }
+    return Object.keys(parts).filter(id=>!ids.has(id));
+  });
+  assert.deepEqual(hits,[],"Every anatomy structure must be pickable");
+  await page.click('[data-layer="labels"]');
+  const label=await page.evaluate(()=>{
+    const l=model.labels.find(l=>l.id==="rml" && l.shown);
+    return {x:(l.left+l.right)/2,y:l.cy};
+  });
+  const canvas=page.locator("#lungCanvas");
+  await canvas.hover({position:label});
+  assert.match(await page.locator("#tip:visible").innerText(),/Right middle lobe/);
+  await canvas.click({position:label});
+  await page.mouse.move(1,1);
+  assert(await page.locator("#tip").isHidden(), "Tooltip must close when leaving the canvas");
+  assert.match(await page.locator("#info").innerText(),/Right middle lobe/);
+  await canvas.press("Escape");
+  await page.click('[data-layer="glass"]');
+  await page.click('[data-angle="90"]');
+  assert(await page.evaluate(()=>!cam.glass && cam.yaw===90));
+  await page.mouse.move(1,1);
+  await canvas.screenshot({path:join(dir,"lungs-right-surface.png")});
+  await page.click('[data-angle="0"][data-pitch]');
+  assert(await page.evaluate(()=>cam.pitch!==0));
+  await page.click('[data-angle="0"]:not([data-pitch])');
+  await page.click('[data-layer="glass"]');
+  for(const layer of ["air","vessels","ribs"]) {
+    const button=page.locator('[data-layer="'+layer+'"]');
+    await button.click();
+    assert(await page.evaluate(layer=>!cam[layer],layer));
+    await button.click();
+  }
   const minima=[];
   for(const condition of ["healthy","asthma"]) {
     await page.selectOption("#condition",condition);
     for(const angle of [0,-90,180]) {
-      await page.click('[data-angle="'+angle+'"]');
+      await page.click('[data-angle="'+angle+'"]:not([data-pitch])');
       const states=[];
       for(const phase of ["in","out"]) {
         await page.click("#"+phase);
@@ -85,11 +123,11 @@ export async function checkLungs(browser, base, dir, timed = true) {
   await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});
   await page.goto(base+"/lungs/index.html");
   await page.locator("#lungCanvas").scrollIntoViewIfNeeded();
-  await page.selectOption("#part","rml");
+  await page.click('#parts [data-id="rml"]');
   await page.locator("#lungCanvas").press("ArrowRight");
   assert(await page.evaluate(full=>{
     const c=model.node;
-    return !playing && model.low && model.faceCount<full && model.cam.yaw===20 &&
+    return !playing && document.querySelector('[data-layer="spin"]').disabled && model.low && model.faceCount<full && model.cam.yaw===20 &&
       document.documentElement.scrollWidth<=innerWidth &&
       c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x=>x);
   },full));

@@ -4,7 +4,7 @@
 <title>Coronary circulation · 3D lab</title><link rel="stylesheet" href="../shared/style.css">
 <a href="../index.html">3D physiology lab</a>
 <h1>Coronary circulation</h1>
-Both hearts use the original site model and the same simulated beat. Drag or use arrow keys to turn each heart.
+The lab uses the shared renderer. Both hearts follow the same simulated beat. Drag or use arrow keys to turn each heart.
 <form>
 <label>Rate <input id="rate" type="range" min="40" max="160" value="72"> <output id="bpm"></output></label>
 <label>Blocked segment <select id="segment"><option value="">None</option></select></label>
@@ -20,7 +20,9 @@ Both hearts use the original site model and the same simulated beat. Drag or use
 </section>
 </main>
 <p>White dots show blood flow. Block the proximal LAD to see the affected wall darken and bulge as the heart contracts. Partial narrowing is illustrative.</p>
+<script src="../shared/r3d.js"></script>
 <script src="../shared/stubs.js"></script>
 <script src="baseline.js"></script>
+<script src="model.js"></script>
 <script src="compare.js"></script>
 </html>

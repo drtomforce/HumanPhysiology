@@ -95,6 +95,7 @@ The first queue item builds this check. Until it exists, the run that builds it 
 Take the items in order.
 
 1. **Set up `lab/`**: `index.html`, `shared/stubs.js` with a beating `Heart.S` (a simple elastance curve at a chosen rate) and controls for rate, blocked segment, stenosis and dominance, the baseline `Cor3D` copied unchanged and running standalone in `lab/heart/index.html`, and `lab/tests/lab-check.mjs`.
+   Blocked: The unchanged site model measured 3.82 ms/frame on desktop and 18.71 ms/frame at 4× CPU slowdown in Chromium, exceeding the 12 ms slowed budget.
 2. **Extract the renderer** from the baseline into `lab/shared/r3d.js`, so the lab model uses it with no visible change (its screenshots match the baseline's).
 3. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
 4. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.

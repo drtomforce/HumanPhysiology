@@ -34,7 +34,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
 7. **Keep the baseline.** `lab/heart/` always shows the current site model beside the lab model, so every change can be compared.
 8. **End by pushing to main, but only if everything passes.**
    ```sh
-   node lab/tests/lab-check.mjs          # the lab's own checks
+   node lab/tests/lab-check.mjs lungs    # replace lungs with the organ under development
    node tests/run-all.mjs --quick        # proves nothing outside lab/ broke
    git push origin 3Ddevelopment-<model>
    git checkout main && git pull --ff-only origin main
@@ -91,20 +91,21 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 
 ## Checks for each queue item
 
-`node lab/tests/lab-check.mjs` must, for every lab page:
-- load it with no console errors;
-- check the canvas isn't blank and the API above is present;
-- measure frame time at both speeds and apply the acceptance criteria for the current stage;
-- save screenshots of fixed views (front, left, back; end-diastole and end-systole; healthy and with the LAD blocked) for the baseline and the lab model, side by side, in a folder it prints (outside the repo).
+Run `node lab/tests/lab-check.mjs lungs` for lung work or substitute another organ ID. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
+
+Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
+
+Register each new organ in the runner. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
-## Queue: the heart
+## Queue: the lungs
 
-**Awaiting owner review.** Stop here until the owner promotes the heart or requests revisions. Check these claims at promotion.
+**Awaiting owner review.** Compare the site diagram and five-lobe model for healthy breathing and asthma. Check the two breath endpoints, airflow, lobe selection and rotation. Stop here until the owner promotes the lungs or requests revisions.
 
-   - Fact: During systole the left ventricle shortens, twists and thickens its wall. The lab slice illustrates approximate conservation of muscle volume.
-   - Fact: Atrial contraction helps finish ventricular filling. Left coronary flow increases during relaxation.
+The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
+
+Fact: At the same breathing rate, increased expiratory resistance can delay emptying and leave more air above the resting equilibrium volume.
 
 ## Blueprint for the other organs
 

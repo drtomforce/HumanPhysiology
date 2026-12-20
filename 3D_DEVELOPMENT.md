@@ -99,13 +99,11 @@ Register each new organ in the runner. Run `node --test lab/tests/scope.test.mjs
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
-## Queue: the lungs
+## Status
 
-**Awaiting owner review.** Compare the site diagram and five-lobe model for healthy breathing and asthma. Check the two breath endpoints, airflow, lobe selection and rotation. Stop here until the owner promotes the lungs or requests revisions.
+The heart and lungs are live. The kidneys are next in the blueprint.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
-
-Fact: At the same breathing rate, increased expiratory resistance can delay emptying and leave more air above the resting equilibrium volume.
 
 ## Blueprint for the other organs
 

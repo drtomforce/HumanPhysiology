@@ -105,6 +105,9 @@ for (const path of pages){
     /* the card: pick, run, reconcile */
     const card = `[data-q="${q.id}"]`;
     if (!await page.$(card)){ bad("no card on the page"); continue; }
+    if (await page.$eval(card, c => !c.querySelector(".q-body").hidden)) bad("the card is not folded to its title at first");
+    await page.click(`${card} [data-q-toggle]`);
+    if (await page.$eval(card, c => c.querySelector(".q-body").hidden)) bad("clicking the title does not open the card");
     if (!await page.$eval(`${card} [data-q-run]`, b => b.disabled)) bad("Run it is enabled before a choice");
     await page.click(`${card} [data-q-pick="${hs[0].id}"]`);
     await page.click(`${card} [data-q-run]`);

@@ -85,7 +85,7 @@ function vesselDefs(dom){
 const Cor3D = (() => {
   const node = $("#corCanvas"), cv = makeCanvas(node);
   const DC = 7;
-  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: true, veins: true, labels: true };
+  const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: false, veins: true, labels: true };
   let vessels = [], dom = null, hover = null, drag = null, pickSegs = [];
   const segVal = new Float32Array(18); let rvVal = 0;
   let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
@@ -328,7 +328,7 @@ const Cor3D = (() => {
   }
 
   /* ---------- drawing ---------- */
-  const CHUNK = 5;
+  const CHUNK = 8;
   function material(m, i, col) {
     let base;
     if (m.kind === "vent"){
@@ -349,11 +349,15 @@ const Cor3D = (() => {
     ctx.translate(x,y);
     ctx.fillStyle=col.surface;
     ctx.beginPath(); ctx.arc(0,0,radius+4,0,2*Math.PI); ctx.fill();
+    const tissue=ctx.createRadialGradient(0,0,radius*cavity,0,0,radius*outer);
+    tissue.addColorStop(0,rgbs(col.myo2,.84));
+    tissue.addColorStop(.42,rgbs(col.myo,1.08));
+    tissue.addColorStop(1,rgbs(col.myo,.92));
     // Mid-ventricular LV segments, anterior first, then septal.
     for(let i=0;i<6;i++) {
       const loss=segVal[7+i], a=-Math.PI/3-i*Math.PI/3;
       const inner=cavity+loss*K*1.25;
-      ctx.fillStyle=rgbs(cmix(col.myo,col.isch,loss*.8));
+      ctx.fillStyle=loss>.01 ? rgbs(cmix(col.myo,col.isch,loss*.8)) : tissue;
       ctx.beginPath();
       ctx.arc(0,0,radius*(outer+loss*K),a,a-Math.PI/3-.01,true);
       ctx.arc(0,0,radius*inner,a-Math.PI/3-.01,a);
@@ -382,7 +386,7 @@ const Cor3D = (() => {
       vein: rgb(O.color("--vein-c")), vein2: rgb(O.color("--vein-2")), surf: rgb(O.color("--surface")), grey: rgb(O.color("--line-strong")), ink: O.color("--ink"), muted: O.color("--muted"), surface: O.color("--surface")
     };
     col.atrium = cmix(col.myo, col.myo2, .55); const selPart = (O.state().sel || {}).coronary;
-    const items = faces(material, col, selPart, hover);
+    const items = faces(material, col, selPart, hover, ctx);
     /* vessel chunks */
     const ghosts = [];
     for (const v of vessels){
@@ -393,7 +397,7 @@ const Cor3D = (() => {
         let j = i + 1;
         while (j < v.n - 1 && j - i < CHUNK && (v.face[j + 1] ? 1 : 0) === (vis ? 1 : 0) && (v.face[j] ? 1 : 0) === (vis ? 1 : 0)) j++;
         if (vis){ let z = -1e9; for (let k = i; k <= j; k++) z = Math.max(z, v.cp[k * 3 + 2]); items.push({ z: z + .14, t: 1, v, i0: i, i1: j }); }
-        else ghosts.push({ v, i0: i, i1: j });
+        else if (cam.ghost) ghosts.push({ v, i0: i, i1: j });
         i = j;
       }
     }
@@ -420,29 +424,38 @@ const Cor3D = (() => {
     return cmix(c, col.isch, .36*(1-clamp(v.flow ?? 1)));
   }
   function pxW(v, i){ return Math.max(1.4, v.w * 1.15 * F * DC / (DC - v.cp[i * 3 + 2])); }
-  function path(ctx, v, i0, i1){ ctx.beginPath(); ctx.moveTo(v.sp[i0 * 2], v.sp[i0 * 2 + 1]); for (let k = i0 + 1; k <= i1; k++) ctx.lineTo(v.sp[k * 2], v.sp[k * 2 + 1]); }
+  function path(ctx, v, i0, i1){
+    const p=v.sp;
+    ctx.beginPath();
+    ctx.moveTo(p[i0*2],p[i0*2+1]);
+    for (let k=i0+1;k<i1;k++) {
+      const i=k*2;
+      ctx.quadraticCurveTo(p[i],p[i+1],(p[i]+p[i+2])*.5,(p[i+1]+p[i+3])*.5);
+    }
+    ctx.lineTo(p[i1*2],p[i1*2+1]);
+  }
   function drawChunk(ctx, it, col, selPart){
     const { v, i0, i1 } = it, c = vesselRGB(v, col), wpx = pxW(v, Math.round((i0 + i1) / 2)), part = partOf(v);
-    const ends = i0 === 0 || i1 === v.n - 1;
-    ctx.lineCap = ends ? "round" : "butt";
-    if (part === selPart || part === hover){ path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(col.sel, 1, part === selPart ? .95 : .55); ctx.lineWidth = wpx + 7; ctx.stroke(); }
-    /* a surface-coloured outline lifts the red arteries off the red heart wall */
-    path(ctx, v, i0, i1); ctx.strokeStyle = v.kind === "v" ? rgbs(c, .6) : rgbs(col.surf, 1, .85); ctx.lineWidth = wpx + 2.2; ctx.stroke();
-    path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx; ctx.stroke();
+    ctx.lineCap = "round";
+    path(ctx, v, i0, i1);
+    if (part === selPart || part === hover){ ctx.strokeStyle = rgbs(col.sel, 1, part === selPart ? .95 : .55); ctx.lineWidth = wpx + 7; ctx.stroke(); }
+    /* A narrow contact shadow separates vessels from the wall. */
+    ctx.strokeStyle = v.kind === "v" ? rgbs(c, .6) : rgbs(col.isch, .78, .48); ctx.lineWidth = wpx + 1.8; ctx.stroke();
+    ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx; ctx.stroke();
     /* a stripe down the middle tells the arteries apart without colour: LAD solid, circumflex dashed,
        RCA double; veins have none */
     if (v.kind === "a"){
-      const st = rgbs(cmix(c, [255, 255, 255], .6), 1, .85), fam = ownerOf(v), sw = Math.max(.8, wpx * .26);
+      const st = rgbs(cmix(c, [255, 255, 255], .55), 1, .64), fam = ownerOf(v), sw = Math.max(.8, wpx * .26);
       ctx.save(); ctx.strokeStyle = st;
-      if (fam === "rca" && wpx > 4){ path(ctx, v, i0, i1); ctx.lineWidth = wpx * .62; ctx.stroke(); path(ctx, v, i0, i1); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx * .3; ctx.stroke(); }
-      else { if (fam === "lcx") ctx.setLineDash([Math.max(3, wpx * .9), Math.max(2, wpx * .6)]); path(ctx, v, i0, i1); ctx.lineWidth = sw; ctx.stroke(); }
+      if (fam === "rca" && wpx > 4){ ctx.lineWidth = wpx * .62; ctx.stroke(); ctx.strokeStyle = rgbs(c, 1); ctx.lineWidth = wpx * .3; ctx.stroke(); }
+      else { if (fam === "lcx") ctx.setLineDash([Math.max(3, wpx * .9), Math.max(2, wpx * .6)]); ctx.lineWidth = sw; ctx.stroke(); }
       ctx.restore();
     }
     for (let k = i0; k < i1; k++) pickSegs.push({ x0: v.sp[k * 2], y0: v.sp[k * 2 + 1], x1: v.sp[k * 2 + 2], y1: v.sp[k * 2 + 3], w: wpx, part, z: it.z });
     /* blood in the vessel */
     const stalled = v.kind === "a" && tr && aff.has(v.seg);
     ctx.fillStyle = v.kind === "v" ? rgbs(cmix(col.vein, [255, 255, 255], .55), 1, .9) : stalled ? rgbs(col.isch, 1.4, .9) : "rgba(255,255,255,.92)";
-    const rr = Math.max(.9, wpx * .22);
+    const rr = Math.max(.9, wpx * .18);
     for (const s of v.par){
       const x = s * (v.n - 1); if (x < i0 || x >= i1) continue;
       const k = Math.floor(x), t = x - k;
@@ -472,30 +485,59 @@ const Cor3D = (() => {
     ctx.restore();
   }
   function drawLabels(ctx, col){
-    ctx.font = '600 11.5px "Schibsted Grotesk", system-ui, sans-serif'; ctx.textAlign = "center"; ctx.lineJoin = "round";
-    const boxes = [], hits = (x, y, w) => boxes.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 4 && Math.abs(b.y - y) < 15);
-    const put = (s, x, y) => { boxes.push({ x, y, w: ctx.measureText(s).width }); ctx.lineWidth = 3.5; ctx.strokeStyle = col.surface; ctx.strokeText(s, x, y); ctx.fillStyle = col.ink; ctx.fillText(s, x, y); };
+    const {w,h}=cv, compact=w<480;
+    ctx.save();
+    ctx.font=compact ? "600 10px system-ui" : "600 12px system-ui";
+    ctx.lineJoin="round";
+    const labels=[];
+    function add(name,x,y) {
+      labels.push({name,x,y,right:x>w/2});
+    }
     for (const v of vessels){
       if (!v.label) continue;
       const i = Math.round((v.la || .5) * (v.n - 1)); if (!v.face[i]) continue;
       const top = topFace(v.sp[i * 2], v.sp[i * 2 + 1], true); if (top && top.z > v.cp[i * 3 + 2] + .25) continue;   /* hidden behind a great vessel */
-      const n = rotN(v.S[i].n, true), q = Math.hypot(n[0], n[1]) || 1, wpx = pxW(v, i);
-      put(v.label === "PDA" ? "PDA" : v.label, v.sp[i * 2] + n[0] / q * (wpx + 14), v.sp[i * 2 + 1] - n[1] / q * (wpx + 14) + 4);
+      add(v.label,v.sp[i*2],v.sp[i*2+1]);
     }
-    /* great-vessel labels go on the first spot along the vessel where it is the frontmost surface and the label fits */
+    // Anchor each callout to a visible part of the great vessel.
     const GREAT = [["aorta", "Aorta", [.2, .26, .16, .34, .42, .6, .7, .8]], ["pulmonaryTrunk", "Pulmonary trunk", [.7, .5, .85, .3]]];
     for (const [part, name, ts] of GREAT){
-      const m = meshes.find(x => x.kind === "tube" && x.part === part && x.r > .2), nr = m.rings.length / m.pts.length, w = ctx.measureText(name).width;
+      const m = meshes.find(x => x.kind === "tube" && x.part === part && x.r > .2), nr = m.rings.length / m.pts.length;
       for (const t of ts){
         const k = Math.round((m.pts.length - 1) * t) * nr;
         let x = 0, y = 0; for (let j = 0; j < nr; j++){ x += m.sp[(k + j) * 2]; y += m.sp[(k + j) * 2 + 1]; }
         let z = 0; for (let j = 0; j < nr; j++) z += m.cp[(k + j) * 3 + 2];
         x /= nr; y /= nr; z /= nr;
-        const on = dx => { const top = topFace(x + dx, y, true); return top && top.m === m && Math.abs(top.z - z) < m.r * 1.6; }, d = Math.min(w / 2, 14);
-        if (!on(0) || !on(-d) || !on(d) || hits(x, y + 4, w)) continue;
-        put(name, x, y + 4); break;
+        const on = dx => { const top = topFace(x + dx, y, true); return top && top.m === m && Math.abs(top.z - z) < m.r * 1.6; }, d = 5;
+        if (!on(0) || !on(-d) || !on(d)) continue;
+        add(name,x,y); break;
       }
     }
+    // Keep callouts ordered by their attachment points during rotation.
+    labels.sort((a,b)=>a.y-b.y);
+    const gap=compact ? 20 : 26;
+    for (const right of [false,true]) {
+      const side=labels.filter(l=>l.right===right);
+      const bottom=h-(right ? 114 : Heart.S.occl ? Math.min(250,w*.44)*.58+30 : 18);
+      let next=16;
+      for (let i=0;i<side.length;i++) {
+        const {name,x,y}=side[i];
+        const row=clamp(y+(y-h*.5)*.24,next,bottom-(side.length-i-1)*gap);
+        next=row+gap;
+        const edge=right ? w-6 : 6, dir=right ? -1 : 1;
+        const end=edge+dir*(ctx.measureText(name).width+6);
+        ctx.beginPath(); ctx.moveTo(x,y);
+        ctx.lineTo(end+dir*9,row); ctx.lineTo(end,row);
+        ctx.strokeStyle=col.surface; ctx.lineWidth=2; ctx.stroke();
+        ctx.strokeStyle=col.muted; ctx.lineWidth=.85; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x,y,2.4,0,Math.PI*2);
+        ctx.fillStyle=col.ink; ctx.fill(); ctx.strokeStyle=col.surface; ctx.lineWidth=1; ctx.stroke();
+        ctx.textAlign=right ? "right" : "left";
+        ctx.lineWidth=3; ctx.strokeText(name,edge,row+4);
+        ctx.fillText(name,edge,row+4);
+      }
+    }
+    ctx.restore();
   }
   /* close-up of the blocked artery: plaque, ruptured cap, clot, red cells piling up. When it is only narrowed:
      a plaque under an intact cap, and red cells speeding up through the gap (the same flow through less area). */

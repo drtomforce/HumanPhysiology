@@ -53,7 +53,7 @@ function scene(cam, localToWorld, DC = 7) {
   const LIGHT = v3.norm([-.45, .6, .75]);
   /* ---------- meshes ---------- */
   const meshes = [];
-  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
   function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
     const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
     for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
@@ -104,7 +104,7 @@ function scene(cam, localToWorld, DC = 7) {
   }
 
   // The model supplies the material. All visible faces share the lighting pass.
-  function faces(material, col, selPart, hover) {
+  function faces(material, col, selPart, hover, ctx) {
     const items = faceItems;
     items.length = 0;
     /* faces */
@@ -132,25 +132,51 @@ function scene(cam, localToWorld, DC = 7) {
           normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
         }
       }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
       for (let i=0; i<m.faces.length; i++) {
         const item=m.drawItems[i];
         if (!item.visible) continue;
         items.push(item);
         const base=material(m,i,col);
-        if(i>=end) { item.rim=rgbs(base,.94); item.col=rgbs(base,.36); continue; }
-        let nx=0, ny=0, nz=0;
-        for(const v of item.f) {
-          nx+=normals[v*3]; ny+=normals[v*3+1]; nz+=normals[v*3+2];
+        if(i>=end) { item.rim=rgbs(base,1.08); item.col=rgbs(base,.36); continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
         }
-        const len=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
-        nx/=len; ny/=len; nz/=len;
-        const lam=Math.max(0,nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2]);
-        const rim=Math.pow(1-Math.max(0,nz),3);
-        const spec=.17*Math.pow(Math.max(0,nz*.4+lam*.6),15)+.085*rim;
-        let shade=(.48+.61*lam+.045*nz)*(m.ao ? m.ao[i] : 1);
-        if (m.part === selPart || hover === m.part) shade *= 1.12;
-        const c = cmix(base, [255, 255, 255], spec);
-        item.col = rgbs(c, shade);
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
       }
     }
     return items;
@@ -175,6 +201,11 @@ function scene(cam, localToWorld, DC = 7) {
     for (let i = faceItems.length - 1; i >= 0; i--){
       const it = faceItems[i]; if (it.t) continue;
       const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
       for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
       if (inside) return item ? it : it.m;
     }

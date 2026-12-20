@@ -103,8 +103,9 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 Take the items in order.
 
-6. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.
 7. **Ready for review**. Verify all functional checks, visual comparisons and budgets. List the differences from the baseline at the top of `lab/heart/index.html`, and stop. Only the owner can promote a model. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
+   - Fact: During systole the left ventricle shortens, twists and thickens its wall. The lab slice illustrates approximate conservation of muscle volume.
+   - Fact: Atrial contraction helps finish ventricular filling. Left coronary flow increases during relaxation.
 
 ## Blueprint for the other organs
 

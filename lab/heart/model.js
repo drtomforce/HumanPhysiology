@@ -181,7 +181,7 @@ const Cor3D = (() => {
     }
     function buildTubes(){
       for (const m of meshes) if (m.kind === "tube"){
-        const r = m.r * (m.part === "aorta" ? aoPulse : 1);
+        const r = m.r * (m.part === "aorta" ? aoPulse : m.tone ? atr : 1);
         if (m.radius === r) continue;
         m.radius = r;
         m.rings.forEach((q, k) => { const rr = r * q.s; m.hp[k * 3] = q.c[0] + q.e[0] * rr; m.hp[k * 3 + 1] = q.c[1] + q.e[1] * rr; m.hp[k * 3 + 2] = q.c[2] + q.e[2] * rr; });
@@ -310,13 +310,16 @@ const Cor3D = (() => {
     for (let n = 1; n <= 17; n++) segVal[n] += ((segsNow.has(n) ? depth : 0) - segVal[n]) * k;
     rvVal += ((tr && aff.has("rcaProx") ? 1 : 0) - rvVal) * k;
     const kl = clamp((b.edv - S.Vlv) / Math.max(20, b.edv - b.esv));
-    K = .12 * kl; KR = .1 * kl; LNG = 1 - .07 * kl;
-    atr = 1 - .07 * clamp((S.Pla - 6) / 6) * (S.rhythm === "afib" ? .2 : 1);
+    K = .12 * kl; KR = .1 * kl; LNG = 1 - .11 * kl;
+    // Distinguish the late pressure wave from passive filling during ejection.
+    const kick = S.rhythm === "afib" ? 0 : (1-smooth(.2,.6,kl))*clamp((S.Pla-6)/6);
+    atr = 1 + .045*kl - .105*kick;
     aoPulse = 1 + .05 * clamp((S.Pa - 80) / 40, -.5, 1.2);
     clock += dt; lastDt = dt;
     vessels.forEach(v => {
+      v.flow = flowOf(v);
       if (!dt) return;
-      const sp = flowOf(v) * (v.kind === "a" ? .95 : .45) * dt / v.len;
+      const sp = v.flow * (v.kind === "a" ? .95 : .45) * dt / v.len;
       for (let i = 0; i < v.par.length; i++){ v.par[i] += sp; if (v.par[i] >= 1) v.par[i] -= 1; }
     });
     if (cam.spin && !drag) cam.ty += real * 9;
@@ -336,6 +339,29 @@ const Cor3D = (() => {
     } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(col.atrium, col.myo, .3) : col.atrium;
     else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .38);
     return base;
+  }
+  // Schematic short axis. Conserve wall volume as the long axis shortens.
+  function drawSection(ctx, w, h, col) {
+    const radius = Math.min(42,w*.087), x=w-radius-14, y=h-radius-29;
+    const cavity = .72*Math.sqrt(clamp(Heart.S.Vlv/Heart.beat.edv)/LNG);
+    const outer = Math.sqrt(cavity*cavity+(1-.72*.72)/LNG);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.fillStyle=col.surface;
+    ctx.beginPath(); ctx.arc(0,0,radius+4,0,2*Math.PI); ctx.fill();
+    // Mid-ventricular LV segments, anterior first, then septal.
+    for(let i=0;i<6;i++) {
+      const loss=segVal[7+i], a=-Math.PI/3-i*Math.PI/3;
+      const inner=cavity+loss*K*1.25;
+      ctx.fillStyle=rgbs(cmix(col.myo,col.isch,loss*.8));
+      ctx.beginPath();
+      ctx.arc(0,0,radius*(outer+loss*K),a,a-Math.PI/3-.01,true);
+      ctx.arc(0,0,radius*inner,a-Math.PI/3-.01,a);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.font="600 11px system-ui"; ctx.textAlign="center"; ctx.fillStyle=col.ink;
+    ctx.fillText("LV wall",0,radius+16);
+    ctx.restore();
   }
   function draw(){
     const { ctx, w, h } = cv;
@@ -377,6 +403,7 @@ const Cor3D = (() => {
     drawClot(ctx, col);
     if (cam.labels) drawLabels(ctx, col);
     if (Heart.S.occl && Heart.S.sten > 0) drawLumen(ctx, col);
+    drawSection(ctx,w,h,col);
     // Ignore isolated stalls and avoid oscillating between tiers.
     if (!low) {
       cost += Math.min(20, performance.now()-start);
@@ -389,7 +416,8 @@ const Cor3D = (() => {
   function vesselRGB(v, col){
     if (v.kind === "v") return v.part === "acv" ? col.vein2 : col.vein;
     const own = ownerOf(v), c = rgb(O.color(ART_VAR[own]));
-    return tr && aff.has(v.seg) ? cmix(c, col.grey, .72) : c;
+    if (tr && aff.has(v.seg)) return cmix(c, col.grey, .72);
+    return cmix(c, col.isch, .36*(1-clamp(v.flow ?? 1)));
   }
   function pxW(v, i){ return Math.max(1.4, v.w * 1.15 * F * DC / (DC - v.cp[i * 3 + 2])); }
   function path(ctx, v, i0, i1){ ctx.beginPath(); ctx.moveTo(v.sp[i0 * 2], v.sp[i0 * 2 + 1]); for (let k = i0 + 1; k <= i1; k++) ctx.lineTo(v.sp[k * 2], v.sp[k * 2 + 1]); }

@@ -1,0 +1,1222 @@
+# HumanPhysiology: what each page offers
+
+> The sections, ready-made scenarios and prediction questions of every organ page and cross-organ exploration, with the ids that open them. Use it to find which page shows what; then read that page's text file for the explanations. Map of the site: https://drtomforce.github.io/HumanPhysiology/llms.txt
+
+## Organ pages
+
+### Blood & vessels
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/blood.html · Text: https://drtomforce.github.io/HumanPhysiology/text/blood.txt
+
+Blood and the tubes that carry it. Follow red cells round the circulation, narrow an artery in a leg and watch the calf run short of blood, see why ankles swell, stand up after losing a litre, make a cut and watch it clot (or not), see how a clot forms in a leg vein, follow two years of iron, B12 and red cells into anaemia and out again, and give the wrong blood group.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/blood.html#<id> (add ?view=full to unfold everything).
+
+- **Blood and the tubes that carry it** (#anatomy): The circulation is a loop of tubes with different jobs.
+- **A leg's blood supply: flow, pressure and leaks** (#vessels): Flow equals the pressure drop divided by the resistance.
+- **Standing up, bleeding and the baroreflex** (#circulation): Standing pools blood in the leg veins, so less returns to the heart, the heart pumps less per beat and the pressure falls.
+- **A cut, a clot and a clot in the wrong place** (#clotting): Stopping a bleed (haemostasis) has two stages: platelets plug the hole, and a chain of clotting proteins makes fibrin threads that make the plug firm.
+- **Too few red cells: why, and how to tell** (#anaemia): Anaemia means too little haemoglobin in the blood.
+- **Through the lens of every body system** (#systems): Every system gets its blood from the same loop, and each one steers its own share.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/blood.html?scenario=<id>.
+
+- Losing blood:
+  - **Giving a unit of blood** (`scenario=donation`): One donation: about 10% of the blood volume.
+  - **A litre lost at the roadside** (`scenario=bleed1000`): A litre of blood lost: class II.
+  - **Heavy bleeding** (`scenario=bleed1500`): 1.5 litres lost: class II to III.
+  - **Heavy bleeding, four units given** (`scenario=transfused`): After four units of red cells.
+- Anaemia:
+  - **Severe anaemia** (`scenario=anaemia`): Haemoglobin 70 g/L.
+  - **Heavy periods** (`scenario=ironDef`): Very heavy periods (about 8 mL of blood a day on average, over 200 mL a month) and little iron in the food.
+  - **A bleeding bowel tumour** (`scenario=gutBleed`): A slow bleed from the bowel, about 12 mL a day, which nobody sees.
+  - **Pernicious anaemia** (`scenario=pernicious`): Pernicious anaemia: the immune system destroys the stomach's intrinsic factor, so B12 is not absorbed.
+  - **Kidney disease** (`scenario=ckd`): Chronic kidney disease: the kidneys make too little EPO, so the marrow is not told to make enough red cells.
+  - **Hereditary spherocytosis** (`scenario=spherocytosis`): Hereditary spherocytosis: the red cells' skeleton is weak, so they become spheres and live only about 40 days.
+  - **Sickle cell disease** (`scenario=sickleCell`): Sickle cell disease: the red cells sickle when they give up oxygen, block small vessels and live only 10–20 days.
+  - **Thalassaemia trait** (`scenario=thalTrait`): Thalassaemia trait: the red cells are small, but the iron store is full and the haemoglobin is nearly normal.
+  - **Long-lasting inflammation** (`scenario=inflammation`): Anaemia of inflammation: the hormone hepcidin traps iron in the store, and the marrow and the kidneys answer less.
+- Vessels and pressure:
+  - **Failing nerves: faint on standing** (`scenario=autonomic`): No baroreflex: the pressure falls on standing.
+  - **High blood pressure in an older person** (`scenario=htn`): Tight, stiff vessels at 65.
+  - **Cramps in the calf on walking** (`scenario=claudication`): A 70% narrowing, walking: claudication.
+  - **Pain at rest in the foot** (`scenario=critical`): An 88% narrowing: pain even at rest.
+  - **Varicose veins: failed valves, walking** (`scenario=varicose`): Failed valves: swelling of the ankle.
+- Fluid and swelling:
+  - **Heart failure: swollen ankles** (`scenario=hf`): Raised venous pressure: oedema.
+  - **Lymphoedema: the drain is blocked** (`scenario=lymphoedema`): Lymph drainage 15%.
+  - **Low albumin** (`scenario=albumin`): Albumin 18 g/L.
+  - **Leaky capillaries, standing** (`scenario=leaky`): Leaky capillaries.
+- Bleeding and clotting:
+  - **Haemophilia A** (`scenario=haemophilia`): Severe haemophilia A: factor VIII below 1%.
+  - **On warfarin** (`scenario=warfarin`): Warfarin: the vitamin K factors at 30% of normal.
+  - **Taking aspirin** (`scenario=aspirin`): Aspirin lowers how well platelets stick together, for their whole life of 7–10 days.
+  - **Very few platelets (ITP)** (`scenario=itp`): Immune thrombocytopenia (ITP) with a platelet count of 15.
+  - **A blood-thinner tablet** (`scenario=doac`): A DOAC (apixaban or rivaroxaban) at 60% of its full effect.
+  - **A failing liver** (`scenario=cirrhosis`): Cirrhosis: lower clotting factors, less fibrinogen and fewer platelets.
+  - **A long flight** (`scenario=flight`): A long flight: the blood in the leg veins moves slowly.
+  - **After a hip operation** (`scenario=surgery`): After surgery: slow flow, a hurt vein wall and blood that clots more.
+  - **Factor V Leiden** (`scenario=factorV`): Factor V Leiden: the blood clots more easily.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A cyclist who feels fine (`scenario=bleed1000`)
+- Cramps after two hundred metres (`scenario=claudication`)
+- Tired, pale and a racing heart (`scenario=anaemia`)
+
+### The bones
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/bones.html · Text: https://drtomforce.github.io/HumanPhysiology/text/bones.txt
+
+206 living bones hold you up, bank 99% of your calcium and make about 2 million red cells every second. Look inside a long bone, watch one remodelling unit dig and refill a pit, follow ten years of the hip with load, hormones and drugs, steer blood calcium with PTH and vitamin D, heal a broken shin, and push the marrow to its limits.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/bones.html#<id> (add ?view=full to unfold everything).
+
+- **A long bone, inside and out** (#anatomy): A long bone has a shaft (the diaphysis) and two ends (the epiphyses).
+- **Remodelling, load and fractures** (#remodelling): Osteoclasts dissolve old bone and osteoblasts build new bone in its place.
+- **Calcium, PTH and vitamin D** (#calcium): Blood calcium is held between 2.2 and 2.6 mmol/L.
+- **Making blood in the marrow** (#marrow): Blood stem cells in the red marrow divide into progenitors, which become red cells, platelets and the different white cells.
+- **Through the lens of every body system** (#systems): Bones do much more than hold you up.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/bones.html?scenario=<id>.
+
+- Bone loss:
+  - **Osteoporosis after the menopause** (`scenario=postmeno`): A woman who built less bone when young, sits most of the day and goes through the menopause at 50: by 60 the hip is in the osteoporosis range.
+  - **The same, treated with alendronate** (`scenario=postmenoTx`): The same woman takes a weekly bisphosphonate tablet: bone breakdown slows and the hip stays out of the osteoporosis range.
+  - **Long-term steroid tablets** (`scenario=steroids`): Prednisolone 20 mg a day for an inflammatory disease: bone is lost fastest in the first year.
+  - **Six months in space** (`scenario=astronaut`): Without gravity the leg bones aren’t loaded, so the osteocytes call for bone to be removed: about 1% of the hip is lost every month.
+- Calcium and vitamin D:
+  - **Vitamin D deficiency: osteomalacia** (`scenario=rickets`): Little sun and little calcium in the diet: PTH rises, phosphate falls and new bone can’t harden.
+  - **Primary hyperparathyroidism** (`scenario=hpt`): A benign growth in one parathyroid gland makes too much PTH: calcium is too high and bone is slowly lost.
+  - **Chronic kidney disease** (`scenario=ckd`): Badly failing kidneys keep phosphate, make too little active vitamin D and too little EPO: PTH rises, bones weaken and anaemia follows.
+- Healing:
+  - **A smoker’s broken shin** (`scenario=fracture`): Twelve weeks after breaking the shin, a smoker’s bone is still less stiff than a non-smoker’s would be.
+- Marrow:
+  - **Marrow failure (aplastic anaemia)** (`scenario=aplastic`): The marrow loses most of its blood-making cells.
+  - **A cycle of chemotherapy** (`scenario=chemo`): Five days of chemotherapy stop the marrow dividing: neutrophils hit their lowest about two weeks later, then recover.
+  - **Giving blood** (`scenario=donation`): One donation of 470 mL: EPO rises and the marrow speeds up, but without extra iron it takes about two and a half months to recover.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A high calcium found by chance (`scenario=hpt`)
+- Six months in orbit (`scenario=astronaut`)
+- Failing kidneys, aching bones and tiredness (`scenario=ckd`)
+
+### The brain
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/brain.html · Text: https://drtomforce.github.io/HumanPhysiology/text/brain.txt
+
+Eighty-six billion neurons in 1.4 kilograms of soft tissue, running on the power of a dim light bulb and never fully switching off. Explore its regions, slow an impulse down to see the ions move, record its brain waves through a night’s sleep and see what happens when its blood supply fails.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/brain.html#<id> (add ?view=full to unfold everything).
+
+- **Four lobes, a little brain and a stalk** (#anatomy): The cerebrum has two hemispheres, each with frontal, parietal, temporal and occipital lobes, folded into ridges (gyri) and grooves (sulci).
+- **The action potential: a spark carried by salt** (#signals): At rest the inside of a neuron is about −65 mV.
+- **Sleep: the brain’s night shift** (#sleep): Sleep labs record brain waves (EEG), eye movements and chin muscle tone.
+- **Blood supply: four arteries and a ring** (#blood): Two internal carotid arteries and two vertebral arteries (which join into the basilar) feed the circle of Willis, which sends out the anterior, middle and posterior cerebral arteries.
+- **The brain through the lens of every body system** (#systems): The brain controls the other systems through nerves and hormones, and it depends on them for oxygen, fuel and a steady environment.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/brain.html?scenario=<id>.
+
+- Blood supply:
+  - **Stroke: left middle cerebral artery** (`scenario=mca`): The most common big stroke: weakness and numbness of the right face and arm, and trouble speaking.
+  - **Basilar artery stroke** (`scenario=basilar`): The artery to the brainstem and the back of the brain is blocked: dizziness, double vision, and in the worst case coma.
+  - **Blocked carotid, saved by the circle** (`scenario=carotid`): A whole carotid artery is blocked, yet the circle of Willis sends blood across from the other side.
+  - **Fainting** (`scenario=faint`): Blood pressure drops below what the brain can cope with, so blood flow falls and you black out.
+  - **Panic attack (over-breathing)** (`scenario=panic`): Breathing fast blows off CO₂, the brain’s arteries narrow and you feel dizzy and tingly.
+  - **High blood pressure lowered too fast** (`scenario=htnDrop`): After years of high pressure, the brain is used to it.
+- Nerve signals:
+  - **Multiple sclerosis** (`scenario=ms`): The immune system strips myelin off axons, so signals slow down or fail.
+  - **Very high potassium** (`scenario=hyperK`): Too much potassium outside the cells raises their resting voltage until they can’t fire at all.
+  - **Local anaesthetic** (`scenario=lidocaine`): The dentist’s injection blocks the sodium channels, so no signal can start: the tooth goes numb.
+- Sleep:
+  - **An all-nighter** (`scenario=allNighter`): 3 am and still awake: the brain stays busy while sleep pressure keeps rising.
+  - **Coffee at 4 pm** (`scenario=lateCoffee`): Bedtime, but a lot of the afternoon’s caffeine is still in your blood, hiding how sleepy you are.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- The dentist’s injection (`scenario=lidocaine`)
+- Breathing too fast, with tingling fingers (`scenario=panic`)
+- Potassium far too high (`scenario=hyperK`)
+
+### The ears
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/ears.html · Text: https://drtomforce.github.io/HumanPhysiology/text/ears.txt
+
+Two sense organs in one bone: a cochlea that hears sounds a millionth of the loudest you can bear and tells apart pitches a fraction of a semitone apart, and a balance organ that feels every turn and tilt of your head and keeps your eyes still as you run. Follow sound from the eardrum to a hair cell, play a tone and watch the wave it makes, give a person a hearing test, and spin them in a chair.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/ears.html#<id> (add ?view=full to unfold everything).
+
+- **Outer, middle and inner ear** (#anatomy): Sound is a wave of pressure in the air.
+- **From a wave to a nerve signal** (#hearing): The basilar membrane is stiff and narrow at the base and floppy and wide at the apex, so each place is tuned to one pitch: this is tonotopy.
+- **Testing someone’s hearing** (#test): Pure-tone audiometry measures your threshold, the quietest tone you can hear half the time, at pitches from 250 to 8,000 Hz.
+- **Keeping your balance and your eyes still** (#balance): The semicircular canals sense turning; the utricle and saccule sense tilt and moving in a straight line.
+- **Through the lens of every body system** (#systems): Your ears connect to almost every system in your body.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/ears.html?scenario=<id>.
+
+- Hearing:
+  - **Eleven years in a loud workshop** (`scenario=noise`): A joiner who has worked around saws at 98 dB(A) without ear defenders since 17.
+  - **Seventy-five and missing the punchline** (`scenario=presby`): Hearing fades with age, the high pitches first, in both ears.
+  - **A night at a rock concert** (`scenario=concert`): About 105 dB at the front: your ears can take only about five minutes of this a day before they start to be damaged.
+  - **A cochlear implant** (`scenario=implant`): A profoundly deaf right ear after meningitis.
+- The middle ear:
+  - **Glue ear after a cold** (`scenario=glue`): A four-year-old whose right ear has filled with sticky fluid after a cold.
+  - **A stapes stuck in place** (`scenario=otoscl`): New bone has grown around the stapes and fixed it.
+  - **Landing with a cold** (`scenario=plane`): A blocked nose on a plane: as the plane comes down, the Eustachian tube won’t open, the eardrum is sucked in, and the ear hurts and feels blocked.
+- Balance:
+  - **A Ménière’s attack** (`scenario=menieres`): Suddenly the room spins for hours, the right ear roars and feels full, and low sounds go muffled.
+  - **Dizzy when rolling over in bed** (`scenario=bppv`): For a few seconds the room spins whenever she lies down or rolls onto her right side.
+  - **Vestibular neuritis** (`scenario=neuritis`): After a cold, the right balance nerve stops working.
+  - **Gentamicin in intensive care** (`scenario=genta`): A long course of the antibiotic gentamicin has killed many balance hair cells in both ears.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Turning the TV up (`scenario=glue`)
+- The workshop and the pub (`scenario=noise`)
+- When the bed spins (`scenario=bppv`)
+
+### The eyes
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/eyes.html · Text: https://drtomforce.github.io/HumanPhysiology/text/eyes.txt
+
+Two 24-millimetre cameras that focus themselves, see in starlight and sunshine, tell your body clock the time and send a million signals each to the brain. Look inside an eye and its retina, set the pressure in it, focus near and far with glasses and age, flash a light on a single rod, sit in the dark for forty minutes, mix colours, and place a lesion in the pathway to the brain to see what each eye loses.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/eyes.html#<id> (add ?view=full to unfold everything).
+
+- **Anatomy of the eye** (#anatomy): The eyeball has three layers: the tough white sclera outside (clear at the front, where it is the cornea), the choroid with its blood vessels, and the retina inside.
+- **Focusing an image** (#focus): The eye works like a camera with an automatic focus.
+- **Catching light and colour** (#light): In the dark, a rod or cone has channels open that let a ‘dark current’ flow.
+- **From the eyes to the brain** (#pathways): Each optic nerve carries a million fibres.
+- **Through the lens of every body system** (#systems): Your eyes work with every other system in your body.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/eyes.html?scenario=<id>.
+
+- Focusing:
+  - **Short sight at school** (`scenario=myopia`): A −3 D myope (eyeball ~1 mm too long) looking at the board: blurred far away, clear up close.
+  - **Arms too short at 56** (`scenario=presbyopia`): At 56 the lens can’t focus close enough to read at 40 cm.
+  - **A cloudy lens at 75** (`scenario=cataract`): A moderate cataract: misty, dim and dazzled, and glasses don’t help.
+- Pressure in the eye:
+  - **A pressure she couldn’t feel** (`scenario=glaucoma`): Open-angle glaucoma: the drain is clogged, the pressure is high, and patches of side vision have gone without her noticing.
+  - **A red, painful eye in a dim room** (`scenario=angle`): Acute angle closure: in a long-sighted eye with a crowded front, the iris blocks the drain when the pupil widens in the dim light, and the pressure shoots up.
+- Light and the retina:
+  - **Lost in the dark** (`scenario=nightblind`): Vitamin A deficiency: too little rhodopsin, so the rods barely recover in the dark.
+  - **Red–green colour blindness** (`scenario=colour`): The commonest kind: green cones tuned too close to red ones.
+  - **A hole in the middle at 80** (`scenario=amd`): Macular degeneration: the centre of the retina is damaged, so faces and print disappear in the middle while side vision stays.
+- Pathways to the brain:
+  - **Bumping into door frames** (`scenario=pituitary`): A pituitary tumour presses on the optic chiasm from below: both outer halves of the field go.
+  - **A stroke at the back of the brain** (`scenario=stroke`): A stroke in the right visual cortex: the left half of the world goes from both eyes, but the centre is spared.
+  - **A painful blur in one eye** (`scenario=neuritis`): Optic neuritis: the left optic nerve is inflamed.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A pressure she couldn’t feel (`scenario=glaucoma`)
+- Bumping into door frames (`scenario=pituitary`)
+- Arms too short (`scenario=presbyopia`)
+
+### The endocrine glands
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/glands.html · Text: https://drtomforce.github.io/HumanPhysiology/text/glands.txt
+
+The pituitary under your brain, the thyroid in your neck and an adrenal gland on each kidney: three glands, one chain of command. Watch their hormones follow the day, grow a pituitary tumour and see which axes fail, run twenty weeks of thyroid tests through Graves' disease and Hashimoto's, and stop a course of steroids too quickly.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/glands.html#<id> (add ?view=full to unfold everything).
+
+- **Three glands, one chain of command** (#anatomy): The hypothalamus, at the base of the brain, controls the pituitary in two ways.
+- **The pituitary and its axes** (#pituitary): An adenoma is a benign tumour of one type of pituitary cell.
+- **The thyroid: iodine, a store and a feedback loop** (#thyroid): Thyroid hormone comes in two forms.
+- **The adrenals: cortisol through the day, and under stress** (#adrenal): ACTH from the pituitary tells the middle layer of the cortex to make cortisol, and cortisol turns ACTH down.
+- **Through the lens of every body system** (#systems): Thyroid hormone and cortisol act on nearly every tissue, and the other systems feed back on the glands in turn.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/glands.html?scenario=<id>.
+
+- Pituitary:
+  - **Missed periods and milk: a prolactinoma** (`scenario=prolactinoma`): A woman of 28 whose periods have stopped.
+  - **The prolactinoma on cabergoline** (`scenario=prlcab`): The same woman after a few months of cabergoline tablets.
+  - **Bumping into door frames: a macroadenoma** (`scenario=macro`): A man of 55 with headaches, tiredness, low sex drive and trouble seeing to the sides.
+  - **Rings that no longer fit: acromegaly** (`scenario=acromegaly`): Over years, bigger hands and feet, a heavier jaw and sweating.
+  - **Cushing's disease** (`scenario=cushingd`): A 6 mm pituitary tumour making ACTH.
+- Thyroid:
+  - **Tired and cold: Hashimoto's thyroiditis** (`scenario=hashimoto`): A woman of 45, tired, cold and gaining weight.
+  - **Hashimoto's on levothyroxine** (`scenario=hashit4`): The same woman, six weeks after starting 100 µg of levothyroxine a day.
+  - **Racing heart and weight loss: Graves' disease** (`scenario=graves`): A woman of 32 with a fast heart, shaking hands, weight loss and a swollen neck.
+  - **Graves' disease on carbimazole** (`scenario=gravescbz`): The same woman six weeks into carbimazole 30 mg a day.
+  - **Not enough iodine** (`scenario=iodine`): A diet with only 30 µg of iodine a day, no milk, fish or iodised salt.
+- Adrenal:
+  - **Exhausted and salt-craving: Addison's disease** (`scenario=addison`): A man of 40, exhausted, dizzy on standing, craving salt, with darker skin.
+  - **Addison's disease on replacement** (`scenario=addisonhc`): The same man on hydrocortisone three times a day and fludrocortisone.
+  - **Steroids stopped suddenly** (`scenario=predstop`): After 12 weeks of prednisolone 20 mg a day for a flare of an illness, the tablets were stopped all at once yesterday.
+  - **An adrenal tumour making cortisol** (`scenario=adrad`): A lump in one adrenal gland that makes cortisol by itself.
+  - **Attacks of pounding headache: phaeochromocytoma** (`scenario=phaeo`): Attacks of headache, sweating and a racing heart, with very high blood pressure.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Bumping into door frames (`scenario=macro`)
+- Six weeks of tablets (`scenario=gravescbz`)
+- Stopping the steroids (`scenario=predstop`)
+
+### The stomach & gut
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/gut.html · Text: https://drtomforce.github.io/HumanPhysiology/text/gut.txt
+
+About five metres of muscular tube that grinds your food, dissolves it in acid and enzymes, soaks it up through a surface the size of a small flat, and tells your brain when you’ve had enough. Follow a meal from stomach to colon, watch the muscle’s pacemakers at work, turn the acid up and down, and meet the trillions of microbes that live at the far end.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/gut.html#<id> (add ?view=full to unfold everything).
+
+- **A tube five metres long, folded into your belly** (#anatomy): The tract runs from the oesophagus through the stomach (fundus, body, antrum and pylorus), the small intestine (duodenum, jejunum and ileum) and the large intestine (caecum and appendix, colon and rectum).
+- **Motility: the muscle that mixes and moves** (#motility): Pacemaker cells (the interstitial cells of Cajal) make the smooth muscle’s voltage rise and fall in slow waves, about 3 a minute in the stomach and 12 in the duodenum.
+- **Secretion and digestion: acid, enzymes and a huge surface** (#digest): Parietal cells pump hydrogen ions into the stomach using the proton pump, driven by three messengers: acetylcholine from nerves, the hormone gastrin and histamine.
+- **The gut–brain axis and the microbes that live with you** (#axis): Cells in the gut lining release hormones: ghrelin from the empty stomach makes you hungry, while CCK, GLP-1 and PYY released by food make you feel full.
+- **Through the lens of every body system** (#systems): The gut feeds every other system, but it also depends on them: blood to carry away what it absorbs, nerves and hormones to run it, and immune cells to guard its huge surface.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/gut.html?scenario=<id>.
+
+- Stomach:
+  - **A duodenal ulcer from H. pylori** (`scenario=hpylori`): Bacteria in the stomach turn the acid up and weaken the lining: an ulcer forms just past the pylorus.
+  - **NSAIDs, protected by a PPI** (`scenario=nsaidPpi`): Painkillers weaken the stomach lining, but a proton-pump inhibitor keeps acid so low that the ulcer heals.
+- Absorption:
+  - **Lactose intolerance and a glass of milk** (`scenario=lactose`): No lactase: the milk sugar reaches the colon, where bacteria ferment it into gas.
+  - **Coeliac disease** (`scenario=coeliac`): Gluten in the toast damages the villi: less is absorbed, more reaches the colon, and the stools are loose.
+  - **Cholera** (`scenario=cholera`): Cholera toxin makes the gut pour out salt and water: many litres a day.
+  - **Cholera treated with oral rehydration** (`scenario=ors`): The toxin is still there, but sugar and salt in the drink pull water back in through SGLT1.
+- Movement:
+  - **Diabetic gastroparesis** (`scenario=gastroparesis`): Long-term diabetes has damaged the pacemaker cells: the stomach empties far too slowly, and you feel sick and full.
+  - **Opioids on a low-fibre diet** (`scenario=opioid`): Strong painkillers quieten the gut’s nerves and little fibre gives little bulk: hard stools, a slow colon.
+  - **A GLP-1 drug and a fry-up** (`scenario=glp1`): The medicine slows the stomach and makes you full fast: a big greasy meal sits there for hours.
+  - **A run straight after a fry-up** (`scenario=runFull`): The fry-up meets a hard run: blood is sent to the legs and the stomach barely empties.
+- Diet and microbes:
+  - **A course of antibiotics** (`scenario=abx`): Antibiotics kill gut bacteria as well as germs: less fermentation, looser stools.
+  - **A high-fibre diet** (`scenario=highFibre`): Plenty of fibre feeds the good bacteria, makes more of their useful acids and keeps things moving.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Litres of watery diarrhoea (`scenario=cholera`)
+- A cheap drink that saves lives (`scenario=ors`)
+- A big glass of milk (`scenario=lactose`)
+
+### The heart
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/heart.html · Text: https://drtomforce.github.io/HumanPhysiology/text/heart.txt
+
+A fist-sized double pump that beats about 100,000 times a day. Open it up, watch one beat in slow motion, follow its own blood supply and the electrical wiring that keeps it in time, then see how it works with every other system in the body.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/heart.html#<id> (add ?view=full to unfold everything).
+
+- **Four chambers, four valves, two pumps** (#anatomy): The heart is two pumps side by side.
+- **One beat, in slow motion** (#physiology): Each cardiac cycle has systole (contraction and ejection) and diastole (relaxation and filling).
+- **Coronary arteries: feeding the pump** (#coronary): Two coronary arteries leave the aorta just above the aortic valve.
+- **The conduction system: a beat starts with a spark** (#conduction): The SA node fires on its own.
+- **The heart through the lens of every body system** (#systems): The heart serves every body system, and almost every system feeds back on the heart.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/heart.html?scenario=<id>.
+
+- Coronary arteries:
+  - **Inferior heart attack** (`scenario=inferiorMI`): The right coronary artery is blocked: the bottom wall dies, the heart slows and signals take longer to reach the ventricles.
+  - **Inferior heart attack with complete heart block** (`scenario=inferiorCHB`): Same blocked artery, but now no signals get through the AV node: a slow backup pacemaker keeps the ventricles going.
+  - **Large anterior heart attack** (`scenario=anteriorMI`): The main artery down the front is blocked near its start, so a big part of the pump stops squeezing.
+  - **Angina on exercise** (`scenario=angina`): A fatty plaque narrows the LAD by three quarters.
+  - **Angina at rest** (`scenario=unstable`): The right coronary artery is narrowed by 90%: the bottom wall is short of blood even at rest.
+  - **Narrowed side branch on exercise** (`scenario=marginal`): A small side branch on the left side of the heart is 80% narrowed.
+  - **Heart attack hidden by LBBB** (`scenario=lbbbMI`): A heart attack in someone whose left bundle branch is blocked: the wall is starved but the ECG can’t show it clearly.
+  - **Widespread atherosclerosis** (`scenario=athero`): Hardened, stiff arteries: blood pressure swings wider and the fingertip pulse loses its notch and second bump.
+- Pump and pressure:
+  - **Heart failure** (`scenario=failure`): A weak, overfilled heart: it squeezes poorly, the body holds on to fluid and tightens the arteries to keep up the pressure.
+  - **High blood pressure** (`scenario=htn`): Tight arteries make the heart push against a much higher pressure, so each beat ejects less.
+  - **Septic shock** (`scenario=sepsis`): Infection makes the arteries go floppy and fluid leaks out of the blood: the heart races to keep the pressure up.
+- Rhythm:
+  - **Fast atrial fibrillation** (`scenario=fastAF`): The atria quiver and stress hormones push the rate up: fast, irregular beats with little time to fill.
+- Healthy hearts:
+  - **Athlete’s heart at rest** (`scenario=athlete`): A trained heart beats slowly at rest but pumps a lot with each beat.
+- Valves:
+  - **Aortic stenosis in an older person** (`scenario=agedAS`): A 78-year-old's aortic valve has stiffened with calcium.
+  - **Mitral stenosis with atrial fibrillation** (`scenario=msAF`): A narrow mitral valve after rheumatic fever, and the stretched atrium has started to fibrillate.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Chest pain, and a blocked artery at the bottom of the heart (`scenario=inferiorMI`)
+- The same blocked artery, and a very slow pulse (`scenario=inferiorCHB`)
+- A dangerous infection, warm hands and a low blood pressure (`scenario=sepsis`)
+
+### The kidneys
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html · Text: https://drtomforce.github.io/HumanPhysiology/text/kidneys.txt
+
+Two fist-sized filters that clean your whole blood plasma about 60 times a day, keep almost all of it, and from what is left make exactly the urine you need: dilute after a big drink, dark and concentrated after a night or a run. Watch a nephron at work, squeeze the glomerulus, build the gradient that saves water, and see how the kidneys keep your blood’s salt, water and acid in balance.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html#<id> (add ?view=full to unfold everything).
+
+- **A million filters in a bean** (#anatomy): The kidney has an outer cortex, where the filters (glomeruli) sit, and an inner medulla made of 8–18 pyramids full of tubules.
+- **Filtration: blood pressure pushes plasma through a sieve** (#filtration): Filtration depends on a balance of pressures (Starling forces): blood pressure in the glomerular capillary pushes fluid out, while the pressure in Bowman’s capsule and the pull of the proteins left in the blood (oncotic pressure) push back.
+- **Concentrating urine: a salty gradient and a hormone** (#concentrate): The ascending limb of the loop pumps salt out but lets no water follow, so the deep medulla becomes very salty (up to ~1200 mOsm/kg).
+- **Acid–base: the kidneys and lungs share the job** (#balance): pH depends on the ratio of bicarbonate (HCO₃⁻, controlled by the kidneys) to carbon dioxide (CO₂, controlled by the lungs).
+- **The kidneys through the lens of every body system** (#systems): The kidneys are part of the urinary system, but they also make hormones (renin, EPO, active vitamin D), control blood volume and pressure, and balance salt, water, potassium, calcium and acid for every other system.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html?scenario=<id>.
+
+- Blood flow and filtration:
+  - **Dehydrated after a long run** (`scenario=dry`): No water during and after a run in the heat: ADH and renin high, urine scarce and dark, blood getting more concentrated.
+  - **Bleeding: shock** (`scenario=bleed`): Blood pressure falls below what autoregulation can handle: filtration collapses, renin and ADH soar, almost no urine (prerenal kidney injury).
+  - **A kidney stone blocking the ureter** (`scenario=stone`): Urine can’t drain, so pressure backs up into Bowman’s capsule: filtration falls and the pelvis swells (hydronephrosis).
+  - **Chronic kidney disease** (`scenario=ckd`): Most nephrons lost: GFR low, urine can’t be concentrated or diluted much, and acid builds up in the blood.
+  - **Narrowed renal artery + ACE inhibitor** (`scenario=rasAce`): With a narrow artery, angiotensin II squeezing the outflow arteriole keeps filtration going.
+- Acid and salts:
+  - **Uncontrolled diabetes (DKA)** (`scenario=diabetes`): Too much sugar to take back: it spills into the urine, drags water with it, and ketoacids make the blood acidic.
+  - **COPD: years of CO₂ retention** (`scenario=copd`): The lungs can’t blow off enough CO₂, but over days the kidneys keep extra bicarbonate, so pH is nearly normal.
+  - **Days of vomiting** (`scenario=vomit`): Stomach acid is lost and bicarbonate builds up; breathing slows a little to compensate.
+- Drugs:
+  - **An SGLT2 inhibitor** (`scenario=sglt2`): A diabetes and kidney medicine: the kidney lets about 60 g of sugar a day go, and filtration settles a little lower, which protects it.
+  - **A loop diuretic (furosemide)** (`scenario=loop`): The salt pump in the loop is blocked: the medulla loses its salt, lots of urine is made, and potassium is lost.
+- Water:
+  - **Central diabetes insipidus** (`scenario=cdi`): No ADH: litres of dilute urine and a raging thirst.
+  - **Nephrogenic DI (lithium)** (`scenario=ndi`): Plenty of ADH, but the kidney can’t respond.
+  - **SIADH** (`scenario=siadh`): Too much ADH for days: water is kept and blood sodium falls.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A long run in the heat, and nothing to drink (`scenario=dry`)
+- A new tablet, and normal blood sugar (`scenario=sglt2`)
+- A cough, a scan and a hormone that won’t switch off (`scenario=siadh`)
+
+### The liver
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/liver.html · Text: https://drtomforce.github.io/HumanPhysiology/text/liver.txt
+
+One and a half kilograms of chemical factory that gets the first look at everything you absorb. It banks sugar after meals and spends it overnight, makes new glucose and ketones when you fast, defuses drugs and alcohol, and turns the colour of old red cells into bile. Watch the blood flow through a lobule, fast for three days, take too much paracetamol, and make someone yellow in three different ways.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/liver.html#<id> (add ?view=full to unfold everything).
+
+- **Two blood supplies, one way out** (#anatomy): The liver has two blood supplies: the portal vein brings nutrient-rich blood from the gut and spleen (about three-quarters of the flow) and the hepatic artery brings oxygen (about a quarter).
+- **Banking sugar, spending it, and making more** (#metabolism): Insulin after a meal tells the liver to store glucose as glycogen and make fat from any extra.
+- **Defusing drugs, and when it goes wrong** (#detox): Phase I enzymes (cytochrome P450) change a drug’s chemistry, and phase II enzymes attach a tag such as glucuronide or sulfate so the kidneys or bile can remove it.
+- **Old red cells, yellow skin** (#bile): Haem from old red cells becomes unconjugated bilirubin, which travels on albumin to the liver.
+- **Through the lens of every body system** (#systems): The liver works with every system in your body.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/liver.html?scenario=<id>.
+
+- Liver damage:
+  - **Fatty liver from too much sugar** (`scenario=fatty`): Lots of sugary food fills the liver with fat.
+  - **Cirrhosis with portal hypertension** (`scenario=cirrhosis`): Years of damage have scarred the liver.
+  - **Alcohol-related liver disease** (`scenario=alcohol`): Heavy drinking over years has made the liver fatty and scarred.
+  - **Acute viral hepatitis** (`scenario=hepatitis`): A virus inflames the liver.
+- Bile and bilirubin:
+  - **A gallstone in the common bile duct** (`scenario=stone`): A stone blocks the bile duct.
+  - **Gilbert’s syndrome, fasting** (`scenario=gilbert`): A common, harmless gene change slows bilirubin tagging.
+  - **Haemolytic anaemia** (`scenario=haem`): Red cells are breaking down too fast, so the liver gets more bilirubin than it can handle.
+- Poisons and antidotes:
+  - **A paracetamol overdose, no treatment** (`scenario=overdose`): 24 grams of paracetamol (48 tablets) uses up the liver’s glutathione.
+  - **The same overdose, NAC at 8 hours** (`scenario=nac`): The same overdose, but the antidote is started 8 hours later.
+- Fuel:
+  - **Three days without food** (`scenario=fast`): No food for three days: the liver uses up its sugar store in about a day, then makes new sugar and ketones for the brain.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Far too many painkillers (`scenario=overdose`)
+- The antidote, eight hours later (`scenario=nac`)
+- Three days without food (`scenario=fast`)
+
+### The lungs
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/lungs.html · Text: https://drtomforce.github.io/HumanPhysiology/text/lungs.txt
+
+Two spongy bags of 300 million tiny air sacs with a surface about the size of a badminton court, where every drop of your blood meets fresh air less than a thousandth of a millimetre away. Watch them breathe, test them like a doctor, follow oxygen into a red cell and see how your brainstem decides how hard to breathe.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/lungs.html#<id> (add ?view=full to unfold everything).
+
+- **A tree of airways ending in 300 million air sacs** (#anatomy): The trachea divides into two main bronchi, then into smaller and smaller bronchi and bronchioles, about 23 generations in all, ending in grape-like clusters of alveoli.
+- **Breathing: a bellows driven by the diaphragm** (#mechanics): Breathing in is active: the diaphragm contracts and flattens, the ribs lift, and the pressure around the lungs (pleural pressure) becomes more negative, so the lungs expand and the pressure in the alveoli falls below air pressure.
+- **Gas exchange: oxygen in, carbon dioxide out** (#exchange): Gases move by diffusion, from high partial pressure to low.
+- **Control of breathing: the brainstem’s autopilot** (#control): A rhythm generator in the medulla sends bursts down the phrenic nerves to the diaphragm.
+- **The lungs through the lens of every body system** (#systems): Every system depends on the lungs for O₂, and the lungs depend on the heart, the brain, the muscles and the blood.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/lungs.html?scenario=<id>.
+
+- Airways:
+  - **Asthma attack** (`scenario=asthma`): Narrow, mucus-filled airways: breathing out is slow and hard, and some air gets trapped.
+  - **COPD on a plane** (`scenario=copdPlane`): Cabin air at cruising height is like being on a 2,400 m mountain.
+- Gas exchange:
+  - **Pulmonary fibrosis on a run** (`scenario=fibrosisRun`): Scarred lungs manage at rest, but in exercise blood rushes past too fast for oxygen to cross the thick wall.
+  - **Pneumonia** (`scenario=pneumonia`): An infected lobe fills with fluid.
+  - **Pulmonary embolism** (`scenario=pe`): A clot blocks a lung artery: air with no blood in one part, too much blood in the rest.
+- Altitude:
+  - **Summit of Everest** (`scenario=everest`): At 8,848 m the air has a third of the oxygen pressure of sea level: you breathe as hard as you can and blood oxygen is still very low.
+  - **A week at altitude** (`scenario=acclimatised`): After a week high up, red cells make more 2,3-BPG, so haemoglobin hands oxygen to the tissues more easily.
+- Control of breathing:
+  - **Diabetic ketoacidosis** (`scenario=dka`): With no insulin, the liver makes acids called ketones and the blood turns acidic.
+  - **Fever** (`scenario=fever`): A hot body shifts the oxygen curve to the right: haemoglobin lets go of oxygen more easily where it’s needed.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A wheezy night and a blow into a tube (`scenario=asthma`)
+- On top of the world (`scenario=everest`)
+- A week in the mountains (`scenario=acclimatised`)
+
+### The muscles
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/muscles.html · Text: https://drtomforce.github.io/HumanPhysiology/text/muscles.txt
+
+More than 600 skeletal muscles, a third to two-fifths of your weight, turn chemical energy into force. Zoom from a whole muscle to one sarcomere, follow calcium into a fibre and watch myosin heads pull, recruit 120 motor units from a whisper to all-out, and run until the glycogen runs out.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/muscles.html#<id> (add ?view=full to unfold everything).
+
+- **From a whole muscle to one sarcomere** (#anatomy): A muscle is wrapped in connective tissue and joined to bone by tendons.
+- **Calcium, cross-bridges and sliding filaments** (#contraction): The action potential runs down the T-tubules.
+- **Recruiting motor units: from a whisper to all-out** (#recruitment): A motor unit is one motor neuron and all the fibres it supplies, from a few in an eye muscle to over a thousand in a thigh muscle.
+- **Fuel, fatigue and training** (#energy): ATP is remade three ways: phosphocreatine (instant, lasts ~10 s of sprinting), glycolysis (fast, makes lactate) and oxidation in mitochondria (slow to start, lasts for hours).
+- **Through the lens of every body system** (#systems): Muscles move you, but they also warm you, store fuel, pump blood back to the heart and even send messages to other organs.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/muscles.html?scenario=<id>.
+
+- Nerve to muscle:
+  - **Myasthenia gravis** (`scenario=mg`): The immune system has destroyed most of the receptors for the nerve’s messenger.
+  - **Myasthenia on neostigmine** (`scenario=mgNeo`): A drug that slows the breakdown of acetylcholine gives each signal a better chance.
+  - **Botulinum toxin** (`scenario=botox`): The toxin stops the nerve releasing acetylcholine, so the muscle can’t contract at all.
+- Contraction:
+  - **A cramp** (`scenario=cramp`): Part of the muscle fires on its own and won’t stop.
+  - **Rigor mortis** (`scenario=rigor`): After death ATP runs out, so the myosin heads stay stuck to actin and the muscles go stiff.
+  - **Malignant hyperthermia** (`scenario=mh`): An inherited faulty calcium channel opens wide under anaesthetic gas: the muscles contract and overheat.
+  - **Malignant hyperthermia, treated** (`scenario=mhDan`): Dantrolene closes the leaky channels and the crisis settles.
+- Fuel:
+  - **A marathon without fuel** (`scenario=wall`): A trained runner sets off at marathon pace with no drinks or gels and runs out of glycogen near 28 km.
+  - **A fuelled marathon** (`scenario=wallFuel`): The same runner, carbohydrate-loaded and taking 60 g of carbohydrate an hour, finishes without hitting the wall.
+- Training and disuse:
+  - **Twelve weeks of endurance training** (`scenario=trained`): More mitochondria and capillaries: the same evening run now feels easier, with less lactate and a lower heart rate.
+  - **Three weeks in bed** (`scenario=bedrest`): Lying in bed for three weeks: muscles shrink and weaken, and the same jog becomes hard work.
+  - **An unaccustomed downhill run** (`scenario=downhill`): Running downhill stretches the thigh muscles while they work.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Drooping eyelids by the evening (`scenario=mg`)
+- A tablet that makes the signal last longer (`scenario=mgNeo`)
+- Hitting the wall at 30 km (`scenario=wall`)
+
+### The pancreas
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html · Text: https://drtomforce.github.io/HumanPhysiology/text/pancreas.txt
+
+A soft, 80-gram gland behind the stomach that does two jobs at once. Most of it makes a litre of digestive juice a day; scattered through it, a million tiny islets sense your blood sugar and answer with insulin and glucagon within seconds. Follow glucose into a β-cell, run a glucose tolerance test, take the β-cells away, clog the ducts with cystic fibrosis and watch the juice respond to a meal.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html#<id> (add ?view=full to unfold everything).
+
+- **Two glands in one** (#anatomy): The pancreas is about 15 cm long and lies across the back of your abdomen.
+- **From glucose to insulin in a few seconds** (#beta): Glucose enters the β-cell and is broken down to make ATP.
+- **Holding blood sugar between 4 and 8** (#glucose): In a glucose tolerance test you drink 75 g of glucose and blood sugar is measured for two hours.
+- **A litre of juice a day, made to order** (#juice): Acid entering the duodenum releases the hormone secretin, which tells the duct cells to send water and bicarbonate.
+- **Through the lens of every body system** (#systems): The pancreas works with every system in your body.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/pancreas.html?scenario=<id>.
+
+- Type 1 diabetes:
+  - **Type 1 diabetes, a day without insulin** (`scenario=t1dka`): The β-cells are gone and no insulin has been injected for a day.
+  - **Type 1 diabetes on insulin** (`scenario=t1d`): Long-acting insulin plus a dose with the glucose drink keep sugar close to normal.
+  - **Too much insulin: a hypo** (`scenario=hypo`): Too big an insulin dose for the drink: sugar crashes, and glucagon fails to rescue it.
+- Type 2 diabetes:
+  - **Insulin resistance, still compensated** (`scenario=ir`): The body barely listens to insulin, but the β-cells make much more, so sugar stays nearly normal.
+  - **Type 2 diabetes** (`scenario=t2d`): The body is resistant to insulin and the β-cells can no longer keep up.
+  - **Type 2 diabetes on a GLP-1 drug** (`scenario=t2dglp`): A GLP-1 drug boosts insulin when sugar is high, lowers glucagon and slows the stomach.
+  - **Type 2 diabetes on a sulfonylurea** (`scenario=t2dsu`): A tablet that forces β-cells to release insulin, whatever the sugar level.
+  - **Measuring insulin resistance with a clamp** (`scenario=clamp`): Insulin is held high and sugar is dripped in to hold blood sugar steady.
+- Digestive juice:
+  - **Acute pancreatitis** (`scenario=panc`): Enzymes switched on too early start digesting the pancreas.
+  - **Cystic fibrosis** (`scenario=cf`): A faulty CFTR channel makes the juice thick.
+  - **Cystic fibrosis with enzyme capsules** (`scenario=cfpert`): Capsules of pancreatic enzymes taken with the meal do the missing job.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A day without insulin (`scenario=t1dka`)
+- Too much insulin before a small meal (`scenario=hypo`)
+- Two tablets for the same diabetes (`scenario=t2dsu`)
+
+### The reproductive organs
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/reproductive.html · Text: https://drtomforce.github.io/HumanPhysiology/text/reproductive.txt
+
+The hypothalamus, the pituitary and the gonads work as one axis, kept going by pulses. Switch between the female and male organs, open any part, and watch the pulses run at the body's own hour.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/reproductive.html#<id> (add ?view=full to unfold everything).
+
+- **The organs, and the axis above them** (#anatomy): The reproductive organs are the bottom level of a three-level axis: the hypothalamus sends GnRH in pulses to the pituitary, the pituitary answers with LH and FSH, and the gonad answers with its own hormones, which feed back on both levels above.
+- **A pulse generator, and what answers it** (#axis): GnRH is released in pulses, and the pituitary reads the rhythm, not just the amount.
+- **One cycle, day by day** (#cycle): Nothing here is on a timer: the cycle is the loop running.
+- **A production line seventy-four days long** (#sperm): Spermatogenesis is a conveyor belt: a cohort commits each day, spends 74 days crossing the wall of the tubule, and then another five maturing in the epididymis.
+- **Through the lens of every body system** (#systems): One organ, ten systems: the same gonads that make eggs or sperm also make the hormones that shape bone, blood, skin and brain.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/reproductive.html?scenario=<id>.
+
+- The cycle:
+  - **On the combined pill** (`scenario=pill`): Oestrogen and progestogen from outside hold the signals down, so no follicle is selected and no egg is released.
+  - **Polycystic ovaries** (`scenario=pcos`): Lots of small follicles, too much androgen, and none of them finishes.
+  - **Training hard, eating too little** (`scenario=fha`): Not enough food for the training, so the brain slows the pulses and the cycle stops.
+  - **The menopause** (`scenario=menopause`): The ovaries have no follicles left: no oestradiol, no cycle, and the pituitary's hormones climb.
+  - **An egg is fertilised** (`scenario=pregnancy`): The embryo's own hormone keeps the corpus luteum alive, so progesterone stays high and the period never comes.
+- The hormone axis:
+  - **GnRH that never arrives** (`scenario=kallmann`): The hypothalamus sends no pulses at all.
+  - **A pump every 90 minutes** (`scenario=pump`): A pump gives the missing pulses, and the whole axis comes back to life.
+  - **A week into a GnRH agonist** (`scenario=agonist`): A drug that gives GnRH all the time.
+  - **Testosterone from a vial** (`scenario=steroids`): Plenty of testosterone in the blood, none of it made by the testis — and sperm production falls away.
+  - **A gonad that cannot answer** (`scenario=primary`): The gonad has almost stopped working, so the pituitary shouts: LH and FSH climb high.
+  - **Pulses twice as fast** (`scenario=fast`): Knocking twice as often tilts the pituitary towards LH and away from FSH.
+- Sperm:
+  - **Klinefelter syndrome** (`scenario=klinefelter`): Small firm testes, no sperm in the semen, and the pituitary shouting because the tubules cannot answer.
+  - **A varicocele** (`scenario=varicocele`): Enlarged veins warm the testis by a couple of degrees, and the count falls over the next few months.
+  - **A vasectomy** (`scenario=vasectomy`): The tube is cut on day 0.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- The drug that first makes it worse (`scenario=agonist`)
+- Plenty of testosterone, no sperm (`scenario=steroids`)
+- The same molecule, given differently (`scenario=pump`)
+
+### The skin
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/skin.html · Text: https://drtomforce.github.io/HumanPhysiology/text/skin.txt
+
+About 2 square metres and 4 kilograms of waterproof wrapper, radiator and sense organ. Look inside a block of skin, balance the heat of a run, a heatwave or a cold lake with sweat, skin blood flow and shivering, feel a touch through four kinds of receptor, rub a bang better at the spinal gate, go out in the sun for a burn or for vitamin D, and heal a cut and a burn.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/skin.html#<id> (add ?view=full to unfold everything).
+
+- **A block of skin, layer by layer** (#anatomy): The epidermis is mostly keratinocytes, which are made in the basal layer and flatten and die as they move up, until the stratum corneum on top is about 15–20 layers of dead cells glued with fats.
+- **Keeping 37 °C: heat in, heat out** (#heat): Heat leaves the skin in four ways: radiation (warm skin glows invisible infrared), convection (moving air carries heat off), conduction (into anything touching you, such as cold water) and evaporation of sweat.
+- **Touch, vibration and the pain gate** (#touch): Four kinds of mechanoreceptor sit in the skin.
+- **Sun, barrier and healing** (#sun): UVB (280–315 nm) is absorbed in the epidermis, where it turns 7-dehydrocholesterol into previtamin D and damages DNA.
+- **Through the lens of every body system** (#systems): Skin does much more than wrap you up.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/skin.html?scenario=<id>.
+
+- Heat and cold:
+  - **The evening run** (`scenario=run`): The body’s own run: an hour at 20 °C in running kit.
+  - **Heat stroke on a humid day** (`scenario=heatstroke`): The same run at 34 °C, humid and sunny, by someone not used to the heat: sweat can’t dry, and the core passes 40 °C.
+  - **Fallen into a cold lake** (`scenario=hypothermia`): Water at 10 °C draws heat out of the skin about 25 times faster than air at the same temperature.
+  - **A fever starting** (`scenario=fever`): An infection turns the thermostat up by 2 °C: the person feels cold, shivers and goes pale until the core catches up.
+- Sun:
+  - **Two hours on a Mediterranean beach** (`scenario=sunburn`): Fair skin in swimwear at noon in midsummer: a bad sunburn tomorrow, and much more DNA damage, for little extra vitamin D.
+  - **A winter walk in the UK** (`scenario=wintersun`): An hour outside at noon in January, with only the face and hands showing: no burn, and almost no vitamin D.
+- Barrier and wounds:
+  - **Eczema** (`scenario=eczema`): A faulty skin barrier: gaps in the top layer let water out and irritants in.
+  - **A diabetic foot** (`scenario=diabfoot`): Years of diabetes have damaged the nerves in the feet.
+  - **A large scald** (`scenario=burn`): Boiling water over both arms and the front of the body: 36% of the skin, needing about 10 litres of fluid in the first day.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A runner collapses on a sticky summer day (`scenario=heatstroke`)
+- Shivering under the duvet (`scenario=fever`)
+- An hour in the January sun (`scenario=wintersun`)
+
+### Spleen & lymph nodes
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/spleen.html · Text: https://drtomforce.github.io/HumanPhysiology/text/spleen.txt
+
+Two filters: the spleen for the blood and the lymph nodes for the lymph. Look inside the spleen, a node and the whole lymphatic tree as they follow the body’s day, then squeeze red cells through the spleen’s slits: give them spherocytosis, sickle cell disease or malaria, take the spleen out or let it swell, and watch the lifespan, the haemoglobin, the platelets and the bilirubin.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/spleen.html#<id> (add ?view=full to unfold everything).
+
+- **Two filters: one for the blood, many for the lymph** (#anatomy): The spleen sits in the bloodstream and the lymph nodes sit along the lymph vessels, so between them they check both fluids for germs, and the spleen also removes worn-out red cells.
+- **Squeezing through the slits** (#slits): In the red pulp, blood leaves open-ended vessels and must find its way back into the veins through slits between the cells of the sinus walls.
+- **Lymphocytes on patrol, round and round** (#recirc): A lymphocyte spends only about half an hour at a time in the blood.
+- **Survival of the best fit: a germinal centre** (#gc): About four days after a vaccine, a few B cells that recognise it start a germinal centre in a follicle.
+- **Through the lens of every body system** (#systems): The spleen and nodes are part of the immune and lymphatic system, but they also handle blood, fat from food, fluid from the tissues and the iron in old red cells.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/spleen.html?scenario=<id>.
+
+- Filtering red cells:
+  - **Hereditary spherocytosis** (`scenario=spherocytosis`): A membrane fault: cells start with less spare membrane and lose more as they go.
+  - **Spherocytosis after splenectomy** (`scenario=hsSurgery`): The same red cells, but no spleen to trap them.
+  - **Spleen removed after an injury** (`scenario=splenectomy`): A healthy person whose spleen was removed after an accident.
+  - **Sickle cell disease (adult)** (`scenario=sickle`): Stiff sickle cells, and a spleen that has shrunk after years of blocked vessels.
+  - **A big spleen (cirrhosis)** (`scenario=hypersplenism`): A swollen spleen, as when blood backs up from a scarred liver.
+  - **Falciparum malaria** (`scenario=malaria`): Malaria parasites inside 5% of the red cells, and a swollen spleen.
+- Lymphocyte traffic:
+  - **On fingolimod (multiple sclerosis)** (`scenario=fingolimod`): Full-dose fingolimod: the exit signal is blocked, so the travelling cells stay in the nodes and the blood count drops.
+- Making antibodies:
+  - **X-linked hyper-IgM syndrome (no CD40 ligand)** (`scenario=hyperigm`): A boy born without CD40 ligand: no germinal centres, so only IgM antibodies and no memory.
+  - **AID deficiency (hyper-IgM type 2)** (`scenario=aid`): No AID: germinal centres grow big, but the antibodies don’t improve and stay IgM.
+  - **A large dose of antigen** (`scenario=bigdose`): Plenty of antigen makes selection less choosy, so the antibodies improve more slowly.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A pale, slightly yellow teenager (`scenario=spherocytosis`)
+- Bruises and a big spleen (`scenario=hypersplenism`)
+- Life after losing a spleen (`scenario=splenectomy`)
+- A low white cell count that isn’t worrying (`scenario=fingolimod`)
+- Big glands but weak antibodies (`scenario=aid`)
+
+### The throat
+
+Page: https://drtomforce.github.io/HumanPhysiology/organs/throat.html · Text: https://drtomforce.github.io/HumanPhysiology/text/throat.txt
+
+Where air and food cross: a tube of muscle that you breathe through about 20,000 times a day, swallow through more than 500 times, and talk through, while making sure nothing goes the wrong way. Watch a swallow in slow motion and down the food pipe, make a vowel and hear it, and follow the airway through a night of snoring and sleep apnoea.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/organs/throat.html#<id> (add ?view=full to unfold everything).
+
+- **A crossroads for air and food** (#anatomy): The pharynx runs from the back of the nose down to the oesophagus.
+- **Swallowing without choking** (#swallow): Swallowing has three phases.
+- **Making a voice: source and filter** (#voice): The vocal folds are two bands of muscle and soft tissue covered in a loose, slippery layer.
+- **A floppy tube at night: snoring and sleep apnoea** (#sleep): The throat behaves like a floppy tube.
+- **Through the lens of every body system** (#systems): Your throat works with almost every system in your body.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/organs/throat.html?scenario=<id>.
+
+- Swallowing:
+  - **A lump of steak at dinner** (`scenario=choking`): A diner laughs with a mouthful of steak, and a lump lodges over the voice box.
+  - **Water after a stroke** (`scenario=stroke`): Two days after a stroke, the swallow reflex is late and the throat is numb.
+  - **Thickened drinks after the stroke** (`scenario=thick`): The same person with their drinks thickened.
+  - **Eighty-five and slower to swallow** (`scenario=older`): With age the swallow reflex fires a little later, the squeeze is weaker and the top valve opens less.
+  - **Food that won’t go down** (`scenario=achalasia`): For a year food and drink have stuck in the chest and come back up, and this person has lost weight.
+- Heartburn:
+  - **Heartburn every evening** (`scenario=gord`): A weak bottom valve with a small hiatus hernia, and extra weight pressing on the stomach: acid comes up after dinner and when lying down.
+  - **Heartburn treated with a PPI** (`scenario=ppi`): The same person on an acid-blocking tablet.
+- Voice:
+  - **Laryngitis after a cold** (`scenario=laryngitis`): A cold has made the vocal folds swollen.
+  - **Hoarse after a thyroid operation** (`scenario=palsy`): After a thyroid operation one vocal fold doesn’t move.
+  - **A breath of helium** (`scenario=helium`): Breathing a mixture of helium and oxygen.
+- Sleep:
+  - **Loud snoring, then silence** (`scenario=osa`): A heavy snorer whose partner hears him stop breathing and then gasp.
+  - **The same snorer on CPAP** (`scenario=cpap`): The same man wearing a CPAP mask at night.
+  - **A five-year-old who snores** (`scenario=tonsils`): A child with big tonsils and adenoids snores every night, sleeps restlessly and is grumpy by day.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A cup of tea after a stroke (`scenario=stroke`)
+- The squeaky party voice (`scenario=helium`)
+- Loud snoring, then silence (`scenario=osa`)
+
+## Cross-organ explorations
+
+### Altitude
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/altitude.html · Text: https://drtomforce.github.io/HumanPhysiology/text/altitude.txt
+
+The air at 4000 m holds the same share of oxygen as the air at the beach, but there is far less of it in every breath. Choose a height and a way up, then watch three weeks of acclimatisation: breathing deepens within minutes, the kidneys answer over days, and the marrow over weeks.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/altitude.html#<id> (add ?view=full to unfold everything).
+
+- **The same air, less of it** (#air): The fraction of oxygen in air is 20.9% at every altitude.
+- **Three weeks of acclimatisation** (#weeks): Set the sleeping altitude, how many days the ascent takes, and how strong the body's own hypoxic drive is.
+- **Four altitudes compared** (#compare): Three weeks at 1600, 2500, 3500 and 5000 m, with the same hypoxic drive.
+- **Altitude through every system** (#systems): Acclimatisation is a whole-body affair: the lungs and the breathing muscles, the kidneys, the marrow, the heart and vessels, the gut and the brain all change.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/altitude.html?scenario=<id>.
+
+- Going up:
+  - **A week in a ski resort (2500 m)** (`scenario=ski`): A flight to 2500 m with no gradual ascent: the saturation falls to the low 90s, breathing rises a little, and most of the acclimatisation is done within three days.
+  - **Flying straight to 3400 m** (`scenario=fly-high`): A flight to a city at 3400 m with no staged ascent: the sharpest hypoxic stimulus of the common travel scenarios.
+  - **Trekking to 5000 m over ten days** (`scenario=trek`): A staged ascent to 5000 m over ten days.
+  - **Straight to Everest base camp (5300 m)** (`scenario=everest-bc`): 5300 m reached in a day.
+- A weak response, and the cure:
+  - **A blunted response at 4300 m** (`scenario=blunted`): 4300 m with a hypoxic ventilatory response at 30% of normal: ventilation barely rises, P_aCO₂ stays near normal, and the saturation is far lower than in someone who responds well.
+  - **Up to 4300 m, down on day three** (`scenario=descend`): 4300 m for three days, then descent to sea level.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- The first day in a high city (`scenario=fly-high`)
+- Two climbers, one mountain (`scenario=blunted`)
+- Three weeks on the mountain (`scenario=trek`)
+
+### Exercise, whole body
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/exercise.html · Text: https://drtomforce.github.io/HumanPhysiology/text/exercise.txt
+
+A walk, the evening run, a race or a marathon: the same few minutes of effort reach every organ at once. Set a pace, a person and a day, and watch the heart, lungs, muscles, liver, skin and kidneys answer together, and see which one gives out first.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/exercise.html#<id> (add ?view=full to unfold everything).
+
+- **Where the blood goes** (#map): The heart sits in the middle: everything it pumps goes through the lungs and then out to the organs, each flow drawn as wide as the blood it carries.
+- **A session, minute by minute** (#session): Set the pace, the person and the conditions.
+- **From a walk to a sprint** (#ramp): Each line is one person from a walk at 4 km/h up to a sprint, each pace held for eight minutes.
+- **Exercise through every system** (#systems): Every system takes part: the nervous system sets the pace and the heart rate, the hormones release fuel, the heart, lungs and blood deliver oxygen, the skin gets rid of heat, and the kidneys hold on to water.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/exercise.html?scenario=<id>.
+
+- Effort:
+  - **A brisk walk** (`scenario=walk`): A 45-minute walk at 5.5 km/h: about a third of VO₂max.
+  - **Three minutes flat out** (`scenario=sprint`): Three minutes at 16 km/h, well above VO₂max.
+  - **A 10 km race, trained** (`scenario=race`): An endurance-trained runner at 14.5 km/h, about 89% of VO₂max, just above her critical intensity: the reserve drains slowly and lactate climbs to 7–8 mmol/L by the finish.
+- The marathon:
+  - **A marathon without fuel** (`scenario=wall`): A marathon at 12 km/h (75% of VO₂max) with water only.
+  - **A fuelled marathon** (`scenario=wallFuel`): Carbohydrate-loaded, with 60 g of carbohydrate an hour during the race: the glycogen lasts the distance and glucose stays steady.
+  - **Five hours, drinking at every station** (`scenario=overdrink`): Five hours at 7.5 km/h, drinking 1.2 L of water an hour against about 0.7 L of sweat: the body gains water, and plasma sodium falls below 130 mmol/L.
+- Heat and drugs:
+  - **A humid day, no water** (`scenario=heat`): The evening run for 70 minutes at 30 °C and 80% humidity, without drinking: sweat can't evaporate fast enough, core temperature passes 39.5 °C, and heart rate drifts up while stroke volume falls.
+  - **The evening run on a β-blocker** (`scenario=beta`): On a β-blocker the heart rate at the same pace is about 25 beats lower.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- The wall at 34 km (`scenario=wall`)
+- The same pace, a racing heart (`scenario=heat`)
+- Heavier at the finish (`scenario=overdrink`)
+
+### Fasting and feeding
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/fasting.html · Text: https://drtomforce.github.io/HumanPhysiology/text/fasting.txt
+
+The body never stops burning fuel, but it only eats now and then. Follow a week after the last meal: the liver's sugar store carries the first day, new glucose and ketones the next few, and fat the rest, while the brain changes its diet and the muscles give up as little protein as they can.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/fasting.html#<id> (add ?view=full to unfold everything).
+
+- **Who burns what, hour by hour** (#fuel): The arrows are flows of fuel between organs, as wide as the flow.
+- **A week after the last meal** (#days): Set how many days without food, who is fasting, what they ate before, how much they walk and whether they get any glucose at all.
+- **Four people, three days without food** (#compare): Three days without food for an adult, a five-year-old, a woman in late pregnancy and an adult given 100 g of glucose a day.
+- **Fasting through every system** (#systems): Every system takes part in fasting and feeding: the hormones set the switch, the liver, muscle and fat do the work, the kidneys make glucose too, and the brain changes its fuel.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/fasting.html?scenario=<id>.
+
+- Healthy adults:
+  - **Skipping a day of meals** (`scenario=day`): A 24-hour fast from dinner to dinner.
+  - **Three days without food** (`scenario=fast3`): A 72-hour fast.
+  - **A week on water** (`scenario=week`): A seven-day fast and the meal that breaks it: ketones rise all week, nitrogen loss falls after its early peak, and the first meal switches it all off.
+  - **Fasting after a low-carbohydrate diet** (`scenario=lowcarb`): A 48-hour fast after a low-carbohydrate diet: glycogen starts low, so ketosis begins at once.
+- Special cases:
+  - **A five-year-old who can't eat** (`scenario=child`): A five-year-old fasting for two days: glycogen is gone within the first day, glucose falls towards 3 mmol/L and ketones climb steeply.
+  - **Late pregnancy, a missed day of meals** (`scenario=preg`): A 24-hour fast in late pregnancy: accelerated starvation, with lower glucose and ketones several times higher than outside pregnancy.
+  - **Nil by mouth on a glucose drip** (`scenario=drip`): A 72-hour fast with 100 g of glucose a day by drip: ketosis is suppressed and protein loss cut by half or more.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A week on water (`scenario=week`)
+- A small child who cannot keep food down (`scenario=child`)
+- Nil by mouth, with a glucose drip (`scenario=drip`)
+
+### Homeostasis loops
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html · Text: https://drtomforce.github.io/HumanPhysiology/text/homeostasis.txt
+
+How the body holds its blood glucose, blood pressure, core temperature, water, pH and calcium steady. Each is a loop of sensor, control centre and effector spread across several organs: change one part and watch the loop correct, or fail to.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html#<id> (add ?view=full to unfold everything).
+
+- **Sensor, control centre, effector** (#loop): Homeostasis means keeping the internal environment steady.
+- **Blood glucose, pushed up and pushed down** (#glucose): Six challenges.
+- **Blood pressure when you stand up** (#pressure): Standing up pools about half a litre of blood in the legs.
+- **Core temperature in a run, a fever or the heat** (#temperature): The hypothalamus is the body's thermostat.
+- **Water and salt: ADH, thirst and aldosterone** (#water): The body holds the concentration of its fluids (osmolality, about 287 mOsm/kg) within 1–2%.
+- **pH: the lungs' fast loop and the kidneys' slow one** (#ph): Blood pH is held between 7.35 and 7.45.
+- **Calcium: PTH, vitamin D and the skeleton's bank** (#calcium): Only the free (ionised) calcium in the blood counts, about 1.2 mmol/L, and it is held within a few per cent.
+- **Through the lens of every body system** (#systems): Every body system takes part in keeping things steady.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html?scenario=<id>.
+
+- Glucose:
+  - **Type 1 diabetes, untreated** (`scenario=t1`): No insulin at all: the glucose loop's control centre is gone.
+  - **Insulin taken, meal missed** (`scenario=insulin`): Ten units of insulin before a meal that never came.
+  - **Type 1 for 20 years, insulin and no food** (`scenario=nocounter`): No insulin of his own, and after twenty years the α-cells no longer answer a low glucose either.
+  - **Type 1, the pump stops** (`scenario=pump`): No insulin of her own; a pump drips 0.6 units an hour under her skin.
+  - **An hour's run, no breakfast** (`scenario=exrun`): A healthy person runs for an hour at a steady pace before breakfast.
+  - **A hard hour** (`scenario=exhard`): The same hour, but as hard as she can keep it up.
+  - **Type 1, a run on the usual pump rate** (`scenario=t1run`): No insulin of her own; a pump drips 0.8 units an hour under her skin.
+  - **Type 1, pump turned down first** (`scenario=t1runlow`): The same run, but she halves the pump's rate an hour and a half before she sets off.
+  - **Type 1, a sports drink** (`scenario=t1rundrink`): The same run on the usual pump rate, sipping a sports drink on the way.
+  - **A hypo treated with sugar alone** (`scenario=rule15`): The same insulin with no food, but this time he treats each low with 15 g of fast sugar and nothing else.
+  - **Sugar, then a starchy snack** (`scenario=rule15snack`): The same low treated with fast sugar, then a slice of toast once he is back above 4.
+  - **A severe hypo: glucagon injected** (`scenario=glucagonshot`): Twenty units of insulin and no food: he is too confused to swallow, so someone injects glucagon into his thigh.
+  - **Ketoacidosis, treated** (`scenario=dkatreat`): Lena's pump stopped a day ago and she arrives in hospital in ketoacidosis.
+  - **Ketoacidosis, no potassium in the drip** (`scenario=dkanok`): The same treatment, but nobody adds potassium to the bags: her potassium was high when she arrived.
+  - **A drink with no incretin effect** (`scenario=noinc`): The drink is swallowed as usual, but the gut's hormones don't reach the pancreas: the same as putting the glucose straight into a vein.
+  - **The same glucose into a vein** (`scenario=iv`): The same 75 g of glucose, but straight into a vein instead of swallowed: the gut never sees it.
+  - **Type 2 diabetes** (`scenario=t2`): The body listens poorly to insulin and the pancreas can't make enough extra.
+- Blood pressure:
+  - **Autonomic failure** (`scenario=autonomic`): The nerves from the brainstem to the heart and vessels don't work: standing up drops the pressure.
+  - **Short of a litre** (`scenario=dehydrated`): A day of diarrhoea or not drinking: a litre less fluid in the blood and around the cells.
+- Temperature:
+  - **A fever, lying still** (`scenario=fever`): The brain's thermostat turned up to 39 °C, resting in a warm room.
+  - **A run in the heat, not drinking** (`scenario=heat`): Running on a 35 °C day after losing a litre of sweat without drinking.
+- Water and salt:
+  - **Diabetes insipidus, no water** (`scenario=cdi`): After an operation near the pituitary there is no ADH.
+  - **Lithium and the kidneys, no water** (`scenario=ndi`): Years of lithium have made the kidneys almost deaf to ADH.
+  - **Diabetes insipidus, then desmopressin** (`scenario=cdidd`): The same eight hours without water after the pituitary operation, then an injection of desmopressin, a medicine that works like ADH.
+  - **Lithium, then desmopressin** (`scenario=ndidd`): Years of lithium, eight hours without water, then an injection of desmopressin.
+  - **Ten litres a day, no water** (`scenario=pp`): Someone who drinks about ten litres of water a day out of habit.
+  - **Ten litres a day, then desmopressin** (`scenario=ppdd`): The same habit of ten litres a day, eight hours without water, then an injection of desmopressin.
+  - **SIADH and a litre of water** (`scenario=siadh`): A lung tumour makes ADH all the time.
+- pH:
+  - **Severe COPD, then a day of acid** (`scenario=copd`): Badly damaged lungs that can't move enough air, whatever the effort.
+  - **Kidney disease, then a day of acid** (`scenario=ckd`): Kidneys that can pass only half the usual acid.
+  - **A day of ketoacids** (`scenario=keto`): A day when the liver makes ketoacids faster than the body can burn them, as when someone with type 1 diabetes misses insulin while ill.
+  - **A day of vomiting** (`scenario=vomit`): A stomach bug: a day of vomiting, with only sips of water kept down afterwards.
+  - **Vomiting, then a saline drip** (`scenario=vomitsaline`): The same day of vomiting, then 3 litres of salt water into a vein over the next day.
+  - **Two days of breathing slowed** (`scenario=sedate`): Breathing is slowed by sedation for two days, then goes back to normal.
+  - **Breathing slowed in severe COPD** (`scenario=sedcopd`): The same slowed breathing in lungs already badly damaged, which were only just keeping the pH right to begin with.
+  - **Altitude with a weak oxygen response** (`scenario=althvr`): Four days at 4,000 m in someone whose oxygen sensors barely respond.
+- Calcium:
+  - **No parathyroids, after thyroid surgery** (`scenario=hypopara`): The parathyroid glands were removed with the thyroid, so there is no PTH.
+  - **Vitamin D deficiency** (`scenario=vitd`): Almost no vitamin D (10 nmol/L) after a dark winter indoors.
+  - **Primary hyperparathyroidism** (`scenario=phpt`): A parathyroid gland has grown into a lump that only switches off at a high calcium.
+  - **Low albumin** (`scenario=lowalb`): Kidneys leaking protein, or a scarred liver making too little, leave only half the usual albumin in the blood.
+  - **A cancer making PTHrP** (`scenario=hhm`): A lung cancer releases a look-alike of PTH that the parathyroids can't switch off.
+  - **Kidney disease and calcium** (`scenario=ckdca`): Kidneys working at a quarter of normal make little active vitamin D.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A kidney stone and a high calcium (`scenario=phpt`)
+- Aching legs after a dark winter (`scenario=vitd`)
+- A low calcium on a swollen patient's blood test (`scenario=lowalb`)
+- A smoker with a cough, thirst and a high calcium (`scenario=hhm`)
+- An insulin dose and no breakfast (`scenario=nocounter`)
+- A boy who is always thirsty (`scenario=t1`)
+- Why a drink beats a drip (`scenario=noinc`)
+- Sugar for a low, and then? (`scenario=rule15`)
+- A run before breakfast with type 1 diabetes (`scenario=t1run`)
+- A kinked tube overnight (`scenario=pump`)
+- The drip without potassium (`scenario=dkanok`)
+- Dizzy every time he stands up (`scenario=autonomic`)
+- Shivering with a fever in a warm room (`scenario=fever`)
+- Thirsty all day after an operation (`scenario=cdi`)
+- Lithium, and a medicine that works like ADH (`scenario=ndidd`)
+- Ten litres a day, and the same test (`scenario=ppdd`)
+- A smoker's blood on an ordinary day (`scenario=copd`)
+- After a day of being sick (`scenario=vomit`)
+- A stomach bug with tired kidneys (`scenario=ckd`)
+- Two acids, one pH (`scenario=keto`)
+- Sleepy breathing in damaged lungs (`scenario=sedcopd`)
+- Weak after three days of being sick (`scenario=vomit`)
+
+### High blood pressure
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html · Text: https://drtomforce.github.io/HumanPhysiology/text/hypertension.txt
+
+High blood pressure hurts nothing for years, which is why it is called the silent killer. Set one man's pressure at 45, then follow him to 85: his arteries stiffen, his heart wall thickens, his kidneys wear out, and the strokes, heart attacks, heart failure and atrial fibrillation start to come. Then start treatment at any age and see what it saves, and what it can no longer give back.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html#<id> (add ?view=full to unfold everything).
+
+- **What a high pressure does, organ by organ** (#cascade): A raised pressure does its damage slowly and silently.
+- **The pressure and its damage over forty years** (#years): Systolic pressure rises steadily with age while diastolic pressure peaks around 60 and then falls, so the gap between them, the pulse pressure, widens: the sign of stiffening arteries.
+- **When the damage turns into events** (#risk): Every 20 mmHg of systolic pressure above about 115 roughly doubles the risk of dying of a stroke or a heart attack in middle age (Lewington 2002).
+- **The same man, four plans** (#compare): Four plans for the man you set up above: no treatment, treatment from 70, from 50 to under 140 mmHg, and from 50 to under 130.
+- **High blood pressure through every system** (#systems): Hypertension is a disease of the circulation that the kidneys, the nerves and the hormones all help to set, and that the brain, the eyes and the kidneys pay for.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html?scenario=<id>.
+
+- Untreated:
+  - **160/100 at 45, never treated** (`scenario=untreated`): Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about twice as fast as with age alone.
+  - **150/95, a smoker with diabetes** (`scenario=risky`): Hypertension, smoking and diabetes together, all untreated: the hazards multiply, the kidneys fail decades early and few such men reach 85 free of an event.
+- Treated:
+  - **Treated from 50** (`scenario=early`): Treatment from 50 to a systolic pressure under 140 mmHg, with three to four drugs as he ages: hypertrophy regresses, the eGFR decline slows and most of the excess risk is gone.
+  - **Treated from 70** (`scenario=late`): Treatment from 70: the pressure is controlled and the stroke risk falls within a couple of years, but 25 years of lost kidney function do not come back.
+  - **Treated from 50, under 130** (`scenario=intensive`): A lower target, under 130 mmHg systolic, as in the SPRINT trial: more drugs, a little less risk of each event.
+  - **150/95, salt cut to 5 g** (`scenario=salt`): Stage 1 hypertension and a salt intake cut from 9 to 5 g a day: systolic pressure about 5 mmHg lower, for life, without a drug.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Nothing to feel (`scenario=untreated`)
+- Better late than never? (`scenario=late`)
+- Three risks in one man (`scenario=risky`)
+
+### A whole lifespan
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html · Text: https://drtomforce.github.io/HumanPhysiology/text/lifespan.txt
+
+The same body from before birth to 90: the circulation switches from the placenta to the lungs at the first breath, the baby grows 25 cm in its first year, shoots up at puberty and then stops, and from the mid-20s its spare capacity starts to run down. Set an age, how the child grows and how the adult lives, and watch the heart, lungs, kidneys, muscle and bone change.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html#<id> (add ?view=full to unfold everything).
+
+- **The same body at any age** (#body): Set an age from birth to 90.
+- **The first breath: the circulation switches over** (#birth): Before birth the placenta does the lungs' job.
+- **Growing up: infancy, childhood and the pubertal spurt** (#growth): Growth is the sum of three parts: infancy, which runs on nutrition and fades by about three; childhood, which needs growth hormone; and puberty, a spurt from the sex hormones that then fuse the growth plates.
+- **Growing old: five reserves and the lines they cross** (#ageing): Fitness, lung function, kidney filtration, muscle and bone each peak in early adulthood and then fall.
+- **A lifetime in every system** (#systems): Every system grows up and grows old in its own way.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html?scenario=<id>.
+
+- Growing up:
+  - **Puberty at 7: precocious puberty** (`scenario=earlyPuberty`): Central precocious puberty: puberty four years early.
+  - **A late bloomer** (`scenario=lateBloomer`): Constitutional delay of growth and puberty: short in the early teens, a smaller spurt two years later, but more years of childhood growth, so the adult height ends close to (here a little above) the expected.
+  - **Growth hormone deficiency** (`scenario=ghd`): Isolated growth hormone deficiency: infancy growth is normal, because it runs on nutrition, but the childhood component needs GH.
+  - **Growth hormone deficiency, treated from 5** (`scenario=ghdTx`): With growth hormone from 5, he catches up at about 1.6 times the normal rate for two years, then grows normally.
+- Growing old:
+  - **A lifelong smoker** (`scenario=smoker`): A susceptible smoker: FEV₁ falls 80 mL a year instead of 30.
+  - **A smoker who stops at 45** (`scenario=quit`): Stopping at 45: FEV₁ is lower than a never-smoker's for the rest of his life, but it falls at 30 mL a year again, so he never reaches the disabling line before 90.
+  - **An early menopause** (`scenario=earlyMeno`): An early menopause at 42 starts the fast bone loss (about 2% a year for six years) nine years early, so her bones become osteoporotic at about 70 rather than 75.
+  - **A lifelong runner at 80** (`scenario=athlete`): Endurance training raises V̇O₂max by nearly half at every age.
+  - **Active from 60** (`scenario=lateStart`): Taking up regular exercise at 60 raises fitness by about a tenth and slows the loss of muscle.
+  - **Untreated high blood pressure** (`scenario=bp`): Untreated hypertension from 40: the kidneys' GFR falls about 2.7 mL/min a year instead of 0.9.
+- Birth:
+  - **Meconium and PPHN** (`scenario=pphn`): Persistent pulmonary hypertension of the newborn after meconium aspiration: the lungs' resistance stays high, so the pulmonary artery's pressure matches the aorta's, blood shunts right to left through the duct and the foramen ovale, and the post-ductal saturation is well below the pre-ductal.
+  - **PPHN on inhaled nitric oxide** (`scenario=pphnNO`): Inhaled nitric oxide reaches only the vessels of lung that is being ventilated, and relaxes them.
+  - **Born at 28 weeks: an open duct** (`scenario=pda`): Patent ductus arteriosus of prematurity: the immature duct responds less to oxygen.
+  - **A preterm duct closed with ibuprofen** (`scenario=pdaIbu`): Ibuprofen (or indometacin, or paracetamol) blocks cyclo-oxygenase, so prostaglandin E₂ falls and the duct constricts.
+  - **Pulmonary atresia: lungs fed by the duct** (`scenario=ductDep`): In pulmonary atresia the right ventricle's outflow is blocked, so all the blood returning from the body crosses the foramen ovale and mixes in the left heart, and the lungs get blood only backwards through the ductus arteriosus.
+  - **Pulmonary atresia on a prostaglandin drip** (`scenario=ductPGE`): An infusion of prostaglandin E₁ (alprostadil) keeps the duct open, so the lungs stay supplied from the aorta and the saturation stays around 85% while the baby is assessed for a stent or a surgical shunt.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Tallest in the class at 8 (`scenario=earlyPuberty`)
+- Is it too late to stop? (`scenario=quit`)
+- Still running at 80 (`scenario=athlete`)
+- Pink hands, bluer feet (`scenario=pphn`)
+- Fine at birth, blue on day 2 (`scenario=ductDep`)
+
+### Obesity
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/obesity.html · Text: https://drtomforce.github.io/HumanPhysiology/text/obesity.txt
+
+Fat is not just a store: it is an organ that talks to the rest of the body. Set one woman's weight at 40 and follow her to 80: as her fat grows it sends out more leptin and less adiponectin, her muscles and liver stop answering insulin, fat fills her liver, her airway closes at night and her knees wear. Then try diet and exercise, a GLP-1 drug or surgery, and see what each changes, and what happens when the drug stops.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/obesity.html#<id> (add ?view=full to unfold everything).
+
+- **What extra fat does, organ by organ** (#cascade): Fat tissue is an endocrine organ.
+- **Her weight, her hormones and her organs over forty years** (#years): Set her BMI at 40 (she is 1.65 m tall), her yearly weight gain, her activity and a treatment, with the age it starts.
+- **Why a diet stops working, and the weight comes back** (#balance): Weight changes when the energy you eat and the energy you burn don't match.
+- **When the strain turns into disease** (#risk): Obesity raises the risk of type 2 diabetes more than any other disease: several times over.
+- **The same woman, four plans** (#compare): Four plans for the woman you set up above, all starting at the same age: none, diet and exercise (about 5% of her weight), semaglutide (about 15%) and a gastric bypass (about 27%).
+- **Obesity through every system** (#systems): Obesity is a disease of energy balance that the brain, the gut and the hormones all help to set, and that the heart, lungs, joints, liver and kidneys pay for.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/obesity.html?scenario=<id>.
+
+- Untreated:
+  - **BMI 35 at 40, still gaining** (`scenario=obese`): Class II obesity from 40 with a slow gain: leptin high, adiponectin low, insulin resistance more than twice normal, a fatty liver and, by middle age, sleep apnoea and a high chance of type 2 diabetes.
+  - **BMI 32, active most days** (`scenario=fit`): Class I obesity with 150 minutes of activity a week and a steady weight: lower insulin resistance, liver fat and blood pressure than if she were inactive, but more risk than a lean woman.
+  - **BMI 25, gaining a kilo a year** (`scenario=spread`): Middle-age spread: a kilo a year from a BMI of 25 takes her through overweight into obesity by her mid-fifties, and her risks rise year by year with it.
+- Drugs and surgery:
+  - **BMI 35, semaglutide from 45** (`scenario=glp1`): Semaglutide 2.4 mg a week from 45, continued: about 15% of her weight lost within a year, with lower insulin resistance, less liver fat, fewer pauses in her breathing and a much lower risk of diabetes.
+  - **Semaglutide stopped after two years** (`scenario=stopped`): Semaglutide for two years, then stopped: most of the lost weight comes back within a year or two, and the benefits go with it.
+  - **BMI 42, gastric bypass at 45** (`scenario=surgery`): Class III obesity treated with a Roux-en-Y gastric bypass at 45: about 27% of her weight lost within a year or two and largely kept off, with big falls in insulin resistance, liver fat and sleep apnoea.
+- Diet:
+  - **BMI 35, a diet kept up for four years** (`scenario=diet`): A diet of 3 MJ a day less, kept up exactly: she loses about 6 kg in the first six months and then levels off, because her appetite rises and her lighter body burns less.
+  - **BMI 35, a diet eased off after a year** (`scenario=dietoff`): A year of dieting and walking, then easing off: her appetite is still high, so she eats more than she burns and most of the weight returns within the next year or two.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Just stored energy? (`scenario=obese`)
+- Off the injections (`scenario=stopped`)
+- Fit and fat (`scenario=fit`)
+- Sticking to the diet (`scenario=diet`)
+
+### Pharmacology, one drug through the body
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html · Text: https://drtomforce.github.io/HumanPhysiology/text/pharmacology.txt
+
+A tablet is swallowed and the body goes to work on it: the gut absorbs, the liver takes its share before anything else, the blood carries, the tissues store, the kidneys clear and, somewhere, the drug does what it is for. Pick one of four drugs, a route, a dose and a patient, and follow it from the first dose to a steady level.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html#<id> (add ?view=full to unfold everything).
+
+- **From the gut to the kidneys: where does one dose go?** (#map): A tablet is absorbed in the gut and goes into the portal vein, which takes it through the liver before anywhere else: the first pass.
+- **Repeating the dose: the level builds to a steady state** (#course): After about four to five half-lives a regular dose reaches steady state: the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance.
+- **The level is not the effect** (#effect): The effect follows the level at the site of action, which trails the blood by a delay set by the drug.
+- **The same dose in four people** (#people): A dose that suits a healthy adult is too much for someone whose kidneys or liver clear the drug more slowly, and too little for someone whose liver is switched up.
+- **A drug through every system** (#systems): Every system plays a part: the gut absorbs, the liver clears, the blood carries, the tissues store, the kidneys excrete, and the brain or heart is where the drug acts.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html?scenario=<id>.
+
+- Propranolol:
+  - **Propranolol in cirrhosis** (`scenario=cirrhosis`): Propranolol 80 mg twice a day in cirrhosis: the liver extracts less on the first pass (F rises from 27% to about half) and clears it more slowly, so the average level is about three times the usual and the pulse can slow dangerously.
+  - **Propranolol and rifampicin** (`scenario=inducer`): Rifampicin raises the liver's enzymes about two- to threefold.
+  - **A β-blocker before a run** (`scenario=betablock`): On the usual propranolol dose the level averages ~30 µg/L and lowers the exercise heart rate by about a fifth, which is what the exercise page's β-blocker setting does.
+- Digoxin:
+  - **Digoxin in kidney failure** (`scenario=kidney`): Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.
+  - **Digoxin: a loading dose** (`scenario=loading`): On the usual dose the level creeps up for a week.
+- Phenytoin:
+  - **Phenytoin: 15% more** (`scenario=phenytoin`): Phenytoin's enzymes are close to their limit.
+  - **Phenytoin with low albumin** (`scenario=lowalb`): With albumin at 25 g/L the free fraction rises from 10% to 15%.
+- Paracetamol:
+  - **Paracetamol with breakfast** (`scenario=meal`): A meal delays gastric emptying: paracetamol's peak after one dose falls from about 11 to 8 mg/L and comes later, while the amount absorbed is about the same.
+  - **Paracetamol into a vein** (`scenario=iv`): Intravenously the whole dose reaches the blood immediately: the peak is about twice that of a tablet and comes at once, and the liver's first-pass loss disappears.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- Slow and faint on the usual dose (`scenario=cirrhosis`)
+- Nausea and yellow vision (`scenario=kidney`)
+- A small step up (`scenario=phenytoin`)
+
+### Shock
+
+Page: https://drtomforce.github.io/HumanPhysiology/explore/shock.html · Text: https://drtomforce.github.io/HumanPhysiology/text/shock.txt
+
+Shock means the tissues are not getting the oxygen they need. It happens five different ways: blood lost, a pump that fails, vessels that open up or leak, or something that blocks the flow. Choose one, set how bad it is, then try treatments and watch pressure, flow, lactate and the kidneys over six hours.
+
+#### Sections
+
+Each opens at https://drtomforce.github.io/HumanPhysiology/explore/shock.html#<id> (add ?view=full to unfold everything).
+
+- **Pump, pipes and volume** (#fail): Shock is a failure to deliver enough oxygen to the tissues.
+- **Choose a shock and treat it** (#model): The left figure is the circulation's balance.
+- **Raise the legs: would fluid help?** (#test): A passive leg raise is a fluid test that gives no fluid.
+- **The five kinds of shock compared** (#compare): Five kinds of shock at the same severity, untreated.
+- **Through the lens of every body system** (#systems): Shock is a whole-body event: each system both suffers from it and takes part in the response.
+
+#### Scenarios
+
+Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/shock.html?scenario=<id>.
+
+- Bleeding:
+  - **A road-traffic bleed (1.5 L)** (`scenario=bleed`): 1.5 L (30%) of blood lost in 15 minutes with no treatment for an hour: tachycardia, a cool periphery and a rising lactate, with a slow recovery from transcapillary refill.
+  - **A bleed on beta-blockers** (`scenario=betablock`): The same 1.5 L bleed with the baroreflex response cut to 10% (beta-blocker, old age): the pulse hardly rises and the pressure falls further.
+  - **A bleed that does not stop** (`scenario=slow-bleed`): A 1 L loss that goes on bleeding at about 5 mL/min: at 30 minutes the pressure is held by compensation, but by six hours 2.5 L is gone, the pressure is falling and the lactate is rising.
+  - **Bleeding until surgery, given saline** (`scenario=bleed-saline`): A bleed that goes on at 15 mL/min until surgery at 2 h, with 2 L of saline from 30 min: the pressure rises, so the wound bleeds faster, and the blood is diluted.
+  - **Bleeding until surgery, given blood** (`scenario=bleed-blood`): The same bleed until surgery at 2 h, with 4 units of red cells from 30 min: the pressure is held and the blood still carries oxygen.
+  - **A bleed given noradrenaline instead of blood** (`scenario=bleed-pressor`): A 2.5 L haemorrhage treated from 30 minutes with noradrenaline titrated to a mean pressure of 65 mmHg and nothing else: the target is met, but the output stays between 2 and 3 L/min and the lactate keeps climbing.
+- The heart:
+  - **A heart attack given a litre of saline** (`scenario=cardiogenic-saline`): A failing pump given a litre of saline at one hour: venous pressure rises further and the output does not improve.
+- Infection:
+  - **Sepsis treated with fluid and noradrenaline** (`scenario=sepsis-treated`): Septic shock given 1.5 L of crystalloid and noradrenaline at 0.1 µg/kg/min from an hour: the pressure is held, but the leak continues.
+  - **Pneumonia given antibiotics within the hour** (`scenario=sepsis-abx`): Septic shock from pneumonia, given fluid, noradrenaline and antibiotics at one hour: the infection's drive falls, the resistance recovers and the pressure stays up.
+  - **A leak from the bowel, antibiotics but no drain** (`scenario=sepsis-undrained`): Septic shock from a perforated bowel given the bundle and antibiotics at one hour, with no surgery: the infection's drive stalls and the pressure drifts down again.
+  - **Septic shock that needs more than noradrenaline** (`scenario=sepsis-refractory`): Severe septic shock on fluid and noradrenaline at 0.3 µg/kg/min, with vasopressin and hydrocortisone added at an hour.
+  - **Septic shock: noradrenaline to a target** (`scenario=sepsis-target`): Severe septic shock with 2 L of fluid and noradrenaline titrated to a mean pressure of 65 mmHg from an hour: the dose climbs to 1 µg/kg/min by six hours and the pressure still sags.
+- Blocked flow:
+  - **A stab wound to the chest (tamponade)** (`scenario=tamponade`): Blood collects in the pericardium after a stab wound: the heart is compressed, venous pressure rises, output and pressure fall, and lactate climbs with no treatment.
+  - **A clot in the lungs given a clot-dissolving drug** (`scenario=pe-lysis`): A massive pulmonary embolism: right heart strain, a low output and a low oxygen saturation.
+- Allergy:
+  - **A wasp sting in someone allergic** (`scenario=wasp`): Anaphylaxis at 70% severity with no treatment: resistance and filling fall at once, and haemoglobin rises as plasma leaves the blood.
+- Raise the legs:
+  - **Raise the legs after a bleed** (`scenario=legs-bleed`): A 1.5 L bleed tested with a passive leg raise at 30 minutes: the output rises by about a fifth, well over the 10% that marks a fluid responder.
+  - **Raise the legs after a heart attack** (`scenario=legs-pump`): Cardiogenic shock tested with a passive leg raise at 30 minutes: the venous pressure rises but the output rises by less than 10%, so the patient is not fluid responsive.
+
+#### Predict, then watch
+
+Questions to answer before running the scenario named; the answers are under Predict, then watch below.
+
+- A bleed hidden by a normal pulse (`scenario=betablock`)
+- Coping at half an hour (`scenario=slow-bleed`)
+- A pressure target met in a bleed (`scenario=bleed-pressor`)
+- A litre of fluid for a weak heart (`scenario=cardiogenic-saline`)
+- No blood lost, yet the haemoglobin is high (`scenario=wasp`)
+- Swollen neck veins and a healthy heart (`scenario=tamponade`)
+- Lift the legs before the drip (`scenario=legs-pump`)

@@ -4,14 +4,16 @@
 
 It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.
 
-The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels.
+The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).
+
+To find which page shows something, read [what each page offers](https://drtomforce.github.io/HumanPhysiology/llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.
 
 ## How the links work
 
 - `level=ms|hs|college|phd`: the reading level, on every page (default hs).
 - `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).
 - On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.
-- On an organ or explore page: `scenario=<id>` starts a ready-made case (the ids are in the page's data file, under organ-content.alter.scenarios).
+- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).
 - `view=full` shows everything at once rather than the Simple view.
 
 ## Operating the pages in a browser

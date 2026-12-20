@@ -174,6 +174,9 @@ async function check(id, tag, vp, F, { ok, out }){
     const { ctx, page, errors: e } = await open(vp, URL0);
     const card = `#q-${qid}`;
     await page.evaluate(c => document.querySelector(c).scrollIntoView(), card);
+    /* a card shows only its title until opened (Fold long blocks): open it by its title first */
+    const head = page.locator(`${card} .q-head`);
+    if (await head.getAttribute("aria-expanded") === "false"){ await head.click(); await wait(200); }
     await page.locator(`${card} .q-choices button`).first().click(); await wait(200);
     await page.locator(`${card} .q-run`).click(); await wait(2500);
     const r = await page.evaluate(async id => {

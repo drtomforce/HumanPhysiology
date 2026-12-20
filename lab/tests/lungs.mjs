@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export async function checkLungs(browser, base, dir) {
+export async function checkLungs(browser, base, dir, timed = true) {
   const page=await browser.newPage({viewport:{width:1280,height:1100}});
   const errors=[];
   page.on("pageerror", e=>errors.push(e.stack));
@@ -59,26 +59,28 @@ export async function checkLungs(browser, base, dir) {
     c.__fit();
     return scaled && c.width===old && inward && outward;
   }));
-  const session=await page.context().newCDPSession(page);
-  for(const [rate,limit] of [[1,4],[4,12]]) {
-    await session.send("Emulation.setCPUThrottlingRate",{rate});
-    const ms=await page.evaluate(()=>{
-      const times=[];
-      for(let r=-1;r<7;r++) {
-        const start=performance.now();
-        for(let i=0;i<50;i++) {
-          sample(i/10);
-          model.step(.1,.1);
-          model.draw();
+  if (timed) {
+    const session=await page.context().newCDPSession(page);
+    for(const [rate,limit] of [[1,4],[4,12]]) {
+      await session.send("Emulation.setCPUThrottlingRate",{rate});
+      const ms=await page.evaluate(()=>{
+        const times=[];
+        for(let r=-1;r<7;r++) {
+          const start=performance.now();
+          for(let i=0;i<50;i++) {
+            sample(i/10);
+            model.step(.1,.1);
+            model.draw();
+          }
+          if(r>=0) times.push((performance.now()-start)/50);
         }
-        if(r>=0) times.push((performance.now()-start)/50);
-      }
-      return times.sort((a,b)=>a-b)[3];
-    });
-    console.log("Lungs",full,"faces",rate+"×",ms.toFixed(2),"ms/frame");
-    if(ms<=0 || ms>limit) errors.push(rate+"× lung frame time "+ms);
+        return times.sort((a,b)=>a-b)[3];
+      });
+      console.log("Lungs",full,"faces",rate+"×",ms.toFixed(2),"ms/frame");
+      if(ms<=0 || ms>limit) errors.push(rate+"× lung frame time "+ms);
+    }
+    await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
-  await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});
   await page.goto(base+"/lungs/index.html");

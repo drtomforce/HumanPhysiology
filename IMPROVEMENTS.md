@@ -28,7 +28,7 @@ Check and show what exists before adding more.
 5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
 6. Check the vitals file's reference ranges ([8](#8-readable-by-ai-agents-and-search)).
 7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
-8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([9](#9-improve-the-3d-models-of-organs)).
+8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
 
 ## What a finished deep-dive page includes
 
@@ -306,12 +306,9 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), 
 - Facts not yet checked: the reference ranges in `VITAL_RANGES` (`index.html`) are in the ledger, unchecked.
 - Simplified: the text files print every level of every text, and tables at High school only; vitals.json is the healthy day only, at cycle day 8, with no scenarios; the readout cards stay as they are (a `<dl>` per card with units would help screen readers, but agents never reach them).
 
-## 9. Improve the 3D-models of organs
-The heart is the first, rather rough, 3D-model of an organ. Wee need to make a plan on how to formalize the 3D-modeling of organs. Try the ideas on a copy, so `organs/*.html` and the shared engine stay as they are.Use the `lab/` folder. 
+## 9. 3D models of organs
 
-### 9.1 Create a plan for further development
-- **Improve the heart 3D-model**: Try improving the heart furher for a more aesthetic experience, while still anatomically and functionally correct.
-- **Create a blueprint**: Create a blueprint for further development that can be scheduled for the remaining organs on Claude Code on the web
+Moved to [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md): its own branches, rules and queue for the scheduled runs.
 
 ## 10. Getting started and decluttering
 

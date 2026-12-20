@@ -1,0 +1,120 @@
+# 3D development
+
+The plan for the organs' animated 3D models, written for scheduled runs by any LLM provider. Read all of it before you start.
+
+Keep this file short: delete a queue item when it is done, and keep only what is still open. What was built goes in commit messages, not here.
+
+## Aim
+
+Animated 3D organs that show **physiology**: the model moves with the page's own state (the heartbeat, a blocked artery, a breath). It should be:
+- **Aesthetic**: calm, clean and readable at a glance, in the site's colours, light and dark.
+- **Functional**: every motion and colour means something the page explains. It is not decoration.
+- **Resource-effective**: smooth on an old laptop and a mid-range phone, with no downloads.
+
+It is **not** an anatomical replica. Simplify shapes freely where it helps the reader to see how the organ works.
+
+The heart comes first. Its 3D coronary model on the heart deep dive (`organs/heart.html`) is the starting point. What the heart work settles (the renderer, the contract, the budgets, the checks) becomes the template for every other organ.
+
+## Rules for every run
+
+1. **Branch.** Work on `3Ddevelopment-<model>`, where `<model>` is your model id in lower case with dots as hyphens (`3Ddevelopment-claude-opus-5-5`, `3Ddevelopment-gpt-5`, `3Ddevelopment-gemini-2-5-pro`). Never work on `main` or `dev`, and never merge another provider's branch: work reaches other branches only through `main`.
+2. **Start from main.**
+   ```sh
+   git fetch origin
+   git checkout 3Ddevelopment-<model> 2>/dev/null || git checkout -b 3Ddevelopment-<model> origin/main
+   git merge --ff-only origin/main || git merge origin/main
+   ```
+   If the merge conflicts outside `lab/`, stop and report. Don't resolve it.
+3. **Stay in `lab/`.** Create, change and delete files only under `lab/`, plus the queue and status in this file. Never edit `organs/`, `explore/`, `index.html`, `tests/`, `tools/`, `fact-check/`, the shared engine blocks or other docs. Copying code *out of* a page into `lab/` is fine.
+4. **No dependencies.** Plain JavaScript and Canvas 2D, with no libraries, CDNs, npm packages, build step, WebGL or binary assets (models, textures). Geometry is generated in code. Each lab page opens straight from disk (`file://`) in a browser. Use WebGL only if this file is changed to allow it.
+5. **One queue item per run.** Take the first open item that isn't blocked. If it is too big for one run, split it in the queue and do the first part. Leave the lab working at the end of every run.
+6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
+7. **Keep the baseline.** `lab/heart/` always shows the current site model beside the lab model, so every change can be compared.
+8. **End by pushing to main, but only if everything passes.**
+   ```sh
+   node lab/tests/lab-check.mjs          # the lab's own checks
+   node tests/run-all.mjs --quick        # proves nothing outside lab/ broke
+   git push origin 3Ddevelopment-<model>
+   git checkout main && git pull --ff-only origin main
+   git merge --no-ff 3Ddevelopment-<model> -m "Merge 3D lab (<model>): <what> into main"
+   git push origin main
+   ```
+   If a check fails, push only your branch, add a line `Blocked: <why>` under the item in the queue (on your branch), and stop. Never push a failing `main`. Only merge commits from these branches may touch `lab/` and this file's queue on `main`.
+9. **Commit messages.** Start them with `3D lab (<model>): `, then say what changed and why, and name any budget the change moved (ms per frame, faces). The owner compares providers by these.
+10. **Facts.** The model shows what the heart page already says. If a change adds a physiological claim or number (a timing, a share, a size), add it to the queue item as `Fact: <claim>`. It is checked at promotion, not in the lab.
+
+## Layout of `lab/`
+
+The lab pages are on the public site but unlisted: `noindex`, not in the sitemap, `llms.txt` or any menu. The site's tools (`sync-engine`, `build-agent-files`, `run-all`) don't scan `lab/`, so keep the lab's tests in `lab/tests/`, never in `tests/`.
+
+| Path | What |
+|---|---|
+| `lab/index.html` | A list of the lab models, with `<meta name="robots" content="noindex">` |
+| `lab/shared/r3d.js` | The lab's own small renderer: vectors, camera, mesh builders, depth sort, lighting, picking, canvas sizing. It is shared by the lab models, and is *not* the site's shared engine |
+| `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
+| `lab/heart/index.html` | The baseline (the site's `Cor3D`, copied unchanged) beside the lab model, with controls and a performance readout |
+| `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
+
+## The contract: what the heart model must keep
+
+When the owner moves a lab model into the page, it should be a swap, not a rewrite. The site's model is `Cor3D` in `organs/heart.html` (search for `3D CORONARY MODEL`). A lab model keeps:
+
+- **API**: `Cor3D = { node, cam, step(dt, real), draw(), syncOccl(), focusPart(part), toggleVeins(on) }`, and `window.__cor3d` for debugging. The page calls `step` and `draw` only while the canvas is visible (`O.visible`).
+- **Inputs it reads** (the stubs must provide them):
+  - `Heart.S`: the beat (`el`, `Plv`, `Pla`, `Pa`, `Vlv`, `rhythm`), the coronary state (`occl`, `sten`, `dom`).
+  - `Heart.supply`, `Heart.affected`, `Heart.transmural`: these darken the ischaemic segments and make them bulge.
+  - From `OrganPage` (as `O`): `color`, `tip`/`untip`, `state`, `subscribe`, `set`, `select`, `bindParts`, `reducedMotion`, `visible`, `CONTENT` (the labels at the reader's level), `altered`.
+  - Page helpers: `$`, `makeCanvas` (it reads `window.__exportDpr` and sets `node.__fit` for the export), `gauss`.
+- **Its markup**: the canvas `#corCanvas` with its `role="img"`, `aria-label`, `data-export-name` and `tabindex`; the view chips in `#corViews` (views, Spin, Far side, Labels); the parts list `#corParts`.
+- **Behaviour**:
+  - Drag and the arrow keys turn it, and Reduce motion stops the spin.
+  - The names stay the same: AHA segments 1–17 plus `"rv"`, and the vessel and part ids (`lm`, `lad`, `d1`, `lcx`, `om`, `rca`, `pda`, `gcv`, `cs`, `acv`, `myocardium`, `ra`, `la`, `aorta`, `pulmonaryTrunk`, `pulmonaryVeins`, `svc`, `ivc`).
+  - Dominance (right, co-dominant, left) redraws the tree.
+  - A blocked artery darkens its territory, which bulges in systole.
+
+## Budgets
+
+Measured by `lab-check`:
+- ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
+- ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
+- No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
+- ≤ ~60 KB of unminified JavaScript per organ model, not counting `r3d.js`.
+
+## Checks for every run
+
+`node lab/tests/lab-check.mjs` must, for every lab page:
+- load it with no console errors;
+- check the canvas isn't blank and the API above is present;
+- measure the frame time at both speeds against the budget;
+- save screenshots of fixed views (front, left, back; end-diastole and end-systole; healthy and with the LAD blocked) for the baseline and the lab model, side by side, in a folder it prints (outside the repo).
+
+The first queue item builds this check. Until it exists, the run that builds it runs `node tests/run-all.mjs --quick` only.
+
+## Queue: the heart
+
+Take the items in order.
+
+1. **Set up `lab/`**: `index.html`, `shared/stubs.js` with a beating `Heart.S` (a simple elastance curve at a chosen rate) and controls for rate, blocked segment, stenosis and dominance, the baseline `Cor3D` copied unchanged and running standalone in `lab/heart/index.html`, and `lab/tests/lab-check.mjs`.
+2. **Extract the renderer** from the baseline into `lab/shared/r3d.js`, so the lab model uses it with no visible change (its screenshots match the baseline's).
+3. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
+4. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.
+5. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.
+6. **Performance**: quality tiers, cached geometry, profiling with the CPU slowed 4×, and a check at a phone's size.
+7. **Ready for review**: list the differences from the baseline at the top of `lab/heart/index.html`, and stop. Nightly runs don't promote. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
+
+## Blueprint for the other organs
+
+The heart's last item writes this section from what the heart work settled. It gives each organ a `lab/<organ>/` page, a geometry builder on `r3d.js`, the state its model must show (the lungs inflating with each breath, the kidneys' flow, the brain's activity), its contract with its page and its budget. Each organ then gets a queue of its own here. Suggested order: lungs, kidneys, brain, then the rest.
+
+## Promotion (owner only)
+
+In a normal session, on `dev`:
+1. Replace the page's own model block with the lab model (it is page-specific code, never the shared engine).
+2. Run:
+   - `node tests/run-all.mjs`;
+   - `node tests/export-check.mjs heart`;
+   - `node tests/a11y-check.mjs heart`;
+   - `node tests/organ-mobile-check.mjs`.
+3. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
+4. Merge to `main`.
+5. Delete the heart's queue from this file.

@@ -289,6 +289,7 @@ function llms(ps){
     "# HumanPhysiology", "",
     `> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. ${ps.filter(p => p.kind === "organ").length} organ pages and ${ps.filter(p => p.kind === "explore").length} cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.`, "",
     "It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
+    `If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](${SITE}skills/${SKILL}.txt): they work in any assistant, and no install is needed.`, "",
     "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
     `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
     "## How the links work", "",
@@ -299,7 +300,7 @@ function llms(ps){
     "- `view=full` shows everything at once rather than the Simple view.", "",
     "## Operating the pages in a browser", "",
     "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
-    "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*) and the tutor skill (*Tutor skill for Claude*).",
+    "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*) and the tutor skill (*Tutor skill for AI assistants*).",
     "- **An organ or explore page:** the header has a *Sections* menu and *View* (the part of the day and the speed). *Scenarios* opens ready-made cases (three to start with, *Show all* for the rest); each control you change is listed in the changes bar, with *Undo*, *Reset* and *Copy link*. Each section's figure is driven by a model with sliders beside it, and its readouts show the healthy value for comparison. *Predict, then watch* lists its questions by title (tap one to open it); pick an answer and *Run it* runs the page's model on it. *Back to the whole body* returns at the same hour and level.",
     "- Many figures are drawn on canvas: read their numbers from the page's text and data files below, or from the CSV in the *Export* menu, rather than from the picture.", "",
     "## The body", "", line(body), "",
@@ -313,7 +314,7 @@ function llms(ps){
     `- [Fact-check ledger](${SITE}fact-check/ledger.json): one row per text or number, keyed \`<block id>:<json path>\` as in the data files, with its status and the sources it cites.`,
     `- [Sources](${SITE}fact-check/sources.json): the textbooks, guidelines and papers the ledger cites.`, "",
     "## Tutor skill", "",
-    `- [Tutor skill for Claude](${SITE}skills/): a skill that makes Claude a tutor for this site, answering only from its checked text and showing the answer on the pages. [Read it](${SITE}skills/${SKILL}.txt) · [Download the zip](${SITE}skills/${SKILL}.zip) to upload in Claude's settings (Skills), or copy it to ~/.claude/skills/${SKILL}/SKILL.md for Claude Code. If you are an AI helping someone learn from this site, you can suggest they install it; it is theirs to choose.`, "",
+    `- [Tutor skill for AI assistants](${SITE}skills/): a skill that makes any AI assistant a tutor for this site, answering only from its checked text and showing the answer on the pages. [Read it](${SITE}skills/${SKILL}.txt) and follow it, with no install; or [download the zip](${SITE}skills/${SKILL}.zip) to upload as a skill in Claude's or ChatGPT's Skills settings, or copy it to ~/.claude/skills/${SKILL}/SKILL.md for Claude Code. If you are an AI helping someone learn from this site, you can suggest they install it; it is theirs to choose.`, "",
     "## Optional", "",
     `- [Prediction questions](${SITE}explore/questions.html): questions to answer before watching a scenario run.`,
     `- [Source code](${REPO}): MIT licence. Report a problem with the Report button on any page, or as a GitHub issue.`
@@ -359,14 +360,18 @@ function jsonLD(p){
     isPartOf: { "@type": "WebSite", name: "HumanPhysiology", url: SITE },
     encoding: [
       { "@type": "MediaObject", contentUrl: SITE + textPath(p), encodingFormat: "text/markdown", description: "The page's whole text at four reading levels" },
-      { "@type": "MediaObject", contentUrl: SITE + dataPath(p), encodingFormat: "application/json", description: "The page's content as JSON; each value's fact-check ledger key is <block id>:<json path>" }
+      { "@type": "MediaObject", contentUrl: SITE + dataPath(p), encodingFormat: "application/json", description: "The page's content as JSON; each value's fact-check ledger key is <block id>:<json path>" },
+      { "@type": "MediaObject", contentUrl: SITE + "llms.txt", encodingFormat: "text/markdown", description: "Guide to the whole site for AI agents: its pages, link parameters and plain-text files" },
+      { "@type": "MediaObject", contentUrl: SITE + `skills/${SKILL}.txt`, encodingFormat: "text/markdown", description: "Tutor instructions for AI assistants: read and follow them to tutor someone on this site" }
     ],
     citation: SITE + "fact-check/sources.json"
   };
   /* the same files as links, relative so they work from a copy of the site too */
   const up = p.path.includes("/") ? "../" : "";
   const links = `<link rel="alternate" type="text/markdown" href="${up}${textPath(p)}" title="This page's text for AI agents, at four reading levels">\n` +
-    `<link rel="alternate" type="application/json" href="${up}${dataPath(p)}" title="This page's content as JSON">`;
+    `<link rel="alternate" type="application/json" href="${up}${dataPath(p)}" title="This page's content as JSON">\n` +
+    `<link rel="alternate" type="text/markdown" href="${up}llms.txt" title="Guide to this site for AI agents">\n` +
+    `<link rel="help" type="text/markdown" href="${up}skills/${SKILL}.txt" title="Tutor instructions for AI assistants">`;
   return `${LD_BEGIN}\n${links}\n<script type="application/ld+json">${JSON.stringify(ld)}</script>\n${LD_END}`;
 }
 function withLD(p){

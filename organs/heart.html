@@ -897,6 +897,9 @@ html.rm *{ transition:none !important; animation:none !important; }
   --tr-lv:#EEE6DE; --tr-ao:#e8743f; --tr-la:#5b9cf0; --tr-pleth:#45c4d8;
 }
 #anatomyFig, #conductionFig{ max-height:600px; margin:0 auto; }
+#arteryDetail summary{ cursor:pointer; font-weight:600; }
+#arteryDetail canvas{ display:block; width:100%; max-width:360px; height:auto; margin:10px auto 0; }
+#arteryDetail[hidden] + .panel{ margin-top:0; }
 canvas.cor3d{ display:block; width:100%; touch-action:pan-y; cursor:grab; border-radius:12px; outline-offset:3px; }
 .cor-views{ margin-top:-2px; }
 .cor-parts{ margin-top:8px; }
@@ -1192,6 +1195,10 @@ canvas.trace{ display:block; width:100%; }
         <p class="cap">Drag to turn the heart (arrow keys work too). White dots are blood: in the left coronary they surge between beats, when the squeeze lets go. Dashed vessels are on the far side. Tap an artery, then block it: the starved wall darkens and bulges out instead of squeezing.</p>
       </div>
       <aside class="side">
+        <details class="panel" id="arteryDetail" open hidden>
+          <summary>Artery close-up</summary>
+          <canvas id="arteryLumen" width="600" height="320" role="img"></canvas>
+        </details>
         <div class="panel insp" data-inspector></div>
         <div class="panel">
           <h3>Which wall each artery feeds</h3>
@@ -6409,7 +6416,7 @@ const Cor3D = (() => {
     if (cam.ghost) for (const g of ghosts) drawGhost(ctx, g, col);
     drawClot(ctx, col);
     if (cam.labels) drawLabels(ctx, col);
-    if (Heart.S.occl && Heart.S.sten > 0) drawLumen(ctx, col);
+    if (!detail.hidden && detail.open) drawLumen(col);
     drawSection(ctx,w,h,col);
     // Ignore isolated stalls and avoid oscillating between tiers.
     if (!low) {
@@ -6521,7 +6528,7 @@ const Cor3D = (() => {
     const gap=compact ? 20 : 26;
     for (const right of [false,true]) {
       const side=labels.filter(l=>l.right===right);
-      const bottom=h-(right ? 114 : Heart.S.occl ? Math.min(250,w*.44)*.58+30 : 18);
+      const bottom=h-(right ? 114 : 18);
       let next=16;
       for (let i=0;i<side.length;i++) {
         const {name,x,y}=side[i];
@@ -6545,10 +6552,14 @@ const Cor3D = (() => {
   /* close-up of the blocked artery: plaque, ruptured cap, clot, red cells piling up. When it is only narrowed:
      a plaque under an intact cap, and red cells speeding up through the gap (the same flow through less area). */
   const cells = Array.from({ length: 34 }, (_, i) => ({ x: mulb(i * 7 + 3), y: mulb(i * 13 + 5) - .5, r: .7 + .5 * mulb(i * 29 + 1) }));
-  function drawLumen(ctx, col){
-    const { w, h } = cv, S = Heart.S, c = clotSpot(); if (!c) return;
+  const detail = $("#arteryDetail"), lumen = $("#arteryLumen").getContext("2d");
+  function drawLumen(col){
+    const S = Heart.S, c = clotSpot(), ctx = lumen;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, 300, 160);
+    if (!c) return;
     const blocked = S.sten >= 100, sten = S.sten / 100;
-    const bw = Math.min(250, w * .44), bh = bw * .58, x0 = 10, y0 = h - bh - 10;
+    const bw = 298, bh = 158, x0 = 1, y0 = 1;
     const wall = rgb(O.color(ART_VAR[ownerOf(c.v)]));
     ctx.save();
     ctx.fillStyle = col.surface; ctx.globalAlpha = .94; ctx.beginPath(); ctx.roundRect(x0, y0, bw, bh, 10); ctx.fill(); ctx.globalAlpha = 1;
@@ -6604,7 +6615,7 @@ const Cor3D = (() => {
     ctx.restore();
     ctx.font = '500 10.5px "Schibsted Grotesk", system-ui, sans-serif'; ctx.fillStyle = col.muted; ctx.textAlign = "left";
     ctx.fillText("Plaque", lx + lw * .12, y0 + bh - 8); ctx.textAlign = "right";
-    ctx.fillText(blocked ? (bw < 220 ? "Clot" : "Clot · no flow beyond") : (bw < 220 ? "Faster in the gap" : "Blood speeds up in the gap"), lx + lw, y0 + bh - 8);
+    ctx.fillText(blocked ? "Clot · no flow beyond" : "Blood speeds up in the gap", lx + lw, y0 + bh - 8);
     ctx.textAlign = "left"; ctx.fillText("Flow →", lx, y0 + 30 - 3);
   }
 
@@ -6784,6 +6795,9 @@ let stenSeg = "ladProx";
 const SEG_PART = { lm: "lm", ladProx: "lad", ladMid: "lad", d1: "d1", lcx: "lcx", om: "om", rcaProx: "rca", rcaDist: "rca", pda: "pda" };
 function syncSten(){
   const S = Heart.S, v = S.occl ? S.sten : 0;
+  const detail = $("#arteryDetail");
+  detail.hidden = !v;
+  if (v) $("#arteryLumen").ariaLabel = OCCL_LABEL[S.occl] + (v >= 100 ? " blocked by a clot" : " narrowed by " + v + "%");
   if (S.occl){ stenSeg = S.occl; $("#stenWhere").value = S.occl; }
   $("#stenIn").value = v;
   lastStenId = stenStatus().id;   /* a change the reader made is already being written; the tick only follows ischaemia as it builds or fades */
@@ -7101,7 +7115,7 @@ O.onTick((dt, real) => {
   if (O.visible($("#ecg12"))) draw12();
   if (O.visible($("#corFlow"))) drawCorFlow();
   if (O.visible($("#pleth"))) drawPleth();
-  if (O.visible(Cor3D.node)){ Cor3D.step(dt, real); Cor3D.draw(); }
+  if (O.visible(Cor3D.node) || ($("#arteryDetail").open && O.visible($("#arteryLumen")))){ Cor3D.step(dt, real); Cor3D.draw(); }
   const ph = Heart.S.phase;
   if (ph !== lastPh){ lastPh = ph; $$("#cycleSteps li").forEach(li => li.classList.toggle("on", +li.dataset.ph === ph)); }
   statT += real;

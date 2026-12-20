@@ -278,6 +278,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Tidal volume, breathing rate, dead space | ~500 mL × 14/min (~7 L/min); dead space ~150 mL (VD/VT ~0.3), so alveolar ventilation ~4.9 L/min | Fast jog: 26/min × 1.85 L ≈ 48 L/min (VE/VO₂ ≈ 24), dead space ~0.3 L (VD/VT ~0.16) | body, lungs, engine | `west11` ch. 2, 10; `wasserman-pet5` |
 | GFR, renal blood flow | ~125 mL/min; RBF ~1.1–1.2 L/min (~20–25% of CO) | GFR −15% asleep, −25% in the run, up to +20–25% after a protein meal (the pages disagree: body 20–40%, kidneys 10–20%; Guyton gives ~20–30% after a high-protein meal, from memory; see #52) | body, kidneys | `boron3` ch. 34 |
 | Urine output per day | ~1.2–1.5 L in six voids; bladder ~450 mL | osmolality ~530 by day, ~900–1000 overnight | body, kidneys | `boron3` ch. 38 |
+| Body water, osmolality and ADH | total body water ~42 L (ICF 28, ECF 14, plasma ~3.5 = a quarter of the ECF); plasma osmolality ~287 mOsm/kg, sodium 135–145 mmol/L; solute load ~800 mOsm/day (~300 as sodium salts); ADH rises ~0.5 pg/mL per mOsm/kg above a threshold near 284, osmotic thirst a few mOsm/kg higher (~290); urine 60–1,200 mOsm/kg, so maximal water excretion ~13 L/day and obligatory urine ~0.7 L/day; aquaporin-2 trafficking lag ~20 min, aldosterone lag ~90 min | habitual intake 2.6 L/day; desmopressin 2 µg IM concentrates the urine by >50% in central and <10% in nephrogenic diabetes insipidus; a deprivation test is stopped at 3–5% of body weight lost | homeostasis (`const:WB`), body, kidneys | `guyton14` ch. 29, 30; `boron3` ch. 38, 40; `openstax-ap2e` 26.2 (looked up 2026-12-20: osmoreceptors, posterior-pituitary ADH, aquaporins, aldosterone); `fenske2018` (abstract looked up 2026-12-20: the deprivation test was right in 76.6%, copeptin after hypertonic saline in 96.5%) |
 | Fasting and after-meal blood glucose | 4.7–5.1 mmol/L | peaks ~6.9–7.2 mmol/L, 30–60 min after a meal | body, pancreas, liver | `ada2026` |
 | Liver glycogen | ~50–110 g (0.45–0.95 of ~110 g); ~5 g/h overnight | ~20 g used in the ~1 h run (HGO ~5 mg/kg/min) | body, liver | `rothman1991`; `wasserman2009` |
 | Insulin and glucagon timing | insulin peaks with or just after glucose: ~12 min after it at each meal in the model (`PHYSIO.insulin`; its code comment says ~20–30 min) | insulin falls and glucagon rises in the run | body, pancreas, liver | `boron3` ch. 51 |
@@ -369,7 +370,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,166 | 2026-12-07 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
-| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the water and salt loop | 1,358 of 2,539 | 2026-12-20 | #157, #158 |
+| 8n | Homeostasis loops (`explore/homeostasis.html`) — next: the pH loop | 1,695 of 2,539 | 2026-12-20 | #157, #158 |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked, in the ledger since 2026-12-17 | 896 | | |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |
@@ -385,9 +386,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,594 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-19 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 550 verified, 17 failed, 322 partial | 2026-12-19 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,762 citations removed | 2026-12-18 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,614 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-20 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 569 verified, 18 failed, 336 partial | 2026-12-20 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,813 citations removed | 2026-12-20 |
 
 ## First steps
 

@@ -1,6 +1,6 @@
 # 3D development
 
-The plan for the organs' animated 3D models, written for scheduled runs by any LLM provider. Read all of it before you start.
+The plan for the organs' animated 3D models, written for interactive and scheduled runs by any LLM provider. Read all of it before you start.
 
 Keep this file short: delete a queue item when it is done, and keep only what is still open. What was built goes in commit messages, not here.
 
@@ -27,7 +27,9 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    If the merge conflicts outside `lab/`, stop and report. Don't resolve it.
 3. **Stay in `lab/`.** Create, change and delete files only under `lab/`, plus the queue and status in this file. Never edit `organs/`, `explore/`, `index.html`, `tests/`, `tools/`, `fact-check/`, the shared engine blocks or other docs. Copying code *out of* a page into `lab/` is fine.
 4. **No dependencies.** Plain JavaScript and Canvas 2D, with no libraries, CDNs, npm packages, build step, WebGL or binary assets (models, textures). Geometry is generated in code. Each lab page opens straight from disk (`file://`) in a browser. Use WebGL only if this file is changed to allow it.
-5. **One queue item per run.** Take the first open item that isn't blocked. If it is too big for one run, split it in the queue and do the first part. Leave the lab working at the end of every run.
+5. **Work through the queue continuously.** In both interactive and scheduled runs, complete as many items in order as time allows. After each item, run both checks in rule 8, verify its acceptance criteria, remove the completed item from the queue and commit it separately. Continue automatically without asking for confirmation.
+   - If an item is too large, split it into independently testable parts. Reserve time to verify the last part, record what remains and leave the lab working.
+   - Stop at owner review, when the queue is empty, or when a blocker prevents further work. Follow rule 8 if a check fails. Never skip a prerequisite.
 6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
 7. **Keep the baseline.** `lab/heart/` always shows the current site model beside the lab model, so every change can be compared.
 8. **End by pushing to main, but only if everything passes.**
@@ -87,7 +89,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
 - ≤ ~60 KB of unminified JavaScript per organ model, not counting `r3d.js`.
 
-## Checks for every run
+## Checks for each queue item
 
 `node lab/tests/lab-check.mjs` must, for every lab page:
 - load it with no console errors;
@@ -95,7 +97,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - measure frame time at both speeds and apply the acceptance criteria for the current stage;
 - save screenshots of fixed views (front, left, back; end-diastole and end-systole; healthy and with the LAD blocked) for the baseline and the lab model, side by side, in a folder it prints (outside the repo).
 
-Run both checks in rule 8 before merging, including on the setup run.
+Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
 ## Queue: the heart
 
@@ -105,7 +107,7 @@ Take the items in order.
 4. **Shading**: smooth normals, a soft specular highlight and a rim light, slight shadowing in the grooves, and epicardial fat along the atrioventricular and interventricular grooves.
 5. **Shape**: the atria and auricles, the great vessels with clean ends, a tidier base; the left ventricle's twist in systole.
 6. **Motion**: shortening from base to apex, wall thickening, the atrial kick at the right point of the cycle; coronary filling in diastole shown in the vessels.
-7. **Ready for review**. Verify all functional checks, visual comparisons and budgets. List the differences from the baseline at the top of `lab/heart/index.html`, and stop. Nightly runs don't promote. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
+7. **Ready for review**. Verify all functional checks, visual comparisons and budgets. List the differences from the baseline at the top of `lab/heart/index.html`, and stop. Only the owner can promote a model. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
 
 ## Blueprint for the other organs
 

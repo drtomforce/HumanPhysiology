@@ -331,6 +331,7 @@ console.log("calm organ page (organs/heart.html)");
     "the View popover changes the part of the day and pauses, and its button says so");
   await page.keyboard.press("Escape");
   /* a link the page follows into a fold opens it: every watch link of the first question */
+  await page.locator("#predict [data-q-toggle]").first().click(); await wait(200);   /* each question starts folded to its title */
   await page.locator("#predict .q-choices button").first().click(); await wait(200);
   await page.locator("#predict .q-run").first().click(); await wait(4000);
   const gos = await page.evaluate(() => [...document.querySelectorAll("#predict .q [data-q-go]")].map(b => b.dataset.qGo));

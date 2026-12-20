@@ -17857,6 +17857,7 @@ init();
     if (!cur) return;
     const s = cur.steps[curIdx], n = cur.steps.length, phone = PHONE();
     target = findTarget(s.target);
+    { const qc = target && target.closest && target.closest("[data-q]"), P = window.OrganPage && OrganPage.predict; if (qc && P && P.open) P.open(qc.dataset.q); }
     if (!phone && scroll && target && !s.scroll){ const r = target.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight * .95) target.scrollIntoView({ behavior: "smooth", block: "center" }); }
     const act = s.do.type === "next" ? `<button type="button" class="gx-b primary" data-gx-next>${esc(s.do.label || "Next")}</button>` : `<span class="gx-wait">Your turn</span>`;
     const h = phone ? phoneHTML(s, n, act) : `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(cur.title)} · step ${curIdx + 1} of ${n}</p>

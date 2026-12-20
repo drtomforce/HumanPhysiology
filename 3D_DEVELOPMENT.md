@@ -101,15 +101,27 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Queue: the heart
 
-Take the items in order.
+**Awaiting owner review.** Stop here until the owner promotes the heart or requests revisions. Check these claims at promotion.
 
-7. **Ready for review**. Verify all functional checks, visual comparisons and budgets. List the differences from the baseline at the top of `lab/heart/index.html`, and stop. Only the owner can promote a model. The owner moves the model into `organs/heart.html` in a normal session (see Promotion).
    - Fact: During systole the left ventricle shortens, twists and thickens its wall. The lab slice illustrates approximate conservation of muscle volume.
    - Fact: Atrial contraction helps finish ventricular filling. Left coronary flow increases during relaxation.
 
 ## Blueprint for the other organs
 
-The heart's last item writes this section from what the heart work settled. It gives each organ a `lab/<organ>/` page, a geometry builder on `r3d.js`, the state its model must show (the lungs inflating with each breath, the kidneys' flow, the brain's activity), its contract with its page and its budget. Each organ then gets a queue of its own here. Suggested order: lungs, kidneys, brain, then the rest.
+After heart promotion, open one organ queue at a time. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.
+
+1. Copy the reference view into an unlisted `lab/<organ>/index.html`. Run the reference and model from identical inputs. Where the page has no 3D view, keep its existing diagram as the reference.
+2. In `lab/<organ>/model.js`, build resting meshes once with `R3D.scene`. Cache deformation data and reuse projection buffers. Keep physiology in the page and supply matching inputs from lab stubs. Document units, selection IDs and the page's update calls before coding.
+3. Return `node`, `cam`, `step(dt, real)`, `draw()` and `focusPart(id)`. Preserve page-specific controls, labels, keyboard navigation, reduced motion, export sizing and visibility checks.
+4. Extend `lab/tests/lab-check.mjs` with that page's API, paired views and contrasting states. Apply the same desktop, throttled, phone, mesh and size budgets. Check that the motion follows the page and list changes for owner review.
+
+| Order | Geometry and inputs | Compare |
+|---|---|---|
+| 1. Lungs | Deform lobes with `Lung.S.V` and direct airway particles with `Lung.S.flow` | End inspiration and expiration, healthy and obstructed |
+| 2. Kidneys | Build glomerular loops and tubules. Read `Kid.stat()` and `nephronState()` for filtration and flow | Reference and reduced filtration |
+| 3. Brain | Highlight the active neuron using `HH.S.V` and `HH.S.spikes`. Keep single-cell activity distinct from whole-brain signals | Rest, stimulus and sodium channel blockade |
+
+For remaining organs, choose one observable process from the page and define its state mapping and comparison cases before opening its queue.
 
 ## Promotion (owner only)
 

@@ -128,6 +128,26 @@ try {
       c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x => x);
   }, full));
   await page.locator("#lab").screenshot({path:join(dir,"phone.png")});
+  await page.emulateMedia({colorScheme:"dark", reducedMotion:"reduce"});
+  await page.waitForFunction(() => !window.__cor3d.cam.spin);
+  const yaw = await page.evaluate(() => window.__cor3d.cam.ty);
+  await page.locator("#corCanvas").press("ArrowRight");
+  await page.selectOption("#dom","co");
+  await page.selectOption("#segment","ladProx");
+  await page.locator("#corCanvas").scrollIntoViewIfNeeded();
+  await page.evaluate(yaw => {
+    const m = window.__cor3d;
+    if (m.cam.spin || m.cam.ty !== yaw + 20 || S.dom !== "co") throw Error("Input mismatch");
+    sampleBeat(.4);
+    m.step(0,20);
+    m.draw();
+    // The top panel must be completely outside the phone viewport.
+    const site = panels[0];
+    if (site.model.node.getBoundingClientRect().bottom > 0) throw Error("Site still visible");
+    site.model.draw = () => { throw Error("Offscreen draw"); };
+    site.frame(.016,.016);
+  }, yaw);
+  await page.locator("#lab").screenshot({path:join(dir,"phone-dark.png")});
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

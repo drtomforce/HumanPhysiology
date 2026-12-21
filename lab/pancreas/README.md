@@ -7,3 +7,5 @@ The sources in organs/pancreas.html are glucose(), juice(), eff(), buildPanc(), 
 The gland follows the front outline with schematic thickness and relief. Ducts are exposed for teaching. Particle positions are projected through tissue so that rotating the gland keeps the routes visible. The structure IDs match the diagram. Use the back view to inspect the splenic vein. The mucus plug target appears when the page model shows plugs.
 
 For review, compare drink and intravenous tests at 60 minutes, remove beta-cell function and add rapid insulin. Set CFTR to zero and compare meal fat digestion with and without enzyme replacement. Check both panels with pancreatitis enabled.
+
+Rotate above and to the side to check the islets embedded in the anterior surface. The islet anchors and exposed ducts track the gland mesh when it swells. Insulin and glucagon markers follow the splenic vein into the portal vein. The aortic diameter is shared by the diagram and mesh and is schematic.

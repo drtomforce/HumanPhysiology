@@ -121,10 +121,11 @@ The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The co
 
 Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check the posterior vessels and the two independent clocks. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.19/7.26 ms per frame with 2,726 faces.
 
+Liver and linked lobule await owner review in `lab/liver/`. Review the surface, cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Whole liver 0.93/4.51 ms per frame (2,186 faces), lobule 1.25/6.27 (1,584 faces) at 1×/4×.
+
 ## Queue
 
-1. Liver. Whole liver and linked lobule implemented in `lab/liver/`. Review the surface, cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Both lab checks passed at 1×/4×. Whole liver 1.11/5.57 ms per frame (2,186 faces), lobule 1.19/6.89 (1,584 faces).
-   - Blocked: The quick site suite failed agent-files before and after the liver work because `data/homeostasis.json` and `text/homeostasis.txt` are stale on main. Once those exports are refreshed, rerun the liver and quick checks before merging.
+1. Spleen. Start with the whole spleen and the spleen view of `#anatFig` in `organs/spleen.html`. Use `buildSpleen()` and `Sim.F` to match size, function and removal. Compare normal, enlarged and absent spleen states. Keep red cell passage through slits as a close-up.
 
 ## Blueprint for the other organs
 

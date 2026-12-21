@@ -102,20 +102,22 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
+Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive’s simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
+
 The heart and revised lungs are live. Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
 
-- Kidney. Compare the intact left kidney and coronal section at reference and reduced filtration. Check the cortex, pyramids, collecting system and blood flow. The lab uses two settled kidney snapshots. Wire the live state at promotion. The intact model measured 0.87/5.52 ms per frame with 2,314 faces.
-- Brain. Inspect both hemispheres, the four lobes, cerebellum and brainstem from the side, above and behind. Check rest, exercise and deep sleep against the lateral diagram. The activity overlay uses the page's regional values for intact circulation. HH voltage and spikes remain confined to the neuron close-up. The whole brain measured 1.24/6.05 ms per frame with 3,042 faces. Both organ benchmarks change the camera every ten frames. Review sustained drag separately.
+For owner review, compare each model with its deep dive using the healthy comparison and slow motion controls. Timings below are desktop and 4× slowdown in ms/frame. Review sustained drag separately.
 
-Eyes await owner review in `lab/eyes/`. Compare both pupils with the torch off, left and right in healthy and left optic neuropathy states. Check linked selection and automatic swinging. The reference isolates the eyes from the pathway diagram. No new physiological claims. The 864-face model measured 2.08/10.80 ms per rotating frame and uses 3,476 bytes. Lower phone detail, offscreen suspension, reduced motion and export passed.
-
-The eye benchmark previously exceeded 12 ms at 4× slowdown. The combined retest passed at 7.74 ms. Recheck during eye work.
+- Kidney. Check the intact kidney and section as pressure, vascular resistance, ADH and hydration change. Follow the same settings into the nephron and back. Whole kidney 1.33/6.97 with 2,314 faces. Nephron 1.27/9.81 with 1,484 faces. Linked settings passed.
+- Brain. Inspect the lobes, cerebellum and brainstem. Check collateral flow from below after carotid occlusion. Compare regional activity and the stage-dependent EEG. HH voltage and spikes remain in the neuron close-up. Whole brain 1.18/6.94 with 3,042 faces. Neuron 0.95/3.78.
+- Eyes. Check the swinging torch and both pupils, then compare accommodation with age, corrective lenses, pressure and visual pathway lesions. The optical section uses a schematic reduced eye and illustrative blur. Paired eyes 1.24/6.78 with 864 faces.
+- Ear. Compare quiet room, conversation and busy street. Follow the exaggerated ossicular motion, compare peaks at 500 and 4,000 Hz and check eye movements during vestibular tests. Whole ear 1.35/7.73 with 2,261 faces. Membrane 1.03/3.60 with 560 faces.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-Ear awaits owner review in `lab/ears/`. Compare quiet room, conversation and busy street in the whole, middle and inner ear views. Check ossicular motion and the spiral against the diagram. Motion is slowed and exaggerated. The 2,261-face cutaway measured 2.16/9.68 ms per frame at 1×/4× with rotation every ten frames. Review sustained drag separately. The 560-face membrane measured 1.04/4.15 ms. Compare peaks at 500 and 4,000 Hz. Reduced motion, phone layout and 2× export passed.
+The lab lungs use the deep dive’s six conditions, activity, altitude, respiratory mechanics and gas exchange. Review the preset spirometry curves against the healthy comparison. The gas readings represent steady breathing. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
 
-All six labs and three close-ups passed the controls and layout review checks. The lab lungs measured 2.03/11.37 ms per frame at 1×/4× with 1,287 faces. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
+The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The combined checks passed for all five revised labs, including ear and kidney close-up navigation. The live organ pages remain unchanged pending owner review.
 
 ## Blueprint for the other organs
 

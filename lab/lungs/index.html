@@ -3,7 +3,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lungs · 3D physiology lab</title>
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="reference.css">
+<link rel="stylesheet" href="../experiment.css">
 <style>
+#exchange table{width:100%;font-size:.84rem;text-align:right;font-variant-numeric:tabular-nums}
+#exchange th:first-child{text-align:left}
+#exchange td,#exchange th{padding:.35rem 0;border-bottom:1px solid var(--line)}
+#exchange h3{margin:1rem 0 .3rem}
+#exchange p{font-size:.85rem}
+#exchange svg{max-height:210px}
+
 svg{display:block;width:100%} .l-label{font-size:15px}
 canvas{cursor:grab} canvas:active{cursor:grabbing}
 p{color:var(--muted)} #reading{font-variant-numeric:tabular-nums}
@@ -16,16 +24,16 @@ p{color:var(--muted)} #reading{font-variant-numeric:tabular-nums}
 #views,#layers,#parts{gap:.3rem}
 [data-part]{cursor:pointer}
 </style>
-<header><h1>Lungs · One breath</h1><a href="../index.html">3D lab</a></header>
-<p>Drag or use the arrow keys to rotate. Hover for details or tap to keep them open. Blue dots travel inward, grey dots outward. Compare how quickly the lungs empty at the same breathing rate.</p>
+<header><h1>Lungs · Breathing and gas exchange</h1><a href="../index.html">3D lab</a></header>
+<p>Drag or use the arrow keys to rotate. Hover for details or tap to keep them open. Blue dots travel inward, grey dots outward. Choose a condition and compare airflow, oxygen levels and forced expiration.</p>
 <form onsubmit="return false">
-<label>Airways <select id="condition"><option value="healthy">Healthy</option><option value="asthma">Obstructed · asthma</option></select></label>
+<label>Condition <select id="condition"><option value="healthy">Healthy</option><option value="asthma">Obstructed · asthma</option><option value="copd">COPD</option><option value="fibrosis">Pulmonary fibrosis</option><option value="pneumonia">Pneumonia</option><option value="pe">Pulmonary embolism</option></select></label>
 <button id="play">Pause</button><button id="in">End inspiration</button><button id="out">End expiration</button>
 <output id="reading" aria-live="off"></output>
 </form>
 <main>
 <section id="lab"><header><h2>Lungs in 3D</h2><output id="stats"></output></header>
-<div id="views" role="group" aria-label="Camera views"><button data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="90">Right</button><button data-angle="180">Back</button><button data-angle="0" data-pitch="-68">Below</button><button data-layer="spin">Spin</button></div>
+<div id="views" role="group" aria-label="Camera views"><button id="home" data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="90">Right</button><button data-angle="180">Back</button><button data-angle="0" data-pitch="-68">Below</button><button data-layer="spin">Spin</button></div>
 <div id="layers" role="group" aria-label="Model layers"><button data-layer="glass">See through</button><button data-layer="air">Airways</button><button data-layer="vessels">Blood vessels</button><button data-layer="ribs">Ribs</button><button data-layer="labels">Labels</button></div>
 <canvas height="560" id="lungCanvas" tabindex="0" role="img" data-export-name="Lung lobes" aria-label="Lung lobes with airways visible through the surface. Drag or use arrow keys to rotate."></canvas>
 <div id="info" aria-live="polite"></div>
@@ -33,10 +41,24 @@ p{color:var(--muted)} #reading{font-variant-numeric:tabular-nums}
 <div id="tip" role="tooltip" hidden></div>
 </section>
 <section id="anatomy"><h2>Airways and surrounding structures</h2>
-<svg id="anatomyFig" data-export-name="Airways and lungs" viewBox="0 0 560 560" role="img" aria-label="The airways and lungs seen from the front, breathing"></svg>
-<div data-tools></div></section>
+<svg id="anatomyFig" data-export-name="Airways and lungs" viewBox="-42 0 644 644" role="img" aria-label="The airways and lungs seen from the front, breathing"></svg>
+<div data-tools></div>
+<div id="exchange">
+<h3>Forced expiration</h3>
+<button id="spiroBtn">Run spirometry</button>
+<svg viewBox="0 0 410 166" role="img" aria-label="Expiratory flow against volume exhaled">
+<g fill="currentColor" font-size="12"><text x="34" y="12">Flow (L/s)</text><text x="9" y="23">10</text><text x="13" y="82">5</text><text x="20" y="142">0</text><text x="100" y="155">1</text><text x="172" y="155">2</text><text x="244" y="155">3</text><text x="316" y="155">4</text><text x="388" y="155">5 L</text><text x="275" y="24">Volume exhaled</text></g>
+<g fill="none"><path d="M32 18V138H392M32 78H392" stroke="var(--line-strong)"/>
+<path id="baseline" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+<path id="forced" stroke="var(--accent)" stroke-width="3"/></g>
+<circle id="cursor" r="5" fill="var(--vessel)"/></svg>
+<p id="results"></p><p>The forced curve uses the condition preset. Resistance and compliance sliders adjust ordinary breathing.</p>
+<h3>Ventilation and perfusion</h3>
+<p>Air reaching alveoli (V̇) and blood flow (Q̇) in L/min</p>
+<table><thead><tr><th>Zone</th><th>V̇</th><th>Q̇</th><th>V̇/Q̇</th></tr></thead><tbody id="zones"></tbody></table>
+</div></section>
 </main>
-<p>Volume is measured above resting equilibrium (FRC). Turn off See through to examine the lung surface. Motion and airway widths are schematic.</p>
+<p>Volume is measured relative to resting equilibrium (FRC). Turn off See through to examine the lung surface. Motion and airway widths are schematic.</p>
 <script src="../shared/r3d.js"></script><script src="parts.js"></script><script src="state.js"></script>
-<script src="reference.js"></script><script src="model.js"></script><script src="compare.js"></script>
+<script src="../experiment.js"></script><script src="physiology.js"></script><script src="reference.js"></script><script src="model.js"></script><script src="compare.js"></script>
 </html>

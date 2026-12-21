@@ -8,50 +8,6 @@ const fs = String, f0 = Math.round;
 const style = getComputedStyle(document.documentElement);
 const C = key=>style.getPropertyValue(key).trim();
 const neg = s => String(s).replace("-", "−");
-const FREQS = [250, 500, 1000, 2000, 3000, 4000, 6000, 8000];
-const T0 = { 250: 25.5, 500: 11.5, 1000: 7, 2000: 9, 3000: 10, 4000: 9.5, 6000: 15.5, 8000: 13 };
-const GMAX = { 250: 25, 500: 30, 1000: 40, 2000: 40, 3000: 40, 4000: 40, 6000: 40, 8000: 40 };
-function atF(tab, f){
-  f = clamp(f, FREQS[0], FREQS[FREQS.length - 1]);
-  for (let i = 1; i < FREQS.length; i++) if (f <= FREQS[i]){
-    const k = Math.log(f / FREQS[i - 1]) / Math.log(FREQS[i] / FREQS[i - 1]);
-    return lerp(tab[FREQS[i - 1]], tab[FREQS[i]], k);
-  }
-  return tab[FREQS[FREQS.length - 1]];
-}
-const BM_LEN = 35;
-const cfAt = mmFromBase => 165.4 * (Math.pow(10, 2.1 * (1 - mmFromBase / BM_LEN)) - .88);
-const placeOf = f => BM_LEN * (1 - Math.log10(f / 165.4 + .88) / 2.1);
-function passive(dd){ return dd < 0 ? 3 * dd : -10 * dd - (dd > 2 ? 20 * (dd - 2) : 0); }
-const tip = d => Math.exp(-(d / 1.2) * (d / 1.2));
-/* the response at the place `y` (mm from the base) to a tone f at L dB SPL, given the ear */
-function bmAt(f, L, y, ear){
-  const yc = placeOf(f), d = y - yc;
-  const fe = clamp(f, 250, 8000), cond = ear.gap ? atF(ear.gap, fe) : 0;
-  const G = Math.max(0, atF(GMAX, fe) - (ear.ohcAt ? ear.ohcAt(fe) : 0));
-  const Le = L - atF(T0, fe) - cond;
-  const Gc = Math.max(0, G - .75 * Math.max(0, Le - 20));
-  return Le - atF(GMAX, fe) + passive(d + 1.5) + (Gc + 15) * tip(d);
-}
-function earOf(p, Cc){
-  if (!Cc) return {};
-  return { gap: Cc.M.gap, ohcAt: f => atF(Object.fromEntries(FREQS.map(x => [x, Cc.R[x].ohc])), f), ihcAt: f => atF(Object.fromEntries(FREQS.map(x => [x, Cc.R[x].ihc])), f) };
-}
-function wave(p, Cc, f, L){
-  const ear = earOf(p, Cc), pts = [];
-  for (let y = 0; y <= BM_LEN + 1e-9; y += .25) pts.push([y, bmAt(f, L, y, ear)]);
-  let pk = pts[0]; for (const q of pts) if (q[1] > pk[1]) pk = q;
-  const yc = placeOf(f), atCF = bmAt(f, L, yc, ear);
-  /* an inner hair cell's nerve fibre at the tone's own place: ~50 spikes/s spontaneous, up to ~250,
-     a 30 dB dynamic range above its threshold; inner hair cell loss raises the threshold too */
-  const ihcL = ear.ihcAt ? ear.ihcAt(clamp(f, 250, 8000)) : 0;
-  const drive = atCF - ihcL;
-  const rate = 50 + 200 / (1 + Math.exp(-(drive - 12) / 5));
-  const fe = clamp(f, 250, 8000);
-  const G = Math.max(0, atF(GMAX, fe) - (ear.ohcAt ? ear.ohcAt(fe) : 0));
-  const Le = L - atF(T0, fe) - (ear.gap ? atF(ear.gap, fe) : 0);
-  return { pts, peak: pk[1], peakAt: pk[0], yc, atCF, rate, gain: Math.max(0, G - .75 * Math.max(0, Le - 20)), G, Le };
-}
 const FONT = '500 11px "Schibsted Grotesk", system-ui, sans-serif', FONT_B = '600 11px "Schibsted Grotesk", system-ui, sans-serif', FONT_M = '600 14px "Schibsted Grotesk", system-ui, sans-serif';
 function txt(ctx, s, x, y, col, align = "left", font = FONT){ ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(s, x, y); }
 function line(ctx, x0, y0, x1, y1, col, w = 1, dash){ ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); if (dash) ctx.setLineDash([]); }

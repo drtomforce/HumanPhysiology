@@ -98,8 +98,9 @@ function mount(model,reference,change,animate){
     last=now;
     if(visible) turnPanel(real);
     if((visible||diagram) && (!paused||dirty)){
-      const dt=paused?0:real;
+      const dt=paused?0:real*experiment.speed;
       elapsed+=dt;
+      model.advance?.(dt);
       if(diagram) animate(dt,elapsed);
       if(visible){model.step(dt,real,elapsed);model.draw()}
       dirty=false;

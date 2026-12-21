@@ -14,7 +14,7 @@ export async function checkWhole(browser,base,dir,name,timed){
   await page.waitForFunction(()=>window.organ && organ.node.width>300);
   await ready();
   assert.equal(await page.locator(ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
-  assert.equal(await page.locator('a[href="closeup.html"]').count(),1);
+  assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
   const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js","shared/panel.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
   assert(bytes<60000);

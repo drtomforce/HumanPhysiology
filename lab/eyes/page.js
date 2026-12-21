@@ -16,10 +16,14 @@ const EYE_L = [180,62], EYE_R = [380,62], g = svg;
     PW.torch[k] = el("path", { d: `M${x} ${y - 52} L${x - 10} ${y - 30} L${x + 10} ${y - 30}Z`, class: "pw-torch", opacity: 0, "pointer-events": "none" }, g);
   }
 for(const [x,name] of [[180,"Left"],[380,"Right"]]) el("text",{x,y:107},svg).textContent = name;
+buildPathway(svg);
 let visible = false, dirty = true;
 matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
 function change(){
-  const pu = Sim.S.pu = pupils(P,V.torch);
+  updateVision();
+  renderPathway(svg);
+  if(section.checked){setSwing(false);V.torch="off"}
+  const pu = Sim.S.pu = section.checked ? {L:Sim.S.optics.pupil,R:Sim.S.optics.pupil} : pupils(P,V.torch);
   for(const k of ["L","R"]){
     PW.pupils[k].setAttribute("r",clamp(pu[k]*1.4,2,11.5).toFixed(1));
     PW.torch[k].setAttribute("opacity",V.torch===k?1:0);
@@ -30,13 +34,14 @@ function change(){
   $("#note").textContent = P.lesion==="lon"
     ? "With left optic neuropathy, shining the torch into the left eye produces less constriction in both pupils. Compare the right eye with the same light."
     : "Light entering either healthy eye causes both pupils to constrict. Try left optic neuropathy to see how a weaker signal changes the response.";
+  if(section.checked) $("#note").textContent="Blue dots trace aqueous flow. The orange arc is the retina. Open the paired view with any torch button.";
   model.focusPart(V.torch);
   model.step(0,0);
   dirty = true;
 }
 $("select").onchange = e=>{P.lesion=e.target.value; change()};
 for(const button of document.querySelectorAll("#torchChoice button"))
-  button.onclick = ()=>{setSwing(false); V.torch=button.value; change()};
+  button.onclick = ()=>{section.checked=false;setSwing(false); V.torch=button.value; change()};
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let swinging = false, swingT = 0, svgVisible = false;
 function setSwing(on){
@@ -55,7 +60,7 @@ function syncMotion(){
 }
 motion.onchange = syncMotion;
 syncMotion();
-$("#swing").onclick = ()=>setSwing(!swinging);
+$("#swing").onclick = ()=>{section.checked=false;setSwing(!swinging);change()};
 new IntersectionObserver(([entry])=>svgVisible=entry.isIntersecting).observe(svg);
 change();
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; dirty=true}).observe(node);
@@ -82,6 +87,7 @@ node.onpointerdown = e=>{
 };
 node.onpointerup = e=>{
   if(Math.hypot(e.clientX-startX,e.clientY-startY)>4) return;
+  if(section.checked) return;
   const side = model.pick(e.offsetX,e.offsetY);
   if(side) $('#torchChoice button[value="'+side+'"]').click();
 };
@@ -95,13 +101,14 @@ function frame(now){
   if(visible) turnPanel(real);
   last = now;
   if(swinging && (visible || svgVisible)){
-    swingT += real;
+    swingT += real*experiment.speed;
     if(swingT>2.5){
       swingT = 0;
       V.torch = V.torch==="L"?"R":"L";
       change();
     }
   }
+  if(visible && section.checked && !motion.matches){Sim.S.clock=(Sim.S.clock||0)+real*experiment.speed;dirty=true}
   if(visible && dirty){
     model.draw();
     dirty = false;

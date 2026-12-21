@@ -6,7 +6,8 @@ export function timingScope(organs, requested, paths) {
   }
   if (!requested.length || paths.some(p => p.startsWith("lab/shared/"))) return organs;
   return organs.filter(name => requested.includes(name) ||
-    paths.includes("lab/"+name+"/model.js") || paths.includes("lab/"+name+"/closeup.js") ||
+    (["brain","kidneys","eyes","ears","lungs"].includes(name) && paths.includes("lab/experiment.js")) ||
+    paths.some(p=>p.startsWith("lab/"+name+"/") && p.endsWith(".js")) ||
     (["brain","kidneys","ears"].includes(name) && paths.includes("lab/whole.js")));
 }
 

@@ -171,12 +171,12 @@ function animateEar(dt){
     setA(w.n, "opacity", f2((.15 + .75 * lv) * (w.u < .1 ? w.u * 10 : 1)));
   });
   /* a fluid wave runs up the cochlea */
-  const u = (earT * .35) % 1; const [cx, cy] = cochPt(u * .8);
+  const u = (earT * .35) % 1; const [cx, cy] = cochPt(u * S.W.peakAt/BM_LEN);
   setA(A.cochWave, "cx", f1(cx)); setA(A.cochWave, "cy", f1(cy)); setA(A.cochWave, "opacity", f2(.2 + .7 * lv * stuck));
   /* nerve impulses: more with louder sound (cochlear nerve) and with head movement (vestibular nerve) */
   const move = ph === "exercise" ? 1 : .35;
   A.imp.forEach((d, i) => {
-    const r = i % 2 ? move : (.25 + .75 * lv) * (P.implant || S.C.ptaR < 90 ? 1 : .15);
+    const r = i % 2 ? move : S.W.rate/250;
     d.u = (d.u + dt * .6 * r) % 1; const [x, y] = along(d.pts, d.u);
     setA(d.n, "cx", f1(x)); setA(d.n, "cy", f1(y)); setA(d.n, "opacity", f2(.25 + .7 * r));
   });

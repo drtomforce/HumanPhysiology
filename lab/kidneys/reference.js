@@ -1,12 +1,4 @@
-// Settled outputs from organs/kidneys.html with default settings and kf = 1 or .35.
-const cases = [
-  {G:124.66257, Ast:[300,400,500,600,700,800], cin:60,
-   I:[400,500,614.162,742.487,880.252,1022.739], V:1.200003, e:.472073},
-  {G:64.77239, Ast:[300,358.333,416.667,475,533.333,591.667], cin:151.667,
-   I:[358.333,416.667,485.674,565.354,652.151,742.505], V:1.203738, e:.609924}
-];
-const Kid = {K:{D:cases[0]}, stat:()=>Kid.K.D};
-const P = ()=>({loop:false});
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const O = {vitals:()=>({hr:72}), bindParts(){}};
 const nFig = document.querySelector("#nephronFig");
 const LEVELS_N = 6, NS = "http://www.w3.org/2000/svg";

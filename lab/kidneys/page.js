@@ -13,8 +13,13 @@ function updatePause(){
 pause.onclick = ()=>{paused=!paused; updatePause()};
 motion.onchange = ()=>{paused=motion.matches; updatePause()};
 updatePause();
+const linked=new URLSearchParams(location.search);
+if(linked.has("kf")){
+  state.add(new Option("From whole kidney","linked",true,true));
+  document.querySelector('a[href="index.html"]').href="index.html?"+linked;
+}
 function change(){
-  Kid.K.D = cases[state.selectedIndex];
+  simulateKidney(state.selectedIndex===2?linked:new URLSearchParams({kf:state.selectedIndex ? .35 : 1}));
   const G = Kid.stat().G;
   document.querySelector("output").textContent =
     'GFR '+G.toFixed(1)+' mL/min · '+(100*nephronState().fEnd).toFixed(2)+'% at duct exit';

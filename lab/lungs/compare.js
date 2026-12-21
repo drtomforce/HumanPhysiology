@@ -69,7 +69,8 @@ function visible(el) {
   return box.top<innerHeight && box.bottom>0;
 }
 function refresh(dt=0) {
-  sample(time);
+  if(!S.man) sample(time);
+  trace();
   if(visible(anat.svg)) animateAnatomy();
   if(visible(node)) {
     const start=performance.now();
@@ -81,20 +82,36 @@ function refresh(dt=0) {
       elapsed=frames=0;
     }
   }
-  $("#reading").textContent="V +"+S.V.toFixed(2)+" L · Flow "+(Math.abs(S.flow)<.005 ? 0 : S.flow).toFixed(2)+" L/s";
+  $("#reading").textContent="V "+(S.V>=0?"+":"")+S.V.toFixed(2)+" L · Flow "+(Math.abs(S.flow)<.005 ? 0 : S.flow).toFixed(2)+" L/s";
 }
 function pauseAt(i) {
+  S.man=null;
   play(false);
   time=i*duration/steps;
   refresh();
 }
 function change() {
-  S.cond=$("#condition").value;
+  const key=[$("#condition").value,phase.value,altitude.value,bicarbonate.value,carbon.checked,resistance.value,compliance.value].join("/");
+  if(key===change.key){
+    reportBreath();
+    refresh();
+    return;
+  }
+  change.key=key;
+  const fraction=duration?time/duration:0;
   settle();
+  time=duration*fraction;
+  reportBreath();
   renderAnatomyCondition();
   refresh();
 }
 $("#condition").onchange=change;
+$(".experiment header button").addEventListener("click",()=>pauseAt(trough));
+$("#spiroBtn").onclick=()=>{
+  S.man={stage:0,t:0,v0:S.V};
+  play(true);
+  refresh();
+};
 $("#play").onclick=()=>play(!playing);
 $("#in").onclick=()=>pauseAt(peak);
 $("#out").onclick=()=>pauseAt(trough);
@@ -153,7 +170,13 @@ function frame(now) {
   const dt=clamp((now-last)/1000,0,.1);
   last=now;
   if(playing || cam.spin) {
-    if(playing) time=(time+dt)%duration;
+    if(playing){
+      const step=dt*experiment.speed;
+      if(S.man && step>0){
+        Lung.mechanics(step);
+        if(!S.man) time=duration*trough/steps;
+      }else time=(time+step)%duration;
+    }
     refresh(dt);
   }
   requestAnimationFrame(frame);

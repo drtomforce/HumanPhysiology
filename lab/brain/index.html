@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The brain · 3D physiology lab</title>
+<link rel="stylesheet" href="../experiment.css"><title>The brain · 3D physiology lab</title>
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
 <style>
 :root{
@@ -24,14 +24,14 @@
 <header><a href="../index.html">← 3D physiology lab</a><a href="closeup.html">Explore one neuron →</a></header>
 <h1>The brain</h1>
 <p>Compare activity across the brain at rest, during exercise and in deep sleep. Brighter red marks stronger activity.</p>
-<nav aria-label="Simulation"><select aria-label="State"><option value="rest">Rest</option><option value="exercise">Exercise</option><option value="n3">Deep sleep</option></select><button id="play">Pause</button><output></output></nav>
+<nav aria-label="Simulation"><select aria-label="State"><option value="rest">Rest</option><option value="exercise">Exercise</option><option value="n3">Deep sleep</option><option value="n1">N1 · Drowsy</option><option value="n2">N2 · Light sleep</option><option value="rem">REM sleep</option></select><button id="play">Pause</button><output></output></nav>
 <main><section><h2>Brain in 3D</h2>
 <canvas height="440" data-export-name="The brain in 3D" role="img" aria-label="The brain. Rotate with arrow keys or drag." tabindex="0"></canvas>
-<div><button data-view="above">Above</button><button data-view="back">Back</button><button id="home">Reset view</button></div>
+<div><button data-view="above">Above</button><button data-view="back">Back</button><button data-view="below">Below</button><button id="home">Reset view</button></div>
 <p>Drag or use the arrow keys to rotate. Hover for details or tap to select a structure.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
 <section><h2>Page diagram</h2>
 <svg id="brainFig" data-export-name="The brain" class="view-out" viewBox="0 0 600 450" role="img" aria-label="The brain seen from the left side, or cut down the middle"></svg>
-<p>The page shows the left hemisphere. Both views use the same regional activity model.</p></section></main>
+<p>The diagram shows the left hemisphere. The EEG trace follows the selected sleep or waking stage.</p></section></main>
 
 <script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
-<script src="anatomy.js"></script><script src="model.js"></script></html>
+<script src="anatomy.js"></script><script src="../experiment.js"></script><script src="physiology.js"></script><script src="model.js"></script></html>

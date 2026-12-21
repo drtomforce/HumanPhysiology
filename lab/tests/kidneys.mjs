@@ -27,7 +27,7 @@ export async function checkKidneys(browser,base,dir,timed){
       return [Kid.stat().G,nephronState().fEnd,neph.dots.length,
         ctx.getImageData(0,0,node.width,node.height).data.some(x=>x>0)];
     });
-    assert.equal(data[0],index?64.77239:124.66257);
+    assert(Math.abs(data[0]-(index?64.77239:124.66257))<1e-5);
     assert(Math.abs(data[1]*data[0]-(index?1.203738:1.200003))<1e-5);
     assert(data[2]>0 && data[3]);
     await page.screenshot({path:join(dir,"kidneys-"+index+".png")});
@@ -51,7 +51,7 @@ export async function checkKidneys(browser,base,dir,timed){
   await page.locator("canvas").press("ArrowRight");
   assert.equal(await page.evaluate(()=>model.cam.yaw),10);
   await page.click("#reset");
-  const flow = await page.evaluate(()=>cases.map((_,i)=>{
+  const flow = await page.evaluate(()=>[0,1].map(i=>{
     state.selectedIndex = i;
     change();
     const connected = neph.dots.every(d=>d.n.isConnected);

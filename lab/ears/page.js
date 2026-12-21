@@ -1,6 +1,19 @@
 const $ = s=>document.querySelector(s);
+const incoming=new URLSearchParams(location.search);
+Object.assign(P,DEFAULTS);
+if(FREQS.includes(+incoming.get("freq"))){
+  V.freq=+incoming.get("freq");
+  V.level=clamp(+incoming.get("level"),0,110);
+  if(Object.hasOwn(ME,incoming.get("me"))) P.me=incoming.get("me");
+  P.mep=clamp(+incoming.get("mep"),-300,200);
+  P.ohc=clamp(+incoming.get("ohc"),0,100);
+  P.ihc=clamp(+incoming.get("ihc"),0,100);
+  P.menieres=incoming.get("menieres")==="1";
+}
+const condition=cochlea(P);
+$("header+p").textContent="Compare pitches along the uncoiled membrane at "+V.level+" dB SPL.";
 charts.wave = R3D.makeCanvas($("#waveChart"));
-Sim.S.W = wave(P,null,V.freq,V.level);
+Sim.S.W = wave(P,condition,V.freq,V.level);
 const model = window.__ears3d = createMembrane($("#membrane"));
 const {node,cam} = model;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,10 +21,10 @@ let paused = motion.matches || location.search.includes("fixed");
 let visible = false, chartVisible = false, dirty = true;
 function choose(freq){
   V.freq = freq;
-  Sim.S.W = wave(P,null,V.freq,V.level);
+  Sim.S.W = wave(P,condition,V.freq,V.level);
   for(const button of document.querySelectorAll("button[value]"))
     button.setAttribute("aria-pressed",+button.value===freq);
-  $("output").textContent = "Peak · "+Sim.S.W.peakAt+" mm from base";
+  $("output").textContent = freq+" Hz · Peak · "+Sim.S.W.peakAt+" mm from base";
   dirty = true;
 }
 for(const button of document.querySelectorAll("button[value]")) button.onclick = ()=>choose(+button.value);

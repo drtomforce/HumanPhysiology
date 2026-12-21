@@ -3,6 +3,7 @@ function createKidney(node){
   const base=anatomyCanvas(node,cam,{c:[44,-4,0],r:274});
   const {scene,ctx,low,tube,oval}=base;
   const parts={
+    filter:["Cortical filters","The glomeruli filter plasma into Bowman’s capsules. Open one nephron to trace the filtrate."],
     cortex:["Cortex","The outer layer contains the glomeruli where filtration begins."],
     pyramid:["Pyramids","Collecting ducts carry urine toward the tips of the medullary pyramids."],
     pelvis:["Renal pelvis","The calyces drain into the renal pelvis, which funnels urine into the ureter."],
@@ -11,6 +12,7 @@ function createKidney(node){
     renalVein:["Renal vein","Blood returns from the kidney through the renal vein."],
     adrenal:["Adrenal gland","The adrenal gland sits above the kidney."]
   };
+  const filters=[];
   let section=false, time=0, flows=[], geometry;
   // Radial rings share the page's hilar indentation. The front cap can be
   // replaced by a flat cortical section without altering the posterior wall.
@@ -40,26 +42,29 @@ function createKidney(node){
     flows.push({xyz,blood,cp:new Float32Array(xyz.length),sp:new Float32Array(mesh.pts.length*2)});
   }
   function rebuild(){
-    const {s,kb}=kidneyGeom();
+    const {s,kb,dil}=kidneyGeom();
     geometry=P();
     scene.meshes.length=0;
-    flows=[];
+    flows=[];filters.length=0;
     shell(s,-1);
     shell(s,section?0:1);
     const gland=oval("adrenal",[5,224*s,0],[56,22,32],"#e0a13f");
     for(let i=0;i<gland.n;i++) gland.hp[3*i+1]-=.005*gland.hp[3*i]**2;
-    const gold="#edc177", pelvis=[88*s,-4,12];
+    const gold=urineHex(Kid.K.D.uosm), pelvis=[88*s,-4,12];
     if(section){
       oval("pelvis",[56*s,0,3],[35*s,101*s,10],"#ebbf93");
       for(let i=0;i<NPYR;i++){
         const a=phiOf(i), [x,y]=edge(a,kb,s);
+        const [fx,fy]=edge(a,(kb+1)/2,s);
+        filters.push(oval("filter",[fx-KG.cx,KG.cy-fy,10],[6,6,6],"#bb3037",4,6));
         const outer=[x-KG.cx,KG.cy-y,6];
         const tip=[lerp(outer[0],74*s,.58),outer[1]*.42,10];
-        tube("pyramid",[outer,tip],25*s,"#963e40",4,t=>1-.84*t);
-        const branch=[52*s,(1-groupOf(i))*76*s,16];
-        tube("pelvis",[tip,branch,pelvis],6,"#f1d29a",3,t=>1.5-.65*Math.sin(Math.PI*t));
+        const pyramid=tube("pyramid",[outer,tip],25*s,"#963e40",4,t=>1-.84*t);
+        pyramid.palette=pyramid.faces.map((_,j)=>R3D.rgb(urineHex(Kid.K.D.I[Math.min(5,Math.floor(6*j/pyramid.faces.length))])));
+        stream(tube("pelvis",[tip,[52*s,(1-groupOf(i))*76*s,16],pelvis],6+5*dil,gold,3,t=>1.5-.65*Math.sin(Math.PI*t)),false);
+
       }
-      oval("pelvis",pelvis,[26,28,15],gold);
+      oval("pelvis",pelvis,[26+14*dil,28+22*dil,15],gold);
     }
     const a=80*s;
     stream(tube("renalArtery",[[238,57,0],[172,55,0],[126,36,-5],[a,23,-7]],10,"#ce3946",6),true);
@@ -75,7 +80,7 @@ function createKidney(node){
     rebuild();
   }
   function focusPart(id){
-    if((id==="pyramid"||id==="pelvis")&&!section) view("section");
+    if((id==="filter"||id==="pyramid"||id==="pelvis")&&!section) view("section");
     base.focusPart(id);
   }
   function step(dt,real){
@@ -84,6 +89,14 @@ function createKidney(node){
   }
   function draw(){
     const scale=base.paint();
+    if(cam.signals && filters.length){
+      ctx.fillStyle="#fff4cc";
+      for(const m of filters){
+        const x=m.sp[0],y=m.sp[1];
+        if(scene.topFace(x,y)?.part!=="filter") continue;
+        ctx.beginPath();ctx.arc(x,y,scale*4*clamp(Kid.stat().G/125,0,1.4),0,2*Math.PI);ctx.fill();
+      }
+    }
     if(cam.signals) for(const f of flows){
       const n=f.xyz.length/3;
       scene.xform(f.xyz,f.cp,f.sp,n,false);
@@ -106,7 +119,11 @@ function createKidney(node){
 }
 const kidney=createKidney($("canvas"));
 mount(kidney,kFig,key=>{
-  const d=Kid.K.D=states[key];
+  const d=updateKidney(key);
   buildKidney();
   $("output").textContent="GFR "+d.G.toFixed(1)+" mL/min · Blood flow "+Math.round(d.RBF)+" mL/min";
 },animateKidney);
+$("canvas").addEventListener("click",e=>{
+  if(kidney.pick(e.offsetX,e.offsetY)==="filter" && $("#parts [value=filter]").getAttribute("aria-pressed")==="true")
+    $("a[href^='closeup']").click();
+});

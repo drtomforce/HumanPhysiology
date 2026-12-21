@@ -108,7 +108,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the kidneys
 
-4. **Motion.** Verify filtration and downstream flow respond to the page inputs in both states. Check reduced motion and export sizing.
 5. **Owner review.** Record comparisons, budgets and facts in Status for owner review. Leave promotion to the owner and continue with the brain.
 
 ## Blueprint for the other organs

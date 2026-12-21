@@ -19,7 +19,7 @@ function change(){
   document.querySelector("output").textContent =
     'GFR '+G.toFixed(1)+' mL/min · '+(100*nephronState().fEnd).toFixed(2)+'% at duct exit';
   neph.layer.replaceChildren();
-  neph.dots.length = neph.acc = neph.t = 0;
+  neph.pool.length = neph.dots.length = neph.acc = neph.t = 0;
   for(let i=0;i<80;i++) animateNephron(.05);
   renderNephronBands();
   model.step(0,0);
@@ -55,7 +55,7 @@ let last = performance.now();
 function frame(now){
   const dt = clamp((now-last)/1000,0,.05);
   last = now;
-  if(!paused && (visible || svgVisible)) animateNephron(dt);
+  if(!paused && !visible && svgVisible) animateNephron(dt);
   if(visible && (!paused || dirty)){
     model.step(paused?0:dt,dt);
     model.draw();

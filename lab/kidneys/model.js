@@ -47,7 +47,11 @@ function createNephron(node, segments) {
     loop("glomerulus",x,y,z,8,2.1,red,low?8:12);
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
-  function step(dt,real) { dots = neph.dots; }
+  // Advance the page simulation once for both views, including after a state reset.
+  function step(dt,real) {
+    if(dt>0) animateNephron(dt);
+    dots = neph.dots;
+  }
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const artery = R3D.rgb("#c2414b"), coral = R3D.rgb("#f06c72");
   const aqua = R3D.rgb("#64c7b9");
@@ -86,9 +90,12 @@ function createNephron(node, segments) {
     ctx.lineWidth = 1;
     for(const d of dots) {
       if(!d.c) continue;
-      const k = 2*Math.min(Math.floor(d.s),projected.length/2-1);
+      const k = 2*Math.min(Math.floor(d.s),projected.length/2-2);
+      const t = d.s%1;
+      const x = projected[k]+t*(projected[k+2]-projected[k]);
+      const y = projected[k+1]+t*(projected[k+3]-projected[k+1]);
       ctx.beginPath();
-      ctx.arc(projected[k],projected[k+1],2.4*scale,0,Math.PI*2);
+      ctx.arc(x,y,2.4*scale,0,Math.PI*2);
       ctx.fillStyle = d.c;
       ctx.globalAlpha = d.fade>0 ? d.fade/.4 : 1;
       ctx.fill();

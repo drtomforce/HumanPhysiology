@@ -102,13 +102,20 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
-The heart and revised lungs are live. The kidney setup baseline is 1,540 faces at 1.89 ms/frame desktop and 9.30 ms/frame at 4× slowdown, excluding the shared SVG simulation.
+The heart and revised lungs are live. Kidneys await owner review in `lab/kidneys/`. Compare reference and reduced filtration in light and dark modes. Check the six-loop tuft, linked selection and terminal flow. The lab uses two settled page snapshots. For promotion wire the live page state and call animateNephron only once per frame. The SVG pulse remains reference-only. No new physiological claims.
+
+Kidneys measured 0.91 ms/frame and 4.46 ms/frame at 4× slowdown with the shared simulation and a camera change every ten frames. Full detail uses 2,108 faces and model.js is 4,898 bytes. The lower phone tier, visibility, reduced motion and export checks passed.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-## Queue: the kidneys
+## Queue: the brain
 
-5. **Owner review.** Record comparisons, budgets and facts in Status for owner review. Leave promotion to the owner and continue with the brain.
+1. **Setup.** Pair #neuronFig with a single R3D neuron using the page’s Hodgkin–Huxley model. Register three cases and measure baseline timings.
+2. **Performance.** Verify both frame limits, desktop and phone tiers, size and visibility.
+3. **Shading.** Compare cell and myelin contrast in light and dark.
+4. **Shape.** Verify dendrites, soma, hillock, nodes, axon and terminals with keyboard selection and picking.
+5. **Motion.** Check voltage and spike response at rest, with stimulation and with sodium channels blocked. Verify reduced motion and export.
+6. **Owner review.** Record comparisons and budgets in Status and leave promotion to the owner.
 
 ## Blueprint for the other organs
 

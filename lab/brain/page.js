@@ -58,7 +58,7 @@ node.onkeydown = e=>{
 };
 document.querySelector("#reset").onclick = ()=>rotate(-cam.yaw,-cam.pitch);
 let last = performance.now();
-node.onpointerdown = e=>node.setPointerCapture(e.pointerId);
+
 function frame(now){
   const dt = Math.min(.05,Math.max(0,(now-last)/1000));
   last = now;
@@ -71,3 +71,35 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const names = {dendrites:"Dendrites",soma:"Cell body",axonHillock:"Axon hillock",
+  axon:"Axon",myelin:"Myelin",nodes:"Nodes of Ranvier",terminal:"Terminals"};
+const buttons = new Map();
+function selectPart(id){
+  model.focusPart(id);
+  for(const [key,button] of buttons) button.setAttribute("aria-pressed",key===id);
+  for(const el of neu.svg.querySelectorAll("[data-part],[data-for]"))
+    el.classList.toggle("selected",(el.dataset.part || el.dataset.for)===id);
+  dirty = true;
+}
+for(const [id,title] of Object.entries(names)){
+  const button = document.createElement("button");
+  button.textContent = title;
+  button.setAttribute("aria-pressed","false");
+  button.onclick = ()=>selectPart(button.getAttribute("aria-pressed")==="true"?"":id);
+  buttons.set(id,button);
+  document.querySelector("#parts").append(button);
+}
+neu.svg.onclick = e=>{
+  const target = e.target.closest("[data-part],[data-for]");
+  selectPart(target?.dataset.part || target?.dataset.for || "");
+};
+let startX, startY;
+node.onpointerdown = e=>{
+  startX = e.clientX;
+  startY = e.clientY;
+  node.setPointerCapture(e.pointerId);
+};
+node.onpointerup = e=>{
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) selectPart(model.pick(e.offsetX,e.offsetY));
+};

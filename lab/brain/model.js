@@ -5,10 +5,10 @@ function createNeuron(node){
   const center = {c:[130,0,0],r:136};
   const cell = R3D.rgb("#328f86"), sheath = R3D.rgb("#dcad80");
   const gold = R3D.rgb("#e79b1e");
-  function tube(id,points,r,color=cell){
-    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:10);
-    m.rings.forEach(({c,e},i)=>{
-      for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+r*e[j];
+  function tube(id,points,r,color=cell,rf){
+    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:10,{rf});
+    m.rings.forEach(({c,e,s},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+r*s*e[j];
     });
     m.sign.fill(1);
   }
@@ -29,11 +29,12 @@ function createNeuron(node){
     tube("dendrites",points,2);
   }
   ball("soma",66,0,0,17);
-  tube("axonHillock",[[77,0,0],[96,0,0]],5);
+  tube("axonHillock",[[77,0,0],[96,0,0]],8,cell,t=>1-.52*t);
   tube("axon",[[96,0,0],[222,0,0]],2.4);
   for(let i=0;i<5;i++){
     const x = 104+i*22;
-    tube("myelin",[[x,0,0],[x+18,0,0]],7,sheath);
+    tube("myelin",[0,2,5,13,16,18].map(dx=>[x+dx,0,0]),7,sheath,
+      t=>.55+.45*Math.sqrt(1-(2*t-1)**2));
     ball("nodes",x+20,0,0,3.2,gold);
   }
   for(const [x,y,z] of [[250,25,10],[254,-3,-9],[250,-29,6]]){
@@ -50,9 +51,11 @@ function createNeuron(node){
   }
   function focusPart(id){selected = id}
   const dark = matchMedia("(prefers-color-scheme: dark)");
+  const selection = R3D.rgb("#ab78d1");
   const mint = R3D.rgb("#5ec4b8"), bronze = R3D.rgb("#b08767");
   function material(m){
-    if(m.part===selected || (active && m.part==="soma")) return gold;
+    if(m.part===selected) return selection;
+    if(active && m.part==="soma") return gold;
     if(!dark.matches) return m.col;
     return m.col===cell ? mint : m.col===sheath ? bronze : m.col;
   }
@@ -90,6 +93,7 @@ function createNeuron(node){
       ctx.stroke();
     }
   }
-  return {node,cam,step,draw,focusPart,low,get spike(){return spike},
+  function pick(x,y){return scene.topFace(x,y)?.part || ""}
+  return {node,cam,pick,step,draw,focusPart,low,get spike(){return spike},
     faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
 }

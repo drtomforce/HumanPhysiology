@@ -4,7 +4,7 @@ import {join} from "node:path";
 
 // A working close-up alone cannot satisfy the organ contract.
 export async function checkWhole(browser,base,dir,name,timed){
-  const kidney=name==="kidneys", ear=name==="ears";
+  const pancreas=name==="pancreas", kidney=name==="kidneys", ear=name==="ears";
   const page=await browser.newPage({viewport:{width:1250,height:940}});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -13,8 +13,8 @@ export async function checkWhole(browser,base,dir,name,timed){
   const ready=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await page.waitForFunction(()=>window.organ && organ.node.width>300);
   await ready();
-  assert.equal(await page.locator(ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
-  assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
+  assert.equal(await page.locator(pancreas?"#pancFig":ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
+  if(!pancreas) assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
   const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js","shared/panel.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
   assert(bytes<60000);
@@ -63,7 +63,7 @@ export async function checkWhole(browser,base,dir,name,timed){
     return [...found];
   });
   const initial=await hits();
-  for(const id of ear?["pinna","canal","drum","cochlea","canals","nerve","eustachian"]:kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
+  for(const id of pancreas?["head","neck","body","tail","duodenum","spleen"]:ear?["pinna","canal","drum","cochlea","canals","nerve","eustachian"]:kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
     ["frontal","parietal","occipital","temporal","brainstem","cerebellum"])
     assert(initial.includes(id),"Missing "+id+" in "+initial);
   await page.click('[data-layer="labels"]');
@@ -71,7 +71,7 @@ export async function checkWhole(browser,base,dir,name,timed){
   await page.waitForFunction(()=>organ.cam.spin && organ.cam.yaw!==-9 && organ.cam.yaw!==-14);
   await page.click("#home");
   assert(await page.evaluate(()=>!organ.cam.spin));
-  await page.selectOption("select",ear?"street":kidney?"reduced":"exercise");
+  await page.selectOption("select",pancreas?"iv":ear?"street":kidney?"reduced":"exercise");
   await capture("active");
   if(ear){
     await page.click('[data-view="middle"]');
@@ -94,6 +94,17 @@ export async function checkWhole(browser,base,dir,name,timed){
     await capture("inner");
     const labyrinth=await hits();
     assert(labyrinth.includes("cochlea") && labyrinth.includes("canals"));
+  } else if(pancreas){
+    assert(await page.evaluate(()=>P.test==="iv" && Sim.G.test==="iv"));
+    await page.click('[data-layer="signals"]');
+    assert(await page.evaluate(()=>$("#particles").style.display==="none"));
+    await page.click('[data-layer="signals"]');
+    await page.locator("#pancFig [data-part=tail]").evaluate(n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));
+    assert.equal(await page.locator("#parts [aria-pressed=true]").getAttribute("value"),"tail");
+    await canvas.press("Escape");
+    await page.getByRole("button",{name:"Back",exact:true}).click();
+    await capture("back");
+    assert((await hits()).includes("splenicVein"));
   } else if(kidney){
     assert(await measure()<area*.9);
     await page.click('[data-view="section"]');

@@ -3,7 +3,7 @@ import {join} from "node:path";
 
 // Exercise the actual inputs, including the trip from organ to close-up.
 export async function checkPhysiology(browser,base,dir,name){
-  if(!["brain","kidneys","eyes","ears","lungs"].includes(name)) return;
+  if(!["brain","kidneys","eyes","ears","lungs","pancreas"].includes(name)) return;
   const page=await browser.newPage({viewport:{width:1250,height:1000},reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -21,7 +21,33 @@ export async function checkPhysiology(browser,base,dir,name){
   await check("compare");
   await check("slow");
   assert(await page.evaluate(()=>experiment.speed===.25 && document.querySelector(".metrics").innerText.includes("Healthy")));
-  if(name==="lungs"){
+  if(name==="pancreas"){
+    await set("tt",60);
+    const start=await page.evaluate(()=>Sim.G.G[V.tt]);
+    await set("beta",0);
+    assert(await page.evaluate(v=>Sim.G.G[V.tt]>v && Sim.G.S[V.tt]===0,start));
+    await set("bolus",5);
+    assert(await page.evaluate(()=>Sim.G.G[V.tt]<glucose({...P,bolus:0}).G[V.tt]));
+    await set("beta",100);
+    await set("cftr",0);
+    assert(await page.evaluate(()=>Sim.J.F[mi(V.tm)]<Sim.HJ.F[mi(V.tm)] &&
+      organ.meshes.every(m=>m.hp.every(Number.isFinite)) &&
+      organ.meshes.some(m=>m.part==="mucusPlug") && $("#pancFig [data-part=mucusPlug]")));
+    const fat=await page.evaluate(()=>Sim.J.fatPct);
+    await check("pert");
+    assert(await page.evaluate(v=>Sim.J.fatPct>v,fat));
+    await screenshot("ducts");
+    await set("cftr",100);
+    await check("panc");
+    assert(await page.evaluate(()=>Sim.E.beta===70 && Sim.J.lipase>Sim.HJ.lipase));
+    await screenshot("inflamed");
+    await select("clock","test");
+    const time=await page.evaluate(()=>[V.tt,V.tm]);
+    await page.click("#play");
+    await page.waitForFunction(t=>V.tt>=t+1,time[0]);
+    await page.click("#play");
+    assert(await page.evaluate(t=>V.tm===t && +tt.value===Math.round(V.tt),time[1]));
+  }else if(name==="lungs"){
     const normal=await page.evaluate(()=>[S.PaO2,S.VE,S.PaCO2,S.zones[1].Q]);
     await select("phase","exercise");
     assert(await page.evaluate(v=>S.VE>v && S.f>20,normal[1]));

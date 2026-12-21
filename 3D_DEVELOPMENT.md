@@ -119,6 +119,12 @@ The lab lungs use the deep dive’s six conditions, activity, altitude, respirat
 
 The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The combined checks passed for all five revised labs, including ear and kidney close-up navigation. The live organ pages remain unchanged pending owner review.
 
+Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check the posterior vessels and the two independent clocks. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.19/7.26 ms per frame with 2,726 faces.
+
+## Queue
+
+1. Liver. Start with the whole gland and `#liverFig` from `organs/liver.html`. Match `buildLiver()` and `animateLiver(dt)` using `Sim.port.Ql`, `Qa`, `total` and `shunt` for portal, arterial, venous and collateral flows. Use `Sim.B.toGut` and `P.stone` for bile. Compare baseline with shunting and duct obstruction in both views. Keep the lobule as a close-up.
+
 ## Blueprint for the other organs
 
 Open one development queue at a time under rule 5. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.

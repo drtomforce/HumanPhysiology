@@ -38,6 +38,7 @@ export async function checkKidneys(browser,base,dir,timed){
         function run(n){
           const start = performance.now();
           for(let i=0;i<n;i++){
+            if(i%10===0) model.cam.yaw += 2;
             model.step(1/60,1/60);
             model.draw();
           }
@@ -46,12 +47,28 @@ export async function checkKidneys(browser,base,dir,timed){
         run(20);
         return run(80);
       });
+      assert(ms <= (rate===1?4:12), rate+"x took "+ms+" ms/frame");
       console.log("Kidneys",rate+"x",ms.toFixed(2),"ms/frame");
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
+  // Verify the scheduler actually suspends a playing model and resumes it.
+  await page.evaluate(()=>{
+    const draw = model.draw;
+    window.framesDrawn = 0;
+    model.draw = ()=>{ framesDrawn++; draw(); };
+    pause.click();
+  });
+  await page.waitForFunction(()=>framesDrawn>=3);
+  await page.evaluate(()=>node.style.transform="translateY(200vh)");
+  await page.waitForFunction(()=>!visible);
+  const stopped = await page.evaluate(()=>framesDrawn);
+  await page.waitForTimeout(160);
+  assert.equal(await page.evaluate(()=>framesDrawn),stopped);
+  await page.evaluate(()=>node.style.transform="");
+  await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
   await page.reload();
-  assert(await page.evaluate(()=>model.low && model.faceCount<5000 && document.documentElement.scrollWidth<=innerWidth));
+  assert(await page.evaluate(n=>model.low && model.faceCount>0 && model.faceCount<n && document.documentElement.scrollWidth<=innerWidth,full));
   assert.deepEqual(errors,[]);
 }

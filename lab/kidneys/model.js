@@ -30,13 +30,28 @@ function createNephron(node, segments) {
   function focusPart(id) { selected = id; }
   function step(dt,real) { dots = neph.dots; }
   const material = m=>m.col;
+  // Only the filtrate moves between camera or selection changes.
+  const layer = document.createElement("canvas"), surface = layer.getContext("2d");
+  let yaw, pitch, part, scale, width, height;
   function draw() {
     const {w,h} = canvas;
     ctx.clearRect(0,0,w,h);
-    const scale = scene.begin(w,h,center);
-    for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-    scene.paint(ctx,scene.faces(material,null,selected,null,ctx),null,null,selected);
-    scene.xform(path,camera,projected,path.length/3,false);
+    if(yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
+       width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
+      yaw = cam.yaw;
+      pitch = cam.pitch;
+      part = selected;
+      width = w;
+      height = h;
+      layer.width = node.width;
+      layer.height = node.height;
+      surface.setTransform(ctx.getTransform());
+      scale = scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      scene.paint(surface,scene.faces(material,null,selected,null,surface),null,null,selected);
+      scene.xform(path,camera,projected,path.length/3,false);
+    }
+    ctx.drawImage(layer,0,0,w,h);
     for(const d of dots) {
       if(!d.c) continue;
       const k = 2*Math.min(Math.floor(d.s),projected.length/2-1);

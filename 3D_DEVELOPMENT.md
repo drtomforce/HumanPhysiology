@@ -108,7 +108,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the kidneys
 
-1. **Performance.** Verify full desktop quality, lower mobile detail, both timing limits and mesh and size budgets. Check that hidden models stop drawing.
 2. **Shading.** Verify readable vessel and tubule contrast in fixed light and dark screenshots.
 3. **Shape.** Trace the glomerular loops and tubule segments against the reference. Verify segment picking and keyboard focus.
 4. **Motion.** Verify filtration and downstream flow respond to the page inputs in both states. Check reduced motion and export sizing.

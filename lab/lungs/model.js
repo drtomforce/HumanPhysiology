@@ -66,17 +66,17 @@ function lungModel(node,Lung) {
     m.dirs.forEach((v,i)=>m.rest.set(R3D.v3.add(c,v),3*i));
     return m;
   }
-  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?7:8,low?10:12);
+  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?6:7,low?9:11);
   for(let i=0;i<heart.n;i++){
     const y=heart.rest[3*i+1]+.58;
     heart.rest[3*i]=.1+(heart.rest[3*i]-.1)*(1+.52*y)-.42*y;
   }
   // Posterior left atrial contour receives two veins from each lung.
-  sphere("heart","myo",[.035,-.37,-.012],[.237,.176,.164],low?4:6,low?8:10);
+  sphere("heart","myo",[.035,-.37,-.012],[.237,.176,.164],low?4:5,low?7:8);
 
   // One continuous oval sheet with a shallow central saddle. Both surfaces
   // follow the same profile so the underside stays joined as the domes flatten.
-  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?6:8,low?16:20);
+  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?5:7,low?14:18);
   const relief=new Float32Array(diaphragm.n);
   for(let i=0;i<diaphragm.n;i++) {
     const [x,y,z]=diaphragm.dirs[i];
@@ -89,7 +89,7 @@ function lungModel(node,Lung) {
   const fork=[0,.41,-.04];
   function pipe(id,color,r,points,anchored=false) {
     const airway=color==="airway";
-    const m=scene.tube(id,[0,0,0],points,r,color,1,low || r<.05 ? 5:6,
+    const m=scene.tube(id,[0,0,0],points,r,color,1,r<.045 ? 4 : low || r<.06 ? 5:6,
       {caps:false,rf:t=>1-.18*t});
     m.color=color;
     // Anchor each cardiac ostium while the distal tree follows its lung.
@@ -248,7 +248,7 @@ function lungModel(node,Lung) {
       ctx.closePath();
     }
   }
-  let items=[],unit=1;
+  let items=[],unit=1,tint,tintHeight,tintColor;
   function draw() {
     const {w,h}=cv;
     ctx.clearRect(0,0,w,h);
@@ -293,10 +293,14 @@ function lungModel(node,Lung) {
     // silhouette also supplies the pleural rim and its pick target.
     if(cam.glass) {
       ctx.globalAlpha=.77;
-      for(const m of all) if(m.kind==="lung") {
-        const tint=ctx.createLinearGradient(0,h*.17,0,h*.9);
+      if(tintHeight!==h || tintColor!==palette.lung){
+        tintHeight=h;
+        tintColor=palette.lung;
+        tint=ctx.createLinearGradient(0,h*.17,0,h*.9);
         tint.addColorStop(0,palette.lung);
         tint.addColorStop(1,palette["lung-2"]);
+      }
+      for(const m of all) if(m.kind==="lung") {
         ctx.fillStyle=tint;
         tintSurface(m,false);
         ctx.fill();

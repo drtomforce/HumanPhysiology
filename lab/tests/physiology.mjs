@@ -82,8 +82,10 @@ export async function checkPhysiology(browser,base,dir,name){
     const state=()=>page.evaluate(()=>[Kid.stat().G,Kid.K.D.V,Kid.K.D.uosm,P().aff,P().loop]);
     const current=await state();
     await page.click('a[href^="closeup"]');
+    await page.waitForURL(url=>url.pathname.endsWith("/closeup.html"),{waitUntil:"load"});
     assert.deepEqual(await state(),current);
     await page.click('a[href^="index"]');
+    await page.waitForURL(url=>url.pathname.endsWith("/index.html"),{waitUntil:"load"});
     assert.deepEqual(await state(),current);
   }else if(name==="eyes"){
     await select("distance","25");
@@ -120,6 +122,7 @@ export async function checkPhysiology(browser,base,dir,name){
     assert(await page.evaluate(()=>Sim.S.T.peakVert>0));
     const peak=await page.evaluate(()=>Sim.S.W.peak);
     await page.click('a[href^="closeup"]');
+    await page.waitForURL(url=>url.pathname.endsWith("/closeup.html"),{waitUntil:"load"});
     assert(await page.evaluate(v=>Sim.S.W.peak===v && V.freq===4000,peak));
     await open();
   }

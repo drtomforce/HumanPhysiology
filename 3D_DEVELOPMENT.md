@@ -117,11 +117,7 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 The lab lungs use the deep dive’s six conditions, activity, altitude, respiratory mechanics and gas exchange. Review the preset spirometry curves against the healthy comparison. The gas readings represent steady breathing. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
 
-## Queue
-
-1. Finish lung physiology verification. Profile the 3D drawing loop and verify ear close-up navigation before repeating the combined checks.
-   - Blocked: Lungs measured 2.70/12.14 ms per frame at 1×/4× with 1,287 faces. The 4× limit is 12 ms. Isolated lung physiology and all seven quick site checks passed.
-   - Blocked: The combined run also reported Sim is not defined after opening the ear close-up in lab/tests/physiology.mjs. The same check passed in the previous run.
+The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The combined checks passed for all five revised labs, including ear and kidney close-up navigation. The live organ pages remain unchanged pending owner review.
 
 ## Blueprint for the other organs
 

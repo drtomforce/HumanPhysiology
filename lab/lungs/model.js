@@ -4,7 +4,7 @@ function lungModel(node,Lung) {
   const scene=R3D.scene(cam,p=>p);
   const centre={c:[0,0,0],r:1.78};
   const low=matchMedia("(max-width: 640px)").matches;
-  const n=low ? 16 : 22, bands=low ? 4 : 5;
+  const n=low ? 16 : 20, bands=4;
   let hover="", selected="", scale=1, length=1;
   // Rings follow the oblique fissure down towards the front. On the right
   // the horizontal fissure meets it posteriorly, ending the middle lobe.
@@ -66,7 +66,7 @@ function lungModel(node,Lung) {
     m.dirs.forEach((v,i)=>m.rest.set(R3D.v3.add(c,v),3*i));
     return m;
   }
-  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?7:10,low?10:14);
+  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?7:8,low?10:12);
   for(let i=0;i<heart.n;i++){
     const y=heart.rest[3*i+1]+.58;
     heart.rest[3*i]=.1+(heart.rest[3*i]-.1)*(1+.52*y)-.42*y;
@@ -76,7 +76,7 @@ function lungModel(node,Lung) {
 
   // One continuous oval sheet with a shallow central saddle. Both surfaces
   // follow the same profile so the underside stays joined as the domes flatten.
-  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?8:10,low?16:24);
+  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?6:8,low?16:20);
   const relief=new Float32Array(diaphragm.n);
   for(let i=0;i<diaphragm.n;i++) {
     const [x,y,z]=diaphragm.dirs[i];
@@ -89,7 +89,7 @@ function lungModel(node,Lung) {
   const fork=[0,.41,-.04];
   function pipe(id,color,r,points,anchored=false) {
     const airway=color==="airway";
-    const m=scene.tube(id,[0,0,0],points,r,color,1,low?5:6,
+    const m=scene.tube(id,[0,0,0],points,r,color,1,low || r<.05 ? 5:6,
       {caps:false,rf:t=>1-.18*t});
     m.color=color;
     // Anchor each cardiac ostium while the distal tree follows its lung.
@@ -152,7 +152,7 @@ function lungModel(node,Lung) {
     }
     // Curved ribs sampled from posterior to anterior, split for occlusion.
     for(let row=0;row<7;row++) {
-      const k=low?8:12, points=[];
+      const k=low?8:10, points=[];
       for(let i=0;i<=k;i++) {
         const a=-1.42+2.74*i/k, span=.84+.078*row;
         points.push(s*(.055+span*Math.cos(a)),.86-.244*row-.33*i/k,
@@ -224,6 +224,30 @@ function lungModel(node,Lung) {
       items.push(it);
     }
   }
+  // Adjacent visible quads share an edge. Trace the boundary of each
+  // continuous strip once, retaining the individual faces for hit testing.
+  function tintSurface(m,alternate) {
+    const faces=m.drawItems,p=m.sp;
+    ctx.beginPath();
+    for(let i=0;i<faces.length;i++){
+      const first=faces[i];
+      if(!first.visible || (alternate && first.id!=="rml" && first.id!=="lll")) continue;
+      const start=i, end=i+n-1-i%n;
+      ctx.moveTo(p[first.f[0]*2],p[first.f[0]*2+1]);
+      while(i<end && faces[i+1].visible) i++;
+      for(let j=start;j<=i;j++){
+        const k=faces[j].f[1]*2;
+        ctx.lineTo(p[k],p[k+1]);
+      }
+      const last=faces[i].f[2]*2;
+      ctx.lineTo(p[last],p[last+1]);
+      for(let j=i;j>=start;j--){
+        const k=faces[j].f[3]*2;
+        ctx.lineTo(p[k],p[k+1]);
+      }
+      ctx.closePath();
+    }
+  }
   let items=[],unit=1;
   function draw() {
     const {w,h}=cv;
@@ -270,48 +294,48 @@ function lungModel(node,Lung) {
     if(cam.glass) {
       ctx.globalAlpha=.77;
       for(const m of all) if(m.kind==="lung") {
-        const p=m.sp;
         const tint=ctx.createLinearGradient(0,h*.17,0,h*.9);
         tint.addColorStop(0,palette.lung);
         tint.addColorStop(1,palette["lung-2"]);
         ctx.fillStyle=tint;
-        ctx.beginPath();
-        for(const it of m.drawItems) if(it.visible) {
-          const f=it.f;
-          ctx.moveTo(p[f[0]*2],p[f[0]*2+1]);
-          for(let j=1;j<4;j++) ctx.lineTo(p[f[j]*2],p[f[j]*2+1]);
-          ctx.closePath();
-        }
+        tintSurface(m,false);
         ctx.fill();
-        ctx.beginPath();
-        for(const it of m.drawItems) if(it.visible && (it.id==="rml" || it.id==="lll")) {
-          const f=it.f;
-          ctx.moveTo(p[f[0]*2],p[f[0]*2+1]);
-          for(let j=1;j<4;j++) ctx.lineTo(p[f[j]*2],p[f[j]*2+1]);
-          ctx.closePath();
-        }
+        tintSurface(m,true);
         ctx.fillStyle=palette["lung-2"];
         ctx.fill();
       }
       ctx.globalAlpha=1;
     }
     if(cam.glass) drawFissures(active);
-    for(const it of items) {
+    // Batch consecutive strokes at the same depth in the paint order.
+    // Keep individual segments in items for picking and label placement.
+    for(let index=0;index<items.length;index++) {
+      const it=items[index];
       if(it.t===3) {
         ctx.strokeStyle=palette[active==="pleura"?"sel":"pleura"];
         ctx.lineWidth=active==="pleura"?5:2.5;
         ctx.beginPath();
-        ctx.moveTo(it.p[it.a],it.p[it.a+1]);ctx.lineTo(it.p[it.b],it.p[it.b+1]);
+        do {
+          const edge=items[index++];
+          ctx.moveTo(edge.p[edge.a],edge.p[edge.a+1]);
+          ctx.lineTo(edge.p[edge.b],edge.p[edge.b+1]);
+        } while(index<items.length && items[index].t===3);
+        index--;
         ctx.stroke();
       } else if(it.t===1) {
         ctx.fillStyle=palette[Lung.S.flow>0?"air":"air-used"];
         ctx.beginPath(); ctx.arc(it.x,it.y,unit*Math.min(.019,it.m.r*.53),0,Math.PI*2); ctx.fill();
       } else if(it.t===2) {
-        const p=it.rib.sp,i=it.i*2;
         ctx.globalAlpha=active==="ribs" ? .92:.25;
         ctx.strokeStyle=palette[active==="ribs"?"sel":"rib-line"];
         ctx.lineWidth=unit*.042;
-        ctx.beginPath(); ctx.moveTo(p[i],p[i+1]); ctx.lineTo(p[i+2],p[i+3]); ctx.stroke();
+        ctx.beginPath();
+        do {
+          const seg=items[index++],p=seg.rib.sp,i=seg.i*2;
+          ctx.moveTo(p[i],p[i+1]);ctx.lineTo(p[i+2],p[i+3]);
+        } while(index<items.length && items[index].t===2);
+        index--;
+        ctx.stroke();
         ctx.globalAlpha=1;
       } else {
         const p=it.m.sp,f=it.f;
@@ -319,11 +343,10 @@ function lungModel(node,Lung) {
         if(shell && cam.glass && active!==it.id) continue;
         const paint=shell && cam.glass ? palette.sel : it.col;
         ctx.beginPath();
-        for(const v of f) ctx.lineTo(p[2*v],p[2*v+1]);
+        for(let j=0;j<f.length;j++) ctx.lineTo(p[2*f[j]],p[2*f[j]+1]);
         ctx.closePath();
         ctx.fillStyle=ctx.strokeStyle=paint;
-        ctx.fill(); if(!shell || !cam.glass || active===it.id) {ctx.lineWidth=.8; ctx.stroke();}
-        ctx.globalAlpha=1;
+        ctx.fill(); ctx.lineWidth=.8; ctx.stroke();
       }
     }
     if(!cam.glass) drawFissures(active);

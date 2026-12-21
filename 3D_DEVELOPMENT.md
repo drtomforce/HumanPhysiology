@@ -123,7 +123,7 @@ The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The co
 
 Open one development queue at a time under rule 5. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.
 
-1. Copy the reference view into an unlisted `lab/<organ>/index.html`. Run the reference and model from identical inputs. Where the page has no 3D view, keep its existing diagram as the reference.
+1. Copy the reference view into an unlisted `lab/<organ>/index.html`. Run the reference and model from identical inputs. Where the page has no 3D view, keep its existing diagram as the reference. Use side-by-side views in the lab to check feature and configuration parity before promotion.
 2. In `lab/<organ>/model.js`, build resting meshes once with `R3D.scene`. Cache deformation data and reuse projection buffers. Keep physiology in the page and supply matching inputs from lab stubs. Document units, selection IDs and the page's update calls before coding.
 3. Return `node`, `cam`, `step(dt, real)`, `draw()` and `focusPart(id)`. Preserve page-specific controls, labels, keyboard navigation, reduced motion, export sizing and visibility checks.
 4. Extend `lab/tests/lab-check.mjs` with that page's API, paired views and contrasting states. Apply the same desktop, throttled, phone, mesh and size budgets. Check that the motion follows the page and list changes for owner review.
@@ -139,12 +139,15 @@ For remaining organs, choose one observable process from the page and define its
 ## Promotion (owner only)
 
 In a normal session, on `dev`:
-1. Replace the page's own model block with the lab model (it is page-specific code, never the shared engine).
-2. Run:
+1. Integrate the lab model in the organ page’s own code. Leave the shared engine unchanged.
+2. Wherever 2D and 3D show the same subject, give them a single display area with a keyboard-accessible **2D / 3D** toggle. Show exactly one view at a time on desktop and mobile. Keep the inactive view out of keyboard navigation and pause its rendering.
+3. Require **the same features and configuration in both views** before promotion. Use one set of controls and one simulation state. Match conditions, interventions, selectable structures, labels, layers, readouts, units, defaults and parameter ranges. Switching views changes only the presentation. Preserve all settings, selections, simulation time, playback speed and pause state.
+4. Test switching both ways on desktop and mobile. Change a setting and select a structure in each view, then switch back. Verify that both views reflect the changes and give the same readings at the same simulation time. Check that only the active view is visible, interactive and exported.
+5. Run the following checks, substituting the promoted organ ID for `heart`.
    - `node tests/run-all.mjs`;
    - `node tests/export-check.mjs heart`;
    - `node tests/a11y-check.mjs heart`;
    - `node tests/organ-mobile-check.mjs`.
-3. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
-4. Merge to `main`.
-5. Mark the promoted organ live and clear its review notes. Preserve any other active queue.
+6. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
+7. Merge to `main`.
+8. Mark the promoted organ live and clear its review notes. Preserve any other active queue.

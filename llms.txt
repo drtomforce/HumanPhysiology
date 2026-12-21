@@ -2,7 +2,7 @@
 
 > An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. 17 organ pages and 9 cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.
 
-It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.
+It is an educational model, not medical advice. Its text, data files and downloads use SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting; a reader can switch the pages to US units on screen. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.
 
 If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](https://drtomforce.github.io/HumanPhysiology/skills/physiology-site-tutor.txt): they work in any assistant, and no install is needed.
 
@@ -17,6 +17,7 @@ To find which page shows something, read [what each page offers](https://drtomfo
 - On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.
 - On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).
 - `view=full` shows everything at once rather than the Simple view.
+- `units=si|us`: the units on screen, remembered on that browser (US: glucose in mg/dL, temperature in °F, blood gases in mmHg, weight in lb; with no choice, a browser set to en-US starts in US units). The text and data files are always SI.
 
 ## Operating the pages in a browser
 

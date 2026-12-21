@@ -21,6 +21,7 @@ import { fullView } from "./full-view.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
+process.env.LANG = "en_GB.UTF-8";   /* the browser in the site's own setting: an en-US one would show US units (UNITS JS) */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const shotsAt = process.argv.indexOf("--shots"), shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 if (shots) await mkdir(shots, { recursive: true });

@@ -288,7 +288,7 @@ function llms(ps){
   return tidy([
     "# HumanPhysiology", "",
     `> An interactive, open-source model of the human body for learning physiology. A see-through body runs through a healthy adult's 24-hour day (sleep, meals, an evening run), with every organ, ten body systems and journeys that follow one thing through the body. ${ps.filter(p => p.kind === "organ").length} organ pages and ${ps.filter(p => p.kind === "explore").length} cross-organ explorations each run simplified models you can change. Every text is written at four reading levels: Middle school, High school, College and PhD / MD.`, "",
-    "It is an educational model, not medical advice. It uses SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
+    "It is an educational model, not medical advice. Its text, data files and downloads use SI units only (glucose in mmol/L, creatinine in µmol/L; blood pressure in mmHg) and a European setting; a reader can switch the pages to US units on screen. The numbers in the text are checked against cited sources, row by row, in a public fact-check ledger.", "",
     `If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](${SITE}skills/${SKILL}.txt): they work in any assistant, and no install is needed.`, "",
     "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
     `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
@@ -297,7 +297,8 @@ function llms(ps){
     "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
     "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
     "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
-    "- `view=full` shows everything at once rather than the Simple view.", "",
+    "- `view=full` shows everything at once rather than the Simple view.",
+    "- `units=si|us`: the units on screen, remembered on that browser (US: glucose in mg/dL, temperature in °F, blood gases in mmHg, weight in lb; with no choice, a browser set to en-US starts in US units). The text and data files are always SI.", "",
     "## Operating the pages in a browser", "",
     "- Pages open in a Simple view that folds much of the content away. Add `view=full` to the address to see everything, or choose *Show everything (Full view)* in the *⋯ More* menu. Opening the state you want by its address (above) is quicker and surer than clicking to it.",
     "- **The body (index.html):** the clock bar at the bottom has *Play the day* and a *Time of day* slider (0–24 h; the coloured bands are sleep, meals and the evening run). *Reading level* switches the text (in Simple, one button). Each dot on the body is an organ: it opens a close-up in the side panel, whose *Look closer* link opens the organ's own page. The body-system switches choose which systems are drawn and which one is animated; a system's card offers its journeys (*Follow a red blood cell*, …), and *Whole body* ends one. The vital-signs panel shows heart rate, breathing and glucose (*More vitals* for the rest). *Guide* runs step-by-step tours. In Simple, Fact check, Videos, Report and Export sit in the *⋯ More* menu, which also links to llms.txt (*For AI agents*) and the tutor skill (*Tutor skill for AI assistants*).",
@@ -427,7 +428,9 @@ files.set(`skills/${SKILL}.txt`, skillText);
 files.set(`skills/${SKILL}.zip`, zip([[`${SKILL}/`, Buffer.alloc(0)], [`${SKILL}/SKILL.md`, Buffer.from(skillText)]]));
 
 let stale = 0;
-for (const [path, text] of files){
+for (let [path, text] of files){
+  /* a unit hint for the page's US units (⟨glucose⟩5.5 mmol/L, see UNITS JS in organs/_template.html) isn't text */
+  if (typeof text === "string" && !path.endsWith(".html")) text = text.replace(/⟨\w+⟩/g, "");
   const full = join(root, path);
   const now = existsSync(full) ? readFileSync(full, typeof text === "string" ? "utf8" : null) : null;
   if (typeof text === "string" ? now === text : now && text.equals(now)) continue;

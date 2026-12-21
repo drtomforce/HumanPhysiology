@@ -42,7 +42,6 @@ function rotate(dx,dy){
   cam.pitch = clamp(cam.pitch+dy,-75,75);
   dirty = true;
 }
-node.onpointerdown = e=>node.setPointerCapture(e.pointerId);
 node.onpointermove = e=>{
   if(node.hasPointerCapture(e.pointerId)) rotate(e.movementX*.5,e.movementY*.5);
 };
@@ -65,3 +64,40 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const names = {
+  afferent:"Afferent", glomerulus:"Glomerulus", efferent:"Efferent",
+  bowman:"Bowman’s capsule", pct:"Proximal tubule", tdl:"Descending limb",
+  atl:"Thin ascending", tal:"Thick ascending", dct:"Distal tubule", cd:"Collecting duct",
+  vasa:"Vasa recta", ptc:"Peritubular capillaries", jga:"Juxtaglomerular apparatus",
+  macula:"Macula densa"
+};
+const buttons = new Map();
+function selectPart(id){
+  model.focusPart(id);
+  for(const [key,button] of buttons) button.setAttribute("aria-pressed",key===id);
+  for(const el of nFig.querySelectorAll("[data-part],[data-for]"))
+    el.classList.toggle("selected",(el.dataset.part || el.dataset.for)===id);
+  dirty = true;
+}
+for(const [id,title] of Object.entries(names)){
+  const button = document.createElement("button");
+  button.textContent = title;
+  button.setAttribute("aria-pressed","false");
+  button.onclick = ()=>selectPart(button.getAttribute("aria-pressed")==="true"?"":id);
+  buttons.set(id,button);
+  document.querySelector("#parts").append(button);
+}
+nFig.onclick = e=>{
+  const target = e.target.closest("[data-part],[data-for]");
+  selectPart(target?.dataset.part || target?.dataset.for || "");
+};
+let startX, startY;
+node.onpointerdown = e=>{
+  startX = e.clientX;
+  startY = e.clientY;
+  node.setPointerCapture(e.pointerId);
+};
+node.onpointerup = e=>{
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) selectPart(model.pick(e.offsetX,e.offsetY));
+};

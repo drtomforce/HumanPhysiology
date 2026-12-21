@@ -18,21 +18,47 @@ function createNephron(node, segments) {
       const depth = seg.id==="pct" || seg.id==="dct" ? 22*Math.sin(4*Math.PI*i/last) : 0;
       const p = [x,220-y,depth];
       path.set(p,3*(seg.s0+i));
-      if(i%(low?9:5)===0 || i===last) points.push(p);
+      // Long straight limbs need only their endpoints. Keep the hairpin smooth.
+      const straight = seg.id==="atl" || seg.id==="cd" ||
+        (seg.id==="tdl" && y<394) || (seg.id==="tal" && y>114);
+      if(!i || i===last || (!straight && i%(low?5:3)===0)) points.push(p);
     });
     tube(seg.id,points,["pct","tal","cd"].includes(seg.id)?7:5,"#358c85");
   }
-  tube("afferent",[[40,214,0],[90,194,0],[120,176,0],[112,150,0]],5,"#c2414b");
-  tube("efferent",[[112,150,0],[134,180,0],[156,196,-8],[174,186,-15]],3,"#c2414b");
-  const ring = Array.from({length:17},(_,i)=>[112+19*Math.cos(i*Math.PI/8),150+19*Math.sin(i*Math.PI/8),5]);
-  tube("glomerulus",ring,5,"#c2414b");
+  const red = "#c2414b", blue = "#536cc4", amber = "#c68a19";
+  tube("afferent",[[40,214,0],[90,194,0],[128,176,0],[117,161,7]],4,red);
+  tube("efferent",[[117,161,7],[134,180,0],[156,196,-8],[168,196,-12],[174,186,-15],[174,160,-15]],3,red);
+  tube("vasa",[[174,160,-15],[174,-180,-15],[176,-186,-15],[180,-188,-15]],2.5,red);
+  tube("vasa",[[180,-188,-15],[184,-186,-15],[186,-180,-15],[186,80,-15]],2.5,blue);
+  tube("ptc",[[70,92,-20],[134,86,-20],[174,85,-15],[216,86,-20],[262,80,-20]],1.6,red);
+  tube("ptc",[[150,150,-15],[174,154,-15],[210,152,-15],[240,156,-15]],1.6,red);
+  tube("jga",[[104,194,5],[110,190,5],[117,185,5]],4,amber);
+  tube("macula",[[156,166,7],[172,171,7],[186,170,7]],3,amber);
+  function loop(id,x,y,z,r,thickness,color,n){
+    const points = [];
+    for(let i=0;i<=n;i++){
+      const a = i*2*Math.PI/n;
+      points.push([x+r*Math.cos(a),220-y+r*Math.sin(a),z+3*Math.sin(2*a)]);
+    }
+    tube(id,points,thickness,color);
+  }
+  loop("bowman",112,70,0,30,3,"#358c85",low?18:32);
+  for(const [x,y,z] of [[104,62,4],[118,60,7],[124,74,3],[110,82,6],[98,76,2],[112,70,11]])
+    loop("glomerulus",x,y,z,8,2.1,red,low?8:12);
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   function step(dt,real) { dots = neph.dots; }
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const artery = R3D.rgb("#c2414b"), coral = R3D.rgb("#f06c72");
   const aqua = R3D.rgb("#64c7b9");
-  const material = m=>dark.matches ? (m.col===artery ? coral : aqua) : m.col;
+  const vein = R3D.rgb(blue), periwinkle = R3D.rgb("#91a4ff");
+  const marker = R3D.rgb(amber), highlight = R3D.rgb("#edb334");
+  function material(m){
+    if(m.part===selected) return highlight;
+    if(!dark.matches || m.col===marker) return m.col;
+    return m.col===artery ? coral : m.col===vein ? periwinkle : aqua;
+  }
+  function pick(x,y){ return scene.topFace(x,y)?.part || ""; }
   // Only the filtrate moves between camera or selection changes.
   const layer = document.createElement("canvas"), surface = layer.getContext("2d");
   let night, yaw, pitch, part, scale, width, height;
@@ -70,5 +96,5 @@ function createNephron(node, segments) {
     }
     ctx.globalAlpha = 1;
   }
-  return {node,cam,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+  return {node,cam,pick,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
 }

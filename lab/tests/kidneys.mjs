@@ -34,6 +34,21 @@ export async function checkKidneys(browser,base,dir,timed){
   await page.waitForTimeout(100);
   await page.screenshot({path:join(dir,"kidneys-dark.png")});
   await page.emulateMedia({colorScheme:"light"});
+  const hits = await page.evaluate(()=>{
+    const ids = new Set();
+    for(let y=0;y<node.clientHeight;y+=2) for(let x=0;x<node.clientWidth;x+=2) ids.add(model.pick(x,y));
+    return [...buttons.keys()].filter(id=>!ids.has(id));
+  });
+  assert.deepEqual(hits,[]);
+  const duct = page.getByRole("button",{name:"Collecting duct"});
+  await duct.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await duct.getAttribute("aria-pressed"),"true");
+  assert(await page.locator("#nephronFig [data-part=cd].selected").count());
+  await page.keyboard.press("Space");
+  await page.locator("canvas").press("ArrowRight");
+  assert.equal(await page.evaluate(()=>model.cam.yaw),10);
+  await page.click("#reset");
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){

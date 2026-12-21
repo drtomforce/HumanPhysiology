@@ -3,7 +3,7 @@ import {join} from "node:path";
 
 // Exercise the actual inputs, including the trip from organ to close-up.
 export async function checkPhysiology(browser,base,dir,name){
-  if(!["brain","kidneys","eyes","ears","lungs","pancreas","liver"].includes(name)) return;
+  if(!["brain","kidneys","eyes","ears","lungs","pancreas","liver","spleen"].includes(name)) return;
   const page=await browser.newPage({viewport:{width:1250,height:1000},reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -21,7 +21,31 @@ export async function checkPhysiology(browser,base,dir,name){
   await check("compare");
   await check("slow");
   assert(await page.evaluate(()=>experiment.speed===.25 && document.querySelector(".metrics").innerText.includes("Healthy")));
-  if(name==="liver"){
+  if(name==="spleen"){
+    assert(await page.evaluate(()=>Math.round(Sim.F.life)===120 && Sim.F.plt===250));
+    await set("len",20);
+    assert(await page.evaluate(()=>Sim.F.pool>70 && Sim.F.plt<125 && V.scale>1));
+    await screenshot("enlarged");
+    await set("hs",8);
+    assert(await page.evaluate(()=>Sim.F.life<100));
+    await page.click('[data-view="section"]');
+    await page.click("#link");
+    await page.waitForURL("**/closeup.html?*");
+    assert(await page.evaluate(()=>P.len===20 && P.hs===8 && experiment.compare && experiment.speed===.25 &&
+      sDyn.cells.some(c=>c.kind==="sph") && sDyn.cells.some(c=>{const y=c.y;organ.advance(.05);return y!==c.y})));
+    await screenshot("slits");
+    await page.click("#link");
+    await page.waitForURL("**/index.html?*");
+    assert(await page.evaluate(()=>V.mode==="section" && P.hs===8));
+    await check("splx");
+    assert(await page.evaluate(()=>Sim.F.passes===0 && Sim.F.pool===0 && !aDyn.riders.length &&
+      !organ.meshes.some(m=>m.part==="capsule")));
+    await screenshot("removed");
+    await page.click("#link");
+    await page.waitForURL("**/closeup.html?*");
+    assert(await page.evaluate(()=>sDyn.removed && !sDyn.cells.length));
+    await open();
+  }else if(name==="liver"){
     const state=()=>page.evaluate(()=>[P.fib,P.fat,P.hep,P.stone,Sim.port.total,Sim.B.total,experiment.speed,experiment.compare]);
     assert(await page.evaluate(()=>Sim.port.hvpg===3 && Sim.port.shunt===0 && Sim.B.toGut===1));
     await page.selectOption("nav select","meal");

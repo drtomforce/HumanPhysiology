@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>The spleen · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
+<style>
+:root{
+  --spleen:#8e4a6e; --spleen-d:#5e2c48; --rpulp:#c2566a; --wpulp:#eef0f8; --tzone:#bcd3ee; --bzone:#cfe6b8; --gc:#f3f0c4; --mz:#e8d6ea;
+  --artery:#d9444f; --artery-d:#8f2a33; --vein:#6070c0; --vein-d:#35417f; --rbc:#d6404c; --rbc-old:#a8505e;
+  --lymph:#4fb3a8; --lymph-d:#2c7f78; --node:#e9dcc4; --node-d:#a8916a; --medulla:#e2cdb0; --lymphocyte:#6a8fd0; --dc:#d68a1f;
+  --mac:#b98a5a; --stave:#7a86c8; --skin-o:#efd9c8; --bone:#e8e2d4; --parasite:#5b3a8a; --warn:#d9473a; --ok:#2f8f83; --pool:#6b7fc4; --chyle:#e3cf8e;
+}
+.g-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.g-label.in{ fill:var(--ink); font-weight:600; }
+.g-label.sm{ font-size:10.5px; }
+.g-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.g-axis{ font:500 10.5px var(--sans); fill:var(--muted); pointer-events:none; }
+.g-axis.in{ font-size:12px; font-weight:600; fill:var(--ink); }
+.g-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .g-label, .hide-labels .g-lead{ display:none; }
+.g-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+.diagram [data-part].chosen{filter:drop-shadow(0 0 3px #d69510);stroke:#d69510;stroke-width:3}
+.diagram .g-hit{pointer-events:stroke}
+.diagram .g-lead{pointer-events:none}
+#balance{height:auto;max-height:150px}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;margin:.5rem 0}
+.key i{display:inline-block;background:var(--c);height:.7rem;width:.7rem;border-radius:50%;margin-right:.35rem}
+</style>
+<header><a href="../index.html">← 3D physiology lab</a><a id="link" href="closeup.html">Follow a red cell →</a></header>
+<h1>The spleen</h1><p>Explore the capsule and pulp, then see how enlargement or removal changes blood cell counts.</p>
+<nav aria-label="Simulation"><label>Activity <select><option value="rest">Rest</option><option value="meal">After a meal</option><option value="exercise">Exercise</option><option value="sleep">Sleep</option></select></label><button id="play">Pause</button><output></output></nav>
+<main><section><h2>Spleen in 3D</h2>
+<canvas height="440" data-export-name="Spleen in 3D" role="img" aria-label="Spleen. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button data-view="whole">Whole</button><button data-view="section">Section</button><button data-view="pulp">Magnified pulp</button><button id="home">Front</button></div>
+<p>Drag or use arrow keys to rotate. Select a structure in either view.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>Spleen and blood supply</h2>
+<svg id="anatFig" data-export-name="Spleen" viewBox="0 0 640 360" role="img" aria-label="Explore the capsule and pulp, then see how enlargement or removal changes blood cell counts."></svg>
+<p id="guide"></p>
+<h2>Red cell survival</h2>
+<svg id="balance" viewBox="0 0 470 132" role="img" aria-label="Percentage of red cells surviving by age in days"></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="anatomy.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="page.js"></script></html>

@@ -4,6 +4,7 @@ import {join} from "node:path";
 
 // A working close-up alone cannot satisfy the organ contract.
 export async function checkWhole(browser,base,dir,name,timed,view="index"){
+  const spleen=name==="spleen",slit=spleen&&view==="closeup";
   const lobule=name==="liver" && view==="closeup", liver=name==="liver", pancreas=name==="pancreas", kidney=name==="kidneys", ear=name==="ears";
   const page=await browser.newPage({viewport:{width:1250,height:940}});
   const errors=[];
@@ -13,8 +14,8 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
   const ready=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await page.waitForFunction(()=>window.organ && organ.node.width>300);
   await ready();
-  assert.equal(await page.locator(lobule?"#lobuleFig":liver?"#liverFig":pancreas?"#pancFig":ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
-  if(!pancreas && !lobule) assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
+  assert.equal(await page.locator(slit?"#slitFig":spleen?"#anatFig":lobule?"#lobuleFig":liver?"#liverFig":pancreas?"#pancFig":ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
+  if(!pancreas && !lobule && !slit) assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
   const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js","shared/panel.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
   assert(bytes<60000);
@@ -24,11 +25,11 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     return organ.faceCount;
   });
   assert(full>0 && full<=5000);
-  console.log(name,lobule?"lobule":"whole organ",full,"faces,",bytes,"bytes including reference and controls");
+  console.log(name,slit?"slits":lobule?"lobule":"whole organ",full,"faces,",bytes,"bytes including reference and controls");
   const capture=async suffix=>{
     await ready();
     if(ear) assert(await measure()>5000,"Blank ear in "+suffix);
-    await page.screenshot({path:join(dir,name+(lobule?"-lobule-":"-whole-")+suffix+".png"),fullPage:true});
+    await page.screenshot({path:join(dir,name+(slit?"-slits-":lobule?"-lobule-":"-whole-")+suffix+".png"),fullPage:true});
   };
   const measure=()=>page.evaluate(()=>{
     const c=organ.node, ctx=c.getContext("2d");
@@ -64,6 +65,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
   });
   const initial=await hits();
   const required={
+    spleen:["capsule","splArtery","splVein"],slit:["macrophage","sinus","cords"],
     lobule:["centralVein","portalTriad","zone1","zone2","zone3"],
     liver:["rightLobe","leftLobe","gallbladder","portalVein","ivc"],
     pancreas:["head","neck","body","tail","duodenum","spleen"],
@@ -71,7 +73,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     kidneys:["cortex","adrenal","ureter","renalVein","renalArtery"],
     brain:["frontal","parietal","occipital","temporal","brainstem","cerebellum"]
   };
-  for(const id of required[lobule?"lobule":name])
+  for(const id of required[slit?"slit":lobule?"lobule":name])
     assert(initial.includes(id),"Missing "+id+" in "+initial);
   await page.click('[data-layer="labels"]');
   await page.click('[data-layer="spin"]');
@@ -101,6 +103,16 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     await capture("inner");
     const labyrinth=await hits();
     assert(labyrinth.includes("cochlea") && labyrinth.includes("canals"));
+  } else if(slit){
+    assert(await page.evaluate(()=>sDyn.cells.length>0));
+  } else if(spleen){
+    await page.click('[data-view="section"]');
+    await capture("section");
+    assert((await hits()).includes("cords"));
+    await page.click('[data-view="pulp"]');
+    await capture("pulp");
+    assert((await hits()).includes("follicle"));
+    await page.click('[data-view="whole"]');
   } else if(lobule){
     await page.uncheck("#zones");
     assert(await page.evaluate(()=>!V.zones && Sim.cells.length>100));
@@ -180,7 +192,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
         run(20);
         return run(80);
       });
-      console.log(name,lobule?"lobule":"whole organ",rate+"x",ms.toFixed(2),"ms/frame");
+      console.log(name,slit?"slits":lobule?"lobule":"whole organ",rate+"x",ms.toFixed(2),"ms/frame");
       assert(ms<=(rate===1?4:12));
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});

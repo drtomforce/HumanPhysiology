@@ -149,13 +149,29 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     await page.check("#zones");
   } else if(liver){
     assert(await page.evaluate(()=>Sim.port.Ql===.55));
-    await page.uncheck("#cut");
-    assert(await page.locator("#outsideLiver").count());
+    assert(await page.evaluate(()=>!V.open && $("#vesselTree").getAttribute("clip-path")==="url(#outsideLiver)"));
     await capture("surface");
     await page.getByRole("button",{name:"Back",exact:true}).click();
     await capture("back");
     assert((await hits()).includes("caudate"));
-    await page.check("#cut");
+    await page.click("#home");
+    const shape=()=>page.evaluate(()=>{
+      const m=organ.meshes.find(m=>m.kind==="liver");
+      const z=m.hp.filter((_,i)=>i%3===2);
+      return [Math.min(...z),Math.max(...z)];
+    });
+    const state=()=>page.evaluate(()=>[organ.cam.yaw,organ.cam.pitch,beatT,lDyn.pv[0].u,Sim.port.total]);
+    const [back,front]=await shape(),before=await state();
+    assert(front>70 && back< -70);
+    await page.locator('[data-view="section"]').press("Enter");
+    await capture("section");
+    assert(await page.evaluate(()=>V.open && $("#vesselTree").getAttribute("clip-path")==="none"));
+    const [rear,cut]=await shape();
+    assert(rear===back && cut<5);
+    assert.deepEqual(await state(),before);
+    await page.click('[data-view="whole"]');
+    assert.deepEqual(await shape(),[back,front]);
+    assert.deepEqual(await state(),before);
   } else if(pancreas){
     assert(await page.evaluate(()=>P.test==="iv" && Sim.G.test==="iv"));
     await page.click('[data-layer="signals"]');
@@ -242,6 +258,13 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
   await page.waitForFunction(()=>organ.labels.some(l=>l.shown));
   assert(await page.locator('[data-layer="spin"]').isDisabled());
   await capture("phone");
+  if(liver && !lobule){
+    assert.equal(await page.locator('[data-view="whole"]').getAttribute("aria-pressed"),"true");
+    for(const mode of ["section","whole"]){
+      await page.click('[data-view="'+mode+'"]');
+      assert.equal(await page.evaluate(()=>V.open),mode==="section");
+    }
+  }
   if(pancreas) await checkPancreasAttachments(page);
   assert(await page.evaluate(n=>organ.low && organ.faceCount<n &&
     document.documentElement.scrollWidth<=innerWidth && $("#play").textContent==="Play",full));

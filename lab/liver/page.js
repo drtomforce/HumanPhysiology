@@ -7,7 +7,6 @@ const haem=field("haem","Haemolysis",null,false);
 const gilbert=field("gilbert","Gilbert syndrome",null,false);
 const fasting=field("fast","Fasting",null,false);
 const hours=field("hours","Hours fasting",[0,72,1],14,"h");
-const cut=micro?null:field("cut","Vessel cutaway",null,true);
 const seg=micro?null:field("seg","Couinaud segments",null,false);
 const zones=micro?field("zones","Colour zones",null,true):null;
 const phases={rest:{hour:10.5,hr:68},meal:{hour:12.75,hr:74},exercise:{hour:17.5,hr:152},sleep:{hour:3,hr:52}};
@@ -15,6 +14,14 @@ O.state=O.vitals=()=>phases[experiment.primary.value];
 const diagram=micro?bFig:lFig;
 const liver=createLiver($("canvas"));
 const query=new URLSearchParams(location.search);
+V.open=!micro && query.get("cut")==="1";
+if(!micro) liver.view=view=>{
+  const open=view==="section";
+  if(V.open===open) return;
+  V.open=open;
+  liver.rebuild();
+  sync();
+};
 if(Object.hasOwn(phases,query.get("phase"))) experiment.primary.value=query.get("phase");
 for(const [id,c] of Object.entries(experiment.inputs)){
   if(!query.has(id)) continue;
@@ -22,12 +29,20 @@ for(const [id,c] of Object.entries(experiment.inputs)){
   else{c.value=query.get(id);c.sync()}
 }
 function sync(){
+  if(!micro){
+    $("#vesselTree").setAttribute("clip-path",V.open?"none":"url(#outsideLiver)");
+    $("#veinLabel").style.display=diagram.querySelector('[data-part="caudate"]').style.display=V.open?"":"none";
+    for(const b of document.querySelectorAll("[data-view]"))
+      b.setAttribute("aria-pressed",(b.dataset.view==="section")===V.open);
+    liver.node.setAttribute("aria-label",(V.open?"Liver vessel cutaway":"Whole liver")+". Drag or use arrow keys to rotate.");
+  }
   diagram.classList.toggle("hide-labels",!liver.cam.labels);
   $("#particles").style.display=liver.cam.signals?"":"none";
   const values=new URLSearchParams({phase:experiment.primary.value});
   for(const [id,c] of Object.entries(experiment.inputs))
     values.set(id,c.type==="checkbox"?+c.checked:c.value);
   for(const key of micro?["cut","seg"]:["zones"]) if(query.has(key)) values.set(key,query.get(key));
+  if(!micro) values.set("cut",+V.open);
   values.set("labels",+liver.cam.labels);values.set("signals",+liver.cam.signals);
   $("#link").href=(micro?"index":"closeup")+".html?"+values;
 }
@@ -47,8 +62,8 @@ function change(phase){
   Object.assign(P,{fib:+fib.value,fat:+fat.value,hep:hep.checked,stone:stone.checked,
     haem:haem.checked,gilbert:gilbert.checked,fast:fasting.checked});
   hours.disabled=!P.fast;
-  Object.assign(V,{tf:+hours.value,seg:!!seg?.checked,open:!!cut?.checked,zones:!!zones?.checked});
-  const state=JSON.stringify([P,phase,V.tf,V.seg,V.open,V.zones]);
+  Object.assign(V,{tf:+hours.value,seg:!!seg?.checked,zones:!!zones?.checked});
+  const state=JSON.stringify([P,phase,V.tf,V.seg,V.zones]);
   if(state!==key){
     key=state;
     Sim.func=liverFunc(P);

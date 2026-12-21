@@ -1,6 +1,6 @@
 # Liver and lobule
 
-Open index.html to explore the whole liver. Use the vessel cutaway for internal paths and rotate to the back for the caudate lobe. The depth, surface relief and segment positions are schematic. Coloured markers remain visible through tissue. Open closeup.html via the lobule link to carry the current settings across scales.
+Open index.html to explore the whole liver. The model opens in **Whole liver**. Choose **Vessel cutaway** above the model for internal paths and rotate to the back for the caudate lobe. The depth, surface relief and segment positions are schematic. Coloured markers remain visible through tissue. Open closeup.html via the lobule link to carry the current settings across scales.
 
 The paired views use the deep dive's portal(), bile(), liverFunc() and metab() calculations from organs/liver.html. Activity uses its representative hour and heart rate. Fasting changes the metabolic clock and bilirubin model. The activity selector independently determines circulation. Alcohol and paracetamol exposure stay at zero. Healthy comparison uses the selected activity with default liver parameters.
 

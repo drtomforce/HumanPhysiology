@@ -34,8 +34,8 @@
 <nav aria-label="Simulation"><label>Activity <select><option value="rest">Rest</option><option value="meal">After a meal</option><option value="exercise">Exercise</option><option value="sleep">Sleep</option></select></label><button id="play">Pause</button><output></output></nav>
 <main><section><h2>Liver in 3D</h2>
 <canvas height="440" data-export-name="Liver in 3D" role="img" aria-label="Liver. Drag or use arrow keys to rotate." tabindex="0"></canvas>
-<div><button id="home">Front</button></div>
-<p>Drag or use arrow keys to rotate. Select a structure in either view. Flow markers remain visible through tissue.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<div><button data-view="whole" aria-pressed="true">Whole liver</button><button data-view="section" aria-pressed="false">Vessel cutaway</button><button id="home">Front</button></div>
+<p>Drag or use arrow keys to rotate. Choose Vessel cutaway to see the internal branches. Flow markers remain visible through tissue.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
 <section class="diagram"><h2>Lobes, vessels and ducts</h2>
         <svg id="liverFig" data-export-name="Liver and its vessels" viewBox="0 0 600 460" role="img" aria-label="The liver from the front, with its lobes, the gallbladder and bile ducts, the portal vein, hepatic artery, hepatic veins and inferior vena cava, and blood flowing through them"></svg>
 

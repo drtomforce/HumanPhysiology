@@ -100,11 +100,17 @@ Register each new organ in the runner. Run `node --test lab/tests/scope.test.mjs
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
+### Internal structures and disease signs
+
+Use the organ’s 3D coordinates and deformation for internal features. Keep the entire feature inside its anatomical region throughout motion. A circle drawn around a projected surface point can protrude even when its centre touches the organ. Check that vessels and ducts remain connected at their junctions.
+
+In the lab and again on the integrated page, activate each relevant condition. Inspect front, back, both sides and oblique views from above and below on desktop and phone. Rotate through a full turn at both extremes of motion. Check transparent, opaque and cutaway views where available. For example, emphysema bullae must stay inside their respective lungs at full inspiration and expiration and be hidden by opaque tissue. Add a regression check for containment or attachment wherever these features occur.
+
 ## Status
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive’s simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-The heart and lungs are live. The lungs use one simulation for the 2D and 3D views, with 3D selected by default. Check switching and exports with `node tests/lung-views-check.mjs`.
+The heart and lungs are live. The lungs use one simulation for the 2D and 3D views, with 3D selected by default. Check first-load visibility, switching and exports with `node tests/lung-views-check.mjs`.
 
 Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
 
@@ -149,15 +155,22 @@ For remaining organs, choose one observable process from the page and define its
 ## Promotion (owner only)
 
 In a normal session, on `dev`:
-1. Integrate the lab model in the organ page’s own code. Leave the shared engine unchanged.
+1. **Preserve the live deep dive.** Before editing, record the page-wide controls and which panels open by default in Simple and Full on desktop and phone. Integrate the figure in the page’s own code. Leave the shared engine unchanged.
+   - Keep each page-wide scenario or condition selector in one place outside the numbered sections. Apply it across all affected sections. Keep figure controls local to their figure.
+   - Preserve section order and initial visibility unless the owner requests a change. Simple can fold every child after the first beneath a section heading. Keep panels that must open together in one body so a new control cannot displace them into “More about this”.
 2. Wherever 2D and 3D show the same subject, give them a single display area with a keyboard-accessible **2D / 3D** toggle. Show exactly one view at a time on desktop and mobile. Keep the inactive view out of keyboard navigation and pause its rendering.
 3. Require **the same features and configuration in both views** before promotion. Use one set of controls and one simulation state. Match conditions, interventions, selectable structures, labels, layers, readouts, units, defaults and parameter ranges. Switching views changes only the presentation. Preserve all settings, selections, simulation time, playback speed and pause state.
 4. Test switching both ways on desktop and mobile. Change a setting and select a structure in each view, then switch back. Verify that both views reflect the changes and give the same readings at the same simulation time. Check that only the active view is visible, interactive and exported.
-5. Run the following checks, substituting the promoted organ ID for `heart`.
-   - `node tests/run-all.mjs`;
-   - `node tests/export-check.mjs heart`;
-   - `node tests/a11y-check.mjs heart`;
-   - `node tests/organ-mobile-check.mjs`.
+5. **Verify the integrated page before merging.** Add or extend the organ’s browser test. Load Simple and Full separately with clean storage on desktop and phone. Before clicking anything, assert selector count and scope and check that every expected panel is rendered outside collapsed containers. Apply a scenario, switch views and reset. Verify the affected sections update together and reset restores the initial layout. Repeat the internal structure checks above.
+   - For lungs, run `node tests/lung-views-check.mjs`. Require one page-wide condition selector and all nine panels in sections 1–4 visible on load (1, 3, 3 and 2 respectively).
+
+   Run the following checks, substituting the promoted organ ID for `heart`.
+   - `node tests/scenario-check.mjs heart`
+   - `node tests/focus-check.mjs --page=heart`
+   - `node tests/run-all.mjs`
+   - `node tests/export-check.mjs heart`
+   - `node tests/a11y-check.mjs heart`
+   - `node tests/organ-mobile-check.mjs`
 6. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
-7. Merge to `main`.
+7. Merge to `main` only after the page, geometry and automated checks pass.
 8. Mark the promoted organ live and clear its review notes. Preserve any other active queue.

@@ -135,8 +135,8 @@ export async function checkLungs(browser, base, dir, timed = true) {
   await page.setViewportSize({width:390,height:600});
   await page.evaluate(()=>{
     node.blur();
-    window.scrollTo(0,0);
-    if(visible(node)) throw Error("Expected lung canvas below phone viewport");
+    window.scrollTo(0,document.documentElement.scrollHeight);
+    if(visible(node)) throw Error("Expected lung canvas above phone viewport");
     const draw=model.draw;
     model.draw=()=>{ throw Error("Drew offscreen"); };
     try { refresh(); } finally { model.draw=draw; }

@@ -68,6 +68,22 @@ function createEyes(node){
     ctx.stroke();
   }
   const style = getComputedStyle(node);
+  function label(name,x,y,tx){
+    ctx.strokeStyle=style.color;
+    ctx.fillStyle=style.color;
+    ctx.lineWidth=.85;
+    ctx.beginPath();
+    ctx.moveTo(tx,27);
+    ctx.lineTo(x,y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x,y,2,0,Math.PI*2);
+    ctx.fillStyle="#fff";
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle=style.color;
+    ctx.fillText(name,tx,19);
+  }
   function draw(){
     const {w,h} = canvas;
     center.r = 70*Math.min(w,h)/Math.min(w,h*1.48);
@@ -91,7 +107,15 @@ function createEyes(node){
         ctx.fill();
       }
       ctx.fillStyle = style.color;
-      ctx.fillText(m===left?"Left":"Right",x,y+36*scale);
+      if(cam.labels) ctx.fillText(m===left?"Left":"Right",x,y+36*scale);
+    }
+    if(cam.labels){
+      ctx.font="12px system-ui";
+      const m=V.torch==="L"?right:left;
+      const s=m.sp, i=Math.round(n*.38)*2, j=Math.round(n*.13)*2;
+      label("Pupil",s[0],s[1],m===left?w*.28:w*.72);
+      label("Iris",(s[2*n+i]+s[4*n+i])/2,(s[2*n+i+1]+s[4*n+i+1])/2,m===left?w*.08:w*.52);
+      label("Sclera",s[8*n+j],s[8*n+j+1],m===left?w*.48:w*.92);
     }
   }
   return {node,cam,pick,step,draw,focusPart,low,left,right,faceCount:2*left.faces.length};

@@ -4,7 +4,7 @@
 <title>Coronary circulation · 3D lab</title><link rel="stylesheet" href="../shared/style.css">
 <a href="../index.html">3D physiology lab</a>
 <h1>Coronary circulation</h1>
-<details open><summary>What changed in the lab heart</summary>
+<details><summary>What changed in the lab heart</summary>
 <ul>
 <li>Labels point to visible vessels. Turn on Far side to trace hidden branches. The shared renderer adjusts detail on small or slow displays. Softer highlights and shaded grooves help distinguish the vessels from the heart wall.</li>
 <li>Compare the branching aortic arch, the fork of the pulmonary trunk and the shaded openings at the cut ends of the vessels. The arteries turn with the contracting ventricle.</li>
@@ -19,9 +19,10 @@
 </form>
 <main>
 <section id="lab">
-<header><h2>Lab</h2><output></output></header>
-        <canvas id="corCanvas" data-export-name="3D heart and coronary arteries" class="cor3d" height="560" tabindex="0" role="img" aria-label="A beating 3D heart with its coronary arteries and veins. Drag or use the arrow keys to turn it; the buttons below pick each vessel."></canvas>
-<div id="corViews"></div><div id="corParts" aria-label="Vessels on the model"></div>
+<header><h2>Heart in 3D</h2><output></output></header>
+<div class="fig-tools" id="corViews" role="group" aria-label="Camera views and layers"></div>
+<canvas id="corCanvas" data-export-name="3D heart and coronary arteries" class="cor3d" height="560" tabindex="0" role="img" aria-label="A beating 3D heart with its coronary arteries and veins. Drag or use the arrow keys to turn it; the buttons below pick each vessel."></canvas>
+<details open><summary>Explore vessels and chambers</summary><div id="corParts" class="fig-tools" aria-label="Vessels on the model"></div></details>
 </section>
 </main>
 <p>In the lab, the ring shows a schematic slice through the left ventricle (LV). Its wall thickens as the chamber empties. Watch the atria give a final push before the next squeeze. Brighter arteries and faster dots show greater flow as the left ventricle relaxes.</p>

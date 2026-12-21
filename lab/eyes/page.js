@@ -92,6 +92,7 @@ for(const [i,eye] of svg.querySelectorAll(".pw-eye").entries()){
 let last = performance.now();
 function frame(now){
   const real = clamp((now-last)/1000,0,.05);
+  if(visible) turnPanel(real);
   last = now;
   if(swinging && (visible || svgVisible)){
     swingT += real;
@@ -108,3 +109,5 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const turnPanel=modelPanel(model,()=>dirty=true,null);

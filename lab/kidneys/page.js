@@ -54,6 +54,7 @@ document.querySelector("#reset").onclick = ()=>rotate(-cam.yaw,-cam.pitch);
 let last = performance.now();
 function frame(now){
   const dt = clamp((now-last)/1000,0,.05);
+  if(visible) turnPanel(dt);
   last = now;
   if(!paused && !visible && svgVisible) animateNephron(dt);
   if(visible && (!paused || dirty)){
@@ -101,3 +102,5 @@ node.onpointerdown = e=>{
 node.onpointerup = e=>{
   if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) selectPart(model.pick(e.offsetX,e.offsetY));
 };
+
+const turnPanel=modelPanel(model,()=>dirty=true,names);

@@ -108,12 +108,12 @@ const Cor3D = (() => {
     return 1 - k * w * (1 - 1.45 * v);
   }
   function geometry(low) {
-    const detail = low ? .46 : .72;
+    const detail = low ? .41 : .6;
     const sphere = (part,c,r,a,b,e) => makeSphere(part,c,r,Math.round(a*detail),Math.round(b*detail),e);
     const tube = (part,c,path,r,col,per,nr,o) => makeTube(part,c,path,r,col,
-      Math.max(1,Math.round(per*(low ? .35 : .6))), Math.max(6,Math.round(nr*detail)),o);
+      Math.max(1,Math.round(per*(low ? .29 : .46))), Math.max(6,Math.round(nr*detail)),o);
     /* ventricles */
-    const NU = low ? 12 : 22, NT = low ? 24 : 38;
+    const NU = low ? 11 : 18, NT = low ? 22 : 32;
     const vU = [], vT = [];
     for (let i = 0; i <= NU; i++){ const s = i / NU, u = U_TOP + (1 - U_TOP) * (s < .25 ? s * s / .25 * .6 + s * .4 : s); for (let j = 0; j < NT; j++){ vU.push(Math.min(.999, u)); vT.push(j * 360 / NT); } }
     const vFaces = [], vAttr = [];
@@ -237,7 +237,8 @@ const Cor3D = (() => {
     return { CEN, buildVent, buildSpheres, buildTubes, low,
       count: meshes.reduce((n,m) => n + m.faces.length, 0) };
   }
-  let slow = false, samples = 0, cost = 0;
+  // Allow the first layout and shader warm-up to settle before measuring.
+  let slow = false, samples = -24, cost = 0, slowWindows = 0;
   let shape = geometry(cv.w < 480);
   /* ---------- vessels ---------- */
   function buildVessels(d){
@@ -359,8 +360,8 @@ const Cor3D = (() => {
       base = col.myo;
       if (v > .01) base = cmix(base, col.isch, v * (.78 + .06 * at.noise));
       if (at.fat > .05) base = cmix(base, col.fat, at.fat * .54);
-    } else if (m.kind === "sphere" || m.tone) base = m.tone ? cmix(col.atrium, col.myo, .3) : col.atrium;
-    else base = cmix(m.col === "o2" ? col.o2 : col.co2, col.peri, .29);
+    } else if (m.kind === "sphere" || m.tone) base = m.tone ? col.auricle : col.atrium;
+    else base = m.col === "o2" ? col.arterial : col.venous;
     return base;
   }
   // Schematic short axis. Conserve wall volume as the long axis shortens.
@@ -390,6 +391,19 @@ const Cor3D = (() => {
     ctx.fillText("LV wall",0,radius+16);
     ctx.restore();
   }
+  let col;
+  function palette(){
+    col = {
+      myo: rgb(O.color("--myo")), myo2: rgb(O.color("--myo-2")), fat: rgb(O.color("--fat")), isch: rgb(O.color("--ischemia")),
+      o2: rgb(O.color("--blood-o2")), co2: rgb(O.color("--blood-co2")), peri: rgb(O.color("--peri")), sel: rgb(O.color("--sel")),
+      vein: rgb(O.color("--vein-c")), vein2: rgb(O.color("--vein-2")), surf: rgb(O.color("--surface")), grey: rgb(O.color("--line-strong")), ink: O.color("--ink"), muted: O.color("--muted"), surface: O.color("--surface")
+    };
+    col.atrium = cmix(col.myo, col.myo2, .55);
+    col.auricle=cmix(col.atrium,col.myo,.3);
+    col.arterial=cmix(col.o2,col.peri,.29);
+    col.venous=cmix(col.co2,col.peri,.29);
+  }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>col=null);
   function draw(){
     const { ctx, w, h } = cv;
     ctx.clearRect(0, 0, w, h);
@@ -403,12 +417,8 @@ const Cor3D = (() => {
     shape.buildVent(); shape.buildSpheres(); shape.buildTubes();
     for (const m of meshes) xform(m.hp, m.cp, m.sp, m.n, m.kind !== "tube");
     vessels.forEach(v => { placeVessel(v); xform(v.hp, v.cp, v.sp, v.n, true); for (let i = 0; i < v.n; i++){ const s = v.S[i]; if (s.t3 > .5){ v.face[i] = 1; continue; } const n = rotN(s.n, true), p = [v.cp[i * 3], v.cp[i * 3 + 1], v.cp[i * 3 + 2]]; v.face[i] = n[0] * -p[0] + n[1] * -p[1] + n[2] * (DC - p[2]) > 0 ? 1 : 0; } });
-    const col = {
-      myo: rgb(O.color("--myo")), myo2: rgb(O.color("--myo-2")), fat: rgb(O.color("--fat")), isch: rgb(O.color("--ischemia")),
-      o2: rgb(O.color("--blood-o2")), co2: rgb(O.color("--blood-co2")), peri: rgb(O.color("--peri")), sel: rgb(O.color("--sel")),
-      vein: rgb(O.color("--vein-c")), vein2: rgb(O.color("--vein-2")), surf: rgb(O.color("--surface")), grey: rgb(O.color("--line-strong")), ink: O.color("--ink"), muted: O.color("--muted"), surface: O.color("--surface")
-    };
-    col.atrium = cmix(col.myo, col.myo2, .55); const selPart = (O.state().sel || {}).coronary;
+    if(!col) palette();
+    const selPart = (O.state().sel || {}).coronary;
     const items = faces(material, col, selPart, hover, ctx);
     /* vessel chunks */
     const ghosts = [];
@@ -433,9 +443,10 @@ const Cor3D = (() => {
     drawSection(ctx,w,h,col);
     // Ignore isolated stalls and avoid oscillating between tiers.
     if (!low) {
-      cost += Math.min(20, performance.now()-start);
+      if(samples>=0) cost += Math.min(12, performance.now()-start);
       if (++samples === 24) {
-        slow = cost / samples > 6;
+        slowWindows = cost / samples > 6 ? slowWindows+1 : 0;
+        slow = slowWindows>=3;
         cost = samples = 0;
       }
     }
@@ -479,11 +490,15 @@ const Cor3D = (() => {
     const stalled = v.kind === "a" && tr && aff.has(v.seg);
     ctx.fillStyle = v.kind === "v" ? rgbs(cmix(col.vein, [255, 255, 255], .55), 1, .9) : stalled ? rgbs(col.isch, 1.4, .9) : "rgba(255,255,255,.92)";
     const rr = Math.max(.9, wpx * .18);
+    ctx.beginPath();
     for (const s of v.par){
       const x = s * (v.n - 1); if (x < i0 || x >= i1) continue;
       const k = Math.floor(x), t = x - k;
-      ctx.beginPath(); ctx.arc(lerp(v.sp[k * 2], v.sp[k * 2 + 2], t), lerp(v.sp[k * 2 + 1], v.sp[k * 2 + 3], t), rr, 0, 7); ctx.fill();
+      const px=lerp(v.sp[k*2],v.sp[k*2+2],t), py=lerp(v.sp[k*2+1],v.sp[k*2+3],t);
+      ctx.moveTo(px+rr,py);
+      ctx.arc(px,py,rr,0,Math.PI*2);
     }
+    ctx.fill();
   }
   function drawGhost(ctx, g, col){
     const { v, i0, i1 } = g, c = vesselRGB(v, col);
@@ -556,7 +571,9 @@ const Cor3D = (() => {
         ctx.beginPath(); ctx.arc(x,y,2.4,0,Math.PI*2);
         ctx.fillStyle=col.ink; ctx.fill(); ctx.strokeStyle=col.surface; ctx.lineWidth=1; ctx.stroke();
         ctx.textAlign=right ? "right" : "left";
-        ctx.lineWidth=3; ctx.strokeText(name,edge,row+4);
+        ctx.fillStyle=col.surface;
+        ctx.fillRect(Math.min(edge,end),row-9,Math.abs(edge-end),18);
+        ctx.fillStyle=col.ink;
         ctx.fillText(name,edge,row+4);
       }
     }

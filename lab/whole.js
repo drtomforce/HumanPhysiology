@@ -1,4 +1,4 @@
-// Controls shared by the two whole-organ comparisons.
+// Controls shared by whole-organ comparisons.
 const $ = selector=>document.querySelector(selector);
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(x,b));
 const lerp = (a,b,t)=>a+(b-a)*t;
@@ -26,12 +26,13 @@ function mount(model,reference,change,animate){
     dirty=true;
   }
   $("select").onchange=refresh;
+  const caption=$("#caption");
   function select(id){
     if(!model.parts[id]) id="";
     selected=id===selected?"":id;
     model.focusPart(selected);
     for(const b of $("#parts").children) b.setAttribute("aria-pressed",b.value===selected);
-    $("#caption").textContent=model.parts[selected]?.[1] || model.hint;
+    describe(selected);
     dirty=true;
   }
   for(const [id,[name]] of Object.entries(model.parts)){
@@ -39,6 +40,8 @@ function mount(model,reference,change,animate){
     b.value=id;
     b.textContent=name;
     b.onclick=()=>select(id);
+    b.onfocus=()=>describe(id);
+    b.onblur=()=>describe(selected);
     $("#parts").append(b);
   }
   select("");
@@ -50,13 +53,21 @@ function mount(model,reference,change,animate){
   }
   $("#home").onclick=()=>rotate(home.yaw-cam.yaw,home.pitch-cam.pitch);
   node.onkeydown=e=>{
+    if(e.key==="Escape" && selected) select(selected);
     if(!e.key.startsWith("Arrow")) return;
     e.preventDefault();
     rotate(e.key==="ArrowLeft"?-12:e.key==="ArrowRight"?12:0,e.key==="ArrowUp"?12:e.key==="ArrowDown"?-12:0);
   };
   let x,y;
   node.onpointerdown=e=>{x=e.clientX;y=e.clientY;node.setPointerCapture(e.pointerId)};
+  function describe(id){
+    const part=model.parts[id];
+    const text=part?part[0]+" · "+part[1]:model.hint;
+    if(caption.textContent!==text) caption.textContent=text;
+  }
+  node.onpointerleave=()=>describe(selected);
   node.onpointermove=e=>{
+    if(!cam.spin && !e.buttons && e.pointerType==="mouse") describe(model.pick(e.offsetX,e.offsetY)||selected);
     if(node.hasPointerCapture(e.pointerId)) rotate(.45*e.movementX,-.45*e.movementY);
   };
   node.onpointerup=e=>{
@@ -66,6 +77,9 @@ function mount(model,reference,change,animate){
     model.view(b.dataset.view);
     dirty=true;
   };
+  const turnPanel=modelPanel(model,()=>dirty=true,model.parts,
+    model.parts.frontal?"Activity":model.parts.pinna?"Sound & impulses":"Flow");
+  matchMedia("(prefers-color-scheme: dark)").onchange=()=>dirty=true;
   refresh();
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -82,6 +96,7 @@ function mount(model,reference,change,animate){
   function frame(now){
     const real=clamp((now-last)/1000,0,.05);
     last=now;
+    if(visible) turnPanel(real);
     if((visible||diagram) && (!paused||dirty)){
       const dt=paused?0:real;
       elapsed+=dt;

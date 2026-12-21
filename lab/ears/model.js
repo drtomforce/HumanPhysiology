@@ -128,9 +128,10 @@ function createEar(node){
     for(const element of eFig.querySelectorAll("[data-part]"))
       element.classList.toggle("is-sel",element.dataset.part===id);
   }
-  let whole=true;
+  let whole=true, middle=false;
   function view(id){
     whole=id==="whole";
+    middle=id==="middle";
     if(id==="middle"){center.c=[-10,32,0];center.r=109;cam.yaw=-6;cam.pitch=5}
     else if(id==="inner"){center.c=[110,8,0];center.r=173;cam.yaw=-19;cam.pitch=14}
     else {center.c=[0,0,0];center.r=305;cam.yaw=-9;cam.pitch=9}
@@ -195,6 +196,7 @@ function createEar(node){
     for(const item of items) if(!item.m.hidden) items[count++]=item;
     items.length=count;
     bones.paint(ctx,items,null,null,selected);
+    if(!cam.signals) return;
     for(let i=0;i<6;i++) marker(sound,(time*.5+i/6)%1,20*scale,"#1b79bc",.25+.75*level);
     marker(coch,(time*.35%1)*.8,6*scale,"#104e9d",.35+.65*level);
     for(let i=0;i<5;i++){
@@ -204,7 +206,7 @@ function createEar(node){
     ctx.globalAlpha=1;
   }
   function pick(x,y){return bones.topFace(x,y)?.part || base.pick(x,y)}
-  return {node,cam,parts,view,step,draw,focusPart,pick,low,
+  return {node,cam,meshes:scene.meshes.concat(bones.meshes),get middle(){return middle},parts,view,step,draw,focusPart,pick,low,
     hint:"Choose an outer, middle or inner ear structure to explore its role.",
     get motion(){return bones.meshes[0].hp[0]},
     faceCount:base.faces()+bones.meshes.reduce((sum,m)=>sum+m.faces.length,0)};

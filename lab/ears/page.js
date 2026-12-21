@@ -74,6 +74,7 @@ node.onpointerup = e=>{
 let last = performance.now();
 function frame(now){
   const real = clamp((now-last)/1000,0,.05);
+  if(visible) turnPanel(real);
   last = now;
   if((visible || chartVisible) && (!paused || dirty)){
     const dt = paused?0:real;
@@ -85,3 +86,5 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const turnPanel=modelPanel(model,()=>dirty=true,null);

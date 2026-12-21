@@ -94,6 +94,6 @@ function createNeuron(node){
     }
   }
   function pick(x,y){return scene.topFace(x,y)?.part || ""}
-  return {node,cam,pick,step,draw,focusPart,low,get spike(){return spike},
+  return {node,cam,meshes:scene.meshes,pick,step,draw,focusPart,low,get spike(){return spike},
     faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
 }

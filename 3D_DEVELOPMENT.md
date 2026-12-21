@@ -115,6 +115,8 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 Ear awaits owner review in `lab/ears/`. Compare quiet room, conversation and busy street in the whole, middle and inner ear views. Check ossicular motion and the spiral against the diagram. Motion is slowed and exaggerated. The 2,261-face cutaway measured 2.16/9.68 ms per frame at 1×/4× with rotation every ten frames. Review sustained drag separately. The 560-face membrane measured 1.04/4.15 ms. Compare peaks at 500 and 4,000 Hz. Reduced motion, phone layout and 2× export passed.
 
+All six labs and three close-ups passed the controls and layout review checks. The lab lungs measured 2.03/11.37 ms per frame at 1×/4× with 1,287 faces. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
+
 ## Blueprint for the other organs
 
 Open one development queue at a time under rule 5. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.

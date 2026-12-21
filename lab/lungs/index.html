@@ -24,17 +24,18 @@ p{color:var(--muted)} #reading{font-variant-numeric:tabular-nums}
 <output id="reading" aria-live="off"></output>
 </form>
 <main>
-<section id="anatomy"><h2>Reference · Front view</h2>
+<section id="lab"><header><h2>Lungs in 3D</h2><output id="stats"></output></header>
+<div id="views" role="group" aria-label="Camera views"><button data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="90">Right</button><button data-angle="180">Back</button><button data-angle="0" data-pitch="-68">Below</button><button data-layer="spin">Spin</button></div>
+<div id="layers" role="group" aria-label="Model layers"><button data-layer="glass">See through</button><button data-layer="air">Airways</button><button data-layer="vessels">Blood vessels</button><button data-layer="ribs">Ribs</button><button data-layer="labels">Labels</button></div>
+<canvas height="560" id="lungCanvas" tabindex="0" role="img" data-export-name="Lung lobes" aria-label="Lung lobes with airways visible through the surface. Drag or use arrow keys to rotate."></canvas>
+<div id="info" aria-live="polite"></div>
+<details open><summary>Explore all 17 structures</summary><div id="parts" class="fig-tools" aria-label="Explore anatomy"></div></details>
+<div id="tip" role="tooltip" hidden></div>
+</section>
+<section id="anatomy"><h2>Airways and surrounding structures</h2>
 <svg id="anatomyFig" data-export-name="Airways and lungs" viewBox="0 0 560 560" role="img" aria-label="The airways and lungs seen from the front, breathing"></svg>
 <div data-tools></div></section>
-<section id="lab"><header><h2>Lab · Thorax in 3D</h2><output id="stats"></output></header>
-<canvas height="560" id="lungCanvas" tabindex="0" role="img" data-export-name="Lung lobes" aria-label="Lung lobes with airways visible through the surface. Drag or use arrow keys to rotate."></canvas>
-<div id="views"><button data-angle="0">Front</button><button data-angle="-90">Left</button><button data-angle="90">Right</button><button data-angle="180">Back</button><button data-angle="0" data-pitch="-68">Below</button><button data-layer="spin">Spin</button></div>
-<div id="layers"><button data-layer="glass">See through</button><button data-layer="air">Airways</button><button data-layer="vessels">Blood vessels</button><button data-layer="ribs">Ribs</button><button data-layer="labels">Labels</button></div>
-<div id="info" aria-live="polite"></div>
-<div id="parts" aria-label="Explore anatomy"></div>
-<div id="tip" role="tooltip" hidden></div>
-</section></main>
+</main>
 <p>Volume is measured above resting equilibrium (FRC). Turn off See through to examine the lung surface. Motion and airway widths are schematic.</p>
 <script src="../shared/r3d.js"></script><script src="parts.js"></script><script src="state.js"></script>
 <script src="reference.js"></script><script src="model.js"></script><script src="compare.js"></script>

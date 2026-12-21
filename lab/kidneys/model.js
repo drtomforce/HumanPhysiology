@@ -84,7 +84,7 @@ function createKidney(node){
   }
   function draw(){
     const scale=base.paint();
-    for(const f of flows){
+    if(cam.signals) for(const f of flows){
       const n=f.xyz.length/3;
       scene.xform(f.xyz,f.cp,f.sp,n,false);
       const speed=f.blood?Kid.stat().RBF/1065:Math.pow(Kid.K.D.V,.25)*.21;
@@ -100,7 +100,7 @@ function createKidney(node){
       }
     }
   }
-  return {node,cam,low,parts,view,step,draw,focusPart,pick:base.pick,
+  return {node,cam,meshes:scene.meshes,low,parts,view,step,draw,focusPart,pick:base.pick,
     hint:"Choose a structure to see its role. Selecting a pyramid or the pelvis opens the section.",
     get faceCount(){return base.faces()}};
 }

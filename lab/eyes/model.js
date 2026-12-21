@@ -1,0 +1,75 @@
+function createEyes(node){
+  const canvas = R3D.makeCanvas(node), {ctx} = canvas;
+  const cam = {yaw:0,pitch:0}, scene = R3D.scene(cam,p=>p,750);
+  const low = matchMedia("(max-width:700px)").matches;
+  const n = low?24:40, bands = low?8:14;
+  const center = {c:[0,0,0],r:70};
+  const ink = R3D.rgb("#12151a"), iris = R3D.rgb("#5f86a6"), white = R3D.rgb("#dfd9cf");
+  const cos = new Float32Array(n), sin = new Float32Array(n);
+  for(let i=0;i<n;i++){
+    cos[i] = Math.cos(i*2*Math.PI/n);
+    sin[i] = Math.sin(i*2*Math.PI/n);
+  }
+  function ring(m,j,r,z){
+    for(let i=0;i<n;i++){
+      const k = 3*(j*n+i);
+      m.hp[k] = m.x+r*cos[i];
+      m.hp[k+1] = r*sin[i];
+      m.hp[k+2] = z;
+    }
+  }
+  // From the pupil centre out to the iris edge and around the globe.
+  function eye(side,x){
+    const faces = [];
+    for(let j=0;j<bands+2;j++) for(let i=0;i<n;i++){
+      const a = j*n+i, b = j*n+(i+1)%n;
+      faces.push([a,a+n,b+n,b]);
+    }
+    const m = scene.mesh("eye",side,(bands+3)*n,faces,{x});
+    m.sign.fill(1);
+    ring(m,0,0,24);
+    const start = Math.asin(12/26);
+    for(let j=0;j<=bands;j++){
+      const angle = start+(Math.PI-start)*j/bands;
+      ring(m,j+2,26*Math.sin(angle),26*Math.cos(angle));
+    }
+    return m;
+  }
+  const left = eye("L",-39), right = eye("R",39);
+  let selected = "";
+  function focusPart(id){selected = id}
+  function step(dt,real){
+    for(const m of scene.meshes){
+      const radius = clamp(Sim.S.pu[m.part]*1.4,2,11.5);
+      if(radius!==m.radius){
+        m.radius = radius;
+        ring(m,1,radius,24);
+      }
+    }
+  }
+  function material(m,i){return i<n?ink:i<2*n?iris:white}
+  function draw(){
+    const {w,h} = canvas;
+    center.r = 70*Math.min(w,h)/Math.min(w,h*1.48);
+    const scale = scene.begin(w,h,center);
+    ctx.clearRect(0,0,w,h);
+    for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+    scene.paint(ctx,scene.faces(material,null,selected,null,ctx),null,null,selected);
+    ctx.textAlign = "center";
+    ctx.font = "14px system-ui";
+    for(const m of scene.meshes){
+      const x = m.sp[0], y = h/2;
+      if(V.torch===m.part){
+        ctx.beginPath();
+        ctx.moveTo(x,y-42*scale);
+        ctx.lineTo(x-7*scale,y-29*scale);
+        ctx.lineTo(x+7*scale,y-29*scale);
+        ctx.fillStyle = "#f0b429";
+        ctx.fill();
+      }
+      ctx.fillStyle = getComputedStyle(node).color;
+      ctx.fillText(m===left?"Left":"Right",x,y+36*scale);
+    }
+  }
+  return {node,cam,step,draw,focusPart,low,left,right,faceCount:2*left.faces.length};
+}

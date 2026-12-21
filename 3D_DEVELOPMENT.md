@@ -112,7 +112,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the eyes
 
-1. **Setup.** Pair the pupil view from #pathFig with two R3D eyes. Read Sim.S.pu.L and .R in mm and V.torch. Compare off, left and right in healthy and left optic neuropathy states. Register screenshots, API checks and baseline timings.
 2. **Performance.** Verify both timing limits, phone detail, mesh, size and visibility.
 3. **Shading.** Check iris and pupil boundaries in both themes.
 4. **Shape.** Verify bilateral orientation, picking and keyboard focus.

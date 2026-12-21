@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pupil light reflex · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
+fieldset{display:flex;gap:.25rem;border:0;padding:0;margin:0;align-items:center}
+fieldset legend{float:left;margin-right:.5rem}
+output{font-weight:600}
+svg{display:block;width:100%;max-height:300px}
+.pw-eye{fill:#f6f4ef;stroke:#cfc6b8;stroke-width:2}
+.pw-iris{fill:#5f86a6}.pw-pupil{fill:#111}.pw-torch{fill:#f0b429}
+@media(prefers-color-scheme:dark){
+.pw-eye{fill:#3a3a3e;stroke:#77706a}.pw-iris{fill:#7aa0c0}.pw-torch{fill:#e8b83a}
+}
+svg text{fill:var(--ink);font:8px var(--sans);text-anchor:middle}
+</style>
+<header><h1>Pupil light reflex</h1><a href="../index.html">3D physiology lab</a></header>
+<p>Shine a torch into one eye and watch both pupils. The gold beam marks the illuminated eye.</p>
+<nav aria-label="Comparison">
+<select aria-label="Condition"><option value="none">Healthy</option><option value="lon">Left optic neuropathy</option></select>
+<fieldset id="torchChoice"><legend>Torch</legend><button value="off">Off</button><button value="L">Left eye</button><button value="R">Right eye</button></fieldset>
+<output aria-live="polite"></output>
+</nav>
+<main><section><h2>Page diagram</h2>
+<svg id="pathFig" data-export-name="The visual pathway" viewBox="110 0 340 135" role="img" aria-label="Pupils from the visual pathway diagram"></svg>
+</section><section><h2>3D eyes</h2>
+<canvas height="300" tabindex="0" role="img" aria-label="Paired eyes. Use arrow keys to rotate." data-export-name="Pupil reflex"></canvas>
+<div>Drag or use arrow keys to rotate. <button id="reset">Front view</button></div>
+</section></main>
+<p id="note"></p>
+<script src="../shared/r3d.js"></script><script src="inputs.js"></script>
+<script src="model.js"></script><script src="page.js"></script>
+</html>

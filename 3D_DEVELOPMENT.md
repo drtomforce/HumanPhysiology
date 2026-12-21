@@ -114,7 +114,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the ears
 
-1. **Setup.** Pair #waveChart with an uncoiled R3D basilar membrane. Use Sim.S.W.pts, yc and peakAt and the page clock wT. Compare 500 and 4,000 Hz at the same level. Register API, screenshots and baseline timings.
 2. **Performance.** Verify both timing limits, phone detail, mesh, size and visibility.
 3. **Shading.** Check membrane and peak contrast in light and dark.
 4. **Shape.** Verify base-to-apex orientation, picking and keyboard focus.

@@ -1,0 +1,67 @@
+const $ = s=>document.querySelector(s);
+charts.wave = R3D.makeCanvas($("#waveChart"));
+Sim.S.W = wave(P,null,V.freq,V.level);
+const model = window.__ears3d = createMembrane($("#membrane"));
+const {node,cam} = model;
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let paused = motion.matches || location.search.includes("fixed");
+let visible = false, chartVisible = false, dirty = true;
+function choose(freq){
+  V.freq = freq;
+  Sim.S.W = wave(P,null,V.freq,V.level);
+  for(const button of document.querySelectorAll("button[value]"))
+    button.setAttribute("aria-pressed",+button.value===freq);
+  $("output").textContent = "Peak · "+Sim.S.W.peakAt+" mm from base";
+  dirty = true;
+}
+for(const button of document.querySelectorAll("button[value]")) button.onclick = ()=>choose(+button.value);
+choose(V.freq);
+function setPaused(value){
+  paused = value;
+  $("#play").textContent = paused?"Play":"Pause";
+}
+setPaused(paused);
+motion.onchange = ()=>setPaused(motion.matches);
+$("#play").onclick = ()=>setPaused(!paused);
+const observer = new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.target===node) visible = entry.isIntersecting;
+    else chartVisible = entry.isIntersecting;
+  }
+  dirty = true;
+});
+observer.observe(node);
+observer.observe(charts.wave.node);
+const resize = new ResizeObserver(()=>dirty=true);
+resize.observe(node);
+resize.observe(charts.wave.node);
+matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
+function rotate(dx,dy){
+  cam.yaw = clamp(cam.yaw+dx,-35,35);
+  cam.pitch = clamp(cam.pitch+dy,15,65);
+  dirty = true;
+}
+node.onpointermove = e=>{
+  if(node.hasPointerCapture(e.pointerId)) rotate(e.movementX*.5,e.movementY*.5);
+};
+node.onkeydown = e=>{
+  if(!e.key.startsWith("Arrow")) return;
+  e.preventDefault();
+  rotate(e.key==="ArrowLeft"?-10:e.key==="ArrowRight"?10:0,e.key==="ArrowUp"?-10:e.key==="ArrowDown"?10:0);
+};
+document.querySelector("#reset").onclick = ()=>rotate(-12-cam.yaw,34-cam.pitch);
+node.onpointerdown = e=>node.setPointerCapture(e.pointerId);
+let last = performance.now();
+function frame(now){
+  const real = clamp((now-last)/1000,0,.05);
+  last = now;
+  if((visible || chartVisible) && (!paused || dirty)){
+    const dt = paused?0:real;
+    wT += dt;
+    if(chartVisible) drawWave();
+    if(visible){model.step(dt,real);model.draw()}
+    dirty = false;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);

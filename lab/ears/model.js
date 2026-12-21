@@ -1,0 +1,59 @@
+function createMembrane(node){
+  const canvas = R3D.makeCanvas(node), {ctx} = canvas;
+  const cam = {pitch:34,yaw:-12}, scene = R3D.scene(cam,p=>p,140);
+  const low = matchMedia("(max-width:700px)").matches;
+  const rows = low?2:4, stride = rows+1;
+  const count = Sim.S.W.pts.length, faces = [];
+  const center = {c:[0,0,0],r:21};
+  for(let i=0;i<count-1;i++) for(let j=0;j<rows;j++){
+    const a = i*stride+j;
+    faces.push([a,a+stride,a+stride+1,a+1]);
+  }
+  const mesh = scene.mesh("sheet","basilar",count*stride,faces);
+  mesh.sign.fill(1);
+  const amplitude = new Float32Array(count), offset = new Float64Array(count);
+  let current, peak, selection = "";
+  function focusPart(id){selection=id}
+  function step(dt,real){
+    const W = Sim.S.W;
+    if(current!==W){
+      current = W;
+      for(let i=0;i<count;i++){
+        const [mm,db] = W.pts[i];
+        if(mm===W.peakAt) peak=i*stride+rows/2;
+        amplitude[i] = 4.4*clamp((db+40)/110);
+        offset[i] = 2*Math.PI*2.6*Math.exp((mm-W.yc)/2.6);
+        for(let j=0;j<=rows;j++){
+          const k = 3*(i*stride+j);
+          mesh.hp[k] = mm-BM_LEN/2;
+          mesh.hp[k+2] = 8*(.5-j/rows);
+        }
+      }
+    }
+    const phase = 2*Math.PI*1.2*wT;
+    for(let i=0;i<count;i++){
+      const y = amplitude[i]*Math.sin(phase-offset[i]);
+      for(let j=0;j<=rows;j++) mesh.hp[3*(i*stride+j)+1] = y;
+    }
+  }
+  const teal = R3D.rgb("#389b92");
+  const material = ()=>teal;
+  function draw(){
+    const {w,h} = canvas;
+    ctx.clearRect(0,0,w,h);
+    center.r = 21*Math.min(w,h)/Math.min(w,h*2);
+    scene.begin(w,h,center);
+    scene.xform(mesh.hp,mesh.cp,mesh.sp,mesh.n,false);
+    scene.paint(ctx,scene.faces(material,null,selection,null,ctx),null,null,selection);
+    ctx.beginPath();
+    ctx.arc(mesh.sp[peak*2],mesh.sp[peak*2+1],5,0,Math.PI*2);
+    ctx.fillStyle = C("--vessel");
+    ctx.fill();
+    ctx.fillStyle = C("--ink");
+    ctx.font = "14px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("Base",w*.12,h-24);
+    ctx.fillText("Apex",w*.88,h-24);
+  }
+  return {node,cam,step,draw,focusPart,low,faceCount:faces.length,mesh,stride};
+}

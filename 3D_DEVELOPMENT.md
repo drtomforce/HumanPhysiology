@@ -112,7 +112,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the eyes
 
-4. **Shape.** Verify bilateral orientation, picking and keyboard focus.
 5. **Motion.** Verify direct and consensual responses when swinging the torch, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 

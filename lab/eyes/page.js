@@ -30,6 +30,7 @@ function change(){
   $("#note").textContent = P.lesion==="lon"
     ? "With left optic neuropathy, shining the torch into the left eye produces less constriction in both pupils. Compare the right eye with the same light."
     : "Light entering either healthy eye causes both pupils to constrict. Try left optic neuropathy to see how a weaker signal changes the response.";
+  model.focusPart(V.torch);
   model.step(0,0);
   dirty = true;
 }
@@ -53,7 +54,21 @@ node.onkeydown = e=>{
   rotate(e.key==="ArrowLeft"?-10:e.key==="ArrowRight"?10:0,e.key==="ArrowUp"?-10:e.key==="ArrowDown"?10:0);
 };
 document.querySelector("#reset").onclick = ()=>rotate(-cam.yaw,-cam.pitch);
-node.onpointerdown = e=>node.setPointerCapture(e.pointerId);
+let startX, startY;
+node.onpointerdown = e=>{
+  startX = e.clientX;
+  startY = e.clientY;
+  node.setPointerCapture(e.pointerId);
+};
+node.onpointerup = e=>{
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)>4) return;
+  const side = model.pick(e.offsetX,e.offsetY);
+  if(side) $('#torchChoice button[value="'+side+'"]').click();
+};
+for(const [i,eye] of svg.querySelectorAll(".pw-eye").entries()){
+  eye.style.cursor = "pointer";
+  eye.onclick = ()=>$('#torchChoice button[value="'+(i?"R":"L")+'"]').click();
+}
 function frame(){
   if(visible && dirty){
     model.draw();

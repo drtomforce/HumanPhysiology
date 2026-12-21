@@ -37,6 +37,9 @@ function createEyes(node){
     return m;
   }
   const left = eye("L",-39), right = eye("R",39);
+  const centres = new Float32Array([left.x,0,0,right.x,0,0]);
+  const camera = new Float32Array(6), anchors = new Float32Array(4);
+  function pick(x,y){return scene.topFace(x,y)?.part || ""}
   let selected = "";
   function focusPart(id){selected = id}
   function step(dt,real){
@@ -72,14 +75,16 @@ function createEyes(node){
     ctx.clearRect(0,0,w,h);
     for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
     scene.paint(ctx,scene.faces(material,null,selected,null,ctx),null,null,selected);
+    scene.xform(centres,camera,anchors,2,false);
     ctx.textAlign = "center";
     ctx.font = "14px system-ui";
     for(const m of scene.meshes){
       irisEdge(m);
-      const x = m.sp[0], y = h/2;
+      const k = m===left?0:2;
+      const x = anchors[k], y = anchors[k+1];
       if(V.torch===m.part){
         ctx.beginPath();
-        ctx.moveTo(x,y-42*scale);
+        ctx.moveTo(x,Math.max(3,y-42*scale));
         ctx.lineTo(x-7*scale,y-29*scale);
         ctx.lineTo(x+7*scale,y-29*scale);
         ctx.fillStyle = "#f0b429";
@@ -89,5 +94,5 @@ function createEyes(node){
       ctx.fillText(m===left?"Left":"Right",x,y+36*scale);
     }
   }
-  return {node,cam,step,draw,focusPart,low,left,right,faceCount:2*left.faces.length};
+  return {node,cam,pick,step,draw,focusPart,low,left,right,faceCount:2*left.faces.length};
 }

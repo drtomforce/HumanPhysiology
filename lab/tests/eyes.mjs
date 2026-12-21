@@ -40,6 +40,25 @@ export async function checkEyes(browser,base,dir,timed){
   await page.waitForTimeout(100);
   await page.screenshot({path:join(dir,"eyes-dark.png")});
   await page.emulateMedia({colorScheme:"light"});
+  const canvas = page.locator("canvas");
+  await canvas.press("ArrowRight");
+  await canvas.press("ArrowDown");
+  await page.waitForFunction(()=>!dirty);
+  const points = await page.evaluate(()=>[model.left,model.right].map(m=>{
+    const x = m.sp[0]+1, y = m.sp[1]+1;
+    return {x,y,id:model.pick(x,y)};
+  }));
+  assert.deepEqual(points.map(p=>p.id),["L","R"]);
+  assert(points[0].x<points[1].x);
+  for(const {x,y,id} of points){
+    await canvas.click({position:{x,y}});
+    assert.equal(await page.evaluate(()=>V.torch),id);
+  }
+  await page.screenshot({path:join(dir,"eyes-angled.png")});
+  await page.locator('#torchChoice button[value="L"]').press("Enter");
+  assert.equal(await page.evaluate(()=>V.torch),"L");
+  await page.click("#reset");
+  assert.deepEqual(await page.evaluate(()=>[cam.yaw,cam.pitch]),[0,0]);
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){

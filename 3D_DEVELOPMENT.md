@@ -114,7 +114,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the ears
 
-3. **Shading.** Check membrane and peak contrast in light and dark.
 4. **Shape.** Verify base-to-apex orientation, picking and keyboard focus.
 5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.

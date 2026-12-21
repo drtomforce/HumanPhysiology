@@ -43,8 +43,8 @@ function createMembrane(node){
   }
   palette();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",palette);
-  const teal = R3D.rgb("#389b92");
-  const material = ()=>teal;
+  const teal = R3D.rgb("#31887e"), edge = R3D.rgb("#286e68");
+  const material = (m,i)=>rows>2 && (i%rows===0 || i%rows===rows-1) ? edge : teal;
   function draw(){
     const {w,h} = canvas;
     ctx.clearRect(0,0,w,h);
@@ -53,8 +53,11 @@ function createMembrane(node){
     scene.xform(mesh.hp,mesh.cp,mesh.sp,mesh.n,false);
     scene.paint(ctx,scene.faces(material,null,selection,null,ctx),null,null,selection);
     ctx.beginPath();
-    ctx.arc(mesh.sp[peak*2],mesh.sp[peak*2+1],5,0,Math.PI*2);
+    ctx.arc(mesh.sp[peak*2],mesh.sp[peak*2+1],6,0,Math.PI*2);
     ctx.fillStyle = marker;
+    ctx.strokeStyle = "#fff8ec";
+    ctx.lineWidth = 3;
+    ctx.stroke();
     ctx.fill();
     ctx.fillStyle = label;
     ctx.font = "14px system-ui";

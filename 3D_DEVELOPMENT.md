@@ -123,7 +123,8 @@ Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous gl
 
 ## Queue
 
-1. Liver. Start with the whole gland and `#liverFig` from `organs/liver.html`. Match `buildLiver()` and `animateLiver(dt)` using `Sim.port.Ql`, `Qa`, `total` and `shunt` for portal, arterial, venous and collateral flows. Use `Sim.B.toGut` and `P.stone` for bile. Compare baseline with shunting and duct obstruction in both views. Keep the lobule as a close-up.
+1. Liver. Whole liver and linked lobule implemented in `lab/liver/`. Review the surface, cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Both lab checks passed at 1×/4×. Whole liver 1.11/5.57 ms per frame (2,186 faces), lobule 1.19/6.89 (1,584 faces).
+   - Blocked: The quick site suite failed agent-files before and after the liver work because `data/homeostasis.json` and `text/homeostasis.txt` are stale on main. Once those exports are refreshed, rerun the liver and quick checks before merging.
 
 ## Blueprint for the other organs
 

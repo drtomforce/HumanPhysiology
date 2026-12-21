@@ -3,6 +3,7 @@ const {node,cam} = model;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches || location.search.includes("fixed");
 let visible = false, svgVisible = false, dirty = true;
+matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
 const initial = {...HH.S};
 function update(){
   const s = HH.S;

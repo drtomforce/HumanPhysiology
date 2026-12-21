@@ -49,13 +49,20 @@ function createNeuron(node){
     active = s.V > -50;
   }
   function focusPart(id){selected = id}
-  function material(m){return m.part===selected || (active && m.part==="soma") ? gold : m.col}
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const mint = R3D.rgb("#5ec4b8"), bronze = R3D.rgb("#b08767");
+  function material(m){
+    if(m.part===selected || (active && m.part==="soma")) return gold;
+    if(!dark.matches) return m.col;
+    return m.col===cell ? mint : m.col===sheath ? bronze : m.col;
+  }
   const layer = document.createElement("canvas"), surface = layer.getContext("2d");
-  let yaw, pitch, part, scale, lit, width, height;
+  let night, yaw, pitch, part, scale, lit, width, height;
   function draw(){
     const {w,h} = canvas;
-    if(lit!==active || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
+    if(night!==dark.matches || lit!==active || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
        width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
+      night = dark.matches;
       lit = active;
       yaw = cam.yaw;
       pitch = cam.pitch;
@@ -78,6 +85,9 @@ function createNeuron(node){
       ctx.arc(screen[2*spike],screen[2*spike+1],6*scale,0,2*Math.PI);
       ctx.fillStyle = "#ffb52e";
       ctx.fill();
+      ctx.strokeStyle = "#834512";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
     }
   }
   return {node,cam,step,draw,focusPart,low,get spike(){return spike},

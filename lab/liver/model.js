@@ -53,13 +53,21 @@ function createLiver(node){
       const y=gall.hp[3*i+1]+62;
       gall.hp[3*i]=247+.18*y+(gall.hp[3*i]-247)*(1-y*.009);
     }
+    // Follow the anterior mesh ring, including any surface nodules.
+    // The ligament stays attached as the front opens and closes.
+    const ligament=[];
+    for(let j=0;j<=n/2;j++){
+      const k=3*(rows/2*n+j);
+      ligament.push(xyz.slice(k,k+3));
+    }
+    tube("falciform",ligament,2,"#ebc4a0",1);
     for(const path of lFig.querySelectorAll("path[stroke]:not(.l-hit)")){
       const id=path.closest("[data-part]")?.dataset.part;
-      if(!Object.values(flowIds).includes(id) && id!=="falciform") continue;
+      if(!Object.values(flowIds).includes(id)) continue;
       const pts=samplePath(lFig,path.getAttribute("d"),(low?48:30)*(id==="varices"?.32:1));
-      const line=pts.map(([x,y])=>point(x,y,id==="falciform"?V.open?3:74*Math.sqrt(clamp(1-((y-154)/89)**2)):depth(id,x,y)));
+      const line=pts.map(([x,y])=>point(x,y,depth(id,x,y)));
       const r=+path.getAttribute("stroke-width")*.55;
-      tube(id,line,Math.max(2,r),id==="falciform"?"#ebc4a0":path.getAttribute("stroke"),1);
+      tube(id,line,Math.max(2,r),path.getAttribute("stroke"),1);
     }
     tube("hepaticVeins",[point(300,88,8),point(300,88,-82)],5,C("--hvein"),1);
     if(P.stone) oval("bileDucts",point(289,372,26),[8,10,7],"#d39732",6,10);

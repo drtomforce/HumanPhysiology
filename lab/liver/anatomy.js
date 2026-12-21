@@ -96,13 +96,9 @@ function buildLiver(){
   /* gallbladder */
   el("path", { d: "M246 262 C232 292 220 318 236 330 C254 342 270 318 268 290 C266 272 260 262 252 258 Z", fill: C("--gall"), stroke: C("--liver-line"), "stroke-width": 1, "data-part": "gallbladder" }, lg);
   /* vessels on top (see-through) */
-  const V1 = el("g", {}, lg);
-  if(!V.open){
-    const outside=el("clipPath",{id:"outsideLiver"},defs);
-    el("path",{d:"M-60 -60H660V520H-60Z "+LIVER_D,"clip-rule":"evenodd"},outside);
-    V1.setAttribute("clip-path","url(#outsideLiver)");
-    lg.querySelector('[data-part="caudate"]').style.display="none";
-  }
+  const V1 = el("g", {id:"vesselTree"}, lg);
+  const outside=el("clipPath",{id:"outsideLiver"},defs);
+  el("path",{d:"M-60 -60H660V520H-60Z "+LIVER_D,"clip-rule":"evenodd"},outside);
   const hvD = ["M160 178 C200 150 250 112 300 86", "M262 196 C276 160 290 120 300 88", "M430 150 C390 128 340 104 302 88"];
   hvD.forEach(d => { el("path", { d, stroke: C("--hvein"), "stroke-width": 7, "stroke-linecap": "round", fill: "none", opacity: .85, "data-part": "hepaticVeins" }, V1); el("path", { d, class: "l-hit", "stroke-width": 14, "data-part": "hepaticVeins" }, V1); });
   const pvIn = ["M290 238 C250 222 210 212 170 206", "M290 238 C330 214 370 196 414 176"];
@@ -153,7 +149,7 @@ function buildLiver(){
   /* labels */
   label(L, 92, 116, "Right lobe", 120, 150, "end");
   label(L, 520, 92, "Left lobe", 460, 120, "start");
-  if(V.open) label(L, 330, 30, "Hepatic veins", 302, 86, "start");
+  label(el("g",{id:"veinLabel"},L), 330, 30, "Hepatic veins", 302, 86, "start");
   label(L, 290, 14, "Inferior vena cava", undefined, undefined, "end");
   label(L, 160, 360, "Gallbladder", 236, 318, "end");
   label(L, 214, 434, "Common bile duct", 290, 400, "end");

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>Liver · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
+<style>
+:root{
+  --liver:#a5473c; --liver-2:#8e3a31; --liver-line:#6e2a23; --fat:#e8c95a; --scar:#d8cbb8; --nodule:#b8574a;
+  --portal:#7b5fb5; --artery:#c2414b; --hvein:#4f5fb0; --bile:#7fa33a; --gall:#6c9a3a; --stone:#a08a5c;
+  --cell:#e9b8a6; --cell-line:#b07a68; --nuc:#7d5a8e; --sinus:#f4dcd2; --kupffer:#5f9e4b; --stellate:#d9a21b; --lymphocyte:#3f8fe0;
+  --glu:#e0a020; --gly:#d97bb6; --ket:#8a5cc4; --ffa:#e8b83a; --vldl:#c98a6b; --napqi:#d9473a; --gsh:#2fa39a; --drug:#3f8fe0; --etoh:#5e9ed6;
+  --ucb:#e3b21b; --cb:#9bb23c; --uro:#d9c04a; --sterco:#8a5a2a; --water:#6fb6e8; --ascites:#cfe3ef;
+  --z1:#f3c9b8; --z2:#e9b0a0; --z3:#d9988a;
+}
+.l-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.l-label.in{ fill:var(--ink); font-weight:600; }
+.l-label.sm{ font-size:10.5px; }
+.l-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.l-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .l-label, .hide-labels .l-lead{ display:none; }
+.l-num{ font:600 11.5px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
+.l-band{ font:600 10.5px var(--sans); fill:var(--muted); letter-spacing:.06em; text-transform:uppercase; pointer-events:none; }
+.l-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+
+.diagram [data-part].chosen{filter:drop-shadow(0 0 3px #d69510);stroke:#d69510;stroke-width:3}
+.diagram .l-hit{pointer-events:stroke}
+.diagram .l-lead{pointer-events:none}
+#balance{height:auto;max-height:150px}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;margin:.5rem 0}
+.key i{display:inline-block;background:var(--c);height:.7rem;width:.7rem;border-radius:50%;margin-right:.35rem}
+</style>
+<header><a href="../index.html">← 3D physiology lab</a><a id="link" href="closeup.html">Explore one lobule →</a></header>
+<h1>Liver</h1><p>Follow blood into the liver from the gut and the hepatic artery. Trace bile out through the ducts.</p>
+<nav aria-label="Simulation"><label>Activity <select><option value="rest">Rest</option><option value="meal">After a meal</option><option value="exercise">Exercise</option><option value="sleep">Sleep</option></select></label><button id="play">Pause</button><output></output></nav>
+<main><section><h2>Liver in 3D</h2>
+<canvas height="440" data-export-name="Liver in 3D" role="img" aria-label="Liver. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Front</button></div>
+<p>Drag or use arrow keys to rotate. Select a structure in either view. Flow markers remain visible through tissue.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>Lobes, vessels and ducts</h2>
+        <svg id="liverFig" data-export-name="Liver and its vessels" viewBox="0 0 600 460" role="img" aria-label="The liver from the front, with its lobes, the gallbladder and bile ducts, the portal vein, hepatic artery, hepatic veins and inferior vena cava, and blood flowing through them"></svg>
+
+<div class="key"><span><i style="--c:var(--portal)"></i>Portal vein</span><span><i style="--c:var(--artery)"></i>Hepatic artery</span><span><i style="--c:var(--hvein)"></i>Venous drainage</span><span><i style="--c:var(--bile)"></i>Bile</span></div>
+<h2>Where portal blood goes</h2>
+<svg id="balance" viewBox="0 0 470 110" role="img" aria-label="Portal flow reaching and bypassing the liver"></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="anatomy.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="page.js"></script></html>

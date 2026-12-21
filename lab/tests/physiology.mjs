@@ -3,7 +3,7 @@ import {join} from "node:path";
 
 // Exercise the actual inputs, including the trip from organ to close-up.
 export async function checkPhysiology(browser,base,dir,name){
-  if(!["brain","kidneys","eyes","ears","lungs","pancreas"].includes(name)) return;
+  if(!["brain","kidneys","eyes","ears","lungs","pancreas","liver"].includes(name)) return;
   const page=await browser.newPage({viewport:{width:1250,height:1000},reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -21,7 +21,38 @@ export async function checkPhysiology(browser,base,dir,name){
   await check("compare");
   await check("slow");
   assert(await page.evaluate(()=>experiment.speed===.25 && document.querySelector(".metrics").innerText.includes("Healthy")));
-  if(name==="pancreas"){
+  if(name==="liver"){
+    const state=()=>page.evaluate(()=>[P.fib,P.fat,P.hep,P.stone,Sim.port.total,Sim.B.total,experiment.speed,experiment.compare]);
+    assert(await page.evaluate(()=>Sim.port.hvpg===3 && Sim.port.shunt===0 && Sim.B.toGut===1));
+    await page.selectOption("nav select","meal");
+    assert(await page.evaluate(()=>Sim.port.Ql>1.1));
+    await page.selectOption("nav select","rest");
+    await set("fib",4);
+    await check("seg");
+    assert(await page.evaluate(()=>Sim.port.hvpg>=12 && lDyn.col.rate>0 &&
+      Math.abs(Sim.port.Qp*(1-Sim.port.shunt)+Sim.port.Qa-Sim.port.total)<1e-8 &&
+      organ.meshes.some(m=>m.part==="ascites") && lFig.querySelectorAll(".l-num").length===8));
+    await screenshot("shunt");
+    const bili=await page.evaluate(()=>Sim.B.cb);
+    await check("stone");
+    assert(await page.evaluate(v=>Sim.B.cb>v && Sim.B.toGut<.06 && lDyn.bd.every(f=>f.stop===.78),bili));
+    await screenshot("obstruction");
+    const before=await state();
+    await page.click("#link");
+    await page.waitForURL(u=>u.pathname.endsWith("/closeup.html"));
+    assert.deepEqual(await state(),before);
+    assert(await page.evaluate(()=>{
+      const r=([x,y])=>Math.hypot(x-LX,y-LY);
+      return bDyn.blood.every(f=>r(f.pts[0])>r(f.pts[1])) &&
+        bDyn.bile.every(f=>r(f.pts[0])<r(f.pts[1])) &&
+        organ.faceCount<=5000 && organ.meshes.every(m=>m.hp.every(Number.isFinite));
+    }));
+    await screenshot("lobule");
+    await page.click("#link");
+    await page.waitForURL(u=>u.pathname.endsWith("/index.html"));
+    assert.deepEqual(await state(),before);
+    assert(await page.isChecked("#seg"));
+  }else if(name==="pancreas"){
     await set("tt",60);
     const start=await page.evaluate(()=>Sim.G.G[V.tt]);
     await set("beta",0);

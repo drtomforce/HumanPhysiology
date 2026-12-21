@@ -1,0 +1,67 @@
+:root{
+  --soft:#f6e6da; --bonec:#efe4cf; --bone-l:#cdbb98; --pinnac:#ebcdb6; --pinna-l:#c9a186; --canalc:#fbf3ec; --canal-l:#d8b8a0; --waxc:#c99a3c;
+  --air:#e6f1f8; --air-l:#b9cddb; --drumc:#cf7f73; --ossc:#eadfc6; --oss-l:#a8957a; --muscc:#c46a62; --musc-on:#d9473a; --windowc:#8c6fb0;
+  --labb:#d6b77c; --labe:#f6ecd2; --endoc:#2f9fc4; --cochc:#d6b77c; --ductc:#f6ecd2; --nervec:#e8b830; --imp:#e0a21b; --snd:#3f8fd0;
+  --effc:#e8cf7a; --oto:#9a8670; --hydc:#4fb0d8; --ci:#1b9e77; --ci-l:#11795a; --otoc:#f2f2f2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --soft:#3a302c; --bonec:#4a4234; --bone-l:#857558; --pinnac:#7a6050; --pinna-l:#a8826a; --canalc:#2a2624; --canal-l:#6a584a; --waxc:#b08830;
+    --air:#22343c; --air-l:#4a6a7c; --drumc:#c86a5e; --ossc:#8a7c60; --oss-l:#c0ac88; --muscc:#9a4e48; --musc-on:#ec6a5c; --windowc:#a98ae0;
+    --labb:#8a7448; --labe:#5a5034; --endoc:#4fb8e0; --cochc:#8a7448; --ductc:#5a5034; --nervec:#c8a030; --imp:#f0c040; --snd:#6ab0ec;
+    --ok:#3fc896; --warn:#ec6a5c;
+  }
+}
+.p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.p-label.in{ fill:var(--ink); font-weight:600; }
+.p-label.sm{ font-size:10.5px; }
+.p-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.p-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .p-label, .hide-labels .p-lead{ display:none; }
+.p-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+[data-part]:hover:not(.p-hit), [data-part].is-sel:not(.p-hit){ filter:brightness(1.06) drop-shadow(0 0 1.5px var(--ink)); cursor:pointer; }
+.p-hit:hover, .p-hit.is-sel{ stroke:var(--ink); stroke-opacity:.18; cursor:pointer; }
+/* the ear */
+.soft{ fill:var(--soft); }
+.bone{ fill:var(--bonec); stroke:var(--bone-l); stroke-width:1; }
+.mast{ fill:var(--air); stroke:var(--bone-l); stroke-width:1; }
+.mast-l{ stroke:var(--air-l); stroke-width:3; }
+.pinna{ fill:var(--pinnac); stroke:var(--pinna-l); stroke-width:1.5; }
+.pinna-l{ fill:none; stroke:var(--pinna-l); stroke-width:1.4; }
+.canal{ fill:var(--canalc); }
+.canal-l{ fill:none; stroke:var(--canal-l); stroke-width:1.2; }
+.waxgl{ fill:var(--waxc); }
+.waxplug{ fill:var(--waxc); stroke:var(--canal-l); }
+.mecav{ fill:var(--air); stroke:var(--air-l); stroke-width:1; }
+.effusion{ fill:var(--effc); }
+.et-wall{ fill:none; stroke:var(--canal-l); stroke-width:9; stroke-linecap:round; }
+.et-lumen{ fill:none; stroke:var(--air); stroke-width:1; stroke-linecap:round; }
+.air{ fill:var(--snd); }
+.drum{ fill:none; stroke:var(--drumc); stroke-width:3; }
+.perf{ fill:var(--canalc); stroke:var(--drumc); }
+.ossic{ fill:none; stroke:var(--oss-l); stroke-width:5; stroke-linecap:round; }
+.ossic-b{ fill:var(--ossc); stroke:var(--oss-l); stroke-width:1.2; }
+.stapes{ fill:none; stroke:var(--oss-l); stroke-width:2.4; }
+.otoscl{ fill:var(--oto); }
+.muscle{ fill:none; stroke:var(--muscc); stroke-width:4; stroke-linecap:round; opacity:.8; }
+.muscle.on{ stroke:var(--musc-on); stroke-width:6; opacity:1; }
+.window{ fill:none; stroke:var(--windowc); stroke-width:3; }
+.lab-bone{ fill:none; stroke:var(--labb); stroke-width:7; }
+.lab-endo{ fill:none; stroke:var(--labe); stroke-width:2.6; }
+.endo-dot{ fill:var(--endoc); }
+.otoconia{ fill:var(--otoc); stroke:var(--ink); stroke-width:.5; }
+.vestib{ fill:var(--labe); stroke:var(--labb); stroke-width:3; }
+.macula{ fill:var(--endoc); opacity:.5; }
+.coch-bone{ fill:none; stroke:var(--cochc); stroke-width:10; stroke-linecap:round; }
+.coch-duct{ fill:none; stroke:var(--ductc); stroke-width:4; stroke-linecap:round; }
+.coch-wave{ fill:var(--snd); }
+.hydrops{ fill:none; stroke:var(--hydc); stroke-width:8; stroke-linecap:round; opacity:.6; }
+.ci-rx{ fill:var(--ci); stroke:var(--ci-l); stroke-width:1.4; }
+.ci-lead{ fill:none; stroke:var(--ci-l); stroke-width:1.6; }
+.ci-array{ fill:none; stroke:var(--ci); stroke-width:3; stroke-linecap:round; }
+.ci-el{ fill:var(--ci-l); }
+.ci-proc{ fill:none; stroke:var(--ci); stroke-width:5; stroke-linecap:round; }
+.ci-spark{ fill:none; stroke:var(--ci); stroke-width:2; stroke-dasharray:3 3; }
+.nerve8{ fill:none; stroke:var(--nervec); stroke-width:7; stroke-linecap:round; }
+.impulse{ fill:var(--imp); stroke:var(--surface); stroke-width:.8; }
+.sndwave{ fill:none; stroke:var(--snd); stroke-width:2; stroke-linecap:round; }

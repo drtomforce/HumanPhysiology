@@ -1,26 +1,27 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travelling wave · 3D physiology lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<title>The ear · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
 <style>
-:root{--bm:var(--accent);--env:var(--vessel);--warn:var(--nerve)}
-nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
-output{font-weight:600}
+@import "diagram.css";
+#earFig{max-height:440px}
+#parts button{border-radius:8px}
 </style>
-<header><h1>Travelling wave</h1><a href="../index.html">3D physiology lab</a></header>
-<p>Follow a wave along the uncoiled basilar membrane. Compare two pitches at the same sound level of 60 dB SPL.</p>
-<nav aria-label="Tone"><button value="500">500 Hz</button><button value="4000">4,000 Hz</button>
+<header><a href="../index.html">← 3D physiology lab</a><a href="closeup.html">Explore the basilar membrane →</a></header>
+<h1>The ear</h1>
+<p>Follow sound from the outer ear to the eardrum, across three tiny bones and into the cochlea.</p>
+<nav aria-label="Sound environment">
+<select aria-label="Sound environment"><option value="quiet">Quiet room</option><option value="talk" selected>Conversation</option><option value="street">Busy street</option></select>
 <button id="play">Pause</button><output></output></nav>
-<main><section><h2>Page chart</h2>
-        <canvas class="trace" id="waveChart" data-export-name="Travelling wave" height="320" aria-label="The basilar membrane uncoiled from the base by the oval window to the apex, 35 millimetres long, with the place–pitch map under it: the moving wave for the chosen tone builds up as it travels and peaks at the tone’s own place, and below it the size of the vibration in decibels along the membrane against the inner hair cell threshold, with the healthy ear dashed"></canvas>
-</section><section><h2>3D basilar membrane</h2>
-<canvas height="320" id="membrane" role="img" tabindex="0" data-export-name="Basilar membrane" aria-label="Basilar membrane with the base on the left. Use arrow keys to rotate."></canvas>
-<div>Drag or use arrow keys to rotate. <button id="reset">Reset view</button></div>
-<div><label for="place">Inspect position</label><input id="place" type="range" min="0" max="140" value="70"><button id="clear">Clear</button></div>
-<p id="reading" aria-live="polite">Tap the membrane or move the slider to inspect a position.</p>
+<main><section><h2>3D right ear</h2>
+<canvas height="440" data-export-name="Right ear in 3D" role="img" aria-label="The outer, middle and inner ear. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Whole ear</button><button data-view="middle">Middle ear</button><button data-view="inner">Inner ear</button></div>
+<p>Drag or use arrow keys to rotate. Select a structure to highlight it.</p></section>
+<section><h2>Page diagram</h2>
+        <svg id="earFig" data-export-name="The ear in section" viewBox="0 0 600 380" role="img" aria-label="A right ear cut through from the front: the pinna and the ear canal, the eardrum, the malleus, incus and stapes in the air-filled middle ear with the tensor tympani and stapedius muscles, the mastoid air cells and the Eustachian tube running down to the throat, the oval and round windows, and in the temporal bone the vestibule, the three semicircular canals and the cochlea, with the vestibulocochlear nerve running to the brainstem. Sound waves come down the canal as loud as the body’s day makes them, the eardrum and ossicles rock, a wave runs up the cochlea, impulses run along the nerve, swallows open the Eustachian tube at meals and endolymph lags in the canals as the head bobs on the run"></svg>
+<p>Blue marks show sound waves and cochlear fluid motion. Dots along the nerves show impulses. Movement is slowed and exaggerated.</p>
 </section></main>
-<p>The red marker shows where vibration is strongest. Motion is slowed and exaggerated. Higher tones peak closer to the base.</p>
-<script src="../shared/r3d.js"></script><script src="reference.js"></script>
-<script src="model.js"></script><script src="page.js"></script>
-</html>
+<nav id="parts" aria-label="Ear structures"></nav><p id="caption" aria-live="polite"></p>
+<script src="../shared/r3d.js"></script><script src="../whole.js"></script>
+<script src="anatomy.js"></script><script src="model.js"></script></html>

@@ -115,7 +115,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the ears
 
-5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 
 ## Blueprint for the other organs

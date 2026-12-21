@@ -29,15 +29,19 @@ function createNephron(node, segments) {
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   function step(dt,real) { dots = neph.dots; }
-  const material = m=>m.col;
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const artery = R3D.rgb("#c2414b"), coral = R3D.rgb("#f06c72");
+  const aqua = R3D.rgb("#64c7b9");
+  const material = m=>dark.matches ? (m.col===artery ? coral : aqua) : m.col;
   // Only the filtrate moves between camera or selection changes.
   const layer = document.createElement("canvas"), surface = layer.getContext("2d");
-  let yaw, pitch, part, scale, width, height;
+  let night, yaw, pitch, part, scale, width, height;
   function draw() {
     const {w,h} = canvas;
     ctx.clearRect(0,0,w,h);
-    if(yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
+    if(night!==dark.matches || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
        width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
+      night = dark.matches;
       yaw = cam.yaw;
       pitch = cam.pitch;
       part = selected;
@@ -52,6 +56,8 @@ function createNephron(node, segments) {
       scene.xform(path,camera,projected,path.length/3,false);
     }
     ctx.drawImage(layer,0,0,w,h);
+    ctx.strokeStyle = "#143e46";
+    ctx.lineWidth = 1;
     for(const d of dots) {
       if(!d.c) continue;
       const k = 2*Math.min(Math.floor(d.s),projected.length/2-1);
@@ -60,6 +66,7 @@ function createNephron(node, segments) {
       ctx.fillStyle = d.c;
       ctx.globalAlpha = d.fade>0 ? d.fade/.4 : 1;
       ctx.fill();
+      ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }

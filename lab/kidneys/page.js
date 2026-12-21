@@ -6,6 +6,7 @@ const pause = document.querySelector("#pause"), state = document.querySelector("
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches || location.search.includes("fixed");
 let visible = false, svgVisible = false, dirty = true;
+matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
 function updatePause(){
   pause.textContent = paused ? "Play" : "Pause";
 }

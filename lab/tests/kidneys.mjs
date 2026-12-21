@@ -30,6 +30,10 @@ export async function checkKidneys(browser,base,dir,timed){
     assert(data[2]>0 && data[3]);
     await page.screenshot({path:join(dir,"kidneys-"+index+".png")});
   }
+  await page.emulateMedia({colorScheme:"dark"});
+  await page.waitForTimeout(100);
+  await page.screenshot({path:join(dir,"kidneys-dark.png")});
+  await page.emulateMedia({colorScheme:"light"});
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){

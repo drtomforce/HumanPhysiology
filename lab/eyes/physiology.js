@@ -16,7 +16,7 @@ for(const c of [target,years,rx,cyl,lens,light,drain,drops,wavelength]) c.oninpu
 for(const [id,title] of Object.entries({chiasm:"Chiasm",rtract:"Right optic tract",lmeyer:"Left Meyer’s loop",rparietal:"Right parietal",rv1:"Right visual cortex"})) experiment.primary.add(new Option(title,id));
 const preview=document.createElement("div");
 preview.className="vision";
-preview.innerHTML='<div><strong>Visual fields · left and right</strong><svg viewBox="0 0 300 136" aria-label="Visual fields, dark areas are missing"><path fill="#438a83"/></svg></div><div><strong>Focus preview</strong><div class="letters">E F P<br>TOZ</div></div>';
+preview.innerHTML='<div><strong>Visual fields · patient’s view</strong><svg viewBox="0 0 300 157" aria-label="Visual fields, dark areas are missing"><path fill="#438a83"/><g fill="none" stroke="#fff" stroke-opacity=".6"><circle cx="75" cy="68" r="60"/><circle cx="225" cy="68" r="60"/><path d="M75 8v120M15 68h120M225 8v120M165 68h120"/></g><text x="75" y="147">Left eye (OS)</text><text x="225" y="147">Right eye (OD)</text></svg><small>Left on each chart is the patient’s left. Dark areas inside the circles show lost vision.</small></div><div><strong>Focus preview</strong><div class="letters">E F P<br>TOZ</div></div>';
 document.querySelector("#pathFig").after(preview);
 function updateVision(){
   Object.assign(P,{...DEFAULTS,lesion:experiment.primary.value,age:+years.value,rx:+rx.value,cyl:+cyl.value,lens:+lens.value,light:light.value,pdrug:drug.value,outflow:+drain.value,gdrug:drops.value,glauc:+glaucoma.value});
@@ -36,7 +36,9 @@ function updateVision(){
 const pathway=option("pathway","Visual pathways",null,false);
 experiment.primary.addEventListener("input",()=>pathway.checked=experiment.primary.value!=="none");
 function buildPathway(svg){
-  const paths=el("g",{id:"fibres",fill:"none","stroke-width":5},svg);
+  const group=el("g",{id:"fibres"},svg);
+  // Mirror the deep dive's geometry about x=280, keeping text readable.
+  const paths=el("g",{transform:"translate(560 0) scale(-1 1)",fill:"none","stroke-width":5},group);
   for(const [id,d,half] of SEGS){
     el("path",{d,stroke:half==="r"?"#dc8a47":"#35878a","data-fibre":id},paths);
   }
@@ -50,7 +52,7 @@ function buildPathway(svg){
     c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.onclick()}};
   }
   for(const [x,y,title] of [[280,102,"Optic nerves"],[280,195,"Chiasm"],[280,248,"Optic tracts"],[280,421,"Visual cortex"]]){
-    const label=el("text",{x,y},paths);
+    const label=el("text",{x,y},group);
     label.style.fontSize="15px";
     label.setAttribute("stroke","none");
     label.textContent=title;

@@ -49,7 +49,20 @@ export async function checkEyes(browser,base,dir,timed){
     return {x,y,id:model.pick(x,y)};
   }));
   assert.deepEqual(points.map(p=>p.id),["L","R"]);
-  assert(points[0].x<points[1].x);
+  assert(points[0].x>points[1].x);
+  assert(await page.evaluate(()=>PW.pupils.R.cx.baseVal.value<PW.pupils.L.cx.baseVal.value));
+  for(const [x,side] of [[180,"R"],[380,"L"]]){
+    await page.click('.pw-eye[cx="'+x+'"]');
+    assert.equal(await page.evaluate(()=>V.torch),side);
+  }
+  await page.selectOption("select","rtract");
+  assert(await page.evaluate(()=>{
+    const marker=svg.querySelector('[data-lesion="rtract"]').getBoundingClientRect();
+    const plot=svg.getBoundingClientRect();
+    return marker.x+marker.width/2<plot.x+plot.width/2 &&
+      CELLS.every(([x],i)=>Sim.S.field.L[i]===(x>0) && Sim.S.field.R[i]===(x>0));
+  }));
+  await page.selectOption("select","lon");
   for(const {x,y,id} of points){
     await canvas.click({position:{x,y}});
     assert.equal(await page.evaluate(()=>V.torch),id);

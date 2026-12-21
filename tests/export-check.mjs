@@ -2,9 +2,10 @@
 /* Headless check of the Export menu on every page (Playwright + Chromium):
      node tests/export-check.mjs            all pages
      node tests/export-check.mjs heart      only pages whose name contains "heart"
-   For each page it checks that the page loads without errors and that every figure exports
-   as a valid SVG (vector figures) and a non-blank PNG; that one figure records as WebM, GIF
-   and a ZIP of PNG frames; that a settings file round-trips (with a scenario applied on the
+   For each page it checks that the page loads without errors; that the menu offers every
+   figure with a data-export-name that the page shows; that every figure exports as a valid
+   SVG (vector figures) and a non-blank PNG; that one figure records as WebM, GIF and a ZIP
+   of PNG frames; that a settings file round-trips (with a scenario applied on the
    organ pages); and that the CSV data has rows. It serves the repository on a local port
    itself. Needs the playwright package (preinstalled in the cloud sessions). */
 import { createServer } from "node:http";
@@ -52,6 +53,17 @@ for (const path of pages){
   await page.click(".xp-btn");
   if (!(await page.isVisible(".xp"))) fail(page, "the Export menu did not open");
   await page.keyboard.press("Escape");
+
+  /* the menu offers every figure the page names for export, unless the page hides it */
+  const missing = await page.evaluate(() => {
+    const offered = new Set(Exporter.figures().map(f => f.node));
+    return [...document.querySelectorAll("svg[data-export-name], canvas[data-export-name]")].filter(n => !offered.has(n))
+      .map(n => ({ id: n.id || n.dataset.exportName, shown: n.getClientRects().length > 0 }));
+  });
+  for (const m of missing){
+    if (m.shown) fail(page, `${m.id}: has a data-export-name but the Export menu doesn't offer it`);
+    else console.log(`  · ${m.id}: hidden by the page and not offered`);
+  }
 
   /* every figure: SVG and PNG */
   const figs = await page.evaluate(async () => {

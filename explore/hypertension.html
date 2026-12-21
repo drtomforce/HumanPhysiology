@@ -3523,7 +3523,7 @@ return {
      Exporter.mount({
        page: {id, name}, base: "" | "../",      which page this is, and the path to the site root
        host: element,                          the Export button goes at its end
-       figures() → [{id, name, node, section?}]   optional; default: every svg[role=img] and
+       figures() → [{id, name, node, section?}]   optional; default: every labelled svg[role=img or group] and
                                                canvas[aria-label] with an id inside [data-section],
                                                named by its data-export-name (else its aria-label)
        caption() → {when, level, changes}      what the caption strip says about the view
@@ -3568,7 +3568,8 @@ function shortName(label){
   return s;
 }
 function autoFigures(){
-  return $$("[data-section] svg[role=img][id], [data-section] canvas[aria-label][id]").map(node => {
+  /* the accessibility code turns a figure with focusable parts from role=img into role=group */
+  return $$("[data-section] svg:is([role=img], [role=group])[aria-label][id], [data-section] canvas[aria-label][id]").map(node => {
     const sec = node.closest("[data-section]"), t = sec && $("[data-title]", sec);
     return { id: node.id, node, section: t ? t.textContent.trim() : "", name: node.dataset.exportName || shortName(node.getAttribute("aria-label")), desc: node.getAttribute("aria-label") || "" };
   });

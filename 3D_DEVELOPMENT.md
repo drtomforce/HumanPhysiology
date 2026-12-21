@@ -106,11 +106,18 @@ The heart and revised lungs are live. Kidneys await owner review in `lab/kidneys
 
 Kidneys measured 0.91 ms/frame and 4.46 ms/frame at 4× slowdown with the shared simulation and a camera change every ten frames. Full detail uses 2,108 faces and model.js is 4,898 bytes. The lower phone tier, visibility, reduced motion and export checks passed.
 
+Brain awaits owner review in `lab/brain/`. Compare rest, default pulses and sodium blockade. Both views use single-cell HH spikes instead of the whole-brain animation schedule. Review the illustrative transit, seven selections and cell voltage. No new physiological claims. The 1,758-face model is 3,894 bytes and measured 0.61/2.48 ms per frame including HH updates with camera changes every ten frames. Phone, visibility, reduced motion and export checks passed.
+
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-## Queue: the brain
+## Queue: the eyes
 
-6. **Owner review.** Record comparisons and budgets in Status and leave promotion to the owner.
+1. **Setup.** Pair the pupil view from #pathFig with two R3D eyes. Read Sim.S.pu.L and .R in mm and V.torch. Compare off, left and right in healthy and left optic neuropathy states. Register screenshots, API checks and baseline timings.
+2. **Performance.** Verify both timing limits, phone detail, mesh, size and visibility.
+3. **Shading.** Check iris and pupil boundaries in both themes.
+4. **Shape.** Verify bilateral orientation, picking and keyboard focus.
+5. **Motion.** Verify direct and consensual responses when swinging the torch, reduced motion and export.
+6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 
 ## Blueprint for the other organs
 

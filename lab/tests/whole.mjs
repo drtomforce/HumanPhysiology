@@ -4,7 +4,7 @@ import {join} from "node:path";
 
 // A working close-up alone cannot satisfy the organ contract.
 export async function checkWhole(browser,base,dir,name,timed){
-  const kidney=name==="kidneys";
+  const kidney=name==="kidneys", ear=name==="ears";
   const page=await browser.newPage({viewport:{width:1250,height:940}});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -13,7 +13,7 @@ export async function checkWhole(browser,base,dir,name,timed){
   const ready=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await page.waitForFunction(()=>window.organ && organ.node.width>300);
   await ready();
-  assert.equal(await page.locator(kidney?"#kidneyFig":"#brainFig").count(),1);
+  assert.equal(await page.locator(ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
   assert.equal(await page.locator('a[href="closeup.html"]').count(),1);
   const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
@@ -27,6 +27,7 @@ export async function checkWhole(browser,base,dir,name,timed){
   console.log(name,"whole organ",full,"faces,",bytes,"bytes including reference and controls");
   const capture=async suffix=>{
     await ready();
+    if(ear) assert(await measure()>5000,"Blank ear in "+suffix);
     await page.screenshot({path:join(dir,name+"-whole-"+suffix+".png"),fullPage:true});
   };
   const measure=()=>page.evaluate(()=>{
@@ -46,12 +47,33 @@ export async function checkWhole(browser,base,dir,name,timed){
     return [...found];
   });
   const initial=await hits();
-  for(const id of kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
+  for(const id of ear?["pinna","canal","drum","cochlea","canals","nerve","eustachian"]:kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
     ["frontal","parietal","occipital","temporal","brainstem","cerebellum"])
     assert(initial.includes(id),"Missing "+id+" in "+initial);
-  await page.selectOption("select",kidney?"reduced":"exercise");
+  await page.selectOption("select",ear?"street":kidney?"reduced":"exercise");
   await capture("active");
-  if(kidney){
+  if(ear){
+    await page.click('[data-view="middle"]');
+    await capture("middle");
+    const chain=await hits();
+    for(const id of ["drum","malleus","incus","stapes","vestibule"])
+      assert(chain.includes(id),"Missing "+id+" in "+chain);
+    const amounts=[];
+    for(const key of ["quiet","talk","street"]){
+      await page.selectOption("select",key);
+      amounts.push(await page.evaluate(()=>{
+        organ.step(0,0,0);
+        const start=organ.motion;
+        organ.step(1/12,1/12,1/12);
+        return Math.abs(organ.motion-start);
+      }));
+    }
+    assert(amounts[0]>0 && amounts[0]<amounts[1] && amounts[1]<amounts[2]);
+    await page.click('[data-view="inner"]');
+    await capture("inner");
+    const labyrinth=await hits();
+    assert(labyrinth.includes("cochlea") && labyrinth.includes("canals"));
+  } else if(kidney){
     assert(await measure()<area*.9);
     await page.click('[data-view="section"]');
     await capture("section");

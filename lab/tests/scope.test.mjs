@@ -16,7 +16,7 @@ test("shared files and edits to another model expand the required benchmarks", (
   }
 });
 test("whole-organ controls and close-up changes run their organ benchmarks",()=>{
-  const models=["lungs","brain","kidneys"];
+  const models=["lungs","brain","kidneys","ears"];
   assert.deepEqual(timingScope(models,["lungs"],["lab/whole.js"]),models);
   assert.deepEqual(timingScope(models,["brain"],["lab/kidneys/closeup.js"]),["brain","kidneys"]);
 });

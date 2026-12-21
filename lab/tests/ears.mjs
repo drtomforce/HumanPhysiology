@@ -1,12 +1,14 @@
+import {checkWhole} from "./whole.mjs";
 import assert from "node:assert/strict";
 import {stat} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkEars(browser,base,dir,timed){
+  await checkWhole(browser,base,dir,"ears",timed);
   const page = await browser.newPage({viewport:{width:1240,height:800}});
   const errors = [];
   page.on("pageerror",e=>errors.push(e.stack));
-  await page.goto(base+"/ears/index.html?fixed");
+  await page.goto(base+"/ears/closeup.html?fixed");
   assert.deepEqual(errors,[]);
   await page.waitForFunction(()=>visible && !dirty);
   const full = await page.evaluate(()=>{
@@ -14,8 +16,8 @@ export async function checkEars(browser,base,dir,timed){
       throw Error("Ears API");
     return model.faceCount;
   });
-  const bytes = (await stat(new URL("../ears/model.js",import.meta.url))).size;
-  console.log("Ears faces",full,"bytes",bytes);
+  const bytes = (await stat(new URL("../ears/closeup.js",import.meta.url))).size;
+  console.log("Membrane faces",full,"bytes",bytes);
   assert(full>0 && full<=5000 && bytes<=60000);
   let last = Infinity;
   for(const freq of [500,4000]){
@@ -30,6 +32,22 @@ export async function checkEars(browser,base,dir,timed){
     });
     assert(peak>0 && peak<35 && peak<last);
     last = peak;
+    assert(await page.evaluate(()=>{
+      for(const seconds of [0,.125,.25]){
+        wT=seconds;
+        model.step(0,0);
+        const W=Sim.S.W;
+        for(let i=0;i<W.pts.length;i++){
+          const [mm,db]=W.pts[i];
+          const expected=4.4*clamp((db+40)/110)*Math.sin(2*Math.PI*(1.2*wT-2.6*Math.exp((mm-W.yc)/2.6)));
+          if(Math.abs(model.mesh.hp[3*i*model.stride+1]-expected)>1e-4) return false;
+        }
+      }
+      wT=0;
+      model.step(0,0);
+      model.draw();
+      return true;
+    }));
     await page.screenshot({path:join(dir,"ears-"+freq+".png")});
   }
   await page.emulateMedia({colorScheme:"dark"});
@@ -73,7 +91,7 @@ export async function checkEars(browser,base,dir,timed){
         return run(80);
       });
       assert(ms<=(rate===1?4:12),rate+"x took "+ms+" ms/frame");
-      console.log("Ears",rate+"x",ms.toFixed(2),"ms/frame");
+      console.log("Membrane",rate+"x",ms.toFixed(2),"ms/frame");
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
@@ -93,9 +111,19 @@ export async function checkEars(browser,base,dir,timed){
   await page.evaluate(()=>node.style.transform="");
   await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
-  await page.reload();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(base+"/ears/closeup.html");
   await canvas.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>visible && !dirty);
+  assert(await page.evaluate(()=>{
+    const w=node.width,h=node.height;
+    window.__exportDpr=2;
+    node.__fit();model.draw();
+    const ok=paused && wT===0 && Math.abs(node.width-2*w)<=1 && node.height===2*h;
+    delete window.__exportDpr;
+    node.__fit();model.draw();
+    return ok;
+  }));
   await page.screenshot({path:join(dir,"ears-phone.png"),fullPage:true});
   assert(await page.evaluate(n=>model.low && model.faceCount>0 && model.faceCount<n && document.documentElement.scrollWidth<=innerWidth,full));
   assert.deepEqual(errors,[]);

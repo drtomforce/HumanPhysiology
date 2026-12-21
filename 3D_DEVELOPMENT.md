@@ -102,7 +102,7 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
-The heart and revised lungs are live. Whole-organ correction for owner review. The nephron and neuron are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
+The heart and revised lungs are live. Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
 
 - Kidney. Compare the intact left kidney and coronal section at reference and reduced filtration. Check the cortex, pyramids, collecting system and blood flow. The lab uses two settled kidney snapshots. Wire the live state at promotion. The intact model measured 0.87/5.52 ms per frame with 2,314 faces.
 - Brain. Inspect both hemispheres, the four lobes, cerebellum and brainstem from the side, above and behind. Check rest, exercise and deep sleep against the lateral diagram. The activity overlay uses the page's regional values for intact circulation. HH voltage and spikes remain confined to the neuron close-up. The whole brain measured 1.24/6.05 ms per frame with 3,042 faces. Both organ benchmarks change the camera every ten frames. Review sustained drag separately.
@@ -113,10 +113,7 @@ The eye benchmark previously exceeded 12 ms at 4× slowdown. The combined retest
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-## Queue: the ears
-
-5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
-6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
+Ear awaits owner review in `lab/ears/`. Compare quiet room, conversation and busy street in the whole, middle and inner ear views. Check ossicular motion and the spiral against the diagram. Motion is slowed and exaggerated. The 2,261-face cutaway measured 2.16/9.68 ms per frame at 1×/4× with rotation every ten frames. Review sustained drag separately. The 560-face membrane measured 1.04/4.15 ms. Compare peaks at 500 and 4,000 Hz. Reduced motion, phone layout and 2× export passed.
 
 ## Blueprint for the other organs
 

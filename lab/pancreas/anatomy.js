@@ -56,10 +56,11 @@ const DUCT_D = "M534 148 C470 162 410 178 350 196 C310 208 280 214 255 222 C225 
 const ACC_D = "M206 236 C180 228 150 220 112 216";
 const CBD_D = "M150 0 C152 60 150 120 152 180 C153 230 140 270 111 292";
 const PV_D = "M258 234 C255 170 248 100 238 0";
-const SMV_D = "M262 430 C262 380 260 300 258 236";
-const SPV_D = "M560 150 C500 168 430 196 360 214 C320 224 285 230 258 234";
-const SPA_D = "M300 114 C330 100 345 128 370 120 C395 112 405 98 430 104 C455 110 470 92 495 98 C515 103 530 110 550 118";
+const SMV_D = "M262 430 C262 380 260 300 258 234";
+const SPV_D = "M565 150 C500 168 430 196 360 214 C320 224 285 230 258 234";
+const SPA_D = "M300 172 C328 147 345 172 370 153 C395 134 405 132 430 137 C455 142 470 113 495 118 C515 123 530 114 565 122";
 const LUMEN_D = "M111 292 C104 312 108 330 124 342 C164 370 250 372 298 352 C318 344 330 322 333 300";
+const AORTA_RADIUS=17;
 let pDyn = {};
 function buildPanc(){
   pFig.innerHTML = "";
@@ -69,8 +70,8 @@ function buildPanc(){
   const cp = el("clipPath", { id: "pcClip" }, defs); el("path", { d: PANC_D }, cp);
   const back = el("g", {}, pFig), g = el("g", {}, pFig), front = el("g", {}, pFig), F = el("g", {}, pFig), L = el("g", {}, pFig);
   /* the aorta behind, with the coeliac trunk */
-  el("path", { "data-part":"aorta", d: "M300 0 L300 176 M300 258 L300 430", stroke: C("--artery"), "stroke-width": 20, opacity: .22, fill: "none" }, back);   /* drawn round the gland, which lies in front of it */
-  el("path", { d: "M300 114 L300 120", stroke: C("--artery"), "stroke-width": 7, fill: "none" }, back);
+  el("path", { "data-part":"aorta", d:"M300 0 V430", stroke:C("--artery"),
+    "stroke-width":2*AORTA_RADIUS, opacity:.48, fill:"none" }, back);
   /* the spleen */
   el("ellipse", { cx: 575, cy: 128, rx: 26, ry: 50, transform: "rotate(18 575 128)", fill: C("--spleen"), opacity: .85, "data-part": "spleen" }, back);
   /* peripancreatic fluid in pancreatitis */
@@ -101,7 +102,7 @@ function buildPanc(){
   }
   el("path", { d: PANC_D, fill: "none", stroke: C("--panc-line"), "stroke-width": P.panc ? 2.4 : 1.3 }, g);
   /* islets: more of them in the tail */
-  const ig = el("g", { "data-part": "islets" }, g), ri = seeded(3);
+  const ig = el("g", { "data-part": "islets", "clip-path":"url(#pcClip)" }, g), ri = seeded(3);
   const bfrac = clamp(Sim.E.beta / 100, 0, 1.6);
   for (let i = 0; i < 46; i++){
     const u = Math.pow(ri(), .7), [x, y] = atPts(dpts, u), off = (ri() - .5) * (u < .5 ? 26 : 50);
@@ -128,13 +129,17 @@ function buildPanc(){
   /* flows */
   F.id="particles";
   const sp = d => samplePath(pFig, d, 3);
+  // Hormones enter along the splenic vein and follow its actual bends to
+  // the portal confluence. Keep the shared junction just once per route.
+  const splenic=sp(SPV_D),portal=sp(PV_D).slice(1);
+  const drainage=x=>splenic.slice(splenic.findIndex(p=>p[0]<=x)).concat(portal);
   pDyn = {
     juice: flow(F, sp(DUCT_D + " " + LUMEN_D.replace(/^M[\d. ]+/, "L111 292 ")), C("--juice"), { n: 18, r: 2.6 }),
     acc: flow(F, sp(ACC_D), C("--juice"), { n: 4, r: 2.2 }),
     bile: flow(F, sp(CBD_D + " " + LUMEN_D.replace(/^M[\d. ]+/, "L111 292 ")), C("--bile"), { n: 12, r: 2.4 }),
-    ins: flow(F, sp("M470 160 " + SPV_D.replace(/^M[\d. ]+/, "L430 196 ") + " " + PV_D.replace(/^M[\d. ]+/, "L258 234 ")), C("--ins"), { n: 14, r: 2.6 }),
-    gcg: flow(F, sp("M500 150 " + SPV_D.replace(/^M[\d. ]+/, "L470 180 ") + " " + PV_D.replace(/^M[\d. ]+/, "L258 234 ")), C("--gcg"), { n: 10, r: 2.6 }),
-    pv: flow(F, sp(SMV_D + " " + PV_D.replace(/^M[\d. ]+/, "L258 234 ")), C("--portal"), { n: 12, r: 3 }),
+    ins: flow(F, drainage(470), C("--ins"), { n: 14, r: 2.6 }),
+    gcg: flow(F, drainage(500), C("--gcg"), { n: 10, r: 2.6 }),
+    pv: flow(F, sp(SMV_D).concat(portal), C("--portal"), { n: 12, r: 3 }),
     art: flow(F, sp(SPA_D), C("--artery"), { n: 8, r: 2.2 })
   };
   /* labels */
@@ -152,7 +157,7 @@ function buildPanc(){
   label(L, 270, 420, "Superior mesenteric vein", 262, 400, "start", "p-label sm halo");
   label(L, 420, 260, "Main pancreatic duct", 400, 186, "start");
   label(L, 470, 236, "Splenic vein (behind)", 470, 180, "start", "p-label sm halo");
-  label(L, 330, 76, "Splenic artery", 380, 116, "start");
+  label(L, 330, 76, "Splenic artery", 380, 146, "start");
   label(L, 596, 214, "Spleen", undefined, undefined, "end", "p-label sm halo");
   label(L, 548, 60, "Islets", 520, 146, "end", "p-label sm halo");
   label(L, 308, 14, "Aorta", undefined, undefined, "start", "p-label sm halo");

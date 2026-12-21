@@ -2,6 +2,36 @@ import assert from "node:assert/strict";
 import {stat} from "node:fs/promises";
 import {join} from "node:path";
 
+// Screen overlap alone can hide a gap between structures. Check the physical
+// junctions on the full and reduced meshes, also after gland swelling.
+async function checkPancreasAttachments(page){
+  const result=await page.evaluate(()=>{
+    const mesh=id=>organ.meshes.find(m=>m.part===id);
+    const gland=organ.meshes.find(m=>m.kind==="pancreas"),v=gland.hp;
+    const anchored=organ.meshes.filter(m=>m.part==="islets").every(({c})=>{
+      for(let k=0;k<v.length-3;k+=3){
+        if(v[k]!==c[0] || v[k+3]!==c[0]) continue;
+        const t=(c[1]-v[k+1])/(v[k+4]-v[k+1]);
+        if(t>=0 && t<=1 && Math.abs(lerp(v[k+2],v[k+5],t)-c[2])<.001) return true;
+      }
+      return false;
+    });
+    const artery=mesh("splenicArtery"),vein=mesh("splenicVein"),spleen=mesh("spleen");
+    const inSpleen=p=>p.reduce((sum,x,i)=>sum+((x-spleen.c[i])/[26,50,23][i])**2,0)<1;
+    const aorta=mesh("aorta");
+    return {
+      islets:organ.meshes.filter(m=>m.part==="islets").length,anchored,
+      hilum:inSpleen(artery.pts.at(-1)) && inSpleen(vein.pts[0]),
+      root:artery.pts[0][0]===aorta.pts[0][0] && artery.pts[0][2]===aorta.pts[0][2],
+      width:2*aorta.r===+$("#pancFig [data-part=aorta]").getAttribute("stroke-width") && aorta.r>10,
+      portal:[vein.pts.at(-1),mesh("smv").pts.at(-1),mesh("portalVein").pts[0]]
+    };
+  });
+  assert.equal(result.islets,16);
+  for(const key of ["anchored","hilum","root","width"]) assert(result[key],key);
+  for(const endpoint of result.portal) assert.deepEqual(endpoint,result.portal[0]);
+}
+
 // A working close-up alone cannot satisfy the organ contract.
 export async function checkWhole(browser,base,dir,name,timed,view="index"){
   const spleen=name==="spleen",slit=spleen&&view==="closeup";
@@ -137,6 +167,15 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     await page.getByRole("button",{name:"Back",exact:true}).click();
     await capture("back");
     assert((await hits()).includes("splenicVein"));
+    await checkPancreasAttachments(page);
+    await page.getByRole("button",{name:"Above",exact:true}).click();
+    await capture("above");
+    await page.check("#panc");
+    await checkPancreasAttachments(page);
+    await page.getByRole("button",{name:"Right",exact:true}).click();
+    await capture("side-inflamed");
+    await page.uncheck("#panc");
+    await page.click("#home");
   } else if(kidney){
     assert(await measure()<area*.9);
     await page.click('[data-view="section"]');
@@ -203,6 +242,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
   await page.waitForFunction(()=>organ.labels.some(l=>l.shown));
   assert(await page.locator('[data-layer="spin"]').isDisabled());
   await capture("phone");
+  if(pancreas) await checkPancreasAttachments(page);
   assert(await page.evaluate(n=>organ.low && organ.faceCount<n &&
     document.documentElement.scrollWidth<=innerWidth && $("#play").textContent==="Play",full));
   await page.evaluate(()=>{

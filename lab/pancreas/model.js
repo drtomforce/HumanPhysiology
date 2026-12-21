@@ -37,49 +37,72 @@ function createPancreas(node){
       }
     });
   }
-  // Sample the original centre lines at lower resolution for curved tubes.
-  function path(id,d,z,r,col,step=25){
-    const pts=samplePath(pFig,d,low?step*1.6:step);
-    return tube(id,pts.map(([x,y])=>[x,215-y,z]),r,C("--"+col),1);
+  // Intersect a vertical slice with the front of the current mesh. Interpolate
+  // between adjacent rings so the exposed ducts follow swelling and taper.
+  function surface(x,y){
+    const t=clamp((x-116)/436)*rows,i=Math.min(rows-1,Math.floor(t));
+    const coord=(j,d)=>{
+      const k=(i*n+j)*3+d;
+      return lerp(gland.hp[k],gland.hp[k+n*3],t-i);
+    };
+    for(let j=1;j<=n/2;j++){
+      const lo=coord(j,1),hi=coord(j-1,1);
+      if(y>=lo) return lerp(coord(j,2),coord(j-1,2),clamp((y-lo)/(hi-lo||1)));
+    }
+    return 0;
   }
-  tube("aorta",[[300,215,-82],[300,-215,-82]],10,C("--artery"),1);
-  tube("splenicArtery",[[300,101,-82],[300,101,-8]],4,C("--artery"),1);
-  path("duodenum",DUO_D,0,18,"duo",18);
-  oval("spleen",[571,87,-20],[26,50,23],C("--spleen"),7,10);
-  path("splenicVein",SPV_D,-48,5,"portal");
-  path("portalVein",PV_D,-48,8,"portal");
-  path("smv",SMV_D,-48,6,"portal");
-  path("splenicArtery",SPA_D,-8,4,"artery",13);
-  function front(x){return clamp(50-(x-250)*.092,22,50)}
-  const duct=tube("mainDuct",samplePath(pFig,DUCT_D,20).map(([x,y])=>[x,215-y,front(x)]),3.7,C("--duct"),1);
-  path("accDuct",ACC_D,47,2.5,"duct");
-  path("cbd",CBD_D,53,4,"bile");
-  oval("oddi",[111,-77,52],[8,8,7],C("--duo-line"),5,8);
-  tube("oddi",[[111,-77,52],[105,-77,0]],6,C("--duo-line"),1);
-  tube("accDuct",[[112,-1,47],[96,-1,0]],3,C("--duct"),1);
-  const islets=[], plugs=[];
-  for(let i=0;i<16;i++){
-    const [x,y]=atPts(duct.pts,(i+.5)/18);
-    islets.push(oval("islets",[x,y+(i%2?-1:1)*(x>445?9:15),front(x)-2],[4,4,3],C("--ins"),4,5));
+  function ductDepth(x,y){
+    return Math.max(14,surface(x,215-y)+1.5);
   }
-  for(let i=0;i<9;i++){
-    const [x,y]=atPts(duct.pts,.08+i*.1);
-    plugs.push(oval("mucusPlug",[x,y,front(x)+4],[5,5,4],C("--mucus"),4,5));
+  // Both vessels enter the splenic hilum. The vein hugs the back of the
+  // tapering tail before meeting the SMV behind the neck.
+  const veinDepth=x=>-48+28*clamp((x-280)/214);
+  const arteryDepth=x=>-8-12*clamp((x-410)/145);
+  function points(d,depth,step=22){
+    return samplePath(pFig,d,low?step*1.6:step).map(([x,y])=>[x,215-y,depth(x,y)]);
   }
-  const normal=scene.meshes.length-plugs.length;
+  function anatomy(){
+    scene.meshes.length=1;
+    tube("aorta",points("M300 0 V430",()=>-82,32),AORTA_RADIUS,C("--artery"),1);
+    const artery=points(SPA_D,arteryDepth,12);
+    const [x,y]=artery[0];
+    tube("splenicArtery",[[x,y,-82],[x,y,-35],[x,y,-16],...artery],4,C("--artery"),1);
+    tube("duodenum",points(DUO_D,()=>0,18),18,C("--duo"),1);
+    oval("spleen",[571,87,-20],[26,50,23],C("--spleen"),7,10);
+    tube("splenicVein",points(SPV_D,veinDepth),5,C("--portal"),1);
+    tube("portalVein",points(PV_D,veinDepth),8,C("--portal"),1);
+    tube("smv",points(SMV_D,veinDepth),6,C("--portal"),1);
+    const duct=tube("mainDuct",points(DUCT_D,ductDepth,13),3.7,C("--duct"),1);
+    tube("accDuct",points(ACC_D,ductDepth,10),2.5,C("--duct"),1);
+    tube("cbd",points(CBD_D,bileDepth,12),4,C("--bile"),1);
+    oval("oddi",[111,-77,14],[8,8,7],C("--duo-line"),5,8);
+    // Embed each islet in an actual anterior edge, including the low-detail mesh.
+    for(let i=0;i<16;i++){
+      const row=Math.round(rows*(.07+.88*i/15));
+      const j=(i%2?1:2)*n/6,k=(row*n+Math.floor(j))*3;
+      const center=[0,1,2].map(d=>lerp(gland.hp[k+d],gland.hp[k+3+d],j%1));
+      oval("islets",center,[4,4,3],C(Sim.E.beta<20?"--gcg":"--ins"),4,5);
+    }
+    if(Sim.J.cfMass<.6) for(let i=0;i<9;i++){
+      const [x,y]=atPts(duct.pts,.08+i*.1);
+      oval("mucusPlug",[x,y,ductDepth(x,215-y)+4],[5,5,4],C("--mucus"),4,5);
+    }
+  }
+  function bileDepth(x,y){
+    return y<215?ductDepth(150,215)+1:ductDepth(x,y)+clamp((292-y)/22);
+  }
   let selected="",streams=[];
   function update(){
     shape();
-    for(const m of islets) m.col=R3D.rgb(C(Sim.E.beta<20?"--gcg":"--ins"));
+    anatomy();
     const blocked=Sim.J.cfMass<.6;
     $("#parts [value=mucusPlug]").hidden=!blocked;
     if(!blocked && selected==="mucusPlug") $("#parts [value=mucusPlug]").click();
-    scene.meshes.length=normal;
-    if(blocked) scene.meshes.push(...plugs);
     streams=Object.entries(pDyn).map(([id,f])=>{
       const xyz=new Float32Array(f.pts.length*3);
       f.pts.forEach(([x,y],i)=>{
-        const z=id==="art"?-8:["ins","gcg","pv"].includes(id)?-48:y>292?0:id==="bile"?53:front(x);
+        const z=id==="art"?arteryDepth(x):["ins","gcg","pv"].includes(id)?veinDepth(x):
+          y>292?14*clamp((310-y)/18):id==="bile"?bileDepth(x,y):ductDepth(x,y);
         xyz.set([x,215-y,z],3*i);
       });
       return {f,xyz,camera:new Float32Array(xyz.length),screen:new Float32Array(f.pts.length*2)};

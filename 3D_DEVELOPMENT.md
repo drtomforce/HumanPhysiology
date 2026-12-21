@@ -119,7 +119,7 @@ The lab lungs use the deep dive’s six conditions, activity, altitude, respirat
 
 The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The combined checks passed for all five revised labs, including ear and kidney close-up navigation. The live organ pages remain unchanged pending owner review.
 
-Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check the posterior vessels and the two independent clocks. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.19/7.26 ms per frame with 2,726 faces.
+Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check islet attachment, the splenic vessels and the wider aorta from above and behind. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.25/6.93 ms per frame with 3,230 faces.
 
 Liver and linked lobule await owner review in `lab/liver/`. Review the surface, cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Whole liver 0.93/4.51 ms per frame (2,186 faces), lobule 1.25/6.27 (1,584 faces) at 1×/4×.
 

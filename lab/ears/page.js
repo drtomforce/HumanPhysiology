@@ -50,7 +50,27 @@ node.onkeydown = e=>{
   rotate(e.key==="ArrowLeft"?-10:e.key==="ArrowRight"?10:0,e.key==="ArrowUp"?-10:e.key==="ArrowDown"?10:0);
 };
 document.querySelector("#reset").onclick = ()=>rotate(-12-cam.yaw,34-cam.pitch);
-node.onpointerdown = e=>node.setPointerCapture(e.pointerId);
+function inspect(i){
+  model.inspect(i);
+  if(i>=0){
+    $("#place").value = i;
+    const mm = Sim.S.W.pts[i][0];
+    $("#place").setAttribute("aria-valuetext",mm+" mm from base");
+    $("#reading").textContent = mm+" mm from base · "+Math.round(cfAt(mm))+" Hz characteristic frequency";
+  } else $("#reading").textContent = "Tap the membrane or move the slider to inspect a position.";
+  dirty = true;
+}
+$("#place").oninput = e=>inspect(+e.target.value);
+$("#clear").onclick = ()=>inspect(-1);
+let startX, startY;
+node.onpointerdown = e=>{
+  startX = e.clientX;
+  startY = e.clientY;
+  node.setPointerCapture(e.pointerId);
+};
+node.onpointerup = e=>{
+  if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) inspect(model.pick(e.offsetX,e.offsetY));
+};
 let last = performance.now();
 function frame(now){
   const real = clamp((now-last)/1000,0,.05);

@@ -12,7 +12,15 @@ function createMembrane(node){
   const mesh = scene.mesh("sheet","basilar",count*stride,faces);
   mesh.sign.fill(1);
   const amplitude = new Float32Array(count), offset = new Float64Array(count);
-  let current, peak, selection = "";
+  let current, peak, selection = "", sample = -1;
+  function pick(x,y){
+    const hit = scene.topFace(x,y,true);
+    return hit ? Math.floor(hit.f[0]/stride) : -1;
+  }
+  function inspect(i){
+    sample = i;
+    focusPart(i<0?"":"basilar");
+  }
   function focusPart(id){selection=id}
   function step(dt,real){
     const W = Sim.S.W;
@@ -59,11 +67,20 @@ function createMembrane(node){
     ctx.lineWidth = 3;
     ctx.stroke();
     ctx.fill();
+    if(sample>=0){
+      const a = 2*sample*stride, b = a+2*rows;
+      ctx.beginPath();
+      ctx.moveTo(mesh.sp[a],mesh.sp[a+1]);
+      ctx.lineTo(mesh.sp[b],mesh.sp[b+1]);
+      ctx.strokeStyle = "#f4bc45";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
     ctx.fillStyle = label;
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";
     ctx.fillText("Base",w*.12,h-24);
     ctx.fillText("Apex",w*.88,h-24);
   }
-  return {node,cam,step,draw,focusPart,low,faceCount:faces.length,mesh,stride};
+  return {node,cam,pick,inspect,step,draw,focusPart,low,faceCount:faces.length,mesh,stride};
 }

@@ -37,6 +37,24 @@ export async function checkEars(browser,base,dir,timed){
   await page.screenshot({path:join(dir,"ears-dark.png")});
   await page.emulateMedia({colorScheme:"light"});
   const canvas = page.locator("#membrane");
+  const points = await page.evaluate(()=>[10,130].map(i=>{
+    const k = 2*(i*model.stride+1);
+    const x = model.mesh.sp[k], y = model.mesh.sp[k+1];
+    return {x,y,index:model.pick(x,y)};
+  }));
+  assert(points[0].x<points[1].x && points[0].index>=0 && points[0].index<15 && points[1].index>125);
+  await canvas.click({position:{x:points[0].x,y:points[0].y}});
+  const slider = page.locator("#place");
+  const start = Number(await slider.inputValue());
+  assert(start<15);
+  await slider.press("ArrowRight");
+  assert.equal(Number(await slider.inputValue()),start+1);
+  await canvas.press("ArrowRight");
+  await page.waitForFunction(()=>!dirty);
+  assert.equal(await page.evaluate(()=>cam.yaw),-2);
+  await page.screenshot({path:join(dir,"ears-position.png")});
+  await page.click("#clear");
+  await page.click("#reset");
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){

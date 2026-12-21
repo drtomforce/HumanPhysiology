@@ -115,6 +115,7 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 ## Queue: the ears
 
 4. **Shape.** Verify base-to-apex orientation, picking and keyboard focus.
+   - Blocked: The combined lab run passed ear picking and keyboard checks at 0.86/3.68 ms per frame and all seven quick checks passed. The required eye rotation benchmark measured 1.37/14.73 ms per frame, above the 12 ms throttled limit after earlier passes. Reopen eye performance before closing ear shape. Keep both benchmarks enabled.
 5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 

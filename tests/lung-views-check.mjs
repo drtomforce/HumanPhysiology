@@ -4,9 +4,8 @@ import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
 import {createRequire} from "node:module";
-import {fullView} from "./full-view.mjs";
 const {chromium}=createRequire(import.meta.url)("playwright");
-const browser=fullView(await chromium.launch());
+const browser=await chromium.launch();
 const server=createServer(async(req,res)=>{
   if(req.url!=="/organs/lungs.html") return res.writeHead(404).end();
   res.writeHead(200,{"content-type":"text/html; charset=utf-8"});
@@ -17,7 +16,17 @@ try{
     const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
+    await page.addInitScript(()=>localStorage.setItem("hp.guide",JSON.stringify({seen:true,view:"simple"})));
     await page.goto("http://127.0.0.1:"+server.address().port+"/organs/lungs.html");
+    assert.equal(await page.evaluate(()=>HPGuide.view()),"simple");
+    assert.equal(await page.locator("[data-conditions]").count(),1);
+    assert.equal(await page.locator("[data-section] [data-conditions]").count(),0);
+    for(const [id,count] of Object.entries({anatomy:1,mechanics:3,exchange:3,control:2})){
+      const grids=page.locator("#"+id+" .sec-grid");
+      assert.equal(await grids.count(),count);
+      assert(await grids.evaluateAll(nodes=>nodes.every(n=>n.offsetHeight && !n.closest("[hidden]"))),id);
+    }
+    await page.evaluate(()=>HPGuide.setView("full"));
     await page.evaluate(()=>OrganPage.set({paused:true,speed:.25}));
     const snapshot=()=>page.evaluate(()=>{
       const {S}=window.__lung,{paused,speed,sel}=OrganPage.state();
@@ -36,7 +45,7 @@ try{
       assert(await page.evaluate(async id=>(await Exporter.png(id)).size>2000,id));
       assert.equal(await button.getAttribute("aria-pressed"),"true");
     }
-    await page.click('#anatomy [data-cond="asthma"]');
+    await page.click('[data-conditions] [data-cond="asthma"]');
     await page.click("#lungExperiment summary");
     await page.fill("#lung-m-R","2");
     assert.equal(await page.inputValue("#m-R"),"2");
@@ -57,7 +66,7 @@ try{
     await page.click('[data-layer="air"]');
     assert(await page.locator("#anatomyFig g.l-tree").isHidden());
     await page.click('[data-layer="air"]');
-    await page.click('#anatomy [data-cond="copd"]');
+    await page.click('[data-conditions] [data-cond="copd"]');
     await page.fill("#lung-m-C","1.5");
     await page.fill("#lung-alt0","1500");
     await page.fill("#lung-hco3In","20");

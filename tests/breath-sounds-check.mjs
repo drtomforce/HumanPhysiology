@@ -33,7 +33,7 @@ const b = fullView(await chromium.launch({ args: ["--autoplay-policy=no-user-ges
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++; };
 /* pick a condition, let it breathe, then summarise the last few breaths at each site */
 const listen = async (pg, cond, ms) => {
-  await pg.click(`#mechanics [data-cond="${cond}"]`); await pg.waitForTimeout(ms);
+  await pg.click(`[data-conditions] [data-cond="${cond}"]`); await pg.waitForTimeout(ms);
   return pg.evaluate(() => {
     const L = window.__lung, S = L.S, R = L.rec, N = R.t.length, t0 = S.t - 3 * S.T, out = {};
     for (const site of ['trachea', 'upper', 'base']){
@@ -72,7 +72,7 @@ for (const scheme of ['light', 'dark']){
     ok(fi.crk >= 8 && late, `fibrosis: ${fi.crk.toFixed(1)} fine crackles a breath`);
     const pn = await listen(pg, 'pneumonia', 12000);
     ok(pn.base.bron > pn.base.ves && pn.upper.ves > pn.upper.bron && pn.crk >= 3 && pn.kinds.includes('coarse'), `pneumonia: bronchial breathing and ${pn.crk.toFixed(1)} coarse crackles a breath at the base, vesicular higher up`);
-    await pg.click('#mechanics [data-cond="healthy"]');
+    await pg.click('[data-conditions] [data-cond="healthy"]');
   }
   ok(!errs.length, `${scheme}: no console errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
   await pg.close();

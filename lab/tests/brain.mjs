@@ -50,6 +50,38 @@ export async function checkBrain(browser,base,dir,timed){
   await page.locator("canvas").press("ArrowRight");
   assert.equal(await page.evaluate(()=>model.cam.yaw),10);
   await page.click("#reset");
+  // Trace two pulse periods, including subthreshold voltage changes.
+  const traces = await page.evaluate(()=>[0,1,2].map(i=>{
+    $("select").selectedIndex = i;
+    change();
+    let min = Infinity, max = -Infinity;
+    const steps = new Set();
+    for(let n=0;n<200;n++){
+      HH.advance(.25);
+      model.step(.01,.01);
+      min = Math.min(min,HH.S.V);
+      max = Math.max(max,HH.S.V);
+      steps.add(model.spike);
+    }
+    return {min,max,positions:steps.size,spikes:HH.S.spikes.length};
+  }));
+  assert(traces[0].spikes===0 && traces[0].positions===1);
+  assert(traces[1].spikes>=2 && traces[1].max>0 && traces[1].positions===8);
+  assert(traces[2].spikes===0 && traces[2].max<0 && traces[2].positions===1);
+  assert(traces[2].max-traces[2].min>traces[0].max-traces[0].min);
+  assert(await page.evaluate(()=>{
+    $("select").selectedIndex = 1;
+    change();
+    const w = node.width, h = node.height;
+    window.__exportDpr = 2;
+    node.__fit();
+    model.draw();
+    const ok = node.width===2*w && node.height===2*h &&
+      node.getContext("2d").getImageData(0,0,node.width,node.height).data.some(x=>x);
+    delete window.__exportDpr;
+    node.__fit();
+    return ok;
+  }));
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){
@@ -89,7 +121,13 @@ export async function checkBrain(browser,base,dir,timed){
   await page.evaluate(()=>node.style.transform="");
   await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
-  await page.reload();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(base+"/brain/index.html");
+  await page.locator("canvas").scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>visible && !dirty);
+  const time = await page.evaluate(()=>HH.S.t);
+  await page.waitForTimeout(150);
+  assert(await page.evaluate(t=>paused && HH.S.t===t,time));
   assert(await page.evaluate(n=>model.low && model.faceCount>0 && model.faceCount<n && document.documentElement.scrollWidth<=innerWidth,full));
   assert.deepEqual(errors,[]);
 }

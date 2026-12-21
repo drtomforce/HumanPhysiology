@@ -59,6 +59,26 @@ export async function checkEyes(browser,base,dir,timed){
   assert.equal(await page.evaluate(()=>V.torch),"L");
   await page.click("#reset");
   assert.deepEqual(await page.evaluate(()=>[cam.yaw,cam.pitch]),[0,0]);
+  await page.click("#swing");
+  const diameter = await page.evaluate(()=>Sim.S.pu.L);
+  await page.waitForFunction(()=>V.torch==="R" && !dirty);
+  assert(await page.evaluate(d=>Sim.S.pu.L<d && Sim.S.pu.L===Sim.S.pu.R &&
+    model.left.radius===model.right.radius && PW.torch.R.getAttribute("opacity")==="1",diameter));
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.waitForFunction(()=>!swinging && document.querySelector("#swing").disabled);
+  await page.click('#torchChoice button[value="L"]');
+  assert.equal(await page.evaluate(()=>Sim.S.pu.R),diameter);
+  assert(await page.evaluate(()=>{
+    const w = node.width, h = node.height;
+    window.__exportDpr = 2;
+    node.__fit();
+    model.draw();
+    const ok = node.width===2*w && node.height===2*h &&
+      [model.left,model.right].every(m=>node.getContext("2d").getImageData(2*m.sp[0],2*m.sp[1],1,1).data[3]>0);
+    delete window.__exportDpr;
+    node.__fit();
+    return ok;
+  }));
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){
@@ -96,6 +116,9 @@ export async function checkEyes(browser,base,dir,timed){
   await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
   await page.reload();
+  await canvas.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>visible && !dirty);
+  await page.screenshot({path:join(dir,"eyes-phone.png"),fullPage:true});
   assert(await page.evaluate(n=>model.low && model.faceCount>0 && model.faceCount<n && document.documentElement.scrollWidth<=innerWidth,full));
   assert.deepEqual(errors,[]);
 }

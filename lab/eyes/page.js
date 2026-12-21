@@ -36,7 +36,27 @@ function change(){
 }
 $("select").onchange = e=>{P.lesion=e.target.value; change()};
 for(const button of document.querySelectorAll("#torchChoice button"))
-  button.onclick = ()=>{V.torch=button.value; change()};
+  button.onclick = ()=>{setSwing(false); V.torch=button.value; change()};
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let swinging = false, swingT = 0, svgVisible = false;
+function setSwing(on){
+  swinging = on && !motion.matches;
+  swingT = 0;
+  $("#swing").setAttribute("aria-pressed",swinging);
+  if(swinging && V.torch==="off"){
+    V.torch = "L";
+    change();
+  }
+}
+function syncMotion(){
+  if(motion.matches) setSwing(false);
+  $("#swing").disabled = motion.matches;
+  $("#swing").textContent = motion.matches?"Reduced motion · use torch buttons":"Swing the torch";
+}
+motion.onchange = syncMotion;
+syncMotion();
+$("#swing").onclick = ()=>setSwing(!swinging);
+new IntersectionObserver(([entry])=>svgVisible=entry.isIntersecting).observe(svg);
 change();
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; dirty=true}).observe(node);
 new ResizeObserver(()=>dirty=true).observe(node);
@@ -69,7 +89,18 @@ for(const [i,eye] of svg.querySelectorAll(".pw-eye").entries()){
   eye.style.cursor = "pointer";
   eye.onclick = ()=>$('#torchChoice button[value="'+(i?"R":"L")+'"]').click();
 }
-function frame(){
+let last = performance.now();
+function frame(now){
+  const real = clamp((now-last)/1000,0,.05);
+  last = now;
+  if(swinging && (visible || svgVisible)){
+    swingT += real;
+    if(swingT>2.5){
+      swingT = 0;
+      V.torch = V.torch==="L"?"R":"L";
+      change();
+    }
+  }
   if(visible && dirty){
     model.draw();
     dirty = false;

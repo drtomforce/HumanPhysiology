@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travelling wave · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+:root{--bm:var(--accent);--env:var(--vessel);--warn:var(--nerve)}
+nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+output{font-weight:600}
+</style>
+<header><h1>Travelling wave</h1><a href="../index.html">3D physiology lab</a></header>
+<p>Follow a wave along the uncoiled basilar membrane. Compare two pitches at the same sound level of 60 dB SPL.</p>
+<nav aria-label="Tone"><button value="500">500 Hz</button><button value="4000">4,000 Hz</button>
+<button id="play">Pause</button><output></output></nav>
+<main><section><h2>Page chart</h2>
+        <canvas class="trace" id="waveChart" data-export-name="Travelling wave" height="320" aria-label="The basilar membrane uncoiled from the base by the oval window to the apex, 35 millimetres long, with the place–pitch map under it: the moving wave for the chosen tone builds up as it travels and peaks at the tone’s own place, and below it the size of the vibration in decibels along the membrane against the inner hair cell threshold, with the healthy ear dashed"></canvas>
+</section><section><h2>3D basilar membrane</h2>
+<canvas height="320" id="membrane" role="img" tabindex="0" data-export-name="Basilar membrane" aria-label="Basilar membrane with the base on the left. Use arrow keys to rotate."></canvas>
+<div>Drag or use arrow keys to rotate. <button id="reset">Reset view</button></div>
+<div><label for="place">Inspect position</label><input id="place" type="range" min="0" max="140" value="70"><button id="clear">Clear</button></div>
+<p id="reading" aria-live="polite">Tap the membrane or move the slider to inspect a position.</p>
+</section></main>
+<p>The red marker shows where vibration is strongest. Motion is slowed and exaggerated. Higher tones peak closer to the base.</p>
+<script src="../shared/r3d.js"></script><script src="reference.js"></script>
+<script src="model.js"></script><script src="page.js"></script>
+</html>

@@ -5,7 +5,9 @@ export function timingScope(organs, requested, paths) {
     if (!organs.includes(name)) throw Error("Unknown organ: " + name);
   }
   if (!requested.length || paths.some(p => p.startsWith("lab/shared/"))) return organs;
-  return organs.filter(name => requested.includes(name) || paths.includes("lab/"+name+"/model.js"));
+  return organs.filter(name => requested.includes(name) ||
+    paths.includes("lab/"+name+"/model.js") || paths.includes("lab/"+name+"/closeup.js") ||
+    (["brain","kidneys"].includes(name) && paths.includes("lab/whole.js")));
 }
 
 // Include committed branch changes, staged and unstaged edits and new files.

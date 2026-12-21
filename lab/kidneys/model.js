@@ -1,107 +1,112 @@
-function createNephron(node, segments) {
-  const canvas = R3D.makeCanvas(node), {ctx} = canvas;
-  const cam = {yaw:0, pitch:0}, center = {c:[225,0,0], r:226};
-  const scene = R3D.scene(cam, p=>p, 1600);
-  const low = matchMedia("(max-width: 700px)").matches;
-  const path = new Float32Array((segments.at(-1).s1+1)*3);
-  const projected = new Float32Array(path.length/3*2), camera = new Float32Array(path.length);
-  function tube(id, points, radius, color) {
-    const m = scene.tube(id,[0,0,0],points,radius,R3D.rgb(color),1,low?5:8);
-    m.rings.forEach(({c,e},i)=>{
-      for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+radius*e[j];
-    });
-    m.sign.fill(1);
-  }
-  for(const seg of segments) {
-    const points = [], last = seg.pts.length-1;
-    seg.pts.forEach(([x,y],i)=>{
-      const depth = seg.id==="pct" || seg.id==="dct" ? 22*Math.sin(4*Math.PI*i/last) : 0;
-      const p = [x,220-y,depth];
-      path.set(p,3*(seg.s0+i));
-      // Long straight limbs need only their endpoints. Keep the hairpin smooth.
-      const straight = seg.id==="atl" || seg.id==="cd" ||
-        (seg.id==="tdl" && y<394) || (seg.id==="tal" && y>114);
-      if(!i || i===last || (!straight && i%(low?5:3)===0)) points.push(p);
-    });
-    tube(seg.id,points,["pct","tal","cd"].includes(seg.id)?7:5,"#358c85");
-  }
-  const red = "#c2414b", blue = "#536cc4", amber = "#c68a19";
-  tube("afferent",[[40,214,0],[90,194,0],[128,176,0],[117,161,7]],4,red);
-  tube("efferent",[[117,161,7],[134,180,0],[156,196,-8],[168,196,-12],[174,186,-15],[174,160,-15]],3,red);
-  tube("vasa",[[174,160,-15],[174,-180,-15],[176,-186,-15],[180,-188,-15]],2.5,red);
-  tube("vasa",[[180,-188,-15],[184,-186,-15],[186,-180,-15],[186,80,-15]],2.5,blue);
-  tube("ptc",[[70,92,-20],[134,86,-20],[174,85,-15],[216,86,-20],[262,80,-20]],1.6,red);
-  tube("ptc",[[150,150,-15],[174,154,-15],[210,152,-15],[240,156,-15]],1.6,red);
-  tube("jga",[[104,194,5],[110,190,5],[117,185,5]],4,amber);
-  tube("macula",[[156,166,7],[172,171,7],[186,170,7]],3,amber);
-  function loop(id,x,y,z,r,thickness,color,n){
-    const points = [];
-    for(let i=0;i<=n;i++){
-      const a = i*2*Math.PI/n;
-      points.push([x+r*Math.cos(a),220-y+r*Math.sin(a),z+3*Math.sin(2*a)]);
+function createKidney(node){
+  const cam={yaw:-9,pitch:9};
+  const base=anatomyCanvas(node,cam,{c:[44,-4,0],r:274});
+  const {scene,ctx,low,tube,oval}=base;
+  const parts={
+    cortex:["Cortex","The outer layer contains the glomeruli where filtration begins."],
+    pyramid:["Pyramids","Collecting ducts carry urine toward the tips of the medullary pyramids."],
+    pelvis:["Renal pelvis","The calyces drain into the renal pelvis, which funnels urine into the ureter."],
+    ureter:["Ureter","Urine leaves the kidney through the ureter."],
+    renalArtery:["Renal artery","Blood enters the kidney through the renal artery."],
+    renalVein:["Renal vein","Blood returns from the kidney through the renal vein."],
+    adrenal:["Adrenal gland","The adrenal gland sits above the kidney."]
+  };
+  let section=false, time=0, flows=[], geometry;
+  // Radial rings share the page's hilar indentation. The front cap can be
+  // replaced by a flat cortical section without altering the posterior wall.
+  function shell(s,side){
+    const n=low?32:56, bands=side===0?2:low?8:14, faces=[];
+    for(let j=0;j<bands;j++) for(let i=0;i<n;i++){
+      const a=j*n+i,b=j*n+(i+1)%n;
+      faces.push([a,a+n,b+n,b]);
     }
-    tube(id,points,thickness,color);
-  }
-  loop("bowman",112,70,0,30,3,"#358c85",low?18:32);
-  for(const [x,y,z] of [[104,62,4],[118,60,7],[124,74,3],[110,82,6],[98,76,2],[112,70,11]])
-    loop("glomerulus",x,y,z,8,2.1,red,low?8:12);
-  let selected = "", dots = [];
-  function focusPart(id) { selected = id; }
-  // Advance the page simulation once for both views, including after a state reset.
-  function step(dt,real) {
-    if(dt>0) animateNephron(dt);
-    dots = neph.dots;
-  }
-  const dark = matchMedia("(prefers-color-scheme: dark)");
-  const artery = R3D.rgb("#c2414b"), coral = R3D.rgb("#f06c72");
-  const aqua = R3D.rgb("#64c7b9");
-  const vein = R3D.rgb(blue), periwinkle = R3D.rgb("#91a4ff");
-  const marker = R3D.rgb(amber), highlight = R3D.rgb("#edb334");
-  function material(m){
-    if(m.part===selected) return highlight;
-    if(!dark.matches || m.col===marker) return m.col;
-    return m.col===artery ? coral : m.col===vein ? periwinkle : aqua;
-  }
-  function pick(x,y){ return scene.topFace(x,y)?.part || ""; }
-  // Only the filtrate moves between camera or selection changes.
-  const layer = document.createElement("canvas"), surface = layer.getContext("2d");
-  let night, yaw, pitch, part, scale, width, height;
-  function draw() {
-    const {w,h} = canvas;
-    ctx.clearRect(0,0,w,h);
-    if(night!==dark.matches || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
-       width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
-      night = dark.matches;
-      yaw = cam.yaw;
-      pitch = cam.pitch;
-      part = selected;
-      width = w;
-      height = h;
-      layer.width = node.width;
-      layer.height = node.height;
-      surface.setTransform(ctx.getTransform());
-      scale = scene.begin(w,h,center);
-      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-      scene.paint(surface,scene.faces(material,null,selected,null,surface),null,null,selected);
-      scene.xform(path,camera,projected,path.length/3,false);
+    const m=scene.mesh("shell","cortex",(bands+1)*n,faces);
+    m.col=R3D.rgb(side?"#b55b50":"#d88b74");
+    m.sign.fill(side||1);
+    for(let j=0;j<=bands;j++) for(let i=0;i<n;i++){
+      const t=j/bands*Math.PI/2, phi=i*2*Math.PI/n;
+      const radial=Math.sin(t);
+      const [x,y]=edge(phi,radial,s);
+      // Deepen the hilum at the medial rim, leaving a smooth convex back.
+      const notch=Math.exp(-((wrapA(phi)/.47)**2));
+      const k=3*(j*n+i);
+      m.hp[k]=x-KG.cx+39.6*s*radial*Math.exp(-((wrapA(phi)/.42)**2))-62*s*radial**3*notch;
+      m.hp[k+1]=KG.cy-y;
+      m.hp[k+2]=side*94*s*Math.cos(t)*(1-.38*notch*radial**3);
     }
-    ctx.drawImage(layer,0,0,w,h);
-    ctx.strokeStyle = "#143e46";
-    ctx.lineWidth = 1;
-    for(const d of dots) {
-      if(!d.c) continue;
-      const k = 2*Math.min(Math.floor(d.s),projected.length/2-2);
-      const t = d.s%1;
-      const x = projected[k]+t*(projected[k+2]-projected[k]);
-      const y = projected[k+1]+t*(projected[k+3]-projected[k+1]);
-      ctx.beginPath();
-      ctx.arc(x,y,2.4*scale,0,Math.PI*2);
-      ctx.fillStyle = d.c;
-      ctx.globalAlpha = d.fade>0 ? d.fade/.4 : 1;
-      ctx.fill();
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
   }
-  return {node,cam,pick,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+  function stream(mesh,blood){
+    const xyz=new Float32Array(mesh.pts.flat());
+    flows.push({xyz,blood,cp:new Float32Array(xyz.length),sp:new Float32Array(mesh.pts.length*2)});
+  }
+  function rebuild(){
+    const {s,kb}=kidneyGeom();
+    geometry=P();
+    scene.meshes.length=0;
+    flows=[];
+    shell(s,-1);
+    shell(s,section?0:1);
+    const gland=oval("adrenal",[5,224*s,0],[56,22,32],"#e0a13f");
+    for(let i=0;i<gland.n;i++) gland.hp[3*i+1]-=.005*gland.hp[3*i]**2;
+    const gold="#edc177", pelvis=[88*s,-4,12];
+    if(section){
+      oval("pelvis",[56*s,0,3],[35*s,101*s,10],"#ebbf93");
+      for(let i=0;i<NPYR;i++){
+        const a=phiOf(i), [x,y]=edge(a,kb,s);
+        const outer=[x-KG.cx,KG.cy-y,6];
+        const tip=[lerp(outer[0],74*s,.58),outer[1]*.42,10];
+        tube("pyramid",[outer,tip],25*s,"#963e40",4,t=>1-.84*t);
+        const branch=[52*s,(1-groupOf(i))*76*s,16];
+        tube("pelvis",[tip,branch,pelvis],6,"#f1d29a",3,t=>1.5-.65*Math.sin(Math.PI*t));
+      }
+      oval("pelvis",pelvis,[26,28,15],gold);
+    }
+    const a=80*s;
+    stream(tube("renalArtery",[[238,57,0],[172,55,0],[126,36,-5],[a,23,-7]],10,"#ce3946",6),true);
+    stream(tube("renalVein",[[a,3,14],[133,0,17],[178,8,18],[238,12,16]],13,"#5063ac",6),true);
+    stream(tube("ureter",[pelvis,[123*s,-42,14],[151*s,-95,8],[148*s,-180,0],[160*s,-250,0]],8,gold,5,t=>1+1.6*Math.exp(-t*12)),false);
+    base.invalidate();
+  }
+  function view(id){
+    section=id==="section";
+    cam.yaw=section?-7:-9;
+    cam.pitch=section?4:9;
+    for(const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed",b.dataset.view===id);
+    rebuild();
+  }
+  function focusPart(id){
+    if((id==="pyramid"||id==="pelvis")&&!section) view("section");
+    base.focusPart(id);
+  }
+  function step(dt,real){
+    if(geometry!==P()) rebuild();
+    time+=dt;
+  }
+  function draw(){
+    const scale=base.paint();
+    for(const f of flows){
+      const n=f.xyz.length/3;
+      scene.xform(f.xyz,f.cp,f.sp,n,false);
+      const speed=f.blood?Kid.stat().RBF/1065:Math.pow(Kid.K.D.V,.25)*.21;
+      ctx.fillStyle=f.blood?"#fff4dc":"#a76707";
+      for(let j=0;j<4;j++){
+        const u=(time*speed+j/4)%1*(n-1), i=Math.floor(u), k=2*i;
+        const x=lerp(f.sp[k],f.sp[k+2],u-i), y=lerp(f.sp[k+1],f.sp[k+3],u-i);
+        const top=scene.topFace(x,y);
+        if(!top||top.part==="cortex") continue;
+        ctx.beginPath();
+        ctx.arc(x,y,4.2*scale,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+  }
+  return {node,cam,low,parts,view,step,draw,focusPart,pick:base.pick,
+    hint:"Choose a structure to see its role. Selecting a pyramid or the pelvis opens the section.",
+    get faceCount(){return base.faces()}};
 }
+const kidney=createKidney($("canvas"));
+mount(kidney,kFig,key=>{
+  const d=Kid.K.D=states[key];
+  buildKidney();
+  $("output").textContent="GFR "+d.G.toFixed(1)+" mL/min · Blood flow "+Math.round(d.RBF)+" mL/min";
+},animateKidney);

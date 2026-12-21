@@ -1,33 +1,30 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One nephron · 3D physiology lab</title>
-<link rel="stylesheet" href="../shared/style.css">
+<title>The kidney · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
 <style>
-svg{width:100%;display:block;--art:var(--vessel);--s4:var(--nerve);--tubule:var(--surface);--tubule-line:var(--accent);--interstit:var(--surface)}
-svg text{font:12px var(--sans);fill:var(--ink)}
-.k-band{font-weight:bold}.k-hit{fill:none;stroke:transparent;stroke-width:16}
-.k-lead{stroke:var(--muted)}.k-num{font-size:11px}
-nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
-output{font-weight:600}
-svg [data-part],svg [data-for]{cursor:pointer}
-svg .selected :is(path:not(.k-hit),circle),svg :is(path,circle).selected{stroke:var(--sel);stroke-width:4}
-svg text.selected{font-weight:bold;text-decoration:underline}
-#parts{margin-top:1rem}#parts button{border-radius:8px}
+:root{
+  --cortex:#cf7a6c; --cortex-line:#9c4a40; --medulla:#a9493f; --medulla-2:#94403a; --papilla:#c86a5c;
+  --sinus:#f2e2b2; --sinus-line:#d8c184; --calyx:#f6ecd2; --calyx-line:#b99f6a; --urine:#e2c24a;
+  --adrenal:#e3b44e; --adrenal-line:#b48729; --capsule:#7a332c;
+  --art:#d43c45; --vein:#5462b6; --tubule:#f3e8d6; --tubule-line:#a58e6e; --interstit:#f6efe6;
+}
+.k-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.k-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.k-hit{ fill:none; stroke:transparent; stroke-width:16; stroke-linecap:round; stroke-linejoin:round; }
 </style>
-<header><h1>One nephron</h1><a href="../index.html">3D physiology lab</a></header>
-<nav aria-label="Filtration">
-<select aria-label="Filtration state"><option>Reference</option><option>Reduced filtration</option></select>
-<button id="pause">Pause</button><output></output>
-</nav>
-<main><section><h2>Page diagram</h2>
-        <svg id="nephronFig" data-export-name="Nephron" viewBox="0 0 560 440" role="img" aria-label="One nephron running from the cortex deep into the medulla, with filtrate flowing along it and changing concentration"></svg>
-</section><section><h2>3D nephron</h2>
-<canvas height="440" tabindex="0" role="img" aria-label="Nephron and filtrate path. Rotate with arrow keys." data-export-name="Nephron 3D"></canvas>
-<p>Drag or use the arrow keys to rotate. <button id="reset">Front view</button></p>
-</section></main>
-<nav id="parts" aria-label="Nephron structures"></nav>
-<p>Follow the dots from Bowman’s capsule through the tubule. Dot colour indicates concentration. The diagram shows the surrounding tissue concentration in mOsm/kg.</p>
-<script src="../shared/r3d.js"></script><script src="reference.js"></script>
-<script src="model.js"></script><script src="page.js"></script>
-</html>
+<header><a href="../index.html">← 3D physiology lab</a><a href="closeup.html">Explore one nephron →</a></header>
+<h1>The kidney</h1>
+<p>Follow blood into the kidney and urine out through the ureter. Open the section to see the collecting system.</p>
+<nav aria-label="Simulation"><select aria-label="State"><option value="normal">Reference</option><option value="reduced">Reduced filtration</option></select><button id="play">Pause</button><output></output></nav>
+<main><section><h2>3D model</h2>
+<canvas height="440" data-export-name="The kidney in 3D" role="img" aria-label="The kidney. Rotate with arrow keys or drag." tabindex="0"></canvas>
+<div><button data-view="whole" aria-pressed="true">Whole</button><button data-view="section" aria-pressed="false">Section</button><button id="home">Reset view</button></div>
+<p>Drag or use the arrow keys to rotate. Select a structure to highlight it.</p></section>
+<section><h2>Page diagram</h2>
+<svg id="kidneyFig" data-export-name="The kidney in section" viewBox="0 0 560 540" role="img" aria-label="The left kidney cut in half from top to bottom, with urine flowing from the pyramids into the pelvis and ureter"></svg>
+<p>The page shows the left kidney in section. White dots trace blood. Gold dots trace urine.</p></section></main>
+<nav id="parts" aria-label="Structures"></nav><p id="caption" aria-live="polite"></p>
+<script src="../shared/r3d.js"></script><script src="../whole.js"></script>
+<script src="anatomy.js"></script><script src="model.js"></script></html>

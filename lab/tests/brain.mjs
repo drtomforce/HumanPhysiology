@@ -1,12 +1,14 @@
+import {checkWhole} from './whole.mjs';
 import assert from "node:assert/strict";
 import {stat} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkBrain(browser,base,dir,timed){
+  await checkWhole(browser,base,dir,'brain',timed);
   const page = await browser.newPage({viewport:{width:1240,height:850}});
   const errors = [];
   page.on("pageerror",e=>errors.push(e.stack));
-  await page.goto(base+"/brain/index.html?fixed");
+  await page.goto(base+"/brain/closeup.html?fixed");
   assert.deepEqual(errors,[]);
   await page.waitForFunction(()=>visible && svgVisible && !dirty);
   const full = await page.evaluate(()=>{
@@ -14,8 +16,8 @@ export async function checkBrain(browser,base,dir,timed){
       throw Error("Neuron API");
     return model.faceCount;
   });
-  const bytes = (await stat(new URL("../brain/model.js",import.meta.url))).size;
-  console.log("Brain faces",full,"bytes",bytes);
+  const bytes = (await stat(new URL("../brain/closeup.js",import.meta.url))).size;
+  console.log("Neuron faces",full,"bytes",bytes);
   assert(full>0 && full<=5000 && bytes<=60000);
   for(const index of [0,1,2]){
     await page.selectOption("select",{index});
@@ -101,7 +103,7 @@ export async function checkBrain(browser,base,dir,timed){
         return run(80);
       });
       assert(ms <= (rate===1?4:12), rate+"x took "+ms+" ms/frame");
-      console.log("Brain",rate+"x",ms.toFixed(2),"ms/frame");
+      console.log("Neuron",rate+"x",ms.toFixed(2),"ms/frame");
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
@@ -122,7 +124,7 @@ export async function checkBrain(browser,base,dir,timed){
   await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto(base+"/brain/index.html");
+  await page.goto(base+"/brain/closeup.html");
   await page.locator("canvas").scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>visible && !dirty);
   const time = await page.evaluate(()=>HH.S.t);

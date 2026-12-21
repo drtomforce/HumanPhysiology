@@ -48,7 +48,22 @@ function createEyes(node){
       }
     }
   }
-  function material(m,i){return i<n?ink:i<2*n?iris:white}
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const slate = R3D.rgb("#56595f"), sky = R3D.rgb("#88b6d6");
+  const fibres = R3D.rgb("#719ab0"), pale = R3D.rgb("#98c6dc");
+  function material(m,i){
+    if(i<n) return ink;
+    if(i>=2*n) return dark.matches?slate:white;
+    return dark.matches ? (i%3?sky:pale) : (i%3?iris:fibres);
+  }
+  function irisEdge(m){
+    ctx.beginPath();
+    for(let i=2*n;i<3*n;i++) ctx.lineTo(m.sp[i*2],m.sp[i*2+1]);
+    ctx.closePath();
+    ctx.strokeStyle = dark.matches?"#344457":"#395364";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
   const style = getComputedStyle(node);
   function draw(){
     const {w,h} = canvas;
@@ -60,6 +75,7 @@ function createEyes(node){
     ctx.textAlign = "center";
     ctx.font = "14px system-ui";
     for(const m of scene.meshes){
+      irisEdge(m);
       const x = m.sp[0], y = h/2;
       if(V.torch===m.part){
         ctx.beginPath();

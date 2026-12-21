@@ -1194,6 +1194,22 @@ html.rm *{ transition:none !important; animation:none !important; }
   --s1:#3987e5; --s2:#d95926; --s3:#199e70;
   --paper:#201a18; --paper-line:#3a2b29; --paper-bold:#57403c;
 }
+#lungViews[hidden], #lungCanvas[hidden], #anatomyFig[hidden]{ display:none !important; }
+#lungDisplay{ justify-content:space-between; align-items:center; }
+#lungDisplay h3{ margin:0 auto 0 0; }
+#lungReading{ font-variant-numeric:tabular-nums; }
+#anatomyFig [data-structure]{ cursor:pointer; pointer-events:visiblePainted; }
+#anatomyFig [data-structure]:hover{ filter:brightness(1.12) saturate(1.15); }
+#anatomyFig .pinned{ filter:drop-shadow(0 0 3px var(--sel)) drop-shadow(0 0 2px var(--sel)); }
+#anatomyFig.hide-air .l-tree, #anatomyFig.opaque .l-label:is(.l-tree,.l-vessels):not([data-structure=trachea],[data-structure=carina]){ display:none; }
+#anatomyFig.opaque g:is(.l-tree,.l-airdots,.l-vessels){ clip-path:url(#outsideLungs); }
+#lungExperiment{ margin:0 0 14px; }
+#lungExperiment summary{ cursor:pointer; font-size:14px; font-weight:500; }
+#lungExperiment .sliders{ margin:14px 0; grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr)); gap:14px 24px; }
+#lungExperiment .sl{ min-width:0; }
+#lungExperiment .btn-row{ flex-wrap:wrap; }
+@media(max-width:600px){ #anatomy #anatomyFig .l-label{ font-size:18px; } }
+#anatomyFig .l-label{ font-size:14px; paint-order:stroke; stroke:var(--surface); stroke-width:3px; }
 #lungCanvas{ touch-action:none; cursor:grab; }
 #lungCanvas:active{ cursor:grabbing; }
 #lungCanvas{ --myo:var(--muscle); }
@@ -1313,9 +1329,14 @@ canvas.trace{ display:block; width:100%; }
       <h2 data-title></h2>
       <p class="prose" data-text="sections.anatomy.intro"></p>
     </div>
+    <div class="cond-row" data-conditions><span>The lungs are</span></div>
     <div class="sec-grid">
       <div class="panel fig">
-        <h3>Lungs in 3D</h3>
+        <div class="fig-tools" id="lungDisplay" role="group" aria-label="Lung view">
+          <h3>Airways and lungs</h3>
+          <button type="button" class="chip" data-dimension="2" aria-controls="anatomyFig" aria-pressed="false">2D</button>
+          <button type="button" class="chip" data-dimension="3" aria-controls="lungCanvas" aria-pressed="true">3D</button>
+        </div>
         <div class="fig-tools" id="lungViews">
           <button type="button" class="chip" data-angle="0">Front</button>
           <button type="button" class="chip" data-angle="-90">Left</button>
@@ -1332,12 +1353,23 @@ canvas.trace{ display:block; width:100%; }
           <button type="button" class="chip" data-layer="labels">Labels</button>
         </div>
         <canvas class="trace" id="lungCanvas" height="560" tabindex="0" role="img" aria-label="Breathing lungs, airways, heart, pulmonary vessels, ribs and diaphragm" aria-describedby="lungHelp" data-export-name="Lungs in 3D"></canvas>
-        <p class="prose small" id="lungHelp">Drag or use the arrow keys to rotate. Hover for details or tap a structure to select it. Blue dots move in and grey dots move out. Turn off See through to examine the surface.</p>
+        <svg id="anatomyFig" hidden inert tabindex="0" data-export-name="Lungs in 2D" viewBox="-25 0 610 585" aria-label="Breathing lungs seen from the front" aria-describedby="lungHelp"></svg>
+        <p class="prose small" id="lungReading"></p>
+        <p class="prose small" id="lungHelp"><span id="lungGesture">Drag or use the arrow keys to rotate.</span> Select a structure for details. Blue dots show air moving in and grey dots show air moving out. Airway widths are schematic.</p>
         <div id="lungInfo" class="prose small" aria-live="polite" hidden></div>
+        <details id="lungExperiment">
+          <summary>Adjust breathing and compare with healthy lungs</summary>
+          <div class="sliders" id="lungInputs"></div>
+          <div class="btn-row">
+            <button type="button" class="chip" id="lungCO2" aria-pressed="false">Breathe 5% CO₂</button>
+            <button type="button" class="chip" id="lungTest">Run spirometry</button>
+            <button type="button" class="chip" id="lungCompare" aria-pressed="false">Healthy comparison</button>
+          </div>
+          <p class="prose small" id="lungGas"></p>
+          <p class="prose small" id="lungBaseline" hidden></p>
+          <p class="prose small">The sliders change ordinary breathing. The forced breath uses the selected condition’s spirometry curve.</p>
+        </details>
         <details id="lungParts"><summary>Explore all 17 structures</summary><div class="fig-tools"></div></details>
-        <h3>Airways and surrounding structures</h3>
-        <div class="fig-tools" data-tools></div>
-        <svg id="anatomyFig" data-export-name="Airways and lungs" viewBox="0 0 560 560" role="img" aria-label="The airways and lungs seen from the front, breathing"></svg>
         <div class="two">
           <figure><svg id="acinusFig" data-export-name="Alveoli close-up" viewBox="0 0 260 190" role="img" aria-label="Close-up of the end of an airway and its alveoli"></svg><figcaption>Zoom in: where air meets blood (about 0.3 mm across)</figcaption></figure>
           <figure><svg id="airwayFig" data-export-name="Wall of a bronchus" viewBox="0 0 260 190" role="img" aria-label="Cross-section through the wall of a bronchus"></svg><figcaption>Zoom in: a slice through a bronchus</figcaption></figure>
@@ -5093,13 +5125,17 @@ function scene(cam, localToWorld, DC = 7) {
 return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();
 const lungPartIds=["trachea", "carina", "mainBronchi", "bronchi", "bronchioles", "rul", "rml", "rll", "lul", "lll", "fissures", "pleura", "diaphragm", "ribs", "pulmonaryArteries", "pulmonaryVeins", "heart"];
+// The two projections use the same live breath, including forced manoeuvres.
+// Limit diagram travel without clipping measured volumes or flows.
+const lungExcursion=()=>clamp(Lung.S.V,-1,1.25);
+const airwayScale=()=>clamp(Math.pow(2/(Lung.cond().R*Lung.S.user.R),.45),.35,1.35);
 function lungModel(node,Lung) {
   const cv=R3D.makeCanvas(node), ctx=cv.ctx;
   const cam={yaw:0,pitch:0,air:true,vessels:true,ribs:true,labels:true,glass:true,spin:false};
   const scene=R3D.scene(cam,p=>p);
   const centre={c:[0,0,0],r:1.78};
   const low=matchMedia("(max-width: 640px)").matches;
-  const n=low ? 16 : 22, bands=low ? 4 : 5;
+  const n=low ? 16 : 20, bands=4;
   let hover="", selected="", scale=1, length=1;
   // Rings follow the oblique fissure down towards the front. On the right
   // the horizontal fissure meets it posteriorly, ending the middle lobe.
@@ -5146,7 +5182,7 @@ function lungModel(node,Lung) {
   const palette={}, colors={};
   function recolor() {
     const css=getComputedStyle(node);
-    for(const key of ["lung","lung-2","lung-line","airway","airway-line","air","air-used","sel","ink","surface","muted","diaphragm","rib-line","pleura","blood-co2","blood-o2","myo"]) {
+    for(const key of ["lung","lung-2","lung-line","airway","airway-line","air","air-used","sel","ink","surface","muted","diaphragm","rib-line","pleura","blood-co2","blood-o2","myo","consol","clot"]) {
       palette[key]=css.getPropertyValue("--"+key).trim();
       colors[key]=R3D.rgb(palette[key]);
     }
@@ -5162,17 +5198,17 @@ function lungModel(node,Lung) {
     m.dirs.forEach((v,i)=>m.rest.set(R3D.v3.add(c,v),3*i));
     return m;
   }
-  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?7:10,low?10:14);
+  const heart=sphere("heart","myo",[.1,-.59,.23],[.33,.43,.32],low?6:7,low?9:11);
   for(let i=0;i<heart.n;i++){
     const y=heart.rest[3*i+1]+.58;
     heart.rest[3*i]=.1+(heart.rest[3*i]-.1)*(1+.52*y)-.42*y;
   }
   // Posterior left atrial contour receives two veins from each lung.
-  sphere("heart","myo",[.035,-.37,-.012],[.237,.176,.164],low?4:6,low?8:10);
+  sphere("heart","myo",[.035,-.37,-.012],[.237,.176,.164],low?4:5,low?7:8);
 
   // One continuous oval sheet with a shallow central saddle. Both surfaces
   // follow the same profile so the underside stays joined as the domes flatten.
-  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?8:10,low?16:24);
+  const diaphragm=sphere("diaphragm","diaphragm",[0,0,0],[1,1,1],low?5:7,low?14:18);
   const relief=new Float32Array(diaphragm.n);
   for(let i=0;i<diaphragm.n;i++) {
     const [x,y,z]=diaphragm.dirs[i];
@@ -5185,7 +5221,7 @@ function lungModel(node,Lung) {
   const fork=[0,.41,-.04];
   function pipe(id,color,r,points,anchored=false) {
     const airway=color==="airway";
-    const m=scene.tube(id,[0,0,0],points,r,color,1,low?5:6,
+    const m=scene.tube(id,[0,0,0],points,r,color,1,r<.045 ? 4 : low || r<.06 ? 5:6,
       {caps:false,rf:t=>1-.18*t});
     m.color=color;
     // Anchor each cardiac ostium while the distal tree follows its lung.
@@ -5248,7 +5284,7 @@ function lungModel(node,Lung) {
     }
     // Curved ribs sampled from posterior to anterior, split for occlusion.
     for(let row=0;row<7;row++) {
-      const k=low?8:12, points=[];
+      const k=low?8:10, points=[];
       for(let i=0;i<=k;i++) {
         const a=-1.42+2.74*i/k, span=.84+.078*row;
         points.push(s*(.055+span*Math.cos(a)),.86-.244*row-.33*i/k,
@@ -5259,26 +5295,33 @@ function lungModel(node,Lung) {
       ribs.push(rib);
     }
   }
+  const clot=sphere("pulmonaryArteries","clot",[-.71,-.414,-.303],[.054,.054,.054],4,6);
+  clot.layer="vessels";
   const count=scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
   for(const m of scene.meshes) m.drawItems.forEach((item,i)=>{
     item.id=m.part || m.parts[i];
+    if(m.kind==="lung"){
+      const k=item.f[0]*3;
+      item.consolidated=item.id==="rll" && m.rest[k]<-.76 && m.rest[k+1]<-.55;
+      item.bulla=(item.id==="rul" || item.id==="lul") && i%13===3;
+    }
     item.seam=m.kind==="lung" && m.ao[i]===.87;
   });
   const all=scene.meshes.slice();
+  let excursion=0, calibre=1;
   function step(dt,real) {
+    excursion=lungExcursion();
+    calibre=airwayScale();
     const base=Math.cbrt(Lung.cond().tlc/6);
-    // Bound the diagram during forced spirometry without changing measured flow.
-    const excursion=clamp(Lung.S.V,-1,1.25);
     length=base*(1+.055*excursion);
     scale=base*(1+.02*excursion);
     if(cam.spin && !hover) cam.yaw=(cam.yaw+real*16)%360;
   }
   function project(m) {
     const p=m.hp, r=m.rest;
-    const excursion=clamp(Lung.S.V,-1,1.25);
-    const narrow=Lung.S.cond==="asthma" && (m.part==="bronchi" || m.part==="bronchioles");
+    const narrow=(m.part==="bronchi" || m.part==="bronchioles");
     if(m.rings) {
-      const radius=m.r*(narrow ? .55:1);
+      const radius=m.r*(narrow ? calibre:1);
       for(let i=0;i<m.n;i++) {
         const q=m.rings[i];
         for(let j=0;j<3;j++) p[3*i+j]=q.c[j]+q.e[j]*radius*q.s;
@@ -5297,6 +5340,7 @@ function lungModel(node,Lung) {
       p[i]*=scale;
       p[i+2]*=scale;
       if(m===diaphragm) {
+        if(Lung.S.cond==="copd") p[i+1]-=.55*relief[i/3];
         p[i+1]-=.028*excursion+relief[i/3]*.56*excursion;
       } else if(m.segments) p[i+1]+=.08*excursion;
       else p[i+1]=1.04+(p[i+1]-1.04)*length;
@@ -5323,14 +5367,38 @@ function lungModel(node,Lung) {
       items.push(it);
     }
   }
-  let items=[],unit=1;
+  // Adjacent visible quads share an edge. Trace the boundary of each
+  // continuous strip once, retaining the individual faces for hit testing.
+  function tintSurface(m,alternate) {
+    const faces=m.drawItems,p=m.sp;
+    ctx.beginPath();
+    for(let i=0;i<faces.length;i++){
+      const first=faces[i];
+      if(!first.visible || (alternate && first.id!=="rml" && first.id!=="lll")) continue;
+      const start=i, end=i+n-1-i%n;
+      ctx.moveTo(p[first.f[0]*2],p[first.f[0]*2+1]);
+      while(i<end && faces[i+1].visible) i++;
+      for(let j=start;j<=i;j++){
+        const k=faces[j].f[1]*2;
+        ctx.lineTo(p[k],p[k+1]);
+      }
+      const last=faces[i].f[2]*2;
+      ctx.lineTo(p[last],p[last+1]);
+      for(let j=i;j>=start;j--){
+        const k=faces[j].f[3]*2;
+        ctx.lineTo(p[k],p[k+1]);
+      }
+      ctx.closePath();
+    }
+  }
+  let items=[],unit=1,tint,tintHeight,tintColor;
   function draw() {
     const {w,h}=cv;
     ctx.clearRect(0,0,w,h);
     unit=scene.begin(w,h,centre);
     scene.meshes.length=0;
     for(const m of all) {
-      if(m.layer && !cam[m.layer]) continue;
+      if((m===clot && Lung.S.cond!=="pe") || (m.layer && !cam[m.layer])) continue;
       project(m);
       if(!cam.glass || m.kind!=="lung") scene.meshes.push(m);
     }
@@ -5368,61 +5436,79 @@ function lungModel(node,Lung) {
     // silhouette also supplies the pleural rim and its pick target.
     if(cam.glass) {
       ctx.globalAlpha=.77;
-      for(const m of all) if(m.kind==="lung") {
-        const p=m.sp;
-        const tint=ctx.createLinearGradient(0,h*.17,0,h*.9);
+      if(tintHeight!==h || tintColor!==palette.lung){
+        tintHeight=h;
+        tintColor=palette.lung;
+        tint=ctx.createLinearGradient(0,h*.17,0,h*.9);
         tint.addColorStop(0,palette.lung);
         tint.addColorStop(1,palette["lung-2"]);
+      }
+      for(const m of all) if(m.kind==="lung") {
         ctx.fillStyle=tint;
-        ctx.beginPath();
-        for(const it of m.drawItems) if(it.visible) {
-          const f=it.f;
-          ctx.moveTo(p[f[0]*2],p[f[0]*2+1]);
-          for(let j=1;j<4;j++) ctx.lineTo(p[f[j]*2],p[f[j]*2+1]);
-          ctx.closePath();
-        }
+        tintSurface(m,false);
         ctx.fill();
-        ctx.beginPath();
-        for(const it of m.drawItems) if(it.visible && (it.id==="rml" || it.id==="lll")) {
-          const f=it.f;
-          ctx.moveTo(p[f[0]*2],p[f[0]*2+1]);
-          for(let j=1;j<4;j++) ctx.lineTo(p[f[j]*2],p[f[j]*2+1]);
-          ctx.closePath();
-        }
+        tintSurface(m,true);
         ctx.fillStyle=palette["lung-2"];
         ctx.fill();
       }
       ctx.globalAlpha=1;
     }
     if(cam.glass) drawFissures(active);
-    for(const it of items) {
+    // Batch consecutive strokes at the same depth in the paint order.
+    // Keep individual segments in items for picking and label placement.
+    for(let index=0;index<items.length;index++) {
+      const it=items[index];
       if(it.t===3) {
         ctx.strokeStyle=palette[active==="pleura"?"sel":"pleura"];
         ctx.lineWidth=active==="pleura"?5:2.5;
         ctx.beginPath();
-        ctx.moveTo(it.p[it.a],it.p[it.a+1]);ctx.lineTo(it.p[it.b],it.p[it.b+1]);
+        do {
+          const edge=items[index++];
+          ctx.moveTo(edge.p[edge.a],edge.p[edge.a+1]);
+          ctx.lineTo(edge.p[edge.b],edge.p[edge.b+1]);
+        } while(index<items.length && items[index].t===3);
+        index--;
         ctx.stroke();
       } else if(it.t===1) {
         ctx.fillStyle=palette[Lung.S.flow>0?"air":"air-used"];
         ctx.beginPath(); ctx.arc(it.x,it.y,unit*Math.min(.019,it.m.r*.53),0,Math.PI*2); ctx.fill();
       } else if(it.t===2) {
-        const p=it.rib.sp,i=it.i*2;
         ctx.globalAlpha=active==="ribs" ? .92:.25;
         ctx.strokeStyle=palette[active==="ribs"?"sel":"rib-line"];
         ctx.lineWidth=unit*.042;
-        ctx.beginPath(); ctx.moveTo(p[i],p[i+1]); ctx.lineTo(p[i+2],p[i+3]); ctx.stroke();
+        ctx.beginPath();
+        do {
+          const seg=items[index++],p=seg.rib.sp,i=seg.i*2;
+          ctx.moveTo(p[i],p[i+1]);ctx.lineTo(p[i+2],p[i+3]);
+        } while(index<items.length && items[index].t===2);
+        index--;
+        ctx.stroke();
         ctx.globalAlpha=1;
       } else {
         const p=it.m.sp,f=it.f;
         const shell=it.m.kind==="lung";
-        if(shell && cam.glass && active!==it.id) continue;
+        // Attach the same schematic disease signs as the front diagram to
+        // visible faces so they follow the lung during rotation and breathing.
+        const patch=shell && it.consolidated && Lung.S.cond==="pneumonia";
+        const scar=shell && Lung.S.cond==="fibrosis";
+        const bulla=shell && it.bulla && Lung.S.cond==="copd";
+        const exposed=shell && cam.glass && active!==it.id;
+        if(exposed && !patch && !scar && !bulla) continue;
         const paint=shell && cam.glass ? palette.sel : it.col;
         ctx.beginPath();
-        for(const v of f) ctx.lineTo(p[2*v],p[2*v+1]);
+        for(let j=0;j<f.length;j++) ctx.lineTo(p[2*f[j]],p[2*f[j]+1]);
         ctx.closePath();
-        ctx.fillStyle=ctx.strokeStyle=paint;
-        ctx.fill(); if(!shell || !cam.glass || active===it.id) {ctx.lineWidth=.8; ctx.stroke();}
-        ctx.globalAlpha=1;
+        if(!exposed || patch){
+          ctx.fillStyle=ctx.strokeStyle=patch && active!==it.id?palette.consol:paint;
+          ctx.fill(); ctx.lineWidth=.8; ctx.stroke();
+        }
+        if(scar){
+          ctx.globalAlpha=.42;ctx.strokeStyle=palette["lung-line"];ctx.lineWidth=.8;ctx.stroke();ctx.globalAlpha=1;
+        }
+        if(bulla){
+          ctx.beginPath();ctx.arc(p[2*f[0]],p[2*f[0]+1],unit*.065,0,Math.PI*2);
+          ctx.fillStyle=palette.surface;ctx.fill();ctx.strokeStyle=palette["lung-line"];ctx.lineWidth=1;ctx.stroke();
+        }
       }
     }
     if(!cam.glass) drawFissures(active);
@@ -5567,13 +5653,148 @@ function lungModel(node,Lung) {
 }
 
 const lung3D = window.__lung3d = lungModel($("#lungCanvas"), Lung);
+const LUNG_R = "M250 92 C222 70 172 80 142 140 C112 210 92 320 88 420 C86 470 102 498 142 498 C182 494 232 474 262 460 C266 380 262 300 258 232 C256 172 262 112 250 92 Z";
+const LUNG_L = "M310 94 C338 72 388 82 418 140 C448 210 468 320 472 430 C474 480 458 504 420 504 C390 500 352 490 330 478 C334 446 344 424 352 404 C330 384 312 362 306 332 C300 282 302 222 304 172 C304 132 300 110 310 94 Z";
+const LOBES = {
+  rul: ["r", "M40 30 L300 30 L300 290 L260 290 C210 292 150 296 94 304 L40 304 Z"],
+  rml: ["r", "M94 304 C150 296 210 292 260 290 L300 290 L300 600 L210 600 L200 486 C160 420 120 360 92 300 Z"],
+  rll: ["r", "M40 304 L94 304 L92 300 C120 360 160 420 200 486 L210 600 L40 600 Z"],
+  lul: ["l", "M300 30 L520 30 L520 262 L470 262 C440 340 410 420 372 498 L360 600 L300 600 Z"],
+  lll: ["l", "M470 262 L520 262 L520 600 L360 600 L372 498 C410 420 440 340 470 262 Z"]
+};
+const FISSURES = ["M92 300 C120 360 160 420 200 486", "M94 304 C150 296 210 292 260 290", "M470 262 C440 340 410 420 372 498"];
+const DIA = { healthy: "M80 462 C84 500 112 510 146 508 C190 504 236 484 264 470 C282 484 302 488 326 484 C360 498 392 512 424 514 C462 514 478 498 482 466",
+  flat: "M80 486 C86 512 112 520 146 520 C190 520 236 512 264 506 C282 512 302 514 326 512 C360 516 392 522 424 522 C462 522 478 512 482 490" };
+const HEART = "M300 336 C270 330 236 348 226 380 C214 420 240 462 290 478 C340 488 372 464 376 430 C380 392 356 352 300 336 Z";
+const anat = { svg: $("#anatomyFig") };
+(() => {
+  const svg = anat.svg, defs = el("defs", {}, svg);
+  const cr = el("clipPath", { id: "clipR" }, defs); el("path", { d: LUNG_R }, cr);
+  const cl = el("clipPath", { id: "clipL" }, defs); el("path", { d: LUNG_L }, cl);
+  const outside=el("clipPath",{id:"outsideLungs"},defs);
+  el("path",{d:"M0 0 H560 V560 H0 Z "+LUNG_R+" "+LUNG_L,"clip-rule":"evenodd"},outside);
+  const pat = el("pattern", { id: "fib", width: 9, height: 9, patternUnits: "userSpaceOnUse" }, defs);
+  el("path", { d: "M0 4 Q2 0 4 4 T9 4 M4 0 Q8 4 4 9", fill: "none", stroke: "var(--lung-line)", "stroke-width": 1.1, opacity: .8 }, pat);
+  /* heart behind */
+  el("path", { d: HEART, class: "l-heart", "data-structure": "heart" }, svg);
+  /* lungs (transformed as they breathe) */
+  const lungs = el("g", {}, svg); anat.lungs = lungs;
+  el("path", { d: LUNG_R, class: "l-pleura", "data-structure": "pleura" }, lungs);
+  el("path", { d: LUNG_L, class: "l-pleura", "data-structure": "pleura" }, lungs);
+  const gR = el("g", { "clip-path": "url(#clipR)" }, lungs), gL = el("g", { "clip-path": "url(#clipL)" }, lungs);
+  anat.lobes = {};
+  for (const [id, [side, d]] of Object.entries(LOBES)) anat.lobes[id] = el("path", { d, class: "l-lobe", fill: id === "rml" || id === "lll" ? "var(--lung-2)" : "var(--lung)", "data-structure": id }, side === "r" ? gR : gL);
+  anat.consol = el("path", { d: "M92 330 C130 380 170 440 196 482 L130 498 C100 480 90 440 92 330 Z", fill: "var(--consol)", opacity: 0, "pointer-events": "none" }, gR);
+  anat.fib = [el("rect", { x: 40, y: 60, width: 260, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gR), el("rect", { x: 300, y: 60, width: 220, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gL)];
+  anat.bullae = el("g", { opacity: 0, "pointer-events": "none" }, lungs);
+  [[170, 130, 16], [200, 170, 11], [380, 135, 15], [408, 180, 10], [140, 210, 9], [430, 230, 9]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "var(--bg)", stroke: "var(--lung-line)", "stroke-width": 1 }, anat.bullae));
+  FISSURES.forEach(d => el("path", { d, class: "l-fissure", "data-structure": "fissures" }, d.startsWith("M470") ? gL : gR));
+  el("path", { d: LUNG_R, class: "l-out" }, lungs); el("path", { d: LUNG_L, class: "l-out" }, lungs);
+  /* blood vessels: pulmonary trunk from the heart to each hilum, branching */
+  const vs = el("g", { class: "l-vessels" }, lungs); anat.vessels = vs;
+  const art = ["M298 344 C296 312 290 290 280 280 C266 274 248 276 236 284", "M280 280 C300 270 320 274 334 286",
+    "M236 284 C210 300 180 330 160 380 M236 284 C214 270 190 246 176 210 M236 284 C224 320 220 360 226 420",
+    "M334 286 C360 300 390 330 410 380 M334 286 C356 270 380 250 394 214 M334 286 C350 330 360 370 360 420"];
+  const vein = ["M310 352 C290 330 264 320 244 318 C220 320 196 342 178 400 M244 318 C220 300 200 280 186 250",
+    "M318 350 C330 330 340 322 350 322 C376 330 398 360 416 410 M350 322 C374 300 392 282 404 256"];
+  art.forEach(d => { el("path", { d, class: "v-co2", "stroke-width": d.startsWith("M298") ? 9 : 5, opacity: .85, "data-structure": "pulmonaryArteries" }, vs); });
+  vein.forEach(d => { el("path", { d, class: "v-o2", "stroke-width": 4.5, opacity: .85, "data-structure": "pulmonaryVeins" }, vs); });
+  anat.clot = el("circle", { cx: 214, cy: 336, r: 8, fill: "var(--clot)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0, "pointer-events": "none" }, vs);
+  /* airway tree */
+  const tree = el("g", {class:"l-tree"}, lungs); anat.tree = tree;
+  const segs = [];
+  const add = (x0, y0, x1, y1, w, part, clip) => segs.push({ x0, y0, x1, y1, w, part, clip });
+  add(280, 30, 280, 206, 18, "trachea");
+  add(278, 204, 228, 262, 13, "mainBronchi"); add(282, 204, 338, 266, 11, "mainBronchi");
+  const lobar = [[228, 262, 178, 210, "r"], [228, 262, 214, 318, "r"], [214, 318, 238, 372, "r"], [214, 318, 172, 386, "r"],
+    [338, 266, 386, 212, "l"], [338, 266, 366, 330, "l"], [366, 330, 340, 392, "l"], [366, 330, 404, 392, "l"]];
+  const grow = (x, y, ang, len, w, gen, side) => {
+    if (gen > 4) return;
+    const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len;
+    add(x, y, x1, y1, w, gen < 2 ? "bronchi" : "bronchioles", side);
+    const spread = .5 - gen * .05;
+    grow(x1, y1, ang - spread + (seeded() - .5) * .2, len * .74, w * .72, gen + 1, side);
+    grow(x1, y1, ang + spread + (seeded() - .5) * .2, len * .74, w * .72, gen + 1, side);
+  };
+  lobar.forEach(([x0, y0, x1, y1, side], i) => {
+    const w = i % 2 === 1 && i < 4 ? 9 : 7;
+    add(x0, y0, x1, y1, w, "bronchi", side);
+    if ((side === "r" && (i === 0 || i === 2 || i === 3)) || (side === "l" && i !== 5)) grow(x1, y1, Math.atan2(y1 - y0, x1 - x0), 34, w * .75, 1, side);
+  });
+  const airG = { r: el("g", { "clip-path": "url(#clipR)" }, tree), l: el("g", { "clip-path": "url(#clipL)" }, tree), n: el("g", {}, tree) };
+  anat.branches=[];
+  for (const pass of [0, 1]) segs.forEach(s => {
+    const g = s.clip ? airG[s.clip] : airG.n, d = `M${s.x0.toFixed(1)} ${s.y0.toFixed(1)} L${s.x1.toFixed(1)} ${s.y1.toFixed(1)}`;
+    const path=el("path", { d, class: pass ? "l-air-in" : "l-air", "stroke-width": pass ? s.w : s.w + 2.5, "data-structure": s.part }, g);
+    if(s.part==="bronchi" || s.part==="bronchioles") anat.branches.push({path,width:s.w,wall:pass?0:2.5});
+  });
+  for (let y = 44; y < 196; y += 11) el("line", { x1: 272, x2: 288, y1: y, y2: y + 2, class: "l-ring", "pointer-events": "none" }, airG.n);
+  el("circle", { cx: 280, cy: 206, r: 8, fill: "transparent", "data-structure": "carina" }, airG.n);
+  /* air dots ride six routes from the mouth to a lobe */
+  const routes = [[[280, 30], [280, 206], [228, 262], [178, 210], [150, 180]], [[280, 30], [280, 206], [228, 262], [214, 318], [238, 372], [250, 410]],
+    [[280, 30], [280, 206], [228, 262], [214, 318], [172, 386], [150, 430]], [[280, 30], [280, 206], [338, 266], [386, 212], [410, 186]],
+    [[280, 30], [280, 206], [338, 266], [366, 330], [340, 392], [338, 430]], [[280, 30], [280, 206], [338, 266], [366, 330], [404, 392], [420, 430]]];
+  const dg = el("g", { class: "l-airdots", "pointer-events": "none" }, lungs);
+  anat.dots = [];
+  routes.forEach((pts, r) => {
+    const len = []; let tot = 0; for (let i = 1; i < pts.length; i++){ const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); len.push(l); tot += l; }
+    for (let k = 0; k < 6; k++) anat.dots.push({ pts, len, tot, off: (k / 6 + r * .07) % 1, c: el("circle", { r: 3.6, "stroke-width": 1 }, dg) });
+  });
+  /* diaphragm, ribs */
+  anat.dia = el("path", { d: DIA.healthy, class: "l-dia", "data-structure": "diaphragm" }, svg);
+  const ribs = el("g", { class: "l-ribs" }, svg); anat.ribs = [];
+  for (let k = 0; k < 7; k++){
+    const y = 110 + k * 50, g = el("g", {}, ribs);
+    el("path", { d: `M268 ${y} C200 ${y - 34} 110 ${y - 18} 76 ${y + 46}`, class: "l-rib", "data-structure": "ribs" }, g);
+    el("path", { d: `M292 ${y} C360 ${y - 34} 450 ${y - 18} 484 ${y + 46}`, class: "l-rib", "data-structure": "ribs" }, g);
+    anat.ribs.push({ g, y });
+  }
+  const labels={
+    trachea:["Trachea",324,55,"l-tree"],carina:["Carina",280,190,"l-tree"],
+    mainBronchi:["Main bronchi",280,240,"l-tree"],bronchi:["Bronchi",185,260,"l-tree"],
+    bronchioles:["Bronchioles",402,360,"l-tree"],rul:["R upper",191,145],
+    rml:["R middle",165,326],rll:["R lower",153,446],lul:["L upper",373,145],
+    lll:["L lower",410,448],heart:["Heart",300,450],diaphragm:["Diaphragm",280,550],
+    ribs:["Ribs",58,283,"l-ribs"],pleura:["Pleura",493,258],fissures:["Fissures",444,298],
+    pulmonaryArteries:["Pulm. artery",318,295,"l-vessels"],pulmonaryVeins:["Pulm. vein",252,348,"l-vessels"]
+  };
+  for(const [id,[text,x,y,layer=""]] of Object.entries(labels)){
+    const t=el("text",{x,y,class:"l-label "+layer,"text-anchor":"middle","data-structure":id},svg);
+    t.textContent=text;
+  }
+})();
 (() => {
   const {node,cam}=lung3D, info=$("#lungInfo"), list=$("#lungParts .fig-tools");
+  const svg=anat.svg, canvasName=node.getAttribute("aria-label");
+  const toggles=$$("#lungDisplay [data-dimension]");
+  function setView(three){
+    clearHover();O.untip(svg);drag=null;
+    node.hidden=!three;
+    node.inert=!three;
+    svg.toggleAttribute("hidden",three);
+    svg.toggleAttribute("inert",three);
+    $("#lungViews").hidden=!three;
+    // The shared exporter discovers labelled canvases and role=img SVGs.
+    if(three){
+      svg.removeAttribute("role");
+      node.setAttribute("aria-label",canvasName);
+      node.__fit();lung3D.step(0,0);lung3D.draw();
+    }else{
+      node.removeAttribute("aria-label");
+      svg.setAttribute("role","img");
+      animateAnatomy();
+    }
+    $("#lungGesture").textContent=three?"Drag or use the arrow keys to rotate.":"Use the arrow keys to explore structures.";
+    for(const b of toggles) b.setAttribute("aria-pressed",String((b.dataset.dimension==="3")===three));
+  }
+  for(const b of toggles) b.onclick=()=>setView(b.dataset.dimension==="3");
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const layers=$$("#lungViews [data-layer], #lungLayers [data-layer]");
   let drag=null, picking=false;
   function sync(){
     if(motion.matches || O.reducedMotion) cam.spin=false;
+    for(const key of ["air","vessels","ribs","labels"]) svg.classList.toggle("hide-"+key,!cam[key]);
+    svg.classList.toggle("opaque",!cam.glass);
     for(const b of layers){
       b.setAttribute("aria-pressed",String(cam[b.dataset.layer]));
       if(b.dataset.layer==="spin") b.disabled=motion.matches || O.reducedMotion;
@@ -5586,6 +5807,7 @@ const lung3D = window.__lung3d = lungModel($("#lungCanvas"), Lung);
     cam.spin=false;
     sync();
     for(const b of list.children) b.setAttribute("aria-pressed",String(b.dataset.lung===id));
+    for(const n of svg.querySelectorAll("[data-structure]")) n.classList.toggle("pinned",n.dataset.structure===id);
     info.hidden=!id;
     const part=O.CONTENT.parts[id];
     info.innerHTML=id ? "<strong>"+O.esc(part.name)+"</strong> "+O.text(part) : "";
@@ -5617,6 +5839,24 @@ const lung3D = window.__lung3d = lungModel($("#lungCanvas"), Lung);
     cam[key]=!cam[key]; sync();
   };
   function clearHover(){ lung3D.highlight(""); O.untip(node); }
+  // One keyboard stop for the diagram. Keep the 17 named buttons available
+  // in both views without placing focusable children inside an image.
+  svg.onclick=e=>choose(e.target.dataset.structure||"",true);
+  svg.onpointermove=e=>{
+    const part=O.CONTENT.parts[e.target.dataset.structure];
+    if(part && e.pointerType==="mouse") O.tip(svg,O.esc(part.name),e.clientX,e.clientY);
+    else O.untip(svg);
+  };
+  svg.onpointerleave=()=>O.untip(svg);
+  svg.onkeydown=e=>{
+    if(e.key==="Escape") return choose("",true);
+    if(!["ArrowUp","ArrowLeft","ArrowRight","ArrowDown","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    const i=lungPartIds.indexOf(O.state().sel.anatomy),n=lungPartIds.length;
+    const back=e.key==="ArrowLeft"||e.key==="ArrowUp";
+    const next=e.key==="Home"?0:e.key==="End"?n-1:i<0?0:(i+(back?-1:1)+n)%n;
+    O.select("anatomy",lungPartIds[next]);
+  };
   node.onkeydown=e=>{
     if(e.key==="Escape"){ clearHover(); choose("",true); return; }
     if(!e.key.startsWith("Arrow")) return;
@@ -5654,111 +5894,14 @@ const lung3D = window.__lung3d = lungModel($("#lungCanvas"), Lung);
   node.onpointerleave=clearHover;
   node.onlostpointercapture=()=>drag=null;
 })();
-const LUNG_R = "M250 92 C222 70 172 80 142 140 C112 210 92 320 88 420 C86 470 102 498 142 498 C182 494 232 474 262 460 C266 380 262 300 258 232 C256 172 262 112 250 92 Z";
-const LUNG_L = "M310 94 C338 72 388 82 418 140 C448 210 468 320 472 430 C474 480 458 504 420 504 C390 500 352 490 330 478 C334 446 344 424 352 404 C330 384 312 362 306 332 C300 282 302 222 304 172 C304 132 300 110 310 94 Z";
-const LOBES = {
-  rul: ["r", "M40 30 L300 30 L300 290 L260 290 C210 292 150 296 94 304 L40 304 Z"],
-  rml: ["r", "M94 304 C150 296 210 292 260 290 L300 290 L300 600 L210 600 L200 486 C160 420 120 360 92 300 Z"],
-  rll: ["r", "M40 304 L94 304 L92 300 C120 360 160 420 200 486 L210 600 L40 600 Z"],
-  lul: ["l", "M300 30 L520 30 L520 262 L470 262 C440 340 410 420 372 498 L360 600 L300 600 Z"],
-  lll: ["l", "M470 262 L520 262 L520 600 L360 600 L372 498 C410 420 440 340 470 262 Z"]
-};
-const FISSURES = ["M92 300 C120 360 160 420 200 486", "M94 304 C150 296 210 292 260 290", "M470 262 C440 340 410 420 372 498"];
-const DIA = { healthy: "M80 462 C84 500 112 510 146 508 C190 504 236 484 264 470 C282 484 302 488 326 484 C360 498 392 512 424 514 C462 514 478 498 482 466",
-  flat: "M80 486 C86 512 112 520 146 520 C190 520 236 512 264 506 C282 512 302 514 326 512 C360 516 392 522 424 522 C462 522 478 512 482 490" };
-const HEART = "M300 336 C270 330 236 348 226 380 C214 420 240 462 290 478 C340 488 372 464 376 430 C380 392 356 352 300 336 Z";
-const anat = { svg: $("#anatomyFig") };
-(() => {
-  const svg = anat.svg, defs = el("defs", {}, svg);
-  const cr = el("clipPath", { id: "clipR" }, defs); el("path", { d: LUNG_R }, cr);
-  const cl = el("clipPath", { id: "clipL" }, defs); el("path", { d: LUNG_L }, cl);
-  const pat = el("pattern", { id: "fib", width: 9, height: 9, patternUnits: "userSpaceOnUse" }, defs);
-  el("path", { d: "M0 4 Q2 0 4 4 T9 4 M4 0 Q8 4 4 9", fill: "none", stroke: "var(--lung-line)", "stroke-width": 1.1, opacity: .8 }, pat);
-  /* heart behind */
-  el("path", { d: HEART, class: "l-heart", "data-part": "heart" }, svg);
-  /* lungs (transformed as they breathe) */
-  const lungs = el("g", {}, svg); anat.lungs = lungs;
-  el("path", { d: LUNG_R, class: "l-pleura", "data-part": "pleura" }, lungs);
-  el("path", { d: LUNG_L, class: "l-pleura", "data-part": "pleura" }, lungs);
-  const gR = el("g", { "clip-path": "url(#clipR)" }, lungs), gL = el("g", { "clip-path": "url(#clipL)" }, lungs);
-  anat.lobes = {};
-  for (const [id, [side, d]] of Object.entries(LOBES)) anat.lobes[id] = el("path", { d, class: "l-lobe", fill: id === "rml" || id === "lll" ? "var(--lung-2)" : "var(--lung)", "data-part": id }, side === "r" ? gR : gL);
-  anat.consol = el("path", { d: "M92 330 C130 380 170 440 196 482 L130 498 C100 480 90 440 92 330 Z", fill: "var(--consol)", opacity: 0, "pointer-events": "none" }, gR);
-  anat.fib = [el("rect", { x: 40, y: 60, width: 260, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gR), el("rect", { x: 300, y: 60, width: 220, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gL)];
-  anat.bullae = el("g", { opacity: 0, "pointer-events": "none" }, lungs);
-  [[170, 130, 16], [200, 170, 11], [380, 135, 15], [408, 180, 10], [140, 210, 9], [430, 230, 9]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "var(--bg)", stroke: "var(--lung-line)", "stroke-width": 1 }, anat.bullae));
-  FISSURES.forEach(d => el("path", { d, class: "l-fissure", "data-part": "fissures" }, d.startsWith("M470") ? gL : gR));
-  el("path", { d: LUNG_R, class: "l-out" }, lungs); el("path", { d: LUNG_L, class: "l-out" }, lungs);
-  /* blood vessels: pulmonary trunk from the heart to each hilum, branching */
-  const vs = el("g", { class: "l-vessels" }, lungs); anat.vessels = vs;
-  const art = ["M298 344 C296 312 290 290 280 280 C266 274 248 276 236 284", "M280 280 C300 270 320 274 334 286",
-    "M236 284 C210 300 180 330 160 380 M236 284 C214 270 190 246 176 210 M236 284 C224 320 220 360 226 420",
-    "M334 286 C360 300 390 330 410 380 M334 286 C356 270 380 250 394 214 M334 286 C350 330 360 370 360 420"];
-  const vein = ["M310 352 C290 330 264 320 244 318 C220 320 196 342 178 400 M244 318 C220 300 200 280 186 250",
-    "M318 350 C330 330 340 322 350 322 C376 330 398 360 416 410 M350 322 C374 300 392 282 404 256"];
-  art.forEach(d => { el("path", { d, class: "v-co2", "stroke-width": d.startsWith("M298") ? 9 : 5, opacity: .85, "data-part": "pulmonaryArteries" }, vs); });
-  vein.forEach(d => { el("path", { d, class: "v-o2", "stroke-width": 4.5, opacity: .85, "data-part": "pulmonaryVeins" }, vs); });
-  anat.clot = el("circle", { cx: 214, cy: 336, r: 8, fill: "var(--clot)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0, "pointer-events": "none" }, vs);
-  /* airway tree */
-  const tree = el("g", {}, lungs); anat.tree = tree;
-  const segs = [];
-  const add = (x0, y0, x1, y1, w, part, clip) => segs.push({ x0, y0, x1, y1, w, part, clip });
-  add(280, 30, 280, 206, 18, "trachea");
-  add(278, 204, 228, 262, 13, "mainBronchi"); add(282, 204, 338, 266, 11, "mainBronchi");
-  const lobar = [[228, 262, 178, 210, "r"], [228, 262, 214, 318, "r"], [214, 318, 238, 372, "r"], [214, 318, 172, 386, "r"],
-    [338, 266, 386, 212, "l"], [338, 266, 366, 330, "l"], [366, 330, 340, 392, "l"], [366, 330, 404, 392, "l"]];
-  const grow = (x, y, ang, len, w, gen, side) => {
-    if (gen > 4) return;
-    const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len;
-    add(x, y, x1, y1, w, gen < 2 ? "bronchi" : "bronchioles", side);
-    const spread = .5 - gen * .05;
-    grow(x1, y1, ang - spread + (seeded() - .5) * .2, len * .74, w * .72, gen + 1, side);
-    grow(x1, y1, ang + spread + (seeded() - .5) * .2, len * .74, w * .72, gen + 1, side);
-  };
-  lobar.forEach(([x0, y0, x1, y1, side], i) => {
-    const w = i % 2 === 1 && i < 4 ? 9 : 7;
-    add(x0, y0, x1, y1, w, "bronchi", side);
-    if ((side === "r" && (i === 0 || i === 2 || i === 3)) || (side === "l" && i !== 5)) grow(x1, y1, Math.atan2(y1 - y0, x1 - x0), 34, w * .75, 1, side);
-  });
-  const airG = { r: el("g", { "clip-path": "url(#clipR)" }, tree), l: el("g", { "clip-path": "url(#clipL)" }, tree), n: el("g", {}, tree) };
-  for (const pass of [0, 1]) segs.forEach(s => {
-    const g = s.clip ? airG[s.clip] : airG.n, d = `M${s.x0.toFixed(1)} ${s.y0.toFixed(1)} L${s.x1.toFixed(1)} ${s.y1.toFixed(1)}`;
-    el("path", { d, class: pass ? "l-air-in" : "l-air", "stroke-width": pass ? s.w : s.w + 2.5, "data-part": s.part }, g);
-  });
-  for (let y = 44; y < 196; y += 11) el("line", { x1: 272, x2: 288, y1: y, y2: y + 2, class: "l-ring", "pointer-events": "none" }, airG.n);
-  el("circle", { cx: 280, cy: 206, r: 8, fill: "transparent", "data-part": "carina" }, airG.n);
-  /* air dots ride six routes from the mouth to a lobe */
-  const routes = [[[280, 30], [280, 206], [228, 262], [178, 210], [150, 180]], [[280, 30], [280, 206], [228, 262], [214, 318], [238, 372], [250, 410]],
-    [[280, 30], [280, 206], [228, 262], [214, 318], [172, 386], [150, 430]], [[280, 30], [280, 206], [338, 266], [386, 212], [410, 186]],
-    [[280, 30], [280, 206], [338, 266], [366, 330], [340, 392], [338, 430]], [[280, 30], [280, 206], [338, 266], [366, 330], [404, 392], [420, 430]]];
-  const dg = el("g", { class: "l-airdots", "pointer-events": "none" }, lungs);
-  anat.dots = [];
-  routes.forEach((pts, r) => {
-    const len = []; let tot = 0; for (let i = 1; i < pts.length; i++){ const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); len.push(l); tot += l; }
-    for (let k = 0; k < 6; k++) anat.dots.push({ pts, len, tot, off: (k / 6 + r * .07) % 1, c: el("circle", { r: 3.6, "stroke-width": 1 }, dg) });
-  });
-  /* diaphragm, ribs */
-  anat.dia = el("path", { d: DIA.healthy, class: "l-dia", "data-part": "diaphragm" }, svg);
-  const ribs = el("g", { class: "l-ribs" }, svg); anat.ribs = [];
-  for (let k = 0; k < 7; k++){
-    const y = 110 + k * 50, g = el("g", {}, ribs);
-    el("path", { d: `M268 ${y} C200 ${y - 34} 110 ${y - 18} 76 ${y + 46}`, class: "l-rib", "data-part": "ribs" }, g);
-    el("path", { d: `M292 ${y} C360 ${y - 34} 450 ${y - 18} 484 ${y + 46}`, class: "l-rib", "data-part": "ribs" }, g);
-    anat.ribs.push({ g, y });
-  }
-  /* labels */
-  for (const [t, x, y, cls] of [["Trachea", 300, 60, ""], ["Right lung", 60, 120, ""], ["Left lung", 500, 120, ""], ["Diaphragm", 500, 540, ""], ["Heart", 300, 450, "in"]]){
-    const n = el("text", { x, y, class: "l-label " + cls, "text-anchor": x > 400 ? "end" : x < 100 ? "start" : "middle" }, svg); n.textContent = t;
-  }
-  O.bindParts(svg);
-  const tools = $("#anatomy [data-tools]");
-  const s = document.createElement("span"); s.textContent = "Show"; tools.appendChild(s);
-  const mk = (label, cls) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", "true"); b.onclick = () => { const v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(v)); svg.classList.toggle(cls, !v); }; tools.appendChild(b); };
-  mk("Air", "hide-air"); mk("Blood vessels", "hide-vessels"); mk("Ribs", "hide-ribs"); mk("Labels", "hide-labels");
-})();
 function animateAnatomy(){
   const S = Lung.S, c = Lung.cond();
-  const base = Math.cbrt(c.tlc / 6), sy = base * (1 + .055 * S.V), sx = base * (1 + .02 * S.V);
+  const calibre=airwayScale(), excursion=lungExcursion();
+  if(anat.calibre!==calibre){
+    anat.calibre=calibre;
+    for(const b of anat.branches) b.path.setAttribute("stroke-width",b.width*calibre+b.wall);
+  }
+  const base = Math.cbrt(c.tlc / 6), sy = base * (1 + .055 * excursion), sx = base * (1 + .02 * excursion);
   anat.lungs.setAttribute("transform", `translate(280 80) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-280 -80)`);
   const dy = (470 - 80) * (sy - 1);
   anat.dia.setAttribute("transform", `translate(0 ${dy.toFixed(1)})`);
@@ -5939,6 +6082,44 @@ function renderCtl(){
   $("#ctlMsg").innerHTML = (S.msg ? `<div class="alert"><b>${esc(S.msg)}</b></div>` : "") + (which ? `<p class="prose small" style="margin-top:10px">${O.text(O.get(`control.${which}`))}</p>` : "");
 }
 $("#spiroBtn").addEventListener("click", () => { $("#spiroBtn").disabled = true; Lung.startSpiro(); });
+// Mirror the existing experiments beside the model. Reuse the original ranges
+// and input handlers so resets, scenarios and changes in other sections agree.
+const lungInputs=[];
+for(const [id,title,unit] of [["m-R","Airway resistance","×"],["m-C","Compliance","×"],
+    ["alt0","Altitude"," m"],["hco3In","Bicarbonate"," mmol/L"]]){
+  const source=$("#"+id),input=source.cloneNode(false);
+  input.id="lung-"+id;
+  input.removeAttribute("data-alt");
+  const box=document.createElement("div");
+  box.className="sl";
+  box.innerHTML='<label for="'+input.id+'">'+title+'<output></output></label>';
+  box.append(input);
+  $("#lungInputs").append(box);
+  input.oninput=()=>{
+    source.value=input.value;
+    source.dispatchEvent(new Event("input",{bubbles:true}));
+    syncLungInputs();
+  };
+  lungInputs.push({source,input,unit,out:$("output",box)});
+}
+function syncLungInputs(){
+  for(const {source,input,unit,out} of lungInputs){
+    if(input.value!==source.value) input.value=source.value;
+    const value=unit==="×"?"×"+Number(input.value).toFixed(2):input.value+unit;
+    if(out.textContent!==value) out.textContent=value;
+  }
+  $("#lungCO2").setAttribute("aria-pressed",String(Lung.S.co2));
+  $("#lungTest").disabled=!!Lung.S.man;
+}
+$("#lungCO2").onclick=()=>{ $('#ctlBtns [data-ctl="co2"]').click();syncLungInputs(); };
+$("#lungTest").onclick=()=>{ $("#spiroBtn").click();syncLungInputs(); };
+$("#lungCompare").onclick=e=>{
+  const baseline=$("#lungBaseline");
+  baseline.hidden=!baseline.hidden;
+  e.currentTarget.setAttribute("aria-pressed",String(!baseline.hidden));
+};
+$("#lungExperiment").ontoggle=syncLungInputs;
+syncLungInputs();
 function renderSteps(){ $("#breathSteps").innerHTML = (O.get("sections.mechanics.steps") || []).map((s, i) => `<li data-st="${i}"><div><b>${esc(s.name)}</b><span>${O.text(s)}</span></div></li>`).join(""); }
 
 /* =========================================================================
@@ -6422,8 +6603,11 @@ O.onTick((dt, real) => {
   Lung.advance(Math.min(dt, .05)); RefLung.advance(Math.min(dt, .05)); simT += dt;
   bsMakeCrackles(); bsTick();
   if (O.visible($("#bsPhono"))) drawBS();
-  if (O.visible(lung3D.node)){ lung3D.step(dt,real); lung3D.draw(); }
-  if (O.visible(anat.svg)) animateAnatomy();
+  if(lung3D.node.hidden){
+    if(O.visible(anat.svg)) animateAnatomy();
+  }else if(O.visible(lung3D.node)){
+    lung3D.step(dt,real);lung3D.draw();
+  }
   if (O.visible(acin.svg)){ animateAcinus(simT); }
   if (O.visible(aw.svg)) animateAirway(simT);
   if (O.visible($("#breathTraces"))) drawBreath();
@@ -6444,7 +6628,14 @@ O.onTick((dt, real) => {
     if (Lung.S.cond !== bsCond) renderBS();
     renderBSRO();
     const S = Lung.S, c = Lung.cond(), F = Lung.forced(), vt = S.mode === "hold" ? 0 : Math.round((S.vtLast || S.VTt) * 1000), rr = S.mode === "hold" ? 0 : S.f;
+    $("#lungReading").textContent="Volume above resting level "+S.V.toFixed(2)+" L · Flow "+S.flow.toFixed(2)+" L/s";
     const Q = RefLung.S, alt = O.changed(), qvt = Math.round((Q.vtLast || Q.VTt) * 1000), hl = v => alt ? `healthy ${v}` : "", D = O.delta;
+    if($("#lungExperiment").open){
+      syncLungInputs();
+      const values=(s,f)=>s.VE.toFixed(1)+" L/min ventilation · SaO₂ "+(100*s.SaO2).toFixed(1)+"% · FEV₁/FVC "+Math.round(100*f.fev1/f.fvc)+"%";
+      $("#lungGas").textContent=condName()+" · "+values(S,F);
+      $("#lungBaseline").textContent="Healthy at sea level · "+values(Q,RefLung.forced());
+    }
     O.setStat("rr", S.mode === "hold" ? "0" : rr.toFixed(0), S.mode === "hold" ? "holding your breath" : hl(Q.f.toFixed(0)));
     O.setStat("vt", String(vt), hl(qvt)); O.setStat("ve", S.VE.toFixed(1), hl(Q.VE.toFixed(1))); O.setStat("pao2", String(Math.round(S.PaO2)), hl(Math.round(Q.PaO2)));
     O.setStat("paco2", String(Math.round(S.PaCO2)), hl(Math.round(Q.PaCO2))); O.setStat("spo2", String(Math.round(S.SaO2 * 100)), hl(Math.round(Q.SaO2 * 100)));

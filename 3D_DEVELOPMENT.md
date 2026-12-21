@@ -102,19 +102,17 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
-The heart and revised lungs are live. The kidneys are in lab setup.
+The heart and revised lungs are live. The kidney setup baseline is 1,540 faces at 1.89 ms/frame desktop and 9.30 ms/frame at 4× slowdown, excluding the shared SVG simulation.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
 ## Queue: the kidneys
 
-1. **Setup.** Pair the reference SVG from `organs/kidneys.html` with a minimal R3D nephron in `lab/kidneys/`. Register kidneys in the lab index and runner. Verify both views share reference and reduced filtration inputs, capture both states and record baseline timings.
-   - Input contract: preserve `#nephronFig` and its export label. Read GFR from `Kid.stat().G` (mL/min), and use `nephronState().fEnd` as the dimensionless terminal flow fraction from `fracOsm`. Preserve segment IDs `bowman, pct, tdl, atl, tal, dct, cd`. Match the page's visible-only `animateNephron(dt)` and `renderNephronBands()` updates. Document the remaining selection IDs and time units before coding.
-2. **Performance.** Verify full desktop quality, lower mobile detail, both timing limits and mesh and size budgets. Check that hidden models stop drawing.
-3. **Shading.** Verify readable vessel and tubule contrast in fixed light and dark screenshots.
-4. **Shape.** Trace the glomerular loops and tubule segments against the reference. Verify segment picking and keyboard focus.
-5. **Motion.** Verify filtration and downstream flow respond to the page inputs in both states. Check reduced motion and export sizing.
-6. **Owner review.** Record comparisons, budgets and facts in Status for owner review. Leave promotion to the owner and continue with the brain.
+1. **Performance.** Verify full desktop quality, lower mobile detail, both timing limits and mesh and size budgets. Check that hidden models stop drawing.
+2. **Shading.** Verify readable vessel and tubule contrast in fixed light and dark screenshots.
+3. **Shape.** Trace the glomerular loops and tubule segments against the reference. Verify segment picking and keyboard focus.
+4. **Motion.** Verify filtration and downstream flow respond to the page inputs in both states. Check reduced motion and export sizing.
+5. **Owner review.** Record comparisons, budgets and facts in Status for owner review. Leave promotion to the owner and continue with the brain.
 
 ## Blueprint for the other organs
 

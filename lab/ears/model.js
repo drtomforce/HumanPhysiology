@@ -36,6 +36,13 @@ function createMembrane(node){
       for(let j=0;j<=rows;j++) mesh.hp[3*(i*stride+j)+1] = y;
     }
   }
+  let marker, label;
+  function palette(){
+    marker = C("--vessel");
+    label = C("--ink");
+  }
+  palette();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",palette);
   const teal = R3D.rgb("#389b92");
   const material = ()=>teal;
   function draw(){
@@ -47,9 +54,9 @@ function createMembrane(node){
     scene.paint(ctx,scene.faces(material,null,selection,null,ctx),null,null,selection);
     ctx.beginPath();
     ctx.arc(mesh.sp[peak*2],mesh.sp[peak*2+1],5,0,Math.PI*2);
-    ctx.fillStyle = C("--vessel");
+    ctx.fillStyle = marker;
     ctx.fill();
-    ctx.fillStyle = C("--ink");
+    ctx.fillStyle = label;
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";
     ctx.fillText("Base",w*.12,h-24);

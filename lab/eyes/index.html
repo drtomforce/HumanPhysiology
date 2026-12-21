@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pupil light reflex · 3D physiology lab</title>
+<link rel="stylesheet" href="../experiment.css"><title>Eyes · Focus and vision · 3D physiology lab</title>
 <link rel="stylesheet" href="../shared/style.css">
 <style>
 nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
@@ -16,8 +16,8 @@ svg{display:block;width:100%;max-height:300px}
 }
 svg text{fill:var(--ink);font:8px var(--sans);text-anchor:middle}
 </style>
-<header><h1>Pupil light reflex</h1><a href="../index.html">3D physiology lab</a></header>
-<p>Shine a torch into one eye and watch both pupils. The gold beam marks the illuminated eye.</p>
+<header><h1>Eyes · Focus and vision</h1><a href="../index.html">3D physiology lab</a></header>
+<p>Shine a torch into one eye and watch both pupils. Open Optical section to focus light or Visual pathways to trace a lesion.</p>
 <nav aria-label="Comparison">
 <select aria-label="Condition"><option value="none">Healthy</option><option value="lon">Left optic neuropathy</option></select>
 <fieldset id="torchChoice"><legend>Torch</legend><button value="off">Off</button><button value="L">Left eye</button><button value="R">Right eye</button></fieldset>
@@ -32,5 +32,5 @@ svg text{fill:var(--ink);font:8px var(--sans);text-anchor:middle}
 </section></main>
 
 <script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="inputs.js"></script>
-<script src="model.js"></script><script src="page.js"></script>
+<script src="../experiment.js"></script><script src="optics.js"></script><script src="physiology.js"></script><script src="model.js"></script><script src="page.js"></script>
 </html>

@@ -67,6 +67,8 @@ function createEar(node){
   for(const s of [-1,1]) tube("canal",[[-211,13+s*21,8],[-142,19+s*24,8],[-69,13+s*35,8]],5,fold,4);
   const drum=oval("drum",[-65,13,9],[6,42,32],"#b84f51",10,16);
   for(let i=0;i<drum.n;i++) drum.hp[3*i]+=.36*(drum.hp[3*i+2]-9)-.18*(drum.hp[3*i+1]-13);
+  const restDrum=drum.hp.slice();
+  let bow;
   // Back wall of the cut middle-ear cavity and its opening into the tube.
   oval("middleear",[-16,22,-42],[67,78,15],"#b5cdd1",8,14);
   oval("oval",[40,15,7],[6,22,12],"#936ba9",6,10);
@@ -108,9 +110,19 @@ function createEar(node){
   const material=m=>m.part===selected?highlight:m.col;
   function step(dt,real,elapsed=time+dt){
     time=elapsed;
+    const next=P.me==="effusion"?-8:clamp(-P.mep/25,-8,14);
+    if(next!==bow){
+      bow=next;
+      for(let j=0;j<drum.n;j++){
+        const k=3*j;
+        drum.hp[k]=restDrum[k]+bow*(1-((restDrum[k+1]-13)/42)**2);
+      }
+      base.invalidate();
+    }
     level=clamp((Sim.S.L-20)/85);
-    impulse=(impulse+dt*.6*(.25+.75*level))%1;
-    const osc=sin(2*PI*3*time)*level, angle=-4*osc*PI/180, c=cos(angle), s=sin(angle);
+    const stuck=P.me==="otoscl" ? .1 : P.me==="effusion" ? .4 : P.me==="wax" ? .25 : 1;
+    impulse=(impulse+dt*.6*Sim.S.W.rate/250)%1;
+    const osc=sin(2*PI*3*time)*level*stuck, angle=-4*osc*PI/180, c=cos(angle), s=sin(angle);
     for(const m of bones.meshes){
       for(let k=0;k<m.hp.length;k+=3){
         const x=m.rest[k]+36,y=m.rest[k+1]-65;
@@ -144,7 +156,8 @@ function createEar(node){
   }
   const sound=path(Array.from({length:33},(_,i)=>[-210+137*i/32,13+6*sin(i*PI/32),6]),"canal");
   const coch=path(coil.pts,"cochlea"), nerve=path(auditory.pts,"nerve"), vestib=path(balance.pts,"nerve");
-  const paths=[sound,coch,nerve,vestib];
+  const canalPaths=loops.map(points=>path(points,"canals"));
+  const paths=[sound,coch,nerve,vestib,...canalPaths];
   function marker(p,u,r,color,alpha){
     const pos=u*(p.n-1), i=Math.floor(pos), k=2*i;
     const x=lerp(p.sp[k],p.sp[k+2],pos-i),y=lerp(p.sp[k+1],p.sp[k+3],pos-i);
@@ -163,6 +176,10 @@ function createEar(node){
       ctx.fillStyle=color;
       ctx.fill();
     }
+  }
+  function canalShift(){
+    const b=Sim.S.T,i=Sim.S.sample;
+    return clamp((test.value==="hallpike"?b.vert[i]:b.eR[i]-VEST.rest)/250,-.42,.42);
   }
   function prepare(){
     // The ossicles move only a few model units. Recheck their visibility
@@ -198,7 +215,11 @@ function createEar(node){
     bones.paint(ctx,items,null,null,selected);
     if(!cam.signals) return;
     for(let i=0;i<6;i++) marker(sound,(time*.5+i/6)%1,20*scale,"#1b79bc",.25+.75*level);
-    marker(coch,(time*.35%1)*.8,6*scale,"#104e9d",.35+.65*level);
+    const peak=Sim.S.W.peakAt/BM_LEN;
+    marker(coch,(time*.35%1)*peak,5*scale,"#104e9d",.35+.65*level);
+    marker(coch,Math.min(.999,peak),9*scale,"#ffbf35",1);
+    const b=Sim.S.T;
+    if(b) marker(canalPaths[test.value==="hallpike"?1:2],.5+canalShift(),6*scale,"#1762ba",1);
     for(let i=0;i<5;i++){
       marker(nerve,(impulse+i/5)%1,3.8*scale,"#fff9d6",.45+.55*level);
       marker(vestib,(time*.21+i/5+.1)%1,3.4*scale,"#fff9d6",.85);
@@ -206,7 +227,7 @@ function createEar(node){
     ctx.globalAlpha=1;
   }
   function pick(x,y){return bones.topFace(x,y)?.part || base.pick(x,y)}
-  return {node,cam,meshes:scene.meshes.concat(bones.meshes),get middle(){return middle},parts,view,step,draw,focusPart,pick,low,
+  return {advance:balanceStep,node,cam,meshes:scene.meshes.concat(bones.meshes),get middle(){return middle},parts,view,step,draw,focusPart,pick,low,
     hint:"Choose an outer, middle or inner ear structure to explore its role.",
     get motion(){return bones.meshes[0].hp[0]},
     faceCount:base.faces()+bones.meshes.reduce((sum,m)=>sum+m.faces.length,0)};
@@ -216,6 +237,7 @@ const ear=createEar($("canvas"));
 mount(ear,eFig,key=>{
   P.sound=key;
   Sim.S.L=soundAt(P);
+  updateHearing();
   renderEar();
   $("output").textContent=Sim.S.L+" dB SPL · Silent simulation";
 },animateEar);

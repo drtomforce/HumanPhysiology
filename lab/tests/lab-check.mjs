@@ -1,3 +1,4 @@
+import {checkPhysiology} from "./physiology.mjs";
 import { checkEars } from "./ears.mjs";
 import { checkEyes } from "./eyes.mjs";
 import { checkBrain } from "./brain.mjs";
@@ -40,6 +41,7 @@ try {
       { executablePath: "/usr/bin/chromium" } : {});
     try {
       await check(browser, base, dir, timed.includes(name));
+      await checkPhysiology(browser,base,dir,name);
       console.log(name, timed.includes(name) ? "checks and timing passed" : "checks passed (timing skipped)");
     } catch (error) {
       console.error(name, error);

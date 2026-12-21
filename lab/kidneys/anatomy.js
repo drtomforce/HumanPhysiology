@@ -1,10 +1,4 @@
-// Settled outputs from Kid.settle() at kf 1 and .35 on organs/kidneys.html.
-const states = {
-  normal:{kf:1,pbs:10,G:124.66257,RBF:1065.897,V:1.200003,uosm:499.999},
-  reduced:{kf:.35,pbs:10,G:64.77239,RBF:1041.2003,V:1.203738,uosm:498.447}
-};
-const Kid={K:{D:states.normal},stat:()=>Kid.K.D};
-const P=Kid.stat, C=name=>"var("+name+")";
+const LEVELS_N=6, C=name=>"var("+name+")";
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const kFig=$("#kidneyFig");
 // Coronal section and dynamic layers from the organ page.

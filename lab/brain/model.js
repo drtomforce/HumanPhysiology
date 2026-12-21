@@ -93,7 +93,7 @@ function createBrain(node){
         const d=(px-x)**2+(py-y)**2;
         if(side*pz>68 && d<best){best=d;index=i}
       });
-      nodes.push({m,index,region});
+      nodes.push({m,index,region,left:side>0});
     }
   }
   hemisphere(1);
@@ -109,6 +109,7 @@ function createBrain(node){
     26,"#d1a477",4,t=>.63+.8*exp(-((t-.35)**2)/.022));
   nodes.push({m:stem,index:Math.floor(stem.n*.67),region:"brainstem"});
   function view(id){
+    if(id==="below"){cam.yaw=90;cam.pitch=-85;vessels.checked=true;updateBrain();return}
     cam.yaw=id==="above"?0:-90;
     cam.pitch=id==="above"?85:0;
   }
@@ -158,14 +159,19 @@ function createBrain(node){
   function step(dt,real,elapsed=t+dt){t=elapsed}
   function draw(){
     const scale=base.paint(detail,lines,line);
+    if(vessels.checked) drawBlood(ctx,scene,t,scale);
     if(!cam.signals) return;
     ctx.globalCompositeOperation="source-atop";
-    for(const {m,index,region,visible} of nodes){
+    for(const {m,index,region,visible,left} of nodes){
       if(!visible) continue;
       const x=m.sp[2*index],y=m.sp[2*index+1];
 
-      const strength=activity(region,t);
+      const strength=activity(region,t,left);
       const r=(28+strength*35)*scale;
+      if(affected(region,left)){
+        ctx.fillStyle="#48294d";ctx.globalAlpha=.78;
+        ctx.beginPath();ctx.arc(x,y,30*scale,0,TAU);ctx.fill();
+      }
       ctx.globalAlpha=strength;
       ctx.drawImage(glow,x-r,y-r,2*r,2*r);
     }
@@ -179,5 +185,5 @@ function createBrain(node){
 const brain=createBrain($("canvas"));
 mount(brain,brainSvg,key=>{
   state=key;
-  $("output").textContent="Brain blood flow · "+Math.round(MET[key].cbf*100)+"% of quiet waking";
+  updateBrain();
 },animateReference);

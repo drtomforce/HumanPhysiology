@@ -48,7 +48,23 @@ function createNephron(node, segments) {
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   // Advance the page simulation once for both views, including after a state reset.
+  let previous;
   function step(dt,real) {
+    const R=Kid.K.R;
+    if(previous!==R){
+      previous=R;
+      // Use renderGlom's relative lumen widths for the two arterioles.
+      const aff=clamp(18/Math.pow(R.m*P().aff,.35),5,26)/18;
+      const eff=clamp(14/Math.pow(P().eff*clamp(1+.18*(R.ang-1),.8,1.8),.35),4,22)/14;
+      for(const m of scene.meshes){
+        if(m.part!=="afferent" && m.part!=="efferent") continue;
+        const radius=m.r*(m.part==="afferent"?aff:eff);
+        m.rings.forEach(({c,e},i)=>{
+          for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+radius*e[j];
+        });
+      }
+      yaw=undefined;
+    }
     if(dt>0) animateNephron(dt);
     dots = neph.dots;
   }

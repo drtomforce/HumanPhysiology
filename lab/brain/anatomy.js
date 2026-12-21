@@ -90,14 +90,16 @@ const anat = { glows: [], view: "out" };
   lab(out, "Spinal cord", 312, 444, "end", "", [316, 440, 344, 438]); lab(out, "Hearing", 300, 290, "end", "", [302, 286, 318, 262]); lab(out, "Vision", 584, 290, "end", "", [570, 280, 534, 256]);
 })();
 const cortical=new Set(["prefrontal","motor","sensory","visual","auditory","broca","wernicke"]);
-function activity(region,t){
+function activity(region,t,left=true){
   let a=ACT[state][region];
   if(state==="n3" && cortical.has(region)) a*=.35+.65*Math.max(0,Math.sin(TAU*.8*t));
   a*=.88+.12*Math.sin(t*2.3+region.length);
   if(region==="motor" && state==="exercise") a*=.75+.25*Math.abs(Math.sin(TAU*1.4*t));
-  return a;
+  if(affected(region,left)) a*=.08;
+  return cortical.has(region)?a*flowFactor():a;
 }
 function animateReference(dt,elapsed){
   actT=elapsed;
+  eegTrace(dt,elapsed);
   for(const g of anat.glows) g.n.setAttribute("opacity",(.85*activity(g.region,actT)).toFixed(3));
 }

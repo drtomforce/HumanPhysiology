@@ -1,0 +1,20 @@
+section.experiment{margin:0 0 1rem;padding:1rem 1.2rem}
+.experiment header{margin:0;color:var(--ink)}
+.experiment h2{font-size:1.16rem}
+.experiment form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end;gap:.8rem 1rem}
+.experiment label{font-size:12px;font-weight:600;min-width:0}
+.experiment label:has([type=checkbox]){display:flex;align-items:center;gap:.3rem;min-height:32px}
+.experiment input,.experiment select{display:block;width:100%;margin:.25rem 0 0;accent-color:var(--accent)}
+.experiment input[type=checkbox]{order:-1;width:17px;height:17px;margin:0}
+.experiment label b{display:block;font-variant-numeric:tabular-nums;color:var(--muted)}
+.experiment .metrics{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.75rem;gap:.75rem 2rem;font-size:.78rem;color:var(--muted)}
+.metrics strong{display:block;color:var(--ink);font:600 1rem/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.experiment p{font-size:.9rem;margin:.5rem 0 0;max-width:90ch}
+.experiment svg{height:auto;max-height:210px;width:100%;display:block}
+@media(max-width:550px){.experiment form{grid-template-columns:repeat(2,minmax(0,1fr))}.experiment .metrics{gap:.5rem 1rem}.experiment select{padding-inline:5px}}
+#brainFig+svg{height:auto;max-height:110px}
+.experiment details{margin-top:.25rem}
+section>.vision{display:grid;grid-template-columns:2fr 1fr;font-size:.8rem;text-align:center;align-items:start}
+.vision svg,.letters{height:auto;max-height:150px;background:#282c34;border-radius:12px;color:#faf8f1;margin-top:.5rem}
+#pathFig:has(#fibres:not([style*="display: none"])){max-height:430px}
+.letters{font:600 clamp(20px,3vw,39px)/1.3 var(--serif);overflow:hidden;padding:.45em 0;letter-spacing:.1em}

@@ -29,7 +29,8 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
 4. **No dependencies.** Plain JavaScript and Canvas 2D, with no libraries, CDNs, npm packages, build step, WebGL or binary assets (models, textures). Geometry is generated in code. Each lab page opens straight from disk (`file://`) in a browser. Use WebGL only if this file is changed to allow it.
 5. **Work through the queue continuously.** In both interactive and scheduled runs, complete as many items in order as time allows. After each item, run both checks in rule 8, verify its acceptance criteria, remove the completed item from the queue and commit it separately. Continue automatically without asking for confirmation.
    - If an item is too large, split it into independently testable parts. Reserve time to verify the last part, record what remains and leave the lab working.
-   - Stop at owner review, when the queue is empty, or when a blocker prevents further work. Follow rule 8 if a check fails. Never skip a prerequisite.
+   - Start with the first open development item. When a queue is absent, empty or ready for owner review, retain outstanding review notes and Fact lines in Status, then open the next unfinished organ in blueprint order and begin setup in the same run if time permits. Skip live organs and those awaiting review. Keep one active development queue. Owner review gates promotion only.
+   - Stop on a blocker, a failed check (rule 8), or when no eligible organs remain. Never skip a prerequisite. Record progress for the next run when time runs out.
 6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
 7. **Keep the baseline.** `lab/heart/` always shows the current site model beside the lab model, so every change can be compared.
 8. **End by pushing to main, but only if everything passes.**
@@ -43,7 +44,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    ```
    If a check fails, push only your branch, add a line `Blocked: <why>` under the item in the queue (on your branch), and stop. Never push a failing `main`. Only merge commits from these branches may touch `lab/` and this file's queue on `main`.
 9. **Commit messages.** Start them with `3D lab (<model>): `, then say what changed and why, and name any budget the change moved (ms per frame, faces). The owner compares providers by these.
-10. **Facts.** The model shows what the heart page already says. If a change adds a physiological claim or number (a timing, a share, a size), add it to the queue item as `Fact: <claim>`. It is checked at promotion, not in the lab.
+10. **Facts.** The model shows what the corresponding organ page already says. If a change adds a physiological claim or number (a timing, a share, a size), add it to the queue item as `Fact: <claim>`. It is checked at promotion, not in the lab.
 
 ## Layout of `lab/`
 
@@ -101,13 +102,23 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
-The heart and revised lungs are live. The kidneys are next in the blueprint.
+The heart and revised lungs are live. The kidneys are in lab setup.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
+## Queue: the kidneys
+
+1. **Setup.** Pair the reference SVG from `organs/kidneys.html` with a minimal R3D nephron in `lab/kidneys/`. Register kidneys in the lab index and runner. Verify both views share reference and reduced filtration inputs, capture both states and record baseline timings.
+   - Input contract: preserve `#nephronFig` and its export label. Read GFR from `Kid.stat().G` (mL/min), and use `nephronState().fEnd` as the dimensionless terminal flow fraction from `fracOsm`. Preserve segment IDs `bowman, pct, tdl, atl, tal, dct, cd`. Match the page's visible-only `animateNephron(dt)` and `renderNephronBands()` updates. Document the remaining selection IDs and time units before coding.
+2. **Performance.** Verify full desktop quality, lower mobile detail, both timing limits and mesh and size budgets. Check that hidden models stop drawing.
+3. **Shading.** Verify readable vessel and tubule contrast in fixed light and dark screenshots.
+4. **Shape.** Trace the glomerular loops and tubule segments against the reference. Verify segment picking and keyboard focus.
+5. **Motion.** Verify filtration and downstream flow respond to the page inputs in both states. Check reduced motion and export sizing.
+6. **Owner review.** Record comparisons, budgets and facts in Status for owner review. Leave promotion to the owner and continue with the brain.
+
 ## Blueprint for the other organs
 
-After heart promotion, open one organ queue at a time. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.
+Open one development queue at a time under rule 5. Use the same sequence of setup, performance, shading, shape, motion and owner review. Reuse the shared renderer from the start.
 
 1. Copy the reference view into an unlisted `lab/<organ>/index.html`. Run the reference and model from identical inputs. Where the page has no 3D view, keep its existing diagram as the reference.
 2. In `lab/<organ>/model.js`, build resting meshes once with `R3D.scene`. Cache deformation data and reuse projection buffers. Keep physiology in the page and supply matching inputs from lab stubs. Document units, selection IDs and the page's update calls before coding.
@@ -133,4 +144,4 @@ In a normal session, on `dev`:
    - `node tests/organ-mobile-check.mjs`.
 3. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
 4. Merge to `main`.
-5. Delete the heart's queue from this file.
+5. Mark the promoted organ live and clear its review notes. Preserve any other active queue.

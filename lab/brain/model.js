@@ -1,0 +1,70 @@
+function createNeuron(node){
+  const canvas = R3D.makeCanvas(node), {ctx} = canvas;
+  const cam = {yaw:0,pitch:0}, scene = R3D.scene(cam,p=>p,900);
+  const low = matchMedia("(max-width:700px)").matches;
+  const center = {c:[130,0,0],r:136};
+  const cell = R3D.rgb("#328f86"), sheath = R3D.rgb("#dcad80");
+  const gold = R3D.rgb("#e79b1e");
+  function tube(id,points,r,color=cell){
+    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:10);
+    m.rings.forEach(({c,e},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+r*e[j];
+    });
+    m.sign.fill(1);
+  }
+  function ball(id,x,y,z,r,color=cell){
+    const m = scene.sphere(id,[x,y,z],[r,r,r],low?4:8,low?6:12);
+    m.col = color;
+    m.dirs.forEach((v,i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j] = m.c[j]+v[j];
+    });
+    m.sign.fill(1);
+  }
+  for(const path of neu.svg.querySelectorAll('path[data-part="dendrites"]')){
+    const points = [], n = low?4:8;
+    for(let i=0;i<=n;i++){
+      const p = path.getPointAtLength(path.getTotalLength()*i/n);
+      points.push([p.x,95-p.y,(66-p.x)*.18]);
+    }
+    tube("dendrites",points,2);
+  }
+  ball("soma",66,0,0,17);
+  tube("axonHillock",[[77,0,0],[96,0,0]],5);
+  tube("axon",[[96,0,0],[222,0,0]],2.4);
+  for(let i=0;i<5;i++){
+    const x = 104+i*22;
+    tube("myelin",[[x,0,0],[x+18,0,0]],7,sheath);
+    ball("nodes",x+20,0,0,3.2,gold);
+  }
+  for(const [x,y,z] of [[250,25,10],[254,-3,-9],[250,-29,6]]){
+    tube("terminal",[[222,0,0],[x,y,z]],1.7);
+    ball("terminal",x,y,z,4.5);
+  }
+  const route = new Float32Array(NODES_X.flatMap(x=>[x,0,0]));
+  const camera = new Float32Array(route.length), screen = new Float32Array(2*NODES_X.length);
+  let selected = "", spike = -1, active = false;
+  function step(dt,real){
+    const s = HH.S, age = s.t-s.spikes.at(-1);
+    spike = age>=0 && age<500/HH_SLOW ? Math.floor(age*HH_SLOW*NODES_X.length/500) : -1;
+    active = s.V > -50;
+  }
+  function focusPart(id){selected = id}
+  function material(m){return m.part===selected || (active && m.part==="soma") ? gold : m.col}
+  function draw(){
+    const {w,h} = canvas;
+    center.r = 136*Math.min(w,h)/Math.min(w,h*1.35);
+    const scale = scene.begin(w,h,center);
+    ctx.clearRect(0,0,w,h);
+    for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+    scene.paint(ctx,scene.faces(material,null,selected,null,ctx),null,null,selected);
+    if(spike>=0){
+      scene.xform(route,camera,screen,NODES_X.length,false);
+      ctx.beginPath();
+      ctx.arc(screen[2*spike],screen[2*spike+1],6*scale,0,2*Math.PI);
+      ctx.fillStyle = "#ffb52e";
+      ctx.fill();
+    }
+  }
+  return {node,cam,step,draw,focusPart,low,get spike(){return spike},
+    faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+}

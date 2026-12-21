@@ -110,7 +110,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the brain
 
-1. **Setup.** Pair #neuronFig with a single R3D neuron using the page’s Hodgkin–Huxley model. Register three cases and measure baseline timings.
 2. **Performance.** Verify both frame limits, desktop and phone tiers, size and visibility.
 3. **Shading.** Compare cell and myelin contrast in light and dark.
 4. **Shape.** Verify dendrites, soma, hillock, nodes, axon and terminals with keyboard selection and picking.

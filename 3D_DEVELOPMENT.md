@@ -104,7 +104,9 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive’s simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-The heart and revised lungs are live. Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
+The heart and lungs are live. The lungs use one simulation for the 2D and 3D views, with 3D selected by default. Check switching and exports with `node tests/lung-views-check.mjs`.
+
+Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
 
 For owner review, compare each model with its deep dive using the healthy comparison and slow motion controls. Timings below are desktop and 4× slowdown in ms/frame. Review sustained drag separately.
 
@@ -115,9 +117,7 @@ For owner review, compare each model with its deep dive using the healthy compar
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-The lab lungs use the deep dive’s six conditions, activity, altitude, respiratory mechanics and gas exchange. Review the preset spirometry curves against the healthy comparison. The gas readings represent steady breathing. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
-
-The lung lab measured 1.60/8.62 ms per frame at 1×/4× with 1,143 faces. The combined checks passed for all five revised labs, including ear and kidney close-up navigation. The live organ pages remain unchanged pending owner review.
+The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
 
 Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check islet attachment, the splenic vessels and the wider aorta from above and behind. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.25/6.93 ms per frame with 3,230 faces.
 

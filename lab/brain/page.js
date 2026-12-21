@@ -61,6 +61,7 @@ let last = performance.now();
 
 function frame(now){
   const dt = Math.min(.05,Math.max(0,(now-last)/1000));
+  if(visible) turnPanel(dt);
   last = now;
   if((visible || svgVisible) && (!paused || dirty)){
     if(!paused) HH.advance(dt*1000/HH_SLOW);
@@ -103,3 +104,5 @@ node.onpointerdown = e=>{
 node.onpointerup = e=>{
   if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) selectPart(model.pick(e.offsetX,e.offsetY));
 };
+
+const turnPanel=modelPanel(model,()=>dirty=true,names);

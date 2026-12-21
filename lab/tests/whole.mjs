@@ -15,7 +15,7 @@ export async function checkWhole(browser,base,dir,name,timed){
   await ready();
   assert.equal(await page.locator(ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
   assert.equal(await page.locator('a[href="closeup.html"]').count(),1);
-  const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js"]
+  const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js","shared/panel.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
   assert(bytes<60000);
   const full=await page.evaluate(()=>{
@@ -40,6 +40,22 @@ export async function checkWhole(browser,base,dir,name,timed){
   const area=await measure();
   assert(area>15000);
   await capture("default");
+  const tag=await page.evaluate(()=>{
+    const l=organ.labels.find(l=>l.shown);
+    return {id:l.id,x:(l.left+l.right)/2,y:l.cy};
+  });
+  const canvas=page.locator("canvas");
+  await canvas.click({position:{x:tag.x,y:tag.y}});
+  assert.equal(await page.locator("#parts [aria-pressed=true]").getAttribute("value"),tag.id);
+  await canvas.press("Escape");
+  assert.equal(await page.locator("#parts [aria-pressed=true]").count(),0);
+  await page.click('[data-layer="labels"]');
+  await ready();
+  assert(await measure()<area);
+  await page.click('[data-layer="signals"]');
+  assert(await page.evaluate(()=>!organ.cam.signals));
+  await page.click('[data-layer="signals"]');
+  // Exercise raw mesh picking independently of the callouts.
   const hits=()=>page.evaluate(()=>{
     const found=new Set();
     for(let x=10;x<organ.node.clientWidth;x+=12)
@@ -50,6 +66,11 @@ export async function checkWhole(browser,base,dir,name,timed){
   for(const id of ear?["pinna","canal","drum","cochlea","canals","nerve","eustachian"]:kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
     ["frontal","parietal","occipital","temporal","brainstem","cerebellum"])
     assert(initial.includes(id),"Missing "+id+" in "+initial);
+  await page.click('[data-layer="labels"]');
+  await page.click('[data-layer="spin"]');
+  await page.waitForFunction(()=>organ.cam.spin && organ.cam.yaw!==-9 && organ.cam.yaw!==-14);
+  await page.click("#home");
+  assert(await page.evaluate(()=>!organ.cam.spin));
   await page.selectOption("select",ear?"street":kidney?"reduced":"exercise");
   await capture("active");
   if(ear){
@@ -136,6 +157,8 @@ export async function checkWhole(browser,base,dir,name,timed){
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto(base+"/"+name+"/index.html");
+  await page.waitForFunction(()=>organ.labels.some(l=>l.shown));
+  assert(await page.locator('[data-layer="spin"]').isDisabled());
   await capture("phone");
   assert(await page.evaluate(n=>organ.low && organ.faceCount<n &&
     document.documentElement.scrollWidth<=innerWidth && $("#play").textContent==="Play",full));

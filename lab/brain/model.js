@@ -158,6 +158,7 @@ function createBrain(node){
   function step(dt,real,elapsed=t+dt){t=elapsed}
   function draw(){
     const scale=base.paint(detail,lines,line);
+    if(!cam.signals) return;
     ctx.globalCompositeOperation="source-atop";
     for(const {m,index,region,visible} of nodes){
       if(!visible) continue;
@@ -171,7 +172,7 @@ function createBrain(node){
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation="source-over";
   }
-  return {node,cam,low,parts,view,step,draw,focusPart:base.focusPart,pick:base.pick,
+  return {node,cam,meshes:scene.meshes,low,parts,view,step,draw,focusPart:base.focusPart,pick:base.pick,
     hint:"Select a lobe, the cerebellum or the brainstem. Rotate to compare the two hemispheres.",
     faceCount:base.faces()};
 }

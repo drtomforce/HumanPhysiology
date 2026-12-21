@@ -18,13 +18,13 @@
 <h1>The kidney</h1>
 <p>Follow blood into the kidney and urine out through the ureter. Open the section to see the collecting system.</p>
 <nav aria-label="Simulation"><select aria-label="State"><option value="normal">Reference</option><option value="reduced">Reduced filtration</option></select><button id="play">Pause</button><output></output></nav>
-<main><section><h2>3D model</h2>
+<main><section><h2>Kidney in 3D</h2>
 <canvas height="440" data-export-name="The kidney in 3D" role="img" aria-label="The kidney. Rotate with arrow keys or drag." tabindex="0"></canvas>
 <div><button data-view="whole" aria-pressed="true">Whole</button><button data-view="section" aria-pressed="false">Section</button><button id="home">Reset view</button></div>
-<p>Drag or use the arrow keys to rotate. Select a structure to highlight it.</p></section>
+<p>Drag or use the arrow keys to rotate. Hover for details or tap to select a structure.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
 <section><h2>Page diagram</h2>
 <svg id="kidneyFig" data-export-name="The kidney in section" viewBox="0 0 560 540" role="img" aria-label="The left kidney cut in half from top to bottom, with urine flowing from the pyramids into the pelvis and ureter"></svg>
 <p>The page shows the left kidney in section. White dots trace blood. Gold dots trace urine.</p></section></main>
-<nav id="parts" aria-label="Structures"></nav><p id="caption" aria-live="polite"></p>
-<script src="../shared/r3d.js"></script><script src="../whole.js"></script>
+
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
 <script src="anatomy.js"></script><script src="model.js"></script></html>

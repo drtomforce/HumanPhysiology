@@ -120,9 +120,9 @@ export async function checkHeart(browser, base, dir, timed = true) {
     sampleBeat(.4);
     m.step(0,20);
     m.draw();
-    // The top panel must be completely outside the phone viewport.
+    // The reference panel must be completely outside the phone viewport.
     const site = panels[0];
-    if (site.model.node.getBoundingClientRect().bottom > 0) throw Error("Site still visible");
+    if (site.model.node.getBoundingClientRect().top < innerHeight) throw Error("Site still visible");
     site.model.draw = () => { throw Error("Offscreen draw"); };
     site.frame(.016,.016);
   }, yaw);

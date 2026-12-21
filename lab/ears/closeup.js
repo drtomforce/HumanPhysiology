@@ -76,6 +76,7 @@ function createMembrane(node){
       ctx.lineWidth = 3;
       ctx.stroke();
     }
+    if(!cam.labels) return;
     ctx.fillStyle = label;
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";

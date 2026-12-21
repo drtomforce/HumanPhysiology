@@ -24,13 +24,13 @@ svg text{fill:var(--ink);font:8px var(--sans);text-anchor:middle}
 <button id="swing" aria-pressed="false">Swing the torch</button>
 <output aria-live="polite"></output>
 </nav>
-<main><section><h2>Page diagram</h2>
-<svg id="pathFig" data-export-name="The visual pathway" viewBox="110 0 340 135" role="img" aria-label="Pupils from the visual pathway diagram"></svg>
-</section><section><h2>3D eyes</h2>
+<main><section><h2>Eyes in 3D</h2>
 <canvas height="300" tabindex="0" role="img" aria-label="Paired eyes. Use arrow keys to rotate and the torch buttons to illuminate either eye." data-export-name="Pupil reflex"></canvas>
-<div>Tap an eye to light it. Drag or use arrow keys to rotate. <button id="reset">Front view</button></div>
+<div>Tap an eye to light it. Drag or use arrow keys to rotate. <button id="reset">Front</button></div>
+<p id="note" aria-live="polite"></p></section><section><h2>Page diagram</h2>
+<svg id="pathFig" data-export-name="The visual pathway" viewBox="110 0 340 135" role="img" aria-label="Pupils from the visual pathway diagram"></svg>
 </section></main>
-<p id="note"></p>
-<script src="../shared/r3d.js"></script><script src="inputs.js"></script>
+
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="inputs.js"></script>
 <script src="model.js"></script><script src="page.js"></script>
 </html>

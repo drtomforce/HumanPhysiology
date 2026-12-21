@@ -103,5 +103,5 @@ function createNephron(node, segments) {
     }
     ctx.globalAlpha = 1;
   }
-  return {node,cam,pick,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+  return {node,cam,meshes:scene.meshes,pick,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
 }

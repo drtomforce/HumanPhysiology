@@ -2,7 +2,7 @@ const site = $("#lab").cloneNode(true);
 site.id = "site";
 site.querySelector("h2").textContent = "Original heart";
 site.querySelectorAll("[id]").forEach(node => node.id = "site-" + node.id);
-$("main").prepend(site);
+$("main").append(site);
 
 function mount(root, prefix, create) {
   const $ = selector => root.querySelector("#" + prefix + selector.slice(1));

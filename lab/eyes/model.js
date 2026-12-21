@@ -2,7 +2,7 @@ function createEyes(node){
   const canvas = R3D.makeCanvas(node), {ctx} = canvas;
   const cam = {yaw:0,pitch:0}, scene = R3D.scene(cam,p=>p,750);
   const low = matchMedia("(max-width:700px)").matches;
-  const n = low?24:40, bands = low?8:14;
+  const n = low?24:36, bands = low?7:10;
   const center = {c:[0,0,0],r:70};
   const ink = R3D.rgb("#12151a"), iris = R3D.rgb("#5f86a6"), white = R3D.rgb("#dfd9cf");
   const cos = new Float32Array(n), sin = new Float32Array(n);
@@ -30,7 +30,8 @@ function createEyes(node){
     ring(m,0,0,24);
     const start = Math.asin(12/26);
     for(let j=0;j<=bands;j++){
-      const angle = start+(Math.PI-start)*j/bands;
+      // The capped camera never exposes the rear pole. Skip its hidden rings.
+      const angle = start+(2.36-start)*j/bands;
       ring(m,j+2,26*Math.sin(angle),26*Math.cos(angle));
     }
     return m;
@@ -48,6 +49,7 @@ function createEyes(node){
     }
   }
   function material(m,i){return i<n?ink:i<2*n?iris:white}
+  const style = getComputedStyle(node);
   function draw(){
     const {w,h} = canvas;
     center.r = 70*Math.min(w,h)/Math.min(w,h*1.48);
@@ -67,7 +69,7 @@ function createEyes(node){
         ctx.fillStyle = "#f0b429";
         ctx.fill();
       }
-      ctx.fillStyle = getComputedStyle(node).color;
+      ctx.fillStyle = style.color;
       ctx.fillText(m===left?"Left":"Right",x,y+36*scale);
     }
   }

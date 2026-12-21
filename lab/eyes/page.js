@@ -17,6 +17,7 @@ const EYE_L = [180,62], EYE_R = [380,62], g = svg;
   }
 for(const [x,name] of [[180,"Left"],[380,"Right"]]) el("text",{x,y:107},svg).textContent = name;
 let visible = false, dirty = true;
+matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
 function change(){
   const pu = Sim.S.pu = pupils(P,V.torch);
   for(const k of ["L","R"]){

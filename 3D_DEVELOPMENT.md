@@ -108,10 +108,17 @@ Kidneys measured 0.91 ms/frame and 4.46 ms/frame at 4× slowdown with the shared
 
 Brain awaits owner review in `lab/brain/`. Compare rest, default pulses and sodium blockade. Both views use single-cell HH spikes instead of the whole-brain animation schedule. Review the illustrative transit, seven selections and cell voltage. No new physiological claims. The 1,758-face model is 3,894 bytes and measured 0.61/2.48 ms per frame including HH updates with camera changes every ten frames. Phone, visibility, reduced motion and export checks passed.
 
+Eyes await owner review in `lab/eyes/`. Compare both pupils with the torch off, left and right in healthy and left optic neuropathy states. Check linked selection and automatic swinging. The reference isolates the eyes from the pathway diagram. No new physiological claims. The 864-face model measured 2.08/10.80 ms per rotating frame and uses 3,476 bytes. Lower phone detail, offscreen suspension, reduced motion and export passed.
+
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-## Queue: the eyes
+## Queue: the ears
 
+1. **Setup.** Pair #waveChart with an uncoiled R3D basilar membrane. Use Sim.S.W.pts, yc and peakAt and the page clock wT. Compare 500 and 4,000 Hz at the same level. Register API, screenshots and baseline timings.
+2. **Performance.** Verify both timing limits, phone detail, mesh, size and visibility.
+3. **Shading.** Check membrane and peak contrast in light and dark.
+4. **Shape.** Verify base-to-apex orientation, picking and keyboard focus.
+5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 
 ## Blueprint for the other organs

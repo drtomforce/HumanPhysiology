@@ -110,7 +110,6 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 ## Queue: the brain
 
-2. **Performance.** Verify both frame limits, desktop and phone tiers, size and visibility.
 3. **Shading.** Compare cell and myelin contrast in light and dark.
 4. **Shape.** Verify dendrites, soma, hillock, nodes, axon and terminals with keyboard selection and picking.
 5. **Motion.** Check voltage and spike response at rest, with stimulation and with sodium channels blocked. Verify reduced motion and export.

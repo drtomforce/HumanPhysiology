@@ -50,15 +50,30 @@ function createNeuron(node){
   }
   function focusPart(id){selected = id}
   function material(m){return m.part===selected || (active && m.part==="soma") ? gold : m.col}
+  const layer = document.createElement("canvas"), surface = layer.getContext("2d");
+  let yaw, pitch, part, scale, lit, width, height;
   function draw(){
     const {w,h} = canvas;
-    center.r = 136*Math.min(w,h)/Math.min(w,h*1.35);
-    const scale = scene.begin(w,h,center);
-    ctx.clearRect(0,0,w,h);
-    for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-    scene.paint(ctx,scene.faces(material,null,selected,null,ctx),null,null,selected);
-    if(spike>=0){
+    if(lit!==active || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
+       width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
+      lit = active;
+      yaw = cam.yaw;
+      pitch = cam.pitch;
+      part = selected;
+      width = w;
+      height = h;
+      layer.width = node.width;
+      layer.height = node.height;
+      surface.setTransform(ctx.getTransform());
+      center.r = 136*Math.min(w,h)/Math.min(w,h*1.35);
+      scale = scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      scene.paint(surface,scene.faces(material,null,selected,null,surface),null,null,selected);
       scene.xform(route,camera,screen,NODES_X.length,false);
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    if(spike>=0){
       ctx.beginPath();
       ctx.arc(screen[2*spike],screen[2*spike+1],6*scale,0,2*Math.PI);
       ctx.fillStyle = "#ffb52e";

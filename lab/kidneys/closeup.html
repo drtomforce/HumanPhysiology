@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One nephron · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+svg{width:100%;display:block;--art:var(--vessel);--s4:var(--nerve);--tubule:var(--surface);--tubule-line:var(--accent);--interstit:var(--surface)}
+svg text{font:12px var(--sans);fill:var(--ink)}
+.k-band{font-weight:bold}.k-hit{fill:none;stroke:transparent;stroke-width:16}
+.k-lead{stroke:var(--muted)}.k-num{font-size:11px}
+nav{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+output{font-weight:600}
+svg [data-part],svg [data-for]{cursor:pointer}
+svg .selected :is(path:not(.k-hit),circle),svg :is(path,circle).selected{stroke:var(--sel);stroke-width:4}
+svg text.selected{font-weight:bold;text-decoration:underline}
+#parts{margin-top:1rem}#parts button{border-radius:8px}
+</style>
+<header><h1>One nephron</h1><a href="index.html">Back to whole organ</a></header>
+<nav aria-label="Filtration">
+<select aria-label="Filtration state"><option>Reference</option><option>Reduced filtration</option></select>
+<button id="pause">Pause</button><output></output>
+</nav>
+<main><section><h2>Page diagram</h2>
+        <svg id="nephronFig" data-export-name="Nephron" viewBox="0 0 560 440" role="img" aria-label="One nephron running from the cortex deep into the medulla, with filtrate flowing along it and changing concentration"></svg>
+</section><section><h2>3D nephron</h2>
+<canvas height="440" tabindex="0" role="img" aria-label="Nephron and filtrate path. Rotate with arrow keys." data-export-name="Nephron 3D"></canvas>
+<p>Drag or use the arrow keys to rotate. <button id="reset">Front view</button></p>
+</section></main>
+<nav id="parts" aria-label="Nephron structures"></nav>
+<p>Follow the dots from Bowman’s capsule through the tubule. Dot colour indicates concentration. The diagram shows the surrounding tissue concentration in mOsm/kg.</p>
+<script src="../shared/r3d.js"></script><script src="reference.js"></script>
+<script src="closeup.js"></script><script src="page.js"></script>
+</html>

@@ -102,20 +102,19 @@ Run both checks after each item or independently testable part. Merge the verifi
 
 ## Status
 
-The heart and revised lungs are live. Kidneys await owner review in `lab/kidneys/`. Compare reference and reduced filtration in light and dark modes. Check the six-loop tuft, linked selection and terminal flow. The lab uses two settled page snapshots. For promotion wire the live page state and call animateNephron only once per frame. The SVG pulse remains reference-only. No new physiological claims.
+The heart and revised lungs are live. Whole-organ correction for owner review. The nephron and neuron are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
 
-Kidneys measured 0.91 ms/frame and 4.46 ms/frame at 4× slowdown with the shared simulation and a camera change every ten frames. Full detail uses 2,108 faces and model.js is 4,898 bytes. The lower phone tier, visibility, reduced motion and export checks passed.
-
-Brain awaits owner review in `lab/brain/`. Compare rest, default pulses and sodium blockade. Both views use single-cell HH spikes instead of the whole-brain animation schedule. Review the illustrative transit, seven selections and cell voltage. No new physiological claims. The 1,758-face model is 3,894 bytes and measured 0.61/2.48 ms per frame including HH updates with camera changes every ten frames. Phone, visibility, reduced motion and export checks passed.
+- Kidney. Compare the intact left kidney and coronal section at reference and reduced filtration. Check the cortex, pyramids, collecting system and blood flow. The lab uses two settled kidney snapshots. Wire the live state at promotion. The intact model measured 0.87/5.52 ms per frame with 2,314 faces.
+- Brain. Inspect both hemispheres, the four lobes, cerebellum and brainstem from the side, above and behind. Check rest, exercise and deep sleep against the lateral diagram. The activity overlay uses the page's regional values for intact circulation. HH voltage and spikes remain confined to the neuron close-up. The whole brain measured 1.24/6.05 ms per frame with 3,042 faces. Both organ benchmarks change the camera every ten frames. Review sustained drag separately.
 
 Eyes await owner review in `lab/eyes/`. Compare both pupils with the torch off, left and right in healthy and left optic neuropathy states. Check linked selection and automatic swinging. The reference isolates the eyes from the pathway diagram. No new physiological claims. The 864-face model measured 2.08/10.80 ms per rotating frame and uses 3,476 bytes. Lower phone detail, offscreen suspension, reduced motion and export passed.
+
+The eye benchmark previously exceeded 12 ms at 4× slowdown. The combined retest passed at 7.74 ms. Recheck during eye work.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
 ## Queue: the ears
 
-4. **Shape.** Verify base-to-apex orientation, picking and keyboard focus.
-   - Blocked: The combined lab run passed ear picking and keyboard checks at 0.86/3.68 ms per frame and all seven quick checks passed. The required eye rotation benchmark measured 1.37/14.73 ms per frame, above the 12 ms throttled limit after earlier passes. Reopen eye performance before closing ear shape. Keep both benchmarks enabled.
 5. **Motion.** Check displacement and peak location against drawWave at both frequencies, reduced motion and export.
 6. **Owner review.** Record comparisons and budgets in Status. Leave promotion to the owner.
 

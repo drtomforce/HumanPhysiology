@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import {stat} from "node:fs/promises";
+import {join} from "node:path";
+
+// A working close-up alone cannot satisfy the organ contract.
+export async function checkWhole(browser,base,dir,name,timed){
+  const kidney=name==="kidneys";
+  const page=await browser.newPage({viewport:{width:1250,height:940}});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.stack));
+  await page.goto(base+"/"+name+"/index.html?fixed");
+  assert.deepEqual(errors,[]);
+  const ready=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  await page.waitForFunction(()=>window.organ && organ.node.width>300);
+  await ready();
+  assert.equal(await page.locator(kidney?"#kidneyFig":"#brainFig").count(),1);
+  assert.equal(await page.locator('a[href="closeup.html"]').count(),1);
+  const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js"]
+    .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
+  assert(bytes<60000);
+  const full=await page.evaluate(()=>{
+    if(organ.low || !organ.cam || !["step","draw","focusPart","pick"].every(k=>typeof organ[k]==="function"))
+      throw Error("Whole-organ API");
+    return organ.faceCount;
+  });
+  assert(full>0 && full<=5000);
+  console.log(name,"whole organ",full,"faces,",bytes,"bytes including reference and controls");
+  const capture=async suffix=>{
+    await ready();
+    await page.screenshot({path:join(dir,name+"-whole-"+suffix+".png"),fullPage:true});
+  };
+  const measure=()=>page.evaluate(()=>{
+    const c=organ.node, ctx=c.getContext("2d");
+    const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+    let count=0;
+    for(let i=3;i<pixels.length;i+=4) if(pixels[i]) count++;
+    return count;
+  });
+  const area=await measure();
+  assert(area>15000);
+  await capture("default");
+  const hits=()=>page.evaluate(()=>{
+    const found=new Set();
+    for(let x=10;x<organ.node.clientWidth;x+=12)
+      for(let y=10;y<organ.node.clientHeight;y+=12) found.add(organ.pick(x,y));
+    return [...found];
+  });
+  const initial=await hits();
+  for(const id of kidney?["cortex","adrenal","ureter","renalVein","renalArtery"]:
+    ["frontal","parietal","occipital","temporal","brainstem","cerebellum"])
+    assert(initial.includes(id),"Missing "+id+" in "+initial);
+  await page.selectOption("select",kidney?"reduced":"exercise");
+  await capture("active");
+  if(kidney){
+    assert(await measure()<area*.9);
+    await page.click('[data-view="section"]');
+    await capture("section");
+    const cut=await hits();
+    assert(cut.includes("pyramid") && cut.includes("pelvis"));
+    assert(await page.evaluate(()=>organ.faceCount<=5000 && Kid.stat().G<70));
+  } else {
+    assert(await page.evaluate(()=>activity("motor",0)>.5 && MET[state].cbf>1));
+    await page.click('[data-view="above"]');
+    await capture("above");
+    assert(await page.evaluate(()=>organ.cam.pitch===85));
+    await page.selectOption("select","n3");
+    await page.click('[data-view="back"]');
+    await capture("back");
+    assert(await page.evaluate(()=>activity("motor",0)<.1 && MET[state].cbf<1));
+  }
+  await page.locator("#parts button").first().press("Enter");
+  assert.equal(await page.locator("#parts button").first().getAttribute("aria-pressed"),"true");
+  await page.locator("#parts button").first().press("Enter");
+  await page.click("#home");
+  const yaw=await page.evaluate(()=>organ.cam.yaw);
+  await page.locator("canvas").press("ArrowRight");
+  assert.equal(await page.evaluate(()=>organ.cam.yaw),yaw+12);
+  await page.emulateMedia({colorScheme:"dark"});
+  await capture("dark");
+  assert(await page.evaluate(()=>{
+    const c=organ.node,w=c.width,h=c.height;
+    window.__exportDpr=2;
+    c.__fit();organ.draw();
+    const ok=c.width===Math.round(c.getBoundingClientRect().width*2) && c.height===2*h;
+    delete window.__exportDpr;
+    c.__fit();organ.draw();
+    return ok;
+  }));
+  await page.selectOption("select",{index:0});
+  await page.click("#home");
+  await ready();
+  if(timed){
+    const session=await page.context().newCDPSession(page);
+    for(const rate of [1,4]){
+      await session.send("Emulation.setCPUThrottlingRate",{rate});
+      const ms=await page.evaluate(()=>{
+        function run(n){
+          const start=performance.now();
+          for(let i=0;i<n;i++){
+            if(i%10===0) organ.cam.yaw+=2;
+            organ.step(1/60,1/60);
+            organ.draw();
+          }
+          return (performance.now()-start)/n;
+        }
+        run(20);
+        return run(80);
+      });
+      console.log(name,"whole organ",rate+"x",ms.toFixed(2),"ms/frame");
+      assert(ms<=(rate===1?4:12));
+    }
+    await session.send("Emulation.setCPUThrottlingRate",{rate:1});
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(base+"/"+name+"/index.html");
+  await capture("phone");
+  assert(await page.evaluate(n=>organ.low && organ.faceCount<n &&
+    document.documentElement.scrollWidth<=innerWidth && $("#play").textContent==="Play",full));
+  await page.evaluate(()=>{
+    const draw=organ.draw;
+    window.framesDrawn=0;
+    organ.draw=()=>{framesDrawn++;draw()};
+    $("#play").click();
+  });
+  await page.waitForFunction(()=>framesDrawn>=3);
+  await page.evaluate(()=>organ.node.style.transform="translateY(200vh)");
+  await page.waitForTimeout(200);
+  const before=await page.evaluate(()=>framesDrawn);
+  await page.waitForTimeout(160);
+  assert.equal(await page.evaluate(()=>framesDrawn),before);
+  await page.evaluate(()=>organ.node.style.transform="");
+  await page.waitForFunction(n=>framesDrawn>n,before);
+  assert.deepEqual(errors,[]);
+  await page.close();
+}

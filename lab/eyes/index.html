@@ -15,19 +15,21 @@ svg{display:block;width:100%;max-height:300px}
 .pw-eye{fill:#3a3a3e;stroke:#77706a}.pw-iris{fill:#7aa0c0}.pw-torch{fill:#e8b83a}
 }
 svg text{fill:var(--ink);font:8px var(--sans);text-anchor:middle}
+.vision svg text{fill:white;font:12px var(--sans)}
+.vision small{display:block;margin:.4rem 0;color:var(--muted)}
 </style>
 <header><h1>Eyes · Focus and vision</h1><a href="../index.html">3D physiology lab</a></header>
-<p>Shine a torch into one eye and watch both pupils. Open Optical section to focus light or Visual pathways to trace a lesion.</p>
+<p>Facing the patient, you see their right eye on your left. Shine a torch into either eye. Open Optical section to focus light or Visual pathways to trace a lesion.</p>
 <nav aria-label="Comparison">
 <select aria-label="Condition"><option value="none">Healthy</option><option value="lon">Left optic neuropathy</option></select>
-<fieldset id="torchChoice"><legend>Torch</legend><button value="off">Off</button><button value="L">Left eye</button><button value="R">Right eye</button></fieldset>
+<fieldset id="torchChoice"><legend>Torch</legend><button value="off">Off</button><button value="R">Right eye</button><button value="L">Left eye</button></fieldset>
 <button id="swing" aria-pressed="false">Swing the torch</button>
 <output aria-live="polite"></output>
 </nav>
 <main><section><h2>Eyes in 3D</h2>
 <canvas height="300" tabindex="0" role="img" aria-label="Paired eyes. Use arrow keys to rotate and the torch buttons to illuminate either eye." data-export-name="Pupil reflex"></canvas>
 <div>Tap an eye to light it. Drag or use arrow keys to rotate. <button id="reset">Front</button></div>
-<p id="note" aria-live="polite"></p></section><section><h2>Page diagram</h2>
+<p id="note" aria-live="polite"></p></section><section><h2>Eyes and visual pathways</h2>
 <svg id="pathFig" data-export-name="The visual pathway" viewBox="110 0 340 135" role="img" aria-label="Pupils from the visual pathway diagram"></svg>
 </section></main>
 

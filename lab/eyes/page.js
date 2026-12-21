@@ -8,14 +8,14 @@ function el(tag,attrs,parent){
   parent.append(element);
   return element;
 }
-const EYE_L = [180,62], EYE_R = [380,62], g = svg;
+const EYE_L = [380,62], EYE_R = [180,62], g = svg;
   for (const [k, [x, y]] of [["L", EYE_L], ["R", EYE_R]]){
     el("circle", { cx: x, cy: y, r: 26, class: "pw-eye", "data-part": "retina" }, g);
     el("circle", { cx: x, cy: y, r: 12, class: "pw-iris", "pointer-events": "none" }, g);
     PW.pupils[k] = el("circle", { cx: x, cy: y, r: 4, class: "pw-pupil", "pointer-events": "none" }, g);
     PW.torch[k] = el("path", { d: `M${x} ${y - 52} L${x - 10} ${y - 30} L${x + 10} ${y - 30}Z`, class: "pw-torch", opacity: 0, "pointer-events": "none" }, g);
   }
-for(const [x,name] of [[180,"Left"],[380,"Right"]]) el("text",{x,y:107},svg).textContent = name;
+for(const [x,name] of [[EYE_R[0]-25,"Right"],[EYE_L[0]+25,"Left"]]) el("text",{x,y:107,style:"font-size:13px"},svg).textContent = name;
 buildPathway(svg);
 let visible = false, dirty = true;
 matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
@@ -30,7 +30,7 @@ function change(){
   }
   for(const button of document.querySelectorAll("#torchChoice button"))
     button.setAttribute("aria-pressed",button.value===V.torch);
-  $("output").textContent = "Pupil diameter · Left "+pu.L.toFixed(2)+" mm · Right "+pu.R.toFixed(2)+" mm";
+  $("output").textContent = "Pupil diameter · Right "+pu.R.toFixed(2)+" mm · Left "+pu.L.toFixed(2)+" mm";
   $("#note").textContent = P.lesion==="lon"
     ? "With left optic neuropathy, shining the torch into the left eye produces less constriction in both pupils. Compare the right eye with the same light."
     : "Light entering either healthy eye causes both pupils to constrict. Try left optic neuropathy to see how a weaker signal changes the response.";

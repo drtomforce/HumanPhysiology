@@ -37,7 +37,7 @@ function createEyes(node){
     }
     return m;
   }
-  const left = eye("L",-39), right = eye("R",39);
+  const left = eye("L",39), right = eye("R",-39);
   const centres = new Float32Array([left.x,0,0,right.x,0,0]);
   const camera = new Float32Array(6), anchors = new Float32Array(4);
   function pick(x,y){return scene.topFace(x,y)?.part || ""}
@@ -115,9 +115,9 @@ function createEyes(node){
       ctx.font="12px system-ui";
       const m=V.torch==="L"?right:left;
       const s=m.sp, i=Math.round(n*.38)*2, j=Math.round(n*.13)*2;
-      label("Pupil",s[0],s[1],m===left?w*.28:w*.72);
-      label("Iris",(s[2*n+i]+s[4*n+i])/2,(s[2*n+i+1]+s[4*n+i+1])/2,m===left?w*.08:w*.52);
-      label("Sclera",s[8*n+j],s[8*n+j+1],m===left?w*.48:w*.92);
+      label("Pupil",s[0],s[1],m===right?w*.28:w*.72);
+      label("Iris",(s[2*n+i]+s[4*n+i])/2,(s[2*n+i+1]+s[4*n+i+1])/2,m===right?w*.08:w*.52);
+      label("Sclera",s[8*n+j],s[8*n+j+1],m===right?w*.48:w*.92);
     }
   }
   return {node,cam,pick,step,draw,focusPart,low,left,right,get faceCount(){return section.checked?cut.faces:2*left.faces.length}};

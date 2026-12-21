@@ -1322,6 +1322,10 @@ canvas.trace{ display:block; width:100%; }
     <div class="now" data-now></div>
   </div>
 
+  <div class="wrap">
+    <div class="cond-row" data-conditions role="group" aria-label="Lung condition for the whole page"><span>The lungs are</span></div>
+  </div>
+
   <!-- ANATOMY -->
   <section class="sec wrap" id="anatomy" data-section>
     <div class="sec-head">
@@ -1329,7 +1333,6 @@ canvas.trace{ display:block; width:100%; }
       <h2 data-title></h2>
       <p class="prose" data-text="sections.anatomy.intro"></p>
     </div>
-    <div class="cond-row" data-conditions><span>The lungs are</span></div>
     <div class="sec-grid">
       <div class="panel fig">
         <div class="fig-tools" id="lungDisplay" role="group" aria-label="Lung view">
@@ -1386,7 +1389,7 @@ canvas.trace{ display:block; width:100%; }
       <h2 data-title></h2>
       <p class="prose" data-text="sections.mechanics.intro"></p>
     </div>
-    <div class="cond-row" data-conditions><span>The lungs are</span></div>
+    <div class="lung-section-body">
     <div class="sec-grid">
       <div class="panel fig">
         <h3>Pressures, flow and volume in each breath</h3>
@@ -1447,6 +1450,7 @@ canvas.trace{ display:block; width:100%; }
         </div>
       </aside>
     </div>
+    </div>
   </section>
 
   <!-- GAS EXCHANGE -->
@@ -1456,7 +1460,7 @@ canvas.trace{ display:block; width:100%; }
       <h2 data-title></h2>
       <p class="prose" data-text="sections.exchange.intro"></p>
     </div>
-    <div class="cond-row" data-conditions><span>The lungs are</span></div>
+    <div class="lung-section-body">
     <div class="sec-grid">
       <div class="panel fig">
         <h3>One red cell crossing one alveolus</h3>
@@ -1503,6 +1507,7 @@ canvas.trace{ display:block; width:100%; }
         </div>
       </aside>
     </div>
+    </div>
   </section>
 
   <!-- CONTROL -->
@@ -1512,6 +1517,7 @@ canvas.trace{ display:block; width:100%; }
       <h2 data-title></h2>
       <p class="prose" data-text="sections.control.intro"></p>
     </div>
+    <div class="lung-section-body">
     <div class="sec-grid">
       <div class="panel fig">
         <svg id="controlFig" data-export-name="Control of breathing" viewBox="0 0 560 430" role="img" aria-label="The control circuit of breathing: brainstem, chemoreceptors, nerves and breathing muscles"></svg>
@@ -1536,6 +1542,7 @@ canvas.trace{ display:block; width:100%; }
           <div class="readouts" id="ctlRO"></div>
         </div>
       </aside>
+    </div>
     </div>
   </section>
 
@@ -5179,7 +5186,7 @@ function lungModel(node,Lung) {
   shell(1);
   // All structures share the same camera, depth ordering and hit testing.
   const airways=[], vessels=[], ribs=[], dots=[];
-  const palette={}, colors={};
+  const palette={}, colors={bulla:R3D.rgb("#fffdf6")};
   function recolor() {
     const css=getComputedStyle(node);
     for(const key of ["lung","lung-2","lung-line","airway","airway-line","air","air-used","sel","ink","surface","muted","diaphragm","rib-line","pleura","blood-co2","blood-o2","myo","consol","clot"]) {
@@ -5297,13 +5304,19 @@ function lungModel(node,Lung) {
   }
   const clot=sphere("pulmonaryArteries","clot",[-.71,-.414,-.303],[.054,.054,.054],4,6);
   clot.layer="vessels";
+  // Keep the entire air space inside the upper lobe. These spheres undergo
+  // the same expansion and rotation as the surrounding lung tissue.
+  for(const side of [-1,1]) {
+    for(const [x,y,z,r] of [[.43,.83,.03,.075],[.58,.65,.14,.088],[.37,.57,-.14,.06],[.69,.40,-.045,.065]]) {
+      sphere(side<0?"rul":"lul","bulla",[side*x,y,z],[r,r,r],low?4:6,low?7:10);
+    }
+  }
   const count=scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
   for(const m of scene.meshes) m.drawItems.forEach((item,i)=>{
     item.id=m.part || m.parts[i];
     if(m.kind==="lung"){
       const k=item.f[0]*3;
       item.consolidated=item.id==="rll" && m.rest[k]<-.76 && m.rest[k+1]<-.55;
-      item.bulla=(item.id==="rul" || item.id==="lul") && i%13===3;
     }
     item.seam=m.kind==="lung" && m.ao[i]===.87;
   });
@@ -5398,6 +5411,7 @@ function lungModel(node,Lung) {
     unit=scene.begin(w,h,centre);
     scene.meshes.length=0;
     for(const m of all) {
+      if(m.color==="bulla" && (!cam.glass || Lung.S.cond!=="copd")) continue;
       if((m===clot && Lung.S.cond!=="pe") || (m.layer && !cam[m.layer])) continue;
       project(m);
       if(!cam.glass || m.kind!=="lung") scene.meshes.push(m);
@@ -5491,9 +5505,8 @@ function lungModel(node,Lung) {
         // visible faces so they follow the lung during rotation and breathing.
         const patch=shell && it.consolidated && Lung.S.cond==="pneumonia";
         const scar=shell && Lung.S.cond==="fibrosis";
-        const bulla=shell && it.bulla && Lung.S.cond==="copd";
         const exposed=shell && cam.glass && active!==it.id;
-        if(exposed && !patch && !scar && !bulla) continue;
+        if(exposed && !patch && !scar) continue;
         const paint=shell && cam.glass ? palette.sel : it.col;
         ctx.beginPath();
         for(let j=0;j<f.length;j++) ctx.lineTo(p[2*f[j]],p[2*f[j]+1]);
@@ -5504,10 +5517,6 @@ function lungModel(node,Lung) {
         }
         if(scar){
           ctx.globalAlpha=.42;ctx.strokeStyle=palette["lung-line"];ctx.lineWidth=.8;ctx.stroke();ctx.globalAlpha=1;
-        }
-        if(bulla){
-          ctx.beginPath();ctx.arc(p[2*f[0]],p[2*f[0]+1],unit*.065,0,Math.PI*2);
-          ctx.fillStyle=palette.surface;ctx.fill();ctx.strokeStyle=palette["lung-line"];ctx.lineWidth=1;ctx.stroke();
         }
       }
     }

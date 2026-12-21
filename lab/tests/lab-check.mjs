@@ -21,6 +21,10 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
 const checks = {heart:checkHeart, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars,
+  spleen:async(browser,base,dir,timed)=>{
+    await checkWhole(browser,base,dir,"spleen",timed);
+    await checkWhole(browser,base,dir,"spleen",timed,"closeup");
+  },
   liver:async(browser,base,dir,timed)=>{
     await checkWhole(browser,base,dir,"liver",timed);
     await checkWhole(browser,base,dir,"liver",timed,"closeup");

@@ -123,9 +123,11 @@ Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous gl
 
 Liver and linked lobule await owner review in `lab/liver/`. Review the surface, cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Whole liver 0.93/4.51 ms per frame (2,186 faces), lobule 1.25/6.27 (1,584 faces) at 1×/4×.
 
+Spleen and linked slit close-up await owner review in `lab/spleen/`. Compare normal, enlarged and removed states, then inspect membrane loss and survival. Size is capped visually and trapping is exaggerated. Whole spleen 0.74/4.07 ms per frame (1,340 faces), slits 0.91/7.79 (2,888 faces) at 1×/4×.
+
 ## Queue
 
-1. Spleen. Start with the whole spleen and the spleen view of `#anatFig` in `organs/spleen.html`. Use `buildSpleen()` and `Sim.F` to match size, function and removal. Compare normal, enlarged and absent spleen states. Keep red cell passage through slits as a close-up.
+1. Gut. Start with the whole digestive tract in `#tractFig` from `organs/gut.html`. Use `buildTract()`, `animateTract(dt)` and the meal clock to show stomach volume and transit from `Sim.R.vol`, `Sim.R.left` and `Sim.R.col`. Compare healthy emptying with diabetic gastroparesis at two and four hours. Keep the gut wall as a linked close-up.
 
 ## Blueprint for the other organs
 

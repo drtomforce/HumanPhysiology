@@ -3,7 +3,7 @@ import {join} from "node:path";
 
 // Exercise the actual inputs, including the trip from organ to close-up.
 export async function checkPhysiology(browser,base,dir,name){
-  if(!["brain","kidneys","eyes","ears"].includes(name)) return;
+  if(!["brain","kidneys","eyes","ears","lungs"].includes(name)) return;
   const page=await browser.newPage({viewport:{width:1250,height:1000},reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -21,7 +21,37 @@ export async function checkPhysiology(browser,base,dir,name){
   await check("compare");
   await check("slow");
   assert(await page.evaluate(()=>experiment.speed===.25 && document.querySelector(".metrics").innerText.includes("Healthy")));
-  if(name==="brain"){
+  if(name==="lungs"){
+    const normal=await page.evaluate(()=>[S.PaO2,S.VE,S.PaCO2,S.zones[1].Q]);
+    await select("phase","exercise");
+    assert(await page.evaluate(v=>S.VE>v && S.f>20,normal[1]));
+    await select("phase","rest");
+    await set("altitude",3000);
+    assert(await page.evaluate(v=>S.PaO2<v,normal[0]));
+    await set("altitude",0);
+    await check("carbon");
+    assert(await page.evaluate(v=>S.PaCO2>v,normal[2]));
+    await page.uncheck("#carbon");
+    await select("condition","pe");
+    assert(await page.evaluate(q=>S.zones[1].Q<q,normal[3]));
+    await select("condition","pneumonia");
+    assert(await page.evaluate(()=>S.zones[2].vq<S.zones[1].vq));
+    await select("condition","fibrosis");
+    assert(await page.evaluate(()=>Lung.forced().fvc<healthy.forced().fvc));
+    await select("condition","copd");
+    await set("resistance",1.5);
+    assert(await page.evaluate(()=>S.airwayScale<.6 && Lung.forced().fev1<healthy.forced().fev1));
+    await page.click("#spiroBtn");
+    await page.evaluate(()=>{
+      play(false);
+      for(let i=0;i<36;i++) Lung.mechanics(.1);
+      refresh();
+    });
+    assert(await page.evaluate(()=>S.man.stage===2 && S.flow<0 && $("#cursor").style.display!=="none"));
+    await screenshot("spirometry");
+    await page.click("#out");
+    assert(await page.evaluate(()=>!S.man && S.flow===0));
+  }else if(name==="brain"){
     await select("stroke","mcaL");
     assert(await page.evaluate(()=>vessels.checked && activity("motor",0)<activity("motor",0,false)*.1 &&
       STROKES[stroke.value].flow.m1L===0 && document.querySelector("output").textContent.includes("560")));

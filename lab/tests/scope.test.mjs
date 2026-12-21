@@ -21,7 +21,7 @@ test("whole-organ controls and close-up changes run their organ benchmarks",()=>
   assert.deepEqual(timingScope(models,["brain"],["lab/kidneys/closeup.js"]),["brain","kidneys"]);
 });
 test("experiment controls cover all four labs and an equation change covers its organ",()=>{
-  const models=["heart","brain","kidneys","ears","eyes"];
+  const models=["heart","brain","kidneys","ears","eyes","lungs"];
   assert.deepEqual(timingScope(models,["brain"],["lab/experiment.js"]),models.slice(1));
   assert.deepEqual(timingScope(models,["brain"],["lab/eyes/optics.js"]),["brain","eyes"]);
 });

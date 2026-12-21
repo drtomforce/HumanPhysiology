@@ -177,9 +177,9 @@ function lungModel(node,Lung) {
   }
   function project(m) {
     const p=m.hp, r=m.rest;
-    const narrow=Lung.S.cond==="asthma" && (m.part==="bronchi" || m.part==="bronchioles");
+    const narrow=(m.part==="bronchi" || m.part==="bronchioles");
     if(m.rings) {
-      const radius=m.r*(narrow ? .55:1);
+      const radius=m.r*(narrow ? Lung.S.airwayScale:1);
       for(let i=0;i<m.n;i++) {
         const q=m.rings[i];
         for(let j=0;j<3;j++) p[3*i+j]=q.c[j]+q.e[j]*radius*q.s;

@@ -115,11 +115,13 @@ For owner review, compare each model with its deep dive using the healthy compar
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
-The lab lungs measured 2.03/11.37 ms per frame at 1×/4× with 1,287 faces. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
+The lab lungs use the deep dive’s six conditions, activity, altitude, respiratory mechanics and gas exchange. Review the preset spirometry curves against the healthy comparison. The gas readings represent steady breathing. The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
 
 ## Queue
 
-1. Connect the whole lungs to the lung deep dive and verify mechanics, gas exchange and spirometry.
+1. Finish lung physiology verification. Profile the 3D drawing loop and verify ear close-up navigation before repeating the combined checks.
+   - Blocked: Lungs measured 2.70/12.14 ms per frame at 1×/4× with 1,287 faces. The 4× limit is 12 ms. Isolated lung physiology and all seven quick site checks passed.
+   - Blocked: The combined run also reported Sim is not defined after opening the ear close-up in lab/tests/physiology.mjs. The same check passed in the previous run.
 
 ## Blueprint for the other organs
 

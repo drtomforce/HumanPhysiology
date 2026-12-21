@@ -108,7 +108,7 @@ The heart and revised lungs are live. Whole-organ correction for owner review. T
 
 For owner review, compare each model with its deep dive using the healthy comparison and slow motion controls. Timings below are desktop and 4× slowdown in ms/frame. Review sustained drag separately.
 
-- Kidney. Check the intact kidney and section as pressure, vascular resistance, ADH and hydration change. Follow the same settings into the nephron and back. Whole kidney 1.38/7.75 with 2,314 faces.
+- Kidney. Check the intact kidney and section as pressure, vascular resistance, ADH and hydration change. Follow the same settings into the nephron and back. Whole kidney 1.33/6.97 with 2,314 faces. Nephron 1.27/9.81 with 1,484 faces. Linked settings passed.
 - Brain. Inspect the lobes, cerebellum and brainstem. Check collateral flow from below after carotid occlusion. Compare regional activity and the stage-dependent EEG. HH voltage and spikes remain in the neuron close-up. Whole brain 1.18/6.94 with 3,042 faces. Neuron 0.95/3.78.
 - Eyes. Check the swinging torch and both pupils, then compare accommodation with age, corrective lenses, pressure and visual pathway lesions. The optical section uses a schematic reduced eye and illustrative blur. Paired eyes 1.24/6.78 with 864 faces.
 - Ear. Compare quiet room, conversation and busy street. Follow the exaggerated ossicular motion, compare peaks at 500 and 4,000 Hz and check eye movements during vestibular tests. Whole ear 1.35/7.73 with 2,261 faces. Membrane 1.03/3.60 with 560 faces.
@@ -119,8 +119,7 @@ The lab lungs measured 2.03/11.37 ms per frame at 1×/4× with 1,287 faces. The 
 
 ## Queue
 
-1. Finish the four whole-organ physiology labs. Profile the nephron close-up, preserve the linked renal settings and rerun all four benchmarks and the quick suite.
-   - Blocked: Nephron (2,108 faces) measured 1.44/13.55 ms per frame, exceeding the 12 ms limit at 4× slowdown. The combined runner skipped the subsequent kidney physiology assertions. The isolated physiology checks and all seven quick site checks passed.
+1. Connect the whole lungs to the lung deep dive and verify mechanics, gas exchange and spirometry.
 
 ## Blueprint for the other organs
 

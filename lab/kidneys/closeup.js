@@ -6,7 +6,7 @@ function createNephron(node, segments) {
   const path = new Float32Array((segments.at(-1).s1+1)*3);
   const projected = new Float32Array(path.length/3*2), camera = new Float32Array(path.length);
   function tube(id, points, radius, color) {
-    const m = scene.tube(id,[0,0,0],points,radius,R3D.rgb(color),1,low?5:8);
+    const m = scene.tube(id,[0,0,0],points,radius,R3D.rgb(color),1,low?5:6);
     m.rings.forEach(({c,e},i)=>{
       for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+radius*e[j];
     });
@@ -42,9 +42,9 @@ function createNephron(node, segments) {
     }
     tube(id,points,thickness,color);
   }
-  loop("bowman",112,70,0,30,3,"#358c85",low?18:32);
+  loop("bowman",112,70,0,30,3,"#358c85",low?18:26);
   for(const [x,y,z] of [[104,62,4],[118,60,7],[124,74,3],[110,82,6],[98,76,2],[112,70,11]])
-    loop("glomerulus",x,y,z,8,2.1,red,low?8:12);
+    loop("glomerulus",x,y,z,8,2.1,red,low?8:10);
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   // Advance the page simulation once for both views, including after a state reset.
@@ -93,8 +93,10 @@ function createNephron(node, segments) {
       part = selected;
       width = w;
       height = h;
-      layer.width = node.width;
-      layer.height = node.height;
+      if(layer.width!==node.width) layer.width = node.width;
+      if(layer.height!==node.height) layer.height = node.height;
+      surface.resetTransform();
+      surface.clearRect(0,0,layer.width,layer.height);
       surface.setTransform(ctx.getTransform());
       scale = scene.begin(w,h,center);
       for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);

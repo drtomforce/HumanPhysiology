@@ -1,3 +1,4 @@
+import {checkWhole} from "./whole.mjs";
 import {checkPhysiology} from "./physiology.mjs";
 import { checkEars } from "./ears.mjs";
 import { checkEyes } from "./eyes.mjs";
@@ -19,7 +20,8 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {heart:checkHeart, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars};
+const checks = {heart:checkHeart, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars,
+  pancreas:(browser,base,dir,timed)=>checkWhole(browser,base,dir,"pancreas",timed)};
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));
 const dir = mkdtempSync(join(tmpdir(), "organ-lab-"));

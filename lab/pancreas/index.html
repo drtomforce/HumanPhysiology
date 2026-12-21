@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>The pancreas · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css">
+<style>
+:root{
+  --panc:#e7b98f; --panc-2:#d9a274; --panc-line:#9a6a44; --inflam:#e0705a; --fibro:#d8cbb8; --fatty:#efd98a;
+  --duo:#e9a8a0; --duo-line:#a7605a; --spleen:#8e4a6a; --stomach:#e6b3a8;
+  --portal:#7b5fb5; --artery:#c2414b; --vein:#4f5fb0; --bile:#7fa33a; --duct:#4fa3b8; --juice:#5fb7cf;
+  --ins:#2a78d6; --gcg:#e08a1a; --som:#1baf7a; --pp:#8a5cc4; --glu:#e0a020; --ca:#d9473a; --kion:#7d6f62; --cl:#3fa86b; --hco3:#2fa39a; --na:#c2569a;
+  --enz:#b0632a; --zym:#8a4a1e; --mucus:#b9c7a4; --lymph:#3f8fe0; --amyloid:#e59ab8; --cell:#f2d8c2; --cell-line:#b88a68; --nuc:#7d5a8e; --cap:#f2b4b0; --ket:#8a5cc4; --mito:#c98a6b;
+}
+.p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.p-label.in{ fill:var(--ink); font-weight:600; }
+.p-label.sm{ font-size:10.5px; }
+.p-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.p-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .p-label, .hide-labels .p-lead{ display:none; }
+.p-num{ font:600 11.5px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
+.p-ion{ font:600 9.5px var(--sans); pointer-events:none; }
+.p-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+
+#pancFig [data-part].chosen{filter:drop-shadow(0 0 3px #d69510);stroke:#d69510;stroke-width:3}
+#pancFig .p-hit{pointer-events:stroke}
+#pancFig .p-lead{pointer-events:none}
+#trace{height:auto;max-height:165px}
+</style>
+<header><a href="../index.html">← 3D physiology lab</a></header>
+<h1>The pancreas</h1>
+<p>Trace insulin and glucagon to the liver through the portal vein. Follow digestive juice along the main duct into the duodenum.</p>
+<nav aria-label="Simulation"><label>Glucose test <select><option value="ogtt">Glucose drink</option><option value="iv">Glucose by vein</option><option value="clamp">Insulin clamp</option></select></label><button id="play">Pause</button><output></output></nav>
+<main><section><h2>Pancreas in 3D</h2>
+<canvas height="440" data-export-name="Pancreas in 3D" role="img" aria-label="Whole pancreas, ducts and vessels. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Front</button></div>
+<p>Rotate to see the vessels behind the gland. Flow markers remain visible through tissue.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section><h2>Pancreas and ducts</h2>
+        <svg id="pancFig" data-export-name="Pancreas and its ducts" viewBox="0 0 600 430" role="img" aria-label="The pancreas from the front, lying in the curve of the duodenum, with its head, neck, body, tail and uncinate process, the main and accessory ducts, the common bile duct and the sphincter of Oddi, the splenic artery and vein and the portal vein, with juice flowing to the duodenum and hormones to the liver"></svg>
+
+<p>Blue dots show insulin, amber dots show glucagon and turquoise dots show digestive juice.</p>
+<h2>Blood glucose · mmol/L</h2>
+<svg id="trace" viewBox="0 0 480 156" role="img" aria-label="Glucose over three hours. Dashed line shows healthy comparison when enabled."></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="anatomy.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="page.js"></script></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One neuron · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+svg{display:block;width:100%;--axon:var(--accent);--myelin:var(--skin);--myelin-line:var(--skin-line);--cortex-line:var(--ink);--spike:var(--wave-a)}
+text{fill:var(--ink)} nav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+output{font-weight:600}
+svg [data-part]{cursor:pointer} svg .selected{stroke:#ab78d1;stroke-width:3px}
+</style>
+<header><h1>One neuron</h1><a href="../index.html">3D physiology lab</a></header>
+<p>Explore a single cell’s membrane voltage. A gold marker follows each spike along the axon. Its travel time is illustrative.</p>
+<nav aria-label="Cell conditions"><select aria-label="Condition"><option>Rest</option><option selected>Stimulus</option><option>Sodium channel blockade</option></select>
+<button id="play">Pause</button><output></output></nav>
+<main><section><h2>Page diagram</h2>
+<svg id="neuronFig" data-export-name="Neuron" viewBox="0 0 260 190" role="img" aria-label="A neuron with an impulse running along its axon"></svg>
+</section><section><h2>3D neuron</h2>
+<canvas height="400" data-export-name="Neuron 3D" tabindex="0" role="img" aria-label="Single neuron. Drag or use arrow keys to rotate."></canvas>
+<div>Drag or use arrow keys to rotate. <button id="reset">Front view</button></div>
+</section></main>
+<nav id="parts" aria-label="Neuron structures"></nav>
+<p>Stimulus and blockade use the same current pulses. Compare whether the cell fires when sodium channels are blocked.</p>
+<script src="../shared/r3d.js"></script><script src="reference.js"></script>
+<script src="model.js"></script><script src="page.js"></script>
+</html>

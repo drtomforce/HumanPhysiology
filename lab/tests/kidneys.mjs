@@ -30,6 +30,58 @@ export async function checkKidneys(browser,base,dir,timed){
     assert(data[2]>0 && data[3]);
     await page.screenshot({path:join(dir,"kidneys-"+index+".png")});
   }
+  await page.emulateMedia({colorScheme:"dark"});
+  await page.waitForTimeout(100);
+  await page.screenshot({path:join(dir,"kidneys-dark.png")});
+  await page.emulateMedia({colorScheme:"light"});
+  const hits = await page.evaluate(()=>{
+    const ids = new Set();
+    for(let y=0;y<node.clientHeight;y+=2) for(let x=0;x<node.clientWidth;x+=2) ids.add(model.pick(x,y));
+    return [...buttons.keys()].filter(id=>!ids.has(id));
+  });
+  assert.deepEqual(hits,[]);
+  const duct = page.getByRole("button",{name:"Collecting duct"});
+  await duct.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await duct.getAttribute("aria-pressed"),"true");
+  assert(await page.locator("#nephronFig [data-part=cd].selected").count());
+  await page.keyboard.press("Space");
+  await page.locator("canvas").press("ArrowRight");
+  assert.equal(await page.evaluate(()=>model.cam.yaw),10);
+  await page.click("#reset");
+  const flow = await page.evaluate(()=>cases.map((_,i)=>{
+    state.selectedIndex = i;
+    change();
+    const connected = neph.dots.every(d=>d.n.isConnected);
+    const cd = neph.segs.at(-1), start = cd.s1-2;
+    const [always,threshold] = neph.dots;
+    always.s = threshold.s = start;
+    always.u = 0;
+    threshold.u = .014; // Between the two exit fractions.
+    always.fade = threshold.fade = 0;
+    neph.acc = 0;
+    const count = neph.dots.length;
+    model.step(.05,.05);
+    model.draw();
+    return {connected, speed:always.s-start, fade:threshold.fade,
+      births:neph.acc+neph.dots.length-count};
+  }));
+  assert(flow.every(f=>f.connected && f.speed>0));
+  assert(flow[0].births>flow[1].births && flow[0].speed>flow[1].speed);
+  assert(flow[0].fade>0 && flow[1].fade===0);
+  assert(await page.evaluate(()=>{
+    const w = node.width, h = node.height;
+    window.__exportDpr = 2;
+    node.__fit();
+    model.draw();
+    const ok = node.width===2*w && node.height===2*h &&
+      node.getContext("2d").getImageData(0,0,node.width,node.height).data.some(x=>x);
+    delete window.__exportDpr;
+    node.__fit();
+    state.selectedIndex = 0;
+    change();
+    return ok;
+  }));
   if(timed){
     const session = await page.context().newCDPSession(page);
     for(const rate of [1,4]){
@@ -38,6 +90,7 @@ export async function checkKidneys(browser,base,dir,timed){
         function run(n){
           const start = performance.now();
           for(let i=0;i<n;i++){
+            if(i%10===0) model.cam.yaw += 2;
             model.step(1/60,1/60);
             model.draw();
           }
@@ -46,12 +99,34 @@ export async function checkKidneys(browser,base,dir,timed){
         run(20);
         return run(80);
       });
+      assert(ms <= (rate===1?4:12), rate+"x took "+ms+" ms/frame");
       console.log("Kidneys",rate+"x",ms.toFixed(2),"ms/frame");
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
+  // Verify the scheduler actually suspends a playing model and resumes it.
+  await page.evaluate(()=>{
+    const draw = model.draw;
+    window.framesDrawn = 0;
+    model.draw = ()=>{ framesDrawn++; draw(); };
+    pause.click();
+  });
+  await page.waitForFunction(()=>framesDrawn>=3);
+  await page.evaluate(()=>node.style.transform="translateY(200vh)");
+  await page.waitForFunction(()=>!visible);
+  const stopped = await page.evaluate(()=>framesDrawn);
+  await page.waitForTimeout(160);
+  assert.equal(await page.evaluate(()=>framesDrawn),stopped);
+  await page.evaluate(()=>node.style.transform="");
+  await page.waitForFunction(n=>framesDrawn>n,stopped);
   await page.setViewportSize({width:390,height:844});
-  await page.reload();
-  assert(await page.evaluate(()=>model.low && model.faceCount<5000 && document.documentElement.scrollWidth<=innerWidth));
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(base+"/kidneys/index.html");
+  await page.locator("canvas").scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>visible && !dirty);
+  const time = await page.evaluate(()=>neph.t);
+  await page.waitForTimeout(150);
+  assert(await page.evaluate(t=>paused && neph.t===t,time));
+  assert(await page.evaluate(n=>model.low && model.faceCount>0 && model.faceCount<n && document.documentElement.scrollWidth<=innerWidth,full));
   assert.deepEqual(errors,[]);
 }

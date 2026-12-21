@@ -110,6 +110,7 @@ The heart previously switched to lower detail on desktop and exceeded 12 ms/fram
 
 1. **Setup.** Pair the reference SVG from `organs/kidneys.html` with a minimal R3D nephron in `lab/kidneys/`. Register kidneys in the lab index and runner. Verify both views share reference and reduced filtration inputs, capture both states and record baseline timings.
    - Input contract: preserve `#nephronFig` and its export label. Read GFR from `Kid.stat().G` (mL/min), and use `nephronState().fEnd` as the dimensionless terminal flow fraction from `fracOsm`. Preserve segment IDs `bowman, pct, tdl, atl, tal, dct, cd`. Match the page's visible-only `animateNephron(dt)` and `renderNephronBands()` updates. Document the remaining selection IDs and time units before coding.
+   - Blocked: The quick suite on 6911dae reports stale `data/homeostasis.json` and `text/homeostasis.txt` outside lab scope. After they are refreshed on main, rerun both checks before closing setup. Kidney setup passed the lab checks with 1,540 faces at 1.51 ms/frame desktop and 8.10 ms/frame at 4× slowdown (model only, excluding the shared SVG simulation).
 2. **Performance.** Verify full desktop quality, lower mobile detail, both timing limits and mesh and size budgets. Check that hidden models stop drawing.
 3. **Shading.** Verify readable vessel and tubule contrast in fixed light and dark screenshots.
 4. **Shape.** Trace the glomerular loops and tubule segments against the reference. Verify segment picking and keyboard focus.

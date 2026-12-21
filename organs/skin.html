@@ -119,6 +119,304 @@
  not medical advice.
 ================================================================================
 -->
+<script>
+/* ===== UNITS JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
+/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, exports and the
+   text and data files never change. In US units the page's text is converted as it is drawn:
+   - prose and attributes (aria-label, aria-valuetext, title): a number or range right before an SI unit is
+     converted when its kind is known: from the words before it in the same sentence (glucose, urea…), from a
+     hint written in front of the number (⟨glucose⟩5.5 mmol/L, stripped in either system), or from the nearest
+     data-units="<kind>" around it. A value whose kind isn't known stays in SI (Units.unresolved lists them).
+   - an element with data-units-num="<kind>" holds bare numbers (a readout, "fasting 4.0–5.5"): all are converted.
+   - an element with data-units-label="<kind>" holds a unit label: it becomes Units.unit(kind).
+   - a unit on its own (<b>38.4</b><small>°C</small>) is paired with the number just before it, its kind read
+     from the label around them, and both are converted as if marked so.
+   - text a page copies from converted text ("99 mg/dL") is recognised and goes back to SI with the rest.
+   - canvas text: draw Units.text("glucose 5.5 mmol/L") or Units.fmt("glucose", 5.5).
+   - data-units-si on an element keeps everything inside it in SI.
+   The reader's choice is localStorage "humanphysiology.units" ("si" | "us"), set from the Guide panel, the
+   More menu or ?units= in a link; with no choice yet, a browser set to en-US starts in US units. */
+window.Units = (() => {
+"use strict";
+const KEY = "humanphysiology.units";
+const read = () => { try { return localStorage.getItem(KEY); } catch(e){ return null; } };
+const save = v => { try { localStorage.setItem(KEY, v); } catch(e){} };
+let system = (() => {
+  const u = new URLSearchParams(location.search).get("units");
+  if (u === "us" || u === "si"){ save(u); return u; }
+  const s = read(); if (s === "us" || s === "si") return s;
+  return (navigator.language || "") === "en-US" ? "us" : "si";
+})();
+
+/* each kind: the SI unit, the US one, the conversion, decimals in US units (sig: that many significant
+   figures below 1) and the words that name it in a sentence. keep: the US uses the SI unit too. */
+const lin = k => [v => v * k, v => v / k];
+const KINDS = {
+  glucose:      { si: "mmol/L", us: "mg/dL", c: lin(18.016), dp: 0, sig: 2, w: /glucose|glyc[a]?em|hypoglyc|hyperglyc|blood sugar|\bsugar\b|\bOGTT\b|\bBG\b/i },
+  urea:         { si: "mmol/L", us: "mg/dL BUN", c: lin(2.801), dp: 0, sig: 2, w: /\burea\b|\bBUN\b|uraemi|uremi/i },
+  calcium:      { si: "mmol/L", us: "mg/dL", c: lin(4.008), dp: 1, w: /calcium|Ca²⁺|Ca2\+|Ca\+\+|hypercalc|hypocalc/i },
+  phosphate:    { si: "mmol/L", us: "mg/dL", c: lin(3.097), dp: 1, w: /phosphate|phosphorus/i },
+  magnesium:    { si: "mmol/L", us: "mg/dL", c: lin(2.431), dp: 1, w: /magnesium|Mg²⁺|Mg2\+/i },
+  cholesterol:  { si: "mmol/L", us: "mg/dL", c: lin(38.67), dp: 0, w: /cholesterol|\bLDL\b|\bHDL\b|non-HDL/i },
+  triglyceride: { si: "mmol/L", us: "mg/dL", c: lin(88.57), dp: 0, w: /triglyceride|triacylglycerol/i },
+  electrolyte:  { si: "mmol/L", us: "mEq/L", c: lin(1), same: true, w: /sodium|potassium|chloride|bicarbonate|Na⁺|Na\+|K⁺|K\+|Cl⁻|Cl-|HCO₃|HCO3|anion gap|base excess|base deficit|strong ion/i },
+  keepMmol:     { si: "mmol/L", keep: true, w: /lactate|ketone|hydroxybutyrate|acetoacetate|pyruvate|fatty acid|osmol|\bmOsm|ethanol|alcohol|H⁺|hydrogen ion|ammonium|creatinine|in the urine|urine|sweat|juice|bile|stool|saliva|tear|plasma water|cell|cytosol|intracellular|filtrate|tubul|lumen|medulla|interstiti|CSF/i },
+  creatinine:   { si: "µmol/L", us: "mg/dL", c: lin(1 / 88.42), dp: 2, w: /creatinine/i },
+  bilirubin:    { si: "µmol/L", us: "mg/dL", c: lin(1 / 17.1), dp: 1, w: /bilirubin|jaundice|icter/i },
+  urate:        { si: "µmol/L", us: "mg/dL", c: lin(1 / 59.48), dp: 1, w: /urate|uric acid|gout/i },
+  iron:         { si: "µmol/L", us: "µg/dL", c: lin(5.585), dp: 0, w: /\biron\b|Fe²⁺|Fe³⁺|transferrin/i },
+  keepUmol:     { si: "µmol/L", keep: true, w: /ammonia|NH₃|lactate|homocysteine|glutamate|ATP|calcium|Ca²⁺|cytosol|intracellular|cell|synap/i },
+  haemoglobin:  { si: "g/L", us: "g/dL", c: lin(0.1), dp: 1, w: /haemoglobin|hemoglobin|\bHb\b|anaemi|anemi|polycyth/i },
+  protein:      { si: "g/L", us: "g/dL", c: lin(0.1), dp: 1, w: /albumin|protein|globulin|immunoglobulin|\bIg[GAM]\b|paraprotein/i },
+  fibrinogen:   { si: "g/L", us: "mg/dL", c: lin(100), dp: 0, w: /fibrinogen/i },
+  keepGL:       { si: "g/L", keep: true, w: /glucose|salt|NaCl|sugar|ethanol|alcohol|dextrose|saline/i },
+  pressure:     { si: "kPa", us: "mmHg", c: lin(7.5006), dp: 0, sig: 2, w: /P[aAIvE]?O₂|P[aAvE]?CO₂|PO2|PCO2|\bO₂|\bCO₂|oxygen|carbon dioxide|partial pressure|arterial|alveolar|venous|blood gas|\bgas\b|pressure|hypox|hypercap|hypocap|chemorecept|breath|airway|inspired|\bair\b/i },
+  keepKpa:      { si: "kPa", keep: true, w: /stress|modulus|Young|stiffness|elastic|strain|strength|tissue|bone|cartilage|tendon/i },
+  temperature:  { si: "°C", us: "°F", c: [v => v * 1.8 + 32, v => (v - 32) / 1.8], d: [v => v * 1.8, v => v / 1.8], dp: 1, trim: true, any: true },
+  tempDelta:    { si: "°C", us: "°F", c: lin(1.8), dp: 1, trim: true },   /* a difference, named by a hint: ⟨tempDelta⟩2 °C */
+  mass:         { si: "kg", us: "lb", c: lin(2.20462), dp: 0, sig: 2, any: true },
+  height:       { si: "cm", us: "in", c: lin(1 / 2.54), dp: 0, ftin: true, w: /\btall\b|height|stature|growth spurt|centile/i, quiet: true },
+  altitude:     { si: "m", us: "ft", c: lin(3.28084), dp: 0, w: /altitude|elevation|above sea level|sea level|summit|Everest|Kilimanjaro|Andes|Himalaya|La Paz|Denali|mountain|climb|base camp|ascen|metres up|high camp/i, quiet: true }
+};
+const UNIT_KINDS = {};
+for (const [k, v] of Object.entries(KINDS)) (UNIT_KINDS[v.si] = UNIT_KINDS[v.si] || []).push(k);
+UNIT_KINDS["μmol/L"] = UNIT_KINDS["µmol/L"];   /* Greek mu as well as the micro sign */
+
+/* ---------- numbers ---------- */
+const NUM = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?`;
+const UNITS_RE = ["mmol/L", "µmol/L", "μmol/L", "g/L", "kPa", "°C", "kg", "cm", "m"].map(u => u.replace(/[/]/g, "\\/")).join("|");
+/* [hint][sign]N[ – [sign]N] unit, not inside a longer word or number, not a rate or ratio (mmol/L/h, kg/m²) */
+const RE = new RegExp(String.raw`(?:⟨(\w+)⟩)?(?<![\w.,])([+−±-]?)(${NUM})(?:(\s?(?:–|—|-|to)\s?)([+−-]?)(${NUM}))?([\s\u00a0\u202f]?)(${UNITS_RE})(?![\w/·⁻²³⁰¹⁴-⁹µμ])`, "g");
+const QUICK = /mmol|µmol|μmol|g\/L|kPa|°C|kg|cm|\d\s?m\b|⟨/;
+const HINT = /⟨\w+⟩/g;
+const parse = s => parseFloat(s.replace(/,/g, ""));
+function round(x, k){
+  const K = KINDS[k];
+  let dp = K.dp;
+  if (K.sig){ const a = Math.abs(x); if (a > 0 && a < 1) dp = Math.max(dp, K.sig - 1 - Math.floor(Math.log10(a))); }
+  dp = Math.min(dp, 3);
+  let s = x.toFixed(dp);
+  if (K.trim && s.includes(".")) s = s.replace(/\.?0+$/, "");
+  if (s === "-0" || /^-0\.0*$/.test(s)) s = s.slice(1);
+  const [i, f] = s.split(".");
+  return (Math.abs(x) >= 10000 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : i) + (f ? "." + f : "");
+}
+function ftin(cm){ const t = Math.round(cm / 2.54), ft = Math.floor(t / 12), i = t % 12; return ft ? `${ft} ft${i ? ` ${i} in` : ""}` : `${i} in`; }
+/* one value in US units (string, no unit); delta: a difference (temperature without the 32) */
+function usNum(k, v, delta){ const K = KINDS[k]; if (K.same || K.keep) return null; return round((delta && K.d ? K.d[0] : K.c[0])(v), k); }
+
+/* ---------- the kind of a value, from the words before it ---------- */
+const SENT = /[.!?](?=\s)|\n|•/g;
+function lastSentence(s){ let i = 0, m; SENT.lastIndex = 0; while ((m = SENT.exec(s))) i = m.index + 1; return s.slice(i); }
+function kindFrom(unit, ctx){
+  const cands = UNIT_KINDS[unit] || [];
+  let best = null, at = -1;
+  for (const k of cands){
+    const w = KINDS[k].w; if (!w) continue;
+    const re = new RegExp(w.source, "gi"); let m, last = -1;
+    const off = KINDS[k].quiet ? Math.max(0, ctx.length - 40, ctx.lastIndexOf(";") + 1) : 0;   /* height and altitude: only words close by */
+    while ((m = re.exec(ctx))) if (m.index >= off) last = m.index;
+    if (last > at){ at = last; best = k; }
+  }
+  return best;
+}
+const DELTA = /(?:±|\b(?:rises?|rising|rose|falls?|falling|fell|drops?|dropping|dropped|by|up|down|increases?|decreases?|higher|lower|warmer|cooler|colder|hotter|change|changes|swing|difference|gradient|varies|lifts?|raises?|warms?|cools?)\b)[^\d]{0,14}$/i;
+const TARGET = /\b(?:to|at|reach(?:es|ed)?|below|above|over|under|from|between|of)\s*(?:about|around|nearly|almost|over|under|~|≈)?\s*$/i;
+const ABS = /water|\bice\b|freez|air|room|ambient|outside|weather|bath|snow/i;
+
+/* convert one string: ctx(index) gives the text before a match (for the kind), or a kind is forced */
+const unresolved = new Set();
+const LOG = /[?&]unitslog\b/.test(location.search) ? [] : null;   /* ?unitslog: every conversion, for checking the kinds */
+function convert(s, ctx, forced, where){
+  if (system !== "us") return s.includes("⟨") ? s.replace(HINT, "") : s;
+  RE.lastIndex = 0;
+  return s.replace(RE, (all, hint, sg1, a, sep, sg2, b, sp, unit, off) => {
+    const before = lastSentence((ctx ? ctx() : "") + s.slice(0, off)), after = s.slice(off + all.length, off + all.length + 40);
+    const cands = UNIT_KINDS[unit] || [];
+    let k = hint && KINDS[hint] ? hint : null;
+    if (!k) k = (forced && cands.includes(forced) ? forced : null) || kindFrom(unit, before) || cands.find(x => KINDS[x].any) || kindFrom(unit, after.split(SENT)[0].split(";")[0].slice(0, 30));
+    const strip = all.replace(HINT, "");
+    if (!k){
+      if (!cands.some(x => KINDS[x].quiet)) unresolved.add(`${where ? where + ": " : ""}…${before.slice(-50)}${strip}`);
+      return strip;
+    }
+    const K = KINDS[k];
+    if (K.keep) return strip.replace("μ", "µ");
+    if (k === "mass" && /^\s*(?:\/|per\b|[a-z]+ per kg)/.test(after)) return strip;   /* a ratio (10.4 kg / F, 2.7 kg water per kg) */
+    if (K.same) return strip.replace(unit, K.us);
+    const minus = x => x === "−" || x === "-";
+    const va = parse(a), vb = b != null ? parse(b) : null;
+    /* a temperature is a difference when signed or said to change, or small away from water, ice or air */
+    const delta = k === "temperature" && (/[+±]/.test(sg1) || (DELTA.test(before) && !TARGET.test(before)) || (Math.max(va, vb ?? va) <= 3 && !ABS.test(before + after)));
+    const delta2 = delta && !(ABS.test(after.slice(0, 12)) && !/[+±]/.test(sg1));
+    const one = (v, sg) => {
+      if (K.ftin && v >= 100) return ftin(v);
+      if (k === "temperature" && !delta2){ const r = usNum(k, minus(sg) ? -v : v); return r.replace(/^-/, sg === "−" ? "−" : "-"); }
+      return sg + usNum(k, v, delta2);
+    };
+    const A = one(va, sg1), B = vb != null ? one(vb, sg2 || "") : null;
+    const u = K.ftin && va >= 100 ? "" : (sp || " ") + K.us;
+    const res = `${A}${B != null ? sep + B : ""}${u}`;
+    if (LOG) LOG.push(`${k} | …${before.slice(-45)}[${strip} → ${res}]${after.slice(0, 20)}`);
+    return remember(res, strip);
+  });
+}
+
+/* what each converted fragment was, so text a page copies from converted text can go back to SI.
+   mmHg is left out: the site's own SI text uses it. */
+const back = new Map();
+function remember(us, si){
+  if (!/mmHg$/.test(us)){ back.delete(us); back.set(us, si); if (back.size > 4000) back.delete(back.keys().next().value); }
+  return us;
+}
+const US_FRAG = new RegExp(String.raw`[+−±-]?(?:${NUM})(?:\s?(?:–|—|-|to)\s?[+−-]?(?:${NUM}))?[\s\u00a0\u202f]?(?:mg\/dL BUN|mg\/dL|g\/dL|µg\/dL|°F|lb|ft)|\d+ ft(?: \d+ in)?(?:–\d+ ft(?: \d+ in)?)?|\d+ in`, "g");
+const backToSI = s => back.size ? s.replace(US_FRAG, f => back.get(f) ?? f) : s;
+
+/* bare numbers in a data-units-num element */
+const BARE = new RegExp(String.raw`(?<![\w.,])(-|−)?(${NUM})(?![\w.,])`, "g");
+function convertBare(s, k){
+  if (system !== "us") return s;
+  const K = KINDS[k]; if (!K || K.keep || K.same) return s;
+  return s.replace(BARE, (all, neg, a) => { const v = parse(a) * (neg ? -1 : 1); return K.ftin && v >= 100 ? ftin(v) : usNum(k, v); });
+}
+
+/* ---------- the page ---------- */
+const SKIP = "script,style,textarea,code,pre,noscript,[data-units-si]";
+const BLOCK = "p,li,td,th,dd,dt,figcaption,caption,label,button,h1,h2,h3,h4,h5,h6,summary,blockquote,section,article,div";
+const ATTRS = ["aria-label", "aria-valuetext", "title"];
+const texts = new WeakMap(), attrs = new WeakMap();
+function textBefore(node){
+  const blk = node.parentElement && node.parentElement.closest(BLOCK);
+  if (!blk) return "";
+  try { const r = document.createRange(); r.setStart(blk, 0); r.setEnd(node, 0); return r.toString(); } catch(e){ return ""; }
+}
+function around(el){
+  const h = el.closest("[data-units]"); if (h) return h.dataset.units;
+  return null;
+}
+function labelOf(el){
+  const blk = el.closest(BLOCK) || el;
+  let p = blk.previousElementSibling, s = "";
+  if (p) s = p.textContent;
+  if (!s && blk.parentElement) s = (blk.parentElement.firstElementChild || {}).textContent || "";
+  return s.slice(-80);
+}
+function doText(node){
+  const par = node.parentElement; if (!par || par.closest(SKIP)) return;
+  const rec = texts.get(node);
+  if (rec && node.data === rec.out) return;            /* our own write */
+  const si = node.data;
+  let out = si;
+  if (!rec && system === "us" && !par.closest("[data-units-num],[data-units-label]")) pair(node, par);
+  const u = par.closest("[data-units-label]"), q = par.closest("[data-units-num]");
+  if (u){ const K = KINDS[u.dataset.unitsLabel]; if (system === "us" && K && !K.keep) out = K.us; }
+  else if (q) out = convertBare(si, q.dataset.unitsNum);
+  else if (QUICK.test(si)) out = convert(si, () => { const b = textBefore(node); return lastSentence(b).trim() ? b : labelOf(par) + ". " + b; }, around(par), location.pathname.split("/").pop());
+  else if (system === "us" && !rec){ const was = backToSI(si); if (was !== si){ texts.set(node, { si: was, out: si }); return; } }
+  if (out !== si || rec){ texts.set(node, { si, out }); if (out !== si) node.data = out; }
+}
+/* a unit on its own after a bare number: mark both, the kind from the label around them */
+const LONE = new RegExp(String.raw`^\s*(${UNITS_RE})\s*$`), BARE_ONLY = /^\s*[−-]?[\d.,]+(?:\s?[–-]\s?[\d.,]+)?\s*$/;
+function pair(node, par){
+  const m = LONE.exec(node.data); if (!m) return;
+  const alone = !node.previousSibling && par.textContent.trim() === node.data.trim(), prev = alone ? par.previousSibling : node.previousSibling;
+  /* the number: an element just before (<b>5.0</b> mmol/L), or text just before the unit's own element,
+     when the container holding both is marked instead (<div>38.4<small>°C</small></div>) */
+  const numEl = !prev ? null : prev.nodeType === 1 ? prev
+    : prev.nodeType === 3 && alone && par.parentElement && par.parentElement.childNodes.length === 2 ? par.parentElement : null;
+  const numText = numEl === (par.parentElement) && prev && prev.nodeType === 3 ? prev.data : numEl && numEl.textContent;
+  if (!numEl || !BARE_ONLY.test(numText) || numEl.closest(SKIP)) return;
+  const unit = m[1] === "μmol/L" ? "µmol/L" : m[1];
+  const k = (around(par) && UNIT_KINDS[unit].includes(around(par)) ? around(par) : null)
+    || kindFrom(unit, labelOf(numEl) + " " + textBefore(numEl.firstChild || numEl)) || UNIT_KINDS[unit].find(x => KINDS[x].any);
+  if (!k){ if (!UNIT_KINDS[unit].some(x => KINDS[x].quiet)) unresolved.add(`${location.pathname.split("/").pop()}: [${labelOf(numEl).slice(-40)}] ${numText.trim()} ${unit}`); return; }
+  if (KINDS[k].keep) return;
+  if (par.textContent.trim() === node.data.trim() && !par.children.length) par.dataset.unitsLabel = k;
+  else { const sp = document.createElement("span"); sp.dataset.unitsLabel = k; node.replaceWith(sp); sp.append(node); }
+  numEl.dataset.unitsNum = k;
+  for (const t of [...numEl.childNodes]) if (t.nodeType === 3) doText(t);
+}
+function doAttr(el, a){
+  if (el.closest(SKIP)) return;
+  const v = el.getAttribute(a); if (v == null) return;
+  let rs = attrs.get(el); const rec = rs && rs[a];
+  if (rec && v === rec.out) return;
+  if (!QUICK.test(v) && !el.closest("[data-units-num]")) { if (rec) delete rs[a]; return; }
+  const q = a === "aria-valuetext" && el.closest("[data-units-num]");
+  const out = q ? convertBare(v, q.dataset.unitsNum) : convert(v, () => (a === "aria-label" ? "" : (el.getAttribute("aria-label") || "") + ". ") + labelOf(el) + " ", around(el), location.pathname.split("/").pop());
+  if (!rs) attrs.set(el, rs = {});
+  rs[a] = { si: v, out };
+  if (out !== v) el.setAttribute(a, out);
+}
+function walk(root){
+  if (root.nodeType === 3){ doText(root); return; }
+  if (root.nodeType !== 1) return;
+  if (root.closest && root.closest(SKIP)) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n = root; n; n = tw.nextNode()){
+    if (n.nodeType === 3) doText(n);
+    else for (const a of ATTRS) if (n.hasAttribute(a)) doAttr(n, a);
+  }
+}
+/* back to the SI text before converting again (a switch), so values never convert twice */
+function restore(root){
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  for (let n = root; n; n = tw.nextNode()){
+    if (n.nodeType === 3){ const r = texts.get(n); if (r && n.data === r.out) n.data = r.si; texts.delete(n); }
+    else { const rs = attrs.get(n); if (rs) for (const a in rs) if (n.getAttribute(a) === rs[a].out) n.setAttribute(a, rs[a].si); attrs.delete(n); }
+  }
+}
+let mo = null;
+function observe(){
+  mo = new MutationObserver(list => {
+    for (const m of list){
+      if (m.type === "characterData") doText(m.target);
+      else if (m.type === "attributes") doAttr(m.target, m.attributeName);
+      else for (const n of m.addedNodes) walk(n);
+    }
+  });
+  mo.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+}
+observe();
+if (document.readyState !== "loading") walk(document.documentElement);
+else document.addEventListener("DOMContentLoaded", () => walk(document.body));
+document.documentElement.dataset.units = system;
+
+const listeners = [];
+function set(v){
+  if (v !== "us" && v !== "si") return;
+  save(v);
+  if (v === system) return;
+  mo.disconnect(); mo.takeRecords();
+  restore(document.documentElement);
+  system = v; document.documentElement.dataset.units = v;
+  walk(document.documentElement);
+  observe();
+  listeners.forEach(f => { try { f(v); } catch(e){ console.error(e); } });
+}
+
+/* ---------- for code: values the page computes (SI in, current system out) ---------- */
+const dpOf = (v, dp) => dp == null ? String(v) : v.toFixed(dp);
+const api = {
+  KINDS, unresolved, log: LOG,
+  get system(){ return system; },
+  get us(){ return system === "us"; },
+  set, on: f => { listeners.push(f); },
+  /* a number in the current system (string); dp is for SI, US uses the kind's own */
+  val: (k, v, dp) => system === "us" && KINDS[k] && !KINDS[k].keep && !KINDS[k].same ? (KINDS[k].ftin && v >= 100 ? ftin(v) : usNum(k, v)) : dpOf(v, dp),
+  num: (k, v) => system === "us" && KINDS[k] && KINDS[k].c && !KINDS[k].keep ? KINDS[k].c[0](v) : v,
+  toSI: (k, v) => system === "us" && KINDS[k] && KINDS[k].c && !KINDS[k].keep ? KINDS[k].c[1](v) : v,
+  unit: k => system === "us" && KINDS[k] && !KINDS[k].keep ? KINDS[k].us : KINDS[k] ? KINDS[k].si : "",
+  fmt: (k, v, dp) => { const s = api.val(k, v, dp); return /ft|in$/.test(s) ? s : s + " " + api.unit(k); },
+  range: (k, a, b, dp) => api.val(k, a, dp) + "–" + api.fmt(k, b, dp),
+  /* a whole label or sentence, kinds read from its own words; kind forces one where the words don't say */
+  text: (s, kind) => convert(String(s), null, kind, "canvas")
+};
+return api;
+})();
+/* ===== UNITS JS · END ===== */
+</script>
 <style>
 /* ===== GUIDE CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
 /* GUIDE (IMPROVEMENTS.md §10): the guide, the coach and the calm body view.
@@ -5386,7 +5684,7 @@ function renderMenu(){
         <button type="button" class="xp-b" data-xp="link">Copy link</button><button type="button" class="xp-b" data-xp="csv">Data (CSV)</button>
         ${figList.length > 1 ? `<button type="button" class="xp-b" data-xp="all">All figures (ZIP)</button>` : ""}
       </div>
-      <p class="xp-note">A settings file brings back this exact view: level, time, systems, your changes and every control. Load one here, or drop it anywhere on the page.</p>
+      <p class="xp-note">A settings file brings back this exact view: level, time, systems, your changes and every control. Load one here, or drop it anywhere on the page.${window.Units && window.Units.us ? " The CSV data are in SI units, whatever the page shows." : ""}</p>
       <input type="file" accept="application/json,.json" data-xp-file hidden>
     </section>
     <p class="xp-status" data-xp-status role="status" aria-live="polite"></p>`;
@@ -7026,6 +7324,7 @@ drawCharts();
       <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
       ${view}
       ${motion()}
+      ${unitsSeg()}
       <p class="gx-h">Start over</p><p class="gx-fine">Forget the tours you have done and what you opened, and show the welcome again. Your reading level and Predict answers are kept.</p>
       <button type="button" class="gx-b" data-gx-reset>Start over</button>`;
   }
@@ -7041,6 +7340,16 @@ drawCharts();
         <button type="button" role="radio" aria-checked="${still}" data-gx-motion="still"><b>Reduce motion</b><span>Figures start paused, with no transitions</span></button></div>
       ${deviceStill() ? `<p class="gx-fine">Your device asks for less motion, so the site keeps it reduced.</p>` : ""}`;
   }
+  /* units: SI or US on screen, remembered on this browser; the page converts in place (window.Units) */
+  const U = window.Units;
+  function unitsSeg(){
+    if (!U) return "";
+    const us = U.us;
+    return `<p class="gx-h">Units</p><div class="gx-seg" role="radiogroup" aria-label="Units">
+        <button type="button" role="radio" aria-checked="${!us}" data-gx-units="si" data-units-si><b>SI</b><span>mmol/L, µmol/L, °C, kPa, kg</span></button>
+        <button type="button" role="radio" aria-checked="${us}" data-gx-units="us" data-units-si><b>US</b><span>mg/dL, °F, mmHg, lb</span></button></div>
+      <p class="gx-fine">Downloads, text files and data files stay in SI.</p>`;
+  }
   function openPanel(){ closeMenu(); if (!cur){ coach.hidden = true; reread(); } renderPanel(); panel.hidden = scrim.hidden = false; gbtn.setAttribute("aria-expanded", "true"); const f = $("[data-gx-start], [data-gx-close]", panel); f && f.focus(); }
   function closePanel(){ panel.hidden = scrim.hidden = true; gbtn.setAttribute("aria-expanded", "false"); }
   panel.addEventListener("click", e => {
@@ -7048,6 +7357,7 @@ drawCharts();
     if (t.dataset.gxClose != null) closePanel();
     else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
     else if (t.dataset.gxView){ setView(t.dataset.gxView); renderPanel(); }
+    else if (t.dataset.gxUnits){ U && U.set(t.dataset.gxUnits); renderPanel(); const b = $(`[data-gx-units="${U ? U.system : "si"}"]`, panel); b && b.focus(); }
     else if (t.dataset.gxMotion){ const still = t.dataset.gxMotion === "still"; if (still !== (chosenStill() || deviceStill())) setMotion(still); }
     else if (t.dataset.gxReset != null){
       try { localStorage.removeItem(K); } catch(e){}
@@ -7318,6 +7628,7 @@ drawCharts();
     moreBtn.after(back);
     menu.innerHTML = tuck.map(([n, l], i) => `<button type="button" role="menuitem" data-gx-proxy="${i}">${n.querySelector("svg") ? n.querySelector("svg").outerHTML : ""}<span>${esc(l)}</span></button>`).join("")
       + `<hr><button type="button" role="menuitemcheckbox" aria-checked="${chosenStill() || deviceStill()}" data-gx-still${deviceStill() ? " disabled" : ""}><span>Reduce motion</span></button>`
+      + (window.Units ? `<button type="button" role="menuitemcheckbox" aria-checked="${window.Units.us}" data-gx-us data-units-si><span>US units (mg/dL, °F)</span></button>` : "")
       + `<button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
     document.body.append(menu);
     moreBtn.addEventListener("click", e => {
@@ -7332,6 +7643,7 @@ drawCharts();
       const b = e.target.closest("button"); if (!b) return; closeMenu();
       if (b.dataset.gxFull != null) setView("full");
       else if (b.dataset.gxStill != null) setMotion(!chosenStill());
+      else if (b.dataset.gxUs != null){ window.Units.set(window.Units.us ? "si" : "us"); b.setAttribute("aria-checked", String(window.Units.us)); }
       else { const n = tuck[+b.dataset.gxProxy][0]; n.click(); }
     });
     /* vitals: heart, breathing and glucose first */

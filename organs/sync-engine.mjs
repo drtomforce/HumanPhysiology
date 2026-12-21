@@ -7,6 +7,8 @@
      GUIDE CSS / JS           → every organ page and ../index.html (the guide, Simple and Full)
      CALM CSS / JS            → every organ page (the calm page: header, On this page, folds)
      FOCUS CSS / JS           → every organ page (focus mode while a scenario is on)
+     UNITS JS                 → every organ page and ../index.html (SI or US units on screen), in a
+                                <script> of its own in the head, before the page's first <style>
    so all pages run the same engine, the same Export menu, the same report form and the same guide.
    It also writes organs/guide-paths.json, with a map of every page id to its file (pages), into
    <script type="application/json" id="guide-paths"> on every organ page and ../index.html.
@@ -26,13 +28,13 @@ import { fileURLToPath } from "node:url";
 const dir = dirname(fileURLToPath(import.meta.url));
 const check = process.argv.includes("--check");
 const ORGAN = ["ORGAN ENGINE CSS", "ORGAN ENGINE JS"], EXPORT = ["EXPORT ENGINE CSS", "EXPORT ENGINE JS"], REPORTER = ["REPORTER CSS", "REPORTER JS"];
-const GUIDE = ["GUIDE CSS", "GUIDE JS"], CALM = ["CALM CSS", "CALM JS", "FOCUS CSS", "FOCUS JS"];
+const UNITS = ["UNITS JS"], GUIDE = ["GUIDE CSS", "GUIDE JS"], CALM = ["CALM CSS", "CALM JS", "FOCUS CSS", "FOCUS JS"];
 const re = k => new RegExp(`(/\\* ===== ${k} · BEGIN[^\\n]*\\n)([\\s\\S]*?)(/\\* ===== ${k} · END ===== \\*/)`);
 const begin = k => `/* ===== ${k} · BEGIN`;
 const end = k => `/* ===== ${k} · END ===== */`;
 
 const template = readFileSync(join(dir, "_template.html"), "utf8");
-const source = Object.fromEntries([...ORGAN, ...EXPORT, ...REPORTER, ...GUIDE, ...CALM].map(k => {
+const source = Object.fromEntries([...ORGAN, ...EXPORT, ...REPORTER, ...UNITS, ...GUIDE, ...CALM].map(k => {
   const m = template.match(re(k));
   if (!m) throw new Error(`_template.html has no ${k} block`);
   return [k, m[0]];
@@ -48,6 +50,10 @@ function insert(out, k){
     return out.replace(end("EXPORT ENGINE CSS"), () => end("EXPORT ENGINE CSS") + "\n" + source[k]);
   if (k === "REPORTER JS"){
     const i = out.indexOf(begin("ORGAN ENGINE JS")), s = i < 0 ? -1 : out.lastIndexOf("<script>", i);
+    if (s >= 0) return out.slice(0, s) + "<script>\n" + source[k] + "\n</script>\n" + out.slice(s);
+  }
+  if (k === "UNITS JS"){   /* in the head, before the page's first style, so page scripts can call Units */
+    const s = out.indexOf("<style>");
     if (s >= 0) return out.slice(0, s) + "<script>\n" + source[k] + "\n</script>\n" + out.slice(s);
   }
   if (k === "GUIDE CSS"){
@@ -82,11 +88,11 @@ function guidePaths(out){
 }
 
 const pages = [
-  ...readdirSync(dir).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => ({ name: f, path: join(dir, f), blocks: [...ORGAN, ...EXPORT, ...REPORTER, ...GUIDE, ...CALM] })),
+  ...readdirSync(dir).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => ({ name: f, path: join(dir, f), blocks: [...ORGAN, ...EXPORT, ...REPORTER, ...UNITS, ...GUIDE, ...CALM] })),
   /* cross-organ explorations built from the template (explore/questions.html has no engine) */
   ...readdirSync(join(dir, "..", "explore")).filter(f => f.endsWith(".html") && readFileSync(join(dir, "..", "explore", f), "utf8").includes(begin("ORGAN ENGINE JS")))
-    .map(f => ({ name: "../explore/" + f, path: join(dir, "..", "explore", f), blocks: [...ORGAN, ...EXPORT, ...REPORTER, ...GUIDE, ...CALM] })),
-  { name: "../index.html", path: join(dir, "..", "index.html"), blocks: [...EXPORT, ...REPORTER, ...GUIDE] }
+    .map(f => ({ name: "../explore/" + f, path: join(dir, "..", "explore", f), blocks: [...ORGAN, ...EXPORT, ...REPORTER, ...UNITS, ...GUIDE, ...CALM] })),
+  { name: "../index.html", path: join(dir, "..", "index.html"), blocks: [...EXPORT, ...REPORTER, ...UNITS, ...GUIDE] }
 ];
 
 let stale = 0;

@@ -379,7 +379,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8s | Pharmacology page (`explore/pharmacology.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 656 | | |
 | 8t | Lifespan page (`explore/lifespan.html`, added 2026-12-13): unchecked, in the ledger since 2026-12-17 | 1,001 | | |
 | 8u | High blood pressure page (`explore/hypertension.html`, added 2026-12-14): unchecked, in the ledger since 2026-12-17 | 536 | | |
-| 8v | Obesity page (`explore/obesity.html`, added 2026-12-14): unchecked, in the ledger since 2026-12-17 | 685 | | |
+| 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

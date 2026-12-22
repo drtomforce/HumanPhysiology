@@ -4,7 +4,7 @@ How to raise the share of ledger rows checked against a source that was actually
 
 ## Where things stand (2026-12-22)
 
-33,414 ledger rows. Of the rows with sources: 374 `lookup`, 1,651 `partial` (some sources looked up, the rest recalled), 18,417 `memory`. `node fact-check/scan.mjs` gives today's numbers.
+33,414 ledger rows. Of the rows with sources: 390 `lookup`, 1,750 `partial` (some sources looked up, the rest recalled), 18,653 `memory`. `node fact-check/scan.mjs` gives today's numbers.
 
 The count is low for two reasons:
 - **Textbooks no one can open.** Guyton (~8,300 recalled citations), Boron (~6,000), Kandel and West are behind subscriptions, and no API carries textbook text. Open textbooks, local copies and institutional access are the only ways in.

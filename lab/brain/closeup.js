@@ -6,14 +6,16 @@ function createNeuron(node){
   const cell = R3D.rgb("#328f86"), sheath = R3D.rgb("#dcad80");
   const gold = R3D.rgb("#e79b1e");
   function tube(id,points,r,color=cell,rf){
-    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:10,{rf});
+    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:8,{rf});
     m.rings.forEach(({c,e,s},i)=>{
       for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+r*s*e[j];
     });
     m.sign.fill(1);
   }
   function ball(id,x,y,z,r,color=cell){
-    const m = scene.sphere(id,[x,y,z],[r,r,r],low?4:8,low?6:12);
+    // Nodes and terminal bulbs occupy only a few pixels.
+    const small=r<5;
+    const m = scene.sphere(id,[x,y,z],[r,r,r],low?4:small?5:8,low?6:small?8:12);
     m.col = color;
     m.dirs.forEach((v,i)=>{
       for(let j=0;j<3;j++) m.hp[i*3+j] = m.c[j]+v[j];
@@ -21,7 +23,7 @@ function createNeuron(node){
     m.sign.fill(1);
   }
   for(const path of neu.svg.querySelectorAll('path[data-part="dendrites"]')){
-    const points = [], n = low?4:8;
+    const points = [], n = low?4:6;
     for(let i=0;i<=n;i++){
       const p = path.getPointAtLength(path.getTotalLength()*i/n);
       points.push([p.x,95-p.y,(66-p.x)*.18]);
@@ -30,7 +32,10 @@ function createNeuron(node){
   }
   ball("soma",66,0,0,17);
   tube("axonHillock",[[77,0,0],[96,0,0]],8,cell,t=>1-.52*t);
-  tube("axon",[[96,0,0],[222,0,0]],2.4);
+  // Only the gaps are exposed. A single long face can sort in front
+  // of a nearer myelin segment when the axon turns towards the viewer.
+  for(const [a,b] of [[96,104],[122,126],[144,148],[166,170],[188,192],[210,222]])
+    tube("axon",[[a,0,0],[b,0,0]],2.4);
   for(let i=0;i<5;i++){
     const x = 104+i*22;
     tube("myelin",[0,2,5,13,16,18].map(dx=>[x+dx,0,0]),7,sheath,

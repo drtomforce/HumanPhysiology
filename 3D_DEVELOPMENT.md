@@ -127,7 +127,7 @@ The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown
 
 Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check islet attachment, the splenic vessels and the wider aorta from above and behind. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.25/6.93 ms per frame with 3,230 faces.
 
-Liver and linked lobule await owner review in `lab/liver/`. Review the default Whole liver view, Vessel cutaway, segment labels and posterior caudate lobe. Compare resting and post-meal flow, stage 4 fibrosis, a bile duct stone and opposing lobular flows. Whole liver 1.00/6.61 ms per frame (2,226 faces), lobule 1.29/6.63 (1,584 faces) at 1×/4×.
+Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
 
 Spleen and linked slit close-up await owner review in `lab/spleen/`. Compare normal, enlarged and removed states, then inspect membrane loss and survival. Size is capped visually and trapping is exaggerated. Whole spleen 0.74/4.07 ms per frame (1,340 faces), slits 0.91/7.79 (2,888 faces) at 1×/4×.
 

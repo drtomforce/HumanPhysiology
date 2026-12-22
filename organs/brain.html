@@ -1320,7 +1320,7 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" data-view></div>
         <div class="fig-tools" data-tools></div>
         <svg id="brainFig" data-export-name="The brain" class="view-out" viewBox="0 0 600 450" role="img" aria-label="The brain seen from the left side, or cut down the middle"></svg>
-        <div class="legend" id="actLegend"><span><i class="dot" style="--c:var(--act)"></i>Glow = how active a region is right now</span><span class="only-mid-l"><i class="dot" style="--c:var(--csf)"></i>Cerebrospinal fluid</span></div>
+        <div class="legend" id="actLegend"><span><i class="dot" style="--c:var(--act)"></i>Glow = how active a region is right now</span><span><i class="dot" style="--c:#48294d"></i>Dark = starved of blood</span><span class="only-mid-l"><i class="dot" style="--c:var(--csf)"></i>Cerebrospinal fluid</span></div>
         <div class="two">
           <figure><svg id="neuronFig" data-export-name="Neuron" viewBox="0 0 260 190" role="img" aria-label="A neuron with an impulse running along its axon"></svg><figcaption>Zoom in: one neuron (about 1 mm long here; some are a metre)</figcaption></figure>
           <figure><svg id="synapseFig" data-export-name="Synapse" viewBox="0 0 260 190" role="img" aria-label="A synapse releasing neurotransmitter"></svg><figcaption>Zoom in: a synapse (the gap is 20 millionths of a millimetre)</figcaption></figure>
@@ -4821,8 +4821,10 @@ const LOBES_MID = {
   parietal: poly([[322, 0], [476, 0], [470, 70], [450, 150], [420, 230], [300, 300], [322, 130]]),
   occipital: poly([[476, 0], [600, 0], [600, 450], [420, 450], [420, 230], [450, 150], [470, 70]])
 };
+/* the names on the figures, the same in 2D and 3D; the tooltip and the inspector give the full one */
+const SHORT = { occipital: "Occipital", terminal: "Terminals" };
 const brainSvg = $("#brainFig");
-const anat = { glows: [], view: "out" };
+const anat = { glows: [], patches: [], names: [], view: "out" };
 (() => {
   const svg = brainSvg, defs = el("defs", {}, svg);
   el("path", { d: OUTLINE }, el("clipPath", { id: "clipOut" }, defs));
@@ -4850,7 +4852,7 @@ const anat = { glows: [], view: "out" };
   el("path", { d: shift(CS, -13), class: "b-strip", stroke: "#d9473a", "stroke-width": 22, "data-part": "motorCortex" }, cg);
   el("path", { d: shift(CS, 13), class: "b-strip", stroke: "#3f8fe0", "stroke-width": 22, "data-part": "sensoryCortex" }, cg);
   const areas = el("g", { class: "b-areas" }, cg);
-  const area = (part, attrs, col, label, lx, ly) => { el("ellipse", { ...attrs, class: "b-area", fill: col, "data-part": part }, areas); if (label){ const t = el("text", { x: lx, y: ly, class: "b-label in", "text-anchor": "middle", style: "font-size:10.5px" }, areas); t.textContent = label; } };
+  const area = (part, attrs, col, label, lx, ly) => { el("ellipse", { ...attrs, class: "b-area", fill: col, "data-part": part }, areas); if (label){ const t = el("text", { x: lx, y: ly, class: "b-label in", "text-anchor": "middle", style: "font-size:10.5px" }, areas); t.textContent = label; anat.names.push([part, t]); } };
   area("prefrontal", { cx: 156, cy: 170, rx: 58, ry: 50 }, "#8a5cc4", "Prefrontal", 156, 174);
   area("broca", { cx: 224, cy: 248, rx: 30, ry: 17, transform: "rotate(-22 224 248)" }, "#d08a26", "Broca’s", 224, 252);
   area("auditoryCortex", { cx: 322, cy: 254, rx: 28, ry: 11, transform: "rotate(-12 322 254)" }, "#5f9e4b", "", 0, 0);
@@ -4859,6 +4861,15 @@ const anat = { glows: [], view: "out" };
   el("path", { d: "M" + pts(CS), class: "b-fissure" }, cg);
   el("path", { d: "M190 282 C230 262 300 238 372 222 C384 214 392 204 396 194", class: "b-fissure" }, cg);
   el("path", { d: OUTLINE, class: "b-out" }, out);
+  /* tissue starved by a blocked artery: a dark patch under the glow, whether or not Activity is shown */
+  const patch = (g, region, cx, cy, rx, ry, rot = 0) => anat.patches.push({ region, n: el("ellipse", { cx, cy, rx, ry, fill: "#48294d", opacity: 0, transform: `rotate(${rot} ${cx} ${cy})`, "pointer-events": "none" }, g) });
+  const inBrain = el("g", { "clip-path": "url(#clipOut)" }, out);
+  patch(inBrain, "prefrontal", 150, 170, 52, 46); patch(inBrain, "motor", 292, 140, 15, 78, 14); patch(inBrain, "sensory", 320, 146, 15, 78, 14);
+  patch(inBrain, "broca", 224, 248, 28, 17, -22); patch(inBrain, "wernicke", 404, 240, 28, 17, -10); patch(inBrain, "auditory", 320, 256, 26, 12, -12);
+  patch(inBrain, "visual", 524, 226, 24, 44); patch(out, "cerebellum", 468, 356, 42, 28); patch(out, "brainstem", 362, 376, 15, 36);
+  /* the areas' names stay on top of the patches */
+  const areaNames = el("g", { class: "b-areas", "pointer-events": "none" }, out);
+  anat.names.forEach(([, t]) => areaNames.appendChild(t));
   const actOut = el("g", { class: "b-act" }, el("g", { "clip-path": "url(#clipOut)" }, out));
   const actOut2 = el("g", { class: "b-act" }, out);
   const glow = (g, region, cx, cy, rx, ry, rot = 0) => anat.glows.push({ region, n: el("ellipse", { cx, cy, rx, ry, fill: "url(#glow)", opacity: 0, transform: `rotate(${rot} ${cx} ${cy})` }, g) });
@@ -4867,7 +4878,7 @@ const anat = { glows: [], view: "out" };
   glow(actOut, "visual", 524, 226, 40, 60); glow(actOut2, "cerebellum", 468, 356, 64, 44); glow(actOut2, "brainstem", 362, 380, 30, 50);
   const lab = (g, t, x, y, a = "middle", cls = "", lead) => { if (lead) el("path", { d: `M${lead[0]} ${lead[1]} L${lead[2]} ${lead[3]}`, class: "b-lead" }, g); const n = el("text", { x, y, class: "b-label " + cls, "text-anchor": a }, g); n.textContent = t; };
   lab(out, "Frontal lobe", 190, 120, "middle", "in"); lab(out, "Parietal lobe", 410, 100, "middle", "in"); lab(out, "Temporal lobe", 330, 316, "middle", "in");
-  lab(out, "Occipital", 500, 160, "middle", "in");
+  lab(out, SHORT.occipital, 500, 160, "middle", "in");
   lab(out, "Motor strip", 236, 22, "end", "", [240, 18, 312, 54]); lab(out, "Sensory strip", 400, 22, "start", "", [396, 18, 338, 54]);
   lab(out, "Cerebellum", 560, 420, "end", "", [530, 408, 500, 384]); lab(out, "Brainstem", 312, 420, "end", "", [316, 416, 338, 400]);
   lab(out, "Spinal cord", 312, 444, "end", "", [316, 440, 344, 438]); lab(out, "Hearing", 300, 290, "end", "", [302, 286, 318, 262]); lab(out, "Vision", 584, 290, "end", "", [570, 280, 534, 256]);
@@ -4910,12 +4921,15 @@ const anat = { glows: [], view: "out" };
   const csfG = el("g", { class: "b-csf", "pointer-events": "none" }, mid);
   anat.csfPath = sampler("M300 196 L300 216 L300 248 L374 252 L380 292 L394 326 L414 356 C436 404 520 414 548 350 C566 290 566 160 510 92 C466 50 392 26 330 28", 160);
   anat.csf = Array.from({ length: 26 }, (_, i) => ({ u: i / 26, n: el("circle", { r: 3, fill: "var(--csf)", stroke: "var(--surface)", "stroke-width": .8 }, csfG) }));
+  patch(cm, "prefrontal", 150, 180, 44, 38); patch(cm, "visual", 496, 236, 32, 22); patch(cm, "cingulate", 300, 140, 70, 14);
+  patch(mid, "thalamus", 330, 226, 32, 16); patch(mid, "hippocampus", 356, 266, 36, 11); patch(mid, "basal", 256, 222, 24, 14);
+  patch(mid, "brainstem", 356, 320, 18, 40); patch(mid, "cerebellum", 466, 356, 40, 26); patch(cm, "motor", 318, 70, 26, 18);
   const actMid = el("g", { class: "b-act" }, mid);
   glow(actMid, "prefrontal", 150, 180, 70, 60); glow(actMid, "motor", 318, 70, 40, 30); glow(actMid, "visual", 496, 236, 50, 34);
   glow(actMid, "cingulate", 300, 140, 90, 26); glow(actMid, "thalamus", 330, 226, 46, 28); glow(actMid, "hypothalamus", 284, 250, 28, 22);
   glow(actMid, "pineal", 384, 232, 18, 16); glow(actMid, "hippocampus", 356, 266, 54, 22); glow(actMid, "amygdala", 296, 276, 22, 18);
   glow(actMid, "basal", 256, 222, 36, 24); glow(actMid, "brainstem", 356, 320, 30, 56); glow(actMid, "cerebellum", 466, 356, 60, 42);
-  lab(mid, "Frontal lobe", 140, 222, "middle", "in"); lab(mid, "Parietal lobe", 400, 92, "middle", "in"); lab(mid, "Occipital", 500, 168, "middle", "in");
+  lab(mid, "Frontal lobe", 140, 222, "middle", "in"); lab(mid, "Parietal lobe", 400, 92, "middle", "in"); lab(mid, SHORT.occipital, 500, 168, "middle", "in");
   lab(mid, "Cingulate gyrus", 300, 138, "middle", "in"); lab(mid, "Corpus callosum", 304, 166, "middle", "in"); lab(mid, "Thalamus", 330, 230, "middle", "in");
   const L = [["Basal ganglia (deeper)", [254, 230]], ["Hypothalamus", [276, 256]], ["Midbrain", [322, 270]], ["Hippocampus (deeper)", [336, 276]], ["Amygdala (deeper)", [290, 281]],
     ["Pituitary gland", [282, 296]], ["Pons", [326, 320]], ["Medulla", [344, 380]], ["Spinal cord", [348, 438]]];
@@ -4971,6 +4985,8 @@ function activity(region,t,left=true){
 }
 function animateAnatomy(dt){
   const b=brainNow();
+  for(const g of anat.patches) g.n.setAttribute("opacity",affected(g.region)?.62:0);
+  for(const [region,t] of anat.names) t.style.fill=affected(region)?"#fff":"";
   for(const g of anat.glows) g.n.setAttribute("opacity",(.85*activity(g.region,actT)).toFixed(3));
   if (anat.view === "mid"){
     const rate = .045 * (b.key === "n3" ? 1.8 : b.asleep ? 1.3 : 1);
@@ -4992,12 +5008,13 @@ const NODES_X = [96, 124, 146, 168, 190, 212, 222];
   neu.bulbs = [[250, 70], [254, 98], [250, 124]].map(([x, y]) => el("circle", { cx: x, cy: y, r: 4.5, fill: "var(--axon)", stroke: "var(--cortex-line)", "data-part": "terminal" }, svg));
   el("path", { d: "M96 95 L222 95", stroke: "var(--axon)", "stroke-width": 4, "data-part": "axon" }, svg);
   for (let k = 0; k < 5; k++) el("rect", { x: 104 + k * 22, y: 88, width: 18, height: 14, rx: 6, fill: "var(--myelin)", stroke: "var(--myelin-line)", "data-part": "myelin" }, svg);
+  neu.myelin = [...svg.querySelectorAll('[data-part="myelin"]')];
   neu.nodes = NODES_X.slice(1, 6).map(x => el("circle", { cx: x - 1, cy: 95, r: 3.2, fill: "var(--spike)", opacity: .35, "data-part": "nodes" }, svg));
   el("path", { d: "M80 88 L97 91 L97 99 L80 102 Z", fill: "var(--axon)", stroke: "var(--cortex-line)", "stroke-width": .8, "data-part": "axonHillock" }, svg);
   neu.soma = el("circle", { cx: 66, cy: 95, r: 17, fill: "var(--axon)", stroke: "var(--cortex-line)", "stroke-width": 1.2, "data-part": "soma" }, svg);
   el("circle", { cx: 64, cy: 93, r: 6, fill: "var(--cortex-line)", opacity: .6, "pointer-events": "none" }, svg);
   neu.dot = el("circle", { r: 6, fill: "var(--spike)", opacity: 0, style: "filter:drop-shadow(0 0 4px var(--spike))", "pointer-events": "none" }, svg);
-  for (const [t, x, y, a] of [["Dendrites", 8, 178, "start"], ["Cell body", 66, 128, "middle"], ["Myelin", 159, 80, "middle"], ["Axon", 159, 120, "middle"], ["Terminals", 252, 150, "end"]]){
+  for (const [t, x, y, a] of [["Dendrites", 8, 178, "start"], ["Cell body", 66, 128, "middle"], ["Myelin", 159, 80, "middle"], ["Axon", 159, 120, "middle"], [SHORT.terminal, 252, 150, "end"]]){
     const n = el("text", { x, y, class: "b-label", "text-anchor": a, style: "font-size:10.5px" }, svg); n.textContent = t;
   }
   O.bindParts(svg);
@@ -5184,7 +5201,8 @@ const race = { svg: $("#raceFig"), t: 0, dM: 12, dC: 1, ms: false, done: 0 };
 })();
 const speedM = () => 6 * race.dM * (race.ms ? .12 : 1);
 const speedC = () => Math.sqrt(race.dC);
-function renderMyelin(){ race.myelin.forEach((r, k) => { const lost = race.ms && (k * 7 % 3 !== 0); r.setAttribute("opacity", lost ? .18 : 1); r.setAttribute("stroke-dasharray", lost ? "3 3" : "none"); }); }
+const myelinLost = k => race.ms && k * 7 % 3 !== 0;
+function renderMyelin(){ for (const list of [race.myelin, neu.myelin]) list.forEach((r, k) => { const lost = myelinLost(k); r.setAttribute("opacity", lost ? .18 : 1); r.setAttribute("stroke-dasharray", lost ? "3 3" : "none"); }); }
 function restartRace(){ race.t = 0; race.done = 0; }
 const fmtT = s => s < 1 ? `${(s * 1000).toFixed(s < .1 ? 1 : 0)} ms` : `${s.toFixed(2)} s`;
 function animateRace(dt, real){
@@ -5510,6 +5528,7 @@ const blood = { stroke: "none", map: 90, co2: 40, htn: false, mapTouched: false,
 })();
 const flowOf = id => { const f = STROKES[blood.stroke].flow; return f[id] !== undefined ? f[id] : FLOW0[id]; };
 function renderStroke(){
+  animateAnatomy(0);   /* the anatomy's patches follow at once, also off screen */
   const S = STROKES[blood.stroke], node = O.CONTENT.strokes[blood.stroke];
   for (const [id, s] of Object.entries(wil.segs)){ const isch = S.isch.includes(id); s.p.style.stroke = isch ? "var(--ischemia)" : ""; s.p.style.strokeDasharray = isch ? "5 4" : ""; }
   if (S.clot){ const [x, y] = wil.segs[S.clot[0]].sm.at(S.clot[1]); wil.clot.setAttribute("cx", x); wil.clot.setAttribute("cy", y); wil.clot.setAttribute("opacity", 1); } else wil.clot.setAttribute("opacity", 0);
@@ -6172,8 +6191,9 @@ function createBrain(node){
     }
     for(let j=0;j<3;j++) trace(low?12:18,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
     for(let j=0;j<2;j++) trace(low?8:12,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
-    // Anchor each activity marker to an actual surface vertex.
-    for(const [region,x,y] of [["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
+    // Anchor each activity marker to an actual surface vertex. The language
+    // areas lie in the left hemisphere, as in the 2D figure.
+    for(const [region,x,y] of [...(side>0?[["broca",-78,14],["wernicke",80,2]]:[]),["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
       ["visual",181,38],["auditory",6,-22]]){
       let best=Infinity,index=0;
       positions.forEach(([px,py,pz],i)=>{
@@ -6241,7 +6261,7 @@ function createBrain(node){
   function step(dt,real,elapsed=t+dt){t=elapsed}
   function draw(){
     const scale=base.paint(detail,lines,line);
-    if(cam.signals) drawActivity(scale);
+    drawActivity(scale);
     if(cam.vessels) drawBlood(ctx,scene,t,scale);
   }
   function drawActivity(scale){
@@ -6256,6 +6276,7 @@ function createBrain(node){
         ctx.fillStyle="#48294d";ctx.globalAlpha=.78;
         ctx.beginPath();ctx.arc(x,y,30*scale,0,TAU);ctx.fill();
       }
+      if(!cam.signals) continue;
       ctx.globalAlpha=strength;
       ctx.drawImage(glow,x-r,y-r,2*r,2*r);
     }
@@ -6311,17 +6332,32 @@ function createNeuron(node){
     const x = 104+i*22;
     tube("myelin",[0,2,5,13,16,18].map(dx=>[x+dx,0,0]),7,sheath,
       t=>.55+.45*Math.sqrt(1-(2*t-1)**2));
+    scene.meshes.at(-1).segment=i;
+    // The axon that shows where the sheath is lost.
+    tube("axon",[[x,0,0],[x+18,0,0]],2.4);
+    scene.meshes.at(-1).bare=i;
     ball("nodes",x+20,0,0,3.2,gold);
   }
   for(const [x,y,z] of [[250,25,10],[254,-3,-9],[250,-29,6]]){
     tube("terminal",[[222,0,0],[x,y,z]],1.7);
     ball("terminal",x,y,z,4.5);
   }
+  // In multiple sclerosis the lost sheaths leave the mesh list.
+  const everything=scene.meshes.slice();
+  let stripped;
+  function stripMyelin(){
+    if(stripped===race.ms) return;
+    stripped=race.ms;
+    scene.meshes.length=0;
+    for(const m of everything) if((m.segment===undefined || !myelinLost(m.segment)) && (m.bare===undefined || myelinLost(m.bare))) scene.meshes.push(m);
+    yaw=undefined;
+  }
   const route = new Float32Array(NODES_X.flatMap(x=>[x,0,0]));
   const camera = new Float32Array(route.length), screen = new Float32Array(2*NODES_X.length);
   let selected = "", spike = -1, active = false;
   function step(dt,real){
     const s = HH.S;
+    stripMyelin();
     spike = spikeIndex();
     active = s.V > -50;
   }
@@ -6371,7 +6407,7 @@ function createNeuron(node){
   }
   function pick(x,y){return scene.topFace(x,y)?.part || ""}
   return {node,cam,meshes:scene.meshes,pick,step,draw,focusPart,low,get spike(){return spike},
-    faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+    faceCount:everything.reduce((n,m)=>n+m.faces.length,0)};
 }
 function anatomyView(svg,micro){
   const node=document.createElement("canvas");
@@ -6448,7 +6484,8 @@ function anatomyView(svg,micro){
     const b=document.createElement("button");
     b.type="button";
     b.dataset.part=id;
-    b.textContent=names[id]=O.get("parts."+id+".name")||id;
+    b.textContent=O.get("parts."+id+".name")||id;
+    names[id]=SHORT[id]||b.textContent;
     keys.append(b);
   }
   O.bindParts(keys);
@@ -6764,7 +6801,7 @@ O.alter({
 renderSteps(); renderStroke(); procMessage();
 HH.settle(); EEG.prime(brainNow().key);
 stageKey = brainNow().key; renderStage();
-window.__brain = { HH, EEG, blood, race, brainNow }; /* for debugging in the console */
+window.__brain = { HH, EEG, blood, race, brainNow, anat }; /* for debugging in the console */
 /* the live recording as a table for the Export menu's CSV: rows oldest first, every k-th sample */
 function ringRows(R, N, cols, k = 1){
   const rows = [];

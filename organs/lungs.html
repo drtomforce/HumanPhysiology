@@ -1208,6 +1208,7 @@ html.rm *{ transition:none !important; animation:none !important; }
 #anatomyFig [data-structure]:hover{ filter:brightness(1.12) saturate(1.15); }
 #anatomyFig .pinned{ filter:drop-shadow(0 0 3px var(--sel)) drop-shadow(0 0 2px var(--sel)); }
 #anatomyFig.hide-air .l-tree, #anatomyFig.opaque .l-label:is(.l-tree,.l-vessels):not([data-structure=trachea],[data-structure=carina]){ display:none; }
+#anatomyFig.opaque .l-bullae{ display:none; }
 #anatomyFig.opaque g:is(.l-tree,.l-airdots,.l-vessels){ clip-path:url(#outsideLungs); }
 #lungExperiment{ margin:0 0 14px; }
 #lungExperiment summary{ cursor:pointer; font-size:14px; font-weight:500; }
@@ -5816,7 +5817,7 @@ const anat = { svg: $("#anatomyFig") };
   for (const [id, [side, d]] of Object.entries(LOBES)) anat.lobes[id] = el("path", { d, class: "l-lobe", fill: id === "rml" || id === "lll" ? "var(--lung-2)" : "var(--lung)", "data-structure": id }, side === "r" ? gR : gL);
   anat.consol = el("path", { d: "M92 330 C130 380 170 440 196 482 L130 498 C100 480 90 440 92 330 Z", fill: "var(--consol)", opacity: 0, "pointer-events": "none" }, gR);
   anat.fib = [el("rect", { x: 40, y: 60, width: 260, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gR), el("rect", { x: 300, y: 60, width: 220, height: 460, fill: "url(#fib)", opacity: 0, "pointer-events": "none" }, gL)];
-  anat.bullae = el("g", { opacity: 0, "pointer-events": "none" }, lungs);
+  anat.bullae = el("g", { class: "l-bullae", opacity: 0, "pointer-events": "none" }, lungs);
   [[170, 130, 16], [200, 170, 11], [380, 135, 15], [408, 180, 10], [140, 210, 9], [430, 230, 9]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "var(--bg)", stroke: "var(--lung-line)", "stroke-width": 1 }, anat.bullae));
   FISSURES.forEach(d => el("path", { d, class: "l-fissure", "data-structure": "fissures" }, d.startsWith("M470") ? gL : gR));
   el("path", { d: LUNG_R, class: "l-out" }, lungs); el("path", { d: LUNG_L, class: "l-out" }, lungs);

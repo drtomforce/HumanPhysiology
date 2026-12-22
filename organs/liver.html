@@ -5935,6 +5935,9 @@ const beatPulse = () => { const x = beatT % 1; return x < .15 ? Math.sin(x / .15
 const lFig = $("#liverFig");
 const LIVER_D = "M70 150 C60 108 120 70 222 68 C322 64 420 80 500 110 C545 128 562 150 540 166 C500 192 430 206 380 216 C330 228 300 250 250 268 C190 290 120 302 88 270 C60 242 76 192 70 150 Z";
 let lDyn = {};
+/* the names on the figures, the same in 2D and 3D; the tooltip and the inspector give the full one */
+const SHORT = { caudate: "Caudate lobe", portalVein: "Portal vein", varices: "Varices", sinusoid: "Sinusoids", zone1: "Zone 1", zone2: "Zone 2", zone3: "Zone 3" };
+const shortName = id => SHORT[id] || O.get("parts." + id + ".name") || id;
 function buildLiver(){
   lFig.innerHTML = "";
   lFig.classList.toggle("hide-labels", !V.labels);
@@ -6037,12 +6040,12 @@ function buildLiver(){
   label(el("g",{id:"veinLabel"},L), 330, 30, "Hepatic veins", 302, 86, "start");
   label(L, 290, 14, "Inferior vena cava", undefined, undefined, "end");
   label(L, 160, 360, "Gallbladder", 236, 318, "end");
-  label(L, 214, 434, "Common bile duct", 290, 400, "end");
+  label(L, 214, 434, shortName("bileDucts"), 290, 400, "end");
   label(L, 450, 410, "Hepatic artery", 410, 380, "start");
-  label(L, 480, 370, "Portal vein", 360, 352, "start");
+  label(L, 480, 370, shortName("portalVein"), 360, 352, "start");
   label(L, 560, 300, "Stomach", undefined, undefined, "end", "l-label sm halo");
   label(L, 360, 270, "Falciform ligament", 318, 226, "start", "l-label sm halo");
-  if (hv >= 10) label(L, 548, 96, "Varices", 518, 130, "end", "l-label in halo");
+  if (hv >= 10) label(L, 548, 96, shortName("varices"), 518, 130, "end", "l-label in halo");
   if (hv >= 12) label(L, 40, 448, "Ascites", undefined, undefined, "start", "l-label in halo");
   O.bindParts(lFig);
   liverView.refresh();
@@ -6136,10 +6139,11 @@ function buildLobule(){
     if (P.fib >= 3.5) [0, 2, 4].forEach(i => { const [x, y] = hex[i]; el("path", { d: `M${x} ${y} L${LX} ${LY}`, stroke: C("--scar"), "stroke-width": 6, opacity: .7 }, sg); });
   }
   /* inflammation in hepatitis: lymphocytes in the portal tracts and spilling into the lobule */
+  Sim.lymph = [];
   if (P.hep){
     const ig = el("g", { "pointer-events": "none" }, g);
-    hex.forEach(([x, y]) => { for (let i = 0; i < 9; i++){ const a = rnd() * 7, r = 10 + rnd() * 26; el("circle", { cx: x + r * Math.cos(a), cy: y + r * Math.sin(a), r: 2.2, fill: C("--lymphocyte") }, ig); } });
-    for (let i = 0; i < 26; i++){ const a = rnd() * 7, r = 30 + rnd() * 120; el("circle", { cx: LX + r * Math.cos(a), cy: LY + r * Math.sin(a), r: 2, fill: C("--lymphocyte"), opacity: .8 }, ig); }
+    hex.forEach(([x, y]) => { for (let i = 0; i < 9; i++){ const a = rnd() * 7, r = 10 + rnd() * 26; Sim.lymph.push([x + r * Math.cos(a), y + r * Math.sin(a)]); el("circle", { cx: x + r * Math.cos(a), cy: y + r * Math.sin(a), r: 2.2, fill: C("--lymphocyte") }, ig); } });
+    for (let i = 0; i < 26; i++){ const a = rnd() * 7, r = 30 + rnd() * 120; Sim.lymph.push([LX + r * Math.cos(a), LY + r * Math.sin(a)]); el("circle", { cx: LX + r * Math.cos(a), cy: LY + r * Math.sin(a), r: 2, fill: C("--lymphocyte"), opacity: .8 }, ig); }
   }
   /* portal triads and the central vein */
   hex.forEach(([x, y]) => {
@@ -7085,8 +7089,20 @@ function createLiver(node,micro){
       column("portalTriad",x-4,y+2,7,"--portal");
       column("portalTriad",x+6,y-4,4,"--artery");
       column("portalTriad",x+5,y+7,4,"--bile");
-      if(P.fib>=2) tube("portalTriad",[point(x,y,34),point(lerp(x,LX,.075*P.fib),lerp(y,LY,.075*P.fib),34)],3,C("--scar"),1);
     }
+    // The same stages as the 2D figure: collars around the triads, spurs,
+    // bridges from triad to triad, then septa that reach the central vein.
+    const f=P.fib/4;
+    const septum=(a,b,r)=>tube("scar",[point(...a,33),point(...b,33)],r,C("--scar"),1);
+    if(f>0) for(let i=0;i<6;i++){
+      const a=corner(i),R=14+10*f;
+      oval("scar",point(...a,-2),[R,R,34],C("--scar"),4,10);
+      if(P.fib>=2) septum(a,[lerp(a[0],LX,.3*f),lerp(a[1],LY,.3*f)],2.5*f+.5);
+      if(P.fib>=3) septum(a,corner((i+1)%6),1.5+2.5*(f-.5));
+      if(P.fib>=3.5 && i%2===0) septum(a,[LX,LY],3);
+    }
+    // Every second inflammatory cell of the 2D figure, to keep the mesh light.
+    Sim.lymph.forEach(([x,y],i)=>{ if(i%2===0) oval("lymph",point(x,y,37),[2.6,2.6,2.6],C("--lymphocyte"),3,5); });
     for(const [key,id,r,col] of [["blood","sinusoid",2,"--sinus"],["bile","canaliculus",1,"--bile"]])
       for(const f of bDyn[key]) tube(id,f.pts.map(([x,y])=>point(x,y,32)),r,C(col),1);
     // A small gap beside the sinusoid corresponds to the magnified inset.
@@ -7153,7 +7169,8 @@ function createLiver(node,micro){
   }
   function pick(x,y){
     for(const marker of numbers) if(Math.hypot(marker.x-x,marker.y-y)<=11) return "couinaud";
-    return base.pick(x,y);
+    const id=base.pick(x,y);
+    return id==="scar"||id==="lymph"?"":id;   // drawn signs, not structures to inspect
   }
   const model={node,cam,draw,focusPart,rebuild,meshes:scene.meshes,pick};
   return model;
@@ -7258,7 +7275,7 @@ function anatomyView(svg, tools, micro){
   }
   function refresh(){
     layer();
-    if(!ready) modelLabels(model,Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id])));
+    if(!ready) modelLabels(model,Object.fromEntries(Object.keys(O.get("parts")).map(id=>[id,shortName(id)])));
     ready=true;
     dirty=true;
     focus(O.state().sel.anatomy);
@@ -7357,7 +7374,7 @@ function anatomyView(svg, tools, micro){
     about:()=>micro?"":V.open?"vessel cutaway":"whole liver",
     faces:[["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,80],["from below",0,-80]]
   });
-  return {draw,focus,refresh,reset,tick(dt,real){
+  return {meshes:model.meshes,draw,focus,refresh,reset,tick(dt,real){
     if(!O.visible(depth?node:svg)) return;
     if(depth && cam.spin && !hovering) cam.yaw+=16*real;
     (micro?animateLobule:animateLiver)(dt);
@@ -7655,7 +7672,7 @@ O.subscribe((s, prev) => {
 
 recompute(); syncUI(); rebuild(true); renderZones(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); drawCharts(); }));
-window.__liver = { P, V, Sim, metab, para, bile, portal, alcohol }; /* for debugging in the console */
+window.__liver = { P, V, Sim, metab, para, bile, portal, alcohol, lobuleMeshes: lobuleView.meshes }; /* for debugging in the console */
 O.start();
 drawCharts();
 })();

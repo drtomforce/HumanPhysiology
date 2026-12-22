@@ -6926,7 +6926,7 @@ function createKidney(node){
     const a=80*s;
     if(cam.vessels) stream(tube("renalArtery",[[238,57,0],[172,55,0],[126,36,-5],[a,23,-7]],10,"#ce3946",6),true);
     if(cam.vessels) stream(tube("renalVein",[[a,3,14],[133,0,17],[178,8,18],[238,12,16]],13,"#5063ac",6),true);
-    stream(tube("ureter",[pelvis,[123*s,-42,14],[151*s,-95,8],[148*s,-180,0],[160*s,-250,0]],8,gold,5,t=>1+1.6*Math.exp(-t*12)),false);
+    stream(tube("ureter",[pelvis,[123*s,-42,14],[151*s,-95,8],[148*s,-180,0],[160*s,-250,0]],8+5*dil,gold,5,t=>1+1.6*Math.exp(-t*12)),false);
     base.invalidate();
   }
   function view(id){
@@ -7252,7 +7252,7 @@ function createNephron(node, segments) {
       if(pick(x,y)!==id) continue;
       label.x=x;
       label.y=y;
-      label.caption=({tdl:"Bend",tal:"Thick limb exit",cd:"Duct exit"})[id]+" · "+exits[id];
+      label.caption=label.text+" · fluid "+exits[id];
       break;
     }
   }
@@ -7340,13 +7340,14 @@ function anatomyView(svg, tools, micro){
   const hint=document.createElement("p");
   hint.className="cap";
   hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Depth is schematic.";
-  hint.textContent+=micro?" Shading shows tissue osmolality. The coloured core and numbers show tubular fluid in mOsm/kg. Hover or tap to compare.":" Choose Section to see the pyramids and collecting system. The 2D diagram shows the section in detail.";
+  hint.textContent+=micro?" Shading shows tissue osmolality. The coloured core shows tubular fluid, and the numbers its osmolality at the end of that segment in mOsm/kg. Hover or tap to compare.":" Choose Section to see the pyramids and collecting system. The 2D diagram shows the section in detail.";
   const help=hint.textContent;
   node.after(hint);
   let depth=false, section=false;
   const names=Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id]));
   for(const label of svg.querySelectorAll(".k-label[data-for]")) names[label.dataset.for]=label.textContent;
-  if(micro) Object.assign(names,{ptc:"Peritubular",jga:"JG cells",bowman:"Bowman’s",pct:"Proximal",dct:"Distal"});
+  if(micro) Object.assign(names,{ptc:"Peritubular",jga:"JG cells",bowman:"Bowman’s"});
+  else names.arcuate="Arcuate arteries";
   modelLabels(model,names);
   function draw(){
     cam.labels=!svg.classList.contains("hide-labels");

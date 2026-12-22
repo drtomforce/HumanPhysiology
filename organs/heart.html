@@ -6472,8 +6472,8 @@ function vesselDefs(dom){
   A("d1", "d1", .04, [[.12, 25.5], [.26, 42], [.44, 58], [.64, 70]], { label: "Diagonal", la: .7 });
   A("ladMid", "d1", .032, [[.42, 25.5], [.56, 41], [.74, 54]], { name: "second diagonal" });
   const lcxEnd = dom === "left" ? [[0, 150], [0, 180], [0, 200]] : dom === "co" ? [[0, 145], [-.002, 168]] : [];
-  A("lcx", "lcx", .065, [[-.06, 16], [-.035, 40], [-.016, 75], [-.01, 112], ...lcxEnd], { label: "LCx", la: dom === "right" ? .55 : .3 });
-  A("om", "om", .04, [[-.015, 84], [.18, 91], [.42, 97], [.68, 103]], { label: "OM", la: .65 });
+  A("lcx", "lcx", .065, [[-.06, 16], [-.035, 40], [-.016, 75], [-.01, 112], ...lcxEnd], { label: "Circumflex", la: dom === "right" ? .55 : .3 });
+  A("om", "om", .04, [[-.015, 84], [.18, 91], [.42, 97], [.68, 103]], { label: "Marginal", la: .65 });
   A("rcaProx", "rca", .075, [{ p: OST.rca }, [-.07, -16], [-.03, -45], [-.012, -80]], { label: "RCA", la: .7 });
   A("rcaProx", "rca", .03, [[-.065, -20], [.04, -10], [.15, -2]], { name: "conus" });
   A("rcaProx", "rca", .028, [[-.055, -30], { p: [RA_C[0] + .2, RA_C[1] + .42, RA_C[2] + .16] }], { name: "SA nodal" });
@@ -6494,6 +6494,7 @@ const Cor3D = (() => {
   const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: false, veins: true, labels: true };
   let vessels = [], dom = null, hover = null, drag = null, pickSegs = [];
   const segVal = new Float32Array(18); let rvVal = 0;
+  const EDV0 = 126, ESV0 = 47;   /* mL: this page's healthy heart at rest */
   let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
 
   const { meshes, mesh, sphere: makeSphere, tube: makeTube, begin, xform, rotN, faceDir, faces, paint, topFace } =
@@ -6738,8 +6739,11 @@ const Cor3D = (() => {
     const segsNow = Heart.affectedSegs(), k = 1 - Math.exp(-real / .45), depth = tr ? 1 : .6 * Heart.effects().level;
     for (let n = 1; n <= 17; n++) segVal[n] += ((segsNow.has(n) ? depth : 0) - segVal[n]) * k;
     rvVal += ((tr && aff.has("rcaProx") ? 1 : 0) - rvVal) * k;
+    /* kl: how far through its own beat this heart is. sq: its size on a healthy resting heart's scale (0 filled,
+       1 squeezed), so a failing heart is seen large and squeezing poorly, and a sprinting one emptying further */
     const kl = clamp((b.edv - S.Vlv) / Math.max(20, b.edv - b.esv));
-    K = .12 * kl; KR = .1 * kl; LNG = 1 - .11 * kl;
+    const sq = clamp((EDV0 - S.Vlv) / (EDV0 - ESV0), -.7, 1.4);
+    K = .12 * sq; KR = .1 * kl; LNG = 1 - .11 * sq;
     // Distinguish the late pressure wave from passive filling during ejection.
     const kick = S.rhythm === "afib" ? 0 : (1-smooth(.2,.6,kl))*clamp((S.Pla-6)/6);
     atr = 1 + .045*kl - .105*kick;
@@ -6772,7 +6776,7 @@ const Cor3D = (() => {
   // Schematic short axis. Conserve wall volume as the long axis shortens.
   function drawSection(ctx, w, h, col) {
     const radius = Math.min(42,w*.087), x=w-radius-14, y=h-radius-29;
-    const cavity = .72*Math.sqrt(clamp(Heart.S.Vlv/Heart.beat.edv)/LNG);
+    const cavity = .72*Math.sqrt(clamp(Heart.S.Vlv/EDV0,.1,1.4)/LNG);
     const outer = Math.sqrt(cavity*cavity+(1-.72*.72)/LNG);
     ctx.save();
     ctx.translate(x,y);

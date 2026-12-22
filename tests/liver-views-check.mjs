@@ -79,6 +79,25 @@ try{
         }
       });
       assert.ok(hit?.name);
+      // Tab leaves the canvas for its parts: one stop, arrow keys between them.
+      const part=()=>page.evaluate(()=>document.activeElement.closest(".part-keys")?document.activeElement.dataset.part:"");
+      await figure.focus();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Home");
+      const seen=[];
+      for(let p=await part();!seen.includes(p);p=await part()){
+        assert.ok(p,name+" part has the focus");
+        seen.push(p);
+        await page.keyboard.press("ArrowRight");
+      }
+      const drawn=await page.locator("#"+svg+" [data-part]").evaluateAll(l=>[...new Set(l.filter(e=>e.style.display!=="none").map(e=>e.dataset.part))]);
+      assert.deepEqual(seen,drawn);
+      await page.keyboard.press("End");
+      await page.keyboard.press("Enter");
+      assert.equal(await selected(),drawn.at(-1));
+      if(process.env.LIVER_SHOTS) await page.screenshot({path:process.env.LIVER_SHOTS+"/"+canvas+width+"-keys.png"});
+      await page.keyboard.press("Tab");
+      assert.equal(await part(),"");
       await figure.click({position:{x:hit.x,y:hit.y}});
       const b=await selected();
       assert.equal(await page.evaluate(id=>OrganPage.get("parts."+id+".name"),b),hit.name);

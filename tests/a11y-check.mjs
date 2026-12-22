@@ -78,7 +78,8 @@ for (const path of pages){
   if (r.canvasNoImg.length) fail(tag, `canvas figures that aren't named images: ${r.canvasNoImg.join(", ")}`);
   if (r.partGroups.length) fail(tag, `figures whose parts are more than one tab stop: ${r.partGroups.join(", ")}`);
   /* the arrow keys move between a figure's parts */
-  const first = page.locator("[data-part][tabindex='0']").first();
+  /* a figure with a 2D / 3D toggle hides one view, and nothing in a hidden view can take the focus */
+  const first = page.locator("[data-part][tabindex='0']:visible").first();
   if (await first.count()){
     await first.focus();
     const a = await page.evaluate(() => document.activeElement.dataset.part);

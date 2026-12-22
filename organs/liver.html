@@ -1199,6 +1199,10 @@ html.rm *{ transition:none !important; animation:none !important; }
 }
 #liverFig{ max-height:560px; margin:0 auto; }
 #lobuleFig, #metabFig, #detoxFig, #bileFig{ max-height:470px; margin:0 auto; }
+/* keyboard stops for the parts of a 3D figure: only the focused one shows, over the figure's lower edge */
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 .l-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
 .l-label.in{ fill:var(--ink); font-weight:600; }
 .l-label.sm{ font-size:10.5px; }
@@ -7099,8 +7103,33 @@ function anatomyView(svg, tools, micro){
   motion.addEventListener("change",()=>setSpin(false));
   const hint=document.createElement("p");
   hint.className="cap";
-  hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Depth is schematic. Flow markers remain visible through tissue.";
+  hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Press Tab, then arrow keys, to step through the parts by name. Depth is schematic. Flow markers remain visible through tissue.";
   node.after(hint);
+  // A canvas has no elements to focus, so its parts get one tab stop here.
+  // The engine's [data-part] handling supplies the arrow keys and selection.
+  const keys=document.createElement("div");
+  keys.className="part-keys";
+  keys.setAttribute("role","group");
+  keys.setAttribute("aria-label",micro?"Parts of the lobule":"Parts of the liver");
+  node.after(keys);
+  function listParts(){
+    const ids=[...new Set([...svg.querySelectorAll("[data-part]")].filter(e=>e.style.display!=="none").map(e=>e.dataset.part))];
+    const old=new Map([...keys.children].map(b=>[b.dataset.part,b]));
+    if(ids.join()===[...old.keys()].join()) return;
+    const held=keys.contains(document.activeElement)?document.activeElement.dataset.part:"";
+    keys.replaceChildren(...ids.map(id=>{
+      if(old.has(id)) return old.get(id);
+      const b=document.createElement("button");
+      b.type="button";
+      b.dataset.part=id;
+      b.textContent=O.get("parts."+id+".name")||id;
+      return b;
+    }));
+    O.bindParts(keys);
+    if(held) (old.get(held).isConnected?old.get(held):keys.firstChild).focus();
+  }
+  keys.addEventListener("focusin",e=>{setSpin(false);focus(e.target.dataset.part)});
+  keys.addEventListener("focusout",()=>focus(O.state().sel.anatomy));
   let ready=false, depth=false, dirty=true;
   function draw(){
     cam.labels=micro?V.lobLabels:V.labels;
@@ -7114,11 +7143,12 @@ function anatomyView(svg, tools, micro){
   }
   function layer(){
     svg.querySelector(".flow-dots").style.display=cam.signals?"":"none";
-    if(!cut) return;
+    if(!cut) return listParts();
     whole.setAttribute("aria-pressed",!V.open);
     cut.setAttribute("aria-pressed",V.open);
     $("#vesselTree").setAttribute("clip-path",V.open?"none":"url(#outsideLiver)");
     $("#veinLabel").style.display=svg.querySelector('[data-part="caudate"]').style.display=V.open?"":"none";
+    listParts();
   }
   function refresh(){
     layer();
@@ -7143,7 +7173,7 @@ function anatomyView(svg, tools, micro){
         delete fig.dataset.exportName;
       }
     }
-    hint.style.display=views.style.display=on?"":"none";
+    hint.style.display=views.style.display=keys.style.display=on?"":"none";
     if(!on) O.untip(node);
     if(on) node.__fit();
     else if(ready) (micro?animateLobule:animateLiver)(0);

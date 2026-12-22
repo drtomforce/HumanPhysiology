@@ -340,7 +340,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
-| 1 | `index.html` body view (phases, systems, journeys, hours, model numbers; unchecked: the guided tours' text in `guide-paths` and the 18 reference ranges in `const:VITAL_RANGES`, for `data/vitals.json`) | 2602 | 2026-12-17 | #33, #52, #54 |
+| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 4,121 | 2026-12-22 | #33, #52, #54 |
 | 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |
@@ -371,7 +371,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,182 | 2026-12-21 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
-| 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-21 | #157, #158 |
+| 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-22 | #157, #158 |
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked, in the ledger since 2026-12-17 | 896 | | |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |
@@ -387,9 +387,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,634 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-21 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 579 verified, 22 failed, 342 partial | 2026-12-21 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,819 citations removed | 2026-12-21 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,644 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-22 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,086 verified, 383 failed, 468 partial | 2026-12-22 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,891 citations removed | 2026-12-22 |
 
 ## First steps
 

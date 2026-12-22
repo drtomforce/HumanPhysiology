@@ -319,6 +319,7 @@ Open on the pages where the 2D and 3D figures differ (new models: rules in that 
 - **Labels only in 2D**: the brain's motor and sensory strips, prefrontal, Broca's, Wernicke's, hearing, vision and spinal cord; the nephron's cortex and outer and inner medulla; the liver's stomach (optional: 3D varices have no oesophagus or stomach beside them).
 - **Labels only in 3D**, to add in 2D where there is room: the kidney's glomerulus, renal sinus and arcuate arteries; the nephron's Bowman's capsule, JG cells and peritubular capillaries; the lobule's Kupffer cell, stellate cell and bile canaliculus; the neuron's axon hillock and nodes of Ranvier.
 - **Lungs**: the 3D figure leaves out the main bronchi, bronchi, bronchioles, pleura and fissures until they are selected, to avoid crowding. Keep that, and say so in the help text.
+- **Ear, spleen, eye**: only the 2D figure has the ear's temporal bone and the spleen page's lymph node and lymphatic tree (choosing one of those two leaves 3D and returns to it afterwards). The eye's whole view and its two extra straight muscles are only in 3D, and so is the height of the visual pathway (Meyer's loop dips, the upper radiation arches).
 - **Spin** starts on for the heart, liver, kidneys and brain but off for the lungs: choose one default (off with reduced motion either way).
 
 ## 10. Getting started and decluttering

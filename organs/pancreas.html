@@ -62,7 +62,7 @@
 -->
 <script>
 /* ===== UNITS JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
-/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, exports and the
+/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, CSV exports and the
    text and data files never change. In US units the page's text is converted as it is drawn:
    - prose and attributes (aria-label, aria-valuetext, title): a number or range right before an SI unit is
      converted when its kind is known: from the words before it in the same sentence (glucose, urea…), from a
@@ -308,6 +308,12 @@ function restore(root){
     else { const rs = attrs.get(n); if (rs) for (const a in rs) if (n.getAttribute(a) === rs[a].out) n.setAttribute(a, rs[a].si); attrs.delete(n); }
   }
 }
+/* a copy of an element with its text as the page wrote it, in SI, whatever is on screen (for the CSV readouts) */
+function siClone(el){
+  const c = el.cloneNode(true), a = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), b = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+  for (let n = a.nextNode(), m = b.nextNode(); n && m; n = a.nextNode(), m = b.nextNode()){ const r = texts.get(n); if (r && n.data === r.out) m.data = r.si; }
+  return c;
+}
 let mo = null;
 function observe(){
   mo = new MutationObserver(list => {
@@ -343,7 +349,7 @@ const api = {
   KINDS, unresolved, log: LOG,
   get system(){ return system; },
   get us(){ return system === "us"; },
-  set, on: f => { listeners.push(f); },
+  set, on: f => { listeners.push(f); }, siClone,
   /* a number in the current system (string); dp is for SI, US uses the kind's own */
   val: (k, v, dp) => system === "us" && KINDS[k] && !KINDS[k].keep && !KINDS[k].same ? (KINDS[k].ftin && v >= 100 ? ftin(v) : usNum(k, v)) : dpOf(v, dp),
   num: (k, v) => system === "us" && KINDS[k] && KINDS[k].c && !KINDS[k].keep ? KINDS[k].c[0](v) : v,
@@ -4267,9 +4273,10 @@ function setView(v){
   if (ALT) altered();
   markSelected(); renderInspectors();
 }
-/* readouts: the hero stats and every .ro tile, with the value, unit and change kept apart */
+/* readouts: the hero stats and every .ro tile, with the value, unit and change kept apart, in SI whatever the screen shows */
+const siCopy = n => window.Units ? window.Units.siClone(n) : n.cloneNode(true), siText = n => n ? siCopy(n).textContent : "";
 function readValue(n){
-  const c = n.cloneNode(true), d = c.querySelector(".delta"), dv = d ? d.textContent.trim() : "";
+  const c = siCopy(n), d = c.querySelector(".delta"), dv = d ? d.textContent.trim() : "";
   if (d) d.parentNode.removeChild(d);
   const smalls = [...c.querySelectorAll("small")], unit = smalls.map(x => x.textContent.trim()).join(" ");
   smalls.forEach(x => x.parentNode.removeChild(x));
@@ -4279,7 +4286,7 @@ function readouts(){
   const rows = [];
   $$("[data-stat]").forEach(n => {
     const [v, u, d] = readValue($(".v", n));
-    rows.push(["Now", $(".l", n).textContent.trim(), v, u || ((META.stats || []).find(s => s.id === n.dataset.stat) || {}).unit || "", d, ($(".u", n) || {}).textContent || ""]);
+    rows.push(["Now", $(".l", n).textContent.trim(), v, u || ((META.stats || []).find(s => s.id === n.dataset.stat) || {}).unit || "", d, siText($(".u", n))]);
   });
   $$("[data-section]").forEach(s => $$(".ro", s).forEach(n => {
     const l = $(".l", n), v = $(".v", n); if (!l || !v) return;
@@ -5227,14 +5234,21 @@ function settings(){
   return { schema: SCHEMA, version: VERSION, page: A.page.id, title: A.page.name, saved: new Date().toISOString(),
     link: A.link ? A.link() : location.href, state: A.getState ? A.getState() : {} };
 }
-function pageHref(id){ return (A.base || "") + (id === "body" ? "index.html" : `organs/${encodeURIComponent(id)}.html`); }
+/* the page a settings file belongs to, from the site's own list of pages (#guide-paths): null if it has no such page */
+function pageHref(id){
+  if (id === "body") return (A.base || "") + "index.html";
+  let pages = {}; try { pages = JSON.parse(document.getElementById("guide-paths").textContent).pages || {}; } catch(e){}
+  return Object.hasOwn(pages, id) ? (A.base || "") + pages[id] : null;
+}
 async function applySettings(obj){
   if (!obj || obj.schema !== SCHEMA || typeof obj.state !== "object") throw new Error("That isn't a HumanPhysiology settings file.");
   if (!(obj.version >= 1)) throw new Error("That settings file has no version number.");
   if (obj.page !== A.page.id){
+    const href = pageHref(obj.page);
+    if (!href) throw new Error("That settings file is for a page this site doesn't have.");
     try { sessionStorage.setItem("humanphysiology.import", JSON.stringify(obj)); } catch(e){}
     status(`Opening the ${obj.title || obj.page} page…`);
-    location.href = pageHref(obj.page);
+    location.href = href;
     return;
   }
   await A.setState(obj.state);

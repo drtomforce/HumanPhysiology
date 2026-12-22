@@ -75,7 +75,7 @@
 -->
 <script>
 /* ===== UNITS JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
-/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, exports and the
+/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, CSV exports and the
    text and data files never change. In US units the page's text is converted as it is drawn:
    - prose and attributes (aria-label, aria-valuetext, title): a number or range right before an SI unit is
      converted when its kind is known: from the words before it in the same sentence (glucose, urea…), from a
@@ -321,6 +321,12 @@ function restore(root){
     else { const rs = attrs.get(n); if (rs) for (const a in rs) if (n.getAttribute(a) === rs[a].out) n.setAttribute(a, rs[a].si); attrs.delete(n); }
   }
 }
+/* a copy of an element with its text as the page wrote it, in SI, whatever is on screen (for the CSV readouts) */
+function siClone(el){
+  const c = el.cloneNode(true), a = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), b = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+  for (let n = a.nextNode(), m = b.nextNode(); n && m; n = a.nextNode(), m = b.nextNode()){ const r = texts.get(n); if (r && n.data === r.out) m.data = r.si; }
+  return c;
+}
 let mo = null;
 function observe(){
   mo = new MutationObserver(list => {
@@ -356,7 +362,7 @@ const api = {
   KINDS, unresolved, log: LOG,
   get system(){ return system; },
   get us(){ return system === "us"; },
-  set, on: f => { listeners.push(f); },
+  set, on: f => { listeners.push(f); }, siClone,
   /* a number in the current system (string); dp is for SI, US uses the kind's own */
   val: (k, v, dp) => system === "us" && KINDS[k] && !KINDS[k].keep && !KINDS[k].same ? (KINDS[k].ftin && v >= 100 ? ftin(v) : usNum(k, v)) : dpOf(v, dp),
   num: (k, v) => system === "us" && KINDS[k] && KINDS[k].c && !KINDS[k].keep ? KINDS[k].c[0](v) : v,
@@ -3477,9 +3483,10 @@ function setView(v){
   if (ALT) altered();
   markSelected(); renderInspectors();
 }
-/* readouts: the hero stats and every .ro tile, with the value, unit and change kept apart */
+/* readouts: the hero stats and every .ro tile, with the value, unit and change kept apart, in SI whatever the screen shows */
+const siCopy = n => window.Units ? window.Units.siClone(n) : n.cloneNode(true), siText = n => n ? siCopy(n).textContent : "";
 function readValue(n){
-  const c = n.cloneNode(true), d = c.querySelector(".delta"), dv = d ? d.textContent.trim() : "";
+  const c = siCopy(n), d = c.querySelector(".delta"), dv = d ? d.textContent.trim() : "";
   if (d) d.parentNode.removeChild(d);
   const smalls = [...c.querySelectorAll("small")], unit = smalls.map(x => x.textContent.trim()).join(" ");
   smalls.forEach(x => x.parentNode.removeChild(x));
@@ -3489,7 +3496,7 @@ function readouts(){
   const rows = [];
   $$("[data-stat]").forEach(n => {
     const [v, u, d] = readValue($(".v", n));
-    rows.push(["Now", $(".l", n).textContent.trim(), v, u || ((META.stats || []).find(s => s.id === n.dataset.stat) || {}).unit || "", d, ($(".u", n) || {}).textContent || ""]);
+    rows.push(["Now", $(".l", n).textContent.trim(), v, u || ((META.stats || []).find(s => s.id === n.dataset.stat) || {}).unit || "", d, siText($(".u", n))]);
   });
   $$("[data-section]").forEach(s => $$(".ro", s).forEach(n => {
     const l = $(".l", n), v = $(".v", n); if (!l || !v) return;
@@ -4437,14 +4444,21 @@ function settings(){
   return { schema: SCHEMA, version: VERSION, page: A.page.id, title: A.page.name, saved: new Date().toISOString(),
     link: A.link ? A.link() : location.href, state: A.getState ? A.getState() : {} };
 }
-function pageHref(id){ return (A.base || "") + (id === "body" ? "index.html" : `organs/${encodeURIComponent(id)}.html`); }
+/* the page a settings file belongs to, from the site's own list of pages (#guide-paths): null if it has no such page */
+function pageHref(id){
+  if (id === "body") return (A.base || "") + "index.html";
+  let pages = {}; try { pages = JSON.parse(document.getElementById("guide-paths").textContent).pages || {}; } catch(e){}
+  return Object.hasOwn(pages, id) ? (A.base || "") + pages[id] : null;
+}
 async function applySettings(obj){
   if (!obj || obj.schema !== SCHEMA || typeof obj.state !== "object") throw new Error("That isn't a HumanPhysiology settings file.");
   if (!(obj.version >= 1)) throw new Error("That settings file has no version number.");
   if (obj.page !== A.page.id){
+    const href = pageHref(obj.page);
+    if (!href) throw new Error("That settings file is for a page this site doesn't have.");
     try { sessionStorage.setItem("humanphysiology.import", JSON.stringify(obj)); } catch(e){}
     status(`Opening the ${obj.title || obj.page} page…`);
-    location.href = pageHref(obj.page);
+    location.href = href;
     return;
   }
   await A.setState(obj.state);
@@ -6177,6 +6191,28 @@ stateKey = [P.ppi, P.h2, P.lactase, P.cholera, P.coeliac.toFixed(2), P.hp].join(
 syncUI(); renderTractState(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildTract(); buildZoom(); buildParietal(); buildAbsorb(); buildAxis(); drawCharts(); }));
 window.__gut = { P, Sim, simulate, dayCalc }; /* for debugging in the console */
+
+/* =========================================================================
+   EXPORT DATA: the meal every 5 minutes, the slow-wave recording and the day's totals
+   ========================================================================= */
+O.exportData(() => {
+  const R = Sim.R, H = Sim.H, D = Sim.D, HD = Sim.HD, ph = O.state().phase, r = (v, d = 10) => Math.round(v * d) / d;
+  const COLS = [["left", "Left in the stomach (%)"], ["col", "Reached the colon (%)"], ["rate", "Emptying (kcal/min)", 100], ["absK", "Absorbed so far (kcal)"], ["ph", "Gastric pH", 100], ["acid", "Acid secretion (mmol/h)", 100], ["gas", "Gastrin (pg/mL)"],
+    ["cck", "CCK (pmol/L)"], ["glp", "GLP-1 (pmol/L)"], ["pyy", "PYY (pmol/L)"], ["ghr", "Ghrelin (pg/mL)", 1], ["full", "Fullness (0-10)"], ["hun", "Hunger (0-10)"], ["h2", "Breath hydrogen (ppm)"]];
+  const REFS = COLS.filter(([k]) => ["left", "col", "ph", "acid", "full", "hun"].includes(k)), meal = [];
+  for (let t = CH_T0; t <= CH_T1; t += 5) meal.push([t, ...COLS.map(([k, , d]) => r(atT(R[k], t), d)), ...REFS.map(([k, , d]) => r(atT(H[k], t), d))]);
+  const t0 = SW.buf.length ? SW.buf[0][0] : 0, A = absorbedFrac(P, ph), HA = absorbedFrac(refParams(), ph);
+  const row = (l, u, a, b, d) => [l, u, r(a, d), r(b, d)], SECR = [["saliva", "Saliva"], ["gastric", "Gastric juice"], ["bile", "Bile"], ["pancreas", "Pancreatic juice"], ["intestine", "Intestinal juice"], ["cholera", "Secretion driven by cholera toxin"]];
+  return [
+    { name: "The meal minute by minute", columns: ["Time after eating (min)", ...COLS.map(c => c[1]), ...REFS.map(c => "Healthy: " + c[1])], rows: meal },
+    { name: `Slow waves, ${site}`, columns: ["Time (s)", "Membrane voltage (mV)", "Force (0-1)"], rows: SW.buf.map(([t, v, f]) => [r(t - t0, 1000), r(v), r(f, 1000)]) },
+    { name: "Fluid and absorption over a day", columns: ["Measure", "Unit", "Now", "Healthy"], rows: [
+      row("Drunk", "mL/day", D.drink, HD.drink, 1), ...SECR.map(([k, l]) => row(l, "mL/day", D.secr[k], HD.secr[k], 1)), row("Absorbed by the small intestine", "mL/day", D.siAbs, HD.siAbs, 1), row("Absorbed by the colon", "mL/day", D.cAbs, HD.cAbs, 1), row("Stool", "mL/day", D.stool, HD.stool, 1),
+      row("Time through the colon", "h", D.ctt, HD.ctt), row("Carbohydrate absorbed", "%", 100 * A.carb, 100 * HA.carb), row("Protein absorbed", "%", 100 * A.prot, 100 * HA.prot), row("Fat absorbed", "%", 100 * A.fat, 100 * HA.fat), row("Lactose absorbed", "%", 100 * A.lac, 100 * HA.lac),
+      row("Short-chain fatty acids made", "mmol/day", D.scfa, HD.scfa, 1), row("Butyrate made", "mmol/day", Sim.MB.buty, Sim.HMB.buty, 1), row("Colon pH", "", Sim.MB.fph, Sim.HMB.fph)] },
+    { name: "Colon microbes", columns: ["Group", "Share now (%)", "Healthy share (%)"], rows: MB.map(b => [b.name, r(Sim.MB.pct[b.id]), r(Sim.HMB.pct[b.id])]) }
+  ];
+});
 O.start();
 drawCharts();
 })();

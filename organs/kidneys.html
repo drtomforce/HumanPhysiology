@@ -7440,7 +7440,7 @@ function anatomyView(svg, tools, micro){
     draw();
   }
   node.onkeydown=e=>{
-    const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];
+    const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
     if(d){e.preventDefault();setSpin(false);rotate(...d)}
     if(e.key==="Escape") O.untip(node);
     if(e.key==="Enter" || e.key===" "){
@@ -7460,7 +7460,7 @@ function anatomyView(svg, tools, micro){
   let hovering=false;
   node.onpointerleave=()=>{hovering=false; O.untip(node)};
   node.onpointermove=e=>{
-    if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,-.45*e.movementY);
+    if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,.45*e.movementY);
     if(e.pointerType!=="mouse") return;
     const id=model.pick(e.offsetX,e.offsetY);
     const name=id && O.get("parts."+id+".name");

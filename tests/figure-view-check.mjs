@@ -9,6 +9,7 @@
      - the caption text and file names tell the views apart (cutaway, camera side);
      - the projection, cutaway and camera angle survive a settings file and a link;
      - a structure has the same name on both figures;
+     - dragging and the arrow keys turn every model the same way: right turns it right, down tips its top forward;
      - the signs of disease are drawn in both projections;
      - the page raises no errors. */
 import { createServer } from "node:http";
@@ -103,6 +104,20 @@ async function check(name){
     ok(near(await page.evaluate(async s => { await Exporter.applySettings(s); return V(); }, saved), saved.state.views), "a settings file brings back projection, cut and angle");
     await load(saved.link);
     ok(near(await page.evaluate(() => V()), saved.state.views), `so does a link (${new URL(saved.link).search})`);
+
+    /* dragging and the arrow keys */
+    for (const view of Object.keys(home)){
+      const id = { lungs: "lungCanvas", heart: "corCanvas" }[view] || view + "3d", node = page.locator("#" + id);
+      await page.evaluate(() => setViews(v => { v.dim = "3d"; v.yaw = 0; v.pitch = 0; v.spin = false; }));
+      await node.evaluate(n => n.scrollIntoView({ block: "center" })); await page.waitForTimeout(300);
+      const at = () => page.evaluate(k => { const v = V()[k]; return [v.yaw, v.pitch]; }, view);
+      const r = await node.boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 20, y + 30, { steps: 4 }); await page.mouse.move(x + 40, y + 60, { steps: 4 }); await page.mouse.up();
+      const drag = await at();
+      await node.focus(); await page.keyboard.press("ArrowDown"); const down = await at();
+      await page.keyboard.press("ArrowUp"); await page.keyboard.press("ArrowUp"); const up = await at();
+      ok(drag[0] > 5 && drag[1] > 5 && down[1] > drag[1] + 5 && up[1] < drag[1] - 5, `${view}: drag right and down gives yaw ${drag[0].toFixed(0)}, pitch ${drag[1].toFixed(0)}; the arrow keys agree`);
+    }
 
     /* signs and names */
     if (name === "liver"){

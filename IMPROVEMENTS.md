@@ -29,6 +29,7 @@ Check and show what exists before adding more.
 6. Check the vitals file's reference ranges ([8](#8-readable-by-ai-agents-and-search)).
 7. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
 8. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
+9. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
 
 ## What a finished deep-dive page includes
 
@@ -269,6 +270,9 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 - **Changes across pages**: carry the reader's own changes, not only a scenario; carry a condition back onto the body view.
 - **Body view scenarios**: bring the organ pages' scenarios (an asthma attack, a heart attack, dehydration, heat stroke, a cold day) to the whole body, so every vital, system and journey responds.
 - **Export**: the body's overlays (labels, clock, journey cards) in the export; embedded font subsets; canvas traces as SVG; the body's ECG strip in the CSV; stable ids for controls in settings files; check the files in Inkscape, PowerPoint and Keynote and the menu in Safari and Firefox. MP4 depends on Safari's `MediaRecorder`.
+- **Exports in US units** (low priority): recordings, pictures and the CSV in the units the site shows; the models, the fact check, `data/` and `text/` stay in SI.
+  - CSV: convert each column with its header, every cell a plain number (heights in inches, not feet and inches); a quantity whose kind isn't known stays in SI; mark the file name (`-us-units`); make `tools/build-vitals.mjs` force SI, since it reads the same table; update the menu's note, the README, rule 12 and `tests/export-check.mjs`, which now expects the CSV to be the same in both.
+  - Recordings and pictures already follow the screen, but canvas text is still SI there: they follow once it converts (*US units* below).
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
 - **Accessibility**, open: the colours inside each system's layer on the body (the nerve fibres' five, the gut's six…) checked for colour blindness, as the system colours were; a live description of what an animated figure without readouts shows (the anatomy figures and the body itself have a fixed label only); glossary words as one tab stop per paragraph rather than one each (the heart's text has about 100); a screen-reader pass with NVDA and VoiceOver. Simplified: no ten colours stay apart for every reader, so four system colours (circulatory, digestive, immune, muscles & skeleton) still look alike with deuteranopia and the name beside each is what tells them apart.
 - **Performance**: `index.html` is ~1.4 MB. Consider splitting it into modules, keeping the no-build, open-in-a-browser promise.

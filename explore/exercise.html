@@ -1474,7 +1474,7 @@ canvas.trace{ display:block; width:100%; }
 {
  "phases": {
   "sleep": {
-   "ms": "Asleep, the body is at its least active: the heart pumps about 5 litres a minute and the muscles take only a fifth of it. Exercise can multiply that four or five times within a minute.",
+   "ms": "Asleep, the body is at its least active: the heart pumps about 4 litres a minute and the muscles take only a fifth of it. Hard exercise can multiply that about five times within a few minutes.",
    "hs": "At rest the cardiac output is about 5 L/min and the muscles take about a fifth of it. In a hard effort output rises four- to fivefold and the muscles take more than four-fifths.",
    "college": "Resting oxygen uptake is about 3.5 mL/kg/min (one MET); maximal uptake is 10–20 times higher. The range between them, the aerobic reserve, sets how hard any pace feels.",
    "phd": "Resting VO₂ of ~250 mL/min against a VO₂max of 2.3–4 L/min in healthy adults (and over 5 L/min in elite endurance athletes) gives a metabolic scope of 10–20."
@@ -1489,7 +1489,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "Right after a big meal, the gut needs a lot of blood. That's one reason a hard run on a full stomach can feel awful.",
    "hs": "After a meal the gut's blood flow nearly doubles. Hard exercise then competes with digestion, and the gut usually loses.",
    "college": "Postprandial splanchnic hyperaemia competes with exercise hyperaemia; strenuous exercise reduces splanchnic flow by up to 80%, slowing gastric emptying and absorption.",
-   "phd": "Exercise above ~70% VO₂max slows gastric emptying and reduces splanchnic perfusion enough to cause gastrointestinal symptoms in many endurance athletes (de Oliveira 2014)."
+   "phd": "Exercise above ~70% VO₂max slows gastric emptying and reduces splanchnic perfusion, which is thought to contribute to the gastrointestinal symptoms many endurance athletes report (de Oliveira 2014)."
   },
   "exercise": {
    "ms": "This is the body's evening run: a steady jog at 8 km/h. The heart beats about 150 times a minute, pumping three times as much blood as at rest, and most of it goes to the legs.",
@@ -1563,7 +1563,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "Each beat pumps a bit more blood when you exercise, and the heart beats much faster. Together that makes three to four times as much blood a minute. The heart muscle itself needs more blood too, so its own arteries open wide.",
    "hs": "Cardiac output is heart rate × stroke volume. Heart rate rises in step with oxygen uptake up to a maximum of about 208 − 0.7 × age; stroke volume rises early (more blood returned by the muscle pump, stronger contraction) and then levels off. Training makes stroke volume bigger, not the maximum heart rate.",
    "college": "Cardiac output rises about 5–6 L/min for each L/min of extra oxygen uptake. Stroke volume increases through the Frank–Starling mechanism and sympathetic inotropy and plateaus at 40–60% VO₂max in most people. Coronary flow follows myocardial oxygen demand, roughly the rate–pressure product, rising four- to fivefold. Over a long session in the heat, stroke volume falls and heart rate drifts up.",
-   "phd": "The model sets heart rate from the oxygen-uptake reserve and cardiac output by Q = 5.6 + 5.5·ΔVO₂ L/min, so stroke volume follows as their ratio. Drift adds 12/min per °C of core temperature above 37.8 and 3.5/min per % body mass lost, with output falling 1.2% per % lost (Coyle & González-Alonso 2001). A β-blocker scales resting and maximal heart rate by about 0.8."
+   "phd": "The model sets heart rate from the oxygen-uptake reserve and cardiac output by Q = 5.6 + 5.5·ΔVO₂ L/min, so stroke volume follows as their ratio. Drift adds 12/min per °C of core temperature above 37.8 and 3.5/min per % body mass lost, with output falling 1.2% per % lost. Letting the heart rate lead and stroke volume follow is Coyle & González-Alonso's (2001) account of drift. A β-blocker scales resting and maximal heart rate by about 0.8."
   },
   "lungs": {
    "name": "The lungs",
@@ -1582,7 +1582,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "You breathe deeper first and then faster. In a hard run you can move more than 100 litres of air a minute, fifteen times as much as at rest. All the blood the heart pumps goes through the lungs to pick up oxygen.",
    "hs": "Ventilation rises in proportion to oxygen use until the lactate threshold, then faster: the extra CO₂ from buffering lactate drives breathing harder. Tidal volume rises to about half the vital capacity, then the breathing rate takes over. In healthy people the lungs keep the blood almost fully saturated even at maximal effort.",
    "college": "Below the first ventilatory threshold VE/VO₂ is ~24. Above it, CO₂ from bicarbonate buffering of lactic acid adds to the drive; above the second threshold (respiratory compensation point) ventilation outstrips CO₂ output and PaCO₂ falls, partly compensating the metabolic acidosis. Highly trained athletes can desaturate at maximal effort because pulmonary transit time becomes too short.",
-   "phd": "Ventilation is VO₂ × (24 + 2.6 × (lactate − 2)) plus dead-space ventilation; tidal volume approaches 2.5 L exponentially. PaCO₂ falls 0.9 mmHg per mmol/L of lactate above 3.5. Exercise-induced arterial hypoxaemia (Dempsey 2006) is a rule for the trained runner above 90% VO₂max."
+   "phd": "Ventilation is VO₂ × (24 + 2.6 × (lactate − 2)) plus dead-space ventilation; tidal volume approaches 2.5 L exponentially. PaCO₂ falls 0.9 mmHg per mmol/L of lactate above 3.5. Exercise-induced arterial hypoxaemia (Dempsey & Wagner 1999) is a rule for the trained runner above 90% VO₂max."
   },
   "muscle": {
    "name": "The working muscles",
@@ -1601,7 +1601,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "ms": "Your leg muscles turn fuel into movement, and most of the energy ends up as heat. At an easy pace they burn mostly fat; as you go faster they burn more sugar from their own store. They call on slow, tireless fibres first and fast, powerful ones only when you push hard.",
    "hs": "Working muscle takes glucose and fatty acids from the blood and burns its own glycogen. The faster the pace, the greater the share of carbohydrate (the crossover). Slow type I fibres are recruited first; type IIa join at moderate effort, type IIx only near maximal effort or when the others are running out of glycogen.",
-   "college": "Muscle blood flow rises almost linearly with work rate, up to 300–400 mL/100 g/min in the quadriceps. The crossover concept: the carbohydrate share of energy rises with relative intensity, shifted to the right by training. Muscle glycogen (≈ 15 g/kg) is the main fuel above ~65% VO₂max; when it runs out the pace that can be held drops to what fat oxidation and blood glucose can supply.",
+   "college": "Muscle blood flow rises almost linearly with work rate, up to about 250 mL/100 g/min in untrained people and 400 in endurance-trained athletes. The crossover concept: the carbohydrate share of energy rises with relative intensity, shifted to the right by training. Muscle glycogen (≈ 15 g/kg) is the main fuel above ~65% VO₂max; when it runs out the pace that can be held drops to what fat oxidation and blood glucose can supply.",
    "phd": "Carbohydrate share is 0.2 + 0.8 × a logistic in relative intensity (width 0.14) centred on the crossover point, scaled down as glycogen empties; muscle glucose uptake is (0.08 + 0.4·intensity) g/min, raised as glycogen falls (Richter & Hargreaves 2013). Fibre recruitment is drawn from intensity alone and is a picture, not part of the model."
   },
   "skin": {
@@ -1618,8 +1618,8 @@ canvas.trace{ display:block; width:100%; }
     "href": "../organs/skin.html?scenario=run",
     "label": "The skin: the evening run"
    },
-   "ms": "Running makes a lot of heat, enough to raise your temperature by a degree every ten minutes if you couldn't get rid of it. The skin's blood vessels open to carry heat out, and sweat cools you as it dries. In humid air sweat can't dry, so it just drips.",
-   "hs": "About three-quarters of the energy used turns into heat. Core temperature rises until sweating and skin blood flow lose heat as fast as it is made: about 38 °C on a mild day for the evening run. Sweat only cools when it evaporates, so in humid air the body keeps heating up. The blood sent to the skin is blood the muscles can't have.",
+   "ms": "Running makes a lot of heat, enough to raise your temperature by a degree every seven minutes or so if you couldn't get rid of it. The skin's blood vessels open to carry heat out, and sweat cools you as it dries. In humid air sweat can't dry, so it just drips.",
+   "hs": "Three-quarters or more of the energy used turns into heat. Core temperature rises until sweating and skin blood flow lose heat as fast as it is made: about 38 °C on a mild day for the evening run. Sweat only cools when it evaporates, so in humid air the body keeps heating up. The blood sent to the skin is blood the muscles can't have.",
    "college": "Heat loss is dry (convection and radiation, falling as air temperature approaches skin temperature) and evaporative. Sweating is driven by core (and skin) temperature; evaporation is limited by the water-vapour pressure gradient from skin to air. When required evaporation exceeds the maximum, heat storage is uncompensable and core temperature rises without a plateau.",
    "phd": "Sweat output is 300–450 W/°C above 36.9 °C core (higher when trained), with a 3-minute lag; evaporation is capped at 180 W/kPa × (5.6 kPa − ambient vapour pressure), and dry loss is 9 W/°C × (34 °C − air temperature), scaled by skin vasodilatation. Skin flow rises with core temperature and is squeezed near maximal effort (Kenney & Johnson 1992)."
   },
@@ -1700,7 +1700,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "ms": "As soon as exercise starts, the adrenal glands release adrenaline, which speeds the heart and tells the liver and fat to release fuel. The pancreas makes less insulin, so stored fuel can come out.",
    "hs": "Adrenaline and noradrenaline rise steeply as exercise gets harder. Insulin falls and glucagon rises, especially as the session goes on, so the liver releases glucose and fat tissue releases fatty acids. Cortisol and growth hormone rise in long or hard sessions.",
-   "college": "Catecholamines rise exponentially above ~50% VO₂max, about tenfold at maximal effort. The falling insulin-to-glucagon ratio drives hepatic glucose output and lipolysis; contracting muscle takes up glucose without insulin (GLUT4 translocation by contraction). Cortisol rises above ~60% VO₂max (Hill 2008).",
+   "college": "Catecholamines rise steeply above ~50% VO₂max, more than tenfold at maximal effort. The falling insulin-to-glucagon ratio drives hepatic glucose output and lipolysis; contracting muscle takes up glucose without insulin (GLUT4 translocation by contraction). Cortisol rises above ~60% VO₂max (Hill 2008).",
    "phd": "Adrenaline is 0.25·exp(2.8·reserve) nmol/L (and higher as glucose falls), noradrenaline 1.5·exp(2.6·reserve), insulin falls by up to 55% with a lag and glucagon rises with effort and time. These are read out; their effects enter the model as rules on the liver and fuel use."
   },
   "blood": {
@@ -1754,7 +1754,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The gut gets less blood during exercise, and digestion slows. The liver keeps the blood sugar up.",
    "hs": "Splanchnic blood flow can fall by three-quarters. The liver's glycogen lasts two to three hours in a hard run without food; sugar eaten during exercise spares it.",
    "college": "Hepatic glucose output rises four- to fivefold; exogenous carbohydrate is oxidised at up to about 1 g/min from glucose alone.",
-   "phd": "Gastrointestinal symptoms in endurance exercise follow splanchnic hypoperfusion (de Oliveira 2014); this page doesn't model absorption failing."
+   "phd": "Splanchnic hypoperfusion is thought to be a main cause of gastrointestinal symptoms in endurance exercise (de Oliveira 2014); this page doesn't model absorption failing."
   },
   "urinary": {
    "ms": "The kidneys get less blood and make little urine, holding on to water.",
@@ -1783,7 +1783,7 @@ canvas.trace{ display:block; width:100%; }
   "reproductive": {
    "ms": "Very hard training without enough food can switch off the menstrual cycle.",
    "hs": "Low energy availability, not exercise itself, suppresses the hormone pulses that drive the cycle (RED-S).",
-   "college": "Energy availability below ~30 kcal per kg of fat-free mass a day suppresses LH pulsatility (Loucks 1998); in men it can lower testosterone.",
+   "college": "Energy availability below ~30 kcal per kg of fat-free mass a day suppresses LH pulsatility (Loucks & Thuma 2003); in men it can lower testosterone.",
    "phd": "The reproductive page has a scenario for hard training on too little food."
   }
  },
@@ -1902,7 +1902,7 @@ canvas.trace{ display:block; width:100%; }
     "gluMin": "down",
     "lacPk": "down"
    },
-   "deeper": "Bergström and colleagues showed in 1967 that time to exhaustion at about 75% VO₂max is proportional to the starting muscle glycogen, and that a high-carbohydrate diet after depletion roughly doubles both. Carbohydrate oxidation at this intensity is 2.5–3 g/min, of which blood glucose supplies 0.5–1 g/min; when the working muscle's glycogen is gone, fat oxidation and glucose can sustain only about 60% VO₂max. Carbohydrate feeding (Coyle 1986) maintains glucose and carbohydrate oxidation late in exercise; it spares hepatic glycogen more than muscle glycogen. Try the fuelled marathon scenario.",
+   "deeper": "Bergström and colleagues showed in 1967 that time to exhaustion at about 75% VO₂max is closely related to the starting muscle glycogen: a high-carbohydrate diet after depletion roughly doubled the glycogen and lengthened the time by about half compared with a mixed diet, and a low-carbohydrate diet cut both. Carbohydrate oxidation at this intensity is 2.5–3 g/min, of which blood glucose supplies 0.5–1 g/min; when the working muscle's glycogen is gone, fat oxidation and glucose can sustain only about 60% VO₂max. Carbohydrate feeding maintains glucose and carbohydrate oxidation late in exercise and put off fatigue by an hour in trained cyclists, although their muscle glycogen fell just as fast (Coyle 1986): what it spares is mainly the liver's. Try the fuelled marathon scenario.",
    "sources": [
     "bergstrom1967",
     "coyle1986",
@@ -1922,9 +1922,9 @@ canvas.trace{ display:block; width:100%; }
     "session"
    ],
    "setting": {
-    "ms": "Maja does her usual evening jog on a hot, sticky day and leaves her water bottle at home. She keeps exactly the same pace, but her heart rate on her watch climbs and climbs, from 150 to almost 170.",
+    "ms": "Maja does her usual evening jog on a hot, sticky day and leaves her water bottle at home. She keeps exactly the same pace, but her heart rate on her watch climbs and climbs, from 150 to over 170.",
     "hs": "An active woman runs her usual 8 km/h for 70 minutes at 30 °C and 80% humidity without drinking. Her pace is constant, but her heart rate rises steadily through the run.",
-    "college": "An active runner holds 72% VO₂max for 70 minutes at 30 °C, 80% relative humidity, with no fluid. Heart rate drifts from about 150 to 170/min at constant oxygen uptake.",
+    "college": "An active runner holds 72% VO₂max for 70 minutes at 30 °C, 80% relative humidity, with no fluid. Heart rate drifts from about 150 to over 170/min at constant oxygen uptake.",
     "phd": "Constant-workload exercise at 72% VO₂max under uncompensable humid heat stress with progressive hypohydration: explain the upward drift of heart rate."
    },
    "ask": {
@@ -1950,19 +1950,19 @@ canvas.trace{ display:block; width:100%; }
       "college": "Myocardial fatigue reducing contractility"
      },
      "reconcile": {
-      "ms": "The heart isn't tiring. It is being filled with less blood each beat, so it has to beat faster to pump the same amount.",
+      "ms": "The heart isn't tiring. It fills with less blood before each beat, so each beat pumps less.",
       "college": "Contractility is preserved; stroke volume falls because filling falls (reduced central blood volume), not because the myocardium fails."
      }
     },
     {
      "id": "skin",
      "text": {
-      "ms": "More blood goes to her skin and she has lost water, so each beat pumps less",
-      "college": "Skin blood flow and lost plasma volume reduce stroke volume; heart rate rises to hold output"
+      "ms": "She is hotter and has lost water, so her heart beats faster and each beat pumps less",
+      "college": "Heat and lost plasma volume raise heart rate and lower stroke volume at much the same output"
      },
      "reconcile": {
-      "ms": "Yes. Hot skin needs lots of blood to lose heat, and sweat she doesn't replace shrinks her blood volume. Less blood comes back to the heart, so each beat pumps less, and the heart beats faster to make up for it.",
-      "college": "Correct. Rising skin blood flow and core temperature, with plasma volume falling as sweat isn't replaced, reduce venous return and stroke volume; heart rate rises to keep cardiac output near the oxygen demand (cardiovascular drift)."
+      "ms": "Yes. A hotter body makes the heart beat faster, which leaves it less time to fill, and sweat she doesn't replace shrinks her blood volume. Hot skin also holds more blood. So each beat pumps less, while the blood pumped in a minute hardly changes.",
+      "college": "Correct. The rising core temperature speeds the heart and shortens its filling time, and plasma volume falls as sweat isn't replaced, so stroke volume falls while cardiac output stays near the oxygen demand (cardiovascular drift). Blood pooled in warm skin is the classic explanation; how much it adds is debated."
      }
     },
     {
@@ -1990,7 +1990,7 @@ canvas.trace{ display:block; width:100%; }
     "tcPk": "up",
     "bm": "up"
    },
-   "deeper": "Cardiovascular drift (Rowell 1974; Coyle & González-Alonso 2001) is the progressive rise in heart rate and fall in stroke volume during prolonged moderate exercise, larger in the heat and with dehydration. Hyperthermia raises skin blood flow and compliance, displacing blood from the central circulation; hypohydration lowers plasma volume; and the rise in heart rate itself shortens filling time. In the model heart rate rises 12/min per °C above 37.8 °C and 3.5/min per % body mass lost while cardiac output falls slightly, so stroke volume falls. Humid air limits evaporation, so heat storage is uncompensable and the core keeps warming (Sawka 2012).",
+   "deeper": "Cardiovascular drift is the progressive rise in heart rate and fall in stroke volume during prolonged moderate exercise, larger in the heat and with dehydration. The classic explanation is that warm skin takes and holds more blood, displacing it from the central circulation (Rowell 1974). Coyle and González-Alonso (2001) proposed instead that the fall in stroke volume comes mainly from the rise in heart rate itself, which shortens filling time. Hypohydration lowers plasma volume and cardiac filling (Sawka 2012). In the model heart rate rises 12/min per °C above 37.8 °C and 3.5/min per % body mass lost while cardiac output falls slightly, so stroke volume falls. Humid air limits evaporation, so heat storage is uncompensable and the core keeps warming.",
    "sources": [
     "coyle2001",
     "rowell1974",
@@ -2002,17 +2002,17 @@ canvas.trace{ display:block; width:100%; }
    "id": "exercise-sodium",
    "scenario": "overdrink",
    "title": {
-    "ms": "Heavier at the finish",
-    "college": "Hyponatraemia after a slow marathon"
+    "ms": "Heavier than at the start",
+    "college": "Hyponatraemia in a slow marathon"
    },
    "background": [
     "session"
    ],
    "setting": {
-    "ms": "Sofia runs her first marathon slowly, in about five hours. She was told never to get thirsty, so she drinks a big cup of water at every station. At the finish she has a bad headache, feels sick, and the scales say she is 2 kg heavier than at the start.",
-    "hs": "A slow marathon runner drinks water at every station, about 1.2 L an hour for five hours. At the finish she is confused and vomiting, and weighs 2 kg more than at the start.",
-    "college": "A runner completes five hours at 7.5 km/h drinking 1.2 L/h of water, with energy gels. She presents with headache, nausea and confusion; body mass is 2 kg above baseline.",
-    "phd": "Prolonged low-intensity exercise with water intake of 1.2 L/h exceeding sweat losses, body mass +2 kg: predict plasma sodium and its mechanism."
+    "ms": "Sofia runs her first marathon slowly. She was told never to get thirsty, so she drinks a big cup of water at every station. After five hours, with a few kilometres still to go, she has a bad headache, feels sick, and the scales in the first-aid tent say she is 2.5 kg heavier than at the start.",
+    "hs": "A slow marathon runner drinks water at every station, about 1.2 L an hour. After five hours, a few kilometres short of the finish, she is confused and vomiting, and weighs 2.5 kg more than at the start.",
+    "college": "Five hours into a marathon at 7.5 km/h, a runner has drunk 1.2 L/h of water, with energy gels. She presents with headache, nausea and confusion; body mass is 2.5 kg above baseline.",
+    "phd": "Prolonged low-intensity exercise with water intake of 1.2 L/h exceeding sweat losses, body mass +2.5 kg: predict plasma sodium and its mechanism."
    },
    "ask": {
     "ms": "What has happened to the salt in her blood?",
@@ -2038,7 +2038,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Yes. She drank much more than she sweated, and during exercise the kidneys can't get rid of extra water fast enough. The same salt is spread through more water, so the blood is diluted: hyponatraemia.",
-      "college": "Correct. Intake exceeded sweat and urine losses by ~3% of body mass; with non-osmotic vasopressin limiting free-water excretion, total body water rose and plasma sodium fell below 130 mmol/L (dilutional hyponatraemia)."
+      "college": "Correct. Intake exceeded sweat and urine losses by ~4% of body mass; with non-osmotic vasopressin limiting free-water excretion, total body water rose and plasma sodium fell below 130 mmol/L (dilutional hyponatraemia)."
      }
     },
     {
@@ -2075,7 +2075,7 @@ canvas.trace{ display:block; width:100%; }
     "bm": "down",
     "sweat": "up"
    },
-   "deeper": "In the 2002 Boston Marathon, 13% of finishers sampled had plasma sodium of 135 mmol/L or less and 0.6% below 120; the strongest predictor was weight gain during the race, with racing time over four hours and drinking at every mile also associated (Almond 2005). Plasma sodium follows exchangeable sodium and potassium over total body water, so water excess, not sweat sodium loss, is the usual cause. Non-osmotic vasopressin release during exercise limits free-water excretion. The consensus advice is to drink to thirst (Hew-Butler 2015). Symptomatic hyponatraemia is treated with hypertonic saline, not more fluid.",
+   "deeper": "In the 2002 Boston Marathon, 13% of finishers sampled had plasma sodium of 135 mmol/L or less and 0.6% had 120 or less; weight gain during the race, a racing time over four hours and a very low or high body-mass index were independently associated with it (Almond 2005). Plasma sodium follows exchangeable sodium and potassium over total body water, so water excess, not sweat sodium loss, is the usual cause. Non-osmotic vasopressin release during exercise limits free-water excretion. The consensus advice is to drink to thirst (Hew-Butler 2015). Symptomatic hyponatraemia is treated with hypertonic saline, not more fluid.",
    "sources": [
     "almond2005",
     "hewbutler2015"
@@ -2151,8 +2151,8 @@ canvas.trace{ display:block; width:100%; }
      "pace": "5.5"
     },
     "ms": "Forty-five minutes of brisk walking. The heart speeds up a little, the muscles burn mostly fat, and nothing runs out.",
-    "hs": "A 45-minute walk at 5.5 km/h: about a third of VO₂max. Heart rate near 100, lactate unchanged, fat supplies about half of the energy.",
-    "college": "Walking at 5.5 km/h (~33% VO₂max): below the first lactate threshold, RER ~0.8, minimal thermal or fluid load.",
+    "hs": "A 45-minute walk at 5.5 km/h: just under a third of VO₂max. Heart rate near 95, lactate unchanged, fat supplies well over half of the energy.",
+    "college": "Walking at 5.5 km/h (~30% VO₂max): below the first lactate threshold, RER ~0.8, minimal thermal or fluid load.",
     "phd": "Moderate-intensity exercise as recommended for health: ~3.5–4 METs."
    },
    {
@@ -2165,7 +2165,7 @@ canvas.trace{ display:block; width:100%; }
      "dur": "3"
     },
     "ms": "Three minutes as fast as possible. The heart hits its maximum, breathing goes through the roof, and lactate keeps rising for a few minutes after you stop.",
-    "hs": "Three minutes at 16 km/h, well above VO₂max. Heart rate reaches the maximum, lactate peaks a few minutes after the end near 9 mmol/L and pH falls to about 7.27.",
+    "hs": "Three minutes at 16 km/h, well above VO₂max. Heart rate reaches the maximum, lactate peaks a minute or so after the end near 12 mmol/L and pH falls to about 7.27.",
     "college": "Severe-intensity exercise above VO₂max: oxygen uptake reaches its maximum within the bout, D′ is largely used, lactate peaks 1–3 min after the end.",
     "phd": "A 3-minute all-out effort approximates the critical power test; blood lactate peaks after exercise because efflux from muscle lags production."
    },
@@ -2194,7 +2194,7 @@ canvas.trace{ display:block; width:100%; }
     ],
     "ms": "A trained runner races 10 km in 41 minutes. Close to her maximum the whole way, with lactate building slowly, but she just makes it.",
     "hs": "An endurance-trained runner at 14.5 km/h, about 89% of VO₂max, just above her critical intensity: the reserve drains slowly and lactate climbs to 7–8 mmol/L by the finish.",
-    "college": "10 km at ~89% VO₂max, slightly above critical intensity: D′ is nearly spent at the finish; cardiac output ~25 L/min, stroke volume ~138 mL.",
+    "college": "10 km at ~89% VO₂max, slightly above critical intensity: D′ is nearly spent at the finish; cardiac output ~25 L/min, stroke volume ~135 mL.",
     "phd": "Race pace for 10 km sits just above critical speed, so time to exhaustion ≈ D′/(speed − critical speed) matches the race distance."
    },
    {
@@ -2288,7 +2288,7 @@ canvas.trace{ display:block; width:100%; }
      "drink": "plenty",
      "carbs": "1"
     },
-    "ms": "A slow marathon runner who drinks a big cup of water at every station because she was told to. She finishes heavier than she started, with a headache and feeling sick.",
+    "ms": "A slow marathon runner who drinks a big cup of water at every station because she was told to. After five hours she is heavier than when she started, with a headache and feeling sick.",
     "hs": "Five hours at 7.5 km/h, drinking 1.2 L of water an hour against about 0.7 L of sweat: the body gains water, and plasma sodium falls below 130 mmol/L.",
     "college": "Fluid intake exceeding sweat and urine losses over hours, with non-osmotic vasopressin limiting free-water excretion: dilutional hyponatraemia and weight gain.",
     "phd": "Exercise-associated hyponatraemia correlates with weight gain during the race, long finishing times and drinking at every station (Almond 2005)."
@@ -4997,7 +4997,7 @@ function buildFig(){
   O.bindParts(fig);
 }
 const mmss = m => { const a = Math.abs(m), mm = Math.floor(a), ss = Math.round((a - mm) * 60) % 60; return `${mm}:${String(ss).padStart(2, "0")}`; };
-const borg = r => (r = Math.round(r)) < 9 ? "very light" : r < 11 ? "light" : r < 13 ? "fairly light" : r < 15 ? "somewhat hard" : r < 17 ? "hard" : r < 19 ? "very hard" : "maximal";
+const borg = r => (r = Math.round(r)) < 9 ? "extremely light" : r < 11 ? "very light" : r < 13 ? "light" : r < 15 ? "somewhat hard" : r < 17 ? "hard" : r < 19 ? "very hard" : r < 20 ? "extremely hard" : "maximal";
 const WHY = { spent: "slowed: the reserve above threshold is spent", glycogen: "slowed: the muscles' glycogen is gone (the wall)", glucose: "slowed to a walk: blood glucose is low", heat: "slowed: too hot to go on" };
 function drawFig(){
   const o = now(), m = minAt();

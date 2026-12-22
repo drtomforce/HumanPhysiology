@@ -375,7 +375,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8o | Shock page (`explore/shock.html`, added 2026-12-11): unchecked, in the ledger since 2026-12-17 | 896 | | |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |
-| 8r | Exercise page (`explore/exercise.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 646 | | |
+| 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
 | 8s | Pharmacology page (`explore/pharmacology.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 656 | | |
 | 8t | Lifespan page (`explore/lifespan.html`, added 2026-12-13): unchecked, in the ledger since 2026-12-17 | 1,001 | | |
 | 8u | High blood pressure page (`explore/hypertension.html`, added 2026-12-14): unchecked, in the ledger since 2026-12-17 | 536 | | |

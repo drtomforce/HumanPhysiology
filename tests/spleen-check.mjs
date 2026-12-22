@@ -80,6 +80,7 @@ for (const scheme of ["light", "dark"]){
   ok(!missing.length, `every part in the content is drawn${missing.length ? ": missing " + missing.join(", ") : ""}`);
   ok(!unknown.length, `every drawn part has text${unknown.length ? ": unknown " + unknown.join(", ") : ""}`);
   await pg.click(`#viewSeg [data-v="spleen"]`); await pg.waitForTimeout(200);
+  await pg.click("#spleen3dFlat");   // the page opens in 3D
   await pg.click('#anatFig [data-part="follicle"]', { force: true });
   ok(/follicle/i.test(await pg.$eval("#anatomy [data-inspector]", n => n.textContent)), "tapping a part opens the inspector");
 

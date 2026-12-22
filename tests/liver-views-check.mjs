@@ -1,5 +1,5 @@
 // Run with node tests/liver-views-check.mjs. Switching projections must never
-// reset the live breath or put the hidden figure in the export menu.
+// reset the simulation or put the hidden figure in the export menu.
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
 import {readFile} from "node:fs/promises";
@@ -14,11 +14,15 @@ const server=createServer(async(req,res)=>{
 try{
   for(const view of ["simple","full"]) for(const width of [1240,390]){
     const page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
+    const reduced=view==="full" && width===390;
+    await page.emulateMedia({reducedMotion:reduced?"reduce":"no-preference"});
     const errors=[];
     page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
     await page.addInitScript(view=>localStorage.setItem("hp.guide",JSON.stringify({seen:true,view})),view);
     await page.goto("http://127.0.0.1:"+server.address().port+"/organs/liver.html");
     assert.equal(await page.evaluate(()=>HPGuide.view()),view);
+    for(const id of ["liver3dSpin","lobule3dSpin"])
+      assert.equal(await page.locator("#"+id).getAttribute("aria-pressed"),String(!reduced));
     assert.equal(await page.locator("[data-alt-scen-toggle]").count(),1);
     assert.equal(await page.locator("[data-section] [data-alt-scen-toggle]").count(),0);
     const panels=page.locator("#anatomy .panel:visible");
@@ -49,6 +53,7 @@ try{
       await check(canvas,svg);
       const figure=page.locator("#"+canvas);
       await figure.scrollIntoViewIfNeeded();
+      assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced));
       for(const angle of ["Left","Right","Above","Back","Front"]) await click("#"+canvas+angle);
       await click("#"+canvas+"Spin");
       assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),"true");

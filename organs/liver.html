@@ -7091,6 +7091,7 @@ function anatomyView(svg, tools, micro){
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   function setSpin(on){
     cam.spin=on;
+    hovering=false;
     spin.setAttribute("aria-pressed",on);
     if(on) O.untip(node);
   }
@@ -7143,7 +7144,7 @@ function anatomyView(svg, tools, micro){
       }
     }
     hint.style.display=views.style.display=on?"":"none";
-    if(!on){ setSpin(false); O.untip(node); }
+    if(!on) O.untip(node);
     if(on) node.__fit();
     else if(ready) (micro?animateLobule:animateLiver)(0);
     draw();
@@ -7178,12 +7179,15 @@ function anatomyView(svg, tools, micro){
     x=e.clientX;y=e.clientY;
     node.setPointerCapture(e.pointerId);
   };
-  node.onpointerleave=()=>O.untip(node);
+  // Hold the view still while the reader inspects a structure.
+  let hovering=false;
+  node.onpointerleave=()=>{hovering=false; O.untip(node)};
   node.onpointermove=e=>{
     if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,-.45*e.movementY);
-    if(e.pointerType!=="mouse" || cam.spin) return;
+    if(e.pointerType!=="mouse") return;
     const id=model.pick(e.offsetX,e.offsetY);
     const name=id && O.get("parts."+id+".name");
+    hovering=!!name;
     if(name) O.tip(node,"<b>"+esc(name)+"</b>",e.clientX,e.clientY);
     else O.untip(node);
   };
@@ -7197,7 +7201,7 @@ function anatomyView(svg, tools, micro){
   function reset(){
     if(cut) V.open=false;
     Object.assign(cam,home);
-    setSpin(false);
+    setSpin(!motion.matches);
     flow.setAttribute("aria-pressed",true);
     show(true);
     if(ready) refresh();
@@ -7205,7 +7209,7 @@ function anatomyView(svg, tools, micro){
   reset();
   return {draw,focus,refresh,reset,tick(dt,real){
     if(!O.visible(depth?node:svg)) return;
-    if(depth && cam.spin) cam.yaw+=16*real;
+    if(depth && cam.spin && !hovering) cam.yaw+=16*real;
     (micro?animateLobule:animateLiver)(dt);
     draw();
   }};

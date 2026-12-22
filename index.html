@@ -6737,6 +6737,10 @@ html.rm *{ animation:none !important; transition:none !important; }
        caption() → {when, level, changes}      what the caption strip says about the view
        link() → url                            a shareable link to this view
        getState() → {…}, setState({…})         the view as plain data, and back
+       viewText(node, moving) → text           optional: how a figure is shown ("vessel cutaway, from the left"),
+                                               for the caption and the file name
+       twins() → [{id, name, node, twin, section, show() → restore()}]   optional: figures that are off screen
+                                               because another projection (twin) is shown in their place
        data() → [{name, columns:[…], rows:[[…]]}]   tables for the CSV export
        clock: {hold(on), step(dt), speed()}    stop the page's own loop, and advance it by dt
        lengths() → [{id, label, seconds}]      ready-made animation lengths (a beat, a breath)
@@ -6787,6 +6791,22 @@ function figures(){
   list.forEach(f => { f.canvas = f.node instanceof HTMLCanvasElement; if (!f.desc) f.desc = f.node.getAttribute("aria-label") || f.name; });
   return list;
 }
+/* what the menu offers: the figures on the page, each followed by its other projection (2D or 3D) */
+function offered(){
+  const list = figures();
+  for (const t of (A && A.twins ? A.twins() : [])){
+    const i = list.findIndex(f => f.node === t.twin); if (i < 0) continue;
+    list.splice(i + 1, 0, { ...t, canvas: t.node instanceof HTMLCanvasElement, desc: t.name });
+  }
+  return list;
+}
+const canShow = f => isShown(f.twin || f.node);
+/* show an off-screen projection while fn draws it, then put the reader's own view back */
+async function onStage(f, fn){
+  const back = f.show ? f.show() : null;
+  try { return await fn(); } finally { if (back) back(); }
+}
+const viewText = f => (A.viewText && A.viewText(f.node, !!f.moving)) || "";
 const isShown = n => !!(n.offsetParent || n.getClientRects().length) && getComputedStyle(n).visibility !== "hidden";
 function figSize(f){
   const r = f.node.getBoundingClientRect();
@@ -6927,7 +6947,7 @@ function wrap(s, px, wt, max, n){
 function captionText(f){
   const c = (A.caption && A.caption()) || {};
   let link = ""; try { link = A.link ? A.link() : location.href; } catch(e){ link = location.href; }
-  return { name: f.name, where: [A.page.name, f.section].filter(Boolean).join(" › "), view: [c.when, c.level, c.changes].filter(Boolean).join(" · "), link };
+  return { name: f.name, where: [A.page.name, f.section].filter(Boolean).join(" › "), view: [viewText(f), c.when, c.level, c.changes].filter(Boolean).join(" · "), link };
 }
 /* rows of [text, style]: the figure's name, where it is, the view (time, level, changes) and the link */
 const CAP = { pad: 10, styles: [[13, 600, 18], [12, 400, 16], [11, 400, 15]] };
@@ -7043,10 +7063,11 @@ async function withClock(f, scale, fn){
 /* ---------- files ---------- */
 const toBlob = (cv, type = "image/png", q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("The browser could not make the picture.")), type, q));
 const bytes = async b => new Uint8Array(await b.arrayBuffer());
+const viewSlug = f => { const s = viewText(f).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return s && "-" + s; };
 function fileBase(f){
   const st = A.getState ? A.getState() : {}, h = Number.isFinite(st.hour) ? st.hour : null;
   const hh = h == null ? "" : "-" + String(Math.floor(h)).padStart(2, "0") + String(Math.floor((h % 1) * 60)).padStart(2, "0");
-  return `humanphysiology-${A.page.id}${f ? "-" + f.id : ""}${hh}`.replace(/[^\w.-]+/g, "-");
+  return `humanphysiology-${A.page.id}${f ? "-" + f.id + viewSlug(f) : ""}${hh}`.replace(/[^\w.-]+/g, "-");
 }
 let saveHook = null; /* tests catch the file instead of downloading it */
 function save(blob, name){
@@ -7276,6 +7297,9 @@ function framesSink(base){
 let job = null;
 async function record(f, o, kind){
   if (job) return;
+  return onStage(f = { ...f, moving: true }, () => recordShown(f, o, kind));
+}
+async function recordShown(f, o, kind){
   const clock = A.clock || {}, speed = Math.max(.01, clock.speed ? clock.speed() : 1);
   const len = o.length, ride = len.ride ? (A.ride && A.ride()) : null;
   if (len.ride && !ride){ status("There is no journey running to record. Start one first.", true); return; }
@@ -7318,7 +7342,8 @@ async function record(f, o, kind){
 }
 
 /* ---------- stills, settings and data ---------- */
-async function exportStill(f, o, type){
+async function exportStill(f, o, type){ return onStage(f, () => stillShown(f, o, type)); }
+async function stillShown(f, o, type){
   if (type === "svg"){
     if (f.canvas){ status("This figure is drawn on a canvas, so it exports as PNG only.", true); return; }
     const c = composeSVG(f, { ...o, scale: 1 });
@@ -7369,16 +7394,19 @@ function exportData(){
   save(zip(tables.map(t => ({ name: `${slug(t.name)}.csv`, data: utf8(csv(t)) }))), `${fileBase()}-data.zip`);
 }
 async function exportAll(o){
-  const list = figures().filter(f => isShown(f.node)), files = [];
+  const list = offered().filter(canShow), files = [];
   job = { cancel: false };
   try {
     for (let i = 0; i < list.length; i++){
       const f = list[i];
       if (job.cancel) throw new Cancelled();
       showJob(i / list.length, `Figure ${i + 1} of ${list.length}: ${f.name}`);
-      if (!f.canvas) files.push({ name: `${f.id}.svg`, data: utf8(composeSVG(f, { ...o, scale: 1 }).svg) });
-      const png = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
-      files.push({ name: `${f.id}.png`, data: await bytes(png) });
+      await onStage(f, async () => {
+        const name = f.id + viewSlug(f);
+        if (!f.canvas) files.push({ name: `${name}.svg`, data: utf8(composeSVG(f, { ...o, scale: 1 }).svg) });
+        const png = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
+        files.push({ name: `${name}.png`, data: await bytes(png) });
+      });
       await sleep(0);
     }
     files.push({ name: "settings.json", data: utf8(JSON.stringify(settings(), null, 2)) });
@@ -7404,12 +7432,12 @@ function lengths(){
 }
 const fmtS = s => s < 10 ? `${s.toFixed(1)} s` : `${Math.round(s)} s`;
 function renderMenu(){
-  figList = figures();
+  figList = offered();
   const cur = focusedFigure(figList.filter(f => isShown(f.node))) || figList[0];
   const lens = lengths(); if (!lens.some(l => l.id === opt.len)) opt.len = lens[0].id;
   const groups = [];
   figList.forEach(f => { const g = f.section || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(f); });
-  const optHTML = f => `<option value="${esc(f.id)}"${f === cur ? " selected" : ""}${isShown(f.node) ? "" : " disabled"}>${esc(f.name)}</option>`;
+  const optHTML = f => `<option value="${esc(f.id)}"${f === cur ? " selected" : ""}${canShow(f) ? "" : " disabled"}>${esc(f.name)}</option>`;
   menu.innerHTML = `
     <div class="xp-head"><h2 id="xpTitle">Export</h2><button type="button" class="xp-x" data-xp="close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     ${figList.length ? `<label class="xp-field"><span>Figure</span><select data-xp-fig>${groups.map(G => G.g ? `<optgroup label="${esc(G.g)}">${G.items.map(optHTML).join("")}</optgroup>` : G.items.map(optHTML).join("")).join("")}</select></label>
@@ -7447,6 +7475,7 @@ function current(){ const sel = $("[data-xp-fig]", menu); return figList.find(f 
 function syncNote(){
   const n = $("[data-xp-fignote]", menu), f = current(); if (!n || !f) return;
   const svgB = $('[data-xp="svg"]', menu); if (svgB) svgB.disabled = f.canvas;
+  if (f.show){ n.textContent = `Not on screen now: the page shows it for a moment while it is drawn. ${f.canvas ? "Drawn on a canvas: PNG only." : "Vector figure: SVG keeps it sharp at any size."}`; return; }
   const { w, h } = figSize(f);
   n.textContent = f.canvas ? `Drawn on a canvas: PNG only, ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.` : `Vector figure: SVG keeps it sharp at any size. PNG ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.`;
 }
@@ -7556,12 +7585,12 @@ function mount(adapter){
 }
 
 return {
-  mount, open, close, figures, settings, applySettings, SCHEMA, VERSION,
+  mount, open, close, figures, offered, viewText, settings, applySettings, SCHEMA, VERSION,
   /* for tests and for pages that want a file without the menu */
   svg: (id, o = {}) => { const f = figures().find(x => x.id === id); return f && !f.canvas ? composeSVG(f, { caption: true, bg: true, ...o, scale: 1 }).svg : null; },
-  png: async (id, o = {}) => { const f = figures().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o)))); },
+  png: async (id, o = {}) => { const f = offered().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return onStage(f, () => withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))))); },
   record: async (id, kind, o = {}) => {
-    const f = figures().find(x => x.id === id); if (!f) return null;
+    const f = offered().find(x => x.id === id); if (!f) return null;
     let blob = null;
     o = { scale: 1, bg: true, caption: true, fps: 15, length: { seconds: 1 }, ...o };
     saveHook = b => { blob = b; };
@@ -7569,6 +7598,7 @@ return {
     return blob;
   },
   data: () => (A.data ? A.data() : []).map(t => ({ ...t, csv: csv(t) })),
+  files: async (o = {}) => { let out = null; saveHook = (b, name) => { out = { name, blob: b }; }; try { await exportAll({ scale: 1, bg: true, caption: true, ...o }); } finally { saveHook = null; } return out; },
   zip, csv
 };
 })();

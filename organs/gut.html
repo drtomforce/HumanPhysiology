@@ -3282,7 +3282,7 @@ function buildAlter(){
     const go = e.target.closest("[data-alt-go]"), x = e.target.closest("[data-alt-x]");
     if (go){ const t = document.getElementById(go.dataset.altGo); if (t) t.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }); }
     else if (x){ ALT.clear(x.dataset.altX); altered(); const f = $("[data-alt-x]", bar) || $("[data-alt-reset]", bar); if (f) f.focus(); }
-    else if (e.target.closest("[data-alt-reset]")){ ALT.reset(); const st = CASE && CASE.route[CASE.stop].scenario; if (st && scenarios().some(x => x.id === st)) applyScenario(st); altered(); }
+    else if (e.target.closest("[data-alt-reset]")){ ALT.reset(); resetViews(); const st = CASE && CASE.route[CASE.stop].scenario; if (st && scenarios().some(x => x.id === st)) applyScenario(st); altered(); }
     else if (e.target.closest("[data-alt-scen-toggle]")){ scenOpen = !scenOpen; renderAlter(); const t = $("[data-alt-scen-toggle]", bar); if (t) t.focus(); }
     else if (e.target.closest("[data-alt-scen]")){ applyScenario(e.target.closest("[data-alt-scen]").dataset.altScen); scenOpen = false; altered(); const t = $("[data-alt-scen-toggle]", bar); if (t) t.focus(); }
     else if (e.target.closest("[data-alt-share]")){
@@ -3333,6 +3333,7 @@ function applyScenario(id){
   ALT.reset();
   ALT.fromParams(new URLSearchParams(Object.entries(P).filter(([k]) => k !== "hour").map(([k, v]) => [k, String(v)])));
   if (ALT.sync) ALT.sync();
+  revealViews();
 }
 function changed(){ return !!(ALT && (ALT.items() || []).length); }
 function delta(now, ref, digits = 0){
@@ -3378,6 +3379,7 @@ function renderAlter(){
 function urlParams(){
   const p = new URLSearchParams({ level: state.level, hour: (Math.round(state.hour * 100) / 100).toString() });
   if (ALT && ALT.toParams) for (const [k, v] of Object.entries(ALT.toParams() || {})) if (v !== undefined && v !== null && v !== "") p.set(k, v);
+  viewParams(p);
   if (CASE) for (const [k, v] of Object.entries(caseParams(CASE, CASE.stop))) p.set(k, v);
   if (CARRY) for (const [k, v] of Object.entries(carryParams(CARRY))) p.set(k, v);
   return p;
@@ -3417,6 +3419,77 @@ function loop(){
 function hold(on){ held = !!on; }
 function step(dt){ for (const f of ticks) f(dt, dt); }
 
+/* ---------- figures drawn both in 2D and in 3D ----------
+   A page registers each one with figureView({
+     id, name,                       a short id for the link, and the figure's name in the Export menu
+     nodes: {"2d": svg, "3d": canvas},   (a figure with one projection names only that one)
+     get() → {dim, cut, yaw, pitch, spin}   cut: the section or overlay that is on, "" for none
+     set({dim?, cut?, yaw?, pitch?, spin?})  change only what is given
+     reset()                         back to the view the page opens with
+     cuts: [name],                   the values cut can take
+     wants() → cut                   the cut the present changes need to be seen ("" for none)
+     about(dim) → text               what the view shows, for captions ("vessel cutaway")
+     drop(cut)                       (optional) switch off a cut that a scenario opened, in either projection
+     faces: [[phrase, yaw, pitch]]   names for the camera angles ("from the left")
+   }). A scenario never moves the reader between 2D and 3D: it only opens the cut it needs, and closes it
+   again when a later one doesn't. "Reset all" resets the view as well. The view travels in settings files,
+   and as fig.<id> in links when it isn't the one the page would open with. */
+const figViews = [];
+function figureView(v){ v.home = v.get(); v.auto = ""; figViews.push(v); }
+const wantedCut = v => (v.wants && v.wants()) || "";
+const turn = a => ((a + 180) % 360 + 360) % 360 - 180;
+function revealViews(){
+  for (const v of figViews){
+    const w = wantedCut(v), s = v.get();
+    if (w){ if (s.cut !== w){ v.set({ cut: w }); v.auto = w; } }
+    else if (v.auto){ if (v.drop) v.drop(v.auto); else if (s.cut === v.auto) v.set({ cut: v.home.cut }); v.auto = ""; }
+  }
+}
+function resetViews(){ for (const v of figViews){ v.auto = ""; v.reset(); } }
+function viewCode(v){
+  const s = v.get(), d = v.home, turned = s.dim === "3d" && !s.spin && (Math.abs(turn(s.yaw - d.yaw)) > 2 || Math.abs(s.pitch - d.pitch) > 2);
+  if (s.dim === d.dim && s.cut === (wantedCut(v) || d.cut) && !turned) return "";
+  return [s.dim, s.cut || "none", ...(turned ? [Math.round(turn(s.yaw)), Math.round(s.pitch)] : [])].join("_");
+}
+function viewParams(p){ for (const v of figViews){ const c = viewCode(v); if (c) p.set("fig." + v.id, c); } }
+function cleanView(v, s){
+  const out = {}, yaw = +s.yaw, pitch = +s.pitch;
+  if (v.nodes[s.dim]) out.dim = s.dim;
+  if (s.cut === "" || (v.cuts || []).includes(s.cut)) out.cut = s.cut;
+  if (s.yaw != null && s.pitch != null && Number.isFinite(yaw) && Number.isFinite(pitch)) Object.assign(out, { yaw: turn(yaw), pitch: Math.max(-85, Math.min(85, pitch)) });
+  if (typeof s.spin === "boolean") out.spin = s.spin && !reducedMotion;
+  return out;
+}
+function viewsFromURL(){
+  for (const v of figViews){
+    const c = params.get("fig." + v.id);
+    if (!c) continue;
+    const [dim, cut, yaw, pitch] = c.split("_");
+    v.set(cleanView(v, { dim, cut: cut === "none" ? "" : cut, yaw, pitch, ...(pitch !== undefined ? { spin: false } : {}) }));
+  }
+}
+const viewOf = node => figViews.find(v => Object.values(v.nodes).includes(node));
+/* what a figure's view shows, in words for the caption and the file name */
+function viewText(node, moving){
+  const v = viewOf(node); if (!v) return "";
+  const dim = v.nodes["3d"] === node ? "3d" : "2d", s = v.get(), out = [v.about ? v.about(dim) : ""];
+  if (dim === "3d"){
+    const dir = (y, p) => { y *= Math.PI / 180; p *= Math.PI / 180; return [Math.cos(p) * Math.sin(y), Math.sin(p), Math.cos(p) * Math.cos(y)]; }, a = dir(s.yaw, s.pitch);
+    let best = "", most = -2;
+    for (const [phrase, y, p] of v.faces || []){ const b = dir(y, p), d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; if (d > most){ most = d; best = phrase; } }
+    out.push(moving && s.spin ? "turning" : best);
+  }
+  return out.filter(Boolean).join(", ");
+}
+/* the projection that is off screen: the Export menu can show it for as long as it takes to draw it */
+function viewTwins(){
+  return figViews.filter(v => v.nodes["2d"] && v.nodes["3d"]).map(v => {
+    const now = v.get().dim, dim = now === "3d" ? "2d" : "3d", node = v.nodes[dim], sec = node.closest("[data-section]"), t = sec && $("[data-title]", sec);
+    return { id: node.id, node, twin: v.nodes[now], section: t ? t.textContent.trim() : "", name: `${v.name}, ${dim.toUpperCase()}`,
+      show(){ const was = v.get().dim; v.set({ dim }); return () => v.set({ dim: was }); } };
+  });
+}
+
 /* ---------- export: the adapter the shared Export menu works through ----------
    Pages can add tables to the CSV with exportData(() => [{name, columns, rows}]) and
    animation lengths with exportLengths(() => [{id, label, seconds}]) (simulated seconds). */
@@ -3426,6 +3499,7 @@ const clockText = h => { const m = Math.floor(wrapH(h) * 60 + 1e-6); return Stri
 function shareURL(){
   const p = new URLSearchParams({ level: state.level, hour: (Math.round(state.hour * 100) / 100).toString() });
   if (ALT && ALT.toParams) for (const [k, v] of Object.entries(ALT.toParams() || {})) if (v !== undefined && v !== null && v !== "") p.set(k, v);
+  viewParams(p);
   return location.href.split(/[?#]/)[0] + "?" + p.toString();
 }
 /* every control in the sections, so a settings file brings back views the URL doesn't carry */
@@ -3464,7 +3538,7 @@ function getView(){
   return { level: state.level, hour: Math.round(state.hour * 1000) / 1000, phase: state.phase, speed: state.speed, paused: state.paused,
     selected: { ...state.sel },
     changes: ALT && ALT.toParams ? Object.fromEntries(Object.entries(ALT.toParams() || {}).filter(([, v]) => v !== "" && v != null)) : {},
-    scenario: sc ? sc.id : null, controls: readControls() };
+    scenario: sc ? sc.id : null, controls: readControls(), views: Object.fromEntries(figViews.map(v => [v.id, v.get()])) };
 }
 function setView(v){
   const patch = {};
@@ -3480,6 +3554,7 @@ function setView(v){
     if (ALT.sync) ALT.sync();
   }
   writeControls(v.controls);
+  if (v.views && typeof v.views === "object") for (const f of figViews){ const s = v.views[f.id]; if (s && typeof s === "object"){ f.auto = ""; f.set(cleanView(f, s)); } }
   if (ALT) altered();
   markSelected(); renderInspectors();
 }
@@ -3515,7 +3590,7 @@ function mountExport(){
       return { when: `${clockText(state.hour)} · ${PHASE_BY_ID[state.phase].label}`, level: LEVELS[LEVEL_INDEX[state.level]].label,
         changes: sc ? `Scenario: ${sc.name}` : items.length ? "Changed: " + items.map(i => i.label).join(", ") : "Healthy" };
     },
-    link: shareURL, getState: getView, setState: setView,
+    link: shareURL, getState: getView, setState: setView, viewText, twins: viewTwins,
     data: () => [readouts(), ...dataFns.flatMap(f => [].concat(f() || []))],
     clock: { hold, step, speed: () => state.speed },
     lengths: () => {
@@ -3738,6 +3813,7 @@ function start(){
       query: urlParams().toString()
     };
   });
+  revealViews(); viewsFromURL();
   /* ?scenario=<id> (a case stop, or any link) starts the page from that ready-made case */
   const sc0 = params.get("scenario");
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
@@ -3834,7 +3910,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths
+  hold, step, exportData, exportLengths, figureView
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -3849,6 +3925,10 @@ return {
        caption() → {when, level, changes}      what the caption strip says about the view
        link() → url                            a shareable link to this view
        getState() → {…}, setState({…})         the view as plain data, and back
+       viewText(node, moving) → text           optional: how a figure is shown ("vessel cutaway, from the left"),
+                                               for the caption and the file name
+       twins() → [{id, name, node, twin, section, show() → restore()}]   optional: figures that are off screen
+                                               because another projection (twin) is shown in their place
        data() → [{name, columns:[…], rows:[[…]]}]   tables for the CSV export
        clock: {hold(on), step(dt), speed()}    stop the page's own loop, and advance it by dt
        lengths() → [{id, label, seconds}]      ready-made animation lengths (a beat, a breath)
@@ -3899,6 +3979,22 @@ function figures(){
   list.forEach(f => { f.canvas = f.node instanceof HTMLCanvasElement; if (!f.desc) f.desc = f.node.getAttribute("aria-label") || f.name; });
   return list;
 }
+/* what the menu offers: the figures on the page, each followed by its other projection (2D or 3D) */
+function offered(){
+  const list = figures();
+  for (const t of (A && A.twins ? A.twins() : [])){
+    const i = list.findIndex(f => f.node === t.twin); if (i < 0) continue;
+    list.splice(i + 1, 0, { ...t, canvas: t.node instanceof HTMLCanvasElement, desc: t.name });
+  }
+  return list;
+}
+const canShow = f => isShown(f.twin || f.node);
+/* show an off-screen projection while fn draws it, then put the reader's own view back */
+async function onStage(f, fn){
+  const back = f.show ? f.show() : null;
+  try { return await fn(); } finally { if (back) back(); }
+}
+const viewText = f => (A.viewText && A.viewText(f.node, !!f.moving)) || "";
 const isShown = n => !!(n.offsetParent || n.getClientRects().length) && getComputedStyle(n).visibility !== "hidden";
 function figSize(f){
   const r = f.node.getBoundingClientRect();
@@ -4039,7 +4135,7 @@ function wrap(s, px, wt, max, n){
 function captionText(f){
   const c = (A.caption && A.caption()) || {};
   let link = ""; try { link = A.link ? A.link() : location.href; } catch(e){ link = location.href; }
-  return { name: f.name, where: [A.page.name, f.section].filter(Boolean).join(" › "), view: [c.when, c.level, c.changes].filter(Boolean).join(" · "), link };
+  return { name: f.name, where: [A.page.name, f.section].filter(Boolean).join(" › "), view: [viewText(f), c.when, c.level, c.changes].filter(Boolean).join(" · "), link };
 }
 /* rows of [text, style]: the figure's name, where it is, the view (time, level, changes) and the link */
 const CAP = { pad: 10, styles: [[13, 600, 18], [12, 400, 16], [11, 400, 15]] };
@@ -4155,10 +4251,11 @@ async function withClock(f, scale, fn){
 /* ---------- files ---------- */
 const toBlob = (cv, type = "image/png", q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("The browser could not make the picture.")), type, q));
 const bytes = async b => new Uint8Array(await b.arrayBuffer());
+const viewSlug = f => { const s = viewText(f).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return s && "-" + s; };
 function fileBase(f){
   const st = A.getState ? A.getState() : {}, h = Number.isFinite(st.hour) ? st.hour : null;
   const hh = h == null ? "" : "-" + String(Math.floor(h)).padStart(2, "0") + String(Math.floor((h % 1) * 60)).padStart(2, "0");
-  return `humanphysiology-${A.page.id}${f ? "-" + f.id : ""}${hh}`.replace(/[^\w.-]+/g, "-");
+  return `humanphysiology-${A.page.id}${f ? "-" + f.id + viewSlug(f) : ""}${hh}`.replace(/[^\w.-]+/g, "-");
 }
 let saveHook = null; /* tests catch the file instead of downloading it */
 function save(blob, name){
@@ -4388,6 +4485,9 @@ function framesSink(base){
 let job = null;
 async function record(f, o, kind){
   if (job) return;
+  return onStage(f = { ...f, moving: true }, () => recordShown(f, o, kind));
+}
+async function recordShown(f, o, kind){
   const clock = A.clock || {}, speed = Math.max(.01, clock.speed ? clock.speed() : 1);
   const len = o.length, ride = len.ride ? (A.ride && A.ride()) : null;
   if (len.ride && !ride){ status("There is no journey running to record. Start one first.", true); return; }
@@ -4430,7 +4530,8 @@ async function record(f, o, kind){
 }
 
 /* ---------- stills, settings and data ---------- */
-async function exportStill(f, o, type){
+async function exportStill(f, o, type){ return onStage(f, () => stillShown(f, o, type)); }
+async function stillShown(f, o, type){
   if (type === "svg"){
     if (f.canvas){ status("This figure is drawn on a canvas, so it exports as PNG only.", true); return; }
     const c = composeSVG(f, { ...o, scale: 1 });
@@ -4481,16 +4582,19 @@ function exportData(){
   save(zip(tables.map(t => ({ name: `${slug(t.name)}.csv`, data: utf8(csv(t)) }))), `${fileBase()}-data.zip`);
 }
 async function exportAll(o){
-  const list = figures().filter(f => isShown(f.node)), files = [];
+  const list = offered().filter(canShow), files = [];
   job = { cancel: false };
   try {
     for (let i = 0; i < list.length; i++){
       const f = list[i];
       if (job.cancel) throw new Cancelled();
       showJob(i / list.length, `Figure ${i + 1} of ${list.length}: ${f.name}`);
-      if (!f.canvas) files.push({ name: `${f.id}.svg`, data: utf8(composeSVG(f, { ...o, scale: 1 }).svg) });
-      const png = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
-      files.push({ name: `${f.id}.png`, data: await bytes(png) });
+      await onStage(f, async () => {
+        const name = f.id + viewSlug(f);
+        if (!f.canvas) files.push({ name: `${name}.svg`, data: utf8(composeSVG(f, { ...o, scale: 1 }).svg) });
+        const png = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
+        files.push({ name: `${name}.png`, data: await bytes(png) });
+      });
       await sleep(0);
     }
     files.push({ name: "settings.json", data: utf8(JSON.stringify(settings(), null, 2)) });
@@ -4516,12 +4620,12 @@ function lengths(){
 }
 const fmtS = s => s < 10 ? `${s.toFixed(1)} s` : `${Math.round(s)} s`;
 function renderMenu(){
-  figList = figures();
+  figList = offered();
   const cur = focusedFigure(figList.filter(f => isShown(f.node))) || figList[0];
   const lens = lengths(); if (!lens.some(l => l.id === opt.len)) opt.len = lens[0].id;
   const groups = [];
   figList.forEach(f => { const g = f.section || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(f); });
-  const optHTML = f => `<option value="${esc(f.id)}"${f === cur ? " selected" : ""}${isShown(f.node) ? "" : " disabled"}>${esc(f.name)}</option>`;
+  const optHTML = f => `<option value="${esc(f.id)}"${f === cur ? " selected" : ""}${canShow(f) ? "" : " disabled"}>${esc(f.name)}</option>`;
   menu.innerHTML = `
     <div class="xp-head"><h2 id="xpTitle">Export</h2><button type="button" class="xp-x" data-xp="close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2 2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     ${figList.length ? `<label class="xp-field"><span>Figure</span><select data-xp-fig>${groups.map(G => G.g ? `<optgroup label="${esc(G.g)}">${G.items.map(optHTML).join("")}</optgroup>` : G.items.map(optHTML).join("")).join("")}</select></label>
@@ -4559,6 +4663,7 @@ function current(){ const sel = $("[data-xp-fig]", menu); return figList.find(f 
 function syncNote(){
   const n = $("[data-xp-fignote]", menu), f = current(); if (!n || !f) return;
   const svgB = $('[data-xp="svg"]', menu); if (svgB) svgB.disabled = f.canvas;
+  if (f.show){ n.textContent = `Not on screen now: the page shows it for a moment while it is drawn. ${f.canvas ? "Drawn on a canvas: PNG only." : "Vector figure: SVG keeps it sharp at any size."}`; return; }
   const { w, h } = figSize(f);
   n.textContent = f.canvas ? `Drawn on a canvas: PNG only, ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.` : `Vector figure: SVG keeps it sharp at any size. PNG ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.`;
 }
@@ -4668,12 +4773,12 @@ function mount(adapter){
 }
 
 return {
-  mount, open, close, figures, settings, applySettings, SCHEMA, VERSION,
+  mount, open, close, figures, offered, viewText, settings, applySettings, SCHEMA, VERSION,
   /* for tests and for pages that want a file without the menu */
   svg: (id, o = {}) => { const f = figures().find(x => x.id === id); return f && !f.canvas ? composeSVG(f, { caption: true, bg: true, ...o, scale: 1 }).svg : null; },
-  png: async (id, o = {}) => { const f = figures().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o)))); },
+  png: async (id, o = {}) => { const f = offered().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return onStage(f, () => withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))))); },
   record: async (id, kind, o = {}) => {
-    const f = figures().find(x => x.id === id); if (!f) return null;
+    const f = offered().find(x => x.id === id); if (!f) return null;
     let blob = null;
     o = { scale: 1, bg: true, caption: true, fps: 15, length: { seconds: 1 }, ...o };
     saveHook = b => { blob = b; };
@@ -4681,6 +4786,7 @@ return {
     return blob;
   },
   data: () => (A.data ? A.data() : []).map(t => ({ ...t, csv: csv(t) })),
+  files: async (o = {}) => { let out = null; saveHook = (b, name) => { out = { name, blob: b }; }; try { await exportAll({ scale: 1, bg: true, caption: true, ...o }); } finally { saveHook = null; } return out; },
   zip, csv
 };
 })();

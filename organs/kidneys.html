@@ -1221,6 +1221,14 @@ html.rm *{ transition:none !important; animation:none !important; }
 .legend i{ width:14px; height:4px; border-radius:2px; background:var(--c); }
 .legend i.dot{ width:9px; height:9px; border-radius:50%; }
 .legend i.dash{ background:none; border-top:2px dashed var(--c); height:0; }
+#nephOsm{width:100%;margin-top:12px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#nephOsm :is(th,td){padding:5px 3px;text-align:right;border-bottom:1px solid var(--surface-2)}
+#nephOsm th:first-child{text-align:left;font-weight:500}
+#nephOsm td::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--osm);border:1px solid #0002}
+#nephOsm thead{color:var(--muted)}
+#nephKey{font-size:12px;color:var(--muted);margin:7px 0}
+#nephKey i{display:inline-block;width:8px;height:8px;border:1px solid #17384b;margin:0 3px;background:#fff7e2}
+#nephKey i:first-child{background:#43c7ff;border-radius:50%}
 .osmbar{ display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
 .osmbar b{ display:inline-block; width:120px; height:8px; border-radius:4px; background:linear-gradient(90deg, #9fd4f0, #6cc3c9 22%, #e8cf5a 60%, #d9822b); }
 canvas.trace{ display:block; width:100%; }
@@ -1312,6 +1320,15 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" id="nephTools"></div>
         <svg id="nephronFig" data-export-name="Nephron" viewBox="0 0 560 440" role="img" aria-label="One nephron running from the cortex deep into the medulla, with filtrate flowing along it and changing concentration"></svg>
         <div class="legend"><span class="osmbar">Dilute <b></b> concentrated</span><span><i class="dot" style="--c:var(--art)"></i>Blood</span></div>
+        <div id="nephKey" hidden><i></i> Water &nbsp; <i></i> Salt · Outward movement is illustrative. Marker counts show relative changes, not measured flux.</div>
+        <table id="nephOsm" aria-label="Osmolality at segment exits in mOsm/kg">
+          <thead><tr><th scope="col">mOsm/kg</th><th scope="col">Fluid</th><th scope="col">Tissue</th></tr></thead>
+          <tbody>
+            <tr data-end="tdl"><th scope="row">Loop bend</th><td class="fluid"></td><td class="tissue"></td></tr>
+            <tr data-end="tal"><th scope="row">End of thick limb</th><td class="fluid"></td><td class="tissue"></td></tr>
+            <tr data-end="cd"><th scope="row">Duct exit</th><td class="fluid"></td><td class="tissue"></td></tr>
+          </tbody>
+        </table>
         <p class="cap" data-text="sections.anatomy.nephronCap"></p>
       </div>
       <aside class="side">
@@ -6612,6 +6629,7 @@ function modelLabels(model,names){
   }));
   const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
   let yaw,pitch,width,height,first,active="",stale=true;
+  model.invalidateLabels=()=>{stale=true};
   model.focusPart=id=>{active=id;stale=true;focusPart(id)};
   model.pick=(x,y)=>{
     if(cam.labels) for(const l of labels)
@@ -6656,7 +6674,9 @@ function modelLabels(model,names){
         if(!found) continue;
       }
       if(w<420 && l.id!==active && ["jga","ptc","macula","column","arcuate","sinus","papilla"].includes(l.id)) continue;
-      l.span=ctx.measureText(l.text).width+10;
+      l.caption=l.text;
+      if(w>=480 && cam.fluid) model.placeReading?.(l);
+      l.span=ctx.measureText(l.caption).width+10;
       sides[Number(l.x>w/2)].push(l);
     }
     for(let side=0;side<2;side++){
@@ -6700,7 +6720,7 @@ function modelLabels(model,names){
       ctx.fillStyle=l.id===active?ink:paper;
       ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
       ctx.fillStyle=l.id===active?paper:ink;
-      ctx.fillText(l.text,l.left+5,l.cy);
+      ctx.fillText(l.caption,l.left+5,l.cy);
     }
     ctx.restore();
   };
@@ -6894,6 +6914,146 @@ function createNephron(node, segments) {
   loop("bowman",112,70,0,30,3,"#358c85",low?18:26);
   for(const [x,y,z] of [[104,62,4],[118,60,7],[124,74,3],[110,82,6],[98,76,2],[112,70,11]])
     loop("glomerulus",x,y,z,8,2.1,red,low?8:10);
+  // Project the same six medullary levels as the 2D figure. Draw only the
+  // near faces of each translucent layer so overlapping faces don't darken it.
+  const levels=LEVELS_N+2; // Cortex plus the medullary boundaries.
+  const tissue=new Float32Array(levels*4*3);
+  const tc=new Float32Array(tissue.length), ts=new Float32Array(levels*4*2);
+  for(let i=0;i<levels;i++){
+    const y=220-(i===0?0:i===levels-1?440:NY.lvl(i-1));
+    tissue.set([12,y,36,438,y,36,438,y,-36,12,y,-36],12*i);
+  }
+  function shade(){
+    scene.xform(tissue,tc,ts,levels*4,false);
+    function face(ids,colour){
+      let area=0;
+      for(let j=0;j<4;j++){
+        const a=2*ids[j],b=2*ids[(j+1)%4];
+        area+=ts[a]*ts[b+1]-ts[b]*ts[a+1];
+      }
+      if(area<=0) return;
+      surface.beginPath();
+      for(const i of ids) surface.lineTo(ts[2*i],ts[2*i+1]);
+      surface.closePath();
+      surface.fillStyle=colour;
+      surface.fill();
+    }
+    const I=Kid.K.D.I;
+    for(let i=0;i<=LEVELS_N;i++){
+      const colour=osmColor(i?I[i-1]:300,i ? .32 : .19);
+      for(let j=0;j<4;j++){
+        const a=i*4+j,b=i*4+(j+1)%4;
+        face([a,b,b+4,a+4],colour);
+      }
+    }
+    face([3,2,1,0],osmColor(300,.19));
+    const last=4*(levels-1);
+    face([last,last+1,last+2,last+3],osmColor(I.at(-1),.32));
+  }
+
+  const bySegment=new Map(segments.map(s=>[s.id,s]));
+  let ns,phase=0,paintKey="",readKey="",probe;
+  const exits={};
+  const table=$("#nephOsm");
+  const readings=["tdl","tal","cd"].map(id=>[bySegment.get(id),table.querySelector('[data-end="'+id+'"]')]);
+  function sampleAt(seg,i){
+    const y=seg.pts[i][1];
+    return {fluid:fracOsm(seg,i/(seg.s1-seg.s0),y,ns).o,tissue:ns.Iy(y)};
+  }
+  function updateOsm(dt){
+    ns=nephronState();
+    phase=(phase+dt*.85)%1;
+    if(probe){
+      const text=probe.name+" · "+describe(probe.seg,probe.index);
+      if(probe.hint.textContent!==text) probe.hint.textContent=text;
+    }
+    const values=readings.map(([seg])=>sampleAt(seg,seg.s1-seg.s0));
+    const key=values.flatMap(v=>[Math.round(v.fluid),Math.round(v.tissue)]).join(",");
+    if(key!==readKey){
+      readKey=key;
+      model.invalidateLabels();
+      readings.forEach(([seg,row],i)=>{
+        exits[seg.id]=f0(values[i].fluid);
+        for(const kind of ["fluid","tissue"]){
+          const cell=row.querySelector("."+kind), v=values[i][kind];
+          cell.textContent=f0(v);
+          cell.style.setProperty("--osm",osmColor(v));
+        }
+      });
+    }
+    const next=[cam.gradient,cam.fluid,key,...Kid.K.D.I.map(Math.round),...Kid.stat().Ast.map(Math.round),ns.dctEnd].join("|");
+    if(next!==paintKey){ paintKey=next; yaw=undefined; }
+  }
+  function describe(seg,index){
+    const v=sampleAt(seg,index);
+    return "Fluid "+f0(v.fluid)+" · Tissue "+f0(v.tissue)+" mOsm/kg";
+  }
+  function clearProbe(){probe=null}
+  function localReading(id,x,y,hint){
+    const seg=bySegment.get(id);
+    if(!seg || !ns) return "";
+    let nearest=Infinity,index=0;
+    for(let i=seg.s0;i<=seg.s1;i++){
+      const d=(projected[i*2]-x)**2+(projected[i*2+1]-y)**2;
+      if(d<nearest){nearest=d;index=i-seg.s0}
+    }
+    const label=model.labels.find(l=>l.id===id);
+    if(cam.labels && label?.shown && label.caption!==label.text &&
+       x>=label.left && x<=label.right && Math.abs(y-label.cy)<11) index=seg.s1-seg.s0;
+    if(hint) probe={hint,seg,index,name:O.get("parts."+id+".name")};
+    return describe(seg,index);
+  }
+  // Draw a narrow core inside each tube. Keep the wall visible, and skip
+  // portions that pass behind a different structure as the camera turns.
+  function fluidCore(){
+    surface.save();
+    surface.lineCap="round";
+    for(const seg of segments){
+      const thick=["pct","tal","cd"].includes(seg.id);
+      surface.lineWidth=Math.max(2,scale*(thick?8:5.5));
+      for(let start=seg.s0;start<seg.s1;start+=7){
+        const end=Math.min(start+7,seg.s1),mid=(start+end)>>1;
+        if(pick(projected[2*mid],projected[2*mid+1])!==seg.id) continue;
+        surface.strokeStyle=osmColor(sampleAt(seg,mid-seg.s0).fluid);
+        surface.beginPath();
+        for(let i=start;i<=end;i++) surface.lineTo(projected[2*i],projected[2*i+1]);
+        surface.stroke();
+      }
+    }
+    surface.restore();
+  }
+
+  // Illustrative outward markers. Water follows the drop in filtrate
+  // fraction. Salt uses the loop pump effect and the distal filtered load;
+  // the simulation has no local NaCl flux measurements.
+  function transport(){
+    const R=Kid.stat();
+    ctx.save();
+    ctx.lineWidth=1.2;
+    ctx.strokeStyle="#17384b";
+    for(const id of ["tdl","tal","dct","cd"]){
+      const seg=bySegment.get(id),water=id==="tdl"||id==="cd";
+      const fraction=fracOsm(seg,0,seg.pts[0][1],ns).f-fracOsm(seg,1,seg.pts.at(-1)[1],ns).f;
+      const weight=water?fraction/.15:id==="tal"?R.effect/200:.2;
+      const count=Math.round(9*clamp(R.G/125*weight,0,1.5));
+      for(let i=0;i<count;i++){
+        const t=(i+.5)/count;
+        const k=seg.s0+Math.round((seg.s1-seg.s0)*(id==="tal" ? .52 : .83)*t)+2;
+        const x=projected[2*k],y=projected[2*k+1];
+        if(pick(x,y)!==id) continue;
+        const dx=projected[2*k+2]-projected[2*k-2],dy=projected[2*k+3]-projected[2*k-1];
+        const u=(phase+i*.618)%1, distance=(i%2?-1:1)*(3+22*u)*scale/(Math.hypot(dx,dy)||1);
+        const px=x-dy*distance,py=y+dx*distance;
+        ctx.globalAlpha=Math.min(1,(1-u)*4);
+        ctx.fillStyle=water?"#43c7ff":"#fff7e2";
+        ctx.beginPath();
+        if(water) ctx.arc(px,py,3,0,2*Math.PI);
+        else ctx.rect(px-2.7,py-2.7,5.4,5.4);
+        ctx.fill();ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   // Advance the page simulation once for both views, including after a state reset.
@@ -6916,6 +7076,7 @@ function createNephron(node, segments) {
       yaw=undefined;
     }
 
+    updateOsm(dt);
     dots = neph.dots;
   }
   const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -6950,8 +7111,10 @@ function createNephron(node, segments) {
       surface.setTransform(ctx.getTransform());
       scale = scene.begin(w,h,center);
       for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      if(cam.gradient) shade();
       scene.paint(surface,scene.faces(material,null,selected,null,surface),null,null,selected);
       scene.xform(path,camera,projected,path.length/3,false);
+      if(cam.fluid) fluidCore();
     }
     ctx.drawImage(layer,0,0,w,h);
     ctx.strokeStyle = "#143e46";
@@ -6970,8 +7133,25 @@ function createNephron(node, segments) {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    if(cam.transport) transport();
   }
-  return {node,cam,meshes:scene.meshes,pick,step,draw,focusPart,low,faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+  // Attach exit values to the visible end of each segment. Keep a plain
+  // anatomical label if that end has rotated behind another structure.
+  function placeReading(label){
+    const id=label.id;
+    if(!exits[id]) return;
+    const end=bySegment.get(id).s1;
+    for(let i=end;i>=end-6;i--){
+      const x=projected[i*2], y=projected[i*2+1];
+      if(pick(x,y)!==id) continue;
+      label.x=x;
+      label.y=y;
+      label.caption=({tdl:"Bend",tal:"Thick limb exit",cd:"Duct exit"})[id]+" · "+exits[id];
+      break;
+    }
+  }
+  const model={node,cam,localReading,clearProbe,updateOsm,placeReading,meshes:scene.meshes,pick,step,draw,focusPart,low};
+  return model;
 }
 function anatomyView(svg, tools, micro){
   const node=document.createElement("canvas");
@@ -6998,6 +7178,21 @@ function anatomyView(svg, tools, micro){
       svg.classList.toggle("hide-vessels",!cam.vessels);
       draw();
     };
+  }
+  const layers=[];
+  if(micro){
+    for(const [key,title,on] of [["gradient","Osmotic gradient",true],["fluid","Fluid colour",true],["transport","Water and salt",false]]){
+      const button=chipToggle(tools,"neph-"+key,title,on);
+      cam[key]=on;
+      layers.push([button,key]);
+      button.onclick=()=>{
+        cam[key]=!cam[key];
+        model.invalidateLabels();
+        button.setAttribute("aria-pressed",cam[key]);
+        $("#nephKey").hidden=!cam.transport;
+        draw();
+      };
+    }
   }
   const home={...cam};
   const two=chipToggle(tools,node.id+"Flat","2D",true);
@@ -7039,7 +7234,8 @@ function anatomyView(svg, tools, micro){
   const hint=document.createElement("p");
   hint.className="cap";
   hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Depth is schematic.";
-  hint.textContent+=micro?" Switch to 2D for tissue concentrations.":" Choose Section to see the pyramids and collecting system. The 2D diagram shows the section in detail.";
+  hint.textContent+=micro?" Shading shows tissue osmolality. The coloured core and numbers show tubular fluid in mOsm/kg. Hover or tap to compare.":" Choose Section to see the pyramids and collecting system. The 2D diagram shows the section in detail.";
+  const help=hint.textContent;
   node.after(hint);
   let depth=false, section=false;
   const names=Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id]));
@@ -7088,6 +7284,8 @@ function anatomyView(svg, tools, micro){
   }
   new MutationObserver(syncTabStop).observe(svg,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
   function show(on){
+    if(micro) model.clearProbe();
+    hint.textContent=help;
     depth=on;
     svg.inert=on;
     syncTabStop();
@@ -7107,6 +7305,13 @@ function anatomyView(svg, tools, micro){
     }
     hint.style.display=views.style.display=on?"":"none";
     if(!micro) whole.style.display=cut.style.display=on?"":"none";
+    else{
+      for(const [button,key] of layers){
+        button.style.display=on?"":"none";
+        button.setAttribute("aria-pressed",cam[key]);
+      }
+      $("#nephKey").hidden=!on||!cam.transport;
+    }
     if(!on) O.untip(node);
     if(on){
       node.__fit();
@@ -7154,13 +7359,22 @@ function anatomyView(svg, tools, micro){
     const id=model.pick(e.offsetX,e.offsetY);
     const name=id && O.get("parts."+id+".name");
     hovering=!!name;
-    if(name) O.tip(node,"<b>"+esc(name)+"</b>",e.clientX,e.clientY);
+    const detail=micro && name && model.localReading(id,e.offsetX,e.offsetY);
+    if(name) O.tip(node,"<b>"+esc(name)+"</b>"+(detail?"<br>"+esc(detail):""),e.clientX,e.clientY);
     else O.untip(node);
   };
   node.onpointerup=e=>{
     if(Math.hypot(e.clientX-x,e.clientY-y)<5){
       const id=model.pick(e.offsetX,e.offsetY);
-      if(id) O.select("anatomy",id);
+      if(id){
+        O.select("anatomy",id);
+        if(micro && e.pointerType!=="mouse"){
+          model.clearProbe();
+          hint.textContent=help;
+          const reading=model.localReading(id,e.offsetX,e.offsetY,hint);
+          if(reading) hint.textContent=O.get("parts."+id+".name")+" · "+reading;
+        }
+      }
     }
   };
   new ResizeObserver(draw).observe(node);
@@ -7172,6 +7386,7 @@ function anatomyView(svg, tools, micro){
       showSection(false);
     }
     Object.assign(cam,home);
+    model.invalidateLabels();
     setSpin(!motion.matches);
     flow.setAttribute("aria-pressed",true);
     show(true);
@@ -7182,7 +7397,7 @@ function anatomyView(svg, tools, micro){
     if(depth && cam.spin && !hovering) cam.yaw+=16*real;
     if(micro) animateNephron(dt);
     if(!depth){
-      if(micro) renderNephronBands();
+      if(micro){renderNephronBands(); model.updateOsm(dt);}
       else animateKidney(dt);
       return;
     }

@@ -55,6 +55,23 @@ try{
       assert.equal(await tabStop.count(),0);
       const figure=page.locator("#"+canvas);
       await figure.scrollIntoViewIfNeeded();
+      if(name==="nephron"){
+        for(const [key,on] of [["gradient",true],["fluid",true],["transport",false]]){
+          const button=page.locator("#neph-"+key);
+          assert.equal(await button.getAttribute("aria-pressed"),String(on));
+          await click("#neph-"+key);
+          assert.equal(await button.getAttribute("aria-pressed"),String(!on));
+          if(key==="transport") assert.ok(await page.locator("#nephKey").isVisible());
+          await click("#neph-"+key);
+        }
+        await page.waitForFunction(()=>{
+          const D=__kidney.Kid.K.D;
+          const value=sel=>Number(document.querySelector("#nephOsm "+sel).textContent);
+          return value('[data-end="cd"] .fluid')===Math.round(D.uosm) &&
+                 value('[data-end="cd"] .tissue')===Math.round(D.tip) &&
+                 value('[data-end="tal"] .fluid')===110;
+        });
+      }
       assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced));
       for(const angle of ["Left","Right","Above","Back","Front"]) await click("#"+canvas+angle);
       await click("#"+canvas+"Spin");
@@ -83,7 +100,7 @@ try{
           const clientX=r.left+r.width*x,clientY=r.top+r.height*y;
           node.dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX,clientY}));
           const label=document.querySelector(".tip.on");
-          if(label) return {x:r.width*x,y:r.height*y,name:label.textContent};
+          if(label) return {x:r.width*x,y:r.height*y,name:label.querySelector("b").textContent};
         }
       });
       assert.ok(hit?.name);

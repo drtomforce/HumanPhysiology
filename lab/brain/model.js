@@ -109,7 +109,7 @@ function createBrain(node){
     26,"#d1a477",4,t=>.63+.8*exp(-((t-.35)**2)/.022));
   nodes.push({m:stem,index:Math.floor(stem.n*.67),region:"brainstem"});
   function view(id){
-    if(id==="below"){cam.yaw=90;cam.pitch=-85;vessels.checked=true;updateBrain();return}
+    if(id==="below"){cam.yaw=90;cam.pitch=-70;vessels.checked=true;updateBrain();return}
     cam.yaw=id==="above"?0:-90;
     cam.pitch=id==="above"?85:0;
   }
@@ -159,8 +159,10 @@ function createBrain(node){
   function step(dt,real,elapsed=t+dt){t=elapsed}
   function draw(){
     const scale=base.paint(detail,lines,line);
+    if(cam.signals) drawActivity(scale);
     if(vessels.checked) drawBlood(ctx,scene,t,scale);
-    if(!cam.signals) return;
+  }
+  function drawActivity(scale){
     ctx.globalCompositeOperation="source-atop";
     for(const {m,index,region,visible,left} of nodes){
       if(!visible) continue;

@@ -1208,6 +1208,9 @@ html.rm *{ transition:none !important; animation:none !important; }
   --s-proc:#a98ae0; --c-proc:#e8a64a; --mel:#8a90e0;
   --myelin:#5a5240; --myelin-line:#8d7f58; --axon:#8a5a4c; --vesicle:#d4ac36; --astro:#3f5a44;
 }
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 #brainFig{ max-height:560px; margin:0 auto; }
 #willisFig{ max-height:440px; margin:0 auto; }
 .b-out{ fill:none; stroke:var(--cortex-line); stroke-width:2; stroke-linejoin:round; }
@@ -4643,8 +4646,6 @@ const ACT = {
   n3:       { prefrontal: .3, motor: .2, sensory: .2, visual: .15, auditory: .15, broca: .1, wernicke: .1, cerebellum: .1, brainstem: .3, hypothalamus: .65, thalamus: .45, hippocampus: .6, amygdala: .1, pineal: .9, basal: .1, cingulate: .2 },
   rem:      { prefrontal: .12, motor: .45, sensory: .3, visual: .75, auditory: .3, broca: .2, wernicke: .3, cerebellum: .3, brainstem: .9, hypothalamus: .45, thalamus: .6, hippocampus: .65, amygdala: .85, pineal: .7, basal: .35, cingulate: .7 }
 };
-/* firing rate of the close-up neuron (spikes/s, shown slowed) */
-const FIRE = { rest: 3, meal: 3, exercise: 9, wake: 3, n1: 2, n2: 1.5, n3: 0, rem: 4 };
 /* melatonin (pg/mL): rises from ~21:00, peaks ~03:00, gone by ~08:00 */
 const melatonin = h => { const x = wrapH(h - 21); return x > 11 ? 3 : 3 + 67 * smooth(0, 5.5, x) * (1 - smooth(6.5, 11, x)); };
 
@@ -4848,21 +4849,23 @@ const STROKE_REGIONS = {
 };
 /* below ~32 mL/100 g/min the cortex quietens; below ~12 it falls silent */
 const flowFactor = () => clamp((cbfNow() - 12) / 20);
+let activityStage="rest", corticalFlow=1;
+const cortical=new Set(["prefrontal","motor","sensory","visual","auditory","broca","wernicke","cingulate"]);
+function affected(region,left=true){
+  return (left || blood.stroke==="basilar") && STROKE_REGIONS[blood.stroke].includes(region);
+}
+function activity(region,t,left=true){
+  const state=activityStage;
+  let a=ACT[state][region];
+  if(state==="n3" && cortical.has(region)) a*=.35+.65*Math.max(0,Math.sin(TAU*.8*t));
+  a*=.88+.12*Math.sin(t*2.3+region.length);
+  if(region==="motor" && state==="exercise") a*=.75+.25*Math.abs(Math.sin(TAU*1.4*t));
+  if(affected(region,left)) a*=.08;
+  return cortical.has(region)?a*corticalFlow:a;
+}
 function animateAnatomy(dt){
-  actT += dt;
-  const b = brainNow(), A = ACT[b.key], dead = new Set(STROKE_REGIONS[blood.stroke]), ff = flowFactor();
-  /* slow oscillation in deep sleep: the whole cortex swings between up and down states */
-  const so = b.key === "n3" ? .35 + .65 * Math.max(0, Math.sin(TAU * .8 * actT)) : 1;
-  const cortical = { prefrontal: 1, motor: 1, sensory: 1, visual: 1, auditory: 1, broca: 1, wernicke: 1, cingulate: 1 };
-  for (const g of anat.glows){
-    let a = A[g.region] ?? 0;
-    if (cortical[g.region]) a *= so;
-    a *= .88 + .12 * Math.sin(actT * 2.3 + g.region.length);
-    if (g.region === "motor" && b.key === "exercise") a *= .75 + .25 * Math.abs(Math.sin(TAU * 1.4 * actT));
-    if (dead.has(g.region)) a *= .08;
-    if (cortical[g.region]) a *= ff;
-    g.n.setAttribute("opacity", (a * .85).toFixed(3));
-  }
+  const b=brainNow();
+  for(const g of anat.glows) g.n.setAttribute("opacity",(.85*activity(g.region,actT)).toFixed(3));
   if (anat.view === "mid"){
     const rate = .045 * (b.key === "n3" ? 1.8 : b.asleep ? 1.3 : 1);
     for (const d of anat.csf){ d.u = (d.u + dt * rate) % 1; const [x, y] = anat.csfPath.at(d.u); d.n.setAttribute("cx", x.toFixed(1)); d.n.setAttribute("cy", y.toFixed(1)); }
@@ -4872,7 +4875,7 @@ function animateAnatomy(dt){
 /* =========================================================================
    CLOSE-UPS: a neuron firing, and the synapse at its end
    ========================================================================= */
-const neu = { svg: $("#neuronFig"), spikes: [], acc: 0, flash: 0 };
+const neu = { svg: $("#neuronFig"), lastTime: 0 };
 const NODES_X = [96, 124, 146, 168, 190, 212, 222];
 (() => {
   const svg = neu.svg;
@@ -4919,26 +4922,21 @@ function release(){
   const ready = syn.ves.filter(v => v.st === 0).sort((a, b) => b.hy - a.hy).slice(0, 2);
   ready.forEach(v => { v.st = 1; v.t = 0; });
 }
-function animateCloseups(dt, sim){
-  const b = brainNow();
-  /* spikes: in deep sleep the neuron fires in up-states only */
-  let rate = FIRE[b.key];
-  if (b.key === "n3") rate = Math.sin(TAU * .8 * actT) > .3 ? 7 : 0;
-  neu.acc += dt * rate;
-  if (neu.acc >= 1 && neu.spikes.length < 4){ neu.acc = 0; neu.spikes.push({ u: 0 }); neu.flash = 1; }
-  if (neu.acc > 1) neu.acc = 1;
-  neu.flash = Math.max(0, neu.flash - dt * 4);
-  neu.soma.setAttribute("stroke", neu.flash > .05 ? "var(--spike)" : "var(--cortex-line)");
-  neu.soma.setAttribute("stroke-width", (1.2 + neu.flash * 3).toFixed(2));
-  let lead = null;
-  neu.spikes.forEach(s => { s.u += dt / .5; });
-  neu.spikes = neu.spikes.filter(s => { if (s.u >= 1){ release(); return false; } return true; });
-  if (neu.spikes.length) lead = neu.spikes[neu.spikes.length - 1];
-  if (lead){
-    const k = Math.min(NODES_X.length - 1, Math.floor(lead.u * NODES_X.length));
-    neu.dot.setAttribute("cx", NODES_X[k]); neu.dot.setAttribute("cy", 95); neu.dot.setAttribute("opacity", .95);
-    neu.nodes.forEach((n, i) => n.setAttribute("opacity", i + 1 === k ? 1 : .35));
-  } else { neu.dot.setAttribute("opacity", 0); neu.nodes.forEach(n => n.setAttribute("opacity", .35)); }
+// Both projections use the membrane trace. Release once as each illustrated
+// impulse reaches the terminal, even if a frame skips the last node.
+function animateCloseups(dt){
+  const {t,spikes,V}=HH.S;
+  const transit=500/HH_SLOW;
+  if(spikes.some(time=>neu.lastTime<time+transit && time+transit<=t)) release();
+  neu.lastTime=t;
+  if(!neuronView.depth && O.visible(neu.svg)){
+    const k=spikeIndex();
+    neu.soma.setAttribute("fill",V>-50?"var(--spike)":"var(--axon)");
+    neu.dot.setAttribute("cx",NODES_X[k] || 0);
+    neu.dot.setAttribute("cy",95);
+    neu.dot.setAttribute("opacity",k<0?0:.95);
+    neu.nodes.forEach((n,i)=>n.setAttribute("opacity",i+1===k?1:.35));
+  }
   /* synapse */
   syn.ca = Math.max(0, syn.ca - dt * 3);
   const caC = syn.ca > .05 ? "var(--spike)" : "var(--k)"; syn.caL.setAttribute("fill", caC); syn.caR.setAttribute("fill", caC);
@@ -5506,6 +5504,950 @@ function cbfMessage(){
 /* =========================================================================
    FRAME LOOP and wiring
    ========================================================================= */
+// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth;
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+function anatomyCanvas(node,cam,center){
+  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=matchMedia("(max-width:700px)").matches;
+  const highlight=R3D.rgb("#ebad35");
+  let yaw,pitch,width,height,scale,selected="",stale=true;
+  const id=(m,i)=>m.ids?m.ids[i]:m.part;
+  const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
+  function paint(detail,prepare,drawLine){
+    const {w,h}=canvas;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch){
+      stale=false;
+      width=w; height=h;
+      yaw=cam.yaw; pitch=cam.pitch;
+      layer.width=node.width; layer.height=node.height;
+      surface.setTransform(ctx.getTransform());
+      scale=scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      const items=scene.faces(material,null,selected,null,surface);
+      if(prepare) prepare(items);
+      scene.paint(surface,items,drawLine,null,selected);
+      if(detail) detail(surface,scale);
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    return scale;
+  }
+  function pick(x,y){
+    const it=scene.topFace(x,y,true);
+    return it?id(it.m,it.m.faces.indexOf(it.f)):"";
+  }
+  function tube(part,points,r,color,per=2,rf){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
+    m.rings.forEach(({c,s,e},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+    });
+    m.sign.fill(1);
+    return m;
+  }
+  function oval(part,c,r,color,lat=10,lon=18){
+    const m=scene.sphere(part,c,r,low?Math.ceil(lat*.65):lat,low?Math.ceil(lon*.65):lon);
+    m.col=R3D.rgb(color);
+    m.sign.fill(1);
+    m.dirs.forEach((v,i)=>{for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+v[j]});
+    return m;
+  }
+  function focusPart(id){selected=id;stale=true}
+  function invalidate(){stale=true}
+  const faces=()=>scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+  return {node,cam,ctx,scene,low,paint,pick,tube,oval,focusPart,invalidate,faces};
+}
+function modelLabels(model,names){
+  const {node,cam,meshes,draw,pick,focusPart}=model;
+  const ctx=node.getContext("2d"), style=getComputedStyle(node);
+  const labels=model.labels=Object.entries(names).map(([id,name])=>({
+    id,text:name
+  }));
+  const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
+  let yaw,pitch,width,height,first,active="",stale=true;
+  model.invalidateLabels=()=>{stale=true};
+  model.focusPart=id=>{active=id;stale=true;focusPart(id)};
+  model.pick=(x,y)=>{
+    if(cam.labels) for(const l of labels)
+      if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<11) return l.id;
+    return pick(x,y);
+  };
+  function layout(w,h){
+    sides[0].length=sides[1].length=0;
+    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
+    for(const m of meshes){
+      if(m.hidden) continue;
+      const s=m.sp;
+      for(let i=0;i<m.faces.length;i++){
+        const it=m.drawItems[i];
+        if(!it.visible) continue;
+        const l=byId.get(m.ids?m.ids[i]:m.part);
+        if(!l) continue;
+        const a=it.f[0]*2,b=it.f[2]*2;
+        const x=(s[a]+s[b])/2,y=(s[a+1]+s[b+1])/2;
+        if(x<4||x>w-4||y<5||y>h-5) continue;
+        l.x+=x;l.y+=y;l.count++;
+      }
+    }
+    for(const l of labels){
+      if(!l.count) continue;
+      l.x/=l.count;l.y/=l.count;
+      if(pick(l.x,l.y)!==l.id){
+        // A projected centre can lie outside a curved or partly hidden mesh.
+        // Look along the same mesh for another exposed patch.
+        let found=false,tries=0;
+        outer: for(const m of meshes){
+          if(m.hidden || (!m.ids && m.part!==l.id)) continue;
+          for(let i=m.faces.length-1;i>=0 && tries<8;i-=Math.max(1,Math.floor(m.faces.length/17))){
+            if(!m.drawItems[i].visible || (m.ids && m.ids[i]!==l.id)) continue;
+            const a=m.faces[i][0]*2,b=m.faces[i][2]*2;
+            const x=(m.sp[a]+m.sp[b])/2,y=(m.sp[a+1]+m.sp[b+1])/2;
+            if(x<4||x>w-4||y<5||y>h-5) continue;
+            tries++;
+            if(pick(x,y)===l.id){l.x=x;l.y=y;found=true;break outer}
+          }
+        }
+        if(!found) continue;
+      }
+      l.caption=l.text;
+      l.span=ctx.measureText(l.caption).width+10;
+      // Keep callouts clear of the long horizontal axon.
+      const bottom=l.id==="soma" || l.id==="axon" || l.id==="nodes";
+      sides[Number(names.soma?bottom:l.x>w/2)].push(l);
+    }
+    for(let side=0;side<2;side++){
+      const list=sides[side];
+      if(names.soma){
+        list.sort((a,b)=>a.x-b.x);
+        let room=w, end=0;
+        for(const l of list) room-=l.span;
+        while(room<0){
+          const i=list.findLastIndex(l=>l.id!==active);
+          if(i<0) break;
+          room+=list[i].span;
+          list.splice(i,1);
+        }
+        for(const l of list){
+          l.left=Math.max(end,Math.min(end+room,l.x-l.span/2));
+          room-=l.left-end;
+          end=l.right=l.left+l.span;
+          l.cy=side?h-14:14;
+          l.shown=true;
+        }
+        continue;
+      }
+      list.sort((a,b)=>a.y-b.y);
+      let prev=-10;
+      for(let i=0;i<list.length;i++){
+        const l=list[i], span=l.span;
+        l.left=side?w-span:0;
+        l.right=l.left+span;
+        l.cy=Math.min(h-12-(list.length-i-1)*25,Math.max(prev+25,l.y));
+        if(l.x>l.left-15 && l.x<l.right+15)
+          l.cy=l.y<h/2?Math.max(prev+25,l.cy-52):Math.min(h-12-(list.length-i-1)*25,l.cy+52);
+        prev=l.cy;
+        l.shown=true;
+      }
+    }
+  }
+  model.draw=()=>{
+    draw();
+    if(!cam.labels) return;
+    const w=node.clientWidth,h=node.clientHeight;
+    ctx.save();
+    ctx.font=(w<420?"10.5":"12")+"px system-ui";
+    ctx.textBaseline="middle";
+    ctx.textAlign="left";
+    if(stale||width!==node.width||height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch||first!==meshes[0]){
+      width=node.width;height=node.height;yaw=cam.yaw;pitch=cam.pitch;first=meshes[0];stale=false;
+      layout(w,h);
+    }
+    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
+    for(const l of labels){
+      if(!l.shown) continue;
+      ctx.strokeStyle=l.id===active?ink:muted;
+      ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(l.x,l.y);
+      ctx.lineTo(Math.max(l.left+6,Math.min(l.x,l.right-6)),l.cy);
+      ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=l.id===active?ink:paper;
+      ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
+      ctx.fillStyle=l.id===active?paper:ink;
+      ctx.fillText(l.caption,l.left+5,l.cy);
+    }
+    ctx.restore();
+  };
+}
+function chipToggle(host, id, label, on){
+  host.insertAdjacentHTML("beforeend", `<button type="button" class="chip" id="${id}" aria-pressed="${on}">${label}</button>`);
+  return $("#" + id);
+}
+// Project the deep dive's basal view into a transparent arterial overlay.
+// Positive z is the patient's left. The basilar artery follows the brainstem.
+const arteries=[];
+function artery(id,d,width,side){
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d",d);
+  const len=path.getTotalLength(), xyz=new Float32Array(63);
+  for(let i=0;i<=20;i++){
+    const {x,y}=path.getPointAtLength(len*i/20);
+    const lateral=(x-280)*side;
+    xyz.set([(y-210)*.87,-74+Math.abs(lateral)*.46-Math.max(0,y-330)*.8,lateral*.56],3*i);
+  }
+  arteries.push({id,width,xyz,cp:new Float32Array(63),sp:new Float32Array(42)});
+}
+for(const [id,[d,width]] of Object.entries(SEG_L)){
+  artery(id+"L",d,width,1);artery(id+"R",d,width,-1);
+}
+artery("acom","M262 120 L298 120",3.5,1);
+artery("bas","M280 386 L280 262",7,1);
+function drawBlood(ctx,scene,t,scale){
+  ctx.save();
+  ctx.lineCap="round";
+  const flow=cbfNow(), S=STROKES[blood.stroke];
+  for(const a of arteries){
+    const p=a.sp,q=flowOf(a.id);
+    scene.xform(a.xyz,a.cp,p,21,false);
+    ctx.beginPath();
+    for(let i=0;i<42;i+=2) ctx.lineTo(p[i],p[i+1]);
+    ctx.lineWidth=Math.max(1.5,a.width*scale*clamp(Math.sqrt(flow/50),.45,1.5));
+    ctx.strokeStyle=S.isch.includes(a.id)?"#46284b":q?"#b32435":"#ad8181";
+    ctx.stroke();
+    if(q && flow>0){
+      const u=((t*q*flow/10000)%1+1)%1*20,i=Math.floor(u)*2;
+      ctx.fillStyle="#fff4d7";
+      ctx.beginPath();ctx.arc(lerp(p[i],p[i+2],u%1),lerp(p[i+1],p[i+3],u%1),2,0,TAU);ctx.fill();
+    }
+    if(S.clot?.[0]===a.id){
+      const k=Math.round(S.clot[1]*20)*2;
+      ctx.beginPath();ctx.arc(p[k],p[k+1],6,0,TAU);ctx.fillStyle="#24142c";ctx.fill();
+      ctx.strokeStyle="white";ctx.lineWidth=1.5;ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function createBrain(node){
+  const cam={yaw:-14,pitch:18};
+  const base=anatomyCanvas(node,cam,{c:[0,0,0],r:259});
+  const {scene,ctx,low,tube,oval}=base;
+  const colors={frontal:"#de9688",parietal:"#e7c184",temporal:"#92bb93",occipital:"#97a9d8"};
+  const n=low?16:22, rows=low?14:20;
+  const {sin,cos,PI,exp,abs}=Math;
+  const power=(x,p)=>Math.sign(x)*abs(x)**p;
+  const nodes=[], grooves=[];
+  function area(x,y){
+    if(x>145-.09*y) return "occipital";
+    if(y<10+.25*x && x>-137) return "temporal";
+    return x<.23*y-34?"frontal":"parietal";
+  }
+  // Sections normal to the anterior-posterior axis. The medial wall is
+  // flattened so the hemispheres meet across a narrow longitudinal fissure.
+  function hemisphere(side){
+    const faces=[], ids=[], positions=[], shade=[];
+    for(let i=0;i<=rows;i++){
+      const u=PI*(i/rows-.5), x=221*power(sin(u),.91);
+      const r=power(cos(u),.82);
+      for(let j=0;j<n;j++){
+        const a=TAU*j/n, sy=power(sin(a),.9), sz=power(cos(a),.8);
+        const y=52+141*r*sy;
+        const lateral=cos(a)>0;
+        const central=x-.23*y+34;
+        const sylvian=y-10-.25*x;
+        // Narrow sulci interrupt the broader folds. Their shapes are schematic.
+        const groove=sin(.077*x+1.6*sin(.047*y)+.55*cos(5*a))+
+          .75*sin(.086*y+.8*sin(.05*x)+.7*sin(6*a));
+        const fold=exp(-5*groove*groove);
+        const fissure=lateral?Math.max(exp(-(central*central)/100)*(y>0?1:0),
+          exp(-(sylvian*sylvian)/80)*(x>-145 && x<110?1:0)):0;
+        const depth=5*fold+9*fissure;
+        const bottom=Math.max(0,-sy);
+        const chin=bottom*(34*exp(-((x+159)**2)/3600)+23*exp(-((x-144)**2)/4200));
+        const yy=y+chin-depth*r*sy-14*bottom*exp(-((x+52)**2)/5200);
+        const section=sz<0?63*(1-Math.pow(-sz,.48)):63+sz*(80-depth);
+        const z=side*(3+r*section);
+        positions.push([x,yy,z]);
+        shade.push(1-.13*fold-.24*fissure);
+      }
+    }
+    for(let i=0;i<rows;i++) for(let j=0;j<n;j++){
+      const a=i*n+j,b=i*n+(j+1)%n;
+      faces.push([a,a+n,b+n,b]);
+      const p=positions[a],q=positions[b+n];
+      ids.push(area((p[0]+q[0])/2,(p[1]+q[1])/2));
+    }
+    const m=scene.mesh("hemisphere","cortex",positions.length,faces,{ids});
+    m.sign.fill(side);
+    m.ao=new Float32Array(faces.map(f=>f.reduce((sum,k)=>sum+shade[k],0)/4));
+    positions.forEach((v,i)=>m.hp.set(v,3*i));
+    m.palette=ids.map(id=>R3D.rgb(colors[id]));
+    // Trace sulci on the curved cortical mesh in longitudinal and angular
+    // coordinates. Embed each sample in its local quad so turns carry it
+    // with the hemisphere, including across the crown.
+    function trace(count,path,major=false){
+      const samples=[];
+      for(let k=0;k<=count;k++){
+        const [u,v]=path(k/count), a=u*rows, b=(v+1)*n;
+        const i=Math.floor(a), j=Math.floor(b)%n, l=(j+1)%n;
+        const t=a-i, q=b-Math.floor(b);
+        samples.push({a:n*i+j,b:n*i+l,t,q});
+      }
+      for(let i=1;i<samples.length;i++){
+        grooves.push({m,start:samples[i-1],end:samples[i],major,t:1,z:0});
+      }
+    }
+    trace(low?12:20,t=>[.42+.1*t+.009*sin(13*t),-.055+.34*t],true);
+    trace(low?12:20,t=>[.26+.43*t,-.15+.125*t+.008*sin(8*t)],true);
+    for(let i=0;i<11;i++){
+      const u=.13+.072*i;
+      trace(low?8:12,t=>[u+.04*t+.018*sin(9*t+i)+.011*sin(18*t+i),
+        -.04+.31*t+.025*sin(i*7)]);
+      trace(low?4:6,t=>[u+.045*t+.007*sin(t*7),.12+.043*cos(i)+.016*sin(t*5+i)]);
+    }
+    for(let j=0;j<3;j++) trace(low?12:18,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
+    for(let j=0;j<2;j++) trace(low?8:12,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
+    // Anchor each activity marker to an actual surface vertex.
+    for(const [region,x,y] of [["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
+      ["visual",181,38],["auditory",6,-22]]){
+      let best=Infinity,index=0;
+      positions.forEach(([px,py,pz],i)=>{
+        const d=(px-x)**2+(py-y)**2;
+        if(side*pz>68 && d<best){best=d;index=i}
+      });
+      nodes.push({m,index,region,left:side>0});
+    }
+  }
+  hemisphere(1);
+  hemisphere(-1);
+  for(const side of [1,-1]){
+    const m=oval("cerebellum",[118,-106,side*46],[77,48,55],"#bc87ac",9,14);
+    m.ao=new Float32Array(m.faces.map((_,i)=>Math.floor(i/(low?10:14))%2?.77:1));
+    let index=0;
+    for(let i=1;i<m.n;i++) if(side*m.hp[i*3+2]>side*m.hp[index*3+2]) index=i;
+    nodes.push({m,index,region:"cerebellum"});
+  }
+  const stem=tube("brainstem",[[28,-40,0],[36,-84,0],[35,-119,0],[44,-167,0],[50,-207,0]],
+    26,"#d1a477",4,t=>.63+.8*exp(-((t-.35)**2)/.022));
+  nodes.push({m:stem,index:Math.floor(stem.n*.67),region:"brainstem"});
+  const glow=document.createElement("canvas");
+  glow.width=glow.height=128;
+  const brush=glow.getContext("2d"), gradient=brush.createRadialGradient(64,64,0,64,64,64);
+  gradient.addColorStop(0,"#ffeb8c");
+  gradient.addColorStop(.24,"#ff592e");
+  gradient.addColorStop(.55,"#e32c12ad");
+  gradient.addColorStop(1,"#e32c1200");
+  brush.fillStyle=gradient;
+  brush.fillRect(0,0,128,128);
+  function interpolate(S,a,b,t,q,k){
+    return lerp(lerp(S[a*2+k],S[b*2+k],q),lerp(S[(a+n)*2+k],S[(b+n)*2+k],q),t);
+  }
+  function detail(surface,scale){
+    for(const point of nodes){
+      const {m,index}=point;
+      const hit=scene.topFace(m.sp[2*index],m.sp[2*index+1],true);
+      point.visible=hit && hit.m===m && abs(hit.z-m.cp[3*index+2])<40;
+    }
+  }
+  // Put each short segment just above its quad in the same depth sort as
+  // the cortex, so the far hemisphere cannot draw over the near one.
+  function lines(items){
+    for(const segment of grooves){
+      const f=segment.m.drawItems[segment.start.a];
+      if(!f.visible) continue;
+      segment.z=Math.max(f.z,segment.m.drawItems[segment.end.a].z)+12;
+      items.push(segment);
+    }
+  }
+  function line(surface,segment){
+    const {m,start,end,major}=segment;
+    const S=m.sp;
+    surface.beginPath();
+    surface.moveTo(interpolate(S,start.a,start.b,start.t,start.q,0),
+      interpolate(S,start.a,start.b,start.t,start.q,1));
+    surface.lineTo(interpolate(S,end.a,end.b,end.t,end.q,0),
+      interpolate(S,end.a,end.b,end.t,end.q,1));
+    surface.lineCap="round";
+    surface.strokeStyle=major?"#63363999":"#5f363747";
+    surface.lineWidth=major?3.5:2;
+    surface.stroke();
+  }
+  let t=0;
+  function step(dt,real,elapsed=t+dt){t=elapsed}
+  function draw(){
+    const scale=base.paint(detail,lines,line);
+    if(cam.vessels) drawBlood(ctx,scene,t,scale);
+    if(!cam.signals) return;
+    ctx.globalCompositeOperation="source-atop";
+    for(const {m,index,region,visible,left} of nodes){
+      if(!visible) continue;
+      const x=m.sp[2*index],y=m.sp[2*index+1];
+
+      const strength=activity(region,t,left);
+      const r=(28+strength*35)*scale;
+      if(affected(region,left)){
+        ctx.fillStyle="#48294d";ctx.globalAlpha=.78;
+        ctx.beginPath();ctx.arc(x,y,30*scale,0,TAU);ctx.fill();
+      }
+      ctx.globalAlpha=strength;
+      ctx.drawImage(glow,x-r,y-r,2*r,2*r);
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation="source-over";
+  }
+  return {node,cam,meshes:scene.meshes,low,step,draw,focusPart:base.focusPart,pick:base.pick,
+    faceCount:base.faces()};
+}
+function spikeIndex(){
+  const age=HH.S.t-HH.S.spikes.at(-1);
+  return age>=0 && age<500/HH_SLOW ? Math.floor(age*HH_SLOW*NODES_X.length/500) : -1;
+}
+function createNeuron(node){
+  const canvas = R3D.makeCanvas(node), {ctx} = canvas;
+  const cam = {yaw:0,pitch:0}, scene = R3D.scene(cam,p=>p,900);
+  const low = matchMedia("(max-width:700px)").matches;
+  const center = {c:[130,0,0],r:136};
+  const cell = R3D.rgb("#328f86"), sheath = R3D.rgb("#dcad80");
+  const gold = R3D.rgb("#e79b1e");
+  function tube(id,points,r,color=cell,rf){
+    const m = scene.tube(id,[0,0,0],points,r,color,1,low?6:8,{rf});
+    m.rings.forEach(({c,e,s},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j] = c[j]+r*s*e[j];
+    });
+    m.sign.fill(1);
+  }
+  function ball(id,x,y,z,r,color=cell){
+    // Nodes and terminal bulbs occupy only a few pixels.
+    const small=r<5;
+    const m = scene.sphere(id,[x,y,z],[r,r,r],low?4:small?5:8,low?6:small?8:12);
+    m.col = color;
+    m.dirs.forEach((v,i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j] = m.c[j]+v[j];
+    });
+    m.sign.fill(1);
+  }
+  for(const path of neu.svg.querySelectorAll('path[data-part="dendrites"]')){
+    const points = [], n = low?4:6;
+    for(let i=0;i<=n;i++){
+      const p = path.getPointAtLength(path.getTotalLength()*i/n);
+      points.push([p.x,95-p.y,(66-p.x)*.18]);
+    }
+    tube("dendrites",points,2);
+  }
+  ball("soma",66,0,0,17);
+  tube("axonHillock",[[77,0,0],[96,0,0]],8,cell,t=>1-.52*t);
+  // Only the gaps are exposed. A single long face can sort in front
+  // of a nearer myelin segment when the axon turns towards the viewer.
+  for(const [a,b] of [[96,104],[122,126],[144,148],[166,170],[188,192],[210,222]])
+    tube("axon",[[a,0,0],[b,0,0]],2.4);
+  for(let i=0;i<5;i++){
+    const x = 104+i*22;
+    tube("myelin",[0,2,5,13,16,18].map(dx=>[x+dx,0,0]),7,sheath,
+      t=>.55+.45*Math.sqrt(1-(2*t-1)**2));
+    ball("nodes",x+20,0,0,3.2,gold);
+  }
+  for(const [x,y,z] of [[250,25,10],[254,-3,-9],[250,-29,6]]){
+    tube("terminal",[[222,0,0],[x,y,z]],1.7);
+    ball("terminal",x,y,z,4.5);
+  }
+  const route = new Float32Array(NODES_X.flatMap(x=>[x,0,0]));
+  const camera = new Float32Array(route.length), screen = new Float32Array(2*NODES_X.length);
+  let selected = "", spike = -1, active = false;
+  function step(dt,real){
+    const s = HH.S;
+    spike = spikeIndex();
+    active = s.V > -50;
+  }
+  function focusPart(id){selected = id}
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const selection = R3D.rgb("#ab78d1");
+  const mint = R3D.rgb("#5ec4b8"), bronze = R3D.rgb("#b08767");
+  function material(m){
+    if(m.part===selected) return selection;
+    if(active && m.part==="soma") return gold;
+    if(!dark.matches) return m.col;
+    return m.col===cell ? mint : m.col===sheath ? bronze : m.col;
+  }
+  const layer = document.createElement("canvas"), surface = layer.getContext("2d");
+  let night, yaw, pitch, part, scale, lit, width, height;
+  function draw(){
+    const {w,h} = canvas;
+    if(night!==dark.matches || lit!==active || yaw!==cam.yaw || pitch!==cam.pitch || part!==selected ||
+       width!==w || height!==h || layer.width!==node.width || layer.height!==node.height){
+      night = dark.matches;
+      lit = active;
+      yaw = cam.yaw;
+      pitch = cam.pitch;
+      part = selected;
+      width = w;
+      height = h;
+      layer.width = node.width;
+      layer.height = node.height;
+      surface.setTransform(ctx.getTransform());
+      center.r = 136*Math.min(w,h)/Math.min(w,h*1.35);
+      scale = scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      scene.paint(surface,scene.faces(material,null,selected,null,surface),null,null,selected);
+      scene.xform(route,camera,screen,NODES_X.length,false);
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    if(spike>=0){
+      ctx.beginPath();
+      ctx.arc(screen[2*spike],screen[2*spike+1],6*scale,0,2*Math.PI);
+      ctx.fillStyle = "#ffb52e";
+      ctx.fill();
+      ctx.strokeStyle = "#834512";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+  }
+  function pick(x,y){return scene.topFace(x,y)?.part || ""}
+  return {node,cam,meshes:scene.meshes,pick,step,draw,focusPart,low,get spike(){return spike},
+    faceCount:scene.meshes.reduce((n,m)=>n+m.faces.length,0)};
+}
+function anatomyView(svg,micro){
+  const node=document.createElement("canvas");
+  node.id=micro?"neuron3d":"brain3d";
+  node.height=micro?240:490;
+  node.tabIndex=0;
+  node.setAttribute("role","img");
+  node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
+  svg.after(node);
+  const title=svg.dataset.exportName, description=svg.getAttribute("aria-label");
+  const model=micro?createNeuron(node):createBrain(node);
+  const {cam}=model, home={...cam};
+  const tools=document.createElement("div");
+  tools.className="fig-tools";
+  tools.setAttribute("role","group");
+  tools.setAttribute("aria-label",title+" view");
+  const flat=$("#anatomy [data-view]");
+  (micro?svg:flat).before(tools);
+  const two=chipToggle(tools,node.id+"Flat","2D",false);
+  const three=chipToggle(tools,node.id+"Depth","3D",true);
+  const cellLabels=micro?chipToggle(tools,"neuronLabels","Labels",true):null;
+  if(cellLabels) cellLabels.onclick=()=>{
+    const hidden=svg.classList.toggle("hide-labels");
+    cellLabels.setAttribute("aria-pressed",!hidden);
+    draw();
+  };
+  const spin=chipToggle(tools,node.id+"Spin","Spin",false);
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  function setSpin(on){
+    cam.spin=on;
+    hovering=false;
+    spin.setAttribute("aria-pressed",on);
+    if(on) O.untip(node);
+  }
+  spin.onclick=()=>setSpin(!cam.spin);
+  motion.addEventListener("change",()=>setSpin(false));
+  const cameras=document.createElement("div");
+  cameras.className="fig-tools";
+  tools.after(cameras);
+  const views=micro?[["Side",0,0],["End",-90,0]]:
+    [["Left",0,0],["Right",180,0],["Front",90,0],["Back",-90,0],["Above",0,85],["Below",90,-85]];
+  for(const [name,yaw,pitch] of views){
+    const button=chipToggle(cameras,node.id+name,name,false);
+    button.removeAttribute("aria-pressed");
+    button.onclick=()=>{
+      setSpin(false);
+      Object.assign(cam,{yaw,pitch});
+      draw();
+    };
+  }
+  const layers=$("#anatomy [data-tools]");
+  const vessel=micro?null:chipToggle(cameras,"brainVessels","Circle of Willis",false);
+  if(vessel) vessel.onclick=()=>{
+    cam.vessels=!cam.vessels;
+    vessel.setAttribute("aria-pressed",cam.vessels);
+    draw();
+  };
+  const hint=document.createElement("p");
+  hint.className="cap";
+  hint.textContent="Drag or use arrow keys to rotate. Press Enter to inspect the centre or Tab to browse parts with the arrow keys. "+
+    (micro?"The impulse follows the membrane trace in Signals. Travel time is illustrative.":
+    "Choose Below and Circle of Willis to see blood flow through a transparent overlay. Dark patches mark affected regions. Choose 2D for functional areas and the midline section.");
+  node.after(hint);
+  const ids=micro?["dendrites","soma","axonHillock","axon","myelin","nodes","terminal"]:
+    ["frontal","parietal","temporal","occipital","cerebellum","brainstem"];
+  const keys=document.createElement("div");
+  keys.className="part-keys";
+  keys.setAttribute("role","group");
+  keys.setAttribute("aria-label",title+" parts");
+  node.after(keys);
+  const names={};
+  for(const id of ids){
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.part=id;
+    b.textContent=names[id]=O.get("parts."+id+".name")||id;
+    keys.append(b);
+  }
+  O.bindParts(keys);
+  modelLabels(model,names);
+  let depth=false;
+  function draw(){
+    if(!depth) return;
+    cam.labels=!svg.classList.contains("hide-labels");
+    cam.signals=!svg.classList.contains("hide-act");
+    model.step(0,0,actT);
+    model.draw();
+  }
+  O.subscribe((s,p)=>{
+    const id=s.sel.anatomy;
+    if(id===p.sel.anatomy) return;
+    model.focusPart(id);
+    if(!micro && depth && id && !ids.includes(id) && svg.querySelector('[data-part="'+CSS.escape(id)+'"]')) show(false);
+    if(depth && O.visible(node)) draw();
+  });
+  // The shared keyboard handler rebuilds the tab order for every diagram
+  // whenever an organ figure changes. Park the inactive diagram's tab stop.
+  let tabStop;
+  function syncTabStop(){
+    if(depth){
+      const stop=svg.querySelector('[data-part][tabindex="0"]');
+      if(stop){ tabStop=stop; stop.setAttribute("tabindex","-1"); }
+    }else if(tabStop && svg.contains(tabStop)){
+      tabStop.setAttribute("tabindex","0");
+      tabStop=null;
+    }
+  }
+  new MutationObserver(syncTabStop).observe(svg,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
+
+  function show(on){
+    depth=on;
+    svg.inert=on;
+    syncTabStop();
+    two.setAttribute("aria-pressed",!on);
+    three.setAttribute("aria-pressed",on);
+    for(const fig of [svg,node]){
+      const active=(fig===node)===on;
+      fig.style.display=active?"block":"none";
+      if(active){
+        fig.dataset.exportName=title+(on?" in 3D":"");
+        fig.setAttribute("aria-label",on?title+" in 3D. "+hint.textContent:description);
+      }else{
+        fig.removeAttribute("aria-label");
+        delete fig.dataset.exportName;
+      }
+    }
+    hint.style.display=cameras.style.display=keys.style.display=spin.style.display=on?"":"none";
+    if(!micro){
+      flat.style.display=on?"none":"";
+      for(const i of [1,2]) layers.querySelectorAll("button")[i].style.display=on?"none":"";
+      $("#actLegend .only-mid-l").hidden=on||anat.view!=="mid";
+    }
+    if(on){ node.__fit(); draw(); }
+    else{
+      O.untip(node);
+      if(!micro) animateAnatomy(0);
+    }
+  }
+  two.onclick=()=>show(false);
+  three.onclick=()=>show(true);
+  function rotate(dx,dy){
+    cam.yaw+=dx;
+    cam.pitch=clamp(cam.pitch+dy,-85,85);
+    draw();
+  }
+  node.onkeydown=e=>{
+    const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];
+    if(d){e.preventDefault();setSpin(false);rotate(...d)}
+    if(e.key==="Escape") O.untip(node);
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      const id=model.pick(node.clientWidth/2,node.clientHeight/2);
+      if(id) O.select("anatomy",id);
+    }
+  };
+  let x,y;
+  node.onpointerdown=e=>{
+    setSpin(false);
+    O.untip(node);
+    x=e.clientX;y=e.clientY;
+    node.setPointerCapture(e.pointerId);
+  };
+  // Hold the view still while the reader inspects a structure.
+  let hovering=false;
+  node.onpointerleave=()=>{hovering=false; O.untip(node)};
+  node.onpointermove=e=>{
+    if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,-.45*e.movementY);
+    if(e.pointerType!=="mouse") return;
+    const id=model.pick(e.offsetX,e.offsetY);
+    const name=id && O.get("parts."+id+".name");
+    hovering=!!name;
+    if(name) O.tip(node,"<b>"+esc(name)+"</b>",e.clientX,e.clientY);
+    else O.untip(node);
+  };
+
+  node.onpointerup=e=>{
+    if(Math.hypot(e.clientX-x,e.clientY-y)<5){
+      const id=model.pick(e.offsetX,e.offsetY);
+      if(id) O.select("anatomy",id);
+    }
+  };
+  function reset(){
+    Object.assign(cam,home);
+    if(cellLabels && svg.classList.contains("hide-labels")) cellLabels.click();
+    if(!micro){
+      setView("out");
+      for(const b of layers.querySelectorAll('[aria-pressed="false"]')) b.click();
+      cam.vessels=false;
+      vessel.setAttribute("aria-pressed",false);
+    }
+    setSpin(!motion.matches && !O.reducedMotion);
+    show(true);
+  }
+  reset();
+  const visible=()=>O.visible(depth?node:svg);
+  return {reset,visible,get depth(){return depth},tick(dt,real){
+    if(!visible()) return;
+    if(!depth){ if(!micro) animateAnatomy(dt); return; }
+    if(cam.spin && !hovering && dt>0) cam.yaw+=16*real;
+    draw();
+  }};
+}
+const brainView=anatomyView(brainSvg,false);
+const neuronView=anatomyView(neu.svg,true);
+
 let roT = 0;
 O.onTick((dt, real) => {
   dt = Math.max(0, dt); real = Math.max(0, real);
@@ -5514,8 +6456,12 @@ O.onTick((dt, real) => {
   if (b.key !== stageKey){ stageKey = b.key; renderStage(); }
   HH.advance(dt * 1000 / HH_SLOW);
   EEG.advance(dt, b.key);
-  if (O.visible(brainSvg)) animateAnatomy(dt);
-  if (O.visible(neu.svg) || O.visible(syn.svg)) animateCloseups(dt);
+  activityStage=b.key;
+  corticalFlow=flowFactor();
+  actT+=dt;
+  brainView.tick(dt,real);
+  neuronView.tick(dt,real);
+  if (neuronView.visible() || O.visible(syn.svg)) animateCloseups(dt);
   if (O.visible($("#apTrace"))) drawAP();
   if (O.visible(race.svg)) animateRace(dt, real);
   if (O.visible($("#eeg"))) drawEEG();
@@ -5613,7 +6559,7 @@ O.alter({
     return out;
   },
   clear(id){ clearChange(id); },
-  reset(){ ALL_CHANGES.forEach(clearChange); },
+  reset(){ ALL_CHANGES.forEach(clearChange); brainView.reset(); neuronView.reset(); },
   sync(){ renderStroke(); procMessage(); renderStage(); },
   notes(sec){
     const out = [], night = proc.night && O.state().phase === "sleep", c100 = Math.round(cbfNow());

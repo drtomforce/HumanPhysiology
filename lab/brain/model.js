@@ -11,7 +11,7 @@ function createBrain(node){
     brainstem:["Brainstem","The brainstem connects the brain and spinal cord."]
   };
   const colors={frontal:"#de9688",parietal:"#e7c184",temporal:"#92bb93",occipital:"#97a9d8"};
-  const n=low?24:36, rows=low?22:34;
+  const n=low?16:22, rows=low?14:20;
   const {sin,cos,PI,exp,abs}=Math;
   const power=(x,p)=>Math.sign(x)*abs(x)**p;
   const nodes=[], grooves=[];
@@ -75,16 +75,16 @@ function createBrain(node){
         grooves.push({m,start:samples[i-1],end:samples[i],major,t:1,z:0});
       }
     }
-    trace(30,t=>[.42+.1*t+.009*sin(13*t),-.055+.34*t],true);
-    trace(30,t=>[.26+.43*t,-.15+.125*t+.008*sin(8*t)],true);
+    trace(low?12:20,t=>[.42+.1*t+.009*sin(13*t),-.055+.34*t],true);
+    trace(low?12:20,t=>[.26+.43*t,-.15+.125*t+.008*sin(8*t)],true);
     for(let i=0;i<11;i++){
       const u=.13+.072*i;
-      trace(23,t=>[u+.04*t+.018*sin(9*t+i)+.011*sin(18*t+i),
+      trace(low?8:12,t=>[u+.04*t+.018*sin(9*t+i)+.011*sin(18*t+i),
         -.04+.31*t+.025*sin(i*7)]);
-      trace(10,t=>[u+.045*t+.007*sin(t*7),.12+.043*cos(i)+.016*sin(t*5+i)]);
+      trace(low?4:6,t=>[u+.045*t+.007*sin(t*7),.12+.043*cos(i)+.016*sin(t*5+i)]);
     }
-    for(let j=0;j<3;j++) trace(36,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
-    for(let j=0;j<2;j++) trace(22,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
+    for(let j=0;j<3;j++) trace(low?12:18,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
+    for(let j=0;j<2;j++) trace(low?8:12,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
     // Anchor each activity marker to an actual surface vertex.
     for(const [region,x,y] of [["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
       ["visual",181,38],["auditory",6,-22]]){
@@ -99,8 +99,8 @@ function createBrain(node){
   hemisphere(1);
   hemisphere(-1);
   for(const side of [1,-1]){
-    const m=oval("cerebellum",[118,-106,side*46],[77,48,55],"#bc87ac",12,18);
-    m.ao=new Float32Array(m.faces.map((_,i)=>Math.floor(i/(low?12:18))%2?.77:1));
+    const m=oval("cerebellum",[118,-106,side*46],[77,48,55],"#bc87ac",9,14);
+    m.ao=new Float32Array(m.faces.map((_,i)=>Math.floor(i/(low?10:14))%2?.77:1));
     let index=0;
     for(let i=1;i<m.n;i++) if(side*m.hp[i*3+2]>side*m.hp[index*3+2]) index=i;
     nodes.push({m,index,region:"cerebellum"});

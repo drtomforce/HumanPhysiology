@@ -27,36 +27,60 @@ try{
     await click("[data-alt-scen-toggle]");
     await click('[data-alt-scen="cirrhosis"]');
     assert.equal(await page.evaluate(()=>__liver.P.fib),4);
-    await click("#liver3dDepth");
-    await click("#cutB");
+    assert.ok(await page.locator("#liver3d").isVisible());
+    assert.equal(await page.locator("#anatomy .fig-tools select").count(),0);
     assert.equal(await page.evaluate(()=>__liver.V.open),false);
+    await click("#cutB");
+    assert.equal(await page.evaluate(()=>__liver.V.open),true);
     await click("[data-alt-reset]");
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("gx-focus"));
     assert.equal(await page.evaluate(()=>__liver.P.fib),0);
-    assert.ok(await page.locator("#liverFig").isVisible());
+    assert.ok(await page.locator("#liver3d").isVisible());
     assert.equal(await panels.count(),view==="simple"?3:5);
     if(await page.locator("#gx-more-anatomy[hidden]").count()) await click("#anatomy .gx-more-btn");
-    for(const [name,setting,a,b] of [["liver","segB","rightLobe","leftLobe"],["lobule","zoneB","centralVein","portalTriad"]]){
+    for(const [name,setting,a] of [["liver","segB","rightLobe"],["lobule","zoneB","centralVein"]]){
       const svg=name+"Fig", canvas=name+"3d";
-      const picker=page.locator("#"+canvas+"Depth ~ select");
+      const selected=()=>page.evaluate(()=>OrganPage.state().sel.anatomy);
       const check=async(id,hidden)=>{
         assert.ok(await page.locator("#"+id).isVisible());
         assert.ok(await page.locator("#"+hidden).isHidden());
         assert.deepEqual(await page.evaluate(ids=>Exporter.figures().map(f=>f.id).filter(k=>ids.includes(k)),[id,hidden]),[id]);
       };
+      await check(canvas,svg);
+      const figure=page.locator("#"+canvas);
+      await figure.scrollIntoViewIfNeeded();
+      for(const angle of ["Left","Right","Above","Back","Front"]) await click("#"+canvas+angle);
+      await click("#"+canvas+"Spin");
+      assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),"true");
+      await click("#"+canvas+"Front");
+      assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),"false");
+      await click("#"+canvas+"Flat");
       await check(svg,canvas);
-      await picker.selectOption(a);
+      await page.locator("#"+svg+" [data-part="+a+"]").first().dispatchEvent("click");
       await click("#"+setting);
       const readings=await page.locator("#flowRO").innerText();
       await click("#"+canvas+"Depth");
       await check(canvas,svg);
-      assert.equal(await picker.inputValue(),a);
+      assert.equal(await selected(),a);
       await page.locator("#"+canvas).press("ArrowLeft");
       if(process.env.LIVER_SHOTS) await page.locator("#"+canvas).screenshot({path:"/tmp/"+canvas+width+".png"});
-      await picker.selectOption(b);
+      const hit=await figure.evaluate(node=>{
+        const r=node.getBoundingClientRect();
+        for(let y=.35;y<.8;y+=.08) for(let x=.35;x<.8;x+=.08){
+          const clientX=r.left+r.width*x,clientY=r.top+r.height*y;
+          node.dispatchEvent(new PointerEvent("pointermove",{pointerType:"mouse",clientX,clientY}));
+          const label=document.querySelector(".tip.on");
+          if(label) return {x:r.width*x,y:r.height*y,name:label.textContent};
+        }
+      });
+      assert.ok(hit?.name);
+      await figure.click({position:{x:hit.x,y:hit.y}});
+      const b=await selected();
+      assert.equal(await page.evaluate(id=>OrganPage.get("parts."+id+".name"),b),hit.name);
       await click("#"+setting);
       await click("#"+canvas+"Flat");
       await check(svg,canvas);
-      assert.equal(await picker.inputValue(),b);
+      assert.equal(await selected(),b);
       assert.equal(await page.locator("#flowRO").innerText(),readings);
     }
     assert.deepEqual(errors,[]);

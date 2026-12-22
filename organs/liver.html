@@ -5908,7 +5908,7 @@ function buildLiver(){
     });
   }
   /* flows */
-  const F = el("g", {}, lFig), sp = d => samplePath(lFig, d, 3);
+  const F = el("g", {class:"flow-dots"}, lFig), sp = d => samplePath(lFig, d, 3);
   lDyn = {
     pv: [flow(F, sp(smv + " " + pvTrunk.replace(/^M[\d. ]+/, "L342 352 ") ), C("--portal"), { n: 10, r: 3.2 }),
          flow(F, sp(spl + " " + pvTrunk.replace(/^M[\d. ]+/, "L342 352 ")), C("--portal"), { n: 10, r: 3.2 }),
@@ -5958,7 +5958,7 @@ function zoneColor(s){ return s > .66 ? C("--z1") : s > .36 ? C("--z2") : C("--z
 function buildLobule(){
   bFig.innerHTML = "";
   bFig.classList.toggle("hide-labels", !V.lobLabels);
-  const g = el("g", {}, bFig), F = el("g", {}, bFig), L = el("g", {}, bFig);
+  const g = el("g", {}, bFig), F = el("g", {class:"flow-dots"}, bFig), L = el("g", {}, bFig);
   const rnd = seeded(5), M = Sim.M, i0 = metIndex(M, O.state().hour), glyF = clamp(M.gly[i0] / 110);
   const fatN = clamp((P.fat - 3) / 35), nec = Sim.nec, fibN = P.fib / 4;
   /* the hexagon */
@@ -7064,18 +7064,42 @@ function anatomyView(svg, tools, micro){
   const two=chipToggle(tools,node.id+"Flat","2D",true);
   const three=chipToggle(tools,node.id+"Depth","3D",false);
   tools.prepend(two,three);
-  const cut=micro?null:chipToggle(tools,"cutB","Vessel cutaway",true);
-  const front=chipToggle(tools,node.id+"Front","Reset angle",false);
-  front.removeAttribute("aria-pressed");
+  const whole=micro?null:chipToggle(tools,"wholeB","Whole liver",true);
+  const cut=micro?null:chipToggle(tools,"cutB","Vessel cutaway",false);
+  const flow=chipToggle(tools,node.id+"Flow","Flow",true);
+  flow.onclick=()=>{
+    cam.signals=!cam.signals;
+    flow.setAttribute("aria-pressed",cam.signals);
+    layer();
+    draw();
+  };
+  const views=document.createElement("div");
+  views.className="fig-tools";
+  views.setAttribute("role","group");
+  views.setAttribute("aria-label",micro?"Lobule camera":"Liver camera");
+  tools.after(views);
+  for(const [name,yaw,pitch] of [["Front",home.yaw,home.pitch],["Left",-90,0],["Right",90,0],["Back",180,0],["Above",0,75]]){
+    const button=chipToggle(views,node.id+name,name,false);
+    button.removeAttribute("aria-pressed");
+    button.onclick=()=>{
+      setSpin(false);
+      Object.assign(cam,{yaw,pitch});
+      draw();
+    };
+  }
+  const spin=chipToggle(views,node.id+"Spin","Spin",false);
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  function setSpin(on){
+    cam.spin=on;
+    spin.setAttribute("aria-pressed",on);
+    if(on) O.untip(node);
+  }
+  spin.onclick=()=>setSpin(!cam.spin);
+  motion.addEventListener("change",()=>setSpin(false));
   const hint=document.createElement("p");
   hint.className="cap";
-  hint.textContent="Drag or use arrow keys to rotate. Select a structure to inspect it. Depth is schematic. Flow markers remain visible through tissue.";
+  hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Depth is schematic. Flow markers remain visible through tissue.";
   node.after(hint);
-  const picker=document.createElement("select");
-  picker.setAttribute("aria-label",micro?"Inspect lobule":"Inspect liver");
-  picker.style.maxWidth="100%";
-  tools.append(picker);
-  picker.onchange=()=>O.select("anatomy",picker.value);
   let ready=false, depth=false, dirty=true;
   function draw(){
     cam.labels=micro?V.lobLabels:V.labels;
@@ -7084,24 +7108,19 @@ function anatomyView(svg, tools, micro){
     model.draw();
   }
   function focus(id){
-    picker.value=[...picker.options].some(o=>o.value===id)?id:"";
     model.focusPart(id);
     draw();
   }
   function layer(){
+    svg.querySelector(".flow-dots").style.display=cam.signals?"":"none";
     if(!cut) return;
+    whole.setAttribute("aria-pressed",!V.open);
     cut.setAttribute("aria-pressed",V.open);
     $("#vesselTree").setAttribute("clip-path",V.open?"none":"url(#outsideLiver)");
     $("#veinLabel").style.display=svg.querySelector('[data-part="caudate"]').style.display=V.open?"":"none";
   }
   function refresh(){
     layer();
-    const names={};
-    for(const part of svg.querySelectorAll("[data-part]")){
-      const id=part.dataset.part;
-      names[id]=O.get("parts."+id+".name") || id;
-    }
-    picker.replaceChildren(new Option("Inspect…",""),...Object.entries(names).map(([id,name])=>new Option(name,id)));
     if(!ready) modelLabels(model,Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id])));
     ready=true;
     dirty=true;
@@ -7123,15 +7142,20 @@ function anatomyView(svg, tools, micro){
         delete fig.dataset.exportName;
       }
     }
-    hint.style.display=front.style.display=on?"":"none";
+    hint.style.display=views.style.display=on?"":"none";
+    if(!on){ setSpin(false); O.untip(node); }
     if(on) node.__fit();
     else if(ready) (micro?animateLobule:animateLiver)(0);
     draw();
   }
   two.onclick=()=>show(false);
   three.onclick=()=>show(true);
-  if(cut) cut.onclick=()=>{V.open=!V.open;layer();dirty=true;draw()};
-  front.onclick=()=>{Object.assign(cam,home);draw()};
+  if(cut) for(const button of [whole,cut]) button.onclick=()=>{
+    V.open=button===cut;
+    layer();
+    dirty=true;
+    draw();
+  };
   function rotate(dx,dy){
     cam.yaw+=dx;
     cam.pitch=clamp(cam.pitch+dy,-85,85);
@@ -7139,11 +7163,30 @@ function anatomyView(svg, tools, micro){
   }
   node.onkeydown=e=>{
     const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];
-    if(d){e.preventDefault();rotate(...d)}
+    if(d){e.preventDefault();setSpin(false);rotate(...d)}
+    if(e.key==="Escape") O.untip(node);
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      const id=model.pick(node.clientWidth/2,node.clientHeight/2);
+      if(id) O.select("anatomy",id);
+    }
   };
   let x,y;
-  node.onpointerdown=e=>{x=e.clientX;y=e.clientY;node.setPointerCapture(e.pointerId)};
-  node.onpointermove=e=>{if(node.hasPointerCapture(e.pointerId)) rotate(.45*e.movementX,-.45*e.movementY)};
+  node.onpointerdown=e=>{
+    setSpin(false);
+    O.untip(node);
+    x=e.clientX;y=e.clientY;
+    node.setPointerCapture(e.pointerId);
+  };
+  node.onpointerleave=()=>O.untip(node);
+  node.onpointermove=e=>{
+    if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,-.45*e.movementY);
+    if(e.pointerType!=="mouse" || cam.spin) return;
+    const id=model.pick(e.offsetX,e.offsetY);
+    const name=id && O.get("parts."+id+".name");
+    if(name) O.tip(node,"<b>"+esc(name)+"</b>",e.clientX,e.clientY);
+    else O.untip(node);
+  };
   node.onpointerup=e=>{
     if(Math.hypot(e.clientX-x,e.clientY-y)<5){
       const id=model.pick(e.offsetX,e.offsetY);
@@ -7152,14 +7195,17 @@ function anatomyView(svg, tools, micro){
   };
   new ResizeObserver(draw).observe(node);
   function reset(){
-    if(cut) V.open=true;
+    if(cut) V.open=false;
     Object.assign(cam,home);
-    show(false);
+    setSpin(false);
+    flow.setAttribute("aria-pressed",true);
+    show(true);
     if(ready) refresh();
   }
   reset();
-  return {draw,focus,refresh,reset,tick(dt){
+  return {draw,focus,refresh,reset,tick(dt,real){
     if(!O.visible(depth?node:svg)) return;
+    if(depth && cam.spin) cam.yaw+=16*real;
     (micro?animateLobule:animateLiver)(dt);
     draw();
   }};
@@ -7429,8 +7475,8 @@ let chartAcc = 0, roAcc = 0, clockAcc = 0, paraAcc = 0, hourAcc = 0;
 O.onTick((dt, real) => {
   const v = O.vitals();
   beatT += dt * v.hr / 60;
-  liverView.tick(dt);
-  lobuleView.tick(dt);
+  liverView.tick(dt,real);
+  lobuleView.tick(dt,real);
   if (O.visible(mFig)) animateMetab(dt);
   if (O.visible(dFig)) animateDetox(dt);
   if (O.visible(yFig)) animateBile(dt);

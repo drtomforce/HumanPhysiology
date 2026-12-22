@@ -6434,7 +6434,12 @@ function anatomyView(svg,micro){
     cellLabels.setAttribute("aria-pressed",!hidden);
     draw();
   };
-  const spin=chipToggle(tools,node.id+"Spin","Spin",false);
+  const cameras=document.createElement("div");
+  cameras.className="fig-tools";
+  cameras.setAttribute("role","group");
+  cameras.setAttribute("aria-label",micro?"Neuron camera":"Brain camera");
+  tools.after(cameras);
+  const spin=chipToggle(cameras,node.id+"Spin","Spin",false);
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   function setSpin(on){
     cam.spin=on;
@@ -6444,13 +6449,11 @@ function anatomyView(svg,micro){
   }
   spin.onclick=()=>setSpin(!cam.spin);
   motion.addEventListener("change",()=>setSpin(false));
-  const cameras=document.createElement("div");
-  cameras.className="fig-tools";
-  tools.after(cameras);
   const views=micro?[["Side",0,0],["End",-90,0]]:
-    [["Left",0,0],["Right",180,0],["Front",90,0],["Back",-90,0],["Above",0,85],["Below",90,-70]];
+    [["Front",90,0],["Left",0,0],["Right",180,0],["Back",-90,0],["Above",0,85],["Below",90,-70]];
   for(const [name,yaw,pitch] of views){
     const button=chipToggle(cameras,node.id+name,name,false);
+    spin.before(button);
     button.removeAttribute("aria-pressed");
     button.onclick=()=>{
       setSpin(false);

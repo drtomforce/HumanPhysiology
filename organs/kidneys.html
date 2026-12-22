@@ -7318,7 +7318,7 @@ function anatomyView(svg, tools, micro){
   views.setAttribute("role","group");
   views.setAttribute("aria-label",micro?"Nephron camera":"Kidney camera");
   tools.after(views);
-  for(const [name,yaw,pitch] of [["Front",home.yaw,home.pitch],["Left",-90,0],["Right",90,0],["Back",180,0],["Above",0,75]]){
+  for(const [name,yaw,pitch] of [["Front",home.yaw,home.pitch],["Left",-90,0],["Right",90,0],["Back",180,0],["Above",0,75],["Below",0,-75]]){
     const button=chipToggle(views,node.id+name,name,false);
     button.removeAttribute("aria-pressed");
     button.onclick=()=>{

@@ -9,6 +9,7 @@
      - the caption text and file names tell the views apart (cutaway, camera side);
      - the projection, cutaway and camera angle survive a settings file and a link;
      - a structure has the same name on both figures;
+     - the camera buttons are the same, in the same order, and each turns the model to the side it names;
      - dragging and the arrow keys turn every model the same way: right turns it right, down tips its top forward;
      - the signs of disease are drawn in both projections;
      - the page raises no errors. */
@@ -104,6 +105,21 @@ async function check(name){
     ok(near(await page.evaluate(async s => { await Exporter.applySettings(s); return V(); }, saved), saved.state.views), "a settings file brings back projection, cut and angle");
     await load(saved.link);
     ok(near(await page.evaluate(() => V()), saved.state.views), `so does a link (${new URL(saved.link).search})`);
+
+    /* camera buttons */
+    for (const view of Object.keys(home)){
+      const id = { lungs: "lungCanvas", heart: "corCanvas" }[view] || view + "3d";
+      const r = await page.evaluate(async ([id, view]) => {
+        await setViews(v => { v.dim = "3d"; });
+        const host = document.querySelector(`[role=group][aria-label="${view === "lungs" ? "Lung" : view[0].toUpperCase() + view.slice(1)} camera"]`);
+        const all = host ? [...host.querySelectorAll("button")] : [], names = all.map(b => b.textContent.trim());
+        const faces = all.slice(0, names.indexOf("Spin")).map(b => { b.click(); return Exporter.viewText(document.getElementById(id) && Exporter.figures().find(f => f.id === id)).split(", ").pop(); });
+        return { names: names.slice(0, names.indexOf("Spin") + 1), faces, still: !V()[view].spin };
+      }, [id, view]);
+      const cell = view === "neuron", want = cell ? "Side End Spin" : "Front Left Right Back Above Below Spin";
+      const sides = cell ? "from the side,end on" : "from the front,from the left,from the right,from the back,from above,from below";
+      ok(r.names.join(" ") === want && r.faces.join() === sides && r.still, `${view}: ${r.names.join(" ")} (${r.faces.join(", ")})`);
+    }
 
     /* dragging and the arrow keys */
     for (const view of Object.keys(home)){

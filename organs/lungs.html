@@ -1347,11 +1347,12 @@ canvas.trace{ display:block; width:100%; }
           <button type="button" class="chip" data-dimension="2" aria-controls="anatomyFig" aria-pressed="false">2D</button>
           <button type="button" class="chip" data-dimension="3" aria-controls="lungCanvas" aria-pressed="true">3D</button>
         </div>
-        <div class="fig-tools" id="lungViews">
+        <div class="fig-tools" id="lungViews" role="group" aria-label="Lung camera">
           <button type="button" class="chip" data-angle="0">Front</button>
           <button type="button" class="chip" data-angle="-90">Left</button>
           <button type="button" class="chip" data-angle="90">Right</button>
           <button type="button" class="chip" data-angle="180">Back</button>
+          <button type="button" class="chip" data-angle="0" data-pitch="68">Above</button>
           <button type="button" class="chip" data-angle="0" data-pitch="-68">Below</button>
           <button type="button" class="chip" data-layer="spin">Spin</button>
         </div>

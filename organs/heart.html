@@ -1487,7 +1487,7 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="fig-tools" data-tools></div>
-        <div class="fig-tools cor-views" id="corViews"><span>View</span></div>
+        <div class="fig-tools cor-views" id="corViews" role="group" aria-label="Heart camera"></div>
         <canvas id="corCanvas" data-export-name="Heart and coronary arteries, 3D" class="cor3d" height="560" tabindex="0" role="img" aria-label="A beating 3D heart with its coronary arteries and veins. Drag or use the arrow keys to turn it; the buttons below pick each vessel."></canvas>
         <div class="legend">
           <span><i class="ves st-solid" style="--c:var(--lad)"></i>Left anterior descending (LAD)</span>
@@ -6711,7 +6711,8 @@ const Cor3D = (() => {
     if (Math.hypot(...n) < 1e-6) return;
     const t = faceDir(v3.norm(n)); t.pitch = clamp(t.pitch, -55, 55); turnTo(t);
   }
-  const VIEWS = [["front", "Front", () => ({ yaw: -14, pitch: 6 })], ["left", "Left side", () => faceDir([1, -.1, -.15])], ["under", "Underside", () => { const t = faceDir(v3.norm([-.1, -.2, -1])); return { yaw: t.yaw, pitch: -48 }; }], ["right", "Right side", () => faceDir([-1, .05, .25])], ["back", "Back", () => faceDir([.15, .1, -1])]];
+  const VIEWS = [["front", "Front", () => ({ yaw: -14, pitch: 6 })], ["left", "Left", () => faceDir([1, -.1, -.15])], ["right", "Right", () => faceDir([-1, .05, .25])], ["back", "Back", () => faceDir([.15, .1, -1])],
+    ["above", "Above", () => ({ yaw: -14, pitch: 65 })], ["below", "Below", () => { const t = faceDir(v3.norm([-.1, -.2, -1])); return { yaw: t.yaw, pitch: -48 }; }]];
 
   /* ---------- state from the simulation ---------- */
   function partOf(v){ return v.part === "pl" ? owner("pl", dom) : v.part; }
@@ -7102,7 +7103,7 @@ const Cor3D = (() => {
       if (s.spin !== undefined){ cam.spin = s.spin; syncSpin(); }
     },
     reset(){ this.set(this.home); },
-    faces: [...VIEWS.map(([id, , f]) => { const t = f(); return [id === "under" ? "from below" : `from the ${id}`, t.yaw, t.pitch]; }), ["from above", 0, 80]]
+    faces: [...VIEWS.map(([id, , f]) => { const t = f(); return [id === "above" || id === "below" ? `from ${id}` : `from the ${id}`, t.yaw, t.pitch]; })]
   });
   return { get low(){return shape.low;}, get faceCount(){return shape.count;}, node, cam, step, draw, syncOccl, focusPart, toggleVeins: on => { cam.veins = on; } };
 })();

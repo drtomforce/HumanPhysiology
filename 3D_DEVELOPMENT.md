@@ -112,11 +112,11 @@ Each lab starts with a whole 3D organ showing its principal functions. Use the c
 
 The heart and lungs are live. The lungs use one simulation for the 2D and 3D views, with 3D selected by default. Check first-load visibility, switching and exports with `node tests/lung-views-check.mjs`.
 
-Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary models in `lab/kidneys/index.html` and `lab/brain/index.html` before promotion.
+Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups. Review the primary model in `lab/brain/index.html` before promotion.
 
 For owner review, compare each model with its deep dive using the healthy comparison and slow motion controls. Timings below are desktop and 4× slowdown in ms/frame. Review sustained drag separately.
 
-- Kidney. Check the intact kidney and section as pressure, vascular resistance, ADH and hydration change. Follow the same settings into the nephron and back. Whole kidney 1.33/6.97 with 2,314 faces. Nephron 1.27/9.81 with 1,484 faces. Linked settings passed.
+- Kidney and nephron live in `organs/kidneys.html`. Follow up on continuous rotation, which exceeded the rendering budget in cloud tests. Transport markers illustrate relative changes.
 - Brain. Inspect the lobes, cerebellum and brainstem. Check collateral flow from below after carotid occlusion. Compare regional activity and the stage-dependent EEG. HH voltage and spikes remain in the neuron close-up. Whole brain 1.18/6.94 with 3,042 faces. Neuron 0.95/3.78.
 - Eyes. Check the swinging torch and both pupils, then compare accommodation with age, corrective lenses, pressure and visual pathway lesions. The optical section uses a schematic reduced eye and illustrative blur. Paired eyes 1.34/8.08 with 864 faces. Both anatomical views face the patient. The field charts show the patient’s view with OS on the left and OD on the right.
 - Ear. Compare quiet room, conversation and busy street. Follow the exaggerated ossicular motion, compare peaks at 500 and 4,000 Hz and check eye movements during vestibular tests. Whole ear 1.35/7.73 with 2,261 faces. Membrane 1.03/3.60 with 560 faces.

@@ -118,7 +118,7 @@ For owner review, compare each model with its deep dive using the healthy compar
 
 - Kidney and nephron live in `organs/kidneys.html`. Follow up on continuous rotation, which exceeded the rendering budget in cloud tests. Transport markers illustrate relative changes.
 - Brain and neuron live in `organs/brain.html`. Run `node tests/brain-views-check.mjs` to check switching, selection, keyboard controls and export visibility.
-- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`. Run `node tests/organ3d-views-check.mjs`. The four pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all four, and the check compares the copies. In software rendering a full redraw takes one and a half to three times as long as the live brain's, so measure Spin on a real phone.
+- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`. Run `node tests/organ3d-views-check.mjs`. The four pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all four, and the check compares the copies. In software rendering the pancreas, ear and eye take up to twice as long per turning frame as the live brain on a desktop; the slits are the slowest at 4× slowdown. Measure Spin on a real phone.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 

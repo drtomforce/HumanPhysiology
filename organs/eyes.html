@@ -6098,12 +6098,14 @@ function buildEye(){
   lab(18, 44, "Cornea", kx - 40, cy - 60);
   lab(18, 66, "Aqueous", kx - 20, cy - 34);
   lab(18, 88, "Iris", kx + 20, cy - 34);
-  lab(18, 356, "Lens", lx - 4, cy + 30);
+  lab(18, 110, "Pupil", kx + 22, cy - 5);
+  lab(18, 290, "Zonules", kx + 43, cy + ky - 9);
+  A.lensLab = lab(18, 356, "Lens", lx - 4, cy + 30);
   lab(18, 334, "Ciliary body", kx + 40, cy + ky);
   lab(18, 378, "Conjunctiva", kx + 20, cy + ky + 28);
   lab(18, 312, "Schlemm’s canal", kx + 6, cy + ky - 6);
-  lab(cx - 20, 36, "Lateral rectus (temporal side)", cx + 40, cy - 150);
-  lab(cx - 20, 384, "Medial rectus (nasal side)", cx + 40, cy + 152);
+  lab(cx - 20, 36, "Lateral rectus", cx + 40, cy - 150);
+  lab(cx - 20, 384, "Medial rectus", cx + 40, cy + 152);
   lab(cx - 40, cy + 4, "Vitreous", undefined, undefined, "start");
   lab(cx + 60, cy - 100, "Retina", cx + 98, cy - 88);
   lab(cx + 30, cy - 122, "Choroid", cx + 60, cy - 120);
@@ -6112,11 +6114,13 @@ function buildEye(){
   lab(dx + 30, dy - 24, "Optic disc", dx - 4, dy - 6);
   lab(592, dy + 96, "Optic nerve", dx + 120, dy + 46, "end");
   lab(592, dy - 34, "Central retinal artery & vein", dx + 100, dy + 16, "end");
-  el("text", { x: 590, y: 22, class: "p-label sm", "text-anchor": "end" }, L).textContent = "Right eye from above";
+  el("text", { x: 590, y: 22, class: "p-label sm", "text-anchor": "end" }, L).textContent = "Right eye from above, nose side down";
   A.lidLab = label(L, kx - 112, cy - ky - 66, "Eyelids shut", undefined, undefined, "start");
   O.bindParts(eFig);
   renderEye();
 }
+/* the same lens on both figures */
+const lensColor = () => mixHex(C("--lensc"), "#aa9c80", P.cataract * .3), lensName = () => P.iol ? "Lens implant" : P.cataract ? "Lens (cataract)" : "Lens";
 let saccT = 0, saccTo = 0, saccNow = 0, aqT = 0;
 function renderEye(){
   const S = Sim.S, N = S, [cx, cy] = EC, o = S.O;
@@ -6129,6 +6133,8 @@ function renderEye(){
   setA(A.lens, "rx", f1(rx)); setA(A.lens, "ry", f1(ly));
   setA(A.opac, "rx", f1(rx * .7)); setA(A.opac, "ry", f1(ly * .8)); setA(A.opac, "opacity", P.iol ? "0" : f2(P.cataract * .22));
   setA(A.lens, "class", P.iol ? "lens iol" : "lens");
+  A.lens.style.fill = P.iol || !P.cataract ? "" : lensColor();
+  if (A.lensLab.textContent !== lensName()) A.lensLab.textContent = lensName();
   A.zon.forEach((n, i) => { const s = i % 2 ? 1 : -1; setA(n, "d", `M${kx + 40} ${cy + s * (ky - 2)} L${lx} ${cy + s * (ly - 2)}`); });
   /* light: brighter rays in more light; shut lids in sleep */
   const lv = clamp((Math.log10(Math.max(1e-3, S.L)) + 2) / 5.7);
@@ -6473,7 +6479,7 @@ function buildPath(){
   const lab = (x, y, s, a = "start") => { const t = el("text", { x, y, class: "p-label sm halo", "text-anchor": a }, Lb); t.textContent = s; };
   lab(EYE_L[0] - 34, EYE_L[1] - 34, "Left eye", "end"); lab(EYE_R[0] + 34, EYE_R[1] - 34, "Right eye");
   lab(160, 126, "Optic nerve", "end"); lab(304, 170, "Chiasm"); lab(292, 132, "SCN (body clock)");
-  lab(196, 214, "LGN", "end"); lab(364, 214, "LGN");
+  lab(226, 198, "Optic tract", "end"); lab(196, 214, "LGN", "end"); lab(364, 214, "LGN");
   lab(108, 300, "Meyer’s loop", "start"); lab(372, 330, "Optic radiation"); lab(280, 418, "Primary visual cortex (V1)", "middle");
   lab(280, 250, "Pretectum → Edinger–Westphal", "middle");
   lab(16, 20, "Seen from above", "start");
@@ -7069,30 +7075,37 @@ function scene(cam, localToWorld, DC = 7) {
 return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();
 // Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
-// markers are drawn over it, with the same projection.
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
 function anatomyCanvas(node,cam,center){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   const low=matchMedia("(max-width:700px)").matches;
   const highlight=R3D.rgb("#ebad35");
-  let yaw,pitch,width,height,scale,selected="",stale=true;
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
   const id=(m,i)=>m.ids?m.ids[i]:m.part;
   const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
   function paint(detail,prepare,drawLine){
-    const {w,h}=canvas;
-    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch){
-      stale=false;
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
       width=w; height=h;
       yaw=cam.yaw; pitch=cam.pitch;
-      layer.width=node.width; layer.height=node.height;
-      surface.setTransform(ctx.getTransform());
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
       scale=scene.begin(w,h,center);
       for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-      const items=scene.faces(material,null,selected,null,surface);
+      const items=scene.faces(material,null,selected,null,target);
       if(prepare) prepare(items);
-      scene.paint(surface,items,drawLine,null,selected);
-      if(detail) detail(surface,scale);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
     }
     ctx.clearRect(0,0,w,h);
     ctx.drawImage(layer,0,0,w,h);
@@ -7131,6 +7144,7 @@ function modelLabels(model,names){
   const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
   let yaw,pitch,width,height,first,active="",stale=true;
   model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
   model.focusPart=id=>{active=id;stale=true;focusPart(id)};
   model.pick=(x,y)=>{
     if(cam.labels) for(const l of labels)
@@ -7187,7 +7201,7 @@ function modelLabels(model,names){
       const list=sides[side];
       while(list.length>most){
         let last=-1;
-        list.forEach((l,i)=>{if(l.id!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
         list.splice(last,1);
       }
       list.sort((a,b)=>a.y-b.y);
@@ -7226,9 +7240,9 @@ function modelLabels(model,names){
       ctx.stroke();
       ctx.fillStyle=ctx.strokeStyle;
       ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=l.id===active?ink:paper;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?ink:paper;
       ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
-      ctx.fillStyle=l.id===active?paper:ink;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?paper:ink;
       ctx.fillText(l.text,l.left+5,l.cy);
     }
     ctx.restore();
@@ -7240,6 +7254,7 @@ function modelLabels(model,names){
      height, model       of the canvas; model(node) → {node, cam, meshes, draw, pick, focusPart}
      tools               the row that takes the 2D and 3D buttons
      names               {part: label on the model, or a function that returns it}, in order of importance
+     alias               {label: part} for labels that name one place on a part (its place comes from model.places())
      parts               every part the model can show (the keyboard list)
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
@@ -7260,7 +7275,7 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -7328,6 +7343,7 @@ function figure3D(o){
   }
   if(o.parts.length) O.bindParts(keys);
   const text=v=>typeof v==="function"?v():v;
+  model.alias=alias;
   modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
   function draw(){
     if(!depth) return;
@@ -7406,6 +7422,7 @@ function figure3D(o){
     draw();
   }
   const choose=part=>{
+    part=alias[part]||part;
     if(o.choose) part=o.choose(part);
     if(o.parts.includes(part)) O.select(sec,part);
   };
@@ -7430,7 +7447,7 @@ function figure3D(o){
     if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,.45*e.movementY);
     if(e.pointerType!=="mouse") return;
     /* hold the view still while the reader inspects a structure */
-    const part=model.pick(e.offsetX,e.offsetY);
+    const hit=model.pick(e.offsetX,e.offsetY), part=alias[hit]||hit;
     const text=o.tip ? o.tip(e.offsetX,e.offsetY,part) : part && O.get("parts."+part+".name");
     hovering=!!text;
     if(text) O.tip(node,"<b>"+esc(text)+"</b>",e.clientX,e.clientY);
@@ -7546,7 +7563,7 @@ function createEye(node){
       tube("trabecular",ring.map(([x,y,z])=>[x+8,y*.93,z*.93]),2,mixHex(C("--schl"),C("--cil"),.5),1);
       /* the lens: thicker when it accommodates, cloudy with a cataract, or a clear implant */
       const lens=oval("lens",[lx,0,0],[18+1.6*o.used,ly,ly],
-        P.iol?mixHex(C("--aq"),C("--acc"),.35):mixHex(C("--lensc"),"#aa9c80",P.cataract*.3),12,20);
+        P.iol?mixHex(C("--aq"),C("--acc"),.35):lensColor(),12,20);
       lowerHalf(lens);
     }
     /* the iris, from its root to the pupil's edge, with the dark pupil when the eye is whole */
@@ -7689,6 +7706,18 @@ function createEye(node){
   function places(){
     const kx=A.kx-300, at=(x,y,z)=>{ const p=project(x,y,z); return seen(p,8)?p:null; };
     const out={vitreous:above()?at(20,0,-40):null, aqueous:above()?at(kx-22,1,-14):null};
+    // each straight muscle where nothing hides it
+    const along=list=>{
+      for(const q of list.map(p=>project(...p))){
+        const f=scene.topFace(q[0],q[1],true);
+        if(f?.m.part==="rectus" && Math.abs(f.z-q[2])<20 && q[0]>4 && q[0]<node.clientWidth-4) return q;
+      }
+      return null;
+    };
+    out.lateral=along([[60,-2,-164],[120,-2,-148],[-30,-2,-148],[200,-2,-134]]);
+    out.medial=along([[60,-2,164],[120,-2,162],[-30,-2,148],[200,-2,150]]);
+    out.inferior=along([[70,-160,0],[20,-158,0],[140,-134,4],[-40,-145,0],[230,-95,10]]);
+    out.superior=eyeWhole?along([[70,160,0],[20,158,0],[140,134,4],[-40,145,0],[230,95,10]]):null;
     if(eyeWhole) out.cornea=Sim.S.sl?null:at(kx-26,34,-36);
     else out.pupil=above()?at(kx+16,1,0):null;
     return out;
@@ -7838,11 +7867,12 @@ function startEyes3D(){
   eye3d=figure3D({
     flat:eFig, id:"eye", name:"The eye in section", height:520, tools:$("#anatTools"), model:createEye,
     names:{
-      cornea:"Cornea", lens:()=>P.iol?"Lens implant":P.cataract?"Lens (cataract)":"Lens", retina:"Retina", iris:"Iris", opticnerve:"Optic nerve",
+      cornea:"Cornea", lens:lensName, retina:"Retina", iris:"Iris", opticnerve:"Optic nerve",
       fovea:"Fovea", pupil:"Pupil", disc:"Optic disc", lids:"Eyelids shut", aqueous:"Aqueous", vitreous:"Vitreous", sclera:"Sclera",
-      ciliary:"Ciliary body", rectus:"Rectus muscles", cra:"Central retinal artery & vein", choroid:"Choroid",
+      ciliary:"Ciliary body", lateral:"Lateral rectus", medial:"Medial rectus", inferior:"Inferior rectus", superior:"Superior rectus", cra:"Central retinal artery & vein", choroid:"Choroid",
       trabecular:"Schlemm’s canal", conjunctiva:"Conjunctiva", zonules:"Zonules"
     },
+    alias:{lateral:"rectus",medial:"rectus",inferior:"rectus",superior:"rectus"},
     parts:EYE_PARTS, has:part=>there(part,eyeWhole), reach:part=>["","whole"].find(cut=>there(part,!!cut)),
     modes:[{id:"",label:"Cut open",title:"cut open at the level of the pupil"},{id:"whole",label:"Whole eye",title:"the whole eye"}],
     mode:()=>eyeWhole?"whole":"", setMode:cut=>{ eyeWhole=cut==="whole"; },
@@ -7859,12 +7889,14 @@ function startEyes3D(){
     },
     parts:["retina","opticnerve","chiasm","tract","lgn","radiation","v1","scn","pretectal"], has:()=>true,
     animate:()=>{},
+    alias:{eyeL:"retina",eyeR:"retina",meyer:"radiation"},
     choose:part=>{
-      if(part.startsWith("lesion:")){ const k=part.slice(7); setLesion(P.lesion===k?"none":k); return ""; }
-      return {eyeL:"retina",eyeR:"retina",meyer:"radiation"}[part]||part;
+      if(!part.startsWith("lesion:")) return part;
+      const k=part.slice(7);
+      setLesion(P.lesion===k?"none":k);
+      return "";
     },
-    tip:(x,y,part)=>part.startsWith("lesion:")?"Lesion: "+O.levelText(LESION_TXT[part.slice(7)]):
-      part && O.get("parts."+({eyeL:"retina",eyeR:"retina",meyer:"radiation"}[part]||part)+".name"),
+    tip:(x,y,part)=>part.startsWith("lesion:")?"Lesion: "+O.levelText(LESION_TXT[part.slice(7)]):part && O.get("parts."+part+".name"),
     faces:[["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",180,85],["from below",0,-85]],
     about:"It opens on a view from the front, so the left eye is on the right. The upper optic radiation arches through the parietal lobe, and Meyer’s loop dips into the temporal lobe. Fibres past a lesion fade.",
     help:"Click a cross to place a lesion, or use the list beside the figure."

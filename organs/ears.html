@@ -1315,7 +1315,7 @@ html.rm *{ transition:none !important; animation:none !important; }
 .coch-bone{ fill:none; stroke:var(--cochc); stroke-width:10; stroke-linecap:round; }
 .coch-duct{ fill:none; stroke:var(--ductc); stroke-width:4; stroke-linecap:round; }
 .coch-wave{ fill:var(--snd); }
-.hydrops{ fill:none; stroke:var(--hydc); stroke-width:8; stroke-linecap:round; opacity:.6; }
+.hydrops{ fill:none; stroke:var(--hydc); stroke-width:8; stroke-linecap:round; stroke-opacity:.6; }
 .ci-rx{ fill:var(--ci); stroke:var(--ci-l); stroke-width:1.4; }
 .ci-lead{ fill:none; stroke:var(--ci-l); stroke-width:1.6; }
 .ci-array{ fill:none; stroke:var(--ci); stroke-width:3; stroke-linecap:round; }
@@ -6200,20 +6200,22 @@ function buildEar(){
   const lab = (x, y, s, ax, ay, a) => label(L, x, y, s, ax, ay, a);
   lab(10, 20, "Right ear, seen from the front", undefined, undefined, "start");
   lab(8, 330, "Pinna", 40, 250);
-  lab(112, 236, "Ear canal", 160, 192);
-  lab(186, 116, "Eardrum", 232, 136);
+  A.canalLab = lab(112, 236, "Ear canal", 160, 192);
+  A.drumLab = lab(186, 116, "Eardrum", 232, 136);
   lab(214, 82, "Malleus", 250, 110);
   lab(250, 30, "Incus", 270, 110);
-  lab(196, 262, "Middle ear (air)", 262, 214);
+  A.meLab = lab(196, 262, "Middle ear (air)", 262, 214);
   lab(330, 32, "Mastoid air cells", 316, 52);
   lab(342, 284, "Stapes", 312, 186);
   lab(196, 290, "Stapedius", 300, 212);
   lab(110, 104, "Tensor tympani", 280, 118);
-  lab(300, 362, "Eustachian tube (to the throat)", 360, 314, "start");
-  lab(424, 40, "Semicircular canals", 392, 62);
+  lab(300, 362, "Eustachian tube", 360, 314, "start"); lab(436, 362, "→ throat", undefined, undefined, "start");
+  A.canalsLab = lab(424, 40, "Semicircular canals", 392, 62);
   lab(470, 140, "Vestibule", 378, 162);
-  lab(470, 300, "Cochlea", 440, 272);
+  A.cochLab = lab(470, 300, "Cochlea", 440, 272);
   lab(346, 248, "Round window", 340, 230, "start");
+  A.ovalLab = lab(350, 118, "Oval window", 329, 152, "start");
+  lab(484, 334, "Temporal bone", undefined, undefined, "start");
   lab(500, 186, "Cochlear nerve", 474, 222, "start");
   lab(500, 168, "Vestibular nerve", 470, 194, "start");
   lab(594, 222, "→ brainstem", undefined, undefined, "end");
@@ -6222,8 +6224,15 @@ function buildEar(){
   O.bindParts(eFig);
   renderEar();
 }
+/* the names that say what is wrong, the same on both figures */
+const EAR_SIGNS = {
+  drum: () => P.me === "perf" ? "Eardrum (hole)" : "Eardrum", canal: () => P.me === "wax" ? "Ear canal (wax plug)" : "Ear canal",
+  middleear: () => P.me === "effusion" ? "Middle ear (fluid)" : "Middle ear (air)", oval: () => P.me === "otoscl" ? "Oval window (new bone)" : "Oval window",
+  cochlea: () => P.menieres ? "Cochlea (swollen duct)" : "Cochlea", canals: () => P.bppv ? "Semicircular canals (crystals)" : "Semicircular canals"
+};
 function renderEar(){
   const S = Sim.S;
+  for (const [n, part] of [[A.drumLab, "drum"], [A.canalLab, "canal"], [A.meLab, "middleear"], [A.ovalLab, "oval"], [A.cochLab, "cochlea"], [A.canalsLab, "canals"]]) if (n.textContent !== EAR_SIGNS[part]()) n.textContent = EAR_SIGNS[part]();
   /* the eardrum: drawn in by negative pressure behind it, bulging out with fluid or positive pressure */
   const bow = A.bow = P.me === "effusion" ? -8 : clamp(-P.mep / 25, -8, 14);
   setA(A.drum, "d", `M228 130 Q${f1(238 + bow)} 168 240 206`);
@@ -7146,30 +7155,37 @@ function scene(cam, localToWorld, DC = 7) {
 return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();
 // Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
-// markers are drawn over it, with the same projection.
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
 function anatomyCanvas(node,cam,center){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   const low=matchMedia("(max-width:700px)").matches;
   const highlight=R3D.rgb("#ebad35");
-  let yaw,pitch,width,height,scale,selected="",stale=true;
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
   const id=(m,i)=>m.ids?m.ids[i]:m.part;
   const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
   function paint(detail,prepare,drawLine){
-    const {w,h}=canvas;
-    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch){
-      stale=false;
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
       width=w; height=h;
       yaw=cam.yaw; pitch=cam.pitch;
-      layer.width=node.width; layer.height=node.height;
-      surface.setTransform(ctx.getTransform());
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
       scale=scene.begin(w,h,center);
       for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-      const items=scene.faces(material,null,selected,null,surface);
+      const items=scene.faces(material,null,selected,null,target);
       if(prepare) prepare(items);
-      scene.paint(surface,items,drawLine,null,selected);
-      if(detail) detail(surface,scale);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
     }
     ctx.clearRect(0,0,w,h);
     ctx.drawImage(layer,0,0,w,h);
@@ -7208,6 +7224,7 @@ function modelLabels(model,names){
   const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
   let yaw,pitch,width,height,first,active="",stale=true;
   model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
   model.focusPart=id=>{active=id;stale=true;focusPart(id)};
   model.pick=(x,y)=>{
     if(cam.labels) for(const l of labels)
@@ -7264,7 +7281,7 @@ function modelLabels(model,names){
       const list=sides[side];
       while(list.length>most){
         let last=-1;
-        list.forEach((l,i)=>{if(l.id!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
         list.splice(last,1);
       }
       list.sort((a,b)=>a.y-b.y);
@@ -7303,9 +7320,9 @@ function modelLabels(model,names){
       ctx.stroke();
       ctx.fillStyle=ctx.strokeStyle;
       ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=l.id===active?ink:paper;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?ink:paper;
       ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
-      ctx.fillStyle=l.id===active?paper:ink;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?paper:ink;
       ctx.fillText(l.text,l.left+5,l.cy);
     }
     ctx.restore();
@@ -7317,6 +7334,7 @@ function modelLabels(model,names){
      height, model       of the canvas; model(node) → {node, cam, meshes, draw, pick, focusPart}
      tools               the row that takes the 2D and 3D buttons
      names               {part: label on the model, or a function that returns it}, in order of importance
+     alias               {label: part} for labels that name one place on a part (its place comes from model.places())
      parts               every part the model can show (the keyboard list)
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
@@ -7337,7 +7355,7 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -7405,6 +7423,7 @@ function figure3D(o){
   }
   if(o.parts.length) O.bindParts(keys);
   const text=v=>typeof v==="function"?v():v;
+  model.alias=alias;
   modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
   function draw(){
     if(!depth) return;
@@ -7483,6 +7502,7 @@ function figure3D(o){
     draw();
   }
   const choose=part=>{
+    part=alias[part]||part;
     if(o.choose) part=o.choose(part);
     if(o.parts.includes(part)) O.select(sec,part);
   };
@@ -7507,7 +7527,7 @@ function figure3D(o){
     if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,.45*e.movementY);
     if(e.pointerType!=="mouse") return;
     /* hold the view still while the reader inspects a structure */
-    const part=model.pick(e.offsetX,e.offsetY);
+    const hit=model.pick(e.offsetX,e.offsetY), part=alias[hit]||hit;
     const text=o.tip ? o.tip(e.offsetX,e.offsetY,part) : part && O.get("parts."+part+".name");
     hovering=!!text;
     if(text) O.tip(node,"<b>"+esc(text)+"</b>",e.clientX,e.clientY);
@@ -7726,7 +7746,34 @@ function createEar(node){
     ctx.lineWidth=.8;
     ctx.stroke();
   }
-  function prepare(){
+  // The temporal bone as an outline behind the ear, seen through from the back.
+  const edge=eFig.querySelector("[data-part=temporal]"), bone=Array.from({length:40},(_,i)=>{
+    const {x,y}=edge.getPointAtLength(edge.getTotalLength()*i/40);
+    return [-65+(x-236)*1.17,15-(y-171)*1.02,-78];
+  });
+  const src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
+  let outline=[];
+  function project(p){
+    src.set(p);
+    scene.xform(src,tmp,pos,1,false);
+    return [pos[0],pos[1],tmp[2]];
+  }
+  function backdrop(c){
+    outline=bone.map(project);
+    c.save();
+    c.globalCompositeOperation="destination-over";
+    c.beginPath();
+    for(const [x,y] of outline) c.lineTo(x,y);
+    c.closePath();
+    c.globalAlpha=.55;
+    c.fillStyle=selected==="temporal"?"#efb438":C("--bonec");
+    c.fill();
+    c.strokeStyle=C("--bone-l");
+    c.stroke();
+    c.restore();
+  }
+  function prepare(c){
+    backdrop(c);
     // The ossicles move only a few model units. Check whether they are in
     // view against the static anatomy whenever the view or projection changes.
     bones.begin(node.clientWidth,node.clientHeight,center);
@@ -7769,9 +7816,31 @@ function createEar(node){
   }
   const pick=(x,y)=>{
     const bone=bones.topFace(x,y,true);
-    return bone?bone.m.part:base.pick(x,y);
+    if(bone) return bone.m.part;
+    const part=base.pick(x,y);
+    if(part) return part;
+    let on=false;
+    for(let i=0,j=outline.length-1;i<outline.length;j=i++){
+      const [xa,ya]=outline[i], [xb,yb]=outline[j];
+      if((ya>y)!==(yb>y) && x<(xb-xa)*(y-ya)/(yb-ya)+xa) on=!on;
+    }
+    return on?"temporal":"";
   };
-  return {node,cam,rebuild,draw,pick,focusPart,get meshes(){return scene.meshes.concat(bones.meshes)}};
+  function places(){
+    const w=node.clientWidth, h=node.clientHeight;
+    const shown=(list,part)=>{   // the first of these places that nothing hides
+      for(const p of list){
+        const q=project(p), front=scene.topFace(q[0],q[1],true);
+        if(q[0]>4 && q[0]<w-4 && q[1]>5 && q[1]<h-5 && (part?front?.m.part===part && front.z<q[2]+20:!front)) return q;
+      }
+      return null;
+    };
+    return {
+      cochNerve:shown(auditory.pts.slice().reverse(),"nerve"), vestNerve:shown(balance.pts.slice(Math.floor(balance.pts.length*.35)),"nerve"),
+      temporal:shown([[-125,-125,-78],[225,-150,-78],[150,-155,-78],[270,100,-78]])
+    };
+  }
+  return {node,cam,rebuild,draw,places,pick,focusPart,get meshes(){return scene.meshes.concat(bones.meshes)}};
 }
 /* the membrane as a ribbon: height is its displacement now, on the scale of the 2D envelope */
 function createMembrane(node){
@@ -7860,24 +7929,23 @@ function createMembrane(node){
   };
   return {node,cam,rebuild,draw,place,meshes:scene.meshes,pick:()=>"",focusPart(){}};
 }
-const EAR_PARTS=["pinna","canal","drum","malleus","incus","stapes","tensor","stapedius","middleear","mastoid","eustachian","oval","round","vestibule","canals","cochlea","nerve","implant"];
+const EAR_PARTS=["pinna","canal","drum","malleus","incus","stapes","tensor","stapedius","middleear","mastoid","eustachian","oval","round","vestibule","canals","cochlea","nerve","temporal","implant"];
 let ear3d=null, wave3d=null, earKey="";
 function startEars3D(){
   ear3d=figure3D({
     flat:eFig, id:"ear", name:"The ear in section", height:520, tools:$("#anatTools"), model:createEar,
     names:{
-      drum:()=>P.me==="perf"?"Eardrum (hole)":"Eardrum", cochlea:()=>P.menieres?"Cochlea (swollen duct)":"Cochlea",
-      canals:()=>P.bppv?"Semicircular canals (crystals)":"Semicircular canals", canal:()=>P.me==="wax"?"Ear canal (wax plug)":"Ear canal",
-      implant:"Cochlear implant", nerve:"Cochlear and vestibular nerves", middleear:()=>P.me==="effusion"?"Middle ear (fluid)":"Middle ear (air)",
+      drum:EAR_SIGNS.drum, cochlea:EAR_SIGNS.cochlea, canals:EAR_SIGNS.canals, canal:EAR_SIGNS.canal,
+      implant:"Cochlear implant", middleear:EAR_SIGNS.middleear, cochNerve:"Cochlear nerve", vestNerve:"Vestibular nerve",
       malleus:"Malleus", incus:"Incus", stapes:"Stapes", eustachian:"Eustachian tube", pinna:"Pinna", vestibule:"Vestibule",
-      round:"Round window", oval:()=>P.me==="otoscl"?"Oval window (new bone)":"Oval window", stapedius:()=>A.reflex?"Stapedius (reflex)":"Stapedius", tensor:"Tensor tympani", mastoid:"Mastoid air cells"
+      round:"Round window", oval:EAR_SIGNS.oval, stapedius:()=>A.reflex?"Stapedius (reflex)":"Stapedius", tensor:"Tensor tympani", mastoid:"Mastoid air cells", temporal:"Temporal bone"
     },
+    alias:{cochNerve:"nerve",vestNerve:"nerve"},
     parts:EAR_PARTS, has:part=>EAR_PARTS.includes(part) && (part!=="implant" || P.implant),
     modes:[{id:"",label:"Whole ear",title:"the whole ear"},{id:"middle",label:"Middle ear",title:"the middle ear, close up"},{id:"inner",label:"Inner ear",title:"the inner ear, close up"}],
     mode:()=>earZoom, setMode:zoom=>{ earZoom=zoom; },
     animate:animateEar,
-    about:"The temporal bone is left out, so that the canal, the eardrum, the three ossicles with their muscles, the semicircular canals and the cochlea can be seen from every side.",
-    help:"The temporal bone is on the 2D figure."
+    about:"The temporal bone is only an outline behind the ear, so that the canal, the eardrum, the three ossicles with their muscles, the semicircular canals and the cochlea can be seen from every side.",
   });
   wave3d=figure3D({
     flat:$("#waveChart"), id:"wave", name:"Travelling wave", height:360, model:createMembrane,

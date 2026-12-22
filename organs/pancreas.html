@@ -5906,7 +5906,7 @@ function buildPanc(){
   const tint = P.panc ? mix(C("--panc"), C("--inflam"), .45) : mass < .6 ? mix(C("--panc"), C("--fibro"), clamp((.6 - mass) / .6) * .8) : C("--panc");
   if (P.panc) el("path", { d: PANC_D, fill: tint, stroke: tint, "stroke-width": 14, "stroke-linejoin": "round", "data-part": "body" }, g);   /* swollen */
   const rg = el("g", { "clip-path": "url(#pcClip)" }, g);
-  [["head", "M0 0 H232 V302 H0 Z"], ["uncinate", "M150 302 H262 V430 H150 Z"], ["neck", "M232 0 H284 V302 H232 Z"], ["body", "M284 0 H446 V430 H284 Z"], ["tail", "M446 0 H600 V430 H446 Z"]]
+  [["head", "M0 0 H232 V302 H0 Z"], ["uncinate", "M0 302 H262 V430 H0 Z"], ["neck", "M232 0 H284 V302 H232 Z"], ["body", "M284 0 H446 V430 H284 Z"], ["tail", "M446 0 H600 V430 H446 Z"]]
     .forEach(([id, d]) => el("path", { d, fill: tint, "data-part": id }, rg));
   /* lobules: the gland's bumpy texture */
   const rnd = seeded(7);
@@ -5971,12 +5971,12 @@ function buildPanc(){
   label(L, 46, 400, "Duodenum", 88, 330, "start");
   label(L, 256, 84, "From the stomach", 236, 96, "start", "p-label sm halo");
   label(L, 22, 264, "Sphincter", 104, 292, "start", "p-label sm halo"); label(L, 22, 277, "of Oddi", undefined, undefined, "start", "p-label sm halo");
-  label(L, 22, 200, "Minor papilla", 108, 216, "start", "p-label sm halo");
+  label(L, 22, 200, "Accessory duct", 122, 217, "start", "p-label sm halo");
   label(L, 160, 18, "Common bile duct", 152, 40, "start");
-  label(L, 246, 54, "Portal vein (to the liver)", 244, 70, "start");
+  label(L, 246, 54, "Portal vein", 244, 70, "start");
   label(L, 270, 420, "Superior mesenteric vein", 262, 400, "start", "p-label sm halo");
   label(L, 420, 260, "Main pancreatic duct", 400, 186, "start");
-  label(L, 470, 236, "Splenic vein (behind)", 470, 180, "start", "p-label sm halo");
+  label(L, 470, 236, "Splenic vein", 470, 180, "start", "p-label sm halo");
   label(L, 330, 76, "Splenic artery", 380, 146, "start");
   label(L, 596, 214, "Spleen", undefined, undefined, "end", "p-label sm halo");
   label(L, 548, 60, "Islets", 520, 146, "end", "p-label sm halo");
@@ -6938,30 +6938,37 @@ function scene(cam, localToWorld, DC = 7) {
 return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();
 // Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
-// markers are drawn over it, with the same projection.
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
 function anatomyCanvas(node,cam,center){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   const low=matchMedia("(max-width:700px)").matches;
   const highlight=R3D.rgb("#ebad35");
-  let yaw,pitch,width,height,scale,selected="",stale=true;
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
   const id=(m,i)=>m.ids?m.ids[i]:m.part;
   const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
   function paint(detail,prepare,drawLine){
-    const {w,h}=canvas;
-    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch){
-      stale=false;
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
       width=w; height=h;
       yaw=cam.yaw; pitch=cam.pitch;
-      layer.width=node.width; layer.height=node.height;
-      surface.setTransform(ctx.getTransform());
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
       scale=scene.begin(w,h,center);
       for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-      const items=scene.faces(material,null,selected,null,surface);
+      const items=scene.faces(material,null,selected,null,target);
       if(prepare) prepare(items);
-      scene.paint(surface,items,drawLine,null,selected);
-      if(detail) detail(surface,scale);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
     }
     ctx.clearRect(0,0,w,h);
     ctx.drawImage(layer,0,0,w,h);
@@ -7000,6 +7007,7 @@ function modelLabels(model,names){
   const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
   let yaw,pitch,width,height,first,active="",stale=true;
   model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
   model.focusPart=id=>{active=id;stale=true;focusPart(id)};
   model.pick=(x,y)=>{
     if(cam.labels) for(const l of labels)
@@ -7056,7 +7064,7 @@ function modelLabels(model,names){
       const list=sides[side];
       while(list.length>most){
         let last=-1;
-        list.forEach((l,i)=>{if(l.id!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
         list.splice(last,1);
       }
       list.sort((a,b)=>a.y-b.y);
@@ -7095,9 +7103,9 @@ function modelLabels(model,names){
       ctx.stroke();
       ctx.fillStyle=ctx.strokeStyle;
       ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=l.id===active?ink:paper;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?ink:paper;
       ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
-      ctx.fillStyle=l.id===active?paper:ink;
+      ctx.fillStyle=(alias[l.id]||l.id)===active?paper:ink;
       ctx.fillText(l.text,l.left+5,l.cy);
     }
     ctx.restore();
@@ -7109,6 +7117,7 @@ function modelLabels(model,names){
      height, model       of the canvas; model(node) → {node, cam, meshes, draw, pick, focusPart}
      tools               the row that takes the 2D and 3D buttons
      names               {part: label on the model, or a function that returns it}, in order of importance
+     alias               {label: part} for labels that name one place on a part (its place comes from model.places())
      parts               every part the model can show (the keyboard list)
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
@@ -7129,7 +7138,7 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -7197,6 +7206,7 @@ function figure3D(o){
   }
   if(o.parts.length) O.bindParts(keys);
   const text=v=>typeof v==="function"?v():v;
+  model.alias=alias;
   modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
   function draw(){
     if(!depth) return;
@@ -7275,6 +7285,7 @@ function figure3D(o){
     draw();
   }
   const choose=part=>{
+    part=alias[part]||part;
     if(o.choose) part=o.choose(part);
     if(o.parts.includes(part)) O.select(sec,part);
   };
@@ -7299,7 +7310,7 @@ function figure3D(o){
     if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,.45*e.movementY);
     if(e.pointerType!=="mouse") return;
     /* hold the view still while the reader inspects a structure */
-    const part=model.pick(e.offsetX,e.offsetY);
+    const hit=model.pick(e.offsetX,e.offsetY), part=alias[hit]||hit;
     const text=o.tip ? o.tip(e.offsetX,e.offsetY,part) : part && O.get("parts."+part+".name");
     hovering=!!text;
     if(text) O.tip(node,"<b>"+esc(text)+"</b>",e.clientX,e.clientY);

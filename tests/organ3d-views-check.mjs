@@ -12,12 +12,15 @@ const PAGES={
   pancreas:{sections:["anatomy","beta","glucose","juice"],panels:[[3,3,2,3],[5,5,4,6]],state:"__pancreas.P",
     figures:{pancreas:{flat:"pancFig",change:["cf","panc","t1d"]}}},
   spleen:{sections:["anatomy","slits","recirc","gc"],panels:[[3,3,3,3],[3,5,5,5]],state:"__spleen.P",
-    figures:{spleen:{flat:"anatFig",reach:["sinus","pulp"],views:"viewSeg",change:["hypersplenism","splenectomy","sickle"]},slits:{flat:"slitFig",change:["splenectomy"]}}},
+    figures:{spleen:{flat:"anatFig",cuts:["","section","pulp"],reach:["sinus","pulp"],views:"viewSeg",change:["hypersplenism","splenectomy","sickle"]},slits:{flat:"slitFig",change:["splenectomy"]}}},
   ears:{sections:["anatomy","hearing","test","balance"],panels:[[3,2,3,3],[6,4,3,5]],state:"__ears.P",
-    figures:{ear:{flat:"earFig",change:["glue","otoscl","menieres","bppv","implant"]},wave:{flat:"waveChart",change:["presby"]}}},
+    figures:{ear:{flat:"earFig",cuts:["","middle","inner"],change:["glue","otoscl","menieres","bppv","implant"]},wave:{flat:"waveChart",change:["presby"]}}},
   eyes:{sections:["anatomy","focus","light","pathways"],panels:[[3,2,2,3],[6,5,6,5]],state:"__eyes.P",
-    figures:{eye:{flat:"eyeFig",change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}}
+    figures:{eye:{flat:"eyeFig",cuts:["","whole"],change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}}
 };
+/* what only one projection says: hints and captions in 2D, and two muscles that a picture from above can't show */
+const ONLY2D=/^(→.*|Seen from above|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
+const ONLY3D=/^(Sphincter of Oddi|(Inferior|Superior) rectus)$/;
 const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
 const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
 
@@ -123,6 +126,39 @@ async function check(name,view,width){
   await page.close();
   console.log(name,view,width,"passed");
 }
+/* the same names on both figures, from every side, and no sign of disease in a healthy organ */
+async function names(name){
+  const page=await browser.newPage({viewport:{width:1240,height:900},reducedMotion:"reduce"});
+  await page.addInitScript(()=>{
+    localStorage.setItem("hp.guide",JSON.stringify({seen:true,view:"full"}));
+    window.drawn={};
+    const fill=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(t,...a){ (drawn[this.canvas.id]??=new Set()).add(String(t)); return fill.call(this,t,...a); };
+  });
+  await page.goto("http://127.0.0.1:"+server.address().port+"/organs/"+name+".html?level=college&hour=10.5");
+  /* a class's opacity in the style sheet beats the attribute that switches a sign on and off */
+  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll("svg [opacity]")].filter(n=>Math.abs(n.getAttribute("opacity")-getComputedStyle(n).opacity)>.02 && !n.getAnimations().length).map(n=>n.getAttribute("class"))),[],name+": the style sheet overrides an opacity");
+  for(const [id,f] of Object.entries(PAGES[name].figures)){
+    if(id==="wave") continue;   // a chart: its axes differ
+    const r=await page.evaluate(async([id,flat,cuts])=>{
+      const s=Exporter.settings(), view=s.state.views[id], canvas=document.getElementById(id+"3d");
+      for(const cut of cuts) for(const pitch of [0,40]) for(const yaw of [0,60,120,180,240,300]){
+        Object.assign(view,{dim:"3d",cut,yaw,pitch,spin:false});
+        await Exporter.applySettings(s);
+        canvas.scrollIntoView({block:"center",behavior:"instant"});
+        await new Promise(r=>setTimeout(r,60));
+      }
+      return [[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent),[...drawn[canvas.id]]];
+    },[id,f.flat,f.cuts||[""]]);
+    const [flat,model]=r;
+    assert.ok(model.length>4,id+": labels are drawn");
+    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],id+": names only on the 2D figure");
+    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],id+": names only on the 3D figure");
+  }
+  await page.close();
+  console.log(name,"names passed");
+}
 try{
+  await Promise.all(pages.map(names));
   for(const name of pages) await Promise.all([["simple",1240],["simple",390],["full",1240],["full",390]].map(([v,w])=>check(name,v,w)));
 }finally{server.close();await browser.close()}

@@ -239,7 +239,7 @@
 -->
 <script>
 /* ===== UNITS JS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
-/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, exports and the
+/* SI or US units on screen. SI is the source everywhere: the models, the fact-check ledger, CSV exports and the
    text and data files never change. In US units the page's text is converted as it is drawn:
    - prose and attributes (aria-label, aria-valuetext, title): a number or range right before an SI unit is
      converted when its kind is known: from the words before it in the same sentence (glucose, urea…), from a
@@ -485,6 +485,12 @@ function restore(root){
     else { const rs = attrs.get(n); if (rs) for (const a in rs) if (n.getAttribute(a) === rs[a].out) n.setAttribute(a, rs[a].si); attrs.delete(n); }
   }
 }
+/* a copy of an element with its text as the page wrote it, in SI, whatever is on screen (for the CSV readouts) */
+function siClone(el){
+  const c = el.cloneNode(true), a = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), b = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+  for (let n = a.nextNode(), m = b.nextNode(); n && m; n = a.nextNode(), m = b.nextNode()){ const r = texts.get(n); if (r && n.data === r.out) m.data = r.si; }
+  return c;
+}
 let mo = null;
 function observe(){
   mo = new MutationObserver(list => {
@@ -520,7 +526,7 @@ const api = {
   KINDS, unresolved, log: LOG,
   get system(){ return system; },
   get us(){ return system === "us"; },
-  set, on: f => { listeners.push(f); },
+  set, on: f => { listeners.push(f); }, siClone,
   /* a number in the current system (string); dp is for SI, US uses the kind's own */
   val: (k, v, dp) => system === "us" && KINDS[k] && !KINDS[k].keep && !KINDS[k].same ? (KINDS[k].ftin && v >= 100 ? ftin(v) : usNum(k, v)) : dpOf(v, dp),
   num: (k, v) => system === "us" && KINDS[k] && KINDS[k].c && !KINDS[k].keep ? KINDS[k].c[0](v) : v,
@@ -7326,14 +7332,21 @@ function settings(){
   return { schema: SCHEMA, version: VERSION, page: A.page.id, title: A.page.name, saved: new Date().toISOString(),
     link: A.link ? A.link() : location.href, state: A.getState ? A.getState() : {} };
 }
-function pageHref(id){ return (A.base || "") + (id === "body" ? "index.html" : `organs/${encodeURIComponent(id)}.html`); }
+/* the page a settings file belongs to, from the site's own list of pages (#guide-paths): null if it has no such page */
+function pageHref(id){
+  if (id === "body") return (A.base || "") + "index.html";
+  let pages = {}; try { pages = JSON.parse(document.getElementById("guide-paths").textContent).pages || {}; } catch(e){}
+  return Object.hasOwn(pages, id) ? (A.base || "") + pages[id] : null;
+}
 async function applySettings(obj){
   if (!obj || obj.schema !== SCHEMA || typeof obj.state !== "object") throw new Error("That isn't a HumanPhysiology settings file.");
   if (!(obj.version >= 1)) throw new Error("That settings file has no version number.");
   if (obj.page !== A.page.id){
+    const href = pageHref(obj.page);
+    if (!href) throw new Error("That settings file is for a page this site doesn't have.");
     try { sessionStorage.setItem("humanphysiology.import", JSON.stringify(obj)); } catch(e){}
     status(`Opening the ${obj.title || obj.page} page…`);
-    location.href = pageHref(obj.page);
+    location.href = href;
     return;
   }
   await A.setState(obj.state);
@@ -17525,13 +17538,9 @@ function rideEngines(){
   };
 }
 const rideKind = s => RIDE_KINDS.find(k => s[k] != null) || null;
+/* the address of the view (viewParams, with any ride from its first leg), playing if the clock is */
 function bodyLink(){
-  const s = store.get(), p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
-  if (s.topic) p.set("topic", s.topic);
-  if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
-  if (!s.topic && s.live === "reproductive" && s.sex === "f" && Math.floor(s.cycleDay) !== 8) p.set("day", String(Math.floor(s.cycleDay)));
-  p.set("shown", SYSTEMS.filter(x => s.shown[x.id]).map(x => x.id).join(",") || "none");
-  p.set("live", s.live || "none");
+  const s = store.get(), p = viewParams(s);
   if (s.playing) p.set("play", "1");
   return location.href.split(/[?#]/)[0] + "?" + p.toString();
 }
@@ -17574,9 +17583,17 @@ const EXPORT_VITALS = [
   ["insulin", "Insulin", "relative 0-1", 2], ["glucagon", "Glucagon", "relative 0-1", 2], ["cortisol", "Cortisol", "relative 0-1", 2],
   ["melatonin", "Melatonin", "relative 0-1", 2], ["adrenaline", "Adrenaline", "relative 0-1", 2],
   ["vagal", "Vagal tone", "relative 0-1", 2], ["sympathetic", "Sympathetic tone", "relative 0-1", 2],
+  ["growthHormone", "Growth hormone", "relative 0-1", 2], ["tsh", "TSH", "relative 0-1", 2],
+  ["pao2", "Arterial PO2", "mmHg", 0], ["pvo2", "Mixed venous PO2", "mmHg", 0], ["vco2", "CO2 output", "mL/min", 0],
+  ["flow.brain", "Blood flow to the brain", "L/min", 2], ["flow.kidneys", "Blood flow to the kidneys", "L/min", 2], ["flow.gut", "Blood flow to the gut", "L/min", 2],
+  ["flow.legs", "Blood flow to the legs", "L/min", 2], ["flow.arms", "Blood flow to the arms", "L/min", 2],
+  ["stomach", "Stomach contents", "relative 0-1", 2], ["cck", "Cholecystokinin", "relative 0-1", 2], ["mmc", "Migrating motor complex, phase III", "relative 0-1", 2],
+  ["colon", "Colon contents", "relative 0-1", 2], ["massMove", "Mass movements in the colon", "relative 0-1", 2], ["glycogen", "Liver glycogen", "relative 0-1", 2],
   ["gfr", "GFR", "mL/min", 0], ["urineFlow", "Urine flow", "mL/min", 2], ["urineOsm", "Urine osmolality", "mOsm/kg", 0],
+  ["adh", "ADH (vasopressin)", "relative 0-1", 2], ["renin", "Renin", "relative 0-1", 2], ["bladder", "Bladder filling", "relative 0-1", 2],
   ["lymphFlow", "Thoracic duct lymph flow", "mL/min", 2], ["neutrophils", "Blood neutrophils", "10^9/L", 2],
   ["lymphocytes", "Blood lymphocytes", "10^9/L", 2], ["il6", "IL-6", "relative 0-1", 2],
+  ["nodeTraffic", "Lymphocytes homing into the nodes", "relative 0-1", 2], ["spleen", "Spleen volume", "relative to rest", 2],
   ["muscleVO2", "Muscle O2 use", "mL/min", 0], ["muscleGlycogen", "Muscle glycogen", "g", 0], ["lactate", "Blood lactate", "mmol/L", 2],
   ["cadence", "Cadence", "steps/min", 0], ["grf", "Peak ground-reaction force", "x body weight", 2], ["boneStrain", "Peak leg-bone strain", "microstrain", 0],
   ["skinTemp", "Mean skin temperature", "°C", 1], ["skinFlow", "Skin blood flow", "L/min", 2], ["sweatRate", "Sweat rate", "L/h", 2],
@@ -17610,13 +17627,17 @@ const VITAL_RANGES = {
   testosteroneNmol: { low: 8.6, high: 29, when: "adult men, morning", note: "Laboratories' ranges differ." }
 };
 function bodyData(){
-  const probe = Physio.at(12), cols = EXPORT_VITALS.filter(([k]) => Number.isFinite(probe[k]));
+  const get = (p, k) => k.split(".").reduce((o, x) => o[x], p);   /* "flow.brain" is a channel inside flow */
+  const probe = Physio.at(12), cols = EXPORT_VITALS.filter(([k]) => Number.isFinite(get(probe, k)));
   const round = (v, d) => Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
-  const row = h => { const p = Physio.at(h); return [fmtTime(h), PHASE_BY_ID[p.phase].label, ...cols.map(([k, , , d, f = 1]) => round(p[k] * f, d))]; };
+  const row = h => { const p = Physio.at(h); return [fmtTime(h), PHASE_BY_ID[p.phase].label, ...cols.map(([k, , , d, f = 1]) => round(get(p, k) * f, d))]; };
   const head = ["Time", "Phase", ...cols.map(([, l, u]) => `${l} (${u})`)];
   const s = store.get(), nowRow = row(s.hour); nowRow[0] = fmtTime(s.hour);
   const day = []; for (let i = 0; i < 96; i++) day.push(row(i / 4));
-  return [{ name: "Vitals now", columns: head, rows: [nowRow] }, { name: "Vitals through the day", columns: head, rows: day }];
+  const clock = min => { const m = Math.round(wrapH(SLEEP_SPAN.from + min / 60) * 60) % 1440; return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60); };   /* to the minute: fmtTime rounds to 5 */
+  return [{ name: "Vitals now", columns: head, rows: [nowRow] }, { name: "Vitals through the day", columns: head, rows: day },
+    { name: "Sleep stages", columns: ["Cycle", "Stage", "From", "To", "Length (min)"],
+      rows: HYPNO.segs.map(x => [x.cycle, x.stage === "wake" ? "Awake" : x.stage.toUpperCase(), clock(x.from), clock(x.to), x.to - x.from]) }];
 }
 function mountExport(clock){
   if (!window.Exporter) return;

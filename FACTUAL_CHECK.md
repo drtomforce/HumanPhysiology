@@ -281,6 +281,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Body water, osmolality and ADH | total body water ~42 L (ICF 28, ECF 14, plasma ~3.5 = a quarter of the ECF); plasma osmolality ~287 mOsm/kg, sodium 135–145 mmol/L; solute load ~800 mOsm/day (~300 as sodium salts); ADH rises ~0.5 pg/mL per mOsm/kg above a threshold near 284, osmotic thirst a few mOsm/kg higher (~290); urine 60–1,200 mOsm/kg, so maximal water excretion ~13 L/day and obligatory urine ~0.7 L/day; aquaporin-2 trafficking lag ~20 min, aldosterone lag ~90 min | habitual intake 2.6 L/day; desmopressin 2 µg IM concentrates the urine by >50% in central and <10% in nephrogenic diabetes insipidus; a deprivation test is stopped at 3–5% of body weight lost | homeostasis (`const:WB`), body, kidneys | `guyton14` ch. 29, 30; `boron3` ch. 38, 40; `openstax-ap2e` 26.2 (looked up 2026-12-20: osmoreceptors, posterior-pituitary ADH, aquaporins, aldosterone); `fenske2018` (abstract looked up 2026-12-20: the deprivation test was right in 76.6%, copeptin after hypertonic saline in 96.5%) |
 | Fasting and after-meal blood glucose | 4.7–5.1 mmol/L | peaks ~6.9–7.2 mmol/L, 30–60 min after a meal | body, pancreas, liver | `ada2026` |
 | Liver glycogen | ~50–110 g (0.45–0.95 of ~110 g); ~5 g/h overnight | ~20 g used in the ~1 h run (HGO ~5 mg/kg/min) | body, liver | `rothman1991`; `wasserman2009` |
+| Fasting: fuels by the day | gluconeogenesis ~50% of glucose output after 14 h, ~2/3 by 22 h, >90% after 42 h; ketones 2–3 mmol/L on day 3, 4–5 on day 7, 7–8 after weeks; urinary nitrogen ~12 g/day early, 4–5 after weeks | ketones supply ~a quarter of the brain's energy after 3.5 days and about two-thirds after 5–6 weeks (the fasting page's model gives 42% on day 3: #165); kidneys ~20% of glucose output overnight, ~half after 5–6 weeks; children under six make ~7 mg/kg/min of glucose (adults ~2.3) and after 30 h average ~2.9 mmol/L glucose, 3.7 ketones | fasting (`const:FM`, `fn:run`), liver, kidneys, pancreas, brain | `landau1996`, `rothman1991`, `hasselbalch1994`, `owen1969`, `bier1977`, `haymond1982` (abstracts looked up 2026-12-23); `cahill2006`, `owen1967` |
 | Insulin and glucagon timing | insulin peaks with or just after glucose: ~12 min after it at each meal in the model (`PHYSIO.insulin`; its code comment says ~20–30 min) | insulin falls and glucagon rises in the run | body, pancreas, liver | `boron3` ch. 51 |
 | Sleep architecture | ~5 cycles of ~90 min in 7.5 h | N1 ~4%, N2 ~49%, N3 ~20%, REM ~26%; first REM after ~80 min | body, brain | `aasm3`; `carskadon2017` |
 | Gastric emptying, transit times | Water t½ ~10–20 min; solids lag, then ~2–4 kcal/min; fatty meals 3–4 h in the stomach | Small intestine 3–5 h; colon ~20–40 h; whole gut ~10–70 h | body, gut | `guyton14` ch. 64; `lewis1997` |
@@ -375,7 +376,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-22 | #157, #158 |
 | 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162 |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
-| 8q | Fasting and feeding page (`explore/fasting.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 585 | | |
+| 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
 | 8s | Pharmacology page (`explore/pharmacology.html`, added 2026-12-12): unchecked, in the ledger since 2026-12-17 | 656 | | |
 | 8t | Lifespan page (`explore/lifespan.html`, added 2026-12-13): unchecked, in the ledger since 2026-12-17 | 1,001 | | |
@@ -388,9 +389,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,654 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-23 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,086 verified, 383 failed, 468 partial | 2026-12-22 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,905 citations removed | 2026-12-23 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,664 re-checked, 47 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-23 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,096 verified, 383 failed, 475 partial | 2026-12-23 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 1,919 citations removed | 2026-12-23 |
 
 ## First steps
 

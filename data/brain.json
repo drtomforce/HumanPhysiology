@@ -1460,6 +1460,13 @@
    "scenarios": [
     {
      "id": "mca",
+     "watch": [
+      "terrLat",
+      "willisFig",
+      "brain3d",
+      "cbf",
+      "do2"
+     ],
      "starter": true,
      "group": "Blood supply",
      "name": "Stroke: left middle cerebral artery",
@@ -1471,6 +1478,13 @@
     },
     {
      "id": "basilar",
+     "watch": [
+      "terrMed",
+      "willisFig",
+      "brain3d",
+      "cbf",
+      "do2"
+     ],
      "group": "Blood supply",
      "name": "Basilar artery stroke",
      "params": {
@@ -1481,6 +1495,11 @@
     },
     {
      "id": "carotid",
+     "watch": [
+      "willisFig",
+      "terrLat",
+      "cbf"
+     ],
      "group": "Blood supply",
      "name": "Blocked carotid, saved by the circle",
      "params": {
@@ -1491,6 +1510,12 @@
     },
     {
      "id": "faint",
+     "watch": [
+      "autoreg",
+      "cbf100",
+      "cpp",
+      "ext"
+     ],
      "starter": true,
      "group": "Blood supply",
      "name": "Fainting",
@@ -1502,6 +1527,12 @@
     },
     {
      "id": "panic",
+     "watch": [
+      "co2react",
+      "cbf",
+      "cbf100",
+      "ext"
+     ],
      "group": "Blood supply",
      "name": "Panic attack (over-breathing)",
      "params": {
@@ -1512,6 +1543,12 @@
     },
     {
      "id": "htnDrop",
+     "watch": [
+      "autoreg",
+      "cbf100",
+      "cpp",
+      "ext"
+     ],
      "group": "Blood supply",
      "name": "High blood pressure lowered too fast",
      "params": {
@@ -1523,6 +1560,11 @@
     },
     {
      "id": "ms",
+     "watch": [
+      "raceFig",
+      "vM",
+      "tM"
+     ],
      "group": "Nerve signals",
      "name": "Multiple sclerosis",
      "params": {
@@ -1533,6 +1575,12 @@
     },
     {
      "id": "hyperK",
+     "watch": [
+      "apTrace",
+      "ek",
+      "vm",
+      "rate"
+     ],
      "group": "Nerve signals",
      "name": "Very high potassium",
      "params": {
@@ -1543,6 +1591,11 @@
     },
     {
      "id": "lidocaine",
+     "watch": [
+      "apTrace",
+      "vm",
+      "rate"
+     ],
      "group": "Nerve signals",
      "name": "Local anaesthetic",
      "params": {
@@ -1553,6 +1606,11 @@
     },
     {
      "id": "allNighter",
+     "watch": [
+      "twoProc",
+      "hypno",
+      "press"
+     ],
      "starter": true,
      "group": "Sleep",
      "name": "An all-nighter",
@@ -1565,6 +1623,11 @@
     },
     {
      "id": "lateCoffee",
+     "watch": [
+      "twoProc",
+      "hypno",
+      "asleep"
+     ],
      "group": "Sleep",
      "name": "Coffee at 4 pm",
      "params": {

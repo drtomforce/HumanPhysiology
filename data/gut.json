@@ -1803,6 +1803,13 @@
    "scenarios": [
     {
      "id": "hpylori",
+     "watch": [
+      "acidChart",
+      "parietalFig",
+      "acid",
+      "gph",
+      "som"
+     ],
      "starter": true,
      "group": "Stomach",
      "name": "A duodenal ulcer from H. pylori",
@@ -1814,6 +1821,13 @@
     },
     {
      "id": "nsaidPpi",
+     "watch": [
+      "acidChart",
+      "parietalFig",
+      "acid",
+      "gph",
+      "gas"
+     ],
      "group": "Stomach",
      "name": "NSAIDs, protected by a PPI",
      "params": {
@@ -1825,6 +1839,14 @@
     },
     {
      "id": "lactose",
+     "watch": [
+      "microbeFig",
+      "absorbFig",
+      "h2",
+      "scfa",
+      "fph",
+      "stool"
+     ],
      "starter": true,
      "group": "Absorption",
      "name": "Lactose intolerance and a glass of milk",
@@ -1837,6 +1859,12 @@
     },
     {
      "id": "coeliac",
+     "watch": [
+      "absorbFig",
+      "stool",
+      "bristol",
+      "bal"
+     ],
      "group": "Absorption",
      "name": "Coeliac disease",
      "params": {
@@ -1848,6 +1876,12 @@
     },
     {
      "id": "cholera",
+     "watch": [
+      "absorbFig",
+      "stool",
+      "bal",
+      "bristol"
+     ],
      "starter": true,
      "group": "Absorption",
      "name": "Cholera",
@@ -1860,6 +1894,11 @@
     },
     {
      "id": "ors",
+     "watch": [
+      "absorbFig",
+      "stool",
+      "bal"
+     ],
      "group": "Absorption",
      "name": "Cholera treated with oral rehydration",
      "params": {
@@ -1872,6 +1911,12 @@
     },
     {
      "id": "gastroparesis",
+     "watch": [
+      "emptyChart",
+      "left",
+      "t50",
+      "left4"
+     ],
      "group": "Movement",
      "name": "Diabetic gastroparesis",
      "params": {
@@ -1882,6 +1927,13 @@
     },
     {
      "id": "opioid",
+     "watch": [
+      "emptyChart",
+      "tube",
+      "t50",
+      "ctt",
+      "bristol"
+     ],
      "group": "Movement",
      "name": "Opioids on a low-fibre diet",
      "params": {
@@ -1893,6 +1945,12 @@
     },
     {
      "id": "abx",
+     "watch": [
+      "microbeFig",
+      "rich",
+      "buty",
+      "stool"
+     ],
      "group": "Diet and microbes",
      "name": "A course of antibiotics",
      "params": {
@@ -1903,6 +1961,13 @@
     },
     {
      "id": "glp1",
+     "watch": [
+      "emptyChart",
+      "satChart",
+      "t50",
+      "left4",
+      "full"
+     ],
      "group": "Movement",
      "name": "A GLP-1 drug and a fry-up",
      "params": {
@@ -1914,6 +1979,11 @@
     },
     {
      "id": "runFull",
+     "watch": [
+      "emptyChart",
+      "swTrace",
+      "left"
+     ],
      "group": "Movement",
      "name": "A run straight after a fry-up",
      "params": {
@@ -1925,6 +1995,12 @@
     },
     {
      "id": "highFibre",
+     "watch": [
+      "microbeFig",
+      "ctt",
+      "scfa",
+      "buty"
+     ],
      "group": "Diet and microbes",
      "name": "A high-fibre diet",
      "params": {

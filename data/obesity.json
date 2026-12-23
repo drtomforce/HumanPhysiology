@@ -704,6 +704,15 @@
    "scenarios": [
     {
      "id": "obese",
+     "watch": [
+      "obFig",
+      "hormChart",
+      "riskChart",
+      "lep60",
+      "homa60",
+      "lf60",
+      "dm80"
+     ],
      "starter": true,
      "group": "Untreated",
      "name": "BMI 35 at 40, still gaining",
@@ -738,6 +747,13 @@
     },
     {
      "id": "glp1",
+     "watch": [
+      "bmiChart",
+      "riskChart",
+      "w60",
+      "ahi60",
+      "dm80"
+     ],
      "starter": true,
      "group": "Drugs and surgery",
      "name": "BMI 35, semaglutide from 45",
@@ -761,6 +777,12 @@
     },
     {
      "id": "stopped",
+     "watch": [
+      "bmiChart",
+      "riskChart",
+      "bmi60",
+      "dm80"
+     ],
      "group": "Drugs and surgery",
      "name": "Semaglutide stopped after two years",
      "params": {
@@ -776,6 +798,13 @@
     },
     {
      "id": "surgery",
+     "watch": [
+      "bmiChart",
+      "riskChart",
+      "bmi60",
+      "dm80",
+      "ahi60"
+     ],
      "group": "Drugs and surgery",
      "name": "BMI 42, gastric bypass at 45",
      "params": {
@@ -790,6 +819,13 @@
     },
     {
      "id": "fit",
+     "watch": [
+      "riskChart",
+      "cmpChart",
+      "dm80",
+      "cv80",
+      "oa80"
+     ],
      "group": "Untreated",
      "name": "BMI 32, active most days",
      "params": {
@@ -811,6 +847,13 @@
     },
     {
      "id": "spread",
+     "watch": [
+      "bmiChart",
+      "hormChart",
+      "w60",
+      "bf60",
+      "lep60"
+     ],
      "group": "Untreated",
      "name": "BMI 25, gaining a kilo a year",
      "params": {
@@ -824,6 +867,12 @@
     },
     {
      "id": "diet",
+     "watch": [
+      "balChart",
+      "lost1",
+      "lost4",
+      "app4"
+     ],
      "starter": true,
      "group": "Diet",
      "name": "BMI 35, a diet kept up for four years",
@@ -838,6 +887,12 @@
     },
     {
      "id": "dietoff",
+     "watch": [
+      "balChart",
+      "lost1",
+      "lost4",
+      "app4"
+     ],
      "group": "Diet",
      "name": "BMI 35, a diet eased off after a year",
      "params": {

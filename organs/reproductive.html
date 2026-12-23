@@ -2384,6 +2384,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "pill",
+    "watch": ["axisFig", "cycleChart", "xLh", "xFsh", "cFoll"],
     "starter": true,
     "group": "The cycle",
     "name": "On the combined pill",
@@ -2395,6 +2396,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "kallmann",
+    "watch": ["axisFig", "pulseChart", "xLh", "xSteroid", "xPulse"],
     "group": "The hormone axis",
     "name": "GnRH that never arrives",
     "params": {
@@ -2405,6 +2407,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pump",
+    "watch": ["pulseChart", "weekChart", "xLh", "xFsh", "xPulse"],
     "group": "The hormone axis",
     "name": "A pump every 90 minutes",
     "params": {
@@ -2415,6 +2418,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "agonist",
+    "watch": ["weekChart", "axisFig", "xLh", "xSteroid", "xRecep"],
     "group": "The hormone axis",
     "name": "A week into a GnRH agonist",
     "params": {
@@ -2426,6 +2430,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "steroids",
+    "watch": ["axisFig", "weekChart", "xLh", "xFsh", "xSteroid"],
     "group": "The hormone axis",
     "name": "Testosterone from a vial",
     "params": {
@@ -2437,6 +2442,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "primary",
+    "watch": ["axisFig", "weekChart", "xLh", "xFsh", "xSteroid"],
     "group": "The hormone axis",
     "name": "A gonad that cannot answer",
     "params": {
@@ -2447,6 +2453,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fast",
+    "watch": ["pulseChart", "axisFig", "xPulse", "xLh", "xFsh"],
     "group": "The hormone axis",
     "name": "Pulses twice as fast",
     "params": {
@@ -2457,6 +2464,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pcos",
+    "watch": ["cycleFig", "cycleChart", "cLh", "cFoll"],
     "group": "The cycle",
     "name": "Polycystic ovaries",
     "params": {
@@ -2468,6 +2476,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fha",
+    "watch": ["cycleChart", "cycleFig", "cLh", "cE2"],
     "group": "The cycle",
     "name": "Training hard, eating too little",
     "params": {
@@ -2478,6 +2487,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "menopause",
+    "watch": ["cycleChart", "cycleFig", "cFsh", "cE2"],
     "starter": true,
     "group": "The cycle",
     "carry": [{"page": "bones", "params": {"meno": "1"}, "ms": "less oestrogen: faster bone loss", "college": "oestrogen loss: resorption rises"}],
@@ -2490,6 +2500,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pregnancy",
+    "watch": ["cycleChart", "cycleFig", "cP4", "cLining"],
     "starter": true,
     "group": "The cycle",
     "name": "An egg is fertilised",
@@ -2501,6 +2512,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "klinefelter",
+    "watch": ["spermChart", "axisFig", "xFsh", "xLh"],
     "group": "Sperm",
     "name": "Klinefelter syndrome",
     "params": {
@@ -2514,6 +2526,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "varicocele",
+    "watch": ["spermChart", "spermFig"],
     "group": "Sperm",
     "name": "A varicocele",
     "params": {
@@ -2525,6 +2538,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "vasectomy",
+    "watch": ["spermChart", "spermFig"],
     "group": "Sperm",
     "name": "A vasectomy",
     "params": {

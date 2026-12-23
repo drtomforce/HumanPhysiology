@@ -2991,6 +2991,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "mg",
+    "watch": ["nmjFig", "muChart", "mFail", "mF", "mMax"],
     "group": "Nerve to muscle",
     "name": "Myasthenia gravis",
     "params": {
@@ -3001,6 +3002,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "mgNeo",
+    "watch": ["nmjFig", "muChart", "mFail"],
     "group": "Nerve to muscle",
     "name": "Myasthenia on neostigmine",
     "params": {
@@ -3012,6 +3014,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "botox",
+    "watch": ["nmjFig", "muChart", "mFail", "mF", "mMax"],
     "group": "Nerve to muscle",
     "name": "Botulinum toxin",
     "params": {
@@ -3022,6 +3025,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cramp",
+    "watch": ["muChart", "musFig", "mRate", "mF"],
     "starter": true,
     "group": "Contraction",
     "name": "A cramp",
@@ -3033,6 +3037,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "rigor",
+    "watch": ["ecFig", "cAtp", "cAtt", "cF"],
     "group": "Contraction",
     "name": "Rigor mortis",
     "params": {
@@ -3043,6 +3048,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "mh",
+    "watch": ["ecFig", "cCa", "cAtt", "cT"],
     "group": "Contraction",
     "name": "Malignant hyperthermia",
     "params": {
@@ -3053,6 +3059,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "mhDan",
+    "watch": ["ecFig", "cCa", "cT"],
     "group": "Contraction",
     "name": "Malignant hyperthermia, treated",
     "params": {
@@ -3064,6 +3071,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "wall",
+    "watch": ["runChart", "atpChart", "rGly", "rFat", "rDist"],
     "group": "Fuel",
     "name": "A marathon without fuel",
     "params": {
@@ -3077,6 +3085,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "wallFuel",
+    "watch": ["runChart", "atpChart", "rGly", "rFat", "rDist"],
     "group": "Fuel",
     "name": "A fuelled marathon",
     "params": {
@@ -3092,6 +3101,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "trained",
+    "watch": ["runChart", "aMito", "rHr", "rLac", "rFat"],
     "starter": true,
     "group": "Training and disuse",
     "name": "Twelve weeks of endurance training",
@@ -3103,6 +3113,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bedrest",
+    "watch": ["musFig", "runChart", "aSize", "mMax", "rLac"],
     "starter": true,
     "group": "Training and disuse",
     "carry": [{"page": "bones", "params": {"load": "bed"}, "ms": "no weight on the bones either", "college": "disuse: resorption outpaces formation"}],
@@ -3115,6 +3126,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "downhill",
+    "watch": ["domsChart", "musFig"],
     "group": "Training and disuse",
     "name": "An unaccustomed downhill run",
     "params": {

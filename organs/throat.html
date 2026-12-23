@@ -2340,6 +2340,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "choking",
+    "watch": ["throatFig", "swallowFig", "aVe", "aOpen"],
     "starter": true,
     "group": "Swallowing",
     "name": "A lump of steak at dinner",
@@ -2352,6 +2353,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "stroke",
+    "watch": ["swallowFig", "evChart", "sPas", "sDelay", "sGap"],
     "group": "Swallowing",
     "carry": [{"page": "lungs", "scenario": "pneumonia", "ms": "drink going the wrong way: pneumonia", "college": "aspiration pneumonia"}],
     "name": "Water after a stroke",
@@ -2364,6 +2366,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "thick",
+    "watch": ["swallowFig", "evChart", "sPas", "sDelay", "sGap"],
     "group": "Swallowing",
     "name": "Thickened drinks after the stroke",
     "params": {
@@ -2376,6 +2379,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "older",
+    "watch": ["swallowFig", "evChart", "sDelay", "sRes"],
     "group": "Swallowing",
     "name": "Eighty-five and slower to swallow",
     "params": {
@@ -2386,6 +2390,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "achalasia",
+    "watch": ["hrmChart", "swallowFig", "sIrp", "sChi"],
     "group": "Swallowing",
     "name": "Food that won’t go down",
     "params": {
@@ -2397,6 +2402,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "gord",
+    "watch": ["hrmChart", "sAet", "sEpi"],
     "starter": true,
     "group": "Heartburn",
     "name": "Heartburn every evening",
@@ -2409,6 +2415,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ppi",
+    "watch": ["hrmChart", "sAet", "sEpi"],
     "group": "Heartburn",
     "name": "Heartburn treated with a PPI",
     "params": {
@@ -2421,6 +2428,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "laryngitis",
+    "watch": ["glottisFig", "voiceChart", "vF0", "vHnr", "vJit"],
     "group": "Voice",
     "name": "Laryngitis after a cold",
     "params": {
@@ -2431,6 +2439,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "palsy",
+    "watch": ["glottisFig", "voiceChart", "vHnr", "vMpt", "vFlow"],
     "group": "Voice",
     "name": "Hoarse after a thyroid operation",
     "params": {
@@ -2442,6 +2451,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "helium",
+    "watch": ["voiceChart", "vF1", "vF2"],
     "group": "Voice",
     "name": "A breath of helium",
     "params": {
@@ -2452,6 +2462,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "osa",
+    "watch": ["nightChart", "sleepFig", "nAhi", "nMin", "nT90"],
     "starter": true,
     "group": "Sleep",
     "carry": [{"page": "heart", "scenario": "htn", "ms": "night-time surges raise blood pressure", "college": "OSA → sustained hypertension, raised afterload"}],
@@ -2466,6 +2477,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cpap",
+    "watch": ["nightChart", "sleepFig", "nAhi", "nMin", "nT90"],
     "group": "Sleep",
     "name": "The same snorer on CPAP",
     "params": {
@@ -2479,6 +2491,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "tonsils",
+    "watch": ["nightChart", "sleepFig", "nAhi", "nMin"],
     "group": "Sleep",
     "name": "A five-year-old who snores",
     "params": {

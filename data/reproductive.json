@@ -888,6 +888,13 @@
    "scenarios": [
     {
      "id": "pill",
+     "watch": [
+      "axisFig",
+      "cycleChart",
+      "xLh",
+      "xFsh",
+      "cFoll"
+     ],
      "starter": true,
      "group": "The cycle",
      "name": "On the combined pill",
@@ -899,6 +906,13 @@
     },
     {
      "id": "kallmann",
+     "watch": [
+      "axisFig",
+      "pulseChart",
+      "xLh",
+      "xSteroid",
+      "xPulse"
+     ],
      "group": "The hormone axis",
      "name": "GnRH that never arrives",
      "params": {
@@ -909,6 +923,13 @@
     },
     {
      "id": "pump",
+     "watch": [
+      "pulseChart",
+      "weekChart",
+      "xLh",
+      "xFsh",
+      "xPulse"
+     ],
      "group": "The hormone axis",
      "name": "A pump every 90 minutes",
      "params": {
@@ -919,6 +940,13 @@
     },
     {
      "id": "agonist",
+     "watch": [
+      "weekChart",
+      "axisFig",
+      "xLh",
+      "xSteroid",
+      "xRecep"
+     ],
      "group": "The hormone axis",
      "name": "A week into a GnRH agonist",
      "params": {
@@ -930,6 +958,13 @@
     },
     {
      "id": "steroids",
+     "watch": [
+      "axisFig",
+      "weekChart",
+      "xLh",
+      "xFsh",
+      "xSteroid"
+     ],
      "group": "The hormone axis",
      "name": "Testosterone from a vial",
      "params": {
@@ -941,6 +976,13 @@
     },
     {
      "id": "primary",
+     "watch": [
+      "axisFig",
+      "weekChart",
+      "xLh",
+      "xFsh",
+      "xSteroid"
+     ],
      "group": "The hormone axis",
      "name": "A gonad that cannot answer",
      "params": {
@@ -951,6 +993,13 @@
     },
     {
      "id": "fast",
+     "watch": [
+      "pulseChart",
+      "axisFig",
+      "xPulse",
+      "xLh",
+      "xFsh"
+     ],
      "group": "The hormone axis",
      "name": "Pulses twice as fast",
      "params": {
@@ -961,6 +1010,12 @@
     },
     {
      "id": "pcos",
+     "watch": [
+      "cycleFig",
+      "cycleChart",
+      "cLh",
+      "cFoll"
+     ],
      "group": "The cycle",
      "name": "Polycystic ovaries",
      "params": {
@@ -972,6 +1027,12 @@
     },
     {
      "id": "fha",
+     "watch": [
+      "cycleChart",
+      "cycleFig",
+      "cLh",
+      "cE2"
+     ],
      "group": "The cycle",
      "name": "Training hard, eating too little",
      "params": {
@@ -982,6 +1043,12 @@
     },
     {
      "id": "menopause",
+     "watch": [
+      "cycleChart",
+      "cycleFig",
+      "cFsh",
+      "cE2"
+     ],
      "starter": true,
      "group": "The cycle",
      "carry": [
@@ -1003,6 +1070,12 @@
     },
     {
      "id": "pregnancy",
+     "watch": [
+      "cycleChart",
+      "cycleFig",
+      "cP4",
+      "cLining"
+     ],
      "starter": true,
      "group": "The cycle",
      "name": "An egg is fertilised",
@@ -1014,6 +1087,12 @@
     },
     {
      "id": "klinefelter",
+     "watch": [
+      "spermChart",
+      "axisFig",
+      "xFsh",
+      "xLh"
+     ],
      "group": "Sperm",
      "name": "Klinefelter syndrome",
      "params": {
@@ -1027,6 +1106,10 @@
     },
     {
      "id": "varicocele",
+     "watch": [
+      "spermChart",
+      "spermFig"
+     ],
      "group": "Sperm",
      "name": "A varicocele",
      "params": {
@@ -1038,6 +1121,10 @@
     },
     {
      "id": "vasectomy",
+     "watch": [
+      "spermChart",
+      "spermFig"
+     ],
      "group": "Sperm",
      "name": "A vasectomy",
      "params": {

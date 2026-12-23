@@ -1129,6 +1129,14 @@
    "scenarios": [
     {
      "id": "spherocytosis",
+     "watch": [
+      "fitChart",
+      "slits3d",
+      "sLife",
+      "sRetic",
+      "sBili",
+      "sLen"
+     ],
      "group": "Filtering red cells",
      "carry": [
       {
@@ -1155,6 +1163,11 @@
     },
     {
      "id": "hsSurgery",
+     "watch": [
+      "fitChart",
+      "sLife",
+      "sHJ"
+     ],
      "group": "Filtering red cells",
      "name": "Spherocytosis after splenectomy",
      "params": {
@@ -1167,6 +1180,11 @@
     },
     {
      "id": "splenectomy",
+     "watch": [
+      "slits3d",
+      "sPlt",
+      "sHJ"
+     ],
      "starter": true,
      "group": "Filtering red cells",
      "name": "Spleen removed after an injury",
@@ -1179,6 +1197,13 @@
     },
     {
      "id": "sickle",
+     "watch": [
+      "fitChart",
+      "slits3d",
+      "sLife",
+      "sHb",
+      "sHJ"
+     ],
      "starter": true,
      "group": "Filtering red cells",
      "carry": [
@@ -1200,6 +1225,12 @@
     },
     {
      "id": "hypersplenism",
+     "watch": [
+      "spleen3d",
+      "slits3d",
+      "sLen",
+      "sPlt"
+     ],
      "group": "Filtering red cells",
      "carry": [
       {
@@ -1219,6 +1250,13 @@
     },
     {
      "id": "malaria",
+     "watch": [
+      "slits3d",
+      "spleen3d",
+      "sHb",
+      "sPlt",
+      "sLen"
+     ],
      "starter": true,
      "group": "Filtering red cells",
      "name": "Falciparum malaria",
@@ -1232,6 +1270,12 @@
     },
     {
      "id": "fingolimod",
+     "watch": [
+      "recChart",
+      "recircFig",
+      "rLc",
+      "rNode"
+     ],
      "group": "Lymphocyte traffic",
      "name": "On fingolimod (multiple sclerosis)",
      "params": {
@@ -1244,6 +1288,12 @@
     },
     {
      "id": "hyperigm",
+     "watch": [
+      "gcFig",
+      "gcChart",
+      "gSw",
+      "gMem"
+     ],
      "group": "Making antibodies",
      "name": "X-linked hyper-IgM syndrome (no CD40 ligand)",
      "params": {
@@ -1256,6 +1306,13 @@
     },
     {
      "id": "aid",
+     "watch": [
+      "gcFig",
+      "gcChart",
+      "gN",
+      "gKd",
+      "gSw"
+     ],
      "group": "Making antibodies",
      "name": "AID deficiency (hyper-IgM type 2)",
      "params": {
@@ -1268,6 +1325,12 @@
     },
     {
      "id": "bigdose",
+     "watch": [
+      "gcFig",
+      "gcChart",
+      "gKd",
+      "gPc"
+     ],
      "group": "Making antibodies",
      "name": "A large dose of antigen",
      "params": {

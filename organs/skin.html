@@ -3097,6 +3097,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "run",
+    "watch": ["heatChart", "heatFig", "tCore", "tSweat", "tSbf"],
     "starter": true,
     "group": "Heat and cold",
     "carry": [{"page": "kidneys", "scenario": "dry", "ms": "the sweat lost, if they don’t drink after", "college": "sweat loss without drinking: ADH and concentrated urine"}],
@@ -3112,6 +3113,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "heatstroke",
+    "watch": ["heatChart", "heatFig", "tCore", "tSweat", "tDrip"],
     "group": "Heat and cold",
     "carry": [{"page": "kidneys", "scenario": "dry", "ms": "the water lost in sweat", "college": "sweat loss: ADH, renin and concentrated urine"}],
     "name": "Heat stroke on a humid day",
@@ -3128,6 +3130,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hypothermia",
+    "watch": ["heatChart", "heatFig", "tCore", "tShiv", "tSbf"],
     "group": "Heat and cold",
     "name": "Fallen into a cold lake",
     "params": {
@@ -3139,6 +3142,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fever",
+    "watch": ["heatChart", "heatFig", "tCore", "tShiv", "tSbf"],
     "group": "Heat and cold",
     "carry": [{"page": "lungs", "params": {"temp": "39.0"}, "ms": "a hot body unloads more oxygen", "college": "the dissociation curve shifts right"}],
     "name": "A fever starting",
@@ -3150,6 +3154,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "sunburn",
+    "watch": ["sunChart", "sunFig", "uDose", "uBurn", "uDna"],
     "starter": true,
     "group": "Sun",
     "name": "Two hours on a Mediterranean beach",
@@ -3164,6 +3169,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "wintersun",
+    "watch": ["sunChart", "sunFig", "uVitd", "uDose"],
     "group": "Sun",
     "carry": [{"page": "bones", "params": {"vitd": "25"}, "ms": "a winter of this: low vitamin D", "college": "25(OH)D 25 nmol/L, the UK deficiency cut-off"}],
     "name": "A winter walk in the UK",
@@ -3177,6 +3183,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "eczema",
+    "watch": ["skinFig", "aTewl", "uTewl"],
     "group": "Barrier and wounds",
     "name": "Eczema",
     "params": {
@@ -3187,6 +3194,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "diabfoot",
+    "watch": ["tpdFig", "woundFig", "kTpd", "wClosed", "wSlow"],
     "group": "Barrier and wounds",
     "carry": [{"page": "pancreas", "scenario": "t2d", "ms": "the diabetes behind it", "college": "type 2 diabetes"}],
     "name": "A diabetic foot",
@@ -3199,6 +3207,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "burn",
+    "watch": ["burnFig", "heatChart", "bTbsa", "bFluid", "bEvap"],
     "starter": true,
     "group": "Barrier and wounds",
     "name": "A large scald",

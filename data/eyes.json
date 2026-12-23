@@ -833,6 +833,12 @@
    "scenarios": [
     {
      "id": "myopia",
+     "watch": [
+      "focusFig",
+      "fDef",
+      "fFar",
+      "fAcu"
+     ],
      "starter": true,
      "group": "Focusing",
      "name": "Short sight at school",
@@ -844,6 +850,13 @@
     },
     {
      "id": "presbyopia",
+     "watch": [
+      "accChart",
+      "focusFig",
+      "fNear",
+      "fAmp",
+      "fAcu"
+     ],
      "group": "Focusing",
      "name": "Arms too short at 56",
      "params": {
@@ -854,6 +867,12 @@
     },
     {
      "id": "cataract",
+     "watch": [
+      "focusFig",
+      "eye3d",
+      "fAcu",
+      "aTd"
+     ],
      "starter": true,
      "group": "Focusing",
      "name": "A cloudy lens at 75",
@@ -866,6 +885,12 @@
     },
     {
      "id": "glaucoma",
+     "watch": [
+      "fieldFig",
+      "eye3d",
+      "aIop",
+      "pR"
+     ],
      "group": "Pressure in the eye",
      "name": "A pressure she couldn’t feel",
      "params": {
@@ -878,6 +903,12 @@
     },
     {
      "id": "angle",
+     "watch": [
+      "eye3d",
+      "focusFig",
+      "aIop",
+      "fAcu"
+     ],
      "group": "Pressure in the eye",
      "name": "A red, painful eye in a dim room",
      "params": {
@@ -891,6 +922,12 @@
     },
     {
      "id": "nightblind",
+     "watch": [
+      "darkChart",
+      "flashChart",
+      "d10",
+      "dEnd"
+     ],
      "group": "Light and the retina",
      "name": "Lost in the dark",
      "params": {
@@ -902,6 +939,11 @@
     },
     {
      "id": "colour",
+     "watch": [
+      "coneChart",
+      "cM",
+      "cMatch"
+     ],
      "starter": true,
      "group": "Light and the retina",
      "name": "Red–green colour blindness",
@@ -913,6 +955,11 @@
     },
     {
      "id": "amd",
+     "watch": [
+      "fieldFig",
+      "retinaFig",
+      "fAcu"
+     ],
      "group": "Light and the retina",
      "name": "A hole in the middle at 80",
      "params": {
@@ -924,6 +971,12 @@
     },
     {
      "id": "pituitary",
+     "watch": [
+      "fieldFig",
+      "pathway3d",
+      "pL",
+      "pR"
+     ],
      "group": "Pathways to the brain",
      "carry": [
       {
@@ -943,6 +996,12 @@
     },
     {
      "id": "stroke",
+     "watch": [
+      "fieldFig",
+      "pathway3d",
+      "pL",
+      "pR"
+     ],
      "group": "Pathways to the brain",
      "name": "A stroke at the back of the brain",
      "params": {
@@ -954,6 +1013,11 @@
     },
     {
      "id": "neuritis",
+     "watch": [
+      "fieldFig",
+      "pathway3d",
+      "pRapd"
+     ],
      "group": "Pathways to the brain",
      "name": "A painful blur in one eye",
      "params": {

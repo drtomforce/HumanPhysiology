@@ -1573,6 +1573,13 @@
    "scenarios": [
     {
      "id": "prolactinoma",
+     "watch": [
+      "pitFig",
+      "pitChart",
+      "pPrl",
+      "pLh",
+      "pSex"
+     ],
      "group": "Pituitary",
      "name": "Missed periods and milk: a prolactinoma",
      "params": {
@@ -1585,6 +1592,13 @@
     },
     {
      "id": "prlcab",
+     "watch": [
+      "pitFig",
+      "pitChart",
+      "pPrl",
+      "pLh",
+      "pSex"
+     ],
      "group": "Pituitary",
      "name": "The prolactinoma on cabergoline",
      "params": {
@@ -1598,6 +1612,13 @@
     },
     {
      "id": "macro",
+     "watch": [
+      "pitFig",
+      "pitChart",
+      "pField",
+      "pFt4",
+      "pTsh"
+     ],
      "group": "Pituitary",
      "carry": [
       {
@@ -1617,6 +1638,12 @@
     },
     {
      "id": "acromegaly",
+     "watch": [
+      "pitFig",
+      "pitChart",
+      "pIgf",
+      "pGhn"
+     ],
      "group": "Pituitary",
      "name": "Rings that no longer fit: acromegaly",
      "params": {
@@ -1628,6 +1655,12 @@
     },
     {
      "id": "cushingd",
+     "watch": [
+      "adrChart",
+      "pitFig",
+      "cC9",
+      "cActh"
+     ],
      "group": "Pituitary",
      "carry": [
       {
@@ -1648,6 +1681,13 @@
     },
     {
      "id": "hashimoto",
+     "watch": [
+      "thyLog",
+      "thyFig",
+      "tTSH",
+      "tFT4",
+      "tHr"
+     ],
      "starter": true,
      "group": "Thyroid",
      "name": "Tired and cold: Hashimoto's thyroiditis",
@@ -1659,6 +1699,12 @@
     },
     {
      "id": "hashit4",
+     "watch": [
+      "thyChart",
+      "thyLog",
+      "tTSH",
+      "tFT4"
+     ],
      "group": "Thyroid",
      "name": "Hashimoto's on levothyroxine",
      "params": {
@@ -1670,6 +1716,13 @@
     },
     {
      "id": "graves",
+     "watch": [
+      "thyLog",
+      "thyFig",
+      "tTSH",
+      "tFT4",
+      "tHr"
+     ],
      "starter": true,
      "group": "Thyroid",
      "carry": [
@@ -1689,6 +1742,13 @@
     },
     {
      "id": "gravescbz",
+     "watch": [
+      "thyChart",
+      "thyLog",
+      "tFT4",
+      "tTSH",
+      "tFT3"
+     ],
      "group": "Thyroid",
      "name": "Graves' disease on carbimazole",
      "params": {
@@ -1700,6 +1760,13 @@
     },
     {
      "id": "iodine",
+     "watch": [
+      "thyFig",
+      "thyLog",
+      "tVol",
+      "tUp",
+      "tStore"
+     ],
      "group": "Thyroid",
      "name": "Not enough iodine",
      "params": {
@@ -1710,6 +1777,14 @@
     },
     {
      "id": "addison",
+     "watch": [
+      "adrChart",
+      "adrFig",
+      "cC9",
+      "cActh",
+      "cNa",
+      "cK"
+     ],
      "starter": true,
      "group": "Adrenal",
      "name": "Exhausted and salt-craving: Addison's disease",
@@ -1722,6 +1797,12 @@
     },
     {
      "id": "addisonhc",
+     "watch": [
+      "adrChart",
+      "cC9",
+      "cActh",
+      "cNa"
+     ],
      "group": "Adrenal",
      "name": "Addison's disease on replacement",
      "params": {
@@ -1734,6 +1815,13 @@
     },
     {
      "id": "predstop",
+     "watch": [
+      "adrChart",
+      "adrFig",
+      "cC9",
+      "cActh",
+      "cSst"
+     ],
      "group": "Adrenal",
      "carry": [
       {
@@ -1754,6 +1842,12 @@
     },
     {
      "id": "adrad",
+     "watch": [
+      "adrFig",
+      "adrChart",
+      "cC9",
+      "cActh"
+     ],
      "group": "Adrenal",
      "carry": [
       {
@@ -1772,6 +1866,11 @@
     },
     {
      "id": "phaeo",
+     "watch": [
+      "adrFig",
+      "cAdr",
+      "cBp"
+     ],
      "group": "Adrenal",
      "name": "Attacks of pounding headache: phaeochromocytoma",
      "params": {

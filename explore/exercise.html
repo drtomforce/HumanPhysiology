@@ -2155,6 +2155,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "walk",
+    "watch": ["mapFig", "fuelChart", "hrPk", "pctPk", "fatG", "choG"],
     "starter": true,
     "group": "Effort",
     "name": "A brisk walk",
@@ -2168,6 +2169,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "sprint",
+    "watch": ["heartChart", "mapFig", "hrPk", "lacPk", "phMin"],
     "starter": true,
     "group": "Effort",
     "name": "Three minutes flat out",
@@ -2182,6 +2184,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "race",
+    "watch": ["heartChart", "rampChart", "coPk", "vo2Pk", "lacPk"],
     "group": "Effort",
     "name": "A 10 km race, trained",
     "params": {
@@ -2210,6 +2213,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "wall",
+    "watch": ["fuelChart", "mapFig", "glyM", "glyL", "gluMin"],
     "starter": true,
     "group": "The marathon",
     "name": "A marathon without fuel",
@@ -2233,6 +2237,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "wallFuel",
+    "watch": ["fuelChart", "mapFig", "glyM", "glyL"],
     "group": "The marathon",
     "name": "A fuelled marathon",
     "params": {
@@ -2257,6 +2262,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "heat",
+    "watch": ["fuelChart", "heartChart", "tcPk", "bm", "drift", "svEnd"],
     "group": "Heat and drugs",
     "name": "A humid day, no water",
     "params": {
@@ -2291,6 +2297,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "overdrink",
+    "watch": ["fuelChart", "na", "bm", "sweat"],
     "group": "The marathon",
     "name": "Five hours, drinking at every station",
     "params": {
@@ -2306,6 +2313,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "beta",
+    "watch": ["heartChart", "rampChart", "hrPk", "svPk", "coPk"],
     "group": "Heat and drugs",
     "name": "The evening run on a β-blocker",
     "params": {

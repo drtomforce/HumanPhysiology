@@ -754,6 +754,12 @@
    "scenarios": [
     {
      "id": "choking",
+     "watch": [
+      "throatFig",
+      "swallowFig",
+      "aVe",
+      "aOpen"
+     ],
      "starter": true,
      "group": "Swallowing",
      "name": "A lump of steak at dinner",
@@ -766,6 +772,13 @@
     },
     {
      "id": "stroke",
+     "watch": [
+      "swallowFig",
+      "evChart",
+      "sPas",
+      "sDelay",
+      "sGap"
+     ],
      "group": "Swallowing",
      "carry": [
       {
@@ -785,6 +798,13 @@
     },
     {
      "id": "thick",
+     "watch": [
+      "swallowFig",
+      "evChart",
+      "sPas",
+      "sDelay",
+      "sGap"
+     ],
      "group": "Swallowing",
      "name": "Thickened drinks after the stroke",
      "params": {
@@ -797,6 +817,12 @@
     },
     {
      "id": "older",
+     "watch": [
+      "swallowFig",
+      "evChart",
+      "sDelay",
+      "sRes"
+     ],
      "group": "Swallowing",
      "name": "Eighty-five and slower to swallow",
      "params": {
@@ -807,6 +833,12 @@
     },
     {
      "id": "achalasia",
+     "watch": [
+      "hrmChart",
+      "swallowFig",
+      "sIrp",
+      "sChi"
+     ],
      "group": "Swallowing",
      "name": "Food that won’t go down",
      "params": {
@@ -818,6 +850,11 @@
     },
     {
      "id": "gord",
+     "watch": [
+      "hrmChart",
+      "sAet",
+      "sEpi"
+     ],
      "starter": true,
      "group": "Heartburn",
      "name": "Heartburn every evening",
@@ -830,6 +867,11 @@
     },
     {
      "id": "ppi",
+     "watch": [
+      "hrmChart",
+      "sAet",
+      "sEpi"
+     ],
      "group": "Heartburn",
      "name": "Heartburn treated with a PPI",
      "params": {
@@ -842,6 +884,13 @@
     },
     {
      "id": "laryngitis",
+     "watch": [
+      "glottisFig",
+      "voiceChart",
+      "vF0",
+      "vHnr",
+      "vJit"
+     ],
      "group": "Voice",
      "name": "Laryngitis after a cold",
      "params": {
@@ -852,6 +901,13 @@
     },
     {
      "id": "palsy",
+     "watch": [
+      "glottisFig",
+      "voiceChart",
+      "vHnr",
+      "vMpt",
+      "vFlow"
+     ],
      "group": "Voice",
      "name": "Hoarse after a thyroid operation",
      "params": {
@@ -863,6 +919,11 @@
     },
     {
      "id": "helium",
+     "watch": [
+      "voiceChart",
+      "vF1",
+      "vF2"
+     ],
      "group": "Voice",
      "name": "A breath of helium",
      "params": {
@@ -873,6 +934,13 @@
     },
     {
      "id": "osa",
+     "watch": [
+      "nightChart",
+      "sleepFig",
+      "nAhi",
+      "nMin",
+      "nT90"
+     ],
      "starter": true,
      "group": "Sleep",
      "carry": [
@@ -894,6 +962,13 @@
     },
     {
      "id": "cpap",
+     "watch": [
+      "nightChart",
+      "sleepFig",
+      "nAhi",
+      "nMin",
+      "nT90"
+     ],
      "group": "Sleep",
      "name": "The same snorer on CPAP",
      "params": {
@@ -907,6 +982,12 @@
     },
     {
      "id": "tonsils",
+     "watch": [
+      "nightChart",
+      "sleepFig",
+      "nAhi",
+      "nMin"
+     ],
      "group": "Sleep",
      "name": "A five-year-old who snores",
      "params": {

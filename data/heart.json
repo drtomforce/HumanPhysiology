@@ -1596,6 +1596,14 @@
     },
     {
      "id": "inferiorCHB",
+     "watch": [
+      "apStrip",
+      "ecg12",
+      "bullseye",
+      "hr",
+      "co",
+      "bp"
+     ],
      "group": "Coronary arteries",
      "name": "Inferior heart attack with complete heart block",
      "params": {
@@ -1607,6 +1615,14 @@
     },
     {
      "id": "anteriorMI",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "pvloop",
+      "ef",
+      "co",
+      "bp"
+     ],
      "group": "Coronary arteries",
      "carry": [
       {
@@ -1628,6 +1644,11 @@
     },
     {
      "id": "angina",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "corFlow"
+     ],
      "group": "Coronary arteries",
      "name": "Angina on exercise",
      "params": {
@@ -1640,6 +1661,11 @@
     },
     {
      "id": "unstable",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "corFlow"
+     ],
      "group": "Coronary arteries",
      "name": "Angina at rest",
      "params": {
@@ -1651,6 +1677,11 @@
     },
     {
      "id": "marginal",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "corFlow"
+     ],
      "group": "Coronary arteries",
      "name": "Narrowed side branch on exercise",
      "params": {
@@ -1663,6 +1694,11 @@
     },
     {
      "id": "lbbbMI",
+     "watch": [
+      "ecg12",
+      "bullseye",
+      "apStrip"
+     ],
      "group": "Coronary arteries",
      "name": "Heart attack hidden by LBBB",
      "params": {
@@ -1674,6 +1710,13 @@
     },
     {
      "id": "failure",
+     "watch": [
+      "pvloop",
+      "wiggers",
+      "ef",
+      "edv",
+      "co"
+     ],
      "group": "Pump and pressure",
      "carry": [
       {
@@ -1694,6 +1737,12 @@
     },
     {
      "id": "htn",
+     "watch": [
+      "pvloop",
+      "wiggers",
+      "bp",
+      "esv"
+     ],
      "group": "Pump and pressure",
      "carry": [
       {
@@ -1729,6 +1778,12 @@
     },
     {
      "id": "athero",
+     "watch": [
+      "corCanvas",
+      "pleth",
+      "si",
+      "crest"
+     ],
      "group": "Coronary arteries",
      "name": "Widespread atherosclerosis",
      "params": {
@@ -1739,6 +1794,12 @@
     },
     {
      "id": "athlete",
+     "watch": [
+      "apStrip",
+      "pvloop",
+      "hr",
+      "sv"
+     ],
      "group": "Healthy hearts",
      "name": "Athlete’s heart at rest",
      "params": {
@@ -1750,6 +1811,13 @@
     },
     {
      "id": "sepsis",
+     "watch": [
+      "pvloop",
+      "pleth",
+      "bp",
+      "hr",
+      "ef"
+     ],
      "group": "Pump and pressure",
      "carry": [
       {
@@ -1791,6 +1859,12 @@
     },
     {
      "id": "msAF",
+     "watch": [
+      "phono",
+      "apStrip",
+      "hr",
+      "sv"
+     ],
      "group": "Valves",
      "name": "Mitral stenosis with atrial fibrillation",
      "params": {

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tap to enlarge · reader-experience lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+html,body{height:100%}
+body{max-width:none;padding:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:var(--surface-2)}
+.seg button{font:500 13px/1 var(--sans);color:inherit;background:none;border:0;border-radius:999px;padding:8px 12px;min-height:32px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+iframe{flex:1;width:100%;min-height:0;border:0}
+#msg{padding:16px;margin:0}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header>
+  <h1>Tap to enlarge a figure's panel</h1>
+  <div class="seg" id="figs" role="group" aria-label="Figure">
+    <button type="button" data-v="obesity">Obesity</button><button type="button" data-v="exercise">Exercise</button></div>
+  <div class="seg" id="modes" role="group" aria-label="Version of the page">
+    <button type="button" data-v="now">As it is</button><button type="button" data-v="enlarge">Enlarge</button></div>
+</header>
+<p id="msg" role="status" hidden></p>
+<iframe id="page" title="The site's page"></iframe>
+<script src="enlarge.js"></script>
+<script>
+"use strict";
+/* The site's own page in a frame, with enlarge.js added to it from here: nothing is copied, so
+   the prototype never drifts from the page, and "As it is" is the page itself. */
+const PAGES = { obesity: ["obesity", "obFig", "cascade", "scenario=obese"], exercise: ["exercise", "mapFig", "map", ""] };
+const q = new URLSearchParams(location.search), frame = document.getElementById("page"), msg = document.getElementById("msg");
+let fig = PAGES[q.get("fig")] ? q.get("fig") : "obesity", mode = q.get("mode") === "now" ? "now" : "enlarge", tool = null;
+function sync(){
+  for (const [id, v] of [["figs", fig], ["modes", mode]])
+    document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  try { history.replaceState(null, "", `?fig=${fig}&mode=${mode}`); } catch(e){}
+}
+function open(){
+  const [page, , sec, extra] = PAGES[fig];
+  tool = null;
+  frame.src = `../../explore/${page}.html?${extra}#${sec}`;
+}
+frame.addEventListener("load", () => {
+  let doc = null;
+  try { doc = frame.contentDocument; } catch(e){}
+  if (!doc){
+    msg.hidden = false;
+    msg.textContent = "This prototype adds to the site's own page, which a browser only allows over http. Run “python3 -m http.server” in the repository's folder and open http://localhost:8000/lab/stories/.";
+    return;
+  }
+  msg.hidden = true;
+  const svg = Object.values(PAGES).map(p => doc.getElementById(p[1])).find(Boolean);
+  tool = svg ? enlargePanels(svg) : null;
+  if (tool) tool.on(mode === "enlarge");
+});
+document.getElementById("figs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.v !== fig){ fig = b.dataset.v; sync(); open(); } });
+document.getElementById("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ mode = b.dataset.v; sync(); if (tool) tool.on(mode === "enlarge"); } });
+sync(); open();
+</script>
+</body></html>

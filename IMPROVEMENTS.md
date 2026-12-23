@@ -339,3 +339,22 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.
+
+## 11. Lab: what the videos teach
+
+**The question:** evaluate the scenarios of the videos in the `HumanPhysiologyMarketing` repo. What can we learn that can be adopted directly on the site to improve the user experience?
+
+A first pass (2026-12-23) read the shot lists of all 156 video projects. Each is filmed on the live site, so whatever a video had to add, enlarge or move is something a reader has to do without. There are no viewer numbers behind this: each idea is a guess until readers have tried it. Try them on one unlisted page, `lab/stories/` (an exception to the 3D branches' hold on `lab/`, see rule 8 in [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)), and move into the shared engine only what helps. Best value first:
+
+1. **Labels that can be read on a phone.** Eight videos enlarge one panel of a figure. At 390 px wide, the labels of `obFig` (obesity) and `mapFig` (exercise) are 6–7 px tall. A prototype is in [`lab/stories/`](lab/stories/README.md): tap a panel and it fills the width (labels about 17 px), with its text below. Open: try it with readers; an export made while a panel is enlarged must show the whole figure.
+2. **A part's text where the reader is looking.** Eleven videos pick a part, then move to its text. On a phone the text opened below the screen in two of the five figures measured: `bileFig` (liver) and `loopFig` (blood). Try: the first sentence directly under the figure. Measure the other figures first.
+3. **Say what to watch.** The videos point at one thing ("Watch the blue line: body mass lost"). They already pair 36 of the site's scenarios with a figure: use those pairs as a first draft of the missing `watch` hints ([7.2](#72-focus-mode)), each with one such line.
+4. **Play the change.** Nineteen videos move a slider on an organ or explore page, because the change explains more than the end state. On the site a scenario jumps to its end, and the figure that matters can stand still: the density chart in bones `astronaut`, the sun figure in skin `wintersun`, the focusing figure in eyes `myopia`. Try: a *Show the change* button that glides from healthy to the scenario in about 5 seconds; with *Reduce motion*, a before and after instead.
+5. **Short stories across pages.** 93 videos use more than one page, usually in four or five steps of a sentence or two, and the series end by naming what comes next. Try three as guide paths, which can already cross pages ([10.1](#101-the-guide)): a bite of bread until it is breathed out, a fright until the goosebumps, and why urine is yellow. 57 videos also raise the reading level as they go: try that in one story.
+6. **Start from an everyday question.** Many videos open with one ("Why do you shiver when you're hot?"), the site with an organ or a system. Try: a few such questions on the body view, each opening the section that answers it. This could also lead to the explore pages that only chips link to ([10.1](#101-the-guide)).
+
+Also check whether *Listen* is too quiet for asthma on the lungs page: the videos measured it about 10 dB below the heart murmurs and had to raise it.
+
+**Leave in the videos:** the voiceover, music, intros and countdowns. The site is read at the reader's own pace.
+
+**Done when** a few readers, on a phone and a desktop, have tried each idea against the page as it is, with the same task (find the answer, then say why), and each idea is either planned in its own section above or dropped. Every new sentence goes through the fact check.

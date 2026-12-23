@@ -27,12 +27,12 @@ The blood pressure, The big arteries, The heart, The kidneys, The brain.
 Ready-made cases the page's model runs. Each starts with https://drtomforce.github.io/HumanPhysiology/explore/hypertension.html?scenario=<id>.
 
 - Untreated:
-  - **160/100 at 45, never treated** (`scenario=untreated`): Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about twice as fast as with age alone.
-  - **150/95, a smoker with diabetes** (`scenario=risky`): Hypertension, smoking and diabetes together, all untreated: the hazards multiply, the kidneys fail decades early and few such men reach 85 free of an event.
+  - **160/100 at 45, never treated** (`scenario=untreated`): Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about one and a half times as fast as with age alone.
+  - **150/95, a smoker with diabetes** (`scenario=risky`): Hypertension, smoking and diabetes together, all untreated: the hazards multiply, chronic kidney disease comes about 20 years early and few such men reach 85 free of an event.
 - Treated:
   - **Treated from 50** (`scenario=early`): Treatment from 50 to a systolic pressure under 140 mmHg, with three to four drugs as he ages: hypertrophy regresses, the eGFR decline slows and most of the excess risk is gone.
   - **Treated from 70** (`scenario=late`): Treatment from 70: the pressure is controlled and the stroke risk falls within a couple of years, but 25 years of lost kidney function do not come back.
-  - **Treated from 50, under 130** (`scenario=intensive`): A lower target, under 130 mmHg systolic, as in the SPRINT trial: more drugs, a little less risk of each event.
+  - **Treated from 50, under 130** (`scenario=intensive`): A lower target, under 130 mmHg systolic: more drugs, a little less risk of each event.
   - **150/95, salt cut to 5 g** (`scenario=salt`): Stage 1 hypertension and a salt intake cut from 9 to 5 g a day: systolic pressure about 5 mmHg lower, for life, without a drug.
 
 ### Predict, then watch
@@ -53,7 +53,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Nocturnal dipping of 10–20% is normal; non-dipping and nocturnal hypertension, found on 24-hour ambulatory monitoring, predict cardiovascular events better than clinic readings. Obstructive sleep apnoea is a common, treatable cause.
 
-**PhD / MD:** Night-time ambulatory systolic pressure is the strongest blood-pressure predictor of events in the ambulatory cohorts (IDACO). This page uses one usual systolic pressure per year and does not model the daily rhythm.
+**PhD / MD:** In the ambulatory cohorts (IDACO), 24-hour and night-time systolic pressure predict death and cardiovascular events even after adjusting for clinic readings, though they improve risk models only slightly (Yang 2019). This page uses one usual systolic pressure per year and does not model the daily rhythm.
 
 ### Rest
 
@@ -93,7 +93,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Hypertension is a cascade of target-organ damage: large-artery stiffening, left ventricular hypertrophy, nephrosclerosis with albuminuria, and small-vessel disease in the brain and retina. Several of these loops feed back, so a raised pressure and its damage reinforce each other with age.
 
-**PhD / MD:** The figure shows one man's state at the playhead: pressure, aortic pulse wave velocity, left ventricular mass index, eGFR and albuminuria, and the annual hazard of stroke. Each organ responds to a different memory of the pressure: the heart over about two years, the arteries over five, the kidneys' losses for good.
+**PhD / MD:** The figure shows one man's state at the playhead: pressure, aortic pulse wave velocity, left ventricular mass index, eGFR and albuminuria, and the annual hazard of stroke. Each organ responds to a different memory of the pressure: the heart over about two years, the arteries over five, the kidneys' losses for good. Key sources: Franklin et al. 1997 (pressure with age); Reference Values for Arterial Stiffness' Collaboration 2010 (pulse wave velocity); Lang et al. 2015 (left ventricular mass); KDIGO 2024 (eGFR and albuminuria).
 
 ## The pressure and its damage over forty years
 
@@ -103,7 +103,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Systolic pressure rises with age as the aorta stiffens; diastolic pressure falls after about 60, so isolated systolic hypertension dominates late life (Franklin 1997). Left ventricular mass follows the recent systolic load, the eGFR falls faster above about 125 mmHg, and albuminuria rises with the pressure. Treatment is titrated drug by drug to the target you set.
 
-**PhD / MD:** Each year the untreated pressure is built from a mean pressure that rises to 60 and a pulse pressure that scales with aortic pulse wave velocity (age, smoking and five years' memory of the mean pressure). Drugs are added one at a time, each lowering systolic pressure by about 10 mmHg (more at higher pressure, after Law 2009), until the target is met or four are used.
+**PhD / MD:** Each year the untreated pressure is built from a mean pressure that rises to 60 and a pulse pressure that scales with aortic pulse wave velocity (age, smoking and five years' memory of the mean pressure). Drugs are added one at a time, each lowering systolic pressure by about 10 mmHg (more at higher pressure, after Law 2009), until the target is met or four are used. Key sources: Franklin et al. 1997; Reference Values for Arterial Stiffness' Collaboration 2010; He et al. 2013 (salt); Law et al. 2009 (drugs).
 
 ## When the damage turns into events
 
@@ -113,7 +113,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Each event's yearly hazard rises with age and with the systolic pressure, by the hazard ratios per 10 mmHg from the trials (Ettehad 2016: stroke 1.37, coronary disease 1.20, heart failure 1.39), with a smaller relative effect in old age as in the observational data. Stroke and heart attacks follow the pressure of the last year or so; heart failure and atrial fibrillation follow the heart's structural load.
 
-**PhD / MD:** Cause-specific hazards are Gompertz-like in age and log-linear in systolic pressure, scaled by smoking and diabetes; the cumulative incidence of each is computed with death as a competing risk, and event-free survival with all of them. Death from other causes and cardiovascular death are their own hazards. The baselines are illustrative, chosen so a normotensive man's lifetime risks are of the published order.
+**PhD / MD:** Cause-specific hazards are Gompertz-like in age and log-linear in systolic pressure, scaled by smoking and diabetes; the cumulative incidence of each is computed with death as a competing risk, and event-free survival with all of them. Death from other causes and cardiovascular death are their own hazards. The baselines are illustrative, chosen so a normotensive man's lifetime risks are of the published order. Key sources: Lewington et al. 2002; Ettehad et al. 2016; for lifetime risks, Framingham (Lloyd-Jones et al. 2002, 2004; Seshadri et al. 2006).
 
 ## The same man, four plans
 
@@ -121,9 +121,9 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Four plans for the man you set up above: no treatment, treatment from 70, from 50 to under 140 mmHg, and from 50 to under 130. Compare the pressure and the chance of reaching each age free of a stroke, a heart attack, heart failure and atrial fibrillation.
 
-**College:** The four plans differ in when treatment starts and in its target. Stroke risk falls within a year or two of lowering the pressure; the thickened heart remodels back over years; the kidney function already lost does not come back. The lower target (SPRINT) buys a little more, at the cost of more drugs.
+**College:** The four plans differ in when treatment starts and in its target. Stroke risk falls within a year or two of lowering the pressure; the thickened heart remodels back over years; the kidney function already lost does not come back. The lower target buys a little more, at the cost of more drugs; SPRINT, which aimed lower still (under 120 mmHg), found fewer events than under 140.
 
-**PhD / MD:** The table reads each plan at 85. The difference between starting at 50 and at 70 is the legacy of twenty years of untreated load: in this model it lives in the lost eGFR and in the delayed regression of left ventricular mass and arterial stiffness.
+**PhD / MD:** The table reads each plan at 85. The difference between starting at 50 and at 70 is the legacy of twenty years of untreated load: in this model it lives in the lost eGFR and in the delayed regression of left ventricular mass and arterial stiffness. Key sources: SPRINT Research Group 2015; Beckett et al. 2008 (HYVET); ESC 2024 guidelines.
 
 ## High blood pressure through every system
 
@@ -133,7 +133,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Each system's card below says what it does to blood pressure, or what blood pressure does to it, and links to that system animated on the whole body.
 
-**PhD / MD:** Each system's card links back to the body view with that system live.
+**PhD / MD:** Each system's card links back to the body view with that system live. Key sources: Appel et al. 1997 (DASH); Neter et al. 2003 (weight); Cornelissen and Smart 2013 (exercise); Monticone et al. 2017 (aldosteronism); Pedrosa et al. 2011 (sleep apnoea); Bellamy et al. 2007 (pre-eclampsia).
 
 ## Parts
 
@@ -267,7 +267,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Regular aerobic exercise lowers resting pressure by about 5–8 mmHg in hypertension, and strong, fit muscles keep the arteries more supple.
 
-**College:** Aerobic and dynamic resistance training lower systolic pressure by about 5–8 mmHg; fitness slows arterial stiffening with age.
+**College:** Aerobic training lowers systolic pressure by about 5–8 mmHg in hypertension, dynamic resistance training by less; fitness slows arterial stiffening with age.
 
 **PhD / MD:** Exercise is not yet a control on this page; the exercise page models the pressure during exertion.
 
@@ -319,7 +319,7 @@ A normal heart: he has had no symptoms, so there has been no damage
 
 A thick-walled left ventricle
 
-**Reconcile:** Correct. Like any muscle given more work, the left ventricle has thickened (left ventricular hypertrophy). The thick wall keeps the stress on each fibre normal, but it is stiff, fills poorly and needs more blood itself, which is why his chance of heart failure and atrial fibrillation in the years ahead is several times a normal man's.
+**Reconcile:** Correct. Like any muscle given more work, the left ventricle has thickened (left ventricular hypertrophy). The thick wall keeps the stress on each fibre normal, but it is stiff, fills poorly and needs more blood itself, which is why his chance of heart failure in the years ahead is more than twice a normal man's, and his chance of atrial fibrillation is higher too.
 
 ##### Hypothesis 3
 
@@ -367,7 +367,7 @@ His stroke risk falls quickly, but his lost kidney function stays lost
 
 Nothing: after 25 years the damage is done
 
-**Reconcile:** Treatment at any age still helps. The trials in people over 80 (HYVET) showed fewer strokes and deaths within two years. The years of untreated pressure leave a legacy, but the risk from today onwards still falls.
+**Reconcile:** Treatment at any age still helps. The trial in people aged 80 and over (HYVET) showed fewer deaths and much less heart failure within two years, and probably fewer strokes. The years of untreated pressure leave a legacy, but the risk from today onwards still falls.
 
 ##### Hypothesis 4
 
@@ -385,7 +385,7 @@ His kidneys recover, but his stroke risk stays high
 
 **High school:** A 45-year-old man has a pressure of 150/95 mmHg, smokes, and has type 2 diabetes. None is treated.
 
-**College:** A 45-year-old man with untreated stage 1–2 hypertension (150/95 mmHg), current smoking and type 2 diabetes.
+**College:** A 45-year-old man with untreated stage 1 hypertension (150/95 mmHg), current smoking and type 2 diabetes.
 
 **PhD / MD:** Three independent risk factors in one man: consider how their effects on the hazards combine.
 
@@ -409,7 +409,7 @@ They add up: three small risks make one medium risk
 
 They multiply: together they are far worse than any one alone
 
-**Reconcile:** Correct. Each risk factor multiplies the yearly hazard, so together they compound. His chance of reaching 85 alive and free of a stroke, a heart attack, heart failure and atrial fibrillation is a small fraction of a healthy man's, and his kidneys fail decades earlier, because diabetes and high pressure attack the same filters.
+**Reconcile:** Correct. Each risk factor multiplies the yearly hazard, so together they compound. His chance of reaching 85 alive and free of a stroke, a heart attack, heart failure and atrial fibrillation is a small fraction of a healthy man's, and he reaches chronic kidney disease about 20 years earlier, because diabetes and high pressure attack the same filters.
 
 **Deeper:** Cardiovascular risk factors act multiplicatively on the hazard, which is why risk scores (SCORE2, Framingham) are built on log-linear models, and why treating the pressure matters most in those at highest absolute risk. Diabetes and hypertension together are the leading causes of kidney failure; albuminuria marks the damage early, and ACE inhibitors or ARBs, SGLT2 inhibitors and stopping smoking all slow it.
 
@@ -449,7 +449,7 @@ They multiply: together they are far worse than any one alone
 
 #### Smoke
 
-**Middle school:** Smoking stiffens his arteries and roughly doubles his chance of a stroke or a heart attack.
+**Middle school:** Smoking stiffens his arteries and nearly doubles his risk of a stroke or a heart attack in any one year.
 
 **High school:** Smoking adds to arterial stiffness and multiplies the hazard of stroke and heart attack by about 1.8.
 
@@ -533,9 +533,9 @@ They multiply: together they are far worse than any one alone
 
 **Middle school:** A man whose blood pressure is 160 over 100 at 45 and who never takes treatment, because he feels fine. Watch his heart thicken, his kidneys slow down and his risks climb.
 
-**High school:** Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about twice as fast as with age alone.
+**High school:** Untreated stage 2 hypertension from 45: the pressure climbs past 180 mmHg systolic in his seventies, the left ventricle thickens and the eGFR falls about one and a half times as fast as with age alone.
 
-**College:** Stage 2 hypertension (160/100 mmHg at 45), untreated: progressive stiffening and isolated systolic hypertension later, left ventricular hypertrophy from the start, albuminuria and a falling eGFR, and several times the risk of each event.
+**College:** Stage 2 hypertension (160/100 mmHg at 45), untreated: progressive stiffening and isolated systolic hypertension later, left ventricular hypertrophy from the start, albuminuria and a falling eGFR, and a higher risk of every event: about two and a half times for stroke and heart failure by 85, less for heart attack and atrial fibrillation.
 
 **PhD / MD:** SBP 160 at 45, untreated: the cascade without intervention, the reference for the other plans.
 
@@ -585,9 +585,9 @@ They multiply: together they are far worse than any one alone
 
 **Middle school:** Treatment from 50 again, but aiming lower: under 130. It takes more tablets, and it saves a little more.
 
-**High school:** A lower target, under 130 mmHg systolic, as in the SPRINT trial: more drugs, a little less risk of each event.
+**High school:** A lower target, under 130 mmHg systolic: more drugs, a little less risk of each event. The SPRINT trial went further, comparing under 120 with under 140, and found fewer events.
 
-**College:** Intensive treatment to under 130 mmHg from 50 (SPRINT, ESC 2024 target of 120–129 mmHg where tolerated): fewer events than the standard target, with more drugs and more side effects such as falls in pressure on standing and a first dip in eGFR.
+**College:** Intensive treatment to under 130 mmHg from 50 (ESC 2024 target of 120–129 mmHg where tolerated; SPRINT aimed for under 120): fewer events than the standard target, with more drugs and more side effects such as low pressure, fainting and acute kidney injury.
 
 **PhD / MD:** Target SBP < 130: the marginal benefit over < 140 at the cost of more drugs, which the model counts; the haemodynamic eGFR dip and adverse events are not modelled.
 
@@ -605,7 +605,7 @@ They multiply: together they are far worse than any one alone
 
 **Middle school:** A man with a pressure of 150 over 95 who also smokes and has type 2 diabetes. The three risks multiply each other.
 
-**High school:** Hypertension, smoking and diabetes together, all untreated: the hazards multiply, the kidneys fail decades early and few such men reach 85 free of an event.
+**High school:** Hypertension, smoking and diabetes together, all untreated: the hazards multiply, chronic kidney disease comes about 20 years early and few such men reach 85 free of an event.
 
 **College:** Untreated hypertension with smoking and type 2 diabetes: multiplicative hazards, albuminuria from the start and a steep eGFR decline. The setting in which treating the pressure prevents the most events.
 

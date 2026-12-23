@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>The digestive tract · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css"><link rel="stylesheet" href="style.css">
+<header><a href="../index.html">← 3D physiology lab</a><a id="link" href="closeup.html">Look inside the wall</a></header>
+<h1>The digestive tract</h1>
+<p>Follow a meal from the stomach to the colon. Compare how fast a healthy stomach and one with diabetic gastroparesis empty.</p>
+<nav aria-label="Simulation"><label>Meal <select><option value="mixed">Mixed meal</option><option value="toast">Toast and jam</option><option value="fryup">Fatty meal</option><option value="milk">Milk</option><option value="water">Water</option></select></label><button id="play">Pause</button><button data-time="120">2 hours</button><button data-time="240">4 hours</button><button id="gp" aria-pressed="false">Diabetic gastroparesis</button><output></output></nav>
+<main><section><h2>Digestive tract in 3D</h2>
+<canvas height="470" data-export-name="Digestive tract in 3D" role="img" aria-label="Whole digestive tract from the oesophagus to the anus. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Front</button><button data-view="whole" aria-pressed="true">Whole stomach</button><button data-view="open" aria-pressed="false">Open stomach</button><button data-view="neighbours" aria-pressed="true">Neighbours</button></div>
+<p>The stomach widens as it fills. Rotate to see the duodenum curl behind it.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>The same meal on the diagram</h2>
+<svg id="tractFig" data-export-name="Digestive tract" viewBox="0 0 596 620" role="img" aria-label="The digestive tract from the oesophagus to the anus, with the latest meal moving through it"></svg>
+<div class="key"><span><i style="--c:var(--chyme)"></i>The meal</span><span><i style="--c:var(--acid)"></i>Acid</span><span><i style="--c:var(--s6)"></i>Waste and bacteria</span><span><i style="--c:var(--water)"></i>Water (cholera)</span></div>
+<h2>Meal left in the stomach</h2>
+<svg id="trace" viewBox="0 0 480 160" role="img" aria-label="Percentage of the meal left in the stomach over eight hours. The dashed line shows the healthy comparison when enabled."></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="anatomy.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="inputs.js"></script><script src="page.js"></script></html>

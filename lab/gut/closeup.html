@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>The gut wall · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css"><link rel="stylesheet" href="style.css">
+<header><a href="../index.html">← 3D physiology lab</a><a id="link" href="index.html">Back to the whole tract</a></header>
+<h1>The gut wall</h1>
+<p>Pacemaker cells set the beat. When a slow wave carries spikes, the rings of muscle squeeze and push the contents on.</p>
+<nav aria-label="Simulation"><label>Place <select><option value="stomach">Stomach</option><option value="duodenum">Duodenum</option><option value="ileum">Ileum</option><option value="colon">Colon</option></select></label><button id="play">Pause</button><output></output></nav>
+<main><section><h2>Gut wall in 3D</h2>
+<canvas height="400" data-export-name="Gut wall in 3D" role="img" aria-label="A piece of the gut wall, cut open to show its layers. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Front</button></div>
+<p>Each layer stops short of the one inside it. The cut shows them all.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>The layers in section</h2>
+<svg id="zoomFig" data-export-name="Gut wall close-up" viewBox="0 0 560 400" role="img" aria-label="A close-up of the gut wall, with its layers named"></svg>
+<h2>Slow waves and force</h2>
+<svg id="trace" viewBox="0 0 480 170" role="img" aria-label="Membrane potential of the muscle with slow waves and spikes, above the force it makes"></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="anatomy.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="inputs.js"></script><script src="closeup.js"></script></html>

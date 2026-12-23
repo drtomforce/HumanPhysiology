@@ -126,9 +126,11 @@ The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown
 
 Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
 
+Gut and gut wall in `lab/gut/`, for owner review: 1.39/7.33 and 1.86/10.09 ms. Compare healthy emptying with diabetic gastroparesis at two and four hours. Its README lists what is illustrative. At promotion, correct the acid dots on `organs/gut.html`, which are drawn outside the stomach.
+
 ## Queue
 
-1. Gut. Start with the whole digestive tract in `#tractFig` from `organs/gut.html`. Use `buildTract()`, `animateTract(dt)` and the meal clock to show stomach volume and transit from `Sim.R.vol`, `Sim.R.left` and `Sim.R.col`. Compare healthy emptying with diabetic gastroparesis at two and four hours. Keep the gut wall as a linked close-up.
+No open item. The gut awaits owner review.
 
 ## Blueprint for the other organs
 

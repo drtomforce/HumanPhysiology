@@ -29,10 +29,10 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
 4. **No dependencies.** Plain JavaScript and Canvas 2D, with no libraries, CDNs, npm packages, build step, WebGL or binary assets (models, textures). Geometry is generated in code. Each lab page opens straight from disk (`file://`) in a browser. Use WebGL only if this file is changed to allow it.
 5. **Work through the queue continuously.** In both interactive and scheduled runs, complete as many items in order as time allows. After each item, run both checks in rule 8, verify its acceptance criteria, remove the completed item from the queue and commit it separately. Continue automatically without asking for confirmation.
    - If an item is too large, split it into independently testable parts. Reserve time to verify the last part, record what remains and leave the lab working.
-   - Start with the first open development item. When a queue is absent, empty or ready for owner review, retain outstanding review notes and Fact lines in Status, then open the next unfinished organ in blueprint order and begin setup in the same run if time permits. Skip live organs and those awaiting review. Keep one active development queue. Owner review gates promotion only.
-   - Stop on a blocker, a failed check (rule 8), or when no eligible organs remain. Never skip a prerequisite. Record progress for the next run when time runs out.
+   - Start with the first open development item. When a queue is absent, empty or ready for owner review, retain outstanding review notes and Fact lines in Status, then open the next organ the owner has chosen (see Queue) and begin setup in the same run if time permits. If none is chosen, stop: don't pick one yourself. Keep one active development queue. Owner review gates promotion only.
+   - Stop on a blocker, a failed check (rule 8), or when no chosen organ remains. Never skip a prerequisite. Record progress for the next run when time runs out.
 6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
-7. **Keep the baseline.** `lab/heart/` always shows the current site model beside the lab model, so every change can be compared.
+7. **Keep the baseline.** `lab/heart/` shows the original heart model (from before the lab's was promoted) beside the lab model, so every change can be compared. It is not the model now in `organs/heart.html`.
 8. **End by pushing to main, but only if everything passes.**
    ```sh
    node lab/tests/lab-check.mjs lungs    # replace lungs with the organ under development
@@ -54,8 +54,10 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 |---|---|
 | `lab/index.html` | A list of the lab models, with `<meta name="robots" content="noindex">` |
 | `lab/shared/r3d.js` | The lab's own small renderer: vectors, camera, mesh builders, depth sort, lighting, picking, canvas sizing. It is shared by the lab models, and is *not* the site's shared engine |
+| `lab/shared/panel.js` | The view and layer controls and the labels, shared by every lab model except the heart and lungs, which draw their own |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
-| `lab/heart/index.html` | The baseline (the site's `Cor3D`, copied unchanged) beside the lab model, with controls and a performance readout |
+| `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
+| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The contract: what the heart model must keep
@@ -108,27 +110,31 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 ## Status
 
-Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive’s simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
+Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-The heart and lungs are live. The lungs use one simulation for the 2D and 3D views, with 3D selected by default. Check first-load visibility, switching and exports with `node tests/lung-views-check.mjs`.
+Ten organs are live, each in `organs/<organ>.html`. To review one, compare the lab model with its deep dive using the healthy comparison and slow motion controls, and review sustained drag separately. Timings are desktop / 4× slowdown in ms per frame.
 
-Whole-organ correction for owner review. The default view shows the whole organ. The nephron, neuron and basilar membrane are optional close-ups.
+| Organ | Page check | Open follow-up |
+|---|---|---|
+| Heart | `node tests/scenario-check.mjs heart` | Recheck during heart or shared renderer work: it has exceeded 12 ms at 4× slowdown. The lab model last measured 2.10 / 7.67, with 1,406 faces on desktop and 657 under slowdown |
+| Lungs | `node tests/lung-views-check.mjs` | None |
+| Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
+| Brain: brain, neuron | `node tests/brain-views-check.mjs` | None |
+| Liver: liver, lobule | `node tests/liver-views-check.mjs` | Both lab models exceeded 12 ms at 4× slowdown in cloud tests. Benchmark the page with Spin on |
+| Pancreas | `node tests/organ3d-views-check.mjs` | In software rendering, turning takes up to twice as long as the live brain on a desktop |
+| Spleen: spleen, slits | the same | The slits are the slowest of these five pages at 4× slowdown |
+| Ears: ear, travelling wave | the same | As the pancreas: up to twice as long as the brain |
+| Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
+| Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
 
-For owner review, compare each model with its deep dive using the healthy comparison and slow motion controls. Timings below are desktop and 4× slowdown in ms/frame. Review sustained drag separately.
-
-- Kidney and nephron live in `organs/kidneys.html`. Follow up on continuous rotation, which exceeded the rendering budget in cloud tests. Transport markers illustrate relative changes.
-- Brain and neuron live in `organs/brain.html`. Run `node tests/brain-views-check.mjs` to check switching, selection, keyboard controls and export visibility.
-- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`, digestive tract and gut wall in `organs/gut.html`. Run `node tests/organ3d-views-check.mjs`. The five pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies. In software rendering the pancreas, ear and eye take up to twice as long per turning frame as the live brain on a desktop; the slits are the slowest at 4× slowdown. Measure Spin on a real phone.
-
-The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
-
-The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
-
-Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
+Measure Spin on a real phone for the last five. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-No open item. The gut is integrated in `organs/gut.html` and awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative.
+No open lab item, and no organ is chosen.
+
+1. **First, the open differences between the 2D and 3D figures**, listed in section 9 of [IMPROVEMENTS.md](IMPROVEMENTS.md), starting with the keyboard list of parts for the kidney and nephron. They change `organs/`, so they are done in a normal session as under Promotion. Lab runs leave them alone (rule 3).
+2. **Then a new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin, throat.
 
 ## Blueprint for the other organs
 
@@ -139,13 +145,7 @@ Open one development queue at a time under rule 5. Use the same sequence of setu
 3. Return `node`, `cam`, `step(dt, real)`, `draw()` and `focusPart(id)`. Preserve page-specific controls, labels, keyboard navigation, reduced motion, export sizing and visibility checks.
 4. Extend `lab/tests/lab-check.mjs` with that page's API, paired views and contrasting states. Apply the same desktop, throttled, phone, mesh and size budgets. Check that the motion follows the page and list changes for owner review.
 
-| Order | Geometry and inputs | Compare |
-|---|---|---|
-| 1. Lungs | Deform lobes with `Lung.S.V` and direct airway particles with `Lung.S.flow` | End inspiration and expiration, healthy and obstructed |
-| 2. Kidneys | Build glomerular loops and tubules. Read `Kid.stat()` and `nephronState()` for filtration and flow | Reference and reduced filtration |
-| 3. Brain | Highlight the active neuron using `HH.S.V` and `HH.S.spikes`. Keep single-cell activity distinct from whole-brain signals | Rest, stimulus and sodium channel blockade |
-
-For remaining organs, choose one observable process from the page and define its state mapping and comparison cases before opening its queue.
+Once the owner has chosen an organ, pick one observable process from its page and define its state mapping and comparison cases before opening its queue.
 
 ## Promotion (owner only)
 
@@ -158,6 +158,7 @@ In a normal session, on `dev`:
    - Register the figure with `O.figureView({...})` (documented in `organs/_template.html`). Scenarios, "Reset all", links, settings files and the Export menu then handle both projections, the cutaway and the camera angle.
    - A scenario keeps the reader's projection and opens only the section or overlay it needs (`wants()`). Draw every sign of a condition in both projections.
    - Use the same short names on both figures, from one table where they differ from the inspector's names. Name exports "<Figure>, 2D" and "<Figure>, 3D".
+   - Labels have no box behind them: text with a thin outline in the surface colour, and a line that stops at the text. Only the selected name is highlighted.
    - Camera buttons are Front, Left, Right, Back, Above, Below, Spin, in that order, in a labelled group. A single cell with no front (the neuron) uses Side, End, Spin.
    - The model follows the pointer: dragging right increases `yaw` and dragging down increases `pitch` (the top tips towards the reader). The arrow keys do the same.
 4. Test switching both ways on desktop and mobile. Change a setting and select a structure in each view, then switch back. Verify that both views reflect the changes and give the same readings at the same simulation time. Check that only the active view is visible, interactive and exported.

@@ -353,8 +353,8 @@
      "label": "Lungs in depth"
     },
     "ms": "Before birth the lungs are full of fluid and take very little blood: their vessels are squeezed tight. With the first breaths air replaces the fluid, the vessels open, and within minutes the lungs take all the blood the right side of the heart pumps.",
-    "hs": "Fluid-filled lungs and low oxygen keep the lungs' vessels constricted, so their resistance is high and only about a sixth of the heart's output goes through them. Breathing in air stretches the lungs and raises their oxygen, which relaxes the vessels (helped by nitric oxide): resistance falls several-fold in the first minutes, and blood flow through the lungs rises about eight times.",
-    "college": "Fetal PVR is high from hypoxic vasoconstriction and fluid-filled alveoli; pulmonary blood flow is ~15% of the combined output here. Aeration, with the rise in alveolar PO₂, nitric oxide and prostacyclin, lowers PVR by ~80–90% within minutes, so pulmonary flow rises ~8-fold and LA pressure rises (Hooper 2015). PVR keeps falling over 6–8 weeks as the medial muscle of the small arteries thins.",
+    "hs": "Fluid-filled lungs and low oxygen keep the lungs' vessels constricted, so their resistance is high and only about a sixth of the heart's output goes through them. Breathing in air stretches the lungs and raises their oxygen, which relaxes the vessels (helped by nitric oxide): resistance falls several-fold in the first minutes, and blood flow through the lungs rises about five times.",
+    "college": "Fetal PVR is high from hypoxic vasoconstriction and fluid-filled alveoli; pulmonary blood flow is ~15% of the combined output here. Aeration, with the rise in alveolar PO₂, nitric oxide and prostacyclin, lowers PVR by ~80–90% within minutes, so pulmonary flow rises ~5-fold here (8–10-fold in the lamb, whose lungs take less before birth) and LA pressure rises (Hooper 2015). PVR keeps falling over 6–8 weeks as the medial muscle of the small arteries thins.",
     "phd": "PVR falls as one exponential (τ 1 min) after the first breath at 30 s, with gas exchange on a slower τ of 4 min and remodelling over weeks (τ 10 days). In PPHN the acute fall is 2-fold (3.5-fold on inhaled nitric oxide), completed over days (τ 4 days). Surfactant, lung liquid clearance and the work of breathing are not modelled."
    },
    "fo": {
@@ -411,9 +411,9 @@
      "href": "../organs/liver.html",
      "label": "Liver in depth"
     },
-    "ms": "A small vessel that lets part of the oxygen-rich blood from the placenta skip the liver and rush to the heart, where it is aimed through the foramen ovale to the left side and the brain. It closes in the first weeks after birth.",
-    "hs": "The umbilical vein brings blood from the placenta to the liver. Part of it (more early in pregnancy) takes the ductus venosus straight into the inferior vena cava as a fast jet that crosses the foramen ovale; the rest passes through the liver first. Once the cord is clamped its flow stops, and it closes over one to three weeks.",
-    "college": "The ductus venosus carries ~20–30% of umbilical venous blood near term (more at mid-gestation, and more in hypoxia) as a high-velocity stream directed across the foramen ovale (Kiserud & Acharya 2004). It closes functionally after cord clamping and structurally in 1–3 weeks, becoming the ligamentum venosum.",
+    "ms": "A small vessel that lets part of the oxygen-rich blood from the placenta skip the liver and rush to the heart, where it is aimed through the foramen ovale to the left side and the brain. It usually closes in the first week after birth.",
+    "hs": "The umbilical vein brings blood from the placenta to the liver. Part of it (more early in pregnancy) takes the ductus venosus straight into the inferior vena cava as a fast jet that crosses the foramen ovale; the rest passes through the liver first. Once the cord is clamped its flow falls to a trickle, and it usually closes within about a week.",
+    "college": "The ductus venosus carries ~20–30% of umbilical venous blood near term (more at mid-gestation, and more in hypoxia) as a high-velocity stream directed across the foramen ovale (Kiserud & Acharya 2004). After cord clamping its flow dwindles, and it closes at about 4 days on average in term babies, about 6 in moderately preterm ones (Kondo 2001), becoming the ligamentum venosum.",
     "phd": "The model sends half the umbilical venous return through the ductus venosus (more than the human term fraction, standing in for the left hepatic venous blood that joins the same stream) and lets it cross the foramen first. Its closure has no effect once umbilical flow is zero."
    }
   },
@@ -438,7 +438,7 @@
    },
    "respiratory": {
     "ms": "Before birth the lungs are full of fluid and get little blood; the first breaths open them up. Babies breathe about 40 times a minute, adults about 14. Lungs grow until the mid-twenties and slowly lose their spring after that, much faster in some smokers.",
-    "hs": "At the first breaths, air replaces the lung fluid and the lungs' vessels relax, so their blood flow rises about eight times. Breathing rate falls as the lungs grow. Lung function peaks at about 25 and falls about 30 mL a year; in susceptible smokers nearly three times faster, until breathlessness limits life.",
+    "hs": "At the first breaths, air replaces the lung fluid and the lungs' vessels relax, so their blood flow rises about five times. Breathing rate falls as the lungs grow. Lung function peaks at about 25 and falls about 30 mL a year; in susceptible smokers nearly three times faster, until breathlessness limits life.",
     "college": "Aeration at birth lowers PVR ~8-fold within minutes; failure of that fall is PPHN. Alveoli multiply into early childhood and lung volumes grow with height; FEV₁ peaks in the mid-20s and declines with loss of elastic recoil. Smoking accelerates the decline in susceptible individuals; stopping restores the normal rate (Fletcher & Peto 1977).",
     "phd": "In the birth section aeration sets PVR and gas exchange on separate time constants. FEV₁ scales with height cubed in children and declines linearly after 25. The lungs page models mechanics and gas exchange; this page only the age course of FEV₁."
    },
@@ -628,8 +628,8 @@
      },
      "ms": "A girl whose puberty starts at about 7. She shoots up and is the tallest in her class, but her growth plates close early, and she ends up much shorter than her parents' height would suggest.",
      "hs": "Central precocious puberty: puberty four years early. The spurt comes at about 8, so she is tall for her age, but the sex hormones fuse her growth plates by about 11, cutting short years of childhood growth.",
-     "college": "Central precocious puberty (Δ −4 yr): PHV at ~7.7 and larger; fusion ~4 yr early; adult height ~12 cm below target, close to untreated series (Carel 2009). GnRH analogues delay fusion and recover much of the loss.",
-     "phd": "Earlier τ and fusion with the spurt scaled by 1.6; the net loss (~2.5 cm per year of advance, ~12 cm at 4 years) is a teaching rule rather than a fitted relation."
+     "college": "Central precocious puberty (Δ −4 yr): PHV at ~7.7 and larger; fusion ~4 yr early; adult height ~12 cm below target, near the ~10 cm lost in older untreated series, which were mostly severe, early cases; many girls who start at 6–8 lose much less (Bereket 2017). GnRH analogues delay fusion, but clearly recover height only when puberty began before 6 (Carel 2009).",
+     "phd": "Earlier τ and fusion with the spurt scaled by 1.6; the net loss (~3 cm per year of advance, ~12–13 cm at 4 years) is a teaching rule rather than a fitted relation."
     },
     {
      "id": "lateBloomer",
@@ -640,7 +640,7 @@
       "pub": "2",
       "age": "14"
      },
-     "ms": "A boy whose puberty comes two years late. At 14 he is one of the shortest of his friends, but he keeps growing for longer and catches up.",
+     "ms": "A boy whose puberty comes two years late. At 14 he is shorter than most of his friends, but he keeps growing for longer and catches up.",
      "hs": "Constitutional delay of growth and puberty: short in the early teens, a smaller spurt two years later, but more years of childhood growth, so the adult height ends close to (here a little above) the expected.",
      "college": "Constitutional delay (Δ +2 yr): height at 14 well below the median, PHV smaller and later, adult height ~+4 cm in this model (in practice usually near target, sometimes slightly below).",
      "phd": "The model's symmetric timing rule makes delay add height; real cohorts with constitutional delay often finish slightly below the mid-parental target."
@@ -656,7 +656,7 @@
      },
      "ms": "A boy whose pituitary makes too little growth hormone. He grows normally as a baby, then only a few centimetres a year, and falls further behind his friends each year.",
      "hs": "Isolated growth hormone deficiency: infancy growth is normal, because it runs on nutrition, but the childhood component needs GH. He grows about 2–3 cm a year instead of 5–6, and untreated would be a very short adult.",
-     "college": "Isolated GHD: the childhood component scaled to 0.45, velocity ~2.5–3 cm/yr from ~1 year; untreated adult height far below target. The normal first year illustrates the ICP model's GH-independent infancy component.",
+     "college": "Isolated GHD: the childhood component scaled to 0.45, velocity ~3 cm/yr at 5 and ~2.5 at 8 (about 6.6 and 5.7 without it); untreated adult height far below target. The normal first year illustrates the ICP model's GH-independent infancy component.",
      "phd": "In reality severe congenital GHD can also slow infancy growth and cause neonatal hypoglycaemia; the model's infancy component is GH-independent by construction."
     },
     {
@@ -877,7 +877,7 @@
      "ms": "The same baby given a drip of prostaglandin, which keeps the duct open. The lungs keep getting blood and the oxygen stays in the 80s until an operation can make a lasting route.",
      "hs": "An infusion of prostaglandin E₁ (alprostadil) keeps the duct open, so the lungs stay supplied from the aorta and the saturation stays around 85% while the baby is assessed for a stent or a surgical shunt.",
      "college": "Alprostadil (PGE₁) maintains ductal patency: Qp ~390 mL/kg/min and SpO₂ ~85% at day 2. It is started on suspicion of a duct-dependent lesion; apnoea is a common side effect.",
-     "phd": "PGE₁ holds the radius at 1; over weeks the falling PVR raises pulmonary flow (Qp:Qs above 2 by 8 weeks), the overcirculation that limits how long a baby can stay on it."
+     "phd": "PGE₁ holds the radius at 1; over weeks the falling PVR raises pulmonary flow (Qp:Qs ~2 at day 2, ~3 by 8 weeks), the overcirculation that limits how long a baby can stay on it."
     }
    ]
   },
@@ -893,7 +893,7 @@
      "growth"
     ],
     "setting": {
-     "ms": "Mia is 8. She has started to develop breasts and is suddenly the tallest girl in her class, taller than her friends by a head. Her parents are of average height.",
+     "ms": "Mia is 8. She has started to develop breasts and is suddenly the tallest girl in her class. Her parents are of average height.",
      "hs": "An 8-year-old girl has breast development that began a year ago and is growing fast: she is well above the average height for her age. Her parents are average height.",
      "college": "An 8-year-old girl with breast development from age 7 and rapid linear growth (height well above the median); bone age is advanced. Mid-parental height is average.",
      "phd": "A girl with thelarche at 7 and accelerated growth velocity, advanced skeletal maturation and an average mid-parental target."
@@ -921,8 +921,8 @@
        "college": "Below target: early epiphyseal fusion"
       },
       "reconcile": {
-       "ms": "Yes. The sex hormones of puberty make her shoot up, then close her growth plates. Starting four years early, she stops growing at about 11, and ends up roughly 12 cm shorter than expected. Medicine that pauses puberty can give back much of that.",
-       "college": "Correct. Precocious puberty advances both the spurt and fusion; untreated, adult height is reduced (here ~12 cm below target). GnRH analogue treatment suppresses the axis and recovers much of the loss when started early (Carel 2009)."
+       "ms": "Yes. The sex hormones of puberty make her shoot up, then close her growth plates. Starting four years early, she stops growing at about 11, and ends up roughly 12 cm shorter than expected here; many girls lose less. Medicine that pauses puberty gives back the most height when puberty began before 6.",
+       "college": "Correct. Precocious puberty advances both the spurt and fusion; untreated, adult height is reduced (here ~12 cm below target). GnRH analogue treatment suppresses the axis, but its gain in adult height is undisputed only when puberty began before 6 (Carel 2009)."
       }
      },
      {
@@ -959,9 +959,10 @@
      "adultH": "down",
      "phvAge": "down"
     },
-    "deeper": "In central precocious puberty, early reactivation of the hypothalamic GnRH pulse generator raises gonadal sex steroids, which accelerate growth (partly through amplified GH–IGF-1 pulses) and, through oestrogen acting on the growth plate, advance skeletal maturation faster than height. The epiphyses fuse early and adult height falls below the genetic target, by an average of about 10 cm or more in untreated girls with onset before 6–8 years. GnRH analogues, which desensitise pituitary GnRH receptors, halt progression and improve final height most when started young (Carel 2009). In Karlberg's ICP model the loss is the childhood component cut off by early fusion.",
+    "deeper": "In central precocious puberty, early reactivation of the hypothalamic GnRH pulse generator raises gonadal sex steroids, which accelerate growth (partly through amplified GH–IGF-1 pulses) and, through oestrogen acting on the growth plate, advance skeletal maturation faster than height. The epiphyses fuse early and adult height falls below the genetic target, by about 10 cm in older series of untreated girls, who were mostly severe, early cases; girls whose puberty starts at 6–8 or progresses slowly often lose far less (Bereket 2017). GnRH analogues, which desensitise pituitary GnRH receptors, halt progression, and their gain in final height is undisputed only when puberty began before 6 (Carel 2009). In Karlberg's ICP model the loss is the childhood component cut off by early fusion.",
     "sources": [
      "carel2009",
+     "bereket2017",
      "karlberg1989"
     ],
     "leadsTo": []
@@ -1087,7 +1088,7 @@
        "college": "Training benefits are lost by old age"
       },
       "reconcile": {
-       "ms": "The difference is still large at 80: he is as fit as an average man in his 50s.",
+       "ms": "The difference is still large at 80: he is as fit as an inactive man in his 50s.",
        "college": "Cross-sectional and longitudinal data show masters athletes keep a large V̇O₂max advantage into their 80s."
       }
      }
@@ -1103,7 +1104,7 @@
      "vo2Age": "up",
      "mus": "up"
     },
-    "deeper": "V̇O₂max is the product of maximal cardiac output and arteriovenous O₂ difference. With age, maximal heart rate falls (about 208 − 0.7 × age, independent of training: Tanaka 2001), and stroke volume and peripheral extraction decline; longitudinal data show the decline accelerates from ~3–6% per decade in the 20s–30s to over 20% per decade in the 70s, in active and sedentary people alike (Fleg 2005). Training raises the curve at every age. Because about 18 mL/kg/min is needed to live independently (Paterson 1999), a higher curve postpones the age at which that line is crossed by a decade or more: the case for exercise as the most effective intervention against frailty.",
+    "deeper": "V̇O₂max is the product of maximal cardiac output and arteriovenous O₂ difference. With age, maximal heart rate falls (about 208 − 0.7 × age, independent of training: Tanaka 2001), and stroke volume and peripheral extraction decline; longitudinal data show the decline accelerates from ~3–6% per decade in the 20s–30s to over 20% per decade in the 70s, in active and sedentary people alike (Fleg 2005). Training raises the curve at every age. Because about 18 mL/kg/min in men (15 in women) is needed to live independently at 85 (Paterson 1999), a higher curve postpones the age at which that line is crossed by years: the case for exercise as the most effective intervention against frailty.",
     "sources": [
      "fleg2005",
      "paterson1999",
@@ -1191,7 +1192,7 @@
     "deeper": "In persistent pulmonary hypertension of the newborn the normal fall in pulmonary vascular resistance at birth fails, from maladaptation (meconium aspiration, sepsis), maldevelopment or underdevelopment (congenital diaphragmatic hernia). With pulmonary arterial pressure at or above systemic, deoxygenated blood crosses the ductus arteriosus into the descending aorta and the foramen ovale into the left atrium. Because the duct inserts distal to the right subclavian artery, the right hand is pre-ductal and the feet post-ductal: a gradient of more than 3–5% places shunting at the duct, while atrial shunting lowers both. Oxygen, inhaled nitric oxide and treating the lung disease lower PVR (Abman 2015); newborn pulse-oximetry screening uses the same comparison of hand and foot.",
     "sources": [
      "abman2015",
-     "dawson2010"
+     "mariani2007"
     ],
     "leadsTo": []
    },
@@ -1438,7 +1439,7 @@
    ]
   },
   "ductus venosus": {
-   "def": "A fetal vein that carries part of the oxygen-rich blood from the umbilical vein past the liver into the inferior vena cava. It closes in the first weeks after birth.",
+   "def": "A fetal vein that carries part of the oxygen-rich blood from the umbilical vein past the liver into the inferior vena cava. It usually closes in the first week after birth.",
    "match": [
     "ductus venosus"
    ]
@@ -1490,10 +1491,9 @@
    ]
   },
   "inhaled nitric oxide": {
-   "def": "A gas breathed in at a few parts per million that relaxes the blood vessels of the lungs it reaches, used to treat PPHN.",
+   "def": "A gas breathed in at about 5 to 20 parts per million that relaxes the blood vessels of the lungs it reaches, used to treat PPHN.",
    "match": [
-    "inhaled nitric oxide",
-    "nitric oxide"
+    "inhaled nitric oxide"
    ]
   }
  }

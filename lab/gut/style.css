@@ -5,6 +5,7 @@
 --glu:#e0a020; --fru:#d97bb6; --aa:#5f9e4b; --fat:#e8cf5a; --na:#8a5cc4; --cl:#2fa39a; --k:#c2569a; --water:#6fb6e8;
 --cell:#f6e9dd; --cell-line:#b49a86; --nuc:#8d6f9e; --blood:#c2414b; --lymph:#e8dca0; --nerve-2:#d9a21b;
 --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#8a5cc4; --s5:#c2569a; --s6:#7d6f62;
+--bile-wall:#4c7430; --panc-wall:#8a5a26;
 }
 @media (prefers-color-scheme: dark){
 :root{
@@ -14,6 +15,7 @@
 --glu:#e8b83a; --fru:#e08fc2; --aa:#7fbe6a; --fat:#d8c050; --na:#a98ae0; --cl:#45bfb4; --k:#d880b0; --water:#7fc0f0;
 --cell:#3a302a; --cell-line:#9c8670; --nuc:#a98abc; --blood:#e0606a; --lymph:#8f8650; --nerve-2:#e8bc45;
 --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a98ae0; --s5:#d880b0; --s6:#a89a8c;
+--bile-wall:#47702b; --panc-wall:#c79a5e;
 }
 }
 .g-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
@@ -22,7 +24,12 @@
 .g-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
 .g-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
 .hide-labels .g-label, .hide-labels .g-lead{ display:none; }
-.hide-neighbours .g-neigh{ display:none; }
+.hide-neighbours .g-neigh, .hide-colon .g-colon{ display:none; }
+.g-duct, .g-behind{ fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.g-duct{ stroke-width:5; }
+.g-behind{ stroke-width:2.2; stroke-dasharray:1 5; }
+.bileDuct{ stroke:var(--bile-wall); }
+.pancDuct{ stroke:var(--panc-wall); }
 .g-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; pointer-events:stroke; }
 .diagram [data-part].chosen:not(.g-hit){stroke:#d69510;stroke-width:3}
 .diagram .g-hit.chosen{stroke:#ebad3588}

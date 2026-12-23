@@ -344,7 +344,7 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 **The question:** evaluate the scenarios of the videos in the `HumanPhysiologyMarketing` repo. What can we learn that can be adopted directly on the site to improve the user experience?
 
-A first pass (2026-12-23) read the shot lists of all 156 video projects. Each is filmed on the live site, so whatever a video had to add, enlarge or move is something a reader has to do without. There are no viewer numbers behind this: each idea is a guess until readers have tried it. Try them on one unlisted page, `lab/stories/`, and move into the shared engine only what helps. Best value first:
+A first pass (2026-12-23) read the shot lists of all 156 video projects. Each is filmed on the live site, so whatever a video had to add, enlarge or move is something a reader has to do without. There are no viewer numbers behind this: each idea is a guess until readers have tried it. Try them on one unlisted page, `lab/stories/` (an exception to the 3D branches' hold on `lab/`, see rule 8 in [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)), and move into the shared engine only what helps. Best value first:
 
 1. **Labels that can be read on a phone.** Eight videos enlarge one panel of a figure. At 390 px wide, the labels of `obFig` (obesity) and `mapFig` (exercise) are 6–7 px tall. Try: tap a panel and it fills the width, with its text below.
 2. **A part's text where the reader is looking.** Eleven videos pick a part, then move to its text. On a phone the text opened below the screen in two of the five figures measured: `bileFig` (liver) and `loopFig` (blood). Try: the first sentence directly under the figure. Measure the other figures first.
@@ -358,5 +358,3 @@ Also check whether *Listen* is too quiet for asthma on the lungs page: the video
 **Leave in the videos:** the voiceover, music, intros and countdowns. The site is read at the reader's own pace.
 
 **Done when** a few readers, on a phone and a desktop, have tried each idea against the page as it is, with the same task (find the answer, then say why), and each idea is either planned in its own section above or dropped. Every new sentence goes through the fact check.
-
-**To decide first:** [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md) (rule 8) lets only the 3D branches change `lab/`, so this page needs an exception there.

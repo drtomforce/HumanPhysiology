@@ -118,7 +118,7 @@ For owner review, compare each model with its deep dive using the healthy compar
 
 - Kidney and nephron live in `organs/kidneys.html`. Follow up on continuous rotation, which exceeded the rendering budget in cloud tests. Transport markers illustrate relative changes.
 - Brain and neuron live in `organs/brain.html`. Run `node tests/brain-views-check.mjs` to check switching, selection, keyboard controls and export visibility.
-- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`. Run `node tests/organ3d-views-check.mjs`. The four pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all four, and the check compares the copies. In software rendering the pancreas, ear and eye take up to twice as long per turning frame as the live brain on a desktop; the slits are the slowest at 4× slowdown. Measure Spin on a real phone.
+- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`, digestive tract and gut wall in `organs/gut.html`. Run `node tests/organ3d-views-check.mjs`. The five pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies. In software rendering the pancreas, ear and eye take up to twice as long per turning frame as the live brain on a desktop; the slits are the slowest at 4× slowdown. Measure Spin on a real phone.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
@@ -126,11 +126,9 @@ The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown
 
 Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
 
-Gut and gut wall in `lab/gut/`, for owner review: 2.19/9.65 and 1.59/8.18 ms. Compare healthy emptying with diabetic gastroparesis at two and four hours. The bile and pancreatic ducts join the duodenum on both figures. Its README lists what is illustrative. At promotion, correct the acid dots on `organs/gut.html`, which are drawn outside the stomach.
-
 ## Queue
 
-No open item. The gut awaits owner review.
+No open item. The gut is integrated in `organs/gut.html` and awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative.
 
 ## Blueprint for the other organs
 

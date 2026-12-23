@@ -1,4 +1,4 @@
-// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes]. The 2D and 3D figures of these pages
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut]. The 2D and 3D figures of these pages
 // share their code and their state: switching between them must never reset the simulation, leave the
 // hidden figure in the Tab order or in the export menu, or change what the page shows at first.
 import assert from "node:assert/strict";
@@ -16,7 +16,10 @@ const PAGES={
   ears:{sections:["anatomy","hearing","test","balance"],panels:[[3,2,3,3],[6,4,3,5]],state:"__ears.P",
     figures:{ear:{flat:"earFig",cuts:["","middle","inner"],change:["glue","otoscl","menieres","bppv","implant"]},wave:{flat:"waveChart",change:["presby"]}}},
   eyes:{sections:["anatomy","focus","light","pathways"],panels:[[3,2,2,3],[6,5,6,5]],state:"__eyes.P",
-    figures:{eye:{flat:"eyeFig",cuts:["","whole"],change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}}
+    figures:{eye:{flat:"eyeFig",cuts:["","whole"],change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}},
+  gut:{sections:["anatomy","motility","digest","axis"],panels:[[3,2,3,3],[5,6,8,7]],state:"[__gut.P,__gut.SW.t>0]",
+    figures:{tract:{flat:"tractFig",cuts:["","stomach","ducts"],reach:["pancDuct","ducts"],change:["gastroparesis","coeliac","cholera"]},
+      wall:{flat:"zoomFig",views:"zoomTools",other:"gland",moving:true,change:["opioid"]}}}
 };
 /* what only one projection says: hints and captions in 2D, and two muscles that a picture from above can't show */
 const ONLY2D=/^(→.*|Seen from above|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
@@ -24,7 +27,7 @@ const ONLY3D=/^(Sphincter of Oddi|(Inferior|Superior) rectus)$/;
 const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
 const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
 
-/* one block of code, four copies */
+/* one block of code, five copies */
 const blocks=await Promise.all(Object.keys(PAGES).map(async name=>{
   const html=await file(name), a=html.indexOf("/* ===== 3D FIGURE JS · BEGIN"), end="/* ===== 3D FIGURE JS · END ===== */", b=html.indexOf(end);
   assert.ok(a>0 && b>a,name+" has the shared 3D figure code");
@@ -74,7 +77,7 @@ async function check(name,view,width){
       await page.waitForTimeout(350);
       return figure.evaluate(n=>n.toDataURL());
     };
-    if(await figure.isVisible()) for(const s of f.change){
+    if(!f.moving && await figure.isVisible()) for(const s of f.change){   // a moving figure shows it over time: see ducts()
       const healthy=await pixels();
       await scenario(s);
       await projection(canvas,f.flat);
@@ -101,7 +104,7 @@ async function check(name,view,width){
       const button=i=>page.locator("#"+f.views+" button").nth(i).evaluate(n=>n.click());
       await button(1);
       await projection(f.flat,canvas);
-      assert.equal((await cut()).cut,"node");
+      assert.equal((await cut()).cut,f.other||"node");
       await button(0);
       await projection(canvas,f.flat);
     }
@@ -125,6 +128,65 @@ async function check(name,view,width){
   assert.deepEqual(errors,[],at+"page errors");
   await page.close();
   console.log(name,view,width,"passed");
+}
+/* The gut: every tube and duct joins the next one at any filling, the contents stay inside the stomach on both
+   figures, and bile and pancreatic juice reach the duodenum only after a meal. */
+async function ducts(page){
+  const r=await page.evaluate(()=>{
+    document.getElementById("tract3dCuthome").click();
+    const G=__gut, out=[], d=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k])), near=(p,list)=>Math.min(...list.map(q=>d(p,q)));
+    OrganPage.set({paused:true});
+     
+    for(const t of [-30,5,60,240]){
+      G.at(t);
+      const M=G.tract, {frames,gastric,siPath,colPath}=M, mesh=id=>M.meshes.find(m=>m.part===id), w=M.ways, caecum=mesh("caecum"), last=gastric(frames.at(-1),0,0);
+      const gaps={gullet:[d(mesh("oesophagus").pts.at(-1),gastric(frames[0],0,0)),.01],outlet:[d(last,siPath[0]),13],ring:[near(last,mesh("pylorus").pts),9],
+        ileum:[d(siPath.at(-1),caecum.c),27],colon:[d(colPath[0],caecum.c),24],anus:[d(mesh("anus").pts[0],colPath.at(-1)),6],
+        bile:[d(w.rightOut.at(-1),w.juice.at(-1)),1],wall:[near(w.juice.at(-1),siPath),10],papilla:[d(w.juice.at(-1),M.papilla),10],
+        neck:[d(w.empty[0],mesh("gallbladder").pts.at(-1)),1.5],stored:[d(w.leftStore.at(-1),mesh("gallbladder").pts.at(-1)),1.5]};
+      for(const [joint,[gap,most]] of Object.entries(gaps)) if(!(gap<=most)) out.push(joint+" "+gap+" at "+t);
+      G.moveTracers(0);
+      const {st,acid,bile,juice}=G.tracers;
+      for(const [name,m] of [["st",st],["acid",acid]]) m.list.forEach((q,i)=>{
+        if(!q.o) return;
+        const p=M.place(name,q,i);
+        if(!frames.some(f=>{
+          const c=gastric(f,0,0), a=d(gastric(f,1,0),c), b=d(gastric(f,0,1),c), v=p.map((x,j)=>x-c[j]);
+          return ((v[0]*f.e[0]+v[1]*f.e[1])/a)**2+(v[2]/b)**2<=1.001 && Math.abs(v[0]*f.e[1]-v[1]*f.e[0])<.01;
+        })) out.push(name+" outside the stomach at "+t);
+      });
+      const n=(m,re)=>m.list.filter(q=>q.o && re.test(q.way)).length, outflow=n(bile,/Out|empty/)+n(juice,/juice/);
+      if(t===60 ? !outflow : t<10 && outflow) out.push("bile and juice at "+t+": "+outflow);
+      if(!n(bile,/Store/) && t<10) out.push("no bile to the gallbladder at "+t);
+    }
+    return out;
+  });
+  assert.deepEqual(r,[],"gut: joints and contents");
+  /* the wall squeezes with the slow waves, and less on an opioid */
+  const squeeze=()=>page.evaluate(()=>{
+    OrganPage.set({paused:false,speed:1});
+    OrganPage.hold(true);
+    __gut.at(60);   // a full stomach works hardest
+    let least=1;
+    for(let i=0;i<450;i++){ OrganPage.step(.1); if(i>150) least=Math.min(least,...__gut.wall.squeeze); }
+    OrganPage.hold(false);
+    return least;
+  });
+  await page.evaluate(()=>document.getElementById("wall3dDepth").click());
+  const healthy=await squeeze();
+  await page.locator("#opioidB").evaluate(n=>n.click());
+  const opioid=await squeeze();
+  await page.locator("#opioidB").evaluate(n=>n.click());
+  await page.evaluate(()=>OrganPage.set({paused:true}));
+  assert.ok(healthy<.95 && opioid>healthy+.01,"gut: the wall squeezes less on an opioid: "+[healthy,opioid]);
+  /* the diagram: acid falls into the stomach, not outside it */
+  await page.evaluate(()=>{ __gut.at(60); document.getElementById("tract3dFlat").click(); document.getElementById("tractFig").scrollIntoView({block:"center",behavior:"instant"}); });
+  await page.waitForTimeout(400);
+  const stray=await page.evaluate(()=>{
+    const path=document.querySelector("#stClip path"), p=document.getElementById("tractFig").createSVGPoint(), {list,nodes}=__gut.tracers.acid, dots=nodes.filter((n,i)=>list[i].o>.05);
+    return [dots.length,dots.filter(q=>{ p.x=+q.getAttribute("cx"); p.y=+q.getAttribute("cy"); return !path.isPointInFill(p); }).length];
+  });
+  assert.ok(stray[0]>3 && !stray[1],"gut: acid outside the stomach on the diagram: "+stray);
 }
 /* the same names on both figures, from every side, and no sign of disease in a healthy organ */
 async function names(name){
@@ -180,6 +242,7 @@ async function names(name){
     }
     assert.deepEqual(cup.map(c=>[c.flat,c.model]),[[false,false],[true,true],[true,true]],"a cupped disc is named so on both figures");
   }
+  if(name==="gut") await ducts(page);
   await page.close();
   console.log(name,"names passed");
 }

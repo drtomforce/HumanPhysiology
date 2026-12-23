@@ -1195,6 +1195,7 @@ html.rm *{ transition:none !important; animation:none !important; }
   --glu:#e0a020; --fru:#d97bb6; --aa:#5f9e4b; --fat:#e8cf5a; --na:#8a5cc4; --cl:#2fa39a; --k:#c2569a; --water:#6fb6e8;
   --cell:#f6e9dd; --cell-line:#b49a86; --nuc:#8d6f9e; --blood:#c2414b; --lymph:#e8dca0; --nerve-2:#d9a21b;
   --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#8a5cc4; --s5:#c2569a; --s6:#7d6f62;
+  --bile-wall:#4c7430; --panc-wall:#8a5a26;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -1204,6 +1205,7 @@ html.rm *{ transition:none !important; animation:none !important; }
     --glu:#e8b83a; --fru:#e08fc2; --aa:#7fbe6a; --fat:#d8c050; --na:#a98ae0; --cl:#45bfb4; --k:#d880b0; --water:#7fc0f0;
     --cell:#3a302a; --cell-line:#9c8670; --nuc:#a98abc; --blood:#e0606a; --lymph:#8f8650; --nerve-2:#e8bc45;
     --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a98ae0; --s5:#d880b0; --s6:#a89a8c;
+    --bile-wall:#47702b; --panc-wall:#c79a5e;
   }
 }
 :root[data-theme="dark"]{
@@ -1213,6 +1215,7 @@ html.rm *{ transition:none !important; animation:none !important; }
   --glu:#e8b83a; --fru:#e08fc2; --aa:#7fbe6a; --fat:#d8c050; --na:#a98ae0; --cl:#45bfb4; --k:#d880b0; --water:#7fc0f0;
   --cell:#3a302a; --cell-line:#9c8670; --nuc:#a98abc; --blood:#e0606a; --lymph:#8f8650; --nerve-2:#e8bc45;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a98ae0; --s5:#d880b0; --s6:#a89a8c;
+  --bile-wall:#47702b; --panc-wall:#c79a5e;
 }
 #tractFig{ max-height:640px; margin:0 auto; }
 #zoomFig, #parietalFig, #absorbFig, #axisFig{ max-height:460px; margin:0 auto; }
@@ -1223,6 +1226,14 @@ html.rm *{ transition:none !important; animation:none !important; }
 .g-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
 .hide-labels .g-label, .hide-labels .g-lead{ display:none; }
 .hide-neighbours .g-neigh{ display:none; }
+.g-duct, .g-behind{ fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.g-duct{ stroke-width:5; }
+.g-behind{ stroke-width:2.2; stroke-dasharray:1 5; }
+.bileDuct{ stroke:var(--bile-wall); }
+.pancDuct{ stroke:var(--panc-wall); }
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 .g-num{ font:600 11.5px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
 .g-band{ font:600 10.5px var(--sans); fill:var(--muted); letter-spacing:.06em; text-transform:uppercase; pointer-events:none; }
 .g-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
@@ -1339,8 +1350,8 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <div class="fig-tools" id="anatTools"></div>
-        <svg id="tractFig" data-export-name="Digestive tract" viewBox="0 0 560 620" role="img" aria-label="The digestive tract from the oesophagus to the anus, with the latest meal moving through it"></svg>
-        <div class="legend"><span><i class="dot" style="--c:var(--chyme)"></i>The meal</span><span><i class="dot" style="--c:var(--acid)"></i>Acid</span><span><i class="dot" style="--c:var(--s6)"></i>Waste and bacteria</span></div>
+        <svg id="tractFig" data-export-name="Digestive tract" viewBox="0 0 584 620" role="img" aria-label="The digestive tract from the oesophagus to the anus, with the latest meal moving through it"></svg>
+        <div class="legend"><span><i class="dot" style="--c:var(--chyme)"></i>The meal</span><span><i class="dot" style="--c:var(--acid)"></i>Acid</span><span><i class="dot" style="--c:var(--bile)"></i>Bile</span><span><i class="dot" style="--c:var(--base)"></i>Pancreatic juice</span><span><i class="dot" style="--c:var(--s6)"></i>Waste and bacteria</span></div>
       </div>
       <aside class="side">
         <div class="panel insp" data-inspector></div>
@@ -1851,7 +1862,7 @@ canvas.trace{ display:block; width:100%; }
    "hs": "The pylorus opens a little between antral waves and shuts as each one arrives, so only liquid and small particles get through. Food in the duodenum makes it squeeze tighter.",
    "college": "Its tone and phasic pressure waves rise with duodenal nutrient feedback (CCK, GLP-1, vagal reflexes), regulating emptying to ~2–4 kcal/min. In infants, a thickened pylorus causes projectile vomiting (pyloric stenosis).",
    "phd": "Pyloric botulinum injection or G-POEM (gastric peroral endoscopic myotomy) is used for refractory gastroparesis with pylorospasm, selected by EndoFLIP distensibility." },
-  "duodenum": { "name": "Duodenum", "kind": "Small intestine", "systems": ["digestive", "endocrine"], "related": ["pylorus", "pancreas", "gallbladder", "icell"],
+  "duodenum": { "name": "Duodenum", "kind": "Small intestine", "systems": ["digestive", "endocrine"], "related": ["pylorus", "ampulla", "pancreas", "gallbladder", "icell"],
    "ms": "The first 25 cm of the small intestine, curved like a C. Juices from your pancreas and bile from your liver pour in here to digest food.",
    "hs": "Chyme from the stomach is acidic, so the duodenum and pancreas neutralise it with bicarbonate. Bile and pancreatic enzymes enter through the ampulla. Its cells release secretin and CCK, which also slow the stomach.",
    "college": "Brunner’s glands secrete alkaline mucus; S cells release secretin (pH < 4.5) and I cells CCK (fat, protein), driving pancreatic bicarbonate and enzymes and gallbladder contraction. Iron and calcium are absorbed mainly here.",
@@ -1899,7 +1910,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "Your biggest internal organ. Most of what is absorbed from the gut goes to the liver first, and it makes bile to help digest fat.",
    "hs": "The portal vein carries blood from the gut straight to the liver, which stores sugar, processes nutrients and removes toxins. It makes about 500 mL of bile a day.",
    "college": "First-pass metabolism: portal blood (~75% of hepatic flow) passes the hepatocytes before reaching the systemic circulation. Bile acids made by the liver are recycled from the ileum several times a day (enterohepatic circulation)." },
-  "gallbladder": { "name": "Gallbladder", "kind": "Neighbour", "systems": ["digestive"], "related": ["liver", "duodenum", "icell"],
+  "gallbladder": { "name": "Gallbladder", "kind": "Neighbour", "systems": ["digestive"], "related": ["liver", "bileDuct", "duodenum", "icell"],
    "ms": "A little bag under the liver that stores bile and squirts it into the gut when you eat something fatty.",
    "hs": "It concentrates bile between meals and contracts when CCK is released by fat in the duodenum. Gallstones can block its exit and cause pain after fatty meals.",
    "college": "CCK contracts the gallbladder and relaxes the sphincter of Oddi; bile salts form micelles that carry fat digestion products to the brush border." },
@@ -1907,6 +1918,21 @@ canvas.trace{ display:block; width:100%; }
    "ms": "A gland behind the stomach that makes strong digestive juices, and insulin to control blood sugar.",
    "hs": "It sends about 1.5 litres a day of juice into the duodenum: bicarbonate to neutralise acid, and enzymes that digest starch, protein and fat. Secretin and CCK tell it when.",
    "college": "Duct cells secrete HCO₃⁻ (CFTR, secretin), acinar cells secrete zymogens (CCK, ACh): trypsinogen, chymotrypsinogen, proelastase, procarboxypeptidase, plus active amylase and lipase, and procolipase." },
+  "bileDuct": { "name": "Bile ducts", "kind": "Duct", "systems": ["digestive"], "related": ["liver", "gallbladder", "ampulla"], "link": {"href": "liver.html", "label": "The liver page"},
+   "ms": "Little tubes that carry bile out of the liver to the gallbladder and the gut.",
+   "hs": "Bile collects in the right and left hepatic ducts, which join to form the common hepatic duct. The cystic duct from the gallbladder joins it to make the common bile duct, which empties into the duodenum.",
+   "college": "The common bile duct (≤6 mm wide, more after cholecystectomy or with age) joins the pancreatic duct at the ampulla of Vater, controlled by the sphincter of Oddi. A stone here causes obstructive jaundice, and if it blocks the pancreatic duct too, gallstone pancreatitis.",
+   "phd": "Cholangiocytes modify bile: secretin drives CFTR-dependent Cl⁻ and AE2-mediated HCO₃⁻ secretion (the ‘bicarbonate umbrella’ that protects them from bile acids). Diseases of cholangiocytes (PBC, PSC) are the cholangiopathies." },
+  "pancDuct": { "name": "Pancreatic duct", "kind": "Duct", "systems": ["digestive"], "related": ["pancreas", "ampulla"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
+   "ms": "The tube that runs the length of the pancreas and carries its juice to the small intestine.",
+   "hs": "The main pancreatic duct (the duct of Wirsung) collects juice from thousands of small ducts and joins the bile duct just before it opens into the duodenum.",
+   "college": "About 3 mm wide in the head, narrowing towards the tail. It joins the common bile duct at the hepatopancreatic ampulla of Vater and opens at the major duodenal papilla. A gallstone stuck at the shared opening can block both, a common cause of acute pancreatitis.",
+   "phd": "Duct pressure (~15–30 cmH₂O) normally exceeds bile duct pressure, preventing reflux. Obstruction raises intraductal pressure and acinar Ca²⁺, one of the triggers for intracellular trypsinogen activation (Opie’s common-channel and duct-obstruction hypotheses)." },
+  "ampulla": { "name": "Ampulla and sphincter of Oddi", "kind": "Sphincter", "systems": ["digestive"], "related": ["duodenum", "bileDuct", "pancDuct"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
+   "ms": "A ring of muscle that opens to let juice and bile into the gut when you eat, and closes between meals.",
+   "hs": "The bile duct and pancreatic duct open together into the duodenum through a small bump (the major papilla). The sphincter of Oddi around it relaxes when CCK is released after a meal.",
+   "college": "The sphincter of Oddi has separate choledochal and pancreatic segments. CCK relaxes it (through inhibitory nitrergic and VIP neurons) while contracting the gallbladder, so bile and juice arrive with the meal. Opioids contract it.",
+   "phd": "Basal sphincter pressure is ~10–15 mmHg above duodenal pressure with phasic contractions ~3 per minute. Sphincter of Oddi dysfunction is now viewed sceptically after the EPISOD trial, in which sphincterotomy did not beat sham for pain without objective findings." },
 
   "mucosa": { "name": "Mucosa", "kind": "Wall layer", "systems": ["digestive", "immune"], "related": ["submucosa", "villus", "pit"],
    "ms": "The inside lining of the gut: it makes juices and soaks up food.",
@@ -5131,10 +5157,29 @@ const TR = {
   anus: "M304 584 L304 604",
   app: "M142 512 C134 532 144 550 158 556",
   liver: "M58 150 C58 102 120 70 200 72 C262 74 300 86 318 100 C300 110 284 126 268 150 C250 176 210 196 160 200 C110 204 58 190 58 150 Z",
-  panc: "M226 300 C224 280 238 268 258 270 C300 276 350 262 396 252 C410 250 416 264 404 272 C360 294 300 298 266 308 C246 314 228 314 226 300 Z"
+  panc: "M226 300 C224 280 238 268 258 270 C300 276 350 262 396 252 C410 250 416 264 404 272 C360 294 300 298 266 308 C246 314 228 314 226 300 Z",
+  /* the ducts: right and left hepatic, common bile duct, cystic, pancreatic */
+  hepR: "M192 148 C210 158 230 162 238 174", hepL: "M274 122 C262 142 246 158 238 174",
+  cbd: "M238 174 C240 182 240 188 239 196 C237 216 244 236 241 254 C239 270 234 284 220 291",
+  cystic: "M223 185 C227 178 231 192 239 196",
+  duct: "M398 261 C360 272 322 280 290 286 C268 290 244 288 220 291"
 };
 const ST_ANCHOR = [272, 166];
 let tDyn = null, tGeo = null, showLabels = true, showNeigh = true;
+/* The markers move once (moveTracers) and are drawn by both the diagram and the 3D model. */
+const pool=(n,r,color)=>({r,color,list:Array.from({length:n},()=>({u:rnd(),v:rnd()*2-1,s:.5+rnd(),o:0,f:0}))});
+const tracers={st:pool(80,3,"--chyme"),acid:pool(26,1.8,"--acid"),si:pool(110,2.4,"--chyme-2"),col:pool(80,3.2,"--s6"),wat:pool(60,1.8,"--water"),bile:pool(32,1.9,"--bile"),juice:pool(22,1.7,"--base")};
+/* How far the sphincter of Oddi is open, 0 to 1, from the meal model's CCK (resting level 1). Opioids tighten it.
+   The thresholds are illustrative. */
+const oddi=()=>clamp((atT(Sim.R.cck,tm)-1.15)/1.5)*(P.opioid?.35:1);
+/* The ways bile and pancreatic juice can take through the ducts. */
+let ways=null;
+function ductWays(){
+  const path=d=>samplePath(tFig,d,2), [right,left,cbd,cystic,duct]=[TR.hepR,TR.hepL,TR.cbd,TR.cystic,TR.duct].map(path);
+  const join=cbd.reduce((best,p,i)=>Math.hypot(p[0]-239,p[1]-196)<Math.hypot(cbd[best][0]-239,cbd[best][1]-196)?i:best,0);
+  const store=cbd.slice(0,join).concat([...cystic].reverse());
+  return {rightOut:right.concat(cbd),leftOut:left.concat(cbd),rightStore:right.concat(store),leftStore:left.concat(store),empty:cystic.concat(cbd.slice(join)),juice:duct};
+}
 function tubeDraw(g, d, w, part, extra = {}){
   el("path", { d, fill: "none", stroke: C("--wall-line"), "stroke-width": w + 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
   const wall = el("path", { d, fill: "none", stroke: C("--wall"), "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -5151,12 +5196,15 @@ function buildTract(){
     const col = [...samplePath(tFig, TR.colon), ...samplePath(tFig, TR.sig), ...samplePath(tFig, TR.rect)];
     const st = polyPts(TR.stLine), outline = samplePath(tFig, TR.stomach, 3).slice(0, 90);
     tGeo = { si, col, st, outline };
+    ways = ductWays();
   }
   const neigh = el("g", { class: "g-neigh" }, tFig);
   el("path", { d: TR.liver, fill: C("--liver"), opacity: .32, stroke: C("--liver"), "stroke-width": 1.2, "data-part": "liver" }, neigh);
-  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(-28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, neigh);
+  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, neigh);
   el("path", { d: TR.panc, fill: C("--panc"), opacity: .55, stroke: C("--panc"), "stroke-width": 1.2, "data-part": "pancreas" }, neigh);
   const lab = el("text", { x: 120, y: 132, class: "g-label in", "text-anchor": "middle" }, neigh); lab.textContent = "Liver";
+  const inside = { hepR: "bileDuct", hepL: "bileDuct", cystic: "bileDuct", cbd: "bileDuct", duct: "pancDuct" };
+  for (const [k, part] of Object.entries(inside)) el("path", { d: TR[k], class: "g-duct " + part }, neigh);
   /* small intestine (behind), then duodenum */
   const gSI = el("g", {}, tFig);
   const jej = tubeDraw(gSI, TR.jej, 14, "jejunum"), ile = tubeDraw(gSI, TR.ile, 12, "ileum");
@@ -5186,22 +5234,28 @@ function buildTract(){
   const ulcerG = el("g", { "pointer-events": "none" }, gS);
   const stDots = el("g", { "pointer-events": "none" }, gS);
   el("path", { d: "M238 204 L246 222", stroke: C("--muscle"), "stroke-width": 9, "stroke-linecap": "round", "data-part": "pylorus" }, tFig);
+  /* where a duct runs behind the stomach's exit or the colon, dashes show the way */
+  const over = el("g", { class: "g-neigh" }, tFig);
+  for (const [k, part] of Object.entries(inside)){
+    el("path", { d: TR[k], class: "g-behind " + part }, over);
+    el("path", { d: TR[k], class: "g-hit", "data-part": part, "stroke-width": 11 }, over);
+  }
+  el("circle", { cx: 220, cy: 291, r: 4.5, fill: C("--muscle"), stroke: C("--wall-line"), "data-part": "ampulla" }, over);
+  const ductDots = el("g", { "pointer-events": "none" }, over);
   const duoUlcer = el("g", { "pointer-events": "none" }, tFig);
   const siDots = el("g", { "pointer-events": "none" }, tFig), colDots = el("g", { "pointer-events": "none" }, tFig);
   /* labels */
-  const L = el("g", {}, tFig);
+  const L = el("g", {}, tFig), LN = el("g", { class: "g-neigh" }, tFig);
+  const beside = /^(Pancrea|Gallbladder|Bile|Ampulla)/;
+  const host = s => beside.test(s) ? LN : L;
   [["Oesophagus", 430, 30, 296, 60], ["Lower oesophageal sphincter", 392, 62, 306, 122], ["Fundus", 430, 92, 384, 104], ["Body", 430, 160, 402, 168],
-   ["Pancreas", 486, 270, 402, 262], ["Jejunum", 486, 404, 426, 404], ["Colon", 486, 344, 466, 344], ["Sigmoid colon", 486, 500, 446, 492],
-   ["Rectum", 340, 562, 310, 562], ["Anus", 340, 600, 308, 600]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, "start"));
-  [["Gallbladder", 118, 226, 206, 212], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 300, 210, 290],
-   ["Ileum", 118, 418, 236, 428], ["Ileocaecal valve", 118, 456, 158, 466], ["Caecum", 118, 520, 128, 504], ["Appendix", 118, 566, 154, 556]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, "end"));
-  /* dot pools */
-  const pool = (g, n, r, col) => Array.from({ length: n }, () => ({ u: rnd(), v: rnd() * 2 - 1, s: .5 + rnd(), n: el("circle", { r, fill: col, opacity: 0 }, g) }));
-  tDyn = {
-    gS, ulcerG, duoUlcer, duo, jej, ile, colon,
-    st: pool(stDots, 80, 3, C("--chyme")), acid: pool(stDots, 26, 1.8, C("--acid")),
-    si: pool(siDots, 110, 2.4, C("--chyme-2")), col: pool(colDots, 80, 3.2, C("--s6")), wat: pool(siDots, 60, 1.8, C("--water"))
-  };
+   ["Pancreas", 486, 270, 402, 262], ["Pancreatic duct", 486, 304, 352, 274], ["Jejunum", 486, 404, 426, 404], ["Colon", 486, 344, 466, 344], ["Sigmoid colon", 486, 500, 446, 492],
+   ["Rectum", 340, 562, 310, 562], ["Anus", 340, 600, 308, 600]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "start"));
+  [["Gallbladder", 118, 226, 206, 212], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 290, 208, 274], ["Ampulla", 118, 328, 217, 293], ["Bile ducts", 118, 158, 214, 160],
+   ["Ileum", 118, 418, 236, 428], ["Ileocaecal valve", 118, 456, 158, 466], ["Caecum", 118, 520, 128, 504], ["Appendix", 118, 566, 154, 556]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "end"));
+  tDyn={gS,ulcerG,duoUlcer,duo,jej,ile,colon};
+  const hosts={st:stDots,acid:stDots,si:siDots,col:colDots,wat:siDots,bile:ductDots,juice:ductDots};
+  for(const [name,m] of Object.entries(tracers)) m.nodes=m.list.map(()=>el("circle", { r: m.r, fill: C(m.color), opacity: 0 }, hosts[name]));
   O.bindParts(tFig);
   renderTractState();
 }
@@ -5222,53 +5276,78 @@ function renderTractState(){
   [d.duo, d.jej, d.ile].forEach(t => t.lum.setAttribute("stroke", wet ? C("--water") : C("--lumen")));
   d.colon.lum.setAttribute("stroke", wet ? C("--water") : C("--lumen"));
 }
-let tClock = 0;
+/* how many markers each place shows, and how fast they move:
+   o is a marker's opacity, f its place along the stomach, small intestine or colon (0 to 1) */
+function moveTracers(dt){
+  const R=Sim.R, V=atT(R.vol,tm), {st,acid,si,col,wat}=tracers;
+  const nSt=Math.round(80*clamp((V-10)/700));
+  st.list.forEach((q,i)=>{
+    q.o=i<nSt?.9:0;
+    if(!q.o) return;
+    q.u=(q.u+dt*.03*q.s)%1;
+    q.f=Math.pow(q.u,.9);
+  });
+  const nA=Math.round(26*clamp(atT(R.acid,tm)/25));
+  acid.list.forEach((q,i)=>{
+    q.o=0;
+    if(i>=nA) return;
+    q.u=(q.u+dt*.05*q.s)%1;
+    q.f=.2+.75*((i*.37)%1);
+    q.o=1-q.u;
+  });
+  const stages=[atT(R.s1,tm),atT(R.s2,tm),atT(R.s3,tm)], per=si.list.length/3, sp=P.cholera?.09:.025;
+  si.list.forEach((q,i)=>{
+    const g=Math.floor(i/per);
+    q.o=i-g*per<Math.round(per*clamp(stages[g]/90)) && (MEALS[P.meal].kcal || P.cholera)?.9:0;
+    if(!q.o) return;
+    q.u=(q.u+dt*sp*q.s)%1;
+    q.f=(g+q.u)/3;
+  });
+  wat.list.forEach(q=>{
+    q.o=P.cholera?.85:0;
+    if(q.o) q.f=q.u=(q.u+dt*.12*q.s)%1;
+  });
+  /* bile leaves the liver all the time. While the sphincter is shut it goes to the gallbladder,
+     and after a meal the gallbladder sends it back. A marker changes its way only when it sets off again. */
+  const {bile,juice}=tracers, open=oddi();
+  const run=(q,speed,choose)=>{
+    const u=q.u+dt*speed*q.s;
+    if(!dt || u>=1 || q.way===undefined) q.way=choose();
+    q.f=q.u=u%1;
+    q.o=q.way?.95:0;
+  };
+  bile.list.forEach((q,i)=>{
+    const flows=(i>>2)/(bile.list.length/4)<open, side=i%4===2?"left":"right";
+    run(q,.11,()=>i%2?(flows?"empty":""):(side+(flows?"Out":"Store")));
+  });
+  juice.list.forEach((q,i)=>run(q,.09,()=>i<juice.list.length*open?"juice":""));
+  const nC=Math.round(28+52*clamp(atT(R.col,tm)/100)), csp=.012*35/Sim.D.ctt;
+  col.list.forEach((q,i)=>{
+    q.o=i<nC?.8:0;
+    if(q.o) q.f=q.u=(q.u+dt*csp*q.s)%1;
+  });
+}
 function animateTract(dt){
   if (!tDyn || !Sim.R) return;
-  const R = Sim.R, d = tDyn, V = atT(R.vol, tm), M = MEALS[P.meal];
-  tClock += dt;
-  const s = .9 + .2 * clamp(V / 900);
-  d.gS.setAttribute("transform", `translate(${ST_ANCHOR[0]} ${ST_ANCHOR[1]}) scale(${s.toFixed(3)}) translate(${-ST_ANCHOR[0]} ${-ST_ANCHOR[1]})`);
-  /* stomach contents */
-  const nSt = Math.round(80 * clamp((V - 10) / 700)), pts = tGeo.st;
-  d.st.forEach((q, i) => {
-    if (i >= nSt){ q.n.setAttribute("opacity", 0); return; }
-    q.u = (q.u + dt * .03 * q.s) % 1;
-    const f = Math.pow(q.u, .9), [x, y, nx, ny] = pick(pts, f), wid = 30 * (1 - .65 * f) * (.55 + .45 * clamp(V / 600));
-    q.n.setAttribute("cx", (x + nx * q.v * wid).toFixed(1)); q.n.setAttribute("cy", (y + ny * q.v * wid).toFixed(1)); q.n.setAttribute("opacity", .9);
+  moveTracers(dt);
+  if (tract3d?.depth) return;
+  const V=atT(Sim.R.vol,tm), s=.9+.2*clamp(V/900);
+  tDyn.gS.setAttribute("transform",`translate(${ST_ANCHOR[0]} ${ST_ANCHOR[1]}) scale(${s.toFixed(3)}) translate(${-ST_ANCHOR[0]} ${-ST_ANCHOR[1]})`);
+  const put=(m,at)=>m.list.forEach((q,i)=>{
+    const n=m.nodes[i];
+    n.setAttribute("opacity",q.o.toFixed(2));
+    if(!q.o) return;
+    const [x,y]=at(q);
+    n.setAttribute("cx",x.toFixed(1));
+    n.setAttribute("cy",y.toFixed(1));
   });
-  const nA = Math.round(26 * clamp(atT(R.acid, tm) / 25)), ol = tGeo.outline;
-  d.acid.forEach((q, i) => {
-    if (i >= nA){ q.n.setAttribute("opacity", 0); return; }
-    q.u = (q.u + dt * .05 * q.s) % 1;
-    const [x, y, nx, ny] = pick(ol, .2 + .75 * ((i * .37) % 1)), k = 4 + 10 * q.u;
-    q.n.setAttribute("cx", (x - nx * k).toFixed(1)); q.n.setAttribute("cy", (y - ny * k).toFixed(1)); q.n.setAttribute("opacity", (1 - q.u).toFixed(2));
-  });
-  /* small intestine: three stages along duodenum → ileum */
-  const stages = [atT(R.s1, tm), atT(R.s2, tm), atT(R.s3, tm)], per = d.si.length / 3, sp = P.cholera ? .09 : .025;
-  d.si.forEach((q, i) => {
-    const g = Math.floor(i / per), k = i - g * per, n = Math.round(per * clamp(stages[g] / 90));
-    if (k >= n){ q.n.setAttribute("opacity", 0); return; }
-    q.u = (q.u + dt * sp * q.s) % 1;
-    const [x, y, nx, ny] = pick(tGeo.si, (g + q.u) / 3);
-    q.n.setAttribute("cx", (x + nx * q.v * 3).toFixed(1)); q.n.setAttribute("cy", (y + ny * q.v * 3).toFixed(1)); q.n.setAttribute("opacity", .9);
-  });
-  /* water: only visible as a flood in cholera */
-  d.wat.forEach(q => {
-    if (!P.cholera){ q.n.setAttribute("opacity", 0); return; }
-    q.u = (q.u + dt * .12 * q.s) % 1;
-    const [x, y, nx, ny] = q.v > .2 ? pick(tGeo.col, q.u) : pick(tGeo.si, q.u);
-    q.n.setAttribute("cx", (x + nx * q.v * 4).toFixed(1)); q.n.setAttribute("cy", (y + ny * q.v * 4).toFixed(1)); q.n.setAttribute("opacity", .85);
-  });
-  /* colon: residue from earlier meals plus this one */
-  const nC = Math.round(28 + 52 * clamp(atT(R.col, tm) / 100)), csp = .012 * 35 / Sim.D.ctt;
-  d.col.forEach((q, i) => {
-    if (i >= nC){ q.n.setAttribute("opacity", 0); return; }
-    q.u = (q.u + dt * csp * q.s) % 1;
-    const [x, y, nx, ny] = pick(tGeo.col, q.u);
-    q.n.setAttribute("cx", (x + nx * q.v * 6).toFixed(1)); q.n.setAttribute("cy", (y + ny * q.v * 6).toFixed(1)); q.n.setAttribute("opacity", .8);
-  });
-  if (M.kcal === 0 && !P.cholera) d.si.forEach(q => q.n.setAttribute("opacity", 0));
+  const across=(pts,q,w)=>{ const [x,y,nx,ny]=pick(pts,q.f); return [x+nx*q.v*w,y+ny*q.v*w]; };
+  put(tracers.st,q=>across(tGeo.st,q,30*(1-.65*q.f)*(.55+.45*clamp(V/600))));
+  put(tracers.acid,q=>{ const [x,y,nx,ny]=pick(tGeo.outline,q.f), k=4+10*q.u; return [x+nx*k,y+ny*k]; });   /* inwards, into the stomach */
+  for(const name of ["bile","juice"]) put(tracers[name],q=>pick(ways[q.way],q.f));
+  put(tracers.si,q=>across(tGeo.si,q,3));
+  put(tracers.wat,q=>across(q.v>.2?tGeo.col:tGeo.si,q,4));
+  put(tracers.col,q=>across(tGeo.col,q,6));
 }
 
 /* where the meal is now */
@@ -5279,6 +5358,7 @@ function renderWhere(){
     ["Stomach", `${f0(V)} mL · ${f0(left)}% of the meal`, left, "--chyme"],
     ["Small intestine", `${f0(si)} kcal being digested`, 100 * si / M.kcal, "--chyme-2"],
     ["Absorbed so far", `${f0(ab)} of ${M.kcal} kcal`, 100 * ab / M.kcal, "--s3"],
+    ["Bile and pancreatic juice", oddi() > .5 ? "Flowing into the duodenum" : oddi() > .05 ? "Trickling into the duodenum" : "Held back until food arrives", 100 * oddi(), "--bile"],
     ["Reached the colon", `${f0(col)}% of the meal’s marker`, col, "--s6"]
   ] : [
     ["Stomach", `${f0(V)} mL · ${f0(left)}% of the water`, left, "--water"],
@@ -5344,7 +5424,7 @@ function buildWall(g, L){
   el("rect", { x: X0, y: 270, width: X1 - X0, height: 44, fill: C("--muscle-2") }, longi);
   for (let y = 276; y < 312; y += 7) el("path", { d: `M${X0} ${y} L${X1} ${y}`, stroke: C("--muscle"), "stroke-width": 2, opacity: .6 }, longi);
   el("rect", { x: X0, y: 314, width: X1 - X0, height: 14, fill: C("--serosa"), stroke: C("--line-strong"), "stroke-width": .8, "data-part": "serosa" }, g);
-  [["Lumen", 26, 0], ["Mucosa", 88, 404], ["Submucosa", 160, 404], ["Submucosal plexus", 146, 404], ["Circular muscle", 226, 404], ["Myenteric plexus + ICC", 263, 404], ["Longitudinal muscle", 292, 404], ["Serosa", 321, 404]]
+  [["Lumen", 26, 0], ["Mucosa", 88, 404], ["Submucosa", 160, 404], ["Submucosal plexus", 146, 404], ["Circular muscle", 226, 404], ["Myenteric plexus", 257, 404], ["Pacemaker cells (ICC)", 272, 404], ["Longitudinal muscle", 292, 404], ["Serosa", 321, 404]]
     .forEach(([s, y, ax]) => { if (s === "Lumen"){ label(L, 30, 22, s); return; } label(L, 412, y + 4, s, ax, y, "start"); });
   /* lumen contents */
   const chy = Array.from({ length: 22 }, () => el("circle", { cx: X0 + rnd() * (X1 - X0), cy: 10 + rnd() * 30, r: 3, fill: C("--chyme"), opacity: .8 }, g));
@@ -6055,15 +6135,23 @@ const lt = O.get("meals");
 const anatTools = $("#anatTools");
 anatTools.innerHTML = `<button type="button" class="chip on" id="labelsBtn" aria-pressed="true">Labels</button><button type="button" class="chip on" id="neighBtn" aria-pressed="true">Liver, gallbladder, pancreas</button>`;
 $("#labelsBtn").addEventListener("click", e => { showLabels = !showLabels; e.currentTarget.classList.toggle("on", showLabels); e.currentTarget.setAttribute("aria-pressed", String(showLabels)); tFig.classList.toggle("hide-labels", !showLabels); });
-$("#neighBtn").addEventListener("click", e => { showNeigh = !showNeigh; e.currentTarget.classList.toggle("on", showNeigh); e.currentTarget.setAttribute("aria-pressed", String(showNeigh)); tFig.classList.toggle("hide-neighbours", !showNeigh); });
-const zSeg = O.choice($("#zoomTools"), { label: "Close-up", options: ["wall", "gland", "villus"].map(v => [v, O.levelText(O.get(`zoom.${v}.name`))]), value: zView, onChange: v => { zView = v; buildZoom(); } });
+$("#neighBtn").addEventListener("click", e => { showNeigh = !showNeigh; e.currentTarget.classList.toggle("on", showNeigh); e.currentTarget.setAttribute("aria-pressed", String(showNeigh)); tFig.classList.toggle("hide-neighbours", !showNeigh); tract3d?.refresh(); });
+const zSeg = O.choice($("#zoomTools"), { label: "Close-up", options: ["wall", "gland", "villus"].map(v => [v, O.levelText(O.get(`zoom.${v}.name`))]), value: zView, onChange: v => pickZoom(v) });
+/* only the wall has a model: the other close-ups leave 3D, and the wall returns to it */
+function setZoom(v){ if (v === zView) return; zView = v; zSeg.set(v); buildZoom(); }
+function pickZoom(v){
+  if (v !== "wall" && zView === "wall") wallWas3D = !!wall3d?.depth;
+  if (v !== "wall") wall3d?.show(false);
+  setZoom(v);
+  if (v === "wall" && wallWas3D) wall3d?.show(true);
+}
 const ZOOM_PARTS = { wall: ["mucosa", "submucosa", "meissner", "circular", "myenteric", "longitudinal", "serosa", "icc"], gland: ["pit", "parietal", "chief", "gcell", "dcell", "ecl"], villus: ["villus", "enterocyte", "brush", "goblet", "lacteal", "villusCap", "crypt", "stem", "paneth", "eec"] };
 /* a chip that points at a part in a close-up that isn't showing switches the close-up first */
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-goto]"); if (!b) return;
   const id = b.dataset.goto; if (document.querySelector(`[data-part="${CSS.escape(id)}"]`)) return;
   const v = Object.keys(ZOOM_PARTS).find(k => ZOOM_PARTS[k].includes(id));
-  if (v && v !== zView){ zView = v; zSeg.set(v); buildZoom(); }
+  if (v && v !== zView) pickZoom(v);
 }, true);
 $$("[data-eat]").forEach(b => b.addEventListener("click", () => { tm = -5; drawCharts(); renderAll(); }));
 $$("[data-skip]").forEach(b => b.addEventListener("click", () => { tm = Math.min(1440, tm + 60); drawCharts(); renderAll(); }));
@@ -6179,6 +6267,7 @@ function rebuildForState(){
   const k = [P.ppi, P.h2, P.lactase, P.cholera, P.coeliac.toFixed(2), P.hp].join("|");
   if (k !== stateKey){ stateKey = k; buildParietal(); buildAbsorb(); buildZoom(); }
   renderTractState();
+  dressTract();
 }
 const LABEL = {
   meal: () => O.levelText(O.get(`meals.${P.meal}.name`)),
@@ -6261,6 +6350,1114 @@ O.alter({
   }
 });
 
+/* ===== 3D FIGURE JS · BEGIN (the same in eyes, ears, gut, pancreas and spleen; tests/organ3d-views-check.mjs compares the copies) ===== */
+// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth;
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+// Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
+function anatomyCanvas(node,cam,center){
+  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=matchMedia("(max-width:700px)").matches;
+  const highlight=R3D.rgb("#ebad35");
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
+  const id=(m,i)=>m.ids?m.ids[i]:m.part;
+  const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
+  function paint(detail,prepare,drawLine){
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
+      width=w; height=h;
+      yaw=cam.yaw; pitch=cam.pitch;
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
+      scale=scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      const items=scene.faces(material,null,selected,null,target);
+      if(prepare) prepare(items);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    return scale;
+  }
+  function pick(x,y){
+    const it=scene.topFace(x,y,true);
+    return it?id(it.m,it.m.faces.indexOf(it.f)):"";
+  }
+  function tube(part,points,r,color,per=2,rf){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
+    m.rings.forEach(({c,s,e},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+    });
+    m.sign.fill(1);
+    return m;
+  }
+  function oval(part,c,r,color,lat=10,lon=18){
+    const m=scene.sphere(part,c,r,low?Math.ceil(lat*.65):lat,low?Math.ceil(lon*.65):lon);
+    m.col=R3D.rgb(color);
+    m.sign.fill(1);
+    m.dirs.forEach((v,i)=>{for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+v[j]});
+    return m;
+  }
+  function focusPart(id){selected=id;stale=true}
+  function invalidate(){stale=true}
+  const faces=()=>scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+  return {node,cam,ctx,scene,low,paint,pick,tube,oval,focusPart,invalidate,faces};
+}
+// Labels at the edges, joined to an exposed patch of each structure. They keep their places until the view changes.
+function modelLabels(model,names){
+  const {node,cam,draw,pick,focusPart}=model;
+  const ctx=node.getContext("2d"), style=getComputedStyle(node);
+  // Names come in order of importance: the last ones go first when an edge is full.
+  const labels=model.labels=Object.entries(names).map(([id,text],rank)=>({id,text,rank}));
+  const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
+  let yaw,pitch,width,height,first,active="",stale=true;
+  model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
+  model.focusPart=id=>{active=id;stale=true;focusPart(id)};
+  model.pick=(x,y)=>{
+    if(cam.labels) for(const l of labels)
+      if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<11) return l.id;
+    return pick(x,y);
+  };
+  function layout(w,h){
+    sides[0].length=sides[1].length=0;
+    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
+    for(const m of model.meshes){
+      if(m.hidden) continue;
+      const s=m.sp;
+      for(let i=0;i<m.faces.length;i++){
+        const it=m.drawItems[i];
+        if(!it.visible) continue;
+        const l=byId.get(m.ids?m.ids[i]:m.part);
+        if(!l) continue;
+        const a=it.f[0]*2,b=it.f[2]*2;
+        const x=(s[a]+s[b])/2,y=(s[a+1]+s[b+1])/2;
+        if(x<4||x>w-4||y<5||y>h-5) continue;
+        l.x+=x;l.y+=y;l.count++;
+      }
+    }
+    // A space or a clear structure has no mesh: the model gives its place instead, or null when it is hidden.
+    const places=model.places?.()||{};
+    for(const l of labels){
+      const free=l.id in places;
+      if(free ? !places[l.id] : !l.count) continue;
+      if(free) [l.x,l.y]=places[l.id];
+      else{ l.x/=l.count;l.y/=l.count; }
+      if(!free && pick(l.x,l.y)!==l.id){
+        // A projected centre can lie outside a curved or partly hidden mesh.
+        // Look along the same mesh for another exposed patch.
+        let found=false,left=60;
+        outer: for(const m of model.meshes){
+          if(m.hidden || (!m.ids && m.part!==l.id)) continue;
+          let tries=0;
+          for(let i=m.faces.length-1;i>=0 && tries<8 && left>0;i-=Math.max(1,Math.floor(m.faces.length/17))){
+            if(!m.drawItems[i].visible || (m.ids && m.ids[i]!==l.id)) continue;
+            const a=m.faces[i][0]*2,b=m.faces[i][2]*2;
+            const x=(m.sp[a]+m.sp[b])/2,y=(m.sp[a+1]+m.sp[b+1])/2;
+            if(x<4||x>w-4||y<5||y>h-5) continue;
+            tries++; left--;
+            if(pick(x,y)===l.id){l.x=x;l.y=y;found=true;break outer}
+          }
+        }
+        if(!found) continue;
+      }
+      l.span=ctx.measureText(l.text).width+10;
+      sides[Number(l.x>w/2)].push(l);
+    }
+    const most=Math.min(w<420?5:12,Math.floor((h-20)/25));
+    for(let side=0;side<2;side++){
+      const list=sides[side];
+      while(list.length>most){
+        let last=-1;
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.splice(last,1);
+      }
+      list.sort((a,b)=>a.y-b.y);
+      let prev=-10;
+      for(let i=0;i<list.length;i++){
+        const l=list[i], span=l.span;
+        l.left=side?w-span:0;
+        l.right=l.left+span;
+        l.cy=Math.min(h-12-(list.length-i-1)*25,Math.max(prev+25,l.y));
+        if(l.x>l.left-15 && l.x<l.right+15)
+          l.cy=l.y<h/2?Math.max(prev+25,l.cy-52):Math.min(h-12-(list.length-i-1)*25,l.cy+52);
+        prev=l.cy;
+        l.shown=true;
+      }
+    }
+  }
+  model.draw=()=>{
+    draw();
+    if(!cam.labels) return;
+    const w=node.clientWidth,h=node.clientHeight;
+    ctx.save();
+    ctx.font=(w<420?"10.5":"12")+"px system-ui";
+    ctx.textBaseline="middle";
+    ctx.textAlign="left";
+    if(stale||width!==node.width||height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch||first!==model.meshes[0]){
+      width=node.width;height=node.height;yaw=cam.yaw;pitch=cam.pitch;first=model.meshes[0];stale=false;
+      layout(w,h-(model.foot||0));   // foot: room the model keeps for its own key
+    }
+    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
+    for(const l of labels){
+      if(!l.shown) continue;
+      ctx.strokeStyle=l.id===active?ink:muted;
+      ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(l.x,l.y);
+      ctx.lineTo(Math.max(l.left+6,Math.min(l.x,l.right-6)),l.cy);
+      ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=(alias[l.id]||l.id)===active?ink:paper;
+      ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
+      ctx.fillStyle=(alias[l.id]||l.id)===active?paper:ink;
+      ctx.fillText(l.text,l.left+5,l.cy);
+    }
+    ctx.restore();
+  };
+}
+
+/* A figure drawn in 2D (the page's own svg or canvas) and in 3D, one at a time, from the same state.
+     flat, id, name      the 2D figure, the short id of the view, its name in the Export menu
+     height, model       of the canvas; model(node) → {node, cam, meshes, draw, pick, focusPart}
+     tools               the row that takes the 2D and 3D buttons
+     names               {part: label on the model, or a function that returns it}, in order of importance
+     alias               {label: part} for labels that name one place on a part (its place comes from model.places())
+     parts               every part the model can show (the keyboard list)
+     has(part)           is it drawn now; reach(part) → the section that has it, or undefined
+     animate(dt)         moves the state both projections draw
+     about, help         the 3D figure in words (its aria-label), and how to use it
+     modes               [{id, label, title}] sections of the model, "" first; mode() and setMode(id)
+     flatCut             the same pair for the 2D figure's own views: {cuts, get(), set(id)}
+     only3d              nodes that belong to the 3D figure; only2d the other way round
+     tip(x, y)           text for the pointer, in place of the part's name
+     choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
+     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below */
+const FACES3D = [["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,85],["from below",0,-85]];
+function figure3D(o){
+  const {flat,id,name}=o, sec=flat.closest("[data-section]").id, node=document.createElement("canvas");
+  node.id=id+"3d";
+  node.height=o.height;
+  node.tabIndex=0;
+  node.setAttribute("role","img");
+  node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
+  flat.after(node);
+  const flatText=flat.getAttribute("aria-label");
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
+  const chip=(host,key,text,on)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
+    if(on!==undefined) b.setAttribute("aria-pressed",on);
+    host.append(b);
+    return b;
+  };
+  const group=label=>{
+    const row=document.createElement("div");
+    row.className="fig-tools";
+    row.setAttribute("role","group");
+    row.setAttribute("aria-label",label);
+    return row;
+  };
+  const tools=o.tools||group(name+" view");
+  if(!o.tools) flat.before(tools);
+  const two=chip(tools,"Flat","2D",false), three=chip(tools,"Depth","3D",true);
+  const cuts=(o.modes||[]).map(m=>{
+    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===o.mode());
+    if(m.title) b.title=m.title;
+    b.onclick=()=>setCut(m.id);
+    return b;
+  });
+  const cameras=group(id[0].toUpperCase()+id.slice(1)+" camera");
+  flat.before(cameras);
+  ["Front","Left","Right","Back","Above","Below"].forEach((side,i)=>{
+    chip(cameras,side,side).onclick=()=>{
+      setSpin(false);
+      Object.assign(cam,{yaw:faces[i][1],pitch:faces[i][2]});
+      draw();
+    };
+  });
+  const spin=chip(cameras,"Spin","Spin",false);
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let depth=false, hovering=false;
+  function setSpin(on){
+    cam.spin=on;
+    hovering=false;
+    spin.setAttribute("aria-pressed",on);
+    if(on) O.untip(node);
+  }
+  spin.onclick=()=>setSpin(!cam.spin);
+  motion.addEventListener("change",()=>setSpin(false));
+  function setCut(cut){
+    o.setMode(cut);
+    cuts.forEach((b,i)=>b.setAttribute("aria-pressed",o.modes[i].id===cut));
+    refresh();
+  }
+  const help=document.createElement("p");
+  help.className="cap";
+  help.textContent="Drag or use the arrow keys to turn it. "+(o.parts.length?"Press Enter to inspect the centre, or Tab to step through the parts with the arrow keys. ":"")+(o.help||"");
+  node.after(help);
+  /* one Tab stop for the parts, as on a 2D figure; a part shows its name while it has the focus */
+  const keys=document.createElement("div");
+  keys.className="part-keys";
+  keys.setAttribute("role","group");
+  keys.setAttribute("aria-label",name+" parts");
+  node.after(keys);
+  for(const part of o.parts){
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.part=part;
+    b.textContent=O.get("parts."+part+".name")||part;
+    keys.append(b);
+  }
+  if(o.parts.length) O.bindParts(keys);
+  const text=v=>typeof v==="function"?v():v;
+  model.alias=alias;
+  modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
+  function draw(){
+    if(!depth) return;
+    cam.labels=!flat.classList.contains("hide-labels");
+    model.draw();
+  }
+  /* the parts on the model have changed: a disease, another section, a new level or theme */
+  function refresh(){
+    model.rebuild?.();
+    model.invalidateLabels();
+    for(const l of model.labels) l.text=text(o.names[l.id]);
+    for(const b of keys.children){
+      b.hidden=!o.has(b.dataset.part) && o.reach?.(b.dataset.part)===undefined;
+      b.textContent=O.get("parts."+b.dataset.part+".name")||b.dataset.part;
+    }
+    if(!depth) return;
+    o.animate(0);   // the moving parts have places before the first frame
+    draw();
+  }
+  O.subscribe((s,p)=>{
+    const part=s.sel[sec];
+    if(part===p.sel[sec]) return;
+    if(depth && part && !o.has(part)){
+      const cut=o.reach?.(part);
+      if(cut!==undefined) setCut(cut);
+      else if(flat.querySelector('[data-part="'+CSS.escape(part)+'"]')) show(false);
+    }
+    model.focusPart(part||"");
+    if(depth && O.visible(node)) draw();
+  });
+  // The shared keyboard handler gives every 2D figure a Tab stop whenever one of
+  // them changes. Park the stop of a figure that is off screen.
+  let tabStop;
+  function syncTabStop(){
+    if(depth){
+      const stop=flat.querySelector('[data-part][tabindex="0"]');
+      if(stop){ tabStop=stop; stop.setAttribute("tabindex","-1"); }
+    }else if(tabStop && flat.contains(tabStop)){
+      tabStop.setAttribute("tabindex","0");
+      tabStop=null;
+    }
+  }
+  new MutationObserver(syncTabStop).observe(flat,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
+  function show(on){
+    if(on && o.flatCut) o.flatCut.set("");   // the model shows the first of the 2D figure's views
+    depth=on;
+    flat.inert=on;
+    syncTabStop();
+    two.setAttribute("aria-pressed",!on);
+    three.setAttribute("aria-pressed",on);
+    for(const fig of [flat,node]){
+      const active=(fig===node)===on;
+      fig.style.display=active?"block":"none";
+      if(active){
+        fig.dataset.exportName=name+(on?", 3D":", 2D");
+        fig.setAttribute("aria-label",on?name+" in 3D. "+o.about+" "+help.textContent:flatText);
+      }else{
+        fig.removeAttribute("aria-label");
+        delete fig.dataset.exportName;
+      }
+    }
+    for(const n of [cameras,help,keys,...cuts,...(o.only3d||[])]) n.style.display=on?"":"none";
+    for(const n of o.only2d||[]) n.style.display=on?"none":"";
+    if(on){ node.__fit(); refresh(); }
+    else{
+      O.untip(node);
+      flat.__fit?.();
+      o.animate(0);
+    }
+  }
+  two.onclick=()=>show(false);
+  three.onclick=()=>show(true);
+  function rotate(dx,dy){
+    cam.yaw+=dx;
+    cam.pitch=clamp(cam.pitch+dy,-85,85);
+    draw();
+  }
+  const choose=part=>{
+    part=alias[part]||part;
+    if(o.choose) part=o.choose(part);
+    if(o.parts.includes(part)) O.select(sec,part);
+  };
+  node.onkeydown=e=>{
+    const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+    if(d){ e.preventDefault(); setSpin(false); rotate(...d); }
+    if(e.key==="Escape") O.untip(node);
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      choose(model.pick(node.clientWidth/2,node.clientHeight/2));
+    }
+  };
+  let x,y;
+  node.onpointerdown=e=>{
+    setSpin(false);
+    O.untip(node);
+    x=e.clientX; y=e.clientY;
+    node.setPointerCapture(e.pointerId);
+  };
+  node.onpointerleave=()=>{ hovering=false; O.untip(node); };
+  node.onpointermove=e=>{
+    if(node.hasPointerCapture(e.pointerId)) return rotate(.45*e.movementX,.45*e.movementY);
+    if(e.pointerType!=="mouse") return;
+    /* hold the view still while the reader inspects a structure */
+    const hit=model.pick(e.offsetX,e.offsetY), part=alias[hit]||hit;
+    const text=o.tip ? o.tip(e.offsetX,e.offsetY,part) : part && O.get("parts."+part+".name");
+    hovering=!!text;
+    if(text) O.tip(node,"<b>"+esc(text)+"</b>",e.clientX,e.clientY);
+    else O.untip(node);
+  };
+  node.onpointerup=e=>{
+    if(Math.hypot(e.clientX-x,e.clientY-y)<5) choose(model.pick(e.offsetX,e.offsetY));
+  };
+  function reset(){
+    Object.assign(cam,home);
+    if(o.modes) setCut("");
+    setSpin(!motion.matches && !O.reducedMotion);
+    show(true);
+  }
+  reset();
+  const modes=(o.modes||[]).map(m=>m.id).filter(Boolean), flatModes=o.flatCut?o.flatCut.cuts:[];
+  O.figureView({
+    id,name,nodes:{"2d":flat,"3d":node},cuts:[...modes,...flatModes],reset,faces,
+    get:()=>({dim:depth?"3d":"2d",cut:depth?(o.modes?o.mode():""):o.flatCut?o.flatCut.get():"",yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
+    set(s){
+      if(s.cut!==undefined){
+        const on=s.dim?s.dim==="3d":depth;
+        if(o.modes && (modes.includes(s.cut) || (!s.cut && on))) setCut(s.cut);
+        if(o.flatCut && (flatModes.includes(s.cut) || (!s.cut && !on))) o.flatCut.set(s.cut);
+      }
+      if(s.spin!==undefined) setSpin(s.spin);
+      if(s.yaw!==undefined) Object.assign(cam,{yaw:s.yaw,pitch:s.pitch});
+      if(s.dim) show(s.dim==="3d"); else draw();
+    },
+    about:dim=>dim==="3d" ? (o.modes||[]).find(m=>m.id===o.mode())?.title||"" : o.flatCut?.about?.()||""
+  });
+  const visible=()=>O.visible(depth?node:flat);
+  return {node,model,cam,cuts,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
+    if(!visible()) return;
+    o.animate(dt);
+    if(!depth) return;
+    if(cam.spin && !hovering && dt>0) cam.yaw+=16*real;
+    draw();
+  }};
+}
+/* ===== 3D FIGURE JS · END ===== */
+
+/* The whole digestive tract and a piece of its wall in 3D. Both follow the plan of the figures above and
+   read the same simulation: x runs to the patient's left, y upwards (diagram y is turned over), z towards
+   the viewer. Depths, the coils of the small intestine, the widths of the ducts and the stomach's girth
+   (0.72 empty to 1.14 at 900 mL) are illustrative. */
+const {v3}=R3D;
+let tractCut="", tract3d=null, wall3d=null, wallWas3D=true;
+/* paths of the diagram, sampled once: the figure may be hidden when the model needs them */
+const pathMemo=new Map();
+function sampled(d,step=2){
+  const key=step+d;
+  if(!pathMemo.has(key)) pathMemo.set(key,samplePath(tFig,d,step));
+  return pathMemo.get(key);
+}
+const mixRGB=(a,b,t)=>R3D.cmix(R3D.rgb(a),R3D.rgb(b),t);
+
+// A surface from rows of points. Every face is turned to look along facing(its centre, its row).
+function sheet(scene,part,color,rows,facing,closed){
+  const n=rows[0].length, wide=closed?n:n-1, faces=[];
+  for(let i=0;i<rows.length-1;i++) for(let j=0;j<wide;j++){
+    const k=(j+1)%n;
+    faces.push([i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j]);
+  }
+  const m=scene.mesh("sheet",part,rows.length*n,faces);
+  rows.forEach((row,i)=>row.forEach((p,j)=>m.hp.set(p,3*(i*n+j))));
+  m.col=typeof color==="string"?R3D.rgb(color):color;
+  faces.forEach((f,i)=>{
+    m.sign[i]=v3.dot(R3D.newell(m.hp,f),facing(R3D.centroid(m.hp,f),i/wide|0))<0?-1:1;
+  });
+  return m;
+}
+const away=centres=>(c,row)=>v3.sub(c,v3.mul(v3.add(centres[row],centres[Math.min(row+1,centres.length-1)]),.5));
+
+// a thin edge that sets a marker off from the wall behind it
+const rimColor=()=>matchMedia("(prefers-color-scheme: dark)").matches?"#1c181599":"#ffffff88";
+
+const FLIP=310;
+function createTract(node){
+  const cam={yaw:0,pitch:4}, WHOLE={c:[272,2,-4],r:300}, DUCTS={c:[278,103,-10],r:142}, home={...WHOLE};
+  const base=anatomyCanvas(node,cam,home), {scene,ctx,low,oval}=base;
+  let open=false, neighbours=true, ducts=false, girth=0, streams={};
+
+  // A tube through 3D points with one radius per point. ids and colours can change along it.
+  function pipe(part,pts,radius,sides,caps=true){
+    const last=pts.length-1, m=scene.tube(part,[0,0,0],pts,1,null,1,sides,{caps,rf:t=>radius(Math.round(t*last))});
+    m.rings.forEach(({c,s,e},i)=>{ for(let k=0;k<3;k++) m.hp[3*i+k]=c[k]+s*e[k]; });
+    m.sign.fill(1);
+    return m;
+  }
+  const along=(list,step)=>{ const out=[]; for(let i=0;i<list.length-1;i+=step) out.push(Math.round(i)); out.push(list.length-1); return out; };
+
+  /* ---- the small intestine: the diagram's route, thrown into coils ---- */
+  function lengths(pts){ let s=0; return pts.map((p,i)=>s+=i?Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]):0); }
+  const counts=[TR.duo,TR.jej,TR.ile].map(d=>sampled(d).length), duoEnd=counts[0], jejEnd=duoEnd+counts[1];
+  const siLen=lengths(tGeo.si), s0=siLen[duoEnd], s1=siLen[siLen.length-1];
+  const siPath=tGeo.si.map(([x,y,nx,ny],i)=>{
+    const s=siLen[i], coil=smooth(s0,s0+45,s)*(1-smooth(s1-75,s1-15,s)), a=(s-s0)*2*Math.PI/52;
+    // the duodenum bends backwards round the pancreas; the ileum ends in the caecum
+    const deep=s<s0?-6-26*smooth(0,60,s):lerp(-32,-3,smooth(s0,s0+90,s))-12*smooth(s1-60,s1,s);
+    return [x+nx*11*coil*Math.sin(a),FLIP-y-ny*11*coil*Math.sin(a),deep+17*coil*Math.cos(a)];
+  });
+  /* ---- the colon: both sides lie at the back, the transverse and sigmoid parts hang forwards ---- */
+  const cols=[TR.colon,TR.sig,TR.rect].map(d=>sampled(d).length), colEnd=cols[0], sigEnd=colEnd+cols[1];
+  const colLen=lengths(tGeo.col);
+  const colPath=tGeo.col.map(([x,y],i)=>{
+    const u=i/colEnd, v=(i-colEnd)/cols[1], w=(i-sigEnd)/cols[2];
+    const z=u<1?-20+50*smooth(.22,.42,u)*(1-smooth(.56,.72,u))-14*smooth(.62,.75,u):
+      v<1?-34+32*Math.sin(Math.PI*v)-6*v:-40-13*Math.sin(Math.PI*w);
+    return [x,FLIP-y,z];
+  });
+  const colRadius=i=>i<colEnd+cols[1]*.9?lerp(13,11,smooth(colEnd-10,colEnd+10,i))*(.84+.22*Math.pow(Math.abs(Math.sin(Math.PI*colLen[i]/25)),.55)):
+    lerp(11,12.5,smooth(sigEnd-6,sigEnd+8,i))*(1-.5*smooth(sigEnd+cols[2]*.72,tGeo.col.length-1,i));
+
+  /* ---- the stomach: rings between its greater and lesser curves ---- */
+  const greater=sampled("M304 128 C302 106 324 88 352 90 C384 92 404 118 404 152 C404 196 384 232 346 246 C312 258 278 248 256 230 L248 222 L240 214",2);
+  const lesser=sampled("M318 130 C326 132 338 144 342 160 C348 184 340 208 316 218 C296 226 272 222 256 210 L246 204",2);
+  const ROWS=low?18:24, SIDES=low?10:14, at=(list,u)=>list[Math.round(clamp(u)*(list.length-1))];
+  const frames=Array.from({length:ROWS+1},(_,i)=>{
+    const u=i/ROWS, g=at(greater,u), l=at(lesser,(u-.3)/.7), a=Math.hypot(g[0]-l[0],g[1]-l[1])/2;
+    return {u,l:[l[0],FLIP-l[1]],e:[(g[0]-l[0])/(2*a),(l[1]-g[1])/(2*a)],a,
+      z:-20*(1-smooth(0,.45,u))+12*smooth(.45,.8,u)-18*smooth(.8,1,u),
+      stretch:smooth(0,.22,u)*(1-smooth(.82,1,u))};
+  });
+  const frameAt=u=>frames[Math.round(clamp(u)*ROWS)];
+  // The lesser curve is held in place. Filling moves the greater curve. angle 0 is the greater curve, a quarter turn is the front.
+  function gastric(f,side,front,thick=1){
+    const k=1+(girth-1)*f.stretch, a=f.a*k, depth=Math.max(6,f.a*.82)*k;
+    const across=a*(1+side*thick);
+    return [f.l[0]+f.e[0]*across,f.l[1]+f.e[1]*across,f.z+depth*front*thick];
+  }
+  const regionOf=c=>FLIP-c[1]<134?"fundus":c[0]>306?"gastricBody":"antrum";
+  function buildStomach(){
+    const wall=C("--wall"), body=C("--mucosa"), tones={fundus:R3D.rgb(wall),gastricBody:R3D.rgb(body),antrum:mixRGB(wall,C("--muscle"),.18)};
+    const ring=(f,thick,half)=>Array.from({length:half?SIDES/2+1:SIDES},(_,j)=>{
+      const t=2*Math.PI*j/SIDES+(half?Math.PI:0);
+      return gastric(f,Math.cos(t),Math.sin(t),thick);
+    });
+    const centres=frames.map(f=>gastric(f,0,0));
+    const list=[sheet(scene,"gastricBody",body,frames.map(f=>ring(f,1,open)),away(centres),!open)];
+    if(open){
+      const out=away(centres);
+      const inner=sheet(scene,"gastricBody",body,frames.map(f=>ring(f,.86,true)),(c,row)=>v3.mul(out(c,row),-1));
+      list.push(inner);
+      for(const s of [-1,1]) list.push(sheet(scene,"gastricBody",wall,frames.map(f=>[gastric(f,s,0),gastric(f,s,0,.86)]),()=>[0,0,1]));
+      inner.inside=true;
+    }
+    for(const m of list){
+      m.ids=m.faces.map(f=>regionOf(R3D.centroid(m.hp,f)));
+      m.palette=m.ids.map(id=>m.inside?mixRGB(C("--mucosa"),C("--blood"),.16):tones[id]);
+    }
+    return list;
+  }
+
+  // A flat organ from its outline: elliptical slices from left to right. In the duct view its front half is cut away.
+  function slab(part,d,color,x0,x1,z,depth,rows,sides){
+    const cut=[];
+    const edge=sampled(d,1);
+    const centres=[], rings=Array.from({length:rows+1},(_,i)=>{
+      const t=.5-.5*Math.cos(Math.PI*i/rows), x=lerp(x0,x1,t), ys=edge.filter(p=>Math.abs(p[0]-x)<2.5).map(p=>FLIP-p[1]);
+      const top=Math.max(...ys), bottom=Math.min(...ys), r=i===0||i===rows?.01:(top-bottom)/2;
+      centres.push([x,(top+bottom)/2,z(t)]);
+      cut.push(Array.from({length:7},(_,j)=>[x,(top+bottom)/2+r*(1-j/3),z(t)]));
+      return Array.from({length:ducts?sides/2+1:sides},(_,j)=>{
+        const a=2*Math.PI*j/sides+(ducts?Math.PI:0);
+        return [x,(top+bottom)/2+r*Math.cos(a),z(t)+Math.min(depth,r*.85)*Math.sin(a)];
+      });
+    });
+    if(ducts) sheet(scene,part,mixRGB(color,"#ffffff",.16),cut,()=>[0,0,1]);
+    return sheet(scene,part,color,rings,away(centres),!ducts);
+  }
+
+  /* the ducts' depths: on the middle plane of the liver and pancreas, behind the stomach's exit between them */
+  const liverZ=x=>lerp(-8,8,(x-58.5)/258.5), pancZ=x=>lerp(-24,-46,(x-227)/184);
+  const papilla=siPath.slice(0,duoEnd).reduce((a,b)=>Math.hypot(b[0]-213,FLIP-b[1]-291)<Math.hypot(a[0]-213,FLIP-a[1]-291)?b:a);
+  const bileZ=([x,y])=>lerp(lerp(liverZ(x)+5,-21,smooth(172,204,y)),papilla[2]+1,y>262?1-smooth(220,228,x):0);
+  const depths={hep:bileZ,cystic:([x,y])=>lerp(12,bileZ([239,196]),smooth(223,239,x)),juice:([x])=>lerp(papilla[2]+1,pancZ(x)+2.5,smooth(220,228,x))};
+  const lift=(list,z)=>list.map(p=>[p[0],FLIP-p[1],z(p)]);
+  const run3=Object.fromEntries(["hepR","hepL","cbd","cystic","duct"].map(k=>[k,lift(sampled(TR[k]),k==="cystic"?depths.cystic:k==="duct"?depths.juice:depths.hep)]));
+  const cysticLength=run3.cystic.length;
+  const ways3=Object.fromEntries(Object.entries(ways).map(([k,list])=>[k,list.map((p,i)=>{
+    const inCystic=k==="empty"?i<cysticLength:k.endsWith("Store")&&i>=list.length-cysticLength;
+    return [p[0],FLIP-p[1],(k==="juice"?depths.juice:inCystic?depths.cystic:depths.hep)(p)];
+  })]));
+
+  function rebuild(){
+    open=tractCut==="stomach"; ducts=tractCut==="ducts"; neighbours=showNeigh||ducts;
+    Object.assign(home,ducts?DUCTS:WHOLE);
+    girth=.72+.42*clamp(atT(Sim.R.vol,tm)/900);
+    scene.meshes.length=0;
+    const wall=C("--wall"), pale=mixRGB(wall,C("--serosa"),.55*clamp(P.coeliac)), wet=c=>P.cholera?R3D.cmix(c,R3D.rgb(C("--water")),.42):c;
+    const line=(from,to,n)=>Array.from({length:n+1},(_,i)=>from.map((v,k)=>lerp(v,to[k],i/n)));
+    /* oesophagus and its sphincter, into the top of the stomach */
+    const eso=along(eso2,low?8:5).map(i=>[eso2[i][0],FLIP-eso2[i][1],lerp(-46,-22,smooth(0,1,i/(eso2.length-1)))]);
+    pipe("oesophagus",eso.concat([gastric(frames[0],0,0)]),()=>6.5,low?6:9).col=R3D.rgb(wall);
+    const [ex,ey,ez]=eso[eso.length-1];
+    pipe("les",line([ex-.5,ey+6,ez],[ex+2,ey-6,ez],2),()=>9,low?7:10).col=R3D.rgb(C("--muscle"));
+    /* stomach, and the ring of muscle at its exit */
+    buildStomach();
+    const exit=gastric(frames[ROWS],0,0);
+    const [px,py,pz]=siPath[3];
+    pipe("pylorus",line([exit[0]+4,exit[1]+1,exit[2]],[px-2,py-1,pz],2),()=>10.5,low?7:11).col=R3D.rgb(C("--muscle"));
+    /* the small intestine is one tube */
+    const route=along(siPath,low?4.5:3), siR=i=>i<duoEnd?8:i<jejEnd?7:6.2;
+    const si=pipe("jejunum",route.map(i=>siPath[i]),i=>siR(route[i]),low?5:6,false), sides=low?5:6;
+    si.ids=si.faces.map((f,i)=>{ const k=route[i/sides|0]; return k<duoEnd?"duodenum":k<jejEnd?"jejunum":"ileum"; });
+    const tones={duodenum:wet(R3D.cmix(pale,R3D.rgb(C("--panc")),.16)),jejunum:wet(pale),ileum:wet(mixRGB(wall,C("--muscle"),.3))};
+    si.palette=si.ids.map(id=>tones[id]);
+    /* the large intestine is another */
+    let colon=null;
+    if(!ducts){
+    const big=along(colPath,low?5:3.4), cs=low?7:9;
+    colon=pipe("colon",big.map(i=>colPath[i]),i=>colRadius(big[i]),cs,false);
+    colon.ids=colon.faces.map((f,i)=>{ const k=big[i/cs|0]; return k<colEnd?"colon":k<sigEnd?"sigmoid":"rectum"; });
+    const deep={colon:wet(mixRGB(wall,C("--s6"),.2)),sigmoid:wet(mixRGB(wall,C("--s6"),.34)),rectum:wet(mixRGB(wall,C("--muscle"),.4))};
+    colon.palette=colon.ids.map(id=>deep[id]);
+    const [cx,cy,cz]=colPath[0];
+    oval("caecum",[cx,cy-18,cz],[19,24,18],C("--wall"),8,12).col=deep.colon;
+    const app=sampled(TR.app,8);
+    pipe("appendix",app.map(([x,y],i)=>[x,FLIP-y,cz+4+i*1.5]),i=>i===app.length-1?1.6:3.4,low?5:7).col=R3D.rgb(wall);
+    const end=siPath[siPath.length-1];
+    oval("icv",[end[0]+3,end[1],end[2]+1],[5,8,8],C("--muscle"),6,8);
+    const out=colPath[colPath.length-1];
+    pipe("anus",line([out[0],out[1]+5,out[2]],[out[0],out[1]-17,out[2]+5],3),()=>7,low?7:10).col=R3D.rgb(C("--muscle"));
+    }
+    /* neighbours, for orientation */
+    if(neighbours){
+      slab("liver",TR.liver,C("--liver"),58.5,317,t=>lerp(-8,8,t),44,low?10:14,low?8:12);
+      const pear=[1.5,6,8.6,9.4,8,5.4,3,2];
+      pipe("gallbladder",pear.map((_,i)=>[lerp(205,223,i/7),FLIP-lerp(222,185,i/7),lerp(22,12,i/7)]),i=>pear[i],low?7:10).col=R3D.rgb(C("--gall"));
+      const green=R3D.rgb(C("--bile-wall")), thin=(part,k,r,step,col)=>{ const list=along(run3[k],step); pipe(part,list.map(i=>run3[k][i]),()=>r,low?5:6).col=col; };
+      thin("bileDuct","cbd",2.8,low?6:4,green);
+      thin("bileDuct","cystic",2,4,green);
+      if(ducts) for(const k of ["hepR","hepL"]) thin("bileDuct",k,2.2,5,green);   // inside the liver otherwise
+      if(ducts) thin("pancDuct","duct",2.3,low?9:6,R3D.rgb(C("--panc-wall")));
+      oval("ampulla",[papilla[0]+7.5,papilla[1],papilla[2]+1],[4,5,5],C("--muscle"),5,8);
+      slab("pancreas",TR.panc,C("--panc"),227,411,t=>lerp(-24,-46,t),11,low?8:13,low?6:9);
+    }
+    /* an ulcer, where the page puts it */
+    const {state,where}=Sim.U;
+    if(state==="yes"||state==="heal"){
+      const r=state==="heal"?5:8, spot=where==="stomach"?gastric(frameAt(.8),.1,open?-.8:.98):[siPath[6][0],siPath[6][1],siPath[6][2]+8];
+      oval("ulcer",spot,[r,r,3],state==="heal"?C("--mucosa"):C("--acid"),6,10);
+      oval("ulcer",[spot[0],spot[1],spot[2]+2],[r*.5,r*.5,2.6],"#3a2320",5,8);
+    }
+    streams={};
+    for(const [name,m] of Object.entries(tracers)) streams[name]={m,color:C(m.color),xyz:new Float32Array(3*m.list.length),cam:new Float32Array(3*m.list.length),scr:new Float32Array(2*m.list.length)};
+    tubes.si.mesh=si; tubes.col.mesh=colon;
+    base.invalidate();
+  }
+  /* which stretches of the bowel are in view: markers behind another part are left out */
+  function lookout(path,step,reach){
+    const n=Math.ceil(path.length/step), xyz=new Float32Array(3*n);
+    for(let i=0;i<n;i++) xyz.set(path[i*step],3*i);
+    return {step,n,xyz,reach,cam:new Float32Array(3*n),scr:new Float32Array(2*n),seen:new Uint8Array(n),mesh:null};
+  }
+  const eso2=sampled(TR.eso);
+  const tubes={si:lookout(siPath,9,9),col:lookout(colPath,9,15)};
+  for(const [k,path] of Object.entries(ways3)) tubes[k]=lookout(path,14,5);
+  function survey(){
+    for(const [k,t] of Object.entries(tubes)){
+      if(ways3[k] && !neighbours) continue;
+      scene.xform(t.xyz,t.cam,t.scr,t.n,false);
+      for(let i=0;i<t.n;i++){
+        const top=scene.topFace(t.scr[2*i],t.scr[2*i+1],true);
+        t.seen[i]=!top || top.z<t.cam[3*i+2]+t.reach?1:0;
+      }
+    }
+  }
+  /* a marker's place: the same share of the way as on the diagram */
+  function place(name,q,i){
+    if(name==="st"||name==="acid"){
+      const turn=(i*.618)%1;
+      if(name==="st"){
+        const t=2*Math.PI*turn, r=.75*Math.sqrt(Math.abs(q.v));
+        return gastric(frameAt(q.f),r*Math.cos(t),r*Math.sin(t));
+      }
+      const t=2*Math.PI*turn, r=.97-.4*q.u;
+      return gastric(frameAt(q.f),r*Math.cos(t),r*Math.sin(t));
+    }
+    if(q.way) return pick(ways3[q.way],q.f);
+    const colon=name==="col"||(name==="wat"&&q.v>.2), path=colon?colPath:siPath, spread=colon?6:3;
+    const p=path[Math.min(path.length-1,Math.round(q.f*(path.length-1)))], t=i*2.4, r=q.v*spread;
+    return [p[0]+r*Math.cos(t),p[1]+.6*r*Math.sin(t),p[2]+r*Math.sin(t)];
+  }
+  function hiddenAt(name,q){
+    if(name==="st"||name==="acid") return false;
+    if(name==="bile"||name==="juice"){
+      if(!neighbours) return true;
+      const t=tubes[q.way];
+      return !t.seen[Math.min(t.n-1,Math.round(q.f*(ways3[q.way].length-1)/t.step))];
+    }
+    const colon=name==="col"||(name==="wat"&&q.v>.2);
+    if(colon && ducts) return true;
+    const t=tubes[colon?"col":"si"], path=colon?colPath:siPath;
+    return !t.seen[Math.min(t.n-1,Math.round(q.f*(path.length-1)/t.step))];
+  }
+  function draw(){
+    const scale=base.paint(survey), rim=rimColor();
+    for(const [name,s] of Object.entries(streams)){
+      const list=s.m.list;
+      for(let i=0;i<list.length;i++) if(list[i].o) s.xyz.set(place(name,list[i],i),3*i);
+      scene.xform(s.xyz,s.cam,s.scr,list.length,false);
+      const r=Math.max(1.5,s.m.r*scale*1.15);
+      ctx.fillStyle=s.color;
+      ctx.strokeStyle=rim;
+      ctx.lineWidth=.7;
+      ctx.beginPath();
+      for(let i=0;i<list.length;i++){
+        const q=list[i];
+        if(!q.o || hiddenAt(name,q)) continue;
+        const x=s.scr[2*i], y=s.scr[2*i+1], k=name==="acid"?r*(.4+.6*q.o):r;
+        ctx.moveTo(x+k,y);
+        ctx.arc(x,y,k,0,2*Math.PI);
+      }
+      ctx.fill();
+      if(name==="st"||name==="si"||name==="col") ctx.stroke();
+    }
+  }
+  return {node,cam,draw,rebuild,pick:base.pick,focusPart:base.focusPart,meshes:scene.meshes,gastric,frames,place,siPath,colPath,papilla,ways:ways3,get girth(){return girth}};
+}
+
+// A piece of the wall, cut open. Each layer ends a little before the next one inside it, and the cut
+// shows them all in section. The rings narrow with the force of the page's slow-wave model.
+const LAYERS=[
+  // part, outer and inner radius, right-hand end
+  ["serosa",104,99,-98],["longitudinal",99,86,-48],["myenteric",86,82,-44],["circular",82,64,34],["submucosa",64,49,86],["mucosa",49,36,150]
+];
+function createWall(node){
+  const cam={yaw:-28,pitch:20}, base=anatomyCanvas(node,cam,{c:[0,-6,0],r:matchMedia("(max-width:700px)").matches?182:152}), {scene,ctx,low,oval}=base;
+  const X0=-150, A0=-.12*Math.PI, A1=1.44*Math.PI, SIDES=low?11:14;   // the wall is missing towards the viewer, above
+  const spin=(x,r,a)=>[x,r*Math.sin(a+Math.PI*.72),r*Math.cos(a+Math.PI*.72)];
+  const angles=Array.from({length:SIDES+1},(_,j)=>lerp(A0,A1,j/SIDES));
+  const columns=(x1,step)=>{ const n=Math.max(2,Math.round((x1-X0)/step)); return Array.from({length:n+1},(_,i)=>lerp(X0,x1,i/n)); };
+  const outward=c=>[0,c[1],c[2]], inward=c=>[0,-c[1],-c[2]];
+  const cells=[], nerves=[];
+  let meal;
+  function rebuild(){
+    scene.meshes.length=cells.length=nerves.length=0;
+    const tone={serosa:"--serosa",longitudinal:"--muscle-2",myenteric:"--plexus",circular:"--muscle",submucosa:"--submucosa",mucosa:"--mucosa"};
+    LAYERS.forEach(([part,r1,r0,x1],k)=>{
+      const color=C(tone[part]), xs=columns(x1,low?40:30), before=k?LAYERS[k-1][3]:X0;
+      const shade=(m,stripe)=>{ const dark=R3D.cmix(m.col,[60,25,20],.16); m.palette=m.faces.map((f,i)=>stripe(i)?dark:m.col); };
+      // outer surface: only the length that the layer outside it leaves bare
+      const bare=[before,...xs.filter(x=>x>before+2)];
+      if(part!=="myenteric"){
+        const skin=sheet(scene,part,color,bare.map(x=>angles.map(a=>spin(x,r1,a))),outward);
+        if(part==="longitudinal") shade(skin,i=>i%SIDES%2);
+        if(part==="circular") shade(skin,i=>(i/SIDES|0)%2);
+      }
+      // the two cut faces and the step at the end
+      for(const a of [A0,A1]) sheet(scene,part,color,xs.map(x=>[spin(x,r1,a),spin(x,r0,a)]),()=>{
+        const [,y,z]=spin(0,1,a+(a===A0?-Math.PI/2:Math.PI/2));
+        return [0,y,z];
+      });
+      for(const [x,side] of [[x1,1],[X0,-1]]) sheet(scene,part,color,[r1,r0].map(r=>angles.map(a=>spin(x,r,a))),()=>[side,0,0]);
+      if(part==="mucosa"){
+        const fold=j=>r0+(j%2?5:-5);
+        const lining=sheet(scene,part,color,xs.map(x=>angles.map((a,j)=>spin(x,j===0||j===SIDES?r0:fold(j),a))),inward);
+        lining.col=mixRGB(color,C("--blood"),.14);
+      }
+    });
+    /* nerve nets: between the muscle layers, and in the submucosa */
+    const net=(part,r,x0,x1,n,size)=>{
+      for(const x of [lerp(x0,x1,.22),lerp(x0,x1,.78)]){
+        const m=scene.tube(part,[0,0,0],angles.map((a,i)=>spin(x+4*Math.sin(i*1.3),r+1.5,a)),1.5,R3D.rgb(C("--plexus")),1,4);
+        m.rings.forEach(({c,e},i)=>{ for(let k=0;k<3;k++) m.hp[3*i+k]=c[k]+1.5*e[k]; });
+        m.sign.fill(1);
+      }
+      for(let i=0;i<n;i++){
+        const a=lerp(A0+.25,A1-.25,(i+.5)/n), x=lerp(x0,x1,i%2?.78:.22);
+        const m=oval(part,spin(x,r+1,a),[size*1.4,size,size],C("--plexus"),4,6);
+        if(part==="myenteric") nerves.push(m);
+      }
+    };
+    net("myenteric",84.5,-44,34,low?5:7,6);
+    net("meissner",66.5,38,84,low?4:5,4.5);
+    /* pacemaker cells, between the ganglia */
+    for(let i=0;i<(low?5:8);i++) cells.push(oval("icc",spin(-5+(i%3-1)*7,85.5,lerp(A0+.15,A1-.15,(i+.5)/(low?5:8))),[7,3,3],C("--s4"),3,6));
+    for(const m of scene.meshes) m.rest=m.hp.slice();
+    for(const m of cells) m.calm=m.col;
+    for(const m of nerves) m.calm=m.col;
+    last=-1; meal=C("--chyme");
+    shape();
+  }
+  // The force some seconds ago, further along: the contraction crosses the piece from left to right.
+  const N=25, squeeze=new Float32Array(N), CROSS={stomach:6,duodenum:1.6,ileum:2.4,colon:4};
+  let last=-1, wait=0;
+  function forceAt(age){
+    const b=SW.buf;
+    if(!b.length) return 0;
+    const t=SW.t-age;
+    let lo=0, hi=b.length-1;
+    while(lo<hi){ const m=lo+hi>>1; if(b[m][0]<t) lo=m+1; else hi=m; }
+    return b[lo][2];
+  }
+  function shape(){
+    let sum=0;
+    for(let i=0;i<N;i++){ squeeze[i]=1-.42*clamp(forceAt(CROSS[site]*i/(N-1))); sum+=squeeze[i]*(i+1); }
+    const key=Math.round(sum*2.5)+(SW.up>0?.5:0)+(SW.spikeVis>.3?.25:0);
+    if(key===last) return;
+    last=key;
+    for(const m of scene.meshes){
+      const {hp,rest}=m;
+      for(let k=0;k<hp.length;k+=3){
+        const u=clamp((rest[k]-X0)/300)*(N-1), i=Math.min(N-2,u|0), s=lerp(squeeze[i],squeeze[i+1],u-i);
+        hp[k+1]=rest[k+1]*s;
+        hp[k+2]=rest[k+2]*s;
+      }
+    }
+    for(const m of cells) m.col=SW.up>0?R3D.cmix(m.calm,[255,255,255],.55):m.calm;
+    for(const m of nerves) m.col=SW.spikeVis>.3?R3D.cmix(m.calm,[255,255,255],.45):m.calm;
+    base.invalidate();
+  }
+  const chyme=Array.from({length:26},(_,i)=>({x:rnd()*300-150,a:rnd()*2*Math.PI,r:26*Math.sqrt(rnd()),k:(i%3+1)/2}));
+  const xyz=new Float32Array(78), put=new Float32Array(78), scr=new Float32Array(52);
+  function advance(dt){
+    for(const q of chyme){ q.x+=dt*(4+14*SW.force)*q.k*.8; if(q.x>150) q.x-=300; }
+    // the contraction is slow: 11 shapes a second look continuous
+    wait-=dt;
+    if(wait<=0){ wait=.09; shape(); }
+  }
+  function draw(){
+    const scale=base.paint(), rim=rimColor();
+    chyme.forEach((q,i)=>{
+      const s=squeeze[clamp(Math.round((q.x+150)/300*(N-1)),0,N-1)];
+      xyz[3*i]=q.x; xyz[3*i+1]=q.r*s*Math.sin(q.a); xyz[3*i+2]=q.r*s*Math.cos(q.a);
+    });
+    scene.xform(xyz,put,scr,chyme.length,false);
+    ctx.fillStyle=meal;
+    ctx.strokeStyle=rim;
+    ctx.lineWidth=.7;
+    ctx.beginPath();
+    for(let i=0;i<chyme.length;i++){
+      const x=scr[2*i], y=scr[2*i+1], top=scene.topFace(x,y,true);
+      if(top && top.z>put[3*i+2]+4) continue;
+      ctx.moveTo(x+3.4*scale,y);
+      ctx.arc(x,y,3.4*scale,0,2*Math.PI);
+    }
+    ctx.fill();
+    ctx.stroke();
+  }
+  /* the space inside has no mesh: its label points at the axis, where the wall is cut away */
+  const axis=new Float32Array([70,0,0]), axisCam=new Float32Array(3), axisScr=new Float32Array(2);
+  function places(){
+    scene.xform(axis,axisCam,axisScr,1,false);
+    const top=scene.topFace(axisScr[0],axisScr[1],true);
+    return {lumen:top && top.z>axisCam[2] ? null : [axisScr[0],axisScr[1]]};
+  }
+  return {node,cam,draw,rebuild,advance,places,pick:base.pick,focusPart:base.focusPart,meshes:scene.meshes,squeeze};
+}
+const TRACT_NEIGHBOURS=["liver","gallbladder","bileDuct","pancreas","pancDuct","ampulla"], TRACT_LOWER=["icv","caecum","appendix","colon","sigmoid","rectum","anus"];
+const inTract=(part,cut)=>TRACT_NEIGHBOURS.includes(part) ? cut==="ducts" || (showNeigh && part!=="pancDuct") : !(cut==="ducts" && TRACT_LOWER.includes(part));
+/* new meshes only when the stomach's size or a condition has changed */
+let tractDress="";
+function dressTract(){
+  if(!tract3d) return;
+  const key=[Math.round(atT(Sim.R.vol,tm)/12),P.coeliac.toFixed(2),P.cholera,Sim.U.state,Sim.U.where].join("|");
+  if(key===tractDress) return;
+  const same=key.replace(/^[^|]*/,"")===tractDress.replace(/^[^|]*/,"");
+  tractDress=key;
+  if(same) tract3d.model.rebuild(); else tract3d.refresh();
+}
+function startGut3D(){
+  const tractParts=["oesophagus","les","fundus","gastricBody","antrum","pylorus","duodenum","jejunum","ileum",...TRACT_LOWER,...TRACT_NEIGHBOURS];
+  tract3d=figure3D({
+    flat:tFig, id:"tract", name:"Digestive tract", height:540, tools:$("#anatTools"), model:createTract,
+    names:{
+      ulcer:()=>Sim.U.state==="heal"?"Ulcer healing":"Ulcer", gastricBody:"Body", colon:"Colon", liver:"Liver", jejunum:"Jejunum", ileum:"Ileum", duodenum:"Duodenum",
+      pancreas:"Pancreas", gallbladder:"Gallbladder", bileDuct:"Bile ducts", pancDuct:"Pancreatic duct", ampulla:"Ampulla", oesophagus:"Oesophagus", rectum:"Rectum",
+      antrum:"Antrum", fundus:"Fundus", pylorus:"Pylorus", caecum:"Caecum", sigmoid:"Sigmoid colon", les:"Lower oesophageal sphincter", appendix:"Appendix", icv:"Ileocaecal valve", anus:"Anus"
+    },
+    parts:tractParts,
+    has:part=>inTract(part,tractCut),
+    reach:part=>tractParts.includes(part) ? ["","ducts"].find(cut=>inTract(part,cut)) : undefined,
+    choose:part=>part==="ulcer" ? (Sim.U.where==="stomach"?"antrum":"duodenum") : part,
+    modes:[{id:"",label:"Whole",title:"the whole tract"},{id:"stomach",label:"Open stomach",title:"the stomach cut open"},{id:"ducts",label:"Bile and pancreatic ducts",title:"the bile and pancreatic ducts, with the colon taken away"}],
+    mode:()=>tractCut, setMode:cut=>{ tractCut=cut; },
+    animate:animateTract,
+    about:"The dots are the latest meal, acid, bile, pancreatic juice and waste, as on the 2D figure. The stomach widens as it fills.",
+    help:"Bile and pancreatic ducts shows how both drain into the duodenum."
+  });
+  wall3d=figure3D({
+    flat:zFig, id:"wall", name:"Gut wall close-up", height:400, tools:$("#zoomTools"), model:createWall,
+    names:{ mucosa:"Mucosa", circular:"Circular muscle", longitudinal:"Longitudinal muscle", icc:"Pacemaker cells (ICC)", myenteric:"Myenteric plexus", submucosa:"Submucosa", meissner:"Submucosal plexus", serosa:"Serosa", lumen:"Lumen" },
+    parts:ZOOM_PARTS.wall, has:()=>true,
+    flatCut:{cuts:["gland","villus"],get:()=>zView==="wall"?"":zView,set:v=>setZoom(v||"wall"),
+      about:()=>({gland:"a gastric gland",villus:"a villus"})[zView]||""},
+    animate(dt){ if(wall3d?.depth) wall3d.model.advance(dt); else animateZoom(dt); },
+    about:"Each layer stops short of the one inside it, and the cut shows them all. The rings of muscle narrow with the slow waves of the recording site chosen under Motility.",
+    help:"Each layer stops short of the one inside it."
+  });
+}
+
 /* =========================================================================
    LOOP
    ========================================================================= */
@@ -6271,8 +7468,9 @@ O.onTick((dt, real) => {
   if (O.visible(swC.node)) drawSW();
   stepTube(dt);
   if (O.visible(tubeC.node)) drawTube();
-  if (O.visible(tFig)) animateTract(dt);
-  if (O.visible(zFig)) animateZoom(dt);
+  if (tract3d.depth && tract3d.visible()) dressTract();
+  tract3d.tick(dt, real);
+  wall3d.tick(dt, real);
   if (O.visible(pFig)) animateParietal(dt);
   if (O.visible(aFig)) animateAbsorb(dt);
   if (O.visible(xFig)) animateAxis(dt);
@@ -6287,7 +7485,7 @@ O.subscribe((s, prev) => {
     if (s.phase !== prev.phase || Math.abs(s.hour - prev.hour) > .02){ tm = tmFromHour(s.hour); recompute(); renderAll(); drawCharts(); O.altered(); }
   }
   if (s.level !== prev.level){
-    buildZoom(); syncUI(); renderPattern(); renderAll();
+    buildZoom(); syncUI(); renderPattern(); renderAll(); tract3d.refresh(); wall3d.refresh();
   }
 });
 
@@ -6295,8 +7493,9 @@ recompute(); primeSW();
 buildTract(); buildZoom(); buildParietal(); buildAbsorb(); buildAxis();
 stateKey = [P.ppi, P.h2, P.lactase, P.cholera, P.coeliac.toFixed(2), P.hp].join("|");
 syncUI(); renderTractState(); renderAll();
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildTract(); buildZoom(); buildParietal(); buildAbsorb(); buildAxis(); drawCharts(); }));
-window.__gut = { P, Sim, simulate, dayCalc }; /* for debugging in the console */
+startGut3D();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildTract(); buildZoom(); buildParietal(); buildAbsorb(); buildAxis(); drawCharts(); tract3d.refresh(); wall3d.refresh(); }));
+window.__gut = { P, Sim, SW, simulate, dayCalc, tracers, oddi, moveTracers, get ways(){ return ways; }, get tract(){ return tract3d.model; }, get wall(){ return wall3d.model; }, at(t){ tm = t; dressTract(); } }; /* for debugging in the console */
 
 /* =========================================================================
    EXPORT DATA: the meal every 5 minutes, the slow-wave recording and the day's totals

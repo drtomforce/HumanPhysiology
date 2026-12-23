@@ -442,7 +442,7 @@ function lungModel(node,Lung) {
         ctx.strokeStyle=palette[l.id===active?"sel":"muted"];ctx.lineWidth=.85;
         ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(x,l.cy);ctx.stroke();
         ctx.beginPath();ctx.arc(l.x,l.y,2,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();
-        ctx.fillStyle=palette["surface"];ctx.fillRect(l.left,l.cy-9,width,18);
+        ctx.save();ctx.strokeStyle=palette["surface"];ctx.lineWidth=3;ctx.lineJoin="round";ctx.textAlign="left";ctx.strokeText(l.text,l.left+4,l.cy);ctx.restore();
         ctx.fillStyle=palette.ink;ctx.textAlign="left";ctx.fillText(l.text,l.left+4,l.cy);
       }
     }

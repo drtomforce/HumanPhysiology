@@ -571,9 +571,8 @@ const Cor3D = (() => {
         ctx.beginPath(); ctx.arc(x,y,2.4,0,Math.PI*2);
         ctx.fillStyle=col.ink; ctx.fill(); ctx.strokeStyle=col.surface; ctx.lineWidth=1; ctx.stroke();
         ctx.textAlign=right ? "right" : "left";
-        ctx.fillStyle=col.surface;
-        ctx.fillRect(Math.min(edge,end),row-9,Math.abs(edge-end),18);
         ctx.fillStyle=col.ink;
+        ctx.lineWidth=3; ctx.strokeText(name,edge,row+4);
         ctx.fillText(name,edge,row+4);
       }
     }

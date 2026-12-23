@@ -6747,18 +6747,25 @@ function modelLabels(model,names){
       layout(w,h-(model.foot||0));   // foot: room the model keeps for its own key
     }
     const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
+    /* no box behind a name: its line stops at the text, and a thin outline keeps it readable over the model */
+    ctx.lineJoin="round";
     for(const l of labels){
       if(!l.shown) continue;
       ctx.strokeStyle=l.id===active?ink:muted;
       ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(l.x,l.y);
-      ctx.lineTo(Math.max(l.left+6,Math.min(l.x,l.right-6)),l.cy);
+      const under=l.x>l.left && l.x<l.right;
+      ctx.lineTo(under?l.x:l.x<l.left?l.left:l.right,under?l.cy+Math.sign(l.y-l.cy)*9:l.cy);
       ctx.stroke();
       ctx.fillStyle=ctx.strokeStyle;
       ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=(alias[l.id]||l.id)===active?ink:paper;
-      ctx.fillRect(l.left,l.cy-10,l.right-l.left,20);
-      ctx.fillStyle=(alias[l.id]||l.id)===active?paper:ink;
+    }
+    for(const l of labels){
+      if(!l.shown) continue;
+      const on=(alias[l.id]||l.id)===active;
+      if(on){ ctx.fillStyle=ink; ctx.fillRect(l.left,l.cy-10,l.right-l.left,20); }
+      else { ctx.strokeStyle=paper; ctx.lineWidth=3; ctx.strokeText(l.text,l.left+5,l.cy); }
+      ctx.fillStyle=on?paper:ink;
       ctx.fillText(l.text,l.left+5,l.cy);
     }
     ctx.restore();

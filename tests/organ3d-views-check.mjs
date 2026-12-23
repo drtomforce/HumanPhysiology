@@ -168,7 +168,8 @@ async function names(name){
         slider.dispatchEvent(new Event("input",{bubbles:true}));
         drawn.eye3d.clear();
         await new Promise(r=>setTimeout(r,250));
-        const {width,height}=path.getBBox(), text="Optic disc (cupped)";
+        const at=path.getAttribute("d").match(/-?[\d.]+/g).map(Number), size=k=>{ const list=at.filter((_,i)=>i%2===k); return Math.max(...list)-Math.min(...list); };
+        const width=size(0), height=size(1), text="Optic disc (cupped)";
         out.push({width,height,flat:[...document.querySelectorAll("#eyeFig text")].some(t=>t.textContent===text),model:drawn.eye3d.has(text),picture:canvas.toDataURL()});
       }
       return out;

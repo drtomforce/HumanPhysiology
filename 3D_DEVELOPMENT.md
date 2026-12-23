@@ -118,22 +118,19 @@ For owner review, compare each model with its deep dive using the healthy compar
 
 - Kidney and nephron live in `organs/kidneys.html`. Follow up on continuous rotation, which exceeded the rendering budget in cloud tests. Transport markers illustrate relative changes.
 - Brain and neuron live in `organs/brain.html`. Run `node tests/brain-views-check.mjs` to check switching, selection, keyboard controls and export visibility.
-- Eyes. Check the swinging torch and both pupils, then compare accommodation with age, corrective lenses, pressure and visual pathway lesions. The optical section uses a schematic reduced eye and illustrative blur. Paired eyes 1.34/8.08 with 864 faces. Both anatomical views face the patient. The field charts show the patient’s view with OS on the left and OD on the right.
-- Ear. Compare quiet room, conversation and busy street. Follow the exaggerated ossicular motion, compare peaks at 500 and 4,000 Hz and check eye movements during vestibular tests. Whole ear 1.35/7.73 with 2,261 faces. Membrane 1.03/3.60 with 560 faces.
+- Pancreas in `organs/pancreas.html`, spleen and slits in `organs/spleen.html`, ear and travelling wave in `organs/ears.html`, eye and visual pathway in `organs/eyes.html`. Run `node tests/organ3d-views-check.mjs`. The four pages carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all four, and the check compares the copies. In software rendering the pancreas, ear and eye take up to twice as long per turning frame as the live brain on a desktop; the slits are the slowest at 4× slowdown. Measure Spin on a real phone.
 
 The heart previously switched to lower detail on desktop and exceeded 12 ms/frame at 4× slowdown. Recheck it during heart or shared renderer work.
 
 The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown, measuring 2.10/7.67 ms respectively.
 
-Pancreas awaits owner review in `lab/pancreas/`. Compare oral and intravenous glucose, β-cell loss, low CFTR with enzyme replacement and pancreatitis. Check islet attachment, the splenic vessels and the wider aorta from above and behind. Ducts and moving markers remain exposed for teaching. The whole gland measured 1.25/6.93 ms per frame with 3,230 faces.
-
 Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
 
-Spleen and linked slit close-up await owner review in `lab/spleen/`. Compare normal, enlarged and removed states, then inspect membrane loss and survival. Size is capped visually and trapping is exaggerated. Whole spleen 0.74/4.07 ms per frame (1,340 faces), slits 0.91/7.79 (2,888 faces) at 1×/4×.
+Gut and gut wall in `lab/gut/`, for owner review: 1.39/7.33 and 1.86/10.09 ms. Compare healthy emptying with diabetic gastroparesis at two and four hours. Its README lists what is illustrative. At promotion, correct the acid dots on `organs/gut.html`, which are drawn outside the stomach.
 
 ## Queue
 
-1. Gut. Start with the whole digestive tract in `#tractFig` from `organs/gut.html`. Use `buildTract()`, `animateTract(dt)` and the meal clock to show stomach volume and transit from `Sim.R.vol`, `Sim.R.left` and `Sim.R.col`. Compare healthy emptying with diabetic gastroparesis at two and four hours. Keep the gut wall as a linked close-up.
+No open item. The gut awaits owner review.
 
 ## Blueprint for the other organs
 

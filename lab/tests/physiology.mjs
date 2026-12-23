@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import {join} from "node:path";
+import {readFile} from "node:fs/promises";
 
 // Exercise the actual inputs, including the trip from organ to close-up.
 export async function checkPhysiology(browser,base,dir,name){
-  if(!["brain","kidneys","eyes","ears","lungs","pancreas","liver","spleen"].includes(name)) return;
+  if(!["brain","kidneys","eyes","ears","lungs","pancreas","liver","spleen","gut"].includes(name)) return;
   const page=await browser.newPage({viewport:{width:1250,height:1000},reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.stack));
@@ -21,7 +22,86 @@ export async function checkPhysiology(browser,base,dir,name){
   await check("compare");
   await check("slow");
   assert(await page.evaluate(()=>experiment.speed===.25 && document.querySelector(".metrics").innerText.includes("Healthy")));
-  if(name==="spleen"){
+  if(name==="gut"){
+    // The models are copies: a change on the page must reach the lab.
+    const [lab,live]=await Promise.all(["../gut/simulation.js","../../organs/gut.html"].map(f=>readFile(new URL(f,import.meta.url),"utf8")));
+    const copy=lab.slice(lab.indexOf("/* copy */")+10,lab.indexOf("/* end of copy */"));
+    for(const line of copy.split("\n")) assert(live.includes(line),"Not on the live page: "+line);
+    const at=()=>page.evaluate(()=>({t2:atT(Sim.R.left,120),t4:atT(Sim.R.left,240),h2:atT(Sim.H.left,120),h4:atT(Sim.H.left,240),vol:atT(Sim.R.vol,tm),girth:organ.girth}));
+    const healthy=await at();
+    assert(healthy.t2===healthy.h2 && healthy.t4===healthy.h4 && healthy.t4<10);
+    await page.click('[data-time="240"]');
+    const late=await at();
+    await screenshot("healthy-4h");
+    await page.click("#gp");
+    const slow=await at();
+    assert(slow.t2>60 && slow.t4>10 && slow.h4===healthy.h4 && slow.vol>late.vol && slow.girth>late.girth);
+    await page.click('[data-view="open"]');
+    await screenshot("gastroparesis-4h");
+    await page.click('[data-time="120"]');
+    await screenshot("gastroparesis-2h");
+    // The parts stay joined, and the meal inside the stomach, from empty to full.
+    for(const time of [-30,5,240]){
+      await set("time",time);
+      const gaps=await page.evaluate(()=>{
+        const {frames,gastric,siPath,colPath,meshes}=organ, d=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k]));
+        const mesh=id=>meshes.find(m=>m.part===id), first=gastric(frames[0],0,0), last=gastric(frames.at(-1),0,0), caecum=mesh("caecum");
+        const inside=[...tracers.st.list,...tracers.acid.list].every((q,i,all)=>{
+          if(!q.o) return true;
+          const st=i<tracers.st.list.length, k=st?i:i-tracers.st.list.length, p=organ.place(st?"st":"acid",q,k);
+          return frames.some(f=>{
+            const c=gastric(f,0,0), a=d(gastric(f,1,0),c), b=d(gastric(f,0,1),c), v=p.map((x,j)=>x-c[j]);
+            return ((v[0]*f.e[0]+v[1]*f.e[1])/a)**2+(v[2]/b)**2<=1.001 && Math.abs(v[0]*f.e[1]-v[1]*f.e[0])<.01;
+          });
+        });
+        return {gullet:d(mesh("oesophagus").pts.at(-1),first),outlet:d(last,siPath[0]),ring:Math.min(...mesh("pylorus").pts.map(p=>d(p,last))),
+          valve:d(mesh("icv").c,siPath.at(-1)),ileum:d(siPath.at(-1),caecum.c),colon:d(colPath[0],caecum.c),anus:d(mesh("anus").pts[0],colPath.at(-1)),inside};
+      });
+      assert(gaps.inside,"Contents outside the stomach at "+time);
+      for(const [joint,far] of Object.entries({gullet:.01,outlet:13,ring:9,valve:4,ileum:27,colon:24,anus:6})) assert(gaps[joint]<=far,joint+" "+gaps[joint]+" at "+time);
+    }
+    // Both figures show the same signs.
+    await page.selectOption("#hp","nsaid");
+    assert(await page.evaluate(()=>organ.meshes.some(m=>m.part==="ulcer") && tDyn.ulcerG.childElementCount>0 && !$("#parts [value=ulcer]").hidden));
+    await page.selectOption("#hp","none");
+    await check("cholera");
+    await set("coeliac",100);
+    assert(await page.evaluate(()=>!organ.meshes.some(m=>m.part==="ulcer") && tracers.wat.list.every(q=>q.o>0)));
+    await screenshot("cholera-coeliac");
+    await page.click('[data-view="neighbours"]');
+    assert(await page.evaluate(()=>!organ.meshes.some(m=>m.part==="liver") && tFig.classList.contains("hide-neighbours")));
+    await page.uncheck("#cholera");
+    await set("coeliac",0);
+    // Time lapse moves the clock on, and stops at the end.
+    await set("time",700);
+    await select("lapse","10");
+    await page.evaluate(()=>{for(let i=0;i<300;i++) organ.advance(.05)});
+    assert(await page.evaluate(()=>tm===T1 && $("#lapse").value==="0" && $("#time").value==="720"));
+    await set("time",60);
+    // The wall takes the same inputs with it and brings them back.
+    await page.click("#link");
+    await page.waitForURL("**/closeup.html?*");
+    assert(await page.evaluate(()=>P.icc===.35 && tm===60 && experiment.compare && experiment.speed===.25));
+    const beat=()=>page.evaluate(()=>{
+      let least=1, waves=0, last=SW.ph;
+      for(let i=0;i<60*20;i++){ organ.advance(.05); least=Math.min(least,...organ.squeeze); if(SW.ph<last) waves++; last=SW.ph; }
+      return {least,waves};
+    });
+    await set("icc",100);
+    const stomach=await beat();
+    assert(stomach.least<.95 && stomach.waves>=2 && stomach.waves<=4);
+    await page.locator("nav select").selectOption("duodenum");
+    const duodenum=await beat();
+    assert(duodenum.waves>=10 && duodenum.waves<=13);
+    await screenshot("wall-duodenum");
+    await check("opioid");
+    assert((await beat()).least>duodenum.least);
+    await page.uncheck("#opioid");
+    await page.click("#link");
+    await page.waitForURL("**/index.html?*");
+    assert(await page.evaluate(()=>P.icc===1 && tm===60));
+    await open();
+  }else if(name==="spleen"){
     assert(await page.evaluate(()=>Math.round(Sim.F.life)===120 && Sim.F.plt===250));
     await set("len",20);
     assert(await page.evaluate(()=>Sim.F.pool>70 && Sim.F.plt<125 && V.scale>1));

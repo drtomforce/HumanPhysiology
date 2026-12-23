@@ -34,7 +34,7 @@ async function checkPancreasAttachments(page){
 
 // A working close-up alone cannot satisfy the organ contract.
 export async function checkWhole(browser,base,dir,name,timed,view="index"){
-  const spleen=name==="spleen",slit=spleen&&view==="closeup";
+  const gut=name==="gut", tissue=gut&&view==="closeup", spleen=name==="spleen",slit=spleen&&view==="closeup";
   const lobule=name==="liver" && view==="closeup", liver=name==="liver", pancreas=name==="pancreas", kidney=name==="kidneys", ear=name==="ears";
   const page=await browser.newPage({viewport:{width:1250,height:940}});
   const errors=[];
@@ -44,8 +44,8 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
   const ready=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   await page.waitForFunction(()=>window.organ && organ.node.width>300);
   await ready();
-  assert.equal(await page.locator(slit?"#slitFig":spleen?"#anatFig":lobule?"#lobuleFig":liver?"#liverFig":pancreas?"#pancFig":ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
-  if(!pancreas && !lobule && !slit) assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
+  assert.equal(await page.locator(tissue?"#zoomFig":gut?"#tractFig":slit?"#slitFig":spleen?"#anatFig":lobule?"#lobuleFig":liver?"#liverFig":pancreas?"#pancFig":ear?"#earFig":kidney?"#kidneyFig":"#brainFig").count(),1);
+  if(!pancreas && !lobule && !slit && !tissue) assert.equal(await page.locator('a[href^="closeup.html"]').count(),1);
   const bytes=(await Promise.all([name+"/model.js",name+"/anatomy.js","whole.js","shared/panel.js"]
     .map(async path=>(await stat(new URL("../"+path,import.meta.url))).size))).reduce((a,b)=>a+b);
   assert(bytes<60000);
@@ -55,11 +55,11 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     return organ.faceCount;
   });
   assert(full>0 && full<=5000);
-  console.log(name,slit?"slits":lobule?"lobule":"whole organ",full,"faces,",bytes,"bytes including reference and controls");
+  console.log(name,tissue?"wall":slit?"slits":lobule?"lobule":"whole organ",full,"faces,",bytes,"bytes including reference and controls");
   const capture=async suffix=>{
     await ready();
     if(ear) assert(await measure()>5000,"Blank ear in "+suffix);
-    await page.screenshot({path:join(dir,name+(slit?"-slits-":lobule?"-lobule-":"-whole-")+suffix+".png"),fullPage:true});
+    await page.screenshot({path:join(dir,name+(tissue?"-wall-":slit?"-slits-":lobule?"-lobule-":"-whole-")+suffix+".png"),fullPage:true});
   };
   const measure=()=>page.evaluate(()=>{
     const c=organ.node, ctx=c.getContext("2d");
@@ -99,18 +99,20 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     lobule:["centralVein","portalTriad","zone1","zone2","zone3"],
     liver:["rightLobe","leftLobe","gallbladder","portalVein","ivc"],
     pancreas:["head","neck","body","tail","duodenum","spleen"],
+    gut:["oesophagus","fundus","gastricBody","antrum","duodenum","jejunum","ileum","caecum","colon","sigmoid","rectum","liver"],
+    wall:["serosa","longitudinal","circular","submucosa","mucosa","myenteric","meissner"],
     ears:["pinna","canal","drum","cochlea","canals","nerve","eustachian"],
     kidneys:["cortex","adrenal","ureter","renalVein","renalArtery"],
     brain:["frontal","parietal","occipital","temporal","brainstem","cerebellum"]
   };
-  for(const id of required[slit?"slit":lobule?"lobule":name])
+  for(const id of required[tissue?"wall":slit?"slit":lobule?"lobule":name])
     assert(initial.includes(id),"Missing "+id+" in "+initial);
   await page.click('[data-layer="labels"]');
   await page.click('[data-layer="spin"]');
   await page.waitForFunction(()=>organ.cam.spin && organ.cam.yaw!==-9 && organ.cam.yaw!==-14);
   await page.click("#home");
   assert(await page.evaluate(()=>!organ.cam.spin));
-  await page.selectOption("select",pancreas?"iv":ear?"street":kidney?"reduced":"exercise");
+  await page.selectOption("select",tissue?"duodenum":gut?"fryup":pancreas?"iv":ear?"street":kidney?"reduced":"exercise");
   await capture("active");
   if(ear){
     await page.click('[data-view="middle"]');
@@ -133,6 +135,21 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     await capture("inner");
     const labyrinth=await hits();
     assert(labyrinth.includes("cochlea") && labyrinth.includes("canals"));
+  } else if(tissue){
+    assert(await page.evaluate(()=>site==="duodenum" && SW.buf.length>100));
+    await page.getByRole("button",{name:"Right",exact:true}).click();
+    await capture("section");
+  } else if(gut){
+    assert(await page.evaluate(()=>P.meal==="fryup"));
+    await page.getByRole("button",{name:"Back",exact:true}).click();
+    await capture("back");
+    assert((await hits()).includes("pancreas"));
+    await page.click("#home");
+    await page.click('[data-view="open"]');
+    await capture("open");
+    assert(await page.evaluate(()=>organ.open && organ.meshes.some(m=>m.inside)));
+    await page.click('[data-view="whole"]');
+    assert(await page.evaluate(()=>!organ.open));
   } else if(slit){
     assert(await page.evaluate(()=>sDyn.cells.length>0));
   } else if(spleen){
@@ -247,7 +264,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
         run(20);
         return run(80);
       });
-      console.log(name,slit?"slits":lobule?"lobule":"whole organ",rate+"x",ms.toFixed(2),"ms/frame");
+      console.log(name,tissue?"wall":slit?"slits":lobule?"lobule":"whole organ",rate+"x",ms.toFixed(2),"ms/frame");
       assert(ms<=(rate===1?4:12));
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});

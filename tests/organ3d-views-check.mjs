@@ -1,0 +1,189 @@
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes]. The 2D and 3D figures of these pages
+// share their code and their state: switching between them must never reset the simulation, leave the
+// hidden figure in the Tab order or in the export menu, or change what the page shows at first.
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile} from "node:fs/promises";
+import {createRequire} from "node:module";
+const {chromium}=createRequire(import.meta.url)("playwright");
+/* panels: how many each section shows at first, [Simple, Full]. For each figure: the 2D node, a part that is only in
+   another section of the model [part, section], the switch between the 2D figure's own views, and scenarios that must change the model. */
+const PAGES={
+  pancreas:{sections:["anatomy","beta","glucose","juice"],panels:[[3,3,2,3],[5,5,4,6]],state:"__pancreas.P",
+    figures:{pancreas:{flat:"pancFig",change:["cf","panc","t1d"]}}},
+  spleen:{sections:["anatomy","slits","recirc","gc"],panels:[[3,3,3,3],[3,5,5,5]],state:"__spleen.P",
+    figures:{spleen:{flat:"anatFig",cuts:["","section","pulp"],reach:["sinus","pulp"],views:"viewSeg",change:["hypersplenism","splenectomy","sickle"]},slits:{flat:"slitFig",change:["splenectomy"]}}},
+  ears:{sections:["anatomy","hearing","test","balance"],panels:[[3,2,3,3],[6,4,3,5]],state:"__ears.P",
+    figures:{ear:{flat:"earFig",cuts:["","middle","inner"],change:["glue","otoscl","menieres","bppv","implant"]},wave:{flat:"waveChart",change:["presby"]}}},
+  eyes:{sections:["anatomy","focus","light","pathways"],panels:[[3,2,2,3],[6,5,6,5]],state:"__eyes.P",
+    figures:{eye:{flat:"eyeFig",cuts:["","whole"],change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}}
+};
+/* what only one projection says: hints and captions in 2D, and two muscles that a picture from above can't show */
+const ONLY2D=/^(→.*|Seen from above|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
+const ONLY3D=/^(Sphincter of Oddi|(Inferior|Superior) rectus)$/;
+const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
+const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
+
+/* one block of code, four copies */
+const blocks=await Promise.all(Object.keys(PAGES).map(async name=>{
+  const html=await file(name), a=html.indexOf("/* ===== 3D FIGURE JS · BEGIN"), end="/* ===== 3D FIGURE JS · END ===== */", b=html.indexOf(end);
+  assert.ok(a>0 && b>a,name+" has the shared 3D figure code");
+  return html.slice(a,b+end.length);
+}));
+blocks.forEach((b,i)=>assert.ok(b===blocks[0],Object.keys(PAGES)[i]+": the shared 3D figure code differs from the pancreas page's"));
+
+const browser=await chromium.launch();
+const server=createServer(async(req,res)=>{
+  const name=/^\/organs\/(\w+)\.html/.exec(req.url)?.[1];
+  if(!PAGES[name]) return res.writeHead(404).end();
+  res.writeHead(200,{"content-type":"text/html; charset=utf-8"});
+  res.end(await file(name));
+}).listen(0,"127.0.0.1");
+await new Promise(r=>server.once("listening",r));
+
+async function check(name,view,width){
+  const spec=PAGES[name], page=await browser.newPage({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
+  const reduced=view==="full" && width===390, at=`${name} ${view} ${width}: `;
+  await page.emulateMedia({reducedMotion:reduced?"reduce":"no-preference"});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.addInitScript(view=>localStorage.setItem("hp.guide",JSON.stringify({seen:true,view})),view);
+  await page.goto("http://127.0.0.1:"+server.address().port+"/organs/"+name+".html");
+  const click=sel=>page.locator(sel).evaluate(el=>el.click());
+  const scenario=async id=>{ await click("[data-alt-scen-toggle]"); await click(`[data-alt-scen="${id}"]`); await page.waitForTimeout(450); };
+  const reset=async()=>{ await click("[data-alt-reset]"); await page.waitForFunction(()=>!document.documentElement.classList.contains("gx-focus")); };
+  const panels=()=>page.evaluate(ids=>ids.map(id=>[...document.querySelectorAll("#"+id+" .panel")].filter(n=>!n.closest("[hidden]") && n.offsetWidth).length),spec.sections);
+  const opening=await panels();
+  assert.equal(await page.evaluate(()=>HPGuide.view()),view);
+  assert.deepEqual(opening,spec.panels[view==="simple"?0:1],at+"the panels shown at first");
+  for(const [id,f] of Object.entries(spec.figures)){
+    const canvas=id+"3d", figure=page.locator("#"+canvas), sec=await page.evaluate(id=>document.getElementById(id).closest("[data-section]").id,canvas);
+    const projection=async(active,hidden)=>{
+      assert.notEqual(await page.locator("#"+active).evaluate(n=>getComputedStyle(n).display),"none",at+active);
+      assert.ok(await page.locator("#"+hidden).isHidden(),at+hidden+" is hidden");
+      assert.deepEqual(await page.evaluate(ids=>Exporter.figures().map(f=>f.id).filter(k=>ids.includes(k)),[active,hidden]),[active]);
+    };
+    await projection(canvas,f.flat);
+    assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced),at+"spin follows the motion setting");
+    assert.equal(await page.locator(`#${f.flat} [data-part][tabindex="0"]`).count(),0,at+"the hidden figure has no Tab stop");
+    /* signs of disease reach the model, and leave with the disease */
+    await page.evaluate(()=>OrganPage.set({paused:true}));
+    await click("#"+canvas+"Front");
+    const pixels=async()=>{   // a figure off screen is not redrawn
+      await figure.evaluate(n=>n.scrollIntoView({block:"center",behavior:"instant"}));
+      await page.waitForTimeout(350);
+      return figure.evaluate(n=>n.toDataURL());
+    };
+    if(await figure.isVisible()) for(const s of f.change){
+      const healthy=await pixels();
+      await scenario(s);
+      await projection(canvas,f.flat);
+      assert.ok(healthy!==await pixels(),at+s+" shows on "+canvas);
+      await reset();
+      await page.evaluate(()=>OrganPage.set({paused:true}));
+      await click("#"+canvas+"Front");
+    }
+    assert.deepEqual(await panels(),opening,at+"the panels after a reset");
+    /* the view: keys, buttons, a tap */
+    if(await figure.isVisible()){
+      const before=await pixels();
+      await figure.press("ArrowRight");
+      assert.ok(before!==await pixels(),at+canvas+" turns by keyboard");
+    }
+    const selected=()=>page.evaluate(sec=>OrganPage.state().sel[sec],sec), select=part=>page.evaluate(([sec,part])=>OrganPage.select(sec,part),[sec,part]);
+    const cut=()=>page.evaluate(id=>Exporter.settings().state.views[id],id);
+    if(f.reach){
+      await select(f.reach[0]);
+      assert.equal((await cut()).cut,f.reach[1],at+f.reach[0]+" opens the section that has it");
+    }
+    if(f.views){
+      /* the 2D figure's other views have no model; coming back restores the projection */
+      const button=i=>page.locator("#"+f.views+" button").nth(i).evaluate(n=>n.click());
+      await button(1);
+      await projection(f.flat,canvas);
+      assert.equal((await cut()).cut,"node");
+      await button(0);
+      await projection(canvas,f.flat);
+    }
+    /* both projections, one state */
+    await scenario(f.change[0]);
+    await page.evaluate(()=>OrganPage.set({paused:true}));
+    const state=()=>page.evaluate(p=>JSON.stringify([eval(p),OrganPage.state().paused,OrganPage.state().speed]),spec.state), saved=await state();
+    await click("#"+canvas+"Flat");
+    await projection(f.flat,canvas);
+    const part=page.locator(`#${f.flat} [data-part]`).first();
+    if(await part.count()){
+      await part.evaluate(n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));
+      const chosen=await selected();
+      await click("#"+canvas+"Depth");
+      assert.equal(await selected(),chosen,at+"the selection stays");
+    }else await click("#"+canvas+"Depth");
+    await projection(canvas,f.flat);
+    assert.equal(await state(),saved,at+"the simulation stays");
+    await reset();
+  }
+  assert.deepEqual(errors,[],at+"page errors");
+  await page.close();
+  console.log(name,view,width,"passed");
+}
+/* the same names on both figures, from every side, and no sign of disease in a healthy organ */
+async function names(name){
+  const page=await browser.newPage({viewport:{width:1240,height:900},reducedMotion:"reduce"});
+  await page.addInitScript(()=>{
+    localStorage.setItem("hp.guide",JSON.stringify({seen:true,view:"full"}));
+    window.drawn={};
+    const fill=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(t,...a){ (drawn[this.canvas.id]??=new Set()).add(String(t)); return fill.call(this,t,...a); };
+  });
+  await page.goto("http://127.0.0.1:"+server.address().port+"/organs/"+name+".html?level=college&hour=10.5");
+  /* a class's opacity in the style sheet beats the attribute that switches a sign on and off */
+  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll("svg [opacity]")].filter(n=>Math.abs(n.getAttribute("opacity")-getComputedStyle(n).opacity)>.02 && !n.getAnimations().length).map(n=>n.getAttribute("class"))),[],name+": the style sheet overrides an opacity");
+  for(const [id,f] of Object.entries(PAGES[name].figures)){
+    if(id==="wave") continue;   // a chart: its axes differ
+    const r=await page.evaluate(async([id,flat,cuts])=>{
+      const s=Exporter.settings(), view=s.state.views[id], canvas=document.getElementById(id+"3d");
+      for(const cut of cuts) for(const pitch of [0,40]) for(const yaw of [0,60,120,180,240,300]){
+        Object.assign(view,{dim:"3d",cut,yaw,pitch,spin:false});
+        await Exporter.applySettings(s);
+        canvas.scrollIntoView({block:"center",behavior:"instant"});
+        await new Promise(r=>setTimeout(r,60));
+      }
+      return [[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent),[...drawn[canvas.id]]];
+    },[id,f.flat,f.cuts||[""]]);
+    const [flat,model]=r;
+    assert.ok(model.length>4,id+": labels are drawn");
+    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],id+": names only on the 2D figure");
+    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],id+": names only on the 3D figure");
+  }
+  /* the cup of the optic disc widens and deepens with glaucoma, and is named on both figures */
+  if(name==="eyes"){
+    const cup=await page.evaluate(async()=>{
+      const slider=document.getElementById("sGlauc"), path=document.querySelector("#eyeFig .cup"), canvas=document.getElementById("eye3d"), out=[];
+      const s=Exporter.settings();
+      Object.assign(s.state.views.eye,{dim:"3d",cut:"",yaw:0,pitch:85,spin:false});
+      await Exporter.applySettings(s);
+      canvas.scrollIntoView({block:"center",behavior:"instant"});
+      for(const v of [0,40,90]){
+        slider.value=v;
+        slider.dispatchEvent(new Event("input",{bubbles:true}));
+        drawn.eye3d.clear();
+        await new Promise(r=>setTimeout(r,250));
+        const at=path.getAttribute("d").match(/-?[\d.]+/g).map(Number), size=k=>{ const list=at.filter((_,i)=>i%2===k); return Math.max(...list)-Math.min(...list); };
+        const width=size(0), height=size(1), text="Optic disc (cupped)";
+        out.push({width,height,flat:[...document.querySelectorAll("#eyeFig text")].some(t=>t.textContent===text),model:drawn.eye3d.has(text),picture:canvas.toDataURL()});
+      }
+      return out;
+    });
+    for(const i of [1,2]){
+      assert.ok(cup[i].width>cup[i-1].width && cup[i].height>cup[i-1].height,"2D: the cup grows with glaucoma");
+      assert.notEqual(cup[i].picture,cup[i-1].picture,"3D: the cup grows with glaucoma");
+    }
+    assert.deepEqual(cup.map(c=>[c.flat,c.model]),[[false,false],[true,true],[true,true]],"a cupped disc is named so on both figures");
+  }
+  await page.close();
+  console.log(name,"names passed");
+}
+try{
+  await Promise.all(pages.map(names));
+  for(const name of pages) await Promise.all([["simple",1240],["simple",390],["full",1240],["full",390]].map(([v,w])=>check(name,v,w)));
+}finally{server.close();await browser.close()}

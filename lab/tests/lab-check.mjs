@@ -29,6 +29,10 @@ const checks = {heart:checkHeart, lungs:checkLungs, kidneys:checkKidneys, brain:
     await checkWhole(browser,base,dir,"liver",timed);
     await checkWhole(browser,base,dir,"liver",timed,"closeup");
   },
+  gut:async(browser,base,dir,timed)=>{
+    await checkWhole(browser,base,dir,"gut",timed);
+    await checkWhole(browser,base,dir,"gut",timed,"closeup");
+  },
   pancreas:(browser,base,dir,timed)=>checkWhole(browser,base,dir,"pancreas",timed)};
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));

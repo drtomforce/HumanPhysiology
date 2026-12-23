@@ -56,7 +56,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Gastric emptying, hepatic blood flow and GFR all dip at night, so absorption slows and clearance falls a little. The differences are small for most drugs, but matter for a few (some blood-pressure and cholesterol drugs are timed to the evening for this reason).
 
-**College:** Circadian variation in gastric emptying (slower in the evening), hepatic blood flow (lower supine and asleep) and GFR (lower at night) alters the rate and extent of absorption and clearance modestly; chronopharmacokinetics is clinically relevant mainly for a few drugs.
+**College:** Circadian variation in gastric emptying (slower in the evening), hepatic blood flow (lower at night, and lower standing than lying down) and GFR (lower at night) alters the rate and extent of absorption and clearance modestly; chronopharmacokinetics is clinically relevant mainly for a few drugs.
 
 **PhD / MD:** The model's rates are constant across the day: it does not read the body's clock, only the dose times. A meal's effect on hepatic flow is the one time-varying term.
 
@@ -98,7 +98,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** A two-compartment model with first-order absorption: gut → portal vein → liver (extraction E, from the well-stirred model) → central compartment ↔ tissues, with hepatic and renal clearance from the central compartment and an effect compartment with its own delay. The flows are drawn at the playhead, and the bar below shows the cumulative mass balance.
 
-**PhD / MD:** Absorption is first-order (ka) after a lag, with a bioavailable fraction Fabs; the first-pass loss is E·(1 − shunt) of the portal flux, with E = X/(Q + X) from the well-stirred model; systemic hepatic clearance is Q·X/(Q + X) with X = fu·CLint (or Michaelis–Menten for phenytoin). Mass is conserved to rounding: gut + lost + first pass + metabolised + urine + body = dose.
+**PhD / MD:** Absorption is first-order (ka) after a lag, with a bioavailable fraction Fabs; the first-pass loss is E·(1 − shunt) of the portal flux, with E = X/(Q + X) from the well-stirred model; systemic hepatic clearance is Q·X/(Q + X) with X = fu·CLint (or Michaelis–Menten for phenytoin). Mass is conserved to rounding: gut + lost + first pass + metabolised + urine + body = dose. Key sources: Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Wilkinson & Shand 1975 (Clin Pharmacol Ther 18:377).
 
 ## Repeating the dose: the level builds to a steady state
 
@@ -108,7 +108,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives, accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.
 
-**PhD / MD:** Clearance has hepatic and renal components that respond to the liver's flow and enzymes, the GFR and the unbound fraction. Phenytoin's hepatic clearance falls with level (Michaelis–Menten on the unbound drug), so its average is Km·R/(Vmax − R) and the dose–level relation is steeply non-linear (Richens 1975).
+**PhD / MD:** Clearance has hepatic and renal components that respond to the liver's flow and enzymes, the GFR and the unbound fraction. Phenytoin's hepatic clearance falls with level (Michaelis–Menten on the unbound drug), so its average is Km·R/(Vmax − R) and the dose–level relation is steeply non-linear (Richens 1975). Key sources: Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Richens & Dunlop 1975 (Lancet 2:247).
 
 ## The level is not the effect
 
@@ -118,7 +118,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Effect = Emax·Ce^h/(EC50^h + Ce^h), driven by an effect-site level Ce that follows the unbound plasma level with rate ke0 (Sheiner 1979). The loop is the hysteresis of effect against plasma level: counter-clockwise because the effect lags. A more or less sensitive patient shifts EC50.
 
-**PhD / MD:** dCe/dt = ke0·(Cu/fu₀ − Ce), with Cu/fu₀ the plasma level a patient with normal binding would need for the same unbound level; the effect curve then depends on free drug alone. The EC50s (paracetamol 10 mg/L, propranolol 12 µg/L, digoxin 1 µg/L, phenytoin 8 mg/L with Hill 2.5) are illustrative values near each window; paracetamol has no monitored range, and its 10–20 mg/L is the one usually quoted for antipyresis (Prescott 1980).
+**PhD / MD:** dCe/dt = ke0·(Cu/fu₀ − Ce), with Cu/fu₀ the plasma level a patient with normal binding would need for the same unbound level; the effect curve then depends on free drug alone. The EC50s (paracetamol 10 mg/L, propranolol 12 µg/L, digoxin 1 µg/L, phenytoin 8 mg/L with Hill 2.5) are illustrative values near each window; paracetamol has no monitored range, and its 10–20 mg/L is the one usually quoted for antipyresis (Prescott 1980). Key sources: Sheiner et al. 1979 (Clin Pharmacol Ther 25:358); Prescott 1980 (Br J Clin Pharmacol 10 Suppl 2:291S).
 
 ## The same dose in four people
 
@@ -128,7 +128,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** The four rows use your drug, route, dose and schedule with GFR 100 or 25 mL/min, a healthy liver or cirrhosis, and albumin 40 or 25 g/L. Each table row gives bioavailability, half-life, clearance, the peak, trough and average of the total level, the average free level, the time in the window and the effect at the peak.
 
-**PhD / MD:** Cirrhosis here is flow × 0.6, enzyme capacity × 0.5 and a 30% portosystemic shunt of the portal flow: it raises the oral bioavailability of a high-extraction drug and lowers its clearance (propranolol's AUC rises about threefold), whereas it barely touches a drug cleared by the kidneys.
+**PhD / MD:** Cirrhosis here is flow × 0.6, enzyme capacity × 0.5 and a 30% portosystemic shunt of the portal flow: it raises the oral bioavailability of a high-extraction drug and lowers its clearance (propranolol's AUC rises about threefold), whereas it barely touches a drug cleared by the kidneys. Key sources: Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Goodman & Gilman's The Pharmacological Basis of Therapeutics (13th ed.), ch. 2.
 
 ## A drug through every system
 

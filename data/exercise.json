@@ -759,6 +759,14 @@
    "scenarios": [
     {
      "id": "walk",
+     "watch": [
+      "mapFig",
+      "fuelChart",
+      "hrPk",
+      "pctPk",
+      "fatG",
+      "choG"
+     ],
      "starter": true,
      "group": "Effort",
      "name": "A brisk walk",
@@ -772,6 +780,13 @@
     },
     {
      "id": "sprint",
+     "watch": [
+      "heartChart",
+      "mapFig",
+      "hrPk",
+      "lacPk",
+      "phMin"
+     ],
      "starter": true,
      "group": "Effort",
      "name": "Three minutes flat out",
@@ -786,6 +801,13 @@
     },
     {
      "id": "race",
+     "watch": [
+      "heartChart",
+      "rampChart",
+      "coPk",
+      "vo2Pk",
+      "lacPk"
+     ],
      "group": "Effort",
      "name": "A 10 km race, trained",
      "params": {
@@ -814,6 +836,13 @@
     },
     {
      "id": "wall",
+     "watch": [
+      "fuelChart",
+      "mapFig",
+      "glyM",
+      "glyL",
+      "gluMin"
+     ],
      "starter": true,
      "group": "The marathon",
      "name": "A marathon without fuel",
@@ -837,6 +866,12 @@
     },
     {
      "id": "wallFuel",
+     "watch": [
+      "fuelChart",
+      "mapFig",
+      "glyM",
+      "glyL"
+     ],
      "group": "The marathon",
      "name": "A fuelled marathon",
      "params": {
@@ -861,6 +896,14 @@
     },
     {
      "id": "heat",
+     "watch": [
+      "fuelChart",
+      "heartChart",
+      "tcPk",
+      "bm",
+      "drift",
+      "svEnd"
+     ],
      "group": "Heat and drugs",
      "name": "A humid day, no water",
      "params": {
@@ -895,6 +938,12 @@
     },
     {
      "id": "overdrink",
+     "watch": [
+      "fuelChart",
+      "na",
+      "bm",
+      "sweat"
+     ],
      "group": "The marathon",
      "name": "Five hours, drinking at every station",
      "params": {
@@ -910,6 +959,13 @@
     },
     {
      "id": "beta",
+     "watch": [
+      "heartChart",
+      "rampChart",
+      "hrPk",
+      "svPk",
+      "coPk"
+     ],
      "group": "Heat and drugs",
      "name": "The evening run on a β-blocker",
      "params": {

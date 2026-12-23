@@ -1375,6 +1375,13 @@
    "scenarios": [
     {
      "id": "fatty",
+     "watch": [
+      "metabFig",
+      "liver3d",
+      "gngp",
+      "share",
+      "vldl"
+     ],
      "starter": true,
      "group": "Liver damage",
      "carry": [
@@ -1395,6 +1402,15 @@
     },
     {
      "id": "cirrhosis",
+     "watch": [
+      "liver3d",
+      "lobule3d",
+      "bileFig",
+      "hvpg",
+      "shunt",
+      "func",
+      "tb"
+     ],
      "group": "Liver damage",
      "carry": [
       {
@@ -1419,6 +1435,13 @@
     },
     {
      "id": "alcohol",
+     "watch": [
+      "etohChart",
+      "liver3d",
+      "hvpg",
+      "bac",
+      "func"
+     ],
      "starter": true,
      "group": "Liver damage",
      "name": "Alcohol-related liver disease",
@@ -1432,6 +1455,13 @@
     },
     {
      "id": "hepatitis",
+     "watch": [
+      "bileFig",
+      "lobule3d",
+      "balt",
+      "tb",
+      "func"
+     ],
      "group": "Liver damage",
      "name": "Acute viral hepatitis",
      "params": {
@@ -1442,6 +1472,13 @@
     },
     {
      "id": "stone",
+     "watch": [
+      "bileFig",
+      "tb",
+      "cb",
+      "alp",
+      "vitk"
+     ],
      "starter": true,
      "group": "Bile and bilirubin",
      "name": "A gallstone in the common bile duct",
@@ -1453,6 +1490,14 @@
     },
     {
      "id": "overdose",
+     "watch": [
+      "paraChart",
+      "detoxFig",
+      "nec",
+      "alt",
+      "inr",
+      "func"
+     ],
      "group": "Poisons and antidotes",
      "name": "A paracetamol overdose, no treatment",
      "params": {
@@ -1463,6 +1508,13 @@
     },
     {
      "id": "nac",
+     "watch": [
+      "paraChart",
+      "detoxFig",
+      "gsh",
+      "nec",
+      "alt"
+     ],
      "group": "Poisons and antidotes",
      "name": "The same overdose, NAC at 8 hours",
      "params": {
@@ -1474,6 +1526,14 @@
     },
     {
      "id": "fast",
+     "watch": [
+      "dayChart",
+      "metabFig",
+      "gly",
+      "gngp",
+      "ket",
+      "hgo"
+     ],
      "group": "Fuel",
      "name": "Three days without food",
      "params": {
@@ -1484,6 +1544,11 @@
     },
     {
      "id": "gilbert",
+     "watch": [
+      "bileFig",
+      "tb",
+      "ucb"
+     ],
      "group": "Bile and bilirubin",
      "name": "Gilbert’s syndrome, fasting",
      "params": {
@@ -1495,6 +1560,12 @@
     },
     {
      "id": "haem",
+     "watch": [
+      "bileFig",
+      "tb",
+      "ucb",
+      "uuro"
+     ],
      "group": "Bile and bilirubin",
      "name": "Haemolytic anaemia",
      "params": {

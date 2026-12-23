@@ -1523,6 +1523,13 @@
    "scenarios": [
     {
      "id": "run",
+     "watch": [
+      "heatChart",
+      "heatFig",
+      "tCore",
+      "tSweat",
+      "tSbf"
+     ],
      "starter": true,
      "group": "Heat and cold",
      "carry": [
@@ -1545,6 +1552,13 @@
     },
     {
      "id": "heatstroke",
+     "watch": [
+      "heatChart",
+      "heatFig",
+      "tCore",
+      "tSweat",
+      "tDrip"
+     ],
      "group": "Heat and cold",
      "carry": [
       {
@@ -1568,6 +1582,13 @@
     },
     {
      "id": "hypothermia",
+     "watch": [
+      "heatChart",
+      "heatFig",
+      "tCore",
+      "tShiv",
+      "tSbf"
+     ],
      "group": "Heat and cold",
      "name": "Fallen into a cold lake",
      "params": {
@@ -1579,6 +1600,13 @@
     },
     {
      "id": "fever",
+     "watch": [
+      "heatChart",
+      "heatFig",
+      "tCore",
+      "tShiv",
+      "tSbf"
+     ],
      "group": "Heat and cold",
      "carry": [
       {
@@ -1599,6 +1627,13 @@
     },
     {
      "id": "sunburn",
+     "watch": [
+      "sunChart",
+      "sunFig",
+      "uDose",
+      "uBurn",
+      "uDna"
+     ],
      "starter": true,
      "group": "Sun",
      "name": "Two hours on a Mediterranean beach",
@@ -1613,6 +1648,12 @@
     },
     {
      "id": "wintersun",
+     "watch": [
+      "sunChart",
+      "sunFig",
+      "uVitd",
+      "uDose"
+     ],
      "group": "Sun",
      "carry": [
       {
@@ -1635,6 +1676,11 @@
     },
     {
      "id": "eczema",
+     "watch": [
+      "skinFig",
+      "aTewl",
+      "uTewl"
+     ],
      "group": "Barrier and wounds",
      "name": "Eczema",
      "params": {
@@ -1645,6 +1691,13 @@
     },
     {
      "id": "diabfoot",
+     "watch": [
+      "tpdFig",
+      "woundFig",
+      "kTpd",
+      "wClosed",
+      "wSlow"
+     ],
      "group": "Barrier and wounds",
      "carry": [
       {
@@ -1664,6 +1717,13 @@
     },
     {
      "id": "burn",
+     "watch": [
+      "burnFig",
+      "heatChart",
+      "bTbsa",
+      "bFluid",
+      "bEvap"
+     ],
      "starter": true,
      "group": "Barrier and wounds",
      "name": "A large scald",

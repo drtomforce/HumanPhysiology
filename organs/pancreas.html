@@ -2853,6 +2853,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "t1dka",
+    "watch": ["gttChart", "isletFig", "gNow", "iNow", "kNow", "ph"],
     "group": "Type 1 diabetes",
     "carry": [{"page": "kidneys", "scenario": "diabetes", "ms": "sugar and acid in the urine", "college": "osmotic diuresis and ketoacidosis"}, {"page": "lungs", "scenario": "dka", "ms": "deep, fast breathing", "college": "Kussmaul respiration"}],
     "name": "Type 1 diabetes, a day without insulin",
@@ -2864,6 +2865,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "t1d",
+    "watch": ["gttChart", "isletFig", "gNow", "iNow", "aBeta"],
     "starter": true,
     "group": "Type 1 diabetes",
     "name": "Type 1 diabetes on insulin",
@@ -2877,6 +2879,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hypo",
+    "watch": ["gttChart", "gNow", "iNow", "nNow"],
     "starter": true,
     "group": "Type 1 diabetes",
     "name": "Too much insulin: a hypo",
@@ -2890,6 +2893,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ir",
+    "watch": ["diChart", "gttChart", "homa", "bFp", "g0"],
     "group": "Type 2 diabetes",
     "carry": [{"page": "liver", "scenario": "fatty", "ms": "fat building up in the liver", "college": "hepatic steatosis (MASLD)"}],
     "name": "Insulin resistance, still compensated",
@@ -2902,6 +2906,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "t2d",
+    "watch": ["gttChart", "diChart", "g120", "homa", "bFp"],
     "starter": true,
     "group": "Type 2 diabetes",
     "carry": [{"page": "skin", "scenario": "diabfoot", "ms": "years later: a numb, hurt foot", "college": "neuropathy and a foot ulcer"}, {"page": "liver", "scenario": "fatty", "ms": "fat building up in the liver", "college": "hepatic steatosis (MASLD)"}],
@@ -2915,6 +2920,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "t2dglp",
+    "watch": ["gttChart", "doseChart", "g120", "nNow", "bFp"],
     "group": "Type 2 diabetes",
     "name": "Type 2 diabetes on a GLP-1 drug",
     "params": {
@@ -2927,6 +2933,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "t2dsu",
+    "watch": ["betaFig", "betaTrace", "bK", "bAct", "bCa", "iNow"],
     "group": "Type 2 diabetes",
     "name": "Type 2 diabetes on a sulfonylurea",
     "params": {
@@ -2939,6 +2946,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "clamp",
+    "watch": ["gttChart", "gir", "homa"],
     "group": "Type 2 diabetes",
     "name": "Measuring insulin resistance with a clamp",
     "params": {
@@ -2951,6 +2959,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "panc",
+    "watch": ["pancreas3d", "ductFig", "aLip", "aAcini"],
     "group": "Digestive juice",
     "name": "Acute pancreatitis",
     "params": {
@@ -2961,6 +2970,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cf",
+    "watch": ["ductFig", "mealChart", "jF", "jH", "jFat"],
     "group": "Digestive juice",
     "name": "Cystic fibrosis",
     "params": {
@@ -2971,6 +2981,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cfpert",
+    "watch": ["mealChart", "ductFig", "jF", "jL", "jFat"],
     "group": "Digestive juice",
     "name": "Cystic fibrosis with enzyme capsules",
     "params": {

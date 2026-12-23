@@ -1283,6 +1283,13 @@
    "scenarios": [
     {
      "id": "postmeno",
+     "watch": [
+      "bmdChart",
+      "remFig",
+      "rT",
+      "rCtx",
+      "bDepth"
+     ],
      "starter": true,
      "group": "Bone loss",
      "name": "Osteoporosis after the menopause",
@@ -1296,6 +1303,13 @@
     },
     {
      "id": "postmenoTx",
+     "watch": [
+      "bmdChart",
+      "remFig",
+      "rT",
+      "rCtx",
+      "bRest"
+     ],
      "group": "Bone loss",
      "name": "The same, treated with alendronate",
      "params": {
@@ -1309,6 +1323,13 @@
     },
     {
      "id": "steroids",
+     "watch": [
+      "remFig",
+      "bmdChart",
+      "rT",
+      "bRefill",
+      "rP1np"
+     ],
      "group": "Bone loss",
      "carry": [
       {
@@ -1327,6 +1348,14 @@
     },
     {
      "id": "rickets",
+     "watch": [
+      "caChart",
+      "remFig",
+      "cD3",
+      "cPth",
+      "cP",
+      "cAbs"
+     ],
      "group": "Calcium and vitamin D",
      "name": "Vitamin D deficiency: osteomalacia",
      "params": {
@@ -1338,6 +1367,14 @@
     },
     {
      "id": "hpt",
+     "watch": [
+      "caChart",
+      "caFig",
+      "cCa",
+      "cPth",
+      "cP",
+      "cU"
+     ],
      "group": "Calcium and vitamin D",
      "name": "Primary hyperparathyroidism",
      "params": {
@@ -1348,6 +1385,14 @@
     },
     {
      "id": "ckd",
+     "watch": [
+      "caChart",
+      "marChart",
+      "cPth",
+      "cD3",
+      "cP",
+      "mHb"
+     ],
      "group": "Calcium and vitamin D",
      "carry": [
       {
@@ -1369,6 +1414,14 @@
     },
     {
      "id": "astronaut",
+     "watch": [
+      "bmdChart",
+      "remFig",
+      "caFig",
+      "rT",
+      "rStrain",
+      "cU"
+     ],
      "starter": true,
      "group": "Bone loss",
      "name": "Six months in space",
@@ -1380,6 +1433,12 @@
     },
     {
      "id": "fracture",
+     "watch": [
+      "fxFig",
+      "fxChart",
+      "fStiff",
+      "fUnion"
+     ],
      "starter": true,
      "group": "Healing",
      "name": "A smoker’s broken shin",
@@ -1392,6 +1451,13 @@
     },
     {
      "id": "aplastic",
+     "watch": [
+      "marFig",
+      "marChart",
+      "mHb",
+      "mN",
+      "mPlt"
+     ],
      "group": "Marrow",
      "name": "Marrow failure (aplastic anaemia)",
      "params": {
@@ -1402,6 +1468,12 @@
     },
     {
      "id": "chemo",
+     "watch": [
+      "marChart",
+      "marFig",
+      "mN",
+      "mPlt"
+     ],
      "group": "Marrow",
      "name": "A cycle of chemotherapy",
      "params": {
@@ -1412,6 +1484,13 @@
     },
     {
      "id": "donation",
+     "watch": [
+      "marChart",
+      "marFig",
+      "mHb",
+      "mRet",
+      "mEpo"
+     ],
      "group": "Marrow",
      "name": "Giving blood",
      "params": {

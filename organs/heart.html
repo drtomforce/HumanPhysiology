@@ -2558,6 +2558,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "inferiorCHB",
+        "watch": ["apStrip", "ecg12", "bullseye", "hr", "co", "bp"],
         "group": "Coronary arteries",
         "name": "Inferior heart attack with complete heart block",
         "params": {
@@ -2569,6 +2570,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "anteriorMI",
+        "watch": ["ecg12", "bullseye", "pvloop", "ef", "co", "bp"],
         "group": "Coronary arteries",
         "carry": [{"page": "shock", "params": {"type": "cardio", "sev": "80"}, "ms": "if too little blood is pumped", "college": "cardiogenic shock over six hours"}],
         "name": "Large anterior heart attack",
@@ -2580,6 +2582,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "angina",
+        "watch": ["ecg12", "bullseye", "corFlow"],
         "group": "Coronary arteries",
         "name": "Angina on exercise",
         "params": {
@@ -2592,6 +2595,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "unstable",
+        "watch": ["ecg12", "bullseye", "corFlow"],
         "group": "Coronary arteries",
         "name": "Angina at rest",
         "params": {
@@ -2603,6 +2607,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "marginal",
+        "watch": ["ecg12", "bullseye", "corFlow"],
         "group": "Coronary arteries",
         "name": "Narrowed side branch on exercise",
         "params": {
@@ -2615,6 +2620,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "lbbbMI",
+        "watch": ["ecg12", "bullseye", "apStrip"],
         "group": "Coronary arteries",
         "name": "Heart attack hidden by LBBB",
         "params": {
@@ -2626,6 +2632,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "failure",
+        "watch": ["pvloop", "wiggers", "ef", "edv", "co"],
         "group": "Pump and pressure",
         "carry": [{"page": "blood", "scenario": "hf", "ms": "swollen ankles", "college": "raised venous pressure: oedema"}],
         "name": "Heart failure",
@@ -2639,6 +2646,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "htn",
+        "watch": ["pvloop", "wiggers", "bp", "esv"],
         "group": "Pump and pressure",
         "carry": [{"page": "blood", "scenario": "htn", "ms": "stiff, narrowed arteries", "college": "arterial tone and stiffness"}],
         "name": "High blood pressure",
@@ -2663,6 +2671,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "athero",
+        "watch": ["corCanvas", "pleth", "si", "crest"],
         "group": "Coronary arteries",
         "name": "Widespread atherosclerosis",
         "params": {
@@ -2673,6 +2682,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "athlete",
+        "watch": ["apStrip", "pvloop", "hr", "sv"],
         "group": "Healthy hearts",
         "name": "Athlete’s heart at rest",
         "params": {
@@ -2684,6 +2694,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis",
+        "watch": ["pvloop", "pleth", "bp", "hr", "ef"],
         "group": "Pump and pressure",
         "carry": [{"page": "shock", "params": {"type": "septic", "sev": "70"}, "ms": "six hours of it, and how it is treated", "college": "distributive shock: fluid, noradrenaline, antibiotics"}],
         "name": "Septic shock",
@@ -2707,6 +2718,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "msAF",
+        "watch": ["phono", "apStrip", "hr", "sv"],
         "group": "Valves",
         "name": "Mitral stenosis with atrial fibrillation",
         "params": { "valve": "ms", "vsev": "0.85", "rhythm": "afib" },

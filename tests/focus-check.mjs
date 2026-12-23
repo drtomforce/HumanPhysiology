@@ -6,10 +6,10 @@
    For each page, on a desktop (1440 × 900, the dock on the right) and a phone (390 × 844, the tray at the bottom) it checks that:
      - the page's hints are sound: at most three scenarios with starter: true, alter.groups (if any)
        names every group the scenarios use and no other, at most one section with data-start, and every
-       key in a scenario's watch is a watch key the page has;
+       scenario has a watch hint, whose keys the page has and at least one of which is a figure;
      - every scenario of the page puts the Simple view in focus: the dock lists live copies, and every
-       canvas copy has something drawn in it, the copies fit the dock's width, and at least one copy is a figure, not only readouts (else
-       the scenario needs a watch hint); the sections it doesn't reach fold to their title, hidden until
+       canvas copy has something drawn in it, the copies fit the dock's width, at least one copy is a figure, not only
+       readouts, and everything the scenario's watch hint names is there; the sections it doesn't reach fold to their title, hidden until
        found (so Ctrl+F still finds them), and include none with a "Because of …" note; each step of the tour
        brings its section into view; Reset leaves focus and gives back every folded node as it was;
      - Leave focus keeps the scenario but unfolds the page, and Full shows no focus at all;
@@ -96,8 +96,12 @@ async function facts(id){
     if (starters.length > 3) bad.push("more than three starters: " + starters.join(", "));
     if (order && (order.length !== used.length || used.some(g => !order.includes(g)))) bad.push(`alter.groups ${order.join(", ")} against ${used.join(", ")}`);
     if (document.querySelectorAll("[data-section][data-start]").length > 1) bad.push("more than one data-start");
-    for (const x of all) for (const k of x.watch || []) if (!OrganPage.predict.find(k)) bad.push(`watch ${x.id}: ${k}`);
-    return { scens, starter: starters, qs: OrganPage.predict.questions().map(x => x.id), bad };
+    for (const x of all){
+      const w = (x.watch || []).map(k => [k, OrganPage.predict.find(k)]);
+      for (const [k, f] of w) if (!f) bad.push(`watch ${x.id}: ${k}`);
+      if (!w.some(([, f]) => f && !f.v)) bad.push(`${x.id} has no watch hint that names a figure`);
+    }
+    return { scens, watch: Object.fromEntries(all.map(x => [x.id, new Set(x.watch || []).size])), starter: starters, qs: OrganPage.predict.questions().map(x => x.id), bad };
   });
   await ctx.close();
   return f;
@@ -108,7 +112,7 @@ async function check(id, tag, vp, F, { ok, out }){
   const one = F.starter[0] || SCENS[0];
   out(`${id}, ${tag}: every scenario`);
   const errors = [];
-  const bad = { focus: [], dock: [], wide: [], figs: [], blank: [], findable: [], noted: [], tour: [], reset: [] };
+  const bad = { focus: [], dock: [], wide: [], figs: [], hint: [], blank: [], findable: [], noted: [], tour: [], reset: [] };
   /* the folds as they are with nothing on, to compare after Reset */
   const base = await open(vp, URL0);
   const before = await snapshot(base.page);
@@ -119,6 +123,7 @@ async function check(id, tag, vp, F, { ok, out }){
     const d = await dockState(page);
     if (!d || !d.n) bad.dock.push(sid);
     else if (!d.figs) bad.figs.push(sid);
+    if (d && d.n < F.watch[sid]) bad.hint.push(`${sid} (${d.n} of ${F.watch[sid]})`);
     if (d && d.wide) bad.wide.push(sid);
     if (d && d.blank.length) bad.blank.push(`${sid} (${d.blank.join(", ")})`);
     const f = await foldState(page);
@@ -150,6 +155,7 @@ async function check(id, tag, vp, F, { ok, out }){
   ok(!bad.dock.length, `the dock lists live copies for each${bad.dock.length ? " (none: " + bad.dock.join(", ") + ")" : ""}`);
   ok(!bad.wide.length, `the dock's copies fit its width${bad.wide.length ? " (too wide: " + bad.wide.join(", ") + ")" : ""}`);
   ok(!bad.figs.length, `each dock shows a figure, not only readouts${bad.figs.length ? " (only readouts: " + bad.figs.join(", ") + ")" : ""}`);
+  ok(!bad.hint.length, `each dock shows everything its scenario's watch hint names${bad.hint.length ? " (missing: " + bad.hint.join(", ") + ")" : ""}`);
   ok(!bad.blank.length, `every canvas copy has something drawn${bad.blank.length ? " (blank: " + bad.blank.join("; ") + ")" : ""}`);
   ok(!bad.findable.length, `unreached sections fold hidden until found${bad.findable.length ? " (not: " + bad.findable.join(", ") + ")" : ""}`);
   ok(!bad.noted.length, `no section with a "Because of …" note is folded${bad.noted.length ? " (" + bad.noted.join(", ") + ")" : ""}`);

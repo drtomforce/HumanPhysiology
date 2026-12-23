@@ -1876,6 +1876,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "cirrhosis",
+    "watch": ["mapFig", "oneChart", "F", "fp", "cavg", "tHalf1"],
     "group": "Propranolol",
     "name": "Propranolol in cirrhosis",
     "params": {
@@ -1897,6 +1898,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "inducer",
+    "watch": ["mapFig", "courseChart", "F", "fp", "cavg"],
     "group": "Propranolol",
     "name": "Propranolol and rifampicin",
     "params": {
@@ -1910,6 +1912,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "betablock",
+    "watch": ["courseChart", "effChart", "cavg", "effPk"],
     "starter": true,
     "group": "Propranolol",
     "name": "A β-blocker before a run",
@@ -1933,6 +1936,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "kidney",
+    "watch": ["courseChart", "oneChart", "tHalf1", "cavg", "above"],
     "group": "Digoxin",
     "name": "Digoxin in kidney failure",
     "params": {
@@ -1962,6 +1966,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "loading",
+    "watch": ["courseChart", "effChart", "cmax", "win"],
     "group": "Digoxin",
     "name": "Digoxin: a loading dose",
     "params": {
@@ -1976,6 +1981,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "phenytoin",
+    "watch": ["courseChart", "effChart", "cavg", "cfree", "tHalf1"],
     "group": "Phenytoin",
     "name": "Phenytoin: 15% more",
     "params": {
@@ -1990,6 +1996,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "lowalb",
+    "watch": ["courseChart", "effChart", "cavg", "cfree"],
     "group": "Phenytoin",
     "name": "Phenytoin with low albumin",
     "params": {
@@ -2012,6 +2019,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "meal",
+    "watch": ["oneChart", "mapFig", "tmax", "cmax1"],
     "starter": true,
     "group": "Paracetamol",
     "name": "Paracetamol with breakfast",
@@ -2025,6 +2033,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "iv",
+    "watch": ["oneChart", "mapFig", "F", "tmax", "cmax1"],
     "starter": true,
     "group": "Paracetamol",
     "name": "Paracetamol into a vein",

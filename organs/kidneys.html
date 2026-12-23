@@ -2893,6 +2893,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "dry",
+    "watch": ["waterChart", "ccFig", "adhv", "uosm3", "v", "posm"],
     "starter": true,
     "group": "Blood flow and filtration",
     "name": "Dehydrated after a long run",
@@ -2905,6 +2906,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bleed",
+    "watch": ["glomFig", "starling", "gfr2", "rpf", "renin", "v"],
     "group": "Blood flow and filtration",
     "carry": [{"page": "blood", "scenario": "bleed1500", "ms": "the bleed and the baroreflex", "college": "haemorrhage and the baroreflex"}, {"page": "shock", "scenario": "bleed", "ms": "the whole circulation in shock", "college": "hypovolaemic shock: pressure, output and lactate"}],
     "name": "Bleeding: shock",
@@ -2916,6 +2918,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "stone",
+    "watch": ["starling", "glomFig", "nfp", "gfr2"],
     "starter": true,
     "group": "Blood flow and filtration",
     "name": "A kidney stone blocking the ureter",
@@ -2927,6 +2930,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ckd",
+    "watch": ["glomFig", "ccFig", "davenport", "gfr2", "umax", "nh4"],
     "group": "Blood flow and filtration",
     "carry": [{"page": "bones", "params": {"gfr": "45"}, "ms": "the kidneys’ part in calcium and phosphate", "college": "GFR ~56 mL/min for the calcium model"}],
     "name": "Chronic kidney disease",
@@ -2938,6 +2942,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "rasAce",
+    "watch": ["autoreg", "glomFig", "pgc", "gfr2", "renin"],
     "group": "Blood flow and filtration",
     "name": "Narrowed renal artery + ACE inhibitor",
     "params": {
@@ -2949,6 +2954,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "diabetes",
+    "watch": ["glucose", "davenport", "gE", "v", "ph2", "ag"],
     "group": "Acid and salts",
     "carry": [{"page": "pancreas", "scenario": "t1dka", "ms": "the missing insulin behind it", "college": "type 1 diabetes without insulin"}, {"page": "lungs", "scenario": "dka", "ms": "deep, fast breathing", "college": "Kussmaul respiration"}],
     "name": "Uncontrolled diabetes (DKA)",
@@ -2963,6 +2969,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "sglt2",
+    "watch": ["glucose", "glomFig", "gE", "gTm", "pgc", "gfr2"],
     "group": "Drugs",
     "name": "An SGLT2 inhibitor",
     "params": {
@@ -2973,6 +2980,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "loop",
+    "watch": ["ccFig", "waterChart", "umax", "umin", "v"],
     "starter": true,
     "group": "Drugs",
     "name": "A loop diuretic (furosemide)",
@@ -2984,6 +2992,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cdi",
+    "watch": ["waterChart", "ccFig", "adhv", "uosm3", "v"],
     "group": "Water",
     "name": "Central diabetes insipidus",
     "params": {
@@ -2994,6 +3003,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ndi",
+    "watch": ["waterChart", "ccFig", "adhv", "uosm3", "v"],
     "group": "Water",
     "name": "Nephrogenic DI (lithium)",
     "params": {
@@ -3004,6 +3014,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "siadh",
+    "watch": ["waterChart", "na2", "posm", "uosm3", "bw"],
     "group": "Water",
     "name": "SIADH",
     "params": {
@@ -3014,6 +3025,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "copd",
+    "watch": ["davenport", "cellFig", "ph2", "pco2", "hco3", "recl"],
     "group": "Acid and salts",
     "name": "COPD: years of CO₂ retention",
     "params": {
@@ -3026,6 +3038,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "vomit",
+    "watch": ["davenport", "cellFig", "ph2", "hco3", "k", "nh4"],
     "group": "Acid and salts",
     "name": "Days of vomiting",
     "params": {

@@ -1270,6 +1270,13 @@
    "scenarios": [
     {
      "id": "asthma",
+     "watch": [
+      "flowVol",
+      "airwayFig",
+      "fev1",
+      "ratio",
+      "pef"
+     ],
      "starter": true,
      "group": "Airways",
      "name": "Asthma attack",
@@ -1281,6 +1288,13 @@
     },
     {
      "id": "copdPlane",
+     "watch": [
+      "cascade",
+      "flowVol",
+      "odc",
+      "sao2",
+      "pao2"
+     ],
      "group": "Airways",
      "name": "COPD on a plane",
      "params": {
@@ -1292,6 +1306,13 @@
     },
     {
      "id": "fibrosisRun",
+     "watch": [
+      "spiro",
+      "transit",
+      "fvc",
+      "sao2",
+      "aa"
+     ],
      "group": "Gas exchange",
      "name": "Pulmonary fibrosis on a run",
      "params": {
@@ -1303,6 +1324,13 @@
     },
     {
      "id": "pneumonia",
+     "watch": [
+      "vq",
+      "odc",
+      "shunt",
+      "sao2",
+      "pao2"
+     ],
      "starter": true,
      "group": "Gas exchange",
      "name": "Pneumonia",
@@ -1314,6 +1342,13 @@
     },
     {
      "id": "pe",
+     "watch": [
+      "vq",
+      "chemo",
+      "aa",
+      "pao2",
+      "ve"
+     ],
      "group": "Gas exchange",
      "name": "Pulmonary embolism",
      "params": {
@@ -1324,6 +1359,14 @@
     },
     {
      "id": "everest",
+     "watch": [
+      "cascade",
+      "controlFig",
+      "odc",
+      "sao2",
+      "paco2",
+      "ve"
+     ],
      "starter": true,
      "group": "Altitude",
      "name": "Summit of Everest",
@@ -1335,6 +1378,13 @@
     },
     {
      "id": "acclimatised",
+     "watch": [
+      "odc",
+      "chemo",
+      "p50",
+      "sao2",
+      "ve"
+     ],
      "group": "Altitude",
      "name": "A week at altitude",
      "params": {
@@ -1346,6 +1396,14 @@
     },
     {
      "id": "dka",
+     "watch": [
+      "controlFig",
+      "chemo",
+      "ph3",
+      "paco2b",
+      "ve2",
+      "hco3"
+     ],
      "group": "Control of breathing",
      "carry": [
       {
@@ -1370,6 +1428,12 @@
     },
     {
      "id": "fever",
+     "watch": [
+      "odc",
+      "p50",
+      "sa",
+      "sv"
+     ],
      "group": "Control of breathing",
      "name": "Fever",
      "params": {

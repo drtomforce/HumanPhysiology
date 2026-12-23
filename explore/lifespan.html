@@ -2069,6 +2069,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "earlyPuberty",
+    "watch": ["growChart", "bodyFig", "h8", "adultH", "phvAge"],
     "starter": true,
     "group": "Growing up",
     "name": "Puberty at 7: precocious puberty",
@@ -2083,6 +2084,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "lateBloomer",
+    "watch": ["growChart", "bodyFig", "phvAge", "adultH"],
     "group": "Growing up",
     "name": "A late bloomer",
     "params": {
@@ -2097,6 +2099,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ghd",
+    "watch": ["growChart", "bodyFig", "h8", "adultH"],
     "group": "Growing up",
     "name": "Growth hormone deficiency",
     "params": {
@@ -2111,6 +2114,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ghdTx",
+    "watch": ["growChart", "bodyFig", "h8", "adultH"],
     "group": "Growing up",
     "name": "Growth hormone deficiency, treated from 5",
     "params": {
@@ -2126,6 +2130,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "smoker",
+    "watch": ["ageChart", "fev1", "fevRate", "fevAge"],
     "starter": true,
     "group": "Growing old",
     "name": "A lifelong smoker",
@@ -2141,6 +2146,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "quit",
+    "watch": ["ageChart", "fev1", "fevRate"],
     "group": "Growing old",
     "name": "A smoker who stops at 45",
     "params": {
@@ -2156,6 +2162,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "earlyMeno",
+    "watch": ["ageChart", "tscore", "boneAge"],
     "group": "Growing old",
     "name": "An early menopause",
     "params": {
@@ -2177,6 +2184,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "athlete",
+    "watch": ["ageChart", "bodyFig", "vo2", "vo2Age", "mus"],
     "starter": true,
     "group": "Growing old",
     "name": "A lifelong runner at 80",
@@ -2200,6 +2208,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "lateStart",
+    "watch": ["ageChart", "vo2", "vo2Age", "mus"],
     "group": "Growing old",
     "name": "Active from 60",
     "params": {
@@ -2215,6 +2224,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bp",
+    "watch": ["ageChart", "gfrA", "gfrAge"],
     "group": "Growing old",
     "name": "Untreated high blood pressure",
     "params": {
@@ -2248,6 +2258,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pphn",
+    "watch": ["birthFig", "birthChart", "preSat", "postSat", "satGap"],
     "group": "Birth",
     "name": "Meconium and PPHN",
     "params": {
@@ -2262,6 +2273,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pphnNO",
+    "watch": ["birthFig", "birthChart", "preSat", "postSat", "satGap"],
     "group": "Birth",
     "name": "PPHN on inhaled nitric oxide",
     "params": {
@@ -2277,6 +2289,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pda",
+    "watch": ["birthFig", "birthChart", "daFlow", "qpqs"],
     "group": "Birth",
     "name": "Born at 28 weeks: an open duct",
     "params": {
@@ -2290,6 +2303,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "pdaIbu",
+    "watch": ["birthFig", "birthChart", "daFlow", "qpqs", "daOpen"],
     "group": "Birth",
     "name": "A preterm duct closed with ibuprofen",
     "params": {
@@ -2304,6 +2318,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ductDep",
+    "watch": ["birthFig", "birthChart", "preSat", "qp", "daFlow"],
     "group": "Birth",
     "name": "Pulmonary atresia: lungs fed by the duct",
     "params": {
@@ -2317,6 +2332,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ductPGE",
+    "watch": ["birthFig", "birthChart", "preSat", "qp", "daFlow"],
     "group": "Birth",
     "name": "Pulmonary atresia on a prostaglandin drip",
     "params": {

@@ -2017,6 +2017,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "untreated",
+    "watch": ["organChart", "riskChart", "htnFig", "sbp70", "lvmi70", "hf85"],
     "starter": true,
     "group": "Untreated",
     "name": "160/100 at 45, never treated",
@@ -2044,6 +2045,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "early",
+    "watch": ["bpChart", "riskChart", "sbp70", "drugs70", "st85"],
     "starter": true,
     "group": "Treated",
     "name": "Treated from 50",
@@ -2058,6 +2060,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "late",
+    "watch": ["organChart", "riskChart", "lvmi85", "gfr85", "st85"],
     "group": "Treated",
     "name": "Treated from 70",
     "params": {
@@ -2079,6 +2082,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "intensive",
+    "watch": ["bpChart", "riskChart", "sbp70", "drugs70", "st85"],
     "group": "Treated",
     "name": "Treated from 50, under 130",
     "params": {
@@ -2093,6 +2097,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "salt",
+    "watch": ["bpChart", "riskChart", "sbp70", "st85"],
     "starter": true,
     "group": "Treated",
     "name": "150/95, salt cut to 5 g",
@@ -2107,6 +2112,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "risky",
+    "watch": ["riskChart", "organChart", "free85", "mi85", "gfr85"],
     "group": "Untreated",
     "name": "150/95, a smoker with diabetes",
     "params": {

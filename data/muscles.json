@@ -1503,6 +1503,13 @@
    "scenarios": [
     {
      "id": "mg",
+     "watch": [
+      "nmjFig",
+      "muChart",
+      "mFail",
+      "mF",
+      "mMax"
+     ],
      "group": "Nerve to muscle",
      "name": "Myasthenia gravis",
      "params": {
@@ -1513,6 +1520,11 @@
     },
     {
      "id": "mgNeo",
+     "watch": [
+      "nmjFig",
+      "muChart",
+      "mFail"
+     ],
      "group": "Nerve to muscle",
      "name": "Myasthenia on neostigmine",
      "params": {
@@ -1524,6 +1536,13 @@
     },
     {
      "id": "botox",
+     "watch": [
+      "nmjFig",
+      "muChart",
+      "mFail",
+      "mF",
+      "mMax"
+     ],
      "group": "Nerve to muscle",
      "name": "Botulinum toxin",
      "params": {
@@ -1534,6 +1553,12 @@
     },
     {
      "id": "cramp",
+     "watch": [
+      "muChart",
+      "musFig",
+      "mRate",
+      "mF"
+     ],
      "starter": true,
      "group": "Contraction",
      "name": "A cramp",
@@ -1545,6 +1570,12 @@
     },
     {
      "id": "rigor",
+     "watch": [
+      "ecFig",
+      "cAtp",
+      "cAtt",
+      "cF"
+     ],
      "group": "Contraction",
      "name": "Rigor mortis",
      "params": {
@@ -1555,6 +1586,12 @@
     },
     {
      "id": "mh",
+     "watch": [
+      "ecFig",
+      "cCa",
+      "cAtt",
+      "cT"
+     ],
      "group": "Contraction",
      "name": "Malignant hyperthermia",
      "params": {
@@ -1565,6 +1602,11 @@
     },
     {
      "id": "mhDan",
+     "watch": [
+      "ecFig",
+      "cCa",
+      "cT"
+     ],
      "group": "Contraction",
      "name": "Malignant hyperthermia, treated",
      "params": {
@@ -1576,6 +1618,13 @@
     },
     {
      "id": "wall",
+     "watch": [
+      "runChart",
+      "atpChart",
+      "rGly",
+      "rFat",
+      "rDist"
+     ],
      "group": "Fuel",
      "name": "A marathon without fuel",
      "params": {
@@ -1589,6 +1638,13 @@
     },
     {
      "id": "wallFuel",
+     "watch": [
+      "runChart",
+      "atpChart",
+      "rGly",
+      "rFat",
+      "rDist"
+     ],
      "group": "Fuel",
      "name": "A fuelled marathon",
      "params": {
@@ -1604,6 +1660,13 @@
     },
     {
      "id": "trained",
+     "watch": [
+      "runChart",
+      "aMito",
+      "rHr",
+      "rLac",
+      "rFat"
+     ],
      "starter": true,
      "group": "Training and disuse",
      "name": "Twelve weeks of endurance training",
@@ -1615,6 +1678,13 @@
     },
     {
      "id": "bedrest",
+     "watch": [
+      "musFig",
+      "runChart",
+      "aSize",
+      "mMax",
+      "rLac"
+     ],
      "starter": true,
      "group": "Training and disuse",
      "carry": [
@@ -1636,6 +1706,10 @@
     },
     {
      "id": "downhill",
+     "watch": [
+      "domsChart",
+      "musFig"
+     ],
      "group": "Training and disuse",
      "name": "An unaccustomed downhill run",
      "params": {

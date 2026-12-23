@@ -2810,6 +2810,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "postmeno",
+    "watch": ["bmdChart", "remFig", "rT", "rCtx", "bDepth"],
     "starter": true,
     "group": "Bone loss",
     "name": "Osteoporosis after the menopause",
@@ -2823,6 +2824,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "postmenoTx",
+    "watch": ["bmdChart", "remFig", "rT", "rCtx", "bRest"],
     "group": "Bone loss",
     "name": "The same, treated with alendronate",
     "params": {
@@ -2836,6 +2838,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "steroids",
+    "watch": ["remFig", "bmdChart", "rT", "bRefill", "rP1np"],
     "group": "Bone loss",
     "carry": [{"page": "glands", "scenario": "predstop", "ms": "if the tablets are stopped suddenly", "college": "HPA suppression: abrupt withdrawal"}],
     "name": "Long-term steroid tablets",
@@ -2847,6 +2850,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "rickets",
+    "watch": ["caChart", "remFig", "cD3", "cPth", "cP", "cAbs"],
     "group": "Calcium and vitamin D",
     "name": "Vitamin D deficiency: osteomalacia",
     "params": {
@@ -2858,6 +2862,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hpt",
+    "watch": ["caChart", "caFig", "cCa", "cPth", "cP", "cU"],
     "group": "Calcium and vitamin D",
     "name": "Primary hyperparathyroidism",
     "params": {
@@ -2868,6 +2873,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "ckd",
+    "watch": ["caChart", "marChart", "cPth", "cD3", "cP", "mHb"],
     "group": "Calcium and vitamin D",
     "carry": [{"page": "blood", "params": {"kidney": "20"}, "ms": "too little EPO: anaemia", "college": "renal anaemia, kidney EPO at 20%"}],
     "name": "Chronic kidney disease",
@@ -2880,6 +2886,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "astronaut",
+    "watch": ["bmdChart", "remFig", "caFig", "rT", "rStrain", "cU"],
     "starter": true,
     "group": "Bone loss",
     "name": "Six months in space",
@@ -2891,6 +2898,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fracture",
+    "watch": ["fxFig", "fxChart", "fStiff", "fUnion"],
     "starter": true,
     "group": "Healing",
     "name": "A smoker’s broken shin",
@@ -2903,6 +2911,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "aplastic",
+    "watch": ["marFig", "marChart", "mHb", "mN", "mPlt"],
     "group": "Marrow",
     "name": "Marrow failure (aplastic anaemia)",
     "params": {
@@ -2913,6 +2922,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "chemo",
+    "watch": ["marChart", "marFig", "mN", "mPlt"],
     "group": "Marrow",
     "name": "A cycle of chemotherapy",
     "params": {
@@ -2923,6 +2933,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "donation",
+    "watch": ["marChart", "marFig", "mHb", "mRet", "mEpo"],
     "group": "Marrow",
     "name": "Giving blood",
     "params": {

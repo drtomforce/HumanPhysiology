@@ -1423,6 +1423,13 @@
    "scenarios": [
     {
      "id": "donation",
+     "watch": [
+      "loopFig",
+      "lossChart",
+      "cHrL",
+      "cSbpL",
+      "aBv"
+     ],
      "starter": true,
      "group": "Losing blood",
      "name": "Giving a unit of blood",
@@ -1436,6 +1443,13 @@
     },
     {
      "id": "bleed1000",
+     "watch": [
+      "lossChart",
+      "loopFig",
+      "cHrL",
+      "cSbpL",
+      "aBv"
+     ],
      "starter": true,
      "group": "Losing blood",
      "name": "A litre lost at the roadside",
@@ -1449,6 +1463,13 @@
     },
     {
      "id": "bleed1500",
+     "watch": [
+      "lossChart",
+      "loopFig",
+      "cHrL",
+      "cSbpL",
+      "aBv"
+     ],
      "group": "Losing blood",
      "carry": [
       {
@@ -1475,6 +1496,13 @@
     },
     {
      "id": "transfused",
+     "watch": [
+      "lossChart",
+      "loopFig",
+      "cHrL",
+      "cSbpL",
+      "aHb"
+     ],
      "group": "Losing blood",
      "name": "Heavy bleeding, four units given",
      "params": {
@@ -1488,6 +1516,13 @@
     },
     {
      "id": "anaemia",
+     "watch": [
+      "treeFig",
+      "loopFig",
+      "cHrL",
+      "cCo",
+      "cDo2"
+     ],
      "group": "Anaemia",
      "name": "Severe anaemia",
      "params": {
@@ -1500,6 +1535,12 @@
     },
     {
      "id": "autonomic",
+     "watch": [
+      "orthoChart",
+      "loopFig",
+      "cHrS",
+      "cSbpS"
+     ],
      "group": "Vessels and pressure",
      "name": "Failing nerves: faint on standing",
      "params": {
@@ -1512,6 +1553,11 @@
     },
     {
      "id": "htn",
+     "watch": [
+      "loopFig",
+      "orthoChart",
+      "cSbpL"
+     ],
      "group": "Vessels and pressure",
      "carry": [
       {
@@ -1533,6 +1579,13 @@
     },
     {
      "id": "claudication",
+     "watch": [
+      "calfFig",
+      "vessChart",
+      "bSupply",
+      "bQ",
+      "bDist"
+     ],
      "group": "Vessels and pressure",
      "name": "Cramps in the calf on walking",
      "params": {
@@ -1546,6 +1599,13 @@
     },
     {
      "id": "critical",
+     "watch": [
+      "calfFig",
+      "vessChart",
+      "bSupply",
+      "bQ",
+      "bDist"
+     ],
      "group": "Vessels and pressure",
      "name": "Pain at rest in the foot",
      "params": {
@@ -1558,6 +1618,12 @@
     },
     {
      "id": "varicose",
+     "watch": [
+      "calfFig",
+      "bVen",
+      "bPc",
+      "bSwell"
+     ],
      "group": "Vessels and pressure",
      "name": "Varicose veins: failed valves, walking",
      "params": {
@@ -1571,6 +1637,12 @@
     },
     {
      "id": "hf",
+     "watch": [
+      "calfFig",
+      "bVen",
+      "bPc",
+      "bSwell"
+     ],
      "group": "Fluid and swelling",
      "carry": [
       {
@@ -1592,6 +1664,11 @@
     },
     {
      "id": "lymphoedema",
+     "watch": [
+      "calfFig",
+      "bPi",
+      "bSwell"
+     ],
      "group": "Fluid and swelling",
      "name": "Lymphoedema: the drain is blocked",
      "params": {
@@ -1605,6 +1682,11 @@
     },
     {
      "id": "albumin",
+     "watch": [
+      "calfFig",
+      "bFilt",
+      "bSwell"
+     ],
      "group": "Fluid and swelling",
      "name": "Low albumin",
      "params": {
@@ -1618,6 +1700,11 @@
     },
     {
      "id": "leaky",
+     "watch": [
+      "calfFig",
+      "bFilt",
+      "bSwell"
+     ],
      "group": "Fluid and swelling",
      "name": "Leaky capillaries, standing",
      "params": {
@@ -1631,6 +1718,13 @@
     },
     {
      "id": "haemophilia",
+     "watch": [
+      "cascFig",
+      "clotChart",
+      "kAptt",
+      "kPeak",
+      "kLoss"
+     ],
      "group": "Bleeding and clotting",
      "name": "Haemophilia A",
      "params": {
@@ -1643,6 +1737,13 @@
     },
     {
      "id": "warfarin",
+     "watch": [
+      "cascFig",
+      "clotChart",
+      "kInr",
+      "kPeak",
+      "kLoss"
+     ],
      "group": "Bleeding and clotting",
      "name": "On warfarin",
      "params": {
@@ -1655,6 +1756,12 @@
     },
     {
      "id": "aspirin",
+     "watch": [
+      "cutFig",
+      "clotChart",
+      "kBt",
+      "kLoss"
+     ],
      "group": "Bleeding and clotting",
      "name": "Taking aspirin",
      "params": {
@@ -1667,6 +1774,12 @@
     },
     {
      "id": "itp",
+     "watch": [
+      "cutFig",
+      "clotChart",
+      "kBt",
+      "kLoss"
+     ],
      "group": "Bleeding and clotting",
      "name": "Very few platelets (ITP)",
      "params": {
@@ -1679,6 +1792,12 @@
     },
     {
      "id": "doac",
+     "watch": [
+      "cascFig",
+      "clotChart",
+      "kPeak",
+      "kLoss"
+     ],
      "group": "Bleeding and clotting",
      "name": "A blood-thinner tablet",
      "params": {
@@ -1691,6 +1810,12 @@
     },
     {
      "id": "cirrhosis",
+     "watch": [
+      "cascFig",
+      "clotChart",
+      "kInr",
+      "kPeak"
+     ],
      "group": "Bleeding and clotting",
      "carry": [
       {
@@ -1713,6 +1838,12 @@
     },
     {
      "id": "flight",
+     "watch": [
+      "veinFig",
+      "virchChart",
+      "tRR",
+      "tAbs"
+     ],
      "starter": true,
      "group": "Bleeding and clotting",
      "carry": [
@@ -1734,6 +1865,12 @@
     },
     {
      "id": "surgery",
+     "watch": [
+      "virchChart",
+      "veinFig",
+      "tRR",
+      "tAbs"
+     ],
      "group": "Bleeding and clotting",
      "carry": [
       {
@@ -1756,6 +1893,12 @@
     },
     {
      "id": "factorV",
+     "watch": [
+      "virchChart",
+      "veinFig",
+      "tRR",
+      "tAbs"
+     ],
      "group": "Bleeding and clotting",
      "name": "Factor V Leiden",
      "params": {
@@ -1768,6 +1911,13 @@
     },
     {
      "id": "ironDef",
+     "watch": [
+      "mapChart",
+      "rbcFig",
+      "rHb",
+      "rMcv",
+      "rFer"
+     ],
      "group": "Anaemia",
      "name": "Heavy periods",
      "params": {
@@ -1781,6 +1931,13 @@
     },
     {
      "id": "gutBleed",
+     "watch": [
+      "anChart",
+      "mapChart",
+      "rHb",
+      "rFer",
+      "rMcv"
+     ],
      "group": "Anaemia",
      "name": "A bleeding bowel tumour",
      "params": {
@@ -1793,6 +1950,12 @@
     },
     {
      "id": "pernicious",
+     "watch": [
+      "mapChart",
+      "rbcFig",
+      "rHb",
+      "rMcv"
+     ],
      "group": "Anaemia",
      "name": "Pernicious anaemia",
      "params": {
@@ -1805,6 +1968,13 @@
     },
     {
      "id": "ckd",
+     "watch": [
+      "anChart",
+      "rbcFig",
+      "rHb",
+      "rEpo",
+      "rRet"
+     ],
      "group": "Anaemia",
      "name": "Kidney disease",
      "params": {
@@ -1817,6 +1987,13 @@
     },
     {
      "id": "spherocytosis",
+     "watch": [
+      "rbcFig",
+      "mapChart",
+      "rHb",
+      "rRet",
+      "rBili"
+     ],
      "group": "Anaemia",
      "carry": [
       {
@@ -1843,6 +2020,13 @@
     },
     {
      "id": "sickleCell",
+     "watch": [
+      "rbcFig",
+      "mapChart",
+      "rHb",
+      "rRet",
+      "rBili"
+     ],
      "group": "Anaemia",
      "carry": [
       {
@@ -1863,6 +2047,12 @@
     },
     {
      "id": "thalTrait",
+     "watch": [
+      "mapChart",
+      "rbcFig",
+      "rMcv",
+      "rHb"
+     ],
      "group": "Anaemia",
      "name": "Thalassaemia trait",
      "params": {
@@ -1875,6 +2065,13 @@
     },
     {
      "id": "inflammation",
+     "watch": [
+      "mapChart",
+      "anChart",
+      "rHb",
+      "rFer",
+      "rMcv"
+     ],
      "group": "Anaemia",
      "name": "Long-lasting inflammation",
      "params": {

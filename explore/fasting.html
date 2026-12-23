@@ -2076,6 +2076,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "day",
+    "watch": ["storeChart", "fuelFig", "gly1", "gng1", "ket1"],
     "starter": true,
     "group": "Healthy adults",
     "name": "Skipping a day of meals",
@@ -2089,6 +2090,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fast3",
+    "watch": ["storeChart", "bloodChart", "ket3", "bk3", "n3"],
     "starter": true,
     "group": "Healthy adults",
     "name": "Three days without food",
@@ -2110,6 +2112,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "week",
+    "watch": ["bloodChart", "fuelFig", "ket7", "bk7", "n7", "wt7"],
     "starter": true,
     "group": "Healthy adults",
     "name": "A week on water",
@@ -2131,6 +2134,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "child",
+    "watch": ["bloodChart", "storeChart", "glc1", "ket1", "gly1"],
     "group": "Special cases",
     "name": "A five-year-old who can't eat",
     "params": {
@@ -2144,6 +2148,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "preg",
+    "watch": ["bloodChart", "fuelFig", "glc1", "ket1"],
     "group": "Special cases",
     "name": "Late pregnancy, a missed day of meals",
     "params": {
@@ -2157,6 +2162,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "drip",
+    "watch": ["bloodChart", "storeChart", "glc3", "ket3", "n3"],
     "group": "Special cases",
     "name": "Nil by mouth on a glucose drip",
     "params": {
@@ -2170,6 +2176,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "lowcarb",
+    "watch": ["storeChart", "bloodChart", "gly1", "ket1"],
     "group": "Healthy adults",
     "name": "Fasting after a low-carbohydrate diet",
     "params": {

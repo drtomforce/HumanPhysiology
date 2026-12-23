@@ -1358,6 +1358,14 @@
    "scenarios": [
     {
      "id": "t1dka",
+     "watch": [
+      "gttChart",
+      "isletFig",
+      "gNow",
+      "iNow",
+      "kNow",
+      "ph"
+     ],
      "group": "Type 1 diabetes",
      "carry": [
       {
@@ -1382,6 +1390,13 @@
     },
     {
      "id": "t1d",
+     "watch": [
+      "gttChart",
+      "isletFig",
+      "gNow",
+      "iNow",
+      "aBeta"
+     ],
      "starter": true,
      "group": "Type 1 diabetes",
      "name": "Type 1 diabetes on insulin",
@@ -1395,6 +1410,12 @@
     },
     {
      "id": "hypo",
+     "watch": [
+      "gttChart",
+      "gNow",
+      "iNow",
+      "nNow"
+     ],
      "starter": true,
      "group": "Type 1 diabetes",
      "name": "Too much insulin: a hypo",
@@ -1408,6 +1429,13 @@
     },
     {
      "id": "ir",
+     "watch": [
+      "diChart",
+      "gttChart",
+      "homa",
+      "bFp",
+      "g0"
+     ],
      "group": "Type 2 diabetes",
      "carry": [
       {
@@ -1427,6 +1455,13 @@
     },
     {
      "id": "t2d",
+     "watch": [
+      "gttChart",
+      "diChart",
+      "g120",
+      "homa",
+      "bFp"
+     ],
      "starter": true,
      "group": "Type 2 diabetes",
      "carry": [
@@ -1453,6 +1488,13 @@
     },
     {
      "id": "t2dglp",
+     "watch": [
+      "gttChart",
+      "doseChart",
+      "g120",
+      "nNow",
+      "bFp"
+     ],
      "group": "Type 2 diabetes",
      "name": "Type 2 diabetes on a GLP-1 drug",
      "params": {
@@ -1465,6 +1507,14 @@
     },
     {
      "id": "t2dsu",
+     "watch": [
+      "betaFig",
+      "betaTrace",
+      "bK",
+      "bAct",
+      "bCa",
+      "iNow"
+     ],
      "group": "Type 2 diabetes",
      "name": "Type 2 diabetes on a sulfonylurea",
      "params": {
@@ -1477,6 +1527,11 @@
     },
     {
      "id": "clamp",
+     "watch": [
+      "gttChart",
+      "gir",
+      "homa"
+     ],
      "group": "Type 2 diabetes",
      "name": "Measuring insulin resistance with a clamp",
      "params": {
@@ -1489,6 +1544,12 @@
     },
     {
      "id": "panc",
+     "watch": [
+      "pancreas3d",
+      "ductFig",
+      "aLip",
+      "aAcini"
+     ],
      "group": "Digestive juice",
      "name": "Acute pancreatitis",
      "params": {
@@ -1499,6 +1560,13 @@
     },
     {
      "id": "cf",
+     "watch": [
+      "ductFig",
+      "mealChart",
+      "jF",
+      "jH",
+      "jFat"
+     ],
      "group": "Digestive juice",
      "name": "Cystic fibrosis",
      "params": {
@@ -1509,6 +1577,13 @@
     },
     {
      "id": "cfpert",
+     "watch": [
+      "mealChart",
+      "ductFig",
+      "jF",
+      "jL",
+      "jFat"
+     ],
      "group": "Digestive juice",
      "name": "Cystic fibrosis with enzyme capsules",
      "params": {

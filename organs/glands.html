@@ -3034,6 +3034,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "prolactinoma",
+    "watch": ["pitFig", "pitChart", "pPrl", "pLh", "pSex"],
     "group": "Pituitary",
     "name": "Missed periods and milk: a prolactinoma",
     "params": {
@@ -3046,6 +3047,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "prlcab",
+    "watch": ["pitFig", "pitChart", "pPrl", "pLh", "pSex"],
     "group": "Pituitary",
     "name": "The prolactinoma on cabergoline",
     "params": {
@@ -3059,6 +3061,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "macro",
+    "watch": ["pitFig", "pitChart", "pField", "pFt4", "pTsh"],
     "group": "Pituitary",
     "carry": [{"page": "eyes", "scenario": "pituitary", "ms": "pressing where the optic nerves cross", "college": "chiasmal compression: bitemporal hemianopia"}],
     "name": "Bumping into door frames: a macroadenoma",
@@ -3071,6 +3074,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "acromegaly",
+    "watch": ["pitFig", "pitChart", "pIgf", "pGhn"],
     "group": "Pituitary",
     "name": "Rings that no longer fit: acromegaly",
     "params": {
@@ -3082,6 +3086,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cushingd",
+    "watch": ["adrChart", "pitFig", "cC9", "cActh"],
     "group": "Pituitary",
     "carry": [{"page": "pancreas", "scenario": "ir", "ms": "cortisol works against insulin", "college": "glucocorticoid insulin resistance"}],
     "name": "Cushing's disease",
@@ -3095,6 +3100,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hashimoto",
+    "watch": ["thyLog", "thyFig", "tTSH", "tFT4", "tHr"],
     "starter": true,
     "group": "Thyroid",
     "name": "Tired and cold: Hashimoto's thyroiditis",
@@ -3106,6 +3112,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hashit4",
+    "watch": ["thyChart", "thyLog", "tTSH", "tFT4"],
     "group": "Thyroid",
     "name": "Hashimoto's on levothyroxine",
     "params": {
@@ -3117,6 +3124,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "graves",
+    "watch": ["thyLog", "thyFig", "tTSH", "tFT4", "tHr"],
     "starter": true,
     "group": "Thyroid",
     "carry": [{"page": "heart", "scenario": "fastAF", "ms": "too much thyroid hormone: a fast, irregular heart", "college": "thyrotoxic atrial fibrillation"}],
@@ -3129,6 +3137,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "gravescbz",
+    "watch": ["thyChart", "thyLog", "tFT4", "tTSH", "tFT3"],
     "group": "Thyroid",
     "name": "Graves' disease on carbimazole",
     "params": {
@@ -3140,6 +3149,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "iodine",
+    "watch": ["thyFig", "thyLog", "tVol", "tUp", "tStore"],
     "group": "Thyroid",
     "name": "Not enough iodine",
     "params": {
@@ -3150,6 +3160,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "addison",
+    "watch": ["adrChart", "adrFig", "cC9", "cActh", "cNa", "cK"],
     "starter": true,
     "group": "Adrenal",
     "name": "Exhausted and salt-craving: Addison's disease",
@@ -3162,6 +3173,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "addisonhc",
+    "watch": ["adrChart", "cC9", "cActh", "cNa"],
     "group": "Adrenal",
     "name": "Addison's disease on replacement",
     "params": {
@@ -3174,6 +3186,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "predstop",
+    "watch": ["adrChart", "adrFig", "cC9", "cActh", "cSst"],
     "group": "Adrenal",
     "carry": [{"page": "bones", "scenario": "steroids", "ms": "steroid tablets thin the bones too", "college": "glucocorticoid bone loss, fastest in the first months"}],
     "name": "Steroids stopped suddenly",
@@ -3187,6 +3200,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "adrad",
+    "watch": ["adrFig", "adrChart", "cC9", "cActh"],
     "group": "Adrenal",
     "carry": [{"page": "pancreas", "scenario": "ir", "ms": "cortisol works against insulin", "college": "glucocorticoid insulin resistance"}],
     "name": "An adrenal tumour making cortisol",
@@ -3198,6 +3212,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "phaeo",
+    "watch": ["adrFig", "cAdr", "cBp"],
     "group": "Adrenal",
     "name": "Attacks of pounding headache: phaeochromocytoma",
     "params": {

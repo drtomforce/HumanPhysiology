@@ -2285,6 +2285,7 @@ canvas.trace{ display:block; width:100%; }
     "scenarios": [
       {
         "id": "asthma",
+        "watch": ["flowVol", "airwayFig", "fev1", "ratio", "pef"],
         "starter": true,
         "group": "Airways",
         "name": "Asthma attack",
@@ -2296,6 +2297,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "copdPlane",
+        "watch": ["cascade", "flowVol", "odc", "sao2", "pao2"],
         "group": "Airways",
         "name": "COPD on a plane",
         "params": {
@@ -2307,6 +2309,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "fibrosisRun",
+        "watch": ["spiro", "transit", "fvc", "sao2", "aa"],
         "group": "Gas exchange",
         "name": "Pulmonary fibrosis on a run",
         "params": {
@@ -2318,6 +2321,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "pneumonia",
+        "watch": ["vq", "odc", "shunt", "sao2", "pao2"],
         "starter": true,
         "group": "Gas exchange",
         "name": "Pneumonia",
@@ -2329,6 +2333,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "pe",
+        "watch": ["vq", "chemo", "aa", "pao2", "ve"],
         "group": "Gas exchange",
         "name": "Pulmonary embolism",
         "params": {
@@ -2339,6 +2344,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "everest",
+        "watch": ["cascade", "controlFig", "odc", "sao2", "paco2", "ve"],
         "starter": true,
         "group": "Altitude",
         "name": "Summit of Everest",
@@ -2350,6 +2356,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "acclimatised",
+        "watch": ["odc", "chemo", "p50", "sao2", "ve"],
         "group": "Altitude",
         "name": "A week at altitude",
         "params": {
@@ -2361,6 +2368,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "dka",
+        "watch": ["controlFig", "chemo", "ph3", "paco2b", "ve2", "hco3"],
         "group": "Control of breathing",
         "carry": [{"page": "pancreas", "scenario": "t1dka", "ms": "the missing insulin behind it", "college": "type 1 diabetes without insulin"}, {"page": "kidneys", "scenario": "diabetes", "ms": "sugar and acid in the urine", "college": "osmotic diuresis and ketoacidosis"}],
         "name": "Diabetic ketoacidosis",
@@ -2372,6 +2380,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "fever",
+        "watch": ["odc", "p50", "sa", "sv"],
         "group": "Control of breathing",
         "name": "Fever",
         "params": {

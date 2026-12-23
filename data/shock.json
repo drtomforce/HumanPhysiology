@@ -813,6 +813,14 @@
    "scenarios": [
     {
      "id": "bleed",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map30",
+      "hr30",
+      "co30",
+      "lac6"
+     ],
      "starter": true,
      "group": "Bleeding",
      "carry": [
@@ -841,6 +849,13 @@
     },
     {
      "id": "betablock",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map30",
+      "hr30",
+      "co30"
+     ],
      "group": "Bleeding",
      "name": "A bleed on beta-blockers",
      "params": {
@@ -855,6 +870,13 @@
     },
     {
      "id": "slow-bleed",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map6",
+      "lac6",
+      "lost6"
+     ],
      "group": "Bleeding",
      "name": "A bleed that does not stop",
      "params": {
@@ -869,6 +891,13 @@
     },
     {
      "id": "bleed-saline",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map6",
+      "lac6",
+      "hb6"
+     ],
      "group": "Bleeding",
      "name": "Bleeding until surgery, given saline",
      "params": {
@@ -886,6 +915,13 @@
     },
     {
      "id": "bleed-blood",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map6",
+      "lac6",
+      "hb6"
+     ],
      "group": "Bleeding",
      "name": "Bleeding until surgery, given blood",
      "params": {
@@ -903,6 +939,13 @@
     },
     {
      "id": "cardiogenic-saline",
+     "watch": [
+      "gChart",
+      "sChart",
+      "cvpmax",
+      "co6",
+      "lac6"
+     ],
      "group": "The heart",
      "carry": [
       {
@@ -925,6 +968,13 @@
     },
     {
      "id": "sepsis-treated",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "svr30",
+      "map6",
+      "lac6"
+     ],
      "starter": true,
      "group": "Infection",
      "carry": [
@@ -949,6 +999,13 @@
     },
     {
      "id": "sepsis-abx",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "svr30",
+      "map6",
+      "lac6"
+     ],
      "group": "Infection",
      "name": "Pneumonia given antibiotics within the hour",
      "params": {
@@ -965,6 +1022,13 @@
     },
     {
      "id": "sepsis-undrained",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "svr30",
+      "map6",
+      "lac6"
+     ],
      "group": "Infection",
      "name": "A leak from the bowel, antibiotics but no drain",
      "params": {
@@ -982,6 +1046,14 @@
     },
     {
      "id": "sepsis-refractory",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "svr30",
+      "map6",
+      "lac6",
+      "nora6"
+     ],
      "group": "Infection",
      "name": "Septic shock that needs more than noradrenaline",
      "params": {
@@ -999,6 +1071,13 @@
     },
     {
      "id": "sepsis-target",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "svr30",
+      "map6",
+      "nora6"
+     ],
      "group": "Infection",
      "name": "Septic shock: noradrenaline to a target",
      "params": {
@@ -1014,6 +1093,14 @@
     },
     {
      "id": "bleed-pressor",
+     "watch": [
+      "sChart",
+      "gChart",
+      "map6",
+      "co6",
+      "lac6",
+      "nora6"
+     ],
      "group": "Bleeding",
      "name": "A bleed given noradrenaline instead of blood",
      "params": {
@@ -1029,6 +1116,13 @@
     },
     {
      "id": "tamponade",
+     "watch": [
+      "gChart",
+      "shockFig",
+      "map30",
+      "co30",
+      "cvp30"
+     ],
      "group": "Blocked flow",
      "name": "A stab wound to the chest (tamponade)",
      "params": {
@@ -1042,6 +1136,13 @@
     },
     {
      "id": "pe-lysis",
+     "watch": [
+      "gChart",
+      "sChart",
+      "co30",
+      "sat30",
+      "co6"
+     ],
      "group": "Blocked flow",
      "carry": [
       {
@@ -1065,6 +1166,13 @@
     },
     {
      "id": "wasp",
+     "watch": [
+      "sChart",
+      "shockFig",
+      "map30",
+      "svr30",
+      "hb30"
+     ],
      "starter": true,
      "group": "Allergy",
      "name": "A wasp sting in someone allergic",
@@ -1079,6 +1187,12 @@
     },
     {
      "id": "legs-bleed",
+     "watch": [
+      "tChart",
+      "gChart",
+      "plrpct",
+      "plrrap"
+     ],
      "group": "Raise the legs",
      "name": "Raise the legs after a bleed",
      "params": {
@@ -1093,6 +1207,12 @@
     },
     {
      "id": "legs-pump",
+     "watch": [
+      "tChart",
+      "gChart",
+      "plrpct",
+      "plrrap"
+     ],
      "group": "Raise the legs",
      "carry": [
       {

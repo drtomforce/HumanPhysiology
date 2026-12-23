@@ -1389,6 +1389,14 @@
    "scenarios": [
     {
      "id": "dry",
+     "watch": [
+      "waterChart",
+      "ccFig",
+      "adhv",
+      "uosm3",
+      "v",
+      "posm"
+     ],
      "starter": true,
      "group": "Blood flow and filtration",
      "name": "Dehydrated after a long run",
@@ -1401,6 +1409,14 @@
     },
     {
      "id": "bleed",
+     "watch": [
+      "glomFig",
+      "starling",
+      "gfr2",
+      "rpf",
+      "renin",
+      "v"
+     ],
      "group": "Blood flow and filtration",
      "carry": [
       {
@@ -1426,6 +1442,12 @@
     },
     {
      "id": "stone",
+     "watch": [
+      "starling",
+      "glomFig",
+      "nfp",
+      "gfr2"
+     ],
      "starter": true,
      "group": "Blood flow and filtration",
      "name": "A kidney stone blocking the ureter",
@@ -1438,6 +1460,14 @@
     },
     {
      "id": "ckd",
+     "watch": [
+      "glomFig",
+      "ccFig",
+      "davenport",
+      "gfr2",
+      "umax",
+      "nh4"
+     ],
      "group": "Blood flow and filtration",
      "carry": [
       {
@@ -1459,6 +1489,13 @@
     },
     {
      "id": "rasAce",
+     "watch": [
+      "autoreg",
+      "glomFig",
+      "pgc",
+      "gfr2",
+      "renin"
+     ],
      "group": "Blood flow and filtration",
      "name": "Narrowed renal artery + ACE inhibitor",
      "params": {
@@ -1471,6 +1508,14 @@
     },
     {
      "id": "diabetes",
+     "watch": [
+      "glucose",
+      "davenport",
+      "gE",
+      "v",
+      "ph2",
+      "ag"
+     ],
      "group": "Acid and salts",
      "carry": [
       {
@@ -1499,6 +1544,14 @@
     },
     {
      "id": "sglt2",
+     "watch": [
+      "glucose",
+      "glomFig",
+      "gE",
+      "gTm",
+      "pgc",
+      "gfr2"
+     ],
      "group": "Drugs",
      "name": "An SGLT2 inhibitor",
      "params": {
@@ -1510,6 +1563,13 @@
     },
     {
      "id": "loop",
+     "watch": [
+      "ccFig",
+      "waterChart",
+      "umax",
+      "umin",
+      "v"
+     ],
      "starter": true,
      "group": "Drugs",
      "name": "A loop diuretic (furosemide)",
@@ -1522,6 +1582,13 @@
     },
     {
      "id": "cdi",
+     "watch": [
+      "waterChart",
+      "ccFig",
+      "adhv",
+      "uosm3",
+      "v"
+     ],
      "group": "Water",
      "name": "Central diabetes insipidus",
      "params": {
@@ -1533,6 +1600,13 @@
     },
     {
      "id": "ndi",
+     "watch": [
+      "waterChart",
+      "ccFig",
+      "adhv",
+      "uosm3",
+      "v"
+     ],
      "group": "Water",
      "name": "Nephrogenic DI (lithium)",
      "params": {
@@ -1544,6 +1618,13 @@
     },
     {
      "id": "siadh",
+     "watch": [
+      "waterChart",
+      "na2",
+      "posm",
+      "uosm3",
+      "bw"
+     ],
      "group": "Water",
      "name": "SIADH",
      "params": {
@@ -1555,6 +1636,14 @@
     },
     {
      "id": "copd",
+     "watch": [
+      "davenport",
+      "cellFig",
+      "ph2",
+      "pco2",
+      "hco3",
+      "recl"
+     ],
      "group": "Acid and salts",
      "name": "COPD: years of CO₂ retention",
      "params": {
@@ -1568,6 +1657,14 @@
     },
     {
      "id": "vomit",
+     "watch": [
+      "davenport",
+      "cellFig",
+      "ph2",
+      "hco3",
+      "k",
+      "nh4"
+     ],
      "group": "Acid and salts",
      "name": "Days of vomiting",
      "params": {

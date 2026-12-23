@@ -2874,6 +2874,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "fatty",
+    "watch": ["metabFig", "liver3d", "gngp", "share", "vldl"],
     "starter": true,
     "group": "Liver damage",
     "carry": [{"page": "pancreas", "scenario": "ir", "ms": "the body resisting insulin", "college": "insulin resistance, still compensated"}],
@@ -2887,6 +2888,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "cirrhosis",
+    "watch": ["liver3d", "lobule3d", "bileFig", "hvpg", "shunt", "func", "tb"],
     "group": "Liver damage",
     "carry": [{"page": "spleen", "scenario": "hypersplenism", "ms": "a big spleen from the back-pressure", "college": "congestive splenomegaly, hypersplenism"}, {"page": "blood", "scenario": "cirrhosis", "ms": "bleeding more easily", "college": "fewer clotting factors and platelets"}],
     "name": "Cirrhosis with portal hypertension",
@@ -2898,6 +2900,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "alcohol",
+    "watch": ["etohChart", "liver3d", "hvpg", "bac", "func"],
     "starter": true,
     "group": "Liver damage",
     "name": "Alcohol-related liver disease",
@@ -2911,6 +2914,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hepatitis",
+    "watch": ["bileFig", "lobule3d", "balt", "tb", "func"],
     "group": "Liver damage",
     "name": "Acute viral hepatitis",
     "params": {
@@ -2921,6 +2925,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "stone",
+    "watch": ["bileFig", "tb", "cb", "alp", "vitk"],
     "starter": true,
     "group": "Bile and bilirubin",
     "name": "A gallstone in the common bile duct",
@@ -2932,6 +2937,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "overdose",
+    "watch": ["paraChart", "detoxFig", "nec", "alt", "inr", "func"],
     "group": "Poisons and antidotes",
     "name": "A paracetamol overdose, no treatment",
     "params": {
@@ -2942,6 +2948,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "nac",
+    "watch": ["paraChart", "detoxFig", "gsh", "nec", "alt"],
     "group": "Poisons and antidotes",
     "name": "The same overdose, NAC at 8 hours",
     "params": {
@@ -2953,6 +2960,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fast",
+    "watch": ["dayChart", "metabFig", "gly", "gngp", "ket", "hgo"],
     "group": "Fuel",
     "name": "Three days without food",
     "params": {
@@ -2963,6 +2971,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "gilbert",
+    "watch": ["bileFig", "tb", "ucb"],
     "group": "Bile and bilirubin",
     "name": "Gilbert’s syndrome, fasting",
     "params": {
@@ -2974,6 +2983,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "haem",
+    "watch": ["bileFig", "tb", "ucb", "uuro"],
     "group": "Bile and bilirubin",
     "name": "Haemolytic anaemia",
     "params": {

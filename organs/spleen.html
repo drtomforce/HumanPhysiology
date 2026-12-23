@@ -2633,6 +2633,7 @@ canvas.trace{ display:block; width:100%; }
   "scenarios": [
    {
     "id": "spherocytosis",
+    "watch": ["fitChart", "slits3d", "sLife", "sRetic", "sBili", "sLen"],
     "group": "Filtering red cells",
     "carry": [{"page": "blood", "scenario": "spherocytosis", "ms": "red cells lost and the marrow’s answer", "college": "haemolysis and erythropoiesis"}, {"page": "liver", "scenario": "haem", "ms": "yellow skin from the broken red cells", "college": "unconjugated hyperbilirubinaemia"}],
     "name": "Hereditary spherocytosis",
@@ -2646,6 +2647,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hsSurgery",
+    "watch": ["fitChart", "sLife", "sHJ"],
     "group": "Filtering red cells",
     "name": "Spherocytosis after splenectomy",
     "params": {
@@ -2658,6 +2660,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "splenectomy",
+    "watch": ["slits3d", "sPlt", "sHJ"],
     "starter": true,
     "group": "Filtering red cells",
     "name": "Spleen removed after an injury",
@@ -2670,6 +2673,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "sickle",
+    "watch": ["fitChart", "slits3d", "sLife", "sHb", "sHJ"],
     "starter": true,
     "group": "Filtering red cells",
     "carry": [{"page": "blood", "scenario": "sickleCell", "ms": "red cells lost and the marrow’s answer", "college": "haemolysis and erythropoiesis"}],
@@ -2684,6 +2688,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hypersplenism",
+    "watch": ["spleen3d", "slits3d", "sLen", "sPlt"],
     "group": "Filtering red cells",
     "carry": [{"page": "liver", "scenario": "cirrhosis", "ms": "the scarred liver behind it", "college": "cirrhosis and portal hypertension"}],
     "name": "A big spleen (cirrhosis)",
@@ -2696,6 +2701,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "malaria",
+    "watch": ["slits3d", "spleen3d", "sHb", "sPlt", "sLen"],
     "starter": true,
     "group": "Filtering red cells",
     "name": "Falciparum malaria",
@@ -2709,6 +2715,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "fingolimod",
+    "watch": ["recChart", "recircFig", "rLc", "rNode"],
     "group": "Lymphocyte traffic",
     "name": "On fingolimod (multiple sclerosis)",
     "params": {
@@ -2721,6 +2728,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "hyperigm",
+    "watch": ["gcFig", "gcChart", "gSw", "gMem"],
     "group": "Making antibodies",
     "name": "X-linked hyper-IgM syndrome (no CD40 ligand)",
     "params": {
@@ -2733,6 +2741,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "aid",
+    "watch": ["gcFig", "gcChart", "gN", "gKd", "gSw"],
     "group": "Making antibodies",
     "name": "AID deficiency (hyper-IgM type 2)",
     "params": {
@@ -2745,6 +2754,7 @@ canvas.trace{ display:block; width:100%; }
    },
    {
     "id": "bigdose",
+    "watch": ["gcFig", "gcChart", "gKd", "gPc"],
     "group": "Making antibodies",
     "name": "A large dose of antigen",
     "params": {

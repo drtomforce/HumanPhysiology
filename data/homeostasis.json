@@ -2751,6 +2751,13 @@
    "scenarios": [
     {
      "id": "t1",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gFast",
+      "g2h",
+      "gUrine"
+     ],
      "group": "Glucose",
      "name": "Type 1 diabetes, untreated",
      "params": {
@@ -2761,6 +2768,13 @@
     },
     {
      "id": "insulin",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gGcg"
+     ],
      "group": "Glucose",
      "name": "Insulin taken, meal missed",
      "params": {
@@ -2771,6 +2785,14 @@
     },
     {
      "id": "nocounter",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gGcg",
+      "gEnd"
+     ],
      "group": "Glucose",
      "name": "Type 1 for 20 years, insulin and no food",
      "params": {
@@ -2783,6 +2805,14 @@
     },
     {
      "id": "pump",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gPeak",
+      "gKet",
+      "gBic",
+      "gPh"
+     ],
      "group": "Glucose",
      "name": "Type 1, the pump stops",
      "params": {
@@ -2795,6 +2825,13 @@
     },
     {
      "id": "exrun",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gHgo",
+      "gMus"
+     ],
      "starter": true,
      "group": "Glucose",
      "name": "An hour's run, no breakfast",
@@ -2806,6 +2843,13 @@
     },
     {
      "id": "exhard",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gHgo",
+      "gMus"
+     ],
      "group": "Glucose",
      "name": "A hard hour",
      "params": {
@@ -2817,6 +2861,14 @@
     },
     {
      "id": "t1run",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gInsEx",
+      "gHgo"
+     ],
      "group": "Glucose",
      "name": "Type 1, a run on the usual pump rate",
      "params": {
@@ -2829,6 +2881,13 @@
     },
     {
      "id": "t1runlow",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gInsEx"
+     ],
      "group": "Glucose",
      "name": "Type 1, pump turned down first",
      "params": {
@@ -2842,6 +2901,12 @@
     },
     {
      "id": "t1rundrink",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow"
+     ],
      "group": "Glucose",
      "name": "Type 1, a sports drink",
      "params": {
@@ -2855,6 +2920,14 @@
     },
     {
      "id": "rule15",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gDoses",
+      "gGlo"
+     ],
      "group": "Glucose",
      "name": "A hypo treated with sugar alone",
      "params": {
@@ -2868,6 +2941,14 @@
     },
     {
      "id": "rule15snack",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gDoses",
+      "gGlo"
+     ],
      "group": "Glucose",
      "name": "Sugar, then a starchy snack",
      "params": {
@@ -2881,6 +2962,13 @@
     },
     {
      "id": "glucagonshot",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gNadir",
+      "gLow",
+      "gGlo"
+     ],
      "group": "Glucose",
      "name": "A severe hypo: glucagon injected",
      "params": {
@@ -2895,6 +2983,14 @@
     },
     {
      "id": "dkatreat",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gPh",
+      "gKhi",
+      "gKlo",
+      "gRes"
+     ],
      "group": "Glucose",
      "name": "Ketoacidosis, treated",
      "params": {
@@ -2907,6 +3003,13 @@
     },
     {
      "id": "dkanok",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gKhi",
+      "gKlo",
+      "gRes"
+     ],
      "group": "Glucose",
      "name": "Ketoacidosis, no potassium in the drip",
      "params": {
@@ -2920,6 +3023,13 @@
     },
     {
      "id": "noinc",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gIns",
+      "gIauc",
+      "g2h"
+     ],
      "group": "Glucose",
      "name": "A drink with no incretin effect",
      "params": {
@@ -2930,6 +3040,13 @@
     },
     {
      "id": "iv",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gPeak",
+      "gIns",
+      "g2h"
+     ],
      "group": "Glucose",
      "name": "The same glucose into a vein",
      "params": {
@@ -2940,6 +3057,13 @@
     },
     {
      "id": "t2",
+     "watch": [
+      "gluChart",
+      "gluLoop",
+      "gFast",
+      "g2h",
+      "gIns"
+     ],
      "group": "Glucose",
      "name": "Type 2 diabetes",
      "params": {
@@ -2951,6 +3075,12 @@
     },
     {
      "id": "autonomic",
+     "watch": [
+      "bpChart",
+      "bpLoop",
+      "p1",
+      "pHr"
+     ],
      "group": "Blood pressure",
      "name": "Autonomic failure",
      "params": {
@@ -2961,6 +3091,12 @@
     },
     {
      "id": "dehydrated",
+     "watch": [
+      "bpChart",
+      "bpLoop",
+      "p1",
+      "pHr"
+     ],
      "starter": true,
      "group": "Blood pressure",
      "name": "Short of a litre",
@@ -2972,6 +3108,13 @@
     },
     {
      "id": "fever",
+     "watch": [
+      "tChart",
+      "tLoop",
+      "tCore",
+      "tShiv",
+      "tSkin"
+     ],
      "starter": true,
      "group": "Temperature",
      "name": "A fever, lying still",
@@ -2984,6 +3127,12 @@
     },
     {
      "id": "heat",
+     "watch": [
+      "tChart",
+      "tLoop",
+      "tPeak",
+      "tSweat"
+     ],
      "group": "Temperature",
      "name": "A run in the heat, not drinking",
      "params": {
@@ -2995,6 +3144,13 @@
     },
     {
      "id": "cdi",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wUosm",
+      "wNa8",
+      "wUrine"
+     ],
      "group": "Water and salt",
      "name": "Diabetes insipidus, no water",
      "params": {
@@ -3006,6 +3162,14 @@
     },
     {
      "id": "ndi",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wUosm",
+      "wAdh",
+      "wNa8",
+      "wUrine"
+     ],
      "group": "Water and salt",
      "name": "Lithium and the kidneys, no water",
      "params": {
@@ -3017,6 +3181,13 @@
     },
     {
      "id": "cdidd",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wDd",
+      "wAdh",
+      "wNa8"
+     ],
      "group": "Water and salt",
      "name": "Diabetes insipidus, then desmopressin",
      "params": {
@@ -3028,6 +3199,13 @@
     },
     {
      "id": "ndidd",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wDd",
+      "wAdh",
+      "wNa8"
+     ],
      "group": "Water and salt",
      "name": "Lithium, then desmopressin",
      "params": {
@@ -3039,6 +3217,13 @@
     },
     {
      "id": "pp",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wNa0",
+      "wUosm",
+      "wUrine"
+     ],
      "group": "Water and salt",
      "name": "Ten litres a day, no water",
      "params": {
@@ -3050,6 +3235,13 @@
     },
     {
      "id": "ppdd",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wNa0",
+      "wUrine",
+      "wDd"
+     ],
      "group": "Water and salt",
      "name": "Ten litres a day, then desmopressin",
      "params": {
@@ -3061,6 +3253,13 @@
     },
     {
      "id": "siadh",
+     "watch": [
+      "wChart",
+      "wLoop",
+      "wNa0",
+      "wNa8",
+      "wUosm"
+     ],
      "group": "Water and salt",
      "name": "SIADH and a litre of water",
      "params": {
@@ -3071,6 +3270,13 @@
     },
     {
      "id": "copd",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPh0",
+      "aCo0",
+      "aBic0"
+     ],
      "group": "pH",
      "name": "Severe COPD, then a day of acid",
      "params": {
@@ -3081,6 +3287,13 @@
     },
     {
      "id": "ckd",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPh3",
+      "aBic3",
+      "aNae"
+     ],
      "group": "pH",
      "name": "Kidney disease, then a day of acid",
      "params": {
@@ -3091,6 +3304,12 @@
     },
     {
      "id": "hypopara",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cCa0",
+      "cPth0"
+     ],
      "group": "Calcium",
      "name": "No parathyroids, after thyroid surgery",
      "params": {
@@ -3101,6 +3320,13 @@
     },
     {
      "id": "vitd",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cCa0",
+      "cPth0",
+      "cD0"
+     ],
      "group": "Calcium",
      "name": "Vitamin D deficiency",
      "params": {
@@ -3111,6 +3337,13 @@
     },
     {
      "id": "phpt",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cCa0",
+      "cPth0",
+      "cU0"
+     ],
      "group": "Calcium",
      "name": "Primary hyperparathyroidism",
      "params": {
@@ -3121,6 +3354,13 @@
     },
     {
      "id": "lowalb",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cTot0",
+      "cCa0",
+      "cAdj0"
+     ],
      "group": "Calcium",
      "name": "Low albumin",
      "params": {
@@ -3131,6 +3371,13 @@
     },
     {
      "id": "hhm",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cCa3",
+      "cPth3",
+      "cU3"
+     ],
      "group": "Calcium",
      "name": "A cancer making PTHrP",
      "params": {
@@ -3141,6 +3388,13 @@
     },
     {
      "id": "ckdca",
+     "watch": [
+      "cChart",
+      "cLoop",
+      "cCa0",
+      "cPth0",
+      "cD0"
+     ],
      "group": "Calcium",
      "name": "Kidney disease and calcium",
      "params": {
@@ -3151,6 +3405,12 @@
     },
     {
      "id": "keto",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aGap1",
+      "aCl1"
+     ],
      "group": "pH",
      "name": "A day of ketoacids",
      "params": {
@@ -3161,6 +3421,14 @@
     },
     {
      "id": "vomit",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPh3",
+      "aBic3",
+      "aCl",
+      "aK3"
+     ],
      "group": "pH",
      "name": "A day of vomiting",
      "params": {
@@ -3171,6 +3439,14 @@
     },
     {
      "id": "vomitsaline",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPh3",
+      "aBic3",
+      "aCl",
+      "aK3"
+     ],
      "group": "pH",
      "name": "Vomiting, then a saline drip",
      "params": {
@@ -3181,6 +3457,13 @@
     },
     {
      "id": "sedate",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPhA",
+      "aCo1",
+      "aPo2"
+     ],
      "group": "pH",
      "name": "Two days of breathing slowed",
      "params": {
@@ -3191,6 +3474,13 @@
     },
     {
      "id": "sedcopd",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aBic0",
+      "aPhA",
+      "aCo1"
+     ],
      "group": "pH",
      "name": "Breathing slowed in severe COPD",
      "params": {
@@ -3202,6 +3492,13 @@
     },
     {
      "id": "althvr",
+     "watch": [
+      "aChart",
+      "aLoop",
+      "aPo2",
+      "aCo1",
+      "aPh1"
+     ],
      "group": "pH",
      "name": "Altitude with a weak oxygen response",
      "params": {

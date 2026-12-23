@@ -2223,6 +2223,7 @@ canvas.trace{ display:block; width:100%; }
     "scenarios": [
       {
         "id": "bleed",
+        "watch": ["sChart", "gChart", "map30", "hr30", "co30", "lac6"],
         "starter": true,
         "group": "Bleeding",
         "carry": [{"page": "blood", "scenario": "bleed1500", "ms": "the bleed, minute by minute", "college": "haemorrhage and the baroreflex"}, {"page": "kidneys", "scenario": "bleed", "ms": "less blood reaching the kidneys", "college": "prerenal: low perfusion pressure"}],
@@ -2238,6 +2239,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "betablock",
+        "watch": ["sChart", "gChart", "map30", "hr30", "co30"],
         "group": "Bleeding",
         "name": "A bleed on beta-blockers",
         "params": {
@@ -2252,6 +2254,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "slow-bleed",
+        "watch": ["sChart", "gChart", "map6", "lac6", "lost6"],
         "group": "Bleeding",
         "name": "A bleed that does not stop",
         "params": {
@@ -2266,6 +2269,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "bleed-saline",
+        "watch": ["sChart", "gChart", "map6", "lac6", "hb6"],
         "group": "Bleeding",
         "name": "Bleeding until surgery, given saline",
         "params": {
@@ -2283,6 +2287,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "bleed-blood",
+        "watch": ["sChart", "gChart", "map6", "lac6", "hb6"],
         "group": "Bleeding",
         "name": "Bleeding until surgery, given blood",
         "params": {
@@ -2300,6 +2305,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "cardiogenic-saline",
+        "watch": ["gChart", "sChart", "cvpmax", "co6", "lac6"],
         "group": "The heart",
         "carry": [{"page": "heart", "scenario": "anteriorMI", "ms": "the blocked artery behind it", "college": "a large anterior infarct"}],
         "name": "A heart attack given a litre of saline",
@@ -2315,6 +2321,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis-treated",
+        "watch": ["sChart", "shockFig", "svr30", "map6", "lac6"],
         "starter": true,
         "group": "Infection",
         "carry": [{"page": "heart", "scenario": "sepsis", "ms": "the heart racing against floppy arteries", "college": "low SVR, high output"}],
@@ -2332,6 +2339,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis-abx",
+        "watch": ["sChart", "shockFig", "svr30", "map6", "lac6"],
         "group": "Infection",
         "name": "Pneumonia given antibiotics within the hour",
         "params": {
@@ -2348,6 +2356,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis-undrained",
+        "watch": ["sChart", "shockFig", "svr30", "map6", "lac6"],
         "group": "Infection",
         "name": "A leak from the bowel, antibiotics but no drain",
         "params": {
@@ -2365,6 +2374,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis-refractory",
+        "watch": ["sChart", "shockFig", "svr30", "map6", "lac6", "nora6"],
         "group": "Infection",
         "name": "Septic shock that needs more than noradrenaline",
         "params": {
@@ -2382,6 +2392,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "sepsis-target",
+        "watch": ["sChart", "shockFig", "svr30", "map6", "nora6"],
         "group": "Infection",
         "name": "Septic shock: noradrenaline to a target",
         "params": {
@@ -2397,6 +2408,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "bleed-pressor",
+        "watch": ["sChart", "gChart", "map6", "co6", "lac6", "nora6"],
         "group": "Bleeding",
         "name": "A bleed given noradrenaline instead of blood",
         "params": {
@@ -2412,6 +2424,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "tamponade",
+        "watch": ["gChart", "shockFig", "map30", "co30", "cvp30"],
         "group": "Blocked flow",
         "name": "A stab wound to the chest (tamponade)",
         "params": {
@@ -2425,6 +2438,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "pe-lysis",
+        "watch": ["gChart", "sChart", "co30", "sat30", "co6"],
         "group": "Blocked flow",
         "carry": [{"page": "lungs", "scenario": "pe", "ms": "the clot in the lungs", "college": "pulmonary embolism"}],
         "name": "A clot in the lungs given a clot-dissolving drug",
@@ -2441,6 +2455,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "wasp",
+        "watch": ["sChart", "shockFig", "map30", "svr30", "hb30"],
         "starter": true,
         "group": "Allergy",
         "name": "A wasp sting in someone allergic",
@@ -2455,6 +2470,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "legs-bleed",
+        "watch": ["tChart", "gChart", "plrpct", "plrrap"],
         "group": "Raise the legs",
         "name": "Raise the legs after a bleed",
         "params": {
@@ -2469,6 +2485,7 @@ canvas.trace{ display:block; width:100%; }
       },
       {
         "id": "legs-pump",
+        "watch": ["tChart", "gChart", "plrpct", "plrrap"],
         "group": "Raise the legs",
         "carry": [{"page": "heart", "scenario": "anteriorMI", "ms": "the blocked artery behind it", "college": "a large anterior infarct"}],
         "name": "Raise the legs after a heart attack",

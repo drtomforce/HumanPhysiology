@@ -155,6 +155,30 @@ async function names(name){
     assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],id+": names only on the 2D figure");
     assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],id+": names only on the 3D figure");
   }
+  /* the cup of the optic disc widens and deepens with glaucoma, and is named on both figures */
+  if(name==="eyes"){
+    const cup=await page.evaluate(async()=>{
+      const slider=document.getElementById("sGlauc"), path=document.querySelector("#eyeFig .cup"), canvas=document.getElementById("eye3d"), out=[];
+      const s=Exporter.settings();
+      Object.assign(s.state.views.eye,{dim:"3d",cut:"",yaw:0,pitch:85,spin:false});
+      await Exporter.applySettings(s);
+      canvas.scrollIntoView({block:"center",behavior:"instant"});
+      for(const v of [0,40,90]){
+        slider.value=v;
+        slider.dispatchEvent(new Event("input",{bubbles:true}));
+        drawn.eye3d.clear();
+        await new Promise(r=>setTimeout(r,250));
+        const {width,height}=path.getBBox(), text="Optic disc (cupped)";
+        out.push({width,height,flat:[...document.querySelectorAll("#eyeFig text")].some(t=>t.textContent===text),model:drawn.eye3d.has(text),picture:canvas.toDataURL()});
+      }
+      return out;
+    });
+    for(const i of [1,2]){
+      assert.ok(cup[i].width>cup[i-1].width && cup[i].height>cup[i-1].height,"2D: the cup grows with glaucoma");
+      assert.notEqual(cup[i].picture,cup[i-1].picture,"3D: the cup grows with glaucoma");
+    }
+    assert.deepEqual(cup.map(c=>[c.flat,c.model]),[[false,false],[true,true],[true,true]],"a cupped disc is named so on both figures");
+  }
   await page.close();
   console.log(name,"names passed");
 }

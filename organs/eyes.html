@@ -1286,6 +1286,7 @@ html.rm *{ transition:none !important; animation:none !important; }
 .fovea{ fill:none; stroke:var(--fov); stroke-width:3; }
 .macula{ fill:var(--fov); opacity:.25; }
 .disc{ fill:var(--disc); stroke:var(--nerve-l); }
+.cup{ fill:var(--vit); stroke:var(--nerve-l); }
 .nerve{ fill:var(--nervec); stroke:var(--nerve-l); stroke-width:1.2; }
 .cra-a{ fill:none; stroke:var(--art); stroke-width:2.4; }
 .cra-v{ fill:none; stroke:var(--vein); stroke-width:2.6; }
@@ -2618,8 +2619,8 @@ canvas.trace{ display:block; width:100%; }
     "college": "Senile miosis: {pupil} vs {hpupil} mm at this luminance; with a yellower lens, ~a third of the retinal illuminance of a 20-year-old by 60."
    },
    "anatCup": {
-    "ms": "With glaucoma, the optic disc in the figure would look hollowed out (‘cupped’), because nerve fibres have died.",
-    "college": "Glaucomatous cupping: the neuroretinal rim thins as axons are lost at the lamina cribrosa."
+    "ms": "With glaucoma, the optic disc in the figure is hollowed out (‘cupped’), because nerve fibres have died.",
+    "college": "Glaucomatous cupping, as in the figure: the neuroretinal rim thins as axons are lost at the lamina cribrosa."
    },
    "anatVitA": {
     "ms": "Without enough vitamin A, the rods in the retina figure can’t rebuild their purple pigment, rhodopsin.",
@@ -6052,6 +6053,7 @@ function buildEye(){
   el("path", { d: `M${fx - 1} ${cy - 14} Q${fx + 7} ${cy} ${fx - 1} ${cy + 14}`, class: "fovea", "data-part": "fovea" }, rot);
   el("ellipse", { cx: fx - 2, cy, rx: 6, ry: 18, class: "macula", "data-part": "fovea" }, rot);
   el("ellipse", { cx: dx - 9, cy: dy, rx: 5, ry: 15, class: "disc", "data-part": "disc", transform: `rotate(${da} ${dx - 9} ${dy})` }, rot);
+  A.cup = el("path", { class: "cup", "data-part": "disc", transform: `translate(${dx - 9} ${dy}) rotate(${da})` }, rot);
   /* retinal vessels running along the inner surface of the retina from the disc */
   el("path", { d: arc(cx, cy, ER - 15, 18, 70), class: "rvessel", "data-part": "cra" }, rot);
   el("path", { d: arc(cx, cy, ER - 15, -70, 12), class: "rvessel", "data-part": "cra" }, rot);
@@ -6111,7 +6113,7 @@ function buildEye(){
   lab(cx + 30, cy - 122, "Choroid", cx + 60, cy - 120);
   lab(cx - 70, cy - 148, "Sclera", cx - 40, cy - 136);
   lab(fx + 18, cy - 24, "Fovea", fx + 2, cy - 4);
-  lab(dx + 30, dy - 24, "Optic disc", dx - 4, dy - 6);
+  A.discLab = lab(dx + 30, dy - 24, "Optic disc", dx - 4, dy - 6);
   lab(592, dy + 96, "Optic nerve", dx + 120, dy + 46, "end");
   lab(592, dy - 34, "Central retinal artery & vein", dx + 100, dy + 16, "end");
   el("text", { x: 590, y: 22, class: "p-label sm", "text-anchor": "end" }, L).textContent = "Right eye from above, nose side down";
@@ -6121,6 +6123,13 @@ function buildEye(){
 }
 /* the same lens on both figures */
 const lensColor = () => mixHex(C("--lensc"), "#aa9c80", P.cataract * .3), lensName = () => P.iol ? "Lens implant" : P.cataract ? "Lens (cataract)" : "Lens";
+/* the optic disc's cup in section, on both figures: [depth, half-width] from the rim to the floor. The rim's area
+   shrinks in step with the nerve fibres left, from a healthy cup-to-disc ratio of 0.35; the depth is only illustrative. */
+const discName = () => P.glauc >= 20 ? "Optic disc (cupped)" : "Optic disc";
+function discCup(){
+  const ratio = Math.sqrt(1 - (1 - .35 ** 2) * (1 - P.glauc / 100)), w = 15 * ratio, rim = -5 * Math.sqrt(1 - ratio * ratio), floor = lerp(0, 13, clamp((ratio - .35) / .6));
+  return [0, .15, .4, .7, .9, 1].map(t => [lerp(rim, floor, Math.sqrt(1 - (1 - t) ** 2)), w * (1 - .35 * t - .65 * t ** 6)]);
+}
 let saccT = 0, saccTo = 0, saccNow = 0, aqT = 0;
 function renderEye(){
   const S = Sim.S, N = S, [cx, cy] = EC, o = S.O;
@@ -6135,13 +6144,16 @@ function renderEye(){
   setA(A.lens, "class", P.iol ? "lens iol" : "lens");
   A.lens.style.fill = P.iol || !P.cataract ? "" : lensColor();
   if (A.lensLab.textContent !== lensName()) A.lensLab.textContent = lensName();
+  const cup = discCup();
+  setA(A.cup, "d", "M" + [...cup.map(([u, v]) => `${f1(u)} ${f1(-v)}`), ...cup.slice(0, -1).reverse().map(([u, v]) => `${f1(u)} ${f1(v)}`)].join(" L"));
+  if (A.discLab.textContent !== discName()) A.discLab.textContent = discName();
   A.zon.forEach((n, i) => { const s = i % 2 ? 1 : -1; setA(n, "d", `M${kx + 40} ${cy + s * (ky - 2)} L${lx} ${cy + s * (ly - 2)}`); });
   /* light: brighter rays in more light; shut lids in sleep */
   const lv = clamp((Math.log10(Math.max(1e-3, S.L)) + 2) / 5.7);
   setA(A.ray, "d", `M0 ${cy - pr * .9} L${kx - 30} ${cy - pr * .9} L${cx + ER - 12} ${cy} M0 ${cy + pr * .9} L${kx - 30} ${cy + pr * .9} L${cx + ER - 12} ${cy}`);
   setA(A.ray, "opacity", S.sl ? "0" : f2(.15 + .75 * lv));
   setA(A.lids, "opacity", S.sl ? "1" : "0"); setA(A.lidLab, "opacity", S.sl ? "1" : "0");
-  const key = [f1(pr), f2(o.used), P.cataract, P.iol, S.sl, f2(lv)].join("|");
+  const key = [f1(pr), f2(o.used), P.cataract, P.iol, P.glauc, S.sl, f2(lv)].join("|");
   if (eye3d && key !== eyeKey) eye3d.refresh();
   eyeKey = key;
 }
@@ -7544,7 +7556,15 @@ function createEye(node){
       section("retina",C("--ret"),ball(129.5,0,138,n),ball(124,0,138,n));
       revolve("fovea",mixHex(C("--fov"),C("--ret"),.45),ball(123.5,0,8.5,3),inwards);
       revolve("fovea",C("--fov"),ball(122.8,0,3,1),inwards).over=4;
-      lowerHalf(oval("disc",[123*cos(15*D),0,123*sin(15*D)],[4,15,15],C("--disc"),8,12)).over=6;
+      /* the disc, with its cup sunk towards the nerve */
+      const cup=discCup(), rim=[1,.85,.6,.3,0].map(k=>{ const r=lerp(cup[0][1],15,k); return [-5*Math.sqrt(Math.max(0,1-r*r/225)),r]; });
+      const at=(u,y,v)=>[(131+u)*cos(15*D)-v*sin(15*D),y,(131+u)*sin(15*D)+v*cos(15*D)];
+      const bowl=(color,line,over)=>{ sheet(scene,"disc",color,line.map(([u,r])=>turns().map(a=>at(u,r*sin(a),r*cos(a)))),inwards).cup=over; };
+      bowl(C("--disc"),rim,45);
+      bowl(mixHex(C("--disc"),"#fff6d8",.45),cup,46);
+      const line=rim.slice(0,-1).concat(cup), floor=cup[cup.length-1][0]+4;
+      for(const s of [-1,1]) sheet(scene,"disc",mixHex(C("--disc"),C("--nerve-l"),.35),
+        line.map(([u,r],i)=>[at(u,0,s*r),at(lerp(-1,floor,Math.min(1,i/5)),0,s*(i<5?17:17*r/cup[0][1]))]),up).over=47;
       /* the vessels fan out from the disc, round the fovea */
       const arcades=[[[15,-1],[10,-20],[-14,-32],[-44,-32],[-70,-20]],[[15,-1],[27,-17],[48,-29],[72,-30]],[[15,-1],[14,-24],[4,-52],[-6,-74]]];
       for(const [color,by] of [["--art",0],["--vein",4]])
@@ -7677,7 +7697,17 @@ function createEye(node){
     }
     shift=turn;
     cam.yaw=yaw+turn;   // a saccade turns the eye about its vertical axis
-    const scale=base.paint(clear,items=>{ if(above()) for(const it of items) if(it.m.over) it.z+=it.m.over; });
+    const scale=base.paint(clear,items=>{
+      if(!above()) return;
+      const [,,o]=project(0,0,0), to=[project(1,0,0)[2]-o,project(0,1,0)[2]-o,project(0,0,1)[2]-o];
+      for(const it of items){
+        if(it.m.over) it.z+=it.m.over;
+        if(!it.m.cup) continue;
+        // the cup is seen where the line to the eye leaves through its cut side or its mouth, not through the wall
+        const q=R3D.centroid(it.m.hp,it.f), t=-q[1]/Math.max(.01,to[1]), x=q[0]+t*to[0], z=q[2]+t*to[2];
+        if(x*cos(15*D)+z*sin(15*D)<128 || Math.abs(z*cos(15*D)-x*sin(15*D))<16) it.z+=it.m.cup;
+      }
+    });
     if(above()){
       ctx.fillStyle=C("--aqd");
       for(const d of A.aq){
@@ -7868,7 +7898,7 @@ function startEyes3D(){
     flat:eFig, id:"eye", name:"The eye in section", height:520, tools:$("#anatTools"), model:createEye,
     names:{
       cornea:"Cornea", lens:lensName, retina:"Retina", iris:"Iris", opticnerve:"Optic nerve",
-      fovea:"Fovea", pupil:"Pupil", disc:"Optic disc", lids:"Eyelids shut", aqueous:"Aqueous", vitreous:"Vitreous", sclera:"Sclera",
+      fovea:"Fovea", pupil:"Pupil", disc:discName, lids:"Eyelids shut", aqueous:"Aqueous", vitreous:"Vitreous", sclera:"Sclera",
       ciliary:"Ciliary body", lateral:"Lateral rectus", medial:"Medial rectus", inferior:"Inferior rectus", superior:"Superior rectus", cra:"Central retinal artery & vein", choroid:"Choroid",
       trabecular:"Schlemm’s canal", conjunctiva:"Conjunctiva", zonules:"Zonules"
     },

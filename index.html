@@ -3276,7 +3276,10 @@ html.rm *{ animation:none !important; transition:none !important; }
         "ms": "It starts in the motor cortex, a strip across the top of the brain. A nerve cell there fires an electrical pulse that means ‘move!’.",
         "hs": "Large nerve cells in the motor cortex send their long fibres all the way down to the spinal cord. The left side of the brain controls the right side of the body, so this command for the right leg starts on the left.",
         "college": "Upper motor neurons in layer V, including giant Betz cells, fire an action potential that starts at the axon initial segment. Their axons form the corticospinal tract, about a million fibres on each side.",
-        "phd": "Only a few percent of corticospinal axons are large, fast Betz-cell fibres; most are thin and conduct far more slowly. Transcranial magnetic stimulation over the leg area evokes a muscle response after about 25–30 ms."
+        "phd": "Only a few percent of corticospinal axons are large, fast Betz-cell fibres; most are thin and conduct far more slowly. Transcranial magnetic stimulation over the leg area evokes a muscle response after about 25–30 ms.",
+        "leftLeg": {
+          "hs": "Large nerve cells in the motor cortex send their long fibres all the way down to the spinal cord. The right side of the brain controls the left side of the body, so this command for the left leg starts on the right."
+        }
       },
       "decussation": {
         "name": "Crossing over in the brainstem",
@@ -9490,8 +9493,10 @@ STEPS.forEach(j => {
 const STEP_BY_ID = Object.fromEntries(STEPS.map(j => [j.id, j]));
 /* organ panels that offer the step ride */
 const STEP_FOR_TOPIC = { muscles: "run", bones: "run" };
-/* a stop's text: the step ride's own, or the nerve impulse journey's for the motor command */
-const stepStop = k => CONTENT.step.stops[k] || CONTENT.impulse.stops[k];
+/* a stop's text, with its leftLeg wording where it names a side and the ride is mirrored (the body's left leg) */
+const sidedStop = (t, mirror) => mirror && t.leftLeg ? { ...t, ...t.leftLeg } : t;
+/* the step ride's own text, or the nerve impulse journey's for the motor command */
+const stepStop = (k, mirror = false) => sidedStop(CONTENT.step.stops[k] || CONTENT.impulse.stops[k], mirror);
 Object.assign(MOLECULES, {
   urea: ["#9b7fd4", "Urea"], urine: ["#e8cf5a", "Urine"], renin: ["#c2569a", "Renin"], angI: ["#d886b5", "Angiotensin I"],
   angII: ["#a8326e", "Angiotensin II"], aldo: ["#d98b2b", "Aldosterone"], sodium: ["#8fa3b8", "Sodium (Na⁺)"]
@@ -15742,7 +15747,7 @@ const Panel = (() => {
   /* while following a nerve impulse: the pathway as numbered stops, the current one explained */
   function renderImpulse(s){
     const C = CONTENT.impulse, j = IMPULSE_BY_ID[s.impulse], jc = C.journeys[j.id], seg = s.impulseSeg || 0, li = LEVEL_INDEX[s.level];
-    const legs = j.legs, text = levelText(C.stops[legs[seg].stop], s.level);
+    const legs = j.legs, text = levelText(sidedStop(C.stops[legs[seg].stop], Impulse.mirrored()), s.level);
     const steps = legs.map((l, i) => `<li style="--c:${impulseColor(l.kind || j.kind)}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(C.stops[l.stop].name)}</li>`).join("");
     const groups = {};
     IMPULSES.forEach(x => (groups[C.journeys[x.id].group] ||= []).push(x.id));
@@ -15785,7 +15790,7 @@ const Panel = (() => {
      (the motor command's stops are the nerve impulse journey's) */
   function renderStep(s){
     const C = CONTENT.step, j = STEP_BY_ID[s.step], jc = C.journeys[j.id], seg = s.stepSeg || 0, li = LEVEL_INDEX[s.level];
-    const legs = j.legs, text = levelText(stepStop(legs[seg].stop), s.level);
+    const legs = j.legs, text = levelText(stepStop(legs[seg].stop, StepRide.mirrored()), s.level);
     const steps = legs.map((l, i) => `<li style="--c:${stepColor(l.kind || j.kind)}"${i === seg ? ` class="on" aria-current="step"` : ""}>${esc(stepStop(l.stop).name)}</li>`).join("");
     sim = null;
     root.className = "panel-inner enter";
@@ -16248,13 +16253,13 @@ const Panel = (() => {
               : liming ? `calcium:${s.calcium}|${s.level}|${s.calciumSeg}`
               : cycling ? `cycle:${s.cycle}|${s.level}|${s.cycleSeg}`
               : cooling ? `heat:${s.heat}|${s.level}|${s.heatSeg}`
-              : stepping ? `step:${s.step}|${s.level}|${s.stepSeg}`
+              : stepping ? `step:${s.step}|${StepRide.mirrored()}|${s.level}|${s.stepSeg}`
               : fighting ? `infection:${s.infection}|${s.level}|${s.infectionSeg}`
               : peeing ? `drop:${s.drop}|${s.level}|${s.dropSeg}`
               : eating ? `bite:${s.bite}|${s.level}|${s.biteSeg}`
               : breathing ? `breath:${s.breath}|${s.level}|${s.breathSeg}`
               : lapse ? `cascade:${s.cascade}|${s.level}|${s.cascadeSeg}`
-              : riding ? `impulse:${s.impulse}|${s.level}|${s.impulseSeg}`
+              : riding ? `impulse:${s.impulse}|${Impulse.mirrored()}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
                           : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
     if (key === lastKey && !force){ syncCycle(s); syncCycleRide(s); return; }

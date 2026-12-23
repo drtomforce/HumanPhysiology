@@ -76,15 +76,15 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Homeostasis at rest is well preserved into old age; ageing is a loss of reserve (homeostenosis): maximal cardiac output, V̇O₂max, FEV₁, GFR and muscle mass all decline, so a given stress uses a larger share of what is left.
 
-**PhD / MD:** The page plots maximal capacities against age with functional thresholds (V̇O₂max ≈ 18 mL/kg/min for independent living, FEV₁ at 25% of its age-25 value, GFR 15, a T-score of −2.5) rather than resting values, which change little.
+**PhD / MD:** The page plots maximal capacities against age with functional thresholds (V̇O₂max ≈ 18 mL/kg/min for independent living, the figure for men used for both sexes, FEV₁ at 25% of its age-25 value, GFR 15, a T-score of −2.5) rather than resting values, which change little.
 
 ### Meal
 
-**Middle school:** A growing child needs food for building as well as for running the body: a baby uses about a third of its food energy just to grow.
+**Middle school:** A growing child needs food for building as well as for running the body: in its first month a baby uses well over a third of its food energy just to grow.
 
-**High school:** Infants spend roughly a third of their energy intake on growth in the first months; by the second year it is a few per cent. In old age appetite and muscle's response to protein both fall, which speeds the loss of muscle.
+**High school:** Infants spend about 40% of their energy needs on growth in the first month; by the first birthday it is only about 3%. In old age appetite and muscle's response to protein both fall, which speeds the loss of muscle.
 
-**College:** The energy cost of growth is ~35% of intake at 1 month and ~3% by 12 months; the infancy component of growth is nutrition-dependent (IGF-1 and insulin follow intake). In older adults, anabolic resistance blunts muscle protein synthesis after a meal, contributing to sarcopenia.
+**College:** The energy cost of growth is ~40% of requirements at 1 month and ~3% by 12 months (Butte 2005); the infancy component of growth is nutrition-dependent (IGF-1 and insulin follow intake). In older adults, anabolic resistance blunts muscle protein synthesis after a meal, contributing to sarcopenia.
 
 **PhD / MD:** Nutrition enters only implicitly: the infancy component is the nutrition-driven one in Karlberg's ICP model, and the median body-mass index for age sets weight. Undernutrition, obesity and anabolic resistance are not modelled.
 
@@ -138,7 +138,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Height velocity as the sum of infancy, childhood and puberty components (Karlberg's ICP model), fitted to UK 1990 medians. Pubertal timing moves both the spurt and epiphyseal fusion; growth hormone deficiency attenuates the childhood component; the mid-parental target scales the whole curve.
 
-**PhD / MD:** Velocity components: b·c·e^(−ct) (infancy), v₀e^(−kt) gated on at ~9 months and off at fusion (childhood), and a Gaussian spurt centred on the age at PHV (puberty), integrated at 0.005-year steps. Fitted to UK90 medians within 0.6 cm and PHV 9.3 cm/yr at 13.7 (boys) and 8.0 at 11.7 (girls).
+**PhD / MD:** Velocity components: b·c·e^(−ct) (infancy), v₀e^(−kt) gated on at ~7 months and off at fusion (childhood), and a Gaussian spurt centred on the age at PHV (puberty), integrated at 0.005-year steps. Fitted to UK90 medians within 0.6 cm and PHV 9.3 cm/yr at 13.7 (boys) and 8.0 at 11.7 (girls). Key sources: Karlberg 1989; Freeman 1995 (UK90).
 
 ## Growing old: five reserves and the lines they cross
 
@@ -146,7 +146,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Fitness, lung function, kidney filtration, muscle and bone each peak in early adulthood and then fall. Each has a line where it becomes a problem: too unfit to live independently, disabled by breathlessness, kidney failure, too little muscle to stand up safely, bones that break from a fall. Change a life's habits and see which line moves.
 
-**College:** Five reserves from age 5 to 90 with functional thresholds: V̇O₂max (18 mL/kg/min, independent living), FEV₁ (25% of the age-25 value, Fletcher–Peto disability), GFR (15, failure; 60 marked), muscle mass (70% of the young adult's) and bone T-score (−2.5, osteoporosis). Activity, smoking, untreated hypertension, the menopause, HRT and peak bone mass act on their slopes.
+**College:** Five reserves from age 5 to 90 with functional thresholds: V̇O₂max (18 mL/kg/min, independent living; the women's figure is nearer 15), FEV₁ (25% of the age-25 value, Fletcher–Peto disability), GFR (15, failure; 60 marked), muscle mass (70% of the young adult's) and bone T-score (−2.5, osteoporosis). Activity, smoking, untreated hypertension, the menopause, HRT and peak bone mass act on their slopes.
 
 **PhD / MD:** Closed-form declines: V̇O₂max quadratic in age (Fleg 2005), FEV₁ linear at 30 or 80 mL/yr (Fletcher & Peto 1977), GFR linear at 0.9 mL/min/yr from 35 (Lindeman 1985), muscle piecewise linear (Janssen 2000), bone with a perimenopausal fast phase (Recker 2000). Thresholds are conventional; crossing ages are read in 0.1-year steps.
 
@@ -186,7 +186,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** V̇O₂max is set by the heart's top output, the blood's oxygen and the muscles' ability to use it. It falls with age partly because the highest heart rate falls (about 208 − 0.7 × age). Training raises it at every age, and active older people stay above the independence line for years longer.
 
-**College:** V̇O₂max = HRmax × SVmax × (a–v̄)O₂ difference. With age, HRmax falls (Tanaka 2001), stroke volume and peripheral extraction fall, and the decline accelerates from ~5% per decade in the 30s to over 20% per decade in the 70s (Fleg 2005). About 18 mL/kg/min is needed for independent living (Paterson 1999).
+**College:** V̇O₂max = HRmax × SVmax × (a–v̄)O₂ difference. With age, HRmax falls (Tanaka 2001), stroke volume and peripheral extraction fall, and the decline accelerates from ~5% per decade in the 30s to over 20% per decade in the 70s (Fleg 2005). The least compatible with independent living at 85 is about 18 mL/kg/min in men and 15 in women (Paterson 1999); this page draws 18 for both.
 
 **PhD / MD:** Modelled as V̇O₂max(peak) × (1 − 0.004x − 0.0001x²), x = age − 25, times an activity factor (0.85 to 1.45) whose gain shrinks when training is taken up late. Children's values per kg are level in boys and fall in girls through puberty as fat mass rises.
 
@@ -222,7 +222,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** From about 40, muscle mass falls about half a per cent a year, then about 1% a year after 60, and strength falls faster still. This loss (sarcopenia) makes falls and frailty more likely. Exercise slows it at any age.
 
-**College:** Skeletal muscle mass is stable to ~45 then declines ~0.5–1% per year (Janssen 2000), with a preferential loss of type II fibres and motor units; strength falls ~2–3% per year. Resistance training increases mass and strength even in the very old.
+**College:** Skeletal muscle mass is stable to ~45 then declines ~0.5–1% per year (Janssen 2000), with a preferential loss of type II fibres and motor units; in older adults leg strength falls ~2.5–4% per year, about three times as fast as leg lean mass (Goodpaster 2006). Resistance training increases mass and strength even in the very old.
 
 **PhD / MD:** Muscle % = 100 to 40, −0.5%/yr to 60, −1%/yr after, with the rate scaled 0.5–1.3 by activity. Children's values follow body weight. The 70% threshold for low muscle mass is illustrative; EWGSOP2 defines sarcopenia by strength first, then mass.
 
@@ -230,13 +230,13 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 ### Bone
 
-**Middle school:** We build bone until about 30, and the more we build the longer it lasts. After that, bone is slowly lost, and for women much faster for a few years after the menopause, when oestrogen falls. Very thin bone (osteoporosis) breaks easily.
+**Middle school:** We build bone until about 30, and the more we build the longer it lasts. After that, bone is slowly lost, and for women much faster for a few years around the menopause, when oestrogen falls. Very thin bone (osteoporosis) breaks easily.
 
-**High school:** About a quarter of adult bone is laid down in the two years around the growth spurt, and the peak is reached by about 30. Women lose about 2% a year for several years after the menopause, then less; men lose about 0.5% a year from 50. A higher peak means more years before the bone becomes osteoporotic.
+**High school:** About a quarter of adult bone is laid down in the two years around the growth spurt, and the peak is reached by about 30. Women lose up to about 2% a year for several years around the menopause, then less; men lose about 0.5% a year from 50. A higher peak means more years before the bone becomes osteoporotic.
 
-**College:** Peak bone mass by ~30 depends on genes, loading, calcium and puberty. Oestrogen loss at the menopause raises remodelling and bone loss to ~2% per year for 5–8 years (Recker 2000). The T-score compares density with the young adult mean in SDs; −2.5 or below is osteoporosis (Kanis 1994). HRT prevents the loss while taken.
+**College:** Peak bone mass by ~30 depends on genes, loading, calcium and puberty. Oestrogen loss at the menopause raises remodelling and bone loss to ~1.5–2% per year for 5–7 years, starting 2–3 years before the last period (Recker 2000). The T-score compares density with the young adult mean in SDs; −2.5 or below is osteoporosis (Kanis 1994). HRT prevents the loss while taken.
 
-**PhD / MD:** Bone is a percentage of the young-adult mean, T = (% − 100)/12: a logistic accrual centred on puberty, a peak of 88/100/112 (±1 SD), then piecewise-linear losses with a 6-year 2%/yr postmenopausal phase deferred by HRT. The remodelling biology is on the bones page.
+**PhD / MD:** Bone is a percentage of the young-adult mean, T = (% − 100)/12: a logistic accrual centred on puberty, a peak of 88/100/112 (±1 SD), then piecewise-linear losses with a 6-year 2%/yr phase deferred by HRT. The model starts it at the last period; measured loss starts 2–3 years earlier and is slower at the hip than the spine (Recker 2000). The remodelling biology is on the bones page.
 
 **Kind:** The skeletal reserve
 
@@ -358,9 +358,9 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **Middle school:** A baby lives on milk and uses much of its food to grow. Older people often eat less, and their muscles use protein less well.
 
-**High school:** In the first months a third of a baby's food energy goes into growth. With age, appetite falls and muscles respond less to protein in a meal, which speeds muscle loss.
+**High school:** In the first month about 40% of a baby's food energy goes into growth; by the first birthday it is only about 3%. With age, appetite falls and muscles respond less to protein in a meal, which speeds muscle loss.
 
-**College:** Infant energy partition favours growth early (~35% of intake at 1 month). In older adults, reduced appetite and anabolic resistance to dietary protein contribute to sarcopenia. Not modelled.
+**College:** Infant energy partition favours growth early (~40% of requirements at 1 month, ~3% at 12). In older adults, reduced appetite and anabolic resistance to dietary protein contribute to sarcopenia. Not modelled.
 
 **PhD / MD:** Nutrition is implicit in the infancy component and the BMI-for-age curve; undernutrition, obesity and anabolic resistance are not modelled.
 
@@ -400,7 +400,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Infants have a large skin surface for their weight, so they lose heat fast. With age the dermis thins, collagen falls, sweating lessens and wounds heal more slowly; old skin also makes less vitamin D in the sun.
 
-**College:** Surface area to mass ratio is ~3× an adult's at birth. Dermal collagen falls ~1% per year in adults; vitamin D synthesis per unit of UV exposure falls with age. Not modelled.
+**College:** Surface area to mass ratio is ~2.5× an adult's at birth. Dermal collagen falls ~1% per year in adults; vitamin D synthesis per unit of UV exposure falls with age. Not modelled.
 
 **PhD / MD:** Skin ageing is not modelled; the skin page has heat balance, vitamin D and wound healing.
 
@@ -410,7 +410,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Puberty, driven by GnRH from the brain, starts at about 10 in girls and 11–12 in boys. Its timing sets when the spurt comes and when growth stops. The menopause ends the ovaries' oestrogen, which speeds bone loss.
 
-**College:** Reactivation of the GnRH pulse generator starts puberty; sex steroids drive the spurt and fusion. Precocious puberty (before 8 in girls, 9 in boys) shortens adult height unless paused with a GnRH analogue (Carel 2009). The menopause follows depletion of ovarian follicles.
+**College:** Reactivation of the GnRH pulse generator starts puberty; sex steroids drive the spurt and fusion. Precocious puberty (before 8 in girls, 9 in boys) can shorten adult height; pausing it with a GnRH analogue clearly recovers height only when it began early (before 6 in girls: Carel 2009). The menopause follows depletion of ovarian follicles.
 
 **PhD / MD:** Puberty is a timing shift of the spurt and fusion; the menopause an age that starts the fast bone loss. The reproductive page models the HPG axis and the cycle.
 
@@ -1096,7 +1096,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 - **GFR**: Glomerular filtration rate: how much blood plasma the kidneys filter each minute, about 120 mL/min in a young adult (per 1.73 m² of body surface). Below 60 for three months is chronic kidney disease; below 15 is kidney failure.
 - **sarcopenia**: The loss of muscle mass and strength with age, enough to make everyday tasks hard and falls more likely.
 - **T-score**: Bone density compared with a healthy young adult's, in standard deviations. −1 to −2.5 is osteopenia (thin bone); −2.5 or below is osteoporosis.
-- **osteoporosis**: Bone so thin (a T-score of −2.5 or below) that it breaks from a fall from standing height or less, most often the wrist, the spine and the hip.
+- **osteoporosis**: Bone so thin (a T-score of −2.5 or below) that it can break in a fall from standing height or less, most often the wrist, the spine and the hip.
 - **osteopenia**: Bone thinner than a young adult's but not yet osteoporotic: a T-score between −1 and −2.5.
 - **menopause**: The end of menstrual periods, when the ovaries run out of follicles and stop making oestrogen; at a median age of about 51 in Europe. Before 45 it is called early.
 - **HRT**: Hormone replacement therapy: oestrogen (with a progestogen if the womb is still there) taken after the menopause. It relieves symptoms and prevents bone loss while it is taken.

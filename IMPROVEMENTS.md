@@ -319,6 +319,7 @@ Open on the pages where the 2D and 3D figures differ (new models: rules in that 
 - **Labels only in 3D**, to add in 2D where there is room: the kidney's glomerulus, renal sinus and arcuate arteries; the nephron's Bowman's capsule, JG cells and peritubular capillaries; the lobule's Kupffer cell, stellate cell and bile canaliculus; the neuron's axon hillock and nodes of Ranvier.
 - **Lungs**: the 3D figure leaves out the main bronchi, bronchi, bronchioles, pleura and fissures until they are selected, to avoid crowding. Keep that, and say so in the help text.
 - **Spleen**: the lymph node and the lymphatic tree are only in 2D (choosing one leaves 3D and returns to it afterwards). Each would need a model of its own.
+- **Gut**: only the wall has a model. The gastric gland and the villus are 2D (choosing one leaves 3D, and the wall returns to it). The accessory pancreatic duct is on neither figure, and the gallbladder does not shrink as it empties.
 - **Eye**: only 3D shows the whole eye, the inferior and superior rectus muscles, and how high the visual pathway runs (Meyer's loop dips, the upper radiation arches). A picture from above can't.
 - **Spin** starts on for the heart, liver, kidneys and brain but off for the lungs: choose one default (off with reduced motion either way).
 

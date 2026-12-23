@@ -213,7 +213,7 @@ function animateTract(){
   });
   const across=(pts,q,w)=>{ const [x,y,nx,ny]=pick(pts,q.f); return [x+nx*q.v*w,y+ny*q.v*w]; };
   put(tracers.st,q=>across(tGeo.st,q,30*(1-.65*q.f)*(.55+.45*clamp(V/600))));
-  put(tracers.acid,q=>{ const [x,y,nx,ny]=pick(tGeo.outline,q.f), k=4+10*q.u; return [x+nx*k,y+ny*k]; });   // inwards; the page sends acid outwards
+  put(tracers.acid,q=>{ const [x,y,nx,ny]=pick(tGeo.outline,q.f), k=4+10*q.u; return [x+nx*k,y+ny*k]; });   // inwards, into the stomach
   for(const name of ["bile","juice"]) put(tracers[name],q=>pick(ways[q.way],q.f));
   put(tracers.si,q=>across(tGeo.si,q,3));
   put(tracers.wat,q=>across(q.v>.2?tGeo.col:tGeo.si,q,4));

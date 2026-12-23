@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Headless check of the figures drawn in 2D and in 3D (O.figureView in organs/_template.html):
-     node tests/figure-view-check.mjs [liver kidneys brain lungs heart pancreas spleen ears eyes]
+     node tests/figure-view-check.mjs [liver kidneys brain lungs heart pancreas spleen ears eyes gut]
    For each page it checks that:
      - a scenario keeps the reader's projection, layers and camera, opens the section or overlay it needs
        and closes it again, and "Reset all" restores the opening view;
@@ -39,7 +39,8 @@ const PAGES = {
   pancreas: { reveal: [], plain: "cf", cuts: {} },
   spleen: { reveal: [], plain: "sickle", cuts: { spleen: "section" } },
   ears: { reveal: [], plain: "otoscl", cuts: { ear: "middle" } },
-  eyes: { reveal: [], plain: "cataract", cuts: { eye: "whole" } }
+  eyes: { reveal: [], plain: "cataract", cuts: { eye: "whole" } },
+  gut: { reveal: [], plain: "gastroparesis", cuts: { tract: "ducts" } }
 };
 const want = process.argv.slice(2), names = Object.keys(PAGES).filter(p => !want.length || want.includes(p));
 const browser = await chromium.launch();

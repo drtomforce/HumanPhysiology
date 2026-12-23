@@ -21,14 +21,12 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 Check and show what exists before adding more.
 
-1. Finish checking the facts on three explore pages (`FACTUAL_CHECK.md` items 8s–8u: the rest of pharmacology, then lifespan and high blood pressure) before building another one. A wrong number does more harm than a missing feature.
-2. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view), and `watch` hints for focus mode ([7.2](#72-focus-mode)).
-3. The *Other leg* bug ([2.2](#22-muscles--skeleton)).
-4. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
-5. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-6. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
-7. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
-8. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+1. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view), and `watch` hints for focus mode ([7.2](#72-focus-mode)).
+2. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
+3. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
+4. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
+5. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
+6. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
 
 ## What a finished deep-dive page includes
 
@@ -115,7 +113,6 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 - The lymph and white-cell channels aren't on the vitals panel.
 
 ### 2.2 Muscles & skeleton
-- Bug: the *Other leg* ride reuses the right-leg text at the motor cortex stop.
 - A walking step (~1.2 × body weight), and short walks through the day.
 - The cerebellum doesn't correct the next step; tendon organs, the stretch reflex, push-off and the bone's slow response aren't ridden.
 - The figure never changes posture; motor sparks follow activation, not the nervous layer's pulses.
@@ -231,10 +228,10 @@ These span several organs and are best built as their own pages (`explore/<id>.h
   - Puberty's hormones as a model (GnRH, LH and FSH rising from the reproductive page's HPG axis) rather than a timing shift; GnRH-analogue treatment of precocious puberty; growth charts as centiles, with weight and BMI-for-age as their own curves; thyroid hormone, undernutrition and chronic illness as causes of poor growth.
   - In ageing: strength alongside muscle mass, and falls; arterial stiffening as a model feeding the heart page; the menopause's other effects (vasomotor, lipids); the age-related decline in drug clearance driving the pharmacology page's older patient; the body page's own age switch.
   - Simplified: growth is three fixed velocity components with an illustrative rule for pubertal timing (about 2.5 cm per year earlier), growth hormone as a multiplier and catch-up as 1.6× for two years; weight is the median BMI for age; each reserve is a closed-form curve with fixed lifestyle multipliers (activity, a susceptible smoker's 80 mL/yr, untreated hypertension tripling the GFR decline, HRT deferring a fixed 6-year fast bone loss), and the thresholds are conventional; vital signs are tabulated medians; at birth, mean pressures and flows per kilogram on a linear conductance network with the arch pressure on a fixed curve, ventricles ejecting in proportion to atrial pressure, the duct's closure and the fall in PVR (and its failure in PPHN) as rules on fixed time constants, lung disease as one pulmonary venous saturation and pulmonary atresia as zero right-ventricular output.
-  - Facts not yet checked: the page's rows are in the ledger, unchecked (`FACTUAL_CHECK.md` item 8t).
+  - Facts: the independence line for fitness in women (18 mL/kg/min, where the cited paper gives about 15; #169) and the adult height in untreated growth hormone deficiency (129 cm, shorter than published; #170) are open.
 - **Pharmacology** (`explore/pharmacology.html`), open: more drugs (a high-extraction opioid, an aminoglycoside by infusion, warfarin with its delayed effect, levothyroxine over weeks, an antibiotic against its MIC); IV infusions, sublingual and transdermal routes, and a modified-release tablet; a dose you time against the body's day (hepatic flow, GFR and gastric emptying across 24 h, the exercise and meal phases acting on the liver's flow); a dosing history with missed and doubled doses; drug–drug interactions beyond a single inducer or inhibitor (P-glycoprotein for digoxin, CYP3A4, displacement from albumin); the enterohepatic circulation and bile (shared with the liver page); active metabolites; children, pregnancy and the older patient as parameter sets; therapeutic drug monitoring as a task (a level at a time you pick, then a dose you adjust); the body's own β-blocker and the exercise page driven by this model.
   - Simplified: a 70 kg adult only; each drug is one two-compartment model with first-order absorption and a lag, the gut wall's metabolism and transporters left out; the liver is the well-stirred model with a fixed blood flow (87 L/h) changed only by a meal's rise of up to 60%, and cirrhosis one set of three multipliers (flow, enzymes, shunt); blood and plasma are one (no blood-to-plasma ratio); renal clearance is filtration alone, proportional to GFR; binding is linear in albumin with one carrier (propranolol's α₁-acid glycoprotein folded into a 0.3 albumin dependence); phenytoin is Michaelis–Menten on the unbound drug with one Vmax and Km; the effect site is one first-order compartment with an Emax curve, and the EC50s and windows are illustrative (paracetamol has no monitored range); a bolus stands for an infusion; the effect does not feed back on the clearance (propranolol's own fall in hepatic flow, digoxin's on the kidneys).
-  - Facts not yet checked: the regimen readouts and scenarios, and the three prediction questions (`FACTUAL_CHECK.md` item 8s). Open: the healthy GFR of 100 mL/min (#166) and the "Steady state after" readout (#167).
+  - Facts: the healthy GFR of 100 mL/min (#166) and the "Steady state after" readout (#167) are open.
 - **Obesity** (`explore/obesity.html`), open:
   - A habit set by food and activity in MJ a day rather than by the yearly gain, and exercise's own energy cost on the forty-year weight.
   - In the energy-balance section: a very-low-energy diet; sodium and the water outside cells in the first week's loss; protein intake and resistance exercise sparing lean tissue; glycogen, water and lean tissue in the forty-year weight.
@@ -250,7 +247,7 @@ These span several organs and are best built as their own pages (`explore/<id>.h
   - A woman (her own thresholds, the steeper rise after the menopause, pre-eclampsia), and the lifespan page's untreated hypertension kept consistent with this page's kidney model.
   - Secondary causes (primary aldosteronism, renal artery stenosis from the kidneys page, sleep apnoea) and resistant hypertension worked up; exercise, weight and alcohol as controls beside salt; the daily rhythm and night-time pressure; malignant hypertension.
   - Simplified: one usual systolic pressure per year built from a rule on the mean pressure and a pulse pressure in proportion to pulse wave velocity; drugs as about 10 mmHg each, titrated by rule; each organ follows a fixed-time-constant memory of the pressure; the event hazards are log-linear in pressure with illustrative baselines and fixed multipliers for smoking and diabetes; a man only.
-  - Facts not yet checked: the page's rows are in the ledger, unchecked (`FACTUAL_CHECK.md` item 8u).
+  - Facts: whether 120/80 is called normal or elevated (#171) and how much eGFR treatment saves in the model (#172) are open.
 
 ### 4.3 New journeys on the body
 - The drug ride's other drugs (paracetamol, phenytoin), an intravenous dose, and the pharmacology page's model driving the ride's times and the body's heart rate.

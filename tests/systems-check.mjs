@@ -23,7 +23,7 @@
    For the muscles & skeleton it plays the step journey (?ride=step:<id>) stop by stop from
    an hour outside the run (the clock must jump to the run), checks its text at four levels,
    that the foot lands and the bone bends when the ride says (the stride is pinned to it),
-   "Other leg", and that tapping a shin starts a step on that side. Then it plays both calcium
+   "Other leg" (with the motor cortex text for that side), and that tapping a shin starts a step on that side. Then it plays both calcium
    journeys (?ride=calcium:<id>) stop by stop: the ion from an hour outside lunch (the clock
    must jump to lunch) and vitamin D from the evening (the clock must jump to late morning),
    each making its own system live; it checks their text at four levels, that the rider
@@ -146,7 +146,7 @@ for (const id of ids.filter(x => x.includes(only))){
   }
 
   if (id === "circulatory"){ await platelets(page, fail); await lapses(page, fail, "drug"); await lapses(page, fail, "redcell"); }
-  if (id === "nervous"){ await lapses(page, fail, "light"); await lapses(page, fail, "sound"); }
+  if (id === "nervous"){ await thighTaps(page, fail); await lapses(page, fail, "light"); await lapses(page, fail, "sound"); }
   if (id === "immune") await infections(page, fail);
   if (id === "musculoskeletal"){ await steps(page, fail); await calciums(page, fail); }
   if (id === "integumentary"){ await skin(page, fail); await heats(page, fail); }
@@ -738,6 +738,34 @@ async function cycleRide(page, fail){
   console.log(`  ✓ ${Object.keys(C.journeys).length} cycle journey(s) at two levels, day 1 to day 1 with the clock still, the rider at the follicle, the pituitary and the womb, Replay, the male ends it, the card's button, the organ chip, tap an ovary`);
 }
 /* the step journey, stop by stop, with the stride pinned to it, "Other leg" and a tap on a thigh */
+/* at the motor cortex (High school) the panel's text is the one for the side ridden:
+   the stop's own for the body's right leg, its leftLeg text for the mirrored ride */
+async function motorSide(page, fail, what, left){
+  const r = await page.evaluate(async () => {
+    HumanPhysiology.store.set({ ridePaused: true, level: "hs" });
+    const m1 = JSON.parse(document.getElementById("body-content").textContent).impulse.stops.m1;
+    const scrub = document.querySelector(".journey.on .j-scrub input"); scrub.value = 0; scrub.dispatchEvent(new Event("input", { bubbles: true }));
+    await new Promise(f => setTimeout(f, 300));
+    return { text: document.querySelector("#panel .reading .text").textContent, right: m1.hs, left: m1.leftLeg.hs };
+  });
+  if (r.text !== (left ? r.left : r.right)) fail(`${what}, ${left ? "left" : "right"} leg: the motor cortex stop reads "${r.text}"`);
+}
+/* nerves live, during the run: a tap on either thigh's nerve follows the command to that leg.
+   Which pulse is nearest varies (motor or sensory), so it taps until the motor one is caught */
+async function thighTaps(page, fail){
+  for (const [x, left] of [[572, false], [628, true]]){
+    let hit = false;
+    for (let i = 0; i < 25 && !hit; i++){
+      await page.goto(base + "?hour=17.5&level=hs&live=nervous"); await page.waitForTimeout(600 + i * 70);
+      const at = await page.evaluate(wx => { const p = new DOMPoint(wx, 650).matrixTransform(document.querySelector("#s-blood").getScreenCTM()); return { x: p.x, y: p.y }; }, x);
+      await page.mouse.click(at.x, at.y); await page.waitForTimeout(150);
+      hit = await page.evaluate(() => HumanPhysiology.store.get().impulse === "motorLeg");
+    }
+    if (!hit) fail(`tapping the ${left ? "left" : "right"} thigh's nerve never followed the motor command`);
+    else await motorSide(page, fail, "a tap on the thigh's nerve", left);
+  }
+  console.log("  ✓ the motor command's text names the side tapped");
+}
 async function steps(page, fail){
   const C = await page.evaluate(() => CONTENT.step);
   for (const [k, st] of Object.entries(C.stops))
@@ -791,7 +819,11 @@ async function steps(page, fail){
     for (let i = 0; i < k; i++){ await page.click("#stepCard [data-j=next]"); await page.waitForTimeout(60); }
     return page.evaluate(() => ({ id: HumanPhysiology.store.get().step, x: +document.querySelector("#s-stepRide .imp-dot").getAttribute("cx") }));
   };
+  /* a fresh start, paused at the motor cortex: its text names the side, so it must change with the leg */
+  await page.goto(base + "?hour=17.5&level=hs&ride=step:run"); await page.waitForTimeout(700);
+  await motorSide(page, fail, "the step ride", false);
   await page.click("#stepCard [data-j=other]"); await page.waitForTimeout(300);
+  await motorSide(page, fail, "Other leg", true);
   const other = await inThigh();
   if (!other.id || other.x < 600) fail(`"Other leg" didn't move the ride to the other leg (${JSON.stringify(other)})`);
   await page.click("#stepCard [data-j=stop]"); await page.waitForTimeout(600);

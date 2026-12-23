@@ -6811,7 +6811,7 @@ renderAll(); drawFig(); drawGrow(); drawAge(); nbDrawFig(); nbDrawChart();
     Object.keys(st.open).forEach(k => html.classList.toggle(k, !!st.open[k]));
     html.classList.toggle("calm", st.view === "simple");
     /* the header: its links and buttons move into a More menu */
-    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], ["#agentsBtn", "For AI agents"], ["#skillBtn", "Tutor skill for AI assistants"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
+    const tuck = [["#factCheckBtn", "Fact check"], ["#videosBtn", "Videos"], ["#instagramBtn", "Instagram"], ["#agentsBtn", "For AI agents"], ["#skillBtn", "Tutor skill for AI assistants"], [".levels [data-report], .levels button.hpr-open", "Report a problem"], [".levels .xp-btn", "Export"]]
       .map(([s, l]) => [$(s), l]).filter(([n]) => n);
     tuck.forEach(([n]) => n.classList.add("gx-tucked"));
     moreBtn = document.createElement("button"); moreBtn.type = "button"; moreBtn.className = "gx-btn gx-more";

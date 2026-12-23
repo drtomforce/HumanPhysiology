@@ -1,7 +1,7 @@
 # HumanPhysiology
 A day in the life of the human body: a fun, standalone educational web app about human physiology, with a deep-dive page for each organ.
 
-**Videos:** screen recordings of the site are on [YouTube](https://www.youtube.com/@DrTomForce/playlists).
+**Videos:** screen recordings of the site are on [YouTube](https://www.youtube.com/@DrTomForce/playlists), and short Reels on [Instagram](https://www.instagram.com/drtomforce/).
 
 Open `index.html` in any modern browser. No build step and no dependencies (Google Fonts are optional).
 

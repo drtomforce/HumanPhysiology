@@ -1166,6 +1166,8 @@ html.rm *{ transition:none !important; animation:none !important; }
 .xp-status.bad, .xp-toast.bad{ color:#c2414b; }
 .xp-toast{ position:fixed; left:50%; bottom:20px; z-index:61; transform:translate(-50%, 10px); max-width:min(480px, calc(100vw - 32px)); background:var(--ink); color:var(--surface); font-family:var(--sans); font-size:13px; padding:8px 14px; border-radius:10px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
 .xp-toast.on{ opacity:1; transform:translate(-50%, 0); }
+.xp-toast.act{ pointer-events:auto; }
+.xp-act{ font:inherit; font-weight:600; color:inherit; background:none; border:1px solid currentColor; border-radius:999px; padding:4px 11px; margin-left:4px; cursor:pointer; }
 .xp-toast.bad{ background:#c2414b; color:#fff; }
 .xp-drop{ position:fixed; inset:0; z-index:62; display:none; place-items:center; background:color-mix(in srgb, var(--bg) 80%, transparent); border:3px dashed var(--accent); pointer-events:none; }
 .xp-drop.on{ display:grid; }
@@ -4324,7 +4326,9 @@ return {
    missing), an animated GIF with its own encoder, or a ZIP of PNG frames. Frames are rendered
    one by one while the page's clock is held, so files come out smooth however slow the drawing.
    Settings: a JSON file (schema humanphysiology.view) that loads back through the menu or by
-   dropping it on the page; a link; and the readouts and traces as CSV. No dependencies. */
+   dropping it on the page; a link; and the readouts and traces as CSV. No dependencies.
+   Every file carries a hidden record of where it came from (originOf): the site's version, the page, the
+   figure, the time and a link to the view. Dropping the file on any page reads it back. */
 window.Exporter = (() => {
 "use strict";
 const SCHEMA = "humanphysiology.view", VERSION = 1;
@@ -4556,6 +4560,7 @@ function composeSVG(f, o){
   out.setAttribute("viewBox", `0 0 ${w} ${H}`);
   const title = document.createElementNS(NS, "title"); title.textContent = `${f.name} · ${A.page.name}`; out.appendChild(title);
   const desc = document.createElementNS(NS, "desc"); desc.textContent = [f.desc, t.where, t.view, t.link].filter(Boolean).join(". "); out.appendChild(desc);
+  const meta = document.createElementNS(NS, "metadata"); meta.textContent = originText(originOf(f)); out.appendChild(meta);
   if (o.bg){ const r = document.createElementNS(NS, "rect"); r.setAttribute("width", w); r.setAttribute("height", H); r.setAttribute("fill", backdrop(f.node)); out.appendChild(r); }
   out.appendChild(fig);
   if (rows) out.appendChild(captionSVG(rows, w, h));
@@ -4659,6 +4664,61 @@ function concat(parts){
 }
 const utf8 = s => new TextEncoder().encode(s);
 
+/* ---------- the record in every file: which version of the site made it, from which view ----------
+   One line of ASCII JSON that starts with MARK: an iTXt chunk in a PNG, <metadata> in an SVG, a comment in
+   a GIF, a COMMENT tag in a WebM and metadata.json in a ZIP. A CSV and a video from the browser's own
+   recorder have no safe place for it, so they have the version in their name. */
+const HOME = "https://drtomforce.github.io/HumanPhysiology/", MARK = '{"app":"HumanPhysiology"';
+const build = () => cssVar("--app-version").replace(/["']/g, "") || "dev";   /* static/version.css */
+const buildTag = () => "-" + build().replace(/[^\w.]+/g, "");
+function originOf(f){
+  let link; const page = pageFile(A.page.id);
+  /* always the public address, so a copy opened from a folder doesn't put its path in the file */
+  if (page) try { const u = new URL(A.link ? A.link() : location.href, location.href); link = HOME + page + u.search + u.hash; } catch(e){}
+  return { app: "HumanPhysiology", build: build(), page: A.page.id, figure: f ? f.id : undefined, exported: new Date().toISOString(), link };
+}
+const originText = m => JSON.stringify(m).replace(/[\u007f-\uffff]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+const originFile = m => ({ name: "metadata.json", data: utf8(originText(m)) });
+async function stampPNG(blob, m){
+  const b = await bytes(blob), body = concat([utf8("iTXtHumanPhysiology"), new Uint8Array(5), utf8(originText(m))]);
+  const n = new DataView(new ArrayBuffer(4)), c = new DataView(new ArrayBuffer(4)); n.setUint32(0, body.length - 4); c.setUint32(0, crc32(body));
+  return new Blob([b.subarray(0, 33), n.buffer, body, c.buffer, b.subarray(33)], { type: "image/png" });   /* after the header, which is always 33 bytes */
+}
+function gifComment(m){
+  const t = utf8(originText(m)), out = [0x21, 0xFE];
+  for (let i = 0; i < t.length; i += 255){ const part = t.subarray(i, i + 255); out.push(part.length, ...part); }
+  return new Uint8Array([...out, 0]);
+}
+function parseOrigin(text){
+  const at = text.indexOf(MARK); if (at < 0) return null;
+  const end = text.slice(at).match(/^\{(?:[^"{}]|"(?:[^"\\]|\\.)*")*\}/); if (!end) return null;   /* a flat object */
+  try { return JSON.parse(end[0]); } catch(e){ return null; }
+}
+/* the record in an exported file, or null */
+async function readOrigin(blob){
+  if (blob.size > 3e8) return null;
+  const b = await bytes(blob), ascii = a => String.fromCharCode(...a);
+  if (ascii(b.subarray(0, 4)) === "GIF8"){   /* the comments before the first frame, put together from their blocks */
+    let i = 13 + (b[10] & 0x80 ? 3 * (2 << (b[10] & 7)) : 0);
+    while (b[i] === 0x21){
+      const note = b[i + 1] === 0xFE; let text = ""; i += 2;
+      while (b[i]){ if (note) text += ascii(b.subarray(i + 1, i + 1 + b[i])); i += b[i] + 1; }
+      i++;
+      const m = parseOrigin(text); if (m) return m;
+    }
+    return null;
+  }
+  if (/svg/i.test(blob.type) || /^\s*<(\?xml|svg)/.test(ascii(b.subarray(0, 64)))){
+    const doc = new DOMParser().parseFromString(new TextDecoder().decode(b), "image/svg+xml");
+    for (const n of doc.getElementsByTagName("metadata")){ const m = parseOrigin(n.textContent); if (m) return m; }
+    return null;
+  }
+  const mark = utf8(MARK);
+  for (let i = b.indexOf(mark[0]); i >= 0; i = b.indexOf(mark[0], i + 1))
+    if (mark.every((c, k) => b[i + k] === c)){ const m = parseOrigin(ascii(b.subarray(i, i + 8192))); if (m) return m; }
+  return null;
+}
+
 /* ZIP, stored (PNG and WebM are compressed already) */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(b){ let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -4703,7 +4763,7 @@ function vint(n){
 }
 const f64 = x => { const b = new Uint8Array(8); new DataView(b.buffer).setFloat64(0, x); return b; };
 const E = (id, ...kids) => { const body = concat(kids.flat()); return concat([uintB(id), vint(body.length), body]); };
-function muxWebM(chunks, { w, h, codec, fps }){
+function muxWebM(chunks, { w, h, codec, fps, origin }){
   const dur = chunks.length ? chunks[chunks.length - 1].t + 1000 / fps : 0;
   const head = E(0x1A45DFA3, E(0x4286, uintB(1)), E(0x42F7, uintB(1)), E(0x42F2, uintB(4)), E(0x42F3, uintB(8)), E(0x4282, utf8("webm")), E(0x4287, uintB(4)), E(0x4285, uintB(2)));
   const info = E(0x1549A966, E(0x2AD7B1, uintB(1000000)), E(0x4489, f64(dur)), E(0x4D80, utf8("HumanPhysiology")), E(0x5741, utf8("HumanPhysiology")));
@@ -4715,10 +4775,11 @@ function muxWebM(chunks, { w, h, codec, fps }){
     const rel = Math.round(c.t - cur.t), hd = new Uint8Array([0x81, (rel >> 8) & 255, rel & 255, c.key ? 0x80 : 0]);
     cur.blocks.push(E(0xA3, hd, c.data));
   }
-  const seg = E(0x18538067, info, tracks, ...clusters.map(c => E(0x1F43B675, E(0xE7, uintB(Math.round(c.t))), ...c.blocks)));
+  const tags = E(0x1254C367, E(0x7373, E(0x63C0), E(0x67C8, E(0x45A3, utf8("COMMENT")), E(0x4487, utf8(originText(origin))))));
+  const seg = E(0x18538067, info, tracks, tags, ...clusters.map(c => E(0x1F43B675, E(0xE7, uintB(Math.round(c.t))), ...c.blocks)));
   return new Blob([head, seg], { type: "video/webm" });
 }
-async function webCodecsSink(w, h, fps){
+async function webCodecsSink(w, h, fps, origin){
   if (!window.VideoEncoder || !window.VideoFrame) return null;
   const bitrate = Math.round(Math.min(16e6, Math.max(1.5e6, w * h * fps * .12)));
   for (const [codec, id] of [["vp09.00.10.08", "V_VP9"], ["vp8", "V_VP8"]]){
@@ -4739,7 +4800,7 @@ async function webCodecsSink(w, h, fps){
         enc.encode(vf, { keyFrame: i % Math.max(1, Math.round(fps * 2)) === 0 }); vf.close();
         while (enc.encodeQueueSize > 3) await sleep(4);
       },
-      async finish(){ await enc.flush(); enc.close(); if (err) throw err; chunks.sort((a, b) => a.t - b.t); return muxWebM(chunks, { w, h, codec: id, fps }); },
+      async finish(){ await enc.flush(); enc.close(); if (err) throw err; chunks.sort((a, b) => a.t - b.t); return muxWebM(chunks, { w, h, codec: id, fps, origin }); },
       abort(){ try { enc.close(); } catch(e){} }
     };
   }
@@ -4755,7 +4816,7 @@ function recorderSink(cv, fps){
   rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
   rec.start(); let t0 = performance.now();
   return {
-    ext: type.includes("mp4") ? "mp4" : "webm", label: type.includes("mp4") ? "MP4" : "WebM", realtime: true,
+    tag: buildTag(), ext: type.includes("mp4") ? "mp4" : "webm", label: type.includes("mp4") ? "MP4" : "WebM", realtime: true,
     async add(_, i){
       const wait = t0 + i * 1000 / fps - performance.now();
       if (wait > 0) await sleep(wait); else t0 -= wait;
@@ -4817,7 +4878,7 @@ function lzw(px, minCode = 8){
   if (bits > 0) out.push(cur & 255);
   return out;
 }
-function gifSink(maxW, delayCs){
+function gifSink(maxW, delayCs, origin){
   const frames = []; let W = 0, H = 0, work = null;
   return {
     ext: "gif", label: "GIF",
@@ -4839,7 +4900,7 @@ function gifSink(maxW, delayCs){
       };
       const le = n => [n & 255, (n >> 8) & 255];
       const out = [utf8("GIF89a"), new Uint8Array([...le(W), ...le(H), 0xF7, 0, 0]), new Uint8Array(pal.flat()),
-        new Uint8Array([0x21, 0xFF, 0x0B, ...utf8("NETSCAPE2.0"), 3, 1, 0, 0, 0])];
+        new Uint8Array([0x21, 0xFF, 0x0B, ...utf8("NETSCAPE2.0"), 3, 1, 0, 0, 0]), gifComment(origin)];
       const idx = new Uint8Array(W * H);
       for (let f = 0; f < frames.length; f++){
         const d = frames[f];
@@ -4856,11 +4917,11 @@ function gifSink(maxW, delayCs){
     abort(){ frames.length = 0; }
   };
 }
-function framesSink(base){
-  const files = [];
+function framesSink(base, origin){
+  const files = [originFile(origin)];
   return {
     ext: "zip", label: "PNG frames",
-    async add(cv, i){ files.push({ name: `${base}/frame-${String(i + 1).padStart(4, "0")}.png`, data: await bytes(await toBlob(cv)) }); },
+    async add(cv, i){ files.push({ name: `${base}/frame-${String(i + 1).padStart(4, "0")}.png`, data: await bytes(await stampPNG(await toBlob(cv), origin)) }); },
     async finish(){ return zip(files); },
     abort(){ files.length = 0; }
   };
@@ -4885,15 +4946,16 @@ async function recordShown(f, o, kind){
   job = { cancel: false, kind };
   showJob(0, `Recording ${f.name}…`);
   let sink = null;
+  const origin = originOf(f);
   try {
     await withClock(f, vo.scale, async () => {
       if (ride) ride.restart();
       if (clock.step) clock.step(0);
       const cap = await captionBitmap(f, vo);
       const cv = await frame(f, vo, null, cap);
-      sink = kind === "gif" ? gifSink(Math.min(800, cv.width), delay)
-        : kind === "frames" ? framesSink(fileBase(f))
-        : (await webCodecsSink(cv.width, cv.height, fps)) || recorderSink(cv, fps);
+      sink = kind === "gif" ? gifSink(Math.min(800, cv.width), delay, origin)
+        : kind === "frames" ? framesSink(fileBase(f), origin)
+        : (await webCodecsSink(cv.width, cv.height, fps, origin)) || recorderSink(cv, fps);
       if (!sink) throw new Error("This browser can't record video. Try the GIF or the PNG frames.");
       for (let i = 0; i < total; i++){
         if (job.cancel) throw new Cancelled();
@@ -4907,7 +4969,7 @@ async function recordShown(f, o, kind){
     });
     showJob(gif ? .7 : .96, gif ? "Encoding the GIF…" : "Finishing the file…");
     const blob = await sink.finish(p => showJob(.7 + .3 * p, "Encoding the GIF…"));
-    save(blob, `${fileBase(f)}.${sink.ext}`);
+    save(blob, `${fileBase(f)}${sink.tag || ""}.${sink.ext}`);
   } catch(e){
     if (sink && sink.abort) sink.abort();
     status(e instanceof Cancelled ? "Recording cancelled." : (e && e.message) || "The recording failed.", !(e instanceof Cancelled));
@@ -4923,18 +4985,19 @@ async function stillShown(f, o, type){
     save(new Blob([c.svg], { type: "image/svg+xml" }), `${fileBase(f)}.svg`);
     return;
   }
-  const blob = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
+  const blob = await withClock(f, o.scale, async () => stampPNG(await toBlob(await frame(f, o, null, await captionBitmap(f, o))), originOf(f)));
   save(blob, `${fileBase(f)}${o.scale > 1 ? "@" + o.scale + "x" : ""}.png`);
 }
 function settings(){
-  return { schema: SCHEMA, version: VERSION, page: A.page.id, title: A.page.name, saved: new Date().toISOString(),
+  return { schema: SCHEMA, version: VERSION, build: build(), page: A.page.id, title: A.page.name, saved: new Date().toISOString(),
     link: A.link ? A.link() : location.href, state: A.getState ? A.getState() : {} };
 }
 /* the page a settings file belongs to, from the site's own list of pages (#guide-paths): null if it has no such page */
-function pageHref(id){
-  if (id === "body") return (A.base || "") + "index.html";
+function pageHref(id){ const file = pageFile(id); return file && (A.base || "") + file; }
+function pageFile(id){
+  if (id === "body") return "index.html";
   let pages = {}; try { pages = JSON.parse(document.getElementById("guide-paths").textContent).pages || {}; } catch(e){}
-  return Object.hasOwn(pages, id) ? (A.base || "") + pages[id] : null;
+  return Object.hasOwn(pages, id) ? pages[id] : null;
 }
 async function applySettings(obj){
   if (!obj || obj.schema !== SCHEMA || typeof obj.state !== "object") throw new Error("That isn't a HumanPhysiology settings file.");
@@ -4950,9 +5013,27 @@ async function applySettings(obj){
   await A.setState(obj.state);
   status(obj.version > VERSION ? "Loaded. The file is from a newer version, so some settings may be missing." : `Loaded the view saved ${obj.saved ? new Date(obj.saved).toLocaleString() : ""}.`.replace(" .", "."));
 }
+const isSettings = f => /json$/i.test(f.type) || /\.json$/i.test(f.name);
 async function readFile(file){
-  try { await applySettings(JSON.parse(await file.text())); }
+  try {
+    if (!isSettings(file)) return showOrigin(await readOrigin(file));
+    const obj = JSON.parse(await file.text());
+    if (obj && obj.app === "HumanPhysiology") return showOrigin(obj);   /* metadata.json from a ZIP */
+    await applySettings(obj);
+  }
   catch(e){ status(e instanceof SyntaxError ? "That file isn't valid JSON." : e.message, true); }
+}
+/* what a dropped picture, GIF, video or ZIP says about itself, with a button that opens its view. The file could
+   come from anyone, so only its page id and the link's query are used, never the address itself */
+function showOrigin(m){
+  if (!m) throw new Error("There is no HumanPhysiology record in that file. Screenshots, and many apps that resize or convert pictures, remove it.");
+  const when = new Date(m.exported), href = pageHref(m.page);
+  let to = null; if (href) try { const u = new URL(m.link); to = href + u.search + u.hash; } catch(e){}
+  const msg = `Made with version ${String(m.build || "unknown").slice(0, 40)}${isNaN(when) ? "" : `, exported ${when.toLocaleString()}`}.`;
+  status(msg, false, to && { label: "Open this view", run(){
+    const url = new URL(to, location.href).href;
+    if (url === location.href) location.reload(); else location.href = url;
+  } });
 }
 async function copyLink(){
   const url = A.link ? A.link() : location.href;
@@ -4963,11 +5044,11 @@ function exportData(){
   const tables = (A.data ? A.data() : []).filter(t => t && t.rows && t.rows.length);
   if (!tables.length){ status("There are no readings to export here.", true); return; }
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  if (tables.length === 1){ save(new Blob([csv(tables[0])], { type: "text/csv" }), `${fileBase()}-${slug(tables[0].name)}.csv`); return; }
-  save(zip(tables.map(t => ({ name: `${slug(t.name)}.csv`, data: utf8(csv(t)) }))), `${fileBase()}-data.zip`);
+  if (tables.length === 1){ save(new Blob([csv(tables[0])], { type: "text/csv" }), `${fileBase()}-${slug(tables[0].name)}${buildTag()}.csv`); return; }
+  save(zip([originFile(originOf()), ...tables.map(t => ({ name: `${slug(t.name)}.csv`, data: utf8(csv(t)) }))]), `${fileBase()}-data.zip`);
 }
 async function exportAll(o){
-  const list = offered().filter(canShow), files = [];
+  const list = offered().filter(canShow), files = [originFile(originOf())];
   job = { cancel: false };
   try {
     for (let i = 0; i < list.length; i++){
@@ -4977,7 +5058,7 @@ async function exportAll(o){
       await onStage(f, async () => {
         const name = f.id + viewSlug(f);
         if (!f.canvas) files.push({ name: `${name}.svg`, data: utf8(composeSVG(f, { ...o, scale: 1 }).svg) });
-        const png = await withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))));
+        const png = await withClock(f, o.scale, async () => stampPNG(await toBlob(await frame(f, o, null, await captionBitmap(f, o))), originOf(f)));
         files.push({ name: `${name}.png`, data: await bytes(png) });
       });
       await sleep(0);
@@ -5034,12 +5115,12 @@ function renderMenu(){
     <div class="xp-job" data-xp-job hidden><div class="xp-bar"><i></i></div><span data-xp-jobtext></span><button type="button" class="xp-b" data-xp="cancel">Cancel</button></div>
     <section class="xp-sec" aria-labelledby="xpPage"><h3 id="xpPage">This view</h3>
       <div class="xp-acts">
-        <button type="button" class="xp-b" data-xp="save">Save settings</button><button type="button" class="xp-b" data-xp="load">Load settings…</button>
+        <button type="button" class="xp-b" data-xp="save">Save settings</button><button type="button" class="xp-b" data-xp="load">Open a file…</button>
         <button type="button" class="xp-b" data-xp="link">Copy link</button><button type="button" class="xp-b" data-xp="csv">Data (CSV)</button>
         ${figList.length > 1 ? `<button type="button" class="xp-b" data-xp="all">All figures (ZIP)</button>` : ""}
       </div>
-      <p class="xp-note">A settings file brings back this exact view: level, time, systems, your changes and every control. Load one here, or drop it anywhere on the page.${window.Units && window.Units.us ? " The CSV data are in SI units, whatever the page shows." : ""}</p>
-      <input type="file" accept="application/json,.json" data-xp-file hidden>
+      <p class="xp-note">A settings file brings back this exact view: level, time, systems, your changes and every control. Open one here, or drop it anywhere on the page. An exported picture, GIF, video or ZIP opened the same way shows which version made it and links to its view.${window.Units && window.Units.us ? " The CSV data are in SI units, whatever the page shows." : ""}</p>
+      <input type="file" accept=".json,.png,.svg,.gif,.webm,.zip" data-xp-file hidden>
     </section>
     <p class="xp-status" data-xp-status role="status" aria-live="polite"></p>`;
   syncNote();
@@ -5052,17 +5133,23 @@ function syncNote(){
   const { w, h } = figSize(f);
   n.textContent = f.canvas ? `Drawn on a canvas: PNG only, ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.` : `Vector figure: SVG keeps it sharp at any size. PNG ${Math.round(w * opt.scale)} × ${Math.round(h * opt.scale)} px.`;
 }
-function status(msg, bad){
+/* act: {label, run} adds a button after the message */
+function status(msg, bad, act){
   const n = menu && $("[data-xp-status]", menu);
-  if (n && !menu.hidden){ n.textContent = msg; n.classList.toggle("bad", !!bad); return; }
-  toast(msg, bad);
+  if (n && !menu.hidden){ n.textContent = msg; n.classList.toggle("bad", !!bad); actButton(n, act); return; }
+  toast(msg, bad, act);
+}
+function actButton(n, act){
+  if (!act) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "xp-act"; b.textContent = act.label;
+  b.addEventListener("click", act.run); n.append(" ", b);
 }
 let toastT = 0;
-function toast(msg, bad){
+function toast(msg, bad, act){
   let t = $(".xp-toast");
   if (!t){ t = document.createElement("div"); t.className = "xp-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-  t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.add("on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 4000);
+  t.textContent = msg; t.classList.toggle("bad", !!bad); t.classList.toggle("act", !!act); actButton(t, act); t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on", "act"), act ? 20000 : bad ? 7000 : 4000);
 }
 function showJob(p, text){
   const box = menu && $("[data-xp-job]", menu); if (!box) return;
@@ -5133,18 +5220,18 @@ function buildMenu(){
       else if (act === "all") await exportAll(o);
     } catch(err){ status((err && err.message) || "The export failed.", true); }
   });
-  /* drop a settings file anywhere on the page */
+  /* drop a settings file, or anything exported, anywhere on the page */
   let depth = 0;
   const hasFile = e => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
-  const veil = document.createElement("div"); veil.className = "xp-drop"; veil.innerHTML = "<p>Drop a settings file to load that view</p>"; document.body.appendChild(veil);
+  const veil = document.createElement("div"); veil.className = "xp-drop"; veil.innerHTML = "<p>Drop a settings file, or anything exported from this site</p>"; document.body.appendChild(veil);
   addEventListener("dragenter", e => { if (!hasFile(e)) return; depth++; veil.classList.add("on"); });
   addEventListener("dragleave", e => { if (!hasFile(e)) return; if (--depth <= 0){ depth = 0; veil.classList.remove("on"); } });
   addEventListener("dragover", e => { if (hasFile(e)) e.preventDefault(); });
   addEventListener("drop", e => {
     if (!hasFile(e)) return;
     e.preventDefault(); depth = 0; veil.classList.remove("on");
-    const file = [...e.dataTransfer.files].find(f => /json$/i.test(f.type) || /\.json$/i.test(f.name));
-    if (file) readFile(file); else toast("Only settings files (.json) can be dropped here.", true);
+    const file = [...e.dataTransfer.files].find(isSettings) || e.dataTransfer.files[0];
+    if (file) readFile(file);
   });
 }
 
@@ -5161,7 +5248,7 @@ return {
   mount, open, close, figures, offered, viewText, settings, applySettings, SCHEMA, VERSION,
   /* for tests and for pages that want a file without the menu */
   svg: (id, o = {}) => { const f = figures().find(x => x.id === id); return f && !f.canvas ? composeSVG(f, { caption: true, bg: true, ...o, scale: 1 }).svg : null; },
-  png: async (id, o = {}) => { const f = offered().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return onStage(f, () => withClock(f, o.scale, async () => toBlob(await frame(f, o, null, await captionBitmap(f, o))))); },
+  png: async (id, o = {}) => { const f = offered().find(x => x.id === id); if (!f) return null; o = { scale: 1, bg: true, caption: true, ...o }; return onStage(f, () => withClock(f, o.scale, async () => stampPNG(await toBlob(await frame(f, o, null, await captionBitmap(f, o))), originOf(f)))); },
   record: async (id, kind, o = {}) => {
     const f = offered().find(x => x.id === id); if (!f) return null;
     let blob = null;
@@ -5172,7 +5259,7 @@ return {
   },
   data: () => (A.data ? A.data() : []).map(t => ({ ...t, csv: csv(t) })),
   files: async (o = {}) => { let out = null; saveHook = (b, name) => { out = { name, blob: b }; }; try { await exportAll({ scale: 1, bg: true, caption: true, ...o }); } finally { saveHook = null; } return out; },
-  zip, csv
+  zip, csv, readOrigin
 };
 })();
 /* ===== EXPORT ENGINE JS · END ===== */

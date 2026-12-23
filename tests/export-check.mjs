@@ -6,6 +6,8 @@
      - the page loads without errors, and the menu offers every figure with a data-export-name that it shows;
      - every figure exports as a valid SVG (vector figures) and a non-blank PNG, and records as a WebM that
        plays; the first one also as a GIF and a ZIP of PNG frames;
+     - each kind of file (PNG, SVG, WebM, GIF, ZIP) carries the record of the site version, page, figure and
+       link that made it, and reads back;
      - a settings file round-trips (with a scenario applied on the organ pages);
      - the CSV tables have rows, as wide as their headers, with no missing numbers, and are the same in SI
        and in US units (files stay in SI);
@@ -13,7 +15,8 @@
    On the body it also exports every body system, close-up and journey (each opened from a settings file),
    records one journey whole, and checks that the copied link keeps the journey. On the lungs it does the
    figures in 2D as well as 3D, and checks that a settings file keeps the choice. A settings file from an
-   explore page, loaded on an organ page, must open its own page, and one from an unknown page must be refused.
+   explore page, loaded on an organ page, must open its own page, and one from an unknown page must be refused. A picture dropped on another page must
+   show its version and open its view, never an address of the file's own choosing.
    Pages run three at a time (-j <n> for another number). It serves the repository on a local port itself.
    Needs the playwright package (preinstalled in the cloud sessions). */
 import { createServer } from "node:http";
@@ -32,9 +35,12 @@ const args = process.argv.slice(2), jAt = args.indexOf("-j"), JOBS = jAt < 0 ? 3
 const only = args[0] || "";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 
+const BUILD = "v2026.12.23.0840";
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
-  try { const body = await readFile(join(root, path || "index.html")); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
+  try { let body = await readFile(join(root, path || "index.html"));
+    if (path === "static/version.css") body = body.toString().replace("---\n---\n", "").replace(/v\{\{[^}]*\}\}/, BUILD);   /* as GitHub Pages fills it in */
+    res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }); res.end(body); }
   catch(e){ res.writeHead(404); res.end("not found"); }
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
@@ -172,6 +178,19 @@ async function run(path, say, fail){
   if (anim.gif !== "474946383961" || !anim.gifOk) fail(page, `GIF: ${JSON.stringify(anim)}`); else say(`  ✓ ${anim.id}: GIF ${anim.gifKB} KB, decodes`);
   if (anim.zip !== "504b0304") fail(page, `PNG frames: ${JSON.stringify(anim)}`); else say(`  ✓ ${anim.id}: PNG frames ZIP`);
 
+  /* the hidden record in each kind of file */
+  const origins = await page.evaluate(async () => {
+    const f = Exporter.figures().find(x => x.node.getClientRects().length), v = Exporter.figures().find(x => !x.canvas && x.node.getClientRects().length), out = {};
+    out.png = await Exporter.readOrigin(await Exporter.png(f.id));
+    if (v) out.svg = await Exporter.readOrigin(new Blob([Exporter.svg(v.id)], { type: "image/svg+xml" }));
+    for (const kind of ["video", "gif", "frames"]) out[kind] = await Exporter.readOrigin(await Exporter.record(f.id, kind, { length: { seconds: .2 }, fps: 10 }));
+    return { out, want: { png: f.id, svg: v && v.id, video: f.id, gif: f.id, frames: f.id }, settings: Exporter.settings().build, id: Exporter.settings().page };
+  });
+  const publicPage = "https://drtomforce.github.io/HumanPhysiology/" + path;
+  const badOrigin = Object.entries(origins.out).filter(([k, m]) => !m || m.build !== BUILD || m.page !== origins.id || m.figure !== origins.want[k] || !(m.link || "").startsWith(publicPage) || isNaN(new Date(m.exported)));
+  if (badOrigin.length || origins.settings !== BUILD) fail(page, `the record in files: ${JSON.stringify(badOrigin)}, settings build ${origins.settings}`);
+  else say(`  ✓ ${Object.keys(origins.out).join(", ")} and settings carry the version`);
+
   /* GIF colours (issue #10): the 256-colour palette must keep small regions' colours, here the
      blue right heart of the body page's heart close-up, instead of averaging them into purple */
   if (path === "index.html"){
@@ -306,9 +325,39 @@ async function crossPage(){
   await page.context().close(); console.log(lines.join("\n"));
 }
 
+/* a picture dropped on another page: the version, and a button to its view */
+async function droppedPicture(){
+  const lines = ["an exported picture dropped on another page"], bad = m => { failed++; lines.push(`  ✗ ${m}`); };
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  const drop = (bytes, name, type) => page.evaluate(([b, name, type]) => {
+    const dt = new DataTransfer(); dt.items.add(new File([new Uint8Array(b)], name, { type }));
+    document.querySelector(".xp-toast")?.remove();
+    dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+  }, [bytes, name, type]);
+  const toast = async () => { await page.waitForSelector(".xp-toast.on"); return page.textContent(".xp-toast"); };
+  await page.goto(base + "explore/altitude.html?level=college"); await page.waitForFunction(() => window.Exporter); await page.waitForTimeout(500);
+  const made = await page.evaluate(async () => { const f = Exporter.figures().find(x => x.node.getClientRects().length); return [...new Uint8Array(await (await Exporter.png(f.id)).arrayBuffer())]; });
+  await page.goto(base + "organs/heart.html"); await page.waitForFunction(() => window.Exporter);
+  await drop([1, 2, 3], "other.png", "image/png");
+  if (!/no HumanPhysiology record/.test(await toast())) bad("a picture without a record isn't refused");
+  await drop([...new TextEncoder().encode('{"app":"HumanPhysiology","build":"<img src=x>","page":"lungs","link":"https://example.com/evil?level=ms"}')], "x.png", "image/png");
+  await toast();
+  if (await page.$(".xp-toast img")) bad("a record's text is treated as HTML");
+  await Promise.all([page.waitForNavigation(), page.click(".xp-toast button")]);
+  if (page.url() !== base + "organs/lungs.html?level=ms") bad(`a foreign link opened ${page.url()}`);
+  await page.waitForFunction(() => window.Exporter);
+  await drop(made, "x.png", "image/png");
+  const text = await toast(); if (!text.includes(BUILD)) bad(`the message is "${text}"`);
+  await Promise.all([page.waitForNavigation(), page.click(".xp-toast button")]);
+  if (!page.url().startsWith(base + "explore/altitude.html?") || !page.url().includes("level=college")) bad(`opened ${page.url()}`);
+  if (lines.length === 1) lines.push("  ✓ shows the version and opens its view; a foreign address or HTML in the record does nothing");
+  await page.context().close(); console.log(lines.join("\n"));
+}
+
 const queue = [...pages];
 await Promise.all(Array.from({ length: JOBS }, async () => { while (queue.length) await check(queue.shift()); }));
 if (!only) await crossPage();
+if (!only || only === "dropped") await droppedPicture();
 await browser.close();
 server.close();
 console.log(failed ? `\n${failed} problem(s)` : "\nAll exports work.");

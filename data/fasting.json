@@ -129,7 +129,7 @@
      "ms": "Pick who is fasting and for how long, then watch the days go by. On the first day the liver's sugar store does the work. By the second day it is empty, and the body makes new sugar from other building blocks, some of them taken from muscle. Over the next days the liver turns fat into ketones, the brain learns to burn them, and the muscles are spared.",
      "hs": "Set how many days without food, who is fasting, what they ate before, how much they walk and whether they get any glucose at all. Three things happen on three time scales: glycogen carries the first day, gluconeogenesis takes over on the second, and ketosis builds over the week. Watch the nitrogen in the urine: it shows how much protein is being burned, and it falls as the ketones rise.",
      "college": "The model runs in six-minute steps from the evening meal. A simple pancreas sets insulin from glucose (with a gut term after meals); the liver keeps glucose near its set point from gluconeogenic substrate first and glycogen for the rest; protein is broken down as insulin falls and as glucose falls below about 4.8 mmol/L; and hepatic ketogenesis adapts over days as insulin falls and glycogen empties, while muscle slowly stops taking up ketones, leaving more for the brain.",
-     "phd": "Fuel is accounted for in energy: total expenditure is resting expenditure plus walking plus the thermic effect of food, carbohydrate and protein oxidation are computed from the fluxes, and fat oxidation is the remainder, from which the respiratory quotient follows. Ketone production follows fatty-acid supply and a slowly adapting hepatic ketogenic capacity; clearance is by muscle (falling over days), brain (rising with the blood level) and urine."
+     "phd": "Fuel is accounted for in energy: total expenditure is resting expenditure plus walking plus the thermic effect of food, carbohydrate and protein oxidation are computed from the fluxes, and fat oxidation is the remainder, from which the respiratory quotient follows. Ketone production follows fatty-acid supply and a slowly adapting hepatic ketogenic capacity; clearance is by muscle (falling over days), brain (rising with the blood level) and urine. Key sources: Owen 1967, 1969; Rothman 1991; Landau 1996; Balasse & Féry 1989; Cahill 2006."
     }
    },
    "compare": {
@@ -139,8 +139,8 @@
     "intro": {
      "ms": "The same three days without food, for four different people. A small child runs out of stored sugar much sooner than an adult, because the brain is big and the liver small. A woman late in pregnancy is feeding a baby too, so her ketones rise faster. And a little sugar each day, like a hospital drip, changes almost everything.",
      "hs": "Three days without food for an adult, a five-year-old, a woman in late pregnancy and an adult given 100 g of glucose a day. The child's glucose falls lowest and the ketones rise first; the pregnant woman shows accelerated starvation; the glucose drip keeps ketones low and spares protein.",
-     "college": "Fasting tolerance depends on the ratio of brain glucose demand to glycogen and gluconeogenic reserve. A five-year-old has a brain nearly the size of an adult's on a fifth of the body mass, so glycogen is exhausted within a day and ketosis follows sooner. In late pregnancy the fetus takes about 30 g of glucose a day and placental hormones raise insulin resistance and lipolysis. A glucose infusion of 100 g a day raises insulin enough to suppress ketogenesis and cut protein loss by half or more.",
-     "phd": "The four runs share the walking and diet settings above. The child is a 20 kg five-year-old with brain glucose use of about 90 g/day and a liver glycogen store of about 45 g; the pregnancy is in the third trimester, with fetal glucose uptake of 1.4 g/h, peripheral insulin sensitivity at 60% and a lipolytic gain of 1.5; the drip delivers 100 g of glucose a day as a steady infusion."
+     "college": "Fasting tolerance depends on the ratio of brain glucose demand to glycogen and gluconeogenic reserve. A five-year-old has a brain nearly the size of an adult's on less than a third of the body mass, so glycogen is exhausted within a day and ketosis follows sooner. In late pregnancy the fetus takes about 30 g of glucose a day and placental hormones raise insulin resistance and lipolysis. A glucose infusion of 100 g a day raises insulin enough to suppress ketogenesis and cut protein loss by half or more.",
+     "phd": "The four runs share the walking and diet settings above. The child is a 20 kg five-year-old with brain glucose use of about 90 g/day and a liver glycogen store of about 45 g; the pregnancy is in the third trimester, with fetal glucose uptake of 1.4 g/h, peripheral insulin sensitivity at 60% and a lipolytic gain of 1.5; the drip delivers 100 g of glucose a day as a steady infusion. Key sources: Haymond 1982 and Bier 1977 (children); Metzger 1982 (pregnancy); Gamble 1947 (glucose and protein); Cahill 2006."
     }
    },
    "systems": {
@@ -214,7 +214,7 @@
     "ms": "The liver keeps about a day's worth of sugar for the brain, stored as glycogen. When that runs out it makes new sugar from leftovers: lactate from the red cells, glycerol from fat and amino acids from muscle. It also turns fat into ketones, a fuel the brain can use instead of sugar.",
     "hs": "The liver holds about 100 g of glycogen in an adult, enough for roughly a day. Gluconeogenesis supplies a growing share of its glucose output from the first night, and essentially all of it once the glycogen is gone. From the second day it also makes ketone bodies from fatty acids.",
     "college": "Hepatic glycogen (70–110 g) supplies about half of glucose output overnight and is largely gone within 24–36 hours. Gluconeogenesis from lactate, alanine, glutamine and glycerol then carries the load. Falling insulin lowers malonyl-CoA, opening CPT1 so that fatty acids enter mitochondria for oxidation and ketogenesis.",
-    "phd": "Rothman and colleagues measured liver glycogen by ¹³C-NMR during a 64-hour fast: net glycogenolysis supplied about a third of glucose output in the first 22 hours and fell to almost nothing by the third day (Rothman 1991). Ketogenic capacity rises over days as HMG-CoA synthase is induced; this page lumps it into one capacity with a time constant of 80 hours."
+    "phd": "Rothman and colleagues measured liver glycogen by ¹³C-NMR during a 68-hour fast: net glycogenolysis supplied about a third of glucose output in the first 22 hours and fell to almost nothing by the third day (Rothman 1991). Ketogenic capacity rises over days as HMG-CoA synthase is induced; this page lumps it into one capacity with a time constant of 80 hours."
    },
    "brain": {
     "name": "The brain",
@@ -268,7 +268,7 @@
     "ms": "Fat is the body's big store: an average adult carries enough for a month or more. When insulin falls, fat cells release their fat into the blood for the muscles and the liver to burn.",
     "hs": "An adult with 15 kg of fat holds over 100,000 kcal, against about 2000 kcal in glycogen. Falling insulin releases fatty acids and glycerol from fat. Fatty acids are burned by muscle and turned into ketones by the liver; glycerol is made into glucose.",
     "college": "Lipolysis by adipose triglyceride lipase and hormone-sensitive lipase is exquisitely sensitive to insulin. Plasma fatty acids rise from about 0.5 mmol/L overnight to over 1 mmol/L by the third day. Each 100 g of triglyceride oxidised releases about 10 g of glycerol, a gluconeogenic substrate; the fatty acids themselves cannot become glucose.",
-    "phd": "Fat oxidation is the remainder of energy expenditure after carbohydrate and protein oxidation, glycerol release is 20% of it by weight (allowing for re-esterification), and plasma fatty acids follow the fasting signal. Even-chain fatty acids yield acetyl-CoA, which cannot give net glucose: the brain's glucose must come from glycerol, lactate and protein."
+    "phd": "Fat oxidation is the remainder of energy expenditure after carbohydrate and protein oxidation, glycerol release is 20% of it by weight (allowing for re-esterification), and plasma fatty acids follow the fasting signal, peaking near 0.9 mmol/L on day two, a little below the 1 mmol/L or more measured by day three. Even-chain fatty acids yield acetyl-CoA, which cannot give net glucose: the brain's glucose must come from glycerol, lactate and protein."
    },
    "redcells": {
     "name": "The red cells",
@@ -286,8 +286,8 @@
     },
     "ms": "Red cells have no power stations inside them, so they can only half-burn sugar. They send the leftover, lactate, back to the liver, which turns it back into sugar. It is a loop: nothing is lost.",
     "hs": "Red cells have no mitochondria and rely on glycolysis, turning glucose into lactate. The liver turns the lactate back into glucose: the Cori cycle. This uses energy but no carbon, so it costs the body's protein nothing.",
-    "college": "Red cells, the renal medulla and parts of the retina are obligate glycolytic tissues. The Cori cycle recycles their lactate to glucose in the liver at the cost of 6 ATP per glucose, so this glucose use, about 40 g a day, is not a net drain on gluconeogenic precursors.",
-    "phd": "The model recycles 95% of obligate glycolysis back to glucose through the Cori cycle (and the glucose–alanine cycle, lumped here), so only the brain's oxidation, plus a little elsewhere, needs new carbon."
+    "college": "Red cells, the renal medulla and parts of the retina are obligate glycolytic tissues. The Cori cycle recycles their lactate to glucose in the liver at the cost of 6 ATP per glucose, so this glucose use, about 40 g a day in the red cells alone, is not a net drain on gluconeogenic precursors.",
+    "phd": "This node stands for all the obligate glycolytic tissues, 3.2 g of glucose an hour in an adult (77 g a day), about half of it in the red cells. The model recycles 95% of obligate glycolysis back to glucose through the Cori cycle (and the glucose–alanine cycle, lumped here), so only the brain's oxidation, plus a little elsewhere, needs new carbon."
    },
    "kidneys": {
     "name": "The kidneys",
@@ -306,8 +306,8 @@
     },
     "ms": "The kidneys make some new sugar too, more and more as a fast goes on. They also lose a few ketones into the urine, which is why a urine test strip can show a fast.",
     "hs": "The kidneys make about a fifth of the body's new glucose after an overnight fast and more as fasting goes on, mainly from glutamine. They also excrete ammonium made from that glutamine, which helps buffer the acid of ketosis, and some ketones spill into the urine.",
-    "college": "Renal gluconeogenesis from glutamine, lactate and glycerol supplies about 20% of glucose release after an overnight fast and up to about 40% after weeks of fasting (Gerich 2001; Owen 1969). Glutamine's nitrogen leaves as ammonium, buffering the ketoacid load.",
-    "phd": "The renal share of gluconeogenesis is a rule in this model (20% rising to 40% with the fasting signal); it does not change the total, only where it is drawn. Urinary ketone loss is linear in the blood level. Fasting natriuresis and the water lost with glycogen are not modelled as such: weight lost counts glycogen and protein with three times their weight of water."
+    "college": "Renal gluconeogenesis from glutamine, lactate and glycerol supplies about 20% of glucose release after an overnight fast (Gerich 2001) and about half after five to six weeks of fasting (Owen 1969). Glutamine's nitrogen leaves as ammonium, buffering the ketoacid load.",
+    "phd": "The renal share of gluconeogenesis is a rule in this model (20% rising to at most 40% with the fasting signal, short of the half measured after five to six weeks); it does not change the total, only where it is drawn. Urinary ketone loss is linear in the blood level. Fasting natriuresis and the water lost with glycogen are not modelled as such: weight lost counts glycogen and protein with three times their weight of water."
    }
   },
   "lens": {
@@ -434,7 +434,7 @@
       },
       "reconcile": {
        "ms": "Yes. Fat supplies most of his energy, about four-fifths of it. Muscles burn the fat directly, and the liver turns some of it into ketones, which by now give his brain about half of its fuel.",
-       "college": "Correct. Fat oxidation supplies about four-fifths of energy expenditure (the respiratory quotient is near 0.74), partly as fatty acids oxidised in muscle and partly as ketone bodies, which now meet about half of the brain's needs."
+       "college": "Correct. Fat oxidation supplies about four-fifths of energy expenditure (the respiratory quotient is near 0.73), partly as fatty acids oxidised in muscle and partly as ketone bodies, which now meet about half of the brain's needs."
       }
      },
      {
@@ -456,7 +456,7 @@
       },
       "reconcile": {
        "ms": "His body does slow down a little, but only by a few per cent. He still burns nearly as much energy as before, and most of it is fat.",
-       "college": "Resting expenditure falls by only a few per cent in a week (lower T3 and sympathetic tone; this model leaves it unchanged). Nearly all the usual energy is still spent, mostly from fat."
+       "college": "Resting expenditure rises a little in the first three days (Zauner 2000), then falls by only a few per cent as T3 drops; this model leaves it unchanged. Nearly all the usual energy is still spent, mostly from fat."
       }
      }
     ],
@@ -519,8 +519,8 @@
        "college": "High brain glucose demand per kilogram, against a small glycogen store and little muscle protein"
       },
       "reconcile": {
-       "ms": "Yes. His brain needs almost as much sugar as an adult's, but his liver holds less than half the store and he has much less muscle to make new sugar from. The store runs out overnight, his sugar falls, and his body makes ketones fast.",
-       "college": "Correct. Glucose production per kilogram in young children is two to three times the adult rate, because the brain takes most of it. Glycogen is exhausted within the first day and gluconeogenic precursors from a small muscle mass cannot keep up, so glucose falls towards 3 mmol/L and ketogenesis rises steeply."
+       "ms": "Yes. His brain needs almost as much sugar as an adult's, but his liver holds less than half the store and he has much less muscle to make new sugar from. The store runs out in less than a day, his sugar falls, and his body makes ketones fast.",
+       "college": "Correct. Glucose production per kilogram in young children is about three times the adult rate (Bier 1977), because the brain takes most of it. Glycogen is exhausted within the first day and gluconeogenic precursors from a small muscle mass cannot keep up, so glucose falls towards 3 mmol/L and ketogenesis rises steeply."
       }
      },
      {
@@ -621,7 +621,7 @@
      "ket3": "same",
      "glc3": "down"
     },
-    "deeper": "Gamble's wartime studies of life-raft rations showed that 100 g of glucose a day halves the nitrogen lost in starvation and abolishes ketosis, and this protein-sparing effect is why maintenance fluids contain glucose. The readouts compare him with eating normally: nitrogen and glucose are a little lower, and ketones as low as when eating. On water alone, set in the 'Three days without food' scenario, ketones would be near 3 mmol/L and nitrogen loss two to three times as high. A drip like this is not nutrition: after five days with little or nothing to eat, NICE guidance counts a person at risk of refeeding syndrome.",
+    "deeper": "Gamble's wartime studies of life-raft rations showed that 100 g of glucose a day halves the nitrogen lost in starvation and abolishes ketosis, and this protein-sparing effect is why maintenance fluids contain glucose. The readouts compare him with eating normally: nitrogen loss is about a third as high, glucose a little lower, and ketones as low as when eating. On water alone, set in the 'Three days without food' scenario, ketones would be near 3 mmol/L and nitrogen loss about three times as high. A drip like this is not nutrition: after five days with little or nothing to eat, NICE guidance counts a person at risk of refeeding syndrome.",
     "sources": [
      "cahill2006",
      "boron3",
@@ -693,7 +693,7 @@
      },
      "ms": "No breakfast, no lunch, and dinner at the usual time the next day: a 24-hour fast. Most of it is carried by the liver's sugar store, and by the evening ketones are only just starting to rise.",
      "hs": "A 24-hour fast from dinner to dinner. Liver glycogen does most of the work; glucose falls a little and ketones are only starting to rise when the next meal comes.",
-     "college": "A 24-hour fast: glycogenolysis and gluconeogenesis share the load, hepatic glycogen falls to a small fraction, glucose drifts to about 4.3 mmol/L and ketones stay below 0.5 mmol/L.",
+     "college": "A 24-hour fast: glycogenolysis and gluconeogenesis share the load, hepatic glycogen falls to about a quarter, glucose drifts to about 4.6 mmol/L and ketones stay below 0.5 mmol/L.",
      "phd": "A 24-hour fast ends just as glycogen depletion would start the ketogenic adaptation in earnest."
     },
     {
@@ -714,8 +714,8 @@
      ],
      "ms": "Three days on water alone. The liver's sugar store is gone early on the second day, and from then on the body makes new sugar and burns fat and ketones.",
      "hs": "A 72-hour fast. Glycogen is gone on day 2, gluconeogenesis carries glucose output, and ketones climb to 2–3 mmol/L by the third evening.",
-     "college": "72 hours of fasting: glucose about 3.8 mmol/L, insulin low, fatty acids over 0.8 mmol/L, ketones 2–3 mmol/L, urinary nitrogen near its peak.",
-     "phd": "The 72-hour fast is the classic clinical test for hypoglycaemia (for an insulinoma) because a healthy adult's glucose settles above about 3 mmol/L by then, with insulin suppressed and β-hydroxybutyrate high."
+     "college": "72 hours of fasting: glucose about 3.8 mmol/L, insulin low, fatty acids about 0.7 mmol/L, ketones 2–3 mmol/L, urinary nitrogen near its peak.",
+     "phd": "The 72-hour fast is the classic clinical test for hypoglycaemia (for an insulinoma) because a healthy adult's glucose usually settles above about 3 mmol/L by then, with insulin suppressed and β-hydroxybutyrate high."
     },
     {
      "id": "week",
@@ -746,7 +746,7 @@
       "who": "child",
       "days": 2
      },
-     "ms": "A small child with a stomach bug who keeps nothing down for two days. The sugar store runs out overnight, the blood sugar falls, and ketones rise quickly.",
+     "ms": "A small child with a stomach bug who keeps nothing down for two days. The sugar store runs out in less than a day, the blood sugar falls, and ketones rise quickly.",
      "hs": "A five-year-old fasting for two days: glycogen is gone within the first day, glucose falls towards 3 mmol/L and ketones climb steeply.",
      "college": "A 20 kg child: high brain glucose demand per kilogram, small glycogen and muscle reserves, so ketotic hypoglycaemia threatens within 24 hours.",
      "phd": "Fasting tolerance in young children is limited by brain-to-body mass ratio; this is the physiological basis of ketotic hypoglycaemia."

@@ -193,10 +193,11 @@ const backToSI = s => back.size ? s.replace(US_FRAG, f => back.get(f) ?? f) : s;
 
 /* bare numbers in a data-units-num element */
 const BARE = new RegExp(String.raw`(?<![\w.,])(-|−)?(${NUM})(?![\w.,])`, "g");
-function convertBare(s, k){
+/* diff: the numbers are differences, not readings (a ▲2 °C rise is ▲3.6 °F, not 35.6 °F) */
+function convertBare(s, k, diff){
   if (system !== "us") return s;
   const K = KINDS[k]; if (!K || K.keep || K.same) return s;
-  return s.replace(BARE, (all, neg, a) => { const v = parse(a) * (neg ? -1 : 1); return K.ftin && v >= 100 ? ftin(v) : usNum(k, v); });
+  return s.replace(BARE, (all, neg, a) => { const v = parse(a) * (neg ? -1 : 1); return K.ftin && v >= 100 && !diff ? ftin(v) : usNum(k, v, diff); });
 }
 
 /* ---------- the page ---------- */
@@ -229,7 +230,7 @@ function doText(node){
   if (!rec && system === "us" && !par.closest("[data-units-num],[data-units-label]")) pair(node, par);
   const u = par.closest("[data-units-label]"), q = par.closest("[data-units-num]");
   if (u){ const K = KINDS[u.dataset.unitsLabel]; if (system === "us" && K && !K.keep) out = K.us; }
-  else if (q) out = convertBare(si, q.dataset.unitsNum);
+  else if (q) out = convertBare(si, q.dataset.unitsNum, !!par.closest("[data-units-diff]"));
   else if (QUICK.test(si)) out = convert(si, () => { const b = textBefore(node); return lastSentence(b).trim() ? b : labelOf(par) + ". " + b; }, around(par), location.pathname.split("/").pop());
   else if (system === "us" && !rec){ const was = backToSI(si); if (was !== si){ texts.set(node, { si: was, out: si }); return; } }
   if (out !== si || rec){ texts.set(node, { si, out }); if (out !== si) node.data = out; }
@@ -240,9 +241,10 @@ function pair(node, par){
   const m = LONE.exec(node.data); if (!m) return;
   const alone = !node.previousSibling && par.textContent.trim() === node.data.trim(), prev = alone ? par.previousSibling : node.previousSibling;
   /* the number: an element just before (<b>5.0</b> mmol/L), or text just before the unit's own element,
-     when the container holding both is marked instead (<div>38.4<small>°C</small></div>) */
+     when the container holding both is marked instead (<div>38.4<small>°C</small></div>, whatever
+     follows the unit: a readout's ▲/▼ against a healthy one comes after it) */
   const numEl = !prev ? null : prev.nodeType === 1 ? prev
-    : prev.nodeType === 3 && alone && par.parentElement && par.parentElement.childNodes.length === 2 ? par.parentElement : null;
+    : prev.nodeType === 3 && alone && par.parentElement && par.parentElement.firstChild === prev ? par.parentElement : null;
   const numText = numEl === (par.parentElement) && prev && prev.nodeType === 3 ? prev.data : numEl && numEl.textContent;
   if (!numEl || !BARE_ONLY.test(numText) || numEl.closest(SKIP)) return;
   const unit = m[1] === "μmol/L" ? "µmol/L" : m[1];
@@ -261,7 +263,8 @@ function doAttr(el, a){
   let rs = attrs.get(el); const rec = rs && rs[a];
   if (rec && v === rec.out) return;
   if (!QUICK.test(v) && !el.closest("[data-units-num]")) { if (rec) delete rs[a]; return; }
-  const q = a === "aria-valuetext" && el.closest("[data-units-num]");
+  /* a ▲/▼ element's title holds the healthy reading itself, so it converts like one, not like the difference */
+  const q = (a === "aria-valuetext" || (a === "title" && el.hasAttribute("data-units-diff"))) && el.closest("[data-units-num]");
   const out = q ? convertBare(v, q.dataset.unitsNum) : convert(v, () => (a === "aria-label" ? "" : (el.getAttribute("aria-label") || "") + ". ") + labelOf(el) + " ", around(el), location.pathname.split("/").pop());
   if (!rs) attrs.set(el, rs = {});
   rs[a] = { si: v, out };
@@ -290,6 +293,11 @@ function restore(root){
 function siClone(el){
   const c = el.cloneNode(true), a = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), b = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
   for (let n = a.nextNode(), m = b.nextNode(); n && m; n = a.nextNode(), m = b.nextNode()){ const r = texts.get(n); if (r && n.data === r.out) m.data = r.si; }
+  /* and the attributes we converted (a ▲/▼ element's title carries the healthy reading) */
+  const ea = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT), eb = document.createTreeWalker(c, NodeFilter.SHOW_ELEMENT);
+  for (let n = el, m = c; n && m; n = ea.nextNode(), m = eb.nextNode()){
+    const rs = attrs.get(n); if (rs) for (const k in rs) if (m.getAttribute(k) === rs[k].out) m.setAttribute(k, rs[k].si);
+  }
   return c;
 }
 let mo = null;
@@ -4587,7 +4595,8 @@ function delta(now, ref, digits = 0){
   if (!changed() || !Number.isFinite(now) || !Number.isFinite(ref)) return "";
   const d = now - ref, f = Math.pow(10, digits);
   if (Math.abs(d) * f < .5) return "";
-  return `<span class="delta" title="Compared with a healthy one: ${esc((Math.round(ref * f) / f).toFixed(digits))}">${d > 0 ? "▲" : "▼"}${(Math.round(Math.abs(d) * f) / f).toFixed(digits)}</span>`;
+  /* data-units-diff: the number is a difference, so US units convert it as one (2 °C is 3.6 °F, not 35.6) */
+  return `<span class="delta" data-units-diff title="Compared with a healthy one: ${esc((Math.round(ref * f) / f).toFixed(digits))}">${d > 0 ? "▲" : "▼"}${(Math.round(Math.abs(d) * f) / f).toFixed(digits)}</span>`;
 }
 function renderAlter(){
   const bar = $(".op-alter"); if (!ALT || !bar) return;
@@ -4854,7 +4863,9 @@ function mountExport(){
      id, scenario,                 an alter.scenarios id: "Run it" applies it like the Scenarios menu
      title, setting, ask,          levels: a short headline, the case (no diagnosis named), the question
      background: [section id],     "Read first" links to the sections the question needs
-     hypotheses: [{id, text, reconcile}],   3–4 choices, the common wrong intuition first
+     hypotheses: [{id, text, reconcile}],   3–4 choices, the common wrong intuition first in the
+                                   content; on screen qChoices() settles their order from the id, so
+                                   neither the writing order nor the longest answer gives it away
      correct,                      the hypothesis id the model bears out
      watch: [key],                 readouts to show and light up: a data-ro key, ro-<key> / pro-<key> id,
                                    a hero data-stat id, or a figure id
@@ -4956,8 +4967,25 @@ function runQuestion(q, first){
   flash((q.watch || []).map(findWatch).filter(Boolean).map(w => w.box));
 }
 const qText = v => text(v);
+/* The choices on screen, in an order of their own: the answer a page's author wrote first (or last, or
+   longest) must not be the answer a reader can spot without reading. The order comes from a hash of the
+   question's id, so it is the same question for everyone, on every visit and every device, and a link
+   or a screenshot still matches, but it is unrelated to the order in the content. */
+function qChoices(q){
+  const hs = q.hypotheses || [];
+  if (hs.length < 3) return hs.slice();
+  let h = 2166136261;
+  for (const c of q.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const out = hs.slice();
+  for (let i = out.length - 1; i > 0; i--){
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    const j = (h >>> 0) % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 function cardHTML(q, i, n, st, live){
-  const hs = q.hypotheses || [], chosen = hs.find(h => h.id === st.choice), ok = st.choice === q.correct;
+  const hs = qChoices(q), chosen = hs.find(h => h.id === st.choice), ok = st.choice === q.correct;
   const bg = (q.background || []).filter(s => document.getElementById(s));
   const choices = hs.map(h => {
     const tags = st.ran ? `${h.id === q.correct ? `<em>What happens</em>` : ""}${h.id === st.choice && h.id !== q.correct ? `<em class="yours">Your prediction</em>` : ""}` : "";
@@ -5013,7 +5041,8 @@ function updateMirror(){
   const ws = (q.watch || []).map(k => [k, findWatch(k)]).filter(([, w]) => w);
   ws.forEach(([, w]) => w.box.classList.add("q-lit"));
   putHTML(box, ws.map(([k, w]) => w.v
-    ? `<button type="button" class="q-ro" data-q-go="${esc(k)}" title="Show it in ${esc(secName(w.section))}"><span class="l">${esc(w.label)}</span><span class="v">${w.v.innerHTML}</span></button>`
+    /* siCopy: the reading as the page wrote it, in SI, so US units convert this copy once and not twice */
+    ? `<button type="button" class="q-ro" data-q-go="${esc(k)}" title="Show it in ${esc(secName(w.section))}"><span class="l">${esc(w.label)}</span><span class="v">${siCopy(w.v).innerHTML}</span></button>`
     : `<button type="button" class="q-ro fig" data-q-go="${esc(k)}"><span class="l">Figure</span><span class="v">${esc(w.label)} ›</span></button>`).join(""));
 }
 function syncPredict(on){
@@ -8348,7 +8377,8 @@ drawCharts();
         return;
       }
       if (now - m.t < 250) return; m.t = now;
-      if (r.kind === "tile"){ const sv = $(".v", r.el); const h = sv ? sv.innerHTML : ""; if (h !== last){ v.innerHTML = h; last = h; } return; }
+      /* the reading in SI, as the page wrote it: a copy of converted text would convert a second time */
+      if (r.kind === "tile"){ const sv = $(".v", r.el); const h = sv ? (window.Units ? window.Units.siClone(sv) : sv).innerHTML : ""; if (h !== last){ v.innerHTML = h; last = h; } return; }
       const c = s.cloneNode(true);
       for (const n of [c, ...c.querySelectorAll("[id], [data-part], [tabindex], [role]")]){ n.removeAttribute("id"); n.removeAttribute("data-part"); n.removeAttribute("tabindex"); if (n !== c) n.removeAttribute("role"); }
       c.removeAttribute("width"); c.removeAttribute("height"); c.setAttribute("aria-hidden", "true"); c.setAttribute("focusable", "false");

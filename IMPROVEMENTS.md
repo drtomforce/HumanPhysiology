@@ -288,6 +288,8 @@ The format is documented above `buildPredict()` in `organs/_template.html`; `nod
 - **The DKA case**: each stop applies its own scenario, so nothing carries over; no question at each stop; a fifth stop for the low-K⁺ ECG after insulin.
 - **Format**: a question runs only one scenario (two side by side would need a list); `expect` compares the settled readouts with the healthy page, not the shape of a trace; `watch` reaches readouts and figures, not a single line in a chart.
 - **Answers** are kept per browser, in `localStorage`.
+- **Choices on screen** are ordered by `qChoices()`, a hash of the question's id, so the order in the content gives nothing away and a link or screenshot still matches. What is still a tell is length: in about half the questions the answer is the longest choice (`node tests/questions-check.mjs` lists them). Writing each wrong choice to the length of the right one is the fix, question by question.
+- **Readouts must bear the words out**: `watch` only readouts that say what the explanation says at the moment the scenario stands (the paracetamol question dropped glutathione, which has recovered by the ALT peak; the marathon dropped distance, which runs ahead of a shorter healthy run), and move the page's clock to where the story is (the liver's fast stands at 72 hours).
 
 ### 6.7 Later
 - **Predicting a number**: a slider ("GFR will fall to about … mL/min"), judged against the model's result within a margin, with an explanation for too high, too low and close.

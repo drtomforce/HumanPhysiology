@@ -49,6 +49,9 @@ const enginePages = () => readdirSync(join(root, "explore")).filter(f => f.endsW
 const pages = [...readdirSync(join(root, "organs")).filter(f => f.endsWith(".html") && f !== "_template.html").map(f => "organs/" + f), ...enginePages()].filter(p => p.includes(only));
 const browser = fullView(await chromium.launch());   /* the whole page: Full, welcome seen */
 let failed = 0, checked = 0;
+/* a tell the shuffled order can't hide: the answer is the only long choice. A note, not a failure (IMPROVEMENTS.md §6) */
+const longest = [];
+const words = v => String(typeof v === "string" ? v : (v && (v.college || v.ms)) || "").trim().split(/\s+/).length;
 const fail = msg => { failed++; console.log(`  ✗ ${msg}`); };
 
 const LEVELS = ["ms", "hs", "college", "phd"];
@@ -99,6 +102,9 @@ for (const path of pages){
     for (const s of q.sources || []) if (!SOURCES[s]) bad(`source "${s}" is not in fact-check/sources.json`);
     if (!(q.sources || []).length) bad("names no sources");
     for (const c of q.leadsTo || []) if (!CASE_IDS.has(c)) bad(`leadsTo "${c}" is not a case on the hub`);
+    { const L = hs.map(h => words(h.text)), i = hs.findIndex(h => h.id === q.correct);
+      const others = L.filter((_, j) => j !== i);
+      if (i >= 0 && others.length && L[i] >= Math.max(...others) + 3) longest.push(`${q.id} (${L[i]} words against ${Math.max(...others)})`); }
     const missing = await page.evaluate(w => w.filter(k => !OrganPage.predict.find(k)), q.watch || []);
     if (missing.length) bad(`watched readouts not found: ${missing.join(", ")}`);
     for (const k of Object.keys(q.expect || {})) if (!(q.watch || []).includes(k)) bad(`expect "${k}" is not in watch`);
@@ -177,5 +183,6 @@ catch(e){ fail(`hub is out of date: ${String(e.stdout || e.message).trim()} (run
 }
 await browser.close();
 server.close();
+if (longest.length) console.log(`\nIn ${longest.length} of ${checked} question(s) the answer is the longest choice by 3 words or more, which gives it away whatever the order (IMPROVEMENTS.md §6):\n  ${longest.join("\n  ")}`);
 console.log(failed ? `\n${failed} problem(s)` : `\nAll ${checked} question(s) check out.`);
 process.exit(failed ? 1 : 0);

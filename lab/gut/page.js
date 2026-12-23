@@ -9,9 +9,11 @@ gut.onview=sync;
 function sync(){
   tFig.classList.toggle("hide-labels",!gut.cam.labels);
   tFig.classList.toggle("hide-neighbours",!gut.neighbours);
-  for(const b of views) b.setAttribute("aria-pressed",b.dataset.view==="neighbours"?gut.neighbours:(b.dataset.view==="open")===gut.open);
+  for(const b of views) b.setAttribute("aria-pressed",b.dataset.view==="neighbours"?gut.neighbours:b.dataset.view==="ducts"?gut.ducts:(b.dataset.view==="open")===gut.open);
   for(const m of Object.values(tracers)) for(const n of m.nodes) n.style.display=gut.cam.signals?"":"none";
-  for(const id of ["liver","gallbladder","pancreas"]) hide(id,!gut.neighbours);
+  tFig.classList.toggle("hide-colon",gut.ducts);
+  for(const id of ["liver","gallbladder","pancreas","bileDuct","pancDuct","ampulla"]) hide(id,!gut.neighbours);
+  for(const id of ["icv","caecum","appendix","colon","sigmoid","rectum","anus"]) hide(id,gut.ducts);
   hide("ulcer",!["yes","heal"].includes(Sim.U.state));
 }
 function hide(id,on){
@@ -42,7 +44,7 @@ function report(){
   const stats={"Stomach volume":Math.round(now("vol"))+" mL","Meal left in the stomach":pc(now("left")),
     "Left at 2 hours":pc(atT(R.left,120)),"Left at 4 hours":pc(atT(R.left,240)),
     "In the small intestine":Math.round(now("s1")+now("s2")+now("s3"))+" kcal","Absorbed":Math.round(now("absK"))+" of "+kcal+" kcal",
-    "Reached the colon":pc(now("col")),"Colon transit":Math.round(D.ctt)+" h"};
+    "Bile and pancreatic juice":oddi()>.5?"Flowing":oddi()>.05?"Trickling":"Held back","Reached the colon":pc(now("col")),"Colon transit":Math.round(D.ctt)+" h"};
   if(experiment.compare){
     stats["Healthy stomach volume"]=Math.round(atT(H.vol,tm))+" mL";
     stats["Healthy at 2 hours"]=pc(atT(H.left,120));
@@ -97,5 +99,5 @@ for(const b of document.querySelectorAll("[data-time]")) b.onclick=()=>{ inputs.
 $("#gp").onclick=()=>{ inputs.icc.value=P.icc===.35?100:35; inputs.icc.sync(); experiment.refresh(); };
 mount(gut,tFig,change,()=>animateTract());
 for(const b of document.querySelectorAll("[data-layer]")) b.addEventListener("click",sync);
-experiment.box.querySelector("header button").addEventListener("click",()=>{ if(!gut.neighbours) gut.view("neighbours"); });
+experiment.box.querySelector("header button").addEventListener("click",()=>{ if(gut.ducts) gut.view("ducts"); if(!gut.neighbours) gut.view("neighbours"); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ buildTract(); gut.rebuild(); sync(); animateTract(); });

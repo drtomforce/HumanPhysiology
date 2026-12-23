@@ -99,7 +99,7 @@ export async function checkWhole(browser,base,dir,name,timed,view="index"){
     lobule:["centralVein","portalTriad","zone1","zone2","zone3"],
     liver:["rightLobe","leftLobe","gallbladder","portalVein","ivc"],
     pancreas:["head","neck","body","tail","duodenum","spleen"],
-    gut:["oesophagus","fundus","gastricBody","antrum","duodenum","jejunum","ileum","caecum","colon","sigmoid","rectum","liver"],
+    gut:["oesophagus","fundus","gastricBody","antrum","duodenum","jejunum","ileum","caecum","colon","sigmoid","rectum","liver","bileDuct"],
     wall:["serosa","longitudinal","circular","submucosa","mucosa","myenteric","meissner"],
     ears:["pinna","canal","drum","cochlea","canals","nerve","eustachian"],
     kidneys:["cortex","adrenal","ureter","renalVein","renalArtery"],

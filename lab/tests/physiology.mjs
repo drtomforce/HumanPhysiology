@@ -60,6 +60,39 @@ export async function checkPhysiology(browser,base,dir,name){
       assert(gaps.inside,"Contents outside the stomach at "+time);
       for(const [joint,far] of Object.entries({gullet:.01,outlet:13,ring:9,valve:4,ileum:27,colon:24,anus:6})) assert(gaps[joint]<=far,joint+" "+gaps[joint]+" at "+time);
     }
+    // The ducts join the gallbladder, liver, pancreas and duodenum on both figures.
+    const joints=await page.evaluate(()=>{
+      const d=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k])), {ways:w,papilla,meshes,siPath}=organ, on=(p,list)=>Math.min(...list.map(q=>d(p,q)));
+      const outline=(name,p)=>{ const q=tFig.createSVGPoint(); q.x=p[0]; q.y=310-p[1]; return $(`#tractFig [data-part=${name}]`).isPointInFill(q); };
+      const neck=meshes.find(m=>m.part==="gallbladder").pts.at(-1);
+      return {bile:d(w.rightOut.at(-1),w.juice.at(-1)),wall:on(w.juice.at(-1),siPath),papilla:d(w.juice.at(-1),papilla),
+        neck:d(w.empty[0],neck),stored:d(w.leftStore.at(-1),neck),liver:outline("liver",w.rightOut[0])&&outline("liver",w.leftOut[0]),
+        gland:w.juice.filter(p=>p[0]>230).every(p=>outline("pancreas",p)),
+        flat:Object.entries(ways).every(([k,list])=>list.length===w[k].length && list.every((p,i)=>Math.abs(p[0]-w[k][i][0])<.01 && Math.abs(310-p[1]-w[k][i][1])<.01))};
+    });
+    assert(joints.bile<1 && joints.wall<10 && joints.papilla<10 && joints.neck<1.5 && joints.stored<1.5 && joints.liver && joints.gland && joints.flat,JSON.stringify(joints));
+    // Bile fills the gallbladder between meals. A meal opens the sphincter, water does not, and an opioid tightens it.
+    const flow=()=>page.evaluate(()=>{ moveTracers(0); const n=(m,f)=>m.list.filter(q=>q.o && f.test(q.way)).length;
+      return {out:n(tracers.bile,/Out|empty/),store:n(tracers.bile,/Store/),juice:n(tracers.juice,/juice/)}; });
+    await page.click("#gp");
+    await set("time",-20);
+    const fasting=await flow();
+    await set("time",60);
+    const fed=await flow();
+    await check("opioid");
+    const tight=await flow();
+    await page.uncheck("#opioid");
+    await page.locator("nav select").first().selectOption("water");
+    const water=await flow();
+    await page.locator("nav select").first().selectOption("mixed");
+    assert(!fasting.out && !fasting.juice && fasting.store && !water.out && !water.juice);
+    assert(fed.out>tight.out && tight.out && fed.juice>tight.juice && tight.juice);
+    await page.click('[data-view="ducts"]');
+    await screenshot("ducts");
+    assert(await page.evaluate(()=>["bileDuct","pancDuct","ampulla"].every(id=>organ.meshes.some(m=>m.part===id)) && !organ.meshes.some(m=>m.part==="colon") && tFig.classList.contains("hide-colon") && $("#parts [value=colon]").hidden));
+    await page.click('[data-view="ducts"]');
+    assert(await page.evaluate(()=>organ.meshes.some(m=>m.part==="colon") && !$("#parts [value=colon]").hidden));
+    await page.click("#gp");
     // Both figures show the same signs.
     await page.selectOption("#hp","nsaid");
     assert(await page.evaluate(()=>organ.meshes.some(m=>m.part==="ulcer") && tDyn.ulcerG.childElementCount>0 && !$("#parts [value=ulcer]").hidden));

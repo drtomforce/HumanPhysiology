@@ -126,7 +126,7 @@ The lab heart retained 1,406 faces on desktop and switched to 657 under slowdown
 
 Liver and lobule integrated in `organs/liver.html`. Follow up on rendering performance. Both lab models exceeded the 12 ms frame budget at 4× CPU slowdown in cloud testing. Benchmark the integrated views with Spin enabled.
 
-Gut and gut wall in `lab/gut/`, for owner review: 1.39/7.33 and 1.86/10.09 ms. Compare healthy emptying with diabetic gastroparesis at two and four hours. Its README lists what is illustrative. At promotion, correct the acid dots on `organs/gut.html`, which are drawn outside the stomach.
+Gut and gut wall in `lab/gut/`, for owner review: 2.19/9.65 and 1.59/8.18 ms. Compare healthy emptying with diabetic gastroparesis at two and four hours. The bile and pancreatic ducts join the duodenum on both figures. Its README lists what is illustrative. At promotion, correct the acid dots on `organs/gut.html`, which are drawn outside the stomach.
 
 ## Queue
 

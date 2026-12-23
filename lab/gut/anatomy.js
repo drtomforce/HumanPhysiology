@@ -34,13 +34,28 @@ const TR = {
   anus: "M304 584 L304 604",
   app: "M142 512 C134 532 144 550 158 556",
   liver: "M58 150 C58 102 120 70 200 72 C262 74 300 86 318 100 C300 110 284 126 268 150 C250 176 210 196 160 200 C110 204 58 190 58 150 Z",
-  panc: "M226 300 C224 280 238 268 258 270 C300 276 350 262 396 252 C410 250 416 264 404 272 C360 294 300 298 266 308 C246 314 228 314 226 300 Z"
+  panc: "M226 300 C224 280 238 268 258 270 C300 276 350 262 396 252 C410 250 416 264 404 272 C360 294 300 298 266 308 C246 314 228 314 226 300 Z",
+  /* the lab adds the ducts: right and left hepatic, common bile duct, cystic, pancreatic */
+  hepR: "M192 148 C210 158 230 162 238 174", hepL: "M274 122 C262 142 246 158 238 174",
+  cbd: "M238 174 C240 182 240 188 239 196 C237 216 244 236 241 254 C239 270 234 284 220 291",
+  cystic: "M223 185 C227 178 231 192 239 196",
+  duct: "M398 261 C360 272 322 280 290 286 C268 290 244 288 220 291"
 };
 const ST_ANCHOR = [272, 166];
 const tFig=$("#tractFig"), zFig=$("#zoomFig");
 let tDyn=null, tGeo=null, zDyn=null;
 const pool=(n,r,color)=>({r,color,list:Array.from({length:n},()=>({u:rnd(),v:rnd()*2-1,s:.5+rnd(),o:0,f:0}))});
-const tracers={st:pool(80,3,"--chyme"),acid:pool(26,1.8,"--acid"),si:pool(110,2.4,"--chyme-2"),col:pool(80,3.2,"--s6"),wat:pool(60,1.8,"--water")};
+const tracers={st:pool(80,3,"--chyme"),acid:pool(26,1.8,"--acid"),si:pool(110,2.4,"--chyme-2"),col:pool(80,3.2,"--s6"),wat:pool(60,1.8,"--water"),bile:pool(32,1.9,"--bile"),juice:pool(22,1.7,"--base")};
+// How far the sphincter of Oddi is open, 0 to 1, from the CCK of the page's meal model (resting level 1). Opioids tighten it.
+const oddi=()=>clamp((atT(Sim.R.cck,tm)-1.15)/1.5)*(P.opioid?.35:1);
+// The ways bile and pancreatic juice can take through the ducts.
+let ways=null;
+function ductWays(){
+  const path=d=>samplePath(tFig,d,2), [right,left,cbd,cystic,duct]=[TR.hepR,TR.hepL,TR.cbd,TR.cystic,TR.duct].map(path);
+  const join=cbd.reduce((best,p,i)=>Math.hypot(p[0]-239,p[1]-196)<Math.hypot(cbd[best][0]-239,cbd[best][1]-196)?i:best,0);
+  const store=cbd.slice(0,join).concat([...cystic].reverse());
+  return {rightOut:right.concat(cbd),leftOut:left.concat(cbd),rightStore:right.concat(store),leftStore:left.concat(store),empty:cystic.concat(cbd.slice(join)),juice:duct};
+}
 function tubeDraw(g, d, w, part, extra = {}){
   el("path", { d, fill: "none", stroke: C("--wall-line"), "stroke-width": w + 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
   const wall = el("path", { d, fill: "none", stroke: C("--wall"), "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -56,18 +71,21 @@ function buildTract(){
     const col = [...samplePath(tFig, TR.colon), ...samplePath(tFig, TR.sig), ...samplePath(tFig, TR.rect)];
     const st = polyPts(TR.stLine), outline = samplePath(tFig, TR.stomach, 3).slice(0, 90);
     tGeo = { si, col, st, outline };
+    ways = ductWays();
   }
   const neigh = el("g", { class: "g-neigh" }, tFig);
   el("path", { d: TR.liver, fill: C("--liver"), opacity: .32, stroke: C("--liver"), "stroke-width": 1.2, "data-part": "liver" }, neigh);
-  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(-28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, neigh);
+  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, neigh);
   el("path", { d: TR.panc, fill: C("--panc"), opacity: .55, stroke: C("--panc"), "stroke-width": 1.2, "data-part": "pancreas" }, neigh);
   const lab = el("text", { x: 120, y: 132, class: "g-label in", "text-anchor": "middle" }, neigh); lab.textContent = "Liver";
+  const inside = { hepR: "bileDuct", hepL: "bileDuct", cystic: "bileDuct", cbd: "bileDuct", duct: "pancDuct" };
+  for (const [k, part] of Object.entries(inside)) el("path", { d: TR[k], class: "g-duct " + part }, neigh);
   /* small intestine (behind), then duodenum */
   const gSI = el("g", {}, tFig);
   const jej = tubeDraw(gSI, TR.jej, 14, "jejunum"), ile = tubeDraw(gSI, TR.ile, 12, "ileum");
   const duo = tubeDraw(gSI, TR.duo, 16, "duodenum");
   /* colon frame */
-  const gC = el("g", {}, tFig);
+  const gC = el("g", { class: "g-colon" }, tFig);
   el("ellipse", { cx: 150, cy: 490, rx: 24, ry: 27, fill: C("--wall"), stroke: C("--wall-line"), "stroke-width": 1.5, "data-part": "caecum" }, gC);
   tubeDraw(gC, TR.app, 6, "appendix");
   const colon = tubeDraw(gC, TR.colon, 26, "colon", { haustra: true });
@@ -91,17 +109,27 @@ function buildTract(){
   const ulcerG = el("g", { "pointer-events": "none" }, gS);
   const stDots = el("g", { "pointer-events": "none" }, gS);
   el("path", { d: "M238 204 L246 222", stroke: C("--muscle"), "stroke-width": 9, "stroke-linecap": "round", "data-part": "pylorus" }, tFig);
+  /* where a duct runs behind the stomach's exit or the colon, dashes show the way */
+  const over = el("g", { class: "g-neigh" }, tFig);
+  for (const [k, part] of Object.entries(inside)){
+    el("path", { d: TR[k], class: "g-behind " + part }, over);
+    el("path", { d: TR[k], class: "g-hit", "data-part": part, "stroke-width": 11 }, over);
+  }
+  el("circle", { cx: 220, cy: 291, r: 4.5, fill: C("--muscle"), stroke: C("--wall-line"), "data-part": "ampulla" }, over);
+  const ductDots = el("g", { "pointer-events": "none" }, over);
   const duoUlcer = el("g", { "pointer-events": "none" }, tFig);
-  const siDots = el("g", { "pointer-events": "none" }, tFig), colDots = el("g", { "pointer-events": "none" }, tFig);
+  const siDots = el("g", { "pointer-events": "none" }, tFig), colDots = el("g", { class: "g-colon", "pointer-events": "none" }, tFig);
   /* labels */
-  const L = el("g", {}, tFig);
+  const L = el("g", {}, tFig), LC = el("g", { class: "g-colon" }, tFig), LN = el("g", { class: "g-neigh" }, tFig);
+  const colonic = /^(Colon|Sigmoid colon|Rectum|Anus|Ileocaecal valve|Caecum|Appendix)$/, beside = /^(Pancrea|Gallbladder|Bile|Ampulla)/;
+  const host = s => colonic.test(s) ? LC : beside.test(s) ? LN : L;
   [["Oesophagus", 430, 30, 296, 60], ["Lower oesophageal sphincter", 392, 62, 306, 122], ["Fundus", 430, 92, 384, 104], ["Body", 430, 160, 402, 168],
-   ["Pancreas", 486, 270, 402, 262], ["Jejunum", 486, 404, 426, 404], ["Colon", 486, 344, 466, 344], ["Sigmoid colon", 486, 500, 446, 492],
-   ["Rectum", 340, 562, 310, 562], ["Anus", 340, 600, 308, 600]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, "start"));
-  [["Gallbladder", 118, 226, 206, 212], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 300, 210, 290],
-   ["Ileum", 118, 418, 236, 428], ["Ileocaecal valve", 118, 456, 158, 466], ["Caecum", 118, 520, 128, 504], ["Appendix", 118, 566, 154, 556]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, "end"));
+   ["Pancreas", 486, 270, 402, 262], ["Pancreatic duct", 486, 304, 352, 274], ["Jejunum", 486, 404, 426, 404], ["Colon", 486, 344, 466, 344], ["Sigmoid colon", 486, 500, 446, 492],
+   ["Rectum", 340, 562, 310, 562], ["Anus", 340, 600, 308, 600]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "start"));
+  [["Gallbladder", 118, 226, 206, 212], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 290, 208, 274], ["Ampulla", 118, 328, 217, 293], ["Bile ducts", 118, 158, 214, 160],
+   ["Ileum", 118, 418, 236, 428], ["Ileocaecal valve", 118, 456, 158, 466], ["Caecum", 118, 520, 128, 504], ["Appendix", 118, 566, 154, 556]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "end"));
   tDyn={gS,ulcerG,duoUlcer,duo,jej,ile,colon};
-  const hosts={st:stDots,acid:stDots,si:siDots,col:colDots,wat:siDots};
+  const hosts={st:stDots,acid:stDots,si:siDots,col:colDots,wat:siDots,bile:ductDots,juice:ductDots};
   for(const [name,m] of Object.entries(tracers)) m.nodes=m.list.map(()=>el("circle",{r:m.r,fill:C(m.color),opacity:0},hosts[name]));
   renderTractState();
 }
@@ -152,6 +180,20 @@ function moveTracers(dt){
     q.o=P.cholera?.85:0;
     if(q.o) q.f=q.u=(q.u+dt*.12*q.s)%1;
   });
+  /* bile leaves the liver all the time. While the sphincter is shut it goes to the gallbladder,
+     and after a meal the gallbladder sends it back. A marker changes its way only when it sets off again. */
+  const {bile,juice}=tracers, open=oddi();
+  const run=(q,speed,choose)=>{
+    const u=q.u+dt*speed*q.s;
+    if(!dt || u>=1 || q.way===undefined) q.way=choose();
+    q.f=q.u=u%1;
+    q.o=q.way?.95:0;
+  };
+  bile.list.forEach((q,i)=>{
+    const flows=(i>>2)/(bile.list.length/4)<open, side=i%4===2?"left":"right";
+    run(q,.11,()=>i%2?(flows?"empty":""):(side+(flows?"Out":"Store")));
+  });
+  juice.list.forEach((q,i)=>run(q,.09,()=>i<juice.list.length*open?"juice":""));
   const nC=Math.round(28+52*clamp(atT(R.col,tm)/100)), csp=.012*35/Sim.D.ctt;
   col.list.forEach((q,i)=>{
     q.o=i<nC?.8:0;
@@ -172,6 +214,7 @@ function animateTract(){
   const across=(pts,q,w)=>{ const [x,y,nx,ny]=pick(pts,q.f); return [x+nx*q.v*w,y+ny*q.v*w]; };
   put(tracers.st,q=>across(tGeo.st,q,30*(1-.65*q.f)*(.55+.45*clamp(V/600))));
   put(tracers.acid,q=>{ const [x,y,nx,ny]=pick(tGeo.outline,q.f), k=4+10*q.u; return [x+nx*k,y+ny*k]; });   // inwards; the page sends acid outwards
+  for(const name of ["bile","juice"]) put(tracers[name],q=>pick(ways[q.way],q.f));
   put(tracers.si,q=>across(tGeo.si,q,3));
   put(tracers.wat,q=>across(q.v>.2?tGeo.col:tGeo.si,q,4));
   put(tracers.col,q=>across(tGeo.col,q,6));

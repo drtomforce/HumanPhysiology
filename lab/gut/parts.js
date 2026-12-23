@@ -1,4 +1,4 @@
-// Names and plain-language explanations from organs/gut.html.
+// Names and plain-language explanations from organs/gut.html, and for the ducts from the liver and pancreas pages.
 const tractParts={
   "oesophagus": [
     "Oesophagus",
@@ -75,6 +75,18 @@ const tractParts={
   "pancreas": [
     "Pancreas",
     "A gland behind the stomach that makes strong digestive juices, and insulin to control blood sugar."
+  ],
+  "bileDuct": [
+    "Bile ducts",
+    "Little tubes that carry bile out of the liver to the gallbladder and the gut. The last stretch runs through the head of the pancreas."
+  ],
+  "pancDuct": [
+    "Pancreatic duct",
+    "The tube that runs the length of the pancreas and carries its juice to the small intestine. It meets the bile duct at the gut wall."
+  ],
+  "ampulla": [
+    "Ampulla",
+    "Where bile and pancreatic juice enter the duodenum. A ring of muscle, the sphincter of Oddi, opens when you eat and closes between meals."
   ],
   "ulcer": [
     "Ulcer",

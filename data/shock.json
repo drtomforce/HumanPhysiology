@@ -122,7 +122,7 @@
      "ms": "Every cell needs oxygen. The blood brings it, and the heart pushes the blood round a loop of pipes. Shock is what happens when that stops being enough. Only a few things can go wrong: not enough blood in the loop, a weak pump, pipes that open too wide or leak, or something that blocks the way, like fluid squeezing the heart or a clot in the lungs. Tap a part of the loop.",
      "hs": "Shock is a failure to deliver enough oxygen to the tissues. Oxygen delivery is the cardiac output times the oxygen in each litre of blood, so shock means the output is too low, the blood carries too little oxygen, or both. The output depends on three things: the pump (the heart), the filling (how much blood is in the veins) and the resistance (how open the small arteries are). Each kind of shock breaks one of them first, and in obstructive shock something outside the pump stops it filling or emptying.",
      "college": "Oxygen delivery (DO₂) is cardiac output × haemoglobin × 1.34 × saturation, about 1000 mL/min at rest against a consumption of 250 mL/min. Shock is a state of inadequate tissue perfusion with a supply that falls below demand, whatever the blood pressure. The classical groups follow the part that fails: hypovolaemic (haemorrhage; loss of plasma), cardiogenic (pump failure), obstructive (the heart cannot fill or empty: tamponade, tension pneumothorax, a massive pulmonary embolism) and distributive (vasodilatation: sepsis, anaphylaxis).",
-     "phd": "Shock is a syndrome of cellular oxygen debt: DO₂ falls below the critical value at which oxygen consumption becomes supply-dependent (around 4–5 mL/kg/min, extraction about 0.6–0.7), anaerobic glycolysis rises and lactate accumulates. This page models the circulation as a Guyton venous return curve meeting a cardiac function curve (Guyton 1955), with a baroreflex that raises contractility and resistance and shrinks the unstressed volume. Obstruction enters as a pressure outside the heart (pericardial or intrathoracic), which shifts the cardiac function curve to the right because the heart fills on its transmural pressure, or as a right ventricular afterload that lowers it; the microcirculation itself is not modelled."
+     "phd": "Shock is a syndrome of cellular oxygen debt: DO₂ falls below the critical value at which oxygen consumption becomes supply-dependent (about 4 mL/kg/min in critically ill adults, where the critical extraction is near 0.6 and the maximum near 0.75; Ronco et al. 1993), anaerobic glycolysis rises and lactate accumulates. This page models the circulation as a Guyton venous return curve meeting a cardiac function curve (Guyton 1955), with a baroreflex that raises contractility and resistance and shrinks the unstressed volume. Obstruction enters as a pressure outside the heart (pericardial or intrathoracic), which shifts the cardiac function curve to the right because the heart fills on its transmural pressure, or as a right ventricular afterload that lowers it; the microcirculation itself is not modelled."
     }
    },
    "model": {
@@ -244,8 +244,8 @@
      "label": "The kidneys in depth"
     },
     "ms": "The tissues take the oxygen from the blood. When too little arrives they switch to a back-up way of making energy that makes lactic acid, and the kidneys, which need a good pressure to make urine, are among the first to complain. In sepsis and allergy the small vessels also leak fluid into the tissues.",
-    "hs": "Normally the tissues take up a quarter of the oxygen the blood carries, so there is a large reserve. Once delivery falls below about half its normal value they cannot take more and start making lactate. Lactate is both a marker (a high value means the tissues are in trouble) and a source of acid. The kidneys stop filtering when the pressure falls below about 65 mmHg, so little urine is passed.",
-    "college": "Oxygen extraction rises from 25% to a ceiling of about 60–70% as delivery falls; below the critical delivery oxygen consumption becomes supply-dependent and lactate rises, with an acidosis that lowers catecholamine responsiveness. Capillary leak (endothelial glycocalyx damage in sepsis, histamine in anaphylaxis) moves plasma into the interstitium, raising haemoglobin while the filling falls.",
+    "hs": "Normally the tissues take up a quarter of the oxygen the blood carries, so there is a large reserve. As delivery falls they take a larger share of it, but once delivery is below about 700 mL/min (seven tenths of normal in this model) they cannot keep up, and lactate rises. Lactate is both a marker (a high value means the tissues are in trouble) and a source of acid. The kidneys need pressure to filter: the urine dwindles as the mean pressure falls below about 80 mmHg, and stops near 50.",
+    "college": "Oxygen extraction rises from 25% to a ceiling of about 60–75% as delivery falls; below the critical delivery oxygen consumption becomes supply-dependent and lactate rises, with an acidosis that lowers catecholamine responsiveness. Capillary leak (endothelial glycocalyx damage in sepsis, histamine in anaphylaxis) moves plasma into the interstitium, raising haemoglobin while the filling falls.",
     "phd": "DO₂ = CO·Hb·1.34·SaO₂ (SaO₂ 0.98). The model sets the critical DO₂ at 694 mL/min (extraction 0.36), a clinical, not a mitochondrial, threshold that reflects uneven regional flow; lactate production rises by 8 mmol/min per unit of shortfall. Urine flow is 60 mL/h at MAP ≥ 80 mmHg and falls to zero at 50 mmHg (renal autoregulation gives way below about 80)."
    },
    "blood": {
@@ -265,7 +265,7 @@
     "ms": "The blood is about five litres, with red cells to carry the oxygen. A bleed loses both. Salt water given into a vein quickly leaves the blood; only a quarter stays after half an hour. Red cell units carry more oxygen and stay.",
     "hs": "Five litres of blood, about 45% red cells. Losing blood loses volume and oxygen carriers together. At first the haemoglobin does not change because plain blood is lost; it falls later as fluid from the tissues refills the vessels and as salt-water drips dilute what is left. A drip of saline spreads through the whole fluid of the body, so only about a quarter stays in the blood.",
     "college": "Blood volume is about 70 mL/kg (5 L). Haemorrhage lowers it at constant haematocrit; transcapillary refill (about 0.6 of the loss over several hours) and crystalloid dilute the red cells. Isotonic crystalloid distributes through the extracellular space, so about 25% of it stays in the plasma after 30–40 minutes; red cell concentrate (about 300 mL at a haematocrit of 0.6 per unit here) stays.",
-    "phd": "In the model haemoglobin = 150 g/L × (Hct/0.42), Hct = red cell mass/volume. Haemorrhage removes red cells at the current haematocrit over 15 min; refill is 0.6 × the loss with a time constant of 150 min; crystalloid retention is 0.25 of the volume infused with a time constant of 40 min; leak in sepsis is 5 mL/min × severity and in anaphylaxis 1200 mL × severity over a 12 min exponential."
+    "phd": "In the model haemoglobin = 150 g/L × (Hct/0.44), Hct = red cell mass/volume. Haemorrhage removes red cells at the current haematocrit over 15 min; refill is 0.6 × the loss with a time constant of 150 min; crystalloid retention is 0.25 of the volume infused with a time constant of 40 min; leak in sepsis is 5 mL/min × severity and in anaphylaxis 1200 mL × severity over a 12 min exponential."
    }
   },
   "lens": {
@@ -301,7 +301,7 @@
    },
    "urinary": {
     "ms": "The kidneys need a good pressure to make urine. When the pressure falls, they make less, and passing little urine is one of the best bedside signs that blood flow is poor.",
-    "hs": "Below a mean pressure of about 65–80 mmHg the kidneys cannot keep their filtering steady. Urine flow below about 35 mL/h in an adult is a sign of poor perfusion, and prolonged shock damages the kidneys.",
+    "hs": "Below a mean pressure of about 80 mmHg the kidneys can no longer hold their filtration steady. Urine flow below about 35 mL/h in an adult is a sign of poor perfusion, and prolonged shock damages the kidneys.",
     "college": "Renal autoregulation fails below a MAP of about 80 mmHg, and urine output below 0.5 mL/kg/h is a marker of hypoperfusion; acute tubular injury follows prolonged ischaemia.",
     "phd": "The model's urine flow falls linearly from 60 mL/h at 80 mmHg to zero at 50 mmHg, and it ignores ADH and the tubule's own damage."
    },
@@ -438,7 +438,7 @@
      "lac6": "up",
      "lost6": "up"
     },
-    "deeper": "Most deaths from bleeding after injury happen in the first hours, many from pelvic, abdominal and chest bleeding that is not visible from outside. A pressure held by compensation is no proof of safety: by the time the systolic pressure falls, around 30% of the blood volume may be gone (ATLS class III). Treatment is to find and stop the bleeding (a pelvic binder, surgery, angiographic embolisation), with blood products and tranexamic acid early, and, until the bleeding is controlled, a lower target pressure (a systolic of 80–90 mmHg without brain injury; Rossaint et al. 2023). Earlier trials of fluid before control (Bickell et al. 1994) found more deaths with immediate crystalloid than with delayed resuscitation in penetrating torso injury. The page's ongoing bleed flows in proportion to the arterial pressure, a model choice.",
+    "deeper": "Most deaths from bleeding after injury happen in the first hours, many from pelvic, abdominal and chest bleeding that is not visible from outside. A pressure held by compensation is no proof of safety: by the time the systolic pressure falls, 30–40% of the blood volume may be gone (ATLS class III). Treatment is to find and stop the bleeding (a pelvic binder, surgery, angiographic embolisation), with blood products and tranexamic acid early, and, until the bleeding is controlled, a lower target pressure (a systolic of 80–90 mmHg without brain injury; Rossaint et al. 2023). Earlier trials of fluid before control (Bickell et al. 1994) found more deaths with immediate crystalloid than with delayed resuscitation in penetrating torso injury. The page's ongoing bleed flows in proportion to the arterial pressure, a model choice.",
     "sources": [
      "atls10",
      "rossaint2023",
@@ -836,7 +836,7 @@
      },
      "ms": "A man loses about a litre and a half of blood, and gets no treatment until an hour in. His pulse speeds up, his skin goes cold, and his lactate climbs before the body's own refilling slowly rescues him.",
      "hs": "1.5 L (30%) of blood lost in 15 minutes with no treatment for an hour: tachycardia, a cool periphery and a rising lactate, with a slow recovery from transcapillary refill.",
-     "college": "A class III haemorrhage (about 1.5 L): MAP held by compensation, CO and CVP down, lactate up, and partial recovery by refill.",
+     "college": "A haemorrhage of about 1.5 L (30% of blood volume, the top of ATLS class II): MAP held by compensation, CO and CVP down, lactate up, and partial recovery by refill.",
      "phd": "A 30% blood loss in 15 min: S ≈ 1 holds MAP near 75 mmHg at the cost of a CO of 3 L/min; refill (0.6 of the loss, τ = 150 min) brings partial recovery."
     },
     {
@@ -944,7 +944,7 @@
      },
      "ms": "The same infection, with 1.5 litres of fluid and a drug (noradrenaline) that narrows the vessels, started at an hour.",
      "hs": "Septic shock given 1.5 L of crystalloid and noradrenaline at 0.1 µg/kg/min from an hour: the pressure is held, but the leak continues.",
-     "college": "The Surviving Sepsis bundle in the model: 30 mL/kg crystalloid (about 1.5 L here, since only a quarter stays) and a vasopressor to a MAP of 65 mmHg.",
+     "college": "The Surviving Sepsis bundle in the model: a crystalloid bolus (the guideline's 30 mL/kg is about 2 L in a 70 kg adult; 1.5 L here, of which only a quarter stays in the vessels) and a vasopressor to a MAP of 65 mmHg.",
      "phd": "Noradrenaline raises SVR by 0.9·d/(d + 0.2) = 0.3 at 0.1 µg/kg/min and shrinks Vu by 3%; crystalloid retention 0.25."
     },
     {

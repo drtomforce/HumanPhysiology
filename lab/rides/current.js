@@ -51,5 +51,5 @@ function currentRide(rest, block = false){
   const ride = joinScenes(parts), { sceneAt, clock, local } = ride, slow = t => 30 / parts[sceneAt(t)].rate;
   const n = x => x > 999 ? (Math.round(x / 100) * 100).toLocaleString("en") : String(Math.round(x / 10) * 10);
   const state = t => parts[sceneAt(t)].say(local(t), clock(t));
-  return Object.assign(ride, more, { digits: 3, state, beatAt: t => P.t + clock(t), slowAt: (t, speed) => n(slow(t) / speed), P, V });
+  return Object.assign(ride, more, { digits: 3, wiring: true, state, beatAt: t => P.t + clock(t), slowAt: (t, speed) => n(slow(t) / speed), P, V });
 }

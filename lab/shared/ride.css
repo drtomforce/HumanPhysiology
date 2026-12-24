@@ -4,7 +4,7 @@
 .ride-stage canvas{ border-radius:12px; margin:0 !important; }
 .ride-stage canvas[hidden]{ display:none; }
 .ride-stage .ride-fade{ position:absolute; inset:0; width:100%; pointer-events:none; opacity:0; }
-.ride-stage .ride-map{ position:absolute; right:10px; top:10px; width:150px; height:150px; pointer-events:none; }
+.ride-stage .ride-map{ position:absolute; right:10px; top:10px; width:180px; height:180px; pointer-events:none; }
 .ride-bar{ display:flex; align-items:flex-start; gap:8px; margin-top:.7rem; }
 .ride-bar button[data-do=play]{ min-width:6.2em; }
 .ride-line{ flex:1; min-width:0; position:relative; padding:0 0 10px; }
@@ -17,7 +17,7 @@
 .ride-card .ride-time{ color:var(--muted); font-variant-numeric:tabular-nums; margin:0; }
 .ride-stops{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:.6rem 0 0; }
 .ride-stops button[aria-current=step]{ background:var(--ink); color:var(--surface); }
-@media(max-width:640px){ .ride-stage .ride-map{ width:104px; height:104px; } .ride-card{ min-height:12em; } }
+@media(max-width:640px){ .ride-stage .ride-map{ width:124px; height:124px; } .ride-stage:has(#outside:not([hidden])) .ride-map{ display:none; } .ride-card{ min-height:12em; } }
 .ride-gauge{ display:flex; align-items:center; gap:10px; margin:0 0 .45rem; font-size:.85rem; color:var(--muted); }
 .ride-gauge div{ flex:1; max-width:220px; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
 .ride-gauge i{ display:block; height:100%; }

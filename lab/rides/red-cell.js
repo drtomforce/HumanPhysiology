@@ -2,7 +2,7 @@
 const RedCell = (() => {
   const { VENOUS, ARTERIAL, satCol } = Cells, Lung = lungCapillary(), satIn = t => lerp(VENOUS, ARTERIAL, Lung.loaded(t));
   /* where the lung is drawn on the map and in the view from outside, in heart coordinates */
-  const LUNG = [1.25, 1.25, -.9], lung = Cells.capillary(Lung, satIn); lung.map = { at: () => LUNG };
+  const LUNG = [1.5, 1.1, -.9], lung = Cells.capillary(Lung, satIn); lung.map = { at: () => LUNG };
   /* The lungs' vessels hold about 0.45 L, so at 5.5 L/min crossing them takes about 5 s: the left heart is met seven beats later, at the same point of the beat */
   const period = Recording.beats[1] - Recording.beats[0];
   const ride = joinScenes([{ trip: Cells.heart(RightHeart, VENOUS), real: 0 }, { trip: lung, real: 3 }, { trip: Cells.heart(leftHeart(), ARTERIAL), real: 7 * period }]), { sceneAt, local, clock } = ride;

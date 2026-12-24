@@ -1,6 +1,6 @@
 /* Puts a ride on its page: the view from inside, the see-through heart, the map and the controls. */
 function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below = null }){
-  const dark = matchMedia("(prefers-color-scheme: dark)"), css = getComputedStyle(document.documentElement), hex = k => R3D.rgb(css.getPropertyValue(k).trim());
+  const dark = matchMedia("(prefers-color-scheme: dark)"), css = getComputedStyle(document.documentElement), tone = k => css.getPropertyValue(k).trim(), hex = k => R3D.rgb(tone(k));
   const scenes = trip.scenes || [trip], sceneAt = trip.sceneAt || (() => 0), local = trip.local || (t => t), beatAt = trip.beatAt || (t => t);
   let palette = null; dark.addEventListener("change", () => palette = null);
   /* tissue as a lamp shows it: pink muscle, bluish veins, pale valves, into a dark distance */
@@ -23,7 +23,10 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   const bridges = lines => trip.links ? trip.links(lines).map(([p, q]) => Array.from({ length: 9 }, (_, i) => p.map((v, k) => lerp(v, q[k], i / 8)))) : [];
 
   const outside = conductionModel(document.querySelector("#outside"), { reducedMotion: true, onDraw(ctx, project){
-    const ink = css.getPropertyValue("--ink"), surface = css.getPropertyValue("--surface"), lines = way(), stroke = (line, dash) => { ctx.beginPath(); line.map(project).forEach(q => ctx.lineTo(q[0], q[1])); ctx.setLineDash(dash); ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); };
+    if (!outside.cam.labels){ /* the map's own projection, taken as straight */
+      const { canvas: n } = ctx, h = parseFloat(n.style.height), at = p => { const q = project(p); return [X + (q[0] - (n.width / n.height - 1) * h / 2) / h * SIZE, Y + q[1] / h * SIZE]; }, o = at([0, 0, 0]), e = [0, 1, 2].map(j => at([0, 1, 2].map(i => +(i === j)))); flat = p => [0, 1].map(i => o[i] + p.reduce((s, v, j) => s + v * (e[j][i] - o[i]), 0)); return;
+    }
+    const ink = tone("--ink"), surface = tone("--surface"), lines = way(), stroke = (line, dash) => { ctx.beginPath(); line.map(project).forEach(q => ctx.lineTo(q[0], q[1])); ctx.setLineDash(dash); ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); };
     for (const b of bridges(lines)) stroke(b, [1, 7]);
     for (const { at, name } of places){
       const [x, y] = project(at); ctx.beginPath(); ctx.ellipse(x, y, 40, 30, 0, 0, 7); ctx.fillStyle = surface; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
@@ -36,29 +39,24 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   outside.cam.labels = "chambers";
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);
 
-  /* the map: the heart's outline and the way, seen from the front */
-  const a = -14 * Math.PI / 180, flat = p => { const w = Anatomy.h2w(p); return [w[0] * Math.cos(a) + w[2] * Math.sin(a), -w[1]]; };
-  Anatomy.setPose(1, 0, 0);
-  const blob = [[], [], []]; for (const q of Anatomy.shell(10, 24).rows) blob[0].push(flat(Anatomy.rest(q)));
-  ["ra", "la"].forEach((id, k) => { for (let i = 0; i < 200; i++){ const y = 1 - 2 * (i + .5) / 200, r = Math.sqrt(1 - y * y), w = i * 2.4; blob[k + 1].push(flat(Anatomy.rest(Anatomy.atrialPoint(id, [Math.cos(w) * r, y, Math.sin(w) * r])))); } });
-  /* outline: the points no other point lies outside of */
-  const hull = pts => { pts = pts.slice().sort((p, q) => p[0] - q[0] || p[1] - q[1]); const half = list => { const h = []; for (const p of list){ while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 0) h.pop(); h.push(p); } h.pop(); return h; }; return [...half(pts), ...half(pts.reverse())]; };
-  const shapes = blob.map(hull), resting = way(), lines = resting.map(l => l.map(flat)), links = bridges(resting).map(l => l.map(flat)), bubbles = places.map(p => flat(p.at));
-  const all = [...shapes.flat(), ...lines.flat(), ...links.flat()], x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0])), y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1])), size = Math.max(x1 - x0, y1 - y0);
+  /* the map: the heart as Outside draws it, in its place between the lungs. It is drawn once, then only the marker moves */
+  const CHEST = ["M37 0Q38 14 20 18Q3 22 1 42L5 100H95L99 42Q97 22 80 18Q62 14 63 0Z", "M41 20C31 15 14 38 11 80Q13 87 23 82Q33 78 42 82Q48 50 41 20ZM59 20C69 15 86 38 89 80Q87 87 77 82L66 78Q52 50 59 20Z", "M50 0V22M50 21L43 31M50 21L57 31"].map(d => new Path2D(d)), X = 22, Y = 28, SIZE = 58;
+  let still = null, flat = null;
+  function chest(w, t){
+    const { node, cam } = outside, was = { ...cam }, map = document.createElement("canvas"), ctx = map.getContext("2d"), ink = tone("--ink"), k = w / 100;
+    Object.assign(cam, { yaw: -14, pitch: 6, ty: -14, tp: 6, labels: false, bare: !trip.wiring }); Recording.show(trip.P ? trip.P.t : Recording.beats[1] - .2); outside.step(0, 0); outside.draw();
+    map.width = map.height = w; ctx.scale(k, k); ctx.beginPath(); ctx.roundRect(0, 0, 100, 100, 9); ctx.clip(); ctx.fillStyle = tone("--surface"); ctx.fillRect(0, 0, 100, 100);
+    ctx.lineJoin = ctx.lineCap = "round"; ctx.lineWidth = .8; ctx.strokeStyle = R3D.rgbs(hex("--ink"), 1, .35); ctx.fillStyle = tone("--surface-2"); ctx.fill(CHEST[0]); ctx.stroke(CHEST[0]);
+    ctx.fillStyle = R3D.rgbs(R3D.cmix(hex("--myo"), [250, 214, 208], .55), 1, .75); ctx.fill(CHEST[1]); ctx.stroke(CHEST[1]); ctx.lineWidth = 3; ctx.stroke(CHEST[2]);
+    const h = node.height; ctx.imageSmoothingQuality = "high"; ctx.drawImage(node, (node.width - h) / 2, 0, h, h, X, Y, SIZE, SIZE);
+    const lines = way(), draw = (l, dash) => { for (const [colour, wide] of [[tone("--surface"), 2.6], [ink, 1.1]]){ ctx.beginPath(); l.forEach(p => ctx.lineTo(...flat(p))); ctx.setLineDash(dash); ctx.strokeStyle = colour; ctx.lineWidth = wide; ctx.stroke(); } };
+    for (const l of bridges(lines)) draw(l, [.1, 3]); for (const l of lines) draw(l, []);
+    Object.assign(cam, was); Recording.show(beatAt(t)); outside.step(0, 0); outside.draw(); return map;
+  }
   function drawMap(map, t){
-    const dpr = Math.min(2, devicePixelRatio || 1), w = map.clientWidth || 150; if (map.width !== Math.round(w * dpr)) map.width = map.height = Math.round(w * dpr);
-    const ctx = map.getContext("2d"), k = (w - (places.length ? 34 : 22)) / size, at = p => [w / 2 + (p[0] - (x0 + x1) / 2) * k, w / 2 + (p[1] - (y0 + y1) / 2) * k], ink = css.getPropertyValue("--ink");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, w);
-    ctx.globalAlpha = .88; ctx.fillStyle = css.getPropertyValue("--surface"); ctx.beginPath(); ctx.arc(w / 2, w / 2, w / 2 - 1, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.save(); ctx.clip(); ctx.fillStyle = R3D.rgbs(hex("--myo"), 1, .38);
-    for (const s of shapes){ ctx.beginPath(); s.forEach(p => ctx.lineTo(...at(p))); ctx.closePath(); ctx.fill(); }
-    ctx.lineJoin = ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
-    for (const b of bubbles){ ctx.fillStyle = R3D.rgbs(hex("--blood-co2"), 1, .3); ctx.beginPath(); ctx.arc(...at(b), w * .085, 0, 7); ctx.fill(); }
-    ctx.setLineDash([1, 4]); for (const l of links){ ctx.beginPath(); l.forEach(p => ctx.lineTo(...at(p))); ctx.stroke(); } ctx.setLineDash([]);
-    for (const l of lines){ ctx.beginPath(); l.forEach(p => ctx.lineTo(...at(p))); ctx.stroke(); }
-    ctx.restore();
-    const s = scenes[sceneAt(t)], n = mapped.indexOf(s), p = at(s.map ? flat(s.map.at(local(t))) : lines[n][Math.min(lines[n].length - 1, Math.floor(s.position(local(t)) / .06))]);
-    ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 7); ctx.fillStyle = marker(t); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1.6; ctx.stroke();
+    const w = Math.round((map.clientWidth || 180) * Math.min(2, devicePixelRatio || 1)), k = w / 100; if (map.width !== w || !still || still.col !== colours()){ map.width = map.height = w; still = chest(w, t); still.col = colours(); }
+    const ctx = map.getContext("2d"), [x, y] = flat(spot(t)); ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, 100, 100); ctx.drawImage(still, 0, 0, 100, 100);
+    for (const [r, colour] of [[6.6, "rgba(255,255,255,.5)"], [4.6, "#261d1b"], [3.7, "#fff"], [2.9, marker(t)]]){ ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = colour; ctx.fill(); }
   }
 
   const ride = rideControls(document.querySelector("#ride"), trip, { texts, title, inside, outside, slow, state, gauge, drawMap(map, t){ drawMap(map, t); if (below) below.draw(t); }, show: t => Recording.show(beatAt(t)), drawOutside(t, real){ outside.step(0, real); outside.draw(); } });

@@ -9,12 +9,14 @@ Open current.html, oxygen.html, red-cell.html or index.html from disk. `current.
 - `capillary.js` is one capillary with its own scale (1 is about 23 µm), used for the lung and the heart muscle. `cells.js` draws the red cells. `scenes.js` holds `joinScenes`, which puts several scenes on one clock.
 - `red-cell.js` and `oxygen.js` are the rides: their scenes, card and gauge. The current is in `current.js` (its clock, the wave in a chamber, the atria), `current-healthy.js` and `current-block.js` (what follows). `fibres.js` is the inside of the AV node, the bundle and the wall.
 - `coronary.js` is the left coronary artery (1 is about 1.5 cm), `air-sac.js` an alveolus (1 is about 0.12 mm) and `molecules.js` the close-ups (1 is about 10 nm), with oxygen, water and haemoglobin in `oxygen-molecules.js`.
-- `stage.js` puts a ride on its page: view, Outside, map, controls and colours. `page.js`, `red-cell-page.js` and `oxygen-page.js` only choose the ride and its card. `current-page.js` also draws the ECG.
+- `stage.js` puts a ride on its page: view, Outside, map, controls and colours. `page.js`, `red-cell-page.js` and `oxygen-page.js` only choose the ride and its card. `current-page.js` also draws the ECG, below the picture, or see-through over its foot on a phone.
 - `texts.js` and the other `*-texts.js` files, one for each set of stops, are copied word for word from `organs/heart.html`, and the lung's text from the body's red cell journey in `static/body-text.js`.
 
 A new ride supplies a trip: `rooms`, `portals`, `path`, `position(t)`, `roomAt(s)`, `stops`, `start`, `end`, `lag`, `up`, `pose(t)` and `rest()`. `travellerSize` and `drawTraveller` change the marker, and `sprites(t)` adds small things that travel along. A ride of several scenes also supplies `scenes`, `sceneAt(t)`, `local(t)`, `clock(t)` and `beatAt(t)`; a new scene fades in. `slowAt(t, speed)` says how much a scene is slowed if that varies, `lagAt(t)` brings the eye closer for a while, `aim(t)` makes the eye look at a point instead of along the path, `digits` sets the decimals of the clock, and a scene's `map` gives its place on the map and in Outside. Setting `inside.holes` to a colour paints whatever no wall covers, which is how the check finds holes.
 
 Illustrative: the size and place of the openings, the leaflets, the papillary muscles and cords, and the speed between valves. Both right valves use the left heart's timing, as the page's 2D figure does. The trip takes the quickest way through: much of the blood in a ventricle stays behind for a later beat.
+
+The map is the heart as Outside draws it, taken once at rest and set between the lungs. The outline of the chest, the lungs and the windpipe are schematic, and the heart is drawn a little large. On a phone the map is hidden in Outside.
 
 In the red cell's ride:
 
@@ -28,6 +30,7 @@ In the oxygen ride:
 - It turns into the left coronary artery just after the aortic valve shuts. In the artery the blood moves in step with the heart page's own left coronary flow (`lca`), so it nearly stops while the ventricle squeezes. Only the total distance is chosen: about 14 cm/s on average.
 - Heart muscle takes 70% of the oxygen, as on the heart page, so saturation falls from 97.5% to 29%. Pressures come from the body page: about 100 mmHg in the alveolus, its own saturation curve after unloading (rounded to 20), and a few mmHg in the cell.
 - Each scene has its own scale and slowdown, both on the card. The enlargement is for a picture about 19 cm wide.
+- Oxygen is drawn as slightly see-through glass, because it has no colour. A single molecule has no surface to see either way.
 - Close-ups: the membranes are about to scale with haemoglobin, but the distances between them are far shorter than in life, the oxygen is drawn about twice too large, and most small molecules are left out. In life the molecule wanders at random. It is shown going straight. The shape of the enzyme that makes water (cytochrome c oxidase) is only suggested.
 - The time for gas to cross the air sac, the barrier and the muscle cell, the second in the heart capillary and the skipped trips are estimates.
 

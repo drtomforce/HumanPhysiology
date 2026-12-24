@@ -1,8 +1,8 @@
-/* The oxygen molecule's ride: from an air sac to a mitochondrion in the heart's own muscle. Seven scenes, each with its own scale. */
+/* The oxygen molecule's ride, from an air sac to a mitochondrion in the heart. Each scene has its own scale. */
 const Oxygen = (() => {
   const { ARTERIAL, VENOUS, satCol } = Cells, M = Molecules;
-  /* the heart muscle takes about 70% of the oxygen the blood brings (organs/heart.html, coronary sinus) */
-  const TAKEN = .7, LEFT = ARTERIAL * (1 - TAKEN), LUNG = [1.25, 1.25, -.9];
+  /* the heart muscle takes about 70% (organs/heart.html, coronary sinus) */
+  const TAKEN = .7, LEFT = ARTERIAL * (1 - TAKEN), LUNG = [1.5, 1.1, -.9];
   /* pressure at a saturation: the body page's hillPO2 */
   const pressure = sat => { const s = clamp(sat / 100, .05, .995); return 26.8 * Math.pow(s / (1 - s), 1 / 2.7); };
   const load = (ctx, { x, y, r, t }) => M.oxygen(ctx, x, y, Math.max(3, r * .2), t * 12, 1, true);
@@ -12,7 +12,7 @@ const Oxygen = (() => {
     const gas = Array.from({ length: 34 }, (_, i) => { const a = 6.283 * mulb(i * 6 + 1), y = 2 * mulb(i * 6 + 2) - 1, r = .85 * Math.cbrt(mulb(i * 6 + 3)), q = Math.sqrt(1 - y * y); return { p: [Math.cos(a) * q * r, y * r, Math.sin(a) * q * r], o2: i % 7 === 0, w: 6 * mulb(i * 6 + 4) }; });
     const cells = sac.vessels.filter((v, i) => i % 3 === 0).map((v, i) => ({ v, u: mulb(i + 40) }));
     sac.travellerSize = .03; sac.drawTraveller = (ctx, q) => M.oxygen(ctx, q.x, q.y, q.r, q.t * 30, 1, true);
-    sac.sprites = t => [...gas.map(g => ({ p: g.p.map((x, k) => x + .05 * Math.sin(t * 25 + g.w + k * 2)), room: "sac", size: .022, paint: (ctx, q) => M.oxygen(ctx, q.x, q.y, q.r, g.w + t * 20, 1, false, g.o2 ? M.RED : "#7f93b8") })),
+    sac.sprites = t => [...gas.map(g => ({ p: g.p.map((x, k) => x + .05 * Math.sin(t * 25 + g.w + k * 2)), room: "sac", size: .022, paint: (ctx, q) => M.oxygen(ctx, q.x, q.y, q.r, g.w + t * 20, 1, false, g.o2 ? M.CLEAR : "#7f93b8") })),
       ...cells.map(({ v, u }) => { const w = (u + t * 1.6) % 1; return { p: v.a.map((x, k) => lerp(x, v.b[k], w) * .97), room: "sac", size: .026, paint: (ctx, q) => Cells.paintCell(ctx, q, lerp(VENOUS, ARTERIAL, v.load), u * 6, .9) }; })];
     for (const v of sac.vessels) v.colour = R3D.cmix(satCol(lerp(VENOUS, ARTERIAL, v.load)), [250, 226, 214], .35);
     sac.map = { at: () => LUNG };
@@ -48,8 +48,8 @@ const Oxygen = (() => {
     draw(ctx, { x, y, r, t }){ const k = smooth(.655, .7, t); if (k < 1){ ctx.globalAlpha = 1; M.oxygen(ctx, x, y, r, t * 40, 1 - k, true); } if (k > 0) for (const s of [-1, 1]) M.water(ctx, x + s * r * (1 + 2.6 * k), y - r * .8 * k, r * .95, s * .6 - 1.6, k); } });
   inside.map = { at: () => MUSCLE };
 
-  /* real times: gas crosses the sac in about a quarter of a millisecond and the barrier in about a tenth, and the way from
-     capillary to mitochondrion takes some hundredths of a second. The heart is met about 2 s after the lung */
+  /* real times: gas crosses the sac in about 0.25 ms and the barrier in about 0.1 ms, and gets from capillary to
+     mitochondrion in some hundredths of a second. The heart is met about 2 s after the lung */
   const T = 2, ends = T + coronaryBase.end, ride = joinScenes([
     { trip: sac, real: 0, lasts: .00025, scale: "about 1,000 times" }, { trip: barrier, real: .00025, lasts: .0001, scale: "about 15 million times" }, { trip: lung, real: .12, scale: "about 7,000 times" },
     { trip: left, real: T, scale: "about twice" }, { trip: coronary, real: T + coronaryBase.start, scale: "about 10 times" }, { trip: muscle, real: ends + 1, scale: "about 7,000 times" }, { trip: inside, real: ends + 1 + TRANSIT, lasts: .03, scale: "about 15 million times" }
@@ -64,7 +64,7 @@ const Oxygen = (() => {
   function state(t){
     const u = local(t), k = sceneAt(t), scale = `picture enlarged ${parts[k].scale}`, small = "distances between membranes shortened";
     const valves = () => `mitral valve ${Recording.avOpen(u) > .5 ? "open" : "shut"}, aortic valve ${Recording.slOpen(u) > .5 ? "open" : "shut"}`, flow = () => `relative left coronary flow ${coronaryBase.flow(u).toFixed(2)}`;
-    return [() => `${scale} · red pairs: oxygen, blue-grey pairs: nitrogen, both drawn far too large`, () => `${scale} · ${small}`, () => `${scale} · white dots: oxygen coming in, grey dots: carbon dioxide going out`,
+    return [() => `${scale} · clear pairs: oxygen, blue-grey pairs: nitrogen, both drawn far too large`, () => `${scale} · ${small}`, () => `${scale} · white dots: oxygen coming in, grey dots: carbon dioxide going out`,
       () => `${scale} · ${valves()} · left ventricle ${n(Recording.value(u, "Plv"))}, aorta ${n(Recording.value(u, "Pa"))} mmHg · cells drawn about 300 times too large`,
       () => `${scale} · ${Recording.value(u, "el") > .08 ? "the ventricle squeezes" : "the ventricle relaxes"} · ${flow()} · cells drawn about 70 times too large`,
       () => `${scale} · white dots: oxygen going out, grey dots: carbon dioxide coming in`, () => `${scale} · ${small}`][k]();

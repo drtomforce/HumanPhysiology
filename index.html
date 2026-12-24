@@ -12777,13 +12777,18 @@ const PATHS = new Map();
 function sampler(svg, d, n = 96){
   let s = PATHS.get(d);
   if (s) return s;
-  const p = el("path", { d }, svg), L = p.getTotalLength();
-  const xs = new Float32Array(n + 1), ys = new Float32Array(n + 1);
-  for (let i = 0; i <= n; i++){ const q = p.getPointAtLength(L * i / n); xs[i] = q.x; ys[i] = q.y; }
-  p.remove();
-  const seg = t => { const f = clamp(t) * n, i = Math.min(n - 1, Math.floor(f)); return [i, f - i]; };
+  /* traced on first use, not here: tracing every hidden system's paths at startup held up the first view */
+  let L, xs, ys;
+  const trace = () => {
+    /* the illustration that asked may have been replaced since */
+    const p = el("path", { d }, svg.isConnected ? svg : Scene.svg);
+    L = p.getTotalLength(); xs = new Float32Array(n + 1); ys = new Float32Array(n + 1);
+    for (let i = 0; i <= n; i++){ const q = p.getPointAtLength(L * i / n); xs[i] = q.x; ys[i] = q.y; }
+    p.remove();
+  };
+  const seg = t => { if (!xs) trace(); const f = clamp(t) * n, i = Math.min(n - 1, Math.floor(f)); return [i, f - i]; };
   s = {
-    L,
+    get L(){ if (!xs) trace(); return L; },
     at(t){ const [i, u] = seg(t); return [lerp(xs[i], xs[i + 1], u), lerp(ys[i], ys[i + 1], u)]; },
     angle(t){ const [i] = seg(t); return Math.atan2(ys[i + 1] - ys[i], xs[i + 1] - xs[i]); }
   };

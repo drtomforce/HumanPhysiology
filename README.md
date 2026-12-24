@@ -153,7 +153,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `focus-check` | Focus mode for every scenario and question of every organ and explore page, at desktop and phone sizes (`--page=<id>` for one; about 20 min) |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
-| `heart-sounds-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
+| `heart-sounds-check`, `heart-ecg-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems

@@ -1,5 +1,5 @@
 /* Puts a ride on its page: the view from inside, the see-through heart, the map and the controls. */
-function rideStage(trip, { texts, title, slow = 30, state, gauge = null }){
+function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below = null }){
   const dark = matchMedia("(prefers-color-scheme: dark)"), css = getComputedStyle(document.documentElement), hex = k => R3D.rgb(css.getPropertyValue(k).trim());
   const scenes = trip.scenes || [trip], sceneAt = trip.sceneAt || (() => 0), local = trip.local || (t => t), beatAt = trip.beatAt || (t => t);
   let palette = null; dark.addEventListener("change", () => palette = null);
@@ -61,7 +61,9 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null }){
     ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 7); ctx.fillStyle = marker(t); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1.6; ctx.stroke();
   }
 
-  const ride = rideControls(document.querySelector("#ride"), trip, { texts, title, inside, outside, slow, state, gauge, drawMap, show: t => Recording.show(beatAt(t)), drawOutside(t, real){ outside.step(0, real); outside.draw(); } });
+  const ride = rideControls(document.querySelector("#ride"), trip, { texts, title, inside, outside, slow, state, gauge, drawMap(map, t){ drawMap(map, t); if (below) below.draw(t); }, show: t => Recording.show(beatAt(t)), drawOutside(t, real){ outside.step(0, real); outside.draw(); } });
+  /* a figure of the page's own under the picture, kept to the same moment */
+  if (below) document.querySelector(".ride-stage").after(below.node);
   let then = performance.now();
   if (!new URLSearchParams(location.search).has("fixed")) requestAnimationFrame(function loop(now){ const real = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; ride.frame(real); requestAnimationFrame(loop); });
   return Object.assign(ride, { scenes, inside, outside, trip });

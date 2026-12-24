@@ -1,18 +1,18 @@
 # Rides lab
 
-Open oxygen.html, red-cell.html or index.html from disk. `oxygen.html` follows an oxygen molecule from an air sac to a mitochondrion in the heart's own muscle. `red-cell.html` is the ride of a red blood cell: superior vena cava, right heart, a lung capillary, left heart, aorta. `index.html` is the test ride through the right heart alone. The electric current ride will use the same view.
+Open current.html, oxygen.html, red-cell.html or index.html from disk. `current.html` follows the electric signal from the SA node to the outside of the left ventricle, and `current-block.html` is its twin with complete AV block. `oxygen.html` follows an oxygen molecule from an air sac to a mitochondrion in the heart's own muscle. `red-cell.html` is the ride of a red blood cell: superior vena cava, right heart, a lung capillary, left heart, aorta. `index.html` is the test ride through the right heart alone.
 
 - `../shared/ride.js` is the camera and the drawing. An organ is a set of rooms joined by portals (valves and openings). The camera draws its own room, and the next ones only through the outline of the portal between them, so walls need no holes and rooms out of sight cost nothing.
 - `../shared/ride-controls.js` and `ride.css` hold the controls, the card and the map frame.
 - `recording.js` keeps 3.4 s of the conduction lab's simulated heart. Every picture is a function of one time, so the ride scrubs both ways.
-- `rooms.js` builds tubes, atria, funnels and valve cords. `right-heart.js` and `left-heart.js` each hold rooms, valves, path and timing. The chambers come from `../conduction/anatomy.js`, and all positions are heart coordinates.
-- `capillary.js` is one capillary with its own scale (1 is about 23 µm), used for the lung and the heart muscle. `cells.js` draws the red cells and holds `joinScenes`, which puts several scenes on one clock.
-- `red-cell.js` and `oxygen.js` are the rides: their scenes, card and gauge.
-- `coronary.js` is the left coronary artery (1 is about 1.5 cm), `air-sac.js` an alveolus (1 is about 0.12 mm) and `molecules.js` the close-ups (1 is about 10 nm).
-- `stage.js` puts a ride on its page: view, Outside, map, controls and colours. `page.js`, `red-cell-page.js` and `oxygen-page.js` only choose the ride and its card.
-- `texts.js` is copied word for word from `organs/heart.html`, and the lung's text from the body's red cell journey in `static/body-text.js`.
+- `rooms.js` builds tubes, atria, funnels and valve cords. `left-heart.js` holds rooms, valves, path and timing. For the right heart, the path and timing are apart, in `right-heart-way.js`. The chambers come from `../conduction/anatomy.js`, and all positions are heart coordinates.
+- `capillary.js` is one capillary with its own scale (1 is about 23 µm), used for the lung and the heart muscle. `cells.js` draws the red cells. `scenes.js` holds `joinScenes`, which puts several scenes on one clock.
+- `red-cell.js` and `oxygen.js` are the rides: their scenes, card and gauge. The current is in `current.js` (its clock, the wave in a chamber, the atria), `current-healthy.js` and `current-block.js` (what follows). `fibres.js` is the inside of the AV node, the bundle and the wall.
+- `coronary.js` is the left coronary artery (1 is about 1.5 cm), `air-sac.js` an alveolus (1 is about 0.12 mm) and `molecules.js` the close-ups (1 is about 10 nm), with oxygen, water and haemoglobin in `oxygen-molecules.js`.
+- `stage.js` puts a ride on its page: view, Outside, map, controls and colours. `page.js`, `red-cell-page.js` and `oxygen-page.js` only choose the ride and its card. `current-page.js` also draws the ECG.
+- `texts.js` and the other `*-texts.js` files, one for each set of stops, are copied word for word from `organs/heart.html`, and the lung's text from the body's red cell journey in `static/body-text.js`.
 
-A new ride supplies a trip: `rooms`, `portals`, `path`, `position(t)`, `roomAt(s)`, `stops`, `start`, `end`, `lag`, `up`, `pose(t)` and `rest()`. `travellerSize` and `drawTraveller` change the marker, and `sprites(t)` adds small things that travel along. A ride of several scenes also supplies `scenes`, `sceneAt(t)`, `local(t)`, `clock(t)` and `beatAt(t)`; a new scene fades in. `slowAt(t, speed)` says how much a scene is slowed if that varies, `lagAt(t)` brings the eye closer for a while, and a scene's `map` gives its place on the map and in Outside. Setting `inside.holes` to a colour paints whatever no wall covers, which is how the check finds holes.
+A new ride supplies a trip: `rooms`, `portals`, `path`, `position(t)`, `roomAt(s)`, `stops`, `start`, `end`, `lag`, `up`, `pose(t)` and `rest()`. `travellerSize` and `drawTraveller` change the marker, and `sprites(t)` adds small things that travel along. A ride of several scenes also supplies `scenes`, `sceneAt(t)`, `local(t)`, `clock(t)` and `beatAt(t)`; a new scene fades in. `slowAt(t, speed)` says how much a scene is slowed if that varies, `lagAt(t)` brings the eye closer for a while, `aim(t)` makes the eye look at a point instead of along the path, `digits` sets the decimals of the clock, and a scene's `map` gives its place on the map and in Outside. Setting `inside.holes` to a colour paints whatever no wall covers, which is how the check finds holes.
 
 Illustrative: the size and place of the openings, the leaflets, the papillary muscles and cords, and the speed between valves. Both right valves use the left heart's timing, as the page's 2D figure does. The trip takes the quickest way through: much of the blood in a ventricle stays behind for a later beat.
 
@@ -30,3 +30,11 @@ In the oxygen ride:
 - Each scene has its own scale and slowdown, both on the card. The enlargement is for a picture about 19 cm wide.
 - Close-ups: the membranes are about to scale with haemoglobin, but the distances between them are far shorter than in life, the oxygen is drawn about twice too large, and most small molecules are left out. In life the molecule wanders at random. It is shown going straight. The shape of the enzyme that makes water (cytochrome c oxidase) is only suggested.
 - The time for gas to cross the air sac, the barrier and the muscle cell, the second in the heart capillary and the skipped trips are estimates.
+
+In the ride of the electric current:
+
+- The clock is the conduction model's: every arrival is counted from the moment the SA node fires, in the recorded beat. At 72 beats a minute the wave reaches the AV node at 0.045 s, the bundle of His at 0.119 s, its fork at 0.134 s, the Purkinje fibres at 0.164 s, and crosses the wall of the left ventricle from about 0.200 to 0.232 s. The test compares the front with the model's lit wires.
+- The heart is shown 300 times slower, all of it alike, so the pause at the AV node is as long as it should be compared with the rest. Only the close-up of the membrane is slower, and in the block only the wait is faster. The card says so.
+- The wires are drawn on the lining and far too thick. The inside of the AV node, the bundle and the wall are drawings with their own scale: the tangle of fibres, the number of cells and the layers are illustrative. The turn of the muscle cells through the wall, from +60° inside to −60° outside, is the usual textbook value.
+- In the membrane, the voltage on the card is the page's own action potential (`apV`). The channels open one after another only to make them visible. Ions are too large and far too few, and in life they do not move in straight lines.
+- In the block, the wave fades inside the node by a time chosen for the picture. The escape beat comes when the simulation's junction fires.

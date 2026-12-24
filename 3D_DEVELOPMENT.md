@@ -59,7 +59,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
 | `lab/shared/ride.js`, `ride-controls.js`, `ride.css` | The ride view: a camera that travels inside an organ, and its controls |
-| `lab/rides/` | The rides through the heart. So far, a red blood cell, an oxygen molecule, and the test ride through the right heart |
+| `lab/rides/` | The rides through the heart. A red blood cell, an oxygen molecule, the electric current with its twin in complete AV block, and the test ride through the right heart |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
@@ -136,22 +136,15 @@ In the lab only, awaiting owner review:
 |---|---|---|
 | Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–2.9 / 4.9–5.9 in cloud tests, 1,870 faces on desktop and 796 under slowdown. Turn it all the way round, from above and below too. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
 | Ride view: right heart | `lab/tests/rides.mjs` | 1.3 / 8.6 at the slowest frame in cloud tests, 454 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
-| Ride: a red blood cell | `lab/tests/rides.mjs` | 3.0 / 12.0 at the slowest frame in cloud tests, 472 faces. Play it once and watch the cell wait at each valve and turn red in the lung. Look around inside the left ventricle, open Outside, and try Reduce motion. Judge the size and number of cells, and whether the lung scene is clear. `lab/rides/README.md` lists what is illustrative. Fact: venous blood from an arm is about 68% saturated at rest. Fact: blood takes about 5 s to cross the lungs. Fact: a red cell loads its oxygen in about the first third of the lung capillary |
+| Ride: a red blood cell | `lab/tests/rides.mjs` | 3.0 / 12.0 at the slowest frame in cloud tests, 477 faces. It sits at the limit: on a slower cloud machine the same code measured 11–17 at 4×. Play it once and watch the cell wait at each valve and turn red in the lung. Look around inside the left ventricle, open Outside, and try Reduce motion. Judge the size and number of cells, and whether the lung scene is clear. `lab/rides/README.md` lists what is illustrative. Fact: venous blood from an arm is about 68% saturated at rest. Fact: blood takes about 5 s to cross the lungs. Fact: a red cell loads its oxygen in about the first third of the lung capillary |
 | Ride: an oxygen molecule | `lab/tests/rides.mjs` | 2.4 / 11.0 at the slowest frame in cloud tests, 562 faces. Play it once. Check that the steps in scale are clear, that the blood stalls in the coronary artery while the ventricle squeezes, and that the molecule is easy to follow through the membranes. Judge the pace of the close-ups, and the turn into the septal branch, where the cell is out of view for about a second. `lab/rides/README.md` lists what is illustrative. Fact: oxygen crosses an air sac in about 0.25 ms and the barrier in about 0.1 ms, and reaches a mitochondrion some hundredths of a second after leaving the blood. Fact: blood in the left coronary artery averages about 14 cm/s. Fact: a red cell spends about 0.6 s in a heart muscle capillary. Fact: oxygen pressure is about 20 mmHg in blood leaving the heart muscle and a few mmHg inside its cells. Fact: heart muscle also has myoglobin |
+| Ride: the electric current | `lab/tests/rides.mjs` | 2.6 / 10.9 at the slowest frame in cloud tests, 368 faces. The twin, complete AV block: 1.9 / 10.6. Play both once. Check that the pause at the AV node feels like a pause, that the first card makes clear nothing travels but the wave, and that the close-up of the membrane is clear. Judge whether the inside of the node, the bundle and the wall read as fibres, and whether the wait in the block is too long. `lab/rides/README.md` lists what is illustrative. Fact: the muscle cells of the left ventricle turn from about +60° under the inner lining to −60° under the outer one. Fact: the cell's sodium channels open first and sodium rushes in, and potassium leaves later. Fact: a sheath of connective tissue insulates the bundle of His from the muscle around it |
 
 Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-Chosen by the owner: one more ride through the heart, as its own commit under rule 5. It reuses the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves, and the ride view (`lab/shared/ride.js`, `lab/rides/README.md`).
-
-### Ride: the electric current
-
-SA node → atrial muscle (Bachmann's bundle branches off to the left atrium) → AV node → bundle of His → left bundle branch → Purkinje fibres → the ventricular muscle, from the inside out.
-
-- The traveller is the wavefront, not a particle: no single charge makes this trip. Say so on the first card, and show ions crossing the membrane in one close-up. The ECG draws itself as the wave moves, and the pause at the AV node feels like a pause.
-- One twin: complete AV block, where the ride ends at the AV node and a slower escape beat starts below it.
-- **Done when**: the arrival time at each stop matches the conduction model, to the same clock.
+The rides chosen by the owner are done. Nothing is queued before the items below.
 
 ### After these
 

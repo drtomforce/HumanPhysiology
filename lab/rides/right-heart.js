@@ -1,5 +1,4 @@
-/* The rooms of the right heart, from the superior vena cava to the pulmonary trunk,
-   and the way through them. The chambers are the conduction model's own. */
+/* The rooms of the right heart, from the superior vena cava to the pulmonary trunk. The chambers are the conduction model's own. */
 const RightHeart = (() => {
   const { A, v3, fixed, place, turn, grain, quads, sign, tube, within, funnel, read, below, colour } = Rooms;
 
@@ -47,20 +46,6 @@ const RightHeart = (() => {
     { id: "pulmonaryValve", rooms: ["conus", "pa"], centre: fixed(along(VALVE)), towards: fixed(along(VALVE + .05)), r: .175, valve: { kind: "sl", open: Recording.slOpen } }
   ];
 
-  /* --- the way through. It passes the middle of every opening, and above the moderator band --- */
-  const way = [fixed(svcTop[3]), fixed(svcTop[2]), fixed(svcTop[1]), fixed(svcTop[0]), A.atrialPoint("ra", [.02, .1, .02], .2), below(tricuspidAt, .12), tricuspidAt,
-    middle(.13, 193), middle(.27, 184), middle(.33, 168), middle(.25, 151), middle(.1, 140), mouthAt, fixed(along(VALVE * .55)), fixed(along(VALVE)), ...[.28, .42, .58, .75, .92].map(t => fixed(along(t)))];
-  const path = Ride.makePath(way, place), [, , , sSVC, sRA, sWait, sT, , , sTurn, , , sMouth, , sPV] = path.stop;
-  const doors = [[sSVC, "svc", "ra"], [sT, "ra", "rv"], [sMouth, "rv", "conus"], [sPV, "conus", "pa"]];
-  const roomAt = Rooms.roomOn(doors, "svc");
-
-  /* --- the timing, set by the recorded beats: it waits at a shut valve and goes when the flow opens it --- */
-  const LAG = .28, [b0, b1] = Recording.beats, [fill] = Recording.flows("Qmv", b0 + .2), [eject, shut] = Recording.flows("Qav", b1);
-  const start = b0, end = shut + .1;
-  const position = Ride.curve([[start, LAG + .02], [start + .2, sSVC + .1], [fill, sT - .1], [fill + .08, sT + .06], [fill + .18, sT + LAG + .1], [b1 - .02, sTurn + .16], [eject, sMouth - .12], [eject + .06, sPV + .06], [eject + .17, sPV + LAG + .12], [end, path.length - .36]]);
-  const when = Rooms.reached(position, start, end);
-  const stops = [["svc", start], ["ra", when(sSVC + LAG)], ["tricuspid", fill - .05], ["rv", when(sT + LAG)], ["pulmonaryValve", eject - .012], ["pulmonaryTrunk", when(sPV + LAG)]].map(([id, t]) => ({ id, t }));
-
   /* how far the eye is from the walls of the room it is in, for the checks */
   function clearance(room, p){
     if (room !== "rv") return rooms.find(r => r.id === room).holds(p);
@@ -68,5 +53,5 @@ const RightHeart = (() => {
     for (let u = 0; u < .8; u += .02) for (let phi = 90; phi < 270; phi += 3) for (const k of [.2, .35, .5, .65, .8]){ const a = read(middle(u, phi, k)), w = Math.hypot(...v3.sub(a, read(middle(u, phi, k > .5 ? 1 : 0)))); best = Math.max(best, w - Math.hypot(...v3.sub(a, p))); }
     return best;
   }
-  return { rooms, portals, path, position, roomAt, doors, stops, start, end, lag: LAG, up: [0, 0, 1], place, clearance, rest: () => A.setPose(1, 0, 0), pose: Recording.pose };
+  return { rooms, portals, marks: { svcTop, tricuspidAt, middle, mouthAt, along, VALVE }, up: [0, 0, 1], place, clearance, rest: () => A.setPose(1, 0, 0), pose: Recording.pose };
 })();

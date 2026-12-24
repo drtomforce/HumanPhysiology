@@ -36,7 +36,7 @@ The scope is defined by pattern, not by a list of today's pages, so new pages an
 
 0. **The shared organ engine**: the `ORGAN ENGINE JS` block of `organs/_template.html` is scanned once as page `engine` (phase vitals, schedule, the beat and breath loop), because the organ pages' copies are skipped.
 1. **Text**: every string and number in every `<script type="application/json">` block in `index.html` and `organs/*.html`, except `organs/_template.html`:
-   - `#body-content`, `#body-glossary` and `#body-hours` in `index.html`;
+   - `#body-content`, `#body-glossary` and `#body-hours` in `index.html`, with the rest of their text in `static/body-text.js`;
    - `#organ-meta`, `#organ-content` and `#organ-glossary` on each organ page.
 2. **Model numbers in `index.html`** (tracked as code items, see [The ledger](#the-ledger)):
    - the `PHYSIO` keyframes (vitals across the day);

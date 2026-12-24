@@ -73,6 +73,7 @@
    link whose host the environment's network doesn't allow is reported as not checked, not as dead
    (fact-check/net.mjs).
    No dependencies. */
+import { withBodyText } from "../tools/page-html.mjs";
 import { readFileSync, writeFileSync, readdirSync, existsSync, appendFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
@@ -235,6 +236,7 @@ const UI_KEY = /^alter\.(groups|scenarios\.\d+\.(starter|group|watch))(\.|$)/;
 /* #guide-paths is the same on every page (organs/sync-engine.mjs copies organs/guide-paths.json there), so it is read
    on the body only (once) */
 function jsonItems(html, out, page){
+  if (page === "body") html = withBodyText(html);   /* with the text kept in static/body-text.js */
   for (const m of html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g)){
     if (m[1] === "guide-paths" && page !== "body") continue;
     let data;

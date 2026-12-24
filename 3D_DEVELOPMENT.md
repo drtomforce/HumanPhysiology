@@ -58,6 +58,8 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
+| `lab/shared/ride.js`, `ride-controls.js`, `ride.css` | The ride view: a camera that travels inside an organ, and its controls |
+| `lab/rides/` | The rides through the heart. So far, the test ride through the right heart |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
@@ -133,38 +135,29 @@ In the lab only, awaiting owner review:
 | Model | Lab check | To review |
 |---|---|---|
 | Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–3.3 / 6.7–9.5 in cloud tests, 1,708 faces on desktop and 692 under slowdown. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
+| Ride view: right heart | `lab/tests/rides.mjs` | 1.6–1.9 / 9.0–10.3 at the slowest frame in cloud tests, 675 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
 
 Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-Chosen by the owner: three rides through the heart. Do them in this order, each as its own commit under rule 5. They reuse the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves.
+Chosen by the owner: three rides through the heart. Do them in this order, each as its own commit under rule 5. They reuse the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves, and the ride view (`lab/shared/ride.js`, `lab/rides/README.md`).
 
-### 1. The 3D ride view
-
-A new view that all three rides share: the camera travels inside the heart instead of turning around it. Put the engine in `lab/shared/ride.js` and the pages in `lab/rides/` (checks ID `rides`). Test it first on an empty path through the right heart.
-
-- **Camera**: it follows a smooth path, looking ahead, and never passes through a wall or a closed valve. The renderer needs three additions: a camera with a position and direction (`r3d.js` only orbits), clipping of faces that cross or lie behind the camera (its projection breaks there), and walls that can be seen from inside. Leave the existing models' output unchanged. The chambers have no valves yet, and their openings into the great vessels are not modelled: add both.
-- **Controls**: play and pause, speed, a scrubber with named stops, previous and next, look around by dragging or with the arrow keys, and a switch between *Ride* (just behind the traveller) and *Outside* (the see-through heart with the traveller marked). A small map always shows where the reader is.
-- **Card**: the stop's name, a sentence or two, the real elapsed time and how much it is slowed down or enlarged. Follow the journeys on the body (README, Journeys) for wording and scrubbing.
-- **Comfort**: no roll, shake or sudden turns. With Reduce motion, the ride is a set of still stops with a fade between them.
-- **Done when**: the test ride plays and scrubs both ways without holes, flashes or crossed walls, works with the keyboard and on a phone, and meets the frame-time budgets at its worst frame, not only on average. Draw only the stretch near the camera if needed.
-
-### 2. Ride: a red blood cell
+### 1. Ride: a red blood cell
 
 Vena cava → right atrium → tricuspid valve → right ventricle → pulmonary valve and artery → a lung capillary → pulmonary vein → left atrium → mitral valve → left ventricle → aortic valve → aorta.
 
 - The cell moves with the beat: it waits at closed valves and goes when they open. It turns from dark to bright red in the lung capillary, where it squeezes through in single file. The lungs are one short scene.
 - **Done when**: valves, flow and pressures match the heart page at every stop, and the saturation shown matches the body's red cell journey.
 
-### 3. Ride: oxygen
+### 2. Ride: oxygen
 
 An alveolus → across its wall into a red cell, onto haemoglobin → pulmonary vein → left atrium and ventricle → aortic root → a coronary artery → a capillary in the heart muscle → off haemoglobin → a mitochondrion in a heart muscle cell.
 
 - This is the oxygen that feeds the heart itself. It enters the left coronary mostly while the ventricle relaxes. Change of scale (chamber, cell, molecule) is a clear step with its enlargement on the card, not a continuous zoom.
 - **Done when**: it reuses the red cell ride's scenes where the paths overlap, and coronary flow follows the page's curve. Unloading agrees with the page's roughly 70% extraction.
 
-### 4. Ride: the electric current
+### 3. Ride: the electric current
 
 SA node → atrial muscle (Bachmann's bundle branches off to the left atrium) → AV node → bundle of His → left bundle branch → Purkinje fibres → the ventricular muscle, from the inside out.
 

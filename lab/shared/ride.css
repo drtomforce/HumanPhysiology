@@ -1,0 +1,20 @@
+.ride-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ride-top .fig-tools{ margin:0; }
+.ride-stage{ position:relative; margin-top:.6rem; }
+.ride-stage canvas{ border-radius:12px; margin:0 !important; }
+.ride-stage canvas[hidden]{ display:none; }
+.ride-stage .ride-fade{ position:absolute; inset:0; width:100%; pointer-events:none; opacity:0; }
+.ride-stage .ride-map{ position:absolute; right:10px; top:10px; width:150px; height:150px; pointer-events:none; }
+.ride-bar{ display:flex; align-items:flex-start; gap:8px; margin-top:.7rem; }
+.ride-bar button[data-do=play]{ min-width:6.2em; }
+.ride-line{ flex:1; min-width:0; position:relative; padding:0 0 10px; }
+.ride-line input{ width:100%; margin:8px 0 0; accent-color:var(--accent); display:block; }
+.ride-ticks{ position:absolute; left:8px; right:8px; bottom:2px; height:6px; }
+.ride-ticks i{ position:absolute; width:2px; height:6px; margin-left:-1px; background:var(--line-strong); border-radius:1px; }
+.ride-card{ display:block !important; background:var(--bg); border-radius:10px; padding:.75rem; min-height:9.5em; }
+.ride-card p{ margin:0 0 .35rem; font-size:.9rem; }
+.ride-card .ride-where{ font-family:var(--serif); font-size:1.15rem; }
+.ride-card .ride-time{ color:var(--muted); font-variant-numeric:tabular-nums; margin:0; }
+.ride-stops{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:.6rem 0 0; }
+.ride-stops button[aria-current=step]{ background:var(--ink); color:var(--surface); }
+@media(max-width:640px){ .ride-stage .ride-map{ width:104px; height:104px; } .ride-card{ min-height:12em; } }

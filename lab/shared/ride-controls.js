@@ -2,7 +2,9 @@
    the switch between Ride and Outside, and the map. Markup is built here so all
    rides look and behave alike. With Reduce motion a ride is a set of still stops
    with a fade between them. */
-function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, drawMap, state = () => "", inside, outside }){
+function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, drawMap, state = () => "", gauge = null, inside, outside }){
+  /* a ride of several scenes has its own clock, and says which scene a moment is in */
+  const clock = trip.clock || (t => t - trip.start), sceneAt = trip.sceneAt || (() => 0);
   const motion = matchMedia("(prefers-reduced-motion: reduce)"), length = trip.end - trip.start, DWELL = 6;
   const ride = { t: trip.start, playing: false, speed: 1, mode: "ride", stop: -1 };
   let wait = 0;
@@ -12,7 +14,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   <div class="ride-stage"><div class="ride-pictures"></div><canvas class="ride-fade" aria-hidden="true"></canvas><canvas class="ride-map" width="150" height="150" role="img"></canvas></div>
   <div class="ride-bar"><button type="button" data-do="previous" aria-label="Previous stop">◀</button><button type="button" data-do="play"></button><button type="button" data-do="next" aria-label="Next stop">▶</button>
     <div class="ride-line"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the ride"><div class="ride-ticks" aria-hidden="true"></div></div></div>
-  <div class="ride-card"><p class="ride-where" aria-live="polite"></p><p class="ride-text"></p><p class="ride-time"></p></div>
+  <div class="ride-card"><p class="ride-where" aria-live="polite"></p>${gauge ? `<div class="ride-gauge"><span></span><div><i></i></div><b></b></div>` : ""}<p class="ride-text"></p><p class="ride-time"></p></div>
   <div class="fig-tools" data-speeds role="group" aria-label="Speed"></div>
   <ol class="ride-stops" aria-label="Stops"></ol>`;
   const $ = s => host.querySelector(s), slider = $("input"), pictures = $(".ride-pictures"), fade = $(".ride-fade"), map = $(".ride-map");
@@ -31,8 +33,12 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
     fade.getContext("2d").drawImage(from, 0, 0); fade.style.height = from.style.height; fade.style.transition = "none"; fade.style.opacity = 1;
     fade.getBoundingClientRect(); fade.style.transition = "opacity .6s"; fade.style.opacity = 0;
   }
-  function to(t){ ride.t = clamp(t, trip.start, trip.end); wait = 0; sync(); }
-  function go(i){ i = clamp(i, 0, trip.stops.length - 1); if (still()) dissolve(); to(trip.stops[i].t); draw(); }
+  /* a new scene fades in */
+  function move(t){ if (sceneAt(t) !== sceneAt(ride.t) && !still()) dissolve(); ride.t = t; }
+  function to(t){ move(clamp(t, trip.start, trip.end)); wait = 0; sync(); }
+  /* a still stop can show a later moment than the one the ride arrives at */
+  const pause = s => still() && s.still || s.t;
+  function go(i){ i = clamp(i, 0, trip.stops.length - 1); if (still()) dissolve(); to(pause(trip.stops[i])); draw(); }
   slider.addEventListener("input", () => {
     const t = trip.start + slider.value / 1000 * length;
     if (!still()) return to(t);
@@ -41,7 +47,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   });
   /* the arrow keys step by a tenth of a second of the ride as it is shown */
   slider.addEventListener("keydown", e => { if (still() && /Arrow|Page/.test(e.key)){ e.preventDefault(); go(ride.stop + (/Right|Up/.test(e.key) ? 1 : -1)); } });
-  function toggle(){ if (!ride.playing && ride.t >= trip.end - 1e-6) ride.t = trip.start; if (!ride.playing && still() && ride.stop === trip.stops.length - 1) go(0); ride.playing = !ride.playing; wait = 0; sync(); }
+  function toggle(){ if (!ride.playing && ride.t >= trip.end - 1e-6) move(trip.start); if (!ride.playing && still() && ride.stop === trip.stops.length - 1) go(0); ride.playing = !ride.playing; wait = 0; sync(); }
   host.addEventListener("click", e => {
     const b = e.target.closest("[data-do],[data-mode]"); if (!b) return;
     if (b.dataset.mode){ ride.mode = b.dataset.mode; sync(); draw(); return; }
@@ -61,8 +67,9 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   function sync(){
     const k = stopAt(ride.t), stop = trip.stops[k], [name, text] = texts[stop.id];
     if (k !== ride.stop){ ride.stop = k; $(".ride-where").textContent = `${k + 1} of ${trip.stops.length} · ${name}`; $(".ride-text").textContent = text; }
-    $(".ride-time").textContent = `${(ride.t - trip.start).toFixed(2)} s since the start · slowed ${Math.round(slow / ride.speed)} times · ${state(ride.t)}`;
-    slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", `${name}, ${(ride.t - trip.start).toFixed(2)} seconds`);
+    $(".ride-time").textContent = `${trip.about && trip.about(ride.t) ? "about " : ""}${clock(ride.t).toFixed(trip.about && trip.about(ride.t) ? 1 : 2)} s since the start · slowed ${Math.round(slow / ride.speed)} times · ${state(ride.t)}`;
+    if (gauge){ const g = gauge(ride.t); $(".ride-gauge span").textContent = g.label; $(".ride-gauge b").textContent = g.text; $(".ride-gauge i").style.width = g.share * 100 + "%"; $(".ride-gauge i").style.background = g.colour; }
+    slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", `${name}, ${clock(ride.t).toFixed(2)} seconds`);
     $("[data-do=play]").textContent = ride.playing ? "Pause" : ride.t >= trip.end - 1e-6 ? "Ride again" : "Play";
     $("[data-do=previous]").disabled = ride.t <= trip.start + 1e-6; $("[data-do=next]").disabled = k === trip.stops.length - 1;
     $("[data-do=ahead]").disabled = ride.mode !== "ride" || (!inside.look.yaw && !inside.look.pitch);
@@ -84,7 +91,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   function frame(real){
     if (ride.playing){
       if (still()){ wait += real; if (wait > DWELL){ if (ride.stop < trip.stops.length - 1) go(ride.stop + 1); else { ride.playing = false; sync(); } } }
-      else { ride.t = Math.min(trip.end, ride.t + real * ride.speed / slow); if (ride.t >= trip.end) ride.playing = false; sync(); }
+      else { move(Math.min(trip.end, ride.t + real * ride.speed / slow)); if (ride.t >= trip.end) ride.playing = false; sync(); }
     }
     if (visible() && (dirty || ride.mode === "outside")) draw(real);
   }

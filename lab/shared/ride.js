@@ -8,18 +8,18 @@
    pauses and scrubs both ways with the same pictures.
 
    room    { id, colour(col), meshes, objects }
-     mesh  { pts, faces, sign, occludes }  pts are what place(point, out, i) takes.
+     mesh  { pts, faces, sign, occludes, colour }  pts are what place(point, out, i) takes.
            The sign turns each face's normal into the room. occludes marks faces
            that can hide a portal or an object (a wall that bulges inwards).
            behind: always painted first, for a lining outside the walls.
    portal  { id, rooms: [a, b], centre, axis, r, valve }  axis points from a to b.
-           valve: { kind: "av" | "sl", open(t) } or nothing for a plain opening
+      valve: { kind: "av" | "sl", open(t), leaflets } or nothing for a plain opening
    ------------------------------------------------------------------------- */
 const Ride = (() => {
 const { v3, rgb, cmix, rgbs, catmull } = R3D;
 const NEAR = .012;
-/* openings are cut much finer than walls, and count as passed a hair before the eye reaches them:
-   otherwise the picture would lose a corner of the next room for a few frames at every door */
+/* openings are cut much finer than walls, and the eye is never closer than a hair to one:
+   otherwise the picture would lose a corner of the other room for a few frames at every door */
 const FINE = 1e-4, HAIR = 2e-3;
 
 /* --- the path: a smooth curve through points that move with the organ --- */
@@ -55,8 +55,8 @@ function curve(keys){
 }
 
 /* --- the view from inside --- */
-function view(node, trip, { place, colour }){
-  const cv = R3D.makeCanvas(node), look = { yaw: 0, pitch: 0 }, eye = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1], s: 0, room: null };
+function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch: 0 } }){
+  const cv = canvas || R3D.makeCanvas(node), eye = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1], s: 0, room: null };
   const LAG = trip.lag || .3, AHEAD = trip.ahead || .34, path = trip.path;
   let F = 1, CX = 0, CY = 0, col = null, drawn = 0;
   for (const room of trip.rooms) for (const m of room.meshes){ m.n = m.pts.length; m.hp = new Float32Array(m.n * 3); m.cp = new Float32Array(m.n * 3); m.nm = new Float32Array(m.n * 3); m.v = new Float32Array(m.n); }
@@ -97,7 +97,9 @@ function view(node, trip, { place, colour }){
     return out;
   }
   function outline(ctx, poly){ ctx.beginPath(); poly.forEach((q, i) => i ? ctx.lineTo(sx(q), sy(q)) : ctx.moveTo(sx(q), sy(q))); ctx.closePath(); }
-  const offscreen = poly => { let l = 1, r = 1, t = 1, b = 1; for (const q of poly){ const x = sx(q), y = sy(q); if (x > 0) l = 0; if (x < cv.w) r = 0; if (y > 0) t = 0; if (y < cv.h) b = 0; } return l || r || t || b; };
+  /* what can be seen: the canvas, or the box around the opening being looked through */
+  let view = [0, 0, 0, 0];
+  const offscreen = poly => { let l = 1, r = 1, t = 1, b = 1; for (const q of poly){ const x = sx(q), y = sy(q); if (x > view[0]) l = 0; if (x < view[1]) r = 0; if (y > view[2]) t = 0; if (y < view[3]) b = 0; } return l || r || t || b; };
 
   /* a lamp at the eye: brighter where the wall faces it, fading with distance */
   const lamp = (cosine, d) => (.42 + .62 * cosine) * (.16 + .84 * Math.exp(-d * .62));
@@ -168,8 +170,9 @@ function view(node, trip, { place, colour }){
   function leaflets(portal, o){
     if (!portal.leaf){
       const NA = 6, NV = 4, pts = [], faces = [];
-      for (let l = 0; l < 3; l++) for (let i = 0; i <= NV; i++) for (let j = 0; j <= NA; j++) pts.push({ a: (l + j / NA) * 2 * Math.PI / 3 + .4, across: Math.sin(Math.PI * j / NA), v: i / NV, fixed: [0, 0, 0] });
-      const w = NA + 1; for (let l = 0; l < 3; l++) for (let i = 0; i < NV; i++) for (let j = 0; j < NA; j++){ const k = l * w * (NV + 1) + i * w + j; faces.push([k, k + 1, k + w + 1, k + w]); }
+      const N = portal.valve.leaflets || 3;
+      for (let l = 0; l < N; l++) for (let i = 0; i <= NV; i++) for (let j = 0; j <= NA; j++) pts.push({ a: (l + j / NA) * 2 * Math.PI / N + .4, across: Math.sin(Math.PI * j / NA), v: i / NV, fixed: [0, 0, 0] });
+      const w = NA + 1; for (let l = 0; l < N; l++) for (let i = 0; i < NV; i++) for (let j = 0; j < NA; j++){ const k = l * w * (NV + 1) + i * w + j; faces.push([k, k + 1, k + w + 1, k + w]); }
       portal.leaf = loose(pts, faces);
     }
     const [a, b] = portal.across, n = portal.dir, c = portal.ring.c, R = portal.r * 1.02, pocket = portal.valve.kind === "sl";
@@ -188,10 +191,13 @@ function view(node, trip, { place, colour }){
     return portal.rim;
   }
   function drawPortal(ctx, portal, room, t, depth){
-    const next = portal.rooms[0] === room ? portal.rooms[1] : portal.rooms[0], poly = portal.passing ? [] : clipNear(circle(portal).map(toEye), FINE), o = portal.valve ? portal.valve.open(t) : 1;
+    const next = portal.rooms[0] === room ? portal.rooms[1] : portal.rooms[0], poly = clipNear(circle(portal).map(toEye), FINE), o = portal.valve ? portal.valve.open(t) : 1;
     if (poly.length > 2 && !offscreen(poly)){
       ctx.save(); outline(ctx, poly); ctx.clip(); ctx.fillStyle = backdrop(next); ctx.fillRect(0, 0, cv.w, cv.h);
-      if (depth < 2 && o > .03) drawRoom(ctx, next, portal, t, depth + 1);
+      if (depth < 2 && o > .03){
+        const whole = view, X = poly.map(sx), Y = poly.map(sy); view = [Math.max(whole[0], Math.min(...X) - 2), Math.min(whole[1], Math.max(...X) + 2), Math.max(whole[2], Math.min(...Y) - 2), Math.min(whole[3], Math.max(...Y) + 2)];
+        drawRoom(ctx, next, portal, t, depth + 1); view = whole;
+      }
       ctx.restore();
     }
     for (const it of prepare(rim(portal)).sort(far)) paintFace(ctx, it, portal.valve ? col.valve : col.rim);
@@ -202,7 +208,7 @@ function view(node, trip, { place, colour }){
   /* where the leaflets meet, so a shut valve reads as three of them */
   function edges(ctx, leaf){
     const C = leaf.cp; ctx.beginPath();
-    for (let l = 0; l < 3; l++) for (const line of [[0, 7, 14, 21, 28], [28, 29, 30, 31, 32, 33, 34]]){
+    for (let l = 0; l < leaf.n / 35; l++) for (const line of [[0, 7, 14, 21, 28], [28, 29, 30, 31, 32, 33, 34]]){
       const poly = line.map(k => { k = (k + l * 35) * 3; return [C[k], C[k + 1], C[k + 2]]; });
       for (let i = 0; i + 1 < poly.length; i++) if (poly[i][2] > NEAR && poly[i + 1][2] > NEAR){ ctx.moveTo(sx(poly[i]), sy(poly[i])); ctx.lineTo(sx(poly[i + 1]), sy(poly[i + 1])); }
     }
@@ -211,13 +217,14 @@ function view(node, trip, { place, colour }){
   function drawRoom(ctx, id, from, t, depth){
     const room = trip.rooms.find(r => r.id === id), base = room.colour(col), walls = [], front = [];
     for (const m of room.meshes) for (const it of prepare(m)) (m.occludes && m.occludes[it.i] ? front : walls).push(it);
-    walls.sort((a, b) => !!b.m.behind - !!a.m.behind || far(a, b)); for (const it of walls) paintFace(ctx, it, base);
+    walls.sort((a, b) => !!b.m.behind - !!a.m.behind || far(a, b)); for (const it of walls) paintFace(ctx, it, it.m.colour ? it.m.colour(col, it.i) : base);
     /* what a bulging wall can hide: openings, strands and the traveller */
     for (const portal of trip.portals) if (portal !== from && portal.rooms.includes(id)) front.push({ d: Math.hypot(...v3.sub(portal.ring.c, eye.p)), portal });
     for (const o of room.objects || []) for (const s of o.strands(t)) front.push({ d: Math.hypot(...v3.sub(v3.mul(v3.add(s.a, s.b), .5), eye.p)), strand: s });
+    for (const x of sprites) if (x.room === id) front.push({ d: Math.hypot(...v3.sub(x.p, eye.p)), sprite: x });
     if (traveller.room === id) front.push({ d: Math.hypot(...v3.sub(traveller.p, eye.p)), traveller: true });
     front.sort(far);
-    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, base);
+    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) drawSprite(ctx, it.sprite); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, base);
   }
   function drawStrand(ctx, s){
     const poly = clipNear([toEye(s.a), toEye(s.b)]); if (poly.length < 2) return;
@@ -226,6 +233,9 @@ function view(node, trip, { place, colour }){
     for (const [k, x] of s.w > .02 ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.strokeStyle = mixed(s.valve ? col.valve : col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
   }
   const traveller = { p: [0, 0, 0], room: null };
+  /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r }) } */
+  let sprites = [];
+  function drawSprite(ctx, s){ const q = toEye(s.p); if (q[2] < .06) return; const r = s.size / q[2] * F, x = sx(q), y = sy(q); if (x > view[0] - r && x < view[1] + r && y > view[2] - r && y < view[3] + r) s.paint(ctx, { x, y, r }); }
   function drawTraveller(ctx, t){
     const q = toEye(traveller.p); if (q[2] < .05) return;
     const x = sx(q), y = sy(q), r = (trip.travellerSize || .014) / q[2] * F;
@@ -237,20 +247,22 @@ function view(node, trip, { place, colour }){
   }
   function draw(t){
     const { ctx, w, h } = cv;
-    col = colour(); drawn = 0; F = Math.max(w, h) * .6; CX = w / 2; CY = h / 2;
+    col = colour(); drawn = 0; view = [0, w, 0, h]; F = Math.max(w, h) * .6; CX = w / 2; CY = h / 2;
     trip.pose(t); path.read(); aim(t);
     for (const portal of trip.portals){
       const g = ring(portal), e = [0, 0, 0]; place(portal.centre, g.c, 0); place(portal.towards, e, 0);
       const n = portal.dir = v3.norm(v3.sub(e, g.c)), ref = Math.abs(n[0]) < .8 ? [1, 0, 0] : [0, 0, 1], a = v3.norm(v3.sub(ref, v3.mul(n, v3.dot(n, ref)))); portal.across = [a, v3.cross(n, a)];
-      const d = v3.sub(eye.p, g.c), off = v3.dot(d, n); portal.passing = Math.abs(off) < HAIR && Math.hypot(...d) < portal.r;
-      if (portal.passing && portal.rooms.includes(eye.room)) eye.room = portal.rooms[1];
+      const d = v3.sub(eye.p, g.c), off = v3.dot(d, n);
+      /* never in the opening itself: a hair to this side of it or to that */
+      if (Math.abs(off) < HAIR && Math.hypot(...d) < portal.r && portal.rooms.includes(eye.room)){ eye.room = portal.rooms[off < 0 ? 0 : 1]; eye.p = v3.add(eye.p, v3.mul(n, (off < 0 ? -HAIR : HAIR) - off)); }
     }
     const s = trip.position(t); traveller.p = path.at(s); traveller.room = trip.roomAt(s);
+    sprites = trip.sprites ? trip.sprites(t) : [];
     ctx.fillStyle = backdrop(eye.room); ctx.fillRect(0, 0, w, h);
     drawRoom(ctx, eye.room, null, t, 0);
   }
   /* holes: a colour for whatever no wall covers, for the checks */
-  const out = { node, draw, look, eye, traveller, holes: null, get faces(){ return drawn; } };
+  const out = { node, canvas: cv, draw, look, eye, traveller, holes: null, get faces(){ return drawn; } };
   return out;
 }
 return { makePath, curve, view };

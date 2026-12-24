@@ -59,7 +59,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
 | `lab/shared/ride.js`, `ride-controls.js`, `ride.css` | The ride view: a camera that travels inside an organ, and its controls |
-| `lab/rides/` | The rides through the heart. So far, the test ride through the right heart |
+| `lab/rides/` | The rides through the heart. So far, a red blood cell, and the test ride through the right heart |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
@@ -93,7 +93,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
 - ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
-- ≤ ~60 KB of unminified JavaScript per organ model, not counting `r3d.js`.
+- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the shared ride view (≤ ~30 KB).
 
 ## Checks for each queue item
 
@@ -135,29 +135,23 @@ In the lab only, awaiting owner review:
 | Model | Lab check | To review |
 |---|---|---|
 | Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–2.9 / 4.9–5.9 in cloud tests, 1,870 faces on desktop and 796 under slowdown. Turn it all the way round, from above and below too. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
-| Ride view: right heart | `lab/tests/rides.mjs` | 1.6–1.9 / 9.0–10.3 at the slowest frame in cloud tests, 675 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
+| Ride view: right heart | `lab/tests/rides.mjs` | 1.4 / 7.1 at the slowest frame in cloud tests, 454 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
+| Ride: a red blood cell | `lab/tests/rides.mjs` | 2.6 / 8.3 at the slowest frame in cloud tests, 472 faces. Play it once and watch the cell wait at each valve and turn red in the lung. Look around inside the left ventricle, open Outside, and try Reduce motion. Judge the size and number of cells, and whether the lung scene is clear. `lab/rides/README.md` lists what is illustrative. Fact: venous blood from an arm is about 68% saturated at rest. Fact: blood takes about 5 s to cross the lungs. Fact: a red cell loads its oxygen in about the first third of the lung capillary |
 
 Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-Chosen by the owner: three rides through the heart. Do them in this order, each as its own commit under rule 5. They reuse the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves, and the ride view (`lab/shared/ride.js`, `lab/rides/README.md`).
+Chosen by the owner: two more rides through the heart. Do them in this order, each as its own commit under rule 5. They reuse the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves, and the ride view (`lab/shared/ride.js`, `lab/rides/README.md`).
 
-### 1. Ride: a red blood cell
-
-Vena cava → right atrium → tricuspid valve → right ventricle → pulmonary valve and artery → a lung capillary → pulmonary vein → left atrium → mitral valve → left ventricle → aortic valve → aorta.
-
-- The cell moves with the beat: it waits at closed valves and goes when they open. It turns from dark to bright red in the lung capillary, where it squeezes through in single file. The lungs are one short scene.
-- **Done when**: valves, flow and pressures match the heart page at every stop, and the saturation shown matches the body's red cell journey.
-
-### 2. Ride: oxygen
+### 1. Ride: oxygen
 
 An alveolus → across its wall into a red cell, onto haemoglobin → pulmonary vein → left atrium and ventricle → aortic root → a coronary artery → a capillary in the heart muscle → off haemoglobin → a mitochondrion in a heart muscle cell.
 
 - This is the oxygen that feeds the heart itself. It enters the left coronary mostly while the ventricle relaxes. Change of scale (chamber, cell, molecule) is a clear step with its enlargement on the card, not a continuous zoom.
 - **Done when**: it reuses the red cell ride's scenes where the paths overlap, and coronary flow follows the page's curve. Unloading agrees with the page's roughly 70% extraction.
 
-### 3. Ride: the electric current
+### 2. Ride: the electric current
 
 SA node → atrial muscle (Bachmann's bundle branches off to the left atrium) → AV node → bundle of His → left bundle branch → Purkinje fibres → the ventricular muscle, from the inside out.
 

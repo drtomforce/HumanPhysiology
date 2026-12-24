@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride of a red blood cell · 3D lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/ride.css"><link rel="stylesheet" href="style.css">
+<a href="../index.html">3D physiology lab</a> · <a href="index.html">Test ride: the right heart</a>
+<h1>Ride of a red blood cell</h1>
+<p>Follow one red blood cell from the superior vena cava through the right heart, a lung capillary and the left heart to the aorta. It waits at each valve until the beat opens it, and turns bright red in the lung. This is the quickest way through: much of the blood in a ventricle waits for a later beat. The trips between heart and lung are skipped.</p>
+<main><section id="ride" aria-label="Ride of a red blood cell"></section></main>
+<canvas id="inside" data-export-name="Ride of a red blood cell" height="560" tabindex="0" role="img" aria-label="The view from inside the vessels and the heart, just behind the red cell. Drag or use the arrow keys to look around, Home to look ahead and Space to play or pause."></canvas>
+<canvas id="outside" data-export-name="Ride, from outside" height="560" tabindex="0" role="img" aria-label="The see-through heart from outside, with the red cell marked. Drag or use the arrow keys to turn it."></canvas>
+<script src="../shared/r3d.js"></script>
+<script src="../conduction/simulation.js"></script>
+<script>function mulb(n){ let a = n * 2654435761 | 0; a ^= a >>> 15; a = Math.imul(a, 2246822519); a ^= a >>> 13; return ((a >>> 0) % 1000) / 1000; }</script>
+<script src="../conduction/anatomy.js"></script>
+<script src="../conduction/model.js"></script>
+<script src="../shared/ride.js"></script>
+<script src="../shared/ride-controls.js"></script>
+<script src="recording.js"></script>
+<script src="rooms.js"></script>
+<script src="right-heart.js"></script>
+<script src="left-heart.js"></script>
+<script src="lung.js"></script>
+<script src="red-cell.js"></script>
+<script src="texts.js"></script>
+<script src="stage.js"></script>
+<script src="red-cell-page.js"></script>
+</html>

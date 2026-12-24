@@ -60,6 +60,32 @@ export async function checkConduction(browser, base, dir, timed = true) {
   });
   assert.deepEqual(wiring, []);
 
+  // Solid from every side: closed bodies, nothing poking out, and the vena cava clear of the ventricles.
+  const solid = await page.evaluate(() => {
+    const A = Anatomy, m = __cond3d, out = [], at = q => { const P = [0,0,0]; A.place(q, P, 0); return P; }, dot = R3D.v3.dot;
+    const part = p => m.meshes.find(x => x.part === p && x.look !== "out"), axes = [[1,0,0],[0,1,0],[0,0,1]].map(A.h2w);
+    for (const p of ["myocardium","lv","rv","ra","la"]) {
+      // in a closed body every edge joins two faces (points in the same place count as one)
+      A.setPose(1, 0, 0);
+      const x = part(p), key = x.pts.map(q => at(q).map(v => Math.round(v * 60)).join()), edges = new Map();
+      // (the right ventricle has two seams: across its lid, in the valve plane, and at its tip, where the walls must touch)
+      for (const f of x.faces) for (let i = 0; i < 4; i++) { const a = key[f[i]], b = key[f[(i+1)%4]]; if (a !== b && !(p === "rv" && ["lid", "tip"].some(k => [f[i], f[(i+1)%4]].every(j => k === "lid" ? x.pts[j].lid : x.pts[j].u > .835)))) { const k = a < b ? a + "|" + b : b + "|" + a; edges.set(k, (edges.get(k) || 0) + 1); } }
+      const open = [...edges.values()].filter(n => n % 2).length; if (p === "rv") for (const q of x.pts) if (q.u > .835 && q.rho > 1.001) out.push(["rv open at the tip", q.phi, q.rho]);
+      if (open) out.push([p, "open edges", open]);
+    }
+    for (const volume of [1.05, .6, .25]) {
+      A.setPose(volume, 0, 0);
+      for (const q of part("rv").pts) if (!q.lid && q.rho > A.outer(q.u, q.phi) + .005) out.push(["rv outside the heart", q.u, q.phi, q.rho - A.outer(q.u, q.phi)]);
+      const side = p => dot(m.CAVA.n, p.map((v, k) => v - m.CAVA.p[k]));
+      if (Math.max(...part("myocardium").pts.map(q => side(at(q)))) > .03) out.push(["ventricles past the plane", volume]);
+    }
+    const cava = m.meshes.find(x => x.part === "ivc");
+    for (let k = 0; k < cava.n; k++) { const w = [...cava.hp.slice(k*3, k*3+3)], p = axes.map(e => dot(e, w)); if (dot(m.CAVA.n, p.map((v, i) => v - m.CAVA.p[i])) < -.03) out.push(["vena cava past the plane", k]); }
+    for (const id of ["aorta","pulmonaryTrunk"]) { const x = m.meshes.find(y => y.part === id); for (let k = 0; k < 7; k++) if (Math.abs(dot(axes[1], [...x.hp.slice(k*3, k*3+3)])) > .01) out.push([id, "does not start on the valve plane"]); }
+    return out.slice(0, 8);
+  });
+  assert.deepEqual(solid, []);
+
   // The 3D wave against the 2D figure, at the same moments of every rhythm.
   const seen = await page.evaluate(() => {
     const out = {}, m = __cond3d, wall = w => m.meshes.filter(x => x.wave === w), lit = part => Math.max(...m.wires.filter(w => w.part === part).flatMap(w => [...w.lit]));
@@ -124,6 +150,11 @@ export async function checkConduction(browser, base, dir, timed = true) {
     await go(...m);
     await page.locator("main").screenshot({ path: join(dir, `conduction-${String(i+1).padStart(2,"0")}-${m[0]}-${m[3]}.png`) });
   }
+  // All round, for the eye: twelve oblique angles in one picture.
+  await page.evaluate(() => { document.body.insertAdjacentHTML("beforeend", '<canvas id="round" width="1600" height="1080"></canvas>'); const x = document.querySelector("#round").getContext("2d"), n = model.node;
+    for (let i = 0; i < 12; i++) { model.cam.spin = false; model.cam.yaw = model.cam.ty = 30 + 90 * (i % 4); model.cam.pitch = model.cam.tp = [35, 0, -35][i / 4 | 0]; frame(0, 0); x.drawImage(n, i % 4 * 400, (i / 4 | 0) * 360, 400, 400 * n.height / n.width); } });
+  await page.locator("#round").screenshot({ path: join(dir, "conduction-15-all-round.png") });
+  await page.evaluate(() => { document.querySelector("#round").remove(); model.cam.yaw = model.cam.ty = -14; });
   // Controls.
   await page.click('#parts [data-id="lbb"]');
   assert(await page.evaluate(() => selected === "lbb" && document.querySelector("#note").textContent.includes("left bundle branch") && model.cam.ty % 360 === -90));

@@ -82,9 +82,9 @@ const ATRIA = {
   ra: { c: [-.78, .43, .02], r: [.46, .45, .5], e: 2.3 },
   la: { c: [.15, .42, -.45], r: [.58, .41, .45], e: 2.3 }
 };
-/* the point of an atrium's wall in a direction, k = 1 the outside, .88 the inside */
-function atrialPoint(id, dir, k = 1){
-  const A = ATRIA[id], q = Math.pow(dir.reduce((n, d, i) => n + Math.pow(Math.abs(d / A.r[i]), A.e), 0), -1 / A.e) * k;
+/* the point of an atrium's wall in a direction, k = 1 the outside, .88 the inside. A higher e makes it boxier */
+function atrialPoint(id, dir, k = 1, e = ATRIA[id].e){
+  const A = ATRIA[id], q = Math.pow(dir.reduce((n, d, i) => n + Math.pow(Math.abs(d / A.r[i]), e), 0), -1 / e) * k;
   return { atrium: id, d: dir.map(d => d * q) };
 }
 function putAtrial(q, P, i){ const c = ATRIA[q.atrium].c, k = pose.atria; P[i] = c[0] + q.d[0] * k; P[i + 1] = c[1] + q.d[1] * k; P[i + 2] = c[2] + q.d[2] * k; }

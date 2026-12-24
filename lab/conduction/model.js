@@ -1,16 +1,21 @@
 /* -------------------------------------------------------------------------
    THE CONDUCTION SYSTEM IN 3D: a see-through beating heart with its wiring.
-   The far walls are solid, the near wall is one translucent sheet, and the
-   wiring stays visible through both. All timing comes from Heart, as in
+   The heart is a few closed bodies: the ventricles, each atrium and the great
+   vessels. Each body has a solid far wall and a translucent near one. They are
+   drawn whole, from the back to the front, so the order holds from any side.
+   The wiring stays visible through all of them. All timing comes from Heart, as in
    the 2D figure: nothing here keeps its own clock.
    ------------------------------------------------------------------------- */
 function conductionModel(node, { reducedMotion = false, onSelect = () => {}, onDraw = null } = {}) {
 const { v3, rgb, cmix, rgbs, newell, centroid } = R3D, { h2w, setPose, pose, place, wires, band } = Anatomy;
 const cv = R3D.makeCanvas(node), DC = 7;
 const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true };
-const { meshes, mesh, tube, begin, xform, faceDir, faces, paint } = R3D.scene(cam, h2w, DC);
+const { meshes, mesh, tube, begin, xform, rotN, faces, paint } = R3D.scene(cam, h2w, DC);
 const near = document.createElement("canvas"), nearCtx = near.getContext("2d");
 let col = null, sel = null, hover = null, drag = null, F = 1, shape = null, sheet = [], walls = [], slow = false, samples = -24, cost = 0, slowWindows = 0;
+
+/* the plane between the ventricles and the inferior vena cava */
+const CAVA = { n: [-.88, 0, -.47], p: [-.82, 0, -.44] };
 
 /* ---------- meshes ---------- */
 /* look: "in" shows the faces seen from inside (the far wall), "out" the near side */
@@ -18,7 +23,7 @@ function gridMesh(part, look, g, open, wave){
   const faces = [];
   for (let i = 0; i < g.nu; i++) for (let j = 0; j < g.nv; j++) faces.push([i * g.nv + j, i * g.nv + (j + 1) % g.nv, (i + 1) * g.nv + (j + 1) % g.nv, (i + 1) * g.nv + j]);
   const m = mesh("wall", part, g.rows.length, faces, { pts: g.rows, look, wave, front: new Float32Array(g.rows.length), on: new Float32Array(g.rows.length) });
-  m.times = g.rows.map(wave === "atria" ? Anatomy.atrialTime : Anatomy.ventricularTimes);
+  m.times = g.rows.map(wave === "atria" ? Anatomy.atrialTime : q => Anatomy.ventricularTimes(q.as || q));
   if (wave === "atria") m.chaos = g.rows.map(q => { const p = Anatomy.rest(q); return [Math.hypot(p[0] + 1.1, p[1] - .6, p[2]) * 5.2, Math.hypot(p[0] - .5, p[1] - .2, p[2] + .5) * 6.1, Math.hypot(p[0] + .3, p[1] - .9, p[2] + .3) * 7.3]; });
   return m;
 }
@@ -26,25 +31,50 @@ function atrium(id, nu, nv, k){
   const rows = [];
   for (let i = 0; i <= nu; i++) for (let j = 0; j < nv; j++){
     const a = Math.PI * clamp(i / nu, .004, .996), b = 2 * Math.PI * j / nv, r = Anatomy.ATRIA[id].r;
-    rows.push(Anatomy.atrialPoint(id, [Math.sin(a) * Math.cos(b) * r[0], Math.cos(a) * r[1], Math.sin(a) * Math.sin(b) * r[2]], k));
+    /* the lower half is boxier, so the atrium stands on the valve plane instead of balancing on it */
+    rows.push(Anatomy.atrialPoint(id, [Math.sin(a) * Math.cos(b) * r[0], Math.cos(a) * r[1], Math.sin(a) * Math.sin(b) * r[2]], k, a > Math.PI / 2 ? 5 : undefined));
   }
   return { rows, nu, nv };
+}
+/* close a chamber at the apex and at the valve plane: a last ring of the grid at each end, drawn together */
+const MIDDLE = Anatomy.wallPoint(0, 0, 0);
+function closed(g, base = () => MIDDLE){
+  const first = g.rows.slice(0, g.nv), last = g.rows.slice(-g.nv);
+  const lid = first.map(q => ({ mix: [q, base(q)], t: 1, u: q.u, rho: q.rho, phi: q.phi, lid: true }));
+  const tip = last.map(q => ({ ...Anatomy.wallPoint(q.u, 0, q.phi), as: q }));
+  return { rows: [...lid, ...g.rows, ...tip], nu: g.nu + 2, nv: g.nv };
+}
+/* At the back the septum reaches the outside of the heart sooner than at the front, so the right ventricle ends there */
+const RV_BACK = 62;
+function rightChamber(nu, nv){
+  const g = Anatomy.rightChamber(nu, nv), turn = phi => phi > 180 ? 180 + (phi - 180) * RV_BACK / Anatomy.RV_HALF : phi;
+  g.rows = g.rows.map((q, i) => { const phi = turn(q.phi), septum = q.rho === 1; return Object.assign(Anatomy.wallPoint(q.u, septum || i >= nu * nv ? 1 : Anatomy.rvFree(q.u, phi), phi), { septum }); });
+  /* its lid closes across the crescent, from each point of the free wall to the septum opposite */
+  const lid = g.rows.slice(0, nv).map(q => ({ mix: [q, Anatomy.wallPoint(0, (1 + Anatomy.rvFree(0, q.phi)) / 2, q.phi)], t: 1, u: q.u, rho: q.rho, phi: q.phi, septum: q.septum, lid: true }));
+  return { rows: [...lid, ...g.rows], nu: nu + 1, nv };
 }
 function geometry(low){
   meshes.length = 0;
   const a = low ? [5, 10] : [8, 16], v = low ? [7, 16] : [10, 24];
-  const heart = gridMesh("myocardium", "in", Anatomy.shell(...v), true, "ventricles");
-  const lv = gridMesh("lv", "in", Anatomy.leftChamber(v[0] - 2, v[1] - 4), true, "ventricles");
-  const rv = gridMesh("rv", "in", Anatomy.rightChamber(v[0] - 2, low ? 16 : 26), true, "ventricles");
+  const heart = gridMesh("myocardium", "in", closed(Anatomy.shell(...v)), true, "ventricles");
+  const lv = gridMesh("lv", "in", closed(Anatomy.leftChamber(v[0] - 2, v[1] - 4)), true, "ventricles");
+  const rv = gridMesh("rv", "in", rightChamber(v[0] - 2, low ? 16 : 26), true, "ventricles");
   for (const id of ["ra", "la"]) gridMesh(id, "in", atrium(id, ...a, .88), false, "atria");
   const outside = ["ra", "la"].map(id => gridMesh(id, "out", atrium(id, ...a, 1), false, "atria"));
   const per = low ? 1 : 2, nr = low ? 8 : 12, at = p => h2w(p);
-  tube("svc", at([-.72, .8, 0]), [[0, 0, 0], [-.05, .34, -.02], [-.07, .7, .02]], .19, "co2", per, nr);
-  tube("ivc", at([-.86, .06, -.16]), [[0, 0, 0], [.0, -.45, -.12], [.05, -.85, -.24]], .2, "co2", per, nr);
-  tube("aorta", at([-.16, .02, .12]), [[0, 0, 0], [-.05, .4, .02], [-.08, .8, 0], [.02, 1.16, -.16], [.26, 1.34, -.46]], .24, "o2", per, nr);
-  tube("pulmonaryTrunk", at([.02, .02, .68]), [[0, 0, 0], [.06, .32, -.06], [.17, .62, -.24], [.36, .84, -.52]], .22, "co2", per, nr);
+  /* the arteries spring from the valve plane, the veins open into their atrium */
+  tube("svc", at([-.72, .74, 0]), [[0, 0, 0], [-.05, .38, -.02], [-.07, .76, .02]], .17, "co2", per, nr);
+  tube("ivc", at([-1.02, .1, -.3]), [[0, 0, 0], [-.02, -.26, -.1], [0, -.5, -.2]], .16, "co2", per, nr);
+  tube("aorta", at([-.16, 0, .16]), [[0, 0, 0], [-.05, .4, .02], [-.08, .8, 0], [.02, 1.16, -.16], [.26, 1.34, -.46]], .22, "o2", per, nr);
+  tube("pulmonaryTrunk", at([.02, 0, .6]), [[0, 0, 0], [.06, .32, -.06], [.17, .62, -.24], [.36, .84, -.52]], .2, "co2", per, nr);
   for (const y of [.54, .28]) tube("pulmonaryVeins", at([.6, y, -.6]), [[0, 0, 0], [.24, .02, 0], [.46, .04, .02]], .09, "o2", low ? 1 : 2, low ? 7 : 9);
   for (const m of meshes) if (m.kind === "tube") for (let k = 0; k < m.n; k++){ const q = m.rings[k]; for (let i = 0; i < 3; i++) m.hp[k * 3 + i] = q.c[i] + q.e[i] * m.r * q.s; }
+  /* cut the arteries along the valve plane, so their lower end is never in sight */
+  const up = h2w([0, 1, 0]);
+  for (const m of meshes) if (m.part === "aorta" || m.part === "pulmonaryTrunk"){
+    const axis = v3.norm(v3.sub(m.pts[1], m.pts[0]));
+    for (let k = 0; k < nr; k++){ const p = [m.hp[k * 3], m.hp[k * 3 + 1], m.hp[k * 3 + 2]], d = v3.dot(p, up) / v3.dot(axis, up); for (let i = 0; i < 3; i++) m.hp[k * 3 + i] = p[i] - axis[i] * d; }
+  }
   const was = { ...pose };
   setPose(1, 0, 0); build();
   /* which way each face looks */
@@ -53,6 +83,7 @@ function geometry(low){
     let ref;
     if (m.kind === "tube") ref = i === m.faces.length - 2 ? m.pts[1] : i === m.faces.length - 1 ? m.pts[m.pts.length - 2] : m.rings[f[0]].c;
     else if (m.wave === "atria") ref = Anatomy.ATRIA[m.part].c;
+    else if (m.pts[f[0]].lid) ref = v3.add(c, [0, -1, 0]);      /* a lid lies above its chamber */
     else if (m === rv){
       /* the middle of the crescent at this height and angle */
       const q = m.pts[f[0]], r = m.pts[f[1]], phi = Math.min(q.phi, r.phi) + Math.abs(q.phi - r.phi) / 2, u = (q.u + m.pts[f[2]].u) / 2;
@@ -61,8 +92,8 @@ function geometry(low){
     m.sign[i] = (v3.dot(n, v3.sub(c, ref)) >= 0 ? 1 : -1) * (m.look === "in" ? -1 : 1);
   });
   /* how far each face is set back in the drawing order */
-  heart.back = heart.faces.map(() => .7); lv.back = lv.faces.map(() => .25);
-  rv.back = rv.faces.map(f => rv.pts[f[0]].rho === 1 && rv.pts[f[1]].rho === 1 ? 0 : .5);
+  heart.back = heart.faces.map(() => 6); lv.back = lv.faces.map(() => 2);
+  rv.back = rv.faces.map(f => rv.pts[f[0]].septum && rv.pts[f[1]].septum && !rv.pts[f[0]].lid ? 0 : 4);
   for (const m of meshes) m.drawItems.forEach((it, k) => it.k = k);
   /* the near wall is drawn on its own, so the renderer doesn't light it */
   for (const m of outside) meshes.splice(meshes.indexOf(m), 1);
@@ -167,7 +198,27 @@ function material(m, i, c){
   if (front > .01) base = cmix(base, c.front, Math.min(.9, front));
   return base;
 }
-const shown = m => m.kind === "tube" ? cam.vessels : true;
+/* the end where a vessel joins the heart is never shown */
+const shown = ({ m, k }) => m.kind !== "tube" || cam.vessels && k !== m.faces.length - 2;
+/* Which body is in front. The valve plane divides the ventricles from everything above them, and a slanting plane
+   divides them from the inferior vena cava, so the eye's side of each plane settles it exactly. */
+const eyeSide = (n, p) => { const c = [0, 0, 0], s = [0, 0], d = rotN(n, true); xform(p, c, s, 1, true); return -d[0] * c[0] - d[1] * c[1] + d[2] * (DC - c[2]); };
+const depthOf = p => { const c = [0, 0, 0], s = [0, 0]; xform(p, c, s, 1, true); return c[2]; };
+/* a body's near wall: faint and smooth, so half the resolution is enough. The small atria, and slow or small screens, skip the extra layer */
+function drawNear(ctx, list){
+  if (!cam.wall) return;
+  if (shape.low || list[0].wave === "atria"){ ctx.globalAlpha = .3; drawSheet(ctx, list, false); ctx.globalAlpha = 1; return; }
+  const { w, h } = cv, nw = Math.round(node.width / 2), nh = Math.round(node.height / 2);
+  if (near.width !== nw || near.height !== nh){ near.width = nw; near.height = nh; }
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (const m of list) for (let k = 0; k < m.n; k++){ const x = m.sp[k * 2], y = m.sp[k * 2 + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  x0 = Math.max(0, Math.floor(x0 - 3)); y0 = Math.max(0, Math.floor(y0 - 3)); x1 = Math.min(w, Math.ceil(x1 + 3)); y1 = Math.min(h, Math.ceil(y1 + 3));
+  if (x1 <= x0 || y1 <= y0) return;
+  nearCtx.setTransform(nw / w, 0, 0, nh / h, 0, 0); nearCtx.clearRect(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12);
+  drawSheet(nearCtx, list);
+  const kx = nw / w, ky = nh / h;
+  ctx.globalAlpha = .3; ctx.drawImage(near, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
+}
 function draw(){
   const { ctx, w, h } = cv, low = slow || w < 480;
   if (!shape || low !== shape.low) geometry(low);
@@ -179,26 +230,27 @@ function draw(){
   for (const m of meshes) xform(m.hp, m.cp, m.sp, m.n, m.kind !== "tube");
   for (const v of wires){ for (let i = 0; i < v.n; i++) place(v.S[i], v.hp, i * 3); xform(v.hp, v.cp, v.sp, v.n, true); }
   for (let i = 1; i < sheet.length; i++){ const m = sheet[i]; xform(m.hp, m.cp, m.sp, m.n, true); }
-  const all = faces(material, col, sel, null, ctx), far = [];
-  for (const it of all) if (shown(it.m)){
-    /* The left chamber is convex and the right one wraps around it. So wherever faces are close, the order
-       from the back is: the outside of the heart, the right free wall, the left chamber, the septum's right side. */
-    if (it.m.back) it.z -= it.m.back[it.k];
-    far.push(it);
+  const all = faces(material, col, sel, null, ctx), lower = [], upper = [], cava = [];
+  const atria = { ra: depthOf(Anatomy.ATRIA.ra.c), la: depthOf(Anatomy.ATRIA.la.c) };
+  for (const it of all) if (shown(it)){
+    const { m } = it;
+    if (m.wave === "ventricles"){
+      /* The left chamber is convex and the right one wraps around it. So the order from the back is:
+         the outside of the heart, the right free wall, the left chamber, the septum's right side. */
+      it.z -= m.back[it.k]; lower.push(it);
+    } else if (m.wave === "atria"){ it.z = atria[m.part] - .02 + it.z * .001; upper.push(it); }
+    else (m.part === "ivc" ? cava : upper).push(it);
   }
-  drawBand(far);
+  drawBand(lower);
   /* small or slow screens draw the wiring once, over the walls */
-  if (!low) for (const v of wires) for (let i = 0; i < v.n - 1; i += 5){ const j = Math.min(v.n - 1, i + 5); far.push({ z: Math.max(v.cp[i * 3 + 2], v.cp[j * 3 + 2]) + .1, t: 1, v, i, j }); }
-  paint(ctx, far, drawPiece, col, sel);
-  if (cam.wall){
-    /* the sheet is faint and smooth, so half the resolution is enough */
-    const nw = Math.round(node.width / 2), nh = Math.round(node.height / 2);
-    if (near.width !== nw || near.height !== nh){ near.width = nw; near.height = nh; }
-    nearCtx.setTransform(nw / w, 0, 0, nh / h, 0, 0);
-    nearCtx.clearRect(0, 0, w, h);
-    drawSheet(nearCtx);
-    ctx.globalAlpha = .3; ctx.drawImage(near, 0, 0, w, h); ctx.globalAlpha = 1;
+  if (!low) for (const v of wires) for (let i = 0; i < v.n - 1; i += 5){
+    const j = Math.min(v.n - 1, i + 5), z = Math.max(v.cp[i * 3 + 2], v.cp[j * 3 + 2]) + .1, above = v.leg === "inter" || v.leg === "bach";
+    (above ? upper : lower).push({ z: above ? (v.S[i].atrium === "la" ? atria.la : atria.ra) : z, t: 1, v, i, j });
   }
+  for (const m of sheet) if (m.wave === "atria") upper.push({ z: atria[m.part] + .02, t: 1, sheet: [m] });
+  const ventricles = () => { paint(ctx, lower, drawPiece, col, sel); drawNear(ctx, sheet.slice(0, 1)); }, inferior = () => paint(ctx, cava, drawPiece, col, sel), rest = () => paint(ctx, upper, drawPiece, col, sel);
+  const beside = eyeSide(CAVA.n, CAVA.p) > 0 ? [ventricles, inferior] : [inferior, ventricles];
+  for (const body of eyeSide([0, 1, 0], [0, 0, 0]) > 0 ? [...beside, rest] : [rest, ...beside]) body();
   /* the wiring shows through the wall */
   for (const v of wires) drawWire(ctx, v, 0, v.n - 1, low ? .8 : .5);
   drawNodes(ctx);
@@ -211,8 +263,8 @@ function draw(){
 }
 /* the near wall, in a few flat tones: every face of one tone is a single path */
 const tones = new Map();
-function drawSheet(ctx){
-  for (const m of sheet){
+function drawSheet(ctx, list, edges = true){
+  for (const m of list){
     for (const list of tones.values()) list.length = 0;
     const P = m.cp, flip = m.look === "in" ? -1 : 1;
     for (let i = 0; i < m.faces.length; i++){
@@ -234,7 +286,7 @@ function drawSheet(ctx){
       ctx.beginPath();
       for (const f of list){ ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]); ctx.lineTo(S[f[1] * 2], S[f[1] * 2 + 1]); ctx.lineTo(S[f[2] * 2], S[f[2] * 2 + 1]); ctx.lineTo(S[f[3] * 2], S[f[3] * 2 + 1]); ctx.closePath(); }
       let c = cmix(col.myo, m.wave === "atria" ? col.wave : col.waveV, on * .82); if (front) c = cmix(c, col.front, front * .9);
-      ctx.fillStyle = ctx.strokeStyle = rgbs(c, .62 + .62 * lit); ctx.lineWidth = 1.4; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle = rgbs(c, .62 + .62 * lit); ctx.lineWidth = 1.4; ctx.fill(); if (edges) ctx.stroke();
     }
   }
 }
@@ -242,6 +294,7 @@ const px = (v, i, w) => w * F * DC / (DC - v.cp[i * 3 + 2]);
 function drawBand(items){ items.push({ z: Math.max(band.cp[2], band.cp[(band.n - 1) * 3 + 2]) + .05, t: 1, v: band, i: 0, j: band.n - 1, muscle: true }); }
 function trace(ctx, v, i, j){ ctx.beginPath(); ctx.moveTo(v.sp[i * 2], v.sp[i * 2 + 1]); for (let k = i + 1; k <= j; k++) ctx.lineTo(v.sp[k * 2], v.sp[k * 2 + 1]); }
 function drawPiece(ctx, it, c){
+  if (it.sheet) return drawNear(ctx, it.sheet);
   if (it.muscle){ trace(ctx, it.v, it.i, it.j); ctx.lineCap = "round"; ctx.strokeStyle = rgbs(c.myo2, .9); ctx.lineWidth = px(it.v, 0, .13); ctx.stroke(); ctx.strokeStyle = rgbs(c.myo, 1.08); ctx.lineWidth = px(it.v, 0, .09); ctx.stroke(); return; }
   drawWire(ctx, it.v, it.i, it.j, 1);
 }
@@ -293,6 +346,11 @@ function drawNodes(ctx){
 const at = (part, k, f) => { const v = wires.filter(w => w.part === part)[k]; return [v, Math.round((v.n - 1) * f)]; };
 const NAMES = [["saNode", "SA node", atrialWire, 0], ["bachmann", "Bachmann’s bundle", ...at("bachmann", 0, .78)], ["avNode", "AV node", atrialWire, atrialWire.n - 1], ["his", "Bundle of His", ...at("his", 0, .6)],
   ["lbb", "Left bundle branch", ...at("lbb", 1, .55)], ["rbb", "Right bundle branch", ...at("rbb", 0, .55)], ["moderator", "Moderator band", ...at("rbb", 1, .55)], ["purkinje", "Purkinje fibres", ...at("purkinje", 0, .8)]];
+/* does a body lie over this point of the screen? */
+function covers(m, x, y){
+  const S = m.sp;
+  return m.faces.some(f => { let inside = false; for (let a = 0, b = 3; a < 4; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; } return inside; });
+}
 const widths = new Map();
 function widthOf(ctx, name){ const k = ctx.font + name; let x = widths.get(k); if (x === undefined) widths.set(k, x = ctx.measureText(name).width); return x; }
 function drawLabels(ctx, w, h){
@@ -305,11 +363,16 @@ function drawLabels(ctx, w, h){
     for (let k = 0; k < m.n; k++){ x += m.sp[k * 2]; y += m.sp[k * 2 + 1]; z += m.cp[k * 3 + 2]; }
     return { name, x: x / m.n, y: y / m.n, z: z / m.n };
   });
+  const above = eyeSide([0, 1, 0], [0, 0, 0]) > 0;
   for (const { name, x, y, z } of chambers){
     /* a chamber hidden straight behind another gives up its name */
     if (chambers.some(c => c.z > z && Math.abs(c.x - x) < 26 && Math.abs(c.y - y) < 16)) continue;
+    /* fainter when another chamber stands in front */
+    const atrium = name[1] === "A", hidden = atrium !== above && sheet.some(m => (m.wave === "atria") !== atrium && covers(m, x, y));
+    ctx.globalAlpha = hidden ? .5 : 1;
     ctx.strokeStyle = "rgba(60,25,20,.45)"; ctx.lineWidth = 3; ctx.strokeText(name, x, y); ctx.fillStyle = "#fff"; ctx.fillText(name, x, y);
   }
+  ctx.globalAlpha = 1;
   if (cam.labels === "chambers"){ ctx.restore(); return; }
   const list = NAMES.map(([id, name, v, i]) => ({ id, name, x: v.sp[i * 2], y: v.sp[i * 2 + 1] })), mid = list.reduce((n, l) => n + l.x, 0) / list.length;
   for (const right of [false, true]){
@@ -358,5 +421,5 @@ node.addEventListener("keydown", e => {
   e.preventDefault(); cam.spin = false; cam.ty += k[0]; cam.tp = clamp(cam.tp + k[1], -80, 80); onSelect(undefined);
 });
 geometry(cv.w < 480);
-return { node, cam, step, draw, focusPart, select, view, now, wires, meshes, get low(){ return shape && shape.low; }, get faceCount(){ return [...meshes, ...sheet].reduce((n, m) => n + m.faces.length, 0); } };
+return { node, cam, step, draw, focusPart, select, view, now, wires, meshes, sheet: () => sheet, CAVA, get low(){ return shape && shape.low; }, get faceCount(){ return [...meshes, ...sheet].reduce((n, m) => n + m.faces.length, 0); } };
 }

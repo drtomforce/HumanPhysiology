@@ -134,7 +134,7 @@ In the lab only, awaiting owner review:
 
 | Model | Lab check | To review |
 |---|---|---|
-| Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–3.3 / 6.7–9.5 in cloud tests, 1,708 faces on desktop and 692 under slowdown. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
+| Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–2.9 / 4.9–5.9 in cloud tests, 1,870 faces on desktop and 796 under slowdown. Turn it all the way round, from above and below too. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
 | Ride view: right heart | `lab/tests/rides.mjs` | 1.6–1.9 / 9.0–10.3 at the slowest frame in cloud tests, 675 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
 
 Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.

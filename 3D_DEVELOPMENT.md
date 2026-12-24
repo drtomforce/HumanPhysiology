@@ -57,6 +57,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/shared/panel.js` | The view and layer controls and the labels, shared by every lab model except the heart and lungs, which draw their own |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
+| `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
@@ -127,53 +128,49 @@ Ten organs are live, each in `organs/<organ>.html`. To review one, compare the l
 | Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
 | Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
 
-Measure Spin on a real phone for the last five. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
+In the lab only, awaiting owner review:
+
+| Model | Lab check | To review |
+|---|---|---|
+| Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–3.3 / 6.7–9.5 in cloud tests, 1,708 faces on desktop and 692 under slowdown. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
+
+Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-Chosen by the owner: the heart's conduction system, then three rides through the heart. Do them in this order, each as its own commit under rule 5. The model comes first because the rides reuse its geometry and clock.
+Chosen by the owner: three rides through the heart. Do them in this order, each as its own commit under rule 5. They reuse the conduction model's geometry (`lab/conduction/anatomy.js`) and simulated heart (`lab/conduction/simulation.js`), which draw nothing themselves.
 
-### 1. The heart's conduction system in 3D
-
-A see-through beating heart with its wiring inside, in `lab/conduction/` (checks ID `conduction`). The reference is the 2D figure `#conductionFig` on the heart deep dive.
-
-- **Parts**, with the page's ids: `saNode`, `internodal`, `bachmann`, `avNode`, `his`, `rbb` (through the moderator band), `lbb` (front and back fascicles), `purkinje`. Start from the lab heart's shape, tilt and beat (`lab/heart/model.js`), which has only an outer surface: add the septum and the inner walls of the four chambers, which the rides also need.
-- **The wave**: a bright front spreads over the atria, waits at the AV node, runs down the bundle and branches, then crosses the ventricles from the inside out and from the apex to the base. The muscle squeezes after the wave reaches it. An ECG strip below shares the same clock.
-- **State**: take the timing from the page as `animateConduction` does (`Heart.S.t`, `P`, `V`, `pend`, `rhythm`, `Heart.qtFor`). Never time the wave separately. The lab stubs have no electrical events yet, so add them.
-- **Controls**: the page's nine rhythms (`RHYTHM_IDS`), rate, and slow motion to ⅒. Camera buttons as under Promotion.
-- **Done when**: in each rhythm the wave agrees with the 2D figure and the ECG at the same moment. A blocked P wave stops at the AV node in Wenckebach and below it in Mobitz II. In a bundle branch block the blocked side lights up late, through the muscle. In atrial fibrillation there is no single atrial front. The wiring stays inside the walls through the whole beat (Internal structures, above), and the budgets hold.
-
-### 2. The 3D ride view
+### 1. The 3D ride view
 
 A new view that all three rides share: the camera travels inside the heart instead of turning around it. Put the engine in `lab/shared/ride.js` and the pages in `lab/rides/` (checks ID `rides`). Test it first on an empty path through the right heart.
 
-- **Camera**: it follows a smooth path, looking ahead, and never passes through a wall or a closed valve. The renderer needs three additions: a camera with a position and direction (`r3d.js` only orbits), clipping of faces that cross or lie behind the camera (its projection breaks there), and walls that can be seen from inside. Leave the existing models' output unchanged.
+- **Camera**: it follows a smooth path, looking ahead, and never passes through a wall or a closed valve. The renderer needs three additions: a camera with a position and direction (`r3d.js` only orbits), clipping of faces that cross or lie behind the camera (its projection breaks there), and walls that can be seen from inside. Leave the existing models' output unchanged. The chambers have no valves yet, and their openings into the great vessels are not modelled: add both.
 - **Controls**: play and pause, speed, a scrubber with named stops, previous and next, look around by dragging or with the arrow keys, and a switch between *Ride* (just behind the traveller) and *Outside* (the see-through heart with the traveller marked). A small map always shows where the reader is.
 - **Card**: the stop's name, a sentence or two, the real elapsed time and how much it is slowed down or enlarged. Follow the journeys on the body (README, Journeys) for wording and scrubbing.
 - **Comfort**: no roll, shake or sudden turns. With Reduce motion, the ride is a set of still stops with a fade between them.
 - **Done when**: the test ride plays and scrubs both ways without holes, flashes or crossed walls, works with the keyboard and on a phone, and meets the frame-time budgets at its worst frame, not only on average. Draw only the stretch near the camera if needed.
 
-### 3. Ride: a red blood cell
+### 2. Ride: a red blood cell
 
 Vena cava → right atrium → tricuspid valve → right ventricle → pulmonary valve and artery → a lung capillary → pulmonary vein → left atrium → mitral valve → left ventricle → aortic valve → aorta.
 
 - The cell moves with the beat: it waits at closed valves and goes when they open. It turns from dark to bright red in the lung capillary, where it squeezes through in single file. The lungs are one short scene.
 - **Done when**: valves, flow and pressures match the heart page at every stop, and the saturation shown matches the body's red cell journey.
 
-### 4. Ride: oxygen
+### 3. Ride: oxygen
 
 An alveolus → across its wall into a red cell, onto haemoglobin → pulmonary vein → left atrium and ventricle → aortic root → a coronary artery → a capillary in the heart muscle → off haemoglobin → a mitochondrion in a heart muscle cell.
 
 - This is the oxygen that feeds the heart itself. It enters the left coronary mostly while the ventricle relaxes. Change of scale (chamber, cell, molecule) is a clear step with its enlargement on the card, not a continuous zoom.
 - **Done when**: it reuses the red cell ride's scenes where the paths overlap, and coronary flow follows the page's curve. Unloading agrees with the page's roughly 70% extraction.
 
-### 5. Ride: the electric current
+### 4. Ride: the electric current
 
 SA node → atrial muscle (Bachmann's bundle branches off to the left atrium) → AV node → bundle of His → left bundle branch → Purkinje fibres → the ventricular muscle, from the inside out.
 
 - The traveller is the wavefront, not a particle: no single charge makes this trip. Say so on the first card, and show ions crossing the membrane in one close-up. The ECG draws itself as the wave moves, and the pause at the AV node feels like a pause.
 - One twin: complete AV block, where the ride ends at the AV node and a slower escape beat starts below it.
-- **Done when**: the arrival time at each stop matches the conduction model in item 1, to the same clock.
+- **Done when**: the arrival time at each stop matches the conduction model, to the same clock.
 
 ### After these
 

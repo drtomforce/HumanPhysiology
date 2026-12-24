@@ -4,7 +4,7 @@
    wiring stays visible through both. All timing comes from Heart, as in
    the 2D figure: nothing here keeps its own clock.
    ------------------------------------------------------------------------- */
-function conductionModel(node, { reducedMotion = false, onSelect = () => {} } = {}) {
+function conductionModel(node, { reducedMotion = false, onSelect = () => {}, onDraw = null } = {}) {
 const { v3, rgb, cmix, rgbs, newell, centroid } = R3D, { h2w, setPose, pose, place, wires, band } = Anatomy;
 const cv = R3D.makeCanvas(node), DC = 7;
 const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true };
@@ -203,6 +203,7 @@ function draw(){
   for (const v of wires) drawWire(ctx, v, 0, v.n - 1, low ? .8 : .5);
   drawNodes(ctx);
   if (cam.labels) drawLabels(ctx, w, h);
+  if (onDraw) onDraw(ctx, p => { const c = [0, 0, 0], q = [0, 0]; xform(p, c, q, 1, true); return q; });
   if (!low){
     if (samples >= 0) cost += Math.min(12, performance.now() - start);
     if (++samples === 24){ slowWindows = cost / samples > 6 ? slowWindows + 1 : 0; slow = slowWindows >= 3; cost = samples = 0; }
@@ -309,6 +310,7 @@ function drawLabels(ctx, w, h){
     if (chambers.some(c => c.z > z && Math.abs(c.x - x) < 26 && Math.abs(c.y - y) < 16)) continue;
     ctx.strokeStyle = "rgba(60,25,20,.45)"; ctx.lineWidth = 3; ctx.strokeText(name, x, y); ctx.fillStyle = "#fff"; ctx.fillText(name, x, y);
   }
+  if (cam.labels === "chambers"){ ctx.restore(); return; }
   const list = NAMES.map(([id, name, v, i]) => ({ id, name, x: v.sp[i * 2], y: v.sp[i * 2 + 1] })), mid = list.reduce((n, l) => n + l.x, 0) / list.length;
   for (const right of [false, true]){
     const side = list.filter(l => (l.x > mid) === right).sort((a, b) => a.y - b.y);

@@ -94,7 +94,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
 - ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
-- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the shared ride view (≤ ~30 KB).
+- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the shared ride view (≤ ~30 KB). The ride of the electric current may use 66 KB, for its last scenes with the S and T waves.
 
 ## Checks for each queue item
 

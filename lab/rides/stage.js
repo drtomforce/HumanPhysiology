@@ -3,7 +3,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   const dark = matchMedia("(prefers-color-scheme: dark)"), css = getComputedStyle(document.documentElement), tone = k => css.getPropertyValue(k).trim(), hex = k => R3D.rgb(tone(k));
   const scenes = trip.scenes || [trip], sceneAt = trip.sceneAt || (() => 0), local = trip.local || (t => t), beatAt = trip.beatAt || (t => t);
   let palette = null; dark.addEventListener("change", () => palette = null);
-  /* tissue as a lamp shows it: pink muscle, bluish veins, pale valves, into a dark distance */
+  /* tissue by lamplight: pink muscle, bluish veins, pale valves */
   function colours(){
     if (palette) return palette;
     const mix = R3D.cmix, myo = hex("--myo"), blue = hex("--blood-co2"), red = hex("--blood-o2"), pale = [250, 226, 214];
@@ -12,17 +12,18 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
       airSide: [238, 222, 210], tissueSide: mix(myo, pale, .3), muscleSide: mix(myo, pale, .08), muscleLight: mix(mix(myo, pale, .3), red, .1), coronary: mix(mix(red, pale, .42), [240, 190, 130], .2), strand: mix(myo, pale, .2), valve: [246, 234, 211], rim: mix(myo, pale, .55), marker: hex("--cond") };
   }
   const node = document.querySelector("#inside"), look = { yaw: 0, pitch: 0 }; let canvas = null, now = trip.start;
-  for (const s of scenes){ s.view = Ride.view(node, s, { place: s.place, colour: colours, canvas, look }); canvas = s.view.canvas; }
+  for (const s of scenes){ if (s.picture){ s.view = s.picture({ canvas, colours, look, outside: () => outside }); continue; } s.view = Ride.view(node, s, { place: s.place, colour: colours, canvas, look }); canvas = s.view.canvas; }
   const inside = { node, look, draw(t){ now = t; scenes[sceneAt(t)].view.draw(local(t)); }, get eye(){ return scenes[sceneAt(now)].view.eye; }, set holes(c){ for (const s of scenes) s.view.holes = c; }, get faces(){ return Math.max(...scenes.map(s => s.view.faces)); } };
 
-  /* the way in heart coordinates, and where on it a moment is */
+  /* the way in heart coordinates, and places on it */
   const places = trip.places || [], mapped = scenes.filter(s => s.map ? s.map.line : s.doors.length);
   const way = () => mapped.map(s => { if (s.map) return s.map.line; s.path.read(); const line = [], end = s.mapEnd || s.path.length - .3; for (let x = 0; x <= end; x += .06) line.push(s.path.at(x)); return line; });
   const spot = t => { const s = scenes[sceneAt(t)]; if (s.map) return s.map.at(local(t)); s.path.read(); return s.path.at(s.position(local(t))); };
-  /* the stretches that are skipped, such as those between heart and lung */
+  /* stretches that are skipped, as between heart and lung */
   const bridges = lines => trip.links ? trip.links(lines).map(([p, q]) => Array.from({ length: 9 }, (_, i) => p.map((v, k) => lerp(v, q[k], i / 8)))) : [];
 
   const outside = conductionModel(document.querySelector("#outside"), { reducedMotion: true, onDraw(ctx, project){
+    if (outside.cam.whole){ outside.at = project; return; }
     if (!outside.cam.labels){ /* the map's own projection, taken as straight */
       const { canvas: n } = ctx, h = parseFloat(n.style.height), at = p => { const q = project(p); return [X + (q[0] - (n.width / n.height - 1) * h / 2) / h * SIZE, Y + q[1] / h * SIZE]; }, o = at([0, 0, 0]), e = [0, 1, 2].map(j => at([0, 1, 2].map(i => +(i === j)))); flat = p => [0, 1].map(i => o[i] + p.reduce((s, v, j) => s + v * (e[j][i] - o[i]), 0)); return;
     }
@@ -36,10 +37,10 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
     const here = spot(ride.t), [x, y] = project(here);
     ctx.beginPath(); ctx.arc(x, y + (places.some(p => p.at === here) ? 6 : 0), 8, 0, 7); ctx.fillStyle = marker(ride.t); ctx.fill(); ctx.strokeStyle = surface; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
   } });
-  outside.cam.labels = "chambers";
+  Object.assign(outside.cam, { labels: "chambers", layers: true });
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);
 
-  /* the map: the heart as Outside draws it, in its place between the lungs. It is drawn once, then only the marker moves */
+  /* the map: Outside's heart between the lungs, drawn once. Only the marker moves */
   const CHEST = ["M37 0Q38 14 20 18Q3 22 1 42L5 100H95L99 42Q97 22 80 18Q62 14 63 0Z", "M41 20C31 15 14 38 11 80Q13 87 23 82Q33 78 42 82Q48 50 41 20ZM59 20C69 15 86 38 89 80Q87 87 77 82L66 78Q52 50 59 20Z", "M50 0V22M50 21L43 31M50 21L57 31"].map(d => new Path2D(d)), X = 22, Y = 28, SIZE = 58;
   let still = null, flat = null;
   function chest(w, t){
@@ -60,7 +61,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   }
 
   const ride = rideControls(document.querySelector("#ride"), trip, { texts, title, inside, outside, slow, state, gauge, drawMap(map, t){ drawMap(map, t); if (below) below.draw(t); }, show: t => Recording.show(beatAt(t)), drawOutside(t, real){ outside.step(0, real); outside.draw(); } });
-  /* a figure of the page's own under the picture, kept to the same moment */
+  /* the page's figure */
   if (below) document.querySelector(".ride-stage").after(below.node);
   let then = performance.now();
   if (!new URLSearchParams(location.search).has("fixed")) requestAnimationFrame(function loop(now){ const real = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; ride.frame(real); requestAnimationFrame(loop); });

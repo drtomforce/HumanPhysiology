@@ -9,7 +9,7 @@
 function conductionModel(node, { reducedMotion = false, onSelect = () => {}, onDraw = null } = {}) {
 const { v3, rgb, cmix, rgbs, newell, centroid } = R3D, { h2w, setPose, pose, place, wires, band } = Anatomy;
 const cv = R3D.makeCanvas(node), DC = 7;
-const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true, bare: false /* without the wiring */ };
+const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true, bare: false /* without the wiring */, layers: false /* the outer layer recovers before the inner one */ };
 const { meshes, mesh, tube, begin, xform, rotN, faces, paint } = R3D.scene(cam, h2w, DC);
 const near = document.createElement("canvas"), nearCtx = near.getContext("2d");
 let col = null, sel = null, hover = null, drag = null, F = 1, shape = null, sheet = [], walls = [], slow = false, samples = -24, cost = 0, slowWindows = 0;
@@ -144,7 +144,7 @@ function light(){
       continue;
     }
     for (let k = 0; k < m.n; k++){
-      const d = m.wave === "atria" ? since - m.times[k] : tt - m.times[k][kind], off = m.wave === "atria" ? aOff : vOff;
+      const d = m.wave === "atria" ? since - m.times[k] : tt - m.times[k][kind], off = m.wave === "atria" ? aOff : !cam.layers || tt < qt - .15 ? vOff : 1 - smooth(-.09, 0, tt - qt + .06 * m.times[k].depth);
       m.on[k] = d < 0 ? 0 : off; m.front[k] = flash(d, .022);
     }
   }
@@ -219,12 +219,13 @@ function drawNear(ctx, list){
   const kx = nw / w, ky = nh / h;
   ctx.globalAlpha = .3; ctx.drawImage(near, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
 }
-function draw(){
-  const { ctx, w, h } = cv, low = slow || w < 480;
-  if (!shape || low !== shape.low) geometry(low);
+/* onto its own canvas, or over what is on another one */
+function draw(to = null){
+  const { ctx, w, h } = to || cv, low = slow || w < 480;
+  if (!shape || low !== shape.low){ geometry(low); light(); } /* the new meshes start unlit */
   if (!col) palette();
   const start = performance.now();
-  ctx.clearRect(0, 0, w, h);
+  if (!to) ctx.clearRect(0, 0, w, h);
   F = begin(w, h, shape.CEN);
   build();
   for (const m of meshes) xform(m.hp, m.cp, m.sp, m.n, m.kind !== "tube");

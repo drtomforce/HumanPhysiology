@@ -40,6 +40,8 @@ In the ride of the electric current:
 - The heart is shown 300 times slower, all of it alike, so the pause at the AV node is as long as it should be compared with the rest. Only the close-up of the membrane is slower, and in the block only the wait is faster. The card says so.
 - The wires are drawn on the lining and far too thick. The inside of the AV node, the bundle and the wall are drawings with their own scale: the tangle of fibres, the number of cells and the layers are illustrative. The turn of the muscle cells through the wall, from +60° inside to −60° outside, is the usual textbook value.
 - In the membrane, the voltage on the card is the page's own action potential (`apV`). The channels open one after another only to make them visible. Ions are too large and far too few, and in life they do not move in straight lines.
+- The last scene is the conduction model of Outside, seen from its left side, so the base lights up at the model's own times. The S wave falls in that scene. The ride leaves the Purkinje web a little before its end, so that it is out of the wall in time.
+- The recovery is shown 60 times slower. The outer layer recovers about 0.06 s before the inner one. The order is real, and the size of the gap is chosen for the picture. The base and the apex recover alike here.
 - In the block, the wave fades inside the node by a time chosen for the picture. The escape beat comes when the simulation's junction fires.
 
 ## On the heart page

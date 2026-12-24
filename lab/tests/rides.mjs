@@ -10,10 +10,10 @@ const RIDES = [
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
   { name: "oxygen", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
-  { name: "current", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "scenes.js", "molecules.js", "fibres.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
-    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"]] },
-  { name: "current-block", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "scenes.js", "fibres.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
-    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"]] }
+  { name: "current", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "scenes.js", "molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
+    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
+  { name: "current-block", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "scenes.js", "fibres.js", "whole-heart.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
+    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"],["sWave"],["tWave"]] }
 ];
 
 export async function checkRides(browser, base, dir, timed = true, only = null) {
@@ -27,7 +27,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read("../" + f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => "rides/" + f)), view = await size(["shared/ride.js", "shared/ride-controls.js"]);
-  assert(own <= 60000 && view <= 30000, `Too large: ${own}, ${view}`);
+  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 30000, `Too large: ${own}, ${view}`);
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -214,8 +214,8 @@ async function checkOxygen(page) {
 async function checkCurrent(page, block) {
   const seen = await page.evaluate(() => {
     const out = [], A = Anatomy, kinds = trip.parts.map(p => p.kind), pulse = Recording.pulses.find(p => p.t === trip.P.t);
-    for (let i = 0; i <= 300; i++) {
-      const t = trip.end * i / 300, scene = trip.scenes[trip.sceneAt(t)], real = trip.clock(t); if (!scene.front) continue;
+    for (let i = 0; i <= 420; i++) {
+      const t = trip.end * i / 420, scene = trip.scenes[trip.sceneAt(t)], real = trip.clock(t); if (!scene.front) continue;
       Recording.show(trip.beatAt(t)); outside.step(0, 0); const [w, x] = scene.front(real); let last = -1; w.lit.forEach((v, k) => { if (v > 0) last = k; });
       out.push({ real, part: w.part, mine: x * (w.n - 1), model: last });
     }
@@ -231,8 +231,16 @@ async function checkCurrent(page, block) {
   const near = (a, b, d, what) => assert(Math.abs(a - b) <= d, `${what}: ${a}, ${b}`);
   assert(seen.out.length > (block ? 30 : 150)); for (const o of seen.out) if (o.mine > 0 && o.model >= 0) near(o.mine, o.model, 1.01, `Front in ${o.part} at ${o.real}`);
   assert(seen.out.filter(o => o.model >= 0).length > seen.out.length * .4); assert.match(seen.card, /not a particle/); assert.match(seen.card, /no single charge/);
-  seen.way.reduce((a, b) => { assert(b[0] > a[0], "The clock goes back"); return b; }); for (const [, slow, kind] of seen.way) if (!["cell", "wait"].includes(kind)) assert.equal(slow, "300");
+  seen.way.reduce((a, b) => { assert(b[0] > a[0], "The clock goes back"); return b; }); for (const [, slow, kind] of seen.way) if (!["cell", "wait", "recover"].includes(kind)) assert.equal(slow, "300");
   near(seen.times.saNode, 0, 1e-9, "SA node"); near(seen.times.avNode, .045, 1e-9, "AV node");
+  // The ride goes on until all of the ventricles is lit, and its last stop has the whole S wave.
+  const last = await page.evaluate(() => { const at = trip.clock(trip.stops.find(s => s.id === "sWave").t) - trip.V, zero = Recording.T0 + trip.P.t + trip.V, low = Array.from({ length: 101 }, (_, i) => [Heart.ecg("II", zero + i / 1000, 0), i / 1000]).reduce((a, b) => b[0] < a[0] ? b : a); let latest = 0; for (let u = .01; u < 1; u += .02) for (let p = 0; p < 360; p += 15) latest = Math.max(latest, Anatomy.ventricularTimes(Anatomy.wallPoint(u, Anatomy.outer(u, p), p)).n); return { at, low, latest, end: trip.clock(trip.stops.at(-1).t) - trip.V, after: Heart.ecg("II", zero + .1, 0) }; });
+  assert(last.low[0] < -.05 && last.at < last.low[1] && last.low[1] < last.end && last.latest < last.end && Math.abs(last.after) < .02, "S wave " + JSON.stringify(last));
+  // Then the T wave, whole. The outer layer recovers before the inner one, and by the end all of it has.
+  const t = await page.evaluate(() => { const zero = Recording.T0 + trip.P.t + trip.V, at = trip.clock(trip.stops.at(-1).t) - trip.V, end = trip.clock(trip.end) - trip.V; let top = [0, 0]; for (let s = .12; s < end; s += .002){ const v = Heart.ecg("II", zero + s, 0); if (v > top[0]) top = [v, s]; }
+    const mean = (s, deep) => { Recording.show(trip.P.t + trip.V + s); outside.step(0, 0); const l = [...outside.meshes, ...outside.sheet()].filter(m => m.times && m.wave === "ventricles").flatMap(m => [...m.on].filter((v, k) => deep ? m.times[k].depth > .8 : m.times[k].depth < .1)); return l.reduce((a, b) => a + b) / l.length; };
+    return { at, top, end, outer: mean(trip.QT - .09, true), inner: mean(trip.QT - .09, false), full: mean(.12, true), left: Math.max(mean(end, true), mean(end, false)) }; });
+  assert(t.at < t.top[1] - .05 && t.top[1] < t.end - .05 && t.top[0] > .2 && t.full > .99 && t.outer < t.inner - .3 && t.left < .01, "T wave " + JSON.stringify(t));
   if (block) { assert(!seen.pulse.cond && seen.next.junc && seen.next.at > .25); near(seen.times.escape, seen.next.at, 1e-6, "Escape beat"); return; }
   const pr = seen.pulse.pr; assert(seen.pulse.cond && !seen.next.junc); near(seen.next.at, pr, .001, "PR interval");
   for (const [id, t] of [["his", pr - .045], ["lbb", pr - .03], ["purkinje", pr], ["wall", seen.wall[0][0]]]) near(seen.times[id], t, .001, id);

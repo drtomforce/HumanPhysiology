@@ -63,19 +63,20 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
 
   /* carry "up" along the resting path with the least turning, so the view never rolls */
   trip.rest(); path.read();
-  const STEP = .02, ups = []; {
-    const dir = s => v3.norm(v3.sub(path.at(s + AHEAD), path.at(s)));
+  /* a ride that aims at something carries it along with time instead */
+  const aim = trip.aim, END = aim ? trip.end : path.length, STEP = aim ? END / 200 : .02, ups = [], gaze = t => v3.norm(v3.sub(aim(t), path.at(Math.max(0, trip.position(t) - LAG)))); {
+    const dir = aim ? gaze : s => v3.norm(v3.sub(path.at(s + AHEAD), path.at(s)));
     let f = dir(0), u = v3.norm(v3.sub(trip.up, v3.mul(f, v3.dot(trip.up, f))));
-    for (let s = 0; s <= path.length + STEP; s += STEP){
-      const g = dir(Math.min(s, path.length - AHEAD)), axis = v3.cross(f, g), sin = Math.hypot(...axis), cos = v3.dot(f, g);
+    for (let s = 0; s <= END + STEP; s += STEP){
+      const g = dir(Math.min(s, aim ? END : path.length - AHEAD)), axis = v3.cross(f, g), sin = Math.hypot(...axis), cos = v3.dot(f, g);
       if (sin > 1e-7){ const k = v3.mul(axis, 1 / sin); u = v3.add(v3.add(v3.mul(u, cos), v3.mul(v3.cross(k, u), sin)), v3.mul(k, v3.dot(k, u) * (1 - cos))); }
       f = g; u = v3.norm(v3.sub(u, v3.mul(f, v3.dot(u, f)))); ups.push(u);
     }
   }
-  function aim(t){
-    const s = eye.s = Math.max(0, trip.position(t) - (trip.lagAt ? trip.lagAt(t) : LAG)), i = Math.min(ups.length - 2, s / STEP), k = Math.floor(i);
+  function stand(t){
+    const s = eye.s = Math.max(0, trip.position(t) - (trip.lagAt ? trip.lagAt(t) : LAG)), i = Math.min(ups.length - 2, (aim ? t : s) / STEP), k = Math.floor(i);
     eye.p = path.at(s);
-    let f = v3.norm(v3.sub(path.at(s + AHEAD), eye.p)), u = ups[k].map((x, j) => x + (ups[k + 1][j] - x) * (i - k));
+    let f = v3.norm(v3.sub(aim ? aim(t) : path.at(s + AHEAD), eye.p)), u = ups[k].map((x, j) => x + (ups[k + 1][j] - x) * (i - k));
     u = v3.norm(v3.sub(u, v3.mul(f, v3.dot(u, f)))); let r = v3.cross(f, u);
     eye.ahead = f;
     /* the reader's own look around */
@@ -230,10 +231,10 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
   }
   function drawStrand(ctx, s){
     const poly = clipNear([toEye(s.a), toEye(s.b)]); if (poly.length < 2) return;
-    const [a, b] = poly, d = Math.max(.08, (a[2] + b[2]) / 2), w = Math.min(s.w / d * F, s.valve ? 4 : 1e4), v = lamp(.6, d), X = [sx(a), sx(b)], Y = [sy(a), sy(b)], e = w / 2 + 1;
+    const [a, b] = poly, d = Math.max(.08, (a[2] + b[2]) / 2), w = Math.min(s.w / d * F, s.valve ? 4 : 1e4), v = lerp(lamp(.6, d), 1, s.glow || 0), X = [sx(a), sx(b)], Y = [sy(a), sy(b)], e = w / 2 + 1;
     if (Math.max(...X) < view[0] - e || Math.min(...X) > view[1] + e || Math.max(...Y) < view[2] - e || Math.min(...Y) > view[3] + e) return;
     ctx.lineCap = "round";
-    for (const [k, x] of s.w > .02 ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); ctx.lineTo(X[1], Y[1]); ctx.strokeStyle = mixed(s.valve ? col.valve : s.colour || col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
+    for (const [k, x] of s.w > .02 && !s.plain ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); ctx.lineTo(X[1], Y[1]); ctx.strokeStyle = mixed(s.valve ? col.valve : s.colour || col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
   }
   const traveller = { p: [0, 0, 0], room: null };
   /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r, d }) }, d being how far away it is */
@@ -256,7 +257,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
   function draw(t){
     const { ctx, w, h } = cv;
     col = colour(); drawn = 0; view = [0, w, 0, h]; F = Math.max(w, h) * .6; CX = w / 2; CY = h / 2;
-    trip.pose(t); path.read(); aim(t);
+    trip.pose(t); path.read(); stand(t);
     for (const portal of trip.portals){
       const g = ring(portal), e = [0, 0, 0]; place(portal.centre, g.c, 0); place(portal.towards, e, 0);
       const n = portal.dir = v3.norm(v3.sub(e, g.c)), ref = Math.abs(n[0]) < .8 ? [1, 0, 0] : [0, 0, 1], a = v3.norm(v3.sub(ref, v3.mul(n, v3.dot(n, ref)))); portal.across = [a, v3.cross(n, a)];

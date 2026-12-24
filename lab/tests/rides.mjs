@@ -5,11 +5,15 @@ import { join } from "node:path";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 const RIDES = [
-  { name: "rides", file: "index.html", scripts: ["right-heart.js", "page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
-  { name: "red-cell", file: "red-cell.html", scripts: ["right-heart.js", "left-heart.js", "capillary.js", "cells.js", "red-cell.js", "red-cell-page.js"], doors: 14,
+  { name: "rides", file: "index.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
+  { name: "red-cell", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
-  { name: "oxygen", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
-    stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] }
+  { name: "oxygen", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
+    stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
+  { name: "current", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "scenes.js", "molecules.js", "fibres.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
+    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"]] },
+  { name: "current-block", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "scenes.js", "fibres.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
+    stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"]] }
 ];
 
 export async function checkRides(browser, base, dir, timed = true, only = null) {
@@ -18,11 +22,11 @@ export async function checkRides(browser, base, dir, timed = true, only = null) 
 }
 
 async function checkRide(browser, base, dir, timed, spec) {
-  const count = spec.stops.length, live = await read("../../organs/heart.html") + await read("../../static/body-text.js");
-  for (const [, string] of (await read("../rides/texts.js")).matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
+  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await read("../../organs/heart.html") + await read("../../static/body-text.js");
+  for (const [, string] of (await Promise.all(texts.map(f => read("../rides/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read("../" + f)))).join("").length;
-  const own = await size(["recording.js", "rooms.js", "texts.js", "stage.js", ...spec.scripts].map(f => "rides/" + f)), view = await size(["shared/ride.js", "shared/ride-controls.js"]);
+  const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => "rides/" + f)), view = await size(["shared/ride.js", "shared/ride-controls.js"]);
   assert(own <= 60000 && view <= 30000, `Too large: ${own}, ${view}`);
 
   const errors = [], open = async (options, query = "?fixed") => {
@@ -70,6 +74,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
   if (spec.name === "red-cell") await checkCell(page);
   if (spec.name === "oxygen") await checkOxygen(page);
+  if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
   const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const film = await page.evaluate(([part, parts]) => {
@@ -199,5 +204,34 @@ async function checkOxygen(page) {
   const k = seen.gaps.reduce((s, g) => s + g[0], 0) / seen.gaps.reduce((s, g) => s + g[1], 0); for (const [v, f] of seen.gaps) assert(Math.abs(v / k - f) < .05, `The blood's speed follows the flow: ${v / k}, ${f}`);
   assert.equal(seen.joined[0], seen.joined[1]); assert(seen.last > 0);
   seen.clock.reduce((a, b) => { assert(b > a, "The clock goes back"); return b; }); for (const c of seen.cards) assert.match(c, /enlarged about/);
+}
+// The electric current: the front is where the conduction model has it at the same moment of the same beat, and every stop comes on time.
+async function checkCurrent(page, block) {
+  const seen = await page.evaluate(() => {
+    const out = [], A = Anatomy, kinds = trip.parts.map(p => p.kind), pulse = Recording.pulses.find(p => p.t === trip.P.t);
+    for (let i = 0; i <= 300; i++) {
+      const t = trip.end * i / 300, scene = trip.scenes[trip.sceneAt(t)], real = trip.clock(t); if (!scene.front) continue;
+      Recording.show(trip.beatAt(t)); outside.step(0, 0); const [w, x] = scene.front(real); let last = -1; w.lit.forEach((v, k) => { if (v > 0) last = k; });
+      out.push({ real, part: w.part, mine: x * (w.n - 1), model: last });
+    }
+    const way = Array.from({ length: 400 }, (_, i) => { const t = trip.end * i / 399; return [trip.clock(t), trip.slowAt(t, 1), kinds[trip.sceneAt(t)]]; });
+    ride.to(trip.end); ride.draw(); const zero = Heart.S.t - trip.clock(trip.end), next = Heart.S.V.find(v => v.t > zero + .02);
+    ride.to(0); const card = document.querySelector(".ride-time").textContent, m = trip.model;
+    return { out, way, card, pulse, times: Object.fromEntries(trip.stops.map(s => [s.id, trip.clock(s.t)])), next: { at: next.t - zero, junc: next.junc },
+      wall: m && [.0, .25, .5, .75, 1].map(d => { const a = A.endo(m.u, m.phi), b = A.outer(m.u, m.phi); return [trip.V + A.ventricularTimes(A.wallPoint(m.u, a + (b - a) * d, m.phi)).n, d]; }),
+      depth: m && Array.from({ length: 200 }, (_, i) => { const s = m.muscle, t = s.end * i / 199; return [m.IN + t / 10, s.path.at(s.position(t))[2]]; }), volts: m && [0, .1, .2, .3, .4, .6].map(u => { const p = trip.parts[3]; Recording.show(trip.beatAt(p.from + Math.min(u, p.to - p.from - 1e-6))); return trip.voltage(u); }) };
+  });
+  // The card says the same whether the reader rides to a stop or jumps there from any other.
+  const jumps = await page.evaluate(() => { const card = i => { ride.to(trip.stops[i].t); return document.querySelector(".ride-time").textContent; }, all = trip.stops.map((_, i) => i), once = all.map(card); return all.every(i => all.every(k => { card(k); ride.draw(); return card(i) === once[i]; })); }); assert(jumps, "A jump changes the card");
+  const near = (a, b, d, what) => assert(Math.abs(a - b) <= d, `${what}: ${a}, ${b}`);
+  assert(seen.out.length > (block ? 30 : 150)); for (const o of seen.out) if (o.mine > 0 && o.model >= 0) near(o.mine, o.model, 1.01, `Front in ${o.part} at ${o.real}`);
+  assert(seen.out.filter(o => o.model >= 0).length > seen.out.length * .4); assert.match(seen.card, /not a particle/); assert.match(seen.card, /no single charge/);
+  seen.way.reduce((a, b) => { assert(b[0] > a[0], "The clock goes back"); return b; }); for (const [, slow, kind] of seen.way) if (!["cell", "wait"].includes(kind)) assert.equal(slow, "300");
+  near(seen.times.saNode, 0, 1e-9, "SA node"); near(seen.times.avNode, .045, 1e-9, "AV node");
+  if (block) { assert(!seen.pulse.cond && seen.next.junc && seen.next.at > .25); near(seen.times.escape, seen.next.at, 1e-6, "Escape beat"); return; }
+  const pr = seen.pulse.pr; assert(seen.pulse.cond && !seen.next.junc); near(seen.next.at, pr, .001, "PR interval");
+  for (const [id, t] of [["his", pr - .045], ["lbb", pr - .03], ["purkinje", pr], ["wall", seen.wall[0][0]]]) near(seen.times[id], t, .001, id);
+  const z = seen.depth.map(d => d[1]), first = seen.wall[0][0]; for (const [t, d] of seen.wall) { const at = seen.depth.reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a)[1]; near((z[0] - at) / (z[0] - Math.min(...z)), d, .03, "Depth in the wall at " + (t - first)); }
+  assert(seen.volts[0] < -85 && Math.max(...seen.volts) > 15 && seen.volts[5] > 0, "Voltage " + seen.volts);
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));

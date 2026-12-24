@@ -28,5 +28,5 @@ const Recording = (() => {
   }
   /* when a flow starts and stops, from a given moment on */
   function flows(name, from){ const k = KEEP.indexOf(name); let a = from; while (at(a, k) <= 2) a += STEP; let b = a; while (at(b, k) > 2) b += STEP; return [a, b]; }
-  return { SECONDS, show, pose, flows, value: (t, name) => at(t, KEEP.indexOf(name)), avOpen: t => at(t, KEEP.length), slOpen: t => at(t, KEEP.length + 1), beats: V.filter(v => v.t >= T0 - .01).map(v => v.t - T0) };
+  return { SECONDS, T0, show, pose, flows, value: (t, name) => at(t, KEEP.indexOf(name)), avOpen: t => at(t, KEEP.length), slOpen: t => at(t, KEEP.length + 1), pulses: P.filter(p => p.t >= T0).map(p => ({ t: p.t - T0, pr: p.pr, cond: p.cond })), beats: V.filter(v => v.t >= T0 - .01).map(v => v.t - T0) };
 })();

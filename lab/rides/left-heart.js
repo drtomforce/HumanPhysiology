@@ -7,7 +7,10 @@ function leftHeart(toCoronary = false){
 
   const la = Rooms.atrium("la");
   /* --- the left ventricle, closed at the valve plane by a lid --- */
-  const g = A.leftChamber(12, 30), lvFaces = quads(g.nu, g.nv), lv = { pts: g.rows, faces: lvFaces, grain: grain(lvFaces.length) };
+  const g = A.leftChamber(12, 30), lvFaces = quads(g.nu, g.nv), tip = g.rows.length;
+  /* the last ring is closed at the tip */
+  g.rows.push(at(g.rows[tip - 1].u, 0, 0)); for (let j = 0; j < 30; j += 2) lvFaces.push([tip - 30 + j, tip - 29 + j, tip - 30 + (j + 2) % 30, tip]);
+  const lv = { pts: g.rows, faces: lvFaces, grain: grain(lvFaces.length) };
   lv.sign = sign(g.rows, lvFaces, (f, c) => { const p = read(at(Math.min(.8, (g.rows[f[0]].u + g.rows[f[2]].u) / 2), 0, 0)); return p; });
   const lidPts = []; for (let i = 0; i <= 4; i++) for (let j = 0; j < 30; j++) lidPts.push(at(0, Math.max(.01, i / 4 * 1.03), j * 12));
   const lidFaces = quads(4, 30), lid = { pts: lidPts, faces: lidFaces, sign: sign(lidPts, lidFaces, (f, c) => [c[0], c[1] - 1, c[2]]), grain: grain(lidFaces.length) };

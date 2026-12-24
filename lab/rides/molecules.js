@@ -44,5 +44,5 @@ const Molecules = (() => {
       sprites: t => { const z = eyeZ(t); return still.filter(s => s.p[2] < z + 1 && s.p[2] > z - DEEP); }, travellerSize: .036, drawTraveller: o.draw || ((ctx, q) => Molecules.oxygen(ctx, q.x, q.y, q.r, q.t * 40, 1, true)) };
     return out;
   }
-  return { trip, protein, ball };
+  return { trip, protein, ball, balls };
 })();

@@ -16,6 +16,8 @@ A new ride supplies a trip: `rooms`, `portals`, `path`, `position(t)`, `roomAt(s
 
 Illustrative: the size and place of the openings, the leaflets, the papillary muscles and cords, and the speed between valves. Both right valves use the left heart's timing, as the page's 2D figure does. The trip takes the quickest way through: much of the blood in a ventricle stays behind for a later beat.
 
+The map is the heart as Outside draws it, taken once at rest and set between the lungs. The outline of the chest, the lungs and the windpipe are schematic, and the heart is drawn a little large. On a phone the map is hidden in Outside.
+
 In the red cell's ride:
 
 - Saturation follows the body's red cell coming back from an arm: 97.5% in arteries, 68% in veins. The colour is that page's own `satCol`. The cell loads in the first third of the capillary.
@@ -28,6 +30,7 @@ In the oxygen ride:
 - It turns into the left coronary artery just after the aortic valve shuts. In the artery the blood moves in step with the heart page's own left coronary flow (`lca`), so it nearly stops while the ventricle squeezes. Only the total distance is chosen: about 14 cm/s on average.
 - Heart muscle takes 70% of the oxygen, as on the heart page, so saturation falls from 97.5% to 29%. Pressures come from the body page: about 100 mmHg in the alveolus, its own saturation curve after unloading (rounded to 20), and a few mmHg in the cell.
 - Each scene has its own scale and slowdown, both on the card. The enlargement is for a picture about 19 cm wide.
+- Oxygen is drawn as slightly see-through glass, because it has no colour. A single molecule has no surface to see either way.
 - Close-ups: the membranes are about to scale with haemoglobin, but the distances between them are far shorter than in life, the oxygen is drawn about twice too large, and most small molecules are left out. In life the molecule wanders at random. It is shown going straight. The shape of the enzyme that makes water (cytochrome c oxidase) is only suggested.
 - The time for gas to cross the air sac, the barrier and the muscle cell, the second in the heart capillary and the skipped trips are estimates.
 

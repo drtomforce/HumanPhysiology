@@ -9,7 +9,7 @@
 function conductionModel(node, { reducedMotion = false, onSelect = () => {}, onDraw = null } = {}) {
 const { v3, rgb, cmix, rgbs, newell, centroid } = R3D, { h2w, setPose, pose, place, wires, band } = Anatomy;
 const cv = R3D.makeCanvas(node), DC = 7;
-const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true };
+const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true, bare: false /* without the wiring */ };
 const { meshes, mesh, tube, begin, xform, rotN, faces, paint } = R3D.scene(cam, h2w, DC);
 const near = document.createElement("canvas"), nearCtx = near.getContext("2d");
 let col = null, sel = null, hover = null, drag = null, F = 1, shape = null, sheet = [], walls = [], slow = false, samples = -24, cost = 0, slowWindows = 0;
@@ -243,7 +243,7 @@ function draw(){
   }
   drawBand(lower);
   /* small or slow screens draw the wiring once, over the walls */
-  if (!low) for (const v of wires) for (let i = 0; i < v.n - 1; i += 5){
+  if (!low && !cam.bare) for (const v of wires) for (let i = 0; i < v.n - 1; i += 5){
     const j = Math.min(v.n - 1, i + 5), z = Math.max(v.cp[i * 3 + 2], v.cp[j * 3 + 2]) + .1, above = v.leg === "inter" || v.leg === "bach";
     (above ? upper : lower).push({ z: above ? (v.S[i].atrium === "la" ? atria.la : atria.ra) : z, t: 1, v, i, j });
   }
@@ -252,8 +252,7 @@ function draw(){
   const beside = eyeSide(CAVA.n, CAVA.p) > 0 ? [ventricles, inferior] : [inferior, ventricles];
   for (const body of eyeSide([0, 1, 0], [0, 0, 0]) > 0 ? [...beside, rest] : [rest, ...beside]) body();
   /* the wiring shows through the wall */
-  for (const v of wires) drawWire(ctx, v, 0, v.n - 1, low ? .8 : .5);
-  drawNodes(ctx);
+  if (!cam.bare){ for (const v of wires) drawWire(ctx, v, 0, v.n - 1, low ? .8 : .5); drawNodes(ctx); }
   if (cam.labels) drawLabels(ctx, w, h);
   if (onDraw) onDraw(ctx, p => { const c = [0, 0, 0], q = [0, 0]; xform(p, c, q, 1, true); return q; });
   if (!low){

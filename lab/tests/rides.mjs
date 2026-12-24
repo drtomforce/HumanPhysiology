@@ -190,6 +190,9 @@ async function checkCell(page) {
 }
 // Oxygen: what the heart muscle takes, when the coronary artery fills, and how the blood moves in it are the heart page's.
 async function checkOxygen(page) {
+  // oxygen has no colour, and lets a little of what is behind it through
+  const [r, g, b, alpha] = await page.evaluate(() => [...Molecules.balls.get(Molecules.CLEAR).getContext("2d").getImageData(32, 34, 1, 1).data]);
+  assert(Math.max(r, g, b) - Math.min(r, g, b) < 20 && alpha > 150 && alpha < 240, "Oxygen: " + [r, g, b, alpha]);
   const heart = await read("../../organs/heart.html"), taken = +heart.match(/myocardium extracts ~(\d+)% of delivered/)[1] / 100;
   const seen = await page.evaluate(() => {
     const at = i => trip.parts[i], cor = trip.coronary, left = trip.scenes[3], door = left.doors.at(-1)[0]; let enter = left.start; while (left.position(enter) < door) enter += .001;

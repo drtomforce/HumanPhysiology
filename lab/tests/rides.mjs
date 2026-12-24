@@ -234,6 +234,8 @@ async function checkCurrent(page, block) {
   seen.way.reduce((a, b) => { assert(b[0] > a[0], "The clock goes back"); return b; }); for (const [, slow, kind] of seen.way) if (!["cell", "wait", "recover"].includes(kind)) assert.equal(slow, "300");
   near(seen.times.saNode, 0, 1e-9, "SA node"); near(seen.times.avNode, .045, 1e-9, "AV node");
   // The ride goes on until all of the ventricles is lit, and its last stop has the whole S wave.
+  // The ECG has the proportions of ECG paper: 1 s (25 mm) is as wide as 2.5 mV (25 mm) is high. The ride's beat fits on a small phone.
+  const paper = await page.evaluate(() => ({ ...strip.scale, wide: trip.clock(trip.end) * strip.scale.second })); assert(paper.second === 2.5 * paper.mV && paper.wide < 280, "ECG paper " + JSON.stringify(paper));
   const last = await page.evaluate(() => { const at = trip.clock(trip.stops.find(s => s.id === "sWave").t) - trip.V, zero = Recording.T0 + trip.P.t + trip.V, low = Array.from({ length: 101 }, (_, i) => [Heart.ecg("II", zero + i / 1000, 0), i / 1000]).reduce((a, b) => b[0] < a[0] ? b : a); let latest = 0; for (let u = .01; u < 1; u += .02) for (let p = 0; p < 360; p += 15) latest = Math.max(latest, Anatomy.ventricularTimes(Anatomy.wallPoint(u, Anatomy.outer(u, p), p)).n); return { at, low, latest, end: trip.clock(trip.stops.at(-1).t) - trip.V, after: Heart.ecg("II", zero + .1, 0) }; });
   assert(last.low[0] < -.05 && last.at < last.low[1] && last.low[1] < last.end && last.latest < last.end && Math.abs(last.after) < .02, "S wave " + JSON.stringify(last));
   // Then the T wave, whole. The outer layer recovers before the inner one, and by the end all of it has.

@@ -20,6 +20,7 @@
      skills/physiology-site-tutor.txt   the tutor skill (.claude/skills/physiology-site-tutor/SKILL.md) as it is
      skills/physiology-site-tutor.zip   the same, zipped as physiology-site-tutor/SKILL.md, to upload to Claude
                             (skills/index.html, the page that offers them, is written by hand)
+     and, in index.html, the version number of static/body-text.js (the body's text beyond its first view)
      and, in each page's <head> between the AGENT LD markers, links to its text and data files and a JSON-LD
                             LearningResource.
    The pages are found the way fact-check/scan.mjs finds them, so a new organ or explore page is picked up
@@ -27,6 +28,8 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { BODY_TEXT, withBodyText } from "./page-html.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -59,7 +62,8 @@ function pages(){
 }
 function blocks(p){
   const out = {};
-  for (const m of p.html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g)){
+  const html = p.kind === "body" ? withBodyText(p.html) : p.html;   /* with the text kept in static/body-text.js */
+  for (const m of html.matchAll(/<script type="application\/json" id="([^"]+)">([\s\S]*?)<\/script>/g)){
     if (m[1] === "guide-paths") continue;
     try { out[m[1]] = JSON.parse(m[2]); }
     catch (e){ console.error(`${p.path}: JSON block #${m[1]} does not parse: ${e.message}`); process.exit(2); }
@@ -383,6 +387,13 @@ function withLD(p){
   return p.html.replace("</head>", () => `${block}\n</head>`);
 }
 
+/* index.html asks for static/body-text.js by its content's hash, so a browser never pairs a new page with an old copy */
+function withTextVersion(html){
+  const re = /(static\/body-text\.js\?v=)\w+/;
+  if (!re.test(html)){ console.error(`index.html does not load ${BODY_TEXT}`); process.exit(2); }
+  return html.replace(re, (_, a) => a + createHash("sha1").update(read(BODY_TEXT)).digest("hex").slice(0, 10));
+}
+
 /* ---------- the tutor skill: a copy to read and a zip to upload ---------- */
 const SKILL = "physiology-site-tutor";
 const CRC = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c; });
@@ -417,7 +428,7 @@ const json = o => JSON.stringify(o, null, 1) + "\n";
 for (const p of ps){
   files.set(dataPath(p), json(p.blocks));
   files.set(textPath(p), p.kind === "body" ? bodyText(p) : pageText(p));
-  files.set(p.path, withLD(p));
+  files.set(p.path, p.kind === "body" ? withTextVersion(withLD(p)) : withLD(p));
 }
 files.set("data/index.json", json(dataIndex(ps)));
 files.set("data/guide.json", read("organs/guide-paths.json"));

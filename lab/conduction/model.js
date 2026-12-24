@@ -219,12 +219,13 @@ function drawNear(ctx, list){
   const kx = nw / w, ky = nh / h;
   ctx.globalAlpha = .3; ctx.drawImage(near, x0 * kx, y0 * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
 }
-function draw(){
-  const { ctx, w, h } = cv, low = slow || w < 480;
+/* onto its own canvas, or over what is on another one */
+function draw(to = null){
+  const { ctx, w, h } = to || cv, low = slow || w < 480;
   if (!shape || low !== shape.low) geometry(low);
   if (!col) palette();
   const start = performance.now();
-  ctx.clearRect(0, 0, w, h);
+  if (!to) ctx.clearRect(0, 0, w, h);
   F = begin(w, h, shape.CEN);
   build();
   for (const m of meshes) xform(m.hp, m.cp, m.sp, m.n, m.kind !== "tube");

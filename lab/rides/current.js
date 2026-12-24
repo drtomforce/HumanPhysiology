@@ -7,7 +7,7 @@ function currentRide(rest, block = false){
   const pulses = Recording.pulses, P = block ? pulses.find(p => Recording.beats.some(v => v - p.t > .25 && v - p.t < .5)) : pulses.find(p => p.t > .3);
   const V = Recording.beats.find(v => v > P.t + (block ? .2 : 0)) - P.t;
   /* shown at 300 times slower: ten units of ride time for each real one, at the rides' usual 30 */
-  const K = 10, AV = .045, HIS = V - .045, FORK = V - .03, END = V + .03;
+  const K = 10, AV = .045, HIS = V - .045, FORK = V - .03, DONE = V + .1;
 
   /* where the wave is in a wire, 0 to 1, by the time since the SA node fired */
   const head = (w, t) => ({ inter: () => t / .045, bach: () => t / .05, his: () => (t - HIS) / .015, branch: () => ((t - FORK) / .03 - w.from) / (w.to - w.from), purkinje: () => (t - V) / .03 })[w.leg]();
@@ -47,7 +47,7 @@ function currentRide(rest, block = false){
   const { NODE } = Fibres, creep = .5, his = W[4], nodeMap = f => ({ line: line([his]), at: t => point(his, f(t)) });
   const passed = (t, z) => z < NODE ? AV + (V - .045 - AV) * clamp((z - creep) / (NODE - creep), -1) : HIS + .015 * (z - NODE) / (Fibres.FORK - NODE);
   const parts = [{ trip: atria, real: 0, lasts: AV, kind: "atria", say: (u, since) => since < .012 ? "the light is the front of a wave, not a particle: each cell sets off the next, and no single charge makes this trip" : "muscle the wave has reached stays lit · blood left out" }];
-  const { parts: after, ...more } = rest({ P, V, K, AV, HIS, FORK, END, head, along, inner, chamber, his, nodeMap, passed, creep, W }); parts.push(...after);
+  const { parts: after, ...more } = rest({ P, V, K, AV, HIS, FORK, DONE, head, along, inner, chamber, his, nodeMap, passed, creep, W }); parts.push(...after);
   const ride = joinScenes(parts), { sceneAt, clock, local } = ride, slow = t => 30 / parts[sceneAt(t)].rate;
   const n = x => x > 999 ? (Math.round(x / 100) * 100).toLocaleString("en") : String(Math.round(x / 10) * 10);
   const state = t => parts[sceneAt(t)].say(local(t), clock(t));

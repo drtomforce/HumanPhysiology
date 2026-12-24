@@ -9,7 +9,7 @@ const strip = (() => {
     for (let s = Math.ceil(T0 / .04) * .04; s < T1; s += .04){ ctx.moveTo(X(s), 0); ctx.lineTo(X(s), H); } for (let v = -.5; v < 1.5; v += .5){ ctx.moveTo(0, Y(v)); ctx.lineTo(w, Y(v)); } ctx.stroke();
     ctx.strokeStyle = c("--trace"); ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.beginPath(); for (let i = 0; T0 + i * STEP < now; i++) ctx.lineTo(X(T0 + i * STEP), Y(curve[i] ??= Heart.ecg("II", zero + T0 + i * STEP, 0))); const end = Y(Heart.ecg("II", zero + now, 0)); ctx.lineTo(X(now), end); ctx.stroke();
     ctx.fillStyle = R3D.rgbs(R3D.rgb(c("--wave-v"))); ctx.beginPath(); ctx.arc(X(now), end, 4.5, 0, 7); ctx.fill();
-    ctx.fillStyle = c("--muted"); ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; mark(.045, block ? "P, blocked" : "P"); mark(trip.V + .035, "QRS"); ctx.textAlign = "left"; ctx.fillText("ECG, lead II", 6, H - 7);
+    ctx.fillStyle = c("--muted"); ctx.font = "600 11px system-ui"; ctx.textAlign = "center"; mark(.045, block ? "P, blocked" : "P"); mark(trip.V + .035, "R"); if (trip.V + .0625 < now) ctx.fillText("S", X(trip.V + .0625), Y(-.1) + 14); ctx.textAlign = "left"; ctx.fillText("ECG, lead II", 6, H - 7);
   }
   return { node, draw };
 })();

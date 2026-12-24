@@ -1,6 +1,8 @@
 /* A healthy heart: through the AV node, down the left bundle branch, into one muscle cell and out through the wall. */
-const trip = currentRide(({ P, V, K, AV, HIS, FORK, END, head, along, inner, chamber, his, nodeMap, passed, creep, W }) => {
+const trip = currentRide(({ P, V, K, AV, HIS, FORK, DONE, head, along, inner, chamber, his, nodeMap, passed, creep, W }) => {
   const { A, read } = Rooms, { flash, NODE } = Fibres;
+  /* the ride leaves the Purkinje web for the muscle a little before the web's end. So it is out of the wall when the S wave starts */
+  const END = V + .0205, EXIT = 17;
   const real = t => AV + t / K, end = (FORK - AV) * K, z = Ride.curve([[0, creep], [(HIS - AV) * K, NODE], [end, Fibres.FORK - .02]]);
   const node = Fibres.node({ end, position: (t, at) => at(z(t)), lit: (t, z) => flash(real(t) - passed(t, z), z < NODE ? .03 : .012), glow: () => 1, stops: [{ id: "avNode", t: 0, still: .4 }, { id: "his", t: (HIS - AV) * K, still: (HIS - AV) * K + .07 }], map: nodeMap(t => head(his, real(t))) });
   node.front = t => [his, clamp(head(his, t))];
@@ -13,18 +15,19 @@ const trip = currentRide(({ P, V, K, AV, HIS, FORK, END, head, along, inner, cha
     keys: s => [[FORK, s[1] + .06], ...i1.map((i, k) => [FORK + .012 * i / 10, s[2 + k]]), ...i2.map((i, k) => [FORK + .012 + .018 * i / 15, s[4 + k]]), ...i3.map((i, k) => [V + .03 * i / 20, s[8 + k]])], lag: .3, watch: true, up: [0, 1, 0], stops: [["lbb", FORK], ["purkinje", V]] });
 
   /* --- the membrane of the muscle cell the fibre ends on. The page's own action potential, met as it starts --- */
-  const [u, phi] = [web.S.at(-1).u, web.S.at(-1).phi], lining = A.endo(u, phi), outside = A.outer(u, phi), IN = V + A.ventricularTimes(A.wallPoint(u, lining, phi)).n, OUT = V + A.ventricularTimes(A.wallPoint(u, outside, phi)).n;
-  const SHOWN = .6, voltage = t => Heart.apV(Recording.T0 + P.t + V + .01 + (t / SHOWN - .2) * (IN - END)), spot = A.rest(A.wallPoint(u, lining, phi));
+  const [u, phi] = [web.S[EXIT].u, web.S[EXIT].phi], lining = A.endo(u, phi), outside = A.outer(u, phi), IN = V + A.ventricularTimes(A.wallPoint(u, lining, phi)).n, OUT = V + A.ventricularTimes(A.wallPoint(u, outside, phi)).n;
+  const SHOWN = .6, voltage = t => Heart.apV(Recording.T0 + P.t + V + .01 + (t / SHOWN - .12) * (IN - END)), spot = A.rest(A.wallPoint(u, lining, phi));
   const cell = membrane(SHOWN); cell.map = { at: () => spot };
   /* --- the wall, from the inside out --- */
   const depthTime = d => (V + A.ventricularTimes(A.wallPoint(u, lerp(lining, outside, d), phi)).n - IN) * K, last = (OUT - IN) * K;
-  const muscle = Fibres.wall({ end: last + .12, reached: depthTime, depth: t => { let a = 0, b = 1; for (let i = 0; i < 24; i++){ const m = (a + b) / 2; if (depthTime(m) < t) a = m; else b = m; } return a; }, stops: [{ id: "wall", t: 0, still: .18 }],
+  const muscle = Fibres.wall({ end: last + .02, reached: depthTime, depth: t => { let a = 0, b = 1; for (let i = 0; i < 24; i++){ const m = (a + b) / 2; if (depthTime(m) < t) a = m; else b = m; } return a; }, stops: [{ id: "wall", t: 0, still: .18 }],
     map: { at: t => A.rest(A.wallPoint(u, lerp(lining, outside, clamp(t / last)), phi)) } });
   return { voltage, model: { u, phi, IN, muscle }, parts: [
     { trip: node, real: AV, lasts: FORK - AV, kind: "node", say: (u, since) => since < HIS ? "inside the wall, fibres drawn far too thick · the signal creeps through the node" : "fibres drawn far too thick · a sheath insulates the bundle from the muscle around it" },
     { trip: left, real: FORK, lasts: END - FORK, kind: "left", say: () => "golden wires lie just under the lining · muscle the wave has reached stays lit · blood left out" },
     { trip: cell, real: END, lasts: IN - END, kind: "cell", say: u => `picture enlarged about 15 million times · inside of the cell ${Math.round(voltage(u))} mV · gold: sodium, rushing in through open channels, violet: potassium, which leaves later · ions drawn too large and too few` },
-    { trip: muscle, real: IN, lasts: muscle.end / K, kind: "wall", say: u => u < last ? "from the inside out · muscle cells drawn far too thick · pale discs join them end to end" : "the whole thickness of the wall has been set off" }] };
+    { trip: muscle, real: IN, lasts: muscle.end / K, kind: "wall", say: u => u < last ? "from the inside out · muscle cells drawn far too thick · pale discs join them end to end" : "the whole thickness of the wall has been set off" },
+    { trip: wholeHeart((DONE - IN) * K - muscle.end, (V + .08 - IN) * K - muscle.end), real: IN + muscle.end / K, lasts: DONE - IN - muscle.end / K, kind: "whole", say: (u, since) => since < V + .08 ? "the whole heart, seen from its left side · the base lights up last" : "all the muscle of the ventricles is depolarised · the QRS complex is over" }] };
 
   /* close to a cell's membrane: channels open one after another, and sodium rushes in */
   function membrane(end){

@@ -1743,6 +1743,13 @@ canvas.trace{ display:block; width:100%; }
         "hs": "The SA node fires on its own. The wave spreads across the atria (P wave), is delayed at the AV node so the atria can finish emptying, then speeds through the bundle of His, the bundle branches and the Purkinje fibres (QRS complex). Pick a rhythm to see what happens when part of the system fails.",
         "college": "Pacemaker cells depolarise spontaneously (If, T-type and L-type Ca²⁺ currents); the AV node delays conduction ~100 ms (slow, Ca²⁺-dependent action potentials); the His–Purkinje system conducts at 2–4 m/s, activating the septum first, then endocardium to epicardium and apex to base.",
         "phd": "Automaticity arises from a coupled ‘membrane clock’ (HCN4/If) and ‘Ca²⁺ clock’ (spontaneous RyR2 release driving NCX). Each pacemaker tier has a slower intrinsic rate (SA 60–100, junction 40–60, Purkinje 20–40/min), so hierarchy is maintained by overdrive suppression."
+      },
+      "sWave": {
+        "name": "S wave: the base comes last",
+        "ms": "The signal reaches the top of the bottom chambers last. Now all their muscle has been switched on. The small dip after the tall spike of the ECG is this last part.",
+        "hs": "The base of the ventricles, at the top near the valves, is reached last. This last bit of the wave heads up and away from lead II, so the ECG dips just below the line: the S wave. The QRS complex is then complete, and all the muscle of the ventricles is depolarised.",
+        "college": "The upper (basal) wall of the left ventricle depolarises last. Its small vector points away from lead II and gives a small negative S wave. The QRS then ends at the J point, and the ST segment stays near the baseline while all the ventricular muscle is depolarised.",
+        "phd": "The terminal forces come from the basal left ventricle and point up and back. The S wave in lead II is therefore small, varies with the electrical axis and can be absent in a healthy heart. When the last forces come late from the right ventricle, as in right bundle branch block, a broad S wave appears in I and V6 instead."
       }
     },
     "systems": {
@@ -5949,10 +5956,11 @@ renderRhythm();
     ions: { ms: "parts.myocardium.ms", hs: "parts.myocardium.hs", college: "parts.myocardium.hs", phd: "parts.myocardium.phd" },
     wall: { ms: "sections.conduction.intro.ms", hs: "parts.purkinje.college", college: "parts.myocardium.college", phd: "parts.myocardium.college" },
     avb3: { ms: "rhythms.avb3.ms", hs: "rhythms.avb3.hs", college: "rhythms.avb3.college", phd: "rhythms.avb3.phd" }
-  }, NAMES = { ions: "Action potentials and the ECG", wall: O.get("parts.myocardium.name"), avb3: O.get("rhythms.avb3.name") };
+  }, NAMES = { sWave: O.get("sections.conduction.sWave.name"), ions: "Action potentials and the ECG", wall: O.get("parts.myocardium.name"), avb3: O.get("rhythms.avb3.name") };
   function words(){
     const l = O.state().level, out = {};
     for (const id of PARTS) out[id] = [O.get(`parts.${id}.name`), O.levelText(O.get(`parts.${id}`), l)];
+    out.sWave = [NAMES.sWave, O.levelText(O.get("sections.conduction.sWave"), l)];
     for (const id in BORROWED) out[id] = [NAMES[id], O.get(BORROWED[id][l])];
     if (l === "ms") out.escape = [O.get("parts.his.name"), O.get("rhythms.avb3.hs")];
     return out;
@@ -5976,8 +5984,8 @@ renderRhythm();
     if (!dlg) build();
     const others = O.changed();
     $("h2", dlg).textContent = blocked() ? "The electric current in complete AV block" : "Ride of the electric current";
-    $("p", dlg).textContent = blocked() ? "Follow the signal from the SA node until it dies out in the AV node, about 300 times slower."
-      : "Follow one heartbeat’s signal from the SA node to the outside of the left ventricle, about 300 times slower." + (others ? " It shows a healthy heart at rest, without your changes on this page." : "");
+    $("p", dlg).textContent = blocked() ? "Follow the signal from the SA node until it dies out in the AV node, and the slower beat that starts below it, about 300 times slower."
+      : "Follow one heartbeat’s signal from the SA node until all the muscle of the ventricles is depolarised, about 300 times slower." + (others ? " It shows a healthy heart at rest, without your changes on this page." : "");
     frame = document.createElement("iframe"); frame.title = $("h2", dlg).textContent;
     frame.name = JSON.stringify({ ride: 1, texts: words(), start, show: PARTS, still: document.documentElement.classList.contains("rm") });
     frame.src = `../lab/rides/current${blocked() ? "-block" : ""}.html`;

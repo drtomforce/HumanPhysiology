@@ -4,26 +4,41 @@ import { join } from "node:path";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-export async function checkRides(browser, base, dir, timed = true) {
-  const live = await read("../../organs/heart.html");
+const RIDES = [
+  { name: "rides", file: "index.html", scripts: ["right-heart.js", "page.js"], doors: 8, holds: 1/30, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
+  { name: "red-cell", file: "red-cell.html", scripts: ["right-heart.js", "left-heart.js", "lung.js", "red-cell.js", "red-cell-page.js"], doors: 14, holds: 1/30,
+    stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] }
+];
+
+export async function checkRides(browser, base, dir, timed = true, only = null) {
+  // one after the other: the timing needs the machine to itself
+  for (const ride of RIDES.filter(r => !only || r.name === only)) await checkRide(browser, base, dir, timed, ride);
+}
+
+async function checkRide(browser, base, dir, timed, spec) {
+  const count = spec.stops.length, live = await read("../../organs/heart.html") + await read("../../static/body-text.js");
   for (const [, string] of (await read("../rides/texts.js")).matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
-  let size = 0; for (const f of ["shared/ride.js", "shared/ride-controls.js", "rides/recording.js", "rides/right-heart.js", "rides/page.js"]) size += (await read("../" + f)).length;
-  assert(size <= 60000, "Too large: " + size);
+  // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
+  const size = async files => (await Promise.all(files.map(f => read("../" + f)))).join("").length;
+  const own = await size(["recording.js", "rooms.js", "texts.js", "stage.js", ...spec.scripts].map(f => "rides/" + f)), view = await size(["shared/ride.js", "shared/ride-controls.js"]);
+  assert(own <= 60000 && view <= 30000, `Too large: ${own}, ${view}`);
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
     page.on("pageerror", e => errors.push(e.stack)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-    await page.goto(base + "/rides/index.html" + query); return page;
+    await page.goto(base + "/rides/" + spec.file + query); return page;
   };
   const page = await open({ viewport: { width: 1000, height: 1200 } });
 
   // The way: never through a wall, a strand or a shut valve.
-  const checkWay = async () => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const way = await page.evaluate(() => {
-    const out = [], n = 400, far = (a, b) => Math.hypot(...a.map((v, k) => v - b[k])), at = q => { const P = [0,0,0]; trip.place(q, P, 0); return P; };
+  const checkWay = async () => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const way = await page.evaluate(expected => {
+    const whole = trip, out = [], n = 400; let doors = 0;
+    for (const trip of whole.scenes || [whole]) {
+    trip.rest(); const far = (a, b) => Math.hypot(...a.map((v, k) => v - b[k])), at = q => { const P = [0,0,0]; trip.place(q, P, 0); return P; };
     const segment = (p, a, b) => { const d = b.map((v, k) => v - a[k]), l = d.reduce((s, x) => s + x * x, 0), t = Math.min(1, Math.max(0, d.reduce((s, x, k) => s + x * (p[k] - a[k]), 0) / l)); return far(p, a.map((v, k) => v + d[k] * t)); };
-    let before = null, last = -1, doors = 0;
+    let before = null, last = -1;
     for (let i = 0; i <= n; i++) {
-      const t = trip.start + (trip.end - trip.start) * i / n; Recording.show(t); inside.draw(t);
+      const t = trip.start + (trip.end - trip.start) * i / n; Recording.show(t); (trip.view || inside).draw(t);
       const s = trip.position(t), now = { eye: Math.max(0, s - trip.lag), traveller: s };
       if (s < last - 1e-9) out.push(["goes back", t]); last = s;
       for (const who of ["eye", "traveller"]) {
@@ -41,25 +56,27 @@ export async function checkRides(browser, base, dir, timed = true) {
       }
       before = now;
     }
-    if (doors !== 8) out.push(["doors", doors]);
+    }
+    if (doors !== expected) out.push(["doors", doors]);
     return out.slice(0, 12);
-  });
+  }, spec.doors);
   assert.deepEqual(way, []); await page.close(); };
 
   // The valves are the simulation's, and each stop is where its name says.
-  const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); return [s.id, trip.roomAt(trip.position(s.t)), Heart.S.Qmv > 2, +Recording.avOpen(s.t).toFixed(1), +Recording.slOpen(s.t).toFixed(1)]; }));
-  assert.deepEqual(stops.map(s => s[0]), ["svc","ra","tricuspid","rv","pulmonaryValve","pulmonaryTrunk"]);
-  assert.deepEqual([stops[2][3], stops[4][4], stops[3][3], stops[5][4]], [0, 0, 1, 1], "Shut on arrival, open once through");
+  const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen(beat), Recording.slOpen(beat)]; }));
+  assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
+  spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if (spec.name === "red-cell") await checkCell(page);
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
-  const checkFilm = async () => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const film = await page.evaluate(() => {
+  const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const film = await page.evaluate(([part, parts]) => {
     const W = 100, H = 78, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }), out = { change: 0, turn: 0, roll: 0, holes: 0, where: {} };
-    const shot = t => { Recording.show(t); inside.draw(t); x.drawImage(inside.node, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+    const shot = t => { Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); x.drawImage(inside.node, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
     const n = Math.round((trip.end - trip.start) * 30 * 60), angle = (a, b) => Math.acos(Math.min(1, a.reduce((s, v, k) => s + v * b[k], 0))) * 180 / Math.PI * 60;
     let prev = null, f0 = null, u0 = null;
-    for (let i = 0; i <= n; i++) {
+    for (let i = Math.floor(n * part / parts); i <= n * (part + 1) / parts; i++) {
       const t = trip.start + (trip.end - trip.start) * i / n, d = shot(t), { f, u } = inside.eye;
-      if (prev) {
+      if (prev && !(trip.sceneAt && trip.sceneAt(t) !== trip.sceneAt(t - (trip.end - trip.start) / n))) {
         let s = 0; for (let k = 0; k < d.length; k += 4) s += Math.abs(d[k] - prev[k]) + Math.abs(d[k+1] - prev[k+1]) + Math.abs(d[k+2] - prev[k+2]); s /= W * H * 3;
         if (s > out.change) { out.change = s; out.where.change = t; }
         const turn = angle(f0, f); if (turn > out.turn) { out.turn = turn; out.where.turn = t; }
@@ -71,32 +88,36 @@ export async function checkRides(browser, base, dir, timed = true) {
     }
     // whatever no wall covers shows up in green, also when the reader looks around
     inside.holes = "#00ff00";
-    for (let i = 0; i <= 60; i++) for (const [yaw, pitch] of [[0,0],[-60,0],[60,0],[110,0],[-110,0],[0,60],[0,-60]]) {
-      inside.look.yaw = yaw; inside.look.pitch = pitch; const t = trip.start + (trip.end - trip.start) * i / 60, d = shot(t);
+    const moments = Array.from({ length: 91 }, (_, i) => trip.start + (trip.end - trip.start) * i / 90); let from = trip.start;
+    // also right in every doorway
+    for (const s of trip.scenes || [trip]) { for (const [door] of s.doors) { let a = s.start, b = s.end; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (s.position(m) - s.lag < door) a = m; else b = m; } for (const d of [-1e-3, -2e-4, -1e-5, 1e-5, 2e-4, 1e-3]) if (a + d < s.end) moments.push(from + a + d - s.start); } from += s.end - s.start; }
+    // two openings away it is dark by design, which shows straight back only
+    for (const t of moments.filter((t, i) => i % parts === part)) for (const [yaw, pitch] of [[0,0],[-60,0],[60,0],[110,0],[-110,0],[0,60],[0,-60],[180,0]]) {
+      inside.look.yaw = yaw; inside.look.pitch = pitch; const d = shot(t), allowed = yaw === 180 ? .08 : .004;
       let g = 0; for (let k = 0; k < d.length; k += 4) if (d[k+1] > 200 && d[k] < 90 && d[k+2] < 90) g++;
-      if (g / (W * H) > .004) (out.list ||= []).push([+t.toFixed(2), yaw, pitch, inside.eye.room, +(g / (W * H)).toFixed(3)]);
-      if (g / (W * H) > out.holes) { out.holes = g / (W * H); out.where.holes = [t, yaw, pitch, inside.eye.room]; }
+      if (g / (W * H) > allowed) (out.list ||= []).push([+t.toFixed(2), yaw, pitch, inside.eye.room, +(g / (W * H)).toFixed(3)]);
+      if (g / (W * H) / allowed > out.holes) { out.holes = g / (W * H) / allowed; out.where.holes = [t, yaw, pitch, inside.eye.room]; }
     }
     inside.holes = null; inside.look.yaw = inside.look.pitch = 0;
     // forwards or backwards, the same moment gives the same picture
     const a = shot(.5).slice(); for (const t of [1.1, .9, .7]) shot(t); const b = shot(.5); out.same = a.every((v, k) => v === b[k]);
     return out;
-  });
-  console.log("Rides", JSON.stringify(film));
-  assert(film.same); assert(film.change < 6, "A flash"); assert(film.turn < 40, "A sudden turn"); assert(film.roll < 12, "Roll"); assert(film.holes < .004, "A hole"); await page.close(); };
-  await Promise.all([checkWay(), checkFilm()]);
+  }, [part, parts]);
+  console.log(spec.name, JSON.stringify(film));
+  assert(film.same); assert(film.change < 6, "A flash"); assert(film.turn < 40, "A sudden turn"); assert(film.roll < 12, "Roll"); assert(film.holes < 1, "A hole"); await page.close(); };
+  await Promise.all([checkWay(), checkFilm(0, 3), checkFilm(1, 3), checkFilm(2, 3)]);
 
   // Controls: buttons, scrubber and keyboard.
   const now = () => page.evaluate(() => ({ t: ride.t, stop: ride.stop, playing: ride.playing, yaw: inside.look.yaw, card: document.querySelector(".ride-where").textContent }));
-  await page.evaluate(() => ride.go(0)); await page.click("[data-do=next]"); assert.match((await now()).card, /^2 of 6 · Right atrium/);
+  await page.evaluate(() => ride.go(0)); await page.click("[data-do=next]"); assert.match((await now()).card, new RegExp(`^2 of ${count} · Right atrium`));
   await page.click("[data-do=previous]"); assert.equal((await now()).stop, 0);
-  const slider = page.locator(".ride-line input"); await slider.focus(); await slider.press("End"); assert.equal((await now()).stop, 5);
+  const slider = page.locator(".ride-line input"); await slider.focus(); await slider.press("End"); assert.equal((await now()).stop, count - 1);
   await slider.press("Home"); for (let i = 0; i < 3; i++) await slider.press("ArrowRight"); assert((await now()).t > .003);
   await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.click("[data-do=ahead]"); assert.equal((await now()).yaw, 0);
   await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - .0042 - 1/30) < .01, "Plays at 1/30: " + played.t);
-  await page.evaluate(() => { for (let i = 0; i < 100; i++) ride.frame(.5); }); assert(!(await now()).playing);
-  for (let i = 0; i < 6; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); }, i); await page.locator("main").screenshot({ path: join(dir, `rides-${i+1}.png`) }); }
-  await page.click("[data-mode=outside]"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await page.locator("main").screenshot({ path: join(dir, "rides-outside.png") });
+  await page.evaluate(() => { for (let i = 0; i < 260; i++) ride.frame(.5); }); assert(!(await now()).playing);
+  for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await page.locator("main").screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }
+  await page.click("[data-mode=outside]"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await page.locator("main").screenshot({ path: join(dir, spec.name + "-outside.png") });
   assert(await page.evaluate(() => inside.node.hidden && !outside.node.hidden));
   await page.close();
 
@@ -105,15 +126,15 @@ export async function checkRides(browser, base, dir, timed = true) {
     const fresh = await open({ viewport: { width: 1280, height: 1100 } });
     await (await fresh.context().newCDPSession(fresh)).send("Emulation.setCPUThrottlingRate", { rate });
     const [worst, t, faces, out] = await fresh.evaluate(() => {
-      const median = a => a.sort((x, y) => x - y)[a.length >> 1], places = 80, times = Array.from({ length: places + 1 }, () => []); let faces = 0;
+      const median = a => a.sort((x, y) => x - y)[a.length >> 1], places = Math.round(65 * (trip.end - trip.start)), times = Array.from({ length: places + 1 }, () => []); let faces = 0;
       for (let round = -2; round < 5; round++) for (let i = 0; i <= places; i++) { ride.t = trip.start + (trip.end - trip.start) * i / places; const s = performance.now(); ride.draw(1/60); if (round >= 0) times[i].push(performance.now() - s); faces = Math.max(faces, inside.faces); }
       const m = times.map(median), worst = Math.max(...m);
       ride.mode = "outside"; ride.sync(); const o = []; for (let i = 0; i < 160; i++) { const s = performance.now(); ride.draw(1/60); if (i > 80) o.push(performance.now() - s); }
       return [worst, trip.start + (trip.end - trip.start) * m.indexOf(worst) / places, faces, median(o)];
     });
-    console.log("Rides", rate + "× worst ms/frame", worst.toFixed(2), "at", t.toFixed(2), "s, faces", faces, "outside", out.toFixed(2));
+    console.log(spec.name, rate + "× worst ms/frame", worst.toFixed(2), "at", t.toFixed(2), "s, faces", faces, "outside", out.toFixed(2));
     assert(faces <= 5000);
-    if (worst > limit || out > limit) errors.push(rate + "× exceeded " + limit + " ms/frame: " + worst.toFixed(2) + ", outside " + out.toFixed(2));
+    if (worst > limit || out > limit) errors.push(spec.name + " " + rate + "× exceeded " + limit + " ms/frame: " + worst.toFixed(2) + ", outside " + out.toFixed(2));
     await fresh.close();
   }
 
@@ -121,15 +142,35 @@ export async function checkRides(browser, base, dir, timed = true) {
   const phone = await open({ viewport: { width: 390, height: 844 }, colorScheme: "dark", reducedMotion: "reduce", hasTouch: true, deviceScaleFactor: 2 });
   await phone.locator(".ride-stage").scrollIntoViewIfNeeded();
   const quiet = await phone.evaluate(() => {
-    const seen = new Set(); ride.go(0); ride.toggle(); for (let i = 0; i < 160; i++) { ride.frame(.25); seen.add(ride.t); }
-    return { places: seen.size, all: [...seen].every(t => trip.stops.some(s => s.t === t)), playing: ride.playing, fits: document.documentElement.scrollWidth <= innerWidth };
+    const seen = new Set(); ride.go(0); ride.toggle(); for (let i = 0; i < 340; i++) { ride.frame(.25); seen.add(ride.t); }
+    return { places: seen.size, all: [...seen].every(t => trip.stops.some(s => s.t === t || s.still === t)), playing: ride.playing, fits: document.documentElement.scrollWidth <= innerWidth };
   });
-  assert.deepEqual(quiet, { places: 6, all: true, playing: false, fits: true });
+  assert.deepEqual(quiet, { places: count, all: true, playing: false, fits: true });
   await phone.locator(".ride-line input").focus(); await phone.evaluate(() => ride.go(2)); await phone.keyboard.press("ArrowRight"); assert.equal(await phone.evaluate(() => ride.stop), 3);
   const fading = await phone.evaluate(() => { ride.go(4); return +getComputedStyle(document.querySelector(".ride-fade")).opacity; }); assert(fading > .5, "No fade");
-  await phone.waitForTimeout(800); await phone.screenshot({ path: join(dir, "rides-phone-dark.png"), fullPage: true });
+  await phone.waitForTimeout(800); await phone.screenshot({ path: join(dir, spec.name + "-phone-dark.png"), fullPage: true });
   await phone.close();
   // and once with the page's own clock
   const running = await open({ viewport: { width: 1000, height: 1200 } }, ""); await running.click("[data-do=play]"); await running.waitForTimeout(700); assert(await running.evaluate(() => ride.playing && ride.t > trip.start + .005)); await running.close();
   assert.deepEqual(errors, []);
 }
+
+// The red cell: its saturation and colour are the body page's, its pressures the simulated heart's, its waits real.
+async function checkCell(page) {
+  const body = await read("../../index.html"), num = re => +body.match(re)[1];
+  const arterial = num(/spo2:\s+\[.*?\[6\.6,([\d.]+)\],\[16\.8/), arms = num(/out\.extract = \{.*?arms: ([\d.]+)/);
+  const colour = body.match(/const satCol = (sat => \{[\s\S]*?\});/)[1], RED = body.match(/RED = "(#\w+)"/)?.[1] || "#d63340", BLUE = body.match(/BLUE = "(#\w+)"/)?.[1] || "#5a68bd"; assert(body.includes(RED) && body.includes(BLUE));
+  const seen = await page.evaluate(() => ({
+    way: Array.from({ length: 200 }, (_, i) => { const t = trip.end * i / 199; return [t, trip.sceneAt(t), trip.sat(t), trip.clock(t)]; }),
+    colours: [68.25, 75, 82, 90, 97.5].map(s => [s, trip.satCol(s)]),
+    left: ["pulmonaryVeins", "la", "mitral", "lv", "aorticValve", "aorta"].map(id => { const s = trip.stops.find(x => x.id === id); ride.to(s.t); ride.draw(); return [document.querySelector(".ride-state")?.textContent || document.querySelector("#ride").textContent, Heart.S.Pla, Heart.S.Plv, Heart.S.Pa].map((v, i) => i ? Math.round(v) : v); }),
+    transit: trip.parts[1].to - trip.parts[1].from, beat: Recording.beats[1] - Recording.beats[0], starts: trip.parts.map(p => p.real)
+  }));
+  for (const [t, scene, sat] of seen.way) { if (scene === 0) assert(Math.abs(sat - arterial * (1 - arms)) < 1e-9); if (scene === 2) assert(Math.abs(sat - arterial) < 1e-9); }
+  seen.way.reduce((a, b) => { assert(b[2] >= a[2] - 1e-9, "Saturation falls"); assert(b[3] > a[3], "The clock goes back"); return b; });
+  const satCol = new Function("clamp", "lerp", "rgb2hex", "RED", "BLUE", "return " + colour)(x => Math.min(1, Math.max(0, x)), (a, b, t) => a + (b - a) * t, c => c, hex(RED), hex(BLUE));
+  for (const [s, c] of seen.colours) satCol(s).forEach((v, i) => assert(Math.abs(v - c[i]) < 1.01, "Colour at " + s));
+  for (const [text, la, lv, ao] of seen.left) assert(text.includes(`left atrium ${la}, left ventricle ${lv}, aorta ${ao} mmHg`), text);
+  assert(Math.abs(seen.transit - .75) < 1e-9); assert(Math.abs(seen.starts[2] / seen.beat % 1) < 1e-6 || Math.abs(seen.starts[2] / seen.beat % 1 - 1) < 1e-6, "The same point of the beat");
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));

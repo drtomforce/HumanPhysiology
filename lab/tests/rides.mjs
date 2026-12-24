@@ -161,6 +161,8 @@ async function checkRide(browser, base, dir, timed, spec) {
     return { places: seen.size, all: [...seen].every(t => trip.stops.some(s => s.t === t || s.still === t)), playing: ride.playing, fits: document.documentElement.scrollWidth <= innerWidth };
   });
   assert.deepEqual(quiet, { places: count, all: true, playing: false, fits: true });
+  // on a phone the ECG lies over the foot of the picture, see-through, and a finger still reaches the ride
+  if (/^current/.test(spec.name)) assert.deepEqual(await phone.evaluate(() => { ride.draw(); const g = document.querySelector(".ride-ecg"), e = g.getBoundingClientRect(), s = document.querySelector(".ride-stage").getBoundingClientRect(); return [Math.abs(e.bottom - s.bottom) < 1, g.getContext("2d").getImageData(g.width - 5, 5, 1, 1).data[3] < 60, document.elementFromPoint(e.x + 60, e.y + 40).id]; }), [true, true, "inside"]);
   await phone.locator(".ride-line input").focus(); await phone.evaluate(() => ride.go(2)); await phone.keyboard.press("ArrowRight"); assert.equal(await phone.evaluate(() => ride.stop), 3);
   const fading = await phone.evaluate(() => { ride.go(4); return +getComputedStyle(document.querySelector(".ride-fade")).opacity; }); assert(fading > .5, "No fade");
   await phone.waitForTimeout(800); await phone.screenshot({ path: join(dir, spec.name + "-phone-dark.png"), fullPage: true });

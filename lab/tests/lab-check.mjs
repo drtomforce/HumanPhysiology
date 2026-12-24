@@ -43,7 +43,8 @@ const server = createServer(async (req, res) => {
   if (path === "/favicon.ico") return res.writeHead(204).end();
   const type = {js:"text/javascript", css:"text/css", html:"text/html"}[path.split(".").pop()];
   try {
-    const data = await readFile(new URL(".." + path, import.meta.url));
+    // Pages import the site's version stamp from static/, which sits beside lab/.
+    const data = await readFile(new URL((path.startsWith("/static/") ? "../.." : "..") + path, import.meta.url));
     res.writeHead(200, {"Content-Type": type + "; charset=utf-8"}).end(data);
   } catch { res.writeHead(404).end(); }
 });

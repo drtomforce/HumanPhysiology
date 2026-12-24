@@ -277,6 +277,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Mixed venous O₂ saturation | ~70% | ~30–35% in the run | body, heart, lungs | `guyton14` ch. 41 (Fick) |
 | Tidal volume, breathing rate, dead space | ~500 mL × 14/min (~7 L/min); dead space ~150 mL (VD/VT ~0.3), so alveolar ventilation ~4.9 L/min | Fast jog: 26/min × 1.85 L ≈ 48 L/min (VE/VO₂ ≈ 24), dead space ~0.3 L (VD/VT ~0.16) | body, lungs, engine | `west11` ch. 2, 10; `wasserman-pet5` |
 | GFR, renal blood flow | ~125 mL/min; RBF ~1.1–1.2 L/min (~20–25% of CO) | GFR −15% asleep, −25% in the run, up to +20–25% after a protein meal (the pages disagree: body 20–40%, kidneys 10–20%; Guyton gives ~20–30% after a high-protein meal, from memory; see #52) | body, kidneys | `boron3` ch. 34 |
+| Glucose filtered and SGLT2 inhibition | ~160–180 g of glucose filtered a day, all of it reabsorbed, ~90% by SGLT2 | with an SGLT2 inhibitor at a normal plasma glucose, 50–80 g a day in the urine (30–50% of the filtered load; the kidneys page's model gives 59 g) | kidneys, pancreas | `liu2012` (full text looked up 2026-12-24) |
 | Urine output per day | ~1.2–1.5 L in six voids; bladder ~450 mL | osmolality ~530 by day, ~900–1000 overnight | body, kidneys | `boron3` ch. 38 |
 | Body water, osmolality and ADH | total body water ~42 L (ICF 28, ECF 14, plasma ~3.5 = a quarter of the ECF); plasma osmolality ~287 mOsm/kg, sodium 135–145 mmol/L; solute load ~800 mOsm/day (~300 as sodium salts); ADH rises ~0.5 pg/mL per mOsm/kg above a threshold near 284, osmotic thirst a few mOsm/kg higher (~290); urine 60–1,200 mOsm/kg, so maximal water excretion ~13 L/day and obligatory urine ~0.7 L/day; aquaporin-2 trafficking lag ~20 min, aldosterone lag ~90 min | habitual intake 2.6 L/day; desmopressin 2 µg IM concentrates the urine by >50% in central and <10% in nephrogenic diabetes insipidus; a deprivation test is stopped at 3–5% of body weight lost | homeostasis (`const:WB`), body, kidneys | `guyton14` ch. 29, 30; `boron3` ch. 38, 40; `openstax-ap2e` 26.2 (looked up 2026-12-20: osmoreceptors, posterior-pituitary ADH, aquaporins, aldosterone); `fenske2018` (abstract looked up 2026-12-20: the deprivation test was right in 76.6%, copeptin after hypertonic saline in 96.5%) |
 | Fasting and after-meal blood glucose | 4.7–5.1 mmol/L | peaks ~6.9–7.2 mmol/L, 30–60 min after a meal | body, pancreas, liver | `ada2026` |
@@ -293,7 +294,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Immune response timing | neutrophils at a wound within hours; dendritic cells in the draining node in ~1–2 days; primary IgM ~day 5–7, IgG peak ~2 weeks; contraction of the clone by 90–95% | secondary response within 1–3 days, 10–100× more antibody, mostly IgG; flu incubation 1–4 days (~2), shedding 5–7 days in adults | body (infection ride) | `janeway10`; `amanna2007`; `krammer2018`, `carrat2008` (flu) |
 | Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM | body, brain | `guyton14` ch. 62; `cipolla2009` |
 | Blood gases at altitude | 2,400 m (cabin): PIO₂ ~110, PaO₂ ~55–60 mmHg; 4,000 m: PaO₂ ~45, PaCO₂ ~32 | Everest summit, acclimatised: PB ~253, PaO₂ ~25–30, PaCO₂ ~7–13 mmHg, SaO₂ ~70%, pH ~7.5–7.7 | lungs, altitude (4300 m in the model: PaO₂ ~41, PaCO₂ ~33, SaO₂ ~80% on day 1; ICAO atmosphere, #156) | `west11` ch. 9; `west1983`; `grocott2009` |
-| Gait loading | running: ~168 steps/min (a stride 1.4 times a second), peak vertical ground-reaction force ~2.5 × body weight (2–3), foot on the ground ~38% of the stride; walking ~110 steps/min, ~1.2 × body weight | peak leg-bone strain ~30 µε in bed, ~450 an ordinary day on your feet, ~700 walking, ~1,000 running (the bones page’s `STRAIN`); Achilles tendon ~6–8 × body weight in running | body, bones, muscles | `cavanagh1980`; `burr1996`; `komi2000`, `ker1987` (Achilles) |
+| Gait loading | running: ~168 steps/min (a stride 1.4 times a second), peak vertical ground-reaction force ~2.5 × body weight (2–3), foot on the ground ~38% of the stride; walking ~110 steps/min, ~1.2 × body weight | peak leg-bone strain ~30 µε in bed, ~450 an ordinary day on your feet, ~700 walking, ~1,000 running (the bones page’s `STRAIN`); disuse remodelling below ~100 µε (`frost2003`, from memory); Achilles tendon ~6–8 × body weight in running | body, bones, muscles | `cavanagh1980`; `burr1996`; `komi2000`, `ker1987` (Achilles) |
 | Skeletal muscle blood flow and O₂ use | ~1 L/min (~20% of CO), ~60 mL O₂/min, a–v O₂ ~60 mL/L; ~0.8 L/min and ~45 mL/min asleep | ~11 L/min and ~1.7 L O₂/min in the run (a–v O₂ ~150 mL/L, ~70% of CO) | muscles | `guyton14` ch. 21, 85; `rowell1993` |
 | Muscle glycogen | ~420 g (~15 g/kg × 28 kg of muscle; the body text says 400–500 g); ~25% more when endurance-trained, ~60% more after carbohydrate loading | the 1-h run at ~67% VO₂max uses ~a third of the leg muscles’ glycogen; at marathon pace it runs out after ~2.5 h without carbohydrate; afterwards it refills slowly until carbohydrate is eaten (~1–2 mmol/kg/h), then fast (~5, at most ~8 mmol/kg/h): after the 1-h run ~85% is back by morning and all of it within ~24 h | body, muscles | `guyton14` ch. 85; `ivy1988`; `jentjens2003` |
 | Blood calcium, PTH, vitamin D | total Ca ~2.4 mmol/L (2.2–2.6), ionised ~1.2 (about half); PTH ~3.4 pmol/L (~1.6–6.9) from Brown's curve 0.8 + 24.2 ÷ (1 + (Ca²⁺ ÷ 1.09)²²); calcitriol ~100 pmol/L; phosphate ~1.1 mmol/L; urine Ca ~5 mmol/day (~200 mg), ~35% of ~900 mg/day absorbed; ~7.5 mmol/day in and out of bone; protein-bound 1.0 mmol/L at albumin 40 g/L and ~10% more per 0.1 rise in pH, complexed 0.2 | UK adjusted calcium = total + 0.02 × (40 − albumin); SACN's reference intake is 10 µg/day of vitamin D **throughout the year**, with the autumn-and-winter supplement the public advice drawn from it; deficiency below 25 nmol/L 25(OH)D (a risk marker, not a diagnosis), EFSA and many European guidelines aim for ≥50 | homeostasis (`const:CA`), body, bones | `boron3` ch. 52; `guyton14` ch. 80; `openstax-ap2e` 17.5, 6.7 (looked up 2026-12-21: PTH's three actions, the parathyroid calcium receptor, bone as the store, hypo- and hypercalcaemia); `sacn2016` (looked up 2026-12-21: the year-round RNI and the 25 nmol/L threshold); `fraga2026`, `kometas2025` (abstracts looked up 2026-12-21: PTH inappropriate for the calcium; the tumour as the source of PTHrP) |
@@ -362,13 +363,13 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
 | 2 ✅ | Heart | 1375 | 2026-12-14 | #55, #148 |
 | 3 ✅ | Lungs | 968 | 2026-12-15 | |
-| 4 ✅ | Kidneys | 1110 | 2026-11-21 | #21 |
+| 4 ✅ | Kidneys | 1,269 | 2026-12-24 | #21, #52 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
 | 6 ✅ | Stomach & gut | 1322 | 2026-11-21 | |
 | 7 ✅ | Liver | 922 | 2026-11-21 | |
 | 8 ✅ | Pancreas | 897 | 2026-11-21 | |
 | 8b ✅ | Muscles | 989 | 2026-11-21 | #25, #63 |
-| 8c ✅ | Bones | 1,080 | 2026-12-23 | #159 |
+| 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
 | 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-11-22 | |
 | 8e ✅ | Skin | 1,259 | 2026-11-29 | |
 | 8f ✅ | Eyes | 997 | 2026-11-27 | #48 |
@@ -395,9 +396,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,744 re-checked, 49 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-23 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,294 verified, 474 failed, 569 partial | 2026-12-23 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,014 citations removed | 2026-12-23 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,754 re-checked, 49 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-24 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,304 verified, 477 failed, 574 partial | 2026-12-24 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,018 citations removed | 2026-12-24 |
 
 ## First steps
 

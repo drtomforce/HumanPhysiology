@@ -9,6 +9,7 @@
      - no °C is left in the page's text (a temperature converts whatever the context);
      - switching to SI in place brings back as many mg/dL, °F and mmHg as the page has in SI, and switching
        back to US gives the same text;
+     - after a scenario redraws the readouts, no converted number keeps its SI unit (377 mmol/L for 377 mg/dL);
      - on the body, the glucose and core temperature readouts read in mg/dL and °F.
    Pages in DONE must also have no unresolved values; the others only report how many they have (the work list
    in IMPROVEMENTS.md rule 12). Canvas text isn't in the DOM, so it is only covered where a page draws it
@@ -94,6 +95,20 @@ for (const p of pages){
     const again = await page.evaluate(() => { window.Units.set("us"); return null; }).then(() => page.evaluate(snapshot));
     if (count(again, US_RE) !== count(us, US_RE)) bad.push(`switched back to US: ${count(again, US_RE)} US units, not ${count(us, US_RE)}`);
     const un = await page.evaluate(() => [...window.Units.unresolved]);
+    /* each scenario group's first scenario, so readouts all down the page are drawn again */
+    const mixed = await page.evaluate(async () => {
+      const O = window.OrganPage, list = (O && O.get("alter.scenarios")) || [], seen = new Set(), out = new Set();
+      for (const s of list.filter(s => !seen.has(s.group) && seen.add(s.group))){
+        const b = document.querySelector(`[data-alt-scen="${s.id}"]`); if (!b) continue;
+        b.click(); await new Promise(r => setTimeout(r, 250));
+        for (const n of document.querySelectorAll("[data-units-num]")){
+          const K = window.Units.KINDS[n.dataset.unitsNum], u = n.querySelector("small, .u");
+          if (K && !K.keep && !K.same && u && u.textContent.trim() === K.si) out.add(`${s.id}: ${n.textContent.trim()}`);
+        }
+      }
+      return [...out];
+    });
+    if (mixed.length) bad.push(`${mixed.length} converted numbers with an SI unit after a scenario, e.g. ${mixed.slice(0, 3).join("; ")}`);
     total += un.length;
     if (DONE.includes(p) && un.length) bad.push(`${un.length} values of unknown kind`);
     if (report && un.length) console.log(un.map(u => "      " + u.replace(/\s+/g, " ")).join("\n"));

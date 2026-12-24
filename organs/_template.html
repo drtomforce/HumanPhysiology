@@ -319,7 +319,10 @@ function doText(node){
   const si = node.data;
   let out = si;
   if (!rec && system === "us" && !par.closest("[data-units-num],[data-units-label]")) pair(node, par);
-  const u = par.closest("[data-units-label]"), q = par.closest("[data-units-num]");
+  const q = par.closest("[data-units-num]");
+  /* a readout drawn again: its container is still marked but the unit's element is new, so mark that too */
+  if (q && par !== q && !par.closest("[data-units-label]")){ const m = LONE.exec(si), K = KINDS[q.dataset.unitsNum]; if (m && K && K.si === m[1].replace("μ", "µ")) par.dataset.unitsLabel = q.dataset.unitsNum; }
+  const u = par.closest("[data-units-label]");
   if (u){ const K = KINDS[u.dataset.unitsLabel]; if (system === "us" && K && !K.keep) out = K.us; }
   else if (q) out = convertBare(si, q.dataset.unitsNum, !!par.closest("[data-units-diff]"));
   else if (QUICK.test(si)) out = convert(si, () => { const b = textBefore(node); return lastSentence(b).trim() ? b : labelOf(par) + ". " + b; }, around(par), location.pathname.split("/").pop());
@@ -3806,7 +3809,13 @@ return {
     const shown = [...b.querySelectorAll(".long, .short")].find(n => getComputedStyle(n).display !== "none") || b.querySelector(".long");
     return (shown || b).textContent.trim();
   };
+  /* a page's readout by its data-ro key, as it stands now: the value and its unit, without the ▲/▼ against the healthy one */
+  const readout = k => {
+    const n = document.querySelector(`[data-ro="${CSS.escape(k)}"]`); if (!n) return "…";
+    return [...n.childNodes].filter(c => c.nodeType === 3 || c.nodeName === "SMALL").map(c => c.textContent.trim()).filter(Boolean).join(" ") || "…";
+  };
   const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; })
+    .replace(/\{ro:([\w-]+)\}/g, (m, k) => `<b>${esc(readout(k))}</b>`)
     .replace(/\{sys:([\w-]+)\}/g, (m, id) => `<b>${esc(sysName(id))}</b>`);
 
   /* ---------- links: from the site's root ---------- */
@@ -4114,6 +4123,7 @@ return {
       const r = $("#hourRange"), v = r ? parseFloat(r.value) : NaN, pb = $("#playBtn");
       ok = v >= d.from && v <= d.to && !(d.paused && pb && pb.getAttribute("aria-label") === "Pause");
     }
+    else if (d.type === "value"){ const n = $(d.sel), v = n ? parseFloat(n.value) : NaN; ok = v >= d.from && v <= d.to; }
     else if (d.type === "count") ok = $$(d.sel).length >= d.min;
     else if (d.type === "more"){
       /* one more than at the start, or one that newly matches since the last look: a system switched off and

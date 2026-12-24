@@ -2,10 +2,13 @@
 /* Headless check of the guide and the calm body view (IMPROVEMENTS.md §10), Playwright + Chromium:
      node tests/guide-check.mjs
    It checks that:
-     - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, both
-       tours ("Your first day" on the body, "Inside the heart" on the heart page) can be followed to the
-       end by doing what each step asks, every step's target is on the page, the first tour carries on
-       to the heart page by its link, and no page raises an error;
+     - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, the
+       tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
+       the homeostasis page) can be followed to the end by doing what each step asks, every step's target
+       is on the page, the first tour carries on to the heart page by its link and each later one from the
+       What next card of the one before, a step's live readouts are filled in, and no page raises an error;
+     - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
+       its text shows the page's own readouts, before and after the loop is broken;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -111,8 +114,22 @@ const DO = {
     6: async p => { await p.locator("#predict .q-choices button").first().click(); await wait(200); await p.locator("#predict .q-run").first().click(); },
     7: p => p.click("[data-gx-next]"),
     8: p => p.click("[data-gx-next]")
+  },
+  "keeping-balance": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.click('#loopFig [data-part="sensor"]'); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => p.click("[data-gx-next]"),
+    5: p => slide(p, "#gBeta", 0),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click('[data-alt-x="beta"]'),
+    8: p => p.click("[data-gx-next]"),
+    9: async p => { await p.locator("#q-homeo-stand .q-choices button").first().click(); await wait(200); await p.click("#q-homeo-stand .q-run"); },
+    10: p => p.click("[data-gx-next]"),
+    11: p => p.click("[data-gx-next]")
   }
 };
+const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
 
 for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]){
   const phone = tag === "phone";
@@ -126,11 +143,12 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   await page.click(".gx-welcome [data-gx-tour]");
   for (const path of PATHS.paths){
     const n = path.steps.length;
-    let reached = 0, targets = [], dim = [], tall = [], covered = [];
+    let reached = 0, targets = [], dim = [], tall = [], covered = [], blank = [];
     for (let i = 1; i <= n; i++){
       if (!await until(page, async () => await stepOf(page) === i)) break;
       reached = i;
       if (!await visible(page, path.steps[i - 1].target)) targets.push(i);
+      if (await page.evaluate(() => /…|[{}]/.test((document.querySelector(".gx-coach .gx-t") || {}).textContent || ""))) blank.push(i);
       if (phone){
         await settled(page); await wait(400);
         const v = await phoneView(page, path.steps[i - 1]);
@@ -141,8 +159,16 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
       await DO[path.id][i](page, phone);
       if (path.id === "first-day" && i === n) await page.waitForLoadState("load");
     }
+    /* a tour that ends on its page offers the next one there */
+    if (reached === n && path.next && path.steps[n - 1].do.type !== "nav"){
+      const go = `.gx-end [data-gx-go="${path.next}"]`;
+      const offered = await until(page, () => visible(page, go));
+      ok(offered, `"${path.title}": its What next card offers the next tour`);
+      if (offered){ await page.click(go); await page.waitForURL(u => u.href.includes(FILE[PATHS.paths.find(p => p.id === path.next).page])); await page.waitForLoadState("load"); }
+    }
     ok(reached === n, `"${path.title}": all ${n} steps followed by doing what they ask${reached < n ? ` (stuck at step ${reached})` : ""}`);
     ok(!targets.length, `"${path.title}": every step's target is on the page${targets.length ? ` (missing at step ${targets.join(", ")})` : ""}`);
+    ok(!blank.length, `"${path.title}": every live value in its text is filled in${blank.length ? ` (step ${blank.join(", ")})` : ""}`);
     if (phone){
       ok(!dim.length, `"${path.title}": the ring dims nothing on a phone${dim.length ? ` (step ${dim.join(", ")})` : ""}`);
       ok(!tall.length, `"${path.title}": the guide's sheet takes at most 35% of the screen${tall.length ? ` (step ${tall.join(", ")})` : ""}`);
@@ -154,6 +180,27 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   await page.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
   ok(!await visible(page, ".gx-cont"), "back on the body after finishing, the Guide panel offers nothing to continue");
   ok(!errors.length, `no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
+  await ctx.close();
+}
+
+console.log("Keeping the balance: the slider and the live readouts");
+for (const units of ["si", "us"]){
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
+  const page = await ctx.newPage(), unit = units === "us" ? "mg/dL" : "mmol/L";
+  const text = () => page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
+  const ro = k => page.evaluate(k => { const n = document.querySelector(`[data-ro="${k}"]`); return n.firstChild.textContent.trim() + " " + n.querySelector("small").textContent.trim(); }, k);
+  await page.goto(site + `explore/homeostasis.html?level=hs&units=${units}&guide=keeping-balance&step=3`); await until(page, async () => await stepOf(page) === 4); await wait(500);
+  const peak = await ro("gPeak"), t = await text();
+  ok(peak.endsWith(unit) && t.includes(peak), `${units}: the glucose step shows the page's own peak (${peak})`);
+  await page.click("[data-gx-next]"); await until(page, async () => await stepOf(page) === 5);
+  await slide(page, "#gBeta", 50); await wait(1500);
+  ok(await stepOf(page) === 5, `${units}: halfway down the slider the step waits`);
+  await slide(page, "#gBeta", 0);
+  ok(await until(page, async () => await stepOf(page) === 6), `${units}: at None it goes on`);
+  await wait(1000);
+  const fast = await ro("gFast"), t6 = await text();
+  ok(fast.endsWith(unit) && t6.includes(fast) && !/[▲▼]/.test(t6), `${units}: the next step shows fasting glucose with the loop broken (${fast})`);
   await ctx.close();
 }
 

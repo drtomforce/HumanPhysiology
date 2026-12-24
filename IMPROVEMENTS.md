@@ -325,7 +325,7 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.1 The guide
 - A way to reach the seven explore pages that only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
-- *When things go wrong* (the DKA case), *Keeping the balance* (homeostasis), a path for each explore page; *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
+- *When things go wrong* (the DKA case), a path for each of the other explore pages; *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
 
 ### 10.2 A calm body view
 - A system card's first journey with *more journeys*; *Today's plan* (it repeats the timeline's bands) and *Look closer* folded; the vitals as a swipeable strip on phones; Ctrl+F doesn't find what Simple hides on the body (`hidden="until-found"` would, as on the organ pages).

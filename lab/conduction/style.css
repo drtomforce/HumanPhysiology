@@ -1,0 +1,35 @@
+/* The 2D figure, as on the heart deep dive. */
+.h-myo{ fill:var(--myo); stroke:var(--myo-line); stroke-width:1.5; }
+.h-septum{ fill:var(--myo-2); }
+.h-peri{ fill:none; stroke:var(--peri); stroke-width:18; stroke-linejoin:round; }
+.h-o2{ fill:var(--blood-o2); } .h-co2{ fill:var(--blood-co2); }
+.v-o2{ fill:none; stroke:var(--blood-o2); stroke-linecap:round; }
+.v-co2{ fill:none; stroke:var(--blood-co2); stroke-linecap:round; }
+.v-wall{ fill:none; stroke:var(--myo-line); stroke-linecap:round; opacity:.55; }
+.h-valve{ fill:none; stroke:var(--valve); stroke-width:4.5; stroke-linecap:round; }
+.h-valve-hit{ fill:transparent; stroke:transparent; }
+.h-chord{ stroke:var(--valve-line); stroke-width:1; opacity:.8; }
+.h-pap{ fill:var(--myo-2); stroke:var(--myo-line); stroke-width:1; }
+.h-band{ fill:none; stroke:var(--myo-2); stroke-width:7; stroke-linecap:round; }
+.h-label{ font:600 12px var(--sans); fill:#fff; pointer-events:none; paint-order:stroke; stroke:rgba(0,0,0,.18); stroke-width:2px; letter-spacing:.02em; }
+.h-label.out{ fill:var(--muted); stroke:none; font-weight:500; }
+.h-flow circle{ pointer-events:none; }
+.hide-labels .h-label{ display:none; }
+.cond-path{ fill:none; stroke:var(--cond); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.cond-path.thin{ stroke-width:2; }
+.cond-hit{ fill:none; stroke:transparent; stroke-width:16; stroke-linecap:round; }
+.cond-node{ fill:var(--cond); stroke:var(--cond-line); stroke-width:1.5; }
+.cond-mode .h-myo, .cond-mode .h-septum, .cond-mode .h-pap, .cond-mode .h-band{ opacity:.55; }
+.cond-mode .h-o2, .cond-mode .h-co2{ opacity:.35; }
+.cond-mode .v-o2, .cond-mode .v-co2{ opacity:.45; }
+
+/* This lab page. */
+#conductionFig{ display:block; width:100%; max-height:600px; margin:0 auto; }
+#rhythmText{ max-width:75ch; min-height:3em; margin:.4rem 0; }
+#stage{ font-weight:600; font-size:.9rem; }
+#ecgCanvas{ height:110px; border-radius:10px; margin-top:.4rem; }
+.legend{ display:flex; gap:1.2rem; flex-wrap:wrap; font-size:.85rem; }
+.legend span{ display:inline-flex; align-items:center; gap:.4rem; }
+.legend i{ width:16px; height:5px; border-radius:3px; background:var(--c); }
+form .fig-tools{ margin:0; }
+#layers{ margin-top:0; }

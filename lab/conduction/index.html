@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart conduction system · 3D lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="style.css">
+<a href="../index.html">3D physiology lab</a>
+<h1>The heart’s conduction system</h1>
+<p>Each beat starts as a spark in the SA node. Follow the wave through the wiring and the muscle, and choose a rhythm to see where it goes wrong.</p>
+<div id="rhythms" class="fig-tools" role="group" aria-label="Rhythm"></div>
+<p id="rhythmText"></p>
+<form>
+<div class="fig-tools" id="speeds" role="group" aria-label="Speed"></div>
+<button type="button" id="pause" aria-pressed="false">Pause</button>
+<label>SA node rate <input id="rate" type="range" min="40" max="150" value="72"> <output id="bpm"></output></label>
+</form>
+<main>
+<section id="lab">
+<header><h2>In 3D</h2><output id="stage"></output></header>
+<div class="fig-tools" id="views" role="group" aria-label="Camera views"></div>
+<div class="fig-tools" id="layers" role="group" aria-label="Layers"></div>
+<canvas id="condCanvas" data-export-name="Conduction system, 3D" height="560" tabindex="0" role="img" aria-label="A see-through beating 3D heart with its conduction system and the electrical wave spreading through it. Drag or use the arrow keys to turn it. The buttons below pick each part."></canvas>
+<canvas id="ecgCanvas" data-export-name="ECG, lead II" role="img" aria-label="ECG, lead II, on the same clock as the heart above"></canvas>
+<div id="parts" class="fig-tools" role="group" aria-label="Parts"></div>
+<p id="note">Choose a part to find it and read about it.</p>
+</section>
+<section id="reference">
+<header><h2>The deep dive’s 2D figure</h2></header>
+<svg id="conductionFig" class="cond-mode" viewBox="0 0 560 580" role="img" aria-label="The 2D conduction figure from the heart deep dive, at the same moment"></svg>
+</section>
+</main>
+<p class="legend"><span><i style="--c:var(--cond)"></i>Conduction system</span><span><i style="--c:var(--wave-v)"></i>Depolarised muscle</span><span><i style="--c:var(--ink)"></i>Where the impulse is blocked</span></p>
+<script src="../shared/r3d.js"></script>
+<script src="simulation.js"></script>
+<script src="reference.js"></script>
+<script src="texts.js"></script>
+<script src="anatomy.js"></script>
+<script src="model.js"></script>
+<script src="page.js"></script>
+</html>

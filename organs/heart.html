@@ -5919,7 +5919,10 @@ function paper(ctx, x, y, w, h, pxPerS, pxPerMv){
 }
 function trace(ctx, x0, w, t0, t1, fy, col, lw = 2, step = 1){
   ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.beginPath();
-  for (let px = 0; px <= w; px += step){ const t = t0 + (t1 - t0) * px / w, y = fy(t); px ? ctx.lineTo(x0 + px, y) : ctx.moveTo(x0 + px, y); }
+  /* The samples keep to fixed moments, at most 4 ms apart, and scroll with the curve. Taken at fixed pixels, they would
+     hit the narrow R wave a little beside its top, by another amount in each frame, and the peaks would jump up and down. */
+  const dt = Math.min(.004, step * (t1 - t0) / w), at = t => ctx.lineTo(x0 + (t - t0) / (t1 - t0) * w, fy(t));
+  at(t0); for (let i = Math.ceil(t0 / dt + .01), n = Math.floor(t1 / dt - .01); i <= n; i++) at(i * dt); at(t1);
   ctx.stroke();
 }
 

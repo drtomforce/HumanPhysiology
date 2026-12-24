@@ -40,14 +40,14 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   Object.assign(outside.cam, { labels: "chambers", layers: true });
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);
 
-  /* the map: Outside's heart between the lungs, drawn once. Only the marker moves */
+  /* the map: Outside's heart between the lungs, drawn once and see-through, so the ride shows behind it. Only the marker moves */
   const CHEST = ["M37 0Q38 14 20 18Q3 22 1 42L5 100H95L99 42Q97 22 80 18Q62 14 63 0Z", "M41 20C31 15 14 38 11 80Q13 87 23 82Q33 78 42 82Q48 50 41 20ZM59 20C69 15 86 38 89 80Q87 87 77 82L66 78Q52 50 59 20Z", "M50 0V22M50 21L43 31M50 21L57 31"].map(d => new Path2D(d)), X = 22, Y = 28, SIZE = 58;
   let still = null, flat = null;
   function chest(w, t){
     const { node, cam } = outside, was = { ...cam }, map = document.createElement("canvas"), ctx = map.getContext("2d"), ink = tone("--ink"), k = w / 100;
     Object.assign(cam, { yaw: -14, pitch: 6, ty: -14, tp: 6, labels: false, bare: !trip.wiring }); Recording.show(trip.P ? trip.P.t : Recording.beats[1] - .2); outside.step(0, 0); outside.draw();
-    map.width = map.height = w; ctx.scale(k, k); ctx.beginPath(); ctx.roundRect(0, 0, 100, 100, 9); ctx.clip(); ctx.fillStyle = tone("--surface"); ctx.fillRect(0, 0, 100, 100);
-    ctx.lineJoin = ctx.lineCap = "round"; ctx.lineWidth = .8; ctx.strokeStyle = R3D.rgbs(hex("--ink"), 1, .35); ctx.fillStyle = tone("--surface-2"); ctx.fill(CHEST[0]); ctx.stroke(CHEST[0]);
+    map.width = map.height = w; ctx.scale(k, k); ctx.beginPath(); ctx.roundRect(0, 0, 100, 100, 9); ctx.clip();
+    ctx.lineJoin = ctx.lineCap = "round"; ctx.lineWidth = .8; ctx.strokeStyle = R3D.rgbs(hex("--ink"), 1, .35); ctx.fillStyle = R3D.rgbs(hex("--surface-2"), 1, .22); ctx.fill(CHEST[0]); ctx.stroke(CHEST[0]);
     ctx.fillStyle = R3D.rgbs(R3D.cmix(hex("--myo"), [250, 214, 208], .55), 1, .75); ctx.fill(CHEST[1]); ctx.stroke(CHEST[1]); ctx.lineWidth = 3; ctx.stroke(CHEST[2]);
     const h = node.height; ctx.imageSmoothingQuality = "high"; ctx.drawImage(node, (node.width - h) / 2, 0, h, h, X, Y, SIZE, SIZE);
     const lines = way(), draw = (l, dash) => { for (const [colour, wide] of [[tone("--surface"), 2.6], [ink, 1.1]]){ ctx.beginPath(); l.forEach(p => ctx.lineTo(...flat(p))); ctx.setLineDash(dash); ctx.strokeStyle = colour; ctx.lineWidth = wide; ctx.stroke(); } };

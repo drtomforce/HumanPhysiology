@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Headless check of the heart page's 3D rides, of the electric current and of a red blood cell (Playwright + Chromium):
+/* Headless check of the heart page's 3D rides, of the electric current, a red blood cell and an oxygen molecule (Playwright + Chromium):
      node tests/heart-ride-check.mjs
    On desktop and phone it checks that nothing of the ride is loaded before it is opened; that it opens in a
    dialog, plays and fits; that its cards use the page's words at the reading level; that Escape and Close
@@ -38,6 +38,8 @@ async function page(options, query = ""){
 }
 const card = f => f.locator(".ride-card .ride-text").textContent(), where = f => f.locator(".ride-where").textContent();
 const words = (pg, path) => pg.evaluate(p => OrganPage.get(p), path);
+/* a page under load may take a moment to settle */
+const soon = (pg, f) => pg.waitForFunction(f, null, { timeout: 5000 }).then(() => true, () => false);
 const open = pg => pg.evaluate(() => !!document.querySelector(".ride-dlg[open]"));
 
 async function desktop(){
@@ -49,8 +51,8 @@ async function desktop(){
   await f.click("[data-do=play]"); const moves = await f.waitForFunction(() => __ride.t > .02, null, { timeout: 15000 }).then(() => true, () => false);
   ok(moves && await pg.evaluate(() => OrganPage.state().paused), "it plays while the page behind rests");
   for (let i = 0; i < 3; i++) await f.click("[data-do=next]");
-  ok(/AV\) node/.test(await where(f)), "Next goes to the AV node"); await pg.waitForTimeout(700); await shot("node"); await f.click(".ride-show"); await pg.waitForTimeout(150);
-  ok(!await open(pg) && await pg.evaluate(() => OrganPage.state().sel.conduction === "avNode" && !OrganPage.state().paused && !document.querySelector("iframe")), "Show in the figure selects the part, and the page runs on");
+  ok(/AV\) node/.test(await where(f)), "Next goes to the AV node"); await pg.waitForTimeout(700); await shot("node"); await f.click(".ride-show");
+  ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.conduction === "avNode" && !OrganPage.state().paused && !document.querySelector("iframe")), "Show in the figure selects the part, and the page runs on");
   f = await ride("[data-ride=avNode]"); ok(/^4 of 11/.test(await where(f)), "Start at begins at the chosen part");
   await f.locator("#inside").focus(); await pg.keyboard.press("Escape"); await pg.waitForTimeout(100); ok(!await open(pg), "Escape inside the ride closes it");
   ok(await pg.evaluate(() => document.activeElement.closest("#rideOpen") !== null), "focus returns to the button");
@@ -72,9 +74,38 @@ async function cell(){
     ok(ids.length === 13 && !bad.length, `its cards are the page's words at ${level} ${bad}`);
     if (level === "hs") ok(await f.evaluate(() => { const out = []; trip.stops.forEach((s, i) => { __ride.go(i); if (document.querySelector(".ride-text").getBoundingClientRect().bottom > innerHeight) out.push(s.id); }); return !out.length && !/^[\s·]*·/.test(document.body.innerText) && document.documentElement.scrollWidth <= innerWidth; }), "picture, controls and text fit without scrolling");
   }
-  await f.evaluate(() => __ride.go(9)); await f.click(".ride-show"); await pg.waitForTimeout(150); ok(!await open(pg) && await pg.evaluate(() => OrganPage.state().sel.anatomy === "mitral"), "Show in the figure selects the valve in the anatomy figure");
+  await f.evaluate(() => __ride.go(9)); await f.click(".ride-show"); ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.anatomy === "mitral"), "Show in the figure selects the valve in the anatomy figure");
   f = await ride("[data-ride=mitral]"); ok(/^10 of 13/.test(await where(f)), "Start at begins at the chosen valve"); await f.evaluate(() => __ride.go(6)); await pg.waitForTimeout(700); await shot("cell-lung"); await pg.click(".ride-dlg header button");
   await pg.click("#rideCell a"); await pg.waitForFunction(() => /ride=follow/.test(location.search) && document.title, null, { timeout: 15000 }); ok(/\/index\.html/.test(pg.url()), "the link leads to the red cell's way round the body"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
+}
+async function oxygen(){
+  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/lab/rides/oxygen.html"));
+  const ride = async (start = "[data-ride='']") => { await pg.click(`#rideOxygen ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return frame(); };
+  await pg.locator("#rideOxygen").scrollIntoViewIfNeeded(); await shot("oxygen-button"); ok(!asked.length, "nothing of the oxygen ride is loaded with the page");
+  let f = await ride(); ok(/^1 of 16 · In an alveolus/.test(await where(f)) && /oxygen molecule/.test(await pg.locator(".ride-dlg h2").textContent()), "the oxygen ride opens in an alveolus");
+  const OWN = ["alveolarAir", "barrier", "haemoglobin", "unload", "myoglobin", "cytochrome"], SHOWN = ["pulmonaryVeins", "la", "lm", "lad", "myocardium"];
+  const path = id => id === "lung" ? "sections.anatomy.lung." : id === "septal" ? "sections.coronary.flowNote." : (OWN.includes(id) ? "sections.coronary." : "parts.") + id + ".";
+  for (const level of ["ms", "hs", "college", "phd"]){
+    await pg.click(".ride-dlg header button"); await pg.evaluate(l => OrganPage.set({ level: l }), level); f = await ride();
+    const ids = await f.evaluate(() => trip.stops.map(s => s.id)), bad = [], tall = [];
+    for (let i = 0; i < ids.length; i++){ await f.evaluate(i => __ride.go(i), i); if (await card(f) !== await words(pg, path(ids[i]) + level) || await f.locator(".ride-show").isHidden() === SHOWN.includes(ids[i])) bad.push(ids[i]);
+      if (await f.evaluate(() => document.querySelector(".ride-text").getBoundingClientRect().bottom > innerHeight)) tall.push(ids[i]); }
+    ok(ids.length === 16 && !bad.length, `its cards are the page's words at ${level} ${bad}`); ok(!tall.length, `picture, controls and text fit without scrolling at ${level} ${tall}`);
+  }
+  ok(await f.evaluate(() => !/^[\s·]*·/.test(document.body.innerText) && document.documentElement.scrollWidth <= innerWidth), "only the ride shows in the window");
+  await f.evaluate(() => __ride.go(0)); await f.click("[data-do=play]"); ok(await f.waitForFunction(() => __ride.t > .02, null, { timeout: 15000 }).then(() => true, () => false), "it plays"); await f.click("[data-do=play]");
+  await f.evaluate(() => __ride.go(14)); ok(/about 10 mmHg/.test(await f.locator(".ride-gauge b").textContent()), "a heart muscle cell holds about 10 mmHg");
+  for (const [i, n] of [[0, "sac"], [10, "lad"], [14, "myoglobin"]]){ await f.evaluate(i => __ride.go(i), i); await pg.waitForTimeout(700); await shot("oxygen-" + n); }
+  await f.evaluate(() => __ride.go(10)); await f.click(".ride-show"); ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.coronary === "lad"), "Show in the figure selects the artery in the coronary figure");
+  f = await ride("[data-ride=lad]"); ok(/^11 of 16/.test(await where(f)), "Start at begins at the chosen artery"); await pg.click(".ride-dlg header button");
+  await pg.evaluate(() => OrganPage.set({ sel: { ...OrganPage.state().sel, coronary: "pulmonaryVeins" } })); f = await ride("[data-ride=pulmonaryVeins]"); ok(/^5 of 16/.test(await where(f)), "and at the first one it shares with the figure"); await pg.click(".ride-dlg header button");
+  await pg.click("#rideOxygen a"); await pg.waitForFunction(() => /ride=breath/.test(location.search) && HumanPhysiology.store.get().breath === "oxygenIn", null, { timeout: 15000 }).then(() => ok(true, "the link leads to the oxygen journey on the body"), () => ok(false, "the link leads to the oxygen journey on the body " + pg.url())); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
+}
+async function oxygenPhone(){
+  const { pg, errs, shot } = await page({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: "dark" });
+  await pg.locator("#rideOxygen").scrollIntoViewIfNeeded(); await shot("oxygen-phone-button"); await pg.click("#rideOxygen [data-ride='']"); await pg.waitForSelector(".ride-dlg iframe.on"); const f = pg.frames().find(f => f.url().includes("oxygen.html"));
+  await f.evaluate(() => __ride.go(9)); await pg.waitForTimeout(700); await shot("oxygen-phone");
+  ok(await f.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector(".ride-where").getBoundingClientRect().bottom < innerHeight), "the oxygen ride fits a phone's width"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
 async function block(){
   const { pg, errs, ride, shot } = await page({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: "dark" }, "?rhythm=avb3&level=phd");
@@ -90,5 +121,5 @@ async function still(){
   const f = await ride(); ok(await f.locator("[data-speeds]").isHidden(), "Reduce motion in the Guide gives still stops"); await pg.click(".ride-dlg header button");
   ok(await pg.evaluate(() => OrganPage.state().paused), "a paused page stays paused"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
-for (const r of await Promise.allSettled([desktop(), cell(), block(), still()])) if (r.status === "rejected") ok(false, String(r.reason).slice(0, 400));
+for (const r of await Promise.allSettled([desktop(), cell(), oxygen(), oxygenPhone(), block(), still()])) if (r.status === "rejected") ok(false, String(r.reason).slice(0, 400));
 await b.close(); server.close(); process.exit(fails ? 1 : 0);

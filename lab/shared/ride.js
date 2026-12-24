@@ -73,7 +73,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     }
   }
   function aim(t){
-    const s = eye.s = Math.max(0, trip.position(t) - LAG), i = Math.min(ups.length - 2, s / STEP), k = Math.floor(i);
+    const s = eye.s = Math.max(0, trip.position(t) - (trip.lagAt ? trip.lagAt(t) : LAG)), i = Math.min(ups.length - 2, s / STEP), k = Math.floor(i);
     eye.p = path.at(s);
     let f = v3.norm(v3.sub(path.at(s + AHEAD), eye.p)), u = ups[k].map((x, j) => x + (ups[k + 1][j] - x) * (i - k));
     u = v3.norm(v3.sub(u, v3.mul(f, v3.dot(u, f)))); let r = v3.cross(f, u);
@@ -142,7 +142,9 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     if (poly.length < 3 || offscreen(poly)) return;
     drawn++;
     const a = V[f[0]], b = V[f[1]], c = V[f[2]], d = V[f[3]], mid = (a + b + c + d) / 4 * g, du = (b + c - a - d) / 2, dv = (c + d - a - b) / 2, span = Math.abs(du) + Math.abs(dv);
-    let fill = null;
+    let fill = null, light = mid;
+    /* of a face that reaches behind the eye, the far part is what shows */
+    if (cut){ let n = 0; light = 0; for (const k of f) if (C[k * 3 + 2] >= NEAR){ light += V[k] * g; n++; } light = n ? light / n : mid; }
     if (!cut && span > .05){
       /* one gradient that fits the light at the four corners */
       const X = poly.map(sx), Y = poly.map(sy), ux = (X[1] + X[2] - X[0] - X[3]) / 2, uy = (Y[1] + Y[2] - Y[0] - Y[3]) / 2, vx = (X[2] + X[3] - X[0] - X[1]) / 2, vy = (Y[2] + Y[3] - Y[0] - Y[1]) / 2;
@@ -153,7 +155,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
         fill.addColorStop(0, mixed(base, mid - span * .5 * g)); fill.addColorStop(1, mixed(base, mid + span * .5 * g));
       }
     }
-    outline(ctx, poly); ctx.fillStyle = ctx.strokeStyle = fill || mixed(base, mid); ctx.lineWidth = 1; ctx.fill(); ctx.stroke();
+    outline(ctx, poly); ctx.fillStyle = ctx.strokeStyle = fill || mixed(base, light); ctx.lineWidth = 1; ctx.fill(); ctx.stroke();
   }
   /* behind the walls lies the same tissue in shadow, so a hairline between two walls never shows as a hole */
   const backdrop = id => out.holes || mixed(trip.rooms.find(r => r.id === id).colour(col), .4);
@@ -221,21 +223,27 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     /* what a bulging wall can hide: openings, strands and the traveller */
     for (const portal of trip.portals) if (portal !== from && portal.rooms.includes(id)) front.push({ d: Math.hypot(...v3.sub(portal.ring.c, eye.p)), portal });
     for (const o of room.objects || []) for (const s of o.strands(t)) front.push({ d: Math.hypot(...v3.sub(v3.mul(v3.add(s.a, s.b), .5), eye.p)), strand: s });
-    for (const x of sprites) if (x.room === id) front.push({ d: Math.hypot(...v3.sub(x.p, eye.p)), sprite: x });
+    for (const x of sprites) if (x.room === id){ const q = seen(x); if (q) front.push(q); }
     if (traveller.room === id) front.push({ d: Math.hypot(...v3.sub(traveller.p, eye.p)), traveller: true });
     front.sort(far);
-    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) drawSprite(ctx, it.sprite); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, base);
+    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) it.sprite.paint(ctx, it.at); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, base);
   }
   function drawStrand(ctx, s){
     const poly = clipNear([toEye(s.a), toEye(s.b)]); if (poly.length < 2) return;
-    const [a, b] = poly, d = Math.max(.08, (a[2] + b[2]) / 2), w = Math.min(s.w / d * F, s.valve ? 4 : 1e4), v = lamp(.6, d);
+    const [a, b] = poly, d = Math.max(.08, (a[2] + b[2]) / 2), w = Math.min(s.w / d * F, s.valve ? 4 : 1e4), v = lamp(.6, d), X = [sx(a), sx(b)], Y = [sy(a), sy(b)], e = w / 2 + 1;
+    if (Math.max(...X) < view[0] - e || Math.min(...X) > view[1] + e || Math.max(...Y) < view[2] - e || Math.min(...Y) > view[3] + e) return;
     ctx.lineCap = "round";
-    for (const [k, x] of s.w > .02 ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.strokeStyle = mixed(s.valve ? col.valve : col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
+    for (const [k, x] of s.w > .02 ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); ctx.lineTo(X[1], Y[1]); ctx.strokeStyle = mixed(s.valve ? col.valve : s.colour || col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
   }
   const traveller = { p: [0, 0, 0], room: null };
-  /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r }) } */
+  /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r, d }) }, d being how far away it is */
   let sprites = [];
-  function drawSprite(ctx, s){ const q = toEye(s.p); if (q[2] < .06) return; const r = s.size / q[2] * F, x = sx(q), y = sy(q); if (x > view[0] - r && x < view[1] + r && y > view[2] - r && y < view[3] + r) s.paint(ctx, { x, y, r }); }
+  /* where one is on the picture, or nothing if it's out of sight */
+  function seen(s){
+    const x = s.p[0] - eye.p[0], y = s.p[1] - eye.p[1], z = s.p[2] - eye.p[2], d = x * eye.f[0] + y * eye.f[1] + z * eye.f[2]; if (d < .06) return null;
+    const k = F / d, r = s.size * k, X = CX + (x * eye.r[0] + y * eye.r[1] + z * eye.r[2]) * k, Y = CY - (x * eye.u[0] + y * eye.u[1] + z * eye.u[2]) * k;
+    return X > view[0] - r && X < view[1] + r && Y > view[2] - r && Y < view[3] + r ? { d: Math.sqrt(x * x + y * y + z * z), sprite: s, at: { x: X, y: Y, r, d } } : null;
+  }
   function drawTraveller(ctx, t){
     const q = toEye(traveller.p); if (q[2] < .05) return;
     const x = sx(q), y = sy(q), r = (trip.travellerSize || .014) / q[2] * F;

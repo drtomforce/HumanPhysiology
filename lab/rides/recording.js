@@ -1,7 +1,7 @@
 /* A stretch of the heart's simulation, kept so a ride can go to any moment of it.
    show(t) puts that moment back into Heart.S, where every figure reads it. */
 const Recording = (() => {
-  const STEP = .002, frames = [], KEEP = ["Vlv", "Vla", "Pa", "Plv", "Pla", "Qmv", "Qav", "Qpv", "el"];
+  const STEP = .002, frames = [], KEEP = ["Vlv", "Vla", "Pa", "Plv", "Pla", "Qmv", "Qav", "Qpv", "el", "lca"];
   let av = 0, sl = 0, edv = 0;
   for (let i = 0; i < 400; i++) Heart.advance(.02);
   /* start with a beat, so that its number doesn't depend on how long the heart ran */

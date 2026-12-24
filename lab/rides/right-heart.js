@@ -35,7 +35,7 @@ const RightHeart = (() => {
   const rooms = [
     { id: "svc", meshes: [svc.mesh], colour: colour("vein"), holds: p => within(svc.axis, p) }, { id: "ivc", meshes: [ivc.mesh], colour: colour("vein"), holds: p => within(ivc.axis, p) },
     { id: "ra", meshes: [ra.mesh, funnel(tricuspidAt, .15, .3, .13, 1)], colour: colour("atrium"), holds: ra.holds },
-    { id: "rv", meshes: [rv, roof, funnel(mouthAt, .14, .08, .03, -1)], colour: colour("ventricle"), objects: inside }, { id: "conus", meshes: [conus.mesh], colour: colour("ventricle"), holds: p => within(conus.axis, p) },
+    { id: "rv", meshes: [rv, roof, funnel(mouthAt, .14, 1.4, .3, -1)], colour: colour("ventricle"), objects: inside }, { id: "conus", meshes: [conus.mesh], colour: colour("ventricle"), holds: p => within(conus.axis, p) },
     { id: "pa", meshes: [pa.mesh], colour: colour("artery"), holds: p => within(pa.axis, p) }
   ];
   const tricuspid = { id: "tricuspid", rooms: ["ra", "rv"], centre: tricuspidAt, towards: below(tricuspidAt, -.1), r: .15, valve: { kind: "av", open: Recording.avOpen } };

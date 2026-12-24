@@ -1,5 +1,5 @@
 /* A healthy heart: through the AV node, down the left bundle branch, into one muscle cell and out through the wall. */
-const trip = currentRide(({ P, V, K, AV, HIS, FORK, DONE, head, along, inner, chamber, his, nodeMap, passed, creep, W }) => {
+const trip = currentRide(({ P, V, K, AV, HIS, FORK, QT, head, along, inner, chamber, his, nodeMap, passed, creep, W }) => {
   const { A, read } = Rooms, { flash, NODE } = Fibres;
   /* the ride leaves the Purkinje web for the muscle a little before the web's end. So it is out of the wall when the S wave starts */
   const END = V + .0205, EXIT = 17;
@@ -27,7 +27,7 @@ const trip = currentRide(({ P, V, K, AV, HIS, FORK, DONE, head, along, inner, ch
     { trip: left, real: FORK, lasts: END - FORK, kind: "left", say: () => "golden wires lie just under the lining · muscle the wave has reached stays lit · blood left out" },
     { trip: cell, real: END, lasts: IN - END, kind: "cell", say: u => `picture enlarged about 15 million times · inside of the cell ${Math.round(voltage(u))} mV · gold: sodium, rushing in through open channels, violet: potassium, which leaves later · ions drawn too large and too few` },
     { trip: muscle, real: IN, lasts: muscle.end / K, kind: "wall", say: u => u < last ? "from the inside out · muscle cells drawn far too thick · pale discs join them end to end" : "the whole thickness of the wall has been set off" },
-    { trip: wholeHeart((DONE - IN) * K - muscle.end, (V + .08 - IN) * K - muscle.end), real: IN + muscle.end / K, lasts: DONE - IN - muscle.end / K, kind: "whole", say: (u, since) => since < V + .08 ? "the whole heart, seen from its left side · the base lights up last" : "all the muscle of the ventricles is depolarised · the QRS complex is over" }] };
+    ...wholeHeart.scenes({ V, QT, from: IN + muscle.end / K - V, K })] };
 
   /* close to a cell's membrane: channels open one after another, and sodium rushes in */
   function membrane(end){

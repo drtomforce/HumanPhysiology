@@ -37,7 +37,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
     const here = spot(ride.t), [x, y] = project(here);
     ctx.beginPath(); ctx.arc(x, y + (places.some(p => p.at === here) ? 6 : 0), 8, 0, 7); ctx.fillStyle = marker(ride.t); ctx.fill(); ctx.strokeStyle = surface; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
   } });
-  outside.cam.labels = "chambers";
+  Object.assign(outside.cam, { labels: "chambers", layers: true });
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);
 
   /* the map: Outside's heart between the lungs, drawn once. Only the marker moves */
@@ -61,7 +61,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   }
 
   const ride = rideControls(document.querySelector("#ride"), trip, { texts, title, inside, outside, slow, state, gauge, drawMap(map, t){ drawMap(map, t); if (below) below.draw(t); }, show: t => Recording.show(beatAt(t)), drawOutside(t, real){ outside.step(0, real); outside.draw(); } });
-  /* a figure of the page's own under the picture */
+  /* the page's figure */
   if (below) document.querySelector(".ride-stage").after(below.node);
   let then = performance.now();
   if (!new URLSearchParams(location.search).has("fixed")) requestAnimationFrame(function loop(now){ const real = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; ride.frame(real); requestAnimationFrame(loop); });

@@ -108,7 +108,7 @@ function ventricularTimes(q){
   const depth = right ? clamp((q.rho - rvFree(q.u, q.phi)) / .12) : clamp((q.rho - endo(q.u, q.phi)) / .36);
   const left = Math.sin(Math.min(180, Math.abs(((q.phi % 360) + 360) % 360 - 180)) * D2R / 2);     /* 0 at the septum, 1 at the left free wall */
   const crossed = right ? clamp((q.rho - 1) / .75) : 0;                                             /* 0 at the septum, 1 at the right free wall */
-  return {
+  return { depth,
     n: right ? .014 + .036 * g + .022 * depth : .004 + .042 * g + .034 * depth,
     lbbb: right ? .014 + .036 * g + .022 * depth : .035 + .085 * left + .012 * g + .018 * depth,
     rbbb: right ? .050 + .070 * crossed + .018 * g + .012 * depth : .004 + .042 * g + .034 * depth

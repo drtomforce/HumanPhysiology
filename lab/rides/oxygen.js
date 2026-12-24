@@ -2,7 +2,7 @@
 const Oxygen = (() => {
   const { ARTERIAL, VENOUS, satCol } = Cells, M = Molecules;
   /* the heart muscle takes about 70% (organs/heart.html, coronary sinus) */
-  const TAKEN = .7, LEFT = ARTERIAL * (1 - TAKEN), LUNG = [1.5, 1.1, -.9];
+  const TAKEN = .7, CELL = 10 /* mmHg in a heart muscle cell at rest (Jameel 2014) */, LEFT = ARTERIAL * (1 - TAKEN), LUNG = [1.5, 1.1, -.9];
   /* pressure at a saturation: the body page's hillPO2 */
   const pressure = sat => { const s = clamp(sat / 100, .05, .995); return 26.8 * Math.pow(s / (1 - s), 1 / 2.7); };
   const load = (ctx, { x, y, r, t }) => M.oxygen(ctx, x, y, Math.max(3, r * .2), t * 12, 1, true);
@@ -58,8 +58,8 @@ const Oxygen = (() => {
   const beatAt = t => [3, 4].includes(sceneAt(t)) ? local(t) : (((clock(t) - T) % period) + period) % period;
   const n = Math.round, tens = x => n(x / 10) * 10;
   function gauge(t){
-    const u = local(t), air = p => ({ label: "O₂ pressure", text: p < 10 ? "a few mmHg" : `about ${n(p)} mmHg`, share: p / 100, colour: "#4a90b8" }), blood = s => ({ label: "O₂ saturation", text: n(s) + "%", share: s / 100, colour: R3D.rgbs(satCol(s)) });
-    return [() => air(100), () => air(100), () => blood(satIn(u)), () => blood(ARTERIAL), () => blood(ARTERIAL), () => blood(satOut(u)), () => air(u < .3 ? tens(pressure(LEFT)) : 3)][sceneAt(t)]();
+    const u = local(t), air = p => ({ label: "O₂ pressure", text: `about ${n(p)} mmHg`, share: p / 100, colour: "#4a90b8" }), blood = s => ({ label: "O₂ saturation", text: n(s) + "%", share: s / 100, colour: R3D.rgbs(satCol(s)) });
+    return [() => air(100), () => air(100), () => blood(satIn(u)), () => blood(ARTERIAL), () => blood(ARTERIAL), () => blood(satOut(u)), () => air(u < .299 ? tens(pressure(LEFT)) : CELL)][sceneAt(t)]();
   }
   function state(t){
     const u = local(t), k = sceneAt(t), scale = `picture enlarged ${parts[k].scale}`, small = "distances between membranes shortened";

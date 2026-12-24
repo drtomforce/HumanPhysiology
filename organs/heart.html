@@ -1525,6 +1525,7 @@ canvas.trace{ display:block; width:100%; }
         </div>
         <div class="chips cor-parts" id="corParts" aria-label="Vessels on the model"></div>
         <p class="cap">Drag to turn the heart (arrow keys work too). White dots are blood: in the left coronary they surge between beats, when the squeeze lets go. Dashed vessels are on the far side. Tap an artery, then block it: the starved wall darkens and bulges out instead of squeezing.</p>
+        <div class="fig-tools ride-open" id="rideOxygen"></div>
       </div>
       <aside class="side">
         <details class="panel" id="arteryDetail" open hidden>
@@ -1742,6 +1743,48 @@ canvas.trace{ display:block; width:100%; }
         "hs": "When the left ventricle contracts it squeezes its own arteries, so most left coronary flow happens in diastole. That’s why a very fast heart rate, which shortens diastole, can starve the heart of blood.",
         "college": "Left coronary flow is phasic and mostly diastolic, because systolic intramyocardial pressure compresses vessels, most in the subendocardium. The right coronary artery, facing lower RV pressures, flows through both systole and diastole.",
         "phd": "Subendocardial perfusion depends on the diastolic pressure–time index relative to the tension–time index (Buckberg ratio). Autoregulation holds flow constant from ~60 to ~140 mmHg; below that, the subendocardium is the first to become ischaemic."
+      },
+      "alveolarAir": {
+        "name": "In an alveolus",
+        "ms": "The molecule arrives in a tiny air sac, thinner than a soap bubble, with blood flowing all around it.",
+        "hs": "Alveolar air has less oxygen than outside air, about 100 mmHg, because each breath only replaces part of it and the blood keeps taking oxygen out.",
+        "college": "Alveolar gas equation: PAO₂ = PiO₂ − PACO₂ / R = 149 − 40 / 0.8 ≈ 100 mmHg. Alveolar PO₂ swings only a few mmHg through each breath because functional residual capacity is a large buffer.",
+        "phd": "The alveolar gas equation assumes a steady state; during hyperventilation or with a changing respiratory exchange ratio, the simplified form misestimates PAO₂."
+      },
+      "barrier": {
+        "name": "Across the air–blood barrier",
+        "ms": "In a flash, the molecule slips through the wall of the air sac and into the blood.",
+        "hs": "The barrier is less than a thousandth of a millimetre thick. Oxygen moves across by diffusion, from higher pressure in the air to lower pressure in the blood, in well under a millisecond.",
+        "college": "Fick’s law: diffusion ∝ area × (P₁ − P₂) / thickness. With a barrier of about 0.5 µm, blood arriving at 40 mmHg equilibrates with alveolar gas in about 0.25 s, a third of the time it spends in the capillary.",
+        "phd": "Diffusing capacity (DLCO) has a membrane component and a blood component (θ·Vc); in health, the uptake reaction with haemoglobin limits transfer about as much as the membrane does (Roughton–Forster)."
+      },
+      "haemoglobin": {
+        "name": "Onto haemoglobin",
+        "ms": "The molecule jumps into a red blood cell and sticks to haemoglobin, the red protein that carries oxygen.",
+        "hs": "Each haemoglobin carries up to four oxygen molecules. Once one binds, the others bind more easily, so blood fills up with oxygen quickly in the lungs.",
+        "college": "Cooperative binding gives the sigmoid dissociation curve: at 100 mmHg haemoglobin is about 97% saturated. Over 98% of the oxygen in blood rides on haemoglobin, less than 2% is dissolved.",
+        "phd": "Allosteric T→R transitions explain cooperativity (Monod–Wyman–Changeux). Loss of CO₂ and H⁺ in the lung shifts the curve left, aiding loading: the Bohr effect working in reverse."
+      },
+      "unload": {
+        "name": "Let go in a muscle capillary",
+        "ms": "In a tiny blood vessel inside the muscle, the haemoglobin lets go of our molecule.",
+        "hs": "Working muscle is warmer and more acidic and has more carbon dioxide. All three make haemoglobin let go of oxygen more easily. The part caused by acid and CO₂ is called the Bohr effect.",
+        "college": "The heart muscle takes about 70% of the oxygen it is brought, even at rest. The blood leaves about 30% saturated, at a PO₂ of about 20 mmHg. Acid and CO₂ shift the dissociation curve to the right, so more O₂ is let go at the same PO₂.",
+        "phd": "Because so much O₂ is taken out even at rest, a harder-working heart depends mostly on more coronary flow, not on more extraction. In open-chest pigs, coronary venous PO₂ fell from about 28 to 15 mmHg as perfusion pressure was lowered from 140 to 40 mmHg (Kiel et al., 2018)."
+      },
+      "myoglobin": {
+        "name": "Handed along by myoglobin",
+        "ms": "Inside the muscle cell, a cousin of haemoglobin called myoglobin passes the molecule along.",
+        "hs": "Myoglobin is a red protein in muscle that grabs oxygen even at very low pressure and helps carry it to where it is used.",
+        "college": "Myoglobin is half-saturated at about 2–3 mmHg. In a heart muscle cell at rest PO₂ is around 10 mmHg, so myoglobin stays mostly loaded and much O₂ also diffuses on its own. Myoglobin carries a larger share when PO₂ falls.",
+        "phd": "Magnetic resonance spectroscopy found no deoxymyoglobin signal in the hearts of anaesthetised dogs, even when they breathed 5% O₂ (Jameel et al., 2014). The method needs about 10% of myoglobin to be unloaded, so at rest the store is nearly full, and facilitated diffusion probably adds little until PO₂ is much lower."
+      },
+      "cytochrome": {
+        "name": "Mitochondrion: turned into water",
+        "ms": "Our molecule reaches a mitochondrion, the cell’s power station. There it is used to make energy, and it ends up as water.",
+        "hs": "At the end of the electron transport chain, oxygen grabs electrons and hydrogen ions and becomes water. The energy released is used to make ATP, the cell’s fuel.",
+        "college": "Cytochrome c oxidase (complex IV) reduces O₂ to 2 H₂O with four electrons and four protons, pumping more protons that drive ATP synthase. About 2.5 ATP are made per pair of electrons from NADH.",
+        "phd": "Complex IV’s high O₂ affinity (Km below 1 mmHg) lets mitochondria work at very low PO₂. Nitric oxide competes with O₂ at this site, linking blood flow signals to oxygen use."
       }
     },
     "conduction": {
@@ -5963,11 +6006,13 @@ renderRhythm();
 
 /* =========================================================================
    RIDE ALONG: the 3D rides, in a frame that is loaded only when the reader opens it: a red blood cell from
-   the anatomy figure, the electric current from the conduction figure. Each ride has its own page (lab/rides/
-   red-cell.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
+   the anatomy figure, an oxygen molecule from the coronary arteries, the electric current from the conduction figure.
+   Each ride has its own page (lab/rides/red-cell.html, oxygen.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
    ========================================================================= */
 (() => {
   const CELL = ["svc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk", "pulmonaryVeins", "la", "mitral", "lv", "aorticValve", "aorta"];
+  /* the oxygen ride: its stops in the coronary figure, those in the anatomy figure only, and those with a text of their own */
+  const O2 = ["pulmonaryVeins", "la", "lm", "lad", "myocardium"], O2_HEART = ["mitral", "lv", "aorticValve"], O2_OWN = ["alveolarAir", "barrier", "haemoglobin", "unload", "myoglobin", "cytochrome"];
   const PARTS = ["saNode", "bachmann", "internodal", "avNode", "his", "lbb", "purkinje"], BLOCK = ["saNode", "bachmann", "internodal", "avNode"];
   const blocked = () => Heart.S.rhythm === "avb3";
   /* the stops that aren't a part of the figure borrow a text that fits what they show, by level */
@@ -5980,12 +6025,17 @@ renderRhythm();
   const word = path => { const w = O.get(path); return [w.name, O.levelText(w, O.state().level)]; };
   const words = (parts, section, more) => Object.fromEntries([...parts.map(id => [id, word(`parts.${id}`)]), ...more.map(id => [id, word(`sections.${section}.${id}`)])]);
   const HEALTHY = " It shows a healthy heart at rest, without your changes on this page.";
-  /* section: whose figure it starts from. show: the stops that figure has. stops: where it can start */
+  /* section: whose figure it starts from (figure: its selector, if not #<section>Fig). show: the stops that figure has. stops: where it can start */
   const RIDES = [
     { section: "anatomy", host: $("#rideCell"), room: 344 /* its card has the oxygen bar too */, show: CELL, stops: () => CELL, file: () => "red-cell", label: () => "Ride with a red blood cell in 3D",
       title: () => "Ride of a red blood cell", words: () => words(CELL, "anatomy", ["lung"]),
       intro: others => "Follow one red blood cell through the right heart, a lung capillary and the left heart, slowed down. The trips between heart and lung are skipped." + (others ? HEALTHY : ""),
       more: () => `<a class="chip" href="../index.html?level=${O.state().level}&amp;ride=follow">Follow it round the whole body</a>` },
+    { section: "coronary", figure: "#corCanvas", host: $("#rideOxygen"), room: 372 /* the oxygen bar and longer notes */, show: O2, stops: () => ["alveolarAir", ...O2], file: () => "oxygen", label: () => "Ride with an oxygen molecule in 3D",
+      title: () => "Ride of an oxygen molecule",
+      words: () => ({ ...words([...O2, ...O2_HEART], "coronary", O2_OWN), lung: word("sections.anatomy.lung"), septal: ["Coronary blood flow", word("sections.coronary.flowNote")[1]] }),
+      intro: others => "Follow one oxygen molecule from the air in the lung, through the left heart and a coronary artery, to a mitochondrion in the heart’s own muscle. The scale and the slowdown change on the way, and the card gives both." + (others ? HEALTHY : ""),
+      more: () => `<a class="chip" href="../index.html?level=${O.state().level}&amp;ride=breath:oxygenIn">Follow one to a thigh muscle</a>` },
     { section: "conduction", host: $("#rideOpen"), show: PARTS, stops: () => blocked() ? BLOCK : PARTS, file: () => blocked() ? "current-block" : "current", label: () => "Ride along in 3D" + (blocked() ? ": complete AV block" : ""),
       title: () => blocked() ? "The electric current in complete AV block" : "Ride of the electric current",
       words(){
@@ -6010,7 +6060,7 @@ renderRhythm();
       if (!frame || e.source !== frame.contentWindow || !e.data) return;
       if (e.data.ride === "ready") frame.classList.add("on");
       else if (e.data.ride === "close") dlg.close();
-      else if (e.data.ride === "show" && ride.show.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, [ride.section]: e.data.stop } }); $(`#${ride.section}Fig`).scrollIntoView({ block: "center" }); }
+      else if (e.data.ride === "show" && ride.show.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, [ride.section]: e.data.stop } }); $(ride.figure || `#${ride.section}Fig`).scrollIntoView({ block: "center" }); }
     });
   }
   function open(r, start){

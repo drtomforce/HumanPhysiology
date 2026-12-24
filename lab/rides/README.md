@@ -46,4 +46,4 @@ In the ride of the electric current:
 
 ## On the heart page
 
-`organs/heart.html` opens the current ride from its Conduction section, in a frame that loads on demand. With complete AV block chosen it opens the twin. `../shared/ride-host.js` holds the few things they tell each other. The cards then use the page's words at the reading level, and the ECG lies over the picture on every screen. In the wall the cells turn from +60° to −60° as a round textbook figure; one study measured +66° to −41°.
+`organs/heart.html` opens the current ride from its Conduction section, in a frame that loads on demand. With complete AV block chosen it opens the twin. The red cell's ride opens from the Anatomy section; its lung text is a copy of the body page's (`sections.anatomy.lung`), so change both together. `../shared/ride-host.js` holds the few things they tell each other. The cards then use the page's words at the reading level, and the ECG lies over the picture on every screen. In the wall the cells turn from +60° to −60° as a round textbook figure; one study measured +66° to −41°.

@@ -59,7 +59,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
 | `lab/shared/ride.js`, `ride-controls.js`, `ride.css` | The ride view: a camera that travels inside an organ, and its controls |
-| `lab/shared/ride-host.js` | Lets a page of the site frame a ride: the page passes the words, the reading level and Reduce motion. **Live:** `organs/heart.html` frames `lab/rides/current.html` and `current-block.html`, so a change to them or to what they load is a change to the live page. Run `node tests/heart-ride-check.mjs` after one |
+| `lab/shared/ride-host.js` | Lets a page of the site frame a ride: the page passes the words, the reading level and Reduce motion. **Live:** `organs/heart.html` frames `lab/rides/red-cell.html`, `current.html` and `current-block.html`, so a change to them or to what they load is a change to the live page. Run `node tests/heart-ride-check.mjs` after one |
 | `lab/rides/` | The rides through the heart. A red blood cell, an oxygen molecule, the electric current with its twin in complete AV block, and the test ride through the right heart |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |

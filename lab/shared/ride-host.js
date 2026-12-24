@@ -1,5 +1,6 @@
 /* A ride shown inside a page of the site. The page frames the ride and passes its wishes in the frame's name:
-   { ride: 1, texts: { stop: [name, text] }, start: stop, still, show: [stops the page has a figure for] }.
+   { ride: 1, texts: { stop: [name, text] }, start: stop, still, show: [stops the page has a figure for],
+   room: the height in pixels to leave for the controls and the card }.
    The ride answers with messages: { ride: "ready" | "close" } and { ride: "show", stop }. On its own page this does nothing. */
 const RideHost = (() => {
   let ask = null; try { const o = JSON.parse(window.name); if (o && o.ride === 1 && parent !== window) ask = o; } catch(e){}
@@ -9,7 +10,7 @@ const RideHost = (() => {
   /* the site's own letters */
   const font = document.createElement("link"); font.rel = "stylesheet"; font.href = "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap"; document.head.append(font);
   /* the picture leaves room for the controls and the card */
-  for (const id of ["inside", "outside"]) document.getElementById(id).setAttribute("height", Math.round(Math.max(300, Math.min(560, innerHeight - 312))));
+  for (const id of ["inside", "outside"]) document.getElementById(id).setAttribute("height", Math.round(Math.max(300, Math.min(560, innerHeight - (ask.room || 312)))));
   addEventListener("keydown", e => { if (e.key === "Escape") tell({ ride: "close" }); });
   return {
     still: !!ask.still,

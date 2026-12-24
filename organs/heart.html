@@ -1399,6 +1399,7 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" data-tools></div>
         <svg id="anatomyFig" data-export-name="The heart in section" viewBox="0 0 560 580" role="img" aria-label="Frontal section through the heart showing its four chambers, four valves and great vessels"></svg>
         <p class="cap">Seen from the front, cut open. The heart’s right side is on your left. Blue = oxygen-poor blood, red = oxygen-rich.</p>
+        <div class="fig-tools ride-open" id="rideCell"></div>
       </div>
       <aside class="side"><div class="panel insp" data-inspector></div></aside>
     </div>
@@ -1682,7 +1683,14 @@ canvas.trace{ display:block; width:100%; }
         "college": "Two pumps in series share one muscular organ: a low-pressure right heart (pulmonary circuit) and a high-pressure left heart (systemic circuit). Atrioventricular and semilunar valves, anchored in a fibrous skeleton, enforce one-way flow. Select a structure for detail.",
         "phd": "The organ’s form follows its two pressure regimes: a thin, crescentic right ventricle wrapped around a thick, conical left ventricle, joined at the septum and the fibrous skeleton, which also electrically insulates atria from ventricles. Select a structure for detail."
       },
-      "hint": { "ms": "Tap a chamber, a valve or a blood vessel to find out what it does." }
+      "hint": { "ms": "Tap a chamber, a valve or a blood vessel to find out what it does." },
+      "lung": {
+        "name": "Lung capillaries",
+        "ms": "In the lungs the cell squeezes through a tiny blood vessel wrapped around an air sac. Oxygen jumps on board and the cell turns bright red.",
+        "hs": "Gas exchange happens in the capillaries around the alveoli. Oxygen diffuses from the air into the blood and binds to haemoglobin, and carbon dioxide diffuses the other way to be breathed out. At rest a red cell spends only about 0.75 s here.",
+        "college": "Each haemoglobin molecule carries up to four O₂. Blood normally equilibrates with alveolar PO₂ (about 100 mmHg) in roughly a third of the 0.75 s transit time. That reserve matters in exercise, when transit can shorten to about 0.25 s.",
+        "phd": "At rest O₂ uptake is perfusion-limited. Diffusion limitation appears only with very short transit times, low alveolar PO₂ (altitude) or a thickened barrier, which is why some elite athletes develop exercise-induced arterial hypoxaemia. The Haldane effect helps unload CO₂ as haemoglobin takes up O₂."
+      }
     },
     "physiology": {
       "nav": "Physiology", "kicker": "How it works", "title": "One beat, in slow motion",
@@ -5951,28 +5959,43 @@ function renderRhythm(){
 renderRhythm();
 
 /* =========================================================================
-   RIDE ALONG: the 3D ride of the electric current, in a frame that is loaded only when the reader opens it.
-   The ride has its own page (lab/rides/current.html and its twin in complete AV block). This page gives it
-   the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
+   RIDE ALONG: the 3D rides, in a frame that is loaded only when the reader opens it: a red blood cell from
+   the anatomy figure, the electric current from the conduction figure. Each ride has its own page (lab/rides/
+   red-cell.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
    ========================================================================= */
 (() => {
-  const host = $("#rideOpen"), PARTS = ["saNode", "bachmann", "internodal", "avNode", "his", "lbb", "purkinje"], BLOCK = ["saNode", "bachmann", "internodal", "avNode"];
-  const blocked = () => Heart.S.rhythm === "avb3", stops = () => blocked() ? BLOCK : PARTS;
+  const CELL = ["svc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk", "pulmonaryVeins", "la", "mitral", "lv", "aorticValve", "aorta"];
+  const PARTS = ["saNode", "bachmann", "internodal", "avNode", "his", "lbb", "purkinje"], BLOCK = ["saNode", "bachmann", "internodal", "avNode"];
+  const blocked = () => Heart.S.rhythm === "avb3";
   /* the stops that aren't a part of the figure borrow a text that fits what they show, by level */
   const BORROWED = {
     ions: { ms: "parts.myocardium.ms", hs: "parts.myocardium.hs", college: "parts.myocardium.hs", phd: "parts.myocardium.phd" },
     wall: { ms: "sections.conduction.intro.ms", hs: "parts.purkinje.college", college: "parts.myocardium.college", phd: "parts.myocardium.college" },
     avb3: { ms: "rhythms.avb3.ms", hs: "rhythms.avb3.hs", college: "rhythms.avb3.college", phd: "rhythms.avb3.phd" }
   }, NAMES = { ions: "Action potentials and the ECG", wall: O.get("parts.myocardium.name"), avb3: O.get("rhythms.avb3.name") };
-  function words(){
-    const l = O.state().level, out = {};
-    for (const id of PARTS) out[id] = [O.get(`parts.${id}.name`), O.levelText(O.get(`parts.${id}`), l)];
-    for (const id of ["sWave", "tWave"]){ const w = O.get(`sections.conduction.${id}`); out[id] = [w.name, O.levelText(w, l)]; }
-    for (const id in BORROWED) out[id] = [NAMES[id], O.get(BORROWED[id][l])];
-    if (l === "ms") out.escape = [O.get("parts.his.name"), O.get("rhythms.avb3.hs")];
-    return out;
-  }
-  let dlg = null, frame = null, was = false;
+  /* [name, text] at the reading level */
+  const word = path => { const w = O.get(path); return [w.name, O.levelText(w, O.state().level)]; };
+  const words = (parts, section, more) => Object.fromEntries([...parts.map(id => [id, word(`parts.${id}`)]), ...more.map(id => [id, word(`sections.${section}.${id}`)])]);
+  const HEALTHY = " It shows a healthy heart at rest, without your changes on this page.";
+  /* section: whose figure it starts from. show: the stops that figure has. stops: where it can start */
+  const RIDES = [
+    { section: "anatomy", host: $("#rideCell"), room: 344 /* its card has the oxygen bar too */, show: CELL, stops: () => CELL, file: () => "red-cell", label: () => "Ride with a red blood cell in 3D",
+      title: () => "Ride of a red blood cell", words: () => words(CELL, "anatomy", ["lung"]),
+      intro: others => "Follow one red blood cell through the right heart, a lung capillary and the left heart, slowed down. The trips between heart and lung are skipped." + (others ? HEALTHY : ""),
+      more: () => `<a class="chip" href="../index.html?level=${O.state().level}&amp;ride=follow">Follow it round the whole body</a>` },
+    { section: "conduction", host: $("#rideOpen"), show: PARTS, stops: () => blocked() ? BLOCK : PARTS, file: () => blocked() ? "current-block" : "current", label: () => "Ride along in 3D" + (blocked() ? ": complete AV block" : ""),
+      title: () => blocked() ? "The electric current in complete AV block" : "Ride of the electric current",
+      words(){
+        const l = O.state().level, out = words(PARTS, "conduction", ["sWave", "tWave"]);
+        for (const id in BORROWED) out[id] = [NAMES[id], O.get(BORROWED[id][l])];
+        if (l === "ms") out.escape = [O.get("parts.his.name"), O.get("rhythms.avb3.hs")];
+        return out;
+      },
+      intro: others => blocked() ? "Follow the signal from the SA node until it dies out in the AV node, and the slower beat that starts below it, about 300 times slower. The waits are shown faster."
+        : "Follow one heartbeat’s signal from the SA node until the ventricles have recovered, about 300 times slower. The recovery is shown faster." + (others ? HEALTHY : ""),
+      more: () => "" }
+  ];
+  let dlg = null, frame = null, was = false, ride = null;
   function build(){
     dlg = document.createElement("dialog"); dlg.className = "ride-dlg"; dlg.setAttribute("aria-labelledby", "rideTitle");
     dlg.innerHTML = `<header><div><h2 id="rideTitle"></h2><p></p></div><button type="button" aria-label="Close the ride"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></header>`;
@@ -5984,26 +6007,26 @@ renderRhythm();
       if (!frame || e.source !== frame.contentWindow || !e.data) return;
       if (e.data.ride === "ready") frame.classList.add("on");
       else if (e.data.ride === "close") dlg.close();
-      else if (e.data.ride === "show" && PARTS.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, conduction: e.data.stop } }); $("#conductionFig").scrollIntoView({ block: "center" }); }
+      else if (e.data.ride === "show" && ride.show.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, [ride.section]: e.data.stop } }); $(`#${ride.section}Fig`).scrollIntoView({ block: "center" }); }
     });
   }
-  function open(start){
+  function open(r, start){
     if (!dlg) build();
-    const others = O.changed();
-    $("h2", dlg).textContent = blocked() ? "The electric current in complete AV block" : "Ride of the electric current";
-    $("p", dlg).textContent = blocked() ? "Follow the signal from the SA node until it dies out in the AV node, and the slower beat that starts below it, about 300 times slower. The waits are shown faster."
-      : "Follow one heartbeat’s signal from the SA node until the ventricles have recovered, about 300 times slower. The recovery is shown faster." + (others ? " It shows a healthy heart at rest, without your changes on this page." : "");
-    frame = document.createElement("iframe"); frame.title = $("h2", dlg).textContent;
-    frame.name = JSON.stringify({ ride: 1, texts: words(), start, show: PARTS, still: document.documentElement.classList.contains("rm") });
-    frame.src = `../lab/rides/current${blocked() ? "-block" : ""}.html`;
+    ride = r;
+    $("h2", dlg).textContent = r.title(); $("p", dlg).textContent = r.intro(O.changed());
+    frame = document.createElement("iframe"); frame.title = r.title();
+    frame.name = JSON.stringify({ ride: 1, texts: r.words(), start, show: r.show, room: r.room, still: document.documentElement.classList.contains("rm") });
+    frame.src = `../lab/rides/${r.file()}.html`;
     dlg.append(frame); was = O.state().paused; dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
   }
-  let shown = "";
   function render(){
-    const part = (O.state().sel || {}).conduction, to = stops().includes(part) && part !== "saNode" ? part : "", key = blocked() + to; if (key === shown) return; shown = key;
-    host.innerHTML = `<button type="button" class="chip go" data-ride>Ride along in 3D${blocked() ? ": complete AV block" : ""}</button>` + (to ? `<button type="button" class="chip" data-ride="${to}">Start at: ${esc(O.get(`parts.${to}.name`))}</button>` : "");
+    for (const r of RIDES){
+      const part = (O.state().sel || {})[r.section], to = r.stops().includes(part) && part !== r.stops()[0] ? part : "";
+      const html = `<button type="button" class="chip go" data-ride>${r.label()}</button>` + (to ? `<button type="button" class="chip" data-ride="${to}">Start at: ${esc(O.get(`parts.${to}.name`))}</button>` : "") + r.more();
+      if (html !== r.shown) r.host.innerHTML = r.shown = html;
+    }
   }
-  host.addEventListener("click", e => { const b = e.target.closest("[data-ride]"); if (b) open(b.dataset.ride); });
+  for (const r of RIDES) r.host.addEventListener("click", e => { const b = e.target.closest("[data-ride]"); if (b) open(r, b.dataset.ride); });
   O.subscribe(render); renderRide = render; render();
 })();
 

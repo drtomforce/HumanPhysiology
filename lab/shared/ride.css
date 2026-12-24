@@ -22,3 +22,11 @@
 .ride-gauge div{ flex:1; max-width:220px; height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
 .ride-gauge i{ display:block; height:100%; }
 .ride-gauge b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+/* framed by a page of the site, which brings its own heading */
+.ride-hosted body{ padding:0 16px 16px; background:var(--surface); }
+.ride-hosted body > :not(main, script){ display:none; }
+.ride-hosted main{ max-width:none; }
+[data-speeds][hidden]{ display:none !important; }
+.ride-hosted #ride{ border:0; padding:0; background:none; }
+.ride-hosted .ride-time{ font-variant-numeric:normal; }
+.ride-card .ride-show{ margin-top:.6rem; }

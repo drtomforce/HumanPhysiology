@@ -19,7 +19,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   <ol class="ride-stops" aria-label="Stops"></ol>`;
   const $ = s => host.querySelector(s), slider = $("input"), pictures = $(".ride-pictures"), fade = $(".ride-fade"), map = $(".ride-map");
   pictures.append(inside.node, outside.node);
-  const share = t => (t - trip.start) / length, still = () => motion.matches;
+  const share = t => (t - trip.start) / length, still = () => motion.matches || typeof RideHost === "object" && !!RideHost?.still;
   trip.stops.forEach((s, i) => {
     const tick = document.createElement("i"); tick.style.left = share(s.t) * 100 + "%"; $(".ride-ticks").append(tick);
     const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = texts[s.id][0]; b.onclick = () => go(i); li.append(b); $(".ride-stops").append(li);

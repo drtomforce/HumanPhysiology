@@ -294,6 +294,8 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Immune response timing | neutrophils at a wound within hours; dendritic cells in the draining node in ~1–2 days; primary IgM ~day 5–7, IgG peak ~2 weeks; contraction of the clone by 90–95% | secondary response within 1–3 days, 10–100× more antibody, mostly IgG; flu incubation 1–4 days (~2), shedding 5–7 days in adults | body (infection ride) | `janeway10`; `amanna2007`; `krammer2018`, `carrat2008` (flu) |
 | Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM | body, brain | `guyton14` ch. 62; `cipolla2009` |
 | Blood gases at altitude | 2,400 m (cabin): PIO₂ ~110, PaO₂ ~55–60 mmHg; 4,000 m: PaO₂ ~45, PaCO₂ ~32 | Everest summit, acclimatised: PB ~253, PaO₂ ~25–30, PaCO₂ ~7–13 mmHg, SaO₂ ~70%, pH ~7.5–7.7 | lungs, altitude (4300 m in the model: PaO₂ ~41, PaCO₂ ~33, SaO₂ ~80% on day 1; ICAO atmosphere, #156) | `west11` ch. 9; `west1983`; `grocott2009` |
+| Coronary dominance | ~85% right, ~8% left, ~7% co-dominant (the shares differ between populations) | the artery to the AV node comes from the right coronary in ~90% (96% of branches in one dissection series, 73% of hearts in another) | heart | `wu2024` (full text looked up 2026-12-24); `kawashima2018` (abstract looked up 2026-12-24) |
+| Haemoglobin P50 and 2,3-BPG at altitude | P50 ~27 mmHg at sea level | 2,3-BPG and the standard P50 rise within a day (+4 mmHg at 4,559 m); in the body alkalosis offsets much or all of it there, and takes P50 down to ~19 mmHg on the summit of Everest; the lungs page's model gives 29.4 after a week at 4,000 m and 20.4 on the summit | lungs, altitude | `lenfant1968`, `mairbaurl1990`, `winslow1984` (abstracts looked up 2026-12-24); `west11` ch. 6, 9 |
 | Gait loading | running: ~168 steps/min (a stride 1.4 times a second), peak vertical ground-reaction force ~2.5 × body weight (2–3), foot on the ground ~38% of the stride; walking ~110 steps/min, ~1.2 × body weight | peak leg-bone strain ~30 µε in bed, ~450 an ordinary day on your feet, ~700 walking, ~1,000 running (the bones page’s `STRAIN`); disuse remodelling below ~100 µε (`frost2003`, from memory); Achilles tendon ~6–8 × body weight in running | body, bones, muscles | `cavanagh1980`; `burr1996`; `komi2000`, `ker1987` (Achilles) |
 | Skeletal muscle blood flow and O₂ use | ~1 L/min (~20% of CO), ~60 mL O₂/min, a–v O₂ ~60 mL/L; ~0.8 L/min and ~45 mL/min asleep | ~11 L/min and ~1.7 L O₂/min in the run (a–v O₂ ~150 mL/L, ~70% of CO) | muscles | `guyton14` ch. 21, 85; `rowell1993` |
 | Muscle glycogen | ~420 g (~15 g/kg × 28 kg of muscle; the body text says 400–500 g); ~25% more when endurance-trained, ~60% more after carbohydrate loading | the 1-h run at ~67% VO₂max uses ~a third of the leg muscles’ glycogen; at marathon pace it runs out after ~2.5 h without carbohydrate; afterwards it refills slowly until carbohydrate is eaten (~1–2 mmol/kg/h), then fast (~5, at most ~8 mmol/kg/h): after the 1-h run ~85% is back by morning and all of it within ~24 h | body, muscles | `guyton14` ch. 85; `ivy1988`; `jentjens2003` |
@@ -361,8 +363,8 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1375 | 2026-12-14 | #55, #148 |
-| 3 ✅ | Lungs | 968 | 2026-12-15 | |
+| 2 ✅ | Heart | 1386 | 2026-12-24 | #55, #148, #168 |
+| 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,269 | 2026-12-24 | #21, #52 |
 | 5 ✅ | Brain | 1050 | 2026-12-02 | |
 | 6 ✅ | Stomach & gut | 1322 | 2026-11-21 | |
@@ -381,7 +383,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8l ✅ | Spleen & lymph nodes | 1,182 | 2026-12-21 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-22 | #157, #158 |
-| 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162 |
+| 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162, #175 |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
 | 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
@@ -396,9 +398,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,754 re-checked, 49 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-24 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,304 verified, 477 failed, 574 partial | 2026-12-24 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,018 citations removed | 2026-12-24 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,764 re-checked, 49 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-24 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,314 verified, 479 failed, 579 partial | 2026-12-24 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,026 citations removed | 2026-12-24 |
 
 ## First steps
 

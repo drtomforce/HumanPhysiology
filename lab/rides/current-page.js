@@ -13,5 +13,5 @@ const strip = (() => {
   }
   return { node, draw };
 })();
-const ride = window.__ride = rideStage(trip, { texts: STOPS, title: document.querySelector("h1").textContent, state: trip.state, below: strip });
-const { inside, outside } = ride;
+const ride = window.__ride = rideStage(trip, { texts: RideHost ? RideHost.texts(STOPS) : STOPS, title: document.querySelector("h1").textContent, state: trip.state, below: strip });
+const { inside, outside } = ride; RideHost?.ready(ride, trip);

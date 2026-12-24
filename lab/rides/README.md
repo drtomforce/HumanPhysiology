@@ -41,3 +41,7 @@ In the ride of the electric current:
 - The wires are drawn on the lining and far too thick. The inside of the AV node, the bundle and the wall are drawings with their own scale: the tangle of fibres, the number of cells and the layers are illustrative. The turn of the muscle cells through the wall, from +60° inside to −60° outside, is the usual textbook value.
 - In the membrane, the voltage on the card is the page's own action potential (`apV`). The channels open one after another only to make them visible. Ions are too large and far too few, and in life they do not move in straight lines.
 - In the block, the wave fades inside the node by a time chosen for the picture. The escape beat comes when the simulation's junction fires.
+
+## On the heart page
+
+`organs/heart.html` opens the current ride from its Conduction section, in a frame that loads on demand. With complete AV block chosen it opens the twin. `../shared/ride-host.js` holds the few things they tell each other. The cards then use the page's words at the reading level, and the ECG lies over the picture on every screen. In the wall the cells turn from +60° to −60° as a round textbook figure; one study measured +66° to −41°.

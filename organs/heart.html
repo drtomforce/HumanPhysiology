@@ -1274,6 +1274,19 @@ canvas.cor3d{ display:block; width:100%; touch-action:pan-y; cursor:grab; border
 .cond-mode .h-o2, .cond-mode .h-co2{ opacity:.35; }
 .cond-mode .v-o2, .cond-mode .v-co2{ opacity:.45; }
 .wave{ pointer-events:none; mix-blend-mode:normal; }
+.ride-open{ margin:12px 0 0; }
+.ride-open .go{ background:var(--ink); color:var(--surface); border-color:var(--ink); padding:8px 15px; font-size:13.5px; }
+.ride-dlg{ width:min(880px, calc(100vw - 32px)); height:min(980px, calc(100dvh - 32px)); max-width:none; max-height:none; padding:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.3); }
+.ride-dlg[open]{ display:flex; flex-direction:column; }
+.ride-dlg::backdrop{ background:rgba(20,14,12,.55); }
+.ride-dlg header{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:14px 12px 8px 16px; }
+.ride-dlg h2{ margin:0; font:500 20px/1.2 var(--serif); }
+.ride-dlg header p{ margin:4px 0 0; font-size:12.5px; line-height:1.4; color:var(--muted); }
+.ride-dlg header button{ flex:none; width:40px; height:40px; border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer; display:grid; place-items:center; }
+.ride-dlg header button:hover{ background:var(--surface-2); }
+.ride-dlg iframe{ flex:1; min-height:0; width:100%; border:0; opacity:0; }
+.ride-dlg iframe.on{ opacity:1; }
+@media (max-width: 640px){ .ride-dlg{ width:100vw; height:100dvh; border:0; border-radius:0; } }
 .bull path{ stroke:var(--surface); stroke-width:2; cursor:default; }
 .bull .pat{ stroke:none; pointer-events:none; }
 .bull text{ font:600 10.5px var(--sans); fill:var(--ink); pointer-events:none; }
@@ -1573,6 +1586,7 @@ canvas.trace{ display:block; width:100%; }
           <span><i class="dot" style="--c:var(--wave-a)"></i>Electrical wave (depolarised muscle)</span>
         </div>
         <p class="cap">Slow the speed (top bar) to ¼ or ⅒ to watch the wave travel.</p>
+        <div class="fig-tools ride-open" id="rideOpen"></div>
       </div>
       <aside class="side">
         <div class="panel insp" data-inspector></div>
@@ -5913,12 +5927,70 @@ const condFig = buildSection($("#conductionFig"), "conduction");
     <div class="ends"><span>Vagus: rest and digest</span><span>Sympathetic: fight or flight</span></div></div>`;
   $("#toneIn").addEventListener("input", e => { Heart.S.tone = +e.target.value; O.altered(); });
 })();
+let renderRide = () => {};
 function renderRhythm(){
+  renderRide();
   $$("#rhythmChips [data-r]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.r === Heart.S.rhythm)));
   const r = O.get(`rhythms.${Heart.S.rhythm}`);
   $("#rhythmText").innerHTML = `<p class="lvl" style="margin-top:14px">${esc(r.name)}</p><p class="prose">${O.text(r)}</p>`;
 }
 renderRhythm();
+
+/* =========================================================================
+   RIDE ALONG: the 3D ride of the electric current, in a frame that is loaded only when the reader opens it.
+   The ride has its own page (lab/rides/current.html and its twin in complete AV block). This page gives it
+   the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
+   ========================================================================= */
+(() => {
+  const host = $("#rideOpen"), PARTS = ["saNode", "bachmann", "internodal", "avNode", "his", "lbb", "purkinje"], BLOCK = ["saNode", "bachmann", "internodal", "avNode"];
+  const blocked = () => Heart.S.rhythm === "avb3", stops = () => blocked() ? BLOCK : PARTS;
+  /* the stops that aren't a part of the figure borrow a text that fits what they show, by level */
+  const BORROWED = {
+    ions: { ms: "parts.myocardium.ms", hs: "parts.myocardium.hs", college: "parts.myocardium.hs", phd: "parts.myocardium.phd" },
+    wall: { ms: "sections.conduction.intro.ms", hs: "parts.purkinje.college", college: "parts.myocardium.college", phd: "parts.myocardium.college" },
+    avb3: { ms: "rhythms.avb3.ms", hs: "rhythms.avb3.hs", college: "rhythms.avb3.college", phd: "rhythms.avb3.phd" }
+  }, NAMES = { ions: "Action potentials and the ECG", wall: O.get("parts.myocardium.name"), avb3: O.get("rhythms.avb3.name") };
+  function words(){
+    const l = O.state().level, out = {};
+    for (const id of PARTS) out[id] = [O.get(`parts.${id}.name`), O.levelText(O.get(`parts.${id}`), l)];
+    for (const id in BORROWED) out[id] = [NAMES[id], O.get(BORROWED[id][l])];
+    if (l === "ms") out.escape = [O.get("parts.his.name"), O.get("rhythms.avb3.hs")];
+    return out;
+  }
+  let dlg = null, frame = null, was = false;
+  function build(){
+    dlg = document.createElement("dialog"); dlg.className = "ride-dlg"; dlg.setAttribute("aria-labelledby", "rideTitle");
+    dlg.innerHTML = `<header><div><h2 id="rideTitle"></h2><p></p></div><button type="button" aria-label="Close the ride"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></header>`;
+    document.body.appendChild(dlg);
+    $("button", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); }); /* backdrop */
+    dlg.addEventListener("close", () => { frame.remove(); frame = null; O.set({ paused: was }); });
+    addEventListener("message", e => {
+      if (!frame || e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.ride === "ready") frame.classList.add("on");
+      else if (e.data.ride === "close") dlg.close();
+      else if (e.data.ride === "show" && PARTS.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, conduction: e.data.stop } }); $("#conductionFig").scrollIntoView({ block: "center" }); }
+    });
+  }
+  function open(start){
+    if (!dlg) build();
+    const others = O.changed();
+    $("h2", dlg).textContent = blocked() ? "The electric current in complete AV block" : "Ride of the electric current";
+    $("p", dlg).textContent = blocked() ? "Follow the signal from the SA node until it dies out in the AV node, about 300 times slower."
+      : "Follow one heartbeat’s signal from the SA node to the outside of the left ventricle, about 300 times slower." + (others ? " It shows a healthy heart at rest, without your changes on this page." : "");
+    frame = document.createElement("iframe"); frame.title = $("h2", dlg).textContent;
+    frame.name = JSON.stringify({ ride: 1, texts: words(), start, show: PARTS, still: document.documentElement.classList.contains("rm") });
+    frame.src = `../lab/rides/current${blocked() ? "-block" : ""}.html`;
+    dlg.append(frame); was = O.state().paused; dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
+  }
+  let shown = "";
+  function render(){
+    const part = (O.state().sel || {}).conduction, to = stops().includes(part) && part !== "saNode" ? part : "", key = blocked() + to; if (key === shown) return; shown = key;
+    host.innerHTML = `<button type="button" class="chip go" data-ride>Ride along in 3D${blocked() ? ": complete AV block" : ""}</button>` + (to ? `<button type="button" class="chip" data-ride="${to}">Start at: ${esc(O.get(`parts.${to}.name`))}</button>` : "");
+  }
+  host.addEventListener("click", e => { const b = e.target.closest("[data-ride]"); if (b) open(b.dataset.ride); });
+  O.subscribe(render); renderRide = render; render();
+})();
 
 const apC = makeCanvas($("#apStrip"));
 function drawAP(){

@@ -7,3 +7,6 @@ body > p{ max-width:75ch; }
 /* on a phone the ECG lies over the foot of the picture, see-through, and lets a finger reach the ride */
 @media(max-width:640px){ .ride-ecg{ --paper:rgba(30,16,20,.06); --paper-line:rgba(255,255,255,.1); --trace:#fff; --muted:#fff; position:relative; margin-top:-92px; border-radius:0 0 12px 12px; pointer-events:none; filter:drop-shadow(0 0 1.5px rgba(20,8,12,.9)); } 
   .ride-stage:has(#outside:not([hidden])) + .ride-ecg{ --paper:transparent; --paper-line:transparent; --trace:var(--ink); --muted:var(--ink); filter:drop-shadow(0 0 1.5px var(--surface)); } }
+/* framed by a page there is little height, so the ECG lies over the picture on any screen */
+.ride-hosted .ride-ecg{ --paper:rgba(30,16,20,.06); --paper-line:rgba(255,255,255,.1); --trace:#fff; --muted:#fff; position:relative; margin-top:-92px; border-radius:0 0 12px 12px; pointer-events:none; filter:drop-shadow(0 0 1.5px rgba(20,8,12,.9)); }
+.ride-hosted .ride-stage:has(#outside:not([hidden])) + .ride-ecg{ --paper:transparent; --paper-line:transparent; --trace:var(--ink); --muted:var(--ink); filter:drop-shadow(0 0 1.5px var(--surface)); }

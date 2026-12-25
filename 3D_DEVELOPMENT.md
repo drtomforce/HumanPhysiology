@@ -168,15 +168,9 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-A small repair comes first, then the two rides the owner chose, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
+The two rides the owner chose come in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
 
-### 1. The cracks in the right heart's walls
-
-The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
-
-One thing is left from it: thin cracks in the right heart's walls (right ventricle at 0.74–0.87 s, looking ahead or down; conus at 1.06 s, looking right). They are filled with the tissue's own shadow colour, so they do not stand out. `check.mjs` measures them with a picture of 726 by 560 (at most 0.38% of it, limit 0.4%); in the full view they reach 0.52% on an upright phone and 0.44% on a computer.
-
-### 2. Ride through the gut
+### 1. Ride through the gut
 
 The rider is a bite of bread's starch, which becomes glucose on the way. The body view's own bite journey (`BITES`, `carb`, in `index.html`) has the stops, their times and their texts, and `organs/gut.html` has the parts and the meal model.
 
@@ -188,7 +182,7 @@ The rider is a bite of bread's starch, which becomes glucose on the way. The bod
 
 A twin with diabetic gastroparesis, where the stomach lets the bite wait, is a good second ride if the first is liked. The owner decides after review.
 
-### 3. Ride through the kidney
+### 2. Ride through the kidney
 
 The rider is a water molecule. Start when the gut's ride is ready for owner review. The body view's drop journey (`URINES`, `water`, from the stop `afferent`) has the stops, times and texts, and `organs/kidneys.html` has the parts and the model (`Kid`).
 

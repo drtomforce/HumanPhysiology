@@ -10,8 +10,11 @@ const RightHeart = (() => {
   const middle = (u, phi, k = .5) => A.wallPoint(u, lerp(1, A.rvFree(u, phi), k), phi);
   const rv = { pts: g.rows, faces: rvFaces, grain: grain(rvFaces.length), occludes: rvFaces.map(f => g.rows[f[0]].rho === 1 && g.rows[f[1]].rho === 1) };
   rv.sign = sign(rv.pts, rvFaces, f => { const q = g.rows[f[0]], r = g.rows[f[1]], P = [0, 0, 0]; place(middle((q.u + g.rows[f[2]].u) / 2, (q.phi + r.phi) / 2), P, 0); return P; });
-  const roofPts = [], across = 4; for (let i = 0; i <= across; i++) for (let j = 0; j <= SEPT; j++) roofPts.push(middle(0, 180 - A.RV_HALF + 2 * A.RV_HALF * j / SEPT, lerp(-.12, 1.12, i / across)));
-  const roofFaces = quads(across, SEPT + 1, false), roof = { pts: roofPts, faces: roofFaces, sign: sign(roofPts, roofFaces, (f, c) => [c[0], c[1] - 1, c[2]]), grain: grain(roofFaces.length) };
+  /* a lid between the septum and the free wall: at the valve plane, and at the tip */
+  const lid = (u, side, across = 4) => {
+    const pts = []; for (let i = 0; i <= across; i++) for (let j = 0; j <= SEPT; j++) pts.push(middle(u, 180 - A.RV_HALF + 2 * A.RV_HALF * j / SEPT, lerp(-.12, 1.12, i / across)));
+    const faces = quads(across, SEPT + 1, false); return { pts, faces, sign: sign(pts, faces, (f, c) => [c[0], c[1] + side, c[2]]), grain: grain(faces.length) };
+  }, roof = lid(0, -1), tip = lid(A.RV_TIP - .001, 1, 1);
 
   /* --- the openings, on the valve plane --- */
   const tricuspidAt = middle(0, 194, .5), mouthAt = middle(.03, 137, .5), P0 = [0, 0, 0]; place(mouthAt, P0, 0);
@@ -19,7 +22,7 @@ const RightHeart = (() => {
   const trunk = [[0, 0, 0], [.06, .32, -.06], [.17, .62, -.24], [.36, .84, -.52], [.62, .94, -.86], [.9, .98, -1.2], [1.0, .74, -1.62], [.72, .4, -1.95], [.2, .2, -2.1]].map(p => v3.add(P0, turn(p)));
   /* every vessel runs on round a bend past the end of the ride, so its open end is never seen */
   const whole = tube(trunk, () => .2, 30), VALVE = .16, along = t => t < 0 ? v3.add(P0, [0, t * 1.6, 0]) : whole.at(t * 5 / 8), cut = (a, b, n) => Array.from({ length: n }, (_, i) => along(lerp(a, b, i / (n - 1))));
-  const conus = tube(cut(-.12, VALVE + .03, 7), t => .175 + .015 * t, 8), pa = tube(cut(VALVE - .03, 1.6, 16), t => .185 + .03 * gauss(t, .035, .035) - .03 * t, 26);
+  const conus = tube(cut(-.32, VALVE + .03, 10), () => .183, 11) /* it starts well behind its ring, so no line of sight passes beside that */, pa = tube(cut(VALVE - .03, 1.6, 16), t => .185 + .03 * gauss(t, .035, .035) - .03 * t, 26);
   /* the rings of the veins sit just inside the atrium's wall, so no line of sight through them passes outside it */
   const svcTop = [[-.75, .7, .01], ...[[-.05, .34, -.02], [-.07, .7, .02], [-.08, 1.15, .05], [.05, 1.6, -.1], [.4, 1.95, -.3], [.9, 2.05, -.45]].map(p => v3.add([-.72, .8, 0], turn(p)))];
   const svcOut = v3.sub(svcTop[0], turn([.02, .1, 0])), svc = tube([svcOut, ...svcTop], t => .165 + .01 * t, 18), ivcAt = [-.9, .19, -.12], ivc = tube([v3.add(ivcAt, turn([0, .1, .03])), ivcAt, ...[[0, -.45, -.12], [.05, -.9, -.24], [.3, -1.3, -.2], [.75, -1.5, -.1]].map(p => v3.add(ivcAt, turn(p)))], () => .125, 13);
@@ -34,7 +37,7 @@ const RightHeart = (() => {
   const rooms = [
     { id: "svc", meshes: [svc.mesh], colour: colour("vein"), holds: p => within(svc.axis, p) }, { id: "ivc", meshes: [ivc.mesh], colour: colour("vein"), holds: p => within(ivc.axis, p) },
     { id: "ra", meshes: [ra.mesh, funnel(tricuspidAt, .15, .3, .13, 1)], colour: colour("atrium"), holds: ra.holds },
-    { id: "rv", meshes: [rv, roof, funnel(mouthAt, .14, 1.4, .3, -1)], colour: colour("ventricle"), objects: inside }, { id: "conus", meshes: [conus.mesh], colour: colour("ventricle"), holds: p => within(conus.axis, p) },
+    { id: "rv", meshes: [rv, roof, tip, funnel(mouthAt, .14, 1.4, .3, -1)], colour: colour("ventricle"), objects: inside }, { id: "conus", meshes: [conus.mesh], colour: colour("ventricle"), holds: p => within(conus.axis, p) },
     { id: "pa", meshes: [pa.mesh], colour: colour("artery"), holds: p => within(pa.axis, p) }
   ];
   const tricuspid = { id: "tricuspid", rooms: ["ra", "rv"], centre: tricuspidAt, towards: below(tricuspidAt, -.1), r: .15, valve: { kind: "av", open: Recording.avOpen } };

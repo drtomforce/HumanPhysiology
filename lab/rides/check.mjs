@@ -93,7 +93,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } });
   // the limits below are for the page's picture, 726 by 560 with nothing over it, so the full view is given that camera here
   await page.addStyleTag({ content: "#inside, #outside { width: 726px !important; height: 560px !important; }" });
-  const film = await page.evaluate(([part, parts]) => {
+  const film = await page.evaluate(([part, parts, most]) => {
     for (const n of [outside.node, inside.node]) { n.dataset.fill = 560; n.hidden = false; n.__fit(); } outside.node.hidden = true; for (const s of ride.scenes) if (s.view.canvas) s.view.canvas.covered = [0, 0]; if (inside.node.clientWidth !== 726 || Math.abs(inside.node.width / inside.node.height - 726 / 560) > .01) throw Error("Not the page's picture");
     const W = 100, H = 78, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }), changes = [], out = { change: 0, flash: 0, turn: 0, roll: 0, holes: 0, where: {} };
     const shot = t => { Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); x.drawImage(inside.node, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
@@ -120,7 +120,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     for (const s of trip.scenes || [trip]) { for (const [door] of s.doors) { let a = s.start, b = s.end; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (s.position(m) - (s.lagAt ? s.lagAt(m) : s.lag) < door) a = m; else b = m; } for (const d of [-1e-3, -2e-4, -1e-5, 1e-5, 2e-4, 1e-3]) if (a + d < s.end) moments.push(from + a + d - s.start); } from += s.end - s.start; }
     // two openings away it is dark by design, which shows straight back only
     for (const t of moments.filter((t, i) => i % parts === part)) for (const [yaw, pitch] of [[0,0],[-60,0],[60,0],[110,0],[-110,0],[0,60],[0,-60],[180,0]]) {
-      inside.look.yaw = yaw; inside.look.pitch = pitch; const d = shot(t), allowed = yaw === 180 ? .08 : .004;
+      inside.look.yaw = yaw; inside.look.pitch = pitch; const d = shot(t), allowed = yaw === 180 ? .08 : most;
       let g = 0; for (let k = 0; k < d.length; k += 4) if (d[k+1] > 200 && d[k] < 90 && d[k+2] < 90) g++;
       if (g / (W * H) > allowed) (out.list ||= []).push([+t.toFixed(2), yaw, pitch, inside.eye.room, +(g / (W * H)).toFixed(3)]);
       if (g / (W * H) / allowed > out.holes) { out.holes = g / (W * H) / allowed; out.where.holes = [t, yaw, pitch, inside.eye.room]; }
@@ -129,7 +129,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     // forwards or backwards, the same moment gives the same picture
     const a = shot(.5).slice(); for (const t of [1.1, .9, .7]) shot(t); const b = shot(.5); out.same = a.every((v, k) => v === b[k]);
     return out;
-  }, [part, parts]);
+  }, [part, parts, /^r/.test(spec.name) ? .0015 : .004]);
   console.log(spec.name, JSON.stringify(film));
   assert(film.same); assert(film.flash < 6 && film.change < 14, "A flash"); assert(film.turn < 40, "A sudden turn"); assert(film.roll < 12, "Roll"); assert(film.holes < 1, "A hole"); await page.close(); };
   await Promise.all([checkWay(), checkFilm(0, 3), checkFilm(1, 3), checkFilm(2, 3)]);

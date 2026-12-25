@@ -6060,13 +6060,17 @@ renderRhythm();
       if (!frame || e.source !== frame.contentWindow || !e.data) return;
       if (e.data.ride === "ready") frame.classList.add("on");
       else if (e.data.ride === "close") dlg.close();
+      else if (e.data.ride === "intro"){ /* the words below the title; the ride's picture takes the room they leave */
+        const h = $("header", dlg), p = $("p", h); p.hidden = false; const full = h.offsetHeight; p.hidden = !e.data.on;
+        frame.contentWindow.postMessage({ more: full - h.offsetHeight }, "*");
+      }
       else if (e.data.ride === "show" && ride.show.includes(e.data.stop)){ dlg.close(); O.set({ sel: { ...O.state().sel, [ride.section]: e.data.stop } }); $(ride.figure || `#${ride.section}Fig`).scrollIntoView({ block: "center" }); }
     });
   }
   function open(r, start){
     if (!dlg) build();
     ride = r;
-    $("h2", dlg).textContent = r.title(); $("p", dlg).textContent = r.intro(O.changed());
+    $("h2", dlg).textContent = r.title(); $("p", dlg).textContent = r.intro(O.changed()); $("p", dlg).hidden = false;
     frame = document.createElement("iframe"); frame.title = r.title();
     frame.name = JSON.stringify({ ride: 1, texts: r.words(), start, show: r.show, room: r.room, still: document.documentElement.classList.contains("rm") });
     frame.src = `../lab/rides/${r.file()}.html`;

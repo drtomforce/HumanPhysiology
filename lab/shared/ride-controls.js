@@ -10,7 +10,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   let wait = 0;
   host.innerHTML = `
   <div class="ride-top"><div class="fig-tools" role="group" aria-label="View"><button type="button" data-mode="ride">Ride</button><button type="button" data-mode="outside">Outside</button></div>
-    <button type="button" data-do="ahead">Look ahead</button></div>
+    <button type="button" data-do="intro" title="Intro"></button></div>
   <div class="ride-stage"><div class="ride-pictures"></div><canvas class="ride-fade" aria-hidden="true"></canvas><canvas class="ride-map" width="150" height="150" role="img"></canvas></div>
   <div class="ride-bar"><button type="button" data-do="previous" aria-label="Previous stop">◀</button><button type="button" data-do="play"></button><button type="button" data-do="next" aria-label="Next stop">▶</button>
     <div class="ride-line"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the ride"><div class="ride-ticks" aria-hidden="true"></div></div></div>
@@ -19,7 +19,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   <ol class="ride-stops" aria-label="Stops"></ol>`;
   const $ = s => host.querySelector(s), slider = $("input"), pictures = $(".ride-pictures"), fade = $(".ride-fade"), map = $(".ride-map");
   pictures.append(inside.node, outside.node);
-  const share = t => (t - trip.start) / length, still = () => motion.matches || typeof RideHost === "object" && !!RideHost?.still;
+  const share = t => (t - trip.start) / length, page = typeof RideHost === "object" && RideHost, still = () => motion.matches || !!page?.still;
   trip.stops.forEach((s, i) => {
     const tick = document.createElement("i"); tick.style.left = share(s.t) * 100 + "%"; $(".ride-ticks").append(tick);
     const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = texts[s.id][0]; b.onclick = () => go(i); li.append(b); $(".ride-stops").append(li);
@@ -35,10 +35,13 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   }
   /* a new scene fades in */
   function move(t){ if (sceneAt(t) !== sceneAt(ride.t) && !still()) dissolve(); ride.t = t; }
-  function to(t){ move(clamp(t, trip.start, trip.end)); wait = 0; sync(); }
+  function to(t){ if (t > ride.t) intro(false); move(clamp(t, trip.start, trip.end)); wait = 0; sync(); }
   /* a still stop can show a later moment than the one the ride arrives at */
   const pause = s => still() && s.still || s.t;
   function go(i){ i = clamp(i, 0, trip.stops.length - 1); if (still()) dissolve(); to(pause(trip.stops[i])); draw(); }
+  /* moving on hides the introduction */
+  const lead = document.querySelector("h1 + p");
+  function intro(on){ if (on !== lead.hidden) return; lead.hidden = !on; page && page.intro(on); sync(); }
   slider.addEventListener("input", () => {
     const t = trip.start + slider.value / 1000 * length;
     if (!still()) return to(t);
@@ -47,11 +50,11 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   });
   /* the arrow keys step by a tenth of a second of the ride as it is shown */
   slider.addEventListener("keydown", e => { if (still() && /Arrow|Page/.test(e.key)){ e.preventDefault(); go(ride.stop + (/Right|Up/.test(e.key) ? 1 : -1)); } });
-  function toggle(){ if (!ride.playing && ride.t >= trip.end - 1e-6) move(trip.start); if (!ride.playing && still() && ride.stop === trip.stops.length - 1) go(0); ride.playing = !ride.playing; wait = 0; sync(); }
+  function toggle(){ if (!ride.playing && ride.t >= trip.end - 1e-6) move(trip.start); if (!ride.playing && still() && ride.stop === trip.stops.length - 1) go(0); ride.playing = !ride.playing; wait = 0; if (ride.playing) intro(false); sync(); }
   host.addEventListener("click", e => {
     const b = e.target.closest("[data-do],[data-mode]"); if (!b) return;
     if (b.dataset.mode){ ride.mode = b.dataset.mode; sync(); draw(); return; }
-    ({ play: toggle, previous: () => go(stopAt(ride.t - Math.min(.03, length / 20))), next: () => go(ride.stop + 1), ahead: () => { inside.look.yaw = inside.look.pitch = 0; draw(); } })[b.dataset.do]();
+    ({ play: toggle, previous: () => go(stopAt(ride.t - Math.min(.03, length / 20))), next: () => go(ride.stop + 1), intro: () => intro(lead.hidden) })[b.dataset.do]();
   });
 
   /* looking around: dragging turns the head the way a photo sphere does */
@@ -72,7 +75,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
     slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", `${name}, ${clock(ride.t).toFixed(trip.digits || 2)} seconds`);
     $("[data-do=play]").textContent = ride.playing ? "Pause" : ride.t >= trip.end - 1e-6 ? "Ride again" : "Play";
     $("[data-do=previous]").disabled = ride.t <= trip.start + 1e-6; $("[data-do=next]").disabled = k === trip.stops.length - 1;
-    $("[data-do=ahead]").disabled = ride.mode !== "ride" || (!inside.look.yaw && !inside.look.pitch);
+    $("[data-do=intro]").textContent = lead.hidden ? "Show" : "Hide";
     for (const b of host.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === ride.mode));
     for (const b of host.querySelectorAll("[data-speed]")) b.setAttribute("aria-pressed", String(+b.dataset.speed === ride.speed));
     [...$(".ride-stops").children].forEach((li, i) => li.firstChild.setAttribute("aria-current", i === k ? "step" : "false"));
@@ -99,5 +102,5 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => dirty = true);
   new ResizeObserver(() => dirty = true).observe($(".ride-stage"));
   sync();
-  return Object.assign(ride, { frame, draw, sync, go, to, toggle });
+  return Object.assign(ride, { frame, draw, sync, intro, go, to, toggle });
 }

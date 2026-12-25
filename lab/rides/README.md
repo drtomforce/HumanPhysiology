@@ -3,7 +3,7 @@
 Open current.html, oxygen.html, red-cell.html or index.html from disk. `current.html` follows the electric signal from the SA node to the outside of the left ventricle, and `current-block.html` is its twin with complete AV block. `oxygen.html` follows an oxygen molecule from an air sac to a mitochondrion in the heart's own muscle. `red-cell.html` is the ride of a red blood cell: superior vena cava, right heart, a lung capillary, left heart, aorta. `index.html` is the test ride through the right heart alone.
 
 - `../shared/ride.js` is the camera and the drawing. An organ is a set of rooms joined by portals (valves and openings). The camera draws its own room, and the next ones only through the outline of the portal between them, so walls need no holes and rooms out of sight cost nothing.
-- `../shared/ride-controls.js` and `ride.css` hold the controls, the card and the map frame.
+- `../shared/ride-controls.js` and `ride.css` hold the controls, the card and the map frame. Play, or any move forward, hides the words below the title, and the Hide or Show button does it by hand.
 - `recording.js` keeps 3.4 s of the conduction lab's simulated heart. Every picture is a function of one time, so the ride scrubs both ways.
 - `rooms.js` builds tubes, atria, funnels and valve cords. `left-heart.js` holds rooms, valves, path and timing. For the right heart, the path and timing are apart, in `right-heart-way.js`. The chambers come from `../conduction/anatomy.js`, and all positions are heart coordinates.
 - `capillary.js` is one capillary with its own scale (1 is about 23 µm), used for the lung and the heart muscle. `cells.js` draws the red cells. `scenes.js` holds `joinScenes`, which puts several scenes on one clock.

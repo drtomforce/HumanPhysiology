@@ -48,12 +48,14 @@ async function desktop(){
   let f = await ride(); await shot("desktop");
   ok(/^1 of 11 · Sinoatrial/.test(await where(f)) && await card(f) === await words(pg, "parts.saNode.hs"), "it opens at the SA node in the page's words");
   ok(await f.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); return r(".ride-card").bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth && !document.querySelector("h1").offsetHeight; }), "picture, controls and card fit without scrolling");
+  const intro = pg.locator(".ride-dlg header p"), button = f.locator("[data-do=intro]"); ok(await intro.isVisible() && await button.textContent() === "Hide", "the introduction shows before the ride starts");
   await f.click("[data-do=play]"); const moves = await f.waitForFunction(() => __ride.t > .02, null, { timeout: 15000 }).then(() => true, () => false);
   ok(moves && await pg.evaluate(() => OrganPage.state().paused), "it plays while the page behind rests");
+  ok(await intro.isHidden() && await button.textContent() === "Show", "starting hides the introduction"); await button.click(); ok(await soon(pg, () => document.querySelector(".ride-dlg header p").offsetHeight) && await button.textContent() === "Hide", "Show brings it back");
   for (let i = 0; i < 3; i++) await f.click("[data-do=next]");
   ok(/AV\) node/.test(await where(f)), "Next goes to the AV node"); await pg.waitForTimeout(700); await shot("node"); await f.click(".ride-show");
   ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.conduction === "avNode" && !OrganPage.state().paused && !document.querySelector("iframe")), "Show in the figure selects the part, and the page runs on");
-  f = await ride("[data-ride=avNode]"); ok(/^4 of 11/.test(await where(f)), "Start at begins at the chosen part");
+  f = await ride("[data-ride=avNode]"); ok(/^4 of 11/.test(await where(f)), "Start at begins at the chosen part"); ok(await intro.isVisible(), "a ride opened again shows its introduction");
   await f.locator("#inside").focus(); await pg.keyboard.press("Escape"); await pg.waitForTimeout(100); ok(!await open(pg), "Escape inside the ride closes it");
   ok(await pg.evaluate(() => document.activeElement.closest("#rideOpen") !== null), "focus returns to the button");
   await pg.evaluate(() => OrganPage.set({ level: "ms" })); f = await ride(); ok(await card(f) === await words(pg, "parts.saNode.ms"), "the cards follow the reading level");
@@ -112,6 +114,8 @@ async function block(){
   await shot("phone-button"); let f = await ride();
   ok(/of 8/.test(await where(f)) && /complete AV block/.test(await pg.locator(".ride-dlg h2").textContent()), "complete AV block has its own ride");
   ok(await pg.evaluate(() => { const r = document.querySelector(".ride-dlg").getBoundingClientRect(); return r.width === innerWidth && r.height === innerHeight; }) && await f.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector(".ride-where").getBoundingClientRect().bottom < innerHeight), "it fills a phone");
+  const top = () => f.locator("[data-do=next]").evaluate(e => e.getBoundingClientRect().top - innerHeight), before = await top(); await f.click("[data-do=next]"); await pg.waitForTimeout(300);
+  ok(await pg.locator(".ride-dlg header p").isHidden() && Math.abs(await top() - before) < 2, "Next hides the introduction and stays under the finger"); await f.click("[data-do=intro]");
   await f.evaluate(() => __ride.go(4)); await pg.waitForTimeout(700); await shot("phone-block"); ok(await card(f) === await words(pg, "rhythms.avb3.phd"), "the block's card is the rhythm's text");
   await pg.click(".ride-dlg header button"); await pg.click('#rhythmChips [data-r="sinus"]'); f = await ride(); ok(/of 11/.test(await where(f)), "sinus rhythm brings the healthy ride back");
   await f.evaluate(() => __ride.go(5)); await pg.waitForTimeout(700); await shot("phone"); await f.evaluate(() => { __ride.to(trip.stops.at(-1).t + .2); }); await pg.waitForTimeout(700); await shot("phone-t"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();

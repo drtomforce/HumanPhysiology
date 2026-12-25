@@ -51,11 +51,11 @@ const Vessels = (() => {
     const [fx, fy] = wave(FEET), line = (a, b, w, c) => ({ a, b, w, colour: R3D.rgb(c) }), solid = [];
     for (let i = 0; i < 110; i++){ const z = -1.65 - 1.05 * rnd(i, 4), [cx, cy] = wave(z), a = 6.283 * rnd(i, 5), r = .16 + 1.1 * rnd(i, 6), b = a + 1.57 + .8 * (rnd(i, 7) - .5), l = .35 + .3 * rnd(i, 8), p = [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z]; solid.push(line(v3.sub(p, [Math.cos(b) * l, Math.sin(b) * l, .1]), v3.add(p, [Math.cos(b) * l, Math.sin(b) * l, .1]), .018, i % 2 ? "#e9d6a4" : "#d3b981")); }
     /* neighbouring feet belong to two podocytes; fine threads span the slit */
-    for (let k = -3; k < 3; k++) solid.push(line([fx + (k + .5) * .62, -1.45, FEET], [fx + (k + .5) * .62, 1.45, FEET], .44, k & 1 ? "#d99a5e" : "#c98a72"));
-    for (let i = -9; i <= 9; i++) solid.push(line([fx - .1, fy + i * .13 + .065, FEET], [fx + .1, fy + i * .13 + .065, FEET], .014, "#f4e2c0"));
+    for (let k = -3; k < 3; k++) solid.push(line([fx + (k + .5) * .8, -1.45, FEET], [fx + (k + .5) * .8, 1.45, FEET], .44, k & 1 ? "#d99a5e" : "#c98a72"));
+    for (let i = -9; i <= 9; i++) solid.push(line([fx - .19, fy + i * .13 + .065, FEET], [fx + .19, fy + i * .13 + .065, FEET], .014, "#f4e2c0"));
     trip.rooms[0].objects.push({ strands: t => { const z = trip.path.at(trip.position(t) - trip.lag)[2]; return solid.filter(s => s.a[2] < z + .1 && s.a[2] > z - 2); } });
     const still = trip.sprites, drops = Array.from({ length: 34 }, (_, i) => ({ z: -.3 - 4.4 * rnd(i, 9), a: 6.283 * rnd(i, 10), r: .12 + .3 * rnd(i, 2), v: 1 + rnd(i, 3) }));
-    trip.sprites = t => [...still(t), ...drops.map((d, i) => { const z = d.z - t * 5 * d.v, [cx, cy] = wave(z), k = lerp(1, .22, Math.exp(-(((z - FEET) / .4) ** 2))); return { p: [cx + Math.cos(d.a) * d.r * k, cy + Math.sin(d.a) * d.r, z], room: "cell", size: .03, paint: (ctx, q) => { const a = M.mist(q.d); if (a > .03) Water.molecule(ctx, q.x, q.y, q.r, i + t * 9, a); } }; }).filter(s => s.p[2] > -L - 1)];
+    trip.sprites = t => [...still(t), ...drops.map((d, i) => { const z = d.z - t * 5 * d.v, [cx, cy] = wave(z), k = lerp(1, .4, Math.exp(-(((z - FEET) / .4) ** 2))); return { p: [cx + Math.cos(d.a) * d.r * k, cy + Math.sin(d.a) * d.r, z], room: "cell", size: .03, paint: (ctx, q) => { const a = M.mist(q.d); if (a > .03) Water.molecule(ctx, q.x, q.y, q.r, i + t * 9, a); } }; }).filter(s => s.p[2] > -L - 1)];
     trip.map = { at: () => S.TUFT }; return Water.rider(trip, .036);
   }
   /* through a principal cell with ADH, 1 is about 10 nm. In life the cell is about a thousand times as wide as drawn */

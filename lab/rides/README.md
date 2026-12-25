@@ -91,5 +91,5 @@ Illustrative:
 - Times: from the arteriole to the ureter they are those of the body page's drop journey. The time in the renal artery and, for the twin, in the cell, the vasa recta and the vein are estimates.
 - The model gives the osmolality of everything dissolved. The violet salt follows its share up to the loop. What leaks into the descending limb (mainly urea) is left out.
 - The straight limbs and the collecting duct have two fifths of their length. The tubule is wider and emptier than in life. The place where the twin's molecule leaves the duct is chosen.
-- Molecules are drawn far too large. The oxygen of water is blue, so that it is not taken for a red cell. The lining of the capillary is drawn as balls, though it is a cell and not one membrane. The principal cell is far too thin.
+- Molecules are drawn far too large. The oxygen of water is blue, so that it is not taken for a red cell. The lining of the capillary is drawn as balls, though it is a cell and not one membrane. The principal cell is far too thin. In the filter the window (60–100 nm) and the slit (30–45 nm) have their size, but the basement membrane is drawn a third as thick as it is (about 290 nm) and the foot processes are narrower than in life.
 - How far the ureter closes behind the urine, and how fast, is chosen.

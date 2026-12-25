@@ -8,8 +8,6 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   const ride = { slow, t: trip.start, playing: false, speed: 1, mode: "ride", stop: -1, rate: () => ride.speed, dwell: () => 6 };
   let wait = 0;
   host.innerHTML = `
-  <div class="ride-top"><div class="fig-tools" role="group" aria-label="View"><button type="button" data-mode="ride">Ride</button><button type="button" data-mode="outside">Outside</button></div>
-    <button type="button" data-do="intro" title="Intro"></button></div>
   <div class="ride-stage"><div class="ride-pictures"></div><canvas class="ride-fade" aria-hidden="true"></canvas><canvas class="ride-map" width="150" height="150" role="img"></canvas></div>
   <div class="ride-bar"><button type="button" data-do="previous" aria-label="Previous stop">◀</button><button type="button" data-do="play"></button><button type="button" data-do="next" aria-label="Next stop">▶</button>
     <div class="ride-line"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Place on the ride"><div class="ride-ticks" aria-hidden="true"></div></div></div>
@@ -40,7 +38,7 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   function go(i){ i = clamp(i, 0, trip.stops.length - 1); if (still()) dissolve(); to(pause(trip.stops[i])); draw(); }
   /* moving on hides the introduction */
   const lead = document.querySelector("h1 + p");
-  function intro(on){ if (on !== lead.hidden) return; lead.hidden = !on; page && page.intro(on); sync(); }
+  function intro(on){ if (on !== lead.hidden) return; lead.hidden = !on; sync(); }
   slider.addEventListener("input", () => {
     const t = trip.start + slider.value / 1000 * length;
     if (!still()) return to(t);
@@ -51,9 +49,8 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   slider.addEventListener("keydown", e => { if (still() && /Arrow|Page/.test(e.key)){ e.preventDefault(); go(ride.stop + (/Right|Up/.test(e.key) ? 1 : -1)); } });
   function toggle(){ if (!ride.playing && ride.t >= trip.end - 1e-6) move(trip.start); if (!ride.playing && still() && ride.stop === trip.stops.length - 1) go(0); ride.playing = !ride.playing; wait = 0; if (ride.playing) intro(false); sync(); }
   host.addEventListener("click", e => {
-    const b = e.target.closest("[data-do],[data-mode]"); if (!b) return;
-    if (b.dataset.mode){ ride.mode = b.dataset.mode; sync(); draw(); return; }
-    ({ play: toggle, previous: () => go(stopAt(ride.t - Math.min(.03, length / 20))), next: () => go(ride.stop + 1), intro: () => intro(lead.hidden) })[b.dataset.do]();
+    const b = e.target.closest("[data-do]"); if (!b) return;
+    ({ play: toggle, previous: () => go(stopAt(ride.t - Math.min(.03, length / 20))), next: () => go(ride.stop + 1)})[b.dataset.do]();
   });
 
   /* looking around: dragging turns the head the way a photo sphere does */
@@ -74,8 +71,6 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
     slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", `${name}, ${clock(ride.t).toFixed(trip.digits || 2)} seconds`);
     $("[data-do=play]").textContent = ride.playing ? "Pause" : ride.t >= trip.end - 1e-6 ? "Ride again" : "Play";
     $("[data-do=previous]").disabled = ride.t <= trip.start + 1e-6; $("[data-do=next]").disabled = k === trip.stops.length - 1;
-    $("[data-do=intro]").textContent = lead.hidden ? "Show" : "Hide";
-    for (const b of host.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === ride.mode));
     for (const b of host.querySelectorAll("[data-speed]")) b.setAttribute("aria-pressed", String(+b.dataset.speed === ride.speed));
     [...$(".ride-stops").children].forEach((li, i) => li.firstChild.setAttribute("aria-current", i === k ? "step" : "false"));
     $("[data-speeds]").hidden = still();

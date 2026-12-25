@@ -168,19 +168,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-The full view comes first, then the two rides the owner chose, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
+A small repair comes first, then the two rides the owner chose, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
 
-### 1. The full view
+### 1. The cracks in the right heart's walls
 
-The owner wants more of the animation and its explanation to show, on a phone first and on a computer too. It is built in `lab/rides/` for the red cell (`engine/ride-full.js`, see `lab/rides/README.md`) and **awaits the owner's review**, also on a real phone: is the text readable over the picture, is the pace right, does it run smoothly, and are the tap, drag and swipe easy to tell apart?
+The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
 
-After the review:
-1. Give the oxygen ride and the current ride with its twin the full view. The oxygen ride has close-ups with their own pictures. The current's ECG becomes a slim strip above the sheet or the timeline, `whole-heart.js` must draw in the free part of the picture, and rides with `slowAt` must give the paced slowdown too. Then remove the old layout from `ride-controls.js`, `ride.css` and `ride-host.js`.
-2. At promotion, the ride's dialog in `organs/heart.html` fills the window and hides its own header, because the ride brings its own close button and introduction. `tests/heart-ride-check.mjs` then checks a computer and a phone in both directions, at all four levels.
-
-3. Close the thin cracks in the right heart's walls (right ventricle at 0.74–0.87 s, looking ahead or down; conus at 1.06 s, looking right). They are in the live ride too, and are filled with the tissue's own shadow colour, so they do not stand out. `check.mjs` measures them with the page's old picture, 726 by 560 (at most 0.38% of it, limit 0.4%); in the full view they reach 0.52% on an upright phone and 0.44% on a computer.
-
-Every later ride has the full view from the start.
+One thing is left from it: thin cracks in the right heart's walls (right ventricle at 0.74–0.87 s, looking ahead or down; conus at 1.06 s, looking right). They are filled with the tissue's own shadow colour, so they do not stand out. `check.mjs` measures them with a picture of 726 by 560 (at most 0.38% of it, limit 0.4%); in the full view they reach 0.52% on an upright phone and 0.44% on a computer.
 
 ### 2. Ride through the gut
 

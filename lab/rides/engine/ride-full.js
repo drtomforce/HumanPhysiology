@@ -13,18 +13,18 @@ function rideFull(ride){
 
   const sheet = make("div", "ride-sheet"), grip = make("button", "ride-grip"), more = make("button", "ride-more", "More"), switcher = make("button", "ride-switch"), close = make("button", "ride-close", cross), badge = make("p", "ride-badge");
   const about = make("div", "ride-about"), extra = make("div", "fig-tools ride-extra"), pacing = make("button", "", "Time to read"), again = make("button", "", "About this ride"), foot = make("footer", "");
-  about.append(Object.assign(document.createElement("h2"), { textContent: document.querySelector("h1").textContent }), Object.assign(document.createElement("p"), { textContent: lead.textContent }), foot /* the site's version number */);
+  about.append(Object.assign(document.createElement("h2"), { textContent: document.querySelector("h1").textContent }), Object.assign(document.createElement("p"), { textContent: lead.textContent }), ...document.querySelectorAll("nav.ride-hearts"), foot /* the site's version number */);
   close.setAttribute("aria-label", "Close the ride"); extra.append(pacing, again);
   const card = $(".ride-card"); card.prepend(about);
   $(".ride-bar").append(more); host.append(close, badge, switcher);
-  const speeds = $("[data-speeds]"), stops = $(".ride-stops"), bar = $(".ride-bar"); sheet.append(grip, card, stops, speeds, extra, bar); host.append(sheet); root.classList.add("ride-full");
+  const speeds = $("[data-speeds]"), stops = $(".ride-stops"), bar = $(".ride-bar"), strip = $(".ride-ecg"); sheet.append(grip, card, stops, speeds, extra, bar); host.append(sheet); root.classList.add("ride-full");
 
   let state = "normal", shape = "", cover = [0, 0], sharp = 2;
   const full = () => [innerWidth, innerHeight];
   /* the camera looks at the free part of the picture; the heart from outside is drawn in that part only */
   function fit(){
     const [w, h] = full(), free = [w - cover[0], h - cover[1]];
-    for (const [n, fw, fh] of [[inside.node, w, h], [outside.node, ...free]]){ n.dataset.fill = Math.round(fh); n.dataset.sharp = sharp; n.style.width = Math.round(fw) + "px"; n.__fit(); }
+    for (const [n, fw, fh] of [[inside.node, w, h], [outside.node, ...free]]){ n.dataset.fill = Math.round(fh); n.dataset.sharp = sharp; n.style.width = Math.round(fw) + "px"; n.hidden = false; n.__fit(); }
     for (const s of ride.scenes) if (s.view.canvas) s.view.canvas.covered = cover;
     ride.sync(); ride.draw();
   }
@@ -33,7 +33,9 @@ function rideFull(ride){
     const text = $(".ride-text"), now = text.textContent, side = shape !== "upright";
     text.style.minHeight = "";
     if (shape !== "side" && state === "normal"){ let most = 0; for (const s of trip.stops){ text.textContent = STOPS[s.id][1]; most = Math.max(most, text.offsetHeight); } text.textContent = now; text.style.minHeight = most + "px"; }
-    const box = sheet.getBoundingClientRect(), want = side ? [state === "normal" ? box.width : 0, shape === "wide" ? innerHeight - bar.getBoundingClientRect().top : 0] : [0, Math.min(innerHeight * .6, box.height)];
+    const box = sheet.getBoundingClientRect(), want = side ? [state === "normal" ? box.width : 0, shape === "wide" ? innerHeight - bar.getBoundingClientRect().top + 8 * !!strip : 0] : [0, Math.min(innerHeight * .6, box.height)];
+    /* a strip along the foot of the picture, such as an ECG */
+    host.style.setProperty("--foot", want[1] + "px"); host.style.setProperty("--strip", (strip?.offsetHeight || 0) + "px"); want[1] += strip?.offsetHeight || 0;
     if (want.some((v, i) => Math.abs(v - cover[i]) > .5) || inside.node.dataset.fill !== String(innerHeight) || inside.node.style.width !== innerWidth + "px"){ cover = want; fit(); }
   }
   function set(next){
@@ -77,7 +79,7 @@ function rideFull(ride){
   };
 
   ride.changed = () => {
-    const gauge = $(".ride-gauge"), text = $(".ride-time").textContent.split(" · ", 2).join(" · ").replace(" since the start", ""); badge.textContent = text + (gauge ? `\n${gauge.querySelector("span").textContent} ${gauge.querySelector("b").textContent}` : "");
+    const gauge = $(".ride-gauge"), said = $(".ride-time").textContent.split(" · "), size = said.find(s => /^picture enlarged/.test(s)); badge.textContent = said.slice(0, 2).join(" · ").replace(" since the start", "") + (size ? size.replace("picture ", "\n") : "") + (gauge ? `\n${gauge.querySelector("span").textContent} ${gauge.querySelector("b").textContent}` : "");
     about.hidden = lead.hidden; card.classList.toggle("ride-start", !lead.hidden);
     switcher.textContent = ride.mode === "ride" ? "Outside" : "Ride"; switcher.setAttribute("aria-label", ride.mode === "ride" ? "See the way from outside" : "Back to the ride");
     root.dataset.view = ride.mode; pacing.setAttribute("aria-pressed", String(paced)); pacing.hidden = speeds.hidden;

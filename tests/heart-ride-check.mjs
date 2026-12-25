@@ -31,9 +31,9 @@ const DIR = process.env.SHOTS;
 async function page(options, query = ""){
   const pg = await b.newPage(options), errs = [], asked = [];
   pg.on("pageerror", e => errs.push(e.message)); pg.on("console", m => { if (m.type() === "error" && !/ERR_|Failed to load/.test(m.text())) errs.push(m.text()); });
-  pg.on("request", r => { if (r.url().includes("/lab/")) asked.push(r.url()); });
+  pg.on("request", r => { if (r.url().includes("/rides/")) asked.push(r.url()); });
   await pg.goto(`${base}organs/heart.html${query}`); await pg.locator("#rideOpen").scrollIntoViewIfNeeded(); await pg.waitForTimeout(300);
-  const ride = async (start = "[data-ride='']") => { await pg.click(`#rideOpen ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return pg.frames().find(f => f.url().includes("/lab/rides/")); };
+  const ride = async (start = "[data-ride='']") => { await pg.click(`#rideOpen ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return pg.frames().find(f => f.url().includes("/rides/heart/")); };
   return { pg, errs, asked, ride, shot: n => DIR && pg.screenshot({ path: join(DIR, n + ".png") }) };
 }
 const card = f => f.locator(".ride-card .ride-text").textContent(), where = f => f.locator(".ride-where").textContent();
@@ -65,7 +65,7 @@ async function desktop(){
   ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
 async function cell(){
-  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/lab/rides/red-cell.html"));
+  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/rides/heart/red-cell.html"));
   const ride = async (start = "[data-ride='']") => { await pg.click(`#rideCell ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return frame(); };
   await pg.locator("#rideCell").scrollIntoViewIfNeeded(); await shot("cell-button"); ok(!asked.length, "nothing of the red cell's ride is loaded with the page");
   let f = await ride(); ok(/^1 of 13 · Superior vena cava/.test(await where(f)) && /red blood cell/.test(await pg.locator(".ride-dlg h2").textContent()), "the red cell's ride opens at the superior vena cava");
@@ -81,7 +81,7 @@ async function cell(){
   await pg.click("#rideCell a"); await pg.waitForFunction(() => /ride=follow/.test(location.search) && document.title, null, { timeout: 15000 }); ok(/\/index\.html/.test(pg.url()), "the link leads to the red cell's way round the body"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
 async function oxygen(){
-  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/lab/rides/oxygen.html"));
+  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/rides/heart/oxygen.html"));
   const ride = async (start = "[data-ride='']") => { await pg.click(`#rideOxygen ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return frame(); };
   await pg.locator("#rideOxygen").scrollIntoViewIfNeeded(); await shot("oxygen-button"); ok(!asked.length, "nothing of the oxygen ride is loaded with the page");
   let f = await ride(); ok(/^1 of 16 · In an alveolus/.test(await where(f)) && /oxygen molecule/.test(await pg.locator(".ride-dlg h2").textContent()), "the oxygen ride opens in an alveolus");

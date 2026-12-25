@@ -25,7 +25,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    git merge --ff-only origin/main || git merge origin/main
    ```
    If the merge conflicts outside `lab/`, stop and report. Don't resolve it.
-3. **Stay in `lab/`.** Create, change and delete files only under `lab/`, plus the queue and status in this file. Never edit `organs/`, `explore/`, `index.html`, `tests/`, `tools/`, `fact-check/`, the shared engine blocks or other docs. Copying code *out of* a page into `lab/` is fine.
+3. **Stay in `lab/`.** Create, change and delete files only under `lab/`, plus the queue and status in this file. Never edit `rides/`, `organs/`, `explore/`, `index.html`, `tests/`, `tools/`, `fact-check/`, the shared engine blocks or other docs. Copying code *out of* a page into `lab/` is fine. Work on the rides happens in `lab/rides/`, a copy of the live `rides/`: see The rides, below.
 4. **No dependencies.** Plain JavaScript and Canvas 2D, with no libraries, CDNs, npm packages, build step, WebGL or binary assets (models, textures). Geometry is generated in code. Each lab page opens straight from disk (`file://`) in a browser. Use WebGL only if this file is changed to allow it.
 5. **Work through the queue continuously.** In both interactive and scheduled runs, complete as many items in order as time allows. After each item, run both checks in rule 8, verify its acceptance criteria, remove the completed item from the queue and commit it separately. Continue automatically without asking for confirmation.
    - If an item is too large, split it into independently testable parts. Reserve time to verify the last part, record what remains and leave the lab working.
@@ -36,6 +36,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
 8. **End by pushing to main, but only if everything passes.**
    ```sh
    node lab/tests/lab-check.mjs lungs    # replace lungs with the organ under development
+   node lab/copy-rides.mjs --check && node lab/rides/check.mjs --timing    # for work on a ride, instead of the line above
    node tests/run-all.mjs --quick        # proves nothing outside lab/ broke
    git push origin 3Ddevelopment-<model>
    git checkout main && git pull --ff-only origin main
@@ -58,11 +59,28 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
-| `lab/shared/ride.js`, `ride-controls.js`, `ride.css` | The ride view: a camera that travels inside an organ, and its controls |
-| `lab/shared/ride-host.js` | Lets a page of the site frame a ride: the page passes the words, the reading level and Reduce motion. **Live:** `organs/heart.html` frames `lab/rides/red-cell.html`, `oxygen.html`, `current.html` and `current-block.html`, so a change to them or to what they load is a change to the live page. Run `node tests/heart-ride-check.mjs` after one |
-| `lab/rides/` | The rides through the heart. A red blood cell, an oxygen molecule, the electric current with its twin in complete AV block, and the test ride through the right heart |
+| `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
+
+## The rides
+
+The 3D rides are part of the main site, in `rides/`. Nothing on the site loads from `lab/` any more.
+
+| Path | What |
+|---|---|
+| `rides/engine/` | The ride engine: the camera (`ride.js`), its controls, the joining of scenes, the frame a page shows a ride in (`ride-host.js`), the renderer (`r3d.js`) and the styles |
+| `rides/heart/` | The rides through the heart: a red blood cell, an oxygen molecule, the electric current with its twin in complete AV block (all three open from `organs/heart.html`), and the test ride through the right heart |
+| `rides/check.mjs` | The check of the rides beside it. `tests/rides-check.mjs` runs it with the site's checks, without the timing. `tests/heart-ride-check.mjs` checks the rides on the heart page |
+| `rides/README.md` | How the engine works, what a new ride supplies, and what is illustrative |
+
+**Work on a current copy.** Lab runs never edit `rides/`:
+
+1. Merge `main`, then run `node lab/copy-rides.mjs`. It makes `lab/rides/`, or brings the one there up to date: what changed in `rides/` since is merged into the lab's version, and clashes are marked as git marks them. Do this at the start of every run. Commit the result before you change anything.
+2. Build in `lab/rides/`: a new organ's ride in `lab/rides/<organ>/`, changes to the engine in `lab/rides/engine/`, and its entry in `lab/rides/check.mjs`. Don't use or change `lab/shared/r3d.js` for a ride. Link the ride from `lab/index.html`.
+3. A change to the engine must leave the heart's rides as they are. Run `node lab/rides/check.mjs --timing` for all rides, not only the new one, and compare the heart's screenshots.
+
+Promotion goes the other way (see Promotion).
 
 ## The contract: what the heart model must keep
 
@@ -94,13 +112,13 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
 - ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
-- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the shared ride view (≤ ~30 KB). The ride of the electric current may use 66 KB, for its last scenes with the S and T waves.
+- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the ride view (`ride.js` and `ride-controls.js`, ≤ ~30 KB). The ride of the electric current may use 66 KB, for its last scenes with the S and T waves.
 
 ## Checks for each queue item
 
 Run `node lab/tests/lab-check.mjs lungs` for lung work or substitute another organ ID. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
 
-Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
+Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. The rides have a check of their own: `node lab/rides/check.mjs --timing`, run with nothing else beside it. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
 
 Register each new organ in the runner. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
 
@@ -136,16 +154,42 @@ In the lab only, awaiting owner review:
 | Model | Lab check | To review |
 |---|---|---|
 | Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–2.9 / 4.9–5.9 in cloud tests, 1,870 faces on desktop and 796 under slowdown. Turn it all the way round, from above and below too. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
-| Ride view: right heart | `lab/tests/rides.mjs` | 1.3 / 8.6 at the slowest frame in cloud tests, 454 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `lab/rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
-| Ride: a red blood cell | `lab/tests/rides.mjs` | 3.0 / 12.0 at the slowest frame in cloud tests, 477 faces. It sits at the limit: on a slower cloud machine the same code measured 11–17 at 4×. Play it once and watch the cell wait at each valve and turn red in the lung. Look around inside the left ventricle, open Outside, and try Reduce motion. Judge the size and number of cells, and whether the lung scene is clear. `lab/rides/README.md` lists what is illustrative. Fact: venous blood from an arm is about 68% saturated at rest. Fact: blood takes about 5 s to cross the lungs. Fact: a red cell loads its oxygen in about the first third of the lung capillary |
-| Ride: an oxygen molecule | `lab/tests/rides.mjs` | 1.3 / 7.8 at the slowest frame in cloud tests, 562 faces. Play it once. Check that the steps in scale are clear, that the blood stalls in the coronary artery while the ventricle squeezes, and that the molecule is easy to follow through the membranes. Judge the pace of the close-ups, and the turn into the septal branch, where the cell is out of view for about a second. `lab/rides/README.md` lists what is illustrative. **Live on the heart page** (section Coronary arteries). Checked for it: coronary venous oxygen pressure is about 15–28 mmHg (pigs, PMID 30073416), and heart muscle cells hold about 10 mmHg at rest and have myoglobin (PMC4181958). Fact, still an estimate and shown only as the clock: oxygen crosses an air sac in about 0.25 ms and the barrier in about 0.1 ms, and reaches a mitochondrion some hundredths of a second after leaving the blood; blood in the left coronary artery averages about 14 cm/s; a red cell spends about 0.6 s in a heart muscle capillary |
-| Ride: the electric current | `lab/tests/rides.mjs` | 2.6 / 10.9 at the slowest frame in cloud tests, 368 faces. The twin, complete AV block: 1.9 / 10.6. Play both once. Check that the pause at the AV node feels like a pause, that the first card makes clear nothing travels but the wave, and that the close-up of the membrane is clear. Judge whether the inside of the node, the bundle and the wall read as fibres, and whether the wait in the block is too long. `lab/rides/README.md` lists what is illustrative. **Live on the heart page** (section Conduction system). Its facts are checked: sodium rushes in first (OpenStax A&P 2e, 19.2), and connective tissue insulates the bundle of His (PMC6221866). The turn of the cells through the wall, +60° to −60°, is a picture and not a stated number: one study measured +66° to −41° |
+
+The rides are on the main site, in `rides/heart/`. Notes still open for the owner:
+
+| Ride | Check | To review |
+|---|---|---|
+| Ride view: right heart | `node rides/check.mjs --timing` | 1.3 / 8.6 at the slowest frame in cloud tests, 454 faces. Play it once, scrub back, look around inside the right ventricle, and try Reduce motion. Judge whether the speed is comfortable. `rides/README.md` lists what is illustrative. Fact: much of the blood in a ventricle stays behind for a later beat |
+| Ride: a red blood cell | `node rides/check.mjs --timing` | 3.0 / 12.0 at the slowest frame in cloud tests, 477 faces. It sits at the limit: on a slower cloud machine the same code measured 11–17 at 4×. Play it once and watch the cell wait at each valve and turn red in the lung. Look around inside the left ventricle, open Outside, and try Reduce motion. Judge the size and number of cells, and whether the lung scene is clear. `rides/README.md` lists what is illustrative. Fact: venous blood from an arm is about 68% saturated at rest. Fact: blood takes about 5 s to cross the lungs. Fact: a red cell loads its oxygen in about the first third of the lung capillary |
+| Ride: an oxygen molecule | `node rides/check.mjs --timing` | 1.3 / 7.8 at the slowest frame in cloud tests, 562 faces. Play it once. Check that the steps in scale are clear, that the blood stalls in the coronary artery while the ventricle squeezes, and that the molecule is easy to follow through the membranes. Judge the pace of the close-ups, and the turn into the septal branch, where the cell is out of view for about a second. `rides/README.md` lists what is illustrative. **Live on the heart page** (section Coronary arteries). Checked for it: coronary venous oxygen pressure is about 15–28 mmHg (pigs, PMID 30073416), and heart muscle cells hold about 10 mmHg at rest and have myoglobin (PMC4181958). Fact, still an estimate and shown only as the clock: oxygen crosses an air sac in about 0.25 ms and the barrier in about 0.1 ms, and reaches a mitochondrion some hundredths of a second after leaving the blood; blood in the left coronary artery averages about 14 cm/s; a red cell spends about 0.6 s in a heart muscle capillary |
+| Ride: the electric current | `node rides/check.mjs --timing` | 2.6 / 10.9 at the slowest frame in cloud tests, 368 faces. The twin, complete AV block: 1.9 / 10.6. Play both once. Check that the pause at the AV node feels like a pause, that the first card makes clear nothing travels but the wave, and that the close-up of the membrane is clear. Judge whether the inside of the node, the bundle and the wall read as fibres, and whether the wait in the block is too long. `rides/README.md` lists what is illustrative. **Live on the heart page** (section Conduction system). Its facts are checked: sodium rushes in first (OpenStax A&P 2e, 19.2), and connective tissue insulates the bundle of His (PMC6221866). The turn of the cells through the wall, +60° to −60°, is a picture and not a stated number: one study measured +66° to −41° |
 
 Measure Spin on a real phone for the last five of the live organs. They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all five, and the check compares the copies.
 
 ## Queue
 
-The rides chosen by the owner are done. Nothing is queued before the items below.
+The owner chose the next two rides, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
+
+### 1. Ride through the gut
+
+The rider is a bite of bread's starch, which becomes glucose on the way. The body view's own bite journey (`BITES`, `carb`, in `index.html`) has the stops, their times and their texts, and `organs/gut.html` has the parts and the meal model.
+
+1. **An engine without a heart in it.** Three files that every ride uses still belong to the heart. `rides/heart/stage.js` draws Outside and the map from the conduction model and `Recording`. `rooms.js` places everything through the heart's `Anatomy`. `clamp`, `lerp` and `smooth` come from its `simulation.js`, and `mulb` is repeated in every page. In `lab/rides/`, move the general part of each into `engine/`, and let a ride supply its own outside view, map, pose and recorded state. Done when the heart's rides pass, with the same pictures and no slower, and a test page with one tube runs on the engine alone, with nothing from `heart/`.
+2. **The way, whole.** One ride from the swallow to the blood: oesophagus with its closing wave, lower sphincter, stomach, pylorus, duodenum, small intestine, a villus, the wall of one of its cells and the capillary behind it. The doors are the lower sphincter and the pylorus. The ampulla of Vater is passed in the duodenum and not entered. Use the rooms, scale steps and `joinScenes` as the oxygen ride does. Outside is the lab's gut model (`lab/gut/`), copied into `lab/rides/gut/`, and the map comes from it.
+3. **What moves means something.** The squeeze of each stretch, the opening of the pylorus and the emptying follow a recorded stretch of `lab/gut/simulation.js`, which copies the page's models. Hours pass in minutes, so the card gives the real time and how much faster the ride runs, scene by scene. A gauge shows how much of the starch is still starch.
+4. **Words.** The page's and the journey's own texts at the four levels, copied word for word, as the heart's rides do. New claims are listed as `Fact:` lines.
+5. **Check.** Its entry in `lab/rides/check.mjs`: the way, holes, flashes, controls, texts, budgets, phone and Reduce motion, with a check that valves, squeeze and emptying are the simulation's. Then owner review.
+
+A twin with diabetic gastroparesis, where the stomach lets the bite wait, is a good second ride if the first is liked. The owner decides after review.
+
+### 2. Ride through the kidney
+
+The rider is a water molecule. Start when the gut's ride is ready for owner review. The body view's drop journey (`URINES`, `water`, from the stop `afferent`) has the stops, times and texts, and `organs/kidneys.html` has the parts and the model (`Kid`).
+
+1. **The way, whole.** Renal artery and afferent arteriole, glomerulus, through the filtration barrier into Bowman's space, proximal tubule, down and up the loop of Henle, distal tubule past the macula densa, collecting duct, pelvis and ureter. Outside is the whole kidney of `lab/kidneys/`, and the nephron of its close-up where the ride is inside one.
+2. **The choice at the end.** With the body short of water, ADH puts aquaporins into the collecting duct and most of the water goes back to the blood. With plenty of water it goes on to the ureter. Show one rider for each: the ride in urine, and a twin that returns through the vasa recta, chosen as the current ride chooses its twin.
+3. **What moves means something.** Flow, the share of the filtrate that is left and the osmolality around the tubule are the page's `Kid` at that place, on the card and as a gauge. The colour of the surroundings follows the osmolality, as on the page. The ascending limb lets no water through, so the rider can't leave there.
+4. **Words and check**, as for the gut. The check compares the shares and the osmolality with the page's model. Then owner review.
 
 ### After these
 
@@ -164,6 +208,14 @@ Open one development queue at a time under rule 5. Use the same sequence of setu
 Once the owner has chosen an organ, pick one observable process from its page and define its state mapping and comparison cases before opening its queue.
 
 ## Promotion (owner only)
+
+**A ride** goes to the main site like this, in a normal session on `dev`:
+1. Run `node lab/copy-rides.mjs`, then `node lab/rides/check.mjs --timing`, and check the ride's `Fact:` lines (`FACTUAL_CHECK.md`).
+2. Commit, then run `node lab/copy-rides.mjs --promote`. It puts the lab's version in `rides/` and removes `lab/rides/`, so the next run starts from a fresh copy. Look at the diff: it takes everything in the copy, also changes to the engine.
+3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`.
+4. Run `node tests/run-all.mjs`, and `node rides/check.mjs --timing` by itself.
+
+**A model** goes into its organ's page as follows.
 
 In a normal session, on `dev`:
 1. **Preserve the live deep dive.** Before editing, record the page-wide controls and which panels open by default in Simple and Full on desktop and phone. Integrate the figure in the page’s own code. Leave the shared engine unchanged.

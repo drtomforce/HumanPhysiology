@@ -3754,6 +3754,9 @@ return {
    - Paths come from the page's JSON block #guide-paths, which
      node organs/sync-engine.mjs writes from organs/guide-paths.json, with a
      map of page ids to files (pages).
+   - A path can cross pages: a step with a page of its own moves the tour there,
+     and the steps after it stay on that page. A step's scenario is set as it
+     opens if it isn't on, so Back, Skip and Continue find the page as it should be.
    - A step goes on when the reader does what it asks (do.type), not on Next.
    - ?guide=<path>&step=<n> starts or resumes a path on load (cross-page steps);
      ?view=full or ?view=simple picks the view.
@@ -3811,7 +3814,8 @@ return {
   };
   /* a page's readout by its data-ro key, as it stands now: the value and its unit, without the ▲/▼ against the healthy one */
   const readout = k => {
-    const n = document.querySelector(`[data-ro="${CSS.escape(k)}"]`); if (!n) return "…";
+    let n = document.querySelector(`[data-ro="${CSS.escape(k)}"]`); if (!n) return "…";
+    n = n.querySelector(".v") || n;   /* the brain page marks the whole card, with the value in .v */
     return [...n.childNodes].filter(c => c.nodeType === 3 || c.nodeName === "SMALL").map(c => c.textContent.trim()).filter(Boolean).join(" ") || "…";
   };
   const fill = s => esc(s).replace(/\{@([\w-]+)\}/g, (m, id) => { const n = document.getElementById(id); return n ? `<b>${esc(n.textContent.trim())}</b>` : "…"; })
@@ -3851,6 +3855,13 @@ return {
   addEventListener("keydown", e => { if (e.key === "Escape"){ if (!panel.hidden) closePanel(); else if (!menu.hidden) closeMenu(); } });
 
   function pathById(id){ return DATA.paths.find(p => p.id === id); }
+  /* the page step i of a path is on: the last page named up to there, else the path's own */
+  function pageAt(p, i){ for (let k = Math.min(i, p.steps.length - 1); k >= 0; k--) if (p.steps[k].page) return p.steps[k].page; return p.page; }
+  /* open the page step i is on, with the step's scenario set, and go on there */
+  function goTo(p, i){
+    const sc = p.steps[i].scenario;
+    location.href = href(pageFile(pageAt(p, i)) + `?level=${level()}${sc ? `&scenario=${sc}` : ""}&guide=${p.id}&step=${i}`);
+  }
   function renderPanel(){
     const cur = going();
     const paths = DATA.paths.map(p => {
@@ -3919,8 +3930,9 @@ return {
 
   function start(id, i = 0){
     const p = pathById(id); if (!p) return;
-    if (p.page !== PAGE){ location.href = href(pageFile(p.page) + `?level=${level()}&guide=${id}&step=${i}`); return; }
-    st.path = id; st.step = Math.max(0, Math.min(i, p.steps.length - 1)); st.seen = true; st.toured = true; st.at = Date.now(); save();
+    i = Math.max(0, Math.min(i, p.steps.length - 1));
+    if (pageAt(p, i) !== PAGE){ goTo(p, i); return; }
+    st.path = id; st.step = i; st.seen = true; st.toured = true; st.at = Date.now(); save();
     const hero = $(".gx-hero"); if (hero) hero.hidden = true;   /* the phones' Start the tour has done its job */
     cur = p; show(st.step);
   }
@@ -3940,10 +3952,12 @@ return {
   function show(i){
     curIdx = i; st.step = i; st.at = Date.now(); save(); doneFlag = false; lastHTML = "";
     mini = opened = info = false;
+    if (pageAt(cur, i) !== PAGE){ const p = cur; cur = null; ring.hidden = coach.hidden = true; goTo(p, i); return; }
     const s = cur.steps[i];
     html.classList.add("gx-touring");
     if (s.open) setOpen(s.open, true);
     if (s.live) makeLive(s.live);
+    if (s.scenario) setScenario(s.scenario);
     if (s.do.type === "more"){ s.do._from = $$(s.do.sel).length; s.do._was = [s.do.sel, s.do.also].filter(Boolean).map(q => new Set($$(q))); }
     if (s.scroll === "top") scrollTo({ top: 0, behavior: "smooth" });
     else if (s.scroll){ const n = $(s.scroll); if (n){ if (PHONE()) toTop(n); else n.scrollIntoView({ behavior: "smooth", block: "start" }); } }
@@ -3956,6 +3970,8 @@ return {
     if (!sw || sw.classList.contains("live")) return;
     const b = sw.querySelector(".sw-name"); b && b.click();
   }
+  /* set the page's ready-made case, unless it is on already */
+  function setScenario(id){ const b = $(`[data-alt-scen="${CSS.escape(id)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); }
   function findTarget(sel){ for (const n of $$(sel)){ const r = n.getBoundingClientRect(); if (r.width || r.height) return n; } return null; }
 
   /* ---------- phones: what the sheet must leave free ---------- */
@@ -4108,11 +4124,12 @@ return {
     else if (s.doneOn && e.target.closest && e.target.closest(s.doneOn) && curIdx === cur.steps.length - 1){ st.done[cur.id] = Date.now(); st.path = null; save(); }
   }, true);
   function armNav(s){
-    /* the link the step asks for carries the next path along */
+    /* the link the step asks for carries the next path along (do.to), or this one's next step */
     const h = e => {
       const a = e.target.closest && e.target.closest(s.do.sel); if (!a || !cur || cur.steps[curIdx] !== s) return;
-      st.done[cur.id] = Date.now(); st.path = s.do.to; st.step = 0; st.at = Date.now() + 1; save();
-      carry(a, { guide: s.do.to, step: 0 });
+      if (s.do.to){ st.done[cur.id] = Date.now(); st.path = s.do.to; st.step = 0; } else st.step = curIdx + 1;
+      st.at = Date.now() + 1; save();
+      carry(a, { guide: st.path, step: st.step });
     };
     document.addEventListener("click", h, true);
   }
@@ -4338,17 +4355,22 @@ return {
   }
 
   /* ---------- start ---------- */
+  /* the address the page was opened with: an organ page that starts from a scenario has rewritten its own by now,
+     without guide and step */
+  function opened0(){
+    try { return new URL(performance.getEntriesByType("navigation")[0].name).searchParams; } catch(e){ return new URLSearchParams(location.search); }
+  }
   function init(){
     if (PAGE === "body"){ calm(); rideAlone(); }
     levelPicker();
-    const u = new URLSearchParams(location.search), g = u.get("guide");
+    const u = new URLSearchParams(location.search), o = opened0(), g = o.get("guide");
     if (g && pathById(g)){
-      const i = parseInt(u.get("step"), 10) || 0;
+      const i = parseInt(o.get("step"), 10) || 0;
       u.delete("guide"); u.delete("step");
       history.replaceState(history.state, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash);
       setTimeout(() => start(g, i), 400);
     }
-    else if (going() && going().page === PAGE) setTimeout(() => start(st.path, st.step), 400);
+    else if (going() && pageAt(going(), st.step) === PAGE) setTimeout(() => start(st.path, st.step), 400);
     else if (PAGE === "body" && !st.seen) welcome();
   }
   if (document.readyState === "complete") init(); else addEventListener("load", init);

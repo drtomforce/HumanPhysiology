@@ -298,6 +298,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Haemoglobin P50 and 2,3-BPG at altitude | P50 ~27 mmHg at sea level | 2,3-BPG and the standard P50 rise within a day (+4 mmHg at 4,559 m); in the body alkalosis offsets much or all of it there, and takes P50 down to ~19 mmHg on the summit of Everest; the lungs page's model gives 29.4 after a week at 4,000 m and 20.4 on the summit | lungs, altitude | `lenfant1968`, `mairbaurl1990`, `winslow1984` (abstracts looked up 2026-12-24); `west11` ch. 6, 9 |
 | Gait loading | running: ~168 steps/min (a stride 1.4 times a second), peak vertical ground-reaction force ~2.5 × body weight (2–3), foot on the ground ~38% of the stride; walking ~110 steps/min, ~1.2 × body weight | peak leg-bone strain ~30 µε in bed, ~450 an ordinary day on your feet, ~700 walking, ~1,000 running (the bones page’s `STRAIN`); disuse remodelling below ~100 µε (`frost2003`, from memory); Achilles tendon ~6–8 × body weight in running | body, bones, muscles | `cavanagh1980`; `burr1996`; `komi2000`, `ker1987` (Achilles) |
 | Skeletal muscle blood flow and O₂ use | ~1 L/min (~20% of CO), ~60 mL O₂/min, a–v O₂ ~60 mL/L; ~0.8 L/min and ~45 mL/min asleep | ~11 L/min and ~1.7 L O₂/min in the run (a–v O₂ ~150 mL/L, ~70% of CO) | muscles | `guyton14` ch. 21, 85; `rowell1993` |
+| Neuromuscular safety factor | end-plate potential ~3–5 × threshold (the model: 3.5 ± 20% between junctions) | ~1.4 in the model's myasthenia gravis; a decrement over 10% at 2–5 Hz is abnormal | muscles (`fn:safety`) | `wood2001` (abstract looked up 2026-12-25); `juel2007` (full text looked up 2026-12-25) |
 | Muscle glycogen | ~420 g (~15 g/kg × 28 kg of muscle; the body text says 400–500 g); ~25% more when endurance-trained, ~60% more after carbohydrate loading | the 1-h run at ~67% VO₂max uses ~a third of the leg muscles’ glycogen; at marathon pace it runs out after ~2.5 h without carbohydrate; afterwards it refills slowly until carbohydrate is eaten (~1–2 mmol/kg/h), then fast (~5, at most ~8 mmol/kg/h): after the 1-h run ~85% is back by morning and all of it within ~24 h | body, muscles | `guyton14` ch. 85; `ivy1988`; `jentjens2003` |
 | Blood calcium, PTH, vitamin D | total Ca ~2.4 mmol/L (2.2–2.6), ionised ~1.2 (about half); PTH ~3.4 pmol/L (~1.6–6.9) from Brown's curve 0.8 + 24.2 ÷ (1 + (Ca²⁺ ÷ 1.09)²²); calcitriol ~100 pmol/L; phosphate ~1.1 mmol/L; urine Ca ~5 mmol/day (~200 mg), ~35% of ~900 mg/day absorbed; ~7.5 mmol/day in and out of bone; protein-bound 1.0 mmol/L at albumin 40 g/L and ~10% more per 0.1 rise in pH, complexed 0.2 | UK adjusted calcium = total + 0.02 × (40 − albumin); SACN's reference intake is 10 µg/day of vitamin D **throughout the year**, with the autumn-and-winter supplement the public advice drawn from it; deficiency below 25 nmol/L 25(OH)D (a risk marker, not a diagnosis), EFSA and many European guidelines aim for ≥50 | homeostasis (`const:CA`), body, bones | `boron3` ch. 52; `guyton14` ch. 80; `openstax-ap2e` 17.5, 6.7 (looked up 2026-12-21: PTH's three actions, the parathyroid calcium receptor, bone as the store, hypo- and hypercalcaemia); `sacn2016` (looked up 2026-12-21: the year-round RNI and the 25 nmol/L threshold); `fraga2026`, `kometas2025` (abstracts looked up 2026-12-21: PTH inappropriate for the calcium; the tumour as the source of PTHrP) |
 | Bone turnover | ~10% of the skeleton a year (cortical ~3–5%, trabecular ~25%); a remodelling unit resorbs for ~3 weeks and refills over ~3 months; CTX peaks in the early morning (~05:00) and falls ~50% after meals; a day's fast cuts the rhythm to about a quarter (`qvist2002`, `bjarnason2002`, abstracts looked up 2026-12-23) | breastfeeding for six months: spine density −5–10%, regained after weaning (`kovacs2025`, looked up 2026-12-23); menopause: about 1.5–2% a year for 5–7 years, starting 2–3 years before the last period, slower at the hip than the spine (`recker2000`, abstract looked up 2026-12-23; the lifespan model uses 2% a year for six years from the last period); bed rest and space ~1–1.5% a month at the hip (`lang2004`, abstract looked up 2026-12-23: 1.4–1.5% in space; the bones model uses ~1.1%); ~42 billion osteocytes with ~3.7 trillion processes making ~23 trillion connections (`buenzli2015`, abstract looked up 2026-12-23) | body, bones | `guyton14` ch. 80; `openstax-ap2e` 6.4 (looked up 2026-12-23: 5–10% of the skeleton remodelled a year) |
@@ -370,11 +371,11 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 6 ✅ | Stomach & gut | 1,507 | 2026-12-25 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
-| 8b ✅ | Muscles | 989 | 2026-11-21 | #25, #63 |
+| 8b ✅ | Muscles | 1,112 | 2026-12-25 | #25, #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
-| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-25 | #178 |
-| 8e ✅ | Skin | 1,259 | 2026-11-29 | |
-| 8f ✅ | Eyes | 997 | 2026-11-27 | #48 |
+| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-25 | #48, #159, #178 |
+| 8e ✅ | Skin | 1,281 | 2026-12-25 | #159 |
+| 8f ✅ | Eyes | 1,031 | 2026-12-25 | #48 |
 | 8g ✅ | Ears | 1,038 | 2026-11-27 | |
 | 8h ✅ | Throat | 1,003 | 2026-11-28 | |
 | 8i ✅ | Endocrine glands | 1,233 | 2026-11-30 | #60 |
@@ -398,9 +399,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,784 re-checked, 52 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-25 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,334 verified, 481 failed, 595 partial | 2026-12-25 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,061 citations removed | 2026-12-25 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,794 re-checked, 52 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-25 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,344 verified, 481 failed, 601 partial | 2026-12-25 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,067 citations removed | 2026-12-25 |
 
 ## First steps
 

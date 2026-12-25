@@ -112,7 +112,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 - ≤ 4 ms per frame at full quality on a desktop, and ≤ 12 ms with the CPU slowed 4× (to stand in for a phone).
 - ≤ ~5,000 faces at full quality, with a lower quality tier that the page picks on small or slow screens.
 - No new arrays or objects in the per-frame loop beyond what the baseline makes, and nothing drawn while the canvas is off screen.
-- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the ride view (`ride.js` and `ride-controls.js`, ≤ ~30 KB) or the phone view (`ride-phone.js`, ≤ ~10 KB). The ride of the electric current may use 66 KB, for its last scenes with the S and T waves.
+- ≤ ~60 KB of unminified JavaScript per organ model or ride, not counting `r3d.js` or the ride view (`ride.js` and `ride-controls.js`, ≤ ~30 KB) or the full view (`ride-full.js`, ≤ ~10 KB). The ride of the electric current may use 66 KB, for its last scenes with the S and T waves.
 
 ## Checks for each queue item
 
@@ -168,17 +168,19 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-The phone view comes first, then the two rides the owner chose, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
+The full view comes first, then the two rides the owner chose, in this order: the gut, then the kidney. The gut comes first because it moves the parts that every organ needs into the engine. Each item starts with a current copy (see The rides).
 
-### 1. The phone view
+### 1. The full view
 
-The owner wants more of the animation and its explanation to show on a phone. It is built in `lab/rides/` for the red cell (`engine/ride-phone.js`, see `lab/rides/README.md`) and **awaits the owner's review on a real phone**: is the text readable over the picture, is the pace right, does it run smoothly, and are the tap, drag and swipe easy to tell apart?
+The owner wants more of the animation and its explanation to show, on a phone first and on a computer too. It is built in `lab/rides/` for the red cell (`engine/ride-full.js`, see `lab/rides/README.md`) and **awaits the owner's review**, also on a real phone: is the text readable over the picture, is the pace right, does it run smoothly, and are the tap, drag and swipe easy to tell apart?
 
 After the review:
-1. Give the oxygen ride and the current ride with its twin the phone view. The oxygen ride has close-ups with their own pictures. The current's ECG becomes a slim strip just above the sheet, `whole-heart.js` must draw in the free part of the picture, and rides with `slowAt` must give the paced slowdown too.
-2. At promotion, the ride's dialog in `organs/heart.html` hides its own header while the phone view is on, because the ride brings its own close button and introduction. `tests/heart-ride-check.mjs` then checks a phone in both directions, at all four levels.
+1. Give the oxygen ride and the current ride with its twin the full view. The oxygen ride has close-ups with their own pictures. The current's ECG becomes a slim strip above the sheet or the timeline, `whole-heart.js` must draw in the free part of the picture, and rides with `slowAt` must give the paced slowdown too. Then remove the old layout from `ride-controls.js`, `ride.css` and `ride-host.js`.
+2. At promotion, the ride's dialog in `organs/heart.html` fills the window and hides its own header, because the ride brings its own close button and introduction. `tests/heart-ride-check.mjs` then checks a computer and a phone in both directions, at all four levels.
 
-Every later ride has the phone view from the start.
+3. Close the thin cracks in the right heart's walls (right ventricle at 0.74–0.87 s, looking ahead or down; conus at 1.06 s, looking right). They are in the live ride too, and are filled with the tissue's own shadow colour, so they do not stand out. `check.mjs` measures them with the page's old picture, 726 by 560 (at most 0.38% of it, limit 0.4%); in the full view they reach 0.52% on an upright phone and 0.44% on a computer.
+
+Every later ride has the full view from the start.
 
 ### 2. Ride through the gut
 

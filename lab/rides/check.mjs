@@ -24,7 +24,7 @@ const read = path => readFile(join(here, path), "utf8"), site = path => readFile
 
 const RIDES = [
   { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
-  { name: "red-cell", phone: true, folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
+  { name: "red-cell", full: true, folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
   { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
@@ -40,7 +40,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 30000, `Too large: ${own}, ${view}`); if (spec.phone) assert((await size(["engine/ride-phone.js"])) <= 10000, "The phone view is too large");
+  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 30000, `Too large: ${own}, ${view}`); if (spec.full) assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -90,7 +90,11 @@ async function checkRide(browser, base, dir, timed, spec) {
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
-  const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } }); const film = await page.evaluate(([part, parts]) => {
+  const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } });
+  // the limits below are for the page's picture, 726 by 560 with nothing over it, so the full view is given that camera here
+  if (spec.full) await page.addStyleTag({ content: "#inside { width: 726px !important; height: 560px !important; }" });
+  const film = await page.evaluate(([part, parts, full]) => {
+    if (full) { inside.node.dataset.fill = 560; inside.node.__fit(); for (const s of ride.scenes) if (s.view.canvas) s.view.canvas.covered = [0, 0]; if (inside.node.clientWidth !== 726 || Math.abs(inside.node.width / inside.node.height - 726 / 560) > .01) throw Error("Not the page's picture"); }
     const W = 100, H = 78, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }), changes = [], out = { change: 0, flash: 0, turn: 0, roll: 0, holes: 0, where: {} };
     const shot = t => { Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); x.drawImage(inside.node, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
     const n = Math.round((trip.end - trip.start) * 30 * 60), angle = (a, b) => Math.acos(Math.min(1, a.reduce((s, v, k) => s + v * b[k], 0))) * 180 / Math.PI * 60;
@@ -125,7 +129,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     // forwards or backwards, the same moment gives the same picture
     const a = shot(.5).slice(); for (const t of [1.1, .9, .7]) shot(t); const b = shot(.5); out.same = a.every((v, k) => v === b[k]);
     return out;
-  }, [part, parts]);
+  }, [part, parts, !!spec.full]);
   console.log(spec.name, JSON.stringify(film));
   assert(film.same); assert(film.flash < 6 && film.change < 14, "A flash"); assert(film.turn < 40, "A sudden turn"); assert(film.roll < 12, "Roll"); assert(film.holes < 1, "A hole"); await page.close(); };
   await Promise.all([checkWay(), checkFilm(0, 3), checkFilm(1, 3), checkFilm(2, 3)]);
@@ -135,15 +139,15 @@ async function checkRide(browser, base, dir, timed, spec) {
   await page.evaluate(() => ride.go(0)); await page.click("[data-do=next]"); assert.match((await now()).card, new RegExp(`^2 of ${count} · `));
   await page.click("[data-do=previous]"); assert.equal((await now()).stop, 0);
   // moving on hides the words below the title, going back leaves them, and the button does both
-  const intro = page.locator("h1 + p"), button = page.locator("[data-do=intro]"); assert(await intro.isHidden()); assert.equal(await button.textContent(), "Show");
-  await button.click(); assert(await intro.isVisible()); assert.equal(await button.textContent(), "Hide");
+  const picture = spec.full ? page : page.locator("main"), intro = page.locator(spec.full ? ".ride-about" : "h1 + p"), button = page.locator(spec.full ? ".ride-extra button:last-child" : "[data-do=intro]"); assert(await intro.isHidden()); if (!spec.full) assert.equal(await button.textContent(), "Show");
+  await button.click(); assert(await intro.isVisible()); if (!spec.full) assert.equal(await button.textContent(), "Hide");
   const slider = page.locator(".ride-line input"); await slider.focus(); await slider.press("End"); assert.equal((await now()).stop, count - 1);
   await slider.press("Home"); for (let i = 0; i < 3; i++) await slider.press("ArrowRight"); assert((await now()).t > .003);
   await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.locator("#inside").press("Home"); assert.equal((await now()).yaw, 0);
-  const from = (await now()).t; await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - from - 1/30) < .002, "Plays at 1/30: " + played.t);
+  if (spec.full) await page.click(".ride-extra button"); /* without Time to read */ const from = (await now()).t; await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - from - 1/30) < .002, "Plays at 1/30: " + played.t);
   await page.evaluate(() => { for (let i = 0; i < 400; i++) ride.frame(.5); }); assert(!(await now()).playing);
-  for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await page.locator("main").screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }
-  await page.click("[data-mode=outside]"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await page.locator("main").screenshot({ path: join(dir, spec.name + "-outside.png") });
+  for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await picture.screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }
+  await page.click(spec.full ? ".ride-switch" : "[data-mode=outside]"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await picture.screenshot({ path: join(dir, spec.name + "-outside.png") });
   assert(await page.evaluate(() => inside.node.hidden && !outside.node.hidden));
   await page.close();
 
@@ -183,28 +187,33 @@ async function checkRide(browser, base, dir, timed, spec) {
   const fading = await phone.evaluate(() => { ride.go(4); return +getComputedStyle(document.querySelector(".ride-fade")).opacity; }); assert(fading > .5, "No fade");
   await phone.waitForTimeout(800); await phone.screenshot({ path: join(dir, spec.name + "-phone-dark.png"), fullPage: true });
   await phone.close();
-  if (spec.phone) await checkPhone(open);
+  if (spec.full) await checkFull(open);
   // and once with the page's own clock
   const running = await open({ viewport: { width: 1000, height: 1200 } }, ""); await running.click("[data-do=play]"); await running.waitForTimeout(700); assert(await running.evaluate(() => ride.playing && ride.t > trip.start + .005)); await running.close();
   assert.deepEqual(errors, []);
 }
 
-// The phone view: the picture fills the screen, the sheet over it never moves the buttons or hides the traveller, touch works, and every stop can be read.
-async function checkPhone(open) {
-  await Promise.all([[390, 844], [360, 640], [844, 390]].map(async ([width, height]) => {
-    const page = await open({ viewport: { width, height }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), at = `${width} × ${height}: `; await page.waitForTimeout(400);
+// The full view: the picture fills the window, the sheet over it never moves the buttons or hides the traveller, touch works, and every stop can be read.
+async function checkFull(open) {
+  await Promise.all([[390, 844], [360, 640], [844, 390], [1280, 800], [1000, 1200]].map(async ([width, height]) => {
+    const wide = width >= 900, page = await open({ viewport: { width, height }, hasTouch: true, isMobile: !wide, deviceScaleFactor: 2 }), at = `${width} × ${height}: `; await page.waitForTimeout(400);
     const look = () => page.evaluate(() => { const box = q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }; return { t: ride.t, playing: ride.playing, mode: ride.mode, sheet: document.documentElement.dataset.sheet, yaw: inside.look.yaw, picture: box("#inside"), box: box(".ride-sheet"), next: box("[data-do=next]"), text: !!document.querySelector(".ride-text").offsetHeight }; });
     const stops = await page.evaluate(() => trip.stops.map((s, i) => { ride.go(i); const text = document.querySelector(".ride-text"), card = text.parentElement, sheet = document.querySelector(".ride-sheet").getBoundingClientRect(), v = ride.scenes[trip.sceneAt(ride.t)].view, d = v.traveller.p.map((x, k) => x - v.eye.p[k]), dot = a => d.reduce((s, x, k) => s + x * a[k], 0), [right, bottom] = v.canvas.covered, F = Math.max(innerWidth - right, innerHeight - bottom) * .6;
-      return { id: s.id, next: document.querySelector("[data-do=next]").getBoundingClientRect().top, whole: card.scrollHeight <= card.clientHeight + 1 && text.getBoundingClientRect().bottom <= document.querySelector(".ride-line").getBoundingClientRect().top + 1, x: (innerWidth - right) / 2 + dot(v.eye.r) / dot(v.eye.f) * F, y: (innerHeight - bottom) / 2 - dot(v.eye.u) / dot(v.eye.f) * F, free: innerWidth > innerHeight ? [sheet.left, innerHeight] : [innerWidth, sheet.top] }; }));
+      return { id: s.id, next: document.querySelector("[data-do=next]").getBoundingClientRect().top, whole: innerWidth >= 900 ? document.querySelector(".ride-sheet").scrollHeight <= innerHeight : card.scrollHeight <= card.clientHeight + 1 && text.getBoundingClientRect().bottom <= document.querySelector(".ride-line").getBoundingClientRect().top + 1, x: (innerWidth - right) / 2 + dot(v.eye.r) / dot(v.eye.f) * F, y: (innerHeight - bottom) / 2 - dot(v.eye.u) / dot(v.eye.f) * F, free: innerWidth > innerHeight || innerWidth >= 900 ? [sheet.left, document.querySelector(".ride-bar").getBoundingClientRect().bottom] : [innerWidth, sheet.top] }; }));
     for (const s of stops) { assert(Math.abs(s.next - stops[0].next) < 1, at + "the buttons move at " + s.id); assert(s.whole, at + "text cut off at " + s.id); assert(s.x > 0 && s.x < s.free[0] && s.y > 50 && s.y < s.free[1], at + "the traveller is hidden at " + s.id); }
     let now = await look(); assert.deepEqual(now.picture, [0, 0, width, height]); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    for (const q of ["[data-do=previous]", "[data-do=play]", "[data-do=next]", ".ride-more", ".ride-close", ".ride-switch"]) assert(await page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return Math.min(r.width, r.height) >= 44 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest(q); }, q), at + q);
+    for (const q of ["[data-do=previous]", "[data-do=play]", "[data-do=next]", ...(wide ? [] : [".ride-more"]), ".ride-close", ".ride-switch"]) assert(await page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return Math.min(r.width, r.height) >= 44 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).closest(q); }, q), at + q);
     // a tap plays and pauses, a drag looks around, a swipe folds and opens the sheet
-    const X = width > height ? 150 : 120, Y = 200; await page.touchscreen.tap(X, Y); assert((await look()).playing, at + "a tap plays"); await page.touchscreen.tap(X, Y); assert(!(await look()).playing, at + "a tap pauses");
+    const X = width > height ? 150 : 120, Y = 200 + 100 * wide; await page.touchscreen.tap(X, Y); assert((await look()).playing, at + "a tap plays"); await page.touchscreen.tap(X, Y); assert(!(await look()).playing, at + "a tap pauses");
     const pull = async (x, y, X, Y) => { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move((x + X) / 2, (y + Y) / 2); await page.mouse.move(X, Y); await page.mouse.up(); await page.waitForTimeout(80); return look(); };
     now = await pull(X, Y, X + 80, Y); assert(now.yaw < -10 && !now.playing, at + "a drag looks around");
+    if (wide) { // everything is in the column, which a button hides and brings back
+      assert(await page.evaluate(() => [".ride-time", ".ride-stops", "[data-speeds]", ".ride-extra"].every(q => document.querySelector(q).offsetHeight)), at + "the column has it all");
+      await page.click(".ride-grip"); const hid = await look(); assert(!hid.text && hid.sheet === "folded" && Math.abs(hid.next[1] - now.next[1]) < 2, at + "hides"); await page.click(".ride-grip"); assert((await look()).text, at + "shows"); await page.locator(".ride-stops button").nth(1).click(); assert.equal(await page.evaluate(() => ride.stop), 1);
+    } else {
     const { box } = now, gx = box[0] + box[2] / 2, folded = await pull(gx, box[1] + 12, gx, box[1] + 80); assert(folded.sheet === "folded" && !folded.text && folded.box[3] < box[3], at + "folds"); assert(Math.abs(folded.next[1] - now.next[1]) < 2, at + "the buttons stay when it folds");
     now = await pull(gx, folded.box[1] + 12, gx, folded.box[1] - 60); assert.equal(now.sheet, "normal"); await page.tap(".ride-more"); assert.equal((await look()).sheet, "open"); await page.locator(".ride-stops button").nth(1).tap(); now = await look(); assert(now.sheet === "normal" && await page.evaluate(() => ride.stop) === 1, at + "a stop from the list");
+    }
     await page.tap(".ride-switch"); assert.equal((await look()).mode, "outside"); await page.tap(".ride-switch"); assert.equal((await look()).mode, "ride");
     // Reading time: every stop lasts as long as its text needs, and the clock's slowdown is the real one
     const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const t = ride.t, k = ride.stop, n = +document.querySelector(".ride-time").textContent.match(/slowed (\d+)/)[1]; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing) said.push([F / (ride.t - t) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
@@ -213,9 +222,9 @@ async function checkPhone(open) {
     const dots = await page.evaluate(() => { const w = inside.node.width; ride.go(0); ride.toggle(); for (let i = 0; i < 200; i++) ride.frame(.04); ride.toggle(); return [w, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] === width, at + "dots " + dots);
     await page.tap(".ride-close"); await page.waitForURL(/organs\/heart/); await page.close();
   }));
-  // a window made wide again is the usual page
-  const page = await open({ viewport: { width: 1000, height: 1200 } }), shape = () => page.evaluate(() => ["#inside", ".ride-bar", ".ride-card", ".ride-stops"].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); })), wide = await shape();
-  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300); assert(await page.evaluate(() => document.documentElement.classList.contains("ride-full"))); await page.setViewportSize({ width: 1000, height: 1200 }); await page.waitForTimeout(300); assert.deepEqual(await shape(), wide); await page.close();
+  // a window that changes shape and back is the same again
+  const page = await open({ viewport: { width: 1280, height: 800 } }), shape = () => page.evaluate(() => [document.documentElement.dataset.shape, ...["#inside", ".ride-bar", ".ride-sheet", ".ride-stops"].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); })]); await page.waitForTimeout(300); const wide = await shape(); assert.equal(wide[0], "wide");
+  for (const [width, height, is] of [[390, 844, "upright"], [844, 390, "side"], [768, 1024, "upright"], [1280, 800, "wide"]]) { await page.setViewportSize({ width, height }); await page.waitForTimeout(300); assert.equal((await shape())[0], is); } assert.deepEqual(await shape(), wide); await page.close();
 }
 // The red cell: its saturation and colour are the body page's, its pressures the simulated heart's, its waits real.
 async function checkCell(page) {

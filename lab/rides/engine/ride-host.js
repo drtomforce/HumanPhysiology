@@ -16,7 +16,7 @@ const RideHost = (() => {
   addEventListener("keydown", e => { if (e.key === "Escape") tell({ ride: "close" }); });
   addEventListener("message", e => {
     if (e.source !== parent || !Number.isFinite(e.data?.more)) return;
-    for (const id of ["inside", "outside"]){ const n = document.getElementById(id); n.dataset.more = e.data.more; if (!n.hidden && !n.dataset.fill /* the phone view has all the room */) n.__fit?.(); }
+    for (const id of ["inside", "outside"]){ const n = document.getElementById(id); n.dataset.more = e.data.more; if (!n.hidden && !n.dataset.fill /* the full view has all the room */) n.__fit?.(); }
   });
   return {
     still: !!ask.still,

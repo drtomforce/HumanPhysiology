@@ -1,4 +1,9 @@
 /* The full view (ride-full.js): the picture fills the window, with the words and controls over it */
+/* --veil: how solid the overlays are. Lower shows more of the picture; the halo keeps the words readable */
+.ride-full{ --veil:45%; }
+@media (prefers-color-scheme:dark){ .ride-full{ --veil:62%; } }
+.ride-full :is(.ride-sheet, .ride-badge, .ride-switch, .ride-close){ --muted:var(--ink); text-shadow:0 0 3px var(--surface), 0 0 6px var(--surface); }
+.ride-full button[aria-pressed=true], .ride-full button[aria-current]{ text-shadow:none; }
 .ride-full, .ride-full body{ height:100%; margin:0; padding:0; overflow:hidden; overscroll-behavior:none; }
 .ride-full body{ max-width:none; }
 .ride-full body > :not(main){ display:none; }
@@ -11,7 +16,7 @@
 
 /* the words and controls */
 .ride-full .ride-sheet{ position:absolute; left:0; right:0; bottom:0; margin:0; display:flex; flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:0; max-height:78%; box-sizing:border-box;
-  padding:0 max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border-radius:18px 18px 0 0; background:color-mix(in srgb, var(--surface) 84%, transparent); touch-action:none; }
+  padding:0 max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border-radius:18px 18px 0 0; background:color-mix(in srgb, var(--surface) var(--veil), transparent); touch-action:none; }
 .ride-full .ride-grip{ flex:none; align-self:center; width:88px; height:24px; min-height:24px; padding:0; border:0; background:none; font-size:0; }
 .ride-full .ride-grip::before{ content:""; display:block; width:38px; height:4px; margin:auto; border-radius:2px; background:var(--muted); }
 .ride-full .ride-card{ flex:none; min-height:0; padding:0; border-radius:0; background:none; margin:0; }
@@ -31,14 +36,14 @@
 .ride-full .ride-bar button{ min-height:44px; min-width:52px; }
 .ride-full .ride-bar button[data-do=play]{ flex:1; }
 .ride-full .ride-bar .ride-line{ order:-1; }
-.ride-full button{ background:color-mix(in srgb, var(--surface) 70%, transparent); }
+.ride-full button{ background:color-mix(in srgb, var(--surface) 30%, transparent); }
 .ride-full button[aria-pressed=true], .ride-full .ride-stops button[aria-current=step]{ background:var(--ink); }
 
 /* what only the open sheet has */
 .ride-full:not([data-sheet=open]) :is(.ride-time, .ride-show, [data-speeds], .ride-extra, .ride-stops){ display:none; }
 .ride-full[data-sheet=folded] .ride-card > :not(.ride-where, .ride-gauge){ display:none; }
 .ride-full[data-sheet=folded] .ride-card.ride-start > .ride-where{ display:block; }
-.ride-full[data-sheet=open] .ride-sheet{ overflow-y:auto; touch-action:pan-y; background:color-mix(in srgb, var(--surface) 95%, transparent); }
+.ride-full[data-sheet=open] .ride-sheet{ overflow-y:auto; touch-action:pan-y; background:color-mix(in srgb, var(--surface) calc(var(--veil) + 12%), transparent); }
 .ride-full[data-sheet=open] .ride-grip{ position:sticky; top:0; z-index:1; touch-action:none; }
 .ride-full[data-sheet=open] .ride-bar{ position:sticky; bottom:calc(-1 * max(12px, env(safe-area-inset-bottom))); margin:0 -16px; padding:4px 16px max(12px, env(safe-area-inset-bottom)); background:var(--surface); }
 .ride-full .ride-sheet > :is(.fig-tools, .ride-stops){ flex:none; margin:.7rem 0 0; }
@@ -46,14 +51,14 @@
 
 /* over the picture */
 .ride-full :is(.ride-close, .ride-switch){ position:absolute; top:max(12px, env(safe-area-inset-top)); width:44px; height:44px; min-height:44px; padding:0; border-radius:50%; display:grid; place-items:center; color:var(--ink); }
-.ride-full .ride-close{ left:max(12px, env(safe-area-inset-left)); background:color-mix(in srgb, var(--surface) 84%, transparent); border:0; }
+.ride-full .ride-close{ left:max(12px, env(safe-area-inset-left)); background:color-mix(in srgb, var(--surface) var(--veil), transparent); border:0; }
 .ride-full:not([data-view=outside]) .ride-switch{ font-size:0; }
 .ride-full .ride-switch{ right:max(12px, env(safe-area-inset-right)); width:76px; height:76px; border:1.5px solid var(--surface); background:none; }
 .ride-full .ride-switch:hover{ background:none; }
 .ride-full[data-view=outside] .ride-switch{ height:44px; border-radius:22px; border-color:var(--line-strong); background:var(--surface); }
-.ride-full .ride-stage .ride-map{ width:104px; height:104px; right:calc(max(12px, env(safe-area-inset-right)) - 14px); top:calc(max(12px, env(safe-area-inset-top)) - 18px); clip-path:circle(37px at 52px 56px); background:color-mix(in srgb, var(--surface) 55%, transparent); }
+.ride-full .ride-stage .ride-map{ width:104px; height:104px; right:calc(max(12px, env(safe-area-inset-right)) - 14px); top:calc(max(12px, env(safe-area-inset-top)) - 18px); clip-path:circle(37px at 52px 56px); background:color-mix(in srgb, var(--surface) 35%, transparent); }
 .ride-full[data-view=outside] .ride-stage .ride-map{ display:none; }
-.ride-full .ride-badge{ position:absolute; left:64px; right:96px; top:max(12px, env(safe-area-inset-top)); margin:0; padding:5px 10px; border-radius:12px; font-size:.75rem; line-height:1.35; text-align:center; white-space:pre-line; font-variant-numeric:tabular-nums; background:color-mix(in srgb, var(--surface) 78%, transparent); pointer-events:none; }
+.ride-full .ride-badge{ position:absolute; left:64px; right:96px; top:max(12px, env(safe-area-inset-top)); margin:0; padding:5px 10px; border-radius:12px; font-size:.75rem; line-height:1.35; text-align:center; white-space:pre-line; font-variant-numeric:tabular-nums; background:color-mix(in srgb, var(--surface) var(--veil), transparent); pointer-events:none; }
 
 /* a phone on its side: the sheet is a column at the right */
 .ride-full[data-shape=side] .ride-sheet{ left:auto; top:0; width:min(320px, 42%); max-height:none; border-radius:18px 0 0 18px; }
@@ -80,7 +85,7 @@
 .ride-full[data-shape=wide] .ride-stops button{ min-height:34px; }
 .ride-full[data-shape=wide] .ride-gauge{ position:static; height:4px; margin:0 0 .8rem; }
 .ride-full[data-shape=wide] .ride-gauge div{ height:4px; }
-.ride-full[data-shape=wide] .ride-bar{ position:fixed; left:16px; right:calc(var(--free) + 16px); bottom:14px; flex-wrap:nowrap; gap:0 10px; padding:6px 16px 6px 8px; border-radius:30px; background:color-mix(in srgb, var(--surface) 84%, transparent); }
+.ride-full[data-shape=wide] .ride-bar{ position:fixed; left:16px; right:calc(var(--free) + 16px); bottom:14px; flex-wrap:nowrap; gap:0 10px; padding:6px 16px 6px 8px; border-radius:30px; background:color-mix(in srgb, var(--surface) var(--veil), transparent); }
 .ride-full[data-shape=wide] .ride-line{ order:9; flex:1; padding:0 0 6px; }
 .ride-full[data-shape=wide] .ride-bar button[data-do=play]{ flex:none; min-width:104px; }
 .ride-full[data-shape=wide][data-sheet=folded] .ride-sheet{ top:auto; right:16px; bottom:90px; width:auto; max-width:380px; padding:10px 16px 12px; border-radius:16px; }

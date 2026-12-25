@@ -6007,7 +6007,7 @@ renderRhythm();
 /* =========================================================================
    RIDE ALONG: the 3D rides, in a frame that is loaded only when the reader opens it: a red blood cell from
    the anatomy figure, an oxygen molecule from the coronary arteries, the electric current from the conduction figure.
-   Each ride has its own page (lab/rides/red-cell.html, oxygen.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (lab/shared/ride-host.js says how they talk).
+   Each ride has its own page (rides/heart/red-cell.html, oxygen.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (rides/engine/ride-host.js says how they talk).
    ========================================================================= */
 (() => {
   const CELL = ["svc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk", "pulmonaryVeins", "la", "mitral", "lv", "aorticValve", "aorta"];
@@ -6073,7 +6073,7 @@ renderRhythm();
     $("h2", dlg).textContent = r.title(); $("p", dlg).textContent = r.intro(O.changed()); $("p", dlg).hidden = false;
     frame = document.createElement("iframe"); frame.title = r.title();
     frame.name = JSON.stringify({ ride: 1, texts: r.words(), start, show: r.show, room: r.room, still: document.documentElement.classList.contains("rm") });
-    frame.src = `../lab/rides/${r.file()}.html`;
+    frame.src = `../rides/heart/${r.file()}.html`;
     dlg.append(frame); was = O.state().paused; dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
   }
   function render(){

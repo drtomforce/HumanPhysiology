@@ -1,38 +1,51 @@
+#!/usr/bin/env node
+/* Headless check of the 3D rides themselves (Playwright + Chromium):
+     node rides/check.mjs                 every ride
+     node rides/check.mjs oxygen          only the named rides
+     node rides/check.mjs --timing        the frame-time limits too. Run nothing else beside it
+   It checks the way (never through a wall or a shut valve), holes, flashes and sudden turns, the controls, that texts
+   and numbers are the site's, the size limits, a phone, dark colours and Reduce motion. Screenshots go to the folder
+   in SHOTS, or to a new one, which it names.
+   It checks the rides it lies beside: a copy in lab/rides/ checks the copy (see 3D_DEVELOPMENT.md).
+   tests/rides-check.mjs runs it with the site's other checks, without the timing. */
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, mkdtempSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, extname, join, normalize, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const read = path => readFile(new URL(path, import.meta.url), "utf8");
+const here = dirname(fileURLToPath(import.meta.url));
+let root = here; while (!existsSync(join(root, "static/version.css"))) root = dirname(root);
+/* a file of the rides, and a page of the site */
+const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
-  { name: "rides", file: "index.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
-  { name: "red-cell", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
+  { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
+  { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
-  { name: "oxygen", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
+  { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
-  { name: "current", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "scenes.js", "molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
+  { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
-  { name: "current-block", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "scenes.js", "fibres.js", "whole-heart.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
+  { name: "current-block", folder: "heart", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "../engine/scenes.js", "fibres.js", "whole-heart.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"],["sWave"],["tWave"]] }
 ];
 
-export async function checkRides(browser, base, dir, timed = true, only = null) {
-  // one after the other: the timing needs the machine to itself
-  for (const ride of RIDES.filter(r => !only || r.name === only)) await checkRide(browser, base, dir, timed, ride);
-}
-
 async function checkRide(browser, base, dir, timed, spec) {
-  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await read("../../organs/heart.html") + await read("../../static/body-text.js");
-  for (const [, string] of (await Promise.all(texts.map(f => read("../rides/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
+  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js");
+  for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
-  const size = async files => (await Promise.all(files.map(f => read("../" + f)))).join("").length;
-  const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => "rides/" + f)), view = await size(["shared/ride.js", "shared/ride-controls.js"]);
+  const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
+  const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
   assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 30000, `Too large: ${own}, ${view}`);
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
     page.on("pageerror", e => errors.push(e.stack)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-    await page.goto(base + "/rides/" + spec.file + query); return page;
+    await page.goto(`${base}/${spec.folder}/${spec.file}${query}`); return page;
   };
   const page = await open({ viewport: { width: 1000, height: 1200 } });
 
@@ -177,7 +190,7 @@ async function checkRide(browser, base, dir, timed, spec) {
 
 // The red cell: its saturation and colour are the body page's, its pressures the simulated heart's, its waits real.
 async function checkCell(page) {
-  const body = await read("../../index.html"), num = re => +body.match(re)[1];
+  const body = await site("index.html"), num = re => +body.match(re)[1];
   const arterial = num(/spo2:\s+\[.*?\[6\.6,([\d.]+)\],\[16\.8/), arms = num(/out\.extract = \{.*?arms: ([\d.]+)/);
   const colour = body.match(/const satCol = (sat => \{[\s\S]*?\});/)[1], RED = body.match(/RED = "(#\w+)"/)?.[1] || "#d63340", BLUE = body.match(/BLUE = "(#\w+)"/)?.[1] || "#5a68bd"; assert(body.includes(RED) && body.includes(BLUE));
   const seen = await page.evaluate(() => ({
@@ -198,7 +211,7 @@ async function checkOxygen(page) {
   // oxygen has no colour, and lets a little of what is behind it through
   const [r, g, b, alpha] = await page.evaluate(() => [...Molecules.balls.get(Molecules.CLEAR).getContext("2d").getImageData(32, 34, 1, 1).data]);
   assert(Math.max(r, g, b) - Math.min(r, g, b) < 20 && alpha > 150 && alpha < 240, "Oxygen: " + [r, g, b, alpha]);
-  const heart = await read("../../organs/heart.html"), taken = +heart.match(/myocardium extracts ~(\d+)% of delivered/)[1] / 100;
+  const heart = await site("organs/heart.html"), taken = +heart.match(/myocardium extracts ~(\d+)% of delivered/)[1] / 100;
   const seen = await page.evaluate(() => {
     const at = i => trip.parts[i], cor = trip.coronary, left = trip.scenes[3], door = left.doors.at(-1)[0]; let enter = left.start; while (left.position(enter) < door) enter += .001;
     const gaps = []; let systole = 0, all = 0;
@@ -253,3 +266,25 @@ async function checkCurrent(page, block) {
   assert(seen.volts[0] < -85 && Math.max(...seen.volts) > 15 && seen.volts[5] > 0, "Voltage " + seen.volts);
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+// The heart the rides run on is a copy of the page's: a change there must reach the rides.
+async function checkCopies() {
+  const live = await site("organs/heart.html"), text = await read("heart/simulation.js"), copy = text.slice(text.indexOf("/* copy */") + 10, text.indexOf("/* end of copy */"));
+  assert(copy.length > 5000); for (const line of copy.split("\n")) assert(live.includes(line), "simulation.js, not on the live page: " + line);
+}
+
+const args = process.argv.slice(2), timed = args.includes("--timing"), names = args.filter(a => !a.startsWith("-"));
+for (const n of names) if (!RIDES.some(r => r.name === n)) { console.error(`No ride is called ${n}. There are: ${RIDES.map(r => r.name).join(", ")}`); process.exit(2); }
+const { chromium } = createRequire(import.meta.url)("playwright"), dir = process.env.SHOTS || mkdtempSync(join(tmpdir(), "rides-")); mkdirSync(dir, { recursive: true }); console.log("Screenshots:", dir);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)); if (path === "/favicon.ico") return res.writeHead(204).end();
+  try { const body = await readFile(join(root, path)); res.writeHead(200, { "content-type": TYPES[extname(path)] || "application/octet-stream" }).end(body); } catch { res.writeHead(404).end(); }
+});
+await new Promise(done => server.listen(0, "127.0.0.1", done));
+const base = `http://127.0.0.1:${server.address().port}/${relative(root, here).replaceAll("\\", "/")}`, browser = await chromium.launch(); let fails = 0;
+const run = async (name, check) => { try { await check(); console.log("ok   ", name); } catch (error) { fails++; console.error("FAIL ", name, error); } };
+await run("the simulated heart is the page's", checkCopies);
+// one after the other: the timing needs the machine to itself
+for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));
+await browser.close(); server.close(); process.exit(fails ? 1 : 0);

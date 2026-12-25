@@ -1,5 +1,5 @@
 {
-  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). Each path runs on one page (page: body, heart, homeostasis…), and next offers another path at its end. Each step: target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), gone (it doesn't), value (the slider do.sel stands between do.from and do.to), nav (a link to the next page; the path goes on there). {@id} in a text shows that element's text, live; {ro:<key>} a readout (data-ro) with its unit, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
+  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). A path starts on its page (page: body, heart, homeostasis…); a step with a page of its own moves it to that page, and the steps after it stay there. next offers another path at its end. scenario: the page's ready-made case the step is about, set when the step opens if it isn't on. Each step: target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), gone (it doesn't), value (the slider do.sel stands between do.from and do.to), nav (a link to the next page; the path do.to starts there or, without to, this path goes on with its next step). {@id} in a text shows that element's text, live; {ro:<key>} a readout (data-ro) with its unit, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
   "paths": [
     {
       "id": "first-day",
@@ -23,7 +23,8 @@
           }
         },
         {
-          "target": "#playBtn", "phoneAbove": true,
+          "target": "#playBtn",
+          "phoneAbove": true,
           "text": {
             "ms": "Press play. The whole day goes by in 30 seconds. Watch the clock, the heart and the breathing change.",
             "hs": "Press play: a whole day runs in 30 seconds. Watch the heart rate and breathing change as the person sleeps, eats and runs.",
@@ -36,7 +37,8 @@
           }
         },
         {
-          "target": ".timeline", "phoneAbove": true,
+          "target": ".timeline",
+          "phoneAbove": true,
           "text": {
             "ms": "That's too fast to read! Press pause, then drag the slider to the evening run: the red band just after 17:00.",
             "hs": "The day flies by too fast to read. Pause it, then drag the slider to the evening run: the red band just after 17:00.",
@@ -57,7 +59,8 @@
           }
         },
         {
-          "target": "#vitals .vt", "phoneAbove": true,
+          "target": "#vitals .vt",
+          "phoneAbove": true,
           "text": {
             "ms": "Look at the heart. It is beating {@vHr} times a minute now. Running muscles need more blood, so the heart beats faster.",
             "hs": "Look at the heart rate: {@vHr} beats a minute now. Working muscles need more oxygen, so the heart beats faster and pumps more with each beat.",
@@ -280,6 +283,7 @@
       "title": "Keeping the balance",
       "blurb": "See how a sensor, a control centre and an effector hold blood glucose steady, break the loop, then predict what happens when another one fails.",
       "minutes": 6,
+      "next": "when-things-go-wrong",
       "steps": [
         {
           "target": ".gx-otp",
@@ -438,6 +442,214 @@
             "label": "Finish"
           },
           "fallback": "The other loops are further down this page."
+        }
+      ]
+    },
+    {
+      "id": "when-things-go-wrong",
+      "page": "pancreas",
+      "title": "When things go wrong",
+      "blurb": "Follow one illness, diabetic ketoacidosis, from a day without insulin through the kidneys and the lungs to the nerves.",
+      "minutes": 8,
+      "steps": [
+        {
+          "target": "h1",
+          "scroll": "top",
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "text": {
+            "ms": "This tour follows one illness through four organs. It starts here, in the pancreas, which makes insulin. Watch how one missing thing upsets the next.",
+            "hs": "This tour follows one illness through four organs: the pancreas, the kidneys, the lungs and the nerves. It starts with one missing hormone, insulin.",
+            "college": "One illness through four organs: absent insulin here in the pancreas, then the kidneys, the lungs and excitable membranes.",
+            "phd": "One illness, four organs: absolute insulin deficiency here, then its renal, ventilatory and membrane consequences."
+          }
+        },
+        {
+          "target": "#q-pancreas-t1dka",
+          "scroll": "#q-pancreas-t1dka",
+          "do": {
+            "type": "click",
+            "sel": "#q-pancreas-t1dka .q-run"
+          },
+          "text": {
+            "ms": "Meet Ellie. She has type 1 diabetes and has missed a day of insulin. Pick what you think will happen, then press Run it.",
+            "hs": "Meet Ellie, who has type 1 diabetes and has missed a day of insulin. Choose what you think happens in her blood, then press Run it.",
+            "college": "Ellie has type 1 diabetes and has missed 24 hours of insulin. Predict her glucose, ketones and pH, then press Run it.",
+            "phd": "Ellie: type 1 diabetes, 24 h without insulin. Commit to a prediction for glucose, ketones and pH, then press Run it."
+          }
+        },
+        {
+          "target": "#q-pancreas-t1dka .q-res",
+          "scroll": "#q-pancreas-t1dka .q-res",
+          "scenario": "t1dka",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Her sugar is {ro:gNow}. Without insulin her body burns fat, and the liver turns it into acids called ketones. They make her blood too acid: pH {ro:ph}, when about 7.4 is normal.",
+            "hs": "Glucose is {ro:gNow}. Without insulin she also breaks down fat, and the liver turns it into ketones ({ro:kNow}). Ketones are acids, so her pH is {ro:ph}; about 7.4 is normal.",
+            "college": "Glucose {ro:gNow}, β-hydroxybutyrate {ro:kNow}, pH {ro:ph}: unrestrained lipolysis feeds hepatic ketogenesis. Two problems now leave the pancreas: glucose and acid.",
+            "phd": "Glucose {ro:gNow}, β-hydroxybutyrate {ro:kNow}, pH {ro:ph}: disinhibited lipolysis with unopposed glucagon. Two loads leave for the other organs: an osmotic one and an acid one."
+          }
+        },
+        {
+          "target": ".op-carry a[href*='kidneys.html']",
+          "scenario": "t1dka",
+          "do": {
+            "type": "nav",
+            "sel": ".op-carry a[href*='kidneys.html']"
+          },
+          "scroll": "top",
+          "text": {
+            "ms": "All that sugar and acid travels in the blood. Next stop: the kidneys. Press the Kidneys link, and the guide comes with you.",
+            "hs": "The sugar and the acid travel in the blood to every organ. This strip links to the pages they reach. Open Kidneys, and the guide comes with you.",
+            "college": "The strip links to the pages this condition reaches. Open Kidneys; the guide continues there with the same condition set.",
+            "phd": "The strip carries the condition to the organs it reaches. Open Kidneys; the guide continues there."
+          }
+        },
+        {
+          "page": "kidneys",
+          "target": "#glucose",
+          "scroll": "#glucose",
+          "scenario": "diabetes",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Kidneys normally take all the sugar back. Now there is too much, so {ro:gE} is lost in the urine. The sugar pulls water with it. That is why she pees a lot and is very thirsty.",
+            "hs": "The kidneys normally take back all the filtered glucose. Now there is more than they can carry: {ro:gE} is lost in the urine. It holds water back in the tubule, so she passes a lot of urine and dries out.",
+            "college": "The filtered load exceeds the tubular maximum, so {ro:gE} of glucose is excreted. It holds water in the tubule: an osmotic diuresis that also takes Na⁺ and K⁺, and she becomes volume-depleted.",
+            "phd": "Filtered load above Tm: {ro:gE} of glucose excreted. The osmotic diuresis takes Na⁺, K⁺ and water, and the volume depletion then lowers GFR and glucose excretion, which worsens the hyperglycaemia."
+          }
+        },
+        {
+          "target": "#davenport",
+          "scroll": "#davenport",
+          "scenario": "diabetes",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "The blood has a store of bicarbonate that soaks up acid. The ketones have used up more than half of hers. The kidneys can make more, but that takes days.",
+            "hs": "Bicarbonate in the blood soaks up the acid. Hers is down to {ro:hco3}; about 24 is normal. The kidneys can make new bicarbonate, but that takes days. Something faster has to help.",
+            "college": "Ketoacids have titrated HCO₃⁻ down to {ro:hco3}, with an anion gap of {ro:ag}. Renal NH₄⁺ excretion regenerates HCO₃⁻, but takes days to reach full strength.",
+            "phd": "HCO₃⁻ {ro:hco3}, anion gap {ro:ag}: ketoanions replace HCO₃⁻. Ammoniagenesis takes days to reach its maximum, and ketoanions lost in the urine are lost potential HCO₃⁻."
+          }
+        },
+        {
+          "target": ".op-carry a[href*='lungs.html']",
+          "scroll": "top",
+          "scenario": "diabetes",
+          "do": {
+            "type": "nav",
+            "sel": ".op-carry a[href*='lungs.html']"
+          },
+          "text": {
+            "ms": "Something faster can help: breathing. Press the Lungs link.",
+            "hs": "The fast help is breathing. Open Lungs in the strip.",
+            "college": "The fast compensation is ventilatory. Open Lungs in the strip.",
+            "phd": "Ventilatory compensation acts within minutes to hours. Open Lungs in the strip."
+          }
+        },
+        {
+          "page": "lungs",
+          "target": "#controlFig",
+          "scroll": "#controlFig",
+          "scenario": "dka",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Acid in the blood tells the brain to breathe more. Ellie breathes deeply, {ro:ve2} of air. Each breath blows off carbon dioxide, which makes the blood less acid.",
+            "hs": "Sensors in the arteries notice the acid, and the brainstem makes her breathe deeply: {ro:ve2} of air. CO₂ forms acid in the blood, so blowing it off helps: it falls to {ro:paco2b}.",
+            "college": "Peripheral chemoreceptors sense the low pH and drive deep Kussmaul breathing: {ro:ve2}. PaCO₂ falls to {ro:paco2b}, close to the 1.5 × HCO₃⁻ + 8 expected.",
+            "phd": "Peripheral chemoreceptor drive gives Kussmaul breathing at {ro:ve2} and a PaCO₂ of {ro:paco2b}, within Winters' range (1.5 × HCO₃⁻ + 8 ± 2, in mmHg)."
+          }
+        },
+        {
+          "target": "#ctlRO",
+          "scenario": "dka",
+          "do": {
+            "type": "next",
+            "label": "On to the nerves"
+          },
+          "text": {
+            "ms": "It helps, but not enough: her pH is still {ro:ph3}. She isn't short of oxygen. She is breathing against the acid. The last stop is the nerves, on the brain's page.",
+            "hs": "It helps, but it can't finish the job: pH is still {ro:ph3}, because the ketones keep coming. She isn't short of oxygen; she is breathing against the acid. Last stop: her nerves.",
+            "college": "Compensation is partial: pH stays at {ro:ph3} while ketogenesis continues. Oxygenation is normal; the drive is H⁺. Last stop: what K⁺ does to excitable cells.",
+            "phd": "Compensation is partial, pH {ro:ph3}, and it can't correct the cause. Last stop: K⁺ and the excitable membrane."
+          }
+        },
+        {
+          "page": "brain",
+          "target": "#apSliders .sl:has(#apKo)",
+          "do": {
+            "type": "value",
+            "sel": "#apKo",
+            "from": 5.5,
+            "to": 7
+          },
+          "text": {
+            "ms": "Potassium normally sits inside cells. Without insulin it leaks out into the blood, even while her body loses it in the urine. Drag potassium up to 6.",
+            "hs": "Insulin helps to keep potassium inside cells. Without it, potassium moves out into the blood, even though she is losing it in her urine. Drag this slider up to 6, a high level.",
+            "college": "Without insulin, and with high glucose and ketoacidosis, K⁺ leaves the cells: plasma K⁺ is normal or high although the body's stores are depleted. Drag extracellular K⁺ up to 6.",
+            "phd": "Insulin lack is probably the main cause: K⁺ stays out of cells, and plasma K⁺ hides a total-body deficit. Drag extracellular K⁺ up to 6."
+          }
+        },
+        {
+          "target": "#apSliders .sl:has(#apKo)",
+          "do": {
+            "type": "value",
+            "sel": "#apKo",
+            "from": 2,
+            "to": 3
+          },
+          "text": {
+            "ms": "Too much potassium makes nerves, muscles and the heart unsteady. Now give insulin: it pushes potassium back into the cells, and the blood level drops fast. Drag it down to 3.",
+            "hs": "The balance point for K⁺ is now {ro:ek}, closer to firing; the heart is most at risk. Now she gets insulin, which drives potassium back into cells. Drag the slider down to 3.",
+            "college": "E_K is now {ro:ek}: the membrane is depolarised, and the heart is most at risk. Insulin restarts Na⁺/K⁺-ATPase uptake and plasma K⁺ falls. Drag it down to 3.",
+            "phd": "E_K is now {ro:ek}, depolarising the membrane; the myocardium is most vulnerable. Insulin stimulates Na⁺/K⁺-ATPase and K⁺ moves back into cells. Drag it down to 3."
+          }
+        },
+        {
+          "target": "#apRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Now there is too little potassium in the blood: muscles go weak and the heart can beat out of rhythm. So doctors give potassium along with the insulin, and measure it often.",
+            "hs": "Now it is too low: the balance point is {ro:ek}, further from firing. Muscles weaken and the heart can lose its rhythm. So potassium is measured often and given alongside the insulin.",
+            "college": "E_K is now {ro:ek}: hyperpolarised, with weakness and a risk of arrhythmia. So K⁺ is measured often and replaced as insulin runs, once it is no longer high.",
+            "phd": "E_K is now {ro:ek}: hyperpolarised, with weakness and a risk of arrhythmia. Hypokalaemia is a known hazard of treatment, so K⁺ is replaced as insulin runs, once it is no longer high."
+          },
+          "notice": {
+            "ms": "This model is a squid's nerve cell. It shows the idea, not Ellie's own numbers.",
+            "hs": "The model is a squid's nerve fibre: it shows the direction, not her own numbers.",
+            "college": "A Hodgkin–Huxley squid axon: read the direction, not the absolute values.",
+            "phd": "A Hodgkin–Huxley squid axon: read the direction, not the absolute values; cardiac effects aren't modelled here."
+          }
+        },
+        {
+          "target": ".op-back",
+          "scroll": "top",
+          "doneOn": ".op-back",
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          },
+          "text": {
+            "ms": "One missing hormone upset four organs. Doctors treat the cause with insulin, and give back the water and potassium she lost. The kidneys, lungs and nerves can then recover.",
+            "hs": "One missing hormone, four organs. Fluids replace the water, insulin stops the ketones, and potassium keeps the heart safe. The pH loop on the homeostasis page shows the same illness being treated.",
+            "college": "One missing hormone, four organs. Treatment follows the chain: fluids, insulin to stop ketogenesis, and K⁺. The pH loop on the homeostasis page runs that treatment hour by hour.",
+            "phd": "One deficiency, four organs. Treatment follows the chain: volume, fixed-rate insulin to stop ketogenesis, and K⁺. The pH loop on the homeostasis page runs it, with the anion gap closing before HCO₃⁻ recovers."
+          }
         }
       ]
     }

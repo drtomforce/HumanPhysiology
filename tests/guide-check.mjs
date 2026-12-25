@@ -4,11 +4,14 @@
    It checks that:
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, the
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
-       the homeostasis page) can be followed to the end by doing what each step asks, every step's target
+       the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
+       brain) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
+     - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
+       Continue the tour from another page, and each step finds its scenario on;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -127,6 +130,21 @@ const DO = {
     9: async p => { await p.locator("#q-homeo-stand .q-choices button").first().click(); await wait(200); await p.click("#q-homeo-stand .q-run"); },
     10: p => p.click("[data-gx-next]"),
     11: p => p.click("[data-gx-next]")
+  },
+  "when-things-go-wrong": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await p.locator("#q-pancreas-t1dka .q-choices button").first().click(); await wait(200); await p.click("#q-pancreas-t1dka .q-run"); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => Promise.all([p.waitForURL(/organs\/kidneys\.html/), p.click(".op-carry a[href*='kidneys.html']")]),
+    5: p => p.click("[data-gx-next]"),
+    6: p => p.click("[data-gx-next]"),
+    7: p => Promise.all([p.waitForURL(/organs\/lungs\.html/), p.click(".op-carry a[href*='lungs.html']")]),
+    8: p => p.click("[data-gx-next]"),
+    9: p => Promise.all([p.waitForURL(/organs\/brain\.html/), p.click("[data-gx-next]")]),
+    10: p => slide(p, "#apKo", 6),
+    11: p => slide(p, "#apKo", 3),
+    12: p => p.click("[data-gx-next]"),
+    13: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -201,6 +219,31 @@ for (const units of ["si", "us"]){
   await wait(1000);
   const fast = await ro("gFast"), t6 = await text();
   ok(fast.endsWith(unit) && t6.includes(fast) && !/[▲▼]/.test(t6), `${units}: the next step shows fasting glucose with the loop broken (${fast})`);
+  await ctx.close();
+}
+
+console.log("When things go wrong: a tour across pages");
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("hp.guide")) localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); });
+  const page = await ctx.newPage();
+  const at = async (file, n, scen) => await until(page, () => (async () => page.url().includes(file) && await stepOf(page) === n
+    && (!scen || await page.evaluate(s => !!document.querySelector(`[data-alt-scen="${s}"][aria-pressed="true"]`), scen)))().catch(() => false), 10000);
+  await page.goto(site + "organs/pancreas.html?level=hs&guide=when-things-go-wrong&step=2");
+  ok(await at("pancreas.html", 3, "t1dka"), "opened at a step about a scenario, the page sets it");
+  await page.click("[data-gx-next]"); await at("pancreas.html", 4);
+  await page.click("[data-gx-skip]");
+  ok(await at("kidneys.html", 5, "diabetes"), "skipping a link step opens the next page, with its scenario");
+  await page.click("[data-alt-reset]"); await page.click("[data-gx-next]");
+  ok(await at("kidneys.html", 6, "diabetes"), "a step sets its scenario again after Reset all");
+  await page.reload();
+  ok(await at("kidneys.html", 6, "diabetes"), "a reload keeps the step");
+  await page.click("[data-gx-back]"); await at("kidneys.html", 5); await page.click("[data-gx-back]");
+  ok(await at("pancreas.html", 4, "t1dka"), "Back returns to the page before, with its scenario");
+  await page.goto(site + "organs/skin.html"); await wait(1200);
+  ok(!await visible(page, ".gx-coach"), "a page that isn't on the tour doesn't show it");
+  await page.click(".gx-btn"); await page.click(".gx-cont [data-gx-start]");
+  ok(await at("pancreas.html", 4, "t1dka"), "Continue the tour opens the page the step is on");
   await ctx.close();
 }
 

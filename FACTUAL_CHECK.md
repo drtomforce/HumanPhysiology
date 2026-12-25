@@ -282,7 +282,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Body water, osmolality and ADH | total body water ~42 L (ICF 28, ECF 14, plasma ~3.5 = a quarter of the ECF); plasma osmolality ~287 mOsm/kg, sodium 135–145 mmol/L; solute load ~800 mOsm/day (~300 as sodium salts); ADH rises ~0.5 pg/mL per mOsm/kg above a threshold near 284, osmotic thirst a few mOsm/kg higher (~290); urine 60–1,200 mOsm/kg, so maximal water excretion ~13 L/day and obligatory urine ~0.7 L/day; aquaporin-2 trafficking lag ~20 min, aldosterone lag ~90 min | habitual intake 2.6 L/day; desmopressin 2 µg IM concentrates the urine by >50% in central and <10% in nephrogenic diabetes insipidus; a deprivation test is stopped at 3–5% of body weight lost | homeostasis (`const:WB`), body, kidneys | `guyton14` ch. 29, 30; `boron3` ch. 38, 40; `openstax-ap2e` 26.2 (looked up 2026-12-20: osmoreceptors, posterior-pituitary ADH, aquaporins, aldosterone); `fenske2018` (abstract looked up 2026-12-20: the deprivation test was right in 76.6%, copeptin after hypertonic saline in 96.5%) |
 | Fasting and after-meal blood glucose | 4.7–5.1 mmol/L | peaks ~6.9–7.2 mmol/L, 30–60 min after a meal | body, pancreas, liver | `ada2026` |
 | Liver glycogen | ~50–110 g (0.45–0.95 of ~110 g); ~5 g/h overnight | ~20 g used in the ~1 h run (HGO ~5 mg/kg/min) | body, liver | `rothman1991`; `wasserman2009` |
-| Fasting: fuels by the day | gluconeogenesis ~50% of glucose output after 14 h, ~2/3 by 22 h, >90% after 42 h; ketones 2–3 mmol/L on day 3, 4–5 on day 7, 7–8 after weeks; urinary nitrogen ~12 g/day early, 4–5 after weeks | ketones supply ~a quarter of the brain's energy after 3.5 days and about two-thirds after 5–6 weeks (the fasting page's model gives 42% on day 3: #165); kidneys ~20% of glucose output overnight, ~half after 5–6 weeks; children under six make ~7 mg/kg/min of glucose (adults ~2.3) and after 30 h average ~2.9 mmol/L glucose, 3.7 ketones | fasting (`const:FM`, `fn:run`), liver, kidneys, pancreas, brain | `landau1996`, `rothman1991`, `hasselbalch1994`, `owen1969`, `bier1977`, `haymond1982` (abstracts looked up 2026-12-23); `cahill2006`, `owen1967` |
+| Fasting: fuels by the day | gluconeogenesis ~50% of glucose output after 14 h, ~2/3 by 22 h, 82% at 22–36 h, >90% after 42 h, so liver glycogen is almost gone by the middle of the second day; ketones 2–3 mmol/L on day 3, 4–5 on day 7, 7–8 after weeks; urinary nitrogen ~12 g/day early, 4–5 after weeks | ketones supply ~a quarter of the brain's energy after 3.5 days and about two-thirds after 5–6 weeks (the fasting page's model gives 42% on day 3: #165); kidneys ~20% of glucose output overnight, ~half after 5–6 weeks; children under six make ~7 mg/kg/min of glucose (adults ~2.3) and after 30 h average ~2.9 mmol/L glucose, 3.7 ketones | fasting (`const:FM`, `fn:run`), liver, kidneys, pancreas, brain | `landau1996`, `rothman1991`, `hasselbalch1994`, `owen1969`, `bier1977`, `haymond1982` (abstracts looked up 2026-12-23); `cahill2006`, `owen1967` |
 | Insulin and glucagon timing | insulin peaks with or just after glucose: ~12 min after it at each meal in the model (`PHYSIO.insulin`; its code comment says ~20–30 min) | insulin falls and glucagon rises in the run | body, pancreas, liver | `boron3` ch. 51 |
 | Sleep architecture | ~5 cycles of ~90 min in 7.5 h | N1 ~4%, N2 ~49%, N3 ~20%, REM ~26%; first REM after ~80 min | body, brain | `aasm3`; `carskadon2017` |
 | Gastric emptying, transit times | Water t½ ~10–20 min; solids lag, then ~2–4 kcal/min; fatty meals 3–4 h in the stomach | Small intestine 3–5 h; colon ~20–40 h; whole gut ~10–70 h | body, gut | `guyton14` ch. 64; `lewis1997` |
@@ -292,7 +292,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Lymphocyte recirculation | ~1–2 circuits a day; ~30 min in the blood each circuit; ~12–24 h inside a lymph node (T cells shorter than B cells), a few hours in the spleen; only a few per cent of the recirculating pool is in the blood | fingolimod (S1PR1 functional antagonism) traps naive and central-memory cells in the nodes and cuts blood lymphocytes to ~25–30% of baseline, reversible over 1–2 months | spleen (`const:TN`, `const:KN`, `const:E_OUT`, `fn:recircAt`, `fn:lcAt`) | `janeway10`; `vonandrian2003`; `cyster2012`; `pappu2007` |
 | Germinal centre | forms ~4–7 days after a protein antigen, peaks in the second week; founded by tens to a few hundred B cells; dark-zone cell cycle ~6–12 h; hypermutation ~10⁻³ per bp per division; naive B-cell Kd ~1 µM | mean affinity ~10–100-fold better in a primary response (model: ~15× by day 14, ~50× by day 21); memory B cells early, plasma cells later and of higher affinity; lower antigen doses select higher affinity; no germinal centres without CD40L, giant ones without AID | spleen (`const:P_MUT`, `const:DIV`, `const:G_DAYS`, `const:SEED_W`, `const:EF_TOT`, `const:SW_GC`, `fn:gcRun`; checked 2026-12-07) | `victora2022`; `janeway10`; `gitlin2014`; `weisel2016`; `eisen1964`; `revy2000` (abstracts of `gitlin2014`, `weisel2016`, `revy2000` looked up 2026-12-07); `turner2021` (abstract looked up 2026-12-07: human germinal centres for at least 12 weeks after mRNA vaccination) |
 | Immune response timing | neutrophils at a wound within hours; dendritic cells in the draining node in ~1–2 days; primary IgM ~day 5–7, IgG peak ~2 weeks; contraction of the clone by 90–95% | secondary response within 1–3 days, 10–100× more antibody, mostly IgG; flu incubation 1–4 days (~2), shedding 5–7 days in adults | body (infection ride) | `janeway10`; `amanna2007`; `krammer2018`, `carrat2008` (flu) |
-| Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM | body, brain | `guyton14` ch. 62; `cipolla2009` |
+| Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM; over-breathing to a PaCO₂ of 22 mmHg takes it to ~410 mL/min (−41%) in the brain page's model | body, brain | `guyton14` ch. 62; `cipolla2009`; `hoiland2019` (abstract looked up 2026-12-25: PaCO₂ the most potent regulator) |
 | Blood gases at altitude | 2,400 m (cabin): PIO₂ ~110, PaO₂ ~55–60 mmHg; 4,000 m: PaO₂ ~45, PaCO₂ ~32 | Everest summit, acclimatised: PB ~253, PaO₂ ~25–30, PaCO₂ ~7–13 mmHg, SaO₂ ~70%, pH ~7.5–7.7 | lungs, altitude (4300 m in the model: PaO₂ ~41, PaCO₂ ~33, SaO₂ ~80% on day 1; ICAO atmosphere, #156) | `west11` ch. 9; `west1983`; `grocott2009` |
 | Coronary dominance | ~85% right, ~8% left, ~7% co-dominant (the shares differ between populations) | the artery to the AV node comes from the right coronary in ~90% (96% of branches in one dissection series, 73% of hearts in another) | heart | `wu2024` (full text looked up 2026-12-24); `kawashima2018` (abstract looked up 2026-12-24) |
 | Haemoglobin P50 and 2,3-BPG at altitude | P50 ~27 mmHg at sea level | 2,3-BPG and the standard P50 rise within a day (+4 mmHg at 4,559 m); in the body alkalosis offsets much or all of it there, and takes P50 down to ~19 mmHg on the summit of Everest; the lungs page's model gives 29.4 after a week at 4,000 m and 20.4 on the summit | lungs, altitude | `lenfant1968`, `mairbaurl1990`, `winslow1984` (abstracts looked up 2026-12-24); `west11` ch. 6, 9 |
@@ -366,13 +366,13 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 2 ✅ | Heart | 1,431 | 2026-12-24 | #55, #148, #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,269 | 2026-12-24 | #21, #52 |
-| 5 ✅ | Brain | 1050 | 2026-12-02 | |
-| 6 ✅ | Stomach & gut | 1322 | 2026-11-21 | |
-| 7 ✅ | Liver | 922 | 2026-11-21 | |
-| 8 ✅ | Pancreas | 897 | 2026-11-21 | |
+| 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
+| 6 ✅ | Stomach & gut | 1,507 | 2026-12-25 | |
+| 7 ✅ | Liver | 1,059 | 2026-12-25 | |
+| 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
 | 8b ✅ | Muscles | 989 | 2026-11-21 | #25, #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
-| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-11-22 | |
+| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-25 | #178 |
 | 8e ✅ | Skin | 1,259 | 2026-11-29 | |
 | 8f ✅ | Eyes | 997 | 2026-11-27 | #48 |
 | 8g ✅ | Ears | 1,038 | 2026-11-27 | |
@@ -389,7 +389,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
 | 8s ✅ | Pharmacology page (`explore/pharmacology.html`) | 656 | 2026-12-23 | #166, #167 |
 | 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-23 | #169, #170 |
-| 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-23 | #171, #172 |
+| 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
@@ -398,9 +398,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,774 re-checked, 51 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-24 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,324 verified, 480 failed, 587 partial | 2026-12-24 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,026 citations removed | 2026-12-24 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,784 re-checked, 52 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-25 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,334 verified, 481 failed, 595 partial | 2026-12-25 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,061 citations removed | 2026-12-25 |
 
 ## First steps
 

@@ -32,6 +32,8 @@ const RIDES = [
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
     stops: [["swallow"],["les"],["fundus"],["stomachCarb"],["antrum"],["pylorus"],["duodenumCarb"],["ampulla"],["jejunum"],["villus"],["brushBorder"],["sglt1"],["glut2"],["villusCap"]] },
+  ...["water", "water-little"].map(name => ({ name, folder: "kidneys", file: name + ".html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "water.js", "water-page.js"], doors: 2,
+    stops: ["renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct", "cd", ...(name === "water" ? ["papilla", "pelvis", "ureter"] : ["principal", "peritubular", "vasa", "renalVein"])].map(id => [id]) })),
   { name: "current-block", folder: "heart", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "../engine/scenes.js", "fibres.js", "whole-heart.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"],["sWave"],["tWave"]] }
 ];
@@ -90,6 +92,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   if (spec.name === "red-cell") await checkCell(page);
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
+  if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
@@ -332,7 +335,30 @@ async function checkStarch(page) {
   assert(s.left[4].includes(Math.round(s.page[0]) + "% of the meal still in the stomach"), s.left[4]);
 }
 
-// The heart and the gut the rides run on are copies of the pages': a change there must reach the rides.
+// The drop of water: what is left of the filtrate and how concentrated it is are the kidney page's own at every place of the nephron, and its times the body page's journey's.
+async function checkWater(page, open, little) {
+  const kidney = await open({ viewport: { width: 1000, height: 800 } }, "/../../../../organs/kidneys.html"), places = [["pct", .25], ["pct", .9], ["tdl", .4], ["atl", .1], ["atl", .9], ["tal", .2], ["tal", 1], ["dct", .5], ["cd", .1], ["cd", .5], ["cd", 1]];
+  // the page keeps its nephron to itself, so that part is taken from its text
+  const text = await site("organs/kidneys.html"), code = text.slice(text.indexOf("const NY = {"), text.indexOf("let neph = null;")) + text.slice(text.indexOf("const SEG_END"), text.indexOf("function animateNephron"));
+  const live = await kidney.evaluate(([little, places, code]) => {
+    const { Kid } = window.__kidney, { nephronState, fracOsm, NSEG } = new Function("Kid", "P", "LEVELS_N", "clamp", "lerp", code + "; return { nephronState, fracOsm, NSEG }")(Kid, () => Kid.K.p, 6, (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), (a, b, t) => a + (b - a) * t);
+    Kid.K.p.map = 90; Kid.settle(48); if (little) { Kid.K.p.drink = "none"; Kid.advance(720); } else { Kid.K.W.gut += 1000; Kid.advance(60); }
+    const N = nephronState(), D = Kid.K.D; return { V: D.V, uosm: D.uosm, adh: D.adh, tip: D.tip, places: places.map(([id, t]) => { const sg = NSEG.find(s => s.id === id), path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("d", sg.d); const y = path.getPointAtLength(path.getTotalLength() * t).y, q = fracOsm(sg, t, y, N); return [q.f, q.o, N.Iy(y)]; }) };
+  }, [little, places, code]); await kidney.close();
+  const s = await page.evaluate(places => { const S = KidneyShape.seg, many = (a, b) => Array.from({ length: 41 }, (_, i) => Math.round(1e6 * Recording.water(a + (b - a) * i / 40)) / 1e6), n = trip.parts[4], left = many(S.tdl.to, S.tal.to), salt = [S.atl.from, S.tal.to].map(i => Recording.salt(i));
+    return { V: Recording.D.V, uosm: Recording.D.uosm, adh: Recording.D.adh, tip: Recording.D.tip, places: places.map(([id, t]) => { const q = Recording.at(S[id].from + (S[id].to - S[id].from) * t); return [q.f, q.o, q.around]; }), left, salt, times: Object.fromEntries(trip.stops.map(x => [x.id, trip.clock(x.t)])), clock: Array.from({ length: 500 }, (_, i) => trip.clock(trip.end * i / 500)), end: trip.clock(trip.end), part: n.real, ends: n.trip.ends.map(e => e[1]), shares: trip.stops.map(x => { ride.to(x.t); return document.querySelector(".ride-gauge b").textContent; }) }; }, places);
+  const near = (a, b, d, what) => assert(Math.abs(a - b) <= d, `${what}: ${a}, ${b}`);
+  for (const k of ["V", "uosm", "adh", "tip"]) near(s[k], live[k], 1e-6 * live[k] + 1e-9, k); places.forEach((p, i) => { near(s.places[i][0], live.places[i][0], .006, "Share left at " + p); for (const k of [1, 2]) near(s.places[i][k], live.places[i][k], 8, "Osmolality at " + p); });
+  // the ascending limb lets salt out and no water
+  assert(new Set(s.left).size === 1 && s.salt[1] < s.salt[0] * .7, "Ascending limb " + s.salt); assert(little ? s.uosm > 900 && s.adh > 3 : s.uosm < 120 && s.adh < .1, "ADH");
+  s.clock.reduce((a, b) => { assert(b > a, "The clock goes back"); return b; });
+  const legs = (await site("index.html")).split("const kidneyLegs")[1], leg = id => +legs.match(new RegExp(`stop: ${id}[^}]*? t: ([\\d.]+)`))[1], t = s.times;
+  near(s.part + s.ends[1] - t.filtered, leg('"filtered"'), .01, "Filtered"); near(t.filtered - t.afferent, leg('"afferent"'), .01, "Afferent");
+  ["pt", "loop", '"distal"', ...(little ? [] : ["cd"])].forEach((id, i) => near(s.ends[i + 2] - s.ends[i + 1], leg(id), .01, id)); near(t.tdl - s.part, s.ends[2], .3, "Descending limb");
+  if (!little) near(s.end - t.papilla, leg('"ureter"'), .01, "Ureter");
+}
+
+// The heart, the gut and the kidney the rides run on are copies of the pages': a change there must reach the rides.
 async function checkCopies(organ) {
   const live = await site(`organs/${organ}.html`), text = await read(organ + "/simulation.js"), copy = text.slice(text.indexOf("/* copy */") + 10, text.indexOf("/* end of copy */"));
   assert(copy.length > 5000); for (const line of copy.split("\n")) assert(live.includes(line), "simulation.js, not on the live page: " + line);
@@ -359,7 +385,7 @@ await new Promise(done => server.listen(0, "127.0.0.1", done));
 const base = `http://127.0.0.1:${server.address().port}/${relative(root, here).replaceAll("\\", "/")}`, browser = await chromium.launch(); let fails = 0;
 const run = async (name, check) => { try { await check(); console.log("ok   ", name); } catch (error) { fails++; console.error("FAIL ", name, error); } };
 await run("the simulated heart is the page's", () => checkCopies("heart"));
-if (existsSync(join(here, "gut"))) await run("the simulated gut is the page's", () => checkCopies("gut"));
+for (const [folder, name] of [["gut", "gut"], ["kidneys", "kidney"]]) if (existsSync(join(here, folder))) await run(`the simulated ${name} is the page's`, () => checkCopies(folder));
 await run("the engine works without an organ", () => checkEngine(browser, base));
 // one after the other: the timing needs the machine to itself
 for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));

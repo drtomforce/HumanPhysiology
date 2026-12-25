@@ -11,7 +11,7 @@ They open from the heart page, and straight from disk. `current.html` follows th
 - `../engine/ride.js` is the camera and the drawing. An organ is a set of rooms joined by portals (valves and openings). The camera draws its own room, and the next ones only through the outline of the portal between them, so walls need no holes and rooms out of sight cost nothing.
 - `../engine/ride-controls.js` and `ride.css` hold the controls, the card and the map frame. Play, or any move forward, puts the introduction away, and *About this ride* brings it back.
 - `../engine/ride-full.js` and `ride-full.css` are the full view, the only layout: the picture fills the window and the words and controls lie over it, in a sheet at the foot (upright), a column at the right (a phone on its side), or a column with everything and the timeline along the foot of the picture (from 900 px wide and 500 px high). A ride's page links both files and calls `rideFull(ride)` at its end. It also slows a stop that passes sooner than its text can be read (200 words a minute, at the ride's speed or half of it); the clock gives the real slowdown, and *Time to read* turns this off. When frames take longer than 24 ms it draws with fewer dots.
-- `../engine/base.js` holds the small helpers, `build.js` the parts every organ builds its rooms from (`Build(place)`: tubes, funnels, meshes), and `stage.js` puts a ride on its page: view, Outside, map, controls and colours. None of them knows an organ. `../tube/tube.html`, one tube with a valve, is the smallest ride there can be, and the check runs it to prove that.
+- `../engine/base.js` holds the small helpers, `build.js` the parts every organ builds its rooms from (`Build(place)`: tubes, funnels, meshes, and `stretch`, a long tube that exists only around the eye), `still-model.js` an organ from outside that stands still, and `stage.js` puts a ride on its page: view, Outside, map, controls and colours. None of them knows an organ. `../tube/tube.html`, one tube with a valve, is the smallest ride there can be, and the check runs it to prove that.
 - `recording.js` keeps 3.4 s of the simulated heart (`simulation.js`, copied unchanged from `organs/heart.html`: change it there first). Every picture is a function of one time, so the ride scrubs both ways.
 - `rooms.js` adds atria and valve cords to the engine's parts. `left-heart.js` holds rooms, valves, path and timing. For the right heart, the path and timing are apart, in `right-heart-way.js`. The chambers come from `anatomy.js` and the see-through heart of Outside from `model.js`. Both began as copies of `lab/conduction/` and no longer follow it, and all positions are heart coordinates.
 - `../engine/capillary.js` is one capillary with its own scale (1 is about 23 µm), used for the lung and the heart muscle. `../engine/cells.js` draws the red cells, and `cells-in-heart.js` lets them travel through the heart. `../engine/scenes.js` holds `joinScenes`, which puts several scenes on one clock.
@@ -63,7 +63,7 @@ In the ride of the electric current:
 `starch.html` follows the starch in a bite of bread from the swallow to the blood of a villus, in nine scenes on one clock. No page opens it yet.
 
 - `simulation.js` is the model of `organs/gut.html`, copied unchanged between two marks. `recording.js` runs its toast meal once. The waves, the emptying of the stomach, the pylorus and the sphincter of Oddi are read from it.
-- `shape.js` holds the outlines of `lab/gut/` and turns them into ride coordinates (1 is about 9 cm). `rooms.js` builds a stretch of bowel, which exists only around the eye and moves on with it a ring at a time, and the stomach. `tract.js` has the five scenes in the tract, `villi.js` the villi (1 is about 0.4 mm) and, with other sizes, the microvilli (1 is about 0.4 µm), and `absorb.js` the membranes, the transporters and the capillary. `starch.js` joins them, with the card and the gauge.
+- `shape.js` holds the outlines of `lab/gut/` and turns them into ride coordinates (1 is about 9 cm). `rooms.js` builds the stomach; the bowel is the engine's `stretch`. `tract.js` has the five scenes in the tract, `villi.js` the villi (1 is about 0.4 mm) and, with other sizes, the microvilli (1 is about 0.4 µm), and `absorb.js` the membranes, the transporters and the capillary. `starch.js` joins them, with the card and the gauge.
 - `model.js` is the tract of Outside and the map, drawn once and turned by dragging.
 - `texts.js` is copied word for word from `organs/gut.html` and the bite's journey in `static/body-text.js`.
 
@@ -74,3 +74,22 @@ Illustrative:
 - How often waves come, and how strong they are, is the model's. That a stomach wave takes 14 s from the body to the pylorus, how far it narrows the stomach, and how wide the pylorus opens are chosen. The bite goes through at the first opening after it arrives; in life most of it is thrown back many times.
 - The lower sphincter and the pylorus are drawn as rings of six cushions. The bowel is shown wider and emptier than it is, so that there is something to see, and the hairpins of the jejunum are rounded.
 - Starch, sugars, crumbs, bile and juice are drawn far too large and far too few. Their colours are only for telling them apart. The cell is far thinner than in life, and the shapes of the transporters and of the enzyme are only suggested. Two sodium ions enter with each glucose.
+
+## The kidney's rides, in `kidneys/`
+
+`water.html` follows a water molecule out in the urine, an hour after a litre of water. `water-little.html` is its twin after 12 hours without any, where the molecule goes back into the blood from the collecting duct. A row of two links changes between them. No page opens them yet.
+
+- `simulation.js` is the model of `organs/kidneys.html` with its nephron, copied unchanged between two marks. `recording.js` settles it for the ride (the page's own steps: *drink a litre*, or *no water*) and gives, at every place of the nephron, the share of the filtrate that is left, its osmolality and that of the tissue around it.
+- `shape.js` holds the outlines of the page's kidney and nephron with the depths of `lab/kidneys/`. `vessels.js` has the arteries, the arteriole, the capillaries (1 is about 23 µm), the filter (1 is about 100 nm), the principal cell (1 is about 10 nm) and the vein; `nephron.js` the way from Bowman's space to the end of the collecting duct (1 is about 75 µm) and from the papilla down the ureter. `water.js` joins them, with the card and the gauge.
+- `model.js` is Outside and the map: the kidney cut open, and one nephron beside it, enlarged. The nephron has the colours of what is in it, as on the page.
+- `texts.js` is copied word for word from `organs/kidneys.html` and the drop's journey in `static/body-text.js`.
+
+What moves: 60 molecules of water and 40 of salt start in the tubule. Each is taken back, out through the wall, at the place where the model's share falls below its own. So in the ascending limb only salt leaves. The wall has the colour of the osmolality around it, and the gauge that of the fluid in the tubule.
+
+Illustrative:
+
+- Times: from the arteriole to the ureter they are those of the body page's drop journey. The time in the renal artery and, for the twin, in the cell, the vasa recta and the vein are estimates.
+- The model gives the osmolality of everything dissolved. The violet salt follows its share up to the loop. What leaks into the descending limb (mainly urea) is left out.
+- The straight limbs and the collecting duct have two fifths of their length. The tubule is wider and emptier than in life. The place where the twin's molecule leaves the duct is chosen.
+- Molecules are drawn far too large. The oxygen of water is blue, so that it is not taken for a red cell. The lining of the capillary is drawn as balls, though it is a cell and not one membrane. The principal cell is far too thin.
+- How far the ureter closes behind the urine, and how fast, is chosen.

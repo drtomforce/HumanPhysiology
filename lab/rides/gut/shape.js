@@ -14,19 +14,7 @@ const GutShape = (() => {
     liver: "M58 150 C58 102 120 70 200 72 C262 74 300 86 318 100 C300 110 284 126 268 150 C250 176 210 196 160 200 C110 204 58 190 58 150 Z",
     panc: "M226 300 C224 280 238 268 258 270 C300 276 350 262 396 252 C410 250 416 264 404 272 C360 294 300 298 266 308 C246 314 228 314 226 300 Z"
   };
-  /* evenly spaced points on a path of M, C, L and Z, each with its normal */
-  function sample(d, step = 2){
-    const fine = []; let at = null, home = null;
-    for (const [, kind, rest] of d.matchAll(/([MCLZ])([^MCLZ]*)/g)){
-      const n = (rest.match(/-?[\d.]+/g) || []).map(Number);
-      if (kind === "M"){ at = home = n; fine.push(at); } else if (kind === "C") for (let i = 0; i < n.length; i += 6){ const p = at, q = n.slice(i, i + 6); for (let k = 1; k <= 60; k++){ const t = k / 60, m = 1 - t; fine.push([0, 1].map(a => m * m * m * p[a] + 3 * m * m * t * q[a] + 3 * m * t * t * q[2 + a] + t * t * t * q[4 + a])); } at = q.slice(4); }
-      else { const to = kind === "Z" ? home : n; for (let k = 1; k <= 20; k++) fine.push([0, 1].map(a => lerp(at[a], to[a], k / 20))); at = to; }
-    }
-    const sum = [0]; for (let i = 1; i < fine.length; i++) sum.push(sum[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
-    const n = Math.max(2, Math.ceil(sum.at(-1) / step)), pts = []; let k = 0;
-    for (let i = 0; i <= n; i++){ const s = sum.at(-1) * i / n; while (k < sum.length - 2 && sum[k + 1] < s) k++; const t = (s - sum[k]) / (sum[k + 1] - sum[k] || 1); pts.push([0, 1].map(a => lerp(fine[k][a], fine[k + 1][a], t))); }
-    return pts.map((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [q[0], q[1], -dy / l, dx / l]; });
-  }
+  const sample = samplePath;
   const eso = sample(TR.eso).map(([x, y], i, all) => [x, FLIP - y, lerp(-46, -22, smooth(0, 1, i / (all.length - 1)))]);
   /* the small intestine: the diagram's way, thrown into coils */
   const three = [TR.duo, TR.jej, TR.ile].map(d => sample(d)), flat = three.flat(), duoEnd = three[0].length, jejEnd = duoEnd + three[1].length;

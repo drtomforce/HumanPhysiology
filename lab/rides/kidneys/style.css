@@ -1,0 +1,6 @@
+/* the kidney page's own colours */
+:root{ --cortex:#cf7a6c; --medulla:#a9493f; --calyx:#f6ecd2; --art:#d43c45; --vein:#5462b6; --tubule:#f3e8d6; }
+@media (prefers-color-scheme: dark){ :root{ --cortex:#8e4b41; --medulla:#6e2d27; --calyx:#3f3a2e; --art:#e0606a; --vein:#8090e0; --tubule:#3a332b; } }
+.ride-ways{ margin:.2rem 0 .6rem; display:flex; flex-wrap:wrap; gap:8px; }
+.ride-ways a{ padding:.35rem .8rem; border:1px solid var(--line-strong); border-radius:999px; color:var(--ink); text-decoration:none; font-size:.9rem; }
+.ride-ways a[aria-current]{ text-shadow:none; background:var(--ink); color:var(--surface); }

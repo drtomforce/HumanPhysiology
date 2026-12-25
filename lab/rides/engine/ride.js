@@ -227,7 +227,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     for (const x of sprites) if (x.room === id){ const q = seen(x); if (q) front.push(q); }
     if (traveller.room === id) front.push({ d: Math.hypot(...v3.sub(traveller.p, eye.p)), traveller: true });
     front.sort(far);
-    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) it.sprite.paint(ctx, it.at); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, base);
+    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) it.sprite.paint(ctx, it.at); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, it.m.colour ? it.m.colour(col, it.i) : base);
   }
   function drawStrand(ctx, s){
     const poly = clipNear([toEye(s.a), toEye(s.b)]); if (poly.length < 2) return;

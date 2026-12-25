@@ -242,7 +242,7 @@ console.log("When things go wrong: a tour across pages");
   ok(await at("pancreas.html", 4, "t1dka"), "Back returns to the page before, with its scenario");
   await page.goto(site + "organs/skin.html"); await wait(1200);
   ok(!await visible(page, ".gx-coach"), "a page that isn't on the tour doesn't show it");
-  await page.click(".gx-btn"); await page.click(".gx-cont [data-gx-start]");
+  await page.click(".gx-btn:not(.gx-tosimple)"); await page.click(".gx-cont [data-gx-start]");
   ok(await at("pancreas.html", 4, "t1dka"), "Continue the tour opens the page the step is on");
   await ctx.close();
 }

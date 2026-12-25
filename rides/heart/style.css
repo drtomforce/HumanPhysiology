@@ -1,12 +1,11 @@
-main{ max-width:760px; margin:auto; }
-body > p{ max-width:75ch; }
-.ride-ecg{ display:block; width:100%; height:120px; border-radius:10px; margin-top:.6rem; }
-.ride-hearts{ max-width:760px; margin:0 auto .6rem; display:flex; gap:8px; }
+.ride-hearts{ margin:.2rem 0 .6rem; display:flex; flex-wrap:wrap; gap:8px; }
 .ride-hearts a{ padding:.35rem .8rem; border:1px solid var(--line-strong); border-radius:999px; color:var(--ink); text-decoration:none; font-size:.9rem; }
-.ride-hearts a[aria-current]{ background:var(--ink); color:var(--surface); }
-/* on a phone the ECG lies over the foot of the picture, see-through, and lets a finger reach the ride */
-@media(max-width:640px){ .ride-ecg{ --paper:rgba(30,16,20,.06); --paper-line:rgba(255,255,255,.1); --trace:#fff; --muted:#fff; position:relative; margin-top:-120px; border-radius:0 0 12px 12px; pointer-events:none; filter:drop-shadow(0 0 1.5px rgba(20,8,12,.9)); } 
-  .ride-stage:has(#outside:not([hidden])) + .ride-ecg{ --paper:transparent; --paper-line:transparent; --trace:var(--ink); --muted:var(--ink); filter:drop-shadow(0 0 1.5px var(--surface)); } }
-/* framed by a page there is little height, so the ECG lies over the picture on any screen */
-.ride-hosted .ride-ecg{ --paper:rgba(30,16,20,.06); --paper-line:rgba(255,255,255,.1); --trace:#fff; --muted:#fff; position:relative; margin-top:-120px; border-radius:0 0 12px 12px; pointer-events:none; filter:drop-shadow(0 0 1.5px rgba(20,8,12,.9)); }
-.ride-hosted .ride-stage:has(#outside:not([hidden])) + .ride-ecg{ --paper:transparent; --paper-line:transparent; --trace:var(--ink); --muted:var(--ink); filter:drop-shadow(0 0 1.5px var(--surface)); }
+.ride-hearts a[aria-current]{ text-shadow:none; background:var(--ink); color:var(--surface); }
+/* the ECG lies over the foot of the picture, see-through, and lets a finger reach the ride. --mm: a millimetre of ECG paper */
+.ride-ecg{ --mm:5; --paper:rgba(30,16,20,.06); --paper-line:rgba(255,255,255,.1); --trace:#fff; --muted:#fff; position:absolute; left:0; right:0; bottom:var(--foot); width:100%; max-width:calc(110px * var(--mm)); height:calc(18px * var(--mm)); pointer-events:none; filter:drop-shadow(0 0 1.5px rgba(20,8,12,.9)); }
+[data-view=outside] .ride-ecg{ --paper:transparent; --paper-line:transparent; --trace:var(--ink); --muted:var(--ink); filter:drop-shadow(0 0 1.5px var(--surface)); }
+[data-shape=side] .ride-ecg{ width:calc(100% - min(320px, 42vw)); }
+[data-shape=wide] .ride-ecg{ --mm:6; left:16px; width:calc(100% - var(--free) - 32px); border-radius:12px; }
+/* its scenes are the darkest and the palest, so its words need more behind them */
+.ride-full:has(.ride-ecg){ --veil:53%; }
+@media (prefers-color-scheme:dark){ .ride-full:has(.ride-ecg){ --veil:70%; } }

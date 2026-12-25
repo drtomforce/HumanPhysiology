@@ -1,6 +1,8 @@
 .ride-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .ride-top .fig-tools{ margin:0; }
 .ride-stage{ position:relative; margin-top:.6rem; }
+/* as wide as the page allows, also after the window grows */
+.ride-pictures{ flex:1; min-width:0; }
 .ride-stage canvas{ border-radius:12px; margin:0 !important; }
 .ride-stage canvas[hidden]{ display:none; }
 .ride-stage .ride-fade{ position:absolute; inset:0; width:100%; pointer-events:none; opacity:0; }

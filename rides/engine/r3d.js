@@ -5,8 +5,8 @@ function makeCanvas(node){
   const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
   const fit = () => {
     const w = node.parentElement.clientWidth - (node.offsetLeft - node.parentElement.offsetLeft > 0 ? 0 : 0);
-    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9))) + (+node.dataset.more || 0); /* more: room a ride gains */
-    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = +node.dataset.fill || Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9))) + (+node.dataset.more || 0); /* more: room a ride gains. fill: the full view sets the height itself */
+    const dpr = window.__exportDpr || Math.min(+node.dataset.sharp || 2, window.devicePixelRatio || 1); /* sharp: fewer dots on a slow phone */
     node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
     c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };

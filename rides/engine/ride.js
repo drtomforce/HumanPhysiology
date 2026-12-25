@@ -256,7 +256,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
   }
   function draw(t){
     const { ctx, w, h } = cv;
-    col = colour(); drawn = 0; view = [0, w, 0, h]; F = Math.max(w, h) * .6; CX = w / 2; CY = h / 2;
+    col = colour(); drawn = 0; view = [0, w, 0, h]; const [x, y] = cv.covered || [0, 0]; F = Math.max(w - x, h - y) * .6; CX = (w - x) / 2; CY = (h - y) / 2;
     trip.pose(t); path.read(); stand(t);
     for (const portal of trip.portals){
       const g = ring(portal), e = [0, 0, 0]; place(portal.centre, g.c, 0); place(portal.towards, e, 0);

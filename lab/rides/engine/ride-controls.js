@@ -66,9 +66,9 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   function sync(){
     const k = stopAt(ride.t), stop = trip.stops[k], [name, text] = texts[stop.id];
     if (k !== ride.stop){ ride.stop = k; $(".ride-where").textContent = `${k + 1} of ${trip.stops.length} · ${name}`; $(".ride-text").textContent = text; }
-    $(".ride-time").textContent = `${trip.about?.(ride.t) ? "about " : ""}${clock(ride.t).toFixed(trip.about?.(ride.t) ? 1 : trip.digits || 2)} s since the start · slowed ${trip.slowAt ? trip.slowAt(ride.t, ride.rate()) : Math.round(slow / ride.rate())} times · ${state(ride.t)}`;
+    $(".ride-time").textContent = `${trip.timeText ? trip.timeText(ride.t, ride.rate()) : `${trip.about?.(ride.t) ? "about " : ""}${clock(ride.t).toFixed(trip.about?.(ride.t) ? 1 : trip.digits || 2)} s since the start · slowed ${trip.slowAt ? trip.slowAt(ride.t, ride.rate()) : Math.round(slow / ride.rate())} times`} · ${state(ride.t)}`;
     if (gauge){ const g = gauge(ride.t); $(".ride-gauge span").textContent = g.label; $(".ride-gauge b").textContent = g.text; $(".ride-gauge i").style.width = g.share * 100 + "%"; $(".ride-gauge i").style.background = g.colour; }
-    slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", `${name}, ${clock(ride.t).toFixed(trip.digits || 2)} seconds`);
+    slider.value = Math.round(share(ride.t) * 1000); slider.setAttribute("aria-valuetext", trip.timeText ? `${name}, ${trip.timeText(ride.t, 1)}` : `${name}, ${clock(ride.t).toFixed(trip.digits || 2)} seconds`);
     $("[data-do=play]").textContent = ride.playing ? "Pause" : ride.t >= trip.end - 1e-6 ? "Ride again" : "Play";
     $("[data-do=previous]").disabled = ride.t <= trip.start + 1e-6; $("[data-do=next]").disabled = k === trip.stops.length - 1;
     for (const b of host.querySelectorAll("[data-speed]")) b.setAttribute("aria-pressed", String(+b.dataset.speed === ride.speed));

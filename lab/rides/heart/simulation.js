@@ -5,6 +5,7 @@
 // the part of the day, the resting heart rate (beats/min) and the breathing rate.
 const input = { hr: 72, rr: 14 };
 const O = { state: () => ({ phase: "rest" }), vitals: () => input, bindParts(){} };
+const Heart = (() => {
 /* copy */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -413,3 +414,5 @@ const makeHeart = () => {
 };
 const Heart = makeHeart(), RefHeart = makeHeart();
 /* end of copy */
+return Heart;
+})();

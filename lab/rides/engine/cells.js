@@ -1,4 +1,4 @@
-/* Red blood cells: how one looks at any saturation, and how they travel through the heart and through a capillary. */
+/* Red blood cells: how one looks at any saturation, and how they travel through a capillary. */
 const Cells = (() => {
   const { v3 } = R3D;
   /* Saturation, as for the body's red cell coming back from an arm: arterial blood is 97.5% saturated at rest and the
@@ -17,20 +17,6 @@ const Cells = (() => {
     if (flat > .4){ const dent = ctx.createRadialGradient(r * .08, r * .1, 0, 0, 0, r * .58); dent.addColorStop(0, R3D.rgbs(c, .72)); dent.addColorStop(.7, R3D.rgbs(c, .82)); dent.addColorStop(1, R3D.rgbs(c, 1, 0)); ctx.globalAlpha = Math.min(1, (flat - .4) * 3); ctx.fillStyle = dent; ctx.beginPath(); ctx.arc(0, 0, r * .58, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
     if (mine){ ctx.strokeStyle = "rgba(255,246,225,.9)"; ctx.lineWidth = Math.max(1.2, r * .07); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
     ctx.restore();
-  }
-  /* neighbours drifting along in the heart. None reaches a valve before our cell does */
-  const MATES = Array.from({ length: 16 }, (_, i) => ({ ds: lerp(-.17, .07, mulb(i * 7 + 1)), a: 6.283 * mulb(i * 7 + 2), off: .035 + .045 * mulb(i * 7 + 3), spin: 4 + 6 * mulb(i * 7 + 4), size: .0095 + .002 * mulb(i * 7 + 5) }));
-  function heart(base, sat, load = null, tight = 1){
-    const trip = Object.create(base), frame = s => { const d = v3.norm(v3.sub(base.path.at(s + .05), base.path.at(s - .05))), a = v3.norm(v3.cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0])); return [a, v3.cross(d, a)]; };
-    trip.travellerSize = .017;
-    trip.drawTraveller = (ctx, q) => { paintCell(ctx, q, sat, .5 + q.t * 3, Math.cos(q.t * 5 + .4), true); if (load) load(ctx, q); };
-    trip.sprites = t => MATES.map(m => {
-      const s = clamp(base.position(t) + m.ds, .06, base.path.length - .06), [a, b] = frame(s), w = m.a + t * 2, near = Math.min(...base.doors.map(d => Math.abs(d[0] - s)));
-      /* they draw together where the way is narrow */
-      const off = m.off * tight * lerp(.7, 1, clamp(near / .3));
-      return { p: v3.add(base.path.at(s), v3.add(v3.mul(a, Math.cos(w) * off), v3.mul(b, Math.sin(w) * off))), room: base.roomAt(s), size: m.size, paint: (ctx, q) => paintCell(ctx, q, sat, m.a + t * 2, Math.cos(t * m.spin + m.a)) };
-    });
-    return trip;
   }
   /* single file through a capillary. dots: small molecules crossing the wall, { in: oxygen comes in, n, until, spread } */
   function capillary(base, satAt, { oxygenIn = true, spread = 2.6, load = null } = {}){
@@ -51,5 +37,5 @@ const Cells = (() => {
     };
     return trip;
   }
-  return { ARTERIAL, VENOUS, satCol, paintCell, heart, capillary };
+  return { ARTERIAL, VENOUS, satCol, paintCell, capillary };
 })();

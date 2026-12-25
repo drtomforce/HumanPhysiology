@@ -1,4 +1,4 @@
-/* Close up: 1 is about 10 nm. An oxygen molecule passes membranes and proteins. Membranes are two sheets of lipid heads
+/* Close up: 1 is about 10 nm. A molecule passes membranes and proteins. Membranes are two sheets of lipid heads
    with tails between them. The gaps between them are shortened, and most small molecules are left out. */
 const Molecules = (() => {
   const { v3 } = R3D, DEEP = 1.9;
@@ -34,7 +34,7 @@ const Molecules = (() => {
       const c = wave(z);
       for (let i = -9; i <= 9; i++) for (let j = -10; j <= 10; j++){
         const jig = k => (mulb((i + 20) * 97 + (j + 20) * 7 + k + Math.round(z * 31)) - .5) * .05, x = (i + (j & 1) / 2) * GAP + jig(1), y = j * GAP * .87 + jig(2), d = Math.hypot(x, y); if (d > 1.3 || d < hole || holes.some(h => Math.hypot(h[0] - c[0] - x, h[1] - c[1] - y) < .19)) continue;
-        /* they part a little where the oxygen slips between them */
+        /* they part a little where the molecule slips between them */
         const k = d < .17 ? .17 / (d || 1) : 1, X = c[0] + (d ? x * k : .17), Y = c[1] + y * k;
         for (const s of [1, -1]){ still.push({ p: [X, Y, z + s * .2], room: "cell", size: .066, paint(ctx, q){ const a = mist(q.d); if (a > .05) ball(ctx, q.x, q.y, q.r, colour, a); } }); if (d < .75) tails.push({ a: [X, Y, z + s * .17], b: [X + jig(3), Y + jig(4), z + s * .02], w: .012, colour: R3D.rgb("#d9b98a") }); }
       }
@@ -44,5 +44,5 @@ const Molecules = (() => {
       sprites: t => { const z = eyeZ(t); return still.filter(s => s.p[2] < z + 1 && s.p[2] > z - DEEP); }, travellerSize: .036, drawTraveller: o.draw || ((ctx, q) => Molecules.oxygen(ctx, q.x, q.y, q.r, q.t * 40, 1, true)) };
     return out;
   }
-  return { trip, protein, ball, balls };
+  return { trip, protein, ball, balls, mist };
 })();

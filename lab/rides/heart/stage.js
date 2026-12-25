@@ -3,7 +3,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   const dark = matchMedia("(prefers-color-scheme: dark)"), css = getComputedStyle(document.documentElement), tone = k => css.getPropertyValue(k).trim(), hex = k => R3D.rgb(tone(k));
   const scenes = trip.scenes || [trip], sceneAt = trip.sceneAt || (() => 0), local = trip.local || (t => t), beatAt = trip.beatAt || (t => t);
   let palette = null; dark.addEventListener("change", () => palette = null);
-  /* tissue by lamplight: pink muscle, bluish veins, pale valves */
+  /* tissue by lamplight */
   function colours(){
     if (palette) return palette;
     const mix = R3D.cmix, myo = hex("--myo"), blue = hex("--blood-co2"), red = hex("--blood-o2"), pale = [250, 226, 214];
@@ -25,7 +25,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   const outside = conductionModel(document.querySelector("#outside"), { reducedMotion: true, onDraw(ctx, project){
     if (outside.cam.whole){ outside.at = project; return; }
     if (!outside.cam.labels){ /* the map's own projection, taken as straight */
-      const { canvas: n } = ctx, h = parseFloat(n.style.height), at = p => { const q = project(p); return [X + (q[0] - (n.width / n.height - 1) * h / 2) / h * SIZE, Y + q[1] / h * SIZE]; }, o = at([0, 0, 0]), e = [0, 1, 2].map(j => at([0, 1, 2].map(i => +(i === j)))); flat = p => [0, 1].map(i => o[i] + p.reduce((s, v, j) => s + v * (e[j][i] - o[i]), 0)); return;
+      const { canvas: n } = ctx, h = parseFloat(n.style.height), w = h * n.width / n.height, m = Math.min(w, h), at = p => { const q = project(p); return [X + ((q[0] - w / 2) / m + .5) * SIZE, Y + ((q[1] - h / 2) / m + .5) * SIZE]; }, o = at([0, 0, 0]), e = [0, 1, 2].map(j => at([0, 1, 2].map(i => +(i === j)))); flat = p => [0, 1].map(i => o[i] + p.reduce((s, v, j) => s + v * (e[j][i] - o[i]), 0)); return;
     }
     const ink = tone("--ink"), surface = tone("--surface"), lines = way(), stroke = (line, dash) => { ctx.beginPath(); line.map(project).forEach(q => ctx.lineTo(q[0], q[1])); ctx.setLineDash(dash); ctx.lineCap = "round"; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]); };
     for (const b of bridges(lines)) stroke(b, [1, 7]);
@@ -40,7 +40,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
   Object.assign(outside.cam, { labels: "chambers", layers: true });
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);
 
-  /* the map: Outside's heart between the lungs, drawn once and see-through, so the ride shows behind it. Only the marker moves */
+  /* the map: Outside's heart between the lungs, drawn once and see-through. Only the marker moves */
   const CHEST = ["M37 0Q38 14 20 18Q3 22 1 42L5 100H95L99 42Q97 22 80 18Q62 14 63 0Z", "M41 20C31 15 14 38 11 80Q13 87 23 82Q33 78 42 82Q48 50 41 20ZM59 20C69 15 86 38 89 80Q87 87 77 82L66 78Q52 50 59 20Z", "M50 0V22M50 21L43 31M50 21L57 31"].map(d => new Path2D(d)), X = 22, Y = 28, SIZE = 58;
   let still = null, flat = null;
   function chest(w, t){
@@ -49,7 +49,7 @@ function rideStage(trip, { texts, title, slow = 30, state, gauge = null, below =
     map.width = map.height = w; ctx.scale(k, k); ctx.beginPath(); ctx.roundRect(0, 0, 100, 100, 9); ctx.clip();
     ctx.lineJoin = ctx.lineCap = "round"; ctx.lineWidth = .8; ctx.strokeStyle = R3D.rgbs(hex("--ink"), 1, .35); ctx.fillStyle = R3D.rgbs(hex("--surface-2"), 1, .22); ctx.fill(CHEST[0]); ctx.stroke(CHEST[0]);
     ctx.fillStyle = R3D.rgbs(R3D.cmix(hex("--myo"), [250, 214, 208], .55), 1, .75); ctx.fill(CHEST[1]); ctx.stroke(CHEST[1]); ctx.lineWidth = 3; ctx.stroke(CHEST[2]);
-    const h = node.height; ctx.imageSmoothingQuality = "high"; ctx.drawImage(node, (node.width - h) / 2, 0, h, h, X, Y, SIZE, SIZE);
+    const { width: a, height: b } = node, s = Math.min(a, b); ctx.imageSmoothingQuality = "high"; ctx.drawImage(node, (a - s) / 2, (b - s) / 2, s, s, X, Y, SIZE, SIZE);
     const lines = way(), draw = (l, dash) => { for (const [colour, wide] of [[tone("--surface"), 2.6], [ink, 1.1]]){ ctx.beginPath(); l.forEach(p => ctx.lineTo(...flat(p))); ctx.setLineDash(dash); ctx.strokeStyle = colour; ctx.lineWidth = wide; ctx.stroke(); } };
     for (const l of bridges(lines)) draw(l, [.1, 3]); for (const l of lines) draw(l, []);
     Object.assign(cam, was); Recording.show(beatAt(t)); outside.step(0, 0); outside.draw(); return map;

@@ -16,12 +16,13 @@ const RideHost = (() => {
   addEventListener("keydown", e => { if (e.key === "Escape") tell({ ride: "close" }); });
   addEventListener("message", e => {
     if (e.source !== parent || !Number.isFinite(e.data?.more)) return;
-    for (const id of ["inside", "outside"]){ const n = document.getElementById(id); n.dataset.more = e.data.more; if (!n.hidden) n.__fit?.(); }
+    for (const id of ["inside", "outside"]){ const n = document.getElementById(id); n.dataset.more = e.data.more; if (!n.hidden && !n.dataset.fill /* the phone view has all the room */) n.__fit?.(); }
   });
   return {
     still: !!ask.still,
     /* the page's own words, at the reader's level */
     texts(own){ for (const id in own) if (Array.isArray(ask.texts?.[id])) own[id] = ask.texts[id].map(String); return own; },
+    close(){ tell({ ride: "close" }); },
     intro(on){ tell({ ride: "intro", on }); },
     ready(ride, trip){
       const b = document.createElement("button"), at = () => trip.stops[ride.stop]?.id; b.type = "button"; b.className = "ride-show"; b.textContent = "Show in the figure"; b.onclick = () => tell({ ride: "show", stop: at() });

@@ -154,7 +154,7 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `focus-check` | Focus mode for every scenario and question of every organ and explore page, at desktop and phone sizes (`--page=<id>` for one; about 20 min) |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
-| `rides-check`, `heart-ride-check` | The 3D rides themselves (the way, holes, flashes, controls, texts, phone), and as the heart page opens them. `node rides/check.mjs --timing` adds the frame times: run it alone |
+| `rides-check`, `heart-ride-check`, `organ-rides-check` | The 3D rides themselves (the way, holes, flashes, controls, texts, phone), and as the heart, gut and kidney pages open them. `node rides/check.mjs --timing` adds the frame times: run it alone |
 | `heart-sounds-check`, `heart-ecg-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
 | `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 

@@ -10,7 +10,7 @@
    tests/rides-check.mjs runs it with the site's other checks, without the timing. */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, mkdtempSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -24,12 +24,16 @@ const read = path => readFile(join(here, path), "utf8"), site = path => readFile
 
 const RIDES = [
   { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
-  { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
+  { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
-  { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "capillary.js", "cells.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
+  { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
-  { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
+  { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
+  { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
+    stops: [["swallow"],["les"],["fundus"],["stomachCarb"],["antrum"],["pylorus"],["duodenumCarb"],["ampulla"],["jejunum"],["villus"],["brushBorder"],["sglt1"],["glut2"],["villusCap"]] },
+  ...["water", "water-little"].map(name => ({ name, folder: "kidneys", file: name + ".html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "water.js", "water-page.js"], doors: 2,
+    stops: ["renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct", "cd", ...(name === "water" ? ["papilla", "pelvis", "ureter"] : ["principal", "peritubular", "vasa", "renalVein"])].map(id => [id]) })),
   { name: "current-block", folder: "heart", file: "current-block.html", texts: ["current-texts.js", "current-block-texts.js"], scripts: ["right-heart.js", "../engine/scenes.js", "fibres.js", "whole-heart.js", "current.js", "current-block.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["avb3"],["escape"],["sWave"],["tWave"]] }
 ];
@@ -82,18 +86,20 @@ async function checkRide(browser, base, dir, timed, spec) {
   assert.deepEqual(way, []); await page.close(); };
 
   // The valves are the simulation's, and each stop is where its name says.
-  const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen(beat), Recording.slOpen(beat)]; }));
+  const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
   if (spec.name === "red-cell") await checkCell(page);
   if (spec.name === "oxygen") await checkOxygen(page);
+  if (spec.name === "starch") await checkStarch(page);
+  if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
   const checkFilm = async (part, parts) => { const page = await open({ viewport: { width: 1000, height: 1200 } });
   // the limits below are for the page's picture, 726 by 560 with nothing over it, so the full view is given that camera here
   await page.addStyleTag({ content: "#inside, #outside { width: 726px !important; height: 560px !important; }" });
-  const film = await page.evaluate(([part, parts]) => {
+  const film = await page.evaluate(([part, parts, most]) => {
     for (const n of [outside.node, inside.node]) { n.dataset.fill = 560; n.hidden = false; n.__fit(); } outside.node.hidden = true; for (const s of ride.scenes) if (s.view.canvas) s.view.canvas.covered = [0, 0]; if (inside.node.clientWidth !== 726 || Math.abs(inside.node.width / inside.node.height - 726 / 560) > .01) throw Error("Not the page's picture");
     const W = 100, H = 78, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }), changes = [], out = { change: 0, flash: 0, turn: 0, roll: 0, holes: 0, where: {} };
     const shot = t => { Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); x.drawImage(inside.node, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
@@ -120,7 +126,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     for (const s of trip.scenes || [trip]) { for (const [door] of s.doors) { let a = s.start, b = s.end; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (s.position(m) - (s.lagAt ? s.lagAt(m) : s.lag) < door) a = m; else b = m; } for (const d of [-1e-3, -2e-4, -1e-5, 1e-5, 2e-4, 1e-3]) if (a + d < s.end) moments.push(from + a + d - s.start); } from += s.end - s.start; }
     // two openings away it is dark by design, which shows straight back only
     for (const t of moments.filter((t, i) => i % parts === part)) for (const [yaw, pitch] of [[0,0],[-60,0],[60,0],[110,0],[-110,0],[0,60],[0,-60],[180,0]]) {
-      inside.look.yaw = yaw; inside.look.pitch = pitch; const d = shot(t), allowed = yaw === 180 ? .08 : .004;
+      inside.look.yaw = yaw; inside.look.pitch = pitch; const d = shot(t), allowed = yaw === 180 ? .08 : most;
       let g = 0; for (let k = 0; k < d.length; k += 4) if (d[k+1] > 200 && d[k] < 90 && d[k+2] < 90) g++;
       if (g / (W * H) > allowed) (out.list ||= []).push([+t.toFixed(2), yaw, pitch, inside.eye.room, +(g / (W * H)).toFixed(3)]);
       if (g / (W * H) / allowed > out.holes) { out.holes = g / (W * H) / allowed; out.where.holes = [t, yaw, pitch, inside.eye.room]; }
@@ -129,7 +135,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     // forwards or backwards, the same moment gives the same picture
     const a = shot(.5).slice(); for (const t of [1.1, .9, .7]) shot(t); const b = shot(.5); out.same = a.every((v, k) => v === b[k]);
     return out;
-  }, [part, parts]);
+  }, [part, parts, /^r/.test(spec.name) ? .0015 : .004]);
   console.log(spec.name, JSON.stringify(film));
   assert(film.same); assert(film.flash < 6 && film.change < 14, "A flash"); assert(film.turn < 40, "A sudden turn"); assert(film.roll < 12, "Roll"); assert(film.holes < 1, "A hole"); await page.close(); };
   await Promise.all([checkWay(), checkFilm(0, 3), checkFilm(1, 3), checkFilm(2, 3)]);
@@ -216,11 +222,11 @@ async function checkFull(open, spec) {
     }
     await page.tap(".ride-switch"); assert.equal((await look()).mode, "outside"); await page.tap(".ride-switch"); assert.equal((await look()).mode, "ride");
     // Reading time: every stop lasts as long as its text needs, and the clock's slowdown is the real one
-    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, n = +document.querySelector(".ride-time").textContent.match(/slowed (?:about )?([\d,]+)/)[1].replaceAll(",", ""); ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
-    pace.out.forEach((s, i) => assert(s >= pace.need[i], `${at}stop ${i + 1} lasts ${s} s, its text needs ${pace.need[i]}`)); assert(Math.abs(pace.worst[0] - 1) < ({ oxygen: .36, current: .12, "current-block": .12 }[spec.name] || .03) /* these round it */, at + "the slowdown on the clock " + pace.worst);
+    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), n = faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
+    pace.out.forEach((s, i) => assert(s >= pace.need[i], `${at}stop ${i + 1} lasts ${s} s, its text needs ${pace.need[i]}`)); assert(Math.abs(pace.worst[0] - 1) < ({ oxygen: .36, current: .12, "current-block": .12, starch: .07 }[spec.name] || .03) /* these round it */, at + "the slowdown on the clock " + pace.worst);
     // fewer dots when frames take long
     const dots = await page.evaluate(() => { const w = inside.node.width; ride.go(0); ride.toggle(); for (let i = 0; i < 200; i++) ride.frame(.04); ride.toggle(); return [w, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] === width, at + "dots " + dots);
-    await page.tap(".ride-close"); await page.waitForURL(/organs\/heart/); await page.close();
+    await page.tap(".ride-close"); await page.waitForURL(new RegExp("organs/" + spec.folder)); await page.close();
   }));
   // a window that changes shape and back is the same again
   const page = await open({ viewport: { width: 1280, height: 800 } }), shape = () => page.evaluate(() => [document.documentElement.dataset.shape, ...["#inside", ".ride-bar", ".ride-sheet", ".ride-stops"].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); })]); await page.waitForTimeout(300); const wide = await shape(); assert.equal(wide[0], "wide");
@@ -305,10 +311,66 @@ async function checkCurrent(page, block) {
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
-// The heart the rides run on is a copy of the page's: a change there must reach the rides.
-async function checkCopies() {
-  const live = await site("organs/heart.html"), text = await read("heart/simulation.js"), copy = text.slice(text.indexOf("/* copy */") + 10, text.indexOf("/* end of copy */"));
+// The bite: its valves, squeeze, emptying and bile are the gut page's own model's, and its times the body page's bite journey's.
+async function checkStarch(page) {
+  const legs = (await site("index.html")).match(/id: "carb"[\s\S]*?legs: \[([\s\S]*?)\n  \] \}/)[1], leg = id => +legs.match(new RegExp(`stop: "${id}"[^}]*? t: ([\\d.]+)`))[1], start = { stomach: leg("swallow") }; start.duodenum = start.stomach + leg("stomachCarb"); start.small = start.duodenum + leg("duodenumCarb"); start.cell = start.small + leg("brushBorder");
+  const s = await page.evaluate(() => {
+    const p = trip.parts, [swallow, mixing, emptying, duodenum, jejunum] = p.map(x => x.trip), many = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n)), real = (i, t) => p[i].real + (t - p[i].from) * p[i].rate;
+    const passes = (trip, door, lag) => { let a = 0, b = trip.end; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (trip.position(m) - lag < door) a = m; else b = m; } return trip.minute * 60 + trip.sec(a); };
+    const wave = many(300, u => { const sec = u * 40, at = emptying.sec(emptying.end * u); return [emptying.opens(at), emptying.wave.force(at - Tract.TRAVEL)]; });
+    return { les: passes(swallow, swallow.doors[0][0], 0), lesAfter: passes(swallow, swallow.doors[0][0], swallow.lag), lesOpen: many(100, u => [swallow.minute * 60 + swallow.sec(swallow.end * u), swallow.les(swallow.end * u)]), out: passes(emptying, emptying.doors[0][0], 0), wave,
+      stomachWaves: emptying.wave.starts.slice(1).map((x, i) => x - emptying.wave.starts[i]), smallWaves: duodenum.muscle.starts.slice(1).map((x, i) => x - duodenum.muscle.starts[i]), lag: Recording.lag, early: Recording.emptying(.5), late: Recording.emptying(35), before: Recording.oddi(-10), after: Recording.oddi(36),
+      times: trip.stops.map(x => [x.id, trip.clock(x.t)]), clock: many(400, u => trip.clock(trip.end * u)), share: many(400, u => trip.share(trip.end * u)), beads: [trip.beads(0), trip.beads(p[4].from)], ends: p.map(x => x.real + (x.to - x.from) * x.rate), starts: p.map(x => x.real),
+      left: trip.stops.map(x => { ride.to(x.t); return document.querySelector(".ride-time").textContent; }), page: [Gut.atT(Recording.at ? Gut.meal("toast").left : [], 34.6)] };
+  });
+  const near = (a, b, d, what) => assert(Math.abs(a - b) <= d, `${what}: ${a}, ${b}`), time = Object.fromEntries(s.times);
+  near(s.les, start.stomach, 1, "Reaches the stomach"); near(s.out, start.duodenum, 30, "Leaves the stomach");
+  assert(time.jejunum > start.small && time.jejunum < start.cell && time.sglt1 > start.small && time.sglt1 < start.cell, "The small intestine: " + time.jejunum + ", " + time.sglt1);
+  // the lower sphincter relaxes as the swallow begins and shuts once the bite has passed
+  for (const [t, o] of s.lesOpen) if (t > .9 && t < s.lesAfter) assert(o > .85, "Lower sphincter at " + t); assert(s.lesOpen.at(-1)[1] < .1);
+  // the pylorus is open between the waves and shut as each arrives. Nothing leaves before the food is ground
+  assert(s.wave.some(w => w[0] > .95) && s.wave.some(w => w[1] > .5)); for (const [open, force] of s.wave) if (force > .3) assert(open < .05, "Pylorus open under a wave"); assert(s.early === 0 && s.late > 2 && s.late < 4 && s.lag > 10, "Emptying"); assert(s.before === 0 && s.after > .5, "Sphincter of Oddi");
+  for (const x of s.stomachWaves) near(x, 20, .3, "3 waves a minute"); for (const x of s.smallWaves) near(x, 60 / 11.5, .3, "11 to 12 waves a minute");
+  s.clock.reduce((a, b) => { assert(b > a, "The clock goes back"); return b; }); s.share.reduce((a, b) => { assert(b <= a + 1e-9, "Starch comes back"); return b; }); assert(s.share[0] === 100 && s.share.at(-1) === 0 && s.beads[0] > s.beads[1]); s.starts.slice(1).forEach((x, i) => assert(x >= s.ends[i] - 1e-6, "Scenes overlap: " + i));
+  assert(s.left[4].includes(Math.round(s.page[0]) + "% of the meal still in the stomach"), s.left[4]);
+}
+
+// The drop of water: what is left of the filtrate and how concentrated it is are the kidney page's own at every place of the nephron, and its times the body page's journey's.
+async function checkWater(page, open, little) {
+  const kidney = await open({ viewport: { width: 1000, height: 800 } }, "/../../../../organs/kidneys.html"), places = [["pct", .25], ["pct", .9], ["tdl", .4], ["atl", .1], ["atl", .9], ["tal", .2], ["tal", 1], ["dct", .5], ["cd", .1], ["cd", .5], ["cd", 1]];
+  // the page keeps its nephron to itself, so that part is taken from its text
+  const text = await site("organs/kidneys.html"), code = text.slice(text.indexOf("const NY = {"), text.indexOf("let neph = null;")) + text.slice(text.indexOf("const SEG_END"), text.indexOf("function animateNephron"));
+  const live = await kidney.evaluate(([little, places, code]) => {
+    const { Kid } = window.__kidney, { nephronState, fracOsm, NSEG } = new Function("Kid", "P", "LEVELS_N", "clamp", "lerp", code + "; return { nephronState, fracOsm, NSEG }")(Kid, () => Kid.K.p, 6, (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), (a, b, t) => a + (b - a) * t);
+    Kid.K.p.map = 90; Kid.settle(48); if (little) { Kid.K.p.drink = "none"; Kid.advance(720); } else { Kid.K.W.gut += 1000; Kid.advance(60); }
+    const N = nephronState(), D = Kid.K.D; return { V: D.V, uosm: D.uosm, adh: D.adh, tip: D.tip, places: places.map(([id, t]) => { const sg = NSEG.find(s => s.id === id), path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("d", sg.d); const y = path.getPointAtLength(path.getTotalLength() * t).y, q = fracOsm(sg, t, y, N); return [q.f, q.o, N.Iy(y)]; }) };
+  }, [little, places, code]); await kidney.close();
+  const s = await page.evaluate(places => { const S = KidneyShape.seg, many = (a, b) => Array.from({ length: 41 }, (_, i) => Math.round(1e6 * Recording.water(a + (b - a) * i / 40)) / 1e6), n = trip.parts[4], left = many(S.tdl.to, S.tal.to), salt = [S.atl.from, S.tal.to].map(i => Recording.salt(i));
+    return { V: Recording.D.V, uosm: Recording.D.uosm, adh: Recording.D.adh, tip: Recording.D.tip, places: places.map(([id, t]) => { const q = Recording.at(S[id].from + (S[id].to - S[id].from) * t); return [q.f, q.o, q.around]; }), left, salt, times: Object.fromEntries(trip.stops.map(x => [x.id, trip.clock(x.t)])), clock: Array.from({ length: 500 }, (_, i) => trip.clock(trip.end * i / 500)), end: trip.clock(trip.end), part: n.real, ends: n.trip.ends.map(e => e[1]), shares: trip.stops.map(x => { ride.to(x.t); return document.querySelector(".ride-gauge b").textContent; }) }; }, places);
+  const near = (a, b, d, what) => assert(Math.abs(a - b) <= d, `${what}: ${a}, ${b}`);
+  for (const k of ["V", "uosm", "adh", "tip"]) near(s[k], live[k], 1e-6 * live[k] + 1e-9, k); places.forEach((p, i) => { near(s.places[i][0], live.places[i][0], .006, "Share left at " + p); for (const k of [1, 2]) near(s.places[i][k], live.places[i][k], 8, "Osmolality at " + p); });
+  // the ascending limb lets salt out and no water
+  assert(new Set(s.left).size === 1 && s.salt[1] < s.salt[0] * .7, "Ascending limb " + s.salt); assert(little ? s.uosm > 900 && s.adh > 3 : s.uosm < 120 && s.adh < .1, "ADH");
+  s.clock.reduce((a, b) => { assert(b > a, "The clock goes back"); return b; });
+  const legs = (await site("index.html")).split("const kidneyLegs")[1], leg = id => +legs.match(new RegExp(`stop: ${id}[^}]*? t: ([\\d.]+)`))[1], t = s.times;
+  near(s.part + s.ends[1] - t.filtered, leg('"filtered"'), .01, "Filtered"); near(t.filtered - t.afferent, leg('"afferent"'), .01, "Afferent");
+  ["pt", "loop", '"distal"', ...(little ? [] : ["cd"])].forEach((id, i) => near(s.ends[i + 2] - s.ends[i + 1], leg(id), .01, id)); near(t.tdl - s.part, s.ends[2], .3, "Descending limb");
+  if (!little) near(s.end - t.papilla, leg('"ureter"'), .01, "Ureter");
+}
+
+// The heart, the gut and the kidney the rides run on are copies of the pages': a change there must reach the rides.
+async function checkCopies(organ) {
+  const live = await site(`organs/${organ}.html`), text = await read(organ + "/simulation.js"), copy = text.slice(text.indexOf("/* copy */") + 10, text.indexOf("/* end of copy */"));
   assert(copy.length > 5000); for (const line of copy.split("\n")) assert(live.includes(line), "simulation.js, not on the live page: " + line);
+}
+
+// The engine works without any organ: no file of it names one's code, and the test ride through a tube runs on the engine alone.
+async function checkEngine(browser, base) {
+  for (const f of readdirSync(join(here, "engine")).filter(f => f.endsWith(".js"))) assert.doesNotMatch(await read("engine/" + f), /\b(Recording|Heart|Anatomy|conductionModel)\b/, "engine/" + f + " needs the heart");
+  const page = await browser.newPage({ viewport: { width: 1000, height: 800 } }), errors = [], asked = []; page.on("pageerror", e => errors.push(e.stack)); page.on("request", r => asked.push(r.url()));
+  await page.goto(`${base}/tube/tube.html?fixed`);
+  const seen = await page.evaluate(() => { ride.go(0); ride.toggle(); for (let i = 0; i < 2000 && ride.playing; i++) ride.frame(1 / 30); ride.draw(); const faces = inside.faces; ride.mode = "outside"; ride.sync(); ride.draw(); const { width, height } = outside.node, d = outside.node.getContext("2d").getImageData(0, 0, width, height).data; let ink = 0; for (let i = 3; i < d.length; i += 4) ink += d[i] > 0; return { ended: ride.t === trip.end, faces, ink: ink / (width * height) }; });
+  assert(seen.ended && seen.faces > 50 && seen.ink > .05, JSON.stringify(seen)); assert.deepEqual(errors, []); for (const url of asked) assert.match(url, /\/(engine|tube)\/|favicon|version.css/, "The tube asks for " + url); await page.close();
 }
 
 const args = process.argv.slice(2), timed = args.includes("--timing"), names = args.filter(a => !a.startsWith("-"));
@@ -322,7 +384,9 @@ const server = createServer(async (req, res) => {
 await new Promise(done => server.listen(0, "127.0.0.1", done));
 const base = `http://127.0.0.1:${server.address().port}/${relative(root, here).replaceAll("\\", "/")}`, browser = await chromium.launch(); let fails = 0;
 const run = async (name, check) => { try { await check(); console.log("ok   ", name); } catch (error) { fails++; console.error("FAIL ", name, error); } };
-await run("the simulated heart is the page's", checkCopies);
+await run("the simulated heart is the page's", () => checkCopies("heart"));
+for (const [folder, name] of [["gut", "gut"], ["kidneys", "kidney"]]) if (existsSync(join(here, folder))) await run(`the simulated ${name} is the page's`, () => checkCopies(folder));
+await run("the engine works without an organ", () => checkEngine(browser, base));
 // one after the other: the timing needs the machine to itself
 for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));
 await browser.close(); server.close(); process.exit(fails ? 1 : 0);

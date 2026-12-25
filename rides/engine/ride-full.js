@@ -79,7 +79,7 @@ function rideFull(ride){
   };
 
   ride.changed = () => {
-    const gauge = $(".ride-gauge"), said = $(".ride-time").textContent.split(" · "), size = said.find(s => /^picture enlarged/.test(s)); badge.textContent = said.slice(0, 2).join(" · ").replace(" since the start", "") + (size ? size.replace("picture ", "\n") : "") + (gauge ? `\n${gauge.querySelector("span").textContent} ${gauge.querySelector("b").textContent}` : "");
+    const gauge = $(".ride-gauge"), said = $(".ride-time").textContent.split(" · "), size = said.find(s => /^picture enlarged/.test(s)); badge.textContent = said.slice(0, 2).join(" · ").replace(/ since the start| after the \w+/, "") + (size ? size.replace("picture ", "\n") : "") + (gauge ? `\n${gauge.querySelector("span").textContent} ${gauge.querySelector("b").textContent}` : "");
     about.hidden = lead.hidden; card.classList.toggle("ride-start", !lead.hidden);
     switcher.textContent = ride.mode === "ride" ? "Outside" : "Ride"; switcher.setAttribute("aria-label", ride.mode === "ride" ? "See the way from outside" : "Back to the ride");
     root.dataset.view = ride.mode; pacing.setAttribute("aria-pressed", String(paced)); pacing.hidden = speeds.hidden;

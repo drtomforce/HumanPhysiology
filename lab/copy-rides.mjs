@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), ".."), LIVE = join(root, "rides"), LAB = join(root, "lab/rides"), MARK = join(LAB, "COPIED_FROM");
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 });
 const stop = m => { console.error(m); process.exit(1); };
-const linked = /\.(html|css)$/, deeper = (f, s) => linked.test(f) ? s.replace(/(["'(])\.\.\/\.\.\/(static|organs)\//g, "$1../../../$2/") : s, back = (f, s) => linked.test(f) ? s.replace(/(["'(])\.\.\/\.\.\/\.\.\/(static|organs)\//g, "$1../../$2/") : s;
+const linked = /\.(html|css)$/, deeper = (f, s) => linked.test(f) ? s.replace(/(["'(])\.\.\/\.\.\/(static\/|organs\/|index\.html)/g, "$1../../../$2") : s, back = (f, s) => linked.test(f) ? s.replace(/(["'(])\.\.\/\.\.\/\.\.\/(static\/|organs\/|index\.html)/g, "$1../../$2") : s;
 /* rides/ as a commit has it, by path */
 const at = commit => new Map(git("ls-tree", "-r", "-z", "--name-only", commit, "--", "rides").split("\0").filter(Boolean).map(f => [f.slice(6), deeper(f, git("show", `${commit}:${f}`))]));
 const lab = () => readdirSync(LAB, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(LAB.length + 1).replaceAll("\\", "/")).filter(f => f !== "COPIED_FROM");

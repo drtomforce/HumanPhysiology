@@ -121,9 +121,12 @@ async function checkRide(browser, base, dir, timed, spec) {
   const now = () => page.evaluate(() => ({ t: ride.t, stop: ride.stop, playing: ride.playing, yaw: inside.look.yaw, card: document.querySelector(".ride-where").textContent }));
   await page.evaluate(() => ride.go(0)); await page.click("[data-do=next]"); assert.match((await now()).card, new RegExp(`^2 of ${count} · `));
   await page.click("[data-do=previous]"); assert.equal((await now()).stop, 0);
+  // moving on hides the words below the title, going back leaves them, and the button does both
+  const intro = page.locator("h1 + p"), button = page.locator("[data-do=intro]"); assert(await intro.isHidden()); assert.equal(await button.textContent(), "Show");
+  await button.click(); assert(await intro.isVisible()); assert.equal(await button.textContent(), "Hide");
   const slider = page.locator(".ride-line input"); await slider.focus(); await slider.press("End"); assert.equal((await now()).stop, count - 1);
   await slider.press("Home"); for (let i = 0; i < 3; i++) await slider.press("ArrowRight"); assert((await now()).t > .003);
-  await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.click("[data-do=ahead]"); assert.equal((await now()).yaw, 0);
+  await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.locator("#inside").press("Home"); assert.equal((await now()).yaw, 0);
   const from = (await now()).t; await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - from - 1/30) < .002, "Plays at 1/30: " + played.t);
   await page.evaluate(() => { for (let i = 0; i < 400; i++) ride.frame(.5); }); assert(!(await now()).playing);
   for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await page.locator("main").screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }

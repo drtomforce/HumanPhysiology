@@ -27,7 +27,7 @@ const Starch = (() => {
 
   /* 6 to 8 the villi, the cell and the blood */
   const villi = villiTrip({ id: "villi", seconds: 12, colour: "villus", stops: T => [{ id: "villus", t: 0, still: T * .45 }] }), brush = villiTrip({ id: "microvilli", seconds: 6, colour: "microvillus", slim: .62, apart: .8, move: .5, stops: T => [{ id: "brushBorder", t: 0, still: T + .17 }] });
-  for (const [trip, n] of [[villi, 60], [brush, 44]]){ const list = Array.from({ length: n }, (_, i) => { const a = 6.283 * rnd(i, 1); return { p: [2.4 * Math.sqrt(rnd(i, 2)) * Math.cos(a), .5 + 3.6 * rnd(i, 3), 2.4 * Math.sqrt(rnd(i, 2)) * Math.sin(a) - .5], w: 6 * rnd(i, 4), n: 1 + i % 2 }; }).filter(m => trip.clearance("", v3.mul(m.p, trip.Z)) > .06);
+  for (const [trip, n] of [[villi, 44], [brush, 36]]){ const list = Array.from({ length: n }, (_, i) => { const a = 6.283 * rnd(i, 1); return { p: [2.4 * Math.sqrt(rnd(i, 2)) * Math.cos(a), .5 + 3.6 * rnd(i, 3), 2.4 * Math.sqrt(rnd(i, 2)) * Math.sin(a) - .5], w: 6 * rnd(i, 4), n: 1 + i % 2 }; }).filter(m => trip.clearance("", v3.mul(m.p, trip.Z)) > .06);
     trip.sprites = t => list.map((m, i) => ({ p: m.p.map((x, k) => (x + .06 * Math.sin(t * 18 + m.w + k * 2)) * trip.Z), room: trip.rooms[0].id, size: .014, paint: (ctx, q) => Sugar.chain(ctx, q.x, q.y, q.r, m.n, m.w + t * 5, .95) })); }
   const cell = wallTrip(), blood = bloodTrip(.5), HERE = S => ({ at: () => S }), last = jejunum.map.at(jejunum.end); for (const s of [villi, brush, cell, blood]) s.map = HERE(last);
 

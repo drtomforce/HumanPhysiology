@@ -70,7 +70,7 @@ In the ride of the electric current:
 Illustrative:
 
 - Times: the bite reaches the stomach after 8 s and leaves it after 35 minutes, as in the body page's bite journey. The scenes in the jejunum and at the villi are set at 45 and 50 minutes, within that journey's 15 minutes for the small intestine. The time to cross the cell and to enter the capillary is an estimate. The waits between scenes are skipped, and the clock counts them.
-- The gauge *Still starch* is a rounded curve chosen for the picture: a small part is cut by saliva before the acid stops it, most of the rest in the duodenum, none is left at the brush border.
+- The gauge *Still starch* is a rounded curve chosen for the picture: about 30% is cut by saliva before the bite leaves the stomach, most of the rest in the duodenum, none is left at the brush border. The share for saliva is uncertain: a laboratory model of the stomach found up to 80% of bread starch cut in the first 30 minutes (PMID 29260815).
 - How often waves come, and how strong they are, is the model's. That a stomach wave takes 14 s from the body to the pylorus, how far it narrows the stomach, and how wide the pylorus opens are chosen. The bite goes through at the first opening after it arrives; in life most of it is thrown back many times.
 - The lower sphincter and the pylorus are drawn as rings of six cushions. The bowel is shown wider and emptier than it is, so that there is something to see, and the hairpins of the jejunum are rounded.
 - Starch, sugars, crumbs, bile and juice are drawn far too large and far too few. Their colours are only for telling them apart. The cell is far thinner than in life, and the shapes of the transporters and of the enzyme are only suggested. Two sodium ions enter with each glucose.

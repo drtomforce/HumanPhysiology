@@ -1245,6 +1245,10 @@ html.rm *{ transition:none !important; animation:none !important; }
 #nephKey i:first-child{background:#43c7ff;border-radius:50%}
 .osmbar{ display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
 .osmbar b{ display:inline-block; width:120px; height:8px; border-radius:4px; background:linear-gradient(90deg, #9fd4f0, #6cc3c9 22%, #e8cf5a 60%, #d9822b); }
+/* keyboard stops for the parts of a 3D figure: only the focused one shows, over the figure's lower edge */
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 canvas.trace{ display:block; width:100%; }
 .readouts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(92px,1fr)); gap:8px; margin-top:12px; }
 .ro{ background:var(--bg); border-radius:10px; padding:7px 10px; min-width:0; }
@@ -7451,6 +7455,7 @@ function anatomyView(svg, tools, micro){
       cam.vessels=!cam.vessels;
       vessels.setAttribute("aria-pressed",cam.vessels);
       svg.classList.toggle("hide-vessels",!cam.vessels);
+      layer();
       draw();
     };
   }
@@ -7508,11 +7513,48 @@ function anatomyView(svg, tools, micro){
   motion.addEventListener("change",()=>setSpin(false));
   const hint=document.createElement("p");
   hint.className="cap";
-  hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Depth is schematic.";
+  hint.textContent="Drag or use arrow keys to rotate. Click a structure or press Enter to inspect the centre. Press Tab, then arrow keys, to step through the parts by name. Depth is schematic.";
   hint.textContent+=micro?" Shading shows tissue osmolality. The coloured core shows tubular fluid, and the numbers its osmolality at the end of that segment in mOsm/kg. Hover or tap to compare.":" Choose Section to see the pyramids and collecting system. The 2D diagram shows the section in detail.";
   const help=hint.textContent;
   node.after(hint);
   let depth=false, section=false;
+  // A canvas has no elements to focus, so its parts get one tab stop here, in the
+  // order of the blood and the urine. The engine's [data-part] handling supplies
+  // the arrow keys and selection.
+  const keys=document.createElement("div");
+  keys.className="part-keys";
+  keys.setAttribute("role","group");
+  keys.setAttribute("aria-label",micro?"Parts of the nephron":"Parts of the kidney");
+  node.after(keys);
+  const partKeys=(micro?["afferent","glomerulus","bowman","efferent","jga","macula","pct","tdl","atl","tal","dct","cd","ptc","vasa"]:
+    ["renalArtery","arcuate","capsule","cortex","column","pyramid","papilla","minorCalyx","majorCalyx","pelvis","sinus","ureter","renalVein","adrenal"]).map(id=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.part=id;
+    b.textContent=O.get("parts."+id+".name")||id;
+    return b;
+  });
+  // The whole kidney lists its inner parts too: choosing one opens the section.
+  // The section's glomeruli are left to the nephron's list: links to that part lead there.
+  function listParts(){
+    let changed=false,next=null;
+    for(const b of [...partKeys].reverse()){
+      const id=b.dataset.part;
+      const on=micro || cam.vessels || !["renalArtery","arcuate","renalVein"].includes(id);
+      if(on!==b.isConnected){
+        changed=true;
+        if(on) keys.insertBefore(b,next); else b.remove();
+      }
+      if(on) next=b;
+    }
+    if(changed) O.bindParts(keys);
+  }
+  function light(id){
+    model.focusPart(id||"");
+    draw();
+  }
+  keys.addEventListener("focusin",e=>{setSpin(false);light(e.target.dataset.part)});
+  keys.addEventListener("focusout",()=>light(O.state().sel.anatomy));
   const names=Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id]));
   for(const label of svg.querySelectorAll(".k-label[data-for]")) names[label.dataset.for]=label.textContent;
   if(micro) Object.assign(names,{ptc:"Peritubular",jga:"JG cells",bowman:"Bowman’s"});
@@ -7532,6 +7574,7 @@ function anatomyView(svg, tools, micro){
   function layer(){
     const dots=micro?neph.layer:kDyn.dyn;
     dots.style.display=cam.signals?"":"none";
+    listParts();
     if(!micro){
       whole.setAttribute("aria-pressed",!section);
       cut.setAttribute("aria-pressed",section);
@@ -7578,7 +7621,7 @@ function anatomyView(svg, tools, micro){
         delete fig.dataset.exportName;
       }
     }
-    hint.style.display=views.style.display=on?"":"none";
+    hint.style.display=views.style.display=keys.style.display=on?"":"none";
     if(!micro) whole.style.display=cut.style.display=on?"":"none";
     else{
       for(const [button,key] of layers){
@@ -7685,7 +7728,7 @@ function anatomyView(svg, tools, micro){
     about:dim=>micro?"":dim==="2d"||section?"section":"whole kidney",
     faces:[["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,80],["from below",0,-80]]
   });
-  return {draw,focus,layer,reset,tick(dt,real){
+  return {draw,focus,layer,reset,parts:()=>[...new Set(model.meshes.flatMap(m=>m.ids||m.part))],tick(dt,real){
     if(!O.visible(depth?node:svg)) return;
     if(depth && cam.spin && !hovering) cam.yaw+=16*real;
     if(micro) animateNephron(dt);
@@ -8341,7 +8384,7 @@ if (!settledFromURL){ Kid.settle(24); Ref.settle(24); }
 toySteady(); syncUI(); renderNephronSteps(); renderCcSteps();
 kidneyView=anatomyView(kFig,$("#anatTools"),false);
 nephronView=anatomyView(nFig,$("#nephTools"),true);
-window.__kidney = { Kid, Ref }; /* for debugging in the console */
+window.__kidney = { Kid, Ref, kidneyView, nephronView }; /* for debugging in the console */
 
 /* =========================================================================
    RIDE ALONG: the 3D rides of a drop of water (rides/kidneys/water.html, and water-little.html after 12 hours without a

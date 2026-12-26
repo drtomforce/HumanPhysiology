@@ -829,6 +829,7 @@
       "title": "Going for a run",
       "blurb": "See what a run asks of every organ, push the pace too far, then find out what heat and an empty fuel store do.",
       "minutes": 6,
+      "next": "silent-pressure",
       "steps": [
         {
           "target": ".gx-otp",
@@ -968,6 +969,175 @@
             "hs": "That's the tour: pace, heat and fuel each set a limit, and the first one reached ends the run. Try A fuelled marathon in Scenarios to see the wall disappear.",
             "college": "End of the tour. Whichever limit comes first sets the outcome. Compare A fuelled marathon in Scenarios, or the four runners in From a walk to a sprint.",
             "phd": "End of the tour. The first limit reached sets the outcome. Compare A fuelled marathon, or the four parameter sets in From a walk to a sprint."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "silent-pressure",
+      "page": "hypertension",
+      "title": "The silent pressure",
+      "blurb": "Give a man high blood pressure that he can't feel, follow him for forty years, then find out what treatment can still save.",
+      "minutes": 6,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "High blood pressure usually doesn't hurt, so many people don't know they have it. This tour follows one man from 45 to 85 to see what it does in silence.",
+            "hs": "Most people with high blood pressure feel nothing, for years. This tour follows one man from 45 to 85: first without treatment, then with it.",
+            "college": "Hypertension is usually silent until an organ fails. This tour follows one man from 45 to 85, untreated, treated late and treated early.",
+            "phd": "Hypertension is usually asymptomatic while target-organ damage accrues. One modelled man, 45 to 85: untreated, treated from 70, treated from 50."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#htnFig",
+          "scroll": "#cascade",
+          "text": {
+            "ms": "Blood pushes on everything it flows through. These are the parts that suffer when it pushes too hard. Tap one.",
+            "hs": "Pressure strains whatever the blood flows through: arteries, heart, kidneys and brain. Tap one to see how.",
+            "college": "The targets of a raised pressure: large arteries, left ventricle, kidneys and the brain's small vessels. Tap one.",
+            "phd": "Target organs: the aorta, left ventricle, kidneys and cerebral small vessels. Tap one for its state at the playhead's age."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#htnFig [data-part]"
+          }
+        },
+        {
+          "target": "#ySliders .sl:has(#sl-sbp)",
+          "text": {
+            "ms": "This man's blood pressure is a healthy 120 over 80. Give him a high one: drag this slider to 160.",
+            "hs": "At 45 this man has a normal pressure, 120/80 mmHg. Make it high: drag the slider to 160. He won't be treated yet.",
+            "college": "The reference man is 120/80 mmHg at 45. Drag his systolic pressure to 160, which makes it 160/100, and leave him untreated.",
+            "phd": "Reference: 120/80 mmHg at 45. Set the systolic pressure to 160 (160/100 mmHg), with treatment left at never."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-sbp",
+            "from": 160,
+            "to": 160
+          }
+        },
+        {
+          "target": "#yRO70",
+          "scroll": "#yRO70",
+          "scenario": "untreated",
+          "text": {
+            "ms": "Now he is 70. His pressure has climbed to {ro:sbp70}. His heart has had to push harder with every beat, so its wall has grown thick, like any muscle given more work.",
+            "hs": "At 70, never treated, his pressure is {ro:sbp70}. The heart's wall has thickened from the extra work: its muscle mass is {ro:lvmi70}, and over 115 is too much for a man.",
+            "college": "At 70, untreated: {ro:sbp70}, pulse pressure {ro:pp70}. LV mass index is {ro:lvmi70} (hypertrophy above 115 in men) and albumin is leaking into the urine, {ro:acr70}.",
+            "phd": "At 70, untreated: {ro:sbp70}, PWV {ro:pwv70}, LVMI {ro:lvmi70} (LVH > 115 in men), ACR {ro:acr70}, eGFR {ro:gfr70}. Stiffening and pressure reinforce each other."
+          },
+          "notice": {
+            "ms": "He may still feel perfectly well. Only a blood pressure check would show it.",
+            "hs": "He may still feel perfectly well. Only measuring the pressure would reveal it.",
+            "college": "He may still have no symptoms; only measurement reveals it.",
+            "phd": "He may still be asymptomatic; detection depends on measurement."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#rRO",
+          "scroll": "#rRO",
+          "scenario": "untreated",
+          "text": {
+            "ms": "By 85, his chance of having had a stroke is {ro:st85}. With a healthy pressure it would be 11%. A stroke is a blocked or burst blood vessel in the brain.",
+            "hs": "By 85 his chance of a stroke is {ro:st85}, against 11% for the man with a normal pressure. Heart failure, a heart that can't keep up, reaches {ro:hf85} instead of 12%.",
+            "college": "Cumulative risk by 85: stroke {ro:st85} (reference 11%), heart failure {ro:hf85} (12%), heart attack {ro:mi85} (17%). Stroke and heart failure depend on pressure most.",
+            "phd": "Cumulative incidence by 85, death competing: stroke {ro:st85} (reference 11%), HF {ro:hf85} (12%), MI {ro:mi85} (17%). The baselines are illustrative; the gradients follow the trials."
+          },
+          "do": {
+            "type": "next",
+            "label": "Can it be undone?"
+          }
+        },
+        {
+          "target": "#q-htn-late",
+          "scroll": "#q-htn-late",
+          "text": {
+            "ms": "Your turn. Suppose he starts taking tablets at 70, after 25 years. Choose what you think that does, then press Run it.",
+            "hs": "Your turn. He starts treatment at 70, after 25 years of high pressure. Choose what you think it can still do, then press Run it.",
+            "college": "Treatment now starts at 70. Commit to what is reversible and what is not, then press Run it.",
+            "phd": "Treatment starts at 70, after 25 years of exposure. Predict which consequences reverse, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-htn-late .q-run"
+          }
+        },
+        {
+          "target": "#q-htn-late .q-res",
+          "scroll": "#q-htn-late .q-res",
+          "scenario": "late",
+          "text": {
+            "ms": "It helps, even this late: his chance of a stroke by 85 drops to {ro:st85}. But the tiny filters his kidneys have lost don't grow back.",
+            "hs": "Starting late still helps: his stroke risk by 85 falls to {ro:st85}. The kidneys are different. They filter {ro:gfr85} at 85, against 59 in the healthy man, because lost filters don't grow back.",
+            "college": "Late treatment lowers stroke risk by 85 to {ro:st85} and lets the ventricle remodel ({ro:lvmi85}). Lost nephrons don't return: eGFR {ro:gfr85} at 85, reference 59.",
+            "phd": "From 70: stroke {ro:st85}, LVMI back to {ro:lvmi85}, but eGFR {ro:gfr85} at 85 (reference 59). Event risk follows recent pressure; nephron loss is permanent."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#tSliders .sl:has(#sl-start)",
+          "scenario": "late",
+          "text": {
+            "ms": "What if he had started sooner? Drag this slider from 70 to 50.",
+            "hs": "Now give him those twenty years back. Drag the start of treatment from 70 to 50.",
+            "college": "Now treat him earlier: drag the start of treatment from 70 to 50, with the same target.",
+            "phd": "Remove twenty years of exposure: drag the start from 70 to 50, target unchanged at under 140 mmHg."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-start",
+            "from": 50,
+            "to": 50
+          }
+        },
+        {
+          "target": "#rRO",
+          "scroll": "#rRO",
+          "scenario": "early",
+          "text": {
+            "ms": "Now his chance of a stroke is {ro:st85}, almost the same as a man who never had high blood pressure. He feels no different, but the tablets are protecting him.",
+            "hs": "His stroke risk by 85 is now {ro:st85}, close to the healthy man's 11%, and his kidneys filter {ro:gfr85}. In this model he needs {ro:drugs70} drugs at 70 to stay under 140.",
+            "college": "Stroke {ro:st85} and heart failure {ro:hf85} by 85, close to the reference (11% and 12%), with eGFR {ro:gfr85}. The price is {ro:drugs70} drugs at 70 in this model.",
+            "phd": "Stroke {ro:st85}, HF {ro:hf85}, eGFR {ro:gfr85} at 85, on {ro:drugs70} drugs at 70. Part of the remaining eGFR gap (reference 59) is the legacy of the years before 50."
+          },
+          "notice": {
+            "ms": "Eating less salt, moving more and not smoking help too.",
+            "hs": "Less salt, more exercise and not smoking help too, with or without drugs.",
+            "college": "Trials agree: each 10 mmHg off systolic pressure cuts strokes by about a quarter.",
+            "phd": "In trials, each 10 mmHg off systolic pressure lowered stroke by 27% and heart failure by 28% (Ettehad 2016)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#cmpChart",
+          "scroll": "#compare",
+          "text": {
+            "ms": "That's the tour: high blood pressure is silent, but it can be found and treated. Here is the same man under four plans. Which line stays highest at the bottom?",
+            "hs": "That's the tour: silent, measurable and treatable. Here are four plans for the same man. Compare the lower chart, the chance of staying free of all four illnesses.",
+            "college": "End of the tour. Four plans for the same man: compare event-free survival, and what aiming under 130 adds. Then try salt or smoking in Forty years.",
+            "phd": "End of the tour. Four plans, one man: weigh the gain from under 130 against its extra drugs. The model leaves out adverse effects."
           },
           "do": {
             "type": "next",

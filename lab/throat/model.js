@@ -48,7 +48,7 @@ function createThroat(node){
     return m;
   }
   // The outline of the 2D figure given a width. Cut open, it ends in a flat face.
-  function slab(part,outline,W,color,cut,power=3,moves=false){
+  function slab(part,outline,W,color,cut,power=3,moves=false,narrow=()=>1){
     const half=low?3:5, spots=[];
     for(let i=0;i<=half;i++){
       const s=-cos(i/half*PI/2);
@@ -66,7 +66,7 @@ function createThroat(node){
     if(moves) builders.push(centre);
     return loft(part,spots.length,n,color,(i,j)=>{
       const [s,k]=spots[i];
-      return [mx+(pts[j][0]-mx)*k,my+(pts[j][1]-my)*k,s];
+      return [mx+(pts[j][0]-mx)*k,my+(pts[j][1]-my)*k,s*narrow(j)];
     },moves,i=>[i>=half&&open?cut:color]);
   }
   // A wall round a passage. section(y) is worked out once a row, and at(p,y,a,t)
@@ -170,6 +170,18 @@ function createThroat(node){
     if(pose.push) b=mix(b,TB_PUSH,pose.push);
     const [dx,dy]=lift();
     b[5][1]+=dy*.6; b[4][1]+=dy*.3;
+    // The tongue lies against the soft palate, not in it.
+    const under=velum().slice(6).reverse();
+    for(let i=0;i<4;i++){
+      let best=1e9, q;
+      for(let k=0;k<4;k++){
+        const [a,c]=[under[k],under[k+1]], ex=c[0]-a[0], ey=c[1]-a[1], l=hypot(ex,ey);
+        const t=clamp(((b[i][0]-a[0])*ex+(b[i][1]-a[1])*ey)/l/l), x=a[0]+ex*t, y=a[1]+ey*t, d=hypot(b[i][0]-x,b[i][1]-y);
+        if(d<best){best=d;q=[x,y,-ey/l,ex/l,t]}
+      }
+      const out=(b[i][0]-q[0])*q[2]+(b[i][1]-q[1])*q[3];
+      if(out<2 && best<30) b[i]=[b[i][0]+q[2]*(2-out),b[i][1]+q[3]*(2-out)];
+    }
     // The underside gives way to the hyoid as it rises.
     return [[78,204],[98,188],[132,178],[172,173],[214,172],...b,[b[5][0]-14+dx*.5,b[5][1]+5],[262,299+dy],[232,298+dy*.8],[200,291+dy*.3],[150,281],[100,248],[82,226]];
   }
@@ -202,7 +214,7 @@ function createThroat(node){
     /* walls */
     const steps=(a,b,n)=>Array.from({length:n},(_,i)=>lerp(a,b,i/(n-1)));
     shell("pharynx",steps(90,362,low?10:13),from,open?0:PI/2,"--mucc",throatAt,(p,y,a,t)=>{
-      const roof=.35+.65*ease(84,112,y);
+      const roof=sqrt(1-(1-clamp((y-90)/24))**2);   // closed at the top
       return [p.front+(p.back+t-p.front)*round(sin(a),1),y,(p.wide+t)*sin(a)*roof];
     },4,true);
     shell("oesophagus",steps(356,455,low?10:12),-PI,open?0:PI,"--oesc",tubeAt,(p,y,a,t)=>{
@@ -212,11 +224,13 @@ function createThroat(node){
     /* the mouth */
     slab("palate",()=>[[80,152],[118,151],[156,151],[194,151],[232,150],[234,162],[196,163],[158,164],[122,165],[86,167]],44,"--bonec","--bonec",6);
     slab("tongue",tongue,42,"--tonguec","--ggc",2.6,true);
-    slab("softpalate",velum,26,"--velumc","--velum-l",4,true);
-    for(const side of sides) rod("mandible",curve([[246,168,side*66],[238,232,side*64],[190,262,side*54],[112,266,side*32],[80,252,0]],low?6:8),12,"--bonec");
-    for(const side of sides) ball("tonsils",()=>[304,226,side*33,9,15,6],"--lymphc");
+    // Its free edge narrows to fit the rounded back of the throat.
+    slab("softpalate",velum,21,"--velumc","--velum-l",4,true,j=>1-.7*((j<6?j:10-j)/5)**1.3);
+    const arch=half=>open?half:[...half,...half.slice(0,-1).reverse().map(([x,y,s,...r])=>[x,y,-s,...r])];
+    rod("mandible",arch(curve([[246,168,-66],[238,232,-64],[190,262,-54],[112,262,-34],[84,254,-14],[80,253,0]],low?7:9)),12,"--bonec");
+    for(const side of sides) ball("tonsils",()=>{const p=throatAt(226);return [p.front+10,226,side*(p.wide-9),7,13,5]},"--lymphc",true);
     /* the voice box and windpipe rise together */
-    for(const side of sides) rod("hyoid",()=>{const [dx,dy]=lift();return curve([[316,292,side*36],[288,300,side*27],[262,300,0]],low?4:6).map(([x,y,s],i)=>[x+dx,y+dy,s,.6+.1*i])},6,"--bonec",true);
+    rod("hyoid",()=>{const [dx,dy]=lift();return arch(curve([[312,292,-51],[290,299,-41],[266,300,-16],[262,300,0]],low?5:7).map(([x,y,s],i)=>[x+dx,y+dy,s,.6+.07*i]))},6,"--bonec",true);
     for(const side of sides){
       const cols=low?4:6, v=4;
       loft("thyroidcart",cols+2,2*v,"--cartc",(i,j)=>{
@@ -226,14 +240,14 @@ function createThroat(node){
       },true);
     }
     {
-      const k=low?(open?6:12):open?8:15, to=open?-PI:PI, start=open?0:-PI, sec=[[1,0],[1,.5],[1,1],[0,1],[0,.5],[0,0]];
+      const k=low?(open?6:12):open?8:15, to=open?-PI:2*PI, start=0, sec=[[1,0],[1,.5],[1,1],[0,1],[0,.5],[0,0]];
       loft("cricoid",k+2,6,"--cartc",(i,j)=>{
         const end=i===0||i===k+1, a=lerp(start,to,clamp((i-1)/(k-1))), rear=ease(-.2,1,cos(a)), [dx,dy]=lift();
         const [o,h]=end?[.5,.5]:sec[j];
         return [292+dx+lerp(29,42,o)*cos(a),lerp(lerp(380,350,rear),lerp(396,398,rear),h)+dy,lerp(20,27,o)*sin(a)];
       },true);
     }
-    shell("trachea",steps(399,452,low?7:12),-PI,open?0:PI,"--trachc",lift,([dx,dy],y,a,t)=>{
+    shell("trachea",steps(399,452,low?7:12),open?-PI:0,open?0:2*PI,"--trachc",lift,([dx,dy],y,a,t)=>{
       return [291+dx+(27+t)*cos(a)*(cos(a)>0?.85:1),y+dy,(22+t)*sin(a)];
     },4,true,(y,j)=>[Math.floor((y-399)/4.8)%2?"--trachc":"--ringc"]);
     /* the lid, its rims and the folds: kept whole when cut open */

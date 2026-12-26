@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
@@ -82,6 +82,11 @@ export async function checkThroat(browser, base, dir, timed = true) {
           const e = organ.epiglottis(i / 10);
           if (Math.abs(e.y - b.y) < b.ry && Math.abs(e.x - b.x) < b.rx && b.off - b.rs < e.w - 3) fail("Bolus in the epiglottis", e.w - b.off + b.rs);
         }
+        // The soft palate and tonsils stay inside the walls, the hyoid outside them.
+        for (const m of organ.meshes) if (["softpalate", "tonsils", "hyoid"].includes(m.part)) for (let i = 0; i < m.n; i++) {
+          const s = Math.abs(m.hp[3 * i]), y = 270 - m.hp[3 * i + 1], x = 215 - m.hp[3 * i + 2], p = organ.throatAt(y);
+          if (m.part === "hyoid" ? x > p.front && s < p.wide + 3 : x > p.front && (s > p.wide || x > p.front + (p.back - p.front) * organ.round(s, p.wide) + .5)) { fail(`${m.part} through the wall (${[x, y, s, p.front, p.back, p.wide].map(Math.round)})`, 1); break; }
+        }
         const tip = organ.epiglottis(1), wall = organ.throatAt(tip.y);
         if (tip.x > wall.back) fail("Epiglottis through the back wall", tip.x - wall.back);
         if (organ.pose.velum === 1) { const seal = organ.throatAt(142).back - mix(VEL_REST, VEL_UP, 1)[4][0]; if (seal < 0 || seal > 14) fail("Soft palate seal", seal); }
@@ -126,6 +131,31 @@ export async function checkThroat(browser, base, dir, timed = true) {
   await capture("choking");
   await page.click(".experiment header button");
   assert(await page.evaluate(() => !P.choke && !experiment.compare && organ.open && organ.pose.larynx === 0));
+
+  /* A full turn from four heights, cut open and whole, through the swallow. Look at these sheets after a change of shape. */
+  for (const view of ["open", "whole"]) for (const t of [-2.6, -.3, .4, .6]) {
+    const sheet = await page.evaluate(([view, t]) => {
+      document.querySelector(`[data-view=${view}]`).click();
+      organ.cam.labels = false;
+      const time = document.querySelector("#time"), c = document.createElement("canvas"), g = c.getContext("2d"), W = 330;
+      time.value = t; experiment.refresh();
+      c.width = 8 * W; c.height = 4 * W;
+      g.fillStyle = "#f8f5f1"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000"; g.font = "20px sans-serif";
+      [0, 35, -35, 75].forEach((pitch, row) => {
+        for (let k = 0; k < 8; k++) {
+          organ.cam.yaw = k * 45; organ.cam.pitch = pitch;
+          organ.step(0, 0); organ.draw();
+          const n = organ.node;
+          g.drawImage(n, (n.width - n.height) / 2, 0, n.height, n.height, k * W, row * W, W, W);
+          g.fillText(k * 45 + " / " + pitch, k * W + 6, row * W + 22);
+        }
+      });
+      organ.cam.labels = true;
+      return c.toDataURL();
+    }, [view, t]);
+    await writeFile(join(dir, `throat-turn-${view}-${t}.png`), Buffer.from(sheet.split(",")[1], "base64"));
+  }
+  await page.click(".experiment header button");
 
   /* camera, dark colours, export size */
   for (const [name, yaw] of [["Front", 0], ["Left", -90], ["Right", 90], ["Back", 180]]) {

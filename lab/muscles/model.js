@@ -7,7 +7,7 @@
 // can come apart or leave the part that holds it.
 function createMuscle(node){
   const cam={yaw:-34,pitch:16};
-  const stage=muscleStage(node,cam,{c:[0,14,0],r:150,least:150},490);
+  const stage=muscleStage(node,cam,{c:[0,14,0],r:150,least:150},490,130);
   const {model,meshes,low,tone,lathe,pipe,egg,curve,dot,paint}=stage;
   const {sin,cos,PI,min,max,sqrt,floor,round}=Math, D=PI/180;
   const ORIGIN=-150, CUT=-15, FACE=72, STRIP=122, INNER=150, END=213;   // rest positions along X

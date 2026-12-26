@@ -3,7 +3,7 @@
 // stretched about ninefold, so that there is room to see between the filaments.
 function createSarcomere(node){
   const cam={yaw:-30,pitch:16};
-  const stage=muscleStage(node,cam,{c:[0,0,0],r:104,least:104},350);
+  const stage=muscleStage(node,cam,{c:[0,0,0],r:104,least:104},350,150);
   const {model,meshes,low,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;
   const {sin,cos,PI,min,max,hypot,floor,abs,sign,atan2}=Math, D=PI/180;
   const UM=100, REST=2.85, HALF=REST*UM/2, A=THICK*UM/2, LONG=THIN*UM;
@@ -88,7 +88,7 @@ function createSarcomere(node){
     };
     const net=tone("--sr","--sr-line",.12);
     for(const s of [-1,1]){
-      triads.push(wall("ttubule",[[s*A-3.4,74],[s*A+3.4,74]],63,tone("--tt")));
+      triads.push(wall("ttubule",[[s*A-5,74],[s*A+5,74]],63,tone("--tt"),{gives:true}));
       wall("sr",[[s*(A+5),74],[s*(A+15),74],[s*(A+21),69],[s*(HALF-5),69]].sort((a,b)=>a[0]-b[0]),63,net,{gives:true});
     }
     wall("sr",[[-A+5,74],[-A+15,74],[-A+21,69],[-24,69],[0,68],[24,69],[A-21,69],[A-15,74],[A-5,74]].map(([x,r])=>[x,r]).sort((a,b)=>a[0]-b[0]),63,net);

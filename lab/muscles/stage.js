@@ -1,6 +1,6 @@
 // Shapes and drawing shared by the whole muscle and the sarcomere. Everything
 // runs along X. An angle of 0 points up and a quarter turn points to the reader.
-function muscleStage(node,cam,CENTRE,wide){
+function muscleStage(node,cam,CENTRE,wide,deep){
   const base=anatomyCanvas(node,cam,CENTRE), {scene,ctx,low}=base, {meshes}=scene;
   const {sin,cos,PI,min,max,abs,hypot}=Math, {v3}=R3D;
   const tone=(a,b,t=0)=>b?R3D.cmix(R3D.rgb(C(a)),R3D.rgb(C(b)),t):R3D.rgb(C(a));
@@ -115,8 +115,9 @@ function muscleStage(node,cam,CENTRE,wide){
   const material=(m,i)=>selected&&selected===(m.ids?m.ids[i]:m.part)?gold:m.palette?m.palette[i]:m.col;
   function paint(dots){
     const px=ctx.getTransform().a, w=node.width/px, h=node.height/px;
-    // Keep both ends in view on a narrow screen.
-    CENTRE.r=max(CENTRE.least,min(w,h)*.47*wide/w);
+    // Keep both ends in view, on a narrow screen and when the length stands upright.
+    const upright=abs(sin(cam.yaw*PI/180)*sin(cam.pitch*PI/180));
+    CENTRE.r=max(CENTRE.least,min(w,h)*.47*max(wide/w,1.1*(wide*upright+deep*Math.sqrt(1-upright*upright))/h));
     ctx.clearRect(0,0,w,h);
     scale=scene.begin(w,h,CENTRE);
     for(const m of meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);

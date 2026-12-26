@@ -106,14 +106,14 @@ async function common(page, dir, name, parts, first) {
   }));
 }
 
-// A full turn from four heights. Look at these sheets after a change of shape.
+// A full turn from five heights. Look at these sheets after a change of shape.
 async function sheet(page, dir, name) {
   const image = await page.evaluate(() => {
     const c = document.createElement("canvas"), g = c.getContext("2d"), W = 330, H = 236, home = { ...organ.cam };
     organ.cam.labels = false;
-    c.width = 8 * W; c.height = 4 * H;
+    c.width = 8 * W; c.height = 5 * H;
     g.fillStyle = "#f8f5f1"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000"; g.font = "16px sans-serif";
-    [0, 35, -35, 75].forEach((pitch, row) => {
+    [0, 35, -35, 75, -75].forEach((pitch, row) => {
       for (let k = 0; k < 8; k++) {
         organ.cam.yaw = k * 45; organ.cam.pitch = pitch;
         organ.step(0, 0); organ.draw();
@@ -126,6 +126,21 @@ async function sheet(page, dir, name) {
   });
   await writeFile(join(dir, `muscles-turn-${name}.png`), Buffer.from(image.split(",")[1], "base64"));
 }
+
+// Fully stretched out, the model stays inside the picture from wherever it is seen.
+const cutOff = page => page.evaluate(() => {
+  const home = { ...organ.cam }, w = organ.node.clientWidth, h = organ.node.clientHeight, out = [];
+  organ.cam.labels = false;
+  for (let pitch = -85; pitch <= 85; pitch += 17) for (let yaw = 0; yaw < 360; yaw += 30) {
+    organ.cam.yaw = yaw; organ.cam.pitch = pitch; organ.draw();
+    for (const m of organ.meshes) for (let i = 0; i < m.n; i++) {
+      const x = m.sp[2 * i], y = m.sp[2 * i + 1];
+      if (x < 0 || x > w || y < 0 || y > h) { out.push(yaw + "/" + pitch); i = m.n; }
+    }
+  }
+  Object.assign(organ.cam, home); experiment.refresh();
+  return [...new Set(out)];
+});
 
 async function checkMuscle(page, dir) {
   await common(page, dir, "muscle", ["muscle", "tendon", "epimysium", "fascicle", "perimysium", "spindle", "gto", "motornerve", "fibre", "endomysium",
@@ -154,6 +169,8 @@ async function checkMuscle(page, dir) {
     assert(Math.abs(short.nerve.r - long.nerve.r) < .01, "The far end of the nerve moved");
     for (const s of [long, short]) assert(s.coat.x0 < s.tendon.x0 + 75, "The belly left its tendon");
     if (view === "whole") for (const s of [long, short]) assert(s.belly.x1 > s.tendon.x1 - 60 && s.belly.x1 < s.tendon.x1, "The belly left its second tendon");
+    await page.evaluate(() => organ.setPose(2.85, 1));
+    assert.deepEqual(await cutOff(page), [], "The muscle is cut off");
     await sheet(page, dir, view);
   }
   await page.click('[data-view="open"]');
@@ -238,7 +255,7 @@ async function checkSarcomere(page, dir) {
   await page.selectOption("select", "off"); await run(page, 12);
   const relaxed = await check();
   assert(relaxed.roll < .05 && relaxed.sl > 2.8 && relaxed.says === "Relaxed");
-  await capture(page, dir, "relaxed"); await sheet(page, dir, "sarcomere-long");
+  await capture(page, dir, "relaxed"); assert.deepEqual(await cutOff(page), [], "The sarcomere is cut off"); await sheet(page, dir, "sarcomere-long");
   await page.selectOption("select", "tetanus"); await run(page, 15);
   const pulling = await check();
   assert(pulling.roll > .2 && pulling.sl < 2.45 && pulling.force > .5 && pulling.says === "Pulling", JSON.stringify(pulling));

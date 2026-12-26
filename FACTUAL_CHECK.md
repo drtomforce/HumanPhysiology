@@ -285,7 +285,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Fasting: fuels by the day | gluconeogenesis ~50% of glucose output after 14 h, ~2/3 by 22 h, 82% at 22–36 h, >90% after 42 h, so liver glycogen is almost gone by the middle of the second day; ketones 2–3 mmol/L on day 3, 4–5 on day 7, 7–8 after weeks; urinary nitrogen ~12 g/day early, 4–5 after weeks | ketones supply ~a quarter of the brain's energy after 3.5 days and about two-thirds after 5–6 weeks (the fasting page's model gives 42% on day 3: #165); kidneys ~20% of glucose output overnight, ~half after 5–6 weeks; children under six make ~7 mg/kg/min of glucose (adults ~2.3) and after 30 h average ~2.9 mmol/L glucose, 3.7 ketones | fasting (`const:FM`, `fn:run`), liver, kidneys, pancreas, brain | `landau1996`, `rothman1991`, `hasselbalch1994`, `owen1969`, `bier1977`, `haymond1982` (abstracts looked up 2026-12-23); `cahill2006`, `owen1967` |
 | Insulin and glucagon timing | insulin peaks with or just after glucose: ~12 min after it at each meal in the model (`PHYSIO.insulin`; its code comment says ~20–30 min) | insulin falls and glucagon rises in the run | body, pancreas, liver | `boron3` ch. 51 |
 | Sleep architecture | ~5 cycles of ~90 min in 7.5 h | N1 ~4%, N2 ~49%, N3 ~20%, REM ~26%; first REM after ~80 min | body, brain | `aasm3`; `carskadon2017` |
-| Gastric emptying, transit times | Water t½ ~10–20 min; solids lag, then ~2–4 kcal/min; fatty meals 3–4 h in the stomach | Small intestine 3–5 h; colon ~20–40 h; whole gut ~10–70 h | body, gut | `guyton14` ch. 64; `lewis1997` |
+| Gastric emptying, transit times | Water t½ ~10–20 min; solids lag, then ~2–4 kcal/min; fatty meals 3–4 h in the stomach | Small intestine 3–5 h; colon ~20–40 h; whole gut ~10–70 h | body, gut | `guyton14` ch. 64; `lewis1997`; `marathe2013` (full text looked up 2026-12-26: 1–4 kcal/min in health) |
 | Conduction velocities (Aα, Aβ, Aδ, B, C) | Aα / Ia 70–120 m/s (clinical motor 45–60 in the legs, ~55–65 in the arms); Aβ 35–75; Aδ 5–30; B 3–15; C 0.5–2; corticospinal ~60 (fastest); synaptic delay ~0.5–1 ms | knee jerk ~21 ms; tibial nerve to cortex ~40 ms (P40); cortex to quadriceps ~25 ms | body, brain | `kandel6` ch. 9; `purves2`; `guyton14` ch. 47 |
 | Lymph flow (thoracic duct) | ~1–1.5 mL/min; ~8 L/day of afferent lymph, ~4 L/day reach the veins | ~3× in the run (model); intestinal lymph up several-fold after a fatty meal | body, spleen (`fn:dayAt`: 1.2 mL/min awake, ×0.8 lying still, up to +60% with chyle, ×3.2 in the run) | `guyton14` ch. 16; `levick2010` (the hs text's "20 L filtered, a few litres left" is the classic view: #17) |
 | Blood neutrophils, lymphocytes | neutrophils ~3.2 (early morning) → ~4.1 ×10⁹/L (afternoon); lymphocytes ~2.6 (midnight) → ~1.8 ×10⁹/L (late morning) | run: neutrophils ~5–5.6, lymphocytes ~3.1 then ~1.5 an hour after | body, spleen (`const:LYMPHO_KF`) | `haus1999`; `campbell2018` |
@@ -366,19 +366,19 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
 | 2 ✅ | Heart | 1,431 | 2026-12-24 | #55, #148, #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
-| 4 ✅ | Kidneys | 1,269 | 2026-12-24 | #21, #52 |
+| 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
-| 6 ✅ | Stomach & gut | 1,507 | 2026-12-25 | |
+| 6 ✅ | Stomach & gut | 1,533 | 2026-12-26 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
 | 8b ✅ | Muscles | 1,112 | 2026-12-25 | #25, #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
-| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-25 | #48, #159, #178 |
+| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-26 | #48, #159, #178 |
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | #159 |
 | 8f ✅ | Eyes | 1,031 | 2026-12-25 | #48 |
-| 8g ✅ | Ears | 1,038 | 2026-11-27 | |
-| 8h ✅ | Throat | 1,003 | 2026-11-28 | |
-| 8i ✅ | Endocrine glands | 1,233 | 2026-11-30 | #60 |
+| 8g ✅ | Ears | 1,062 | 2026-12-26 | |
+| 8h ✅ | Throat | 1,013 | 2026-12-26 | |
+| 8i ✅ | Endocrine glands | 1,255 | 2026-12-26 | #60 |
 | 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
 | 8l ✅ | Spleen & lymph nodes | 1,182 | 2026-12-21 | #20 |
@@ -399,9 +399,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,794 re-checked, 52 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-25 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,344 verified, 481 failed, 601 partial | 2026-12-25 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,067 citations removed | 2026-12-25 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,824 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-26 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,385 verified, 498 failed, 622 partial | 2026-12-26 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,097 citations removed | 2026-12-26 |
 
 ## First steps
 

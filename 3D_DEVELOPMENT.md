@@ -60,7 +60,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation. The page has its own copy of the model, with picking and the page's names |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
+| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen, gut and throat: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -151,6 +151,12 @@ Ten organs are live, each in `organs/<organ>.html`. To review one, compare the l
 | Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
 | Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
 
+In the lab, waiting for owner review (not on the site yet):
+
+| Organ | Lab check | To review |
+|---|---|---|
+| Throat: one swallow | `node lab/tests/lab-check.mjs throat` | 1.4 / 7.8 averaged over frames in cloud tests, redrawn 30 times a second (one redraw at 4× is about twice that), 1,437 faces cut open. Compare a sip of water with and without A stroke at -0.5 and 0.3 s, then tick Thicken drinks. Look from behind with Whole. Judge whether the two streams round the larynx are clear, and whether bread should split too. `lab/throat/README.md` lists what is illustrative. Fact: what is swallowed divides round the epiglottis and larynx and runs down both piriform recesses (the page's glossary says the pockets channel liquid). Fact: the inverted epiglottis bends, its tip pointing down behind the arytenoids. If it is liked, the vocal folds from above are the linked close-up |
+
 The rides are on the main site, in `rides/heart/`. Notes still open for the owner:
 
 | Ride | Check | To review |
@@ -166,11 +172,11 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-The rides through the heart, the gut and the kidney are live (see Status). None is queued. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
+The throat's swallow is in the lab, ready for owner review (see Status). The rides through the heart, the gut and the kidney are live. None is queued. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
 
 ### Next
 
-1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin, throat.
+1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin.
 
 ## Blueprint for the other organs
 

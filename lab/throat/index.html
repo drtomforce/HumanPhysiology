@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>The throat · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css"><link rel="stylesheet" href="style.css">
+<header><a href="../index.html">← 3D physiology lab</a></header>
+<h1>The throat</h1>
+<p>Follow one swallow past the airway. Compare a healthy swallow with one two days after a stroke, when the reflex fires late.</p>
+<nav aria-label="Simulation"><label>What goes down <select><option value="w5">Sip of water</option><option value="w20">Gulp of water</option><option value="thick">Thickened drink</option><option value="solid">Bread</option></select></label><button id="play">Pause</button><button id="again">Swallow again</button><output></output></nav>
+<main><section><h2>One swallow in 3D</h2>
+<canvas height="500" data-export-name="One swallow, 3D" role="img" aria-label="The throat in 3D during one swallow: the soft palate lifts, the voice box rises, the epiglottis tips over the airway and the food or drink passes on both sides of it into the food pipe. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Start view</button><button data-view="open" aria-pressed="true">Cut open</button><button data-view="whole" aria-pressed="false">Whole</button></div>
+<p>The voice box rises under the epiglottis, and what you swallow runs down on both sides of it.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>The same swallow on the diagram</h2>
+<svg id="swallowFig" class="xray" data-export-name="One swallow, 2D" viewBox="180 60 230 380" role="img" aria-label="The throat from the side as on an X-ray video, at the same moment"></svg>
+<h2>What happens when</h2>
+<svg id="trace" viewBox="0 0 480 180" role="img" aria-label="When food is in the throat, the soft palate is up, the airway is shut, breath is held and the top valve is open. Red marks food at an open airway. Dashed boxes show the healthy swallow when compared."></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="reference.js"></script><script src="parts.js"></script><script src="model.js"></script><script src="page.js"></script></html>

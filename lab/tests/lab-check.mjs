@@ -9,6 +9,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { checkHeart } from "./heart.mjs";
 import { checkConduction } from "./conduction.mjs";
+import { checkThroat } from "./throat.mjs";
 import { changedPaths, timingScope } from "./scope.mjs";
 import { createRequire } from "node:module";
 import { existsSync, mkdtempSync } from "node:fs";
@@ -21,7 +22,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars,
+const checks = {heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat,
   spleen:async(browser,base,dir,timed)=>{
     await checkWhole(browser,base,dir,"spleen",timed);
     await checkWhole(browser,base,dir,"spleen",timed,"closeup");

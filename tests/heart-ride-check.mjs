@@ -102,7 +102,7 @@ async function oxygen(){
   await f.evaluate(() => __ride.go(10)); await f.click(".ride-show"); ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.coronary === "lad"), "Show in the figure selects the artery in the coronary figure");
   f = await ride("[data-ride=lad]"); ok(/^11 of 16/.test(await where(f)), "Start at begins at the chosen artery"); await shut(pg);
   await pg.evaluate(() => OrganPage.set({ sel: { ...OrganPage.state().sel, coronary: "pulmonaryVeins" } })); f = await ride("[data-ride=pulmonaryVeins]"); ok(/^5 of 16/.test(await where(f)), "and at the first one it shares with the figure"); await shut(pg);
-  await pg.click("#rideOxygen a"); await pg.waitForFunction(() => /ride=breath/.test(location.search) && HumanPhysiology.store.get().breath === "oxygenIn", null, { timeout: 15000 }).then(() => ok(true, "the link leads to the oxygen journey on the body"), () => ok(false, "the link leads to the oxygen journey on the body " + pg.url())); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
+  await pg.click("#rideOxygen a"); await pg.waitForFunction(() => /ride=breath/.test(location.search) && window.HumanPhysiology?.store.get().breath === "oxygenIn", null, { timeout: 15000 }).then(() => ok(true, "the link leads to the oxygen journey on the body"), () => ok(false, "the link leads to the oxygen journey on the body " + pg.url())); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
 async function oxygenPhone(){
   const { pg, errs, shot } = await page({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: "dark" });

@@ -60,7 +60,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
 | `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation. The page has its own copy of the model, with picking and the page's names |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen, gut and throat: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
+| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen, gut, throat and muscles: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -156,6 +156,7 @@ In the lab, waiting for owner review (not on the site yet):
 | Organ | Lab check | To review |
 |---|---|---|
 | Throat: one swallow | `node lab/tests/lab-check.mjs throat` | 1.8 / 9.3 averaged over frames in cloud tests, redrawn 30 times a second (one redraw at 4× is about twice that), 1,449 faces cut open. The check saves full turns from four heights at four moments (`throat-turn-*.png`). Compare a sip of water with and without A stroke at -0.5 and 0.3 s, then tick Thicken drinks. Look from behind with Whole. Judge whether the two streams round the larynx are clear, and whether bread should split too. `lab/throat/README.md` lists what is illustrative. Fact: what is swallowed divides round the epiglottis and larynx and runs down both piriform recesses (the page's glossary says the pockets channel liquid). Fact: the inverted epiglottis bends, its tip pointing down behind the arytenoids. If it is liked, the vocal folds from above are the linked close-up |
+| Muscles: whole muscle, one sarcomere | `node lab/tests/lab-check.mjs muscles` | Muscle 2.2 / 8.6, 2,850 faces cut open, redrawn 30 times a second. Sarcomere 1.7 / 8.1, 3,019 faces, redrawn 20 times a second. These are averages over frames in cloud tests, and one redraw at 4× is about two and three times as long. The check saves full turns from four heights (`muscles-turn-*.png`). Play the run, then tick A cramp and Stretch it. In the sarcomere compare No impulses with 50 a second, then set ATP to 0. Judge whether the steps out of the cut read as one zoom, and whether 20 pictures a second are smooth enough. `lab/muscles/README.md` lists what is illustrative. Fact: each thick filament lies among six thin ones, and each thin one among three thick ones. Fact: a muscle keeps nearly the same volume as it shortens, so it gets thicker. If it is liked, the fibres of one motor unit, scattered through the muscle and called up with effort, are a good next step |
 
 The rides are on the main site, in `rides/heart/`. Notes still open for the owner:
 
@@ -172,11 +173,11 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-The throat's swallow is in the lab, ready for owner review (see Status). The rides through the heart, the gut and the kidney are live. None is queued. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
+The throat's swallow and the muscles are in the lab, ready for owner review (see Status). The rides through the heart, the gut and the kidney are live. None is queued. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
 
 ### Next
 
-1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin.
+1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, reproductive, skin.
 
 ## Blueprint for the other organs
 

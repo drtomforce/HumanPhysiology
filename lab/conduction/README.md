@@ -11,3 +11,5 @@ Open index.html from disk. The 3D heart and the deep dive's 2D figure run side b
 Illustrative: the wall's shape and thickness, the paths of the Purkinje fibres, and the order in which the wave reaches points inside each chamber. The start and end of each wave, the PR interval and the QRS width are the page's. In atrial fibrillation the wavelets are drawn at the rates of the page's ECG baseline.
 
 Review Mobitz I against Mobitz II (where the bar appears), left against right bundle branch block, and complete block, where the atria and ventricles light up independently.
+
+Live on the heart page (section Conduction system), as `condView`. The model there is a copy of `anatomy.js` and `model.js` with the page's names, picking of the chambers and vessels, and a keyboard list of parts. Change both.

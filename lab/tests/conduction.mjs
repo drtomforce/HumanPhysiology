@@ -110,7 +110,8 @@ export async function checkConduction(browser, base, dir, timed = true) {
         if (vo === 0 && v > 0) wrong("ventricles lit alone");
         if (vo > .9 && vr >= 260) { n.full++; if (v < 1) wrong("ventricles not all lit"); }
         for (const [k, part] of [["inter","internodal"],["bach","bachmann"],["his","his"],["rbb","rbb"],["laf","lbb"]]) if (dot(k)) { if (k === "his") n.his++; if (!(lit(part) > 0)) wrong(part + " dark"); }
-        if (!!c.av.getAttribute("style") !== m.now.held > 0) wrong("AV node");
+        if (!!c.av.getAttribute("style") !== Math.max(m.now.held, m.now.ectopic) > .05) wrong("AV node");
+        if ((c.bars[0].getAttribute("d") !== "") !== !!(m.now.blocked || /^[lr]bbb$/.test(id))) wrong("bar");
         n.left = Math.max(n.left, lit("lbb")); n.right = Math.max(n.right, lit("rbb"));
         if (m.now.blocked) { n.blockedAt[m.now.blocked] = 1; if (m.now.blocked === "his" && Math.max(...m.wires.find(w => w.part === "his").lit.slice(-4)) > 0) wrong("passed the block"); }
         // the muscle squeezes only after the wave has reached it

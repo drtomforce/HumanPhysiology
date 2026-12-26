@@ -1,0 +1,97 @@
+/* Colours and figure styles from organs/throat.html. */
+:root{
+  --skinc:#f1d9c6; --skin-l:#c9a186; --bonec:#efe4cf; --bone-l:#cdbb98; --brainc:#f3e6e8; --cordc:#f2dca0; --vertc:#ece2cc;
+  --nasalc:#e9f2f8; --nasal-l:#b9cddb; --turbc:#f2c2b8; --mucc:#f6d0c6; --muc-l:#d99a8e; --tonguec:#e0828a; --tongue-l:#b95a62; --ggc:#c96a72;
+  --velumc:#e89aa0; --velum-l:#c06a72; --lymphc:#d9b25a; --lymph-l:#a88430; --toothc:#fbfaf4; --tooth-l:#cfc7b4;
+  --cartc:#dfe8ee; --cart-l:#9fb2c2; --vestc:#fbe8e2; --foldc:#f4f1ea; --fold-l:#b8a99a; --ventc:#efb7ad; --epic:#f0a99a; --epi-l:#c97a6c;
+  --trachc:#f3e3e0; --ringc:#c9d5de; --thyc:#c9707e; --thy-l:#9a4b58; --ptc:#e0a030; --uesc:#b4564e; --oesc:#e4a094; --oes-l:#a85a50;
+  --nervec:#e0b020; --airc:#4f9fe0; --bolus:#7a5a2e; --lumpc:#8a5a3a; --snorec:#8a5cc4; --maskc:rgba(80,160,220,.25); --mask-l:#3f8fd0; --madc:#9ad0c0;
+  --flowc:#2a78d6; --specc:#c2414b; --noisec:#b0a8a0; --effc:#1b9e77; --spo2c:#d9473a; --apc:#d9473a; --hypoc:#e08a1b; --hypc:#5b62b3; --remc:rgba(194,86,154,.35); --posc:#c9a186;
+  --g-bg:#3a1e1c; --g-phar:#a3524c; --g-glot:#1e0d0c; --g-ring:#d8a8a0; --g-fold:#f6f2ea; --g-fold-l:#c8b8a8; --g-red:#e88070; --g-vent:#d97a70; --g-ae:#c86a62; --g-ary:#d98a80; --g-epi:#f0b0a0; --g-nod:#ffffff;
+  --grid:#ebe4dc; --ok:#1b9e77; --warn:#d9473a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --skinc:#4a3a32; --skin-l:#8a6a58; --bonec:#4a4234; --bone-l:#857558; --brainc:#3a3036; --cordc:#6a5a30; --vertc:#4e4636;
+    --nasalc:#22343c; --nasal-l:#4a6a7c; --turbc:#7a4a44; --mucc:#5e3a36; --muc-l:#9a6a5e; --tonguec:#9a4a52; --tongue-l:#d07880; --ggc:#c06a72;
+    --velumc:#a85a62; --velum-l:#e08890; --lymphc:#8a7030; --lymph-l:#c8a850; --toothc:#d8d4c8; --tooth-l:#9a9280;
+    --cartc:#34444e; --cart-l:#7a92a6; --vestc:#4a3432; --foldc:#d8d2c6; --fold-l:#8a7c70; --ventc:#9a5a52; --epic:#b0685c; --epi-l:#e09a8a;
+    --trachc:#3e3230; --ringc:#5a6a76; --thyc:#9a4a58; --thy-l:#d07888; --ptc:#c08820; --uesc:#c86a62; --oesc:#8a5048; --oes-l:#d0887a;
+    --nervec:#c8a030; --airc:#6ab0ec; --bolus:#d8b070; --lumpc:#c08a60; --snorec:#a98ae0; --maskc:rgba(100,170,230,.22); --mask-l:#6ab0ec; --madc:#5a9a88;
+    --flowc:#4a95ec; --specc:#ec6a72; --noisec:#6a625c; --effc:#3fc896; --spo2c:#ec6a5c; --apc:#ec6a5c; --hypoc:#f0a040; --hypc:#8a90e0; --remc:rgba(194,86,154,.4); --posc:#8a6a58;
+    --grid:#34302c; --ok:#3fc896; --warn:#ec6a5c;
+  }
+}
+:root[data-theme="dark"]{
+  --skinc:#4a3a32; --skin-l:#8a6a58; --bonec:#4a4234; --bone-l:#857558; --brainc:#3a3036; --cordc:#6a5a30; --vertc:#4e4636;
+  --nasalc:#22343c; --nasal-l:#4a6a7c; --turbc:#7a4a44; --mucc:#5e3a36; --muc-l:#9a6a5e; --tonguec:#9a4a52; --tongue-l:#d07880; --ggc:#c06a72;
+  --velumc:#a85a62; --velum-l:#e08890; --lymphc:#8a7030; --lymph-l:#c8a850; --toothc:#d8d4c8; --tooth-l:#9a9280;
+  --cartc:#34444e; --cart-l:#7a92a6; --vestc:#4a3432; --foldc:#d8d2c6; --fold-l:#8a7c70; --ventc:#9a5a52; --epic:#b0685c; --epi-l:#e09a8a;
+  --trachc:#3e3230; --ringc:#5a6a76; --thyc:#9a4a58; --thy-l:#d07888; --ptc:#c08820; --uesc:#c86a62; --oesc:#8a5048; --oes-l:#d0887a;
+  --nervec:#c8a030; --airc:#6ab0ec; --bolus:#d8b070; --lumpc:#c08a60; --snorec:#a98ae0; --maskc:rgba(100,170,230,.22); --mask-l:#6ab0ec; --madc:#5a9a88;
+  --flowc:#4a95ec; --specc:#ec6a72; --noisec:#6a625c; --effc:#3fc896; --spo2c:#ec6a5c; --apc:#ec6a5c; --hypoc:#f0a040; --hypc:#8a90e0; --remc:rgba(194,86,154,.4); --posc:#8a6a58;
+  --grid:#34302c; --ok:#3fc896; --warn:#ec6a5c;
+}
+.p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.p-label.sm{ font-size:10.5px; }
+.p-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.p-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .labels{ display:none; }
+.p-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+[data-part]:hover:not(.p-hit), [data-part].is-sel:not(.p-hit){ filter:brightness(1.06) drop-shadow(0 0 1.5px var(--ink)); cursor:pointer; }
+.p-hit:hover, .p-hit.is-sel{ stroke:var(--ink); stroke-opacity:.18; cursor:pointer; }
+/* the head and neck */
+.skin{ fill:var(--skinc); stroke:var(--skin-l); stroke-width:1.4; }
+.bone{ fill:var(--bonec); stroke:var(--bone-l); stroke-width:1; }
+.brain{ fill:var(--brainc); pointer-events:none; }
+.cord{ fill:var(--cordc); opacity:.7; pointer-events:none; }
+.vert{ fill:var(--vertc); stroke:var(--bone-l); stroke-width:1; }
+.nasal{ fill:var(--nasalc); stroke:var(--nasal-l); stroke-width:1; }
+.turb{ fill:var(--turbc); stroke:var(--muc-l); stroke-width:.8; }
+.pharynx{ fill:var(--nasalc); }
+.pwall{ fill:none; stroke:var(--muc-l); stroke-width:5; stroke-linecap:round; opacity:.8; }
+.lymph{ fill:var(--lymphc); stroke:var(--lymph-l); stroke-width:1; }
+.lymph.faint{ opacity:.55; }
+.lymph.big{ opacity:.85; }
+.torus{ fill:none; stroke:var(--muc-l); stroke-width:3; }
+.tooth{ fill:var(--toothc); stroke:var(--tooth-l); stroke-width:1; }
+.mad{ fill:var(--madc); stroke:var(--ok); stroke-width:1; opacity:0; }
+.tongue{ fill:var(--tonguec); stroke:var(--tongue-l); stroke-width:1.2; }
+.gg{ fill:none; stroke:var(--ggc); stroke-width:1.2; opacity:.7; stroke-linecap:round; }
+.velum{ fill:var(--velumc); stroke:var(--velum-l); stroke-width:1.1; }
+.cart{ fill:var(--cartc); stroke:var(--cart-l); stroke-width:1.1; }
+.cart.faint{ opacity:.45; }
+.cart-o{ fill:none; stroke:var(--cart-l); stroke-width:1.4; stroke-dasharray:4 2; }
+.lumen{ fill:var(--nasalc); }
+.nerve.faint{ opacity:.5; }
+.vest{ fill:var(--vestc); opacity:.8; pointer-events:none; }
+.vfold{ fill:var(--foldc); stroke:var(--fold-l); stroke-width:1; }
+.vfold-v{ fill:var(--ventc); }
+.aef{ fill:none; stroke:var(--epi-l); stroke-width:2; }
+.epi{ fill:var(--epic); stroke:var(--epi-l); stroke-width:1; }
+.trachea{ fill:var(--trachc); stroke:var(--cart-l); stroke-width:1; }
+.ring{ stroke:var(--ringc); stroke-width:5; stroke-linecap:round; }
+.trach-m{ stroke:var(--oes-l); stroke-width:1.4; opacity:.6; }
+.thyroid{ fill:var(--thyc); stroke:var(--thy-l); stroke-width:1; }
+.thyroid.faint{ opacity:.35; }
+.parathy{ fill:var(--ptc); stroke:var(--thy-l); stroke-width:.6; }
+.ues{ fill:var(--uesc); }
+.oes{ fill:var(--oesc); stroke:var(--oes-l); stroke-width:1; }
+.oes-l{ fill:none; stroke:var(--nasalc); stroke-linecap:round; }
+.nerve{ fill:none; stroke:var(--nervec); stroke-width:2; stroke-dasharray:5 3; opacity:.85; }
+.airdot{ fill:var(--airc); }
+.bolus{ fill:var(--bolus); }
+.lump{ fill:var(--lumpc); stroke:var(--ink); stroke-width:.6; }
+.snore{ fill:none; stroke:var(--snorec); stroke-width:1.6; stroke-linecap:round; }
+.mask{ fill:var(--maskc); stroke:var(--mask-l); stroke-width:1.5; }
+.hose{ fill:none; stroke:var(--mask-l); stroke-width:6; stroke-linecap:round; opacity:.7; }
+.cpap-t{ fill:var(--mask-l); font-weight:600; }
+.xray .skin{ fill:#2a2a2e; stroke:#55555c; } .xray .bone, .xray .vert{ fill:#c8c8cc; stroke:#e8e8ec; } .xray .brain, .xray .cord{ fill:#333338; }
+.xray .nasal, .xray .pharynx, .xray .lumen{ fill:#1a1a1e; } .xray .tongue, .xray .velum, .xray .turb, .xray .epi, .xray .vfold-v, .xray .vest, .xray .trachea, .xray .oes, .xray .thyroid{ fill:#4a4a50; stroke:#6a6a72; }
+.xray .cart, .xray .vfold{ fill:#8a8a92; stroke:#a8a8b0; } .xray .lymph{ fill:#55555c; stroke:#6a6a72; } .xray .bolus{ fill:#f8f8f2; } .xray .ues{ fill:#6a6a72; }
+.xray .airdot{ fill:#6ab0ec; } .xray .tooth{ fill:#f0f0f0; } .xray .ring{ stroke:#9a9aa2; } .xray .pwall{ stroke:#6a6a72; } .xray .gg{ stroke:#6a6a72; }
+.xray .p-label.halo{ stroke:#2a2a2e; fill:#e8e8ec; } .xray .p-lead{ stroke:#8a8a92; }
+#swallowFig{height:440px;width:auto;max-width:100%;aspect-ratio:230/380;margin:0 auto}
+#swallowFig [data-part].chosen{filter:drop-shadow(0 0 3px #d69510);stroke:#d69510;stroke-width:2.5}
+#trace{height:auto;max-height:220px;margin-top:.6rem}
+#trace text{font:500 11px var(--sans);fill:var(--muted)}

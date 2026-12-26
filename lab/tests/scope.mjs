@@ -6,9 +6,9 @@ export function timingScope(organs, requested, paths) {
   }
   if (!requested.length || paths.some(p => p.startsWith("lab/shared/"))) return organs;
   return organs.filter(name => requested.includes(name) ||
-    (["brain","kidneys","eyes","ears","lungs","pancreas","liver","spleen","gut"].includes(name) && paths.includes("lab/experiment.js")) ||
+    (["brain","kidneys","eyes","ears","lungs","pancreas","liver","spleen","gut","throat"].includes(name) && paths.includes("lab/experiment.js")) ||
     paths.some(p=>p.startsWith("lab/"+name+"/") && p.endsWith(".js")) ||
-    (["brain","kidneys","ears","pancreas","liver","spleen","gut"].includes(name) && paths.includes("lab/whole.js")));
+    (["brain","kidneys","ears","pancreas","liver","spleen","gut","throat"].includes(name) && paths.includes("lab/whole.js")));
 }
 
 // Include committed branch changes, staged and unstaged edits and new files.

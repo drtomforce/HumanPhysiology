@@ -983,6 +983,7 @@
       "title": "The silent pressure",
       "blurb": "Give a man high blood pressure that he can't feel, follow him for forty years, then find out what treatment can still save.",
       "minutes": 6,
+      "next": "weight-comes-back",
       "steps": [
         {
           "target": ".gx-otp",
@@ -1138,6 +1139,205 @@
             "hs": "That's the tour: silent, measurable and treatable. Here are four plans for the same man. Compare the lower chart, the chance of staying free of all four illnesses.",
             "college": "End of the tour. Four plans for the same man: compare event-free survival, and what aiming under 130 adds. Then try salt or smoking in Forty years.",
             "phd": "End of the tour. Four plans, one man: weigh the gain from under 130 against its extra drugs. The model leaves out adverse effects."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight-comes-back",
+      "page": "obesity",
+      "title": "Why weight comes back",
+      "blurb": "Follow one woman's weight for forty years, put her on a diet, then on a drug, and see how her body pushes back.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "Why is weight so hard to lose, and so quick to come back? This tour follows one woman from 40 to 80. The answer isn't a weak will: her body pushes back.",
+            "hs": "Why does lost weight come back? This tour follows one woman from 40 to 80: first untreated, then on a diet, then on a drug that lowers her appetite. Watch how her body answers.",
+            "college": "Obesity is a chronic disease with a biology of its own. This tour follows one woman from 40 to 80, untreated, on a diet and on semaglutide, to see how her body defends its weight.",
+            "phd": "One modelled woman, 40 to 80: untreated, under a constant dietary effort, and on semaglutide, then off it. The theme is feedback control of energy intake."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#obFig",
+          "scroll": "#cascade",
+          "text": {
+            "ms": "Fat isn't only a store of energy. It sends signals around the body. These are the parts that feel it when there is a lot of it. Tap one.",
+            "hs": "Fat tissue makes hormones, so extra fat reaches far: the pancreas, liver, throat, knees and heart. Tap a part to see how.",
+            "college": "Adipose tissue is an endocrine organ. Its targets here: the pancreas, liver, airway, knees and heart. Tap one.",
+            "phd": "Adipose tissue as an endocrine organ, and what it reaches: islets, liver, upper airway, knee and heart. Tap one for its state at the playhead's age."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#obFig [data-part]"
+          }
+        },
+        {
+          "target": "#ySliders .sl:has(#sl-bmi)",
+          "text": {
+            "ms": "BMI compares weight with height. At 40 this woman's is 24, which is healthy. From 30 it is called obesity. Drag this slider to 35.",
+            "hs": "BMI is weight divided by height squared. At 40 hers is 24, in the healthy range; obesity starts at 30. Drag the slider to 35.",
+            "college": "The reference woman has a BMI of 24 kg/m² at 40. Drag it to 35: class II obesity (35 to 39.9).",
+            "phd": "Reference: BMI 24 kg/m² at 40, 1.65 m, stable. Set it to 35 (class II obesity), untreated."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-bmi",
+            "from": 35,
+            "to": 35
+          }
+        },
+        {
+          "target": "#yRO60 .ro:has([data-ro=\"lep60\"])",
+          "scroll": "#yRO60",
+          "scenario": "obese",
+          "text": {
+            "ms": "Say she also gains half a kilo a year. At 60 her blood carries {ro:lep60} of leptin, the hormone that says \"enough stored\". A lean woman has 17. But her brain has stopped listening well.",
+            "hs": "She now also gains 0.5 kg a year, untreated. At 60 her leptin, which tells the brain how much fat is stored, is {ro:lep60}, against 17 in the lean woman. Yet her brain answers it poorly: leptin resistance.",
+            "college": "Now with a gain of 0.5 kg a year, untreated. At 60: leptin {ro:lep60} (reference 17), HOMA-IR {ro:homa60} (1.2) and liver fat {ro:lf60}. High leptin without less appetite is leptin resistance.",
+            "phd": "With a gain of 0.5 kg/yr, untreated, at 60: leptin {ro:lep60} (reference 17), adiponectin {ro:adi60} (13), HOMA-IR {ro:homa60} (1.2), liver fat {ro:lf60}. Leptin tracks fat mass; the response to it is blunted."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#rRO",
+          "scroll": "#rRO",
+          "scenario": "obese",
+          "text": {
+            "ms": "By 80 her chance of type 2 diabetes is {ro:dm80} in this model. For the lean woman it is 14%. Worn knees and heart trouble become more likely too.",
+            "hs": "By 80 her chance of type 2 diabetes is {ro:dm80} in this model, against 14% for the lean woman. Worn knees reach {ro:oa80} instead of 31%.",
+            "college": "Cumulative risk by 80 in this model: type 2 diabetes {ro:dm80} (reference 14%), knee osteoarthritis {ro:oa80} (31%), heart attack or stroke {ro:cv80} (16%).",
+            "phd": "Cumulative incidence by 80, death competing: T2D {ro:dm80} (reference 14%), knee OA {ro:oa80} (31%), MI or stroke {ro:cv80} (16%). The baselines are illustrative."
+          },
+          "do": {
+            "type": "next",
+            "label": "Can a diet fix it?"
+          }
+        },
+        {
+          "target": "#q-ob-plateau",
+          "scroll": "#q-ob-plateau",
+          "text": {
+            "ms": "Your turn. She goes on a diet and tries just as hard for four years. Choose what you think happens to her weight, then press Run it.",
+            "hs": "Your turn. She holds back the same amount from her appetite every day for four years. Choose what you think her weight does, then press Run it.",
+            "college": "She keeps up a constant effort against her appetite for four years. Commit to a time course, then press Run it.",
+            "phd": "A constant effort below the appetite drive, not a clamped intake, for four years. Predict the time course, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-ob-plateau .q-run"
+          }
+        },
+        {
+          "target": "#q-ob-plateau .q-res",
+          "scroll": "#q-ob-plateau .q-res",
+          "scenario": "diet",
+          "text": {
+            "ms": "After a year she is {ro:lost1} lighter, and then it stops. She hasn't given up. Losing weight has made her hungrier, so the same effort holds back less.",
+            "hs": "She is {ro:lost1} lighter after a year. Simple arithmetic promised {ro:arith1}. Her effort hasn't changed; her appetite has, by {ro:app4}, as leptin fell and ghrelin rose.",
+            "college": "Lost at a year: {ro:lost1}, against {ro:arith1} by arithmetic. Same effort, but her appetite has moved by {ro:app4} and her expenditure by {ro:ee4}. Hunger does most of the work.",
+            "phd": "At a year {ro:lost1}, against {ro:arith1} at 32 MJ/kg. At four years the appetite drive is {ro:app4} and expenditure {ro:ee4}: the intake feedback is several times the metabolic one (Polidori 2016)."
+          },
+          "notice": {
+            "ms": "In a study, people were still hungrier a year after losing weight.",
+            "hs": "In a study of 50 people, hunger and its hormones were still changed a year after the weight loss.",
+            "college": "Leptin, peptide YY and ghrelin were still changed a year after diet-induced loss (Sumithran 2011).",
+            "phd": "Leptin, PYY, CCK and ghrelin, and hunger itself, still differed from baseline a year after a 13.5 kg loss (Sumithran 2011)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#durLine",
+          "scenario": "diet",
+          "text": {
+            "ms": "Nobody can fight hunger for ever. Let her stop after a year: press Eased off.",
+            "hs": "Holding off a raised appetite every day is hard. Let her ease off after a year: press Eased off.",
+            "college": "Now let the effort fade: press Eased off, so it wanes after the first year while her appetite is still raised.",
+            "phd": "Let adherence decay after a year, with the appetite drive still raised: press Eased off."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#durSeg [data-v=\"1\"]"
+          },
+          "scroll": "#eSliders"
+        },
+        {
+          "target": "#eRO .ro:has([data-ro=\"lost4\"])",
+          "scroll": "#eRO",
+          "scenario": "dietoff",
+          "text": {
+            "ms": "Here she walked half an hour a day as well. After a year she had lost {ro:lost1}. After four years, only {ro:lost4} of that is still off. Her hunger was still there when the effort ended.",
+            "hs": "In this run she also walked 30 minutes a day. She was {ro:lost1} lighter at one year, but only {ro:lost4} at four: when the effort faded, her raised appetite brought the weight back.",
+            "college": "With a 30-minute daily walk added: {ro:lost1} lost at a year, {ro:lost4} still off at four. The regain comes from intake, driven by an appetite that was still raised.",
+            "phd": "With a 30 min/day walk added: {ro:lost1} off at a year, {ro:lost4} at four. The drive persists as effort decays, so intake overshoots expenditure until the weight returns."
+          },
+          "do": {
+            "type": "next",
+            "label": "What about a drug?"
+          }
+        },
+        {
+          "target": "#stopLine",
+          "scenario": "glp1",
+          "text": {
+            "ms": "Semaglutide is a weekly injection that lowers hunger. Taking it from 45, her BMI at 60 is {ro:bmi60}. Without it, it would be 38.7. Now stop it: press Stopped.",
+            "hs": "Semaglutide, a weekly injection, turns the appetite itself down. Taken from 45, it makes her BMI at 60 {ro:bmi60}, not 38.7. Now see what happens if she stops: press Stopped.",
+            "college": "Semaglutide acts on appetite itself. Kept up from 45, BMI at 60 is {ro:bmi60} (untreated 38.7) and diabetes by 80 {ro:dm80}. Now withdraw it after two years: press Stopped.",
+            "phd": "A GLP-1 receptor agonist lowers the defended weight. Kept up from 45: BMI {ro:bmi60} at 60 (untreated 38.7), T2D {ro:dm80} by 80. Withdraw it after two years: press Stopped."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#stopSeg [data-v=\"2\"]"
+          },
+          "scroll": "#tSliders"
+        },
+        {
+          "target": "#yRO60 .ro:has([data-ro=\"bmi60\"])",
+          "scroll": "#yRO60",
+          "scenario": "stopped",
+          "text": {
+            "ms": "At 60 her BMI is {ro:bmi60}, as if she had never had the drug. It worked, but only while she took it, like tablets for high blood pressure.",
+            "hs": "At 60 her BMI is {ro:bmi60}, the same as with no treatment. The drug held her appetite down only while she took it, as blood pressure tablets work only while they are taken.",
+            "college": "BMI at 60 is back to {ro:bmi60}, the untreated value, and diabetes by 80 to {ro:dm80}. Obesity behaves as a chronic disease: treatment works while it lasts.",
+            "phd": "BMI {ro:bmi60} at 60 and T2D {ro:dm80} by 80: back on the untreated course, as the defended weight returns once the drug's effect goes."
+          },
+          "notice": {
+            "ms": "In a trial, people regained two-thirds of the lost weight within a year of stopping.",
+            "hs": "In a trial, people regained two-thirds of the lost weight within a year of stopping.",
+            "college": "In the STEP 1 extension, two-thirds of the loss was regained a year after stopping (Wilding 2022).",
+            "phd": "STEP 1 extension: 17.3% lost by week 68, 11.6 percentage points regained by week 120, a year off treatment (Wilding 2022)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#cmpChart",
+          "scroll": "#compare",
+          "scenario": "obese",
+          "text": {
+            "ms": "That's the tour: the body defends its weight, so treatment has to last. Here is the same woman under four plans. Which one keeps her BMI lowest?",
+            "hs": "That's the tour: the body defends its weight, so treatment has to last. Compare four plans for the same woman: her BMI above, her chance of diabetes below.",
+            "college": "End of the tour. Four plans for the same woman, each kept up: compare the BMI with the diabetes risk. Then try Exercise in Forty years: it lowers risk without lowering weight.",
+            "phd": "End of the tour. Four plans, one woman: the model gives drugs and surgery no effect beyond the weight they remove, and leaves out their adverse effects."
           },
           "do": {
             "type": "next",

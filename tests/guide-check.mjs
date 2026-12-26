@@ -6,14 +6,14 @@
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
        brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
-       high blood pressure page) can be followed to the end by doing what each step asks, every step's target
+       high blood pressure page, "Why weight comes back" on the obesity page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood", "Going for a run" and "The silent pressure" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run", "The silent pressure" and "Why weight comes back" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -184,6 +184,20 @@ const DO = {
     8: p => slide(p, "#sl-start", 50),
     9: p => p.click("[data-gx-next]"),
     10: p => p.click("[data-gx-next]")
+  },
+  "weight-comes-back": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#obFig [data-part="liver"]').first().click({ force: true }); },
+    3: p => slide(p, "#sl-bmi", 35),
+    4: p => p.click("[data-gx-next]"),
+    5: p => p.click("[data-gx-next]"),
+    6: async p => { await p.locator("#q-ob-plateau .q-choices button").first().click(); await wait(200); await p.click("#q-ob-plateau .q-run"); },
+    7: p => p.click("[data-gx-next]"),
+    8: p => p.click('#durSeg [data-v="1"]'),
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click('#stopSeg [data-v="2"]'),
+    11: p => p.click("[data-gx-next]"),
+    12: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -206,8 +220,8 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
       reached = i;
       if (!await visible(page, path.steps[i - 1].target)) targets.push(i);
       if (await page.evaluate(() => /…|[{}]/.test((document.querySelector(".gx-coach .gx-t") || {}).textContent || ""))) blank.push(i);
+      await settled(page); await wait(400);   /* a click while the page still scrolls can miss */
       if (phone){
-        await settled(page); await wait(400);
         const v = await phoneView(page, path.steps[i - 1]);
         if (v.dim) dim.push(i);
         if (!v.mini && v.h > 844 * .35) tall.push(`${i} (${Math.round(v.h)} px)`);
@@ -286,7 +300,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood, Going for a run and The silent pressure: the words match the model");
+console.log("Losing blood, Going for a run, The silent pressure and Why weight comes back: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -319,6 +333,13 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   ok(h.end && h[4].sbp70 > 170 && h[4].lvmi70 > 115 && h[5].st85 > 2 * h[1].st85, `${level}: untreated, the heart's wall thickens and the stroke risk more than doubles`);
   ok(h.end && h[7].st85 < h[5].st85 && h[7].lvmi85 < 115 && h[7].gfr85 < h[1].gfr85 - 10, `${level}: treated from 70, the stroke risk falls but the kidneys don't recover`);
   ok(h.end && h[9].st85 <= h[1].st85 + 2 && h[9].hf85 <= h[1].hf85 + 2 && h[9].gfr85 > h[7].gfr85 && h[9].text.includes(h[9].st85 + " %"), `${level}: treated from 50, the risks come close to the healthy man's, and the text shows them`);
+  const w = await walk("weight-comes-back", ["bmi60", "lep60", "adi60", "homa60", "dm80", "oa80", "cv80", "lost1", "arith1", "lost4", "app4", "ee4"]);
+  /* written out in the text: the lean woman's leptin 17, adiponectin 13, HOMA-IR 1.2, and 14, 31 and 16%; and the untreated BMI of 38.7 */
+  ok(w.end && w[1].lep60 === 17 && w[1].adi60 === 13 && w[1].homa60 === 1.2 && w[1].dm80 === 14 && w[1].oa80 === 31 && w[1].cv80 === 16 && w[4].bmi60 === 38.7, `${level}: the lean woman's figures and the untreated BMI quoted in the text are the page's own`);
+  ok(w.end && w[4].lep60 > 2 * w[1].lep60 && w[5].dm80 > 3 * w[1].dm80, `${level}: untreated, leptin more than doubles and diabetes is several times as likely`);
+  ok(w.end && w[7].lost1 < w[7].arith1 / 4 && Math.abs(w[7].lost4 - w[7].lost1) < 1 && w[7].app4 > 3 * Math.abs(w[7].ee4), `${level}: the diet levels off far short of the arithmetic, mostly through appetite`);
+  ok(w.end && w[9].lost1 > 5 && w[9].lost4 < 1 && w[9].text.includes(w[9].lost4 + " kg"), `${level}: eased off, the weight comes back, and the text shows it`);
+  ok(w.end && w[10].bmi60 < w[4].bmi60 - 4 && w[11].bmi60 === w[4].bmi60 && w[11].dm80 === w[5].dm80, `${level}: semaglutide holds the BMI down only while it is taken`);
   await ctx.close();
 }));
 

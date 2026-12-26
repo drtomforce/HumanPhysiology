@@ -10,7 +10,7 @@ const Water = (() => {
   /* a molecule among the others; nothing sticks to the lens */
   const sprite = (p, room, size, turn, alpha = 1, salt = false) => ({ p, room, size, paint(ctx, q){ const a = alpha * clamp((q.d - .1) / .12); if (a > .03) salt ? ball(ctx, q.x, q.y, q.r * .8, SALT, a) : molecule(ctx, q.x, q.y, q.r, turn, a); } });
   const beside = (path, s, a, r) => { s = clamp(s, .05, path.length - .05); const c = path.at(s), d = v3.norm(v3.sub(path.at(s + .04), path.at(s - .04))), u = v3.norm(v3.cross(d, Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0])), w = v3.cross(d, u); return v3.add(c, v3.add(v3.mul(u, Math.cos(a) * r), v3.mul(w, Math.sin(a) * r))); };
-  /* walls do not hide small things, so they fade before the next bend does */
+  /* those far ahead fade in */
   const seen = ds => 1 - smooth(.7, 1.2, ds);
   const rider = (trip, size) => { trip.travellerSize = size; trip.drawTraveller = (ctx, { x, y, r, t }) => molecule(ctx, x, y, r, t * 9, 1, true); return trip; };
   return { molecule, sprite, beside, seen, rider, SALT };

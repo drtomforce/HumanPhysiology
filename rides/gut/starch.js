@@ -18,7 +18,7 @@ const Starch = (() => {
   /* 4 the duodenum: bile and pancreatic juice come out of the ampulla, as far as it is open, and go along */
   const duodenum = Tract.duodenum(), JUICE = ["#a8b93a", "#e9edf2", "#93a631", "#dfe7f1"], stream = Array.from({ length: 64 }, (_, i) => ({ w: rnd(i, 1), a: 6.283 * rnd(i, 2), r: .12 * Math.sqrt(rnd(i, 3)), v: .7 + .6 * rnd(i, 4), size: .009 + .007 * rnd(i, 5), c: JUICE[i % 4] }));
   const chime = (trip, id, n, size, c) => { const list = Array.from({ length: n }, (_, i) => ({ ds: 1.7 * rnd(i, 1) - .3, a: 6.283 * rnd(i, 2), r: .13 * Math.sqrt(rnd(i, 3)), size: size * (.6 + .8 * rnd(i, 4)), w: rnd(i, 5) })); return t => { const s = trip.position(t); return list.map((m, i) => c(beside(trip.path, s + m.ds, m.a + trip.sec(t) * .05, m.r), id, m.size, i, t, seen(m.ds))); }; };
-  /* walls do not hide small things, so they fade before the next bend does */
+  /* those far ahead fade in */
   const seen = ds => 1 - smooth(.6, 1, ds);
   { const { p, side, s: from } = duodenum.mouth, inside = chime(duodenum, "duodenum", 40, .012, (q, id, size, i, t, a) => lump(q, id, size, CHYME[i % 3], .9 * a));
     duodenum.sprites = t => { const sec = duodenum.sec(t), s = duodenum.position(t), open = Recording.oddi(duodenum.minute + sec / 60); return [...inside(t), ...stream.filter((m, i) => i < stream.length * open).map(m => { const u = (sec * .07 * m.v + m.w) % 1, to = beside(duodenum.path, from + .04 + u * 1.7, m.a, m.r), k = smooth(0, .3, u); return lump(v3.add(v3.mul(v3.add(p, v3.mul(side, -.03 - .1 * u)), 1 - k), v3.mul(to, k)), "duodenum", m.size * (1 - smooth(.9, 1, u)), m.c, .9 * seen(from + .04 + u * 1.7 * k - s)); })]; }; }

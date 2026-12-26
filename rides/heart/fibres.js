@@ -25,7 +25,7 @@ const Fibres = (() => {
     const rooms = [{ id: "node", meshes: [Object.assign(hull.mesh, { colour: (col, i) => mix(col.atrium, col.valve, smooth(NODE - .5, NODE + .4, lerp(Z0, Z1, Math.floor(i / nv) / N)) * .8) })], colour: col => col.atrium, holds: p => within(hull.axis, p), objects: [wires(strands)] },
       ...[left, right].map(f => ({ id: f.id, meshes: [f.mesh], colour: col => mix(col.leftVentricle, col.valve, .5), holds: p => within(f.axis, p), objects: [wires(run(f))] }))];
     return { ...base, rooms, portals: [left, right].map(f => ({ id: f.id, rooms: ["node", f.id], centre: fixed(f.c), towards: fixed(v3.add(f.c, f.d)), r: f.r })), path, position: t => position(t, at), roomAt: () => "node", stops, end, lag: LAG, ahead: .5, map,
-      clearance: (room, p) => within(hull.axis, p), travellerSize: .3, drawTraveller: (ctx, { x, y, r, t }) => halo(ctx, x, y, r, glow(t)), sprites: t => sprites(t).map(({ z, a }) => ({ p: bend(z), room: "node", size: .55, paint: (ctx, q) => halo(ctx, q.x, q.y, q.r, a) })) };
+      clearance: (room, p) => within(hull.axis, p), travellerSize: .3, drawTraveller: (ctx, { x, y, r, t }) => halo(ctx, x, y, r, glow(t)), sprites: t => sprites(t).map(({ z, a }) => ({ p: bend(z), room: "node", size: .55, through: true, paint: (ctx, q) => halo(ctx, q.x, q.y, q.r, a) })) };
   }
 
   /* the wall of the left ventricle, from its lining to the outside. The direction of the cells turns from layer to layer */

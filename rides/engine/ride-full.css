@@ -73,7 +73,7 @@
 /* a computer: a column with everything, and the timeline along the foot of the picture */
 .ride-full[data-shape=wide]{ --column:clamp(340px, 28vw, 440px); --free:var(--column); }
 .ride-full[data-shape=wide][data-sheet=folded]{ --free:0px; }
-.ride-full[data-shape=wide] .ride-sheet{ left:auto; top:0; width:var(--column); max-height:none; padding:14px 22px 18px; border-radius:0; overflow-y:auto; touch-action:auto; user-select:text; -webkit-user-select:text; }
+.ride-full[data-shape=wide] .ride-sheet{ --veil:82%; left:auto; top:0; width:var(--column); max-height:none; padding:14px 22px 18px; border-radius:0; overflow-y:auto; touch-action:auto; user-select:text; -webkit-user-select:text; }
 .ride-full[data-shape=wide] .ride-grip{ order:-1; align-self:flex-end; width:auto; height:32px; min-height:32px; padding:0 12px; font-size:.8rem; border:1px solid var(--line-strong); }
 .ride-full[data-shape=wide] .ride-grip::before, .ride-full[data-shape=wide] .ride-more{ display:none; }
 .ride-full[data-shape=wide] .ride-card{ margin-top:10px; }
@@ -84,8 +84,22 @@
 .ride-full[data-shape=wide]:not([data-sheet=folded]) .ride-card:not(.ride-start) .ride-show{ display:block; margin:.2rem 0 0; }
 .ride-full[data-shape=wide] .ride-show[hidden]{ visibility:hidden; }
 .ride-full[data-shape=wide]:not([data-sheet=folded]) .ride-sheet > :is(.fig-tools, .ride-stops):not([hidden]){ display:flex; }
-.ride-full[data-shape=wide] .ride-sheet > .ride-stops{ gap:5px; }
-.ride-full[data-shape=wide] .ride-stops button{ min-height:30px; padding:2px 9px; font-size:.78rem; }
+/* the stops: a numbered way that scrolls by itself, under a heading that hides it. The settings stay at the foot */
+.ride-route{ display:none; }
+.ride-full[data-shape=wide]:not([data-sheet=folded]) .ride-route{ display:flex; flex:none; align-items:center; gap:8px; margin:.6rem 0 0; padding:4px 0; min-height:40px; border:0; border-top:1px solid var(--line-strong); border-radius:0; background:none; font-size:.85rem; text-align:left; }
+.ride-route i{ margin-left:auto; font-style:normal; text-decoration:underline; text-underline-offset:3px; }
+.ride-full[data-shape=wide]:not([data-sheet=folded]) .ride-sheet > .ride-stops{ position:relative; flex:0 1 auto; flex-flow:column nowrap; gap:0; min-height:168px; margin:0 -8px; overflow-y:auto; counter-reset:stop; }
+.ride-full[data-shape=wide][data-stops=hidden] .ride-sheet > .ride-stops.ride-stops{ display:none; }
+.ride-full[data-shape=wide] .ride-stops li{ flex:none; counter-increment:stop; }
+.ride-full[data-shape=wide] .ride-stops button{ position:relative; display:flex; align-items:center; gap:10px; width:100%; min-height:32px; padding:3px 8px; border:0; border-radius:8px; background:none; font-size:.86rem; line-height:1.25; text-align:left; }
+.ride-full[data-shape=wide] .ride-stops button:hover{ background:color-mix(in srgb, var(--ink) 10%, transparent); }
+.ride-full[data-shape=wide] .ride-stops button[aria-current=step]{ background:var(--ink); font-weight:600; }
+.ride-full[data-shape=wide] .ride-stops button::before{ content:counter(stop); content:counter(stop) / ""; z-index:1; flex:none; box-sizing:border-box; width:22px; height:22px; border:1.5px solid var(--line-strong); border-radius:50%; background:var(--surface); color:var(--ink); font-size:.7rem; line-height:19px; text-align:center; text-shadow:none; font-variant-numeric:tabular-nums; }
+/* the line between the numbers, and the stops already passed */
+.ride-full[data-shape=wide] .ride-stops li:not(:last-child) button::after{ content:""; position:absolute; left:18px; top:50%; width:2px; height:100%; background:var(--line-strong); }
+.ride-full[data-shape=wide] .ride-stops li:has(~ li [aria-current=step]) button::before{ --done:color-mix(in srgb, var(--accent) 70%, var(--ink)); border-color:var(--done); background:var(--done); color:var(--surface); }
+.ride-full[data-shape=wide] .ride-stops li:has(~ li [aria-current=step]) button::after{ background:var(--accent); }
+.ride-full[data-shape=wide] .ride-sheet > [data-speeds]{ margin-top:auto; padding-top:.7rem; }
 .ride-full[data-shape=wide] .ride-gauge{ position:static; height:4px; margin:0 0 .8rem; }
 .ride-full[data-shape=wide] .ride-gauge div{ height:4px; }
 .ride-full[data-shape=wide] .ride-bar{ position:fixed; left:16px; right:calc(var(--free) + 16px); bottom:14px; flex-wrap:nowrap; gap:0 10px; padding:6px 16px 6px 8px; border-radius:30px; background:color-mix(in srgb, var(--surface) var(--veil), transparent); }

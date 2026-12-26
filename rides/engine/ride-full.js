@@ -17,7 +17,7 @@ function rideFull(ride){
   close.setAttribute("aria-label", "Close the ride"); extra.append(pacing, again);
   const card = $(".ride-card"); card.prepend(about);
   $(".ride-bar").append(more); host.append(close, badge, switcher);
-  const speeds = $("[data-speeds]"), stops = $(".ride-stops"), bar = $(".ride-bar"), strip = $(".ride-ecg"); sheet.append(grip, card, stops, speeds, extra, bar); host.append(sheet); root.classList.add("ride-full");
+  const speeds = $("[data-speeds]"), stops = $(".ride-stops"), bar = $(".ride-bar"), strip = $(".ride-ecg"); const route = make("button", "ride-route", "<b>Stops</b><i></i>"); sheet.append(grip, card, route, stops, speeds, extra, bar); host.append(sheet); root.classList.add("ride-full");
 
   let state = "normal", shape = "", cover = [0, 0], sharp = 2;
   const full = () => [innerWidth, innerHeight];
@@ -40,7 +40,7 @@ function rideFull(ride){
   }
   function set(next){
     state = next; root.dataset.sheet = state; more.setAttribute("aria-expanded", String(state === "open")); more.textContent = state === "open" ? "Less" : "More";
-    grip.textContent = state === "folded" ? "Show the text" : state === "open" ? "Close the sheet" : "Hide the text"; if (state !== "open") sheet.scrollTop = card.scrollTop = 0; measure();
+    grip.textContent = state === "open" ? "Close the sheet" : `${state === "folded" ? "Show" : "Hide"} the ${shape === "wide" ? "panel" : "text"}`; if (state !== "open") sheet.scrollTop = card.scrollTop = 0; measure();
   }
   grip.onclick = () => { if (!swiped) set(state === "normal" ? "folded" : "normal"); };
   more.onclick = () => set(state === "open" ? "normal" : "open");
@@ -50,6 +50,12 @@ function rideFull(ride){
   close.onclick = () => { if (typeof RideHost === "object" && RideHost) RideHost.close(); else location.href = document.querySelector("body > a, body > nav a, .ride-links a").href; };
   /* a stop chosen from the list is a wish to see it */
   stops.addEventListener("click", () => { if (state === "open") set("normal"); });
+
+  /* on a computer the list of stops can be hidden, and stays so on the next ride */
+  function list(on){ root.dataset.stops = on ? "shown" : "hidden"; route.setAttribute("aria-expanded", String(on)); route.lastChild.textContent = on ? "Hide" : "Show"; }
+  function follow(){ const b = stops.children[ride.stop], y = b.offsetTop, h = b.offsetHeight; stops.scrollTop = Math.max(Math.min(stops.scrollTop, y - h), y + 2 * h - stops.clientHeight); }
+  new ResizeObserver(follow).observe(stops);
+  route.onclick = () => { const on = root.dataset.stops === "hidden"; list(on); try { localStorage.setItem("hp.rideStops", on ? "shown" : "hidden"); } catch(e){} };
 
   /* swipe the sheet up or down. In the open sheet a finger scrolls, so only the grip swipes */
   let from = null, swiped = false; const steps = ["folded", "normal", "open"];
@@ -78,7 +84,9 @@ function rideFull(ride){
     if (middle > .024 && sharp > 1){ sharp = Math.max(1, Math.min(sharp, devicePixelRatio || 1) * .75); fit(); }
   };
 
+  let last = -1;
   ride.changed = () => {
+    if (ride.stop !== last){ last = ride.stop; follow(); }
     const gauge = $(".ride-gauge"), said = $(".ride-time").textContent.split(" · "), size = said.find(s => /^picture enlarged/.test(s)); badge.textContent = said.slice(0, 2).join(" · ").replace(/ since the start| after the \w+/, "") + (size ? size.replace("picture ", "\n") : "") + (gauge ? `\n${gauge.querySelector("span").textContent} ${gauge.querySelector("b").textContent}` : "");
     about.hidden = lead.hidden; card.classList.toggle("ride-start", !lead.hidden);
     switcher.textContent = ride.mode === "ride" ? "Outside" : "Ride"; switcher.setAttribute("aria-label", ride.mode === "ride" ? "See the way from outside" : "Back to the ride");
@@ -92,5 +100,6 @@ function rideFull(ride){
   const seen = new ResizeObserver(() => { ride.sync(); ride.draw(); }); seen.observe(inside.node); seen.observe(outside.node);
   addEventListener("resize", size); document.fonts?.ready.then(measure);
   new MutationObserver(measure).observe(lead, { attributes: true, attributeFilter: ["hidden"] });
-  ride.sync(); size();
+  let kept = ""; try { kept = localStorage.getItem("hp.rideStops"); } catch(e){}
+  ride.sync(); size(); list(kept !== "hidden");
 }

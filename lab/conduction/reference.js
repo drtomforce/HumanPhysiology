@@ -56,7 +56,7 @@ function buildSection(svg, mode){
   svg.innerHTML = "";
   const defs = el("defs", {}, svg);
   /* back: vessels behind the heart */
-  const back = el("g", {}, svg);
+  const back = el("g", { class: "h-ves" }, svg);
   el("path", { d: G.rpa, class: "v-wall", "stroke-width": 26 }, back);
   el("path", { d: G.rpa, class: "v-co2", "stroke-width": 20, "data-part": "pulmonaryTrunk" }, back);
   el("path", { d: "M466 150 L466 282", class: "v-wall", "stroke-width": 38 }, back);
@@ -76,7 +76,7 @@ function buildSection(svg, mode){
   const paps = G.paps.map(p => p.rx ? el("ellipse", { cx: p.c[0], cy: p.c[1], rx: p.rx, ry: p.ry, transform: `rotate(${p.rot} ${p.c[0]} ${p.c[1]})`, class: "h-pap", "data-part": "papillary" }, body) : null);
   const chords = G.paps.map(() => el("line", { class: "h-chord" }, body));
   /* vessels in front */
-  const front = el("g", {}, svg);
+  const front = el("g", { class: "h-ves" }, svg);
   el("path", { d: G.svc, class: "v-wall", "stroke-width": 40 }, front);
   el("path", { d: G.svc, class: "v-co2", "stroke-width": 32, "data-part": "svc" }, front);
   el("path", { d: G.ao.replace(" L466 282", ""), class: "v-wall", "stroke-width": 44 }, front);
@@ -98,7 +98,7 @@ function buildSection(svg, mode){
   /* labels */
   const lab = el("g", {}, svg);
   LABELS.forEach(([t, x, y]) => { const n = el("text", { x, y, class: "h-label", "text-anchor": "middle" }, lab); n.textContent = t; });
-  OUT_LABELS.forEach(([t, x, y, a]) => { const n = el("text", { x, y, class: "h-label out", "text-anchor": a }, lab); n.textContent = t; });
+  OUT_LABELS.forEach(([t, x, y, a]) => { const n = el("text", { x, y, class: "h-label out h-ves", "text-anchor": a }, lab); n.textContent = t; });
   /* wall-layers inset (anatomy only) */
   if (!cond){
     const ins = el("g", { transform: "translate(16 470)" }, svg);
@@ -120,19 +120,24 @@ function buildSection(svg, mode){
     for (const k of ["ra", "la"]) el("path", { d: G[k], fill: "var(--wave-a)" }, gA);
     for (const k of ["rv", "lv", "septum"]) el("path", { d: G[k], fill: "var(--wave-v)" }, gV);
     const cg = el("g", {}, svg);
-    const part = (d, id, thin) => { el("path", { d, class: "cond-hit", "data-part": id }, cg); el("path", { d, class: "cond-path" + (thin ? " thin" : ""), "data-part": id }, cg); };
+    const sides = { l: [], r: [] };   /* what each bundle branch feeds */
+    const part = (d, id, thin, side) => { el("path", { d, class: "cond-hit", "data-part": id }, cg); const p = el("path", { d, class: "cond-path" + (thin ? " thin" : ""), "data-part": id }, cg); if (side) sides[side].push(p); };
     c.internodal.forEach(d => part(d, "internodal", true));
     part(c.bachmann, "bachmann", true);
-    part(c.his, "his"); part(c.rbb, "rbb"); part(c.lbb, "lbb");
-    c.purkinje.forEach(d => part(d, "purkinje", true));
+    part(c.his, "his"); part(c.rbb, "rbb", false, "r"); part(c.lbb, "lbb", false, "l");
+    c.purkinje.forEach((d, i) => part(d, "purkinje", true, [1, 2, 3, 6, 10].includes(i) ? "l" : "r"));
     const sa = el("ellipse", { cx: c.sa[0], cy: c.sa[1], rx: 12, ry: 8, transform: `rotate(-20 ${c.sa[0]} ${c.sa[1]})`, class: "cond-node", "data-part": "saNode" }, cg);
     const av = el("ellipse", { cx: c.av[0], cy: c.av[1], rx: 11, ry: 7, class: "cond-node", "data-part": "avNode" }, cg);
     const pulses = {};
     for (const [k, d] of Object.entries(c.pulse)){ const p = el("path", { d, fill: "none", stroke: "none" }, cg); pulses[k] = { p, len: p.getTotalLength(), dot: el("circle", { r: 5.5, fill: "#fff", stroke: "var(--cond-line)", "stroke-width": 2, opacity: 0, "pointer-events": "none" }, svg) }; }
-    for (const [t, x, y, a] of [["SA node", 150, 196, "end"], ["AV node", 236, 300, "end"], ["Bundle of His", 300, 352, "end"], ["Purkinje fibres", 470, 540, "start"]]){
+    const bars = [el("path", { class: "cond-bar halo" }, svg), el("path", { class: "cond-bar" }, svg)];
+    for (const [t, x, y, a] of [["SA node", 150, 196, "end"], ["AV node", 236, 300, "end"], ["Bundle of His", 300, 352, "end"], ["Purkinje fibres", 470, 540, "start"],
+      ["Bachmann’s bundle", 262, 160, "middle"], ["Left bundle", 526, 398, "middle"], ["branch", 526, 411, "middle"], ["Right bundle branch", 140, 470, "end"], ["Moderator band", 186, 500, "end"]]){
       const n = el("text", { x, y, class: "h-label out", "text-anchor": a, "font-size": 11.5 }, lab); n.textContent = t;
     }
-    condRefs = { waveA, waveV, gA, gV, sa, av, pulses };
+    /* lines to the parts whose names stand off */
+    for (const d of ["M258 165 L252 189", "M492 397 L418 420", "M144 466 L302 392", "M190 496 L238 446"]) el("path", { d, class: "h-label cond-lead" }, lab);
+    condRefs = { waveA, waveV, gA, gV, sa, av, pulses, sides, bars };
   }
   /* flow particles */
   const routes = {};
@@ -188,6 +193,12 @@ function animateSection(f, dt){
   }
 }
 
+/* where the last P wave got stuck: Mobitz II fails below the AV node, the others in it */
+function blockedAt(S){
+  const p = S.rhythm === "afib" || S.rhythm === "saArrest" ? null : [...S.P].reverse().find(p => p.t <= S.t);
+  if (!p || p.cond || S.t - p.t >= .5) return null;
+  return S.rhythm === "mobitz2" ? (S.t - p.t > p.pr - .045 ? "his" : null) : S.t - p.t > .06 ? "avNode" : null;
+}
 /* the electrical wave and conduction pulses (conduction figure) */
 function animateConduction(f){
   const S = Heart.S, t = S.t, c = f.cond;
@@ -223,9 +234,17 @@ function animateConduction(f){
   show("laf", vNear && vNear.kind !== "lbbb" ? bx : null); show("lpf", vNear && vNear.kind !== "lbbb" ? bx : null);
   /* nodes glow: SA as it fires, AV while it holds the impulse */
   const saGlow = p ? 1 - smooth(0, .12, t - p.t) : 0;
-  const avHold = p && p.cond && (t - p.t) > .04 && (t - p.t) < p.pr - .03 ? 1 : p && !p.cond && (t - p.t) > .04 && (t - p.t) < .2 ? .6 : 0;
+  const held = p && p.cond && (t - p.t) > .04 && (t - p.t) < p.pr - .03 ? 1 : p && !p.cond && (t - p.t) > .04 && (t - p.t) < .2 ? .6 : 0;
+  const own = v && v.junc ? 1 - smooth(.04, .16, t - v.t) : 0, avHold = Math.max(held, own > .05 ? own : 0);   /* own: the AV junction sets this beat itself */
   if (saGlow > .05) c.sa.setAttribute("style", `fill:#fff;filter:drop-shadow(0 0 ${(4 + 8 * saGlow).toFixed(1)}px var(--cond))`); else c.sa.removeAttribute("style");
   if (avHold) c.av.setAttribute("style", `fill:#fff;filter:drop-shadow(0 0 ${(6 * avHold + 2).toFixed(1)}px var(--cond))`); else c.av.removeAttribute("style");
+  /* a bar where the impulse stops, and the wiring beyond a blocked branch */
+  const stuck = blockedAt(S), at = stuck ? ["his", stuck === "his" ? .5 : .12] : S.rhythm === "lbbb" ? ["laf", .16] : S.rhythm === "rbbb" ? ["rbb", .2] : null;
+  let d = "";
+  if (at){ const P = c.pulses[at[0]], a = P.p.getPointAtLength((at[1] - .02) * P.len), b = P.p.getPointAtLength((at[1] + .02) * P.len), l = Math.hypot(b.x - a.x, b.y - a.y) || 1, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, nx = -(b.y - a.y) / l * 11, ny = (b.x - a.x) / l * 11;
+    d = `M${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)} L${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`; }
+  for (const b of c.bars) if (b.getAttribute("d") !== d) b.setAttribute("d", d);
+  for (const [side, rhythm] of [["l", "lbbb"], ["r", "rbbb"]]) for (const n of c.sides[side]) n.classList.toggle("dead", S.rhythm === rhythm);
 }
 function mulb(n){ let a = n * 2654435761 | 0; a ^= a >>> 15; a = Math.imul(a, 2246822519); a ^= a >>> 13; return ((a >>> 0) % 1000) / 1000; }
 /* end of copy */

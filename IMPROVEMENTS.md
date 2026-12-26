@@ -324,8 +324,8 @@ Open on the pages where the 2D and 3D figures differ (new models: rules in that 
 The guide, Simple and Full, the calm organ and explore pages and focus mode are on every page (see the README). Still open:
 
 ### 10.1 The guide
-- A way to reach the seven explore pages that only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
-- A path for each of the explore pages but homeostasis; the DKA tour's last step on the treatment itself (the homeostasis pH loop); *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
+- A way to reach the explore pages without a tour, which only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
+- A path for each of the explore pages without one: altitude, fasting, pharmacology, lifespan, high blood pressure and obesity; the DKA tour's last step on the treatment itself (the homeostasis pH loop); *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
 
 ### 10.2 A calm body view
 - A system card's first journey with *more journeys*; *Today's plan* (it repeats the timeline's bands) and *Look closer* folded; the vitals as a swipeable strip on phones; Ctrl+F doesn't find what Simple hides on the body (`hidden="until-found"` would, as on the organ pages).

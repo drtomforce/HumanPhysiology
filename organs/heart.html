@@ -7796,7 +7796,7 @@ function step(dt, real){
 }
 
 /* ---------- drawing ---------- */
-const css = getComputedStyle(document.documentElement), color = k => css.getPropertyValue(k).trim();
+const { color } = O;
 function palette(){
   const paper = color("--surface"), dark = rgb(paper)[0] < 128;
   col = { myo: rgb(color("--myo")), myo2: rgb(color("--myo-2")), o2: rgb(color("--blood-o2")), co2: rgb(color("--blood-co2")), peri: rgb(color("--peri")), surf: rgb(color("--surface")),

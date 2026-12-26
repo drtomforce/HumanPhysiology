@@ -651,6 +651,329 @@
             "phd": "One deficiency, four organs. Treatment follows the chain: volume, fixed-rate insulin to stop ketogenesis, and K⁺. The pH loop on the homeostasis page runs it, with the anion gap closing before HCO₃⁻ recovers."
           }
         }
+      ],
+      "next": "losing-blood"
+    },
+    {
+      "id": "losing-blood",
+      "page": "shock",
+      "title": "Losing blood",
+      "blurb": "See how the body hides a serious bleed, take that defence away, then predict what happens when nobody stops the bleeding.",
+      "minutes": 6,
+      "next": "going-for-a-run",
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "Every cell needs oxygen, and blood brings it. Shock means that too little gets there. This tour follows one cause: losing blood.",
+            "hs": "In medicine, shock is not a fright. It means the blood no longer brings the tissues enough oxygen. This tour follows one cause, bleeding, minute by minute.",
+            "college": "Shock is a failure of oxygen delivery, not simply a low blood pressure. This tour follows haemorrhage, from the body's compensation to its failure.",
+            "phd": "Shock: oxygen delivery below what the tissues need, whatever the pressure. This tour follows haemorrhage through compensation and decompensation."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#shockFig",
+          "scroll": "#fail",
+          "text": {
+            "ms": "Blood goes round a loop: the heart pumps, small arteries steer it, veins bring it back. Tap a part to see what it does.",
+            "hs": "The circulation is a loop with a pump, pipes and a volume of blood. Each kind of shock breaks one of them first. Tap a part.",
+            "college": "Pump, resistance and filling volume: each kind of shock starts with one of them. Tap a part of the loop.",
+            "phd": "Contractility, resistance and stressed volume: each class of shock has its primary fault in one, or an obstruction outside the pump. Tap a part."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#shockFig [data-part]"
+          }
+        },
+        {
+          "target": "#sRO30",
+          "scroll": "#sRO30",
+          "scenario": "bleed",
+          "text": {
+            "ms": "This person has just lost 1.5 litres of blood, almost a third of all they have. Half an hour after it began, the heart races at {ro:hr30} to keep the blood moving.",
+            "hs": "This person lost 1.5 L of blood, about 30%, in 15 minutes. At half an hour the heart beats {ro:hr30} (70 is healthy here), and mean blood pressure is {ro:map30} instead of 93.",
+            "college": "A 1.5 L (30%) bleed over 15 minutes, read at 30 minutes: heart rate {ro:hr30}, mean pressure {ro:map30}, cardiac output {ro:co30}. Output has fallen by more than pressure.",
+            "phd": "A 1.5 L (30%) bleed over 15 min, at 30 min: MAP {ro:map30}, heart rate {ro:hr30}, output {ro:co30}, resistance {ro:svr30}. Pressure is defended better than flow."
+          },
+          "do": {
+            "type": "next",
+            "label": "Why?"
+          }
+        },
+        {
+          "target": "#sSliders .sl:has(#sl-reflex)",
+          "scenario": "bleed",
+          "text": {
+            "ms": "The body is fighting back. Nerves speed up the heart and squeeze the blood vessels. Take that help away: drag this slider all the way left.",
+            "hs": "The body is defending its pressure: nerves speed the heart and tighten the vessels. That is the baroreflex. Switch it off: drag this slider all the way left.",
+            "college": "The baroreflex raises heart rate, contractility and resistance and tightens the veins. Remove it: drag the slider to none.",
+            "phd": "The baroreflex raises rate, contractility and resistance and lowers unstressed volume. Open the loop: drag its strength to zero."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-reflex",
+            "from": 0,
+            "to": 0
+          }
+        },
+        {
+          "target": "#sRO30",
+          "scroll": "#sRO30",
+          "text": {
+            "ms": "It is the same bleed, but now the pressure is only {ro:map30}. The heart beats just {ro:hr30}, as if nothing were wrong. A calm pulse can hide a bad bleed.",
+            "hs": "The same bleed, without the defence: mean pressure drops to {ro:map30}, yet the pulse is a normal {ro:hr30}. So a normal pulse doesn't prove that a bleed is small.",
+            "college": "Same loss, no compensation: mean pressure {ro:map30}, output {ro:co30}, heart rate {ro:hr30}. The pulse measures the response, not the loss.",
+            "phd": "Same loss, open loop: MAP {ro:map30}, output {ro:co30}, heart rate {ro:hr30}. Tachycardia measures the reflex, not the deficit."
+          },
+          "notice": {
+            "ms": "Some heart medicines, called beta-blockers, keep the pulse slow in the same way.",
+            "hs": "Beta-blockers and old age weaken this response in real patients, though rarely all of it.",
+            "college": "β-blockade and age blunt the response in practice; a complete loss is a teaching extreme.",
+            "phd": "β-blockade and age blunt the response in practice, mostly its cardiac limb; zero gain is a teaching extreme."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#q-shock-slow-bleed",
+          "scroll": "#q-shock-slow-bleed",
+          "text": {
+            "ms": "Your turn. This woman's defences work, but her bleeding goes on slowly. Choose what you think happens, then press Run it.",
+            "hs": "Your turn. This patient's reflex works, but the bleeding never quite stops. Choose what you think six hours will bring, then press Run it.",
+            "college": "Now a patient with a working reflex and a slow bleed that goes on. Commit to a prediction for six hours, then press Run it.",
+            "phd": "An intact reflex, with a slow bleed that is never controlled. Predict pressure, lactate and loss at six hours, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-shock-slow-bleed .q-run"
+          }
+        },
+        {
+          "target": "#q-shock-slow-bleed .q-res",
+          "scroll": "#q-shock-slow-bleed .q-res",
+          "scenario": "slow-bleed",
+          "text": {
+            "ms": "After six hours {ro:lost6} of blood is gone. She looked all right at first because her body was covering up the loss. It couldn't do that for ever.",
+            "hs": "By six hours she has lost {ro:lost6}. Lactate, a sign that cells are short of oxygen, is {ro:lac6}; about 1 is normal. Her body hid the bleed at first, then ran out of ways to cope.",
+            "college": "At six hours: {ro:lost6} lost, mean pressure {ro:map6}, lactate {ro:lac6}. Compensation masked the early loss without treating it.",
+            "phd": "At 6 h: {ro:lost6} lost, MAP {ro:map6}, lactate {ro:lac6}. Early stability was compensation; oxygen delivery then fell below the model's critical value."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#sTreat .sl:has(#sl-stop)",
+          "scenario": "slow-bleed",
+          "text": {
+            "ms": "Now help her. Drag this slider left, to 60 minutes or sooner, so that the bleeding is stopped in time.",
+            "hs": "Now treat the cause. Drag this slider left to 60 minutes or earlier, as if surgeons had found the bleed and stopped it.",
+            "college": "Treat the cause: drag the time of bleeding control to 60 minutes or earlier.",
+            "phd": "Control the source: drag the time of haemostasis to 60 min or earlier."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-stop",
+            "from": 15,
+            "to": 60
+          }
+        },
+        {
+          "target": "#sRO6",
+          "scroll": "#sRO6",
+          "text": {
+            "ms": "Much better! She loses {ro:lost6} in all, and her cells get enough oxygen again. Stopping the bleeding early made the difference.",
+            "hs": "Now she loses {ro:lost6} in all, and at six hours lactate is {ro:lac6} and mean pressure {ro:map6}. She got no fluid or blood here: stopping the leak early did this.",
+            "college": "Total loss {ro:lost6}; at six hours lactate {ro:lac6}, mean pressure {ro:map6}. No fluid or blood was given: fluid returning from the tissues refilled part of the loss.",
+            "phd": "Total loss {ro:lost6}; at 6 h lactate {ro:lac6}, MAP {ro:map6}, haemoglobin {ro:hb6}. No volume was given: transcapillary refill restored part of it and diluted the red cells."
+          },
+          "notice": {
+            "ms": "Real patients often need blood as well.",
+            "hs": "Real patients often need blood too. The rule stays the same: keep the time to stopping the bleeding short.",
+            "college": "In practice blood products and tranexamic acid go alongside; guidelines ask for the shortest possible time to bleeding control.",
+            "phd": "The European trauma guideline recommends minimising the time from injury to bleeding control (grade 1B), with blood products and tranexamic acid alongside."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#cChart",
+          "scroll": "#compare",
+          "text": {
+            "ms": "That's the tour. Blood loss is one way into shock. Here are four more: a weak heart, a bad infection, an allergy and a blockage. How do they differ?",
+            "hs": "That's the tour. Here bleeding stands beside a failing pump, sepsis, allergy and obstruction, all untreated. Look for the ones where cardiac output falls most.",
+            "college": "End of the tour. The five kinds untreated, side by side: compare pressure with output, then use the table for venous pressure and resistance.",
+            "phd": "End of the tour. Five untreated profiles at one severity: MAP separates them poorly; filling pressure and resistance in the table do better."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "going-for-a-run",
+      "page": "exercise",
+      "title": "Going for a run",
+      "blurb": "See what a run asks of every organ, push the pace too far, then find out what heat and an empty fuel store do.",
+      "minutes": 6,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "Running looks like work for the legs, but the whole body joins in. This page follows one run, minute by minute. Let's see what can slow it down.",
+            "hs": "A run uses far more than the legs. This page follows one session through every organ, minute by minute. The tour looks at three things that can end it: pace, heat and fuel.",
+            "college": "One exercise session through every organ. The tour looks at three limits: intensity, heat and fuel.",
+            "phd": "One session, modelled minute by minute across the organs. The tour covers three limits: the severe-intensity domain, heat strain and glycogen depletion."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#mapFig",
+          "scroll": "#map",
+          "text": {
+            "ms": "The wider the line, the more blood flows. In a run the muscles take most of it. Tap an organ to see how it helps.",
+            "hs": "Each line is as wide as the blood it carries. During the run the muscles take most of it, while the gut and kidneys get less. Tap an organ.",
+            "college": "Line width is blood flow. Working muscle takes most of the output while splanchnic and renal vessels constrict. Tap an organ.",
+            "phd": "Line width is flow: metabolic vasodilatation in muscle against sympathetic vasoconstriction in the splanchnic and renal beds. Tap an organ."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#mapFig [data-part]"
+          }
+        },
+        {
+          "target": "#xROpk",
+          "scroll": "#xROpk",
+          "text": {
+            "ms": "This is the most the body reaches in an easy evening run. The heart beats {ro:hrPk} and pumps {ro:coPk}. At rest it pumps about 5 litres a minute.",
+            "hs": "These are the peaks of the evening run. The heart beats {ro:hrPk} and pumps {ro:coPk}, against about 5 L/min at rest. The runner uses {ro:pctPk} of the most oxygen the body can take up.",
+            "college": "Peaks of the session: heart rate {ro:hrPk}, stroke volume {ro:svPk}, cardiac output {ro:coPk} (about 5 L/min at rest), at {ro:pctPk} of VO₂max.",
+            "phd": "Session peaks: heart rate {ro:hrPk}, stroke volume {ro:svPk}, output {ro:coPk}, V̇O₂ {ro:vo2Pk} ({ro:pctPk} of maximum), lactate {ro:lacPk}."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#xSliders .sl:has(#sl-pace)",
+          "text": {
+            "ms": "Now run too fast. Drag the pace up to 12 km/h.",
+            "hs": "First limit: pace. Drag the slider up to 12 km/h and ask for the same length of run.",
+            "college": "First limit, intensity: drag the pace to 12 km/h with the duration unchanged.",
+            "phd": "First limit: drag the pace to 12 km/h, above this runner's critical intensity, with the duration unchanged."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-pace",
+            "from": 11.5,
+            "to": 12.5
+          }
+        },
+        {
+          "target": "#xROpk",
+          "scroll": "#xROpk",
+          "text": {
+            "ms": "The heart is at its fastest: {ro:hrPk}. The muscles need energy faster than oxygen can supply it, so lactate piles up in the blood. The runner has to slow down.",
+            "hs": "Heart rate hits its maximum, {ro:hrPk}, and oxygen uptake can't rise any more. Lactate climbs to {ro:lacPk}; it was under 3 in the easy run. The runner can't hold this pace and slows down.",
+            "college": "Heart rate {ro:hrPk} and {ro:pctPk} of VO₂max: aerobic supply is at its ceiling. Glycolysis covers the rest, lactate reaches {ro:lacPk}, and once the reserve is spent the pace drops.",
+            "phd": "{ro:pctPk} of V̇O₂max, lactate {ro:lacPk}, lowest pH {ro:phMin}. Above critical intensity the finite reserve (D′) drains; when it is gone the model caps the pace."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": ".op-alter",
+          "scroll": "top",
+          "text": {
+            "ms": "Let the runner recover. Press the cross beside the change, or Reset all.",
+            "hs": "Back to the easy run: press the cross beside the change, or Reset all.",
+            "college": "Return to the reference run: undo the change, or Reset all.",
+            "phd": "Return to the reference session: undo the change, or Reset all."
+          },
+          "do": {
+            "type": "gone",
+            "sel": ".op-alter.has"
+          }
+        },
+        {
+          "target": "#q-exercise-heat",
+          "scroll": "#q-exercise-heat",
+          "text": {
+            "ms": "Next, a hot and sticky day. The pace never changes, but the heart beats faster and faster. Choose why, then press Run it.",
+            "hs": "Second limit: heat. The pace stays the same, yet the heart rate keeps climbing. Choose the reason, then press Run it.",
+            "college": "Second limit, heat: constant pace, rising heart rate. Choose an explanation, then press Run it.",
+            "phd": "Second limit: constant workload in humid heat, with an upward drift of heart rate. Commit to a mechanism, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-exercise-heat .q-run"
+          }
+        },
+        {
+          "target": "#q-exercise-heat .q-res",
+          "scroll": "#q-exercise-heat .q-res",
+          "scenario": "heat",
+          "text": {
+            "ms": "The body reaches {ro:tcPk}. In sticky air sweat drips off instead of drying, so it cools poorly. The heat makes the heart beat faster, it fills less between beats, and each beat pumps less.",
+            "hs": "Body temperature reaches {ro:tcPk}, because sweat can't evaporate well in humid air. Heat and lost water make the heart beat faster and fill less: each beat pumps {ro:svEnd} at the end, while the output per minute hardly changes.",
+            "college": "Core temperature {ro:tcPk}, body mass down {ro:bm}, stroke volume {ro:svEnd} at the end: heart rate drifts up by {ro:drift} at much the same output. This is cardiovascular drift.",
+            "phd": "Core {ro:tcPk}, mass loss {ro:bm}, end stroke volume {ro:svEnd}, drift {ro:drift}. Whether the faster rate or skin blood flow lowers stroke volume more is debated (Coyle & González-Alonso 2001)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": ".ro:has([data-ro=\"glyM\"])",
+          "scroll": ".ro:has([data-ro=\"glyM\"])",
+          "scenario": "wall",
+          "text": {
+            "ms": "Last, fuel. This trained runner tries a marathon with only water. Muscles store sugar, but now just {ro:glyM} is left. Runners call this hitting the wall.",
+            "hs": "Third limit: fuel. A trained runner tries a marathon on water alone. Muscle glycogen, the stored sugar, falls to {ro:glyM} and blood glucose to {ro:gluMin}. The pace drops: the wall.",
+            "college": "Third limit, fuel: a marathon on water alone. Muscle glycogen ends at {ro:glyM}, liver glycogen at {ro:glyL}, glucose at {ro:gluMin}. Fat can't supply energy fast enough to hold the pace.",
+            "phd": "Third limit: a marathon without carbohydrate. Muscle glycogen {ro:glyM}, liver {ro:glyL}, lowest glucose {ro:gluMin}. Fat oxidation can't match the required ATP rate, so the pace falls."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "[data-alt-scen-toggle]",
+          "scroll": "top",
+          "text": {
+            "ms": "That's the tour: too fast, too hot, out of fuel. Open Scenarios and pick A fuelled marathon to see what eating on the way changes.",
+            "hs": "That's the tour: pace, heat and fuel each set a limit, and the first one reached ends the run. Try A fuelled marathon in Scenarios to see the wall disappear.",
+            "college": "End of the tour. Whichever limit comes first sets the outcome. Compare A fuelled marathon in Scenarios, or the four runners in From a walk to a sprint.",
+            "phd": "End of the tour. The first limit reached sets the outcome. Compare A fuelled marathon, or the four parameter sets in From a walk to a sprint."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
       ]
     }
   ]

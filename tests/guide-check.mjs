@@ -6,14 +6,15 @@
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
        brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
-       high blood pressure page, "Why weight comes back" on the obesity page) can be followed to the end by doing what each step asks, every step's target
+       high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
+       pharmacology page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood", "Going for a run", "The silent pressure" and "Why weight comes back" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back" and "The right dose" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -27,7 +28,8 @@
        words in Simple with every disclosure open as in Full, at most 120 px of chrome on a phone with
        a scenario on and the header row fitting it, and no page errors;
      - on a phone the guide never hides the page: the ring dims nothing, the sheet takes at most 35% of the
-       screen and leaves what each step is about visible and tappable, it folds to a pill when the reader
+       screen and leaves what each step is about visible and tappable, no control of a phoneAbove
+       step is behind the page's stuck bars, it folds to a pill when the reader
        touches the page on a "Your turn" step (and with its chevron), and opens again on the next step;
      - on phones, once the welcome card is closed no intro strip repeats its offer, and the guide
        names the body systems as the phone's switches do (Air, Nerves).
@@ -198,6 +200,21 @@ const DO = {
     10: p => p.click('#stopSeg [data-v="2"]'),
     11: p => p.click("[data-gx-next]"),
     12: p => p.click("[data-gx-next]")
+  },
+  "right-dose": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#mapFig [data-part="liver"]').first().click({ force: true }); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => p.click('#routeSeg [data-v="iv"]'),
+    5: p => p.click("[data-gx-next]"),
+    6: p => p.click('#routeSeg [data-v="oral"]'),
+    7: p => p.click('#drugSeg [data-v="digoxin"]'),
+    8: p => p.click("[data-gx-next]"),
+    9: async p => { await p.locator("#q-pharmacology-digoxin .q-choices button").first().click(); await wait(200); await p.click("#q-pharmacology-digoxin .q-run"); },
+    10: p => p.click("[data-gx-next]"),
+    11: p => slide(p, "#sl-dose", .5),
+    12: p => p.click("[data-gx-next]"),
+    13: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -214,18 +231,24 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
   await page.click(".gx-welcome [data-gx-tour]");
   for (const path of PATHS.paths){
     const n = path.steps.length;
-    let reached = 0, targets = [], dim = [], tall = [], covered = [], blank = [];
+    let reached = 0, hidden = [], targets = [], dim = [], tall = [], covered = [], blank = [];
     for (let i = 1; i <= n; i++){
       if (!await until(page, async () => await stepOf(page) === i)) break;
       reached = i;
       if (!await visible(page, path.steps[i - 1].target)) targets.push(i);
       if (await page.evaluate(() => /…|[{}]/.test((document.querySelector(".gx-coach .gx-t") || {}).textContent || ""))) blank.push(i);
-      await settled(page); await wait(400);   /* a click while the page still scrolls can miss */
+      await settled(page); await wait(400); await settled(page);   /* a click while the page still scrolls can miss, and the scroll can start late */
       if (phone){
         const v = await phoneView(page, path.steps[i - 1]);
         if (v.dim) dim.push(i);
         if (!v.mini && v.h > 844 * .35) tall.push(`${i} (${Math.round(v.h)} px)`);
         if (!v.clear) covered.push(`${i} (${v.key})`);
+        /* phoneAbove promises the control in view: not behind the page's stuck bars either */
+        const st = path.steps[i - 1];
+        if (st.phoneAbove && ["click", "value"].includes(st.do.type) && await page.evaluate(s => {
+          const seen = [...document.querySelectorAll(s)].map(n => ({ n, r: n.getBoundingClientRect() })).filter(x => x.r.width);
+          return seen.length > 0 && !seen.some(({ n, r }) => { const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && (n.contains(h) || h.contains(n)) && h !== document.body && h !== document.documentElement; });
+        }, st.do.sel)) hidden.push(i);
       }
       await DO[path.id][i](page, phone);
       if (path.id === "first-day" && i === n) await page.waitForLoadState("load");
@@ -243,6 +266,7 @@ for (const [tag, vp] of [["desktop", { width: 1440, height: 900 }], ["phone", { 
     if (phone){
       ok(!dim.length, `"${path.title}": the ring dims nothing on a phone${dim.length ? ` (step ${dim.join(", ")})` : ""}`);
       ok(!tall.length, `"${path.title}": the guide's sheet takes at most 35% of the screen${tall.length ? ` (step ${tall.join(", ")})` : ""}`);
+      ok(!hidden.length, `"${path.title}": the controls it scrolls to are clear of the page's header${hidden.length ? ` (step ${hidden.join(", ")})` : ""}`);
       ok(!covered.length, `"${path.title}": the sheet leaves what each step is about visible and tappable${covered.length ? ` (step ${covered.join(", ")})` : ""}`);
     }
   }
@@ -300,7 +324,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood, Going for a run, The silent pressure and Why weight comes back: the words match the model");
+console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back and The right dose: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -340,6 +364,13 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   ok(w.end && w[7].lost1 < w[7].arith1 / 4 && Math.abs(w[7].lost4 - w[7].lost1) < 1 && w[7].app4 > 3 * Math.abs(w[7].ee4), `${level}: the diet levels off far short of the arithmetic, mostly through appetite`);
   ok(w.end && w[9].lost1 > 5 && w[9].lost4 < 1 && w[9].text.includes(w[9].lost4 + " kg"), `${level}: eased off, the weight comes back, and the text shows it`);
   ok(w.end && w[10].bmi60 < w[4].bmi60 - 4 && w[11].bmi60 === w[4].bmi60 && w[11].dm80 === w[5].dm80, `${level}: semaglutide holds the BMI down only while it is taken`);
+  const x = await walk("right-dose", ["F", "fp", "cmax1", "tHalf1", "cl", "cavg", "accum", "win", "above"]);
+  /* written out in the text: paracetamol's oral peak of 10.7 mg/L and digoxin's usual clearance of 6.4 L/h */
+  ok(x.end && x[3].cmax1 === 10.7 && x[8].cl === 6.4, `${level}: the oral peak and the usual clearance quoted in the text are the page's own`);
+  ok(x.end && x[3].fp + x[3].F === 100 && x[5].F === 100 && x[5].cmax1 > 2 * x[3].cmax1 && x[5].tHalf1 === x[3].tHalf1, `${level}: into a vein the whole dose arrives and the peak doubles, with the half-life unchanged`);
+  ok(x.end && x[8].tHalf1 > 45 && x[8].tHalf1 < 60 && x[8].accum > 2 && x[8].text.includes(String(x[8].tHalf1)), `${level}: digoxin builds up over days, and the text shows its half-life`);
+  ok(x.end && x[10].cavg > 2 && x[10].above === 100 && x[10].tHalf1 > 1.7 * x[8].tHalf1 && x[10].cl < .55 * x[8].cl, `${level}: with failing kidneys clearance halves and the level passes 2 µg/L`);
+  ok(x.end && Math.abs(x[12].cavg - x[8].cavg) < .06 && x[12].win === 100 && x[12].tHalf1 === x[10].tHalf1 && x[12].text.includes(x[12].cavg + " µg/L"), `${level}: a quarter of the dose brings the level back to the usual, in the window, with the kidneys as they were`);
   await ctx.close();
 }));
 

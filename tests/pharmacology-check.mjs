@@ -95,6 +95,8 @@ for (const scheme of ["light", "dark"]){
   const digK = await sim("digoxin", { gfr: 25, days: 21 }), digK2 = await sim("digoxin", { dose: 2, gfr: 25, days: 21 });
   ok(within(digK.tHalf / dig.tHalf, 1.6, 2.2), `GFR 25: digoxin half-life ${digK.tHalf.toFixed(0)} h (usual ${dig.tHalf.toFixed(0)})`);
   ok(digK2.cavg > 2 && digK2.cmin > 1.5, `digoxin 250 µg at GFR 25: average ${digK2.cavg.toFixed(1)} µg/L, trough ${digK2.cmin.toFixed(1)} µg/L (above 2 µg/L toxic)`);
+  const digFit = await sim("digoxin", { dose: .5, gfr: 25, days: 21 });
+  ok(Math.abs(digFit.cavg / dig.cavg - 1) < .1 && digFit.win === 100, `half the usual dose at GFR 25 gives the usual average (${digFit.cavg.toFixed(2)} µg/L against ${dig.cavg.toFixed(2)}), in the window ${digFit.win.toFixed(0)}% of the time`);
   const paraK = await sim("paracetamol", { gfr: 25 }), propK = await sim("propranolol", { gfr: 25 });
   ok(Math.abs(paraK.cavg / para.cavg - 1) < .05 && Math.abs(propK.cavg / prop.cavg - 1) < .05, `kidney failure barely changes paracetamol (${(paraK.cavg / para.cavg).toFixed(2)}×) or propranolol (${(propK.cavg / prop.cavg).toFixed(2)}×)`);
 

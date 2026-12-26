@@ -33,6 +33,7 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
 - Digoxin:
   - **Digoxin in kidney failure** (`scenario=kidney`): Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.
   - **Digoxin: a loading dose** (`scenario=loading`): On the usual dose the level creeps up for a week.
+  - **Digoxin: a dose for failing kidneys** (`scenario=renaldose`): Digoxin 62.5 µg a day, half the usual dose, with a GFR of 25 mL/min.
 - Phenytoin:
   - **Phenytoin: 15% more** (`scenario=phenytoin`): Phenytoin's enzymes are close to their limit.
   - **Phenytoin with low albumin** (`scenario=lowalb`): With albumin at 25 g/L the free fraction rises from 10% to 15%.
@@ -537,6 +538,16 @@ Questions to answer before running the scenario named; the answers are under Pre
 **College:** Bolus into the central compartment: F 100%, Cmax = D/V1 = 25 mg/L at t = 0 against ~11 mg/L at 0.7 h by mouth. In practice IV paracetamol is infused over 15 minutes.
 
 **PhD / MD:** The effect-site delay (ke0 0.6/h, half-time 70 min) still holds back the effect: the faster peak shortens the time to the effect only to the extent that absorption was slow.
+
+#### Digoxin: a dose for failing kidneys
+
+**Middle school:** The same failing kidneys, with a smaller digoxin tablet: 62.5 µg a day, half the usual dose. The drug still leaves slowly, but less comes in, so the level settles in the range where it helps.
+
+**High school:** Digoxin 62.5 µg a day, half the usual dose, with a GFR of 25 mL/min. Clearance is about half of normal too, so the average level is about the same as a healthy adult's on 125 µg, and it stays in the window.
+
+**College:** At GFR 25, CL is ~3.1 L/h (usual 6.4), so half the usual dose gives the usual average, ~0.65 µg/L. The half-life is still ~100 h: steady state takes about two weeks, and the level swings less between doses.
+
+**PhD / MD:** Maintenance dose = CL × target Cavg × τ/F, so it scales with total clearance, not with GFR alone: here GFR falls to 25% but CL only to about half, because the non-renal part remains. Koup 1975 found the same linear link between body clearance and creatinine clearance, with wide scatter, so the level is still measured.
 
 ## Predict, then watch
 

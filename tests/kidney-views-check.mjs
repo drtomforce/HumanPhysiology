@@ -94,6 +94,49 @@ try{
       await page.locator("#"+canvas).press("ArrowLeft");
       if(width===1240 && view==="full") assert.ok(await page.evaluate(async id=>(await Exporter.png(id)).size>5000,canvas));
       if(process.env.KIDNEY_SHOTS) await page.locator("#"+canvas).screenshot({path:"/tmp/"+canvas+width+".png"});
+      // Tab leaves the canvas for its parts: one stop, arrow keys between them.
+      const part=()=>page.evaluate(()=>document.activeElement.closest(".part-keys")?document.activeElement.dataset.part:"");
+      const listed=()=>page.evaluate(id=>[...document.querySelectorAll("#"+id+" ~ .part-keys [data-part]")].map(b=>b.dataset.part),canvas);
+      const pixels=()=>figure.evaluate(n=>n.toDataURL());
+      const vessels=["renalArtery","arcuate","renalVein"];
+      if(name==="kidney"){
+        const off=await listed();   // Blood vessels is off here
+        assert.ok(vessels.every(id=>!off.includes(id)));
+        await click("#"+setting);
+        // An inner part is listed on the whole kidney. Moving to it keeps the view, and Enter opens the section.
+        const isCut=()=>page.locator("#kidneySection").getAttribute("aria-pressed");
+        await click("#kidneyWhole");
+        await page.locator("#kidney3d ~ .part-keys [data-part=pyramid]").focus();
+        assert.equal(await isCut(),"false");
+        await page.keyboard.press("Enter");
+        assert.equal(await isCut(),"true");
+        assert.equal(await selected(),"pyramid");
+        assert.equal(await part(),"pyramid");
+      }
+      await figure.focus();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Home");
+      const seen=[];
+      for(let p=await part();!seen.includes(p);p=await part()){
+        assert.ok(p,name+" part has the focus");
+        seen.push(p);
+        await page.keyboard.press("ArrowRight");
+      }
+      assert.deepEqual(seen,await listed());
+      const drawn=await page.evaluate(id=>__kidney[id].parts(),name+"View");
+      // The kidney's glomeruli are on the nephron's list.
+      assert.deepEqual([...seen].sort(),drawn.filter(id=>name==="nephron" || id!=="glomerulus").sort());
+      // Each part lights up on the model, and Enter selects it.
+      await page.keyboard.press("Home");
+      const first=await pixels();
+      await page.keyboard.press("End");
+      assert.notEqual(await pixels(),first);
+      await page.keyboard.press("Enter");
+      assert.equal(await selected(),seen.at(-1));
+      if(process.env.KIDNEY_SHOTS) await page.screenshot({path:process.env.KIDNEY_SHOTS+"/"+canvas+width+"-keys.png"});
+      await page.keyboard.press("Tab");
+      assert.equal(await part(),"");
+      if(name==="kidney"){ await click("#"+setting); await click("#kidneyWhole"); }
       const hit=await figure.evaluate(node=>{
         const r=node.getBoundingClientRect();
         for(let y=.35;y<.8;y+=.08) for(let x=.35;x<.8;x+=.08){

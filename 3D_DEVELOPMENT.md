@@ -58,7 +58,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/shared/panel.js` | The view and layer controls and the labels, shared by every lab model except the heart and lungs, which draw their own |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
 | `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
-| `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation |
+| `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation. The page has its own copy of the model, with picking and the page's names |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
 | `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen and gut: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
@@ -140,6 +140,7 @@ Ten organs are live, each in `organs/<organ>.html`. To review one, compare the l
 | Organ | Page check | Open follow-up |
 |---|---|---|
 | Heart | `node tests/scenario-check.mjs heart` | Recheck during heart or shared renderer work: it has exceeded 12 ms at 4× slowdown. The lab model last measured 2.10 / 7.67, with 1,406 faces on desktop and 657 under slowdown |
+| Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
 | Lungs | `node tests/lung-views-check.mjs` | None |
 | Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
 | Brain: brain, neuron | `node tests/brain-views-check.mjs` | None |
@@ -149,12 +150,6 @@ Ten organs are live, each in `organs/<organ>.html`. To review one, compare the l
 | Ears: ear, travelling wave | the same | As the pancreas: up to twice as long as the brain |
 | Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
 | Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
-
-In the lab only, awaiting owner review:
-
-| Model | Lab check | To review |
-|---|---|---|
-| Heart: conduction system | `lab/tests/conduction.mjs` | 2.3–2.9 / 4.9–5.9 in cloud tests, 1,870 faces on desktop and 796 under slowdown. Turn it all the way round, from above and below too. Compare Mobitz I with Mobitz II, and left with right bundle branch block. `lab/conduction/README.md` lists what is illustrative. Unlike the 2D figure, it marks where an impulse is blocked and lights the AV junction when that sets the beat. Fact: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late |
 
 The rides are on the main site, in `rides/heart/`. Notes still open for the owner:
 

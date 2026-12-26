@@ -63,13 +63,15 @@ async function check(name){
   try {
     await load(base + name + ".html");
     const home = await page.evaluate(() => V()), both = name !== "heart";
+    /* the heart's coronary model has no 2D twin, its conduction figure has */
+    const twin = k => !(name === "heart" && k === "heart"), twins = Object.keys(home).filter(twin).length;
 
     /* scenarios, in each projection */
-    for (const dim of both ? ["2d", "3d"] : ["3d"]){
+    for (const dim of ["2d", "3d"]){
       const start = await page.evaluate(d => setViews(v => { v.dim = d; v.cut = ""; v.yaw = 40; v.pitch = 12; v.spin = false; }), dim);
       for (const [id, view, cut] of spec.reveal){
         const r = await page.evaluate(id => { scen(id); return V(); }, id);
-        ok(Object.values(r).every(v => v.dim === dim) && Math.abs(r[view].yaw - 40) < 1, `${id} keeps ${dim} and the camera`);
+        ok(Object.entries(r).every(([k, v]) => v.dim === dim || !twin(k)) && Math.abs(r[view].yaw - 40) < 1, `${id} keeps ${dim} and the camera`);
         if (dim === "3d") ok(r[view].cut === cut, `${id} opens ${cut} in 3d`);
       }
       const r = await page.evaluate(id => { scen(id); return V(); }, spec.plain);
@@ -87,7 +89,7 @@ async function check(name){
       return { pairs, sizes, zipped: pairs.filter(p => new RegExp(p.id + "[\\w-]*\\.png").test(txt)).length, same: before === JSON.stringify(Object.values(V()).map(v => [v.dim, v.cut])) };
     });
     const titles = x.pairs.map(p => p.name.slice(0, -4));
-    ok(x.pairs.length === Object.keys(home).length * (both ? 2 : 1) && (!both || titles.every(t => titles.filter(u => u === t).length === 2)), `offered: ${x.pairs.map(p => p.name).join(" | ")}`);
+    ok(x.pairs.length === Object.keys(home).length + twins && titles.filter(t => titles.filter(u => u === t).length === 2).length === 2 * twins, `offered: ${x.pairs.map(p => p.name).join(" | ")}`);
     ok(x.sizes.every(s => s > 4000) && x.zipped === x.pairs.length, "each exports, and the ZIP holds them all");
     ok(x.same, "exporting leaves the reader's view");
 
@@ -162,7 +164,7 @@ async function check(name){
       const ef = await page.evaluate(async () => { const b = () => [Math.round(__heart.beat.edv), Math.round(__heart.beat.esv)]; const a = b(); scen("failure"); await new Promise(r => setTimeout(r, 9000)); return [a, b()]; });
       ok(ef[1][0] > ef[0][0] + 10 && (ef[1][0] - ef[1][1]) / ef[1][0] < .5, `heart failure: EDV/ESV ${ef[0].join("/")} → ${ef[1].join("/")} mL, the volumes the 3D wall follows`);
     }
-    if (both && name !== "lungs"){
+    if (name !== "lungs"){
       /* every label drawn on the 3D canvas of a structure the 2D figure also names must read the same */
       const drawn = await page.evaluate(async () => {
         const got = new Set(), f = CanvasRenderingContext2D.prototype.fillText;

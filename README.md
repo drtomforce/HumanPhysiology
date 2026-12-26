@@ -61,7 +61,7 @@ Each page opens from its organ's card on the body and links back at the same rea
 
 | Page | What you can do |
 |---|---|
-| [Heart](organs/heart.html) | A live Wiggers diagram and pressure–volume loop from an elastance model; heart sounds and murmurs with four valve lesions; block a coronary artery on a 3D heart; pick a rhythm on the conduction system. |
+| [Heart](organs/heart.html) | A live Wiggers diagram and pressure–volume loop from an elastance model; heart sounds and murmurs with four valve lesions; block a coronary artery on a 3D heart; pick a rhythm on the conduction system, in 2D or on a see-through 3D heart. |
 | [Lungs](organs/lungs.html) | Pleural and alveolar pressure, flow and volume from a compliance–resistance model; spirometry; breath sounds; the O₂ cascade and dissociation curve; a chemoreflex for breath-holds, CO₂, altitude and metabolic acidosis. |
 | [Brain](organs/brain.html) | A Hodgkin–Huxley neuron; myelinated against unmyelinated conduction; a sleep-lab recording with the two-process model; the circle of Willis with stroke territories and autoregulation. |
 | [Kidneys](organs/kidneys.html) | A live nephron; glomerular Starling forces and autoregulation; a countercurrent multiplier; water balance with ADH; acid–base on a Davenport diagram. |

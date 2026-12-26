@@ -6418,17 +6418,24 @@ function buildSpleen(g, L, dots){
   note(L, mx + mw - 8, 390, "→ to the splenic vein", "end", "g-label sm halo");
   return og;
 }
+/* the lymph node's plan, for both figures: follicles inside the sinus under the capsule, vessels that reach the node */
+const NODE_FOLLICLES = [[182, 168], [182, 262], [254, 124], [254, 307], [348, 117], [348, 313]], FOLLICLE_R = 23, GERMINAL = [1, 4];
+const NODE_MEDULLA = "M380 160 C420 150 455 175 470 200 C478 215 478 225 470 240 C455 262 420 280 380 270 C400 245 405 185 380 160 Z";
+const NODE_SINUSES = [[395, 182, 470, 205], [400, 215, 474, 218], [395, 250, 470, 232]].map(([x0, y0, x1, y1]) => `M${x0} ${y0} Q${(x0 + x1) / 2} ${(y0 + y1) / 2 - 8} ${x1} ${y1}`);
+const NODE_AFF = ["M30 105 C70 110 110 130 140 152", "M14 230 C60 228 95 222 122 220", "M40 360 C80 348 128 326 168 306"];
+const NODE_EFF = "M474 215 C520 215 580 214 628 212", NODE_ART = "M628 184 C580 186 520 190 478 200", NODE_VEIN = "M478 232 C520 240 580 244 628 246";
+const NODE_DC = [222, 236], NODE_T = [[236, 226], [238, 248], [210, 250]];
 function buildNode(g, L, dots){
   const nd = el("g", {}, g);
   el("path", { d: NODE_D, fill: C("--node"), stroke: C("--node-d"), "stroke-width": 3 }, nd);
   hit(NODE_D, 10, "subcap", nd);
   const inner = el("path", { d: NODE_D, fill: "none", stroke: C("--lymph"), "stroke-width": 9, opacity: .5, transform: "translate(307 215) scale(.93) translate(-307 -215)", "data-part": "subcap" }, nd);
   el("path", { d: NODE_D, fill: C("--tzone"), transform: "translate(300 215) scale(.62) translate(-300 -215)", "data-part": "paracortex" }, nd);
-  el("path", { d: "M380 160 C420 150 455 175 470 200 C478 215 478 225 470 240 C455 262 420 280 380 270 C400 245 405 185 380 160 Z", fill: C("--medulla"), "data-part": "medulla" }, nd);
-  [[395, 182, 470, 205], [400, 215, 474, 218], [395, 250, 470, 232]].forEach(([x0, y0, x1, y1]) => el("path", { d: `M${x0} ${y0} Q${(x0 + x1) / 2} ${(y0 + y1) / 2 - 8} ${x1} ${y1}`, fill: "none", stroke: C("--lymph"), "stroke-width": 4, opacity: .7, "data-part": "medulla" }, nd));
-  [[175, 160], [178, 268], [250, 110], [250, 322], [350, 102], [350, 330]].forEach(([x, y], i) => {
-    el("circle", { cx: x, cy: y, r: 27, fill: C("--bzone"), "data-part": "follicle" }, nd);
-    if (i === 1 || i === 4) el("circle", { cx: x + 3, cy: y - 2, r: 12, fill: C("--gc"), "data-part": "germinal" }, nd);
+  el("path", { d: NODE_MEDULLA, fill: C("--medulla"), "data-part": "medulla" }, nd);
+  NODE_SINUSES.forEach(d => el("path", { d, fill: "none", stroke: C("--lymph"), "stroke-width": 4, opacity: .7, "data-part": "medulla" }, nd));
+  NODE_FOLLICLES.forEach(([x, y], i) => {
+    el("circle", { cx: x, cy: y, r: FOLLICLE_R, fill: C("--bzone"), "data-part": "follicle" }, nd);
+    if (GERMINAL.includes(i)) el("circle", { cx: x + 3, cy: y - 2, r: 11, fill: C("--gc"), "data-part": "germinal" }, nd);
   });
   aDyn.hev = [[262, 205], [318, 252], [312, 172]];
   aDyn.hev.forEach(([x, y]) => {
@@ -6438,25 +6445,23 @@ function buildNode(g, L, dots){
   });
   /* a dendritic cell settled in the T-cell zone, showing its catch to T cells */
   const star = (x, y, r) => { let d = ""; for (let k = 0; k < 10; k++){ const a = k * Math.PI / 5, rr = k % 2 ? r * .45 : r; d += (k ? "L" : "M") + (x + rr * Math.cos(a)).toFixed(1) + " " + (y + rr * Math.sin(a)).toFixed(1); } return d + "Z"; };
-  el("path", { d: star(222, 236, 11), fill: C("--dc"), stroke: C("--node-d"), "stroke-width": .8, "data-part": "dendritic" }, nd);
-  [[236, 226], [238, 248], [210, 250]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 3.4, fill: C("--lymphocyte"), "pointer-events": "none" }, nd));
+  el("path", { d: star(...NODE_DC, 11), fill: C("--dc"), stroke: C("--node-d"), "stroke-width": .8, "data-part": "dendritic" }, nd);
+  NODE_T.forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 3.4, fill: C("--lymphocyte"), "pointer-events": "none" }, nd));
   /* afferent vessels in, efferent out, and the hilum's artery and vein */
-  const AFF = ["M30 105 C70 110 110 130 140 152", "M14 230 C60 228 95 222 122 220", "M40 360 C80 348 120 332 160 315"];
-  AFF.forEach(d => {
+  NODE_AFF.forEach(d => {
     tube(nd, d, C("--lymph-d"), C("--lymph"), 8, 4.5, "afferent");
     const pts = samplePath(aFig, d, 3), q = pts[Math.round(pts.length * .45)];
     el("path", { d: `M${q[0] - 4} ${q[1] - 5} L${q[0] + 3} ${q[1]} L${q[0] - 4} ${q[1] + 5}`, fill: "none", stroke: C("--lymph-d"), "stroke-width": 1.6, "pointer-events": "none" }, nd);
   });
-  const EFF = "M488 215 C530 215 580 214 628 212";
-  tube(nd, EFF, C("--lymph-d"), C("--lymph"), 10, 6, "efferent");
-  tube(nd, "M628 184 C580 186 520 190 478 200", C("--artery-d"), C("--artery"), 7, 4, "hev");
-  tube(nd, "M478 232 C520 240 580 244 628 246", C("--vein-d"), C("--vein"), 8, 5, "hev");
+  tube(nd, NODE_EFF, C("--lymph-d"), C("--lymph"), 10, 6, "efferent");
+  tube(nd, NODE_ART, C("--artery-d"), C("--artery"), 7, 4, "hev");
+  tube(nd, NODE_VEIN, C("--vein-d"), C("--vein"), 8, 5, "hev");
   /* lymph through the sinuses, cells homing from the blood, and a dendritic cell arriving */
   const lc = C("--lymph-d");
-  const SUB = ["M140 152 C170 110 230 85 300 84", "M122 220 C125 260 150 300 190 322", "M160 315 C200 340 260 348 320 346"];
-  const THRU = ["M300 84 C350 100 380 140 400 185 L488 215", "M190 322 C260 300 330 270 400 232 L488 215", "M320 346 C360 320 390 280 405 250 L488 215"];
-  AFF.forEach((d, i) => aDyn.riders.push(rider(aFig, dots, [{ d, v: 40, col: lc }, { d: SUB[i], v: 26, col: lc }, { d: THRU[i], v: 22, col: lc, jit: 2 }, { d: EFF, v: 34, col: lc }], 7, 2.4)));
-  aDyn.dc = rider(aFig, dots, [{ d: AFF[0], v: 22, col: C("--dc") }, { d: "M140 152 C170 190 200 220 222 236", v: 14, col: C("--dc") }], 1, 4.6);
+  const SUB = ["M140 152 C170 110 230 85 300 84", "M122 220 C125 260 150 300 190 322", "M168 306 C200 332 260 344 320 342"];
+  const THRU = ["M300 84 C350 100 380 140 400 185 L474 215", "M190 322 C260 300 330 270 400 232 L474 215", "M320 342 C360 320 390 280 405 250 L474 215"];
+  NODE_AFF.forEach((d, i) => aDyn.riders.push(rider(aFig, dots, [{ d, v: 40, col: lc }, { d: SUB[i], v: 26, col: lc }, { d: THRU[i], v: 22, col: lc, jit: 2 }, { d: NODE_EFF, v: 34, col: lc }], 7, 2.4)));
+  aDyn.dc = rider(aFig, dots, [{ d: NODE_AFF[0], v: 22, col: C("--dc") }, { d: "M140 152 C170 190 200 220 222 236", v: 14, col: C("--dc") }], 1, 4.6);
   aDyn.homing = aDyn.hev.map(([x, y]) => { const c = el("circle", { r: 3.2, cx: x, cy: y, fill: C("--lymphocyte"), "pointer-events": "none", opacity: 0 }, dots); return { c, x, y, t: Math.random() }; });
   /* labels */
   note(L, 22, 96, "Afferent lymphatics", "start", "g-label halo"); note(L, 180, 60, "Subcapsular sinus", "middle", "g-label halo");
@@ -6466,9 +6471,15 @@ function buildNode(g, L, dots){
   note(L, 626, 178, "Artery", "end", "g-label sm halo"); note(L, 626, 262, "Vein", "end", "g-label sm halo");
   note(L, 320, 388, "A lymph node, about 1 cm long", "middle", "g-label in halo");
 }
+const TREE_PATHS = {
+  legR: "M216 410 C214 370 214 330 222 298 C230 280 244 262 252 250", legL: "M284 410 C286 370 286 330 278 298 C270 280 258 262 252 250",
+  gut: "M240 236 C244 240 248 246 252 250", duct: "M252 250 C254 220 256 180 255 140 C254 120 262 110 274 106", right: "M226 106 C224 104 222 104 220 104",
+  armL: "M356 268 C344 220 332 170 314 132 C300 118 288 110 276 106", armR: "M144 268 C156 220 168 170 186 132 C200 118 212 110 226 106",
+  headL: "M268 66 C272 82 274 96 275 106", headR: "M232 66 C228 82 226 96 225 106", veins: ["M206 108 C214 104 222 103 228 104", "M294 108 C286 104 278 103 272 104"]
+};
 function buildTree(g, L, dots){
   const F = Sim.F, bg = el("g", {}, g), vg = el("g", {}, g);
-  const BODY = "M250 22 C270 22 282 38 282 56 C282 74 270 88 262 92 L262 100 C290 104 320 108 330 122 C342 160 352 210 362 268 L350 272 C338 222 326 176 318 150 L312 150 C314 200 312 250 306 296 C302 340 296 380 292 418 L270 418 C268 370 262 330 252 300 L248 300 C238 330 232 370 230 418 L208 418 C204 380 198 340 194 296 C188 250 186 200 188 150 L182 150 C174 176 162 222 150 272 L138 268 C148 210 158 160 170 122 C180 108 210 104 238 100 L238 92 C230 88 218 74 218 56 C218 38 230 22 250 22 Z";
+  const BODY = "M250 22 C270 22 282 38 282 56 C282 72 278 84 276 92 L276 100 C294 104 320 108 330 122 C342 160 352 210 362 268 L350 272 C338 222 326 176 318 150 L312 150 C314 200 312 250 306 296 C302 340 296 380 292 418 L270 418 C268 370 262 330 252 300 L248 300 C238 330 232 370 230 418 L208 418 C204 380 198 340 194 296 C188 250 186 200 188 150 L182 150 C174 176 162 222 150 272 L138 268 C148 210 158 160 170 122 C180 108 206 104 224 100 L224 92 C222 84 218 72 218 56 C218 38 230 22 250 22 Z";
   el("path", { d: BODY, fill: C("--skin-o"), stroke: C("--line-strong"), "stroke-width": 1.5 }, bg);
   /* bone marrow in the thigh bones, the thymus, the tonsils, the spleen and the gut's patches */
   ["M218 310 L224 390", "M282 310 L276 390"].forEach(d => { el("path", { d, stroke: C("--bone"), "stroke-width": 8, "stroke-linecap": "round" }, bg); el("path", { d, stroke: C("--rpulp"), "stroke-width": 3, "stroke-linecap": "round", opacity: .7 }, bg); hit(d, 14, "marrow", bg); });
@@ -6480,16 +6491,13 @@ function buildTree(g, L, dots){
   [[238, 262], [246, 270], [256, 266]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 3, fill: C("--bzone"), stroke: C("--lymph-d"), "data-part": "peyers" }, bg));
   /* the vessels, from the edges inwards to the ducts and the veins at the base of the neck */
   const lw = (d, part) => { el("path", { d, fill: "none", stroke: C("--lymph-d"), "stroke-width": 2.2, "stroke-linecap": "round", opacity: .85 }, vg); hit(d, 9, part || "lymphVessel", vg); };
-  const LEG_R = "M216 410 C214 370 214 330 222 298 C230 280 244 262 252 250", LEG_L = "M284 410 C286 370 286 330 278 298 C270 280 258 262 252 250";
-  const GUT = "M240 236 C244 240 248 246 252 250", DUCT = "M252 250 C254 220 256 180 255 140 C254 120 262 110 274 106";
-  const ARM_L = "M356 268 C344 220 332 170 314 132 C300 118 288 110 276 106", ARM_R = "M144 268 C156 220 168 170 186 132 C200 118 212 110 226 106";
-  const HEAD_L = "M268 66 C272 82 274 96 275 106", HEAD_R = "M232 66 C228 82 226 96 225 106";
+  const { legR: LEG_R, legL: LEG_L, gut: GUT, duct: DUCT, armL: ARM_L, armR: ARM_R, headL: HEAD_L, headR: HEAD_R } = TREE_PATHS;
   [LEG_R, LEG_L, ARM_L, ARM_R, HEAD_L, HEAD_R, GUT].forEach(d => lw(d));
   el("path", { d: DUCT, fill: "none", stroke: C("--lymph-d"), "stroke-width": 4, "stroke-linecap": "round" }, vg); hit(DUCT, 12, "thoracicDuct", vg);
-  el("path", { d: "M226 106 C224 104 222 104 220 104", fill: "none", stroke: C("--lymph-d"), "stroke-width": 4, "stroke-linecap": "round" }, vg); hit("M232 106 L218 104", 12, "rightDuct", vg);
+  el("path", { d: TREE_PATHS.right, fill: "none", stroke: C("--lymph-d"), "stroke-width": 4, "stroke-linecap": "round" }, vg); hit("M232 106 L218 104", 12, "rightDuct", vg);
   el("ellipse", { cx: 252, cy: 252, rx: 5, ry: 8, fill: C("--lymph"), stroke: C("--lymph-d"), "data-part": "cisterna" }, vg);
   /* the veins at the base of the neck */
-  ["M206 108 C214 104 222 103 228 104", "M294 108 C286 104 278 103 272 104"].forEach(d => el("path", { d, fill: "none", stroke: C("--vein"), "stroke-width": 4.5, "stroke-linecap": "round" }, vg));
+  TREE_PATHS.veins.forEach(d => el("path", { d, fill: "none", stroke: C("--vein"), "stroke-width": 4.5, "stroke-linecap": "round" }, vg));
   /* node groups */
   const node = (x, y, part = "nodes") => el("ellipse", { cx: x, cy: y, rx: 4.6, ry: 3.4, fill: C("--node"), stroke: C("--node-d"), "stroke-width": 1.2, "data-part": part }, vg);
   [[230, 84], [227, 94], [270, 84], [273, 94], [192, 130], [198, 138], [308, 130], [302, 138], [224, 296], [230, 290], [276, 296], [270, 290]].forEach(([x, y]) => node(x, y));
@@ -6533,14 +6541,14 @@ function animAnat(dt){
       h.t += dt * (.25 + .9 * D.traffic);
       if (h.t > 1) h.t -= 1;
       const k = h.t, ang = (h.x + h.y) % 6.28;
-      h.c.setAttribute("cx", (h.x + 26 * k * Math.cos(ang)).toFixed(1)); h.c.setAttribute("cy", (h.y + 26 * k * Math.sin(ang)).toFixed(1));
-      h.c.setAttribute("opacity", (clamp(D.traffic * 1.6) * (1 - k)).toFixed(2));
+      h.c.px = h.x + 26 * k * Math.cos(ang); h.c.py = h.y + 26 * k * Math.sin(ang); h.c.__o = clamp(D.traffic * 1.6) * (1 - k);
+      h.c.setAttribute("cx", h.c.px.toFixed(1)); h.c.setAttribute("cy", h.c.py.toFixed(1)); h.c.setAttribute("opacity", h.c.__o.toFixed(2));
     }
   } else {
     for (const r of aDyn.riders) if (!r.tick(dt, lf)){ buildAnat(); return; }
     for (const r of aDyn.legs) r.tick(dt, lf * (1 + 1.5 * D.muscle));
     aDyn.gut.tick(dt, lf);
-    const a = (.15 + .85 * D.chyle).toFixed(2); aDyn.gutDots.forEach(c => c.setAttribute("opacity", a));
+    const a = (.15 + .85 * D.chyle).toFixed(2); aDyn.gutDots.forEach(c => { c.__o = +a; c.setAttribute("opacity", a); });
   }
 }
 
@@ -6965,12 +6973,7 @@ function drawGc(){
 /* =========================================================================
    CONTROLS
    ========================================================================= */
-const viewSeg = O.choice($("#viewSeg"), { label: "View", options: [["spleen", O.get("sections.anatomy.views.spleen")], ["node", O.get("sections.anatomy.views.node")], ["tree", O.get("sections.anatomy.views.tree")]], value: V.view, onChange: v => {
-  if (v !== "spleen" && V.view === "spleen") spleenWas3D = spleen3d.depth;   /* back to the same projection later */
-  if (v !== "spleen") spleen3d.show(false);
-  setView(v);
-  if (v === "spleen" && spleenWas3D) spleen3d.show(true);
-} });
+const viewSeg = O.choice($("#viewSeg"), { label: "View", options: [["spleen", O.get("sections.anatomy.views.spleen")], ["node", O.get("sections.anatomy.views.node")], ["tree", O.get("sections.anatomy.views.tree")]], value: V.view, onChange: v => spleen3d.setCut(v === "spleen" ? (spleen3d.depth ? spleenCut : "") : v) });
 const labA = chipToggle($("#anatTools"), "labA", "Labels", true);
 labA.addEventListener("click", () => { V.labA = !V.labA; syncUI(); aFig.classList.toggle("hide-labels", !V.labA); });
 const labS = chipToggle($("#slitTools"), "labS", "Labels", true);
@@ -7624,12 +7627,14 @@ function modelLabels(model,names){
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
      about, help         the 3D figure in words (its aria-label), and how to use it
-     modes               [{id, label, title}] sections of the model, "" first; mode() and setMode(id)
-     flatCut             the same pair for the 2D figure's own views: {cuts, get(), set(id)}
+     modes               [{id, label, title}] the figure's sections and views, "" first; mode() and setMode(id).
+                         dim: "2d" or "3d" when only that figure has it; no label: the page has its own switch;
+                         cam, faces, about, flatAbout: its own opening view, directions and descriptions
      only3d              nodes that belong to the 3D figure; only2d the other way round
      tip(x, y)           text for the pointer, in place of the part's name
      choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
-     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below */
+     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below
+   setCut(id) on the result opens a section or view, in the projection that is on. */
 const FACES3D = [["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,85],["from below",0,-85]];
 function figure3D(o){
   const {flat,id,name}=o, sec=flat.closest("[data-section]").id, node=document.createElement("canvas");
@@ -7640,7 +7645,9 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam};
+  const modes=o.modes||[{id:""}], modeNow=()=>o.mode?o.mode():"", modeOf=id=>modes.find(m=>m.id===id);
+  const fits=(m,on)=>!m.dim || (m.dim==="3d")===on, faces=()=>modeOf(modeNow()).faces||o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -7658,18 +7665,19 @@ function figure3D(o){
   const tools=o.tools||group(name+" view");
   if(!o.tools) flat.before(tools);
   const two=chip(tools,"Flat","2D",false), three=chip(tools,"Depth","3D",true);
-  const cuts=(o.modes||[]).map(m=>{
-    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===o.mode());
+  const cuts=modes.filter(m=>m.label).map(m=>{
+    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===modeNow());
     if(m.title) b.title=m.title;
     b.onclick=()=>setCut(m.id);
-    return b;
+    return {m,b};
   });
   const cameras=group(id[0].toUpperCase()+id.slice(1)+" camera");
   flat.before(cameras);
   ["Front","Left","Right","Back","Above","Below"].forEach((side,i)=>{
     chip(cameras,side,side).onclick=()=>{
       setSpin(false);
-      Object.assign(cam,{yaw:faces[i][1],pitch:faces[i][2]});
+      const [,yaw,pitch]=faces()[i];
+      Object.assign(cam,{yaw,pitch});
       draw();
     };
   });
@@ -7684,10 +7692,23 @@ function figure3D(o){
   }
   spin.onclick=()=>setSpin(!cam.spin);
   motion.addEventListener("change",()=>setSpin(false));
+  let kept={};   // the section only one projection has, for when the reader comes back to it
   function setCut(cut){
-    o.setMode(cut);
-    cuts.forEach((b,i)=>b.setAttribute("aria-pressed",o.modes[i].id===cut));
+    const was=modeOf(modeNow()), next=modeOf(cut);
+    if(o.setMode) o.setMode(cut);
+    if(next.cam!==was.cam) Object.assign(cam,{yaw:home.yaw,pitch:home.pitch},next.cam);
+    describe();
     refresh();
+  }
+  /* the section buttons and the words that go with the section */
+  function describe(){
+    const m=modeOf(modeNow()), open=cuts.filter(c=>fits(c.m,depth));
+    for(const {m:its,b} of cuts){
+      b.setAttribute("aria-pressed",its===m);
+      b.style.display=m.label && open.length>1 && fits(its,depth)?"":"none";
+    }
+    if(depth) node.setAttribute("aria-label",name+" in 3D. "+(m.about||o.about)+" "+help.textContent);
+    else flat.setAttribute("aria-label",m.flatAbout||flatText);
   }
   const help=document.createElement("p");
   help.className="cap";
@@ -7731,10 +7752,11 @@ function figure3D(o){
   O.subscribe((s,p)=>{
     const part=s.sel[sec];
     if(part===p.sel[sec]) return;
-    if(depth && part && !o.has(part)){
+    const inFlat=()=>flat.querySelector('[data-part="'+CSS.escape(part)+'"]');
+    if(part && !(depth?o.has(part):inFlat())){
       const cut=o.reach?.(part);
-      if(cut!==undefined) setCut(cut);
-      else if(flat.querySelector('[data-part="'+CSS.escape(part)+'"]')) show(false);
+      if(cut!==undefined && fits(modeOf(cut),depth)) setCut(cut);
+      else if(depth && inFlat()) show(false);
     }
     model.focusPart(part||"");
     if(depth && O.visible(node)) draw();
@@ -7753,7 +7775,10 @@ function figure3D(o){
   }
   new MutationObserver(syncTabStop).observe(flat,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
   function show(on){
-    if(on && o.flatCut) o.flatCut.set("");   // the model shows the first of the 2D figure's views
+    const cut=modeNow();
+    if(!fits(modeOf(cut),on)){ kept[!on]=cut; o.setMode(""); }
+    else if(!cut && kept[on]) o.setMode(kept[on]);
+    delete kept[on];
     depth=on;
     flat.inert=on;
     syncTabStop();
@@ -7764,14 +7789,14 @@ function figure3D(o){
       fig.style.display=active?"block":"none";
       if(active){
         fig.dataset.exportName=name+(on?", 3D":", 2D");
-        fig.setAttribute("aria-label",on?name+" in 3D. "+o.about+" "+help.textContent:flatText);
       }else{
         fig.removeAttribute("aria-label");
         delete fig.dataset.exportName;
       }
     }
-    for(const n of [cameras,help,keys,...cuts,...(o.only3d||[])]) n.style.display=on?"":"none";
+    for(const n of [cameras,help,keys,...(o.only3d||[])]) n.style.display=on?"":"none";
     for(const n of o.only2d||[]) n.style.display=on?"none":"";
+    describe();
     if(on){ node.__fit(); refresh(); }
     else{
       O.untip(node);
@@ -7822,30 +7847,33 @@ function figure3D(o){
     if(Math.hypot(e.clientX-x,e.clientY-y)<5) choose(model.pick(e.offsetX,e.offsetY));
   };
   function reset(){
+    kept={};
+    setCut("");
     Object.assign(cam,home);
-    if(o.modes) setCut("");
     setSpin(!motion.matches && !O.reducedMotion);
     show(true);
   }
   reset();
-  const modes=(o.modes||[]).map(m=>m.id).filter(Boolean), flatModes=o.flatCut?o.flatCut.cuts:[];
   O.figureView({
-    id,name,nodes:{"2d":flat,"3d":node},cuts:[...modes,...flatModes],reset,faces,
-    get:()=>({dim:depth?"3d":"2d",cut:depth?(o.modes?o.mode():""):o.flatCut?o.flatCut.get():"",yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
+    id,name,nodes:{"2d":flat,"3d":node},cuts:modes.map(m=>m.id).filter(Boolean),reset,get faces(){return faces()},
+    get:()=>({dim:depth?"3d":"2d",cut:modeNow(),yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
     set(s){
+      const on=s.dim?s.dim==="3d":depth;
+      if(s.cut!==undefined) kept={};
+      if(on!==depth || s.dim) show(on);
       if(s.cut!==undefined){
-        const on=s.dim?s.dim==="3d":depth;
-        if(o.modes && (modes.includes(s.cut) || (!s.cut && on))) setCut(s.cut);
-        if(o.flatCut && (flatModes.includes(s.cut) || (!s.cut && !on))) o.flatCut.set(s.cut);
+        const here=fits(modeOf(s.cut),on);
+        if(!here) kept[!on]=s.cut;   // it waits in the other projection
+        setCut(here?s.cut:"");
       }
       if(s.spin!==undefined) setSpin(s.spin);
       if(s.yaw!==undefined) Object.assign(cam,{yaw:s.yaw,pitch:s.pitch});
-      if(s.dim) show(s.dim==="3d"); else draw();
+      draw();
     },
-    about:dim=>dim==="3d" ? (o.modes||[]).find(m=>m.id===o.mode())?.title||"" : o.flatCut?.about?.()||""
+    about:dim=>dim==="3d" || modeNow() ? modeOf(modeNow()).title||"" : ""
   });
   const visible=()=>O.visible(depth?node:flat);
-  return {node,model,cam,cuts,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
+  return {node,model,cam,setCut,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
     if(!visible()) return;
     o.animate(dt);
     if(!depth) return;
@@ -7879,9 +7907,223 @@ function caption(ctx,node,text,y){
   put();
   ctx.restore();
 }
+/* a surface from closed rings of points, each face turned to look along facing(its centre) */
+function rings3D(scene,part,color,rows,facing,o={}){
+  const n=rows[0].length, faces=[];
+  for(let i=0;i<rows.length-1;i++) for(let j=0;j<n;j++) faces.push([i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j]);
+  const m=scene.mesh("rings",part,rows.length*n,faces);
+  rows.forEach((row,i)=>row.forEach((p,j)=>m.hp.set(p,3*(i*n+j))));
+  m.col=R3D.rgb(color);
+  faces.forEach((f,i)=>{ m.sign[i]=R3D.v3.dot(R3D.newell(m.hp,f),facing(R3D.centroid(m.hp,f)))<0?-1:1; });
+  return Object.assign(m,o);
+}
+/* where a marker is on the screen, and whether something hides it */
+function spotter(scene){
+  const src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
+  return (p,slack=5)=>{
+    src.set(p);
+    scene.xform(src,tmp,pos,1,false);
+    const top=scene.topFace(pos[0],pos[1],true);
+    return {x:pos[0],y:pos[1],seen:!top || top.z<=tmp[2]+slack};
+  };
+}
+function drawDots(ctx,spot,scale,flows){
+  ctx.strokeStyle="white";
+  ctx.lineWidth=.85;
+  for(const {dots,z,r=2.4,slack} of flows) for(const c of dots){
+    if(c.px===undefined || c.__o<.05) continue;
+    const {x,y,seen}=spot([c.px,-c.py,z(c.px,c.py)],slack);
+    if(!seen) continue;
+    ctx.globalAlpha=c.__o??1;
+    ctx.beginPath();
+    ctx.arc(x,y,Math.max(1.8,scale*r),0,2*Math.PI);
+    ctx.fillStyle=c.__c||c.getAttribute("fill");
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+/* The lymph node, from the same plan as the 2D figure. The front half is cut away: its tissues lie on the cut
+   face, a little raised, and the back keeps its capsule. */
+function nodeModel(base,node,view){
+  const {scene,ctx,low,oval,cam}=base, center={c:[320,-215,-25],r:240}, spot=spotter(scene), HUB=[300,215], DEEP=100;
+  const path=(d,step,z)=>samplePath(aFig,d,step).map(([x,y],i,all)=>[x,-y,z(i/(all.length-1))]);
+  const ring=(points,[cx,cy],k,z)=>points.map(([x,y])=>[cx+(x-cx)*k,-(cy+(y-cy)*k),z]);
+  const closed=(d,n)=>{ const p=samplePath(aFig,d,2); return Array.from({length:n},(_,i)=>p[Math.round(i*(p.length-1)/n)]); };
+  const ahead=()=>[0,0,1], raised=[];
+  // a tissue on the cut face, raised in the middle; the later ones are painted over the earlier ones
+  function dome(part,color,points,hub,z,h,rows=4){
+    const over=8+4*raised.length;
+    raised.push({hub,h,z,points});
+    return rings3D(scene,part,color,Array.from({length:rows+1},(_,i)=>{ const k=Math.cos(i*Math.PI/2/rows)+(i===rows?.02:0); return ring(points,hub,k,z+h*(1-k*k)); }),ahead,{over});
+  }
+  const circle=([x,y],r,n=low?12:18)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(2*Math.PI*i/n),y+r*Math.sin(2*Math.PI*i/n)]);
+  // the height of the cut face where a marker passes
+  const inside=(x,y)=>x>118 && x<474;
+  const AFF_Z=[30,-30,12], affZ=i=>(x)=>AFF_Z[i]*(1-clamp((x-20)/(NODE_FOLLICLES[0][0]-55-20)))-1, OUT=-12;
+  const effZ=x=>OUT*clamp((x-474)/150);
+  let flows=[];
+  function build(){
+    raised.length=0;
+    const n=low?28:44, outline=closed(NODE_D,n), rows=low?6:9;
+    /* the capsule, all round the back */
+    rings3D(scene,"subcap",mix(C("--node"),C("--node-d"),.35),Array.from({length:rows+1},(_,i)=>{ const a=i*Math.PI/2/rows; return ring(outline,HUB,Math.max(.01,Math.cos(a)),-DEEP*Math.sin(a)); }),
+      c=>[c[0]-HUB[0],c[1]+HUB[1],c[2]-.2*DEEP]);
+    /* the cut face: capsule, the sinus under it, cortex */
+    const bands=[1,.965,.89,.74,.58], look=[["subcap","--node-d"],["subcap","--lymph"],["cortex","--node"],["cortex","--node"]];
+    const face=rings3D(scene,"cortex",C("--node"),bands.map(k=>ring(outline,HUB,k,0)),ahead);
+    face.ids=face.faces.map((f,i)=>look[i/n|0][0]);
+    face.palette=face.faces.map((f,i)=>R3D.rgb(C(look[i/n|0][1])));
+    face.over=4;
+    dome("paracortex",C("--tzone"),ring(outline,HUB,.62,0).map(([x,y])=>[x,-y]),HUB,1,4,5);
+    dome("medulla",C("--medulla"),closed(NODE_MEDULLA,low?18:26),[428,215],1,9,4);
+    NODE_FOLLICLES.forEach((c,i)=>{
+      dome("follicle",C("--bzone"),circle(c,FOLLICLE_R),c,1,14);
+      if(GERMINAL.includes(i)) dome("germinal",C("--gc"),circle([c[0]+3,c[1]-2],11),[c[0]+3,c[1]-2],12,8);
+    });
+    const top=60;
+    for(const d of NODE_SINUSES) base.tube("medulla",path(d,14,t=>9-7*t),2.4,mix(C("--lymph"),C("--lymph-d"),.25),1).over=top;
+    /* venules with their plump lining cells, cut across */
+    for(const [x,y] of aDyn.hev){
+      dome("hev",mix(C("--vein"),C("--surface"),.35),circle([x,y],7,10),[x,y],4,1,2).over=top;
+      for(let k=0;k<8;k++){ const a=k*Math.PI/4; oval("hev",[x+9*Math.cos(a),-y-9*Math.sin(a),6],[3.6,3.6,4],mix(C("--wpulp"),C("--vein-d"),.25),low?3:4,6).over=top; }
+    }
+    /* a dendritic cell among T cells */
+    const [dx,dy]=NODE_DC;
+    oval("dendritic",[dx,-dy,8],[6,6,5],C("--dc"),5,8).over=top+4;
+    for(let k=0;k<5;k++){ const a=.6+k*2*Math.PI/5; base.tube("dendritic",[[dx,-dy,8],[dx+8*Math.cos(a),-dy+8*Math.sin(a),9],[dx+14*Math.cos(a+.2),-dy+14*Math.sin(a+.2),8]],2.2,C("--dc"),1,t=>1.1-.8*t).over=top+2; }
+    for(const [x,y] of NODE_T) oval("paracortex",[x,-y,8],[3.4,3.4,3.4],C("--lymphocyte"),4,6).over=top+1;
+    /* the vessels */
+    NODE_AFF.forEach((d,i)=>base.tube("afferent",samplePath(aFig,d,14).map(([x,y])=>[x,-y,affZ(i)(x)]),4.5,C("--lymph"),1));
+    base.tube("efferent",samplePath(aFig,NODE_EFF,16).map(([x,y])=>[x,-y,effZ(x)]),5.5,C("--lymph"),1);
+    base.tube("hev",path(NODE_ART,16,t=>-6*(1-t)-4),3.5,C("--artery"),1);
+    base.tube("hev",path(NODE_VEIN,16,t=>-4-6*t),4.2,C("--vein"),1);
+    const height=(x,y)=>{   // over the tissue at this place
+      let z=2;
+      for(const {hub,h,z:z0,points} of raised){
+        const r=Math.max(...points.map(p=>Math.hypot(p[0]-hub[0],p[1]-hub[1]))), k=((x-hub[0])**2+(y-hub[1])**2)/(r*r);
+        if(k<1) z=Math.max(z,z0+h*(1-k)+2);
+      }
+      return z;
+    };
+    flows=aDyn.riders.map((r,i)=>({dots:r.dots,z:(x,y)=>inside(x,y)?height(x,y)+4:x<118?affZ(i)(x)+5:effZ(x)+6,slack:70}));
+    flows.push({dots:aDyn.dc.dots,r:4.6,slack:70,z:(x,y)=>inside(x,y)?height(x,y)+4:affZ(0)(x)+5},{dots:aDyn.homing.map(h=>h.c),r:3.2,slack:70,z:(x,y)=>height(x,y)+4});
+    for(const c of [...aDyn.homing.map(h=>h.c)]) c.__c=C("--lymphocyte");
+  }
+  const facing=()=>Math.cos(cam.yaw*Math.PI/180)*Math.cos(cam.pitch*Math.PI/180);
+  // on the cut face, the order of the tissues is the order in which they were laid
+  const prepare=items=>{ if(facing()>.03) for(const it of items) if(it.m.over) it.z+=it.m.over; };
+  function draw(){
+    const w=node.clientWidth, h=node.clientHeight;
+    view.r=Math.max(240,.47*Math.min(w,h)*640/w);
+    const scale=base.paint(null,prepare);
+    if(facing()>.03) drawDots(ctx,spot,scale,flows);
+    else drawDots(ctx,spot,scale,flows.slice(0,3).map(f=>({...f,slack:8})));   // the vessels only, from behind
+    if(cam.labels) caption(ctx,node,"A lymph node, about 1 cm long",14);
+  }
+  const place=p=>{ const q=spot(p,14); return q.seen?[q.x,q.y]:null; };
+  return {center,build,draw,places:()=>({nodeArtery:place([590,-185,-6]),nodeVein:place([590,-245,-6])})};
+}
+/* The lymphatic tree inside the body's outline. The outline is the shape of a rounded body from any side; the
+   vessels, nodes and organs lie at illustrative depths: the cisterna and the thoracic duct in front of the spine. */
+const TREE_BODY=[   // [height in the 2D figure, middle, half-width, half-depth, depth of the middle] of each slice
+  [[22,250,2,2,2],[30,250,19,21,2],[42,250,28,31,2],[56,250,32,35,2],[72,250,30,32,3],[84,250,27,26,2],[92,250,26,20,0],[100,250,26,18,-2]],
+  [[94,250,24,16,-2],[101,250,30,18,-3],[106,250,58,22,-3],[114,250,72,27,-2],[130,250,66,32,0],[155,250,62,35,0],[200,250,63,34,0],[250,250,60,32,0],[290,250,57,33,-2],[306,250,55,30,-3],[312,250,30,18,-3]],
+  ...[-1,1].map(s=>[[108,250+s*64,8,9,-2],[118,250+s*70,13,13,-2],[150,250+s*78,10,11,0],[210,250+s*93,9,9,1],[270,250+s*106,6,7,5],[288,250+s*110,6,5,8],[298,250+s*111,2,2,9]]),
+  ...[-1,1].map(s=>[[292,250+s*28,24,26,-2],[320,250+s*31,22,22,0],[350,250+s*33,17,18,0],[385,250+s*33,13,14,-3],[414,250+s*31,9,10,-4],[422,250+s*31,10,16,4],[427,250+s*31,2,3,6]])
+];
+const smooth=(a,b,x)=>{ const t=clamp((x-a)/(b-a)); return t*t*(3-2*t); };
+function treeModel(base,node,view){
+  const {scene,ctx,low,oval,cam}=base, center={c:[250,-222,0],r:228}, spot=spotter(scene), glass=R3D.scene(cam,p=>p,1800), P=TREE_PATHS;
+  const deep=y=>-15*smooth(306,250,y);   // the legs' vessels run back to the cisterna
+  const duct=y=>y>108?-15+3*smooth(170,140,y)+14*smooth(140,108,y):2;
+  const legs=(x,y)=>y>=250?deep(y):duct(y), gut=(x,y)=>x<252 && y>=235?lerp(8,-15,clamp((x-240)/12)):duct(y);
+  const head=(x,y)=>lerp(6,2,clamp((y-66)/40)), arm=(x,y)=>lerp(1,2,clamp((y-106)/60));
+  const NODES={neckNodes:[[230,84],[227,94],[270,84],[273,94]],armpitNodes:[[192,130],[198,138],[308,130],[302,138]],groinNodes:[[224,296],[230,290],[276,296],[270,290]]};
+  const nodeZ={neckNodes:6,armpitNodes:3,groinNodes:7}, SPLEEN=[296,-196,-14];
+  let flows=[], loop=null;
+  function vessel(d,z,part,r,color="--lymph-d"){ base.tube(part,samplePath(aFig,d,low?16:9).map(([x,y])=>[x,-y,z(x,y)]),r,C(color),1); }
+  function build(){
+    glass.meshes.length=0;
+    for(const slices of TREE_BODY){
+      const n=low?14:22;
+      rings3D(glass,"body","#000000",slices.map(([y,x,a,b,z])=>Array.from({length:n},(_,i)=>{ const t=2*Math.PI*i/n; return [x+a*Math.cos(t),-y,z+b*Math.sin(t)]; })),
+        c=>{ const s=slices.reduce((m,q)=>Math.abs(-q[0]-c[1])<Math.abs(-m[0]-c[1])?q:m); return [c[0]-s[1],0,c[2]-s[4]]; });
+    }
+    for(const d of [P.legR,P.legL]) vessel(d,legs,"lymphVessel",1.6);
+    for(const d of [P.armR,P.armL]) vessel(d,arm,"lymphVessel",1.6);
+    for(const d of [P.headR,P.headL]) vessel(d,head,"lymphVessel",1.6);
+    vessel(P.gut,gut,"lymphVessel",1.6);
+    vessel(P.duct,(x,y)=>duct(y),"thoracicDuct",2.4);
+    vessel(P.right,()=>2,"rightDuct",2.4);
+    for(const d of P.veins) vessel(d,()=>2,"neckVein",3.4,"--vein");
+    oval("cisterna",[252,-252,-15],[5,8,5],mix(C("--lymph"),C("--lymph-d"),.3),6,10);
+    for(const [k,list] of Object.entries(NODES)) for(const [x,y] of list) oval("nodes",[x,-y,nodeZ[k]],[4.8,3.6,3.6],C("--node"),5,8);
+    for(const [x,y] of [[244,230],[252,226],[258,234]]) oval("mesenteric",[x,-y,4],[4.6,3.4,3.4],C("--node"),5,8);
+    for(const [x,y] of [[238,262],[246,270],[256,266]]) oval("peyers",[x,-y,16],[3.4,3.4,2.6],C("--bzone"),4,7);
+    for(const x of [242,258]) oval("tonsils",[x,-74,14],[3.8,4.4,3.8],C("--bzone"),5,8);
+    for(const s of [-1,1]) oval("thymus",[250+s*6,-128,20],[8,11,6],C("--tzone"),6,10);
+    /* the thigh bones, opened in the middle to show the marrow */
+    for(const s of [-1,1]){
+      const at=t=>[250+s*lerp(32,26,t),-lerp(310,390,t),lerp(1,-1,t)];
+      for(const [a,b] of [[0,.26],[.74,1]]) base.tube("marrow",[at(a),at((a+b)/2),at(b)],4.6,C("--bone"),1);
+      base.tube("marrow",[at(.2),at(.5),at(.8)],3,C("--rpulp"),1);
+    }
+    /* the spleen, under the left ribs towards the back; an outline where it has been removed */
+    const F=Sim.F, k=F.len?clamp(F.lenEff/LEN0,.4,1.6):1, tilt=35*Math.PI/180, turn=(u,v)=>[SPLEEN[0]+u*Math.cos(tilt)-v*Math.sin(tilt),SPLEEN[1]+u*Math.sin(tilt)+v*Math.cos(tilt)];
+    loop=null;
+    if(F.len){
+      const m=oval("spleenOrgan",[0,0,0],[13*k,8*k,9*k],F.fn<.2?C("--mac"):C("--spleen"),7,12);
+      for(let i=0;i<m.hp.length;i+=3){ const [x,y]=turn(m.hp[i],m.hp[i+1]); m.hp[i]=x; m.hp[i+1]=y; m.hp[i+2]+=SPLEEN[2]; }
+    }else loop=Array.from({length:25},(_,i)=>{ const a=i*Math.PI/12; return [...turn(13*Math.cos(a),8*Math.sin(a)),SPLEEN[2]]; });
+    const [headL,headR]=[aDyn.riders[2],aDyn.riders[3]];
+    flows=[...aDyn.legs.map(r=>({dots:r.dots,z:legs})),{dots:aDyn.gut.dots,z:gut},...aDyn.riders.slice(0,2).map(r=>({dots:r.dots,z:arm})),{dots:headL.dots,z:head},{dots:headR.dots,z:head}];
+  }
+  // The body's outline, behind everything else: every slice filled in one colour, then a line round the whole.
+  function body(c){
+    glass.begin(node.clientWidth,node.clientHeight,view);
+    for(const m of glass.meshes) glass.xform(m.hp,m.cp,m.sp,m.n,false);
+    c.save();
+    c.globalCompositeOperation="destination-over";
+    c.beginPath();
+    for(const it of glass.faces(m=>m.col,null,"",null,c)){
+      const s=it.m.sp;
+      it.f.forEach((v,i)=>i?c.lineTo(s[2*v],s[2*v+1]):c.moveTo(s[2*v],s[2*v+1]));
+      c.closePath();
+    }
+    c.lineJoin="round";
+    c.fillStyle=c.strokeStyle=C("--skin-o");
+    c.fill(); c.lineWidth=1; c.stroke();
+    c.strokeStyle=C("--line-strong");
+    c.lineWidth=4;
+    c.stroke();
+    c.restore();
+  }
+  function draw(){
+    const scale=base.paint(body);
+    if(loop){
+      ctx.save();
+      ctx.strokeStyle=C("--muted");
+      ctx.setLineDash([3,3]);
+      ctx.beginPath();
+      for(const p of loop){ const q=spot(p); ctx.lineTo(q.x,q.y); }
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawDots(ctx,spot,scale,flows);
+  }
+  function places(){
+    const out=Object.fromEntries(Object.entries(NODES).map(([k,list])=>{
+      const q=list.map(([x,y])=>spot([x,-y,nodeZ[k]],6)).filter(q=>q.seen).sort((a,b)=>b.x-a.x)[0];
+      return [k,q?[q.x,q.y]:null];
+    }));
+    if(loop){ const q=spot(SPLEEN); out.spleenOrgan=[q.x,q.y]; }
+    return out;
+  }
+  return {center,build,draw,places};
+}
 function createSpleen(node){
   const cam={yaw:-9,pitch:7}, center={c:[180,-211,0],r:240}, base=anatomyCanvas(node,cam,center);
-  const {scene,ctx,low,oval}=base, src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
+  const {scene,ctx,low,oval}=base, others={node:nodeModel(base,node,center),tree:treeModel(base,node,center)}, src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
   let flows=[], loops=[];
   const size=()=>Sim.F.len?clamp(Sim.F.lenEff/LEN0,.4,1.55):1;
   const point=(x,y,z,s=size())=>[165+(x-165)*s,-200-(y-200)*s,z*s];
@@ -7939,8 +8181,14 @@ function createSpleen(node){
       oval("macrophage",[x,-y,front(x,y)+3],[14,12,10],C("--mac"),7,10);
   }
   function rebuild(){
-    if(!aDyn.organ) return;
+    if(V.view==="spleen" && !aDyn.organ) return;
     scene.meshes.length=0;
+    const other=others[V.view];
+    if(other){
+      Object.assign(center,other.center);
+      other.build();
+      return base.invalidate();
+    }
     const zoom=spleenCut==="pulp";
     Object.assign(center,zoom?{c:[487,-216,0],r:229}:{c:[180,-211,0],r:240});
     flows=aDyn.riders.slice(...(zoom?[2]:[0,2]));
@@ -7960,6 +8208,8 @@ function createSpleen(node){
     scene.xform(src,tmp,pos,1,false);
   }
   function draw(){
+    const other=others[V.view];
+    if(other) return other.draw();
     const zoom=spleenCut==="pulp", gone=!Sim.F.len;
     ctx.globalAlpha=zoom && gone?.3:1;
     const scale=base.paint();
@@ -7988,7 +8238,7 @@ function createSpleen(node){
     }
     if(cam.labels) caption(ctx,node,gone?"Spleen removed":zoom?"Magnified":"Spleen · "+f0(Sim.F.lenEff)+" cm",14);
   }
-  return {node,cam,rebuild,draw,meshes:scene.meshes,pick:base.pick,focusPart:base.focusPart};
+  return {node,cam,rebuild,draw,places:()=>others[V.view]?.places()||{},meshes:scene.meshes,pick:base.pick,focusPart:base.focusPart};
 }
 const cellParts={norm:"redCell",sph:"spherocyte",sick:"sickle",par:"parasite"};
 function createSlits(node){
@@ -8103,17 +8353,19 @@ function createSlits(node){
 const SPLEEN_CUTS={
   "":["capsule","splArtery","splVein"],
   section:["capsule","cords","pals","trabecula","splArtery","splVein"],
-  pulp:["cords","pals","follicle","germinal","marginal","centralArt","sinus","macrophage"]
+  pulp:["cords","pals","follicle","germinal","marginal","centralArt","sinus","macrophage"],
+  node:["afferent","subcap","follicle","germinal","paracortex","hev","dendritic","medulla","efferent"],
+  tree:["tonsils","thymus","nodes","rightDuct","thoracicDuct","cisterna","mesenteric","peyers","lymphVessel","spleenOrgan","marrow"]
 };
-const shownIn=(part,cut)=>SPLEEN_CUTS[cut].includes(part) && (!!Sim.F.len || cut==="pulp" || part.startsWith("spl"));
-let spleen3d=null, slits3d=null, spleenWas3D=true;
-/* the views of the 2D figure; only the first one has a model */
+const shownIn=(part,cut)=>SPLEEN_CUTS[cut].includes(part) && (!!Sim.F.len || !["","section"].includes(cut) || part.startsWith("spl"));
+let spleen3d=null, slits3d=null;
 function setView(v){
   if(V.view===v) return;
   V.view=v;
   viewSeg.set(v);
   rebuild();
 }
+const spleenMode=()=>V.view==="spleen"?spleenCut:V.view;
 function startSpleen3D(){
   spleen3d=figure3D({
     flat:aFig, id:"spleen", name:"The spleen", height:520, tools:$("#anatTools"), model:createSpleen,
@@ -8121,15 +8373,28 @@ function startSpleen3D(){
       capsule:"Capsule", splArtery:"Splenic artery", splVein:"Splenic vein",
       cords:()=>spleenCut==="pulp"?"Cords: blood spills out":"Red pulp", pals:()=>spleenCut==="pulp"?"T-cell zone":"White pulp",
       sinus:"Venous sinus", centralArt:"Central arteriole", follicle:"B-cell follicle", germinal:"Germinal centre",
-      marginal:"Marginal zone", macrophage:"Macrophage", trabecula:"Trabecula"
+      marginal:"Marginal zone", macrophage:"Macrophage", trabecula:"Trabecula",
+      afferent:"Afferent lymphatics", efferent:"Efferent lymphatic", paracortex:"Paracortex · T cells", medulla:"Medulla", subcap:"Subcapsular sinus",
+      hev:"High endothelial venules", dendritic:"Dendritic cell", nodeArtery:"Artery", nodeVein:"Vein",
+      thoracicDuct:"Thoracic duct → vein", neckNodes:"Neck nodes", armpitNodes:"Armpit nodes", groinNodes:"Groin nodes", spleenOrgan:"Spleen", thymus:"Thymus",
+      tonsils:"Tonsils", marrow:"Bone marrow", cisterna:"Cisterna chyli", mesenteric:"Mesenteric nodes", peyers:"Peyer’s patches", lymphVessel:"Lymph vessels", rightDuct:"Right lymphatic duct"
     },
-    parts:["capsule","splArtery","splVein","cords","pals","trabecula","follicle","germinal","marginal","centralArt","sinus","macrophage"],
-    has:part=>shownIn(part,spleenCut),
-    reach:part=>["","section","pulp"].find(cut=>shownIn(part,cut)),
-    modes:[{id:"",label:"Whole",title:"the whole spleen"},{id:"section",label:"Cut open",title:"cut open"},{id:"pulp",label:"Magnified",title:"the pulp, magnified"}],
-    mode:()=>spleenCut, setMode:cut=>{ spleenCut=cut; },
-    flatCut:{cuts:["node","tree"],get:()=>V.view==="spleen"?"":V.view,set:v=>setView(v||"spleen"),
-      about:()=>({node:"a lymph node",tree:"the lymphatic tree"})[V.view]||""},
+    alias:{nodeArtery:"hev",nodeVein:"hev",neckNodes:"nodes",armpitNodes:"nodes",groinNodes:"nodes"},
+    parts:[...new Set(Object.values(SPLEEN_CUTS).flat())],
+    has:part=>shownIn(part,spleenMode()),
+    reach:part=>[spleenMode(),"","section","pulp","node","tree"].find(cut=>shownIn(part,cut)),
+    modes:[
+      {id:"",label:"Whole",title:"the whole spleen"},{id:"section",label:"Cut open",title:"cut open",dim:"3d"},{id:"pulp",label:"Magnified",title:"the pulp, magnified",dim:"3d"},
+      {id:"node",title:"a lymph node",cam:{yaw:-14,pitch:16},faces:FACES3D,
+        about:"A lymph node, its front half cut away. Lymph arrives through the afferent lymphatics, passes under the capsule and through the medulla, and leaves by the efferent lymphatic at the hilum. B cells live in the follicles, T cells in the paracortex, and lymphocytes enter from the blood through the high endothelial venules."},
+      {id:"tree",title:"the lymphatic tree",cam:{yaw:14,pitch:4},faces:FACES3D,
+        about:"The lymphatic tree in the body, seen from the front. Vessels from the legs and the gut meet at the cisterna chyli in front of the spine; the thoracic duct climbs from there to the vein at the left side of the neck. The right arm and the right side of the head and neck drain on the right."}
+    ],
+    mode:spleenMode, setMode(cut){
+      const other=cut==="node"||cut==="tree";
+      if(!other) spleenCut=cut;
+      setView(other?cut:"spleen");
+    },
     animate:animAnat,
     faces:[["from the front",180,0],["from the left",90,0],["from the right",-90,0],["from the back",0,0],["from above",0,85],["from below",0,-85]],
     about:"It opens on a view from behind, like the 2D figure, with the hilum and its two vessels towards the spine. Cut open, it shows the white pulp as islands in the red pulp; magnified, a central arteriole, its lymphocytes and a venous sinus.",
@@ -8166,7 +8431,7 @@ O.subscribe((s, prev) => { if (s.level !== prev.level){ renderAll(); syncUI(); }
 recompute(); syncUI(); rebuild(true); renderAll();
 startSpleen3D();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); fitC.dirty = recC.dirty = gcC.dirty = true; }));
-window.__spleen = { P, V, Sim, Rec, G, filt, dayAt, A2, recircAt, lcAt, splenicFn, gcRun, gcAt, KD_SEED }; /* for debugging in the console */
+window.__spleen = { get spleenView(){ return spleen3d.model; }, P, V, Sim, Rec, G, filt, dayAt, A2, recircAt, lcAt, splenicFn, gcRun, gcAt, KD_SEED }; /* for debugging in the console */
 O.start();
 drawFit();
 drawRec();

@@ -7,23 +7,24 @@ import {readFile} from "node:fs/promises";
 import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright");
 /* panels: how many each section shows at first, [Simple, Full]. For each figure: the 2D node, a part that is only in
-   another section of the model [part, section], the switch between the 2D figure's own views, and scenarios that must change the model. */
+   another section of the model [part, section], the page's switch between views and what they are called, and scenarios that
+   must change the model. cuts share one 2D picture, each of own has its own, and flatOnly are in 2D alone. */
 const PAGES={
   pancreas:{sections:["anatomy","beta","glucose","juice"],panels:[[3,3,2,3],[5,5,4,6]],state:"__pancreas.P",
     figures:{pancreas:{flat:"pancFig",change:["cf","panc","t1d"]}}},
   spleen:{sections:["anatomy","slits","recirc","gc"],panels:[[3,3,3,3],[3,5,5,5]],state:"__spleen.P",
-    figures:{spleen:{flat:"anatFig",cuts:["","section","pulp"],reach:["sinus","pulp"],views:"viewSeg",change:["hypersplenism","splenectomy","sickle"]},slits:{flat:"slitFig",change:["splenectomy"]}}},
+    figures:{spleen:{flat:"anatFig",cuts:["","section","pulp"],own:["node","tree"],reach:["sinus","pulp"],views:["viewSeg","node","tree"],change:["hypersplenism","splenectomy","sickle"]},slits:{flat:"slitFig",change:["splenectomy"]}}},
   ears:{sections:["anatomy","hearing","test","balance"],panels:[[3,2,3,3],[6,4,3,5]],state:"__ears.P",
     figures:{ear:{flat:"earFig",cuts:["","middle","inner"],change:["glue","otoscl","menieres","bppv","implant"]},wave:{flat:"waveChart",change:["presby"]}}},
   eyes:{sections:["anatomy","focus","light","pathways"],panels:[[3,2,2,3],[6,5,6,5]],state:"__eyes.P",
-    figures:{eye:{flat:"eyeFig",cuts:["","whole"],change:["cataract"]},pathway:{flat:"pathFig",change:["pituitary","stroke"]}}},
+    figures:{eye:{flat:"eyeFig",own:["whole"],change:["cataract"]},pathway:{flat:"pathFig",flatOnly:["side"],change:["pituitary","stroke"]}}},
   gut:{sections:["anatomy","motility","digest","axis"],panels:[[3,2,3,3],[5,6,8,7]],state:"[__gut.P,__gut.SW.t>0]",
     figures:{tract:{flat:"tractFig",cuts:["","stomach","ducts"],reach:["pancDuct","ducts"],change:["gastroparesis","coeliac","cholera"]},
-      wall:{flat:"zoomFig",views:"zoomTools",other:"gland",moving:true,change:["opioid"]}}}
+      wall:{flat:"zoomFig",own:["gland","villus"],views:["zoomTools","gland","villus"],moving:true,change:["opioid"]}}}
 };
-/* what only one projection says: hints and captions in 2D, and two muscles that a picture from above can't show */
-const ONLY2D=/^(→.*|Seen from above|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
-const ONLY3D=/^(Sphincter of Oddi|(Inferior|Superior) rectus)$/;
+/* what only one projection says: hints and captions in 2D, and the muscle that lies under the eye cut open and seen from above */
+const ONLY2D=/^(→.*|Seen from (above|the left)|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
+const ONLY3D=/^(Sphincter of Oddi|Inferior rectus)$/;
 const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
 const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
 
@@ -100,13 +101,18 @@ async function check(name,view,width){
       assert.equal((await cut()).cut,f.reach[1],at+f.reach[0]+" opens the section that has it");
     }
     if(f.views){
-      /* the 2D figure's other views have no model; coming back restores the projection */
-      const button=i=>page.locator("#"+f.views+" button").nth(i).evaluate(n=>n.click());
-      await button(1);
-      await projection(f.flat,canvas);
-      assert.equal((await cut()).cut,f.other||"node");
-      await button(0);
-      await projection(canvas,f.flat);
+      /* every view is on both figures: changing the view never changes the projection */
+      const [tools,...others]=f.views, button=i=>page.locator("#"+tools+" button").nth(i).evaluate(n=>n.click());
+      for(const [to,shown,hidden] of [["Flat",f.flat,canvas],["Depth",canvas,f.flat]]){
+        await click("#"+canvas+to);
+        for(const [i,v] of others.entries()){
+          await button(i+1);
+          await projection(shown,hidden);
+          assert.equal((await cut()).cut,v,at+canvas+" "+to);
+        }
+        await button(0);
+        await projection(shown,hidden);
+      }
     }
     /* both projections, one state */
     await scenario(f.change[0]);
@@ -134,7 +140,7 @@ async function check(name,view,width){
 async function ducts(page){
   const r=await page.evaluate(()=>{
     document.getElementById("tract3dCuthome").click();
-    const G=__gut, out=[], d=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k])), near=(p,list)=>Math.min(...list.map(q=>d(p,q)));
+    const G=__gut, out=[], bladder={}, d=(a,b)=>Math.hypot(...a.map((v,k)=>v-b[k])), near=(p,list)=>Math.min(...list.map(q=>d(p,q)));
     OrganPage.set({paused:true});
      
     for(const t of [-30,5,60,240]){
@@ -143,7 +149,11 @@ async function ducts(page){
       const gaps={gullet:[d(mesh("oesophagus").pts.at(-1),gastric(frames[0],0,0)),.01],outlet:[d(last,siPath[0]),13],ring:[near(last,mesh("pylorus").pts),9],
         ileum:[d(siPath.at(-1),caecum.c),27],colon:[d(colPath[0],caecum.c),24],anus:[d(mesh("anus").pts[0],colPath.at(-1)),6],
         bile:[d(w.rightOut.at(-1),w.juice.at(-1)),1],wall:[near(w.juice.at(-1),siPath),10],papilla:[d(w.juice.at(-1),M.papilla),10],
-        neck:[d(w.empty[0],mesh("gallbladder").pts.at(-1)),1.5],stored:[d(w.leftStore.at(-1),mesh("gallbladder").pts.at(-1)),1.5]};
+        neck:[d(w.empty[0],mesh("gallbladder").pts.at(-1)),1.5],stored:[d(w.leftStore.at(-1),mesh("gallbladder").pts.at(-1)),1.5],
+        minor:[near(w.juiceAcc.at(-1),siPath),10],fork:[near(w.juiceAcc[Math.floor(w.juiceAcc.length*.75)],w.juice),12]};
+      /* the accessory duct opens above the ampulla; the gallbladder empties after a meal, on both figures */
+      if(!(w.juiceAcc.at(-1)[1]>M.papilla[1]+10)) out.push("the accessory duct opens above the ampulla");
+      bladder[t]=[d(mesh("gallbladder").pts[0],mesh("gallbladder").pts.at(-1)),document.querySelector("#tractFig [data-part=gallbladder]").getBoundingClientRect().height];
       for(const [joint,[gap,most]] of Object.entries(gaps)) if(!(gap<=most)) out.push(joint+" "+gap+" at "+t);
       G.moveTracers(0);
       const {st,acid,bile,juice}=G.tracers;
@@ -159,6 +169,7 @@ async function ducts(page){
       if(t===60 ? !outflow : t<10 && outflow) out.push("bile and juice at "+t+": "+outflow);
       if(!n(bile,/Store/) && t<10) out.push("no bile to the gallbladder at "+t);
     }
+    if(!(bladder[60][0]<.9*bladder[-30][0])) out.push("the gallbladder shrinks as it empties: "+JSON.stringify(bladder));
     return out;
   });
   assert.deepEqual(r,[],"gut: joints and contents");
@@ -172,7 +183,7 @@ async function ducts(page){
     OrganPage.hold(false);
     return least;
   });
-  await page.evaluate(()=>document.getElementById("wall3dDepth").click());
+  await page.evaluate(()=>{ document.getElementById("wall3dDepth").click(); document.querySelector("#zoomTools [data-v=wall]").click(); });
   const healthy=await squeeze();
   await page.locator("#opioidB").evaluate(n=>n.click());
   const opioid=await squeeze();
@@ -202,25 +213,50 @@ async function names(name){
   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll("svg [opacity]")].filter(n=>Math.abs(n.getAttribute("opacity")-getComputedStyle(n).opacity)>.02 && !n.getAnimations().length).map(n=>n.getAttribute("class"))),[],name+": the style sheet overrides an opacity");
   for(const [id,f] of Object.entries(PAGES[name].figures)){
     if(id==="wave") continue;   // a chart: its axes differ
+    const allNames=new Set();
+    for(const cuts of [f.cuts||[""],...(f.own||[]).map(c=>[c])]){
     const r=await page.evaluate(async([id,flat,cuts])=>{
-      const s=Exporter.settings(), view=s.state.views[id], canvas=document.getElementById(id+"3d");
+      const s=Exporter.settings(), view=s.state.views[id], canvas=document.getElementById(id+"3d"), texts=[];
+      for(const cut of cuts){
+        Object.assign(view,{dim:"2d",cut});
+        await Exporter.applySettings(s);
+        texts.push(...[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent));
+      }
+      const names=new Set();
       for(const cut of cuts) for(const pitch of [0,40]) for(const yaw of [0,60,120,180,240,300]){
         Object.assign(view,{dim:"3d",cut,yaw,pitch,spin:false});
         await Exporter.applySettings(s);
         canvas.scrollIntoView({block:"center",behavior:"instant"});
         await new Promise(r=>setTimeout(r,60));
+        drawn[canvas.id]?.clear();   // settings are applied control by control, and the views on the way are drawn too
+        canvas.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true,cancelable:true}));
+        await new Promise(r=>setTimeout(r,30));
+        for(const t of drawn[canvas.id]||[]) names.add(t);
       }
-      return [[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent),[...drawn[canvas.id]]];
-    },[id,f.flat,f.cuts||[""]]);
-    const [flat,model]=r;
-    assert.ok(model.length>4,id+": labels are drawn");
-    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],id+": names only on the 2D figure");
-    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],id+": names only on the 3D figure");
+      return [texts,[...names]];
+    },[id,f.flat,cuts]);
+    const [flat,model]=r, which=id+" "+cuts;
+    model.forEach(t=>allNames.add(t));
+    assert.ok(flat.length>4 && model.length>4,which+": labels are drawn");
+    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],which+": names only on the 2D figure");
+    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],which+": names only on the 3D figure");
+    }
+    for(const cut of f.flatOnly||[]){
+      const [texts,marks]=await page.evaluate(async([id,flat,cut])=>{
+        const s=Exporter.settings();
+        Object.assign(s.state.views[id],{dim:"2d",cut});
+        await Exporter.applySettings(s);
+        const svg=document.getElementById(flat);
+        return [[...svg.querySelectorAll("text")].map(t=>t.textContent),svg.querySelectorAll("[data-lesion]").length];
+      },[id,f.flat,cut]);
+      assert.deepEqual(texts.filter(t=>!allNames.has(t) && !ONLY2D.test(t)),[],id+" "+cut+": names only on the 2D figure");
+      assert.ok(marks>5,"every lesion can be placed from the side");
+    }
   }
   /* the cup of the optic disc widens and deepens with glaucoma, and is named on both figures */
   if(name==="eyes"){
     const cup=await page.evaluate(async()=>{
-      const slider=document.getElementById("sGlauc"), path=document.querySelector("#eyeFig .cup"), canvas=document.getElementById("eye3d"), out=[];
+      const slider=document.getElementById("sGlauc"), canvas=document.getElementById("eye3d"), out=[];
       const s=Exporter.settings();
       Object.assign(s.state.views.eye,{dim:"3d",cut:"",yaw:0,pitch:85,spin:false});
       await Exporter.applySettings(s);
@@ -230,7 +266,7 @@ async function names(name){
         slider.dispatchEvent(new Event("input",{bubbles:true}));
         drawn.eye3d.clear();
         await new Promise(r=>setTimeout(r,250));
-        const at=path.getAttribute("d").match(/-?[\d.]+/g).map(Number), size=k=>{ const list=at.filter((_,i)=>i%2===k); return Math.max(...list)-Math.min(...list); };
+        const at=document.querySelector("#eyeFig .cup").getAttribute("d").match(/-?[\d.]+/g).map(Number), size=k=>{ const list=at.filter((_,i)=>i%2===k); return Math.max(...list)-Math.min(...list); };
         const width=size(0), height=size(1), text="Optic disc (cupped)";
         out.push({width,height,flat:[...document.querySelectorAll("#eyeFig text")].some(t=>t.textContent===text),model:drawn.eye3d.has(text),picture:canvas.toDataURL()});
       }

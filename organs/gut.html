@@ -1981,11 +1981,16 @@ canvas.trace{ display:block; width:100%; }
    "hs": "Bile collects in the right and left hepatic ducts, which join to form the common hepatic duct. The cystic duct from the gallbladder joins it to make the common bile duct, which empties into the duodenum.",
    "college": "The common bile duct (≤6 mm wide, more after cholecystectomy or with age) joins the pancreatic duct at the ampulla of Vater, controlled by the sphincter of Oddi. A stone here causes obstructive jaundice, and if it blocks the pancreatic duct too, gallstone pancreatitis.",
    "phd": "Cholangiocytes modify bile: secretin drives CFTR-dependent Cl⁻ and AE2-mediated HCO₃⁻ secretion (the ‘bicarbonate umbrella’ that protects them from bile acids). Diseases of cholangiocytes (PBC, PSC) are the cholangiopathies." },
-  "pancDuct": { "name": "Pancreatic duct", "kind": "Duct", "systems": ["digestive"], "related": ["pancreas", "ampulla"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
+  "pancDuct": { "name": "Pancreatic duct", "kind": "Duct", "systems": ["digestive"], "related": ["pancreas", "ampulla", "accDuct"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
    "ms": "The tube that runs the length of the pancreas and carries its juice to the small intestine.",
    "hs": "The main pancreatic duct (the duct of Wirsung) collects juice from thousands of small ducts and joins the bile duct just before it opens into the duodenum.",
    "college": "About 3 mm wide in the head, narrowing towards the tail. It joins the common bile duct at the hepatopancreatic ampulla of Vater and opens at the major duodenal papilla. A gallstone stuck at the shared opening can block both, a common cause of acute pancreatitis.",
    "phd": "Duct pressure (~15–30 cmH₂O) normally exceeds bile duct pressure, preventing reflux. Obstruction raises intraductal pressure and acinar Ca²⁺, one of the triggers for intracellular trypsinogen activation (Opie’s common-channel and duct-obstruction hypotheses)." },
+  "accDuct": { "name": "Accessory pancreatic duct", "kind": "Duct", "systems": ["digestive"], "related": ["pancDuct", "duodenum"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
+   "ms": "A second, smaller tube that lets some juice out a little higher up in the gut.",
+   "hs": "The accessory duct (the duct of Santorini) drains part of the head into the duodenum through its own small opening, the minor papilla.",
+   "college": "It is the remnant of the dorsal-bud duct and opens at the minor papilla about 2 cm above the major papilla. In pancreas divisum the two ducts never fuse and most juice must use this small opening.",
+   "phd": "Pancreas divisum (7–10% of people) is usually harmless; whether it causes recurrent pancreatitis on its own is debated, and it may act mainly as a cofactor with CFTR or SPINK1 variants." },
   "ampulla": { "name": "Ampulla and sphincter of Oddi", "kind": "Sphincter", "systems": ["digestive"], "related": ["duodenum", "bileDuct", "pancDuct"], "link": {"href": "pancreas.html", "label": "The pancreas page"},
    "ms": "A ring of muscle that opens to let juice and bile into the gut when you eat, and closes between meals.",
    "hs": "The bile duct and pancreatic duct open together into the duodenum through a small bump (the major papilla). The sphincter of Oddi around it relaxes when CCK is released after a meal.",
@@ -5326,7 +5331,9 @@ const TR = {
   hepR: "M192 148 C210 158 230 162 238 174", hepL: "M274 122 C262 142 246 158 238 174",
   cbd: "M238 174 C240 182 240 188 239 196 C237 216 244 236 241 254 C239 270 234 284 220 291",
   cystic: "M223 185 C227 178 231 192 239 196",
-  duct: "M398 261 C360 272 322 280 290 286 C268 290 244 288 220 291"
+  duct: "M398 261 C360 272 322 280 290 286 C268 290 244 288 220 291",
+  /* the accessory duct leaves the main one in the head and opens a little higher */
+  acc: "M262 288.6 C254 281 238 279 219 273"
 };
 const ST_ANCHOR = [272, 166];
 let tDyn = null, tGeo = null, showLabels = true, showNeigh = true;
@@ -5336,13 +5343,27 @@ const tracers={st:pool(80,3,"--chyme"),acid:pool(26,1.8,"--acid"),si:pool(110,2.
 /* How far the sphincter of Oddi is open, 0 to 1, from the meal model's CCK (resting level 1). Opioids tighten it.
    The thresholds are illustrative. */
 const oddi=()=>clamp((atT(Sim.R.cck,tm)-1.15)/1.5)*(P.opioid?.35:1);
+/* How full the gallbladder is, 0 to 1, from the same opening: it empties while the sphincter is open and refills with the
+   liver's bile while it is shut. The two rates and the fifth that always stays are illustrative. */
+let gallRun=null;
+function gallFill(){
+  if(gallRun?.R!==Sim.R || gallRun.opioid!==P.opioid){
+    let v=1;
+    gallRun={R:Sim.R,opioid:P.opioid,at:Float32Array.from(Sim.R.cck,c=>{
+      const open=clamp((c-1.15)/1.5)*(P.opioid?.35:1);
+      return v+=(.2-v)*open/30+(1-v)*(1-open)/150;
+    })};
+  }
+  return atT(gallRun.at,tm);
+}
 /* The ways bile and pancreatic juice can take through the ducts. */
 let ways=null;
 function ductWays(){
-  const path=d=>samplePath(tFig,d,2), [right,left,cbd,cystic,duct]=[TR.hepR,TR.hepL,TR.cbd,TR.cystic,TR.duct].map(path);
+  const path=d=>samplePath(tFig,d,2), [right,left,cbd,cystic,duct,acc]=[TR.hepR,TR.hepL,TR.cbd,TR.cystic,TR.duct,TR.acc].map(path);
   const join=cbd.reduce((best,p,i)=>Math.hypot(p[0]-239,p[1]-196)<Math.hypot(cbd[best][0]-239,cbd[best][1]-196)?i:best,0);
   const store=cbd.slice(0,join).concat([...cystic].reverse());
-  return {rightOut:right.concat(cbd),leftOut:left.concat(cbd),rightStore:right.concat(store),leftStore:left.concat(store),empty:cystic.concat(cbd.slice(join)),juice:duct};
+  const fork=duct.findIndex(p=>p[0]<=acc[0][0]);
+  return {rightOut:right.concat(cbd),leftOut:left.concat(cbd),rightStore:right.concat(store),leftStore:left.concat(store),empty:cystic.concat(cbd.slice(join)),juice:duct,juiceAcc:duct.slice(0,fork).concat(acc)};
 }
 function tubeDraw(g, d, w, part, extra = {}){
   el("path", { d, fill: "none", stroke: C("--wall-line"), "stroke-width": w + 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -5364,11 +5385,12 @@ function buildTract(){
   }
   const neigh = el("g", { class: "g-neigh" }, tFig);
   el("path", { d: TR.liver, fill: C("--liver"), opacity: .32, stroke: C("--liver"), "stroke-width": 1.2, "data-part": "liver" }, neigh);
-  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, neigh);
+  const gall = el("g", {}, neigh);   /* it shrinks towards its neck as it empties */
+  el("ellipse", { cx: 214, cy: 202, rx: 11, ry: 19, transform: "rotate(28 214 202)", fill: C("--gall"), opacity: .7, stroke: C("--gall"), "data-part": "gallbladder" }, gall);
   el("path", { d: TR.panc, fill: C("--panc"), opacity: .55, stroke: C("--panc"), "stroke-width": 1.2, "data-part": "pancreas" }, neigh);
   const lab = el("text", { x: 120, y: 132, class: "g-label in", "text-anchor": "middle" }, neigh); lab.textContent = "Liver";
-  const inside = { hepR: "bileDuct", hepL: "bileDuct", cystic: "bileDuct", cbd: "bileDuct", duct: "pancDuct" };
-  for (const [k, part] of Object.entries(inside)) el("path", { d: TR[k], class: "g-duct " + part }, neigh);
+  const inside = { hepR: "bileDuct", hepL: "bileDuct", cystic: "bileDuct", cbd: "bileDuct", duct: "pancDuct", acc: "accDuct" }, kind = part => part === "bileDuct" ? part : "pancDuct";
+  for (const [k, part] of Object.entries(inside)) el("path", { d: TR[k], class: "g-duct " + kind(part), ...(k === "acc" ? { style: "stroke-width:2" } : {}) }, neigh);
   /* small intestine (behind), then duodenum */
   const gSI = el("g", {}, tFig);
   const jej = tubeDraw(gSI, TR.jej, 14, "jejunum"), ile = tubeDraw(gSI, TR.ile, 12, "ileum");
@@ -5401,7 +5423,7 @@ function buildTract(){
   /* where a duct runs behind the stomach's exit or the colon, dashes show the way */
   const over = el("g", { class: "g-neigh" }, tFig);
   for (const [k, part] of Object.entries(inside)){
-    el("path", { d: TR[k], class: "g-behind " + part }, over);
+    el("path", { d: TR[k], class: "g-behind " + kind(part) }, over);
     el("path", { d: TR[k], class: "g-hit", "data-part": part, "stroke-width": 11 }, over);
   }
   el("circle", { cx: 220, cy: 291, r: 4.5, fill: C("--muscle"), stroke: C("--wall-line"), "data-part": "ampulla" }, over);
@@ -5410,14 +5432,14 @@ function buildTract(){
   const siDots = el("g", { "pointer-events": "none" }, tFig), colDots = el("g", { "pointer-events": "none" }, tFig);
   /* labels */
   const L = el("g", {}, tFig), LN = el("g", { class: "g-neigh" }, tFig);
-  const beside = /^(Pancrea|Gallbladder|Bile|Ampulla)/;
+  const beside = /^(Pancrea|Accessory|Gallbladder|Bile|Ampulla)/;
   const host = s => beside.test(s) ? LN : L;
   [["Oesophagus", 430, 30, 296, 60], ["Lower oesophageal sphincter", 392, 62, 306, 122], ["Fundus", 430, 92, 384, 104], ["Body", 430, 160, 402, 168],
    ["Pancreas", 486, 270, 402, 262], ["Pancreatic duct", 486, 304, 352, 274], ["Jejunum", 486, 404, 426, 404], ["Colon", 486, 344, 466, 344], ["Sigmoid colon", 486, 500, 446, 492],
    ["Rectum", 340, 562, 310, 562], ["Anus", 340, 600, 308, 600]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "start"));
-  [["Gallbladder", 118, 226, 206, 212], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 290, 208, 274], ["Ampulla", 118, 328, 217, 293], ["Bile ducts", 118, 158, 214, 160],
+  [["Gallbladder", 118, 226, 216, 198], ["Antrum", 118, 184, 268, 232], ["Pylorus", 118, 252, 238, 214], ["Duodenum", 118, 290, 208, 274], ["Accessory duct", 118, 309, 222, 274], ["Ampulla", 118, 328, 217, 293], ["Bile ducts", 118, 158, 214, 160],
    ["Ileum", 118, 418, 236, 428], ["Ileocaecal valve", 118, 456, 158, 466], ["Caecum", 118, 520, 128, 504], ["Appendix", 118, 566, 154, 556]].forEach(([s, x, y, ax, ay]) => label(host(s), x, y, s, ax, ay, "end"));
-  tDyn={gS,ulcerG,duoUlcer,duo,jej,ile,colon};
+  tDyn={gS,gall,ulcerG,duoUlcer,duo,jej,ile,colon};
   const hosts={st:stDots,acid:stDots,si:siDots,col:colDots,wat:siDots,bile:ductDots,juice:ductDots};
   for(const [name,m] of Object.entries(tracers)) m.nodes=m.list.map(()=>el("circle", { r: m.r, fill: C(m.color), opacity: 0 }, hosts[name]));
   O.bindParts(tFig);
@@ -5484,7 +5506,7 @@ function moveTracers(dt){
     const flows=(i>>2)/(bile.list.length/4)<open, side=i%4===2?"left":"right";
     run(q,.11,()=>i%2?(flows?"empty":""):(side+(flows?"Out":"Store")));
   });
-  juice.list.forEach((q,i)=>run(q,.09,()=>i<juice.list.length*open?"juice":""));
+  juice.list.forEach((q,i)=>run(q,.09,()=>i<juice.list.length*open?(i%5===4?"juiceAcc":"juice"):""));
   const nC=Math.round(28+52*clamp(atT(R.col,tm)/100)), csp=.012*35/Sim.D.ctt;
   col.list.forEach((q,i)=>{
     q.o=i<nC?.8:0;
@@ -5497,6 +5519,8 @@ function animateTract(dt){
   if (tract3d?.depth) return;
   const V=atT(Sim.R.vol,tm), s=.9+.2*clamp(V/900);
   tDyn.gS.setAttribute("transform",`translate(${ST_ANCHOR[0]} ${ST_ANCHOR[1]}) scale(${s.toFixed(3)}) translate(${-ST_ANCHOR[0]} ${-ST_ANCHOR[1]})`);
+  const g=Math.cbrt(gallFill());
+  tDyn.gall.setAttribute("transform",`translate(223 185) scale(${g.toFixed(3)}) translate(-223 -185)`);
   const put=(m,at)=>m.list.forEach((q,i)=>{
     const n=m.nodes[i];
     n.setAttribute("opacity",q.o.toFixed(2));
@@ -5551,6 +5575,7 @@ function buildZoom(){
   O.bindParts(zFig);
   $("#zoomTitle").textContent = O.levelText(O.get(`zoom.${zView}.title`));
   $("#zoomText").innerHTML = O.text(O.get(`zoom.${zView}`));
+  if (zView !== "wall") wall3d?.refresh();   /* the model is built from the same plan */
 }
 function buildWall(g, L){
   const X0 = 20, X1 = 400;
@@ -5599,8 +5624,9 @@ function buildGland(g, L){
   el("rect", { x: 0, y: 0, width: 560, height: 30, fill: C("--lumen") }, g);
   el("rect", { x: 0, y: 30 - 14 * def, width: 560, height: 14 * def + 2, fill: C("--mucus"), opacity: .85, "data-part": "pit" }, g);
   el("rect", { x: 0, y: 30, width: 560, height: 370, fill: C("--submucosa") }, g);
-  const cells = [];
+  const cells = [], glands = [], bugs = [];
   const gland = (cx, top, bot, kinds) => {
+    glands.push({ cx, top, bot });
     el("path", { d: `M${cx - 6} ${top} L${cx - 6} ${bot} Q${cx} ${bot + 8} ${cx + 6} ${bot} L${cx + 6} ${top} Z`, fill: C("--lumen"), stroke: C("--line-strong"), "stroke-width": .8 }, g);
     for (let y = top, row = 0; y < bot - 8; y += 24, row++){
       for (const side of [-1, 1]){
@@ -5612,7 +5638,7 @@ function buildGland(g, L){
         const n = el("path", { d: shape, fill, stroke: C("--cell-line"), "stroke-width": .8, opacity: k === "chief" ? .7 : .95, "data-part": k === "neck" ? "pit" : k }, g);
         el("circle", { cx: x + side * w * .6, cy: y + 12, r: 3.2, fill: C("--nuc"), "pointer-events": "none" }, g);
         if (k === "parietal") el("path", { d: `M${x} ${y + 12} L${x + side * 12} ${y + 10} M${x + side * 6} ${y + 11} l${side * 3} 4`, stroke: C("--acid"), "stroke-width": 1.2, fill: "none", "pointer-events": "none" }, g);
-        cells.push({ k, x: x + side * w * .5, y: y + 12, side, n });
+        cells.push({ k, x: x + side * w * .5, y: y + 12, side, n, cx, top: y, w });
       }
     }
   };
@@ -5623,20 +5649,22 @@ function buildGland(g, L){
   el("path", { d: "M290 400 C286 300 300 200 292 40", stroke: C("--blood"), "stroke-width": 9, fill: "none", opacity: .75, "stroke-linecap": "round" }, g);
   if (P.hp === "hpylori") for (let i = 0; i < 9; i++){
     const x = 360 + rnd() * 140, y = 18 + rnd() * 10;
+    bugs.push([x, y]);
     el("path", { d: `M${x} ${y} q3 -4 6 0 t6 0 t6 0`, stroke: C("--s3"), "stroke-width": 2, fill: "none", "stroke-linecap": "round", "pointer-events": "none" }, g);
   }
   if (P.hp === "nsaid") [120, 210, 470].forEach(x => el("path", { d: `M${x - 10} 30 Q${x} 44 ${x + 10} 30 Z`, fill: C("--acid"), opacity: .7, "pointer-events": "none" }, g));
   label(L, 20, 52, "Mucus layer"); label(L, 160, 392, "Gland in the body", undefined, undefined, "middle"); label(L, 420, 312, "Gland in the antrum", undefined, undefined, "middle");
-  [["Parietal cells", 230, 160, 196, 140], ["Chief cells", 230, 336, 196, 330], ["ECL cell", 110, 186, 124, 186], ["D cell", 110, 258, 124, 258], ["Mucous cells", 110, 92, 124, 60]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, x < 150 ? "end" : "start"));
+  [["Parietal cells", 230, 160, 196, 140], ["Chief cells", 230, 336, 196, 330], ["ECL cell", 110, 186, 124, 186], ["D cells", 110, 258, 124, 258], ["Mucous cells", 110, 92, 124, 60]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, x < 150 ? "end" : "start"));
   [["G cells", 500, 190, 448, 186], ["D cells", 500, 130, 448, 138], ["Capillary", 316, 360, 296, 352]].forEach(([s, x, y, ax, ay]) => label(L, x, y, s, ax, ay, "start"));
   const acid = Array.from({ length: 40 }, () => ({ t: rnd(), c: cells.filter(c => c.k === "parietal")[Math.floor(rnd() * 20) % Math.max(1, cells.filter(c => c.k === "parietal").length)], n: el("circle", { r: 2, fill: C("--acid"), opacity: 0 }, g) }));
   const gas = Array.from({ length: 16 }, () => ({ t: rnd(), n: el("circle", { r: 2.6, fill: C("--s4"), opacity: 0 }, g) }));
-  zDyn = { view: "gland", acid, gas, cells };
+  zDyn = { view: "gland", acid, gas, cells, glands, def, bugs };
 }
 function villusGeom(){
   const c = clamp(P.coeliac), h = 220 * (1 - .88 * c), depth = 70 * (1 + .6 * c);
   return { c, h, depth, base: 270 };
 }
+const villusName = G => G.c > .15 ? G.c > .6 ? "Villous atrophy" : "Shortened villus" : "";
 function buildVillus(g, L){
   const G = villusGeom(), B = G.base, top = B - G.h, cx = 250;
   el("rect", { x: 0, y: 0, width: 560, height: B, fill: C("--lumen") }, g);
@@ -5673,7 +5701,8 @@ function buildVillus(g, L){
     el("path", { d: `M${x - 70} ${B} L${x - 30} ${B} M${x + 30} ${B} L${x + 70} ${B}`, stroke: C("--cell"), "stroke-width": 10, "pointer-events": "none" }, g);
   });
   /* intraepithelial lymphocytes in coeliac disease */
-  if (G.c > .15) for (let i = 0; i < Math.round(14 * G.c); i++){ const f = rnd(), s = rnd() < .5 ? -1 : 1; el("circle", { cx: cx + s * lerp(44, 36, f) * (G.h > 60 ? 1 : 1.1), cy: lerp(B - 4, top + 30, f), r: 2.6, fill: C("--ink"), opacity: .75, "pointer-events": "none" }, g); }
+  const spots = [];
+  if (G.c > .15) for (let i = 0; i < Math.round(14 * G.c); i++){ const f = rnd(), s = rnd() < .5 ? -1 : 1, x = cx + s * lerp(44, 36, f) * (G.h > 60 ? 1 : 1.1), y = Math.min(B - 4, lerp(B - 4, top + 30, f)); spots.push([x, y]); el("circle", { cx: x, cy: y, r: 2.6, fill: C("--ink"), opacity: .75, "pointer-events": "none" }, g); }
   const gy = lerp(B - 10, top + 34, .55);
   label(L, 410, top + 10, "Villus", cx + 30, top + 14, "start");
   label(L, 410, top + 34, "Brush border", cx + 44, top + 22, "start");
@@ -5682,13 +5711,14 @@ function buildVillus(g, L){
   label(L, 96, B + G.depth * .3, "Crypt", crypts[0] - 22, B + G.depth * .3, "end");
   label(L, 452, B + G.depth + 8, "Stem, Paneth cells", crypts[1] + 18, B + G.depth + 2, "start");
   label(L, 96, B + G.depth * .45 + 18, "Hormone cell", crypts[0] - 16, B + G.depth * .45, "end");
-  if (G.c > .15){ const t = el("text", { x: cx, y: B - G.h - 24, class: "g-label in", "text-anchor": "middle" }, L); t.textContent = G.c > .6 ? "Villous atrophy" : "Shortened villus"; }
+  if (G.c > .15){ const t = el("text", { x: cx, y: B - G.h - 24, class: "g-label in", "text-anchor": "middle" }, L); t.textContent = villusName(G); }
   const mig = Array.from({ length: 10 }, (_, i) => ({ t: i / 10, s: i % 2 ? 1 : -1, n: el("circle", { r: 2.2, fill: C("--s3"), opacity: .85 }, g) }));
   const sec = Array.from({ length: 40 }, () => ({ t: rnd(), x: crypts[rnd() < .5 ? 0 : 1] + (rnd() - .5) * 8, n: el("circle", { r: 2, fill: rnd() < .5 ? C("--cl") : C("--water"), opacity: 0 }, g) }));
-  zDyn = { view: "villus", mig, sec, G, cx, top, B };
+  zDyn = { view: "villus", mig, sec, G, cx, top, B, crypts, edge: `M${cx - 44} ${B} L${cx - 36} ${top + 30} Q${cx} ${top - 10} ${cx + 36} ${top + 30} L${cx + 44} ${B}`, spots };
 }
 function animateZoom(dt){
   if (!zDyn) return;
+  const at = (q, x, y, o) => { q.px = x; q.py = y; q.o = o; if (o){ q.n.setAttribute("cx", x.toFixed(1)); q.n.setAttribute("cy", y.toFixed(1)); } q.n.setAttribute("opacity", o.toFixed(2)); };
   const R = Sim.R;
   if (zDyn.view === "wall"){
     const f = SW.force, up = SW.up;
@@ -5699,16 +5729,16 @@ function animateZoom(dt){
   } else if (zDyn.view === "gland"){
     const a = clamp(atT(R.acid, tm) / 25), gs = clamp((atT(R.gas, tm) - 20) / 140);
     zDyn.acid.forEach((q, i) => {
-      if (i >= Math.round(40 * a) || !q.c){ q.n.setAttribute("opacity", 0); return; }
+      if (i >= Math.round(40 * a) || !q.c) return at(q, 0, 0, 0);
       q.t += dt * .35; if (q.t > 1) q.t = 0;
       const x = lerp(q.c.x, 160, smooth(0, .25, q.t)), y = q.t < .25 ? q.c.y : lerp(q.c.y, 20, (q.t - .25) / .75);
-      q.n.setAttribute("cx", x.toFixed(1)); q.n.setAttribute("cy", y.toFixed(1)); q.n.setAttribute("opacity", .9);
+      at(q, x, y, .9);
     });
     zDyn.gas.forEach((q, i) => {
-      if (i >= Math.round(16 * gs)){ q.n.setAttribute("opacity", 0); return; }
+      if (i >= Math.round(16 * gs)) return at(q, 0, 0, 0);
       q.t += dt * .25; if (q.t > 1) q.t = 0;
       const x = q.t < .3 ? lerp(410, 292, q.t / .3) : q.t < .7 ? 292 : lerp(292, 196, (q.t - .7) / .3), y = q.t < .3 ? 200 : q.t < .7 ? lerp(200, 180, (q.t - .3) / .4) : 180 + 20 * Math.sin(q.t * 9);
-      q.n.setAttribute("cx", x.toFixed(1)); q.n.setAttribute("cy", y.toFixed(1)); q.n.setAttribute("opacity", .9);
+      at(q, x, y, .9);
     });
   } else {
     const { G, cx, top, B } = zDyn;
@@ -5718,13 +5748,13 @@ function animateZoom(dt){
       if (f < .3){ const k = f / .3; x = cx + q.s * 120; y = lerp(B + G.depth, B, k); }
       else if (f < .45){ const k = (f - .3) / .15; x = cx + q.s * lerp(120, 46, k); y = B - 6; }
       else { const k = (f - .45) / .55; x = cx + q.s * lerp(46, 6, k * k); y = lerp(B - 6, top + 4, k); }
-      q.n.setAttribute("cx", x.toFixed(1)); q.n.setAttribute("cy", y.toFixed(1));
+      at(q, x, y, .85);
     });
     zDyn.sec.forEach((q, i) => {
       const n = P.cholera ? 40 : 6;
-      if (i >= n){ q.n.setAttribute("opacity", 0); return; }
+      if (i >= n) return at(q, 0, 0, 0);
       q.t += dt * (P.cholera ? .45 : .2); if (q.t > 1) q.t = 0;
-      q.n.setAttribute("cx", (q.x + Math.sin(q.t * 6 + i) * 4).toFixed(1)); q.n.setAttribute("cy", lerp(B + G.depth, B - 120, q.t).toFixed(1)); q.n.setAttribute("opacity", (.9 * (1 - q.t)).toFixed(2));
+      at(q, q.x + Math.sin(q.t * 6 + i) * 4, lerp(B + G.depth, B - 120, q.t), .9 * (1 - q.t));
     });
   }
 }
@@ -6301,14 +6331,8 @@ anatTools.innerHTML = `<button type="button" class="chip on" id="labelsBtn" aria
 $("#labelsBtn").addEventListener("click", e => { showLabels = !showLabels; e.currentTarget.classList.toggle("on", showLabels); e.currentTarget.setAttribute("aria-pressed", String(showLabels)); tFig.classList.toggle("hide-labels", !showLabels); });
 $("#neighBtn").addEventListener("click", e => { showNeigh = !showNeigh; e.currentTarget.classList.toggle("on", showNeigh); e.currentTarget.setAttribute("aria-pressed", String(showNeigh)); tFig.classList.toggle("hide-neighbours", !showNeigh); tract3d?.refresh(); });
 const zSeg = O.choice($("#zoomTools"), { label: "Close-up", options: ["wall", "gland", "villus"].map(v => [v, O.levelText(O.get(`zoom.${v}.name`))]), value: zView, onChange: v => pickZoom(v) });
-/* only the wall has a model: the other close-ups leave 3D, and the wall returns to it */
 function setZoom(v){ if (v === zView) return; zView = v; zSeg.set(v); buildZoom(); }
-function pickZoom(v){
-  if (v !== "wall" && zView === "wall") wallWas3D = !!wall3d?.depth;
-  if (v !== "wall") wall3d?.show(false);
-  setZoom(v);
-  if (v === "wall" && wallWas3D) wall3d?.show(true);
-}
+function pickZoom(v){ wall3d.setCut(v === "wall" ? "" : v); }
 const ZOOM_PARTS = { wall: ["mucosa", "submucosa", "meissner", "circular", "myenteric", "longitudinal", "serosa", "icc"], gland: ["pit", "parietal", "chief", "gcell", "dcell", "ecl"], villus: ["villus", "enterocyte", "brush", "goblet", "lacteal", "villusCap", "crypt", "stem", "paneth", "eec"] };
 /* a chip that points at a part in a close-up that isn't showing switches the close-up first */
 document.addEventListener("click", e => {
@@ -6946,12 +6970,14 @@ function modelLabels(model,names){
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
      about, help         the 3D figure in words (its aria-label), and how to use it
-     modes               [{id, label, title}] sections of the model, "" first; mode() and setMode(id)
-     flatCut             the same pair for the 2D figure's own views: {cuts, get(), set(id)}
+     modes               [{id, label, title}] the figure's sections and views, "" first; mode() and setMode(id).
+                         dim: "2d" or "3d" when only that figure has it; no label: the page has its own switch;
+                         cam, faces, about, flatAbout: its own opening view, directions and descriptions
      only3d              nodes that belong to the 3D figure; only2d the other way round
      tip(x, y)           text for the pointer, in place of the part's name
      choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
-     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below */
+     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below
+   setCut(id) on the result opens a section or view, in the projection that is on. */
 const FACES3D = [["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,85],["from below",0,-85]];
 function figure3D(o){
   const {flat,id,name}=o, sec=flat.closest("[data-section]").id, node=document.createElement("canvas");
@@ -6962,7 +6988,9 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam};
+  const modes=o.modes||[{id:""}], modeNow=()=>o.mode?o.mode():"", modeOf=id=>modes.find(m=>m.id===id);
+  const fits=(m,on)=>!m.dim || (m.dim==="3d")===on, faces=()=>modeOf(modeNow()).faces||o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -6980,18 +7008,19 @@ function figure3D(o){
   const tools=o.tools||group(name+" view");
   if(!o.tools) flat.before(tools);
   const two=chip(tools,"Flat","2D",false), three=chip(tools,"Depth","3D",true);
-  const cuts=(o.modes||[]).map(m=>{
-    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===o.mode());
+  const cuts=modes.filter(m=>m.label).map(m=>{
+    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===modeNow());
     if(m.title) b.title=m.title;
     b.onclick=()=>setCut(m.id);
-    return b;
+    return {m,b};
   });
   const cameras=group(id[0].toUpperCase()+id.slice(1)+" camera");
   flat.before(cameras);
   ["Front","Left","Right","Back","Above","Below"].forEach((side,i)=>{
     chip(cameras,side,side).onclick=()=>{
       setSpin(false);
-      Object.assign(cam,{yaw:faces[i][1],pitch:faces[i][2]});
+      const [,yaw,pitch]=faces()[i];
+      Object.assign(cam,{yaw,pitch});
       draw();
     };
   });
@@ -7006,10 +7035,23 @@ function figure3D(o){
   }
   spin.onclick=()=>setSpin(!cam.spin);
   motion.addEventListener("change",()=>setSpin(false));
+  let kept={};   // the section only one projection has, for when the reader comes back to it
   function setCut(cut){
-    o.setMode(cut);
-    cuts.forEach((b,i)=>b.setAttribute("aria-pressed",o.modes[i].id===cut));
+    const was=modeOf(modeNow()), next=modeOf(cut);
+    if(o.setMode) o.setMode(cut);
+    if(next.cam!==was.cam) Object.assign(cam,{yaw:home.yaw,pitch:home.pitch},next.cam);
+    describe();
     refresh();
+  }
+  /* the section buttons and the words that go with the section */
+  function describe(){
+    const m=modeOf(modeNow()), open=cuts.filter(c=>fits(c.m,depth));
+    for(const {m:its,b} of cuts){
+      b.setAttribute("aria-pressed",its===m);
+      b.style.display=m.label && open.length>1 && fits(its,depth)?"":"none";
+    }
+    if(depth) node.setAttribute("aria-label",name+" in 3D. "+(m.about||o.about)+" "+help.textContent);
+    else flat.setAttribute("aria-label",m.flatAbout||flatText);
   }
   const help=document.createElement("p");
   help.className="cap";
@@ -7053,10 +7095,11 @@ function figure3D(o){
   O.subscribe((s,p)=>{
     const part=s.sel[sec];
     if(part===p.sel[sec]) return;
-    if(depth && part && !o.has(part)){
+    const inFlat=()=>flat.querySelector('[data-part="'+CSS.escape(part)+'"]');
+    if(part && !(depth?o.has(part):inFlat())){
       const cut=o.reach?.(part);
-      if(cut!==undefined) setCut(cut);
-      else if(flat.querySelector('[data-part="'+CSS.escape(part)+'"]')) show(false);
+      if(cut!==undefined && fits(modeOf(cut),depth)) setCut(cut);
+      else if(depth && inFlat()) show(false);
     }
     model.focusPart(part||"");
     if(depth && O.visible(node)) draw();
@@ -7075,7 +7118,10 @@ function figure3D(o){
   }
   new MutationObserver(syncTabStop).observe(flat,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
   function show(on){
-    if(on && o.flatCut) o.flatCut.set("");   // the model shows the first of the 2D figure's views
+    const cut=modeNow();
+    if(!fits(modeOf(cut),on)){ kept[!on]=cut; o.setMode(""); }
+    else if(!cut && kept[on]) o.setMode(kept[on]);
+    delete kept[on];
     depth=on;
     flat.inert=on;
     syncTabStop();
@@ -7086,14 +7132,14 @@ function figure3D(o){
       fig.style.display=active?"block":"none";
       if(active){
         fig.dataset.exportName=name+(on?", 3D":", 2D");
-        fig.setAttribute("aria-label",on?name+" in 3D. "+o.about+" "+help.textContent:flatText);
       }else{
         fig.removeAttribute("aria-label");
         delete fig.dataset.exportName;
       }
     }
-    for(const n of [cameras,help,keys,...cuts,...(o.only3d||[])]) n.style.display=on?"":"none";
+    for(const n of [cameras,help,keys,...(o.only3d||[])]) n.style.display=on?"":"none";
     for(const n of o.only2d||[]) n.style.display=on?"none":"";
+    describe();
     if(on){ node.__fit(); refresh(); }
     else{
       O.untip(node);
@@ -7144,30 +7190,33 @@ function figure3D(o){
     if(Math.hypot(e.clientX-x,e.clientY-y)<5) choose(model.pick(e.offsetX,e.offsetY));
   };
   function reset(){
+    kept={};
+    setCut("");
     Object.assign(cam,home);
-    if(o.modes) setCut("");
     setSpin(!motion.matches && !O.reducedMotion);
     show(true);
   }
   reset();
-  const modes=(o.modes||[]).map(m=>m.id).filter(Boolean), flatModes=o.flatCut?o.flatCut.cuts:[];
   O.figureView({
-    id,name,nodes:{"2d":flat,"3d":node},cuts:[...modes,...flatModes],reset,faces,
-    get:()=>({dim:depth?"3d":"2d",cut:depth?(o.modes?o.mode():""):o.flatCut?o.flatCut.get():"",yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
+    id,name,nodes:{"2d":flat,"3d":node},cuts:modes.map(m=>m.id).filter(Boolean),reset,get faces(){return faces()},
+    get:()=>({dim:depth?"3d":"2d",cut:modeNow(),yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
     set(s){
+      const on=s.dim?s.dim==="3d":depth;
+      if(s.cut!==undefined) kept={};
+      if(on!==depth || s.dim) show(on);
       if(s.cut!==undefined){
-        const on=s.dim?s.dim==="3d":depth;
-        if(o.modes && (modes.includes(s.cut) || (!s.cut && on))) setCut(s.cut);
-        if(o.flatCut && (flatModes.includes(s.cut) || (!s.cut && !on))) o.flatCut.set(s.cut);
+        const here=fits(modeOf(s.cut),on);
+        if(!here) kept[!on]=s.cut;   // it waits in the other projection
+        setCut(here?s.cut:"");
       }
       if(s.spin!==undefined) setSpin(s.spin);
       if(s.yaw!==undefined) Object.assign(cam,{yaw:s.yaw,pitch:s.pitch});
-      if(s.dim) show(s.dim==="3d"); else draw();
+      draw();
     },
-    about:dim=>dim==="3d" ? (o.modes||[]).find(m=>m.id===o.mode())?.title||"" : o.flatCut?.about?.()||""
+    about:dim=>dim==="3d" || modeNow() ? modeOf(modeNow()).title||"" : ""
   });
   const visible=()=>O.visible(depth?node:flat);
-  return {node,model,cam,cuts,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
+  return {node,model,cam,setCut,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
     if(!visible()) return;
     o.animate(dt);
     if(!depth) return;
@@ -7182,7 +7231,7 @@ function figure3D(o){
    the viewer. Depths, the coils of the small intestine, the widths of the ducts and the stomach's girth
    (0.72 empty to 1.14 at 900 mL) are illustrative. */
 const {v3}=R3D;
-let tractCut="", tract3d=null, wall3d=null, wallWas3D=true;
+let tractCut="", tract3d=null, wall3d=null;
 /* paths of the diagram, sampled once: the figure may be hidden when the model needs them */
 const pathMemo=new Map();
 function sampled(d,step=2){
@@ -7312,12 +7361,14 @@ function createTract(node){
   const papilla=siPath.slice(0,duoEnd).reduce((a,b)=>Math.hypot(b[0]-213,FLIP-b[1]-291)<Math.hypot(a[0]-213,FLIP-a[1]-291)?b:a);
   const bileZ=([x,y])=>lerp(lerp(liverZ(x)+5,-21,smooth(172,204,y)),papilla[2]+1,y>262?1-smooth(220,228,x):0);
   const depths={hep:bileZ,cystic:([x,y])=>lerp(12,bileZ([239,196]),smooth(223,239,x)),juice:([x])=>lerp(papilla[2]+1,pancZ(x)+2.5,smooth(220,228,x))};
+  const minor=siPath.slice(0,duoEnd).reduce((a,b)=>Math.hypot(b[0]-213,FLIP-b[1]-273)<Math.hypot(a[0]-213,FLIP-a[1]-273)?b:a);
+  depths.acc=([x])=>lerp(minor[2]+1,pancZ(x)+2.5,smooth(220,234,x));
   const lift=(list,z)=>list.map(p=>[p[0],FLIP-p[1],z(p)]);
-  const run3=Object.fromEntries(["hepR","hepL","cbd","cystic","duct"].map(k=>[k,lift(sampled(TR[k]),k==="cystic"?depths.cystic:k==="duct"?depths.juice:depths.hep)]));
-  const cysticLength=run3.cystic.length;
+  const run3=Object.fromEntries(["hepR","hepL","cbd","cystic","duct","acc"].map(k=>[k,lift(sampled(TR[k]),k==="cystic"?depths.cystic:k==="duct"?depths.juice:k==="acc"?depths.acc:depths.hep)]));
+  const cysticLength=run3.cystic.length, accLength=run3.acc.length;
   const ways3=Object.fromEntries(Object.entries(ways).map(([k,list])=>[k,list.map((p,i)=>{
     const inCystic=k==="empty"?i<cysticLength:k.endsWith("Store")&&i>=list.length-cysticLength;
-    return [p[0],FLIP-p[1],(k==="juice"?depths.juice:inCystic?depths.cystic:depths.hep)(p)];
+    return [p[0],FLIP-p[1],(k==="juice"?depths.juice:k==="juiceAcc"?(i>=list.length-accLength?depths.acc:depths.juice):inCystic?depths.cystic:depths.hep)(p)];
   })]));
 
   function rebuild(){
@@ -7364,12 +7415,14 @@ function createTract(node){
     if(neighbours){
       slab("liver",TR.liver,C("--liver"),58.5,317,t=>lerp(-8,8,t),44,low?10:14,low?8:12);
       const pear=[1.5,6,8.6,9.4,8,5.4,3,2];
-      pipe("gallbladder",pear.map((_,i)=>[lerp(205,223,i/7),FLIP-lerp(222,185,i/7),lerp(22,12,i/7)]),i=>pear[i],low?7:10).col=R3D.rgb(C("--gall"));
+      const g=Math.cbrt(gallFill()), body=i=>1-(1-g)*(1-(i/7)**3);   // it empties towards its neck, which stays on the cystic duct
+      pipe("gallbladder",pear.map((_,i)=>{ const u=1-(1-i/7)*g; return [lerp(205,223,u),FLIP-lerp(222,185,u),lerp(22,12,u)]; }),i=>pear[i]*body(i),low?7:10).col=R3D.rgb(C("--gall"));
       const green=R3D.rgb(C("--bile-wall")), thin=(part,k,r,step,col)=>{ const list=along(run3[k],step); pipe(part,list.map(i=>run3[k][i]),()=>r,low?5:6).col=col; };
       thin("bileDuct","cbd",2.8,low?6:4,green);
       thin("bileDuct","cystic",2,4,green);
       if(ducts) for(const k of ["hepR","hepL"]) thin("bileDuct",k,2.2,5,green);   // inside the liver otherwise
       if(ducts) thin("pancDuct","duct",2.3,low?9:6,R3D.rgb(C("--panc-wall")));
+      if(ducts) thin("accDuct","acc",1.6,low?6:4,R3D.rgb(C("--panc-wall")));
       oval("ampulla",[papilla[0]+7.5,papilla[1],papilla[2]+1],[4,5,5],C("--muscle"),5,8);
       slab("pancreas",TR.panc,C("--panc"),227,411,t=>lerp(-24,-46,t),11,low?8:13,low?6:9);
     }
@@ -7463,8 +7516,175 @@ const LAYERS=[
   // part, outer and inner radius, right-hand end
   ["serosa",104,99,-98],["longitudinal",99,86,-48],["myenteric",86,82,-44],["circular",82,64,34],["submucosa",64,49,86],["mucosa",49,36,150]
 ];
+/* The gastric glands and the villus, from the 2D figure's plan. Each is cut lengthwise at the plane that figure
+   shows, and its back half is left, so it is round from behind. */
+const ZOOM_Y=y=>200-y;
+function closeupModel(base,node,view){
+  const {scene,ctx,low,oval}=base, PI=Math.PI, ahead=()=>[0,0,1];
+  const src=new Float32Array(3), tmp=new Float32Array(3), pos=new Float32Array(2);
+  const spot=(x,y,z,slack=6)=>{
+    src[0]=x; src[1]=ZOOM_Y(y); src[2]=z;
+    scene.xform(src,tmp,pos,1,false);
+    const top=scene.topFace(pos[0],pos[1],true);
+    return !top || top.z<=tmp[2]+slack ? [pos[0],pos[1]] : null;
+  };
+  const shade=(c,k)=>R3D.cmix(typeof c==="string"?R3D.rgb(c):c,[60,40,30],k);
+  // the back half (or all) of a round shape: profile is [radius, y]
+  function round(part,color,cx,z,profile,out,n=low?7:12,whole=false,flat=1){
+    const rows=profile.map(([r,y])=>Array.from({length:n+1},(_,j)=>{ const a=PI+(whole?2:1)*PI*j/n; return [cx+r*Math.cos(a),ZOOM_Y(y),z+flat*r*Math.sin(a)]; }));
+    return sheet(scene,part,color,rows,c=>{ const k=out?1:-1; return [k*(c[0]-cx),out==="cap"?1:0,k*(c[2]-z)]; });
+  }
+  // the cut faces between two profiles, on both sides of the axis
+  const cutFaces=(part,color,cx,a,b)=>[-1,1].map(s=>sheet(scene,part,color,a.map(([r,y],i)=>[[cx+s*r,ZOOM_Y(y),0],[cx+s*b[i][0],ZOOM_Y(b[i][1]),0]]),ahead));
+  const thin=(part,pts,r,color,sides=4)=>{
+    const m=scene.tube(part,[0,0,0],pts.map(([x,y,z])=>[x,ZOOM_Y(y),z]),r,R3D.rgb(color),1,sides);
+    m.rings.forEach(({c,e},i)=>{ for(let k=0;k<3;k++) m.hp[3*i+k]=c[k]+r*e[k]; });
+    m.sign.fill(1);
+    return m;
+  };
+  const flatSheet=(part,color,x0,x1,z0,z1,y,up,nx=10,nz=4)=>sheet(scene,part,color,Array.from({length:nz+1},(_,i)=>Array.from({length:nx+1},(_,j)=>[lerp(x0,x1,j/nx),ZOOM_Y(y),lerp(z0,z1,i/nz)])),()=>[0,up,0]);
+  function gland(){
+    const {cells,glands,def,bugs}=zDyn, tones={pit:C("--mucus"),neck:C("--mucus"),parietal:"#e88d80",chief:C("--s4"),ecl:C("--s3"),dcell:C("--s1"),gcell:C("--glu")};
+    const verts=[], faces=[], ids=[], palette=[], SEG=low?2:3;
+    for(const {k,cx,top,side,w} of cells){
+      const n=verts.length, col=k==="chief"?mixRGB(tones.chief,C("--surface"),.25):R3D.rgb(tones[k]), part=k==="neck"?"pit":k;
+      for(let i=0;i<=SEG;i++){
+        const a=-PI/2*i/SEG;
+        for(const [r,y] of [[6,top],[6+w,top+1],[6+w,top+23],[6,top+23]]) verts.push([cx+side*r*Math.cos(a),ZOOM_Y(y),r*Math.sin(a)]);
+      }
+      const add=(f,dark=0)=>{ faces.push(f.map(v=>v+n)); ids.push(part); palette.push(dark?shade(col,dark):col); };
+      add([0,1,2,3]);
+      for(let i=0;i<SEG;i++) for(let e=0;e<4;e++) add([4*i+e,4*i+(e+1)%4,4*i+4+(e+1)%4,4*i+4+e],e===1&&i%2?.05:0);
+    }
+    const m=scene.mesh("cells","parietal",verts.length,faces,{ids,palette});
+    verts.forEach((p,i)=>m.hp.set(p,3*i));
+    const blocks=faces.length/cells.length;
+    faces.forEach((f,i)=>{   // away from the middle of the cell's own block
+      const c=R3D.centroid(m.hp,f), k=(i/blocks|0)*4*(SEG+1), mid=[0,1,2].map(q=>{ let s=0; for(let v=0;v<4*(SEG+1);v++) s+=verts[k+v][q]; return s/(4*(SEG+1)); });
+      m.sign[i]=i%blocks===0 ? (R3D.newell(m.hp,f)[2]<0?-1:1) : v3.dot(R3D.newell(m.hp,f),(i%blocks-1)%4===3?[cells[i/blocks|0].cx-c[0],0,-c[2]]:v3.sub(c,mid))<0?-1:1;
+    });
+    /* nuclei, and the canaliculi that carry a parietal cell's acid to the lumen */
+    for(const {k,cx,top,side,w} of cells){
+      const x=cx+side*(6+w*.6), part=k==="neck"?"pit":k;
+      oval(part,[x,ZOOM_Y(top+12),.6],[3.2,3.2,1.6],C("--nuc"),3,6);
+      if(k==="parietal") thin(part,[[cx+side*6,top+12,1],[cx+side*17,top+10,1]],.9,C("--acid"));
+    }
+    for(const {cx,bot} of glands){   // the rounded blind end
+      const last=cells.filter(c=>c.cx===cx).at(-1), y=last.top+23, r=6+last.w, end=[1,.8,.45,.01].map((k,i)=>[r*k,y+[0,6,10,12][i]]), part=last.k==="neck"?"pit":last.k;
+      const tone=last.k==="chief"?mixRGB(tones.chief,C("--surface"),.25):R3D.rgb(tones[last.k]);
+      sheet(scene,part,tone,end.map(([q,h])=>Array.from({length:SEG*2+1},(_,j)=>{ const a=PI+PI*j/(SEG*2); return [cx+q*Math.cos(a),ZOOM_Y(h),q*Math.sin(a)]; })),c=>[c[0]-cx,-6,c[2]]);
+      sheet(scene,part,tone,end.map(([q,h])=>[[cx-q,ZOOM_Y(h),0],[cx+q,ZOOM_Y(h),0]]),ahead);
+    }
+    /* the surface: its mucous cells below, the mucus layer above */
+    const X=[30,530], BACK=-58, y1=30, y0=30-14*def, mucus=C("--mucus"), pale=mixRGB(mucus,"#ffffff",.3);
+    flatSheet("mucus",pale,...X,0,BACK,y0,1);
+    flatSheet("pit",mucus,...X,0,BACK,y1,-1);
+    for(const [z,s] of [[0,1],[BACK,-1]]) sheet(scene,"mucus",pale,[y0,y1].map(y=>Array.from({length:11},(_,j)=>[lerp(...X,j/10),ZOOM_Y(y),z])),()=>[0,0,s]);
+    for(const [x,s] of [[X[0],-1],[X[1],1]]) sheet(scene,"mucus",pale,[y0,y1].map(y=>[0,1,2].map(j=>[x,ZOOM_Y(y),BACK*j/2])),()=>[s,0,0]);
+    base.tube("capillary",sampled("M290 400 C286 300 300 200 292 40",low?36:22).map(([x,y])=>[x,ZOOM_Y(y),-6]),4.6,C("--blood"),1);
+    for(const [x,y] of bugs) thin("bug",[[x,y,1.5],[x+5,y-2,1.5],[x+10,y+1,1.5],[x+17,y-1,1.5]],1.2,C("--s3"));
+    if(P.hp==="nsaid") for(const x of [120,210,470]) oval("erosion",[x,ZOOM_Y(30),0],[10,5,8],C("--acid"),5,10);
+    return [{list:zDyn.acid,r:2,color:"--acid",cut:true},{list:zDyn.gas,r:2.6,color:"--s4"}];
+  }
+  // the edge of the villus as [radius, y], from its base to its tip, moved out by d
+  function edge(d,step){
+    const {cx,B}=zDyn, line=sampled(zDyn.edge,step).filter(p=>p[0]<=cx).map(([x,y])=>[cx-x,Math.min(y,B)]);
+    return line.map((p,i)=>{
+      const a=line[Math.max(0,i-1)], b=line[Math.min(line.length-1,i+1)], l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+      let nr=(a[1]-b[1])/l, ny=(b[0]-a[0])/l;
+      if(i===line.length-1){ nr=0; ny=-1; }
+      if(i===0){ nr=1; ny=0; }
+      return [i===line.length-1?.01:Math.max(.01,p[0]+d*nr),Math.min(B,p[1]+d*ny)];
+    });
+  }
+  function villus(){
+    const {G,cx,top,B,crypts,spots}=zDyn, D=G.depth, cell=C("--cell"), brush=mixRGB(cell,C("--line-strong"),.45), fuzz=4*(1-.7*G.c), step=low?16:10;
+    const line=edge(0,step), n=line.length-1, outer=edge(8,step), inner=edge(-8,step), hair=edge(8+fuzz,step);
+    const stripes=m=>{ m.palette=m.faces.map((f,i)=>i%2?shade(m.col,.09):m.col); };
+    round("brush",brush,cx,0,hair,"cap");
+    round("villus",C("--mucosa"),cx,0,inner,false);
+    for(const m of cutFaces("enterocyte",cell,cx,inner,outer)) stripes(m);
+    cutFaces("brush",brush,cx,outer,hair);
+    /* its neighbours, whole */
+    for(const s of [-1,1]) round("brush",brush,cx+s*88,-96,edge(6,step*1.6),"cap",low?9:14,true);
+    for(const q of [.25,.55,.8]) for(const s of [-1,1]){
+      const y=lerp(B-10,top+34,q);
+      if(y<B-3) oval("goblet",[cx+s*lerp(42,35,q),ZOOM_Y(y),1],[5,7,3],mixRGB("#ffffff",cell,.12).reduce((h,v)=>h+Math.round(v).toString(16).padStart(2,"0"),"#"),5,8);
+    }
+    for(const [x,y] of spots) oval("lymph",[x,ZOOM_Y(y),2],[2.6,2.6,2],C("--ink"),3,6);
+    if(G.h>40){
+      base.tube("villusCap",sampled(`M${cx-18} ${B} L${cx-16} ${top+36} Q${cx} ${top+14} ${cx+16} ${top+36} L${cx+18} ${B}`,low?20:11).map(([x,y])=>[x,ZOOM_Y(y),-4]),2.4,C("--blood"),1);
+      base.tube("lacteal",[B,lerp(B,top+40,.5),top+40].map(y=>[cx,ZOOM_Y(y),-9]),4.4,C("--lymph"),2);
+    }
+    /* the surface between the villi, and the crypts that open on it */
+    const X=[cx-160,cx+160], BACK=-150;
+    flatSheet("surface",cell,...X,0,BACK,B,1,14,6).over=-14;
+    flatSheet("surface",shade(cell,.12),...X,0,BACK,B+7,-1,14,6);
+    sheet(scene,"surface",cell,[B,B+7].map(y=>Array.from({length:15},(_,j)=>[lerp(...X,j/14),ZOOM_Y(y),0])),ahead);
+    for(const [x,s] of [[X[0],-1],[X[1],1]]) sheet(scene,"surface",cell,[B,B+7].map(y=>[0,1,2,3].map(j=>[x,ZOOM_Y(y),BACK*j/3])),()=>[s,0,0]);
+    sheet(scene,"surface",cell,[B,B+7].map(y=>Array.from({length:15},(_,j)=>[lerp(...X,j/14),ZOOM_Y(y),BACK])),()=>[0,0,-1]);
+    const N=low?6:9;
+    for(const x of crypts){
+      const wall=Array.from({length:N+1},(_,i)=>i<N-2?[lerp(30,18,i/(N-3)),B+D*i/(N-3)]:[[15,B+D+7],[9,B+D+11],[.01,B+D+13]][i-N+2]);
+      const lumen=Array.from({length:N+1},(_,i)=>i<N-2?[lerp(6,4,i/(N-3)),B+D*i/(N-3)]:[[3,B+D+1],[2,B+D+2],[.01,B+D+2.5]][i-N+2]);
+      round("crypt",cell,x,0,wall,true,low?6:9);
+      round("crypt",C("--lumen"),x,0,lumen,false,low?4:6);
+      for(const m of cutFaces("crypt",cell,x,lumen,wall)){ stripes(m); m.over=5; }
+      const mouth=sheet(scene,"crypt",shade(cell,.5),[1,.01].map(k=>Array.from({length:7},(_,j)=>{ const a=PI+PI*j/6; return [x+7*k*Math.cos(a),ZOOM_Y(B)+.4,7*k*Math.sin(a)]; })),()=>[0,1,0]);
+      mouth.over=14;
+      for(const s of [-1,1]){
+        oval("stem",[x+s*12,ZOOM_Y(B+D-2),1],[5,5,3],C("--s3"),5,8).over=8;
+        oval("paneth",[x+s*5,ZOOM_Y(B+D+6),2],[5.5,5.5,3],"#e8b36a",5,8).over=8;
+      }
+      oval("eec",[x-16,ZOOM_Y(B+D*.45),1],[4.5,4.5,3],C("--glu"),5,8).over=8;
+    }
+    return [{list:zDyn.mig,r:2.2,color:"--s3"},{list:zDyn.sec,r:2,color:"",fill:q=>q.n.getAttribute("fill")}];
+  }
+  let streams=[], tall=400;
+  function build(){
+    streams=zDyn.view==="gland"?gland():villus();
+    const deep=zDyn.view==="gland"?400:zDyn.B+zDyn.G.depth+14, high=zDyn.view==="gland"?0:zDyn.top-34;
+    tall=deep-high;
+    view.c=[zDyn.view==="gland"?280:250,ZOOM_Y((deep+high)/2),zDyn.view==="gland"?-12:-40];
+  }
+  function draw(){
+    const w=node.clientWidth, h=node.clientHeight, m=Math.min(w,h), wide=zDyn.view==="gland"?550:400;
+    view.r=Math.max(.57*tall,.47*m*wide/w);
+    const front=()=>Math.cos(base.cam.yaw*PI/180)>0, scale=base.paint(null,items=>{ if(front()) for(const it of items) if(it.m.over) it.z+=it.m.over; });
+    ctx.strokeStyle=rimColor();
+    ctx.lineWidth=.7;
+    for(const s of streams) for(const q of s.list){
+      if(!q.o || (s.cut && !front())) continue;   // the lumen shows only on the cut face
+      const p=spot(q.px,q.py,3);
+      if(!p) continue;
+      ctx.globalAlpha=q.o;
+      ctx.fillStyle=s.fill?s.fill(q):C(s.color);
+      ctx.beginPath();
+      ctx.arc(p[0],p[1],Math.max(1.6,s.r*scale),0,2*PI);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    const title=zDyn.view==="villus"?villusName(zDyn.G):"";
+    if(title && base.cam.labels){
+      ctx.save();
+      ctx.font="600 13px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle=getComputedStyle(node).color;
+      ctx.fillText(title,w/2,14);
+      ctx.restore();
+    }
+  }
+  function places(){
+    if(zDyn.view==="gland"){
+      const [a,b]=zDyn.glands;
+      return {bodyGland:spot(a.cx,a.bot+12,0,30),antralGland:spot(b.cx,b.bot+8,0,30)};
+    }
+    return {villus:spot(zDyn.cx,edge(8,10).at(-1)[1],0,12)};
+  }
+  return {build,draw,places};
+}
 function createWall(node){
-  const cam={yaw:-28,pitch:20}, base=anatomyCanvas(node,cam,{c:[0,-6,0],r:matchMedia("(max-width:700px)").matches?182:152}), {scene,ctx,low,oval}=base;
+  const cam={yaw:-28,pitch:20}, view={c:[0,-6,0],r:0}, WALL_R=matchMedia("(max-width:700px)").matches?182:152;
+  const base=anatomyCanvas(node,cam,view), {scene,ctx,low,oval}=base, closeup=closeupModel(base,node,view);
   const X0=-150, A0=-.12*Math.PI, A1=1.44*Math.PI, SIDES=low?11:14;   // the wall is missing towards the viewer, above
   const spin=(x,r,a)=>[x,r*Math.sin(a+Math.PI*.72),r*Math.cos(a+Math.PI*.72)];
   const angles=Array.from({length:SIDES+1},(_,j)=>lerp(A0,A1,j/SIDES));
@@ -7474,6 +7694,8 @@ function createWall(node){
   let meal;
   function rebuild(){
     scene.meshes.length=cells.length=nerves.length=0;
+    if(zView!=="wall"){ closeup.build(); return base.invalidate(); }
+    Object.assign(view,{c:[0,-6,0],r:WALL_R});
     const tone={serosa:"--serosa",longitudinal:"--muscle-2",myenteric:"--plexus",circular:"--muscle",submucosa:"--submucosa",mucosa:"--mucosa"};
     LAYERS.forEach(([part,r1,r0,x1],k)=>{
       const color=C(tone[part]), xs=columns(x1,low?40:30), before=k?LAYERS[k-1][3]:X0;
@@ -7558,6 +7780,7 @@ function createWall(node){
     if(wait<=0){ wait=.09; shape(); }
   }
   function draw(){
+    if(zView!=="wall") return closeup.draw();
     const scale=base.paint(), rim=rimColor();
     chyme.forEach((q,i)=>{
       const s=squeeze[clamp(Math.round((q.x+150)/300*(N-1)),0,N-1)];
@@ -7580,19 +7803,20 @@ function createWall(node){
   /* the space inside has no mesh: its label points at the axis, where the wall is cut away */
   const axis=new Float32Array([70,0,0]), axisCam=new Float32Array(3), axisScr=new Float32Array(2);
   function places(){
+    if(zView!=="wall") return {lumen:null,...closeup.places()};
     scene.xform(axis,axisCam,axisScr,1,false);
     const top=scene.topFace(axisScr[0],axisScr[1],true);
     return {lumen:top && top.z>axisCam[2] ? null : [axisScr[0],axisScr[1]]};
   }
   return {node,cam,draw,rebuild,advance,places,pick:base.pick,focusPart:base.focusPart,meshes:scene.meshes,squeeze};
 }
-const TRACT_NEIGHBOURS=["liver","gallbladder","bileDuct","pancreas","pancDuct","ampulla"], TRACT_LOWER=["icv","caecum","appendix","colon","sigmoid","rectum","anus"];
-const inTract=(part,cut)=>TRACT_NEIGHBOURS.includes(part) ? cut==="ducts" || (showNeigh && part!=="pancDuct") : !(cut==="ducts" && TRACT_LOWER.includes(part));
+const TRACT_NEIGHBOURS=["liver","gallbladder","bileDuct","pancreas","pancDuct","accDuct","ampulla"], TRACT_LOWER=["icv","caecum","appendix","colon","sigmoid","rectum","anus"];
+const inTract=(part,cut)=>TRACT_NEIGHBOURS.includes(part) ? cut==="ducts" || (showNeigh && part!=="pancDuct" && part!=="accDuct") : !(cut==="ducts" && TRACT_LOWER.includes(part));
 /* new meshes only when the stomach's size or a condition has changed */
 let tractDress="";
 function dressTract(){
   if(!tract3d) return;
-  const key=[Math.round(atT(Sim.R.vol,tm)/12),P.coeliac.toFixed(2),P.cholera,Sim.U.state,Sim.U.where].join("|");
+  const key=[Math.round(atT(Sim.R.vol,tm)/12)+"/"+Math.round(gallFill()*40),P.coeliac.toFixed(2),P.cholera,Sim.U.state,Sim.U.where].join("|");
   if(key===tractDress) return;
   const same=key.replace(/^[^|]*/,"")===tractDress.replace(/^[^|]*/,"");
   tractDress=key;
@@ -7604,7 +7828,7 @@ function startGut3D(){
     flat:tFig, id:"tract", name:"Digestive tract", height:540, tools:$("#anatTools"), model:createTract,
     names:{
       ulcer:()=>Sim.U.state==="heal"?"Ulcer healing":"Ulcer", gastricBody:"Body", colon:"Colon", liver:"Liver", jejunum:"Jejunum", ileum:"Ileum", duodenum:"Duodenum",
-      pancreas:"Pancreas", gallbladder:"Gallbladder", bileDuct:"Bile ducts", pancDuct:"Pancreatic duct", ampulla:"Ampulla", oesophagus:"Oesophagus", rectum:"Rectum",
+      pancreas:"Pancreas", gallbladder:"Gallbladder", bileDuct:"Bile ducts", pancDuct:"Pancreatic duct", accDuct:"Accessory duct", ampulla:"Ampulla", oesophagus:"Oesophagus", rectum:"Rectum",
       antrum:"Antrum", fundus:"Fundus", pylorus:"Pylorus", caecum:"Caecum", sigmoid:"Sigmoid colon", les:"Lower oesophageal sphincter", appendix:"Appendix", icv:"Ileocaecal valve", anus:"Anus"
     },
     parts:tractParts,
@@ -7619,11 +7843,19 @@ function startGut3D(){
   });
   wall3d=figure3D({
     flat:zFig, id:"wall", name:"Gut wall close-up", height:400, tools:$("#zoomTools"), model:createWall,
-    names:{ mucosa:"Mucosa", circular:"Circular muscle", longitudinal:"Longitudinal muscle", icc:"Pacemaker cells (ICC)", myenteric:"Myenteric plexus", submucosa:"Submucosa", meissner:"Submucosal plexus", serosa:"Serosa", lumen:"Lumen" },
-    parts:ZOOM_PARTS.wall, has:()=>true,
-    flatCut:{cuts:["gland","villus"],get:()=>zView==="wall"?"":zView,set:v=>setZoom(v||"wall"),
-      about:()=>({gland:"a gastric gland",villus:"a villus"})[zView]||""},
-    animate(dt){ if(wall3d?.depth) wall3d.model.advance(dt); else animateZoom(dt); },
+    names:{ mucosa:"Mucosa", circular:"Circular muscle", longitudinal:"Longitudinal muscle", icc:"Pacemaker cells (ICC)", myenteric:"Myenteric plexus", submucosa:"Submucosa", meissner:"Submucosal plexus", serosa:"Serosa", lumen:"Lumen",
+      parietal:"Parietal cells", chief:"Chief cells", gcell:"G cells", dcell:"D cells", ecl:"ECL cell", pit:"Mucous cells", mucus:"Mucus layer", capillary:"Capillary", bodyGland:"Gland in the body", antralGland:"Gland in the antrum",
+      villus:"Villus", crypt:"Crypt", brush:"Brush border", villusCap:"Capillary", lacteal:"Lacteal", goblet:"Goblet cell", stem:"Stem, Paneth cells", eec:"Hormone cell" },
+    alias:{mucus:"pit"},
+    parts:Object.values(ZOOM_PARTS).flat(), has:part=>ZOOM_PARTS[zView].includes(part),
+    reach:part=>["wall","gland","villus"].filter(v=>ZOOM_PARTS[v].includes(part)).map(v=>v==="wall"?"":v)[0],
+    modes:[
+      {id:"",title:"the wall"},
+      {id:"gland",title:"a gastric gland",cam:{yaw:-18,pitch:14},about:"Two gastric glands, cut lengthwise with the back half left: one from the body of the stomach, with parietal, chief and ECL cells, and one from the antrum, with G cells. Acid rises along the lumen, and gastrin travels from the G cells through the blood to the parietal cells."},
+      {id:"villus",title:"a villus",cam:{yaw:-24,pitch:20},about:"A villus cut lengthwise, with its epithelium, its capillary loop and its lacteal, in front of two whole ones. Crypts open on the surface between them. New cells move from the crypts to the tip."}
+    ],
+    mode:()=>zView==="wall"?"":zView, setMode:v=>setZoom(v||"wall"),
+    animate(dt){ if(wall3d?.depth && zView==="wall") wall3d.model.advance(dt); else animateZoom(dt); },
     about:"Each layer stops short of the one inside it, and the cut shows them all. The rings of muscle narrow with the slow waves of the recording site chosen under Motility.",
     help:"Each layer stops short of the one inside it."
   });

@@ -6065,7 +6065,7 @@ const lFig = $("#liverFig");
 const LIVER_D = "M70 150 C60 108 120 70 222 68 C322 64 420 80 500 110 C545 128 562 150 540 166 C500 192 430 206 380 216 C330 228 300 250 250 268 C190 290 120 302 88 270 C60 242 76 192 70 150 Z";
 let lDyn = {};
 /* the names on the figures, the same in 2D and 3D; the tooltip and the inspector give the full one */
-const SHORT = { stomach: "Stomach", caudate: "Caudate lobe", portalVein: "Portal vein", varices: "Varices", sinusoid: "Sinusoids", zone1: "Zone 1", zone2: "Zone 2", zone3: "Zone 3" };
+const SHORT = { stomach: "Stomach", oesophagus: "Oesophagus", caudate: "Caudate lobe", portalVein: "Portal vein", varices: "Varices", sinusoid: "Sinusoids", zone1: "Zone 1", zone2: "Zone 2", zone3: "Zone 3" };
 const shortName = id => SHORT[id] || O.get("parts." + id + ".name") || id;
 function buildLiver(){
   lFig.innerHTML = "";
@@ -6131,12 +6131,12 @@ function buildLiver(){
   /* portosystemic collaterals: oesophageal varices, the left gastric vein, paraumbilical veins */
   if (hv >= 10){
     const k = clamp((hv - 10) / 10), vg = el("g", { "data-part": "varices" }, front);
-    el("path", { d: "M342 352 C400 320 450 260 508 200", stroke: C("--portal"), "stroke-width": 3 + 3 * k, fill: "none", opacity: .85 }, vg);
+    el("path", { d: "M342 352 C400 320 450 260 514 200", stroke: C("--portal"), "stroke-width": 3 + 3 * k, fill: "none", opacity: .85 }, vg);
     for (let i = 0; i < 4; i++){
-      const x = 512 + i * 6 - 9;
-      el("path", { d: `M${x} 196 C${x - 6} 180 ${x + 6} 166 ${x} 150 S ${x - 6} 124 ${x} 108`, stroke: C("--portal"), "stroke-width": 2.5 + 2.5 * k, fill: "none", "stroke-linecap": "round" }, vg);
+      const x = 513 + i * 6;
+      el("path", { d: `M${x} 200 C${x - 6} 180 ${x + 6} 162 ${x} 142 S ${x - 6} 108 ${x} 84`, stroke: C("--portal"), "stroke-width": 2.5 + 2.5 * k, fill: "none", "stroke-linecap": "round" }, vg);
     }
-    el("path", { d: "M342 352 C400 320 450 260 508 200", class: "l-hit", "stroke-width": 14, "data-part": "varices" }, front);
+    el("path", { d: "M342 352 C400 320 450 260 514 200", class: "l-hit", "stroke-width": 14, "data-part": "varices" }, front);
     if (hv >= 13) el("path", { d: "M318 224 C300 300 260 380 240 452", stroke: C("--portal"), "stroke-width": 2 + 2 * k, fill: "none", "stroke-dasharray": "5 3", "data-part": "varices" }, front);
   }
   /* Couinaud segments (schematic) */
@@ -6159,13 +6159,13 @@ function buildLiver(){
     hv: hvD.map(d => flow(F, sp(d), C("--hvein"), { n: 6, r: 2.8 })),
     ivc: flow(F, sp("M300 92 L300 0"), C("--hvein"), { n: 8, r: 3.4 }),
     bd: [flow(F, sp(bdD[0] + " L278 292 C282 330 288 370 292 412"), C("--bile"), { n: 8, r: 2.4 }), flow(F, sp(bdD[1] + " L278 292 C282 330 288 370 292 412"), C("--bile"), { n: 8, r: 2.4 })],
-    col: hv >= 10 ? flow(F, sp("M342 352 C400 320 450 260 508 200 L512 108"), C("--portal"), { n: 8, r: 2.6 }) : null
+    col: hv >= 10 ? flow(F, sp("M342 352 C400 320 450 260 514 200 L518 88"), C("--portal"), { n: 8, r: 2.6 }) : null
   };
   for(const f of [...lDyn.bd,...lDyn.pv,...lDyn.ha,...lDyn.hv])
     for(const dot of f.dots) dot.setAttribute("transform",tr);
   /* labels */
   label(L, 92, 116, "Right lobe", 120, 150, "end");
-  label(L, 520, 92, "Left lobe", 460, 120, "start");
+  label(L, 502, 82, "Left lobe", 440, 116, "end");
   label(el("g",{id:"veinLabel"},L), 330, 30, "Hepatic veins", 302, 86, "start");
   label(L, 290, 14, "Inferior vena cava", undefined, undefined, "end");
   label(L, 160, 360, "Gallbladder", 236, 318, "end");
@@ -6173,8 +6173,9 @@ function buildLiver(){
   label(L, 450, 410, "Hepatic artery", 410, 380, "start");
   label(L, 480, 370, shortName("portalVein"), 360, 352, "start");
   label(L, 560, 300, shortName("stomach"), undefined, undefined, "end", "l-label sm halo");
+  label(L, 510, 30, shortName("oesophagus"), undefined, undefined, "end", "l-label sm halo");
   label(L, 360, 270, "Falciform ligament", 318, 226, "start", "l-label sm halo");
-  if (hv >= 10) label(L, 548, 96, shortName("varices"), 518, 130, "end", "l-label in halo");
+  if (hv >= 10) label(L, 542, 72, shortName("varices"), 528, 94, "start", "l-label in halo");
   if (hv >= 12) label(L, 40, 448, "Ascites", undefined, undefined, "start", "l-label in halo");
   O.bindParts(lFig);
   liverView.refresh();
@@ -7116,13 +7117,17 @@ function createLiver(node,micro){
   const figure=micro?bFig:lFig;
   let active="",streams=[],numbers=[];
   const point=(x,y,z)=>[x,230-y,z];
+  // the oesophagus runs behind the left lobe to the top of the stomach, with its varices on it
+  const GULLET_Z=-46, GULLET_R=9;
+  const onGullet=(x,y)=>{ const a=clamp((x-522)/GULLET_R,-1,1)*1.25, r=GULLET_R+1; return point(522+r*Math.sin(a),y,GULLET_Z+r*Math.cos(a)); };
   const depth=(id,x,y)=>{
     if(id==="ivc") return -82;
     if(id==="hepaticVeins") return 8;
     if(id==="portalVein") return 7;
     if(id==="hepaticArtery") return 14;
     if(id==="bileDucts") return 22;
-    if(id==="varices") return 7+35*clamp((352-y)/150);
+    // the left gastric vein runs back to the oesophagus, the veins along the round ligament forwards
+    if(id==="varices") return x<330 ? 7+35*clamp((352-y)/150) : lerp(7,GULLET_Z+9,clamp((352-y)/150));
     return 0;
   };
   const flowIds={pv:"portalVein",ha:"hepaticArtery",hv:"hepaticVeins",ivc:"ivc",bd:"bileDucts",col:"varices"};
@@ -7175,23 +7180,24 @@ function createLiver(node,micro){
       const id=path.closest("[data-part]")?.dataset.part;
       if(!Object.values(flowIds).includes(id)) continue;
       const pts=samplePath(lFig,path.getAttribute("d"),(low?48:30)*(id==="varices"?.32:1));
-      const line=pts.map(([x,y])=>point(x,y,depth(id,x,y)));
+      const line=pts.map(([x,y])=>id==="varices" && x>505 && y<=200?onGullet(x,y):point(x,y,depth(id,x,y)));
       const r=+path.getAttribute("stroke-width")*.55;
       tube(id,line,Math.max(2,r),path.getAttribute("stroke"),1);
     }
     tube("hepaticVeins",[point(300,88,8),point(300,88,-82)],5,C("--hvein"),1);
     if(P.stone) oval("bileDucts",point(289,372,26),[8,10,7],"#d39732",6,10);
-    // A neighbour to place the liver by, not a part to inspect. The oesophagus is
-    // left out: it runs behind the left lobe, where its varices could not be seen.
+    // Neighbours to place the liver by, not parts to inspect.
+    const pale=mix(C("--surface-2"),C("--line-strong"),.45);
+    tube("oesophagus",[[522,0,GULLET_Z],[522,100,GULLET_Z],[522,172,GULLET_Z],[530,200,-36],[552,222,-16]].map(p=>point(...p)),GULLET_R,pale,low?4:7);
     tube("stomach",[[578,196],[572,232],[552,272],[518,302],[474,312]].map(([x,y])=>point(x,y,-14)),40,
-      mix(C("--surface-2"),C("--line-strong"),.45),low?3:4,t=>t<.25?Math.sqrt(1-((.25-t)/.2505)**2):1-.7*(t-.25)/.75);
+      pale,low?3:4,t=>t<.25?Math.sqrt(1-((.25-t)/.2505)**2):1-.7*(t-.25)/.75);
     if(Sim.port.hvpg>=12){
       const h=12+35*clamp((Sim.port.hvpg-12)/10);
       oval("ascites",point(300,460-h,-110),[267,h,75],C("--ascites"),6,16);
     }
     // Apply the same scale about the hilum as the reference diagram.
     for(const m of scene.meshes){
-      if(["ivc","ascites","varices","stomach"].includes(m.part)) continue;
+      if(["ivc","ascites","varices","stomach","oesophagus"].includes(m.part)) continue;
       for(let i=0;i<m.hp.length;i+=3){
         m.hp[i]=300+(m.hp[i]-300)*Sim.scale;
         m.hp[i+1]=45+(m.hp[i+1]-45)*Sim.scale;
@@ -7421,10 +7427,10 @@ function anatomyView(svg, tools, micro){
   }
   function refresh(){
     layer();
-    if(!ready) modelLabels(model,Object.fromEntries([...Object.keys(O.get("parts")),"stomach"].map(id=>[id,shortName(id)])));
+    if(!ready) modelLabels(model,Object.fromEntries([...Object.keys(O.get("parts")),"stomach","oesophagus"].map(id=>[id,shortName(id)])));
     if(!ready){
       const at=model.pick;
-      model.pick=(x,y)=>{const id=at(x,y); return id==="stomach"?"":id};
+      model.pick=(x,y)=>{const id=at(x,y); return id==="stomach"||id==="oesophagus"?"":id};
     }
     ready=true;
     dirty=true;

@@ -309,13 +309,6 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), 
 
 Moved to [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md): its own branches, rules and queue for the scheduled runs.
 
-Open on the pages where the 2D and 3D figures differ (new models: rules in that file):
-- **Liver**: the 3D figure has the stomach but not the oesophagus, which runs behind the left lobe. The varices are drawn in front of the lobe so that they can be seen.
-- **Spleen**: the lymph node and the lymphatic tree are only in 2D (choosing one leaves 3D and returns to it afterwards). Each would need a model of its own.
-- **Gut**: only the wall has a model. The gastric gland and the villus are 2D (choosing one leaves 3D, and the wall returns to it). The accessory pancreatic duct is on neither figure, and the gallbladder does not shrink as it empties.
-- **Eye**: only 3D shows the whole eye, the inferior and superior rectus muscles, and how high the visual pathway runs (Meyer's loop dips, the upper radiation arches). A picture from above can't.
-- **Spin** starts on for the heart, liver, kidneys and brain but off for the lungs: choose one default (off with reduced motion either way).
-
 ## 10. Getting started and decluttering
 
 The guide, Simple and Full, the calm organ and explore pages and focus mode are on every page (see the README). Still open:

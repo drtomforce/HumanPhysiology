@@ -5396,7 +5396,7 @@ const lungExcursion=()=>clamp(Lung.S.V,-1,1.25);
 const airwayScale=()=>clamp(Math.pow(2/(Lung.cond().R*Lung.S.user.R),.45),.35,1.35);
 function lungModel(node,Lung) {
   const cv=R3D.makeCanvas(node), ctx=cv.ctx;
-  const cam={yaw:0,pitch:0,air:true,vessels:true,ribs:true,labels:true,glass:true,spin:false};
+  const cam={yaw:0,pitch:0,air:true,vessels:true,ribs:true,labels:true,glass:true,spin:true};
   const scene=R3D.scene(cam,p=>p);
   const centre={c:[0,0,0],r:1.78};
   const low=matchMedia("(max-width: 640px)").matches;
@@ -6072,7 +6072,7 @@ const anat = { svg: $("#anatomyFig") };
     if(!lungPartIds.includes(id)) id="";
     if(picking || !id) lung3D.select(id);
     else lung3D.focusPart(id);
-    cam.spin=false;
+    if(id) cam.spin=false;   // hold the part in view
     sync();
     for(const b of list.children) b.setAttribute("aria-pressed",String(b.dataset.lung===id));
     for(const n of svg.querySelectorAll("[data-structure]")) n.classList.toggle("pinned",n.dataset.structure===id);

@@ -170,8 +170,7 @@ The rides through the heart, the gut and the kidney are live (see Status). None 
 
 ### Next
 
-1. **The open differences between the 2D and 3D figures**, listed in section 9 of [IMPROVEMENTS.md](IMPROVEMENTS.md). They change `organs/`, so they are done in a normal session as under Promotion. Lab runs leave them alone (rule 3).
-2. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin, throat.
+1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, muscles, reproductive, skin, throat.
 
 ## Blueprint for the other organs
 

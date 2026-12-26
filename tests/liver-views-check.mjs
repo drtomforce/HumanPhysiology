@@ -62,8 +62,8 @@ try{
       await click("#"+canvas+"Flat");
       await check(svg,canvas);
       const names=await page.locator("#"+svg+" .l-label").allTextContents();
-      for(const t of name==="liver"?["Stomach"]:["Kupffer cell","Stellate cell","Bile canaliculus"]) assert.ok(names.includes(t),t);
-      if(name==="liver") assert.ok(await page.evaluate(()=>__liver.liverView.meshes.some(m=>m.part==="stomach")));
+      for(const t of name==="liver"?["Stomach","Oesophagus"]:["Kupffer cell","Stellate cell","Bile canaliculus"]) assert.ok(names.includes(t),t);
+      if(name==="liver") assert.ok(await page.evaluate(()=>["stomach","oesophagus"].every(p=>__liver.liverView.meshes.some(m=>m.part===p))));
       await page.locator("#"+svg+" [data-part="+a+"]").first().dispatchEvent("click");
       await click("#"+setting);
       const readings=await page.locator("#flowRO").innerText();

@@ -7477,12 +7477,14 @@ function modelLabels(model,names){
      has(part)           is it drawn now; reach(part) → the section that has it, or undefined
      animate(dt)         moves the state both projections draw
      about, help         the 3D figure in words (its aria-label), and how to use it
-     modes               [{id, label, title}] sections of the model, "" first; mode() and setMode(id)
-     flatCut             the same pair for the 2D figure's own views: {cuts, get(), set(id)}
+     modes               [{id, label, title}] the figure's sections and views, "" first; mode() and setMode(id).
+                         dim: "2d" or "3d" when only that figure has it; no label: the page has its own switch;
+                         cam, faces, about, flatAbout: its own opening view, directions and descriptions
      only3d              nodes that belong to the 3D figure; only2d the other way round
      tip(x, y)           text for the pointer, in place of the part's name
      choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
-     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below */
+     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below
+   setCut(id) on the result opens a section or view, in the projection that is on. */
 const FACES3D = [["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,85],["from below",0,-85]];
 function figure3D(o){
   const {flat,id,name}=o, sec=flat.closest("[data-section]").id, node=document.createElement("canvas");
@@ -7493,7 +7495,9 @@ function figure3D(o){
   node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
   flat.after(node);
   const flatText=flat.getAttribute("aria-label");
-  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam}, faces=o.faces||FACES3D;
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam};
+  const modes=o.modes||[{id:""}], modeNow=()=>o.mode?o.mode():"", modeOf=id=>modes.find(m=>m.id===id);
+  const fits=(m,on)=>!m.dim || (m.dim==="3d")===on, faces=()=>modeOf(modeNow()).faces||o.faces||FACES3D;
   const chip=(host,key,text,on)=>{
     const b=document.createElement("button");
     b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
@@ -7511,18 +7515,19 @@ function figure3D(o){
   const tools=o.tools||group(name+" view");
   if(!o.tools) flat.before(tools);
   const two=chip(tools,"Flat","2D",false), three=chip(tools,"Depth","3D",true);
-  const cuts=(o.modes||[]).map(m=>{
-    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===o.mode());
+  const cuts=modes.filter(m=>m.label).map(m=>{
+    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===modeNow());
     if(m.title) b.title=m.title;
     b.onclick=()=>setCut(m.id);
-    return b;
+    return {m,b};
   });
   const cameras=group(id[0].toUpperCase()+id.slice(1)+" camera");
   flat.before(cameras);
   ["Front","Left","Right","Back","Above","Below"].forEach((side,i)=>{
     chip(cameras,side,side).onclick=()=>{
       setSpin(false);
-      Object.assign(cam,{yaw:faces[i][1],pitch:faces[i][2]});
+      const [,yaw,pitch]=faces()[i];
+      Object.assign(cam,{yaw,pitch});
       draw();
     };
   });
@@ -7537,10 +7542,23 @@ function figure3D(o){
   }
   spin.onclick=()=>setSpin(!cam.spin);
   motion.addEventListener("change",()=>setSpin(false));
+  let kept={};   // the section only one projection has, for when the reader comes back to it
   function setCut(cut){
-    o.setMode(cut);
-    cuts.forEach((b,i)=>b.setAttribute("aria-pressed",o.modes[i].id===cut));
+    const was=modeOf(modeNow()), next=modeOf(cut);
+    if(o.setMode) o.setMode(cut);
+    if(next.cam!==was.cam) Object.assign(cam,{yaw:home.yaw,pitch:home.pitch},next.cam);
+    describe();
     refresh();
+  }
+  /* the section buttons and the words that go with the section */
+  function describe(){
+    const m=modeOf(modeNow()), open=cuts.filter(c=>fits(c.m,depth));
+    for(const {m:its,b} of cuts){
+      b.setAttribute("aria-pressed",its===m);
+      b.style.display=m.label && open.length>1 && fits(its,depth)?"":"none";
+    }
+    if(depth) node.setAttribute("aria-label",name+" in 3D. "+(m.about||o.about)+" "+help.textContent);
+    else flat.setAttribute("aria-label",m.flatAbout||flatText);
   }
   const help=document.createElement("p");
   help.className="cap";
@@ -7584,10 +7602,11 @@ function figure3D(o){
   O.subscribe((s,p)=>{
     const part=s.sel[sec];
     if(part===p.sel[sec]) return;
-    if(depth && part && !o.has(part)){
+    const inFlat=()=>flat.querySelector('[data-part="'+CSS.escape(part)+'"]');
+    if(part && !(depth?o.has(part):inFlat())){
       const cut=o.reach?.(part);
-      if(cut!==undefined) setCut(cut);
-      else if(flat.querySelector('[data-part="'+CSS.escape(part)+'"]')) show(false);
+      if(cut!==undefined && fits(modeOf(cut),depth)) setCut(cut);
+      else if(depth && inFlat()) show(false);
     }
     model.focusPart(part||"");
     if(depth && O.visible(node)) draw();
@@ -7606,7 +7625,10 @@ function figure3D(o){
   }
   new MutationObserver(syncTabStop).observe(flat,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
   function show(on){
-    if(on && o.flatCut) o.flatCut.set("");   // the model shows the first of the 2D figure's views
+    const cut=modeNow();
+    if(!fits(modeOf(cut),on)){ kept[!on]=cut; o.setMode(""); }
+    else if(!cut && kept[on]) o.setMode(kept[on]);
+    delete kept[on];
     depth=on;
     flat.inert=on;
     syncTabStop();
@@ -7617,14 +7639,14 @@ function figure3D(o){
       fig.style.display=active?"block":"none";
       if(active){
         fig.dataset.exportName=name+(on?", 3D":", 2D");
-        fig.setAttribute("aria-label",on?name+" in 3D. "+o.about+" "+help.textContent:flatText);
       }else{
         fig.removeAttribute("aria-label");
         delete fig.dataset.exportName;
       }
     }
-    for(const n of [cameras,help,keys,...cuts,...(o.only3d||[])]) n.style.display=on?"":"none";
+    for(const n of [cameras,help,keys,...(o.only3d||[])]) n.style.display=on?"":"none";
     for(const n of o.only2d||[]) n.style.display=on?"none":"";
+    describe();
     if(on){ node.__fit(); refresh(); }
     else{
       O.untip(node);
@@ -7675,30 +7697,33 @@ function figure3D(o){
     if(Math.hypot(e.clientX-x,e.clientY-y)<5) choose(model.pick(e.offsetX,e.offsetY));
   };
   function reset(){
+    kept={};
+    setCut("");
     Object.assign(cam,home);
-    if(o.modes) setCut("");
     setSpin(!motion.matches && !O.reducedMotion);
     show(true);
   }
   reset();
-  const modes=(o.modes||[]).map(m=>m.id).filter(Boolean), flatModes=o.flatCut?o.flatCut.cuts:[];
   O.figureView({
-    id,name,nodes:{"2d":flat,"3d":node},cuts:[...modes,...flatModes],reset,faces,
-    get:()=>({dim:depth?"3d":"2d",cut:depth?(o.modes?o.mode():""):o.flatCut?o.flatCut.get():"",yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
+    id,name,nodes:{"2d":flat,"3d":node},cuts:modes.map(m=>m.id).filter(Boolean),reset,get faces(){return faces()},
+    get:()=>({dim:depth?"3d":"2d",cut:modeNow(),yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
     set(s){
+      const on=s.dim?s.dim==="3d":depth;
+      if(s.cut!==undefined) kept={};
+      if(on!==depth || s.dim) show(on);
       if(s.cut!==undefined){
-        const on=s.dim?s.dim==="3d":depth;
-        if(o.modes && (modes.includes(s.cut) || (!s.cut && on))) setCut(s.cut);
-        if(o.flatCut && (flatModes.includes(s.cut) || (!s.cut && !on))) o.flatCut.set(s.cut);
+        const here=fits(modeOf(s.cut),on);
+        if(!here) kept[!on]=s.cut;   // it waits in the other projection
+        setCut(here?s.cut:"");
       }
       if(s.spin!==undefined) setSpin(s.spin);
       if(s.yaw!==undefined) Object.assign(cam,{yaw:s.yaw,pitch:s.pitch});
-      if(s.dim) show(s.dim==="3d"); else draw();
+      draw();
     },
-    about:dim=>dim==="3d" ? (o.modes||[]).find(m=>m.id===o.mode())?.title||"" : o.flatCut?.about?.()||""
+    about:dim=>dim==="3d" || modeNow() ? modeOf(modeNow()).title||"" : ""
   });
   const visible=()=>O.visible(depth?node:flat);
-  return {node,model,cam,cuts,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
+  return {node,model,cam,setCut,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
     if(!visible()) return;
     o.animate(dt);
     if(!depth) return;

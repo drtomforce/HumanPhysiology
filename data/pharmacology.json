@@ -666,6 +666,27 @@
      "hs": "Intravenously the whole dose reaches the blood immediately: the peak is about twice that of a tablet and comes at once, and the liver's first-pass loss disappears.",
      "college": "Bolus into the central compartment: F 100%, Cmax = D/V1 = 25 mg/L at t = 0 against ~11 mg/L at 0.7 h by mouth. In practice IV paracetamol is infused over 15 minutes.",
      "phd": "The effect-site delay (ke0 0.6/h, half-time 70 min) still holds back the effect: the faster peak shortens the time to the effect only to the extent that absorption was slow."
+    },
+    {
+     "id": "renaldose",
+     "watch": [
+      "courseChart",
+      "lastChart",
+      "cavg",
+      "win"
+     ],
+     "group": "Digoxin",
+     "name": "Digoxin: a dose for failing kidneys",
+     "params": {
+      "drug": "digoxin",
+      "dose": "0.5",
+      "gfr": "25",
+      "days": "21"
+     },
+     "ms": "The same failing kidneys, with a smaller digoxin tablet: 62.5 µg a day, half the usual dose. The drug still leaves slowly, but less comes in, so the level settles in the range where it helps.",
+     "hs": "Digoxin 62.5 µg a day, half the usual dose, with a GFR of 25 mL/min. Clearance is about half of normal too, so the average level is about the same as a healthy adult's on 125 µg, and it stays in the window.",
+     "college": "At GFR 25, CL is ~3.1 L/h (usual 6.4), so half the usual dose gives the usual average, ~0.65 µg/L. The half-life is still ~100 h: steady state takes about two weeks, and the level swings less between doses.",
+     "phd": "Maintenance dose = CL × target Cavg × τ/F, so it scales with total clearance, not with GFR alone: here GFR falls to 25% but CL only to about half, because the non-renal part remains. Koup 1975 found the same linear link between body clearance and creatinine clearance, with wide scatter, so the level is still measured."
     }
    ]
   },

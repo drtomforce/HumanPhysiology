@@ -1153,6 +1153,7 @@
       "title": "Why weight comes back",
       "blurb": "Follow one woman's weight for forty years, put her on a diet, then on a drug, and see how her body pushes back.",
       "minutes": 7,
+      "next": "right-dose",
       "steps": [
         {
           "target": ".gx-otp",
@@ -1338,6 +1339,217 @@
             "hs": "That's the tour: the body defends its weight, so treatment has to last. Compare four plans for the same woman: her BMI above, her chance of diabetes below.",
             "college": "End of the tour. Four plans for the same woman, each kept up: compare the BMI with the diabetes risk. Then try Exercise in Forty years: it lowers risk without lowering weight.",
             "phd": "End of the tour. Four plans, one woman: the model gives drugs and surgery no effect beyond the weight they remove, and leaves out their adverse effects."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "right-dose",
+      "page": "pharmacology",
+      "title": "The right dose",
+      "blurb": "Follow a dose through the liver and past it, watch daily tablets build up, then find the dose that suits a woman whose kidneys are failing.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "How much medicine is enough? Your body starts getting rid of a drug as soon as it arrives. This tour follows one dose in and out, then finds the right dose for someone whose kidneys are failing.",
+            "hs": "A drug works only while there is enough of it in the body, and the body removes it all the time. This tour follows a painkiller, then a heart drug, to find out what sets the right dose.",
+            "college": "What sets a dose? Bioavailability, clearance, half-life and the therapeutic window. This tour meets them one at a time, first with paracetamol, then with digoxin.",
+            "phd": "Bioavailability, clearance, accumulation and the therapeutic window in a two-compartment model: paracetamol first, then digoxin, ending with a patient whose GFR is 25 mL/min."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#mapFig",
+          "scroll": "#mapFig",
+          "text": {
+            "ms": "This is one dose of paracetamol, a painkiller. From the gut it goes straight to the liver, before the rest of the body. Tap the liver.",
+            "hs": "One dose of paracetamol, by mouth. Everything the gut absorbs goes through the liver before it reaches the rest of the body. Tap the liver.",
+            "college": "One oral dose of paracetamol. The portal vein takes what the gut absorbs to the liver first. Tap the liver.",
+            "phd": "One oral dose of paracetamol, 1 g. The absorbed drug enters by the portal vein. Tap the liver for its extraction."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#mapFig [data-part=\"liver\"]"
+          }
+        },
+        {
+          "target": "#pROone .ro:has([data-ro=\"fp\"])",
+          "scroll": "#pROone",
+          "text": {
+            "ms": "The liver breaks down {ro:fp} of the dose before it gets any further. This is called the first pass. The other {ro:F} reaches the rest of the body.",
+            "hs": "The liver destroys {ro:fp} of the dose on this first pass, so {ro:F} reaches the blood. That is then cleared too: about half of it goes every {ro:tHalf1}, the half-life.",
+            "college": "First-pass metabolism takes {ro:fp}, so the oral bioavailability is {ro:F}. The level peaks at {ro:cmax1} after {ro:tmax}, and the half-life is {ro:tHalf1}.",
+            "phd": "First-pass loss {ro:fp}, F {ro:F}, peak {ro:cmax1} at {ro:tmax}, terminal half-life {ro:tHalf1}. Absorption is complete here, so F is 1 − E."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": ".ctl-line:has(#routeSeg)",
+          "text": {
+            "ms": "Can a drug get past the liver? Yes, through a needle. Press Into a vein.",
+            "hs": "A dose given into a vein skips the gut and the first pass. Press Into a vein.",
+            "college": "Bypass absorption and the first pass: press Into a vein.",
+            "phd": "Remove the absorption step and the first pass: press Into a vein."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#routeSeg [data-v=\"iv\"]"
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#pROone .ro:has([data-ro=\"F\"])",
+          "scroll": "#pROone",
+          "scenario": "iv",
+          "text": {
+            "ms": "Now {ro:F} of the dose reaches the body, and the level jumps straight to {ro:cmax1}. By mouth it only got to 10.7. For some drugs, the dose into a vein has to be much smaller.",
+            "hs": "Now {ro:F} reaches the blood and the peak is {ro:cmax1}, not 10.7. The half-life is still {ro:tHalf1}: the route changes how a drug gets in, not how it leaves.",
+            "college": "Bioavailability is {ro:F} and the peak {ro:cmax1}, against 10.7 by mouth. The half-life is unchanged at {ro:tHalf1}: the route alters input, not elimination.",
+            "phd": "F {ro:F}, peak {ro:cmax1} (oral 10.7), half-life unchanged at {ro:tHalf1}. The route matters far more for a high-extraction drug: propranolol's oral F is 27% in this model."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": ".ctl-line:has(#routeSeg)",
+          "text": {
+            "ms": "Back to tablets: press By mouth.",
+            "hs": "Most drugs are taken as tablets, day after day. Press By mouth to go back to them.",
+            "college": "Now repeated oral doses. Press By mouth to return to tablets.",
+            "phd": "Now multiple oral dosing. Press By mouth."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#routeSeg [data-v=\"oral\"]"
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": ".ctl-line:has(#drugSeg)",
+          "text": {
+            "ms": "Now a drug that leaves slowly. Digoxin calms a heart that beats too fast and unevenly. Press Digoxin.",
+            "hs": "Now a drug that leaves slowly. Digoxin slows the heart in atrial fibrillation, a fast, irregular rhythm. Press Digoxin.",
+            "college": "Now a long half-life and a narrow window: digoxin, here for rate control in atrial fibrillation. Press Digoxin.",
+            "phd": "Now a large volume, a long half-life and a narrow index: digoxin, for rate control in atrial fibrillation. Press Digoxin."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#drugSeg [data-v=\"digoxin\"]"
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#courseChart",
+          "scroll": "#courseChart",
+          "text": {
+            "ms": "It takes {ro:tHalf1}, about two days, for half of it to leave. So each daily tablet adds to what is left of the last ones, and the level climbs for days until it evens out.",
+            "hs": "Its half-life here is {ro:tHalf1}, so most of a dose is still there a day later. The daily doses build up to {ro:accum} the first day's level, until the body removes as much each day as you take: a steady state.",
+            "college": "Half-life {ro:tHalf1}, one dose a day: the average level builds to {ro:accum} the first day's and nears steady state after four to five half-lives. The window is 0.5 to 1 µg/L.",
+            "phd": "Terminal half-life {ro:tHalf1} with a dose every 24 h: the interval average reaches {ro:accum} the first day's, {ro:cavg} by day 10. The window (0.5 to 1 µg/L) is read from 6 h after a dose."
+          },
+          "notice": {
+            "ms": "In real people it is often a bit quicker: about one to two days.",
+            "hs": "In studies of healthy people the half-life was 26 to 45 hours; this model is a little slower.",
+            "college": "Measured half-lives in healthy people run from 26 to 45 h (Iisalo 1977); this model is a little slower.",
+            "phd": "Iisalo 1977 gives 26 to 45 h in healthy people; the model's terminal phase is somewhat longer."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#q-pharmacology-digoxin",
+          "scroll": "#q-pharmacology-digoxin",
+          "text": {
+            "ms": "Your turn. Mrs Berg is 84 and her kidneys are failing. The tablets that suited her sister make her ill. Choose why, then press Run it.",
+            "hs": "Your turn. Mrs Berg is 84 and her kidneys are failing. After two weeks on digoxin she feels sick and her pulse is slow. Choose the reason, then press Run it.",
+            "college": "An 84-year-old with a GFR of 25 mL/min becomes toxic on 250 µg a day. Commit to a mechanism, then press Run it.",
+            "phd": "GFR 25 mL/min, digoxin 250 µg daily, toxic at two weeks. Commit to a mechanism, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-pharmacology-digoxin .q-run"
+          }
+        },
+        {
+          "target": "#q-pharmacology-digoxin .q-res",
+          "scroll": "#q-pharmacology-digoxin .q-res",
+          "scenario": "kidney",
+          "text": {
+            "ms": "Digoxin leaves mostly through the kidneys, and hers are weak. Half of it now takes {ro:tHalf1} to leave, about four days, so it piles up to {ro:cavg}. Above 2, it often makes people ill.",
+            "hs": "Digoxin leaves mostly through the kidneys, and hers filter a quarter of normal. The half-life is {ro:tHalf1}, so the doses pile up to an average of {ro:cavg}. Above 2 µg/L, harm is common.",
+            "college": "Most of digoxin's clearance is renal. Clearance falls to {ro:cl} and the half-life rises to {ro:tHalf1}, so the average reaches {ro:cavg}, above the toxic level of 2 µg/L.",
+            "phd": "Clearance {ro:cl} (reference 6.4), half-life {ro:tHalf1}, average {ro:cavg}. Two doublings: 250 µg is twice the page's usual dose, and her clearance is half the usual."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#xSliders .sl:has(#sl-dose)",
+          "scenario": "kidney",
+          "text": {
+            "ms": "Must she give it up? No, she can take less. Drag the dose down from 250 µg to 62.5 µg.",
+            "hs": "The drug can still help her at a dose that fits her kidneys. Drag the dose down from 250 to 62.5 µg.",
+            "college": "Match the dose to her clearance: drag it from 250 to 62.5 µg a day, half the usual 125 µg.",
+            "phd": "Her clearance is half the reference, so halve the usual 125 µg: drag the dose from 250 to 62.5 µg."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-dose",
+            "from": 0.5,
+            "to": 0.5
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#pROall .ro:has([data-ro=\"win\"])",
+          "scroll": "#pROall",
+          "scenario": "renaldose",
+          "text": {
+            "ms": "Now her level averages {ro:cavg}, and it is in the range that helps without harm {ro:win} of the time. A small dose is enough for her, because it stays longer.",
+            "hs": "Her average is now {ro:cavg}, about the same as a healthy person's on 125 µg, and it is in the window {ro:win} of the time. Her kidneys are no better. The dose now fits them.",
+            "college": "Average {ro:cavg}, in the window {ro:win} of the time. Average level = F × dose ÷ (clearance × interval), so half the clearance needs half the usual dose.",
+            "phd": "Average {ro:cavg}, in the window {ro:win} of the time from 6 h after a dose. The half-life is still {ro:tHalf1}, so a new steady state takes about two weeks; measure the level then."
+          },
+          "notice": {
+            "ms": "Doctors test the kidneys and the drug's level in the blood to get this right.",
+            "hs": "Doctors check the kidneys, and the level in the blood, to get this right.",
+            "college": "In men with heart failure, mortality rose with the digoxin level: lowest at 0.5 to 0.8 ng/mL (Rathore 2003).",
+            "phd": "DIG trial, men with LVEF ≤ 45%: crude mortality 29.9% at 0.5–0.8 ng/mL against 48.0% at ≥ 1.2 (Rathore 2003, post hoc)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#peopleChart",
+          "scroll": "#people",
+          "scenario": "renaldose",
+          "text": {
+            "ms": "That's the tour: the right dose depends on the body that takes it. Here is her small dose in four people. Who gets enough from it?",
+            "hs": "That's the tour: the right dose depends on the body that takes it. Here is her small dose in four people. In whom does it stay in the window?",
+            "college": "End of the tour. Her 62.5 µg in four patients: right for a GFR of 25, too little for the others. Then choose propranolol, which the liver clears, and compare the cirrhosis row.",
+            "phd": "End of the tour. Her 62.5 µg in four patients: only the GFR matters much for digoxin. Switch to propranolol and hepatic function takes over."
           },
           "do": {
             "type": "next",

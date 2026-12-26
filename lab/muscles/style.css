@@ -1,0 +1,43 @@
+/* Colours and figure styles from organs/muscles.html. */
+:root{
+  --mus:#c9625a; --mus-2:#b14f48; --mus-line:#7e3a35; --mus-pale:#e8b4a8; --fasc:#d98274; --tendon:#efe4cf; --tendon-line:#a89878;
+  --sheath:#f3e2d6; --fat:#efd98a; --nuc:#6a4c8e; --mito:#c98a3b; --gly:#3f8fe0; --cap:#d9473a; --vein:#4f5fb0;
+  --actin:#2a9d8f; --myosin:#8a4a8e; --titin:#c9a227; --tn:#e08a1a; --tm:#1d6f66; --zline:#3a2e2a;
+  --ca:#d9473a; --atp:#1baf7a; --adp:#7d6f62; --pi:#b08a2a; --ach:#2a78d6; --achr:#e08a1a; --ache:#8a5cc4; --nerve:#d9a21b; --sr:#f2c4d0; --sr-line:#c26a86; --tt:#6aa6d9;
+  --t1:#b23a3a; --t2a:#e07a6a; --t2x:#ecc3b0; --pcr:#8a5cc4; --glyc:#eb6834; --ox:#2a78d6; --lac:#d9473a; --fatf:#e0a020; --cho:#2fa39a; --heat:#eb6834;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#8a5cc4; --s5:#c2569a; --s6:#7d6f62;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --mus:#a84e48; --mus-2:#933f3a; --mus-line:#e09a90; --mus-pale:#7a4a44; --fasc:#b8665a; --tendon:#6e6656; --tendon-line:#c8b894;
+    --sheath:#4e3e36; --fat:#a89448; --nuc:#b49ad8; --mito:#d8a050; --gly:#5ea6f0; --cap:#ec6a5c; --vein:#8090e0;
+    --actin:#45bfb0; --myosin:#c084c4; --titin:#e0bc45; --tn:#f0a040; --tm:#5cc4b4; --zline:#e8dcd4;
+    --ca:#ec6a5c; --atp:#3fc896; --adp:#a89a8c; --pi:#d0aa4a; --ach:#4a95ec; --achr:#f0a040; --ache:#a98ae0; --nerve:#e8b83a; --sr:#7a4a58; --sr-line:#e08aa8; --tt:#7ab6e6;
+    --t1:#e06060; --t2a:#f0988a; --t2x:#f4dccc; --pcr:#a98ae0; --glyc:#f08050; --ox:#4a95ec; --lac:#ec6a5c; --fatf:#e8b83a; --cho:#45bfb4; --heat:#f08050;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a98ae0; --s5:#d880b0; --s6:#a89a8c;
+  }
+}
+:root[data-theme="dark"]{
+  --mus:#a84e48; --mus-2:#933f3a; --mus-line:#e09a90; --mus-pale:#7a4a44; --fasc:#b8665a; --tendon:#6e6656; --tendon-line:#c8b894;
+  --sheath:#4e3e36; --fat:#a89448; --nuc:#b49ad8; --mito:#d8a050; --gly:#5ea6f0; --cap:#ec6a5c; --vein:#8090e0;
+  --actin:#45bfb0; --myosin:#c084c4; --titin:#e0bc45; --tn:#f0a040; --tm:#5cc4b4; --zline:#e8dcd4;
+  --ca:#ec6a5c; --atp:#3fc896; --adp:#a89a8c; --pi:#d0aa4a; --ach:#4a95ec; --achr:#f0a040; --ache:#a98ae0; --nerve:#e8b83a; --sr:#7a4a58; --sr-line:#e08aa8; --tt:#7ab6e6;
+  --t1:#e06060; --t2a:#f0988a; --t2x:#f4dccc; --pcr:#a98ae0; --glyc:#f08050; --ox:#4a95ec; --lac:#ec6a5c; --fatf:#e8b83a; --cho:#45bfb4; --heat:#f08050;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#a98ae0; --s5:#d880b0; --s6:#a89a8c;
+}
+#musFig{ max-height:560px; margin:0 auto; }
+#sarcFig, #ecFig, #nmjFig{ max-height:470px; margin:0 auto; }
+.p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.p-label.in{ fill:var(--ink); font-weight:600; }
+.p-label.sm{ font-size:10.5px; }
+.p-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.p-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .p-label, .hide-labels .p-lead{ display:none; }
+.p-num{ font:600 11.5px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
+.p-ion{ font:600 9.5px var(--sans); pointer-events:none; }
+.p-step{ font:600 12px var(--sans); fill:var(--ink); pointer-events:none; }
+.p-hit{ fill:none; stroke:transparent; stroke-linecap:round; stroke-linejoin:round; }
+#musFig,#ecFig{height:auto;max-height:560px;width:100%}
+#musFig [data-part].chosen,#ecFig [data-part].chosen{filter:drop-shadow(0 0 3px #d69510);stroke:#d69510;stroke-width:2.5}
+#trace{height:auto;max-height:200px;margin-top:.6rem}
+#trace text{font:500 11px var(--sans);fill:var(--muted)}

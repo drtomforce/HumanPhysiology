@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>One sarcomere · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css"><link rel="stylesheet" href="style.css">
+<header><a href="../index.html">← 3D physiology lab</a><a id="link" href="index.html">Back to the whole muscle</a></header>
+<h1>One sarcomere</h1>
+<p>Calcium uncovers the thin threads. Myosin heads grab them and pull the two ends together.</p>
+<nav aria-label="Simulation"><label>Nerve impulses <select><option value="tetanus">50 a second</option><option value="twitch">One every 0.2 s</option><option value="off">No impulses</option></select></label><button id="play">Pause</button><output></output></nav>
+<main><section><h2>The sarcomere in 3D</h2>
+<canvas height="420" data-export-name="One sarcomere, 3D" role="img" aria-label="One sarcomere in 3D: thick myosin filaments, each surrounded by six thin actin filaments, between two Z-lines, inside the sarcoplasmic reticulum. The heads pull the Z-lines together. Drag or use arrow keys to rotate." tabindex="0"></canvas>
+<div><button id="home">Start view</button><button data-view="open" aria-pressed="true">Cut open</button><button data-view="whole" aria-pressed="false">Whole</button></div>
+<p>Shown 20 times slower than life. The filaments keep their length and slide past each other.</p><p id="caption" aria-live="polite"></p><details open><summary>Explore structures</summary><nav id="parts" aria-label="Structures"></nav></details></section>
+<section class="diagram"><h2>The same moment on the diagram</h2>
+<svg id="ecFig" data-export-name="Excitation-contraction coupling, 2D" viewBox="0 0 560 450" role="img" aria-label="The same calcium, troponin and eight myosin heads in the page's diagram of contraction"></svg>
+<h2>Calcium and force</h2>
+<svg id="trace" viewBox="0 0 480 150" role="img" aria-label="Calcium inside the fibre and the force it makes, over the last 0.6 seconds"></svg>
+</section></main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="reference.js"></script><script src="parts.js"></script><script src="stage.js"></script><script src="sarcomere.js"></script><script src="inputs.js"></script><script src="closeup.js"></script></html>

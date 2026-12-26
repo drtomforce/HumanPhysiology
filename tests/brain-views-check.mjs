@@ -67,13 +67,17 @@ try{
       await page.keyboard.press("End");
       await page.keyboard.press("Enter");
       const selected=()=>page.evaluate(()=>OrganPage.state().sel.anatomy);
-      assert.equal(await selected(),name==="brain"?"brainstem":"terminal");
+      assert.equal(await selected(),name==="brain"?"spinalCord":"terminal");
       const state=()=>page.evaluate(()=>[__brain.HH.S.t,__brain.HH.S.V,__brain.HH.S.naB,OrganPage.state().paused,OrganPage.state().speed]);
       const before=await state();
       assert.ok(before[2]);
       await click("#"+canvas+"Flat");
       await projection(svg,canvas);
-      assert.equal(await selected(),name==="brain"?"brainstem":"terminal");
+      assert.equal(await selected(),name==="brain"?"spinalCord":"terminal");
+      // Every name on the 3D figure is on the 2D one, and the other way round for the outside view.
+      const names2d=await page.evaluate(id=>[...document.querySelectorAll("#"+id+" .b-label")].filter(t=>!t.closest(".only-mid")).map(t=>t.textContent).sort(),svg);
+      const names3d=await page.evaluate(v=>__brain[v].labels.map(l=>l.text).sort(),name+"View");
+      assert.deepEqual(names3d,names2d);
       await page.locator("#"+svg+" [data-part="+part+"]").first().evaluate(n=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));
       await click("#"+canvas+"Depth");
       await projection(canvas,svg);
@@ -82,6 +86,15 @@ try{
       assert.deepEqual(await state(),before);
     }
     assert.equal(await page.locator("#brainVessels").getAttribute("aria-pressed"),"true");
+    // Choosing an area on the far side turns the brain back to it, still in 3D.
+    await click("#brain3dRight");
+    await page.evaluate(()=>OrganPage.select("anatomy","broca"));
+    await projection("brain3d","brainFig");
+    assert.ok(await page.evaluate(()=>__brain.brainView.labels.find(l=>l.id==="broca").shown));
+    // Functional areas hides the unselected ellipses, in 3D too.
+    await page.evaluate(()=>[...document.querySelectorAll("#anatomy [data-tools] button")].find(b=>b.textContent==="Functional areas").click());
+    await page.locator("#brain3d").scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>["broca","wernicke","motorCortex"].map(id=>__brain.brainView.labels.find(l=>l.id===id).shown).join()==="true,false,true");
     assert.deepEqual(errors,[]);
     console.log(view,width,"passed");
     await page.close();

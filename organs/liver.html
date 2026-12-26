@@ -6065,7 +6065,7 @@ const lFig = $("#liverFig");
 const LIVER_D = "M70 150 C60 108 120 70 222 68 C322 64 420 80 500 110 C545 128 562 150 540 166 C500 192 430 206 380 216 C330 228 300 250 250 268 C190 290 120 302 88 270 C60 242 76 192 70 150 Z";
 let lDyn = {};
 /* the names on the figures, the same in 2D and 3D; the tooltip and the inspector give the full one */
-const SHORT = { caudate: "Caudate lobe", portalVein: "Portal vein", varices: "Varices", sinusoid: "Sinusoids", zone1: "Zone 1", zone2: "Zone 2", zone3: "Zone 3" };
+const SHORT = { stomach: "Stomach", caudate: "Caudate lobe", portalVein: "Portal vein", varices: "Varices", sinusoid: "Sinusoids", zone1: "Zone 1", zone2: "Zone 2", zone3: "Zone 3" };
 const shortName = id => SHORT[id] || O.get("parts." + id + ".name") || id;
 function buildLiver(){
   lFig.innerHTML = "";
@@ -6172,7 +6172,7 @@ function buildLiver(){
   label(L, 214, 434, shortName("bileDucts"), 290, 400, "end");
   label(L, 450, 410, "Hepatic artery", 410, 380, "start");
   label(L, 480, 370, shortName("portalVein"), 360, 352, "start");
-  label(L, 560, 300, "Stomach", undefined, undefined, "end", "l-label sm halo");
+  label(L, 560, 300, shortName("stomach"), undefined, undefined, "end", "l-label sm halo");
   label(L, 360, 270, "Falciform ligament", 318, 226, "start", "l-label sm halo");
   if (hv >= 10) label(L, 548, 96, shortName("varices"), 518, 130, "end", "l-label in halo");
   if (hv >= 12) label(L, 40, 448, "Ascites", undefined, undefined, "start", "l-label in halo");
@@ -6250,13 +6250,16 @@ function buildLobule(){
     el("path", { d: `M${canPts[k][0].join(" ")} L${canPts[k][1].join(" ")}`, class: "l-hit", "stroke-width": 4, "data-part": "canaliculus" }, g);
   }
   /* Kupffer cells and stellate cells */
+  const seen = {};   /* one of each on the right, for its label */
   for (let k = 0; k < NSP; k += 3){
     const a = k / NSP * Math.PI * 2, r = 50 + (k * 37) % 90;
+    if (k === 0) seen.kupffer = [LX + r * Math.cos(a) + 5, LY + r * Math.sin(a)];
     el("ellipse", { cx: LX + r * Math.cos(a), cy: LY + r * Math.sin(a), rx: 4.5, ry: 2.6, transform: `rotate(${a * 180 / Math.PI} ${LX + r * Math.cos(a)} ${LY + r * Math.sin(a)})`, fill: C("--kupffer"), stroke: C("--ink"), "stroke-width": .4, "data-part": "kupffer" }, g);
   }
   for (let k = 1; k < NSP; k += 4){
     const a = k / NSP * Math.PI * 2 + .06, r = 70 + (k * 29) % 70, x = LX + r * Math.cos(a), y = LY + r * Math.sin(a);
     const act = fibN > 0 || P.hep;
+    if (k === 21) seen.stellate = [x + 4, y];
     el("path", { d: `M${x - 4} ${y} L${x + 4} ${y} M${x} ${y - 4} L${x} ${y + 4} M${x - 3} ${y - 3} L${x + 3} ${y + 3}`, stroke: act ? C("--stone") : C("--stellate"), "stroke-width": 1.6, "stroke-linecap": "round", "data-part": "stellate" }, g);
   }
   /* scarring: around the triads, then spurs, bridges and nodules */
@@ -6308,6 +6311,9 @@ function buildLobule(){
   const c0 = hex[5];
   label(L, 430, 86, "Portal triad", c0[0] + 12, c0[1] + 2, "start");
   label(L, 300, 118, "Central vein", LX + 14, LY - 10, "start");
+  label(L, 400, 164, shortName("stellate"), ...seen.stellate, "start");
+  label(L, 400, 200, shortName("kupffer"), ...seen.kupffer, "start");
+  label(L, 400, 240, shortName("canaliculus"), ...canPts[0][1], "start");
   label(L, 24, 30, "Sinusoids", LX - 60, LY - 72, "start");
   label(L, 24, 420, "Plates of hepatocytes", LX - 70, LY + 80, "start");
   /* flows: blood inwards along sinusoids, bile outwards along canaliculi */
@@ -7175,13 +7181,17 @@ function createLiver(node,micro){
     }
     tube("hepaticVeins",[point(300,88,8),point(300,88,-82)],5,C("--hvein"),1);
     if(P.stone) oval("bileDucts",point(289,372,26),[8,10,7],"#d39732",6,10);
+    // A neighbour to place the liver by, not a part to inspect. The oesophagus is
+    // left out: it runs behind the left lobe, where its varices could not be seen.
+    tube("stomach",[[578,196],[572,232],[552,272],[518,302],[474,312]].map(([x,y])=>point(x,y,-14)),40,
+      mix(C("--surface-2"),C("--line-strong"),.45),low?3:4,t=>t<.25?Math.sqrt(1-((.25-t)/.2505)**2):1-.7*(t-.25)/.75);
     if(Sim.port.hvpg>=12){
       const h=12+35*clamp((Sim.port.hvpg-12)/10);
       oval("ascites",point(300,460-h,-110),[267,h,75],C("--ascites"),6,16);
     }
     // Apply the same scale about the hilum as the reference diagram.
     for(const m of scene.meshes){
-      if(["ivc","ascites","varices"].includes(m.part)) continue;
+      if(["ivc","ascites","varices","stomach"].includes(m.part)) continue;
       for(let i=0;i<m.hp.length;i+=3){
         m.hp[i]=300+(m.hp[i]-300)*Sim.scale;
         m.hp[i+1]=45+(m.hp[i+1]-45)*Sim.scale;
@@ -7411,7 +7421,11 @@ function anatomyView(svg, tools, micro){
   }
   function refresh(){
     layer();
-    if(!ready) modelLabels(model,Object.fromEntries(Object.keys(O.get("parts")).map(id=>[id,shortName(id)])));
+    if(!ready) modelLabels(model,Object.fromEntries([...Object.keys(O.get("parts")),"stomach"].map(id=>[id,shortName(id)])));
+    if(!ready){
+      const at=model.pick;
+      model.pick=(x,y)=>{const id=at(x,y); return id==="stomach"?"":id};
+    }
     ready=true;
     dirty=true;
     focus(O.state().sel.anatomy);
@@ -7810,7 +7824,7 @@ O.subscribe((s, prev) => {
 
 recompute(); syncUI(); rebuild(true); renderZones(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); drawCharts(); }));
-window.__liver = { P, V, Sim, metab, para, bile, portal, alcohol, lobuleMeshes: lobuleView.meshes }; /* for debugging in the console */
+window.__liver = { P, V, Sim, metab, para, bile, portal, alcohol, liverView, lobuleMeshes: lobuleView.meshes }; /* for debugging in the console */
 O.start();
 drawCharts();
 })();

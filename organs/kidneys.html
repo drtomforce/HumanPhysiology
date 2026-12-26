@@ -1224,7 +1224,7 @@ html.rm *{ transition:none !important; animation:none !important; }
 .k-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
 .k-label.in{ fill:var(--ink); font-weight:600; }
 .k-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
-.hide-labels .k-label, .hide-labels .k-lead{ display:none; }
+.hide-labels .k-label, .hide-labels .k-lead, .hide-labels .k-band{ display:none; }
 .hide-vessels .k-vessels{ display:none; }
 .k-num{ font:600 12px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
 .k-num.sm{ font-size:10.5px; font-weight:500; }
@@ -6380,6 +6380,12 @@ function buildKidney(){
   el("path", { d: oD, class: "k-hit", "data-part": "capsule", "stroke-width": 9 }, root);
   /* vessels */
   const vg = el("g", { class: "k-vessels" }, root);
+  /* a glomerulus over each pyramid, as in 3D; far larger than life. No data-part: links to that part lead to the nephron */
+  const gloms = [];
+  for (let i = 0; i < NPYR; i++){
+    const q = edge(phiOf(i), (kb + 1) / 2, s); gloms.push(q);
+    el("circle", { cx: q[0], cy: q[1], r: 4.5, fill: C("--art"), stroke: C("--capsule"), "stroke-width": .8, style: "cursor:pointer" }, root).addEventListener("click", () => O.select("anatomy", "glomerulus"));
+  }
   const HA = [S[0] + 20 * s, S[1] - 22 * s], HV = [S[0] + 22 * s, S[1] + 14 * s];
   const arcs = el("g", { "data-part": "arcuate" }, vEarly);
   const branch = (H, col, off) => {
@@ -6406,14 +6412,15 @@ function buildKidney(){
   const L = [
     ["capsule", "Capsule", edge(2.35, 1, s), [16, 70]], ["cortex", "Cortex", edge(2.55, .9, s), [16, 120]],
     ["column", "Renal column", edge((phiOf(2) + phiOf(3)) / 2, .7, s), [16, 178]], ["pyramid", "Pyramid", mids[4].map((v, k) => lerp(v, apex[4][k], .35)), [16, 300]],
-    ["papilla", "Papilla", apex[5], [16, 380]], ["minorCalyx", "Minor calyx", minorEnds[6], [16, 440]],
-    ["adrenal", "Adrenal gland", [top[0] + 30, top[1] - 14], [446, 26]], ["majorCalyx", "Major calyx", J[0], [446, 118]],
+    ["papilla", "Papilla", apex[5], [16, 380]], ["minorCalyx", "Minor calyx", minorEnds[6], [16, 440]], ["glomerulus", "Glomerulus", gloms[6], [16, 500]],
+    ["adrenal", "Adrenal gland", [top[0] + 30, top[1] - 14], [446, 26]], ["arcuate", "Arcuate arteries", edge(phiOf(0) - dPhi * .6, kb + .02, s), [446, 72]],
+    ["majorCalyx", "Major calyx", J[0], [446, 118]], ["sinus", "Renal sinus", [S[0] + 16 * s, S[1] - 64 * s], [446, 156]],
     ["renalArtery", "Renal artery", at(artPts, .25), [446, HA[1] - 62]], ["renalVein", "Renal vein", at(veinPts, .8), [446, HV[1] + 62]],
     ["pelvis", "Renal pelvis", [P0[0] + 14, P0[1] + 14], [446, 390]], ["ureter", "Ureter", at(uPts.map(q => [q[0], q[1]]), .7), [446, 470]]
   ];
   L.forEach(([part, name, a, [x, y]]) => {
     const right = x > 300, tx = right ? x : x;
-    const parent=part==="renalArtery" || part==="renalVein" ? el("g",{class:"k-vessels"},lab) : lab;
+    const parent=["renalArtery","renalVein","arcuate"].includes(part) ? el("g",{class:"k-vessels"},lab) : lab;
     el("path", { d: `M${a[0]} ${a[1]} L${right ? x - 4 : x + 4 + name.length * 6.2} ${y - 4}`, class: "k-lead" }, parent);
     const t = el("text", { x: tx, y, class: "k-label" }, parent); t.textContent = name; t.dataset.for = part;
   });
@@ -6508,7 +6515,9 @@ function buildNephron(){
   el("path", { d: "M156 54 C166 50 176 48 186 50", fill: "none", stroke: C("--s4"), "stroke-width": 4, "stroke-linecap": "round", "data-part": "macula" }, tub);
   /* labels */
   const lab = (t, x, y, part, anchor = "start") => { const n = el("text", { x, y, class: "k-label", "text-anchor": anchor }, nFig); n.textContent = t; n.dataset.for = part; };
-  lab("Glomerulus", 64, 112, "glomerulus", "end"); lab("Afferent", 30, 30, "afferent"); lab("Efferent", 170, 12, "efferent");
+  lab("Glomerulus", 6, 100, "glomerulus"); lab("Bowman’s", 6, 78, "bowman"); lab("JG cells", 6, 56, "jga"); lab("Peritubular", 4, 127, "ptc");
+  el("path", { d: "M54 51 L101 28 M64 74 L82 71 M72 95 L93 80", class: "k-lead" }, nFig);
+  lab("Afferent", 30, 30, "afferent"); lab("Efferent", 170, 12, "efferent");
   lab("Proximal tubule", 40, 150, "pct"); lab("Macula densa", 292, 104, "macula"); el("path", { d: "M290 100 L182 54", class: "k-lead" }, nFig); lab("Distal tubule", 300, 30, "dct");
   lab("Descending limb", 166, 250, "tdl", "end"); lab("Thin ascending", 286, 360, "atl"); lab("Thick ascending", 286, 200, "tal");
   lab("Collecting duct", 408, 300, "cd"); lab("Vasa recta", 168, 330, "vasa", "end");
@@ -7333,6 +7342,30 @@ function createNephron(node, segments) {
     }
     ctx.restore();
   }
+  // The zones' names stand between the ascending limb and the collecting duct,
+  // where no tube passes. They go when the model turns too far to leave room.
+  const zones=[["Cortex",316,88],["Outer medulla",340,NY.lvl(1)+25],["Inner medulla",340,NY.lvl(3)+20]].map(([text,x,y])=>
+    ({text,pos:Float32Array.of(x,220-y,0)}));
+  const zoneAt=new Float32Array(3), zoneXY=new Float32Array(2);
+  function nameZones(){
+    ctx.save();
+    ctx.font="600 "+(canvas.w<420?"9":"11.5")+"px system-ui";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.lineJoin="round";
+    ctx.lineWidth=3;
+    const css=getComputedStyle(node);
+    ctx.strokeStyle=css.getPropertyValue("--surface");
+    ctx.fillStyle=css.getPropertyValue("--muted");
+    const room=104*scale*Math.abs(Math.cos(cam.yaw*Math.PI/180));
+    for(const {text,pos} of zones){
+      if(ctx.measureText(text).width>room || Math.cos(cam.pitch*Math.PI/180)<.5) continue;
+      scene.xform(pos,zoneAt,zoneXY,1,false);
+      ctx.strokeText(text,zoneXY[0],zoneXY[1]);
+      ctx.fillText(text,zoneXY[0],zoneXY[1]);
+    }
+    ctx.restore();
+  }
   let selected = "", dots = [];
   function focusPart(id) { selected = id; }
   // Advance the page simulation once for both views, including after a state reset.
@@ -7413,6 +7446,7 @@ function createNephron(node, segments) {
     }
     ctx.globalAlpha = 1;
     if(cam.transport) transport();
+    if(cam.labels) nameZones();
   }
   // Attach exit values to the visible end of each segment. Keep a plain
   // anatomical label if that end has rotated behind another structure.
@@ -7429,7 +7463,7 @@ function createNephron(node, segments) {
       break;
     }
   }
-  const model={node,cam,localReading,clearProbe,updateOsm,placeReading,meshes:scene.meshes,pick,step,draw,focusPart,low};
+  const model={node,cam,zones,localReading,clearProbe,updateOsm,placeReading,meshes:scene.meshes,pick,step,draw,focusPart,low};
   return model;
 }
 function anatomyView(svg, tools, micro){
@@ -7557,8 +7591,6 @@ function anatomyView(svg, tools, micro){
   keys.addEventListener("focusout",()=>light(O.state().sel.anatomy));
   const names=Object.fromEntries(Object.entries(O.get("parts")).map(([id,p])=>[id,p.name||id]));
   for(const label of svg.querySelectorAll(".k-label[data-for]")) names[label.dataset.for]=label.textContent;
-  if(micro) Object.assign(names,{ptc:"Peritubular",jga:"JG cells",bowman:"Bowman’s"});
-  else names.arcuate="Arcuate arteries";
   modelLabels(model,names);
   function draw(){
     cam.labels=!svg.classList.contains("hide-labels");
@@ -7728,7 +7760,7 @@ function anatomyView(svg, tools, micro){
     about:dim=>micro?"":dim==="2d"||section?"section":"whole kidney",
     faces:[["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,80],["from below",0,-80]]
   });
-  return {draw,focus,layer,reset,parts:()=>[...new Set(model.meshes.flatMap(m=>m.ids||m.part))],tick(dt,real){
+  return {labels:model.labels,zones:model.zones,draw,focus,layer,reset,parts:()=>[...new Set(model.meshes.flatMap(m=>m.ids||m.part))],tick(dt,real){
     if(!O.visible(depth?node:svg)) return;
     if(depth && cam.spin && !hovering) cam.yaw+=16*real;
     if(micro) animateNephron(dt);

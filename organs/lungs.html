@@ -1380,7 +1380,7 @@ canvas.trace{ display:block; width:100%; }
         <canvas class="trace" id="lungCanvas" height="560" tabindex="0" role="img" aria-label="Breathing lungs, airways, heart, pulmonary vessels, ribs and diaphragm" aria-describedby="lungHelp" data-export-name="Lungs, 3D"></canvas>
         <svg id="anatomyFig" hidden inert tabindex="0" data-export-name="Lungs, 2D" viewBox="-25 0 610 585" aria-label="Breathing lungs seen from the front" aria-describedby="lungHelp"></svg>
         <p class="prose small" id="lungReading"></p>
-        <p class="prose small" id="lungHelp"><span id="lungGesture">Drag or use the arrow keys to rotate.</span> Select a structure for details. Blue dots show air moving in and grey dots show air moving out. Airway widths are schematic.</p>
+        <p class="prose small" id="lungHelp"><span id="lungGesture">Drag or use the arrow keys to rotate.</span> Select a structure for details.<span id="lungNames"> To avoid crowding, the bronchi, bronchioles, pleura and fissures are named only when you select them.</span> Blue dots show air moving in and grey dots show air moving out. Airway widths are schematic.</p>
         <div id="lungInfo" class="prose small" aria-live="polite" hidden></div>
         <details id="lungExperiment">
           <summary>Adjust breathing and compare with healthy lungs</summary>
@@ -6051,6 +6051,7 @@ const anat = { svg: $("#anatomyFig") };
       svg.setAttribute("role","img");
       animateAnatomy();
     }
+    $("#lungNames").hidden=!three;
     $("#lungGesture").textContent=three?"Drag or use the arrow keys to rotate.":"Use the arrow keys to explore structures.";
     for(const b of toggles) b.setAttribute("aria-pressed",String((b.dataset.dimension==="3")===three));
   }

@@ -4953,7 +4953,8 @@ const LOBES_MID = {
   occipital: poly([[476, 0], [600, 0], [600, 450], [420, 450], [420, 230], [450, 150], [470, 70]])
 };
 /* the names on the figures, the same in 2D and 3D; the tooltip and the inspector give the full one */
-const SHORT = { occipital: "Occipital", terminal: "Terminals" };
+const SHORT = { occipital: "Occipital", terminal: "Terminals", prefrontal: "Prefrontal", motorCortex: "Motor strip", sensoryCortex: "Sensory strip",
+  broca: "Broca’s", wernicke: "Wernicke’s", auditoryCortex: "Hearing", visualCortex: "Vision" };
 const brainSvg = $("#brainFig");
 const anat = { glows: [], patches: [], names: [], view: "out" };
 (() => {
@@ -4984,10 +4985,10 @@ const anat = { glows: [], patches: [], names: [], view: "out" };
   el("path", { d: shift(CS, 13), class: "b-strip", stroke: "#3f8fe0", "stroke-width": 22, "data-part": "sensoryCortex" }, cg);
   const areas = el("g", { class: "b-areas" }, cg);
   const area = (part, attrs, col, label, lx, ly) => { el("ellipse", { ...attrs, class: "b-area", fill: col, "data-part": part }, areas); if (label){ const t = el("text", { x: lx, y: ly, class: "b-label in", "text-anchor": "middle", style: "font-size:10.5px" }, areas); t.textContent = label; anat.names.push([part, t]); } };
-  area("prefrontal", { cx: 156, cy: 170, rx: 58, ry: 50 }, "#8a5cc4", "Prefrontal", 156, 174);
-  area("broca", { cx: 224, cy: 248, rx: 30, ry: 17, transform: "rotate(-22 224 248)" }, "#d08a26", "Broca’s", 224, 252);
+  area("prefrontal", { cx: 156, cy: 170, rx: 58, ry: 50 }, "#8a5cc4", SHORT.prefrontal, 156, 174);
+  area("broca", { cx: 224, cy: 248, rx: 30, ry: 17, transform: "rotate(-22 224 248)" }, "#d08a26", SHORT.broca, 224, 252);
   area("auditoryCortex", { cx: 322, cy: 254, rx: 28, ry: 11, transform: "rotate(-12 322 254)" }, "#5f9e4b", "", 0, 0);
-  area("wernicke", { cx: 404, cy: 240, rx: 30, ry: 17, transform: "rotate(-10 404 240)" }, "#1597a8", "Wernicke’s", 404, 244);
+  area("wernicke", { cx: 404, cy: 240, rx: 30, ry: 17, transform: "rotate(-10 404 240)" }, "#1597a8", SHORT.wernicke, 404, 244);
   area("visualCortex", { cx: 526, cy: 226, rx: 22, ry: 46 }, "#c2569a", "", 0, 0);
   el("path", { d: "M" + pts(CS), class: "b-fissure" }, cg);
   el("path", { d: "M190 282 C230 262 300 238 372 222 C384 214 392 204 396 194", class: "b-fissure" }, cg);
@@ -5010,9 +5011,9 @@ const anat = { glows: [], patches: [], names: [], view: "out" };
   const lab = (g, t, x, y, a = "middle", cls = "", lead) => { if (lead) el("path", { d: `M${lead[0]} ${lead[1]} L${lead[2]} ${lead[3]}`, class: "b-lead" }, g); const n = el("text", { x, y, class: "b-label " + cls, "text-anchor": a }, g); n.textContent = t; };
   lab(out, "Frontal lobe", 190, 120, "middle", "in"); lab(out, "Parietal lobe", 410, 100, "middle", "in"); lab(out, "Temporal lobe", 330, 316, "middle", "in");
   lab(out, SHORT.occipital, 500, 160, "middle", "in");
-  lab(out, "Motor strip", 236, 22, "end", "", [240, 18, 312, 54]); lab(out, "Sensory strip", 400, 22, "start", "", [396, 18, 338, 54]);
+  lab(out, SHORT.motorCortex, 236, 22, "end", "", [240, 18, 312, 54]); lab(out, SHORT.sensoryCortex, 400, 22, "start", "", [396, 18, 338, 54]);
   lab(out, "Cerebellum", 560, 420, "end", "", [530, 408, 500, 384]); lab(out, "Brainstem", 312, 420, "end", "", [316, 416, 338, 400]);
-  lab(out, "Spinal cord", 312, 444, "end", "", [316, 440, 344, 438]); lab(out, "Hearing", 300, 290, "end", "", [302, 286, 318, 262]); lab(out, "Vision", 584, 290, "end", "", [570, 280, 534, 256]);
+  lab(out, "Spinal cord", 312, 444, "end", "", [316, 440, 344, 438]); lab(areaNames, SHORT.auditoryCortex, 300, 290, "end", "", [302, 286, 318, 262]); lab(areaNames, SHORT.visualCortex, 584, 290, "end", "", [570, 280, 534, 256]);
 
   /* ---------- midline view ---------- */
   const mid = el("g", { class: "only-mid" }, svg);
@@ -5145,9 +5146,10 @@ const NODES_X = [96, 124, 146, 168, 190, 212, 222];
   neu.soma = el("circle", { cx: 66, cy: 95, r: 17, fill: "var(--axon)", stroke: "var(--cortex-line)", "stroke-width": 1.2, "data-part": "soma" }, svg);
   el("circle", { cx: 64, cy: 93, r: 6, fill: "var(--cortex-line)", opacity: .6, "pointer-events": "none" }, svg);
   neu.dot = el("circle", { r: 6, fill: "var(--spike)", opacity: 0, style: "filter:drop-shadow(0 0 4px var(--spike))", "pointer-events": "none" }, svg);
-  for (const [t, x, y, a] of [["Dendrites", 8, 178, "start"], ["Cell body", 66, 128, "middle"], ["Myelin", 159, 80, "middle"], ["Axon", 159, 120, "middle"], [SHORT.terminal, 252, 150, "end"]]){
+  for (const [t, x, y, a] of [["Dendrites", 8, 178, "start"], ["Cell body", 66, 128, "middle"], ["Myelin", 159, 80, "middle"], ["Axon", 159, 120, "middle"], ["Axon hillock", 100, 44, "start"], ["Nodes of Ranvier", 189, 62, "middle"], [SHORT.terminal, 252, 150, "end"]]){
     const n = el("text", { x, y, class: "b-label", "text-anchor": a, style: "font-size:10.5px" }, svg); n.textContent = t;
   }
+  el("path", { d: "M90 90 L108 48 M189 91 L189 66", class: "b-lead" }, svg);
   O.bindParts(svg);
 })();
 const syn = { svg: $("#synapseFig"), ves: [], dots: [], rec: [], ca: 0 };
@@ -6258,7 +6260,8 @@ function createBrain(node){
   const n=low?16:22, rows=low?14:20;
   const {sin,cos,PI,exp,abs}=Math;
   const power=(x,p)=>Math.sign(x)*abs(x)**p;
-  const nodes=[], grooves=[];
+  const nodes=[], grooves=[], areas=[];
+  let selected="";
   function area(x,y){
     if(x>145-.09*y) return "occipital";
     if(y<10+.25*x && x>-137) return "temporal";
@@ -6307,19 +6310,20 @@ function createBrain(node){
     // Trace sulci on the curved cortical mesh in longitudinal and angular
     // coordinates. Embed each sample in its local quad so turns carry it
     // with the hemisphere, including across the crown.
+    function embed(u,v){
+      const a=u*rows, b=(v+1)*n;
+      const i=Math.floor(a), j=Math.floor(b)%n, l=(j+1)%n;
+      return {a:n*i+j,b:n*i+l,t:a-i,q:b-Math.floor(b)};
+    }
     function trace(count,path,major=false){
       const samples=[];
-      for(let k=0;k<=count;k++){
-        const [u,v]=path(k/count), a=u*rows, b=(v+1)*n;
-        const i=Math.floor(a), j=Math.floor(b)%n, l=(j+1)%n;
-        const t=a-i, q=b-Math.floor(b);
-        samples.push({a:n*i+j,b:n*i+l,t,q});
-      }
+      for(let k=0;k<=count;k++) samples.push(embed(...path(k/count)));
       for(let i=1;i<samples.length;i++){
         grooves.push({m,start:samples[i-1],end:samples[i],major,t:1,z:0});
       }
     }
-    trace(low?12:20,t=>[.42+.1*t+.009*sin(13*t),-.055+.34*t],true);
+    const central=t=>[.42+.1*t+.009*sin(13*t),-.055+.34*t];
+    trace(low?12:20,central,true);
     trace(low?12:20,t=>[.26+.43*t,-.15+.125*t+.008*sin(8*t)],true);
     for(let i=0;i<11;i++){
       const u=.13+.072*i;
@@ -6329,10 +6333,41 @@ function createBrain(node){
     }
     for(let j=0;j<3;j++) trace(low?12:18,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
     for(let j=0;j<2;j++) trace(low?8:12,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
-    // Anchor each activity marker to an actual surface vertex. The language
-    // areas lie in the left hemisphere, as in the 2D figure.
-    for(const [region,x,y] of [...(side>0?[["broca",-78,14],["wernicke",80,2]]:[]),["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
-      ["visual",181,38],["auditory",6,-22]]){
+    // The functional areas of the 2D figure, as patches of small quads on the
+    // cortex. They have the fields of a mesh that the labels read.
+    function patch(part,color,cols,lines,at,strip=false){
+      const samples=[], faces=[];
+      for(let i=0;i<=lines;i++) for(let j=0;j<=cols;j++) samples.push(embed(...at(j/cols,i/lines)));
+      for(let i=0;i<lines;i++) for(let j=0;j<cols;j++){
+        const k=i*(cols+1)+j;
+        faces.push([k,k+1,k+cols+2,k+cols+1]);
+      }
+      areas.push({part,m,samples,faces,strip,hidden:false,col:R3D.rgb(color),sp:new Float32Array(samples.length*2),
+        drawItems:faces.map(f=>({f,visible:false})),t:2,z:0});
+    }
+    // An ellipse in the side view, put on the outer surface.
+    function ellipse(part,color,cx,cy,rx,ry,turn=0){
+      patch(part,color,low?12:20,2,(p,q)=>{
+        const ex=rx*q*cos(TAU*p), ey=ry*q*sin(TAU*p);
+        const x=cx+ex*cos(turn)-ey*sin(turn), y=cy+ex*sin(turn)+ey*cos(turn);
+        const s=Math.asin(power(x/221,1/.91)), r=power(cos(s),.82);
+        return [.5+s/PI,Math.asin(power(clamp((y-52)/(141*r),-1,1),1/.9))/TAU];
+      });
+    }
+    // The motor strip lies in front of the central sulcus and the sensory strip behind it.
+    for(const [part,color,from] of [["motorCortex","#d9473a",-.038],["sensoryCortex","#3f8fe0",.004]])
+      patch(part,color,1,low?10:16,(p,q)=>{const [u,v]=central(q); return [u+from+.034*p,v]},true);
+    ellipse("prefrontal","#8a5cc4",-146,63,50,46);
+    ellipse("auditoryCortex","#5f9e4b",8,-36,27,10,.2);
+    ellipse("visualCortex","#c2569a",178,38,20,42);
+    // The language areas lie in the left hemisphere, as in the 2D figure.
+    if(side>0){
+      ellipse("broca","#d08a26",-112,16,25,15,.35);
+      ellipse("wernicke","#1597a8",82,-13,28,14,.17);
+    }
+    // Anchor each activity marker to an actual surface vertex.
+    for(const [region,x,y] of [...(side>0?[["broca",-112,16],["wernicke",82,-13]]:[]),["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
+      ["visual",181,38],["auditory",8,-36]]){
       let best=Infinity,index=0;
       positions.forEach(([px,py,pz],i)=>{
         const d=(px-x)**2+(py-y)**2;
@@ -6353,6 +6388,8 @@ function createBrain(node){
   const stem=tube("brainstem",[[28,-40,0],[36,-84,0],[35,-119,0],[44,-167,0],[50,-207,0]],
     26,"#d1a477",4,t=>.63+.8*exp(-((t-.35)**2)/.022));
   nodes.push({m:stem,index:Math.floor(stem.n*.67),region:"brainstem"});
+  // The cord starts below the vertebral arteries, which run beside the medulla.
+  tube("spinalCord",[[50,-207,0],[52,-226,0],[53,-246,0]],16,"#bb8d62",2);
   const glow=document.createElement("canvas");
   glow.width=glow.height=128;
   const brush=glow.getContext("2d"), gradient=brush.createRadialGradient(64,64,0,64,64,64);
@@ -6375,6 +6412,22 @@ function createBrain(node){
   // Put each short segment just above its quad in the same depth sort as
   // the cortex, so the far hemisphere cannot draw over the near one.
   function lines(items){
+    for(const area of areas){
+      const {m,samples,sp}=area;
+      area.hidden=!area.strip && !cam.areas && area.part!==selected;
+      if(area.hidden) continue;
+      samples.forEach((s,k)=>{
+        sp[2*k]=interpolate(m.sp,s.a,s.b,s.t,s.q,0);
+        sp[2*k+1]=interpolate(m.sp,s.a,s.b,s.t,s.q,1);
+      });
+      area.z=-Infinity;
+      for(const it of area.drawItems){
+        it.visible=m.drawItems[samples[it.f[0]].a].visible;
+        // A quad can reach over the edge of a nearer face.
+        if(it.visible) for(const k of it.f) area.z=Math.max(area.z,m.drawItems[samples[k].a].z+11);
+      }
+      if(area.z>-Infinity) items.push(area);
+    }
     for(const segment of grooves){
       const f=segment.m.drawItems[segment.start.a];
       if(!f.visible) continue;
@@ -6382,7 +6435,42 @@ function createBrain(node){
       items.push(segment);
     }
   }
+  // One fill for the whole patch, so that no seams show between its quads.
+  function fillArea(surface,{part,col,sp,drawItems}){
+    surface.beginPath();
+    for(const {f,visible} of drawItems){
+      if(!visible) continue;
+      f.forEach((k,i)=>surface[i?"lineTo":"moveTo"](sp[2*k],sp[2*k+1]));
+      surface.closePath();
+    }
+    surface.fillStyle=part===selected?"#ebad35":R3D.rgbs(col,1,.68);
+    surface.fill();
+  }
+  function pick(x,y){
+    const top=scene.topFace(x,y);
+    if(top?.kind==="hemisphere") for(let i=areas.length-1;i>=0;i--){
+      const {m,sp,hidden,part,drawItems}=areas[i];
+      if(hidden || m!==top) continue;
+      for(const {f,visible} of drawItems){
+        if(!visible) continue;
+        let inside=false;
+        for(let a=0,b=3;a<4;b=a++){
+          const xa=sp[2*f[a]],ya=sp[2*f[a]+1],xb=sp[2*f[b]],yb=sp[2*f[b]+1];
+          if((ya>y)!==(yb>y) && x<(xb-xa)*(y-ya)/(yb-ya)+xa) inside=!inside;
+        }
+        if(inside) return part;
+      }
+    }
+    return base.pick(x,y);
+  }
+  function focusPart(id){selected=id;base.focusPart(id)}
+  // False for an area that is on the far side.
+  const inView=id=>{
+    const list=areas.filter(a=>a.part===id);
+    return !list.length || list.some(a=>a.drawItems.some(it=>it.visible));
+  };
   function line(surface,segment){
+    if(segment.t===2) return fillArea(surface,segment);
     const {m,start,end,major}=segment;
     const S=m.sp;
     surface.beginPath();
@@ -6421,7 +6509,7 @@ function createBrain(node){
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation="source-over";
   }
-  return {node,cam,meshes:scene.meshes,low,step,draw,focusPart:base.focusPart,pick:base.pick,
+  return {node,cam,meshes:[...scene.meshes,...areas],low,step,draw,focusPart,pick,inView,invalidate:base.invalidate,
     faceCount:base.faces()};
 }
 function spikeIndex(){
@@ -6611,10 +6699,10 @@ function anatomyView(svg,micro){
   hint.className="cap";
   hint.textContent="Drag or use arrow keys to rotate. Press Enter to inspect the centre or Tab to browse parts with the arrow keys. "+
     (micro?"The impulse follows the membrane trace in Signals. Travel time is illustrative.":
-    "Choose Below and Circle of Willis to see blood flow through a transparent overlay. Dark patches mark affected regions. Choose 2D for functional areas and the midline section.");
+    "Choose Below and Circle of Willis to see blood flow through a transparent overlay. Dark patches mark affected regions. Choose 2D for the midline section.");
   node.after(hint);
   const ids=micro?["dendrites","soma","axonHillock","axon","myelin","nodes","terminal"]:
-    ["frontal","parietal","temporal","occipital","cerebellum","brainstem"];
+    ["frontal","prefrontal","broca","motorCortex","sensoryCortex","parietal","temporal","auditoryCortex","wernicke","occipital","visualCortex","cerebellum","brainstem","spinalCord"];
   const keys=document.createElement("div");
   keys.className="part-keys";
   keys.setAttribute("role","group");
@@ -6636,6 +6724,8 @@ function anatomyView(svg,micro){
     if(!depth) return;
     cam.labels=!svg.classList.contains("hide-labels");
     cam.signals=!svg.classList.contains("hide-act");
+    const areas=!svg.classList.contains("hide-areas");
+    if(!micro && cam.areas!==areas){ cam.areas=areas; model.invalidate(); model.invalidateLabels(); }
     model.step(0,0,actT);
     model.draw();
   }
@@ -6645,6 +6735,8 @@ function anatomyView(svg,micro){
     model.focusPart(id);
     if(!micro && depth && id && !ids.includes(id) && svg.querySelector('[data-part="'+CSS.escape(id)+'"]')) show(false);
     if(depth && O.visible(node)) draw();
+    // An area on the far side: turn back to the left, where every area shows.
+    if(!micro && depth && id && !cam.spin && !model.inView(id)){ Object.assign(cam,{yaw:home.yaw,pitch:home.pitch}); draw(); }
   });
   // The shared keyboard handler rebuilds the tab order for every diagram
   // whenever an organ figure changes. Park the inactive diagram's tab stop.
@@ -6680,7 +6772,7 @@ function anatomyView(svg,micro){
     hint.style.display=cameras.style.display=keys.style.display=spin.style.display=on?"":"none";
     if(!micro){
       flat.style.display=on?"none":"";
-      for(const i of [1,2]) layers.querySelectorAll("button")[i].style.display=on?"none":"";
+      layers.querySelectorAll("button")[2].style.display=on?"none":"";   // the midline section's fluid
       $("#actLegend .only-mid-l").hidden=on||anat.view!=="mid";
     }
     if(on){ node.__fit(); draw(); }
@@ -6769,7 +6861,7 @@ function anatomyView(svg,micro){
       [["from the left",0,0],["from the right",180,0],["from the front",90,0],["from the back",-90,0],["from above",0,85],["from below",90,-85]]
   });
   const visible=()=>O.visible(depth?node:svg);
-  return {reset,visible,get depth(){return depth},tick(dt,real){
+  return {labels:model.labels,reset,visible,get depth(){return depth},tick(dt,real){
     if(!visible()) return;
     if(!depth){ if(!micro) animateAnatomy(dt); return; }
     if(cam.spin && !hovering && dt>0) cam.yaw+=16*real;
@@ -6942,7 +7034,7 @@ O.alter({
 renderSteps(); renderStroke(); procMessage();
 HH.settle(); EEG.prime(brainNow().key);
 stageKey = brainNow().key; renderStage();
-window.__brain = { HH, EEG, blood, race, brainNow, anat }; /* for debugging in the console */
+window.__brain = { HH, EEG, blood, race, brainNow, anat, brainView, neuronView }; /* for debugging in the console */
 /* the live recording as a table for the Export menu's CSV: rows oldest first, every k-th sample */
 function ringRows(R, N, cols, k = 1){
   const rows = [];

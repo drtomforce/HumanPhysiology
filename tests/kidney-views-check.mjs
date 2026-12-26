@@ -82,6 +82,14 @@ try{
       await check(svg,canvas);
       assert.equal(await tabStop.count(),1);
       const firstPart=await tabStop.getAttribute("data-part");
+      // What the 3D figure names, the 2D one names too.
+      const names2d=await page.evaluate(id=>[...document.querySelectorAll("#"+id+" .k-label, #"+id+" .k-band")].map(t=>t.textContent),svg);
+      const drawn3d=await page.evaluate(v=>{const o=__kidney[v],ids=o.parts();
+        return [...o.labels.filter(l=>ids.includes(l.id)),...(o.zones||[])].map(l=>l.text)},name+"View");
+      // The whole kidney is showing: its inner parts are named in section, from the same labels.
+      assert.deepEqual(drawn3d.filter(t=>!names2d.includes(t)),[]);
+      if(name==="nephron") assert.deepEqual(names2d.filter(t=>!drawn3d.includes(t)),[]);
+      else for(const t of ["Glomerulus","Renal sinus","Arcuate arteries"]) assert.ok(names2d.includes(t),t);
       await tabStop.press("ArrowRight");
       assert.notEqual(await page.evaluate(()=>document.activeElement.dataset.part),firstPart);
       await page.locator("#"+svg+" [data-part="+a+"]").first().dispatchEvent("click");

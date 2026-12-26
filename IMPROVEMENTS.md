@@ -310,9 +310,7 @@ On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), 
 Moved to [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md): its own branches, rules and queue for the scheduled runs.
 
 Open on the pages where the 2D and 3D figures differ (new models: rules in that file):
-- **Labels only in 2D**: the brain's motor and sensory strips, prefrontal, Broca's, Wernicke's, hearing, vision and spinal cord; the nephron's cortex and outer and inner medulla; the liver's stomach (optional: 3D varices have no oesophagus or stomach beside them).
-- **Labels only in 3D**, to add in 2D where there is room: the kidney's glomerulus, renal sinus and arcuate arteries; the nephron's Bowman's capsule, JG cells and peritubular capillaries; the lobule's Kupffer cell, stellate cell and bile canaliculus; the neuron's axon hillock and nodes of Ranvier.
-- **Lungs**: the 3D figure leaves out the main bronchi, bronchi, bronchioles, pleura and fissures until they are selected, to avoid crowding. Keep that, and say so in the help text.
+- **Liver**: the 3D figure has the stomach but not the oesophagus, which runs behind the left lobe. The varices are drawn in front of the lobe so that they can be seen.
 - **Spleen**: the lymph node and the lymphatic tree are only in 2D (choosing one leaves 3D and returns to it afterwards). Each would need a model of its own.
 - **Gut**: only the wall has a model. The gastric gland and the villus are 2D (choosing one leaves 3D, and the wall returns to it). The accessory pancreatic duct is on neither figure, and the gallbladder does not shrink as it empties.
 - **Eye**: only 3D shows the whole eye, the inferior and superior rectus muscles, and how high the visual pathway runs (Meyer's loop dips, the upper radiation arches). A picture from above can't.

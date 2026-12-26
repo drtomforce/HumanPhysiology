@@ -44,7 +44,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 30000, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
+  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 33500, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -93,6 +93,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
   if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");
+  if (["red-cell", "starch", "water", "water-little"].includes(spec.name)) await checkBends(page);
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
   // Holes, flashes, sudden turns and roll, frame by frame at the ride's own speed.
@@ -336,6 +337,21 @@ async function checkStarch(page) {
 }
 
 // The drop of water: what is left of the filtrate and how concentrated it is are the kidney page's own at every place of the nephron, and its times the body page's journey's.
+// What lies past a bend is hidden: a cell or molecule whose line of sight leaves the tube by more than its own size is not painted.
+async function checkBends(page){
+  const seen = await page.evaluate(() => {
+    const out = { hidden: 0, painted: 0, shown: 0 }, at = ride.t; let now = [];
+    const scenes = trip.scenes || [trip], own = scenes.map(s => s.sprites);
+    scenes.forEach((s, i) => { if (own[i]) s.sprites = t => now = own[i].call(s, t).map(x => ({ ...x, paint(ctx, q){ if (ctx.canvas === inside.node) this.done = true; x.paint(ctx, q); } })); });
+    for (let i = 0; i <= 150; i++){
+      const t = trip.start + (trip.end - trip.start) * Math.min(.9999, i / 150), scene = scenes[trip.sceneAt ? trip.sceneAt(t) : 0], room = scene.rooms[0]; /* tubes only: the stomach's holds is no distance, and what stands in a room covers things in order of depth */ if (scene.rooms.length > 1 || !scene.sprites || room.id === "stomach" || room.meshes.some(m => m.occludes)) continue;
+      now = []; Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); const { p: eye } = inside.eye;
+      for (const s of now){ let out1 = 0; for (let k = 1; k < 40; k++) out1 = Math.max(out1, -room.holds(eye.map((v, j) => v + (s.p[j] - v) * k / 40))); if (out1 > s.size * 1.5 + .03){ out.hidden++; if (s.done && !s.through) out.painted++; } else if (s.done) out.shown++; }
+    }
+    scenes.forEach((s, i) => { if (own[i]) s.sprites = own[i]; }); ride.t = at; ride.draw(); return out;
+  });
+  assert(seen.hidden > 20 && seen.shown > 100, "No bends to check " + JSON.stringify(seen)); assert(seen.painted === 0, "Seen through the wall of a bend: " + JSON.stringify(seen));
+}
 async function checkWater(page, open, little) {
   const kidney = await open({ viewport: { width: 1000, height: 800 } }, "/../../../../organs/kidneys.html"), places = [["pct", .25], ["pct", .9], ["tdl", .4], ["atl", .1], ["atl", .9], ["tal", .2], ["tal", 1], ["dct", .5], ["cd", .1], ["cd", .5], ["cd", 1]];
   // the page keeps its nephron to itself, so that part is taken from its text

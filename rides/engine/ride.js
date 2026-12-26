@@ -121,7 +121,7 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
       let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const k = (m.sign ? -m.sign[it.i] : 1) / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
       nx *= k; ny *= k; nz *= k;                       /* right, up, forward is a left-handed set, hence the minus */
       const x = (C[a] + C[b] + C[c] + C[d]) / 4, y = (C[a + 1] + C[b + 1] + C[c + 1] + C[d + 1]) / 4, z = (C[a + 2] + C[b + 2] + C[c + 2] + C[d + 2]) / 4;
-      it.d = Math.sqrt(x * x + y * y + z * z);
+      it.d = Math.sqrt(x * x + y * y + z * z); it.nx = nx; it.ny = ny; it.nz = nz; it.w = nx * x + ny * y + nz * z; it.z = Math.max(C[a + 2], C[b + 2], C[c + 2], C[d + 2]); it.X = null;
       const facing = -(nx * x + ny * y + nz * z);
       if (m.sided === false && facing < 0){ nx = -nx; ny = -ny; nz = -nz; }
       for (const q of f){ N[q * 3] += nx; N[q * 3 + 1] += ny; N[q * 3 + 2] += nz; }
@@ -143,12 +143,12 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     if (poly.length < 3 || offscreen(poly)) return;
     drawn++;
     const a = V[f[0]], b = V[f[1]], c = V[f[2]], d = V[f[3]], mid = (a + b + c + d) / 4 * g, du = (b + c - a - d) / 2, dv = (c + d - a - b) / 2, span = Math.abs(du) + Math.abs(dv);
-    let fill = null, light = mid;
+    const X = it.X = poly.map(sx), Y = it.Y = poly.map(sy); let fill = null, light = mid;
     /* of a face that reaches behind the eye, the far part is what shows */
     if (cut){ let n = 0; light = 0; for (const k of f) if (C[k * 3 + 2] >= NEAR){ light += V[k] * g; n++; } light = n ? light / n : mid; }
     if (!cut && span > .05){
       /* one gradient that fits the light at the four corners */
-      const X = poly.map(sx), Y = poly.map(sy), ux = (X[1] + X[2] - X[0] - X[3]) / 2, uy = (Y[1] + Y[2] - Y[0] - Y[3]) / 2, vx = (X[2] + X[3] - X[0] - X[1]) / 2, vy = (Y[2] + Y[3] - Y[0] - Y[1]) / 2;
+      const ux = (X[1] + X[2] - X[0] - X[3]) / 2, uy = (Y[1] + Y[2] - Y[0] - Y[3]) / 2, vx = (X[2] + X[3] - X[0] - X[1]) / 2, vy = (Y[2] + Y[3] - Y[0] - Y[1]) / 2;
       const gx = du * vy - dv * uy, gy = dv * ux - du * vx, k = .5 * span * (ux * vy - uy * vx) / (gx * gx + gy * gy || 1), dx = gx * k, dy = gy * k;
       if (dx * dx + dy * dy > 1 && dx * dx + dy * dy < 1e7){
         const x = (X[0] + X[1] + X[2] + X[3]) / 4, y = (Y[0] + Y[1] + Y[2] + Y[3]) / 4;
@@ -156,7 +156,50 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
         fill.addColorStop(0, mixed(base, mid - span * .5 * g)); fill.addColorStop(1, mixed(base, mid + span * .5 * g));
       }
     }
-    outline(ctx, poly); ctx.fillStyle = ctx.strokeStyle = fill || mixed(base, light); ctx.lineWidth = 1; ctx.fill(); ctx.stroke();
+    fillFace(ctx, it, fill || mixed(base, light));
+  }
+  function fillFace(ctx, { X, Y }, fill){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); for (let i = 1; i < X.length; i++) ctx.lineTo(X[i], Y[i]); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = fill; ctx.lineWidth = 1; ctx.fill(); ctx.stroke(); }
+
+  /* Something small is painted after the walls, so what the ones in front of it hide, as the near side of a bend does, is cut out of it first.
+     A wall is in front if the thing lies behind its plane, or if a part does and the wall is nearer. The traveller is never hidden: it is what we follow */
+  const layer = document.createElement("canvas").getContext("2d");
+  /* of each painted wall: its box on the picture, its plane and how far it reaches */
+  function screens(items){
+    const list = [], B = new Float32Array(items.length * 9); let i = 0;
+    for (const it of items){
+      const { X, Y } = it; if (!X || it.m.behind) continue; let l = X[0], r = l, t = Y[0], b = t;
+      for (let k = 1; k < X.length; k++){ const x = X[k], y = Y[k]; if (x < l) l = x; else if (x > r) r = x; if (y < t) t = y; else if (y > b) b = y; }
+      B[i++] = l; B[i++] = r; B[i++] = t; B[i++] = b; B[i++] = it.nx; B[i++] = it.ny; B[i++] = it.nz; B[i++] = it.w; B[i++] = it.z; list.push(it);
+    }
+    return { list, B };
+  }
+  /* how a wall lies over a disc: 0 beside it, 1 over a part, 2 over its middle */
+  function over({ X, Y }, x, y, R){
+    let on = false, near = false;
+    for (let i = 0, j = X.length - 1; i < X.length; j = i++){
+      const ax = X[j] - x, ay = Y[j] - y, dx = X[i] - X[j], dy = Y[i] - Y[j]; if (ay > 0 !== ay + dy > 0 && ax - ay * dx / dy > 0) on = !on;
+      const t = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))), px = ax + dx * t, py = ay + dy * t; if (px * px + py * py < R * R) near = true;
+    }
+    return on ? 2 : near ? 1 : 0;
+  }
+  function behind(ctx, { list, B }, { at, sprite }){
+    const q = toEye(sprite.p), r = sprite.size, { x, y } = at, R = at.r * (sprite.reach || 1.5), cut = []; let middle = false;
+    if (q[2] < r * 3) return sprite.paint(ctx, at); /* at the lens, so not past a bend */
+    for (let i = 0, e = 0; i < list.length; i++, e += 9){
+      if (B[e] > x + R || B[e + 1] < x - R || B[e + 2] > y + R || B[e + 3] < y - R) continue;
+      if (B[e + 4] * q[0] + B[e + 5] * q[1] + B[e + 6] * q[2] - B[e + 7] >= (B[e + 8] < q[2] ? r : -r * .5)) continue;
+      const o = over(list[i], x, y, R); if (o){ cut.push(list[i]); if (o > 1) middle = true; }
+    }
+    if (!cut.length) return sprite.paint(ctx, at);
+    /* too small for a part of it to be seen */
+    if (R < 5){ if (!middle) sprite.paint(ctx, at); return; }
+    if (middle){ let all = true; for (let i = 0; all && i < 8; i++){ const px = x + Math.cos(i * Math.PI / 4) * R, py = y + Math.sin(i * Math.PI / 4) * R; all = cut.some(it => over(it, px, py, 0) > 1); } if (all) return; }
+    const l = Math.max(view[0], x - R), m = Math.min(view[1], x + R), n = Math.max(view[2], y - R), o = Math.min(view[3], y + R);
+    const k = cv.node.width / cv.w, w = Math.ceil((m - l) * k), h = Math.ceil((o - n) * k), c = layer.canvas; if (w < 1 || h < 1) return;
+    if (c.width < w || c.height < h){ c.width = Math.max(c.width, w); c.height = Math.max(c.height, h); }
+    layer.setTransform(1, 0, 0, 1, 0, 0); layer.clearRect(0, 0, w + 1, h + 1); layer.setTransform(k, 0, 0, k, -l * k, -n * k);
+    sprite.paint(layer, at); layer.globalCompositeOperation = "destination-out"; for (const it of cut) fillFace(layer, it, "#000"); layer.globalCompositeOperation = "source-over";
+    ctx.drawImage(c, 0, 0, w, h, l, n, w / k, h / k);
   }
   /* behind the walls lies the same tissue in shadow, so a hairline between two walls never shows as a hole */
   const backdrop = id => out.holes || mixed(trip.rooms.find(r => r.id === id).colour(col), .4);
@@ -221,13 +264,14 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     const room = trip.rooms.find(r => r.id === id), base = room.colour(col), walls = [], front = [];
     for (const m of room.meshes) for (const it of prepare(m)) (m.occludes && m.occludes[it.i] ? front : walls).push(it);
     walls.sort((a, b) => !!b.m.behind - !!a.m.behind || far(a, b)); for (const it of walls) paintFace(ctx, it, it.m.colour ? it.m.colour(col, it.i) : base);
+    let solid = null;
     /* what a bulging wall can hide: openings, strands and the traveller */
     for (const portal of trip.portals) if (portal !== from && portal.rooms.includes(id)) front.push({ d: Math.hypot(...v3.sub(portal.ring.c, eye.p)), portal });
     for (const o of room.objects || []) for (const s of o.strands(t)) front.push({ d: Math.hypot(...v3.sub(v3.mul(v3.add(s.a, s.b), .5), eye.p)), strand: s });
     for (const x of sprites) if (x.room === id){ const q = seen(x); if (q) front.push(q); }
     if (traveller.room === id) front.push({ d: Math.hypot(...v3.sub(traveller.p, eye.p)), traveller: true });
     front.sort(far);
-    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) it.sprite.paint(ctx, it.at); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, it.m.colour ? it.m.colour(col, it.i) : base);
+    for (const it of front) if (it.portal) drawPortal(ctx, it.portal, id, t, depth); else if (it.strand) drawStrand(ctx, it.strand); else if (it.sprite) it.sprite.through ? it.sprite.paint(ctx, it.at) : behind(ctx, solid ||= screens(walls), it); else if (it.traveller) drawTraveller(ctx, t); else paintFace(ctx, it, it.m.colour ? it.m.colour(col, it.i) : base);
   }
   function drawStrand(ctx, s){
     const poly = clipNear([toEye(s.a), toEye(s.b)]); if (poly.length < 2) return;
@@ -237,7 +281,8 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     for (const [k, x] of s.w > .02 && !s.plain ? [[1, .62], [.72, 1], [.3, 1.2]] : [[1, 1]]){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); ctx.lineTo(X[1], Y[1]); ctx.strokeStyle = mixed(s.valve ? col.valve : s.colour || col.strand, v * x); ctx.lineWidth = Math.max(.7, w * k); ctx.stroke(); }
   }
   const traveller = { p: [0, 0, 0], room: null };
-  /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r, d }) }, d being how far away it is */
+  /* anything small that travels along: { p, room, size, paint(ctx, { x, y, r, d }) }, d being how far away it is.
+     reach: how far it paints, in sizes, if over 1.5. through: walls do not hide it */
   let sprites = [];
   /* where one is on the picture, or nothing if it's out of sight */
   function seen(s){

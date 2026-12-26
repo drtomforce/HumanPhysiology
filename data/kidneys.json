@@ -126,6 +126,26 @@
      "hs": "Dots enter at a rate set by the GFR and vanish as water is reabsorbed: about two thirds in the proximal tubule. Colour shows osmolality: the loop concentrates and then dilutes the fluid, and ADH decides how concentrated it ends up in the collecting duct.",
      "college": "Dot density is proportional to tubular flow: 100% at Bowman’s capsule, ~35% after the proximal tubule, ~20% after the descending limb, then flat (the ascending limb and distal tubule are water-tight) until ADH-dependent reabsorption in the collecting duct leaves ~1%. The medulla is shaded by interstitial osmolality.",
      "phd": "Tubular fluid becomes hypo-osmotic (~100 mOsm/kg) in the thick ascending limb regardless of ADH: the ‘diluting segment’. Free-water clearance is then set by collecting-duct water permeability (AQP2) and the interstitial gradient, which the model computes from the multiplier’s steady state plus urea recycling."
+    },
+    "filtered": {
+     "name": "Filtered",
+     "ms": "Pressure pushes water and small molecules through the filter. Blood cells and big proteins stay behind.",
+     "hs": "About a fifth of the plasma flowing through is filtered into Bowman’s capsule. The filtrate is like plasma without the proteins.",
+     "college": "Filtration follows Starling forces: glomerular capillary pressure, minus Bowman’s space pressure and plasma oncotic pressure, which rises along the capillary. The filtration fraction is about 20%.",
+     "phd": "Single-nephron GFR is about 60–80 nL/min; with nephron loss, the remaining nephrons hyperfilter, a compensation that over years damages the glomeruli (the Brenner hypothesis)."
+    },
+    "collectingWater": {
+     "name": "Collecting duct: ADH decides",
+     "ms": "The last tube decides how much water to keep. Tonight ADH might say save it; after a big drink it says let it go.",
+     "hs": "ADH opens water channels in the collecting duct. With lots of ADH, water is drawn out into the salty inner kidney and urine becomes dark and concentrated. With little ADH, the water stays in and urine is pale.",
+     "college": "ADH acts through V2 receptors and cAMP to insert aquaporin-2 into principal cells. Urine osmolality can range from about 50 to 1200 mOsm/kg, so a typical day’s ~600 mOsm of solute can leave in as little as 0.5 L or as much as 12 L of urine.",
+     "phd": "AQP2 is shuttled by PKA phosphorylation at Ser256; over days, ADH also raises AQP2 gene expression. Lithium reduces AQP2 and is a common cause of acquired nephrogenic diabetes insipidus."
+    },
+    "peritubular": {
+     "name": "Back into the blood",
+     "hs": "Peritubular capillaries surround the tubules and collect everything they take back.",
+     "college": "Peritubular capillaries carry blood from the efferent arteriole; their low hydrostatic and high oncotic pressure favour uptake of reabsorbed fluid.",
+     "phd": "The efferent circulation makes the kidney’s peritubular capillaries a second capillary bed in series, a portal-like arrangement, like the hypothalamo-pituitary and gut–liver circulations."
     }
    },
    "filtration": {

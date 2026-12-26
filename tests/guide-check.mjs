@@ -5,14 +5,15 @@
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, the
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
-       brain, "Losing blood" on the shock page, "Going for a run" on the exercise page) can be followed to the end by doing what each step asks, every step's target
+       brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
+       high blood pressure page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood" and "Going for a run" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run" and "The silent pressure" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -171,6 +172,18 @@ const DO = {
     8: p => p.click("[data-gx-next]"),
     9: p => p.click("[data-gx-next]"),
     10: p => p.click("[data-gx-next]")
+  },
+  "silent-pressure": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#htnFig [data-part="heart"]').first().click({ force: true }); },
+    3: p => slide(p, "#sl-sbp", 160),
+    4: p => p.click("[data-gx-next]"),
+    5: p => p.click("[data-gx-next]"),
+    6: async p => { await p.locator("#q-htn-late .q-choices button").first().click(); await wait(200); await p.click("#q-htn-late .q-run"); },
+    7: p => p.click("[data-gx-next]"),
+    8: p => slide(p, "#sl-start", 50),
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -273,7 +286,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood and Going for a run: the words match the model");
+console.log("Losing blood, Going for a run and The silent pressure: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -300,6 +313,12 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const r = await walk("going-for-a-run", ["hrPk", "lacPk", "pctPk", "tcPk", "glyM", "coPk"]);
   ok(r.end && r[3].lacPk < 3 && r[5].lacPk > 8 && r[5].pctPk >= 99, `${level}: 12 km/h takes the runner to the maximum, with lactate climbing`);
   ok(r.end && r[7].lacPk === r[3].lacPk && r[8].tcPk > 39 && r[9].glyM < 10, `${level}: the run is back to normal before the heat, then heat and an empty fuel store`);
+  const h = await walk("silent-pressure", ["sbp70", "lvmi70", "st85", "mi85", "hf85", "gfr85", "lvmi85", "drugs70"]);
+  /* the healthy man's figures are written out in the text: 11, 12 and 17%, and an eGFR of 59 */
+  ok(h.end && h[1].st85 === 11 && h[1].hf85 === 12 && h[1].mi85 === 17 && h[1].gfr85 === 59, `${level}: the healthy man's figures quoted in the text are the page's own`);
+  ok(h.end && h[4].sbp70 > 170 && h[4].lvmi70 > 115 && h[5].st85 > 2 * h[1].st85, `${level}: untreated, the heart's wall thickens and the stroke risk more than doubles`);
+  ok(h.end && h[7].st85 < h[5].st85 && h[7].lvmi85 < 115 && h[7].gfr85 < h[1].gfr85 - 10, `${level}: treated from 70, the stroke risk falls but the kidneys don't recover`);
+  ok(h.end && h[9].st85 <= h[1].st85 + 2 && h[9].hf85 <= h[1].hf85 + 2 && h[9].gfr85 > h[7].gfr85 && h[9].text.includes(h[9].st85 + " %"), `${level}: treated from 50, the risks come close to the healthy man's, and the text shows them`);
   await ctx.close();
 }));
 

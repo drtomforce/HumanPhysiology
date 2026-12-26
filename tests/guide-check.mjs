@@ -5,13 +5,15 @@
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, the
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
-       brain) can be followed to the end by doing what each step asks, every step's target
+       brain, "Losing blood" on the shock page, "Going for a run" on the exercise page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
+     - "Losing blood" and "Going for a run" at all four reading levels: each step finds the state its words
+       describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -145,6 +147,30 @@ const DO = {
     11: p => slide(p, "#apKo", 3),
     12: p => p.click("[data-gx-next]"),
     13: p => p.click("[data-gx-next]")
+  },
+  "losing-blood": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#shockFig [data-part="veins"]').first().click({ force: true }); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => slide(p, "#sl-reflex", 0),
+    5: p => p.click("[data-gx-next]"),
+    6: async p => { await p.locator("#q-shock-slow-bleed .q-choices button").first().click(); await wait(200); await p.click("#q-shock-slow-bleed .q-run"); },
+    7: p => p.click("[data-gx-next]"),
+    8: p => slide(p, "#sl-stop", 60),
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click("[data-gx-next]")
+  },
+  "going-for-a-run": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#mapFig [data-part="kidneys"]').first().click({ force: true }); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => slide(p, "#sl-pace", 12),
+    5: p => p.click("[data-gx-next]"),
+    6: p => p.click('[data-alt-x="pace"]'),
+    7: async p => { await p.locator("#q-exercise-heat .q-choices button").first().click(); await wait(200); await p.click("#q-exercise-heat .q-run"); },
+    8: p => p.click("[data-gx-next]"),
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -246,6 +272,36 @@ console.log("When things go wrong: a tour across pages");
   ok(await at("pancreas.html", 4, "t1dka"), "Continue the tour opens the page the step is on");
   await ctx.close();
 }
+
+console.log("Losing blood and Going for a run: the words match the model");
+await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
+  const page = await ctx.newPage();
+  const num = k => page.evaluate(k => parseFloat([...document.querySelector(`[data-ro="${k}"]`).childNodes].find(c => c.nodeType === 3).textContent.trim().replace("−", "-")), k);
+  const read = async (...ks) => Object.fromEntries(await Promise.all(ks.map(async k => [k, await num(k)])));
+  /* walks a tour with DO, keeping what the page read at each step and the card's text */
+  const walk = async (id, keys) => {
+    const p = PATHS.paths.find(x => x.id === id), seen = {};
+    await page.goto(site + `${FILE[p.page]}?level=${level}&guide=${id}&step=0`);
+    for (let i = 1; i <= p.steps.length; i++){
+      if (!await until(page, async () => await stepOf(page) === i, 10000)) return seen;
+      await wait(900);
+      seen[i] = await read(...keys); seen[i].text = await page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
+      await DO[id][i](page, false);
+    }
+    seen.end = await until(page, () => visible(page, ".gx-coach.gx-end"));
+    return seen;
+  };
+  const b = await walk("losing-blood", ["map30", "hr30", "lac6", "lost6"]);
+  ok(b.end && b[5].map30 < b[3].map30 - 10 && b[5].hr30 < 75 && b[3].hr30 > 100, `${level}: without the reflex the same bleed drops the pressure further, at a normal pulse`);
+  ok(b.end && b[7].lac6 > 3 && b[9].lac6 < 2 && b[9].lost6 < b[7].lost6, `${level}: stopping the bleeding within the hour keeps lactate low`);
+  ok(b.end && b[9].text.includes(String(b[9].lost6)), `${level}: the text shows the page's own blood loss (${b[9] && b[9].lost6} L)`);
+  const r = await walk("going-for-a-run", ["hrPk", "lacPk", "pctPk", "tcPk", "glyM", "coPk"]);
+  ok(r.end && r[3].lacPk < 3 && r[5].lacPk > 8 && r[5].pctPk >= 99, `${level}: 12 km/h takes the runner to the maximum, with lactate climbing`);
+  ok(r.end && r[7].lacPk === r[3].lacPk && r[8].tcPk > 39 && r[9].glyM < 10, `${level}: the run is back to normal before the heat, then heat and an empty fuel store`);
+  await ctx.close();
+}));
 
 console.log("phone: folding the guide away");
 {

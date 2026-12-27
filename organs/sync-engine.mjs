@@ -10,7 +10,8 @@
      UNITS JS                 → every organ page and ../index.html (SI or US units on screen), in a
                                 <script> of its own in the head, before the page's first <style>
    so all pages run the same engine, the same Export menu, the same report form and the same guide.
-   It also writes organs/guide-paths.json, with a map of every page id to its file (pages), into
+   It also writes organs/guide-paths.json, with a map of every page id to its file (pages)
+   and of every page to its questions (questions, from the hub), into
    <script type="application/json" id="guide-paths"> on every organ page and ../index.html.
    ("Every organ page" includes the explore/*.html pages built on the engine.)
      node organs/sync-engine.mjs           update the pages
@@ -78,7 +79,11 @@ function insert(out, k){
 /* the guide's paths, and where each page is, as one JSON block on every page that runs the guide */
 const PAGES = Object.fromEntries([["organs", dir], ["explore", join(dir, "..", "explore")]].flatMap(([d, p]) =>
   readdirSync(p).filter(f => f.endsWith(".html") && !f.startsWith("_") && f !== "questions.html").sort().map(f => [f.slice(0, -5), `${d}/${f}`])));
-const guideJSON = JSON.stringify({ ...JSON.parse(readFileSync(join(dir, "guide-paths.json"), "utf8")), pages: PAGES }).replace(/</g, "\\u003c");
+/* every page's name and question ids, for the Guide panel's count, from the hub (run explore/sync-questions.mjs first if
+   questions changed): { page: [name, id, id…] } */
+const HUBQ = JSON.parse(readFileSync(join(dir, "..", "explore", "questions.html"), "utf8").match(/<script type="application\/json" id="questions">([\s\S]*?)<\/script>/)[1]);
+const QUESTIONS = Object.fromEntries(HUBQ.map(p => [p.page, [p.name, ...p.questions.map(q => q.id)]]));
+const guideJSON = JSON.stringify({ ...JSON.parse(readFileSync(join(dir, "guide-paths.json"), "utf8")), pages: PAGES, questions: QUESTIONS }).replace(/</g, "\\u003c");
 const guideTag = `<script type="application/json" id="guide-paths">${guideJSON}</script>`;
 function guidePaths(out){
   const re = /^<script type="application\/json" id="guide-paths">.*<\/script>$/m;   /* its own line, not a mention in a comment */

@@ -241,6 +241,7 @@ function jsonItems(html, out, page){
     if (m[1] === "guide-paths" && page !== "body") continue;
     let data;
     try { data = JSON.parse(m[2]); } catch (e){ die(`JSON block #${m[1]} does not parse: ${e.message}`); }
+    if (m[1] === "guide-paths") delete data.questions;   /* names and ids copied from the pages, for the Guide panel's count */
     const walk = (v, path) => {
       if (UI_KEY.test(path.join("."))) return;
       if (typeof v === "string" || typeof v === "number"){

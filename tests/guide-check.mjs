@@ -16,6 +16,9 @@
        Continue the tour from another page, and each step finds its scenario on;
      - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose", "Thin air", "Days without food" and "A whole life" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
+     - the Guide panel counts the Predict questions done and offers one to go on with: on this page, then on another;
+       an answer's What next offers a question not done yet, and when all are done, the page's tour; a finished tour
+       offers a question on its page;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -344,6 +347,44 @@ for (const units of ["si", "us"]){
   await wait(1000);
   const fast = await ro("gFast"), t6 = await text();
   ok(fast.endsWith(unit) && t6.includes(fast) && !/[▲▼]/.test(t6), `${units}: the next step shows fasting glucose with the loop broken (${fast})`);
+  await ctx.close();
+}
+
+console.log("Questions in the guide, and what next");
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("hp.guide")) localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); });
+  const page = await ctx.newPage(), panelText = () => page.evaluate(() => document.querySelector(".gx-qs").textContent.replace(/\s+/g, " "));
+  const openPanel = async () => { await page.click(".gx-btn:not(.gx-tosimple)"); await until(page, () => visible(page, ".gx-qs")); };
+  const inView = id => until(page, () => page.evaluate(id => { const n = document.querySelector(`#q-${id} .q-choices`); if (!n) return false; const r = n.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight && r.bottom > 0; }, id));
+  const answer = async id => { await page.locator(`#q-${id} .q-choices button`).first().click(); await wait(150); await page.click(`#q-${id} .q-run`); await until(page, () => visible(page, `#q-${id} .q-res`)); };
+  const ids = JSON.parse((await readFile(join(root, "explore/altitude.html"), "utf8")).match(/id="organ-content">([\s\S]*?)<\/script>/)[1]).questions.map(q => q.id);
+  const total = JSON.parse((await readFile(join(root, "explore/questions.html"), "utf8")).match(/id="questions">([\s\S]*?)<\/script>/)[1]).reduce((n, p) => n + p.questions.length, 0);
+  await page.goto(site + "explore/altitude.html?level=hs&scenario=" + PATHS.paths.find(p => p.id === "thin-air").steps.find(s => s.scenario).scenario); await wait(1200);
+  await openPanel();
+  let t = await panelText();
+  ok(t.includes(`0 of ${total} done`) && t.includes(`0 of ${ids.length} on this page`), `the panel counts the questions (${t.slice(0, 60)}…)`);
+  await page.click(".gx-qs [data-gx-q]");
+  ok(!await visible(page, ".gx-panel") && await inView(ids[0]), "its question closes the panel and opens on the page, with a scenario on");
+  /* the last question first: its What next goes back to the ones not done */
+  await page.evaluate(id => { location.hash = "q-" + id; }, ids[ids.length - 1]); await inView(ids[ids.length - 1]);
+  await answer(ids[ids.length - 1]);
+  const next = id => page.evaluate(id => [...document.querySelectorAll(`#q-${id} .q-next a`)].map(a => a.getAttribute("href")), id);
+  ok((await next(ids[ids.length - 1]))[0] === "#q-" + ids[0], "after the last question, What next goes back to one not done yet");
+  for (const id of ids.slice(0, -1)){ await page.evaluate(id => { location.hash = "q-" + id; }, id); await inView(id); await answer(id); }
+  ok(/guide=thin-air/.test((await next(ids[0]))[0]), "with every question here done, What next offers the page's tour");
+  await openPanel(); t = await panelText();
+  ok(t.includes(`${ids.length} of ${total} done`) && /Next: /.test(t), `the panel then offers a question on another page (${t.match(/Next: [^›]*/)})`);
+  await Promise.all([page.waitForURL(/#q-/), page.click(".gx-qs [data-gx-q]")]); await page.waitForLoadState("load");
+  ok(!page.url().includes("altitude") && await inView(page.url().split("#q-")[1]), "and its link opens that question there");
+  await page.goto(site + "explore/altitude.html?level=hs"); await wait(1000);
+  await page.click(`#q-${ids[0]} .q-head`); await wait(200);
+  await page.click(`#q-${ids[0]} [data-q-tour]`);
+  ok(await until(page, async () => page.url().includes("altitude") && await stepOf(page) === 1, 10000), "the tour's chip starts it");
+  await page.goto(site + "explore/fasting.html?level=hs&guide=days-without-food&step=12"); await until(page, async () => await stepOf(page) === 13, 10000);
+  await page.click("[data-gx-next]"); await until(page, () => visible(page, ".gx-end"));
+  await page.click(".gx-end [data-gx-q]");
+  ok(!await visible(page, ".gx-end") && await inView("fasting-week"), "a finished tour offers a question on its page");
   await ctx.close();
 }
 

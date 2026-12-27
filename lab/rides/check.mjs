@@ -26,6 +26,9 @@ const RIDES = [
   { name: "plaque", folder: "heart", file: "plaque.html", texts: "plaque-texts.js", doors: 0,
     scripts: ["../engine/cells.js","plaque.js","plaque-page.js"],
     stops: ["lad","ldl","foam","plaque","cap","reserve","demand","outcome"].map(id=>[id]) },
+  { name: "amino", folder: "gut", file: "amino.html", texts: "amino-texts.js", doors: 0,
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "amino.js", "amino-page.js"],
+    stops: ["jejunum","villus","brush","uptake","villusCap","portal","sinusoid","liver","fate"].map(id=>[id]) },
   { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
     stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
@@ -60,6 +63,8 @@ async function checkRide(browser, base, dir, timed, spec) {
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else if (spec.name === "amino") {
+    assert((live + await site("organs/liver.html")).includes(JSON.parse(string)), "Missing amino acid excerpt: " + string);
   } else if (spec.name.startsWith("glucose")) {
     assert(live.includes(JSON.parse(string)), "Missing glucose excerpt: " + string);
   } else assert(live.includes(string), "Text not on the live page: " + string);
@@ -140,6 +145,17 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
+  if (spec.name === "amino") {
+    const seen = await page.evaluate(() => {
+      const sample = t => { ride.to(t); ride.draw(); return trip.phase(t); };
+      const path = trip.stops.map(s=>sample(s.still));
+      trip.choose(true);
+      const other = [sample(trip.end-.43),sample(trip.end),trip.urea,document.querySelector("#lobule a").hidden,sample(0)];
+      trip.choose(false);
+      return [path,other,sample(trip.end)];
+    });
+    assert.deepEqual(seen,[["Peptide","Peptide",...Array(6).fill("Amino acid"),"Protein"],["Nitrogen","Urea",true,false,"Peptide"],"Protein"]);
+  }
   if (spec.name === "lipids") {
     const seen = await page.evaluate(() => {
       const sample = t => { ride.to(t); ride.draw(); return trip.phase(t); };

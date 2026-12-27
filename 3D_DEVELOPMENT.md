@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — renal glucose reclamation (`drop:glucose`)
+### Active — amino acids after a meal
+
+1. Review `lab/rides/gut/amino.html#protein` and `#urea`. Follow the gold nitrogen through brush-border digestion, then compare the villus capillary with the lipid ride’s lacteal. Watch the lobule marker leave the sinusoid. Compare both endings, rewind and test the link to the urea ride on phones.
+   - Blocked: 631 faces, 4.3 / 31.5 ms per frame. Profile the villus capillary and portal scenes at 2.45–2.89 s and rerun the timed suite. Closing to the gut page logged ERR_EMPTY_RESPONSE from Google Fonts. The seven quick checks passed.
+   - Fact: Check intestinal uptake, portal delivery and hepatic protein synthesis or nitrogen disposal against the gut, liver and body journey. The ride follows one example. Small veins and reaction intermediates are skipped. Size, timing, carriers and the protein chain are schematic.
+
+### Paused — renal glucose reclamation (`drop:glucose`)
 
 1. Compare `lab/rides/kidneys/glucose.html` with `glucose-high.html`. Predict where the paths diverge. Scrub back from the renal vein through GLUT2 and SGLT2 to the proximal tubule. In the high-load case, follow one unreclaimed molecule to the ureter and check that some glucose still returns to blood.
    - Blocked: 512 faces on each route. Usual glucose took 5.1 / 30.8 ms per frame and high glucose 4.1 / 26.5 ms at 1× / 4×. Profile both routes and rerun the timed suite on the reference machine. Google Fonts returned ERR_EMPTY_RESPONSE on exit to the kidney page. All seven quick checks passed.
@@ -210,14 +216,13 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
-1. **Amino acids after a meal** · Gut villus → portal blood → liver lobule. Follow one amino acid into a protein, or follow its nitrogen into the existing urea ride. Distinguish the portal route from the lipid ride’s lacteal.
-2. **Sodium through a nephron** · Kidney filter → proximal tubule → loop → distal nephron. Compare reclamation with urinary loss using the kidney model’s loop diuretic setting. Track sodium separately from water.
-3. **Insulin after breakfast** · Pancreatic islet → liver → muscle fibre. Follow the signal to the cell surface, then switch to glucose entering muscle. Compare with the fasting state.
-4. **Adrenaline and the heartbeat** · Start in blood at the heart. Switch from receptor signalling to the existing pacemaker and conduction ride. Compare beat intervals before and during the signal.
-5. **Calcium in a twitch** · Muscle fibre → calcium release → sarcomere → calcium uptake. Synchronise binding, shortening and relaxation with the muscle model.
-6. **Cholesterol and the artery wall** · Liver → circulating LDL → coronary wall. Compare clearance with retention and link to year zero of the plaque ride. Keep particle travel and years of plaque growth on separate clocks.
-7. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
-8. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
+1. **Sodium through a nephron** · Kidney filter → proximal tubule → loop → distal nephron. Compare reclamation with urinary loss using the kidney model’s loop diuretic setting. Track sodium separately from water.
+2. **Insulin after breakfast** · Pancreatic islet → liver → muscle fibre. Follow the signal to the cell surface, then switch to glucose entering muscle. Compare with the fasting state.
+3. **Adrenaline and the heartbeat** · Start in blood at the heart. Switch from receptor signalling to the existing pacemaker and conduction ride. Compare beat intervals before and during the signal.
+4. **Calcium in a twitch** · Muscle fibre → calcium release → sarcomere → calcium uptake. Synchronise binding, shortening and relaxation with the muscle model.
+5. **Cholesterol and the artery wall** · Liver → circulating LDL → coronary wall. Compare clearance with retention and link to year zero of the plaque ride. Keep particle travel and years of plaque growth on separate clocks.
+6. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
+7. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

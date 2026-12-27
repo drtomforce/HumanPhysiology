@@ -36,7 +36,6 @@ const trip=(()=>{
         put(p,r,(ctx,q)=>{
           ctx.save();ctx.translate(q.x,q.y);ctx.scale(sx,sy);ctx.globalAlpha=alpha;
           Cells.paintCell(ctx,{x:0,y:0,r:q.r},Cells.ARTERIAL,.1,.79,mine);
-          if(mine){ctx.beginPath();ctx.arc(0,0,q.r*1.06,0,tau);ctx.strokeStyle="#ffe7ad";ctx.lineWidth=1.6;ctx.stroke();}
           ctx.restore();
         });
       }

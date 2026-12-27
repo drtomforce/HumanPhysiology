@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  {name:"drug",folder:"kidneys",file:"drug.html",texts:"drug-texts.js",doors:0,
+    scripts:["shape.js","../gut/shape.js","../gut/villi.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js","../engine/capillary.js","../engine/still-model.js","vessels.js","drug.js","drug-page.js"],
+    stops:["villi","absorb","portal","first","systemic","target","later","filtered","podocyte"].map(id=>[id])},
   { name: "cholesterol", folder: "liver", file: "cholesterol.html", doors: 0,
     scripts: ["../engine/still-model.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js"],
     stops: ["synthesis","package","exportFat","lipase","idl","fork","approach","capture","fate"].map(id=>[id]) },
@@ -80,7 +83,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
   } else if (spec.name === "cholesterol") {
     assert((live + await site("organs/blood.html") + await site("organs/heart.html")).includes(JSON.parse(string)), "Missing source: "+string);
-  } else if (spec.name === "adrenaline" || spec.name === "calcium") {
+  } else if (spec.name === "drug" || spec.name === "adrenaline" || spec.name === "calcium") {
     assert(live.includes(JSON.parse(string)), "Missing source excerpt: " + string);
   } else if (spec.name === "insulin") {
     assert(sources.includes(JSON.parse(string)), "Missing insulin excerpt: " + string);
@@ -137,6 +140,23 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if(spec.name==="drug"){
+    const pharmacology=await site("explore/pharmacology.html");
+    for(const text of ["const QH0 = 87","X0: 203, clr: .05","X0: 2, clr: 4.4"])assert(pharmacology.includes(text));
+    const compare=await open({viewport:{width:390,height:844}},"?fixed#digoxin/1.75");
+    for(const [p,dig] of [[page,false],[compare,true]]){
+      const samples=await p.evaluate(()=>{
+        const atStart=ride.t;
+        const markers=[1.75,3.1,3.4,trip.end,1.75].map(t=>{ride.to(t);return trip.phase(ride.t);});
+        return [trip.extracted,markers,atStart,trip.clock(trip.end)];
+      });
+      assert.equal(samples[0],dig?2:70);
+      assert.deepEqual(samples[1],dig?Array(5).fill("Digoxin"):["Propranolol","Propranolol","Metabolite","Metabolite","Propranolol"]);
+      if(dig)assert.equal(samples[2],1.75);
+      assert.equal(samples[3],dig?1208+3600+6+30+8+43210+144000+15:1208+2700+6+30+8+11700+28806+22);
+    }
+    await compare.close();
+  }
   if (spec.name === "cholesterol"){
     const seen=await page.evaluate(()=>{
       const sample=trip.stops.map(s=>trip.phase(s.still));

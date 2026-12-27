@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — cholesterol and the artery wall
+### Active — an oral drug
+
+1. Review `lab/rides/kidneys/drug.html` with propranolol and `#digoxin`. Switch at the first pass, the later liver visit and the glomerular filter. Scrub backwards to check the gold metabolite becomes blue propranolol again. Follow unchanged violet digoxin on the same timeline of stops. Compare both clocks on phones.
+   - Blocked: 545 faces, 3.8 / 37.5 ms per frame. Profile the opening villi at 0–0.04 s and rerun the timed suite. Closing to the kidney page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
+   - Fact: Check the portal extraction fractions against baseline hepatic clearance divided by liver flow in `explore/pharmacology.html`. The ring follows one molecule that survives its first pass. Marker shapes, particle counts and the location of the conversion are schematic. The body journey’s long digoxin elimination interval is shown before the filtration close-up. Dotted routes omit circulation and repeated organ visits. Tubular secretion is described separately.
+
+### Paused — cholesterol and the artery wall
 
 1. Review `lab/rides/liver/cholesterol.html`. Follow gold through VLDL, IDL and LDL. Predict the destination at stop six. Compare hepatic receptor uptake with coronary retention, then choose Year 0 → 30 from the macrophage to start the existing plaque ride. Try both routes backwards and in reduced motion.
    - Blocked: 134 faces, 1.7 / 10.8 ms per frame, within budget. Closing to the liver page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
@@ -246,8 +252,7 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
-1. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
-2. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
+1. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

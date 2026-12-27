@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  { name: "co2", folder: "heart", file: "co2.html", texts: ["co2-texts.js", "right-heart-texts.js"],
+    scripts: ["right-heart.js", "right-heart-way.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "co2.js", "co2-page.js"], doors: 10,
+    stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["toLungs"],["haldane"],["intoAlveolus"],["bronchiOut"]] },
   { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
   { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
@@ -90,6 +93,14 @@ async function checkRide(browser, base, dir, timed, spec) {
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
   if (spec.name === "red-cell") await checkCell(page);
+  if (spec.name === "co2") {
+    const seen = await page.evaluate(() => {
+      const sac = trip.scenes.at(-1), release = trip.stops.find(s => s.id === "haldane");
+      return [[release.t, release.still, trip.end, 0].map(t => { ride.to(t); return trip.gauge(ride.t).text; }),
+        [0, sac.end].map(t => sac.roomAt(sac.position(t)))];
+    });
+    assert.deepEqual(seen, [["HCO₃⁻", "CO₂", "CO₂", "HCO₃⁻"], ["sac", "duct"]]);
+  }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
   if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");

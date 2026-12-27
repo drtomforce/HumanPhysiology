@@ -173,11 +173,22 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-The throat's swallow and the muscles are in the lab, ready for owner review (see Status). The rides through the heart, the gut and the kidney are live. None is queued. Each item starts with a current copy (see The rides). The full view (`engine/ride-full.js`: the picture fills the window, and the words and controls lie over it, see-through) is the layout of every ride, and every later ride has it from the start.
+Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Next
+### Active — CO₂ from muscle to breath (`breath:co2Out`)
 
-1. **A new organ, when the owner names one here.** Without a 3D model: blood, bones, glands, reproductive, skin.
+1. Verify the prototype in `lab/rides/heart/co2.html` through the right heart, pulmonary capillary, red cell, air sac and alveolar duct. Check HCO₃⁻ → CO₂ and the reverse when scrubbing. The gold atom tracks carbon. The clock, molecule size and compressed distances are illustrative.
+   - Blocked: CO₂ alone measured 5.3 / 16.1 ms per frame (523 faces), over both budgets. Recheck on the reference machine. CO₂ and oxygen browser tests reported ERR_EMPTY_RESPONSE on exit (Google Fonts on the heart page). Quick checks found stale `data/blood.json` and `text/blood.txt` on unmodified main at 481af58. Rerun the full timed suite and quick checks before merging.
+2. Add the thigh muscle and tissue capillary. Show bicarbonate formation and exchange with plasma. Route blood through the inferior vena cava before the right atrium. The prototype starts in the superior vena cava and must not be joined to the thigh there.
+3. Extend the outward path from the alveolar duct through the airways using the lung and throat models. Check that the wait for expiration and changes of scale are clear. Compare with oxygen before owner review.
+
+### Next — follow a molecule
+
+1. **Urea** (`drop:urea`). Start with the liver lobule, follow nitrogen into urea, then reuse the water ride's filter, nephron and ureter. Trace one return from the collecting duct to a thin limb before excretion. Compare hydration states.
+2. **Dietary lipids** (`bite:fat`). Reuse the starch ride through the villus. Show bile, lipase, micelles and chylomicron assembly. Enter the lacteal, follow the thoracic duct to venous blood and offer muscle use or storage. Compare the route with glucose.
+3. **Later candidates** (await owner choice). Glucose reclamation, amino acids, sodium, insulin, adrenaline, calcium, cholesterol, a drug and an ageing red cell. Consider a prediction at each branch and paired rides where the routes diverge.
+
+Organs without a 3D model: blood, bones, glands, reproductive, skin.
 
 ## Blueprint for the other organs
 

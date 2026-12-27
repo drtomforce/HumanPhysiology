@@ -1798,6 +1798,7 @@
       "title": "Days without food",
       "blurb": "Take the meals away for a day, three days, then a week, watch the body change from stored sugar to ketones, then see how much a little sugar changes.",
       "minutes": 7,
+      "next": "whole-life",
       "steps": [
         {
           "target": ".gx-otp",
@@ -2008,6 +2009,243 @@
             "hs": "That's the tour: glycogen for a day, new glucose next, ketones over the week. Here are four people over three days without food. Whose glucose falls first, and what is different about them?",
             "college": "End of the tour. Four people, 72 hours: see whose glucose falls first, and weigh the brain's demand against the size of the liver's store.",
             "phd": "End of the tour. Four parameter sets on one model: compare the child and the late pregnancy, and find which term, demand or reserve, sets each one's fasting tolerance."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "whole-life",
+      "page": "lifespan",
+      "title": "A whole life",
+      "blurb": "Take a baby through its first breath, a girl through an early puberty and two men into old age, and see what a habit changes.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "Your body is never finished. It switches on at birth, grows for years, then slowly gives back some of what it built. This tour goes through one whole life in a few minutes.",
+            "hs": "A body changes from its first breath to its last years. This tour follows a whole life in three parts: the switch at birth, growing up, and the slow loss of reserve in later life, which habits can speed up or slow down.",
+            "college": "Three stages of a life in one model: the circulation's transition at birth, growth up to epiphyseal fusion, and the decline of physiological reserve with age.",
+            "phd": "The transitional circulation, an infancy–childhood–puberty growth model, and age functions for five reserves, taken in turn."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#birthFig",
+          "scroll": "#birthFig",
+          "text": {
+            "ms": "Here is a baby just before birth. Its oxygen comes from the placenta, so its lungs are full of fluid and get very little blood. Tap the lungs.",
+            "hs": "A baby just before birth. The placenta supplies the oxygen, and the lungs are full of fluid. Most of the blood goes round them, by two shortcuts: the foramen ovale and the ductus arteriosus. Tap the lungs.",
+            "college": "The circulation just before birth. The placenta exchanges the gases, and the foramen ovale and ductus arteriosus let most of the blood bypass the fluid-filled lungs. Tap the lungs.",
+            "phd": "Fetal circulation near term: high pulmonary resistance, with right-to-left flow through the foramen ovale and ductus arteriosus. Tap the lungs."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#birthFig [data-part=\"birthLungs\"]"
+          }
+        },
+        {
+          "target": "#birthSliders .sl:has(#sl-bt)",
+          "phoneAbove": true,
+          "text": {
+            "ms": "Only {ro:qp} of blood goes through the lungs now. Then the baby is born, and breathes. Drag the time to about 10 minutes after birth.",
+            "hs": "The lungs get only {ro:qp} of blood now, about a sixth of what the heart pumps. Then the baby is born and takes a breath. Drag the time to about 10 minutes after birth.",
+            "college": "Pulmonary flow is {ro:qp}, about 16% of the combined ventricular output. Now the first breath, and the cord is clamped: drag the time to about 10 minutes after birth.",
+            "phd": "Pulmonary flow {ro:qp}, about 16% of the combined output (Mielke and Benda 2001 estimated 11%). Take it through aeration and clamping: drag the time to about 10 minutes."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-bt",
+            "from": 40,
+            "to": 46
+          }
+        },
+        {
+          "target": "#roBirth .ro:has([data-ro=\"qp\"])",
+          "scroll": "#roBirth",
+          "text": {
+            "ms": "Air has opened the lungs, and they now take {ro:qp}, more than five times as much blood. The hole between the top chambers of the heart is {ro:foFlow}. The other shortcut, the duct, is still open.",
+            "hs": "Air has opened the lungs' vessels, so they now take {ro:qp}, over five times as much. All that blood returns to the left side of the heart and pushes the foramen ovale {ro:foFlow}. The duct is still open, but its flow has turned round.",
+            "college": "Aeration drops the pulmonary resistance: flow is up more than five-fold, to {ro:qp}. Left atrial pressure now exceeds right, so the foramen ovale is {ro:foFlow}, and flow in the duct has reversed: {ro:daFlow}.",
+            "phd": "PVR falls with aeration, and pulmonary flow reaches {ro:qp}. LA pressure exceeds RA (foramen {ro:foFlow}); with PA pressure at {ro:ppa} and the aorta at {ro:pao}, the duct shunts left to right: {ro:daFlow}."
+          },
+          "notice": {
+            "ms": "In about one adult in four, that hole never seals completely. Most never notice.",
+            "hs": "In about one adult in four the flap never seals completely. Most never know.",
+            "college": "The flap stays unsealed in about a quarter of adults: 27% of 965 hearts at autopsy (Hagen 1984).",
+            "phd": "Shut is not sealed: the foramen was still patent in 27.3% of 965 autopsied hearts (Hagen 1984)."
+          },
+          "do": {
+            "type": "next",
+            "label": "And the duct?"
+          }
+        },
+        {
+          "target": "#birthSliders .sl:has(#sl-bt)",
+          "phoneAbove": true,
+          "text": {
+            "ms": "The duct needs a little longer. Drag the time on to a week after birth, or later.",
+            "hs": "Oxygen makes the duct's muscle tighten, but that takes longer. Drag the time on to a week after birth, or later.",
+            "college": "The duct constricts as oxygen rises and prostaglandin E₂ falls, over a day or two. Drag the time on to a week or later.",
+            "phd": "Ductal constriction follows the rise in PO₂ and the loss of placental PGE₂. Drag the time on to a week or later."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-bt",
+            "from": 102,
+            "to": 120
+          }
+        },
+        {
+          "target": "#roBirth .ro:has([data-ro=\"daFlow\"])",
+          "scroll": "#roBirth",
+          "text": {
+            "ms": "The duct is {ro:daFlow}. From now on all the blood goes through the lungs, then round the body, then back to the lungs, as yours does.",
+            "hs": "The duct is {ro:daFlow}. The blood now goes round two loops one after the other, lungs then body, as it will for the rest of this life. The lungs' artery has eased from 47 to {ro:ppa}.",
+            "college": "The duct is {ro:daFlow} and Qp:Qs is {ro:qpqs}: the pulmonary and systemic circuits are in series. Pulmonary artery pressure has fallen from 47 to {ro:ppa} and is still falling as the vessels remodel.",
+            "phd": "Duct {ro:daFlow}, Qp:Qs {ro:qpqs}, mean PA pressure {ro:ppa} (47 before birth). Functional closure comes first, at about two days here; the anatomical seal takes weeks and isn't modelled."
+          },
+          "do": {
+            "type": "next",
+            "label": "Now grow up"
+          }
+        },
+        {
+          "target": "#growth .fig",
+          "scroll": "#growChart",
+          "text": {
+            "ms": "This is a girl growing up. The lower chart shows how fast she grows: quickest as a baby, steadily as a child, then a last burst at about {ro:phvAge}. After that she stops, at {ro:adultH}.",
+            "hs": "A girl's height, and below it her speed of growth: fastest as a baby, steady in childhood, then a spurt that peaks at {ro:phvAge}. The sex hormones that bring the spurt also close the growth plates, so she stops at {ro:adultH}.",
+            "college": "Height and height velocity for a girl: infancy (nutrition), childhood (growth hormone) and puberty (sex steroids), peaking at {ro:phv} at {ro:phvAge}. Oestrogen then fuses the growth plates: adult height {ro:adultH}.",
+            "phd": "Karlberg's infancy, childhood and puberty components, fitted to the UK 1990 medians: PHV {ro:phv} at {ro:phvAge}, fusion about three years later, adult height {ro:adultH}."
+          },
+          "do": {
+            "type": "next",
+            "label": "A question"
+          }
+        },
+        {
+          "target": "#q-lifespan-puberty",
+          "scroll": "#q-lifespan-puberty",
+          "text": {
+            "ms": "Mia is 8 and suddenly the tallest girl in her class, because puberty came early. How tall will she be as an adult? Choose, then press Run it.",
+            "hs": "Mia's puberty began at 7, and at 8 she towers over her class. How tall will she end up? Choose, then press Run it.",
+            "college": "Puberty has come about four years early. Commit to its effect on adult height, then press Run it.",
+            "phd": "Precocious puberty, onset at 7. Predict the untreated adult height, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-lifespan-puberty .q-run"
+          }
+        },
+        {
+          "target": "#q-lifespan-puberty .q-res",
+          "scroll": "#q-lifespan-puberty .q-res",
+          "scenario": "earlyPuberty",
+          "text": {
+            "ms": "She is {ro:h8} tall at 8, ahead of the usual 128 cm. But her growth stops early, and as an adult she is {ro:adultH}, not 163. Read why, then go on.",
+            "hs": "At 8 she is {ro:h8} tall, against the usual 128 cm. But her growth plates close about four years early, so she ends at {ro:adultH}, not 163. Compare your choice with the explanation.",
+            "college": "{ro:h8} at 8 (usually 128 cm), but an adult height of {ro:adultH} instead of 163: early fusion costs more childhood growth than the larger spurt adds. Compare your reasoning with the explanation.",
+            "phd": "Height at 8 {ro:h8} (usually 128 cm), PHV {ro:phv} at {ro:phvAge}, adult height {ro:adultH} against 163. The size of the loss is a teaching rule: many girls with onset at 6–8 lose much less (Bereket 2017)."
+          },
+          "do": {
+            "type": "next",
+            "label": "Then what?"
+          }
+        },
+        {
+          "target": "#ageChart",
+          "scroll": "#ageChart",
+          "scenario": "smoker",
+          "text": {
+            "ms": "Grown up, the body has far more than it needs, then slowly loses the extra. This man has smoked since 18. Look at the lungs: at 65 he can blow out {ro:fev1} in a second. A non-smoker has 3.1 L (the dashed line).",
+            "hs": "Adults start with plenty to spare, and these five reserves shrink with age. This man has smoked since 18. At 65 his FEV₁, the air he can blow out in one second, is {ro:fev1}. The dashed line, a man who never smoked, is at 3.1 L.",
+            "college": "Five reserves peak in early adulthood, then decline. In this susceptible smoker FEV₁ falls {ro:fevRate} instead of 30, to {ro:fev1} at 65 against 3.1 L (dashed), and reaches the disabling line at {ro:fevAge}.",
+            "phd": "Five reserves against their thresholds. A susceptible smoker, FEV₁ falling {ro:fevRate} (never-smoker 30): {ro:fev1} at 65 against 3.1 L, crossing 25% of his peak at {ro:fevAge}."
+          },
+          "notice": {
+            "ms": "Smoke doesn't harm everyone's lungs this much. He is one of the unlucky ones.",
+            "hs": "Not every smoker's lungs fall this fast. He is one of those whose lungs are easily damaged.",
+            "college": "Only susceptible smokers decline this fast; many never develop significant obstruction (Fletcher and Peto 1977).",
+            "phd": "The mean excess decline across all smokers is much smaller; this is Fletcher and Peto's susceptible phenotype."
+          },
+          "do": {
+            "type": "next",
+            "label": "What if he stops?"
+          }
+        },
+        {
+          "target": "#smokeSliders .sl:has(#sl-quit)",
+          "scenario": "smoker",
+          "phoneAbove": true,
+          "text": {
+            "ms": "Let him stop smoking 20 years earlier. Drag this slider to 45.",
+            "hs": "Suppose he had stopped 20 years ago. Drag the age he stops smoking to 45.",
+            "college": "Have him stop at 45: drag this slider to 45 and watch the slope change.",
+            "phd": "Cessation at 45: drag this slider to 45."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-quit",
+            "from": 45,
+            "to": 45
+          }
+        },
+        {
+          "target": "#roAge .ro:has([data-ro=\"fev1\"])",
+          "scroll": "#roAge",
+          "scenario": "quit",
+          "text": {
+            "ms": "Now he has {ro:fev1} at 65 instead of 1.1. The lung he lost by 45 didn't come back, but after he stopped it fell no faster than anyone else's.",
+            "hs": "At 65 he now has {ro:fev1}, not 1.1. What he lost before 45 is gone, but since then his FEV₁ has fallen by only {ro:fevRate}, the same as in someone who never smoked.",
+            "college": "FEV₁ {ro:fev1} at 65 instead of 1.1 L. The lost function isn't recovered, but the decline returns to {ro:fevRate}, the never-smoker's rate, and he reaches the disabling line {ro:fevAge}.",
+            "phd": "FEV₁ {ro:fev1} against 1.1 L, declining at {ro:fevRate}; threshold crossing {ro:fevAge}. Fletcher and Peto 1977: no recovery, but later losses revert to normal. The small early gain some studies report is left out."
+          },
+          "do": {
+            "type": "next",
+            "label": "And exercise?"
+          }
+        },
+        {
+          "target": "#actSliders .sl:has(#sl-actFrom)",
+          "scenario": "lateStart",
+          "phoneAbove": true,
+          "text": {
+            "ms": "Another man, now 80. He was never sporty, then became active at 60. What if he had started young? Drag this slider to 25.",
+            "hs": "Another man, now 80, took up brisk walking and cycling at 60. What would he have gained by starting young? Drag this slider to 25.",
+            "college": "A man of 80 who became active at 60. Compare that with a lifetime of activity: drag this slider to 25.",
+            "phd": "Age 80, activity taken up at 60. For the lifelong comparison, drag this slider to 25."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-actFrom",
+            "from": 25,
+            "to": 25
+          }
+        },
+        {
+          "target": "#roAge",
+          "scroll": "#roAge",
+          "text": {
+            "ms": "Active all his life, he keeps {ro:mus} of his muscle at 80. Starting at 60 kept 76%, and not starting 70%. So early is best, but late still helps. That's the tour: now press Play a life at the top.",
+            "hs": "A lifetime of activity leaves {ro:mus} of his muscle at 80, and a fitness of {ro:vo2}. Starting at 60 gave 76% and 24; not starting, 70% and 21. Late is far better than never. That's the tour: try Play a life, at the top.",
+            "college": "Lifelong activity: V̇O₂max {ro:vo2} and muscle {ro:mus} at 80. From 60: 24 and 76%. At average activity: 21 and 70%. Over half of the gain was still there at 60. End of the tour: Play a life, at the top, runs all of it.",
+            "phd": "V̇O₂max {ro:vo2}, muscle {ro:mus}; from 60, 24 and 76%; at average activity, 21 and 70%. End of the tour: Play a life, in the first section, runs every trajectory from birth."
+          },
+          "notice": {
+            "ms": "Real people differ a lot. These are typical numbers.",
+            "hs": "How much a late start still gains is a simple rule in this model. In real trials, endurance training raised older people's fitness by about 16%.",
+            "college": "The late-start gain is a simple rule. In trials of sedentary older adults (average age 60 or more), aerobic training raised V̇O₂max by 16% on average (Huang 2005).",
+            "phd": "The late-start penalty is a linear rule, not a fit. Controlled trials in sedentary older adults (group mean age 60 or more) average a 16.3% rise in V̇O₂max (Huang 2005)."
           },
           "do": {
             "type": "next",

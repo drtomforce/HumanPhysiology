@@ -29,6 +29,10 @@ const RIDES = [
   { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
     stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
+  ...["glucose", "glucose-high"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "glucose-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "glucose.js", "glucose-page.js"], doors: 2,
+    stops: ["renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman",
+      ...(name === "glucose" ? ["pct","sglt2","glut2","peritubular","renalVein"] : ["overflow","tdl","atl","tal","macula","dct","cd","papilla","pelvis","ureter"])].map(id=>[id]) })),
   ...["urea-little", "urea"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "urea-texts.js",
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "urea.js", "urea-page.js"], doors: 2,
     stops: ["ureaCycle", "renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct",
@@ -56,6 +60,8 @@ async function checkRide(browser, base, dir, timed, spec) {
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else if (spec.name.startsWith("glucose")) {
+    assert(live.includes(JSON.parse(string)), "Missing glucose excerpt: " + string);
   } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
@@ -145,6 +151,15 @@ async function checkRide(browser, base, dir, timed, spec) {
       return [path, end, other, sample(0), Recording.lag];
     });
     assert.deepEqual(seen, [["Fat drop","Emulsion","Fatty acid","Micelle","Chylomicron","Chylomicron","Chylomicron","Chylomicron"],"Fuel","Stored fat","Fat drop",23.75]);
+  }
+  if (spec.name.startsWith("glucose")) {
+    const high = spec.name === "glucose-high";
+    const seen = await page.evaluate(() => {
+      const { F, Rg, E, G } = Recording.R, tube = trip.scenes[4];
+      const route = [0, trip.stops[7].still, trip.end, 0].map(t => { ride.to(t); return trip.phase(ride.t); });
+      return [Math.round(F * 100 / G), Rg > 0, E > 0, Math.abs(F - Rg - E) < 1e-6, tube.at(tube.end).seg, route];
+    });
+    assert.deepEqual(seen, [high ? 360 : 95, true, high, true, high ? "cd" : "pct", ["Blood","Filtrate",high ? "Urine" : "Back in blood","Blood"]]);
   }
   if (spec.name.startsWith("urea")) {
     const dry = spec.name === "urea-little";

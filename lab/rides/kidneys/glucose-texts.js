@@ -1,0 +1,25 @@
+// Names and texts of the stops, word for word from organs/kidneys.html and from the drop's journey in static/body-text.js.
+const STOPS = {
+  renalArtery: ["Riding to the kidney", "Like everything small in the blood, glucose reaches the kidneys with the fifth of the heart’s output that goes there."],
+  pct: ["Proximal tubule", "The SGLT2 transporter pulls glucose into the tubule cells together with sodium."],
+  sglt2: ["SGLT2 takes it back", "SGLT2 in the early proximal tubule (S1–S2) takes back about 90% of filtered glucose, and SGLT1 further along takes the rest."],
+  glut2: ["GLUT2", "Glucose leaves the cell through GLUT2."],
+  peritubular: ["Back into the blood", "Peritubular capillaries surround the tubules and collect everything they take back."],
+  renalVein: ["Renal vein, home", "The sugar leaves the kidney in the vein and goes back to the heart, ready to be used."],
+  overflow: ["Proximal tubule", "Only when blood sugar is very high (above about 10 mmol/L) can these pumps not keep up, and sugar spills into the urine, as in untreated diabetes."],
+  arcuate: ["Interlobar and arcuate arteries", "Interlobar arteries run between pyramids, arch over their bases as arcuate arteries, and send interlobular branches up into the cortex to the glomeruli."],
+  afferent: ["Afferent arteriole", "Its muscle tightens when blood pressure rises (myogenic response) and when the macula densa senses too much salt, so filtration stays steady. Sympathetic nerves tighten it in exercise and shock."],
+  glomerulus: ["Glomerulus", "A knot of capillaries with leaky walls. Blood pressure pushes plasma (but not blood cells or proteins) through them into Bowman’s capsule."],
+  filtered: ["Filtered", "About a fifth of the plasma flowing through is filtered into Bowman’s capsule. The filtrate is like plasma without the proteins."],
+  podocyte: ["Podocyte", "Their interlocking ‘foot processes’ leave narrow slits; damage to podocytes lets protein leak into the urine."],
+  bowman: ["Bowman’s capsule", "Collects the filtrate. The pressure inside it (about 10 mmHg) pushes back against filtration; it rises if urine can’t drain away."],
+  tdl: ["Descending limb of Henle", "Permeable to water (aquaporin-1) but not to salt, so it loses water to the salty medulla."],
+  atl: ["Thin ascending limb", "Water-tight, so salt passes out of it passively into the inner medulla."],
+  tal: ["Thick ascending limb", "Pumps out NaCl using the NKCC2 transporter, the target of loop diuretics like furosemide. It also takes back calcium and magnesium."],
+  macula: ["Macula densa", "If too much salt reaches them, they tighten the afferent arteriole (tubuloglomerular feedback). If too little, they release signals that raise renin."],
+  dct: ["Distal convoluted tubule", "Takes back a little more salt (blocked by thiazide diuretics) and calcium, under parathyroid hormone. It stays water-tight."],
+  cd: ["Collecting duct", "Extra urine made because something that isn’t reabsorbed (such as glucose) holds water in the tubule."],
+  papilla: ["Renal papilla", "Collecting ducts open at the papilla into a minor calyx. It is the most concentrated part of the kidney."],
+  pelvis: ["Renal pelvis", "The funnel where the calyces meet. If the ureter is blocked (by a stone, for example), urine backs up and the pelvis swells: hydronephrosis."],
+  ureter: ["Ureter", "A muscular tube about 25–30 cm long. Peristaltic waves, 2–6 a minute, push urine down to the bladder."]
+};

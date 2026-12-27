@@ -1,7 +1,7 @@
 /* What the page's own model says for this ride: a healthy kidney with plenty of water, or after 12 hours without any
    (<html data-water="little">). Everything along the nephron is read at a place i on its way, as KidneyShape counts them. */
 const Recording = (() => {
-  const S = KidneyShape, THIRSTY = document.documentElement.dataset.water === "little", { R, D, N } = Kidney.settle(THIRSTY), LAST = S.seg.cd.to;
+  const S = KidneyShape, THIRSTY = document.documentElement.dataset.water === "little", { R, D, N } = Kidney.settle(THIRSTY, document.documentElement.dataset.glucose === "high" ? 360 : undefined), LAST = S.seg.cd.to;
   const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number);
   /* the share of the filtrate still in the tubule, its osmolality, and that of the tissue around it */
   const at = i => { const q = S.on(i); return { ...Kidney.fracOsm(q.seg, q.t, q.y, N), around: N.Iy(q.y), seg: q.seg.id }; };

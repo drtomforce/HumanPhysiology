@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — insulin after breakfast
+### Active — adrenaline and the heartbeat
+
+1. Compare `lab/rides/heart/adrenaline.html#rest` and `#surge`. Switch at the receptor, SA node and AV delay. Check that the molecule stays outside the pacemaker cell and that the ECG and electrical wave agree through ventricular recovery. Review the two-second interval chart on phones.
+   - Blocked: 396 faces, 5.9 / 39.1 ms per frame. Profile ventricular recovery at 4.17–4.52 s and rerun the timed suite. Closing to the heart page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main b88011f has stale data/heart.json and text/heart.txt.
+   - Fact: Check β1 signalling, cAMP and SA firing against the body journey. The heart model uses sympathetic tone 0 and 0.9 as illustrative steady states. The short molecular sequence before the selected beat is schematic. It does not predict drug effects or onset time.
+
+### Paused — insulin after breakfast
 
 1. Compare `lab/rides/gut/insulin.html#breakfast` and `#fasting` at the same stop. Check that the turquoise insulin stops at the muscle receptor and the gold glucose enters through GLUT4. Scrub backwards and check the membrane inset and both sets of captions on phones. The dotted route skips the heart and lungs.
    - Blocked: 636 faces, 7.7 / 63.8 ms per frame. Profile the liver sinusoid at 1.19–1.23 s and rerun the timed suite. Closing to the gut page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main b88011f still has stale data/heart.json and text/heart.txt and a mismatch between the heart simulation and page (d1 lead V5).
@@ -228,11 +234,10 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
-1. **Adrenaline and the heartbeat** · Start in blood at the heart. Switch from receptor signalling to the existing pacemaker and conduction ride. Compare beat intervals before and during the signal.
-2. **Calcium in a twitch** · Muscle fibre → calcium release → sarcomere → calcium uptake. Synchronise binding, shortening and relaxation with the muscle model.
-3. **Cholesterol and the artery wall** · Liver → circulating LDL → coronary wall. Compare clearance with retention and link to year zero of the plaque ride. Keep particle travel and years of plaque growth on separate clocks.
-4. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
-5. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
+1. **Calcium in a twitch** · Muscle fibre → calcium release → sarcomere → calcium uptake. Synchronise binding, shortening and relaxation with the muscle model.
+2. **Cholesterol and the artery wall** · Liver → circulating LDL → coronary wall. Compare clearance with retention and link to year zero of the plaque ride. Keep particle travel and years of plaque growth on separate clocks.
+3. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
+4. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

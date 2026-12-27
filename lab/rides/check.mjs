@@ -55,6 +55,8 @@ const RIDES = [
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
   { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
+  { name: "adrenaline", folder: "heart", file: "adrenaline.html", texts: ["current-texts.js","adrenaline-texts.js"], scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js","adrenaline-state.js","adrenaline.js","adrenaline-page.js"], doors: 0,
+    stops: [["blood"],["beta1"],["camp"],["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
@@ -71,6 +73,8 @@ async function checkRide(browser, base, dir, timed, spec) {
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else if (spec.name === "adrenaline") {
+    assert(live.includes(JSON.parse(string)), "Missing heart excerpt: " + string);
   } else if (spec.name === "insulin") {
     assert(sources.includes(JSON.parse(string)), "Missing insulin excerpt: " + string);
   } else if (spec.name === "amino") {
@@ -81,7 +85,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 33500, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
+  assert(own <= (/^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : 60000) && view <= 33500, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -155,6 +159,21 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
+  if (spec.name === "adrenaline") {
+    const verify = async (p, rest) => {
+      const facts=await p.evaluate(()=>{
+        const receptor=trip.scenes[1], sa=trip.stops[3].t;
+        return [atRest,Math.round(trip.interval*1000),Math.abs(trip.clock(sa))<1e-6,
+          receptor.path.at(receptor.position(receptor.end))[2]>receptor.sheets[0].z,
+          trip.stops.map(s=>trip.clock(s.t)).every((v,i,a)=>!i||v>a[i-1]),
+          Math.abs(trip.interval-intervals[Number(!atRest)])<.001];
+      });
+      assert.deepEqual(facts,[rest,rest?833:557,true,true,true,true]);
+    };
+    await verify(page,false);
+    const rest=await open({viewport:{width:390,height:844}},"?fixed#rest");
+    await verify(rest,true);await rest.close();
+  }
   if (spec.name === "insulin") {
     const seen=await page.evaluate(()=>{
       const sample=t=>{ride.to(t);ride.draw();return trip.phase(ride.t);};

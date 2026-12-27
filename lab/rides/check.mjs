@@ -32,6 +32,10 @@ const RIDES = [
   { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
     stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
+  ...["sodium", "sodium-loop"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "sodium-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "sodium.js", "sodium-page.js"], doors: 2,
+    stops: ["glomerulus","filtered","podocyte","bowman","pct","tdl","atl","tal",
+      ...(name === "sodium" ? ["nkcc","pump","peritubular","renalVein"] : ["blocked","remain","macula","dct","cd","papilla","pelvis","ureter"])].map(id=>[id]) })),
   ...["glucose", "glucose-high"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "glucose-texts.js",
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "glucose.js", "glucose-page.js"], doors: 2,
     stops: ["renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman",
@@ -65,8 +69,8 @@ async function checkRide(browser, base, dir, timed, spec) {
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
   } else if (spec.name === "amino") {
     assert((live + await site("organs/liver.html")).includes(JSON.parse(string)), "Missing amino acid excerpt: " + string);
-  } else if (spec.name.startsWith("glucose")) {
-    assert(live.includes(JSON.parse(string)), "Missing glucose excerpt: " + string);
+  } else if (spec.name.startsWith("sodium") || spec.name.startsWith("glucose")) {
+    assert(live.includes(JSON.parse(string)), "Missing kidney excerpt: " + string);
   } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
@@ -167,6 +171,20 @@ async function checkRide(browser, base, dir, timed, spec) {
       return [path, end, other, sample(0), Recording.lag];
     });
     assert.deepEqual(seen, [["Fat drop","Emulsion","Fatty acid","Micelle","Chylomicron","Chylomicron","Chylomicron","Chylomicron"],"Fuel","Stored fat","Fat drop",23.75]);
+  }
+  if (spec.name.startsWith("sodium")) {
+    const loop = spec.name === "sodium-loop";
+    const seen = await page.evaluate(() => {
+      const [tube,cell,next]=trip.scenes.slice(2);
+      const sample=t=>{ride.to(t);ride.draw();return trip.phase(ride.t);};
+      const route=[0,trip.stops[8].still,trip.end,0].map(sample);
+      const z=cell.path.at(cell.position(cell.end))[2];
+      return [Recording.N.talEnd, tube.at(tube.end).seg, z>cell.sheets[0].z,
+        trip.loop ? next.at(next.start).seg : next.stops[0].id,
+        trip.fluid(trip.stops[7].still), route];
+    });
+    assert.deepEqual(seen,[loop?285:110,"tal",loop,loop?"tal":"peritubular",.2,
+      ["Blood",loop?"Blocked":"NKCC2",loop?"Urine":"Back in blood","Blood"]]);
   }
   if (spec.name.startsWith("glucose")) {
     const high = spec.name === "glucose-high";

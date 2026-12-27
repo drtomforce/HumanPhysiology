@@ -4,8 +4,8 @@
    It checks that:
      - on a desktop (1440 × 900) and a phone (390 × 844): the welcome card shows on the first visit, the
        tours ("Your first day" on the body, "Inside the heart" on the heart page, "Keeping the balance" on
-       the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
-       brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
+       the homeostasis page, "When things go wrong" from the pancreas through the kidneys, lungs and
+       brain to its treatment on the homeostasis page, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
        high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
        pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page, "A whole life" on the lifespan page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
@@ -148,8 +148,9 @@ const DO = {
     9: p => Promise.all([p.waitForURL(/organs\/brain\.html/), p.click("[data-gx-next]")]),
     10: p => slide(p, "#apKo", 6),
     11: p => slide(p, "#apKo", 3),
-    12: p => p.click("[data-gx-next]"),
-    13: p => p.click("[data-gx-next]")
+    12: p => Promise.all([p.waitForURL(/explore\/homeostasis\.html/), p.click("[data-gx-next]")]),
+    13: p => p.click("[data-gx-next]"),
+    14: p => p.click("[data-gx-next]")
   },
   "losing-blood": {
     1: p => p.click("[data-gx-next]"),
@@ -392,6 +393,15 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
     seen.end = await until(page, () => visible(page, ".gx-coach.gx-end"));
     return seen;
   };
+  /* the ketoacidosis tour's last two steps, on the homeostasis page: down to 14 mmol/L in under 3 hours (the glucose drip then holds it at 14 to 16), and 3.3 mmol/L of potassium without replacement, are written out */
+  await page.goto(site + `explore/homeostasis.html?level=${level}&guide=when-things-go-wrong&step=12`);
+  await until(page, async () => await stepOf(page) === 13, 10000); await wait(900);
+  const tx = await read("gRes", "gKhi", "gKlo"), txt = () => page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent), t13 = await txt();
+  await page.click("[data-gx-next]"); await until(page, async () => await stepOf(page) === 14); await wait(400);
+  const t14 = await txt();
+  const dk = await page.evaluate(() => { const H = window.__homeo, p = { ...H.DEFAULTS, gchal: "treat", beta: 0, basal: .6 }, below = H.gluRun(p).pts.find(o => o.t > 0 && o.G < 14.3).t / 60; return { below, klo: H.gluRun({ ...p, kfl: 0 }).klo }; });
+  ok(tx.gRes > 10 && t13.includes(`${tx.gRes} h`) && dk.below > 1.5 && dk.below < 3, `${level}: in treated ketoacidosis glucose is down to 14 at ${dk.below.toFixed(1)} h, long before the ketones clear (${tx.gRes} h)`);
+  ok(tx.gKlo < tx.gKhi - 1 && t14.includes(String(tx.gKlo)) && dk.klo.toFixed(1) === "3.3", `${level}: potassium falls from ${tx.gKhi} to ${tx.gKlo}, and to ${dk.klo.toFixed(1)} without replacement`);
   const b = await walk("losing-blood", ["map30", "hr30", "lac6", "lost6"]);
   ok(b.end && b[5].map30 < b[3].map30 - 10 && b[5].hr30 < 75 && b[3].hr30 > 100, `${level}: without the reflex the same bleed drops the pressure further, at a normal pulse`);
   ok(b.end && b[7].lac6 > 3 && b[9].lac6 < 2 && b[9].lost6 < b[7].lost6, `${level}: stopping the bleeding within the hour keeps lactate low`);

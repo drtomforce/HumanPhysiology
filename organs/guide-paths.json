@@ -449,7 +449,7 @@
       "id": "when-things-go-wrong",
       "page": "pancreas",
       "title": "When things go wrong",
-      "blurb": "Follow one illness, diabetic ketoacidosis, from a day without insulin through the kidneys and the lungs to the nerves.",
+      "blurb": "Follow one illness, diabetic ketoacidosis, from a day without insulin through the kidneys, the lungs and the nerves to its treatment.",
       "minutes": 8,
       "steps": [
         {
@@ -621,7 +621,7 @@
           "target": "#apRO",
           "do": {
             "type": "next",
-            "label": "Next"
+            "label": "Treat her"
           },
           "text": {
             "ms": "Now there is too little potassium in the blood: muscles go weak and the heart can beat out of rhythm. So doctors give potassium along with the insulin, and measure it often.",
@@ -637,18 +637,41 @@
           }
         },
         {
-          "target": ".op-back",
-          "scroll": "top",
+          "page": "homeostasis",
+          "target": "#gluChart",
+          "scroll": "#gluChart",
+          "scenario": "dkatreat",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Here is a day of treatment for someone like Ellie. Insulin and salt water bring her sugar down to 14 mmol/L in under 3 hours. The ketones take far longer: {ro:gRes}. So the insulin keeps running, with some sugar added.",
+            "hs": "A day of treatment for someone like Ellie. Glucose is down to 14 mmol/L in under 3 hours, but the ketones take {ro:gRes} to clear. So the insulin can't stop when the sugar looks better: glucose is added to the drip instead.",
+            "college": "Fixed-rate insulin and saline in a patient like Ellie: glucose is down to 14 mmol/L in under 3 hours, but ketoacidosis takes {ro:gRes} to resolve. So the insulin runs on, with 10% glucose to prevent hypoglycaemia.",
+            "phd": "Insulin 0.1 U/kg/h and saline: glucose is down to 14 mmol/L in under 3 h, ketoacidosis resolves at {ro:gRes}. The end point is the ketones, not the glucose, hence 10% glucose alongside the insulin."
+          }
+        },
+        {
+          "target": "#gluRO .ro:has([data-ro=\"gKlo\"])",
+          "scroll": "#gluRO .ro:has([data-ro=\"gKhi\"])",
+          "scenario": "dkatreat",
           "doneOn": ".op-back",
           "do": {
             "type": "next",
             "label": "Finish"
           },
           "text": {
-            "ms": "One missing hormone upset four organs. Doctors treat the cause with insulin, and give back the water and potassium she lost. The kidneys, lungs and nerves can then recover.",
-            "hs": "One missing hormone, four organs. Fluids replace the water, insulin stops the ketones, and potassium keeps the heart safe. The pH loop on the homeostasis page shows the same illness being treated.",
-            "college": "One missing hormone, four organs. Treatment follows the chain: fluids, insulin to stop ketogenesis, and K⁺. The pH loop on the homeostasis page runs that treatment hour by hour.",
-            "phd": "One deficiency, four organs. Treatment follows the chain: volume, fixed-rate insulin to stop ketogenesis, and K⁺. The pH loop on the homeostasis page runs it, with the anion gap closing before HCO₃⁻ recovers."
+            "ms": "Her potassium falls too, from {ro:gKhi} to {ro:gKlo}, even with potassium in the drip. Without it, it would fall further. One missing hormone upset four organs; insulin, water and potassium put them right.",
+            "hs": "Potassium falls as you saw in the nerve: from {ro:gKhi} to {ro:gKlo}, even with potassium in the drip, and to 3.3 without it. One missing hormone, four organs: insulin stops the ketones, fluids replace the water, and potassium keeps the heart safe.",
+            "college": "Plasma K⁺ goes from {ro:gKhi} to {ro:gKlo} despite replacement, and to 3.3 without it. One missing hormone, four organs, and a treatment that follows the chain: fluids, insulin to stop ketogenesis, and K⁺.",
+            "phd": "K⁺ {ro:gKhi} to {ro:gKlo} with 40 mmol/L in the bags from the second litre, 3.3 without. One deficiency, four organs, and a treatment that follows the chain: volume, insulin until the ketones clear, and K⁺."
+          },
+          "notice": {
+            "ms": "This is a simple model, not a guide to treatment. Ketoacidosis is an emergency and needs a hospital.",
+            "hs": "This is a simple model, not a guide to treatment. Ketoacidosis is an emergency and needs a hospital.",
+            "college": "A teaching model of the JBDS protocol, not a treatment guide: real doses follow repeated ketone, glucose and K⁺ measurements.",
+            "phd": "A teaching model of the JBDS protocol, not a treatment guide. K⁺ bands, chloride load and sodium are simplified or left out."
           }
         }
       ],
@@ -720,7 +743,8 @@
             "sel": "#sl-reflex",
             "from": 0,
             "to": 0
-          }
+          },
+          "phoneAbove": true
         },
         {
           "target": "#sRO30",
@@ -887,7 +911,8 @@
             "sel": "#sl-pace",
             "from": 11.5,
             "to": 12.5
-          }
+          },
+          "phoneAbove": true
         },
         {
           "target": "#xROpk",

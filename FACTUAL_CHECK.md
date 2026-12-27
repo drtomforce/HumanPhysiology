@@ -352,7 +352,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
-| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 5,068 | 2026-12-27 | #33, #52, #54 |
+| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 5,083 | 2026-12-27 | #33, #52, #54 |
 | 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |

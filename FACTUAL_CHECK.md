@@ -364,7 +364,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1,431 | 2026-12-24 | #55, #148, #168 |
+| 2 ✅ | Heart | 1,453 | 2026-12-27 | #55, #148, #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
@@ -373,15 +373,15 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
 | 8b ✅ | Muscles | 1,112 | 2026-12-25 | #25, #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
-| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-26 | #48, #159, #178 |
+| 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-27 | #48, #159, #178, #184 |
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | #159 |
 | 8f ✅ | Eyes | 1,031 | 2026-12-25 | #48 |
 | 8g ✅ | Ears | 1,062 | 2026-12-26 | |
 | 8h ✅ | Throat | 1,013 | 2026-12-26 | |
 | 8i ✅ | Endocrine glands | 1,255 | 2026-12-26 | #60 |
-| 8j ✅ | Blood & vessels | 1,419 | 2026-11-30 | #61, #62 |
-| 8k ✅ | Reproductive organs | 1,041 | 2026-12-16 | #70, #71, #72, #73, #74 |
-| 8l ✅ | Spleen & lymph nodes | 1,182 | 2026-12-21 | #20 |
+| 8j ✅ | Blood & vessels | 1,463 | 2026-12-27 | #61, #62 |
+| 8k ✅ | Reproductive organs | 1,048 | 2026-12-27 | #70, #71, #72, #73, #74, #184 |
+| 8l ✅ | Spleen & lymph nodes | 1,226 | 2026-12-27 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-22 | #157, #158 |
 | 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162, #175 |
@@ -399,8 +399,8 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,824 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-26 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,385 verified, 498 failed, 622 partial | 2026-12-26 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,834 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-27 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,395 verified, 498 failed, 629 partial | 2026-12-27 |
 | 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,097 citations removed | 2026-12-26 |
 
 ## First steps

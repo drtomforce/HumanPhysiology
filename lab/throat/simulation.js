@@ -30,12 +30,14 @@ function swallow(p, bolusId){
   const strength = clamp((1 - .004 * Math.max(0, p.age - 60)) * (p.stroke ? .5 : 1), .2, 1);
   const tLvc = .15 + .002 * old + (p.stroke ? .25 : 0) + (p.alcohol ? .05 : 0);
   const lvcDur = .6 + B.lvcX - (p.stroke ? .15 : 0);
-  const tInlet = -delay + B.travel;                       /* the bolus head at the laryngeal inlet */
-  const gap = tLvc - tInlet;                               /* > 0: the airway is still open when it gets there */
   const uesDur = .55 + B.uesX - .002 * old - (p.stroke ? .12 : 0);
   const uesNadir = 2 + .08 * old + (p.stroke ? 9 : 0);
   const uesOpen = clamp(1 - uesNadir / 25);
   const tU0 = .1, tU1 = tU0 + uesDur, uesRest = 70 - .3 * old;
+  /* the bolus head at the laryngeal inlet: a slow one still gets there soon after the UES opens (and not
+     before the airway has shut), so that it is through before the UES closes */
+  const tInlet = Math.min(-delay + B.travel, Math.max(tU0 + .15, tLvc));
+  const gap = tLvc - tInlet;                               /* > 0: the airway is still open when it gets there */
   const apnoeaFrom = -.1, apnoeaTo = .65 + B.lvcX + (p.stroke ? .3 : 0) + (B.vol >= 20 ? .05 : 0);
   /* what goes the wrong way: before the airway closes (flow × the open time), what is left in the
      throat afterwards (a weak squeeze, a tight UES), and past folds that don't close (a paralysed fold) */
@@ -129,7 +131,7 @@ function swallow(p, bolusId){
   const clear = 37 * ({ gord: 1.6, weak: 2, poem: 1.6, achalasia: 1 }[p.oes] || 1) * (1 + .003 * old);
   const aet = epi * clear / 864 * (p.ppi ? .25 : 1);
   return { grid, delay, strength, tLvc, lvcDur, tInlet, gap, tU0, tU1, uesDur, uesNadir, uesOpen, apnoeaFrom, apnoeaTo, residue, entry, pas, sensate,
-    lesP, gastric, irp, dci, dl, cfv, chicago, transit, arrive, tLesArr, peri: E.peri, epi, aet, oral: B.oral, travel: B.travel, choke: p.choke };
+    lesP, gastric, irp, dci, dl, cfv, chicago, transit, arrive, tLesArr, peri: E.peri, epi, aet, oral: B.oral, travel: tInlet + delay, choke: p.choke };
 }
 function swallowFrame(S, t, base){
   const s = { ...base };
@@ -146,14 +148,14 @@ function swallowFrame(S, t, base){
   }
   /* the bolus: across the tongue in the oral phase, to the inlet, held, through the UES, down */
   let u;
-  const uRamus = .36, uInlet = .58, uUes = .8;
+  const uRamus = .36, uInlet = .58, uUes = .92, tGo = Math.max(S.tInlet, S.tU0 + .05);
   if (t < oralFrom) u = 0;
   else if (t < -S.delay) u = lerp(0, uRamus, (t - oralFrom) / S.oral);
   else if (t < -S.delay + S.travel) u = lerp(uRamus, uInlet, (t + S.delay) / S.travel);
-  else if (t < S.tU0 + .05) u = uInlet;
-  else if (t < S.tU1) u = lerp(uInlet, uUes, (t - S.tU0 - .05) / Math.max(.1, S.tU1 - S.tU0 - .05));
-  else u = lerp(uUes, 1, clamp((t - S.tU1) / 1.2));
-  s.bolus = [u, t < oralFrom - .2 ? 0 : t > S.tU1 + 1.4 ? 0 : 1];
+  else if (t < tGo) u = uInlet;
+  else if (t < S.tU1) u = lerp(uInlet, uUes, (t - tGo) / Math.max(.1, S.tU1 - tGo));
+  else u = lerp(uUes, 1, clamp((t - S.tU1) / .5));   /* uUes: just below the valve, as it shuts */
+  s.bolus = [u, t < oralFrom - .2 ? 0 : t > S.tU1 + .5 ? 0 : 1];
   s.residue = S.residue > .1 && t > S.tU1 ? [0, clamp(S.residue * 2)] : null;
   /* what goes the wrong way: before closure (gap > 0) and from the residue after it */
   if (S.pas >= 2){

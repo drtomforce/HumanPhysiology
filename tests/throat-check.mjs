@@ -8,6 +8,7 @@
      - every choice (the food pipe, the vocal folds, the gas, the sleeping position, the bolus,
        the speaker, the vowel, breathe or say) cycles and returns to healthy, and the views
        (bolus, speaker, vowel, the night window) are not changes;
+     - whatever is swallowed moves without a jump and passes the upper sphincter while it is open;
      - achalasia and oesophageal spasm are classified as such (Chicago v4.0);
      - BMI 38 gives sleep apnoea (AHI > 15) and CPAP 12 cmH₂O takes it below 5;
      - an octave up doubles the voice's pitch, and below the phonation threshold there is no voice;
@@ -63,6 +64,17 @@ for (const scheme of ['light', 'dark']){
     for (const v of vals){ await pg.click(`${host} [data-v="${v}"]`); await pg.waitForTimeout(150); }
     ok(await bar() === 0, `${scheme}: ${host} cycles and returns to healthy`);
   }
+  /* the bolus on its way down: no jumps, and just below the upper sphincter when it shuts */
+  const path = await pg.evaluate(() => {
+    const T = window.__throat, bad = [];
+    for (const kind of ['w5', 'w20', 'thick', 'solid']) for (const age of [20, 60, 95]) for (const stroke of [false, true]){
+      const S = T.swallow({ ...T.P, age, stroke }, kind), at = t => T.swallowFrame(S, t, {}).bolus[0];
+      let step = 0; for (let t = -3; t < 3; t += .01) step = Math.max(step, Math.abs(at(t + .01) - at(t)));
+      if (!(step < .03) || Math.abs(at(S.tU1) - .92) > .001 || !(S.tInlet < S.tU1)) bad.push(`${kind} ${age}${stroke ? ' stroke' : ''}: step ${step.toFixed(2)}`);
+    }
+    return bad;
+  });
+  ok(!path.length, `${scheme}: the bolus passes the open upper sphincter without a jump (${path.join('; ')})`);
   await pg.click('#oesChoice [data-v="achalasia"]'); await pg.waitForTimeout(150);
   ok((await ro('sChi')).includes('achalasia'), `${scheme}: achalasia classified (${await ro('sChi')})`);
   await pg.click('#oesChoice [data-v="spasm"]'); await pg.waitForTimeout(150);

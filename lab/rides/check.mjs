@@ -477,8 +477,8 @@ async function checkFull(open, spec) {
     // Reading time: every stop lasts as long as its text needs, and the clock's slowdown is the real one
     const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), calendar = words.match(/([\d.]+) s per year/), n = calendar ? 10 * Number(calendar[1]) : words.includes("Final comparison") && trip.years ? ride.slow / ride.rate() : faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
     pace.out.forEach((s, i) => assert(s >= pace.need[i], `${at}stop ${i + 1} lasts ${s} s, its text needs ${pace.need[i]}`)); assert(Math.abs(pace.worst[0] - 1) < ({ oxygen: .36, current: .12, "current-block": .12, starch: .07 }[spec.name] || .03) /* these round it */, at + "the slowdown on the clock " + pace.worst);
-    // fewer dots when frames take long
-    const dots = await page.evaluate(() => { const w = inside.node.width; ride.go(0); ride.toggle(); for (let i = 0; i < 200; i++) ride.frame(.04); ride.toggle(); return [w, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] === width, at + "dots " + dots);
+    // fewer dots when frames take long and that helps, and all of them again as soon as the picture stands still
+    const dots = await page.evaluate(() => { const w = inside.node.width, frame = () => ride.frame(.01 + .03 * (inside.node.width / w) ** 2); ride.go(0); ride.toggle(); const stop = ride.stop; for (let i = 0; i < 175 && ride.stop === stop; i++) frame(); const low = inside.node.width; ride.toggle(); frame(); return [w, low, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] < width * 1.6 && dots[1] >= width && dots[2] === dots[0], at + "dots " + dots);
     await page.tap(".ride-close"); await page.waitForURL(new RegExp("organs/" + spec.folder)); await page.close();
   }));
   // a window that changes shape and back is the same again
@@ -592,13 +592,19 @@ async function checkStarch(page) {
 // What lies past a bend is hidden: a cell or molecule whose line of sight leaves the tube by more than its own size is not painted.
 async function checkBends(page){
   const seen = await page.evaluate(() => {
-    const out = { hidden: 0, painted: 0, shown: 0 }, at = ride.t; let now = [];
+    const out = { hidden: 0, painted: 0, shown: 0 }, at = ride.t, maybe = []; let now = [], skip = -1;
     const scenes = trip.scenes || [trip], own = scenes.map(s => s.sprites);
-    scenes.forEach((s, i) => { if (own[i]) s.sprites = t => now = own[i].call(s, t).map(x => ({ ...x, paint(ctx, q){ if (ctx.canvas === inside.node) this.done = true; x.paint(ctx, q); } })); });
+    scenes.forEach((s, i) => { if (own[i]) s.sprites = t => now = own[i].call(s, t).map((x, k) => ({ ...x, paint(ctx, q){ if (k === skip) return; if (ctx.canvas === inside.node) this.done = true; x.paint(ctx, q); } })); });
     for (let i = 0; i <= 150; i++){
       const t = trip.start + (trip.end - trip.start) * Math.min(.9999, i / 150), scene = scenes[trip.sceneAt ? trip.sceneAt(t) : 0], room = scene.rooms[0]; /* tubes only: the stomach's holds is no distance, and what stands in a room covers things in order of depth */ if (scene.rooms.length > 1 || !scene.sprites || room.id === "stomach" || room.meshes.some(m => m.occludes)) continue;
       now = []; Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); const { p: eye } = inside.eye;
-      for (const s of now){ let out1 = 0; for (let k = 1; k < 40; k++) out1 = Math.max(out1, -room.holds(eye.map((v, j) => v + (s.p[j] - v) * k / 40))); if (out1 > s.size * 1.5 + .03){ out.hidden++; if (s.done && !s.through) out.painted++; } else if (s.done) out.shown++; }
+      for (const s of now){ let out1 = 0; for (let k = 1; k < 40; k++) out1 = Math.max(out1, -room.holds(eye.map((v, j) => v + (s.p[j] - v) * k / 40))); if (out1 > s.size * 1.5 + .03){ out.hidden++; if (s.done && !s.through) maybe.push([t, now.indexOf(s)]); } else if (s.done) out.shown++; }
+    }
+    /* one may be painted with all of it clipped away: then the picture is the same without it */
+    const pen = inside.node.getContext("2d"), look = () => pen.getImageData(0, 0, inside.node.width, inside.node.height).data;
+    for (const [t, k] of maybe){
+      Recording.show(trip.beatAt ? trip.beatAt(t) : t); skip = -1; inside.draw(t); const a = look(); skip = k; inside.draw(t); const b = look(); skip = -1;
+      let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) n++; if (n > 2) out.painted++;
     }
     scenes.forEach((s, i) => { if (own[i]) s.sprites = own[i]; }); ride.t = at; ride.draw(); return out;
   });

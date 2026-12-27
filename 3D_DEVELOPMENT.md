@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — an oral drug
+### Active — an ageing red cell
+
+1. Review `lab/rides/spleen/ageing.html`. At the same sinus slit, watch the flexible cell squeeze through and the stiff cell stay in the red pulp. At the haem split predict which product can make new haemoglobin. Follow iron to hip marrow, then switch to bilirubin and follow it from the spleen to the liver. Try both routes backwards and in reduced motion.
+   - Blocked: Closing to the spleen page logged ERR_EMPTY_RESPONSE from Google Fonts in the timed ageing check. The ride stayed within budget at 116 faces and 0.7 / 4.2 ms per frame. All seven quick checks passed after the merge.
+   - Fact: Check the deformation against `lab/spleen/anatomy.js` and both carriers against the body journey. The pair illustrates two outcomes, not a trapping rate. The enlarged slit, cell orientation and timing are schematic. The iron close-up shows incorporation without modelling erythropoiesis time. The bilirubin route ends at conjugation and bile export.
+
+### Merged for review — an oral drug
 
 1. Review `lab/rides/kidneys/drug.html` with propranolol and `#digoxin`. Switch at the first pass, the later liver visit and the glomerular filter. Scrub backwards to check the gold metabolite becomes blue propranolol again. Follow unchanged violet digoxin on the same timeline of stops. Compare both clocks on phones.
    - Blocked: 545 faces, 3.8 / 37.5 ms per frame. Profile the opening villi at 0–0.04 s and rerun the timed suite. Closing to the kidney page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
@@ -250,9 +256,9 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 ### Next — rides in existing models
 
-Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
+The selected list ends with the ageing red cell. The twelve previous rides were merged for review in d656981. Their blocker notes describe the runs before the merge.
 
-1. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
+Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  {name:"ageing",folder:"spleen",file:"ageing.html",doors:0,
+    scripts:["../engine/still-model.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js"],
+    stops:["oldCell","slits","held","eaten","haemSplit","carrier","destination"].map(id=>[id])},
   {name:"drug",folder:"kidneys",file:"drug.html",texts:"drug-texts.js",doors:0,
     scripts:["shape.js","../gut/shape.js","../gut/villi.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js","../engine/capillary.js","../engine/still-model.js","vessels.js","drug.js","drug-page.js"],
     stops:["villi","absorb","portal","first","systemic","target","later","filtered","podocyte"].map(id=>[id])},
@@ -83,7 +86,7 @@ async function checkRide(browser, base, dir, timed, spec) {
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
   } else if (spec.name === "cholesterol") {
     assert((live + await site("organs/blood.html") + await site("organs/heart.html")).includes(JSON.parse(string)), "Missing source: "+string);
-  } else if (spec.name === "drug" || spec.name === "adrenaline" || spec.name === "calcium") {
+  } else if (spec.name === "ageing" || spec.name === "drug" || spec.name === "adrenaline" || spec.name === "calcium") {
     assert(live.includes(JSON.parse(string)), "Missing source excerpt: " + string);
   } else if (spec.name === "insulin") {
     assert(sources.includes(JSON.parse(string)), "Missing insulin excerpt: " + string);
@@ -140,6 +143,25 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if(spec.name==="ageing"){
+    const results=await page.evaluate(()=>{
+      const sample=Recording.slit,ends=[];
+      for(let i=0;i<1000;i++){
+        const s=sample(i/1000);
+        if(s.stiff&&s.y<=.12)throw Error("Stiff cell crossed the slit");
+        if(Math.abs(s.y)<.055&&s.sx*.148>.075)throw Error("Cell too wide for slit");
+      }
+      ride.go(4);
+      for(const i of [0,1,0]){
+        paths.children[i].click();ride.toggle();ride.go(6);
+        const entry=trip.phase(ride.t);ride.to(trip.end);
+        ends.push([entry,trip.phase(ride.t),trip.scenes[5].map.at(0)[0],trip.clock(3)]);
+      }
+      ride.go(0);
+      return [sample(.25).sx<.23,sample(.43).y<0,sample(.85).sx,ends];
+    });
+    assert.deepEqual(results,[true,true,1,[["Iron","Iron",-.42,9165],["Bilirubin","Conjugated",-1.42,9148],["Iron","Iron",-.42,9165]]]);
+  }
   if(spec.name==="drug"){
     const pharmacology=await site("explore/pharmacology.html");
     for(const text of ["const QH0 = 87","X0: 203, clr: .05","X0: 2, clr: 4.4"])assert(pharmacology.includes(text));

@@ -294,7 +294,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Immune response timing | neutrophils at a wound within hours; dendritic cells in the draining node in ~1–2 days; primary IgM ~day 5–7, IgG peak ~2 weeks; contraction of the clone by 90–95% | secondary response within 1–3 days, 10–100× more antibody, mostly IgG; flu incubation 1–4 days (~2), shedding 5–7 days in adults | body (infection ride) | `janeway10`; `amanna2007`; `krammer2018`, `carrat2008` (flu) |
 | Cerebral blood flow | ~700–750 mL/min (~14–15% of CO), autoregulated: the brain page uses 50 mL/100 g/min × 1.4 kg = 700 (grey matter ~80, white ~20), the body model 0.75 L/min | +~15% in the run (PaCO₂ 40); ~−20% in N3, about waking in REM; over-breathing to a PaCO₂ of 22 mmHg takes it to ~410 mL/min (−41%) in the brain page's model | body, brain | `guyton14` ch. 62; `cipolla2009`; `hoiland2019` (abstract looked up 2026-12-25: PaCO₂ the most potent regulator) |
 | Blood gases at altitude | 2,400 m (cabin): PIO₂ ~110, PaO₂ ~55–60 mmHg; 4,000 m: PaO₂ ~45, PaCO₂ ~32 | Everest summit, acclimatised: PB ~253, PaO₂ ~25–30, PaCO₂ ~7–13 mmHg, SaO₂ ~70%, pH ~7.5–7.7 | lungs, altitude (4300 m in the model: PaO₂ ~41, PaCO₂ ~33, SaO₂ ~80% on day 1; ICAO atmosphere, #156) | `west11` ch. 9; `west1983`; `grocott2009` |
-| Coronary dominance | ~85% right, ~8% left, ~7% co-dominant (the shares differ between populations) | the artery to the AV node comes from the right coronary in ~90% (96% of branches in one dissection series, 73% of hearts in another) | heart | `wu2024` (full text looked up 2026-12-24); `kawashima2018` (abstract looked up 2026-12-24) |
+| Coronary dominance | ~85% right, ~8% left, ~7% co-dominant (the shares differ between populations) | the artery to the AV node comes from the right coronary in ~90% (96% of branches in one dissection series, 73% of hearts in another); the artery to the SA node from the right coronary in ~60–70% and the circumflex in ~20–40% (68% and 22% pooled) | heart | `wu2024` (full text looked up 2026-12-24); `kawashima2018` (abstract looked up 2026-12-24); `vikse2016` (abstract looked up 2026-12-27) |
 | Haemoglobin P50 and 2,3-BPG at altitude | P50 ~27 mmHg at sea level | 2,3-BPG and the standard P50 rise within a day (+4 mmHg at 4,559 m); in the body alkalosis offsets much or all of it there, and takes P50 down to ~19 mmHg on the summit of Everest; the lungs page's model gives 29.4 after a week at 4,000 m and 20.4 on the summit | lungs, altitude | `lenfant1968`, `mairbaurl1990`, `winslow1984` (abstracts looked up 2026-12-24); `west11` ch. 6, 9 |
 | Gait loading | running: ~168 steps/min (a stride 1.4 times a second), peak vertical ground-reaction force ~2.5 × body weight (2–3), foot on the ground ~38% of the stride; walking ~110 steps/min, ~1.2 × body weight | peak leg-bone strain ~30 µε in bed, ~450 an ordinary day on your feet, ~700 walking, ~1,000 running (the bones page’s `STRAIN`); disuse remodelling below ~100 µε (`frost2003`, from memory); Achilles tendon ~6–8 × body weight in running | body, bones, muscles | `cavanagh1980`; `burr1996`; `komi2000`, `ker1987` (Achilles) |
 | Skeletal muscle blood flow and O₂ use | ~1 L/min (~20% of CO), ~60 mL O₂/min, a–v O₂ ~60 mL/L; ~0.8 L/min and ~45 mL/min asleep | ~11 L/min and ~1.7 L O₂/min in the run (a–v O₂ ~150 mL/L, ~70% of CO) | muscles | `guyton14` ch. 21, 85; `rowell1993` |
@@ -389,7 +389,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
 | 8s ✅ | Pharmacology page (`explore/pharmacology.html`) | 666 | 2026-12-26 | #166, #167 |
-| 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-23 | #169, #170 |
+| 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-27 | #169, #170 |
 | 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
@@ -399,8 +399,8 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,834 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-27 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,395 verified, 498 failed, 629 partial | 2026-12-27 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,844 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-27 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,405 verified, 499 failed, 636 partial | 2026-12-27 |
 | 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,097 citations removed | 2026-12-26 |
 
 ## First steps

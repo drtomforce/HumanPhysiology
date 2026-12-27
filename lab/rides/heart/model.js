@@ -221,7 +221,7 @@ function drawNear(ctx, list){
 }
 /* onto its own canvas, or over what is on another one */
 function draw(to = null){
-  const { ctx, w, h } = to || cv, low = slow || w < 480;
+  const { ctx, w, h } = to || cv, low = slow && !to?.still || w < 480; /* a still picture can take its time */
   if (!shape || low !== shape.low){ geometry(low); light(); } /* the new meshes start unlit */
   if (!col) palette();
   const start = performance.now();
@@ -256,9 +256,9 @@ function draw(to = null){
   if (!cam.bare){ for (const v of wires) drawWire(ctx, v, 0, v.n - 1, low ? .8 : .5); drawNodes(ctx); }
   if (cam.labels) drawLabels(ctx, w, h);
   if (onDraw) onDraw(ctx, p => { const c = [0, 0, 0], q = [0, 0]; xform(p, c, q, 1, true); return q; });
-  if (!low){
+  if (!low && !to?.still){
     if (samples >= 0) cost += Math.min(12, performance.now() - start);
-    if (++samples === 24){ slowWindows = cost / samples > 6 ? slowWindows + 1 : 0; slow = slowWindows >= 3; cost = samples = 0; }
+    if (++samples >= (to ? 8 : 24)){ /* a ride shows the heart for a few seconds only */ slowWindows = cost / samples > 6 ? slowWindows + 1 : 0; slow = slowWindows >= 3; cost = samples = 0; }
   }
 }
 /* the near wall, in a few flat tones: every face of one tone is a single path */

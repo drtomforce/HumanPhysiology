@@ -96,3 +96,17 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   sync();
   return Object.assign(ride, { frame, draw, sync, intro, go, to, toggle });
 }
+
+/* how many dots a pixel gets while the ride moves: fewer when the middle one of 45 frames takes over 24 ms. If even the fewest
+   bring nothing, as on a screen that shows only 30 pictures a second, all come back. Twice, a later stop tries them all again */
+function rideSharpness(most = () => Math.min(2, devicePixelRatio || 1)){
+  let dots = 2, limit = .024, before = 0, tries = 2, stop, skip = 4; const times = [], rest = () => { times.length = 0; skip = 4; }, set = v => { dots = v; rest(); };
+  return { get dots(){ return dots; }, rest, frame(real, at){
+    if (at !== stop){ stop = at; if (dots < 2 && !before && tries){ tries--; set(2); } }
+    if (skip){ skip--; return; }
+    times.push(real); if (times.length < 45) return; const middle = times.sort((a, b) => a - b)[22], now = Math.min(dots, most()); times.length = 0;
+    if (middle <= limit) before = 0;
+    else if (now > 1){ before ||= middle; set(Math.max(1, now * .75)); }
+    else if (before){ if (middle > before * .9){ limit = Math.max(middle, before) * 1.3; set(2); } before = 0; }
+  } };
+}

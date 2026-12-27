@@ -35,8 +35,7 @@ function ssSecretion(G, b, su, amp){
   }
   function mark(ctx,{x,y,r},sugar){
     ctx.save();
-    ctx.fillStyle="#241630aa";ctx.strokeStyle=sugar?"#ffefb0":"#afffee";ctx.lineWidth=1.6;
-    ctx.beginPath();ctx.arc(x,y,r*1.95,0,7);ctx.fill();ctx.stroke();
+    M.glow(ctx,x,y,1.5*r);
     molecule(ctx,x,y,r,sugar);ctx.restore();
   }
   const granule=M.trip({length:4.7,end:.58,keys:[[0,0],[.58,1]],

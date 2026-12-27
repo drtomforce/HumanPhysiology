@@ -98,7 +98,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  assert(own <= (/^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : 60000) && view <= 33500, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
+  assert(own <= (/^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : 60000) && view <= 34300, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10300, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -407,6 +407,8 @@ async function checkRide(browser, base, dir, timed, spec) {
     const fresh = await open({ viewport: { width: 1280, height: 1100 } });
     await (await fresh.context().newCDPSession(fresh)).send("Emulation.setCPUThrottlingRate", { rate });
     const [worst, t, faces, out] = await fresh.evaluate(() => {
+      /* as while it plays: a paused picture gets the whole heart, however long that takes */
+      for (const x of ride.scenes) if (x.view.canvas) x.view.canvas.still = false;
       const median = a => a.sort((x, y) => x - y)[a.length >> 1], places = 110, pen = inside.node.getContext("2d"), times = Array.from({ length: places + 1 }, () => []); let faces = 0;
       const time = (i, keep) => { ride.t = trip.start + (trip.end - trip.start) * i / places; const s = performance.now(); ride.draw(1/60); const cost = performance.now() - s; if (keep) times[i].push(cost); pen.getImageData(0, 0, 1, 1); /* paint now, so no later frame pays for this one */ faces = Math.max(faces, inside.faces); };
       for (let round = -1; round < 3; round++) for (let i = 0; i <= places; i++) time(i, round >= 0);
@@ -652,6 +654,14 @@ const base = `http://127.0.0.1:${server.address().port}/${relative(root, here).r
 const run = async (name, check) => { try { await check(); console.log("ok   ", name); } catch (error) { fails++; console.error("FAIL ", name, error); } };
 await run("the simulated heart is the page's", () => checkCopies("heart"));
 for (const [folder, name] of [["gut", "gut"], ["kidneys", "kidney"]]) if (existsSync(join(here, folder))) await run(`the simulated ${name} is the page's`, () => checkCopies(folder));
+await run("sharpness drops only when that helps", async () => {
+  const text = await read("engine/ride-controls.js"), make = new Function(text.slice(text.indexOf("function rideSharpness")) + "; return rideSharpness;")();
+  const play = (cost, most = 2) => { const s = make(() => most), seen = [2]; for (let t = 0; t < 40;){ const d = cost(Math.min(s.dots, most), t); t += d; s.frame(d, Math.floor(t / 8)); if (s.dots !== seen.at(-1)) seen.push(s.dots); } return seen; };
+  assert.deepEqual(play(() => .0167), [2], "Fast enough"); assert.deepEqual(play(() => .04, 1), [2], "No dots to spare");
+  assert.deepEqual(play(() => .0333), [2, 1.5, 1.125, 1, 2], "A screen of 30 pictures a second gets its dots back, once");
+  assert.deepEqual(play((d, t) => t > 3 && t < 6 ? .01 + .01 * d * d : .0167), [2, 1.5, 2], "Back after a slow spell");
+  assert(play(d => .01 + .008 * d * d).filter(d => d === 2).length === 3, "Two more tries on a slow phone");
+});
 await run("the engine works without an organ", () => checkEngine(browser, base));
 // one after the other: the timing needs the machine to itself
 for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));

@@ -8,7 +8,7 @@ function wholeHeart(end, gone, stop = { id: "sWave", t: 0, still: end * .25 }, f
     Object.assign(cam, { yaw, ty: yaw, pitch, tp: pitch, labels: false, bare: true, whole: true });
     const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * .62); g.addColorStop(0, R3D.rgbs(R3D.cmix(deep, [255, 214, 190], .3))); g.addColorStop(1, R3D.rgbs(deep)); ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.w, canvas.h);
     /* clear of the map */
-    const X = w * .5 - Math.max(0, w - h) * .5, Y = h * .52; ctx.save(); ctx.translate(X - w / 2 * zoom, Y - h / 2 * zoom); ctx.scale(zoom, zoom); heart.step(0, 0); heart.draw({ ctx, w, h }); ctx.restore(); Object.assign(cam, was, { whole: false });
+    const X = w * .5 - Math.max(0, w - h) * .5, Y = h * .52; ctx.save(); ctx.translate(X - w / 2 * zoom, Y - h / 2 * zoom); ctx.scale(zoom, zoom); heart.step(0, 0); heart.draw({ ctx, w, h, still: canvas.still }); ctx.restore(); Object.assign(cam, was, { whole: false });
     /* the place reached last, named until the wave is there */
     const a = gone && smooth(.1, .2, t / end) * (1 - smooth(gone, gone + .06, t)); if (!a) return;
     const [x, y] = heart.at(last).map((v, i) => (v - [w, h][i] / 2) * zoom + [X, Y][i]), up = y - h * .13;

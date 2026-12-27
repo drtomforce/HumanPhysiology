@@ -153,6 +153,9 @@ for (const scheme of ["light", "dark"]){
     const r = await page.evaluate(() => { const A = window.__altitude; return { alt: A.P.alt, sat21: A.Sim.s.sat21, hb: A.Sim.s.hb21 }; });
     ok(r.alt > 0 && Number.isFinite(r.sat21) && r.sat21 > 40 && r.sat21 < 100 && r.hb >= 150, `scenario ${id}: ${r.alt} m, saturation at three weeks ${r.sat21.toFixed(0)}%, Hb ${r.hb.toFixed(0)} g/L`);
   }
+  /* the same height reached in ten days and in one: a worse arrival, the same end */
+  const pace = await page.evaluate(() => { const A = window.__altitude, r = id => { const p = { ...A.DEFAULTS, ...OrganPage.get("alter.scenarios").find(s => s.id === id).params }; return A.summarise(A.run(p), Math.max(1, p.up)); }; return { slow: r("trek"), fast: r("rush") }; });
+  ok(pace.fast.sat1 < pace.slow.sat1 - 1 && pace.fast.ph1 > pace.slow.ph1 && Math.abs(pace.fast.sat21 - pace.slow.sat21) < .5, `5000 m in a day against ten: arrival ${pace.fast.sat1.toFixed(0)}% against ${pace.slow.sat1.toFixed(0)}%, the same ${pace.fast.sat21.toFixed(0)}% at three weeks`);
   await page.click("[data-alt-reset]");
   await page.waitForTimeout(250);
   const reset = await page.evaluate(() => JSON.stringify(window.__altitude.P) === JSON.stringify(window.__altitude.DEFAULTS));

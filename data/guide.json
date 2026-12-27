@@ -1353,6 +1353,7 @@
       "title": "The right dose",
       "blurb": "Follow a dose through the liver and past it, watch daily tablets build up, then find the dose that suits a woman whose kidneys are failing.",
       "minutes": 7,
+      "next": "thin-air",
       "steps": [
         {
           "target": ".gx-otp",
@@ -1550,6 +1551,238 @@
             "hs": "That's the tour: the right dose depends on the body that takes it. Here is her small dose in four people. In whom does it stay in the window?",
             "college": "End of the tour. Her 62.5 µg in four patients: right for a GFR of 25, too little for the others. Then choose propranolol, which the liver clears, and compare the cirrhosis row.",
             "phd": "End of the tour. Her 62.5 µg in four patients: only the GFR matters much for digoxin. Switch to propranolol and hepatic function takes over."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "thin-air",
+      "page": "altitude",
+      "title": "Thin air",
+      "blurb": "Take one person up a mountain, watch the lungs, the kidneys and the bone marrow answer in turn, then find out why climbing slowly matters.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "High on a mountain every breath holds less oxygen, yet people live and climb there. This tour takes one person up to see how the body copes, first in minutes, then days, then weeks.",
+            "hs": "Fly to a high city and your blood carries less oxygen within minutes. This tour follows one person up, to see how the lungs, the kidneys and the bone marrow each answer in their own time.",
+            "college": "Acclimatisation runs on three clocks: ventilation in minutes, renal compensation in days, red cells in weeks. This tour follows one adult through all three, then asks why the speed of the climb matters.",
+            "phd": "Three responses on three time scales: the hypoxic ventilatory response, renal bicarbonate loss and erythropoiesis. One modelled adult at rest, at 3400 m, then at 5000 m by two ascent profiles."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#altFig",
+          "scroll": "#altFig",
+          "text": {
+            "ms": "These bars show how hard oxygen pushes: in the air, in the tiny air sacs of the lungs, and in the blood. It needs that push to get in. Tap the air sacs.",
+            "hs": "The bars show oxygen's pressure at each step: air, air sacs, blood. It drops a little each time, and that slope drives oxygen into the body. Tap the air sacs.",
+            "college": "The oxygen cascade at sea level: inspired air, alveolar gas, arterial blood. Everything downstream depends on where it starts. Tap the air sacs.",
+            "phd": "The oxygen cascade at sea level, from P_IO₂ through P_AO₂ to P_aO₂. Tap the air sacs for the alveolar gas equation."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#altFig [data-part=\"alveoli\"]"
+          }
+        },
+        {
+          "target": "#wSliders .sl:has(#sl-alt)",
+          "text": {
+            "ms": "Now fly up. Drag this slider to 3400 m, as high as some cities in the Andes.",
+            "hs": "Now fly this person straight up from sea level. Drag the sleeping altitude to 3400 m, the height of some cities in the Andes.",
+            "college": "Take this adult straight up, with no staged ascent: drag the sleeping altitude to 3400 m.",
+            "phd": "An unacclimatised adult with a normal hypoxic drive, ascending at once: drag the sleeping altitude to 3400 m."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-alt",
+            "from": 3400,
+            "to": 3400
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#wRO1",
+          "scroll": "#wRO1",
+          "scenario": "fly-high",
+          "text": {
+            "ms": "A day after landing, the blood is only {ro:sat1} full of oxygen. At home it was 97%. The body noticed within minutes and breathes more: {ro:ve1}, up from 6.",
+            "hs": "A day after landing, the saturation is {ro:sat1}, down from 97%. Sensors in the neck, the carotid bodies, felt the low oxygen within minutes and raised the breathing from 6 to {ro:ve1}.",
+            "college": "Day 1: P_aO₂ {ro:pao21} and SaO₂ {ro:sat1}. The carotid bodies have raised ventilation from 6 to {ro:ve1}, only a little, because something is holding it back.",
+            "phd": "Day 1: P_aO₂ {ro:pao21}, SaO₂ {ro:sat1}, V̇E {ro:ve1} (sea level 6.0). The hypoxic ventilatory response is there, but restrained."
+          },
+          "do": {
+            "type": "next",
+            "label": "Why so little?"
+          }
+        },
+        {
+          "target": "#wRO1 .ro:has([data-ro=\"ph1\"])",
+          "scroll": "#wRO1",
+          "scenario": "fly-high",
+          "text": {
+            "ms": "Breathing more also blows away carbon dioxide, a waste gas that makes blood a bit acid. With less of it the blood turns less acid, and that tells the body to stop breathing so hard. It's a brake.",
+            "hs": "Breathing harder also washes out carbon dioxide: it is {ro:paco21}, not 40. That makes the blood alkaline, pH {ro:ph1}, and an alkaline blood holds the breathing back. It works like a brake.",
+            "college": "The extra ventilation lowers P_aCO₂ to {ro:paco21} and raises the pH to {ro:ph1}: a respiratory alkalosis, which restrains the very drive that caused it.",
+            "phd": "P_aCO₂ {ro:paco21}, pH {ro:ph1}: hypocapnic alkalosis opposes the hypoxic drive at the central and peripheral chemoreceptors. Ventilation settles where the two balance."
+          },
+          "do": {
+            "type": "next",
+            "label": "Who lifts the brake?"
+          }
+        },
+        {
+          "target": "#wRO21 .ro:has([data-ro=\"hco321\"])",
+          "scroll": "#wRO21",
+          "scenario": "fly-high",
+          "text": {
+            "ms": "The kidneys do. Over several days they let some bicarbonate, which makes blood less acid, go out in the urine. The brake eases, and breathing can rise further, to {ro:ve21}.",
+            "hs": "The kidneys, over days. They let bicarbonate go in the urine, from 24 down to {ro:hco321}. The pH comes back towards normal, the brake eases, and breathing climbs to {ro:ve21}.",
+            "college": "The kidneys: bicarbonate falls from 24 to {ro:hco321} over days, the pH returns to {ro:ph21}, and ventilation climbs to {ro:ve21}. This is ventilatory acclimatisation.",
+            "phd": "Renal compensation: HCO₃⁻ {ro:hco321}, pH {ro:ph21}, V̇E {ro:ve21}, P_aCO₂ {ro:paco221}. In people the carotid bodies also grow more sensitive; the model folds that into this one term."
+          },
+          "notice": {
+            "ms": "In real people this first week often helps more than it does in this simple model.",
+            "hs": "In six men taken to 4300 m, resting saturation rose from 78% to 88% in eight days: a bigger gain than this simple model shows.",
+            "college": "At 4300 m, resting SaO₂ rose from 78.4% on day 1 to 87.5% on day 8, then stayed level (Bender 1989). The model's gain is smaller.",
+            "phd": "Pikes Peak, 4300 m, six men: resting SaO₂ 78.4% on day 1, 87.5% on day 8, 86.4% on day 20 (Bender 1989). The model has the time course but understates the gain."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#bloodChart",
+          "scroll": "#bloodChart",
+          "scenario": "fly-high",
+          "text": {
+            "ms": "The slowest helper is the bone marrow, where red cells are made. A hormone called EPO tells it to make more, but that takes weeks. See the hormone jump in the first days, and the red blood pigment climb after it.",
+            "hs": "Last come the red cells. The kidneys release erythropoietin (EPO), which peaks in the first days, and the marrow answers over weeks. Most of the early rise in haemoglobin is only the blood losing water.",
+            "college": "EPO peaks within a day or two and falls as oxygen content recovers. Haemoglobin rises to {ro:hb21} by day 21: at first from a smaller plasma volume, and only slowly from new red cells.",
+            "phd": "EPO tracks the CaO₂ deficit and peaks at about a day here. Hb reaches {ro:hb21} from 150 at day 21; at this height most of that is still plasma volume contraction, not red cell mass."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#q-altitude-three-weeks",
+          "scroll": "#q-altitude-three-weeks",
+          "text": {
+            "ms": "Your turn, and higher. A trekker walks up to 5000 m over ten days and stays. Can her body get back to normal? Choose, then press Run it.",
+            "hs": "Your turn, and higher. A trekker walks up to 5000 m over ten days and stays there. Choose what three weeks do for the oxygen in her blood, then press Run it.",
+            "college": "Now 5000 m, over ten days. Commit to what acclimatisation restores, saturation or content, then press Run it.",
+            "phd": "A ten-day ascent to 5000 m, followed to day 21. Predict which variable recovers, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-altitude-three-weeks .q-run"
+          }
+        },
+        {
+          "target": "#q-altitude-three-weeks .q-res",
+          "scroll": "#q-altitude-three-weeks .q-res",
+          "scenario": "trek",
+          "text": {
+            "ms": "Her blood is still only {ro:sat21} full of oxygen, because the air up there stays thin. But it now has more red pigment to carry oxygen with, so each litre holds {ro:cao221}, not so far from the 196 at home.",
+            "hs": "Her saturation is only {ro:sat21} after three weeks. But with haemoglobin up from 150 to {ro:hb21}, each litre of blood carries {ro:cao221} of oxygen, against 196 at sea level.",
+            "college": "SaO₂ stays at {ro:sat21}, but haemoglobin is {ro:hb21}, so the arterial content is {ro:cao221}, against 196 at sea level. Content is haemoglobin × 1.34 × saturation.",
+            "phd": "SaO₂ {ro:sat21}, Hb {ro:hb21}, CaO₂ {ro:cao221} (sea level 196): a saturation down by a fifth, a content down by about a tenth. V̇O₂max is still only {ro:vo2max}."
+          },
+          "do": {
+            "type": "next",
+            "label": "What if she rushed?"
+          }
+        },
+        {
+          "target": "#wSliders .sl:has(#sl-up)",
+          "scenario": "trek",
+          "text": {
+            "ms": "She took ten days to walk up. What if she got there in one? Drag this slider from 10 to 1.",
+            "hs": "She took ten days over the climb. Now rush it: drag the days to get up there from 10 to 1.",
+            "college": "Same height, no time to acclimatise on the way: drag the ascent from 10 days to 1.",
+            "phd": "Same sleeping altitude, different profile: drag the ascent from 10 days to 1."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-up",
+            "from": 1,
+            "to": 1
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#wMsg",
+          "scroll": "#wMsg",
+          "scenario": "rush",
+          "text": {
+            "ms": "On arrival her blood is {ro:sat1} full of oxygen, not 75%. That looks like a small change, but her body has had no time to adjust, and her risk of altitude sickness is now high: headache, feeling sick, no energy.",
+            "hs": "She arrives with a saturation of {ro:sat1} instead of 75%, and ends at the same {ro:sat21}. What the slow climb bought was safety: by the usual rules her risk of altitude sickness has gone from moderate to high.",
+            "college": "Arrival SaO₂ is {ro:sat1} rather than 75%, with pH {ro:ph1}; day 21 is unchanged at {ro:sat21}. The profile changes the journey, not the end point, and the rule-based risk of acute mountain sickness goes from moderate to high.",
+            "phd": "Arrival SaO₂ {ro:sat1} (75% when staged), pH {ro:ph1}; day 21 identical at {ro:sat21}. The risk category, a rule on sleeping altitude and ascent rate, goes from moderate to high. The illness itself isn't modelled."
+          },
+          "notice": {
+            "ms": "If it gets bad, the lungs can fill with fluid or the brain can swell. That is an emergency.",
+            "hs": "The severe forms, fluid in the lungs or a swelling brain, can kill within a day or so. They need descent at once.",
+            "college": "The severe forms are high-altitude pulmonary oedema and cerebral oedema: emergencies that need descent at once.",
+            "phd": "The severe forms, HAPE and HACE, need immediate descent, with oxygen and drugs (nifedipine; dexamethasone) as adjuncts."
+          },
+          "do": {
+            "type": "next",
+            "label": "What helps?"
+          }
+        },
+        {
+          "target": "#wSliders .sl:has(#sl-down)",
+          "scenario": "rush",
+          "text": {
+            "ms": "The surest cure is simple: go down. Drag this slider to day 3.",
+            "hs": "The surest treatment is to go down. Drag this slider from stay to day 3.",
+            "college": "Descent is the definitive treatment: drag the day she comes down to day 3.",
+            "phd": "Remove the stimulus: set descent to day 3, a one-day ramp back to sea level in this model."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-down",
+            "from": 3,
+            "to": 3
+          },
+          "phoneAbove": true
+        },
+        {
+          "target": "#gasChart",
+          "scroll": "#gasChart",
+          "text": {
+            "ms": "Look at the line for oxygen in the blood. It jumps back up as soon as she comes down. The kidneys' work is slower to undo: the blood stays a little too acid for a few days.",
+            "hs": "The saturation comes back as she descends. Bicarbonate takes days to return, so the pH dips below normal first: the kidneys' help, no longer needed, now shows as a mild acidosis.",
+            "college": "SaO₂ recovers with the descent, but bicarbonate lags by days, so the pH undershoots: a brief metabolic acidosis, the compensation left without its cause.",
+            "phd": "SaO₂ and P_aCO₂ follow the ramp; HCO₃⁻ recovers with a three-day time constant, so the pH undershoots to about 7.36. Three clocks again, now running backwards."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#cmpChart",
+          "scroll": "#compare",
+          "text": {
+            "ms": "That's the tour: lungs in minutes, kidneys in days, marrow in weeks. Here are four heights side by side. At which ones does the blood stay at 90% or more?",
+            "hs": "That's the tour: lungs in minutes, kidneys in days, marrow in weeks. Here are four heights side by side. Which ones keep the saturation at 90% or more, and why does it fall so fast higher up?",
+            "college": "End of the tour. Four heights at once: see where saturation leaves the flat top of the dissociation curve. Then turn the hypoxic drive down in Three weeks and compare.",
+            "phd": "End of the tour. Four altitudes on one model: the losses grow as P_aO₂ moves onto the steep part of the curve. Then scale the hypoxic drive and see how much rests on it."
           },
           "do": {
             "type": "next",

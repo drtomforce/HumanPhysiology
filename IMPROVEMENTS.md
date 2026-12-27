@@ -315,8 +315,7 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.1 The guide
 - A way to reach the explore pages other than by a tour or by chips on other pages (a site map in the Guide panel was tried and judged too much).
-- The DKA tour's last step on the treatment itself (the homeostasis pH loop); *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
-- On a phone, the slider asked for at step 4 of *Losing blood* and of *Going for a run* stops behind the page's header: use `phoneAbove` in place of `scroll`, as *The right dose* does.
+- *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
 
 ### 10.2 A calm body view
 - A system card's first journey with *more journeys*; *Today's plan* (it repeats the timeline's bands) and *Look closer* folded; the vitals as a swipeable strip on phones; Ctrl+F doesn't find what Simple hides on the body (`hidden="until-found"` would, as on the organ pages).

@@ -23,6 +23,8 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  { name: "calcium", folder: "muscles", file: "calcium.html", doors: 0, scripts: ["../engine/still-model.js"],
+    stops: ["fibre","release","bind","bridge","pull","pump","detach","rest"].map(id=>[id]) },
   { name: "plaque", folder: "heart", file: "plaque.html", texts: "plaque-texts.js", doors: 0,
     scripts: ["../engine/cells.js","plaque.js","plaque-page.js"],
     stops: ["lad","ldl","foam","plaque","cap","reserve","demand","outcome"].map(id=>[id]) },
@@ -73,8 +75,8 @@ async function checkRide(browser, base, dir, timed, spec) {
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
-  } else if (spec.name === "adrenaline") {
-    assert(live.includes(JSON.parse(string)), "Missing heart excerpt: " + string);
+  } else if (spec.name === "adrenaline" || spec.name === "calcium") {
+    assert(live.includes(JSON.parse(string)), "Missing source excerpt: " + string);
   } else if (spec.name === "insulin") {
     assert(sources.includes(JSON.parse(string)), "Missing insulin excerpt: " + string);
   } else if (spec.name === "amino") {
@@ -130,6 +132,23 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if (spec.name === "calcium"){
+    const model=await read("muscles/recording.js");
+    assert(live.includes(model.slice(model.indexOf("const CA_REST"),model.indexOf("  const K=ecConsts(DEFAULTS)")).trim()));
+    const sample=await page.evaluate(()=>{
+      const [rest,release,bind,bridge,pull,pump,detach,end]=trip.stops.map(s=>Recording.at(s.t));
+      const crossings=[];
+      for(let i=0;i<2700;i++){
+        const [x,y]=trip.map.at(i/1000);
+        if(Math.abs(y-.48)<.002)crossings.push(x);
+      }
+      return [Math.abs(rest.ca-end.ca)<.001, release.ca>1, bind.th>.4,
+        bridge.heads.includes("A1"),pull.heads.includes("A2"),pull.length<rest.length,
+        pump.ca<.1,detach.heads.every(h=>h==="D"),end.length===rest.length,
+        crossings.length>1,crossings[0]===-.36,Math.abs(crossings.at(-1)-.42)<.001];
+    });
+    assert(sample.every(Boolean),"Twitch sequence "+sample);
+  }
   if (spec.name === "plaque"){
     const result = await page.evaluate(()=>{
       const sample=t=>{

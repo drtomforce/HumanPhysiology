@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — dietary lipids from butter to tissue (`bite:fat`)
+### Active — coronary atherosclerosis over 30 years
+
+1. Review `lab/rides/heart/plaque.html` with `#intact` and `#rupture`. Scrub from the final clot back to year zero and compare the lumen with the cross-section. Check both endings on phones. Years and narrowing illustrate one possible course. Cell sizes and motion are schematic.
+   - Blocked: 3.8 / 28.1 ms per frame (927 faces). At 4× CPU slowdown the inside view at 3.56 s and Outside (17.5 ms) exceed 12 ms. Profile both and rerun the timed suite. Closing to the heart page also logged ERR_EMPTY_RESPONSE from Google Fonts. The seven quick checks passed.
+   - Fact: Check the sequence from LDL retention through foam cells and a fibrous cap, reduced coronary flow reserve and possible rupture with thrombosis against the heart and blood pages. The final acute event is optional.
+
+### Paused — dietary lipids from butter to tissue (`bite:fat`)
 
 1. Review `lab/rides/gut/lipids.html` with both endings (`#muscle` and `#storage`). Compare the lacteal with the villus capillary in `starch.html`. Scrub back through the brush border and check that the fatty acid leaves the micelle before uptake. Look for the green bile salts and the teal chylomicron coat.
    - Blocked: 4.3 / 30.3 ms per frame (614 faces), over both limits near the ampulla at 1.43 s. Profile the duodenum and rerun the complete timed suite on the reference machine. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the gut page. The seven quick checks passed.

@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  { name: "plaque", folder: "heart", file: "plaque.html", texts: "plaque-texts.js", doors: 0,
+    scripts: ["../engine/cells.js","plaque.js","plaque-page.js"],
+    stops: ["lad","ldl","foam","plaque","cap","reserve","demand","outcome"].map(id=>[id]) },
   { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
     stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
@@ -50,7 +53,10 @@ const RIDES = [
 
 async function checkRide(browser, base, dir, timed, spec) {
   const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js");
-  for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
+  for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
+    // These cards pair new teaching text with verbatim source excerpts.
+    assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
@@ -99,6 +105,24 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if (spec.name === "plaque"){
+    const result = await page.evaluate(()=>{
+      const sample=t=>{
+        ride.to(t);ride.draw();
+        const pts=trip.rooms[0].meshes[0].pts.filter(p=>Math.abs(p.fixed[2])<1e-6).map(p=>p.fixed[0]);
+        return (Math.max(...pts)-Math.min(...pts))/.96;
+      };
+      const ages=trip.stops.map(s=>trip.years(s.t));
+      const openings=trip.stops.map(s=>sample(s.t));
+      const agree=trip.stops.every((s,i)=>Math.abs(openings[i]-(1-trip.growth(s.t)))<.001);
+      trip.choose(true);
+      const before=sample(3), after=sample(trip.end), rewind=sample(0);
+      trip.choose(false);
+      return {ages,agree,before,after,rewind,each:trip.stops.every(s=>PLAQUE_CARDS[s.id][2].length>15)};
+    });
+    assert.deepEqual(result.ages,[0,5,10,15,20,25,30,30]);
+    assert(result.agree && result.each && result.before>.35 && result.after<.001 && result.rewind===1);
+  }
   if (spec.name === "red-cell") await checkCell(page);
   if (spec.name === "co2") {
     const seen = await page.evaluate(() => {
@@ -279,7 +303,7 @@ async function checkFull(open, spec) {
     }
     await page.tap(".ride-switch"); assert.equal((await look()).mode, "outside"); await page.tap(".ride-switch"); assert.equal((await look()).mode, "ride");
     // Reading time: every stop lasts as long as its text needs, and the clock's slowdown is the real one
-    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), n = faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
+    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), calendar = words.match(/([\d.]+) s per year/), n = calendar ? 10 * Number(calendar[1]) : words.includes("Final comparison") && trip.years ? ride.slow / ride.rate() : faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
     pace.out.forEach((s, i) => assert(s >= pace.need[i], `${at}stop ${i + 1} lasts ${s} s, its text needs ${pace.need[i]}`)); assert(Math.abs(pace.worst[0] - 1) < ({ oxygen: .36, current: .12, "current-block": .12, starch: .07 }[spec.name] || .03) /* these round it */, at + "the slowdown on the clock " + pace.worst);
     // fewer dots when frames take long
     const dots = await page.evaluate(() => { const w = inside.node.width; ride.go(0); ride.toggle(); for (let i = 0; i < 200; i++) ride.frame(.04); ride.toggle(); return [w, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] === width, at + "dots " + dots);

@@ -1,7 +1,7 @@
-/* What the page's own model says about this meal: toast and jam, whose starch the ride follows. Each scene keeps the
+/* What the page's own model says about this meal: toast for starch, a mixed meal for lipids. Each scene keeps the
    squeezing of the muscle for the stretch of time it shows. */
 const Recording = (() => {
-  const R = Gut.meal("toast"), PEAK = { stomach: .52, duodenum: .74 };
+  const R = Gut.meal(document.documentElement.dataset.meal === "mixed" ? "mixed" : "toast"), PEAK = { stomach: .52, duodenum: .74 };
   /* a stretch from a minute on. force(s): 0 at rest, 1 for the strongest squeeze, s seconds after its start */
   function stretch(site, minute, seconds, before = 20){
     const list = Gut.waves(site, minute, seconds + before), force = s => { const x = clamp((s + before) * 50, 0, list.length - 1.001), i = Math.floor(x); return Math.min(1, lerp(list[i], list[i + 1], x - i) / PEAK[site]); };

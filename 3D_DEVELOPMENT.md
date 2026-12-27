@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — urea from liver to urine (`drop:urea`)
+### Active — dietary lipids from butter to tissue (`bite:fat`)
+
+1. Review `lab/rides/gut/lipids.html` with both endings (`#muscle` and `#storage`). Compare the lacteal with the villus capillary in `starch.html`. Scrub back through the brush border and check that the fatty acid leaves the micelle before uptake. Look for the green bile salts and the teal chylomicron coat.
+   - Blocked: 4.3 / 30.3 ms per frame (614 faces), over both limits near the ampulla at 1.43 s. Profile the duodenum and rerun the complete timed suite on the reference machine. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the gut page. The seven quick checks passed.
+2. Check the schematic lymph route on the map, the cut from venous entry to a tissue capillary and the readability of the ending on phones. The gut uses the mixed meal. Travel times, particle sizes, cell interiors, vessel shapes and positions beyond the jejunum are illustrative. Heart and lung transit is skipped.
+
+### Paused — urea from liver to urine (`drop:urea`)
 
 1. Compare `lab/rides/kidneys/urea-little.html` (one return from the inner collecting duct to the thin descending limb) with `urea.html` (direct passage). Check the gold nitrogen marker, the map at both ends of the crossing and the urine osmolality against the water model. Scrub back through the filter and switch hydration in About this ride.
    - Blocked: direct 4.0 / 26.0 ms per frame (508 faces, glomerulus), recycling 3.1 / 15.0 (512 faces, drainage), both over 12 ms at 4×. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the kidney page. Recheck on the reference machine and run the complete timed suite before merging. All seven quick checks passed.
@@ -190,8 +196,7 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 ### Next — follow a molecule
 
-1. **Dietary lipids** (`bite:fat`). Reuse the starch ride through the villus. Show bile, lipase, micelles and chylomicron assembly. Enter the lacteal, follow the thoracic duct to venous blood and offer muscle use or storage. Compare the route with glucose.
-2. **Later candidates** (await owner choice). Glucose reclamation, amino acids, sodium, insulin, adrenaline, calcium, cholesterol, a drug and an ageing red cell. Consider a prediction at each branch and paired rides where the routes diverge.
+1. **Later candidates** (await owner choice). Glucose reclamation, amino acids, sodium, insulin, adrenaline, calcium, cholesterol, a drug and an ageing red cell. Consider a prediction at each branch and paired rides where the routes diverge.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

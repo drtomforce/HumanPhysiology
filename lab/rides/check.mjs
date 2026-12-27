@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
+    stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
   ...["urea-little", "urea"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "urea-texts.js",
     scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "urea.js", "urea-page.js"], doors: 2,
     stops: ["ureaCycle", "renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct",
@@ -107,6 +110,18 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
+  if (spec.name === "lipids") {
+    const seen = await page.evaluate(() => {
+      const sample = t => { ride.to(t); ride.draw(); return trip.phase(t); };
+      const path = [0,7,8,11,12,13,14,15].map(i=>sample(trip.stops[i].still));
+      const end = sample(trip.end);
+      trip.choose(true);
+      const other = sample(trip.end);
+      trip.choose(false);
+      return [path, end, other, sample(0), Recording.lag];
+    });
+    assert.deepEqual(seen, [["Fat drop","Emulsion","Fatty acid","Micelle","Chylomicron","Chylomicron","Chylomicron","Chylomicron"],"Fuel","Stored fat","Fat drop",23.75]);
+  }
   if (spec.name.startsWith("urea")) {
     const dry = spec.name === "urea-little";
     const seen = await page.evaluate(() => {

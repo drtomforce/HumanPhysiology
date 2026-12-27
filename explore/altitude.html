@@ -601,6 +601,17 @@ html.calm:not(.gx-pins) #panelInner .hint{ display:none; }
 /* the side panel's long text: a few lines, then Read more */
 html.calm .gx-rm{ display:inline-block; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--accent); font:600 13px var(--sans); cursor:pointer; }
 html.calm .gx-rm[hidden]{ display:none; }
+/* the panel's folds: a system's other journeys, Today's plan, Look closer. Folded parts are hidden="until-found", so Ctrl+F opens them */
+.gx-fold{ display:none; }
+html:not(.calm) .gx-jour{ display:inline; }
+html.calm .gx-fold{ display:flex; align-items:center; gap:10px; width:100%; margin:12px 0; padding:10px 14px; border:1px dashed var(--line-strong); border-radius:12px; background:none; color:var(--ink); font:600 14px var(--sans); text-align:left; cursor:pointer; }
+.gx-fold:hover{ border-color:var(--ink); }
+.gx-fold:focus-visible{ outline:2px solid var(--gx); outline-offset:2px; }
+.gx-fold span{ flex:1; font-weight:400; font-size:13px; color:var(--muted); }
+.gx-fold svg{ flex:none; transition:transform .2s; }
+.gx-fold[aria-expanded="true"] svg{ transform:rotate(180deg); }
+html.calm .gx-folded-label{ display:none; }
+#panelInner [hidden="until-found"]{ margin-top:0; margin-bottom:0; padding-top:0; padding-bottom:0; border:0; }
 html.calm:not(.gx-read-open) #panelInner .lede{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
 html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
 /* phones: the intro and the tour above the body */
@@ -617,8 +628,7 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
   html.calm .brand .brand-title{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   html.calm .brand-logo{ height:28px; }
   html.calm .levels{ margin-left:auto; flex-wrap:nowrap; }
-  /* the panel under the body: no Today's plan (the timeline jumps there), the organs two to a row */
-  html.calm #panelInner .follow-label:has(+ .sched), html.calm #panelInner .sched{ display:none; }
+  /* the panel under the body: the organs two to a row */
   html.calm #panelInner .topic-list{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:12px; }
   html.calm #panelInner .topic-list button{ grid-template-columns:auto minmax(0,1fr); gap:0 9px; min-height:48px; padding:6px 2px; height:100%; }
   html.calm #panelInner .topic-list .tl-glyph{ grid-row:auto; width:28px; height:28px; }
@@ -5538,6 +5548,39 @@ renderAll(); drawFig(); drawGas(); drawBlood(); drawCompare();
     const inner = $("#panelInner");
     if (inner){
       let t = 0;
+      /* folds: [state key, the part, its button's text]. Made again whenever the panel is redrawn, before it is painted */
+      const FOLDS = [
+        ["gx-jour-open", () => {
+          const card = $(".sys-card", inner); if (!card) return null;
+          const had = $(".gx-jour", card); if (had) return had;
+          const all = [...card.children].filter(n => n.matches("button.follow-btn")), first = all.find(n => n.matches(".primary")) || all[0], rest = all.filter(n => n !== first);
+          if (rest.length < 2) return null;          /* a fold in place of one button saves nothing */
+          const d = document.createElement("div"); d.className = "gx-jour"; first.after(" ", d);
+          rest.forEach(n => d.append(n, " "));
+          return d;
+        }, n => [`${n.children.length} more journeys`, ""]],
+        ["gx-plan-open", () => $(".sched", inner), () => ["Today’s plan", "tap to jump"]],
+        ["gx-look-open", () => $(".topic-list", inner), n => ["Look closer", `${n.children.length} organs`]]
+      ];
+      const fold = () => {
+        const calm = html.classList.contains("calm");
+        for (const [k, find, words] of FOLDS){
+          const n = find(); if (!n) continue;
+          let b = n.previousElementSibling;
+          if (!b || !b.classList.contains("gx-fold")){
+            if (b && b.matches(".follow-label")) b.classList.add("gx-folded-label");
+            const [name, more] = words(n);
+            b = document.createElement("button"); b.type = "button"; b.className = "gx-fold";
+            b.innerHTML = `${esc(name)}<span>${esc(more)}</span>${DOWN}`;
+            b.addEventListener("click", () => setOpen(k, !st.open[k]));
+            n.before(b);
+            n.addEventListener("beforematch", () => setOpen(k, true));   /* found by Ctrl+F */
+          }
+          const open = !calm || !!st.open[k];
+          b.setAttribute("aria-expanded", String(open));
+          if (open) n.removeAttribute("hidden"); else if (n.getAttribute("hidden") !== "until-found") n.setAttribute("hidden", "until-found");
+        }
+      };
       const deco = () => {
         for (const p of $$(".lede, .reading .text", inner)){
           if (p.nextElementSibling && p.nextElementSibling.classList.contains("gx-rm")) continue;
@@ -5551,8 +5594,9 @@ renderAll(); drawFig(); drawGas(); drawBlood(); drawCompare();
           b.hidden = !open && !(p && p.scrollHeight > p.clientHeight + 2);
         }
       };
-      new MutationObserver(() => { clearTimeout(t); t = setTimeout(deco, 30); }).observe(inner, { childList: true, subtree: true });
-      deco();
+      new MutationObserver(() => { fold(); clearTimeout(t); t = setTimeout(deco, 30); }).observe(inner, { childList: true, subtree: true });
+      fold(); deco();
+      for (const e of ["gx-open", "gx-view", "beforeprint", "afterprint"]) addEventListener(e, fold);
       addEventListener("gx-open", deco); /* refresh Read more when the state changes */
     }
     /* phones: a short intro and the tour above the body, not 1,500 px below it, only until the welcome

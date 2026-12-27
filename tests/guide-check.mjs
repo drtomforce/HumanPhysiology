@@ -19,6 +19,8 @@
      - the Guide panel counts the Predict questions done and offers one to go on with: on this page, then on another;
        an answer's What next offers a question not done yet, and when all are done, the page's tour; a finished tour
        offers a question on its page;
+     - on the body in Simple, the side panel folds a system's other journeys, Today's plan and Look closer: each opens by
+       its button or by Ctrl+F, stays as it was left, and Full shows them all;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -559,7 +561,7 @@ console.log("calm body view");
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const set = s => page.addInitScript(v => localStorage.setItem("hp.guide", v), JSON.stringify(s));
-  const ALL = { "gx-vitals-open": true, "gx-sys-open": true, "gx-pins": true, "gx-read-open": true };
+  const ALL = { "gx-vitals-open": true, "gx-sys-open": true, "gx-pins": true, "gx-read-open": true, "gx-jour-open": true, "gx-plan-open": true, "gx-look-open": true };
   /* the words on the page, with numbers left out (the clock and vitals move) and the guide's own controls removed */
   const words = () => page.evaluate(() => {
     for (const n of document.querySelectorAll(".gx-btn, .gx-chip, .gx-rm, .gx-hero, .gx-menu, .gx-coach, .gx-panel")) n.remove();
@@ -567,7 +569,7 @@ console.log("calm body view");
   });
   const controls = () => page.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], #s-pins .mk")].filter(e => {
     const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return false;
-    const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden";
+    const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden" && e.checkVisibility();   /* not in a fold */
   }).length);
   await set({ seen: true, view: "full" });
   await page.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
@@ -578,7 +580,7 @@ console.log("calm body view");
   await p2.goto(site + "index.html?hour=12&live=circulatory&shown=circulatory"); await wait(1500);
   const nSimple = await p2.evaluate(() => [...document.querySelectorAll("button, a, input, [role=button], #s-pins .mk")].filter(e => {
     const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return false;
-    const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden";
+    const s = getComputedStyle(e); return s.display !== "none" && s.visibility !== "hidden" && e.checkVisibility();   /* not in a fold */
   }).length);
   ok(nSimple < nFull, `Simple shows fewer controls on the first screen (${nSimple} against ${nFull} in Full)`);
   const menu = await p2.evaluate(() => [...document.querySelectorAll(".gx-menu [data-gx-proxy]")].map(b => b.textContent.trim()));
@@ -596,6 +598,22 @@ console.log("calm body view");
   const tucked = new Set("Fact check Videos Instagram Report a problem Export".split(" "));
   const lost = full.filter(w => !simple.includes(w) && !tucked.has(w));
   ok(!lost.length, `Simple with every disclosure open has every word Full has${lost.length ? ": missing " + lost.slice(0, 12).join(", ") : ""}`);
+  /* the side panel's folds: a system's other journeys, Today's plan and Look closer */
+  const folds = () => p2.evaluate(() => [...document.querySelectorAll("#panelInner .gx-fold")].map(b => ({ name: b.firstChild.textContent, open: b.getAttribute("aria-expanded") === "true", h: Math.round(b.nextElementSibling.getBoundingClientRect().height), hidden: b.nextElementSibling.getAttribute("hidden") })));
+  let f = await folds();
+  ok(f.length === 3 && f.every(x => !x.open && x.hidden === "until-found" && x.h < 3), `in Simple the side panel folds ${f.map(x => x.name).join(", ")}, and Ctrl+F can still find them`);
+  await p2.click("#panelInner .gx-fold >> nth=2"); await wait(200);
+  await p2.evaluate(() => document.querySelector("#panelInner .gx-jour").dispatchEvent(new Event("beforematch", { bubbles: true }))); await wait(200);
+  f = await folds();
+  ok(f[2].open && f[2].h > 100 && f[0].open && f[0].h > 20 && !f[1].open, "a click opens Look closer, and a match found by Ctrl+F opens the journeys");
+  await p2.evaluate(() => { const r = document.querySelector("#hourRange"); r.value = 17.5; r.dispatchEvent(new Event("input", { bubbles: true })); }); await wait(600);
+  f = await folds();
+  ok(f.length === 3 && f[2].open && f[0].open && !f[1].open, "they stay as the reader left them when the panel is drawn again");
+  await p2.click("#panelInner .gx-jour button"); await wait(900);
+  ok(await p2.evaluate(() => document.body.classList.contains("riding")), "a journey from the fold starts");
+  await p2.goto(site + "index.html?view=full&hour=12&live=circulatory&shown=circulatory"); await wait(1200);
+  f = await folds();
+  ok(!await visible(p2, "#panelInner .gx-fold") && f.every(x => x.hidden === null && x.h > 10), "Full shows all three with no fold buttons");
   await ctx.close(); await ctx2.close(); await ctx3.close();
 }
 

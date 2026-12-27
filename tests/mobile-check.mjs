@@ -10,7 +10,9 @@
      - every body-system switch is at least 44 px tall;
      - tapping a dot names the organ, tapping the name opens it in a bottom (or side) sheet,
        the organ stays in view beside the sheet, and dragging the sheet down closes it;
-     - a two-finger pinch zooms the body and "Whole body" zooms it back out.
+     - a two-finger pinch zooms the body and "Whole body" zooms it back out;
+     - in Simple, held upright, the vitals are one strip that a swipe moves, with every vital in it, the next card
+       showing at the edge and no More vitals; on its side, More vitals is back.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
@@ -138,6 +140,36 @@ for (const [w, h] of SIZES){
 
   if (errors.length) fail("page errors: " + errors.join(" | "));
   console.log(`${failed > before ? "✗" : "✓"} ${tag}`);
+  await ctx.close();
+}
+/* the vitals strip in Simple */
+for (const [w, h] of [[320, 568], [390, 844], [430, 932], [844, 390]]){
+  const before = failed, up = h > w, fail = m => { failed++; console.log(`  ✗ vitals ${w}×${h}: ${m}`); }, ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?hour=12&view=simple`); await page.waitForTimeout(1200);
+  await page.evaluate(() => document.querySelector("#vitals").scrollIntoView({ block: "center" })); await page.waitForTimeout(300);
+  const strip = () => page.evaluate(() => { const v = document.querySelector("#vitals"), r = v.getBoundingClientRect(), c = [...v.querySelectorAll(".vt")].map(n => n.getBoundingClientRect());
+    return { x: r.left, y: r.top, w: r.width, h: r.height, left: v.scrollLeft, wide: v.scrollWidth, shown: c.filter(b => b.width).length, all: c.length, rows: new Set(c.filter(b => b.width).map(b => Math.round(b.top))).size,
+      cut: c.some(b => b.left < innerWidth - 12 && b.right > innerWidth), more: !!document.querySelector(".gx-vmore").getBoundingClientRect().width, clip: [...v.querySelectorAll(".vt")].some(n => n.scrollWidth > n.clientWidth + 1), page: document.documentElement.scrollWidth }; });
+  const s = await strip();
+  if (up){
+    if (s.shown !== s.all || s.rows !== 1) fail(`the vitals strip shows ${s.shown} of ${s.all} cards in ${s.rows} rows`);
+    if (s.more) fail("More vitals shows beside the strip");
+    if (s.h > 135) fail(`the vitals strip is ${s.h.toFixed(0)} px tall`);
+    if (!s.cut) fail("no card is cut at the edge, so nothing says the strip goes on");
+    if (s.clip) fail("a card's content is wider than the card");
+    if (s.page > w + 1) fail(`the strip makes the page scroll sideways (${s.page} > ${w})`);
+    const cdp = await ctx.newCDPSession(page), y = s.y + s.h / 2;
+    const drag = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+    await drag("touchStart", w * .85);
+    for (let x = w * .85; x > w * .2; x -= 10){ await drag("touchMove", x); await page.waitForTimeout(16); }
+    await drag("touchEnd");
+    await page.waitForTimeout(500);
+    const t = await strip();
+    if (!(t.left > 60) || Math.abs(t.y - s.y) > 2) fail(`a swipe didn't move only the strip (${s.left} → ${t.left}, top ${s.y.toFixed(0)} → ${t.y.toFixed(0)})`);
+  } else if (s.shown !== 3 || !s.more) fail(`on its side it shows ${s.shown} vitals${s.more ? "" : " and no More vitals"}`);
+  console.log(`${failed > before ? "✗" : "✓"} vitals in Simple, ${w}×${h}`);
   await ctx.close();
 }
 await browser.close();

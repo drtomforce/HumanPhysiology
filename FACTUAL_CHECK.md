@@ -368,7 +368,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
-| 6 ✅ | Stomach & gut | 1,533 | 2026-12-26 | |
+| 6 ✅ | Stomach & gut | 1,533 | 2026-12-27 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
 | 8b ✅ | Muscles | 1,112 | 2026-12-25 | #25, #63 |
@@ -377,8 +377,8 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | #159 |
 | 8f ✅ | Eyes | 1,031 | 2026-12-25 | #48 |
 | 8g ✅ | Ears | 1,062 | 2026-12-26 | |
-| 8h ✅ | Throat | 1,013 | 2026-12-26 | |
-| 8i ✅ | Endocrine glands | 1,255 | 2026-12-26 | #60 |
+| 8h ✅ | Throat | 1,013 | 2026-12-27 | |
+| 8i ✅ | Endocrine glands | 1,255 | 2026-12-27 | #60 |
 | 8j ✅ | Blood & vessels | 1,463 | 2026-12-27 | #61, #62 |
 | 8k ✅ | Reproductive organs | 1,048 | 2026-12-27 | #70, #71, #72, #73, #74, #184 |
 | 8l ✅ | Spleen & lymph nodes | 1,226 | 2026-12-27 | #20 |
@@ -399,9 +399,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,844 re-checked, 53 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-27 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,405 verified, 499 failed, 636 partial | 2026-12-27 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,097 citations removed | 2026-12-26 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,854 re-checked, 56 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-27 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,415 verified, 499 failed, 644 partial | 2026-12-27 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,099 citations removed | 2026-12-27 |
 
 ## First steps
 

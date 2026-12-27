@@ -54,10 +54,8 @@ function rideControls(host, trip, { texts, slow = 20, title, show, drawOutside, 
   });
 
   /* looking around: dragging turns the head the way a photo sphere does */
-  let drag = null; const turn = (y, p) => { inside.look.yaw = clamp(inside.look.yaw + y, -110, 110); inside.look.pitch = clamp(inside.look.pitch + p, -65, 65); sync(); };
-  inside.node.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; inside.node.setPointerCapture(e.pointerId); });
-  inside.node.addEventListener("pointermove", e => { if (!drag) return; turn(-(e.clientX - drag[0]) * .25, (e.clientY - drag[1]) * .25); drag = [e.clientX, e.clientY]; });
-  for (const type of ["pointerup", "pointercancel"]) inside.node.addEventListener(type, () => drag = null);
+  const turn = (y, p) => { inside.look.yaw = clamp(inside.look.yaw + y, -110, 110); inside.look.pitch = clamp(inside.look.pitch + p, -65, 65); sync(); };
+  R3D.turnable(inside.node, { turn: (dx, dy) => turn(-dx, dy), speed: .25 });
   inside.node.addEventListener("keydown", e => {
     const k = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 15], ArrowDown: [0, -15] }[e.key];
     if (k){ e.preventDefault(); turn(...k); } else if (e.key === " "){ e.preventDefault(); toggle(); } else if (e.key === "Home"){ e.preventDefault(); inside.look.yaw = inside.look.pitch = 0; sync(); }

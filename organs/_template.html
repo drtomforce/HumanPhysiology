@@ -589,6 +589,16 @@ html.calm .gx-tucked{ display:none !important; }
 html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
 html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
 #vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
+/* phones held upright: every vital in one strip to swipe, the next card showing at the edge, so More vitals isn't needed */
+@media (max-width: 700px) and (orientation: portrait){
+  html.phone.calm body:not(.riding) #vitals{ display:flex; gap:7px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-left:16px; scrollbar-width:none; padding-bottom:8px; }
+  html.phone.calm #vitals::-webkit-scrollbar{ display:none; }
+  html.phone.calm body:not(.riding) #vitals .vt{ flex:0 0 clamp(128px, 39vw, 170px); scroll-snap-align:start; }
+  html.phone.calm body:not(.riding) #vitals .vt.vt-wide{ display:grid; flex-basis:clamp(196px, 56vw, 240px); align-content:center; }
+  html.phone.calm body:not(.riding) #vitals .vt.gx-extra:not(.vt-wide){ display:block; }
+  html.phone.calm body:not(.riding) #vitals .gx-vmore{ display:none; }
+  html.phone.calm #sysSwitch .gx-chip{ flex:none; align-self:center; white-space:nowrap; }
+}
 html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
 /* phones: the scene is its own stacking group. Otherwise its clock bar, switches and dots paint after the vitals'
    ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,

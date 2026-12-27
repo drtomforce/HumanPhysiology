@@ -318,7 +318,7 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
 
 ### 10.2 A calm body view
-- The vitals as a swipeable strip on phones; Ctrl+F doesn't find the vitals, systems and header links Simple hides on the body, or open a text cut to a few lines (it does open the side panel's folds).
+- Ctrl+F doesn't find the vitals, systems and header links Simple hides on the body, or open a text cut to a few lines (it does open the side panel's folds).
 - Simple shows 50 controls on the first desktop screen against 74 in Full; 17 are organ dots and 10 the timeline, so a lower budget would have to come from those.
 
 ### 10.3 Organ and explore pages

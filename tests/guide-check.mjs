@@ -7,14 +7,14 @@
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
        brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
        high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
-       pharmacology page) can be followed to the end by doing what each step asks, every step's target
+       pharmacology page, "Thin air" on the altitude page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back" and "The right dose" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose" and "Thin air" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -215,6 +215,22 @@ const DO = {
     11: p => slide(p, "#sl-dose", .5),
     12: p => p.click("[data-gx-next]"),
     13: p => p.click("[data-gx-next]")
+  },
+  "thin-air": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#altFig [data-part="alveoli"]').first().click({ force: true }); },
+    3: p => slide(p, "#sl-alt", 3400),
+    4: p => p.click("[data-gx-next]"),
+    5: p => p.click("[data-gx-next]"),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click("[data-gx-next]"),
+    8: async p => { await p.locator("#q-altitude-three-weeks .q-choices button").first().click(); await wait(200); await p.click("#q-altitude-three-weeks .q-run"); },
+    9: p => p.click("[data-gx-next]"),
+    10: p => slide(p, "#sl-up", 1),
+    11: p => p.click("[data-gx-next]"),
+    12: p => slide(p, "#sl-down", 3),
+    13: p => p.click("[data-gx-next]"),
+    14: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -324,7 +340,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back and The right dose: the words match the model");
+console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose and Thin air: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -339,6 +355,7 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
       if (!await until(page, async () => await stepOf(page) === i, 10000)) return seen;
       await wait(900);
       seen[i] = await read(...keys); seen[i].text = await page.evaluate(() => document.querySelector(".gx-coach .gx-t").textContent);
+      seen[i].msg = await page.evaluate(() => (document.querySelector("#wMsg .alert b b, #wMsg .alert b[style]") || {}).textContent || "");
       await DO[id][i](page, false);
     }
     seen.end = await until(page, () => visible(page, ".gx-coach.gx-end"));
@@ -371,6 +388,15 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   ok(x.end && x[8].tHalf1 > 45 && x[8].tHalf1 < 60 && x[8].accum > 2 && x[8].text.includes(String(x[8].tHalf1)), `${level}: digoxin builds up over days, and the text shows its half-life`);
   ok(x.end && x[10].cavg > 2 && x[10].above === 100 && x[10].tHalf1 > 1.7 * x[8].tHalf1 && x[10].cl < .55 * x[8].cl, `${level}: with failing kidneys clearance halves and the level passes 2 µg/L`);
   ok(x.end && Math.abs(x[12].cavg - x[8].cavg) < .06 && x[12].win === 100 && x[12].tHalf1 === x[10].tHalf1 && x[12].text.includes(x[12].cavg + " µg/L"), `${level}: a quarter of the dose brings the level back to the usual, in the window, with the kidneys as they were`);
+  const y = await walk("thin-air", ["ve1", "sat1", "paco21", "ph1", "ve21", "sat21", "ph21", "hco321", "hb21", "cao221"]);
+  /* written out in the text: at sea level 6 L/min, 97%, 40 mmHg, 24 mmol/L, 150 g/L and 196 mL/L; 75% on arrival after ten days */
+  ok(y.end && y[1].ve1 === 6 && y[1].sat1 === 97 && y[1].paco21 === 40 && y[1].hco321 === 24 && y[1].hb21 === 150 && y[1].cao221 === 196 && y[9].sat1 === 75, `${level}: the sea-level values and the slow climb's arrival quoted in the text are the page's own`);
+  ok(y.end && y[4].sat1 < 90 && y[4].ve1 > 6 && y[4].paco21 < 40 && y[4].ph1 > 7.4 && y[4].text.includes(y[4].sat1 + " %"), `${level}: at 3400 m the breathing rises and the blood turns alkaline, and the text shows the saturation`);
+  ok(y.end && y[6].ve21 > y[6].ve1 && y[6].ph21 < y[6].ph1 && y[6].hco321 < 24, `${level}: over three weeks bicarbonate falls, the pH comes back and breathing climbs`);
+  ok(y.end && 1 - y[9].cao221 / 196 < .7 * (1 - y[9].sat21 / 97) && y[9].text.includes(String(y[9].sat21)), `${level}: at 5000 m the content recovers more than the saturation`);
+  ok(y.end && y[11].sat1 < y[9].sat1 && y[11].sat21 === y[9].sat21 && y[11].msg.includes("high") && y[9].msg.includes("moderate"), `${level}: rushed, she arrives lower and ends the same, at a high risk instead of a moderate one`);
+  const dip = await page.evaluate(() => Math.min(...__altitude.Sim.run.map(o => o.pH)));
+  ok(y.end && y[13].sat21 === 97 && y[13].hco321 === 24 && Math.abs(dip - 7.36) < .015, `${level}: down on day 3 the saturation comes back and the pH dips to ${dip.toFixed(2)}`);
   await ctx.close();
 }));
 

@@ -352,7 +352,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
-| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 4,656 | 2026-12-26 | #33, #52, #54 |
+| 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 4,794 | 2026-12-27 | #33, #52, #54 |
 | 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |
@@ -385,7 +385,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-22 | #157, #158 |
 | 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162, #175 |
-| 8p ✅ | Altitude page (`explore/altitude.html`) | 449 | 2026-12-18 | #135, #156 |
+| 8p ✅ | Altitude page (`explore/altitude.html`) | 457 | 2026-12-27 | #135, #156 |
 | 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
 | 8s ✅ | Pharmacology page (`explore/pharmacology.html`) | 666 | 2026-12-26 | #166, #167 |

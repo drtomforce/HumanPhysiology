@@ -135,7 +135,7 @@ function createThroat(node){
   const pair=()=>bolus?min(1,bolus.off/8):0;
   function throatAt(y){
     const q=squeeze(y), b=bulge(y), two=pair();
-    let wide=table(WIDE,y)*(1-.3*q), back=table(BACK,y)-6*q;
+    let wide=table(WIDE,y)*(1-.3*q), back=table(BACK,y)-4*q;
     if(b){
       wide=max(wide,(bolus.off+bolus.rs+1.5+8*two)*b);
       back=max(back,lerp(back,bolus.x+(bolus.rx+1.5)*(1+.35*two),b));

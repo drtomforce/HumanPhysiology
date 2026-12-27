@@ -67,7 +67,7 @@ export async function checkThroat(browser, base, dir, timed = true) {
     for (const c of states) {
       const S = swallow({ ...DEFAULTS, ...c }, c.kind);
       for (let t = -2.6; t < 3; t += .04) {
-        organ.setPose(S, pose(S, t, { velum: 0, back: 0, air: 0 }), t, c.kind);
+        organ.setPose(S, swallowFrame(S, t, { velum: 0, back: 0, air: 0 }), t, c.kind);
         const at = JSON.stringify(c) + " at " + t.toFixed(2), b = organ.bolus;
         const fail = (what, by) => out.push(what + " by " + by.toFixed(1) + ", " + at);
         if (b && organ.pose.bolus[0] > .4) for (let v = 0; v <= 8; v++) for (let h = 0; h < 12; h++) {
@@ -120,7 +120,7 @@ export async function checkThroat(browser, base, dir, timed = true) {
   // The timeline's first bar ends when the bread has passed the top valve.
   assert(await page.evaluate(() => {
     const bar = document.querySelector("#trace rect:not(#late)"), end = +bar.getAttribute("x") + +bar.getAttribute("width");
-    return Math.abs(end - tx(result.tU1)) < .1 && Math.abs(pose(result, result.tU1, {}).bolus[0] - .8) < .01;
+    return Math.abs(end - tx(result.tU1)) < .1 && Math.abs(swallowFrame(result, result.tU1, {}).bolus[0] - .92) < .01;
   }));
   await capture("bread");
   await page.selectOption("select", "w5"); await time(.35);

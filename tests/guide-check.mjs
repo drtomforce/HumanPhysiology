@@ -7,14 +7,14 @@
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
        brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
        high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
-       pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page) can be followed to the end by doing what each step asks, every step's target
+       pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page, "A whole life" on the lifespan page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose", "Thin air" and "Days without food" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose", "Thin air", "Days without food" and "A whole life" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -246,6 +246,22 @@ const DO = {
     11: p => slide(p, "#sl-sugar", 100),
     12: p => p.click("[data-gx-next]"),
     13: p => p.click("[data-gx-next]")
+  },
+  "whole-life": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#birthFig [data-part="birthLungs"]').first().click({ force: true }); },
+    3: p => slide(p, "#sl-bt", 42),
+    4: p => p.click("[data-gx-next]"),
+    5: p => slide(p, "#sl-bt", 104),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click("[data-gx-next]"),
+    8: async p => { await p.locator("#q-lifespan-puberty .q-choices button").first().click(); await wait(200); await p.click("#q-lifespan-puberty .q-run"); },
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click("[data-gx-next]"),
+    11: p => slide(p, "#sl-quit", 45),
+    12: p => p.click("[data-gx-next]"),
+    13: p => slide(p, "#sl-actFrom", 25),
+    14: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -355,7 +371,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose, Thin air and Days without food: the words match the model");
+console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose, Thin air, Days without food and A whole life: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -420,6 +436,16 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   ok(z.end && z[7].ket3 > 2 && z[7].bk3 > 25 && z[7].text.includes(z[7].bk3 + " %"), `${level}: by day three ketones feed the brain more than the quarter measured, as the note says`);
   ok(z.end && z[9].fs7 > 75 && z[9].ket7 > z[9].ket3 && z[10].n7 < z[10].n3 - 2 && z[10].text.includes(String(z[10].n7)), `${level}: over the week fat takes over and the protein loss falls`);
   ok(z.end && z[12].n3 < z[7].n3 / 2 && z[12].ket3 < .3 && z[12].ins3 > z[7].ins3 && z[12].text.includes(String(z[12].n3)), `${level}: 100 g of glucose a day more than halves the protein loss and holds the ketones down`);
+  const l = await walk("whole-life", ["qp", "ppa", "pao", "h8", "adultH", "fev1", "fevRate", "vo2", "mus"]);
+  /* written out in the text: a sixth of the output to the lungs and 47 mmHg before birth, 128 cm at 8 and 163 cm as an adult, 3.1 L in a never-smoker, 24 and 76% from 60, 21 and 70% without */
+  const L = await page.evaluate(() => { const X = window.__life, F = X.nb.at(X.nb.run({}), 0).F, at = (o, a) => X.at(X.run(X.ofP(o)), a), old = o => { const n = at({ sex: "m", ...o }, 80); return [Math.round(n.vo2), Math.round(n.mus)].join(); };
+    return { share: F.lung / (F.lv + F.rv), h8: at({ sex: "f" }, 8).h, adult: X.run(X.ofP({ sex: "f" })).G.adult, fev: at({ sex: "m" }, 65).fev, late: old({ act: "active", actFrom: 60 }), none: old({}) }; });
+  ok(l.end && Math.round(100 * L.share) === 16 && l[3].ppa === 47 && Math.round(L.h8) === 128 && Math.round(L.adult) === 163 && L.fev.toFixed(1) === "3.1" && L.late === "24,76" && L.none === "21,70", `${level}: the numbers written out in A whole life are the page's own`);
+  ok(l.end && l[4].qp > 5 * l[3].qp && l[4].pao > l[4].ppa && /shut/.test(l[4].text) && l[4].text.includes(`${l[4].qp} mL/kg/min`), `${level}: ten minutes after birth the lungs take over five times the blood and the foramen is shut`);
+  ok(l.end && l[6].ppa < 25 && /closed/.test(l[6].text), `${level}: a week on, the duct is closed`);
+  ok(l.end && l[9].h8 > 132 && l[9].adultH < 153 && l[9].text.includes(l[9].adultH + " cm"), `${level}: an early puberty makes her tall at 8 and short as an adult`);
+  ok(l.end && l[10].fev1 === 1.1 && l[10].fevRate === 80 && l[12].fev1 > 2 && l[12].fevRate === 30 && l[12].text.includes(l[12].fev1.toFixed(2) + " L"), `${level}: stopping at 45 brings the fall in FEV₁ back to a never-smoker's`);
+  ok(l.end && l[14].vo2 > 24 && l[14].mus > 76 && l[14].text.includes(String(l[14].mus)), `${level}: active from 25 leaves more at 80 than active from 60`);
   await ctx.close();
 }));
 

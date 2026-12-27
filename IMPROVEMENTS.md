@@ -314,8 +314,8 @@ Moved to [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md): its own branches, rules and que
 The guide, Simple and Full, the calm organ and explore pages and focus mode are on every page (see the README). Still open:
 
 ### 10.1 The guide
-- A way to reach the explore pages without a tour, which only chips on other pages link to (a site map in the Guide panel was tried and judged too much).
-- A path for the lifespan page, the only explore page without one; the DKA tour's last step on the treatment itself (the homeostasis pH loop); *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
+- A way to reach the explore pages other than by a tour or by chips on other pages (a site map in the Guide panel was tried and judged too much).
+- The DKA tour's last step on the treatment itself (the homeostasis pH loop); *What next* suggestions after a path, a Predict answer and at the foot of each section; the questions done in the guide panel.
 - On a phone, the slider asked for at step 4 of *Losing blood* and of *Going for a run* stops behind the page's header: use `phoneAbove` in place of `scroll`, as *The right dose* does.
 
 ### 10.2 A calm body view

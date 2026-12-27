@@ -175,18 +175,23 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — CO₂ from muscle to breath (`breath:co2Out`)
+### Active — urea from liver to urine (`drop:urea`)
+
+1. Compare `lab/rides/kidneys/urea-little.html` (one return from the inner collecting duct to the thin descending limb) with `urea.html` (direct passage). Check the gold nitrogen marker, the map at both ends of the crossing and the urine osmolality against the water model. Scrub back through the filter and switch hydration in About this ride.
+   - Blocked: direct 4.0 / 26.0 ms per frame (508 faces, glomerulus), recycling 3.1 / 15.0 (512 faces, drainage), both over 12 ms at 4×. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the kidney page. Recheck on the reference machine and run the complete timed suite before merging. All seven quick checks passed.
+2. Review the liver cell inset alongside `lab/liver/closeup.html`. Add lobule context before promotion. Molecular size, membrane gaps, timing and the chosen paths are illustrative. Hydration drives the model readings. Neither route predicts an individual molecule’s fate.
+
+### Paused — CO₂ from muscle to breath (`breath:co2Out`)
 
 1. Verify the prototype in `lab/rides/heart/co2.html` through the right heart, pulmonary capillary, red cell, air sac and alveolar duct. Check HCO₃⁻ → CO₂ and the reverse when scrubbing. The gold atom tracks carbon. The clock, molecule size and compressed distances are illustrative.
-   - Blocked: CO₂ alone measured 5.3 / 16.1 ms per frame (523 faces), over both budgets. Recheck on the reference machine. CO₂ and oxygen browser tests reported ERR_EMPTY_RESPONSE on exit (Google Fonts on the heart page). Quick checks found stale `data/blood.json` and `text/blood.txt` on unmodified main at 481af58. Rerun the full timed suite and quick checks before merging.
+   - Blocked: CO₂ alone measured 5.3 / 16.1 ms per frame (523 faces), over both budgets. Recheck on the reference machine. CO₂ and oxygen browser tests reported ERR_EMPTY_RESPONSE on exit (Google Fonts on the heart page). Quick checks passed after syncing main at 6273982. Rerun the full timed suite and quick checks before merging.
 2. Add the thigh muscle and tissue capillary. Show bicarbonate formation and exchange with plasma. Route blood through the inferior vena cava before the right atrium. The prototype starts in the superior vena cava and must not be joined to the thigh there.
 3. Extend the outward path from the alveolar duct through the airways using the lung and throat models. Check that the wait for expiration and changes of scale are clear. Compare with oxygen before owner review.
 
 ### Next — follow a molecule
 
-1. **Urea** (`drop:urea`). Start with the liver lobule, follow nitrogen into urea, then reuse the water ride's filter, nephron and ureter. Trace one return from the collecting duct to a thin limb before excretion. Compare hydration states.
-2. **Dietary lipids** (`bite:fat`). Reuse the starch ride through the villus. Show bile, lipase, micelles and chylomicron assembly. Enter the lacteal, follow the thoracic duct to venous blood and offer muscle use or storage. Compare the route with glucose.
-3. **Later candidates** (await owner choice). Glucose reclamation, amino acids, sodium, insulin, adrenaline, calcium, cholesterol, a drug and an ageing red cell. Consider a prediction at each branch and paired rides where the routes diverge.
+1. **Dietary lipids** (`bite:fat`). Reuse the starch ride through the villus. Show bile, lipase, micelles and chylomicron assembly. Enter the lacteal, follow the thoracic duct to venous blood and offer muscle use or storage. Compare the route with glucose.
+2. **Later candidates** (await owner choice). Glucose reclamation, amino acids, sodium, insulin, adrenaline, calcium, cholesterol, a drug and an ageing red cell. Consider a prediction at each branch and paired rides where the routes diverge.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

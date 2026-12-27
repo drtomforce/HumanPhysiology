@@ -23,6 +23,10 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  ...["urea-little", "urea"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "urea-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "urea.js", "urea-page.js"], doors: 2,
+    stops: ["ureaCycle", "renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct",
+      ...(name === "urea-little" ? ["collectingUrea", "recycle", "returnLoop", "returnUp", "returnDistal"] : []), "cd", "papilla", "pelvis", "ureter"].map(id => [id]) })),
   { name: "co2", folder: "heart", file: "co2.html", texts: ["co2-texts.js", "right-heart-texts.js"],
     scripts: ["right-heart.js", "right-heart-way.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "co2.js", "co2-page.js"], doors: 10,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["toLungs"],["haldane"],["intoAlveolus"],["bronchiOut"]] },
@@ -103,7 +107,22 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
-  if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");
+  if (spec.name.startsWith("urea")) {
+    const dry = spec.name === "urea-little";
+    const seen = await page.evaluate(() => {
+      const route = [0, trip.stops[0].still, trip.end, 0].map(t => { ride.to(t); return trip.phase(ride.t); });
+      const n = trip.scenes.findIndex(s => s.stops[0].id === "recycle");
+      if (n >= 0){
+        const [duct, cross, loop] = trip.scenes.slice(n-1,n+2);
+        route.push(duct.at(duct.end).seg, loop.at(loop.start).seg, loop.at(loop.end).seg);
+        for (const [s,t,u] of [[duct,duct.end,0],[loop,loop.start,cross.end]])
+          route.push(Math.hypot(...s.map.at(t).map((x,i) => x-cross.map.at(u)[i])) < .001);
+      }
+      return [Recording.THIRSTY, route];
+    });
+    assert.deepEqual(seen, [dry, ["Nitrogen","Urea","Urine","Nitrogen", ...(dry ? ["cd","tdl","cd",true,true] : [])]]);
+  }
+  if (spec.name.startsWith("water")) await checkWater(page, open, spec.name === "water-little");
   if (["red-cell", "starch", "water", "water-little"].includes(spec.name)) await checkBends(page);
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
@@ -163,7 +182,12 @@ async function checkRide(browser, base, dir, timed, spec) {
   await slider.press("Home"); for (let i = 0; i < 3; i++) await slider.press("ArrowRight"); assert((await now()).t > .003);
   await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.locator("#inside").press("Home"); assert.equal((await now()).yaw, 0);
   await page.click(".ride-extra button"); /* without Time to read */ const from = (await now()).t; await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - from - 1/30) < .002, "Plays at 1/30: " + played.t);
-  await page.evaluate(() => { for (let i = 0; i < 400; i++) ride.frame(.5); }); assert(!(await now()).playing);
+  // The recycling route takes more than 200 seconds. Run to the scheduled end at normal speed.
+  await page.evaluate(() => {
+    const frames = Math.ceil((trip.end - ride.t) * ride.slow / .5) + 1;
+    for (let i = 0; i < frames; i++) ride.frame(.5);
+  });
+  assert(!(await now()).playing); assert.equal((await now()).stop, count - 1);
   for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await picture.screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }
   await page.click(".ride-switch"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await picture.screenshot({ path: join(dir, spec.name + "-outside.png") });
   assert(await page.evaluate(() => inside.node.hidden && !outside.node.hidden));

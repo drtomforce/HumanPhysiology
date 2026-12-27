@@ -5422,7 +5422,30 @@ function scene(cam, localToWorld, DC = 7) {
   }
   return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
 }
-return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+/* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
+   under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.
+   It measures from the page position, since the units of movementX differ between browsers. */
+function turnable(node, { turn, start = () => {}, tap = () => {}, hover = () => {}, speed = .45 }){
+  let at = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", e => {
+    if (at || !e.isPrimary || e.button > 0) return;
+    at = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    try { node.setPointerCapture(e.pointerId); } catch(_){}
+    start(e);
+  });
+  node.addEventListener("pointermove", e => {
+    if (!at){ hover(e); return; }
+    if (e.pointerId !== at.id) return;
+    const dx = e.clientX - at.x, dy = e.clientY - at.y;
+    if (!at.moved && Math.hypot(dx, dy) < 5) return;
+    at.moved = true; at.x = e.clientX; at.y = e.clientY;
+    turn(dx * speed, dy * speed);
+  });
+  node.addEventListener("pointerup", e => { if (!at || e.pointerId !== at.id) return; const tapped = !at.moved; at = null; if (tapped) tap(e); });
+  for (const type of ["pointercancel", "lostpointercapture"]) node.addEventListener(type, e => { if (at && e.pointerId === at.id) at = null; });
+}
+return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();
 const lungPartIds=["trachea", "carina", "mainBronchi", "bronchi", "bronchioles", "rul", "rml", "rll", "lul", "lll", "fissures", "pleura", "diaphragm", "ribs", "pulmonaryArteries", "pulmonaryVeins", "heart"];
 // The two projections use the same live breath, including forced manoeuvres.
@@ -6070,7 +6093,7 @@ const anat = { svg: $("#anatomyFig") };
   const svg=anat.svg, canvasName=node.getAttribute("aria-label");
   const toggles=$$("#lungDisplay [data-dimension]");
   function setView(three){
-    clearHover();O.untip(svg);drag=null;
+    clearHover();O.untip(svg);
     node.hidden=!three;
     node.inert=!three;
     svg.toggleAttribute("hidden",three);
@@ -6093,7 +6116,7 @@ const anat = { svg: $("#anatomyFig") };
   for(const b of toggles) b.onclick=()=>setView(b.dataset.dimension==="3");
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const layers=$$("#lungViews [data-layer], #lungLayers [data-layer]");
-  let drag=null, picking=false;
+  let picking=false;
   function sync(){
     if(motion.matches || O.reducedMotion) cam.spin=false;
     for(const key of ["air","vessels","ribs","labels"]) svg.classList.toggle("hide-"+key,!cam[key]);
@@ -6165,37 +6188,24 @@ const anat = { svg: $("#anatomyFig") };
     if(!e.key.startsWith("Arrow")) return;
     e.preventDefault(); clearHover(); cam.spin=false; sync();
     cam.yaw+=e.key==="ArrowRight"?20:e.key==="ArrowLeft"?-20:0;
-    cam.pitch=clamp(cam.pitch+(e.key==="ArrowUp"?-15:e.key==="ArrowDown"?15:0),-80,80);
+    cam.pitch=clamp(cam.pitch+(e.key==="ArrowUp"?-15:e.key==="ArrowDown"?15:0),-85,85);
   };
-  node.onpointerdown=e=>{
-    if(!e.isPrimary) return;
-    clearHover(); cam.spin=false; sync();
-    node.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};
-  };
-  node.onpointermove=e=>{
-    if(!e.isPrimary) return;
-    if(!drag){
+  R3D.turnable(node,{
+    start(){ clearHover(); cam.spin=false; sync(); },
+    turn(dx,dy){ cam.yaw+=dx; cam.pitch=clamp(cam.pitch+dy,-85,85); },
+    tap(e){
+      choose(lung3D.pick(e.offsetX,e.offsetY),true);
+      if(e.pointerType==="touch" && !info.hidden) info.scrollIntoView({block:"nearest"});
+    },
+    hover(e){
       if(e.pointerType!=="mouse") return;
       const id=lung3D.pick(e.offsetX,e.offsetY), part=O.CONTENT.parts[id];
       if(!part) return clearHover();
       lung3D.highlight(id);
       O.tip(node,"<b>"+O.esc(part.name)+"</b><br>"+O.esc(O.levelText(part)),e.clientX,e.clientY);
-      return;
     }
-    cam.yaw=drag.yaw+(e.clientX-drag.x)*.5;
-    cam.pitch=clamp(drag.pitch+(e.clientY-drag.y)*.5,-80,80);
-  };
-  node.onpointerup=e=>{
-    if(!e.isPrimary) return;
-    if(drag && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4){
-      choose(lung3D.pick(e.offsetX,e.offsetY),true);
-      if(e.pointerType==="touch" && !info.hidden) info.scrollIntoView({block:"nearest"});
-    }
-    drag=null;
-  };
+  });
   node.onpointerleave=clearHover;
-  node.onlostpointercapture=()=>drag=null;
   O.figureView({
     id:"lungs",name:"Lungs",nodes:{"2d":svg,"3d":node},cuts:["solid"],
     get:()=>({dim:node.hidden?"2d":"3d",cut:cam.glass?"":"solid",yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),

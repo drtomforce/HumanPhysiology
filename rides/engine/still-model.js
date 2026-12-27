@@ -27,8 +27,8 @@ function stillModel(node, { onDraw, cam: view, names, build: make }){
       for (const [name, at, side] of names){ const [x, y] = project(at), width = ctx.measureText(name).width, X = clamp(x + side * 34 * scale, 6 + (side < 0 ? width : 0), w - 6 - (side > 0 ? width : 0)); ctx.textAlign = side > 0 ? "left" : "right"; ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(X - side * 4, y); ctx.stroke(); ctx.strokeStyle = paper; ctx.lineWidth = 4; ctx.strokeText(name, X, y); ctx.fillStyle = ink; ctx.fillText(name, X, y); } }
     onDraw(ctx, project);
   }
-  const turn = (x, y) => { cam.yaw += x; cam.pitch = clamp(cam.pitch + y, -85, 85); }; let from = null;
-  node.addEventListener("pointerdown", e => { from = [e.clientX, e.clientY]; node.setPointerCapture(e.pointerId); }); node.addEventListener("pointermove", e => { if (from){ turn(.45 * (e.clientX - from[0]), .45 * (e.clientY - from[1])); from = [e.clientX, e.clientY]; } }); for (const k of ["pointerup", "pointercancel"]) node.addEventListener(k, () => from = null);
-  node.addEventListener("keydown", e => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[e.key]; if (k){ e.preventDefault(); turn(...k); } });
+  const turn = (x, y) => { cam.yaw += x; cam.pitch = clamp(cam.pitch + y, -85, 85); };
+  R3D.turnable(node, { turn });
+  node.addEventListener("keydown", e => { const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (k){ e.preventDefault(); turn(...k); } });
   build(); return { node, cam, step(){}, draw, meshes: scene.meshes, get faceCount(){ return scene.meshes.reduce((n, m) => n + m.faces.length, 0); } };
 }

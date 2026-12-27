@@ -66,31 +66,25 @@ change();
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting; dirty=true}).observe(node);
 new ResizeObserver(()=>dirty=true).observe(node);
 function rotate(dx,dy){
-  cam.yaw = clamp(cam.yaw+dx,-30,30);
-  cam.pitch = clamp(cam.pitch+dy,-25,25);
+  // The back of the eyes is not modelled.
+  cam.yaw = clamp(cam.yaw+dx,-60,60);
+  cam.pitch = clamp(cam.pitch+dy,-60,60);
   dirty = true;
 }
-node.onpointermove = e=>{
-  if(node.hasPointerCapture(e.pointerId)) rotate(e.movementX*.5,e.movementY*.5);
-};
 node.onkeydown = e=>{
   if(!e.key.startsWith("Arrow")) return;
   e.preventDefault();
   rotate(e.key==="ArrowLeft"?-10:e.key==="ArrowRight"?10:0,e.key==="ArrowUp"?-10:e.key==="ArrowDown"?10:0);
 };
 document.querySelector("#reset").onclick = ()=>rotate(-cam.yaw,-cam.pitch);
-let startX, startY;
-node.onpointerdown = e=>{
-  startX = e.clientX;
-  startY = e.clientY;
-  node.setPointerCapture(e.pointerId);
-};
-node.onpointerup = e=>{
-  if(Math.hypot(e.clientX-startX,e.clientY-startY)>4) return;
-  if(section.checked) return;
-  const side = model.pick(e.offsetX,e.offsetY);
-  if(side) $('#torchChoice button[value="'+side+'"]').click();
-};
+R3D.turnable(node,{
+  turn:rotate,
+  tap(e){
+    if(section.checked) return;
+    const side = model.pick(e.offsetX,e.offsetY);
+    if(side) $('#torchChoice button[value="'+side+'"]').click();
+  }
+});
 for(const [i,eye] of svg.querySelectorAll(".pw-eye").entries()){
   eye.style.cursor = "pointer";
   eye.onclick = ()=>$('#torchChoice button[value="'+(i?"R":"L")+'"]').click();

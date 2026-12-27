@@ -131,33 +131,19 @@ node.onkeydown=e=>{
   if(!e.key.startsWith("Arrow")) return;
   e.preventDefault(); cam.spin=false;sync();
   cam.yaw+=e.key==="ArrowRight"?20:e.key==="ArrowLeft"?-20:0;
-  cam.pitch=clamp(cam.pitch+(e.key==="ArrowUp"?-15:e.key==="ArrowDown"?15:0),-80,80);
+  cam.pitch=clamp(cam.pitch+(e.key==="ArrowUp"?-15:e.key==="ArrowDown"?15:0),-85,85);
   refresh();
 };
-let drag;
-node.onpointerdown=e=>{
-  preview("");cam.spin=false;sync();
-  node.setPointerCapture(e.pointerId);
-  drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};
-};
-node.onpointermove=e=>{
-  if(!drag) {
-    if(e.pointerType==="mouse") preview(model.pick(e.offsetX,e.offsetY),e);
-    return;
-  }
-  cam.yaw=drag.yaw+(e.clientX-drag.x)*.5;
-  cam.pitch=clamp(drag.pitch+(e.clientY-drag.y)*.5,-80,80);
-  refresh();
-};
-node.onpointerup=e=>{
-  if(drag && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4) {
+R3D.turnable(node,{
+  start(){preview("");cam.spin=false;sync()},
+  turn(dx,dy){cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-85,85);refresh()},
+  tap(e){
     choosePart(model.pick(e.offsetX,e.offsetY));
     if(pinned && e.pointerType==="touch") info.scrollIntoView({block:"nearest"});
-  }
-  drag=null;
-};
+  },
+  hover(e){if(e.pointerType==="mouse") preview(model.pick(e.offsetX,e.offsetY),e)}
+});
 node.onpointerleave=()=>preview("");
-node.onpointercancel=()=>drag=null;
 reduced.onchange=()=>{ if(reduced.matches) {play(false);cam.spin=false;} sync(); };
 change();
 play(playing);

@@ -116,7 +116,7 @@ const Cor3D = (() => {
   const LIGHT = v3.norm([-.45, .6, .75]);
   const DC = 7;
   const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !O.reducedMotion, ghost: true, veins: true, labels: true };
-  let vessels = [], dom = null, hover = null, drag = null, pickSegs = [], faceItems = [];
+  let vessels = [], dom = null, hover = null, pickSegs = [], faceItems = [];
   const segVal = new Float32Array(18); let rvVal = 0;
   let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
 
@@ -318,7 +318,9 @@ const Cor3D = (() => {
     let y = t.yaw; while (y - cam.yaw > 180) y -= 360; while (y - cam.yaw < -180) y += 360;
     cam.ty = y; cam.tp = t.pitch; cam.spin = false; syncSpin();
   }
+  let tapped = null;   /* a part tapped on the model is in view already: only the lists turn to one */
   function focusPart(part){
+    if (part === tapped) return;
     const vs = vessels.filter(v => partOf(v) === part); if (!vs.length) return;
     let n = [0, 0, 0]; vs.forEach(v => v.S.forEach(s => { if (s.n && !s.t3) n = v3.add(n, s.n); }));
     if (Math.hypot(...n) < 1e-6) return;
@@ -362,7 +364,7 @@ const Cor3D = (() => {
       const sp = flowOf(v) * (v.kind === "a" ? .95 : .45) * dt / v.len;
       for (let i = 0; i < v.par.length; i++){ v.par[i] += sp; if (v.par[i] >= 1) v.par[i] -= 1; }
     });
-    if (cam.spin && !drag) cam.ty += real * 9;
+    if (cam.spin) cam.ty += real * 9;
     const e = 1 - Math.exp(-real / .35);
     cam.yaw += (cam.ty - cam.yaw) * e; cam.pitch += (cam.tp - cam.pitch) * e;
   }
@@ -611,28 +613,20 @@ const Cor3D = (() => {
     return m ? m.part : null;
   }
   const local = e => { const r = node.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  node.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, yaw: cam.ty, pitch: cam.tp, moved: false, touch: e.pointerType !== "mouse" }; });
-  node.addEventListener("pointermove", e => {
-    if (drag && (e.buttons || drag.touch)){
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 5){ drag.moved = true; try { node.setPointerCapture(e.pointerId); } catch(_){} cam.spin = false; syncSpin(); O.untip(node); }
-      if (drag.moved){ cam.ty = drag.yaw + dx * .5; cam.tp = clamp(drag.pitch + (drag.touch ? 0 : dy * .4), -80, 80); cam.yaw = cam.ty; cam.pitch = cam.tp; }
-      return;
+  R3D.turnable(node, {
+    start(){ cam.spin = false; syncSpin(); O.untip(node); },
+    turn(dx, dy){ cam.ty = cam.yaw += dx; cam.tp = cam.pitch = clamp(cam.pitch + dy, -85, 85); },
+    tap(e){ const [x, y] = local(e), p = pick(x, y, e.pointerType !== "mouse"); if (p){ tapped = p; O.select("coronary", p); tapped = null; } },
+    hover(e){
+      const [x, y] = local(e), p = pick(x, y, e.pointerType !== "mouse");
+      hover = p; node.style.cursor = p ? "pointer" : "grab";
+      if (p && e.pointerType === "mouse") O.tip(node, `<b>${esc(O.CONTENT.parts[p] ? O.CONTENT.parts[p].name : p)}</b>`, e.clientX, e.clientY); else O.untip(node);
     }
-    const [x, y] = local(e), p = pick(x, y, e.pointerType !== "mouse");
-    hover = p; node.style.cursor = p ? "pointer" : "grab";
-    if (p && e.pointerType === "mouse") O.tip(node, `<b>${esc(O.CONTENT.parts[p] ? O.CONTENT.parts[p].name : p)}</b>`, e.clientX, e.clientY); else O.untip(node);
   });
-  node.addEventListener("pointerup", e => {
-    const d = drag; drag = null; if (!d || d.moved) return;
-    const [x, y] = local(e), p = pick(x, y, e.pointerType !== "mouse");
-    if (p){ O.select("coronary", p); }
-  });
-  node.addEventListener("pointercancel", () => { drag = null; });
   node.addEventListener("pointerleave", () => { hover = null; O.untip(node); });
   node.addEventListener("keydown", e => {
     const k = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key];
-    if (k){ e.preventDefault(); cam.spin = false; syncSpin(); cam.ty += k[0]; cam.tp = clamp(cam.tp + k[1], -80, 80); }
+    if (k){ e.preventDefault(); cam.spin = false; syncSpin(); cam.ty += k[0]; cam.tp = clamp(cam.tp + k[1], -85, 85); }
   });
   /* tools: views, spin, far side, veins */
   let spinBtn = null;

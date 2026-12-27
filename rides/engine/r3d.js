@@ -235,5 +235,28 @@ function scene(cam, localToWorld, DC = 7) {
   }
   return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
 }
-return { scene, makeCanvas, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+/* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
+   under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.
+   It measures from the page position, since the units of movementX differ between browsers. */
+function turnable(node, { turn, start = () => {}, tap = () => {}, hover = () => {}, speed = .45 }){
+  let at = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", e => {
+    if (at || !e.isPrimary || e.button > 0) return;
+    at = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    try { node.setPointerCapture(e.pointerId); } catch(_){}
+    start(e);
+  });
+  node.addEventListener("pointermove", e => {
+    if (!at){ hover(e); return; }
+    if (e.pointerId !== at.id) return;
+    const dx = e.clientX - at.x, dy = e.clientY - at.y;
+    if (!at.moved && Math.hypot(dx, dy) < 5) return;
+    at.moved = true; at.x = e.clientX; at.y = e.clientY;
+    turn(dx * speed, dy * speed);
+  });
+  node.addEventListener("pointerup", e => { if (!at || e.pointerId !== at.id) return; const tapped = !at.moved; at = null; if (tapped) tap(e); });
+  for (const type of ["pointercancel", "lostpointercapture"]) node.addEventListener(type, e => { if (at && e.pointerId === at.id) at = null; });
+}
+return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, centroid };
 })();

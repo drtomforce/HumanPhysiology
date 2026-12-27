@@ -56,23 +56,19 @@ function mount(model,reference,change,animate){
     if(e.key==="Escape" && selected) select(selected);
     if(!e.key.startsWith("Arrow")) return;
     e.preventDefault();
-    rotate(e.key==="ArrowLeft"?-12:e.key==="ArrowRight"?12:0,e.key==="ArrowUp"?12:e.key==="ArrowDown"?-12:0);
+    rotate(e.key==="ArrowLeft"?-12:e.key==="ArrowRight"?12:0,e.key==="ArrowUp"?-12:e.key==="ArrowDown"?12:0);
   };
-  let x,y;
-  node.onpointerdown=e=>{x=e.clientX;y=e.clientY;node.setPointerCapture(e.pointerId)};
   function describe(id){
     const part=model.parts[id];
     const text=part?part[0]+" · "+part[1]:model.hint;
     if(caption.textContent!==text) caption.textContent=text;
   }
   node.onpointerleave=()=>describe(selected);
-  node.onpointermove=e=>{
-    if(!cam.spin && !e.buttons && e.pointerType==="mouse") describe(model.pick(e.offsetX,e.offsetY)||selected);
-    if(node.hasPointerCapture(e.pointerId)) rotate(.45*e.movementX,-.45*e.movementY);
-  };
-  node.onpointerup=e=>{
-    if(Math.hypot(e.clientX-x,e.clientY-y)<5) select(model.pick(e.offsetX,e.offsetY));
-  };
+  R3D.turnable(node,{
+    turn:rotate,
+    tap(e){select(model.pick(e.offsetX,e.offsetY))},
+    hover(e){if(!cam.spin && e.pointerType==="mouse") describe(model.pick(e.offsetX,e.offsetY)||selected)}
+  });
   for(const b of document.querySelectorAll("[data-view]")) b.onclick=()=>{
     model.view(b.dataset.view);
     dirty=true;

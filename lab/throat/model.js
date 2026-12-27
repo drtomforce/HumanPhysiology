@@ -13,6 +13,8 @@ function createThroat(node){
     const [a,b]=[rows[i-1],rows[i]];
     return lerp(a[1],b[1],clamp((y-a[0])/(b[0]-a[0])));
   };
+  // Water and thickened drink are liquid, bread is solid.
+  const LOOK={w5:["--drink","drink"],w20:["--drink","drink"],thick:["--drink-2","drink"],solid:["--bread","bread"]};
   let open=true, builders=[], pose={}, bolus=null, S=null;
   const lift=()=>[-8*pose.larynx,-20*pose.larynx];
 
@@ -98,15 +100,18 @@ function createThroat(node){
       return [p[0]+u[0]*c+w[0]*d,p[1]+u[1]*c+w[1]*d,p[2]+u[2]*c+w[2]*d];
     },moves);
   }
-  // blob() returns [X,Y,s,rx,ry,rs], or null to hide the shape.
-  function ball(part,blob,color,moves){
+  // blob() returns [X,Y,s,rx,ry,rs], or null to hide the shape. A drink trails a
+  // tail above it. Bread is a rough lump with crust on it. Neither leaves the ball.
+  const rough=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5;return v-Math.floor(v)};
+  function ball(part,blob,color,moves,look=""){
     const rows=low?5:7, n=low?6:9;
     return loft(part,rows,n,color,(i,j)=>{
       const b=blob();
       if(!b) return [300,300,0];
-      const v=PI*i/(rows-1), h=2*PI*j/n;
-      return [b[0]+b[3]*sin(v)*cos(h),b[1]-b[4]*cos(v),b[2]+b[5]*sin(v)*sin(h)];
-    },moves);
+      const v=PI*i/(rows-1), h=2*PI*j/n, end=i===0||i===rows-1;
+      const k=look==="bread"?1-.3*rough(i,end?0:j):1, q=look==="drink"?k*(1-.5*((1+cos(v))/2)):k;
+      return [b[0]+b[3]*q*sin(v)*cos(h),b[1]-b[4]*k*cos(v),b[2]+b[5]*q*sin(v)*sin(h)];
+    },moves,look==="bread"?(i,j)=>[rough(i+3,j+5)>.68?"--crust":color]:look==="drink"?(i,j)=>[i===2&&j%4===1?"--shine":color]:null);
   }
 
   /* ---------- the passage for food ---------- */
@@ -146,18 +151,26 @@ function createThroat(node){
   function placeBolus(){
     bolus=null;
     if(!pose.bolus || !pose.bolus[1]) return;
-    const u=pose.bolus[0], [px,py]=along(BOLUS_PATH,u), size={5:1,10:1.12,20:1.25}[BOLUS[kind].vol];
+    const u=pose.bolus[0], [px,py]=along(BOLUS_PATH,u), size=kind==="solid"?1.3:{5:1,10:1.12,20:1.25}[BOLUS[kind].vol];
     const y=py+-20*pose.larynx*.5*ease(.58,.68,u)-3*(1-ease(.2,.36,u));
-    // The two streams join once they are below the tip of the epiglottis.
-    const split=ease(.42,.54,u)*(1-ease(334,356,y)), into=ease(.64,.76,u);
+    // A drink runs round the larynx in two streams, which join once they are below
+    // the tip of the epiglottis. Solid food goes down the middle (PMID 8978345).
+    const solid=kind==="solid";
+    const split=solid?0:ease(.42,.54,u)*(1-ease(334,356,y)), into=solid?ease(.46,.6,u):ease(.64,.76,u);
     const r=9*size*lerp(1,.8,split);
-    const rx=lerp(r,5.4*size,into), ry=lerp(6.5*size,8*size,max(split,into)), rs=lerp(r,11*size,into*(1-split));
+    const rx=lerp(r,5.4*size,into), ry=lerp(6.5*size,(solid?8:12)*size,max(split,into)), rs=lerp(r,11*size,into*(1-split));
     // Each stream runs down the pocket beside the larynx.
     const off=split*(table(WIDE,y+.7*ry)-rs-1.5);
     // Keep it off the back wall, which curves forward towards the sides.
     const front=table(FRONT,y), wide=table(WIDE,y)+2*split;
     const wall=front+(table(BACK,y)-front)*round(off+.8*rs,wide);
-    bolus={x:lerp(min(px,wall-.8*rx),tubeX(y),ease(342,364,y)),y,rx,ry,rs,off};
+    let x=lerp(min(px,wall-.8*rx),tubeX(y),ease(342,364,y));
+    // Solid food slides over the epiglottis, whether it stands or is folded down.
+    if(solid && u>.4) for(let i=0;i<=20;i++){
+      const e=epiglottis(i/20), h=(e.y-y)/(ry+3);
+      if(abs(h)<1) x=max(x,e.x+(rx+3)*sqrt(1-h*h));
+    }
+    bolus={x,y,rx,ry,rs,off};
   }
 
   /* ---------- the moving parts ---------- */
@@ -274,22 +287,25 @@ function createThroat(node){
       },true);
     }
     /* what is swallowed */
-    for(const side of [-1,1]) ball("bolus",()=>bolus&&(side<0||bolus.off>0)?[bolus.x,bolus.y,side*bolus.off,bolus.rx,bolus.ry,bolus.rs]:null,"--bolus",true);
+    const [color,look]=LOOK[kind];
+    for(const side of [-1,1]) ball("bolus",()=>bolus&&(side<0||bolus.off>0)?[bolus.x,bolus.y,side*bolus.off,bolus.rx,bolus.ry,bolus.rs]:null,color,true,look);
     for(const side of sides) ball("bolus",()=>{
       const k=pose.residue?.[1]||0, [,dy]=lift();
       return k?[320,300+dy*.2,side*25,2+4*k,2+4*k,2+4*k]:null;
-    },"--bolus",true);
+    },color,true);
     ball("bolus",()=>{const [dx,dy]=lift();return pose.lump?[318+dx,300+dy,0,12,9,12]:null},"--lumpc",true);
     base.invalidate();
   }
 
   let moving=false, selected="", key="", kind="w5", clock=0;
   function setPose(result,frame,t,id){
+    const other=LOOK[kind]!==LOOK[id];
     kind=id; S=result;
     pose={velum:0,back:0,push:0,larynx:0,epi:0,ues:0,air:0,asp:0,...frame,t};
     placeBolus();
     const waves=t>0&&t<1?t:0;
     const now=[pose.velum,pose.back,pose.push,pose.larynx,pose.epi,pose.ues,pose.lump,pose.residue?.[1],waves,bolus&&Object.values(bolus)].join();
+    if(other){colours();build();model.focusPart(selected)}
     if(now===key) return;
     key=now;
     for(const update of builders) update();
@@ -331,6 +347,7 @@ function createThroat(node){
     return scale;
   }
   let ink={};
+  function colours(){ink={bolus:C(LOOK[kind][0]),air:C("--airc")}}
   function draw(){
     const scale=moving?paintMoving():base.paint();
     moving=false;
@@ -356,7 +373,7 @@ function createThroat(node){
     selected=id; base.focusPart(id);
     for(const e of sFig.querySelectorAll("[data-part]")) e.classList.toggle("chosen",e.dataset.part===id && !e.classList.contains("p-hit"));
   }
-  function recolour(){ink={bolus:C("--bolus"),air:C("--airc")};build();model.focusPart(selected)}
+  function recolour(){colours();build();model.focusPart(selected)}
   const model={node,cam,low,parts,meshes,draw,focusPart,setPose,recolour,
     pick(x,y){const id=base.pick(x,y);return id==="bolus"?"":id},
     advance(dt){clock+=dt},
@@ -366,7 +383,7 @@ function createThroat(node){
     round,throatAt,tubeAt,epiglottis,apex,
     hint:"Choose a structure in either view to explore its role."};
   pose={velum:0,back:0,push:0,larynx:0,epi:0,ues:0,air:0,asp:0,t:-2.6};
-  ink={bolus:C("--bolus"),air:C("--airc")};
+  colours();
   build();
   return model;
 }

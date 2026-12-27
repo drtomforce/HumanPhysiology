@@ -62,12 +62,12 @@ export async function checkThroat(browser, base, dir, timed = true) {
   /* What is swallowed stays inside the throat, clear of the epiglottis, and the
      moving parts stay joined, through every swallow the controls allow. */
   const faults = await page.evaluate(() => {
-    const out = [], states = [];
+    const out = [], states = []; let before = 0;
     for (const kind of Object.keys(BOLUS)) for (const age of [20, 30, 95]) for (const stroke of [false, true]) for (const thick of [false, true]) states.push({ kind, age, stroke, thick });
     for (const c of states) {
       const S = swallow({ ...DEFAULTS, ...c }, c.kind);
       for (let t = -2.6; t < 3; t += .04) {
-        organ.setPose(S, swallowFrame(S, t, { velum: 0, back: 0, air: 0 }), t, c.kind);
+        organ.setPose(S, pose(S, t, { velum: 0, back: 0, air: 0 }), t, c.kind);
         const at = JSON.stringify(c) + " at " + t.toFixed(2), b = organ.bolus;
         const fail = (what, by) => out.push(what + " by " + by.toFixed(1) + ", " + at);
         if (b && organ.pose.bolus[0] > .4) for (let v = 0; v <= 8; v++) for (let h = 0; h < 12; h++) {
@@ -78,9 +78,14 @@ export async function checkThroat(browser, base, dir, timed = true) {
           const inTube = y < 356 ? 99 : (Math.hypot((x - q.x) / q.deep, s / q.wide) - 1) * q.deep;
           if (Math.min(inThroat, inTube) > 1.5) fail(`Bolus outside (${[x, y, s, b.off, b.rx, b.rs, p.wide, p.back, q.x, q.deep, q.wide].map(Math.round)})`, Math.min(inThroat, inTube));
         }
+        // It travels without jumps, and is past the larynx before the sphincter shuts.
+        const step = organ.pose.bolus[0] - (t > -2.59 ? before : 0);
+        before = organ.pose.bolus[0];
+        if (step > .1 || step < -.001) fail("Bolus jumps", step);
+        if (b && c.kind === "solid" && b.off) fail("Bread splits", b.off);
         if (b) for (let i = 0; i <= 10; i++) {
           const e = organ.epiglottis(i / 10);
-          if (Math.abs(e.y - b.y) < b.ry && Math.abs(e.x - b.x) < b.rx && b.off - b.rs < e.w - 3) fail("Bolus in the epiglottis", e.w - b.off + b.rs);
+          if (((e.y - b.y) / (b.ry + 1)) ** 2 + ((e.x - b.x) / (b.rx + 1)) ** 2 < 1 && b.off - b.rs < e.w - 3) fail("Bolus in the epiglottis", e.w - b.off + b.rs);
         }
         // The soft palate and tonsils stay inside the walls, the hyoid outside them.
         for (const m of organ.meshes) if (["softpalate", "tonsils", "hyoid"].includes(m.part)) for (let i = 0; i < m.n; i++) {
@@ -108,6 +113,18 @@ export async function checkThroat(browser, base, dir, timed = true) {
   const mid = await pose();
   assert(mid.larynx === 1 && mid.epi === 1 && mid.velum === 1 && mid.valve > 5 && mid.off > 10 && mid.pas === 1);
   await capture("healthy-0.35");
+  const colour = () => page.evaluate(() => organ.meshes.find(m => m.part === "bolus").palette[0].join());
+  const water = await colour();
+  await page.selectOption("select", "solid"); await time(.35);
+  assert(await page.evaluate(() => organ.bolus.off === 0) && await colour() !== water);
+  // The timeline's first bar ends when the bread has passed the top valve.
+  assert(await page.evaluate(() => {
+    const bar = document.querySelector("#trace rect:not(#late)"), end = +bar.getAttribute("x") + +bar.getAttribute("width");
+    return Math.abs(end - tx(result.tU1)) < .1 && Math.abs(pose(result, result.tU1, {}).bolus[0] - .8) < .01;
+  }));
+  await capture("bread");
+  await page.selectOption("select", "w5"); await time(.35);
+  assert(await colour() === water);
   await turn(180, 0); await page.click('[data-view="whole"]'); await capture("whole-back");
   await turn(-40, 25); await capture("whole-oblique");
   await page.click('[data-view="open"]'); await turn(0, 5); await capture("open-front");
@@ -133,8 +150,10 @@ export async function checkThroat(browser, base, dir, timed = true) {
   assert(await page.evaluate(() => !P.choke && !experiment.compare && organ.open && organ.pose.larynx === 0));
 
   /* A full turn from four heights, cut open and whole, through the swallow. Look at these sheets after a change of shape. */
-  for (const view of ["open", "whole"]) for (const t of [-2.6, -.3, .4, .6]) {
-    const sheet = await page.evaluate(([view, t]) => {
+  for (const view of ["open", "whole"]) for (const [t, kind, ill] of [[-2.6, "w5"], [-.3, "w5"], [.4, "w5"], [.6, "w5"], [.5, "solid"], [-.3, "w5", "stroke"], [0, "w5", "choke"]]) {
+    const sheet = await page.evaluate(([view, t, kind, ill]) => {
+      document.querySelector("select").value = kind;
+      for (const id of ["stroke", "choke"]) document.getElementById(id).checked = id === ill;
       document.querySelector(`[data-view=${view}]`).click();
       organ.cam.labels = false;
       const time = document.querySelector("#time"), c = document.createElement("canvas"), g = c.getContext("2d"), W = 330;
@@ -152,10 +171,11 @@ export async function checkThroat(browser, base, dir, timed = true) {
       });
       organ.cam.labels = true;
       return c.toDataURL();
-    }, [view, t]);
-    await writeFile(join(dir, `throat-turn-${view}-${t}.png`), Buffer.from(sheet.split(",")[1], "base64"));
+    }, [view, t, kind, ill]);
+    await writeFile(join(dir, `throat-turn-${view}-${ill || kind}-${t}.png`), Buffer.from(sheet.split(",")[1], "base64"));
   }
   await page.click(".experiment header button");
+  await page.selectOption("select", "w5");
 
   /* camera, dark colours, export size */
   for (const [name, yaw] of [["Front", 0], ["Left", -90], ["Right", 90], ["Back", 180]]) {

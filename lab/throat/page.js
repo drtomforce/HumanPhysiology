@@ -15,9 +15,19 @@ function advance(dt){
   swT+=dt*(swT<1.2?.3:1.4);
   if(swT>END) swT=START;
 }
+// The page's bread and thickened drink are still behind the tongue when the top
+// valve shuts, and then jump past the larynx. Here they reach the larynx soon
+// after the reflex fires and pass while the valve is open. Readings don't change.
+function pose(S,t,base){
+  const s=swallowFrame(S,t,base), late=S.tU0+.15;
+  if(s.bolus && S.travel-S.delay>late && t>-S.delay)
+    s.bolus[0]=t<late?lerp(.36,.58,(t+S.delay)/(late+S.delay)):
+      t<S.tU1?lerp(.58,.8,(t-late)/(S.tU1-late)):lerp(.8,1,clamp((t-S.tU1)/1.2));
+  return s;
+}
 function frame(){
   const breath=Math.sin(2*Math.PI*anT/(60/14));
-  return swallowFrame(result,swT,{velum:0,back:0,air:breath*.5});
+  return pose(result,swT,{velum:0,back:0,air:breath*.5});
 }
 function stage(t){
   const S=result;
@@ -43,8 +53,8 @@ const tx=t=>150+(clamp(t,-1.5,1.5)+1.5)*105;
 function timeline(){
   const svg=$("#trace");
   svg.replaceChildren();
-  const S=result,H=healthy, rows=[
-    ["Food in the throat",S=>[S.tInlet-S.travel,S.tU0+.05],"--bolus"],
+  const S=result,H=healthy, what=$("select").value, rows=[
+    [what==="solid"?"Bread in the throat":"Drink in the throat",S=>[-S.delay,S.tU1],{thick:"--drink-2",solid:"--bread"}[what]||"--drink"],
     ["Soft palate up",()=>[-.05,.65],"--velumc"],
     ["Airway shut",S=>[S.tLvc,S.tLvc+S.lvcDur],"--epic"],
     ["Breath held",S=>[S.apnoeaFrom,S.apnoeaTo],"--airc"],

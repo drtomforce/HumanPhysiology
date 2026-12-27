@@ -50,13 +50,11 @@ resize.observe(node);
 resize.observe(charts.wave.node);
 matchMedia("(prefers-color-scheme: dark)").onchange = ()=>dirty=true;
 function rotate(dx,dy){
-  cam.yaw = clamp(cam.yaw+dx,-35,35);
-  cam.pitch = clamp(cam.pitch+dy,15,65);
+  // The membrane is a sheet seen from above, with its base on the left.
+  cam.yaw = clamp(cam.yaw+dx,-80,80);
+  cam.pitch = clamp(cam.pitch+dy,0,85);
   dirty = true;
 }
-node.onpointermove = e=>{
-  if(node.hasPointerCapture(e.pointerId)) rotate(e.movementX*.5,e.movementY*.5);
-};
 node.onkeydown = e=>{
   if(!e.key.startsWith("Arrow")) return;
   e.preventDefault();
@@ -75,15 +73,7 @@ function inspect(i){
 }
 $("#place").oninput = e=>inspect(+e.target.value);
 $("#clear").onclick = ()=>inspect(-1);
-let startX, startY;
-node.onpointerdown = e=>{
-  startX = e.clientX;
-  startY = e.clientY;
-  node.setPointerCapture(e.pointerId);
-};
-node.onpointerup = e=>{
-  if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) inspect(model.pick(e.offsetX,e.offsetY));
-};
+R3D.turnable(node,{turn:rotate,tap(e){inspect(model.pick(e.offsetX,e.offsetY))}});
 let last = performance.now();
 function frame(now){
   const real = clamp((now-last)/1000,0,.05);

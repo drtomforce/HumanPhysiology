@@ -44,12 +44,9 @@ observer.observe(nFig);
 new ResizeObserver(()=>dirty=true).observe(node);
 function rotate(dx,dy){
   cam.yaw += dx;
-  cam.pitch = clamp(cam.pitch+dy,-75,75);
+  cam.pitch = clamp(cam.pitch+dy,-85,85);
   dirty = true;
 }
-node.onpointermove = e=>{
-  if(node.hasPointerCapture(e.pointerId)) rotate(e.movementX*.5,e.movementY*.5);
-};
 node.onkeydown = e=>{
   if(!e.key.startsWith("Arrow")) return;
   e.preventDefault();
@@ -98,14 +95,6 @@ nFig.onclick = e=>{
   const target = e.target.closest("[data-part],[data-for]");
   selectPart(target?.dataset.part || target?.dataset.for || "");
 };
-let startX, startY;
-node.onpointerdown = e=>{
-  startX = e.clientX;
-  startY = e.clientY;
-  node.setPointerCapture(e.pointerId);
-};
-node.onpointerup = e=>{
-  if(Math.hypot(e.clientX-startX,e.clientY-startY)<5) selectPart(model.pick(e.offsetX,e.offsetY));
-};
+R3D.turnable(node,{turn:rotate,tap(e){selectPart(model.pick(e.offsetX,e.offsetY))}});
 
 const turnPanel=modelPanel(model,()=>dirty=true,names);

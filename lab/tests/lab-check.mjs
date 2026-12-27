@@ -11,6 +11,7 @@ import { checkHeart } from "./heart.mjs";
 import { checkConduction } from "./conduction.mjs";
 import { checkThroat } from "./throat.mjs";
 import { checkMuscles } from "./muscles.mjs";
+import { checkTouch } from "./touch.mjs";
 import { changedPaths, timingScope } from "./scope.mjs";
 import { createRequire } from "node:module";
 import { existsSync, mkdtempSync } from "node:fs";
@@ -60,6 +61,7 @@ try {
     try {
       await check(browser, base, dir, timed.includes(name));
       await checkPhysiology(browser,base,dir,name);
+      await checkTouch(browser, base, name);
       console.log(name, timed.includes(name) ? "checks and timing passed" : "checks passed (timing skipped)");
     } catch (error) {
       console.error(name, error);

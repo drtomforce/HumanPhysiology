@@ -63,11 +63,8 @@ function modelPanel(model,refresh,names,layer){
   return dt=>{
     if(!cam.spin) return;
     cam.yaw+=dt*16*direction;
-    // The globe and the uncoiled membrane have bounded cameras.
-    if(range && Math.abs(cam.yaw)>=range){
-      cam.yaw=Math.sign(cam.yaw)*range;
-      direction=-Math.sign(cam.yaw);
-    }
+    // The globe and the uncoiled membrane swing to and fro. A finger can turn them further.
+    if(range && Math.abs(cam.yaw)>=range) direction=-Math.sign(cam.yaw);
     refresh();
   };
 }

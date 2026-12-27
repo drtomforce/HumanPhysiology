@@ -12,7 +12,7 @@ const cv = R3D.makeCanvas(node), DC = 7;
 const cam = { yaw: -14, pitch: 6, ty: -14, tp: 6, spin: !reducedMotion, labels: true, wall: true, vessels: true, bare: false /* without the wiring */, layers: false /* the outer layer recovers before the inner one */ };
 const { meshes, mesh, tube, begin, xform, rotN, faces, paint } = R3D.scene(cam, h2w, DC);
 const near = document.createElement("canvas"), nearCtx = near.getContext("2d");
-let col = null, sel = null, hover = null, drag = null, F = 1, shape = null, sheet = [], walls = [], slow = false, samples = -24, cost = 0, slowWindows = 0;
+let col = null, sel = null, hover = null, F = 1, shape = null, sheet = [], walls = [], slow = false, samples = -24, cost = 0, slowWindows = 0;
 
 /* the plane between the ventricles and the inferior vena cava */
 const CAVA = { n: [-.88, 0, -.47], p: [-.82, 0, -.44] };
@@ -172,7 +172,7 @@ function step(dt, real){
   /* the atrial squeeze is the simulation's own: it starts 0.04 s after the P wave does */
   setPose(S.Vlv / Math.max(60, b.edv), ta >= 0 && ta < .16 ? Math.sin(Math.PI * ta / .16) ** 2 : 0, (S.Vla - 60) / 40);
   read(); light();
-  if (cam.spin && !drag) cam.ty += real * 9;
+  if (cam.spin) cam.ty += real * 9;
   const e = 1 - Math.exp(-real / .35);
   cam.yaw += (cam.ty - cam.yaw) * e; cam.pitch += (cam.tp - cam.pitch) * e;
 }
@@ -406,19 +406,16 @@ function pick(e){
   for (const v of wires) for (let i = 0; i < v.n; i++){ const q = Math.hypot(v.sp[i * 2] - x, v.sp[i * 2 + 1] - y); if (q < d){ d = q; best = v.part; } }
   return best;
 }
-node.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; node.setPointerCapture(e.pointerId); });
-node.addEventListener("pointermove", e => {
-  if (!drag){ hover = pick(e); node.style.cursor = hover ? "pointer" : ""; return; }
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
-  if (drag.moved < 4) return;
-  cam.spin = false; cam.ty = cam.yaw = cam.yaw + dx * .5; cam.tp = cam.pitch = clamp(cam.pitch + dy * .5, -80, 80); onSelect(undefined);
+R3D.turnable(node, {
+  start(){ cam.spin = false; onSelect(undefined); },
+  turn(dx, dy){ cam.ty = cam.yaw += dx; cam.tp = cam.pitch = clamp(cam.pitch + dy, -85, 85); },
+  tap(e){ const id = pick(e); if (id) onSelect(id); },
+  hover(e){ hover = pick(e); node.style.cursor = hover ? "pointer" : ""; }
 });
-node.addEventListener("pointerup", e => { if (drag && drag.moved < 4){ const id = pick(e); if (id) onSelect(id); } drag = null; });
-node.addEventListener("pointercancel", () => drag = null);
 node.addEventListener("pointerleave", () => hover = null);
 node.addEventListener("keydown", e => {
   const k = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] }[e.key]; if (!k) return;
-  e.preventDefault(); cam.spin = false; cam.ty += k[0]; cam.tp = clamp(cam.tp + k[1], -80, 80); onSelect(undefined);
+  e.preventDefault(); cam.spin = false; cam.ty += k[0]; cam.tp = clamp(cam.tp + k[1], -85, 85); onSelect(undefined);
 });
 geometry(cv.w < 480);
 return { node, cam, step, draw, focusPart, select, view, now, wires, meshes, sheet: () => sheet, CAVA, get low(){ return shape && shape.low; }, get faceCount(){ return [...meshes, ...sheet].reduce((n, m) => n + m.faces.length, 0); } };

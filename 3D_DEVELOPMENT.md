@@ -175,7 +175,13 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — calcium in a twitch
+### Active — cholesterol and the artery wall
+
+1. Review `lab/rides/liver/cholesterol.html`. Follow gold through VLDL, IDL and LDL. Predict the destination at stop six. Compare hepatic receptor uptake with coronary retention, then choose Year 0 → 30 from the macrophage to start the existing plaque ride. Try both routes backwards and in reduced motion.
+   - Blocked: 134 faces, 1.7 / 10.8 ms per frame, within budget. Closing to the liver page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
+   - Fact: Check apoB-100, lipolysis and receptor uptake against the liver page and [Endotext figure 6](https://www.ncbi.nlm.nih.gov/books/NBK343489/figure/lipid_athero.F6/). Some IDL returns directly to the liver. The three hours, enlarged cargo, membrane cutaways and route are illustrative. Dots skip circulation. Uptake is a separate close-up, and many retained particles contribute to a foam cell. The plaque calendar restarts at year zero.
+
+### Paused — calcium in a twitch
 
 1. Review `lab/rides/muscles/calcium.html`. Follow the ringed ion through violet RyR1 to troponin and back through green SERCA. Compare free calcium with sarcomere length during the pull and relaxation. Scrub backwards and check both crossings on a phone. Outside shows the resting sarcomere with the route enlarged on the map.
    - Blocked: 64 faces, 1.0 / 8.1 ms per frame, within budget. The timed calcium check failed on closing to the muscle page because Google Fonts returned ERR_EMPTY_RESPONSE. Six of seven quick checks passed. Main b88011f still has stale data/heart.json and text/heart.txt.
@@ -240,9 +246,8 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
-1. **Cholesterol and the artery wall** · Liver → circulating LDL → coronary wall. Compare clearance with retention and link to year zero of the plaque ride. Keep particle travel and years of plaque growth on separate clocks.
-2. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
-3. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
+1. **An oral drug** · Gut → portal blood → liver → kidney. Use the drug journey’s example to distinguish first-pass metabolism from later renal elimination. Label the parent molecule and its metabolite separately.
+2. **An ageing red cell** · Heart → spleen red pulp. Compare a flexible cell passing the splenic slits with a rigid cell being retained. Follow iron recycling separately from bilirubin transport to the liver.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
 

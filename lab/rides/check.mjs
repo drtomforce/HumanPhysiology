@@ -23,6 +23,9 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  { name: "cholesterol", folder: "liver", file: "cholesterol.html", doors: 0,
+    scripts: ["../engine/still-model.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js"],
+    stops: ["synthesis","package","exportFat","lipase","idl","fork","approach","capture","fate"].map(id=>[id]) },
   { name: "calcium", folder: "muscles", file: "calcium.html", doors: 0, scripts: ["../engine/still-model.js"],
     stops: ["fibre","release","bind","bridge","pull","pump","detach","rest"].map(id=>[id]) },
   { name: "plaque", folder: "heart", file: "plaque.html", texts: "plaque-texts.js", doors: 0,
@@ -75,6 +78,8 @@ async function checkRide(browser, base, dir, timed, spec) {
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
     assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else if (spec.name === "cholesterol") {
+    assert((live + await site("organs/blood.html") + await site("organs/heart.html")).includes(JSON.parse(string)), "Missing source: "+string);
   } else if (spec.name === "adrenaline" || spec.name === "calcium") {
     assert(live.includes(JSON.parse(string)), "Missing source excerpt: " + string);
   } else if (spec.name === "insulin") {
@@ -132,6 +137,22 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if (spec.name === "cholesterol"){
+    const seen=await page.evaluate(()=>{
+      const sample=trip.stops.map(s=>trip.phase(s.still));
+      const visit=()=>{
+        ride.go(8);
+        const p=trip.scenes[2].map.at(1.5);
+        return [trip.isWall(),p[0],onward.hidden,document.querySelector(".ride-where").textContent];
+      };
+      ride.go(5);wallButton.click();ride.toggle();
+      const wall=visit();liverButton.click();ride.toggle();
+      const clear=visit();ride.go(0);
+      return [sample,wall,clear,trip.fat(1.5)>trip.fat(2)&&trip.fat(2)>trip.fat(2.5),onward.getAttribute("href")];
+    });
+    assert.deepEqual(seen,[["Cholesterol","VLDL","VLDL","VLDL","IDL","LDL","LDL","LDL","Cholesterol"],
+      [true,2.02,false,"9 of 9 · A macrophage takes up lipid"],[false,-1.6,true,"9 of 9 · Cleared from blood"],true,"../heart/plaque.html#intact"]);
+  }
   if (spec.name === "calcium"){
     const model=await read("muscles/recording.js");
     assert(live.includes(model.slice(model.indexOf("const CA_REST"),model.indexOf("  const K=ecConsts(DEFAULTS)")).trim()));

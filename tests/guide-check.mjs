@@ -7,14 +7,14 @@
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys and lungs to the
        brain, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
        high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
-       pharmacology page, "Thin air" on the altitude page) can be followed to the end by doing what each step asks, every step's target
+       pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
        its text shows the page's own readouts, before and after the loop is broken;
      - "When things go wrong", a tour across four pages, keeps its place over Skip, Back, a reload and
        Continue the tour from another page, and each step finds its scenario on;
-     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose" and "Thin air" at all four reading levels: each step finds the state its words
+     - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose", "Thin air" and "Days without food" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
@@ -231,6 +231,21 @@ const DO = {
     12: p => slide(p, "#sl-down", 3),
     13: p => p.click("[data-gx-next]"),
     14: p => p.click("[data-gx-next]")
+  },
+  "days-without-food": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#fuelFig [data-part="liver"]').first().click({ force: true }); },
+    3: p => slide(p, "#sl-days", 1),
+    4: p => p.click("[data-gx-next]"),
+    5: p => slide(p, "#sl-days", 3),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click("[data-gx-next]"),
+    8: async p => { await p.locator("#q-fasting-week .q-choices button").first().click(); await wait(200); await p.click("#q-fasting-week .q-run"); },
+    9: p => p.click("[data-gx-next]"),
+    10: p => p.click("[data-gx-next]"),
+    11: p => slide(p, "#sl-sugar", 100),
+    12: p => p.click("[data-gx-next]"),
+    13: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -340,7 +355,7 @@ console.log("When things go wrong: a tour across pages");
   await ctx.close();
 }
 
-console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose and Thin air: the words match the model");
+console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose, Thin air and Days without food: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })));
@@ -397,6 +412,14 @@ await Promise.all(["ms", "hs", "college", "phd"].map(async level => {
   ok(y.end && y[11].sat1 < y[9].sat1 && y[11].sat21 === y[9].sat21 && y[11].msg.includes("high") && y[9].msg.includes("moderate"), `${level}: rushed, she arrives lower and ends the same, at a high risk instead of a moderate one`);
   const dip = await page.evaluate(() => Math.min(...__altitude.Sim.run.map(o => o.pH)));
   ok(y.end && y[13].sat21 === 97 && y[13].hco321 === 24 && Math.abs(dip - 7.36) < .015, `${level}: down on day 3 the saturation comes back and the pH dips to ${dip.toFixed(2)}`);
+  const z = await walk("days-without-food", ["gly1", "glc1", "ket1", "gng1", "ket3", "bk3", "n3", "ins3", "ket7", "fs7", "n7"]);
+  /* written out in the text: 96 g of liver glycogen when eating, below a tenth of full at about 29 hours, and 13.5 g of nitrogen on day three on water */
+  const gone = await page.evaluate(() => { const F = __fasting, q = { ...F.DEFAULTS, days: 3 }; return F.summarise(F.run(q), q).gone; });
+  ok(z.end && z[1].gly1 === 96 && z[6].n3 === 13.5 && Math.round(gone) === 29, `${level}: the full liver, the hour it empties and the nitrogen on water quoted in the text are the page's own`);
+  ok(z.end && z[4].gly1 < 30 && z[4].glc1 > 4.5 && z[4].ket1 < .3 && z[4].gng1 > 50 && z[4].text.includes(z[4].gly1 + " g"), `${level}: a day without food runs the liver's store down with the glucose steady, and the text shows it`);
+  ok(z.end && z[7].ket3 > 2 && z[7].bk3 > 25 && z[7].text.includes(z[7].bk3 + " %"), `${level}: by day three ketones feed the brain more than the quarter measured, as the note says`);
+  ok(z.end && z[9].fs7 > 75 && z[9].ket7 > z[9].ket3 && z[10].n7 < z[10].n3 - 2 && z[10].text.includes(String(z[10].n7)), `${level}: over the week fat takes over and the protein loss falls`);
+  ok(z.end && z[12].n3 < z[7].n3 / 2 && z[12].ket3 < .3 && z[12].ins3 > z[7].ins3 && z[12].text.includes(String(z[12].n3)), `${level}: 100 g of glucose a day more than halves the protein loss and holds the ketones down`);
   await ctx.close();
 }));
 

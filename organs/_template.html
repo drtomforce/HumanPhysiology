@@ -490,6 +490,7 @@ return api;
 .gx-path span{ display:block; font-size:13px; color:var(--muted); margin:2px 0 4px; }
 .gx-path em{ font-style:normal; font-size:12px; color:var(--gx); font-weight:600; }
 .gx-path.done em{ color:var(--muted); }
+.gx-qs a.gx-b.ghost{ text-decoration:underline; }
 .gx-seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .gx-seg button{ text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
 .gx-seg button[aria-checked="true"]{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
@@ -2500,6 +2501,8 @@ function buildPredict(){
     n.click();
   });
   host.addEventListener("beforematch", e => { const c = e.target.closest("[data-q]"); if (c) openQ(c.dataset.q); });
+  /* the guide's paths come after this script: draw again once they are here, for the tour in an answered card's What next */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderPredict);
   const byHash = h => /^#q-/.test(h || "") ? questions().find(q => "#q-" + q.id === decodeURIComponent(h)) : null;
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#q-"]'); const q = a && byHash(a.getAttribute("href")); if (q) openQ(q.id); }, true);
   addEventListener("hashchange", () => { const q = byHash(location.hash); if (q){ openQ(q.id); document.getElementById("q-" + q.id).scrollIntoView(); } });
@@ -2529,6 +2532,14 @@ function runQuestion(q, first){
   flash((q.watch || []).map(findWatch).filter(Boolean).map(w => w.box));
 }
 const qText = v => text(v);
+/* the guided tour that starts on this page (the GUIDE block's #guide-paths and "hp.guide"), unless it is done or a tour is under way */
+function pageTour(){
+  try {
+    const st = JSON.parse(storage.get("hp.guide") || "{}"), n = document.getElementById("guide-paths");
+    const p = n && JSON.parse(n.textContent).paths.find(p => p.page === META.id);
+    return p && !st.path && !(st.done || {})[p.id] ? p : null;
+  } catch(e){ return null; }
+}
 /* The choices on screen, in an order of their own: the answer a page's author wrote first (or last, or
    longest) must not be the answer a reader can spot without reading. The order comes from a hash of the
    question's id, so it is the same question for everyone, on every visit and every device, and a link
@@ -2561,7 +2572,8 @@ function cardHTML(q, i, n, st, live){
   if (st.ran && chosen){
     const watch = (q.watch || []).filter(k => findWatch(k));
     const others = hs.filter(h => h !== chosen);
-    const next = questions()[i + 1];
+    /* what next: the first question here not done yet, after this one and then from the top; when all are done, the page's tour */
+    const at = questions(), next = [...at.slice(i + 1), ...at.slice(0, i)].find(x => !(qState[x.id] && qState[x.id].ran)), tour = next ? null : pageTour();
     const deep = q.deeper ? `<details class="q-more"${state.level === "phd" ? " open" : ""}><summary>Deeper (PhD / MD)</summary><p class="prose">${text(q.deeper)}</p></details>` : "";
     res = `<div class="q-res" tabindex="-1">
       <p class="q-verdict ${ok ? "ok" : "no"}"><i></i>${ok ? "Your prediction holds." : "The model shows something else."}</p>
@@ -2569,7 +2581,7 @@ function cardHTML(q, i, n, st, live){
       ${watch.length ? (live ? `<p class="q-sub">Watch, compared with a healthy one</p><div class="q-ros" data-q-mirror></div>` : `<p class="muted small" style="margin:10px 0 0">The page has changed since. Run it again to see the readouts.</p>`) : ""}
       ${others.length ? `<details class="q-more"><summary>The other choices</summary>${others.map(h => `<p class="q-other"><b>${qText(h.text)}</b>${qText(h.reconcile)}</p>`).join("")}</details>` : ""}
       ${deep}
-      <div class="q-next">${next ? `<a class="chip" href="#q-${esc(next.id)}">Next question ›</a>` : ""}${(q.leadsTo || []).map(c => `<a class="chip" href="${esc(HUB)}?level=${esc(state.level)}#case-${esc(c)}">Where this leads: a case across organs ›</a>`).join("")}<a class="chip" href="${esc(HUB)}?level=${esc(state.level)}">All questions ›</a></div>
+      <div class="q-next">${next ? `<a class="chip" href="#q-${esc(next.id)}">Next question ›</a>` : ""}${tour ? `<a class="chip" data-q-tour href="?level=${esc(state.level)}&guide=${esc(tour.id)}&step=0">Take the tour: ${esc(tour.title)} ›</a>` : ""}${(q.leadsTo || []).map(c => `<a class="chip" href="${esc(HUB)}?level=${esc(state.level)}#case-${esc(c)}">Where this leads: a case across organs ›</a>`).join("")}<a class="chip" href="${esc(HUB)}?level=${esc(state.level)}">All questions ›</a></div>
     </div>`;
   }
   const open = qOpen.has(q.id);
@@ -2585,8 +2597,10 @@ function cardHTML(q, i, n, st, live){
 function renderPredict(){
   const host = $("[data-predict]"); if (!host) return;
   const qs = questions(), done = qDone(), on = qOn || null;
+  /* every question's state first: each card's What next looks at the others */
+  qs.forEach(q => { qState[q.id] ||= done[q.id] && (q.hypotheses || []).some(h => h.id === done[q.id].choice) ? { choice: done[q.id].choice, ran: true } : { choice: null, ran: false }; });
   qs.forEach((q, i) => {
-    const st = qState[q.id] ||= done[q.id] && (q.hypotheses || []).some(h => h.id === done[q.id].choice) ? { choice: done[q.id].choice, ran: true } : { choice: null, ran: false };
+    const st = qState[q.id];
     const card = $(`[data-q="${CSS.escape(q.id)}"]`, host); if (!card) return;
     putHTML(card, cardHTML(q, i, qs.length, st, !!(st.ran && on && on.id === q.scenario)));
   });
@@ -3876,11 +3890,30 @@ return {
     panel.innerHTML = `<div class="gx-ph"><h2>Guide</h2><button type="button" class="gx-x" data-gx-close aria-label="Close">×</button></div>
       ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
       <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
+      ${questionsBit()}
       ${view}
       ${motion()}
       ${unitsSeg()}
       <p class="gx-h">Start over</p><p class="gx-fine">Forget the tours you have done and what you opened, and show the welcome again. Your reading level and Predict answers are kept.</p>
       <button type="button" class="gx-b" data-gx-reset>Start over</button>`;
+  }
+  /* the Predict questions: how many are done, from the answers the pages keep ("humanphysiology.questions"), and one to go on
+     with: on this page, else on a page already begun, else on the next page in the list */
+  const QS = DATA.questions || {};
+  function answered(){ try { return JSON.parse(localStorage.getItem("humanphysiology.questions")) || {}; } catch(e){ return {}; } }
+  const openOn = (page, d) => (QS[page] || []).slice(1).find(id => !d[id]);
+  function nextQuestion(){
+    const d = answered(), all = Object.keys(QS), i = all.indexOf(PAGE), rest = [...all.slice(i + 1), ...all.slice(0, Math.max(i, 0))];
+    const page = openOn(PAGE, d) ? PAGE : rest.find(p => openOn(p, d) && QS[p].slice(1).some(id => d[id])) || rest.find(p => openOn(p, d));
+    return page ? { page, id: openOn(page, d), here: page === PAGE } : null;
+  }
+  const qHref = q => q.here ? `#q-${q.id}` : href(`${pageFile(q.page)}?level=${level()}#q-${q.id}`);
+  function questionsBit(){
+    const d = answered(), ids = Object.values(QS).flatMap(l => l.slice(1)); if (!ids.length) return "";
+    const n = ids.filter(id => d[id]).length, mine = (QS[PAGE] || []).slice(1), k = mine.filter(id => d[id]).length, q = nextQuestion();
+    return `<p class="gx-h">Questions</p><div class="gx-path gx-qs"><div><b>${n} of ${ids.length} done</b><span>${mine.length ? `${k} of ${mine.length} on this page. ` : ""}Predict what will happen, then watch the page run it.</span>
+        <div class="gx-bar" aria-hidden="true"><i style="width:${(100 * n / ids.length).toFixed(1)}%"></i></div>
+        <div class="gx-acts">${q ? `<a class="gx-b" data-gx-q href="${esc(qHref(q))}">${q.here ? (k ? "Next question here" : "First question here") : `Next: ${esc(QS[q.page][0])}`} ›</a>` : ""}<a class="gx-b ghost" href="${esc(href("explore/questions.html?level=" + level()))}">All questions</a></div></div></div>`;
   }
   /* motion: the reader's own choice, remembered on this browser; the page reloads to apply it */
   const MK = "humanphysiology.motion";
@@ -3907,6 +3940,7 @@ return {
   function openPanel(){ closeMenu(); if (!cur){ coach.hidden = true; reread(); } renderPanel(); panel.hidden = scrim.hidden = false; gbtn.setAttribute("aria-expanded", "true"); const f = $("[data-gx-start], [data-gx-close]", panel); f && f.focus(); }
   function closePanel(){ panel.hidden = scrim.hidden = true; gbtn.setAttribute("aria-expanded", "false"); }
   panel.addEventListener("click", e => {
+    if (e.target.closest('a[href^="#q-"]')){ closePanel(); return; }   /* the engine opens the question */
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.gxClose != null) closePanel();
     else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
@@ -3940,12 +3974,12 @@ return {
   function stop(){ cur = null; st.path = null; save(); ring.hidden = coach.hidden = true; html.classList.remove("gx-touring"); }
   function finish(){
     const p = cur; st.done[p.id] = Date.now(); st.path = null; save();
-    const nx = p.next && pathById(p.next);
+    const nx = p.next && pathById(p.next), q = nextQuestion(), here = q && q.here;
     cur = null; ring.hidden = true; target = null;
     coach.className = "gx-coach gx-end";
     coach.innerHTML = `<p class="gx-badge">${ICON}<span>Guide</span></p><p class="gx-k">${esc(p.title)} · done</p><p class="gx-t">Well done. What next?</p>
       <div class="gx-acts">${nx && !st.done[nx.id] ? `<button type="button" class="gx-b primary" data-gx-go="${esc(nx.id)}">${esc(nx.title)} ›</button>` : ""}
-      <a class="gx-b" href="${esc(href("explore/questions.html?level=" + level()))}">Try a question</a>
+      <a class="gx-b" data-gx-q href="${esc(here ? qHref(q) : href("explore/questions.html?level=" + level()))}">${here ? "A question here" : "Try a question"}</a>
       <button type="button" class="gx-b" data-gx-panel>All tours</button>
       <button type="button" class="gx-b ghost" data-gx-leave>Close</button></div>`;
     coach.hidden = false; place();
@@ -4099,6 +4133,7 @@ return {
     coach.style.top = Math.round(Math.max(M, Math.min(y, innerHeight - h - M))) + "px";
   }
   coach.addEventListener("click", e => {
+    if (e.target.closest('a[href^="#q-"]')){ coach.hidden = true; return; }   /* What next: a question on this page */
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.gxNext != null) advance();
     else if (t.dataset.gxSkip != null) advance();

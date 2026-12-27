@@ -1565,6 +1565,7 @@
       "title": "Thin air",
       "blurb": "Take one person up a mountain, watch the lungs, the kidneys and the bone marrow answer in turn, then find out why climbing slowly matters.",
       "minutes": 7,
+      "next": "days-without-food",
       "steps": [
         {
           "target": ".gx-otp",
@@ -1783,6 +1784,230 @@
             "hs": "That's the tour: lungs in minutes, kidneys in days, marrow in weeks. Here are four heights side by side. Which ones keep the saturation at 90% or more, and why does it fall so fast higher up?",
             "college": "End of the tour. Four heights at once: see where saturation leaves the flat top of the dissociation curve. Then turn the hypoxic drive down in Three weeks and compare.",
             "phd": "End of the tour. Four altitudes on one model: the losses grow as P_aO₂ moves onto the steep part of the curve. Then scale the hypoxic drive and see how much rests on it."
+          },
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "days-without-food",
+      "page": "fasting",
+      "title": "Days without food",
+      "blurb": "Take the meals away for a day, three days, then a week, watch the body change from stored sugar to ketones, then see how much a little sugar changes.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "text": {
+            "ms": "Your body burns fuel all day and night, but you only eat now and then. This tour stops the meals for a week, to see what keeps the body, and above all the brain, going.",
+            "hs": "You burn fuel every minute but eat only a few times a day. This tour takes the meals away, for a day, three days, then a week, and follows which stores the body spends and in what order.",
+            "college": "Three fuels take turns in a fast: liver glycogen for a day, new glucose from the second day, ketones building over the week. This tour follows one adult through all three.",
+            "phd": "The fed-to-fasted transition in one modelled 70 kg adult: glycogenolysis, gluconeogenesis, then ketosis and protein sparing over seven days."
+          },
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "fallback": "In the Full view the row of section names in the header does the same."
+        },
+        {
+          "target": "#fuelFig",
+          "scroll": "#fuelFig",
+          "text": {
+            "ms": "This map shows fuel moving between organs on a normal day with three meals. The wider the arrow, the more fuel. Tap the liver.",
+            "hs": "The map shows fuel moving between organs on a normal day with three meals: the wider the arrow, the bigger the flow. In the middle is the liver, which stores sugar and hands it out. Tap it.",
+            "college": "Inter-organ fuel flows on three meals a day, each arrow as wide as its flux. The liver sits at the centre, storing after meals and releasing between them. Tap it.",
+            "phd": "Inter-organ fluxes in the fed state, replayed over eight days. Tap the liver for its glycogen and gluconeogenesis."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#fuelFig [data-part=\"liver\"]"
+          }
+        },
+        {
+          "target": "#dSliders .sl:has(#sl-days)",
+          "phoneAbove": true,
+          "text": {
+            "ms": "Now skip the meals for a day, from one dinner to the next. Drag this slider to 1 day.",
+            "hs": "Now take the meals away for a day, from one dinner to the next. Drag the days without food to 1.",
+            "college": "Start with 24 hours, dinner to dinner: drag the days without food to 1.",
+            "phd": "A 24-hour fast, dinner to dinner: drag the days without food to 1."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-days",
+            "from": 1,
+            "to": 1
+          }
+        },
+        {
+          "target": "#dRO1",
+          "scroll": "#dRO1",
+          "scenario": "day",
+          "text": {
+            "ms": "Just before dinner the next day, the liver has {ro:gly1} of its stored sugar left. On a normal day it would have 96 g. That store has kept the blood sugar almost steady: {ro:glc1}.",
+            "hs": "Just before the next dinner the liver is down to {ro:gly1} of glycogen, its stored sugar, instead of 96 g. Blood glucose has barely moved, at {ro:glc1}, and ketones are still only {ro:ket1}.",
+            "college": "At 23.5 hours hepatic glycogen is {ro:gly1}, against 96 g when eating. Glucose holds at {ro:glc1}, and {ro:gng1} of the output is already newly made. Ketones: {ro:ket1}.",
+            "phd": "At 23.5 h: glycogen {ro:gly1} (fed 96 g), glucose {ro:glc1}, insulin {ro:ins1}, gluconeogenesis {ro:gng1} of glucose output, ketones {ro:ket1}."
+          },
+          "notice": {
+            "ms": "The liver also makes some new sugar, even on the first night.",
+            "hs": "More than half of the sugar the liver releases is already newly made, not taken from the store.",
+            "college": "By ¹³C-NMR, gluconeogenesis supplied 64% of glucose production over the first 22 hours (Rothman 1991).",
+            "phd": "Measured: 64% over the first 22 h by ¹³C-NMR (Rothman 1991); 67% at 22 h by deuterated water (Landau 1996)."
+          },
+          "do": {
+            "type": "next",
+            "label": "And after that?"
+          }
+        },
+        {
+          "target": "#dSliders .sl:has(#sl-days)",
+          "scenario": "day",
+          "phoneAbove": true,
+          "text": {
+            "ms": "The store is nearly empty. What happens if there is still no food? Drag the slider to 3 days.",
+            "hs": "The store won't last a second day. Keep the food away and see what takes over: drag the slider to 3 days.",
+            "college": "The glycogen won't last a second day. Extend the fast to see what replaces it: drag to 3 days.",
+            "phd": "Glycogen is near its end. Extend the fast to 72 hours: drag to 3 days."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-days",
+            "from": 3,
+            "to": 3
+          }
+        },
+        {
+          "target": "#storeChart",
+          "scroll": "#storeChart",
+          "scenario": "fast3",
+          "text": {
+            "ms": "Early on the second day the liver's store runs out. Now the liver must make all its sugar new. Some of the building blocks come from fat, and some from protein, much of it in the muscles.",
+            "hs": "The liver's glycogen is nearly gone by about 29 hours. From then on all its glucose is made new, from lactate, from the glycerol in fat, and from amino acids, which means breaking down protein.",
+            "college": "Hepatic glycogen falls below a tenth of full at about 29 hours. Output is then all gluconeogenesis, from lactate, glycerol and amino acids, and urinary nitrogen climbs as protein is spent.",
+            "phd": "Glycogen passes below 10% at about 29 h and gluconeogenesis takes the whole output. Recycled lactate brings no new carbon, so the net glucose comes from glycerol and protein: nitrogen peaks on day three."
+          },
+          "do": {
+            "type": "next",
+            "label": "Can that go on?"
+          }
+        },
+        {
+          "target": "#dRO3",
+          "scroll": "#dRO3",
+          "scenario": "fast3",
+          "text": {
+            "ms": "Not for long, or the muscles would waste away. So the liver turns fat into ketones, a fuel the brain can burn. After three days they give the brain {ro:bk3} of its fuel here.",
+            "hs": "It would cost too much muscle. But with insulin low, fat is released and the liver turns some of it into ketones, now {ro:ket3}. Fatty acids barely reach the brain; ketones do, and supply {ro:bk3} of its fuel here.",
+            "college": "It would cost too much protein. Low insulin ({ro:ins3}) releases fatty acids and lets the liver make ketones: {ro:ket3}, supplying {ro:bk3} of the brain's fuel in this model. Fat now covers {ro:fs3} of all energy.",
+            "phd": "Insulin {ro:ins3}, FFA {ro:ffa3}, ketones {ro:ket3}, RQ {ro:rq3}. Ketones carry {ro:bk3} of cerebral energy in the model, set by the blood level through a saturable rule."
+          },
+          "notice": {
+            "ms": "In real people the brain changes over more slowly than in this simple model.",
+            "hs": "Measured in people after three and a half days, it was about a quarter: this simple model changes the brain over too soon.",
+            "college": "Measured after 3.5 days, ketones met about a quarter of cerebral energy needs (Hasselbalch 1994). The model runs ahead of that.",
+            "phd": "Hasselbalch 1994 measured about one-fourth after 3.5 days of fasting; the model, tied to the 5–6 week data of Owen 1967, overstates the early share."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#q-fasting-week",
+          "scroll": "#q-fasting-week",
+          "text": {
+            "ms": "Your turn. Sam drinks only water for a whole week. Where does most of his energy come from by the end? Choose, then press Run it.",
+            "hs": "Your turn. The fast goes on for a week, on water alone. Choose where most of the energy comes from by day seven, then press Run it.",
+            "college": "Now a full week. Commit to the main energy source on day 7, then press Run it.",
+            "phd": "Extend to seven days. Predict the dominant substrate on day 7, then press Run it."
+          },
+          "do": {
+            "type": "click",
+            "sel": "#q-fasting-week .q-run"
+          }
+        },
+        {
+          "target": "#q-fasting-week .q-res",
+          "scroll": "#q-fasting-week .q-res",
+          "scenario": "week",
+          "text": {
+            "ms": "Fat gives him {ro:fs7} of his energy by day seven. Some is burned as it is, and some is first made into ketones, for the brain. Read why the other answers don't fit, then go on.",
+            "hs": "By day seven fat supplies {ro:fs7} of his energy, partly as ketones, which have climbed to {ro:ket7}. Compare your choice with the explanation, then go on.",
+            "college": "Fat covers {ro:fs7} of expenditure on day 7, directly and as ketone bodies, now {ro:ket7}. Compare your reasoning with the explanation.",
+            "phd": "Day 7: fat {ro:fs7} of expenditure, ketones {ro:ket7}. Fat is the remainder after carbohydrate and protein in this energy balance, so read it as an estimate."
+          },
+          "do": {
+            "type": "next",
+            "label": "And his muscles?"
+          }
+        },
+        {
+          "target": "#dRO7 .ro:has([data-ro=\"n7\"])",
+          "scroll": "#dRO7",
+          "scenario": "week",
+          "text": {
+            "ms": "Broken-down protein leaves nitrogen in the urine, so this number shows how much is being lost. On day three it was {ro:n3}. Now it is {ro:n7}. Ketones feed the brain, so less protein has to become sugar.",
+            "hs": "Nitrogen in the urine shows how much protein is being burned. It has fallen from {ro:n3} on day three to {ro:n7}: the more the brain runs on ketones, the less glucose must be made from protein.",
+            "college": "Urinary nitrogen is down from {ro:n3} on day 3 to {ro:n7}. Ketones replace glucose in the brain, so fewer amino acids go to gluconeogenesis: the protein-sparing adaptation, still far from complete at a week.",
+            "phd": "N excretion {ro:n3} on day 3, {ro:n7} on day 7; it goes on falling for weeks, to about 4–5 g/day (Cahill 2006). Cumulative protein loss here is {ro:prot7}."
+          },
+          "notice": {
+            "ms": "Don't try this yourself. A long fast needs doctors watching, and so does starting to eat again.",
+            "hs": "A long fast isn't safe without medical supervision. Eating again after five days or more can upset the salts in the blood dangerously: refeeding syndrome.",
+            "college": "After five days or more, eating again can drop phosphate, potassium and magnesium dangerously (refeeding syndrome). The model leaves this out.",
+            "phd": "Refeeding syndrome (hypophosphataemia above all) is a risk after more than five days of little or no intake. It isn't modelled."
+          },
+          "do": {
+            "type": "next",
+            "label": "Add a little sugar"
+          }
+        },
+        {
+          "target": "#dSliders .sl:has(#sl-sugar)",
+          "scenario": "fast3",
+          "phoneAbove": true,
+          "text": {
+            "ms": "Back to three days without food, but now with a little sugar in a drip. Drag this slider to 100 g a day, about a fifth of the energy the body needs.",
+            "hs": "Back to the three-day fast. This time add a little glucose, as a hospital drip might: drag this slider to 100 g a day, about a fifth of the energy needed.",
+            "college": "Back to 72 hours. Add 100 g of glucose a day, what 2 L of 5% glucose holds and about a fifth of the energy needed: drag this slider to 100.",
+            "phd": "The same 72-hour fast with 100 g/day of glucose as a steady infusion, about a fifth of expenditure: drag this slider to 100."
+          },
+          "do": {
+            "type": "value",
+            "sel": "#sl-sugar",
+            "from": 100,
+            "to": 100
+          }
+        },
+        {
+          "target": "#dRO3",
+          "scroll": "#dRO3",
+          "scenario": "drip",
+          "text": {
+            "ms": "So little sugar, such a big change. Ketones stay at {ro:ket3}, and the nitrogen lost is {ro:n3}, not 13.5. The sugar feeds the brain, so the body doesn't need to turn so much protein into sugar.",
+            "hs": "A small amount does a lot. The nitrogen lost on day three is {ro:n3} instead of 13.5, and ketones stay at {ro:ket3}. The glucose feeds the brain, and the bit of insulin it brings out holds back the fat.",
+            "college": "Nitrogen loss on day 3 is {ro:n3}, against 13.5 on water, and ketones stay at {ro:ket3}. The glucose covers much of the brain's need, and insulin at {ro:ins3} restrains lipolysis and ketogenesis.",
+            "phd": "N {ro:n3} against 13.5 on water, ketones {ro:ket3}, insulin {ro:ins3}, FFA {ro:ffa3}: exogenous glucose replaces gluconeogenesis from protein, the effect Gamble showed in his life-raft studies."
+          },
+          "do": {
+            "type": "next",
+            "label": "Next"
+          }
+        },
+        {
+          "target": "#cmpChart",
+          "scroll": "#compare",
+          "text": {
+            "ms": "That's the tour: stored sugar for a day, then new sugar, then ketones. Here are four people going three days without food. Whose blood sugar falls first, and why might that be?",
+            "hs": "That's the tour: glycogen for a day, new glucose next, ketones over the week. Here are four people over three days without food. Whose glucose falls first, and what is different about them?",
+            "college": "End of the tour. Four people, 72 hours: see whose glucose falls first, and weigh the brain's demand against the size of the liver's store.",
+            "phd": "End of the tour. Four parameter sets on one model: compare the child and the late pregnancy, and find which term, demand or reserve, sets each one's fasting tolerance."
           },
           "do": {
             "type": "next",

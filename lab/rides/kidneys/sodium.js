@@ -47,8 +47,7 @@ const SodiumRide = (() => {
   }
   function marker(ctx,{x,y,r,t},crossing){
     ctx.save();ctx.translate(x,y);
-    ctx.beginPath();ctx.arc(0,0,1.9*r,0,7);ctx.fillStyle="#321e50c0";ctx.fill();
-    ctx.strokeStyle="#fff3ba";ctx.lineWidth=1.6;ctx.stroke();
+    M.glow(ctx,0,0,1.5*r);
     M.ball(ctx,0,0,1.43*r,"#9667e3");
     ctx.fillStyle="white";ctx.font="bold "+Math.max(10,1.1*r)+"px system-ui";
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("Na⁺",0,0);

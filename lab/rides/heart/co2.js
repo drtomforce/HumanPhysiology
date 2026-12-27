@@ -7,9 +7,7 @@ const Carbon = (() => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(.4 * Math.sin(9 * t));
-    ctx.beginPath(); ctx.arc(0, 0, 1.62 * r, 0, 2 * Math.PI);
-    ctx.fillStyle = "rgba(45,28,40,.52)"; ctx.fill();
-    ctx.strokeStyle = "#ffecab"; ctx.lineWidth = 1.5; ctx.stroke();
+    M.glow(ctx, 0, 0, 1.5 * r);
     const dy = ion ? -.48 * r : 0;
     for (const sign of [-1, 1]) M.ball(ctx, sign * (ion ? .82 : .96) * r, dy, .52 * r, "#ff785e");
     if (ion){

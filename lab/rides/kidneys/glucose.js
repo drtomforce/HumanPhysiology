@@ -7,8 +7,7 @@ const GlucoseRide = (() => {
   // A glucose ring and, during SGLT2 uptake only, a sodium ion.
   function marker(ctx, {x,y,r,t}, paired){
     ctx.save(); ctx.translate(x,y);
-    ctx.fillStyle = "rgba(54,24,44,.7)"; ctx.strokeStyle = "#ffedb3"; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(0,0,1.9*r,0,7); ctx.fill(); ctx.stroke();
+    Molecules.glow(ctx, 0, 0, 1.5*r);
     for(let i=0;i<6;i++){
       const a=i*Math.PI/3+.23*Math.sin(6*t);
       Molecules.ball(ctx,r*Math.cos(a),r*Math.sin(a),.62*r,i ? gold : "#ff765f");

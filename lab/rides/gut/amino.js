@@ -72,8 +72,7 @@ const Amino = (() => {
     const kind=form(s,t);
     ctx.save();ctx.translate(x,y);ctx.rotate(.2*Math.sin(t*7));
     const dot=(a,b,k,c)=>M.ball(ctx,r*a,r*b,r*k,c);
-    ctx.beginPath();ctx.arc(0,0,r*2,0,7);ctx.fillStyle="rgba(45,18,39,.63)";ctx.fill();
-    ctx.strokeStyle="#ffe5a0";ctx.lineWidth=1.5;ctx.stroke();
+    M.glow(ctx,0,0,1.5*r);
     if(kind==="Urea"){
       dot(0,-1,.59,coral);dot(0,0,.59,"#8897a5");dot(-.91,.54,.6,gold);dot(.91,.54,.6,blue);
       for(const k of [-1,1]){dot(k*1.44,.19,.28,"white");dot(k*.93,1.21,.28,"white");}

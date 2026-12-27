@@ -4,8 +4,7 @@
   const M=Molecules, sa=Rooms.A.rest(Rooms.A.SA), colour="#52dfce";
   function mark(ctx,{x,y,r}){
     ctx.save();ctx.translate(x,y);
-    ctx.beginPath();ctx.arc(0,0,r*2.15,0,7);ctx.fillStyle="#19213ec9";ctx.fill();
-    ctx.strokeStyle="#affff1";ctx.lineWidth=1.6;ctx.stroke();
+    M.glow(ctx,0,0,1.5*r);
     const dot=(u,v,k,c)=>M.ball(ctx,r*u,r*v,k*r,c);
     for(let i=0;i<6;i++)dot(.74*Math.cos(i*Math.PI/3)-.45,.74*Math.sin(i*Math.PI/3),.45,colour);
     dot(.88,-.36,.44,colour);dot(1.38,.26,.48,"#89bfff");

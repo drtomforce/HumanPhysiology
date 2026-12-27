@@ -110,8 +110,7 @@ const Lipids = (() => {
   function marker(ctx,{x,y,r,t},kind){
     ctx.save(); ctx.translate(x,y); ctx.rotate(.26*Math.sin(6*t));
     const dot=(u,v,d,c)=>M.ball(ctx,r*u,r*v,r*d,c);
-    ctx.beginPath();ctx.arc(0,0,2*r,0,7);ctx.fillStyle="rgba(57,30,22,.55)";ctx.fill();
-    ctx.strokeStyle="#fff3c9";ctx.lineWidth=1.5;ctx.stroke();
+    M.glow(ctx,0,0,1.5*r);
     if(kind==="Fatty acid" || kind==="Triglyceride"){
       const n=kind==="Fatty acid"?0:1;
       for(let j=-n;j<=n;j++){

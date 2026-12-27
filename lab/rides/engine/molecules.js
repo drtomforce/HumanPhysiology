@@ -9,6 +9,8 @@ const Molecules = (() => {
     if (!c){ c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), s = g.createRadialGradient(23, 20, 2, 32, 32, 31), k = R3D.rgb(colour); s.addColorStop(0, R3D.rgbs(k, 1.35)); s.addColorStop(.55, R3D.rgbs(k)); s.addColorStop(1, R3D.rgbs(k, .55)); g.fillStyle = s; g.beginPath(); g.arc(32, 32, 31, 0, 7); g.fill(); balls.set(colour, c); }
     ctx.globalAlpha = alpha; ctx.drawImage(c, x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1;
   }
+  /* the soft light round the molecule we follow. It has no edge, so it can't be taken for a membrane */
+  function glow(ctx, x, y, r){ const g = ctx.createRadialGradient(x, y, r * .4, x, y, r * 2.6); g.addColorStop(0, "rgba(255,244,205,.75)"); g.addColorStop(1, "rgba(255,244,205,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 7); ctx.fill(); }
   const mist = d => clamp((DEEP - d) / 1.1) * clamp((d - .06) / .12);
 
   /* one protein made of balls: parts [x, y, z, r, colour], turning slowly */
@@ -44,5 +46,5 @@ const Molecules = (() => {
       sprites: t => { const z = eyeZ(t); return still.filter(s => s.p[2] < z + 1 && s.p[2] > z - DEEP); }, travellerSize: .036, drawTraveller: o.draw || ((ctx, q) => Molecules.oxygen(ctx, q.x, q.y, q.r, q.t * 40, 1, true)) };
     return out;
   }
-  return { trip, protein, ball, balls, mist };
+  return { trip, protein, ball, balls, glow, mist };
 })();

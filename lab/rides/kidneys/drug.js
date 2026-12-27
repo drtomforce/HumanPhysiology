@@ -76,8 +76,7 @@ const trip=(()=>{
     s.drawTraveller=(ctx,{x,y,r,t})=>{
       const converted=changed(journey.parts[i].from+t);
       ctx.save();ctx.translate(x,y);ctx.rotate(.2*Math.sin(6*t));
-      ctx.beginPath();ctx.arc(0,0,1.95*r,0,7);ctx.fillStyle="#211831d9";ctx.fill();
-      ctx.strokeStyle="#fff6d8";ctx.lineWidth=1.6;ctx.stroke();
+      Molecules.glow(ctx,0,0,1.5*r);
       const n=converted?3:dig?5:6;
       for(let k=0;k<n;k++){
         const a=k*2*Math.PI/n;

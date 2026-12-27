@@ -5,9 +5,7 @@ const UreaRide = (() => {
   const liver = [-85, -103, 0], formed = .16, gold = "#ffc143";
   function mark(ctx, { x, y, r, t }, whole = true){
     ctx.save(); ctx.translate(x, y); ctx.rotate(.26 * Math.sin(t * 7));
-    ctx.beginPath(); ctx.arc(0, 0, 1.92 * r, 0, 7);
-    ctx.fillStyle = "rgba(44,23,56,.68)"; ctx.fill();
-    ctx.strokeStyle = "#ffedb3"; ctx.lineWidth = 1.5; ctx.stroke();
+    Molecules.glow(ctx, 0, 0, 1.5 * r);
     const dot = (a, b, size, colour) => Molecules.ball(ctx, a*r, b*r, size*r, colour);
     if (whole){
       dot(0,-.96,.58,"#fb7663"); dot(0,0,.61,"#798394");

@@ -5530,8 +5530,8 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
     return Math.min(y, innerHeight * .5);
   }
   const pinned = n => { for (let a = n; a && a !== document.body; a = a.parentElement){ const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
-  /* scroll a node to just below the stuck bars */
-  function toTop(n){ scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
+  /* scroll a node to just below the stuck bars, opening the folds it is in first (scrollIntoView does so by itself) */
+  function toTop(n){ if (window.HPFocus) HPFocus.unfoldAt(n); if (window.HPCalm) HPCalm.reveal(n); scrollTo({ top: Math.max(0, scrollY + n.getBoundingClientRect().top - topInset() - 12), behavior: O_SMOOTH() }); }
   const O_SMOOTH = () => matchMedia("(prefers-reduced-motion: reduce)").matches || html.classList.contains("rm") ? "auto" : "smooth";
   /* what the reader must see or tap in this step: the target if it fits in half the screen, else the
      control the step asks them to use */
@@ -6344,7 +6344,7 @@ renderAll(); drawFig(); drawBlood(); drawStores(); drawCompare();
   }
   const folded = id => focusOn() && !reached.has(id) && !opened.has(id);
   /* CALM JS asks this whether a section's More about this shows */
-  window.HPFocus = { more: (id, base) => !focusOn() ? base : folded(id) ? false : reached.has(id) ? true : base, mirror, on: focusOn };
+  window.HPFocus = { more: (id, base) => !focusOn() ? base : folded(id) ? false : reached.has(id) ? true : base, mirror, on: focusOn, unfoldAt };
 
   function sync(){
     const id = calm() ? activeId() : null;

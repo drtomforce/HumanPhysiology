@@ -751,7 +751,7 @@ html.calm:not(.gx-pins) #panelInner .hint{ display:none; }
 /* the side panel's long text: a few lines, then Read more */
 html.calm .gx-rm{ display:inline-block; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--accent); font:600 13px var(--sans); cursor:pointer; }
 html.calm .gx-rm[hidden]{ display:none; }
-/* the panel's folds: a system's other journeys, Today's plan, Look closer. Folded parts are hidden="until-found", so Ctrl+F opens them */
+/* the panel's folds: a system's other journeys, Today's plan, Everyday questions, Look closer. Folded parts are hidden="until-found", so Ctrl+F opens them */
 .gx-fold{ display:none; }
 html:not(.calm) .gx-jour{ display:inline; }
 html.calm .gx-fold{ display:flex; align-items:center; gap:10px; width:100%; margin:12px 0; padding:10px 14px; border:1px dashed var(--line-strong); border-radius:12px; background:none; color:var(--ink); font:600 14px var(--sans); text-align:left; cursor:pointer; }
@@ -1054,6 +1054,11 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .topic-list{ list-style:none; margin:10px 0 0; padding:0; border-top:1px solid var(--line); }
 .topic-list button{ width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; cursor:pointer; display:grid; grid-template-columns:auto 1fr auto; gap:2px 14px; align-items:center; padding:12px 2px; }
 .topic-list button:hover .tl-name{ text-decoration:underline; text-underline-offset:3px; }
+.ask-list{ list-style:none; margin:10px 0 22px; padding:0; border-top:1px solid var(--line); }
+.ask-list a{ display:block; padding:10px 2px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.ask-list a:hover b{ text-decoration:underline; text-underline-offset:3px; }
+.ask-list b{ display:block; font-weight:600; font-size:14.5px; line-height:1.35; }
+.ask-list span{ color:var(--muted); font-size:13px; }
 .tl-glyph{ grid-row:span 2; width:34px; height:34px; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; }
 .tl-glyph svg{ width:22px; height:22px; }
 .tl-name{ font-weight:600; font-size:14.5px; }
@@ -4278,6 +4283,19 @@ const EXPLORE_PAGES = {
   obesity: { href: "explore/obesity.html", label: "Obesity", blurb: "One woman from 40 to 80: fat tissue as an organ that sends out leptin and adiponectin, then insulin resistance, a fatty liver, sleep apnoea, worn knees and type 2 diabetes, and what diet, a GLP-1 drug or surgery changes",
     organs: { pancreas: "cascade", liver: "cascade", throat: "cascade", bones: "risk", heart: "risk", glands: "years", gut: "systems" } }
 };
+/* an everyday question for each exploration, in the side panel of the whole body: it opens the section that
+   answers it (to), with the ready-made case that shows it (scenario), if there is one */
+const EVERYDAY = [
+  { q: "Why do you shiver when a fever starts?", page: "homeostasis", to: "temperature", scenario: "fever" },
+  { q: "Why do marathon runners hit the wall?", page: "exercise", to: "session", scenario: "wall" },
+  { q: "What do you live on when you don't eat for days?", page: "fasting", to: "days", scenario: "fast3" },
+  { q: "Why does lost weight come back?", page: "obesity", to: "balance", scenario: "dietoff" },
+  { q: "Where does a tablet go once you swallow it?", page: "pharmacology", to: "map" },
+  { q: "Why are you out of breath high in the mountains?", page: "altitude", to: "weeks", scenario: "everest-bc" },
+  { q: "What does the body do when it loses a lot of blood?", page: "shock", to: "model", scenario: "bleed" },
+  { q: "What does high blood pressure do if you feel fine?", page: "hypertension", to: "years", scenario: "untreated" },
+  { q: "What changes in a baby at the first breath?", page: "lifespan", to: "birth" }
+];
 const ORGAN_SYSTEMS = {
   brain: ["nervous", "endocrine", "respiratory"], heart: ["circulatory", "nervous"], lungs: ["respiratory", "circulatory"],
   gut: ["digestive", "nervous", "endocrine", "circulatory", "immune"], liver: ["digestive", "circulatory", "endocrine", "immune"],
@@ -4304,6 +4322,7 @@ const STRINGS = {
   introLede: "Scrub through the day, or press play. Watch heart rate, breathing and blood sugar rise and fall from sleep to breakfast to an evening run. Switch body systems on and off: blood, nerves, hormones, air, food, urine, immune cells, muscles and bones, the skin, and the hormones of reproduction. Then pick an organ to look closer. Everything is explained at four depths, from first curiosity to current research.",
   schedule: "Today’s plan: tap to jump",
   explore: "Look closer",
+  everyday: "Everyday questions",
   hint: "Tip: dotted words have short definitions. Hover or tap them. Values are typical for a healthy adult.",
   wholeBody: "Whole body",
   follow: "Follow this through the day",
@@ -11740,6 +11759,7 @@ const Panel = (() => {
       const t = CONTENT.topics[id], g = GLYPHS[Topics.get(id).glyph] || "";
       return `<li><button type="button" data-topic="${id}"><span class="tl-glyph"><svg viewBox="0 0 20 20" aria-hidden="true">${g}</svg></span><span class="tl-name">${esc(t.name)}</span><span class="tl-blurb">${esc(t.blurb)}</span><span class="tl-arrow" aria-hidden="true">›</span></button></li>`;
     }).join("");
+    const asks = EVERYDAY.map(a => `<li><a href="${esc(EXPLORE_PAGES[a.page].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${Math.round(s.hour * 100) / 100}${a.scenario ? `&amp;scenario=${esc(a.scenario)}` : ""}#${esc(a.to)}"><b>${esc(a.q)}</b><span>${esc(EXPLORE_PAGES[a.page].label)}</span></a></li>`).join("");
     sim = null;
     root.className = "panel-inner intro enter";
     root.innerHTML = `
@@ -11749,6 +11769,8 @@ const Panel = (() => {
       ${stageCard(s)}
       <p class="follow-label">${esc(STRINGS.schedule)}</p>
       <div class="sched">${sched}</div>
+      <p class="follow-label">${esc(STRINGS.everyday)}</p>
+      <ul class="ask-list">${asks}</ul>
       <p class="follow-label">${esc(STRINGS.explore)}</p>
       <ul class="topic-list">${items}</ul>
       <p class="hint">${esc(STRINGS.hint)}</p>`;
@@ -14751,6 +14773,7 @@ init();
           return d;
         }, n => [`${n.children.length} more journeys`, ""]],
         ["gx-plan-open", () => $(".sched", inner), () => ["Today’s plan", "tap to jump"]],
+        ["gx-ask-open", () => $(".ask-list", inner), n => ["Everyday questions", `${n.children.length} to explore`]],
         ["gx-look-open", () => $(".topic-list", inner), n => ["Look closer", `${n.children.length} organs`]]
       ];
       const fold = () => {

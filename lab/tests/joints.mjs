@@ -99,7 +99,10 @@ export function checkQuadriceps(...args){
     const check=(v,msg)=>{if(!v) throw Error(msg)};
     const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
     const meshes=id=>organ.meshes.filter(m=>m.part===id);
-    const [upper,lower]=meshes("tendon"),patella=meshes("patella")[0];
+    const band=meshes("tendon")[0],patella=meshes("patella")[0];
+    const sides=organ.low?8:12,rows=band.n/sides;
+    const ring=i=>band.hp.slice(i*sides*3,i*sides*3+3).map((v,j)=>
+      (v+band.hp[(i*sides+sides/2)*3+j])/2);
     const end=m=>m.hp.slice(-3);
     const fibula=meshes("fibula")[0];
     const hip=meshes("pelvis")[0];
@@ -112,10 +115,25 @@ export function checkQuadriceps(...args){
         check(Math.abs(arm*force-reach*9.81*10)<1e-6,"torque");
         check(Math.abs(hip.hp[hip.hp.length-2]-hip.hp[1]-rim)<.001,"pelvis tilted with thigh");
         check(Math.abs(dist(end(fibula),end(meshes("tibia")[0]))-Math.hypot(1,.5,2.28))<.001,"fibula detached");
-        const pivot=end(upper);
-        check(dist(pivot,lower.hp)<.001,"broken tendon");
         const mid=end(patella).map((v,i)=>(v+patella.hp[i])/2);
-        check(dist(mid,pivot)<.001,"patella detached");
+        // Recover the patella's axes from its mesh, independent of the
+        // motion code. The anterior strip must follow its outer surface.
+        const nx=mid[0]/Math.hypot(...mid),ny=mid[1]/Math.hypot(...mid);
+        const radial=p=>p[0]*nx+p[1]*ny;
+        const axial=p=>p[1]*nx-p[0]*ny;
+        check(axial(ring(1))>0 && axial(ring(rows-2))<0,"attachment sides");
+        for(let i=1;i<rows-1;i++){
+          const p=ring(i),front=radial(p)-radial(mid);
+          check(front>0 && Math.abs(Math.hypot(front/1.25,axial(p)/2.35)-1)<.001,"detached fibres");
+          for(let j=0;j<sides;j++){
+            const k=(i*sides+j)*3,q=band.hp.slice(k,k+3);
+            check(Math.hypot((radial(q)-radial(mid))/1.05,axial(q)/2.15,q[2]/2.05)>.999,"patella penetration");
+          }
+        }
+        const start=ring(rows-2),finish=ring(rows-1);
+        const measured=Math.abs(start[0]*finish[1]-start[1]*finish[0])/dist(start,finish);
+        check(Math.abs(arm-measured)<.001,"wrong tendon line");
+        check(Math.abs(document.querySelector("#moment").getTotalLength()-arm)<.001,"lever diagram");
         if(last) check(dist(last,mid)>.01 && dist(last,mid)<.1,"patella glide");
         last=mid;
         // The entire kneecap must be farther from each bone's axis
@@ -125,6 +143,7 @@ export function checkQuadriceps(...args){
           for(let j=0;j<patella.hp.length;j+=3){
             const q=patella.hp.slice(j,j+3);
             const t=clamp(d.reduce((sum,v,i)=>sum+v*(q[i]-p[i]),0)/Math.hypot(...d)**2);
+            check(Math.hypot(...q)>3.6,"trochlear contact");
             check(dist(q,d.map((v,i)=>p[i]+v*t))>r,id+" contact at "+a);
           }
         }

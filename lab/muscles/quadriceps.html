@@ -8,12 +8,28 @@
 <h1>The quadriceps</h1>
 <p>Straighten the knee, then try standing up. How does the kneecap change the pull needed for the same load?</p>
 <nav aria-label="Simulation"><label>Movement <select><option value="hold">Hold</option><option value="lift">Straighten</option><option value="lower">Bend slowly</option><option value="stand">Stand up</option><option value="sit">Sit down</option></select></label><button id="play">Play</button><label><input id="repeat" type="checkbox" checked> Repeat</label><output></output></nav>
-<main><section><h2>Four heads, one tendon</h2>
-<canvas height="500" tabindex="0" role="img" data-export-name="Quadriceps curl, 3D" aria-label="Four heads join above the kneecap and pull on the shin. Drag or use arrow keys to rotate."></canvas>
+<main><section><h2>How the quadriceps straightens the knee</h2>
+<canvas height="500" tabindex="0" role="img" data-export-name="Knee extension, 3D" aria-label="The quadriceps tendon meets the kneecap above, and the patellar tendon pulls on the shin below. Drag or use arrow keys to rotate."></canvas>
 <div><button id="home">Start view</button></div>
 <p>Bone is ivory and tendon is blue. Pale pink to deep red shows how many motor units are working. Select a structure to highlight it.</p>
 <p id="caption" aria-live="polite"></p><nav id="parts" aria-label="Structures"></nav>
 </section></main>
 <p>Follow the pull into <a href="closeup.html">one sarcomere</a>. The lever arms are the distances from the knee to the lines of pull of the weight and tendon. This example balances the chosen load alone, ignoring the leg’s own weight and acceleration. Dimensions and effort differences are illustrative.</p>
+<section id="lever">
+<h2>Kneecap leverage</h2>
+<svg viewBox="-82 -101 164 202" role="img" aria-label="Side view centred on the knee. The blue fibres run over the front of the kneecap. The green perpendicular shows the lever arm of the patellar tendon.">
+  <g transform="scale(9 -9)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="bones" stroke="#dac49d" stroke-width="3.7"/>
+    <ellipse rx="3.6" ry="3.6" fill="#dac49d"/>
+    <ellipse id="kneeBone" cx="4.85" rx="1.05" ry="2.15" fill="#e1b273" stroke="#aa7645" stroke-width=".12"/>
+    <path id="pullLine" stroke="currentColor" stroke-width=".13" stroke-dasharray=".38 .35"/>
+    <polyline id="fibres" stroke="#508baa" stroke-width=".47"/>
+    <path id="moment" stroke="var(--accent)" stroke-width=".3"/>
+    <circle r=".35" fill="currentColor"/>
+  </g>
+</svg>
+<p>The quadriceps tendon attaches above the kneecap. Superficial fibres cross its front. Below it, the patellar tendon pulls on the shin.</p>
+<p>The green line runs from the knee axis to the patellar tendon’s line of pull. Switch off <b>Kneecap leverage</b> to see how a shorter lever arm changes the force needed.</p>
+</section>
 <script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
 <script src="../experiment.js"></script><script src="simulation.js"></script><script src="recruitment.js"></script><script src="stage.js"></script><script src="joint.js"></script><script src="quadriceps.js"></script></html>

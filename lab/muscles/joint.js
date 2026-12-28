@@ -146,7 +146,7 @@ function mountJoint(model,change,bend,limit,pairs,speed,pose,report,setPosition)
     }
     if(!repeat.checked && position===end(movement)) play.click();
   };
-  mount(model,$("h2"),sync,()=>{});
+  mount(model,model.reference||$("h2"),sync,()=>{});
   play.addEventListener("click",begin);
   primary.addEventListener("change",()=>{
     if(primary.value==="hold" && play.textContent==="Pause") play.click();

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin • Beneath the surface</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="../index.html">← 3D physiology lab</a><a href="../../organs/skin.html">Skin deep dive ↗</a></header>
+<h1>Beneath the surface</h1>
+<p>Explore what gives skin its texture, colour and strength. Try eczema at noon, then compare the same skin during a run.</p>
+<form onsubmit="return false">
+<label>Barrier <select id="barrier"><option value="healthy">Healthy</option><option value="eczema">Eczema</option><option value="emollient">Eczema + emollient</option></select></label>
+<label>Skin type <select id="type"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option><option>VI</option></select></label>
+<label>Time <input type="range" min="0" max="1439" value="720" id="time"> <output id="hour">12:00</output></label>
+<button type="button" id="rest">Noon</button><button type="button" id="run">Evening run</button><button type="button" id="play">Pause</button>
+</form>
+<div class="stats"><div>Barrier water loss <strong id="loss"></strong></div><div>Sweat rate <strong id="sweat"></strong></div><div>Skin blood flow <strong id="flow"></strong></div></div>
+<main>
+<section><h2>Skin in 3D</h2>
+<div><button id="home">Front</button></div>
+<canvas id="skin" height="420" tabindex="0" role="img" aria-label="Skin section with hair, oil gland, sweat duct and blood vessels. Drag or use arrow keys to turn." data-export-name="Skin, 3D"></canvas>
+<small>Drag or use arrow keys to turn. Select a structure to explore it.</small>
+<div id="parts"></div><p id="caption" aria-live="polite"></p></section>
+<section><h2>2D anatomy</h2>
+<svg id="skinFig" viewBox="0 0 600 470" role="img" aria-label="Skin cross-section with magnified epidermis, sweat gland and vessels" data-export-name="Skin, 2D"></svg>
+<p id="note">Small blue dots show water passing through the outer layer. Sweat follows a separate route up the coiled gland’s duct. Compare the two rates above as you change the barrier and time.</p>
+<small>Illustrative colours and scale. Skin type changes the pigment caps in the basal layer. It does not predict an individual’s complexion.</small></section>
+</main>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script>
+<script src="reference.js"></script>
+<script src="model.js"></script><script src="page.js"></script>
+</html>

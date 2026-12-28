@@ -185,7 +185,11 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-Throat, muscles, biceps, quadriceps and pectoralis major await owner review (see Status). No further model or ride has been selected.
+Throat, muscles, biceps, quadriceps and pectoralis major await owner review (see Status).
+
+Skin • [Beneath the surface](lab/skin/index.html). Compare the barrier from above in healthy skin, eczema and eczema with emollient. Switch from noon to the evening run and trace the sweat duct in the cutaway. Check the pigment caps and the collagen and oil gland explanations against the paired reference. See lab/skin/README.md for the illustrative features. Skin passed at 1.53 / 11.60 ms per frame and 1,599 / 978 faces.
+
+Blocked: `node lab/tests/lab-check.mjs skin` reported a non-finite gradient in the unchanged ears model (`lab/ears/model.js:209` via `lab/shared/r3d.js:176`). Recheck before merging.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 

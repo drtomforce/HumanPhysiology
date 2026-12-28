@@ -1,0 +1,45 @@
+:root{
+  --corneum:#f1dcc0; --gran:#e9c9a6; --keratohyalin:#7a5233; --epi:#f3d3b8; --basal:#e0ab88; --stem:#e8a33c; --nuc:#6b3f2a; --mel:#5a3418; --lang:#2a78d6; --merkel:#e6b422;
+  --derm:#f2c2b0; --derm-2:#f6d2c4; --collagen:#e3a890; --fib:#c97b63; --mast:#9d5ab8; --fat:#f8e7a8; --fat-bg:#f1d98a; --fat-line:#d9b85a; --follicle:#d9a98a; --hair:#4a2e1c;
+  --seb:#f0d58a; --arrector:#c8574a; --apo:#b58ac9; --sweat-g:#7fb3d5; --sweat:#3f8fd0; --nerve:#e0a21b; --symp:#2a9d8f; --meiss:#f7e3a1; --pacini:#f3e6c8; --pacini-2:#e7d3a8; --ruff:#e8c98a;
+  --art:#d9473a; --vein:#4f5fb0; --cap:#e06a5a; --rbc:#c8302b; --ava:#b0407a; --blood:#c8453d; --smooth:#e7a49a; --flush:#e2474a; --pale:#f2ece6; --lipid:#d08c2a;
+  --core:#e0662f; --skin-t:#efc6a8; --skin-l:#b9875f; --heat-in:#e0662f; --heat-out:#e89a3c; --cold:#3b82c4; --air:#eef4f8; --water:#a9d2ea; --sun:#f0b429;
+  --sa1:#d9473a; --ra1:#2a78d6; --pc:#8a5cc4; --sa2:#1b9e77; --pain:#d9473a; --ab:#2a78d6; --inhib:#1b9e77; --proj:#e07a1a; --desc:#8a5cc4; --horn:#efe6f2;
+  --uvb:#8a5cc4; --uva:#c2569a; --screen:#f6f2c2; --vitd:#d99a1b; --dna:#5b2a86; --liver:#a5524a; --kidney:#b05a48;
+  --clot:#8a2a22; --neut:#8a5cc4; --macro:#1d6f66; --gran-t:#f08a8a; --burn1:#f0a0a0; --burn2:#e0604a; --burn3:#6b4a3a;
+  --ok:#1b9e77; --warn:#d9473a; --warn-pale:#f0b8a0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --corneum:#8a7460; --gran:#7d6450; --keratohyalin:#e0c0a0; --epi:#7e6352; --basal:#9a6a50; --stem:#e8b83a; --nuc:#f0d8c8; --mel:#2e1a0e; --lang:#4a95ec; --merkel:#e8c040;
+    --derm:#6e4a44; --derm-2:#7a564e; --collagen:#a06a58; --fib:#c88a70; --mast:#b080d0; --fat:#7a6a3a; --fat-bg:#665830; --fat-line:#9a8650; --follicle:#8a6a58; --hair:#d8c0a8;
+    --seb:#9a8650; --arrector:#e07a6a; --apo:#a080c0; --sweat-g:#4a7aa0; --sweat:#6ab0ec; --nerve:#e8b83a; --symp:#45bfb0; --meiss:#8a7a48; --pacini:#7a6c54; --pacini-2:#8a7a5e; --ruff:#9a8450;
+    --art:#ec6a5c; --vein:#8090e0; --cap:#ec7a6a; --rbc:#ec5a50; --ava:#d070a0; --blood:#e0584e; --smooth:#9a5a52; --flush:#c83a3e; --pale:#8a827c; --lipid:#e8a040;
+    --core:#f08050; --skin-t:#8a6a58; --skin-l:#d8a880; --heat-in:#f08050; --heat-out:#f0aa50; --cold:#5aa0e0; --air:#26323a; --water:#2a5a78; --sun:#e8b83a;
+    --sa1:#ec6a5c; --ra1:#4a95ec; --pc:#a98ae0; --sa2:#3fc896; --pain:#ec6a5c; --ab:#4a95ec; --inhib:#3fc896; --proj:#f0a040; --desc:#a98ae0; --horn:#3a3040;
+    --uvb:#a98ae0; --uva:#d880b0; --screen:#6a6640; --vitd:#e8b83a; --dna:#c0a0f0; --liver:#b0645c; --kidney:#b8705e;
+    --clot:#c05040; --neut:#a98ae0; --macro:#5cc4b4; --gran-t:#c06a6a; --burn1:#a06060; --burn2:#d05a44; --burn3:#4a3a30;
+    --ok:#3fc896; --warn:#ec6a5c; --warn-pale:#8a5040;
+  }
+}
+.p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
+.p-label.in{ fill:var(--ink); font-weight:600; }
+.p-label.sm{ font-size:10.5px; }
+.p-label.halo{ paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+.p-lead{ stroke:var(--line-strong); stroke-width:1; fill:none; pointer-events:none; }
+.hide-labels .p-label:not(.in), .hide-labels .p-lead{ display:none; }
+.p-num{ font:600 11.5px var(--sans); fill:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; }
+body{max-width:1280px}
+header,small{font-size:.84rem;color:var(--muted)}
+h1{margin-top:1rem;font-size:clamp(2rem,4vw,3rem);line-height:1.15}
+p{margin:.5rem 0}
+form{gap:.65rem}
+label{display:flex;align-items:center;gap:.45rem;font-weight:600;font-size:.88rem}
+input{accent-color:var(--accent)}
+.stats{display:flex;margin-bottom:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.stats div{flex:1;padding:.7rem 1rem;color:var(--muted);font-size:.85rem}
+.stats div+div{border-left:1px solid var(--line)}
+strong{display:block;color:var(--ink);font:600 1.25rem var(--serif)}
+#skinFig{display:block;width:100%;margin:1rem auto}
+.p-hit{fill:none;stroke:transparent;pointer-events:stroke}
+@media(max-width:640px){.stats div{padding:.5rem;font-size:.75rem}strong{font-size:1rem}body{padding:3vw}}

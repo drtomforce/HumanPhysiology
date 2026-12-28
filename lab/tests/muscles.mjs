@@ -283,7 +283,7 @@ async function checkSarcomere(page, dir) {
   assert((await page.locator("#link").getAttribute("href")).startsWith("index.html?atp=100"));
 }
 
-async function time(name, page) {
+export async function time(name, page) {
   await page.bringToFront();
   await page.click("#home");
   const session = await page.context().newCDPSession(page);

@@ -7,7 +7,9 @@
        the homeostasis page, "When things go wrong" from the pancreas through the kidneys, lungs and
        brain to its treatment on the homeostasis page, "Losing blood" on the shock page, "Going for a run" on the exercise page, "The silent pressure" on the
        high blood pressure page, "Why weight comes back" on the obesity page, "The right dose" on the
-       pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page, "A whole life" on the lifespan page) can be followed to the end by doing what each step asks, every step's target
+       pharmacology page, "Thin air" on the altitude page, "Days without food" on the fasting page, "A whole life" on the lifespan page, then the three that start
+       from a goal: "Build muscle" from the muscles to the bones and the testis, "Understand my skin" on the skin page and
+       "Think clearly" from the brain to the high blood pressure page) can be followed to the end by doing what each step asks, every step's target
        is on the page, the first tour carries on to the heart page by its link and each later one from the
        What next card of the one before, a step's live readouts are filled in, and no page raises an error;
      - "Keeping the balance" goes on when the slider reaches the value asked for, not on the way there, and
@@ -16,6 +18,8 @@
        Continue the tour from another page, and each step finds its scenario on;
      - "Losing blood", "Going for a run", "The silent pressure", "Why weight comes back", "The right dose", "Thin air", "Days without food" and "A whole life" at all four reading levels: each step finds the state its words
        describe (the scenario, the slider moved, the change undone), with the page's readouts in its text;
+     - the three goal tours at all four levels: each step's target is on the screen once its scenario is on, their numbers
+       are the page's own, and the panel lists them first, under Start from a goal;
      - the Guide panel counts the Predict questions done and offers one to go on with: on this page, then on another;
        an answer's What next offers a question not done yet, and when all are done, the page's tour; a finished tour
        offers a question on its page;
@@ -270,6 +274,48 @@ const DO = {
     12: p => p.click("[data-gx-next]"),
     13: p => slide(p, "#sl-actFrom", 25),
     14: p => p.click("[data-gx-next]")
+  },
+  "build-muscle": {
+    1: p => p.click("[data-gx-next]"),
+    2: p => slide(p, "#effS", 100),
+    3: p => p.click("[data-gx-next]"),
+    4: p => p.click('#trainChoice [data-v="strength"]'),
+    5: p => p.click("[data-gx-next]"),
+    6: p => p.click("[data-gx-next]"),
+    7: p => Promise.all([p.waitForURL(/organs\/bones\.html/), p.click("[data-gx-next]")]),
+    8: p => p.click('#loadChoice [data-v="jump"]'),
+    9: p => Promise.all([p.waitForURL(/organs\/reproductive\.html/), p.click("[data-gx-next]")]),
+    10: async p => { await p.locator("#q-repro-steroids .q-choices button").first().click(); await wait(200); await p.click("#q-repro-steroids .q-run"); },
+    11: p => p.click("[data-gx-next]")
+  },
+  "my-skin": {
+    1: p => p.click("[data-gx-next]"),
+    2: async p => { await settled(p); await p.locator('#skinFig [data-part="melanocyte"]').first().click({ force: true }); },
+    3: p => p.click("[data-gx-next]"),
+    4: p => p.click("[data-gx-next]"),
+    5: p => p.click('#spfChoice [data-v="30"]'),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click("[data-gx-next]"),
+    8: p => p.click('#barrierChoice [data-v="emollient"]'),
+    9: p => p.click("[data-gx-next]"),
+    10: p => slide(p, "#wdayS", 120),
+    11: p => p.click("[data-gx-next]"),
+    12: async p => { await settled(p); await p.locator('#skinFig [data-part="sebaceous"]').first().click({ force: true }); },
+    13: p => p.click("[data-gx-next]")
+  },
+  "clear-head": {
+    1: p => p.click("[data-gx-next]"),
+    2: p => slide(p, "#dM", 3),
+    3: p => p.click("[data-gx-next]"),
+    4: p => slide(p, "#hourIn", 22),
+    5: p => slide(p, "#hourIn", 1.25),
+    6: p => p.click("[data-gx-next]"),
+    7: p => p.click("[data-gx-next]"),
+    8: p => p.click("[data-gx-next]"),
+    9: async p => { await p.locator("#q-brain-panic .q-choices button").first().click(); await wait(200); await p.click("#q-brain-panic .q-run"); },
+    10: p => Promise.all([p.waitForURL(/explore\/hypertension\.html/), p.click("[data-gx-next]")]),
+    11: p => p.click("[data-gx-next]"),
+    12: p => p.click("[data-gx-next]")
   }
 };
 const slide = (page, sel, v) => page.evaluate(([s, v]) => { const n = document.querySelector(s); n.value = v; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }, [sel, v]);
@@ -416,6 +462,47 @@ console.log("When things go wrong: a tour across pages");
   ok(await at("pancreas.html", 4, "t1dka"), "Continue the tour opens the page the step is on");
   await ctx.close();
 }
+
+console.log("From a goal: Build muscle, Understand my skin and Think clearly");
+await Promise.all(["ms", "hs", "college", "phd"].map(async (level, li) => {
+  const phone = li % 2 === 1, ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => { if (!localStorage.getItem("hp.guide")) localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: "simple" })); });
+  const page = await ctx.newPage(), off = [];
+  /* a readout as the page shows it; null where this page hasn't got it */
+  const ro = k => page.evaluate(k => { let n = document.querySelector(`[data-ro="${k}"]`); if (!n) return null; n = n.querySelector(".v") || n; const t = n.firstChild.textContent.trim(), v = parseFloat(t.replace("−", "-")); return Number.isNaN(v) ? t : v; }, k);
+  const walk = async (id, keys) => {
+    const p = PATHS.paths.find(x => x.id === id), seen = {};
+    await page.goto(site + `${FILE[p.page]}?level=${level}&guide=${id}&step=0`);
+    for (let i = 1; i <= p.steps.length; i++){
+      if (!await until(page, async () => await stepOf(page).catch(() => 0) === i, 10000)) return seen;
+      await settled(page); await wait(1100); await settled(page);   /* the page's scroll, then the scenario's notes open, then the target is brought back */
+      const s = p.steps[i - 1];
+      if (i > 1 && !await page.evaluate(q => [...document.querySelectorAll(q)].some(n => { const r = n.getBoundingClientRect(); return r.width && r.top < innerHeight - 40 && r.bottom > 40; }), s.target)) off.push(`${id} ${i}`);
+      seen[i] = Object.fromEntries(await Promise.all(keys.map(async k => [k, await ro(k)])));
+      await DO[id][i](page, phone);
+    }
+    seen.end = await until(page, () => visible(page, ".gx-coach.gx-end"));
+    return seen;
+  };
+  const m = await walk("build-muscle", ["mMax", "aSize", "mRec", "mF", "rBmd", "xLh", "xItt"]);
+  ok(m.end && m[3].mRec === 120 && m[3].mF > 95, `${level}: at full effort all 120 motor units pull (${m[3] && m[3].mRec}, force ${m[3] && m[3].mF}%)`);
+  ok(m.end && m[5].mMax > m[5].aSize && m[5].aSize > 100 && m[7].mMax < m[7].aSize && m[7].aSize < 100, `${level}: training adds more strength than size (${m[5] && m[5].mMax}, ${m[5] && m[5].aSize}%), bed rest takes more (${m[7] && m[7].mMax}, ${m[7] && m[7].aSize}%)`);
+  ok(m.end && m[9].rBmd > m[8].rBmd && m[11].xLh < 2, `${level}: jumping adds bone (${m[8] && m[8].rBmd} to ${m[9] && m[9].rBmd}%), and injected testosterone switches LH off`);
+  const k = await walk("my-skin", ["uMed", "uTewl", "wStr"]);
+  ok(k.end && k[4].uMed > 3 && k[6].uMed < 1 && k[9].uTewl < k[8].uTewl && k[10].wStr < 15 && k[11].wStr > 70 && k[11].wStr <= 80, `${level}: sunscreen, the emollient and four months of healing do what the text says`);
+  const c = await walk("clear-head", ["vM", "vC", "press", "stage", "cbf", "st85"]);
+  ok(c.end && c[3].vM < c[2].vM && c[3].vM > 5 * c[3].vC, `${level}: the thin fibre is slower, and still well ahead of the bare one`);
+  ok(c.end && c[5].press > 2 * c[4].press && c[6].stage === "N3" && c[6].press < c[5].press && c[8].press > c[5].press, `${level}: sleep pressure builds, falls in deep sleep, and climbs in the all-nighter`);
+  ok(c.end && c[10].cbf < 500 && c[12].st85 < c[11].st85 / 1.5, `${level}: over-breathing cuts the brain's flow, and early treatment the risk of a stroke`);
+  ok(!off.length, `${level}: every step's target is on the screen${off.length ? ` (not at ${off.join(", ")})` : ""}`);
+  if (level === "hs"){
+    await page.goto(site + "index.html?level=hs"); await wait(800);
+    await page.click(".gx-btn:not(.gx-more):not(.gx-tosimple)"); await wait(300);
+    const first = await page.evaluate(() => { const h = [...document.querySelectorAll(".gx-panel .gx-h")].map(n => n.textContent), l = [...document.querySelectorAll(".gx-panel .gx-paths")].map(n => n.children.length); return h[0] + "|" + h[1] + "|" + l.join("|"); });
+    ok(first === `Start from a goal|Guided tours|3|${PATHS.paths.length - 3}`, `the panel lists the goals first (${first})`);
+  }
+  await ctx.close();
+}));
 
 console.log("Losing blood, Going for a run, The silent pressure, Why weight comes back, The right dose, Thin air, Days without food and A whole life: the words match the model");
 await Promise.all(["ms", "hs", "college", "phd"].map(async level => {

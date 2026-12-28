@@ -1,5 +1,5 @@
 {
-  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). A path starts on its page (page: body, heart, homeostasis…); a step with a page of its own moves it to that page, and the steps after it stay there. next offers another path at its end. scenario: the page's ready-made case the step is about, set when the step opens if it isn't on. Each step: target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), gone (it doesn't), value (the slider do.sel stands between do.from and do.to), nav (a link to the next page; the path do.to starts there or, without to, this path goes on with its next step). {@id} in a text shows that element's text, live; {ro:<key>} a readout (data-ro) with its unit, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour.",
+  "_note": "touch: an extra line shown only on touch screens. Guided paths (IMPROVEMENTS.md §10.1). A path starts on its page (page: body, heart, homeostasis…); a step with a page of its own moves it to that page, and the steps after it stay there. next offers another path at its end. scenario: the page's ready-made case the step is about, set when the step opens if it isn't on. Each step: target (CSS selector the coach card points at), text at the four reading levels (ms, hs, college, phd), an optional notice line, and do: what the reader must do to go on. do.type: next (a button), click (a click on do.sel), hour (the clock between do.from and do.to, and paused if do.paused), count (at least do.min elements match do.sel), more (one more element matches do.sel than when the step began, or one matches do.sel or do.also that didn't a moment before: a system switched off and on again, or one already on made live), has (do.sel exists), gone (it doesn't), value (the slider do.sel stands between do.from and do.to), nav (a link to the next page; the path do.to starts there or, without to, this path goes on with its next step). {@id} in a text shows that element's text, live; {ro:<key>} a readout (data-ro) with its unit, live; {sys:<id>} a body system by the name its switch shows (Respiratory on a wide screen, Air on a phone). Facts here are only what the page itself shows. live: make this body system live before the step (by its switch's name). phoneAbove: on phones, scroll the target to just above the guide's sheet rather than to the top, so what lies above it (the body above the vitals and the clock) stays in view. doneOn: on the last step, following this link also finishes the tour. goal: true lists the path under Start from a goal, above the other tours in the Guide panel.",
   "paths": [
     {
       "id": "first-day",
@@ -2275,6 +2275,599 @@
           "do": {
             "type": "next",
             "label": "Finish"
+          }
+        }
+      ],
+      "next": "build-muscle"
+    },
+    {
+      "id": "build-muscle",
+      "page": "muscles",
+      "title": "Build muscle",
+      "goal": true,
+      "blurb": "Use a muscle at full effort, train it for 12 weeks, stop, and see what it does for your bones and what testosterone injections cost.",
+      "minutes": 6,
+      "next": "my-skin",
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "text": {
+            "ms": "What makes a muscle stronger? On this tour you will use a muscle, train it, rest it, and see what that does to the rest of the body.",
+            "hs": "What makes a muscle stronger? Use one at full effort, train it for 12 weeks, stop, and then see what training does for bone and what a shortcut costs.",
+            "college": "What makes a muscle stronger? Recruit it fully, train it for 12 weeks, unload it, then follow the load to the bone and an exogenous androgen to the testis.",
+            "phd": "Strength as recruitment plus size: maximal activation, 12 weeks of resistance training, unloading, the mechanostat, and the cost of exogenous androgen."
+          }
+        },
+        {
+          "target": "#muSliders .sl:has(#effS)",
+          "scroll": "#recruitment",
+          "do": {
+            "type": "value",
+            "sel": "#effS",
+            "from": 95,
+            "to": 100
+          },
+          "text": {
+            "ms": "A muscle is made of teams of fibres called motor units. In a gentle pull only some teams join in. Drag Effort all the way up.",
+            "hs": "Your nerves call up a muscle's fibres in teams called motor units. At this effort the force is {ro:mF} of the maximum. Drag Effort up to all-out.",
+            "college": "Motor units are recruited in order of size, small and slow ones first. Force is now {ro:mF} of maximum. Drag Effort up to all-out.",
+            "phd": "Orderly recruitment by size, then rate coding. Force is now {ro:mF} of maximum. Drag Effort up to all-out."
+          }
+        },
+        {
+          "target": "#muRO",
+          "scroll": "#muRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Now every team is pulling, and each one gets signals faster: {ro:mRate}. This is the most this muscle can do today.",
+            "hs": "All 120 units are working, and they fire faster: {ro:mRate} on average. This is the most this untrained muscle can do.",
+            "college": "The whole pool is recruited, and the mean rate is {ro:mRate}. The last part of the force comes from faster firing, not from more units.",
+            "phd": "Full recruitment, reached here by 80% of maximal effort; above that, force rises through rate alone (mean {ro:mRate})."
+          }
+        },
+        {
+          "target": "#trainChoice",
+          "scroll": "#trainChoice",
+          "do": {
+            "type": "click",
+            "sel": "#trainChoice [data-v=\"strength\"]"
+          },
+          "text": {
+            "ms": "Now train this muscle. Choose Strength: 12 weeks of lifting weights.",
+            "hs": "Now train it. Choose Strength, for 12 weeks of weights.",
+            "college": "Now add 12 weeks of resistance training: choose Strength.",
+            "phd": "Add 12 weeks of resistance training: choose Strength."
+          }
+        },
+        {
+          "target": "#muRO .ro:has([data-ro=\"mMax\"])",
+          "scroll": "#muRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "The muscle can now pull with {ro:mMax} of its old strength, but its fibres are only {ro:aSize} of their old size. The rest comes from the nerves: the brain has learned to drive the muscle harder.",
+            "hs": "Strength is {ro:mMax} of what it was, but fibre size only {ro:aSize}. The rest is the nervous system driving the muscle harder. That comes first; size follows over weeks.",
+            "college": "Strength {ro:mMax}, fibre cross-section {ro:aSize}. The gap is neural drive: early gains are mostly neural, and hypertrophy follows over weeks.",
+            "phd": "Strength {ro:mMax} against a cross-section of {ro:aSize}: myofibrils added in parallel, plus better voluntary drive. The early gains are mostly neural."
+          },
+          "notice": {
+            "ms": "This is a typical result. Real people differ a lot.",
+            "hs": "A typical result: people respond very differently to the same training.",
+            "college": "One fixed, typical response; individual responses vary widely.",
+            "phd": "One fixed, typical response; the spread between individuals isn't modelled."
+          }
+        },
+        {
+          "target": "#domsChart",
+          "scroll": "#domsChart",
+          "scenario": "downhill",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Sore legs come from work your muscles aren't used to, like this run downhill. They hurt most one to three days later, and then it passes. The same run hurts less next time.",
+            "hs": "Soreness follows work a muscle isn't used to, above all when it is stretched while it pulls, as in this downhill run. It peaks after one to three days, and the same run hurts less next time.",
+            "college": "Unaccustomed eccentric work, here a downhill run: soreness peaks at 24–72 h while strength dips at once. One bout protects against the next (the repeated-bout effect).",
+            "phd": "Unaccustomed eccentric work: soreness peaks at 24–72 h, dissociated from the immediate force loss and the later creatine kinase peak. The repeated-bout effect then blunts the response."
+          }
+        },
+        {
+          "target": "#muRO .ro:has([data-ro=\"mMax\"])",
+          "scroll": "#muRO",
+          "scenario": "bedrest",
+          "do": {
+            "type": "next",
+            "label": "On to the bones"
+          },
+          "text": {
+            "ms": "Use it or lose it. After three weeks in bed the fibres are {ro:aSize} of their size and the strength is {ro:mMax}. Next: what does your bone notice?",
+            "hs": "Use it or lose it: three weeks in bed leave fibre size at {ro:aSize} and strength at {ro:mMax}. Strength falls faster than size. Next stop: the bone the muscle pulls on.",
+            "college": "Three weeks of bed rest: cross-section {ro:aSize}, maximal force {ro:mMax}. Strength falls faster than mass, because neural drive is lost too. Next: the bone.",
+            "phd": "Three weeks of unloading: cross-section {ro:aSize}, maximal force {ro:mMax}; the excess loss of force is neural. Next: the same unloading at the hip."
+          }
+        },
+        {
+          "page": "bones",
+          "target": "#loadChoice",
+          "scroll": "#loadChoice",
+          "do": {
+            "type": "click",
+            "sel": "#loadChoice [data-v=\"jump\"]"
+          },
+          "text": {
+            "ms": "Muscles pull hard on bones, and bones answer. This is the hip of someone who jogs every evening, from age 50 to 60: {ro:rBmd} of a young adult's. Choose Jump.",
+            "hs": "Muscles put the biggest forces on bones, and bone adapts to them. This hip belongs to someone who jogs, from 50 to 60: density {ro:rBmd}. Choose Jump, for jumping and sprinting.",
+            "college": "Muscle force is the main load on bone, and bone adapts to strain. An evening jogger's hip, age 50 to 60: {ro:rBmd} of the young-adult mean. Choose Jump.",
+            "phd": "The mechanostat: ten years from 50 with a jogger's peak strain ({ro:rStrain}) leave the hip at {ro:rBmd}. Choose Jump to raise the strain."
+          }
+        },
+        {
+          "target": "#remRO .ro:has([data-ro=\"rBmd\"])",
+          "scroll": "#remRO",
+          "do": {
+            "type": "next",
+            "label": "One more: a shortcut"
+          },
+          "text": {
+            "ms": "With jumping and sprinting the hip ends at {ro:rBmd}. Bones, like muscles, answer to hard work, not just to more of the same. One more thing: a shortcut some people take.",
+            "hs": "Now the hip ends the ten years at {ro:rBmd}. Bone, like muscle, answers to high forces more than to more of the same. Last stop: a shortcut some people take.",
+            "college": "Peak strain {ro:rStrain}, hip {ro:rBmd}: in this model high strain adds bone, while a moderate one only keeps it. Last stop: exogenous testosterone.",
+            "phd": "Peak strain {ro:rStrain}, hip {ro:rBmd}: above the mechanostat's upper threshold bone is added; between the thresholds it is only kept. Last stop: exogenous androgen."
+          },
+          "notice": {
+            "ms": "A simple model. Anyone with weak bones should ask before starting to jump.",
+            "hs": "A simple model, not a training plan. With fragile bones, ask before you start jumping.",
+            "college": "A simple model: with osteoporosis, high-impact exercise needs advice first.",
+            "phd": "A simple model of the hip; with osteoporosis, high-impact loading needs individual advice."
+          }
+        },
+        {
+          "page": "reproductive",
+          "target": "#q-repro-steroids",
+          "scroll": "#q-repro-steroids",
+          "do": {
+            "type": "click",
+            "sel": "#q-repro-steroids .q-run"
+          },
+          "text": {
+            "ms": "Some people inject testosterone to build muscle. It can work, but it has a price. Read about this man, choose what you think, then press Run it.",
+            "hs": "Some people inject testosterone to build muscle. It does add muscle, but the body reacts. Predict what happens in this man's testes, then press Run it.",
+            "college": "Supraphysiological testosterone does build muscle. Predict what it does to the testis that normally makes it, then press Run it.",
+            "phd": "Supraphysiological androgen raises muscle mass and strength. Commit to a prediction for the axis and the testis, then press Run it."
+          }
+        },
+        {
+          "target": "#q-repro-steroids .q-res",
+          "scroll": "#q-repro-steroids .q-res",
+          "scenario": "steroids",
+          "doneOn": ".op-back",
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          },
+          "text": {
+            "ms": "His blood has plenty of testosterone, so his brain stops asking for it. His testes go quiet and make far fewer sperm. After stopping, recovery takes months. Training built the muscle without that price.",
+            "hs": "Blood testosterone is {ro:xSteroid}, so the brain stops sending LH ({ro:xLh}). The testes stop making their own, and sperm production falls. Recovery takes months after stopping.",
+            "college": "Serum testosterone {ro:xSteroid}, LH {ro:xLh}, and the level inside the testis down to {ro:xItt}: spermatogenesis fails. Recovery takes months after stopping.",
+            "phd": "Serum testosterone {ro:xSteroid}, LH {ro:xLh}, intratesticular {ro:xItt}: suppressed gonadotrophins and failing spermatogenesis, with recovery over months."
+          },
+          "notice": {
+            "ms": "If you use these drugs, or have used them, a doctor can help.",
+            "hs": "If you use these drugs, or have used them, a doctor can help.",
+            "college": "Anyone using or stopping these drugs should have medical follow-up.",
+            "phd": "Anyone using or stopping these drugs should have medical follow-up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "my-skin",
+      "page": "skin",
+      "title": "Understand my skin",
+      "goal": true,
+      "blurb": "Look inside your skin, take it to the beach with and without sunscreen, mend a dry patch, heal a cut and find out why spots come at puberty.",
+      "minutes": 6,
+      "next": "clear-head",
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "text": {
+            "ms": "What does your skin do all day, and what is good or bad for it? On this tour you will look inside it, put it in the sun, dry it out and let it heal.",
+            "hs": "What helps your skin, and what harms it? Look inside it, take it to the beach with and without sunscreen, repair a leaky barrier and heal a cut.",
+            "college": "What helps skin, and what harms it? The layers, a UV dose with and without sunscreen, a leaky barrier, a healing wound and the effect of hormones.",
+            "phd": "Skin as a tissue you can test: its layers, erythemal dose and DNA damage, barrier function, wound strength and androgens."
+          }
+        },
+        {
+          "target": "#skinFig",
+          "scroll": "#anatomy",
+          "do": {
+            "type": "click",
+            "sel": "#skinFig [data-part]"
+          },
+          "text": {
+            "ms": "This is a tiny block of your skin. Tap any part of it to see what it does.",
+            "hs": "A block of skin, cut open. Click any part to see what it does.",
+            "college": "A block of skin in section. Click any structure to read about it.",
+            "phd": "A block of skin in section. Click any structure to read about it."
+          }
+        },
+        {
+          "target": "#anatomy .insp",
+          "scroll": "#anatomy .insp",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Each part has a text like this. New skin cells are made in the bottom row of the top layer. They take about a month to reach the surface, and then they flake off.",
+            "hs": "Each part has a text like this. The top layer renews itself in about a month. Below it, the dermis gets its strength from collagen, and adults slowly lose collagen every year.",
+            "college": "Each part has its text here. The epidermis renews in about a month. Dermal collagen turns over far more slowly, and falls by about 1% a year in adults.",
+            "phd": "Each part has its text here. Epidermal turnover takes about a month; dermal collagen has a half-life of years, so damage to it lasts."
+          }
+        },
+        {
+          "target": "#sunRO",
+          "scroll": "#sunRO",
+          "scenario": "sunburn",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Two hours on a sunny beach with no sunscreen. Tomorrow: {ro:uBurn}. The sun has also damaged the DNA in the skin's cells.",
+            "hs": "Two hours on a Mediterranean beach, no sunscreen: {ro:uMed}, where 1 is just enough to redden this skin. Burning would have started after {ro:uTburn}.",
+            "college": "Two hours on a Mediterranean beach, unprotected: {ro:uDose}, or {ro:uMed} for this skin type. Time to one MED: {ro:uTburn}.",
+            "phd": "Two hours at a Mediterranean summer noon, unprotected: {ro:uDose}, {ro:uMed} for type III skin; one MED takes {ro:uTburn}."
+          }
+        },
+        {
+          "target": "#spfChoice",
+          "scroll": "#spfChoice",
+          "do": {
+            "type": "click",
+            "sel": "#spfChoice [data-v=\"30\"]"
+          },
+          "text": {
+            "ms": "Same beach, same two hours. Now put on sunscreen: choose SPF 30.",
+            "hs": "Same beach, same two hours. Choose SPF 30.",
+            "college": "Same exposure, now with sunscreen: choose SPF 30.",
+            "phd": "Same exposure, now with sunscreen: choose SPF 30."
+          }
+        },
+        {
+          "target": "#sunRO",
+          "scroll": "#sunRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "The burn is now: {ro:uBurn}. But that only works if you put on plenty. Most people use much less, and then it protects much less.",
+            "hs": "The dose is now {ro:uMed}: {ro:uBurn}. The label counts on a thick layer, about half a teaspoon for each arm. Most people use much less, and get less protection.",
+            "college": "The dose falls to {ro:uMed}. SPF is measured at 2 mg/cm²; at the 0.5–1 mg/cm² people really use, it is a quarter to a half of the label.",
+            "phd": "The dose falls to {ro:uMed} at the test thickness of 2 mg/cm². Typical use (0.5–1 mg/cm²) gives a quarter to a half of the labelled SPF."
+          }
+        },
+        {
+          "target": "#sunFig",
+          "scroll": "#sunFig",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "One kind of sunlight, UVA, goes deepest. It harms the stretchy fibres below, and over many years that makes wrinkles. A 'broad spectrum' cream blocks UVA too.",
+            "hs": "Why does skin wrinkle in the sun? UVA reaches the dermis, where it damages collagen and elastin year after year. SPF is about burning; 'broad spectrum' means UVA is blocked too.",
+            "college": "UVA reaches the dermis and induces enzymes (MMPs) that break down collagen: photoageing. SPF describes erythema, mostly UVB; UVA protection is labelled separately.",
+            "phd": "UVA-induced reactive oxygen species and MMPs drive photoageing and solar elastosis. SPF is an erythemal measure; UVA protection is labelled separately."
+          }
+        },
+        {
+          "target": "#barrierChoice",
+          "scroll": "#barrierChoice",
+          "scenario": "eczema",
+          "do": {
+            "type": "click",
+            "sel": "#barrierChoice [data-v=\"emollient\"]"
+          },
+          "text": {
+            "ms": "Skin also keeps water in. In eczema it has gaps, so water leaks out and the skin gets dry and itchy. Choose the one with moisturiser.",
+            "hs": "The top layer also keeps water in. With eczema it leaks {ro:uTewl} here, and the skin turns dry and itchy. Now choose eczema with an emollient, a moisturiser.",
+            "college": "The stratum corneum also holds water in. In eczema this forearm loses {ro:uTewl}. Now choose eczema treated with an emollient.",
+            "phd": "Barrier function: transepidermal water loss is {ro:uTewl} in eczema. Now choose eczema with an emollient."
+          }
+        },
+        {
+          "target": "#sunRO .ro:has([data-ro=\"uTewl\"])",
+          "scroll": "#sunRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Less water leaks out now. That is what a moisturiser does: it helps to mend the top layer.",
+            "hs": "Water loss is now {ro:uTewl}. A moisturiser helps to restore the fats between the top layer's cells.",
+            "college": "Water loss is now {ro:uTewl}. Emollients mimic or replace the lipids between the corneocytes.",
+            "phd": "Water loss is now {ro:uTewl}: emollients mimic or replace the intercellular lipid lamellae."
+          }
+        },
+        {
+          "target": "#woundSliders .sl:has(#wdayS)",
+          "scroll": "#woundSliders",
+          "do": {
+            "type": "value",
+            "sel": "#wdayS",
+            "from": 110,
+            "to": 120
+          },
+          "text": {
+            "ms": "Now a cut. After {ro:wClosed} new skin already covers it, but it is still weak: {ro:wStr} of normal. Drag the days up to four months.",
+            "hs": "Now a cut, one week old. It closed after {ro:wClosed}, but it has only {ro:wStr} of the strength of normal skin. Drag the days to the end, four months on.",
+            "college": "A sutured cut at one week: closed after {ro:wClosed}, with a tensile strength of {ro:wStr}. Drag the days to four months.",
+            "phd": "Epithelialised after {ro:wClosed}, tensile strength {ro:wStr} at one week. Drag to four months."
+          }
+        },
+        {
+          "target": "#woundRO .ro:has([data-ro=\"wStr\"])",
+          "scroll": "#woundRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "After four months the scar has {ro:wStr} of the strength of normal skin. It never gets all of it back.",
+            "hs": "After four months the scar reaches {ro:wStr}. New collagen is slowly swapped and lined up, but a scar never gets back more than about 80%.",
+            "college": "At four months: {ro:wStr}. Remodelling goes on for months, but a scar reaches at most about 80% of unwounded skin.",
+            "phd": "At four months: {ro:wStr}. Collagen III is replaced by cross-linked collagen I, to at most about 80% of unwounded strength."
+          }
+        },
+        {
+          "target": "#skinFig",
+          "scroll": "#anatomy",
+          "do": {
+            "type": "click",
+            "sel": "#skinFig [data-part=\"sebaceous\"]"
+          },
+          "text": {
+            "ms": "Last: why do spots come in your teens? Back to the block of skin. Tap the oil gland, beside the hair.",
+            "hs": "Last: why do spots come at puberty? Back in the block of skin, click the sebaceous (oil) gland beside the hair.",
+            "college": "Last: why does acne start at puberty? In the block of skin, click the sebaceous gland beside the hair follicle.",
+            "phd": "Last: why does acne start at puberty? Click the sebaceous gland beside the follicle."
+          }
+        },
+        {
+          "target": "#anatomy .insp",
+          "scroll": "#anatomy .insp",
+          "doneOn": ".op-back",
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          },
+          "text": {
+            "ms": "In your teens, hormones make the skin's oil glands grow. When oil blocks a hair's opening, a spot can form.",
+            "hs": "At puberty, androgens make the oil glands grow and make more oil. Follicles blocked with oil and bacteria become spots. Oestrogen keeps skin thicker and well hydrated.",
+            "college": "Androgens enlarge the sebaceous glands, hence acne at puberty. After the menopause, without hormone therapy, skin collagen falls by about 2% a year.",
+            "phd": "Sebocytes carry androgen receptors and 5α-reductase, hence acne at puberty; without hormone therapy, collagen falls by about 2% a year after the menopause."
+          },
+          "notice": {
+            "ms": "Acne that hurts, scars or gets you down can be treated. Ask a doctor or pharmacist.",
+            "hs": "Acne that hurts, scars or gets you down can be treated: ask a doctor or pharmacist.",
+            "college": "Painful, scarring or distressing acne deserves treatment.",
+            "phd": "Painful, scarring or distressing acne deserves treatment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "clear-head",
+      "page": "brain",
+      "title": "Think clearly",
+      "goal": true,
+      "blurb": "Race two nerve signals, build up a need for sleep, hide it with coffee, stay up all night and see what your brain needs from your blood.",
+      "minutes": 7,
+      "steps": [
+        {
+          "target": ".gx-otp",
+          "scroll": "top",
+          "do": {
+            "type": "next",
+            "label": "Start"
+          },
+          "text": {
+            "ms": "What helps you think clearly? On this tour you will send a signal down a nerve, stay awake, drink coffee and see what your brain needs from your blood.",
+            "hs": "What does clear thinking need? Fast nerves, sleep and a steady blood supply. Test each of them, with a coffee and an all-nighter on the way.",
+            "college": "What does clear thinking rest on? Conduction, sleep and perfusion: change each in turn, then see what decades of blood pressure do.",
+            "phd": "Three things cognition rests on: conduction velocity, sleep homeostasis with its circadian gate, and perfusion. Perturb each in turn."
+          }
+        },
+        {
+          "target": "#raceSliders .sl:has(#dM)",
+          "scroll": "#raceSliders",
+          "do": {
+            "type": "value",
+            "sel": "#dM",
+            "from": 2,
+            "to": 4
+          },
+          "text": {
+            "ms": "Your brain works by sending signals along nerve fibres. This thick, wrapped fibre carries them at {ro:vM}. Drag its width down to thin.",
+            "hs": "Thinking is signals between nerve cells. This thick fibre, wrapped in myelin, carries them at {ro:vM}. Drag its diameter down to thin.",
+            "college": "This 12 µm myelinated axon conducts at {ro:vM}. Drag its diameter down to about 3 µm.",
+            "phd": "Myelinated velocity rises linearly with diameter: {ro:vM} here. Drag the diameter down to about 3 µm."
+          }
+        },
+        {
+          "target": "#raceRO",
+          "scroll": "#raceRO",
+          "do": {
+            "type": "next",
+            "label": "Next: sleep"
+          },
+          "text": {
+            "ms": "Now it is slower: {ro:vM}. But the fibre with no fatty wrapping, called myelin, is far slower still: {ro:vC}. Wrapping is what makes nerves fast.",
+            "hs": "Thinner is slower: {ro:vM}. Without the fatty wrapping, myelin, a fibre manages only {ro:vC}. Next: what the brain needs every night.",
+            "college": "Down to {ro:vM}, still well ahead of the unmyelinated fibre's {ro:vC}. Next: sleep.",
+            "phd": "Down to {ro:vM}, against {ro:vC} without myelin, where velocity rises only with √diameter. Next: Processes S and C."
+          }
+        },
+        {
+          "target": "#hourSlider",
+          "scroll": "#hourSlider",
+          "do": {
+            "type": "value",
+            "sel": "#hourIn",
+            "from": 21,
+            "to": 23
+          },
+          "text": {
+            "ms": "Your need for sleep grows all day long. It is mid-morning and the need is low: {ro:press}. Drag the time to 10 in the evening.",
+            "hs": "While you are awake, sleep pressure builds up. At {ro:clock} it is {ro:press}. Drag the time to about 22:00.",
+            "college": "Process S, the homeostatic sleep pressure, builds with time awake: {ro:press} at {ro:clock}. Drag the time to about 22:00.",
+            "phd": "Process S is at {ro:press} at {ro:clock}. Drag to about 22:00 to let it rise towards the sleep threshold."
+          }
+        },
+        {
+          "target": "#hourSlider",
+          "scroll": "#hourSlider",
+          "do": {
+            "type": "value",
+            "sel": "#hourIn",
+            "from": 1.15,
+            "to": 1.6
+          },
+          "text": {
+            "ms": "The need for sleep is up to {ro:press}, and the sleepy hormone melatonin is rising. Now drag the time all the way back to a quarter past 1 at night.",
+            "hs": "Sleep pressure is {ro:press}, and melatonin is up to {ro:mel}. Now go into the night: drag the time back to about 1:15.",
+            "college": "Process S has reached {ro:press}, with melatonin at {ro:mel}. Now drag back to about 01:15, early in the night.",
+            "phd": "Process S {ro:press}, melatonin {ro:mel}. Now drag back to about 01:15, in the early, slow-wave-rich part of the night."
+          }
+        },
+        {
+          "target": "#sleepRO",
+          "scroll": "#sleepRO",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Asleep: stage {ro:stage}. In deep sleep the brain goes over the day again, which helps you keep what you learned. So sleep is part of learning.",
+            "hs": "Stage {ro:stage}. In sleep the brain replays the day's experiences, which helps to store them, and the sleep pressure falls. Sleeping is part of learning.",
+            "college": "Stage {ro:stage}. In NREM sleep, slow oscillations, spindles and hippocampal ripples support memory consolidation, while Process S declines.",
+            "phd": "Stage {ro:stage}: slow oscillations, spindles and hippocampal ripples couple during consolidation, while slow-wave activity discharges Process S."
+          }
+        },
+        {
+          "target": "#twoProc",
+          "scroll": "#twoProc",
+          "scenario": "lateCoffee",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "Coffee at 4 in the afternoon. Caffeine hides how tired you are, but the tiredness is still there. At bedtime over a third of it is still in your blood.",
+            "hs": "Coffee at 4 pm. Caffeine blocks the brain's tiredness signal, adenosine: the dashed line is what you feel, not what you need. At 11 pm over a third of it is still in your blood.",
+            "college": "Coffee at 4 pm: caffeine blocks adenosine receptors, so felt pressure (dashed) is below the real one. With a half-life of about 5 h, over a third is left at 11 pm.",
+            "phd": "Coffee at 4 pm: A1/A2A antagonism masks Process S without discharging it. At a half-life of about 5 h, over a third is left at 11 pm."
+          }
+        },
+        {
+          "target": "#twoProc",
+          "scroll": "#twoProc",
+          "scenario": "allNighter",
+          "do": {
+            "type": "next",
+            "label": "Next: blood"
+          },
+          "text": {
+            "ms": "And a night with no sleep at all? The need for sleep keeps climbing: {ro:press} at {ro:clock}. The front of the brain, which plans and keeps you focused, suffers first.",
+            "hs": "An all-nighter: at {ro:clock} sleep pressure is {ro:press} and still climbing. The prefrontal cortex, which plans and holds things in mind, weakens first.",
+            "college": "An all-nighter: Process S is {ro:press} at {ro:clock}, still climbing. Prefrontal functions, such as working memory and control, are among the first to suffer.",
+            "phd": "An all-nighter: Process S {ro:press} at {ro:clock}, unrelieved, near the circadian trough. Prefrontal functions are among the first to suffer."
+          }
+        },
+        {
+          "target": "#q-brain-panic",
+          "scroll": "#q-brain-panic",
+          "do": {
+            "type": "click",
+            "sel": "#q-brain-panic .q-run"
+          },
+          "text": {
+            "ms": "Your brain also needs a steady flow of blood. Jo is panicking and breathing very fast. Choose why she feels dizzy, then press Run it.",
+            "hs": "The brain also needs steady blood flow. Jo is over-breathing in a panic attack. Predict why she feels dizzy, then press Run it.",
+            "college": "The brain also depends on perfusion. Jo is hyperventilating. Predict the cause of her light-headedness, then press Run it.",
+            "phd": "Perfusion next: acute hypocapnia with normal oxygenation. Commit to a mechanism, then press Run it."
+          }
+        },
+        {
+          "target": "#q-brain-panic .q-res",
+          "scroll": "#q-brain-panic .q-res",
+          "scenario": "panic",
+          "do": {
+            "type": "next",
+            "label": "Last: the long run"
+          },
+          "text": {
+            "ms": "Breathing too fast makes the brain's blood vessels narrow. Only {ro:cbf} gets through, instead of about 700. Slow breathing brings it back. Last: what protects your brain for life?",
+            "hs": "Blowing off CO₂ narrows the brain's arteries: flow is {ro:cbf}, not about 700. It recovers as breathing slows. Last: what protects a brain over a lifetime?",
+            "college": "Hypocapnic vasoconstriction: cerebral blood flow {ro:cbf}, against about 700, and it reverses with the CO₂. Last: what protects perfusion over decades?",
+            "phd": "Hypocapnic vasoconstriction: flow {ro:cbf}, extraction up to {ro:ext}. Last: decades of pressure on the same vessels."
+          }
+        },
+        {
+          "page": "hypertension",
+          "target": "#rRO",
+          "scroll": "#rRO",
+          "scenario": "untreated",
+          "do": {
+            "type": "next",
+            "label": "Next"
+          },
+          "text": {
+            "ms": "This man has high blood pressure from 45 and never treats it. He feels fine. But his risk of a stroke, which can take away speech or thinking, is {ro:st85} by age 85.",
+            "hs": "This man's blood pressure is high from 45 and never treated. He feels nothing. By 85 his risk of a stroke, which kills part of the brain, is {ro:st85}.",
+            "college": "160/100 from 45, never treated and never felt: a stroke risk of {ro:st85} by 85.",
+            "phd": "160/100 from 45, untreated and silent: a cumulative stroke risk of {ro:st85} by 85."
+          }
+        },
+        {
+          "target": "#rRO",
+          "scroll": "#rRO",
+          "scenario": "early",
+          "doneOn": ".op-back",
+          "do": {
+            "type": "next",
+            "label": "Finish"
+          },
+          "text": {
+            "ms": "The same man, treated from early on: {ro:st85}. So to look after your thinking: sleep, don't count on coffee, and have your blood pressure checked when you are grown up.",
+            "hs": "Treated early, the risk is {ro:st85}. Clear thinking tonight needs sleep, and coffee can't replace it. In the long run, it needs healthy blood vessels.",
+            "college": "Treated early: {ro:st85}. In the short term, sleep, which caffeine only masks; in the long term, the vessels that feed the brain.",
+            "phd": "Treated early: {ro:st85}. In the short term, Process S, which caffeine masks but doesn't discharge; in the long term, vascular risk."
+          },
+          "notice": {
+            "ms": "This is a simple model of groups of people. It can't tell you your own future.",
+            "hs": "A simple model of risk in groups, not a forecast for one person.",
+            "college": "A teaching model of group risk, not an individual prediction.",
+            "phd": "A teaching model of group risk, not an individual prediction."
           }
         }
       ]

@@ -24,7 +24,7 @@ Check and show what exists before adding more.
 1. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view).
 2. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
 3. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-4. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): first its way in (12.1), which only links what exists, then *Build muscle*.
+4. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
 5. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
 6. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
 7. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
@@ -353,7 +353,7 @@ Many people care about one of three things: building muscle, the look of their s
 Effort: S = links and text, M = a new model in an existing section, L = a new section. Best value first within each part.
 
 ### 12.1 The way in
-- **Start from a goal** (S): *Build muscle*, *Understand my skin*, *Think clearly* in the guide, each a guide path across pages that exist. Muscle: recruitment → strength training → growth hormone at night → bone. Skin: its layers → sun → a healing cut → hormones. Mind: a neuron → sleep pressure → coffee → an all-nighter → blood flow.
+- **Goal tours**, open: growth hormone at night in *Build muscle*; a step on each new section below as it lands; whether readers pick a goal or a page.
 - **Everyday questions** (S), each once a section answers it: "Why do you get stronger before you get bigger?", "Why does skin wrinkle?", "Why do spots come at puberty?", "Why do you forget what you crammed?". The list has one per page now, so it needs a second, or a group per goal.
 - **Myth or not?** (M): Predict questions on common claims, answered by a model or a cited trial, with "not known" as a possible answer. Muscle: soreness means growth, lifting light can't build muscle, fat turns into muscle. Skin: drinking more water removes wrinkles, dark skin needs no sun protection, chocolate causes acne. Mind: we use 10% of our brain, learning styles, brain games make you smarter.
 
@@ -392,4 +392,4 @@ On the brain page, with a cross-organ page later.
 - **Say how sure we are.** Much of what is claimed here rests on small, short or industry-funded trials. Mark each effect as well supported, mixed or weak, and fact-check every number before a model uses it; the claims above are starting points and haven't been checked.
 - **Simplified, whatever is built**: responses differ widely between people, so draw a range rather than one line where the trials report the spread.
 
-**Build order:** 12.1's goals and guide paths; the training plan; skin over a lifetime; how a memory is made; then the M items of whichever part readers use most. There are no reader numbers behind the choice of these three topics: after the guide paths are up, ask a few readers which goal they picked and what they still wanted to know.
+**Build order:** the training plan; skin over a lifetime; how a memory is made; then the M items of whichever part readers use most. There are no reader numbers behind the choice of these three topics: now that the goal tours are up, ask a few readers which goal they picked and what they still wanted to know.

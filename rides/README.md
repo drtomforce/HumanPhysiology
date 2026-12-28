@@ -100,7 +100,9 @@ Illustrative:
 
 ## The other rides
 
-These have pages of their own and no button on an organ page yet. Each page says in its introduction what is illustrative. Their texts are excerpts of the site's pages (`<ride>-texts.js`, or `texts.js`), and `check.mjs` checks that they still are.
+Organ pages open these with `RIDE BUTTONS JS`, the same code on all seven (`tests/ride-buttons-check.mjs` compares it). They keep their own title, introduction and words, at one reading level, because a card describes its picture and changes with the ending, and one ride can lead to another. The page only adds a sentence when the reader has changed something. The buttons are on the heart page (adrenaline under Conduction, plaque under Coronary arteries), the gut page (lipids and amino acids), the kidney page (drug, glucose, sodium and urea) and the liver, muscle, spleen and pancreas pages (cholesterol, calcium, ageing, insulin).
+
+Each page says in its introduction what is illustrative. Their texts are excerpts of the site's pages (`<ride>-texts.js`, or `texts.js`), and `check.mjs` checks that they still are.
 
 | Ride | What it follows | Illustrative or left out |
 |---|---|---|

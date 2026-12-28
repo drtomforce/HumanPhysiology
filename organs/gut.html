@@ -1396,6 +1396,7 @@ canvas.trace{ display:block; width:100%; }
         <svg id="tractFig" data-export-name="Digestive tract" viewBox="0 0 584 620" role="img" aria-label="The digestive tract from the oesophagus to the anus, with the latest meal moving through it"></svg>
         <div class="legend"><span><i class="dot" style="--c:var(--chyme)"></i>The meal</span><span><i class="dot" style="--c:var(--acid)"></i>Acid</span><span><i class="dot" style="--c:var(--bile)"></i>Bile</span><span><i class="dot" style="--c:var(--base)"></i>Pancreatic juice</span><span><i class="dot" style="--c:var(--s6)"></i>Waste and bacteria</span></div>
         <div class="fig-tools ride-open" id="rideOpen"></div>
+        <div class="fig-tools ride-open" id="rideMore"></div>
       </div>
       <aside class="side">
         <div class="panel insp" data-inspector></div>
@@ -7997,6 +7998,28 @@ function rideAlong(host, { rides, places, startAt, more, words, folder }){
 }
 const rideWord = path => { const w = O.get(path); return [w.name, O.levelText(w, O.state().level)]; };
 /* ----- end of RIDE ALONG JS ----- */
+/* ----- RIDE BUTTONS JS: the same on every organ page with such a ride (tests/ride-buttons-check.mjs compares them) -----
+   Buttons for the 3D rides that bring their own title and words. Such a card describes what its picture shows, and one ride can lead to
+   another, so the page's words don't replace them. A ride is in a frame that is loaded only when the reader opens it.
+   host: an element of the page. rides: [[path in rides/, label]] */
+function rideButtons(host, rides){
+  host = $(host); host.innerHTML = rides.map(([file, label], i) => `<button type="button" class="chip go" data-ride="${i}">${label}</button>`).join("");
+  host.onclick = e => {
+    const b = e.target.closest("[data-ride]"); if (!b) return;
+    const [file, label] = rides[b.dataset.ride], dlg = document.createElement("dialog"), frame = document.createElement("iframe"), was = O.state().paused;
+    dlg.className = "ride-dlg"; dlg.setAttribute("aria-label", label); frame.title = label;
+    dlg.innerHTML = `<button type="button" aria-label="Close the ride"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+    frame.name = JSON.stringify({ ride: 1, note: O.changed() ? "It does not show your changes on this page." : "", still: document.documentElement.classList.contains("rm") });
+    frame.src = `../rides/${file}`; dlg.append(frame); document.body.append(dlg);
+    const hear = e => { if (e.source !== frame.contentWindow || !e.data) return; if (e.data.ride === "ready") frame.classList.add("on"); else if (e.data.ride === "close") dlg.close(); };
+    addEventListener("message", hear); $("button", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("close", () => { removeEventListener("message", hear); dlg.remove(); O.set({ paused: was }); b.focus(); });
+    dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
+  };
+}
+/* ----- end of RIDE BUTTONS JS ----- */
+rideButtons("#rideMore", [["gut/lipids.html#muscle", "Ride with fat from butter in 3D"], ["gut/amino.html#protein", "Ride with an amino acid in 3D"]]);
+
 {
   /* the stops that are parts of a figure here, and those with a text of their own, copied from the body page's bite of bread */
   const TRACT = ["les", "fundus", "antrum", "pylorus", "ampulla", "jejunum"], VILLUS = ["villus", "villusCap"], CELL = ["sglt1", "glut2"], OWN = ["swallow", "stomachCarb", "duodenumCarb", "brushBorder", "sglt1"];

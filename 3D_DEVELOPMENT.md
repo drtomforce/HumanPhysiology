@@ -71,7 +71,7 @@ The 3D rides are part of the main site, in `rides/`. Nothing on the site loads f
 |---|---|
 | `rides/engine/` | The ride engine: the camera (`ride.js`), its controls, the joining of scenes, the frame a page shows a ride in (`ride-host.js`), the renderer (`r3d.js`) and the styles |
 | `rides/gut/`, `rides/kidneys/` | The ride of a bite of bread, opened from `organs/gut.html`, and of a drop of water with its twin for little water, opened from `organs/kidneys.html`. `tests/organ-rides-check.mjs` checks them on the pages |
-| `rides/liver/`, `rides/muscles/`, `rides/spleen/` | One ride each: cholesterol, calcium, an ageing red cell. These and the newer rides in the other folders have pages of their own; no organ page opens them yet |
+| `rides/liver/`, `rides/muscles/`, `rides/spleen/` | One ride each: cholesterol, calcium, an ageing red cell. Organ pages open these and the newer rides in the other folders with buttons (`tests/ride-buttons-check.mjs`) |
 | `rides/heart/` | The rides through the heart: a red blood cell, carbon dioxide, an oxygen molecule, the electric current with its twin in complete AV block (all four open from `organs/heart.html`), and the test ride through the right heart |
 | `rides/check.mjs` | The check of the rides beside it. `tests/rides-check.mjs` runs it with the site's checks, without the timing. `tests/heart-ride-check.mjs` checks the rides on the heart page |
 | `rides/README.md` | How the engine works, what a new ride supplies, and what is illustrative |
@@ -180,7 +180,7 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 
 All rides are in `rides/` since 2026-12-28; `rides/README.md` lists them and what is illustrative. `lab/rides/` is gone until the next ride starts.
 
-1. Open the twelve other rides from their organ pages (the CO₂ ride opens from the heart page). Each needs its words at four reading levels, the page's `RIDE ALONG` code and an entry in `tests/organ-rides-check.mjs`. The owner chooses which, and where.
+1. Judge the buttons for the twelve newer rides on the seven organ pages. Those rides have one reading level: decide whether they should get the other three.
 2. Try the rides on a real phone, both ways round, forwards and back.
 
 Facts checked before the promotion, against the site's own pages and models, and these for what no page says:
@@ -216,7 +216,7 @@ Once the owner has chosen an organ, pick one observable process from its page an
 **A ride** goes to the main site like this, in a normal session on `dev`:
 1. Run `node lab/copy-rides.mjs`, then `node lab/rides/check.mjs --timing`, and check the ride's `Fact:` lines (`FACTUAL_CHECK.md`).
 2. Commit, then run `node lab/copy-rides.mjs --promote`. It puts the lab's version in `rides/` and removes `lab/rides/`, so the next run starts from a fresh copy. Look at the diff: it takes everything in the copy, also changes to the engine.
-3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`. `organs/gut.html` has the code to copy (`RIDE ALONG JS`), and `tests/organ-rides-check.mjs` takes a new page as one more entry.
+3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`. `organs/gut.html` has the code to copy (`RIDE ALONG JS`), and `tests/organ-rides-check.mjs` takes a new page as one more entry. A ride that keeps its own words takes a `rideButtons` line instead (`RIDE BUTTONS JS`) and an entry in `tests/ride-buttons-check.mjs`.
 4. Run `node tests/run-all.mjs`, and `node rides/check.mjs --timing` by itself.
 
 **A model** goes into its organ's page as follows.

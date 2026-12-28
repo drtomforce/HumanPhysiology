@@ -1552,6 +1552,7 @@ canvas.trace{ display:block; width:100%; }
         <div class="chips cor-parts" id="corParts" aria-label="Vessels on the model"></div>
         <p class="cap">Drag to turn the heart (arrow keys work too). White dots are blood: in the left coronary they surge between beats, when the squeeze lets go. Dashed vessels are on the far side. Tap an artery, then block it: the starved wall darkens and bulges out instead of squeezing.</p>
         <div class="fig-tools ride-open" id="rideOxygen"></div>
+        <div class="fig-tools ride-open" id="ridePlaque"></div>
       </div>
       <aside class="side">
         <details class="panel" id="arteryDetail" open hidden>
@@ -1617,6 +1618,7 @@ canvas.trace{ display:block; width:100%; }
         </div>
         <p class="cap">Slow the speed (top bar) to ¼ or ⅒ to watch the wave travel.</p>
         <div class="fig-tools ride-open" id="rideOpen"></div>
+        <div class="fig-tools ride-open" id="rideAdrenaline"></div>
       </div>
       <aside class="side">
         <div class="panel insp" data-inspector></div>
@@ -6211,6 +6213,29 @@ renderRhythm();
   for (const r of RIDES) r.host.addEventListener("click", e => { const b = e.target.closest("[data-ride]"); if (b) open(r, b.dataset.ride); });
   O.subscribe(render); renderRide = render; render();
 })();
+
+/* ----- RIDE BUTTONS JS: the same on every organ page with such a ride (tests/ride-buttons-check.mjs compares them) -----
+   Buttons for the 3D rides that bring their own title and words. Such a card describes what its picture shows, and one ride can lead to
+   another, so the page's words don't replace them. A ride is in a frame that is loaded only when the reader opens it.
+   host: an element of the page. rides: [[path in rides/, label]] */
+function rideButtons(host, rides){
+  host = $(host); host.innerHTML = rides.map(([file, label], i) => `<button type="button" class="chip go" data-ride="${i}">${label}</button>`).join("");
+  host.onclick = e => {
+    const b = e.target.closest("[data-ride]"); if (!b) return;
+    const [file, label] = rides[b.dataset.ride], dlg = document.createElement("dialog"), frame = document.createElement("iframe"), was = O.state().paused;
+    dlg.className = "ride-dlg"; dlg.setAttribute("aria-label", label); frame.title = label;
+    dlg.innerHTML = `<button type="button" aria-label="Close the ride"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+    frame.name = JSON.stringify({ ride: 1, note: O.changed() ? "It does not show your changes on this page." : "", still: document.documentElement.classList.contains("rm") });
+    frame.src = `../rides/${file}`; dlg.append(frame); document.body.append(dlg);
+    const hear = e => { if (e.source !== frame.contentWindow || !e.data) return; if (e.data.ride === "ready") frame.classList.add("on"); else if (e.data.ride === "close") dlg.close(); };
+    addEventListener("message", hear); $("button", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("close", () => { removeEventListener("message", hear); dlg.remove(); O.set({ paused: was }); b.focus(); });
+    dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
+  };
+}
+/* ----- end of RIDE BUTTONS JS ----- */
+rideButtons("#ridePlaque", [["heart/plaque.html#intact", "Ride through a growing plaque in 3D"]]);
+rideButtons("#rideAdrenaline", [["heart/adrenaline.html#surge", "Ride with adrenaline in 3D"]]);
 
 const apC = makeCanvas($("#apStrip"));
 function drawAP(){

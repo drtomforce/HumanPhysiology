@@ -94,3 +94,38 @@ export function checkQuadriceps(...args){
     check(meshes("deep")[1].drawItems.some(it=>it.visible),"deep layer");
   });
 }
+
+export function checkPectoral(...args){
+  return checkJoint(...args,"pectoral",65,()=>{
+    const check=(v,msg)=>{if(!v) throw Error(msg)};
+    const sheet=organ.meshes.filter(m=>["upper","lower"].includes(m.part)&&m.faces.length>3*m.n/4);
+    check(sheet.length===15,"fan");
+    const arm=organ.meshes.find(m=>m.part==="arm").hp;
+    const tendon=organ.meshes.find(m=>m.part==="tendon").hp;
+    for(const movement of ["push","across"]) for(const position of ["low","high"]){
+      path.value=movement;raised.value=position;
+      train.value="strength";
+      for(let angle=0;angle<=65;angle++){
+        bend.value=angle;change("hold");
+        const state=organ.state;
+        check(Math.abs(state.arm*state.force-28*load.value)<.001,"torque");
+        check(position==="low"?state.upper>state.lower:state.lower>state.upper,"regional effort");
+        const end=arm.slice(-3),d=end.map((x,i)=>(x-arm[i])/32);
+        const mid=tendon.slice(-3);
+        check(Math.hypot(...mid.map((v,i)=>v-arm[i]-9*d[i]))<1.3,"arm attachment");
+        for(const m of sheet){
+          // A separating plane bounds every face, including its interior.
+          // The rib centrelines lie behind z=3-x/8. The arm is enclosed
+          // in a radius 2.1 cylinder along d. Use its normal towards the fan.
+          const h=m.hp;
+          const nx=-d[2]/Math.hypot(d[0],d[2]),nz=d[0]/Math.hypot(d[0],d[2]);
+          for(let i=0;i<h.length;i+=3){
+            check(h[i+2]+h[i]/8>3.77,"rib contact "+movement+position+angle);
+            check((h[i]-19)*nx+h[i+2]*nz>2.1,"arm contact "+movement+position+angle);
+          }
+        }
+      }
+    }
+    train.value="none";change("hold");
+  });
+}

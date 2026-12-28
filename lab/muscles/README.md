@@ -45,3 +45,15 @@ moves the tendon closer to the axis and hides the kneecap. It does not
 simulate an operation. Select rectus, medial, lateral, deep, pelvis,
 femur, tibia, patella, tendon or load. The same change, step, draw calls
 as the biceps apply. Hide rectus to see vastus intermedius.
+
+### The chest
+
+In pectoral.html, select push or reach across, arm low or raised and
+travel in degrees. Play moves out or returns. The control is the applied
+shoulder sweep, measured from the selected starting position. A transverse
+resistance (N) acts 28 cm down the arm. Balance its moment with a single
+resultant acting along the tendon. All geometry, the 900 N scale and
+relative effort in the two regions are illustrative. Compare the active
+shares for the same resistance in both positions. The upper and lower
+bundles use the same volume scaling and recruitment curve as the curl.
+Select collar, sternum, ribs, upper, lower, tendon, arm or load.

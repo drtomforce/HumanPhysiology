@@ -355,7 +355,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | # | Page / part | Items | Last check | Open issues |
 |---|---|---|---|---|
 | 1 ✅ | `index.html` body view (phases, systems, journeys, hours, model numbers, the guided tours, the reference ranges for `data/vitals.json`) | 5,083 | 2026-12-27 | #33, #52, #54 |
-| 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17, #18 |
+| 1b ✅ | Immune & lymphatic system on the body | 177 | 2026-11-19 | #17 |
 | 1c ✅ | Follow an infection on the body | 245 | 2026-11-19 | |
 | 1d ✅ | Spleen & lymph nodes on the body | 44 | 2026-11-20 | #20 |
 | 1e ✅ | Muscles & skeleton on the body | 188 | 2026-11-23 | #20 |
@@ -366,14 +366,14 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1,453 | 2026-12-27 | #55, #148, #168 |
+| 2 ✅ | Heart | 1,453 | 2026-12-27 | #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
 | 6 ✅ | Stomach & gut | 1,533 | 2026-12-27 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
-| 8b ✅ | Muscles | 1,113 | 2026-12-28 | #25, #63 |
+| 8b ✅ | Muscles | 1,113 | 2026-12-28 | #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | #159 |
 | 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-27 | #48, #159, #178, #184 |
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | #159 |
@@ -382,7 +382,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8h ✅ | Throat | 1,013 | 2026-12-28 | |
 | 8i ✅ | Endocrine glands | 1,255 | 2026-12-27 | #60 |
 | 8j ✅ | Blood & vessels | 1,463 | 2026-12-27 | #61, #62 |
-| 8k ✅ | Reproductive organs | 1,048 | 2026-12-27 | #70, #71, #72, #74, #184 |
+| 8k ✅ | Reproductive organs | 1,048 | 2026-12-27 | #70, #74, #184 |
 | 8l ✅ | Spleen & lymph nodes | 1,226 | 2026-12-27 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
 | 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-28 | #158 |
@@ -390,7 +390,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 457 | 2026-12-27 | #135, #156 |
 | 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |
 | 8r ✅ | Exercise page (`explore/exercise.html`) | 646 | 2026-12-22 | #63 |
-| 8s ✅ | Pharmacology page (`explore/pharmacology.html`) | 666 | 2026-12-26 | #166, #167 |
+| 8s ✅ | Pharmacology page (`explore/pharmacology.html`) | 666 | 2026-12-26 | #166 |
 | 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-27 | #169, #170 |
 | 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |

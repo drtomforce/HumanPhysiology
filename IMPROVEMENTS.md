@@ -318,12 +318,10 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
 
 ### 10.2 A calm body view
-- Ctrl+F doesn't find the vitals, systems and header links Simple hides on the body, or open a text cut to a few lines (it does open the side panel's folds).
 - Simple shows 50 controls on the first desktop screen against 74 in Full; 17 are organ dots and 10 the timeline, so a lower budget would have to come from those.
 
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.
-- `view=full` in a link that also carries `scenario=` is lost: the engine rewrites the address before the guide reads it.
 
 ## 11. Lab: what the videos teach
 

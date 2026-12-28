@@ -522,7 +522,7 @@ html:not(.calm) .gx-more{ display:none; }
 html.calm .gx-more{ display:inline-flex; }
 html.calm .gx-tucked{ display:none !important; }
 html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
-html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none; }
+html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra:not([hidden="until-found"]){ display:none; }
 #vitals .gx-vmore{ grid-column:1 / -1; justify-self:start; }
 /* phones held upright: every vital in one strip to swipe, the next card showing at the edge, so More vitals isn't needed */
 @media (max-width: 700px) and (orientation: portrait){
@@ -534,7 +534,11 @@ html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra{ display:none
   html.phone.calm body:not(.riding) #vitals .gx-vmore{ display:none; }
   html.phone.calm #sysSwitch .gx-chip{ flex:none; align-self:center; white-space:nowrap; }
 }
-html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on){ display:none; }
+html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on):not([hidden="until-found"]){ display:none; }
+/* where the browser can search hidden parts, the vitals, the systems and the More menu are hidden="until-found" instead,
+   so Ctrl+F opens them: out of the layout, with a box too small to see */
+#vitals .gx-extra[hidden="until-found"], #sysSwitch .sw[hidden="until-found"], .gx-menu[hidden="until-found"]{ position:absolute; width:1px; height:1px; min-width:0; min-height:0; margin:0; padding:0; border:0; box-shadow:none; overflow:hidden; }
+.gx-menu[hidden="until-found"]{ position:fixed; top:0; left:0; }
 /* phones: the scene is its own stacking group. Otherwise its clock bar, switches and dots paint after the vitals'
    ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,
    into one big layer redrawn every frame, which phones show as garbled blocks over the torso */
@@ -7969,7 +7973,7 @@ drawCharts();
   const K = "hp.guide";
   const load = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch(e){ return {}; } };
   let st = Object.assign({ seen: false, path: null, step: 0, done: {}, view: "simple", open: {}, last: null }, load());
-  { const v = new URLSearchParams(location.search).get("view"); if (v === "full" || v === "simple") st.view = v; }
+  { const v = opened0().get("view"); if (v === "full" || v === "simple") st.view = v; }
   /* Saving never undoes a finish written by another page: a page left open in another tab, or brought back
      by the Back button, still holds the old state in memory, so the finished tours in storage are merged in.
      done[id] is the time a tour was finished, at the time a tour last started or moved on. */
@@ -8380,7 +8384,35 @@ drawCharts();
   /* ---------- the calm body view (Simple / Full) ---------- */
   const menu = document.createElement("div"); menu.className = "gx-menu"; menu.hidden = true; menu.setAttribute("role", "menu");
   let moreBtn = null;
-  function closeMenu(){ menu.hidden = true; moreBtn && moreBtn.setAttribute("aria-expanded", "false"); }
+  /* can the browser's own search (Ctrl+F) open hidden parts? */
+  const FINDS = "onbeforematch" in html;
+  function closeMenu(){
+    menu.hidden = true; moreBtn && moreBtn.setAttribute("aria-expanded", "false");
+    if (FINDS && html.classList.contains("calm")) menu.setAttribute("hidden", "until-found");   /* in Full its links are in the header */
+  }
+  function openMenu(){
+    const r = moreBtn.getBoundingClientRect(); menu.hidden = false; moreBtn.setAttribute("aria-expanded", "true");
+    menu.style.top = r.bottom + 6 + "px"; menu.style.left = Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8)) + "px";
+  }
+  /* the vitals and systems Simple hides: Ctrl+F finds them and opens More vitals or All 10 systems. They show during
+     a ride, and a phone held upright has every vital in its strip */
+  function findable(){
+    const strip = matchMedia("(max-width: 700px) and (orientation: portrait)");
+    const mark = (n, off) => { if (!off){ if (n.hasAttribute("hidden")) n.removeAttribute("hidden"); } else if (n.getAttribute("hidden") !== "until-found") n.setAttribute("hidden", "until-found"); };
+    const sync = () => {
+      const c = html.classList, simple = c.contains("calm") && !document.body.classList.contains("riding");
+      const vit = simple && !c.contains("gx-vitals-open") && !(c.contains("phone") && strip.matches), sys = simple && !c.contains("gx-sys-open");
+      $$("#vitals .gx-extra").forEach(n => mark(n, vit));
+      $$("#sysSwitch .sw").forEach(n => mark(n, sys && !n.classList.contains("on")));
+    };
+    const mo = new MutationObserver(sync), o = { attributes: true, attributeFilter: ["class"] };
+    mo.observe(html, o); mo.observe(document.body, o);
+    const sw = $("#sysSwitch"), vt = $("#vitals");
+    if (sw){ mo.observe(sw, { ...o, childList: true, subtree: true }); sw.addEventListener("beforematch", () => setOpen("gx-sys-open", true)); }
+    if (vt) vt.addEventListener("beforematch", () => setOpen("gx-vitals-open", true));
+    strip.addEventListener("change", sync);
+    sync();
+  }
   function setOpen(k, on){ st.open[k] = on; save(); html.classList.toggle(k, on); labels(); }
   function setView(v){ st.view = v; save(); html.classList.toggle("calm", v === "simple"); closeMenu(); dispatchEvent(new Event("gx-view")); }
   function labels(){
@@ -8408,12 +8440,12 @@ drawCharts();
       + `<hr><button type="button" role="menuitemcheckbox" aria-checked="${chosenStill() || deviceStill()}" data-gx-still${deviceStill() ? " disabled" : ""}><span>Reduce motion</span></button>`
       + (window.Units ? `<button type="button" role="menuitemcheckbox" aria-checked="${window.Units.us}" data-gx-us data-units-si><span>US units (mg/dL, °F)</span></button>` : "")
       + `<button type="button" role="menuitem" data-gx-full><span>Show everything (Full view)</span></button>`;
-    document.body.append(menu);
+    document.body.append(menu); closeMenu();
+    menu.addEventListener("beforematch", openMenu);   /* found by Ctrl+F, which keeps the focus */
     moreBtn.addEventListener("click", e => {
       e.stopPropagation();
       if (!menu.hidden) return closeMenu();
-      const r = moreBtn.getBoundingClientRect(); menu.hidden = false; moreBtn.setAttribute("aria-expanded", "true");
-      menu.style.top = r.bottom + 6 + "px"; menu.style.left = Math.max(8, Math.min(r.right - menu.offsetWidth, innerWidth - menu.offsetWidth - 8)) + "px";
+      openMenu();
       const f = $("button", menu); f && f.focus();
     });
     document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
@@ -8495,6 +8527,11 @@ drawCharts();
       new MutationObserver(() => { fold(); clearTimeout(t); t = setTimeout(deco, 30); }).observe(inner, { childList: true, subtree: true });
       fold(); deco();
       for (const e of ["gx-open", "gx-view", "beforeprint", "afterprint"]) addEventListener(e, fold);
+      /* a match (or the focus) below the cut scrolls the cut text to show it: open the text instead */
+      inner.addEventListener("scroll", e => {
+        const p = e.target; if (!p.matches || !p.matches(".lede, .reading .text") || !p.scrollTop) return;
+        if (html.classList.contains("calm") && !st.open["gx-read-open"]){ p.scrollTop = 0; setOpen("gx-read-open", true); }
+      }, true);
       addEventListener("gx-open", deco); /* refresh Read more when the state changes */
     }
     /* phones: a short intro and the tour above the body, not 1,500 px below it, only until the welcome
@@ -8506,6 +8543,7 @@ drawCharts();
       h.querySelector("button").addEventListener("click", () => start(DATA.paths[0].id, 0));
       top.after(h);
     }
+    if (FINDS) findable();
     labels();
   }
   const _setOpen = setOpen;

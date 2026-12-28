@@ -26,7 +26,8 @@
      - each everyday question in the body's side panel opens its explore or organ page at the section that answers it, in view
        and unfolded, with its scenario on and the reading level kept, on a desktop and a phone; every page has one;
      - on the body in Simple, the side panel folds a system's other journeys, Today's plan, Everyday questions and Look closer: each opens by
-       its button or by Ctrl+F, stays as it was left, and Full shows them all;
+       its button or by Ctrl+F, stays as it was left, and Full shows them all; Ctrl+F also finds the vitals, systems and
+       header links Simple hides and opens a text cut to a few lines; view=full holds beside scenario=;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
        "Full", and the More menu offers every header button it hides;
      - Simple shows fewer controls on the first screen than Full;
@@ -698,11 +699,34 @@ console.log("calm body view");
   await p2.evaluate(() => { const r = document.querySelector("#hourRange"); r.value = 17.5; r.dispatchEvent(new Event("input", { bubbles: true })); }); await wait(600);
   f = await folds();
   ok(f.length === 4 && f[3].open && f[0].open && !f[1].open && !f[2].open, "they stay as the reader left them when the panel is drawn again");
+  /* what Simple hides outside the panel. A text fragment followed by a click runs the browser's own search, as Ctrl+F does */
+  const hid = () => p2.evaluate(() => { const h = s => [...document.querySelectorAll(s)], u = n => n.getAttribute("hidden") === "until-found" && n.getBoundingClientRect().height < 3;
+    return { vitals: h("#vitals .gx-extra").every(u), systems: h("#sysSwitch .sw:not(.on)").every(u), on: h("#sysSwitch .sw.on").every(n => !n.hasAttribute("hidden")), menu: h(".gx-menu:not(.gx-lvmenu)").every(u), text: !document.documentElement.classList.contains("gx-read-open") }; });
+  const find = async text => {
+    await p2.evaluate(t => { const a = document.getElementById("find-link") || document.body.appendChild(Object.assign(document.createElement("a"), { id: "find-link", textContent: "." }));
+      a.style.cssText = "position:fixed;top:0;left:0;z-index:999"; a.href = "#:~:text=" + encodeURIComponent(t); }, text);
+    await p2.click("#find-link"); await wait(500);
+  };
+  let was = await hid();
+  ok(Object.values(was).every(Boolean), `in Simple the extra vitals, the systems that are off and the More menu are hidden but searchable ${JSON.stringify(was)}`);
+  const cut = await p2.evaluate(() => { const p = [...document.querySelectorAll("#panelInner .lede, #panelInner .reading .text")].find(n => n.scrollHeight > n.clientHeight + 30); return p && p.textContent.trim().split(/\s+/).slice(-5).join(" "); });
+  for (const [text, key, what] of [["Cardiac output", "vitals", "More vitals"], ["Reproductive", "systems", "All 10 systems"], ["Instagram", "menu", "the More menu"], [cut, "text", "the text cut to a few lines"]]){
+    await find(text); was = await hid();
+    ok(!was[key], `finding "${text}" opens ${what}`);
+  }
+  await p2.evaluate(() => { document.getElementById("find-link").remove(); document.body.click(); for (const k of ["gx-vitals-open", "gx-sys-open", "gx-read-open"]) HPGuide.setOpen(k, false); }); await wait(200);
+  was = await hid();
+  ok(Object.values(was).every(Boolean), `closed again, they are hidden and searchable as before ${JSON.stringify(was)}`);
   await p2.click("#panelInner .gx-jour button"); await wait(900);
   ok(await p2.evaluate(() => document.body.classList.contains("riding")), "a journey from the fold starts");
   await p2.goto(site + "index.html?view=full&hour=12&live=circulatory&shown=circulatory"); await wait(1200);
   f = await folds();
   ok(!await visible(p2, "#panelInner .gx-fold") && f.every(x => x.hidden === null && x.h > 10), "Full shows all four with no fold buttons");
+  ok(await p2.evaluate(() => [...document.querySelectorAll("#vitals .gx-extra, #sysSwitch .sw")].every(n => !n.hasAttribute("hidden") && n.checkVisibility())), "and every vital and system");
+  for (const v of ["full", "simple"]){
+    await p2.goto(site + `organs/heart.html?view=${v}&scenario=inferiorMI`); await wait(1200);
+    ok(await p2.evaluate(v => HPGuide.view() === v && document.documentElement.classList.contains("calm") === (v === "simple") && document.querySelector('[data-alt-scen="inferiorMI"]').getAttribute("aria-pressed") === "true", v), `view=${v} holds in a link that also carries a scenario`);
+  }
   await ctx.close(); await ctx2.close(); await ctx3.close();
 }
 

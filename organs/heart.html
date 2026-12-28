@@ -414,13 +414,23 @@ return api;
 .gx-cont{ margin-top:14px; padding:12px 14px; border-radius:14px; background:color-mix(in srgb, var(--gx) 12%, var(--surface)); }
 .gx-panel .gx-fine{ margin:0 0 8px; }
 .gx-cont p{ margin:0 0 8px; font-size:14px; }
-.gx-paths{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+/* the tours: one line each in one box; a title opens what its tour is about */
+.gx-paths{ list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); overflow:hidden; }
+.gx-row{ display:flex; flex-wrap:wrap; align-items:center; padding-right:8px; }
+.gx-row + .gx-row{ border-top:1px solid var(--line); }
+.gx-tt{ flex:1; min-width:0; display:flex; align-items:center; gap:7px; min-height:40px; padding:4px 8px 4px 12px; border:0; background:none; color:var(--ink); font:600 14px/1.25 var(--sans); text-align:left; cursor:pointer; }
+.gx-tt:focus-visible{ outline:2px solid var(--gx); outline-offset:-2px; border-radius:8px; }
+.gx-tt svg{ flex:none; width:11px; height:11px; color:var(--muted); }
+.gx-tt[aria-expanded="true"] svg{ transform:rotate(180deg); }
+.gx-tt em{ margin-left:auto; font-style:normal; font-weight:500; font-size:12px; color:var(--muted); white-space:nowrap; }
+.gx-row.going .gx-tt em{ color:var(--gx); font-weight:600; }
+.gx-row .gx-b{ padding:4px 10px; font-size:12.5px; }
+.gx-panel .gx-row .gx-b.primary:not(.now){ background:none; color:var(--gx); }
+.gx-row p{ flex-basis:100%; margin:0; padding:0 4px 10px 30px; font-size:13px; line-height:1.4; color:var(--muted); }
 .gx-path{ display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
 .gx-path div{ flex:1; min-width:0; }
 .gx-path b{ display:block; font-size:15px; }
 .gx-path span{ display:block; font-size:13px; color:var(--muted); margin:2px 0 4px; }
-.gx-path em{ font-style:normal; font-size:12px; color:var(--gx); font-weight:600; }
-.gx-path.done em{ color:var(--muted); }
 .gx-qs a.gx-b.ghost{ text-decoration:underline; }
 .gx-seg{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .gx-seg button{ text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; }
@@ -9038,8 +9048,9 @@ O.start();
     const cur = going();
     const paths = DATA.paths.map(p => {
       const done = st.done[p.id], going = cur === p;
-      return `<li class="gx-path${done ? " done" : ""}"><div><b>${esc(p.title)}</b><span>${esc(p.blurb)}</span><em>${done ? "Done ✓" : going ? `Step ${st.step + 1} of ${p.steps.length}` : `About ${p.minutes} min`}</em></div>
-        <button type="button" class="gx-b${done ? "" : " primary"}" data-gx-start="${esc(p.id)}">${going ? "Continue" : done ? "Again" : "Start"}</button></li>`;
+      return `<li class="gx-row${going ? " going" : ""}"><button type="button" class="gx-tt" aria-expanded="false" aria-controls="gx-about-${esc(p.id)}" data-gx-about>${DOWN}<span>${esc(p.title)}</span><em>${going ? `Step ${st.step + 1} of ${p.steps.length}` : done ? "Done ✓" : `${p.minutes} min`}</em></button>
+        <button type="button" class="gx-b${going ? " primary now" : done ? "" : " primary"}" data-gx-start="${esc(p.id)}" aria-label="${going ? "Continue" : done ? "Again" : "Start"}: ${esc(p.title)}">${going ? "Continue" : done ? "Again" : "Start"}</button>
+        <p id="gx-about-${esc(p.id)}" hidden>${esc(p.blurb)}</p></li>`;
     }).join("");
     const view = `<p class="gx-h">How much to show</p><div class="gx-seg" role="radiogroup" aria-label="How much to show">
         <button type="button" role="radio" aria-checked="${st.view === "simple"}" data-gx-view="simple"><b>Simple</b><span>The essentials, more on request</span></button>
@@ -9100,6 +9111,7 @@ O.start();
     if (e.target.closest('a[href^="#q-"]')){ closePanel(); return; }   /* the engine opens the question */
     const t = e.target.closest("button"); if (!t) return;
     if (t.dataset.gxClose != null) closePanel();
+    else if (t.dataset.gxAbout != null){ const p = document.getElementById(t.getAttribute("aria-controls")); p.hidden = !p.hidden; t.setAttribute("aria-expanded", String(!p.hidden)); }
     else if (t.dataset.gxStart){ closePanel(); start(t.dataset.gxStart, going() && st.path === t.dataset.gxStart ? st.step : 0); }
     else if (t.dataset.gxView){ setView(t.dataset.gxView); renderPanel(); }
     else if (t.dataset.gxUnits){ U && U.set(t.dataset.gxUnits); renderPanel(); const b = $(`[data-gx-units="${U ? U.system : "si"}"]`, panel); b && b.focus(); }

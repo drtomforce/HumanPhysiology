@@ -13,7 +13,7 @@ Values are typical for a healthy adult and simplified for teaching. This is not 
 - **Heart–lung circulation**: red blood cells travel two circuits in series (heart → lungs → heart → an organ → heart), turn red in the lungs and give up oxygen in each organ. Organs are chosen in proportion to their share of the cardiac output, so in the run most blood goes to the legs.
 - **Real sleep stages**: five 90-minute cycles of N1, N2, N3 and REM, shown as a hypnogram above the timeline, with slow waves, spindles, darting eyes and limp limbs where they belong.
 - **Live vitals**: heart rate with a scrolling ECG (including respiratory sinus arrhythmia), stroke volume, breathing, blood glucose, core temperature, blood pressure, cardiac output, arterial and venous O₂, and the main hormones.
-- **Everyday questions** ("Why do marathon runners hit the wall?"): pick one in the side panel and the exploration that answers it opens at the right section, with its scenario on.
+- **Everyday questions** ("Why do marathon runners hit the wall?"): pick one in the side panel and the exploration or organ page that answers it opens at the right section, with its scenario on.
 - **Four reading levels**: Middle school, High school, College and PhD / MD, with a glossary that links terms and shows their definitions as tooltips.
 
 ### Ten body systems

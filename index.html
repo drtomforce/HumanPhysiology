@@ -1055,10 +1055,10 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .topic-list button{ width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; cursor:pointer; display:grid; grid-template-columns:auto 1fr auto; gap:2px 14px; align-items:center; padding:12px 2px; }
 .topic-list button:hover .tl-name{ text-decoration:underline; text-underline-offset:3px; }
 .ask-list{ list-style:none; margin:10px 0 22px; padding:0; border-top:1px solid var(--line); }
-.ask-list a{ display:block; padding:10px 2px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
+.ask-list a{ display:block; padding:9px 2px; line-height:1.35; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; }
 .ask-list a:hover b{ text-decoration:underline; text-underline-offset:3px; }
-.ask-list b{ display:block; font-weight:600; font-size:14.5px; line-height:1.35; }
-.ask-list span{ color:var(--muted); font-size:13px; }
+.ask-list b{ font-weight:600; font-size:14.5px; margin-right:8px; }
+.ask-list span{ color:var(--muted); font-size:13px; white-space:nowrap; }
 .tl-glyph{ grid-row:span 2; width:34px; height:34px; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; }
 .tl-glyph svg{ width:22px; height:22px; }
 .tl-name{ font-weight:600; font-size:14.5px; }
@@ -4283,8 +4283,8 @@ const EXPLORE_PAGES = {
   obesity: { href: "explore/obesity.html", label: "Obesity", blurb: "One woman from 40 to 80: fat tissue as an organ that sends out leptin and adiponectin, then insulin resistance, a fatty liver, sleep apnoea, worn knees and type 2 diabetes, and what diet, a GLP-1 drug or surgery changes",
     organs: { pancreas: "cascade", liver: "cascade", throat: "cascade", bones: "risk", heart: "risk", glands: "years", gut: "systems" } }
 };
-/* an everyday question for each exploration, in the side panel of the whole body: it opens the section that
-   answers it (to), with the ready-made case that shows it (scenario), if there is one */
+/* an everyday question for each exploration, then for each organ page, in the side panel of the whole body: it opens
+   the section that answers it (to), with the ready-made case that shows it (scenario), if there is one */
 const EVERYDAY = [
   { q: "Why do you shiver when a fever starts?", page: "homeostasis", to: "temperature", scenario: "fever" },
   { q: "Why do marathon runners hit the wall?", page: "exercise", to: "session", scenario: "wall" },
@@ -4294,7 +4294,24 @@ const EVERYDAY = [
   { q: "Why are you out of breath high in the mountains?", page: "altitude", to: "weeks", scenario: "everest-bc" },
   { q: "What does the body do when it loses a lot of blood?", page: "shock", to: "model", scenario: "bleed" },
   { q: "What does high blood pressure do if you feel fine?", page: "hypertension", to: "years", scenario: "untreated" },
-  { q: "What changes in a baby at the first breath?", page: "lifespan", to: "birth" }
+  { q: "What changes in a baby at the first breath?", page: "lifespan", to: "birth" },
+  { q: "Why can coffee in the afternoon keep you awake at night?", page: "brain", to: "sleep", scenario: "lateCoffee" },
+  { q: "Why do athletes have a slow pulse?", page: "heart", to: "physiology", scenario: "athlete" },
+  { q: "Why is it hard to breathe out in an asthma attack?", page: "lungs", to: "mechanics", scenario: "asthma" },
+  { q: "Why does milk give some people wind?", page: "gut", to: "axis", scenario: "lactose" },
+  { q: "Why can a gallstone turn you yellow?", page: "liver", to: "bile", scenario: "stone" },
+  { q: "What happens to your blood sugar after a sweet drink?", page: "pancreas", to: "glucose" },
+  { q: "Why is your urine dark when you haven't drunk enough?", page: "kidneys", to: "concentrate", scenario: "dry" },
+  { q: "Why are your legs sore for days after a run downhill?", page: "muscles", to: "energy", scenario: "downhill" },
+  { q: "Can you make vitamin D from winter sun?", page: "skin", to: "sun", scenario: "wintersun" },
+  { q: "Why do astronauts lose bone?", page: "bones", to: "remodelling", scenario: "astronaut" },
+  { q: "Why do you need reading glasses as you get older?", page: "eyes", to: "focus", scenario: "presbyopia" },
+  { q: "Why can your ears hurt when a plane comes down?", page: "ears", to: "anatomy", scenario: "plane" },
+  { q: "Why does helium make your voice squeaky?", page: "throat", to: "voice", scenario: "helium" },
+  { q: "Can you live without a spleen?", page: "spleen", to: "slits", scenario: "splenectomy" },
+  { q: "Why does a slow thyroid make you tired and cold?", page: "glands", to: "thyroid", scenario: "hashimoto" },
+  { q: "How does a cut stop bleeding?", page: "blood", to: "clotting" },
+  { q: "How does the pill stop an egg being released?", page: "reproductive", to: "cycle", scenario: "pill" }
 ];
 const ORGAN_SYSTEMS = {
   brain: ["nervous", "endocrine", "respiratory"], heart: ["circulatory", "nervous"], lungs: ["respiratory", "circulatory"],
@@ -11759,7 +11776,7 @@ const Panel = (() => {
       const t = CONTENT.topics[id], g = GLYPHS[Topics.get(id).glyph] || "";
       return `<li><button type="button" data-topic="${id}"><span class="tl-glyph"><svg viewBox="0 0 20 20" aria-hidden="true">${g}</svg></span><span class="tl-name">${esc(t.name)}</span><span class="tl-blurb">${esc(t.blurb)}</span><span class="tl-arrow" aria-hidden="true">›</span></button></li>`;
     }).join("");
-    const asks = EVERYDAY.map(a => `<li><a href="${esc(EXPLORE_PAGES[a.page].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${Math.round(s.hour * 100) / 100}${a.scenario ? `&amp;scenario=${esc(a.scenario)}` : ""}#${esc(a.to)}"><b>${esc(a.q)}</b><span>${esc(EXPLORE_PAGES[a.page].label)}</span></a></li>`).join("");
+    const asks = EVERYDAY.map(a => `<li><a href="${esc((EXPLORE_PAGES[a.page] || ORGAN_PAGES[a.page]).href)}?level=${encodeURIComponent(s.level)}&amp;hour=${Math.round(s.hour * 100) / 100}${a.scenario ? `&amp;scenario=${esc(a.scenario)}` : ""}#${esc(a.to)}"><b>${esc(a.q)}</b> <span>${esc(EXPLORE_PAGES[a.page] ? EXPLORE_PAGES[a.page].label : CONTENT.topics[a.page].name)}</span></a></li>`).join("");
     sim = null;
     root.className = "panel-inner intro enter";
     root.innerHTML = `

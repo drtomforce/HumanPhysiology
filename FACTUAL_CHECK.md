@@ -385,7 +385,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8k ✅ | Reproductive organs | 1,048 | 2026-12-27 | #70, #71, #72, #74, #184 |
 | 8l ✅ | Spleen & lymph nodes | 1,226 | 2026-12-27 | #20 |
 | 8m ✅ | Conditions carried across pages (the `carry` rows on 15 organ pages, and the engine) | 102 | 2026-12-08 | |
-| 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-28 | #157, #158 |
+| 8n ✅ | Homeostasis loops (`explore/homeostasis.html`) | 2,539 | 2026-12-28 | #158 |
 | 8o ✅ | Shock page (`explore/shock.html`) | 896 | 2026-12-23 | #161, #162, #175 |
 | 8p ✅ | Altitude page (`explore/altitude.html`) | 457 | 2026-12-27 | #135, #156 |
 | 8q ✅ | Fasting and feeding page (`explore/fasting.html`) | 585 | 2026-12-23 | #163, #164, #165 |

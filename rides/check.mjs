@@ -464,11 +464,12 @@ async function checkFull(open, spec) {
       assert(await page.evaluate(() => [".ride-time", ".ride-stops", "[data-speeds]", ".ride-extra"].every(q => document.querySelector(q).offsetHeight)), at + "the column has it all");
       await page.click(".ride-grip"); const hid = await look(); assert(!hid.text && hid.sheet === "folded" && Math.abs(hid.next[1] - now.next[1]) < 2, at + "hides"); await page.click(".ride-grip"); assert((await look()).text, at + "shows"); await page.locator(".ride-stops button").nth(1).click(); assert.equal(await page.evaluate(() => ride.stop), 1);
       // the list of stops hides and stays hidden on the next ride, without moving the settings; the current stop is always in view
-      const list = () => page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), box = r(".ride-stops"), on = r(".ride-stops [aria-current=step]"); return { shown: box.height > 0, said: document.querySelector(".ride-route").getAttribute("aria-expanded"), speeds: Math.round(r("[data-speeds]").top), seen: on.top >= box.top - 1 && on.bottom <= box.bottom + 1 }; }), before = await list();
+      const list = () => page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), box = r(".ride-stops"), on = r(".ride-stops [aria-current=step]"); return { shown: box.height > 0, said: document.querySelector(".ride-route").getAttribute("aria-expanded"), speeds: Math.round(r("[data-speeds]").top), seen: on.top >= box.top - 1 && on.bottom <= box.bottom + 1 }; }), before = await list(),
+        settled = async good => { let now = await list(); for (let i = 0; i < 40 && !good(now); i++) { await page.waitForTimeout(50); now = await list(); } return now; }; /* a busy machine takes a moment */
       for (let i = 0, n = await page.evaluate(() => trip.stops.length); i < n; i++) { await page.evaluate(i => ride.go(i), i); assert((await list()).seen, at + "stop " + (i + 1) + " is in view in the list"); }
       await page.click(".ride-route"); let after = await list(); assert(!after.shown && after.said === "false" && after.speeds === before.speeds, at + "the stops hide"); await page.reload(); await page.waitForTimeout(400); assert(!(await list()).shown, at + "the stops stay hidden");
-      await page.evaluate(() => ride.go(trip.stops.length - 1)); await page.click(".ride-route"); await page.waitForTimeout(100); after = await list(); assert(after.shown && after.seen && after.said === "true" && after.speeds === before.speeds, at + "the stops show again");
-      await page.evaluate(() => { ride.go(0); ride.intro(true); }); await page.waitForTimeout(100); await page.evaluate(() => ride.go(trip.stops.length - 3)); await page.waitForTimeout(100); assert((await list()).seen, at + "a late stop chosen from the introduction is in view"); await page.evaluate(() => ride.go(1));
+      await page.evaluate(() => ride.go(trip.stops.length - 1)); await page.click(".ride-route"); after = await settled(l => l.shown && l.seen); assert(after.shown && after.seen && after.said === "true" && after.speeds === before.speeds, at + "the stops show again");
+      await page.evaluate(() => { ride.go(0); ride.intro(true); }); await page.waitForTimeout(100); await page.evaluate(() => ride.go(trip.stops.length - 3)); assert((await settled(l => l.seen)).seen, at + "a late stop chosen from the introduction is in view"); await page.evaluate(() => ride.go(1));
     } else {
     const { box } = now, gx = box[0] + box[2] / 2, folded = await pull(gx, box[1] + 12, gx, box[1] + 80); assert(folded.sheet === "folded" && !folded.text && folded.box[3] < box[3], at + "folds"); assert(Math.abs(folded.next[1] - now.next[1]) < 2, at + "the buttons stay when it folds");
     now = await pull(gx, folded.box[1] + 12, gx, folded.box[1] - 60); assert.equal(now.sheet, "normal"); await page.tap(".ride-more"); assert.equal((await look()).sheet, "open"); await page.locator(".ride-stops button").nth(1).tap(); now = await look(); assert(now.sheet === "normal" && await page.evaluate(() => ride.stop) === 1, at + "a stop from the list");
@@ -669,6 +670,7 @@ await run("sharpness drops only when that helps", async () => {
   assert(play(d => .01 + .008 * d * d).filter(d => d === 2).length === 3, "Two more tries on a slow phone");
 });
 await run("the engine works without an organ", () => checkEngine(browser, base));
-// one after the other: the timing needs the machine to itself
-for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));
+// one after the other when timed: that needs the machine to itself. Otherwise two at a time
+const queue = RIDES.filter(r => !names.length || names.includes(r.name));
+await Promise.all(Array.from({ length: timed ? 1 : 2 }, async () => { for (let ride; ride = queue.shift();) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride)); }));
 await browser.close(); server.close(); process.exit(fails ? 1 : 0);

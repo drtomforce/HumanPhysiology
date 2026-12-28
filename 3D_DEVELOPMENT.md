@@ -250,9 +250,10 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
 ### Owner review — CO₂ from muscle to breath (`breath:co2Out`)
 
 1. Review `lab/rides/heart/co2.html`, now whole: thigh muscle, red cell, band 3, leg vein, inferior vena cava, right heart, lung, windpipe, nose. Compare it with the oxygen ride. The clock, molecule sizes and shortened distances are illustrative, and the way through the larger airways starts in a main bronchus.
-   - Fact: band 3 carries one ion at a time, a chloride ion in for each bicarbonate out.
-   - Fact: valves in the deep leg veins open when the muscles round them squeeze, and stop the blood from falling back.
-   - Fact: the vocal folds stand apart while we breathe out.
+   - Checked 2026-12-28, all three correct:
+     - Band 3 carries one ion at a time, one in for one out: a "tightly coupled 1:1 exchange", by a ping-pong mechanism ([Jennings 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8714990/)). The open pore is schematic: the real protein faces one side at a time.
+     - A squeeze of the muscles opens the valve above and shuts the one below, and the upper one shuts afterwards, "preventing reflux" ([calf pump model, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4676919/); OpenStax A&P 2e, 20.2). The ride passes an upper valve.
+     - The vocal folds stay apart in a breath out, but closer than in a breath in: at the narrowest 5.7 mm against 10.1 mm ([Brancatisano 1983](https://doi.org/10.1152/jappl.1983.54.5.1269), abstract).
 
 ### Next — rides in existing models
 

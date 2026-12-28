@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkFace(browser,base,dir,timed);
   const read=file=>readFile(new URL(file,import.meta.url),"utf8");
   const source=await read("../../organs/skin.html");
   const reference=await read("../skin/reference.js");
@@ -141,4 +142,87 @@ export async function checkSkin(browser,base,dir,timed){
     await page.close();
   }
   assert.deepEqual(errors,[]);
+}
+
+async function checkFace(browser,base,dir,timed){
+  const bytes=(await readFile(new URL("../skin/face.js",import.meta.url))).length;
+  assert(bytes<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?844:1050},
+      reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",error=>errors.push(error.stack));
+    page.setDefaultTimeout(6000);
+    await page.goto(base+"/skin/face.html");
+    await page.waitForFunction(()=>window.faceModel?.mesh.sp[0]);
+    assert(await page.locator("#faceSpin").isDisabled());
+    const count=await page.evaluate(()=>{
+      if(document.documentElement.scrollWidth>innerWidth) throw Error("face overflow");
+      for(const key of ["draw","step","focusPart"]) if(typeof faceModel[key]!=="function") throw Error(key);
+      return faceModel.mesh.faces.length;
+    });
+    console.log("face",width,count,"faces",bytes,"bytes");
+    assert(count<=5000 && count>0);
+    await page.screenshot({path:join(dir,"face-"+width+".png")});
+    await page.locator("#portrait").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>faceModel.cam.yaw),-4);
+    const turns=await page.evaluate(()=>{
+      const {node,mesh,cam,draw,focusPart}=faceModel;
+      const image=document.createElement("canvas");
+      image.width=node.width*4;image.height=node.height*4;
+      const ctx=image.getContext("2d");
+      const control=(name,n)=>{
+        const el=document.getElementById(name);
+        el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}));draw();
+      };
+      const same=(test,msg)=>{if(!test) throw Error(msg)};
+      focusPart("skin");draw();
+      const shape=mesh.hp.slice(), original=node.toDataURL();
+      const unchanged=()=>shape.every((x,i)=>x===mesh.hp[i]);
+      for(const [id,value] of [["pigment",4],["lines",4],["elevation",5],["tone",4]]){
+        const before=node.toDataURL();
+        control(id,value);
+        same(unchanged() && node.toDataURL()!==before,id);
+      }
+      control("fullness",0);same(!unchanged(),"cheek relief");
+      document.querySelector("#faceReset").click();draw();
+      same(unchanged() && node.toDataURL()===original,"face reset");
+      let previous=mesh.hp.slice();
+      for(const [j,id] of ["skin","fat","muscle","bone"].entries()){
+        focusPart(id);
+        let deeper=0;
+        for(let i=2;i<mesh.hp.length;i+=3){
+          same(mesh.hp[i]<=previous[i],"layer protrudes");
+          if(mesh.hp[i]<previous[i]) deeper++;
+          if(mesh.hp[i-2]<0) same(mesh.hp[i]===shape[i],"other side changed");
+        }
+        if(j) same(deeper>0,id);
+        previous=mesh.hp.slice();
+        for(let k=0;k<12;k++){
+          cam.yaw=-30*k;cam.pitch=[0,-20,20][k%3];draw();
+          same(mesh.sp.every(Number.isFinite),"projection");
+          if(k%3===0) ctx.drawImage(node,k/3*node.width,j*node.height);
+        }
+      }
+      return image.toDataURL();
+    });
+    await writeFile(join(dir,"face-turn-"+width+".png"),Buffer.from(turns.split(",")[1],"base64"));
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {draw,cam}=faceModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("face",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
 }

@@ -743,8 +743,8 @@ html.calm:not(.gx-vitals-open) body:not(.riding) #vitals .gx-extra:not([hidden="
 }
 html.calm:not(.gx-sys-open) body:not(.riding) #sysSwitch .sw:not(.on):not([hidden="until-found"]){ display:none; }
 /* where the browser can search hidden parts, the vitals, the systems and the More menu are hidden="until-found" instead,
-   so Ctrl+F opens them: out of the layout, with a box too small to see */
-#vitals .gx-extra[hidden="until-found"], #sysSwitch .sw[hidden="until-found"], .gx-menu[hidden="until-found"]{ position:absolute; width:1px; height:1px; min-width:0; min-height:0; margin:0; padding:0; border:0; box-shadow:none; overflow:hidden; }
+   so Ctrl+F opens them: out of the layout, with no size */
+#vitals .gx-extra[hidden="until-found"], #sysSwitch .sw[hidden="until-found"], .gx-menu[hidden="until-found"]{ position:absolute; width:0; height:0; min-width:0; min-height:0; margin:0; padding:0; border:0; box-shadow:none; overflow:hidden; }
 .gx-menu[hidden="until-found"]{ position:fixed; top:0; left:0; }
 /* phones: the scene is its own stacking group. Otherwise its clock bar, switches and dots paint after the vitals'
    ECG canvas (a layer of its own, redrawn every frame), so the browser lifts them, and the body figure with them,

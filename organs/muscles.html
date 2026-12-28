@@ -1266,6 +1266,10 @@ html.rm *{ transition:none !important; animation:none !important; }
 .legend i.sq{ width:9px; height:9px; border-radius:2px; }
 .legend i.dash{ background:none; border-top:2px dashed var(--c); height:0; }
 canvas.trace{ display:block; width:100%; }
+#jointFig{ display:block; width:100%; touch-action:none; cursor:grab; color:var(--ink); }
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 .readouts{ display:grid; grid-template-columns:repeat(auto-fit, minmax(96px,1fr)); gap:8px; margin-top:12px; }
 .ro{ background:var(--bg); border-radius:10px; padding:7px 10px; min-width:0; }
 .ro .l{ font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1460,6 +1464,37 @@ canvas.trace{ display:block; width:100%; }
           <h3>Three kinds of fibre</h3>
           <div class="tbl-wrap"><table class="tbl" id="fibreTable"></table></div>
         </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LEVERS -->
+  <section class="sec wrap" id="joints" data-section>
+    <div class="sec-head">
+      <p class="kicker" data-kicker></p>
+      <h2 data-title></h2>
+      <p class="prose" data-text="sections.joints.intro"></p>
+    </div>
+    <div class="sec-grid">
+      <div class="panel fig">
+        <div class="fig-tools" id="jointTools"><div id="jointChoice"></div></div>
+        <div class="fig-tools" id="jointCams" role="group" aria-label="Joint camera"></div>
+        <canvas id="jointFig" height="500" tabindex="0" role="img" aria-label="A muscle at work across its joint, in 3D" data-export-name="Muscle at work, 3D"></canvas>
+        <div class="part-keys" id="jointKeys" role="group" aria-label="Parts of the joint"></div>
+        <p class="cap">Drag or use the arrow keys to turn it. Press Enter to inspect the centre, or Tab to step through the parts with the arrow keys.</p>
+        <div class="legend"><span><i class="sq" style="--c:#dac49d"></i>Bone</span><span><i class="sq" style="--c:#98bdd1"></i>Tendon</span><span><i class="sq" style="--c:#f8c0a8"></i>Few motor units at work</span><span><i class="sq" style="--c:#af3137"></i>All at work</span></div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Load the joint</h3>
+          <div id="curlCtl"><div id="curlMove"></div><div id="curlPalm" style="margin-top:8px"></div><div class="sliders" id="curlSliders" style="margin-top:12px"></div></div>
+          <div id="pecCtl" hidden><div id="pecPath"></div><div id="pecMove" style="margin-top:8px"></div><div id="pecArm" style="margin-top:8px"></div><div class="sliders" id="pecSliders" style="margin-top:12px"></div></div>
+          <div class="btn-row"><button type="button" class="btn ghost" id="jPlay" aria-pressed="false">Play</button><button type="button" class="btn ghost" id="jRep" aria-pressed="true">Repeat</button></div>
+          <div class="readouts" id="jointRO"></div>
+          <div id="jMsg"></div>
+          <p class="prose small muted" style="margin-top:8px" data-text="sections.joints.note"></p>
+        </div>
+        <div class="panel insp" data-inspector></div>
       </aside>
     </div>
   </section>
@@ -1679,6 +1714,24 @@ canvas.trace{ display:block; width:100%; }
    },
    "hint": {
     "ms": "Tap or hover over a part of the nerve ending or the end plate."
+   }
+  },
+  "joints": {
+   "nav": "Levers",
+   "kicker": "Movement",
+   "title": "Muscles at work: the biceps and the chest",
+   "intro": {
+    "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscle of the chest.",
+    "hs": "How well a muscle turns a bone depends on its lever arm: the distance from the joint to its line of pull. For the biceps that is only a few centimetres. With the forearm level, a weight in the hand acts about 32 cm from the elbow, so the biceps must pull about seven times as hard as the weight. The colour of the muscle shows how many of its motor units are working.",
+    "college": "At each angle the moment of the load (force × lever arm) is balanced by the pull of the muscle × the tendon’s moment arm. That arm changes through the range, and for the biceps its peak is larger with the palm up (Murray et al. 1995), so the force needed changes with the angle although the weight does not. The force then goes to the motor-unit pool of the section above, with the size, strength and junctions you have set on this page.",
+    "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022)."
+   },
+   "note": {
+    "ms": "Training and days in bed, further down the page, change this muscle too.",
+    "college": "Strength training, bed rest and junction changes set elsewhere on this page apply here as well."
+   },
+   "hint": {
+    "ms": "Tap a bone, a tendon or a part of the muscle, or turn the model to see it from another side."
    }
   },
   "energy": {
@@ -2401,6 +2454,264 @@ canvas.trace{ display:block; width:100%; }
    "hs": "The end plate is folded into junctional folds, with receptors on the crests and sodium channels in the troughs, so the end-plate potential reliably starts an action potential.",
    "college": "Junctional folds amplify the end-plate potential by concentrating Nav1.4 channels in the troughs. In myasthenia the folds are simplified and lose receptors, lowering the safety factor (shown here as fewer folds and receptors).",
    "phd": "End-plate structure differs between species: human end plates are small and highly folded, which may raise the safety factor despite low quantal content (Jones et al. 2017)."
+  },
+  "bicepsLong": {
+   "name": "Biceps, long head",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "bicepsShort",
+    "bicepsTendon",
+    "scapula"
+   ],
+   "ms": "One of the two parts of the biceps. Its long, thin tendon runs over the top of the upper arm bone to the shoulder blade.",
+   "hs": "The long head starts on the shoulder blade just above the shoulder socket. Its tendon passes over the head of the humerus, then the belly joins the short head. Together they bend the elbow and turn the palm up.",
+   "college": "It arises from the supraglenoid tubercle, runs through the joint and leaves in the intertubercular groove. As it crosses both shoulder and elbow, its length depends on the position of both joints; the model keeps the shoulder still."
+  },
+  "bicepsShort": {
+   "name": "Biceps, short head",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "bicepsLong",
+    "bicepsTendon",
+    "scapula"
+   ],
+   "ms": "The other part of the biceps. It starts on a small hook of bone at the front of the shoulder blade.",
+   "hs": "The short head starts on the coracoid process, a hook at the front of the shoulder blade. It lies on the inner side of the long head, and both pull on the same tendon at the elbow.",
+   "college": "It arises from the coracoid process beside coracobrachialis. At the elbow its fibres tend to reach the lower part of the radial tuberosity and those of the long head the upper part (Athwal et al. 2007)."
+  },
+  "bicepsTendon": {
+   "name": "Biceps tendon at the elbow",
+   "kind": "Connective tissue",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "radius",
+    "bicepsLong",
+    "bicepsShort",
+    "tendon"
+   ],
+   "ms": "This cord ties the biceps to the radius. It pulls close to the elbow, so a small shortening of the muscle moves the hand a long way.",
+   "hs": "The tendon attaches to a bump on the radius, a few centimetres from the elbow. That short lever costs force but gains speed and range: the hand moves much further than the muscle shortens. The same tendon also turns the radius, which brings the palm up.",
+   "college": "It inserts on the radial tuberosity. With the palm down the tuberosity turns backwards and the tendon wraps round the radius, so the moment arm for bending is smaller at its peak, and that peak comes at a more bent elbow (Murray et al. 1995)."
+  },
+  "radius": {
+   "name": "Radius",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "ulna",
+    "bicepsTendon",
+    "hand"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The forearm bone on the thumb side. It swings across the other bone when you turn your palm down.",
+   "hs": "The radius carries the hand. When the palm turns down, its lower end swings round the ulna, so the two bones cross. The biceps pulls on it, which is why it can turn the palm up as well as bend the elbow."
+  },
+  "ulna": {
+   "name": "Ulna",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "radius",
+    "humerus"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The forearm bone on the little-finger side. Its hook makes the point of your elbow.",
+   "hs": "The ulna’s hooked end grips the humerus and makes the elbow a hinge. It hardly moves when the palm turns; the radius swings round it."
+  },
+  "humerus": {
+   "name": "Humerus",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "scapula",
+    "pecTendon",
+    "ulna"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The upper arm bone, from the shoulder to the elbow.",
+   "hs": "Its round head sits in the shallow socket of the shoulder blade, and its lower end makes the hinge of the elbow. The tendon of the big chest muscle attaches along its upper part."
+  },
+  "scapula": {
+   "name": "Shoulder blade",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "clavicle",
+    "humerus",
+    "bicepsLong"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The flat bone at the back of your shoulder. Both parts of the biceps start on it.",
+   "hs": "The scapula holds the socket of the shoulder joint. It is joined to the trunk mainly by muscles, so it can slide over the ribs. In this model it stays still."
+  },
+  "clavicle": {
+   "name": "Collarbone",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "scapula",
+    "sternum",
+    "pecUpper"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The bone between your breastbone and your shoulder. The upper part of the big chest muscle starts on it.",
+   "hs": "The clavicle is a strut that keeps the shoulder out to the side. The upper fibres of pectoralis major start on its inner half."
+  },
+  "hand": {
+   "name": "Hand",
+   "kind": "Body part",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "radius",
+    "weight"
+   ],
+   "ms": "Watch the thumb: it changes sides when you turn the palm down.",
+   "hs": "The hand follows the radius. Far from the elbow, it moves fast and far when the biceps shortens a little."
+  },
+  "weight": {
+   "name": "Weight",
+   "kind": "Load",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "bicepsTendon",
+    "hand"
+   ],
+   "ms": "The weight pulls straight down. It is hardest to hold when your forearm is level, because it is then furthest out from the elbow.",
+   "hs": "What the elbow feels is the weight times its sideways distance from the joint. With the arm hanging straight that distance is almost nothing; with the forearm level it is longest.",
+   "college": "Weight × horizontal distance from the hinge: 3 kg at 32 cm is about 9.4 N·m, which the biceps balances at a moment arm of about 4.5 cm with roughly 210 N."
+  },
+  "pecUpper": {
+   "name": "Pectoralis major, upper part",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "pecLower",
+    "clavicle",
+    "pecTendon"
+   ],
+   "ms": "The upper part of the big chest muscle. It starts on the collarbone and helps to swing the arm up in front of you.",
+   "hs": "The clavicular part starts on the inner half of the collarbone. It pulls the arm forwards and up, and across the chest.",
+   "college": "In cadavers the clavicular fibres are among the most effective flexors of the shoulder (Ackland et al. 2008). An inclined bench press works them more than the sternocostal part (Albarello et al. 2022)."
+  },
+  "pecLower": {
+   "name": "Pectoralis major, lower part",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "pecUpper",
+    "sternum",
+    "ribs",
+    "pecTendon"
+   ],
+   "ms": "The larger, lower part of the chest muscle. It starts on the breastbone and ribs and pulls the arm in towards the body.",
+   "hs": "The sternocostal part starts on the breastbone and the cartilages of the ribs. It pulls the arm in towards the body and across the chest.",
+   "college": "Its sternal and lower costal fibres are among the most effective adductors of the shoulder (Ackland et al. 2008). It is the more active part in a flat bench press (Albarello et al. 2022)."
+  },
+  "pecTendon": {
+   "name": "Pectoralis tendon",
+   "kind": "Connective tissue",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "pecUpper",
+    "pecLower",
+    "humerus",
+    "tendon"
+   ],
+   "ms": "The whole fan narrows to this flat tendon, which holds on to the upper arm bone.",
+   "hs": "Both parts of the muscle end in one broad, flat tendon along the front of the humerus, below the shoulder. Its distance from the joint gives the muscle its lever.",
+   "college": "It inserts on the lateral lip of the intertubercular groove. The model’s moment arm is the shortest distance from the centre of the shoulder to one line of pull; in the body each group of fibres has its own."
+  },
+  "sternum": {
+   "name": "Breastbone",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "ribs",
+    "clavicle",
+    "pecLower"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The flat bone in the middle of your chest. Much of the chest muscle starts on it.",
+   "hs": "The sternum joins the collarbones and most of the ribs at the front. The lower part of pectoralis major starts along it."
+  },
+  "ribs": {
+   "name": "Ribs",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal",
+    "respiratory"
+   ],
+   "related": [
+    "sternum",
+    "pecLower"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The bones that make a cage round your lungs and heart. The chest muscle lies on top of them.",
+   "hs": "The chest muscle passes in front of the ribs, and some of its fibres start on their cartilages. The model shows one side and leaves out the cartilage and the spine."
+  },
+  "resistance": {
+   "name": "Resistance",
+   "kind": "Load",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "humerus",
+    "pecTendon"
+   ],
+   "ms": "This band marks where the load pushes on the arm, near the elbow.",
+   "hs": "The load acts across the arm near the elbow, about 28 cm from the shoulder, much further out than the tendon. So the muscle has to pull several times harder than the load."
   }
  },
  "cycle": [
@@ -2984,6 +3295,18 @@ canvas.trace{ display:block; width:100%; }
    "muStr": {
     "ms": "Strength training makes each unit stronger and lets the brain drive them harder.",
     "college": "Early strength gains are mostly neural (more complete recruitment, higher rates); hypertrophy follows over weeks. Maximum {str}%."
+   },
+   "joBed": {
+    "ms": "After {bed} days in bed the muscle is smaller and weaker, so the same weight needs more of its motor units.",
+    "college": "Bed rest: maximum pull {str}% of normal, so the same moment takes a larger share of the pool."
+   },
+   "joStr": {
+    "ms": "Training has made the muscle bigger and stronger, so the same weight needs fewer of its motor units.",
+    "college": "Resistance training: maximum pull {str}% of normal, so the same moment takes a smaller share of the pool."
+   },
+   "joNmj": {
+    "ms": "Many nerve signals don’t get through, so more motor units have to join in for the same weight, and a heavy one can’t be held.",
+    "college": "Failing junctions leave {fresh}% of the pool’s force at best, so the same moment needs more units or can’t be met."
    },
    "enNmj": {
     "ms": "Myasthenia makes muscles tire because the nerve signal fails, not because they run out of fuel.",
@@ -6833,6 +7156,852 @@ function drawDoms(){
 }
 function drawCharts(){ Object.values(charts).forEach(c => c.dirty = true); }
 
+/* ===== 3D RENDERER JS · BEGIN (the first part of the 3D FIGURE JS block in eyes, ears, gut, pancreas and spleen; tests/muscle-joints-check.mjs compares it) ===== */
+// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth;
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+/* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
+   under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.
+   It measures from the page position, since the units of movementX differ between browsers. */
+function turnable(node, { turn, start = () => {}, tap = () => {}, hover = () => {}, speed = .45 }){
+  let at = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", e => {
+    if (at || !e.isPrimary || e.button > 0) return;
+    at = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    try { node.setPointerCapture(e.pointerId); } catch(_){}
+    start(e);
+  });
+  node.addEventListener("pointermove", e => {
+    if (!at){ hover(e); return; }
+    if (e.pointerId !== at.id) return;
+    const dx = e.clientX - at.x, dy = e.clientY - at.y;
+    if (!at.moved && Math.hypot(dx, dy) < 5) return;
+    at.moved = true; at.x = e.clientX; at.y = e.clientY;
+    turn(dx * speed, dy * speed);
+  });
+  node.addEventListener("pointerup", e => { if (!at || e.pointerId !== at.id) return; const tapped = !at.moved; at = null; if (tapped) tap(e); });
+  for (const type of ["pointercancel", "lostpointercapture"]) node.addEventListener(type, e => { if (at && e.pointerId === at.id) at = null; });
+}
+return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+// Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
+function anatomyCanvas(node,cam,center){
+  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=matchMedia("(max-width:700px)").matches;
+  const highlight=R3D.rgb("#ebad35");
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
+  const id=(m,i)=>m.ids?m.ids[i]:m.part;
+  const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
+  function paint(detail,prepare,drawLine){
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
+      width=w; height=h;
+      yaw=cam.yaw; pitch=cam.pitch;
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
+      scale=scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      const items=scene.faces(material,null,selected,null,target);
+      if(prepare) prepare(items);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    return scale;
+  }
+  function pick(x,y){
+    const it=scene.topFace(x,y,true);
+    return it?id(it.m,it.m.faces.indexOf(it.f)):"";
+  }
+  function tube(part,points,r,color,per=2,rf){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
+    m.rings.forEach(({c,s,e},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+    });
+    m.sign.fill(1);
+    return m;
+  }
+  function oval(part,c,r,color,lat=10,lon=18){
+    const m=scene.sphere(part,c,r,low?Math.ceil(lat*.65):lat,low?Math.ceil(lon*.65):lon);
+    m.col=R3D.rgb(color);
+    m.sign.fill(1);
+    m.dirs.forEach((v,i)=>{for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+v[j]});
+    return m;
+  }
+  function focusPart(id){selected=id;stale=true}
+  function invalidate(){stale=true}
+  const faces=()=>scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+  return {node,cam,ctx,scene,low,paint,pick,tube,oval,focusPart,invalidate,faces};
+}
+// Labels at the edges, joined to an exposed patch of each structure. They keep their places until the view changes.
+function modelLabels(model,names){
+  const {node,cam,draw,pick,focusPart}=model;
+  const ctx=node.getContext("2d"), style=getComputedStyle(node);
+  // Names come in order of importance: the last ones go first when an edge is full.
+  const labels=model.labels=Object.entries(names).map(([id,text],rank)=>({id,text,rank}));
+  const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
+  let yaw,pitch,width,height,first,active="",stale=true;
+  model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
+  model.focusPart=id=>{active=id;stale=true;focusPart(id)};
+  model.pick=(x,y)=>{
+    if(cam.labels) for(const l of labels)
+      if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<11) return l.id;
+    return pick(x,y);
+  };
+  function layout(w,h){
+    sides[0].length=sides[1].length=0;
+    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
+    for(const m of model.meshes){
+      if(m.hidden) continue;
+      const s=m.sp;
+      for(let i=0;i<m.faces.length;i++){
+        const it=m.drawItems[i];
+        if(!it.visible) continue;
+        const l=byId.get(m.ids?m.ids[i]:m.part);
+        if(!l) continue;
+        const a=it.f[0]*2,b=it.f[2]*2;
+        const x=(s[a]+s[b])/2,y=(s[a+1]+s[b+1])/2;
+        if(x<4||x>w-4||y<5||y>h-5) continue;
+        l.x+=x;l.y+=y;l.count++;
+      }
+    }
+    // A space or a clear structure has no mesh: the model gives its place instead, or null when it is hidden.
+    const places=model.places?.()||{};
+    for(const l of labels){
+      const free=l.id in places;
+      if(free ? !places[l.id] : !l.count) continue;
+      if(free) [l.x,l.y]=places[l.id];
+      else{ l.x/=l.count;l.y/=l.count; }
+      if(!free && pick(l.x,l.y)!==l.id){
+        // A projected centre can lie outside a curved or partly hidden mesh.
+        // Look along the same mesh for another exposed patch.
+        let found=false,left=60;
+        outer: for(const m of model.meshes){
+          if(m.hidden || (!m.ids && m.part!==l.id)) continue;
+          let tries=0;
+          for(let i=m.faces.length-1;i>=0 && tries<8 && left>0;i-=Math.max(1,Math.floor(m.faces.length/17))){
+            if(!m.drawItems[i].visible || (m.ids && m.ids[i]!==l.id)) continue;
+            const a=m.faces[i][0]*2,b=m.faces[i][2]*2;
+            const x=(m.sp[a]+m.sp[b])/2,y=(m.sp[a+1]+m.sp[b+1])/2;
+            if(x<4||x>w-4||y<5||y>h-5) continue;
+            tries++; left--;
+            if(pick(x,y)===l.id){l.x=x;l.y=y;found=true;break outer}
+          }
+        }
+        if(!found) continue;
+      }
+      l.span=ctx.measureText(l.text).width+10;
+      sides[Number(l.x>w/2)].push(l);
+    }
+    const most=Math.min(w<420?5:12,Math.floor((h-20)/25));
+    for(let side=0;side<2;side++){
+      const list=sides[side];
+      while(list.length>most){
+        let last=-1;
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.splice(last,1);
+      }
+      list.sort((a,b)=>a.y-b.y);
+      let prev=-10;
+      for(let i=0;i<list.length;i++){
+        const l=list[i], span=l.span;
+        l.left=side?w-span:0;
+        l.right=l.left+span;
+        l.cy=Math.min(h-12-(list.length-i-1)*25,Math.max(prev+25,l.y));
+        if(l.x>l.left-15 && l.x<l.right+15)
+          l.cy=l.y<h/2?Math.max(prev+25,l.cy-52):Math.min(h-12-(list.length-i-1)*25,l.cy+52);
+        prev=l.cy;
+        l.shown=true;
+      }
+    }
+  }
+  model.draw=()=>{
+    draw();
+    if(!cam.labels) return;
+    const w=node.clientWidth,h=node.clientHeight;
+    ctx.save();
+    ctx.font=(w<420?"10.5":"12")+"px system-ui";
+    ctx.textBaseline="middle";
+    ctx.textAlign="left";
+    if(stale||width!==node.width||height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch||first!==model.meshes[0]){
+      width=node.width;height=node.height;yaw=cam.yaw;pitch=cam.pitch;first=model.meshes[0];stale=false;
+      layout(w,h-(model.foot||0));   // foot: room the model keeps for its own key
+    }
+    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
+    /* no box behind a name: its line stops at the text, and a thin outline keeps it readable over the model */
+    ctx.lineJoin="round";
+    for(const l of labels){
+      if(!l.shown) continue;
+      ctx.strokeStyle=l.id===active?ink:muted;
+      ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(l.x,l.y);
+      const under=l.x>l.left && l.x<l.right;
+      ctx.lineTo(under?l.x:l.x<l.left?l.left:l.right,under?l.cy+Math.sign(l.y-l.cy)*9:l.cy);
+      ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
+    }
+    for(const l of labels){
+      if(!l.shown) continue;
+      const on=(alias[l.id]||l.id)===active;
+      if(on){ ctx.fillStyle=ink; ctx.fillRect(l.left,l.cy-10,l.right-l.left,20); }
+      else { ctx.strokeStyle=paper; ctx.lineWidth=3; ctx.strokeText(l.text,l.left+5,l.cy); }
+      ctx.fillStyle=on?paper:ink;
+      ctx.fillText(l.text,l.left+5,l.cy);
+    }
+    ctx.restore();
+  };
+}
+
+/* ===== 3D RENDERER JS · END ===== */
+/* =========================================================================
+   LEVERS: a muscle at work across its joint, in 3D
+   One canvas shows one muscle at a time. A muscle is {node, cam, center, draw, pose, table …} and its state is in V.joint.
+   Lengths are in centimetres. A pose moves fixed meshes; nothing is rebuilt as the joint turns.
+   To add a muscle: a createX(node), an entry in MUSCLES, its parts in the page's text and a group of controls.
+   ========================================================================= */
+/* illustrative: the pull (N) that needs all of an untrained muscle, how far out the load acts (cm), the drive for lifting
+   and lowering against holding, and the upper part's share of the chest muscle's work */
+const JOINT = { bicepsMax: 600, pecMax: 900, handArm: 32, bandArm: 28, lift: 1.15, lower: .75, upperLow: .68, upperRaised: .32 };
+const JOINT0 = () => ({ muscle: "biceps", run: !O.reducedMotion, repeat: true, colours: true,
+  biceps: { move: "lift", at: 90, load: 3, palm: "up" }, pectoral: { move: "out", at: 35, load: 40, path: "across", arm: "low" } });
+V.joint = JOINT0();
+const jNow = () => V.joint[V.joint.muscle];
+/* share of the units at work when the muscle needs this share of the pull an untrained one can give */
+const jForceMax = c => Math.max(1e-6, c.strength * c.fresh);
+function unitsAt(eff){ const E = driveFor(eff); let n = 0; for (const u of UNITS) if (rateOf(u, E) > 0) n++; return n / NU; }
+
+/* shapes swept between two moving points, plates and struts, and the drawing */
+function jointStage(node, cam, center){
+  const base = anatomyCanvas(node, cam, center), { scene, ctx, low } = base, { meshes } = scene, { v3 } = R3D;
+  const { sin, cos, PI, min, max, abs, hypot } = Math, gold = R3D.rgb("#ebad35");
+  let selected = "";
+  /* rows × n points, closed round n */
+  function loft(part, rows, n, place, color, extra){
+    const faces = [];
+    for (let i = 0; i < rows - 1; i++) for (let j = 0; j < n; j++){ const k = (j + 1) % n; faces.push([i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j]); }
+    const m = scene.mesh("tube", part, rows * n, faces, extra);
+    if (typeof color === "function") m.palette = faces.map((_, f) => color(Math.floor(f / n), f % n)); else m.col = color;
+    for (let i = 0; i < rows; i++) for (let j = 0; j < n; j++) m.hp.set(place(i, j), 3 * (i * n + j));
+    m.rest = m.hp.slice(); m.sign.fill(1);
+    return m;
+  }
+  /* the enclosed volume tells which way a closed skin faces */
+  function face(m){
+    const v = i => [m.hp[i * 3], m.hp[i * 3 + 1], m.hp[i * 3 + 2]];
+    let volume = 0;
+    for (const f of m.faces){ const [a, b, c, d] = f.map(v); volume += v3.dot(a, v3.cross(b, c)) + v3.dot(a, v3.cross(c, d)); }
+    m.sign.fill(volume < 0 ? -1 : 1);
+    return m;
+  }
+  function pipe(part, pts, r, color, n){
+    const rows = pts.length + 2;
+    let p, u, w;
+    return face(loft(part, rows, n, (i, j) => {
+      if (!j){
+        const q = clamp(i - 1, 0, pts.length - 1), t = v3.norm(v3.sub(pts[min(pts.length - 1, q + 1)], pts[max(0, q - 1)]));
+        p = pts[q]; u = v3.norm(v3.cross(t, abs(t[2]) > .9 ? [0, 1, 0] : [0, 0, 1])); w = v3.cross(t, u);
+      }
+      const k = i === 0 || i === rows - 1 ? 0 : r, c = k * cos(j * 2 * PI / n), d = k * sin(j * 2 * PI / n);
+      return [p[0] + u[0] * c + w[0] * d, p[1] + u[1] * c + w[1] * d, p[2] + u[2] * c + w[2] * d];
+    }, color));
+  }
+  const curve = (pts, n) => Array.from({ length: n }, (_, i) => {
+    const u = i / (n - 1) * (pts.length - 1), k = min(pts.length - 2, Math.floor(u));
+    return R3D.catmull(pts[max(0, k - 1)], pts[k], pts[k + 1], pts[min(pts.length - 1, k + 2)], u - k);
+  });
+  /* curved struts for the ribs and the shoulder girdle */
+  const arch = (part, pts, r, color) => pipe(part, curve(pts, pts.length * 2), r, color, low ? 5 : 7);
+  /* horizontal oval sections [x, y, z, rx, rz], from the lower tip to the upper rim */
+  const plate = (part, rows, color) => face(loft(part, rows.length, low ? 8 : 12, (i, j) => { const [x, y, z, rx, rz] = rows[i], a = 2 * PI * j / (low ? 8 : 12); return [x + rx * cos(a), y, z + rz * sin(a)]; }, color));
+  /* a turned profile [place along, radius] that is laid from a to b. Part "" is a limb's outline: drawn as two lines, without faces */
+  const contours = [];
+  function segment(part, profile, color, flat = 1, sides = 14){
+    const n = low ? min(8, sides - 2) : sides;
+    const m = loft(part, profile.length, n, (i, j) => { const [t, r] = profile[i], a = j * 2 * PI / n; return [t, r * cos(a), r * sin(a) * flat]; }, color);
+    if (!part){ m.faces.length = 0; contours.push(m); }
+    return function place(a, b, width = 1){
+      const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], l = hypot(x, y, z), h = hypot(x, y);
+      const ux = h ? -y / h : 1, uy = h ? x / h : 0, vx = -uy * z / l, vy = ux * z / l, vz = h / l, { rest, hp } = m;
+      for (let i = 0; i < hp.length; i += 3){
+        const t = rest[i], p = width * rest[i + 1], q = width * rest[i + 2];
+        hp[i] = a[0] + x * t + ux * p + vx * q; hp[i + 1] = a[1] + y * t + uy * p + vy * q; hp[i + 2] = a[2] + z * t + vz * q;
+      }
+      return l;
+    };
+  }
+  function outline(){
+    const n = low ? 8 : 14;
+    ctx.save(); ctx.strokeStyle = C("--skin-line"); ctx.globalAlpha = .6; ctx.lineWidth = 1.5;
+    for (const { sp } of contours){
+      const end = sp.length - 2 * n, dx = sp[end] - sp[0], dy = sp[end + 1] - sp[1];
+      ctx.beginPath();
+      for (const side of [-1, 1]) for (let i = 0; i < sp.length; i += 2 * n){
+        let best = -Infinity, k = i;
+        for (let j = i; j < i + 2 * n; j += 2){ const d = side * (dy * sp[j] - dx * sp[j + 1]); if (d > best){ best = d; k = j; } }
+        if (i) ctx.lineTo(sp[k], sp[k + 1]); else ctx.moveTo(sp[k], sp[k + 1]);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  /* a gradient costs more than the small face it fills: a face shaded over less than this many pixels gets the colour halfway */
+  const SMALL = 15, plain = [];
+  let next = 0;
+  function whole(c){   /* "rgb(r,g,b)" as one number */
+    let all = 0, part = 0;
+    for (let i = 4; i < c.length; i++){ const d = c.charCodeAt(i) - 48; if (d >= 0) part = part * 10 + d; else { all = all * 256 + part; part = 0; } }
+    return all;
+  }
+  const shader = { createLinearGradient(x0, y0, x1, y1){
+    if (hypot(x1 - x0, y1 - y0) > SMALL) return ctx.createLinearGradient(x0, y0, x1, y1);
+    const p = plain[next] || (plain[next] = { flat: "", addColorStop(at, c){
+      if (!at){ this.flat = c; return; }
+      this.flat = "#" + (0x1000000 + ((whole(this.flat) & 0xfefefe) >> 1) + ((whole(c) & 0xfefefe) >> 1)).toString(16).slice(1);
+    } });
+    next++;
+    return p;
+  } };
+  const material = (m, i) => selected && selected === m.part ? gold : m.palette ? m.palette[i] : m.col;
+  /* leave room for the labels without shrinking a level limb into the square inside the canvas */
+  function fit(w, h){
+    const yaw = cam.yaw * PI / 180, pitch = cam.pitch * PI / 180, cy = cos(yaw), sy = sin(yaw), cp = cos(pitch), sp = sin(pitch);
+    let across = 0, above = 0;
+    for (const { hp } of meshes) for (let i = 0; i < hp.length; i += 3){
+      const x = hp[i] - center.c[0], y = hp[i + 1] - center.c[1], z = hp[i + 2] - center.c[2];
+      across = max(across, abs(cy * x + sy * z)); above = max(above, abs(cp * y - sp * (cy * z - sy * x)));
+    }
+    center.r = max(center.least * .72, min(w, h) * max(1.23 * across / w, 1.08 * above / h));
+  }
+  function draw(){
+    const px = ctx.getTransform().a, w = node.width / px, h = node.height / px;
+    fit(w, h);
+    ctx.clearRect(0, 0, w, h);
+    scene.begin(w, h, center);
+    for (const m of meshes) scene.xform(m.hp, m.cp, m.sp, m.n, false);
+    next = 0;
+    const items = scene.faces(material, null, selected, null, shader);
+    for (const it of items) if (it.col.flat) it.col = it.col.flat;
+    scene.paint(ctx, items, null, null, selected);
+    outline(); follow();
+  }
+  /* a label holds on to the point of its mesh nearest to where it was put */
+  function follow(){
+    for (const l of model.labels || []){
+      if (!l.shown) continue;
+      if (!l.m || l.x !== l.fx || l.y !== l.fy){
+        let best = 1e9;
+        for (const m of meshes) if (m.part === l.id) for (let i = 0; i < m.n; i++){ const d = hypot(m.sp[2 * i] - l.x, m.sp[2 * i + 1] - l.y); if (d < best){ best = d; l.m = m; l.v = i; } }
+        l.dx = l.x - l.m.sp[2 * l.v]; l.dy = l.y - l.m.sp[2 * l.v + 1];
+      }
+      l.fx = l.x = l.m.sp[2 * l.v] + l.dx; l.fy = l.y = l.m.sp[2 * l.v + 1] + l.dy;
+    }
+  }
+  const model = { node, cam, center, meshes, draw, pick: base.pick, faces: base.faces, focusPart(id){ selected = id; base.focusPart(id); } };
+  return { model, loft, segment, plate, arch, low };
+}
+const BONE_RGB = [218, 196, 157], CORD_RGB = [152, 189, 209];
+/* pale to deep red with the share of units at work */
+function tint(m, share){ const t = V.joint.colours ? share : 0; m[0] = 248 - 73 * t; m[1] = 192 - 143 * t; m[2] = 168 - 113 * t; }
+/* points that a pose hands out again and again */
+function pointPool(n){ const pts = Array.from({ length: n }, () => [0, 0, 0]); let i = 0; return { start(){ i = 0; }, at(x, y, z){ const p = pts[i++]; p[0] = x; p[1] = y; p[2] = z; return p; } }; }
+const SHAFT = [[0, 0], [0, 1], [1, 1], [1, 0]], ROUNDED = [[0, 0], [.08, .85], [.25, 1], [.75, 1], [.92, .85], [1, 0]];
+
+/* ---------- the biceps: a right arm. x forwards, y up, z outwards, and the elbow at 0 ---------- */
+function createBiceps(node){
+  const cam = { yaw: 34, pitch: -27 }, center = { c: [0, 0, 0], least: 30, r: 30 }, { sin, cos, hypot, sqrt, PI } = Math;
+  const { model, segment, plate, arch } = jointStage(node, cam, center), bone = BONE_RGB, cord = CORD_RGB, skin = [217, 155, 118], steel = [66, 142, 145], red = [0, 0, 0];
+  plate("scapula", [[-9, 17, -6, 0, 0], [-8.8, 19, -6, 1.3, .55], [-7, 25, -5, 3.8, .72], [-5.7, 30, -4, 5.4, 1], [-6, 32, -4, 4.2, .7], [-8, 33, -5, 0, 0]], bone);
+  arch("scapula", [[-10, 29, -4], [-5, 30, -2], [-2, 32, 0], [0, 33, 1.5], [1, 33, 1]], .78, bone);
+  arch("scapula", [[-2, 29, -4], [-1, 31, -2], [1.8, 31, -1.7], [2.5, 30, -1.7]], .68, bone);
+  arch("clavicle", [[.6, 33, 1], [1.2, 33, -2], [3, 32, -7], [2, 31.5, -12]], .77, bone);
+  segment("humerus", [[0, 0], [.03, 1.85], [.08, 2.25], [.14, 1.6], [.26, 1.25], [.58, 1.1], [.81, 1.2], [.93, 1.65], [.97, 1.9], [1, 0]], bone, 1.15)([-.5, 32.1, -.5], [-.65, -.8, 0]);
+  segment("humerus", ROUNDED, bone)([-.6, .1, -2.5], [-.6, .1, 2.55], 1.26);
+  const ulna = segment("ulna", [[0, 0], [.05, 1.28], [.1, 1.32], [.25, .93], [.75, .65], [.94, .63], [.98, .83], [1, 0]], bone), hook = segment("ulna", ROUNDED, bone);
+  segment("", [[0, 0], [.04, 3.8], [.13, 5], [.45, 5.6], [.7, 5.2], [.93, 3.7], [1, 0]], bone)([1, 35, 0], [0, 0, 0]);
+  const sleeve = segment("", [[0, 0], [.08, 3.8], [.27, 4.4], [.7, 3], [.97, 2.4], [1, 0]], bone);
+  const radius = segment("radius", [[0, 0], [.04, 1.4], [.1, 1], [.18, 1.25], [.3, .85], [.73, .8], [.95, 1.65], [1, 0]], bone);
+  const tendon = segment("bicepsTendon", SHAFT, cord, .7);
+  const heads = [-1, 1].map(side => {
+    const id = side < 0 ? "bicepsShort" : "bicepsLong", start = [2.6 + side * .55, side < 0 ? 27 : 25, side * 1.75];
+    if (side < 0) segment(id, SHAFT, cord)([2.5, 30, -1.7], start, .39);
+    else arch(id, [[-1, 31.4, -2.1], [-.35, 32.5, .1], [1.8, 30.5, 1.2], start], .39, cord);
+    return { start, belly: segment(id, [[0, .25], [.12, .66], [.3, .93], [.5, 1], [.65, .96], [.8, .78], [.94, .46], [1, .18]], red, .72) };
+  });
+  const hand = segment("hand", ROUNDED, skin, .84), thumb = segment("hand", ROUNDED, skin), handle = segment("weight", SHAFT, steel), plates = [segment("weight", ROUNDED, steel), segment("weight", ROUNDED, steel)];
+  const pool = pointPool(28), s = model.state = {};
+  let shownLoad = -1;
+  model.pose = (q, cap) => {
+    const a = q.at * PI / 180, sn = sin(a), cs = cos(a), up = q.palm === "up" ? 1 : -1;
+    /* d along the forearm, p across it towards the palm, z across the grip */
+    pool.start();
+    const at = (d, p = 0, z = 0) => pool.at(d * sn + p * cs, -d * cs + p * sn, z);
+    const insert = at(4.5, up === 1 ? .65 : -.32, up === 1 ? 1 : .5), join = pool.at(3.2, 7 + 3.1 * (1 - cs), 0);
+    /* the ulna stays on the hinge; palm down, the radius passes in front of it to the other side of the wrist */
+    ulna(at(-.6, -1.55, -1.25), at(27, up === 1 ? 0 : -1.35, -1.15));
+    hook(at(-1.85, -1.7, -1.25), at(1.7, -1.35, -1.25), .94);
+    radius(at(0, 0, 1), at(27, up === 1 ? 0 : 1.5, up === 1 ? 1.45 : -2.7));
+    sleeve(at(-2), at(29)); hand(at(26), at(35), 3.1); thumb(at(28, 1.5 * up, 2 * up), at(32, 3 * up, 1.6 * up), 1.25);
+    handle(at(32, 0, -6), at(32, 0, 6), .85);
+    plates[0](at(32, 0, -7), at(32, 0, -4), 2 + q.load * .48); plates[1](at(32, 0, 4), at(32, 0, 7), 2 + q.load * .48);
+    if (!q.load) for (const m of model.meshes) if (m.part === "weight") m.hp.fill(0);
+    if (shownLoad !== !!q.load){ shownLoad = !!q.load; model.invalidateLabels?.(); }
+    const length = tendon(join, insert, .7);
+    s.arm = Math.abs(insert[0] * join[1] - insert[1] * join[0]) / length;   /* from the hinge to the line of pull */
+    s.reach = JOINT.handArm * sn;
+    s.force = q.load * 9.81 * s.reach / s.arm;
+    s.effort = s.force * (q.move === "lift" ? JOINT.lift : q.move === "lower" ? JOINT.lower : 1) / JOINT.bicepsMax;
+    s.max = jForceMax(cap); s.share = unitsAt(s.effort / s.max); s.healthy = unitsAt(s.effort);
+    tint(red, s.share);
+    for (const { start, belly } of heads){ const l = hypot(start[0] - join[0], start[1] - join[1], start[2]); belly(start, join, 2.05 * sqrt(cap.mass * (start[1] - 7) / l)); }
+    center.c[0] = 14 * sn - 3; center.c[1] = 16 - 18 * Math.max(0, cs);
+    center.least = Math.max(26 + 14 * Math.max(0, cs), 28 * sn + 5);
+    return s;
+  };
+  return model;
+}
+
+/* ---------- pectoralis major: the left side of the chest. x to the body's left, y up, z forwards ---------- */
+function createPectoral(node){
+  const cam = { yaw: -21, pitch: 14 }, center = { c: [11, 0, 8], least: 28, r: 28 }, { sin, cos, hypot, sqrt, PI } = Math;
+  const { model, segment, plate, arch, loft, low } = jointStage(node, cam, center), bone = BONE_RGB, cord = [153, 201, 224];
+  arch("clavicle", [[0, 12, 3], [5, 12.25, 2.4], [10, 12, 1.3], [15, 12, -.9], [18.6, 12.7, -.85]], .88, bone);
+  plate("scapula", [[9, -5, -9, 0, 0], [9, -4, -9, 1.3, .55], [10, 1, -9, 3.8, .72], [11, 7, -8, 5.3, .88], [11.3, 10, -7, 4.2, .95], [9, 11, -7, 0, 0]], bone);
+  arch("scapula", [[6, 7, -8], [13, 8, -8], [16, 10, -6], [18, 12, -3], [19, 12.7, -.5]], .86, bone);
+  arch("scapula", [[14, 7, -7], [16, 8, -4], [17, 10, -1]], 1.35, bone);
+  segment("sternum", [[0, 0], [.07, 1.7], [.4, 1.4], [.9, 1], [1, 0]], bone, .75)([0, 13, 3], [0, -9, 3]);
+  for (let i = 0; i < 6; i++){
+    const y = 9 - i * 3.1, span = 13.3 + 2.2 * sin(PI * i / 6);
+    arch("ribs", [[0, y, 3], [6, y + .35, 2.1], [12, y + .8, .55], [span, y + 1.6, -2.8], [span - 3, y + 2.5, -5.7], [5, y + 3, -6.8], [0, y + 3, -7]], .64, bone);
+  }
+  segment("", [[0, 0], [.08, 10], [.32, 12], [.8, 11], [1, 0]], bone, .65)([6, 15, 0], [6, -13, 0]);
+  const arm = segment("humerus", [[0, 0], [.07, 2.1], [.14, 1.85], [.26, 1.35], [.77, 1.2], [.95, 2], [1, 0]], bone);
+  const sleeve = segment("", [[0, 0], [.1, 4], [.42, 4.7], [.93, 3.2], [1, 0]], bone), band = segment("resistance", SHAFT, [65, 137, 133]);
+  /* a thin, flat sheet: its broad end follows the fan and its insertion runs down the moving humerus */
+  const strips = low ? 6 : 10, dark = [113, 167, 199], sheet = loft("pecTendon", 5, 2 * strips, () => [0, 0, 0], (_, j) => j % 2 ? cord : dark, {});
+  function setTendon(join, insert, dx, dy, dz, azimuth){
+    const n = 2 * strips, v = sheet.hp;
+    for (let i = 0; i < 5; i++) for (let t = i / 4, j = 0; j < n; j++){
+      const side = j < strips ? 1 : -1, across = (side > 0 ? j : n - 1 - j) / (strips - 1) * 2 - 1, k = 3 * (i * n + j), span = across * (1.56 - .34 * t), depth = .16 * side;
+      v[k] = lerp(join[0], insert[0], t) - span * t * dx + depth * cos(azimuth);
+      v[k + 1] = lerp(join[1], insert[1], t) + span * (1 - t - t * dy);
+      v[k + 2] = lerp(join[2], insert[2], t) - span * t * dz + depth * sin(azimuth);
+    }
+  }
+  const red = { pecUpper: [0, 0, 0], pecLower: [0, 0, 0] }, bundles = [];
+  function bundle(part, root, offset){
+    const start = [root[0], root[1], root[2] + 2];
+    segment(part, SHAFT, cord, 1, 6)(root, start, .47);
+    bundles.push({ start, offset, place: segment(part, [[0, .44], [.12, .87], [.31, 1.15], [.56, 1.1], [.8, .72], [1, .35]], red[part], .68, 8) });
+  }
+  for (let i = 0; i < 5; i++) bundle("pecUpper", [1.5 + 1.6 * i, 12, 3 - (1.5 + 1.6 * i) * 3 / 19], .45 + i * .19);
+  for (let i = 0; i < 10; i++) bundle("pecLower", [i % 2 ? .55 : 1, 10 - i * 1.86, 3], .38 - i * .18);
+  const pool = pointPool(24), s = model.state = {};
+  model.pose = (q, cap) => {
+    const raised = q.arm === "raised", push = q.path === "push", rad = PI / 180;
+    const elevation = (raised ? 78 : push ? 12 + q.at : 26) * rad, azimuth = (push ? (raised ? 25 + q.at : 90) : 50 + q.at) * rad;
+    const dx = sin(elevation) * cos(azimuth), dy = -cos(elevation), dz = sin(elevation) * sin(azimuth);
+    pool.start();
+    /* d down the arm from the shoulder at (19, 10, 0), n across it towards the chest */
+    const at = (d, n = 0, front = 0, height = 0) => pool.at(19 + d * dx - n * sin(azimuth), 10 + d * dy + height, d * dz + n * cos(azimuth) + front);
+    const elbow = at(30), insert = at(7, 1), join = at(7, 5, 3);
+    arm(at(-2), elbow); sleeve(at(-4), at(31)); band(at(27), at(29), q.load ? 3.5 : 0);
+    setTendon(join, insert, dx, dy, dz, azimuth);
+    const x = insert[0] - 19, y = insert[1] - 10, z = insert[2], u = join[0] - insert[0], v = join[1] - insert[1], w = join[2] - insert[2];
+    s.arm = hypot(y * w - z * v, z * u - x * w, x * v - y * u) / hypot(u, v, w);   /* from the shoulder to the line of pull */
+    s.force = q.load * JOINT.bandArm / s.arm;
+    /* moving with the pull (pushing, or closing the arm) takes more drive than giving way to the load */
+    s.effort = s.force * (q.move === "hold" ? 1 : pecPulls(q) ? JOINT.lift : JOINT.lower) / JOINT.pecMax;
+    s.max = jForceMax(cap);
+    const part = raised ? JOINT.upperRaised : JOINT.upperLow, share = (f, max) => unitsAt(s.effort * f * 2 / max);
+    s.upper = share(part, s.max); s.lower = share(1 - part, s.max); s.share = (s.upper + s.lower) / 2;
+    s.upperHealthy = share(part, 1); s.lowerHealthy = share(1 - part, 1); s.healthy = (s.upperHealthy + s.lowerHealthy) / 2;
+    tint(red.pecUpper, s.upper); tint(red.pecLower, s.lower);
+    for (const b of bundles){ const p = b.start, e = at(7, 5, 3, b.offset), l = hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]); b.place(p, e, sqrt(cap.mass * 14 / l)); }
+    center.c[0] = Math.max(9, elbow[0] / 2); center.c[1] = raised ? 1 : -2; center.c[2] = (elbow[2] - 8) / 2; center.least = raised ? 31 : 28;
+    return s;
+  };
+  return model;
+}
+/* the sweep: a push goes forwards on "out"; across the chest, "out" opens the arm and "return" closes it */
+const pecTurn = (q, move = q.move) => (move === "return" ? -1 : 1) * (q.path === "push" ? 1 : -1);
+const pecPulls = q => q.path === "push" ? q.move === "out" : q.move === "return";
+/* limit: the joint's range (°); pair: the two directions; speed: mean degrees a second, + towards the limit (illustrative) */
+const MUSCLES = {
+  biceps: { name: "Biceps", title: "The biceps curl", make: createBiceps, limit: 130, pair: ["lift", "lower"], speed: (q, m) => m === "lift" ? 35 : -20,
+    faces: [["from the front", -90, 0], ["from the inner side", 180, 0], ["from the outer side", 0, 0], ["from the back", 90, 0], ["from above", 0, 85], ["from below", 0, -85]],
+    about: "The right arm, bent at the elbow around a weight. Both heads of the biceps start on the shoulder blade and pull on the radius through one tendon.",
+    names: { bicepsLong: "Long head", bicepsShort: "Short head", bicepsTendon: "Tendon", radius: "Radius", ulna: "Ulna", humerus: "Humerus", weight: "Weight", scapula: "Shoulder blade", clavicle: "Collarbone", hand: "Hand" } },
+  pectoral: { name: "Pectoralis major", title: "Pectoralis major", make: createPectoral, limit: 65, pair: ["out", "return"], speed: (q, m) => pecTurn(q, m) * (m === "return" ? 14 : 24),
+    faces: [["from the front", 0, 0], ["from the left", -90, 0], ["from the right", 90, 0], ["from the back", 180, 0], ["from above", 0, 85], ["from below", 0, -85]],
+    about: "The left side of the chest. A fan of muscle runs from the collarbone, breastbone and ribs to a flat tendon on the upper arm bone.",
+    names: { pecUpper: "Upper part", pecLower: "Lower part", pecTendon: "Tendon", humerus: "Humerus", clavicle: "Collarbone", sternum: "Breastbone", resistance: "Resistance", scapula: "Shoulder blade", ribs: "Ribs" } }
+};
+
+const jointFig = (() => {
+  const node = $("#jointFig"), models = {}, homes = {}, cams = $("#jointCams"), keys = $("#jointKeys"), motion = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const [id, m] of Object.entries(MUSCLES)){
+    const model = models[id] = m.make(node);
+    homes[id] = { yaw: model.cam.yaw, pitch: model.cam.pitch };
+    model.has = part => part in m.names;
+    modelLabels(model, m.names);
+  }
+  const now = () => models[V.joint.muscle], kind = () => MUSCLES[V.joint.muscle], cap = () => ({ mass: Sim.C.mass, strength: Sim.C.strength, fresh: Sim.fresh });
+  let spin = false, hovering = false, wait = 0, seen = "";
+  function setSpin(on){ spin = on; hovering = false; spinB.setAttribute("aria-pressed", String(on)); if (on) O.untip(node); }
+  ["Front", "Left", "Right", "Back", "Above", "Below"].forEach((side, i) => {
+    cams.insertAdjacentHTML("beforeend", `<button type="button" class="chip" id="joint3d${side}">${side}</button>`);
+    cams.lastElementChild.onclick = () => { const [, yaw, pitch] = kind().faces[i]; setSpin(false); Object.assign(now().cam, { yaw, pitch }); };
+  });
+  const spinB = chipToggle(cams, "joint3dSpin", "Spin", false);
+  spinB.onclick = () => setSpin(!spin);
+  /* one Tab stop for the parts, as on a 2D figure */
+  for (const part of new Set(Object.values(MUSCLES).flatMap(m => Object.keys(m.names)))){
+    const b = document.createElement("button"); b.type = "button"; b.dataset.part = part; keys.append(b);
+  }
+  O.bindParts(keys);
+  /* the muscle, the level or a part has changed */
+  function describe(){
+    const m = kind();
+    node.setAttribute("aria-label", `${m.title} in 3D. ${m.about} Drag or use the arrow keys to turn it.`);
+    node.dataset.exportName = `${m.title}, 3D`;
+    for (const b of keys.children){ b.hidden = !now().has(b.dataset.part); b.textContent = O.get(`parts.${b.dataset.part}.name`); }
+    now().invalidateLabels(); seen = "";
+  }
+  function show(id){
+    if (!MUSCLES[id] || id === V.joint.muscle) return;
+    V.joint.muscle = id; O.untip(node);
+    const part = O.state().sel.joints; if (part && !now().has(part)) O.select("joints", null); now().focusPart(part && now().has(part) ? part : "");
+    describe(); syncJoint(); renderJoint();
+  }
+  O.subscribe((s, p) => {
+    if (s.level !== p.level) describe();
+    const part = s.sel.joints; if (part === p.sel.joints) return;
+    if (part && !now().has(part)){ const other = Object.keys(models).find(id => models[id].has(part)); if (other) show(other); }
+    now().focusPart(part || "");
+  });
+  const rotate = (dx, dy) => { const { cam } = now(); cam.yaw += dx; cam.pitch = clamp(cam.pitch + dy, -85, 85); };
+  const choose = part => { if (part) O.select("joints", part); };
+  node.addEventListener("keydown", e => {
+    const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+    if (d){ e.preventDefault(); setSpin(false); rotate(...d); }
+    if (e.key === "Escape") O.untip(node);
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); choose(now().pick(node.clientWidth / 2, node.clientHeight / 2)); }
+  });
+  node.addEventListener("pointerleave", () => { hovering = false; O.untip(node); });
+  R3D.turnable(node, {
+    start(){ setSpin(false); O.untip(node); }, turn: rotate, tap(e){ choose(now().pick(e.offsetX, e.offsetY)); },
+    hover(e){
+      if (e.pointerType !== "mouse") return;
+      const part = now().pick(e.offsetX, e.offsetY), name = part && O.get(`parts.${part}.name`);
+      hovering = !!name;   /* hold the view still while the reader looks at a part */
+      if (name) O.tip(node, `<b>${esc(name)}</b>`, e.clientX, e.clientY); else O.untip(node);
+    }
+  });
+  const pose = () => now().pose(jNow(), cap());
+  /* a half cosine eases the limb in and out of each end of its range */
+  function move(dt){
+    const J = V.joint, q = jNow(), { limit, pair, speed } = kind();
+    if (!J.run || q.move === "hold" || !(dt > 0)) return;
+    const v = speed(q, q.move), t = clamp(Math.acos(clamp(1 - 2 * q.at / limit, -1, 1)) / Math.PI + dt * v / limit);
+    q.at = limit * (1 - Math.cos(Math.PI * t)) / 2;
+    if (t === (v > 0 ? 1 : 0)){ if (J.repeat) q.move = pair[q.move === pair[0] ? 1 : 0]; else J.run = false; }
+  }
+  /* Play from an end of the range turns round, or starts again when the movement isn't repeated */
+  function play(on){
+    const J = V.joint, q = jNow(), { limit, pair, speed } = kind();
+    J.run = on; if (!on) return;
+    if (q.move === "hold") q.move = pair[0];
+    const end = speed(q, q.move) > 0 ? limit : 0;
+    if (Math.abs(q.at - end) < .5){ if (J.repeat) q.move = pair[q.move === pair[0] ? 1 : 0]; else q.at = limit - end; }
+  }
+  motion.addEventListener("change", () => { if (motion.matches){ setSpin(false); V.joint.run = false; syncJoint(); } });
+  /* nearly every part moves, so the picture is drawn 30 times a second; a turn, a choice or a new size at once */
+  const MARK = 1;
+  function tick(dt, real){
+    if (!O.visible(node)) return;
+    move(dt);
+    const m = now(), { cam } = m, g = node.getContext("2d");
+    if (spin && !hovering && dt > 0) cam.yaw += 16 * real;
+    cam.labels = V.labels; wait -= real;
+    const key = [V.joint.muscle, cam.yaw, cam.pitch, cam.labels, V.joint.colours, O.state().sel.joints].join();
+    if (wait > .001 && key === seen && g.lineDashOffset === MARK) return;   /* a new size wipes the mark with the canvas */
+    if (wait <= .001) wait = 1 / 30;
+    seen = key; pose(); m.draw(); g.lineDashOffset = MARK;
+  }
+  O.figureView({
+    id: "joint", name: "Muscle at work", nodes: { "3d": node }, cuts: ["pectoral"], get faces(){ return kind().faces; },
+    get: () => ({ dim: "3d", cut: V.joint.muscle === "biceps" ? "" : V.joint.muscle, yaw: now().cam.yaw, pitch: now().cam.pitch, spin }),
+    set(s){
+      if (s.cut !== undefined) show(s.cut || "biceps");
+      if (s.yaw !== undefined) Object.assign(now().cam, { yaw: s.yaw, pitch: s.pitch });
+      if (s.spin !== undefined) setSpin(s.spin);
+    },
+    reset(){
+      show("biceps"); V.joint = JOINT0(); setSpin(false);
+      for (const id in models) Object.assign(models[id].cam, homes[id]);
+      describe(); syncJoint(); renderJoint();
+    },
+    about: () => ""
+  });
+  /* the same load through the whole range, for the exported data */
+  function table(){
+    const q = jNow(), rows = [];
+    for (let at = 0; at <= kind().limit; at += 5){ const s = now().pose({ ...q, at }, cap()); rows.push([at, f1(s.reach ?? JOINT.bandArm), f1(s.arm), f0(s.force), f0(s.share * 100), f0(s.healthy * 100)]); }
+    pose();
+    return rows;
+  }
+  return { node, models, now, show, describe, pose, play, tick, table };
+})();
+
 /* =========================================================================
    CONTROLS
    ========================================================================= */
@@ -6855,6 +8024,61 @@ const achS = slider($("#muSliders"), { id: "achS", label: "ACh released per impu
 const neoB = toggle($("#muBtns"), "neoB", "Neostigmine"), crampB = toggle($("#muBtns"), "crampB", "A cramp"), stretchB = toggle($("#muBtns"), "stretchB", "Stretch it");
 const unitSeg = O.choice($("#unitChoice"), { label: "Unit", options: [["slow", "Slow unit (type I)", "Slow"], ["fast", "Fast unit (type II)", "Fast"]], value: V.unit, onChange: v => { V.unit = v; Sim.tet = tetanus(v === "slow" ? .09 : .03, V.freq); charts.tet.dirty = true; } });
 const freqS = slider($("#tetSliders"), { id: "freqS", label: "Impulses per second", min: 1, max: 100, step: 1, value: V.freq, ends: ["1 Hz", "100 Hz"] });
+/* levers */
+const jointSeg = O.choice($("#jointChoice"), { label: "Muscle", options: Object.entries(MUSCLES).map(([id, m]) => [id, m.name]), value: V.joint.muscle, onChange: id => jointFig.show(id) });
+const jLabB = chipToggle($("#jointTools"), "jLabB", "Labels", true), jColB = chipToggle($("#jointTools"), "jColB", "Units at work", true);
+const curlSeg = O.choice($("#curlMove"), { label: "Movement", options: [["hold", "Hold"], ["lift", "Lift"], ["lower", "Lower slowly", "Lower"]], value: V.joint.biceps.move, onChange: v => setMove("biceps", v) });
+const palmSeg = O.choice($("#curlPalm"), { label: "Palm", options: [["up", "Palm up"], ["down", "Palm down"]], value: V.joint.biceps.palm, onChange: v => { V.joint.biceps.palm = v; renderJoint(); } });
+const bendS = slider($("#curlSliders"), { id: "bendS", label: "Elbow angle", min: 0, max: 130, step: 1, value: 90, ends: ["Straight", "Bent"] });
+const kgS = slider($("#curlSliders"), { id: "kgS", label: "Weight in the hand", min: 0, max: 6, step: .5, value: 3, ends: ["None", "6 kg"] });
+const pathSeg = O.choice($("#pecPath"), { label: "Path", options: [["across", "Across the chest", "Across"], ["push", "Push forwards", "Push"]], value: V.joint.pectoral.path, onChange: v => { V.joint.pectoral.path = v; syncJoint(); renderJoint(); } });
+const pecSeg = O.choice($("#pecMove"), { label: "Movement", options: [["hold", "Hold"], ["out", "Move out"], ["return", "Bring it back", "Return"]], value: V.joint.pectoral.move, onChange: v => setMove("pectoral", v) });
+const armSeg = O.choice($("#pecArm"), { label: "Arm", options: [["low", "Arm by the side", "Low"], ["raised", "Arm at shoulder height", "Raised"]], value: V.joint.pectoral.arm, onChange: v => { V.joint.pectoral.arm = v; renderJoint(); } });
+const sweepS = slider($("#pecSliders"), { id: "sweepS", label: "Shoulder sweep", min: 0, max: 65, step: 1, value: 35, ends: ["Start", "65°"] });
+const bandS = slider($("#pecSliders"), { id: "bandS", label: "Resistance", min: 0, max: 100, step: 5, value: 40, ends: ["None", "100 N"] });
+const jPlay = $("#jPlay"), jRep = $("#jRep");
+function setMove(id, v){ V.joint[id].move = v; if (v === "hold") V.joint.run = false; syncJoint(); renderJoint(); }
+jLabB.addEventListener("click", () => { V.labels = !V.labels; syncUI(); rebuild(true); });
+jColB.addEventListener("click", () => { V.joint.colours = !V.joint.colours; syncJoint(); });
+jPlay.addEventListener("click", () => { jointFig.play(!V.joint.run); syncJoint(); renderJoint(); });
+jRep.addEventListener("click", () => { V.joint.repeat = !V.joint.repeat; syncJoint(); });
+/* the reader's own hand on a slider stops the movement at that angle; a settings file only sets it */
+for (const [s, id, k] of [[bendS, "biceps", "at"], [kgS, "biceps", "load"], [sweepS, "pectoral", "at"], [bandS, "pectoral", "load"]])
+  s.addEventListener("input", e => { V.joint[id][k] = +s.value; if (k === "at" && e.isTrusted) V.joint.run = false; syncJoint(); renderJoint(); });
+const J_RO = { biceps: [["jReach", "Load arm"], ["jArm", "Tendon arm"], ["jForce", "Biceps pull"], ["jUnits", "Units at work"], ["jSize", "Muscle size"]],
+  pectoral: [["jArm", "Tendon arm"], ["jForce", "Muscle pull"], ["jUnits", "Units at work"], ["jUp", "Upper part"], ["jLow", "Lower part"], ["jSize", "Muscle size"]] };
+let jShown = "";
+function syncJoint(){
+  const J = V.joint, b = J.biceps, p = J.pectoral, push = p.path === "push";
+  jointSeg.set(J.muscle); curlSeg.set(b.move); palmSeg.set(b.palm); pathSeg.set(p.path); pecSeg.set(p.move); armSeg.set(p.arm);
+  const name = (v, long, short) => { const n = $(`[data-v="${v}"]`, pecSeg.el); $(".f", n).textContent = long; $(".s", n).textContent = short; };
+  name("out", push ? "Push" : "Move out", push ? "Push" : "Out"); name("return", push ? "Come back slowly" : "Bring it across", push ? "Back" : "Across");
+  $("#curlCtl").hidden = J.muscle !== "biceps"; $("#pecCtl").hidden = J.muscle !== "pectoral";
+  if (jShown !== J.muscle){ jShown = J.muscle; readouts("#jointRO", J_RO[jShown]); }
+  bendS.value = Math.round(b.at); $("#bendS-o").textContent = f0(b.at) + "°";
+  kgS.value = b.load; $("#kgS-o").textContent = b.load ? b.load + " kg" : "none";
+  sweepS.value = Math.round(p.at); $("#sweepS-o").textContent = f0(p.at) + "°";
+  bandS.value = p.load; $("#bandS-o").textContent = p.load ? p.load + " N" : "none";
+  jPlay.setAttribute("aria-pressed", String(J.run)); jPlay.textContent = J.run ? "Pause" : "Play"; jRep.setAttribute("aria-pressed", String(J.repeat));
+  jLabB.setAttribute("aria-pressed", String(V.labels)); jColB.setAttribute("aria-pressed", String(J.colours));
+}
+function renderJoint(){
+  const D = O.delta, s = jointFig.pose(), q = jNow(), out = [], pct = x => f0(x * 100);
+  ro("jReach", f1(s.reach || 0), "cm"); ro("jArm", f1(s.arm), "cm"); ro("jForce", f0(s.force), "N");
+  ro("jUnits", pct(s.share), "%", D(s.share * 100, s.healthy * 100)); ro("jSize", pct(Sim.C.mass), "%", D(Sim.C.mass * 100, 100));
+  if (s.upper !== undefined){ ro("jUp", pct(s.upper), "%", D(s.upper * 100, s.upperHealthy * 100)); ro("jLow", pct(s.lower), "%", D(s.lower * 100, s.lowerHealthy * 100)); }
+  if (s.effort > s.max) out.push(msg("warn", { ms: "Too heavy for this muscle", college: "Beyond this muscle’s maximum" }, { ms: "Even with every motor unit working, this muscle can’t pull hard enough here.", college: "The pull needed is more than the model’s whole pool can give at this angle. In a real arm other muscles would help." }));
+  const say = t => out.push(`<p class="note">${O.text(t)}</p>`);
+  if (V.joint.muscle === "biceps"){
+    if (q.move === "lower") say({ ms: "Letting the weight down slowly takes less effort than lifting it, although the weight is the same.", college: "Lowering: the muscle is stretched while it pulls. Each active unit then bears more force, so less drive is needed; motor units fire more slowly than in lifting (Duchateau & Enoka 2016). The model lowers the drive, so fewer of its units join in." });
+    else if (q.move === "lift") say({ ms: "To lift the weight, the muscle shortens while it pulls. That takes more effort than holding it still.", college: "Lifting: a shortening fibre gives less force (the force–velocity curve above), so the same moment needs more drive." });
+    else say({ ms: "Try the same weight with the arm almost straight, then level. Where does the muscle work hardest?", college: "Holding: the moment of the weight equals the moment of the muscle. The weight’s lever arm is longest with the forearm level." });
+  } else if (q.path === "push") say(q.arm === "raised"
+    ? { ms: "Pushing straight ahead from shoulder height uses the lower part of the muscle more.", college: "Arm at shoulder height, as on a flat bench: the sternocostal part is the more active (Albarello et al. 2022). The size of the difference here is illustrative." }
+    : { ms: "Swinging the arm up in front of you uses the upper part of the muscle more.", college: "From the side the arm swings forwards and up (flexion), where the clavicular fibres have the leverage (Ackland et al. 2008). The size of the difference here is illustrative." });
+  else say({ ms: "The muscle works both when it pulls the arm across and when it slows the arm on the way out.", college: "Closing the arm shortens the fan; opening it slowly stretches the fan under load. How the two parts share this movement is an assumption of the model." });
+  putHTML($("#jMsg"), out.join(""));
+}
 /* fuel and training */
 const runPlay = $("#runPlay");
 const tRunS = slider($("#runSliders"), { id: "tRunS", label: "Minutes into the run", min: 0, max: P.dur, step: 1, value: V.tRun, ends: ["Start", "End"] });
@@ -6888,7 +8112,7 @@ eccB.addEventListener("click", () => { P.ecc = !P.ecc; changed(); });
 bedS.addEventListener("input", () => { P.bed = +bedS.value; changed(); });
 
 function syncUI(){
-  labB.setAttribute("aria-pressed", String(V.labels)); ecLabB.setAttribute("aria-pressed", String(V.labels));
+  labB.setAttribute("aria-pressed", String(V.labels)); ecLabB.setAttribute("aria-pressed", String(V.labels)); syncJoint();
   stimSeg.set(V.stim); fibSeg.set(V.fibre); unitSeg.set(V.unit); atpSeg.set(V.atpMode); trainSeg.set(P.train);
   atpS.value = P.atp; $("#atpS-o").textContent = P.atp + "%";
   mhB.setAttribute("aria-pressed", String(P.mh)); danB.setAttribute("aria-pressed", String(P.dan)); danB.disabled = !P.mh;
@@ -6971,6 +8195,7 @@ function renderAll(){
   else if (safety(P) < 2.2) mm.push(msg("warn", { ms: "Weakness that gets worse with use", college: `Low safety factor (${f1(safety(P))}×)` }, { ms: "Each nerve signal makes only just enough of a response in the muscle. After a few seconds of effort the signals start to fail and the muscle tires. A rest brings it back.", college: "Each EPP barely clears threshold; as transmitter release runs down with repeated firing, junctions start to fail, so force fades during a sustained or repeated effort (the decrement seen on 3 Hz repetitive nerve stimulation)." }));
   if (P.neo) mm.push(`<p class="note">${O.text({ ms: "Neostigmine slows the enzyme that clears ACh, so each signal lasts longer and is more likely to work.", college: "Acetylcholinesterase inhibition prolongs ACh in the cleft and raises the EPP; it helps myasthenia but cannot help when no ACh is released (botulinum)." })}</p>`);
   putHTML($("#muMsg"), mm.join(""));
+  renderJoint();
   /* fuel */
   const i = Math.min(Math.round(V.tRun), R.n - 1);
   $("#runT").textContent = `${i} min`;
@@ -7065,6 +8290,11 @@ O.alter({
       if (P.bed > 0) N("bed", "muBed");
       if (P.train === "strength") N("train", "muStr");
     }
+    if (sec === "joints"){
+      if (P.bed > 0) N("bed", "joBed");
+      if (P.train === "strength") N("train", "joStr");
+      if (safety(P) < 2.2) N(["achr", "ach", "neo"], "joNmj");
+    }
     if (sec === "energy"){
       if (safety(P) < 2.2) N(["achr", "ach"], "enNmj");
       if (P.mh && !P.dan) N("mh", "enMh");
@@ -7140,14 +8370,15 @@ O.exportData(() => {
     { name: V.atpMode === "sprint" ? "Energy systems, all-out sprint" : "Energy systems, start of the run", columns: ["Time (s)", "ATP demand (mmol/kg/s)", "From phosphocreatine (mmol/kg/s)", "From glycolysis (mmol/kg/s)", "From oxidation (mmol/kg/s)", "Phosphocreatine store (mmol/kg)", "Muscle lactate (mmol/kg)"], rows: er },
     { name: "Soreness after the run", columns: ["Hours after (h)", "Soreness (0-10)", "Strength (% of before)", "Creatine kinase (U/L)"], rows: dr },
     { name: `Motor unit force at ${V.effort}% effort`, columns: ["Time (s)", "Force (% of healthy maximum)"], rows: mr },
-    { name: "Length-tension curve", columns: ["Sarcomere length (µm)", "Active force (%)", "Passive force (%)", "Healthy active force (%)"], rows: lt }
+    { name: "Length-tension curve", columns: ["Sarcomere length (µm)", "Active force (%)", "Passive force (%)", "Healthy active force (%)"], rows: lt },
+    { name: `Levers, ${MUSCLES[V.joint.muscle].name}, ${jNow().load} ${V.joint.muscle === "biceps" ? "kg" : "N"}`, columns: ["Angle (°)", "Load arm (cm)", "Tendon arm (cm)", "Muscle force (N)", "Units at work (%)", "Healthy units at work (%)"], rows: jointFig.table() }
   ];
 });
 
 /* =========================================================================
    LOOP
    ========================================================================= */
-let chartAcc = 0, roAcc = 0, runAcc = 0, muAcc = 0;
+let chartAcc = 0, roAcc = 0, runAcc = 0, muAcc = 0, jointAcc = 0;
 O.onTick((dt, real) => {
   clockT += dt;
   if (O.visible(mFig)) animateMus(dt);
@@ -7155,6 +8386,9 @@ O.onTick((dt, real) => {
   /* the motor-unit pool runs in real time (scaled by the speed control) */
   if (dt > 0) muRun(Math.min(.08, dt));
   if (O.visible(nFig)) animateNmj(dt);
+  jointFig.tick(dt, real);
+  /* the sliders and readouts follow the moving joint a few times a second */
+  if (V.joint.run && dt > 0 && O.visible(jointFig.node)){ jointAcc += real; if (jointAcc > .15){ jointAcc = 0; syncJoint(); renderJoint(); } }
   /* the run's clock: five minutes of the run per second */
   if (V.runPlay && dt > 0){ V.tRun = Math.min(P.dur, V.tRun + dt * 5); if (V.tRun >= P.dur) V.runPlay = false; runAcc += real; if (runAcc > .15 || !V.runPlay){ runAcc = 0; V.tRun = Math.round(V.tRun); onRunClock(); } }
   chartAcc += real; roAcc += real; muAcc += real;
@@ -7172,9 +8406,9 @@ O.subscribe((s, prev) => {
   if (s.phase !== prev.phase) renderAll();
 });
 
-recompute(); syncUI(); rebuild(true); renderCycle(); renderAll();
+recompute(); syncUI(); rebuild(true); jointFig.describe(); renderCycle(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); drawCharts(); }));
-window.__muscles = { P, V, Sim, run, energy, capacity, ecStep, muStep, UNITS }; /* for debugging in the console */
+window.__muscles = { P, V, Sim, run, energy, capacity, ecStep, muStep, UNITS, jointFig }; /* for debugging in the console */
 O.start();
 drawCharts();
 })();

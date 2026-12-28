@@ -27,6 +27,37 @@ export async function checkJoint(browser,base,dir,timed,name,limit,geometry) {
     assert(await page.locator("[data-layer=spin]").isDisabled());
     await page.screenshot({path:join(dir,name+"-"+width+".png"),fullPage:true});
     await page.evaluate(geometry);
+    await page.evaluate(({name,limit})=>{
+      const control=experiment.primary;
+      const cases=name==="biceps"?[
+        ["lift","lower",{palm:"up"}],["lower","lift",{palm:"down"}]
+      ]:name==="quadriceps"?[
+        ["lift","lower",{outer:true}],["stand","sit",{outer:false}]
+      ]:["push","across"].flatMap(path=>["high","low"].map(raised=>["out","return",{path,raised}]));
+      for(const [first,second,fields] of cases){
+        for(const [id,value] of Object.entries(fields)){
+          const input=experiment.inputs[id];
+          if(input.type==="checkbox") input.checked=value;
+          else input.value=value;
+        }
+        control.value=first;bend.value=Math.round(limit/2);experiment.refresh();
+        let reversals=0,previous=organ.state.angle;
+        for(let i=0;i<180 && reversals<3;i++){
+          const before=control.value;
+          organ.advance(.1);
+          const current=organ.state.angle;
+          if(Math.abs(current-previous)>6) throw Error("jump in "+before);
+          if(before!==control.value){
+            if(current!==limit && current!==0) throw Error("early reversal");
+            if(control.value!==(before===first?second:first)) throw Error("wrong return path");
+            reversals++;
+          }
+          previous=current;
+        }
+        if(reversals!==3) throw Error("stopped repeating "+first);
+      }
+    },{name,limit});
+    await page.click(".experiment header button");
     if(width===390) await page.emulateMedia({colorScheme:"dark"});
     for(const angle of [0,limit]){
       const png=await page.evaluate(angle=>{
@@ -49,6 +80,14 @@ export async function checkJoint(browser,base,dir,timed,name,limit,geometry) {
     await page.click("#play");
     await page.waitForFunction(start=>organ.state.angle!==start,start);
     await page.click("#play");
+    assert.equal(await page.locator("#play").textContent(),"Play");
+    await page.evaluate(()=>{
+      document.querySelector("#repeat").checked=false;
+      document.querySelector("#play").click();
+      organ.advance(20);
+      if(document.querySelector("#play").textContent!=="Play") throw Error("single pass did not stop");
+      document.querySelector("#repeat").checked=true;
+    });
     if(timed && width===1250) await time(name,page);
     await page.close();
   }
@@ -62,12 +101,17 @@ export function checkQuadriceps(...args){
     const meshes=id=>organ.meshes.filter(m=>m.part===id);
     const [upper,lower]=meshes("tendon"),patella=meshes("patella")[0];
     const end=m=>m.hp.slice(-3);
+    const fibula=meshes("fibula")[0];
+    const hip=meshes("pelvis")[0];
+    const rim=hip.hp[hip.hp.length-2]-hip.hp[1];
     for(const movement of ["lift","stand","lower","sit"]){
       let last;
       for(let a=0;a<=90;a++){
         bend.value=a;kneecap.checked=true;change(movement);
         const {arm,reach,force}=organ.state;
         check(Math.abs(arm*force-reach*9.81*10)<1e-6,"torque");
+        check(Math.abs(hip.hp[hip.hp.length-2]-hip.hp[1]-rim)<.001,"pelvis tilted with thigh");
+        check(Math.abs(dist(end(fibula),end(meshes("tibia")[0]))-Math.hypot(1,.5,2.28))<.001,"fibula detached");
         const pivot=end(upper);
         check(dist(pivot,lower.hp)<.001,"broken tendon");
         const mid=end(patella).map((v,i)=>(v+patella.hp[i])/2);
@@ -102,8 +146,21 @@ export function checkPectoral(...args){
     check(sheet.length===15,"fan");
     const arm=organ.meshes.find(m=>m.part==="arm").hp;
     const tendon=organ.meshes.find(m=>m.part==="tendon").hp;
+    const ribs=organ.meshes.filter(m=>m.part==="ribs");
+    check(organ.meshes.some(m=>m.part==="scapula"),"shoulder socket");
+    const ribLimit=Math.max(...ribs.flatMap(m=>Array.from(m.hp).filter((_,i)=>i%3===2).map((z,i)=>z+m.hp[i*3]/8)));
     for(const movement of ["push","across"]) for(const position of ["low","high"]){
       path.value=movement;raised.value=position;
+      // Increasing the angle closes the fly, but advances the press.
+      const axis=movement==="push"?2:0;
+      bend.value=35;experiment.primary.value="out";experiment.refresh();
+      const start=arm[arm.length-3+axis];
+      organ.tick(1);
+      const outward=arm[arm.length-3+axis];
+      const speed=Math.abs(organ.state.angle-35);
+      bend.value=35;experiment.primary.value="return";experiment.refresh();organ.tick(1);
+      check(outward>start && arm[arm.length-3+axis]<start,"reversed "+movement);
+      check(Math.abs(organ.state.angle-35)<speed,"return must be slower");
       train.value="strength";
       for(let angle=0;angle<=65;angle++){
         bend.value=angle;change("hold");
@@ -111,16 +168,21 @@ export function checkPectoral(...args){
         check(Math.abs(state.arm*state.force-28*load.value)<.001,"torque");
         check(position==="low"?state.upper>state.lower:state.lower>state.upper,"regional effort");
         const end=arm.slice(-3),d=end.map((x,i)=>(x-arm[i])/32);
-        const mid=tendon.slice(-3);
-        check(Math.hypot(...mid.map((v,i)=>v-arm[i]-9*d[i]))<1.3,"arm attachment");
+        const row=tendon.length/5;
+        for(let j=4*row;j<tendon.length;j+=3){
+          const q=tendon.slice(j,j+3).map((x,i)=>x-arm[i]);
+          const t=q.reduce((sum,v,i)=>sum+v*d[i],0);
+          check(t>7 && t<11 && Math.hypot(...q.map((v,i)=>v-t*d[i]))<1.3,"tendon insertion");
+        }
+        check(Math.hypot(tendon[0]-tendon[row-3],tendon[1]-tendon[row-2],tendon[2]-tendon[row-1])<.4,"flat tendon");
         for(const m of sheet){
           // A separating plane bounds every face, including its interior.
-          // The rib centrelines lie behind z=3-x/8. The arm is enclosed
+          // Use the outermost rib vertex. The arm is enclosed
           // in a radius 2.1 cylinder along d. Use its normal towards the fan.
           const h=m.hp;
           const nx=-d[2]/Math.hypot(d[0],d[2]),nz=d[0]/Math.hypot(d[0],d[2]);
           for(let i=0;i<h.length;i+=3){
-            check(h[i+2]+h[i]/8>3.77,"rib contact "+movement+position+angle);
+            check(h[i+2]+h[i]/8>ribLimit,"rib contact "+movement+position+angle);
             check((h[i]-19)*nx+h[i+2]*nz>2.1,"arm contact "+movement+position+angle);
           }
         }

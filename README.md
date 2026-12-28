@@ -57,8 +57,25 @@ Tap something on the body (or the button in a system's card) and the camera ride
 ### Seventeen organs
 Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bones, eyes, ears, throat, spleen & lymph nodes, endocrine glands, blood & vessels and the reproductive organs. Each has a close-up and text for each phase of the day (Sleep, Rest, Meal, Exercise). The close-ups are live simulations driven by the same heartbeat, breathing and physiology as the body, and some panels offer a journey.
 
+## 3D figures and rides
+
+- **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes and gut pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
+- **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
+
+| Page | Rides |
+|---|---|
+| Heart | A red blood cell, carbon dioxide, an oxygen molecule, the electric current (healthy or in complete AV block), a growing plaque, adrenaline |
+| Stomach & gut | A bite of bread, fat from butter, an amino acid |
+| Kidneys | A drop of water (after a litre or 12 hours without), a medicine (propranolol or digoxin), glucose, sodium, urea |
+| Pancreas | Insulin |
+| Liver | Cholesterol |
+| Muscles | A calcium ion |
+| Spleen & lymph nodes | An ageing red blood cell |
+
+[`rides/README.md`](rides/README.md) says how they work and what in them is illustrative.
+
 ## Organ deep dives (`organs/`)
-Each page opens from its organ's card on the body and links back at the same reading level and time of day. Every page has a labelled anatomy figure that follows the body's day, a part inspector at four reading levels, interactive sections driven by real (simplified) models, a lens card for each of the ten body systems, ready-made scenarios, and three *Predict* questions.
+Each page opens from its organ's card on the body and links back at the same reading level and time of day. Every page has a labelled anatomy figure that follows the body's day, a part inspector at four reading levels, interactive sections driven by real (simplified) models, a lens card for each of the ten body systems, ready-made scenarios, and at least three *Predict* questions.
 
 | Page | What you can do |
 |---|---|
@@ -117,19 +134,19 @@ On every page:
 - **On phones**: the body fills the screen, organ labels become tap targets, organs open in a bottom sheet (a side sheet in landscape), and you can pinch to zoom.
 - **Report a problem**: select any text and press *Report this*, or use the flag button. The form opens a GitHub issue filled in with the text, its JSON key, the settings on screen and a link that reopens the page as you saw it.
 - **For AI agents and search**: [`llms.txt`](llms.txt) maps the site for an agent; `llms-contents.txt` lists what every organ and explore page offers (sections with their anchors, scenarios with their ids, prediction questions), and each `text/<page>.txt` starts with its own part of it; `llms-full.txt` (the body) and `text/<page>.txt` (each organ and explore page) hold all the text at the four reading levels as markdown; `data/<page>.json` holds each page's JSON blocks, whose keys are the fact-check ledger's; `data/vitals.json` the body's vitals every 30 minutes, with units, adult reference ranges and ledger keys; `sitemap.xml` lists the pages; and each page's head links its text and data files and carries a JSON-LD `LearningResource`. `llms.txt` also says how to operate the pages in a browser, and *For AI agents* links to it (in the body's *⋯ More* menu and the footer of every organ and explore page).
-- **Tutor skill**: [`.claude/skills/physiology-site-tutor/SKILL.md`](.claude/skills/physiology-site-tutor/SKILL.md) turns an AI assistant (Claude, ChatGPT or another) into a tutor for the site: it answers only from the site's fact-checked text and demonstrates with its simulations, vitals and organ pages. Claude Code picks it up automatically in a clone of this repo. The site offers it at [`skills/`](skills/index.html) (*Tutor skill for Claude* in the body's *⋯ More* menu and every page's footer, and in `llms.txt`), as a copy to read (any assistant can just follow its link; every page's head and the body's side panel point to it) and a zip to upload as a skill in Claude or ChatGPT; `tools/build-agent-files.mjs` builds both from the SKILL.md, so edit only that.
+- **Tutor skill**: [`.claude/skills/physiology-site-tutor/SKILL.md`](.claude/skills/physiology-site-tutor/SKILL.md) turns an AI assistant (Claude, ChatGPT or another) into a tutor for the site: it answers only from the site's fact-checked text and demonstrates with its simulations, vitals and organ pages. Claude Code picks it up automatically in a clone of this repo. The site offers it at [`skills/`](skills/index.html) (*Tutor skill for AI assistants* in the body's *⋯ More* menu and every page's footer, and in `llms.txt`), as a copy to read (any assistant can just follow its link; every page's head and the body's side panel point to it) and a zip to upload as a skill in Claude or ChatGPT; `tools/build-agent-files.mjs` builds both from the SKILL.md, so edit only that.
 - **Fact check**: the shield button opens `fact-check.html`, which explains how the facts are checked (see [FACTUAL_CHECK.md](FACTUAL_CHECK.md)) and shows how far the check has got, one square per ledger row.
 
 ## Development
 
-The structure follows the [Oak Year](../OakYear) template. See the architecture notes at the top of `index.html`.
+The structure follows the Oak Year template (a separate project, not in this repository). See the architecture notes at the top of `index.html`.
 
 - **Adding an organ**: copy `organs/_template.html` to `organs/<id>.html`, set its `<title>` and share tags (replace "the organ" and `ORGAN_ID`), fill in its JSON blocks (text at four levels, parts, body-systems lens), draw its figures, and add it to `ORGAN_PAGES` in `index.html`. Register controls with `OrganPage.alter()` for the changes bar, notes, scenarios (`alter.scenarios`, with `starter: true` on the three Simple shows first, a `group` heading for the rest, and a `watch` list where focus mode's dock should show particular figures) and links, and use `OrganPage.delta()` for the healthy reference. Give each figure an id, an `aria-label` and a `data-export-name`. The checklist for a finished page is in [IMPROVEMENTS.md](IMPROVEMENTS.md#what-a-finished-deep-dive-page-includes).
 - **Shared code**: the organ engine (`ORGAN ENGINE`), the export menu (`EXPORT ENGINE`), the reporter (`REPORTER`), the guide with Simple and Full (`GUIDE`), the calm organ page (`CALM`) and focus mode (`FOCUS`) live between markers in `organs/_template.html`. Edit them there, then run `node organs/sync-engine.mjs` to copy them into every page (organ pages, explore pages built on the engine) and `index.html`, which gets the export menu, the reporter and the guide (`--check` reports pages that are out of date). The guide's tours are written in `organs/guide-paths.json`, and the same command copies them into every page.
 - **Questions**: a page's questions live in its content JSON under `questions` and name a scenario by id. `node explore/sync-questions.mjs` copies them into the questions page and the main page's side panel.
 - **The body's text**: `index.html` holds the text of its first view (organ names and blurbs, body systems, sleep stages); every organ's texts, the rides' texts and the glossary are in `static/body-text.js`, loaded right after the body is drawn (or first, for a link to an organ or a ride). It is a script rather than a `.json` file so that `index.html` still opens from a folder. Links for AI agents stay at the top of `index.html`'s `<head>`.
 - **Agent files**: after changing any page's JSON blocks or `static/body-text.js`, adding a page or editing `organs/guide-paths.json`, run `node tools/build-agent-files.mjs` to rebuild `llms.txt`, `llms-contents.txt`, `llms-full.txt`, `text/`, `data/`, `skills/physiology-site-tutor.txt` and `.zip`, `sitemap.xml` and the JSON-LD in each page's head (`--check` lists what is out of date). Run it too after editing the tutor skill. After changing the vitals model (`PHYSIO`, `Physio`, `EXPORT_VITALS` or the reference ranges in `VITAL_RANGES`), run `node tools/build-vitals.mjs`, which runs the page in Chromium for `data/vitals.json`. They are generated: don't edit them by hand.
-- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`, and keeps the address bar in step with the view (all but `play`), so a copied link reopens it. Organ pages read `?scenario=<id>`, a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
+- **Links**: the main page reads `?level=&hour=&topic=&shown=&live=&ride=<kind>:<id>&sex=&day=&play=1`, and keeps the address bar in step with the view (all but `play`), so a copied link reopens it. Every page also reads `?view=simple|full` and `?units=si|us`. Organ pages read `?scenario=<id>` and `fig.<id>=` (a figure's 2D or 3D view, cutaway and camera angle), a condition carried from another page adds `from=<page>.<scenario>` and `ftitle`, and a case stop adds `case`, `ctitle`, `stop` and `route` (`<page>.<scenario>~…`).
 - **Version number**: every page ends with a small `vYYYY.MM.DD.HHMM` (for example `v2026.12.23.0840`), the UTC time GitHub Pages built the site. It updates itself on each push to `main`: Jekyll fills it in when it builds `static/version.css`, whose first rule also has the commit. Pages opened from a local copy show `dev`. A new page links that stylesheet in its head (copies of the template have it, and the 3D rides and lab pages get it from `rides/engine/style.css` and `lab/shared/style.css`).
 - **3D models**: new 3D organ models are built in `lab/` (unlisted, not scanned by the tools above) on `3Ddevelopment-<model>` branches; the rules and queue are in [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md).
 - **3D rides**: the rides that open from an organ page, and the engine they share, live in `rides/` ([how they work](rides/README.md)). They have their own pages, shown in a frame. New ones are built on a copy in the lab, made by `node lab/copy-rides.mjs`.
@@ -155,10 +172,14 @@ The structure follows the [Oak Year](../OakYear) template. See the architecture 
 | `focus-check` | Focus mode for every scenario and question of every organ and explore page, at desktop and phone sizes (`--page=<id>` for one; about 20 min) |
 | `mobile-check`, `organ-mobile-check` | Phone sizes, tap targets, sheets and pinch-zoom (`--shots <dir>` saves screenshots) |
 | `touch-view-check` | Every 3D view, on the organ pages and the rides, turns the same way under a finger: real touches at a phone's size (`lab/tests/lab-check.mjs` does the same for the lab) |
+| `figure-view-check` | Every figure drawn in 2D and 3D: scenarios and links keep the reader's view, *Reset all* restores it, and both views export (`figure-view-check liver` for one page) |
+| `lung-views-check`, `kidney-views-check`, `brain-views-check`, `liver-views-check`, `conduction-views-check`, `organ3d-views-check` | Switching one page's figure between 2D and 3D keeps the simulation, the settings and the selected part (`organ3d-views-check` covers the pancreas, spleen, ears, eyes and gut) |
+| `willis-check` | The brain's 3D arteries join where the circle of Willis does, on the page and in the lab |
+| `units-check` | US units on every page, and back to SI (`--report` lists the values still in SI) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
 | `rides-check`, `heart-ride-check`, `organ-rides-check`, `ride-buttons-check` | The 3D rides themselves (the way, holes, flashes, controls, texts, phone), and as the organ pages open them. `node rides/check.mjs --timing` adds the frame times: run it alone |
-| `heart-sounds-check`, `heart-ecg-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
-| `factcheck-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
+| `heart-sounds-check`, `heart-ecg-check`, `breath-sounds-check`, `glands-check`, `blood-check`, `throat-check`, `reproductive-check`, `spleen-check`, `homeostasis-check`, `shock-check`, `altitude-check`, `fasting-check`, `exercise-check`, `pharmacology-check`, `lifespan-check`, `hypertension-check`, `obesity-check` | One page's models and controls |
+| `factcheck-check`, `factcheck-scan-check`, `factcheck-fetch-check`, `factcheck-net-check` | `fact-check.html` and the fact-check tools |
 
 ## Reporting problems
 

@@ -174,7 +174,7 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
+Throat and muscles await owner review (see Status). The next models are the [biceps, quadriceps and pectoral](#next--muscles-readers-recognise). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
 ### Owner review — the promoted rides
 
@@ -199,6 +199,29 @@ The selected list ends with the ageing red cell.
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
 Organs without a 3D model: blood, bones, glands, reproductive, skin.
+
+### Next — muscles readers recognise
+
+Chosen by the owner: the biceps, the pectoral and the quadriceps, as three whole muscles on their own bones. The muscle in `lab/muscles/` stands for any muscle; these are the ones readers know from their own body, and *Which muscle does this lift use?* in [IMPROVEMENTS.md](IMPROVEMENTS.md#122-build-muscle) can use them later.
+
+**The process to show:** effort and load set how hard the muscle pulls, and it turns a joint. The reader moves the joint and sets the load. The muscle shortens or lengthens, thickens at constant volume, and colours by the share of its motor units at work. Read out the joint angle, the lever arm, the muscle's force and that share. Size follows the page's own setting (untrained, 12 weeks of weights, days in bed).
+
+Build in `lab/muscles/`, one page per muscle, reusing `stage.js` and the copied simulation. Keep the existing muscle and sarcomere as they are, and link to them as the zoom into the belly. One item at a time:
+
+1. **Biceps** (`biceps.html`), first because it is one hinge and sets up what the others share: the moving joint, the load, the readouts and the entry in `lab/tests/lab-check.mjs`. Two heads from the shoulder blade, one tendon to the radius. Bend and straighten the elbow with a weight in the hand; turn the palm up and down. Compare holding, lifting and slowly lowering the same weight. Done when the belly thickens as the elbow bends, the tendons stay attached through the whole range, and the force needed follows the lever arm.
+2. **Quadriceps** (`quadriceps.html`). Four heads that join in one tendon through the kneecap to the shin bone; tick a layer away to see the deep one (vastus intermedius). Straighten the knee, sit down and stand up. Compare the knee with and without the kneecap's extra lever arm. Done when the kneecap glides without leaving the tendon or entering the bone.
+3. **Pectoral** (`pectoral.html`, pectoralis major), last because a fan wrapping round the chest and a joint that turns every way are the hardest shape. An upper part from the collarbone and a lower part from the breastbone and ribs, meeting on the upper arm. Push forwards, and bring the arm across the chest. Compare the arm raised with the arm at the side, where different parts of the fan do more. Done when no part of the sheet cuts through the ribs or the arm at either end of the range.
+
+For all three:
+- Draw only the bones the muscle joins, with a faint outline of the limb or chest so that the reader sees where it is. An ordinary build is the default: no idealised physique, and no version labelled for men or women.
+- The deep dive has no figure of these muscles, so there is no 2D reference. Compare with its general muscle for shortening, thickening and size, and with its recruitment figure for the share of motor units.
+- Turn each at both ends of its range, front, back and both sides, and check that attachments hold.
+
+Facts to check, since the page doesn't state them:
+- Fact: the attachments and number of heads named above, and that the biceps also turns the palm up.
+- Fact: the lever arms of the biceps at the elbow (the page gives about 4–5 cm, at one angle) and the quadriceps at the knee over the range of the joint, and what the kneecap adds.
+- Fact: which part of the pectoral works hardest at which arm position.
+- Fact: a muscle needs fewer motor units to lower a weight than to lift it.
 
 ## Blueprint for the other organs
 

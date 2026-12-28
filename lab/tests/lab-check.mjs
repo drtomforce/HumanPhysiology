@@ -1,3 +1,4 @@
+import {checkSkin} from "./skin.mjs";
 import { checkQuadriceps,checkPectoral } from "./joints.mjs";
 import { checkBiceps } from "./biceps.mjs";
 import {checkWhole} from "./whole.mjs";
@@ -26,7 +27,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat,
+const checks = {skin:checkSkin, heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat,
   muscles:async(...args)=>{
     await checkMuscles(...args);
     await checkBiceps(...args);

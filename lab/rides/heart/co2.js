@@ -17,7 +17,11 @@ const Carbon = (() => {
     M.ball(ctx, 0, 0, .59 * r, "#ffcd48");
     ctx.restore();
   }
-  const heart = Cells.heart(RightHeart, VENOUS);
+  // The thigh: made in a mitochondrion, turned into bicarbonate, swapped for chloride.
+  const make = Origin.make(marker, M.water), swap = Origin.swap(marker), tissue = Origin.capillary(marker), vein = Origin.vein(marker);
+  for (const scene of [make, swap, tissue, vein]) scene.map = { at: () => Origin.THIGH };
+  // From the leg the blood comes up the inferior vena cava.
+  const heart = Cells.heart(RightHeart.fromBelow(), VENOUS);
   heart.drawTraveller = (ctx, q) => marker(ctx, q, true);
   const base = lungCapillary({ id: "toLungs", until: .22 });
   const lung = Cells.capillary(base, t => lerp(VENOUS, ARTERIAL, base.loaded(t)));
@@ -50,18 +54,25 @@ const Carbon = (() => {
   for (const v of sac.vessels) v.colour = R3D.cmix(satCol(lerp(VENOUS, ARTERIAL, v.load)), [250, 226, 214], .35);
   for (const scene of [lung, barrier, sac]) scene.map = { at: () => LUNG };
 
-  const ride = joinScenes([{ trip: heart, real: 0 }, { trip: lung, real: 3 },
-    { trip: barrier, real: 3.22 }, { trip: sac, real: 3.8 }]);
+  const windpipe = Airway.windpipe(marker), nose = Airway.nose(marker);
+
+  const ride = joinScenes([{ trip: make, real: 0 }, { trip: swap, real: 1.2 }, { trip: tissue, real: 1.7 }, { trip: vein, real: 2.5 },
+    { trip: heart, real: 16 }, { trip: lung, real: 19 }, { trip: barrier, real: 19.22 }, { trip: sac, real: 19.8 },
+    { trip: windpipe, real: 20.5 }, { trip: nose, real: 21.5 }]);
+  const HEART = 4, BARRIER = 6, SAC = 7;
   const { sceneAt, local, clock } = ride, period = Recording.beats[1] - Recording.beats[0];
-  const ion = t => sceneAt(t) < 2 || (sceneAt(t) === 2 && local(t) < reaction);
+  const ion = t => { const k = sceneAt(t), u = local(t); return k === 0 ? u >= make.turns : k < BARRIER || (k === BARRIER && u < reaction); };
   return Object.assign(ride, {
-    beatAt: t => sceneAt(t) ? clock(t) % period : local(t),
-    places: [{ at: LUNG, name: "Lung" }], links: lines => [[lines[0].at(-1), LUNG]],
+    beatAt: t => sceneAt(t) === HEART ? local(t) : clock(t) % period,
+    places: [{ at: LUNG, name: "Lung" }], links: ([blood, air]) => [[Origin.THIGH, blood[0]], [blood.at(-1), LUNG], [LUNG, air[0]]],
     timeText: (t, rate) => "Illustrative timing · slowed " + Math.round(30 / rate) + " times",
     gauge: t => ({ label: ion(t) ? "Bicarbonate" : "Carbon dioxide", text: ion(t) ? "HCO₃⁻" : "CO₂",
       share: t / ride.end, colour: "#cf9133" }),
-    state: t => ["Plasma · gold marks carbon", "Lung capillary · bicarbonate enters a red cell",
+    state: t => [local(t) > .75 ? "Inside a red cell · carbonic anhydrase" : local(t) < .42 ? "Thigh muscle · leaving a mitochondrion" : "Leaving the muscle cell for the blood",
+      local(t) < swap.out ? "Band 3 · bicarbonate out, chloride in" : "Out of the red cell · in the plasma", "Capillary in the thigh muscle · in the plasma", vein.open(local(t)) > .5 ? "Deep leg vein · muscles squeeze, the valve is open" : "Deep leg vein · the valve is shut",
+      "Plasma · gold marks carbon", "Lung capillary · bicarbonate enters a red cell",
       ion(t) ? "Inside the red cell" : "Crossing the air–blood barrier",
-      local(t) < .29 ? "Air sac · waiting for a breath" : "Breathing out · alveolar duct"][sceneAt(t)]
+      local(t) < .29 ? "Air sac · waiting for a breath" : "Breathing out · alveolar duct",
+      "Breathing out · larger airways", nose.roomAt(nose.position(clamp(local(t), 0, nose.end))) === "air" ? "Out in the open air" : "Breathing out · nose"][sceneAt(t)]
   });
 })();

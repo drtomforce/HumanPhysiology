@@ -33,7 +33,9 @@ function stageRide(trip, organ, { texts, title, slow = 30, state, gauge = null, 
       ctx.font = "600 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = ink; ctx.fillText(name, x, y - 14);
     }
     for (const line of lines) stroke(line, [2, 5]);
-    const here = spot(ride.t), [x, y] = project(here);
+    const here = spot(ride.t), n = ctx.canvas, high = parseFloat(n.style.height), size = [high * n.width / n.height, high], seen = q => q.every((v, i) => v > 14 && v < size[i] - 14); let [x, y] = project(here);
+    /* a place beyond the picture is shown where the way leaves it */
+    if (!seen([x, y])){ let best = 1e9; const p = [x, y]; for (const l of [...bridges(lines), ...lines].map(l => l.map(project))) for (let i = 1; i < l.length; i++) for (let k = 0; k <= 20; k++){ const q = l[i].slice(0, 2).map((v, j) => lerp(l[i - 1][j], v, k / 20)), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < best && seen(q)){ best = d; [x, y] = q; } } }
     ctx.beginPath(); ctx.arc(x, y + (places.some(p => p.at === here) ? 6 : 0), 8, 0, 7); ctx.fillStyle = marker(ride.t); ctx.fill(); ctx.strokeStyle = surface; ctx.lineWidth = 5; ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
   } });
   const marker = t => R3D.rgbs(trip.sat ? trip.satCol(trip.sat(t)) : colours().marker);

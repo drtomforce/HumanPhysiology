@@ -59,8 +59,8 @@ const RIDES = [
     stops: ["ureaCycle", "renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct",
       ...(name === "urea-little" ? ["collectingUrea", "recycle", "returnLoop", "returnUp", "returnDistal"] : []), "cd", "papilla", "pelvis", "ureter"].map(id => [id]) })),
   { name: "co2", folder: "heart", file: "co2.html", texts: ["co2-texts.js", "right-heart-texts.js"],
-    scripts: ["right-heart.js", "right-heart-way.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "co2.js", "co2-page.js"], doors: 10,
-    stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["toLungs"],["haldane"],["intoAlveolus"],["bronchiOut"]] },
+    scripts: ["right-heart.js", "right-heart-way.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "co2-muscle.js", "co2-airway.js", "co2.js", "co2-page.js"], doors: 14,
+    stops: [["krebs"],["carbonicAnhydrase"],["venousReturn"],["ivc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["toLungs"],["haldane"],["intoAlveolus"],["bronchiOut"],["windpipeOut"],["noseOut"]] },
   { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
   { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
@@ -233,11 +233,11 @@ async function checkRide(browser, base, dir, timed, spec) {
   if (spec.name === "red-cell") await checkCell(page);
   if (spec.name === "co2") {
     const seen = await page.evaluate(() => {
-      const sac = trip.scenes.at(-1), release = trip.stops.find(s => s.id === "haldane");
-      return [[release.t, release.still, trip.end, 0].map(t => { ride.to(t); return trip.gauge(ride.t).text; }),
+      const sac = trip.scenes[7], [taken, release] = ["carbonicAnhydrase", "haldane"].map(id => trip.stops.find(s => s.id === id));
+      return [[0, taken.still, release.t, release.still, trip.end, taken.still, 0].map(t => { ride.to(t); return trip.gauge(ride.t).text; }),
         [0, sac.end].map(t => sac.roomAt(sac.position(t)))];
     });
-    assert.deepEqual(seen, [["HCO₃⁻", "CO₂", "CO₂", "HCO₃⁻"], ["sac", "duct"]]);
+    assert.deepEqual(seen, [["CO₂", "HCO₃⁻", "HCO₃⁻", "CO₂", "CO₂", "HCO₃⁻", "CO₂"], ["sac", "duct"]]);
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);

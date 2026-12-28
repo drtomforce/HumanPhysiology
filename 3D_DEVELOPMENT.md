@@ -247,12 +247,12 @@ Throat and muscles await owner review (see Status). Work on one ride at a time i
    - Blocked: direct 4.0 / 26.0 ms per frame (508 faces, glomerulus), recycling 3.1 / 15.0 (512 faces, drainage), both over 12 ms at 4×. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the kidney page. Recheck on the reference machine and run the complete timed suite before merging. All seven quick checks passed.
 2. Review the liver cell inset alongside `lab/liver/closeup.html`. Add lobule context before promotion. Molecular size, membrane gaps, timing and the chosen paths are illustrative. Hydration drives the model readings. Neither route predicts an individual molecule’s fate.
 
-### Paused — CO₂ from muscle to breath (`breath:co2Out`)
+### Owner review — CO₂ from muscle to breath (`breath:co2Out`)
 
-1. Verify the prototype in `lab/rides/heart/co2.html` through the right heart, pulmonary capillary, red cell, air sac and alveolar duct. Check HCO₃⁻ → CO₂ and the reverse when scrubbing. The gold atom tracks carbon. The clock, molecule size and compressed distances are illustrative.
-   - Blocked: CO₂ alone measured 5.3 / 16.1 ms per frame (523 faces), over both budgets. Recheck on the reference machine. CO₂ and oxygen browser tests reported ERR_EMPTY_RESPONSE on exit (Google Fonts on the heart page). Quick checks passed after syncing main at 6273982. Rerun the full timed suite and quick checks before merging.
-2. Add the thigh muscle and tissue capillary. Show bicarbonate formation and exchange with plasma. Route blood through the inferior vena cava before the right atrium. The prototype starts in the superior vena cava and must not be joined to the thigh there.
-3. Extend the outward path from the alveolar duct through the airways using the lung and throat models. Check that the wait for expiration and changes of scale are clear. Compare with oxygen before owner review.
+1. Review `lab/rides/heart/co2.html`, now whole: thigh muscle, red cell, band 3, leg vein, inferior vena cava, right heart, lung, windpipe, nose. Compare it with the oxygen ride. The clock, molecule sizes and shortened distances are illustrative, and the way through the larger airways starts in a main bronchus.
+   - Fact: band 3 carries one ion at a time, a chloride ion in for each bicarbonate out.
+   - Fact: valves in the deep leg veins open when the muscles round them squeeze, and stop the blood from falling back.
+   - Fact: the vocal folds stand apart while we breathe out.
 
 ### Next — rides in existing models
 

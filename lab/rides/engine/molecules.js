@@ -41,7 +41,7 @@ const Molecules = (() => {
         for (const s of [1, -1]){ still.push({ p: [X, Y, z + s * .2], room: "cell", size: .066, paint(ctx, q){ const a = mist(q.d); if (a > .05) ball(ctx, q.x, q.y, q.r, colour, a); } }); if (d < .75) tails.push({ a: [X, Y, z + s * .17], b: [X + jig(3), Y + jig(4), z + s * .02], w: .012, colour: R3D.rgb("#d9b98a") }); }
       }
     }
-    still.push(...o.proteins(wave));
+    still.push(...o.proteins(wave)); for (const s of still) s.through = true; /* nothing here hides them: the wall lies outside them all */
     const out = { rooms, portals: [], path, position, roomAt: () => "cell", doors: [], stops: o.stops, start: 0, end: o.end, lag: LAG, up: [0, 1, 0], place, rest(){}, pose(t){ now = t; }, clearance: (room, p) => within(hull.axis, p), sheets: o.sheets,
       sprites: t => { const z = eyeZ(t); return still.filter(s => s.p[2] < z + 1 && s.p[2] > z - DEEP); }, travellerSize: .036, drawTraveller: o.draw || ((ctx, q) => Molecules.oxygen(ctx, q.x, q.y, q.r, q.t * 40, 1, true)) };
     return out;

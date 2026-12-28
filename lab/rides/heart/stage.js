@@ -7,7 +7,7 @@ function rideStage(trip, options){
       const mix = R3D.cmix, myo = hex("--myo"), blue = hex("--blood-co2"), red = hex("--blood-o2"), pale = [250, 226, 214];
       return { deep: [44, 20, 34], vein: mix(mix(blue, pale, .42), myo, .18), atrium: mix(mix(myo, pale, .3), blue, .2), ventricle: mix(mix(myo, pale, .22), blue, .1), artery: mix(mix(blue, pale, .38), myo, .3),
         lungVein: mix(mix(red, pale, .55), myo, .2), leftAtrium: mix(mix(myo, pale, .36), red, .12), leftVentricle: mix(mix(myo, pale, .2), red, .14), aorta: mix(mix(red, pale, .5), [240, 190, 130], .25),
-        airSide: [238, 222, 210], tissueSide: mix(myo, pale, .3), muscleSide: mix(myo, pale, .08), muscleLight: mix(mix(myo, pale, .3), red, .1), coronary: mix(mix(red, pale, .42), [240, 190, 130], .2), strand: mix(myo, pale, .2), valve: [246, 234, 211], rim: mix(myo, pale, .55), marker: hex("--cond") };
+        airSide: [238, 222, 210], airway: [232, 170, 158], cartilage: [246, 226, 214], tissueSide: mix(myo, pale, .3), muscleSide: mix(myo, pale, .08), muscleLight: mix(mix(myo, pale, .3), red, .1), coronary: mix(mix(red, pale, .42), [240, 190, 130], .2), strand: mix(myo, pale, .2), valve: [246, 234, 211], rim: mix(myo, pale, .55), marker: hex("--cond") };
     },
     outside(node, more){ const model = conductionModel(node, { reducedMotion: true, ...more }); Object.assign(model.cam, { labels: "chambers", layers: true }); return model; },
     show: Recording.show,

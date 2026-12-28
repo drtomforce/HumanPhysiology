@@ -23,7 +23,7 @@
    },
    {
     "id": "ss",
-    "label": "Steady state after",
+    "label": "90% of steady state after",
     "unit": "days"
    }
   ],
@@ -119,8 +119,8 @@
     "title": "Repeating the dose: the level builds to a steady state",
     "intro": {
      "ms": "Each dose adds to what is left of the last one, so the level climbs until what leaves between doses equals what each dose adds. Change the dose, the interval, the kidneys, the liver or the albumin and watch the level move against the window where the drug works.",
-     "hs": "After about four to five half-lives a regular dose reaches steady state: the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance. A drug with a short half-life swings widely, one with a long half-life barely moves. The window is the range where the drug works without harm.",
-     "college": "Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives, accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.",
+     "hs": "After about four to five half-lives a regular dose reaches steady state (the readout gives the time to 90% of it, a little over three half-lives): the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance. A drug with a short half-life swings widely, one with a long half-life barely moves. The window is the range where the drug works without harm.",
+     "college": "Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives (the readout gives the time to 90% of it, ≈ 3.3 for a first-order drug), accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.",
      "phd": "Clearance has hepatic and renal components that respond to the liver's flow and enzymes, the GFR and the unbound fraction. Phenytoin's hepatic clearance falls with level (Michaelis–Menten on the unbound drug), so its average is Km·R/(Vmax − R) and the dose–level relation is steeply non-linear (Richens 1975). Key sources: Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Richens & Dunlop 1975 (Lancet 2:247)."
     }
    },
@@ -414,8 +414,8 @@
     "kidney": {
      "ms": "With a GFR of {gfr} mL/min, the kidneys clear less: the half-life is {th} hours and the average level is {ratio} times the usual.",
      "hs": "At a GFR of {gfr} mL/min the drug is cleared at {cl} L/h (usual {clRef}), so the half-life is {th} h (usual {thRef}), steady state takes {ss} and the average level is {cavg} {unit}, {ratio} times the usual.",
-     "college": "GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.",
-     "phd": "GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%."
+     "college": "GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); 90% of steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.",
+     "phd": "GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, 90% of steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%."
     },
     "binding": {
      "ms": "With albumin at {alb} g/L, {fu}% of the drug is free instead of {fuRef}%. The level you measure reads {lowPct}% of usual, but the free drug, the part that works, is {freeRatio} times what it was.",
@@ -425,15 +425,15 @@
     },
     "dose": {
      "ms": "{dose} {tau} for {days}: the level swings between {cmin} and {cmax} {unit}, averaging {cavg}, and is {inWin} {win}% of the time.",
-     "hs": "{dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; steady state after {ss}.",
-     "college": "{dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; steady state after {ss}.",
-     "phd": "{dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; steady state after {ss}; effect {effTr}–{effPk} {effU}."
+     "hs": "{dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; 90% of steady state after {ss}.",
+     "college": "{dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; 90% of steady state after {ss}.",
+     "phd": "{dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; 90% of steady state after {ss}; effect {effTr}–{effPk} {effU}."
     },
     "sat": {
      "ms": "Phenytoin's enzymes are close to their limit, so a change in dose makes a bigger change in level: {dosePct}% of the usual dose gives {ratio} times the usual average level.",
      "hs": "Phenytoin's liver enzymes saturate, so clearance falls as the level rises: {dosePct}% of the usual dose gives {ratio} times the usual level, and the half-life lengthens to {th} h.",
      "college": "Saturable (Michaelis–Menten) metabolism: {dosePct}% of the dose gives {ratio}× the average level (Css = Km·R/(Vmax − R)), t½ {th} h (usual {thRef}).",
-     "phd": "Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, steady state after {ss}."
+     "phd": "Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, 90% of steady state after {ss}."
     },
     "window": {
      "ms": "The level reaches {cmax} {unit} at the peak and {cmin} at the trough; {winIs}. The effect ({eff}) moves between {effTr} and {effPk} {effU}.",
@@ -556,7 +556,7 @@
      ],
      "ms": "An 84-year-old with atrial fibrillation and kidney failure is given digoxin 250 µg a day, the dose that suited her younger sister. The drug leaves by the kidneys, so it builds up for weeks: nausea, yellow vision and a slow pulse follow.",
      "hs": "Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.",
-     "college": "At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, with a steady state after about two weeks: toxic (> 2 µg/L) from the second week.",
+     "college": "At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, 90% of the way to steady state after about two weeks: toxic (> 2 µg/L) from the second week.",
      "phd": "Digoxin's ~70% renal clearance halves at GFR 25; with hypokalaemia (the 'sensitivity' control) the toxic threshold falls further. Reducing the dose (62.5–125 µg), checking the level at least 6 hours post-dose and the potassium are the standard measures."
     },
     {

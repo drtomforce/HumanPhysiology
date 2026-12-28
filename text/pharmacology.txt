@@ -13,7 +13,7 @@ Text is given at four reading levels: Middle school, High school, College and Ph
 Each opens at https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html#<id> (add ?view=full to unfold everything).
 
 - **From the gut to the kidneys: where does one dose go?** (#map): A tablet is absorbed in the gut and goes into the portal vein, which takes it through the liver before anywhere else: the first pass.
-- **Repeating the dose: the level builds to a steady state** (#course): After about four to five half-lives a regular dose reaches steady state: the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance.
+- **Repeating the dose: the level builds to a steady state** (#course): After about four to five half-lives a regular dose reaches steady state (the readout gives the time to 90% of it, a little over three half-lives): the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance.
 - **The level is not the effect** (#effect): The effect follows the level at the site of action, which trails the blood by a delay set by the drug.
 - **The same dose in four people** (#people): A dose that suits a healthy adult is too much for someone whose kidneys or liver clear the drug more slowly, and too little for someone whose liver is switched up.
 - **A drug through every system** (#systems): Every system plays a part: the gut absorbs, the liver clears, the blood carries, the tissues store, the kidneys excrete, and the brain or heart is where the drug acts.
@@ -105,9 +105,9 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **Middle school:** Each dose adds to what is left of the last one, so the level climbs until what leaves between doses equals what each dose adds. Change the dose, the interval, the kidneys, the liver or the albumin and watch the level move against the window where the drug works.
 
-**High school:** After about four to five half-lives a regular dose reaches steady state: the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance. A drug with a short half-life swings widely, one with a long half-life barely moves. The window is the range where the drug works without harm.
+**High school:** After about four to five half-lives a regular dose reaches steady state (the readout gives the time to 90% of it, a little over three half-lives): the level swings between a peak after each dose and a trough before the next, around an average set by dose ÷ clearance. A drug with a short half-life swings widely, one with a long half-life barely moves. The window is the range where the drug works without harm.
 
-**College:** Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives, accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.
+**College:** Average steady-state level = F·dose/(CL·τ), time to steady state ≈ 4.5 half-lives (the readout gives the time to 90% of it, ≈ 3.3 for a first-order drug), accumulation ≈ 1/(1 − e^(−kτ)). The panels show the whole course and the last dosing interval, with the usual regimen of the drug dashed; the readouts compare with it.
 
 **PhD / MD:** Clearance has hepatic and renal components that respond to the liver's flow and enzymes, the GFR and the unbound fraction. Phenytoin's hepatic clearance falls with level (Michaelis–Menten on the unbound drug), so its average is Km·R/(Vmax − R) and the dose–level relation is steeply non-linear (Richens 1975). Key sources: Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics (4th ed.); Richens & Dunlop 1975 (Lancet 2:247).
 
@@ -363,9 +363,9 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** At a GFR of {gfr} mL/min the drug is cleared at {cl} L/h (usual {clRef}), so the half-life is {th} h (usual {thRef}), steady state takes {ss} and the average level is {cavg} {unit}, {ratio} times the usual.
 
-**College:** GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.
+**College:** GFR {gfr} mL/min: CL {cl} L/h (usual {clRef}), t½ {th} h (usual {thRef}); 90% of steady state after {ss}; average {cavg} {unit} ({ratio}× usual), peak {cmax}, trough {cmin}.
 
-**PhD / MD:** GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%.
+**PhD / MD:** GFR {gfr}: CLr scaled to {gfr}% of normal, total CL {cl} L/h, t½ {th} h, 90% of steady state after {ss}; average {cavg} {unit} ({ratio}×), time {inWin} {win}%.
 
 #### Binding
 
@@ -381,11 +381,11 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **Middle school:** {dose} {tau} for {days}: the level swings between {cmin} and {cmax} {unit}, averaging {cavg}, and is {inWin} {win}% of the time.
 
-**High school:** {dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; steady state after {ss}.
+**High school:** {dose} {tau} for {days}: trough {cmin}, peak {cmax} and average {cavg} {unit} (usual average {cavgRef}); {inWin} {win}% of the time; 90% of steady state after {ss}.
 
-**College:** {dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; steady state after {ss}.
+**College:** {dose} {tau} for {days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}× the usual); time {inWin} {win}%; accumulation ratio {accum}; 90% of steady state after {ss}.
 
-**PhD / MD:** {dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; steady state after {ss}; effect {effTr}–{effPk} {effU}.
+**PhD / MD:** {dose} {tau} ×{days}: Cmin {cmin}, Cmax {cmax}, Cavg {cavg} {unit} ({ratio}×); {win}% {inWin}; R {accum}; 90% of steady state after {ss}; effect {effTr}–{effPk} {effU}.
 
 #### Sat
 
@@ -395,7 +395,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Saturable (Michaelis–Menten) metabolism: {dosePct}% of the dose gives {ratio}× the average level (Css = Km·R/(Vmax − R)), t½ {th} h (usual {thRef}).
 
-**PhD / MD:** Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, steady state after {ss}.
+**PhD / MD:** Michaelis–Menten on the unbound drug (Vmax 400 mg/day, Km 4 mg/L at fu 0.1): dose ×{dosePct}% gives ×{ratio} on Cavg; t½ {th} h, 90% of steady state after {ss}.
 
 #### Window
 
@@ -463,7 +463,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **High school:** Digoxin 250 µg a day with a GFR of 25 mL/min: the half-life roughly doubles to about four days and the level climbs for two weeks to over 2 µg/L, well above the window.
 
-**College:** At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, with a steady state after about two weeks: toxic (> 2 µg/L) from the second week.
+**College:** At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, 90% of the way to steady state after about two weeks: toxic (> 2 µg/L) from the second week.
 
 **PhD / MD:** Digoxin's ~70% renal clearance halves at GFR 25; with hypokalaemia (the 'sensitivity' control) the toxic threshold falls further. Reducing the dose (62.5–125 µg), checking the level at least 6 hours post-dose and the potassium are the standard measures.
 

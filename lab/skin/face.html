@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facial ageing • The eye and cheek</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="../../organs/skin.html">Skin deep dive ↗</a></header>
+<article id="faceLab">
+<h1>Beyond the surface</h1>
+<p>Why can the area under the eyes look darker? Explore how cheek shape, pigment and light interact as the face changes with age.</p>
+<main>
+<section>
+<h2>From eyelid to cheek</h2>
+<div class="fig-tools" role="group" aria-label="View of the face">
+<button data-angle="0">Front</button><button data-angle="-40">Left</button><button data-angle="40">Right</button><button data-angle="-78">Profile</button><button id="faceSpin" aria-pressed="false">Spin</button>
+</div>
+<canvas id="portrait" height="475" role="img" aria-label="Three-dimensional facial relief. Drag or use arrow keys to turn the head." data-export-name="Eye and cheek, 3D" tabindex="0"></canvas>
+<small>Drag or use arrow keys to turn. Each deeper view opens a window over one eye and cheek.</small>
+<div class="fig-tools" role="group" aria-label="Depth of cutaway">
+<button data-depth="0" aria-pressed="true">Skin</button><button data-depth="1">Fat</button><button data-depth="2">Muscle</button><button data-depth="3">Bone</button>
+</div>
+<p id="structure" aria-live="polite"></p>
+</section>
+<section>
+<h2>What makes a shadow?</h2>
+<p>Start with light from above. Reduce cheek fullness, then bring the light towards the front. Repeat with more pigment.</p>
+<div class="fig-tools" role="group" aria-label="Examples">
+<button id="hollow">Deeper hollow</button><button id="colour">More pigment</button><button id="both">Both</button><button id="faceReset">Reset</button>
+</div>
+<div class="faceInputs">
+<label>Cheek fullness<input type="range" min="0" max="4" value="3" id="fullness"><output for="fullness"></output></label>
+<label>Under-eye pigment<input type="range" min="0" max="4" value="0" id="pigment"><output for="pigment"></output></label>
+<label>Light elevation<input type="range" min="0" max="85" value="55" id="elevation"><output for="elevation"></output></label>
+<label>Base skin tone<input type="range" min="0" max="4" value="1" id="tone"><output for="tone"></output></label>
+<label>Fine lines<input type="range" min="0" max="4" value="1" id="lines"><output for="lines"></output></label>
+</div>
+<p id="finding" aria-live="polite"></p>
+<h3>What changes with age?</h3>
+<p>Skin can thin and lose collagen. The volume and position of facial fat can also change. A hollow where the lower lid meets the cheek can become more visible under overhead light. These changes vary between people.</p>
+<p>The model holds bone and muscle shape fixed. Fine lines change the surface pattern independently of cheek volume. Vessels, swelling and other causes are outside this model.</p>
+<details><summary>Evidence and limits</summary>
+<p>See <a href="../../explore/lifespan.html">Lifespan</a> for age and dermal collagen, <a href="../../organs/eyes.html">Eyes</a> for eyelid closure and <a href="../../organs/skin.html">Skin</a> for pigment and subcutaneous fat.</p>
+<p>Further reading on <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Periorbital+Hyperpigmentation%3A+A+Comprehensive+Review">periorbital hyperpigmentation</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/?term=facial+aging+fat+compartments+midface+review">midface ageing</a>.</p>
+<p>The cutaway combines superficial and deep fat into a single teaching view. Shapes and colours are schematic. The sliders have no clinical units and cannot predict ageing, diagnose dark circles or estimate treatment effects.</p></details>
+</section>
+</main>
+</article>
+<script src="../shared/r3d.js"></script><script src="face.js"></script></html>

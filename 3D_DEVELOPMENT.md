@@ -157,6 +157,8 @@ In the lab, waiting for owner review (not on the site yet):
 
 | Organ | Lab check | To review |
 |---|---|---|
+| Skin | `node lab/tests/lab-check.mjs skin` | [Beneath the surface](lab/skin/index.html). Compare the same age with different UV histories, then change age at low exposure. Check that hydration changes fine texture without altering the dermis. Try side lighting and turn both patches. In the anatomy view compare eczema with and without emollient at noon and during the run. Paired rotation 0.25 / 1.67 ms, anatomy 0.81 / 4.19 ms and 1,303 / 978 faces. See `lab/skin/README.md` for assumptions. Fact: dermal thickness and collagen decline with age. Fact: chronically sun-exposed skin can show fragmented collagen, abnormal elastic material and deeper creases. Fact: dry skin can have rougher surface texture. |
+| Skin, eye and cheek | `node lab/tests/lab-check.mjs skin` | [Beyond the surface](lab/skin/face.html), 3,840 / 2,808 faces and 1.73 / 7.84 ms per frame. Compare Deeper hollow with More pigment under overhead and frontal lighting. Turn each dissection window in profile. Verify the simplified anatomy and omitted structures in `lab/skin/README.md`. Fact: facial fat volume and distribution can change with age. Fact: a lid–cheek hollow can cast a shadow, and pigment can contribute to under-eye darkness. Fact: the orbital rim meets the cheekbone below and laterally. |
 | Throat: one swallow | `node lab/tests/lab-check.mjs throat` | 1.8 / 9.3 averaged over frames in cloud tests, redrawn 30 times a second (one redraw at 4× is about twice that), 1,449 faces cut open. The check saves full turns from four heights at four moments, and with bread, a stroke and choking (`throat-turn-*.png`). Compare a sip of water with and without A stroke at -0.5 and 0.3 s, then tick Thicken drinks. Look from behind with Whole. Compare bread, which goes over the epiglottis in one piece, with a drink. Judge whether the two streams round the larynx are clear. `lab/throat/README.md` lists what is illustrative. Checked for it, from abstracts: liquid splits round the larynx and rejoins in the hypopharynx, while solid food crosses the pharynx in the midline (PMID 8978345), and most swallows of healthy adults favour neither side (PMID 33709036). Fact: the inverted epiglottis bends, its tip pointing down behind the arytenoids. If it is liked, the vocal folds from above are the linked close-up |
 | Muscles: whole muscle, one sarcomere | `node lab/tests/lab-check.mjs muscles` | Muscle 2.1 / 9.2, 2,850 faces cut open, redrawn 30 times a second. Sarcomere 1.7 / 8.1, 3,019 faces, redrawn 20 times a second. These are averages over frames in cloud tests, and one redraw at 4× is about two and three times as long. The check saves full turns from five heights (`muscles-turn-*.png`). Play the run, then tick A cramp and Stretch it. In the sarcomere compare No impulses with 50 a second, then set ATP to 0. Judge whether the steps out of the cut read as one zoom, and whether 20 pictures a second are smooth enough. `lab/muscles/README.md` lists what is illustrative. Fact: each thick filament lies among six thin ones, and each thin one among three thick ones. Fact: a muscle keeps nearly the same volume as it shortens, so it gets thicker. If it is liked, the fibres of one motor unit, scattered through the muscle and called up with effort, are a good next step |
 
@@ -180,7 +182,7 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-Throat and muscles await owner review (see Status). No further model or ride has been selected.
+Throat, muscles and skin await owner review (see Status). No further model or ride has been selected.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
@@ -206,7 +208,7 @@ The selected list ends with the ageing red cell.
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
-Organs without a 3D model: blood, bones, glands, reproductive, skin.
+Organs without a 3D model: blood, bones, glands, reproductive.
 
 ## Blueprint for the other organs
 

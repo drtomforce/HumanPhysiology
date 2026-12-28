@@ -1,0 +1,57 @@
+# Skin • surface and barrier
+
+Open index.html from disk. Compare healthy, eczema and eczema with emollient
+at noon, then during the run at 18:00. The anatomy figure and the model use
+the same skinNow() snapshot from organs/skin.html's dayState(hour). P.barrier
+sets TEWL (g/m²/h) and the number and speed of water markers. P.stype (I–VI)
+changes the pigment caps in the basal layer. Skin blood flow (sbf, L/min)
+tints the dermis and changes flow. Sweat (sw, L/h) fills the duct and bead.
+The day slider samples the day, not the separate heat experiment.
+
+Call step(dt, real) in seconds and draw() while visible. On input, update
+the snapshot and draw even when paused. focusPart uses page IDs corneum,
+basale, reticular, collagen, follicle, sebaceous, eccrine, capillary,
+hypodermis. The reference keeps additional detail in its two insets.
+Lengths, relief, colours and marker sizes are illustrative. No individual
+complexion, wrinkle depth or response to a product is predicted.
+
+## Age and UV comparison
+
+The two patches share camera, surface hydration and lighting. The age comparison
+changes dermal thickness and bundle count. The UV comparison keeps the same
+age state and changes collagen continuity, elastic material and crease relief.
+Lighting changes shading only. Hydration changes only the fine relief of the
+outer layer. Compare the front section and the surface from above in each case.
+The angles are degrees above the skin plane, and the presets have no numeric
+age, hydration, exposure or treatment calibration. The colour palette is
+illustrative. This model is independent of the daily inputs below it.
+
+### Evidence for review
+
+- See the Skin section of text/lifespan.txt for age-related thinning and
+  collagen loss, and the reticular dermis and UVA entries of text/skin.txt
+  for elastic fibres, UV damage and solar elastosis.
+- Fisher et al. (1997), PMID 9358139, is recorded as fisher1997 in the
+  fact-check ledger for UV induction of matrix metalloproteinases. Exposure
+  in that study does not calibrate the illustration of cumulative damage.
+- For surface dryness see the lipid entry in text/skin.txt. The creases,
+  apparent roughness and lighting response are teaching examples. The
+  hydration setting is independent of the water loss rate in the daily model.
+
+## Eye and cheek
+
+Open face.html. Compare a deeper lid–cheek groove under frontal and overhead
+light with extra pigment at the same light angles. The geometric control
+changes cheek projection. The pigment control changes surface absorption.
+Use Skin, Fat, Muscle and Bone to inspect one side while retaining the
+other for orientation. The presets do not represent ages or conditions.
+The facial relief uses its own camera, with step(dt, real) in seconds,
+draw() and focusPart(id) for skin, fat, muscle and bone. The light angle
+is in degrees above frontal. All other inputs are ordinal illustrations.
+
+The colour map is generated in head coordinates. It illustrates fine lines
+and the dissection window on the same relief. The bone view omits orbital
+contents, and the muscle view isolates orbicularis oculi. The model omits
+ears, hair and individual fat compartments. Check facial anatomy and the
+effect of fat distribution against the linked clinical literature before
+promotion. Neither an age trajectory nor a treatment response is inferred.

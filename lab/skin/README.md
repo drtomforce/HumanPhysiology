@@ -37,3 +37,21 @@ illustrative. This model is independent of the daily inputs below it.
 - For surface dryness see the lipid entry in text/skin.txt. The creases,
   apparent roughness and lighting response are teaching examples. The
   hydration setting is independent of the water loss rate in the daily model.
+
+## Eye and cheek
+
+Open face.html. Compare a deeper lid–cheek groove under frontal and overhead
+light with extra pigment at the same light angles. The geometric control
+changes cheek projection. The pigment control changes surface absorption.
+Use Skin, Fat, Muscle and Bone to inspect one side while retaining the
+other for orientation. The presets do not represent ages or conditions.
+The facial relief uses its own camera, with step(dt, real) in seconds,
+draw() and focusPart(id) for skin, fat, muscle and bone. The light angle
+is in degrees above frontal. All other inputs are ordinal illustrations.
+
+The colour map is generated in head coordinates. It illustrates fine lines
+and the dissection window on the same relief. The bone view omits orbital
+contents, and the muscle view isolates orbicularis oculi. The model omits
+ears, hair and individual fat compartments. Check facial anatomy and the
+effect of fat distribution against the linked clinical literature before
+promotion. Neither an age trajectory nor a treatment response is inferred.

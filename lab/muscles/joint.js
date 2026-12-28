@@ -5,8 +5,8 @@ function jointStage(center){
   const stage=muscleStage($("canvas"),{yaw:34,pitch:9},center,1,1);
   const {model,loft,low,paint}=stage;
   const contours=[];
-  function segment(id,profile,color,flat=1){
-    const n=low?8:14;
+  function segment(id,profile,color,flat=1,sides=14){
+    const n=low?Math.min(8,sides-2):sides;
     const m=loft(id,profile.length,n,(i,j)=>{
       const [t,r]=profile[i], a=j*2*Math.PI/n;
       return [t,r*Math.cos(a),r*Math.sin(a)*flat];
@@ -48,8 +48,48 @@ function jointStage(center){
     }
     g.restore();
   }
-  model.draw=()=>paint(outline);
-  return {model,segment};
+  // Leave room for labels without shrinking a horizontal limb into
+  // the square inscribed in the canvas. Limit zoom on end-on views.
+  const view=model.cam;
+  model.draw=()=>{
+    const baseRadius=center.least;
+    const yaw=view.yaw*Math.PI/180,pitch=view.pitch*Math.PI/180;
+    const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const w=model.node.clientWidth,h=model.node.clientHeight;
+    let across=0,above=0;
+    for(const m of model.meshes){
+      const p=m.hp;
+      for(let i=0;i<p.length;i+=3){
+        const x=p[i]-center.c[0],y=p[i+1]-center.c[1],z=p[i+2]-center.c[2];
+        across=Math.max(across,Math.abs(cy*x+sy*z));
+        above=Math.max(above,Math.abs(cp*y-sp*(cy*z-sy*x)));
+      }
+    }
+    center.least=Math.max(baseRadius*.72,Math.min(w,h)*Math.max(1.23*across/w,1.08*above/h));
+    paint(outline);
+    center.least=baseRadius;
+  };
+  // Horizontal oval sections, from the inferior tip to the superior rim.
+  // Optional transform carries the whole surface with a moving bone.
+  function plate(id,rows,color){
+    const n=low?8:12;
+    const m=stage.face(loft(id,rows.length,n,(i,j)=>{
+      const [x,y,z,rx,rz]=rows[i],a=2*Math.PI*j/n;
+      return [x+rx*Math.cos(a),y,z+rz*Math.sin(a)];
+    },color));
+    return (c,s,tx,ty)=>{
+      const {hp,rest}=m;
+      for(let i=0;i<hp.length;i+=3){
+        hp[i]=tx+c*rest[i]-s*rest[i+1];
+        hp[i+1]=ty+s*rest[i]+c*rest[i+1];
+      }
+    };
+  }
+  // Constant-topology curved struts for the ribs and shoulder girdle.
+  function arch(id,points,r,color){
+    return stage.pipe(id,stage.curve(points,points.length*2),r,color,low?5:7);
+  }
+  return {model,segment,plate,arch,loft,low};
 }
 function recruited(effort){
   const drive=driveFor(effort);
@@ -65,7 +105,10 @@ function mountJoint(model,change,bend,limit,increase,decrease,direction,pose){
   if(play.textContent==="Pause") play.click();
   play.addEventListener("click",()=>{
     if(play.textContent!=="Pause") return;
-    if(primary.value==="hold") primary.value=+bend.value===limit?decrease:increase;
+    if(primary.value==="hold"){
+      const atEnd=+bend.value===(direction(increase)>0?limit:0);
+      primary.value=atEnd?decrease:increase;
+    }
     const end=direction(primary.value)>0?limit:0;
     if(+bend.value===end) bend.value=limit-end;
     bend.sync();experiment.refresh();

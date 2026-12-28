@@ -13,6 +13,8 @@ export async function checkBiceps(browser, base, dir, timed) {
       const near=(a,b)=>distance(a,b)<.001;
       const end=m=>m.hp.slice(-3);
       const cord=mesh("tendon");
+      check(mesh("clavicle") && mesh("humerus"),"shoulder girdle");
+      const ulna=mesh("ulna");
       for(const grip of ["up","down"]){
         palm.value=grip;
         const volume={},previous={short:0,long:0};
@@ -23,6 +25,8 @@ export async function checkBiceps(browser, base, dir, timed) {
           const r=mesh("radius"),p=end(cord);
           const axis=r.hp;
           const wrist=end(r);
+          check(Math.hypot(...ulna.hp.slice(0,3))<2.2,"ulna left elbow");
+          check((wrist[2]>end(ulna)[2])===(grip==="up"),"radius must cross ulna");
           const onAxis=axis.slice(0,3).map((x,i)=>x+(wrist[i]-x)/6);
           check(distance(p,onAxis)<1,"insertion outside radius");
           for(const id of ["short","long"]){

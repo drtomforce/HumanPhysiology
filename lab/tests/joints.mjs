@@ -62,12 +62,17 @@ export function checkQuadriceps(...args){
     const meshes=id=>organ.meshes.filter(m=>m.part===id);
     const [upper,lower]=meshes("tendon"),patella=meshes("patella")[0];
     const end=m=>m.hp.slice(-3);
+    const fibula=meshes("fibula")[0];
+    const hip=meshes("pelvis")[0];
+    const rim=hip.hp[hip.hp.length-2]-hip.hp[1];
     for(const movement of ["lift","stand","lower","sit"]){
       let last;
       for(let a=0;a<=90;a++){
         bend.value=a;kneecap.checked=true;change(movement);
         const {arm,reach,force}=organ.state;
         check(Math.abs(arm*force-reach*9.81*10)<1e-6,"torque");
+        check(Math.abs(hip.hp[hip.hp.length-2]-hip.hp[1]-rim)<.001,"pelvis tilted with thigh");
+        check(Math.abs(dist(end(fibula),end(meshes("tibia")[0]))-Math.hypot(1,.5,2.28))<.001,"fibula detached");
         const pivot=end(upper);
         check(dist(pivot,lower.hp)<.001,"broken tendon");
         const mid=end(patella).map((v,i)=>(v+patella.hp[i])/2);
@@ -102,8 +107,21 @@ export function checkPectoral(...args){
     check(sheet.length===15,"fan");
     const arm=organ.meshes.find(m=>m.part==="arm").hp;
     const tendon=organ.meshes.find(m=>m.part==="tendon").hp;
+    const ribs=organ.meshes.filter(m=>m.part==="ribs");
+    check(organ.meshes.some(m=>m.part==="scapula"),"shoulder socket");
+    const ribLimit=Math.max(...ribs.flatMap(m=>Array.from(m.hp).filter((_,i)=>i%3===2).map((z,i)=>z+m.hp[i*3]/8)));
     for(const movement of ["push","across"]) for(const position of ["low","high"]){
       path.value=movement;raised.value=position;
+      // Increasing the angle closes the fly, but advances the press.
+      const axis=movement==="push"?2:0;
+      bend.value=35;change("out");
+      const start=arm[arm.length-3+axis];
+      organ.tick(1);
+      const outward=arm[arm.length-3+axis];
+      const speed=Math.abs(organ.state.angle-35);
+      bend.value=35;change("return");organ.tick(1);
+      check(outward>start && arm[arm.length-3+axis]<start,"reversed "+movement);
+      check(Math.abs(organ.state.angle-35)<speed,"return must be slower");
       train.value="strength";
       for(let angle=0;angle<=65;angle++){
         bend.value=angle;change("hold");
@@ -111,16 +129,21 @@ export function checkPectoral(...args){
         check(Math.abs(state.arm*state.force-28*load.value)<.001,"torque");
         check(position==="low"?state.upper>state.lower:state.lower>state.upper,"regional effort");
         const end=arm.slice(-3),d=end.map((x,i)=>(x-arm[i])/32);
-        const mid=tendon.slice(-3);
-        check(Math.hypot(...mid.map((v,i)=>v-arm[i]-9*d[i]))<1.3,"arm attachment");
+        const row=tendon.length/5;
+        for(let j=4*row;j<tendon.length;j+=3){
+          const q=tendon.slice(j,j+3).map((x,i)=>x-arm[i]);
+          const t=q.reduce((sum,v,i)=>sum+v*d[i],0);
+          check(t>7 && t<11 && Math.hypot(...q.map((v,i)=>v-t*d[i]))<1.3,"tendon insertion");
+        }
+        check(Math.hypot(tendon[0]-tendon[row-3],tendon[1]-tendon[row-2],tendon[2]-tendon[row-1])<.4,"flat tendon");
         for(const m of sheet){
           // A separating plane bounds every face, including its interior.
-          // The rib centrelines lie behind z=3-x/8. The arm is enclosed
+          // Use the outermost rib vertex. The arm is enclosed
           // in a radius 2.1 cylinder along d. Use its normal towards the fan.
           const h=m.hp;
           const nx=-d[2]/Math.hypot(d[0],d[2]),nz=d[0]/Math.hypot(d[0],d[2]);
           for(let i=0;i<h.length;i+=3){
-            check(h[i+2]+h[i]/8>3.77,"rib contact "+movement+position+angle);
+            check(h[i+2]+h[i]/8>ribLimit,"rib contact "+movement+position+angle);
             check((h[i]-19)*nx+h[i+2]*nz>2.1,"arm contact "+movement+position+angle);
           }
         }

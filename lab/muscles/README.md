@@ -29,8 +29,9 @@ Compare the same settings after weights or bed rest. Each head scales
 in both transverse directions by √(mass × resting length / length).
 
 The controls call change, then step and draw via mount. Selection IDs
-are blade, long, short, tendon, radius, hand and load. The limb contour
-stands in for tissue and bones outside this muscle's attachments.
+are blade, clavicle, humerus, long, short, tendon, radius, ulna, hand
+and load. The forearm has two illustrative end positions. The radius
+crosses the ulna in pronation. The hand and shoulder girdle are simplified.
 
 ### The knee
 
@@ -43,17 +44,21 @@ The 38 cm and 40 cm load distances, the kneecap arc, 3 kN reference
 and effort factors shared with the curl are schematic. Removing leverage
 moves the tendon closer to the axis and hides the kneecap. It does not
 simulate an operation. Select rectus, medial, lateral, deep, pelvis,
-femur, tibia, patella, tendon or load. The same change, step, draw calls
+femur, tibia, fibula, patella, tendon or load. The same change, step, draw calls
 as the biceps apply. Hide rectus to see vastus intermedius.
 
 ### The chest
 
 In pectoral.html, select push or reach across, arm low or raised and
-travel in degrees. Play moves out or returns. The control is the applied
+travel in degrees. Move out opens the arm away from the chest.
+Return slowly across chest closes it. For the push, forwards increases
+the sweep and return decreases it. The blue ribbon follows the humerus.
+The ribs show one side of the chest and omit the spine and cartilage.
+The control is the applied
 shoulder sweep, measured from the selected starting position. A transverse
 resistance (N) acts 28 cm down the arm. Balance its moment with a single
 resultant acting along the tendon. All geometry, the 900 N scale and
 relative effort in the two regions are illustrative. Compare the active
 shares for the same resistance in both positions. The upper and lower
 bundles use the same volume scaling and recruitment curve as the curl.
-Select collar, sternum, ribs, upper, lower, tendon, arm or load.
+Select collar, scapula, sternum, ribs, upper, lower, tendon, arm or load.

@@ -3909,7 +3909,8 @@ return {
   }
   function renderPanel(){
     const cur = going();
-    const paths = DATA.paths.map(p => {
+    const goals = DATA.paths.filter(p => p.goal);
+    const rows = l => l.map(p => {
       const done = st.done[p.id], going = cur === p;
       return `<li class="gx-row${going ? " going" : ""}"><button type="button" class="gx-tt" aria-expanded="false" aria-controls="gx-about-${esc(p.id)}" data-gx-about>${DOWN}<span>${esc(p.title)}</span><em>${going ? `Step ${st.step + 1} of ${p.steps.length}` : done ? "Done ✓" : `${p.minutes} min`}</em></button>
         <button type="button" class="gx-b${going ? " primary now" : done ? "" : " primary"}" data-gx-start="${esc(p.id)}" aria-label="${going ? "Continue" : done ? "Again" : "Start"}: ${esc(p.title)}">${going ? "Continue" : done ? "Again" : "Start"}</button>
@@ -3920,7 +3921,8 @@ return {
         <button type="button" role="radio" aria-checked="${st.view === "full"}" data-gx-view="full"><b>Full</b><span>Everything at once</span></button></div>`;
     panel.innerHTML = `<div class="gx-ph"><h2>Guide</h2><button type="button" class="gx-x" data-gx-close aria-label="Close">×</button></div>
       ${cur ? `<div class="gx-cont"><p>You were on <b>${esc(cur.title)}</b>, step ${st.step + 1} of ${cur.steps.length}.</p><button type="button" class="gx-b primary" data-gx-start="${esc(cur.id)}">Continue the tour</button></div>` : ""}
-      <p class="gx-h">Guided tours</p><ul class="gx-paths">${paths}</ul>
+      ${goals.length ? `<p class="gx-h">Start from a goal</p><ul class="gx-paths">${rows(goals)}</ul>` : ""}
+      <p class="gx-h">Guided tours</p><ul class="gx-paths">${rows(DATA.paths.filter(p => !p.goal))}</ul>
       ${questionsBit()}
       ${view}
       ${motion()}
@@ -4024,7 +4026,7 @@ return {
     html.classList.add("gx-touring");
     if (s.open) setOpen(s.open, true);
     if (s.live) makeLive(s.live);
-    if (s.scenario) setScenario(s.scenario);
+    if (s.scenario && setScenario(s.scenario)) setTimeout(() => { if (cur && cur.steps[curIdx] === s) backInView(s); }, 900);
     if (s.do.type === "more"){ s.do._from = $$(s.do.sel).length; s.do._was = [s.do.sel, s.do.also].filter(Boolean).map(q => new Set($$(q))); }
     if (s.scroll === "top") scrollTo({ top: 0, behavior: "smooth" });
     else if (s.scroll){ const n = $(s.scroll); if (n){ if (PHONE()) toTop(n); else n.scrollIntoView({ behavior: "smooth", block: "start" }); } }
@@ -4038,7 +4040,13 @@ return {
     const b = sw.querySelector(".sw-name"); b && b.click();
   }
   /* set the page's ready-made case, unless it is on already */
-  function setScenario(id){ const b = $(`[data-alt-scen="${CSS.escape(id)}"]`); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); }
+  function setScenario(id){ const b = $(`[data-alt-scen="${CSS.escape(id)}"]`); if (b && b.getAttribute("aria-pressed") !== "true"){ b.click(); return true; } return false; }
+  /* a case set by a step opens notes above its target, which can push it off the screen: bring it back */
+  function backInView(s){
+    const n = findTarget(s.target); if (!n || s.scroll === "top") return;
+    const r = n.getBoundingClientRect();
+    if (r.top < topInset() || r.top > innerHeight * .6) toTop((s.scroll && $(s.scroll)) || n);
+  }
   function findTarget(sel){ for (const n of $$(sel)){ const r = n.getBoundingClientRect(); if (r.width || r.height) return n; } return null; }
 
   /* ---------- phones: what the sheet must leave free ---------- */

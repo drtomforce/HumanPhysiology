@@ -19,8 +19,8 @@
      - the Guide panel counts the Predict questions done and offers one to go on with: on this page, then on another;
        an answer's What next offers a question not done yet, and when all are done, the page's tour; a finished tour
        offers a question on its page;
-     - each everyday question in the body's side panel opens its explore page at the section that answers it, in view and
-       unfolded, with its scenario on and the reading level kept, on a desktop and a phone; every explore page has one;
+     - each everyday question in the body's side panel opens its explore or organ page at the section that answers it, in view
+       and unfolded, with its scenario on and the reading level kept, on a desktop and a phone; every page has one;
      - on the body in Simple, the side panel folds a system's other journeys, Today's plan, Everyday questions and Look closer: each opens by
        its button or by Ctrl+F, stays as it was left, and Full shows them all;
      - nothing is removed: the calm view ("Simple") with every disclosure open holds the same words as
@@ -628,8 +628,8 @@ for (const [name, viewport] of [["desktop", { width: 1440, height: 900 }], ["pho
   const page = await open();
   const n = await page.locator(".ask-list a").count();
   const pages = await page.evaluate(() => new Set([...document.querySelectorAll(".ask-list a")].map(a => new URL(a.href).pathname)).size);
-  const all = (await readdir(join(root, "explore"))).filter(f => f.endsWith(".html") && f !== "questions.html").length;
-  ok(n === all && pages === all, `${name}: every explore page has its question (${pages} of ${all})`);
+  const all = [...await readdir(join(root, "explore")), ...await readdir(join(root, "organs"))].filter(f => f.endsWith(".html") && f !== "questions.html" && f !== "_template.html").length;
+  ok(n === all && pages === all, `${name}: every explore and organ page has its question (${pages} of ${all})`);
   await page.click(fold); await page.close();   /* open from now on: the reader's choice is kept */
   const one = async i => {
     const page = await open();

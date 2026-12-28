@@ -10,7 +10,7 @@ export async function checkSkin(browser,base,dir,timed){
     assert(source.includes(reference.slice(reference.indexOf(a),reference.indexOf(b)+b.length)));
   }
   let bytes=0, full;
-  for(const file of ["model","page","reference"]) bytes+=Buffer.byteLength(await read("../skin/"+file+".js"));
+  for(const file of ["model","page","reference","appearance"]) bytes+=Buffer.byteLength(await read("../skin/"+file+".js"));
   assert(bytes<60000);
   const errors=[];
   for(const width of [1250,390]){
@@ -18,6 +18,48 @@ export async function checkSkin(browser,base,dir,timed){
     page.on("pageerror",e=>errors.push(e.stack));
     page.setDefaultTimeout(5000);
     await page.goto(base+"/skin/index.html");
+    await page.waitForFunction(()=>window.skinComparison && skinComparison.left.mesh.sp[0]);
+    const profile=()=>page.evaluate(()=>Array.from(skinComparison.right.mesh.hp));
+    const pixels=()=>page.evaluate(()=>document.querySelector("#rightSkin").toDataURL());
+    const initial=await profile(), before=await pixels();
+    await page.screenshot({path:join(dir,"exposure-"+width+".png")});
+    await page.selectOption("#hydration","0");
+    assert.deepEqual(await profile(),initial);
+    assert((await pixels())!==before,"dry texture");
+    const dry=await pixels();
+    await page.locator("#light").fill("85");
+    assert.deepEqual(await profile(),initial);
+    assert((await pixels())!==dry,"lighting");
+    await page.click("#age");
+    assert.notDeepEqual(await profile(),initial);
+    await page.click("#section");
+    const front=await pixels();
+    await page.selectOption("#hydration","2");
+    assert((await pixels())===front,"hydration changed the dermis");
+    await page.click("#oblique");
+    await page.locator("#leftSkin").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>skinComparison.cam.yaw),-10);
+    await page.screenshot({path:join(dir,"age-"+width+".png")});
+    await page.click("#restore");
+    assert.deepEqual(await profile(),initial);
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {left,right,cam}=skinComparison;
+          const start=performance.now();
+          for(let i=0;i<120;i++){
+            cam.yaw+=3; left.draw();right.draw();
+          }
+          return (performance.now()-start)/120;
+        });
+        console.log("skin pair",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+      await session.send("Emulation.setCPUThrottlingRate",{rate:1});
+    }
+    await page.locator("#anatomy").evaluate(el=>el.scrollIntoView());
     await page.waitForFunction(()=>window.organ?.labels.some(l=>l.shown));
     const faces=await page.evaluate(()=>{
       if(document.documentElement.scrollWidth>innerWidth) throw Error("overflow");

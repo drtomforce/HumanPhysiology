@@ -14,7 +14,7 @@ function skinModel(node,select,refresh){
     return m;
   }
   function tube(part,col,points,r,per=1,band=0,rf){
-    const m=scene.tube(part,origin,points,r,col,per,rings,{caps:false,rf});
+    const m=scene.tube(part,origin,points,r,col,per,r<.05?4:rings,{caps:false,rf});
     m.rings.forEach(({c,e,s},i)=>{
       for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
     });
@@ -163,27 +163,46 @@ function skinModel(node,select,refresh){
     }
   }
   const material=m=>m.base;
-  function draw(){
-    update();
-    scene.begin(c.w,c.h,centre);
-    for(const m of meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
-    const items=scene.faces(material,null,active,null,c.ctx);
-    let count=0;
-    for(const item of items){
+  // Blood and water move on every frame. Reuse the projected tissue
+  // and its lighting until the camera, size, selection or physiology changes.
+  const moving=R3D.scene(cam,p=>p,1e7), fixed=[], items=[];
+  const all=meshes.slice();
+  for(const m of [bead,...drops,...cells,...sweat]){
+    meshes.splice(meshes.indexOf(m),1);
+    moving.meshes.push(m);
+  }
+  let yaw,pitch,width,height,selected;
+  function project(layer,out){
+    layer.begin(c.w,c.h,centre);
+    for(const m of layer.meshes) layer.xform(m.hp,m.cp,m.sp,m.n,false);
+    for(const item of layer.faces(material,null,active,null,c.ctx)){
       const m=item.m;
       if(m.hidden){item.visible=false;continue}
-      // Surface appendages are behind the block when viewed from below.
       item.z+=10*(m.band===4 && cam.pitch<0?-4:m.band);
-      items[count++]=item;
+      out.push(item);
     }
-    items.length=count;
+  }
+  function draw(){
+    const rebuild=yaw!==cam.yaw || pitch!==cam.pitch || selected!==active ||
+      width!==node.width || height!==node.height || type!==P.stype ||
+      flow!==skinNow().sbf || barrier!==P.barrier;
+    update();
+    if(rebuild){
+      fixed.length=0;
+      project(scene,fixed);
+      yaw=cam.yaw;pitch=cam.pitch;selected=active;
+      width=node.width;height=node.height;
+    }
+    items.length=0;
+    for(const item of fixed) items.push(item);
+    project(moving,items);
     c.ctx.clearRect(0,0,c.w,c.h);
     scene.paint(c.ctx,items);
   }
   function turn(dx,dy){
     cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-85,85);refresh();
   }
-  const model={node,cam,meshes,step,draw,focusPart(id){active=id},
+  const model={node,cam,meshes:all,step,draw,focusPart(id){active=id},
     pick:(x,y)=>scene.topFace(x,y)?.part};
   R3D.turnable(node,{turn,tap(e){
     const r=node.getBoundingClientRect(), id=model.pick(e.clientX-r.left,e.clientY-r.top);

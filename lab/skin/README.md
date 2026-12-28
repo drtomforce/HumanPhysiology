@@ -14,3 +14,26 @@ basale, reticular, collagen, follicle, sebaceous, eccrine, capillary,
 hypodermis. The reference keeps additional detail in its two insets.
 Lengths, relief, colours and marker sizes are illustrative. No individual
 complexion, wrinkle depth or response to a product is predicted.
+
+## Age and UV comparison
+
+The two patches share camera, surface hydration and lighting. The age comparison
+changes dermal thickness and bundle count. The UV comparison keeps the same
+age state and changes collagen continuity, elastic material and crease relief.
+Lighting changes shading only. Hydration changes only the fine relief of the
+outer layer. Compare the front section and the surface from above in each case.
+The angles are degrees above the skin plane, and the presets have no numeric
+age, hydration, exposure or treatment calibration. The colour palette is
+illustrative. This model is independent of the daily inputs below it.
+
+### Evidence for review
+
+- See the Skin section of text/lifespan.txt for age-related thinning and
+  collagen loss, and the reticular dermis and UVA entries of text/skin.txt
+  for elastic fibres, UV damage and solar elastosis.
+- Fisher et al. (1997), PMID 9358139, is recorded as fisher1997 in the
+  fact-check ledger for UV induction of matrix metalloproteinases. Exposure
+  in that study does not calibrate the illustration of cumulative damage.
+- For surface dryness see the lipid entry in text/skin.txt. The creases,
+  apparent roughness and lighting response are teaching examples. The
+  hydration setting is independent of the water loss rate in the daily model.

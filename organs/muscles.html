@@ -1657,7 +1657,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "Each nerve cell in your spinal cord controls its own group of muscle fibres: a motor unit. To lift a pencil, your brain switches on just a few small units. To lift something heavy, it adds bigger and bigger ones and makes them all fire faster. Slide the effort and watch them join in.",
     "hs": "A motor unit is one motor neuron and all the fibres it supplies, from a few in an eye muscle to over a thousand in a thigh muscle. Units are recruited in order of size: small, slow, tireless units first, large, fast, fatiguing ones last (Henneman’s size principle). Force rises both by recruiting more units and by firing each one faster (rate coding), so its twitches merge into a smooth tetanus.",
     "college": "The pool below has 120 units whose recruitment thresholds span 30-fold and twitch forces 100-fold, with contraction times from 90 ms (slow) to 30 ms (fast), all recruited by 80% of maximal effort, then firing faster up to 30–50 Hz (after Fuglevand et al. 1993). Each impulse must also cross the neuromuscular junction: acetylcholine opens receptors on the end plate, and the end-plate potential is normally 3–4 times what is needed to fire the fibre.",
-    "phd": "Units are typed by fibre: type I by ~46% of the force, IIa ~34%, IIx ~20%, close to vastus lateralis fibre areas (~50 : 35 : 15), with type II fibres a little stronger per area. Each junction has a safety factor of 3.5 × receptor share × release share (× 1.5 on neostigmine), spread ±20% between junctions; transmitter ready for release runs down by 0.3% per impulse and refills with τ ≈ 5 s, so firing fails when the safety factor nears 1, as in myasthenia gravis, where anti-AChR antibodies cut receptor numbers (Patrick & Lindstrom 1973; Drachman 1994)."
+    "phd": "Units are typed by fibre: type I by ~46% of the force, IIa ~34%, IIx ~20%, close to vastus lateralis fibre areas (~50 : 35 : 15), with type II fibres a little stronger per area. Each junction has a safety factor of 3.5 × receptor share × release share (× 1.5 on neostigmine), spread ±20% between junctions (3.5 is a value for mammals in general; human junctions are nearer 2, Slater 2017); transmitter ready for release runs down by 0.3% per impulse and refills with τ ≈ 5 s, so firing fails when the safety factor nears 1, as in myasthenia gravis, where anti-AChR antibodies cut receptor numbers (Patrick & Lindstrom 1973; Drachman 1994)."
    },
    "tetNote": {
     "ms": "At low rates each twitch is separate. Faster, they pile up. Slow units fuse into a smooth pull at about 20–30 a second; fast units need 60 or more.",
@@ -2727,7 +2727,7 @@ canvas.trace{ display:block; width:100%; }
      },
      "reconcile": {
       "ms": "Yes. The nerve always releases a bit less messenger with each signal in a burst. Normally there is plenty to spare, so nothing shows. With most receptors gone, there is no spare, so fibre after fibre stops responding and her force fades. Resting lets the nerve restock.",
-      "college": "Yes. Quantal release normally runs down over the first few stimuli of a train, but the safety factor (normally 3–4×) hides it. With the safety factor at about 1.4×, the rundown drops more and more end plates below threshold: the raster shows impulses blocked and force decrements. Rest restores the readily releasable pool."
+      "college": "Yes. Quantal release normally runs down over the first few stimuli of a train, but the safety factor (3.5× in this model’s healthy muscle; nearer 2× measured in humans) hides it. With the safety factor at about 1.4×, the rundown drops more and more end plates below threshold: the raster shows impulses blocked and force decrements. Rest restores the readily releasable pool."
      }
     },
     {
@@ -2754,10 +2754,12 @@ canvas.trace{ display:block; width:100%; }
     "mF": "down",
     "mMax": "down"
    },
-   "deeper": "The safety factor of neuromuscular transmission is the ratio of the end-plate potential to the threshold needed to fire the fibre, normally 3–4×. Anti-AChR antibodies act by complement-mediated destruction of the junctional folds, cross-linking and internalisation of receptors, and direct block, cutting receptor density and the folds' sodium channel density. Because quantal content falls physiologically over the first few stimuli of a train, a reduced safety factor converts this into a measurable decrement: a fall of more than 10% in compound muscle action potential amplitude at 2–5 Hz is abnormal and, with the clinical picture and antibodies, supports the diagnosis (Lambert–Eaton syndrome also gives a decrement at these rates), and single-fibre EMG shows increased jitter and blocking. Sources: Drachman 1994; Kandel, 6th ed.",
+   "deeper": "The safety factor of neuromuscular transmission is the ratio of the end-plate potential to the threshold needed to fire the fibre. It is usually given as 3–5× in mammals (Wood & Slater 2001), but is only about 2× at human junctions, which release fewer quanta (Slater 2017); this page’s model uses 3.5×. Anti-AChR antibodies act by complement-mediated destruction of the junctional folds, cross-linking and internalisation of receptors, and direct block, cutting receptor density and the folds' sodium channel density. Because quantal content falls physiologically over the first few stimuli of a train, a reduced safety factor converts this into a measurable decrement: a fall of more than 10% in compound muscle action potential amplitude at 2–5 Hz is abnormal and, with the clinical picture and antibodies, supports the diagnosis (Lambert–Eaton syndrome also gives a decrement at these rates), and single-fibre EMG shows increased jitter and blocking. Sources: Drachman 1994; Kandel, 6th ed.",
    "sources": [
     "drachman1994",
-    "kandel6"
+    "kandel6",
+    "wood2001",
+    "slater2017"
    ],
    "leadsTo": []
   },
@@ -2939,7 +2941,7 @@ canvas.trace{ display:block; width:100%; }
    },
    "ecNmj": {
     "ms": "Many nerve signals fail to reach the fibre, so the calcium chain is fine but rarely gets started.",
-    "college": "Safety factor {sf}× (normal 3.5×): the coupling machinery is intact; the failure is upstream, at the junction."
+    "college": "Safety factor {sf}× (3.5× in the healthy model): the coupling machinery is intact; the failure is upstream, at the junction."
    },
    "ecSize": {
     "ms": "The fibres’ size has changed, so their force is {str}% of normal at every length, but the shape of the curves is the same.",
@@ -3397,7 +3399,7 @@ canvas.trace{ display:block; width:100%; }
   ]
  },
  "safety factor": {
-  "def": "How many times bigger the end-plate potential is than needed to fire the fibre (normally 3–4).",
+  "def": "How many times bigger the end-plate potential is than needed to fire the fibre: usually given as 3–5 in mammals, but nearer 2 in humans. The model here uses 3.5.",
   "match": [
    "safety factor"
   ]

@@ -40,7 +40,7 @@ window.loadBodyText = (() => {
   let p = null;
   return () => p = p || new Promise((ok, no) => {
     const s = document.createElement("script"), fail = () => { p = null; s.remove(); no(new Error("static/body-text.js did not load")); };
-    s.src = "static/body-text.js?v=c09f254f4c";
+    s.src = "static/body-text.js?v=c9b0789f2e";
     s.onload = () => window.BODY_TEXT ? ok(window.BODY_TEXT) : fail();
     s.onerror = fail;
     document.head.appendChild(s);

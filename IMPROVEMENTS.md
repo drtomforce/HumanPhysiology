@@ -314,7 +314,7 @@ Moved to [3D_DEVELOPMENT.md](3D_DEVELOPMENT.md): its own branches, rules and que
 The guide, Simple and Full, the calm organ and explore pages and focus mode are on every page (see the README). Still open:
 
 ### 10.1 The guide
-- A way to reach the explore pages other than by a tour or by chips on other pages (a site map in the Guide panel was tried and judged too much).
+- Everyday questions that open an organ page's section (each one so far opens an explore page).
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
 
 ### 10.2 A calm body view
@@ -323,6 +323,7 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.
+- `view=full` in a link that also carries `scenario=` is lost: the engine rewrites the address before the guide reads it.
 
 ## 11. Lab: what the videos teach
 
@@ -335,7 +336,7 @@ A first pass (2026-12-23) read the shot lists of all 156 video projects. Each is
 3. **Say what to watch.** The videos point at one thing ("Watch the blue line: body mass lost"). Focus mode already shows the figure that matters for each scenario; try adding one such line above it, using the videos' wording as a first draft ([7.2](#72-focus-mode)).
 4. **Play the change.** Nineteen videos move a slider on an organ or explore page, because the change explains more than the end state. On the site a scenario jumps to its end, and the figure that matters can stand still: the density chart in bones `astronaut`, the sun figure in skin `wintersun`, the focusing figure in eyes `myopia`. Try: a *Show the change* button that glides from healthy to the scenario in about 5 seconds; with *Reduce motion*, a before and after instead.
 5. **Short stories across pages.** 93 videos use more than one page, usually in four or five steps of a sentence or two, and the series end by naming what comes next. Try three as guide paths, which can already cross pages ([10.1](#101-the-guide)): a bite of bread until it is breathed out, a fright until the goosebumps, and why urine is yellow. 57 videos also raise the reading level as they go: try that in one story.
-6. **Start from an everyday question.** Many videos open with one ("Why do you shiver when you're hot?"), the site with an organ or a system. Try: a few such questions on the body view, each opening the section that answers it. This could also lead to the explore pages that only chips link to ([10.1](#101-the-guide)).
+6. **Start from an everyday question.** Many videos open with one ("Why do you shiver when you're hot?"). The body's side panel has nine, one for each explore page, folded in Simple. Open: whether readers find and use them, and questions for the organ pages ([10.1](#101-the-guide)).
 
 Also check whether *Listen* is too quiet for asthma on the lungs page: the videos measured it about 10 dB below the heart murmurs and had to raise it.
 

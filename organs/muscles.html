@@ -548,7 +548,7 @@ html.calm:not(.gx-pins) #panelInner .hint{ display:none; }
 /* the side panel's long text: a few lines, then Read more */
 html.calm .gx-rm{ display:inline-block; margin:4px 0 10px; padding:0; border:0; background:none; color:var(--accent); font:600 13px var(--sans); cursor:pointer; }
 html.calm .gx-rm[hidden]{ display:none; }
-/* the panel's folds: a system's other journeys, Today's plan, Look closer. Folded parts are hidden="until-found", so Ctrl+F opens them */
+/* the panel's folds: a system's other journeys, Today's plan, Everyday questions, Look closer. Folded parts are hidden="until-found", so Ctrl+F opens them */
 .gx-fold{ display:none; }
 html:not(.calm) .gx-jour{ display:inline; }
 html.calm .gx-fold{ display:flex; align-items:center; gap:10px; width:100%; margin:12px 0; padding:10px 14px; border:1px dashed var(--line-strong); border-radius:12px; background:none; color:var(--ink); font:600 14px var(--sans); text-align:left; cursor:pointer; }
@@ -1616,7 +1616,7 @@ canvas.trace{ display:block; width:100%; }
     "ms": "A muscle is a bundle of bundles. Inside it are long cells called muscle fibres, and inside each fibre are thin threads packed with tiny repeating units called sarcomeres. When the muscle works, every sarcomere gets a little shorter at the same time. Tap any part to learn about it.",
     "hs": "A muscle is wrapped in connective tissue and joined to bone by tendons. Inside are bundles called fascicles, each holding many muscle fibres. A fibre is one long cell with many nuclei, filled with myofibrils. Each myofibril is a chain of sarcomeres, where thick filaments of myosin and thin filaments of actin overlap. Contraction is the filaments sliding past each other.",
     "college": "Connective tissue wraps every level: epimysium around the muscle, perimysium around fascicles and endomysium around each fibre, all merging into the tendon. A fibre is a syncytium, 10–100 µm across and up to many centimetres long, with peripheral nuclei, satellite cells under its basal lamina, and a T-tubule and SR network that reaches every myofibril. The sarcomere (Z-line to Z-line, ~2–3 µm) shortens by filament sliding; the A band stays the same width while the I band and H zone narrow.",
-    "phd": "Filament lengths set the length–tension relation: in humans thick filaments are ~1.6 µm and thin filaments ~1.27 µm (Walker & Schrodt 1974), giving an optimum near 2.6–2.8 µm, longer than the frog’s 2.0–2.2 µm. Titin (~3.8 MDa) spans half a sarcomere and sets passive tension; nebulin rules thin-filament length. Muscle architecture (pennation angle, fibre length, physiological cross-sectional area) matters as much as fibre properties for force and speed (Lieber & Fridén 2000)."
+    "phd": "Filament lengths set the length–tension relation: in humans thick filaments are ~1.6 µm and thin filaments ~1.27 µm (Walker & Schrodt 1974), giving an optimum near 2.6–2.8 µm, longer than the frog’s 2.0–2.2 µm. Titin (~3.8 MDa) spans half a sarcomere and sets passive tension; nebulin helps to set thin-filament length. Muscle architecture (pennation angle, fibre length, physiological cross-sectional area) matters as much as fibre properties for force and speed (Lieber & Fridén 2000)."
    },
    "now": {
     "ms": "The figure follows the body’s day: relaxed in sleep, holding posture at rest, and squeezing with every stride in the run.",
@@ -1913,7 +1913,7 @@ canvas.trace{ display:block; width:100%; }
     "fibre"
    ],
    "ms": "The outer skin of the muscle cell. Electrical signals run along it.",
-   "hs": "The sarcolemma is the fibre’s cell membrane. An action potential spreads along it from the neuromuscular junction at about 4–5 m/s, and dips into the fibre through the T-tubules.",
+   "hs": "The sarcolemma is the fibre’s cell membrane. An action potential spreads along it from the neuromuscular junction at about 3–5 m/s, and dips into the fibre through the T-tubules.",
    "college": "Excitable membrane with a resting potential near −85 mV and a high Cl⁻ conductance (ClC-1) that stabilises it. Loss of ClC-1 (myotonia congenita) makes the membrane fire repetitively, so muscles stay contracted after a voluntary effort. Muscle conduction velocity is ~3–5 m/s.",
    "phd": "About 80% of the sarcolemma’s area is in the T-tubule system. K⁺ accumulating in the T-tubule lumen during intense firing depolarises the membrane and can reduce excitability; the Na⁺/K⁺-ATPase and Cl⁻ conductance regulation protect it (Pedersen et al. 2004)."
   },
@@ -1962,7 +1962,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The power stations of the cell. They use oxygen to turn sugar and fat into ATP. Endurance training gives you more of them.",
    "hs": "Mitochondria lie between the myofibrils and under the membrane. They make most of the ATP in any effort lasting more than a minute or two. Twelve weeks of endurance training can increase them by 40% or more, so the muscle burns more fat and makes less lactate.",
    "college": "Mitochondria take up ~3–8% of fibre volume (more in type I). Their content and enzymes (citrate synthase, cytochrome oxidase) rise by 40–100% with endurance training (Holloszy 1967), which shifts fuel use towards fat, lowers lactate at a given pace and speeds VO₂ kinetics.",
-   "phd": "Muscle mitochondria form a connected reticulum that conducts the membrane potential across the fibre (Glancy et al. 2015). Biogenesis is driven by AMPK, CaMKII and p38 converging on PGC-1α; mitochondrial content predicts endurance more closely than VO₂max in trained athletes."
+   "phd": "Muscle mitochondria form a connected reticulum that conducts the membrane potential across the fibre (shown in mice, Glancy et al. 2015). Biogenesis is driven by AMPK, CaMKII and p38 converging on PGC-1α; in highly trained cyclists the muscle’s oxidative capacity predicts time-trial performance better than VO₂max does (Jacobs et al. 2011)."
   },
   "glycogen": {
    "name": "Glycogen",
@@ -2080,7 +2080,7 @@ canvas.trace{ display:block; width:100%; }
     "hzone"
    ],
    "ms": "The dark stripe: the length of the thick filaments. It stays the same width when the muscle shortens.",
-   "hs": "The A (anisotropic) band is dark because thick and thin filaments overlap there. Its width equals the thick filament’s length, about 1.6 µm, and doesn’t change in contraction: the key clue to the sliding filament theory.",
+   "hs": "The A (anisotropic) band is dark because the thick filaments lie there, darkest where thin filaments overlap them. Its width equals the thick filament’s length, about 1.6 µm, and doesn’t change in contraction: the key clue to the sliding filament theory.",
    "college": "Length 1.6 µm, birefringent under polarised light. Constant A band width with a shrinking I band showed that filaments slide rather than shorten (Huxley & Hanson 1954).",
    "phd": "X-ray diffraction of the A band’s myosin layer lines shows heads switching from an ordered, ‘OFF’ state on the backbone to actin-facing positions during activation, a thick-filament regulation added to the thin-filament switch (Linari et al. 2015)."
   },
@@ -2129,7 +2129,7 @@ canvas.trace{ display:block; width:100%; }
    ],
    "ms": "The thin threads. Myosin heads grab and pull them towards the middle.",
    "hs": "Thin filaments are two twisted strings of actin beads with tropomyosin and troponin along them. They are fixed at the Z-lines and slide towards the M-line in contraction.",
-   "college": "F-actin double helix, ~1.27 µm long in human muscle (plus half a Z-line), with tropomyosin along each groove and a troponin complex every seven actins (~38.5 nm). Nebulin sets its length.",
+   "college": "F-actin double helix, ~1.27 µm long in human muscle (plus half a Z-line), with tropomyosin along each groove and a troponin complex every seven actins (~38.5 nm). Nebulin helps to set its length.",
    "phd": "Thin filament length varies between human muscles and with nebulin isoforms; nemaline myopathy from nebulin mutations shortens thin filaments and weakens force at long lengths (Ottenheijm et al. 2009)."
   },
   "myosin": {
@@ -2195,7 +2195,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The gates that let calcium flood out of the store. In malignant hyperthermia they leak and won’t close.",
    "hs": "Ryanodine receptors are huge channels in the SR membrane. When the DHPR tugs on them, they open and calcium pours into the cytosol. Some people inherit a faulty version that opens too easily when exposed to certain anaesthetic gases.",
    "college": "A homotetramer of ~2.2 MDa, opened by DHPR coupling and modulated by Ca²⁺, Mg²⁺, ATP and redox state. RYR1 variants (most MH cases) make it hypersensitive to volatile anaesthetics and suxamethonium; dantrolene inhibits it.",
-   "phd": "MH susceptibility is autosomal dominant with variable penetrance; ~50–70% of families carry RYR1 variants, a few CACNA1S or STAC3 (MacLennan et al. 1990). Central core disease and some exertional heat stroke share RYR1 mechanisms. Cryo-EM structures show dantrolene binding the N-terminal domain."
+   "phd": "MH susceptibility is autosomal dominant with variable penetrance; RYR1, first proposed as the candidate gene by MacLennan et al. (1990), accounts for ~50–70% of it, and CACNA1S or STAC3 variants for a few families. Central core disease and some exertional heat stroke share RYR1 mechanisms. Cryo-EM structures show dantrolene bound in the RY12 (P1) domain, at the corner of the channel and far from its gate, stacked with ATP or ADP."
   },
   "serca": {
    "name": "SERCA pump",
@@ -2226,7 +2226,7 @@ canvas.trace{ display:block; width:100%; }
    "ms": "The calcium sensor on the thin thread. When calcium sticks to it, it pulls the blocking strand out of the way.",
    "hs": "Troponin has three parts: TnC binds calcium, TnI inhibits binding, and TnT ties it to tropomyosin. Calcium on TnC moves tropomyosin off the sites where myosin binds.",
    "college": "One troponin complex per seven actins. Skeletal TnC has two regulatory Ca²⁺ sites; activation is cooperative (Hill coefficient ~3–4, pCa₅₀ ~6). Cardiac troponin I and T differ from the skeletal forms, which is why a troponin blood test is specific for heart damage.",
-   "phd": "Fast skeletal troponin activators (reldesemtiv, tirasemtiv) sensitise the thin filament to Ca²⁺ and were tested in ALS and spinal muscular atrophy; the cardiac counterpart omecamtiv mecarbil targets myosin instead."
+   "phd": "Fast skeletal troponin activators (reldesemtiv, tirasemtiv) sensitise the thin filament to Ca²⁺ and were tested in ALS and spinal muscular atrophy (reldesemtiv’s phase 3 trial in ALS, COURAGE-ALS, was stopped for futility); the cardiac counterpart omecamtiv mecarbil targets myosin instead."
   },
   "tropomyosin": {
    "name": "Tropomyosin",
@@ -2308,7 +2308,7 @@ canvas.trace{ display:block; width:100%; }
    ],
    "ms": "Tiny bubbles in the nerve ending, each full of acetylcholine. Some burst open at every impulse.",
    "hs": "Vesicles fuse with the membrane at active zones when calcium enters. Botulinum toxin cuts the proteins (SNAREs) that make them fuse, so no ACh is released and the muscle is paralysed.",
-   "college": "Fusion needs the SNARE complex (synaptobrevin, syntaxin, SNAP-25) and the Ca²⁺ sensor synaptotagmin. Botulinum toxins are proteases: A and E cleave SNAP-25, B, D, F and G synaptobrevin, C syntaxin.",
+   "college": "Fusion needs the SNARE complex (synaptobrevin, syntaxin, SNAP-25) and the Ca²⁺ sensor synaptotagmin. Botulinum toxins are proteases: A and E cleave SNAP-25, B, D, F and G synaptobrevin, C both syntaxin and SNAP-25.",
    "phd": "Botulinum light chains were shown to be zinc endopeptidases cleaving SNAREs (Schiavo et al. 1992). Quantal release follows binomial statistics; quantal content at the human NMJ is lower than in rodents, but its small but deeply folded end plate may compensate."
   },
   "vgcc": {
@@ -7650,6 +7650,7 @@ drawCharts();
           return d;
         }, n => [`${n.children.length} more journeys`, ""]],
         ["gx-plan-open", () => $(".sched", inner), () => ["Today’s plan", "tap to jump"]],
+        ["gx-ask-open", () => $(".ask-list", inner), n => ["Everyday questions", `${n.children.length} to explore`]],
         ["gx-look-open", () => $(".topic-list", inner), n => ["Look closer", `${n.children.length} organs`]]
       ];
       const fold = () => {
@@ -8454,7 +8455,13 @@ drawCharts();
     addEventListener("gx-view", () => { sync(); qFigs(); });
     O.subscribe(later);
     setInterval(() => { if (focusOn() && !document.hidden) dock(); }, 1000);
-    sync(); qFigs();
+    sync(); qFigs(); land();
+  }
+  /* a link with a scenario and a section (?scenario=…#id): the page scrolled there before the sections above folded, so go there again */
+  function land(){
+    if (!focusOn() || guiding() || location.hash.length < 2) return;
+    let t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch(e){}
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
   }
   if (document.readyState === "complete") setTimeout(init); else addEventListener("load", () => setTimeout(init));
 })();

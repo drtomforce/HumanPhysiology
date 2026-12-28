@@ -135,7 +135,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** The pool below has 120 units whose recruitment thresholds span 30-fold and twitch forces 100-fold, with contraction times from 90 ms (slow) to 30 ms (fast), all recruited by 80% of maximal effort, then firing faster up to 30–50 Hz (after Fuglevand et al. 1993). Each impulse must also cross the neuromuscular junction: acetylcholine opens receptors on the end plate, and the end-plate potential is normally 3–4 times what is needed to fire the fibre.
 
-**PhD / MD:** Units are typed by fibre: type I by ~46% of the force, IIa ~34%, IIx ~20%, close to vastus lateralis fibre areas (~50 : 35 : 15), with type II fibres a little stronger per area. Each junction has a safety factor of 3.5 × receptor share × release share (× 1.5 on neostigmine), spread ±20% between junctions; transmitter ready for release runs down by 0.3% per impulse and refills with τ ≈ 5 s, so firing fails when the safety factor nears 1, as in myasthenia gravis, where anti-AChR antibodies cut receptor numbers (Patrick & Lindstrom 1973; Drachman 1994).
+**PhD / MD:** Units are typed by fibre: type I by ~46% of the force, IIa ~34%, IIx ~20%, close to vastus lateralis fibre areas (~50 : 35 : 15), with type II fibres a little stronger per area. Each junction has a safety factor of 3.5 × receptor share × release share (× 1.5 on neostigmine), spread ±20% between junctions (3.5 is a value for mammals in general; human junctions are nearer 2, Slater 2017); transmitter ready for release runs down by 0.3% per impulse and refills with τ ≈ 5 s, so firing fails when the safety factor nears 1, as in myasthenia gravis, where anti-AChR antibodies cut receptor numbers (Patrick & Lindstrom 1973; Drachman 1994).
 
 ### Tet note
 
@@ -911,7 +911,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **Middle school:** Yes. The nerve always releases a bit less messenger with each signal in a burst. Normally there is plenty to spare, so nothing shows. With most receptors gone, there is no spare, so fibre after fibre stops responding and her force fades. Resting lets the nerve restock.
 
-**College:** Yes. Quantal release normally runs down over the first few stimuli of a train, but the safety factor (normally 3–4×) hides it. With the safety factor at about 1.4×, the rundown drops more and more end plates below threshold: the raster shows impulses blocked and force decrements. Rest restores the readily releasable pool.
+**College:** Yes. Quantal release normally runs down over the first few stimuli of a train, but the safety factor (3.5× in this model’s healthy muscle; nearer 2× measured in humans) hides it. With the safety factor at about 1.4×, the rundown drops more and more end plates below threshold: the raster shows impulses blocked and force decrements. Rest restores the readily releasable pool.
 
 ##### Hypothesis 3
 
@@ -925,7 +925,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **College:** Facilitation with rapid repetitive stimulation is the Lambert–Eaton pattern, where presynaptic calcium channels are the target and calcium accumulation boosts release. In postsynaptic myasthenia the response decrements.
 
-**Deeper:** The safety factor of neuromuscular transmission is the ratio of the end-plate potential to the threshold needed to fire the fibre, normally 3–4×. Anti-AChR antibodies act by complement-mediated destruction of the junctional folds, cross-linking and internalisation of receptors, and direct block, cutting receptor density and the folds' sodium channel density. Because quantal content falls physiologically over the first few stimuli of a train, a reduced safety factor converts this into a measurable decrement: a fall of more than 10% in compound muscle action potential amplitude at 2–5 Hz is abnormal and, with the clinical picture and antibodies, supports the diagnosis (Lambert–Eaton syndrome also gives a decrement at these rates), and single-fibre EMG shows increased jitter and blocking. Sources: Drachman 1994; Kandel, 6th ed.
+**Deeper:** The safety factor of neuromuscular transmission is the ratio of the end-plate potential to the threshold needed to fire the fibre. It is usually given as 3–5× in mammals (Wood & Slater 2001), but is only about 2× at human junctions, which release fewer quanta (Slater 2017); this page’s model uses 3.5×. Anti-AChR antibodies act by complement-mediated destruction of the junctional folds, cross-linking and internalisation of receptors, and direct block, cutting receptor density and the folds' sodium channel density. Because quantal content falls physiologically over the first few stimuli of a train, a reduced safety factor converts this into a measurable decrement: a fall of more than 10% in compound muscle action potential amplitude at 2–5 Hz is abnormal and, with the clinical picture and antibodies, supports the diagnosis (Lambert–Eaton syndrome also gives a decrement at these rates), and single-fibre EMG shows increased jitter and blocking. Sources: Drachman 1994; Kandel, 6th ed.
 
 ### A tablet that makes the signal last longer
 
@@ -1087,7 +1087,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **Middle school:** Many nerve signals fail to reach the fibre, so the calcium chain is fine but rarely gets started.
 
-**College:** Safety factor {sf}× (normal 3.5×): the coupling machinery is intact; the failure is upstream, at the junction.
+**College:** Safety factor {sf}× (3.5× in the healthy model): the coupling machinery is intact; the failure is upstream, at the junction.
 
 #### Ec size
 
@@ -1336,7 +1336,7 @@ Questions to answer before running the scenario named; the answers are under Pre
 - **acetylcholine**: The chemical messenger (ACh) released by motor nerves onto muscle.
 - **acetylcholinesterase**: The enzyme in the synaptic cleft that breaks down acetylcholine (AChE).
 - **end-plate potential**: The depolarisation of the muscle membrane under the nerve ending when ACh opens its receptors.
-- **safety factor**: How many times bigger the end-plate potential is than needed to fire the fibre (normally 3–4).
+- **safety factor**: How many times bigger the end-plate potential is than needed to fire the fibre: usually given as 3–5 in mammals, but nearer 2 in humans. The model here uses 3.5.
 - **myasthenia gravis**: An autoimmune disease in which antibodies destroy acetylcholine receptors, causing weakness that worsens with use.
 - **botulinum toxin**: A bacterial toxin that stops nerves releasing acetylcholine by cutting SNARE proteins.
 - **malignant hyperthermia**: An inherited reaction to some anaesthetics in which RyR1 leaks calcium, causing rigidity and dangerous heating.

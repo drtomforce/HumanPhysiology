@@ -11,12 +11,8 @@
 .ride-hearts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .ride-hearts a{padding:.32em .68em;border:1px solid var(--line-strong);font-size:.87rem;border-radius:20px;text-decoration:none;color:var(--ink)}
 .ride-hearts [aria-current]{background:var(--ink);color:var(--surface);text-shadow:none}
-#lobule{position:absolute;left:14px;bottom:calc(var(--foot) + 12px);width:clamp(155px,17vw,210px)}
-#lobule canvas{width:100%;border-radius:14px}
 #lobule button,#lobule a{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);padding:8px 12px;border-radius:20px;font-size:.86rem;text-decoration:none}
 #lobule a:not([hidden]){display:block;width:fit-content;margin-top:6px}
-[data-shape=side] #lobule{bottom:8px;left:8px}
-#lobule [hidden]{display:none}
 </style>
 <main><section id="ride" aria-label="Amino acids · From gut to liver"></section></main>
 <canvas id="inside" data-export-name="Amino acids · From gut to liver" height="560" tabindex="0" role="img" aria-label="The view from inside the gut, just behind the gold nitrogen atom. Drag or use the arrow keys to look around, Home to look ahead and Space to play or pause."></canvas>
@@ -45,5 +41,6 @@
 <script src="model.js"></script>
 <script src="../engine/stage.js"></script>
 <script src="stage.js"></script>
+<script src="../engine/lobule.js"></script>
 <script src="amino-page.js"></script>
 </html>

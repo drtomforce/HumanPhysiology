@@ -135,6 +135,6 @@ const trip=(()=>{
     state:t=>t<.5?"Splenic artery":t<2.5?"Magnified red pulp":pigment?"Splenic vein → portal vein → liver":"Dotted path skips liver, heart and lungs",
     timeText(t,speed){
       const sec=journey.clock(t),rate=journey.parts[journey.sceneAt(t)].rate*speed/30;
-      return (sec<60?Math.floor(sec)+" s":Math.floor(sec/60)+" min")+" · "+(rate>=1?rate.toFixed(2)+" times faster":"slowed "+(1/rate).toFixed(2)+" times");
+      return "Illustrative timing · "+(sec<60?Math.floor(sec)+" s":Math.floor(sec/60)+" min")+" · "+(rate>=1?rate.toFixed(2)+" times faster":"slowed "+(1/rate).toFixed(2)+" times");
     }});
 })();

@@ -31,3 +31,17 @@ in both transverse directions by √(mass × resting length / length).
 The controls call change, then step and draw via mount. Selection IDs
 are blade, long, short, tendon, radius, hand and load. The limb contour
 stands in for tissue and bones outside this muscle's attachments.
+
+### The knee
+
+In quadriceps.html, compare the same knee flexion (degrees from straight)
+with and without the kneecap’s extra leverage. A seated extension balances
+an ankle weight. Sitting and standing balance a vertical load per leg at
+the hip. The load control sets either mass in kg. Both are slow balances
+about the knee, ignoring segment masses, momentum and other muscles.
+The 38 cm and 40 cm load distances, the kneecap arc, 3 kN reference
+and effort factors shared with the curl are schematic. Removing leverage
+moves the tendon closer to the axis and hides the kneecap. It does not
+simulate an operation. Select rectus, medial, lateral, deep, pelvis,
+femur, tibia, patella, tendon or load. The same change, step, draw calls
+as the biceps apply. Hide rectus to see vastus intermedius.

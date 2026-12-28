@@ -1,3 +1,4 @@
+import { checkQuadriceps } from "./joints.mjs";
 import { checkBiceps } from "./biceps.mjs";
 import {checkWhole} from "./whole.mjs";
 import {checkPhysiology} from "./physiology.mjs";
@@ -25,7 +26,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat, muscles:async(...args)=>{await checkMuscles(...args);await checkBiceps(...args)},
+const checks = {heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat, muscles:async(...args)=>{await checkMuscles(...args);await checkBiceps(...args);await checkQuadriceps(...args)},
   spleen:async(browser,base,dir,timed)=>{
     await checkWhole(browser,base,dir,"spleen",timed);
     await checkWhole(browser,base,dir,"spleen",timed,"closeup");

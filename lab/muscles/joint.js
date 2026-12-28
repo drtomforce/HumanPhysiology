@@ -57,3 +57,31 @@ function recruited(effort){
   for(const u of UNITS) if(rateOf(u,drive)>0) count++;
   return count/NU;
 }
+
+function mountJoint(model,change,bend,limit,increase,decrease,direction,pose){
+  const {primary}=experiment;
+  mount(model,$("h2"),change,()=>{});
+  const play=$("#play");
+  if(play.textContent==="Pause") play.click();
+  play.addEventListener("click",()=>{
+    if(play.textContent!=="Pause") return;
+    if(primary.value==="hold") primary.value=+bend.value===limit?decrease:increase;
+    const end=direction(primary.value)>0?limit:0;
+    if(+bend.value===end) bend.value=limit-end;
+    bend.sync();experiment.refresh();
+  });
+  primary.addEventListener("change",()=>{if(primary.value==="hold"&&play.textContent==="Pause") play.click()});
+  $("[data-layer=signals]").textContent="Recruitment";
+  $("[data-layer=signals]").addEventListener("click",pose);
+  function preset(title,pitch,before){
+    const button=document.createElement("button");
+    button.textContent=title;
+    button.onclick=()=>{
+      model.cam.yaw=0;model.cam.pitch=pitch;experiment.refresh();
+    };
+    before.before(button);
+  }
+  preset("Front",0,$("#home").nextSibling);
+  preset("Below",-70,$("[data-layer=spin]"));
+  steady(model);
+}

@@ -108,27 +108,4 @@ model.advance=dt=>{
   }
   if(angle===0||angle===130) $("#play").click();
 };
-mount(model,$("h2"),change,()=>{});
-const play=$("#play");
-if(play.textContent==="Pause") play.click();
-play.addEventListener("click",()=>{
-  if(play.textContent!=="Pause") return;
-  if(mode==="hold") primary.value=angle===130?"lower":"lift";
-  if(primary.value==="lift"&&angle===130) bend.value=0;
-  if(primary.value==="lower"&&angle===0) bend.value=130;
-  bend.sync();experiment.refresh();
-});
-primary.addEventListener("change",()=>{if(mode==="hold"&&play.textContent==="Pause") play.click()});
-$("[data-layer=signals]").textContent="Recruitment";
-$("[data-layer=signals]").addEventListener("click",pose);
-function preset(title,pitch,before){
-  const button=document.createElement("button");
-  button.textContent=title;
-  button.onclick=()=>{
-    model.cam.yaw=0;model.cam.pitch=pitch;experiment.refresh();
-  };
-  before.before(button);
-}
-preset("Front",0,$("#home").nextSibling);
-preset("Below",-70,$("[data-layer=spin]"));
-steady(model);
+mountJoint(model,change,bend,130,"lift","lower",v=>v==="lift"?1:-1,pose);

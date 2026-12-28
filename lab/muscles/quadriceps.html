@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../experiment.css"><title>Quadriceps · 3D physiology lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../whole.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="joint.css">
+<header><a href="../index.html">← 3D physiology lab</a><a id="zoom" href="index.html">Inside the muscle →</a></header>
+<h1>The quadriceps</h1>
+<p>Straighten the knee, then try standing up. How does the kneecap change the pull needed for the same load?</p>
+<nav aria-label="Simulation"><label>Movement <select><option value="hold">Hold</option><option value="lift">Straighten</option><option value="lower">Bend slowly</option><option value="stand">Stand up</option><option value="sit">Sit down</option></select></label><button id="play">Play</button><output></output></nav>
+<main><section><h2>Four heads, one tendon</h2>
+<canvas height="500" tabindex="0" role="img" data-export-name="Quadriceps curl, 3D" aria-label="Four heads join above the kneecap and pull on the shin. Drag or use arrow keys to rotate."></canvas>
+<div><button id="home">Start view</button></div>
+<p>Pale pink to deep red shows how many motor units are working. Select a structure to highlight it.</p>
+<p id="caption" aria-live="polite"></p><nav id="parts" aria-label="Structures"></nav>
+</section></main>
+<p>Follow the pull into <a href="closeup.html">one sarcomere</a>. The lever arms are the distances from the knee to the lines of pull of the weight and tendon. This example balances the chosen load alone, ignoring the leg’s own weight and acceleration. Dimensions and effort differences are illustrative.</p>
+<script src="../shared/r3d.js"></script><script src="../shared/panel.js"></script><script src="../whole.js"></script>
+<script src="../experiment.js"></script><script src="simulation.js"></script><script src="recruitment.js"></script><script src="stage.js"></script><script src="joint.js"></script><script src="quadriceps.js"></script></html>

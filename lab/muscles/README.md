@@ -15,3 +15,45 @@ What is illustrative in the muscle: each step out of the cut is drawn larger tha
 What is illustrative in the sarcomere: lengths are to scale, but widths are stretched about ninefold. Seven thick filaments stand for hundreds. The swing of a head is enlarged. The eight heads of the page's figure are repeated along all filaments. That figure's slide is mapped to 2.85–2.3 µm, the lengths of the page's anatomy figure. The thin filaments of the two halves lie side by side, so that they can pass each other. Cut open, the nearest thin filaments and the heads that would be out of sight are left out. The DHPR isn't drawn, and the bands have no labels of their own here. The pumps don't fade without ATP, as they do in the 2D figure.
 
 For review, tick A cramp and then Stretch it, and compare 12 weeks of weights with 60 days in bed. In the sarcomere, compare No impulses with 50 a second, then set ATP to 0. Look from the right with Cut open, and at both pages with Whole.
+
+### A curl
+
+On biceps.html, change the elbow angle (degrees from straight), palm and
+load (kg). Compare hold, lift and slow lowering at 90° and at the ends.
+The weight's torque is balanced by a pull along the common tendon. Both
+arms are perpendicular distances in cm about the elbow hinge. The hand
+is 32 cm away. Ignore acceleration, limb weight and other muscles. A
+600 N reference pull and effort factors 1, 1.15 and 0.75 are illustrative,
+not measurements. The page supplies capacity and the recruitment curve.
+Compare the same settings after weights or bed rest. Each head scales
+in both transverse directions by √(mass × resting length / length).
+
+The controls call change, then step and draw via mount. Selection IDs
+are blade, long, short, tendon, radius, hand and load. The limb contour
+stands in for tissue and bones outside this muscle's attachments.
+
+### The knee
+
+In quadriceps.html, compare the same knee flexion (degrees from straight)
+with and without the kneecap’s extra leverage. A seated extension balances
+an ankle weight. Sitting and standing balance a vertical load per leg at
+the hip. The load control sets either mass in kg. Both are slow balances
+about the knee, ignoring segment masses, momentum and other muscles.
+The 38 cm and 40 cm load distances, the kneecap arc, 3 kN reference
+and effort factors shared with the curl are schematic. Removing leverage
+moves the tendon closer to the axis and hides the kneecap. It does not
+simulate an operation. Select rectus, medial, lateral, deep, pelvis,
+femur, tibia, patella, tendon or load. The same change, step, draw calls
+as the biceps apply. Hide rectus to see vastus intermedius.
+
+### The chest
+
+In pectoral.html, select push or reach across, arm low or raised and
+travel in degrees. Play moves out or returns. The control is the applied
+shoulder sweep, measured from the selected starting position. A transverse
+resistance (N) acts 28 cm down the arm. Balance its moment with a single
+resultant acting along the tendon. All geometry, the 900 N scale and
+relative effort in the two regions are illustrative. Compare the active
+shares for the same resistance in both positions. The upper and lower
+bundles use the same volume scaling and recruitment curve as the curl.
+Select collar, sternum, ribs, upper, lower, tendon, arm or load.

@@ -27,6 +27,37 @@ export async function checkJoint(browser,base,dir,timed,name,limit,geometry) {
     assert(await page.locator("[data-layer=spin]").isDisabled());
     await page.screenshot({path:join(dir,name+"-"+width+".png"),fullPage:true});
     await page.evaluate(geometry);
+    await page.evaluate(({name,limit})=>{
+      const control=experiment.primary;
+      const cases=name==="biceps"?[
+        ["lift","lower",{palm:"up"}],["lower","lift",{palm:"down"}]
+      ]:name==="quadriceps"?[
+        ["lift","lower",{outer:true}],["stand","sit",{outer:false}]
+      ]:["push","across"].flatMap(path=>["high","low"].map(raised=>["out","return",{path,raised}]));
+      for(const [first,second,fields] of cases){
+        for(const [id,value] of Object.entries(fields)){
+          const input=experiment.inputs[id];
+          if(input.type==="checkbox") input.checked=value;
+          else input.value=value;
+        }
+        control.value=first;bend.value=Math.round(limit/2);experiment.refresh();
+        let reversals=0,previous=organ.state.angle;
+        for(let i=0;i<180 && reversals<3;i++){
+          const before=control.value;
+          organ.advance(.1);
+          const current=organ.state.angle;
+          if(Math.abs(current-previous)>6) throw Error("jump in "+before);
+          if(before!==control.value){
+            if(current!==limit && current!==0) throw Error("early reversal");
+            if(control.value!==(before===first?second:first)) throw Error("wrong return path");
+            reversals++;
+          }
+          previous=current;
+        }
+        if(reversals!==3) throw Error("stopped repeating "+first);
+      }
+    },{name,limit});
+    await page.click(".experiment header button");
     if(width===390) await page.emulateMedia({colorScheme:"dark"});
     for(const angle of [0,limit]){
       const png=await page.evaluate(angle=>{
@@ -49,6 +80,14 @@ export async function checkJoint(browser,base,dir,timed,name,limit,geometry) {
     await page.click("#play");
     await page.waitForFunction(start=>organ.state.angle!==start,start);
     await page.click("#play");
+    assert.equal(await page.locator("#play").textContent(),"Play");
+    await page.evaluate(()=>{
+      document.querySelector("#repeat").checked=false;
+      document.querySelector("#play").click();
+      organ.advance(20);
+      if(document.querySelector("#play").textContent!=="Play") throw Error("single pass did not stop");
+      document.querySelector("#repeat").checked=true;
+    });
     if(timed && width===1250) await time(name,page);
     await page.close();
   }
@@ -114,12 +153,12 @@ export function checkPectoral(...args){
       path.value=movement;raised.value=position;
       // Increasing the angle closes the fly, but advances the press.
       const axis=movement==="push"?2:0;
-      bend.value=35;change("out");
+      bend.value=35;experiment.primary.value="out";experiment.refresh();
       const start=arm[arm.length-3+axis];
       organ.tick(1);
       const outward=arm[arm.length-3+axis];
       const speed=Math.abs(organ.state.angle-35);
-      bend.value=35;change("return");organ.tick(1);
+      bend.value=35;experiment.primary.value="return";experiment.refresh();organ.tick(1);
       check(outward>start && arm[arm.length-3+axis]<start,"reversed "+movement);
       check(Math.abs(organ.state.angle-35)<speed,"return must be slower");
       train.value="strength";

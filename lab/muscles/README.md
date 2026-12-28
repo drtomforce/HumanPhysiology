@@ -16,6 +16,16 @@ What is illustrative in the sarcomere: lengths are to scale, but widths are stre
 
 For review, tick A cramp and then Stretch it, and compare 12 weeks of weights with 60 days in bed. In the sarcomere, compare No impulses with 50 a second, then set ATP to 0. Look from the right with Cut open, and at both pages with Whole.
 
+### Continuous joint movement
+
+The three joint pages repeat by default. Reduced motion and the fixed
+test view start paused. Pause or drag the angle slider to inspect a pose.
+Play resumes from that angle. Clear Repeat for a single pass or choose
+Hold to compare the same angle without motion. The shoulder stays on its
+chosen path, and the knee pairs sitting with standing and seated bending
+with straightening. A half cosine slows each movement at its ends.
+Playback speeds are illustrative.
+
 ### A curl
 
 On biceps.html, change the elbow angle (degrees from straight), palm and

@@ -137,15 +137,5 @@ function change(value){
   $("#zoom").href="index.html?train="+P.train+"&bed="+P.bed;
   pose();report();model.focusPart(model.selected);
 }
-model.tick=dt=>{
-  if(!dt||mode==="hold") return;
-  angle=clamp(angle+dt*direction(mode)*(mode==="return"?14:24),0,65);
-  pose();
-};
-model.advance=dt=>{
-  if(!dt||mode==="hold") return;
-  model.tick(dt);
-  if(+bend.value!==Math.round(angle)){bend.value=Math.round(angle);bend.sync();report()}
-  if(angle===0||angle===65) $("#play").click();
-};
-mountJoint(model,change,bend,65,"out","return",direction,pose);
+mountJoint(model,change,bend,65,[["out","return"]],v=>direction(v)*(v==="return"?14:24),pose,report,
+  (value,degrees)=>{mode=value;angle=degrees});

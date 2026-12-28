@@ -60,7 +60,7 @@ function point(x,y,z){
   p[0]=x;p[1]=y;p[2]=z;return p;
 }
 const {sin,cos,hypot,sqrt,PI}=Math;
-let lastReading=-1,angle=90,mode="hold",size=capacity(P);
+let angle=90,mode="hold",size=capacity(P);
 function pose(){
   const a=angle*PI/180,s=sin(a),c=cos(a),up=palm.value==="up"?1:-1;
   // Along the forearm, across it towards the palm, and across the grip.
@@ -114,17 +114,5 @@ function change(value){
   $("#zoom").href="index.html?train="+P.train+"&bed="+P.bed;
   pose();report();
 }
-model.tick=dt=>{
-  if(!dt||mode==="hold") return;
-  angle=clamp(angle+dt*(mode==="lift"?35:-20),0,130);
-  pose();
-};
-model.advance=dt=>{
-  if(!dt||mode==="hold") return;
-  model.tick(dt);
-  if(lastReading!==Math.round(angle)){
-    lastReading=Math.round(angle);bend.value=lastReading;bend.sync();report();
-  }
-  if(angle===0||angle===130) $("#play").click();
-};
-mountJoint(model,change,bend,130,"lift","lower",v=>v==="lift"?1:-1,pose);
+mountJoint(model,change,bend,130,[["lift","lower"]],v=>v==="lift"?35:-20,pose,report,
+  (value,degrees)=>{mode=value;angle=degrees});

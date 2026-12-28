@@ -98,22 +98,63 @@ function recruited(effort){
   return count/NU;
 }
 
-function mountJoint(model,change,bend,limit,increase,decrease,direction,pose){
+// Each pair stays on its own path, including the two different knee tasks.
+// Speeds are signed mean degrees/second. A half cosine brings the limb
+// smoothly to rest at both ends without a pause between repetitions.
+function mountJoint(model,change,bend,limit,pairs,speed,pose,report,setPosition){
   const {primary}=experiment;
-  mount(model,$("h2"),change,()=>{});
-  const play=$("#play");
-  if(play.textContent==="Pause") play.click();
-  play.addEventListener("click",()=>{
-    if(play.textContent!=="Pause") return;
-    if(primary.value==="hold"){
-      const atEnd=+bend.value===(direction(increase)>0?limit:0);
-      primary.value=atEnd?decrease:increase;
+  const play=$("#play"),repeat=$("#repeat");
+  const opposite=value=>{
+    for(const [a,b] of pairs){
+      if(value===a) return b;
+      if(value===b) return a;
     }
-    const end=direction(primary.value)>0?limit:0;
-    if(+bend.value===end) bend.value=limit-end;
+  };
+  const end=value=>speed(value)>0?limit:0;
+  let movement="hold",position=+bend.value;
+  function sync(value){
+    movement=value;
+    position=+bend.value;
+    change(value);
+  }
+  function begin(){
+    if(play.textContent!=="Pause") return;
+    if(primary.value==="hold") primary.value=pairs[0][0];
+    if(+bend.value===end(primary.value)){
+      if(repeat.checked) primary.value=opposite(primary.value);
+      else bend.value=limit-end(primary.value);
+    }
     bend.sync();experiment.refresh();
+  }
+  model.tick=dt=>{
+    if(!dt||movement==="hold") return;
+    const velocity=speed(movement);
+    const phase=Math.acos(clamp(1-2*position/limit,-1,1))/Math.PI;
+    const next=clamp(phase+dt*velocity/limit);
+    position=limit*(1-Math.cos(Math.PI*next))/2;
+    if(position===end(movement) && repeat.checked) movement=opposite(movement);
+    setPosition(movement,position);
+    pose();
+  };
+  model.advance=dt=>{
+    if(!dt||movement==="hold") return;
+    model.tick(dt);
+    if(primary.value!==movement || +bend.value!==Math.round(position)){
+      primary.value=movement;
+      bend.value=Math.round(position);
+      bend.sync();report();
+    }
+    if(!repeat.checked && position===end(movement)) play.click();
+  };
+  mount(model,$("h2"),sync,()=>{});
+  play.addEventListener("click",begin);
+  primary.addEventListener("change",()=>{
+    if(primary.value==="hold" && play.textContent==="Pause") play.click();
   });
-  primary.addEventListener("change",()=>{if(primary.value==="hold"&&play.textContent==="Pause") play.click()});
+  // Leave the reader's chosen angle still until Play is pressed again.
+  bend.addEventListener("input",()=>{if(play.textContent==="Pause") play.click()});
+  experiment.box.querySelector("header button").addEventListener("click",()=>repeat.checked=true);
+  begin();
   $("[data-layer=signals]").textContent="Recruitment";
   $("[data-layer=signals]").addEventListener("click",pose);
   function preset(title,pitch,before){

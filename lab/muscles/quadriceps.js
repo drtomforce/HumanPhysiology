@@ -111,15 +111,5 @@ function change(value){
   pose();report();
   model.focusPart(model.selected);
 }
-model.tick=dt=>{
-  if(!dt||mode==="hold") return;
-  angle=clamp(angle+dt*direction(mode)*28,0,90);
-  pose();
-};
-model.advance=dt=>{
-  if(!dt||mode==="hold") return;
-  model.tick(dt);
-  if(+bend.value!==Math.round(angle)){bend.value=Math.round(angle);bend.sync();report()}
-  if(angle===0||angle===90) $("#play").click();
-};
-mountJoint(model,change,bend,90,"lower","lift",direction,pose);
+mountJoint(model,change,bend,90,[["lower","lift"],["sit","stand"]],v=>direction(v)*28,pose,report,
+  (value,degrees)=>{mode=value;angle=degrees});

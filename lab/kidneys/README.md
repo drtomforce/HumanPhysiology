@@ -6,4 +6,4 @@ Selection IDs in flow order are bowman, pct, tdl, atl, tal, dct and cd. The othe
 
 ## Whole kidney (default view)
 
-Use the left kidney from #kidneyFig. Follow buildKidney and animateKidney(dt) with dt in seconds. Use kidneyGeom() with the settled kf cases above, pbs 10, Kid.stat().RBF in mL/min for blood and Kid.K.D.V in mL/min for urine. Select cortex, pyramid, pelvis, ureter, renalArtery, renalVein and adrenal. Switch between intact and coronal section. The close-up is available in closeup.html.
+Use the left kidney from #kidneyFig. Follow buildKidney and animateKidney(dt) with dt in seconds. Use kidneyGeom() with the filtration coefficient kf at 1 (reference) or 0.35 (reduced filtration), pbs 10, Kid.stat().RBF in mL/min for blood and Kid.K.D.V in mL/min for urine. Select cortex, pyramid, pelvis, ureter, renalArtery, renalVein and adrenal. Switch between intact and coronal section. The close-up is available in closeup.html.

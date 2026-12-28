@@ -230,6 +230,6 @@ function fracOsm(sg, t, y, NS){
 /* end of copy */
 const Kid = makeKidney(), P = () => Kid.K.p;
 /* the same steps as the page's own buttons: two days as usual, then no water for 12 hours, or a litre and an hour */
-function settle(thirsty){ Kid.K.p = { ...DEFAULTS }; Kid.settle(48); if (thirsty){ P().drink = "none"; Kid.advance(720); } else { Kid.K.W.gut += 1000; Kid.advance(60); } return { R: Kid.stat(), D: Kid.K.D, N: nephronState() }; }
+function settle(thirsty, glu = DEFAULTS.glu, loop = false){ Kid.K.p = { ...DEFAULTS, glu }; Kid.settle(48); P().loop = loop; if (thirsty){ P().drink = "none"; Kid.advance(720); } else { Kid.K.W.gut += 1000; Kid.advance(60); } return { R: Kid.stat(), D: Kid.K.D, N: nephronState() }; }
 return { settle, fracOsm, osmColor, urineColor, NY, NSEG };
 })();

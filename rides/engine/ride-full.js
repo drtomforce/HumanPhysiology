@@ -19,13 +19,15 @@ function rideFull(ride){
   $(".ride-bar").append(more); host.append(close, badge, switcher);
   const speeds = $("[data-speeds]"), stops = $(".ride-stops"), bar = $(".ride-bar"), strip = $(".ride-ecg"); const route = make("button", "ride-route", "<b>Stops</b><i></i>"); sheet.append(grip, card, route, stops, speeds, extra, bar); host.append(sheet); root.classList.add("ride-full");
 
-  let state = "normal", shape = "", cover = [0, 0], sharp = 2;
+  let state = "normal", shape = "", cover = [0, 0], drag = false, was = null; const crisp = rideSharpness();
+  /* a still picture always gets every dot, and the whole heart */
+  const plays = () => ride.playing && ride.mode === "ride" && !speeds.hidden, moves = () => drag || ride.mode !== "ride" || plays(), dots = () => moves() ? crisp.dots : 2;
   const full = () => [innerWidth, innerHeight];
   /* the camera looks at the free part of the picture; the heart from outside is drawn in that part only */
   function fit(){
     const [w, h] = full(), free = [w - cover[0], h - cover[1]];
-    for (const [n, fw, fh] of [[inside.node, w, h], [outside.node, ...free]]){ n.dataset.fill = Math.round(fh); n.dataset.sharp = sharp; n.style.width = Math.round(fw) + "px"; n.hidden = false; n.__fit(); }
-    for (const s of ride.scenes) if (s.view.canvas) s.view.canvas.covered = cover;
+    for (const [n, fw, fh] of [[inside.node, w, h], [outside.node, ...free]]){ n.dataset.fill = Math.round(fh); n.dataset.sharp = dots(); n.style.width = Math.round(fw) + "px"; n.hidden = false; n.__fit(); }
+    was = moves(); for (const s of ride.scenes) if (s.view.canvas) Object.assign(s.view.canvas, { covered: cover, still: !was });
     ride.sync(); ride.draw();
   }
   function measure(){
@@ -68,9 +70,9 @@ function rideFull(ride){
   let press = null;
   inside.node.addEventListener("pointerdown", e => press = [e.clientX, e.clientY, performance.now()]);
   inside.node.addEventListener("pointerup", e => { if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 8 && performance.now() - press[2] < 350) { if (state === "open") set("normal"); else ride.toggle(); } press = null; });
+  inside.node.addEventListener("pointermove", e => drag = e.buttons > 0); for (const e of ["pointerup", "pointercancel"]) addEventListener(e, () => drag = false);
 
-  /* fewer dots when the phone can't keep up: the middle one of 45 frames took longer than 24 ms */
-  const frame = ride.frame, times = [];
+  const frame = ride.frame;
   /* time to read: a stop that passes sooner than its text can be read (200 words a minute) goes slower. The clock says how much */
   let paced = true, pace = 1; const { rate, dwell } = ride, reading = k => 1.5 + STOPS[trip.stops[k].id][1].split(/\s+/).length / 3.3;
   ride.rate = real => {
@@ -79,9 +81,8 @@ function rideFull(ride){
   };
   ride.dwell = () => paced ? Math.max(dwell(), reading(ride.stop)) : dwell();
   ride.frame = real => {
-    frame(real); if (!ride.playing || ride.mode !== "ride"){ times.length = 0; return; }
-    times.push(real); if (times.length < 45) return; const middle = times.sort((a, b) => a - b)[22]; times.length = 0;
-    if (middle > .024 && sharp > 1){ sharp = Math.max(1, Math.min(sharp, devicePixelRatio || 1) * .75); fit(); }
+    frame(real); if (plays()) crisp.frame(real, ride.stop); else crisp.rest();
+    if (moves() !== was || inside.node.dataset.sharp !== String(dots())) fit();
   };
 
   let last = -1;

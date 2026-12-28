@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Headless check of the heart page's 3D rides, of the electric current, a red blood cell and an oxygen molecule (Playwright + Chromium):
+/* Headless check of the heart page's 3D rides, of the electric current, a red blood cell, carbon dioxide and an oxygen molecule (Playwright + Chromium):
      node tests/heart-ride-check.mjs
    On desktop and phone, held upright and on its side, it checks that nothing of the ride is loaded before it is opened; that it opens in a
    dialog, plays and fits; that its cards use the page's words at the reading level; that Escape and Close
@@ -81,6 +81,23 @@ async function cell(){
   f = await ride("[data-ride=mitral]"); ok(/^10 of 13/.test(await where(f)), "Start at begins at the chosen valve"); await f.evaluate(() => __ride.go(6)); await pg.waitForTimeout(700); await shot("cell-lung"); await shut(pg);
   await pg.click("#rideCell a"); await pg.waitForFunction(() => /ride=follow/.test(location.search) && document.title, null, { timeout: 15000 }); ok(/\/index\.html/.test(pg.url()), "the link leads to the red cell's way round the body"); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
+async function carbon(){
+  const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/rides/heart/co2.html"));
+  const ride = async (start = "[data-ride='']") => { await pg.click(`#rideCarbon ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return frame(); };
+  await pg.locator("#rideCarbon").scrollIntoViewIfNeeded(); await shot("carbon-button"); ok(!asked.length, "nothing of the carbon dioxide ride is loaded with the page");
+  let f = await ride(); ok(/^1 of 15 · Made in a mitochondrion/.test(await where(f)) && /Ride of carbon dioxide/.test(await f.locator(".ride-about").textContent()), "the carbon dioxide ride opens at a mitochondrion");
+  const SHOWN = ["ivc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk"];
+  for (const level of ["ms", "hs", "college", "phd"]){
+    await shut(pg); await pg.evaluate(l => OrganPage.set({ level: l }), level); f = await ride();
+    const ids = await f.evaluate(() => trip.stops.map(s => s.id)), bad = [];
+    for (let i = 0; i < ids.length; i++){ await f.evaluate(i => __ride.go(i), i); if (await card(f) !== await words(pg, (SHOWN.includes(ids[i]) ? "parts." : "sections.anatomy.") + ids[i] + "." + level) || await f.locator(".ride-show").isHidden() === SHOWN.includes(ids[i])) bad.push(ids[i]); }
+    ok(ids.length === 15 && !bad.length, `its cards are the page's words at ${level} ${bad}`);
+  }
+  await f.evaluate(() => __ride.go(0)); await f.click("[data-do=play]"); ok(await f.waitForFunction(() => __ride.t > .02, null, { timeout: 15000 }).then(() => true, () => false), "it plays"); await f.click("[data-do=play]");
+  await f.evaluate(() => __ride.go(5)); await pg.waitForTimeout(700); await shot("carbon-valve"); await f.click(".ride-show"); ok(await soon(pg, () => !document.querySelector(".ride-dlg[open]") && OrganPage.state().sel.anatomy === "tricuspid"), "Show in the figure selects the valve in the anatomy figure");
+  f = await ride("[data-ride=tricuspid]"); ok(/^6 of 15/.test(await where(f)), "Start at begins at the chosen valve"); await shut(pg);
+  await pg.click("#rideCarbon a"); await pg.waitForFunction(() => /ride=breath/.test(location.search) && window.HumanPhysiology?.store.get().breath === "co2Out", null, { timeout: 15000 }).then(() => ok(true, "the link leads to the carbon dioxide journey on the body"), () => ok(false, "the link leads to the carbon dioxide journey on the body " + pg.url())); ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
+}
 async function oxygen(){
   const { pg, errs, asked, shot } = await page({ viewport: { width: 1280, height: 900 } }); const frame = () => pg.frames().find(f => f.url().includes("/rides/heart/oxygen.html"));
   const ride = async (start = "[data-ride='']") => { await pg.click(`#rideOxygen ${start}`); await pg.waitForSelector(".ride-dlg iframe.on"); return frame(); };
@@ -129,7 +146,7 @@ async function still(){
 /* every text at every level is whole, and the buttons stay in view, on a computer and on a phone in both directions */
 async function levels(width, height){
   const { pg, errs } = await page({ viewport: { width, height }, hasTouch: width < 900 });
-  for (const host of ["rideCell", "rideOxygen", "rideOpen"]) for (const level of ["ms", "hs", "college", "phd"]){
+  for (const host of ["rideCell", "rideCarbon", "rideOxygen", "rideOpen"]) for (const level of ["ms", "hs", "college", "phd"]){
     await pg.evaluate(l => OrganPage.set({ level: l }), level); await pg.click(`#${host} [data-ride='']`); await pg.waitForSelector(".ride-dlg iframe.on"); await pg.waitForTimeout(150); const f = pg.frames().find(f => f.url().includes("/rides/heart/"));
     const cut = await f.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), wide = innerWidth >= 900, whole = q => { const c = document.querySelector(".ride-card"); return c.scrollHeight <= c.clientHeight + 1 && box(q).bottom <= (wide ? innerHeight : box(".ride-line").top + 1) && box("[data-do=play]").bottom <= innerHeight && box(".ride-sheet").top >= 0; };
       const out = whole(".ride-about") ? [] : ["introduction"]; __ride.go(1); trip.stops.forEach((s, i) => { __ride.go(i); if (!whole(".ride-text")) out.push(s.id); }); return out; });
@@ -137,5 +154,5 @@ async function levels(width, height){
   }
   ok(!errs.length, "no errors " + errs.slice(0, 2).join(" | ")); await pg.close();
 }
-for (const r of await Promise.allSettled([levels(1280, 800), levels(390, 844), levels(844, 390), desktop(), cell(), oxygen(), oxygenPhone(), block(), still()])) if (r.status === "rejected") ok(false, String(r.reason).slice(0, 400));
+for (const r of await Promise.allSettled([levels(1280, 800), levels(390, 844), levels(844, 390), desktop(), cell(), carbon(), oxygen(), oxygenPhone(), block(), still()])) if (r.status === "rejected") ok(false, String(r.reason).slice(0, 400));
 await b.close(); server.close(); process.exit(fails ? 1 : 0);

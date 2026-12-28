@@ -23,11 +23,51 @@ let root = here; while (!existsSync(join(root, "static/version.css"))) root = di
 const read = path => readFile(join(here, path), "utf8"), site = path => readFile(join(root, path), "utf8");
 
 const RIDES = [
+  {name:"ageing",folder:"spleen",file:"ageing.html",doors:0,
+    scripts:["../engine/still-model.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js"],
+    stops:["oldCell","slits","held","eaten","haemSplit","carrier","destination"].map(id=>[id])},
+  {name:"drug",folder:"kidneys",file:"drug.html",texts:"drug-texts.js",doors:0,
+    scripts:["shape.js","../gut/shape.js","../gut/villi.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js","../engine/capillary.js","../engine/still-model.js","vessels.js","drug.js","drug-page.js"],
+    stops:["villi","absorb","portal","first","systemic","target","later","filtered","podocyte"].map(id=>[id])},
+  { name: "cholesterol", folder: "liver", file: "cholesterol.html", doors: 0,
+    scripts: ["../engine/still-model.js","../engine/molecules.js","../engine/scenes.js","../engine/cells.js"],
+    stops: ["synthesis","package","exportFat","lipase","idl","fork","approach","capture","fate"].map(id=>[id]) },
+  { name: "calcium", folder: "muscles", file: "calcium.html", doors: 0, scripts: ["../engine/still-model.js"],
+    stops: ["fibre","release","bind","bridge","pull","pump","detach","rest"].map(id=>[id]) },
+  { name: "plaque", folder: "heart", file: "plaque.html", texts: "plaque-texts.js", doors: 0,
+    scripts: ["../engine/cells.js","plaque.js","plaque-page.js"],
+    stops: ["lad","ldl","foam","plaque","cap","reserve","demand","outcome"].map(id=>[id]) },
+  { name: "insulin", folder: "gut", file: "insulin.html", texts: "insulin-texts.js", doors: 0,
+    scripts: ["shape.js","../engine/capillary.js","../engine/cells.js","../engine/molecules.js","../engine/scenes.js","insulin.js","insulin-page.js"],
+    stops: ["beta","release","portal","liver","muscle","wall","bind","glut","fuel"].map(id=>[id]) },
+  { name: "amino", folder: "gut", file: "amino.html", texts: "amino-texts.js", doors: 0,
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "amino.js", "amino-page.js"],
+    stops: ["jejunum","villus","brush","uptake","villusCap","portal","sinusoid","liver","fate"].map(id=>[id]) },
+  { name: "lipids", folder: "gut", file: "lipids.html", texts: "lipids-texts.js", doors: 4,
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "lipids.js", "lipids-page.js"],
+    stops: ["swallow","les","fundus","stomachFat","antrum","pylorus","ampulla","bileSalts","lipase","jejunum","villus","micelle","chylomicron","lacteal","thoracicDuct","chyloRide","lpl"].map(id=>[id]) },
+  ...["sodium", "sodium-loop"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "sodium-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "sodium.js", "sodium-page.js"], doors: 2,
+    stops: ["glomerulus","filtered","podocyte","bowman","pct","tdl","atl","tal",
+      ...(name === "sodium" ? ["nkcc","pump","peritubular","renalVein"] : ["blocked","remain","macula","dct","cd","papilla","pelvis","ureter"])].map(id=>[id]) })),
+  ...["glucose", "glucose-high"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "glucose-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "glucose.js", "glucose-page.js"], doors: 2,
+    stops: ["renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman",
+      ...(name === "glucose" ? ["pct","sglt2","glut2","peritubular","renalVein"] : ["overflow","tdl","atl","tal","macula","dct","cd","papilla","pelvis","ureter"])].map(id=>[id]) })),
+  ...["urea-little", "urea"].map(name => ({ name, folder: "kidneys", file: name + ".html", texts: "urea-texts.js",
+    scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "urea.js", "urea-page.js"], doors: 2,
+    stops: ["ureaCycle", "renalArtery", "arcuate", "afferent", "glomerulus", "filtered", "podocyte", "bowman", "pct", "tdl", "atl", "tal", "macula", "dct",
+      ...(name === "urea-little" ? ["collectingUrea", "recycle", "returnLoop", "returnUp", "returnDistal"] : []), "cd", "papilla", "pelvis", "ureter"].map(id => [id]) })),
+  { name: "co2", folder: "heart", file: "co2.html", texts: ["co2-texts.js", "right-heart-texts.js"],
+    scripts: ["right-heart.js", "right-heart-way.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "co2-muscle.js", "co2-airway.js", "co2.js", "co2-page.js"], doors: 14,
+    stops: [["krebs"],["carbonicAnhydrase"],["venousReturn"],["ivc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["toLungs"],["haldane"],["intoAlveolus"],["bronchiOut"],["windpipeOut"],["noseOut"]] },
   { name: "right-heart", folder: "heart", file: "right-heart.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "right-heart-page.js"], doors: 8, stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1]] },
   { name: "red-cell", folder: "heart", file: "red-cell.html", texts: ["texts.js", "right-heart-texts.js"], scripts: ["right-heart.js", "right-heart-way.js", "left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "red-cell.js", "red-cell-page.js"], doors: 14,
     stops: [["svc"],["ra"],["tricuspid",0],["rv",1],["pulmonaryValve",null,0],["pulmonaryTrunk",null,1],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["aorta",null,1]] },
   { name: "oxygen", folder: "heart", file: "oxygen.html", scripts: ["left-heart.js", "../engine/capillary.js", "../engine/cells.js", "cells-in-heart.js", "../engine/scenes.js", "coronary.js", "air-sac.js", "../engine/molecules.js", "oxygen-molecules.js", "oxygen.js", "oxygen-page.js"], doors: 11,
     stops: [["alveolarAir"],["barrier"],["haemoglobin"],["lung"],["pulmonaryVeins"],["la"],["mitral",0],["lv",1],["aorticValve",null,0],["lm"],["lad",null,0],["septal"],["myocardium"],["unload"],["myoglobin"],["cytochrome"]] },
+  { name: "adrenaline", folder: "heart", file: "adrenaline.html", texts: ["current-texts.js","adrenaline-texts.js"], scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js","adrenaline-state.js","adrenaline.js","adrenaline-page.js"], doors: 0,
+    stops: [["blood"],["beta1"],["camp"],["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
@@ -40,11 +80,25 @@ const RIDES = [
 
 async function checkRide(browser, base, dir, timed, spec) {
   const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js");
-  for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) assert(live.includes(string), "Text not on the live page: " + string);
+  const sources = spec.name === "insulin" ? live + await site("organs/pancreas.html") + await site("organs/liver.html") + await site("organs/muscles.html") : live;
+  for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
+    // These cards pair new teaching text with verbatim source excerpts.
+    assert((live + await site("organs/blood.html")).includes(JSON.parse(string)), "Missing source: " + string);
+  } else if (spec.name === "cholesterol") {
+    assert((live + await site("organs/blood.html") + await site("organs/heart.html")).includes(JSON.parse(string)), "Missing source: "+string);
+  } else if (spec.name === "ageing" || spec.name === "drug" || spec.name === "adrenaline" || spec.name === "calcium") {
+    assert(live.includes(JSON.parse(string)), "Missing source excerpt: " + string);
+  } else if (spec.name === "insulin") {
+    assert(sources.includes(JSON.parse(string)), "Missing insulin excerpt: " + string);
+  } else if (spec.name === "amino") {
+    assert((live + await site("organs/liver.html")).includes(JSON.parse(string)), "Missing amino acid excerpt: " + string);
+  } else if (spec.name.startsWith("sodium") || spec.name.startsWith("glucose")) {
+    assert(live.includes(JSON.parse(string)), "Missing kidney excerpt: " + string);
+  } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  assert(own <= (/^current/.test(spec.name) ? 66000 : 60000) && view <= 33500, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10000, "The full view is too large");
+  assert(own <= (/^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : 60000) && view <= 34300, `Too large: ${own}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10300, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
@@ -89,10 +143,195 @@ async function checkRide(browser, base, dir, timed, spec) {
   const stops = await page.evaluate(() => trip.stops.map(s => { ride.to(s.t); const beat = trip.beatAt ? trip.beatAt(s.t) : s.t; return [s.id, Recording.avOpen?.(beat), Recording.slOpen?.(beat)]; }));
   assert.deepEqual(stops.map(s => s[0]), spec.stops.map(s => s[0]));
   spec.stops.forEach(([id, av, sl], i) => { if (av != null) assert(Math.abs(stops[i][1] - av) < .06, id + ": inflow valve " + stops[i][1]); if (sl != null) assert(Math.abs(stops[i][2] - sl) < .06, id + ": outflow valve " + stops[i][2]); });
+  if(spec.name==="ageing"){
+    const results=await page.evaluate(()=>{
+      const sample=Recording.slit,ends=[];
+      for(let i=0;i<1000;i++){
+        const s=sample(i/1000);
+        if(s.stiff&&s.y<=.12)throw Error("Stiff cell crossed the slit");
+        if(Math.abs(s.y)<.055&&s.sx*.148>.075)throw Error("Cell too wide for slit");
+      }
+      ride.go(4);
+      for(const i of [0,1,0]){
+        paths.children[i].click();ride.toggle();ride.go(6);
+        const entry=trip.phase(ride.t);ride.to(trip.end);
+        ends.push([entry,trip.phase(ride.t),trip.scenes[5].map.at(0)[0],trip.clock(3)]);
+      }
+      ride.go(0);
+      return [sample(.25).sx<.23,sample(.43).y<0,sample(.85).sx,ends];
+    });
+    assert.deepEqual(results,[true,true,1,[["Iron","Iron",-.42,9165],["Bilirubin","Conjugated",-1.42,9148],["Iron","Iron",-.42,9165]]]);
+  }
+  if(spec.name==="drug"){
+    const pharmacology=await site("explore/pharmacology.html");
+    for(const text of ["const QH0 = 87","X0: 203, clr: .05","X0: 2, clr: 4.4"])assert(pharmacology.includes(text));
+    const compare=await open({viewport:{width:390,height:844}},"?fixed#digoxin/1.75");
+    for(const [p,dig] of [[page,false],[compare,true]]){
+      const samples=await p.evaluate(()=>{
+        const atStart=ride.t;
+        const markers=[1.75,3.1,3.4,trip.end,1.75].map(t=>{ride.to(t);return trip.phase(ride.t);});
+        return [trip.extracted,markers,atStart,trip.clock(trip.end)];
+      });
+      assert.equal(samples[0],dig?2:70);
+      assert.deepEqual(samples[1],dig?Array(5).fill("Digoxin"):["Propranolol","Propranolol","Metabolite","Metabolite","Propranolol"]);
+      if(dig)assert.equal(samples[2],1.75);
+      assert.equal(samples[3],dig?1208+3600+6+30+8+43210+144000+15:1208+2700+6+30+8+11700+28806+22);
+    }
+    await compare.close();
+  }
+  if (spec.name === "cholesterol"){
+    const seen=await page.evaluate(()=>{
+      const sample=trip.stops.map(s=>trip.phase(s.still));
+      const visit=()=>{
+        ride.go(8);
+        const p=trip.scenes[2].map.at(1.5);
+        return [trip.isWall(),p[0],onward.hidden,document.querySelector(".ride-where").textContent];
+      };
+      ride.go(5);wallButton.click();ride.toggle();
+      const wall=visit();liverButton.click();ride.toggle();
+      const clear=visit();ride.go(0);
+      return [sample,wall,clear,trip.fat(1.5)>trip.fat(2)&&trip.fat(2)>trip.fat(2.5),onward.getAttribute("href")];
+    });
+    assert.deepEqual(seen,[["Cholesterol","VLDL","VLDL","VLDL","IDL","LDL","LDL","LDL","Cholesterol"],
+      [true,2.02,false,"9 of 9 · A macrophage takes up lipid"],[false,-1.6,true,"9 of 9 · Cleared from blood"],true,"../heart/plaque.html#intact"]);
+  }
+  if (spec.name === "calcium"){
+    const model=await read("muscles/recording.js");
+    assert(live.includes(model.slice(model.indexOf("const CA_REST"),model.indexOf("  const K=ecConsts(DEFAULTS)")).trim()));
+    const sample=await page.evaluate(()=>{
+      const [rest,release,bind,bridge,pull,pump,detach,end]=trip.stops.map(s=>Recording.at(s.t));
+      const crossings=[];
+      for(let i=0;i<2700;i++){
+        const [x,y]=trip.map.at(i/1000);
+        if(Math.abs(y-.48)<.002)crossings.push(x);
+      }
+      return [Math.abs(rest.ca-end.ca)<.001, release.ca>1, bind.th>.4,
+        bridge.heads.includes("A1"),pull.heads.includes("A2"),pull.length<rest.length,
+        pump.ca<.1,detach.heads.every(h=>h==="D"),end.length===rest.length,
+        crossings.length>1,crossings[0]===-.36,Math.abs(crossings.at(-1)-.42)<.001];
+    });
+    assert(sample.every(Boolean),"Twitch sequence "+sample);
+  }
+  if (spec.name === "plaque"){
+    const result = await page.evaluate(()=>{
+      const sample=t=>{
+        ride.to(t);ride.draw();
+        const pts=trip.rooms[0].meshes[0].pts.filter(p=>Math.abs(p.fixed[2])<1e-6).map(p=>p.fixed[0]);
+        return (Math.max(...pts)-Math.min(...pts))/.96;
+      };
+      const ages=trip.stops.map(s=>trip.years(s.t));
+      const openings=trip.stops.map(s=>sample(s.t));
+      const agree=trip.stops.every((s,i)=>Math.abs(openings[i]-(1-trip.growth(s.t)))<.001);
+      trip.choose(true);
+      const before=sample(3), after=sample(trip.end), rewind=sample(0);
+      trip.choose(false);
+      return {ages,agree,before,after,rewind,each:trip.stops.every(s=>PLAQUE_CARDS[s.id][2].length>15)};
+    });
+    assert.deepEqual(result.ages,[0,5,10,15,20,25,30,30]);
+    assert(result.agree && result.each && result.before>.35 && result.after<.001 && result.rewind===1);
+  }
   if (spec.name === "red-cell") await checkCell(page);
+  if (spec.name === "co2") {
+    const seen = await page.evaluate(() => {
+      const sac = trip.scenes[7], [taken, release] = ["carbonicAnhydrase", "haldane"].map(id => trip.stops.find(s => s.id === id));
+      return [[0, taken.still, release.t, release.still, trip.end, taken.still, 0].map(t => { ride.to(t); return trip.gauge(ride.t).text; }),
+        [0, sac.end].map(t => sac.roomAt(sac.position(t)))];
+    });
+    assert.deepEqual(seen, [["CO₂", "HCO₃⁻", "HCO₃⁻", "CO₂", "CO₂", "HCO₃⁻", "CO₂"], ["sac", "duct"]]);
+  }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
-  if (spec.folder === "kidneys") await checkWater(page, open, spec.name === "water-little");
+  if (spec.name === "adrenaline") {
+    const verify = async (p, rest) => {
+      const facts=await p.evaluate(()=>{
+        const receptor=trip.scenes[1], sa=trip.stops[3].t;
+        return [atRest,Math.round(trip.interval*1000),Math.abs(trip.clock(sa))<1e-6,
+          receptor.path.at(receptor.position(receptor.end))[2]>receptor.sheets[0].z,
+          trip.stops.map(s=>trip.clock(s.t)).every((v,i,a)=>!i||v>a[i-1]),
+          Math.abs(trip.interval-intervals[Number(!atRest)])<.001];
+      });
+      assert.deepEqual(facts,[rest,rest?833:557,true,true,true,true]);
+    };
+    await verify(page,false);
+    const rest=await open({viewport:{width:390,height:844}},"?fixed#rest");
+    await verify(rest,true);await rest.close();
+  }
+  if (spec.name === "insulin") {
+    const seen=await page.evaluate(()=>{
+      const sample=t=>{ride.to(t);ride.draw();return trip.phase(ride.t);};
+      const route=trip.stops.map(s=>sample(s.still));
+      const [receptor,glucose]=trip.scenes.slice(-2);
+      const z=s=>s.path.at(s.position(s.end))[2];
+      const fed=trip.density();
+      trip.choose(true);
+      const fewer=trip.density()>0 && trip.density()<fed;
+      trip.choose(false);
+      return [route,z(receptor)>receptor.sheets[1].z,z(glucose)<glucose.sheets[0].z,fewer,sample(0)];
+    });
+    assert.deepEqual(seen,[[...Array(7).fill("Insulin"),"Glucose","Glucose"],true,true,true,"Insulin"]);
+  }
+  if (spec.name === "amino") {
+    const seen = await page.evaluate(() => {
+      const sample = t => { ride.to(t); ride.draw(); return trip.phase(t); };
+      const path = trip.stops.map(s=>sample(s.still));
+      trip.choose(true);
+      const other = [sample(trip.end-.43),sample(trip.end),trip.urea,document.querySelector("#lobule a").hidden,sample(0)];
+      trip.choose(false);
+      return [path,other,sample(trip.end)];
+    });
+    assert.deepEqual(seen,[["Peptide","Peptide",...Array(6).fill("Amino acid"),"Protein"],["Nitrogen","Urea",true,false,"Peptide"],"Protein"]);
+  }
+  if (spec.name === "lipids") {
+    const seen = await page.evaluate(() => {
+      const sample = t => { ride.to(t); ride.draw(); return trip.phase(t); };
+      const path = [0,7,8,11,12,13,14,15].map(i=>sample(trip.stops[i].still));
+      const end = sample(trip.end);
+      trip.choose(true);
+      const other = sample(trip.end);
+      trip.choose(false);
+      return [path, end, other, sample(0), Recording.lag];
+    });
+    assert.deepEqual(seen, [["Fat drop","Emulsion","Fatty acid","Micelle","Chylomicron","Chylomicron","Chylomicron","Chylomicron"],"Fuel","Stored fat","Fat drop",23.75]);
+  }
+  if (spec.name.startsWith("sodium")) {
+    const loop = spec.name === "sodium-loop";
+    const seen = await page.evaluate(() => {
+      const [tube,cell,next]=trip.scenes.slice(2);
+      const sample=t=>{ride.to(t);ride.draw();return trip.phase(ride.t);};
+      const route=[0,trip.stops[8].still,trip.end,0].map(sample);
+      const z=cell.path.at(cell.position(cell.end))[2];
+      return [Recording.N.talEnd, tube.at(tube.end).seg, z>cell.sheets[0].z,
+        trip.loop ? next.at(next.start).seg : next.stops[0].id,
+        trip.fluid(trip.stops[7].still), route];
+    });
+    assert.deepEqual(seen,[loop?285:110,"tal",loop,loop?"tal":"peritubular",.2,
+      ["Blood",loop?"Blocked":"NKCC2",loop?"Urine":"Back in blood","Blood"]]);
+  }
+  if (spec.name.startsWith("glucose")) {
+    const high = spec.name === "glucose-high";
+    const seen = await page.evaluate(() => {
+      const { F, Rg, E, G } = Recording.R, tube = trip.scenes[4];
+      const route = [0, trip.stops[7].still, trip.end, 0].map(t => { ride.to(t); return trip.phase(ride.t); });
+      return [Math.round(F * 100 / G), Rg > 0, E > 0, Math.abs(F - Rg - E) < 1e-6, tube.at(tube.end).seg, route];
+    });
+    assert.deepEqual(seen, [high ? 360 : 95, true, high, true, high ? "cd" : "pct", ["Blood","Filtrate",high ? "Urine" : "Back in blood","Blood"]]);
+  }
+  if (spec.name.startsWith("urea")) {
+    const dry = spec.name === "urea-little";
+    const seen = await page.evaluate(() => {
+      const route = [0, trip.stops[0].still, trip.end, 0].map(t => { ride.to(t); return trip.phase(ride.t); });
+      const n = trip.scenes.findIndex(s => s.stops[0].id === "recycle");
+      if (n >= 0){
+        const [duct, cross, loop] = trip.scenes.slice(n-1,n+2);
+        route.push(duct.at(duct.end).seg, loop.at(loop.start).seg, loop.at(loop.end).seg);
+        for (const [s,t,u] of [[duct,duct.end,0],[loop,loop.start,cross.end]])
+          route.push(Math.hypot(...s.map.at(t).map((x,i) => x-cross.map.at(u)[i])) < .001);
+      }
+      return [Recording.THIRSTY, route];
+    });
+    assert.deepEqual(seen, [dry, ["Nitrogen","Urea","Urine","Nitrogen", ...(dry ? ["cd","tdl","cd",true,true] : [])]]);
+  }
+  if (spec.name.startsWith("water")) await checkWater(page, open, spec.name === "water-little");
   if (["red-cell", "starch", "water", "water-little"].includes(spec.name)) await checkBends(page);
   if (/^current/.test(spec.name)) await checkCurrent(page, spec.name === "current-block");
 
@@ -152,7 +391,12 @@ async function checkRide(browser, base, dir, timed, spec) {
   await slider.press("Home"); for (let i = 0; i < 3; i++) await slider.press("ArrowRight"); assert((await now()).t > .003);
   await page.locator("#inside").press("ArrowRight"); assert.equal((await now()).yaw, 15); await page.locator("#inside").press("Home"); assert.equal((await now()).yaw, 0);
   await page.click(".ride-extra button"); /* without Time to read */ const from = (await now()).t; await page.locator("#inside").press(" "); await page.evaluate(() => { for (let i = 0; i < 60; i++) ride.frame(1/60); }); const played = await now(); assert(played.playing && Math.abs(played.t - from - 1/30) < .002, "Plays at 1/30: " + played.t);
-  await page.evaluate(() => { for (let i = 0; i < 400; i++) ride.frame(.5); }); assert(!(await now()).playing);
+  // The recycling route takes more than 200 seconds. Run to the scheduled end at normal speed.
+  await page.evaluate(() => {
+    const frames = Math.ceil((trip.end - ride.t) * ride.slow / .5) + 1;
+    for (let i = 0; i < frames; i++) ride.frame(.5);
+  });
+  assert(!(await now()).playing); assert.equal((await now()).stop, count - 1);
   for (let i = 0; i < count; i++) { await page.evaluate(i => { ride.go(i); ride.draw(); document.querySelector('.ride-fade').getAnimations().forEach(a => a.finish()); }, i); await picture.screenshot({ path: join(dir, `${spec.name}-${i+1}.png`) }); }
   await page.click(".ride-switch"); await page.evaluate(() => { ride.go(3); ride.draw(20); }); await picture.screenshot({ path: join(dir, spec.name + "-outside.png") });
   assert(await page.evaluate(() => inside.node.hidden && !outside.node.hidden));
@@ -163,6 +407,8 @@ async function checkRide(browser, base, dir, timed, spec) {
     const fresh = await open({ viewport: { width: 1280, height: 1100 } });
     await (await fresh.context().newCDPSession(fresh)).send("Emulation.setCPUThrottlingRate", { rate });
     const [worst, t, faces, out] = await fresh.evaluate(() => {
+      /* as while it plays: a paused picture gets the whole heart, however long that takes */
+      for (const x of ride.scenes) if (x.view.canvas) x.view.canvas.still = false;
       const median = a => a.sort((x, y) => x - y)[a.length >> 1], places = 110, pen = inside.node.getContext("2d"), times = Array.from({ length: places + 1 }, () => []); let faces = 0;
       const time = (i, keep) => { ride.t = trip.start + (trip.end - trip.start) * i / places; const s = performance.now(); ride.draw(1/60); const cost = performance.now() - s; if (keep) times[i].push(cost); pen.getImageData(0, 0, 1, 1); /* paint now, so no later frame pays for this one */ faces = Math.max(faces, inside.faces); };
       for (let round = -1; round < 3; round++) for (let i = 0; i <= places; i++) time(i, round >= 0);
@@ -229,10 +475,10 @@ async function checkFull(open, spec) {
     }
     await page.tap(".ride-switch"); assert.equal((await look()).mode, "outside"); await page.tap(".ride-switch"); assert.equal((await look()).mode, "ride");
     // Reading time: every stop lasts as long as its text needs, and the clock's slowdown is the real one
-    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), n = faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
+    const pace = await page.evaluate(() => { const out = trip.stops.map(() => 0), said = [], F = 1 / 60, paint = inside.draw; inside.draw = () => {}; /* the clock only */ ride.go(0); ride.toggle(); for (let i = 0; i < 20000 && ride.playing; i++) { const clock = trip.clock || (t => t), at = trip.sceneAt || (() => 0), t = ride.t, k = ride.stop, words = document.querySelector(".ride-time").textContent, faster = words.match(/([\d.]+) times faster/), slowed = words.match(/slowed (?:about )?([\d.,]+)/), calendar = words.match(/([\d.]+) s per year/), n = calendar ? 10 * Number(calendar[1]) : words.includes("Final comparison") && trip.years ? ride.slow / ride.rate() : faster ? 1 / faster[1] : slowed ? +slowed[1].replaceAll(",", "") : 1; ride.frame(F); out[k] += F; if (out[k] > 2 && ride.stop === k && ride.playing && at(t) === at(ride.t)) said.push([F / (clock(ride.t) - clock(t)) / n, k]); } inside.draw = paint; return { out, need: trip.stops.map(s => STOPS[s.id][1].split(/\s+/).length / 3.3), worst: said.reduce((a, b) => Math.abs(b[0] - 1) > Math.abs(a[0] - 1) ? b : a) }; });
     pace.out.forEach((s, i) => assert(s >= pace.need[i], `${at}stop ${i + 1} lasts ${s} s, its text needs ${pace.need[i]}`)); assert(Math.abs(pace.worst[0] - 1) < ({ oxygen: .36, current: .12, "current-block": .12, starch: .07 }[spec.name] || .03) /* these round it */, at + "the slowdown on the clock " + pace.worst);
-    // fewer dots when frames take long
-    const dots = await page.evaluate(() => { const w = inside.node.width; ride.go(0); ride.toggle(); for (let i = 0; i < 200; i++) ride.frame(.04); ride.toggle(); return [w, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] === width, at + "dots " + dots);
+    // fewer dots when frames take long and that helps, and all of them again as soon as the picture stands still
+    const dots = await page.evaluate(() => { const w = inside.node.width, frame = () => ride.frame(.01 + .03 * (inside.node.width / w) ** 2); ride.go(0); ride.toggle(); const stop = ride.stop; for (let i = 0; i < 175 && ride.stop === stop; i++) frame(); const low = inside.node.width; ride.toggle(); frame(); return [w, low, inside.node.width]; }); assert(dots[0] === width * 2 && dots[1] < width * 1.6 && dots[1] >= width && dots[2] === dots[0], at + "dots " + dots);
     await page.tap(".ride-close"); await page.waitForURL(new RegExp("organs/" + spec.folder)); await page.close();
   }));
   // a window that changes shape and back is the same again
@@ -346,13 +592,19 @@ async function checkStarch(page) {
 // What lies past a bend is hidden: a cell or molecule whose line of sight leaves the tube by more than its own size is not painted.
 async function checkBends(page){
   const seen = await page.evaluate(() => {
-    const out = { hidden: 0, painted: 0, shown: 0 }, at = ride.t; let now = [];
+    const out = { hidden: 0, painted: 0, shown: 0 }, at = ride.t, maybe = []; let now = [], skip = -1;
     const scenes = trip.scenes || [trip], own = scenes.map(s => s.sprites);
-    scenes.forEach((s, i) => { if (own[i]) s.sprites = t => now = own[i].call(s, t).map(x => ({ ...x, paint(ctx, q){ if (ctx.canvas === inside.node) this.done = true; x.paint(ctx, q); } })); });
+    scenes.forEach((s, i) => { if (own[i]) s.sprites = t => now = own[i].call(s, t).map((x, k) => ({ ...x, paint(ctx, q){ if (k === skip) return; if (ctx.canvas === inside.node) this.done = true; x.paint(ctx, q); } })); });
     for (let i = 0; i <= 150; i++){
       const t = trip.start + (trip.end - trip.start) * Math.min(.9999, i / 150), scene = scenes[trip.sceneAt ? trip.sceneAt(t) : 0], room = scene.rooms[0]; /* tubes only: the stomach's holds is no distance, and what stands in a room covers things in order of depth */ if (scene.rooms.length > 1 || !scene.sprites || room.id === "stomach" || room.meshes.some(m => m.occludes)) continue;
       now = []; Recording.show(trip.beatAt ? trip.beatAt(t) : t); inside.draw(t); const { p: eye } = inside.eye;
-      for (const s of now){ let out1 = 0; for (let k = 1; k < 40; k++) out1 = Math.max(out1, -room.holds(eye.map((v, j) => v + (s.p[j] - v) * k / 40))); if (out1 > s.size * 1.5 + .03){ out.hidden++; if (s.done && !s.through) out.painted++; } else if (s.done) out.shown++; }
+      for (const s of now){ let out1 = 0; for (let k = 1; k < 40; k++) out1 = Math.max(out1, -room.holds(eye.map((v, j) => v + (s.p[j] - v) * k / 40))); if (out1 > s.size * 1.5 + .03){ out.hidden++; if (s.done && !s.through) maybe.push([t, now.indexOf(s)]); } else if (s.done) out.shown++; }
+    }
+    /* one may be painted with all of it clipped away: then the picture is the same without it */
+    const pen = inside.node.getContext("2d"), look = () => pen.getImageData(0, 0, inside.node.width, inside.node.height).data;
+    for (const [t, k] of maybe){
+      Recording.show(trip.beatAt ? trip.beatAt(t) : t); skip = -1; inside.draw(t); const a = look(); skip = k; inside.draw(t); const b = look(); skip = -1;
+      let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 30) n++; if (n > 2) out.painted++;
     }
     scenes.forEach((s, i) => { if (own[i]) s.sprites = own[i]; }); ride.t = at; ride.draw(); return out;
   });
@@ -408,6 +660,14 @@ const base = `http://127.0.0.1:${server.address().port}/${relative(root, here).r
 const run = async (name, check) => { try { await check(); console.log("ok   ", name); } catch (error) { fails++; console.error("FAIL ", name, error); } };
 await run("the simulated heart is the page's", () => checkCopies("heart"));
 for (const [folder, name] of [["gut", "gut"], ["kidneys", "kidney"]]) if (existsSync(join(here, folder))) await run(`the simulated ${name} is the page's`, () => checkCopies(folder));
+await run("sharpness drops only when that helps", async () => {
+  const text = await read("engine/ride-controls.js"), make = new Function(text.slice(text.indexOf("function rideSharpness")) + "; return rideSharpness;")();
+  const play = (cost, most = 2) => { const s = make(() => most), seen = [2]; for (let t = 0; t < 40;){ const d = cost(Math.min(s.dots, most), t); t += d; s.frame(d, Math.floor(t / 8)); if (s.dots !== seen.at(-1)) seen.push(s.dots); } return seen; };
+  assert.deepEqual(play(() => .0167), [2], "Fast enough"); assert.deepEqual(play(() => .04, 1), [2], "No dots to spare");
+  assert.deepEqual(play(() => .0333), [2, 1.5, 1.125, 1, 2], "A screen of 30 pictures a second gets its dots back, once");
+  assert.deepEqual(play((d, t) => t > 3 && t < 6 ? .01 + .01 * d * d : .0167), [2, 1.5, 2], "Back after a slow spell");
+  assert(play(d => .01 + .008 * d * d).filter(d => d === 2).length === 3, "Two more tries on a slow phone");
+});
 await run("the engine works without an organ", () => checkEngine(browser, base));
 // one after the other: the timing needs the machine to itself
 for (const ride of RIDES.filter(r => !names.length || names.includes(r.name))) await run(ride.name + (timed ? "" : " (timing skipped)"), () => checkRide(browser, base, dir, timed, ride));

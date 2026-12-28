@@ -158,11 +158,17 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     }
     fillFace(ctx, it, fill || mixed(base, light));
   }
-  function fillFace(ctx, { X, Y }, fill){ ctx.beginPath(); ctx.moveTo(X[0], Y[0]); for (let i = 1; i < X.length; i++) ctx.lineTo(X[i], Y[i]); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = fill; ctx.lineWidth = 1; ctx.fill(); ctx.stroke(); }
+  /* a wall, a little larger than it is, so no hairline shows between two of them. (An outline would do that too, but costs as much again) */
+  function outward(ctx, { X, Y }){
+    const n = X.length; let area = 0; for (let i = 0, j = n - 1; i < n; j = i++) area += X[j] * Y[i] - X[i] * Y[j];
+    const g = area < 0 ? -.6 : .6, normal = (i, j) => { const x = X[j] - X[i], y = Y[j] - Y[i], l = Math.sqrt(x * x + y * y) || 1; return [y / l * g, -x / l * g]; };
+    let a = normal(n - 1, 0); for (let i = 0; i < n; i++){ const b = normal(i, (i + 1) % n), x = X[i] + a[0] + b[0], y = Y[i] + a[1] + b[1]; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); a = b; }
+    ctx.closePath();
+  }
+  function fillFace(ctx, it, fill){ ctx.beginPath(); outward(ctx, it); ctx.fillStyle = fill; ctx.fill(); }
 
   /* Something small is painted after the walls, so what the ones in front of it hide, as the near side of a bend does, is cut out of it first.
      A wall is in front if the thing lies behind its plane, or if a part does and the wall is nearer. The traveller is never hidden: it is what we follow */
-  const layer = document.createElement("canvas").getContext("2d");
   /* of each painted wall: its box on the picture, its plane and how far it reaches */
   function screens(items){
     const list = [], B = new Float32Array(items.length * 9); let i = 0;
@@ -195,11 +201,8 @@ function view(node, trip, { place, colour, canvas = null, look = { yaw: 0, pitch
     if (R < 5){ if (!middle) sprite.paint(ctx, at); return; }
     if (middle){ let all = true; for (let i = 0; all && i < 8; i++){ const px = x + Math.cos(i * Math.PI / 4) * R, py = y + Math.sin(i * Math.PI / 4) * R; all = cut.some(it => over(it, px, py, 0) > 1); } if (all) return; }
     const l = Math.max(view[0], x - R), m = Math.min(view[1], x + R), n = Math.max(view[2], y - R), o = Math.min(view[3], y + R);
-    const k = cv.node.width / cv.w, w = Math.ceil((m - l) * k), h = Math.ceil((o - n) * k), c = layer.canvas; if (w < 1 || h < 1) return;
-    if (c.width < w || c.height < h){ c.width = Math.max(c.width, w); c.height = Math.max(c.height, h); }
-    layer.setTransform(1, 0, 0, 1, 0, 0); layer.clearRect(0, 0, w + 1, h + 1); layer.setTransform(k, 0, 0, k, -l * k, -n * k);
-    sprite.paint(layer, at); layer.globalCompositeOperation = "destination-out"; for (const it of cut) fillFace(layer, it, "#000"); layer.globalCompositeOperation = "source-over";
-    ctx.drawImage(c, 0, 0, w, h, l, n, w / k, h / k);
+    ctx.save(); for (const it of cut){ ctx.beginPath(); ctx.rect(l - 9, n - 9, m - l + 18, o - n + 18); outward(ctx, it); ctx.clip("evenodd"); }
+    sprite.paint(ctx, at); ctx.restore();
   }
   /* behind the walls lies the same tissue in shadow, so a hairline between two walls never shows as a hole */
   const backdrop = id => out.holes || mixed(trip.rooms.find(r => r.id === id).colour(col), .4);

@@ -14,7 +14,7 @@ const Cells = (() => {
     ctx.rotate(turn); ctx.scale(1, flat);
     const body = ctx.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r); body.addColorStop(0, R3D.rgbs(c, 1.25)); body.addColorStop(.7, R3D.rgbs(c, 1)); body.addColorStop(1, R3D.rgbs(c, .68));
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
-    if (flat > .4){ const dent = ctx.createRadialGradient(r * .08, r * .1, 0, 0, 0, r * .58); dent.addColorStop(0, R3D.rgbs(c, .72)); dent.addColorStop(.7, R3D.rgbs(c, .82)); dent.addColorStop(1, R3D.rgbs(c, 1, 0)); ctx.globalAlpha = Math.min(1, (flat - .4) * 3); ctx.fillStyle = dent; ctx.beginPath(); ctx.arc(0, 0, r * .58, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+    if (flat > .4){ const dent = ctx.createRadialGradient(r * .08, r * .1, 0, 0, 0, r * .58); dent.addColorStop(0, R3D.rgbs(c, .72)); dent.addColorStop(.7, R3D.rgbs(c, .82)); dent.addColorStop(1, R3D.rgbs(c, 1, 0)); const seen = ctx.globalAlpha; ctx.globalAlpha = seen * Math.min(1, (flat - .4) * 3); ctx.fillStyle = dent; ctx.beginPath(); ctx.arc(0, 0, r * .58, 0, 7); ctx.fill(); ctx.globalAlpha = seen; }
     if (mine){ ctx.strokeStyle = "rgba(255,246,225,.9)"; ctx.lineWidth = Math.max(1.2, r * .07); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); }
     ctx.restore();
   }

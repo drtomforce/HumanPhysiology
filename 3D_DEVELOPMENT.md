@@ -71,7 +71,8 @@ The 3D rides are part of the main site, in `rides/`. Nothing on the site loads f
 |---|---|
 | `rides/engine/` | The ride engine: the camera (`ride.js`), its controls, the joining of scenes, the frame a page shows a ride in (`ride-host.js`), the renderer (`r3d.js`) and the styles |
 | `rides/gut/`, `rides/kidneys/` | The ride of a bite of bread, opened from `organs/gut.html`, and of a drop of water with its twin for little water, opened from `organs/kidneys.html`. `tests/organ-rides-check.mjs` checks them on the pages |
-| `rides/heart/` | The rides through the heart: a red blood cell, an oxygen molecule, the electric current with its twin in complete AV block (all three open from `organs/heart.html`), and the test ride through the right heart |
+| `rides/liver/`, `rides/muscles/`, `rides/spleen/` | One ride each: cholesterol, calcium, an ageing red cell. These and the newer rides in the other folders have pages of their own; no organ page opens them yet |
+| `rides/heart/` | The rides through the heart: a red blood cell, carbon dioxide, an oxygen molecule, the electric current with its twin in complete AV block (all four open from `organs/heart.html`), and the test ride through the right heart |
 | `rides/check.mjs` | The check of the rides beside it. `tests/rides-check.mjs` runs it with the site's checks, without the timing. `tests/heart-ride-check.mjs` checks the rides on the heart page |
 | `rides/README.md` | How the engine works, what a new ride supplies, and what is illustrative |
 
@@ -175,89 +176,25 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 Throat and muscles await owner review (see Status). Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Active — an ageing red cell
+### Owner review — the promoted rides
 
-1. Review `lab/rides/spleen/ageing.html`. At the same sinus slit, watch the flexible cell squeeze through and the stiff cell stay in the red pulp. At the haem split predict which product can make new haemoglobin. Follow iron to hip marrow, then switch to bilirubin and follow it from the spleen to the liver. Try both routes backwards and in reduced motion.
-   - Blocked: Closing to the spleen page logged ERR_EMPTY_RESPONSE from Google Fonts in the timed ageing check. The ride stayed within budget at 116 faces and 0.7 / 4.2 ms per frame. All seven quick checks passed after the merge.
-   - Fact: Check the deformation against `lab/spleen/anatomy.js` and both carriers against the body journey. The pair illustrates two outcomes, not a trapping rate. The enlarged slit, cell orientation and timing are schematic. The iron close-up shows incorporation without modelling erythropoiesis time. The bilirubin route ends at conjugation and bile export.
+All rides are in `rides/` since 2026-12-28; `rides/README.md` lists them and what is illustrative. `lab/rides/` is gone until the next ride starts.
 
-### Merged for review — an oral drug
+1. Open the twelve other rides from their organ pages (the CO₂ ride opens from the heart page). Each needs its words at four reading levels, the page's `RIDE ALONG` code and an entry in `tests/organ-rides-check.mjs`. The owner chooses which, and where.
+2. Try the rides on a real phone, both ways round, forwards and back.
 
-1. Review `lab/rides/kidneys/drug.html` with propranolol and `#digoxin`. Switch at the first pass, the later liver visit and the glomerular filter. Scrub backwards to check the gold metabolite becomes blue propranolol again. Follow unchanged violet digoxin on the same timeline of stops. Compare both clocks on phones.
-   - Blocked: 545 faces, 3.8 / 37.5 ms per frame. Profile the opening villi at 0–0.04 s and rerun the timed suite. Closing to the kidney page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
-   - Fact: Check the portal extraction fractions against baseline hepatic clearance divided by liver flow in `explore/pharmacology.html`. The ring follows one molecule that survives its first pass. Marker shapes, particle counts and the location of the conversion are schematic. The body journey’s long digoxin elimination interval is shown before the filtration close-up. Dotted routes omit circulation and repeated organ visits. Tubular secretion is described separately.
-
-### Paused — cholesterol and the artery wall
-
-1. Review `lab/rides/liver/cholesterol.html`. Follow gold through VLDL, IDL and LDL. Predict the destination at stop six. Compare hepatic receptor uptake with coronary retention, then choose Year 0 → 30 from the macrophage to start the existing plaque ride. Try both routes backwards and in reduced motion.
-   - Blocked: 134 faces, 1.7 / 10.8 ms per frame, within budget. Closing to the liver page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main 5c28082 has stale JSON and text exports for glands, heart and throat.
-   - Fact: Check apoB-100, lipolysis and receptor uptake against the liver page and [Endotext figure 6](https://www.ncbi.nlm.nih.gov/books/NBK343489/figure/lipid_athero.F6/). Some IDL returns directly to the liver. The three hours, enlarged cargo, membrane cutaways and route are illustrative. Dots skip circulation. Uptake is a separate close-up, and many retained particles contribute to a foam cell. The plaque calendar restarts at year zero.
-
-### Paused — calcium in a twitch
-
-1. Review `lab/rides/muscles/calcium.html`. Follow the ringed ion through violet RyR1 to troponin and back through green SERCA. Compare free calcium with sarcomere length during the pull and relaxation. Scrub backwards and check both crossings on a phone. Outside shows the resting sarcomere with the route enlarged on the map.
-   - Blocked: 64 faces, 1.0 / 8.1 ms per frame, within budget. The timed calcium check failed on closing to the muscle page because Google Fonts returned ERR_EMPTY_RESPONSE. Six of seven quick checks passed. Main b88011f still has stale data/heart.json and text/heart.txt.
-   - Fact: Check skeletal muscle excitation and the order of ATP binding, detachment and relaxation. The muscle page’s coupling model runs one twitch with normal ATP. The eight heads use a repeatable sample of the same transition rates, with the lab’s mapping of sliding to length. The approach to the release channel, the ion path, spacing and restoring load are illustrative.
-
-### Paused — adrenaline and the heartbeat
-
-1. Compare `lab/rides/heart/adrenaline.html#rest` and `#surge`. Switch at the receptor, SA node and AV delay. Check that the molecule stays outside the pacemaker cell and that the ECG and electrical wave agree through ventricular recovery. Review the two-second interval chart on phones.
-   - Blocked: 396 faces, 5.9 / 39.1 ms per frame. Profile ventricular recovery at 4.17–4.52 s and rerun the timed suite. Closing to the heart page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main b88011f has stale data/heart.json and text/heart.txt.
-   - Fact: Check β1 signalling, cAMP and SA firing against the body journey. The heart model uses sympathetic tone 0 and 0.9 as illustrative steady states. The short molecular sequence before the selected beat is schematic. It does not predict drug effects or onset time.
-
-### Paused — insulin after breakfast
-
-1. Compare `lab/rides/gut/insulin.html#breakfast` and `#fasting` at the same stop. Check that the turquoise insulin stops at the muscle receptor and the gold glucose enters through GLUT4. Scrub backwards and check the membrane inset and both sets of captions on phones. The dotted route skips the heart and lungs.
-   - Blocked: 636 faces, 7.7 / 63.8 ms per frame. Profile the liver sinusoid at 1.19–1.23 s and rerun the timed suite. Closing to the gut page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main b88011f still has stale data/heart.json and text/heart.txt and a mismatch between the heart simulation and page (d1 lead V5).
-   - Fact: Check basal secretion, portal delivery, hepatic clearance and insulin-dependent GLUT4 recruitment against the pancreas, liver and muscle pages. The beta-cell model uses illustrative glucose inputs of 5 and 7 mmol/L and amplification inputs of 0 and 0.5. Particle and transporter counts, travel time and muscle location are schematic.
-
-### Paused — sodium through a nephron
-
-1. Compare `lab/rides/kidneys/sodium.html` with `sodium-loop.html`. At NKCC2, switch both ways with the comparison link and rewind to the descending limb. Check that the violet Na⁺ crosses only in the normal view and that blue water stays behind. The percentage tracks filtered water. Follow one escaping ion through the distal tubule to urine.
-   - Blocked: Normal uptake took 4.1 / 36.5 ms per frame (440 faces), loop blockade 3.6 / 37.3 ms (422 faces). Profile both routes, then rerun the timed suite. Closing to the kidney page logged ERR_EMPTY_RESPONSE from Google Fonts. Six of seven quick checks passed. Main b88011f also has stale data/heart.json and text/heart.txt and a mismatch between the heart simulation and page (d1 lead V5).
-   - Fact: Check NKCC2 stoichiometry (one Na⁺, one K⁺ and two Cl⁻), basolateral Na⁺/K⁺-ATPase and the effect of loop blockade on the macula densa. The model uses the same water load for both examples. Ion sizes, membrane spacing and timing are schematic. Neither path represents all filtered sodium.
-
-### Paused — amino acids after a meal
-
-1. Review `lab/rides/gut/amino.html#protein` and `#urea`. Follow the gold nitrogen through brush-border digestion, then compare the villus capillary with the lipid ride’s lacteal. Watch the lobule marker leave the sinusoid. Compare both endings, rewind and test the link to the urea ride on phones.
-   - Blocked: 631 faces, 4.3 / 31.5 ms per frame. Profile the villus capillary and portal scenes at 2.45–2.89 s and rerun the timed suite. Closing to the gut page logged ERR_EMPTY_RESPONSE from Google Fonts. The seven quick checks passed.
-   - Fact: Check intestinal uptake, portal delivery and hepatic protein synthesis or nitrogen disposal against the gut, liver and body journey. The ride follows one example. Small veins and reaction intermediates are skipped. Size, timing, carriers and the protein chain are schematic.
-
-### Paused — renal glucose reclamation (`drop:glucose`)
-
-1. Compare `lab/rides/kidneys/glucose.html` with `glucose-high.html`. Predict where the paths diverge. Scrub back from the renal vein through GLUT2 and SGLT2 to the proximal tubule. In the high-load case, follow one unreclaimed molecule to the ureter and check that some glucose still returns to blood.
-   - Blocked: 512 faces on each route. Usual glucose took 5.1 / 30.8 ms per frame and high glucose 4.1 / 26.5 ms at 1× / 4×. Profile both routes and rerun the timed suite on the reference machine. Google Fonts returned ERR_EMPTY_RESPONSE on exit to the kidney page. All seven quick checks passed.
-   - Fact: Check sodium-coupled uptake and GLUT2 exit against the glucose journey. Compare filtered, reclaimed and excreted glucose with the kidney model at 95 and 360 mg/dL. These are example inputs. The membrane spacing, molecular sizes and timing are schematic.
-
-### Paused — coronary atherosclerosis over 30 years
-
-1. Review `lab/rides/heart/plaque.html` with `#intact` and `#rupture`. Scrub from the final clot back to year zero and compare the lumen with the cross-section. Check both endings on phones. Years and narrowing illustrate one possible course. Cell sizes and motion are schematic.
-   - Blocked: 3.8 / 28.1 ms per frame (927 faces). At 4× CPU slowdown the inside view at 3.56 s and Outside (17.5 ms) exceed 12 ms. Profile both and rerun the timed suite. Closing to the heart page also logged ERR_EMPTY_RESPONSE from Google Fonts. The seven quick checks passed.
-   - Fact: Check the sequence from LDL retention through foam cells and a fibrous cap, reduced coronary flow reserve and possible rupture with thrombosis against the heart and blood pages. The final acute event is optional.
-
-### Paused — dietary lipids from butter to tissue (`bite:fat`)
-
-1. Review `lab/rides/gut/lipids.html` with both endings (`#muscle` and `#storage`). Compare the lacteal with the villus capillary in `starch.html`. Scrub back through the brush border and check that the fatty acid leaves the micelle before uptake. Look for the green bile salts and the teal chylomicron coat.
-   - Blocked: 4.3 / 30.3 ms per frame (614 faces), over both limits near the ampulla at 1.43 s. Profile the duodenum and rerun the complete timed suite on the reference machine. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the gut page. The seven quick checks passed.
-2. Check the schematic lymph route on the map, the cut from venous entry to a tissue capillary and the readability of the ending on phones. The gut uses the mixed meal. Travel times, particle sizes, cell interiors, vessel shapes and positions beyond the jejunum are illustrative. Heart and lung transit is skipped.
-
-### Paused — urea from liver to urine (`drop:urea`)
-
-1. Compare `lab/rides/kidneys/urea-little.html` (one return from the inner collecting duct to the thin descending limb) with `urea.html` (direct passage). Check the gold nitrogen marker, the map at both ends of the crossing and the urine osmolality against the water model. Scrub back through the filter and switch hydration in About this ride.
-   - Blocked: direct 4.0 / 26.0 ms per frame (508 faces, glomerulus), recycling 3.1 / 15.0 (512 faces, drainage), both over 12 ms at 4×. Google Fonts returned ERR_EMPTY_RESPONSE on closing to the kidney page. Recheck on the reference machine and run the complete timed suite before merging. All seven quick checks passed.
-2. Review the liver cell inset alongside `lab/liver/closeup.html`. Add lobule context before promotion. Molecular size, membrane gaps, timing and the chosen paths are illustrative. Hydration drives the model readings. Neither route predicts an individual molecule’s fate.
-
-### Owner review — CO₂ from muscle to breath (`breath:co2Out`)
-
-1. Review `lab/rides/heart/co2.html`, now whole: thigh muscle, red cell, band 3, leg vein, inferior vena cava, right heart, lung, windpipe, nose. Compare it with the oxygen ride. The clock, molecule sizes and shortened distances are illustrative, and the way through the larger airways starts in a main bronchus.
-   - Checked 2026-12-28, all three correct:
-     - Band 3 carries one ion at a time, one in for one out: a "tightly coupled 1:1 exchange", by a ping-pong mechanism ([Jennings 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8714990/)). The open pore is schematic: the real protein faces one side at a time.
-     - A squeeze of the muscles opens the valve above and shuts the one below, and the upper one shuts afterwards, "preventing reflux" ([calf pump model, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4676919/); OpenStax A&P 2e, 20.2). The ride passes an upper valve.
-     - The vocal folds stay apart in a breath out, but closer than in a breath in: at the narrowest 5.7 mm against 10.1 mm ([Brancatisano 1983](https://doi.org/10.1152/jappl.1983.54.5.1269), abstract).
+Facts checked before the promotion, against the site's own pages and models, and these for what no page says:
+- Hepatic lipase helps turn IDL into LDL ([1988](https://doi.org/10.1016/s0022-2275(20)38410-8), abstract).
+- LDL crosses the lining of an artery in vesicles ([Huang 2019](https://doi.org/10.1038/s41586-019-1140-4), abstract), and proteoglycans hold it by apoB-100 ([Skålén 2002](https://doi.org/10.1038/nature00804), abstract).
+- About 90% of a propranolol dose is recovered in urine, and twelve metabolites make up 91% of that ([1985](https://doi.org/10.1016/s0090-9556(25)08146-2), abstract).
+- P-glycoprotein secretes digoxin in the tubule ([1992](https://doi.org/10.1016/s0022-3565(25)10423-0), abstract).
+- Band 3 carries one ion at a time, one in for one out ([Jennings 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8714990/)). The open pore in the CO₂ ride is schematic: the real protein faces one side at a time.
+- A squeeze of the calf opens the vein valve above and shuts the one below ([2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4676919/); OpenStax A&P 2e, 20.2).
+- The vocal folds stay apart in a breath out, closer than in a breath in ([Brancatisano 1983](https://doi.org/10.1152/jappl.1983.54.5.1269), abstract).
 
 ### Next — rides in existing models
 
-The selected list ends with the ageing red cell. The twelve previous rides were merged for review in d656981. Their blocker notes describe the runs before the merge.
+The selected list ends with the ageing red cell.
 
 Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 

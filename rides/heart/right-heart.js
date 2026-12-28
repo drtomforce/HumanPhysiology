@@ -22,10 +22,10 @@ const RightHeart = (() => {
   const trunk = [[0, 0, 0], [.06, .32, -.06], [.17, .62, -.24], [.36, .84, -.52], [.62, .94, -.86], [.9, .98, -1.2], [1.0, .74, -1.62], [.72, .4, -1.95], [.2, .2, -2.1]].map(p => v3.add(P0, turn(p)));
   /* every vessel runs on round a bend past the end of the ride, so its open end is never seen */
   const whole = tube(trunk, () => .2, 30), VALVE = .16, along = t => t < 0 ? v3.add(P0, [0, t * 1.6, 0]) : whole.at(t * 5 / 8), cut = (a, b, n) => Array.from({ length: n }, (_, i) => along(lerp(a, b, i / (n - 1))));
-  const conus = tube(cut(-.32, VALVE + .03, 10), () => .183, 11) /* it starts well behind its ring, so no line of sight passes beside that */, pa = tube(cut(VALVE - .03, 1.6, 16), t => .185 + .03 * gauss(t, .035, .035) - .03 * t, 26);
+  const conus = tube(cut(-.5, VALVE + .03, 13), t => .183 * smooth(0, .09, t) + .001, 14) /* it starts well behind its ring and is shut there, so no line of sight passes beside that */, pa = tube(cut(VALVE - .03, 1.6, 16), t => .185 + .03 * gauss(t, .035, .035) - .03 * t, 26);
   /* the rings of the veins sit just inside the atrium's wall, so no line of sight through them passes outside it */
   const svcTop = [[-.75, .7, .01], ...[[-.05, .34, -.02], [-.07, .7, .02], [-.08, 1.15, .05], [.05, 1.6, -.1], [.4, 1.95, -.3], [.9, 2.05, -.45]].map(p => v3.add([-.72, .8, 0], turn(p)))];
-  const svcOut = v3.sub(svcTop[0], turn([.02, .1, 0])), svc = tube([svcOut, ...svcTop], t => .165 + .01 * t, 18), ivcAt = [-.9, .19, -.12], ivc = tube([v3.add(ivcAt, turn([0, .1, .03])), ivcAt, ...[[0, -.45, -.12], [.05, -.9, -.24], [.3, -1.3, -.2], [.75, -1.5, -.1]].map(p => v3.add(ivcAt, turn(p)))], () => .125, 13);
+  const svcOut = v3.sub(svcTop[0], turn([.02, .1, 0])), svc = tube([svcOut, ...svcTop], t => .165 + .01 * t, 18), ivcAt = [-.9, .19, -.12], ivc = tube([v3.add(ivcAt, turn([0, .1, .03])), ivcAt, ...[[0, -.45, -.12], [.05, -.9, -.24], [.3, -1.3, -.2], [.75, -1.5, -.1], [1.2, -1.35, .1], [1.5, -1, .2]].map(p => v3.add(ivcAt, turn(p)))], () => .125, 19);
 
   /* papillary muscle and the cords that hold the leaflets, and the moderator band */
   const bandEnds = [A.wallPoint(.56, 1, 170), A.wallPoint(.6, A.rvFree(.6, 158), 158)];

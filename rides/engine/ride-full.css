@@ -112,3 +112,9 @@
 .ride-full[data-shape=wide] .ride-switch{ right:calc(var(--free) + 16px); top:14px; }
 .ride-full[data-shape=wide]:not([data-view=outside]) .ride-switch{ width:170px; height:170px; border:0; border-radius:14px; font-size:.8rem; align-items:end; padding-bottom:8px; }
 .ride-full[data-shape=wide]:not([data-view=outside]) .ride-switch:hover{ background:color-mix(in srgb, var(--surface) 25%, transparent); }
+/* the liver lobule of engine/lobule.js */
+#lobule{position:absolute;left:14px;bottom:calc(var(--foot) + 12px);width:clamp(155px,17vw,210px)}
+#lobule canvas{width:100%;border-radius:14px}
+[data-shape=side] #lobule{bottom:8px;left:8px}
+#lobule [hidden]{display:none}
+#lobule[hidden]{display:none}

@@ -1425,6 +1425,7 @@ canvas.trace{ display:block; width:100%; }
         <svg id="anatomyFig" data-export-name="The heart in section" viewBox="0 0 560 580" role="img" aria-label="Frontal section through the heart showing its four chambers, four valves and great vessels"></svg>
         <p class="cap">Seen from the front, cut open. The heart’s right side is on your left. Blue = oxygen-poor blood, red = oxygen-rich.</p>
         <div class="fig-tools ride-open" id="rideCell"></div>
+        <div class="fig-tools ride-open" id="rideCarbon"></div>
       </div>
       <aside class="side"><div class="panel insp" data-inspector></div></aside>
     </div>
@@ -1719,6 +1720,69 @@ canvas.trace{ display:block; width:100%; }
         "hs": "Gas exchange happens in the capillaries around the alveoli. Oxygen diffuses from the air into the blood and binds to haemoglobin, and carbon dioxide diffuses the other way to be breathed out. At rest a red cell spends only about 0.75 s here.",
         "college": "Each haemoglobin molecule carries up to four O₂. Blood normally equilibrates with alveolar PO₂ (about 100 mmHg) in roughly a third of the 0.75 s transit time. That reserve matters in exercise, when transit can shorten to about 0.25 s.",
         "phd": "At rest O₂ uptake is perfusion-limited. Diffusion limitation appears only with very short transit times, low alveolar PO₂ (altitude) or a thickened barrier, which is why some elite athletes develop exercise-induced arterial hypoxaemia. The Haldane effect helps unload CO₂ as haemoglobin takes up O₂."
+      },
+      "krebs": {
+        "name": "Made in a mitochondrion",
+        "ms": "A muscle cell burns fuel for energy. Carbon dioxide is left over, like smoke from a fire.",
+        "hs": "Mitochondria break down sugar and fat in the Krebs cycle and release carbon dioxide. A hard-working muscle makes a lot of it, so its partial pressure is highest here.",
+        "college": "CO₂ comes from decarboxylation steps in pyruvate dehydrogenase and the citric acid cycle. Burning glucose makes one CO₂ per O₂ (RQ = 1); fat makes about 0.7.",
+        "phd": "During heavy exercise extra non-metabolic CO₂ is released as bicarbonate buffers lactic acid, raising the respiratory exchange ratio above 1 and stimulating ventilation."
+      },
+      "carbonicAnhydrase": {
+        "name": "Into a red cell: bicarbonate",
+        "ms": "The carbon dioxide slips into a red blood cell, where it is changed into a form that dissolves easily in blood.",
+        "hs": "Inside red cells, the enzyme carbonic anhydrase turns CO₂ and water into bicarbonate and hydrogen ions. About 70% of CO₂ travels in the blood this way.",
+        "college": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺. Bicarbonate leaves the cell in exchange for chloride (the chloride shift, through band 3), and haemoglobin buffers the H⁺. About 20% rides on haemoglobin as carbamino compounds.",
+        "phd": "Carbonic anhydrase II is one of the fastest enzymes known (about 10⁶ reactions a second). Band 3 also anchors glycolytic enzymes and links red-cell metabolism to oxygenation state."
+      },
+      "venousReturn": {
+        "name": "Veins → right heart",
+        "ms": "Hidden as bicarbonate, it rides up the leg veins back to the right side of the heart.",
+        "hs": "Venous blood has a partial pressure of CO₂ of about 46 mmHg, compared with 40 in arterial blood. It looks dark because it has given up much of its oxygen.",
+        "college": "Venous blood carries about 520 mL CO₂ per litre, only about 40 mL/L more than arterial blood; most CO₂ is a buffer store that is never exchanged.",
+        "phd": "The steep CO₂ dissociation curve (much steeper than for O₂) means small PCO₂ changes move large CO₂ volumes, which is why PaCO₂ is so tightly linked to ventilation."
+      },
+      "toLungs": {
+        "name": "Pulmonary artery → lungs",
+        "ms": "The right side of the heart pumps the blood to the lungs.",
+        "hs": "The pulmonary artery carries oxygen-poor, CO₂-rich blood to the lung capillaries at low pressure.",
+        "college": "Mixed venous blood reaching the lungs has PCO₂ about 46 mmHg and PO₂ about 40 mmHg at rest; in hard exercise PvO₂ can fall below 25 mmHg.",
+        "phd": "Mixed venous PCO₂ rises in exercise but arterial PCO₂ is held constant, so the alveolar-capillary gradient driving CO₂ out widens in step with production."
+      },
+      "haldane": {
+        "name": "Set free in the lung",
+        "ms": "In the lung, oxygen jumps on to haemoglobin and pushes the carbon dioxide off. It turns back into CO₂ gas.",
+        "hs": "As haemoglobin picks up oxygen it holds less CO₂ and fewer hydrogen ions (the Haldane effect). Carbonic anhydrase now works in reverse, and CO₂ gas diffuses out.",
+        "college": "Bicarbonate re-enters red cells in exchange for chloride, combines with H⁺ released by oxygenated haemoglobin, and carbonic anhydrase converts it back to CO₂ within the 0.75 s capillary transit.",
+        "phd": "The Haldane effect accounts for nearly half of CO₂ exchange at rest. CO₂ diffuses about 20 times faster than O₂ through tissue, so CO₂ exchange is rarely diffusion-limited."
+      },
+      "intoAlveolus": {
+        "name": "Into the alveolus",
+        "ms": "The CO₂ slips out of the blood into an air sac. Now it has to wait for a breath out.",
+        "hs": "Alveolar air holds CO₂ at about 40 mmHg. The CO₂ stays in the alveolus until the next out-breath carries it away.",
+        "college": "Alveolar PCO₂ ≈ 0.863 × VCO₂ / VA: double the alveolar ventilation and PACO₂ halves. This is why CO₂ is controlled so precisely by breathing.",
+        "phd": "Alveolar PCO₂ oscillates through the breath, rising during expiration and the pause; at slow rates these oscillations are a signal the carotid bodies can sense."
+      },
+      "bronchiOut": {
+        "name": "Out through the bronchial tree",
+        "ms": "Now the lungs spring back and push the air out. The CO₂ rides out with it.",
+        "hs": "Breathing out at rest is passive: the stretched lungs simply recoil. The air from the alveoli comes out last, after the dead-space air from the airways.",
+        "college": "A capnogram plots CO₂ through the out-breath: dead-space gas first (no CO₂), then a rising mix, then an alveolar plateau whose end value (end-tidal CO₂) tracks PaCO₂.",
+        "phd": "The slope of the capnographic alveolar plateau reflects sequential emptying of units with different V̇/Q̇ ratios; it steepens in COPD and asthma."
+      },
+      "windpipeOut": {
+        "name": "Up the windpipe",
+        "ms": "Up the windpipe it goes, back the way the fresh air came in.",
+        "hs": "Exhaled air is warm and wet and holds about 4% carbon dioxide, a hundred times more than fresh air.",
+        "college": "Mixed expired PCO₂ (about 28 mmHg) is lower than alveolar PCO₂ because dead-space gas dilutes it; the ratio gives the dead-space fraction (Bohr–Enghoff equation).",
+        "phd": "Physiological dead space fraction (VD/VT) is about 0.3 at rest and falls in exercise as tidal volume grows; a high VD/VT predicts mortality in ARDS."
+      },
+      "noseOut": {
+        "name": "Out of the nose",
+        "ms": "And out it goes through the nose, in a warm breath.",
+        "hs": "Breathing out through the nose lets it recapture some heat and moisture from the air, saving water.",
+        "college": "The nose acts as a counter-current heat and moisture exchanger, recovering about a third of the water added on inspiration.",
+        "phd": "Respiratory water loss is about 250–400 mL a day at rest and rises steeply with ventilation, especially in cold, dry air."
       }
     },
     "physiology": {
@@ -6065,12 +6129,14 @@ function renderRhythm(){
 renderRhythm();
 
 /* =========================================================================
-   RIDE ALONG: the 3D rides, in a frame that is loaded only when the reader opens it: a red blood cell from
-   the anatomy figure, an oxygen molecule from the coronary arteries, the electric current from the conduction figure.
-   Each ride has its own page (rides/heart/red-cell.html, oxygen.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (rides/engine/ride-host.js says how they talk).
+   RIDE ALONG: the 3D rides, in a frame that is loaded only when the reader opens it: a red blood cell and
+   carbon dioxide from the anatomy figure, an oxygen molecule from the coronary arteries, the electric current from the conduction figure.
+   Each ride has its own page (rides/heart/red-cell.html, co2.html, oxygen.html, current.html and its twin in complete AV block). This page gives it the stops' words at the reading level (rides/engine/ride-host.js says how they talk).
    ========================================================================= */
 (() => {
   const CELL = ["svc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk", "pulmonaryVeins", "la", "mitral", "lv", "aorticValve", "aorta"];
+  /* the carbon dioxide ride: its stops in the anatomy figure, and those with a text of their own */
+  const CO2 = ["ivc", "ra", "tricuspid", "rv", "pulmonaryValve", "pulmonaryTrunk"], CO2_OWN = ["krebs", "carbonicAnhydrase", "venousReturn", "toLungs", "haldane", "intoAlveolus", "bronchiOut", "windpipeOut", "noseOut"];
   /* the oxygen ride: its stops in the coronary figure, those in the anatomy figure only, and those with a text of their own */
   const O2 = ["pulmonaryVeins", "la", "lm", "lad", "myocardium"], O2_HEART = ["mitral", "lv", "aorticValve"], O2_OWN = ["alveolarAir", "barrier", "haemoglobin", "unload", "myoglobin", "cytochrome"];
   const PARTS = ["saNode", "bachmann", "internodal", "avNode", "his", "lbb", "purkinje"], BLOCK = ["saNode", "bachmann", "internodal", "avNode"];
@@ -6091,6 +6157,10 @@ renderRhythm();
       title: () => "Ride of a red blood cell", words: () => words(CELL, "anatomy", ["lung"]),
       intro: others => "Follow one red blood cell through the right heart, a lung capillary and the left heart, slowed down. The trips between heart and lung are skipped." + (others ? HEALTHY : ""),
       more: () => `<a class="chip" href="../index.html?level=${O.state().level}&amp;ride=follow">Follow it round the whole body</a>` },
+    { section: "anatomy", host: $("#rideCarbon"), show: CO2, stops: () => ["krebs", ...CO2], file: () => "co2", label: () => "Ride with carbon dioxide in 3D",
+      title: () => "Ride of carbon dioxide", words: () => words(CO2, "anatomy", CO2_OWN),
+      intro: others => "Follow one carbon atom, marked in gold, from a thigh muscle through a red blood cell, the leg veins and the right heart to a lung, and out with a breath. The scale and the slowdown change on the way, and the card gives both." + (others ? HEALTHY : ""),
+      more: () => `<a class="chip" href="../index.html?level=${O.state().level}&amp;ride=breath:co2Out">Follow it round the whole body</a>` },
     { section: "coronary", figure: "#corCanvas", host: $("#rideOxygen"), show: O2, stops: () => ["alveolarAir", ...O2], file: () => "oxygen", label: () => "Ride with an oxygen molecule in 3D",
       title: () => "Ride of an oxygen molecule",
       words: () => ({ ...words([...O2, ...O2_HEART], "coronary", O2_OWN), lung: word("sections.anatomy.lung"), septal: ["Coronary blood flow", word("sections.coronary.flowNote")[1]] }),

@@ -6,7 +6,7 @@ After a change, run `node rides/check.mjs --timing` with nothing else beside it,
 
 ## The heart's rides, in `heart/`
 
-They open from the heart page, and straight from disk. `current.html` follows the electric signal from the SA node to the outside of the left ventricle, and `current-block.html` is its twin with complete AV block. `oxygen.html` follows an oxygen molecule from an air sac to a mitochondrion in the heart's own muscle. `red-cell.html` is the ride of a red blood cell: superior vena cava, right heart, a lung capillary, left heart, aorta. `right-heart.html` is the test ride through the right heart alone.
+They open from the heart page, and straight from disk. `current.html` follows the electric signal from the SA node to the outside of the left ventricle, and `current-block.html` is its twin with complete AV block. `oxygen.html` follows an oxygen molecule from an air sac to a mitochondrion in the heart's own muscle. `red-cell.html` is the ride of a red blood cell: superior vena cava, right heart, a lung capillary, left heart, aorta. `co2.html` follows a carbon atom from a thigh muscle through the leg veins, the right heart and a lung to the nose. `right-heart.html` is the test ride through the right heart alone.
 
 - `../engine/ride.js` is the camera and the drawing. An organ is a set of rooms joined by portals (valves and openings). The camera draws its own room, and the next ones only through the outline of the portal between them, so walls need no holes and rooms out of sight cost nothing. A sprite (a cell or molecule that travels along) is hidden by any wall in front of it, as past a bend; one with `through: true`, such as a glow on the wall, is not, and neither is the traveller.
 - `../engine/ride-controls.js` and `ride.css` hold the controls, the card and the map frame. Play, or any move forward, puts the introduction away, and *About this ride* brings it back.
@@ -56,7 +56,7 @@ In the ride of the electric current:
 
 ## On the heart page
 
-`organs/heart.html` opens the current ride from its Conduction section, in a frame that loads on demand. With complete AV block chosen it opens the twin. The oxygen molecule's ride opens from the Coronary arteries section. Its texts from the body page's oxygen journey are copies too (`sections.coronary`), except the college and PhD texts of `unload` and `myoglobin`, which are about the heart instead of a leg muscle. The red cell's ride opens from the Anatomy section; its lung text is a copy of the body page's (`sections.anatomy.lung`), so change both together. `../engine/ride-host.js` holds the few things they tell each other. The ride fills the window, with the page's own title and introduction, and its cards use the page's words at the reading level. In the wall the cells turn from +60° to −60° as a round textbook figure; one study measured +66° to −41°.
+`organs/heart.html` opens the current ride from its Conduction section, in a frame that loads on demand. With complete AV block chosen it opens the twin. The oxygen molecule's ride opens from the Coronary arteries section. Its texts from the body page's oxygen journey are copies too (`sections.coronary`), except the college and PhD texts of `unload` and `myoglobin`, which are about the heart instead of a leg muscle. The red cell's ride opens from the Anatomy section; its lung text is a copy of the body page's (`sections.anatomy.lung`), so change both together. The carbon dioxide ride opens there too, and its nine stops outside the heart are copies of the body page's `co2Out` journey, also in `sections.anatomy`. `../engine/ride-host.js` holds the few things they tell each other. The ride fills the window, with the page's own title and introduction, and its cards use the page's words at the reading level. In the wall the cells turn from +60° to −60° as a round textbook figure; one study measured +66° to −41°.
 
 ## On the gut and kidney pages
 
@@ -97,3 +97,24 @@ Illustrative:
 - The straight limbs and the collecting duct have two fifths of their length. The tubule is wider and emptier than in life. The place where the twin's molecule leaves the duct is chosen.
 - Molecules are drawn far too large. The oxygen of water is blue, so that it is not taken for a red cell. The lining of the capillary is drawn as balls, though it is a cell and not one membrane. The principal cell is far too thin. In the filter the window (60–100 nm) and the slit (30–45 nm) have their size, but the basement membrane is drawn a third as thick as it is (about 290 nm) and the foot processes are narrower than in life.
 - How far the ureter closes behind the urine, and how fast, is chosen.
+
+## The other rides
+
+These have pages of their own and no button on an organ page yet. Each page says in its introduction what is illustrative. Their texts are excerpts of the site's pages (`<ride>-texts.js`, or `texts.js`), and `check.mjs` checks that they still are.
+
+| Ride | What it follows | Illustrative or left out |
+|---|---|---|
+| `heart/adrenaline.html` (`#rest`, `#surge`) | A hormone to a β1 receptor on a pacemaker cell, then the electric wave of the next beat | Sympathetic tone is 0 and 0.9 in the heart model. That is not a dose or an onset time |
+| `heart/plaque.html` (`#intact`, `#rupture`) | One patch of the LAD's wall over 30 years | The years and the narrowing are one possible course. Rupture is possible, not inevitable |
+| `gut/amino.html` (`#protein`, `#urea`) | Nitrogen from a peptide to a blood protein or urea | Small veins and the steps in between are skipped |
+| `gut/insulin.html` (`#breakfast`, `#fasting`) | Insulin from an islet to a muscle receptor, then glucose through GLUT4 | Counts of molecules and transporters. The beta cell gets glucose of 5 and 7 mmol/L |
+| `gut/lipids.html` (`#muscle`, `#storage`) | A fatty acid through lymph to muscle or a fat cell | The way of the lymph on the map. The heart and lungs are skipped |
+| `kidneys/drug.html` (`#digoxin`) | Propranolol or digoxin from the gut to the kidney | The liver's share on the first pass is Q·X/(Q + X) ÷ Q from `explore/pharmacology.html`: 70% and 2%. We follow a molecule that gets through |
+| `kidneys/glucose.html`, `glucose-high.html` | A glucose molecule back into blood, or into urine | Blood glucose is 95 and 360 mg/dL in the kidney model |
+| `kidneys/sodium.html`, `sodium-loop.html` | A sodium ion through NKCC2, or past it when a loop diuretic blocks it | Both use the same water load. Neither way stands for all filtered sodium |
+| `kidneys/urea.html`, `urea-little.html` | Urea from a liver cell to urine, with one turn of recycling when water is short | Water drives the readings, not the fate of one molecule |
+| `liver/cholesterol.html` (`#wall`) | Cholesterol in VLDL and LDL, to a liver cell or the wall of a coronary artery | The three hours, and the enlarged cargo |
+| `muscles/calcium.html` | A calcium ion from its store to troponin and back in one twitch | The ion's path. The numbers come from the muscle page's model |
+| `spleen/ageing.html` (`#bilirubin`) | Two red cells at one slit, then iron to marrow or bilirubin to bile | The clock. The pair shows two outcomes, not how often cells are trapped |
+
+`engine/lobule.js` is the small picture of a liver lobule in the amino acid and urea rides.

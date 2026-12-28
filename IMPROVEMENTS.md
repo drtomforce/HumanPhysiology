@@ -24,9 +24,10 @@ Check and show what exists before adding more.
 1. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view).
 2. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
 3. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-4. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
-5. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
-6. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+4. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): first its way in (12.1), which only links what exists, then *Build muscle*.
+5. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
+6. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
+7. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
 
 ## What a finished deep-dive page includes
 
@@ -67,7 +68,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 
 ### 1.5 Muscles
 - Simplified: a four-state cross-bridge scheme without strain-dependent rates (Hill's curve is drawn beside it); no fatigue inside the fibre; the run, training, bed rest, soreness and malignant hyperthermia are rules; the page's run isn't the body's run.
-- Open: a Huxley-style model shared by both sections; fatigue from Pi, H⁺ and SR Ca²⁺; heat and dehydration in the run; protein turnover, ageing and feeding; the stretch reflex as a circuit (shared with the brain page); EMG; smooth and cardiac muscle side by side.
+- Open: a Huxley-style model shared by both sections; fatigue from Pi, H⁺ and SR Ca²⁺; heat and dehydration in the run; protein turnover, ageing and feeding ([12.2](#122-build-muscle)); the stretch reflex as a circuit (shared with the brain page); EMG; smooth and cardiac muscle side by side.
 - More scenarios: Duchenne, statin myopathy, McArdle disease, hypokalaemic periodic paralysis, Lambert–Eaton, ALS, sarcopenia, a hamstring strain.
 
 ### 1.6 Bones
@@ -77,7 +78,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 
 ### 1.7 Skin
 - Simplified: a two-node heat model (no limbs, so the hand and foot shunts aren't modelled); sun is UV index × minutes; the receptor responses, pain gate, wound healing and burns are rules; the body samples this page's `DAY` rather than running `thermo()`.
-- Open: wet clothing, wind chill, body size and age in the heat model; a latitude and date picker and tanning; the dermatome map; open wounds, ulcers and scars; Lund & Browder for children; the body running `thermo()`.
+- Open: the look and ageing of skin, acne and hair ([12.3](#123-skin-that-ages-breaks-out-and-tans)); wet clothing, wind chill, body size and age in the heat model; a latitude and date picker and tanning; the dermatome map; open wounds, ulcers and scars; Lund & Browder for children; the body running `thermo()`.
 - More scenarios: frostbite, Raynaud's, urticaria, psoriasis, a pressure ulcer, melanoma, hyperhidrosis, cystic fibrosis sweat, heat exhaustion in an older person on diuretics.
 
 ### 1.8 Eyes
@@ -198,7 +199,7 @@ Tracts (dorsal columns, spinothalamic, corticospinal), reflex arcs, and lesion l
 
 **Brain**
 - **Spinal cord and reflexes** (if not its own page, see 3.6).
-- **Memory and learning**: long-term potentiation at the synapse model, and the hippocampus.
+- **Memory and learning**: long-term potentiation at the synapse model, and the hippocampus (planned in [12.4](#124-a-sharper-mind)).
 - **The autonomic nervous system**: sympathetic vs parasympathetic outflow, organ by organ, driving the body's heart, pupils, gut and sweat glands.
 - **Neurotransmitters and drugs**: SSRIs, opioids, benzodiazepines, alcohol, nicotine, each acting on the synapse close-up.
 - **EEG in disease**: a seizure (spike-and-wave) and anaesthesia.
@@ -342,3 +343,53 @@ Also check whether *Listen* is too quiet for asthma on the lungs page: the video
 **Leave in the videos:** the voiceover, music, intros and countdowns. The site is read at the reader's own pace.
 
 **Done when** a few readers, on a phone and a desktop, have tried each idea against the page as it is, with the same task (find the answer, then say why), and each idea is either planned in its own section above or dropped. Every new sentence goes through the fact check.
+
+## 12. Muscle, skin and mind: what many readers come for
+
+Many people care about one of three things: building muscle, the look of their skin, or how well they think. The site has the organs but few answers to those questions: strength training is one fixed result (+10% size, +25% force), the skin page is about heat, touch, sun and healing, and the brain page has sleep but no memory or attention.
+
+**Name the interest, not the reader.** Muscle may draw more men and skin more women, but plenty of each want the other, so nothing here is labelled for men or women or shown by sex. Sex is a control only where the physiology differs (testosterone, the menopause).
+
+Effort: S = links and text, M = a new model in an existing section, L = a new section. Best value first within each part.
+
+### 12.1 The way in
+- **Start from a goal** (S): *Build muscle*, *Understand my skin*, *Think clearly* in the guide, each a guide path across pages that exist. Muscle: recruitment → strength training → growth hormone at night → bone. Skin: its layers → sun → a healing cut → hormones. Mind: a neuron → sleep pressure → coffee → an all-nighter → blood flow.
+- **Everyday questions** (S), each once a section answers it: "Why do you get stronger before you get bigger?", "Why does skin wrinkle?", "Why do spots come at puberty?", "Why do you forget what you crammed?". The list has one per page now, so it needs a second, or a group per goal.
+- **Myth or not?** (M): Predict questions on common claims, answered by a model or a cited trial, with "not known" as a possible answer. Muscle: soreness means growth, lifting light can't build muscle, fat turns into muscle. Skin: drinking more water removes wrinkles, dark skin needs no sun protection, chocolate causes acne. Mind: we use 10% of our brain, learning styles, brain games make you smarter.
+
+### 12.2 Build muscle
+On the muscles page, with links to the glands, reproductive, bones, obesity and lifespan pages.
+- **A training plan** (L), the main piece: sets a week, load, effort (reps left in reserve), rest days, protein, sleep and training history, run over a year. It shows neural drive, fibre size and strength as separate curves (strength first, size later), gains that slow down, and what is lost and regained after a break. It replaces the fixed strength-training result, and must reproduce it at 12 weeks.
+- **Protein balance over a day** (M): synthesis against breakdown, hour by hour, with meals and a session you place yourself; the gap between the lines is growth or loss. This is the protein turnover open in [1.5](#15-muscles).
+- **Which muscle does this lift use?** (M): pick a squat, press, row, deadlift or curl and the figure lights the muscles by share of the work, with the lever arm and joint angle. The abdominal wall and scapular muscles aren't drawn yet ([2.2](#22-muscles--skeleton)).
+- **Losing fat, keeping muscle** (M): an energy deficit with or without lifting and protein, shared with the obesity page's energy balance; include weight lost on GLP-1 drugs.
+- **Creatine, caffeine and the rest** (S–M): creatine on the phosphocreatine curve of the first three minutes; other supplements as a table with the strength of the evidence.
+- **What anabolic steroids cost** (M): the reproductive page's *Testosterone from a vial* carried to muscle, heart, blood (haematocrit), liver and skin (acne, hair). It shows the harms and the slow recovery of the axis, with no doses, cycles or "post-cycle" advice.
+- Scenarios: a beginner's first 12 weeks, a plateau, a month off, training at 70, lifting through the menopause, too much training with too little food (shared with the reproductive page's *Training hard, eating too little*).
+
+### 12.3 Skin that ages, breaks out and tans
+On the skin page.
+- **Skin over a lifetime** (L), the main piece: the block of skin from 20 to 80, with sun, smoking, skin type, sunscreen and the menopause as controls. Collagen, elastin, thickness and pigment change in the figure, with ageing by time and ageing by sun drawn separately, side by side with a protected twin.
+- **A spot, day by day** (M): a hair follicle with sebum, a plug, *Cutibacterium acnes* and inflammation, driven by androgens. Show where retinoids, benzoyl peroxide, antibiotics, the pill and isotretinoin act (with isotretinoin's harm in pregnancy).
+- **What gets through the skin?** (M): put a molecule on the surface and see how deep it goes by size, fat-solubility and barrier state: water, a moisturiser, hyaluronic acid, vitamin C, a retinoid, a collagen cream, a nicotine patch. It answers most questions about creams without naming a product.
+- **Tanning and pigment** (M): melanin over days after UV, added to the sun section; melasma and dark marks after inflammation; why a tan is a sign of DNA damage and protects little. This is the tanning open in [1.7](#17-skin).
+- **Hair** (M): the growth cycle of a follicle, pattern hair loss with DHT, shedding after an illness or a birth, and greying.
+- **What procedures do** (S): botulinum toxin (the muscles page's own model of the junction), fillers, lasers, peels and microneedling, each as what it does to which layer, and its risks.
+- **Every skin colour** in the figures: redness, acne marks, eczema and a burn look different on dark skin, and the page should draw them on the skin type chosen.
+- Scenarios: acne at 15, acne with polycystic ovaries, melasma in pregnancy, forty years of sun, forty years of smoking, rosacea.
+
+### 12.4 A sharper mind
+On the brain page, with a cross-organ page later.
+- **How a memory is made** (L), the main piece: long-term potentiation at one synapse, then the hippocampus and cortex over days. Study a list crammed or spaced, sleep or stay awake, test yourself or reread, and see the forgetting curve. This is *Memory and learning* in [4.1](#41-more-sections-for-the-finished-pages).
+- **Test yourself** (M): reaction time, digit span, Stroop and a two-back task, each a minute long, each followed by what the brain is doing. Compare only with your own earlier tries (morning and evening, before and after coffee). No IQ, "brain age" or ranking against others; results stay in `localStorage`; say that the screen and mouse add delay, and that it is not a test for dementia or ADHD.
+- **Alertness through the day** (M): lapses of attention predicted from the sleep section's two processes, with bedtime, naps, coffee and several short nights in a row as controls. The reader's own reaction times can be laid over it.
+- **Attention and effort** (M): the prefrontal cortex, noradrenaline and dopamine, and why too little and too much arousal both hurt; stimulants in ADHD, and the weak evidence for them as "smart drugs" in healthy people.
+- **What helps the brain last** (L, `explore/cognition.html`): processing speed, vocabulary and memory from 20 to 90, with exercise, sleep, blood pressure, hearing, education, smoking and alcohol as controls. Shares vascular dementia with the high blood pressure page, hearing loss with the ears page and ageing with the lifespan page. Show it as risk in groups, never as a forecast for the reader.
+- Scenarios: cramming for an exam, a week of five-hour nights, a nap before a night shift, a few drinks, Alzheimer's disease, concussion.
+
+### 12.5 Rules for all three
+- **Explain, don't coach.** Show what happens in the body, not a plan to follow: no calorie targets, ideal bodies, before-and-after photos, scores for looks, or product names. These topics attract body-image worry, eating disorders and steroid use, so the leanness, steroid and acne texts say when to see a doctor.
+- **Say how sure we are.** Much of what is claimed here rests on small, short or industry-funded trials. Mark each effect as well supported, mixed or weak, and fact-check every number before a model uses it; the claims above are starting points and haven't been checked.
+- **Simplified, whatever is built**: responses differ widely between people, so draw a range rather than one line where the trials report the spread.
+
+**Build order:** 12.1's goals and guide paths; the training plan; skin over a lifetime; how a memory is made; then the M items of whichever part readers use most. There are no reader numbers behind the choice of these three topics: after the guide paths are up, ask a few readers which goal they picked and what they still wanted to know.

@@ -115,19 +115,33 @@ export function checkQuadriceps(...args){
         check(Math.abs(arm*force-reach*9.81*10)<1e-6,"torque");
         check(Math.abs(hip.hp[hip.hp.length-2]-hip.hp[1]-rim)<.001,"pelvis tilted with thigh");
         check(Math.abs(dist(end(fibula),end(meshes("tibia")[0]))-Math.hypot(1,.5,2.28))<.001,"fibula detached");
+        if(a===55) check(Math.abs(arm-4.84953)<.001,"anterior leverage changed");
         const mid=end(patella).map((v,i)=>(v+patella.hp[i])/2);
         // Recover the patella's axes from its mesh, independent of the
         // motion code. The anterior strip must follow its outer surface.
         const nx=mid[0]/Math.hypot(...mid),ny=mid[1]/Math.hypot(...mid);
         const radial=p=>p[0]*nx+p[1]*ny;
         const axial=p=>p[1]*nx-p[0]*ny;
+        // Measure the actual midsection and the posterior facets.
+        const n=patella.n/(rows-2);
+        const point=(i,j)=>patella.hp.subarray(3*(i*n+j),3*(i*n+j+1));
+        const equator=(rows-3)/2;
+        const ridge=radial(point(equator,n/2));
+        const thickness=radial(point(equator,0))-ridge;
+        check(thickness>1.6 && thickness<1.7,"patella thickness");
+        for(const sign of [-1,1]){
+          const shoulder=radial(point(equator+sign*3,n/2));
+          check(shoulder<ridge-.06,"posterior profile");
+          const facet=radial(point(equator,n/2+sign*n/8));
+          check(facet>(ridge+radial(mid))/2,"facet too convex");
+        }
         check(axial(ring(1))>0 && axial(ring(rows-2))<0,"attachment sides");
         for(let i=1;i<rows-1;i++){
           const p=ring(i),front=radial(p)-radial(mid);
           check(front>0 && Math.abs(Math.hypot(front/1.25,axial(p)/2.35)-1)<.001,"detached fibres");
           for(let j=0;j<sides;j++){
             const k=(i*sides+j)*3,q=band.hp.slice(k,k+3);
-            check(Math.hypot((radial(q)-radial(mid))/1.05,axial(q)/2.15,q[2]/2.05)>.999,"patella penetration");
+            check(Math.hypot((radial(q)-radial(mid))/1.05,axial(q)/2.15,q[2]/2.42)>.999,"patella penetration");
           }
         }
         const start=ring(rows-2),finish=ring(rows-1);

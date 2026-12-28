@@ -148,12 +148,12 @@
    "joints": {
     "nav": "Levers",
     "kicker": "Movement",
-    "title": "Muscles at work: the biceps and the chest",
+    "title": "Muscles at work: arm, chest and thigh",
     "intro": {
-     "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscle of the chest.",
+     "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscles of the chest and the thigh.",
      "hs": "How well a muscle turns a bone depends on its lever arm: the distance from the joint to its line of pull. For the biceps that is only a few centimetres. With the forearm level, a weight in the hand acts about 32 cm from the elbow, so the biceps must pull about seven times as hard as the weight. The colour of the muscle shows how many of its motor units are working.",
      "college": "At each angle the moment of the load (force × lever arm) is balanced by the pull of the muscle × the tendon’s moment arm. That arm changes through the range, and for the biceps its peak is larger with the palm up (Murray et al. 1995), so the force needed changes with the angle although the weight does not. The force then goes to the motor-unit pool of the section above, with the size, strength and junctions you have set on this page.",
-     "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022)."
+     "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm, and 38 and 40 cm at the knee), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis, 3,000 N for the quadriceps), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022). At the knee the kneecap is treated as a frictionless pulley, with the same pull above and below it. In cadavers the ratio of patellar to quadriceps tendon force falls from about 1.3 at 30° to 0.7 at 90° (Huberti et al. 1984). The patellar tendon’s moment arm peaks at 4–6 cm near 45° (Krevolin et al. 2004); the model’s keeps growing to 5.6 cm with the knee straight, so it understates the pull needed there."
     },
     "note": {
      "ms": "Training and days in bed, further down the page, change this muscle too.",
@@ -883,6 +883,197 @@
     "hs": "The end plate is folded into junctional folds, with receptors on the crests and sodium channels in the troughs, so the end-plate potential reliably starts an action potential.",
     "college": "Junctional folds amplify the end-plate potential by concentrating Nav1.4 channels in the troughs. In myasthenia the folds are simplified and lose receptors, lowering the safety factor (shown here as fewer folds and receptors).",
     "phd": "End-plate structure differs between species: human end plates are small and highly folded, which may raise the safety factor despite low quantal content (Jones et al. 2017)."
+   },
+   "quadRectus": {
+    "name": "Rectus femoris",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadDeep",
+     "quadTendon",
+     "pelvis"
+    ],
+    "ms": "The front part of the big thigh muscle. It starts on the hip bone, so it crosses two joints: the hip and the knee.",
+    "hs": "Rectus femoris is the only one of the four heads that starts above the hip. It can help to bend the hip as well as straighten the knee. Hide it to see the head underneath.",
+    "college": "It arises from the anterior inferior iliac spine and just above the acetabulum. As it crosses the hip, its length depends on both joints; the model gives all four heads the same share of units."
+   },
+   "quadDeep": {
+    "name": "Vastus intermedius",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadRectus",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The deepest part of the thigh muscle. It lies right on the thigh bone, under the front part.",
+    "hs": "It starts on the front of the femur and lies under rectus femoris. Like the other two vastus muscles it crosses only the knee.",
+    "phd": "Dissections find a further muscle belly between vastus lateralis and intermedius, the tensor of the vastus intermedius, in all 26 limbs studied (Grob et al. 2016). It isn’t drawn."
+   },
+   "quadMedial": {
+    "name": "Vastus medialis",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadLateral",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The inner part of the thigh muscle. It makes the bulge just above the inner side of the knee.",
+    "hs": "It starts along the inner back edge of the femur and wraps round to the kneecap. It pulls the kneecap up and inwards while its partner on the outside pulls it outwards."
+   },
+   "quadLateral": {
+    "name": "Vastus lateralis",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadMedial",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The outer part of the thigh muscle, and a large one.",
+    "hs": "It starts high on the outer side of the femur and runs down to the kneecap. Muscle biopsies are often taken from it."
+   },
+   "quadTendon": {
+    "name": "Quadriceps tendon",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "patellarTendon",
+     "quadRectus",
+     "tendon"
+    ],
+    "ms": "All four parts of the muscle join in this tendon, which holds on to the top of the kneecap.",
+    "hs": "The four heads join above the knee. The tendon attaches to the upper edge of the kneecap, and its front fibres carry on over the bone."
+   },
+   "patellarTendon": {
+    "name": "Patellar tendon",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "tibia",
+     "quadTendon"
+    ],
+    "ms": "This strong band ties the kneecap to the shin bone. When the thigh muscle pulls, it straightens the knee. Doctors tap it to test the knee jerk.",
+    "hs": "It runs from the lower tip of the kneecap to a bump on the front of the tibia. Its distance from the middle of the joint is the lever arm of the whole quadriceps.",
+    "college": "In cadaver knees its moment arm peaks at 4–6 cm, near 45° of flexion (Krevolin et al. 2004). The model’s is of that size (about 4–5.6 cm), but it is largest with the knee straight."
+   },
+   "patella": {
+    "name": "Kneecap",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadTendon",
+     "patellarTendon",
+     "femur"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "A small bone inside the tendon. It holds the tendon away from the joint, so the muscle can turn the knee with less pull. Switch it off to see what changes.",
+    "hs": "The patella is a sesamoid bone: it lies in a tendon and glides in a groove on the femur. By keeping the tendon further forwards it gives the quadriceps a longer lever.",
+    "college": "Two facets separated by a ridge form the joint surface behind it. “Kneecap leverage” only moves the tendon closer to the joint and hides the bone; it doesn’t simulate an operation.",
+    "phd": "It isn’t a simple pulley: the ratio of patellar to quadriceps tendon force changes with flexion, as the contact area moves along the bone (Huberti et al. 1984)."
+   },
+   "femur": {
+    "name": "Thigh bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "tibia",
+     "pelvis"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The longest bone in your body, from the hip to the knee.",
+    "hs": "The femur’s round head sits in the hip socket, and its two knuckles (condyles) roll and slide on the shin bone. Three of the four heads of the quadriceps start on it."
+   },
+   "tibia": {
+    "name": "Shin bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "fibula",
+     "patellarTendon",
+     "femur"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The big bone of the lower leg. The kneecap’s band pulls on it just below the knee.",
+    "hs": "The tibia carries your weight from the knee to the ankle. The patellar tendon attaches to the bump you can feel at the top of the shin."
+   },
+   "fibula": {
+    "name": "Fibula",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "tibia"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The thin bone on the outer side of the shin. Its lower end is the bump on the outside of your ankle.",
+    "hs": "The fibula carries little of the body’s weight. It gives muscles a place to attach and forms the outer side of the ankle joint."
+   },
+   "pelvis": {
+    "name": "Hip bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "femur",
+     "quadRectus"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The bone that holds the hip socket. The front part of the thigh muscle starts on it.",
+    "hs": "The hip bone stays upright in this model while the femur swings below it. Rectus femoris starts on its front edge."
+   },
+   "legLoad": {
+    "name": "Load on the knee",
+    "kind": "Load",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patellarTendon",
+     "tibia"
+    ],
+    "ms": "Sitting on a chair, the weight hangs from your ankle. Standing up, it is the part of your weight that this leg lifts.",
+    "hs": "What the knee feels is the load times its sideways distance from the joint. With an ankle weight that is longest when the leg is straight out; when you squat or sit, it is longest when the knee is bent.",
+    "college": "The ankle weight acts 38 cm from the knee and the body’s load 40 cm up the thigh, above a shin that stays upright. A real squat moves the shin and shares the work with the hip and ankle."
    },
    "bicepsLong": {
     "name": "Biceps, long head",

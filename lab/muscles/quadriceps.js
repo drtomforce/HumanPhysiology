@@ -39,13 +39,30 @@ const trochlea=segment("femur",Array.from({length:11},(_,i)=>
 const condyles=[segment("femur",limb,bone),segment("femur",limb,bone)];
 const neck=segment("femur",shaft,bone),ball=segment("femur",limb,bone);
 const shin=segment("tibia",[[0,0],[.05,2.9],[.16,2.3],[.32,1.55],[.85,1.2],[.96,2],[1,0]],bone);
-// Sagittal ellipse with a thin strip of superficial fibres over its front.
+// The anterior arc is elliptical. Only that surface guides the fibres.
 // The centreline is offset so the inner surface rests on the kneecap.
 const R=4.85,depth=1.05,half=2.15,thickness=.15;
 const A=depth+.20,B=half+.20;  // Includes clearance for chords between rings.
 const arcSteps=low?10:16, sides=low?8:12;
-const cap=segment("patella",Array.from({length:arcSteps+1},(_,i)=>
-  [(1-Math.cos(Math.PI*i/arcSteps))/2,Math.sin(Math.PI*i/arcSteps)]),R3D.rgb("#e1b273"),1.95);
+// Keep the convex front. The joint-facing side has a shallow scoop
+// along its length and a pair of facets flanking a central ridge.
+const capSides=low?16:24;
+const patella=loft("patella",arcSteps+1,capSides,(i,j)=>{
+  const t=Math.PI*i/arcSteps,angle=2*Math.PI*j/capSides;
+  const span=Math.sin(t),height=-Math.cos(t),front=Math.cos(angle);
+  const back=.58+1.05*height*height-.34*Math.sin(2*angle)**2;
+  return [span*front*(front>=0?depth:back),half*height,
+    -2.05*span*(1+.18*height)*Math.sin(angle)];
+},R3D.rgb("#e1b273"));
+function placePatella(nx,ny){
+  const {hp,rest}=patella;
+  for(let k=0;k<hp.length;k+=3){
+    const u=R+rest[k],v=rest[k+1];
+    hp[k]=u*nx-v*ny;
+    hp[k+1]=u*ny+v*nx;
+    hp[k+2]=rest[k+2];
+  }
+}
 const band=loft("tendon",arcSteps+3,sides,(_,j)=>[Math.cos(j*2*Math.PI/sides),Math.sin(j*2*Math.PI/sides),0],
   i=>[cord,i===arcSteps+1?"patellar":"tendon"]);
 const route=new Float64Array((arcSteps+3)*2);
@@ -53,6 +70,14 @@ const lever=$("#lever");
 box.append(lever);
 const diagram=model.reference=lever.querySelector("svg");
 const fibres=$("#fibres"),bones=$("#bones"),moment=$("#moment"),pullLine=$("#pullLine"),kneeBone=$("#kneeBone");
+// Trace the midline of the resting mesh in the patella's own frame.
+const section=[];
+for(let i=0;i<2*arcSteps;i++){
+  const row=Math.min(i,2*arcSteps-i),col=i<=arcSteps?0:capSides/2;
+  const k=3*(row*capSides+col);
+  section.push((R+patella.rest[k])+","+patella.rest[k+1]);
+}
+kneeBone.setAttribute("d","M"+section.join(" L")+" Z");
 function drawLever(){
   let points="";
   for(let i=0;i<route.length;i+=2) points+=route[i]+","+route[i+1]+" ";
@@ -109,8 +134,8 @@ function pose(){
   // the bisector as the knee bends, whether seated or standing.
   const ch=cos(a/2),sh=sin(a/2),nx=c*ch+s*sh,ny=s*ch-c*sh;
   const join=at(4.5,10-3*sh),insert=along(7,1.85);
-  cap(at(R*ch-half*sh,-R*sh-half*ch),at(R*ch+half*sh,-R*sh+half*ch),
-      kneecap.checked?depth:0);
+  if(kneecap.checked) placePatella(nx,ny);
+  else patella.hp.fill(0);
   // Find both tangencies by scaling the ellipse to a unit circle.
   // The straight portions then meet the anterior arc without a kink.
   function tangent(p,side){

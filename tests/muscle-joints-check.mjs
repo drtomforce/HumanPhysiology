@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Headless check of the Levers section of the muscles page: the biceps and pectoralis major in 3D.
+/* Headless check of the Levers section of the muscles page: the biceps, pectoralis major and quadriceps in 3D.
      node tests/muscle-joints-check.mjs
    - the renderer is the same code as the first part of the 3D FIGURE JS block of the pancreas page;
    - Simple and Full, on a desktop and a phone: the other sections show the panels they always did, the new one shows its
@@ -7,7 +7,7 @@
    - physics: the moments balance at every angle, lifting takes more units than holding and lowering fewer, and training,
      bed rest and failing junctions set elsewhere on the page change the share at work;
    - anatomy through the whole range: tendons stay on their bones, the bellies keep their volume, the radius crosses the ulna
-     with the palm down, and the chest muscle stays clear of the ribs and the arm;
+     with the palm down, the chest muscle stays clear of the ribs and the arm, and the kneecap clear of the bones, under its tendon;
    - playing, repeating, stopping by hand, reduced motion; camera buttons, keys, taps and the part list;
    - the view survives a settings file and a link, each muscle exports, and "Reset all" restores the opening state;
    - a frame stays within the mesh budget. */
@@ -52,14 +52,14 @@ async function opening(width, view){
   const full = { anatomy: 3, contraction: 6, recruitment: 6, energy: 5, joints: 3 };
   if (view === "full") for (const [id, n] of Object.entries(full)) assert.equal(first[id], n, at + id);
   assert.equal(first.joints, 3, at + "the figure, its controls and the inspector are open");
-  assert.equal(await page.locator("#jointChoice [role=radio]").count(), 2, at + "one switch between the muscles");
+  assert.equal(await page.locator("#jointChoice [role=radio]").count(), 3, at + "one switch between the muscles");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), at + "nothing sticks out sideways");
   await toFig(page);
-  for (const [id, budget] of [["biceps", 5000], ["pectoral", 5000]]){
+  for (const [id, budget] of [["biceps", 5000], ["pectoral", 5000], ["quadriceps", 5000]]){
     await click(page, `#jointChoice [data-v=${id}]`); await page.waitForTimeout(150);
     const r = await page.evaluate(id => { const m = __muscles.jointFig.models[id], g = m.node.getContext("2d").getImageData(0, 0, m.node.width, m.node.height).data; let ink = 0; for (let i = 3; i < g.length; i += 4) if (g[i]) ink++; return { faces: m.faces(), ink: ink / (g.length / 4), shown: m.labels.filter(l => l.shown).length }; }, id);
     assert.ok(r.faces < budget && r.ink > .05 && r.shown >= 5, `${at}${id} ${JSON.stringify(r)}`);
-    assert.ok(await page.locator(id === "biceps" ? "#curlCtl" : "#pecCtl").isVisible() && await page.locator(id === "biceps" ? "#pecCtl" : "#curlCtl").isHidden(), at + id + " controls");
+    assert.deepEqual(await page.evaluate(() => ["curlCtl", "pecCtl", "quadCtl", "kneeLever"].filter(i => document.getElementById(i).offsetWidth)), { biceps: ["curlCtl"], pectoral: ["pecCtl"], quadriceps: ["quadCtl", "kneeLever"] }[id], at + id + " controls");
   }
   await click(page, "[data-alt-scen-toggle]"); await click(page, '[data-alt-scen="mg"]'); await page.waitForTimeout(300);
   await click(page, "[data-alt-reset]"); await page.waitForFunction(() => !document.documentElement.classList.contains("gx-focus"));
@@ -120,6 +120,34 @@ async function model(width){
         for (const { hp } of fan) for (let i = 0; i < hp.length; i += 3) check(hp[i + 2] + hp[i] / 8 > rib && ((hp[i] - 19) * -d[2] + hp[i + 2] * d[0]) / n > 2.1, "ribs or arm " + where);
       }
     }
+    /* the knee */
+    {
+      const m = models.quadriceps, all = id => m.meshes.filter(x => x.part === id), [cap] = all("patella"), cords = [all("quadTendon")[0], all("patellarTendon")[0]];
+      const sides = m.faces() < 1500 ? 8 : 12, at3 = (hp, i) => [hp[3 * i], hp[3 * i + 1], hp[3 * i + 2]], go = q => m.pose({ move: "hold", at: 55, load: 10, task: "seat", cap: true, rectus: true, ...q }, well);
+      const rings = ({ hp, n }) => Array.from({ length: n / sides }, (_, i) => { const a = at3(hp, i * sides), b = at3(hp, i * sides + sides / 2); return a.map((v, j) => (v + b[j]) / 2); });
+      const arms = [];
+      for (const task of ["seat", "stand"]) for (let at = 0; at <= 90; at++){
+        const where = task + at, s = go({ task, at });
+        if (task === "seat") arms.push(s.arm); else check(Math.abs(s.arm - arms[at]) < 1e-9, "the same lever in both tasks " + where);
+        check(Math.abs(s.arm * s.force - s.reach * 98.1) < 1e-6, "moment " + where);
+        check(Math.abs(s.reach - (task === "seat" ? 38 * Math.cos(at * Math.PI / 180) : 40 * Math.sin(at * Math.PI / 180))) < 1e-9, "load arm " + where);
+        const top = rings(cords[0]), low = rings(cords[1]), p = low.at(-2), e = low.at(-1);
+        check(dist(top.at(-1), low[0]) < 1e-4 || dist(top.at(-1), low[1]) < 1e-4, "the cord is torn " + where);
+        check(Math.abs(Math.abs(p[0] * e[1] - p[1] * e[0]) / dist(p, e) - s.arm) < .001, "line of pull " + where);
+        const mid = at3(cap.hp, 0).map((v, i) => (v + end(cap)[i]) / 2), r = Math.hypot(...mid), nx = mid[0] / r, ny = mid[1] / r, u = q => q[0] * nx + q[1] * ny, v = q => q[1] * nx - q[0] * ny;
+        for (const c of cords) for (let i = 0; i < c.n; i++){ const q = at3(c.hp, i); check(Math.hypot((u(q) - r) / 1.05, v(q) / 2.15, q[2] / 2.42) > .999, "the cord cuts the kneecap " + where); }
+        for (const [id, w] of [["femur", 3.2], ["tibia", 2.9]]){
+          const b = all(id)[0], a = at3(b.hp, 0), d = end(b).map((x, i) => x - a[i]), l2 = d.reduce((t, x) => t + x * x, 0);
+          for (let i = 0; i < cap.n; i++){ const q = at3(cap.hp, i), t = Math.max(0, Math.min(1, d.reduce((t, x, j) => t + x * (q[j] - a[j]), 0) / l2)); check(Math.hypot(...q) > 3.6 && dist(q, a.map((x, j) => x + d[j] * t)) > w, "kneecap in the " + id + " " + where); }
+        }
+        const f = { ...s }, bare = go({ task, at, cap: false }); check(bare.arm < f.arm && (f.reach < .01 || bare.force > f.force), "kneecap leverage " + where);
+      }
+      check(Math.min(...arms) > 4 && Math.max(...arms) < 6 && Math.abs(Math.max(...arms) - 5.6) < .1, "the page says 4–5.6 cm");
+      check(Math.abs(go({}).arm - 4.84953) < .001, "the lab's lever");
+      go({ rectus: false }); m.draw(); check(all("quadRectus").every(x => x.drawItems.every(i => !i.visible)) && all("quadDeep")[1].drawItems.some(i => i.visible), "hiding rectus femoris shows the head below");
+      const bodies = x => { go(x); return all("quadLateral")[1].hp.slice(); }, thin = bodies({}); m.pose({ move: "hold", at: 55, load: 10, task: "seat", cap: true, rectus: true }, { mass: .7, strength: .7, fresh: 1 });
+      check(all("quadLateral")[1].hp.some((x, i) => Math.abs(x - thin[i]) > .1), "a smaller muscle is thinner");
+    }
   });
   /* the page's own changes reach the figure */
   const units = () => page.evaluate(() => { __muscles.V.joint.run = false; Object.assign(__muscles.V.joint.biceps, { move: "hold", at: 90 }); return parseFloat(document.querySelector('[data-ro=jUnits]').textContent); });
@@ -147,6 +175,17 @@ async function use(width){
   const rest = await J(page); await page.waitForTimeout(300); assert.equal((await J(page)).biceps.at, rest.biceps.at);
   await click(page, "#jPlay"); await click(page, "#curlMove [data-v=hold]"); assert.equal((await J(page)).run, false, "Hold stops it");
 
+  /* the knee: two tasks with their own names, leverage switched off, the side view, and play in both directions */
+  await click(page, "#jointChoice [data-v=quadriceps]");
+  const names = () => page.evaluate(() => [...document.querySelectorAll("#quadMove .f")].map(n => n.textContent)), num = id => page.evaluate(id => parseFloat(document.querySelector(`[data-ro=${id}]`).textContent.replace(",", "")), id);
+  assert.deepEqual(await names(), ["Hold", "Straighten", "Bend slowly"]);
+  const lever = () => page.evaluate(() => document.querySelector('#kneeFig [data-k="arm"]').getTotalLength());
+  const [pull, line] = [await num("jForce"), await lever()]; assert.ok(Math.abs(line - await num("jArm")) < .07, "the side view draws the tendon arm");
+  await click(page, "#capB"); assert.ok(await num("jForce") > pull && await lever() < line, "without the leverage"); assert.equal(await page.locator('#kneeFig [data-k="cap"]').isVisible(), false); await click(page, "#capB");
+  await click(page, "#quadTask [data-v=stand]"); assert.deepEqual(await names(), ["Hold", "Stand up", "Sit down slowly"]);
+  assert.deepEqual(await page.evaluate(async () => { const { V } = __muscles, q = V.joint.quadriceps, wait = ms => new Promise(r => setTimeout(r, ms)), out = []; document.querySelector("#quadMove [data-v=up]").click(); if (!V.joint.run) document.querySelector("#jPlay").click(); q.at = .4; await wait(700); out.push(q.move); q.at = 89.7; await wait(700); out.push(q.move); return out; }), ["down", "up"], "standing up and sitting down repeat");
+  await click(page, "#quadMove [data-v=hold]"); await click(page, "#jointChoice [data-v=biceps]");
+
   /* parts: by keyboard list, by tap, and one that only the other muscle has */
   const view = () => page.evaluate(() => Exporter.settings().state.views.joint), sel = () => page.evaluate(() => OrganPage.state().sel.joints);
   assert.equal(await page.locator('#jointKeys [data-part][tabindex="0"]:not([hidden])').count(), 1, "one Tab stop for the parts");
@@ -161,12 +200,13 @@ async function use(width){
   assert.deepEqual(await page.evaluate(() => Object.values(__muscles.jointFig.models).flatMap(m => m.labels.map(l => l.id)).filter(id => !OrganPage.get(`parts.${id}.ms`))), []);
 
   /* camera */
-  const want = { biceps: ["the front", "the inner side", "the outer side", "the back", "above", "below"], pectoral: ["the front", "the left", "the right", "the back", "above", "below"] };
+  const want = { biceps: ["the front", "the inner side", "the outer side", "the back", "above", "below"], pectoral: ["the front", "the left", "the right", "the back", "above", "below"], quadriceps: ["the front", "the outer side", "the inner side", "the back", "above", "below"] };
   for (const id in want){
     await click(page, `#jointChoice [data-v=${id}]`);
     const r = await page.evaluate(() => { const all = [...document.querySelectorAll("#jointCams button")]; return [all.map(b => b.textContent).join(" "), all.slice(0, 6).map(b => { b.click(); return Exporter.viewText(Exporter.figures().find(f => f.id === "jointFig")).split(", ").pop(); })]; });
     assert.deepEqual(r, ["Front Left Right Back Above Below Spin", want[id].map(s => "from " + s)]);
   }
+  await click(page, "#jointChoice [data-v=pectoral]");
   await page.evaluate(() => document.querySelector("#joint3dFront").click()); await fig(page).press("ArrowRight"); await fig(page).press("ArrowDown");
   const v = await view(); assert.deepEqual([v.yaw, v.pitch], [12, 12], "the arrow keys follow the pointer's directions");
 

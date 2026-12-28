@@ -1267,6 +1267,7 @@ html.rm *{ transition:none !important; animation:none !important; }
 .legend i.dash{ background:none; border-top:2px dashed var(--c); height:0; }
 canvas.trace{ display:block; width:100%; }
 #jointFig{ display:block; width:100%; touch-action:none; cursor:grab; color:var(--ink); }
+#kneeFig{ display:block; width:100%; max-width:460px; margin:8px auto 0; }
 .part-keys{ position:relative; height:0; }
 .part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
 .part-keys button:focus{ opacity:1; }
@@ -1481,6 +1482,10 @@ canvas.trace{ display:block; width:100%; }
         <div class="fig-tools" id="jointCams" role="group" aria-label="Joint camera"></div>
         <canvas id="jointFig" height="500" tabindex="0" role="img" aria-label="A muscle at work across its joint, in 3D" data-export-name="Muscle at work, 3D"></canvas>
         <div class="part-keys" id="jointKeys" role="group" aria-label="Parts of the joint"></div>
+        <div id="kneeLever" hidden>
+          <svg id="kneeFig" data-export-name="Kneecap leverage, side view" viewBox="-190 -101 380 202" role="img" aria-label="Side view of the knee"><g transform="scale(-9 -9)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path data-k="bones" stroke="#dac49d" stroke-width="3.7"/><circle r="3.6" fill="#dac49d"/><path data-k="cap" fill="#e1b273" stroke="#aa7645" stroke-width=".12"/><path data-k="pull" stroke="var(--ink)" stroke-width=".13" stroke-dasharray=".38 .35"/><polyline data-k="cord" stroke="#508baa" stroke-width=".47"/><path data-k="arm" stroke="var(--accent)" stroke-width=".34"/><circle r=".35" fill="var(--ink)"/></g></svg>
+          <p class="cap">Side view. The coloured line runs from the middle of the joint to the tendon’s line of pull (dashed): that is the tendon arm.</p>
+        </div>
         <p class="cap">Drag or use the arrow keys to turn it. Press Enter to inspect the centre, or Tab to step through the parts with the arrow keys.</p>
         <div class="legend"><span><i class="sq" style="--c:#dac49d"></i>Bone</span><span><i class="sq" style="--c:#98bdd1"></i>Tendon</span><span><i class="sq" style="--c:#f8c0a8"></i>Few motor units at work</span><span><i class="sq" style="--c:#af3137"></i>All at work</span></div>
       </div>
@@ -1489,6 +1494,7 @@ canvas.trace{ display:block; width:100%; }
           <h3>Load the joint</h3>
           <div id="curlCtl"><div id="curlMove"></div><div id="curlPalm" style="margin-top:8px"></div><div class="sliders" id="curlSliders" style="margin-top:12px"></div></div>
           <div id="pecCtl" hidden><div id="pecPath"></div><div id="pecMove" style="margin-top:8px"></div><div id="pecArm" style="margin-top:8px"></div><div class="sliders" id="pecSliders" style="margin-top:12px"></div></div>
+          <div id="quadCtl" hidden><div id="quadTask"></div><div id="quadMove" style="margin-top:8px"></div><div class="btn-row" id="quadBtns" style="margin-top:8px"></div><div class="sliders" id="quadSliders" style="margin-top:12px"></div></div>
           <div class="btn-row"><button type="button" class="btn ghost" id="jPlay" aria-pressed="false">Play</button><button type="button" class="btn ghost" id="jRep" aria-pressed="true">Repeat</button></div>
           <div class="readouts" id="jointRO"></div>
           <div id="jMsg"></div>
@@ -1719,12 +1725,12 @@ canvas.trace{ display:block; width:100%; }
   "joints": {
    "nav": "Levers",
    "kicker": "Movement",
-   "title": "Muscles at work: the biceps and the chest",
+   "title": "Muscles at work: arm, chest and thigh",
    "intro": {
-    "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscle of the chest.",
+    "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscles of the chest and the thigh.",
     "hs": "How well a muscle turns a bone depends on its lever arm: the distance from the joint to its line of pull. For the biceps that is only a few centimetres. With the forearm level, a weight in the hand acts about 32 cm from the elbow, so the biceps must pull about seven times as hard as the weight. The colour of the muscle shows how many of its motor units are working.",
     "college": "At each angle the moment of the load (force × lever arm) is balanced by the pull of the muscle × the tendon’s moment arm. That arm changes through the range, and for the biceps its peak is larger with the palm up (Murray et al. 1995), so the force needed changes with the angle although the weight does not. The force then goes to the motor-unit pool of the section above, with the size, strength and junctions you have set on this page.",
-    "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022)."
+    "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm, and 38 and 40 cm at the knee), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis, 3,000 N for the quadriceps), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022). At the knee the kneecap is treated as a frictionless pulley, with the same pull above and below it. In cadavers the ratio of patellar to quadriceps tendon force falls from about 1.3 at 30° to 0.7 at 90° (Huberti et al. 1984). The patellar tendon’s moment arm peaks at 4–6 cm near 45° (Krevolin et al. 2004); the model’s keeps growing to 5.6 cm with the knee straight, so it understates the pull needed there."
    },
    "note": {
     "ms": "Training and days in bed, further down the page, change this muscle too.",
@@ -2454,6 +2460,197 @@ canvas.trace{ display:block; width:100%; }
    "hs": "The end plate is folded into junctional folds, with receptors on the crests and sodium channels in the troughs, so the end-plate potential reliably starts an action potential.",
    "college": "Junctional folds amplify the end-plate potential by concentrating Nav1.4 channels in the troughs. In myasthenia the folds are simplified and lose receptors, lowering the safety factor (shown here as fewer folds and receptors).",
    "phd": "End-plate structure differs between species: human end plates are small and highly folded, which may raise the safety factor despite low quantal content (Jones et al. 2017)."
+  },
+  "quadRectus": {
+   "name": "Rectus femoris",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "quadDeep",
+    "quadTendon",
+    "pelvis"
+   ],
+   "ms": "The front part of the big thigh muscle. It starts on the hip bone, so it crosses two joints: the hip and the knee.",
+   "hs": "Rectus femoris is the only one of the four heads that starts above the hip. It can help to bend the hip as well as straighten the knee. Hide it to see the head underneath.",
+   "college": "It arises from the anterior inferior iliac spine and just above the acetabulum. As it crosses the hip, its length depends on both joints; the model gives all four heads the same share of units."
+  },
+  "quadDeep": {
+   "name": "Vastus intermedius",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "quadRectus",
+    "quadTendon",
+    "femur"
+   ],
+   "ms": "The deepest part of the thigh muscle. It lies right on the thigh bone, under the front part.",
+   "hs": "It starts on the front of the femur and lies under rectus femoris. Like the other two vastus muscles it crosses only the knee.",
+   "phd": "Dissections find a further muscle belly between vastus lateralis and intermedius, the tensor of the vastus intermedius, in all 26 limbs studied (Grob et al. 2016). It isn’t drawn."
+  },
+  "quadMedial": {
+   "name": "Vastus medialis",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "quadLateral",
+    "quadTendon",
+    "femur"
+   ],
+   "ms": "The inner part of the thigh muscle. It makes the bulge just above the inner side of the knee.",
+   "hs": "It starts along the inner back edge of the femur and wraps round to the kneecap. It pulls the kneecap up and inwards while its partner on the outside pulls it outwards."
+  },
+  "quadLateral": {
+   "name": "Vastus lateralis",
+   "kind": "Muscle",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "quadMedial",
+    "quadTendon",
+    "femur"
+   ],
+   "ms": "The outer part of the thigh muscle, and a large one.",
+   "hs": "It starts high on the outer side of the femur and runs down to the kneecap. Muscle biopsies are often taken from it."
+  },
+  "quadTendon": {
+   "name": "Quadriceps tendon",
+   "kind": "Connective tissue",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "patella",
+    "patellarTendon",
+    "quadRectus",
+    "tendon"
+   ],
+   "ms": "All four parts of the muscle join in this tendon, which holds on to the top of the kneecap.",
+   "hs": "The four heads join above the knee. The tendon attaches to the upper edge of the kneecap, and its front fibres carry on over the bone."
+  },
+  "patellarTendon": {
+   "name": "Patellar tendon",
+   "kind": "Connective tissue",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "patella",
+    "tibia",
+    "quadTendon"
+   ],
+   "ms": "This strong band ties the kneecap to the shin bone. When the thigh muscle pulls, it straightens the knee. Doctors tap it to test the knee jerk.",
+   "hs": "It runs from the lower tip of the kneecap to a bump on the front of the tibia. Its distance from the middle of the joint is the lever arm of the whole quadriceps.",
+   "college": "In cadaver knees its moment arm peaks at 4–6 cm, near 45° of flexion (Krevolin et al. 2004). The model’s is of that size (about 4–5.6 cm), but it is largest with the knee straight."
+  },
+  "patella": {
+   "name": "Kneecap",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "quadTendon",
+    "patellarTendon",
+    "femur"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "A small bone inside the tendon. It holds the tendon away from the joint, so the muscle can turn the knee with less pull. Switch it off to see what changes.",
+   "hs": "The patella is a sesamoid bone: it lies in a tendon and glides in a groove on the femur. By keeping the tendon further forwards it gives the quadriceps a longer lever.",
+   "college": "Two facets separated by a ridge form the joint surface behind it. “Kneecap leverage” only moves the tendon closer to the joint and hides the bone; it doesn’t simulate an operation.",
+   "phd": "It isn’t a simple pulley: the ratio of patellar to quadriceps tendon force changes with flexion, as the contact area moves along the bone (Huberti et al. 1984)."
+  },
+  "femur": {
+   "name": "Thigh bone",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "patella",
+    "tibia",
+    "pelvis"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The longest bone in your body, from the hip to the knee.",
+   "hs": "The femur’s round head sits in the hip socket, and its two knuckles (condyles) roll and slide on the shin bone. Three of the four heads of the quadriceps start on it."
+  },
+  "tibia": {
+   "name": "Shin bone",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "fibula",
+    "patellarTendon",
+    "femur"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The big bone of the lower leg. The kneecap’s band pulls on it just below the knee.",
+   "hs": "The tibia carries your weight from the knee to the ankle. The patellar tendon attaches to the bump you can feel at the top of the shin."
+  },
+  "fibula": {
+   "name": "Fibula",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "tibia"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The thin bone on the outer side of the shin. Its lower end is the bump on the outside of your ankle.",
+   "hs": "The fibula carries little of the body’s weight. It gives muscles a place to attach and forms the outer side of the ankle joint."
+  },
+  "pelvis": {
+   "name": "Hip bone",
+   "kind": "Bone",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "femur",
+    "quadRectus"
+   ],
+   "link": {
+    "href": "bones.html",
+    "label": "The bones page"
+   },
+   "ms": "The bone that holds the hip socket. The front part of the thigh muscle starts on it.",
+   "hs": "The hip bone stays upright in this model while the femur swings below it. Rectus femoris starts on its front edge."
+  },
+  "legLoad": {
+   "name": "Load on the knee",
+   "kind": "Load",
+   "systems": [
+    "musculoskeletal"
+   ],
+   "related": [
+    "patellarTendon",
+    "tibia"
+   ],
+   "ms": "Sitting on a chair, the weight hangs from your ankle. Standing up, it is the part of your weight that this leg lifts.",
+   "hs": "What the knee feels is the load times its sideways distance from the joint. With an ankle weight that is longest when the leg is straight out; when you squat or sit, it is longest when the knee is bent.",
+   "college": "The ankle weight acts 38 cm from the knee and the body’s load 40 cm up the thigh, above a shin that stays upright. A real squat moves the shin and shares the work with the hip and ankle."
   },
   "bicepsLong": {
    "name": "Biceps, long head",
@@ -7610,9 +7807,10 @@ function modelLabels(model,names){
    ========================================================================= */
 /* illustrative: the pull (N) that needs all of an untrained muscle, how far out the load acts (cm), the drive for lifting
    and lowering against holding, and the upper part's share of the chest muscle's work */
-const JOINT = { bicepsMax: 600, pecMax: 900, handArm: 32, bandArm: 28, lift: 1.15, lower: .75, upperLow: .68, upperRaised: .32 };
+const JOINT = { bicepsMax: 600, pecMax: 900, quadMax: 3000, ankleArm: 38, hipArm: 40, handArm: 32, bandArm: 28, lift: 1.15, lower: .75, upperLow: .68, upperRaised: .32 };
 const JOINT0 = () => ({ muscle: "biceps", run: !O.reducedMotion, repeat: true, colours: true,
-  biceps: { move: "lift", at: 90, load: 3, palm: "up" }, pectoral: { move: "out", at: 35, load: 40, path: "across", arm: "low" } });
+  biceps: { move: "lift", at: 90, load: 3, palm: "up" }, pectoral: { move: "out", at: 35, load: 40, path: "across", arm: "low" },
+  quadriceps: { move: "up", at: 55, load: 10, task: "seat", cap: true, rectus: true } });
 V.joint = JOINT0();
 const jNow = () => V.joint[V.joint.muscle];
 /* share of the units at work when the muscle needs this share of the pull an untrained one can give */
@@ -7871,19 +8069,108 @@ function createPectoral(node){
   };
   return model;
 }
+/* ---------- the quadriceps: a left leg. x forwards, y up, z towards the inner side, and the knee at 0 ---------- */
+function createQuadriceps(node){
+  const cam = { yaw: 169, pitch: -10 }, center = { c: [0, 0, 0], least: 48, r: 48 }, { sin, cos, hypot, sqrt, acos, atan2, abs, PI } = Math;
+  const { model, segment, plate, loft, low } = jointStage(node, cam, center), bone = BONE_RGB, cord = CORD_RGB, red = [0, 0, 0];
+  const limb = [[0, 0], [.08, .88], [.3, 1], [.6, .88], [.95, .7], [1, 0]], thigh = segment("", limb, bone), leg = segment("", limb, bone);
+  /* the hip bone stays upright as the femur swings beneath it */
+  const pelvis = plate("pelvis", [[-3, -4, 5, 0, 0], [-2, -2, 5, 2.7, 1.55], [0, 1, 5, 4.4, 2], [0, 4, 5, 4.9, 1.5], [-1, 8, 4, 7.6, 1.1], [-1, 11, 3, 7.8, 1.25], [-2, 13, 3, 4.7, .85], [-3, 13.6, 3, 0, 0]], bone);
+  const fibula = segment("fibula", [[0, 0], [.03, 1], [.08, 1.14], [.16, .68], [.77, .52], [.94, .78], [.98, .92], [1, 0]], bone);
+  const femur = segment("femur", [[0, 0], [.05, 3.2], [.12, 3], [.21, 1.7], [.78, 1.55], [.94, 2.7], [1, 0]], bone);
+  /* the rounded front of the lower femur, on which the kneecap glides */
+  const groove = segment("femur", Array.from({ length: 11 }, (_, i) => [(1 - cos(PI * i / 10)) / 2, 3.6 * sin(PI * i / 10)]), bone, .56);
+  const condyles = [segment("femur", limb, bone), segment("femur", limb, bone)], neck = segment("femur", SHAFT, bone), ball = segment("femur", limb, bone);
+  const shin = segment("tibia", [[0, 0], [.05, 2.9], [.16, 2.3], [.32, 1.55], [.85, 1.2], [.96, 2], [1, 0]], bone);
+  /* the tendon follows an elliptical arc (A, B) in front of the kneecap (DEPTH, HALF), whose middle lies R from the hinge */
+  const R = 4.85, DEPTH = 1.05, HALF = 2.15, THICK = .15, A = DEPTH + .2, B = HALF + .2, arc = low ? 10 : 16, sides = low ? 8 : 12, rim = low ? 16 : 24;
+  /* convex in front; behind, a shallow scoop and two facets beside a ridge */
+  const patella = loft("patella", arc + 1, rim, (i, j) => {
+    const t = PI * i / arc, a = 2 * PI * j / rim, span = sin(t), v = -cos(t), front = cos(a), back = .58 + 1.05 * v * v - .34 * sin(2 * a) ** 2;
+    return [span * front * (front >= 0 ? DEPTH : back), HALF * v, -2.05 * span * (1 + .18 * v) * sin(a)];
+  }, [225, 178, 115]);
+  const strap = [["quadTendon", 0, arc + 2], ["patellarTendon", arc + 1, arc + 3]].map(([id, from, to]) => ({ from, mesh: loft(id, to - from, sides, (_, j) => [cos(j * 2 * PI / sides), sin(j * 2 * PI / sides), 0], cord) }));
+  const route = new Float64Array((arc + 3) * 2), load = segment("legLoad", SHAFT, [65, 137, 133]);
+  const heads = [["quadDeep", 2.9, 33, 0, 1.55], ["quadLateral", 1, 35, -3, 2.55], ["quadMedial", 1, 32, 3, 2.3], ["quadRectus", 5.9, 42, 0, 1.9]].map(([id, x, y, z, r]) => ({
+    id, x, y, z, r, root: segment(id, SHAFT, cord), belly: segment(id, [[0, .24], [.14, .73], [.34, .97], [.54, 1], [.75, .86], [.92, .55], [1, .21]], red, 1.18) }));
+  const pool = pointPool(54), s = model.state = {};
+  let shown = "";
+  model.pose = (q, cap) => {
+    const a = q.at * PI / 180, stand = q.task === "stand", c = stand ? cos(a) : 0, d = stand ? sin(a) : 1;
+    pool.start();
+    /* in the thigh's own frame: level on a chair; when standing up it swings over an upright shin */
+    const at = (x, y, z = 0) => pool.at(x * c - y * d, x * d + y * c, z), along = (l, r = 0, z = 0) => at(r * cos(a) - l * sin(a), -l * cos(a) - r * sin(a), z);
+    const hip = at(0, 40), ankle = along(JOINT.ankleArm), front = at(0, 40, 4.5);
+    front[0] += 4.2; front[1] += 3.6;
+    { const { hp, rest } = pelvis; for (let i = 0; i < hp.length; i += 3){ hp[i] = hip[0] + rest[i]; hp[i + 1] = hip[1] + rest[i + 1]; } }
+    neck(at(0, 37), at(0, 40, 3.7), 1.55); ball(at(0, 40, 1.4), at(0, 40, 5.7), 2.02); groove(at(0, -3.6), at(0, 3.6));
+    condyles[0](at(-.7, -1.65, -1.85), at(-.7, 4, -1.85), 1.68); condyles[1](at(-.7, -1.65, 1.85), at(-.7, 4, 1.85), 1.68);
+    fibula(along(2, -.55, -2.8), along(41, -.5, -2.28)); femur(at(0, -.8), hip); shin(along(-.5), along(40));
+    thigh(at(2, 44), at(1, -2), 7.6); leg(along(-2), along(41), 5);
+    s.reach = abs(stand ? hip[0] : ankle[0]);
+    load(stand ? at(0, JOINT.hipArm - 2) : along(JOINT.ankleArm - 4), stand ? at(0, JOINT.hipArm + 2) : along(JOINT.ankleArm), q.load ? 3 + q.load / 12 : 0);
+    /* n points forwards along the bisector of the knee, and the other axis up towards the thigh */
+    const ch = cos(a / 2), sh = sin(a / 2), nx = c * ch + d * sh, ny = d * ch - c * sh, join = at(4.5, 10 - 3 * sh), insert = along(7, 1.85);
+    const u = p => p[0] * nx + p[1] * ny, v = p => p[1] * nx - p[0] * ny;
+    if (q.cap) for (let k = 0, { hp, rest } = patella; k < hp.length; k += 3){ const x = R + rest[k], y = rest[k + 1]; hp[k] = x * nx - y * ny; hp[k + 1] = x * ny + y * nx; hp[k + 2] = rest[k + 2]; }
+    else patella.hp.fill(0);
+    /* the straight ends touch the arc without a kink: tangents to the ellipse, found on a unit circle */
+    const tangent = (p, side) => { const x = (u(p) - R) / A, y = v(p) / B; return atan2(y, x) - side * acos(1 / hypot(x, y)); };
+    const first = tangent(join, 1), last = tangent(insert, -1);
+    for (let i = 0; i <= arc + 2; i++){
+      const t = lerp(first, last, clamp((i - 1) / arc)), p = i === 0 ? join : i === arc + 2 ? insert : null;
+      const x = p ? u(p) : q.cap ? R + A * cos(t) : 3.85, y = p ? v(p) : q.cap ? B * sin(t) : 0, normal = atan2(A * sin(t), B * cos(t));
+      const ex = cos(normal) * nx - sin(normal) * ny, ey = cos(normal) * ny + sin(normal) * nx;
+      route[2 * i] = x; route[2 * i + 1] = y;
+      for (const { from, mesh: { hp, rest, n } } of strap) if (i >= from && (i - from) * sides < n) for (let j = 0; j < sides; j++){
+        const k = ((i - from) * sides + j) * 3, r = THICK * rest[k];
+        hp[k] = x * nx - y * ny + r * ex; hp[k + 1] = x * ny + y * nx + r * ey; hp[k + 2] = rest[k + 1] * (1.18 - .25 * i / (arc + 2));
+      }
+    }
+    const k = route.length - 4, du = route[k + 2] - route[k], dv = route[k + 3] - route[k + 1];
+    s.arm = abs(route[k] * dv - route[k + 1] * du) / hypot(du, dv);   /* from the hinge to the patellar tendon's line of pull */
+    s.force = q.load * 9.81 * s.reach / s.arm;
+    s.effort = s.force * (q.move === "up" ? JOINT.lift : q.move === "down" ? JOINT.lower : 1) / JOINT.quadMax;
+    s.max = jForceMax(cap); s.share = unitsAt(s.effort / s.max); s.healthy = unitsAt(s.effort);
+    tint(red, s.share);
+    for (const h of heads){
+      const start = at(h.x, h.y, h.z), hidden = h.id === "quadRectus" && !q.rectus, l = hypot(start[0] - join[0], start[1] - join[1], h.z);
+      h.root(h.id === "quadRectus" ? front : at(.7, h.y + 1, h.z / 3), start, hidden ? 0 : .65);
+      h.belly(start, join, hidden ? 0 : h.r * sqrt(cap.mass * (h.y - 10) / l));
+    }
+    const now = [q.cap, q.rectus, !!q.load].join(); if (shown !== now){ shown = now; model.invalidateLabels?.(); }
+    center.c[0] = (hip[0] + ankle[0]) / 2; center.c[1] = (hip[1] + ankle[1]) / 2; center.least = 57 - 12 * sin(a);
+    return s;
+  };
+  /* the same lever from the side, along the bisector of the knee: the kneecap's outline is the midline of its mesh */
+  const svg = $("#kneeFig"), el = k => $(`[data-k="${k}"]`, svg), line = Array.from({ length: 2 * arc }, (_, i) => 3 * (Math.min(i, 2 * arc - i) * rim + (i <= arc ? 0 : rim / 2)));
+  el("cap").setAttribute("d", "M" + line.map(k => f2(R + patella.rest[k]) + "," + f2(patella.rest[k + 1])).join(" L") + " Z");
+  model.side = q => {
+    const a = q.at * PI / 360, x = -11 * sin(a), y = 11 * cos(a), k = route.length - 4, u = route[k], v = route[k + 1], du = route[k + 2] - u, dv = route[k + 3] - v, t = (u * dv - v * du) / (du * du + dv * dv);
+    let cordLine = ""; for (let i = 0; i < route.length; i += 2) cordLine += f2(route[i]) + "," + f2(route[i + 1]) + " ";
+    el("cord").setAttribute("points", cordLine); el("cap").style.display = q.cap ? "" : "none";
+    el("bones").setAttribute("d", `M${f2(x)} ${f2(y)} L0 0 L${f2(x)} ${f2(-y)}`);
+    el("pull").setAttribute("d", `M${f2(u - du)} ${f2(v - dv)} L${f2(u + du)} ${f2(v + dv)}`); el("arm").setAttribute("d", `M0 0 L${f2(t * dv)} ${f2(-t * du)}`);
+  };
+  return model;
+}
 /* the sweep: a push goes forwards on "out"; across the chest, "out" opens the arm and "return" closes it */
 const pecTurn = (q, move = q.move) => (move === "return" ? -1 : 1) * (q.path === "push" ? 1 : -1);
 const pecPulls = q => q.path === "push" ? q.move === "out" : q.move === "return";
 /* limit: the joint's range (°); pair: the two directions; speed: mean degrees a second, + towards the limit (illustrative) */
 const MUSCLES = {
-  biceps: { name: "Biceps", title: "The biceps curl", make: createBiceps, limit: 130, pair: ["lift", "lower"], speed: (q, m) => m === "lift" ? 35 : -20,
+  biceps: { name: "Biceps", title: "The biceps curl", unit: "kg", make: createBiceps, limit: 130, pair: ["lift", "lower"], speed: (q, m) => m === "lift" ? 35 : -20,
     faces: [["from the front", -90, 0], ["from the inner side", 180, 0], ["from the outer side", 0, 0], ["from the back", 90, 0], ["from above", 0, 85], ["from below", 0, -85]],
     about: "The right arm, bent at the elbow around a weight. Both heads of the biceps start on the shoulder blade and pull on the radius through one tendon.",
     names: { bicepsLong: "Long head", bicepsShort: "Short head", bicepsTendon: "Tendon", radius: "Radius", ulna: "Ulna", humerus: "Humerus", weight: "Weight", scapula: "Shoulder blade", clavicle: "Collarbone", hand: "Hand" } },
-  pectoral: { name: "Pectoralis major", title: "Pectoralis major", make: createPectoral, limit: 65, pair: ["out", "return"], speed: (q, m) => pecTurn(q, m) * (m === "return" ? 14 : 24),
+  pectoral: { name: "Pectoralis major", title: "Pectoralis major", unit: "N", make: createPectoral, limit: 65, pair: ["out", "return"], speed: (q, m) => pecTurn(q, m) * (m === "return" ? 14 : 24),
     faces: [["from the front", 0, 0], ["from the left", -90, 0], ["from the right", 90, 0], ["from the back", 180, 0], ["from above", 0, 85], ["from below", 0, -85]],
     about: "The left side of the chest. A fan of muscle runs from the collarbone, breastbone and ribs to a flat tendon on the upper arm bone.",
-    names: { pecUpper: "Upper part", pecLower: "Lower part", pecTendon: "Tendon", humerus: "Humerus", clavicle: "Collarbone", sternum: "Breastbone", resistance: "Resistance", scapula: "Shoulder blade", ribs: "Ribs" } }
+    names: { pecUpper: "Upper part", pecLower: "Lower part", pecTendon: "Tendon", humerus: "Humerus", clavicle: "Collarbone", sternum: "Breastbone", resistance: "Resistance", scapula: "Shoulder blade", ribs: "Ribs" } },
+  quadriceps: { name: "Quadriceps", title: "The quadriceps", unit: "kg", make: createQuadriceps, limit: 90, pair: ["up", "down"], speed: (q, m) => m === "up" ? -28 : 28,
+    faces: [["from the front", -90, 0], ["from the outer side", 180, 0], ["from the inner side", 0, 0], ["from the back", 90, 0], ["from above", 0, 85], ["from below", 0, -85]],
+    about: "The left leg, from the hip to the ankle. Four heads join in one tendon above the kneecap, and the band below it pulls on the shin bone.",
+    names: { quadRectus: "Rectus femoris", patella: "Kneecap", quadTendon: "Quadriceps tendon", patellarTendon: "Patellar tendon", quadLateral: "Vastus lateralis", quadMedial: "Vastus medialis", quadDeep: "Vastus intermedius", femur: "Thigh bone", tibia: "Shin bone", legLoad: "Load", fibula: "Fibula", pelvis: "Hip bone" } }
 };
 
 const jointFig = (() => {
@@ -7946,7 +8233,7 @@ const jointFig = (() => {
       if (name) O.tip(node, `<b>${esc(name)}</b>`, e.clientX, e.clientY); else O.untip(node);
     }
   });
-  const pose = () => now().pose(jNow(), cap());
+  const pose = () => { const m = now(), s = m.pose(jNow(), cap()); m.side?.(jNow()); return s; };
   /* a half cosine eases the limb in and out of each end of its range */
   function move(dt){
     const J = V.joint, q = jNow(), { limit, pair, speed } = kind();
@@ -7978,7 +8265,7 @@ const jointFig = (() => {
     seen = key; pose(); m.draw(); g.lineDashOffset = MARK;
   }
   O.figureView({
-    id: "joint", name: "Muscle at work", nodes: { "3d": node }, cuts: ["pectoral"], get faces(){ return kind().faces; },
+    id: "joint", name: "Muscle at work", nodes: { "3d": node }, cuts: ["pectoral", "quadriceps"], get faces(){ return kind().faces; },
     get: () => ({ dim: "3d", cut: V.joint.muscle === "biceps" ? "" : V.joint.muscle, yaw: now().cam.yaw, pitch: now().cam.pitch, spin }),
     set(s){
       if (s.cut !== undefined) show(s.cut || "biceps");
@@ -8036,29 +8323,41 @@ const pecSeg = O.choice($("#pecMove"), { label: "Movement", options: [["hold", "
 const armSeg = O.choice($("#pecArm"), { label: "Arm", options: [["low", "Arm by the side", "Low"], ["raised", "Arm at shoulder height", "Raised"]], value: V.joint.pectoral.arm, onChange: v => { V.joint.pectoral.arm = v; renderJoint(); } });
 const sweepS = slider($("#pecSliders"), { id: "sweepS", label: "Shoulder sweep", min: 0, max: 65, step: 1, value: 35, ends: ["Start", "65°"] });
 const bandS = slider($("#pecSliders"), { id: "bandS", label: "Resistance", min: 0, max: 100, step: 5, value: 40, ends: ["None", "100 N"] });
+const taskSeg = O.choice($("#quadTask"), { label: "Task", options: [["seat", "Weight on the ankle", "Seated"], ["stand", "Stand up from a chair", "Stand up"]], value: V.joint.quadriceps.task, onChange: v => { V.joint.quadriceps.task = v; syncJoint(); renderJoint(); } });
+const quadSeg = O.choice($("#quadMove"), { label: "Movement", options: [["hold", "Hold"], ["up", "Straighten"], ["down", "Bend slowly", "Bend"]], value: V.joint.quadriceps.move, onChange: v => setMove("quadriceps", v) });
+const capB = chipToggle($("#quadBtns"), "capB", "Kneecap leverage", true), rectB = chipToggle($("#quadBtns"), "rectB", "Rectus femoris", true);
+const kneeS = slider($("#quadSliders"), { id: "kneeS", label: "Knee angle", min: 0, max: 90, step: 1, value: 55, ends: ["Straight", "Bent"] });
+const legS = slider($("#quadSliders"), { id: "legS", label: "Load on this leg", min: 0, max: 35, step: 1, value: 10, ends: ["None", "35 kg"] });
 const jPlay = $("#jPlay"), jRep = $("#jRep");
 function setMove(id, v){ V.joint[id].move = v; if (v === "hold") V.joint.run = false; syncJoint(); renderJoint(); }
 jLabB.addEventListener("click", () => { V.labels = !V.labels; syncUI(); rebuild(true); });
 jColB.addEventListener("click", () => { V.joint.colours = !V.joint.colours; syncJoint(); });
 jPlay.addEventListener("click", () => { jointFig.play(!V.joint.run); syncJoint(); renderJoint(); });
+for (const [b, k] of [[capB, "cap"], [rectB, "rectus"]]) b.addEventListener("click", () => { const q = V.joint.quadriceps; q[k] = !q[k]; syncJoint(); renderJoint(); });
 jRep.addEventListener("click", () => { V.joint.repeat = !V.joint.repeat; syncJoint(); });
 /* the reader's own hand on a slider stops the movement at that angle; a settings file only sets it */
-for (const [s, id, k] of [[bendS, "biceps", "at"], [kgS, "biceps", "load"], [sweepS, "pectoral", "at"], [bandS, "pectoral", "load"]])
+for (const [s, id, k] of [[bendS, "biceps", "at"], [kgS, "biceps", "load"], [sweepS, "pectoral", "at"], [bandS, "pectoral", "load"], [kneeS, "quadriceps", "at"], [legS, "quadriceps", "load"]])
   s.addEventListener("input", e => { V.joint[id][k] = +s.value; if (k === "at" && e.isTrusted) V.joint.run = false; syncJoint(); renderJoint(); });
 const J_RO = { biceps: [["jReach", "Load arm"], ["jArm", "Tendon arm"], ["jForce", "Biceps pull"], ["jUnits", "Units at work"], ["jSize", "Muscle size"]],
-  pectoral: [["jArm", "Tendon arm"], ["jForce", "Muscle pull"], ["jUnits", "Units at work"], ["jUp", "Upper part"], ["jLow", "Lower part"], ["jSize", "Muscle size"]] };
+  pectoral: [["jArm", "Tendon arm"], ["jForce", "Muscle pull"], ["jUnits", "Units at work"], ["jUp", "Upper part"], ["jLow", "Lower part"], ["jSize", "Muscle size"]],
+  quadriceps: [["jReach", "Load arm"], ["jArm", "Tendon arm"], ["jForce", "Muscle pull"], ["jUnits", "Units at work"], ["jSize", "Muscle size"]] };
 let jShown = "";
 function syncJoint(){
-  const J = V.joint, b = J.biceps, p = J.pectoral, push = p.path === "push";
+  const J = V.joint, b = J.biceps, p = J.pectoral, k = J.quadriceps, stand = k.task === "stand", push = p.path === "push";
   jointSeg.set(J.muscle); curlSeg.set(b.move); palmSeg.set(b.palm); pathSeg.set(p.path); pecSeg.set(p.move); armSeg.set(p.arm);
-  const name = (v, long, short) => { const n = $(`[data-v="${v}"]`, pecSeg.el); $(".f", n).textContent = long; $(".s", n).textContent = short; };
+  taskSeg.set(k.task); quadSeg.set(k.move);
+  const name = (v, long, short, seg = pecSeg) => { const n = $(`[data-v="${v}"]`, seg.el); $(".f", n).textContent = long; $(".s", n).textContent = short; };
   name("out", push ? "Push" : "Move out", push ? "Push" : "Out"); name("return", push ? "Come back slowly" : "Bring it across", push ? "Back" : "Across");
-  $("#curlCtl").hidden = J.muscle !== "biceps"; $("#pecCtl").hidden = J.muscle !== "pectoral";
+  name("up", stand ? "Stand up" : "Straighten", stand ? "Up" : "Straighten", quadSeg); name("down", stand ? "Sit down slowly" : "Bend slowly", stand ? "Down" : "Bend", quadSeg);
+  for (const [id, n] of [["biceps", "#curlCtl"], ["pectoral", "#pecCtl"], ["quadriceps", "#quadCtl"], ["quadriceps", "#kneeLever"]]) $(n).hidden = J.muscle !== id;
   if (jShown !== J.muscle){ jShown = J.muscle; readouts("#jointRO", J_RO[jShown]); }
   bendS.value = Math.round(b.at); $("#bendS-o").textContent = f0(b.at) + "°";
   kgS.value = b.load; $("#kgS-o").textContent = b.load ? b.load + " kg" : "none";
   sweepS.value = Math.round(p.at); $("#sweepS-o").textContent = f0(p.at) + "°";
   bandS.value = p.load; $("#bandS-o").textContent = p.load ? p.load + " N" : "none";
+  kneeS.value = Math.round(k.at); $("#kneeS-o").textContent = f0(k.at) + "°";
+  legS.value = k.load; $("#legS-o").textContent = k.load ? k.load + " kg" : "none";
+  capB.setAttribute("aria-pressed", String(k.cap)); rectB.setAttribute("aria-pressed", String(k.rectus));
   jPlay.setAttribute("aria-pressed", String(J.run)); jPlay.textContent = J.run ? "Pause" : "Play"; jRep.setAttribute("aria-pressed", String(J.repeat));
   jLabB.setAttribute("aria-pressed", String(V.labels)); jColB.setAttribute("aria-pressed", String(J.colours));
 }
@@ -8067,9 +8366,13 @@ function renderJoint(){
   ro("jReach", f1(s.reach || 0), "cm"); ro("jArm", f1(s.arm), "cm"); ro("jForce", f0(s.force), "N");
   ro("jUnits", pct(s.share), "%", D(s.share * 100, s.healthy * 100)); ro("jSize", pct(Sim.C.mass), "%", D(Sim.C.mass * 100, 100));
   if (s.upper !== undefined){ ro("jUp", pct(s.upper), "%", D(s.upper * 100, s.upperHealthy * 100)); ro("jLow", pct(s.lower), "%", D(s.lower * 100, s.lowerHealthy * 100)); }
-  if (s.effort > s.max) out.push(msg("warn", { ms: "Too heavy for this muscle", college: "Beyond this muscle’s maximum" }, { ms: "Even with every motor unit working, this muscle can’t pull hard enough here.", college: "The pull needed is more than the model’s whole pool can give at this angle. In a real arm other muscles would help." }));
+  if (s.effort > s.max) out.push(msg("warn", { ms: "Too heavy for this muscle", college: "Beyond this muscle’s maximum" }, { ms: "Even with every motor unit working, this muscle can’t pull hard enough here.", college: "The pull needed is more than the model’s whole pool can give at this angle. In a real limb other muscles would help." }));
   const say = t => out.push(`<p class="note">${O.text(t)}</p>`);
-  if (V.joint.muscle === "biceps"){
+  if (V.joint.muscle === "quadriceps"){
+    if (!q.cap) say({ ms: "Without the kneecap the tendon runs closer to the joint. The same load now needs a harder pull.", college: `The tendon arm is down to ${f1(s.arm)} cm, so the pull rises in the same proportion. This moves the line of pull only; it isn’t a model of losing the bone.` });
+    else if (q.task === "stand") say({ ms: "Getting up is hardest at the start, when your knees are bent most. Once you stand straight, the load is right above the knee and the muscle can almost rest.", college: "The load acts at the hip, above an upright shin: its lever arm is largest at 90° and disappears with the knee straight. Leaning forwards, as people do, moves work from the knee to the hip." });
+    else say({ ms: "With a weight on the ankle, the last part is the hardest: the straighter your leg, the further out the weight is.", college: "The load arm grows as the shin comes up to level. In cadaver knees the tendon arm is longest near 45° and shrinks as the leg straightens further (Krevolin et al. 2004), which the model doesn’t show, so it understates the pull needed near full extension." });
+  } else if (V.joint.muscle === "biceps"){
     if (q.move === "lower") say({ ms: "Letting the weight down slowly takes less effort than lifting it, although the weight is the same.", college: "Lowering: the muscle is stretched while it pulls. Each active unit then bears more force, so less drive is needed; motor units fire more slowly than in lifting (Duchateau & Enoka 2016). The model lowers the drive, so fewer of its units join in." });
     else if (q.move === "lift") say({ ms: "To lift the weight, the muscle shortens while it pulls. That takes more effort than holding it still.", college: "Lifting: a shortening fibre gives less force (the force–velocity curve above), so the same moment needs more drive." });
     else say({ ms: "Try the same weight with the arm almost straight, then level. Where does the muscle work hardest?", college: "Holding: the moment of the weight equals the moment of the muscle. The weight’s lever arm is longest with the forearm level." });
@@ -8371,7 +8674,7 @@ O.exportData(() => {
     { name: "Soreness after the run", columns: ["Hours after (h)", "Soreness (0-10)", "Strength (% of before)", "Creatine kinase (U/L)"], rows: dr },
     { name: `Motor unit force at ${V.effort}% effort`, columns: ["Time (s)", "Force (% of healthy maximum)"], rows: mr },
     { name: "Length-tension curve", columns: ["Sarcomere length (µm)", "Active force (%)", "Passive force (%)", "Healthy active force (%)"], rows: lt },
-    { name: `Levers, ${MUSCLES[V.joint.muscle].name}, ${jNow().load} ${V.joint.muscle === "biceps" ? "kg" : "N"}`, columns: ["Angle (°)", "Load arm (cm)", "Tendon arm (cm)", "Muscle force (N)", "Units at work (%)", "Healthy units at work (%)"], rows: jointFig.table() }
+    { name: `Levers, ${MUSCLES[V.joint.muscle].name}, ${jNow().load} ${MUSCLES[V.joint.muscle].unit}`, columns: ["Angle (°)", "Load arm (cm)", "Tendon arm (cm)", "Muscle force (N)", "Units at work (%)", "Healthy units at work (%)"], rows: jointFig.table() }
   ];
 });
 

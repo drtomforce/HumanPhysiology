@@ -56,8 +56,11 @@ moves the tendon closer to the axis and hides the kneecap. It does not
 simulate an operation. Select rectus, medial, lateral, deep, pelvis,
 femur, tibia, fibula, patella, tendon, patellar or load. The blue strip
 represents the quadriceps tendon, superficial fibres across the front of
-the kneecap and the patellar tendon below. The profile view uses the same
-path in a frame fixed to the patella. The green perpendicular measures
+the kneecap and the patellar tendon below. The side view traces the midline
+of the 3D kneecap and uses the same tendon path. Its shallow posterior
+facets, central ridge and taper are schematic. The space between the
+bones is exaggerated for visibility. The anterior arc sets the tendon
+path independently of the shape of the joint-facing surface. The green perpendicular measures
 the distance from the hinge to the distal line of pull. The same change, step, draw calls
 as the biceps apply. Hide rectus to see vastus intermedius.
 

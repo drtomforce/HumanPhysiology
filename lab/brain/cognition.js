@@ -153,6 +153,9 @@ function memory(){
 }
 
 const experiments=new Map([
+  ["attention",[attention,"Attention and conflict","Can you ignore distractions?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
+  ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
+  ["plasticity",[plasticity,"Inside a synapse","Can the same input have a bigger effect?",[-12,12],"closeup.html","See the whole neuron"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../eyes/index.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
   ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"closeup.html","Explore neural signals"]],
@@ -170,6 +173,9 @@ function loadExperiment(){
   $("#question").textContent=question;
   $("#more").href=url;
   $("#more").textContent=label+" →";
+  const micro=key==="plasticity";
+  $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
+  $("[data-angle]").parentElement.setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
   viewer.reset(view);
   start();
 }

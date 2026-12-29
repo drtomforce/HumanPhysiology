@@ -36,3 +36,28 @@ rate, conduction time, signal strength or monosynaptic connectivity.
 
 The brain check includes lab/tests/cognition.mjs for the four experiments
 at desktop and phone widths, with reduced motion and a dark phone theme.
+
+### Attention, stress and plasticity
+
+- **#attention** offers a colour-word Stroop task and an arrow flanker
+  alternative. Each round balances six matches with six conflicts. The
+  median uses only correct responses, timed from the presentation frame
+  to the button click. This includes device and input latency. Try a
+  deliberately wrong choice and check the denominator stays at six.
+  The depicted regions are a teaching overview. See Cingulate gyrus and
+  Prefrontal cortex in text/brain.txt. Task references include Stroop
+  (1935), https://doi.org/10.1037/h0054651 and Eriksen and Eriksen
+  (1974), https://doi.org/10.3758/BF03203267.
+- **#stress** follows a speaker through rehearsal, a time cut and the use
+  of an external reminder. Under pressure, predict how cortisol feedback
+  affects ACTH. The view locates the brain and pituitary components only.
+  The related glands page shows the adrenals and time courses. See the
+  PVN and adrenal axis in text/glands.txt and Prefrontal cortex in
+  text/brain.txt. No hormone value or task score is inferred.
+- **#plasticity** switches the same camera to a schematic glutamatergic
+  synapse. Test a burst alone, then a burst paired with depolarisation
+  and repeat the original test. The pairing sets a persistent state
+  until reset. It illustrates one NMDA-dependent form of potentiation.
+  The counts, colours and bar lengths are diagram conventions. See
+  Receptors in text/brain.txt. The model omits depression, time courses
+  and variation across synapses.

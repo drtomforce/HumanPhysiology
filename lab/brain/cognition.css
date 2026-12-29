@@ -34,3 +34,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 button.primary:hover:not([aria-pressed=true]){background:#104941}
 #see{display:none}
 @media(max-width:950px){#see{display:inline-block}}
+#word{display:grid;place-items:center;min-height:6rem;margin:.75rem 0;background:#fffaf2;border-radius:12px;font:700 2rem var(--sans)}
+#word[data-ink="Red"]{color:#b11f30}
+#word[data-ink="Blue"]{color:#1745bd}
+#word[data-ink="Green"]{color:#00602e}
+#answers button{flex:1;min-height:44px}
+#scores{font-variant-numeric:tabular-nums}
+#scores p{border-bottom:1px solid var(--line);padding-bottom:.5rem}
+#task [hidden]{display:none}
+#task blockquote{margin:1rem 0;padding:.75rem;border-left:3px solid var(--sel);background:var(--bg)}
+#task input[type=checkbox]{width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--accent)}
+#response{height:.8rem;border-radius:.5rem;background:var(--bg);overflow:hidden}
+#response span{display:block;height:100%;background:#16776b}
+#word{color:#241e1b}

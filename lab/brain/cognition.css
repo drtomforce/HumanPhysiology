@@ -47,3 +47,18 @@ button.primary:hover:not([aria-pressed=true]){background:#104941}
 #response{height:.8rem;border-radius:.5rem;background:var(--bg);overflow:hidden}
 #response span{display:block;height:100%;background:#16776b}
 #word{color:#241e1b}
+#trail,#draws{display:flex;flex-wrap:wrap;gap:.3rem}
+#trail span{display:grid;place-items:center;background:var(--surface-2);border-radius:50%;width:1.75rem;height:1.75rem}
+#trail .idea{background:#17665f;color:white}
+#counts{white-space:pre-wrap}
+.codes{font:600 1.15rem monospace;letter-spacing:.06em;padding:.9rem;background:var(--bg);border-radius:10px;text-align:center}
+#record{margin:1rem 0;padding:.85rem;border-radius:12px;background:var(--bg)}
+#waves{display:block;width:100%}
+#values label{display:grid;grid-template-columns:3rem 1fr 2.5rem;align-items:center;gap:.5rem}
+#values meter{width:100%;height:1.6rem}
+#draws{display:grid;grid-template-columns:repeat(20,1fr);max-width:22rem}
+#draws span{aspect-ratio:1;border:1px solid var(--line-strong);border-radius:50%}
+#draws .won{background:var(--accent);border-color:var(--accent)}
+#regions label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
+#regions meter{width:100%;height:1.55rem}
+#regions{margin-bottom:.75rem}

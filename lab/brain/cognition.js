@@ -153,6 +153,11 @@ function memory(){
 }
 
 const experiments=new Map([
+  ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
+  ["habits",[habits,"Cues and routines","What do you reach for next?",[-22,26],"#reward","Compare reward learning"]],
+  ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[-12,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
+  ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
+  ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
   ["attention",[attention,"Attention and conflict","Can you ignore distractions?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
   ["plasticity",[plasticity,"Inside a synapse","Can the same input have a bigger effect?",[-12,12],"closeup.html","See the whole neuron"]],

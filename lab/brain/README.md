@@ -61,3 +61,41 @@ at desktop and phone widths, with reduced motion and a dark phone theme.
   The counts, colours and bar lengths are diagram conventions. See
   Receptors in text/brain.txt. The model omits depression, time courses
   and variation across synapses.
+
+### Habits, cognitive ageing, sleep and decisions
+
+- **#habits** keeps two independent cue histories. Two identical choices
+  in succession switch the displayed example from goal selection to a
+  cue-driven response. This is a display rule only. The tallies record
+  choices in this session and the strip shows up to twelve per cue.
+  See Basal ganglia in text/brain.txt and Yin and Knowlton (2006),
+  https://doi.org/10.1038/nrn1919.
+- **#ageing** pairs a code comparison with a vocabulary question. These
+  untimed examples illustrate the difference between processing speed
+  and accumulated knowledge. See the nervous system in text/lifespan.txt.
+  The language illustration highlights two contributors to a distributed
+  network. See Binder et al. (2009), https://doi.org/10.1093/cercor/bhp055.
+- **#sleep** reuses the whole-brain signal generator in eeg.js. Each
+  example starts with the same seed and discards the first ten seconds
+  to let the rhythms settle. The N2 highlights use the generator's event
+  times. Surface EEG and the memory illustration are independent.
+  See N2, N3, REM and Hippocampus in text/brain.txt.
+- **#decisions** compares a constant five points to a Bernoulli draw
+  worth ten or zero. The expected draw is ten times the probability of
+  winning. A new probability clears old outcomes. The difference from
+  that mathematical mean need not match a person's subjective prediction.
+  See Prefrontal cortex and Basal ganglia in text/brain.txt.
+
+### Exercise and cognition
+
+Open #exercise and compare Rest with Moderate run. The whole brain and
+this activity use the same MET and ACT tables in states.js. With healthy
+flow the model reports 700 × cbf mL/min of blood and 50 × o2 mL/min of
+oxygen. The three simultaneous glows use the motor, sensory and cerebellar
+activity factors. Their pulsing and sizes have no timing or imaging scale.
+The prediction about very hard exercise is qualitative. See Exercise in
+text/brain.txt and The brain in text/exercise.txt.
+
+Repeated training locates the hippocampus and links the older-adult
+walking study in fact-check/sources.json (erickson2011). No growth rate
+or change to the visitor’s own memory is simulated.

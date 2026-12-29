@@ -94,3 +94,23 @@ summary{cursor:pointer;font-weight:600}
   #careLab .careNumber strong{font-size:1rem}
   #careLab .careNotes{grid-template-columns:1fr;gap:.5rem}
 }
+#hormoneLab{--hRose:#ad4546}
+@media(prefers-color-scheme:dark){#hormoneLab{--hRose:#f5988c}}
+#hormoneLab main{margin:1.3rem 0}
+#hormoneLab h3{margin:0;font:600 1.25rem var(--serif)}
+#hormoneLab .hYears,#hormoneLab .hKey,.hTicks{justify-content:space-between}
+#hormoneLab .hYears{padding:1rem 0}
+#hYears{font:600 1.3rem var(--serif)}
+.hTicks{display:flex;font-size:.8rem;color:var(--muted)}
+.hTicks,#hYear,#hChart{width:100%;margin:0}
+#hChart{display:block;margin:.75rem auto;max-height:210px}
+#hormoneLab .hKey{font-size:.875rem;gap:.55rem}
+.hKey span:first-child,.hKey span:first-child strong{color:var(--hRose)}
+.hKey span+span,.hKey span+span strong{color:var(--muted)}
+#hStatus,#hPart{background:var(--bg);border-radius:10px;font-size:.9rem;padding:.85rem}
+#hormoneLab details{padding-top:.8rem;border-top:1px solid var(--line)}
+@media(max-width:930px){
+  #hormoneLab main{grid-template-columns:1fr}
+  #hormoneLab .hYears{padding:0;margin:0}
+  #hormoneLab .fig-tools button{padding:4px 8px}
+}

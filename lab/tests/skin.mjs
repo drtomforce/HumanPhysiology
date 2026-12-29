@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkHormones(browser,base,dir,timed);
   await checkCare(browser,base,dir,timed);
   await checkFace(browser,base,dir,timed);
   const read=file=>readFile(new URL(file,import.meta.url),"utf8");
@@ -302,6 +303,101 @@ async function checkCare(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("care pair",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkHormones(browser,base,dir,timed){
+  const code=await readFile(new URL("../skin/hormones.js",import.meta.url));
+  assert(code.length<=60000);
+  for(const width of [1250,390]){
+    const page=await browser.newPage({viewport:{width,height:width===390?1000:1100},
+      reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    const errors=[];
+    page.on("pageerror",error=>errors.push(error.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/hormones.html");
+    await page.waitForFunction(()=>window.hormoneModel?.meshes[0].sp[0]);
+    assert(await page.locator("#hSpin").isDisabled());
+    assert.equal(await page.textContent("#hPlay"),"Play");
+    const count=await page.evaluate(()=>{
+      if(document.documentElement.scrollWidth>innerWidth) throw Error("overflow");
+      return hormoneModel.meshes.reduce((sum,m)=>sum+(m.faces.length||m.n-1),0);
+    });
+    console.log("menopause",width,count,"faces and segments",code.length,"bytes");
+    assert(count>0 && count<=5000);
+    const shot=async label=>{
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+      await page.screenshot({path:join(dir,"hormones-"+label+"-"+width+".png")});
+    };
+    for(const year of [0,5,10,15]){
+      await page.locator("#hYear").fill(String(year));
+      assert.equal(await page.textContent("#hAdult"),String(100-year));
+      assert.equal(await page.textContent("#hMeno"),String(100-2*year));
+      await page.evaluate(()=>{
+        const {meshes,draw}=hormoneModel;draw();
+        const [roof,floor]=meshes;
+        const [coil,duct]=meshes.filter(m=>m.part==="gland");
+        if(!duct.hp.slice(0,3).every((v,i)=>Math.abs(v-coil.hp.at(i-3))<1e-5)) throw Error("disconnected coil");
+        if(Math.abs(duct.hp.at(-2)-roof.hp[1])>1e-5) throw Error("detached pore");
+        for(const m of meshes.filter(m=>["collagen","vessel"].includes(m.part))){
+          for(let i=0;i<m.hp.length;i+=3){
+            if(Math.abs(m.hp[i])>1.42||Math.abs(m.hp[i+2])>.78||m.hp[i+1]<floor.hp[1]||m.hp[i+1]>roof.hp[7])
+              throw Error("tissue boundary "+m.part);
+          }
+        }
+      });
+      if(year===0||year===15) await shot("year"+year);
+    }
+    const sheet=await page.evaluate(()=>{
+      const {node,meshes,cam,draw}=hormoneModel;
+      const c=document.createElement("canvas");c.width=4*node.width;c.height=2*node.height;
+      const ctx=c.getContext("2d");
+      for(let i=0;i<8;i++){
+        cam.yaw=i*45;cam.pitch=i%2?-28:28;draw();
+        if(!meshes.every(m=>m.sp.every(Number.isFinite))) throw Error("invalid angle");
+        ctx.drawImage(node,(i%4)*node.width,(i>>2)*node.height);
+      }
+      cam.yaw=-22;cam.pitch=16;draw();
+      return c.toDataURL();
+    });
+    await writeFile(join(dir,"hormones-turn-"+width+".png"),Buffer.from(sheet.split(",")[1],"base64"));
+    const snapshot=()=>page.evaluate(()=>{
+      const {node,draw,meshes}=hormoneModel;draw();
+      return {pixels:node.toDataURL(),shape:Array.from(meshes.find(m=>m.part==="collagen").hp)};
+    });
+    let before=await snapshot();
+    for(const id of ["#hFlush","#hDry"]){
+      await page.click(id);
+      const after=await snapshot();
+      assert.deepEqual(after.shape,before.shape);
+      assert(after.pixels!==before.pixels);
+      assert.equal(await page.textContent("#hMeno"),"70");
+      before=after;
+    }
+    await shot("flush");
+    await page.locator("#hSkin").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>hormoneModel.cam.yaw),-14);
+    await page.click("#hReset");
+    assert.equal(await page.textContent("#hMeno"),"80");
+    assert.equal(await page.getAttribute("#hFlush","aria-pressed"),"false");
+    if(timed && width===1250){
+      await page.click("#hFlush");await page.click("#hPlay");
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=hormoneModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("menopause",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

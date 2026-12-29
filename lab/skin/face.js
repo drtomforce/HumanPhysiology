@@ -59,8 +59,29 @@
   get("colour").onclick=()=>example(3,4);
   get("both").onclick=()=>example(0,4);
   get("faceReset").onclick=()=>{tone.value=1;lines.value=1;example(3,0)};
+  // A hidden cause. Only the lamp and the view can be changed until the guess.
+  let cause=null;
+  const answers=document.querySelectorAll("[data-case]"), say=(bold,text)=>{get("caseText").innerHTML="<b>"+bold+"</b> "+text};
+  function investigate(on){
+    get("faceLab").classList.toggle("onCase",on);
+    for(const b of answers) b.hidden=!on;
+    get("caseNew").hidden=on;
+  }
+  get("caseNew").onclick=()=>{
+    cause=Math.random()<.5?0:1;
+    example(cause?3:0,cause?4:0);
+    investigate(true);
+    say("What makes the dark band?","Move the lamp down towards the front and watch what stays.");
+  };
+  for(const b of answers) b.onclick=()=>{
+    const right=+b.dataset.case===cause;
+    investigate(false);
+    get("caseNew").textContent="Another face";
+    say((right?"Yes. ":"Not this time. ")+["It is a hollow.","It is pigment."][cause],
+      ["The band fades as the lamp comes to the front, because it was a shadow.","The band stays whatever the lamp does, because the skin itself is darker."][cause]+" Choose Both below to see them together.");
+  };
   new ResizeObserver(refresh).observe(node);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;refresh()}).observe(node);
   function step(dt,real){if(cam.spin) turn(18*real,0)}
   let last=0;
   function frame(now){

@@ -39,7 +39,8 @@ function circuitViewer(node){
     cam.yaw=yaw;
     cam.pitch=clamp(pitch,-85,85);
     cam.spin=false;
-    $("#spin").setAttribute("aria-pressed","false");
+    // The menu names a view only while it is that view.
+    $("#view").value="";
     dirty=true;
   }
   function turn(x,y){setView(cam.yaw+x,cam.pitch+y)}
@@ -48,13 +49,12 @@ function circuitViewer(node){
     const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
     if(delta){e.preventDefault();turn(...delta)}
   };
-  for(const button of document.querySelectorAll("[data-angle]")){
-    button.onclick=()=>setView(...button.dataset.angle.split(",").map(Number));
-  }
-  $("#home").onclick=()=>setView(...home);
-  $("#spin").onclick=()=>{
-    cam.spin=!cam.spin;
-    $("#spin").setAttribute("aria-pressed",cam.spin);
+  $("#view").onchange=e=>{
+    const choice=e.target.value;
+    if(choice==="spin") cam.spin=true;
+    else if(choice) setView(...(choice==="home"?home:choice.split(",").map(Number)));
+    else cam.spin=false;
+    e.target.value=choice;
   };
   function play(on){
     running=on;
@@ -247,7 +247,8 @@ function circuitViewer(node){
       ctx.fillStyle="white";ctx.fillText(i+1,labelX,labelY);
     }
   }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;dirty=true}).observe(node);
+  // A busy page can report several changes at once. The last one holds.
+  new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;dirty=true}).observe(node);
   // R3D refits the backing buffer during resize. Repaint in that same frame
   // so a paused view never flashes blank as the experiment changes height.
   new ResizeObserver(()=>{

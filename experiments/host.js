@@ -4,14 +4,6 @@
 (() => {
   let ask = null; try { const o = JSON.parse(window.name); if (o && o.experiment === 1 && parent !== window) ask = o; } catch(e){}
   const bar = document.querySelector(".exp-bar"), organ = location.pathname.includes("/brain/") ? "brain" : "skin", tell = m => parent.postMessage(m, "*");
-  /* skin has a page for each experiment. Cognition switches inside its one page, with a script of its own */
-  if (organ === "skin"){
-    const menu = document.getElementById("experimentMenu"), here = menu.selectedIndex;
-    const go = i => location[ask ? "replace" : "assign"](menu.options[(i + menu.length) % menu.length].value + ".html");
-    menu.onchange = () => go(menu.selectedIndex);
-    document.getElementById("prev").onclick = () => go(here - 1); document.getElementById("next").onclick = () => go(here + 1);
-    addEventListener("pageshow", () => { menu.selectedIndex = here; });   /* a browser can restore the reader's choice on Back */
-  }
   if (!ask){ bar.insertAdjacentHTML("beforeend", `<a class="exp-close" href="../../organs/${organ}.html">← ${organ === "skin" ? "Skin" : "Brain"}</a>`); return; }
 
   document.documentElement.classList.add("exp-hosted");
@@ -22,7 +14,20 @@
     const media = window.matchMedia.bind(window);
     window.matchMedia = q => /prefers-reduced-motion/.test(q) ? { matches: true, media: q, addEventListener(){}, removeEventListener(){} } : media(q);
   }
-  const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close the experiments");
+  /* start from what the reader has set on the page: once each time an experiment opens. Its own Reset goes back to the usual start */
+  if (ask.us) document.documentElement.dataset.units = "us";
+  const match = () => {
+    document.querySelector(".exp-set")?.remove();
+    const set = ask.set?.[document.getElementById("experimentMenu").value]; if (!set) return;
+    for (const [at, value] of set){
+      const e = document.querySelector(at); if (!e) continue;
+      if (value === undefined) e.click(); else { e.value = value; for (const type of ["input", "change"]) e.dispatchEvent(new Event(type, { bubbles: true })); }
+    }
+    document.querySelector("h1").insertAdjacentHTML("afterend", `<p class="exp-set">Starts with your settings from the ${organ} page.</p>`);
+  };
+  addEventListener("load", match); addEventListener("hashchange", () => setTimeout(match));
+  addEventListener("click", e => { if (/reset$/i.test(e.target.id)) document.querySelector(".exp-set")?.remove(); });
+  const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close");
   close.innerHTML = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   close.onclick = () => tell({ experiment: "close" }); bar.append(close);
   addEventListener("keydown", e => { if (e.key === "Escape") tell({ experiment: "close" }); });

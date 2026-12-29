@@ -15,7 +15,6 @@
     canvas.width=width;canvas.height=height;
     return {canvas,p:canvas.getContext("2d")};
   }
-  // The cut faces are orthographic, as in the paired skincare lab.
     const scene=R3D.scene(cam,p=>p,1e8);
     const back=texture(648,300),front=texture(648,300),side=texture(324,300),roof=texture(648,324);
     const centre={c:[0,0,0],r:1.69};
@@ -31,7 +30,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   function dot(p,x,y,r,h,colour){
     p.fillStyle=colour;p.beginPath();p.ellipse(x,y,r,h,0,0,Math.PI*2);p.fill();
   }

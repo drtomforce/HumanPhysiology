@@ -21,8 +21,6 @@
     m.hp.set([-X,a,Z,X,a,Z,-X,b,Z,X,b,Z,-X,a,-Z,X,a,-Z,-X,b,-Z,X,b,-Z]);
   }
   slab(floor,base,base-.22);
-  // Depth-sort short runs of each fibre. Keep the end vertices in common
-  // so adjacent strokes stay connected as the tissue changes shape.
   const strokes=[], paths=[];
   function strand(id,colour,highlight,r,n,at){
     const m=scene.mesh("strand",id,n+1,[]);
@@ -193,7 +191,7 @@
     state.flush=state.dry=false;respect();focusPart("collagen");update();
   }
   get("Reset").onclick=reset;
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   new ResizeObserver(()=>{dirty=true}).observe(node);
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}
@@ -208,7 +206,6 @@
     if(!visible||document.hidden) return;
     step(dt,dt);if(dirty) draw();
   }
-  // Put both experiments directly beside the canvas on narrow screens.
   const compact=matchMedia("(max-width: 930px)");
   const years=document.querySelector("#hormoneLab .hYears"),buttons=get("Flush").parentNode;
   const key=document.querySelector("#hormoneLab .hKey");

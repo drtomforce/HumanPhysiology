@@ -5,12 +5,14 @@
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
 <header><a href="index.html">← Skin lab</a><a href="redness.html">Redness</a><a href="elasticity.html">Elasticity ↗</a></header>
 <article id="glowLab">
-<h1>Radiance and texture</h1>
-<p>Can skin look shiny and still feel dry? Compare the same patch under one lamp. Change the water held in the outer layer and the oil on top.</p>
+<h1>Can skin look shiny and still feel dry?</h1>
+<p>Compare the same patch under one lamp. Change the water held in the outer layer and the oil on top.</p>
 <div class="bar">
 <div role="group" aria-label="Examples"><button data-glow="oil">More oil</button><button data-glow="water">More water</button><button data-glow="both">Dry and shiny</button></div>
 <div role="group" aria-label="Linked views"><button data-gview="angle">Oblique</button><button data-gview="top">Above</button><button data-gview="edge">Profile</button><button id="gSpin" aria-pressed="false">Spin</button></div>
 </div>
+<div class="dare"><p id="gAsk" aria-live="polite"><b>Match the patch.</b> Can you tell oil from water by eye? Copy a mystery patch with the two sliders.</p>
+<div class="fig-tools"><button id="gPlay">Start</button><button id="gCheck" hidden>Check my match</button></div></div>
 <div class="pair">
 <section><h3>A · Reference</h3>
 <canvas id="gA" role="img" aria-label="Reference skin surface" aria-describedby="gDescA" tabindex="0" data-export-name="Reference skin"></canvas>

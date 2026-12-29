@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Headless check of the 3D experiments in experiments/, as the skin and brain pages open them (Playwright + Chromium):
      node tests/experiments-check.mjs [skin|brain]
-   Each page has one button. Nothing of an experiment is loaded before it is pressed, only one experiment is loaded at a time, the page behind
+   Each page has one button, and a line under a figure whose topic has an experiment. Nothing of an experiment is loaded before it is pressed, only one experiment is loaded at a time, the page behind
    draws nothing meanwhile, and closing removes the frame and leaves the page as it was. Every experiment in the menu draws, fits a desktop
    and a phone, stays within its size, and leads nowhere into the lab. Both pages open them with the same code.
    Screenshots go to the folder in SHOTS, if set. */
@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 const base = `http://127.0.0.1:${server.address().port}/`, DIR = process.env.SHOTS;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 /* count: experiments in the menu. kb: the most that one page of them may load, with the renderer and the styles */
-const ORGANS = { skin: { count: 12, kb: 65, figure: "#skinFig", first: "care" }, brain: { count: 18, kb: 120, figure: "#synapseFig", first: "hemispheres" } };
+const ORGANS = { skin: { count: 12, kb: 65, figure: "#skinFig", first: "care", links: { heat: "redness", sun: "care" } }, brain: { count: 18, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" } } };
 const only = process.argv[2]; if (only && !ORGANS[only]){ console.error(`Unknown page ${only}`); process.exit(1); }
 const b = await chromium.launch();
 const soon = (on, f, a) => on.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);
@@ -56,6 +56,11 @@ async function organ(id, o, phone){
     const drawn = await soon(f, () => { const c = [...document.querySelectorAll("canvas[data-export-name]")].find(c => c.width > 20); return !!c && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); });
     const fits = await f.evaluate(() => { const close = document.querySelector(".exp-close").getBoundingClientRect(), menu = document.querySelector("#experimentMenu").getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth && close.right <= innerWidth && close.width >= 44 && close.height >= 44 && menu.width >= 90 && menu.height >= 44; });
     ok(here && drawn && fits && pg.frames().length === 2, `${tag}: ${x} draws and fits${here ? "" : " (not opened)"}${drawn ? "" : " (nothing drawn)"}${fits ? "" : " (does not fit)"}`);
+    if (id === "skin"){   /* one menu in place of the view buttons, and it turns the figure */
+      const picture = () => f.evaluate(() => new Promise(done => setTimeout(() => done([...document.querySelectorAll("canvas[data-export-name]")].find(c => c.width > 20).toDataURL()), 250)));
+      const spin = await f.locator("button:visible", { hasText: /^Spin$/ }).count(); await f.locator("canvas[data-export-name]").first().scrollIntoViewIfNeeded();
+      const was = await picture(); await f.locator(".exp-view").selectOption("2"); ok(!spin && await picture() !== was, `${tag}: ${x} has one menu of views`);
+    }
     if (DIR) await f.page().screenshot({ path: join(DIR, `${id}-${x}${phone ? "-phone" : ""}.png`) });
   }
   /* closing */
@@ -70,6 +75,32 @@ async function organ(id, o, phone){
     ok(await soon(pg, s => { const r = document.getElementById(s).getBoundingClientRect(); return !document.querySelector(".exp-dlg") && r.top < innerHeight / 2 && r.bottom > 0; }, section), `${tag}: a link to a section of the page closes the experiments and goes there`);
     await pg.evaluate(() => document.documentElement.classList.add("rm")); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
     ok(await inside().evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), `${tag}: the page's Reduce motion holds in the experiments`);
+  }
+  /* the lines under figures, each to the experiment on its topic. The page may fold a figure away: then its line shows with it */
+  if (!phone){ await pg.reload(); await pg.waitForTimeout(300); }
+  ok(await pg.locator(".exp-link").count() === Object.keys(o.links).length, `${tag}: a line for each topic that has an experiment, and no more`);
+  for (const [s, x] of Object.entries(o.links)){
+    const link = pg.locator(`#${s} .exp-link`); if (!await link.isVisible()) await pg.locator(`#${s} .gx-more-btn`).first().click();
+    const tall = (await link.boundingBox()).height; await link.click(); await pg.waitForSelector(".exp-dlg iframe.on"); const f = inside();
+    const right = await f.evaluate(() => document.querySelector("#experimentMenu").value) === x && (x !== "care" || await soon(f, () => document.querySelector('[data-care="sun"]').getAttribute("aria-pressed") === "true"));
+    await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg"));
+    ok(right && tall >= (phone ? 44 : 24) && await link.evaluate(e => e === document.activeElement), `${tag}: the line in ${s} opens ${x} and gets the focus back`);
+  }
+  /* what the reader has changed on the page is where the experiment starts. Nothing changed: its usual start, and no note */
+  if (!phone){
+    const open = async (sel, more) => { const link = pg.locator(`${sel} .exp-link`); if (!await link.isVisible()) await pg.locator(`${sel} .gx-more-btn`).first().click(); await link.click(); await pg.waitForSelector(".exp-dlg iframe.on"); return inside(); };
+    const shut = async f => { await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg")); };
+    let f = await open(id === "skin" ? "#sun" : "#sleep"); ok(!await f.locator(".exp-set").count(), `${tag}: with nothing changed, the usual start`); await shut(f);
+    if (id === "skin"){
+      await pg.evaluate(() => [...document.querySelectorAll("#spfChoice button")].find(b => /50/.test(b.textContent)).click());
+      f = await open("#sun"); ok(await soon(f, () => document.querySelector("#careSPF").value === "50" && /SPF 50/.test(document.body.innerText) && !!document.querySelector(".exp-set")), `${tag}: SPF 50 on the page is SPF 50 in the experiment`); await shut(f);
+    } else {
+      await pg.evaluate(() => { Units.set("us"); OrganPage.set({ hour: 3 }); document.querySelector("#nightBtn").click(); });
+      f = await open("#sleep"); await f.selectOption("#experimentMenu", "fatigue");
+      ok(await soon(f, () => document.querySelector("#stayUp")?.getAttribute("aria-pressed") === "true" && document.querySelector("#nightHour").value === "27" && !!document.querySelector(".exp-set")), `${tag}: up all night on the page is up all night in the experiment`);
+      await f.click("#reset"); ok(await f.locator("#bedtime").getAttribute("aria-pressed") === "true", `${tag}: Reset goes back to the usual start`);
+      await f.selectOption("#experimentMenu", "nutrition"); ok(await soon(f, () => /86 mg\/dL/.test(document.querySelector("#bloodSugar")?.textContent) && !document.querySelector(".exp-set")), `${tag}: the page's units hold in the experiments`); await shut(f);
+    }
   }
   ok(!errs.length, `${tag}: no errors ${errs.slice(0, 2).join(" | ")}`); await pg.close();
 }

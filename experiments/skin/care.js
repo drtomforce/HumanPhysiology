@@ -22,8 +22,6 @@
     ctx.fillStyle="#12658b";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
     ctx.fillStyle="#75e8fa";ctx.beginPath();ctx.arc(x-r*.2,y-r*.25,r*.58,0,7);ctx.fill();
   }
-  // Procedural maps are painted once per experimental state. Under
-  // orthographic projection a single affine transform maps each cut face.
   function tissue(ctx,type,top){
     const w=ctx.canvas.width,h=ctx.canvas.height;
     const damaged=type==="eczema", lipids=type==="emollient";
@@ -78,7 +76,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
     function set(next){
       type=next;
       const key=type+(type==="filter"?coverage.value:"");
@@ -160,7 +158,7 @@
     for(const b of document.querySelectorAll("[data-care]")) b.setAttribute("aria-pressed",b.dataset.care===mode);
     by("Cover").hidden=by("Filter").hidden=!sun;
     by("Time").hidden=binding;by("Barrier").hidden=sun||binding;
-    by("Pause").hidden=binding;
+    by("Pause").hidden=binding;by("Dare").hidden=!sun;
     for(const [input,suffix] of [[minutes," min"],[coverage,"%"]]){
       input.nextElementSibling.textContent=input.value+suffix;
       input.setAttribute("aria-valuetext",input.value+suffix);
@@ -203,6 +201,17 @@
   function focusPart(id){mode=id;update()}
   for(const b of document.querySelectorAll("[data-care]")) b.onclick=()=>focusPart(b.dataset.care);
   for(const el of [minutes,coverage,spf,condition]) el.oninput=update;
+  let guess;
+  for(const b of document.querySelectorAll("[data-dare]")) b.onclick=()=>{
+    const first=!guess;
+    guess=guess||b.dataset.dare;
+    spf.value=b.dataset.dare;coverage.value=spf.value==="50"?80:100;
+    update();
+    const leak=(factor,part)=>(100*(1-part+part/factor)).toFixed(1)+"%";
+    by("Ask").innerHTML="<b>"+(guess==="50"?"Yes, the missed fifth.":"Surprisingly, SPF 50 with a gap.")+"</b> It lets through "+leak(50,.8)+" on average, and SPF 15 everywhere lets through "+leak(15,1)+". Here the gap matters more than the number on the bottle. "+(first?"Press the other one to compare.":"");
+    for(const other of document.querySelectorAll("[data-dare]")) other.setAttribute("aria-pressed",other===b);
+    if(first&&cam.pitch<60) view(-22,55);
+  };
   function play(){by("Pause").textContent=running?"Pause":"Play"}
   by("Pause").onclick=()=>{running=!running;play()};
   function respect(){by("Spin").disabled=motion.matches;if(motion.matches){stop();running=false}play()}
@@ -212,6 +221,8 @@
   by("Front").onclick=()=>{stop();view(0,0)};
   by("Above").onclick=()=>{stop();view(0,80)};
   by("Reset").onclick=()=>{
+    guess=null;by("Ask").innerHTML="<b>Guess first.</b> Which lets more burning UV through, on average?";
+    for(const b of document.querySelectorAll("[data-dare]")) b.removeAttribute("aria-pressed");
     minutes.value=60;coverage.value=100;spf.value=30;condition.value="emollient";
     running=!motion.matches;play();by("Angle").click();update();
   };

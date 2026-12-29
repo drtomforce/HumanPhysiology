@@ -60,7 +60,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 ## 3D figures and rides
 
 - **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes and gut pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
-- **3D experiments**: one button on the skin page opens 12 experiments (sunscreen, acne, pigmentation, ageing and more), and one on the brain page opens 18 about cognition (attention, memory, habits, sleep and more). They load only when opened ([how they work](experiments/README.md)).
+- **Hands-on** (3D experiments): one button on the skin page opens 12 experiments (sunscreen, acne, pigmentation, ageing and more), and one on the brain page opens 18 about cognition (attention, memory, habits, sleep and more). Links under the figures open the one on that topic. They load only when opened ([how they work](experiments/README.md)).
 - **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
 
 | Page | Rides |

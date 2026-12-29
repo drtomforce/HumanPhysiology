@@ -18,7 +18,6 @@
   function sample(node,settings){
     const canvas={ctx:node.getContext("2d"),w:0,h:0};
     let visible=false,last="";
-    // Apply changes in the same anatomical coordinates as the eye and cheek.
     function shape(p,k,x,y,z,angle,front,relief,soft){
       const a=abs(x),loss=1-settings.fat/4,recession=1-settings.bone/4,drop=1-settings.tissue/4;
       const mid=bell(a-.29,.24)*bell(y+.25,.205);
@@ -75,7 +74,7 @@
       canvas.ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
     R3D.turnable(node,{turn,start:stop});
     node.onkeydown=e=>{
       if(!/^Arrow/.test(e.key)) return;

@@ -1,5 +1,3 @@
-// The same world axes and camera as the whole brain. Positive z is left.
-// These are landmarks for teaching, not fibre reconstructions.
 function circuitViewer(node){
   const brain=createBrain(node), {cam}=brain, ctx=node.getContext("2d");
   const sites={
@@ -39,7 +37,7 @@ function circuitViewer(node){
     cam.yaw=yaw;
     cam.pitch=clamp(pitch,-85,85);
     cam.spin=false;
-    $("#spin").setAttribute("aria-pressed","false");
+    $("#view").value="";
     dirty=true;
   }
   function turn(x,y){setView(cam.yaw+x,cam.pitch+y)}
@@ -48,13 +46,12 @@ function circuitViewer(node){
     const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
     if(delta){e.preventDefault();turn(...delta)}
   };
-  for(const button of document.querySelectorAll("[data-angle]")){
-    button.onclick=()=>setView(...button.dataset.angle.split(",").map(Number));
-  }
-  $("#home").onclick=()=>setView(...home);
-  $("#spin").onclick=()=>{
-    cam.spin=!cam.spin;
-    $("#spin").setAttribute("aria-pressed",cam.spin);
+  $("#view").onchange=e=>{
+    const choice=e.target.value;
+    if(choice==="spin") cam.spin=true;
+    else if(choice) setView(...(choice==="home"?home:choice.split(",").map(Number)));
+    else cam.spin=false;
+    e.target.value=choice;
   };
   function play(on){
     running=on;
@@ -67,8 +64,6 @@ function circuitViewer(node){
     home=view;
     setView(...view);
   }
-  // Keep the deep structures on a cached transparent layer so rotating the
-  // cortex and looking through it use exactly the same projection.
   const inside=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   let previousYaw,previousPitch;
@@ -94,7 +89,6 @@ function circuitViewer(node){
     }
     micro=keys.includes("terminal");
     if(micro){
-      // A glutamatergic bouton and the receiving dendritic spine, enlarged.
       region("axon",[48,86,48],"#d49175",[0,164,0]);
       region("bouton",[143,73,112],"#eba47d",[0,104,0]);
       region("neck",[43,90,42],"#538f9b",[0,-168,0]);
@@ -185,8 +179,6 @@ function circuitViewer(node){
   }
   function showMovement(state){
     show(["motor","sensory","cerebellum"]);
-    // These sites act together. Pulse their own activity instead of drawing
-    // a fictitious serial tract between them.
     paths=[];
     activity=ACT[state];
   }
@@ -231,7 +223,6 @@ function circuitViewer(node){
         disk(x,y,radius*.57,"#ffbe35");
         ctx.globalAlpha=1;
       }
-      // Separate labels from the anatomy even when two sites project together.
       let offset=i===0?36:-36;
       if(route.length===3) offset=i===1?-40:35;
       if(micro) offset=i===0?-48:56;
@@ -247,9 +238,7 @@ function circuitViewer(node){
       ctx.fillStyle="white";ctx.fillText(i+1,labelX,labelY);
     }
   }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;dirty=true}).observe(node);
-  // R3D refits the backing buffer during resize. Repaint in that same frame
-  // so a paused view never flashes blank as the experiment changes height.
+  new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;dirty=true}).observe(node);
   new ResizeObserver(()=>{
     if(visible){draw();dirty=false}
     else dirty=true;

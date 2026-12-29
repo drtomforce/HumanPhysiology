@@ -100,6 +100,8 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | Claim | Source | Quote |
 |---|---|---|
 | No one is globally left-brained or right-brained | [Nielsen 2013](https://doi.org/10.1371/journal.pone.0071275) | our data are not consistent with a whole-brain phenotype of greater "left-brained" or greater "right-brained" network strength |
+| Computers add delay to a measured reaction time | [Woods 2015](https://doi.org/10.3389/fnhum.2015.00131) | in part due to timing delays introduced by the computer hardware and software used for SRT measurement |
+| Conflicting colour words engage the cingulate and prefrontal cortex | [Huang 2020](https://doi.org/10.1016/j.neulet.2019.134683) | 7 significant clusters, including the right cingulate cortex, left dorsolateral prefrontal cortex |
 | Reappraisal lowers amygdala activity | [Buhle 2014](https://doi.org/10.1093/cercor/bht154) | attenuate activity in the amygdala |
 | Dopamine neurons signal prediction errors | [Schultz 1997](https://doi.org/10.1126/science.275.5306.1593) | signals changes or errors in the predictions of future salient and rewarding events |
 | Prefrontal cortex supports working memory | [D'Esposito 2015](https://doi.org/10.1146/annurev-psych-010814-015031) | exerts control over behavior by biasing the salience of mnemonic representations |
@@ -117,6 +119,9 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | The default mode network is active in self-generated thought | [Andrews-Hanna 2014](https://doi.org/10.1111/nyas.12360) | playing a key role in internally directed or self-generated thought |
 | The default mode network is active in rumination | [Zhou 2020](https://doi.org/10.1016/j.neuroimage.2019.116287) | Results confirm the suspected association between rumination and DMN activation |
 | Noticing a lapse of attention engages the salience network | [Hasenkamp 2012](https://doi.org/10.1016/j.neuroimage.2011.07.008) | in salience network regions during awareness of mind wandering |
+| Identical faces are read differently by situation | [Aviezer 2008](https://doi.org/10.1111/j.1467-9280.2008.02148.x) | identical facial configurations convey strikingly different emotions |
+| Repetitive thought can help or hurt, and planning helps | [Watkins 2008](https://doi.org/10.1037/0033-2909.134.2.163) | adaptive preparation and anticipatory planning |
+| Rumination makes problems harder to solve | [Nolen-Hoeksema 2008](https://doi.org/10.1111/j.1745-6924.2008.00088.x) | impairs problem solving |
 | A face alone does not reveal an emotion | [Barrett 2019](https://doi.org/10.1177/1529100619832930) | similar configurations of facial movements variably express instances of more than one emotion category |
 | The brain's glucose use stays steady when blood glucose rises | [Hasselbalch 2001](https://doi.org/10.1210/jcem.86.5.7490) | hyperglycemia did not change global CBF or CMR(glc) |
 | Brain blood flow falls back in very hard exercise | [Ogoh 2009](https://doi.org/10.1152/japplphysiol.00573.2009) | CBF decreases toward baseline values because of lower Pa(CO(2)) via hyperventilation-induced cerebral vasoconstriction |
@@ -144,7 +149,7 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 These match standard textbook accounts as recalled, and nothing read contradicts them, but no passage stating them was opened:
 
 - **Skin**: the lipid sheets between surface cells; filaggrin as the source of natural moisturising factor; that SPF does not specify UVA protection; bacteria breaking down sebum; melanin's part in a blackhead's colour; similar melanocyte numbers across skin tones; tanning over days; skin recoil having a fast and a slow part; frontalis causing horizontal forehead lines; heat as a rosacea trigger; that a shiny surface says nothing about its water content; oestradiol maintaining skin thickness and hydration; about 1% collagen loss a year in adults; that acidic vitamin C can sting; limited evidence for hyaluronic acid on deep wrinkles.
-- **Cognition**: the ventral tegmental area as the source of reward dopamine; magnesium blocking the NMDA receptor at rest; the back of the corpus callosum linking the visual areas; vocabulary holding up as processing speed slows (the source read says only that abilities peak at different ages); parietal cortex in working memory; the amygdala acting through the hypothalamus; visual cortex activity in dreams.
+- **Cognition**: the route from visual to motor cortex to the hand in a simple reaction; reading being so practised that it competes with naming ink; the ventral tegmental area as the source of reward dopamine; magnesium blocking the NMDA receptor at rest; the back of the corpus callosum linking the visual areas; vocabulary holding up as processing speed slows (the source read says only that abilities peak at different ages); parietal cortex in working memory; the amygdala acting through the hypothalamus; visual cortex activity in dreams.
 
 The ingredients experiment links to the FDA page on alpha hydroxy acids, which could not be opened from the checking environment. Its advice to protect skin for a week afterwards is supported by Kaidbey 2003 above.
 

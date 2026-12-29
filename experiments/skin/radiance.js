@@ -7,7 +7,6 @@
   const fine=new Float32Array(W*H),pores=new Float32Array(W*H);
   let seed=617,dirty=true;
   function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-  // The same relief field is used on both sides, including follicle positions.
   for(let j=0,k=0;j<H;j++) for(let i=0;i<W;i++,k++){
     const u=i/W,v=j/H;
     const a=sin(38*u+18*v+1.3*sin(16*v+9*u)+.34*sin(36*v));
@@ -53,7 +52,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
     function build(){
       water=settings.water;
       const relief=.68-.135*water;
@@ -70,8 +69,6 @@
         normals[k*3]=x*scale;normals[k*3+1]=scale;normals[k*3+2]=z*scale;
       }
     }
-    // Diffuse plus a view-dependent Blinn–Phong highlight. Both patches
-    // see the same directional lamp in model coordinates.
     function shade(){
       const yaw=cam.yaw*rad,pitch=cam.pitch*rad,angle=state.angle*rad;
       const lx=-sin(.24)*cos(angle),ly=sin(angle),lz=-cos(.24)*cos(angle);
@@ -147,11 +144,12 @@
   motion.addEventListener("change",respect);respect();
   by("Spin").onclick=()=>{cam.spin=!cam.spin;by("Spin").setAttribute("aria-pressed",cam.spin)};
   for(const b of document.querySelectorAll("[data-gview]")) b.onclick=()=>focusPart(b.dataset.gview);
+  let tries=null;
   const levels=["Very low","Low","Medium","High","Very high"];
   function describe(s){return levels[s.water]+" water · "+levels[s.oil].toLowerCase()+" oil"}
   function update(){
     const {a,b,angle}=state;
-    by("DescA").textContent=describe(a);by("DescB").textContent=describe(b);
+    by("DescA").textContent=tries===null?describe(a):"A mystery";by("DescB").textContent=describe(b);
     by("Angle").textContent=angle+"°";
     by("Light").value=angle;by("Light").setAttribute("aria-valuetext",angle+" degrees");
     for(const key of ["Water","Oil"]){
@@ -162,10 +160,34 @@
     if(oil&&water) note="Both water and oil differ. Fine ridges can still catch a sharp reflection when oil sits on a dry surface.";
     else if(oil) note="Water and texture match. The oilier patch can show a stronger highlight. Turn both patches to see that reflection shift.";
     else if(water) note="Oil is the same on both sides. The drier patch has more pronounced fine ridges. Choose Profile to see their outline.";
+    if(tries!==null) note="Oil changes the bright highlight. Water changes the fine ridges, which show best in low light.";
     by("Note").textContent=note+(angle<30?" Grazing light brings out differences between slopes.":"");
     dirty=true;
   }
+  function say(bold,text){by("Ask").innerHTML="<b>"+bold+"</b> "+text}
+  function matching(on){
+    tries=on?0:null;
+    by("Check").hidden=!on;by("Copy").disabled=on;
+    by("Play").textContent=on?"New patch":"Another patch";
+  }
+  by("Play").onclick=()=>{
+    const {a,b}=state, pick=()=>Math.floor(Math.random()*5);
+    do{a.water=pick();a.oil=pick()}while(a.water===2||a.oil===2);
+    b.water=b.oil=2;state.angle=52;
+    matching(true);focusPart("angle");update();
+    say("Make B look like A.","Set the water and oil below, and move the lamp to see more. Then check.");
+  };
+  by("Check").onclick=()=>{
+    const {a,b}=state;
+    tries++;
+    const hint=(x,y,more,less)=>x===y?"":x>y?more:less;
+    const hints=[hint(a.water,b.water,"A holds more water","A holds less water"),hint(a.oil,b.oil,"A has more oil","A has less oil")].filter(Boolean);
+    if(hints.length){say("Not yet.",hints.join(", and ")+"."+(hints.length===1?" The other slider is right.":""));return}
+    say("Matched in "+tries+(tries===1?" try.":" tries."),"It was "+describe(a).toLowerCase().replace(" · "," and ")+". By eye alone, shine tells you about oil and says little about water.");
+    matching(false);update();
+  };
   function example(key){
+    if(tries!==null){matching(false);say("Match the patch.","Copy a mystery patch with the two sliders.")}
     state.a.water=key==="water"?0:2;state.a.oil=key==="water"?2:0;
     state.b.water=key==="water"?4:key==="both"?0:2;state.b.oil=key==="water"?2:4;
     state.angle=key==="water"?22:52;

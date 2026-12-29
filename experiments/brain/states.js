@@ -1,4 +1,3 @@
-// Whole-brain metabolic factors and illustrative activity from organs/brain.html.
 const MET = {
   rest: { cbf: 1, o2: 1, glu: 1, hz: "10", band: "alpha, eyes closed" }, meal: { cbf: 1, o2: 1, glu: 1, hz: "10", band: "alpha and beta" },
   exercise: { cbf: 1.15, o2: 1.08, glu: .95, hz: "20", band: "beta" }, wake: { cbf: .97, o2: .97, glu: .97, hz: "10", band: "alpha" },

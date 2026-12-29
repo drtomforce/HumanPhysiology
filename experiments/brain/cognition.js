@@ -154,9 +154,9 @@ function memory(){
 
 const experiments=new Map([
   ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
-  ["motivation",[motivation,"Motivation and delay","Start now or leave it until later?",[-26,25],"#decisions","Explore decisions"]],
-  ["rumination",[rumination,"The default mode network","When does reflection become repetitive?",[-10,28],"#emotion","Explore appraisal"]],
-  ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the attention task"]],
+  ["motivation",[motivation,"Motivation and delay","Would you wait for more?",[-26,25],"#decisions","Explore decisions"]],
+  ["rumination",[rumination,"The default mode network","Round in circles, or getting somewhere?",[-10,28],"#emotion","Explore appraisal"]],
+  ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the reaction game"]],
   ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[-20,18],"#emotion","Compare interpretations"]],
   ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
   ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
@@ -164,9 +164,9 @@ const experiments=new Map([
   ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[-12,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
   ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
-  ["attention",[attention,"Attention and conflict","Can you ignore distractions?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
+  ["attention",[attention,"Attention and conflict","How fast can you react?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
-  ["plasticity",[plasticity,"Inside a synapse","Can the same input have a bigger effect?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
+  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
   ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],
@@ -198,14 +198,28 @@ function loadExperiment(){
   $("#more").textContent=label+" →";
   const micro=key==="plasticity";
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
-  $("[data-angle]").parentElement.setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
+  $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
   viewer.reset(view);
   start();
 }
 window.addEventListener("hashchange",loadExperiment);
 $("#reset").onclick=loadExperiment;
 loadExperiment();
+const column=matchMedia("(max-width:950px) and (min-height:600px)");
+let large=false;
+function place(){
+  const node=$("canvas"), small=column.matches&&!large;
+  document.body.classList.toggle("pinned",small);
+  $("#see").textContent=large?"Smaller":"Larger";
+  node.dataset.more=0;
+  node.__fit();
+  if(small){node.dataset.more=168-node.clientHeight;node.__fit()}
+}
 $("#see").onclick=()=>{
-  $("canvas").focus({preventScroll:true});
-  $("canvas").scrollIntoView({block:"center"});
+  large=!large;
+  place();
+  if(large) $("canvas").scrollIntoView({block:"center"});
 };
+column.onchange=place;
+window.addEventListener("resize",place);
+place();

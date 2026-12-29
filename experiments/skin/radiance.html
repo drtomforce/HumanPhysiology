@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radiance and texture</title>
+<title>Radiance and texture · Hands-on</title>
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../host.css"><link rel="stylesheet" href="skin.css">
 <header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment">
 <optgroup label="Care"><option value="care">Moisturiser and sunscreen</option><option value="ingredients">Skincare ingredients</option></optgroup>
@@ -9,12 +9,15 @@
 <optgroup label="Ageing"><option value="compare">Age and sun exposure</option><option value="elasticity">Elasticity and firmness</option><option value="expression">Expression lines</option><option value="face">Eye and cheek</option><option value="support">Facial support</option><option value="hormones">Menopause</option></optgroup>
 </select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position">6 / 12</span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>
 <article id="glowLab">
-<h1>Radiance and texture</h1>
-<p>Can skin look shiny and still feel dry? Compare the same patch under one lamp. Change the water held in the outer layer and the oil on top.</p>
+<p class="kicker">Radiance and texture</p>
+<h1>Can skin look shiny and still feel dry?</h1>
+<p>Compare the same patch under one lamp. Change the water held in the outer layer and the oil on top.</p>
 <div class="bar">
 <div role="group" aria-label="Examples"><button data-glow="oil">More oil</button><button data-glow="water">More water</button><button data-glow="both">Dry and shiny</button></div>
 <div role="group" aria-label="Linked views"><button data-gview="angle">Oblique</button><button data-gview="top">Above</button><button data-gview="edge">Profile</button><button id="gSpin" aria-pressed="false">Spin</button></div>
 </div>
+<div class="dare"><p id="gAsk" aria-live="polite"><b>Match the patch.</b> Can you tell oil from water by eye? Copy a mystery patch with the two sliders.</p>
+<div class="fig-tools"><button id="gPlay">Start</button><button id="gCheck" hidden>Check my match</button></div></div>
 <div class="pair">
 <section><h3>A · Reference</h3>
 <canvas id="gA" role="img" aria-label="Reference skin surface" aria-describedby="gDescA" tabindex="0" data-export-name="Reference skin"></canvas>
@@ -36,4 +39,5 @@
 <details><summary>Sources and model limits</summary>
 <p>See <a href="../../organs/skin.html#anatomy">skin anatomy</a>, <a href="acne.html">sebum flow</a> and the <a href="care.html">moisturiser experiments</a>.</p>
 <p>The two patches share one pore pattern. Water changes fine relief and oil changes the strength of the reflected highlight. The lamp angle is measured above a flat surface. The cut edges show simplified layers under fixed lighting. This illustration omits subsurface light scattering and individual variation. The sliders use relative settings. Radiance is a visual impression without a clinical score here.</p></details>
-</article><script src="../shared/r3d.js"></script><script src="radiance.js"></script></html>
+</article><script src="../shared/r3d.js"></script><script src="radiance.js"></script>
+<script src="../host.skin.js"></script></html>

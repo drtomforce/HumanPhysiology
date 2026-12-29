@@ -145,6 +145,24 @@
      "ms": "Tap or hover over a part of the nerve ending or the end plate."
     }
    },
+   "joints": {
+    "nav": "Levers",
+    "kicker": "Movement",
+    "title": "Muscles at work: arm, chest and thigh",
+    "intro": {
+     "ms": "Muscles move your bones by pulling on them across a joint. The biceps pulls close to the elbow, but a weight in your hand is far from it. So the muscle has to pull much harder than the weight does. Bend the arm and watch the pull change, then switch to the big muscles of the chest and the thigh.",
+     "hs": "How well a muscle turns a bone depends on its lever arm: the distance from the joint to its line of pull. For the biceps that is only a few centimetres. With the forearm level, a weight in the hand acts about 32 cm from the elbow, so the biceps must pull about seven times as hard as the weight. The colour of the muscle shows how many of its motor units are working.",
+     "college": "At each angle the moment of the load (force × lever arm) is balanced by the pull of the muscle × the tendon’s moment arm. That arm changes through the range, and for the biceps its peak is larger with the palm up (Murray et al. 1995), so the force needed changes with the angle although the weight does not. The force then goes to the motor-unit pool of the section above, with the size, strength and junctions you have set on this page.",
+     "phd": "The model is quasi-static and lets one muscle do all the work: brachialis, brachioradialis and the deltoid, limb weight and inertia are left out. The load arms (32 and 28 cm, and 38 and 40 cm at the knee), the pulls that need the whole untrained pool (600 N for the biceps, 900 N for the pectoralis, 3,000 N for the quadriceps), the drive for lifting and lowering (1.15 and 0.75 of holding) and the split between the two parts of the pectoralis (68 : 32, reversed at shoulder height) are illustrative. The direction of the split follows moment arms in cadavers, where the clavicular fibres are among the best flexors and the sternal and lower costal fibres among the best adductors (Ackland et al. 2008), and surface EMG, with the sternocostal head more active on a flat bench and the clavicular head at 45° (Albarello et al. 2022). At the knee the kneecap is treated as a frictionless pulley, with the same pull above and below it. In cadavers the ratio of patellar to quadriceps tendon force falls from about 1.3 at 30° to 0.7 at 90° (Huberti et al. 1984). The patellar tendon’s moment arm peaks at 4–6 cm near 45° (Krevolin et al. 2004); the model’s keeps growing to 5.6 cm with the knee straight, so it understates the pull needed there."
+    },
+    "note": {
+     "ms": "Training and days in bed, further down the page, change this muscle too.",
+     "college": "Strength training, bed rest and junction changes set elsewhere on this page apply here as well."
+    },
+    "hint": {
+     "ms": "Tap a bone, a tendon or a part of the muscle, or turn the model to see it from another side."
+    }
+   },
    "energy": {
     "nav": "Fuel & fatigue",
     "kicker": "Energy",
@@ -865,6 +883,455 @@
     "hs": "The end plate is folded into junctional folds, with receptors on the crests and sodium channels in the troughs, so the end-plate potential reliably starts an action potential.",
     "college": "Junctional folds amplify the end-plate potential by concentrating Nav1.4 channels in the troughs. In myasthenia the folds are simplified and lose receptors, lowering the safety factor (shown here as fewer folds and receptors).",
     "phd": "End-plate structure differs between species: human end plates are small and highly folded, which may raise the safety factor despite low quantal content (Jones et al. 2017)."
+   },
+   "quadRectus": {
+    "name": "Rectus femoris",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadDeep",
+     "quadTendon",
+     "pelvis"
+    ],
+    "ms": "The front part of the big thigh muscle. It starts on the hip bone, so it crosses two joints: the hip and the knee.",
+    "hs": "Rectus femoris is the only one of the four heads that starts above the hip. It can help to bend the hip as well as straighten the knee. Hide it to see the head underneath.",
+    "college": "It arises from the anterior inferior iliac spine and just above the acetabulum. As it crosses the hip, its length depends on both joints; the model gives all four heads the same share of units."
+   },
+   "quadDeep": {
+    "name": "Vastus intermedius",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadRectus",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The deepest part of the thigh muscle. It lies right on the thigh bone, under the front part.",
+    "hs": "It starts on the front of the femur and lies under rectus femoris. Like the other two vastus muscles it crosses only the knee.",
+    "phd": "Dissections find a further muscle belly between vastus lateralis and intermedius, the tensor of the vastus intermedius, in all 26 limbs studied (Grob et al. 2016). It isn’t drawn."
+   },
+   "quadMedial": {
+    "name": "Vastus medialis",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadLateral",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The inner part of the thigh muscle. It makes the bulge just above the inner side of the knee.",
+    "hs": "It starts along the inner back edge of the femur and wraps round to the kneecap. It pulls the kneecap up and inwards while its partner on the outside pulls it outwards."
+   },
+   "quadLateral": {
+    "name": "Vastus lateralis",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadMedial",
+     "quadTendon",
+     "femur"
+    ],
+    "ms": "The outer part of the thigh muscle, and a large one.",
+    "hs": "It starts high on the outer side of the femur and runs down to the kneecap. Muscle biopsies are often taken from it."
+   },
+   "quadTendon": {
+    "name": "Quadriceps tendon",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "patellarTendon",
+     "quadRectus",
+     "tendon"
+    ],
+    "ms": "All four parts of the muscle join in this tendon, which holds on to the top of the kneecap.",
+    "hs": "The four heads join above the knee. The tendon attaches to the upper edge of the kneecap, and its front fibres carry on over the bone."
+   },
+   "patellarTendon": {
+    "name": "Patellar tendon",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "tibia",
+     "quadTendon"
+    ],
+    "ms": "This strong band ties the kneecap to the shin bone. When the thigh muscle pulls, it straightens the knee. Doctors tap it to test the knee jerk.",
+    "hs": "It runs from the lower tip of the kneecap to a bump on the front of the tibia. Its distance from the middle of the joint is the lever arm of the whole quadriceps.",
+    "college": "In cadaver knees its moment arm peaks at 4–6 cm, near 45° of flexion (Krevolin et al. 2004). The model’s is of that size (about 4–5.6 cm), but it is largest with the knee straight."
+   },
+   "patella": {
+    "name": "Kneecap",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "quadTendon",
+     "patellarTendon",
+     "femur"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "A small bone inside the tendon. It holds the tendon away from the joint, so the muscle can turn the knee with less pull. Switch it off to see what changes.",
+    "hs": "The patella is a sesamoid bone: it lies in a tendon and glides in a groove on the femur. By keeping the tendon further forwards it gives the quadriceps a longer lever.",
+    "college": "Two facets separated by a ridge form the joint surface behind it. “Kneecap leverage” only moves the tendon closer to the joint and hides the bone; it doesn’t simulate an operation.",
+    "phd": "It isn’t a simple pulley: the ratio of patellar to quadriceps tendon force changes with flexion, as the contact area moves along the bone (Huberti et al. 1984)."
+   },
+   "femur": {
+    "name": "Thigh bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patella",
+     "tibia",
+     "pelvis"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The longest bone in your body, from the hip to the knee.",
+    "hs": "The femur’s round head sits in the hip socket, and its two knuckles (condyles) roll and slide on the shin bone. Three of the four heads of the quadriceps start on it."
+   },
+   "tibia": {
+    "name": "Shin bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "fibula",
+     "patellarTendon",
+     "femur"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The big bone of the lower leg. The kneecap’s band pulls on it just below the knee.",
+    "hs": "The tibia carries your weight from the knee to the ankle. The patellar tendon attaches to the bump you can feel at the top of the shin."
+   },
+   "fibula": {
+    "name": "Fibula",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "tibia"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The thin bone on the outer side of the shin. Its lower end is the bump on the outside of your ankle.",
+    "hs": "The fibula carries little of the body’s weight. It gives muscles a place to attach and forms the outer side of the ankle joint."
+   },
+   "pelvis": {
+    "name": "Hip bone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "femur",
+     "quadRectus"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The bone that holds the hip socket. The front part of the thigh muscle starts on it.",
+    "hs": "The hip bone stays upright in this model while the femur swings below it. Rectus femoris starts on its front edge."
+   },
+   "legLoad": {
+    "name": "Load on the knee",
+    "kind": "Load",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "patellarTendon",
+     "tibia"
+    ],
+    "ms": "Sitting on a chair, the weight hangs from your ankle. Standing up, it is the part of your weight that this leg lifts.",
+    "hs": "What the knee feels is the load times its sideways distance from the joint. With an ankle weight that is longest when the leg is straight out; when you squat or sit, it is longest when the knee is bent.",
+    "college": "The ankle weight acts 38 cm from the knee and the body’s load 40 cm up the thigh, above a shin that stays upright. A real squat moves the shin and shares the work with the hip and ankle."
+   },
+   "bicepsLong": {
+    "name": "Biceps, long head",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "bicepsShort",
+     "bicepsTendon",
+     "scapula"
+    ],
+    "ms": "One of the two parts of the biceps. Its long, thin tendon runs over the top of the upper arm bone to the shoulder blade.",
+    "hs": "The long head starts on the shoulder blade just above the shoulder socket. Its tendon passes over the head of the humerus, then the belly joins the short head. Together they bend the elbow and turn the palm up.",
+    "college": "It arises from the supraglenoid tubercle, runs through the joint and leaves in the intertubercular groove. As it crosses both shoulder and elbow, its length depends on the position of both joints; the model keeps the shoulder still."
+   },
+   "bicepsShort": {
+    "name": "Biceps, short head",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "bicepsLong",
+     "bicepsTendon",
+     "scapula"
+    ],
+    "ms": "The other part of the biceps. It starts on a small hook of bone at the front of the shoulder blade.",
+    "hs": "The short head starts on the coracoid process, a hook at the front of the shoulder blade. It lies on the inner side of the long head, and both pull on the same tendon at the elbow.",
+    "college": "It arises from the coracoid process beside coracobrachialis. At the elbow its fibres tend to reach the lower part of the radial tuberosity and those of the long head the upper part (Athwal et al. 2007)."
+   },
+   "bicepsTendon": {
+    "name": "Biceps tendon at the elbow",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "radius",
+     "bicepsLong",
+     "bicepsShort",
+     "tendon"
+    ],
+    "ms": "This cord ties the biceps to the radius. It pulls close to the elbow, so a small shortening of the muscle moves the hand a long way.",
+    "hs": "The tendon attaches to a bump on the radius, a few centimetres from the elbow. That short lever costs force but gains speed and range: the hand moves much further than the muscle shortens. The same tendon also turns the radius, which brings the palm up.",
+    "college": "It inserts on the radial tuberosity. With the palm down the tuberosity turns backwards and the tendon wraps round the radius, so the moment arm for bending is smaller at its peak, and that peak comes at a more bent elbow (Murray et al. 1995)."
+   },
+   "radius": {
+    "name": "Radius",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "ulna",
+     "bicepsTendon",
+     "hand"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The forearm bone on the thumb side. It swings across the other bone when you turn your palm down.",
+    "hs": "The radius carries the hand. When the palm turns down, its lower end swings round the ulna, so the two bones cross. The biceps pulls on it, which is why it can turn the palm up as well as bend the elbow."
+   },
+   "ulna": {
+    "name": "Ulna",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "radius",
+     "humerus"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The forearm bone on the little-finger side. Its hook makes the point of your elbow.",
+    "hs": "The ulna’s hooked end grips the humerus and makes the elbow a hinge. It hardly moves when the palm turns; the radius swings round it."
+   },
+   "humerus": {
+    "name": "Humerus",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "scapula",
+     "pecTendon",
+     "ulna"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The upper arm bone, from the shoulder to the elbow.",
+    "hs": "Its round head sits in the shallow socket of the shoulder blade, and its lower end makes the hinge of the elbow. The tendon of the big chest muscle attaches along its upper part."
+   },
+   "scapula": {
+    "name": "Shoulder blade",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "clavicle",
+     "humerus",
+     "bicepsLong"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The flat bone at the back of your shoulder. Both parts of the biceps start on it.",
+    "hs": "The scapula holds the socket of the shoulder joint. It is joined to the trunk mainly by muscles, so it can slide over the ribs. In this model it stays still."
+   },
+   "clavicle": {
+    "name": "Collarbone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "scapula",
+     "sternum",
+     "pecUpper"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The bone between your breastbone and your shoulder. The upper part of the big chest muscle starts on it.",
+    "hs": "The clavicle is a strut that keeps the shoulder out to the side. The upper fibres of pectoralis major start on its inner half."
+   },
+   "hand": {
+    "name": "Hand",
+    "kind": "Body part",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "radius",
+     "weight"
+    ],
+    "ms": "Watch the thumb: it changes sides when you turn the palm down.",
+    "hs": "The hand follows the radius. Far from the elbow, it moves fast and far when the biceps shortens a little."
+   },
+   "weight": {
+    "name": "Weight",
+    "kind": "Load",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "bicepsTendon",
+     "hand"
+    ],
+    "ms": "The weight pulls straight down. It is hardest to hold when your forearm is level, because it is then furthest out from the elbow.",
+    "hs": "What the elbow feels is the weight times its sideways distance from the joint. With the arm hanging straight that distance is almost nothing; with the forearm level it is longest.",
+    "college": "Weight × horizontal distance from the hinge: 3 kg at 32 cm is about 9.4 N·m, which the biceps balances at a moment arm of about 4.5 cm with roughly 210 N."
+   },
+   "pecUpper": {
+    "name": "Pectoralis major, upper part",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "pecLower",
+     "clavicle",
+     "pecTendon"
+    ],
+    "ms": "The upper part of the big chest muscle. It starts on the collarbone and helps to swing the arm up in front of you.",
+    "hs": "The clavicular part starts on the inner half of the collarbone. It pulls the arm forwards and up, and across the chest.",
+    "college": "In cadavers the clavicular fibres are among the most effective flexors of the shoulder (Ackland et al. 2008). An inclined bench press works them more than the sternocostal part (Albarello et al. 2022)."
+   },
+   "pecLower": {
+    "name": "Pectoralis major, lower part",
+    "kind": "Muscle",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "pecUpper",
+     "sternum",
+     "ribs",
+     "pecTendon"
+    ],
+    "ms": "The larger, lower part of the chest muscle. It starts on the breastbone and ribs and pulls the arm in towards the body.",
+    "hs": "The sternocostal part starts on the breastbone and the cartilages of the ribs. It pulls the arm in towards the body and across the chest.",
+    "college": "Its sternal and lower costal fibres are among the most effective adductors of the shoulder (Ackland et al. 2008). It is the more active part in a flat bench press (Albarello et al. 2022)."
+   },
+   "pecTendon": {
+    "name": "Pectoralis tendon",
+    "kind": "Connective tissue",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "pecUpper",
+     "pecLower",
+     "humerus",
+     "tendon"
+    ],
+    "ms": "The whole fan narrows to this flat tendon, which holds on to the upper arm bone.",
+    "hs": "Both parts of the muscle end in one broad, flat tendon along the front of the humerus, below the shoulder. Its distance from the joint gives the muscle its lever.",
+    "college": "It inserts on the lateral lip of the intertubercular groove. The model’s moment arm is the shortest distance from the centre of the shoulder to one line of pull; in the body each group of fibres has its own."
+   },
+   "sternum": {
+    "name": "Breastbone",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "ribs",
+     "clavicle",
+     "pecLower"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The flat bone in the middle of your chest. Much of the chest muscle starts on it.",
+    "hs": "The sternum joins the collarbones and most of the ribs at the front. The lower part of pectoralis major starts along it."
+   },
+   "ribs": {
+    "name": "Ribs",
+    "kind": "Bone",
+    "systems": [
+     "musculoskeletal",
+     "respiratory"
+    ],
+    "related": [
+     "sternum",
+     "pecLower"
+    ],
+    "link": {
+     "href": "bones.html",
+     "label": "The bones page"
+    },
+    "ms": "The bones that make a cage round your lungs and heart. The chest muscle lies on top of them.",
+    "hs": "The chest muscle passes in front of the ribs, and some of its fibres start on their cartilages. The model shows one side and leaves out the cartilage and the spine."
+   },
+   "resistance": {
+    "name": "Resistance",
+    "kind": "Load",
+    "systems": [
+     "musculoskeletal"
+    ],
+    "related": [
+     "humerus",
+     "pecTendon"
+    ],
+    "ms": "This band marks where the load pushes on the arm, near the elbow.",
+    "hs": "The load acts across the arm near the elbow, about 28 cm from the shoulder, much further out than the tendon. So the muscle has to pull several times harder than the load."
    }
   },
   "cycle": [
@@ -1448,6 +1915,18 @@
     "muStr": {
      "ms": "Strength training makes each unit stronger and lets the brain drive them harder.",
      "college": "Early strength gains are mostly neural (more complete recruitment, higher rates); hypertrophy follows over weeks. Maximum {str}%."
+    },
+    "joBed": {
+     "ms": "After {bed} days in bed the muscle is smaller and weaker, so the same weight needs more of its motor units.",
+     "college": "Bed rest: maximum pull {str}% of normal, so the same moment takes a larger share of the pool."
+    },
+    "joStr": {
+     "ms": "Training has made the muscle bigger and stronger, so the same weight needs fewer of its motor units.",
+     "college": "Resistance training: maximum pull {str}% of normal, so the same moment takes a smaller share of the pool."
+    },
+    "joNmj": {
+     "ms": "Many nerve signals don’t get through, so more motor units have to join in for the same weight, and a heavy one can’t be held.",
+     "college": "Failing junctions leave {fresh}% of the pool’s force at best, so the same moment needs more units or can’t be met."
     },
     "enNmj": {
      "ms": "Myasthenia makes muscles tire because the nerve signal fails, not because they run out of fuel.",

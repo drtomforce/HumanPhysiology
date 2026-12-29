@@ -30,7 +30,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   function dot(p,x,y,r,h,colour){
     p.fillStyle=colour;p.beginPath();p.ellipse(x,y,r,h,0,0,Math.PI*2);p.fill();
   }

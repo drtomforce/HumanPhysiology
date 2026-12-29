@@ -7200,7 +7200,7 @@ function experimentButton(host, page, file, label, question){
     const dlg = document.createElement("dialog"), frame = document.createElement("iframe"), was = O.state().paused; let section = null;
     dlg.className = "exp-dlg"; dlg.setAttribute("aria-label", label); frame.title = label;
     dlg.innerHTML = `<button type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
-    frame.name = JSON.stringify({ experiment: 1, page, still: document.documentElement.classList.contains("rm") });
+    frame.name = JSON.stringify({ experiment: 1, page, still: document.documentElement.classList.contains("rm"), us: Units.system === "us", set: experimentSettings() });
     frame.src = `../experiments/${file}`; dlg.append(frame); document.body.append(dlg);
     const hear = e => {
       if (e.source !== frame.contentWindow || !e.data) return; const says = e.data.experiment;
@@ -7217,6 +7217,16 @@ function experimentButton(host, page, file, label, question){
   };
 }
 /* ----- end of EXPERIMENTS JS ----- */
+/* what the reader has changed here, for the experiments that have the same setting: a control and its value, or a button to press */
+function experimentSettings(){
+  const b = brainNow(), h = O.state().hour, late = h < 6.5 ? h + 24 : h, set = {};
+  if (proc.night) set.fatigue = [["#stayUp"]];
+  if (O.state().phase === "sleep" && late >= 18) (set.fatigue = set.fatigue || []).push(["#nightHour", Math.round(late * 2) / 2]);
+  if (b.asleep && ["n2", "n3", "rem"].includes(b.key)) set.sleep = [["#" + b.key]];
+  if (b.key === "exercise") set.exercise = [["#running"]];
+  if (b.key === "meal" && h >= 12 && h <= 15) set.nutrition = [["#mealTime", Math.round((h - 12) * 2)]];
+  return set;
+}
 experimentButton("#expOpen", "brain", "brain/cognition.html", "Hands-on: memory, habits and reactions");
 experimentButton("#signals .panel.fig", "brain", "brain/cognition.html#plasticity", "Hands-on", "How does a synapse grow stronger?");
 experimentButton("#sleep .panel.fig", "brain", "brain/cognition.html#sleep", "Hands-on", "What changes while you sleep?");

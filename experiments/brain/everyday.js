@@ -155,7 +155,8 @@ function social(){
 }
 
 function nutrition(){
-  const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3];
+  const us=document.documentElement.dataset.units==="us", k=us?18.016:1;
+  const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3].map(v=>v*k);
   task.innerHTML=`
     <p>Lunch is at 12:15 in the modelled day. Compare blood glucose with the brain’s estimated glucose use before and after the meal.</p>
     <label for="mealTime">Time · <strong id="mealClock"></strong></label>
@@ -170,9 +171,9 @@ function nutrition(){
   function update(){
     const i=Number($("#mealTime").value), meal=i===1||i===2;
     $("#mealClock").textContent=(12+Math.floor(i/2))+(i%2?":30":":00");
-    $("#bloodSugar").textContent=glucose[i].toFixed(1)+" mmol/L";
+    $("#bloodSugar").textContent=us?Math.round(glucose[i])+" mg/dL":glucose[i].toFixed(1)+" mmol/L";
     $("#brainUse").textContent=Math.round(78*MET[meal?"meal":"rest"].glu)+" mg/min";
-    series($("#task svg"),glucose,i,4,8);
+    series($("#task svg"),glucose,i,us?70:4,us?150:8);
     viewer.network(meal?["stem","hypothalamus"]:["hypothalamus","pfc"]);
     result.textContent=meal?"The brainstem and hypothalamus receive signals about a meal. Blood glucose rises, while the brain model keeps its glucose use steady.":"Blood concentration and the rate at which the brain uses glucose are different quantities. Compare noon with 13:00.";
   }

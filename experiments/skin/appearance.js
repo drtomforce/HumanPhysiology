@@ -143,7 +143,7 @@
         }
       }
     }
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible && dirty) draw()}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;if(visible && dirty) draw()}).observe(node);
     new ResizeObserver(draw).observe(node);
     R3D.turnable(node,{turn,start:stop});
     node.onkeydown=e=>{

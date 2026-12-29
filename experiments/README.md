@@ -9,6 +9,7 @@ Readers see these as **Hands-on**. The skin and cognition experiments, opened fr
 ## Files
 
 - `skin/`, `brain/`, `shared/` and `whole.js` are written by `node tools/promote-experiments.mjs` from the lab. Lines that hold only a comment are left out. Don't edit them: change the lab and run it again. `--check` lists what the lab has changed since. The menu of the skin experiments is in that script.
+- **The reader's settings come along.** `experimentSettings()` on each page lists what the reader has changed that an experiment also has: staying up all night, the hour and sleep stage, a run or a meal; SPF, minutes in the sun and skin type. `host.js` sets those controls when the experiment opens and says so in a line below the title. Reset goes back to the usual start. US units come along too.
 - `host.js` and `host.css` are written by hand: the bar with the menu and Close, the headings in the style of the site, and the messages between an experiment and its page. A link to a section of the page behind closes the frame and goes there. Links to other pages of the site leave the frame, and other websites open in a new tab.
 - The pages open them with `EXPERIMENTS JS`, the same code in both. Change it in both.
 

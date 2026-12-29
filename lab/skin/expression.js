@@ -176,7 +176,7 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
   }
   node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   function stop(){cam.spin=false;by("Spin").setAttribute("aria-pressed",false)}
   function view(y,p){stop();cam.yaw=y;cam.pitch=max(-85,min(85,p));dirty=true}
   function turn(dx,dy){view(cam.yaw+dx,cam.pitch+dy)}

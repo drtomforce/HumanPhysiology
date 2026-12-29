@@ -169,7 +169,7 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
   }
   node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   function spin(on){cam.spin=on;by("Spin").setAttribute("aria-pressed",on)}
   function respect(){spin(false);by("Spin").disabled=motion.matches}
   motion.addEventListener("change",respect);respect();

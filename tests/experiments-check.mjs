@@ -81,6 +81,22 @@ async function organ(id, o, phone){
     await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg"));
     ok(right && tall >= (phone ? 44 : 24) && await link.evaluate(e => e === document.activeElement), `${tag}: the line in ${s} opens ${x} and gets the focus back`);
   }
+  /* what the reader has changed on the page is where the experiment starts. Nothing changed: its usual start, and no note */
+  if (!phone){
+    const open = async (sel, more) => { const link = pg.locator(`${sel} .exp-link`); if (!await link.isVisible()) await pg.locator(`${sel} .gx-more-btn`).first().click(); await link.click(); await pg.waitForSelector(".exp-dlg iframe.on"); return inside(); };
+    const shut = async f => { await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg")); };
+    let f = await open(id === "skin" ? "#sun" : "#sleep"); ok(!await f.locator(".exp-set").count(), `${tag}: with nothing changed, the usual start`); await shut(f);
+    if (id === "skin"){
+      await pg.evaluate(() => [...document.querySelectorAll("#spfChoice button")].find(b => /50/.test(b.textContent)).click());
+      f = await open("#sun"); ok(await soon(f, () => document.querySelector("#careSPF").value === "50" && /SPF 50/.test(document.body.innerText) && !!document.querySelector(".exp-set")), `${tag}: SPF 50 on the page is SPF 50 in the experiment`); await shut(f);
+    } else {
+      await pg.evaluate(() => { Units.set("us"); OrganPage.set({ hour: 3 }); document.querySelector("#nightBtn").click(); });
+      f = await open("#sleep"); await f.selectOption("#experimentMenu", "fatigue");
+      ok(await soon(f, () => document.querySelector("#stayUp")?.getAttribute("aria-pressed") === "true" && document.querySelector("#nightHour").value === "27" && !!document.querySelector(".exp-set")), `${tag}: up all night on the page is up all night in the experiment`);
+      await f.click("#reset"); ok(await f.locator("#bedtime").getAttribute("aria-pressed") === "true", `${tag}: Reset goes back to the usual start`);
+      await f.selectOption("#experimentMenu", "nutrition"); ok(await soon(f, () => /86 mg\/dL/.test(document.querySelector("#bloodSugar")?.textContent) && !document.querySelector(".exp-set")), `${tag}: the page's units hold in the experiments`); await shut(f);
+    }
+  }
   ok(!errs.length, `${tag}: no errors ${errs.slice(0, 2).join(" | ")}`); await pg.close();
 }
 async function until(f){ for (let i = 0; i < 150 && !f(); i++) await new Promise(r => setTimeout(r, 100)); }

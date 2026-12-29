@@ -225,7 +225,7 @@
     view(-19,19);respect();state.phase=.15;state.kind="open";state.oil=1;part="gland";get("Oil").value=1;update();
   }
   get("Reset").onclick=reset;
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   new ResizeObserver(()=>{dirty=true}).observe(node);
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}

@@ -60,7 +60,7 @@
   get("both").onclick=()=>example(0,4);
   get("faceReset").onclick=()=>{tone.value=1;lines.value=1;example(3,0)};
   new ResizeObserver(refresh).observe(node);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;refresh()}).observe(node);
   function step(dt,real){if(cam.spin) turn(18*real,0)}
   let last=0;
   function frame(now){

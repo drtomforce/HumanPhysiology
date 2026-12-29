@@ -44,7 +44,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
     }
     node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
     function shape(amount){
       for(let i=0;i<=N;i++){
         const x=3.2*i/N-1.6-pull[i]*amount,y=ridge[i]*amount;

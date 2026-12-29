@@ -193,7 +193,7 @@
     state.flush=state.dry=false;respect();focusPart("collagen");update();
   }
   get("Reset").onclick=reset;
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(node);
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
   new ResizeObserver(()=>{dirty=true}).observe(node);
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}

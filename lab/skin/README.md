@@ -73,3 +73,15 @@ burning dose, not a recommended exposure time. The labelled SPF assumes
 the standard test application on every covered area. The diagram shows
 where light meets the film. Ray count does not measure transmission.
 Neither ingredient-specific efficacy nor time to improvement was verified.
+
+## Menopause
+
+Open hormones.html and compare years 0 and 15 with and without a hot flush.
+The time slider uses a teaching index starting at 100. The linear slopes
+of −2 and −1 points per year illustrate separate estimates in text/skin.txt
+(lens.reproductive.college, ledger source lephart2022) and text/lifespan.txt.
+Do not add them or attribute the difference to hormones. Only the first
+series drives the 3D tissue. The model compresses the dermis and narrows
+bundles for visual clarity. Their dimensions do not encode measured sizes.
+The flush widens vessels and activates sweat independently of texture and
+collagen. focusPart accepts collagen, vessel, gland and surface.

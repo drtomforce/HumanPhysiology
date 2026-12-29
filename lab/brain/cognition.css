@@ -40,7 +40,6 @@ button.primary:hover:not([aria-pressed=true]){background:#104941}
 #word[data-ink="Green"]{color:#00602e}
 #answers button{flex:1;min-height:44px}
 #scores{font-variant-numeric:tabular-nums}
-#scores p{border-bottom:1px solid var(--line);padding-bottom:.5rem}
 #task [hidden]{display:none}
 #task blockquote{margin:1rem 0;padding:.75rem;border-left:3px solid var(--sel);background:var(--bg)}
 #task input[type=checkbox]{width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:var(--accent)}
@@ -84,3 +83,21 @@ nav{align-items:center;gap:.7rem}
 #task .face{display:block;width:128px;margin:auto}
 #task .practice{font:600 1.2rem var(--serif);padding:1rem;background:var(--bg);border-radius:10px}
 .ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+/* The reaction game */
+@media(max-width:950px){.game main section:last-child{order:-1}}
+#pad{display:block;width:100%;min-height:11rem;border-radius:18px;font:600 1.9rem var(--serif);background:var(--surface-2);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#pad[data-state=wait]{background:#973c34;color:white}
+#pad[data-state=go]{background:#1b7a4d;color:white;font-size:2.8rem}
+#pad:disabled{opacity:1}
+#begin{margin-bottom:.6rem}
+#answers button{touch-action:manipulation}
+.marks{display:flex;gap:.35rem;margin:.75rem 0}
+.marks span{flex:1;max-width:2.4rem;height:.5rem;border-radius:1rem;background:var(--surface-2)}
+.marks .hit{background:#1b7a4d}
+.marks .missed{background:#b8483e}
+.lane{display:grid;grid-template-columns:1fr auto;gap:.2rem .75rem;margin:.8rem 0}
+.lane i{grid-column:1/-1;height:.8rem;border-radius:1rem;background:#16776b;animation:lane .6s ease-out}
+.lane small{grid-column:1/-1}
+.lane:last-child i{background:#b8483e}
+@keyframes lane{from{width:0}}
+@media(prefers-reduced-motion:reduce){.lane i{animation:none}}

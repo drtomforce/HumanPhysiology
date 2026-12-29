@@ -156,7 +156,7 @@ const experiments=new Map([
   ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
   ["motivation",[motivation,"Motivation and delay","Start now or leave it until later?",[-26,25],"#decisions","Explore decisions"]],
   ["rumination",[rumination,"The default mode network","When does reflection become repetitive?",[-10,28],"#emotion","Explore appraisal"]],
-  ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the attention task"]],
+  ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the reaction game"]],
   ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[-20,18],"#emotion","Compare interpretations"]],
   ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
   ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
@@ -164,7 +164,7 @@ const experiments=new Map([
   ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[-12,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
   ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
-  ["attention",[attention,"Attention and conflict","Can you ignore distractions?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
+  ["attention",[attention,"Attention and conflict","How fast can you react?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
   ["plasticity",[plasticity,"Inside a synapse","Can the same input have a bigger effect?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
@@ -199,6 +199,9 @@ function loadExperiment(){
   const micro=key==="plasticity";
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
   $("[data-angle]").parentElement.setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
+  // A game comes before its brain where the two are stacked.
+  document.body.classList.toggle("game",key==="attention");
+  $("#see").textContent="View circuit "+(key==="attention"?"↓":"↑");
   viewer.reset(view);
   start();
 }

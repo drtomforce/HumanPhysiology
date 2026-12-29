@@ -62,21 +62,51 @@ export async function checkCognition(browser,base,dir){
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
     await visit("attention");
+    // The game stands above the brain on a phone.
+    const above=await page.evaluate(()=>document.querySelector("#task").getBoundingClientRect().top<document.querySelector("canvas").getBoundingClientRect().top);
+    assert.equal(above,width===390);
+    await click("#pad");
+    await click("#pad");
+    assert.match(await text("#pad"),/Too soon/);
+    assert.equal(await page.locator("#goes .hit").count(),0);
+    for(let i=0;i<5;i++){
+      await page.waitForTimeout(400);
+      await click("#pad");
+      await page.waitForSelector("#pad[data-state=go]");
+      await page.waitForTimeout(120);
+      if(i%2) await page.keyboard.press("Space");
+      else await click("#pad");
+      assert.equal(await page.locator("#goes .hit").count(),i+1);
+    }
+    assert.match(await text("#pad"),/^\d{3,4} ms$/);
+    await snapshot("reaction");
+    await click("#trap");
+    // Wait for the cue between trials: a press before it does not count.
+    async function cue(){
+      await page.waitForFunction(()=>document.querySelector("#word").dataset.ink);
+    }
     await click("#begin");
     for(let i=0;i<12;i++){
+      await cue();
       const ink=await page.getAttribute("#word","data-ink");
       await click('[data-answer="'+ink+'"]');
     }
+    await click('[data-guess="1"]');
+    assert.match(await text("#scores"),/Just react/);
     assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
     await snapshot("attention");
     await click("#reset");
+    assert.match(await text("#pad"),/Start/);
+    await click("#skip");
     assert.equal(await text("#scores"),"");
     await click("#arrows");
     await click("#begin");
     for(let i=0;i<12;i++){
+      await cue();
       const arrow=(await text("#word"))[2];
       await click('[data-answer="'+({"←":"Left","↑":"Up","→":"Right"})[arrow]+'"]');
     }
+    await click('[data-guess="0"]');
     assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
     await visit("stress");
     await click("#pressure");

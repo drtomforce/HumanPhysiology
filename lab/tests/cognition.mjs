@@ -8,9 +8,13 @@ export async function checkCognition(browser,base,dir){
     page.on("pageerror",error=>errors.push(error.message));
     page.setDefaultTimeout(4000);
     const click=selector=>page.click(selector);
+    // On a phone the activity stands above the brain, with something to do in the first screen.
     async function visit(id){
       await page.selectOption("#experimentMenu",id);
       await page.waitForSelector('#related a[aria-current][href="#'+id+'"]',{state:"attached"});
+      const [act,brain,task]=await page.evaluate(()=>["#task","canvas","#task button,#task input,#task select"].map(s=>document.querySelector(s).getBoundingClientRect().top+scrollY));
+      assert.equal(act<brain,width===390,id);
+      if(width===390) assert(task<700,id+": first control at "+task);
     }
     const text=selector=>page.textContent(selector);
     async function snapshot(id){
@@ -26,6 +30,18 @@ export async function checkCognition(browser,base,dir){
     }
     await page.goto(base+"/brain/cognition.html#hemispheres");
     assert.equal(await text("#play"),"Play signals");
+    // One menu holds the views. It names a view until the brain is turned.
+    const view=()=>page.locator("#view").inputValue();
+    const picture=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(document.querySelector("canvas").toDataURL())))));
+    await page.locator("canvas").scrollIntoViewIfNeeded();
+    const start=await picture();
+    await page.selectOption("#view","0,0");
+    assert.equal(await view(),"0,0");
+    assert.notEqual(await picture(),start);
+    await page.press("canvas","ArrowLeft");
+    assert.equal(await view(),"");
+    await page.selectOption("#view","home");
+    assert.equal(await picture(),start);
     await click("#guessRight");
     assert.match(await text("#result"),/^Correct/);
     assert.match(await text("#route"),/^1Right.*2Corpus.*3Left/);
@@ -62,9 +78,6 @@ export async function checkCognition(browser,base,dir){
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
     await visit("attention");
-    // The game stands above the brain on a phone.
-    const above=await page.evaluate(()=>document.querySelector("#task").getBoundingClientRect().top<document.querySelector("canvas").getBoundingClientRect().top);
-    assert.equal(above,width===390);
     await click("#pad");
     await click("#pad");
     assert.match(await text("#pad"),/Too soon/);

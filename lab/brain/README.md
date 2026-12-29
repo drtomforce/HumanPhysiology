@@ -47,7 +47,8 @@ at desktop and phone widths, with reduced motion and a dark phone theme.
   responses, timed from the presentation frame to the press, not the
   release. The brain stands still while a response is timed. The best
   time is kept only while the page is open. Where the page has one
-  column, the game stands above the brain. This includes device and input latency. Try a
+  column, every activity stands above the brain, and one menu holds the
+  views of the brain. This includes device and input latency. Try a
   deliberately wrong choice and check the denominator stays at six.
   The depicted regions are a teaching overview. See Cingulate gyrus and
   Prefrontal cortex in text/brain.txt. Task references include Stroop

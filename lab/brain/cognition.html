@@ -38,17 +38,14 @@
 <h1 id="question"></h1>
 <main>
 <section>
-<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition"></canvas>
-<div id="route"></div>
-<div class="fig-tools" role="group" aria-label="View of the brain">
-<button data-angle="90,0">Front</button><button data-angle="0,0">Left</button><button data-angle="180,0">Right</button><button data-angle="-90,0">Back</button><button data-angle="-90,85">Above</button><button data-angle="-90,-85">Below</button><button id="spin">Spin</button>
-</div>
-<div><button id="play"></button><button id="home">Reset view</button><small>Drag or use arrow keys to rotate.</small></div>
-</section>
-<section>
 <div id="task"></div>
 <p id="result" aria-live="polite"></p>
-<div><button id="see">View circuit ↑</button><button id="reset">Reset</button><a id="more"></a></div>
+<div><button id="see"></button><button id="reset">Reset</button><a id="more"></a></div>
+</section>
+<section>
+<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition"></canvas>
+<div id="route"></div>
+<div><select id="view"><option value="">View</option><option value="home">Starting view</option><option value="90,0">Front</option><option value="0,0">Left</option><option value="180,0">Right</option><option value="-90,0">Back</option><option value="-90,85">Above</option><option value="-90,-85">Below</option><option value="spin">Turn slowly</option></select><button id="play"></button><small>Drag or use arrow keys to rotate.</small></div>
 </section>
 </main>
 <p class="note">The numbered markers identify selected structures. Moving dots trace a simplified explanation. Positions, connections and timing are illustrative. These exercises cannot measure brain activity or diagnose cognitive ability.</p>

@@ -34,6 +34,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tiles button:disabled{opacity:1}
 button.primary:hover:not([aria-pressed=true]){background:#104941}
 #see{display:none}
+/* The activity comes first. Side by side, the figure stands on the left as on the site. */
+@media(min-width:951px){main section:last-child{order:-1}}
 @media(max-width:950px){#see{display:inline-block}}
 #word{display:grid;place-items:center;min-height:6rem;margin:.75rem 0;background:#fffaf2;border-radius:12px;font:700 2rem var(--sans)}
 #word[data-ink="Red"]{color:#b11f30}
@@ -85,7 +87,6 @@ nav{align-items:center;gap:.7rem}
 #task .practice{font:600 1.2rem var(--serif);padding:1rem;background:var(--bg);border-radius:10px}
 .ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 /* The reaction game */
-@media(max-width:950px){.game main section:last-child{order:-1}}
 #pad{display:block;width:100%;min-height:11rem;border-radius:18px;font:600 1.9rem var(--serif);background:var(--surface-2);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #pad[data-state=wait]{background:#973c34;color:white}
 #pad[data-state=go]{background:#1b7a4d;color:white;font-size:2.8rem}
@@ -102,4 +103,4 @@ nav{align-items:center;gap:.7rem}
 .lane:last-child i{background:#b8483e}
 @keyframes lane{from{width:0}}
 @media(prefers-reduced-motion:reduce){.lane i{animation:none}}
-#task>p:first-child{margin-top:0}
+#task,#task>p:first-child{margin-top:0}

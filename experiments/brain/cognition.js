@@ -198,9 +198,8 @@ function loadExperiment(){
   $("#more").textContent=label+" →";
   const micro=key==="plasticity";
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
-  $("[data-angle]").parentElement.setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
-  document.body.classList.toggle("game",key==="attention");
-  $("#see").textContent="View circuit "+(key==="attention"?"↓":"↑");
+  $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
+  $("#see").textContent="See the "+(micro?"synapse":"brain")+" ↓";
   viewer.reset(view);
   start();
 }

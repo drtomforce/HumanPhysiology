@@ -367,14 +367,14 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1,453 | 2026-12-29 | #168 |
+| 2 ✅ | Heart | 1,500 | 2026-12-29 | #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
 | 6 ✅ | Stomach & gut | 1,533 | 2026-12-27 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
-| 8b ✅ | Muscles | 1,113 | 2026-12-29 | #63 |
+| 8b ✅ | Muscles | 1,115 | 2026-12-29 | #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | |
 | 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-27 | #48, #178, #184 |
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | |

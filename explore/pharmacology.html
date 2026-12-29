@@ -3861,7 +3861,7 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
-  a11y();
+  describeAll(); a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 
@@ -3875,7 +3875,9 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+     the figure draws, and a canvas figure is an image with its aria-label as its name.
+   Any other figure needs a description from the page: O.describe(figure, () => "…"), below
+   (tests/a11y-check.mjs fails without one). */
 function rove(){
   const groups = new Map();
   for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
@@ -3937,6 +3939,30 @@ function describeFigures(){
     f.setAttribute("aria-describedby", ro.id);
   }
 }
+/* O.describe(figure, () => "…"): what an animated figure shows now, in a sentence or two, for a figure with no readouts
+   beside it. figure: an id, a node, or a list where one picture has a 2D and a 3D version. The function reads the
+   model, in SI with the analyte named beside its unit (UNITS JS converts it), and says what is drawn, not why.
+   The text is hidden and not a live region: a screen reader reads it on reaching the figure, and isn't interrupted
+   when it changes. */
+const DESCRIBED = [];
+function describe(figure, says){ DESCRIBED.push({ figure, says, figs: [], last: "" }); }
+/* at start(), when the 3D versions of the figures are there too */
+function describeAll(){
+  const box = document.createElement("div"); box.id = "figNow"; box.hidden = true;
+  for (const d of DESCRIBED){
+    d.figs = [].concat(d.figure).map(f => typeof f === "string" ? document.getElementById(f) : f).filter(Boolean); if (!d.figs.length) continue;
+    /* a <div> each, so that no description is read as the label of the next one's units */
+    const div = document.createElement("div"), p = document.createElement("p");
+    d.text = document.createTextNode(""); p.id = d.figs[0].id + "-now"; p.append(d.text); div.append(p); box.append(div);
+    d.figs.forEach(f => f.setAttribute("aria-describedby", [p.id, f.getAttribute("aria-describedby")].filter(Boolean).join(" ")));
+    sayFigure(d);
+  }
+  if (box.firstChild) document.body.append(box);
+}
+/* last is the text as written: UNITS JS may have changed the node's own */
+function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
+setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
+document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
 function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
@@ -3952,7 +3978,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths, figureView
+  hold, step, exportData, exportLengths, figureView, describe
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -5414,6 +5440,11 @@ function renderRO(){
   $$('[data-ro="above"]').forEach(n => { const l = n.previousElementSibling; if (l) l.textContent = ABOVE_LABEL(); });
   if (d.target) O.setStat("win", f0(s.effAvg), sub(rs.effAvg)); else O.setStat("win", f0(s.win), sub(rs.win)); O.setStat("ss", s.ssDays == null ? "not yet" : f1(s.ssDays), rs.ssDays == null ? "" : sub(rs.ssDays, 1));
 }
+/* what the figures without readouts show now, for a screen reader (O.describe) */
+function describeNow(){
+  O.describe("peopleChart", () => { const d = D(); return `${d.name} ${doseText()} ${tauText()}. ` + Sim.people.map(p => `${p.name}: average level ${fc(p.s.cavg)} ${d.unit}, highest ${fc(p.s.cmax)}, half-life ${f1(p.s.tHalf)} h.`).join(" "); });
+}
+describeNow();
 function renderMsg(){
   const d = D(), s = Sim.s, o = Sim.o, bits = [], U = d.uk, lvl = x => `${fc(x)} ${d.unit}`;
   bits.push(`<div class="alert"><b>${esc(d.name)} ${doseText()} ${tauText()} for ${daysText(P.days)}</b>${esc(d.kind)}. ${P.route === "iv" ? "Straight into the blood, so the whole dose arrives." : `${f0(o.F)}% of each tablet reaches the blood${o.fp > 15 ? `, ${f0(o.fp)}% is destroyed by the liver on its first pass` : ""}${o.lost > 5 ? `, ${f0(o.lost)}% is never absorbed` : ""}.`} The level swings between ${lvl(s.cmin)} and ${lvl(s.cmax)}, averaging ${lvl(s.cavg)}.</div>`);

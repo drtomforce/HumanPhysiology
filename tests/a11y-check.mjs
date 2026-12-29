@@ -8,6 +8,8 @@
      - no image (role="img") holds things to focus, which an image hides from screen readers;
      - every canvas figure is an image with a name;
      - a figure's parts are one tab stop, and the arrow keys move between them;
+     - every figure is described by its readouts or by a sentence on what it shows now (O.describe), and that
+       sentence has no hole in it (NaN, undefined…), follows a change, and reads US units when they are on;
    and, on one organ page, that the Guide panel's Reduce motion choice holds the page still after a reload.
    It serves the repository on a local port itself. Needs the playwright package. */
 import { createServer } from "node:http";
@@ -35,7 +37,8 @@ const want = process.argv.slice(2);
 const pages = ["index.html", ...organs, ...explore].filter(p => !want.length || want.some(w => p.includes(w)));
 
 let failed = 0;
-const fail = (tag, msg) => { failed++; console.log(`  ✗ ${tag}: ${msg}`); };
+const report = (tag, msg) => { failed++; console.log(`  ✗ ${tag}: ${msg}`); };
+const fail = report;
 const browser = await chromium.launch();
 async function open(path, view = "full"){
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -47,7 +50,9 @@ async function open(path, view = "full"){
   return { ctx, page, errors };
 }
 
-for (const path of pages){
+/* three pages at a time */
+const three = async (list, f) => { const left = [...list]; await Promise.all([0, 1, 2].map(async () => { while (left.length) await f(left.shift()); })); };
+await three(pages, async path => {
   const { ctx, page, errors } = await open(path);
   const r = await page.evaluate(() => {
     const shown = e => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden";
@@ -65,11 +70,13 @@ for (const path of pages){
       unnamed: all.filter(e => e.matches("button, a[href], input:not([type=hidden]), select, textarea") && !nameOf(e)).map(e => e.outerHTML.slice(0, 80)),
       imgWithFocus: [...document.querySelectorAll("[role=img]")].filter(f => [...f.querySelectorAll("*")].some(focusable)).map(f => f.id),
       canvasNoImg: all.filter(e => e.matches("canvas[data-export-name]") && (e.getAttribute("role") !== "img" || !e.getAttribute("aria-label"))).map(e => e.id),
+      undescribed: [...document.querySelectorAll("[data-section] [data-export-name], #scene")].filter(f => !(f.getAttribute("aria-describedby") || "").split(" ").some(id => document.getElementById(id)?.textContent.trim())).filter(shown).map(f => f.id),
+      holes: [...document.querySelectorAll("#figNow p, #sceneNow")].filter(p => p.textContent.trim().length < 20 || /NaN|undefined|null|Infinity|\[object|\$\{/.test(p.textContent)).map(p => `${p.id} "${p.textContent}"`),
       partGroups: [...new Set([...document.querySelectorAll("[data-part]")].map(n => n.closest("svg") || n.parentElement))]
         .filter(g => [...g.querySelectorAll("[data-part]")].filter(n => n.getAttribute("tabindex") === "0").length > 1).map(g => g.id)
     };
   });
-  const tag = path.replace(/\.html$/, ""), before = failed;
+  const tag = path.replace(/\.html$/, ""), bad = [], fail = (t, m) => { bad.push(m); report(t, m); };
   if (r.mouseOnly.length) fail(tag, `clickable only with a mouse: ${r.mouseOnly.slice(0, 3).join(" · ")}`);
   if (r.rangeNoText.length) fail(tag, `sliders that don't read their value: ${r.rangeNoText.join(", ")}`);
   if (r.rangeNoName.length) fail(tag, `sliders with no name: ${r.rangeNoName.join(", ")}`);
@@ -77,6 +84,8 @@ for (const path of pages){
   if (r.imgWithFocus.length) fail(tag, `images holding focusable parts: ${r.imgWithFocus.join(", ")}`);
   if (r.canvasNoImg.length) fail(tag, `canvas figures that aren't named images: ${r.canvasNoImg.join(", ")}`);
   if (r.partGroups.length) fail(tag, `figures whose parts are more than one tab stop: ${r.partGroups.join(", ")}`);
+  if (r.undescribed.length) fail(tag, `figures with no description: ${r.undescribed.join(", ")}`);
+  if (r.holes.length) fail(tag, `descriptions with a hole: ${r.holes.slice(0, 3).join(" · ")}`);
   /* the arrow keys move between a figure's parts */
   /* a figure with a 2D / 3D toggle hides one view, and nothing in a hidden view can take the focus */
   const first = page.locator("[data-part][tabindex='0']:visible").first();
@@ -88,7 +97,67 @@ for (const path of pages){
     if (!b || a === b) fail(tag, `the arrow key didn't move from the part "${a}"`);
   }
   if (errors.length) fail(tag, errors.join("; "));
-  if (failed === before) console.log(`  ✓ ${tag}`);
+  if (!bad.length) console.log(`  ✓ ${tag}`);
+  await ctx.close();
+});
+
+/* the descriptions in every scenario: none has a hole, and they say something else than on the healthy page */
+const texts = page => page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#figNow p")].map(p => [p.id, p.textContent])));
+await three(pages.filter(p => p !== "index.html"), async path => {
+  const { ctx, page, errors } = await open(path), healthy = await texts(page), tag = path.replace(/\.html$/, "");
+  if (Object.keys(healthy).length){
+    const ids = await page.evaluate(() => [...document.querySelectorAll("[data-alt-scen]")].map(b => b.dataset.altScen)); let moved = 0;
+    for (const id of ids){
+      await page.evaluate(id => document.querySelector(`[data-alt-scen="${id}"]`).click(), id);
+      await page.waitForTimeout(500);
+      /* they are rewritten every 2 s, and when the figure takes the focus */
+      await page.evaluate(() => document.querySelectorAll('[aria-describedby*="-now"]').forEach(f => f.dispatchEvent(new FocusEvent("focusin", { bubbles: true }))));
+      const now = await texts(page), bad = Object.entries(now).filter(([, t]) => /NaN|undefined|null|Infinity|\[object/.test(t));
+      if (bad.length) fail(tag, `scenario ${id}: ${bad.map(b => b.join(" ")).join(" · ")}`);
+      if (Object.keys(now).some(k => now[k] !== healthy[k])) moved++;
+    }
+    /* homeostasis has only the loop's own drawing without readouts, which no scenario changes */
+    if (!moved && !path.includes("homeostasis")) fail(tag, "no scenario changes a description");
+    if (errors.length) fail(tag, errors.join("; "));
+    console.log(`  ✓ ${tag}: ${Object.keys(healthy).length} descriptions through ${ids.length} scenarios`);
+  }
+  await ctx.close();
+});
+
+/* a description is kept up while its figure is off screen: the exercise map's clock and its heart agree */
+if (!want.length || want.some(w => "exercise".includes(w))){
+  const { ctx, page } = await open("explore/exercise.html"), at = async v => {
+    await page.evaluate(v => { scrollTo(0, 1e6); __exercise.setPlay(v); document.getElementById("mapFig").dispatchEvent(new FocusEvent("focusin", { bubbles: true })); }, v);
+    return page.textContent("#mapFig-now");
+  };
+  const rest = await at(.01), run = await at(.5);
+  if (!/^Resting/.test(rest) || !/^Minute/.test(run) || +/beats (\d+)/.exec(run)[1] < +/beats (\d+)/.exec(rest)[1] + 40) fail("exercise", `the map's description stands still off screen: ${rest} → ${run}`);
+  else console.log("  ✓ a description follows the session while its figure is off screen");
+  await ctx.close();
+}
+
+/* the body's description: every system, both sexes, asleep and in the run; then US units */
+if (!want.length || want.includes("index")){
+  const { ctx, page, errors } = await open("index.html?hour=12&live=circulatory&shown=circulatory,integumentary");
+  const r = await page.evaluate(() => {
+    const store = window.store = HumanPhysiology.store, out = [], s = store.get();
+    for (const id of Object.keys(s.shown)) for (const hour of [3, 12.75, 17.5]) for (const sex of ["f", "m"])
+      out.push([`${id} ${hour} ${sex}`, HumanPhysiology.bodyNow({ ...s, hour, sex, live: id, shown: { ...s.shown, [id]: true } })]);
+    return out;
+  });
+  const bad = r.filter(([, t]) => /NaN|undefined|null|Infinity|\[object/.test(t));
+  if (bad.length) fail("body", `descriptions with a hole: ${bad.slice(0, 3).map(b => b.join(": ")).join(" · ")}`);
+  if (new Set(r.map(x => x[1])).size < 33)   /* 10 systems at 3 hours, and the reproductive system's other sex */
+    fail("body", "the description doesn't follow the hour, the live system and the sex");
+  const say = () => page.textContent("#sceneNow"), was = await say();
+  await page.evaluate(() => store.set({ hour: 3 })); await page.waitForTimeout(2300);
+  if (!/^12:00, rest\./.test(was) || !/^03:00, sleep: /.test(await say())) fail("body", `the description doesn't follow the hour: ${was} → ${await say()}`);
+  await page.evaluate(() => Units.set("us")); await page.waitForTimeout(2300);
+  if (!/core temperature 9\d\.\d °F/.test(await say())) fail("body", `no °F with US units on: ${await say()}`);
+  await page.evaluate(() => store.set({ topic: "heart" })); await page.waitForTimeout(2300);
+  if (!/Zoomed in on: heart/.test(await say())) fail("body", `an open organ isn't named: ${await say()}`);
+  if (errors.length) fail("body", errors.join("; "));
+  console.log("  ✓ the body's description follows the hour, the live system, the sex, the units and an open organ");
   await ctx.close();
 }
 

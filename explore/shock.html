@@ -4136,7 +4136,7 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
-  a11y();
+  describeAll(); a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 
@@ -4150,7 +4150,9 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+     the figure draws, and a canvas figure is an image with its aria-label as its name.
+   Any other figure needs a description from the page: O.describe(figure, () => "…"), below
+   (tests/a11y-check.mjs fails without one). */
 function rove(){
   const groups = new Map();
   for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
@@ -4212,6 +4214,30 @@ function describeFigures(){
     f.setAttribute("aria-describedby", ro.id);
   }
 }
+/* O.describe(figure, () => "…"): what an animated figure shows now, in a sentence or two, for a figure with no readouts
+   beside it. figure: an id, a node, or a list where one picture has a 2D and a 3D version. The function reads the
+   model, in SI with the analyte named beside its unit (UNITS JS converts it), and says what is drawn, not why.
+   The text is hidden and not a live region: a screen reader reads it on reaching the figure, and isn't interrupted
+   when it changes. */
+const DESCRIBED = [];
+function describe(figure, says){ DESCRIBED.push({ figure, says, figs: [], last: "" }); }
+/* at start(), when the 3D versions of the figures are there too */
+function describeAll(){
+  const box = document.createElement("div"); box.id = "figNow"; box.hidden = true;
+  for (const d of DESCRIBED){
+    d.figs = [].concat(d.figure).map(f => typeof f === "string" ? document.getElementById(f) : f).filter(Boolean); if (!d.figs.length) continue;
+    /* a <div> each, so that no description is read as the label of the next one's units */
+    const div = document.createElement("div"), p = document.createElement("p");
+    d.text = document.createTextNode(""); p.id = d.figs[0].id + "-now"; p.append(d.text); div.append(p); box.append(div);
+    d.figs.forEach(f => f.setAttribute("aria-describedby", [p.id, f.getAttribute("aria-describedby")].filter(Boolean).join(" ")));
+    sayFigure(d);
+  }
+  if (box.firstChild) document.body.append(box);
+}
+/* last is the text as written: UNITS JS may have changed the node's own */
+function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
+setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
+document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
 function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
@@ -4227,7 +4253,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths, figureView
+  hold, step, exportData, exportLengths, figureView, describe
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -5891,6 +5917,13 @@ function titrMsg(s){
   else if (P.target <= 60) out.push(`<div class="alert"><b>A low target: ${P.target} mmHg</b>In people over 65 with vasodilatory shock, a target of 60–65 mmHg needed less noradrenaline and did no harm (the 65 trial, 2020). Watch the lactate and the urine, not the pressure alone.</div>`);
   return out;
 }
+/* what the figures without readouts show now, for a screen reader (O.describe) */
+function describeNow(){
+  O.describe("shockFig", () => { const o = Sim.run[minuteAt()];
+    return `${KIND[P.type]}, ${minuteAt()} minutes in. The heart beats ${f0(o.hr)} times a minute and pumps ${f1(o.co)} L/min. Mean pressure ${f0(o.map)} mmHg. ${f1(o.vb / 1000)} L of blood, haemoglobin ${f0(o.Hb)} g/L. The tissues get ${f0(o.DO2)} mL of oxygen a minute, and blood lactate is ${f1(o.L)} mmol/L.${o.pext >= .5 ? ` The heart is pressed from outside at ${f1(o.pext)} mmHg.` : ""}`; });
+  O.describe("cChart", () => KINDS.map(k => { const e = extremes(Sim.four[k]); return `${NAME[k]}: lowest mean pressure ${f0(e.mapLo)} mmHg, lowest cardiac output ${f1(e.coLo)} L/min.`; }).join(" "));
+}
+describeNow();
 function renderMsg(){
   const s = Sim.s, out = [];
   if (P.type === "none") out.push(`<div class="alert"><b>No shock chosen</b>A healthy circulation: pressure, output and lactate hold steady. Choose a kind of shock above.</div>`);

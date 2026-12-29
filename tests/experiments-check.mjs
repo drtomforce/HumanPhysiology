@@ -56,6 +56,11 @@ async function organ(id, o, phone){
     const drawn = await soon(f, () => { const c = [...document.querySelectorAll("canvas[data-export-name]")].find(c => c.width > 20); return !!c && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); });
     const fits = await f.evaluate(() => { const close = document.querySelector(".exp-close").getBoundingClientRect(), menu = document.querySelector("#experimentMenu").getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth && close.right <= innerWidth && close.width >= 44 && close.height >= 44 && menu.width >= 90 && menu.height >= 44; });
     ok(here && drawn && fits && pg.frames().length === 2, `${tag}: ${x} draws and fits${here ? "" : " (not opened)"}${drawn ? "" : " (nothing drawn)"}${fits ? "" : " (does not fit)"}`);
+    if (id === "skin"){   /* one menu in place of the view buttons, and it turns the figure */
+      const picture = () => f.evaluate(() => new Promise(done => setTimeout(() => done([...document.querySelectorAll("canvas[data-export-name]")].find(c => c.width > 20).toDataURL()), 250)));
+      const spin = await f.locator("button:visible", { hasText: /^Spin$/ }).count(); await f.locator("canvas[data-export-name]").first().scrollIntoViewIfNeeded();
+      const was = await picture(); await f.locator(".exp-view").selectOption("2"); ok(!spin && await picture() !== was, `${tag}: ${x} has one menu of views`);
+    }
     if (DIR) await f.page().screenshot({ path: join(DIR, `${id}-${x}${phone ? "-phone" : ""}.png`) });
   }
   /* closing */

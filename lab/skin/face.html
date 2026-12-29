@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
 <header><a href="index.html">← Skin lab</a><a href="care.html">Skincare lab ↗</a></header>
 <article id="faceLab">
-<h1>Beyond the surface</h1>
-<p>Why can the area under the eyes look darker? Explore how cheek shape, pigment and light interact as the face changes with age.</p>
+<h1>Why can skin under the eyes look darker?</h1>
+<p>Explore how cheek shape, pigment and light interact as the face changes with age.</p>
 <main>
 <section>
 <h2>From eyelid to cheek</h2>
@@ -15,15 +15,17 @@
 </div>
 <canvas id="portrait" height="475" role="img" aria-label="Three-dimensional facial relief. Drag or use arrow keys to turn the head." data-export-name="Eye and cheek, 3D" tabindex="0"></canvas>
 <small>Drag or use arrow keys to turn. Each deeper view opens a window over one eye and cheek.</small>
-<div class="fig-tools" role="group" aria-label="Depth of cutaway">
+<div class="fig-tools caseHide" role="group" aria-label="Depth of cutaway">
 <button data-depth="0" aria-pressed="true">Skin</button><button data-depth="1">Fat</button><button data-depth="2">Muscle</button><button data-depth="3">Bone</button>
 </div>
 <p id="structure" aria-live="polite"></p>
 </section>
 <section>
 <h2>What makes a shadow?</h2>
-<p>Start with light from above. Reduce cheek fullness, then bring the light towards the front. Repeat with more pigment.</p>
-<div class="fig-tools" role="group" aria-label="Examples">
+<div class="dare"><p id="caseText" aria-live="polite"><b>Be the detective.</b> A face has a dark band under the eyes. Can you find out why by moving the lamp?</p>
+<div class="fig-tools"><button id="caseNew">Give me a face</button><button data-case="0" hidden>A hollow</button><button data-case="1" hidden>Pigment</button></div></div>
+<p class="caseHide">Start with light from above. Reduce cheek fullness, then bring the light towards the front. Repeat with more pigment.</p>
+<div class="fig-tools caseHide" role="group" aria-label="Examples">
 <button id="hollow">Deeper hollow</button><button id="colour">More pigment</button><button id="both">Both</button><button id="faceReset">Reset</button>
 </div>
 <div class="faceInputs">

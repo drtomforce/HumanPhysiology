@@ -172,6 +172,17 @@ async function checkFace(browser,base,dir,timed){
       return faceModel.mesh.faces.length;
     });
     console.log("face",width,count,"faces",bytes,"bytes");
+    // The case hides its settings until the guess.
+    for(const [random,cause] of [[.1,0],[.9,1]]) for(const guess of [0,1]){
+      await page.evaluate(n=>{Math.random=()=>n},random);
+      await page.click("#caseNew");
+      assert(await page.locator("#fullness").isHidden()&&await page.locator("#pigment").isHidden()&&await page.locator("[data-depth='1']").isHidden());
+      await page.locator("#elevation").fill("5");
+      await page.click("[data-case='"+guess+"']");
+      assert.match(await page.textContent("#caseText"),new RegExp((guess===cause?"^Yes. ":"^Not this time. ")+(cause?"It is pigment":"It is a hollow")));
+      assert(await page.locator("#pigment").isVisible());
+    }
+    await page.click("#faceReset");
     assert(count<=5000 && count>0);
     await page.screenshot({path:join(dir,"face-"+width+".png")});
     await page.locator("#portrait").press("ArrowRight");
@@ -267,7 +278,16 @@ async function checkCare(browser,base,dir,timed){
     assert(await page.locator("#careMinutes").isHidden());
     assert.equal((await readState()).a,null);
     await shot("binding");
+    assert(await page.locator("#careDare").isHidden());
     await page.click("[data-care=sun]");
+    // The guess: each choice sets patch B, and the answer uses the same model.
+    await page.click("[data-dare='15']");
+    assert.match(await page.textContent("#careAsk"),/Surprisingly.*21\.6%.*6\.7%/);
+    assert.match(await page.textContent("#careValueB"),/6\.7%/);
+    await page.click("[data-dare='50']");
+    assert.match(await page.textContent("#careValueB"),/21\.6%/);
+    await page.click("#careReset");
+    assert.match(await page.textContent("#careAsk"),/Guess first/);
     for(const spf of [15,30,50]){
       await page.selectOption("#careSPF",String(spf));
       for(const percent of [0,70,100]){
@@ -668,6 +688,22 @@ async function checkRadiance(browser,base,dir,timed){
     assert.equal(await page.evaluate(()=>radianceModel.cam.yaw),-52);
     await page.click("#gReset");
     assert.deepEqual(await page.evaluate(()=>radianceModel.state),{a:{water:2,oil:0},b:{water:2,oil:4},angle:52});
+    // A mystery patch: hints, then a match, and Reset gives it up.
+    await page.click("#gPlay");
+    const aim=await page.evaluate(()=>({...radianceModel.state.a}));
+    assert.equal(await page.textContent("#gDescA"),"A mystery");
+    await page.click("#gCheck");
+    assert.match(await page.textContent("#gAsk"),/^Not yet/);
+    await page.locator("#gWater").fill(String(aim.water));
+    await page.click("#gCheck");
+    assert.match(await page.textContent("#gAsk"),/other slider is right/);
+    await page.locator("#gOil").fill(String(aim.oil));
+    await page.click("#gCheck");
+    assert.match(await page.textContent("#gAsk"),/^Matched in 3 tries/);
+    await page.click("#gPlay");
+    await page.click("#gReset");
+    assert(await page.locator("#gCheck").isHidden());
+    assert.notEqual(await page.textContent("#gDescA"),"A mystery");
     if(timed && width===1250){
       const session=await page.context().newCDPSession(page);
       for(const rate of [1,4]){

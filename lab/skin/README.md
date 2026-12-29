@@ -49,6 +49,10 @@ The facial relief uses its own camera, with step(dt, real) in seconds,
 draw() and focusPart(id) for skin, fat, muscle and bone. The light angle
 is in degrees above frontal. All other inputs are ordinal illustrations.
 
+Its case picks a hollow or pigment at random and hides every setting but
+the lamp until the guess. "Both" is not a case: by eye it looks like
+pigment alone.
+
 The colour map is generated in head coordinates. It illustrates fine lines
 and the dissection window on the same relief. The bone view omits orbital
 contents, and the muscle view isolates orbicularis oculi. The model omits
@@ -64,6 +68,9 @@ The sun experiment compares burning-weighted exposure with and without a film,
 using the page’s 1/SPF factor on covered skin. Missed areas receive the full
 dose. Time in minutes is independent of animation in seconds. Water binding
 inside corneocytes is qualitative. No treatment onset or age is inferred.
+
+Sunscreen starts with a guess, SPF 50 on four fifths of the skin against
+SPF 15 on all of it, answered by the same transmission formula.
 
 Review against organs/skin.html (TEWL, sunAt and the Sunscreen,
 Corneocyte and Barrier lipids entries). The hypothetical patch gets
@@ -150,6 +157,9 @@ low water with high oil. Use B as reference copies both settings without
 moving the camera or lamp. Both patches share the same pore positions,
 directional light and viewing angle. The lamp elevation is measured from
 the plane of the skin. Use Profile to inspect the displaced top edge.
+
+Match the patch hides a random mixture in A. Medium is never the answer,
+which is where B starts.
 
 The stratum corneum and sebaceous gland sections of the skin chapter
 supply the anatomical context. This qualitative optics demonstration

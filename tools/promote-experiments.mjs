@@ -4,7 +4,7 @@
      node tools/promote-experiments.mjs --check   only say which files the lab has changed since (exit 1 if any)
    The site never loads from lab/, so work there reaches readers only when this is run. The models are copied unchanged, but for links and words
    about the lab, and lines that hold only a comment. The pages lose
-   the lab's header and get one bar with a menu instead (experiments/host.js and host.css, which are written by hand and not touched here).
+   the lab's header and get one bar with a menu instead (experiments/host.js, host.skin.js and host.css, which are written by hand and not touched here).
    Every replacement must match, so a lab page that changed shape stops the script instead of being published half converted. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -39,7 +39,8 @@ for (const [id, name] of all){
       [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="appearance.js"></script>\n</html>\n`],
       [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"], [" The anatomy experiment below has its own controls.", ""]
     ], where);
-  html = swap(html, [...head(`${name} · Hands-on`), [HEADER, bar(id)], ["<h1>", `<p class="kicker">Hands-on · ${SKIN.find(([, l]) => l.some(([x]) => x === id))[0]}</p>\n<h1>`]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
+  html = swap(html, [...head(`${name} · Hands-on`), [HEADER, bar(id)], ["<h1>", `<p class="kicker">${name}</p>\n<h1>`]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
+  html = html.replace(/\s*<\/html>\s*$/, () => `\n<script src="../host.skin.js"></script></html>\n`);
   out.set(`skin/${id}.html`, html);
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) if (js !== "base.js") out.set(`skin/${js}`, lab(`skin/${js}`));
 }

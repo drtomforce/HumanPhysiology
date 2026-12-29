@@ -4,15 +4,6 @@
 (() => {
   let ask = null; try { const o = JSON.parse(window.name); if (o && o.experiment === 1 && parent !== window) ask = o; } catch(e){}
   const bar = document.querySelector(".exp-bar"), organ = location.pathname.includes("/brain/") ? "brain" : "skin", tell = m => parent.postMessage(m, "*");
-  /* skin has a page for each experiment. Cognition switches inside its one page, with a script of its own */
-  if (organ === "skin"){
-    const menu = document.getElementById("experimentMenu"), here = menu.selectedIndex;
-    const go = i => location[ask ? "replace" : "assign"](menu.options[(i + menu.length) % menu.length].value + ".html");
-    menu.onchange = () => go(menu.selectedIndex);
-    document.getElementById("prev").onclick = () => go(here - 1); document.getElementById("next").onclick = () => go(here + 1);
-    if (location.hash) addEventListener("load", () => document.querySelector(`[data-care="${location.hash.slice(1)}"]`)?.click());   /* a link to one part of it */
-    addEventListener("pageshow", () => { menu.selectedIndex = here; });   /* a browser can restore the reader's choice on Back */
-  }
   if (!ask){ bar.insertAdjacentHTML("beforeend", `<a class="exp-close" href="../../organs/${organ}.html">← ${organ === "skin" ? "Skin" : "Brain"}</a>`); return; }
 
   document.documentElement.classList.add("exp-hosted");

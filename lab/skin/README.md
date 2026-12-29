@@ -85,3 +85,19 @@ series drives the 3D tissue. The model compresses the dermis and narrows
 bundles for visual clarity. Their dimensions do not encode measured sizes.
 The flush widens vessels and activates sweat independently of texture and
 collagen. focusPart accepts collagen, vessel, gland and surface.
+
+## Pores and acne
+
+Open acne.html. Compare the surface illustration with the cut face at the
+same androgen setting. The clear state moves oil through the follicular
+exit. Open and closed comedones and an inflamed papule show oil meeting
+a plug. The states are examples, not successive stages. A raised stimulus
+changes the animation speed and number of markers without changing lesion
+type. step(dt,real) takes seconds and focusPart accepts gland, pore, plug
+and hair. The upper follicle is enlarged. The anterior half is removed.
+
+The site's skin chapter covers sebaceous glands, androgens and bacterial
+lipase. The fact-check ledger entry guide-paths:paths.13.steps.12.text.ms
+cites Williams et al. (2012, PMID 21880356) for the interacting contributors
+to acne. The linked DermNet page is further reading. The specific appearance
+claims in Status still need medical review against the original sources.

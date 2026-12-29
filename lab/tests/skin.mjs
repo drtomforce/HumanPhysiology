@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkAcne(browser,base,dir,timed);
   await checkHormones(browser,base,dir,timed);
   await checkCare(browser,base,dir,timed);
   await checkFace(browser,base,dir,timed);
@@ -398,6 +399,68 @@ async function checkHormones(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("menopause",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkAcne(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/acne.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/acne.html");
+    await page.waitForFunction(()=>window.acneModel?.tissue.sp[0]);
+    assert(await page.isDisabled("#pSpin"));
+    assert.equal(await page.textContent("#pPlay"),"Play");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:join(dir,"acne-open-"+width+".png"),fullPage:true});
+    await page.locator("#pOil").fill("2");
+    assert.equal(await page.evaluate(()=>acneModel.state.kind),"open");
+    const sheet=await page.evaluate(()=>{
+      const {node,cam,draw,tissue,state}=acneModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=node.width*4;c.height=node.height*4;
+      for(const [row,key] of ["clear","closed","open","inflamed"].entries()){
+        document.querySelector('[data-pore="'+key+'"]').click();
+        if(state.oil!==2 || state.kind!==key || !document.querySelector("#pMirrorName").textContent.startsWith(document.querySelector("#pTitle").textContent)) throw Error(key);
+        for(const [col,[yaw,pitch]] of [[0,0],[65,35],[180,-20],[-60,55]].entries()){
+          cam.yaw=yaw;cam.pitch=pitch;draw();
+          if(!tissue.hp.every(Number.isFinite)||!tissue.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(node,col*node.width,row*node.height);
+        }
+      }
+      cam.yaw=-19;cam.pitch=19;draw();
+      return {data:c.toDataURL(),faces:tissue.drawItems.length};
+    });
+    console.log("follicle",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"acne-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    assert.equal(await page.getAttribute("#pRed","opacity"),"1");
+    await page.screenshot({path:join(dir,"acne-inflamed-"+width+".png"),fullPage:true});
+    await page.locator("#pCut").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>acneModel.cam.yaw),-11);
+    await page.click("#pReset");
+    assert.deepEqual(await page.evaluate(()=>acneModel.state),{kind:"open",oil:1,phase:.15});
+    await page.click("#pPlay");
+    await page.waitForFunction(()=>acneModel.state.phase!==.15);
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=acneModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("follicle",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

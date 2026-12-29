@@ -301,6 +301,7 @@ One canonical value per shared quantity. Every page uses these values or explain
 | Skeletal muscle blood flow and O₂ use | ~1 L/min (~20% of CO), ~60 mL O₂/min, a–v O₂ ~60 mL/L; ~0.8 L/min and ~45 mL/min asleep | ~11 L/min and ~1.7 L O₂/min in the run (a–v O₂ ~150 mL/L, ~70% of CO) | muscles | `guyton14` ch. 21, 85; `rowell1993` |
 | Sarcomere and filament lengths | thick filament ~1.6 µm (1.65) in every muscle; human thin filament ~1.27 µm (1.19–1.37 between biopsies), set by nebulin and, in slow fibres, leiomodin-2; sarcomere ~2.3–3.3 µm in use | the muscles page: 2.85 µm relaxed, 2.3 working; optimum ~2.6–2.8 µm | muscles | `gokhin2012`, `kiss2020` (abstracts looked up 2026-12-28); `llewellyn2008`; `boron3` ch. 9 |
 | Neuromuscular safety factor | end-plate potential ~3–5 × threshold in mammals, ~2 in humans (the muscles page states both; its model keeps 3.5 ± 20% between junctions) | ~1.4 in the model's myasthenia gravis; a decrement over 10% at 2–5 Hz is abnormal | muscles (`fn:safety`) | `wood2001` (abstract looked up 2026-12-25); `juel2007` (full text looked up 2026-12-25); `slater2017` (full text looked up 2026-12-28) |
+| Muscle fibre types and motor units | vastus lateralis ~50% type I, ~35% IIa, ~15% IIx by area (measured type I: 45% in men, 52% in women); twitch contraction ~90 ms in slow units, ~30 ms in fast ones (measured 59–146 and 33–57 ms in a hand muscle) | fused tetanus ~4× the twitch (twitch–tetanus ratio 0.22 in human toe extensors); early strength gains mostly neural | muscles (`const:NU`, `fn:muPool`, `fibres`) | `james2025`, `stephens1977`, `macefield1996`, `skarabot2021` (abstracts looked up 2026-12-29); IIa and IIx shares from `guyton14` |
 | Muscle glycogen | ~420 g (~15 g/kg × 28 kg of muscle; the body text says 400–500 g); ~25% more when endurance-trained, ~60% more after carbohydrate loading | the 1-h run at ~67% VO₂max uses ~a third of the leg muscles’ glycogen; at marathon pace it runs out after ~2.5 h without carbohydrate; afterwards it refills slowly until carbohydrate is eaten (~1–2 mmol/kg/h), then fast (~5, at most ~8 mmol/kg/h): after the 1-h run ~85% is back by morning and all of it within ~24 h | body, muscles | `guyton14` ch. 85; `ivy1988`; `jentjens2003` |
 | Blood calcium, PTH, vitamin D | total Ca ~2.4 mmol/L (2.2–2.6), ionised ~1.2 (about half); PTH ~3.4 pmol/L (~1.6–6.9) from Brown's curve 0.8 + 24.2 ÷ (1 + (Ca²⁺ ÷ 1.09)²²); calcitriol ~100 pmol/L; phosphate ~1.1 mmol/L; urine Ca ~5 mmol/day (~200 mg), ~35% of ~900 mg/day absorbed; ~7.5 mmol/day in and out of bone; protein-bound 1.0 mmol/L at albumin 40 g/L and ~10% more per 0.1 rise in pH, complexed 0.2 | UK adjusted calcium = total + 0.02 × (40 − albumin); SACN's reference intake is 10 µg/day of vitamin D **throughout the year**, with the autumn-and-winter supplement the public advice drawn from it; deficiency below 25 nmol/L 25(OH)D (a risk marker, not a diagnosis), EFSA and many European guidelines aim for ≥50 | homeostasis (`const:CA`), body, bones | `boron3` ch. 52; `guyton14` ch. 80; `openstax-ap2e` 17.5, 6.7 (looked up 2026-12-21: PTH's three actions, the parathyroid calcium receptor, bone as the store, hypo- and hypercalcaemia); `sacn2016` (looked up 2026-12-21: the year-round RNI and the 25 nmol/L threshold); `fraga2026`, `kometas2025` (abstracts looked up 2026-12-21: PTH inappropriate for the calcium; the tumour as the source of PTHrP) |
 | Bone turnover | ~10% of the skeleton a year (cortical ~3–5%, trabecular ~25%); a remodelling unit resorbs for ~3 weeks and refills over ~3 months; CTX peaks in the early morning (~05:00) and falls ~50% after meals; a day's fast cuts the rhythm to about a quarter (`qvist2002`, `bjarnason2002`, abstracts looked up 2026-12-23) | breastfeeding for six months: spine density −5–10%, regained after weaning (`kovacs2025`, looked up 2026-12-23); menopause: about 1.5–2% a year for 5–7 years, starting 2–3 years before the last period, slower at the hip than the spine (`recker2000`, abstract looked up 2026-12-23; the lifespan model uses 2% a year for six years from the last period); bed rest and space ~1–1.5% a month at the hip (`lang2004`, abstract looked up 2026-12-23: 1.4–1.5% in space; the bones model uses ~1.1%), and with heavy resistive exercise, enough energy and vitamin D in space the hip's density is largely kept, though not its trabecular bone (`smith2012`, `sibonga2019`, abstracts looked up 2026-12-28); ~42 billion osteocytes with ~3.7 trillion processes making ~23 trillion connections (`buenzli2015`, abstract looked up 2026-12-23) | body, bones | `guyton14` ch. 80; `openstax-ap2e` 6.4 (looked up 2026-12-23: 5–10% of the skeleton remodelled a year) |
@@ -366,14 +367,14 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 1j ✅ | Reproductive system on the body | 148 | 2026-11-30 | |
 | 1k ✅ | The menstrual cycle on the body | 63 | 2026-11-30 | |
 | 1l ✅ | Follow a cycle on the body | 92 | 2026-12-01 | |
-| 2 ✅ | Heart | 1,453 | 2026-12-27 | #168 |
+| 2 ✅ | Heart | 1,453 | 2026-12-29 | #168 |
 | 3 ✅ | Lungs | 991 | 2026-12-24 | #174 |
 | 4 ✅ | Kidneys | 1,284 | 2026-12-26 | #21, #52 |
 | 5 ✅ | Brain | 1,178 | 2026-12-25 | #178 |
 | 6 ✅ | Stomach & gut | 1,533 | 2026-12-27 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
-| 8b ✅ | Muscles | 1,113 | 2026-12-28 | #63 |
+| 8b ✅ | Muscles | 1,113 | 2026-12-29 | #63 |
 | 8c ✅ | Bones | 1,080 | 2026-12-24 | |
 | 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-27 | #48, #178, #184 |
 | 8e ✅ | Skin | 1,281 | 2026-12-25 | |
@@ -401,9 +402,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,874 re-checked, 56 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-28 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,435 verified, 502 failed, 658 partial | 2026-12-28 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,195 citations removed | 2026-12-28 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,890 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-29 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,445 verified, 503 failed, 666 partial | 2026-12-29 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,201 citations removed | 2026-12-29 |
 
 ## First steps
 

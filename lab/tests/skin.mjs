@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkExpression(browser,base,dir,timed);
   await checkElasticity(browser,base,dir,timed);
   await checkRadiance(browser,base,dir,timed);
   await checkRedness(browser,base,dir,timed);
@@ -761,6 +762,83 @@ async function checkElasticity(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("elasticity",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkExpression(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/expression.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/expression.html");
+    await page.waitForFunction(()=>window.expressionModel?.mesh.sp[0]);
+    assert(await page.isDisabled("#xSpin"));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const shot=async label=>{
+      await page.evaluate(()=>expressionModel.draw());
+      await page.screenshot({path:join(dir,"expression-"+label+"-"+width+".png"),fullPage:true});
+    };
+    await shot("brow");
+    const sheet=await page.evaluate(()=>{
+      const {node,mesh,cam,draw,faceCount}=expressionModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=node.width*4;c.height=node.height*4;
+      const click=id=>document.querySelector(id).click();
+      for(const [row,key] of ["brow","eye"].entries()){
+        click('[data-expression="'+key+'"]');
+        click("#xRest");draw();
+        const rest=mesh.hp.slice();
+        const same=()=>mesh.hp.every((v,i)=>v===rest[i]);
+        for(const [col,action] of ["#xRest","#xPeak","#xMuscle","#xMuscle"].entries()){
+          click(action);
+          if(col===3) cam.yaw=-65;
+          draw();if(same()!==(col===0)) throw Error("contraction");
+          ctx.drawImage(node,col*node.width,row*node.height);
+        }
+        click("#xRest");draw();if(!same()) throw Error("persistent change from replay");
+        const lines=document.querySelector("#xLines");
+        lines.value=4;lines.dispatchEvent(new Event("input"));
+        for(const [col,yaw] of [0,40,180,-25].entries()){
+          cam.yaw=yaw;cam.pitch=[0,-20,20,45][col];draw();
+          if(same()||!mesh.sp.every(Number.isFinite)) throw Error("resting grooves");
+          ctx.drawImage(node,col*node.width,(row+2)*node.height);
+        }
+        lines.value=0;lines.dispatchEvent(new Event("input"));
+      }
+      return {data:c.toDataURL(),faces:faceCount};
+    });
+    console.log("expression",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"expression-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    await page.click('[data-expression="eye"]');
+    await page.locator("#xStrength").fill("85");
+    await shot("eye");
+    await page.locator("#xHead").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>expressionModel.cam.yaw),-16);
+    await page.click("#xPlay");
+    await page.waitForFunction(()=>expressionModel.state.strength!==.85);
+    await page.click("#xReset");
+    assert.deepEqual(await page.evaluate(()=>expressionModel.state),{part:"brow",strength:.9,lines:0,muscle:false,playing:false});
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=expressionModel;
+          for(let i=0;i<30;i++) draw();
+          expressionModel.state.playing=true;
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("expression",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

@@ -175,3 +175,22 @@ summary{cursor:pointer;font-weight:600}
  #glowLab button{padding:5px 8px}
  #glowLab .careNotes{grid-template-columns:1fr}
 }
+#elasticLab .pair h3{border-left:4px solid #299a8d;padding-left:.55rem}
+#elasticLab #elTitleB{border-color:#de7950}
+#elasticLab .pair p{min-height:0}
+#elasticLab small{display:block;margin:.6rem 0 1rem}
+#elasticLab .elPanel{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:end}
+#elasticLab input,#elGraph{display:block;width:100%;margin:.3rem 0}
+#elGraph{height:74px}
+#elasticLab label{font-weight:600}
+#elPlay{background:var(--ink);color:var(--bg)}
+#elRead{background:var(--surface);padding:.9rem;border-radius:10px}
+@media(max-width:740px){
+ #elasticLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+ #elasticLab .pair section{padding:.45rem}
+ #elasticLab .pair h3{font-size:.96rem;min-height:2.6em}
+ #elasticLab .pair p{font-size:.8rem}
+ #elasticLab .elPanel,#elasticLab .careNotes{grid-template-columns:1fr;gap:.6rem}
+ #elasticLab button{padding:5px 8px}
+ #elGraph{height:54px}
+}

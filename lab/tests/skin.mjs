@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkElasticity(browser,base,dir,timed);
   await checkRadiance(browser,base,dir,timed);
   await checkRedness(browser,base,dir,timed);
   await checkPigment(browser,base,dir,timed);
@@ -676,6 +677,90 @@ async function checkRadiance(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("radiance",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkElasticity(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/elasticity.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/elasticity.html");
+    await page.waitForFunction(()=>window.elasticityModel?.right.visible&&elasticityModel.left.mesh.sp[0]);
+    assert(await page.isDisabled("#elSpin"));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const shot=async label=>{
+      await page.evaluate(()=>elasticityModel.draw());
+      await page.screenshot({path:join(dir,"elasticity-"+label+"-"+width+".png"),fullPage:true});
+    };
+    const heights=()=>page.evaluate(()=>{
+      const {left,right,draw}=elasticityModel;draw();
+      return [left,right].map((p,i)=>{
+        const lift=p.mesh.hp[(p.mesh.hp.length-12)/2+1]-.13;
+        const cy=document.querySelector(i?"#elDotB":"#elDotA").getAttribute("cy");
+        if(Math.abs(67-51*lift-cy)>.001) throw Error("graph mismatch");
+        return lift;
+      });
+    });
+    await shot("held");
+    const [a,b]=await heights();assert.equal(a,b);
+    await page.click("#elPlay");
+    await page.waitForFunction(()=>elasticityModel.state.t>0);
+    await page.click("#elPlay");
+    assert.equal(await page.evaluate(()=>elasticityModel.state.playing),false);
+    await page.locator("#elTime").fill("20");
+    const [c,d]=await heights();assert(c<d&&d<b);
+    await shot("recover");
+    await page.locator("#elTime").fill("100");
+    assert((await heights()).every(x=>Math.abs(x)<.00001));
+    await page.click('[data-elastic="firm"]');
+    const [e,f]=await heights();assert(e<f);
+    await page.locator("#elTime").fill("25");
+    const [g,h]=await heights();assert(Math.abs(g/e-h/f)<.00001);
+    await page.click('[data-elastic="uv"]');
+    await page.locator("#elLoad").fill("5");
+    assert((await heights()).every(x=>x>b));
+    await shot("uv");
+    const sheet=await page.evaluate(()=>{
+      const {left,right,cam,draw}=elasticityModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      const {width:w,height:h}=left.node;c.width=w*2;c.height=h*5;
+      for(const [row,[yaw,pitch]] of [[0,0],[65,35],[180,-20],[-60,75],[90,0]].entries()){
+        cam.yaw=yaw;cam.pitch=pitch;draw();
+        for(const [i,p] of [left,right].entries()){
+          if(!p.mesh.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(p.node,i*w,row*h);
+        }
+      }
+      return {data:c.toDataURL(),faces:2*left.mesh.drawItems.length};
+    });
+    console.log("elasticity",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"elasticity-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    await page.locator("#elA").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>elasticityModel.cam.yaw),98);
+    await page.click("#elReset");
+    assert.deepEqual(await page.evaluate(()=>elasticityModel.state),{mode:"age",load:4,t:0,playing:false});
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=elasticityModel;
+          for(let i=0;i<30;i++) draw();
+          elasticityModel.state.playing=true;elasticityModel.state.t=0;
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("elasticity",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

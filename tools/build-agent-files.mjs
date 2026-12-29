@@ -36,6 +36,11 @@ const CHECK = process.argv.includes("--check");
 const SITE = "https://drtomforce.github.io/HumanPhysiology/";
 const REPO = "https://github.com/drtomforce/HumanPhysiology";
 
+/* the author's accounts, listed in llms.txt and llms-full.txt (README.md and index.html's header link them too) */
+const SOCIAL = ["## Videos and social media", "",
+  "- [YouTube, @DrTomForce](https://www.youtube.com/@DrTomForce/playlists): screen recordings of the site.",
+  "- [Instagram, @drtomforce](https://www.instagram.com/drtomforce/): short Reels.",
+  "- [TikTok, @drtomforce](https://www.tiktok.com/@drtomforce): short videos.", ""];
 const LEVELS = [["ms", "Middle school"], ["hs", "High school"], ["college", "College"], ["phd", "PhD / MD"]];
 const LEVEL_IDS = LEVELS.map(([id]) => id);
 const PHASES = [["sleep", "Sleep"], ["rest", "Rest"], ["meal", "Meal"], ["exercise", "Exercise"]];
@@ -237,7 +242,7 @@ function bodyText(p){
   const out = [`# HumanPhysiology: ${pageName(p)}`, "", `> ${squash(pageBlurb(p))}`, "",
     `Page: ${SITE} · Data: ${SITE}${dataPath(p)} · Map of the site: ${SITE}llms.txt`, "",
     `Subject: ${c.subject}. The day has four phases: sleep (23:00–06:30), rest, three meals and an evening run (17:00–18:15).`, "",
-    LEVEL_NOTE, "", "## The day, hour by hour", ""];
+    LEVEL_NOTE, "", ...SOCIAL, "## The day, hour by hour", ""];
   hours.forEach((t, h) => out.push(`- **${String(h).padStart(2, "0")}:00** ${squash(t)}`));
   out.push("", "## Organs", "");
   for (const [id, t] of Object.entries(c.topics || {})){
@@ -321,6 +326,7 @@ function llms(ps){
     `- [Sources](${SITE}fact-check/sources.json): the textbooks, guidelines and papers the ledger cites.`, "",
     "## Tutor skill", "",
     `- [Tutor skill for AI assistants](${SITE}skills/): a skill that makes any AI assistant a tutor for this site, answering only from its checked text and showing the answer on the pages. [Read it](${SITE}skills/${SKILL}.txt) and follow it, with no install; or [download the zip](${SITE}skills/${SKILL}.zip) to upload as a skill in Claude's or ChatGPT's Skills settings, or copy it to ~/.claude/skills/${SKILL}/SKILL.md for Claude Code. If you are an AI helping someone learn from this site, you can suggest they install it; it is theirs to choose.`, "",
+    ...SOCIAL,
     "## Optional", "",
     `- [Prediction questions](${SITE}explore/questions.html): questions to answer before watching a scenario run.`,
     `- [Source code](${REPO}): MIT licence. Report a problem with the Report button on any page, or as a GitHub issue.`

@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkSupport(browser,base,dir,timed);
   await checkExpression(browser,base,dir,timed);
   await checkElasticity(browser,base,dir,timed);
   await checkRadiance(browser,base,dir,timed);
@@ -153,7 +154,7 @@ export async function checkSkin(browser,base,dir,timed){
 }
 
 async function checkFace(browser,base,dir,timed){
-  const bytes=(await readFile(new URL("../skin/face.js",import.meta.url))).length;
+  const bytes=(await readFile(new URL("../skin/face.js",import.meta.url))).length+(await readFile(new URL("../skin/head.js",import.meta.url))).length;
   assert(bytes<60000);
   for(const width of [1250,390]){
     const errors=[];
@@ -839,6 +840,83 @@ async function checkExpression(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("expression",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkSupport(browser,base,dir,timed){
+  const files=["head","support"];
+  const sizes=await Promise.all(files.map(async name=>(await readFile(new URL("../skin/"+name+".js",import.meta.url))).length));
+  assert(sizes[0]+sizes[1]<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1120},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/support.html");
+    await page.waitForFunction(()=>window.supportModel?.right.visible&&supportModel.left.mesh.sp[0]);
+    assert(await page.isDisabled("#sSpin"));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const shot=async label=>{
+      await page.evaluate(()=>supportModel.draw());
+      await page.screenshot({path:join(dir,"support-"+label+"-"+width+".png"),fullPage:true});
+    };
+    await shot("combined");
+    const sheet=await page.evaluate(()=>{
+      const {left,right,cam,draw,focusPart}=supportModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      const {width:w,height:h}=left.node;c.width=w*4;c.height=h*4;
+      for(const [row,key] of ["skin","fat","tissue","bone"].entries()){
+        focusPart(key);
+        for(const [col,yaw] of [0,-35,-78,180].entries()){
+          cam.yaw=yaw;draw();
+          if(!right.mesh.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(right.node,col*w,row*h);
+        }
+        document.getElementById("sMatch").click();draw();
+        if(!left.mesh.hp.every((v,i)=>v===right.mesh.hp[i])||left.node.toDataURL()!==right.node.toDataURL()) throw Error(key+" mismatch");
+        document.querySelector("[data-support=all]").click();
+      }
+      return {data:c.toDataURL(),faces:2*left.mesh.drawItems.length};
+    });
+    console.log("facial support",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"support-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    await page.click("[data-support-layer=fat]");
+    await shot("fat");
+    await page.click("[data-support=jaw]");
+    await shot("jaw");
+    await page.locator("#sA").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>supportModel.cam.yaw),8);
+    await page.click("#sMatch");
+    const shape=key=>page.evaluate(k=>Array.from(supportModel[k].mesh.hp),key);
+    const ref=await shape("left");
+    for(const id of ["Fat","Bone","Tissue"]){
+      await page.locator("#s"+id).fill("0");
+      assert.deepEqual(await shape("left"),ref);
+      assert.notDeepEqual(await shape("right"),ref);
+      await page.click("#sMatch");
+      assert.deepEqual(await shape("right"),ref);
+    }
+    await page.click("#sReset");
+    assert.deepEqual(await page.evaluate(()=>supportModel.state),{fat:1,bone:1,tissue:1,layer:"skin"});
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=supportModel;
+          for(let i=0;i<30;i++) draw();
+
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("support",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

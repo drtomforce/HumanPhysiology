@@ -205,3 +205,15 @@ summary{cursor:pointer;font-weight:600}
  #expressionLab button{padding:5px 8px}
  #expressionLab label{margin-top:.7rem}
 }
+#supportLab .faceInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+#supportLab small{display:block;margin:.5rem 0}
+#supportLab .pair h3{border-left:4px solid #299a8d;padding-left:.5rem}
+#supportLab .pair section+section h3{border-color:#de7950}
+#sLegend,#sFinding{background:var(--surface);padding:.8rem;border-radius:10px;font-size:.94rem}
+@media(max-width:850px){
+ #supportLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+ #supportLab .pair section{padding:.4rem}
+ #supportLab .pair h3{font-size:.96rem}
+ #supportLab .faceInputs,#supportLab .careNotes{grid-template-columns:1fr;gap:.75rem}
+ #supportLab button{padding:5px 8px}
+}

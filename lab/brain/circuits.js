@@ -1,8 +1,13 @@
 // The same world axes and camera as the whole brain. Positive z is left.
 // These are landmarks for teaching, not fibre reconstructions.
 function circuitViewer(node){
-  const brain=createBrain(node), {cam,scene}=brain, ctx=node.getContext("2d");
+  const brain=createBrain(node), {cam}=brain, ctx=node.getContext("2d");
   const sites={
+    acc:["Anterior cingulate",-76,91,9],
+    pituitary:["Pituitary",-20,-44,0],
+    terminal:["Sending terminal",0,72,0],
+    nmda:["NMDA receptor",0,-36,0],
+    ampa:["AMPA receptor",-62,-40,15],
     right:["Right visual cortex",183,50,-65],
     left:["Left visual cortex",183,50,65],
     bridge:["Corpus callosum",68,65,0],
@@ -55,7 +60,8 @@ function circuitViewer(node){
   const inside=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   let previousYaw,previousPitch;
-  function anatomy(keys){
+  let micro=false;
+  function anatomy(keys,strengthened,open){
     inside.meshes.length=0;
     previousYaw=undefined;
     function bundle(id,points,r,color){
@@ -66,14 +72,38 @@ function circuitViewer(node){
         for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
       });
     }
-    function region(id,r,color){
-      const center=sites[id].slice(1);
+    function region(id,r,color,center=sites[id].slice(1)){
       const m=inside.sphere(id,center,r,brain.low?6:9,brain.low?10:14);
       m.col=R3D.rgb(color);
       m.sign.fill(1);
       m.dirs.forEach((v,i)=>{
         for(let j=0;j<3;j++) m.hp[i*3+j]=center[j]+v[j];
       });
+    }
+    micro=keys.includes("terminal");
+    if(micro){
+      // A glutamatergic bouton and the receiving dendritic spine, enlarged.
+      region("axon",[48,86,48],"#d49175",[0,164,0]);
+      region("bouton",[143,73,112],"#eba47d",[0,104,0]);
+      region("neck",[43,90,42],"#538f9b",[0,-168,0]);
+      region("spine",[164,75,130],"#78b4bd",[0,-120,0]);
+      for(const x of (strengthened?[-98,-62,62,98]:[-62,62])){
+        region("ampa",[13,24,14],"#007660",[x,-34-x*x*.0016,15]);
+      }
+      for(const x of [-12,12]) region("nmda",[9,27,13],"#814892",[x,-38,0]);
+      if(!open) region("magnesium",[10,10,10],"#494554",[0,-16,0]);
+      for(const x of [-66,-32,0,32,66]){
+        region("glutamate",[6,6,6],"#efac19",[x,12+Math.abs(x)*.18,12]);
+      }
+      if(open) for(const y of [-72,-94,-116]){
+        region("calcium",[6,6,6],"#f5edd1",[y+94,y,130*Math.sqrt(1-((y+120)/75)**2-((y+94)/164)**2)]);
+      }
+      return;
+    }
+    if(keys.includes("acc")) bundle("acc",[[-56,49,10],[-82,75,9],[-76,91,9],[-35,112,9],[3,116,9]],13,"#965ba4");
+    if(keys.includes("pituitary")){
+      bundle("stalk",[[-14,0,0],[-18,-20,0],[-20,-44,0]],5,"#bd7840");
+      region("pituitary",[16,13,16],"#cd8531");
     }
     if(keys.includes("bridge")){
       for(let x=-70;x<=70;x+=20){
@@ -104,8 +134,8 @@ function circuitViewer(node){
     }
     ctx.drawImage(layer,0,0,w,h);
   }
-  function show(keys,color="#087669"){
-    anatomy(keys);
+  function show(keys,color="#087669",strengthened=false,open=false){
+    anatomy(keys,strengthened,open);
     time=0;
     $("#play").disabled=keys.length<2;
     tint=color;
@@ -115,7 +145,7 @@ function circuitViewer(node){
       const label=document.createElement("span");
       label.innerHTML='<b>'+(i+1)+'</b>'+name;
       $("#route").append(label);
-      return {xyz,screen:[],camera:[]};
+      return {key,xyz,screen:[],camera:[]};
     });
     paths=route.slice(1).map(({xyz:end},i)=>{
       const start=route[i].xyz, points=[];
@@ -132,14 +162,17 @@ function circuitViewer(node){
     ctx.fillStyle=fill;ctx.fill();
   }
   function draw(){
-    ctx.globalAlpha=.68;
-    brain.paintAnatomy();
-    ctx.globalAlpha=1;
+    if(micro) ctx.clearRect(0,0,node.clientWidth,node.clientHeight);
+    else{
+      ctx.globalAlpha=.68;
+      brain.paintAnatomy();
+      ctx.globalAlpha=1;
+    }
     drawInside();
     ctx.lineCap="round";
     for(const path of paths){
       const {points,screen,camera}=path;
-      scene.xform(points,camera,screen,33,false);
+      inside.xform(points,camera,screen,33,false);
       ctx.beginPath();
       for(let i=0;i<66;i+=2) ctx.lineTo(screen[i],screen[i+1]);
       ctx.strokeStyle="#fff7e6";ctx.lineWidth=7;ctx.stroke();
@@ -155,10 +188,10 @@ function circuitViewer(node){
     ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
     for(let i=0;i<route.length;i++){
       const point=route[i];
-      scene.xform(point.xyz,point.camera,point.screen,1,false);
+      inside.xform(point.xyz,point.camera,point.screen,1,false);
       const x=point.screen[0],y=point.screen[1];
       // Separate labels from the anatomy even when two sites project together.
-      const offset=route.length===3?(i===1?-40:35):i===0?36:-36;
+      const offset=point.key==="pituitary"?46:point.key==="hypothalamus"?-46:micro?(i===0?-48:56):route.length===3?(i===1?-40:35):i===0?36:-36;
       const labelY=clamp(y+offset,16,node.clientHeight-16);
       const labelX=clamp(x+(route.length===3?(i-1)*21:0),16,node.clientWidth-16);
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);

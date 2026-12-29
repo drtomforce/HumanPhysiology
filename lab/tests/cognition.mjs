@@ -57,6 +57,47 @@ export async function checkCognition(browser,base,dir){
     await snapshot("memory");
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
+    await click('a[href="#attention"]');
+    await click("#begin");
+    for(let i=0;i<12;i++){
+      const ink=await page.getAttribute("#word","data-ink");
+      await click('[data-answer="'+ink+'"]');
+    }
+    assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
+    await snapshot("attention");
+    await click("#reset");
+    assert.equal(await text("#scores"),"");
+    await click("#arrows");
+    await click("#begin");
+    for(let i=0;i<12;i++){
+      const arrow=(await text("#word"))[2];
+      await click('[data-answer="'+({"←":"Left","↑":"Up","→":"Right"})[arrow]+'"]');
+    }
+    assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
+    await click('a[href="#stress"]');
+    await click("#pressure");
+    assert.match(await text("#route"),/Pituitary/);
+    await click("#rise");
+    assert.match(await text("#result"),/Try again/);
+    await click("#fall");
+    assert.match(await text("#result"),/Correct/);
+    await snapshot("stress");
+    await click("#plan");
+    assert.match(await text("#route"),/Prefrontal/);
+    await click('a[href="#plasticity"]');
+    await click("#pair");
+    assert.match(await text("#result"),/magnesium/);
+    await page.check("#depol");
+    await click("#pair");
+    assert.match(await text("#result"),/calcium/);
+    await click("#probe");
+    assert.match(await text("#result"),/stronger/);
+    await snapshot("plasticity");
+    await click("#reset");
+    await click("#probe");
+    assert.match(await text("#result"),/baseline/);
+    await click('a[href="#memory"]');
+    await page.waitForSelector("#hide");
     assert.deepEqual(errors,[]);
     await page.close();
   }

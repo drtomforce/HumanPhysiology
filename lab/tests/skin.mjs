@@ -288,6 +288,7 @@ async function checkCare(browser,base,dir,timed){
     assert.match(await page.textContent("#careValueB"),/21\.6%/);
     await page.click("#careReset");
     assert.match(await page.textContent("#careAsk"),/Guess first/);
+    await page.locator("#careMinutes").fill("180");
     for(const spf of [15,30,50]){
       await page.selectOption("#careSPF",String(spf));
       for(const percent of [0,70,100]){

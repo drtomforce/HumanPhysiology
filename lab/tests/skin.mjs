@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkRedness(browser,base,dir,timed);
   await checkPigment(browser,base,dir,timed);
   await checkAcne(browser,base,dir,timed);
   await checkHormones(browser,base,dir,timed);
@@ -524,6 +525,81 @@ async function checkPigment(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("pigmentation",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkRedness(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/redness.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/redness.html");
+    await page.waitForFunction(()=>window.rednessModel?.block.sp[0]);
+    assert(await page.isDisabled("#rSpin"));
+    assert.equal(await page.textContent("#rPlay"),"Play");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:join(dir,"redness-flush-"+width+".png"),fullPage:true});
+    const hot=await page.evaluate(()=>rednessModel.flow());
+    await page.locator("#rBase").fill("4");
+    assert.equal(await page.evaluate(()=>rednessModel.state.kind),"base");
+    assert.equal(await page.evaluate(()=>rednessModel.flow()),hot);
+    await page.click("#rHide");
+    assert(await page.evaluate(()=>rednessModel.state.hidden));
+    await page.click("[data-rpart=barrier]");
+    assert(!await page.evaluate(()=>rednessModel.state.hidden));
+    const sheet=await page.evaluate(()=>{
+      const {node,cam,draw,block,state}=rednessModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=node.width*4;c.height=node.height*4;
+      for(const [row,key] of ["base","base","irritation","rosacea"].entries()){
+        if(row===1) document.querySelector("#rHeat").click();
+        if(state.heat!==(row===0)) throw Error("heat toggle");
+        document.querySelector('[data-red="'+key+'"]').click();
+        if(state.tone!==4 || state.kind!==key || !document.querySelector("#rName").textContent.startsWith(document.querySelector("#rTitle").textContent)) throw Error(key);
+        for(const [col,[yaw,pitch]] of [[0,0],[65,35],[180,-20],[-60,55]].entries()){
+          cam.yaw=yaw;cam.pitch=pitch;draw();
+          for(const {mesh} of rednessModel.paths){
+            if(!mesh.sp.every(Number.isFinite)) throw Error("vessel projection");
+            for(let j=1;j<mesh.hp.length;j+=3) if(mesh.hp[j]>=.36) throw Error("vessel in epidermis");
+          }
+          if(!block.hp.every(Number.isFinite)||!block.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(node,col*node.width,row*node.height);
+        }
+      }
+      cam.yaw=-18;cam.pitch=18;draw();
+      return {data:c.toDataURL(),faces:block.drawItems.length+rednessModel.paths.reduce((n,p)=>n+p.mesh.n-1,0)};
+    });
+    console.log("redness",width,sheet.faces,"faces and segments");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"redness-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    assert.equal(await page.getAttribute("#rLines","visibility"),"visible");
+    assert(await page.evaluate(()=>rednessModel.flow()>0 && !rednessModel.state.heat));
+    await page.screenshot({path:join(dir,"redness-rosacea-"+width+".png"),fullPage:true});
+    await page.locator("#rCut").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>rednessModel.cam.yaw),-10);
+    await page.click("#rReset");
+    assert.deepEqual(await page.evaluate(()=>rednessModel.state),{kind:"base",tone:2,phase:.21,heat:true,hidden:false});
+    await page.click("#rPlay");
+    await page.waitForFunction(()=>rednessModel.state.phase!==.21);
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=rednessModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("redness",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

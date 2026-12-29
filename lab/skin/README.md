@@ -122,3 +122,22 @@ See the skin chapter's Melanocyte and Keratinocyte sections for pigment
 transfer and UV signalling. The two linked DermNet topics are further
 reading. The additional clinical descriptions are listed for review in
 3D_DEVELOPMENT.md before promotion.
+
+## Redness and sensitive skin
+
+Open redness.html. Compare Baseline with heat on and off, then repeat
+with Rosacea and Irritated barrier. Hide the epidermis and rotate the
+two rows of capillary loops. Select Barrier to restore the front view.
+
+The heat switch compares snapshots. It changes the feeding arteriole
+width and the speed of markers through each loop. The rosacea example
+retains visible fine vessels at rest. The irritation example retains
+gaps in the illustrated outer layer. The starting tone changes surface
+colours independently of flow. The cutaway makes dermal tissue transparent
+and uses simplified vessel paths. Neither the marker speed nor the vessel
+width is calibrated. The model omits immune cells and sensory nerves.
+step(dt,real) takes seconds and focusPart accepts flow or barrier.
+
+The skin chapter covers heat, vasodilation, free nerve endings and barrier
+permeability. The linked DermNet topics are further reading. Additional
+clinical descriptions in 3D_DEVELOPMENT.md need review before promotion.

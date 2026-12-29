@@ -146,3 +146,15 @@ summary{cursor:pointer;font-weight:600}
  #pigLab .fig-tools button{padding:5px 8px}
  #mPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
 }
+#redLab main{margin:1rem 0}
+#rPair{display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center;margin:1.2rem 0}
+#rMap,#rBase{display:block;width:100%}
+#rKey{background:var(--bg);padding:.85rem;border-radius:10px;font-size:.92rem}
+#redLab .fig-tools{margin:.75rem 0}
+#redLab .hTicks{display:flex;justify-content:space-between}
+@media(max-width:930px){
+ #redLab main{grid-template-columns:1fr}
+ #redLab .fig-tools button{padding:5px 8px}
+ #rPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
+}
+#rHeat[aria-pressed=true]{background:#9e3b2b;color:white;border-color:#9e3b2b} #rTry{padding:.75rem;border-left:3px solid #b75a47;background:var(--bg)}

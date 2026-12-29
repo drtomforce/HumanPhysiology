@@ -162,3 +162,25 @@ or skin health can be inferred. See Status for claims to review.
 
 radianceModel shares cam, draw and step(dt,real) in seconds between
 left and right. focusPart accepts top, edge or angle.
+
+## Elasticity and firmness
+
+Open elasticity.html. Firmness applies the same illustrative pull to
+samples with different resistance. The fractional recovery is identical.
+Ageing and Sun exposure hold initial lift constant and vary the fraction
+of delayed recovery. The age comparison uses fewer collagen bundles in B.
+The UV example uses fragmented bundles and disorganised elastic material.
+These are teaching examples, with no numerical prediction for an individual.
+
+The geometry is a pinched ridge across a strip. Points move upwards and
+inwards. Fibres follow the displaced boundaries and their waviness decreases
+near the peak. The model omits deeper attachments and does not solve tissue
+stress or enforce volume conservation. A weighted sum of two normalised
+exponentials drives the graph and geometry. Both terms start at one and
+end at zero. The weights and playback duration are illustrative. No rate
+is calibrated to human skin. See the skin chapter's Reticular dermis and
+Collagen fibres sections and the age and UV comparison for context.
+
+elasticityModel shares cam, draw and step(dt,real) in seconds between
+left and right. focusPart accepts front, top or angle. Use the recovery
+slider for a static comparison at any point in the cycle.

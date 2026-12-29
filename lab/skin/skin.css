@@ -194,3 +194,14 @@ summary{cursor:pointer;font-weight:600}
  #elasticLab button{padding:5px 8px}
  #elGraph{height:54px}
 }
+#expressionLab main{grid-template-columns:1.35fr 1fr;margin:1rem 0}
+#expressionLab label{display:block;font-weight:600;margin-top:1.4rem}
+#expressionLab input{display:block;width:100%;margin:.5rem 0}
+#xAction,#xGuide{padding:.85rem 1rem;border-radius:10px;font-size:.94rem;background:var(--bg)}
+#xPlay{background:var(--ink);color:var(--bg)}
+#expressionLab h3{margin-bottom:0;font:600 1.25rem var(--serif)}
+@media(max-width:930px){
+ #expressionLab main{grid-template-columns:1fr}
+ #expressionLab button{padding:5px 8px}
+ #expressionLab label{margin-top:.7rem}
+}

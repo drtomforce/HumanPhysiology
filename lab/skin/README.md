@@ -184,3 +184,23 @@ Collagen fibres sections and the age and UV comparison for context.
 elasticityModel shares cam, draw and step(dt,real) in seconds between
 left and right. focusPart accepts front, top or angle. Use the recovery
 slider for a static comparison at any point in the cycle.
+
+## Facial expressions and wrinkles
+
+Open expression.html. Raise the brows or squint. Compare Contract and
+Relax at each resting-line setting. Show muscle maps the approximate
+frontalis or orbicularis oculi fibre direction onto the same surface.
+Repeat movement cycles through contraction and relaxation without changing
+the resting-line setting. The skin chapter describes UV damage and the
+eye and cheek lab illustrates orbicularis oculi. Additional claims on
+movement and persistent lines are listed for review in 3D_DEVELOPMENT.md.
+
+The upper face is a closed horizontal section with flat end caps. A
+procedural relief mesh carries smooth displacement fields for the brows
+and lids, with local furrows and a matching colour map. Iris positions
+are sampled in deformed head coordinates. The muscle view is a schematic
+overlay. The model omits the rest of the head, other muscles, individual
+asymmetry and remodelling over time. Slider levels and the animation
+period are arbitrary. No rate of wrinkle formation is inferred.
+expressionModel exposes node, mesh, cam, draw, step(dt,real) in seconds
+and focusPart("brow" or "eye").

@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkCare(browser,base,dir,timed);
   await checkFace(browser,base,dir,timed);
   const read=file=>readFile(new URL(file,import.meta.url),"utf8");
   const source=await read("../../organs/skin.html");
@@ -219,6 +220,88 @@ async function checkFace(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("face",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkCare(browser,base,dir,timed){
+  const read=file=>readFile(new URL(file,import.meta.url),"utf8");
+  const source=await read("../../organs/skin.html");
+  const script=await read("../skin/care.js");
+  assert(Buffer.byteLength(script)<60000);
+  assert(source.includes(script.match(/const TEWL = .*;/)[0]));
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1100:1020},
+      reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",error=>errors.push(error.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/care.html");
+    await page.waitForFunction(()=>window.careModel?.right.visible && careModel.left.block.sp[0]);
+    const readState=()=>page.evaluate(()=>careModel.state);
+    const shot=async label=>{
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+      await page.screenshot({path:join(dir,"care-"+label+"-"+width+".png")});
+    };
+    assert(await page.locator("#careSpin").isDisabled());
+    assert.equal(await page.textContent("#carePause"),"Play");
+    assert.deepEqual(await readState(),{mode:"barrier",minutes:60,a:16,b:10});
+    await shot("moisturiser");
+    await page.selectOption("#careCondition","healthy");
+    await page.locator("#careMinutes").fill("180");
+    assert.deepEqual(await readState(),{mode:"barrier",minutes:180,a:48,b:18});
+    await page.click("[data-care=binding]");
+    assert(await page.locator("#careMinutes").isHidden());
+    assert.equal((await readState()).a,null);
+    await shot("binding");
+    await page.click("[data-care=sun]");
+    for(const spf of [15,30,50]){
+      await page.selectOption("#careSPF",String(spf));
+      for(const percent of [0,70,100]){
+        await page.locator("#careCoverage").fill(String(percent));
+        const {a,b}=await readState();
+        assert.equal(a,180);
+        assert(Math.abs(b-180*(100-percent+percent/spf)/100)<1e-8);
+        if(spf===30 && percent===70) await shot("sun");
+      }
+    }
+    await page.locator("#careMinutes").fill("0");
+    assert.equal((await readState()).b,0);
+    await page.click("#careReset");
+    assert.equal((await readState()).b,2);
+    await page.locator("#careB").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>careModel.cam.yaw),-14);
+    await page.evaluate(()=>{
+      if(document.documentElement.scrollWidth>innerWidth) throw Error("care overflow");
+      const {left,right,cam,draw,step,focusPart}=careModel;
+      for(const key of ["sun","binding","barrier"]){
+        focusPart(key);
+        for(let i=0;i<36;i++){
+          cam.yaw=i*10;cam.pitch=i%2?70:-30;
+          step(.05,.05);draw();
+          for(const {node,block} of [left,right]){
+            if(!block.sp.every(Number.isFinite)) throw Error("projection");
+            const pixels=node.getContext("2d").getImageData(0,0,node.width,node.height);
+            if(!pixels.data.some(v=>v)) throw Error("blank care view");
+          }
+        }
+      }
+    });
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {draw,cam,step}=careModel;
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("care pair",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

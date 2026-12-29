@@ -674,7 +674,7 @@ console.log("calm body view");
   }).length);
   ok(nSimple < nFull, `Simple shows fewer controls on the first screen (${nSimple} against ${nFull} in Full)`);
   const menu = await p2.evaluate(() => [...document.querySelectorAll(".gx-menu [data-gx-proxy]")].map(b => b.textContent.trim()));
-  ok(["Fact check", "Videos", "Instagram", "Report a problem", "Export"].every(l => menu.includes(l)), `the More menu offers every header button Simple hides (${menu.join(", ")})`);
+  ok(["Fact check", "Videos", "Instagram", "TikTok", "Report a problem", "Export"].every(l => menu.includes(l)), `the More menu offers every header button Simple hides (${menu.join(", ")})`);
   const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p3 = await ctx3.newPage();
   await p3.addInitScript(v => localStorage.setItem("hp.guide", v), JSON.stringify({ seen: true, view: "simple", open: ALL }));
@@ -685,7 +685,7 @@ console.log("calm body view");
     return [...new Set(((document.querySelector("header.top").innerText + " " + document.querySelector(".main").innerText + " " + levels).match(/[A-Za-zÀ-ž₂’'-]+/g) || []))].sort();
   });
   /* the tucked header buttons are in the More menu, not on the page */
-  const tucked = new Set("Fact check Videos Instagram Report a problem Export".split(" "));
+  const tucked = new Set("Fact check Videos Instagram TikTok Report a problem Export".split(" "));
   const lost = full.filter(w => !simple.includes(w) && !tucked.has(w));
   ok(!lost.length, `Simple with every disclosure open has every word Full has${lost.length ? ": missing " + lost.slice(0, 12).join(", ") : ""}`);
   /* the side panel's folds: a system's other journeys, Today's plan, Everyday questions and Look closer */

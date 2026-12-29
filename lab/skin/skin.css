@@ -76,3 +76,21 @@ summary{cursor:pointer;font-weight:600}
   #faceLab #structure{font-size:.8rem;margin:0;padding:.5rem}
   #faceLab label input{scroll-margin-top:60vh}
 }
+#careLab .careNumber{border-top:1px solid var(--line);margin:0;padding-top:.7rem;display:flex;justify-content:space-between;font-size:.9rem}
+.careNumber strong{font-variant-numeric:tabular-nums}
+#careLab [hidden]{display:none}
+#careLab h3{margin:0;font:600 1.24rem var(--serif)}
+#careLab .sliders label{flex-wrap:wrap}
+#careLab output{min-width:4em}
+#careGuide{font-size:.92rem}
+#careResult{border-left:3px solid var(--accent);padding:.5rem 1rem;margin:1rem 0}
+.careNotes{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin:1.35rem 0}
+#careLab details{padding-top:.8rem;border-top:1px solid var(--line)}
+@media(max-width:740px){
+  #careLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+  #careLab .pair section{padding:.45rem}
+  #careLab .pair h3{min-height:3.9em;font-size:1rem}
+  #careLab .careNumber{display:block;font-size:.8rem;min-height:5em}
+  #careLab .careNumber strong{font-size:1rem}
+  #careLab .careNotes{grid-template-columns:1fr;gap:.5rem}
+}

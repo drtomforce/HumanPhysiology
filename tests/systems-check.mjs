@@ -221,8 +221,10 @@ async function infections(page, fail){
   /* wait for the camera to settle back on the whole body */
   await page.waitForFunction(() => { const r = document.querySelectorAll("#scene .im-node")[2].getBoundingClientRect(), k = `${r.x.toFixed(1)},${r.y.toFixed(1)}`;
     const same = window.__nodeAt === k; window.__nodeAt = k; return same; }, null, { polling: 300, timeout: 5000 }).catch(() => {});
-  const box = await page.evaluate(() => { const n = document.querySelectorAll("#scene .im-node")[2], r = n.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
-    return { x, y, hit: document.elementFromPoint(x, y) === n }; });
+  const box = await page.evaluate(() => { const n = document.querySelectorAll("#scene .im-node")[2], r = n.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2,
+    h = document.elementFromPoint(x, y);
+    /* a lymphocyte homing in may be passing over it: the body finds the node by position, so the tap below still works */
+    return { x, y, hit: h === n || !!h && h.matches(".im-dot") }; });
   if (!box.hit) fail("the armpit node is covered, so it can't be tapped");
   await page.mouse.click(box.x, box.y); await page.waitForTimeout(500);
   const tapped = await page.evaluate(() => store.get().infection);

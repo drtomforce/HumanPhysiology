@@ -21,13 +21,13 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 Check and show what exists before adding more.
 
-1. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view).
-2. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, live figure descriptions and a screen-reader pass.
-3. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-4. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
-5. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
-6. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
-7. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+1. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, glossary words as one tab stop and a screen-reader pass.
+2. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
+3. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
+4. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
+5. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
+6. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+7. Only once readers are seen to get stuck at the end of a section: *What next* ([10.1](#101-the-guide)).
 
 ## What a finished deep-dive page includes
 
@@ -42,7 +42,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 7. **Healthy reference** through `OrganPage.delta()`: dashed healthy traces, ▲/▼ readouts and the healthy value in the hero stats.
 8. **Wired into `index.html`**: an entry in `ORGAN_PAGES`, links in both directions that carry `level` and `hour`, and glossary terms for every new word; then `node tools/build-agent-files.mjs`, so the page has its text and data files and is in `llms.txt`.
 9. **README** updated with a row for the page in the organ table: one line, what you can do there.
-10. **Export**: every figure has an id, an `aria-label` and a `data-export-name`; canvases are sized by a helper that reads `window.__exportDpr` and sets `node.__fit`; live recordings are added to the CSV with `OrganPage.exportData()`, and `node tests/export-check.mjs <page>` passes.
+10. **Export**: every figure has an id, an `aria-label` and a `data-export-name`; a figure with no readouts beside it says what it shows now through `O.describe()`; canvases are sized by a helper that reads `window.__exportDpr` and sets `node.__fit`; live recordings are added to the CSV with `OrganPage.exportData()`, and `node tests/export-check.mjs <page>` passes.
 11. **Facts checked** (see `FACTUAL_CHECK.md`): the page's numbers agree with the consistency registry there, the PhD / MD text names its key sources, every ledger row it approves cites sources from `fact-check/sources.json`, with `--by claude-nightly-<date>`, as `--lookup <id>:<locator> --url <the page it fetched> --quote "<text copied from that page>"` only for a passage it actually fetched and read in the session, and as `--memory <id>` otherwise, and after `node fact-check/scan.mjs --update`, `node fact-check/scan.mjs --check --page <id>` passes, or the page is listed as unchecked in `FACTUAL_CHECK.md`. Add the page's drawing and UI constants and functions to `ledger.ignore` in `fact-check/ledger.json`.
 12. **European setting; SI is the source, US units on screen**: the models, the fact-check ledger, CSV headers, the text and data files and the page text are written in SI units alone (glucose and urea in mmol/L, bilirubin and creatinine in µmol/L), with no US conventional units in brackets. Blood pressure stays in mmHg. The UNITS block (`window.Units`, in `organs/_template.html`) shows them in US units when the reader asks, so every displayed value must convert: write a number and its unit together with a word naming the analyte in the same sentence (or a hint, `⟨glucose⟩5.5 mmol/L`); mark a readout split from its unit with `data-units-num` / `data-units-label` or a `data-units` kind around it; draw canvas text through `Units.text()` or `Units.fmt()`; add a new kind to the table in the UNITS block. `node tests/units-check.mjs --report <page>` lists what is left in SI. Where a rule differs by country (a legal limit, a guideline), show the UK value and the usual European one.
 13. **Predict section**: 2–3 questions built on the page's own scenarios, in the format documented above `buildPredict()` in `organs/_template.html`, with `node explore/sync-questions.mjs` run so the hub and the body's side panel list them, and `node tests/questions-check.mjs <page>` passing.
@@ -268,7 +268,7 @@ These span several organs and are best built as their own pages (`explore/<id>.h
   - CSV: convert each column with its header, every cell a plain number (heights in inches, not feet and inches); a quantity whose kind isn't known stays in SI; mark the file name (`-us-units`); make `tools/build-vitals.mjs` force SI, since it reads the same table; update the menu's note, the README, rule 12 and `tests/export-check.mjs`, which now expects the CSV to be the same in both.
   - Recordings and pictures already follow the screen, but canvas text is still SI there: they follow once it converts (*US units* below).
 - **Phones**: labels for the live system's organs; fact pins that keep their size when zoomed; ride cards folded into the clock bar; a test on a real iPhone and Android phone; a "head to hips" crop if readers need a bigger body. On a 1280 × 800 desktop the vitals cards cover the Liver, Kidneys and Bones labels.
-- **Accessibility**, open: the colours inside each system's layer on the body (the nerve fibres' five, the gut's six…) checked for colour blindness, as the system colours were; a live description of what an animated figure without readouts shows (the anatomy figures and the body itself have a fixed label only); glossary words as one tab stop per paragraph rather than one each (the heart's text has about 100); a screen-reader pass with NVDA and VoiceOver. Simplified: no ten colours stay apart for every reader, so four system colours (circulatory, digestive, immune, muscles & skeleton) still look alike with deuteranopia and the name beside each is what tells them apart.
+- **Accessibility**, open: the colours inside each system's layer on the body (the nerve fibres' five, the gut's six…) checked for colour blindness, as the system colours were; glossary words as one tab stop per paragraph rather than one each (the heart's text has about 100); a screen-reader pass with NVDA and VoiceOver, which should also settle whether they read a figure's description while browsing, without the focus. Simplified: an organ's close-up on the body has a label only; no ten colours stay apart for every reader, so four system colours (circulatory, digestive, immune, muscles & skeleton) still look alike with deuteranopia and the name beside each is what tells them apart.
 - **Performance**: `index.html` is ~1.26 MB; the text its first view doesn't need (~0.65 MB) loads afterwards from `static/body-text.js`. Next: the organ close-ups' code and the export menu, keeping the no-build, open-in-a-browser promise.
 - **Glossary**: add every new term from the pages above, with its match forms.
 - **US units** (rule 12): values still shown in SI because their kind isn't known, from `node tests/units-check.mjs --report` (34 on 2026-12-21: sliders' end labels and readouts on blood, homeostasis, pharmacology, liver, pancreas, bones, exercise and fasting); canvas text, which no page draws through `Units` yet (the heart's, lungs' and homeostasis traces and axes first); the hormone kinds (cortisol µg/dL, testosterone ng/dL, oestradiol pg/mL, insulin µIU/mL); `explore/questions.html`, which has no UNITS block. Add a page to `DONE` in the check when it has none left.
@@ -316,9 +316,6 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.1 The guide
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
-
-### 10.2 A calm body view
-- Simple shows 50 controls on the first desktop screen against 74 in Full; 17 are organ dots and 10 the timeline, so a lower budget would have to come from those.
 
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.

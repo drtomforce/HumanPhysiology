@@ -3647,7 +3647,7 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
-  a11y();
+  describeAll(); a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 
@@ -3661,7 +3661,9 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+     the figure draws, and a canvas figure is an image with its aria-label as its name.
+   Any other figure needs a description from the page: O.describe(figure, () => "…"), below
+   (tests/a11y-check.mjs fails without one). */
 function rove(){
   const groups = new Map();
   for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
@@ -3723,6 +3725,30 @@ function describeFigures(){
     f.setAttribute("aria-describedby", ro.id);
   }
 }
+/* O.describe(figure, () => "…"): what an animated figure shows now, in a sentence or two, for a figure with no readouts
+   beside it. figure: an id, a node, or a list where one picture has a 2D and a 3D version. The function reads the
+   model, in SI with the analyte named beside its unit (UNITS JS converts it), and says what is drawn, not why.
+   The text is hidden and not a live region: a screen reader reads it on reaching the figure, and isn't interrupted
+   when it changes. */
+const DESCRIBED = [];
+function describe(figure, says){ DESCRIBED.push({ figure, says, figs: [], last: "" }); }
+/* at start(), when the 3D versions of the figures are there too */
+function describeAll(){
+  const box = document.createElement("div"); box.id = "figNow"; box.hidden = true;
+  for (const d of DESCRIBED){
+    d.figs = [].concat(d.figure).map(f => typeof f === "string" ? document.getElementById(f) : f).filter(Boolean); if (!d.figs.length) continue;
+    /* a <div> each, so that no description is read as the label of the next one's units */
+    const div = document.createElement("div"), p = document.createElement("p");
+    d.text = document.createTextNode(""); p.id = d.figs[0].id + "-now"; p.append(d.text); div.append(p); box.append(div);
+    d.figs.forEach(f => f.setAttribute("aria-describedby", [p.id, f.getAttribute("aria-describedby")].filter(Boolean).join(" ")));
+    sayFigure(d);
+  }
+  if (box.firstChild) document.body.append(box);
+}
+/* last is the text as written: UNITS JS may have changed the node's own */
+function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
+setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
+document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
 function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
@@ -3738,7 +3764,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths, figureView
+  hold, step, exportData, exportLengths, figureView, describe
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -5122,7 +5148,7 @@ function drawFig(){
     p.setAttribute("stroke-dashoffset", (-FIG.phase * 14 * Math.min(3, .4 + w / 4)).toFixed(1));
     if (t) t.textContent = w < .4 ? "" : `${f.label ? f.label + " " : ""}${f.unit === "mmol/h" ? f0(x) : f1(x)} ${f.unit}`;
   }
-  const n = FIG.n, d = Math.floor(o.t / 24), set = (id, a, b = "", c = "") => { n[id].a.textContent = a; n[id].b.textContent = b; n[id].c.textContent = c; };
+  const n = FIG.n, set = (id, a, b = "", c = "") => { n[id].a.textContent = a; n[id].b.textContent = b; n[id].c.textContent = c; };
   set("gut", o.Ra > .3 ? `glucose in ${f0(o.Ra)} g/h` : "empty", o.Fa > .3 ? `fat in ${f1(o.Fa)} g/h` : "");
   set("pancreas", `insulin ${f0(o.I)} pmol/L`, o.L > .55 ? "signal: spend" : o.L < .3 ? "signal: store" : "between meals");
   set("brain", `glucose ${f1(o.Bg)} g/h`, `${f0(100 * o.ks)}% of its fuel from ketones`);
@@ -5133,10 +5159,12 @@ function drawFig(){
   set("kidneys", `${f0(100 * o.renal)}% of the new glucose`, `ketones lost ${f1(o.KUr)} mmol/h`);
   FIG.lm.bar.setAttribute("width", (FIG.lm.w * clamp(o.glP / 100)).toFixed(1));
   FIG.mm.bar.setAttribute("width", (FIG.mm.w * clamp(o.gmP / 100)).toFixed(1));
-  FIG.clock.textContent = `Day ${d} · ${hhmm(o.clock)}`;
+  const c = clockText(o); FIG.clock.textContent = c[0]; FIG.clock2.textContent = c[1]; FIG.clock3.textContent = c[2];
+}
+/* the three lines over the map, also read out by its description, which is kept up while the map is off screen */
+function clockText(o){
   const since = sinceMeal(o);
-  FIG.clock2.textContent = since < 1 ? "eating" : `${f0(since)} h since the last meal`;
-  FIG.clock3.textContent = o.fasting ? (P.sugar ? `fasting, with ${P.sugar} g of glucose a day` : "fasting") : (P.days && o.t >= P.days * 24 ? "eating again" : "eating normally");
+  return [`Day ${Math.floor(o.t / 24)} · ${hhmm(o.clock)}`, since < 1 ? "eating" : `${f0(since)} h since the last meal`, o.fasting ? (P.sugar ? `fasting, with ${P.sugar} g of glucose a day` : "fasting") : (P.days && o.t >= P.days * 24 ? "eating again" : "eating normally")];
 }
 
 /* =========================================================================
@@ -5217,6 +5245,14 @@ function renderRO(){
   O.setStat("gly1", f0(s.gly1), sub("gly1")); O.setStat("ket3", f2(s.ket3), sub("ket3", 2));
   O.setStat("bk3", f0(s.bk3), sub("bk3")); O.setStat("wt7", f1(s.wt7), sub("wt7", 1));
 }
+/* what the figures without readouts show now, for a screen reader (O.describe) */
+function describeNow(){
+  O.describe("fuelFig", () => { const o = now();
+    const [day, meal, plan] = clockText(o);
+    return `${day}: ${plan}${meal === "eating" ? ", at a meal" : `, ${meal}`}. Blood glucose ${f1(o.G)} mmol/L, ketones ${f1(o.K)} mmol/L, insulin ${f0(o.I)} pmol/L. The liver holds ${f0(o.gl)} g of glycogen and ${o.HGO > .2 ? `puts out ${f1(o.HGO)} g of glucose an hour, ${f0(100 * o.gngOut / o.HGO)}% of it newly made` : "is storing glucose"}. The brain burns ${f1(o.Bg)} g of glucose an hour and takes ${f0(100 * o.ks)}% of its fuel from ketones. Fat burned: ${f1(o.fatOx)} g an hour.`; });
+  O.describe("cmpChart", () => Sim.cmp.map((o, i) => { const s = summarise(o, { ...CMP[i] }); return `${CNAME[i]}: blood glucose ${f1(s.glc1)} mmol/L after a day and ${f1(s.glc3)} mmol/L after three, ketones ${f1(s.ket1)} mmol/L and ${f1(s.ket3)} mmol/L.`; }).join(" "));
+}
+describeNow();
 function renderMsg(){
   const s = Sim.s, who = PEOPLE[P.who];
   if (!P.days){ putHTML($("#dMsg"), `<div class="alert"><b>Eating normally</b>Three meals a day: the liver's glycogen fills after each meal and runs down between them and overnight, ketones stay below 0.3 mmol/L and fat and carbohydrate share the work. Set some days without food above to start a fast.</div>`); return; }

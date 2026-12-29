@@ -2481,7 +2481,7 @@ canvas.trace{ display:block; width:100%; }
         "ms": "Now plaque also narrows the artery leading to the hand. The pulse squeezes through a bottleneck and arrives late, small and smoothed out, like a wave behind a harbour wall.",
         "hs": "Stiff arteries plus a narrowing (stenosis) upstream of the probe, such as in the subclavian artery. The pulse is damped: smaller, later, slower to rise, rounded, with no notch. The perfusion index falls. The other arm would look different, which is how this is spotted.",
         "college": "A haemodynamically significant stenosis acts as a resistor–capacitor low-pass filter: amplitude falls, rise time and pulse transit time lengthen, and the waveform turns monophasic. Subclavian stenosis also gives a lower blood pressure in that arm (> 15 mmHg difference between arms is a marker of vascular disease). Same logic applies to toe PPG in leg PAD.",
-        "phd": "Side-to-side differences in amplitude and timing are more informative than absolute shape, because shape varies widely between people. Distal to a stenosis, resting SpO₂ usually stays correct as long as the signal is strong enough to read; the damping changes the shape, not the red/infrared ratio."
+        "phd": "On toe PPGs, a pulse shape outside the healthy range agreed best with a low ankle–brachial index (91% accuracy), and the right–left difference in pulse transit time came close (86%; Allen et al., 2008). Distal to a stenosis, resting SpO₂ usually stays correct as long as the signal is strong enough to read; the damping changes the shape, not the red/infrared ratio."
       },
       "cold": {
         "name": "Cold hands",
@@ -4349,7 +4349,7 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
-  a11y();
+  describeAll(); a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 
@@ -4363,7 +4363,9 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+     the figure draws, and a canvas figure is an image with its aria-label as its name.
+   Any other figure needs a description from the page: O.describe(figure, () => "…"), below
+   (tests/a11y-check.mjs fails without one). */
 function rove(){
   const groups = new Map();
   for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
@@ -4425,6 +4427,30 @@ function describeFigures(){
     f.setAttribute("aria-describedby", ro.id);
   }
 }
+/* O.describe(figure, () => "…"): what an animated figure shows now, in a sentence or two, for a figure with no readouts
+   beside it. figure: an id, a node, or a list where one picture has a 2D and a 3D version. The function reads the
+   model, in SI with the analyte named beside its unit (UNITS JS converts it), and says what is drawn, not why.
+   The text is hidden and not a live region: a screen reader reads it on reaching the figure, and isn't interrupted
+   when it changes. */
+const DESCRIBED = [];
+function describe(figure, says){ DESCRIBED.push({ figure, says, figs: [], last: "" }); }
+/* at start(), when the 3D versions of the figures are there too */
+function describeAll(){
+  const box = document.createElement("div"); box.id = "figNow"; box.hidden = true;
+  for (const d of DESCRIBED){
+    d.figs = [].concat(d.figure).map(f => typeof f === "string" ? document.getElementById(f) : f).filter(Boolean); if (!d.figs.length) continue;
+    /* a <div> each, so that no description is read as the label of the next one's units */
+    const div = document.createElement("div"), p = document.createElement("p");
+    d.text = document.createTextNode(""); p.id = d.figs[0].id + "-now"; p.append(d.text); div.append(p); box.append(div);
+    d.figs.forEach(f => f.setAttribute("aria-describedby", [p.id, f.getAttribute("aria-describedby")].filter(Boolean).join(" ")));
+    sayFigure(d);
+  }
+  if (box.firstChild) document.body.append(box);
+}
+/* last is the text as written: UNITS JS may have changed the node's own */
+function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
+setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
+document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
 function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
@@ -4440,7 +4466,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths, figureView
+  hold, step, exportData, exportLengths, figureView, describe
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -8680,6 +8706,22 @@ function renderArt(){
   const a = O.get(`pulse.arts.${Heart.S.art}`);
   $("#artText").innerHTML = `<p class="lvl" style="margin-top:14px">${esc(a.name)}</p><p class="prose">${O.text(a)}</p>`;
 }
+/* what the figures without readouts show now, for a screen reader (O.describe) */
+function describeNow(){
+  O.describe("anatomyFig", () => { const b = Heart.beat;
+    return `${rhythmName()}, ${Math.round(b.hr)} beats a minute. Each beat fills the left ventricle to ${Math.round(b.edv)} mL and pushes out ${Math.round(b.sv)} mL (${Math.round(b.ef)}%), ${b.co.toFixed(1)} L of blood a minute, at a pressure of ${Math.round(b.sbp)}/${Math.round(b.dbp)} mmHg.`; });
+  /* the coronary figures: what is blocked or narrowed, and the wall short of blood */
+  const wallNow = () => { const n = [...Heart.affectedSegs()].sort((a, b) => a - b), S = Heart.S;
+    return `${S.occl ? `The ${OCCL_LABEL[S.occl]} is ${S.sten >= 100 ? "blocked" : `${S.sten}% narrowed`}` : "Every artery is open"}. ${n.length ? `Short of blood: ${n.length} of the left ventricle's 17 segments (${n.join(", ")})` : "No segment of the left ventricle is short of blood"}.`; };
+  O.describe("corCanvas", () => `${wallNow()} The heart beats ${Math.round(Heart.beat.hr)} times a minute.`);
+  O.describe("bullseye", wallNow);
+  O.describe("ecg12", () => $("#ecg12cap").textContent);
+  O.describe("corFlow", () => { const s = Heart.supply(), narrowed = Heart.S.occl && Heart.S.sten > 0;
+    return `${wallNow()} The wall needs ${s.demand.toFixed(1)} times its resting blood flow, and up to ${(narrowed ? s.supply : s.healthy).toFixed(1)} times can get through.`; });
+  O.describe(["conductionFig", "conduction3d"], () => `Rhythm: ${rhythmName()}. The ventricles beat ${Math.round(Heart.beat.hr)} times a minute; the SA node fires ${Heart.S.rhythm === "saArrest" ? 0 : Math.round(Heart.sinusRate())} times.`);
+  O.describe("apStrip", () => `Rhythm: ${rhythmName()}. The strip shows the last three seconds, with the ventricles beating ${Math.round(Heart.beat.hr)} times a minute.`);
+}
+describeNow();
 function renderPlethRO(){
   const i = plethInfo, r = plethRef, put = (k, html) => { const n = $("#pro-" + k); if (n && n.innerHTML !== html) n.innerHTML = html; };
   const has = v => i && Number.isFinite(v), rv = v => r && Number.isFinite(v) ? v : NaN;

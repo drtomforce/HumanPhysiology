@@ -1586,7 +1586,8 @@ html.rm *{ animation:none !important; transition:none !important; }
 <div class="main">
   <section class="stage" aria-label="The human body through the day">
     <div class="scene-wrap" id="sceneWrap">
-      <svg id="scene" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A see-through human body at the selected time of day"></svg>
+      <svg id="scene" viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A see-through human body at the selected time of day" aria-describedby="sceneNow"></svg>
+      <p id="sceneNow" hidden></p>
       <div class="moment" aria-live="polite">
         <p class="moment-time" id="mTime">07:30</p>
         <p class="moment-phase" id="mPhase">Rest</p>
@@ -13776,6 +13777,47 @@ function cameraFor(s){
   return Camera.focusView({ x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) }, t.zoom || 300);
 }
 
+/* What the body shows now, in words, for a screen reader: the figure's description (#sceneNow), as O.describe gives an
+   organ page's figures. Hidden and not a live region, so it is read on reaching the body and never interrupts.
+   It reads the vitals model's channels, in SI (UNITS JS converts them), and says what is drawn, not why. */
+const BodyNow = (() => {
+  const n0 = x => String(Math.round(x)), n1 = x => x.toFixed(1), of100 = x => n0(100 * clamp(x));
+  /* what the live system animates; hormones and other relative channels are read on a scale of 0 to 100 */
+  const LIVE = {
+    circulatory: p => `Red cells leave the lungs ${n0(p.spo2)}% saturated with oxygen and come back ${n0(p.svo2)}% saturated. Blood flow: ${["brain", "gut", "kidneys", "legs", "arms"].map(k => `${k} ${n1(p.flow[k])}`).join(", ")} L/min.`,
+    nervous: p => `On a scale of 0 to 100, vagal tone is ${of100(p.vagal)} and sympathetic tone ${of100(p.sympathetic)}.`,
+    endocrine: p => `On a scale of 0 to 100: ${[["insulin", "insulin"], ["glucagon", "glucagon"], ["cortisol", "cortisol"], ["melatonin", "melatonin"], ["adrenaline", "adrenaline"], ["growth hormone", "growthHormone"]].map(([l, k]) => `${l} ${of100(p[k])}`).join(", ")}.`,
+    respiratory: p => `Each breath moves ${n0(p.tidalVol)} mL, ${n1(p.ve)} L of air a minute.`,
+    digestive: p => `On a scale of 0 to 100, the stomach's contents are at ${of100(p.stomach)} and the colon's at ${of100(p.colon)}.`,
+    urinary: p => `The kidneys filter ${n0(p.gfr)} mL a minute and make ${n1(p.urineFlow)} mL of urine, at ${n0(p.urineOsm)} mOsm/kg. The bladder is ${of100(p.bladder)}% full.`,
+    immune: p => `Lymph flows back to the blood at ${n1(p.lymphFlow)} mL a minute. The blood holds ${n1(p.neutrophils)} billion neutrophils and ${n1(p.lymphocytes)} billion lymphocytes a litre.`,
+    musculoskeletal: p => `The muscles use ${n0(p.muscleVO2)} mL of oxygen a minute${p.cadence > 1 ? `, at ${n0(p.cadence)} steps a minute, and the ground pushes back with ${n1(p.grf)} times the body's weight` : ""}.`,
+    integumentary: p => `The skin averages a temperature of ${n1(p.skinTemp)} °C, with ${n1(p.skinFlow)} L of blood a minute flowing through it and ${n1(p.sweatRate)} L of sweat an hour.`,
+    reproductive: (p, s) => s.sex === "f" ? `Female, day ${Math.floor(s.cycleDay)} of the cycle: LH ${n1(p.lh)} IU/L, FSH ${n1(p.fsh)} IU/L, oestradiol ${n0(p.oestradiol)} pmol/L, progesterone ${n1(p.progesterone)} nmol/L.` : `Male: testosterone ${n1(p.testosteroneNmol)} nmol/L.`
+  };
+  const name = id => CONTENT.systems[id].name;
+  function say(s){
+    const p = Physio.at(s.hour), asleep = sleepMinute(wrapH(s.hour)) >= 0, others = SYSTEMS.filter(x => s.shown[x.id] && x.id !== s.live).map(x => name(x.id));
+    const out = [`${fmtTime(wrapH(s.hour))}, ${PHASE_BY_ID[p.phase].label.toLowerCase()}${asleep ? `: ${STRINGS.stage[p.sleep.stage]}` : ""}.`];
+    if (s.topic && CONTENT.topics[s.topic]) out.push(`Zoomed in on: ${CONTENT.topics[s.topic].name.toLowerCase()}. The side panel describes it.`);
+    else if (riding(s)) out.push("The camera is following a journey. Its card, after the figure, says where it is.");
+    out.push(`The heart beats ${n0(p.heartRate)} times a minute and pumps ${n1(p.co)} L of blood; ${n0(p.breathRate)} breaths a minute; core temperature ${n1(p.coreTemp)} °C.`);
+    if (s.live) out.push(`Live system: ${name(s.live)}. ${LIVE[s.live](p, s)}`);
+    if (others.length) out.push(`Also drawn, faded and still: ${others.join(", ")}.`);
+    return out.join(" ");
+  }
+  const node = document.createTextNode(""); let last = "";
+  /* last is the text as written: UNITS JS may have changed the node's own */
+  function update(){ const t = say(store.get()); if (t !== last){ last = t; node.data = t; } }
+  function start(){
+    $("#sceneNow").append(node); update();
+    setInterval(() => { if (!document.hidden) update(); }, 2000);
+    $("#scene").addEventListener("focusin", update);
+  }
+  return { start, say };
+})();
+App.bodyNow = BodyNow.say;   /* for tests/a11y-check.mjs */
+
 store.subscribe((s, prev) => {
   if (s.hour !== prev.hour){ Scene.update(s.hour); Vitals.update(Physio.at(s.hour), s.hour); }
   if (s.level !== prev.level) storage.set("humanphysiology.level", s.level);
@@ -14112,6 +14154,7 @@ function init(){
   Controls.sync(s);
   Panel.render(s, true);
   Pins.render(s);
+  BodyNow.start();
   requestAnimationFrame(() => { Camera.go(cameraFor(s), true); Hotspots.place(); });
 
   let resizeT;

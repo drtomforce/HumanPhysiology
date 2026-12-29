@@ -3788,7 +3788,7 @@ function start(){
   if (ALT && sc0 && scenarios().some(x => x.id === sc0)){ applyScenario(sc0); altered(); writeURL(true); }
   all();
   loop();
-  a11y();
+  describeAll(); a11y();
   if (location.hash){ const t = document.getElementById(location.hash.slice(1)); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
 }
 
@@ -3802,7 +3802,9 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name. */
+     the figure draws, and a canvas figure is an image with its aria-label as its name.
+   Any other figure needs a description from the page: O.describe(figure, () => "…"), below
+   (tests/a11y-check.mjs fails without one). */
 function rove(){
   const groups = new Map();
   for (const n of $$("[data-part]")){ const g = n.closest("svg") || n.parentElement; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(n); }
@@ -3864,6 +3866,30 @@ function describeFigures(){
     f.setAttribute("aria-describedby", ro.id);
   }
 }
+/* O.describe(figure, () => "…"): what an animated figure shows now, in a sentence or two, for a figure with no readouts
+   beside it. figure: an id, a node, or a list where one picture has a 2D and a 3D version. The function reads the
+   model, in SI with the analyte named beside its unit (UNITS JS converts it), and says what is drawn, not why.
+   The text is hidden and not a live region: a screen reader reads it on reaching the figure, and isn't interrupted
+   when it changes. */
+const DESCRIBED = [];
+function describe(figure, says){ DESCRIBED.push({ figure, says, figs: [], last: "" }); }
+/* at start(), when the 3D versions of the figures are there too */
+function describeAll(){
+  const box = document.createElement("div"); box.id = "figNow"; box.hidden = true;
+  for (const d of DESCRIBED){
+    d.figs = [].concat(d.figure).map(f => typeof f === "string" ? document.getElementById(f) : f).filter(Boolean); if (!d.figs.length) continue;
+    /* a <div> each, so that no description is read as the label of the next one's units */
+    const div = document.createElement("div"), p = document.createElement("p");
+    d.text = document.createTextNode(""); p.id = d.figs[0].id + "-now"; p.append(d.text); div.append(p); box.append(div);
+    d.figs.forEach(f => f.setAttribute("aria-describedby", [p.id, f.getAttribute("aria-describedby")].filter(Boolean).join(" ")));
+    sayFigure(d);
+  }
+  if (box.firstChild) document.body.append(box);
+}
+/* last is the text as written: UNITS JS may have changed the node's own */
+function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
+setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
+document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
 function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
@@ -3879,7 +3905,7 @@ return {
   inspector: (node, extra) => { node.__extra = extra; },
   alter, altered, fill, changed, delta,
   predict: { questions, find: findWatch, done: qDone, open: openQ },
-  hold, step, exportData, exportLengths, figureView
+  hold, step, exportData, exportLengths, figureView, describe
 };
 })();
 /* ===== ORGAN ENGINE JS · END ===== */
@@ -5312,8 +5338,12 @@ function drawFig(){
     t.setAttribute("x", (x + 2).toFixed(1)); t.textContent = w > 54 ? `${BAR[j][2]} ${f0(100 * (o[k] || 0) / tot)}%` : w > 26 ? `${f0(100 * (o[k] || 0) / tot)}%` : "";
     x += w;
   });
-  FIG.clock.textContent = m < 0 ? `Resting, ${mmss(-m)} to go` : m < P.dur ? `Minute ${mmss(m)} of ${P.dur}` : `Recovery, ${mmss(m - P.dur)} after`;
-  FIG.clock2.textContent = `${H.name}${P.beta ? " on a β-blocker" : ""}, ${m >= 0 && m < P.dur ? paceLabel(P.pace) : "sitting down"}`;
+  const c = clockText(m); FIG.clock.textContent = c[0]; FIG.clock2.textContent = c[1];
+}
+/* the two lines over the map, also read out by its description, which is kept up while the map is off screen */
+function clockText(m){
+  return [m < 0 ? `Resting, ${mmss(-m)} to go` : m < P.dur ? `Minute ${mmss(m)} of ${P.dur}` : `Recovery, ${mmss(m - P.dur)} after`,
+    `${PEOPLE[P.who].name}${P.beta ? " on a β-blocker" : ""}, ${m >= 0 && m < P.dur ? paceLabel(P.pace) : "sitting down"}`];
 }
 
 /* =========================================================================
@@ -5405,6 +5435,13 @@ function renderRO(){
   O.setStat("co", f1(s.coPk), sub("coPk", 1)); O.setStat("mus", f0(s.musPk), sub("musPk"));
   O.setStat("tc", f1(s.tcPk), sub("tcPk", 1)); O.setStat("sweat", f1(s.sweat), sub("sweat", 1));
 }
+/* what the figures without readouts show now, for a screen reader (O.describe) */
+function describeNow(){
+  O.describe("mapFig", () => { const o = now();
+    return `${clockText(minAt()).join(". ")}. The heart beats ${f0(o.HR)} times a minute and pumps ${f1(o.CO)} L/min, ${f0(100 * o.muscle / o.CO)}% of it to the muscles. Breathing ${f0(o.VE)} L/min, blood lactate ${f1(o.L)} mmol/L, core temperature ${f1(o.Tc)} °C, sweat ${f2(o.sweatRate)} L/h. Glycogen left: ${f0(o.gmP)}% in the muscles, ${f0(o.glP)}% in the liver.${o.why ? ` ${WHY[o.why][0].toUpperCase() + WHY[o.why].slice(1)}.` : ""}`; });
+  O.describe("rampChart", () => rampRows().map(r => `${r.name}: ${f0(r.vo2max)} mL/kg/min at most, ${r.lt == null ? "lactate stays under 4 mmol/L" : `lactate reaches 4 mmol/L at ${f1(r.lt)} km/h`}, fastest pace held ${f1(r.top)} km/h.`).join(" "));
+}
+describeNow();
 function renderMsg(){
   const s = Sim.s, H = PEOPLE[P.who], pct = 100 * s.iDem, bits = [];
   bits.push(`<div class="alert"><b>${esc(H.name)}${P.beta ? " on a β-blocker" : ""}, ${paceLabel(P.pace)} for ${durLabel(P.dur)}</b>That pace asks for ${f0(pct)}% of this person's VO₂max. ${pct > 100 ? "More than the heart and lungs can deliver: the rest comes from stores that last minutes." : pct > 100 * H.lt2 ? "Above the critical intensity, so a reserve is draining from the first minute." : pct > 100 * H.lt1 ? "Between the two lactate thresholds: hard, but it can be held." : "Below the first lactate threshold: easy, mostly on fat."}</div>`);

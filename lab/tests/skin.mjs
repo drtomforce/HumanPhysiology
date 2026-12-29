@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkRadiance(browser,base,dir,timed);
   await checkRedness(browser,base,dir,timed);
   await checkPigment(browser,base,dir,timed);
   await checkAcne(browser,base,dir,timed);
@@ -600,6 +601,81 @@ async function checkRedness(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("redness",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkRadiance(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/radiance.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/radiance.html");
+    await page.waitForFunction(()=>window.radianceModel?.right.visible&&radianceModel.left.mesh.sp[0]);
+    assert(await page.isDisabled("#gSpin"));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const shot=async label=>{
+      await page.evaluate(()=>radianceModel.draw());
+      await page.screenshot({path:join(dir,"radiance-"+label+"-"+width+".png"),fullPage:true});
+    };
+    const compare=()=>page.evaluate(()=>{
+      const {left,right,draw}=radianceModel;draw();
+      return [left.mesh.hp.every((v,i)=>v===right.mesh.hp[i]),left.node.toDataURL()===right.node.toDataURL()];
+    });
+    await shot("oil");
+    assert.deepEqual(await compare(),[true,false]);
+    await page.click("#gCopy");
+    assert.deepEqual(await compare(),[true,true]);
+    await page.locator("#gWater").fill("0");
+    assert.deepEqual(await compare(),[false,false]);
+    await page.locator("#gOil").fill("1");
+    assert.deepEqual(await page.evaluate(()=>radianceModel.state.a),{water:2,oil:4});
+    await page.click("[data-glow=water]");
+    await shot("water");
+    const shape=()=>page.evaluate(()=>Array.from(radianceModel.right.mesh.hp));
+    const before=await shape();
+    await page.locator("#gLight").fill("90");
+    await compare();assert.deepEqual(await shape(),before);
+    await page.click("[data-glow=both]");
+    await shot("both");
+    const sheet=await page.evaluate(()=>{
+      const {left,right,cam,draw}=radianceModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      const {width:w,height:h}=left.node;c.width=w*2;c.height=h*4;
+      for(const [row,[yaw,pitch]] of [[0,0],[65,35],[180,-20],[-60,75]].entries()){
+        cam.yaw=yaw;cam.pitch=pitch;draw();
+        for(const [i,p] of [left,right].entries()){
+          if(!p.mesh.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(p.node,i*w,row*h);
+        }
+      }
+      return {data:c.toDataURL(),faces:2*(3*left.mesh.drawItems.length+3)};
+    });
+    console.log("radiance",width,sheet.faces,"faces at most");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"radiance-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    await page.locator("#gA").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>radianceModel.cam.yaw),-52);
+    await page.click("#gReset");
+    assert.deepEqual(await page.evaluate(()=>radianceModel.state),{a:{water:2,oil:0},b:{water:2,oil:4},angle:52});
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=radianceModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("radiance",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

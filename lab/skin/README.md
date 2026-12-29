@@ -141,3 +141,24 @@ step(dt,real) takes seconds and focusPart accepts flow or barrier.
 The skin chapter covers heat, vasodilation, free nerve endings and barrier
 permeability. The linked DermNet topics are further reading. Additional
 clinical descriptions in 3D_DEVELOPMENT.md need review before promotion.
+
+## Radiance and texture
+
+Open radiance.html. More oil holds water constant. More water holds oil
+constant and sets the lamp low to reveal relief. Dry and shiny combines
+low water with high oil. Use B as reference copies both settings without
+moving the camera or lamp. Both patches share the same pore positions,
+directional light and viewing angle. The lamp elevation is measured from
+the plane of the skin. Use Profile to inspect the displaced top edge.
+
+The stratum corneum and sebaceous gland sections of the skin chapter
+supply the anatomical context. This qualitative optics demonstration
+models water as a change in fine relief and oil as a change in specular
+strength. A deterministic normal map adds fine grooves to the strip mesh.
+Diffuse and Blinn–Phong terms are evaluated on the upper surface. The
+simplified cut faces use fixed lighting. The slider scales, pore spacing
+and highlights are illustrative. No individual hydration, oil output
+or skin health can be inferred. See Status for claims to review.
+
+radianceModel shares cam, draw and step(dt,real) in seconds between
+left and right. focusPart accepts top, edge or angle.

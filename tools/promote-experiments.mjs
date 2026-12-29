@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/* Puts the lab's skin and cognition experiments into experiments/, the copy that the organ pages open in a frame:
+     node tools/promote-experiments.mjs           write experiments/skin, brain and shared from lab/ (owner only, see 3D_DEVELOPMENT.md)
+     node tools/promote-experiments.mjs --check   only say which files the lab has changed since (exit 1 if any)
+   The site never loads from lab/, so work there reaches readers only when this is run. The models are copied unchanged, but for links and words
+   about the lab. The pages lose
+   the lab's header and get one bar with a menu instead (experiments/host.js and host.css, which are written by hand and not touched here).
+   Every replacement must match, so a lab page that changed shape stops the script instead of being published half converted. */
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), ".."), check = process.argv.includes("--check");
+const lab = f => readFileSync(join(root, "lab", f), "utf8"), out = new Map();
+function swap(text, pairs, where){
+  for (const [from, to] of pairs){
+    if (typeof from === "string" ? !text.includes(from) : !from.test(text)) throw Error(`${where}: nothing matches ${from}`);
+    text = text.replace(from, () => to);
+  }
+  return text;
+}
+const HEADER = /<header>.*<\/header>/;
+const head = where => [['href="../shared/style.css">', 'href="../shared/style.css"><link rel="stylesheet" href="../host.css">'], [/<title>.*<\/title>/, `<title>${where}</title>`]];
+
+/* ----- skin: a page for each experiment, in the order of the menu ----- */
+const SKIN = [
+  ["Care", [["care", "Moisturiser and sunscreen"], ["ingredients", "Skincare ingredients"]]],
+  ["Look and feel", [["acne", "Pores and acne"], ["pigment", "Pigmentation"], ["redness", "Redness"], ["radiance", "Radiance and texture"]]],
+  ["Ageing", [["compare", "Age and sun exposure"], ["elasticity", "Elasticity and firmness"], ["expression", "Expression lines"], ["face", "Eye and cheek"], ["support", "Facial support"], ["hormones", "Menopause"]]]
+];
+const all = SKIN.flatMap(([, list]) => list);
+const bar = id => `<header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment">
+${SKIN.map(([group, list]) => `<optgroup label="${group}">${list.map(([x, name]) => `<option value="${x}"${x === id ? " selected" : ""}>${name}</option>`).join("")}</optgroup>`).join("\n")}
+</select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position">${all.findIndex(([x]) => x === id) + 1} / ${all.length}</span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>`;
+for (const [id, name] of all){
+  const where = `skin/${id === "compare" ? "index" : id}.html`; let html = lab(where);
+  if (id === "compare")   /* the first half of the lab's own start page. The other half is the page's 2D figure beside a 3D model of it */
+    html = swap(html, [
+      [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="appearance.js"></script>\n</html>\n`],
+      [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"], [" The anatomy experiment below has its own controls.", ""]
+    ], where);
+  html = swap(html, [...head(name), [HEADER, bar(id)]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
+  out.set(`skin/${id}.html`, html);
+  for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) if (js !== "base.js") out.set(`skin/${js}`, lab(`skin/${js}`));
+}
+/* what the comparison of age and sunlight uses from the rest of the lab's start page */
+const line = (file, start) => { const l = lab(file).split("\n").find(l => l.startsWith(start)); if (!l) throw Error(`${file}: no line starts with ${start}`); return l; };
+out.set("skin/base.js", ["const $ = s=>document.querySelector(s);", line("skin/reference.js", "const clamp ="), line("skin/reference.js", "const seeded ="), line("skin/page.js", "const motion=")].join("\n") + "\n");
+out.set("skin/skin.css", lab("skin/skin.css"));
+
+/* ----- brain: one page, whose own menu switches between the experiments ----- */
+{
+  const where = "brain/cognition.html", html = lab(where), nav = html.match(/<nav aria-label="Experiments">[\s\S]*?<\/nav>/)?.[0];
+  if (!nav) throw Error(`${where}: no menu`);
+  out.set(where, swap(html, [...head("Cognition in 3D"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav}</header><script src="../host.js"></script>`]], where));
+  for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`brain/${js}`, lab(`brain/${js}`));
+  /* the lab's own pages of the neuron and the eyes are live as 3D figures on the organ pages */
+  out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [
+    ['"closeup.html","See the whole neuron"', '"../../organs/brain.html?view=full#anatomy","See the whole neuron"'],
+    ['"closeup.html","Explore neural signals"', '"../../organs/brain.html?view=full#signals","Explore neural signals"'],
+    ['"../eyes/index.html"', '"../../organs/eyes.html"']], "brain/cognition.js"));
+  out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [["the deep sleep EEG in the brain lab.", "the deep sleep EEG on the brain page."]], "brain/cognition.js"));
+  out.set("brain/behaviour.js", swap(out.get("brain/behaviour.js"), [["are estimates from the brain lab.", "are the brain page’s estimates."]], "brain/behaviour.js"));
+  out.set("brain/cognition.css", lab("brain/cognition.css"));
+}
+for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
+
+const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
+const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));
+if (check){
+  if (stale.length || gone.length){ console.log(`The lab has changed since the last promotion:\n  ${[...stale, ...gone].join("\n  ")}`); process.exit(1); }
+  console.log("experiments/ matches the lab.");
+} else {
+  for (const f of stale){ mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), out.get(f)); }
+  for (const f of gone) rmSync(join(dir, f));
+  console.log(`${stale.length} files written, ${gone.length} removed. Now run node tests/experiments-check.mjs`);
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiance and texture</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../host.css"><link rel="stylesheet" href="skin.css">
+<header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment">
+<optgroup label="Care"><option value="care">Moisturiser and sunscreen</option><option value="ingredients">Skincare ingredients</option></optgroup>
+<optgroup label="Look and feel"><option value="acne">Pores and acne</option><option value="pigment">Pigmentation</option><option value="redness">Redness</option><option value="radiance" selected>Radiance and texture</option></optgroup>
+<optgroup label="Ageing"><option value="compare">Age and sun exposure</option><option value="elasticity">Elasticity and firmness</option><option value="expression">Expression lines</option><option value="face">Eye and cheek</option><option value="support">Facial support</option><option value="hormones">Menopause</option></optgroup>
+</select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position">6 / 12</span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>
+<article id="glowLab">
+<h1>Radiance and texture</h1>
+<p>Can skin look shiny and still feel dry? Compare the same patch under one lamp. Change the water held in the outer layer and the oil on top.</p>
+<div class="bar">
+<div role="group" aria-label="Examples"><button data-glow="oil">More oil</button><button data-glow="water">More water</button><button data-glow="both">Dry and shiny</button></div>
+<div role="group" aria-label="Linked views"><button data-gview="angle">Oblique</button><button data-gview="top">Above</button><button data-gview="edge">Profile</button><button id="gSpin" aria-pressed="false">Spin</button></div>
+</div>
+<div class="pair">
+<section><h3>A · Reference</h3>
+<canvas id="gA" role="img" aria-label="Reference skin surface" aria-describedby="gDescA" tabindex="0" data-export-name="Reference skin"></canvas>
+<p id="gDescA"></p></section>
+<section><h3>B · Your settings</h3>
+<canvas id="gB" role="img" aria-label="Adjustable skin surface" aria-describedby="gDescB" tabindex="0" data-export-name="Adjusted skin"></canvas>
+<p id="gDescB"></p></section>
+</div>
+<small>Drag either patch or use the arrow keys to turn both together.</small>
+<div class="gInputs">
+<label>Water in B<input type="range" min="0" max="4" value="2" id="gWater"><span class="hTicks"><span>Drier</span><span>More hydrated</span></span></label>
+<label>Surface oil on B<input type="range" min="0" max="4" value="4" id="gOil"><span class="hTicks"><span>Less oil</span><span>More oil</span></span></label>
+<label>Light on both · <output id="gAngle" for="gLight"></output><input type="range" min="10" max="90" value="52" id="gLight"><span class="hTicks"><span>Grazing</span><span>Overhead</span></span></label>
+</div>
+<div class="fig-tools"><button id="gCopy">Use B as reference</button><button id="gReset">Reset</button></div>
+<p id="gNote" aria-live="polite"></p>
+<div class="careNotes"><div><h3>Where water sits</h3><p>The stratum corneum is the outermost layer of skin. When it dries out, fine ridges and flakes can become more visible. Low light casts stronger contrasts across those ridges.</p></div>
+<div><h3>Where shine comes from</h3><p>Sebaceous glands release an oily mixture called sebum. A surface film can give a bright reflection at certain angles. A photograph alone cannot tell you how much water the outer layer holds.</p></div></div>
+<details><summary>Sources and model limits</summary>
+<p>See <a href="../../organs/skin.html#anatomy">skin anatomy</a>, <a href="acne.html">sebum flow</a> and the <a href="care.html">moisturiser experiments</a>.</p>
+<p>The two patches share one pore pattern. Water changes fine relief and oil changes the strength of the reflected highlight. The lamp angle is measured above a flat surface. The cut edges show simplified layers under fixed lighting. This illustration omits subsurface light scattering and individual variation. The sliders use relative settings. Radiance is a visual impression without a clinical score here.</p></details>
+</article><script src="../shared/r3d.js"></script><script src="radiance.js"></script></html>

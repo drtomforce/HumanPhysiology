@@ -1,0 +1,151 @@
+# Facts behind the experiments
+
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 18 cognition experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+
+## Changed
+
+| Where | Was | Now | Why |
+|---|---|---|---|
+| Virtual skincare | Large trials found that emollient use from birth did not prevent eczema | Probably does not, but two later trials found fewer cases | Outdated: STOP-AD (2023) and CASCADE (2025). The skin page said the same and is corrected too |
+| The brain during exercise | A walking programme enlarged the front of the hippocampus | The same, plus: pooled trials found no clear effect on the whole hippocampus | Misleading: one positive trial, without the later analyses |
+| Pigmentation | A tan offers limited protection | Little protection, roughly that of an SPF 2 sunscreen | Imprecise |
+
+## Looked up
+
+Read as abstracts in Europe PMC, and each quote matched against the abstract by script. An abstract supports the general point, not every detail of the wording on the page.
+
+### Skincare
+
+| Claim | Source | Quote |
+|---|---|---|
+| Emollients slow water loss through eczematous skin | [Yang 2026](https://europepmc.org/article/MED/42809766) | emollients can reduce TEWL values and improve skin hydration in patients with AD |
+| Emollient use in healthy babies probably does not prevent eczema (2022 review) | [Kelleher 2022](https://doi.org/10.1002/14651858.cd013534.pub3) | probably not effective for preventing eczema |
+| One later trial found fewer cases (STOP-AD) | [Ní Chaoimh 2023](https://doi.org/10.1111/all.15491) | reduces the incidence of AD in the first year of life in high-risk infants |
+| Another later trial found fewer cases (CASCADE) | [Simpson 2025](https://doi.org/10.1001/jamadermatol.2025.2357) | reduced the cumulative incidence of AD at age 24 months |
+| SPF is tested at 2 mg/cm², and thinner layers protect less | [Schalka 2009](https://doi.org/10.1111/j.1600-0781.2009.00408.x) | the SPF decreased when the amount of sunscreen applied was decreased |
+| Reapply after swimming, sweating or towelling | [Diffey 2001](https://doi.org/10.1067/mjd.2001.117385) | Further reapplication is necessary after vigorous activity that could remove sunscreen, such as swimming, toweling, or excessive sweating |
+
+### Ingredients
+
+| Claim | Source | Quote |
+|---|---|---|
+| Tretinoin improves fine wrinkles in sun-damaged skin | [Sitohang 2022](https://doi.org/10.1097/jw9.0000000000000003) | topical tretinoin was efficacious in improving clinical appearance of photoaging in terms of wrinkling |
+| Tretinoin causes peeling and dryness | [Weiss 2006](https://europepmc.org/article/MED/17243432) | statistically significant only for peeling |
+| A topical vitamin C trial improved sun-damaged skin | [Humbert 2003](https://doi.org/10.1034/j.1600-0625.2003.00008.x) | a significant improvement, in terms of the 'global score', on the vitamin C-treated side |
+| The benefit of topical vitamin C is uncertain | [Pullar 2017](https://doi.org/10.3390/nu9080866) | poorly understood |
+| Niacinamide reduces pigment transfer in cell models | [Hakozaki 2002](https://doi.org/10.1046/j.1365-2133.2002.04834.x) | 35-68% inhibition of melanosome transfer in the coculture model |
+| Niacinamide reduced visible pigmentation in trials | [Hakozaki 2002](https://doi.org/10.1046/j.1365-2133.2002.04834.x) | niacinamide significantly decreased hyperpigmentation and increased skin lightness compared with vehicle alone after 4 weeks of use |
+| Hyaluronic acid creams improve hydration | [Pavicic 2011](https://europepmc.org/article/MED/22052267) | significant improvement in skin hydration and elasticity |
+| AHA creams help modestly | [Stiller 1996](https://doi.org/10.1001/archderm.1996.03890300047009) | are modestly useful in ameliorating some of the signs of chronic cutaneous photodamage |
+| Glycolic acid loosens the outermost cells | [Fartasch 1997](https://doi.org/10.1007/s004030050212) | enhanced desmosomal breakdown, promoting loss of cohesion and desquamation |
+| Glycolic acid raises UV sensitivity, for up to a week after stopping | [Kaidbey 2003](https://doi.org/10.1034/j.1600-0781.2003.00013.x) | No differences in SBCs or MEDs were evident after a week of discontinued treatments |
+
+### Acne
+
+| Claim | Source | Quote |
+|---|---|---|
+| Androgens raise sebum output and bacteria colonise the follicle | [Williams 2012](https://doi.org/10.1016/s0140-6736(11)60321-8) | androgen-induced increased sebum production, altered keratinisation, inflammation, and bacterial colonisation of hair follicles |
+| A whitehead is covered and a blackhead is open | [Traini 2026](https://doi.org/10.1111/srt.70371) | Closed comedones appeared as cystic, keratin-filled structures beneath intact epidermis |
+
+### Pigmentation
+
+| Claim | Source | Quote |
+|---|---|---|
+| UV damages DNA without burning | [Sheehan 2002](https://doi.org/10.1046/j.1523-1747.2002.01681.x) | DNA photodamage accumulates in both skin types with repeated, suberythemal doses of solar simulated radiation |
+| A tan gives about SPF 2 | [Sheehan 2002](https://doi.org/10.1046/j.1523-1747.2002.01681.x) | Protection factors for erythema and thymine dimers were calculated and shown to be about 2 in both skin types |
+| Marks after inflammation can involve the epidermis or the dermis | [Morin 2026](https://europepmc.org/article/MED/43048361) | PIH can involve the epidermis, dermis, or both |
+
+### Redness
+
+| Claim | Source | Quote |
+|---|---|---|
+| Persistent central redness is a main sign of rosacea | [Tan 2017](https://doi.org/10.1111/bjd.15122) | persistent, centrofacial erythema associated with periodic intensification |
+| Redness is harder to see in darker skin | [Maliyar 2022](https://doi.org/10.7573/dic.2021-11-1) | the centrofacial erythema can be masked and difficult to appreciate |
+| Skin can sting while looking normal | [Misery 2017](https://doi.org/10.2340/00015555-2397) | The skin can appear normal or be accompanied by erythema |
+
+### Radiance
+
+| Claim | Source | Quote |
+|---|---|---|
+| Drier skin is rougher | [Eberlein-König 2000](https://doi.org/10.1080/000155500750042943) | Measurement of skin roughness also revealed a significant linear relationship with skin dryness |
+| More surface oil gives more shine | [Kohli 2021](https://doi.org/10.1007/s00403-020-02070-5) | strong correlation between the quantitative skin surface oiliness measurements and the clinical assessments |
+
+### Elasticity, ageing and UV
+
+| Claim | Source | Quote |
+|---|---|---|
+| Elastic recovery falls with age | [Escoffier 1989](https://doi.org/10.1016/0022-202x(89)90058-4) | its elasticity or recovery capacities, which decrease from an early age |
+| Collagen production falls with age | [Varani 2006](https://doi.org/10.2353/ajpath.2006.051302) | Reduced synthesis of collagen types I and III is characteristic of chronologically aged skin |
+| Sun damage fragments collagen and leaves abnormal elastic material | [Shao 2019](https://doi.org/10.1111/exd.13728) | Fragmentation of collagen fibrils and aberrant elastic material (solar elastosis) |
+
+### Expression, face and support
+
+| Claim | Source | Quote |
+|---|---|---|
+| Crow's feet depend on orbicularis oculi (surgery that removed part of it softened them) | [Altwijri 2026](https://doi.org/10.1097/iop.0000000000003293) | Significant improvement in crow's feet severity was observed |
+| Repeated muscle contraction contributes to wrinkles | [Small 2026](https://europepmc.org/article/MED/42202343) | Facial wrinkles are formed by dermal atrophy and repetitive contraction of underlying musculature |
+| Cheek fat shifts down and changes volume with age | [Gierloff 2012](https://doi.org/10.1097/prs.0b013e3182362b96) | an inferior migration of the midfacial fat compartments and an inferior volume shift within the compartments during aging |
+| Parts of the facial skeleton resorb with age | [Mendelson 2012](https://doi.org/10.1007/s00266-012-9904-3) | certain areas of the facial skeleton undergo resorption with aging |
+| Under-eye darkness can come from pigment, vessels or structure | [Samaan 2022](https://doi.org/10.1016/j.fsc.2022.03.005) | Classification of POH is divided into pigmented, vascular, structural, and mixed subtypes |
+| Jowls need changes in several layers | [Pensalfini 2026](https://doi.org/10.1016/j.jid.2025.09.368) | biomechanical alterations of the cutis, subcutis, and dermal anchoring structures are necessary conditions toward recapitulating jowl formation |
+
+### Menopause
+
+| Claim | Source | Quote |
+|---|---|---|
+| A flush is widened vessels and sweating | [Freedman 2014](https://doi.org/10.1016/j.jsbmb.2013.08.010) | profuse sweating, peripheral vasodilation, and feelings of intense, internal heat |
+
+### Cognition
+
+| Claim | Source | Quote |
+|---|---|---|
+| No one is globally left-brained or right-brained | [Nielsen 2013](https://doi.org/10.1371/journal.pone.0071275) | our data are not consistent with a whole-brain phenotype of greater "left-brained" or greater "right-brained" network strength |
+| Reappraisal lowers amygdala activity | [Buhle 2014](https://doi.org/10.1093/cercor/bht154) | attenuate activity in the amygdala |
+| Dopamine neurons signal prediction errors | [Schultz 1997](https://doi.org/10.1126/science.275.5306.1593) | signals changes or errors in the predictions of future salient and rewarding events |
+| Prefrontal cortex supports working memory | [D'Esposito 2015](https://doi.org/10.1146/annurev-psych-010814-015031) | exerts control over behavior by biasing the salience of mnemonic representations |
+| Acute stress impairs working memory | [Shields 2016](https://doi.org/10.1016/j.neubiorev.2016.06.038) | stress impaired working memory and cognitive flexibility |
+| Cortisol limits its own release | [Herman 2016](https://doi.org/10.1002/cphy.c150015) | Stress responses are inhibited by negative feedback mechanisms |
+| The habit circuit runs through the basal ganglia | [Yin 2006](https://doi.org/10.1038/nrn1919) | the neural basis of habit formation |
+| Word meaning uses temporal and frontal regions | [Binder 2009](https://doi.org/10.1093/cercor/bhp055) | middle temporal gyrus |
+| Abilities peak at different ages | [Hartshorne 2015](https://doi.org/10.1177/0956797614567339) | still others do not peak until subjects reach their 40s or later |
+| Spindles come from thalamus and cortex | [Fernandez 2020](https://doi.org/10.1152/physrev.00042.2018) | the strength and malleability of thalamocortical circuits |
+| Deep sleep replays and stabilises memories | [Rasch 2013](https://doi.org/10.1152/physrev.00032.2012) | Consolidation originates from reactivation of recently encoded neuronal memory representations, which occur during SWS |
+| Sleep pressure and the body clock interact | [Borbély 2022](https://doi.org/10.1111/jsr.13598) | interacts with a process controlled by the circadian pacemaker |
+| Sleep loss affects attention and working memory | [Krause 2017](https://doi.org/10.1038/nrn.2017.55) | the consequences of SD on attention and working memory |
+| Prefrontal cortex contributes to valuing options | [Bartra 2013](https://doi.org/10.1016/j.neuroimage.2013.02.063) | ventromedial prefrontal cortex and anterior ventral striatum |
+| Brain activity tracks the value of delayed rewards | [Kable 2007](https://doi.org/10.1038/nn2007) | tracks the revealed subjective value of delayed monetary rewards |
+| The default mode network is active in self-generated thought | [Andrews-Hanna 2014](https://doi.org/10.1111/nyas.12360) | playing a key role in internally directed or self-generated thought |
+| The default mode network is active in rumination | [Zhou 2020](https://doi.org/10.1016/j.neuroimage.2019.116287) | Results confirm the suspected association between rumination and DMN activation |
+| Noticing a lapse of attention engages the salience network | [Hasenkamp 2012](https://doi.org/10.1016/j.neuroimage.2011.07.008) | in salience network regions during awareness of mind wandering |
+| A face alone does not reveal an emotion | [Barrett 2019](https://doi.org/10.1177/1529100619832930) | similar configurations of facial movements variably express instances of more than one emotion category |
+| The brain's glucose use stays steady when blood glucose rises | [Hasselbalch 2001](https://doi.org/10.1210/jcem.86.5.7490) | hyperglycemia did not change global CBF or CMR(glc) |
+| Brain blood flow falls back in very hard exercise | [Ogoh 2009](https://doi.org/10.1152/japplphysiol.00573.2009) | CBF decreases toward baseline values because of lower Pa(CO(2)) via hyperventilation-induced cerebral vasoconstriction |
+| The brain takes up lactate in exercise | [Overgaard 2012](https://doi.org/10.1096/fj.11-191999) | during physical exercise there is a cerebral uptake of lactate |
+| A walking programme enlarged the anterior hippocampus | [Erickson 2011](https://doi.org/10.1073/pnas.1015950108) | aerobic exercise training increases the size of the anterior hippocampus |
+| Pooled trials show no clear effect on the whole hippocampus | [Balbim 2024](https://doi.org/10.1007/s11357-023-00971-7) | There were no significant effects of AET on hippocampal volume |
+
+### Read as full text or web page
+
+| Claim | Source | Quote |
+|---|---|---|
+| Avoid topical retinoids in pregnancy or when planning it | [NICE NG198, 1.5.8](https://www.nice.org.uk/guidance/ng198/chapter/Recommendations) | topical retinoids and oral tetracyclines are contraindicated during pregnancy and when planning a pregnancy |
+| Retinol must be converted to retinoic acid | [Retinoids in the treatment of skin aging, 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/) | can be further oxidized to a carboxylic acid (all-trans retinoic acid or tretinoin) |
+| Vitamin C helps the enzymes that stabilise collagen | [Vitamin C in dermatology, 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3673383/) | the enzymes that are responsible for stabilizing and cross-linking the collagen molecules |
+| Melasma affects the cheeks and forehead, with sun and hormones as main causes | [Melasma review, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5574745/) | predominantly attributed to ultraviolet (UV) exposure and hormonal influences |
+| Oxidation darkens a blackhead | [OpenStax A&P 2e, 5.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-4-diseases-disorders-and-injuries-of-the-integumentary-system) | The sebum, when oxidized by exposure to air, turns black. |
+| Melanocytes pass melanin to keratinocytes | [OpenStax A&P 2e, 5.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin) | The melanin is transferred into the keratinocytes via a cellular vesicle called a melanosome |
+| The cheekbone forms part of the orbital rim | [OpenStax A&P 2e, 7.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull) | forms much of the lateral wall of the orbit and the lateral-inferior margins of the anterior orbital opening |
+| Collagen falls about 2% a year for up to 15 years after menopause | [Lephart 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9397534/), already in the ledger | there is a decrease in collagen content at a rate of 2% per postmenopausal year for up to 15 years |
+| Each visual cortex receives the opposite half of the visual field | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | each optic tract has within it axons representing the contralateral half of the visual field |
+| Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
+
+## Not confirmed in a source
+
+These match standard textbook accounts as recalled, and nothing read contradicts them, but no passage stating them was opened:
+
+- **Skin**: the lipid sheets between surface cells; filaggrin as the source of natural moisturising factor; that SPF does not specify UVA protection; bacteria breaking down sebum; melanin's part in a blackhead's colour; similar melanocyte numbers across skin tones; tanning over days; skin recoil having a fast and a slow part; frontalis causing horizontal forehead lines; heat as a rosacea trigger; that a shiny surface says nothing about its water content; oestradiol maintaining skin thickness and hydration; about 1% collagen loss a year in adults; that acidic vitamin C can sting; limited evidence for hyaluronic acid on deep wrinkles.
+- **Cognition**: the ventral tegmental area as the source of reward dopamine; magnesium blocking the NMDA receptor at rest; the back of the corpus callosum linking the visual areas; vocabulary holding up as processing speed slows (the source read says only that abilities peak at different ages); parietal cortex in working memory; the amygdala acting through the hypothalamus; visual cortex activity in dreams.
+
+The ingredients experiment links to the FDA page on alpha hydroxy acids, which could not be opened from the checking environment. Its advice to protect skin for a week afterwards is supported by Kaidbey 2003 above.
+
+After changing a factual statement in `lab/skin/` or `lab/brain/`, update this file.

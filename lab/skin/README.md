@@ -55,3 +55,21 @@ contents, and the muscle view isolates orbicularis oculi. The model omits
 ears, hair and individual fat compartments. Check facial anatomy and the
 effect of fat distribution against the linked clinical literature before
 promotion. Neither an age trajectory nor a treatment response is inferred.
+
+## Virtual skincare lab
+
+Open care.html. Both patches share a camera and clock. The barrier experiment
+integrates the skin page’s forearm TEWL in g/m²/h, with eczema as reference.
+The sun experiment compares burning-weighted exposure with and without a film,
+using the page’s 1/SPF factor on covered skin. Missed areas receive the full
+dose. Time in minutes is independent of animation in seconds. Water binding
+inside corneocytes is qualitative. No treatment onset or age is inferred.
+
+Review against organs/skin.html (TEWL, sunAt and the Sunscreen,
+Corneocyte and Barrier lipids entries). The hypothetical patch gets
+uniform irradiance. Exposure in bare-skin equivalent minutes is elapsed
+time multiplied by the area-weighted transmission. This is a relative
+burning dose, not a recommended exposure time. The labelled SPF assumes
+the standard test application on every covered area. The diagram shows
+where light meets the film. Ray count does not measure transmission.
+Neither ingredient-specific efficacy nor time to improvement was verified.

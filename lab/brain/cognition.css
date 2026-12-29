@@ -62,3 +62,25 @@ button.primary:hover:not([aria-pressed=true]){background:#104941}
 #regions label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
 #regions meter{width:100%;height:1.55rem}
 #regions{margin-bottom:.75rem}
+nav{align-items:center;gap:.7rem}
+#experimentMenu{font-weight:600;max-width:100%;padding:.55rem}
+#related,#stepNav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+#related{flex:1}
+#related a{font-size:.84rem;padding:.38rem .65rem}
+#stepNav{font-size:.82rem;font-variant-numeric:tabular-nums}
+#stepNav button{font-size:1rem}
+@media(max-width:1050px){
+  #related{order:3;flex-basis:100%}
+  #stepNav{margin-left:auto}
+}
+@media(max-width:600px){
+  #related{display:none}
+  #experimentMenu{flex:1;min-width:0;max-width:65%}
+}
+#task small{display:block}
+#task .scale{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .75rem;margin:.9rem 0}
+.scale meter{width:100%;height:1.55rem;grid-column:1/-1}
+#task .chart{display:block;width:100%;margin:.65rem 0;background:var(--bg);border-radius:10px}
+#task .face{display:block;width:128px;margin:auto}
+#task .practice{font:600 1.2rem var(--serif);padding:1rem;background:var(--bg);border-radius:10px}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}

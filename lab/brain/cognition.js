@@ -153,6 +153,12 @@ function memory(){
 }
 
 const experiments=new Map([
+  ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
+  ["motivation",[motivation,"Motivation and delay","Start now or leave it until later?",[-26,25],"#decisions","Explore decisions"]],
+  ["rumination",[rumination,"The default mode network","When does reflection become repetitive?",[-10,28],"#emotion","Explore appraisal"]],
+  ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the attention task"]],
+  ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[-20,18],"#emotion","Compare interpretations"]],
+  ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
   ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
   ["habits",[habits,"Cues and routines","What do you reach for next?",[-22,26],"#reward","Compare reward learning"]],
   ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[-12,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
@@ -170,10 +176,22 @@ function loadExperiment(){
   const hash=location.hash.slice(1);
   const key=experiments.has(hash)?hash:"hemispheres";
   const [start,title,question,view,url,label]=experiments.get(key);
-  for(const link of document.querySelectorAll("nav a")){
-    if(link.hash==="#"+key) link.setAttribute("aria-current","page");
-    else link.removeAttribute("aria-current");
+  const menu=$("#experimentMenu");
+  menu.value=key;
+  const group=menu.selectedOptions[0].parentElement;
+  $("#related").replaceChildren();
+  for(const option of group.children){
+    const link=document.createElement("a");
+    link.href="#"+option.value;
+    link.textContent=option.textContent;
+    if(option.value===key) link.setAttribute("aria-current","page");
+    $("#related").append(link);
   }
+  $("#position").textContent=(menu.selectedIndex+1)+" / "+menu.length;
+  const move=step=>location.hash=menu.options[(menu.selectedIndex+step+menu.length)%menu.length].value;
+  $("#prev").onclick=()=>move(-1);
+  $("#next").onclick=()=>move(1);
+  menu.onchange=()=>location.hash=menu.value;
   $("#title").textContent=title;
   $("#question").textContent=question;
   $("#more").href=url;

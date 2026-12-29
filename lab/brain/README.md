@@ -99,3 +99,37 @@ text/brain.txt and The brain in text/exercise.txt.
 Repeated training locates the hippocampus and links the older-adult
 walking study in fact-check/sources.json (erickson2011). No growth rate
 or change to the visitor’s own memory is simulated.
+
+### Everyday cognition
+
+The experiment menu groups all eighteen activities by topic. The previous
+and next buttons follow menu order. A hash still opens any activity
+directly. The six activities below highlight sets of regions together.
+They omit directional signals because the selected structures do not
+describe a single serial pathway. All choices stay on the page.
+
+- **#fatigue** compares sleep at 23:00 with staying up until 06:30. This
+  is Process S from organs/brain.html, with the periodic initial value
+  solved directly from the waking and sleeping exponentials. The scale
+  is relative sleep pressure. Circadian alerting, caffeine and task
+  fatigue are outside this comparison.
+- **#motivation** uses illustrative hyperbolic discounting, V = A/(1+kD).
+  A is twelve points, D is days and k is the selected example rate per
+  day. The comparison and first-step prompt are teaching choices. See
+  Prefrontal cortex and Basal ganglia in text/brain.txt and Kable and
+  Glimcher (2007), https://doi.org/10.1038/nn2007.
+- **#rumination** keeps the default network markers unchanged between
+  reflection and repetition to illustrate the limits of interpreting
+  activity. See Rest and Cingulate gyrus in text/brain.txt and Andrews-Hanna
+  et al. (2014), https://doi.org/10.1111/nyas.12360.
+- **#meditation** steps through an example of focused attention, wandering,
+  awareness and returning. The region selection is schematic. See Hasenkamp
+  et al. (2012), https://doi.org/10.1016/j.neuroimage.2011.07.008.
+- **#social** holds the face fixed, offers two interpretations and then
+  supplies context. See Temporal lobe, Prefrontal cortex and Amygdala in
+  text/brain.txt and Barrett et al. (2019), https://doi.org/10.1177/1529100619832930.
+- **#nutrition** takes seven half-hour blood glucose samples from
+  data/vitals.json, beginning at noon. Brain glucose use follows BASE.glu
+  from organs/brain.html and the corresponding rest or meal factor in
+  states.js. See the meal section in text/brain.txt. The activity models
+  the usual healthy day only and infers no performance change.

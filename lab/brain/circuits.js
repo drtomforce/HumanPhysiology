@@ -3,6 +3,11 @@
 function circuitViewer(node){
   const brain=createBrain(node), {cam}=brain, ctx=node.getContext("2d");
   const sites={
+    medial:["Medial prefrontal cortex",-144,68,10],
+    posterior:["Posterior cingulate",79,92,9],
+    angular:["Angular gyrus",113,64,99],
+    insula:["Insula",-14,23,77],
+    stem:["Brainstem",35,-108,0],
     sensory:["Sensory cortex",32,135,90],
     cerebellum:["Cerebellum",118,-106,75],
     motor:["Motor cortex",-14,142,84],
@@ -107,6 +112,10 @@ function circuitViewer(node){
       }
       return;
     }
+    if(keys.includes("medial")) region("medial",[31,42,10],"#248275");
+    if(keys.includes("posterior")) bundle("posterior",[[26,107,9],[65,101,9],[79,92,9],[96,53,9]],13,"#91559a");
+    if(keys.includes("angular")) region("angular",[28,24,16],"#bf733b");
+    if(keys.includes("insula")) region("insula",[34,22,12],"#b76548");
     if(keys.includes("dorsal")){
       bundle("dorsal",[[-68,35,34],[-49,52,40],[-22,52,43],[10,56,42],[40,42,35]],15,"#925490");
     }
@@ -154,7 +163,7 @@ function circuitViewer(node){
     activity=null;
     anatomy(keys,strengthened,open);
     time=0;
-    $("#play").disabled=keys.length<2;
+    $("#play").hidden=keys.length<2;
     tint=color;
     $("#route").replaceChildren();
     route=keys.map((key,i)=>{
@@ -257,5 +266,10 @@ function circuitViewer(node){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return {reset,show,showMovement};
+  function network(keys){
+    show(keys);
+    paths=[];
+    $("#play").hidden=true;
+  }
+  return {reset,show,showMovement,network};
 }

@@ -8,6 +8,10 @@ export async function checkCognition(browser,base,dir){
     page.on("pageerror",error=>errors.push(error.message));
     page.setDefaultTimeout(4000);
     const click=selector=>page.click(selector);
+    async function visit(id){
+      await page.selectOption("#experimentMenu",id);
+      await page.waitForSelector('#related a[aria-current][href="#'+id+'"]',{state:"attached"});
+    }
     const text=selector=>page.textContent(selector);
     async function snapshot(id){
       if(width===390) await click("#see");
@@ -29,13 +33,13 @@ export async function checkCognition(browser,base,dir){
     await click("#east");
     await click("#guessLeft");
     assert.match(await text("#route"),/^1Left.*2Corpus.*3Right/);
-    await click('a[href="#emotion"]');
+    await visit("emotion");
     await click("#review");
     assert.match(await text("#route"),/Prefrontal/);
     await snapshot("appraisal");
     await click("#reset");
     assert.match(await text("#route"),/Hypothalamus/);
-    await click('a[href="#reward"]');
+    await visit("reward");
     for(const [prize,next] of [[4,4],[10,7],[10,8.5],[0,4.3]]){
       await click('[data-prize="'+prize+'"]');
       assert.equal(await text("#value"),String(next));
@@ -44,7 +48,7 @@ export async function checkCognition(browser,base,dir){
     await snapshot("reward");
     await click("#reset");
     assert.equal(await text("#history"),"");
-    await click('a[href="#memory"]');
+    await visit("memory");
     await page.selectOption("#length","5");
     const cells=page.locator(".tiles button"), pattern=await cells.allTextContents();
     await click("#hide");
@@ -57,7 +61,7 @@ export async function checkCognition(browser,base,dir){
     await snapshot("memory");
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
-    await click('a[href="#attention"]');
+    await visit("attention");
     await click("#begin");
     for(let i=0;i<12;i++){
       const ink=await page.getAttribute("#word","data-ink");
@@ -74,7 +78,7 @@ export async function checkCognition(browser,base,dir){
       await click('[data-answer="'+({"←":"Left","↑":"Up","→":"Right"})[arrow]+'"]');
     }
     assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
-    await click('a[href="#stress"]');
+    await visit("stress");
     await click("#pressure");
     assert.match(await text("#route"),/Pituitary/);
     await click("#rise");
@@ -84,7 +88,7 @@ export async function checkCognition(browser,base,dir){
     await snapshot("stress");
     await click("#plan");
     assert.match(await text("#route"),/Prefrontal/);
-    await click('a[href="#plasticity"]');
+    await visit("plasticity");
     await click("#pair");
     assert.match(await text("#result"),/magnesium/);
     await page.check("#depol");
@@ -96,9 +100,9 @@ export async function checkCognition(browser,base,dir){
     await click("#reset");
     await click("#probe");
     assert.match(await text("#result"),/baseline/);
-    await click('a[href="#memory"]');
+    await visit("memory");
     await page.waitForSelector("#hide");
-    await click('a[href="#habits"]');
+    await visit("habits");
     await click("#checkPhone");
     await click("#checkPhone");
     await click("#takeNote");
@@ -108,7 +112,7 @@ export async function checkCognition(browser,base,dir){
     await click("#afterCoffee");
     assert.match(await text("#counts"),/2.*1/);
     await snapshot("habits");
-    await click('a[href="#ageing"]');
+    await visit("ageing");
     await click("#speed");
     assert.match(await text("#route"),/Parietal/);
     await click("#knowledge");
@@ -116,7 +120,7 @@ export async function checkCognition(browser,base,dir){
     await click("#different");
     assert.match(await text("#result"),/Correct/);
     await snapshot("ageing");
-    await click('a[href="#sleep"]');
+    await visit("sleep");
     const trace=()=>page.getAttribute("#waves path","d");
     const awake=await trace();
     await click("#n2");
@@ -127,7 +131,7 @@ export async function checkCognition(browser,base,dir){
     await snapshot("sleep");
     await click("#learn");
     assert.equal(await trace(),awake);
-    await click('a[href="#decisions"]');
+    await visit("decisions");
     await page.locator("#chance").fill("0");
     await click("#sample");
     assert.match(await text("#observed"),/0 of 100/);
@@ -141,7 +145,7 @@ export async function checkCognition(browser,base,dir){
     await snapshot("decisions");
     await click("#reset");
     assert.equal(await text("#observed"),"");
-    await click('a[href="#exercise"]');
+    await visit("exercise");
     assert.match(await text("#flow"),/700 mL.*50 mL/);
     const levels=()=>page.locator("#regions meter").evaluateAll(bars=>bars.map(b=>b.value));
     const baseline=await levels();
@@ -156,6 +160,45 @@ export async function checkCognition(browser,base,dir){
     assert.match(await text("#route"),/^1Hippocampus$/);
     await click("#reset");
     assert.deepEqual(await levels(),baseline);
+    assert.equal(await page.locator("#experimentMenu option").count(),18);
+    await visit("fatigue");
+    const rested=await page.locator("#loadS").evaluate(e=>e.value);
+    await click("#stayUp");
+    assert(await page.locator("#loadS").evaluate(e=>e.value)>rested);
+    await snapshot("fatigue");
+    await visit("motivation");
+    await page.locator("#delayDays").fill("0");
+    assert.equal(await text("#laterValue"),"12.0");
+    await page.locator("#delayDays").fill("14");
+    await click("#startSmall");
+    assert.match(await text("#result"),/first step/);
+    await snapshot("motivation");
+    await visit("rumination");
+    await click("#repeatThought");
+    assert.match(await text("#route"),/Posterior cingulate/);
+    await snapshot("rumination");
+    await click("#makePlan");
+    assert.match(await text("#route"),/Prefrontal/);
+    await visit("meditation");
+    await click("#wander");
+    await click("#notice");
+    await click("#returnFocus");
+    assert.match(await text("#rounds"),/1/);
+    await snapshot("meditation");
+    await visit("social");
+    await click("#guessFeeling");
+    await click("#askFriend");
+    assert.match(await text("#result"),/tired/);
+    await snapshot("social");
+    await visit("nutrition");
+    await page.locator("#mealTime").fill("2");
+    assert.match(await text("#bloodSugar"),/6.9/);
+    assert.match(await text("#brainUse"),/78/);
+    await snapshot("nutrition");
+    await click("#next");
+    await page.waitForSelector("#guessLeft");
+    await click("#prev");
+    await page.waitForSelector("#mealTime");
     assert.deepEqual(errors,[]);
     await page.close();
   }

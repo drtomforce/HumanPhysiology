@@ -1,4 +1,5 @@
 function createBrain(node){
+  const TAU=2*Math.PI;
   const cam={yaw:-14,pitch:18};
   const base=anatomyCanvas(node,cam,{c:[0,0,0],r:259});
   const {scene,ctx,low,tube,oval}=base;
@@ -180,12 +181,7 @@ function createBrain(node){
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation="source-over";
   }
-  return {node,cam,meshes:scene.meshes,low,parts,view,step,draw,focusPart:base.focusPart,pick:base.pick,
+  return {paintAnatomy:()=>base.paint(null,lines,line),scene,node,cam,meshes:scene.meshes,low,parts,view,step,draw,focusPart:base.focusPart,pick:base.pick,
     hint:"Select a lobe, the cerebellum or the brainstem. Rotate to compare the two hemispheres.",
     faceCount:base.faces()};
 }
-const brain=createBrain($("canvas"));
-mount(brain,brainSvg,key=>{
-  state=key;
-  updateBrain();
-},animateReference);

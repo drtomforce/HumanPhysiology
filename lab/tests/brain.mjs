@@ -1,9 +1,11 @@
+import {checkCognition} from "./cognition.mjs";
 import {checkWhole} from './whole.mjs';
 import assert from "node:assert/strict";
 import {stat} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkBrain(browser,base,dir,timed){
+  await checkCognition(browser,base,dir);
   await checkWhole(browser,base,dir,'brain',timed);
   const page = await browser.newPage({viewport:{width:1240,height:850}});
   const errors = [];

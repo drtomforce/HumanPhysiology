@@ -204,3 +204,26 @@ asymmetry and remodelling over time. Slider levels and the animation
 period are arbitrary. No rate of wrinkle formation is inferred.
 expressionModel exposes node, mesh, cam, draw, step(dt,real) in seconds
 and focusPart("brow" or "eye").
+
+## Facial ageing beneath the skin
+
+Open support.html. Both faces use the same head surface, camera, fixed
+light and expression. Use Match reference and adjust one variable on B.
+Compare the skin surface with a unilateral window in each layer. Return
+to Surface before judging the full contour. The reference is an arbitrary
+starting point. The examples represent possible combinations of changes
+and have no chronological scale.
+
+The deep fat control changes mid-cheek projection and the illustrated
+extent of a deeper compartment within a superficial fat window. Bone
+changes the anterior midface while leaving the mandible fixed. Soft
+tissue support shifts the cheek and lower facial contour. The attachment
+pattern is schematic. The coloured windows are displaced regions of a
+single mesh, with no separate segmented skull, ligaments or fat volumes.
+The model omits muscles, teeth and individual variation. No deformation
+is calibrated to human measurements. Status lists the medical claims
+for review. The further reading link is a literature search.
+
+head.js supplies geometry, texture and rasterisation to both face.html
+and support.html. supportModel exposes left, right, cam, draw, step(dt,real)
+in seconds and focusPart with skin, fat, tissue or bone.

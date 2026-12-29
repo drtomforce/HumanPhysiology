@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skincare ingredients</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="support.html">Facial ageing</a><a href="care.html">Skincare lab ↗</a></header>
+<article id="ingredientLab">
+<h1>Skincare ingredients</h1>
+<p>What can a serum or cream change? Choose an ingredient to see one mechanism, then check what researchers have observed in people.</p>
+<div class="fig-tools" role="group" aria-label="Ingredient">
+<button data-active="retinoid">Retinoids</button><button data-active="ascorbic">Vitamin C</button><button data-active="b3">Niacinamide</button><button data-active="ha">Hyaluronic acid</button><button data-active="aha">Exfoliating acids</button>
+</div>
+<main><section>
+<h2 id="inTarget"></h2>
+<div class="fig-tools" role="group" aria-label="View of skin">
+<button data-inview="angle">Oblique</button><button data-inview="front">Front</button><button data-inview="top">Above</button><button id="inSpin" aria-pressed="false">Spin</button><button id="inReset">Reset</button>
+</div>
+<canvas id="inCut" role="img" aria-label="Rotatable skin section with three separable layers" aria-describedby="inKey inGuide" tabindex="0" data-export-name="Skincare ingredient"></canvas>
+<small>Drag or use arrow keys to turn the model. Teal outlines mark the layers involved.</small>
+<div class="fig-tools"><button id="inSplit" aria-pressed="true">Separate layers</button><button id="inShow" aria-pressed="true">Show mechanism</button></div>
+<p id="inKey"></p>
+<p id="inGuide" aria-live="polite"></p>
+</section><section>
+<h2 id="inName"></h2>
+<p id="inMechanism"></p>
+<h3>Evidence in people</h3>
+<p id="inEvidence"></p>
+<p id="inLimit"></p>
+<div class="inRisk"><h3>Safety and irritation</h3><p id="inSafety"></p></div>
+<p><a id="inSource" href="https://pubmed.ncbi.nlm.nih.gov/"></a></p>
+</section></main>
+<details><summary>How to read this model</summary>
+<p>The top slab is the stratum corneum, the outer part of the epidermis. The middle shows the living epidermis. Collagen fibres lie in the dermis below. The diagrams highlight processes, without measuring penetration or predicting the size or timing of a result.</p>
+<p>Evidence descriptions apply to the stated outcome and formulation. They are qualitative summaries, not formal evidence grades. A product can contain several active ingredients. Irritation can worsen when products are combined. Stop using a product that causes marked irritation and seek medical advice if symptoms persist.</p>
+<p>Additional evidence · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Stiller+glycolic+acid+lactic+acid+photodamaged+skin">Stiller et al. on AHA creams</a></p>
+<p>Related reading · <a href="../../organs/skin.html#anatomy">Skin anatomy</a> · <a href="pigment.html">Pigment transfer</a> · <a href="care.html">Sun protection</a> · <a href="https://www.ema.europa.eu/en/news/updated-measures-pregnancy-prevention-during-retinoid-use">EMA retinoid precautions</a></p>
+</details></article>
+<script src="../shared/r3d.js"></script><script src="ingredients.js"></script></html>

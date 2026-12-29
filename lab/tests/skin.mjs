@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkIngredients(browser,base,dir,timed);
   await checkSupport(browser,base,dir,timed);
   await checkExpression(browser,base,dir,timed);
   await checkElasticity(browser,base,dir,timed);
@@ -917,6 +918,78 @@ async function checkSupport(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("support",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkIngredients(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/ingredients.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/ingredients.html");
+    await page.waitForFunction(()=>window.ingredientModel?.layers[0].mesh.sp[0]);
+    assert(await page.isDisabled("#inSpin"));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:join(dir,"ingredients-retinoid-"+width+".png"),fullPage:true});
+    const sheet=await page.evaluate(()=>{
+      const {node,cam,draw,layers,state}=ingredientModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=node.width*4;c.height=node.height*5;
+      const source=new Set(),risks=new Set(),studies=new Set();
+      for(const [row,key] of ["retinoid","ascorbic","b3","ha","aha"].entries()){
+        document.querySelector('[data-active="'+key+'"]').click();
+        if(state.kind!==key||!state.show) throw Error(key);
+        source.add(document.querySelector("#inSource").href);
+        risks.add(document.querySelector("#inSafety").textContent);
+        studies.add(document.querySelector("#inEvidence").textContent);
+        draw();const before=node.toDataURL();
+        document.querySelector("#inShow").click();draw();
+        if(before===node.toDataURL()) throw Error(key+" marker missing");
+        ctx.drawImage(node,0,row*node.height);
+        document.querySelector("#inShow").click();
+        for(const [col,[yaw,pitch]] of [[-20,19],[70,48],[180,-30]].entries()){
+          cam.yaw=yaw;cam.pitch=pitch;draw();
+          if(layers.some(l=>!l.mesh.sp.every(Number.isFinite))) throw Error("projection");
+          ctx.drawImage(node,(1+col)*node.width,row*node.height);
+        }
+      }
+      if([source,risks,studies].some(s=>s.size!==5)) throw Error("ingredient copy");
+      return {data:c.toDataURL(),faces:layers.reduce((n,l)=>n+l.mesh.drawItems.length,0)};
+    });
+    console.log("ingredients",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"ingredients-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    await page.click("[data-active=ha]");
+    await page.click("#inSplit");
+    assert(await page.evaluate(()=>{
+      const [a,b,c]=ingredientModel.layers.map(l=>l.mesh.hp);
+      return a[7]===b[1]&&b[7]===c[1];
+    }));
+    await page.screenshot({path:join(dir,"ingredients-ha-"+width+".png"),fullPage:true});
+    await page.locator("#inCut").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>ingredientModel.cam.yaw),-12);
+    await page.click("#inReset");
+    assert.deepEqual(await page.evaluate(()=>ingredientModel.state),{kind:"retinoid",split:true,show:true});
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=ingredientModel;
+          for(let i=0;i<30;i++) draw();
+
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("ingredient",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

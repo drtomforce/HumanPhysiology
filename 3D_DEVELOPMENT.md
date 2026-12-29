@@ -191,7 +191,19 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-Throat, muscles and skin await owner review (see Status). No further model or ride has been selected.
+Throat, muscles and skin await owner review (see Status).
+### Skin ingredients
+
+Compare five topical mechanisms, evidence and irritation risks in [Skincare ingredients](lab/skin/ingredients.html). Toggle Show mechanism and Separate layers. See lab/skin/README.md for sources and limits. 18 faces, 0.02 / 0.07 ms per frame.
+
+Blocked: `node lab/tests/lab-check.mjs skin` failed in checkExpression at 15.77 ms/frame under 4× throttling (limit 12). Standalone browser testing overlapped that run. Run the suite in isolation before merging. Ingredient checks and all seven quick checks passed.
+
+Fact: topical tretinoin can improve fine wrinkles in photodamaged skin. Check retinoid irritation and pregnancy precautions.
+Fact: topical vitamin C activity depends on formulation and delivery. Review the small clinical studies.
+Fact: niacinamide can reduce melanosome transfer in laboratory models. Check the distinct clinical pigmentation outcomes.
+Fact: topical hyaluronic acid can improve hydration. Check the limits of wrinkle claims.
+Fact: glycolic acid can promote shedding of surface cells and increase sun sensitivity. Verify FDA precautions and review all safety text.
+
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 

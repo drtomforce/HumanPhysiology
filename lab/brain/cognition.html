@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognition · 3D brain lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="cognition.css">
+<header><a href="index.html">← Brain lab</a><a href="closeup.html">Inside a neuron →</a></header>
+<h1>Cognition in 3D</h1>
+<nav aria-label="Experiments">
+<a href="#hemispheres">Hemispheres</a><a href="#emotion">Emotion and appraisal</a>
+<a href="#reward">Reward learning</a><a href="#memory">Memory</a>
+</nav>
+<main>
+<section>
+<h2 id="title"></h2>
+<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition in 3D"></canvas>
+<div id="route"></div>
+<div class="fig-tools" role="group" aria-label="View of the brain">
+<button data-angle="90,0">Front</button><button data-angle="0,0">Left</button><button data-angle="180,0">Right</button><button data-angle="-90,0">Back</button><button data-angle="-90,85">Above</button><button data-angle="-90,-85">Below</button><button id="spin">Spin</button>
+</div>
+<div><button id="play"></button><button id="home">Reset view</button><small>Drag or use arrow keys to rotate.</small></div>
+</section>
+<section>
+<h2 id="question"></h2>
+<div id="task"></div>
+<p id="result" aria-live="polite"></p>
+<div><button id="see">View circuit ↑</button><button id="reset">Reset experiment</button><a id="more"></a></div>
+</section>
+</main>
+<p class="note">The numbered markers show selected regions through the brain surface. Moving dots trace a simplified explanation. Positions, connections and timing are illustrative. These exercises cannot measure brain activity or diagnose cognitive ability.</p>
+<script src="../shared/r3d.js"></script><script src="../whole.js"></script>
+<script src="model.js"></script><script src="circuits.js"></script><script src="cognition.js"></script>
+</html>

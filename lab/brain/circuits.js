@@ -1,0 +1,191 @@
+// The same world axes and camera as the whole brain. Positive z is left.
+// These are landmarks for teaching, not fibre reconstructions.
+function circuitViewer(node){
+  const brain=createBrain(node), {cam,scene}=brain, ctx=node.getContext("2d");
+  const sites={
+    right:["Right visual cortex",183,50,-65],
+    left:["Left visual cortex",183,50,65],
+    bridge:["Corpus callosum",68,65,0],
+    pfc:["Prefrontal cortex",-163,67,56],
+    amygdala:["Amygdala",-49,-33,54],
+    hypothalamus:["Hypothalamus",-14,0,0],
+    vta:["Ventral tegmental area",22,-40,6],
+    striatum:["Ventral striatum",-64,14,24],
+    hip:["Hippocampus",9,-34,56],
+    visual:["Visual cortex",181,38,64],
+    parietal:["Parietal cortex",74,140,75]
+  };
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let visible=false, running=!motion.matches, dirty=true;
+  let home, time=0, previous=0, route=[], paths=[], tint;
+  function setView(yaw,pitch){
+    cam.yaw=yaw;
+    cam.pitch=clamp(pitch,-85,85);
+    cam.spin=false;
+    $("#spin").setAttribute("aria-pressed","false");
+    dirty=true;
+  }
+  function turn(x,y){setView(cam.yaw+x,cam.pitch+y)}
+  R3D.turnable(node,{turn,start:()=>setView(cam.yaw,cam.pitch)});
+  node.onkeydown=e=>{
+    const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+    if(delta){e.preventDefault();turn(...delta)}
+  };
+  for(const button of document.querySelectorAll("[data-angle]")){
+    button.onclick=()=>setView(...button.dataset.angle.split(",").map(Number));
+  }
+  $("#home").onclick=()=>setView(...home);
+  $("#spin").onclick=()=>{
+    cam.spin=!cam.spin;
+    $("#spin").setAttribute("aria-pressed",cam.spin);
+  };
+  function play(on){
+    running=on;
+    $("#play").textContent=on?"Pause signals":"Play signals";
+  }
+  play(running);
+  $("#play").onclick=()=>play(!running);
+  motion.onchange=()=>{play(!motion.matches);setView(cam.yaw,cam.pitch)};
+  function reset(view){
+    home=view;
+    setView(...view);
+  }
+  // Keep the deep structures on a cached transparent layer so rotating the
+  // cortex and looking through it use exactly the same projection.
+  const inside=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  let previousYaw,previousPitch;
+  function anatomy(keys){
+    inside.meshes.length=0;
+    previousYaw=undefined;
+    function bundle(id,points,r,color){
+      const m=inside.tube(id,[0,0,0],points,r,R3D.rgb(color),3,brain.low?6:10,
+        {caps:false,rf:t=>.05+.95*Math.sin(Math.PI*t)**.4});
+      m.sign.fill(1);
+      m.rings.forEach(({c,s,e},i)=>{
+        for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+      });
+    }
+    function region(id,r,color){
+      const center=sites[id].slice(1);
+      const m=inside.sphere(id,center,r,brain.low?6:9,brain.low?10:14);
+      m.col=R3D.rgb(color);
+      m.sign.fill(1);
+      m.dirs.forEach((v,i)=>{
+        for(let j=0;j<3;j++) m.hp[i*3+j]=center[j]+v[j];
+      });
+    }
+    if(keys.includes("bridge")){
+      for(let x=-70;x<=70;x+=20){
+        const y=84-x*x*.004;
+        bundle("bridge",[[x,y+30,-89],[x,y+21,-50],[x,y,0],[x,y+21,50],[x,y+30,89]],10,"#f9df97");
+      }
+    }
+    if(keys.includes("hip")){
+      bundle("hip",[[-38,-40,62],[-19,-39,60],[9,-34,56],[42,-21,50],[63,0,43],[62,21,34]],16,"#935588");
+    }
+    if(keys.includes("amygdala")) region("amygdala",[23,17,14],"#c74734");
+    if(keys.includes("hypothalamus")) region("hypothalamus",[18,17,15],"#ae4878");
+    if(keys.includes("pfc")) region("pfc",[33,49,26],"#238b83");
+    if(keys.includes("striatum")) region("striatum",[24,20,16],"#99578e");
+    if(keys.includes("vta")) region("vta",[15,15,12],"#b76d16");
+  }
+  function drawInside(){
+    const w=node.clientWidth, h=node.clientHeight;
+    if(previousYaw!==cam.yaw || previousPitch!==cam.pitch || layer.width!==node.width || layer.height!==node.height){
+      previousYaw=cam.yaw;
+      previousPitch=cam.pitch;
+      layer.width=node.width;
+      layer.height=node.height;
+      surface.setTransform(ctx.getTransform());
+      inside.begin(w,h,{c:[0,0,0],r:259});
+      for(const m of inside.meshes) inside.xform(m.hp,m.cp,m.sp,m.n,false);
+      inside.paint(surface,inside.faces(m=>m.col,null,null,null,surface));
+    }
+    ctx.drawImage(layer,0,0,w,h);
+  }
+  function show(keys,color="#087669"){
+    anatomy(keys);
+    time=0;
+    $("#play").disabled=keys.length<2;
+    tint=color;
+    $("#route").replaceChildren();
+    route=keys.map((key,i)=>{
+      const [name,...xyz]=sites[key];
+      const label=document.createElement("span");
+      label.innerHTML='<b>'+(i+1)+'</b>'+name;
+      $("#route").append(label);
+      return {xyz,screen:[],camera:[]};
+    });
+    paths=route.slice(1).map(({xyz:end},i)=>{
+      const start=route[i].xyz, points=[];
+      for(let j=0;j<=32;j++){
+        const t=j/32;
+        points.push(lerp(start[0],end[0],t),lerp(start[1],end[1],t)+Math.sin(Math.PI*t)*20,lerp(start[2],end[2],t));
+      }
+      return {points,screen:[],camera:[]};
+    });
+    dirty=true;
+  }
+  function disk(x,y,r,fill){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=fill;ctx.fill();
+  }
+  function draw(){
+    ctx.globalAlpha=.68;
+    brain.paintAnatomy();
+    ctx.globalAlpha=1;
+    drawInside();
+    ctx.lineCap="round";
+    for(const path of paths){
+      const {points,screen,camera}=path;
+      scene.xform(points,camera,screen,33,false);
+      ctx.beginPath();
+      for(let i=0;i<66;i+=2) ctx.lineTo(screen[i],screen[i+1]);
+      ctx.strokeStyle="#fff7e6";ctx.lineWidth=7;ctx.stroke();
+      ctx.strokeStyle=tint;ctx.lineWidth=4;ctx.stroke();
+    }
+    if(paths.length){
+      const phase=time%paths.length;
+      const s=paths[Math.floor(phase)].screen;
+      const t=phase%1*32, k=Math.floor(t)*2;
+      const x=lerp(s[k],s[k+2],t%1), y=lerp(s[k+1],s[k+3],t%1);
+      disk(x,y,7,"#593616");disk(x,y,5,"#ffd45b");
+    }
+    ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+    for(let i=0;i<route.length;i++){
+      const point=route[i];
+      scene.xform(point.xyz,point.camera,point.screen,1,false);
+      const x=point.screen[0],y=point.screen[1];
+      // Separate labels from the anatomy even when two sites project together.
+      const offset=route.length===3?(i===1?-40:35):i===0?36:-36;
+      const labelY=clamp(y+offset,16,node.clientHeight-16);
+      const labelX=clamp(x+(route.length===3?(i-1)*21:0),16,node.clientWidth-16);
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);
+      ctx.lineWidth=1.5;ctx.strokeStyle="#164e58";ctx.stroke();
+      disk(x,y,4,"#fff7e6");disk(x,y,2,"#164e58");
+      disk(labelX,labelY,14,"#fff7e6");disk(labelX,labelY,12,"#164e58");
+      ctx.fillStyle="white";ctx.fillText(i+1,labelX,labelY);
+    }
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;dirty=true}).observe(node);
+  // R3D refits the backing buffer during resize. Repaint in that same frame
+  // so a paused view never flashes blank as the experiment changes height.
+  new ResizeObserver(()=>{
+    if(visible){draw();dirty=false}
+    else dirty=true;
+  }).observe(node);
+  function frame(now){
+    const dt=Math.min(.05,(now-previous)/1000);
+    previous=now;
+    if(visible && (dirty||cam.spin||(running&&paths.length))){
+      if(cam.spin) cam.yaw+=dt*16;
+      if(running) time+=dt*.75;
+      draw();
+      dirty=false;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {reset,show};
+}

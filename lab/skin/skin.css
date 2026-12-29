@@ -135,3 +135,14 @@ summary{cursor:pointer;font-weight:600}
   #acneLab .pControls{margin:0;padding:.6rem 0}
   #acneLab #pCut{margin:0}
 }
+#pigLab main{margin:1rem 0}
+#mPair{display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center;margin:1.2rem 0}
+#mMap,#mBase{display:block;width:100%}
+#mKey{background:var(--bg);padding:.85rem;border-radius:10px;font-size:.92rem}
+#pigLab .fig-tools{margin:.75rem 0}
+#pigLab .hTicks{display:flex;justify-content:space-between}
+@media(max-width:930px){
+ #pigLab main{grid-template-columns:1fr}
+ #pigLab .fig-tools button{padding:5px 8px}
+ #mPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
+}

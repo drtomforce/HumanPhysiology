@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkPigment(browser,base,dir,timed);
   await checkAcne(browser,base,dir,timed);
   await checkHormones(browser,base,dir,timed);
   await checkCare(browser,base,dir,timed);
@@ -461,6 +462,68 @@ async function checkAcne(browser,base,dir,timed){
           return (performance.now()-start)/120;
         });
         console.log("follicle",rate+"×",ms.toFixed(2),"ms/frame");
+        assert(ms<=(rate===1?4:12));
+      }
+    }
+    await page.close();
+    assert.deepEqual(errors,[]);
+  }
+}
+
+async function checkPigment(browser,base,dir,timed){
+  assert((await readFile(new URL("../skin/pigment.js",import.meta.url))).length<60000);
+  for(const width of [1250,390]){
+    const errors=[];
+    const page=await browser.newPage({viewport:{width,height:width===390?1450:1050},reducedMotion:"reduce",colorScheme:width===390?"dark":"light"});
+    page.on("pageerror",e=>errors.push(e.stack));
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/skin/pigment.html");
+    await page.waitForFunction(()=>window.pigmentModel?.block.sp[0]);
+    assert(await page.isDisabled("#mSpin"));
+    assert.equal(await page.textContent("#mPlay"),"Play");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:join(dir,"pigment-mark-"+width+".png"),fullPage:true});
+    await page.locator("#mBase").fill("4");
+    assert.equal(await page.evaluate(()=>pigmentModel.state.kind),"mark");
+    const sheet=await page.evaluate(()=>{
+      const {node,cam,draw,block,state}=pigmentModel;
+      const c=document.createElement("canvas"),ctx=c.getContext("2d");
+      c.width=node.width*4;c.height=node.height*4;
+      for(const [row,key] of ["base","sun","mark","melasma"].entries()){
+        document.querySelector('[data-pig="'+key+'"]').click();
+        if(state.tone!==4 || state.kind!==key || !document.querySelector("#mName").textContent.startsWith(document.querySelector("#mTitle").textContent)) throw Error(key);
+        for(const [col,[yaw,pitch]] of [[0,0],[65,35],[180,-20],[-60,55]].entries()){
+          cam.yaw=yaw;cam.pitch=pitch;draw();
+          if(!block.hp.every(Number.isFinite)||!block.sp.every(Number.isFinite)) throw Error("projection");
+          ctx.drawImage(node,col*node.width,row*node.height);
+        }
+      }
+      cam.yaw=-18;cam.pitch=24;draw();
+      return {data:c.toDataURL(),faces:block.drawItems.length};
+    });
+    console.log("pigmentation",width,sheet.faces,"faces");
+    assert(sheet.faces<=5000);
+    await writeFile(join(dir,"pigment-turn-"+width+".png"),Buffer.from(sheet.data.split(",")[1],"base64"));
+    assert.equal(await page.getAttribute("#mPatches","visibility"),"visible");
+    await page.screenshot({path:join(dir,"pigment-melasma-"+width+".png"),fullPage:true});
+    await page.locator("#mCut").press("ArrowRight");
+    assert.equal(await page.evaluate(()=>pigmentModel.cam.yaw),-10);
+    await page.click("#mReset");
+    assert.deepEqual(await page.evaluate(()=>pigmentModel.state),{kind:"mark",tone:2,phase:.21});
+    await page.click("#mPlay");
+    await page.waitForFunction(()=>pigmentModel.state.phase!==.21);
+    if(timed && width===1250){
+      const session=await page.context().newCDPSession(page);
+      for(const rate of [1,4]){
+        await session.send("Emulation.setCPUThrottlingRate",{rate});
+        const ms=await page.evaluate(()=>{
+          const {step,draw,cam}=pigmentModel;
+          for(let i=0;i<30;i++) draw();
+          const start=performance.now();
+          for(let i=0;i<120;i++){cam.yaw+=3;step(.033,.033);draw()}
+          return (performance.now()-start)/120;
+        });
+        console.log("pigmentation",rate+"×",ms.toFixed(2),"ms/frame");
         assert(ms<=(rate===1?4:12));
       }
     }

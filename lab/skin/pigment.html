@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigmentation and uneven skin tone</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="acne.html">Pores and acne</a><a href="care.html">Skincare lab ↗</a></header>
+<article id="pigLab">
+<h1>Pigmentation and uneven skin tone</h1>
+<p>How can a spot leave a flat brown mark after the swelling goes away? Follow melanin from one cell to its neighbours.</p>
+<div class="fig-tools" role="group" aria-label="Compare pigment patterns">
+<button data-pig="base">Baseline</button><button data-pig="sun">After UV</button><button data-pig="melasma">Melasma</button><button data-pig="mark">After acne</button>
+</div>
+<main><section>
+<h2>Inside the epidermis</h2>
+<div class="fig-tools"><button data-mview="0">Front</button><button data-mview="60">Side</button><button data-mview="180">Back</button><button data-mview="top">Above</button><button data-mview="bottom">Below</button><button id="mSpin" aria-pressed="false">Spin</button></div>
+<canvas id="mCut" tabindex="0" role="img" aria-label="Rotating cross-section of melanocytes transferring pigment to neighbouring keratinocytes" aria-describedby="mKey" data-export-name="Pigment transfer"></canvas>
+<small>Drag or use arrow keys to turn. Choose Above to see the surface.</small>
+<div class="fig-tools"><button id="mPlay">Pause</button><button id="mReset">Reset</button><button data-cell="source">Melanocyte</button><button data-cell="target">Keratinocyte</button></div>
+<p id="mKey" aria-live="polite"></p>
+</section><section>
+<h2 id="mTitle"></h2>
+<div id="mPair">
+<svg id="mMap" viewBox="0 0 200 245" role="img" aria-labelledby="mName">
+<title id="mName">Illustrative facial pattern</title>
+<defs>
+<radialGradient id="mLight" cx=".4" cy=".35" r=".7"><stop stop-color="#fff3d4" stop-opacity=".24"/><stop offset=".7" stop-color="#a44e29" stop-opacity="0"/><stop offset="1" stop-color="#42180c" stop-opacity=".35"/></radialGradient>
+<filter id="mSoft"><feGaussianBlur stdDeviation="2"/></filter>
+<path id="mHead" d="M24 96Q19 11 100 11T176 96L168 163Q163 185 122 217Q100 233 78 217Q37 185 32 163Z"/>
+<g id="mEye" fill="#341912"><path d="M39 92Q54 73 85 88L84 93Q55 82 39 92M42 109Q58 95 81 110Q61 101 42 109"/><path d="M43 109Q61 99 80 110Q60 119 43 109" fill="#fff3e4"/><circle cx="62" cy="108" r="5"/><circle cx="63" cy="106" r="1.5" fill="#fff"/></g>
+</defs>
+<path fill="#39241f" d="M28 144C1 85 8 1 98 3S193 85 172 144L149 56Q100 68 51 56Z"/>
+<use href="#mHead" id="mTone"/><use href="#mHead" fill="url(#mLight)"/>
+<g fill="#351408" filter="url(#mSoft)" opacity=".47" id="mPatches">
+<path d="M38 124L54 121L67 129L86 123L79 143L65 141L54 152L42 144ZM114 125L132 129L150 121L162 127L151 150L133 142L122 146ZM66 57L88 49L111 54L129 50L120 70L99 65L86 70Z"/></g>
+<g id="mSpots" fill="#32160c" opacity=".58"><circle cx="142" cy="138" r="5"/><circle cx="150" cy="151" r="3"/><circle cx="126" cy="164" r="4"/></g>
+<use href="#mEye"/><use href="#mEye" transform="translate(200) scale(-1 1)"/>
+<path d="M100 110L92 142Q100 150 111 143M85 145L90 147M110 147L115 145" stroke="#481b14" stroke-opacity=".55" fill="none" stroke-width="2"/>
+<path d="M74 174L93 168L100 170L107 168L126 174Q100 197 74 174" fill="#983f42"/><path d="M76 174Q100 177 124 174" stroke="#56242a" fill="none"/>
+</svg>
+<p id="mText" aria-live="polite"></p></div>
+<label for="mBase">Starting pigmentation</label>
+<input id="mBase" type="range" min="0" max="4" value="2">
+<div class="hTicks"><span>Less melanin</span><span>More melanin</span></div>
+<p id="mTry"><b>Compare.</b> Keep the slider still. Switch between Baseline and After acne. Look for a cluster of extra granules above the central branching cell.</p>
+</section></main>
+<div class="careNotes"><div><h3>Why tone varies</h3><p>At the same body site, people with different skin tones generally have similar numbers of melanocytes. The amount and type of melanin and how cells distribute it all matter.</p></div>
+<div><h3>What a tan tells you</h3><p>UV can damage DNA even when skin does not burn. Melanin absorbs some UV, but a tan offers limited protection.</p></div></div>
+<details><summary>Sources and model limits</summary>
+<p>The cutaway magnifies a small cheek area. It shows epidermal pigment only. Some conditions also involve pigment deeper in the dermis. Colours, cell counts and transfer speed are illustrative. The slider cannot estimate UV sensitivity or diagnose a mark.</p>
+<p><a href="../../organs/skin.html#anatomy">Skin physiology</a> · <a href="https://dermnetnz.org/topics/melasma">DermNet on melasma</a> · <a href="https://dermnetnz.org/topics/postinflammatory-hyperpigmentation">DermNet on post-inflammatory pigmentation</a></p></details></article>
+<script src="../shared/r3d.js"></script><script src="pigment.js"></script></html>

@@ -101,3 +101,24 @@ lipase. The fact-check ledger entry guide-paths:paths.13.steps.12.text.ms
 cites Williams et al. (2012, PMID 21880356) for the interacting contributors
 to acne. The linked DermNet page is further reading. The specific appearance
 claims in Status still need medical review against the original sources.
+
+## Pigmentation and uneven skin tone
+
+Open pigment.html. Switch between baseline, delayed tanning, melasma
+and a flat mark after acne. Keep starting pigmentation fixed and compare
+the face with the front and top of the cheek section. The slider changes
+pigment load while keeping the branching cell count constant. Step takes
+seconds. focusPart accepts source (melanocyte) or target (keratinocyte).
+
+Six projected faces carry generated maps. Pigment packets move along
+schematic branches. The teaching colours inside the block stay fixed so
+nuclei and pigment remain visible across the five starting tones. Granule
+counts, speed, patch shapes and shade increments are arbitrary. The broad
+patch and focal mark represent epidermal examples. The face is a pattern
+guide at a different scale. No individual UV dose, fading time, dermal
+pigment or treatment response is calculated.
+
+See the skin chapter's Melanocyte and Keratinocyte sections for pigment
+transfer and UV signalling. The two linked DermNet topics are further
+reading. The additional clinical descriptions are listed for review in
+3D_DEVELOPMENT.md before promotion.

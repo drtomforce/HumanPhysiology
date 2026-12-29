@@ -114,3 +114,24 @@ summary{cursor:pointer;font-weight:600}
   #hormoneLab .hYears{padding:0;margin:0}
   #hormoneLab .fig-tools button{padding:4px 8px}
 }
+#acneLab main{margin:1rem 0}
+#acneLab .pSurface{display:grid;grid-template-columns: minmax(110px,40%) 1fr;gap:1.15rem;margin:1.4rem 0}
+#acneLab h3{margin:0;font:600 1.24rem var(--serif)}
+#pMirror{width:100%;display:block}
+#pDetail,#pFlow{background:var(--bg);border-radius:10px;font-size:.92rem;padding:.85rem}
+#acneLab .pControls{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:.9rem 0}
+#pOil,#acneLab .hTicks{grid-column:1/3;width:100%;margin:0}
+#pAmount{color:var(--muted)}
+#acneLab details{padding-top:.8rem;border-top:1px solid var(--line)}
+#acneLab>div.fig-tools{margin:1rem 0}
+@media(max-width:740px){
+  #acneLab .fig-tools button{padding:4px 8px}
+  #acneLab .pSurface{gap:.65rem;font-size:.88rem;margin:.75rem 0}
+  #acneLab .pSurface h3{font-size:1.08rem}
+}
+@media(max-width:930px){
+  #acneLab main{grid-template-columns:1fr}
+  #acneLab .pSurface{grid-template-columns:minmax(95px,28%) 1fr;margin:.5rem 0}
+  #acneLab .pControls{margin:0;padding:.6rem 0}
+  #acneLab #pCut{margin:0}
+}

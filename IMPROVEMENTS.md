@@ -21,13 +21,13 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 Check and show what exists before adding more.
 
-1. Getting started and decluttering ([10](#10-getting-started-and-decluttering)): the open items of [10.1](#101-the-guide) and [10.2](#102-a-calm-body-view).
-2. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, glossary words as one tab stop and a screen-reader pass.
-3. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
-4. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
-5. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
-6. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
-7. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+1. Accessibility ([5](#5-shared-and-supporting-work)): the layers' colours, glossary words as one tab stop and a screen-reader pass.
+2. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
+3. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
+4. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
+5. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
+6. Low priority: exports in the units on screen ([5](#5-shared-and-supporting-work), *Exports in US units*).
+7. Only once readers are seen to get stuck at the end of a section: *What next* ([10.1](#101-the-guide)).
 
 ## What a finished deep-dive page includes
 
@@ -316,9 +316,6 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 
 ### 10.1 The guide
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
-
-### 10.2 A calm body view
-- Simple shows 50 controls on the first desktop screen against 74 in Full; 17 are organ dots and 10 the timeline, so a lower budget would have to come from those.
 
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.

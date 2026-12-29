@@ -144,7 +144,7 @@ Eleven organs are live, each in `organs/<organ>.html`. To review one, compare th
 | Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
 | Lungs | `node tests/lung-views-check.mjs` | None |
 | Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
-| Brain: brain, neuron, cognition | `node tests/brain-views-check.mjs` | Fact: review VTA projections to ventral striatum and frontoparietal working memory before promotion. Sources in `lab/brain/README.md`. |
+| Brain: brain, neuron, cognition | `node tests/brain-views-check.mjs` | Fact: review VTA projections to ventral striatum, frontoparietal working memory and the schematic habit and vocabulary circuits before promotion. Sources in `lab/brain/README.md`. |
 | Liver: liver, lobule | `node tests/liver-views-check.mjs` | Both lab models exceeded 12 ms at 4× slowdown in cloud tests. Benchmark the page with Spin on |
 | Pancreas | `node tests/organ3d-views-check.mjs` | In software rendering, turning takes up to twice as long as the live brain on a desktop |
 | Spleen: spleen, slits | the same | The slits are the slowest of these five pages at 4× slowdown |

@@ -3,6 +3,13 @@
 function circuitViewer(node){
   const brain=createBrain(node), {cam}=brain, ctx=node.getContext("2d");
   const sites={
+    sensory:["Sensory cortex",32,135,90],
+    cerebellum:["Cerebellum",118,-106,75],
+    motor:["Motor cortex",-14,142,84],
+    dorsal:["Dorsal striatum",-22,52,43],
+    thalamus:["Thalamus",16,42,19],
+    temporal:["Temporal cortex",-8,-20,117],
+    valuation:["Ventromedial prefrontal cortex",-149,15,12],
     acc:["Anterior cingulate",-76,91,9],
     pituitary:["Pituitary",-20,-44,0],
     terminal:["Sending terminal",0,72,0],
@@ -60,7 +67,7 @@ function circuitViewer(node){
   const inside=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   let previousYaw,previousPitch;
-  let micro=false;
+  let micro=false,activity=null;
   function anatomy(keys,strengthened,open){
     inside.meshes.length=0;
     previousYaw=undefined;
@@ -100,6 +107,15 @@ function circuitViewer(node){
       }
       return;
     }
+    if(keys.includes("dorsal")){
+      bundle("dorsal",[[-68,35,34],[-49,52,40],[-22,52,43],[10,56,42],[40,42,35]],15,"#925490");
+    }
+    if(keys.includes("thalamus")) region("thalamus",[32,21,17],"#8a60ac");
+    if(keys.includes("temporal")) region("temporal",[54,21,14],"#397e88");
+    if(keys.includes("parietal")) region("parietal",[40,24,20],"#956498");
+    if(keys.includes("sensory")) bundle("sensory",[[0,88,121],[32,135,90],[36,160,40],[43,165,18]],12,"#9261a3");
+    if(keys.includes("motor")) bundle("motor",[[-42,95,113],[-14,142,84],[-6,165,44],[1,170,22]],12,"#c55d38");
+    if(keys.includes("valuation")) region("valuation",[33,23,11],"#268b83");
     if(keys.includes("acc")) bundle("acc",[[-56,49,10],[-82,75,9],[-76,91,9],[-35,112,9],[3,116,9]],13,"#965ba4");
     if(keys.includes("pituitary")){
       bundle("stalk",[[-14,0,0],[-18,-20,0],[-20,-44,0]],5,"#bd7840");
@@ -135,6 +151,7 @@ function circuitViewer(node){
     ctx.drawImage(layer,0,0,w,h);
   }
   function show(keys,color="#087669",strengthened=false,open=false){
+    activity=null;
     anatomy(keys,strengthened,open);
     time=0;
     $("#play").disabled=keys.length<2;
@@ -156,6 +173,13 @@ function circuitViewer(node){
       return {points,screen:[],camera:[]};
     });
     dirty=true;
+  }
+  function showMovement(state){
+    show(["motor","sensory","cerebellum"]);
+    // These sites act together. Pulse their own activity instead of drawing
+    // a fictitious serial tract between them.
+    paths=[];
+    activity=ACT[state];
   }
   function disk(x,y,r,fill){
     ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
@@ -190,8 +214,21 @@ function circuitViewer(node){
       const point=route[i];
       inside.xform(point.xyz,point.camera,point.screen,1,false);
       const x=point.screen[0],y=point.screen[1];
+      if(activity){
+        const intensity=activity[point.key];
+        const radius=(12+intensity*27)*Math.min(1,node.clientWidth/440);
+        ctx.globalAlpha=intensity*(.65+.15*Math.sin(5*time+i));
+        disk(x,y,radius,"#ec4d19");
+        disk(x,y,radius*.57,"#ffbe35");
+        ctx.globalAlpha=1;
+      }
       // Separate labels from the anatomy even when two sites project together.
-      const offset=point.key==="pituitary"?46:point.key==="hypothalamus"?-46:micro?(i===0?-48:56):route.length===3?(i===1?-40:35):i===0?36:-36;
+      let offset=i===0?36:-36;
+      if(route.length===3) offset=i===1?-40:35;
+      if(micro) offset=i===0?-48:56;
+      if(point.key==="pituitary" || point.key==="dorsal") offset=46;
+      if(point.key==="hypothalamus" || point.key==="motor") offset=-46;
+      if(point.key==="sensory") offset=40;
       const labelY=clamp(y+offset,16,node.clientHeight-16);
       const labelX=clamp(x+(route.length===3?(i-1)*21:0),16,node.clientWidth-16);
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);
@@ -211,7 +248,7 @@ function circuitViewer(node){
   function frame(now){
     const dt=Math.min(.05,(now-previous)/1000);
     previous=now;
-    if(visible && (dirty||cam.spin||(running&&paths.length))){
+    if(visible && (dirty||cam.spin||(running&&(paths.length||activity)))){
       if(cam.spin) cam.yaw+=dt*16;
       if(running) time+=dt*.75;
       draw();
@@ -220,5 +257,5 @@ function circuitViewer(node){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return {reset,show};
+  return {reset,show,showMovement};
 }

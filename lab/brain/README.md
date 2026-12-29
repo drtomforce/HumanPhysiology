@@ -47,8 +47,8 @@ at desktop and phone widths, with reduced motion and a dark phone theme.
   responses, timed from the presentation frame to the press, not the
   release. The brain stands still while a response is timed. The best
   time is kept only while the page is open. Where the page has one
-  column, every activity stands above the brain, and one menu holds the
-  views of the brain. This includes device and input latency. Try a
+  column, every activity stands above the brain, which stays small at the foot
+  of the screen until enlarged. One menu holds the views of the brain. This includes device and input latency. Try a
   deliberately wrong choice and check the denominator stays at six.
   The depicted regions are a teaching overview. See Cingulate gyrus and
   Prefrontal cortex in text/brain.txt. Task references include Stroop
@@ -119,21 +119,26 @@ describe a single serial pathway. All choices stay on the page.
   solved directly from the waking and sleeping exponentials. The scale
   is relative sleep pressure. Circadian alerting, caffeine and task
   fatigue are outside this comparison.
-- **#motivation** uses illustrative hyperbolic discounting, V = A/(1+kD).
-  A is twelve points, D is days and k is the selected example rate per
-  day. The comparison and first-step prompt are teaching choices. See
+- **#motivation** closes in on the wait at which twelve later stops beating
+  eight now, in three choices, then asks the same a year away. The curve is
+  illustrative hyperbolic discounting, V = A/(1+kD), with k set so that V is
+  eight at the geometric mean of the last wait accepted and the first
+  refused. The model always expects a switch at a year for these waits. See
   Prefrontal cortex and Basal ganglia in text/brain.txt and Kable and
   Glimcher (2007), https://doi.org/10.1038/nn2007.
-- **#rumination** keeps the default network markers unchanged between
-  reflection and repetition to illustrate the limits of interpreting
-  activity. See Rest and Cingulate gyrus in text/brain.txt and Andrews-Hanna
-  et al. (2014), https://doi.org/10.1111/nyas.12360.
+- **#rumination** sorts six thoughts into circles and steps. The piles are a
+  teaching choice. The default network markers are the same for every
+  circling thought. See Rest and Cingulate gyrus in text/brain.txt,
+  Andrews-Hanna et al. (2014), https://doi.org/10.1111/nyas.12360 and
+  Watkins (2008), https://doi.org/10.1037/0033-2909.134.2.163.
 - **#meditation** steps through an example of focused attention, wandering,
   awareness and returning. The region selection is schematic. See Hasenkamp
   et al. (2012), https://doi.org/10.1016/j.neuroimage.2011.07.008.
-- **#social** holds the face fixed, offers two interpretations and then
-  supplies context. See Temporal lobe, Prefrontal cortex and Amygdala in
-  text/brain.txt and Barrett et al. (2019), https://doi.org/10.1177/1529100619832930.
+- **#social** shows one drawn expression three times, with a different
+  story, skin and hair, then puts the three side by side. See Temporal
+  lobe, Prefrontal cortex and Amygdala in text/brain.txt, Aviezer et al.
+  (2008), https://doi.org/10.1111/j.1467-9280.2008.02148.x and Barrett et
+  al. (2019), https://doi.org/10.1177/1529100619832930.
 - **#nutrition** takes seven half-hour blood glucose samples from
   data/vitals.json, beginning at noon. Brain glucose use follows BASE.glu
   from organs/brain.html and the corresponding rest or meal factor in

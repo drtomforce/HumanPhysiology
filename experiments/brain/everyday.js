@@ -48,52 +48,85 @@ function fatigue(){
 }
 
 function motivation(){
+  const waits=[1,2,4,7,14,30,60], day=n=>n+(n===1?" day":" days");
   task.innerHTML=`
-    <p>You can take eight points now or twelve later. Change the wait and compare your choice with the model.</p>
-    <div class="fig-tools"><button id="nowChoice">8 now</button><button id="laterChoice">12 later</button></div>
-    <label for="delayDays">Wait · <strong id="days"></strong></label>
-    <input id="delayDays" type="range" min="0" max="30" value="7">
-    <label for="discount">How strongly delay matters in this example</label>
-    <select id="discount"><option value=".02">A little</option><option value=".1" selected>Moderately</option><option value=".25">A lot</option></select>
-    <div class="scale">Value now <strong>8.0</strong><meter max="12" value="8"></meter>
-      Value of waiting today <strong id="laterValue"></strong><meter id="laterMeter" max="12"></meter></div>
-    <p id="choice" aria-live="polite"></p>
-    <div class="fig-tools"><button id="startSmall">Apply this to procrastination</button></div>
-    <small>The later reward always pays twelve. The example divides twelve by one plus a chosen rate times days. The settings do not measure your motivation.</small>`;
-  function update(){
-    const days=Number($("#delayDays").value);
-    const value=12/(1+days*Number($("#discount").value));
-    $("#days").textContent=days+(days===1?" day":" days");
-    $("#laterValue").textContent=value.toFixed(1);
-    $("#laterMeter").value=value;
-    $("#choice").textContent="";
-    viewer.network(["valuation","striatum"]);
-    result.textContent="The model gives "+(value===8?"both options equal value.":value>8?"more value to waiting.":"more value to the immediate reward.")+" The highlighted areas contribute to evaluating rewards. Your own choice can differ.";
+    <p id="ask">Go with your first thought. Which would you take?</p>
+    <div class="field"><button id="soon"></button>or<button id="late"></button></div>
+    <div class="marks" id="goes" aria-hidden="true"></div>
+    <div id="curve" hidden><p>What 12 points might be worth to you</p>
+    <svg class="chart" viewBox="0 0 480 144" role="img" aria-label="Value of twelve later points falling as the wait grows"></svg>
+    <div class="ends"><span>No wait</span><span>60 days</span></div></div>
+    <small>Points only, for fun. Four quick choices say little about you, and your answer may change with what is at stake.</small>`;
+  let low=0, high=waits.length, picks=0;
+  const soon=$("#soon"), late=$("#late");
+  function offer(){
+    const wait=waits[(low+high)>>1];
+    soon.textContent="8 now";
+    late.textContent="12 in "+day(wait);
+    $("#goes").innerHTML=goes(3,Array(picks).fill(true));
   }
-  $("#delayDays").oninput=$("#discount").onchange=update;
-  $("#nowChoice").onclick=()=>{$("#choice").textContent="You chose eight now. Would a shorter wait change your choice?"};
-  $("#laterChoice").onclick=()=>{$("#choice").textContent="You chose twelve later. How long would you be willing to wait?"};
-  $("#startSmall").onclick=()=>{
-    viewer.network(["pfc","dorsal"]);
-    result.textContent="A finished report may feel distant while checking a message offers something now. Try making the first step concrete, such as writing one heading. Delay is only one possible reason for putting work off.";
-  };
-  update();
+  function choose(patient){
+    const middle=(low+high)>>1;
+    if(patient) low=middle+1; else high=middle;
+    picks++;
+    if(low<high) offer(); else reveal();
+  }
+  function reveal(){
+    const most=waits[low-1], refused=waits[low];
+    const turn=refused?Math.sqrt((most??.5)*refused):60, k=.5/turn;
+    $("#goes").innerHTML=goes(3,[true,true,true]);
+    $("#curve").hidden=false;
+    series($("#task svg"),Array.from({length:61},(_,d)=>12/(1+k*d)),Math.round(turn),0,12);
+    $("#ask").textContent=!refused?"You would wait 60 days or more for 12 points.":
+      (most?"You would wait "+day(most)+", but not "+day(refused)+".":"You took the 8 points even against a wait of one day.")+" One last choice, a year away:";
+    result.textContent="The dot marks about where 12 later is worth the same to you as 8 now. The highlighted areas help weigh up rewards.";
+    if(!refused){soon.parentElement.hidden=true;return}
+    soon.textContent="8 in 365 days";
+    late.textContent="12 in "+day(365+refused);
+    soon.onclick=()=>far(false);
+    late.onclick=()=>far(true);
+  }
+  function far(patient){
+    soon.parentElement.hidden=true;
+    $("#ask").textContent=patient?"You switched. Up close, 8 now won. From a year away, the extra wait looks small.":"You held your choice. The curve would have you switch: from a year away, the extra wait looks small.";
+    viewer.network(["pfc","valuation"]);
+    result.textContent="It is the same wait and the same points. Putting things off can work this way: a report wins while it is weeks away, and a message wins now. A small first step, such as one heading, brings the reward closer. Delay is only one possible reason for putting work off.";
+  }
+  soon.onclick=()=>choose(false);
+  late.onclick=()=>choose(true);
+  offer();
+  viewer.network(["valuation","striatum"]);
+  result.textContent="Three quick choices, then one with a twist.";
 }
 
 function rumination(){
+  const thoughts=[["Why do I always stumble?",1],["What is wrong with me?",1],["Everyone must have noticed.",1],["Which slide threw me?",0],["I could mark that slide in my notes.",0],["I’ll practise that part twice tomorrow.",0]].sort(()=>Math.random()-.5);
   task.innerHTML=`
-    <p>You lose your place during a presentation. Explore three ways the same memory can occupy your attention afterwards.</p>
-    <div id="thoughtModes" class="fig-tools"><button id="reflect">Reflect</button><button id="repeatThought">Replay it</button><button id="makePlan">Make a plan</button></div>
-    <blockquote id="innerVoice"></blockquote>
-    <p id="prompt"></p>
+    <p id="ask">You lost your place during a talk. These thoughts come up that evening. Sort them.</p>
+    <blockquote class="practice" id="innerVoice"></blockquote>
+    <div class="fig-tools" id="sort"><button data-loop="1">↻ In circles</button><button data-loop="0">→ Somewhere</button></div>
+    <div class="marks" id="goes" aria-hidden="true"></div>
     <small>The default mode network is involved in many kinds of inward thought. Its activity alone cannot identify rumination.</small>`;
-  alternatives("#thoughtModes",id=>{
-    const plan=id==="makePlan", repeat=id==="repeatThought";
-    viewer.network(plan?["pfc","parietal"]:["medial","posterior","angular"]);
-    $("#innerVoice").textContent=plan?"“I’ll mark the next transition on my notes.”":repeat?"“Why did I stumble? Why did I stumble? Why did I stumble?”":"“I lost my place just after the second slide.”";
-    $("#prompt").textContent=plan?"What is one action you could check off?":repeat?"Did the next repetition add information?":"Which part of that memory is observable?";
-    result.textContent=plan?"Planning draws on networks that help hold a goal and guide attention. You can return to the memory later.":"The medial prefrontal cortex, posterior cingulate and angular gyrus are parts of the default mode network. "+(repeat?"Here the same negative question repeats without a new answer. Compare the markers with reflection.":"Remembering what happened can be useful. Try replaying the same question.");
-  });
+  const hits=[];
+  function next(){
+    $("#innerVoice").textContent="“"+thoughts[hits.length][0]+"”";
+    $("#goes").innerHTML=goes(6,hits);
+  }
+  for(const button of task.querySelectorAll("[data-loop]")) button.onclick=()=>{
+    const [thought,loop]=thoughts[hits.length], right=+button.dataset.loop===loop;
+    hits.push(right);
+    viewer.network(loop?["medial","posterior","angular"]:["pfc","parietal"]);
+    result.textContent="“"+thought+"” "+(loop?"This one can repeat all evening without adding anything new.":"This one leaves you with something to look at or do.")+(right?"":" That was the other pile here, though the same words can serve either.");
+    if(hits.length<6){next();return}
+    $("#goes").innerHTML=goes(6,hits);
+    $("#sort").hidden=true;
+    $("#innerVoice").textContent="“What could I do differently next time?”";
+    $("#ask").textContent="You matched "+hits.filter(Boolean).length+" of 6. Here is one way to turn a circle into a step:";
+    result.textContent="Going over a problem can help or hurt. Planning ahead is among the helpful kinds. Dwelling on what is wrong tends to make problems harder to solve.";
+  };
+  next();
+  viewer.network(["medial","posterior","angular"]);
+  result.textContent="The medial prefrontal cortex, posterior cingulate and angular gyrus are parts of the default mode network, which is active when thoughts turn inwards.";
 }
 
 function meditation(){
@@ -124,34 +157,36 @@ function meditation(){
 }
 
 function social(){
-  task.innerHTML=`
-    <p>A friend falls quiet while you are talking. Their eyebrows draw together. What could that mean?</p>
-    <svg class="face" viewBox="0 0 120 126" role="img" aria-label="Illustrated face with lowered eyebrows and a straight mouth">
-      <ellipse cx="60" cy="64" rx="48" ry="56" fill="#dca27c"/>
-      <path d="M12 58Q2 5 54 4T108 56Q95 23 76 25Q36 42 21 32Z" fill="#46332e"/>
-      <g fill="#382922" stroke="#382922" stroke-linecap="round" stroke-width="4">
-        <path d="M29 48L48 54M72 54L91 48M46 91H74" fill="none"/>
-        <circle cx="40" cy="64" r="3"/><circle cx="80" cy="64" r="3"/>
-      </g><path d="M60 65L56 77H64" fill="none" stroke="#985f43" stroke-width="3"/>
-    </svg>
-    <div class="fig-tools"><button id="guessFeeling">They’re angry with me</button><button id="consider">They might be concentrating</button></div>
-    <blockquote id="reply">Choose an interpretation, then ask.</blockquote>
-    <button id="askFriend" disabled>Ask how they’re feeling</button>`;
-  function guess(angry){
-    viewer.network(["temporal",angry?"amygdala":"pfc"]);
-    $("#reply").textContent=angry?"You feel defensive. What evidence do you have?":"You pause. What information is missing?";
-    $("#askFriend").disabled=false;
-    result.textContent="The expression stayed the same. "+(angry?"The amygdala helps tag emotionally important cues.":"Prefrontal regions help weigh alternative interpretations.")+" Neither interpretation is certain.";
+  const friends=[["Someone has just scratched Sam’s new car.","#dca27c","#46332e"],["Noor is threading a needle.","#b97a52","#1f1a1a"],["Alex is about to open an exam result.","#f0c7a4","#9a5b2c"]];
+  const feelings=["Angry","Concentrating","Worried"], picks=[];
+  const face=([,skin,hair])=>`<svg class="face" viewBox="0 0 120 126" role="img" aria-label="Face with lowered eyebrows and a straight mouth">
+      <ellipse cx="60" cy="64" rx="48" ry="56" fill="${skin}"/><path d="M12 58Q2 5 54 4T108 56Q95 23 76 25Q36 42 21 32Z" fill="${hair}"/>
+      <g fill="#382922" stroke="#382922" stroke-linecap="round" stroke-width="4"><path d="M29 48L48 54M72 54L91 48M46 91H74" fill="none"/><circle cx="40" cy="64" r="3"/><circle cx="80" cy="64" r="3"/></g></svg>`;
+  task.innerHTML=`<p id="ask"></p><div id="faces"></div><div class="fig-tools" id="feelings"></div><div class="marks" id="goes" aria-hidden="true"></div>`;
+  function next(){
+    const friend=friends[picks.length];
+    $("#ask").textContent=friend[0]+" What does the face tell you?";
+    $("#faces").innerHTML=face(friend);
+    $("#goes").innerHTML=goes(3,picks.map(()=>true));
   }
-  $("#guessFeeling").onclick=()=>guess(true);
-  $("#consider").onclick=()=>guess(false);
-  $("#askFriend").onclick=()=>{
-    viewer.network(["temporal","medial"]);
-    $("#reply").textContent="“I hardly slept last night. Could we take a break?”";
-    result.textContent="In this story your friend is tired. An empathic response might be “Of course. Would you like some quiet or company?” Asking gave you context the expression alone could not supply.";
-  };
+  for(const feeling of feelings){
+    const button=document.createElement("button");
+    button.textContent=feeling;
+    button.onclick=()=>{
+      picks.push(feeling);
+      if(picks.length<3){viewer.network(["visual","temporal","amygdala"]);next();return}
+      $("#goes").innerHTML=goes(3,[true,true,true]);
+      $("#feelings").hidden=true;
+      $("#faces").innerHTML=friends.map((f,i)=>"<figure>"+face(f)+"<figcaption>"+picks[i]+"</figcaption></figure>").join("");
+      $("#ask").textContent=new Set(picks).size>1?"Look again. The eyes, eyebrows and mouth are identical. The story did the rest.":"You read all three alike, and the eyes, eyebrows and mouth are identical. Many people let the story decide.";
+      viewer.network(["temporal","pfc","medial"]);
+      result.textContent="In studies, identical faces were read as strikingly different emotions depending on the situation around them. Prefrontal regions help weigh alternatives. If it matters how a friend feels, asking tells you more than the face does.";
+    };
+    $("#feelings").append(button);
+  }
+  next();
   viewer.network(["visual","temporal"]);
-  result.textContent="Visual and temporal areas help you recognise a face. Separate what you see from what you infer about the person.";
+  result.textContent="Visual and temporal areas help you recognise a face. Go with your first impression.";
 }
 
 function nutrition(){

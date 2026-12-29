@@ -14,11 +14,15 @@ export async function checkCognition(browser,base,dir){
       await page.waitForSelector('#related a[aria-current][href="#'+id+'"]',{state:"attached"});
       const [act,brain,task]=await page.evaluate(()=>["#task","canvas","#task button,#task input,#task select"].map(s=>document.querySelector(s).getBoundingClientRect().top+scrollY));
       assert.equal(act<brain,width===390,id);
-      if(width===390) assert(task<700,id+": first control at "+task);
+      if(width===390){
+        assert(task<700,id+": first control at "+task);
+        // The brain stays in sight at the foot of the screen, and leaves room.
+        const pinned=await page.evaluate(()=>{scrollTo(0,0);const r=document.querySelector("canvas").parentElement.getBoundingClientRect();return [r.bottom<=innerHeight+1,r.height]});
+        assert(pinned[0]&&pinned[1]<260,id+": figure "+pinned);
+      }
     }
     const text=selector=>page.textContent(selector);
     async function snapshot(id){
-      if(width===390) await click("#see");
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       await page.waitForFunction(()=>{
         const canvas=document.querySelector("canvas");
@@ -33,6 +37,7 @@ export async function checkCognition(browser,base,dir){
     // One menu holds the views. It names a view until the brain is turned.
     const view=()=>page.locator("#view").inputValue();
     const picture=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(document.querySelector("canvas").toDataURL())))));
+    if(width===390) await click("#see");
     await page.locator("canvas").scrollIntoViewIfNeeded();
     const start=await picture();
     await page.selectOption("#view","0,0");
@@ -42,6 +47,7 @@ export async function checkCognition(browser,base,dir){
     assert.equal(await view(),"");
     await page.selectOption("#view","home");
     assert.equal(await picture(),start);
+    if(width===390) await click("#see");
     await click("#guessRight");
     assert.match(await text("#result"),/^Correct/);
     assert.match(await text("#route"),/^1Right.*2Corpus.*3Left/);
@@ -210,18 +216,33 @@ export async function checkCognition(browser,base,dir){
     assert(await page.locator("#loadS").evaluate(e=>e.value)>rested);
     await snapshot("fatigue");
     await visit("motivation");
-    await page.locator("#delayDays").fill("0");
-    assert.equal(await text("#laterValue"),"12.0");
-    await page.locator("#delayDays").fill("14");
-    await click("#startSmall");
+    // 7 days yes, 30 no, 14 yes: the switch is between 14 and 30.
+    assert.match(await text("#late"),/12 in 7 days/);
+    await click("#late");
+    assert.match(await text("#late"),/12 in 30 days/);
+    await click("#soon");
+    await click("#late");
+    assert.match(await text("#ask"),/wait 14 days, but not 30 days/);
+    assert.match(await text("#late"),/12 in 395 days/);
+    await click("#late");
+    assert.match(await text("#ask"),/You switched/);
     assert.match(await text("#result"),/first step/);
+    await click("#reset");
+    for(let i=0;i<3;i++) await click("#soon");
+    assert.match(await text("#ask"),/even against a wait of one day/);
+    await click("#reset");
+    for(let i=0;i<3;i++) await click("#late");
+    assert.match(await text("#ask"),/60 days or more/);
     await snapshot("motivation");
     await visit("rumination");
-    await click("#repeatThought");
-    assert.match(await text("#route"),/Posterior cingulate/);
+    const loops=/always|wrong|Everyone/;
+    for(let i=0;i<6;i++){
+      const loop=loops.test(await text("#innerVoice"));
+      await click('[data-loop="'+(i?+loop:+!loop)+'"]');
+      assert.match(await text("#route"),loop?/Posterior cingulate/:/Prefrontal.*Parietal/);
+    }
+    assert.match(await text("#ask"),/5 of 6/);
     await snapshot("rumination");
-    await click("#makePlan");
-    assert.match(await text("#route"),/Prefrontal/);
     await visit("meditation");
     await click("#wander");
     await click("#notice");
@@ -229,9 +250,9 @@ export async function checkCognition(browser,base,dir){
     assert.match(await text("#rounds"),/1/);
     await snapshot("meditation");
     await visit("social");
-    await click("#guessFeeling");
-    await click("#askFriend");
-    assert.match(await text("#result"),/tired/);
+    for(const name of ["Angry","Concentrating","Worried"]) await page.getByRole("button",{name,exact:true}).click();
+    assert.equal(await page.locator("#faces .face").count(),3);
+    assert.match(await text("#ask"),/identical/);
     await snapshot("social");
     await visit("nutrition");
     await page.locator("#mealTime").fill("2");

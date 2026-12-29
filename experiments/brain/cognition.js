@@ -154,8 +154,8 @@ function memory(){
 
 const experiments=new Map([
   ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
-  ["motivation",[motivation,"Motivation and delay","Start now or leave it until later?",[-26,25],"#decisions","Explore decisions"]],
-  ["rumination",[rumination,"The default mode network","When does reflection become repetitive?",[-10,28],"#emotion","Explore appraisal"]],
+  ["motivation",[motivation,"Motivation and delay","Would you wait for more?",[-26,25],"#decisions","Explore decisions"]],
+  ["rumination",[rumination,"The default mode network","Round in circles, or getting somewhere?",[-10,28],"#emotion","Explore appraisal"]],
   ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the reaction game"]],
   ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[-20,18],"#emotion","Compare interpretations"]],
   ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
@@ -199,14 +199,27 @@ function loadExperiment(){
   const micro=key==="plasticity";
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
   $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
-  $("#see").textContent="See the "+(micro?"synapse":"brain")+" ↓";
   viewer.reset(view);
   start();
 }
 window.addEventListener("hashchange",loadExperiment);
 $("#reset").onclick=loadExperiment;
 loadExperiment();
+const column=matchMedia("(max-width:950px) and (min-height:600px)");
+let large=false;
+function place(){
+  const node=$("canvas"), small=column.matches&&!large;
+  document.body.classList.toggle("pinned",small);
+  $("#see").textContent=large?"Smaller":"Larger";
+  node.dataset.more=0;
+  node.__fit();
+  if(small){node.dataset.more=168-node.clientHeight;node.__fit()}
+}
 $("#see").onclick=()=>{
-  $("canvas").focus({preventScroll:true});
-  $("canvas").scrollIntoView({block:"center"});
+  large=!large;
+  place();
+  if(large) $("canvas").scrollIntoView({block:"center"});
 };
+column.onchange=place;
+window.addEventListener("resize",place);
+place();

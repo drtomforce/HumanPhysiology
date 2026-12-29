@@ -34,9 +34,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tiles button:disabled{opacity:1}
 button.primary:hover:not([aria-pressed=true]){background:#104941}
 #see{display:none}
-/* The activity comes first. Side by side, the figure stands on the left as on the site. */
 @media(min-width:951px){main section:last-child{order:-1}}
-@media(max-width:950px){#see{display:inline-block}}
+@media(max-width:950px) and (min-height:600px){#see{display:block;position:absolute;right:.6rem;top:.6rem}main section:last-child{position:relative}}
+.pinned main section:last-child{position:sticky;bottom:0;z-index:2;padding:.3rem .6rem .5rem;box-shadow:0 -6px 18px #0002}
+.pinned #route{min-height:0;margin:0;gap:.2rem .6rem;font-size:.78rem}
+.pinned #route+div{display:none}
+html:has(.pinned){scroll-padding:80px 0 250px}
+#faces{display:flex;justify-content:center;gap:.5rem}
+#faces figure{margin:0;flex:1;text-align:center;font-size:.85rem}
 #word{display:grid;place-items:center;min-height:6rem;margin:.75rem 0;background:#fffaf2;border-radius:12px;font:700 2rem var(--sans)}
 #word[data-ink="Red"]{color:#b11f30}
 #word[data-ink="Blue"]{color:#1745bd}
@@ -83,10 +88,9 @@ nav{align-items:center;gap:.7rem}
 #task .scale{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .75rem;margin:.9rem 0}
 .scale meter{width:100%;height:1.55rem;grid-column:1/-1}
 #task .chart{display:block;width:100%;margin:.65rem 0;background:var(--bg);border-radius:10px}
-#task .face{display:block;width:128px;margin:auto}
+#task .face{display:block;width:100%;max-width:128px;margin:auto}
 #task .practice{font:600 1.2rem var(--serif);padding:1rem;background:var(--bg);border-radius:10px}
 .ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
-/* The reaction game */
 #pad{display:block;width:100%;min-height:11rem;border-radius:18px;font:600 1.9rem var(--serif);background:var(--surface-2);color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #pad[data-state=wait]{background:#973c34;color:white}
 #pad[data-state=go]{background:#1b7a4d;color:white;font-size:2.8rem}

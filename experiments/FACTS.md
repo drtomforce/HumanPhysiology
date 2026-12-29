@@ -119,6 +119,9 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | The default mode network is active in self-generated thought | [Andrews-Hanna 2014](https://doi.org/10.1111/nyas.12360) | playing a key role in internally directed or self-generated thought |
 | The default mode network is active in rumination | [Zhou 2020](https://doi.org/10.1016/j.neuroimage.2019.116287) | Results confirm the suspected association between rumination and DMN activation |
 | Noticing a lapse of attention engages the salience network | [Hasenkamp 2012](https://doi.org/10.1016/j.neuroimage.2011.07.008) | in salience network regions during awareness of mind wandering |
+| Identical faces are read differently by situation | [Aviezer 2008](https://doi.org/10.1111/j.1467-9280.2008.02148.x) | identical facial configurations convey strikingly different emotions |
+| Repetitive thought can help or hurt, and planning helps | [Watkins 2008](https://doi.org/10.1037/0033-2909.134.2.163) | adaptive preparation and anticipatory planning |
+| Rumination makes problems harder to solve | [Nolen-Hoeksema 2008](https://doi.org/10.1111/j.1745-6924.2008.00088.x) | impairs problem solving |
 | A face alone does not reveal an emotion | [Barrett 2019](https://doi.org/10.1177/1529100619832930) | similar configurations of facial movements variably express instances of more than one emotion category |
 | The brain's glucose use stays steady when blood glucose rises | [Hasselbalch 2001](https://doi.org/10.1210/jcem.86.5.7490) | hyperglycemia did not change global CBF or CMR(glc) |
 | Brain blood flow falls back in very hard exercise | [Ogoh 2009](https://doi.org/10.1152/japplphysiol.00573.2009) | CBF decreases toward baseline values because of lower Pa(CO(2)) via hyperventilation-induced cerebral vasoconstriction |

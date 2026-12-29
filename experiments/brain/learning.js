@@ -12,6 +12,9 @@ function median(values){
   const v=[...values].sort((a,b)=>a-b), n=v.length;
   return n?Math.round((v[(n-1)>>1]+v[n>>1])/2):null;
 }
+function goes(total,hits){
+  return Array.from({length:total},(_,i)=>"<span"+(i<hits.length?' class="'+(hits[i]?"hit":"missed")+'"':"")+"></span>").join("");
+}
 let bestReaction=null, lastReaction=null;
 
 function attention(){
@@ -28,7 +31,7 @@ function attention(){
   let state="idle", onset=null, ready=0, timer;
   function set(next,text){pad.dataset.state=state=next;pad.textContent=text}
   function marks(){
-    $("#goes").innerHTML=Array.from({length:GOES},(_,i)=>"<span"+(i<times.length?' class="hit"':"")+"></span>").join("");
+    $("#goes").innerHTML=goes(GOES,times);
   }
   function wait(){
     set("wait","Wait for green");
@@ -137,7 +140,7 @@ function colourTrap(arrows=false){
     }
   }while(trials.some(repeated));
   function marks(){
-    $("#goes").innerHTML=trials.map((_,i)=>"<span"+(i<hits.length?' class="'+(hits[i]?"hit":"missed")+'"':"")+"></span>").join("");
+    $("#goes").innerHTML=goes(12,hits);
   }
   function display(){
     if(!word.isConnected) return;

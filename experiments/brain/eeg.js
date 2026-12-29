@@ -1,5 +1,4 @@
 const FS = 200, EEG_N = FS * 10;
-/* amplitudes in µV and event intervals in s for each state */
 const EEGP = {
   rest:     { alpha: 26, beta: 5, theta: 3, delta: 4, noise: 5, emg: 10, blink: 4, sacc: 1.4, saccA: 45 },
   meal:     { alpha: 15, beta: 7, theta: 4, delta: 4, noise: 6, emg: 11, blink: 3.5, sacc: 1, saccA: 60 },

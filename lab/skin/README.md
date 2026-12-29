@@ -227,3 +227,22 @@ for review. The further reading link is a literature search.
 head.js supplies geometry, texture and rasterisation to both face.html
 and support.html. supportModel exposes left, right, cam, draw, step(dt,real)
 in seconds and focusPart with skin, fat, tissue or bone.
+
+## Skincare ingredients
+
+Open ingredients.html. Choose an ingredient, turn Show mechanism off
+and on, then compare the joined and separated layers. Teal outlines
+identify tissues involved in the illustrated process. The top slab is
+part of the epidermis. The spaces separate the layers for teaching.
+Marker counts and colours are arbitrary. They do not measure clinical
+benefit, penetration depth or treatment timing.
+
+The skin chapter covers corneocytes, keratinocytes, collagen and vitamin C.
+The ingredient-specific evidence and precautions need medical review.
+The page links to PubMed searches for Sitohang, Humbert, Hakozaki,
+Pavičić and Stiller, and regulatory guidance from the FDA and EMA.
+Verify the original papers and guidance before promotion. The evidence
+summaries are outcome-specific and are not formal systematic ratings.
+
+ingredientModel exposes node, layers, cam, draw and step(dt,real) in
+seconds. focusPart accepts retinoid, ascorbic, b3, ha or aha.

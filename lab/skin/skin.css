@@ -217,3 +217,13 @@ summary{cursor:pointer;font-weight:600}
  #supportLab .faceInputs,#supportLab .careNotes{grid-template-columns:1fr;gap:.75rem}
  #supportLab button{padding:5px 8px}
 }
+#ingredientLab main{margin:1rem 0;grid-template-columns:1.16fr 1fr}
+#ingredientLab h3{margin:1.1rem 0 .4rem;font:600 1.24rem var(--serif)}
+#ingredientLab .inRisk{display:block;border-left:3px solid #be744e;background:var(--bg);padding:.8rem 1rem}
+#ingredientLab .inRisk h3,#ingredientLab .inRisk p{margin:0 0 .35rem}
+#inKey{font-size:.84rem;color:var(--muted)}
+#inGuide{padding:.75rem;background:var(--bg);border-radius:8px;font-size:.94rem}
+@media(max-width:930px){
+ #ingredientLab main{grid-template-columns:1fr}
+ #ingredientLab button{padding:5px 8px}
+}

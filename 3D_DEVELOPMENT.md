@@ -153,7 +153,7 @@ Eleven organs are live, each in `organs/<organ>.html`. To review one, compare th
 | Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
 | Muscles: biceps, pectoralis major, quadriceps (section Levers) | `node tests/muscle-joints-check.mjs` | One 3D figure with a switch between the muscles, on the page's own training, bed rest, junction and recruitment model. 3D only: no 2D figure shows the same subject. Its renderer is the first part of the shared `3D FIGURE JS` block: change both. `lab/muscles/README.md` lists what is illustrative. How the two parts of the pectoralis share a movement across the chest is an assumption, and the page says so. The knee also has a side view of the kneecap's leverage. Its tendon arm is about the right size, but it peaks with the knee straight and not near 45° ([Krevolin 2004](https://doi.org/10.1016/j.jbiomech.2003.09.010)), and the pull is the same above and below the kneecap, which it isn't in a knee ([Huberti 1984](https://doi.org/10.1002/jor.1100020108)): the page says both. A new muscle is another entry in the page's `MUSCLES` |
 
-In the lab, waiting for owner review (not on the site yet):
+In the lab, waiting for owner review. The skin and cognition experiments are ready to go live through `experiments/` (see Promotion), once their `Fact:` lines are checked. The rest is not on the site yet:
 
 | Organ | Lab check | To review |
 |---|---|---|
@@ -238,6 +238,11 @@ Once the owner has chosen an organ, pick one observable process from its page an
 2. Commit, then run `node lab/copy-rides.mjs --promote`. It puts the lab's version in `rides/` and removes `lab/rides/`, so the next run starts from a fresh copy. Look at the diff: it takes everything in the copy, also changes to the engine.
 3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`. `organs/gut.html` has the code to copy (`RIDE ALONG JS`), and `tests/organ-rides-check.mjs` takes a new page as one more entry. A ride that keeps its own words takes a `rideButtons` line instead (`RIDE BUTTONS JS`) and an entry in `tests/ride-buttons-check.mjs`.
 4. Run `node tests/run-all.mjs`, and `node rides/check.mjs --timing` by itself.
+
+**The skin and cognition experiments** go to `experiments/`, which the skin and brain pages open in a frame ([how](experiments/README.md)):
+1. Check their `Fact:` lines (`FACTUAL_CHECK.md`). An experiment whose facts are not checked yet can be left out of the menu: remove it from `SKIN` in the script below, or its `option` from the lab's cognition page.
+2. Run `node lab/tests/lab-check.mjs skin` and `brain`, then `node tools/promote-experiments.mjs`, and look at the diff.
+3. Run `node tests/experiments-check.mjs`, then `node tests/run-all.mjs`. A new skin experiment needs a line in the script's menu and a new count in that check.
 
 **A model** goes into its organ's page as follows.
 

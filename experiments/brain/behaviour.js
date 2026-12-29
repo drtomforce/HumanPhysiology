@@ -201,9 +201,10 @@ function exerciseBrain(){
     </div>
     <div id="longTerm" hidden>
       <blockquote>Remembering a route asks the hippocampus to link landmarks with places.</blockquote>
-      <p>In a study of older adults, an aerobic walking programme increased the volume of the front part of the hippocampus on average. Researchers also assessed spatial memory.</p>
+      <p>In a study of older adults, an aerobic walking programme increased the volume of the front part of the hippocampus on average. Researchers also assessed spatial memory. Later analyses that pooled several trials found no clear effect on the size of the whole hippocampus.</p>
       <p>The highlighted hippocampus shows where researchers looked. Its size stays fixed here.</p>
       <a href="https://doi.org/10.1073/pnas.1015950108">Read the training study · Erickson et al., 2011</a>
+      <a href="https://doi.org/10.1007/s11357-023-00971-7">Read a pooled analysis · Balbim et al., 2024</a>
       <p><a href="#memory">Try the spatial memory task →</a></p>
     </div>`;
   alternatives("#effort",id=>{

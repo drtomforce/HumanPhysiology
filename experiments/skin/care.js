@@ -195,7 +195,7 @@
       by("Guide").textContent="Blue dots show escaping water. Gold seams show lipids between cells.";
       by("Result").textContent="Over "+t+" minutes, the "+(b==="healthy"?"intact barrier":"emollient example")+" loses "+(state.a-state.b).toFixed(1)+" g/m² less water than the untreated eczema example. Both rates are held constant.";
       by("Mechanism").textContent="Ceramides, cholesterol and free fatty acids form sheets between the outer cells. Eczema can disrupt these sheets. An emollient can help restore the barrier and slow water loss.";
-      by("Evidence").textContent="The rates come from the site’s forearm model. They illustrate a mechanism and cannot predict a particular cream’s effect. Large trials including BEEP and PreventADALL found that routine emollient use from birth did not prevent eczema.";
+      by("Evidence").textContent="The rates come from the site’s forearm model. They illustrate a mechanism and cannot predict a particular cream’s effect. A 2022 Cochrane review found that routine emollient use in healthy babies probably does not prevent eczema. Two later trials reported fewer cases, so the question is still open.";
       by("Math").textContent="Transepidermal water loss is measured in grams per square metre per hour. Multiply the rate by elapsed hours. This excludes sweat. The clock starts with each barrier already in the state shown and does not model treatment onset.";
     }
     dirty=true;

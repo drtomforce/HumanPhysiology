@@ -12,6 +12,8 @@ The skin and cognition experiments, opened from one button in the Anatomy sectio
 - `host.js` and `host.css` are written by hand: the bar with the menu and Close, and the messages between an experiment and its page. A link to a section of the page behind closes the frame and goes there. Links to other pages of the site leave the frame, and other websites open in a new tab.
 - The pages open them with `EXPERIMENTS JS`, the same code in both. Change it in both.
 
+[FACTS.md](FACTS.md) lists the sources behind what the experiments say, and which statements still rest on memory.
+
 `node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour and frame times are checked in the lab: `node lab/tests/lab-check.mjs skin` (or `brain`).
 
 The experiments have one reading level. The skin lab's *Barrier and anatomy* is left out: it is a 3D view of the page's own figure, and belongs there as a 2D / 3D switch (see Promotion in [3D_DEVELOPMENT.md](../3D_DEVELOPMENT.md)).

@@ -21,8 +21,6 @@ function createBrain(node){
     if(y<10+.25*x && x>-137) return "temporal";
     return x<.23*y-34?"frontal":"parietal";
   }
-  // Sections normal to the anterior-posterior axis. The medial wall is
-  // flattened so the hemispheres meet across a narrow longitudinal fissure.
   function hemisphere(side){
     const faces=[], ids=[], positions=[], shade=[];
     for(let i=0;i<=rows;i++){
@@ -34,7 +32,6 @@ function createBrain(node){
         const lateral=cos(a)>0;
         const central=x-.23*y+34;
         const sylvian=y-10-.25*x;
-        // Narrow sulci interrupt the broader folds. Their shapes are schematic.
         const groove=sin(.077*x+1.6*sin(.047*y)+.55*cos(5*a))+
           .75*sin(.086*y+.8*sin(.05*x)+.7*sin(6*a));
         const fold=exp(-5*groove*groove);
@@ -61,9 +58,6 @@ function createBrain(node){
     m.ao=new Float32Array(faces.map(f=>f.reduce((sum,k)=>sum+shade[k],0)/4));
     positions.forEach((v,i)=>m.hp.set(v,3*i));
     m.palette=ids.map(id=>R3D.rgb(colors[id]));
-    // Trace sulci on the curved cortical mesh in longitudinal and angular
-    // coordinates. Embed each sample in its local quad so turns carry it
-    // with the hemisphere, including across the crown.
     function trace(count,path,major=false){
       const samples=[];
       for(let k=0;k<=count;k++){
@@ -86,7 +80,6 @@ function createBrain(node){
     }
     for(let j=0;j<3;j++) trace(low?12:18,t=>[.29+.48*t,-.17-.045*j+.088*t+.012*sin(15*t+j)]);
     for(let j=0;j<2;j++) trace(low?8:12,t=>[.09+.25*t,-.105+.065*j+.018*sin(12*t+j)]);
-    // Anchor each activity marker to an actual surface vertex.
     for(const [region,x,y] of [["prefrontal",-140,63],["motor",-30,114],["sensory",20,112],
       ["visual",181,38],["auditory",6,-22]]){
       let best=Infinity,index=0;
@@ -133,8 +126,6 @@ function createBrain(node){
       point.visible=hit && hit.m===m && abs(hit.z-m.cp[3*index+2])<40;
     }
   }
-  // Put each short segment just above its quad in the same depth sort as
-  // the cortex, so the far hemisphere cannot draw over the near one.
   function lines(items){
     for(const segment of grooves){
       const f=segment.m.drawItems[segment.start.a];

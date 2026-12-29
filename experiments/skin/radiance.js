@@ -7,7 +7,6 @@
   const fine=new Float32Array(W*H),pores=new Float32Array(W*H);
   let seed=617,dirty=true;
   function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-  // The same relief field is used on both sides, including follicle positions.
   for(let j=0,k=0;j<H;j++) for(let i=0;i<W;i++,k++){
     const u=i/W,v=j/H;
     const a=sin(38*u+18*v+1.3*sin(16*v+9*u)+.34*sin(36*v));
@@ -70,8 +69,6 @@
         normals[k*3]=x*scale;normals[k*3+1]=scale;normals[k*3+2]=z*scale;
       }
     }
-    // Diffuse plus a view-dependent Blinn–Phong highlight. Both patches
-    // see the same directional lamp in model coordinates.
     function shade(){
       const yaw=cam.yaw*rad,pitch=cam.pitch*rad,angle=state.angle*rad;
       const lx=-sin(.24)*cos(angle),ly=sin(angle),lz=-cos(.24)*cos(angle);

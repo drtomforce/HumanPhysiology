@@ -1,4 +1,3 @@
-// The task container is replaced whenever the visitor changes experiment.
 function alternatives(group,choose){
   const buttons=task.querySelectorAll(group+" button");
   for(const button of buttons) button.onclick=()=>{
@@ -111,7 +110,6 @@ function sleepLearning(){
     const [stage,sites,feature,description]=stages[id];
     viewer.show(sites);
     const eeg=createEEG();
-    // Warm up the changing amplitudes before taking a ten-second sample.
     eeg.prime(stage);
     eeg.prime(stage);
     const svg=$("#waves");

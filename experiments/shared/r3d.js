@@ -1,4 +1,3 @@
-// Canvas software renderer. Each scene owns its meshes, projection and pick list.
 const R3D = (() => {
 const D2R = Math.PI / 180;
 function makeCanvas(node){
@@ -47,7 +46,6 @@ const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math
   function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
   function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
 
-// localToWorld rotates local axes. Bounds are measured in world space.
 function scene(cam, localToWorld, DC = 7) {
   let faceItems = [];
   const LIGHT = v3.norm([-.45, .6, .75]);
@@ -103,14 +101,12 @@ function scene(cam, localToWorld, DC = 7) {
     return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
   }
 
-  // The model supplies the material. All visible faces share the lighting pass.
   function faces(material, col, selPart, hover, ctx) {
     const items = faceItems;
     items.length = 0;
     /* faces */
     for (const m of meshes){
       const P = m.cp;
-      // Share unit normals across the curved surface, keeping cut rims sharp.
       const normals = m.normals;
       normals.fill(0);
       const end = m.faces.length - (m.caps ? 2 : 0);
@@ -132,8 +128,6 @@ function scene(cam, localToWorld, DC = 7) {
           normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
         }
       }
-      // Light each shared vertex once. A broad key and a soft edge light
-      // keep curved surfaces readable even on the reduced mesh.
       const light = m.light;
       for (let v=0; v<m.n; v++) {
         const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
@@ -154,8 +148,6 @@ function scene(cam, localToWorld, DC = 7) {
         const gain=boost*(m.ao ? m.ao[i] : 1);
         const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
         const mid=(a+b+c+d)*.25;
-        // Fit a linear light field in screen coordinates to the four
-        // corners. Near-flat and edge-on faces need only one colour.
         const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
         const span=Math.abs(du)+Math.abs(dv);
         if (span < (m.kind==="tube" ? .105 : .075)) {
@@ -182,8 +174,6 @@ function scene(cam, localToWorld, DC = 7) {
     return items;
   }
 
-  // Draw the wall and lumen in the projected cut plane. Scaling the ring
-  // about its centre preserves foreshortening, including edge-on views.
   function opening(ctx, S, f, base) {
     let x=0, y=0, extent=0;
     for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
@@ -203,7 +193,6 @@ function scene(cam, localToWorld, DC = 7) {
     disc(.78,.21,.56);
   }
 
-  // Custom strokes and opaque polygons share the same depth order.
   function paint(ctx, items, drawChunk, col, selPart) {
     items.sort((a, b) => a.z - b.z);
     faceItems = items;
@@ -223,7 +212,6 @@ function scene(cam, localToWorld, DC = 7) {
     for (let i = faceItems.length - 1; i >= 0; i--){
       const it = faceItems[i]; if (it.t) continue;
       const S = it.m.sp, f = it.f; let inside = false;
-      // Reject most quads before testing individual edges for label occlusion.
       if (f.length===4) {
         const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
         if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;

@@ -166,7 +166,7 @@ const experiments=new Map([
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
   ["attention",[attention,"Attention and conflict","How fast can you react?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
-  ["plasticity",[plasticity,"Inside a synapse","Can the same input have a bigger effect?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
+  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
   ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],
@@ -199,7 +199,6 @@ function loadExperiment(){
   const micro=key==="plasticity";
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
   $("[data-angle]").parentElement.setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
-  // A game comes before its brain where the two are stacked.
   document.body.classList.toggle("game",key==="attention");
   $("#see").textContent="View circuit "+(key==="attention"?"↓":"↑");
   viewer.reset(view);

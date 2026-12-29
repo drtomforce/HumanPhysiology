@@ -22,8 +22,6 @@
     ctx.fillStyle="#12658b";ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
     ctx.fillStyle="#75e8fa";ctx.beginPath();ctx.arc(x-r*.2,y-r*.25,r*.58,0,7);ctx.fill();
   }
-  // Procedural maps are painted once per experimental state. Under
-  // orthographic projection a single affine transform maps each cut face.
   function tissue(ctx,type,top){
     const w=ctx.canvas.width,h=ctx.canvas.height;
     const damaged=type==="eczema", lipids=type==="emollient";

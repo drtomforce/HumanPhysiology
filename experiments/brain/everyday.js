@@ -1,5 +1,3 @@
-// Display aligned samples on a fixed vertical scale. The selected point is
-// also reported in text so the graph does not depend on colour alone.
 function series(svg,values,selected,low,high,reference){
   svg.replaceChildren();
   const x=i=>67+i*397/(values.length-1);
@@ -27,7 +25,6 @@ function fatigue(){
     <div class="ends"><span>18:00</span><span>06:30</span></div>
     <div class="scale">Sleep pressure <strong id="pressureValue"></strong><meter id="loadS"></meter></div>
     <small>Sleep pressure is one contributor to fatigue. The percentage is a model scale. It cannot measure concentration, exhaustion or readiness to drive.</small>`;
-  // Process S from organs/brain.html, expressed in hours after midnight.
   const wake=18.2, sleep=4.2;
   const a=Math.exp(-16.5/wake), b=Math.exp(-7.5/sleep);
   const evening=(1-a)/(1-a*b);
@@ -158,7 +155,6 @@ function social(){
 }
 
 function nutrition(){
-  // Half-hour samples from data/vitals.json, noon through 15:00.
   const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3];
   task.innerHTML=`
     <p>Lunch is at 12:15 in the modelled day. Compare blood glucose with the brain’s estimated glucose use before and after the meal.</p>

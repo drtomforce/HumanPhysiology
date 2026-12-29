@@ -1,5 +1,3 @@
-// Orthographic sections with a shared camera. Each narrow strip joins two
-// samples of the crease profile. The finer surface normal map is procedural.
 (()=>{
   const cam={yaw:-18,pitch:34,spin:false}, low=innerWidth<640;
   const count=low?40:64, width=count*6, depth=width*.625;
@@ -12,7 +10,6 @@
     node.width=w;node.height=h;
     return node.getContext("2d");
   }
-  // Same underlying creases, pores and fine lines in both views.
   const fine=new Float32Array(width*depth), grain=new Float32Array(fine.length);
   const random=seeded(71);
   for(let j=0,k=0;j<depth;j++) for(let i=0;i<width;i++,k++){
@@ -42,8 +39,6 @@
       kind=next;
       floor=kind===0?-.63:-.48;
       base.hp.set([-1.6,floor,1,1.6,floor,1,1.6,floor,-1,-1.6,floor,-1]);
-      // Taper and bend the normal field across the patch. It meets
-      // the mesh profile again at each cut edge.
       const bend=[.014,.055,.16][kind];
       function height(u,z){
         const envelope=sin(PI*z);
@@ -60,8 +55,6 @@
         const y=height(u,0);
         mesh.hp.set([x,y,1,x,y,-1],i*6);
       }
-      // Draw the same section at both ends, with the top edge clipped
-      // against the actual displaced boundary during projection.
       for(const wall of [front,side]){
         const w=wall.canvas.width,h=wall.canvas.height,rand=seeded(64);
         const grad=wall.createLinearGradient(0,0,0,h);
@@ -119,7 +112,6 @@
       scene.xform(base.hp,base.cp,base.sp,4,false);
       ctx.clearRect(0,0,canvas.w,canvas.h);
       const s=mesh.sp,b=base.sp, yaw=cam.yaw*PI/180;
-      // Each visible wall has one vertical strip per roof interval.
       function strip(img,x,w,ax,ay,bx,by,cx,cy){
         ctx.save();
         ctx.transform((bx-ax)/w,(by-ay)/w,(cx-ax)/img.height,(cy-ay)/img.height,ax,ay);

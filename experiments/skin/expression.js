@@ -27,8 +27,6 @@
     const x=a-.92,t=y+.27;
     return bell(x-.18,.165)*(bell(t-.39*x,width)+bell(t+.19*x,width)+.86*bell(t+.84*x,width));
   }
-  // The head is a closed horizontal section. Store displacements once so
-  // changing expression never accumulates a permanent change to the mesh.
   for(let j=0,k=0;j<=rows;j++) for(let i=0;i<=cols;i++,k++){
     const y=.86-1.72*j/rows,theta=longitude(2*i/cols-1);
     const x=1.48*sin(theta)*(1-.05*y*y),a=abs(x),front=max(0,min(1,cos(theta)*3));
@@ -88,7 +86,6 @@
       tex[3*k]=r;tex[3*k+1]=g;tex[3*k+2]=b;
     }
   }
-  // Use the eye-and-cheek lab's depth-buffered triangle projection.
   const gain=new Float32Array(mesh.n);
   function illuminate(){
     const angle=38*PI/180, up=sin(angle), forward=cos(angle), p=mesh.hp;
@@ -104,8 +101,6 @@
   }
   const surface=document.createElement("canvas"),buffer=surface.getContext("2d");
   let image,zbuf;
-  // Rasterise projected triangles with interpolated colour coordinates
-  // and a depth buffer so the nose occludes the far cheek in profile.
   function triangle(a,b,c,w,h,pixels,cap=false){
     const s=mesh.sp,p=mesh.cp;
     const x=s[2*a],y=s[2*a+1],dx=s[2*b]-x,dy=s[2*b+1]-y,ex=s[2*c]-x,ey=s[2*c+1]-y;
@@ -124,8 +119,6 @@
         zbuf[k]=z;
         const at=3*(Math.round(uu[a]*t+uu[b]*u+uu[c]*v)+size*Math.round(vv[a]*t+vv[b]*u+vv[c]*v));
         if(cap){pixels[4*k]=177;pixels[4*k+1]=108;pixels[4*k+2]=79;pixels[4*k+3]=255;continue}
-        // The lids move across the eye. Sample the iris in deformed
-        // head coordinates so it stays circular as the opening narrows.
         const m=mask[at/3],light=gain[a]*t+gain[b]*u+gain[c]*v;
         if(m<0){
           const q=mesh.hp;

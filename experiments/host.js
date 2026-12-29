@@ -10,6 +10,7 @@
     const go = i => location[ask ? "replace" : "assign"](menu.options[(i + menu.length) % menu.length].value + ".html");
     menu.onchange = () => go(menu.selectedIndex);
     document.getElementById("prev").onclick = () => go(here - 1); document.getElementById("next").onclick = () => go(here + 1);
+    if (location.hash) addEventListener("load", () => document.querySelector(`[data-care="${location.hash.slice(1)}"]`)?.click());   /* a link to one part of it */
     addEventListener("pageshow", () => { menu.selectedIndex = here; });   /* a browser can restore the reader's choice on Back */
   }
   if (!ask){ bar.insertAdjacentHTML("beforeend", `<a class="exp-close" href="../../organs/${organ}.html">← ${organ === "skin" ? "Skin" : "Brain"}</a>`); return; }
@@ -22,7 +23,7 @@
     const media = window.matchMedia.bind(window);
     window.matchMedia = q => /prefers-reduced-motion/.test(q) ? { matches: true, media: q, addEventListener(){}, removeEventListener(){} } : media(q);
   }
-  const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close the experiments");
+  const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close");
   close.innerHTML = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   close.onclick = () => tell({ experiment: "close" }); bar.append(close);
   addEventListener("keydown", e => { if (e.key === "Escape") tell({ experiment: "close" }); });

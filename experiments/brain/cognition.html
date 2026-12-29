@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cognition in 3D</title>
+<title>Cognition · Hands-on</title>
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../host.css">
 <link rel="stylesheet" href="cognition.css">
 <header class="exp-bar"><nav aria-label="Experiments">
@@ -33,11 +33,11 @@
 </select>
 <div id="related"></div><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position"></span><button id="next" aria-label="Next experiment">→</button></div>
 </nav></header><script src="../host.js"></script>
-<h1>Cognition in 3D</h1>
+<p class="kicker" id="title"></p>
+<h1 id="question"></h1>
 <main>
 <section>
-<h2 id="title"></h2>
-<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition in 3D"></canvas>
+<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition"></canvas>
 <div id="route"></div>
 <div class="fig-tools" role="group" aria-label="View of the brain">
 <button data-angle="90,0">Front</button><button data-angle="0,0">Left</button><button data-angle="180,0">Right</button><button data-angle="-90,0">Back</button><button data-angle="-90,85">Above</button><button data-angle="-90,-85">Below</button><button id="spin">Spin</button>
@@ -45,10 +45,9 @@
 <div><button id="play"></button><button id="home">Reset view</button><small>Drag or use arrow keys to rotate.</small></div>
 </section>
 <section>
-<h2 id="question"></h2>
 <div id="task"></div>
 <p id="result" aria-live="polite"></p>
-<div><button id="see">View circuit ↑</button><button id="reset">Reset experiment</button><a id="more"></a></div>
+<div><button id="see">View circuit ↑</button><button id="reset">Reset</button><a id="more"></a></div>
 </section>
 </main>
 <p class="note">The numbered markers identify selected structures. Moving dots trace a simplified explanation. Positions, connections and timing are illustrative. These exercises cannot measure brain activity or diagnose cognitive ability.</p>

@@ -3,7 +3,7 @@
      node tools/promote-experiments.mjs           write experiments/skin, brain and shared from lab/ (owner only, see 3D_DEVELOPMENT.md)
      node tools/promote-experiments.mjs --check   only say which files the lab has changed since (exit 1 if any)
    The site never loads from lab/, so work there reaches readers only when this is run. The models are copied unchanged, but for links and words
-   about the lab. The pages lose
+   about the lab, and lines that hold only a comment. The pages lose
    the lab's header and get one bar with a menu instead (experiments/host.js and host.css, which are written by hand and not touched here).
    Every replacement must match, so a lab page that changed shape stops the script instead of being published half converted. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -39,7 +39,7 @@ for (const [id, name] of all){
       [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="appearance.js"></script>\n</html>\n`],
       [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"], [" The anatomy experiment below has its own controls.", ""]
     ], where);
-  html = swap(html, [...head(name), [HEADER, bar(id)]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
+  html = swap(html, [...head(`${name} · Hands-on`), [HEADER, bar(id)], ["<h1>", `<p class="kicker">Hands-on · ${SKIN.find(([, l]) => l.some(([x]) => x === id))[0]}</p>\n<h1>`]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
   out.set(`skin/${id}.html`, html);
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) if (js !== "base.js") out.set(`skin/${js}`, lab(`skin/${js}`));
 }
@@ -52,7 +52,7 @@ out.set("skin/skin.css", lab("skin/skin.css"));
 {
   const where = "brain/cognition.html", html = lab(where), nav = html.match(/<nav aria-label="Experiments">[\s\S]*?<\/nav>/)?.[0];
   if (!nav) throw Error(`${where}: no menu`);
-  out.set(where, swap(html, [...head("Cognition in 3D"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav}</header><script src="../host.js"></script>`]], where));
+  out.set(where, swap(html, [...head("Cognition · Hands-on"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav}</header><script src="../host.js"></script>`]], where));
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`brain/${js}`, lab(`brain/${js}`));
   /* the lab's own pages of the neuron and the eyes are live as 3D figures on the organ pages */
   out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [
@@ -64,6 +64,7 @@ out.set("skin/skin.css", lab("skin/skin.css"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
+for (const [f, text] of out) if (f.endsWith(".js")) out.set(f, text.replace(/^[ \t]*\/\/.*\n/gm, ""));   /* readers need not download the comments */
 
 const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
 const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));

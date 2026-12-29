@@ -1,4 +1,3 @@
-// Controls shared by whole-organ comparisons.
 const $ = selector=>document.querySelector(selector);
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(x,b));
 const lerp = (a,b,t)=>a+(b-a)*t;
@@ -107,8 +106,6 @@ function mount(model,reference,change,animate){
   window.organ=model;
 }
 
-// Cache opaque anatomy until the camera, geometry, resolution or highlight changes.
-// The projection and pick list are retained for the moving physiology overlay.
 function anatomyCanvas(node,cam,center){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);

@@ -1329,6 +1329,11 @@ canvas.trace{ display:block; width:100%; }
 /* ---------- experiments in 3D, in a frame ---------- */
 .exp-open{ margin:12px 0 0; }
 .exp-open .go{ background:var(--ink); color:var(--surface); border-color:var(--ink); padding:8px 15px; font-size:13.5px; }
+.exp-link{ align-self:flex-start; margin:10px 0 0; padding:6px 0; border:0; background:none; color:var(--ink); font:600 13px var(--sans); text-align:left; cursor:pointer; }
+.exp-link span{ font-weight:500; color:var(--accent); }
+@media (pointer:coarse){ .exp-link{ min-height:44px; margin-top:4px; } }
+.exp-link:hover span{ text-decoration:underline; }
+.exp-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 .exp-dlg{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; background:var(--bg); color:var(--ink); }
 .exp-dlg iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; }
 .exp-dlg iframe.on{ opacity:1; }
@@ -7184,16 +7189,17 @@ O.exportData(() => {
 });
 
 /* ----- EXPERIMENTS JS: the same in organs/skin.html and organs/brain.html (tests/experiments-check.mjs compares them) -----
-   One button for the page's experiments in experiments/. They share a menu there, so the page itself needs no more than this. The frame is
+   One button for the page's experiments in experiments/, and a line of text under a figure whose topic has one. They share a menu there. The frame is
    loaded only when the reader opens it, and removed with all it holds when they close it. Pausing the page stops its clock but not its
    drawing, so its sections are not rendered at all while the frame covers them. */
-function experimentButton(host, page, file, label){
-  host = $(host); host.innerHTML = `<button type="button" class="chip go">${label}</button>`;
-  const b = $("button", host), main = $("main");
+function experimentButton(host, page, file, label, question){
+  const b = document.createElement("button"), main = $("main"); b.type = "button"; b.setAttribute("aria-haspopup", "dialog");
+  b.className = question ? "exp-link" : "chip go"; b.textContent = label; if (question) b.insertAdjacentHTML("beforeend", ` · <span>${question}&nbsp;→</span>`);
+  $(host).append(b);
   b.onclick = () => {
     const dlg = document.createElement("dialog"), frame = document.createElement("iframe"), was = O.state().paused; let section = null;
     dlg.className = "exp-dlg"; dlg.setAttribute("aria-label", label); frame.title = label;
-    dlg.innerHTML = `<button type="button" aria-label="Close the experiments"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+    dlg.innerHTML = `<button type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
     frame.name = JSON.stringify({ experiment: 1, page, still: document.documentElement.classList.contains("rm") });
     frame.src = `../experiments/${file}`; dlg.append(frame); document.body.append(dlg);
     const hear = e => {
@@ -7211,7 +7217,10 @@ function experimentButton(host, page, file, label){
   };
 }
 /* ----- end of EXPERIMENTS JS ----- */
-experimentButton("#expOpen", "brain", "brain/cognition.html", "Cognition experiments in 3D");
+experimentButton("#expOpen", "brain", "brain/cognition.html", "Hands-on: memory, habits and reactions");
+experimentButton("#signals .panel.fig", "brain", "brain/cognition.html#plasticity", "Hands-on", "How does a synapse grow stronger?");
+experimentButton("#sleep .panel.fig", "brain", "brain/cognition.html#sleep", "Hands-on", "What changes while you sleep?");
+experimentButton("#blood .panel.fig:has(#autoreg)", "brain", "brain/cognition.html#exercise", "Hands-on", "What changes on a run?");
 O.start();
 })();
 </script>

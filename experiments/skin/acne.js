@@ -45,7 +45,6 @@
     profile.length=0;
     for(let i=0;i<7;i++) profile.push([radii[i],heights[i]]);
     profile.push([300,55],[300,80],[300,90],[300,399],[300,414],[300,480],[0,480]);
-    // The top and the cut wall follow the same radial profile.
     for(let j=0;j<rings;j++){
       const [radius,h]=profile[j];
       for(let i=0;i<=steps;i++){
@@ -99,7 +98,6 @@
       halo.addColorStop(0,"#af2939");halo.addColorStop(1,"rgba(189,44,55,0)");
       pen.fillStyle=halo;pen.fillRect(105,-40,390,350);
     }
-    // A continuous follicular wall, widening around retained material.
     const follicle="M300 37 C301 181 284 300 236 361";
     line(follicle,"#ac5d48",67);line(follicle,"#f7cca4",56);
     oval(233,364,42,40,"#b35b46");oval(233,364,34,33,"#f1ae88");
@@ -242,7 +240,6 @@
     if(!visible||document.hidden) return;
     step(dt,dt);if(dirty) draw();
   }
-  // Keep the stimulus control and linked appearance within reach on phones.
   const compact=matchMedia("(max-width: 930px)");
   const surfaceView=document.querySelector("#acneLab .pSurface");
   const controls=document.querySelector("#acneLab .pControls");

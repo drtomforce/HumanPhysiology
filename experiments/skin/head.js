@@ -1,5 +1,3 @@
-// A continuous head surface with a selectable dissection window. The same
-// (u,v) coordinates drive anatomy, colour and projection, even in profile.
 function skinHead(node,canvas,cam,options={}){
   const scene=R3D.scene(cam,p=>p,40);
   const small=innerWidth<640,paired=!!options.shape;
@@ -45,7 +43,6 @@ function skinHead(node,canvas,cam,options={}){
           continue;
         }
         if(depth){
-          // Every exposed surface lies beneath the intact contour.
           let delta=.029;
           if(depth>1) delta+=.056+soft+.033*cheek;
           if(depth>2) delta+=.025+.15*orbit+lid;
@@ -56,8 +53,6 @@ function skinHead(node,canvas,cam,options={}){
     }
   }
 
-  // A generated colour map in unwrapped coordinates. Only the surface
-  // pigment changes with the pigment control. Light is applied separately.
   const size=paired?320:(small?320:512), tex=new Uint8ClampedArray(size*size*3);
   function paintSkin(){
     const base=palette[tone];
@@ -113,8 +108,6 @@ function skinHead(node,canvas,cam,options={}){
     }
   }
 
-  // Cache vertex light in head coordinates. Turning the camera around
-  // the head keeps the lamp fixed relative to the face.
   const gain=new Float32Array(mesh.n);
   function illuminate(){
     const angle=light*PI/180, up=sin(angle), forward=cos(angle), p=mesh.hp;
@@ -134,8 +127,6 @@ function skinHead(node,canvas,cam,options={}){
   for(let i=0;i<mesh.n;i++){
     uu[i]=(i%stride)*(size-1)/cols;vv[i]=Math.floor(i/stride)*(size-1)/rows;
   }
-  // Rasterise projected triangles with interpolated colour coordinates
-  // and a depth buffer so the nose occludes the far cheek in profile.
   function triangle(a,b,c,w,h,pixels){
     const s=mesh.sp,p=mesh.cp;
     const x=s[2*a],y=s[2*a+1],dx=s[2*b]-x,dy=s[2*b+1]-y,ex=s[2*c]-x,ey=s[2*c+1]-y;

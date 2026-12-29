@@ -9,7 +9,6 @@
     uv:["Less lifetime UV","More lifetime UV","Compare two samples of the same age at equal lift. Look for changes in the fibre network.","The teal elastic fibres form a more regular network.","Chronic sun exposure can fragment collagen and leave tangled elastic material.","Abnormal elastic material can accumulate in sun-damaged skin. More visible material does not imply better recoil."]
   };
   let dirty=true;
-  // Fast and slow components model a relative recovery, with exact endpoints.
   function decay(k,t){return (exp(-k*t)-exp(-k))/(1-exp(-k))}
   function lift(b,t){
     const peak=.23+.19*state.load;
@@ -59,7 +58,6 @@
       ctx.lineTo(s[k],s[k+1]);ctx.lineTo(s[l],s[l+1]);ctx.closePath();
       ctx.fillStyle=ctx.strokeStyle=colour;ctx.fill();ctx.stroke();
     }
-    // Interpolate every fibre between the same upper and lower boundaries.
     function line(off,depth,amp,freq,phase,colour,width,broken,amount){
       ctx.beginPath();ctx.strokeStyle=colour;ctx.lineWidth=width;
       for(let i=0;i<=N;i++){

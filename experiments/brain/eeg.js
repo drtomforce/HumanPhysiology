@@ -1,4 +1,3 @@
-// Shared by the whole brain and sleep experiments. Each trace has its own seed.
 const FS = 200, EEG_N = FS * 10;
 /* amplitudes in µV and event intervals in s for each state */
 const EEGP = {

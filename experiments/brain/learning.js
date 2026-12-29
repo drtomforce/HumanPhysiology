@@ -1,4 +1,3 @@
-// Time the press itself. A click fires on release, which is later.
 function onPress(button,act){
   button.onpointerdown=e=>{if(e.isPrimary && !e.button) act(e.timeStamp)};
   button.onkeydown=e=>{
@@ -6,16 +5,13 @@ function onPress(button,act){
     e.preventDefault();
     if(!e.repeat) act(e.timeStamp);
   };
-  // Some browsers click when the space bar comes up.
   button.onkeyup=e=>{if(e.key===" ") e.preventDefault()};
-  // Assistive technology can click without either.
   button.onclick=e=>{if(!e.detail) act(e.timeStamp)};
 }
 function median(values){
   const v=[...values].sort((a,b)=>a-b), n=v.length;
   return n?Math.round((v[(n-1)>>1]+v[n>>1])/2):null;
 }
-// Kept while the page is open, never stored.
 let bestReaction=null, lastReaction=null;
 
 function attention(){
@@ -38,7 +34,6 @@ function attention(){
     set("wait","Wait for green");
     $("#progress").textContent="";
     result.textContent="";
-    // One still region, so nothing is drawn while a reaction is timed.
     viewer.show(["visual"]);
     timer=setTimeout(()=>{
       if(!pad.isConnected) return;
@@ -56,7 +51,6 @@ function attention(){
     }
     clearTimeout(timer);
     const ms=Math.round(now-onset);
-    // Under 100 ms is a lucky guess.
     const early=onset===null || ms<100;
     onset=null;
     ready=now+350;
@@ -124,7 +118,6 @@ function colourTrap(arrows=false){
   stimulus(colours[1],colours[0]);
   const trials=[], samples=[[],[]], hits=[];
   let onset=null;
-  // Each ink appears twice with its own word and once with each other word.
   for(const ink of colours){
     for(const label of [...colours,ink]) trials.push({ink,label});
     const button=document.createElement("button");
@@ -132,7 +125,6 @@ function colourTrap(arrows=false){
     onPress(button,now=>answer(ink,now));
     buttons.append(button);
   }
-  // Keep the stimulus visibly different on every trial, including the first.
   const example={ink:colours[1],label:colours[0]};
   function repeated(t,i){
     const previous=i?trials[i-1]:example;
@@ -150,7 +142,6 @@ function colourTrap(arrows=false){
   function display(){
     if(!word.isConnected) return;
     $("#progress").textContent="Trial "+(hits.length+1)+" of 12";
-    // Start the clock at the frame presenting the new stimulus.
     requestAnimationFrame(()=>{
       stimulus(trials[hits.length].ink,trials[hits.length].label);
       onset=performance.now();

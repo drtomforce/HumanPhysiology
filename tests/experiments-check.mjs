@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Headless check of the 3D experiments in experiments/, as the skin and brain pages open them (Playwright + Chromium):
      node tests/experiments-check.mjs [skin|brain]
-   Each page has one button. Nothing of an experiment is loaded before it is pressed, only one experiment is loaded at a time, the page behind
+   Each page has one button, and a line under a figure whose topic has an experiment. Nothing of an experiment is loaded before it is pressed, only one experiment is loaded at a time, the page behind
    draws nothing meanwhile, and closing removes the frame and leaves the page as it was. Every experiment in the menu draws, fits a desktop
    and a phone, stays within its size, and leads nowhere into the lab. Both pages open them with the same code.
    Screenshots go to the folder in SHOTS, if set. */
@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 const base = `http://127.0.0.1:${server.address().port}/`, DIR = process.env.SHOTS;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 /* count: experiments in the menu. kb: the most that one page of them may load, with the renderer and the styles */
-const ORGANS = { skin: { count: 12, kb: 65, figure: "#skinFig", first: "care" }, brain: { count: 18, kb: 120, figure: "#synapseFig", first: "hemispheres" } };
+const ORGANS = { skin: { count: 12, kb: 65, figure: "#skinFig", first: "care", links: { heat: "redness", sun: "care" } }, brain: { count: 18, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" } } };
 const only = process.argv[2]; if (only && !ORGANS[only]){ console.error(`Unknown page ${only}`); process.exit(1); }
 const b = await chromium.launch();
 const soon = (on, f, a) => on.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);
@@ -70,6 +70,16 @@ async function organ(id, o, phone){
     ok(await soon(pg, s => { const r = document.getElementById(s).getBoundingClientRect(); return !document.querySelector(".exp-dlg") && r.top < innerHeight / 2 && r.bottom > 0; }, section), `${tag}: a link to a section of the page closes the experiments and goes there`);
     await pg.evaluate(() => document.documentElement.classList.add("rm")); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
     ok(await inside().evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), `${tag}: the page's Reduce motion holds in the experiments`);
+  }
+  /* the lines under figures, each to the experiment on its topic. The page may fold a figure away: then its line shows with it */
+  if (!phone){ await pg.reload(); await pg.waitForTimeout(300); }
+  ok(await pg.locator(".exp-link").count() === Object.keys(o.links).length, `${tag}: a line for each topic that has an experiment, and no more`);
+  for (const [s, x] of Object.entries(o.links)){
+    const link = pg.locator(`#${s} .exp-link`); if (!await link.isVisible()) await pg.locator(`#${s} .gx-more-btn`).first().click();
+    const tall = (await link.boundingBox()).height; await link.click(); await pg.waitForSelector(".exp-dlg iframe.on"); const f = inside();
+    const right = await f.evaluate(() => document.querySelector("#experimentMenu").value) === x && (x !== "care" || await soon(f, () => document.querySelector('[data-care="sun"]').getAttribute("aria-pressed") === "true"));
+    await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg"));
+    ok(right && tall >= (phone ? 44 : 24) && await link.evaluate(e => e === document.activeElement), `${tag}: the line in ${s} opens ${x} and gets the focus back`);
   }
   ok(!errs.length, `${tag}: no errors ${errs.slice(0, 2).join(" | ")}`); await pg.close();
 }

@@ -2,6 +2,7 @@
 const by=id=>document.getElementById("el"+id);
 const cam={yaw:-18,pitch:19,spin:false},motion=matchMedia("(prefers-reduced-motion: reduce)");
 const state={mode:"age",load:4,t:0,playing:false};
+let held=null;
 const {sin,cos,exp,PI}=Math,rad=PI/180,N=innerWidth<640?48:80;
 const cases={
 firm:["Greater resistance","Less resistance","Apply the same pull. Compare the height of the folds before release.","The same pull produces a smaller fold here.","This sample lifts further. Both recover the same fraction of their lift at each step.","The two samples differ in resistance. Their recovery rates match."],
@@ -88,14 +89,72 @@ line(off,depth-.008,.044,43,r*2,"#ffb398",scale*.022,uv,amount);
 for(let r=0;r<3;r++) line(off,.34+.23*r,uv?.117:.062,uv?95:27,3*r,"#206860",scale*(uv?.027:.021),false,amount);
 ctx.restore();
 }
+function crest(){
+const k=4*N;
+return [(s[k]+s[k+2])/2,(s[k+1]+s[k+3])/2];
+}
+const upright=()=>Math.abs(cam.pitch)<55;
+function finger(side,scale){
+if(!upright()||state.t>.12) return;
+const [x,y]=crest(),tx=x+scale*side*(.25+4*state.t),ty=y+scale*(.1-3*state.t);
+const ux=side*.42,uy=-.91,at=(d,e)=>[tx+scale*(ux*d-uy*side*e),ty+scale*(uy*d+ux*side*e)];
+ctx.lineCap="round";
+for(const [c,width] of [["#23645f",.5],["#3f9d94",.45]]){
+ctx.strokeStyle=c;ctx.lineWidth=width*scale;ctx.beginPath();
+ctx.moveTo(tx,ty);ctx.lineTo(...at(4,0));ctx.stroke();
+}
+ctx.strokeStyle="#8fd3ca";ctx.lineWidth=.08*scale;ctx.beginPath();
+ctx.moveTo(...at(.05,.1));ctx.lineTo(...at(.42,.1));ctx.stroke();
+ctx.strokeStyle="#2c7d76";ctx.lineWidth=.03*scale;
+for(const d of [.58,.66]){
+ctx.beginPath();ctx.moveTo(...at(d,-.19));ctx.quadraticCurveTo(...at(d-.06,0),...at(d,.19));ctx.stroke();
+}
+}
+function handle(){
+if(!upright()||held||state.t>0&&state.t<1) return;
+const [x,y]=crest();
+ctx.beginPath();ctx.arc(x,y,Math.min(13,.17*size),0,2*PI);ctx.fillStyle="#fffdf8ee";ctx.fill();
+ctx.strokeStyle="#1f6d66";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();
+for(const d of [-1,1]){const u=Math.min(4,.05*size);ctx.moveTo(x-u,y+u*d);ctx.lineTo(x,y+2*u*d);ctx.lineTo(x+u,y+u*d)}
+ctx.stroke();
+}
+function grabs(e){
+const box=node.getBoundingClientRect(),[x,y]=crest();
+return upright()&&Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y)<34;
+}
+node.addEventListener("pointerdown",e=>{
+if(held||!e.isPrimary||e.button>0||!grabs(e)) return;
+e.stopImmediatePropagation();stop();
+const part=state.mode==="firm"&&!b?.64:1;
+held={id:e.pointerId,y:e.clientY,from:lift(b,state.t)/part,part,unit:size*cos(cam.pitch*rad)};
+try{node.setPointerCapture(e.pointerId)}catch(_){}
+tug(e);
+});
+function tug(e){
+const peak=held.from+(held.y-e.clientY)/held.unit/held.part;
+state.load=(Math.max(.02,Math.min(1.2,peak))-.23)/.19;
+state.t=0;play(false);curves();dirty=true;
+}
+node.addEventListener("pointermove",e=>{
+if(held?.id===e.pointerId) tug(e);
+else if(!held) node.style.cursor=grabs(e)?"ns-resize":"";
+});
+for(const type of ["pointerup","pointercancel","lostpointercapture"]) node.addEventListener(type,e=>{
+if(held?.id!==e.pointerId) return;
+held=null;release();
+});
+let size=100;
 function draw(){
 if(!visible||!w) return;
 const amount=lift(b,state.t),yaw=cam.yaw*rad,pitch=cam.pitch*rad;
 shape(amount);
 centre.r=Math.max(1.48,1.82*h/w,(1.6*Math.abs(sin(yaw))+.74*Math.abs(cos(yaw)))*Math.abs(sin(pitch))+1.16*cos(pitch));
-const scale=scene.begin(w,h,centre);
+const scale=size=scene.begin(w,h,centre);
 scene.xform(p,mesh.cp,s,mesh.n,false);
 ctx.clearRect(0,0,w,h);ctx.lineJoin="round";ctx.lineWidth=.85;
+const far=sin(yaw)>0?1:-1;
+finger(far,scale);ctx.lineJoin="round";ctx.lineWidth=.85;
 const side=sin(yaw)>0?0:8*N;
 const off=cos(yaw)>=0?0:2;
 for(let j=0;j<N;j++){
@@ -106,6 +165,7 @@ quad(a,a+2,a+10,a+8,cam.pitch<0?"#ba6450":shades[shade]);
 }
 quad(side,side+2,side+6,side+4,"#c87a61");
 section(off,amount,scale);
+finger(-far,scale);handle();
 }
 R3D.turnable(node,{turn,start:stop});
 node.onkeydown=e=>{
@@ -187,6 +247,10 @@ by("TitleA").textContent="A · "+info[0];by("TitleB").textContent="B · "+info[1
 by("Task").textContent=info[2];by("DescA").textContent=info[3];by("DescB").textContent=info[4];
 by("Read").textContent=info[5]+" Drag the recovery slider to inspect any moment.";
 by("LoadText").textContent=state.mode==="firm"?"Pull on both samples":"Pinch height on both samples";
+curves();
+if(puzzle) names();
+}
+function curves(){
 by("Load").value=state.load;
 for(const id of ["A","B"]){
 let d="";
@@ -194,11 +258,10 @@ for(let j=0;j<=100;j++) d+=(j?"L":"M")+(5+3.9*j)+" "+(67-51*lift(id==="B",j/100)
 by("Trace"+id).setAttribute("d",d);
 }
 marker();
-if(puzzle) names();
 }
 for(const b of document.querySelectorAll("[data-elastic]")) b.onclick=()=>{settle();state.mode=b.dataset.elastic;pinch()};
 by("Load").oninput=()=>{state.load=+by("Load").value;pinch()};
-by("Lift").onclick=pinch;
+by("Lift").onclick=()=>{state.load=+by("Load").value;pinch()};
 by("Play").onclick=()=>{if(state.t===1) state.t=0;play(!state.playing);dirty=true};
 time.oninput=()=>{state.t=+time.value/100;play(false);dirty=true};
 settle();

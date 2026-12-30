@@ -4,6 +4,7 @@ import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
   await checkMyths(browser,base,dir,timed);
+  await checkTouch(browser,base);
   await checkIngredients(browser,base,dir,timed);
   await checkSupport(browser,base,dir,timed);
   await checkExpression(browser,base,dir,timed);
@@ -1077,11 +1078,11 @@ async function checkMyths(browser,base){
   page.on("pageerror",e=>errors.push(e.stack));
   page.setDefaultTimeout(5000);
   const state=model=>page.evaluate(m=>window[m].state,model);
-  for(const [file,model,truths,shows] of [
-    ["acne","acneModel",[0,1,1],[s=>s.kind==="open",s=>s.kind==="closed",s=>s.kind==="clear"&&s.oil===2]],
-    ["pigment","pigmentModel",[0,0,1],[s=>s.kind==="base"&&s.tone===4,s=>s.kind==="sun"&&s.tone===2,s=>s.kind==="mark"]],
-    ["ingredients","ingredientModel",[1,0,0],[s=>s.kind==="aha",s=>s.kind==="b3",s=>s.kind==="retinoid"]],
-    ["hormones","hormoneModel",[1,0,0],[s=>s.index===80&&!s.flush,s=>s.flush&&s.index===80,s=>s.dry&&!s.flush&&s.index===80]]
+  for(const [file,model,part,found,other,truths,shows] of [
+    ["acne","acneModel","pdetail","gland","hair",[0,1,1],[s=>s.kind==="open",s=>s.kind==="closed",s=>s.kind==="clear"&&s.oil===2]],
+    ["pigment","pigmentModel","cell","source","target",[0,0,1],[s=>s.kind==="base"&&s.tone===4,s=>s.kind==="sun"&&s.tone===2,s=>s.kind==="mark"]],
+    ["ingredients","ingredientModel","","","",[1,0,0],[s=>s.kind==="aha",s=>s.kind==="b3",s=>s.kind==="retinoid"]],
+    ["hormones","hormoneModel","hpart","gland","vessel",[1,0,0],[s=>s.index===80&&!s.flush,s=>s.flush&&s.index===80,s=>s.dry&&!s.flush&&s.index===80]]
   ]){
     await page.goto(base+"/skin/"+file+".html");
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),file);
@@ -1090,10 +1091,105 @@ async function checkMyths(browser,base){
       await page.click("[data-myth='"+(i?truths[i]:1-truths[i])+"']");
       assert.match(await page.textContent("#myth"),new RegExp("^"+(i?"Yes, it is ":"It is ")+(truths[i]?"true":"a myth")));
       assert(shows[i](await state(model)),file+" "+i);
-      if(i===2) assert.match(await page.textContent("#myth"),/You got 2 of 3/);
+      if(i===2&&!part) assert.match(await page.textContent("#myth"),/You got 2 of 3/);
+      await page.click("#mythNext");
+    }
+    if(part){
+      // The last card asks for a part. A wrong one leaves it open.
+      assert.match(await page.textContent("#myth"),/^Find it/);
+      await page.click(`[data-${part}=${other}]`);
+      assert.match(await page.textContent("#myth"),/^That is the/);
+      assert(await page.isHidden("#mythNext"));
+      await page.click(`[data-${part}=${found}]`);
+      assert.match(await page.textContent("#myth"),/^Yes, the .*You got 2 of 4 first time/);
       await page.click("#mythNext");
     }
     assert.match(await page.textContent("#myth"),/^True or myth/);
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
+// Tapping a part names it and presses its button. Pulling a fold lifts both.
+async function checkTouch(browser,base){
+  const page=await browser.newPage({viewport:{width:1160,height:900}});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.stack));
+  page.setDefaultTimeout(5000);
+  // Hover over the figure in a grid until the tag names the wanted part, then tap.
+  const tap=async(canvas,name)=>{
+    await page.locator(canvas).scrollIntoViewIfNeeded();
+    const at=await page.evaluate(([canvas,name])=>{
+      const node=document.querySelector(canvas),r=node.getBoundingClientRect(),tag=node.parentNode.querySelector(".touchTag");
+      for(let y=r.top+8;y<r.bottom;y+=8) for(let x=r.left+8;x<r.right;x+=8){
+        node.dispatchEvent(new PointerEvent("pointermove",{clientX:x,clientY:y,pointerId:9,isPrimary:true}));
+        if(!tag.hidden&&tag.textContent===name) return [x,y];
+      }
+    },[canvas,name]);
+    assert(at,name+" can be found");
+    await page.mouse.click(...at);
+    assert.equal(await page.locator(canvas+"~.touchTag").textContent(),name);
+  };
+  const pressed=selector=>page.getAttribute(selector,"aria-pressed");
+  // On a touchscreen the name stays after the finger has lifted.
+  const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  const hand=await phone.newPage();
+  await hand.goto(base+"/skin/acne.html");
+  await hand.locator("#pCut").scrollIntoViewIfNeeded();
+  await hand.waitForFunction(()=>acneModel.tissue.sp[0]);
+  const cut=await hand.locator("#pCut").boundingBox();
+  await hand.touchscreen.tap(cut.x+cut.width*.65,cut.y+cut.height*.52);
+  await hand.waitForTimeout(200);
+  assert.equal(await hand.locator("#pCut~.touchTag:not([hidden])").textContent(),"Oil gland");
+  await phone.close();
+  await page.goto(base+"/skin/acne.html");
+  await tap("#pCut","Hair");
+  assert.equal(await pressed("[data-pdetail=hair]"),"true");
+  await tap("#pCut","Oil gland");
+  assert.equal(await pressed("[data-pdetail=gland]"),"true");
+  await page.click("[data-pore=inflamed]");
+  await page.waitForFunction(()=>acneModel.tissue.hp[1]===Math.fround(1+33/200));
+  await tap("#pCut","Immune cells");
+  await page.goto(base+"/skin/pigment.html");
+  const pixels=()=>page.evaluate(()=>{pigmentModel.draw();return pigmentModel.node.toDataURL()});
+  await page.click("#mPlay");
+  const calm=await pixels();
+  await tap("#mCut","Shine UV");
+  await page.waitForTimeout(700);
+  assert(await pixels()!==calm,"UV shows");
+  await page.waitForTimeout(2300);
+  assert(await pixels()===calm,"UV ends");
+  await tap("#mCut","Keratinocyte");
+  assert.equal(await pressed("[data-cell=target]"),"true");
+  await page.goto(base+"/skin/redness.html");
+  await tap("#rCut","Cool the skin");
+  assert.equal(await page.evaluate(()=>rednessModel.state.heat),false);
+  await tap("#rCut","Capillary loop");
+  await tap("#rCut","Epidermis");
+  assert.equal(await pressed("[data-rpart=barrier]"),"true");
+  await page.goto(base+"/skin/hormones.html");
+  for(const [name,key] of [["Sweat gland","gland"],["Blood vessel","vessel"],["Collagen","collagen"],["Outer layer","surface"]]){
+    await tap("#hSkin",name);
+    assert.equal(await pressed("[data-hpart="+key+"]"),"true");
+  }
+  await page.goto(base+"/skin/elasticity.html");
+  await page.waitForFunction(()=>elasticityModel.right.mesh.sp[0]);
+  for(const [side,mode] of [["left","age"],["right","age"],["left","firm"]]){
+    await page.click(`[data-elastic=${mode}]`);
+    await page.locator("#elLoad").fill("2");
+    const crest=()=>page.evaluate(side=>{
+      elasticityModel.draw();
+      const {node,mesh}=elasticityModel[side],r=node.getBoundingClientRect(),i=mesh.n-4,s=mesh.sp;
+      return [r.left+(s[i]+s[i+2])/2,r.top+(s[i+1]+s[i+3])/2];
+    },side);
+    const from=await crest(),yaw=await page.evaluate(()=>elasticityModel.cam.yaw);
+    await page.mouse.move(...from);await page.mouse.down();
+    await page.mouse.move(from[0]+4,from[1]-30,{steps:4});
+    const to=await crest();
+    assert(Math.abs(from[1]-30-to[1])<3,"the fold follows the finger "+side+" "+mode+" "+(from[1]-to[1]));
+    await page.mouse.up();
+    assert(await page.evaluate(()=>elasticityModel.state.playing));
+    assert.equal(await page.evaluate(()=>elasticityModel.cam.yaw),yaw);
   }
   assert.deepEqual(errors,[]);
   await page.close();

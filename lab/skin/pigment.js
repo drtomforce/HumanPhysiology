@@ -4,11 +4,13 @@
   const state={kind:"mark",tone:2,phase:0},motion=matchMedia("(prefers-reduced-motion: reduce)");
   const cases={
     base:["Baseline","The branching cells make melanin even without a recent tan. Brown granules gather above the purple nuclei of nearby skin cells."],
-    sun:["Delayed tanning","After UV exposure, damaged skin cells can signal melanocytes to make more pigment. This response takes days and varies between people. Here the change is spread across exposed skin."],
+    sun:["Delayed tanning","After UV exposure, damaged skin cells can signal melanocytes to make more pigment. This response takes days and varies between people. Gold flashes mark UV stopped by a pigment cap. Pink ones mark UV that got past."],
     melasma:["Melasma","Brown patches often appear on both cheeks or the forehead. Sunlight can worsen melasma. Hormonal changes, including pregnancy, can also play a role."],
     mark:["A mark after acne","Inflammation can stimulate extra melanin production where a spot healed. The remaining flat mark is called post-inflammatory hyperpigmentation. It can fade gradually."]
   };
   const tones=["#f6d5bd","#eab18a","#c9875f","#985938","#663824","#472518"];
+  // Seconds left of a flash of UV, and of extra pigment from one tapped cell.
+  let sun=0,boost=0,busy=0;
   let visible=false,playing=false,dirty=true,w,h;
   function texture(width,height){
     const canvas=document.createElement("canvas");
@@ -95,7 +97,7 @@
   }
   function transfer(index){
     for(const a of [108,324,540]) for(const d of [-1,1]){
-      const n=2+Math.round(extra(index===1 && state.kind==="mark"?0:a/648)*3);
+      const n=(boost>0&&a===busy?4:0)+2+Math.round(extra(index===1 && state.kind==="mark"?0:a/648)*3);
       for(let i=0;i<n;i++){
         const t=(state.phase+i/n)%1;
         const u=t<.55?t/.55:(t-.55)/.45;
@@ -117,6 +119,42 @@
       if(shade){ctx.fillStyle=shade;ctx.fillRect(0,0,width,height)}
       ctx.restore();
     }
+  // UV falls on the front of the block. More pigment stops more of it above the nuclei.
+  function rays(){
+    const caught=2+state.tone+(state.kind==="base"?0:1);
+    ctx.save();
+    const f=faces[0],a=2*f[0],b=2*f[1],d=2*f[3];
+    ctx.transform((s[b]-s[a])/648,(s[b+1]-s[a+1])/648,(s[d]-s[a])/300,(s[d+1]-s[a+1])/300,s[a],s[a+1]);
+    ctx.lineCap="round";
+    for(let i=0;i<9;i++){
+      const x=36+72*i,stop=(i*4)%9<caught,end=stop?72:98+66*(i%2);
+      const head=motion.matches?end:Math.min(end,-130+520*Math.max(0,2.6-sun-.1*(i%4)));
+      if(head<=-130) continue;
+      ctx.strokeStyle="#7a3ff2";ctx.lineWidth=5;ctx.beginPath();
+      for(let y=Math.max(-130,head-150);y<=head;y+=5) ctx.lineTo(x+6*Math.sin(y/9),y);
+      ctx.stroke();
+      if(head<end) continue;
+      if(stop){dot(ctx,x,end,15,8,"#ffc94d");dot(ctx,x,end,9,5,"#502613")}
+      else{dot(ctx,x,end,15,11,"#e0245e");dot(ctx,x,end,6,5,"#ffd9e4")}
+    }
+    ctx.restore();
+  }
+  const at=(i,u,v,reach,name,press)=>{
+    const f=faces[i],a=2*f[0],b=2*f[1],d=2*f[3];
+    return [s[a]+(s[b]-s[a])*u+(s[d]-s[a])*v,s[a+1]+(s[b+1]-s[a+1])*u+(s[d+1]-s[a+1])*v,reach*w/500,name,press];
+  };
+  function shine(){sun=2.6;view(cam.yaw,Math.max(8,Math.min(40,cam.pitch)))}
+  function spots(){
+    const list=[],angle=cam.yaw*Math.PI/180;
+    if(cam.pitch>12) list.push(...[.2,.5,.8].map(u=>at(4,u,.5,50,"Shine UV",()=>{if(Math.cos(angle)<.3) view(-18,24);shine()})));
+    const cell=key=>()=>document.querySelector("[data-cell="+key+"]").click();
+    if(Math.cos(angle)>.3){
+      for(const x of [108,324,540]) list.push(at(0,x/648,.68,30,"Melanocyte",()=>{cell("source")();busy=x;boost=3}));
+      for(let i=0;i<9;i++) if(i%3!==1) list.push(at(0,(36+72*i)/648,.45,24,"Keratinocyte",cell("target")));
+      for(const u of [.2,.5,.8]) list.push(at(0,u,.93,20,"Dermis"));
+    }
+    return list;
+  }
   function draw(){
     if(!w) return;
     scene.begin(w,h,centre);
@@ -126,6 +164,7 @@
     if(Math.cos(angle)>0) plane(0,front,null);else plane(1,back,null);
     plane(Math.sin(angle)>0?2:3,side,"#52221c42");
     plane(cam.pitch>=0?4:5,roof,null);
+    if(sun>0&&Math.cos(angle)>0) rays();
     dirty=false;
   }
   function focusPart(key){
@@ -142,7 +181,7 @@
     by("Spots").setAttribute("visibility",k==="mark"?"visible":"hidden");
     tissue(front);tissue(back);tissue(side);surface();dirty=true;
   }
-  for(const b of document.querySelectorAll("[data-pig]")) b.onclick=()=>{state.kind=b.dataset.pig;update()};
+  for(const b of document.querySelectorAll("[data-pig]")) b.onclick=()=>{state.kind=b.dataset.pig;update();sun=0;if(state.kind==="sun") shine()};
   for(const b of document.querySelectorAll("[data-cell]")) b.onclick=()=>focusPart(b.dataset.cell);
   by("Base").oninput=()=>{state.tone=+by("Base").value;update()};
   function spin(on){cam.spin=on;by("Spin").setAttribute("aria-pressed",on)}
@@ -156,18 +195,20 @@
   for(const b of document.querySelectorAll("[data-mview]")) b.onclick=()=>{
     const v=b.dataset.mview;view(Number(v)||0,v==="top"?80:v==="bottom"?-80:0);
   };
-  R3D.turnable(node,{turn,start:()=>spin(false)});
+  const touch=skinTouch(node,spots);
+  R3D.turnable(node,{turn:(dx,dy)=>{touch.hide();turn(dx,dy)},start:()=>spin(false),tap:touch.tap,hover:touch.hover});
   node.onkeydown=e=>{
     if(!/^Arrow/.test(e.key)) return;
     e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?-8:e.key==="ArrowDown"?8:0);
   };
   function reset(){
-    view(-18,24);respect();state.phase=.21;state.kind="mark";state.tone=2;by("Base").value=2;focusPart("source");update();
+    sun=boost=0;view(-18,24);respect();state.phase=.21;state.kind="mark";state.tone=2;by("Base").value=2;focusPart("source");update();
   }
   by("Reset").onclick=reset;
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}
-    if(playing){state.phase=(state.phase+dt*.22)%1;dirty=true}
+    if(playing||(boost>0&&!motion.matches)){state.phase=(state.phase+dt*.22)%1;dirty=true}
+    if(sun>0||boost>0){sun-=dt;boost-=dt;dirty=true}
   }
   let last=0;
   function frame(now){

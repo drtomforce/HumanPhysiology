@@ -234,3 +234,6 @@ section .dare{background:var(--bg)}
 .dare [hidden],.onCase .caseHide,.onCase .faceInputs label:not(:nth-child(3)){display:none}
 .unnamed h3{border-color:transparent!important}
 .dare p:has(+[hidden]){margin:0}
+section:has(>canvas){position:relative}
+.touchTag{position:absolute;transform:translate(-50%,-100%);padding:.15rem .55rem;border-radius:99px;background:var(--ink);color:var(--surface);font-size:.8rem;white-space:nowrap;pointer-events:none;z-index:2}
+.touchTag[hidden]{display:none}

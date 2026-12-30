@@ -274,4 +274,23 @@ seconds. focusPart accepts retinoid, ascorbic, b3, ha or aha.
 myths.js adds a small deck above the figure in acne.html, pigment.html,
 ingredients.html and hormones.html. A card is a statement, whether it is
 true, why, and a function that sets the page's own controls to show it.
-A new card needs a source in experiments/FACTS.md.
+A new card needs a source in experiments/FACTS.md. The last card on three
+pages asks for a part instead: [question, selector of its button, why].
+
+## Touching the figures
+
+touch.js names the part under a finger and presses its button. Each page's
+spots() lists what is visible, front first. Each action also has a button
+or slider. In pigment.js that is After UV, which sends the same UV.
+
+- Acne: tapping the oil gland squeezes it. The surface swells from one
+  example to the next. Pale cells round an inflamed follicle are immune
+  cells. Their number and movement are illustrative.
+- Pigmentation: violet rays end in gold above a nucleus when pigment stops
+  them and in pink when they get past. More starting pigment stops more.
+  The share is illustrative and never reaches all of them.
+- Redness: discs are red cells, darker after the capillary bend. Wisps
+  stand for heat leaving the surface while heat is on.
+- Menopause: pale dots show blood moving, faster during a flush.
+- Elasticity: the round handle pulls the fold on both samples at once and
+  letting go releases it. Pulling sets state.load between slider steps.

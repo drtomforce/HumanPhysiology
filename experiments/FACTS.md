@@ -183,6 +183,8 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | A flush usually lasts under five minutes | [StatPearls, Vasomotor Symptoms of Menopause](https://pubmed.ncbi.nlm.nih.gov/30969649/), abstract | Individual episodes generally last less than 5 minutes |
 | Working memory holds about three to five items | [Cowan 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/), abstract | a central memory store limited to 3 to 5 meaningful items in young adults |
 | Sums make a list harder to recall | [Storage and processing in working memory, 2019](https://doi.org/10.1037/xge0000539), abstract | a large general cost to serial letter recall performance associated with concurrent performance of an arithmetic verification processing task |
+| Pigment gathers over the nucleus and shields the DNA from UV | [Opsin 3 and melanin caps](https://europepmc.org/search?query=%22Opsin%203%20mediates%20UVA-induced%20keratinocyte%20supranuclear%20melanin%20cap%20formation%22), abstract | a supranuclear cap, which acts as a natural sunscreen and protects DNA by absorbing and scattering UV radiation |
+| Immune cells gather in an inflamed acne lesion | [Immune infiltration in acne and rosacea](https://europepmc.org/search?query=%22Elucidating%20the%20immune%20infiltration%20in%20acne%22), abstract | both characterized by abnormal infiltration of immune cells |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
 ## Not confirmed in a source

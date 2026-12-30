@@ -6,7 +6,7 @@
   const {sin,cos,PI}=Math,small=innerWidth<640;
   const state={year:10,flush:false,dry:false,index:80,adult:90};
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  let running=!motion.matches,dirty=true,visible=false,phase=0,part="collagen";
+  let running=!motion.matches,dirty=true,visible=false,phase=0,flow=.4,part="collagen";
   const parts={
     collagen:"The coral bundles are collagen. Drag the year slider to see them thin as the dermis becomes shallower. The changes are exaggerated for visibility.",
     vessel:"Follow the red and blue blood vessels. Switch on a hot flush to see the vessels widen and the skin colour change.",
@@ -60,6 +60,32 @@
   const tone=document.createElement("canvas");
   tone.width=560;tone.height=310;
   const brush=tone.getContext("2d");
+  // Cell layers on the cut edge of the skin, and fat lobules under it.
+  const edge=document.createElement("canvas"),fat=document.createElement("canvas");
+  edge.width=fat.width=560;edge.height=100;fat.height=84;
+  {
+    const p=edge.getContext("2d"),q=fat.getContext("2d");
+    p.fillStyle="#b9654f";p.fillRect(0,0,560,100);
+    for(let r=0;r<5;r++) for(let x=r%2?-24:0;x<560;x+=48){
+      const [y,h,c]=[[1,10,"#ffe2b6"],[13,11,"#fbcf9c"],[26,20,"#f7bd91"],[48,23,"#f0ad84"],[73,26,"#e59a78"]][r];
+      p.fillStyle=c;p.beginPath();p.roundRect(x+1,y,46,h,Math.min(9,h/2));p.fill();
+      if(r>1){p.fillStyle="#97536a";p.beginPath();p.ellipse(x+24,y+h/2,7,4.5,0,0,7);p.fill()}
+    }
+    q.fillStyle="#cf9440";q.fillRect(0,0,560,84);
+    for(let r=0;r<2;r++) for(let x=r%2?-20:4;x<560;x+=42){
+      const g=q.createRadialGradient(x+15,18+40*r,2,x+20,22+40*r,23);
+      g.addColorStop(0,"#fff0b4");g.addColorStop(1,"#f0bd52");
+      q.fillStyle=g;q.beginPath();q.ellipse(x+20,21+42*r,20,20,0,0,7);q.fill();
+    }
+  }
+  function print(map,s,f,shade){
+    const [a,b,,d]=f.map(i=>2*i),{width:u,height:v}=map;
+    ctx.save();
+    ctx.transform((s[b]-s[a])/u,(s[b+1]-s[a+1])/u,(s[d]-s[a])/v,(s[d+1]-s[a+1])/v,s[a],s[a+1]);
+    ctx.drawImage(map,0,0);
+    if(shade){ctx.fillStyle=shade;ctx.fillRect(0,0,u,v)}
+    ctx.restore();
+  }
   function texture(){
     brush.fillStyle=state.flush?"#bd695b":"#c88a66";
     brush.fillRect(0,0,560,310);
@@ -100,8 +126,9 @@
   }
   function layer(m){
     const top=m===roof,angle=cam.yaw*PI/180;
-    face(m,cos(angle)>=0?0:1,top?(state.flush?"#dd795e":"#d99369"):"#e6b459");
-    face(m,sin(angle)>=0?2:3,top?(state.flush?"#b65d50":"#b97453"):"#c08d44");
+    const map=top?edge:fat,hot=top&&state.flush;
+    print(map,m.sp,m.faces[cos(angle)>=0?0:1],hot?"#d8302a33":"");
+    print(map,m.sp,m.faces[sin(angle)>=0?2:3],hot?"#7c1b1b55":"#52221c42");
     face(m,cam.pitch>=0?4:5,top?"#f1bc94":"#f2d287");
   }
   function dot(x,y,r,colour){
@@ -125,24 +152,40 @@
     layer(cam.pitch<0?roof:floor);
     for(const k of strokes) k.z=k.m.cp[3*k.i+2]+k.m.cp[3*k.end+2];
     strokes.sort(order);
-    ctx.lineJoin=ctx.lineCap="round";
+    ctx.lineJoin="round";ctx.lineCap="butt";
     for(const k of strokes){
       const s=k.m.sp,id=k.m.part;
       const radius=k.r*scale*(id==="collagen"?1-.48*state.year/15:id==="vessel"&&state.flush?1.65:1);
-      ctx.globalAlpha=part===id?1:.79;
       ctx.beginPath();
-      for(let i=k.i;i<=k.end;i++) ctx.lineTo(s[2*i],s[2*i+1]);
+      // Each run overlaps the next by one step, which hides the joints.
+      for(let i=Math.max(0,k.i-1);i<=Math.min(k.m.n-1,k.end+1);i++) ctx.lineTo(s[2*i],s[2*i+1]);
       ctx.strokeStyle=k.colour;ctx.lineWidth=radius*1.65;ctx.stroke();
-      ctx.strokeStyle=k.highlight;ctx.lineWidth=radius*.58;ctx.stroke();
+      ctx.strokeStyle=part===id?"#ffe9d2":k.highlight;ctx.lineWidth=radius*(part===id?.42:.58);ctx.stroke();
+      // Blood keeps moving, faster and through wider vessels in a flush.
+      if(id==="vessel"&&k.m.n>9){
+        const a=2*(k.i+Math.floor(flow*4)),f=flow*4%1,red=k.colour==="#bd3441";
+        dot(s[a]*(1-f)+s[a+2]*f,s[a+1]*(1-f)+s[a+3]*f,radius*.44,red?"#ffd9cf":"#dfe4ff");
+      }
       if(k.m===duct && state.flush){
         const a=2*(k.i+Math.floor(phase*4)),f=phase*4%1;
         dot(s[a]*(1-f)+s[a+2]*f,s[a+1]*(1-f)+s[a+3]*f,scale*.021,"#d4f9ff");
       }
     }
-    ctx.globalAlpha=1;
     layer(cam.pitch<0?floor:roof);
     if(cam.pitch>=0) pore(scale);
     dirty=false;
+  }
+  function spots(){
+    const list=[],size=node.clientWidth/500,b=roof.sp;
+    const press=key=>()=>document.querySelector("[data-hpart="+key+"]").click();
+    if(cam.pitch>10) for(const u of [.2,.5,.8]) list.push([b[8]+(b[10]-b[8])*u+(b[0]-b[8])/2,b[9]+(b[11]-b[9])*u+(b[1]-b[9])/2,42*size,"Outer layer",press("surface")]);
+    const names={vessel:"Blood vessel",gland:"Sweat gland",collagen:"Collagen"};
+    // The coil is small and sits among fibres, so it wins over them.
+    for(const id of ["gland","vessel","collagen"]) for(const m of paths) if(m.part===id)
+      for(let i=2;i<m.n;i+=4) list.push([m.sp[2*i],m.sp[2*i+1],(id==="gland"?30:id==="vessel"?17:13)*size,names[id],press(id)]);
+    const f=floor.sp;
+    for(const u of [.15,.5,.85]) list.push([f[0]+(f[2]-f[0])*u,(f[1]+(f[3]-f[1])*u+f[5]+(f[7]-f[5])*u)/2,24*size,"Fat"]);
+    return list;
   }
   function update(){
     state.year=+get("Year").value;
@@ -182,7 +225,8 @@
     const v=b.dataset.hview;
     view(Number(v)||0,v==="above"?75:v==="below"?-75:0);
   };
-  R3D.turnable(node,{turn,start:()=>spin(false)});
+  const touch=skinTouch(node,spots);
+  R3D.turnable(node,{turn:(dx,dy)=>{touch.hide();turn(dx,dy)},start:()=>spin(false),tap:touch.tap,hover:touch.hover});
   node.onkeydown=e=>{
     if(!/^Arrow/.test(e.key)) return;
     e.preventDefault();
@@ -197,7 +241,7 @@
   new ResizeObserver(()=>{dirty=true}).observe(node);
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}
-    if(running && state.flush){phase=(phase+dt*.75)%1;dirty=true}
+    if(running){flow=(flow+dt*(state.flush?1.5:.45))%1;if(state.flush) phase=(phase+dt*.75)%1;dirty=true}
   }
   let last=0;
   function frame(now){

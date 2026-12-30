@@ -21,7 +21,7 @@
 <button data-pview="0">Front</button><button data-pview="-65">Left</button><button data-pview="65">Right</button><button data-pview="180">Back</button><button data-pview="above">Above</button><button data-pview="below">Below</button><button id="pSpin" aria-pressed="false">Spin</button>
 </div>
 <canvas id="pCut" height="390" tabindex="0" role="img" aria-label="Half section through a hair follicle with a sebaceous gland on the right" aria-describedby="pFlow" data-export-name="Hair follicle, 3D"></canvas>
-<small>Drag or use the arrow keys to turn. Front returns to the cut face.</small>
+<small>Tap a part to name it. Tap the oil gland to squeeze it. Drag or use the arrow keys to turn.</small>
 <div class="fig-tools" role="group" aria-label="Inspect a structure">
 <button data-pdetail="gland">Oil gland</button><button data-pdetail="hair">Hair</button><button data-pdetail="pore">Pore</button><button data-pdetail="plug">Plug</button>
 </div>
@@ -69,7 +69,7 @@
 <p>One half of the tissue is removed to show the duct. The central hair is simplified and only shown emerging in the clear example. Colours, spacing, oil speed and swelling are illustrative. The slider represents a relative stimulus, not a blood test. The model cannot diagnose a lesion or predict treatment response.</p>
 </details>
 </article>
-<script src="../shared/r3d.js"></script><script src="acne.js"></script><script src="myths.js"></script>
+<script src="../shared/r3d.js"></script><script src="touch.js"></script><script src="acne.js"></script><script src="myths.js"></script>
 <script>skinMyths([
 ["A blackhead is dirt stuck in a pore.",false,"The plug is oil and shed cells. Its top is open to the air, which darkens it.",
  ()=>{skinShow('[data-pore=open]');skinShow('[data-pdetail=plug]')}],
@@ -78,6 +78,7 @@
  ()=>{skinShow('[data-pore=closed]');skinShow('[data-pdetail=plug]')}],
 
 ["Hormones can make skin oilier.",true,"Androgens stimulate the oil glands, above all in puberty. Follow the gold droplets up the clear pore.",
- ()=>{skinShow('[data-pore=clear]');skinShow('#pOil',2);skinShow('[data-pdetail=gland]')}]
+ ()=>{skinShow('[data-pore=clear]');skinShow('#pOil',2);skinShow('[data-pdetail=gland]')}],
+["Which part makes the oil?","[data-pdetail=gland]","The gold lobules fill with oil and empty it through a short duct into the hair follicle."]
 ]);</script>
 <script src="../host.skin.js"></script></html>

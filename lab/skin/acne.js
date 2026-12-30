@@ -6,6 +6,7 @@
   const small=innerWidth<640,steps=small?20:36;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const state={kind:"open",oil:1,phase:.15};
+  let squeeze=0;
   const options={
     clear:["Clear follicle","Oil travels past the hair and spreads over the skin. A visible opening is normal.",9,"#a36649","#c58861","#e2a883"],
     closed:["Whitehead","A closed comedone has a covered plug. The overlying skin forms a small pale or skin-coloured bump.",38,"none","#fff0d6","#edb08b"],
@@ -37,10 +38,14 @@
   const pen=sheet.getContext("2d");
   pen.scale(1.5,1.5);pen.translate(0,60);
   const profile=[];
+  // The surface swells or sinks towards the chosen example.
+  let relief=null;
+  const swell=[[45,45,43,42,42,42,42],[28,28,30,34,41,42,42],[-33,-31,-25,-7,24,40,42],[0,2,9,24,40,42,42]];
+  const aim=()=>swell[["clear","open","inflamed","closed"].indexOf(state.kind)];
   function shape(){
     const open=state.kind==="open",clear=state.kind==="clear",red=state.kind==="inflamed";
-    const heights=clear?[45,45,43,42,42,42,42]:open?[28,28,30,34,41,42,42]:
-      red?[-33,-31,-25,-7,24,40,42]:[0,2,9,24,40,42,42];
+    if(!relief||motion.matches) relief=aim().slice();
+    const heights=relief;
     const radii=[0,12,32,55,90,140,300];
     profile.length=0;
     for(let i=0;i<7;i++) profile.push([radii[i],heights[i]]);
@@ -70,6 +75,13 @@
   }
   function oval(x,y,rx,ry,c){
     pen.fillStyle=c;pen.beginPath();pen.ellipse(x,y,rx,ry,0,0,2*PI);pen.fill();
+  }
+  function lobules(p,size){
+    for(const [x,y,r] of [[443,177,44],[496,200,39],[494,255,42],[432,257,45],[449,216,44]]){
+      const ink=p.createRadialGradient(x-9,y-14,4,x,y,r*size);
+      ink.addColorStop(0,"#fff0a5");ink.addColorStop(.8,"#efb532");ink.addColorStop(1,"#bc7320");
+      p.fillStyle=ink;p.beginPath();p.arc(x,y,r*size,0,2*PI);p.fill();
+    }
   }
   function section(clear,open,red){
     pen.clearRect(0,-60,600,540);
@@ -109,15 +121,11 @@
     }
     const channel="M451 228 Q387 203 295 203";
     line(channel,"#ac6143",38);line(channel,"#f8cb78",25);
-    for(const [x,y,r] of [[443,177,44],[496,200,39],[494,255,42],[432,257,45],[449,216,44]]){
-      const ink=pen.createRadialGradient(x-9,y-14,4,x,y,r);
-      ink.addColorStop(0,"#fff0a5");ink.addColorStop(.8,"#efb532");ink.addColorStop(1,"#bc7320");
-      oval(x,y,r,r,ink);
-    }
+    lobules(pen,1);
     const shaft="M231 367 Q283 301 290 215 L300 "+(clear?42:145);
     line(shaft,"#552d21",15);line(shaft,"#92603e",4);oval(231,367,16,19,"#54291c");
     if(!clear){
-      const tip=open?28:red?-10:14;
+      const tip=relief[0]+(open?0:red?23:14);
       const plug=new Path2D("M268 "+tip+" Q300 "+(tip-4)+" 332 "+tip+
         " C331 47 398 138 308 187 Q297 195 284 181 C211 126 271 55 268 "+tip);
       pen.fillStyle="#d79841";pen.fill(plug);pen.save();pen.clip(plug);
@@ -138,7 +146,18 @@
     const s=plane.sp;
     ctx.save();ctx.transform((s[2]-s[0])/600,(s[3]-s[1])/600,(s[4]-s[0])/480,(s[5]-s[1])/480,s[0],s[1]);
     ctx.drawImage(sheet,0,-60,600,540);
-    const n=[3,6,9][state.oil],length=state.kind==="clear"?300:154;
+    if(squeeze>0) lobules(ctx,1+.13*sin(PI*squeeze));
+    if(state.kind==="inflamed") for(let i=0;i<14;i++){
+      // Immune cells gather round the follicle.
+      const a=2.4*i+.5*sin(2*PI*state.phase+i),r=84+13*(i%3);
+      const x=300+r*cos(a),y=128+.95*r*sin(a);
+      if(y>175&&x>290) continue;
+      ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle="#fff4f4";ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle="#a98bc0";ctx.stroke();
+      ctx.fillStyle="#7d55a0";
+      for(const [u,v] of [[-4,-2],[3,-4],[1,4]]){ctx.beginPath();ctx.arc(x+u,y+v,3.9,0,7);ctx.fill()}
+    }
+    const n=[3,6,9][state.oil]+(squeeze>0?6:0),length=state.kind==="clear"?300:154;
     for(let i=0;i<n;i++){
       const d=((state.phase+i/n)%1)*length;
       const t=Math.min(1,d/142);
@@ -146,7 +165,27 @@
       ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle="#a65c05";ctx.fill();
       ctx.beginPath();ctx.arc(x-1,y-1,5,0,7);ctx.fillStyle="#ffdd4b";ctx.fill();
     }
+    if(state.kind==="clear"){
+      // Oil that got out spreads as a thin film.
+      const film=34+26*state.oil+70*sin(PI*Math.max(0,squeeze));
+      ctx.beginPath();ctx.ellipse(300,42,film,5,0,PI,2*PI);ctx.fillStyle="#ffd75ccc";ctx.fill();
+    }
     ctx.restore();
+  }
+  // Where a point of the painted section lands on the canvas.
+  const spot=(x,y,reach,name,press)=>{
+    const s=plane.sp,u=x/600,v=y/480;
+    return [s[0]+(s[2]-s[0])*u+(s[4]-s[0])*v,s[1]+(s[3]-s[1])*u+(s[5]-s[1])*v,reach*Math.hypot(s[4]-s[0],s[5]-s[1])/480,name,press];
+  };
+  const press=key=>()=>document.querySelector("[data-pdetail="+key+"]").click();
+  function spots(){
+    if(cos(cam.yaw*PI/180)<.25||Math.abs(cam.pitch)>65) return [];
+    const list=[spot(468,220,95,"Oil gland",()=>{press("gland")();squeeze=motion.matches?0:1}),spot(252,325,62,"Hair",press("hair")),
+      spot(300,state.kind==="clear"?70:20,42,"Pore",press("pore")),spot(110,440,50,"Fat"),spot(300,440,50,"Fat"),spot(490,440,50,"Fat"),
+      spot(90,250,85,"Collagen in the dermis"),spot(70,58,45,"Epidermis"),spot(530,58,45,"Epidermis")];
+    if(state.kind!=="clear") list.push(spot(300,115,62,"Plug",press("plug")));
+    if(state.kind==="inflamed") list.push(spot(400,115,40,"Immune cells"),spot(200,115,40,"Immune cells"));
+    return list;
   }
   const sorted=tissue.drawItems.slice();
   const byZ=(a,b)=>a.z-b.z;
@@ -218,7 +257,8 @@
   for(const b of document.querySelectorAll("[data-pview]")) b.onclick=()=>{
     const v=b.dataset.pview;view(Number(v)||0,v==="above"?75:v==="below"?-75:0);
   };
-  R3D.turnable(node,{turn,start:()=>spin(false)});
+  const touch=skinTouch(node,spots);
+  R3D.turnable(node,{turn:(dx,dy)=>{touch.hide();turn(dx,dy)},start:()=>spin(false),tap:touch.tap,hover:touch.hover});
   node.onkeydown=e=>{
     if(!/^Arrow/.test(e.key)) return;
     e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?-8:e.key==="ArrowDown"?8:0);
@@ -232,6 +272,13 @@
   function step(dt,real){
     if(cam.spin){cam.yaw+=real*18;dirty=true}
     if(playing){state.phase=(state.phase+dt*(.18+.09*state.oil))%1;dirty=true}
+    if(squeeze>0){squeeze-=dt/1.6;dirty=true}
+    const to=aim();
+    if(relief.some((v,i)=>v!==to[i])){
+      const near=relief.every((v,i)=>Math.abs(v-to[i])<.4);
+      relief=relief.map((v,i)=>near?to[i]:v+(to[i]-v)*Math.min(1,dt*7));
+      shape();dirty=true;
+    }
   }
   let last=0;
   function frame(now){

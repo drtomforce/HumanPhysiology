@@ -51,7 +51,10 @@ function circuitViewer(node){
     dirty=true;
   }
   function turn(x,y){setView(cam.yaw+x,cam.pitch+y)}
-  R3D.turnable(node,{turn,start:()=>setView(cam.yaw,cam.pitch)});
+  R3D.turnable(node,{turn,start:()=>setView(cam.yaw,cam.pitch),tap(e){
+    const near=spots.map(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)), best=Math.min(...near);
+    if(best<24) choose(near.indexOf(best));
+  }});
   node.onkeydown=e=>{
     const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
     if(delta){e.preventDefault();turn(...delta)}
@@ -80,7 +83,7 @@ function circuitViewer(node){
   const inside=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   let previousYaw,previousPitch;
-  let micro=false,activity=null;
+  let micro=false,activity=null,chosen=-1,spots=[];
   // What the reader is looking at, and the side of the visual field it is on.
   let look=null, keys0="", prelude=false;
   // Where the sign stands, and the middle and radius of the view that fits it.
@@ -204,12 +207,12 @@ function circuitViewer(node){
     }
     if(micro){
       // A glutamatergic bouton and the receiving dendritic spine, enlarged.
-      region("axon",[48,86,48],"#d49175",[0,164,0]);
-      region("bouton",[143,73,112],"#eba47d",[0,104,0]);
-      region("neck",[43,90,42],"#538f9b",[0,-168,0]);
-      region("spine",[164,75,130],"#78b4bd",[0,-120,0]);
+      region("axon",[40,84,40],"#d49175",[0,174,0]);
+      region("bouton",[118,88,104],"#eba47d",[0,119,0]);
+      region("neck",[34,84,34],"#538f9b",[0,-174,0]);
+      region("spine",[130,90,112],"#78b4bd",[0,-135,0]);
       for(const x of (strengthened?[-98,-62,62,98]:[-62,62])){
-        region("ampa",[13,24,14],"#007660",[x,-34-x*x*.0016,15]);
+        region("ampa",[13,24,14],"#007660",[x,-34-x*x*.0036,15]);
       }
       for(const x of [-12,12]) region("nmda",[9,27,13],"#814892",[x,-38,0]);
       if(!open) region("magnesium",[10,10,10],"#494554",[0,-16,0]);
@@ -217,7 +220,7 @@ function circuitViewer(node){
         region("glutamate",[6,6,6],"#efac19",[x,12+Math.abs(x)*.18,12]);
       }
       if(open) for(const y of [-72,-94,-116]){
-        region("calcium",[6,6,6],"#f5edd1",[y+94,y,130*Math.sqrt(1-((y+120)/75)**2-((y+94)/164)**2)]);
+        region("calcium",[6,6,6],"#f5edd1",[y+94,y,112*Math.sqrt(1-((y+135)/90)**2-((y+94)/130)**2)]);
       }
       return;
     }
@@ -278,10 +281,12 @@ function circuitViewer(node){
     $("#play").hidden=keys.length<2&&!look;
     tint=color;
     $("#route").replaceChildren();
+    choose(-1);
     route=keys.map((key,i)=>{
       const [name,...xyz]=sites[key];
-      const label=document.createElement("span");
+      const label=document.createElement("button");
       label.innerHTML='<b>'+(i+1)+'</b>'+name;
+      label.onclick=()=>choose(i);
       $("#route").append(label);
       return {key,xyz,screen:[],camera:[]};
     });
@@ -291,6 +296,13 @@ function circuitViewer(node){
     prelude=!!near;
     if(near) paths.push({to:0,lines:[1,-1].map(d=>line([stimulus(),[near[0],near[1],near[2]*d]]))});
     for(let i=1;i<keys.length;i++) paths.push({to:i,lines:course(keys[i-1],keys[i])});
+    dirty=true;
+  }
+  // Name a place and say what it does, from its label or its number in the figure.
+  function choose(i){
+    chosen=i===chosen?-1:i;
+    [...$("#route").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===chosen));
+    $("#about").textContent=chosen<0?"":ABOUT[route[chosen].key];
     dirty=true;
   }
   function showMovement(state){
@@ -362,7 +374,7 @@ function circuitViewer(node){
     }
     // Each number stands away from the middle of the route, clear of the others.
     const middle=[0,1].map(k=>route.reduce((sum,p)=>sum+p.screen[k],0)/route.length);
-    const spots=route.map(({screen:[x,y]},i)=>{
+    spots=route.map(({screen:[x,y]},i)=>{
       let dx=x-middle[0], dy=(y-middle[1])*1.4;
       const far=Math.hypot(dx,dy);
       if(far<8){dx=0;dy=i%2?1:-1}else{dx/=far;dy/=far}
@@ -391,11 +403,16 @@ function circuitViewer(node){
         disk(x,y,radius*.57,"#ffbe35");
         ctx.globalAlpha=1;
       }
+      if(i===chosen){
+        ctx.beginPath();ctx.arc(x,y,24*size,0,7);
+        ctx.strokeStyle="#fff7e6";ctx.lineWidth=7*size;ctx.stroke();
+        ctx.strokeStyle="#c8451f";ctx.lineWidth=3.5*size;ctx.stroke();
+      }
       const [labelX,labelY]=spots[i], hand=point.key==="palm";
       ctx.beginPath();if(!hand) ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);
       ctx.lineWidth=1.5;ctx.strokeStyle="#164e58";ctx.stroke();
       if(!hand){disk(x,y,4,"#fff7e6");disk(x,y,2,"#164e58")}
-      disk(labelX,labelY,14*size,"#fff7e6");disk(labelX,labelY,12*size,"#164e58");
+      disk(labelX,labelY,14*size,"#fff7e6");disk(labelX,labelY,12*size,i===chosen?"#b03a18":"#164e58");
       ctx.fillStyle="white";ctx.fillText(i+1,labelX,labelY);
     }
   }

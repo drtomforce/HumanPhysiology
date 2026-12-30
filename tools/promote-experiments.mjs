@@ -63,6 +63,13 @@ out.set("skin/skin.css", lab("skin/skin.css"));
   out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [["the deep sleep EEG in the brain lab.", "the deep sleep EEG on the brain page."]], "brain/cognition.js"));
   out.set("brain/behaviour.js", swap(out.get("brain/behaviour.js"), [["are estimates from the brain lab.", "are the brain page’s estimates."]], "brain/behaviour.js"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
+  /* circuits.js draws its own signals, so the published brain needs only its anatomy */
+  let model = out.get("brain/model.js");
+  for (const [from, to] of [["  const parts={\n", "  const colors="], ["  function view(id){\n", "  function interpolate("], ["  function detail(surface,scale){\n", "  // Put each short segment"], ["  let t=0;\n", "  return {"], ["scene,node,", "cam,"], ["meshes:", "low"], [",parts,view", "};\n}"]]){
+    const i = model.indexOf(from), j = model.indexOf(to, i + 1); if (i < 0 || j < 0 || model.indexOf(from, i + 1) >= 0) throw Error(`brain/model.js: not found once: ${from}`);
+    model = model.slice(0, i) + model.slice(j);
+  }
+  out.set("brain/model.js", model);
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
 /* the controls of the lab's whole-organ pages, which no experiment uses */

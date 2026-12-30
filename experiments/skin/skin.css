@@ -157,7 +157,7 @@ summary{cursor:pointer;font-weight:600}
 #redLab .fig-tools button{padding:5px 8px}
 #rPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
 }
-#rHeat[aria-pressed=true]{background:#9e3b2b;color:white;border-color:#9e3b2b} #rTry{padding:.75rem;border-left:3px solid #b75a47;background:var(--bg)}
+#rHeat[aria-pressed=true]{background:#9e3b2b;color:white;border-color:#9e3b2b}
 #glowLab .pair p{min-height:0;color:var(--muted)}
 #glowLab small{display:block;margin:.5rem 0 1rem}
 #glowLab .gInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
@@ -232,3 +232,5 @@ summary{cursor:pointer;font-weight:600}
 .dare .fig-tools,#faceLab .dare .fig-tools{margin:0}
 section .dare{background:var(--bg)}
 .dare [hidden],.onCase .caseHide,.onCase .faceInputs label:not(:nth-child(3)){display:none}
+.unnamed h3{border-color:transparent!important}
+.dare p:has(+[hidden]){margin:0}

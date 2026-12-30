@@ -139,6 +139,46 @@ dotA.setAttribute("cx",x);dotA.setAttribute("cy",67-51*lift(false,state.t));
 dotB.setAttribute("cx",x);dotB.setAttribute("cy",67-51*lift(true,state.t));
 time.value=Math.round(state.t*100);
 }
+const pair=document.querySelector("#elasticLab .pair"), sections=[...pair.children], guesses=document.querySelectorAll("[data-guess]");
+let puzzle=null;
+function say(bold,text){by("Ask").innerHTML="<b>"+bold+"</b> "+text}
+function settle(){
+puzzle=null;pair.append(...sections);
+pair.classList.remove("unnamed");by("Graph").style.visibility="";
+for(const b of guesses) b.hidden=true;
+by("Again").hidden=true;by("Start").hidden=false;by("Start").textContent="Mix them up";
+say("Which is older?","Can you tell two unnamed samples apart by how they settle?");
+}
+function names(){
+const {swap,open}=puzzle, info=cases.age;
+by("TitleA").textContent="Sample "+(swap?2:1)+(open?" · "+info[0]:"");
+by("TitleB").textContent="Sample "+(swap?1:2)+(open?" · "+info[1]:"");
+if(open) return;
+by("Task").textContent="Both start at the same height.";
+by("DescA").textContent=by("DescB").textContent=by("Read").textContent="";
+}
+function release(){state.t=0;play(true);dirty=true}
+by("Again").onclick=release;
+by("Start").onclick=()=>{
+settle();
+puzzle={swap:Math.random()<.5,open:false};
+if(puzzle.swap) pair.append(sections[0]);
+pair.classList.add("unnamed");by("Graph").style.visibility="hidden";
+state.mode="age";state.load=4;focusPart("angle");pinch();
+for(const b of guesses) b.hidden=false;
+by("Again").hidden=false;by("Start").hidden=true;
+say("Which is the older adult?","Watch the folds settle. Turn them to compare the fibres.");
+release();
+};
+for(const b of guesses) b.onclick=()=>{
+const older=puzzle.swap?0:1;
+puzzle.open=true;pair.classList.remove("unnamed");by("Graph").style.visibility="";
+pinch();
+state.t=.3;marker();
+for(const g of guesses) g.hidden=true;
+by("Again").hidden=true;by("Start").hidden=false;by("Start").textContent="Mix them again";
+say(+b.dataset.guess===older?"Yes.":"Look again.","Sample "+(older+1)+" is the older adult. It settles more slowly and has fewer collagen bundles. Real skin also varies with the body site and its thickness, so a pinch cannot tell someone’s age.");
+};
 function pinch(){
 state.t=0;play(false);dirty=true;
 const info=cases[state.mode];
@@ -154,13 +194,15 @@ for(let j=0;j<=100;j++) d+=(j?"L":"M")+(5+3.9*j)+" "+(67-51*lift(id==="B",j/100)
 by("Trace"+id).setAttribute("d",d);
 }
 marker();
+if(puzzle) names();
 }
-for(const b of document.querySelectorAll("[data-elastic]")) b.onclick=()=>{state.mode=b.dataset.elastic;pinch()};
+for(const b of document.querySelectorAll("[data-elastic]")) b.onclick=()=>{settle();state.mode=b.dataset.elastic;pinch()};
 by("Load").oninput=()=>{state.load=+by("Load").value;pinch()};
 by("Lift").onclick=pinch;
 by("Play").onclick=()=>{if(state.t===1) state.t=0;play(!state.playing);dirty=true};
 time.oninput=()=>{state.t=+time.value/100;play(false);dirty=true};
-by("Reset").onclick=()=>{state.mode="age";state.load=4;focusPart("angle");pinch()};
+settle();
+by("Reset").onclick=()=>{settle();state.mode="age";state.load=4;focusPart("angle");pinch()};
 function step(dt,real){
 if(cam.spin){cam.yaw+=18*real;dirty=true}
 if(state.playing){state.t=Math.min(1,state.t+dt/4);if(state.t===1) play(false);dirty=true}

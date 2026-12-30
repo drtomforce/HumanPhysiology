@@ -39,7 +39,7 @@ button.primary:hover:not([aria-pressed=true]){background:#104941}
 @media(max-width:950px) and (min-height:600px){#see{display:block;position:absolute;right:.6rem;top:.6rem}main section:last-child{position:relative}}
 .pinned main section:last-child{position:sticky;bottom:0;z-index:2;padding:.3rem .6rem .5rem;box-shadow:0 -6px 18px #0002}
 .pinned #route{min-height:0;margin:0;gap:.2rem .6rem;font-size:.78rem}
-.pinned #route+div{display:none}
+.pinned #about+div{display:none}
 html:has(.pinned){scroll-padding:80px 0 250px}
 #faces{display:flex;justify-content:center;gap:.5rem}
 #faces figure{margin:0;flex:1;text-align:center;font-size:.85rem}
@@ -110,3 +110,11 @@ nav{align-items:center;gap:.7rem}
 @keyframes lane{from{width:0}}
 @media(prefers-reduced-motion:reduce){.lane i{animation:none}}
 #task,#task>p:first-child{margin-top:0}
+#route button{background:none;border:0;padding:.3rem;min-height:0;color:var(--ink);font-size:inherit;text-decoration:underline dotted;text-underline-offset:.25em}
+#route button:hover,#route button[aria-pressed=true]{text-decoration-style:solid}
+#route button[aria-pressed=true] b{background:#b03a18}
+#about{margin:.2rem 0 .6rem;text-align:center}
+#about:empty{display:none}
+meter::-webkit-meter-optimum-value{background:#16776b}
+meter::-moz-meter-bar{background:#16776b}
+.pinned #route button{padding:.1rem 0}

@@ -13,7 +13,7 @@ function createBrain(node){
     brainstem:["Brainstem","The brainstem connects the brain and spinal cord."]
   };
   const colors={frontal:"#de9688",parietal:"#e7c184",temporal:"#92bb93",occipital:"#97a9d8"};
-  const n=low?16:22, rows=low?14:20;
+  const n=low?16:30, rows=low?14:28;
   const {sin,cos,PI,exp,abs}=Math;
   const power=(x,p)=>Math.sign(x)*abs(x)**p;
   const nodes=[], grooves=[];
@@ -61,7 +61,14 @@ function createBrain(node){
     m.sign.fill(side);
     m.ao=new Float32Array(faces.map(f=>f.reduce((sum,k)=>sum+shade[k],0)/4));
     positions.forEach((v,i)=>m.hp.set(v,3*i));
-    m.palette=ids.map(id=>R3D.rgb(colors[id]));
+    // Neighbouring lobes blend over a narrow band, so no border follows the grid.
+    const {cmix,rgb}=R3D, soft=d=>clamp(d/22+.5);
+    m.palette=faces.map(f=>{
+      const x=f.reduce((sum,k)=>sum+positions[k][0],0)/4, y=f.reduce((sum,k)=>sum+positions[k][1],0)/4;
+      let c=cmix(rgb(colors.frontal),rgb(colors.parietal),soft(x-.23*y+34));
+      c=cmix(c,rgb(colors.temporal),soft(10+.25*x-y)*soft(x+137));
+      return cmix(c,rgb(colors.occipital),soft(x-145+.09*y));
+    });
     // Trace sulci on the curved cortical mesh in longitudinal and angular
     // coordinates. Embed each sample in its local quad so turns carry it
     // with the hemisphere, including across the crown.

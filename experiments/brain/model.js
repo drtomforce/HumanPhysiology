@@ -4,16 +4,8 @@ const cam={yaw:-14,pitch:18};
 const center={c:[0,0,0],r:259};
 const base=anatomyCanvas(node,cam,center);
 const {scene,ctx,low,tube,oval}=base;
-const parts={
-frontal:["Frontal lobe","The motor strip runs near the back of the frontal lobe. Compare its activity during exercise and rest."],
-parietal:["Parietal lobe","The sensory strip lies just behind the motor strip."],
-temporal:["Temporal lobe","The auditory cortex lies in the temporal lobe."],
-occipital:["Occipital lobe","The visual cortex lies at the back of the brain."],
-cerebellum:["Cerebellum","The cerebellum helps coordinate movement."],
-brainstem:["Brainstem","The brainstem connects the brain and spinal cord."]
-};
 const colors={frontal:"#de9688",parietal:"#e7c184",temporal:"#92bb93",occipital:"#97a9d8"};
-const n=low?16:22, rows=low?14:20;
+const n=low?16:30, rows=low?14:28;
 const {sin,cos,PI,exp,abs}=Math;
 const power=(x,p)=>Math.sign(x)*abs(x)**p;
 const nodes=[], grooves=[];
@@ -58,7 +50,13 @@ const m=scene.mesh("hemisphere","cortex",positions.length,faces,{ids});
 m.sign.fill(side);
 m.ao=new Float32Array(faces.map(f=>f.reduce((sum,k)=>sum+shade[k],0)/4));
 positions.forEach((v,i)=>m.hp.set(v,3*i));
-m.palette=ids.map(id=>R3D.rgb(colors[id]));
+const {cmix,rgb}=R3D, soft=d=>clamp(d/22+.5);
+m.palette=faces.map(f=>{
+const x=f.reduce((sum,k)=>sum+positions[k][0],0)/4, y=f.reduce((sum,k)=>sum+positions[k][1],0)/4;
+let c=cmix(rgb(colors.frontal),rgb(colors.parietal),soft(x-.23*y+34));
+c=cmix(c,rgb(colors.temporal),soft(10+.25*x-y)*soft(x+137));
+return cmix(c,rgb(colors.occipital),soft(x-145+.09*y));
+});
 function trace(count,path,major=false){
 const samples=[];
 for(let k=0;k<=count;k++){
@@ -103,29 +101,8 @@ nodes.push({m,index,region:"cerebellum"});
 const stem=tube("brainstem",[[28,-40,0],[36,-84,0],[35,-119,0],[44,-167,0],[50,-207,0]],
 26,"#d1a477",4,t=>.63+.8*exp(-((t-.35)**2)/.022));
 nodes.push({m:stem,index:Math.floor(stem.n*.67),region:"brainstem"});
-function view(id){
-if(id==="below"){cam.yaw=90;cam.pitch=-70;vessels.checked=true;updateBrain();return}
-cam.yaw=id==="above"?0:-90;
-cam.pitch=id==="above"?85:0;
-}
-const glow=document.createElement("canvas");
-glow.width=glow.height=128;
-const brush=glow.getContext("2d"), gradient=brush.createRadialGradient(64,64,0,64,64,64);
-gradient.addColorStop(0,"#ffeb8c");
-gradient.addColorStop(.24,"#ff592e");
-gradient.addColorStop(.55,"#e32c12ad");
-gradient.addColorStop(1,"#e32c1200");
-brush.fillStyle=gradient;
-brush.fillRect(0,0,128,128);
 function interpolate(S,a,b,t,q,k){
 return lerp(lerp(S[a*2+k],S[b*2+k],q),lerp(S[(a+n)*2+k],S[(b+n)*2+k],q),t);
-}
-function detail(surface,scale){
-for(const point of nodes){
-const {m,index}=point;
-const hit=scene.topFace(m.sp[2*index],m.sp[2*index+1],true);
-point.visible=hit && hit.m===m && abs(hit.z-m.cp[3*index+2])<40;
-}
 }
 function lines(items){
 for(const segment of grooves){
@@ -148,31 +125,5 @@ surface.strokeStyle=major?"#63363999":"#5f363747";
 surface.lineWidth=major?3.5:2;
 surface.stroke();
 }
-let t=0;
-function step(dt,real,elapsed=t+dt){t=elapsed}
-function draw(){
-const scale=base.paint(detail,lines,line);
-if(cam.signals) drawActivity(scale);
-if(vessels.checked) drawBlood(ctx,scene,t,scale);
-}
-function drawActivity(scale){
-ctx.globalCompositeOperation="source-atop";
-for(const {m,index,region,visible,left} of nodes){
-if(!visible) continue;
-const x=m.sp[2*index],y=m.sp[2*index+1];
-const strength=activity(region,t,left);
-const r=(28+strength*35)*scale;
-if(affected(region,left)){
-ctx.fillStyle="#48294d";ctx.globalAlpha=.78;
-ctx.beginPath();ctx.arc(x,y,30*scale,0,TAU);ctx.fill();
-}
-ctx.globalAlpha=strength;
-ctx.drawImage(glow,x-r,y-r,2*r,2*r);
-}
-ctx.globalAlpha=1;
-ctx.globalCompositeOperation="source-over";
-}
-return {center,invalidate:base.invalidate,paintAnatomy:()=>base.paint(null,lines,line),scene,node,cam,meshes:scene.meshes,low,parts,view,step,draw,focusPart:base.focusPart,pick:base.pick,
-hint:"Select a lobe, the cerebellum or the brainstem. Rotate to compare the two hemispheres.",
-faceCount:base.faces()};
+return {center,invalidate:base.invalidate,paintAnatomy:()=>base.paint(null,lines,line),cam,low};
 }

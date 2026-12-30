@@ -149,6 +149,26 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | Each ear reaches both sides, so damage on one side rarely deafens | same chapter | Afferents are generally distributed bilaterally so unilateral damage at any level does not usually result in deafness in either ear |
 | Every sense but smell stops in the thalamus | same chapter | All sensory afferents (except olfactory) synapse in the thalamus |
 | Touch crosses in the medulla, the lowest part of the brainstem | [Neuroscience Online, 2.4](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter04.html) | pass anteriorly and decussate to form the medial lemniscus, contralateral to their cells of origin |
+| Brainstem: heart rate, breathing and wakefulness | [OpenStax A&P 2e, 13.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system) | The pons and the medulla regulate several crucial functions, including the cardiovascular and respiratory systems and rates. |
+| Corpus callosum: the main link between the hemispheres | same section | provides the major pathway for communication between the two hemispheres of the cerebral cortex |
+| Sensory cortex: a map of the body | [OpenStax A&P 2e, 14.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing) | the locations of the somatosensory receptors in the body are mapped onto the somatosensory cortex |
+| Pituitary: releases hormones on signals from the hypothalamus | [OpenStax A&P 2e, 17.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus) | each lobe secreting different hormones in response to signals from the hypothalamus |
+| Hypothalamus: keeps the body in balance | [Neuroscience Online, 4.1](https://nba.uth.tmc.edu/neuroscience/m/s4/chapter01.html) | can be considered as the key brain region for the control of homeostasis |
+| Cerebellum: coordinates muscles, tunes by trial and error | [Neuroscience Online, 3.5](https://nba.uth.tmc.edu/neuroscience/m/s3/chapter05.html) | adapting and fine-tuning motor programs to make accurate movements through a trial-and-error process |
+| Ventral tegmental area: dopamine to the ventral striatum | [Neuroscience Online, 3.4](https://nba.uth.tmc.edu/neuroscience/m/s3/chapter04.html) | makes a dopaminergic projection to the nucleus accumbens |
+| Striatum: skills and habits | [Neuroscience Online, 4.7](https://nba.uth.tmc.edu/neuroscience/m/s4/chapter07.html) | the striatum is involved with memories for skills and habits |
+| Hippocampus: new memories | [Neuroscience Online, 4.5](https://nba.uth.tmc.edu/neuroscience/m/s4/chapter05.html) | the hippocampus was critical in lying down new memories |
+| Amygdala: emotion and learned fear | [Neuroscience Online, 4.6](https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html) | Amygdala is the integrative center for emotions, emotional behavior, and motivation. |
+| Prefrontal cortex: planning, rules and memory | [Neuroscience Online, 4.9](https://nba.uth.tmc.edu/neuroscience/m/s4/chapter09.html) | involved in attentional processing, planning, rule learning and memory |
+| Parietal cortex: attention to space | same chapter | a patient with right posterior parietal lesions shows left visual neglect |
+| Lower temporal cortex: objects and faces | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | bilateral damage to a small area of the inferior temporal gyrus (Figure 15.21) produces a loss in the ability to recognize faces |
+| Angular gyrus: many tasks, from reading to remembering | [Seghier 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC4107834/), abstract | semantic processing, word reading and comprehension, number processing, default mode network, memory retrieval |
+| Posterior cingulate: thoughts turned inwards | [Leech & Sharp 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC3891440/), abstract | a central role in supporting internally-directed cognition |
+| Insula: signals from inside the body | [Critchley 2004](https://pubmed.ncbi.nlm.nih.gov/14730305/), abstract | We observed enhanced activity in insula, somatomotor and cingulate cortices. |
+| Anterior cingulate: responds to conflict | [Botvinick 2001](https://pubmed.ncbi.nlm.nih.gov/11488380/), abstract | which also appears to respond to the occurrence of conflict |
+| Ventromedial prefrontal cortex: one scale of value | [Bartra 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3756836/), abstract | alternatives are placed on a common scale to facilitate value-maximizing choice |
+| Medial prefrontal cortex: judging yourself and others | [Denny 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3806720/), abstract | in supporting judgments about both the self and others |
+| Visual cortex: first to receive signals from the eyes | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | is considered to be the primary visual cortex or V1, as most LGN axons terminate in V1 |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
 ## Not confirmed in a source

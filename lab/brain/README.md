@@ -47,6 +47,10 @@ A fourth argument, "ear" or "palm", shows the ears or the right hand instead. Th
 route links areas for teaching and is not a fibre tract. Areas of cortex are
 patches on its surface. Each lights up as the signal arrives.
 
+Every name under the figure is a button, and so is every number in it. They
+show the line for that place in areas.js. A new site needs a line there and a
+source in experiments/FACTS.md.
+
 ### Attention, stress and plasticity
 
 - **#attention** is a game in two rounds. First, tap a pad when it turns

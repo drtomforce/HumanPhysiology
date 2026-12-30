@@ -39,7 +39,8 @@ task.innerHTML=`
 function compare(review){
 $("#alarm").setAttribute("aria-pressed",!review);
 $("#review").setAttribute("aria-pressed",review);
-viewer.show(review?["pfc","amygdala"]:["amygdala","hypothalamus"],review?"#087669":"#a43d28");
+viewer.seeing("✉");
+viewer.show(["eyes","visual",...(review?["pfc","amygdala"]:["amygdala","hypothalamus"])],review?"#087669":"#a43d28");
 $("#action").textContent=review?
 "They might need help planning a meeting. You could ask what to prepare.":
 "You notice a racing heart and feel an urge to avoid the conversation.";
@@ -166,7 +167,7 @@ const experiments=new Map([
 ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
 ["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
 ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
-["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
+["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[14,16],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
 ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],
 ["memory",[memory,"From seeing to remembering","Can you recall the order?",[16,18],"../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
 ]);

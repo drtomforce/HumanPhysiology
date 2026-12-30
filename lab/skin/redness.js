@@ -132,6 +132,7 @@
     by("Key").textContent=key==="flow"?"Gold dots follow blood from the red arteriole through tiny capillary loops to the purple venule. The loops stay in the dermis, below the epidermis.":"The top row represents the outer barrier. Select Irritated barrier and look for wider gaps between the flattened cells. These gaps illustrate increased permeability.";
     for(const b of document.querySelectorAll("[data-rpart]")) b.setAttribute("aria-pressed",b.dataset.rpart===key);
   }
+  let guessing=false;
   function update(){
     const k=state.kind,hot=state.heat,flush=k==="base"&&hot;
     for(const b of document.querySelectorAll("[data-red]")) b.setAttribute("aria-pressed",b.dataset.red===k);
@@ -147,17 +148,33 @@
     by("Lines").setAttribute("opacity",.9-.12*state.tone);
     by("Patch").setAttribute("opacity",k==="irritation"?.6-.08*state.tone:0);
     by("Dry").setAttribute("visibility",k==="irritation"?"visible":"hidden");
-    by("Try").textContent=hot?"Switch heat off. Watch the red vessel narrow and the gold dots slow down. What remains on the cheeks?":k==="base"?"The flush has settled. Keep heat off and choose Rosacea to see an example of persistent redness.":k==="rosacea"?"Fine vessels remain visible even after the heat flush settles. Heat can trigger flushing in some people with rosacea.":"Cooling reduces the flush. The disrupted barrier remains, so skin may still sting.";
+    if(!guessing) by("Ask").textContent=hot?"Switch heat off. Watch the red vessel narrow and the gold dots slow down. What remains on the cheeks?":k==="base"?"The flush has settled. Keep heat off and choose Rosacea to see an example of persistent redness.":k==="rosacea"?"Fine vessels remain visible even after the heat flush settles. Heat can trigger flushing in some people with rosacea.":"Cooling reduces the flush. The disrupted barrier remains, so skin may still sting.";
     if(part==="barrier" && state.hidden) by("Key").textContent="Choose Show epidermis to inspect the outer barrier.";
     else focusPart(part);
     tissue();dirty=true;
   }
-  for(const b of document.querySelectorAll("[data-red]")) b.onclick=()=>{state.kind=b.dataset.red;update()};
+  for(const b of document.querySelectorAll("[data-red]")) b.onclick=()=>{
+    state.kind=b.dataset.red;
+    if(guessing) state.heat=false;
+    update();
+    if(guessing) by("Ask").innerHTML=cooled[state.kind];
+  };
   for(const b of document.querySelectorAll("[data-rpart]")) b.onclick=()=>{
     if(b.dataset.rpart==="barrier"){state.hidden=false;view(0,0)}
     focusPart(b.dataset.rpart);update();
   };
-  by("Heat").onclick=()=>{state.heat=!state.heat;update()};
+  const cooled={
+    base:"<b>This one does.</b> The small arteries narrow again and the flush fades. Now try the other two.",
+    rosacea:"<b>Not this one.</b> The flush fades, and fine vessels stay visible. Heat is only part of the redness here.",
+    irritation:"<b>Not this one.</b> The flush fades, and the irritated patch stays until the barrier recovers."
+  };
+  // While a prediction is open, the three examples above are the answers.
+  function ask(on){
+    guessing=on;by("Guess").hidden=on;update();
+    if(on) by("Ask").innerHTML="<b>All three cheeks are hot.</b> Which one goes back to its usual colour when the heat goes off? Choose it above.";
+  }
+  by("Guess").onclick=()=>{state.kind="base";state.heat=true;ask(true)};
+  by("Heat").onclick=()=>{state.heat=!state.heat;ask(false)};
   by("Hide").onclick=()=>{state.hidden=!state.hidden;update()};
   by("Base").oninput=()=>{state.tone=+by("Base").value;update()};
   function spin(on){cam.spin=on;by("Spin").setAttribute("aria-pressed",on)}
@@ -177,6 +194,7 @@
     e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?-8:e.key==="ArrowDown"?8:0);
   };
   function reset(){
+    guessing=false;by("Guess").hidden=false;
     view(-18,18);respect();state.phase=.21;state.kind="base";state.hidden=false;state.heat=true;state.tone=2;by("Base").value=2;focusPart("flow");update();
   }
   by("Reset").onclick=reset;

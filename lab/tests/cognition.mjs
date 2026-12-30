@@ -83,13 +83,21 @@ export async function checkCognition(browser,base,dir){
     await snapshot("memory");
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
+    // Every place in every route says what it does, from its name.
+    const untold=await page.evaluate(()=>Object.entries(ABOUT).filter(([,text])=>!text||text.length>90).map(([k])=>k));
+    assert.deepEqual(untold,[]);
+    await visit("emotion");
+    await page.locator("#route button").nth(2).click();
+    assert.match(await text("#about"),/^Central to emotion/);
+    await click("#review");
+    assert.equal(await text("#about"),"");
     await visit("senses");
     for(const [sense,stops] of [["sight",["chiasm","relay","visual"]],["hear",["stem","relay","auditory"]],["touch",["stem","relay","sensory"]]]){
       await click("#"+sense);
       if(sense==="hear"){
         await click('[data-stop="hip"]');
         assert.match(await text("#rule"),/Not the hippocampus/);
-        assert.equal(await page.locator("#route span").count(),1);
+        assert.equal(await page.locator("#route button").count(),1);
       }
       for(const stop of stops) await click('[data-stop="'+stop+'"]');
       assert.match(await text("#rule"),sense==="hear"?/found 2 of 3/:/found 3 of 3/);

@@ -2,7 +2,7 @@
   const get=id=>document.getElementById("p"+id);
   const node=get("Cut"),canvas=R3D.makeCanvas(node),ctx=canvas.ctx;
   const cam={yaw:-19,pitch:19,spin:false},scene=R3D.scene(cam,p=>p,1e8);
-  const centre={c:[0,-.16,-.51],r:1.88};
+  const centre={c:[0,-.22,-.6],r:1.88};
   const small=innerWidth<640,steps=small?20:36;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const state={kind:"open",oil:1,phase:.15};
@@ -31,6 +31,9 @@
   const tissue=scene.mesh("section","follicle",rings*(steps+1),faces);
   const plane=scene.mesh("cut","section",3,[]);
   plane.hp.set([-1.5,1,0,1.5,1,0,-1.5,-1.4,0]);
+  // The flat skin round the opening, for its creases.
+  const flat=scene.mesh("cut","top",6,[]);
+  flat.hp.set([-1.5,.79,-1.5,1.5,.79,-1.5,-1.5,.79,0,-1.5,-1.4,0,1.5,-1.4,0,-1.5,-1.4,-1.5]);
   const surface=scene.mesh("hair","shaft",3,[]);
   surface.hp.set([0,.79,0,-.08,1.11,0,-.24,1.33,0]);
   const sheet=document.createElement("canvas");
@@ -95,13 +98,17 @@
     pen.fillStyle=skin;pen.fillRect(0,-40,600,540);
     for(let i=0;i<17;i++){
       const y=114+i*18;
-      line("M0 "+y+"q70 "+(33*sin(i))+" 145 0t145 0t145 0t165 0",i%2?"#ffd1b6":"#d88570",3);
+      const wave="M0 "+y+"q70 "+(33*sin(i))+" 145 0t145 0t145 0t165 0";
+      line(wave,"#c96f60",9);line(wave,i%2?"#f3ab95":"#e89683",6);line(wave,"#ffd9c4",1.6);
     }
-    pen.fillStyle="#e6ab55";pen.fillRect(0,408,600,80);
-    for(let i=0;i<12;i++) oval(26+50*i,450,24,34,i%2?"#ffdb85":"#f7ca69");
     const boundary=new Path2D("M0 85 "+Array.from({length:12},(_,i)=>"q12 -23 25 0t25 0").join(" "));
     boundary.lineTo(600,-40);boundary.lineTo(0,-40);boundary.closePath();
     pen.fillStyle="#f5c69c";pen.fill(boundary);pen.strokeStyle="#b96751";pen.lineWidth=6;pen.stroke(boundary);
+    // Living cells of the epidermis, flatter towards the surface.
+    for(let r=0;r<3;r++) for(let x=r%2?0:12;x<600;x+=24){
+      const d=Math.abs(x-300);
+      if(d>66) skinLook.nucleus(pen,x,(d<140?profile[4][1]:42)+17+13*r-(r===2?3*cos(x/8):0),6.5,2.6+r*.9);
+    }
     pen.strokeStyle="#ffdda9";pen.lineWidth=11;pen.beginPath();
     for(let j=6;j>=0;j--) pen.lineTo(300-profile[j][0],5+profile[j][1]);
     for(let j=1;j<=6;j++) pen.lineTo(300+profile[j][0],5+profile[j][1]);
@@ -111,6 +118,7 @@
       halo.addColorStop(0,"#af2939");halo.addColorStop(1,"rgba(189,44,55,0)");
       pen.fillStyle=halo;pen.fillRect(105,-40,390,350);
     }
+    skinLook.depth(pen,600,480);skinLook.fat(pen,600,408,80,40);
     // A continuous follicular wall, widening around retained material.
     const follicle="M300 37 C301 181 284 300 236 361";
     line(follicle,"#ac5d48",67);line(follicle,"#f7cca4",56);
@@ -142,6 +150,13 @@
     if(part==="plug"&&!clear) line("M225 81Q213 156 272 197","#8e4430",4);
     pen.restore();
   }
+  function creases(){
+    const s=flat.sp;
+    ctx.save();
+    ctx.transform((s[2]-s[0])/600,(s[3]-s[1])/600,(s[4]-s[0])/300,(s[5]-s[1])/300,s[0],s[1]);
+    ctx.beginPath();ctx.arc(300,300,299,PI,2*PI);ctx.arc(300,300,86,2*PI,PI,true);ctx.clip();
+    skinLook.skin(ctx,600,300);ctx.restore();
+  }
   function cut(){
     const s=plane.sp;
     ctx.save();ctx.transform((s[2]-s[0])/600,(s[3]-s[1])/600,(s[4]-s[0])/480,(s[5]-s[1])/480,s[0],s[1]);
@@ -151,7 +166,7 @@
       // Immune cells gather round the follicle.
       const a=2.4*i+.5*sin(2*PI*state.phase+i),r=84+13*(i%3);
       const x=300+r*cos(a),y=128+.95*r*sin(a);
-      if(y>175&&x>290) continue;
+      if(y>175&&x>290||y<70&&Math.abs(x-300)<62) continue;
       ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle="#fff4f4";ctx.fill();
       ctx.lineWidth=1.5;ctx.strokeStyle="#a98bc0";ctx.stroke();
       ctx.fillStyle="#7d55a0";
@@ -190,9 +205,11 @@
   const sorted=tissue.drawItems.slice();
   const byZ=(a,b)=>a.z-b.z;
   function draw(){
+    skinLook.fit(centre,canvas.w,canvas.h,cam,1.5,1.24,.9);
     const scale=scene.begin(canvas.w,canvas.h,centre);
     for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
     ctx.clearRect(0,0,canvas.w,canvas.h);
+    if(cam.pitch>0) skinLook.ground(ctx,flat.sp,3,4,5);
     const s=tissue.sp,p=tissue.cp;
     for(const item of sorted){
       const [a,b,c,d]=item.f;
@@ -207,6 +224,7 @@
       ctx.beginPath();for(const i of item.f) ctx.lineTo(s[2*i],s[2*i+1]);
       ctx.closePath();ctx.fill();ctx.stroke();
     }
+    if(cam.pitch>0) creases();
     if(cos(cam.yaw*PI/180)>1e-6) cut();
     if(state.kind==="clear" && (cam.pitch>=0||cos(cam.yaw*PI/180)>0)){
       const a=surface.sp;

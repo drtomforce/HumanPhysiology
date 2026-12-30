@@ -1191,6 +1191,16 @@ async function checkTouch(browser,base){
     assert(await page.evaluate(()=>elasticityModel.state.playing));
     assert.equal(await page.evaluate(()=>elasticityModel.cam.yaw),yaw);
   }
+  // On a phone these two start below the screen. They are painted before they are seen.
+  await page.setViewportSize({width:390,height:500});
+  for(const [file,canvas] of [["pigment","#mCut"],["redness","#rCut"]]){
+    await page.goto(base+"/skin/"+file+".html");
+    assert(await page.evaluate(q=>document.querySelector(q).getBoundingClientRect().top>innerHeight,canvas));
+    await page.waitForFunction(q=>{
+      const c=document.querySelector(q);
+      return c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v);
+    },canvas);
+  }
   assert.deepEqual(errors,[]);
   await page.close();
 }

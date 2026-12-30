@@ -68,9 +68,12 @@
         const browY=.02+.095*span+.018*q;
         const browHair=bell(y-browY,.043-.011*min(1,q))*max(0,min(1,(1.18-abs(q))*5));
         const shade=1-.18*bell(q,1)*bell(y+.26,.225)-.09*bell(y-upper-.058,.011)*span;
-        const f=shade*(1-.8*browHair);
+        // Single hairs, and a little unevenness in the skin.
+        const hair=browHair*(.62+.38*cos(210*a-150*(y-browY)*max(-1,min(1,(a-.42)*7))));
+        const grain=1+.022*sin(x*331+y*97)*sin(y*283-x*61);
+        const f=shade*grain*(1-.86*hair);
         r*=f;g*=f;b*=f;
-        if(opening){r=250;g=237;b=215}
+        if(opening){const lid=1-.3*bell(y-upper,.05)-.13*q*q;r=250*lid;g=238*lid;b=222*lid}
         if(span>0){
           const lash=1-.8*bell(y-upper,.014)-.26*bell(y-lower,.009);
           r*=lash;g*=lash;b*=lash;
@@ -146,12 +149,17 @@
       }
     }
   }
-  const W=small?244:312,H=Math.round(W*.75);
-  surface.width=W;surface.height=H;
-  image=buffer.createImageData(W,H);zbuf=new Float32Array(W*H);
+  const quick=small?244:312;
+  let still=0;
   const centre={c:[0,0,0],r:1.16};
-  function draw(){
+  // Quick while the face moves, sharper once it is still.
+  function draw(sharp){
     if(!visible||!w) return;
+    const W=sharp===true?max(quick,min(quick*2.5|0,node.width)):quick,H=Math.round(W*.75);
+    if(surface.width!==W||!image){
+      surface.width=W;surface.height=H;
+      image=buffer.createImageData(W,H);zbuf=new Float32Array(W*H);
+    }
     shape();illuminate();
     image.data.fill(0);zbuf.fill(0);
     const pitch=cam.pitch*PI/180;
@@ -167,10 +175,10 @@
     }
     buffer.putImageData(image,0,0);
     ctx.clearRect(0,0,w,h);ctx.drawImage(surface,0,0,w,h);
-    dirty=false;
+    dirty=false;if(sharp!==true) still=0;
   }
   function fit(){
-    w=node.clientWidth;h=w*H/W;
+    w=node.clientWidth;h=w*.75;
     const dpr=window.__exportDpr||min(2,devicePixelRatio);
     node.style.height=h+"px";node.width=w*dpr;node.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
@@ -229,7 +237,9 @@
     if(!dirty&&dt<.032) return;
     last=now;
     if(document.hidden||!visible) return;
-    step(dt,dt);if(dirty) draw();
+    step(dt,dt);
+    if(dirty) draw();
+    else if(still<9&&++still===9) draw(true);
   }
   const narrow=matchMedia("(max-width:930px)");
   const original=by("Action").parentNode;

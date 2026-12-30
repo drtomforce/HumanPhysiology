@@ -294,3 +294,13 @@ or slider. In pigment.js that is After UV, which sends the same UV.
 - Menopause: pale dots show blood moving, faster during a flush.
 - Elasticity: the round handle pulls the fold on both samples at once and
   letting go releases it. Pulling sets state.load between slider steps.
+
+## A shared look
+
+look.js paints what the tissue blocks have in common: skin with fine furrows
+and pores, rounded cells with a nucleus, fat, tubes lit from the upper left, a
+shadow on the ground and a zoom that fills the canvas at every angle. relief()
+is computed once, and textures are painted when a setting changes. Turning a
+figure only draws images. Furrows, cell sizes and shading are decoration and
+carry no data. In redness.js and hormones.js the pale box is the dermis, shown
+clear. expression.js draws a sharper image once the face is still, as head.js does.

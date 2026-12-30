@@ -22,12 +22,13 @@ m.hp.set([-X,a,Z,X,a,Z,-X,b,Z,X,b,Z,-X,a,-Z,X,a,-Z,-X,b,-Z,X,b,-Z]);
 }
 slab(floor,base,base-.22);
 const strokes=[], paths=[];
+const mix=(a,b)=>"#"+[1,3,5].map(i=>Math.round(.6*parseInt(a.slice(i,i+2),16)+.4*parseInt(b.slice(i,i+2),16)).toString(16).padStart(2,"0")).join("");
 function strand(id,colour,highlight,r,n,at){
 const m=scene.mesh("strand",id,n+1,[]);
 m.rest=new Float32Array(m.hp.length);
 for(let i=0;i<=n;i++) m.rest.set(at(i/n),3*i);
 paths.push(m);
-for(let i=0;i<n;i+=4) strokes.push({m,i,end:Math.min(n,i+4),z:0,colour,highlight,r});
+for(let i=0;i<n;i+=4) strokes.push({m,i,end:Math.min(n,i+4),z:0,colour,highlight,r,mid:mix(colour,highlight)});
 return m;
 }
 const lines=small?8:12;
@@ -58,22 +59,18 @@ const duct=strand("gland","#186889","#72cee4",.05,20,t=>[
 const tone=document.createElement("canvas");
 tone.width=560;tone.height=310;
 const brush=tone.getContext("2d");
-const edge=document.createElement("canvas"),fat=document.createElement("canvas");
-edge.width=fat.width=560;edge.height=100;fat.height=84;
+const edge=document.createElement("canvas"),fat=document.createElement("canvas"),bed=document.createElement("canvas");
+edge.width=fat.width=bed.width=560;bed.height=310;edge.height=100;fat.height=84;
 {
 const p=edge.getContext("2d"),q=fat.getContext("2d");
 p.fillStyle="#b9654f";p.fillRect(0,0,560,100);
 for(let r=0;r<5;r++) for(let x=r%2?-24:0;x<560;x+=48){
 const [y,h,c]=[[1,10,"#ffe2b6"],[13,11,"#fbcf9c"],[26,20,"#f7bd91"],[48,23,"#f0ad84"],[73,26,"#e59a78"]][r];
-p.fillStyle=c;p.beginPath();p.roundRect(x+1,y,46,h,Math.min(9,h/2));p.fill();
-if(r>1){p.fillStyle="#97536a";p.beginPath();p.ellipse(x+24,y+h/2,7,4.5,0,0,7);p.fill()}
+skinLook.cell(p,x+1,y,46,h,Math.min(9,h/2),c);
+if(r>1)skinLook.nucleus(p,x+24,y+h/2,7,4.5);
 }
-q.fillStyle="#cf9440";q.fillRect(0,0,560,84);
-for(let r=0;r<2;r++) for(let x=r%2?-20:4;x<560;x+=42){
-const g=q.createRadialGradient(x+15,18+40*r,2,x+20,22+40*r,23);
-g.addColorStop(0,"#fff0b4");g.addColorStop(1,"#f0bd52");
-q.fillStyle=g;q.beginPath();q.ellipse(x+20,21+42*r,20,20,0,0,7);q.fill();
-}
+skinLook.fat(q,560,0,84,38);skinLook.depth(q,560,84);
+skinLook.fat(bed.getContext("2d"),560,0,310,56);
 }
 function print(map,s,f,shade){
 const [a,b,,d]=f.map(i=>2*i),{width:u,height:v}=map;
@@ -96,11 +93,19 @@ brush.strokeStyle="#ffe2c0";brush.lineWidth=2;
 brush.beginPath();brush.moveTo(x+8,y+5);brush.lineTo(x+36,y+5);brush.stroke();
 }
 }
+skinLook.skin(brush,560,310);
+}
+const glass=scene.mesh("layer","dermis",8,quads);
+function wall(i,near){
+const f=quads[i],q=glass.sp;
+ctx.beginPath();for(const k of f) ctx.lineTo(q[2*k],q[2*k+1]);ctx.closePath();
+ctx.fillStyle=near?"#f2917a24":["#f3b5a1","#f3b5a1","#e6a08b","#e6a08b"][i];ctx.fill();
+ctx.strokeStyle=near?"#b5594a70":"#d98a76";ctx.lineWidth=1;ctx.stroke();
 }
 function reshape(){
 const compression=1-.19*state.year/15;
 const top=base+1.36*compression;
-slab(roof,top+.26,top);
+slab(roof,top+.26,top);slab(glass,top,base);
 for(const m of paths){
 for(let i=0;i<m.hp.length;i+=3){
 const y=m.rest[i+1];
@@ -126,7 +131,8 @@ const top=m===roof,angle=cam.yaw*PI/180;
 const map=top?edge:fat,hot=top&&state.flush;
 print(map,m.sp,m.faces[cos(angle)>=0?0:1],hot?"#d8302a33":"");
 print(map,m.sp,m.faces[sin(angle)>=0?2:3],hot?"#7c1b1b55":"#52221c42");
-face(m,cam.pitch>=0?4:5,top?"#f1bc94":"#f2d287");
+if(!top&&cam.pitch>=0) print(bed,m.sp,m.faces[4]);
+else face(m,cam.pitch>=0?4:5,top?"#f1bc94":"#f2d287");
 }
 function dot(x,y,r,colour){
 ctx.fillStyle=colour;ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill();
@@ -142,21 +148,25 @@ dot(x-size*.32,y-size*.75,size*.33,"#cbf3f5");
 }
 const order=(a,b)=>a.z-b.z;
 function draw(){
+centre.c[1]=(roof.hp[1]-.98)/2;
+skinLook.fit(centre,canvas.w,canvas.h,cam,1.42,.98+centre.c[1]+.06,.78);
 const scale=scene.begin(canvas.w,canvas.h,centre);
 for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
 ctx.clearRect(0,0,canvas.w,canvas.h);
 if(cam.pitch<0) pore(scale);
+if(cam.pitch>0) skinLook.ground(ctx,floor.sp,2,3,6);
 layer(cam.pitch<0?roof:floor);
+const front=cos(cam.yaw*PI/180)>=0?0:1,side=sin(cam.yaw*PI/180)>=0?2:3;
+wall(1-front,false);wall(5-side,false);
 for(const k of strokes) k.z=k.m.cp[3*k.i+2]+k.m.cp[3*k.end+2];
 strokes.sort(order);
 ctx.lineJoin="round";ctx.lineCap="butt";
 for(const k of strokes){
 const s=k.m.sp,id=k.m.part;
 const radius=k.r*scale*(id==="collagen"?1-.48*state.year/15:id==="vessel"&&state.flush?1.65:1);
-ctx.beginPath();
-for(let i=Math.max(0,k.i-1);i<=Math.min(k.m.n-1,k.end+1);i++) ctx.lineTo(s[2*i],s[2*i+1]);
-ctx.strokeStyle=k.colour;ctx.lineWidth=radius*1.65;ctx.stroke();
-ctx.strokeStyle=part===id?"#ffe9d2":k.highlight;ctx.lineWidth=radius*(part===id?.42:.58);ctx.stroke();
+const line=new Path2D();
+for(let i=Math.max(0,k.i-1);i<=Math.min(k.m.n-1,k.end+1);i++) line.lineTo(s[2*i],s[2*i+1]);
+skinLook.tube(ctx,line,radius*1.75,k.colour,k.mid,part===id?"#fff6ea":k.highlight);
 if(id==="vessel"&&k.m.n>9){
 const a=2*(k.i+Math.floor(flow*4)),f=flow*4%1,red=k.colour==="#bd3441";
 dot(s[a]*(1-f)+s[a+2]*f,s[a+1]*(1-f)+s[a+3]*f,radius*.44,red?"#ffd9cf":"#dfe4ff");
@@ -166,6 +176,7 @@ const a=2*(k.i+Math.floor(phase*4)),f=phase*4%1;
 dot(s[a]*(1-f)+s[a+2]*f,s[a+1]*(1-f)+s[a+3]*f,scale*.021,"#d4f9ff");
 }
 }
+wall(front,true);wall(side,true);
 layer(cam.pitch<0?floor:roof);
 if(cam.pitch>=0) pore(scale);
 dirty=false;

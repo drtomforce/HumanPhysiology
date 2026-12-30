@@ -77,7 +77,10 @@
       ctx.beginPath();
       for(let i=0;i<=N;i++) ctx.lineTo(s[8*i+off],s[8*i+off+1]);
       for(let i=N;i>=0;i--) ctx.lineTo(s[8*i+off+4],s[8*i+off+5]);
-      ctx.closePath();ctx.fillStyle="#eca482";ctx.fill();
+      ctx.closePath();
+      const body=ctx.createLinearGradient(0,s[8*(N/2)+off+1],0,Math.max(s[off+5],s[8*N+off+5]));
+      body.addColorStop(0,"#f6b592");body.addColorStop(1,"#d9826b");
+      ctx.fillStyle=body;ctx.fill();
       ctx.save();ctx.clip();
       ctx.lineCap="round";
       line(off,.065,0,0,0,"#ffda99",scale*.17,false,amount);
@@ -104,7 +107,9 @@
       // Out along the finger, and across it.
       const ux=side*.42,uy=-.91,at=(d,e)=>[tx+scale*(ux*d-uy*side*e),ty+scale*(uy*d+ux*side*e)];
       ctx.lineCap="round";
-      for(const [c,width] of [["#23645f",.5],["#3f9d94",.45]]){
+      const round=ctx.createLinearGradient(...at(.5,-.24),...at(.5,.24));
+      round.addColorStop(0,"#2b7a73");round.addColorStop(.65,"#4db3a8");round.addColorStop(1,"#318a82");
+      for(const [c,width] of [["#23645f",.5],[round,.46]]){
         ctx.strokeStyle=c;ctx.lineWidth=width*scale;ctx.beginPath();
         ctx.moveTo(tx,ty);ctx.lineTo(...at(4,0));ctx.stroke();
       }
@@ -160,6 +165,7 @@
       scene.xform(p,mesh.cp,s,mesh.n,false);
       ctx.clearRect(0,0,w,h);ctx.lineJoin="round";ctx.lineWidth=.85;
       const far=sin(yaw)>0?1:-1;
+      if(cam.pitch>0) skinLook.ground(ctx,s,2,4*N+2,3);
       finger(far,scale);ctx.lineJoin="round";ctx.lineWidth=.85;
       const side=sin(yaw)>0?0:8*N;
       const off=cos(yaw)>=0?0:2;
@@ -168,6 +174,11 @@
         const slope=(p[12*i+13]-p[12*i+1])/(p[12*i+12]-p[12*i]);
         const shade=Math.round(32+31*slope/Math.sqrt(1+slope*slope));
         quad(a,a+2,a+10,a+8,cam.pitch<0?"#ba6450":shades[shade]);
+        if(cam.pitch<0) continue;
+        // Creases of the skin, stretched along with the strip.
+        const u=648/N,o=i*u;
+        ctx.save();ctx.transform((s[a+8]-s[a])/u,(s[a+9]-s[a+1])/u,(s[a]-s[a+2])/324,(s[a+1]-s[a+3])/324,s[a+2],s[a+3]);
+        ctx.drawImage(skinLook.relief(),o,0,u,324,0,0,u,324);ctx.restore();
       }
       quad(side,side+2,side+6,side+4,"#c87a61");
       section(off,amount,scale);

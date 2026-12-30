@@ -16,13 +16,23 @@ const faces=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[4,5,1,0],[2,3,7,6]];
 const block=scene.mesh("box","epidermis",8,faces);
 for(let i=0;i<8;i++) block.hp.set([i&1?1.48:-1.48,i&2?.36:.75,i&4?-.74:.74],3*i);
 const s=block.sp;
+const glass=scene.mesh("box","dermis",8,faces);
+for(let i=0;i<8;i++) glass.hp.set([i&1?1.48:-1.48,i&2?-.86:.36,i&4?-.74:.74],3*i);
+function wall(i,near){
+const f=faces[i],q=glass.sp;
+ctx.beginPath();for(const k of f) ctx.lineTo(q[2*k],q[2*k+1]);ctx.closePath();
+const g=ctx.createLinearGradient(0,Math.min(...f.map(k=>q[2*k+1])),0,Math.max(...f.map(k=>q[2*k+1])));
+g.addColorStop(0,near?"#f7a58f30":"#f6b6a2");g.addColorStop(1,near?"#e2745f42":"#e39580");
+ctx.fillStyle=g;ctx.fill();
+ctx.strokeStyle=near?"#b5594a70":"#d98a76";ctx.lineWidth=1;ctx.stroke();
+}
 function fit(){
 w=node.clientWidth;h=Math.round(Math.min(365,w*.76));
 const dpr=window.__exportDpr || Math.min(2,devicePixelRatio);
 node.style.height=h+"px";node.width=w*dpr;node.height=h*dpr;
 ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
 }
-node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
+node.__fit=fit;new ResizeObserver(/* also paints it before it scrolls into sight */()=>{fit();draw()}).observe(node);fit();
 new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
 const paths=[];
 function vessel(points,type){
@@ -55,7 +65,7 @@ function warmth(scale){
 ctx.lineCap="round";ctx.lineWidth=scale*.022;
 for(let i=0;i<7;i++){
 const u=(i+.5)/7,v=.2+.6*((i*3)%7)/6,t=(2*state.phase+i*.37)%1;
-const x=s[8]+(s[10]-s[8])*u+(s[0]-s[8])*v,y=s[9]+(s[11]-s[9])*u+(s[1]-s[9])*v-scale*.5*t;
+const x=s[8]+(s[10]-s[8])*u+(s[0]-s[8])*v,y=s[9]+(s[11]-s[9])*u+(s[1]-s[9])*v-scale*.32*t;
 ctx.strokeStyle="rgba(232,92,40,"+.75*Math.sin(Math.PI*t)+")";ctx.beginPath();
 for(let j=0;j<=8;j++) ctx.lineTo(x+scale*.035*Math.sin(j*.9+6*t),y-scale*.035*j);
 ctx.stroke();
@@ -73,10 +83,9 @@ paths.sort((a,b)=>a.depth-b.depth);
 for(const {mesh:m,type} of paths){
 const loop=type==="loop",out=type==="return",p=m.sp;
 const width=scale*(loop?(state.kind==="rosacea"?.085:.062):out?.12:.1+.07*f);
-ctx.beginPath();
-for(let i=0;i<m.n;i++) ctx.lineTo(p[2*i],p[2*i+1]);
-ctx.strokeStyle=out?"#8b6aa8":"#d9737a";ctx.lineWidth=width;ctx.stroke();
-ctx.strokeStyle=out?"#e4cfe6":"#ffdcd3";ctx.lineWidth=width*.72;ctx.stroke();
+const line=new Path2D();
+for(let i=0;i<m.n;i++) line.lineTo(p[2*i],p[2*i+1]);
+skinLook.tube(ctx,line,width,out?"#76549a":"#c4474f",out?"#d9c0e4":"#ffc9bd",out?"#f5eaff":"#fff1ea");
 if(!loop){
 for(let i=0;i<22;i++){
 const u=(i/22+(out?1-state.phase:state.phase)/2)%1*(m.n-1),j=2*Math.min(m.n-2,Math.floor(u)),v=u-j/2;
@@ -104,9 +113,7 @@ const p=c.getContext("2d"),W=c.width;
 p.fillStyle=i===4?tones[state.tone]:"#bb705a";p.fillRect(0,0,W,c.height);
 if(i===4){
 p.fillStyle="rgba(176,10,39,"+(.48*flow()*(1-.14*state.tone))+")";p.fillRect(0,0,W,324);
-for(let j=0;j<320;j++){
-p.fillStyle="#59270d29";p.beginPath();p.arc(324+320*Math.sin(j*21),162+161*Math.cos(11*j),2,0,7);p.fill();
-}
+skinLook.skin(p,648,324);
 if(dry) for(let j=0;j<18;j++){
 p.fillStyle="#ffe1c198";p.fillRect(321+95*Math.sin(13*j),158+119*Math.cos(j),20,6);
 }
@@ -114,9 +121,9 @@ p.fillStyle="#ffe1c198";p.fillRect(321+95*Math.sin(13*j),158+119*Math.cos(j),20,
 for(let r=0;r<4;r++) for(let a=r%2?-27:0;a<W;a+=54){
 const gap=dry && r===0 && a>W*.3 && a<W*.7?12:2;
 p.fillStyle=["#ffdfae","#faca95","#f5b288","#eba080"][r];
-p.beginPath();p.roundRect(a,19*r,54-gap,r===3?28:17,6);p.fill();
+skinLook.cell(p,a,19*r,54-gap,r===3?28:17,6,p.fillStyle);
 if(r>1){
-p.fillStyle="#a65c67";p.beginPath();p.ellipse(a+25,20*r+10,9,5,0,0,7);p.fill();
+skinLook.nucleus(p,a+25,20*r+10,9,5);
 }
 }
 }
@@ -133,15 +140,22 @@ ctx.restore();
 }
 function draw(){
 if(!w) return;
-const scale=scene.begin(w,h,centre);
+centre.c[1]=state.heat?.12:0;
+skinLook.fit(centre,w,h,cam,1.48,state.heat?1.02:.84,.74);
+const scale=scene.begin(w,h,centre),turned=cam.yaw*Math.PI/180;
 scene.xform(block.hp,block.cp,s,8,false);
+scene.xform(glass.hp,glass.cp,glass.sp,8,false);
 ctx.clearRect(0,0,w,h);
-if(cam.pitch>=0) vessels(scale);
+const front=Math.cos(turned)>0?0:1,side=Math.sin(turned)>0?2:3;
+if(cam.pitch>0) skinLook.ground(ctx,glass.sp,2,3,6);
+ctx.lineJoin="round";
+wall(1-front,false);wall(5-side,false);if(cam.pitch>=0) wall(5,false);
+if(cam.pitch>=0){vessels(scale);wall(front,true);wall(side,true)}
 if(!state.hidden){
 const angle=cam.yaw*Math.PI/180;
 plane(Math.cos(angle)>0?0:1);plane(Math.sin(angle)>0?2:3);plane(cam.pitch>=0?4:5);
 }
-if(cam.pitch<0) vessels(scale);
+if(cam.pitch<0){vessels(scale);wall(front,true);wall(side,true);wall(5,true)}
 else if(state.heat&&!state.hidden) warmth(scale);
 dirty=false;
 }

@@ -374,10 +374,10 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 6 ✅ | Stomach & gut | 1,533 | 2026-12-27 | |
 | 7 ✅ | Liver | 1,059 | 2026-12-25 | |
 | 8 ✅ | Pancreas | 1,055 | 2026-12-25 | |
-| 8b ✅ | Muscles | 1,115 | 2026-12-29 | #63 |
-| 8c ✅ | Bones | 1,080 | 2026-12-24 | |
+| 8b ✅ | Muscles | 1,407 | 2026-12-30 | #63 |
+| 8c ✅ | Bones | 1,080 | 2026-12-30 | |
 | 8d ✅ | Prediction questions (all organ pages, `explore/questions.html`) | 1,053 | 2026-12-27 | #48, #178, #184 |
-| 8e ✅ | Skin | 1,281 | 2026-12-25 | |
+| 8e ✅ | Skin | 1,284 | 2026-12-30 | #197 |
 | 8f ✅ | Eyes | 1,031 | 2026-12-25 | #48 |
 | 8g ✅ | Ears | 1,062 | 2026-12-26 | |
 | 8h ✅ | Throat | 1,013 | 2026-12-28 | |
@@ -402,8 +402,8 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,890 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-29 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,445 verified, 503 failed, 666 partial | 2026-12-29 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,900 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-30 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,455 verified, 504 failed, 675 partial | 2026-12-30 |
 | 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,201 citations removed | 2026-12-29 |
 
 ## First steps

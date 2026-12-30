@@ -12,8 +12,7 @@ function section(src,start,end){
   return src.slice(i,j);
 }
 for(const [name,src,renderer] of [
-  ["page",page,section(page,"const R3D =","function anatomyCanvas")],
-  ["lab",read("lab/brain/physiology.js"),read("lab/shared/r3d.js")]
+  ["page",page,section(page,"const R3D =","function anatomyCanvas")]
 ]){
   const segments=section(src,"const SEG_L =","const SEG_PART =");
   const geometry=section(src,"const arteries=[]","function drawBlood(");

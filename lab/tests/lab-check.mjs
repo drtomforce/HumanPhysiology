@@ -1,18 +1,8 @@
 import { checkLarynx } from "./larynx.mjs";
 import {checkSkin} from "./skin.mjs";
-import { checkQuadriceps,checkPectoral } from "./joints.mjs";
-import { checkBiceps } from "./biceps.mjs";
-import {checkWhole} from "./whole.mjs";
-import {checkPhysiology} from "./physiology.mjs";
-import { checkEars } from "./ears.mjs";
-import { checkEyes } from "./eyes.mjs";
 import { checkBrain } from "./brain.mjs";
-import { checkKidneys } from "./kidneys.mjs";
-import { checkLungs } from "./lungs.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { checkHeart } from "./heart.mjs";
-import { checkConduction } from "./conduction.mjs";
 import { checkThroat } from "./throat.mjs";
 import { checkMuscles } from "./muscles.mjs";
 import { checkTouch } from "./touch.mjs";
@@ -28,26 +18,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {larynx:checkLarynx, skin:checkSkin, heart:checkHeart, conduction:checkConduction, lungs:checkLungs, kidneys:checkKidneys, brain:checkBrain, eyes:checkEyes, ears:checkEars, throat:checkThroat,
-  muscles:async(...args)=>{
-    await checkMuscles(...args);
-    await checkBiceps(...args);
-    await checkQuadriceps(...args);
-    await checkPectoral(...args);
-  },
-  spleen:async(browser,base,dir,timed)=>{
-    await checkWhole(browser,base,dir,"spleen",timed);
-    await checkWhole(browser,base,dir,"spleen",timed,"closeup");
-  },
-  liver:async(browser,base,dir,timed)=>{
-    await checkWhole(browser,base,dir,"liver",timed);
-    await checkWhole(browser,base,dir,"liver",timed,"closeup");
-  },
-  gut:async(browser,base,dir,timed)=>{
-    await checkWhole(browser,base,dir,"gut",timed);
-    await checkWhole(browser,base,dir,"gut",timed,"closeup");
-  },
-  pancreas:(browser,base,dir,timed)=>checkWhole(browser,base,dir,"pancreas",timed)};
+const checks = {larynx:checkLarynx, skin:checkSkin, brain:checkBrain, throat:checkThroat, muscles:checkMuscles};
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));
 const dir = mkdtempSync(join(tmpdir(), "organ-lab-"));
@@ -70,7 +41,6 @@ try {
       { executablePath: "/usr/bin/chromium" } : {});
     try {
       await check(browser, base, dir, timed.includes(name));
-      await checkPhysiology(browser,base,dir,name);
       await checkTouch(browser, base, name);
       console.log(name, timed.includes(name) ? "checks and timing passed" : "checks passed (timing skipped)");
     } catch (error) {

@@ -16,9 +16,15 @@ What is illustrative in the sarcomere: lengths are to scale, but widths are stre
 
 For review, tick A cramp and then Stretch it, and compare 12 weeks of weights with 60 days in bed. In the sarcomere, compare No impulses with 50 a second, then set ATP to 0. Look from the right with Cut open, and at both pages with Whole.
 
+## The live joint models
+
+The curl, the knee and the chest are live in the *Levers* section of
+`organs/muscles.html`, and the lab has no copy. What follows describes the
+lab pages they came from, with their assumptions.
+
 ### Continuous joint movement
 
-The three joint pages repeat by default. Reduced motion and the fixed
+The three joint pages repeated by default. Reduced motion and the fixed
 test view start paused. Pause or drag the angle slider to inspect a pose.
 Play resumes from that angle. Clear Repeat for a single pass or choose
 Hold to compare the same angle without motion. The shoulder stays on its
@@ -28,7 +34,7 @@ Playback speeds are illustrative.
 
 ### A curl
 
-On biceps.html, change the elbow angle (degrees from straight), palm and
+Change the elbow angle (degrees from straight), palm and
 load (kg). Compare hold, lift and slow lowering at 90° and at the ends.
 The weight's torque is balanced by a pull along the common tendon. Both
 arms are perpendicular distances in cm about the elbow hinge. The hand
@@ -45,7 +51,7 @@ crosses the ulna in pronation. The hand and shoulder girdle are simplified.
 
 ### The knee
 
-In quadriceps.html, compare the same knee flexion (degrees from straight)
+Compare the same knee flexion (degrees from straight)
 with and without the kneecap’s extra leverage. A seated extension balances
 an ankle weight. Sitting and standing balance a vertical load per leg at
 the hip. The load control sets either mass in kg. Both are slow balances
@@ -66,7 +72,7 @@ as the biceps apply. Hide rectus to see vastus intermedius.
 
 ### The chest
 
-In pectoral.html, select push or reach across, arm low or raised and
+Select push or reach across, arm low or raised and
 travel in degrees. Move out opens the arm away from the chest.
 Return slowly across chest closes it. For the push, forwards increases
 the sweep and return decreases it. The blue ribbon follows the humerus.

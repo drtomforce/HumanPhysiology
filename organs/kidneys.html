@@ -6913,7 +6913,7 @@ function updateNephronSteps(){
   m("dct", `${f0(G * .19)} mL/min · ~${f0(NS.dctEnd)} mOsm/kg`);
   m("cd", `${fV(D.V)} mL/min of urine (${(D.V / Math.max(.1, G) * 100).toFixed(1)}%) · ${f0(D.uosm)} mOsm/kg`);
 }
-/* 3D projections from lab/kidneys, driven by this page's Kid simulation. */
+/* 3D projections, driven by this page's Kid simulation. */
 let kidneyView, nephronView;
 // Canvas software renderer. Each scene owns its meshes, projection and pick list.
 const R3D = (() => {

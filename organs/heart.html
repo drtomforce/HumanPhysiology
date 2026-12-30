@@ -8045,7 +8045,7 @@ return { h2w, size, endo, outer, rvFree, wallPoint, atrialPoint, setPose, pose, 
    drawn whole, from the back to the front, so the order holds from any side.
    The wiring stays visible through all of them. All timing comes from Heart, as in
    the 2D figure: nothing here keeps its own clock.
-   The lab's copy is lab/conduction/model.js, and the current's ride has one of its own.
+   The current's ride has a copy of its own.
    ------------------------------------------------------------------------- */
 function conductionModel(node, { reducedMotion = false, onSelect = () => {} } = {}) {
 const { v3, rgb, cmix, rgbs, newell, centroid } = R3D, { h2w, setPose, pose, place, wires, band } = Anatomy;

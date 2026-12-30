@@ -55,12 +55,6 @@ out.set("skin/skin.css", lab("skin/skin.css"));
   if (!nav) throw Error(`${where}: no menu`);
   out.set(where, swap(html, [...head("Cognition · Hands-on"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav}</header><script src="../host.js"></script>`]], where));
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`brain/${js}`, lab(`brain/${js}`));
-  /* the lab's own pages of the neuron and the eyes are live as 3D figures on the organ pages */
-  out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [
-    ['"closeup.html","See the whole neuron"', '"../../organs/brain.html?view=full#anatomy","See the whole neuron"'],
-    ['"closeup.html","Explore neural signals"', '"../../organs/brain.html?view=full#signals","Explore neural signals"'],
-    ['"../eyes/index.html"', '"../../organs/eyes.html"']], "brain/cognition.js"));
-  out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [["the deep sleep EEG in the brain lab.", "the deep sleep EEG on the brain page."]], "brain/cognition.js"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
   /* circuits.js draws its own signals, so the published brain needs only its anatomy */
   let model = out.get("brain/model.js");

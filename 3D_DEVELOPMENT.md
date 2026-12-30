@@ -32,10 +32,10 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    - Start with the first open development item. When a queue is absent, empty or ready for owner review, retain outstanding review notes and Fact lines in Status, then open the next organ the owner has chosen (see Queue) and begin setup in the same run if time permits. If none is chosen, stop: don't pick one yourself. Keep one active development queue. Owner review gates promotion only.
    - Stop on a blocker, a failed check (rule 8), or when no chosen organ remains. Never skip a prerequisite. Record progress for the next run when time runs out.
 6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
-7. **Keep the baseline.** `lab/heart/` shows the original heart model (from before the lab's was promoted) beside the lab model, so every change can be compared. It is not the model now in `organs/heart.html`.
+7. **The live page is the baseline.** A promoted model lives only in its organ page, so compare a change with the page. The lab's copies of the live models were removed on 2026-12-30: `git show a0baa45:lab/<organ>/<file>` still shows them.
 8. **End by pushing to main, but only if everything passes.**
    ```sh
-   node lab/tests/lab-check.mjs lungs    # replace lungs with the organ under development
+   node lab/tests/lab-check.mjs throat    # replace throat with the organ under development
    node lab/copy-rides.mjs --check && node lab/rides/check.mjs --timing    # for work on a ride, instead of the line above
    node tests/run-all.mjs --quick        # proves nothing outside lab/ broke
    git push origin 3Ddevelopment-<model>
@@ -55,12 +55,11 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 |---|---|
 | `lab/index.html` | A list of the lab models, with `<meta name="robots" content="noindex">` |
 | `lab/shared/r3d.js` | The lab's own small renderer: vectors, camera, mesh builders, depth sort, lighting, picking, canvas sizing. It is shared by the lab models, and is *not* the site's shared engine |
-| `lab/shared/panel.js` | The view and layer controls and the labels, shared by every lab model except the heart and lungs, which draw their own |
-| `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own |
-| `lab/heart/index.html` | The original `Cor3D` (`baseline.js`) beside the lab model, with controls and a performance readout |
-| `lab/conduction/` | The heart's conduction system beside the deep dive's 2D figure, both driven by a copy of the page's simulation. The page has its own copy of the model, with picking and the page's names |
+| `lab/shared/panel.js` | The view and layer controls and the labels, shared by the throat and muscle models and the skin's anatomy view |
+| `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own. No lab page uses it now |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/<organ>/` | The same for lungs, kidneys, brain, eyes, ears, pancreas, liver, spleen, gut, throat and muscles: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
+| `lab/throat/`, `lab/larynx/`, `lab/muscles/`, `lab/skin/` | What is not on an organ page yet: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
+| `lab/brain/`, `lab/skin/` | The source of the cognition and skin experiments in `experiments/` (see Promotion) |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -118,7 +117,7 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 
 ## Checks for each queue item
 
-Run `node lab/tests/lab-check.mjs lungs` for lung work or substitute another organ ID. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
+Run `node lab/tests/lab-check.mjs throat` for throat work or substitute another organ ID. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
 
 Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. The rides have a check of their own: `node lab/rides/check.mjs --timing`, run with nothing else beside it. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
 
@@ -136,12 +135,12 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-Eleven organs are live, each in `organs/<organ>.html`. To review one, compare the lab model with its deep dive using the healthy comparison and slow motion controls, and review sustained drag separately. Timings are desktop / 4× slowdown in ms per frame.
+Eleven organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The lab has no copy of them (rule 7). Timings are desktop / 4× slowdown in ms per frame.
 
 | Organ | Page check | Open follow-up |
 |---|---|---|
 | Heart | `node tests/scenario-check.mjs heart` | Recheck during heart or shared renderer work: it has exceeded 12 ms at 4× slowdown. The lab model last measured 2.10 / 7.67, with 1,406 faces on desktop and 657 under slowdown |
-| Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
+| Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `git show a0baa45:lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
 | Lungs | `node tests/lung-views-check.mjs` | None |
 | Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
 | Brain: brain, neuron, cognition | `node tests/brain-views-check.mjs` | None. Cognition facts and sources: `experiments/FACTS.md` |
@@ -150,7 +149,7 @@ Eleven organs are live, each in `organs/<organ>.html`. To review one, compare th
 | Spleen: spleen, slits | the same | The slits are the slowest of these five pages at 4× slowdown |
 | Ears: ear, travelling wave | the same | As the pancreas: up to twice as long as the brain |
 | Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
-| Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `lab/gut/README.md` lists what is illustrative |
+| Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `git show a0baa45:lab/gut/README.md` lists what is illustrative |
 | Muscles: biceps, pectoralis major, quadriceps (section Levers) | `node tests/muscle-joints-check.mjs` | One 3D figure with a switch between the muscles, on the page's own training, bed rest, junction and recruitment model. 3D only: no 2D figure shows the same subject. Its renderer is the first part of the shared `3D FIGURE JS` block: change both. `lab/muscles/README.md` lists what is illustrative. How the two parts of the pectoralis share a movement across the chest is an assumption, and the page says so. The knee also has a side view of the kneecap's leverage. Its tendon arm is about the right size, but it peaks with the knee straight and not near 45° ([Krevolin 2004](https://doi.org/10.1016/j.jbiomech.2003.09.010)), and the pull is the same above and below the kneecap, which it isn't in a knee ([Huberti 1984](https://doi.org/10.1002/jor.1100020108)): the page says both. A new muscle is another entry in the page's `MUSCLES` |
 
 In the lab, waiting for owner review. The skin and cognition experiments are ready to go live through `experiments/` (see Promotion). Their facts are checked: `experiments/FACTS.md` lists the sources and what still rests on memory. The rest is not on the site yet:
@@ -173,7 +172,7 @@ In the lab, waiting for owner review. The skin and cognition experiments are rea
 | Throat: one swallow | `node lab/tests/lab-check.mjs throat` | 1.8 / 9.3 averaged over frames in cloud tests, redrawn 30 times a second (one redraw at 4× is about twice that), 1,449 faces cut open. The check saves full turns from four heights at four moments, and with bread, a stroke and choking (`throat-turn-*.png`). Compare a sip of water with and without A stroke at -0.5 and 0.3 s, then tick Thicken drinks. Look from behind with Whole. Compare bread, which goes over the epiglottis in one piece, with a drink. Judge whether the two streams round the larynx are clear. `lab/throat/README.md` lists what is illustrative. Checked for it, from abstracts: liquid splits round the larynx and rejoins in the hypopharynx, while solid food crosses the pharynx in the midline (PMID 8978345), and most swallows of healthy adults favour neither side (PMID 33709036). Fact: the inverted epiglottis bends, its tip pointing down behind the arytenoids. The larynx lab is the linked close-up |
 | Muscles: whole muscle, one sarcomere | `node lab/tests/lab-check.mjs muscles` | Muscle 2.1 / 9.2, 2,850 faces cut open, redrawn 30 times a second. Sarcomere 1.7 / 8.1, 3,019 faces, redrawn 20 times a second. These are averages over frames in cloud tests, and one redraw at 4× is about two and three times as long. The check saves full turns from five heights (`muscles-turn-*.png`). Play the run, then tick A cramp and Stretch it. In the sarcomere compare No impulses with 50 a second, then set ATP to 0. Judge whether the steps out of the cut read as one zoom, and whether 20 pictures a second are smooth enough. `lab/muscles/README.md` lists what is illustrative. Fact: each thick filament lies among six thin ones, and each thin one among three thick ones. Fact: a muscle keeps nearly the same volume as it shortens, so it gets thicker. If it is liked, the fibres of one motor unit, scattered through the muscle and called up with effort, are a good next step |
 
-Review continuous playback in each position and try one pass with Repeat off. For the three joint models (now live, with the lab copies kept), compare shortening and size with the general muscle and active units with the recruitment figure. Turn each at both extremes, front, back and both sides. Check attachments and the assumptions in `lab/muscles/README.md` before promotion.
+Review continuous playback in each position and try one pass with Repeat off. For the three joint models (live in the muscles page's *Levers*), compare shortening and size with the general muscle and active units with the recruitment figure. Turn each at both extremes, front, back and both sides. Check attachments and the assumptions in `lab/muscles/README.md`.
 
 Facts to check, since the page doesn't state them:
 - Fact: a muscle needs fewer motor units to lower a weight than to lift it. Checked for the biceps: what is shown is a lower firing rate ([Duchateau & Enoka 2016](https://doi.org/10.1242/jeb.123158), abstract), so the live page speaks of less drive.

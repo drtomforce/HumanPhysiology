@@ -244,6 +244,12 @@ head.js supplies geometry, texture and rasterisation to both face.html
 and support.html. supportModel exposes left, right, cam, draw, step(dt,real)
 in seconds and focusPart with skin, fat, tissue or bone.
 
+Hair and neck are part of the head's own surface: hairline() sets where the
+hair starts at each angle, and finish() lifts the scalp and draws the last
+rows in to a neck. The ears are two small shells at the end of the same mesh.
+draw() makes a small image that is quick to turn. draw(true) makes a sharper
+one, which both pages use once the face is still.
+
 ## Skincare ingredients
 
 Open ingredients.html. Choose an ingredient, turn Show mechanism off

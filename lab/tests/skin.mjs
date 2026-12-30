@@ -185,6 +185,12 @@ async function checkFace(browser,base,dir,timed){
     await page.click("#faceReset");
     assert(count<=5000 && count>0);
     await page.screenshot({path:join(dir,"face-"+width+".png")});
+    // A still face is drawn again, sharper.
+    assert(await page.evaluate(async()=>{
+      const {node,draw}=faceModel;draw();const quick=node.toDataURL();
+      await new Promise(done=>setTimeout(done,600));
+      return node.toDataURL()!==quick;
+    }));
     await page.locator("#portrait").press("ArrowRight");
     assert.equal(await page.evaluate(()=>faceModel.cam.yaw),-4);
     const turns=await page.evaluate(()=>{
@@ -197,6 +203,13 @@ async function checkFace(browser,base,dir,timed){
         el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}));draw();
       };
       const same=(test,msg)=>{if(!test) throw Error(msg)};
+      // The far ear stays behind the head: moving it inside changes nothing.
+      focusPart("skin");cam.yaw=60;draw();
+      const seen=node.toDataURL(), kept=mesh.hp.slice(), ear=(mesh.n-120)*3;
+      for(let i=ear;i<mesh.hp.length;i+=3) if(mesh.hp[i]>0){mesh.hp[i]=mesh.hp[i+1]=mesh.hp[i+2]=0}
+      same(mesh.hp.some((x,i)=>x!==kept[i]),"no far ear");
+      draw();same(node.toDataURL()===seen,"far ear shows through");
+      mesh.hp.set(kept);
       focusPart("skin");draw();
       const shape=mesh.hp.slice(), original=node.toDataURL();
       const unchanged=()=>shape.every((x,i)=>x===mesh.hp[i]);
@@ -943,6 +956,12 @@ async function checkSupport(browser,base,dir,timed){
     await shot("fat");
     await page.click("[data-support=jaw]");
     await shot("jaw");
+    assert(await page.evaluate(async()=>{
+      const {left:{node},draw}=supportModel;draw();const quick=node.toDataURL();
+      await new Promise(done=>setTimeout(done,600));
+      // A small phone canvas is already drawn at its full size.
+      return node.width<=168||node.toDataURL()!==quick;
+    }),"sharp when still");
     await page.locator("#sA").press("ArrowRight");
     assert.equal(await page.evaluate(()=>supportModel.cam.yaw),8);
     await page.click("#sMatch");

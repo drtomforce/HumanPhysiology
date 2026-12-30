@@ -80,7 +80,7 @@ node.onkeydown=e=>{
 if(!/^Arrow/.test(e.key)) return;
 e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?8:e.key==="ArrowDown"?-8:0);
 };
-return {node,mesh:model.mesh,update,get visible(){return visible},draw(){if(visible) model.draw()}};
+return {node,mesh:model.mesh,update,get visible(){return visible},draw(sharp){if(visible) model.draw(sharp)}};
 }
 const left=sample(by("A"),reference),right=sample(by("B"),state);
 function stop(){cam.spin=false;by("Spin").setAttribute("aria-pressed",false)}
@@ -123,7 +123,8 @@ for(const b of document.querySelectorAll("[data-support]")) b.onclick=()=>exampl
 by("Match").onclick=()=>{Object.assign(state,reference);update()};
 by("Reset").onclick=()=>example("all");
 function step(dt,real){if(cam.spin){cam.yaw+=18*real;dirty=true}}
-function draw(){left.draw();right.draw();dirty=false}
+let still=0;
+function draw(){left.draw();right.draw();dirty=false;still=0}
 let last=0;
 function frame(now){
 requestAnimationFrame(frame);
@@ -131,7 +132,9 @@ const dt=min(.1,(now-last)/1000);
 if(!dirty&&dt<.032) return;
 last=now;
 if(document.hidden||!(left.visible||right.visible)) return;
-step(dt,dt);if(dirty) draw();
+step(dt,dt);
+if(dirty) draw();
+else if(still<4&&++still===4){left.draw(true);right.draw(true)}
 }
 example("all");requestAnimationFrame(frame);
 window.supportModel={left,right,cam,state,step,draw,focusPart};

@@ -114,7 +114,7 @@ let u=((x0-x)*ey-(j-y)*ex)/det,v=((j-y)*dx-(x0-x)*dy)/det;
 for(let i=x0,k=j*w+i;i<=x1;i++,k++,u+=du,v+=dv){
 const t=1-u-v;
 if(t<-.00001||u<-.00001||v<-.00001) continue;
-const z=t*p[3*a]+u*p[3*b]+v*p[3*c]+3;
+const z=t*p[3*a+2]+u*p[3*b+2]+v*p[3*c+2]+3;
 if(z<=zbuf[k]) continue;
 zbuf[k]=z;
 const at=3*(Math.round(uu[a]*t+uu[b]*u+uu[c]*v)+size*Math.round(vv[a]*t+vv[b]*u+vv[c]*v));

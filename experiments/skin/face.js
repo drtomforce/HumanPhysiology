@@ -4,7 +4,8 @@ const node=get("portrait"), canvas=R3D.makeCanvas(node);
 const cam={yaw:-12,pitch:0,spin:false};
 const {min,max}=Math;
 const head=skinHead(node,canvas,cam),mesh=head.mesh;
-function draw(){head.draw();dirty=false}
+let still=0;
+function draw(){head.draw();dirty=false;still=0}
 const inputs=["fullness","pigment","elevation","tone","lines"].map(get);
 const [fill,pigment,light,tone,lines]=inputs;
 const names=["skin","fat","muscle","bone"];
@@ -87,6 +88,7 @@ function frame(now){
 if(visible && !document.hidden){
 step(0,min(.1,(now-last)/1000));
 if(dirty) draw();
+else if(still<9&&++still===9) head.draw(true);
 }
 last=now;requestAnimationFrame(frame);
 }

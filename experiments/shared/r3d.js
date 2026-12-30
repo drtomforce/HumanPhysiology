@@ -91,11 +91,6 @@ dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
 const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
 }
 }
-const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
-function faceDir(nh){
-const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
-return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
-}
 function faces(material, col, selPart, hover, ctx) {
 const items = faceItems;
 items.length = 0;
@@ -212,7 +207,7 @@ if (inside) return item ? it : it.m;
 }
 return null;
 }
-return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+return { meshes, mesh, sphere, tube, begin, xform, faces, paint, topFace };
 }
 /* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
 under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.

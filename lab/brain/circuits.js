@@ -442,5 +442,5 @@ function circuitViewer(node){
     paths=paths.filter((_,i)=>keys[0]==="eyes"&&i<2);
     $("#play").hidden=!paths.length;
   }
-  return {reset,seeing,show,showMovement,network};
+  return {reset,seeing,show,showMovement,network,redraw(){dirty=true}};
 }

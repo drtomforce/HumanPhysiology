@@ -213,6 +213,7 @@ $("#see").textContent=large?"Smaller":"Larger";
 node.dataset.more=0;
 node.__fit();
 if(small){node.dataset.more=168-node.clientHeight;node.__fit()}
+viewer.redraw();
 }
 $("#see").onclick=()=>{
 large=!large;

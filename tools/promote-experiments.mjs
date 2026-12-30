@@ -61,7 +61,6 @@ out.set("skin/skin.css", lab("skin/skin.css"));
     ['"closeup.html","Explore neural signals"', '"../../organs/brain.html?view=full#signals","Explore neural signals"'],
     ['"../eyes/index.html"', '"../../organs/eyes.html"']], "brain/cognition.js"));
   out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [["the deep sleep EEG in the brain lab.", "the deep sleep EEG on the brain page."]], "brain/cognition.js"));
-  out.set("brain/behaviour.js", swap(out.get("brain/behaviour.js"), [["are estimates from the brain lab.", "are the brain page’s estimates."]], "brain/behaviour.js"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
   /* circuits.js draws its own signals, so the published brain needs only its anatomy */
   let model = out.get("brain/model.js");
@@ -70,8 +69,14 @@ out.set("skin/skin.css", lab("skin/skin.css"));
     model = model.slice(0, i) + model.slice(j);
   }
   out.set("brain/model.js", model);
+  /* the sleep page records four stages, so the rest of the generator can go */
+  out.set("brain/eeg.js", out.get("brain/eeg.js").replace(/^\s*(rest|meal|exercise|n1):.*\n/gm, "").replace(/^\s*(if \((P|ev)\.(vertex|stride|roll)\b|function advance\().*\n/gm, "").replace("advance, ", ""));
+  /* cognition only compares rest, a meal and a run, and names no rhythms */
+  out.set("brain/states.js", out.get("brain/states.js").replace(/, hz: "[^"]*", band: "[^"]*"/g, "").replace(/^\s*(meal|wake|n1|n2|n3|rem):\s+\{ prefrontal.*\n/gm, ""));
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
+/* two helpers only the lab's organ models use */
+out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""]], "shared/r3d.js"));
 /* the controls of the lab's whole-organ pages, which no experiment uses */
 { const text = lab("whole.js"), cut = text.replace(/^function mount\([\s\S]*?^\}\n/m, ""); if (cut === text || !cut.includes("function anatomyCanvas(")) throw Error("whole.js: mount() not found"); out.set("whole.js", cut); }
 for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^\s+/gm, "").replace(/^\/\/.*\n|^\/\*.*\*\/\n/gm, "").replace(/[ \t]+\/\*[^*]*\*\/$/gm, ""));   /* readers need not download the comments or the indentation */

@@ -169,6 +169,12 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | Ventromedial prefrontal cortex: one scale of value | [Bartra 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3756836/), abstract | alternatives are placed on a common scale to facilitate value-maximizing choice |
 | Medial prefrontal cortex: judging yourself and others | [Denny 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3806720/), abstract | in supporting judgments about both the self and others |
 | Visual cortex: first to receive signals from the eyes | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | is considered to be the primary visual cortex or V1, as most LGN axons terminate in V1 |
+| REM looks like waking in brain waves, with darting eyes | [OpenStax Psychology 2e, 4.3](https://openstax.org/books/psychology-2e/pages/4-3-stages-of-sleep) | Rapid eye movement (REM) sleep is characterized by darting movements of the eyes under closed eyelids. Brain waves during REM sleep appear very similar to brain waves during wakefulness. |
+| Slack muscles in REM | same section | It is also associated with paralysis of muscle systems in the body with the exception of those that make circulation and respiration possible. |
+| Dreams come in REM | same section | this is the period of sleep in which dreaming occurs |
+| Deep sleep has the tallest, slowest waves | same section | These delta waves have the lowest frequency and highest amplitude of our sleeping brain wave patterns. |
+| Muscle flow rises about tenfold in an all-out effort | [OpenStax A&P 2e, 20.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system), Table 20.3 | Skeletal muscle 1200 4500 12,500 |
+| The walking trial: 2% more volume, while the comparison group shrank | [Erickson 2011](https://doi.org/10.1073/pnas.1015950108), abstract | Exercise training increased hippocampal volume by 2% … Hippocampal volume declined in the control group |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
 ## Not confirmed in a source

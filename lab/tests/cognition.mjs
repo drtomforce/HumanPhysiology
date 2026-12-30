@@ -192,8 +192,9 @@ export async function checkCognition(browser,base,dir){
     assert.match(await text("#result"),/Correct/);
     await snapshot("ageing");
     await visit("sleep");
-    const trace=()=>page.getAttribute("#waves path","d");
+    const trace=()=>page.locator("#waves path").evaluateAll(all=>all.map(p=>p.getAttribute("d")).join());
     const awake=await trace();
+    assert.equal(await page.locator("#waves path").count(),3);
     await click("#n2");
     assert.notEqual(await trace(),awake);
     assert(await page.locator("#waves rect").count()>0);
@@ -202,6 +203,22 @@ export async function checkCognition(browser,base,dir){
     await snapshot("sleep");
     await click("#learn");
     assert.equal(await trace(),awake);
+    // Name four recordings: one wrong, three right. Nothing gives the stage away.
+    const names={learn:"Awake",n2:"N2",n3:"N3",rem:"REM"}, stagesSeen=new Set();
+    await page.evaluate(()=>{window.asked=[];const make=createEEG;createEEG=()=>{const e=make(),prime=e.prime;return {...e,now:e.now,prime(k){asked.push(k);prime(k)}}}});
+    for(let i=0;i<4;i++){
+      await click("#mystery");
+      assert.equal(await text("#feature"),"Unnamed recording");
+      assert.equal(await text("#route"),"");
+      assert.equal(await page.locator("#waves rect").count(),0);
+      const stage=(await page.evaluate(()=>asked.at(-1))).replace("wake","learn"), unnamed=await trace();
+      stagesSeen.add(stage);
+      await click("#"+(i?stage:stage==="n3"?"n2":"n3"));
+      assert((await text("#ask")).startsWith((i?"Yes, ":"This was ")+names[stage]));
+      assert.equal(await trace(),unnamed);
+    }
+    assert.equal(stagesSeen.size,4);
+    assert.match(await text("#ask"),/3 of 4/);
     await visit("decisions");
     await page.locator("#chance").fill("0");
     await click("#sample");
@@ -223,11 +240,22 @@ export async function checkCognition(browser,base,dir){
     await click("#running");
     assert.match(await text("#flow"),/805 mL.*54 mL/);
     assert((await levels()).every((v,i)=>v>baseline[i]));
+    assert.equal(await page.locator("#compare meter").count(),2);
+    await click("#moreFlow");
+    assert.match(await text("#effortAnswer"),/^It falls back/);
+    await click("#resting");
+    await page.locator("#flowGuess").fill("1400");
+    await click("#go");
+    assert.match(await text("#compare"),/estimate · 1400/);
+    assert.match(await text("#result"),/Less than you expected.*15%/);
     await click("#lessFlow");
-    assert.match(await text("#effortAnswer"),/Correct/);
+    assert.match(await text("#effortAnswer"),/^Yes/);
     await snapshot("exercise");
     await click("#training");
     assert(await page.isHidden("#acute"));
+    await page.locator("#trial button").last().click();
+    assert.match(await text("#trialAsk"),/^Yes, it grew/);
+    assert.match(await text("#result"),/no clear effect/);
     assert.match(await text("#route"),/^1Hippocampus$/);
     await click("#reset");
     assert.deepEqual(await levels(),baseline);
@@ -279,6 +307,19 @@ export async function checkCognition(browser,base,dir){
     await visit("nutrition");
     await page.locator("#mealTime").fill("2");
     assert.match(await text("#bloodSugar"),/6.9/);
+    assert.match(await text("#brainUse"),/guess/);
+    await click("#follows");
+    assert.match(await text("#result"),/^It stays level.*44%/);
+    await click("#steady");
+    assert.match(await text("#result"),/^Yes/);
+    await click("#unknown");
+    assert.match(await text("#sharpAsk"),/^Right/);
+    // A still figure must survive a window that changes and returns to its size.
+    const {height}=page.viewportSize();
+    await page.setViewportSize({width,height:height+90});
+    await page.waitForTimeout(200);
+    assert(await page.evaluate(()=>{const c=document.querySelector("#figure canvas,canvas");return c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x=>x>0)}));
+    await page.setViewportSize({width,height});
     assert.match(await text("#brainUse"),/78/);
     await snapshot("nutrition");
     await click("#next");

@@ -220,6 +220,8 @@ function place(){
   node.dataset.more=0;
   node.__fit();
   if(small){node.dataset.more=168-node.clientHeight;node.__fit()}
+  // Refitting clears the canvas, even when it ends at the same size.
+  viewer.redraw();
 }
 $("#see").onclick=()=>{
   large=!large;

@@ -14,6 +14,7 @@ function series(svg,values,selected,low,high,reference){
   el("path",{d:path(values),fill:"none",stroke:"var(--accent)","stroke-width":4},svg);
   el("path",{d:"M"+x(selected)+" 123V"+y(values[selected]),stroke:"currentColor","stroke-dasharray":"4 4"},svg);
   el("circle",{cx:x(selected),cy:y(values[selected]),r:7,fill:"currentColor"},svg);
+  return y;
 }
 
 function fatigue(){
@@ -199,30 +200,48 @@ function social(){
 function nutrition(){
   // Half-hour samples from data/vitals.json, noon through 15:00.
   // The site can show US units. Its page says which when it opens this one.
-  const us=document.documentElement.dataset.units==="us", k=us?18.016:1;
-  const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3].map(v=>v*k);
+  const us=document.documentElement.dataset.units==="us";
+  const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3], share=glucose.map(v=>v/glucose[0]);
+  const guesses={follows:share,steady:share.map(()=>1),drops:share.map(v=>2-v)};
+  let guess=null;
   task.innerHTML=`
-    <p>Lunch is at 12:15 in the modelled day. Compare blood glucose with the brain’s estimated glucose use before and after the meal.</p>
+    <p>You eat lunch at 12:15, and glucose in your blood climbs. <b>What happens to the amount your brain uses?</b></p>
+    <div class="fig-tools" id="fuel"><button id="follows">It rises too</button><button id="steady">It stays level</button><button id="drops">It falls</button></div>
+    <svg class="chart" viewBox="0 0 480 144" role="img" aria-label="Glucose from noon through 15:00, compared with noon"></svg>
+    <div class="ends"><span>12:00</span><span>15:00</span></div>
     <label for="mealTime">Time · <strong id="mealClock"></strong></label>
     <input type="range" id="mealTime" min="0" max="6" value="0">
-    <p>Blood glucose · <strong id="bloodSugar"></strong></p>
-    <svg class="chart" viewBox="0 0 480 144" role="img" aria-label="Blood glucose from noon through 15:00"></svg>
-    <div class="ends"><span>12:00</span><span>15:00</span></div>
-    <p>Brain glucose use · <strong id="brainUse"></strong></p>
-    <strong>Does a higher reading mean sharper thinking?</strong>
-    <div class="fig-tools"><button id="boost">Yes</button><button id="unknown">Cannot tell</button></div>
-    <small>These samples describe the site’s healthy adult on one day. The example covers ordinary meal changes only.</small>`;
+    <p>Blood glucose · <strong id="bloodSugar"></strong><br>Brain glucose use · <strong id="brainUse"></strong></p>
+    <div class="dare" id="sharper" hidden><p id="sharpAsk" aria-live="polite"><b>So will lunch make you think faster?</b></p>
+      <div class="fig-tools"><button id="boost">Yes</button><button id="unknown">Cannot tell from this</button></div></div>
+    <small>One day for the site’s healthy adult. The example covers ordinary meals only.</small>`;
   function update(){
-    const i=Number($("#mealTime").value), meal=i===1||i===2;
+    const i=Number($("#mealTime").value), meal=i===1||i===2, svg=$("#task svg");
     $("#mealClock").textContent=(12+Math.floor(i/2))+(i%2?":30":":00");
-    $("#bloodSugar").textContent=us?Math.round(glucose[i])+" mg/dL":glucose[i].toFixed(1)+" mmol/L";
-    $("#brainUse").textContent=Math.round(78*MET[meal?"meal":"rest"].glu)+" mg/min";
-    series($("#task svg"),glucose,i,us?70:4,us?150:8);
+    $("#bloodSugar").textContent=us?Math.round(glucose[i]*18.016)+" mg/dL":glucose[i].toFixed(1)+" mmol/L";
+    $("#brainUse").textContent=guess?Math.round(78*MET[meal?"meal":"rest"].glu)+" mg/min":"make your guess";
+    // Everything is a share of its noon level, so blood and brain fit one scale.
+    const y=series(svg,share,i,.5,1.5,guesses[guess]||share);
+    svg.querySelector("path[stroke='var(--accent)']").setAttribute("stroke","#b8483e");
+    if(guess) el("path",{d:"M67 "+y(1)+"H464",stroke:"#16776b","stroke-width":5},svg);
+    const label=(text,at,fill)=>{el("text",{x:462,y:at,"text-anchor":"end","font-size":17,fill},svg).textContent=text};
+    label("Blood",y(1.34),"#a63c32");
+    if(guess) label(guess==="steady"?"Brain, as you guessed":"Brain",y(1)+20,"#16776b");
+    if(guess==="drops") label("Your guess",y(.62),"currentColor");
     viewer.network(meal?["stem","hypothalamus"]:["hypothalamus","pfc"]);
-    result.textContent=meal?"The brainstem and hypothalamus receive signals about a meal. Blood glucose rises, while the brain model keeps its glucose use steady.":"Blood concentration and the rate at which the brain uses glucose are different quantities. Compare noon with 13:00.";
   }
   $("#mealTime").oninput=update;
-  $("#boost").onclick=()=>{result.textContent="Compare the units. A blood concentration tells you neither how fast the brain uses fuel nor how well someone performs."};
-  $("#unknown").onclick=()=>{result.textContent="Correct. Glucose transport helps maintain the brain’s supply across ordinary meal changes. This model does not predict cognitive performance."};
+  for(const b of task.querySelectorAll("#fuel button")) b.onclick=()=>{
+    guess=b.id;
+    for(const x of task.querySelectorAll("#fuel button")) x.setAttribute("aria-pressed",x===b);
+    $("#sharper").hidden=false;
+    $("#mealTime").value=2;
+    update();
+    result.textContent=(guess==="steady"?"Yes. ":"It stays level. ")+"Blood glucose rises by "+Math.round(share[2]*100-100)+"% at 13:00, and the brain keeps using the same amount. It takes what it needs, and an ordinary meal does not change that.";
+  };
+  for(const b of task.querySelectorAll("#sharper button")) b.onclick=()=>{
+    $("#sharpAsk").innerHTML="<b>"+(b.id==="unknown"?"Right.":"Not from this chart.")+"</b> It shows how much fuel is available and used. It does not measure how well anyone thinks.";
+  };
+  result.textContent="The red line shows blood glucose. Choose where you think the brain’s line goes.";
   update();
 }

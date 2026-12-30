@@ -67,8 +67,8 @@ html:has(.pinned){scroll-padding:80px 0 250px}
 #draws{display:grid;grid-template-columns:repeat(20,1fr);max-width:22rem}
 #draws span{aspect-ratio:1;border:1px solid var(--line-strong);border-radius:50%}
 #draws .won{background:var(--accent);border-color:var(--accent)}
-#regions label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
-#regions meter{width:100%;height:1.55rem}
+#regions label,#compare label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
+#regions meter,#compare meter{width:100%;height:1.55rem}
 #regions{margin-bottom:.75rem}
 nav{align-items:center;gap:.7rem}
 #experimentMenu{font-weight:600;max-width:100%;padding:.55rem}
@@ -118,3 +118,9 @@ nav{align-items:center;gap:.7rem}
 meter::-webkit-meter-optimum-value{background:#16776b}
 meter::-moz-meter-bar{background:#16776b}
 .pinned #route button{padding:.1rem 0}
+.dare{margin:.9rem 0;padding:.85rem 1rem;background:var(--bg);border-left:4px solid var(--accent);border-radius:10px}
+.dare p{margin:0 0 .6rem}
+.dare p:has(+[hidden]){margin:0}
+#compare{margin:.75rem 0}
+#compare label{grid-template-columns:13rem 1fr}
+@media(max-width:600px){#compare label{grid-template-columns:1fr}}

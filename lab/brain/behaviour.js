@@ -35,7 +35,8 @@ function habits(){
     }
     const last=log.at(-1), repeated=log.length>1 && last===log.at(-2);
     $("#suggestion").textContent=log.length?"Last "+Math.min(log.length,12)+" choices for this cue · P for phone, I for idea.":"Try the same response twice, then change it.";
-    viewer.show(repeated?["visual","dorsal","motor"]:["pfc","dorsal","motor"]);
+    viewer.seeing(coffee?"☕":"🍽");
+    viewer.show(repeated?["eyes","visual","dorsal","motor"]:["pfc","dorsal","motor"]);
     result.textContent=repeated?
       "You repeated a choice in the same setting. The diagram highlights how a cue can come to guide an action through circuits involving the basal ganglia. Two repetitions only switch the illustration.":
       "The prefrontal cortex helps keep a goal in mind. The striatum, part of the basal ganglia, helps select actions. Which reminder would make writing easier?";
@@ -62,7 +63,8 @@ function ageing(){
     <small>These examples illustrate task demands. No score, estimate of age or clinical judgement is made.</small>`;
   alternatives("#abilities",id=>{
     const scan=id==="speed";
-    viewer.show(scan?["visual","parietal","pfc"]:["temporal","pfc"]);
+    viewer.seeing(scan?"M7K":"");
+    viewer.show(scan?["eyes","visual","parietal","pfc"]:["temporal","pfc"]);
     $("#example").innerHTML=scan?
       '<p>Are the two codes identical?</p><div class="codes">M7K4R &nbsp; M7X4R</div>':
       '<p>Which word is closest in meaning to <em>brief</em>?</p>';

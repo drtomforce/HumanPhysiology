@@ -180,7 +180,7 @@ function social(){
     button.textContent=feeling;
     button.onclick=()=>{
       picks.push(feeling);
-      if(picks.length<3){viewer.network(["visual","temporal","amygdala"]);next();return}
+      if(picks.length<3){viewer.network(["eyes","visual","temporal","amygdala"]);next();return}
       $("#goes").innerHTML=goes(3,[true,true,true]);
       $("#feelings").hidden=true;
       $("#faces").innerHTML=friends.map((f,i)=>"<figure>"+face(f)+"<figcaption>"+picks[i]+"</figcaption></figure>").join("");
@@ -191,7 +191,8 @@ function social(){
     $("#feelings").append(button);
   }
   next();
-  viewer.network(["visual","temporal"]);
+  viewer.seeing("🙂");
+  viewer.network(["eyes","visual","temporal"]);
   result.textContent="Visual and temporal areas help you recognise a face. Go with your first impression.";
 }
 

@@ -33,6 +33,7 @@ function attention(){
     <div class="fig-tools"><button class="primary" id="trap" hidden>Round 2 · The colour trap</button><button id="skip">Skip to the colour trap</button></div>
     <small>For fun only. Your screen and mouse add to every time, so compare yourself with yourself. The space bar works too.</small>`;
   const pad=$("#pad"), times=[];
+  viewer.seeing("●","#1d8a52");
   let state="idle", onset=null, ready=0, timer;
   function set(next,text){pad.dataset.state=state=next;pad.textContent=text}
   function marks(){
@@ -71,7 +72,7 @@ function attention(){
     }
     times.push(ms);
     marks();
-    viewer.show(["visual","motor"]);
+    viewer.show(["eyes","visual","motor","hand"]);
     result.textContent="In that time the signal ran from your eyes to the visual cortex, on to the motor cortex and down to your hand. The line on the brain traces that route.";
     if(times.length<GOES){
       set("idle",ms+" ms");
@@ -94,7 +95,7 @@ function attention(){
   $("#trap").onclick=()=>colourTrap();
   $("#skip").onclick=()=>colourTrap();
   marks();
-  viewer.show(["visual","motor"]);
+  viewer.show(["eyes","visual","motor","hand"]);
   result.textContent="How long does it take to see a colour and move a finger? Make a guess before you start.";
 }
 
@@ -217,7 +218,8 @@ function colourTrap(arrows=false){
     viewer.network(["visual","acc","pfc"]);
     setTimeout(display,600);
   };
-  viewer.show(["visual","acc","pfc"]);
+  viewer.seeing(arrows?"→":"RED","#2f62c9");
+  viewer.show(["eyes","visual","acc","pfc"]);
   result.textContent="Predict which will take longer, matching or conflicting trials. The diagram highlights areas involved in seeing, detecting conflict and following a rule.";
 }
 
@@ -243,7 +245,8 @@ function stress(){
       result.textContent="Stress can make it harder to hold a plan in mind. The amygdala can help start a hormonal response through the hypothalamus. Follow the first steps in the brain, then predict the feedback.";
     }else{
       const card=id==="support";
-      viewer.show(card?["visual","pfc"]:["pfc","parietal"]);
+      viewer.seeing(card?"☰":"");
+      viewer.show(card?["eyes","visual","pfc"]:["pfc","parietal"]);
       $("#thought").textContent=card?"On the card · Problem → Evidence → Next step":"“First the problem, then the evidence, then my proposal.”";
       result.textContent=card?
         "You can look up the next heading while you speak. The card changes what you have to remember. You may still feel stressed.":

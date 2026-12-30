@@ -37,6 +37,15 @@ rate, conduction time, signal strength or monosynaptic connectivity.
 The brain check includes lab/tests/cognition.mjs for the four experiments
 at desktop and phone widths, with reduced motion and a dark phone theme.
 
+### What the reader sees
+
+An experiment calls `viewer.seeing(icon, color, field)` to put a sign in front
+of the eyes. The eyes, optic nerves, chiasm, tracts, relay in the thalamus and
+optic radiations then stay in the figure, and a route that begins with "eyes"
+follows them. Field 1 is the left visual field and -1 the right. The rest of a
+route links areas for teaching and is not a fibre tract. Areas of cortex are
+patches on its surface. Each lights up as the signal arrives.
+
 ### Attention, stress and plasticity
 
 - **#attention** is a game in two rounds. First, tap a pad when it turns

@@ -27,9 +27,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #meter:after{content:"";position:absolute;left:50%;border-left:2px solid var(--ink);height:100%}
 #bar{position:absolute;height:100%;background:#16776b}
 @media(max-width:640px){
- nav a{font-size:.85rem;padding:.4rem .55rem}
- canvas{max-height:none}
- #route{gap:.35rem}
+nav a{font-size:.85rem;padding:.4rem .55rem}
+canvas{max-height:none}
+#route{gap:.35rem}
 }
 .tiles button:disabled{opacity:1}
 button.primary:hover:not([aria-pressed=true]){background:#104941}
@@ -77,12 +77,12 @@ nav{align-items:center;gap:.7rem}
 #stepNav{font-size:.82rem;font-variant-numeric:tabular-nums}
 #stepNav button{font-size:1rem}
 @media(max-width:1050px){
-  #related{order:3;flex-basis:100%}
-  #stepNav{margin-left:auto}
+#related{order:3;flex-basis:100%}
+#stepNav{margin-left:auto}
 }
 @media(max-width:600px){
-  #related{display:none}
-  #experimentMenu{flex:1;min-width:0;max-width:65%}
+#related{display:none}
+#experimentMenu{flex:1;min-width:0;max-width:65%}
 }
 #task small{display:block}
 #task .scale{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .75rem;margin:.9rem 0}

@@ -50,11 +50,11 @@ export async function checkCognition(browser,base,dir){
     if(width===390) await click("#see");
     await click("#guessRight");
     assert.match(await text("#result"),/^Correct/);
-    assert.match(await text("#route"),/^1Right.*2Corpus.*3Left/);
+    assert.match(await text("#route"),/^1Eyes and optic nerves2Optic chiasm3Right.*4Corpus.*5Left/);
     await snapshot("field");
     await click("#east");
     await click("#guessLeft");
-    assert.match(await text("#route"),/^1Left.*2Corpus.*3Right/);
+    assert.match(await text("#route"),/^1Eyes and optic nerves2Optic chiasm3Left.*4Corpus.*5Right/);
     await visit("emotion");
     await click("#review");
     assert.match(await text("#route"),/Prefrontal/);

@@ -65,7 +65,7 @@ out.set("skin/skin.css", lab("skin/skin.css"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
-for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^[ \t]*\/\/.*\n|^\/\*.*\*\/\n/gm, ""));   /* readers need not download the comments */
+for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^[ \t]*\/\/.*\n|^\/\*.*\*\/\n/gm, "").replace(/^[ \t]+/gm, ""));   /* readers need not download the comments or the indentation */
 
 const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
 const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));

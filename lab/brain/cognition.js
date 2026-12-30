@@ -13,14 +13,15 @@ function hemispheres(){
     west=left;
     $("#west").setAttribute("aria-pressed",left);
     $("#east").setAttribute("aria-pressed",!left);
+    viewer.seeing("◆","#a8432c",left?1:-1);
     viewer.show(["bridge"]);
     result.textContent="The gold fibres connect the two hemispheres. Choose a hemisphere to reveal the route.";
   }
   function guess(right){
-    viewer.show(west?["right","bridge","left"]:["left","bridge","right"]);
+    viewer.show(["eyes","chiasm",...(west?["right","bridge","left"]:["left","bridge","right"])]);
     result.textContent=(right===west?"Correct. ":"Try following the numbers. ")+
       "The "+(west?"left":"right")+" field reaches the "+(west?"right":"left")+
-      " visual cortex first. Fibres in the back of the corpus callosum let visual areas share information. This division of the visual field tells us nothing about a person’s creativity or reasoning style.";
+      " visual cortex first. Both eyes see the cue. In the optic chiasm, fibres from the inner half of each retina cross, so the two signals travel on together. Fibres in the back of the corpus callosum let visual areas share information. This division of the visual field tells us nothing about a person’s creativity or reasoning style.";
   }
   $("#west").onclick=()=>cue(true);
   $("#east").onclick=()=>cue(false);
@@ -122,7 +123,8 @@ function memory(){
     choices=[];
     $("#hide").hidden=false;
     paint(true);
-    viewer.show(["visual","hip"]);
+    viewer.seeing("▦");
+    viewer.show(["eyes","visual","hip"]);
     result.textContent="Study the layout. Visual cortex processes the pattern. The hippocampus helps form memories of places and events.";
   }
   function choose(i){
@@ -157,20 +159,20 @@ const experiments=new Map([
   ["motivation",[motivation,"Motivation and delay","Would you wait for more?",[-26,25],"#decisions","Explore decisions"]],
   ["rumination",[rumination,"The default mode network","Round in circles, or getting somewhere?",[-10,28],"#emotion","Explore appraisal"]],
   ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the reaction game"]],
-  ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[-20,18],"#emotion","Compare interpretations"]],
+  ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[16,16],"#emotion","Compare interpretations"]],
   ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
   ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
-  ["habits",[habits,"Cues and routines","What do you reach for next?",[-22,26],"#reward","Compare reward learning"]],
-  ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[-12,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
+  ["habits",[habits,"Cues and routines","What do you reach for next?",[16,20],"#reward","Compare reward learning"]],
+  ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[16,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
   ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
-  ["attention",[attention,"Attention and conflict","How fast can you react?",[-15,28],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
+  ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
   ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"closeup.html","See the whole neuron"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../eyes/index.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
   ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"closeup.html","Explore neural signals"]],
-  ["memory",[memory,"From seeing to remembering","Can you recall the order?",[-16,22],"../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
+  ["memory",[memory,"From seeing to remembering","Can you recall the order?",[16,18],"../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
 ]);
 function loadExperiment(){
   const hash=location.hash.slice(1);

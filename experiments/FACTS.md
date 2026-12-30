@@ -142,6 +142,9 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | The cheekbone forms part of the orbital rim | [OpenStax A&P 2e, 7.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull) | forms much of the lateral wall of the orbit and the lateral-inferior margins of the anterior orbital opening |
 | Collagen falls about 2% a year for up to 15 years after menopause | [Lephart 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9397534/), already in the ledger | there is a decrease in collagen content at a rate of 2% per postmenopausal year for up to 15 years |
 | Each visual cortex receives the opposite half of the visual field | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | each optic tract has within it axons representing the contralateral half of the visual field |
+| Fibres from the inner half of each retina cross in the optic chiasm | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | the nasal half of the retina (i.e., the nasal hemiretina) decussate in the optic chiasm to the opposite optic tract |
+| The optic route runs by the tract, thalamus and optic radiation to the visual cortex | same chapter | the left hemifield of both eyes are represented in the right optic tract, right lateral geniculate nucleus, right optic radiations and right striate cortex |
+| Motor cortex sends fibres down towards the spinal cord | [Neuroscience Online, 3.3](https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html) | projection neurons of the primary motor cortex make up ~30% of the fibers in the corticospinal tract |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
 ## Not confirmed in a source

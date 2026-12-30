@@ -1,19 +1,6 @@
-# Skin • surface and barrier
+# Skin experiments
 
-Open index.html from disk. Compare healthy, eczema and eczema with emollient
-at noon, then during the run at 18:00. The anatomy figure and the model use
-the same skinNow() snapshot from organs/skin.html's dayState(hour). P.barrier
-sets TEWL (g/m²/h) and the number and speed of water markers. P.stype (I–VI)
-changes the pigment caps in the basal layer. Skin blood flow (sbf, L/min)
-tints the dermis and changes flow. Sweat (sw, L/h) fills the duct and bead.
-The day slider samples the day, not the separate heat experiment.
-
-Call step(dt, real) in seconds and draw() while visible. On input, update
-the snapshot and draw even when paused. focusPart uses page IDs corneum,
-basale, reticular, collagen, follicle, sebaceous, eccrine, capillary,
-hypodermis. The reference keeps additional detail in its two insets.
-Lengths, relief, colours and marker sizes are illustrative. No individual
-complexion, wrinkle depth or response to a product is predicted.
+Open index.html from disk. Its own figure compares age and sun exposure, and its menu opens the other experiments. The block of skin with the barrier and the day's heat is on the skin page itself, in 2D and 3D.
 
 ## Age and UV comparison
 
@@ -24,7 +11,7 @@ Lighting changes shading only. Hydration changes only the fine relief of the
 outer layer. Compare the front section and the surface from above in each case.
 The angles are degrees above the skin plane, and the presets have no numeric
 age, hydration, exposure or treatment calibration. The colour palette is
-illustrative. This model is independent of the daily inputs below it.
+illustrative.
 
 ### Evidence for review
 
@@ -36,7 +23,7 @@ illustrative. This model is independent of the daily inputs below it.
   in that study does not calibrate the illustration of cumulative damage.
 - For surface dryness see the lipid entry in text/skin.txt. The creases,
   apparent roughness and lighting response are teaching examples. The
-  hydration setting is independent of the water loss rate in the daily model.
+  hydration setting is independent of the water loss rate on the skin page.
 
 ## Eye and cheek
 

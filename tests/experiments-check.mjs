@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 const base = `http://127.0.0.1:${server.address().port}/`, DIR = process.env.SHOTS;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 /* count: experiments in the menu. kb: the most that one page of them may load, with the renderer and the styles */
-const ORGANS = { skin: { count: 12, kb: 65, figure: "#skinFig", first: "care", links: { heat: "redness", sun: "care" } }, brain: { count: 19, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" } } };
+const ORGANS = { skin: { count: 12, kb: 65, figure: "#skin3d", first: "care", links: { heat: "redness", sun: "care" } }, brain: { count: 19, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" } } };
 const only = process.argv[2]; if (only && !ORGANS[only]){ console.error(`Unknown page ${only}`); process.exit(1); }
 const b = await chromium.launch();
 const soon = (on, f, a) => on.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);

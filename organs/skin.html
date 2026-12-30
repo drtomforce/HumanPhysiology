@@ -1351,6 +1351,9 @@ html.rm *{ transition:none !important; animation:none !important; }
   --clot:#c05040; --neut:#a98ae0; --macro:#5cc4b4; --gran-t:#c06a6a; --burn1:#a06060; --burn2:#d05a44; --burn3:#4a3a30;
   --ok:#3fc896; --warn:#ec6a5c; --warn-pale:#8a5040;
 }
+.part-keys{ position:relative; height:0; }
+.part-keys button{ position:absolute; bottom:10px; left:50%; transform:translateX(-50%); max-width:90%; opacity:0; pointer-events:none; font-family:inherit; font-size:.85rem; font-weight:600; padding:5px 12px; border:2px solid var(--sel); border-radius:99px; background:var(--ink); color:var(--surface); }
+.part-keys button:focus{ opacity:1; }
 #skinFig{ max-height:580px; margin:0 auto; }
 #heatFig, #sunFig{ max-height:420px; margin:0 auto; }
 #tpdFig, #gateFig, #woundFig, #burnFig{ max-height:320px; margin:0 auto; }
@@ -1448,7 +1451,7 @@ canvas.trace{ display:block; width:100%; }
       <div class="panel fig">
         <div class="fig-tools" id="anatTools"></div>
         <svg id="skinFig" data-export-name="A block of skin" viewBox="0 0 600 470" role="img" aria-label="A block of skin cut through: the epidermis with its stratum corneum, a melanocyte and a Langerhans cell; the papillary dermis with capillary loops, a Meissner corpuscle and a Merkel ending; the reticular dermis with a hair follicle, its sebaceous gland and arrector pili, an eccrine sweat gland and its duct, an apocrine gland, a Ruffini ending, free nerve endings and a sympathetic fibre; the hypodermis with fat, a Pacinian corpuscle, the deep vascular plexus and an arteriovenous anastomosis. Close-ups show the layers of the epidermis, and a sweat gland beside an arteriole whose lumen widens with skin blood flow. Blood, sweat and goosebumps follow the body's day"></svg>
-        <div class="legend"><span><i class="sq" style="--c:var(--epi)"></i>Epidermis</span><span><i class="sq" style="--c:var(--derm)"></i>Dermis</span><span><i class="sq" style="--c:var(--fat)"></i>Fat</span><span><i class="dot" style="--c:var(--rbc)"></i>Blood</span><span><i class="dot" style="--c:var(--sweat)"></i>Sweat</span><span><i style="--c:var(--nerve)"></i>Sensory nerves</span><span><i class="dash" style="--c:var(--symp)"></i>Sympathetic nerve</span></div>
+        <div class="legend"><span><i class="sq" style="--c:var(--epi)"></i>Epidermis</span><span><i class="sq" style="--c:var(--derm)"></i>Dermis</span><span><i class="sq" style="--c:var(--fat)"></i>Fat</span><span><i class="dot" style="--c:var(--rbc)"></i>Blood</span><span><i class="dot" style="--c:var(--sweat)"></i>Sweat</span><span data-flat><i style="--c:var(--nerve)"></i>Sensory nerves</span><span data-flat><i class="dash" style="--c:var(--symp)"></i>Sympathetic nerve</span></div>
         <div class="fig-tools exp-open" id="expOpen"></div>
       </div>
       <aside class="side">
@@ -6993,6 +6996,974 @@ function animateSkin(dt){
 }
 
 
+/* ===== 3D FIGURE JS · BEGIN (the same in eyes, ears, gut, muscles, pancreas, skin, spleen and throat; tests/organ3d-views-check.mjs compares the copies) ===== */
+// Canvas software renderer. Each scene owns its meshes, projection and pick list.
+const R3D = (() => {
+const D2R = Math.PI / 180;
+function makeCanvas(node){
+  const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
+  const fit = () => {
+    const w = node.parentElement.clientWidth;
+    const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9)));
+    const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
+    node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
+    c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  new ResizeObserver(fit).observe(node); fit();
+  node.__fit = fit; /* the Export menu refits at its own resolution */
+  return c;
+}
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+function catmull(p0, p1, p2, p3, t){
+  const t2 = t * t, t3 = t2 * t;
+  return p1.map((_, i) => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+}
+function spline(pts, per){
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) out.push(catmull(p0, p1, p2, p3, k / per));
+  }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+const rgbMemo = new Map();
+function rgb(cssColor){
+  let v = rgbMemo.get(cssColor);
+  if (!v){
+    const h0 = String(cssColor).trim().replace("#", ""), h = h0.length === 3 ? h0.split("").map(c => c + c).join("") : h0;
+    v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    if (v.some(Number.isNaN)) v = [136, 136, 136];
+    rgbMemo.set(cssColor, v);
+  }
+  return v;
+}
+const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
+  function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
+  function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
+
+// localToWorld rotates local axes. Bounds are measured in world space.
+function scene(cam, localToWorld, DC = 7) {
+  let faceItems = [];
+  const LIGHT = v3.norm([-.45, .6, .75]);
+  /* ---------- meshes ---------- */
+  const meshes = [];
+  function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
+  function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
+    const faces = [], dirs = [], f = w => Math.sign(w) * Math.pow(Math.abs(w), 2 / e);
+    for (let i = 0; i <= nla; i++) for (let j = 0; j < nlo; j++){ const ph = Math.PI * i / nla, la = 2 * Math.PI * j / nlo; dirs.push([f(Math.sin(ph)) * f(Math.cos(la)) * rad[0], f(Math.cos(ph)) * rad[1], f(Math.sin(ph)) * f(Math.sin(la)) * rad[2]]); }
+    for (let i = 0; i < nla; i++) for (let j = 0; j < nlo; j++) faces.push([i * nlo + j, i * nlo + (j + 1) % nlo, (i + 1) * nlo + (j + 1) % nlo, (i + 1) * nlo + j]);
+    return mesh("sphere", part, dirs.length, faces, { c, dirs });
+  }
+  /* vessels and auricles: tubes in world coordinates. rf(t) shapes the radius along the tube (t from 0 to 1);
+     tone "atrium" draws a tube as atrial muscle; caps: false leaves the ends open (a tapered tip closes itself) */
+  function tube(part, start, offs, r, col, per = 5, nr = 14, o = {}){
+    const pts = spline(offs.map(q => v3.add(start, q)), per), rings = [], faces = [], rf = o.rf || (() => 1);
+    let ref = [0, 0, 1];
+    pts.forEach((p, i) => {
+      const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
+      if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
+      const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+      for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
+    });
+    for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
+    const last = pts.length - 1, caps = o.caps !== false;
+    if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
+    return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
+  }
+  /* ---------- camera ---------- */
+  let MX = null;
+  function begin(w, h, CEN){
+    F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
+    const cy = Math.cos(cam.yaw * D2R), sy = Math.sin(cam.yaw * D2R), cp = Math.cos(cam.pitch * D2R), spp = Math.sin(cam.pitch * D2R);
+    const W = p => { const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy; return [x1, p[1] * cp - z1 * spp, p[1] * spp + z1 * cp]; };
+    const Hm = [W(localToWorld([1, 0, 0])), W(localToWorld([0, 1, 0])), W(localToWorld([0, 0, 1]))], Wm = [W([1, 0, 0]), W([0, 1, 0]), W([0, 0, 1])], c = W(CEN.c);
+    MX = { Hm, Wm, c };
+    return F;
+  }
+  let F = 1, CX = 0, CY = 0;
+  function xform(src, dst, scr, n, local){
+    const M = local ? MX.Hm : MX.Wm, c = MX.c;
+    for (let k = 0; k < n; k++){
+      const x = src[k * 3], y = src[k * 3 + 1], z = src[k * 3 + 2];
+      const X = x * M[0][0] + y * M[1][0] + z * M[2][0] - c[0], Y = x * M[0][1] + y * M[1][1] + z * M[2][1] - c[1], Z = x * M[0][2] + y * M[1][2] + z * M[2][2] - c[2];
+      dst[k * 3] = X; dst[k * 3 + 1] = Y; dst[k * 3 + 2] = Z;
+      const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * q;
+    }
+  }
+  const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
+  /* the camera direction that looks straight at a local-frame normal */
+  function faceDir(nh){
+    const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
+    return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
+  }
+
+  // The model supplies the material. All visible faces share the lighting pass.
+  function faces(material, col, selPart, hover, ctx) {
+    const items = faceItems;
+    items.length = 0;
+    /* faces */
+    for (const m of meshes){
+      const P = m.cp;
+      // Share unit normals across the curved surface, keeping cut rims sharp.
+      const normals = m.normals;
+      normals.fill(0);
+      const end = m.faces.length - (m.caps ? 2 : 0);
+      for (let i=0; i<m.faces.length; i++) {
+        const f=m.faces[i], item=m.drawItems[i];
+        let nx=0, ny=0, nz=0, cx=0, cy=0, cz=0;
+        for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;
+          nx += (P[p+1]-P[q+1])*(P[p+2]+P[q+2]);
+          ny += (P[p+2]-P[q+2])*(P[p]+P[q]);
+          nz += (P[p]-P[q])*(P[p+1]+P[q+1]);
+          cx+=P[p]; cy+=P[p+1]; cz+=P[p+2];
+        }
+        const scale=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        nx*=scale; ny*=scale; nz*=scale;
+        item.z=cz/f.length;
+        item.visible=nx*(-cx)+ny*(-cy)+nz*(DC*f.length-cz)>0;
+        if(i<end) for(const v of f) {
+          normals[3*v]+=nx; normals[3*v+1]+=ny; normals[3*v+2]+=nz;
+        }
+      }
+      // Light each shared vertex once. A broad key and a soft edge light
+      // keep curved surfaces readable even on the reduced mesh.
+      const light = m.light;
+      for (let v=0; v<m.n; v++) {
+        const x=normals[3*v], y=normals[3*v+1], z=normals[3*v+2];
+        const inv=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(x*LIGHT[0]+y*LIGHT[1]+z*LIGHT[2])*inv;
+        const front=Math.max(0,z*inv), rim=1-front;
+        const half=Math.max(0,.54*lam+.46*front);
+        light[v]=.63+.44*lam+.13*front+.19*rim*rim+.17*Math.pow(half,18);
+      }
+      const boost = m.part === selPart || hover === m.part ? 1.12 : 1;
+      for (let i=0; i<m.faces.length; i++) {
+        const item=m.drawItems[i];
+        if (!item.visible) continue;
+        items.push(item);
+        const base=material(m,i,col);
+        if(i>=end) { item.rim=base; continue; }
+        const f=item.f, S=m.sp;
+        const gain=boost*(m.ao ? m.ao[i] : 1);
+        const a=light[f[0]], b=light[f[1]], c=light[f[2]], d=light[f[3]];
+        const mid=(a+b+c+d)*.25;
+        // Fit a linear light field in screen coordinates to the four
+        // corners. Near-flat and edge-on faces need only one colour.
+        const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5;
+        const span=Math.abs(du)+Math.abs(dv);
+        if (span < (m.kind==="tube" ? .105 : .075)) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+        const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+        const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+        const gx=du*vy-dv*uy, gy=dv*ux-du*vx;
+        const scale=.5*span*(ux*vy-uy*vx)/(gx*gx+gy*gy || 1);
+        const dx=gx*scale, dy=gy*scale;
+        if (dx*dx+dy*dy<1) {
+          item.col=rgbs(base,mid*gain);
+          continue;
+        }
+        const x=(S[p]+S[q]+S[r]+S[t])*.25, y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+        const g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
+        g.addColorStop(0,rgbs(base,(mid-span*.5)*gain));
+        g.addColorStop(1,rgbs(base,(mid+span*.5)*gain));
+        item.col=g;
+      }
+    }
+    return items;
+  }
+
+  // Draw the wall and lumen in the projected cut plane. Scaling the ring
+  // about its centre preserves foreshortening, including edge-on views.
+  function opening(ctx, S, f, base) {
+    let x=0, y=0, extent=0;
+    for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
+    x/=f.length; y/=f.length;
+    for (const k of f) extent=Math.max(extent,Math.abs(S[2*k]-x),Math.abs(S[2*k+1]-y));
+    function disc(scale, top, bottom) {
+      const paint=ctx.createLinearGradient(x,y-extent,x,y+extent);
+      paint.addColorStop(0,rgbs(base,top));
+      paint.addColorStop(1,rgbs(base,bottom));
+      ctx.beginPath();
+      for (const k of f) ctx.lineTo(x+(S[2*k]-x)*scale,y+(S[2*k+1]-y)*scale);
+      ctx.closePath();
+      ctx.fillStyle=paint;
+      ctx.fill();
+    }
+    disc(1,1.34,.83);
+    disc(.78,.21,.56);
+  }
+
+  // Custom strokes and opaque polygons share the same depth order.
+  function paint(ctx, items, drawChunk, col, selPart) {
+    items.sort((a, b) => a.z - b.z);
+    faceItems = items;
+    ctx.lineJoin = "round";
+    for (const it of items){
+      if (it.t === 0){
+        const S = it.m.sp, f = it.f;
+        if (it.rim) { opening(ctx,S,f,it.rim); continue; }
+        ctx.beginPath(); ctx.moveTo(S[f[0] * 2], S[f[0] * 2 + 1]);
+        for (let a = 1; a < f.length; a++) ctx.lineTo(S[f[a] * 2], S[f[a] * 2 + 1]);
+        ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; ctx.lineWidth = .9; ctx.stroke();
+      } else drawChunk(ctx, it, col, selPart);
+    }
+  }
+  /* the mesh drawn on top at a screen point */
+  function topFace(x, y, item){
+    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;
+      const S = it.m.sp, f = it.f; let inside = false;
+      // Reject most quads before testing individual edges for label occlusion.
+      if (f.length===4) {
+        const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
+        if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
+      }
+      for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
+      if (inside) return item ? it : it.m;
+    }
+    return null;
+  }
+  return { meshes, mesh, sphere, tube, begin, xform, rotN, faceDir, faces, paint, topFace };
+}
+/* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
+   under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.
+   It measures from the page position, since the units of movementX differ between browsers. */
+function turnable(node, { turn, start = () => {}, tap = () => {}, hover = () => {}, speed = .45 }){
+  let at = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", e => {
+    if (at || !e.isPrimary || e.button > 0) return;
+    at = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    try { node.setPointerCapture(e.pointerId); } catch(_){}
+    start(e);
+  });
+  node.addEventListener("pointermove", e => {
+    if (!at){ hover(e); return; }
+    if (e.pointerId !== at.id) return;
+    const dx = e.clientX - at.x, dy = e.clientY - at.y;
+    if (!at.moved && Math.hypot(dx, dy) < 5) return;
+    at.moved = true; at.x = e.clientX; at.y = e.clientY;
+    turn(dx * speed, dy * speed);
+  });
+  node.addEventListener("pointerup", e => { if (!at || e.pointerId !== at.id) return; const tapped = !at.moved; at = null; if (tapped) tap(e); });
+  for (const type of ["pointercancel", "lostpointercapture"]) node.addEventListener(type, e => { if (at && e.pointerId === at.id) at = null; });
+}
+return { scene, makeCanvas, turnable, v3, catmull, rgb, cmix, rgbs, newell, centroid };
+})();
+// Opaque anatomy is cached until the camera, the geometry, the resolution or the highlight changes. Moving
+// markers are drawn over it, with the same projection. While the model turns, every frame is new, so it is
+// drawn straight onto the canvas and cached when it stops.
+function anatomyCanvas(node,cam,center){
+  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=matchMedia("(max-width:700px)").matches;
+  const highlight=R3D.rgb("#ebad35");
+  let yaw,pitch,width,height,scale,selected="",stale=true,turning=false;
+  const id=(m,i)=>m.ids?m.ids[i]:m.part;
+  const material=(m,i)=>selected===id(m,i)?highlight:(m.palette?m.palette[i]:m.col);
+  function paint(detail,prepare,drawLine){
+    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;
+    turning=turned;
+    if(stale||width!==w||height!==h||layer.width!==node.width||layer.height!==node.height||turned){
+      const target=direct?ctx:surface;
+      stale=direct;
+      width=w; height=h;
+      yaw=cam.yaw; pitch=cam.pitch;
+      if(direct) ctx.clearRect(0,0,w,h);
+      else{
+        layer.width=node.width; layer.height=node.height;
+        surface.setTransform(ctx.getTransform());
+      }
+      scale=scene.begin(w,h,center);
+      for(const m of scene.meshes) scene.xform(m.hp,m.cp,m.sp,m.n,false);
+      const items=scene.faces(material,null,selected,null,target);
+      if(prepare) prepare(items);
+      scene.paint(target,items,drawLine,null,selected);
+      if(detail) detail(target,scale);
+      if(direct) return scale;
+    }
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    return scale;
+  }
+  function pick(x,y){
+    const it=scene.topFace(x,y,true);
+    return it?id(it.m,it.m.faces.indexOf(it.f)):"";
+  }
+  function tube(part,points,r,color,per=2,rf){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
+    m.rings.forEach(({c,s,e},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+    });
+    m.sign.fill(1);
+    return m;
+  }
+  function oval(part,c,r,color,lat=10,lon=18){
+    const m=scene.sphere(part,c,r,low?Math.ceil(lat*.65):lat,low?Math.ceil(lon*.65):lon);
+    m.col=R3D.rgb(color);
+    m.sign.fill(1);
+    m.dirs.forEach((v,i)=>{for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+v[j]});
+    return m;
+  }
+  function focusPart(id){selected=id;stale=true}
+  function invalidate(){stale=true}
+  const faces=()=>scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+  return {node,cam,ctx,scene,low,paint,pick,tube,oval,focusPart,invalidate,faces};
+}
+// Labels at the edges, joined to an exposed patch of each structure. They keep their places until the view changes.
+function modelLabels(model,names){
+  const {node,cam,draw,pick,focusPart}=model;
+  const ctx=node.getContext("2d"), style=getComputedStyle(node);
+  // Names come in order of importance: the last ones go first when an edge is full.
+  const labels=model.labels=Object.entries(names).map(([id,text],rank)=>({id,text,rank}));
+  const byId=new Map(labels.map(l=>[l.id,l])), sides=[[],[]];
+  let yaw,pitch,width,height,first,active="",stale=true;
+  model.invalidateLabels=()=>{stale=true};
+  const alias=model.alias||{};
+  model.focusPart=id=>{active=id;stale=true;focusPart(id)};
+  model.pick=(x,y)=>{
+    if(cam.labels) for(const l of labels)
+      if(l.shown && x>=l.left && x<=l.right && Math.abs(y-l.cy)<11) return l.id;
+    return pick(x,y);
+  };
+  function layout(w,h){
+    sides[0].length=sides[1].length=0;
+    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
+    for(const m of model.meshes){
+      if(m.hidden) continue;
+      const s=m.sp;
+      for(let i=0;i<m.faces.length;i++){
+        const it=m.drawItems[i];
+        if(!it.visible) continue;
+        const l=byId.get(m.ids?m.ids[i]:m.part);
+        if(!l) continue;
+        const a=it.f[0]*2,b=it.f[2]*2;
+        const x=(s[a]+s[b])/2,y=(s[a+1]+s[b+1])/2;
+        if(x<4||x>w-4||y<5||y>h-5) continue;
+        l.x+=x;l.y+=y;l.count++;
+      }
+    }
+    // A space or a clear structure has no mesh: the model gives its place instead, or null when it is hidden.
+    const places=model.places?.()||{};
+    for(const l of labels){
+      const free=l.id in places;
+      if(free ? !places[l.id] : !l.count) continue;
+      if(free) [l.x,l.y]=places[l.id];
+      else{ l.x/=l.count;l.y/=l.count; }
+      if(!free && pick(l.x,l.y)!==l.id){
+        // A projected centre can lie outside a curved or partly hidden mesh.
+        // Look along the same mesh for another exposed patch.
+        let found=false,left=60;
+        outer: for(const m of model.meshes){
+          if(m.hidden || (!m.ids && m.part!==l.id)) continue;
+          let tries=0;
+          for(let i=m.faces.length-1;i>=0 && tries<8 && left>0;i-=Math.max(1,Math.floor(m.faces.length/17))){
+            if(!m.drawItems[i].visible || (m.ids && m.ids[i]!==l.id)) continue;
+            const a=m.faces[i][0]*2,b=m.faces[i][2]*2;
+            const x=(m.sp[a]+m.sp[b])/2,y=(m.sp[a+1]+m.sp[b+1])/2;
+            if(x<4||x>w-4||y<5||y>h-5) continue;
+            tries++; left--;
+            if(pick(x,y)===l.id){l.x=x;l.y=y;found=true;break outer}
+          }
+        }
+        if(!found) continue;
+      }
+      l.span=ctx.measureText(l.text).width+10;
+      sides[Number(l.x>w/2)].push(l);
+    }
+    const most=Math.min(w<420?5:12,Math.floor((h-20)/25));
+    for(let side=0;side<2;side++){
+      const list=sides[side];
+      while(list.length>most){
+        let last=-1;
+        list.forEach((l,i)=>{if((alias[l.id]||l.id)!==active && (last<0 || l.rank>list[last].rank)) last=i});
+        list.splice(last,1);
+      }
+      list.sort((a,b)=>a.y-b.y);
+      let prev=-10;
+      for(let i=0;i<list.length;i++){
+        const l=list[i], span=l.span;
+        l.left=side?w-span:0;
+        l.right=l.left+span;
+        l.cy=Math.min(h-12-(list.length-i-1)*25,Math.max(prev+25,l.y));
+        if(l.x>l.left-15 && l.x<l.right+15)
+          l.cy=l.y<h/2?Math.max(prev+25,l.cy-52):Math.min(h-12-(list.length-i-1)*25,l.cy+52);
+        prev=l.cy;
+        l.shown=true;
+      }
+    }
+  }
+  model.draw=()=>{
+    draw();
+    if(!cam.labels) return;
+    const w=node.clientWidth,h=node.clientHeight;
+    ctx.save();
+    ctx.font=(w<420?"10.5":"12")+"px system-ui";
+    ctx.textBaseline="middle";
+    ctx.textAlign="left";
+    if(stale||width!==node.width||height!==node.height||yaw!==cam.yaw||pitch!==cam.pitch||first!==model.meshes[0]){
+      width=node.width;height=node.height;yaw=cam.yaw;pitch=cam.pitch;first=model.meshes[0];stale=false;
+      layout(w,h-(model.foot||0));   // foot: room the model keeps for its own key
+    }
+    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");
+    /* no box behind a name: its line stops at the text, and a thin outline keeps it readable over the model */
+    ctx.lineJoin="round";
+    for(const l of labels){
+      if(!l.shown) continue;
+      ctx.strokeStyle=l.id===active?ink:muted;
+      ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(l.x,l.y);
+      const under=l.x>l.left && l.x<l.right;
+      ctx.lineTo(under?l.x:l.x<l.left?l.left:l.right,under?l.cy+Math.sign(l.y-l.cy)*9:l.cy);
+      ctx.stroke();
+      ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath();ctx.arc(l.x,l.y,2.4,0,Math.PI*2);ctx.fill();
+    }
+    for(const l of labels){
+      if(!l.shown) continue;
+      const on=(alias[l.id]||l.id)===active;
+      if(on){ ctx.fillStyle=ink; ctx.fillRect(l.left,l.cy-10,l.right-l.left,20); }
+      else { ctx.strokeStyle=paper; ctx.lineWidth=3; ctx.strokeText(l.text,l.left+5,l.cy); }
+      ctx.fillStyle=on?paper:ink;
+      ctx.fillText(l.text,l.left+5,l.cy);
+    }
+    ctx.restore();
+  };
+}
+
+/* A figure drawn in 2D (the page's own svg or canvas) and in 3D, one at a time, from the same state.
+     flat, id, name      the 2D figure, the short id of the view, its name in the Export menu
+     height, model       of the canvas; model(node) → {node, cam, meshes, draw, pick, focusPart}
+     tools               the row that takes the 2D and 3D buttons
+     names               {part: label on the model, or a function that returns it}, in order of importance
+     alias               {label: part} for labels that name one place on a part (its place comes from model.places())
+     parts               every part the model can show (the keyboard list)
+     has(part)           is it drawn now; reach(part) → the section that has it, or undefined
+     animate(dt)         moves the state both projections draw
+     about, help         the 3D figure in words (its aria-label), and how to use it
+     modes               [{id, label, title}] the figure's sections and views, "" first; mode() and setMode(id).
+                         dim: "2d" or "3d" when only that figure has it; no label: the page has its own switch;
+                         cam, faces, about, flatAbout: its own opening view, directions and descriptions
+     only3d              nodes that belong to the 3D figure; only2d the other way round
+     tip(x, y)           text for the pointer, in place of the part's name
+     choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
+     faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below
+   setCut(id) on the result opens a section or view, in the projection that is on. */
+const FACES3D = [["from the front",0,0],["from the left",-90,0],["from the right",90,0],["from the back",180,0],["from above",0,85],["from below",0,-85]];
+function figure3D(o){
+  const {flat,id,name}=o, sec=flat.closest("[data-section]").id, node=document.createElement("canvas");
+  node.id=id+"3d";
+  node.height=o.height;
+  node.tabIndex=0;
+  node.setAttribute("role","img");
+  node.style.cssText="width:100%;touch-action:none;cursor:grab;color:var(--ink)";
+  flat.after(node);
+  const flatText=flat.getAttribute("aria-label");
+  const model=o.model(node), {cam}=model, alias=o.alias||{}, home={...cam};
+  const modes=o.modes||[{id:""}], modeNow=()=>o.mode?o.mode():"", modeOf=id=>modes.find(m=>m.id===id);
+  const fits=(m,on)=>!m.dim || (m.dim==="3d")===on, faces=()=>modeOf(modeNow()).faces||o.faces||FACES3D;
+  const chip=(host,key,text,on)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.id=node.id+key; b.textContent=text;
+    if(on!==undefined) b.setAttribute("aria-pressed",on);
+    host.append(b);
+    return b;
+  };
+  const group=label=>{
+    const row=document.createElement("div");
+    row.className="fig-tools";
+    row.setAttribute("role","group");
+    row.setAttribute("aria-label",label);
+    return row;
+  };
+  const tools=o.tools||group(name+" view");
+  if(!o.tools) flat.before(tools);
+  const two=chip(tools,"Flat","2D",false), three=chip(tools,"Depth","3D",true);
+  const cuts=modes.filter(m=>m.label).map(m=>{
+    const b=chip(tools,"Cut"+(m.id||"home"),m.label,m.id===modeNow());
+    if(m.title) b.title=m.title;
+    b.onclick=()=>setCut(m.id);
+    return {m,b};
+  });
+  const cameras=group(id[0].toUpperCase()+id.slice(1)+" camera");
+  flat.before(cameras);
+  ["Front","Left","Right","Back","Above","Below"].forEach((side,i)=>{
+    chip(cameras,side,side).onclick=()=>{
+      setSpin(false);
+      const [,yaw,pitch]=faces()[i];
+      Object.assign(cam,{yaw,pitch});
+      draw();
+    };
+  });
+  const spin=chip(cameras,"Spin","Spin",false);
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let depth=false, hovering=false;
+  function setSpin(on){
+    cam.spin=on;
+    hovering=false;
+    spin.setAttribute("aria-pressed",on);
+    if(on) O.untip(node);
+  }
+  spin.onclick=()=>setSpin(!cam.spin);
+  motion.addEventListener("change",()=>setSpin(false));
+  let kept={};   // the section only one projection has, for when the reader comes back to it
+  function setCut(cut){
+    const was=modeOf(modeNow()), next=modeOf(cut);
+    if(o.setMode) o.setMode(cut);
+    if(next.cam!==was.cam) Object.assign(cam,{yaw:home.yaw,pitch:home.pitch},next.cam);
+    describe();
+    refresh();
+  }
+  /* the section buttons and the words that go with the section */
+  function describe(){
+    const m=modeOf(modeNow()), open=cuts.filter(c=>fits(c.m,depth));
+    for(const {m:its,b} of cuts){
+      b.setAttribute("aria-pressed",its===m);
+      b.style.display=m.label && open.length>1 && fits(its,depth)?"":"none";
+    }
+    if(depth) node.setAttribute("aria-label",name+" in 3D. "+(m.about||o.about)+" "+help.textContent);
+    else flat.setAttribute("aria-label",m.flatAbout||flatText);
+  }
+  const help=document.createElement("p");
+  help.className="cap";
+  help.textContent="Drag or use the arrow keys to turn it. "+(o.parts.length?"Press Enter to inspect the centre, or Tab to step through the parts with the arrow keys. ":"")+(o.help||"");
+  node.after(help);
+  /* one Tab stop for the parts, as on a 2D figure; a part shows its name while it has the focus */
+  const keys=document.createElement("div");
+  keys.className="part-keys";
+  keys.setAttribute("role","group");
+  keys.setAttribute("aria-label",name+" parts");
+  node.after(keys);
+  for(const part of o.parts){
+    const b=document.createElement("button");
+    b.type="button";
+    b.dataset.part=part;
+    b.textContent=O.get("parts."+part+".name")||part;
+    keys.append(b);
+  }
+  if(o.parts.length) O.bindParts(keys);
+  const text=v=>typeof v==="function"?v():v;
+  model.alias=alias;
+  modelLabels(model,Object.fromEntries(Object.entries(o.names).map(([part,v])=>[part,text(v)])));
+  function draw(){
+    if(!depth) return;
+    cam.labels=!flat.classList.contains("hide-labels");
+    model.draw();
+  }
+  /* the parts on the model have changed: a disease, another section, a new level or theme */
+  function refresh(){
+    model.rebuild?.();
+    model.invalidateLabels();
+    for(const l of model.labels) l.text=text(o.names[l.id]);
+    for(const b of keys.children){
+      b.hidden=!o.has(b.dataset.part) && o.reach?.(b.dataset.part)===undefined;
+      b.textContent=O.get("parts."+b.dataset.part+".name")||b.dataset.part;
+    }
+    if(!depth) return;
+    o.animate(0);   // the moving parts have places before the first frame
+    draw();
+  }
+  O.subscribe((s,p)=>{
+    const part=s.sel[sec];
+    if(part===p.sel[sec]) return;
+    const inFlat=()=>flat.querySelector('[data-part="'+CSS.escape(part)+'"]');
+    if(part && !(depth?o.has(part):inFlat())){
+      const cut=o.reach?.(part);
+      if(cut!==undefined && fits(modeOf(cut),depth)) setCut(cut);
+      else if(depth && inFlat()) show(false);
+    }
+    model.focusPart(part||"");
+    if(depth && O.visible(node)) draw();
+  });
+  // The shared keyboard handler gives every 2D figure a Tab stop whenever one of
+  // them changes. Park the stop of a figure that is off screen.
+  let tabStop;
+  function syncTabStop(){
+    if(depth){
+      const stop=flat.querySelector('[data-part][tabindex="0"]');
+      if(stop){ tabStop=stop; stop.setAttribute("tabindex","-1"); }
+    }else if(tabStop && flat.contains(tabStop)){
+      tabStop.setAttribute("tabindex","0");
+      tabStop=null;
+    }
+  }
+  new MutationObserver(syncTabStop).observe(flat,{subtree:true,attributes:true,attributeFilter:["tabindex"]});
+  function show(on){
+    const cut=modeNow();
+    if(!fits(modeOf(cut),on)){ kept[!on]=cut; o.setMode(""); }
+    else if(!cut && kept[on]) o.setMode(kept[on]);
+    delete kept[on];
+    depth=on;
+    flat.inert=on;
+    syncTabStop();
+    two.setAttribute("aria-pressed",!on);
+    three.setAttribute("aria-pressed",on);
+    for(const fig of [flat,node]){
+      const active=(fig===node)===on;
+      fig.style.display=active?"block":"none";
+      if(active){
+        fig.dataset.exportName=name+(on?", 3D":", 2D");
+      }else{
+        fig.removeAttribute("aria-label");
+        delete fig.dataset.exportName;
+      }
+    }
+    for(const n of [cameras,help,keys,...(o.only3d||[])]) n.style.display=on?"":"none";
+    for(const n of o.only2d||[]) n.style.display=on?"none":"";
+    describe();
+    if(on){ node.__fit(); refresh(); }
+    else{
+      O.untip(node);
+      flat.__fit?.();
+      o.animate(0);
+    }
+  }
+  two.onclick=()=>show(false);
+  three.onclick=()=>show(true);
+  function rotate(dx,dy){
+    cam.yaw+=dx;
+    cam.pitch=clamp(cam.pitch+dy,-85,85);
+    draw();
+  }
+  const choose=part=>{
+    part=alias[part]||part;
+    if(o.choose) part=o.choose(part);
+    if(o.parts.includes(part)) O.select(sec,part);
+  };
+  node.onkeydown=e=>{
+    const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];
+    if(d){ e.preventDefault(); setSpin(false); rotate(...d); }
+    if(e.key==="Escape") O.untip(node);
+    if(e.key==="Enter" || e.key===" "){
+      e.preventDefault();
+      choose(model.pick(node.clientWidth/2,node.clientHeight/2));
+    }
+  };
+  node.onpointerleave=()=>{ hovering=false; O.untip(node); };
+  const look=e=>{
+    if(e.pointerType!=="mouse") return;
+    /* hold the view still while the reader inspects a structure */
+    const hit=model.pick(e.offsetX,e.offsetY), part=alias[hit]||hit;
+    const text=o.tip ? o.tip(e.offsetX,e.offsetY,part) : part && O.get("parts."+part+".name");
+    hovering=!!text;
+    if(text) O.tip(node,"<b>"+esc(text)+"</b>",e.clientX,e.clientY);
+    else O.untip(node);
+  };
+  R3D.turnable(node,{
+    start(){ setSpin(false); O.untip(node); },
+    turn:rotate,
+    tap(e){ choose(model.pick(e.offsetX,e.offsetY)); },
+    hover:look
+  });
+  function reset(){
+    kept={};
+    setCut("");
+    Object.assign(cam,home);
+    setSpin(!motion.matches && !O.reducedMotion);
+    show(true);
+  }
+  reset();
+  O.figureView({
+    id,name,nodes:{"2d":flat,"3d":node},cuts:modes.map(m=>m.id).filter(Boolean),reset,get faces(){return faces()},
+    get:()=>({dim:depth?"3d":"2d",cut:modeNow(),yaw:cam.yaw,pitch:cam.pitch,spin:!!cam.spin}),
+    set(s){
+      const on=s.dim?s.dim==="3d":depth;
+      if(s.cut!==undefined) kept={};
+      if(on!==depth || s.dim) show(on);
+      if(s.cut!==undefined){
+        const here=fits(modeOf(s.cut),on);
+        if(!here) kept[!on]=s.cut;   // it waits in the other projection
+        setCut(here?s.cut:"");
+      }
+      if(s.spin!==undefined) setSpin(s.spin);
+      if(s.yaw!==undefined) Object.assign(cam,{yaw:s.yaw,pitch:s.pitch});
+      draw();
+    },
+    about:dim=>dim==="3d" || modeNow() ? modeOf(modeNow()).title||"" : ""
+  });
+  const visible=()=>O.visible(depth?node:flat);
+  return {node,model,cam,setCut,show,draw,refresh,visible,get depth(){return depth},tick(dt,real){
+    if(!visible()) return;
+    o.animate(dt);
+    if(!depth) return;
+    if(cam.spin && !hovering && dt>0) cam.yaw+=16*real;
+    draw();
+  }};
+}
+/* ===== 3D FIGURE JS · END ===== */
+
+/* =========================================================================
+   THE BLOCK OF SKIN IN 3D, on the same state as the drawing: skinNow(), P.barrier and P.stype
+   ========================================================================= */
+let skin3d = null;
+// A block of skin, open at the front. The inside of the box is drawn first, then its contents, then the
+// outside walls, which keeps small structures behind even a long oblique face. Lengths and widths are illustrative.
+function createSkin(node){
+  const c=R3D.makeCanvas(node), cam={yaw:-21,pitch:17};
+  const scene=R3D.scene(cam,p=>p,1e7), {meshes}=scene;
+  const small=matchMedia("(max-width:700px)").matches, highlight=R3D.rgb("#ebad35");
+  const centre={c:[0,.13,0],r:1.95};
+  const origin=[0,0,0], rings=small?4:6;
+  let phase=0, blood=0, water=0;
+  /* col: a colour of the page, or two of them and how much of the second */
+  function finish(m,col,band=0,sign=1){
+    m.tone=[].concat(col);
+    m.band=band;
+    m.sign.fill(sign);
+    return m;
+  }
+  function tube(part,col,points,r,per=1,band=0,rf){
+    const m=scene.tube(part,origin,points,r,null,per,r<.05?4:rings,{caps:false,rf});
+    m.rings.forEach(({c,e,s},i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=c[j]+r*s*e[j];
+    });
+    return finish(m,col,band);
+  }
+  function ellipsoid(part,col,x,y,z,a,b,d,band=0){
+    const m=scene.sphere(part,[x,y,z],[a,b,d],a<.05?2:small?3:4,a<.05?4:rings);
+    m.dirs.forEach((v,i)=>{
+      for(let j=0;j<3;j++) m.hp[i*3+j]=m.c[j]+v[j];
+    });
+    return finish(m,col,band,1);
+  }
+  function quad(part,col,a,b,d,e,band,sign=1){
+    const m=scene.mesh("plane",part,4,[[0,1,2,3]]);
+    m.hp.set([...a,...b,...d,...e]);
+    return finish(m,col,band,sign);
+  }
+  const X=1.42,Z=.78,top=1,bottom=-1.13;
+  const layers=[
+    ["hypodermis","--fat-bg",bottom,-.65],
+    ["reticular","--derm",-.65,.52],
+    ["papillary","--derm-2",.52,.72],
+    ["basale","--basal",.72,.79],
+    ["spinosum","--epi",.79,.93],
+    ["corneum","--corneum",.93,top]
+  ];
+  // Counterclockwise as seen from outside. The front is open.
+  const walls=[[[X,Z],[X,-Z]],[[X,-Z],[-X,-Z]],[[-X,-Z],[-X,Z]]];
+  for(const [id,col,y,h] of layers){
+    for(const [[a,b],[d,e]] of walls){
+      for(const sign of [-1,1])
+        quad(id,col,[a,y,b],[d,y,e],[d,h,e],[a,h,b],2*sign,sign);
+    }
+    if(y<.72) quad(id,col,[-X,y,-.47],[X,y,-.47],[X,h,-.47],[-X,h,-.47],-1);
+    if(y>=.72)
+      quad(id,col,[-X,y,Z],[X,y,Z],[X,h,Z],[-X,h,Z],2);
+  }
+  for(const sign of [-1,1]){
+    quad("hypodermis","--fat-bg",[-X,bottom,-Z],[X,bottom,-Z],[X,bottom,Z],[-X,bottom,Z],2*sign,sign);
+    quad("corneum",["--corneum","--basal",.5],[-X,top,Z],[X,top,Z],[X,top,-Z],[-X,top,-Z],2*sign,sign);
+  }
+  // Stagger the outer cells. Eczema opens gaps in the lipid seams.
+  const tiles=[], nx=small?8:12,nz=small?5:7;
+  for(let j=0;j<nz;j++) for(let i=0;i<nx+(j%2);i++){
+    const u=i-.5*(j%2), x=X*(2*Math.max(0,u)/nx-1), end=X*(2*Math.min(nx,u+1)/nx-1);
+    const z=Z*(2*j/nz-1), back=z+2*Z/nz;
+    const t=quad("corneum",["--corneum","--epi",(i+2*j)%3*.3],
+      [x,1,back],[end,1,back],[end,1,z],[x,1,z],3);
+    t.rest=t.hp.slice();
+    tiles.push(t);
+  }
+  const caps=[];
+  for(let i=0;i<18;i++){
+    const x=-1.34+i*.157;
+    caps.push(quad("basale",["--basal","--mel",.6],[x-.052,.738,Z],[x+.052,.738,Z],[x+.04,.768,Z],[x-.04,.768,Z],3));
+  }
+  for(let i=0;i<9;i++){
+    const x=-1.24+i*.31;
+    ellipsoid("hypodermis",["--fat","--fat-line",i%2?.2:0],x,-.89,.59,.17,.20,.16,0);
+  }
+  for(let j=0;j<(small?4:7);j++){
+    const y=-.54+j*(small?.25:.15);
+    const pts=[];
+    for(let i=0;i<=8;i++) pts.push([(i-4)*.343,y+.045*Math.sin(i*1.6+j*2),-.28+.15*Math.cos(i+j)]);
+    tube("collagen",["--collagen","--derm-2",j%2?.6:0],pts,.029);
+  }
+  // The gland duct and the shaft continue through the roof to their pores.
+  tube("follicle",["--follicle","--line-strong",.3],[[-.38,-.46,.4],[-.46,-.31,.4],[-.72,.74,.4]],.135,4,0,t=>t===0?.06:1);
+  tube("hair","--hair",[[-.39,-.38,.54],[-.55,.18,.54],[-.78,1,.54]],.042,3);
+  // The hair above the skin leans over, or stands up in the cold. The muscle that pulls it runs under the oil gland.
+  const taper=t=>1-.94*t*t, hair=tube("hair","--hair",[[-.78,1,.54],[-.94,1.32,.54],[-1.24,1.57,.54]],.041,4,4,taper);
+  const upright=tube("hair","--hair",[[-.78,1,.54],[-.85,1.36,.54],[-.93,1.72,.54]],.041,4,4,taper), up=upright.hp, leaning=hair.hp.slice();
+  meshes.splice(meshes.indexOf(upright),1);
+  const arrector=tube("arrector","--arrector",[[-.47,-.06,.47],[-.13,.17,.47],[.07,.7,.47]],.038,4,0,t=>.8+.5*Math.sin(Math.PI*t)), slack=arrector.hp.slice(), spine=arrector.rings.map(q=>q.c);
+  tube("sebaceous",["--seb","--fat-line",.6],[[-.63,.43,.54],[-.4,.31,.54]],.043);
+  for(const [x,y] of [[-.31,.27],[-.41,.4],[-.28,.45],[-.2,.34]])
+    ellipsoid("sebaceous","--seb",x,y,.54,.102,.107,.095);
+  const coil=[];
+  for(let i=0;i<=24;i++){
+    const a=i*Math.PI/4;
+    coil.push([.63+.157*Math.sin(a),-.46+.012*i,.4+.14*Math.cos(a)]);
+  }
+  tube("eccrine","--sweat-g",coil,.052);
+  const outlet=[coil[24],[.63,.1,.54],[.58,.44,.54],[.66,.72,.54],[.66,1,.54]];
+  tube("sweatduct","--sweat-g",outlet,.036,3);
+  const bead=ellipsoid("sweatduct","--sweat",.66,1,.54,.09,.13,.09,4);
+  const vessel=[];
+  for(let i=0;i<=6;i++){
+    const x=-1.26+i*.42;
+    vessel.push([x-.13,.39,.12],[x-.06,.57,.12],[x,.63,.12],[x+.07,.56,.12],[x+.13,.39,.12]);
+  }
+  tube("capillary","--cap",vessel,.018);
+  tube("capillary","--art",[[-1.4,.39,.12],[1.4,.39,.12]],.03);
+  tube("plexus","--art",[[-1.4,-.57,.12],[1.4,-.57,.12]],.046);
+  tube("plexus","--vein",[[-1.4,-.6,.33],[1.4,-.6,.33]],.04);
+  tube("plexus","--art",[[-1.17,-.57,.12],[-1.15,-.21,.1],[-1.22,.13,.12],[-1.17,.39,.12]],.036,2);
+  tube("plexus","--vein",[[1.17,-.6,.33],[1.09,-.22,.26],[1.21,.12,.19],[1.17,.39,.12]],.036,2);
+  const drops=Array.from({length:14},(_,i)=>ellipsoid("corneum","--sweat",
+    -1.23+2.46*((i*7)%15)/14,1,.42-.27*(i%4),.024,.029,.024,4));
+  const cells=Array.from({length:5},()=>ellipsoid("plexus",["--rbc","--pale",.5],0,-.57,.16,.038,.026,.016));
+  const sweat=Array.from({length:3},()=>ellipsoid("sweatduct",["--sweat","--pale",.5],0,0,0,.033,.033,.033));
+  function move(m,x,y,z,k=1){
+    for(let i=0;i<m.n;i++){
+      const v=m.dirs[i];
+      m.hp[i*3]=x+k*v[0];m.hp[i*3+1]=y+k*v[1];m.hp[i*3+2]=z+k*v[2];
+    }
+  }
+  function advance(dt){
+    const now=skinNow();
+    water=(water+dt*.05*TEWL[P.barrier]/6)%1;
+    phase=(phase+dt*(.05+.5*clamp(now.sw/1.5)))%1;
+    blood=(blood+dt*(.06+.14*clamp(now.sbf/1.2,.05,3)))%1;
+  }
+  let barrier, looks="", cold=-1;
+  // What stays still until the skin changes: colours, the outer cells, the hair. True if any of it did.
+  function settle(now){
+    const flush=clamp((now.sbf-.3)/2.5)*.55, pale=clamp((.2-now.sbf)/.18)*.5, next=[flush.toFixed(2),pale.toFixed(2),P.stype,stamp].join();
+    const gb=Math.round(20*clamp(Math.max(now.shiv/120,(30-now.tsk)/4,0)))/20;
+    if(next===looks && gb===cold && barrier===P.barrier) return false;
+    if(barrier!==P.barrier){
+      barrier=P.barrier;
+      const rough=barrier==="eczema", gap=rough?.029:barrier==="healthy"?.004:.01;
+      tiles.forEach((m,i)=>{
+        m.hidden=rough && i%5===1;
+        for(let j=0;j<4;j++){
+          m.hp[3*j]=m.rest[3*j]+(j===0||j===3?gap:-gap);
+          m.hp[3*j+1]=1.005+(rough?.045*(1+Math.sin(i*7+j)):.002);
+          m.hp[3*j+2]=m.rest[3*j+2]+(j<2?-gap:gap);
+        }
+      });
+    }
+    if(next!==looks){
+      looks=next;
+      for(const m of all){
+        const [one,two,k]=m.tone;
+        let col=two?mixHex(hexOf(one),hexOf(two),k):hexOf(one);
+        if(m.part==="reticular" || m.part==="papillary") col=mixHex(mixHex(col,hexOf("--flush"),flush),hexOf("--pale"),pale);
+        m.base=R3D.rgb(col);
+      }
+      for(const m of caps) m.base=R3D.rgb(mixHex(hexOf("--basal"),hexOf("--mel"),.25+.12*P.stype));
+    }
+    if(gb!==cold){
+      cold=gb;
+      for(let i=0;i<hair.hp.length;i++) hair.hp[i]=lerp(leaning[i],up[i],gb);
+      const thick=1+.6*gb;
+      for(let i=0;i<arrector.hp.length;i++){ const c=spine[Math.floor(i/3)][i%3]; arrector.hp[i]=c+(slack[i]-c)*thick; }
+    }
+    return true;
+  }
+  function flowing(now){
+    const n=P.barrier==="eczema"?14:P.barrier==="emollient"?8:5;
+    drops.forEach((m,i)=>{
+      m.hidden=i>=n;
+      move(m,m.c[0],1.04+.48*((water+i/n)%1),m.c[2]);
+    });
+    cells.forEach((m,i)=>move(m,2.7*((blood+i/5)%1)-1.35,-.57,.16));
+    bead.hidden=now.sw<=.01;
+    move(bead,.66,1.035,.54,.45+.6*phase);
+    sweat.forEach((m,i)=>{
+      const f=((phase+i/3)%1)*4,j=Math.floor(f),a=outlet[j],b=outlet[j+1];
+      m.hidden=bead.hidden;
+      move(m,lerp(a[0],b[0],f%1),lerp(a[1],b[1],f%1),.581);
+    });
+  }
+  let active="", stamp=0;
+  const material=m=>active===m.part?highlight:m.base;
+  // Blood and water move on every frame, over a picture of the tissue that is kept
+  // until the camera, size, selection or physiology changes.
+  const moving=R3D.scene(cam,p=>p,1e7), fixed=[], items=[], layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const all=meshes.slice();
+  for(const m of [bead,...drops,...cells,...sweat]){
+    meshes.splice(meshes.indexOf(m),1);
+    moving.meshes.push(m);
+  }
+  let yaw,pitch,width,height,selected;
+  function project(layer,out){
+    layer.begin(c.w,c.h,centre);
+    for(const m of layer.meshes) layer.xform(m.hp,m.cp,m.sp,m.n,false);
+    for(const item of layer.faces(material,null,active,null,c.ctx)){
+      const m=item.m;
+      if(m.hidden){item.visible=false;continue}
+      item.z+=10*(m.band===4 && cam.pitch<0?-4:m.band);
+      out.push(item);
+    }
+  }
+  function draw(){
+    const now=skinNow(), changed=settle(now);
+    flowing(now);
+    if(changed || yaw!==cam.yaw || pitch!==cam.pitch || selected!==active || width!==node.width || height!==node.height){
+      yaw=cam.yaw;pitch=cam.pitch;selected=active;
+      width=node.width;height=node.height;
+      fixed.length=0;
+      project(scene,fixed);
+      layer.width=width;layer.height=height;
+      surface.setTransform(c.ctx.getTransform());
+      scene.paint(surface,fixed.slice());   /* the renderer keeps the list it paints */
+    }
+    items.length=0;
+    project(moving,items);
+    // A marker is small: it shows where its centre is not behind the tissue.
+    let marker,shown;
+    for(const it of items){
+      if(it.m!==marker){
+        marker=it.m;
+        let x=0,y=0; const n=marker.n;
+        for(let i=0;i<n;i++){x+=marker.sp[2*i]/n;y+=marker.sp[2*i+1]/n}
+        const over=scene.topFace(x,y,true);
+        shown=!over || over.z<it.z;
+      }
+      if(!shown) it.visible=false;
+    }
+    c.ctx.clearRect(0,0,c.w,c.h);
+    c.ctx.drawImage(layer,0,0,c.w,c.h);
+    moving.paint(c.ctx,items.filter(it=>it.visible));
+  }
+  return {node,cam,meshes:all,draw,advance,rebuild(){stamp++},
+    focusPart(id){active=id},
+    pick(x,y){const it=moving.topFace(x,y,true)||scene.topFace(x,y,true);return it?it.m.part:""},
+    faces:()=>all.reduce((n,m)=>n+m.faces.length,0),
+    get hair(){return cold}, get water(){return drops.filter(m=>!m.hidden).length}, get sweating(){return !bead.hidden}};
+}
+const SKIN_PARTS=["corneum","spinosum","basale","papillary","reticular","collagen","hypodermis","hair","follicle","sebaceous","arrector","eccrine","sweatduct","capillary","plexus"];
+function startSkin3D(){
+  let skin;
+  skin3d=figure3D({
+    flat:sFig, id:"skin", name:"A block of skin", height:520, model:node=>skin=createSkin(node), tools:$("#anatTools"),
+    names:{ corneum:"Stratum corneum", hypodermis:"Hypodermis (fat)", reticular:"Reticular dermis", eccrine:"Eccrine gland", hair:"Hair", sebaceous:"Sebaceous gland", spinosum:"Epidermis", capillary:"Capillary loop", papillary:"Papillary dermis",
+      follicle:"Hair follicle", sweatduct:"Sweat duct", arrector:"Arrector pili", collagen:"Collagen", basale:"Basal layer", plexus:"Deep plexus" },
+    parts:SKIN_PARTS,
+    has:part=>SKIN_PARTS.includes(part),
+    animate(dt){
+      if(skin3d && !skin3d.depth) return animateSkin(dt);
+      skin.advance(dt);
+    },
+    only2d:$$("#anatomy .legend [data-flat]"),
+    about:"A block of skin cut open at the front: the epidermis on top, the dermis with collagen, blood vessels, a hair with its oil gland and muscle, and a sweat gland with its duct, and fat below. Water escapes through the surface, sweat rises when you are hot, and the hair stands up in the cold.",
+    help:"Sizes are illustrative. The nerve endings, the other glands and the cells are in 2D."
+  });
+}
+
 /* =========================================================================
    TEMPERATURE: heat in, heat out, and the thermostat
    ========================================================================= */
@@ -7617,7 +8588,7 @@ function rebuild(force){
   const sk = [V.labels, P.barrier, P.stype].join("|"), hk = [V.labels].join("|"), tk = [V.site, P.neuro].join("|"), gk = [V.labels].join("|");
   const uk = [V.labels, JSON.stringify(Sim.S.S.now), P.spf, P.uvi, P.stype].join("|"), wk = [V.labels, V.wday, Sim.S.W.k, P.infect, P.diab].join("|"), bk = [P.burn, P.bdepth].join("|");
   const prev = builtKey.split("#");
-  if (force || sk !== prev[0]) buildSkin();
+  if (force || sk !== prev[0]){ buildSkin(); skin3d?.refresh(); }
   if (force || hk !== prev[1]) buildHeat();
   if (force || tk !== prev[2]) buildTpd();
   if (force || gk !== prev[3]) buildGate();
@@ -7745,7 +8716,7 @@ O.exportData(() => {
    ========================================================================= */
 let chartAcc = 0, roAcc = 0;
 O.onTick((dt, real) => {
-  if (O.visible(sFig)) animateSkin(dt);
+  skin3d.tick(dt, real);
   if (O.visible(gtFig)) renderGate(dt);
   chartAcc += real; roAcc += real;
   const dirty = Object.values(charts).some(c => c.dirty);
@@ -7761,9 +8732,9 @@ O.subscribe((s, prev) => {
   if (s.phase !== prev.phase || s.hour !== prev.hour) renderAll();
 });
 
-recompute(); syncUI(); rebuild(true); renderAll();
+recompute(); syncUI(); rebuild(true); startSkin3D(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); drawCharts(); }));
-window.__skin = { P, V, Sim, thermo, touch, gate, sun, wound, burn }; /* for debugging in the console */
+window.__skin = { P, V, Sim, get skin3d(){ return skin3d; }, changed, skinNow, thermo, touch, gate, sun, wound, burn }; /* for debugging in the console */
 
 /* ----- EXPERIMENTS JS: the same in organs/skin.html and organs/brain.html (tests/experiments-check.mjs compares them) -----
    One button for the page's experiments in experiments/, and a line of text under a figure whose topic has one. They share a menu there. The frame is

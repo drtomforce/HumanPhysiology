@@ -59,7 +59,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 
 ## 3D figures and rides
 
-- **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles and throat pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
+- **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles, skin and throat pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
 - **Hands-on** (3D experiments): one button on the skin page opens 12 experiments (sunscreen, acne, pigmentation, ageing and more), and one on the brain page opens 18 about cognition (attention, memory, habits, sleep and more). Links under the figures open the one on that topic. They load only when opened ([how they work](experiments/README.md)).
 - **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
 
@@ -89,7 +89,7 @@ Each page opens from its organ's card on the body and links back at the same rea
 | [Pancreas](organs/pancreas.html) | The β-cell from glucose to insulin granules; an extended Bergman minimal model through an OGTT, IV glucose or a clamp; pancreatic juice and cystic fibrosis. |
 | [Muscles](organs/muscles.html) | A muscle zoomed to one sarcomere, and one sarcomere at work, each in 2D and 3D; excitation–contraction and the cross-bridge cycle; length–tension and force–velocity; 120 motor units; the biceps, pectoralis major and quadriceps in 3D, with their lever arms; the run's fuel, training and bed rest. |
 | [Bones](organs/bones.html) | Ten years of the hip with loading, the menopause, steroids and five treatments; one remodelling unit; fracture healing; 90 days of calcium; blood formation. |
-| [Skin](organs/skin.html) | A two-node heat-balance model in any weather; four touch receptors, two-point discrimination and the pain gate; sunburn and vitamin D; wound healing; burns by the rule of nines. |
+| [Skin](organs/skin.html) | A block of skin in 2D and 3D; a two-node heat-balance model in any weather; four touch receptors, two-point discrimination and the pain gate; sunburn and vitamin D; wound healing; burns by the rule of nines. |
 | [Eyes](organs/eyes.html) | Pressure in the eye; ray-traced focus with glasses, age and cataract; phototransduction, dark adaptation and colour vision; visual pathway lesions and their field defects. |
 | [Ears](organs/ears.html) | Noise doses and the middle ear's conductive losses; the travelling wave and the cochlear amplifier; an audiogram builder; six balance tests with the VOR and BPPV. |
 | [Throat](organs/throat.html) | A swallow in slow motion, in 2D and 3D, with manometry; the voice as source and filter (with sound); the airway in sleep scored like a sleep study. |
@@ -182,8 +182,9 @@ The structure follows the Oak Year template (a separate project, not in this rep
 | `touch-view-check` | Every 3D view, on the organ pages and the rides, turns the same way under a finger: real touches at a phone's size (`lab/tests/lab-check.mjs` does the same for the lab) |
 | `figure-zoom-check` | *Enlarge* on a phone, for every figure with small labels: readable labels, both ends in reach, the figure put back as it was, and no button on a desktop (`--shots <dir>` saves screenshots) |
 | `figure-view-check` | Every figure drawn in 2D and 3D: scenarios and links keep the reader's view, *Reset all* restores it, and both views export (`figure-view-check liver` for one page) |
-| `lung-views-check`, `kidney-views-check`, `brain-views-check`, `liver-views-check`, `conduction-views-check`, `organ3d-views-check` | Switching one page's figure between 2D and 3D keeps the simulation, the settings and the selected part (`organ3d-views-check` covers the pancreas, spleen, ears, eyes, gut, muscles and throat) |
+| `lung-views-check`, `kidney-views-check`, `brain-views-check`, `liver-views-check`, `conduction-views-check`, `organ3d-views-check` | Switching one page's figure between 2D and 3D keeps the simulation, the settings and the selected part (`organ3d-views-check` covers the pancreas, spleen, ears, eyes, gut, muscles, skin and throat) |
 | `muscle-figures-check` | The 3D muscle and sarcomere of the muscles page: volume, filament lengths and the lattice hold through a contraction, training, bed rest, a cramp and rigor show, nothing is cut off, and a paused figure is not redrawn |
+| `skin-figure-check` | The 3D block of skin: eczema opens the surface and lets water out, skin type darkens the pigment, sweat and flushing follow the heat, the hair stands up in the cold, and nothing is cut off |
 | `throat-figure-check` | The 3D swallow of the throat page: food and drink stay inside the throat and clear of the epiglottis at every age, with a stroke, thickener and large tonsils, a drink splits round the larynx, nothing is cut off, and a paused figure is not redrawn |
 | `willis-check` | The brain's 3D arteries join where the circle of Willis does |
 | `units-check` | US units on every page, and back to SI (`--report` lists the values still in SI) |

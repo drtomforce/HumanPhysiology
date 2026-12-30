@@ -18,4 +18,4 @@ Readers see these as **Hands-on**. The skin and cognition experiments, opened fr
 
 `node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour and frame times are checked in the lab: `node lab/tests/lab-check.mjs skin` (or `brain`).
 
-The experiments have one reading level. The skin lab's *Barrier and anatomy* is left out: it is a 3D view of the page's own figure, and belongs there as a 2D / 3D switch (see Promotion in [3D_DEVELOPMENT.md](../3D_DEVELOPMENT.md)).
+The experiments have one reading level.

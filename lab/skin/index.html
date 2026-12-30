@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
 <header><a href="../index.html">← 3D physiology lab</a><a href="../../organs/skin.html">Skin deep dive ↗</a></header>
 <h1>Beneath the surface</h1>
-<nav aria-label="Skin experiments"><a href="ingredients.html">Ingredients ↗</a><a href="support.html">Facial support ↗</a><a href="expression.html">Expression lines ↗</a><a href="elasticity.html">Elasticity ↗</a><a href="radiance.html">Radiance ↗</a><a href="redness.html">Redness ↗</a><a href="pigment.html">Pigmentation ↗</a><a href="acne.html">Pores and acne ↗</a><a href="hormones.html">Menopause ↗</a><a href="care.html">Skincare lab ↗</a><a href="face.html">Facial ageing · Eye and cheek ↗</a><a href="#compare">Age and sun exposure</a><a href="#anatomy">Barrier and anatomy ↓</a></nav>
+<nav aria-label="Skin experiments"><a href="ingredients.html">Ingredients ↗</a><a href="support.html">Facial support ↗</a><a href="expression.html">Expression lines ↗</a><a href="elasticity.html">Elasticity ↗</a><a href="radiance.html">Radiance ↗</a><a href="redness.html">Redness ↗</a><a href="pigment.html">Pigmentation ↗</a><a href="acne.html">Pores and acne ↗</a><a href="hormones.html">Menopause ↗</a><a href="care.html">Skincare lab ↗</a><a href="face.html">Facial ageing · Eye and cheek ↗</a><a href="#compare">Age and sun exposure</a></nav>
 <article id="compare">
 <h2>How do age and sunlight change skin?</h2>
 <p id="question">Compare two patches at the same age. What changes beneath the deeper creases?</p>
@@ -30,31 +30,7 @@
 <p id="explain" aria-live="polite"></p>
 <details><summary>Evidence and model limits</summary>
 <p>The <a href="../../explore/lifespan.html">lifespan page</a> describes how dermal thickness and collagen decline with age. The <a href="../../organs/skin.html">skin page</a> explains how UVA reaches the dermis. UV exposure increases enzymes that break down the surrounding tissue, including collagen. See <a href="https://pubmed.ncbi.nlm.nih.gov/9358139/">Fisher and colleagues, 1997</a>.</p>
-<p>The comparison exaggerates relief and fibre spacing. Dryness is illustrated by rougher surface texture. The light is a simplified directional source. These examples cannot estimate a person’s age, sun exposure, skin health or response to a product. The anatomy experiment below has its own controls.</p></details>
+<p>The comparison exaggerates relief and fibre spacing. Dryness is illustrated by rougher surface texture. The light is a simplified directional source. These examples cannot estimate a person’s age, sun exposure, skin health or response to a product.</p></details>
 </article>
-<h2 id="anatomy">Barrier and anatomy</h2>
-
-<p>Explore what gives skin its texture, colour and strength. Try eczema at noon, then compare the same skin during a run.</p>
-<form onsubmit="return false">
-<label>Barrier <select id="barrier"><option value="healthy">Healthy</option><option value="eczema">Eczema</option><option value="emollient">Eczema + emollient</option></select></label>
-<label>Skin type <select id="type"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option><option>VI</option></select></label>
-<label>Time <input type="range" min="0" max="1439" value="720" id="time"> <output id="hour">12:00</output></label>
-<button type="button" id="rest">Noon</button><button type="button" id="run">Evening run</button><button type="button" id="play">Pause</button>
-</form>
-<div class="stats"><div>Barrier water loss <strong id="loss"></strong></div><div>Sweat rate <strong id="sweat"></strong></div><div>Skin blood flow <strong id="flow"></strong></div></div>
-<main>
-<section><h2>Skin in 3D</h2>
-<div><button id="home">Front</button></div>
-<canvas id="skin" height="420" tabindex="0" role="img" aria-label="Skin section with hair, oil gland, sweat duct and blood vessels. Drag or use arrow keys to turn." data-export-name="Skin, 3D"></canvas>
-<small>Drag or use arrow keys to turn. Select a structure to explore it.</small>
-<div id="parts"></div><p id="caption" aria-live="polite"></p></section>
-<section><h2>2D anatomy</h2>
-<svg id="skinFig" viewBox="0 0 600 470" role="img" aria-label="Skin cross-section with magnified epidermis, sweat gland and vessels" data-export-name="Skin, 2D"></svg>
-<p id="note">Small blue dots show water passing through the outer layer. Sweat follows a separate route up the coiled gland’s duct. Compare the two rates above as you change the barrier and time.</p>
-<small>Illustrative colours and scale. Skin type changes the pigment caps in the basal layer. It does not predict an individual’s complexion.</small></section>
-</main>
-<script src="../shared/r3d.js"></script><script src="look.js"></script><script src="../shared/panel.js"></script>
-<script src="reference.js"></script>
-<script src="model.js"></script><script src="page.js"></script>
-<script src="appearance.js"></script>
+<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="look.js"></script><script src="appearance.js"></script>
 </html>

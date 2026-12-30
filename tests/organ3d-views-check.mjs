@@ -1,4 +1,4 @@
-// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles throat]. The 2D and 3D figures of these pages
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles skin throat]. The 2D and 3D figures of these pages
 // share their code and their state: switching between them must never reset the simulation, leave the
 // hidden figure in the Tab order or in the export menu, or change what the page shows at first.
 import assert from "node:assert/strict";
@@ -25,6 +25,11 @@ const PAGES={
   muscles:{sections:["anatomy","contraction","recruitment","energy","joints"],panels:[[3,4,3,2,3],[3,6,6,5,3]],state:"[__muscles.P,__muscles.V]",
     only2d:/^(\d · .*|T-tubule \+ SR|Z|M|I|H|Actin|Myosin|Titin|DHPR → RyR1|Action potential →|[\d.]+ µm)$/, only3d:/^(Myofibril|SR|T-tubule|Perimysium|I band|Z-line|M-line|Titin|RyR1|Troponin|Tropomyosin|Myosin heads)$/,
     figures:{muscle:{flat:"musFig",change:["bedrest","mh"]},sarcomere:{flat:"ecFig",moving:true,change:["mh"]}}},
+  /* the block itself is checked in skin-figure-check.mjs. The drawing also magnifies the epidermis and a sweat gland */
+  skin:{sections:["anatomy","heat","touch","sun"],panels:[[3,2,3,3],[3,5,8,9]],state:"[__skin.P,__skin.V]",
+    only2d:/^(\d · .*|Sweat pore|Melanocyte|Ruffini ending|Free nerve|Apocrine gland|Sympathetic.*|AV anastomosis|Pacinian|Superficial plexus|Meissner|Merkel.*|Granular layer|Spinous layer|Langerhans|Secretory coil|Arteriole|Capillary|[\d.]+ L\/min)$/,
+    only3d:/^(Collagen|Deep plexus)$/,
+    figures:{skin:{flat:"skinFig",moving:true,change:["eczema"]}}},
   /* the swallow itself is checked in throat-figure-check.mjs. The X-ray view names fewer parts */
   throat:{sections:["anatomy","swallow","voice","sleep"],panels:[[3,3,3,3],[3,5,5,3]],state:"[__throat.P,__throat.V]",
     only3d:/^(Pharynx|Thyroid cartilage|Hyoid|Hard palate|Cricoid|Arytenoid|Aryepiglottic folds|Tonsil|Jaw)$/,

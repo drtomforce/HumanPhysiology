@@ -34,19 +34,12 @@ ${SKIN.map(([group, list]) => `<optgroup label="${group}">${list.map(([x, name])
 </select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position">${all.findIndex(([x]) => x === id) + 1} / ${all.length}</span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>`;
 for (const [id, name] of all){
   const where = `skin/${id === "compare" ? "index" : id}.html`; let html = lab(where);
-  if (id === "compare")   /* the first half of the lab's own start page. The other half is the page's 2D figure beside a 3D model of it */
-    html = swap(html, [
-      [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="look.js"></script><script src="appearance.js"></script>\n</html>\n`],
-      [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"], [" The anatomy experiment below has its own controls.", ""]
-    ], where);
+  if (id === "compare") html = swap(html, [[/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"]], where);
   html = swap(html, [...head(`${name} · Hands-on`), [HEADER, bar(id)], ["<h1>", `<p class="kicker">${name}</p>\n<h1>`]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
   html = html.replace(/\s*<\/html>\s*$/, () => `\n<script src="../host.skin.js"></script></html>\n`);
   out.set(`skin/${id}.html`, html);
-  for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) if (js !== "base.js") out.set(`skin/${js}`, lab(`skin/${js}`));
+  for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`skin/${js}`, lab(`skin/${js}`));
 }
-/* what the comparison of age and sunlight uses from the rest of the lab's start page */
-const line = (file, start) => { const l = lab(file).split("\n").find(l => l.startsWith(start)); if (!l) throw Error(`${file}: no line starts with ${start}`); return l; };
-out.set("skin/base.js", ["const $ = s=>document.querySelector(s);", line("skin/reference.js", "const clamp ="), line("skin/reference.js", "const seeded ="), line("skin/page.js", "const motion=")].join("\n") + "\n");
 out.set("skin/skin.css", lab("skin/skin.css"));
 
 /* ----- brain: one page, whose own menu switches between the experiments ----- */

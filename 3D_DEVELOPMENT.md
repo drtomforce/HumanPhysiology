@@ -192,7 +192,19 @@ Measure Spin on a real phone for the last five of the live organs. They carry th
 
 ## Queue
 
-Throat, larynx, muscles and skin await owner review (see Status). No further model or ride has been selected.
+### Emptying the lab (chosen 2026-12-30)
+
+What should be live moves to the site one step at a time, on `dev` (see Promotion). The owner reviews each step on a desktop and a phone before it goes to `main`. The same change then deletes the lab copy.
+
+1. **Muscles**: the whole muscle in Anatomy and the sarcomere in Contraction of `organs/muscles.html`, each as a 2D / 3D switch.
+2. **Throat**: the swallow in `organs/throat.html`, as a 2D / 3D switch.
+3. **Skin**: *Barrier and anatomy* in Anatomy of `organs/skin.html`, as a 2D / 3D switch.
+4. **Experiments**: the source of the skin and cognition experiments moves from the lab to `experiments/src/`. Readers see no change.
+5. **Larynx**: first the 3D larynx in the throat page's Voice section, driven by the page's own voice model. Then the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: whether to split it so, and who does the expert review.
+6. **Tap to enlarge** (`lab/stories/`): try it with readers, or drop it. Open for the owner.
+7. **Reset**: the lab keeps the renderer, the shared controls, the test runner, `copy-rides.mjs` and an empty start page.
+
+No further model or ride has been selected.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 

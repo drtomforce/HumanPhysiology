@@ -8719,14 +8719,14 @@ const jointFig = (() => {
     modelLabels(model, m.names);
   }
   const now = () => models[V.joint.muscle], kind = () => MUSCLES[V.joint.muscle], cap = () => ({ mass: Sim.C.mass, strength: Sim.C.strength, fresh: Sim.fresh });
-  let spin = false, hovering = false, wait = 0, seen = "";
-  function setSpin(on){ spin = on; hovering = false; spinB.setAttribute("aria-pressed", String(on)); if (on) O.untip(node); }
+  let hovering = false, wait = 0, seen = "";
+  function setSpin(on){ for (const m of Object.values(models)) m.cam.spin = on; hovering = false; spinB.setAttribute("aria-pressed", String(on)); if (on) O.untip(node); }
   ["Front", "Left", "Right", "Back", "Above", "Below"].forEach((side, i) => {
     cams.insertAdjacentHTML("beforeend", `<button type="button" class="chip" id="joint3d${side}">${side}</button>`);
     cams.lastElementChild.onclick = () => { const [, yaw, pitch] = kind().faces[i]; setSpin(false); Object.assign(now().cam, { yaw, pitch }); };
   });
   const spinB = chipToggle(cams, "joint3dSpin", "Spin", false);
-  spinB.onclick = () => setSpin(!spin);
+  spinB.onclick = () => setSpin(!now().cam.spin);
   /* one Tab stop for the parts, as on a 2D figure */
   for (const part of new Set(Object.values(MUSCLES).flatMap(m => Object.keys(m.names)))){
     const b = document.createElement("button"); b.type = "button"; b.dataset.part = part; keys.append(b);
@@ -8794,7 +8794,7 @@ const jointFig = (() => {
     if (!O.visible(node)) return;
     move(dt);
     const m = now(), { cam } = m, g = node.getContext("2d");
-    if (spin && !hovering && dt > 0) cam.yaw += 16 * real;
+    if (cam.spin && !hovering && dt > 0) cam.yaw += 16 * real;
     cam.labels = V.labels; wait -= real;
     const key = [V.joint.muscle, cam.yaw, cam.pitch, cam.labels, V.joint.colours, O.state().sel.joints].join();
     if (wait > .001 && key === seen && g.lineDashOffset === MARK) return;   /* a new size wipes the mark with the canvas */
@@ -8803,7 +8803,7 @@ const jointFig = (() => {
   }
   O.figureView({
     id: "joint", name: "Muscle at work", nodes: { "3d": node }, cuts: ["pectoral", "quadriceps"], get faces(){ return kind().faces; },
-    get: () => ({ dim: "3d", cut: V.joint.muscle === "biceps" ? "" : V.joint.muscle, yaw: now().cam.yaw, pitch: now().cam.pitch, spin }),
+    get: () => ({ dim: "3d", cut: V.joint.muscle === "biceps" ? "" : V.joint.muscle, yaw: now().cam.yaw, pitch: now().cam.pitch, spin: now().cam.spin }),
     set(s){
       if (s.cut !== undefined) show(s.cut || "biceps");
       if (s.yaw !== undefined) Object.assign(now().cam, { yaw: s.yaw, pitch: s.pitch });

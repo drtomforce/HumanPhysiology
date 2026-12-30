@@ -20,6 +20,8 @@
      skills/physiology-site-tutor.txt   the tutor skill (.claude/skills/physiology-site-tutor/SKILL.md) as it is
      skills/physiology-site-tutor.zip   the same, zipped as physiology-site-tutor/SKILL.md, to upload to Claude
                             (skills/index.html, the page that offers them, is written by hand)
+     static/search-index.js what the Search window (static/search.js) looks through: pages, sections, parts, scenarios,
+                            questions, journeys, tours, Hands-on experiments and glossary words
      and, in index.html, the version number of static/body-text.js (the body's text beyond its first view)
      and, in each page's <head> between the AGENT LD markers, links to its text and data files and a JSON-LD
                             LearningResource.
@@ -428,6 +430,55 @@ function zip(entries){
 }
 const skillText = read(`.claude/skills/${SKILL}/SKILL.md`);
 
+/* ---------- static/search-index.js ---------- */
+/* { pages: [[path, name, blurb, group]], items: [[type, page's place in pages, title, one sentence, link on that page, more words to find it by]] } */
+const COMMON = new Set("about above after again also another away back because been before being below between both cannot come does down during each even every from gets give gives goes have here hour hours into itself just keep keeps less like little made make makes many more most much need needs next only other over same some than that their them then there these they this those through time turn under until very well were what when where which while with within without your".split(" "));
+function searchIndex(ps){
+  const body = ps[0], guide = JSON.parse(read("organs/guide-paths.json"));
+  const pages = ps.map(p => [p.path, p.kind === "body" ? "The whole body" : pageName(p), firstSentence(pageBlurb(p)), p.kind === "body" ? "Start" : p.kind === "organ" ? "Organs" : "Across the body"]);
+  pages.push(["explore/questions.html", "Questions", "Predict what will happen to a person, then watch the pages run it.", "More"],
+    ["fact-check.html", "Fact check", "How the facts here are checked, and how far the check has got.", "More"]);
+  const at = id => ps.findIndex(p => p.id === id), items = [], terms = new Map();
+  const plain = s => squash(s).replace(/<[^>]+>/g, "");
+  /* a sentence with a number the page fills in ({mg}) can't be shown here */
+  const line = o => { const t = !o ? "" : typeof o === "string" ? o : isLevels(o) ? levelText(o, "hs") : ""; const s = t ? plain(firstSentence(t)) : ""; return /[{}]/.test(s) ? "" : s; };
+  /* more: the other words of its text at every reading level, so "jaundice" finds the section that explains it */
+  const add = (type, page, title, text, link, more) => {
+    if (!title || /[{}]/.test(title)) return;
+    const it = [type, page, plain(title), text, link], had = new Set(`${title} ${text}`.toLowerCase().match(/\p{L}{4,}/gu) || []);
+    const extra = more ? [...new Set(LEVEL_IDS.map(l => more[l] || "").join(" ").replace(/\{[^}]*\}/g, " ").toLowerCase().match(/\p{L}{4,}/gu) || [])].filter(w => !had.has(w) && !COMMON.has(w)) : [];
+    if (extra.length) it.push(extra.join(" "));
+    items.push(it);
+  };
+  const name = t => isLevels(t) ? levelText(t, "hs") : t;
+  /* the everyday questions of the body's side panel */
+  const asks = body.html.match(/^const EVERYDAY = (\[[\s\S]*?^\]);/m); if (!asks) throw new Error("index.html has no EVERYDAY list");
+  for (const a of new Function(`return ${asks[1]}`)()) add("ask", at(a.page), a.q, "", `${a.scenario ? `?scenario=${a.scenario}` : ""}#${a.to}`);
+  for (const [id, s] of Object.entries(body.blocks["body-content"].systems || {})) add("system", 0, s.name, line(s.blurb), `?live=${id}`);
+  for (const [k, v] of Object.entries(body.blocks["body-content"])) if (v && v.journeys)
+    for (const [id, j] of Object.entries(v.journeys)) add("journey", 0, j.name, line(j.blurb), `?ride=${RIDE_KIND[k] || k}:${id}`);
+  add("journey", 0, RIDE_TITLE.journey, "One lap through the heart, the lungs and an organ.", "?ride=follow");
+  for (const g of guide.paths) add("tour", at(g.page), g.title, line(g.blurb), `?guide=${g.id}&step=0`);
+  ps.forEach((p, i) => {
+    const c = p.blocks["organ-content"] || {};
+    for (const [id, s] of Object.entries(c.sections || {})) add("section", i, titleOf(s), line(s.intro), `#${id}`, s.intro);
+    for (const s of Object.values(c.alter?.scenarios || {})) if (s.id) add("scenario", i, s.name, line(s), `?scenario=${s.id}`, s);
+    for (const q of c.questions || []) add("predict", i, name(q.title), "", `#q-${q.id}`);
+    for (const [id, t] of Object.entries(c.parts || {})) add("part", i, titleOf(t), line(t), `?part=${id}`);
+    /* a glossary word once, on the page that uses it most */
+    const text = JSON.stringify(c).toLowerCase();
+    for (const [w, g] of Object.entries(p.blocks["organ-glossary"] || p.blocks["body-glossary"] || {})){
+      const n = (g.match || [w]).reduce((n, m) => n + text.split(m.toLowerCase()).length - 1, 0), k = w.toLowerCase();
+      if (!terms.has(k) || n > terms.get(k).n) terms.set(k, { n, i, w, def: g.def });
+    }
+  });
+  for (const t of terms.values()) add("term", t.i, t.w, squash(t.def), "");
+  /* the Hands-on experiments, from their own menus */
+  for (const [page, file, link] of [["skin", "experiments/skin/care.html", f => `skin/${f}.html`], ["brain", "experiments/brain/cognition.html", f => `brain/cognition.html%23${f}`]])
+    for (const m of read(file).match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/<option value="([a-z]+)"[^>]*>([^<]+)<\/option>/g)) add("hands", at(page), m[2], "A 3D experiment.", `?hands=${link(m[1])}`);
+  return `/* Written by node tools/build-agent-files.mjs from the pages' own content, for static/search.js: don't edit by hand. */\nwindow.HPSearchIndex = {\n"pages": [\n${pages.map(x => JSON.stringify(x)).join(",\n")}\n],\n"items": [\n${items.map(x => JSON.stringify(x)).join(",\n")}\n]};\n`;
+}
+
 /* ---------- build, then write or check ---------- */
 const ps = pages();
 const files = new Map();
@@ -442,6 +493,7 @@ files.set("data/guide.json", read("organs/guide-paths.json"));
 files.set("llms.txt", llms(ps));
 files.set("llms-contents.txt", llmsContents(ps));
 files.set("sitemap.xml", sitemap(ps));
+files.set("static/search-index.js", searchIndex(ps));
 files.set(`skills/${SKILL}.txt`, skillText);
 files.set(`skills/${SKILL}.zip`, zip([[`${SKILL}/`, Buffer.alloc(0)], [`${SKILL}/SKILL.md`, Buffer.from(skillText)]]));
 

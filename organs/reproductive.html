@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../static/version.css">
+<script src="../static/search.js" defer></script>
 <!--
 ================================================================================
  HUMANPHYSIOLOGY — THE REPRODUCTIVE ORGANS (organ deep-dive page, built from _template.html)
@@ -614,6 +615,9 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
 html.calm .op-nav{ display:none; }
 html.calm .op-bar{ flex-wrap:nowrap; gap:10px; padding-top:8px; padding-bottom:8px; }
 html.calm .op-ctrls{ flex-wrap:nowrap; gap:8px; }
+/* a long title gives way, so the controls stay in the window */
+html.calm .op-bar > .op-name{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+html.calm .op-bar > :not(.op-name), html.calm .op-ctrls > *{ flex-shrink:0; }
 html.calm .op-ctrls > .op-ctl > span{ display:none; }
 html.calm .gx-hb{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px 6px 12px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; min-width:0; }
 .gx-hb:hover{ border-color:var(--ink); }

@@ -318,6 +318,9 @@ The guide, Simple and Full, the calm organ and explore pages and focus mode are 
 ### 10.1 The guide
 - *What next* at the foot of each section, if readers need it (it adds to a page meant to be calm).
 
+### 10.2 Search
+- Open: whether readers find and use it, and what they type that finds nothing; a glossary word opens at the top of its page, not where the word is used; the experiments and rides have no Search button of their own.
+
 ### 10.3 Organ and explore pages
 - Simplified: Export stays in the header row rather than in View, since its menu is placed from its button.
 

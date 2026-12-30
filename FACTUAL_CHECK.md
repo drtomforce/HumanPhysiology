@@ -44,7 +44,7 @@ The scope is defined by pattern, not by a list of today's pages, so new pages an
    - the journey arrays `IMPULSES` (fibre types, conduction speeds, synaptic delays), `CASCADES` (hormone timings), `MOLECULES` and `BREATHS` (partial pressures), `BITES` and `URINES`, and every journey array a new system adds;
    - the values `Physio.at()` derives: cardiac output, Fick venous O₂ and the organ flow split;
    - the numbers inside the animation modules (`Rhythm`, `Scene`, `Nerves`, `Digestion`, `Urinary` and the rides).
-3. **Organ-page models**: the parameters of each "how it works" simulation (the page's constants and functions), the `alter.scenarios` values (JSON), and the healthy references passed to `OrganPage.delta()`.
+3. **Organ-page models**: the parameters of each "how it works" simulation (the page's constants and functions), the `alter.scenarios` values and `look` lines (JSON; does the figure really do what the line says?), and the healthy references passed to `OrganPage.delta()`.
 4. **Text drawn outside the JSON**: hero stats, fact pins, figure labels and the part-inspector text.
 5. **`README.md`**: each new page adds a row of claims to the organ table.
 
@@ -349,7 +349,7 @@ The Source column uses ids from [`fact-check/sources.json`](#sources). Fill in e
 
 ## Status
 
-One row per page or system, in order of exposure: the body view is what every reader sees first. ✅ means every ledger row is `ok`, `fixed`, `n/a` or filed. Items is the ledger's row count at the last full check; `node fact-check/scan.mjs` gives today's, and `fact-check.html` shows the live per-section counts from `fact-check/status.js`.
+One row per page or system, in order of exposure: the body view is what every reader sees first. ✅ means every ledger row is `ok`, `fixed`, `n/a` or filed, leaving aside the scenarios' *what to watch* lines, which have their own row (8w). Items is the ledger's row count at the last full check; `node fact-check/scan.mjs` gives today's, and `fact-check.html` shows the live per-section counts from `fact-check/status.js`.
 
 Keep this table short: update a row's date and issues, and add a row when a new page or system lands. While a page is in progress, its items read `<checked> of <total>` and its name ends with `— next: <part>`. What a run checked, fixed and looked up goes in its commit message. The run-by-run notes kept here up to 2026-12-03 are in git: `git show a5d8d2e:FACTUAL_CHECK.md`.
 
@@ -395,6 +395,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-27 | #169, #170 |
 | 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
+| 8w | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) — next: all pages, starting with the heart | 0 of 339 | | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

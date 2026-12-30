@@ -659,6 +659,8 @@ html.calm .alt-act{ flex:none; }
   .gx-viewpop .op-ctl:last-child{ grid-template-columns:auto 1fr; }
   .gx-viewpop .op-ctl:last-child > span{ grid-column:1 / -1; }
 }
+/* here, not in static/search.js: a header too wide before that loads widens the phone's viewport past 380 px */
+@media (max-width: 380px){ html.calm .op-back::after{ content:none; } html.calm .op-back{ padding:6px 10px; } }
 @media (prefers-reduced-motion: reduce){ html.calm .op-top{ transition:none; } }
 
 /* ---------- 2. On this page, and Related pages ---------- */
@@ -751,6 +753,8 @@ html.calm.gx-focus .gx-dock{ display:flex; flex-direction:column; position:fixed
 .gx-dk-leave{ flex:none; padding:5px 10px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font:500 12px var(--sans); cursor:pointer; }
 .gx-dk-leave:hover{ border-color:var(--ink); }
 .gx-dk-list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:8px; padding:4px 12px 12px; overflow:auto; }   /* minmax(0, …): a long caption ellipsises instead of widening the column */
+.gx-dock .op-show{ flex:none; margin:0 12px 8px; width:auto; max-width:none; padding:9px 11px 11px; border:1px solid var(--line-strong); border-radius:12px; background:var(--surface); overflow:hidden; }
+.gx-dock .op-look{ flex:1 1 100%; font-size:14px !important; }
 .gx-dk-none{ margin:0; font-size:13px; color:var(--muted); }
 .gx-dk-pin[hidden]{ display:none !important; }
 .gx-dk-pin{ margin:0 12px 8px; padding:10px 12px; border:2px solid var(--gx); border-radius:14px; background:color-mix(in srgb, var(--gx) 8%, var(--surface)); }
@@ -777,6 +781,11 @@ html.calm.gx-focus .gx-dock{ display:flex; flex-direction:column; position:fixed
   .gx-dk-tog svg{ flex:none; transition:transform .2s; }
   .gx-dock.open .gx-dk-tog svg{ transform:rotate(180deg); }
   .gx-dock:not(.open) .gx-dk-list{ display:none; }
+  .gx-dock .op-show{ flex-wrap:nowrap; }
+  .gx-dock .op-look{ flex:1 1 0; font-size:13px !important; }
+  .gx-dock .op-show.on .op-look{ display:none; }
+  .gx-dock .op-said{ flex:1 1 0; order:0; white-space:normal; }
+  .gx-dock:not(.open) .gx-dk-pin:not([hidden]) ~ .op-show, .gx-dock:not(.open):has(.gx-dk-pin:not([hidden])) .op-show{ display:none; }
   .gx-dk-list{ grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); }
   .gx-dock:not(.open) .gx-dk-pin{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:6px 10px; }
   .gx-dock:not(.open) .gx-dk-pin .gx-pk, .gx-dock:not(.open) .gx-dk-pin .gx-pc{ display:none; }
@@ -988,6 +997,14 @@ a{ color:inherit; }
 .alt-act{ display:flex; gap:6px; margin-left:auto; }
 .alt-btn{ border:1px solid var(--line-strong); background:transparent; border-radius:999px; padding:4px 11px; font-size:12.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
 .alt-btn:hover{ background:var(--surface-2); }
+.op-show{ position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding-top:6px; padding-bottom:8px; font-family:var(--sans); }
+.op-show[hidden], .op-said[hidden]{ display:none; }
+.op-show p{ margin:0; font-size:13.5px; line-height:1.4; }
+.op-look{ flex:0 1 auto; min-width:0; }
+.op-said{ flex:1 1 100%; order:3; min-width:0; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.op-show .alt-btn{ flex:none; }
+.op-show-bar{ position:absolute; left:0; right:0; bottom:0; height:3px; overflow:hidden; }
+.op-show-bar i{ display:block; height:100%; width:0; background:var(--sel); }
 .alt-btn.strong{ background:var(--ink); color:var(--surface); border-color:var(--ink); }
 .alt-scen{ border-top:1px solid var(--line); padding-top:10px; padding-bottom:12px; }
 .alt-scen[hidden]{ display:none; }
@@ -1117,6 +1134,7 @@ html.gx-trayed{ --figz-tray:var(--gx-tray-h, 48px); }
   .alt-list{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
   .alt-list::-webkit-scrollbar{ display:none; }
   .alt-title span, .alt-to, .alt-btn[data-alt-share]{ display:none; }
+  .op-alter .alt-title{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; display:block; } .op-alter .alt-title i{ display:inline-block; margin-right:7px; }
   .alt-scen-list{ max-height:50vh; overflow-y:auto; }
 }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
@@ -2938,6 +2956,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "fatty",
     "watch": ["metabFig", "liver3d", "gngp", "share", "vldl"],
+    "look": "Watch more fat leave the liver, made from the extra sugar.",
     "starter": true,
     "group": "Liver damage",
     "carry": [{"page": "pancreas", "scenario": "ir", "ms": "the body resisting insulin", "college": "insulin resistance, still compensated"}],
@@ -2952,6 +2971,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "cirrhosis",
     "watch": ["liver3d", "lobule3d", "bileFig", "hvpg", "shunt", "func", "tb"],
+    "look": "Watch the pressure build in front of the scarred liver, and blood find its way round it.",
     "group": "Liver damage",
     "carry": [{"page": "spleen", "scenario": "hypersplenism", "ms": "a big spleen from the back-pressure", "college": "congestive splenomegaly, hypersplenism"}, {"page": "blood", "scenario": "cirrhosis", "ms": "bleeding more easily", "college": "fewer clotting factors and platelets"}],
     "name": "Cirrhosis with portal hypertension",
@@ -2964,6 +2984,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "alcohol",
     "watch": ["etohChart", "liver3d", "hvpg", "bac", "func"],
+    "look": "Watch how high the alcohol peaks, and how long it takes to clear.",
     "starter": true,
     "group": "Liver damage",
     "name": "Alcohol-related liver disease",
@@ -2978,6 +2999,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "hepatitis",
     "watch": ["bileFig", "lobule3d", "balt", "tb", "func"],
+    "look": "Watch bilirubin back up, and ALT leak out of the injured cells.",
     "group": "Liver damage",
     "name": "Acute viral hepatitis",
     "params": {
@@ -2989,6 +3011,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "stone",
     "watch": ["bileFig", "tb", "cb", "alp", "vitk"],
+    "look": "Watch the blocked duct send conjugated bilirubin back into the blood.",
     "starter": true,
     "group": "Bile and bilirubin",
     "name": "A gallstone in the common bile duct",
@@ -3001,6 +3024,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "overdose",
     "watch": ["paraChart", "detoxFig", "nec", "alt", "inr", "func"],
+    "look": "Watch the glutathione run out first, then the liver cells start to die.",
     "group": "Poisons and antidotes",
     "name": "A paracetamol overdose, no treatment",
     "params": {
@@ -3012,6 +3036,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "nac",
     "watch": ["paraChart", "detoxFig", "gsh", "nec", "alt"],
+    "look": "Watch the glutathione come back, and far fewer cells die.",
     "group": "Poisons and antidotes",
     "name": "The same overdose, NAC at 8 hours",
     "params": {
@@ -3024,6 +3049,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "fast",
     "watch": ["dayChart", "metabFig", "gly", "gngp", "ket", "hgo"],
+    "look": "Watch the glycogen empty, then new glucose and ketones take over.",
     "group": "Fuel",
     "name": "Three days without food",
     "params": {
@@ -3035,6 +3061,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "gilbert",
     "watch": ["bileFig", "tb", "ucb"],
+    "look": "Watch only the unconjugated bilirubin rise: the liver's one slow step.",
     "group": "Bile and bilirubin",
     "name": "Gilbert’s syndrome, fasting",
     "params": {
@@ -3047,6 +3074,7 @@ canvas.trace{ display:block; width:100%; }
    {
     "id": "haem",
     "watch": ["bileFig", "tb", "ucb", "uuro"],
+    "look": "Watch the unconjugated bilirubin rise: more comes in than the liver can handle.",
     "group": "Bile and bilirubin",
     "name": "Haemolytic anaemia",
     "params": {
@@ -4227,7 +4255,7 @@ function delta(now, ref, digits = 0){
   return `<span class="delta" data-units-diff title="Compared with a healthy one: ${esc((Math.round(ref * f) / f).toFixed(digits))}">${d > 0 ? "▲" : "▼"}${(Math.round(Math.abs(d) * f) / f).toFixed(digits)}</span>`;
 }
 function renderAlter(){
-  const bar = $(".op-alter"); if (!ALT || !bar) return;
+  const bar = $(".op-alter"); if (!ALT || !bar || show) return;
   const items = ALT.items() || [], byId = Object.fromEntries(items.map(i => [i.id, i])), reach = {};
   $$("[data-section]").forEach(s => {
     const box = $("[data-because]", s); if (!box) return;
@@ -4256,6 +4284,7 @@ function renderAlter(){
     putHTML(panel, `<p class="alt-scen-h">Start from a ready-made case. It replaces your current changes.</p><div class="alt-scen-list">${scs.map(sc =>
       `<button type="button" data-alt-scen="${esc(sc.id)}" aria-pressed="${!!(on && on.id === sc.id)}"><b>${esc(sc.name)}</b><span>${esc(levelText(sc))}</span></button>`).join("")}</div>`);
   }
+  renderShow();
   renderCarry(on);
   syncPredict(on);
 }
@@ -4269,17 +4298,100 @@ function urlParams(){
   return p;
 }
 function writeURL(now){
-  if (!ALT || !ALT.toParams) return;
+  if (!ALT || !ALT.toParams || show) return;
   /* the write reads the state when it runs, so a pending one is kept rather than pushed back:
      a page that calls altered() every few hundred ms (the heart's stenosis status) must not starve it */
   const go = () => {
     clearTimeout(urlTimer); urlTimer = 0;
+    if (show) return;
     const p = urlParams();
     try { history.replaceState(history.state, "", location.pathname + "?" + p.toString() + location.hash); } catch(e){}
   };
   if (now) go(); else if (!urlTimer) urlTimer = setTimeout(go, 250);
 }
-function altered(){ renderAlter(); writeURL(); }
+function altered(){ if (show) return; renderAlter(); writeURL(); }
+
+/* ---------- show the change: a scenario played from healthy, with one line saying what to watch ----------
+   A scenario's look is that line. Show the change resets the page to healthy, then applies the scenario's params through
+   the page's own model in about five seconds: switches one at a time, then the params that drive a slider glide together
+   from the slider's healthy value. While it plays the changes bar, the address and focus mode stay as they are for the
+   scenario (altered() waits), and it always ends on applyScenario(), so the page is exactly the scenario again. Using
+   any other control ends it at once. With Reduce motion nothing glides: the button switches between before and after. */
+const SHOW = { ms: 5000, healthy: 800, hold: 1500, each: 900 };
+let show = null, showNode = null;
+const stillMotion = () => reducedMotion || document.documentElement.classList.contains("rm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sliders = () => $$("input[type=range]").map(n => ({ n, v: +n.value }));
+function applyParams(o){ ALT.fromParams(new URLSearchParams(Object.entries(o).map(([k, v]) => [k, String(v)]))); if (ALT.sync) ALT.sync(); }
+/* the steps from healthy to the scenario: {k, v} for a switch, {k, a, b, step} for a slider. Leaves the page healthy */
+function showPlan(sc){
+  const P = Object.entries(sc.params || {}).filter(([k]) => k !== "hour" && k !== "level");
+  ALT.reset(); if (ALT.sync) ALT.sync();
+  const before = sliders();
+  applyParams(Object.fromEntries(P));
+  const moved = before.map(({ n, v }) => ({ n, a: v, b: +n.value, step: parseFloat(n.step) || 1 })).filter(m => m.n.isConnected && m.a !== m.b);
+  ALT.reset(); if (ALT.sync) ALT.sync();
+  const flips = [], glides = [];
+  for (const [k, v] of P){
+    const x = String(v).trim() === "" ? NaN : Number(v), i = moved.findIndex(m => Math.abs(m.b - x) <= m.step / 2);
+    if (i < 0) flips.push({ k, v }); else { const m = moved.splice(i, 1)[0]; glides.push({ k, a: m.a, b: x, step: m.step }); }
+  }
+  return { flips, glides };
+}
+function showStart(){
+  const sc = ALT && changed() ? activeScenario() : null; if (!sc || show) return;
+  show = { id: sc.id, still: stillMotion(), t: 0, last: performance.now(), key: "", said: "Before", raf: 0 };
+  Object.assign(show, showPlan(sc));
+  if (show.still){ renderShow(); return; }
+  const n = show.flips.length, lead = show.glides.length ? SHOW.healthy : SHOW.hold;
+  show.at = show.flips.map((_, i) => lead + i * SHOW.each);
+  show.from = lead + n * SHOW.each;
+  show.end = show.glides.length ? Math.max(SHOW.ms, show.from + 2500) : show.from;
+  renderShow();
+  show.raf = requestAnimationFrame(showFrame);
+}
+function showFrame(now){
+  if (!show) return;
+  show.t += Math.min(1000, Math.max(0, now - show.last)); show.last = now;   /* a hidden tab doesn't run it to the end */
+  if (show.t >= show.end){ showEnd(); return; }
+  const o = {};
+  show.flips.forEach((f, i) => { if (show.t >= show.at[i]) o[f.k] = f.v; });
+  if (show.t > show.from){
+    const x = Math.min(1, (show.t - show.from) / (show.end - show.from - 200)), e = x * x * (3 - 2 * x);
+    for (const g of show.glides){ const d = (String(g.step).split(".")[1] || "").length; o[g.k] = x >= 1 ? g.b : +(g.a + Math.round((g.b - g.a) * e / g.step) * g.step).toFixed(d); }
+  }
+  const key = JSON.stringify(o);
+  if (key !== show.key){
+    show.key = key; applyParams(o);
+    const items = ALT.items() || []; show.said = items.length ? items.map(i => i.label).join(" · ") : "Before";
+  }
+  renderShow();
+  show.raf = requestAnimationFrame(showFrame);
+}
+function showEnd(){
+  if (!show) return;
+  const id = show.id; cancelAnimationFrame(show.raf);
+  applyScenario(id); show = null;
+  altered();
+}
+/* the line and the button: under the changes bar, or in focus mode's dock (FOCUS JS moves the node there) */
+function renderShow(){
+  const sc = ALT && changed() ? activeScenario() : null, id = show ? show.id : sc && sc.id, on = id && scenarios().find(x => x.id === id);
+  if (!on){ if (showNode) showNode.hidden = true; return; }
+  if (!showNode){
+    showNode = document.createElement("div"); showNode.className = "wrap op-show"; showNode.setAttribute("role", "group"); showNode.setAttribute("aria-label", "Show the change");
+    showNode.innerHTML = `<p class="op-look"></p><p class="op-said" hidden></p><button type="button" class="alt-btn strong" data-show></button><i class="op-show-bar"><i></i></i>`;
+    $("[data-show]", showNode).addEventListener("click", () => show ? showEnd() : showStart());
+    const bar = $(".op-alter"), panel = $(".alt-scen", bar); panel ? panel.before(showNode) : bar.append(showNode);
+    /* any other control ends the play first, so it acts on the scenario itself */
+    const other = e => { if (show && e.target.closest && !e.target.closest("[data-show], .gx-dk-tog") && e.target.closest("button, a[href], input, select, textarea, [data-part], [role=slider]") && !(e.type === "keydown" && ["Tab", "Shift", "Control", "Alt", "Meta"].includes(e.key))) showEnd(); };
+    for (const t of ["pointerdown", "keydown", "click"]) document.addEventListener(t, other, true);
+  }
+  showNode.hidden = false; showNode.classList.toggle("on", !!show);
+  putHTML($(".op-look", showNode), esc(levelText(on.look) || ""));
+  const said = $(".op-said", showNode); said.hidden = !show; putHTML(said, show ? esc(show.said) : "");
+  putHTML($("[data-show]", showNode), show ? (show.still ? "Show after" : "Skip") : stillMotion() ? "Show before" : "Show the change");
+  $(".op-show-bar > i", showNode).style.width = show && !show.still ? Math.min(100, show.t / show.end * 100).toFixed(1) + "%" : "0";
+}
 
 /* ---------- animation loop ---------- */
 const ticks = [];
@@ -9242,11 +9354,18 @@ drawCharts();
     if (!same) applyFolds();
     dock(); tour();
   }
+  /* the engine's Show the change row sits in the dock while there is one */
+  function placeShow(d){
+    const n = $(".op-show"); if (!n) return;
+    if (d){ if (n.parentElement !== d) $(".gx-dk-head", d).after(n); }
+    else { const bar = $(".op-alter"), p = $(".alt-scen", bar); if (n.parentElement !== bar) p ? p.before(n) : bar.append(n); }
+  }
   function exit(){
     if (!html.classList.contains("gx-focus") && !$(".gx-dock")) return;
     cur = null; reached = new Set(); opened.clear(); pin = null;
     html.classList.remove("gx-focus", "gx-docked", "gx-trayed");
     applyFolds();
+    placeShow(null);
     const d = $(".gx-dock"); if (d) d.remove();
     const t = $(".gx-tour"); if (t) t.remove();
     dockKeys = ""; dispatchEvent(new Event("resize"));
@@ -9322,10 +9441,12 @@ drawCharts();
       d = document.createElement("aside"); d.className = "gx-dock"; d.setAttribute("role", "complementary"); d.setAttribute("aria-label", "What changed");
       d.innerHTML = `<div class="gx-dk-head"><button type="button" class="gx-dk-tog" aria-expanded="false"><span class="gx-dk-t"></span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="gx-dk-leave">Leave focus</button></div><div class="gx-dk-pin" hidden></div><div class="gx-dk-list"></div>`;
       document.body.append(d);
+      d.addEventListener("click", e => { if (e.target.closest("[data-show]") && !d.classList.contains("open") && !WIDE.matches) $(".gx-dk-tog", d).click(); });
       $(".gx-dk-tog", d).addEventListener("click", () => { const o = !d.classList.contains("open"); d.classList.toggle("open", o); $(".gx-dk-tog", d).setAttribute("aria-expanded", String(o)); pad(); });
       $(".gx-dk-leave", d).addEventListener("click", () => { left = cur; exit(); });
       $(".gx-dk-pin", d).addEventListener("click", e => { if (e.target.closest("[data-gx-back]")){ const id = pin; pin = null; paintPin(); const c = document.getElementById("q-" + id); if (c){ C.reveal(c); c.scrollIntoView({ behavior: smooth(), block: "start" }); flash(c); } } });
     }
+    placeShow(d);
     const sc = scenarios().find(x => x.id === cur), list = picks();
     const keys = list.map(p => p.k).join("|");
     $(".gx-dk-t", d).innerHTML = `What changed <span>· ${esc(sc ? sc.name : "")}</span><em>${list.length}</em>`;
@@ -9343,7 +9464,7 @@ drawCharts();
     const was = html.classList.contains("gx-docked") + "," + html.classList.contains("gx-trayed");
     html.classList.toggle("gx-docked", !!d && wide);
     html.classList.toggle("gx-trayed", !!d && !wide);
-    if (d && !wide) html.style.setProperty("--gx-tray-h", $(".gx-dk-head", d).offsetHeight + ($(".gx-dk-pin", d).hidden ? 0 : $(".gx-dk-pin", d).offsetHeight) + "px");
+    if (d && !wide) html.style.setProperty("--gx-tray-h", $(".gx-dk-head", d).offsetHeight + ($(".op-show", d) ? $(".op-show", d).offsetHeight + 8 : 0) + ($(".gx-dk-pin", d).hidden ? 0 : $(".gx-dk-pin", d).offsetHeight) + "px");
     if (was !== html.classList.contains("gx-docked") + "," + html.classList.contains("gx-trayed")) dispatchEvent(new Event("resize"));
   }
   WIDE.addEventListener("change", () => { if (focusOn()) pad(); });

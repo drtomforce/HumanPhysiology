@@ -39,7 +39,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 3. **Three interactive "how it works" sections**, each driven by a real (simplified) model rather than canned animation, with sliders or controls.
 4. **Body-systems lens** covering all ten systems, each linking back to the body with `?live=<system>`.
 5. **Changes bar** through `OrganPage.alter()`: every control registers a change, lists the sections it reaches, and adds a "Because of …" note there. Undo, reset and a shareable link all work.
-6. **Scenarios** (`alter.scenarios`): 4–6 ready-made cases that set several controls at once.
+6. **Scenarios** (`alter.scenarios`): 4–6 ready-made cases that set several controls at once. Each has a `look` line: one sentence starting with *Watch*, about something that visibly changes in the first figure of its `watch` list, checked against that figure while *Show the change* plays (`node tests/show-change-check.mjs <page>` fails without one).
 7. **Healthy reference** through `OrganPage.delta()`: dashed healthy traces, ▲/▼ readouts and the healthy value in the hero stats.
 8. **Wired into `index.html`**: an entry in `ORGAN_PAGES`, links in both directions that carry `level` and `hour`, and glossary terms for every new word; then `node tools/build-agent-files.mjs`, so the page has its text and data files and is in `llms.txt`.
 9. **README** updated with a row for the page in the organ table: one line, what you can do there.
@@ -298,7 +298,7 @@ The format is documented above `buildPredict()` in `organs/_template.html`; `nod
 On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), and a scenario acts in sections up to 7,500 px below the changes bar. Focus mode ([10.3](#103-organ-and-explore-pages)) shows what it changes in a dock beside the page.
 
 ### 7.2 Focus mode
-- Open: one line on each scenario saying what to watch in the first figure of its dock (Lab idea 3 in [11](#11-lab-what-the-videos-teach)).
+- Open: fact-check the *what to watch* lines (`look` on each scenario; 339 rows, all `unchecked` in the ledger; row 8w of the [status table](FACTUAL_CHECK.md#status)). They were written from the readouts and figures of each scenario before and after, not from sources.
 - Not planned: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
 
 ## 8. Readable by AI agents and search
@@ -332,8 +332,8 @@ A first pass (2026-12-23) read the shot lists of all 156 video projects. Each is
 
 1. **Labels that can be read on a phone.** *Enlarge* is on every figure with small labels (see the README). Open: whether readers find it; and whether tapping one panel to fill the width, the prototype in [`lab/stories/`](lab/stories/README.md), suits the figures made of panels (`obFig`, `mapFig`) better than swiping.
 2. **A part's text where the reader is looking.** Eleven videos pick a part, then move to its text. On a phone the text opened below the screen in two of the five figures measured: `bileFig` (liver) and `loopFig` (blood). Try: the first sentence directly under the figure. Measure the other figures first.
-3. **Say what to watch.** The videos point at one thing ("Watch the blue line: body mass lost"). Focus mode already shows the figure that matters for each scenario; try adding one such line above it, using the videos' wording as a first draft ([7.2](#72-focus-mode)).
-4. **Play the change.** Nineteen videos move a slider on an organ or explore page, because the change explains more than the end state. On the site a scenario jumps to its end, and the figure that matters can stand still: the density chart in bones `astronaut`, the sun figure in skin `wintersun`, the focusing figure in eyes `myopia`. Try: a *Show the change* button that glides from healthy to the scenario in about 5 seconds; with *Reduce motion*, a before and after instead.
+3. **Say what to watch.** Every scenario has one such line (see the README). Open: whether readers read it, and whether the videos' own wording is better.
+4. **Play the change.** *Show the change* plays every scenario from healthy (see the README). About a quarter of the scenarios only flip switches, so they step rather than glide. Open: whether readers find it, whether it should play by itself the first time, and whether a figure should morph between the two states when there is no slider to glide.
 5. **Short stories across pages.** 93 videos use more than one page, usually in four or five steps of a sentence or two, and the series end by naming what comes next. Try three as guide paths, which can already cross pages ([10.1](#101-the-guide)): a bite of bread until it is breathed out, a fright until the goosebumps, and why urine is yellow. 57 videos also raise the reading level as they go: try that in one story.
 6. **Start from an everyday question.** Many videos open with one ("Why do you shiver when you're hot?"). The body's side panel has 26, one for each explore and organ page, folded in Simple. Open: whether readers find and use them.
 

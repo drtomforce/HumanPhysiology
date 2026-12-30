@@ -1145,6 +1145,20 @@ a{ color:inherit; }
 
 .foot{ border-top:1px solid var(--line); margin-top:40px; padding-top:20px; padding-bottom:40px; color:var(--muted); font-size:13px; display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; }
 
+/* a figure whose labels are too small to read (a phone): Enlarge makes it wider than the page, and it scrolls sideways */
+.figz{ overflow-x:auto; overscroll-behavior-x:contain; border-radius:10px; }
+html.gx-trayed{ --figz-tray:var(--gx-tray-h, 48px); }
+.figz:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+.figz > svg{ width:var(--figz-w) !important; height:auto !important; max-width:none !important; max-height:none !important; margin:0 !important; }
+.figz-bar{ display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:8px; font-family:var(--sans); font-size:13px; color:var(--muted); }
+.figz-bar[hidden]{ display:none; }
+.figz-bar button{ min-height:44px; padding:0 16px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
+.figz-bar.on{ position:sticky; bottom:calc(var(--figz-tray, 0px) + 10px); z-index:5; pointer-events:none; }
+.figz-bar.on > *{ pointer-events:auto; box-shadow:0 2px 10px rgba(0,0,0,.16); }
+.figz-bar span{ padding:5px 12px; border-radius:999px; background:var(--surface); }
+.figz-bar:not(.on) span{ display:none; }
+@media print{ .figz-bar{ display:none; } .figz > svg{ width:100% !important; } }
+
 @media (max-width: 980px){
   .hero{ grid-template-columns:minmax(0,1fr); gap:18px; }
   .sec-grid{ grid-template-columns:minmax(0,1fr); }
@@ -3773,8 +3787,82 @@ function describeAll(){
 function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last){ d.last = s; d.text.data = s; } }
 setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
 document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
+/* Enlarge: on a narrow screen a figure is drawn so small that its labels can't be read. Each SVG figure whose smallest
+   label is under FIGZ.small px gets a button that draws it wide enough for that label to be FIGZ.want px, in a box that
+   scrolls sideways. The figure itself is moved into the box, not copied, so it stays live and its parts can be tapped;
+   its viewBox is untouched, so an export still shows the whole figure. */
+const FIGZ = { small: 8, want: 11.5, max: 2.6, narrow: 900 }, figz = new Map();
+/* px per unit of the drawing now, and the smallest label's px; null when it isn't on screen or has no labels */
+function figLabels(svg){
+  const m = svg.getBoundingClientRect().width > 1 && svg.getScreenCTM(); if (!m) return null;
+  let min = Infinity;
+  for (const t of svg.querySelectorAll("text")){
+    if (!t.textContent.trim()) continue;
+    const c = t.getScreenCTM(); if (!c) continue;
+    const cs = getComputedStyle(t); if (cs.visibility === "hidden") continue;
+    const px = parseFloat(cs.fontSize) * Math.hypot(c.a, c.b); if (px > 0) min = Math.min(min, px);
+  }
+  return min < Infinity ? { scale: Math.hypot(m.a, m.b), min } : null;
+}
+function figzCheck(svg){
+  const z = figz.get(svg);
+  if (z.box){ if (svg.getBoundingClientRect().width < 1) figzClose(svg); return; }   /* switched to 3D */
+  const l = innerWidth <= FIGZ.narrow ? figLabels(svg) : null, need = !!l && l.min < FIGZ.small;
+  if (need && !z.bar){
+    z.name = svg.dataset.exportName || "the figure";
+    z.bar = document.createElement("div"); z.bar.className = "figz-bar";
+    z.bar.innerHTML = `<span>Swipe sideways</span><button type="button"></button>`;
+    z.btn = z.bar.lastChild;
+    z.say = on => { z.btn.textContent = on ? "Whole figure" : "Enlarge"; z.btn.setAttribute("aria-label", `${z.btn.textContent}: ${z.name}`); z.bar.classList.toggle("on", on); };
+    z.say(false);
+    z.btn.addEventListener("click", () => z.box ? figzClose(svg) : figzOpen(svg));
+    svg.after(z.bar);
+  }
+  if (z.bar) z.bar.hidden = !need;
+}
+function figzOpen(svg){
+  const z = figz.get(svg), l = figLabels(svg), vb = svg.viewBox.baseVal; if (!l || !vb.width) return;
+  z.box = document.createElement("div"); z.box.className = "figz"; z.box.tabIndex = 0;
+  z.box.setAttribute("role", "group"); z.box.setAttribute("aria-label", `${z.name}, enlarged. Scrolls sideways.`);
+  z.box.style.setProperty("--figz-w", Math.round(vb.width * l.scale * Math.min(FIGZ.max, FIGZ.want / l.min)) + "px");
+  svg.before(z.box); z.box.append(svg); z.say(true);
+  if (!figzShow(svg)) z.box.scrollLeft = (z.box.scrollWidth - z.box.clientWidth) / 2;
+  figzInView(z.box);
+}
+function figzClose(svg){
+  const z = figz.get(svg); if (!z.box) return;
+  z.box.replaceWith(svg); z.box = null; z.say(false); figzCheck(svg); figzInView(svg);
+}
+/* bring the selected part into the box, when there is one and it is out of it */
+function figzShow(svg){
+  const z = figz.get(svg), p = svg.querySelector(".is-sel"); if (!p) return false;
+  const r = p.getBoundingClientRect(), b = z.box.getBoundingClientRect();
+  if (r.left < b.left || r.right > b.right) z.box.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
+  return true;
+}
+/* if its top has gone above the bars that stay at the top of the window, bring it back under them */
+function figzInView(n){
+  if (!n.getBoundingClientRect().width) return;
+  const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--op-stick")) || 0, top = n.getBoundingClientRect().top;
+  if (top < head) scrollBy(0, top - head - 12);
+}
+const figzSeen = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => figzCheck(e.target))) : { observe(){} };
+function figzAll(){
+  $$(".fig svg[data-export-name], .panel svg[data-export-name]").forEach(s => { if (!figz.has(s)){ figz.set(s, {}); figzSeen.observe(s); } figzCheck(s); });
+}
+let figzWide = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === figzWide) return;
+  figzWide = innerWidth; figz.forEach((z, s) => z.box ? figzClose(s) : figzCheck(s));
+});
+/* a part picked from the text beside an enlarged figure */
+document.addEventListener("click", e => {
+  const sec = e.target.closest && e.target.closest("[data-section]"); if (!sec) return;
+  figz.forEach((z, s) => { if (z.box && sec.contains(s) && !s.contains(e.target) && !z.bar.contains(e.target)) requestAnimationFrame(() => { if (z.box) figzShow(s); }); });
+});
+
 let a11yT = 0;
-function a11y(){ a11yT = 0; keyable(); roveTerms(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
+function a11y(){ a11yT = 0; keyable(); roveTerms(); figzAll(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
 document.addEventListener("input", e => { if (e.target.matches && e.target.matches("input[type=range]")) requestAnimationFrame(() => sliderText(e.target)); }, true);
 new MutationObserver(a11yLater).observe(document.body, { childList: true, subtree: true });

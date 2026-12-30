@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export async function checkLarynx(browser,base,dir,timed=true){
-  const files=await Promise.all(["model","simulation","page","signals"].map(name=>readFile(new URL("../larynx/"+name+".js",import.meta.url))));
+  const files=await Promise.all(["model","simulation","page","signals","quest"].map(name=>readFile(new URL("../larynx/"+name+".js",import.meta.url))));
   assert(files.reduce((n,f)=>n+f.length,0)<60000);
   const page=await browser.newPage({viewport:{width:1250,height:940}});
   const errors=[];
@@ -59,9 +59,9 @@ export async function checkLarynx(browser,base,dir,timed=true){
   assert(stats.peak<1&&stats.peak>.1&&stats.seen>=5);
   assert(stats.closed===0&&stats.open>0&&Math.abs(stats.hz-130)<1);
   console.log("larynx",faces,"faces, audio",stats);
-  async function download(suffix){
+  async function download(suffix,selector="#save"){
     const waiting=page.waitForEvent("download");
-    await page.click("#save");
+    await page.click(selector);
     const file=await waiting;
     assert(file.suggestedFilename().endsWith(suffix));
     const data=await readFile(await file.path());
@@ -145,17 +145,99 @@ export async function checkLarynx(browser,base,dir,timed=true){
     }
     await session.send("Emulation.setCPUThrottlingRate",{rate:1});
   }
+  await page.click("#reset");
+  await checkQuest(page,capture,download);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.reload();await page.waitForSelector("#parts button");
   assert(await page.evaluate(n=>!running&&organ.low&&organ.faceCount<n&&document.documentElement.scrollWidth<=innerWidth,faces));
   await capture("phone");
+  await page.click("#start");
+  await page.click("#parts button[value='4']");
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!running));
+  await capture("quest-phone");
+  await page.click("#exit");
   await page.click("#animate");
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   await page.waitForFunction(()=>!visible);
   const frozen=await page.evaluate(()=>phaseNow);
   await page.waitForTimeout(180);
   assert.equal(await page.evaluate(()=>phaseNow),frozen);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForFunction(previous=>visible&&phaseNow!==previous&&$("parts").children.length>0,frozen);
   assert.deepEqual(errors,[]);
   await page.close();
+}
+
+async function checkQuest(page,capture,download){
+  const tap=selector=>page.click(selector);
+  const check=()=>tap("#advance");
+  const success=()=>page.isVisible("#feedback.success");
+  // Include a filter-only change. Resetting the lab can reuse the same
+  // mechanics buffers, but must preserve the visitor's vowel and controls.
+  await tap("#vowels button:nth-child(3)");
+  await tap("#panes button:nth-child(4)");
+  await tap("#start");
+  assert(await page.isDisabled("#advance"));
+  const wrong=page.locator("#parts button[value='3']");
+  await wrong.focus();
+  await page.setViewportSize({width:1220,height:940});
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+  assert(await wrong.evaluate(b=>document.activeElement===b));
+  await page.keyboard.press("Enter");
+  await check();
+  await page.setViewportSize({width:1250,height:940});
+  assert(!await success());
+  await tap("#parts button[value='4']");await check();
+  assert(await success());
+  await check();
+  assert(await page.evaluate(()=>!state.on&&state.pressure===0));
+  await check();assert(!await success());
+  await page.fill("#p1","5");
+  assert(await page.evaluate(()=>state.on&&!state.gesture&&running&&cam.view===2));
+  await check();assert(await success());await check();
+  assert(await page.evaluate(()=>!running&&cam.view===1));
+  await check();assert(!await success());
+  await page.fill("#phase","950");await check();
+  assert(await success());
+  await check();
+  assert(await page.isDisabled("#advance"));
+  assert(await page.evaluate(()=>cam.view===3));
+  await tap("#predict button:last-child");await check();
+  assert(!await success());
+  const goal=parseInt(await page.innerText("#target"));
+  await page.fill("#p4",String(Math.round(60+(goal-150)/.91)));
+  await check();assert(await success());
+  const matched=await page.evaluate(()=>state.hz);
+  await capture("pitch-game");await check();
+  const answer=await page.evaluate(()=>Voice.vowels.findIndex(v=>v[0]===parseInt($("pair").textContent)));
+  assert([0,2,4].includes(answer));
+  await tap('#choices button[value="'+(answer+2)%6+'"]');
+  assert(await page.evaluate(()=>!source));
+  await check();assert(!await success());
+  await tap("#mystery");
+  await page.waitForFunction(()=>source&&!source.node.loop);
+  assert(await page.evaluate(id=>{
+    const ref=Voice.synth({...state,fm:Voice.vowels[id]},rate);
+    return source.node.buffer.getChannelData(0).every((s,i)=>s===ref[i]);
+  },answer));
+  await tap('#choices button[value="'+answer+'"]');
+  await check();assert(await success());
+  assert(await page.isVisible("#shape canvas"));
+  await check();
+  assert(await page.isVisible("#finish"));
+  assert.equal(await page.evaluate(()=>state.hz),matched);
+  assert.equal(await page.evaluate(()=>vowel),answer);
+  await tap(".tabs button:nth-child(3)");
+  assert.equal((await download(".wav","#clip")).length,44+2*88200);
+  await capture("finish");
+  await tap("#reset");
+  assert.equal(await page.evaluate(()=>state.hz),matched);
+  assert.equal(await page.locator("#trail .done").count(),5);
+  await tap("#again");
+  assert.equal(await page.locator("#trail .done").count(),0);
+  await tap("#exit");
+  assert(await page.evaluate(()=>vowel===2&&state.fm[0]===270&&!playing&&!source&&!running));
+  assert(await page.isVisible("#free #mouth"));
+  await tap("#reset");
 }

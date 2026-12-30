@@ -6,29 +6,8 @@ function Larynx(node, selectPart) {
   const ctx=node.getContext("2d");
   const {sin,cos,PI,exp,abs,sqrt,max,min}=Math;
   const tau=2*PI;
-  const anatomy=[
-    ["Airway","The glottis is the space between the true vocal folds. Air passes up from the trachea during phonation."],
-    ["Epiglottis","This leaf of elastic cartilage helps protect the entrance to the larynx during swallowing."],
-    ["Aryepiglottic fold","A mucosal ridge running from the epiglottis to the arytenoid region, forming the lateral rim of the inlet."],
-    ["False vocal fold","The vestibular fold lies above the true vocal fold, separated from it by the laryngeal ventricle."],
-    ["Vocal fold","The vibrating free edge runs from the anterior commissure to the vocal process of the arytenoid. The upper margin trails the lower margin in this model."],
-    ["Arytenoid","The paired arytenoid cartilages move on the cricoid. Here they are covered by mucosa. Their vocal processes set the posterior separation of the folds."],
-    ["Thyroid cartilage","The two laminae meet anteriorly to form a shield around the vocal folds."],
-    ["Cricoid cartilage","A complete ring with a high posterior plate that supports the arytenoids."],
-    ["Trachea","Cartilage rings support the airway below the cricoid and are open posteriorly."],
-    ["Glottis","The opening between the vocal folds. Follow the glottal area trace while moving the cycle slider."],
-    ["Vocalis","The medial part of the thyroarytenoid muscle forms the body of the vocal fold."],
-    ["Cricothyroid muscle","Contraction tilts the thyroid relative to the cricoid and helps stretch the folds."],
-    ["Vocal nodule","A small bilateral prominence on the vibrating edge can leave a gap on either side during closure."],
-    ["Subglottis","The airway below the true vocal folds leads down to the trachea."],
-    ["Thyroarytenoid","Shortens and thickens the folds. Its medial portion is the vocalis."],
-    ["Lateral cricoarytenoid","Rotates the vocal processes inward to adduct the folds."],
-    ["Posterior cricoarytenoid","Rotates the vocal processes outward to abduct the folds."],
-    ["Interarytenoid","Draws the arytenoids together and narrows the posterior opening."],
-    ["Recurrent laryngeal nerve","Motor supply to the intrinsic muscles shown except the cricothyroid. Branches are schematic."],
-    ["External laryngeal nerve","The external branch of the superior laryngeal nerve supplies the cricothyroid."],
-    ["Anterior attachment","The vocal ligaments attach anteriorly to the inner thyroid cartilage. The exposed band marks this connection."]
-  ];
+  const anatomy=Array.from(document.querySelectorAll("#terms dt"),term=>
+    [term.textContent,term.nextElementSibling.textContent]);
   let s, ratio, w,h,scale,low,section=false,faces=0,dirty=true;
   let base, frame, depth, depth0, ids, ids0, pixels, background, bbox;
   let fixed=[], moving=[], restore=[];
@@ -334,7 +313,7 @@ function Larynx(node, selectPart) {
   }
   function resize(){
     low=node.clientWidth<600||turning;
-    ratio=window.__exportDpr || (turning ? min(1,320/node.clientHeight) :
+    ratio=window.__exportDpr || (turning ? min(1,280/node.clientHeight) :
       min(max(1.3,devicePixelRatio),1.6,1300/node.clientWidth,760/node.clientHeight));
     node.width=w=Math.round(node.clientWidth*ratio);
     node.height=h=Math.round(node.clientHeight*ratio);

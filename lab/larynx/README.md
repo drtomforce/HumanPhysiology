@@ -4,6 +4,15 @@ Open `index.html` in a current browser. There are no downloads or build steps. A
 
 **Intended use** is education, demonstration and expert review. All anatomy, sounds, presets and graphs are synthetic. Clinical validity has not been established. Do not use the outputs for diagnosis, treatment planning, risk assessment or measurement of a patient.
 
+## Play Voice quest
+
+Select **Start quest** to try five short challenges with the same model. Tap a structure or its label, supply the air pressure needed for sustained vibration, freeze a closed glottis, predict and then measure a pitch change, and identify a vowel. The last two targets are chosen at random. Use **Try again** to repeat the current challenge or **Play again** to start a new round.
+
+- A correct answer earns a check mark. Keep experimenting or move to the next challenge. A wrong answer brings a clue, with no penalty or time limit.
+- To play by ear, choose **Hear mystery** and then tap **Ah**, **Ee** or **Oo** to compare two-second synthetic sounds. To play silently, open **Visual clue** and match the first two resonances. The sounds use the pitch you matched and the same airflow with different filters. After solving the final challenge, select **Save WAV** to keep a two-second clip at your matched pitch with the mystery vowel. The pitch and vowel rounds both use the same reference pressure.
+- The pitch goal and 3 Hz tolerance are game settings. The pressure needed to start vibration and the duration of closure are outputs of the example model. They do not define clinical thresholds.
+- **Exit quest** restores the previous lab controls and camera, with sound and animation stopped. Progress lasts for the current round only. The lab does not record your voice or require a microphone.
+
 ## Try a comparison
 
 1. Choose Glottis close-up. Play sound and switch vowels. The resonances change while fold kinematics stay the same. In Advanced settings, choose Glottal source only and compare the spectrum.
@@ -35,4 +44,4 @@ The starting point is the site's [throat model and four reading levels](../../te
 
 Before considering clinical deployment, obtain expert anatomical review against reference imaging, compare phase-resolved motion with calibrated high-speed endoscopy and simultaneous acoustic and aerodynamic measurements, and assess synthetic vowels with blinded listeners. Define the intended clinical task and performance criteria in advance and validate on independent subjects across relevant anatomy, pitches and pathologies. No such testing has been performed here.
 
-Run `node --test lab/tests/larynx-physics.test.mjs`, `node lab/tests/lab-check.mjs larynx` and `node tests/run-all.mjs --quick` from the repository root. The lab test checks browser controls, motion, audio pitch and bounds, downloads, mobile behaviour and rendering performance. These checks cover software behaviour only.
+Run `node --test lab/tests/larynx-physics.test.mjs`, `node lab/tests/lab-check.mjs larynx` and `node tests/run-all.mjs --quick` from the repository root. The lab test checks the five challenges, wrong answers, replay, restoring settings, browser controls, motion, audio pitch and bounds, downloads, mobile behaviour and rendering performance. These checks cover software behaviour only.

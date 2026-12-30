@@ -1,25 +1,11 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const icons={
-  save:"M12 3V15M7 10L12 15L17 10M4 15V20H20V15",
-  book:"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",
-  reset:"M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10",
-  cube:"M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22",
-  expand:"M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15",
-  shrink:"M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20",
-  plus:"M12 5V19M5 12H19",minus:"M5 12H19",
-  home:"M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M12 8a4 4 0 1 0 .01 0",
-  wave:"M1 12H4L7 6L10 19L14 3L17 16L20 12H23",
-  sliders:"M3 6H6M10 6H21M3 12H14M18 12H21M3 18H8M12 18H21M6 6a2 2 0 1 1 4 0a2 2 0 1 1-4 0M14 12a2 2 0 1 1 4 0a2 2 0 1 1-4 0M8 18a2 2 0 1 1 4 0a2 2 0 1 1-4 0",
-  volume:"M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19",
-  mouse:"M5 10V9A7 7 0 1 1 19 9V15A7 7 0 1 1 5 15ZM12 6V10",
-  close:"M6 6L18 18M6 18L18 6",play:"M7 5L19 12L7 19Z",pause:"M6 5H10V19H6ZM14 5H18V19H14Z",stop:"M6 6H18V18H6Z"
-};
 function icon(name,size=18){
   const fill=["play","pause","stop"].includes(name)?"currentColor":"none";
-  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-'+name+'"/></svg>';
 }
 document.querySelectorAll("[data-icon]").forEach(el=>el.insertAdjacentHTML("afterbegin",icon(el.dataset.icon,el.tagName==="H2"?22:18)));
+let readQuest,listenId=0;
 const organ=window.organ=Larynx($("model"),focusPart);
 const {cam,node}=organ;
 const presets=$("preset"),views=$("view"), phase=$("phase"), graph=$("graph");
@@ -66,17 +52,17 @@ function stopSource(){
   source.gain.gain.setTargetAtTime(0,t,.012);
   source.node.stop(t+.08);source=null;
 }
-function playBuffer(){
+function playBuffer(data=samples){
   stopSource();
-  const buf=ac.createBuffer(1,samples.length,rate);
-  buf.copyToChannel(samples,0);
+  const buf=ac.createBuffer(1,data.length,rate);
+  buf.copyToChannel(data,0);
   const node=ac.createBufferSource(), gain=ac.createGain();
-  node.buffer=buf;node.loop=true;
+  node.buffer=buf;node.loop=data===samples;
   const now=ac.currentTime;
   gain.gain.setValueAtTime(0,now);
   gain.gain.setTargetAtTime(1,now,.022);
   node.connect(gain);gain.connect(master);node.start();
-  node.onended=()=>{node.disconnect();gain.disconnect();};
+  node.onended=()=>{if(source?.node===node)audioOff();node.disconnect();gain.disconnect();};
   source={node,gain};
 }
 const volume=$("level").querySelector("input");
@@ -90,17 +76,22 @@ document.addEventListener("pointerdown",e=>{
   if(!e.target.closest(".listen")&&!$("level").hidden)$("volume").click();
 });
 function audioOff(){
+  listenId++;
   if(linked){run(false);linked=false;}
   playing=false;stopSource();$("sound").innerHTML=icon("volume")+"Play sound";
 }
-$("sound").onclick=async()=>{
-  if(playing){audioOff();return;}
+$("sound").onclick=()=>listen();
+async function listen(clip){
+  if(source&&!clip){audioOff();return;}
+  const id=++listenId;
   try{
     if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);volume.oninput();}
     await ac.resume();
-    if(timer)generate();playing=true;
-    if(state.on&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches){run(true);linked=true;}
-    playBuffer();$("sound").innerHTML=icon("stop")+"Stop sound";
+    if(listenId!==id)return;
+    if(clip)audioOff();
+    if(timer)generate();playing=!clip;
+    if(!clip&&state.on&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches){run(true);linked=true;}
+    playBuffer(clip);$("sound").innerHTML=icon("stop")+"Stop sound";
   }catch{audioOff();$("status").textContent="Audio unavailable. Check your browser’s sound permissions.";}
 };
 function generate(){
@@ -153,8 +144,10 @@ function preset(){
 presets.onchange=preset;
 vowels.forEach((btn,i)=>btn.onclick=()=>{vowel=i;update(true);});
 $("source").onchange=()=>update(true);
+
 function focusPart(id){
   selected=id||-1;
+  readQuest?.();
   $("info").hidden=selected<0;
   if(selected>=0){
     const [name,desc]=organ.anatomy[id];
@@ -167,8 +160,10 @@ $("info").querySelector("button").onclick=()=>focusPart();
 $("labels").onclick=()=>{labels=toggle($("labels"));focusPart();annotate();};
 function annotate(){
   const parts=$("parts"), svg=$("leaders");
-  parts.replaceChildren();svg.replaceChildren();
-  if(!labels)return;
+  svg.replaceChildren();
+  if(!labels){parts.replaceChildren();return;}
+  // Keep active targets and keyboard focus across layout and camera updates.
+  const prior=new Map(Array.from(parts.children,b=>[+b.value,b]));
   const W=node.clientWidth,H=node.clientHeight;
   const side=Math.min(1,W/760);
   let entries=[
@@ -203,16 +198,22 @@ function annotate(){
     if(id===9)pos[0]=state.leak*.35;
     const [x,y]=pos.length===2?pos:organ.project(...pos);
     if(x<12||x>W-12||y<28||y>H-25)continue;
-    const b=document.createElement("button");
-    b.value=id;b.textContent=organ.anatomy[id][0];
-    b.onclick=()=>focusPart(selected===id?null:id);
-    pressed(b,selected===id);parts.append(b);
+    let b=prior.get(id);
+    if(b)prior.delete(id);
+    else{
+      b=document.createElement("button");
+      b.value=id;b.textContent=organ.anatomy[id][0];
+      b.onclick=()=>focusPart(selected===id?null:id);
+      parts.append(b);
+    }
+    pressed(b,selected===id);
     const gap=Math.min(W*.267,organ.scale*(cam.view===1?8:15)+24*side);
     const tx=sign<0?Math.max(4,W/2-gap-b.offsetWidth):Math.min(W-b.offsetWidth-4,W/2+gap);
     const end=sign<0?tx+b.offsetWidth+3:tx-3;
     const ty=Math.max(82,Math.min(H-78,H/2+(y-H/2)*1.31));
     lines.push({b,x,y,tx,ty,sign,end});
   }
+  for(const b of prior.values())b.remove();
   for(const sign of [-1,1]){
     const list=lines.filter(l=>l.sign===sign).sort((a,b)=>a.ty-b.ty);
     const spacing=Math.min(56,(H-159)/Math.max(1,list.length-1));
@@ -310,7 +311,7 @@ function tick(t){
   request=requestAnimationFrame(tick);
 }
 function run(on){
-  running=on;
+  if(running!==on){running=on;readQuest?.();}
   cancelAnimationFrame(request);last=0;
   if(running&&visible)request=requestAnimationFrame(tick);
   const btn=$("animate");
@@ -318,7 +319,7 @@ function run(on){
   btn.title=on?"Pause animation":"Play animation";btn.setAttribute("aria-label",btn.title);
 }
 $("animate").onclick=()=>{linked=false;run(!running);};
-phase.oninput=()=>{linked=false;run(false);phaseNow=+phase.value/1000;paint();};
+phase.oninput=()=>{linked=false;run(false);phaseNow=+phase.value/1000;readQuest?.();paint();};
 // Hann-windowed FFT of the actual synthesized buffer, relative to peak.
 function fft(){
   const n=4096, offset=Math.round(rate*state.time)-2048, re=new Float64Array(n),im=new Float64Array(n);
@@ -456,9 +457,10 @@ organ.resize();volume.oninput();reset();
 node.__fit=()=>{organ.resize();paint(true);};
 new ResizeObserver(node.__fit).observe(node);
 new ResizeObserver(chart).observe(graph);
-new IntersectionObserver(([entry])=>{graphVisible=entry.isIntersecting;if(graphVisible)chart();}).observe(graph);
-new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;run(running);
+// Several crossings can arrive together during a resize or scroll.
+new IntersectionObserver(entries=>{graphVisible=entries.at(-1).isIntersecting;if(graphVisible)chart();}).observe(graph);
+new IntersectionObserver(entries=>{
+  visible=entries.at(-1).isIntersecting;run(running);
   if(visible)paint(true);
 }).observe(node);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)audioOff();});

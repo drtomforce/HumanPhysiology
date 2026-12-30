@@ -29,7 +29,7 @@ const Voice=(()=>{
     const bias=.1+(80-adduction)*.007+(50-lca)*.0025+(40-ta)*.002+(pca-5)*.002+(50-ia)*.0008;
     const wedge=gap*.95+max(0,50-ia)*.006+max(0,pca-30)*.019;
     return {p,id,pitch,pressure,adduction,jitter,ct,ta,lca,pca,ia,voc,length,gap,leak,bias,wedge,
-      breath:id===6,nodules:id===5,vowel,source,sides,fm,palate,level,gesture:id>=10};
+      breath:id===6,nodules:id===5,vowel,source,sides,fm,palate,level,gesture:id>=10&&id<=12};
   }
   function rest(s,t,side){
     const arch=sin(PI*t);

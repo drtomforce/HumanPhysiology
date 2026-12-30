@@ -18,9 +18,11 @@ const settings=[
   ["Tongue fronting",-20,20],["Jaw opening",-20,20],["Nasal coupling",0,100],["Tract length",14,21,.1," cm"],["Output level",0,120],["Midfold stiffness",100,300],["Midfold stiffness",100,300]
 ];
 const groups=[...$("panes").children];
-function panel(i){
+let group=0;
+function panel(i=group){
+  group=i;
   groups.forEach((b,j)=>pressed(b,i===j));
-  document.querySelectorAll(".pane").forEach((el,j)=>el.hidden=i!==j);
+  document.querySelectorAll(".pane").forEach((el,j)=>el.hidden=($("simple").checked?0:i)!==j);
 }
 groups.forEach((b,i)=>b.onclick=()=>panel(i));
 const inputs=settings.map(([name,min,max,step=1],i)=>{
@@ -158,6 +160,7 @@ function focusPart(id){
 }
 $("info").querySelector("button").onclick=()=>focusPart();
 $("labels").onclick=()=>{labels=toggle($("labels"));focusPart();annotate();};
+$("simple").onchange=$("full").onchange=()=>{panel();annotate();};
 function annotate(){
   const parts=$("parts"), svg=$("leaders");
   svg.replaceChildren();
@@ -170,6 +173,7 @@ function annotate(){
     [1,-1,-4,17,-10.6],[2,1,10.1,7,-4],[3,-1,-5.7,3.8,-1.7],
     [4,1,2.4,.65,-1.6],[9,-1,0,0,3.5],[5,1,3.6,8.5,9.8]
   ];
+  if($("simple").checked&&!$("free").hidden)entries=entries.filter(a=>[1,4,9].includes(a[0]));
   if(cam.view===1)entries=[[3,-1,-5.6,3,-4],[4,1,2,.75,-2],[9,-1,0,0,2],[5,1,3.5,8,9]];
   if(cam.view===1&&state.nodules)entries.push([12,-1,-.8,.7,-1.1]);
   if(cam.view===2)entries=[[1,-1,-3,14,-11],[3,1,5.6,3,0],[4,-1,-1.5,.75,0],[10,1,3,-1,0],[13,-1,1,-6,0],[7,1,9,-12,0]];

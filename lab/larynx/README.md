@@ -4,6 +4,8 @@ Open `index.html` in a current browser. There are no downloads or build steps. A
 
 **Intended use** is education, demonstration and expert review. The anatomy, presets, case examples and sound playback are synthetic. Voice studio can also display estimates from an optional live microphone. Clinical validity has not been established. Do not use the outputs for diagnosis, treatment planning, risk assessment or measurement of a patient.
 
+Quick start shows the core voice controls and three landmarks in the default view. Select Full lab for additional labels, anatomy layers, advanced controls, signal analysis and WAV export. Both modes share your current settings.
+
 ## Explore Voice studio
 
 Open [Voice studio](studio.html) directly, or use the links next to Voice quest in the simulator. The two pages use the same tissue model, simulated airflow and vowel synthesis. Switching between pages starts a fresh session. The three activities work without a microphone.

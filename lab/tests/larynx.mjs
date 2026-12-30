@@ -16,6 +16,21 @@ export async function checkLarynx(browser,base,dir,timed=true){
   const select=(id,index)=>page.selectOption("#"+id,{index});
   const faces=await page.evaluate(()=>organ.faceCount);
   assert(faces>1000&&faces<5000);
+  await capture("quick-start");
+  assert.equal(await page.locator("#parts button").count(),3);
+  assert(!await page.isVisible("#analysis"));
+  await page.fill("#p0","202");
+  await page.check("#full");
+  assert(await page.isVisible("#analysis"));
+  assert.equal(await page.inputValue("#p0"),"202");
+  await page.click("#panes button:nth-child(3)");
+  await page.fill("#p11","175");
+  await page.check("#simple");
+  assert(await page.isVisible("#vowels")&&!await page.isVisible("#p11"));
+  await page.check("#full");
+  assert(await page.isVisible("#p11"));
+  assert.equal(await page.inputValue("#p11"),"175");
+  await page.click("#reset");
   await capture("superior");
   const stats=await page.evaluate(()=>{
     let peak=0;
@@ -158,6 +173,7 @@ export async function checkLarynx(browser,base,dir,timed=true){
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!running));
   await capture("quest-phone");
   await page.click("#exit");
+  await page.check("#full");
   await page.click("#animate");
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   await page.waitForFunction(()=>!visible);

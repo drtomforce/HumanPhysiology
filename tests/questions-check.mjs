@@ -56,13 +56,15 @@ const fail = msg => { failed++; console.log(`  ✗ ${msg}`); };
 
 const LEVELS = ["ms", "hs", "college", "phd"];
 const has = (v, l) => typeof v === "string" ? v.trim().length > 0 : !!(v && typeof v[l] === "string" && v[l].trim());
-/* wait until the watched readouts stop changing (the heart and lungs settle beat by beat) */
-async function settle(page, keys){
-  let last = null;
-  for (let i = 0; i < 25; i++){
+/* wait until the watched readouts stop changing (the heart and lungs settle beat by beat): the same for a second, or
+   for five on the heart page, whose readouts change only with a beat. With complete heart block that is every 1.4 s,
+   and the first long beat still has nearly the healthy pressure */
+async function settle(page, keys, still){
+  let last = null, same = 0;
+  for (let i = 0; i < 40 && same < still; i++){
     await page.waitForTimeout(i ? 1000 : 600);
     const now = await page.evaluate(ks => JSON.stringify(ks.map(k => { const w = OrganPage.predict.find(k); return w && w.v ? w.v.textContent : ""; })), keys);
-    if (now === last) return;
+    same = now === last ? same + 1 : 0;
     last = now;
   }
 }
@@ -118,7 +120,7 @@ for (const path of pages){
     if (!await page.$eval(`${card} [data-q-run]`, b => b.disabled)) bad("Run it is enabled before a choice");
     await page.click(`${card} [data-q-pick="${hs[0].id}"]`);
     await page.click(`${card} [data-q-run]`);
-    await settle(page, Object.keys(q.expect || {}));
+    await settle(page, Object.keys(q.expect || {}), path === "organs/heart.html" ? 5 : 1);
     const run = await page.evaluate(({ card, q }) => {
       const c = document.querySelector(card);
       const active = (document.querySelector("[data-alt-scen][aria-pressed=true]") || {}).dataset?.altScen || null;
@@ -135,7 +137,7 @@ for (const path of pages){
 
     /* readouts without a ▲/▼ tag: compare with the healthy page at the same hour */
     await page.click("[data-alt-reset]");
-    await settle(page, Object.keys(q.expect || {}));
+    await settle(page, Object.keys(q.expect || {}), path === "organs/heart.html" ? 5 : 1);
     const healthy = await page.evaluate(keys => Object.fromEntries(keys.map(k => { const w = OrganPage.predict.find(k); if (!w || !w.v) return [k, null]; const x = w.v.cloneNode(true); x.querySelectorAll(".delta").forEach(n => n.remove()); return [k, x.textContent.trim()]; })), Object.keys(q.expect || {}));
     for (const [k, want] of Object.entries(q.expect || {})){
       const r = run.reads[k]; if (!r){ bad(`${k}: no value to compare`); continue; }

@@ -64,7 +64,6 @@
   html.calm .op-back{ font-size:0; gap:4px; }
   html.calm .op-back::after{ content:"Body"; font-size:13px; }
 }
-@media (max-width: 380px){ html.calm .op-back::after{ content:none; } html.calm .op-back{ padding:6px 10px; } }
 /* the fact-check page's header on a phone: the logo stands for the name */
 @media (max-width: 480px){ header.top:has(#back) .brand-title{ display:none; } }
 @media print{ .hs-btn{ display:none !important; } }`;

@@ -95,7 +95,7 @@ const squash = s => String(s).replace(/\s+/g, " ").trim();
 const isText = s => typeof s === "string" && /\s/.test(squash(s)) && squash(s).length > 2;
 const isLevels = o => o && typeof o === "object" && !Array.isArray(o) && LEVEL_IDS.some(k => k in o);
 const isPhases = o => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length && Object.keys(o).every(k => PHASE_IDS.includes(k));
-const humanize = k => { const s = String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const humanize = k => { if (k === "look") return "What to watch"; const s = String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
 /* a title may itself be given per level: take the high-school one (the default level), else the first */
 function titleOf(o){
   for (const k of TITLE_KEYS){

@@ -421,6 +421,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** A high-extraction drug is flow- and shunt-dependent on first pass and capacity-dependent on clearance, so oral exposure rises roughly 3–4-fold in cirrhosis, more than a low-extraction drug's; BNF advice is to start low.
 
+**What to watch:** Watch how long the drug stays in the blood when a scarred liver clears it slowly.
+
 ##### Carry
 
 ###### Carry 1
@@ -439,6 +441,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** For a high-extraction drug induction raises first-pass loss much more than systemic clearance (CL → Q), so oral AUC falls steeply: rifampicin lowers propranolol exposure markedly in practice; the model gives a ~60% fall in the average level.
 
+**What to watch:** Watch the liver take most of the dose before it reaches the blood.
+
 #### A β-blocker before a run
 
 **Middle school:** Propranolol 80 mg twice a day, then a run. At steady state the drug is in the blood and the heart, and the heart rate on a run is about a fifth lower than without it.
@@ -448,6 +452,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 **College:** At steady state propranolol 80 mg bd gives a level of ~30 µg/L (window 20–100 µg/L) and an Emax effect of ~20% on the exercise heart rate (Emax 30%, EC50 12 µg/L), matching the exercise page's 0.8 × maximum heart rate.
 
 **PhD / MD:** The EC50 (12 µg/L) lies below the window, so the whole window sits on the flattening part of the Emax curve: the effect still follows the level through the interval (13% at the trough, 25% at the peak), but tripling the level adds only a few percentage points of β-blockade.
+
+**What to watch:** Watch the level rise and fall with each dose, and the effect follow it.
 
 ##### Carry
 
@@ -466,6 +472,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 **College:** At GFR 25, CL falls 6.4 → ~3.1 L/h (t½ 50 → ~100 h), so 250 µg daily (the usual dose is 125 µg) gives Cavg ~2.6 µg/L, 90% of the way to steady state after about two weeks: toxic (> 2 µg/L) from the second week.
 
 **PhD / MD:** Digoxin's ~70% renal clearance halves at GFR 25; with hypokalaemia (the 'sensitivity' control) the toxic threshold falls further. Reducing the dose (62.5–125 µg), checking the level at least 6 hours post-dose and the potassium are the standard measures.
+
+**What to watch:** Watch the level climb day after day: more goes in than the kidneys take out.
 
 ##### Carry
 
@@ -491,6 +499,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** Loading dose = target level × Vd/F ≈ 0.8 µg/L × 390 L/0.78 ≈ 0.4 mg, i.e. about 3–4× a 125 µg maintenance dose; given in divided doses to allow distribution, since the early peak is above the post-distribution level.
 
+**What to watch:** Watch the first, larger dose bring the level up to the window at once.
+
 #### Phenytoin: 15% more
 
 **Middle school:** A man on phenytoin has a seizure, and his doctor raises the dose by 15%. The level nearly doubles over the weeks that follow and he becomes unsteady, because the liver's enzymes can't keep up.
@@ -501,6 +511,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** Richens & Dunlop (1975) showed that in individual patients the serum level rises disproportionately with the dose, so that a small increment can take it from the window to toxic; hence small increments and a level only after steady state, which takes about two weeks at the usual dose and longer the nearer the dose is to Vmax.
 
+**What to watch:** Watch the level climb much more than the dose did.
+
 #### Phenytoin with low albumin
 
 **Middle school:** A very ill patient with low albumin is on phenytoin. The level in the blood test looks low, but more of the drug is free, so the part that works is the same as usual. Raising the dose because the number looks low would be a mistake.
@@ -510,6 +522,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 **College:** fu 0.10 → 0.15: total Cavg 7.9 mg/L (68% of 11.7) against a free level of 1.2 mg/L, the same as usual. The effect is unchanged; treating the total level (raising the dose) would push the free level into the toxic range.
 
 **PhD / MD:** With elimination acting on the free drug, the free steady state is set by dose and Vmax alone; the total is free/fu. Corrected-level formulae exist, but the free level is the better measure, particularly in the critically ill (Anderson & Hakimian 2014).
+
+**What to watch:** Watch the total level look low, while the free part, which does the work, is what counts.
 
 ##### Carry
 
@@ -529,6 +543,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** Gastric emptying controls paracetamol's absorption rate (it is absorbed in the small intestine): paracetamol's absorption rate is used as a marker of gastric emptying.
 
+**What to watch:** Watch the peak come later and lower, with about the same amount absorbed.
+
 #### Paracetamol into a vein
 
 **Middle school:** The same paracetamol dose given into a vein. Nothing has to be swallowed, absorbed or filtered by the liver first, so the whole dose is in the blood at once and relief comes faster.
@@ -539,6 +555,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 
 **PhD / MD:** The effect-site delay (ke0 0.6/h, half-time 70 min) still holds back the effect: the faster peak shortens the time to the effect only to the extent that absorption was slow.
 
+**What to watch:** Watch the whole dose there at once, with nothing lost on the way in.
+
 #### Digoxin: a dose for failing kidneys
 
 **Middle school:** The same failing kidneys, with a smaller digoxin tablet: 62.5 µg a day, half the usual dose. The drug still leaves slowly, but less comes in, so the level settles in the range where it helps.
@@ -548,6 +566,8 @@ Questions to answer before running the scenario named; the answers are under Pre
 **College:** At GFR 25, CL is ~3.1 L/h (usual 6.4), so half the usual dose gives the usual average, ~0.65 µg/L. The half-life is still ~100 h: steady state takes about two weeks, and the level swings less between doses.
 
 **PhD / MD:** Maintenance dose = CL × target Cavg × τ/F, so it scales with total clearance, not with GFR alone: here GFR falls to 25% but CL only to about half, because the non-renal part remains. Koup 1975 found the same linear link between body clearance and creatinine clearance, with wide scatter, so the level is still measured.
+
+**What to watch:** Watch the smaller dose hold the level near its target.
 
 ## Predict, then watch
 

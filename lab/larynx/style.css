@@ -275,7 +275,7 @@ article summary:after{top:14px}
   #quest:not(.active) #trail,.active .intro{display:none}
   #quest #start{margin-left:auto}
   #quest.active .buddy{width:65px}
-  #quest.active+#viewer:not(.big){min-height:clamp(308px,43vh,430px)}
+  main:has(#quest.active) #viewer:not(.big){min-height:clamp(308px,43vh,430px)}
   .panel:has(#free[hidden]){padding:14px 18px}
   #lesson h2{margin:3px 0 8px;font-size:22px}
   article p{margin:6px 0 12px}
@@ -296,7 +296,7 @@ article summary:after{top:14px}
   #trail li+li:after{margin-right:3px}
   #trail li:before{width:22px;height:22px}
   #quest.active .buddy{width:14%}
-  #quest.active+#viewer:not(.big) #motion label[for]{display:block;padding:0;border:0;font-size:12px}
+  main:has(#quest.active) #viewer:not(.big) #motion label[for]{display:block;padding:0;border:0;font-size:12px}
 }
 @media(max-width:355px){
   .intro span{font-size:10px}
@@ -340,3 +340,49 @@ main:has(#find:not([hidden])):has(#lesson:not([hidden])) #viewer:not(.big) #info
 }
 @media(max-width:400px){#discovery a{font-size:12px;gap:4px}#discovery svg{width:15px}}
 @media(max-width:355px){#discovery svg{display:none}}
+
+/* Both levels share the live voice, camera and selected control group. */
+.modes{display:flex;padding:4px;background:var(--bg);border:1px solid var(--edge);border-radius:11px;margin-bottom:18px}
+.modes label{position:relative;flex:1;text-align:center;padding:10px 0;border-radius:7px;color:#b6c4d4;font-size:14px;font-weight:600}
+.modes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.modes label:has(:checked){background:#204047;color:var(--mint)}
+.modes label:has(:focus-visible){outline:2px solid white}
+.modes label:hover{color:white}
+.introVoice,.fullHint{display:none}
+#quest.active{order:-1}
+main:has(#quest.active) .modes{display:none}
+.listen{order:1}
+.introVoice p+p{display:none}
+main:has(#simple:checked):not(:has(#quest.active)){
+  & #analysis,& #panes,& #free>h2,& #more,& #parameters label:has(#p2),
+  & .menu:has(#layer option:first-child:checked),& #axis{display:none}
+  & .introVoice,& .fullHint{display:block}
+  & .introVoice p,& .fullHint{color:#b4c4d4;font-size:14px;line-height:1.5;margin:6px 0 0}
+  & .fullHint{font-size:13px;margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
+  & .listen{margin-top:0;order:0;margin-bottom:4px}
+  &:has(#vowels button:disabled) .introVoice p:first-of-type{display:none}
+  &:has(#vowels button:disabled) .introVoice p+p{display:block}
+  & .introVoice{margin-bottom:16px}
+  & .bottom{justify-content:flex-end}
+  & #vowels button{font-size:0;min-height:40px}
+  & #vowels button:before{content:attr(data-vowel);font-size:15px}
+  & #status:empty{display:none}
+  & #viewer:not(.big){min-height:500px}
+  @media(max-width:800px){
+    & #viewer:not(.big){min-height:clamp(335px,46svh,450px)}
+    & .panel{padding:15px}
+    & .field{margin-top:12px}
+    & #labels{font-size:12px;gap:6px}
+    & .modes{margin-bottom:12px}
+    & .introVoice{margin-bottom:12px}
+  }
+}
+#strobe{padding:9px 10px 0;background:#151e29;color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+#strobe:not([hidden])+#motion{border-top:0;padding-top:8px}
+#strobe:has(+ #motion #animate:disabled){color:#f1bf83}
+#speed{max-width:128px}
+@media(max-width:570px),(min-width:801px) and (max-width:960px){
+  #motion label[for]{display:none}
+  #motion{gap:6px;padding-inline:8px}
+  #speed{font-size:12px;max-width:102px}
+}

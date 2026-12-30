@@ -33,35 +33,6 @@
 <button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
 </div></header>
 <main class="wrap">
-<section id="quest" aria-label="Voice quest" class="row">
-<svg class="buddy" viewBox="0 0 116 78" aria-hidden="true">
-<defs>
-<linearGradient id="tissuePink" x2=".3" y2="1"><stop stop-color="#ffac94"/><stop offset="1" stop-color="#f5617c"/></linearGradient>
-<g id="lungs" stroke-linejoin="round" stroke-linecap="round">
-<g fill="none" stroke="#ffe2c4" stroke-width="9"><path d="M56 10V32L42 45M56 32L70 45"/></g>
-<path d="M52 14H60M52 20H60M52 26H60" stroke="#d69488" stroke-width="2"/>
-<path fill="url(#tissuePink)" d="M49 29C49 17 44 14 36 20C24 29 18 47 20 59C22 70 33 65 43 61Q50 58 50 50ZM63 29C63 17 68 14 76 20C88 29 94 47 92 59C90 70 79 65 69 61Q62 58 62 50Z"/>
-<path d="M30 33Q33 26 40 23M70 23Q76 26 78 30" stroke="#ffd1ad" stroke-width="3.5" fill="none"/>
-<g fill="#302038"><ellipse cx="39" cy="40" rx="3" ry="4"/><ellipse cx="73" cy="40" rx="3" ry="4"/></g>
-<path d="M44 47Q47 52 50 47M62 47Q65 52 68 47" fill="none" stroke="#472638" stroke-width="2.4"/>
-<path d="M31 47H35M77 47H81" stroke="#e34666" stroke-width="4"/>
-<path d="M14 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM100 41l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffda74"/>
-<path d="M95 30q6-5 0-10M100 35q12-10 0-20M14 53H7M16 59l-5 4M16 47l-5-4" stroke="#70edda" stroke-width="3" fill="none"/>
-</g></defs><use href="#lungs"/>
-</svg>
-<div class="intro"><h2>Voice quest</h2><span id="invitation">5 hands-on challenges</span></div>
-<ol id="trail" class="row">
-<li>Find the folds</li><li>Power up</li><li>Freeze time</li><li>Tune in</li><li>Mystery vowel</li>
-</ol>
-<button id="start">Start quest <span aria-hidden="true">→</span></button>
-<nav id="discovery" aria-label="Voice studio"><b>Voice studio</b>
-<a href="studio.html#airflow"><svg viewBox="0 0 24 24"><path d="M2 8H12A3 3 0 1 0 9 5M3 12H18A3 3 0 1 0 15 9M6 16H13A3 3 0 1 1 10 19"/></svg>Airflow</a>
-<a href="studio.html#pitch"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10V12A7 7 0 0 0 19 12V10M12 19V22M9 22H15"/></svg>Pitch match</a>
-<a href="studio.html#cases"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/></svg>Case files</a>
-</nav>
-<button id="exit" data-icon="close" hidden>Exit quest</button>
-</section>
-
 <section id="viewer" aria-label="Interactive anatomy">
 <div id="space">
 <canvas id="model" height="560" tabindex="0" role="img" aria-label="3D larynx. Drag or use arrow keys to turn, plus and minus to zoom. Select a label for details." data-export-name="Larynx and vocal folds in 3D"></canvas>
@@ -71,7 +42,7 @@
 <option>Superior view</option><option>Glottis close-up</option><option>Coronal section</option><option>Anterior view</option><option>Posterior view</option><option disabled>Custom view</option>
 </select></label>
 <label class="menu"><select id="layer" aria-label="Anatomy layer"><option>Surface</option><option>Muscles</option><option>Nerves</option><option>Cartilage</option></select></label>
-<button id="labels" aria-pressed="true">Labels <i></i></button>
+<button id="labels" aria-label="Labels" aria-pressed="true">Labels <i></i></button>
 <button data-icon="expand" id="expand" aria-label="Expand viewer" title="Expand viewer"></button>
 </div>
 <div class="bottom row">
@@ -82,9 +53,10 @@
 <aside id="info" hidden><button data-icon="close" aria-label="Close description"></button><strong></strong><p></p></aside>
 </div>
 <div id="layers" hidden>Section from outside inward · <span>Epithelium</span> · <span>Lamina propria</span> · <span>Ligament</span> · <span>Muscle</span></div>
+<div id="strobe" role="status" hidden></div>
 <div id="motion" class="row">
 <button id="animate" aria-label="Play animation" title="Play animation"></button>
-<label class="menu"><select id="speed" aria-label="Motion speed"><option value="400">1/400×</option><option value="200" selected>1/200×</option><option value="100">1/100×</option></select></label>
+<label class="menu"><select id="speed" aria-label="Motion and stroboscopy"><option value="400">1/400×</option><option value="200" selected>1/200×</option><option value="100">1/100×</option><option value="-1">Strobe</option><option value="0">Phase lock</option></select></label>
 <label for="phase">Cycle</label><input id="phase" type="range" min="0" max="1000" value="450" aria-label="Cycle phase"><output id="percent" for="phase">45%</output>
 </div>
 </section>
@@ -152,33 +124,97 @@
 <button id="again" data-icon="reset">Play again</button>
 <button id="explore">Explore the lab →</button>
 </div>
-<div id="free">
-<h2 data-icon="sliders">Voice controls</h2>
-<div id="panes" class="row" role="group" aria-label="Control group"><button aria-pressed="true">Voice</button><button>Muscles</button><button>Tissue</button><button>Tract</button></div>
-<label class="field" for="preset">Phonation</label>
-<label class="menu preset"><select id="preset" aria-label="Phonation"><option>Modal voice (chest)</option><option>Breathy voice</option><option>Pressed voice</option><option>Falsetto</option><option>Left fold hypomobility</option><option>Vocal nodules</option><option>Quiet breathing</option><option>Head voice</option><option>Vocal fry</option><option>Whisper</option><option>Pitch glide</option><option>Cough</option><option>Throat clearing</option><option>Inspiratory stridor</option><option disabled>Custom</option></select></label>
-<div class="pane"><div class="field">Vowel</div>
-<div id="vowels" class="row" role="group" aria-label="Vowel">
-<button title="Ah as in hod" aria-label="Ah as in hod" aria-pressed="true">/ɑ/</button>
-<button title="Eh as in head" aria-label="Eh as in head">/ɛ/</button>
-<button title="Ee as in heed" aria-label="Ee as in heed">/i/</button>
-<button title="Aw as in hawed" aria-label="Aw as in hawed">/ɔ/</button>
-<button title="Oo as in who'd" aria-label="Oo as in who'd">/u/</button>
+<div class="modes" role="group" aria-label="Lab controls">
+<label><input type="radio" name="mode" id="simple" checked>Quick start</label>
+<label><input type="radio" name="mode" id="full">Full lab</label>
 </div>
-<div id="parameters"></div>
-<details id="more"><summary>Advanced settings</summary><div id="extra"></div>
-<label class="field" for="source">Sound output</label><label class="menu"><select id="source"><option>Vowel through vocal tract</option><option>Glottal source only</option></select></label>
-</details></div>
-<div class="pane" hidden><div id="muscles"></div><p class="note">Activation is bilateral. Select Muscles or Nerves in the viewer to inspect attachments and motor supply.</p></div>
-<div class="pane" hidden><div id="tissue"><strong>Right fold</strong><strong>Left fold</strong></div><p class="note">Mass, stiffness and viscosity are relative to the reference fold. Hydration adjusts damping. Midfold stiffness acts locally around the midpoint.</p></div>
-<div class="pane" hidden><canvas id="mouth" width="580" height="264" role="img" aria-label="Schematic tongue, soft palate and jaw position"></canvas><div id="tract"></div><p class="note" id="formants"></p></div>
+<div class="introVoice">
+<h2>Try a voice</h2>
+<p>Play a sound, then try another vowel.</p>
+<p>Vowels are off. In Full lab, choose Voice → Advanced settings → Vowel through vocal tract.</p>
 </div>
-<div id="status" role="status"></div>
 <div class="row listen"><button id="sound" data-icon="volume">Play sound</button>
 <button id="volume" data-icon="volume" aria-label="Volume" aria-expanded="false"></button>
 <label id="level" hidden>Volume <input type="range" value="45" aria-label="Volume"></label>
 </div>
+<div id="free">
+<h2 data-icon="sliders">Voice controls</h2>
+<div id="panes" class="row" role="group" aria-label="Control group"><button aria-pressed="true">Voice</button><button>Muscles</button><button>Tissue</button><button>Tract</button></div>
+<label class="field" for="preset">Voice preset</label>
+<label class="menu preset"><select id="preset" aria-label="Voice preset"><option>Modal voice (chest)</option><option>Breathy voice</option><option>Pressed voice</option><option>Falsetto</option><option>Left fold hypomobility</option><option>Vocal nodules</option><option>Quiet breathing</option><option>Head voice</option><option>Vocal fry</option><option>Whisper</option><option>Pitch glide</option><option>Cough</option><option>Throat clearing</option><option>Inspiratory stridor</option><option disabled>Custom</option></select></label>
+<div class="pane"><div class="field">Vowel</div>
+<div id="vowels" class="row" role="group" aria-label="Vowel">
+<button data-vowel="Ah" title="Ah as in hod" aria-label="Ah as in hod" aria-pressed="true">/ɑ/</button>
+<button data-vowel="Eh" title="Eh as in head" aria-label="Eh as in head">/ɛ/</button>
+<button data-vowel="Ee" title="Ee as in heed" aria-label="Ee as in heed">/i/</button>
+<button data-vowel="Aw" title="Aw as in hawed" aria-label="Aw as in hawed">/ɔ/</button>
+<button data-vowel="Oo" title="Oo as in who'd" aria-label="Oo as in who'd">/u/</button>
+</div>
+<div id="parameters">
+<label class="parameter"><output for="p0"></output>Pitch setting<input type="range" id="p0" min="70" max="370" step="1" data-unit=" Hz" aria-label="Pitch setting"></label>
+<label class="parameter"><output for="p1"></output>Subglottal pressure<input type="range" id="p1" min="0" max="20" step="0.5" data-unit=" cmH₂O" aria-label="Subglottal pressure"></label>
+<label class="parameter"><output for="p2"></output>Adduction<input type="range" id="p2" min="0" max="100" step="1" data-unit="%" aria-label="Adduction"></label></div>
+<details id="more"><summary>Advanced settings</summary><div id="extra">
+<label class="parameter"><output for="p3"></output>Tension variation<input type="range" id="p3" min="0" max="5" step="0.1" data-unit="%" aria-label="Tension variation"></label></div>
+<label class="field" for="source">Sound output</label><label class="menu"><select id="source"><option>Vowel through vocal tract</option><option>Glottal source only</option></select></label>
+</details></div>
+<div class="pane" hidden><div id="muscles">
+<label class="parameter"><output for="p4"></output>Cricothyroid<input type="range" id="p4" min="0" max="100" step="1" data-unit="%" aria-label="Cricothyroid"></label>
+<label class="parameter"><output for="p5"></output>Thyroarytenoid<input type="range" id="p5" min="0" max="100" step="1" data-unit="%" aria-label="Thyroarytenoid"></label>
+<label class="parameter"><output for="p6"></output>Lateral cricoarytenoid<input type="range" id="p6" min="0" max="100" step="1" data-unit="%" aria-label="Lateral cricoarytenoid"></label>
+<label class="parameter"><output for="p7"></output>Posterior cricoarytenoid<input type="range" id="p7" min="0" max="100" step="1" data-unit="%" aria-label="Posterior cricoarytenoid"></label>
+<label class="parameter"><output for="p8"></output>Interarytenoid<input type="range" id="p8" min="0" max="100" step="1" data-unit="%" aria-label="Interarytenoid"></label>
+<label class="parameter"><output for="p9"></output>Vocalis<input type="range" id="p9" min="0" max="100" step="1" data-unit="%" aria-label="Vocalis"></label></div><p class="note">Activation is bilateral. Select Muscles or Nerves in the viewer to inspect attachments and motor supply.</p></div>
+<div class="pane" hidden><div id="tissue"><strong>Right fold</strong><strong>Left fold</strong>
+<label class="parameter"><output for="p10"></output>Mass<input type="range" id="p10" min="60" max="200" step="1" data-unit="%" aria-label="Right Mass"></label>
+<label class="parameter"><output for="p11"></output>Mass<input type="range" id="p11" min="60" max="200" step="1" data-unit="%" aria-label="Left Mass"></label>
+<label class="parameter"><output for="p12"></output>Stiffness<input type="range" id="p12" min="60" max="200" step="1" data-unit="%" aria-label="Right Stiffness"></label>
+<label class="parameter"><output for="p13"></output>Stiffness<input type="range" id="p13" min="60" max="200" step="1" data-unit="%" aria-label="Left Stiffness"></label>
+<label class="parameter"><output for="p14"></output>Viscosity<input type="range" id="p14" min="60" max="200" step="1" data-unit="%" aria-label="Right Viscosity"></label>
+<label class="parameter"><output for="p15"></output>Viscosity<input type="range" id="p15" min="60" max="200" step="1" data-unit="%" aria-label="Left Viscosity"></label>
+<label class="parameter"><output for="p16"></output>Hydration<input type="range" id="p16" min="0" max="100" step="1" data-unit="%" aria-label="Right Hydration"></label>
+<label class="parameter"><output for="p17"></output>Hydration<input type="range" id="p17" min="0" max="100" step="1" data-unit="%" aria-label="Left Hydration"></label>
+<label class="parameter"><output for="p23"></output>Midfold stiffness<input type="range" id="p23" min="100" max="300" step="1" data-unit="%" aria-label="Right Midfold stiffness"></label>
+<label class="parameter"><output for="p24"></output>Midfold stiffness<input type="range" id="p24" min="100" max="300" step="1" data-unit="%" aria-label="Left Midfold stiffness"></label></div><p class="note">Mass, stiffness and viscosity are relative to the reference fold. Hydration adjusts damping. Midfold stiffness acts locally around the midpoint.</p></div>
+<div class="pane" hidden><canvas id="mouth" width="580" height="264" role="img" aria-label="Schematic tongue, soft palate and jaw position"></canvas><div id="tract">
+<label class="parameter"><output for="p18"></output>Tongue fronting<input type="range" id="p18" min="-20" max="20" step="1" data-unit="%" aria-label="Tongue fronting"></label>
+<label class="parameter"><output for="p19"></output>Jaw opening<input type="range" id="p19" min="-20" max="20" step="1" data-unit="%" aria-label="Jaw opening"></label>
+<label class="parameter"><output for="p20"></output>Nasal coupling<input type="range" id="p20" min="0" max="100" step="1" data-unit="%" aria-label="Nasal coupling"></label>
+<label class="parameter"><output for="p21"></output>Tract length<input type="range" id="p21" min="14" max="21" step="0.1" data-unit=" cm" aria-label="Tract length"></label>
+<label class="parameter"><output for="p22"></output>Output level<input type="range" id="p22" min="0" max="120" step="1" data-unit="%" aria-label="Output level"></label></div><p class="note" id="formants"></p></div>
+</div>
+<div id="status" role="status"></div>
+<p class="fullHint">Full lab adds muscles, tissue, vocal tract, signal graphs and WAV export.</p>
 </section>
+<section id="quest" aria-label="Voice quest" class="row">
+<svg class="buddy" viewBox="0 0 116 78" aria-hidden="true">
+<defs>
+<linearGradient id="tissuePink" x2=".3" y2="1"><stop stop-color="#ffac94"/><stop offset="1" stop-color="#f5617c"/></linearGradient>
+<g id="lungs" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none" stroke="#ffe2c4" stroke-width="9"><path d="M56 10V32L42 45M56 32L70 45"/></g>
+<path d="M52 14H60M52 20H60M52 26H60" stroke="#d69488" stroke-width="2"/>
+<path fill="url(#tissuePink)" d="M49 29C49 17 44 14 36 20C24 29 18 47 20 59C22 70 33 65 43 61Q50 58 50 50ZM63 29C63 17 68 14 76 20C88 29 94 47 92 59C90 70 79 65 69 61Q62 58 62 50Z"/>
+<path d="M30 33Q33 26 40 23M70 23Q76 26 78 30" stroke="#ffd1ad" stroke-width="3.5" fill="none"/>
+<g fill="#302038"><ellipse cx="39" cy="40" rx="3" ry="4"/><ellipse cx="73" cy="40" rx="3" ry="4"/></g>
+<path d="M44 47Q47 52 50 47M62 47Q65 52 68 47" fill="none" stroke="#472638" stroke-width="2.4"/>
+<path d="M31 47H35M77 47H81" stroke="#e34666" stroke-width="4"/>
+<path d="M14 8l2 7 7 2-7 2-2 7-2-7-7-2 7-2ZM100 41l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#ffda74"/>
+<path d="M95 30q6-5 0-10M100 35q12-10 0-20M14 53H7M16 59l-5 4M16 47l-5-4" stroke="#70edda" stroke-width="3" fill="none"/>
+</g></defs><use href="#lungs"/>
+</svg>
+<div class="intro"><h2>Voice quest</h2><span id="invitation">5 hands-on challenges</span></div>
+<ol id="trail" class="row">
+<li>Find the folds</li><li>Power up</li><li>Freeze time</li><li>Tune in</li><li>Mystery vowel</li>
+</ol>
+<button id="start">Start quest <span aria-hidden="true">→</span></button>
+<nav id="discovery" aria-label="Voice studio"><b>Voice studio</b>
+<a href="studio.html#airflow"><svg viewBox="0 0 24 24"><path d="M2 8H12A3 3 0 1 0 9 5M3 12H18A3 3 0 1 0 15 9M6 16H13A3 3 0 1 1 10 19"/></svg>Airflow</a>
+<a href="studio.html#pitch"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10V12A7 7 0 0 0 19 12V10M12 19V22M9 22H15"/></svg>Pitch match</a>
+<a href="studio.html#cases"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/></svg>Case files</a>
+</nav>
+<button id="exit" data-icon="close" hidden>Exit quest</button>
+</section>
+
 <section id="analysis">
 <div class="row bar"><h2 data-icon="wave">Signal analysis</h2>
 <div class="row tabs" role="group" aria-label="Signal type"><button aria-pressed="true">Waveform</button><button>Glottal area</button><button>Spectrum</button><button>Kymogram</button><button>Airflow</button><button>Contact</button></div>
@@ -191,6 +227,8 @@
 <dialog><button data-icon="close" aria-label="Close guide"></button>
 <h2>Model guide</h2>
 <p>Look down from above with the epiglottis toward the top. The patient’s left is on your right. Select a label or tissue to identify a structure. Drag to turn, use + and − to zoom, or choose a view. The coronal section removes the posterior half.</p>
+<p>Quick start shows three landmarks from above. Adjust pitch to raise or lower the voice. Subglottal pressure is the air pressure below the folds. Lower it until the folds stop vibrating.</p>
+<p>Select Full lab for all labels, anatomy layers, slow-motion speed, muscle and tissue settings, vocal tract controls, signal graphs and WAV export. Switching views keeps your settings.</p>
 <h3>Play Voice quest</h3>
 <p>Start quest guides you through five experiments. Play sound is optional. Choose a clue for help, or try again as often as you like. Exit quest returns to your earlier lab settings with sound and animation stopped.</p>
 <details><summary>Anatomy glossary</summary>
@@ -217,12 +255,17 @@
 <dt>External laryngeal nerve</dt><dd>The external branch of the superior laryngeal nerve supplies the cricothyroid.</dd>
 <dt>Anterior attachment</dt><dd>The vocal ligaments attach anteriorly to the inner thyroid cartilage. The exposed band marks this connection.</dd>
 </dl></details>
-<h3>Inspect a vibration</h3>
+<h3>Try stroboscopy</h3>
+<p>Choose Modal voice, Glottis close-up and <b>Strobe</b> under the model. Press Play sound. Look for the ripple across each fold. Switch to Coronal section to compare the lower and upper edges.</p>
+<p>The simulated stroboscope samples one hertz below the estimated fold frequency. Each exposure catches a slightly later phase of a different vibration. One apparent cycle takes a second while the sound stays at natural pitch. The screen never flashes.</p>
+<p>Choose <b>Phase lock</b> to sample the same nominal phase repeatedly. Drag Cycle and press the animation button to inspect another phase. Small differences between cycles can still be visible. The graphs describe the reference cycle.</p>
+<p>Stroboscopy needs a steady voice. The lab suspends sampling for weak periodicity and brief or changing gestures. A composite can hide irregular motion and cannot show an individual cycle as a high-speed recording would.</p>
+<h3>Slow motion</h3>
 <p>Play the cycle in slow motion or drag the cycle slider to freeze it. Compare the upper and lower margins in section. Change adduction to bring the folds together or apart. The pitch setting adjusts tissue tension. The measured F₀ can differ. The fold edges can stop oscillating if drive is insufficient, damping is high or the channel is wide open.</p>
 <h3>Explore anatomy</h3>
 <p>Choose Muscles or Nerves in the viewer for a dissection with a translucent thyroid shield. The corresponding sliders in the Muscles panel adjust activation on both sides. View the cricothyroid from the front and posterior cricoarytenoid from behind. Select Coronal section for a schematic of the tissue layers. In the Tissue panel, try increasing only the left fold’s mass.</p>
 <h3>Hear the source and filter</h3>
-<p>Play sound sustains the voice at real speed and starts slow motion unless reduced motion is enabled. You can pause the view while listening. Vowels change the vocal tract resonances. Switch to the source alone under Advanced settings to hear the unfiltered buzz. Adjust volume before listening.</p>
+<p>Play sound sustains the voice at real speed and starts the selected motion when available unless reduced motion is enabled. You can pause the view while listening. Vowels change the vocal tract resonances. Switch to the source alone under Advanced settings to hear the unfiltered buzz. Adjust volume before listening.</p>
 <p>The Tract panel illustrates the tongue, jaw and soft palate from the side. Fronting and jaw opening are offsets from the selected vowel. Nasal coupling lowers the soft palate. These controls adjust filter parameters directly.</p>
 <h3>Read the signals</h3>
 <p>F₀ is the estimated local repetition rate of the opening. A dash means no stable cycle was detected. Period is the time for one cycle. The open quotient is the fraction with a patent modelled glottis, including any persistent gap. The area graph shows one cycle at the narrowest level, with the current phase marked. The waveform shows a sample of the generated sound. The spectrum shows its relative levels. F1, F2 and F3 mark the selected vocal tract resonances, which can fall between harmonic peaks.</p>

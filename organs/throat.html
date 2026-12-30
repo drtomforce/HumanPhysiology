@@ -1428,6 +1428,18 @@ html.rm *{ transition:none !important; animation:none !important; }
 .g-vent{ fill:var(--g-vent); stroke:var(--g-ae); stroke-width:.8; }
 .g-ae{ fill:none; stroke:var(--g-ae); stroke-width:7; stroke-linecap:round; }
 .g-ary{ fill:var(--g-ary); stroke:var(--g-ae); stroke-width:1; }
+.exp-open{ margin:12px 0 0; }
+.exp-open .go{ background:var(--ink); color:var(--surface); border-color:var(--ink); padding:8px 15px; font-size:13.5px; }
+.exp-link{ align-self:flex-start; margin:10px 0 0; padding:6px 0; border:0; background:none; color:var(--ink); font:600 13px var(--sans); text-align:left; cursor:pointer; }
+.exp-link span{ font-weight:500; color:var(--accent); }
+@media (pointer:coarse){ .exp-link{ min-height:44px; margin-top:4px; } }
+.exp-link:hover span{ text-decoration:underline; }
+.exp-link:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.exp-dlg{ width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; background:var(--bg); color:var(--ink); }
+.exp-dlg iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; }
+.exp-dlg iframe.on{ opacity:1; }
+.exp-dlg button{ position:absolute; right:12px; top:12px; width:44px; height:44px; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); color:inherit; cursor:pointer; display:grid; place-items:center; }
+.exp-dlg:has(iframe.on) button{ display:none; }   /* the experiment's own bar has one */
 .g-epi{ fill:var(--g-epi); stroke:var(--g-ae); stroke-width:1.2; }
 .g-nod{ fill:var(--g-nod); stroke:#c8b8a8; stroke-width:.8; }
 #glottisFig .p-label.halo{ stroke:var(--g-bg); fill:#f4ece8; } #glottisFig .p-label{ fill:#f4ece8; } #glottisFig .p-lead{ stroke:#e0c8c0; }
@@ -1579,6 +1591,7 @@ canvas.trace{ display:block; width:100%; }
         <svg id="glottisFig" data-export-name="The vocal folds from above" viewBox="0 0 400 300" role="img" aria-label="The larynx seen from above as through a laryngoscope, the front at the top and the person’s left on the left: the epiglottis, the aryepiglottic folds, the false (ventricular) folds, the two white vocal folds meeting at the front and the arytenoid cartilages at the back, with the gap between the folds, the glottis, and the trachea’s rings below it. Breathing, the folds swing open; saying a vowel, they close and vibrate, shown slowed down as by a stroboscope; playing the vowel, they open for a breath, close and vibrate while it sounds, then open again"></svg>
         <p class="cap" id="foldCaption" style="min-height:3.2em"></p>
         <p class="ctl-lab">The folds</p><div id="modeChoice" class="seg-wrap"></div>
+        <div class="fig-tools exp-open" id="expOpen"></div>
       </div>
       <aside class="side">
         <div class="panel insp" data-inspector></div>
@@ -9077,6 +9090,45 @@ startThroat3D(); startLarynx3D();
 renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAll(); renderAll(); drawCharts(); }));
 window.__throat = { P, V, Sim, get swal3d(){ return swal3d; }, get vox3d(){ return vox3d; }, foldsNow, foldPose, set t(v){ swT = v; }, swallow, swallowFrame, VEL_REST, VEL_UP, mix, voice, night, tract, spectrum, soundAt, daySoundAt, buildSound, soundUpdate, sound: () => snd && { on: snd.on, state: snd.ac.state, at: V.at * 3600 + psgT } }; /* for debugging in the console */
+/* ----- EXPERIMENTS JS: the same in organs/skin.html, brain.html and throat.html (tests/experiments-check.mjs compares them) -----
+   One button for the page's experiments in experiments/, and a line of text under a figure whose topic has one. They share a menu there. The frame is
+   loaded only when the reader opens it, and removed with all it holds when they close it. Pausing the page stops its clock but not its
+   drawing, so its sections are not rendered at all while the frame covers them. */
+function experimentButton(host, page, file, label, question){
+  const b = document.createElement("button"), main = $("main"); b.type = "button"; b.setAttribute("aria-haspopup", "dialog");
+  b.className = question ? "exp-link" : "chip go"; b.textContent = label; if (question) b.insertAdjacentHTML("beforeend", ` · <span>${question}&nbsp;→</span>`);
+  $(host).append(b);
+  b.onclick = () => {
+    const dlg = document.createElement("dialog"), frame = document.createElement("iframe"), was = O.state().paused; let section = null;
+    dlg.className = "exp-dlg"; dlg.setAttribute("aria-label", label); frame.title = label;
+    dlg.innerHTML = `<button type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+    frame.name = JSON.stringify({ experiment: 1, page, still: document.documentElement.classList.contains("rm"), us: Units.system === "us", set: experimentSettings() });
+    frame.src = `../experiments/${file}`; dlg.append(frame); document.body.append(dlg);
+    const hear = e => {
+      if (e.source !== frame.contentWindow || !e.data) return; const says = e.data.experiment;
+      if (says === "ready") frame.classList.add("on"); else if (says === "goto"){ section = String(e.data.section); dlg.close(); } else if (says === "close") dlg.close();
+    };
+    addEventListener("message", hear); $("button", dlg).onclick = () => dlg.close();
+    dlg.addEventListener("close", () => {
+      removeEventListener("message", hear); dlg.remove(); main.style.height = main.style.contentVisibility = ""; O.set({ paused: was });
+      const to = section && document.getElementById(section);
+      if (to){ window.HPCalm?.reveal(to); requestAnimationFrame(() => to.scrollIntoView()); } else b.focus({ preventScroll: true });
+    });
+    dlg.showModal(); O.set({ paused: true });
+    main.style.height = main.getBoundingClientRect().height + "px"; main.style.contentVisibility = "hidden";   /* the same height, so the page keeps its place */
+  };
+}
+/* ----- end of EXPERIMENTS JS ----- */
+/* what the reader has changed here, for the voice simulator: a control and its value */
+function experimentSettings(){
+  const set = [], fold = { nodules: "Vocal nodules", palsy: "Left fold hypomobility" }[P.fold];
+  if (fold) set.push(["#preset", fold]);
+  if (V.push !== 7) set.push(["#p1", Math.min(20, V.push)]);
+  if (V.vowel !== "a") set.push([`#vowels [data-vowel=${{ i: "Ee", e: "Eh", o: "Aw", u: "Oo" }[V.vowel]}]`]);
+  return set.length ? { voice: set } : {};
+}
+experimentButton("#expOpen", "throat", "larynx/voice.html", "Hands-on: build a voice");
+experimentButton("#voice .panel.fig:has(#voiceChart)", "throat", "larynx/studio.html#pitch", "Hands-on", "Can you hum a pitch exactly?");
 O.start();
 drawCharts();
 

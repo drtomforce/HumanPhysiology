@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Larynx &amp; vocal folds · Physiology Lab</title>
+<title>Voice simulator</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
 <path id="icon-stop" d="M6 6H18V18H6Z"/>
 </defs></svg>
 <header><div class="wrap row">
-<a href="../index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Physiology Lab</a>
+<a href="../../../organs/throat.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Throat</a>
 <span class="slash">/</span><h1>Larynx &amp; vocal folds</h1>
 <button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
 </div></header>
@@ -223,10 +223,10 @@
 <p id="klabel" hidden></p><canvas id="graph" role="img" aria-label="Simulated signal"></canvas>
 </section>
 </main>
-<footer class="wrap row"><span>Educational simulation · Not validated for clinical use</span><a href="../../organs/throat.html#swallow">Throat &amp; swallowing →</a></footer>
+<footer class="wrap row"><span>Educational simulation · Not validated for clinical use</span><a href="../../../organs/throat.html#voice">Voice on the throat page →</a></footer>
 <dialog><button data-icon="close" aria-label="Close guide"></button>
 <h2>Model guide</h2>
-<p>Look down from above with the epiglottis toward the top. The patient’s left is on your right. Select a label or tissue to identify a structure. Drag to turn, use + and − to zoom, or choose a view. The coronal section removes the posterior half.</p>
+<p>Look down from above with the epiglottis toward the top. The patient’s left is on your left. Select a label or tissue to identify a structure. Drag to turn, use + and − to zoom, or choose a view. The coronal section removes the posterior half.</p>
 <p>Quick start shows three landmarks from above. Adjust pitch to raise or lower the voice. Subglottal pressure is the air pressure below the folds. Lower it until the folds stop vibrating.</p>
 <p>Select Full lab for all labels, anatomy layers, slow-motion speed, muscle and tissue settings, vocal tract controls, signal graphs and WAV export. Switching views keeps your settings.</p>
 <h3>Play Voice quest</h3>
@@ -273,7 +273,7 @@
 <p>The download button saves two seconds of generated audio before the volume control (WAV), or the plotted values for the other views (CSV).</p>
 <h3>Scope and limitations</h3>
 <p>This is an illustrative adult larynx. Geometry, tissue displacement, pressure thresholds and impairment examples are approximate. A reduced mechanical model couples two cover masses and a muscle body on each side. Simulated glottal flow drives the sound. Tissue and muscle settings are illustrative. Transient gestures and register changes use simplified controls. No patient imaging, recordings or calibrated acoustic levels are used.</p>
-<p>For education and expert review only. Clinical use requires independent anatomical, acoustic and clinical validation. <a href="README.md">Methods and references</a></p>
+<p>For education and expert review only. Clinical use requires independent anatomical, acoustic and clinical validation. <a href="https://github.com/drtomforce/HumanPhysiology/blob/main/experiments/src/larynx/README.md">Methods and references</a></p>
 </dialog>
 <script src="../shared/r3d.js"></script>
 <script src="simulation.js"></script><script src="model.js"></script><script src="signals.js"></script><script src="page.js"></script><script src="quest.js"></script>

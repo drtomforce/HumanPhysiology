@@ -4,25 +4,17 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voice studio · Physiology Lab</title>
-<link rel="stylesheet" href="studio.css">
+<title>Voice studio · Hands-on</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="../host.css"><link rel="stylesheet" href="../host.larynx.css">
 </head>
 <body>
-<header><div class="wrap row">
-<a href="../index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Physiology Lab</a>
-<span class="slash">/</span><h1>Voice studio</h1>
-<a class="back" href="index.html">← Larynx lab</a>
-</div></header>
+<header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment"><option value="voice">Voice simulator and quest</option><option value="airflow">Airflow</option><option value="pitch">Pitch match</option><option value="cases">Case files</option></select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position"></span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>
+<div class="wrap exp-title"><div><p class="kicker">The voice box</p><h1>Voice studio</h1></div></div>
 <main class="wrap">
-<nav aria-label="Studio activities">
-<a href="#airflow"><svg viewBox="0 0 24 24"><path d="M2 8H12A3 3 0 1 0 9 5M3 12H18A3 3 0 1 0 15 9M6 16H13A3 3 0 1 1 10 19"/></svg>Airflow</a>
-<a href="#pitch"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10V12A7 7 0 0 0 19 12V10M12 19V22M9 22H15"/></svg>Pitch match</a>
-<a href="#cases"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/></svg>Case files</a>
-</nav>
 <div class="grid">
 <section class="viewer">
 <div id="space">
-<canvas id="model" tabindex="0" role="img" aria-label="Larynx model. Drag or use arrow keys to rotate. Select a structure for details."></canvas>
+<canvas id="model" tabindex="0" role="img" data-export-name="Voice studio in 3D" aria-label="Larynx model. Drag or use arrow keys to rotate. Select a structure for details."></canvas>
 <canvas id="overlay" aria-hidden="true"></canvas>
 <div class="row top">
 <select id="view" aria-label="View of the larynx">
@@ -98,7 +90,7 @@
 </div>
 <details id="clue"><summary>Show a clue</summary><p></p></details>
 <p id="feedback" role="status" hidden></p>
-<button class="primary" id="next" hidden></button>
+<button class="primary" id="nextCase" hidden></button>
 </div>
 <button id="listen"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg><span>Hear simulation</span></button>
 <div id="error" role="status"></div>
@@ -109,11 +101,12 @@
 <canvas id="plot" role="img"></canvas>
 <p id="explain"></p>
 </section>
-<footer>Educational models · Synthetic cases · No clinical validation <a href="index.html">Full simulator &amp; guide →</a></footer>
+<footer>Educational models · Synthetic cases · No clinical validation <a href="voice.html">Full simulator &amp; guide →</a></footer>
 </main>
 <script src="../shared/r3d.js"></script>
 <script src="simulation.js"></script>
 <script src="model.js"></script>
 <script src="pitch.js"></script>
 <script src="studio.js"></script>
+<script src="../host.larynx.js"></script>
 </body></html>

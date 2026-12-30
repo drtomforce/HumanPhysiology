@@ -1,23 +1,23 @@
 # Hands-on: the 3D experiments
 
-Readers see these as **Hands-on**. The skin and cognition experiments, opened from one button in the Anatomy section of `organs/skin.html` and `organs/brain.html`. The READMEs in `src/skin/` and `src/brain/` say what is illustrative.
+Readers see these as **Hands-on**. The skin and cognition experiments, opened from one button in the Anatomy section of `organs/skin.html` and `organs/brain.html`, and the voice experiments, from the Voice section of `organs/throat.html`. The READMEs in `src/skin/`, `src/brain/` and `src/larynx/` say what is illustrative.
 
-- **One button on each page.** The 12 skin and 19 cognition experiments share a menu inside the frame, so the page itself does not grow with them. A figure whose topic has an experiment gets one line of text below it, which opens that experiment (`experimentButton` with a question): signals, sleep and blood on the brain page, heat and sun on the skin page.
-- **Nothing loads before it is asked for.** The button puts an experiment in a frame. Closing removes the frame and everything in it. A skin experiment is a page of its own (at most 56 KB, with the renderer and styles), so only one is in memory. The cognition experiments share one page (120 KB, its limit) and one brain model.
+- **One button on each page.** The 12 skin and 19 cognition experiments share a menu inside the frame, so the page itself does not grow with them. A figure whose topic has an experiment gets one line of text below it, which opens that experiment (`experimentButton` with a question): signals, sleep and blood on the brain page, heat and sun on the skin page, voice on the throat page.
+- **Nothing loads before it is asked for.** The button puts an experiment in a frame. Closing removes the frame and everything in it. A skin experiment is a page of its own (at most 56 KB, with the renderer and styles), so only one is in memory. The cognition experiments share one page (120 KB, its limit) and one brain model. The voice experiments are two pages (at most 145 KB): the simulator with its quest, and the studio with three activities.
 - **The page behind rests.** `O.set({ paused: true })` stops the page's clock, but its figures are still redrawn. While the frame is open the page's `main` therefore has `content-visibility: hidden`, at the same height, so it keeps its place.
 
 ## Files
 
 - `src/` is the source: the pages, models, styles and their tests. Each page opens straight from disk.
-- `skin/`, `brain/`, `shared/` and `whole.js` are written from it by `node tools/build-experiments.mjs`. Lines that hold only a comment are left out of the scripts and styles. Don't edit them: change `src/` and run it again. `run-all.mjs --quick` fails if they are out of date. The menu of the skin experiments is in that script.
-- **The reader's settings come along.** `experimentSettings()` on each page lists what the reader has changed that an experiment also has: staying up all night, the hour and sleep stage, a run or a meal; SPF, minutes in the sun and skin type. `host.js` sets those controls when the experiment opens and says so in a line below the title. Reset goes back to the usual start. US units come along too.
-- `host.skin.js`, also by hand, is what only the skin pages need: their menu, and one View menu that presses the row of view buttons, which it hides.
+- `skin/`, `brain/`, `larynx/`, `shared/` and `whole.js` are written from it by `node tools/build-experiments.mjs`. Lines that hold only a comment are left out of the scripts and styles. Don't edit them: change `src/` and run it again. `run-all.mjs --quick` fails if they are out of date. The menu of the skin experiments is in that script.
+- **The reader's settings come along.** `experimentSettings()` on each page lists what the reader has changed that an experiment also has: staying up all night, the hour and sleep stage, a run or a meal; SPF, minutes in the sun and skin type; nodules or a still left fold, the push and the vowel. `host.js` sets those controls when the experiment opens and says so in a line below the title. Reset goes back to the usual start. US units come along too.
+- `host.skin.js`, also by hand, is what only the skin pages need: their menu, and one View menu that presses the row of view buttons, which it hides. `host.larynx.js` and `host.larynx.css` do the same for the voice pages, which are dark in both themes.
 - `host.js` and `host.css` are written by hand: the bar with the menu and Close, the headings in the style of the site, and the messages between an experiment and its page. A link to a section of the page behind closes the frame and goes there. Links to other pages of the site leave the frame, and other websites open in a new tab.
-- The pages open them with `EXPERIMENTS JS`, the same code in both. Change it in both.
+- The pages open them with `EXPERIMENTS JS`, the same code in all three. Change it in all three.
 
 [FACTS.md](FACTS.md) lists the sources behind what the experiments say, and which statements still rest on memory.
 
-`node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour is checked on the source: `node tests/experiments-src-check.mjs` (`skin` or `brain`, with `--timing` for the frame times).
+`node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour is checked on the source: `node tests/experiments-src-check.mjs` (`skin`, `brain` or `larynx`, with `--timing` for the frame times).
 
 The experiments have one reading level.
 
@@ -30,6 +30,8 @@ The experiments have one reading level.
 An experiment whose facts are not checked yet can be left out of the menu: remove it from `SKIN` in the script, or its `option` from `src/brain/cognition.html`.
 
 ## Open for the owner
+
+**Voice**: no larynx expert has seen it. In the [simulator](src/larynx/voice.html), compare the upper and lower margins in section, left hypomobility on the kymogram, muscle activation and the tract controls. Play Voice quest with and without sound, then exit and check that the earlier settings return. In the [studio](src/larynx/studio.html), check flow reversal, the motor nerve illustration, that the microphone stops, and the three fictional cases. 4,412 faces at rest, with less detail while it turns. Assumptions: `src/larynx/README.md`.
 
 Times are ms per frame, on a desktop and at a 4× slowdown.
 

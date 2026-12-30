@@ -10,13 +10,14 @@ export async function checkLarynx(browser,base,dir,timed=true){
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   page.setDefaultTimeout(7500);
-  await page.goto(base+"/larynx/index.html");
+  await page.goto(base+"/larynx/voice.html");
   await page.waitForSelector("#parts button");
   const capture=name=>page.screenshot({path:join(dir,"larynx-"+name+".png"),fullPage:true});
   const select=(id,index)=>page.selectOption("#"+id,{index});
   const faces=await page.evaluate(()=>organ.faceCount);
   assert(faces>1000&&faces<5000);
   await capture("quick-start");
+  assert(await page.evaluate(()=>organ.project(5,0,0)[0]<organ.project(-5,0,0)[0]),"from above, the left fold is on the viewer's left");
   await page.selectOption("#speed","-1");
   await page.click("#sound");
   await page.waitForFunction(()=>playing&&running&&cycle>1);

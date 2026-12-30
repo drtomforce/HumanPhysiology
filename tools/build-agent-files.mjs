@@ -482,7 +482,8 @@ function searchIndex(ps){
   });
   for (const t of terms.values()) add("term", t.i, t.w, squash(t.def), "");
   /* the Hands-on experiments, from their own menus */
-  for (const [page, file, link] of [["skin", "experiments/skin/care.html", f => `skin/${f}.html`], ["brain", "experiments/brain/cognition.html", f => `brain/cognition.html%23${f}`]])
+  for (const [page, file, link] of [["skin", "experiments/skin/care.html", f => `skin/${f}.html`], ["brain", "experiments/brain/cognition.html", f => `brain/cognition.html%23${f}`],
+    ["throat", "experiments/larynx/voice.html", f => f === "voice" ? "larynx/voice.html" : `larynx/studio.html%23${f}`]])
     for (const m of read(file).match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/<option value="([a-z]+)"[^>]*>([^<]+)<\/option>/g)) add("hands", at(page), m[2], "A 3D experiment.", `?hands=${link(m[1])}`);
   SEARCH.pages = pages; SEARCH.items = items;
   return `/* Written by node tools/build-agent-files.mjs from the pages' own content, for static/search.js: don't edit by hand. */\nwindow.HPSearchIndex = {\n"pages": [\n${pages.map(x => JSON.stringify(x)).join(",\n")}\n],\n"items": [\n${items.map(x => JSON.stringify(x)).join(",\n")}\n]};\n`;

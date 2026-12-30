@@ -35,7 +35,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
 7. **The live page is the baseline.** A promoted model lives only in its organ page, so compare a change with the page. The lab's copies of the live models were removed on 2026-12-30: `git show a0baa45:lab/<organ>/<file>` still shows them.
 8. **End by pushing to main, but only if everything passes.**
    ```sh
-   node lab/tests/lab-check.mjs larynx    # replace larynx with the organ under development
+   node lab/tests/lab-check.mjs <organ>   # the organ under development
    node lab/copy-rides.mjs --check && node lab/rides/check.mjs --timing    # for work on a ride, instead of the line above
    node tests/run-all.mjs --quick        # proves nothing outside lab/ broke
    git push origin 3Ddevelopment-<model>
@@ -53,12 +53,12 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 
 | Path | What |
 |---|---|
-| `lab/index.html` | A list of the lab models, with `<meta name="robots" content="noindex">` |
+| `lab/index.html` | The start page: link each new lab model from here, with `<meta name="robots" content="noindex">` |
 | `lab/shared/r3d.js` | The lab's own small renderer: vectors, camera, mesh builders, depth sort, lighting, picking, canvas sizing. It is shared by the lab models, and is *not* the site's shared engine |
 | `lab/shared/panel.js` | The view and layer controls and the labels of a lab model. No lab page uses it now |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own. No lab page uses it now |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/larynx/` | What is not on an organ page yet: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
+| `lab/<organ>/` | A model in development: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model. None now |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -116,11 +116,11 @@ Apply these frame-time rules when deciding whether a run passes under rule 8. Fu
 
 ## Checks for each queue item
 
-Run `node lab/tests/lab-check.mjs larynx` for larynx work or substitute another organ ID. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
+Run `node lab/tests/lab-check.mjs <organ>`. Every run checks each page for errors, drawing, API, model size, mesh limits and mobile behavior. It saves paired screenshots of fixed views and contrasting states outside the repo. Each organ runs in a separate browser. A failure is reported after that organ and the remaining checks still run.
 
 Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. The rides have a check of their own: `node lab/rides/check.mjs --timing`, run with nothing else beside it. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
 
-Register each new organ in the runner. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
+Register each new organ in the runner's `checks`. The lab has none now, and the runner says so. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
@@ -155,11 +155,7 @@ Eleven organs are live, each in `organs/<organ>.html`. Review one on its page, a
 | Throat: one swallow (section Swallowing) | `node tests/throat-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own swallow. One redraw takes 2.8 ms and 15 ms at 4× in cloud tests, half as much per frame at 30 redraws a second. Compare a sip of water with and without A stroke, then tick Thicken drinks. Look from behind with Whole. Compare bread with a drink and judge whether the two streams round the larynx are clear. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 | Throat: the voice box (section Voice) | `node tests/larynx-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own voice, 4,412 / 2,420 faces. It opens without turning, because the folds move. Play the vowel, then compare A paralysed left fold and Nodules, Cut across while the folds vibrate, and Muscles while breathing. The 2D figure's sides were the wrong way round for a view from above and are swapped: check the paralysed fold. An expert on the larynx has not seen it. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 
-The skin and cognition experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). In the lab, waiting for owner review:
-
-| Organ | Lab check | To review |
-|---|---|---|
-| Larynx and vocal folds | `node lab/tests/lab-check.mjs larynx` and `node --test lab/tests/larynx-physics.test.mjs` | [Vocal folds and voice](lab/larynx/index.html). In [Voice studio](lab/larynx/studio.html), check flow reversal, the motor nerve illustration, microphone shutdown and the three fictional case comparisons. Fact: a recurrent laryngeal nerve branch supplies the posterior cricoarytenoid, which opens the folds for breathing. Play Voice quest with and without audio, compare its pitch and closure feedback with the graphs, then exit to check that the earlier settings return. Fact: increasing cricothyroid activation helps stretch the folds and raise pitch. Fact: the vocal tract can change the vowel while the folds maintain the same repetition rate. Compare the upper and lower margins in section, left hypomobility on the kymogram, muscle activation and tract controls. The surface has 4,412 faces at rest and reduced detail during turns. Fact: a mucosal wave travels up the cover. The six-mass mechanics, activation and tissue mappings, pressure and flow estimates, nerve paths and synthetic sounds need expert review. See [assumptions and limitations](lab/larynx/README.md). No clinical validation. |
+The skin, cognition and voice experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). No model waits in the lab.
 
 Review continuous playback in each position and try one pass with Repeat off. For the three joint models (live in the muscles page's *Levers*), compare shortening and size with the general muscle and active units with the recruitment figure. Turn each at both extremes, front, back and both sides. Check attachments and the assumptions in the [notes](#notes-on-the-muscles-pages-models).
 
@@ -188,9 +184,9 @@ What should be live moves to the site one step at a time, on `dev` (see Promotio
 1. **Throat**: done on `dev`, in Swallowing.
 2. **Skin**: the block of skin, done on `dev`, in Anatomy.
 3. **Experiments**: done on `dev`. The source of the skin and cognition experiments is in `experiments/src/`. Readers see no change.
-4. **Larynx**: first the 3D larynx in the throat page's Voice section, driven by the page's own voice model. Then the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: whether to split it so, and who does the expert review.
-5. **Tap to enlarge** (`lab/stories/`): try it with readers, or drop it. Open for the owner.
-6. **Reset**: the lab keeps the renderer, the shared controls, the test runner, `copy-rides.mjs` and an empty start page.
+4. **Larynx**: done on `dev`, in Voice: the 3D voice box in the figure, and the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: who does the expert review.
+5. **Tap to enlarge** (`lab/stories/`): still in the lab. The site has another *Enlarge* on the same figures, and no reader has compared the two. Open for the owner: try it with readers, or drop it.
+6. **Reset**: done on `dev`. Besides `lab/stories/`, the lab holds the renderer and shared controls (`lab/shared/`), the test runner, `copy-rides.mjs` and an empty start page.
 
 No further model or ride has been selected.
 
@@ -239,7 +235,7 @@ Once the owner has chosen an organ, pick one observable process from its page an
 3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`. `organs/gut.html` has the code to copy (`RIDE ALONG JS`), and `tests/organ-rides-check.mjs` takes a new page as one more entry. A ride that keeps its own words takes a `rideButtons` line instead (`RIDE BUTTONS JS`) and an entry in `tests/ride-buttons-check.mjs`.
 4. Run `node tests/run-all.mjs`, and `node rides/check.mjs --timing` by itself.
 
-**The skin and cognition experiments** have their source in `experiments/src/`. Changes and checks: [experiments/README.md](experiments/README.md).
+**The skin, cognition and voice experiments** have their source in `experiments/src/`. Changes and checks: [experiments/README.md](experiments/README.md).
 
 **A model** goes into its organ's page as follows.
 

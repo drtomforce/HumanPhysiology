@@ -1,5 +1,6 @@
 // Orthographic 3D meshes in millimetres. Use the lab's camera and touch
 // convention. A depth buffer resolves overlapping lips and cut surfaces.
+// Shapes have x to the person's left, z to the back: the mesh and project() turn x round.
 function Larynx(node, selectPart) {
   const cam={yaw:0,pitch:65,zoom:1,view:0,layer:0};
   const scene=R3D.scene(cam, p=>p, 1e8);
@@ -13,7 +14,7 @@ function Larynx(node, selectPart) {
   let fixed=[], moving=[], restore=[];
   const point=new Float32Array(3), screen=new Float32Array(2), rotated=new Float32Array(3);
   function project(x,y,z){
-    point[0]=x; point[1]=y; point[2]=z;
+    point[0]=-x; point[1]=y; point[2]=z;
     scene.xform(point,rotated,screen,1,false);
     return [screen[0]/ratio,screen[1]/ratio,rotated[2]];
   }
@@ -57,7 +58,7 @@ function Larynx(node, selectPart) {
       xy:new Float32Array(count*2),rgb:new Float32Array(count*3),shade:new Float32Array(count*6)};
     for(let j=0,k=0;j<=m;j++) for(let i=0;i<=n;i++,k++){
       const [x,y,z,color,ao=1]=fn(i/n,j/m,i,j);
-      mesh.p.set([x,y,z],k*3);
+      mesh.p.set([-x,y,z],k*3);
       for(let a=0;a<3;a++) mesh.rgb[k*3+a]=color[a]*ao;
     }
     faces+=n*m;
@@ -226,7 +227,7 @@ function Larynx(node, selectPart) {
         const edge=Voice.edge(s,t,side,travel,other);
         const span=max(sqrt(max(0,1-(2*t-1)**2*.94)),(edge+.55)/6.5);
         const influence=max(0,1-widths[j]/6.5);
-        p[k]=side*(widths[j]*span+edge*influence);
+        p[k]=-side*(widths[j]*span+edge*influence);
         p[k+1]=heights[j]*(1+.003*(s.ta-40))+influence*bow*travel*.13;
       }
     }
@@ -379,7 +380,7 @@ function Larynx(node, selectPart) {
       cap([[11.5,-6.5],[12.8,-6],[14,2],[13.85,5],[13.2,5.5],[12.6,4],[12,-2]],"#c6d5d0");
       for(let j=0;j<=g.m;j++){
         const k=3*((g.n+1)*j+g.n/2);
-        edge.push([g.p[k],g.p[k+1]]);
+        edge.push([-g.p[k],g.p[k+1]]);
       }
       surface(edge,"#fff5dc");
       for(const [offset,color] of [[.1,"#eeb895"],[.34,"#e3cf90"]]){

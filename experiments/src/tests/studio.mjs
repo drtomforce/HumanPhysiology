@@ -14,7 +14,7 @@ export async function checkStudio(browser,base,dir){
   const tab=id=>click('nav a[href="#'+id+'"]');
   const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
   try{
-    await page.goto(base+"/larynx/index.html");
+    await page.goto(base+"/larynx/voice.html");
     await shot("entry");
     await click("#discovery a:first-of-type");
     await page.waitForSelector("#wind");
@@ -122,17 +122,17 @@ export async function checkStudio(browser,base,dir){
       assert(await page.evaluate(n=>!source&&s.id===n,id));
       if(!i){
         await click("#answers button:nth-child("+((answer+1)%3+1)+")");
-        assert(await page.isHidden("#next"));
+        assert(await page.isHidden("#nextCase"));
         await click("#clue summary");
       }
       await click("#answers button:nth-child("+(answer+1)+")");
-      assert(await page.isVisible("#next"));
+      assert(await page.isVisible("#nextCase"));
       await shot("case-"+id);
-      if(i<2)await click("#next");
+      if(i<2)await click("#nextCase");
     }
     assert.equal(seen.size,3);
     assert.equal(await page.evaluate(()=>score),2);
-    await click("#next");
+    await click("#nextCase");
     assert(await page.evaluate(()=>!score&&!solved));
     for(const width of [320,375,800,860,1100]){
       await page.setViewportSize({width,height:800});

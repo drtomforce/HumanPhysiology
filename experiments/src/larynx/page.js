@@ -185,9 +185,9 @@ function annotate(){
   }
   const lines=[];
   for(const [id,sign,...pos] of entries){
-    if(id===4&&pos.length===3)pos[0]=sign*(2.2+state.gap*2+(sign>0?state.leak*.5:0));
-    if(id===9)pos[0]=state.leak*.35;
-    const [x,y]=pos.length===2?pos:organ.project(...pos);
+    if(id===4&&pos.length===3)pos[0]=sign*(2.2+state.gap*2+(sign<0?state.leak*.5:0));
+    if(id===9)pos[0]=-state.leak*.35;
+    const [x,y]=pos.length===2?pos:organ.project(-pos[0],pos[1],pos[2]);
     if(x<12||x>W-12||y<28||y>H-25)continue;
     let b=prior.get(id);
     if(b)prior.delete(id);
@@ -288,9 +288,10 @@ $("guide").onclick=()=>guide.showModal();
 guide.querySelector("button").onclick=()=>guide.close();
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||guide.open)return;
-  if(!$("info").hidden)focusPart();
-  else if(!$("level").hidden)$("volume").click();
-  else if($("viewer").classList.contains("big"))$("expand").click();
+  const used=()=>e.preventDefault(); // the experiment itself stays open
+  if(!$("info").hidden){used();focusPart();}
+  else if(!$("level").hidden){used();$("volume").click();}
+  else if($("viewer").classList.contains("big")){used();$("expand").click();}
 });
 let request,last,linked=false,cycle=0,fraction=0;
 function sampling(){

@@ -1,4 +1,3 @@
-import { checkLarynx } from "./larynx.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { checkTouch } from "./touch.mjs";
@@ -14,7 +13,9 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {larynx:checkLarynx};
+// A model in development: import its check from ./<organ>.mjs and add it here, as <organ>: check.
+const checks = {};
+if (!Object.keys(checks).length) { console.log("No model in the lab."); process.exit(); }
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));
 const dir = mkdtempSync(join(tmpdir(), "organ-lab-"));

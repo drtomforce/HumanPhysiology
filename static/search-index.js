@@ -3019,5 +3019,9 @@ window.HPSearchIndex = {
 ["hands",3,"Mental fatigue","A 3D experiment.","?hands=brain/cognition.html%23fatigue"],
 ["hands",3,"Sleep and learning","A 3D experiment.","?hands=brain/cognition.html%23sleep"],
 ["hands",3,"Exercise","A 3D experiment.","?hands=brain/cognition.html%23exercise"],
-["hands",3,"Brain fuel","A 3D experiment.","?hands=brain/cognition.html%23nutrition"]
+["hands",3,"Brain fuel","A 3D experiment.","?hands=brain/cognition.html%23nutrition"],
+["hands",17,"Voice simulator and quest","A 3D experiment.","?hands=larynx/voice.html"],
+["hands",17,"Airflow","A 3D experiment.","?hands=larynx/studio.html%23airflow"],
+["hands",17,"Pitch match","A 3D experiment.","?hands=larynx/studio.html%23pitch"],
+["hands",17,"Case files","A 3D experiment.","?hands=larynx/studio.html%23cases"]
 ]};

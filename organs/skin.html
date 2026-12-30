@@ -8737,7 +8737,7 @@ recompute(); syncUI(); rebuild(true); startSkin3D(); renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { rebuild(true); drawCharts(); }));
 window.__skin = { P, V, Sim, get skin3d(){ return skin3d; }, changed, skinNow, thermo, touch, gate, sun, wound, burn }; /* for debugging in the console */
 
-/* ----- EXPERIMENTS JS: the same in organs/skin.html and organs/brain.html (tests/experiments-check.mjs compares them) -----
+/* ----- EXPERIMENTS JS: the same in organs/skin.html, brain.html and throat.html (tests/experiments-check.mjs compares them) -----
    One button for the page's experiments in experiments/, and a line of text under a figure whose topic has one. They share a menu there. The frame is
    loaded only when the reader opens it, and removed with all it holds when they close it. Pausing the page stops its clock but not its
    drawing, so its sections are not rendered at all while the frame covers them. */

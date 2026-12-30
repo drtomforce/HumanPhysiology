@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-/* Writes the skin and cognition experiments that the organ pages open in a frame (experiments/skin, brain, shared) from their source:
+/* Writes the skin, cognition and voice experiments that the organ pages open in a frame (experiments/skin, brain, larynx, shared) from their source:
      node tools/build-experiments.mjs           write them from experiments/src/
      node tools/build-experiments.mjs --check   only say which files are out of date (exit 1 if any; part of run-all --quick)
    The models are copied unchanged, but for lines that hold only a comment and helpers no experiment uses. The pages lose
-   their own header and get one bar with a menu instead (experiments/host.js, host.skin.js and host.css, which are written by hand and not touched here).
+   their own header and get one bar with a menu instead (experiments/host*.js and host*.css, which are written by hand and not touched here).
    Every replacement must match, so a page that changed shape stops the script instead of being published half converted. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -61,6 +61,19 @@ out.set("skin/skin.css", src("skin/skin.css"));
   /* cognition only compares rest, a meal and a run, and names no rhythms */
   out.set("brain/states.js", out.get("brain/states.js").replace(/, hz: "[^"]*", band: "[^"]*"/g, "").replace(/^\s*(meal|wake|n1|n2|n3|rem):\s+\{ prefrontal.*\n/gm, ""));
 }
+
+/* ----- larynx: the simulator, and the studio, whose activities the menu opens by their address ----- */
+for (const [f, title, css] of [["voice", "Make a voice", "style"], ["studio", "Voice studio", "studio"]]){
+  const where = `larynx/${f}.html`; let html = src(where);
+  const menu = [["voice", "Voice simulator and quest"], ["airflow", "Airflow"], ["pitch", "Pitch match"], ["cases", "Case files"]].map(([id, name]) => `<option value="${id}">${name}</option>`).join("");
+  html = swap(html, [[/<title>.*<\/title>/, `<title>${title} · Hands-on</title>`], [`href="${css}.css">`, `href="${css}.css"><link rel="stylesheet" href="../host.css"><link rel="stylesheet" href="../host.larynx.css">`],
+    [/<header>[\s\S]*?<\/header>/, `<header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment">${menu}</select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position"></span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>
+<div class="wrap exp-title"><div><p class="kicker">The voice box</p><h1>${title}</h1></div>${f === "voice" ? '<button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>' : ""}</div>`],
+    ["</body>", '<script src="../host.larynx.js"></script>\n</body>']], where);
+  if (f === "studio") html = swap(html, [[/<nav aria-label="Studio activities">[\s\S]*?<\/nav>\n/, ""]], where);
+  out.set(where, up(html)); out.set(`larynx/${css}.css`, up(src(`larynx/${css}.css`)));
+  for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`larynx/${js}`, up(src(`larynx/${js}`)));
+}
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, src(f));
 /* helpers no experiment uses */
 out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""], [/^ *\/\* the mesh drawn on top .*\n/m, ""], [/^ *function topFace\([\s\S]*?\n  \}\n/m, ""], [", topFace }", " }"]], "shared/r3d.js"));
@@ -73,7 +86,7 @@ for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(
   for (const f of ["shared/style.css", "skin/skin.css"]) out.set(f, out.get(f).replace(/(--[\w-]+):[^;}]*;[ ]?/g, (rule, name) => all.split(name).some((_, i, parts) => i && /[(\s]$/.test(parts[i - 1]) && /^\s*[),]/.test(parts[i])) || all.includes(`"${name}"`) ? rule : "").replace(/^\s*\n/gm, "")
     .replace(/^:root\{\n\}\n|^@media \(prefers-color-scheme: dark\)\{\n:root:not\(\[data-theme="light"\]\)\{\n\}\n\}\n/gm, "")); }
 
-const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
+const dir = join(root, "experiments"), old = ["skin", "brain", "larynx", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
 const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));
 if (check){
   if (stale.length || gone.length){ console.log(`Out of date, run node tools/build-experiments.mjs:\n  ${[...stale, ...gone].join("\n  ")}`); process.exit(1); }

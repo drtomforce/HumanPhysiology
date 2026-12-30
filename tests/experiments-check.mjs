@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-/* Headless check of the 3D experiments in experiments/, as the skin and brain pages open them (Playwright + Chromium):
-     node tests/experiments-check.mjs [skin|brain]
+/* Headless check of the 3D experiments in experiments/, as the skin, brain and throat pages open them (Playwright + Chromium):
+     node tests/experiments-check.mjs [skin|brain|throat]
    Each page has one button, and a line under a figure whose topic has an experiment. Nothing of an experiment is loaded before it is pressed, only one experiment is loaded at a time, the page behind
    draws nothing meanwhile, and closing removes the frame and leaves the page as it was. Every experiment in the menu draws, fits a desktop
-   and a phone, stays within its size, and leads nowhere into the lab. Both pages open them with the same code.
+   and a phone, stays within its size, and leads nowhere into the lab. All pages open them with the same code.
    Screenshots go to the folder in SHOTS, if set. */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -22,8 +22,9 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`, DIR = process.env.SHOTS;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
-/* count: experiments in the menu. kb: the most that one page of them may load, with the renderer and the styles */
-const ORGANS = { skin: { count: 12, kb: 65, figure: "#skin3d", first: "care", links: { heat: "redness", sun: "care" } }, brain: { count: 19, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" } } };
+/* dir: their folder. to: a section to go back to. count: experiments in the menu. kb: the most that one page of them may load, with the renderer and the styles */
+const ORGANS = { skin: { count: 12, kb: 65, figure: "#skin3d", first: "care", links: { heat: "redness", sun: "care" }, dir: "skin", to: "sun" }, brain: { count: 19, kb: 120, figure: "#synapseFig", first: "hemispheres", links: { signals: "plasticity", sleep: "sleep", blood: "exercise" }, dir: "brain", to: "sleep" },
+  throat: { count: 4, kb: 145, figure: "#larynx3d", first: "voice", links: { voice: "pitch" }, dir: "larynx", to: "swallow" } };
 const only = process.argv[2]; if (only && !ORGANS[only]){ console.error(`Unknown page ${only}`); process.exit(1); }
 const b = await chromium.launch();
 const soon = (on, f, a) => on.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);
@@ -41,12 +42,12 @@ async function organ(id, o, phone){
   const drew = await pg.evaluate(s => OrganPage.visible(document.querySelector(s)), o.figure); ok(phone || drew, `${tag}: the page draws its figure while it is in sight`);
   await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
   const inside = () => pg.frames().find(f => f.parentFrame() === pg.mainFrame() && f.url().includes("/experiments/"));
-  ok(inside().url().includes(`/experiments/${id}/`) && await pg.evaluate(() => OrganPage.state().paused), `${tag}: the button opens the experiments and the page rests`);
+  ok(inside().url().includes(`/experiments/${o.dir}/`) && await pg.evaluate(() => OrganPage.state().paused), `${tag}: the button opens the experiments and the page rests`);
   /* what the page still changes in its own figures: nothing, on any frame of half a second */
   ok(await soon(pg, s => !OrganPage.visible(document.querySelector(s)), o.figure) && await pg.evaluate(() => new Promise(done => {
     let n = 0; const m = new MutationObserver(l => n += l.length); for (const s of document.querySelectorAll("main section svg")) m.observe(s, { subtree: true, childList: true, attributes: true }); setTimeout(() => { m.disconnect(); done(n === 0); }, 500);
   })), `${tag}: the page draws nothing behind them`);
-  ok(asked.every(u => new RegExp(`/experiments/(${id}|shared)/|/experiments/(host\\.|whole)`).test(u)) && asked.filter(u => u.endsWith(".html")).length === 1, `${tag}: only the first experiment is loaded`);
+  ok(asked.every(u => new RegExp(`/experiments/(${o.dir}|shared)/|/experiments/(host\\.|whole)`).test(u)) && asked.filter(u => u.endsWith(".html")).length === 1, `${tag}: only the first experiment is loaded`);
 
   const ids = await inside().$$eval("#experimentMenu option", l => l.map(x => x.value)); ok(ids.length === o.count && ids[0] === o.first, `${tag}: ${ids.length} experiments in the menu`);
   for (const [i, x] of ids.entries()){
@@ -70,7 +71,7 @@ async function organ(id, o, phone){
   ok(Math.abs(after.y - before.y) < 2 && Math.abs(after.h - before.h) < 2 && after.paused === before.paused && after.focus && !after.style, `${tag}: the page is as it was, with the focus on the button`);
   ok(!drew || await soon(pg, s => OrganPage.visible(document.querySelector(s)), o.figure), `${tag}: the page draws again`);
   if (!phone){   /* a link inside to a section of the page behind */
-    await button.click(); await pg.waitForSelector(".exp-dlg iframe.on"); const f = inside(), section = id === "skin" ? "sun" : "sleep";
+    await button.click(); await pg.waitForSelector(".exp-dlg iframe.on"); const f = inside(), section = o.to;
     await f.evaluate(([id, s]) => { const a = document.createElement("a"); a.href = `../../organs/${id}.html#${s}`; a.id = "tryLink"; a.textContent = "x"; document.body.prepend(a); a.click(); }, [id, section]);
     ok(await soon(pg, s => { const r = document.getElementById(s).getBoundingClientRect(); return !document.querySelector(".exp-dlg") && r.top < innerHeight / 2 && r.bottom > 0; }, section), `${tag}: a link to a section of the page closes the experiments and goes there`);
     await pg.evaluate(() => document.documentElement.classList.add("rm")); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
@@ -90,10 +91,15 @@ async function organ(id, o, phone){
   if (!phone){
     const open = async (sel, more) => { const link = pg.locator(`${sel} .exp-link`); if (!await link.isVisible()) await pg.locator(`${sel} .gx-more-btn`).first().click(); await link.click(); await pg.waitForSelector(".exp-dlg iframe.on"); return inside(); };
     const shut = async f => { await f.click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg")); };
-    let f = await open(id === "skin" ? "#sun" : "#sleep"); ok(!await f.locator(".exp-set").count(), `${tag}: with nothing changed, the usual start`); await shut(f);
+    let f; if (id === "throat"){ await button.click(); await pg.waitForSelector(".exp-dlg iframe.on"); f = inside(); } else f = await open(`#${o.to}`); ok(!await f.locator(".exp-set").count(), `${tag}: with nothing changed, the usual start`); await shut(f);
     if (id === "skin"){
       await pg.evaluate(() => [...document.querySelectorAll("#spfChoice button")].find(b => /50/.test(b.textContent)).click());
       f = await open("#sun"); ok(await soon(f, () => document.querySelector("#careSPF").value === "50" && /SPF 50/.test(document.body.innerText) && !!document.querySelector(".exp-set")), `${tag}: SPF 50 on the page is SPF 50 in the experiment`); await shut(f);
+    } else if (id === "throat"){
+      await pg.evaluate(() => { document.querySelector("#foldChoice [data-v=palsy]").click(); document.querySelector("#vowelChoice [data-v=i]").click(); });
+      await button.click(); await pg.waitForSelector(".exp-dlg iframe.on"); f = inside();
+      ok(await soon(f, () => document.querySelector("#preset").value === "Left fold hypomobility" && document.querySelector("[data-vowel=Ee]").getAttribute("aria-pressed") === "true" && !!document.querySelector(".exp-set")), `${tag}: a paralysed fold and the vowel on the page are where the simulator starts`);
+      await f.click("#reset"); ok(await soon(f, () => document.querySelector("#preset").selectedIndex === 0 && !document.querySelector(".exp-set")), `${tag}: Reset goes back to the usual start`); await shut(f);
     } else {
       await pg.evaluate(() => { Units.set("us"); OrganPage.set({ hour: 3 }); document.querySelector("#nightBtn").click(); });
       f = await open("#sleep"); await f.selectOption("#experimentMenu", "fatigue");
@@ -102,6 +108,11 @@ async function organ(id, o, phone){
       await f.selectOption("#experimentMenu", "nutrition"); ok(await soon(f, () => /86 mg\/dL/.test(document.querySelector("#bloodSugar")?.textContent) && !document.querySelector(".exp-set")), `${tag}: the page's units hold in the experiments`); await shut(f);
     }
   }
+  /* a result of the site's Search opens its experiment */
+  if (!phone){
+    const last = readFileSync(join(root, "static/search-index.js"), "utf8").match(new RegExp(`\\?hands=${o.dir}/[^"]+`, "g")).pop(), want = decodeURIComponent(last.split("/")[1]);
+    await pg.goto(`${base}organs/${id}.html${last}`); await until(() => inside()?.url().endsWith(`/${want}`)); ok(!!inside()?.url().endsWith(`/${want}`), `${tag}: a search result opens ${want}`);
+  }
   ok(!errs.length, `${tag}: no errors ${errs.slice(0, 2).join(" | ")}`); await pg.close();
 }
 async function until(f){ for (let i = 0; i < 150 && !f(); i++) await new Promise(r => setTimeout(r, 100)); }
@@ -109,7 +120,7 @@ async function until(f){ for (let i = 0; i < 150 && !f(); i++) await new Promise
 /* the files themselves: every link and script is there, nothing leads into the lab, and each page is light */
 async function files(){
   for (const [id, o] of Object.entries(ORGANS)){
-    const dir = join(root, "experiments", id), bad = []; let most = 0;
+    const dir = join(root, "experiments", o.dir), bad = []; let most = 0;
     for (const f of readdirSync(dir).filter(f => /\.(html|js)$/.test(f))){
       const text = readFileSync(join(dir, f), "utf8"); let bytes = Buffer.byteLength(text);
       if (/\/lab\/|Skin lab|Brain lab|brain lab/.test(text)) bad.push(`${f} speaks of the lab`);
@@ -122,7 +133,7 @@ async function files(){
     ok(most <= o.kb * 1024, `${id}: the largest experiment is ${Math.round(most / 1024)} KB, at most ${o.kb}`);
   }
   const code = Object.keys(ORGANS).map(id => { const s = readFileSync(join(root, `organs/${id}.html`), "utf8"); return s.slice(s.indexOf("/* ----- EXPERIMENTS JS"), s.indexOf("/* ----- end of EXPERIMENTS JS")); });
-  ok(code[0].length > 1000 && code[0] === code[1], "both pages open them with the same code");
+  ok(code[0].length > 1000 && code.every(c => c === code[0]), "all pages open them with the same code");
 }
 const jobs = [files]; for (const id in ORGANS) if (!only || only === id) jobs.push(() => organ(id, ORGANS[id]), () => organ(id, ORGANS[id], true));
 await Promise.all([0, 1, 2].map(async () => { for (let j; j = jobs.shift();) await j().catch(e => ok(false, String(e.stack || e).slice(0, 500))); }));

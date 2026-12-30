@@ -80,7 +80,7 @@ function identify(id){
   }
 }
 $("info").querySelector("button").onclick=()=>identify();
-document.addEventListener("keydown",e=>{if(e.key==="Escape")identify();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("info").hidden){e.preventDefault();identify();}});
 // A two-step anatomical demonstration, separate from the mechanical timebase.
 let lesson=0,pulse=0;
 function endPath(){
@@ -261,7 +261,7 @@ function paint(){
     if(lesson===1)nerveSignal();
     text("legend",lesson===1?"Posterior view · Signal path":lesson===2?"Airway open · Inhalation":mode===0&&cam.view===2?(q>0?"↑ Outward flow":q<0?"↓ Inward flow":"No flow"):
       mode===1?"Illustrative motion · "+(mic?"Mic pitch":"Practice pitch"):
-      mode===2&&view.selectedIndex===2?"Patient’s right  ←   →  Left":"Drag to turn · Tap a structure");
+      mode===2&&view.selectedIndex===2?"Patient’s left  ←   →  Right":"Drag to turn · Tap a structure");
     $("phase").value=Math.round(phase*1000);
     text("percent",s.on?Math.round(phase*100)+"%":"—");
   }
@@ -464,7 +464,7 @@ const cases=[
     clue:"Look for two small bumps facing each other at the midpoint. Compare the contour with the reference.",
     why:"Paired nodules. Two local bumps change the shape of the gap as the folds meet. This model imposes the bumps on both edges."},
   {id:4,title:"An uneven duet",story:"A teacher describes a weak, airy voice. Compare the two edges from above. Do they move equally far?",
-    clue:"Check the R and L travel values. From above, the patient’s left is on your right.",
+    clue:"Check the R and L travel values. From above, the patient’s left is on your left.",
     why:"Reduced left fold motion. The left edge travels less than the right. A motion difference alone cannot identify its cause."},
   {id:1,title:"The airy vowel",story:"A presenter can hear air escaping through a held vowel. Freeze the smallest gap. Does it ever close?",
     clue:"Look for 100% open time together with equal left and right travel and smooth edges.",
@@ -494,7 +494,7 @@ function present(){
   text("score",score+" / 3 first try");
   text("story",c.title);text("question",c.story);
   $("clue").open=false;$("clue").querySelector("p").textContent=c.clue;
-  $("next").hidden=$("feedback").hidden=true;
+  $("nextCase").hidden=$("feedback").hidden=true;
   answers.forEach(b=>{b.className="";b.disabled=false;});
   phase=.45;setCase(false);camera(2);
   setMotion(!reduced.matches);
@@ -517,14 +517,14 @@ answers.forEach((b,i)=>b.onclick=()=>{
     b.className="correct";
     text("feedback",cases[i].why);
     text("score",score+" / 3 first try");
-    $("next").hidden=false;
-    text("next",index===2?"Play again · "+score+"/3 first try":"Next case →");
+    $("nextCase").hidden=false;
+    text("nextCase",index===2?"Play again · "+score+"/3 first try":"Next case →");
   }else{
     missed=true;b.className="wrong";
     text("feedback",["Look again. Are there bumps on both edges?","Compare both travel values. Is the left smaller?","A symmetric leak needs equal travel and a gap that never closes."][i]);
   }
 });
-$("next").onclick=()=>{
+$("nextCase").onclick=()=>{
   if(index===2)startCases();else{index++;present();}
   $("story").scrollIntoView({block:"nearest"});
 };
@@ -599,8 +599,8 @@ function route(){
   document.body.className=stages[mode];
   tabs.forEach((t,i)=>{
     if(i===mode)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
-    $(["wind","match","files"][i]).hidden=i!==mode;
   });
+  ["wind","match","files"].forEach((id,i)=>$(id).hidden=i!==mode);
   text("error","");
   $("listen").hidden=mode===1;
   graph.clearRect(0,0,plot.width,plot.height);

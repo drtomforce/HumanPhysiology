@@ -88,6 +88,22 @@ async function hintsOf(id){
 const browser = await chromium.launch();
 const visible = (page, sel) => page.evaluate(s => [...document.querySelectorAll(s)].some(n => { const r = n.getBoundingClientRect(); return r.width > 0 || r.height > 0; }), sel);
 const stepOf = page => page.evaluate(() => { const k = document.querySelector(".gx-coach:not([hidden]) .gx-k, .gx-coach:not([hidden]) .gx-pill"); const m = k && k.textContent.match(/(\d+) of (\d+)/); return m ? +m[1] : 0; });
+/* a tap on a part of the skin page's block, which opens in 3D */
+const skinPart = async (page, part) => {
+  /* the guide scrolls to it, a long way and with pauses: wait until it is in sight and has stayed there */
+  await page.waitForFunction(() => new Promise(done => { const n = document.querySelector("#skin3d"), top = () => n.getBoundingClientRect().top, was = top(); setTimeout(() => done(top() === was && was >= 0 && n.getBoundingClientRect().bottom <= innerHeight), 700); }), null, { polling: 100, timeout: 15000 });
+  await page.evaluate(() => document.querySelector("#skin3dFront").click()); await page.waitForTimeout(150);   /* it opens turning: hold it still */
+  const at = await page.evaluate(part => {   /* the middle of what is in sight */
+    const n = document.querySelector("#skin3d"), m = window.__skin.skin3d.model, r = n.getBoundingClientRect(), seen = [];
+    for (let y = 4; y < n.clientHeight; y += 6) for (let x = 4; x < n.clientWidth; x += 6)
+      if (m.pick(x, y) === part && document.elementFromPoint(r.left + x, r.top + y) === n) seen.push([r.left + x, r.top + y]);
+    if (!seen.length) return null;
+    const c = [0, 1].map(k => seen.reduce((t, p) => t + p[k], 0) / seen.length), far = p => Math.hypot(p[0] - c[0], p[1] - c[1]);
+    return seen.sort((a, b) => far(a) - far(b))[0];
+  }, part);
+  if (!at) throw Error(`no ${part} to tap in the block of skin`);
+  await page.mouse.click(...at);
+};
 const settled = page => page.waitForFunction(() => new Promise(r => { const y = scrollY; setTimeout(() => r(scrollY === y), 250); }), null, { polling: 300, timeout: 5000 }).catch(() => {});
 /* on a phone, what the guide leaves of the page: the ring's dim, the sheet's height, and whether what the
    step is about (the target if it fits in half the screen, else the control it asks for) is clear of the sheet */
@@ -291,7 +307,7 @@ const DO = {
   },
   "my-skin": {
     1: p => p.click("[data-gx-next]"),
-    2: async p => { await settled(p); await p.locator('#skinFig [data-part="melanocyte"]').first().click({ force: true }); },
+    2: async p => { await settled(p); await skinPart(p, "corneum"); },
     3: p => p.click("[data-gx-next]"),
     4: p => p.click("[data-gx-next]"),
     5: p => p.click('#spfChoice [data-v="30"]'),
@@ -301,7 +317,7 @@ const DO = {
     9: p => p.click("[data-gx-next]"),
     10: p => slide(p, "#wdayS", 120),
     11: p => p.click("[data-gx-next]"),
-    12: async p => { await settled(p); await p.locator('#skinFig [data-part="sebaceous"]').first().click({ force: true }); },
+    12: async p => { await settled(p); await skinPart(p, "sebaceous"); },
     13: p => p.click("[data-gx-next]")
   },
   "clear-head": {

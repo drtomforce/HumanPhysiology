@@ -74,7 +74,7 @@ for (const [f, title, css] of [["voice", "Make a voice", "style"], ["studio", "V
   out.set(where, up(html)); out.set(`larynx/${css}.css`, up(src(`larynx/${css}.css`)));
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`larynx/${js}`, up(src(`larynx/${js}`)));
 }
-for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, src(f));
+for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, up(src(f)));
 /* helpers no experiment uses */
 out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""], [/^ *\/\* the mesh drawn on top .*\n/m, ""], [/^ *function topFace\([\s\S]*?\n  \}\n/m, ""], [", topFace }", " }"]], "shared/r3d.js"));
 /* the controls of a whole-organ page, which no experiment uses */

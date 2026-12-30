@@ -1,6 +1,5 @@
 const viewer=circuitViewer($("canvas"));
 const task=$("#task"), result=$("#result");
-
 function hemispheres(){
 task.innerHTML=`
 <p>Imagine looking at the plus sign. A diamond appears beside it. Which visual cortex receives the cue first?</p>
@@ -29,7 +28,6 @@ $("#guessLeft").onclick=()=>guess(false);
 $("#guessRight").onclick=()=>guess(true);
 cue(true);
 }
-
 function emotion(){
 task.innerHTML=`
 <p>A colleague sends a short message.</p>
@@ -53,7 +51,6 @@ $("#alarm").onclick=()=>compare(false);
 $("#review").onclick=()=>compare(true);
 compare(false);
 }
-
 function reward(){
 task.innerHTML=`
 <p>A game offers up to ten points. Set your expectation, then choose what happens. Try the same prize twice.</p>
@@ -90,7 +87,6 @@ result.textContent=prize+" − "+expected+" = "+history.at(-1)+". "+
 }
 prepare();
 }
-
 function memory(){
 task.innerHTML=`
 <p>Study the numbered locations in order. Hide them, then tap the same squares from first to last.</p>
@@ -153,7 +149,6 @@ result.textContent="The dot traces one example of hippocampal replay towards cor
 };
 study();
 }
-
 const experiments=new Map([
 ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
 ["motivation",[motivation,"Motivation and delay","Would you wait for more?",[-26,25],"#decisions","Explore decisions"]],
@@ -169,6 +164,7 @@ const experiments=new Map([
 ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
 ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
 ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
+["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
 ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
 ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
 ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],

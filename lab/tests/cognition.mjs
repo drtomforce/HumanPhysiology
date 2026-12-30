@@ -83,6 +83,20 @@ export async function checkCognition(browser,base,dir){
     await snapshot("memory");
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
+    await visit("senses");
+    for(const [sense,stops] of [["sight",["chiasm","relay","visual"]],["hear",["stem","relay","auditory"]],["touch",["stem","relay","sensory"]]]){
+      await click("#"+sense);
+      if(sense==="hear"){
+        await click('[data-stop="hip"]');
+        assert.match(await text("#rule"),/Not the hippocampus/);
+        assert.equal(await page.locator("#route span").count(),1);
+      }
+      for(const stop of stops) await click('[data-stop="'+stop+'"]');
+      assert.match(await text("#rule"),sense==="hear"?/found 2 of 3/:/found 3 of 3/);
+      assert.match(await text("#route"),/3Thalamus4/);
+      await snapshot("senses-"+sense);
+    }
+    assert.match(await text("#result"),/Smell is the exception/);
     await visit("attention");
     await click("#pad");
     await click("#pad");
@@ -209,7 +223,7 @@ export async function checkCognition(browser,base,dir){
     assert.match(await text("#route"),/^1Hippocampus$/);
     await click("#reset");
     assert.deepEqual(await levels(),baseline);
-    assert.equal(await page.locator("#experimentMenu option").count(),18);
+    assert.equal(await page.locator("#experimentMenu option").count(),19);
     await visit("fatigue");
     const rested=await page.locator("#loadS").evaluate(e=>e.value);
     await click("#stayUp");

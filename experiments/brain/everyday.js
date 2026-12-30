@@ -13,7 +13,6 @@ el("path",{d:path(values),fill:"none",stroke:"var(--accent)","stroke-width":4},s
 el("path",{d:"M"+x(selected)+" 123V"+y(values[selected]),stroke:"currentColor","stroke-dasharray":"4 4"},svg);
 el("circle",{cx:x(selected),cy:y(values[selected]),r:7,fill:"currentColor"},svg);
 }
-
 function fatigue(){
 task.innerHTML=`
 <p>Imagine working late. Compare going to bed at 23:00 with working through the night. Move the clock to see how much sleep pressure remains.</p>
@@ -46,7 +45,6 @@ result.textContent=hours<23?"Both schedules start alike. Sleep pressure builds d
 alternatives("#nightChoices",id=>{awake=id==="stayUp";refresh()});
 $("#nightHour").oninput=refresh;
 }
-
 function motivation(){
 const waits=[1,2,4,7,14,30,60], day=n=>n+(n===1?" day":" days");
 task.innerHTML=`
@@ -98,7 +96,6 @@ offer();
 viewer.network(["valuation","striatum"]);
 result.textContent="Three quick choices, then one with a twist.";
 }
-
 function rumination(){
 const thoughts=[["Why do I always stumble?",1],["What is wrong with me?",1],["Everyone must have noticed.",1],["Which slide threw me?",0],["I could mark that slide in my notes.",0],["I’ll practise that part twice tomorrow.",0]].sort(()=>Math.random()-.5);
 task.innerHTML=`
@@ -128,7 +125,6 @@ next();
 viewer.network(["medial","posterior","angular"]);
 result.textContent="The medial prefrontal cortex, posterior cingulate and angular gyrus are parts of the default mode network, which is active when thoughts turn inwards.";
 }
-
 function meditation(){
 task.innerHTML=`
 <p>Try a short, self-paced attention exercise. Feel your feet against the floor or notice a nearby sound. Keep breathing normally.</p>
@@ -155,7 +151,6 @@ $("#notice").onclick=()=>step(2);
 $("#returnFocus").onclick=()=>{rounds++;step(0)};
 step(0);
 }
-
 function social(){
 const friends=[["Someone has just scratched Sam’s new car.","#dca27c","#46332e"],["Noor is threading a needle.","#b97a52","#1f1a1a"],["Alex is about to open an exam result.","#f0c7a4","#9a5b2c"]];
 const feelings=["Angry","Concentrating","Worried"], picks=[];
@@ -189,7 +184,6 @@ viewer.seeing("🙂");
 viewer.network(["eyes","visual","temporal"]);
 result.textContent="Visual and temporal areas help you recognise a face. Go with your first impression.";
 }
-
 function nutrition(){
 const us=document.documentElement.dataset.units==="us", k=us?18.016:1;
 const glucose=[4.8,5.4,6.9,6.6,6.1,5.6,5.3].map(v=>v*k);

@@ -169,6 +169,7 @@ const experiments=new Map([
   ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
   ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"closeup.html","See the whole neuron"]],
+  ["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../eyes/index.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[-34,22],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
   ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"closeup.html","Explore neural signals"]],

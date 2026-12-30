@@ -26,7 +26,6 @@ const mark = label => { marks.push({ t, label }); while (marks.length && t - mar
 function sample(P){
 t += 1 / FS;
 for (const k of AMP_KEYS) cur[k] += ((P[k] || 0) - cur[k]) / (FS * 1.5);
-/* slowly wandering envelopes make the rhythms wax and wane */
 env.a = clamp(env.a + (gauss() * .06 + (1 - env.a) * .01), .3, 1.6);
 env.th = clamp(env.th + (gauss() * .05 + (1 - env.th) * .01), .4, 1.5);
 env.d = clamp(env.d + (gauss() * .04 + (1 - env.d) * .008), .5, 1.4);
@@ -38,7 +37,6 @@ let e = cur.alpha * env.a * Math.sin(ph.a)
 + cur.theta * env.th * Math.sin(ph.th)
 + cur.delta * env.d * (Math.sin(ph.d1) * .75 + Math.sin(ph.d2 + 1) * .4 + dlp * 4)
 + cur.noise * (lp1 * 2.2 + w * .25);
-/* events */
 if (P.spindle && t > next.spindle){ ev.spindle = { t0: t, dur: .6 + rnd() * .9, f: 12 + rnd() * 2.5, A: P.delta > 40 ? 18 : 30 }; next.spindle = t + P.spindle * (.5 + rnd()); mark("spindle"); }
 if (ev.spindle){ const u = (t - ev.spindle.t0) / ev.spindle.dur; if (u > 1) ev.spindle = null; else e += ev.spindle.A * Math.pow(Math.sin(Math.PI * u), 2) * Math.sin(TAU * ev.spindle.f * (t - ev.spindle.t0)); }
 if (P.kc && t > next.kc){ ev.kc = { t0: t }; next.kc = t + P.kc * (.5 + rnd()); mark("K-complex"); }
@@ -47,7 +45,6 @@ if (P.vertex && t > next.vertex){ ev.vertex = { t0: t }; next.vertex = t + P.ver
 if (ev.vertex){ const u = (t - ev.vertex.t0) / .3; if (u > 1) ev.vertex = null; else e += 45 * Math.exp(-Math.pow((u - .4) / .15, 2)); }
 if (P.saw && t > next.saw){ ev.saw = { t0: t, n: 3 + Math.floor(rnd() * 3) }; next.saw = t + P.saw * (.5 + rnd()); mark("sawtooth"); }
 if (ev.saw){ const s = (t - ev.saw.t0) * 2.5; if (s > ev.saw.n) ev.saw = null; else { const f = s % 1; e += 28 * (f < .8 ? f / .8 * 2 - 1 : 1 - (f - .8) / .2 * 2); } }
-/* EMG: band-limited noise, with stride bursts in the run and twitches in REM */
 let m = gauss(); const hp = m - emgPrev; emgPrev = m;
 let mA = cur.emg;
 if (P.stride) mA *= .45 + .9 * Math.pow(Math.max(0, Math.sin(TAU * 1.4 * t)), 2);
@@ -55,7 +52,6 @@ if (P.twitch && t > next.twitch){ ev.twitch = { t0: t }; next.twitch = t + P.twi
 if (ev.twitch){ if (t - ev.twitch.t0 > .12) ev.twitch = null; else mA += 14; }
 const emg = mA * hp * .8;
 if (P.stride) e += emg * .35;
-/* EOG: blinks, saccades (steps, high-passed), slow rolling and REMs */
 let eog = 0;
 if (P.blink && t > next.blink){ ev.blink = { t0: t }; next.blink = t + P.blink * (.5 + rnd()); mark("blink"); }
 if (ev.blink){ const u = t - ev.blink.t0; if (u > .4) ev.blink = null; else eog += 170 * Math.exp(-Math.pow((u - .15) / .07, 2)); }

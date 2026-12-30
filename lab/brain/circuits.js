@@ -6,6 +6,10 @@ function circuitViewer(node){
     eyes:["Eyes and optic nerves",-212,-62,80],
     chiasm:["Optic chiasm",-42,-30,0],
     hand:["Down to the hand",49,-200,0],
+    ear:["Inner ears",8,-66,84],
+    palm:["Right hand",-104,-232,-60],
+    relay:["Thalamus",40,10,46],
+    auditory:["Auditory cortex",8,-5,0],
     medial:["Medial prefrontal cortex",-144,68,10],
     posterior:["Posterior cingulate",79,92,9],
     angular:["Angular gyrus",113,64,99],
@@ -78,9 +82,15 @@ function circuitViewer(node){
   let previousYaw,previousPitch;
   let micro=false,activity=null;
   // What the reader is looking at, and the side of the visual field it is on.
-  let look=null, keys0="";
-  const stimulus=()=>[-318,-50,115*(look?.field||0)];
-  function seeing(icon,color="#164e58",field=0){look=icon?{icon,color,field}:null}
+  let look=null, keys0="", prelude=false;
+  // Where the sign stands, and the middle and radius of the view that fits it.
+  const SENSES={
+    eyes:{at:[-318,-50,0],c:[-46,0,0],r:283},
+    ear:{at:[-190,-120,190],c:[-10,-14,0],r:265},
+    palm:{at:[-104,-232,-60],c:[0,-34,0],r:270}
+  };
+  const stimulus=()=>{const [x,y,z]=SENSES[look?.sense||"eyes"].at;return [x,y,z+115*(look?.field||0)]};
+  function seeing(icon,color="#164e58",field=0,sense="eyes"){look=icon?{icon,color,field,sense}:null}
   // Follows the lateral surface of the cortex without its folds. Same shape as model.js.
   function surfaceZ(x,y){
     const u=Math.asin(Math.min(1,Math.abs(x)/221)**(1/.91)), r=Math.cos(u)**.82;
@@ -88,7 +98,7 @@ function circuitViewer(node){
     return 3+r*(63+80*(1-sy**(2/.9))**.4);
   }
   // Cortical areas lie on the surface, so their markers do too.
-  const SURFACE=["temporal","parietal","angular","pfc","visual","left","right","motor","sensory"];
+  const SURFACE=["temporal","parietal","angular","pfc","visual","left","right","motor","sensory","auditory"];
   for(const id of SURFACE){const p=sites[id];p[3]=(id==="right"?-1:1)*(surfaceZ(p[1],p[2])+3)}
   function line(way){
     const points=[], last=way.length-1;
@@ -106,7 +116,20 @@ function circuitViewer(node){
   const nerve=d=>[[-184,-60,76*d],[-112,-46,40*d],[-42,-30,4*d]];
   const tract=d=>[[-42,-30,4*d],[-4,-20,27*d],[40,10,46*d]];
   const radiation=d=>[[40,10,46*d],[92,4,80*d],[143,20,84*d],[181,38,d*sites.visual[3]]];
+  const RELAY=[40,10,46], STEM=[36,-108,4];
+  // One side of each route after the first stop. Touch crosses on its way up.
+  const WAYS={
+    "chiasm>relay":tract(1),
+    "relay>visual":radiation(1),
+    "stem>relay":[STEM,[50,-62,10],[52,-22,16],RELAY],
+    "relay>auditory":[RELAY,[34,-4,92],sites.auditory.slice(1)],
+    "relay>sensory":[RELAY,[34,56,52],[30,104,66],sites.sensory.slice(1)],
+    "palm>stem":[sites.palm.slice(1),[-20,-250,-34],[46,-222,-14],[44,-160,-13],STEM]
+  };
+  const hearing=d=>[[8,-66,84*d],[24,-92,50*d],STEM];
   function course(from,to){
+    if(from==="ear") return [1,-1].map(e=>line(hearing(e)));
+    if(WAYS[from+">"+to]) return [line(WAYS[from+">"+to])];
     const d=to==="right"?-1:1;
     if(to==="chiasm") return [1,-1].map(e=>line(nerve(e)));
     if(from==="chiasm") return [line([...tract(d),...radiation(d).slice(1)])];
@@ -154,8 +177,9 @@ function circuitViewer(node){
     }
     micro=keys.includes("terminal");
     // Make room in front of the brain for the eyes and what they see.
-    const eyes=look&&!micro;
-    Object.assign(brain.center,eyes?{c:[-46,0,0],r:283}:{c:[0,0,0],r:259});
+    const sense=micro?"":look?.sense, eyes=sense==="eyes";
+    const {c,r}=SENSES[sense]||{c:[0,0,0],r:259};
+    Object.assign(brain.center,{c,r});
     brain.invalidate();
     if(eyes) for(const d of [1,-1]){
       region("eyeball",[31,31,31],"#f3efe6",[-212,-62,80*d]);
@@ -165,6 +189,18 @@ function circuitViewer(node){
       bundle("tract",tract(d),8,"#e3b94c",()=>1);
       bundle("radiation",radiation(d),5,"#ecd384",()=>1);
       region("relay",[13,11,10],"#8a60ac",[40,10,46*d]);
+    }
+    if(sense==="ear") for(const d of [1,-1]){
+      region("ear",[19,33,8],"#dd9f86",[8,-62,154*d]);
+      region("ear",[9,17,6],"#b36f5c",[6,-64,160*d]);
+      bundle("canal",[[8,-66,150*d],[8,-66,104*d]],7,"#c98873",()=>1);
+      bundle("nerve",hearing(d),7,"#e3b94c",()=>1);
+      // The cochlea winds about two and a half turns.
+      bundle("cochlea",Array.from({length:16},(_,i)=>[8+(19-i)*Math.cos(i),-66+(19-i)*Math.sin(i),(84+i*1.2)*d]),6,"#5d8fb8",t=>1.1-.7*t);
+    }
+    if(sense==="palm"){
+      bundle("cord",[[50,-200,0],[52,-262,0]],17,"#d1a477",()=>1);
+      bundle("nerve",WAYS["palm>stem"].slice(0,3),7,"#e3b94c",()=>1);
     }
     if(micro){
       // A glutamatergic bouton and the receiving dendritic spine, enlarged.
@@ -192,6 +228,8 @@ function circuitViewer(node){
     if(keys.includes("dorsal")){
       bundle("dorsal",[[-68,35,34],[-49,52,40],[-22,52,43],[10,56,42],[40,42,35]],15,"#925490");
     }
+    if(keys.includes("relay")) region("relay",[34,22,20],"#8a60ac",[24,26,30]);
+    if(keys.includes("auditory")) patch("auditory",30,11,"#2f8a57",.2);
     if(keys.includes("thalamus")) region("thalamus",[32,21,17],"#8a60ac");
     if(keys.includes("temporal")) patch("temporal",58,19,"#397e88",-.3);
     if(keys.includes("parietal")) patch("parietal",38,24,"#956498");
@@ -237,7 +275,7 @@ function circuitViewer(node){
     activity=null;keys0=keys[0];
     anatomy(keys,strengthened,open);
     time=0;
-    $("#play").hidden=keys.length<2;
+    $("#play").hidden=keys.length<2&&!look;
     tint=color;
     $("#route").replaceChildren();
     route=keys.map((key,i)=>{
@@ -249,7 +287,9 @@ function circuitViewer(node){
     });
     // Light reaches both eyes at once, so a step can hold several lines.
     paths=[];
-    if(keys[0]==="eyes") paths.push({to:0,lines:[1,-1].map(d=>line([stimulus(),[-238,-62,80*d]]))});
+    const near=look&&{eyes:[-238,-62,80],ear:[4,-64,160]}[keys0];
+    prelude=!!near;
+    if(near) paths.push({to:0,lines:[1,-1].map(d=>line([stimulus(),[near[0],near[1],near[2]*d]]))});
     for(let i=1;i<keys.length;i++) paths.push({to:i,lines:course(keys[i-1],keys[i])});
     dirty=true;
   }
@@ -276,7 +316,7 @@ function circuitViewer(node){
     let sign=null;
     ctx.lineCap="round";
     paths.forEach(({lines,to},n)=>{
-      const light=keys0==="eyes"&&n===0;
+      const light=prelude&&n===0;
       ctx.setLineDash(light?[2,9]:[]);
       for(const {points,camera,screen} of lines){
         inside.xform(points,camera,screen,33,false);
@@ -287,7 +327,7 @@ function circuitViewer(node){
       }
     });
     ctx.setLineDash([]);
-    if(look&&(look.field||keys0==="eyes")){
+    if(look&&(look.field||keys0===look.sense)){
       const at=stimulus(), camera=[], screen=[];
       inside.xform(at,camera,screen,1,false);
       const [x,y]=[clamp(screen[0],22,node.clientWidth-22),clamp(screen[1],22,node.clientHeight-22)];
@@ -306,8 +346,8 @@ function circuitViewer(node){
         if(since<0||since>1.2) return;
         const radius=(24+34*since)*size;
         ctx.globalAlpha=Math.max(0,.85-.7*since);
-        // Light lands on both eyes. Later lines meet at one place.
-        for(const {screen} of keys0==="eyes"&&i===0?lines:lines.slice(0,1)){
+        // Light lands on both eyes and sound on both ears. Later lines meet at one place.
+        for(const {screen} of prelude&&i===0?lines:lines.slice(0,1)){
           const x=screen[64], y=screen[65], glow=ctx.createRadialGradient(x,y,0,x,y,radius);
           glow.addColorStop(0,"#ffd84d");glow.addColorStop(.5,"#ff9d2ecc");glow.addColorStop(1,"#ff9d2e00");
           disk(x,y,radius,glow);
@@ -351,10 +391,10 @@ function circuitViewer(node){
         disk(x,y,radius*.57,"#ffbe35");
         ctx.globalAlpha=1;
       }
-      const [labelX,labelY]=spots[i];
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);
+      const [labelX,labelY]=spots[i], hand=point.key==="palm";
+      ctx.beginPath();if(!hand) ctx.moveTo(x,y);ctx.lineTo(labelX,labelY);
       ctx.lineWidth=1.5;ctx.strokeStyle="#164e58";ctx.stroke();
-      disk(x,y,4,"#fff7e6");disk(x,y,2,"#164e58");
+      if(!hand){disk(x,y,4,"#fff7e6");disk(x,y,2,"#164e58")}
       disk(labelX,labelY,14*size,"#fff7e6");disk(labelX,labelY,12*size,"#164e58");
       ctx.fillStyle="white";ctx.fillText(i+1,labelX,labelY);
     }

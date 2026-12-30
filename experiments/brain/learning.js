@@ -16,7 +16,6 @@ function goes(total,hits){
 return Array.from({length:total},(_,i)=>"<span"+(i<hits.length?' class="'+(hits[i]?"hit":"missed")+'"':"")+"></span>").join("");
 }
 let bestReaction=null, lastReaction=null;
-
 function attention(){
 const GOES=5;
 $("#question").textContent="How fast can you react?";
@@ -91,7 +90,6 @@ marks();
 viewer.show(["eyes","visual","motor","hand"]);
 result.textContent="How long does it take to see a colour and move a finger? Make a guess before you start.";
 }
-
 function colourTrap(arrows=false){
 $("#question").textContent=arrows?"Can you ignore the other arrows?":"Can you ignore the word?";
 task.innerHTML=`
@@ -212,7 +210,6 @@ viewer.seeing(arrows?"→":"RED","#2f62c9");
 viewer.show(["eyes","visual","acc","pfc"]);
 result.textContent="Predict which will take longer, matching or conflicting trials. The diagram highlights areas involved in seeing, detecting conflict and following a rule.";
 }
-
 function stress(){
 task.innerHTML=`
 <p>You’re about to give a talk. You have three points to remember, and the chair announces that your time has been cut in half.</p>
@@ -251,7 +248,6 @@ viewer.show(["hypothalamus","pituitary"]);
 };
 select("plan");
 }
-
 function plasticity(){
 task.innerHTML=`
 <p>Compare a test pulse before and after a burst of glutamate release. The peach terminal sends the signal to the blue dendritic spine.</p>

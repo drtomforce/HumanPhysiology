@@ -145,6 +145,10 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | Fibres from the inner half of each retina cross in the optic chiasm | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html) | the nasal half of the retina (i.e., the nasal hemiretina) decussate in the optic chiasm to the opposite optic tract |
 | The optic route runs by the tract, thalamus and optic radiation to the visual cortex | same chapter | the left hemifield of both eyes are represented in the right optic tract, right lateral geniculate nucleus, right optic radiations and right striate cortex |
 | Motor cortex sends fibres down towards the spinal cord | [Neuroscience Online, 3.3](https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html) | projection neurons of the primary motor cortex make up ~30% of the fibers in the corticospinal tract |
+| Hearing: brainstem, thalamus, then the superior temporal gyrus | [Neuroscience Online, 2.13](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html) | the inferior colliculus in the midbrain and the medial geniculate body in the thalamus, before reaching the cortex in the superior temporal gyrus |
+| Each ear reaches both sides, so damage on one side rarely deafens | same chapter | Afferents are generally distributed bilaterally so unilateral damage at any level does not usually result in deafness in either ear |
+| Every sense but smell stops in the thalamus | same chapter | All sensory afferents (except olfactory) synapse in the thalamus |
+| Touch crosses in the medulla, the lowest part of the brainstem | [Neuroscience Online, 2.4](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter04.html) | pass anteriorly and decussate to form the medial lemniscus, contralateral to their cells of origin |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
 ## Not confirmed in a source

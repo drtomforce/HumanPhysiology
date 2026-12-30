@@ -6,7 +6,6 @@ choose(button.id);
 };
 buttons[0].click();
 }
-
 function habits(){
 task.innerHTML=`
 <p>You want to capture one idea each day. Choose a cue and practise a response. Switch cues to compare their histories.</p>
@@ -50,7 +49,6 @@ refresh();
 result.textContent="The setting changed. Your earlier choices are still recorded. Try the next response and compare it with your lunch routine.";
 };
 }
-
 function ageing(){
 task.innerHTML=`
 <p>Try two everyday tasks. One asks you to scan symbols quickly. The other draws on words you already know.</p>
@@ -88,7 +86,6 @@ $("#different").onclick=()=>{
 result.textContent="Correct. Processing speed tends to slow with age, while accumulated knowledge and vocabulary can remain strong or grow. People vary, and both tasks draw on several abilities.";
 };
 }
-
 function sleepLearning(){
 task.innerHTML=`
 <p>You learn a route past a fountain, a bridge and a gate. Compare the circuits during learning and sleep.</p>
@@ -136,7 +133,6 @@ $("#prediction").textContent=button.textContent==="N3"?"Correct. The large delta
 };
 }
 }
-
 function decisions(){
 task.innerHTML=`
 <p>Choose five guaranteed points or a draw worth ten points if you win and zero otherwise. Change the chance of winning and choose again.</p>
@@ -185,7 +181,6 @@ $("#observed").textContent=wins+" of 100 draws won · "+wins/10+" points per dra
 };
 update();
 }
-
 function exerciseBrain(){
 task.innerHTML=`
 <p>Compare a quiet moment with a moderate run. Then look at what researchers studied over months of training.</p>

@@ -160,7 +160,6 @@ ctx.globalCompositeOperation="source-atop";
 for(const {m,index,region,visible,left} of nodes){
 if(!visible) continue;
 const x=m.sp[2*index],y=m.sp[2*index+1];
-
 const strength=activity(region,t,left);
 const r=(28+strength*35)*scale;
 if(affected(region,left)){

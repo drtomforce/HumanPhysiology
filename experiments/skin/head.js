@@ -52,7 +52,6 @@ mesh.hp[k]=x;mesh.hp[k+1]=y;mesh.hp[k+2]=z+front*relief;
 }
 }
 }
-
 const size=paired?320:(small?320:512), tex=new Uint8ClampedArray(size*size*3);
 function paintSkin(){
 const base=palette[tone];
@@ -107,7 +106,6 @@ tex[k]=r;tex[k+1]=g;tex[k+2]=b;
 }
 }
 }
-
 const gain=new Float32Array(mesh.n);
 function illuminate(){
 const angle=light*PI/180, up=sin(angle), forward=cos(angle), p=mesh.hp;

@@ -4,13 +4,13 @@ function makeCanvas(node){
 const baseH = +node.getAttribute("height") || 300, c = { node, ctx: node.getContext("2d"), w: 0, h: 0 };
 const fit = () => {
 const w = node.parentElement.clientWidth - (node.offsetLeft - node.parentElement.offsetLeft > 0 ? 0 : 0);
-const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9))) + (+node.dataset.more || 0); /* more: room a ride gains */
+const cw = Math.max(240, node.getBoundingClientRect().width || w), h = Math.round(Math.min(baseH, Math.max(baseH * .62, cw * .9))) + (+node.dataset.more || 0);
 const dpr = window.__exportDpr || Math.min(2, window.devicePixelRatio || 1);
 node.style.height = h + "px"; node.width = Math.round(cw * dpr); node.height = Math.round(h * dpr);
 c.w = cw; c.h = h; c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 };
 new ResizeObserver(fit).observe(node); fit();
-node.__fit = fit; /* the Export menu refits at its own resolution */
+node.__fit = fit;
 return c;
 }
 const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
@@ -45,11 +45,9 @@ const cmix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a
 const rgbs = (c, k = 1, al) => { const r = Math.min(255, c[0] * k) | 0, g = Math.min(255, c[1] * k) | 0, b = Math.min(255, c[2] * k) | 0; return al == null ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${al})`; };
 function newell(P, f){ let nx = 0, ny = 0, nz = 0; for (let i = 0; i < f.length; i++){ const a = f[i] * 3, b = f[(i + 1) % f.length] * 3; nx += (P[a + 1] - P[b + 1]) * (P[a + 2] + P[b + 2]); ny += (P[a + 2] - P[b + 2]) * (P[a] + P[b]); nz += (P[a] - P[b]) * (P[a + 1] + P[b + 1]); } return [nx, ny, nz]; }
 function centroid(P, f){ let x = 0, y = 0, z = 0; for (const i of f){ x += P[i * 3]; y += P[i * 3 + 1]; z += P[i * 3 + 2]; } return [x / f.length, y / f.length, z / f.length]; }
-
 function scene(cam, localToWorld, DC = 7) {
 let faceItems = [];
 const LIGHT = v3.norm([-.45, .6, .75]);
-/* ---------- meshes ---------- */
 const meshes = [];
 function mesh(kind, part, nVert, faces, opts = {}){ const m = { kind, part, n: nVert, faces, hp: new Float32Array(nVert * 3), cp: new Float32Array(nVert * 3), sp: new Float32Array(nVert * 2), sign: new Int8Array(faces.length), ...opts }; m.light = new Float32Array(nVert); m.normals = new Float32Array(nVert*3); m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""})); meshes.push(m); return m; }
 function sphere(part, c, rad, nla = 10, nlo = 18, e = 2){
@@ -66,7 +64,7 @@ let ref = [0, 0, 1];
 pts.forEach((p, i) => {
 const t = v3.norm(v3.sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), s = rf(i / (pts.length - 1));
 if (Math.abs(v3.dot(t, ref)) > .95) ref = Math.abs(t[0]) < .9 ? [1, 0, 0] : [0, 1, 0];
-const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;   /* parallel transport: no twist */
+const a = v3.norm(v3.sub(ref, v3.mul(t, v3.dot(t, ref)))), b = v3.cross(t, a); ref = a;
 for (let k = 0; k < nr; k++){ const ang = 2 * Math.PI * k / nr; rings.push({ c: p, s, e: v3.add(v3.mul(a, Math.cos(ang)), v3.mul(b, Math.sin(ang))) }); }
 });
 for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < nr; k++) faces.push([i * nr + k, i * nr + (k + 1) % nr, (i + 1) * nr + (k + 1) % nr, (i + 1) * nr + k]);
@@ -74,7 +72,6 @@ const last = pts.length - 1, caps = o.caps !== false;
 if (caps){ faces.push([...Array(nr).keys()].reverse().map(k => k)); faces.push([...Array(nr).keys()].map(k => last * nr + k)); }
 return mesh("tube", part, rings.length, faces, { rings, r, col, pts, caps, tone: o.tone });
 }
-/* ---------- camera ---------- */
 let MX = null;
 function begin(w, h, CEN){
 F = Math.min(w, h) * .47 / CEN.r; CX = w / 2; CY = h / 2;
@@ -95,16 +92,13 @@ const q = F * DC / (DC - Z); scr[k * 2] = CX + X * q; scr[k * 2 + 1] = CY - Y * 
 }
 }
 const rotN = (n, local) => { const M = local ? MX.Hm : MX.Wm; return [n[0] * M[0][0] + n[1] * M[1][0] + n[2] * M[2][0], n[0] * M[0][1] + n[1] * M[1][1] + n[2] * M[2][1], n[0] * M[0][2] + n[1] * M[1][2] + n[2] * M[2][2]]; };
-/* the camera direction that looks straight at a local-frame normal */
 function faceDir(nh){
 const d = localToWorld(nh), yaw = Math.atan2(-d[0], d[2]), z1 = -d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw);
 return { yaw: yaw / D2R, pitch: Math.min(70, Math.max(-70, Math.atan2(d[1], z1) / D2R)) };
 }
-
 function faces(material, col, selPart, hover, ctx) {
 const items = faceItems;
 items.length = 0;
-/* faces */
 for (const m of meshes){
 const P = m.cp;
 const normals = m.normals;
@@ -173,7 +167,6 @@ item.col=g;
 }
 return items;
 }
-
 function opening(ctx, S, f, base) {
 let x=0, y=0, extent=0;
 for (const k of f) { x+=S[2*k]; y+=S[2*k+1]; }
@@ -192,7 +185,6 @@ ctx.fill();
 disc(1,1.34,.83);
 disc(.78,.21,.56);
 }
-
 function paint(ctx, items, drawChunk, col, selPart) {
 items.sort((a, b) => a.z - b.z);
 faceItems = items;
@@ -207,7 +199,6 @@ ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; c
 } else drawChunk(ctx, it, col, selPart);
 }
 }
-/* the mesh drawn on top at a screen point */
 function topFace(x, y, item){
 for (let i = faceItems.length - 1; i >= 0; i--){
 const it = faceItems[i]; if (it.t) continue;

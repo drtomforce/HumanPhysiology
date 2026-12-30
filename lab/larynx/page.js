@@ -10,13 +10,7 @@ const organ=window.organ=Larynx($("model"),focusPart);
 const {cam,node}=organ;
 const presets=$("preset"),views=$("view"), phase=$("phase"), graph=$("graph");
 const vowels=[...$("vowels").children],tabs=[...document.querySelector(".tabs").children];
-const settings=[
-  ["Pitch setting",70,370,1,"Hz"],["Subglottal pressure",0,20,.5,"cmH₂O"],
-  ["Adduction",0,100],["Tension variation",0,5,.1],
-  ...["Cricothyroid","Thyroarytenoid","Lateral cricoarytenoid","Posterior cricoarytenoid","Interarytenoid","Vocalis"].map(n=>[n,0,100]),
-  ...["Mass","Stiffness","Viscosity","Hydration"].flatMap((n,i)=>Array(2).fill([n,i===3?0:60,i===3?100:200])),
-  ["Tongue fronting",-20,20],["Jaw opening",-20,20],["Nasal coupling",0,100],["Tract length",14,21,.1," cm"],["Output level",0,120],["Midfold stiffness",100,300],["Midfold stiffness",100,300]
-];
+const speed=$("speed"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const groups=[...$("panes").children];
 let group=0;
 function panel(i=group){
@@ -25,19 +19,11 @@ function panel(i=group){
   document.querySelectorAll(".pane").forEach((el,j)=>el.hidden=($("simple").checked?0:i)!==j);
 }
 groups.forEach((b,i)=>b.onclick=()=>panel(i));
-const inputs=settings.map(([name,min,max,step=1],i)=>{
-  const label=document.createElement("label");
-  label.className="parameter";
-  label.innerHTML='<output for="p'+i+'"></output>'+name+'<input type="range" id="p'+i+'" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+name+'">';
-  $(i<3?"parameters":i===3?"extra":i<10?"muscles":i<18||i>=23?"tissue":"tract").append(label);
-  const input=label.lastElementChild;
-  if(i>=10&&i<18||i>=23)input.setAttribute("aria-label",((i<23?i:i-1)%2?"Left ":"Right ")+name);
-  input.oninput=()=>{
-    if(presets.selectedIndex<4)presets.selectedIndex=14;
-    update();
-  };
-  return input;
-});
+const inputs=Array.from({length:25},(_,i)=>$("p"+i));
+for(const input of inputs)input.oninput=()=>{
+  if(presets.selectedIndex<4)presets.selectedIndex=14;
+  update();
+};
 function tint(input){
   input.style.setProperty("--p",100*(input.value-input.min)/((+input.max||100)-input.min)+"%");
 }
@@ -80,7 +66,7 @@ document.addEventListener("pointerdown",e=>{
 function audioOff(){
   listenId++;
   if(linked){run(false);linked=false;}
-  playing=false;stopSource();$("sound").innerHTML=icon("volume")+"Play sound";
+  last=0;playing=false;stopSource();$("sound").innerHTML=icon("volume")+"Play sound";
 }
 $("sound").onclick=()=>listen();
 async function listen(clip){
@@ -91,8 +77,8 @@ async function listen(clip){
     await ac.resume();
     if(listenId!==id)return;
     if(clip)audioOff();
-    if(timer)generate();playing=!clip;
-    if(!clip&&state.on&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches){run(true);linked=true;}
+    if(timer)generate();last=0;playing=!clip;
+    if(!clip&&!$("animate").disabled&&!running&&!reduced.matches){run(true);linked=true;}
     playBuffer(clip);$("sound").innerHTML=icon("stop")+"Stop sound";
   }catch{audioOff();$("status").textContent="Audio unavailable. Check your browser’s sound permissions.";}
 };
@@ -109,8 +95,8 @@ function update(now=false){
   if(state&&state.id===id&&config.p.every((v,i)=>i>=18&&i<=22||v===state.p[i]))
     Object.assign(state,config);
   else state=Voice.solve(config);
-  inputs.forEach((input,i)=>{
-    input.previousElementSibling.textContent=input.value+(i<2?" ":"")+(settings[i][4]||"%");
+  inputs.forEach(input=>{
+    input.previousElementSibling.textContent=input.value+input.dataset.unit;
     tint(input);
   });
   vowels.forEach((btn,i)=>{pressed(btn,i===vowel);btn.disabled=!!state.source;});
@@ -132,8 +118,9 @@ function inspect(){
   $("period").textContent=state.on?(1000/state.hz).toFixed(2)+" ms":"—";
   $("oq").textContent=state.on?Math.round(state.open*100)+"%":"—";
   if(!state.on){run(false);linked=false;phaseNow=.45;}
-  else if(playing&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&phase.disabled){run(true);linked=true;}
-  phase.disabled=$("animate").disabled=$("speed").disabled=!state.on;
+  else if(playing&&!running&&!reduced.matches&&phase.disabled){run(true);linked=true;}
+  phase.disabled=!state.on;
+  sampling();
   organ.update(state);
   paint(true);
 }
@@ -250,7 +237,7 @@ function paint(refresh=false){
   if(!visible)return;
   phase.value=Math.round(phaseNow*1000);tint(phase);
   $("percent").textContent=state.on?Math.round(100*phaseNow)+"%":"—";
-  organ.draw(phaseNow);
+  organ.draw(phaseNow+cycle);
   if(refresh){annotate();axes();}
 }
 function camera(){
@@ -305,10 +292,31 @@ document.addEventListener("keydown",e=>{
   else if(!$("level").hidden)$("volume").click();
   else if($("viewer").classList.contains("big"))$("expand").click();
 });
-let request,last,linked=false;
+let request,last,linked=false,cycle=0,fraction=0;
+function sampling(){
+  cycle=fraction=last=0;
+  const sweep=+speed.value<=0,bad=sweep&&!state.lock;
+  $("strobe").hidden=!sweep;
+  $("strobe").textContent=bad?"No steady lock · Try Modal voice":state.hz.toFixed(1)+" Hz voice · "+(state.hz+ +speed.value).toFixed(1)+" Hz sampling";
+  $("animate").disabled=bad||!state.on;
+  if(bad)run(false);
+  else if(linked&&playing&&!running&&state.on)run(true);
+}
+speed.onchange=()=>{sampling();paint();};
 function tick(t){
+  if(playing)t=ac.currentTime*1000;
   if(last&&t-last>=32){
-    phaseNow=(phaseNow+(t-last)*state.hz/(1000*+$("speed").value))%1;
+    const dt=(t-last)/1000,d=+speed.value,hz=state.hz;
+    if(d>0)phaseNow=(phaseNow+dt*hz/d)%1;
+    else{
+      // Advance by whole virtual exposures, skipping those between display frames.
+      fraction+=dt*(hz+d);
+      const count=Math.floor(fraction);
+      fraction-=count;
+      const next=phaseNow-count*d/(hz+d);
+      cycle=(cycle+count+Math.floor(next))%Math.floor(.8*hz);
+      phaseNow=next%1;
+    }
     last=t;paint();
   }
   if(!last)last=t;
@@ -323,7 +331,7 @@ function run(on){
   btn.title=on?"Pause animation":"Play animation";btn.setAttribute("aria-label",btn.title);
 }
 $("animate").onclick=()=>{linked=false;run(!running);};
-phase.oninput=()=>{linked=false;run(false);phaseNow=+phase.value/1000;readQuest?.();paint();};
+phase.oninput=()=>{cycle=fraction=0;linked=false;run(false);phaseNow=+phase.value/1000;readQuest?.();paint();};
 // Hann-windowed FFT of the actual synthesized buffer, relative to peak.
 function fft(){
   const n=4096, offset=Math.round(rate*state.time)-2048, re=new Float64Array(n),im=new Float64Array(n);
@@ -454,7 +462,7 @@ function reset(){
   panel(0);$("layer").selectedIndex=0;if(cam.layer)organ.layer(0);
   $("more").open=false;$("source").selectedIndex=vowel=presets.selectedIndex=views.selectedIndex=0;
   if(!$("level").hidden)$("volume").click();
-  $("speed").value=200;signal(0);preset();view();
+  speed.value=200;signal(0);preset();view();
 }
 $("reset").onclick=reset;
 organ.resize();volume.oninput();reset();

@@ -17,6 +17,35 @@ export async function checkLarynx(browser,base,dir,timed=true){
   const faces=await page.evaluate(()=>organ.faceCount);
   assert(faces>1000&&faces<5000);
   await capture("quick-start");
+  await page.selectOption("#speed","-1");
+  await page.click("#sound");
+  await page.waitForFunction(()=>playing&&running&&cycle>1);
+  // Step a known interval without depending on the browser frame rate.
+  await page.click("#sound");
+  assert(await page.evaluate(()=>{
+    phaseNow=.45;
+    sampling();
+    last=1000;
+    tick(1250);
+    run(false);
+    return cycle===Math.floor((state.hz-1)/4)&&Math.abs(phaseNow-.45-cycle/(state.hz-1))<.001;
+  }));
+  await page.selectOption("#speed","0");
+  const held=await page.evaluate(()=>phaseNow);
+  await page.click("#sound");
+  await page.waitForFunction(()=>cycle>2);
+  assert.equal(await page.evaluate(()=>phaseNow),held);
+  await page.click("#sound");
+  assert(await page.evaluate(()=>!running&&!playing));
+  for(const id of [6,8,9,10,11,12]){
+    await select("preset",id);
+    assert(await page.isDisabled("#animate"));
+    assert.match(await page.textContent("#strobe"),/No steady lock/);
+  }
+  await select("preset",0);
+  assert(await page.isEnabled("#animate"));
+  await page.click("#reset");
+  assert(!await page.isVisible("#strobe"));
   assert.equal(await page.locator("#parts button").count(),3);
   assert(!await page.isVisible("#analysis"));
   await page.fill("#p0","202");

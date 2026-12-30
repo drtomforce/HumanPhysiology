@@ -147,7 +147,7 @@ const Voice=(()=>{
       areas[i]=read(a,k);flows[i]=read(s.flow,k);pressures[i]=read(s.contact,k);
       if(areas[i]>.001)open++;
     }
-    return Object.assign(s,{time,areas,flows,pressures,traces:null,on,hz:on?rate/span:0,start,span,open:open/512});
+    return Object.assign(s,{time,areas,flows,pressures,traces:null,on,lock:on&&!s.gesture&&best>.99,hz:on?rate/span:0,start,span,open:open/512});
   }
   function opening(s,phase,side,h){
     const k=s.start+phase*s.span;

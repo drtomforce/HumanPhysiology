@@ -355,7 +355,7 @@ main:has(#quest.active) .modes{display:none}
 .introVoice p+p{display:none}
 main:has(#simple:checked):not(:has(#quest.active)){
   & #analysis,& #panes,& #free>h2,& #more,& #parameters label:has(#p2),
-  & .menu:has(#layer option:first-child:checked),& #axis,& #motion .menu{display:none}
+  & .menu:has(#layer option:first-child:checked),& #axis{display:none}
   & .introVoice,& .fullHint{display:block}
   & .introVoice p,& .fullHint{color:#b4c4d4;font-size:14px;line-height:1.5;margin:6px 0 0}
   & .fullHint{font-size:13px;margin-top:16px;border-top:1px solid var(--edge);padding-top:12px}
@@ -376,4 +376,13 @@ main:has(#simple:checked):not(:has(#quest.active)){
     & .modes{margin-bottom:12px}
     & .introVoice{margin-bottom:12px}
   }
+}
+#strobe{padding:9px 10px 0;background:#151e29;color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+#strobe:not([hidden])+#motion{border-top:0;padding-top:8px}
+#strobe:has(+ #motion #animate:disabled){color:#f1bf83}
+#speed{max-width:128px}
+@media(max-width:570px),(min-width:801px) and (max-width:960px){
+  #motion label[for]{display:none}
+  #motion{gap:6px;padding-inline:8px}
+  #speed{font-size:12px;max-width:102px}
 }

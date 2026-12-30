@@ -115,7 +115,7 @@
   lesson.oninput=()=>{
     if(n===1){
       // Start slow motion at voice onset. Respect a subsequent manual pause.
-      if(state.on&&!voiced&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches)run(true);
+      if(state.on&&!voiced&&!running&&!reduced.matches)run(true);
       voiced=state.on;
     }
     read();
@@ -126,7 +126,7 @@
   // Keep the original settings separate from the shared simulation buffers.
   $("start").onclick=()=>{
     saved={state:{...state},tab,phaseNow,cam:{...cam},view:views.selectedIndex,labels,
-      speed:$("speed").value,more:$("more").open,group:groups.findIndex(b=>b.getAttribute("aria-pressed")==="true")};
+      speed:speed.value,more:$("more").open,group};
     start(0);
   };
   $("exit").onclick=$("explore").onclick=()=>{
@@ -136,7 +136,7 @@
     presets.selectedIndex=s.id;
     vowel=s.vowel;
     $("source").selectedIndex=s.source;
-    $("speed").value=saved.speed;
+    speed.value=saved.speed;
     $("more").open=saved.more;
     $("at").value=s.time;
     phaseNow=saved.phaseNow;

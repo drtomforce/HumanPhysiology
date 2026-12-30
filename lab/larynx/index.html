@@ -53,9 +53,10 @@
 <aside id="info" hidden><button data-icon="close" aria-label="Close description"></button><strong></strong><p></p></aside>
 </div>
 <div id="layers" hidden>Section from outside inward · <span>Epithelium</span> · <span>Lamina propria</span> · <span>Ligament</span> · <span>Muscle</span></div>
+<div id="strobe" role="status" hidden></div>
 <div id="motion" class="row">
 <button id="animate" aria-label="Play animation" title="Play animation"></button>
-<label class="menu"><select id="speed" aria-label="Motion speed"><option value="400">1/400×</option><option value="200" selected>1/200×</option><option value="100">1/100×</option></select></label>
+<label class="menu"><select id="speed" aria-label="Motion and stroboscopy"><option value="400">1/400×</option><option value="200" selected>1/200×</option><option value="100">1/100×</option><option value="-1">Strobe</option><option value="0">Phase lock</option></select></label>
 <label for="phase">Cycle</label><input id="phase" type="range" min="0" max="1000" value="450" aria-label="Cycle phase"><output id="percent" for="phase">45%</output>
 </div>
 </section>
@@ -149,13 +150,38 @@
 <button data-vowel="Aw" title="Aw as in hawed" aria-label="Aw as in hawed">/ɔ/</button>
 <button data-vowel="Oo" title="Oo as in who'd" aria-label="Oo as in who'd">/u/</button>
 </div>
-<div id="parameters"></div>
-<details id="more"><summary>Advanced settings</summary><div id="extra"></div>
+<div id="parameters">
+<label class="parameter"><output for="p0"></output>Pitch setting<input type="range" id="p0" min="70" max="370" step="1" data-unit=" Hz" aria-label="Pitch setting"></label>
+<label class="parameter"><output for="p1"></output>Subglottal pressure<input type="range" id="p1" min="0" max="20" step="0.5" data-unit=" cmH₂O" aria-label="Subglottal pressure"></label>
+<label class="parameter"><output for="p2"></output>Adduction<input type="range" id="p2" min="0" max="100" step="1" data-unit="%" aria-label="Adduction"></label></div>
+<details id="more"><summary>Advanced settings</summary><div id="extra">
+<label class="parameter"><output for="p3"></output>Tension variation<input type="range" id="p3" min="0" max="5" step="0.1" data-unit="%" aria-label="Tension variation"></label></div>
 <label class="field" for="source">Sound output</label><label class="menu"><select id="source"><option>Vowel through vocal tract</option><option>Glottal source only</option></select></label>
 </details></div>
-<div class="pane" hidden><div id="muscles"></div><p class="note">Activation is bilateral. Select Muscles or Nerves in the viewer to inspect attachments and motor supply.</p></div>
-<div class="pane" hidden><div id="tissue"><strong>Right fold</strong><strong>Left fold</strong></div><p class="note">Mass, stiffness and viscosity are relative to the reference fold. Hydration adjusts damping. Midfold stiffness acts locally around the midpoint.</p></div>
-<div class="pane" hidden><canvas id="mouth" width="580" height="264" role="img" aria-label="Schematic tongue, soft palate and jaw position"></canvas><div id="tract"></div><p class="note" id="formants"></p></div>
+<div class="pane" hidden><div id="muscles">
+<label class="parameter"><output for="p4"></output>Cricothyroid<input type="range" id="p4" min="0" max="100" step="1" data-unit="%" aria-label="Cricothyroid"></label>
+<label class="parameter"><output for="p5"></output>Thyroarytenoid<input type="range" id="p5" min="0" max="100" step="1" data-unit="%" aria-label="Thyroarytenoid"></label>
+<label class="parameter"><output for="p6"></output>Lateral cricoarytenoid<input type="range" id="p6" min="0" max="100" step="1" data-unit="%" aria-label="Lateral cricoarytenoid"></label>
+<label class="parameter"><output for="p7"></output>Posterior cricoarytenoid<input type="range" id="p7" min="0" max="100" step="1" data-unit="%" aria-label="Posterior cricoarytenoid"></label>
+<label class="parameter"><output for="p8"></output>Interarytenoid<input type="range" id="p8" min="0" max="100" step="1" data-unit="%" aria-label="Interarytenoid"></label>
+<label class="parameter"><output for="p9"></output>Vocalis<input type="range" id="p9" min="0" max="100" step="1" data-unit="%" aria-label="Vocalis"></label></div><p class="note">Activation is bilateral. Select Muscles or Nerves in the viewer to inspect attachments and motor supply.</p></div>
+<div class="pane" hidden><div id="tissue"><strong>Right fold</strong><strong>Left fold</strong>
+<label class="parameter"><output for="p10"></output>Mass<input type="range" id="p10" min="60" max="200" step="1" data-unit="%" aria-label="Right Mass"></label>
+<label class="parameter"><output for="p11"></output>Mass<input type="range" id="p11" min="60" max="200" step="1" data-unit="%" aria-label="Left Mass"></label>
+<label class="parameter"><output for="p12"></output>Stiffness<input type="range" id="p12" min="60" max="200" step="1" data-unit="%" aria-label="Right Stiffness"></label>
+<label class="parameter"><output for="p13"></output>Stiffness<input type="range" id="p13" min="60" max="200" step="1" data-unit="%" aria-label="Left Stiffness"></label>
+<label class="parameter"><output for="p14"></output>Viscosity<input type="range" id="p14" min="60" max="200" step="1" data-unit="%" aria-label="Right Viscosity"></label>
+<label class="parameter"><output for="p15"></output>Viscosity<input type="range" id="p15" min="60" max="200" step="1" data-unit="%" aria-label="Left Viscosity"></label>
+<label class="parameter"><output for="p16"></output>Hydration<input type="range" id="p16" min="0" max="100" step="1" data-unit="%" aria-label="Right Hydration"></label>
+<label class="parameter"><output for="p17"></output>Hydration<input type="range" id="p17" min="0" max="100" step="1" data-unit="%" aria-label="Left Hydration"></label>
+<label class="parameter"><output for="p23"></output>Midfold stiffness<input type="range" id="p23" min="100" max="300" step="1" data-unit="%" aria-label="Right Midfold stiffness"></label>
+<label class="parameter"><output for="p24"></output>Midfold stiffness<input type="range" id="p24" min="100" max="300" step="1" data-unit="%" aria-label="Left Midfold stiffness"></label></div><p class="note">Mass, stiffness and viscosity are relative to the reference fold. Hydration adjusts damping. Midfold stiffness acts locally around the midpoint.</p></div>
+<div class="pane" hidden><canvas id="mouth" width="580" height="264" role="img" aria-label="Schematic tongue, soft palate and jaw position"></canvas><div id="tract">
+<label class="parameter"><output for="p18"></output>Tongue fronting<input type="range" id="p18" min="-20" max="20" step="1" data-unit="%" aria-label="Tongue fronting"></label>
+<label class="parameter"><output for="p19"></output>Jaw opening<input type="range" id="p19" min="-20" max="20" step="1" data-unit="%" aria-label="Jaw opening"></label>
+<label class="parameter"><output for="p20"></output>Nasal coupling<input type="range" id="p20" min="0" max="100" step="1" data-unit="%" aria-label="Nasal coupling"></label>
+<label class="parameter"><output for="p21"></output>Tract length<input type="range" id="p21" min="14" max="21" step="0.1" data-unit=" cm" aria-label="Tract length"></label>
+<label class="parameter"><output for="p22"></output>Output level<input type="range" id="p22" min="0" max="120" step="1" data-unit="%" aria-label="Output level"></label></div><p class="note" id="formants"></p></div>
 </div>
 <div id="status" role="status"></div>
 <p class="fullHint">Full lab adds muscles, tissue, vocal tract, signal graphs and WAV export.</p>
@@ -229,12 +255,17 @@
 <dt>External laryngeal nerve</dt><dd>The external branch of the superior laryngeal nerve supplies the cricothyroid.</dd>
 <dt>Anterior attachment</dt><dd>The vocal ligaments attach anteriorly to the inner thyroid cartilage. The exposed band marks this connection.</dd>
 </dl></details>
-<h3>Inspect a vibration</h3>
+<h3>Try stroboscopy</h3>
+<p>Choose Modal voice, Glottis close-up and <b>Strobe</b> under the model. Press Play sound. Look for the ripple across each fold. Switch to Coronal section to compare the lower and upper edges.</p>
+<p>The simulated stroboscope samples one hertz below the estimated fold frequency. Each exposure catches a slightly later phase of a different vibration. One apparent cycle takes a second while the sound stays at natural pitch. The screen never flashes.</p>
+<p>Choose <b>Phase lock</b> to sample the same nominal phase repeatedly. Drag Cycle and press the animation button to inspect another phase. Small differences between cycles can still be visible. The graphs describe the reference cycle.</p>
+<p>Stroboscopy needs a steady voice. The lab suspends sampling for weak periodicity and brief or changing gestures. A composite can hide irregular motion and cannot show an individual cycle as a high-speed recording would.</p>
+<h3>Slow motion</h3>
 <p>Play the cycle in slow motion or drag the cycle slider to freeze it. Compare the upper and lower margins in section. Change adduction to bring the folds together or apart. The pitch setting adjusts tissue tension. The measured F₀ can differ. The fold edges can stop oscillating if drive is insufficient, damping is high or the channel is wide open.</p>
 <h3>Explore anatomy</h3>
 <p>Choose Muscles or Nerves in the viewer for a dissection with a translucent thyroid shield. The corresponding sliders in the Muscles panel adjust activation on both sides. View the cricothyroid from the front and posterior cricoarytenoid from behind. Select Coronal section for a schematic of the tissue layers. In the Tissue panel, try increasing only the left fold’s mass.</p>
 <h3>Hear the source and filter</h3>
-<p>Play sound sustains the voice at real speed and starts slow motion unless reduced motion is enabled. You can pause the view while listening. Vowels change the vocal tract resonances. Switch to the source alone under Advanced settings to hear the unfiltered buzz. Adjust volume before listening.</p>
+<p>Play sound sustains the voice at real speed and starts the selected motion when available unless reduced motion is enabled. You can pause the view while listening. Vowels change the vocal tract resonances. Switch to the source alone under Advanced settings to hear the unfiltered buzz. Adjust volume before listening.</p>
 <p>The Tract panel illustrates the tongue, jaw and soft palate from the side. Fronting and jaw opening are offsets from the selected vowel. Nasal coupling lowers the soft palate. These controls adjust filter parameters directly.</p>
 <h3>Read the signals</h3>
 <p>F₀ is the estimated local repetition rate of the opening. A dash means no stable cycle was detected. Period is the time for one cycle. The open quotient is the fraction with a patent modelled glottis, including any persistent gap. The area graph shows one cycle at the narrowest level, with the current phase marked. The waveform shows a sample of the generated sound. The spectrum shows its relative levels. F1, F2 and F3 mark the selected vocal tract resonances, which can fall between harmonic peaks.</p>

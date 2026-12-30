@@ -6,6 +6,10 @@ Open `index.html` in a current browser. There are no downloads or build steps. A
 
 Quick start shows the core voice controls and three landmarks in the default view. Select Full lab for additional labels, anatomy layers, advanced controls, signal analysis and WAV export. Both modes share your current settings.
 
+## Simulated stroboscopy
+
+Select **Glottis close-up**, choose **Strobe** under the viewer and press **Play sound**. Switch to **Phase lock** to compare samples at one nominal phase. Drag Cycle to set the phase, then press the animation button. Compare the lower and upper margins in Coronal section. The display never flashes.
+
 ## Explore Voice studio
 
 Open [Voice studio](studio.html) directly, or use the links next to Voice quest in the simulator. The two pages use the same tissue model, simulated airflow and vowel synthesis. Switching between pages starts a fresh session. The three activities work without a microphone.
@@ -42,6 +46,8 @@ Select **Start quest** to try five short challenges with the same model. Tap a s
 Drag or use arrow keys to turn, + and − to zoom, Home to restore the view. Turning away from the coronal section restores the uncut surfaces. Select a label or tissue for a short description. Escape closes the active overlay. Sound starts a slowed cycle when available unless reduced motion is enabled. Freezing the motion leaves real-time sound running.
 
 ## Model and assumptions
+
+The virtual strobe samples stored fold displacements at F₀ − 1 Hz (one apparent cycle per second) or F₀ (phase lock). Timing uses the audio clock during playback and display time otherwise. Only the last exposure per displayed frame is drawn. The model loops a block of whole cycles spanning about 0.8 seconds after the reference cycle. Small timing differences can produce drift or a jump at the wrap. Graphs retain the reference interval. The local area autocorrelation peak must exceed 0.99 for a voiced, sustained preset to lock. This teaching threshold is heuristic. Brief gestures and the glide are excluded. The composite cannot resolve individual irregular cycles or substitute for clinical imaging.
 
 - Coordinates in millimetres are illustrative. Positive x points to the patient's left, y superiorly and z posteriorly. The baseline 16 mm vibrating span and vowel table use the adult male reference in [the throat page](../../organs/throat.html#voice).
 - The surface view shows the mucosal inlet, true and false folds, epiglottis, thyroid shield, cricoid and upper tracheal rings. Dissection removes the upper mucosa, exposes the arytenoids and muscles, and makes the thyroid cartilage translucent. Cartilage isolates the framework and trachea. The nerve paths show selected motor connections. The superior view is an anatomical projection without endoscope optics. The coronal cut uses exaggerated colour bands, with the ligament representing the deeper lamina propria. Hyoid, fine attachments, vessels and much of the surrounding anatomy are omitted.

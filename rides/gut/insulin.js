@@ -2,7 +2,7 @@
    The two inputs illustrate a resting and a stimulated beta cell. */
 const Insulin = (() => {
   const M=Molecules, teal="#42e0c3", blue="#33a6ca", gold="#ffca49";
-  // Beta cell from lab/pancreas/simulation.js
+  // Beta cell from organs/pancreas.html
 const hillG = G => G * G / (G * G + 64);                         /* glucokinase: S0.5 ≈ 8 mmol/L, Hill ≈ 2 */
 const atpRatio = G => 1 + 6 * hillG(Math.max(0, G));             /* ATP/ADP, 1 (fasting) to 7 */
 const katpOpen = (r, su) => 1 / (1 + Math.pow(r / 3.3, 3)) * (su ? .75 : 1);   /* open probability; a sulfonylurea closes a quarter */
@@ -116,7 +116,7 @@ function ssSecretion(G, b, su, amp){
     }
     return out;
   };
-  // Splenic and portal veins from lab/pancreas/anatomy.js, transformed
+  // Splenic and portal veins from organs/pancreas.html, transformed
   // to the abdominal map. Dashed transit skips the heart and lungs.
   const vein=document.createElementNS("http://www.w3.org/2000/svg","path");
   vein.setAttribute("d","M565 150 C500 168 430 196 360 214 C320 224 285 230 258 234 C255 170 248 100 238 0");

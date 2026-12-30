@@ -110,7 +110,7 @@ const trip=(()=>{
   }
   const scenes=[chamber(0,["synthesis","package","exportFat"]),chamber(1,["lipase","idl","fork"]),chamber(2,["approach","capture","fate"])];
   const ride=joinScenes(scenes.map((trip,i)=>({trip,real:i*5400,lasts:i===2?1.5:5400})));
-  // Liver outline and hepatic vein from lab/liver/anatomy.js. The last
+  // Liver outline and hepatic vein from organs/liver.html. The last
   // segment uses the LAD centreline of the year-zero plaque ride.
   const liver=[[-2,-1,.4],[-1.4,-.79,.4],[-.6,-.36,.4]];
   const vessel=[[.3,1.3,0],[1,1.6,0],[1.8,1.4,0]];

@@ -46,7 +46,7 @@ const Amino = (() => {
 
   const gut=jej.map.at(jej.end);
   for(const s of [villus,brush,cell,cap]) s.map={at:()=>gut};
-  // Superior mesenteric vein and portal trunk from lab/liver/anatomy.js,
+  // Portal trunk from organs/liver.html, with the superior mesenteric vein,
   // transformed from the liver figure to the gut model's coordinates.
   const curve=document.createElementNS("http://www.w3.org/2000/svg","path");
   curve.setAttribute("d","M352 456 C350 420 346 384 342 352 C322 300 304 268 290 238");

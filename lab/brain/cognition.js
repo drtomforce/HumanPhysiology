@@ -150,7 +150,7 @@ function memory(){
   $("#length").onchange=$("#again").onclick=study;
   $("#replay").onclick=()=>{
     viewer.show(["hip","visual"]);
-    result.textContent="The dot traces one example of hippocampal replay towards cortex. Compare the deep sleep EEG in the brain lab.";
+    result.textContent="The dot traces one example of hippocampal replay towards cortex. Compare the deep sleep EEG on the brain page.";
   };
   study();
 }
@@ -169,11 +169,11 @@ const experiments=new Map([
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
   ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
   ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[14,16],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
-  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"closeup.html","See the whole neuron"]],
+  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
   ["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
-  ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../eyes/index.html","Explore visual fields"]],
+  ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
   ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[14,16],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
-  ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"closeup.html","Explore neural signals"]],
+  ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],
   ["memory",[memory,"From seeing to remembering","Can you recall the order?",[16,18],"../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
 ]);
 function loadExperiment(){

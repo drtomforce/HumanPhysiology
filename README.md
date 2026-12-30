@@ -183,7 +183,7 @@ The structure follows the Oak Year template (a separate project, not in this rep
 | `figure-zoom-check` | *Enlarge* on a phone, for every figure with small labels: readable labels, both ends in reach, the figure put back as it was, and no button on a desktop (`--shots <dir>` saves screenshots) |
 | `figure-view-check` | Every figure drawn in 2D and 3D: scenarios and links keep the reader's view, *Reset all* restores it, and both views export (`figure-view-check liver` for one page) |
 | `lung-views-check`, `kidney-views-check`, `brain-views-check`, `liver-views-check`, `conduction-views-check`, `organ3d-views-check` | Switching one page's figure between 2D and 3D keeps the simulation, the settings and the selected part (`organ3d-views-check` covers the pancreas, spleen, ears, eyes and gut) |
-| `willis-check` | The brain's 3D arteries join where the circle of Willis does, on the page and in the lab |
+| `willis-check` | The brain's 3D arteries join where the circle of Willis does |
 | `units-check` | US units on every page, and back to SI (`--report` lists the values still in SI) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |
 | `experiments-check` | The skin and cognition experiments as their pages open them: nothing is loaded before, one at a time, the page behind draws nothing, and closing leaves it as it was |

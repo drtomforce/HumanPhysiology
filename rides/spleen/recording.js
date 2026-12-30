@@ -1,4 +1,4 @@
-// Same deformation law as animSlits in lab/spleen/anatomy.js. Show one
+// Same deformation law as animSlits in organs/spleen.html. Show one
 // example of each outcome, without interpreting the pair as a removal rate.
 const Recording={
   show(t){this.time=t;},

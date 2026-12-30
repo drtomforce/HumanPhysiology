@@ -149,3 +149,42 @@ button:disabled{opacity:.5;cursor:default}
   .tabs button{font-size:12px;padding:5px}
 }
 @media(max-width:360px){.tabs{display:grid;grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+#panes{padding:4px;background:var(--bg);border-radius:8px;margin:12px 0 0}
+#panes button{flex:1;padding:5px 4px;min-height:30px;font-size:13px;color:var(--muted)}
+#panes [aria-pressed=true]{color:var(--mint);background:#243845}
+#layer{height:36px;font-size:13px}
+#layers{text-align:center;background:#101722;color:var(--muted);font-size:12px;padding:7px}
+#layers span:nth-child(1){color:#fff5dc}
+#layers span:nth-child(2){color:#eeb895}
+#layers span:nth-child(3){color:#e3cf90}
+#layers span:nth-child(4){color:#f18a86}
+#tissue{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:18px}
+#tissue strong{font-size:13px;color:var(--muted)}
+#tissue label{margin:0;font-size:13px}
+#tissue output{float:none;display:block}
+#tissue input{margin-top:0}
+#muscles .parameter,#tract .parameter{margin-top:12px}
+#muscles input,#tract input{margin-top:1px}
+.note,#window{font-size:13px;color:#aabaca}
+#window{display:flex;align-items:center;margin-top:14px;gap:12px;white-space:nowrap}
+#window input{width:min(60%,550px)}
+#analysis .tabs button{padding-inline:10px}
+.bar{gap:16px}
+#analysis .tabs{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:1280px){
+  #analysis .bar{display:grid;grid-template-columns:1fr auto auto}
+  #analysis .tabs{grid-row:2;grid-column:1/-1;width:fit-content}
+  #analysis h2,#analysis .metrics,#save{order:0}
+}
+@media(max-width:800px){#analysis .tabs{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:570px),(min-width:801px) and (max-width:960px){
+  .top{flex-wrap:wrap;gap:5px;left:8px;right:8px}
+  #labels{font-size:0;gap:0;padding:4px}
+  #view{font-size:12px;height:34px;padding:0 23px 0 8px}
+  .top .menu svg{display:none}
+  #layer{height:34px;font-size:12px;padding-left:7px;padding-right:24px}
+  #expand{width:32px}
+}
+@media(max-width:370px){#analysis .tabs{grid-template-columns:repeat(2,1fr)}.top{gap:3px}#labels i{width:28px}#labels{padding:0}#layer,#view{font-size:11px}}
+#mouth{width:100%;margin-top:12px;background:#0d141e;border-radius:9px}

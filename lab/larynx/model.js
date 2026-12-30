@@ -1,7 +1,7 @@
 // Orthographic 3D meshes in millimetres. Use the lab's camera and touch
 // convention. A depth buffer resolves overlapping lips and cut surfaces.
 function Larynx(node, selectPart) {
-  const cam={yaw:0,pitch:65,zoom:1,view:0};
+  const cam={yaw:0,pitch:65,zoom:1,view:0,layer:0};
   const scene=R3D.scene(cam, p=>p, 1e8);
   const ctx=node.getContext("2d");
   const {sin,cos,PI,exp,abs,sqrt,max,min}=Math;
@@ -20,7 +20,14 @@ function Larynx(node, selectPart) {
     ["Vocalis","The medial part of the thyroarytenoid muscle forms the body of the vocal fold."],
     ["Cricothyroid muscle","Contraction tilts the thyroid relative to the cricoid and helps stretch the folds."],
     ["Vocal nodule","A small bilateral prominence on the vibrating edge can leave a gap on either side during closure."],
-    ["Subglottis","The airway below the true vocal folds leads down to the trachea."]
+    ["Subglottis","The airway below the true vocal folds leads down to the trachea."],
+    ["Thyroarytenoid","Shortens and thickens the folds. Its medial portion is the vocalis."],
+    ["Lateral cricoarytenoid","Rotates the vocal processes inward to adduct the folds."],
+    ["Posterior cricoarytenoid","Rotates the vocal processes outward to abduct the folds."],
+    ["Interarytenoid","Draws the arytenoids together and narrows the posterior opening."],
+    ["Recurrent laryngeal nerve","Motor supply to the intrinsic muscles shown except the cricothyroid. Branches are schematic."],
+    ["External laryngeal nerve","The external branch of the superior laryngeal nerve supplies the cricothyroid."],
+    ["Anterior attachment","The vocal ligaments attach anteriorly to the inner thyroid cartilage. The exposed band marks this connection."]
   ];
   let s, ratio, w,h,scale,low,section=false,faces=0,dirty=true;
   let base, frame, depth, depth0, ids, ids0, pixels, background, bbox;
@@ -64,6 +71,8 @@ function Larynx(node, selectPart) {
   // One grid per continuous surface. Rows carry intrinsic colour and
   // ambient occlusion, including the dark recess of the ventricle.
   function grid(id,n,m,fn,wrap=false,dynamic=false){
+    if(cam.layer&&[1,2,3,13].includes(id))return;
+    if(cam.layer===3&&id===11)return;
     const count=(n+1)*(m+1);
     const mesh={id,n,m,wrap,p:new Float32Array(count*3),q:new Float32Array(count*3),
       xy:new Float32Array(count*2),rgb:new Float32Array(count*3),shade:new Float32Array(count*6)};
@@ -158,6 +167,48 @@ function Larynx(node, selectPart) {
     loft(7,[[8,-15,8,8,rose],[9.3,-15,9,9,bone],[10,-14,9.5,10,bone],
       [10.4,-11,10,10.5,bone],[10,-10,9.6,10,bone],[8.7,-10,8.7,9,bone]],
       (p,c,a,j,v)=>{p[1]+=9*v*(1-c)/2; p[2]+=max(0,-c)*v*2;});
+    // A tapered muscle belly or nerve segment along its attachment axis.
+    function band(id,a,b,r,drive=0){
+      const {norm,sub,cross}=R3D.v3;
+      const d=norm(sub(b,a)),e=norm(cross(d,[0,1,.1])),f=cross(d,e);
+      const color=id===20?ivory:id===5?bone:id>=18?[255,206,74]:[177+drive*.63,73-drive*.32,66-drive*.25];
+      grid(id,id>=18?6:10,id>=18?2:6,(u,v)=>{
+        const w=r*(id>=18?1:.36+.64*sin(PI*v)**.66)*(1+drive*.002);
+        const p=a.map((z,i)=>z+(b[i]-z)*v+w*(e[i]*cos(tau*u)+f[i]*sin(tau*u)));
+        return [...p,color,.9+.1*sin(PI*v)];
+      },true);
+    }
+    const root=8-s.length;
+    if(cam.layer){
+      const half=3+s.wedge*.65-.009*(s.ia-50);
+      const anchor=-15.2-(s.ct-35)*.016;
+      if(cam.layer!==3){
+        band(20,[0,-.8,anchor],[0,-.8,root+.5],1.12);
+        band(17,[-half,3,11],[half,3,11],1.6,s.ia);
+      }
+      for(const side of [-1,1]){
+        const pivot=side*half,process=side*(s.wedge+(side>0?s.leak:0));
+        bulb(5,pivot,2.4,9.7,2.5,4.1,2.45,bone,side*.35);
+        const outer=[pivot+side*2.7,.3,9.1+s.wedge];
+        band(5,[pivot,1,9.6],[process,0,8],1.52);
+        band(5,[pivot,1,9.6],outer,1.35);
+        if(cam.layer===3)continue;
+        band(14,[side*1.6,-1.7,anchor+.9],[pivot+side*2,-1,8.6],1.85,s.ta);
+
+        band(15,[side*8,-6,1],outer,1.8,s.lca);
+        band(16,[side*2.1,-11,11.3],outer,2.2,s.pca);
+        if(cam.layer===2){
+          const branch=[side*9,-3,10];
+          band(18,[side*7,-24,8],branch,.34);
+          band(18,branch,[pivot,4,12],.27);
+          band(18,branch,[side*4,-6,12.7],.25);
+          band(18,branch,[side*8,0,3],.24);
+          band(18,[side*8,0,3],[side*3,0,-3],.22);
+          band(19,[side*15,11,-2],[side*14,-4,-8],.32);
+          band(19,[side*14,-4,-8],[side*6,-10,-11.6],.3);
+        }
+      }
+    }
     // Thyroid laminae, superior notch and cornua.
     grid(6,low?28:44,10,(u,v,i,j)=>{
       const a=(u-.5)*4.16,c=cos(a),b=sin(a);
@@ -166,15 +217,20 @@ function Larynx(node, selectPart) {
       const r=12.35+v*1.55+edge*.88;
       const x=Math.sign(a)*sin(min(1.56,abs(a)*1.09))*(r-1.6*GA(abs(a),2.08,.32));
       return [x,-9+3*b*b+(top+9-3*b*b)*v-5*(1-v)*GA(abs(a),2.08,.14),
-        -(r+.52)*c-1.34*GA(a,0,.42)+1.2*b*b,bone,.78+.18*edge+.04*sin(6*a+v)];
+        -(r+.52)*c-max(0,c)*(s.ct-35)*.025*v-1.34*GA(a,0,.42)+1.2*b*b,bone,.78+.18*edge+.04*sin(6*a+v)];
     });
     for(const side of [-1,1]){
-      bulb(11,side*5.6,-9.6,-9.7,3.25,4.35,2.1,red,side*2.2);
+      bulb(11,side*5.6,-9.6,-9.7,3.25,4.8-.01*s.ct,1.9+.008*s.ct,[170+.8*s.ct,58,56],side*2.2);
+      if(cam.layer===3)continue;
       const widths=[6.5,6.1,4.8,3,1.65,.83,.34,.1,0,0,0,0,0,.24,.8,1.8,4,6.3];
       const heights=[-3.5,-.4,.15,.53,.78,.94,.9,.82,.65,.1375,-.375,-.8875,-1.4,-1.87,-2.35,-3.15,-3.86,-4.3];
       const colors=[dark,rose,pink,ivory,pearl,pearl,pearl,pearl,ivory,ivory,ivory,ivory,pink,pink,rose,red,red,dark];
+      if(cam.layer){
+        const muscle=[193+.6*s.voc,85-.5*s.voc,74-.4*s.voc];
+        colors.splice(1,5,red,red,muscle,muscle,blush);
+      }
       const fold=grid(4,low?14:26,widths.length-1,(t,v,i,j)=>{
-        return [0,heights[j],16*t-8,colors[j],(.64+.36*sin(PI*t)**.48)*(j>12?.78:1)];
+        return [0,heights[j],root+s.length*t,colors[j],(.64+.36*sin(PI*t)**.48)*(j>12?.78:1)];
       },false,true);
       fold.side=side;fold.widths=widths;fold.heights=heights;
     }
@@ -185,13 +241,14 @@ function Larynx(node, selectPart) {
     for(let j=0,k=0;j<=m;j++){
       const level=min(1,max(0,(heights[j]+1.4)/2.05));
       const travel=Voice.opening(s,phase,side,level);
+      const other=Voice.opening(s,phase,-side,level);
       for(let i=0;i<=n;i++,k+=3){
         const t=i/n,bow=sin(PI*t);
-        const edge=Voice.rest(s,t,side)+travel*bow;
-        const span=sqrt(max(0,1-(2*t-1)**2*.94));
+        const edge=Voice.edge(s,t,side,travel,other);
+        const span=max(sqrt(max(0,1-(2*t-1)**2*.94)),(edge+.55)/6.5);
         const influence=max(0,1-widths[j]/6.5);
         p[k]=side*(widths[j]*span+edge*influence);
-        p[k+1]=heights[j]+influence*bow*travel*.19;
+        p[k+1]=heights[j]*(1+.003*(s.ta-40))+influence*bow*travel*.13;
       }
     }
   }
@@ -237,6 +294,7 @@ function Larynx(node, selectPart) {
     const A=a*6,B=b*6,C=c*6,za=q[3*a+2],zb=q[3*b+2],zc=q[3*c+2];
     const wet=id===1||id===2||id===3||id===5;
     let part=id===2 && p[a*3+2]>6 && abs(p[a*3])<6.2 ? 5 : id;
+    if(cam.layer&&id===4&&a<5*(g.n+1))part=a<2*(g.n+1)?14:10;
     if(id===4&&s.nodules&&abs(p[a*3+2]+1.12)<1&&abs(p[a*3])<1.6)part=12;
     for(let j=y0;j<=y1;j++){
       let u=du*(x0-xc)+(xc-xb)*(j-yc)/det, v=dv*(x0-xc)+(x-xc)*(j-yc)/det;
@@ -245,16 +303,22 @@ function Larynx(node, selectPart) {
         if(u<-.00001||v<-.00001||t<-.00001)continue;
         const z=za*u+zb*v+zc*t;
         if(z<depth[k])continue;
-        depth[k]=z;ids[k]=part;
+        const ghost=id===6&&cam.layer>0&&cam.layer<3;
+        if(!ghost){depth[k]=z;ids[k]=part;}
         const U=r[A+4]*u+r[B+4]*v+r[C+4]*t,V=r[A+5]*u+r[B+5]*v+r[C+5]*t;
-        const noise=texture[((V&511)<<9)+(U&511)]*(wet?1.25:.35);
+        let noise=texture[((V&511)<<9)+(U&511)]*(wet?1.25:.35);
+        if(id>=14&&id<=17)noise+=.038*sin(U*.27+.7*sin(V*.035));
         let gloss=r[A+3]*u+r[B+3]*v+r[C+3]*t;
         gloss*=gloss;gloss*=gloss;gloss*=gloss;gloss*=gloss;
         const spec=(wet?65:17)*gloss*gloss + (wet?12:7)*gloss;
         const R=min(255,(r[A]*u+r[B]*v+r[C]*t)*(1+noise*.62)+spec);
         const G=min(255,(r[A+1]*u+r[B+1]*v+r[C+1]*t)*(1+noise)+spec);
         const D=min(255,(r[A+2]*u+r[B+2]*v+r[C+2]*t)*(1+noise)+spec);
-        pixels[k]=0xff000000|(D<<16)|(G<<8)|R;
+        const color=0xff000000|(D<<16)|(G<<8)|R;
+        if(ghost){
+          const old=pixels[k],mask=0xfcfcfc;
+          pixels[k]=old?(0xff000000|((old&mask)>>>2)*3+((color&mask)>>>2)):(0x42ffffff&color);
+        }else pixels[k]=color;
       }
     }
   }
@@ -291,10 +355,11 @@ function Larynx(node, selectPart) {
       pixels.fill(0);depth.fill(-Infinity);ids.fill(0);
       // Render the upper tissues first to reject hidden fragments early.
       for(const g of fixed)if(g.id<=3&&g.id!==0)render(g);
-      for(const g of fixed)if(g.id>3||g.id===0)render(g);
+      for(const g of fixed)if(g.id===0||g.id>3&&g.id!==6)render(g);
+      for(const g of fixed)if(g.id===6)render(g);
       background.set(pixels);depth0.set(depth);ids0.set(ids);
       let left=w,right=0,top=h,bottom=0;
-      for(const x of [-7,7]) for(const y of [-5,2]) for(const z of [-8,8]){
+      for(const x of [-7,7]) for(const y of [-5.2,2]) for(const z of [8-s.length,8]){
         const v=project(x,y,z);
         left=min(left,v[0]*ratio);right=max(right,v[0]*ratio);
         top=min(top,v[1]*ratio);bottom=max(bottom,v[1]*ratio);
@@ -337,8 +402,11 @@ function Larynx(node, selectPart) {
         const k=3*((g.n+1)*j+g.n/2);
         edge.push([g.p[k],g.p[k+1]]);
       }
-      surface(edge,"#f1bc96");
-      surface(edge.slice(1,-1).map(([x,y],j)=>[x+side*.36,y+(j<7?-.31:j<11?0:.26)]),"#ad4743");
+      surface(edge,"#fff5dc");
+      for(const [offset,color] of [[.1,"#eeb895"],[.34,"#e3cf90"]]){
+        surface(edge.slice(1,-1).map(([x,y],j)=>[x+side*offset,y+(j<7?-.65:j<11?0:.65)*offset]),color);
+      }
+      surface(edge.slice(1,-1).map(([x,y],j)=>[x+side*.68,y+(j<7?-.52:j<11?0:.47)]),"#ad4743");
       surface([[4.8,2.7],[5.1,3.55],[6.1,4],[7.6,4.3],[8.6,5.4],[10,6.65],[11.4,6.7],[12.7,5.5],[13,2],[11.5,-5],[6,-4],[6,.4],[8,1],[7,1.3],[5.4,1.9]].map(([x,y])=>[x*side,y]),"#c87568");
     }
     ctx.restore();
@@ -364,8 +432,8 @@ function Larynx(node, selectPart) {
   }});
   return {node,cam,draw,project,pick,anatomy,resize,turn,interactive,
     get faceCount(){return faces;},get low(){return low;},
-    update(next){const rebuild=!s||s.gap!==next.gap;s=next;if(rebuild&&w)build();},
-    refresh(){dirty=true;},
+    update(next){const rebuild=!s||s.p.slice(2,10).join()!==next.p.slice(2,10).join()||s.id!==next.id;s=next;if(rebuild&&w)build();},
+    layer(value){cam.layer=value;build();},refresh(){dirty=true;},
     get scale(){return scale/ratio;}
   };
 }

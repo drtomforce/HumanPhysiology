@@ -25,17 +25,29 @@ const {cam,node}=organ;
 const presets=$("preset"),views=$("view"), phase=$("phase"), graph=$("graph");
 const vowels=[...$("vowels").children],tabs=[...document.querySelector(".tabs").children];
 const settings=[
-  ["Pitch (F₀)",70,400,1,"Hz"],["Subglottal pressure",0,20,.5,"cmH₂O"],
-  ["Adduction",0,100,1,"%"],["Left fold excursion",0,100,1,"%"],
-  ["Left phase lag",0,120,1,"°"],["Jitter depth",0,5,.1,"%"]
+  ["Pitch setting",70,370,1,"Hz"],["Subglottal pressure",0,20,.5,"cmH₂O"],
+  ["Adduction",0,100],["Tension variation",0,5,.1],
+  ...["Cricothyroid","Thyroarytenoid","Lateral cricoarytenoid","Posterior cricoarytenoid","Interarytenoid","Vocalis"].map(n=>[n,0,100]),
+  ...["Mass","Stiffness","Viscosity","Hydration"].flatMap((n,i)=>Array(2).fill([n,i===3?0:60,i===3?100:200])),
+  ["Tongue fronting",-20,20],["Jaw opening",-20,20],["Nasal coupling",0,100],["Tract length",14,21,.1," cm"],["Output level",0,120],["Midfold stiffness",100,300],["Midfold stiffness",100,300]
 ];
-const inputs=settings.map(([name,min,max,step],i)=>{
+const groups=[...$("panes").children];
+function panel(i){
+  groups.forEach((b,j)=>pressed(b,i===j));
+  document.querySelectorAll(".pane").forEach((el,j)=>el.hidden=i!==j);
+}
+groups.forEach((b,i)=>b.onclick=()=>panel(i));
+const inputs=settings.map(([name,min,max,step=1],i)=>{
   const label=document.createElement("label");
   label.className="parameter";
   label.innerHTML='<output for="p'+i+'"></output>'+name+'<input type="range" id="p'+i+'" min="'+min+'" max="'+max+'" step="'+step+'" aria-label="'+name+'">';
-  $(i<3?"parameters":"extra").append(label);
+  $(i<3?"parameters":i===3?"extra":i<10?"muscles":i<18||i>=23?"tissue":"tract").append(label);
   const input=label.lastElementChild;
-  input.oninput=()=>{ if(presets.selectedIndex<4)presets.selectedIndex=7; update(); };
+  if(i>=10&&i<18||i>=23)input.setAttribute("aria-label",((i<23?i:i-1)%2?"Left ":"Right ")+name);
+  input.oninput=()=>{
+    if(presets.selectedIndex<4)presets.selectedIndex=14;
+    update();
+  };
   return input;
 });
 function tint(input){
@@ -86,7 +98,7 @@ $("sound").onclick=async()=>{
   try{
     if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);volume.oninput();}
     await ac.resume();
-    generate();playing=true;
+    if(timer)generate();playing=true;
     if(state.on&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches){run(true);linked=true;}
     playBuffer();$("sound").innerHTML=icon("stop")+"Stop sound";
   }catch{audioOff();$("status").textContent="Audio unavailable. Check your browser’s sound permissions.";}
@@ -99,26 +111,42 @@ function generate(){
 }
 function update(now=false){
   const id=presets.selectedIndex;
-  state=Voice.cycle(Voice.setup(inputs.map(el=>+el.value),id,vowel,$("source").selectedIndex));
+  const config=Voice.setup(inputs.map(el=>+el.value),id,vowel,$("source").selectedIndex);
+  // Resonance-only adjustments leave tissue motion unchanged.
+  if(state&&state.id===id&&config.p.every((v,i)=>i>=18&&i<=22||v===state.p[i]))
+    Object.assign(state,config);
+  else state=Voice.solve(config);
   inputs.forEach((input,i)=>{
-    input.disabled=state.breath;
-    input.previousElementSibling.textContent=(state.breath?"—":input.value+(i<2?" ":"")+settings[i][4]);
+    input.previousElementSibling.textContent=input.value+(i<2?" ":"")+(settings[i][4]||"%");
     tint(input);
   });
   vowels.forEach((btn,i)=>{pressed(btn,i===vowel);btn.disabled=!!state.source;});
-  $("status").textContent=state.breath?"Folds abducted · Airflow only":!state.on?
-    (state.adduction<32?"Folds too far apart for voicing.":"Below phonation threshold. Increase pressure above "+state.threshold.toFixed(1)+" cmH₂O."):"";
-  $("freq").textContent=state.on?state.hz+" Hz":"—";
+  articulators();
+  $("formants").textContent=state.source?"Vocal tract bypassed.": "F1 – F3 · "+state.fm.map(Math.round).join(" / ")+" Hz";
+  $("window").hidden=!state.gesture;
+  if(!state.gesture)$("at").value=1;
+  inspect();
+  if(now)generate();else if(!timer)timer=setTimeout(generate,45);
+}
+function inspect(){
+  Voice.inspect(state,+$("at").value);
+  spectrum=null;
+  $("at").nextElementSibling.textContent=state.time.toFixed(2)+" s";
+  tint($("at"));
+  $("status").textContent=state.breath&&state.pressure?"Open airway · Inward flow":!state.on?
+    (state.pressure?"No stable vibration at this setting.":"No driving pressure."):"";
+  $("freq").textContent=state.on?state.hz.toFixed(1)+" Hz":"—";
   $("period").textContent=state.on?(1000/state.hz).toFixed(2)+" ms":"—";
   $("oq").textContent=state.on?Math.round(state.open*100)+"%":"—";
-  if(!state.on){run(false);linked=false;}
+  if(!state.on){run(false);linked=false;phaseNow=.45;}
   else if(playing&&!running&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&phase.disabled){run(true);linked=true;}
   phase.disabled=$("animate").disabled=$("speed").disabled=!state.on;
   organ.update(state);
   paint(true);
-  if(now)generate();else if(!timer)timer=setTimeout(generate,45);
 }
+$("at").oninput=()=>{inspect();chart();};
 function preset(){
+  $("at").value=presets.selectedIndex===11?.8:1;focusPart();
   Voice.presets[presets.selectedIndex].forEach((value,i)=>inputs[i].value=value);
   update(true);
 }
@@ -150,10 +178,10 @@ function annotate(){
   if(cam.view===1)entries=[[3,-1,-5.6,3,-4],[4,1,2,.75,-2],[9,-1,0,0,2],[5,1,3.5,8,9]];
   if(cam.view===1&&state.nodules)entries.push([12,-1,-.8,.7,-1.1]);
   if(cam.view===2)entries=[[1,-1,-3,14,-11],[3,1,5.6,3,0],[4,-1,-1.5,.75,0],[10,1,3,-1,0],[13,-1,1,-6,0],[7,1,9,-12,0]];
-  if(cam.view===3||cam.view===4||views.selectedIndex===5){
+  if(cam.layer||cam.view===3||cam.view===4||views.selectedIndex===5){
     entries=[];
     // Pick a visible point near each structure's projected centre.
-    for(const id of [1,6,8,5,7,4,3,11]){
+    for(const id of cam.layer?[18,19,17,15,14,16,10,11,5,7,6,8,4,20]:[1,6,8,5,7,4,3,11]){
       let sx=0,sy=0,n=0;
       const sign=entries.length%2?1:-1;
       for(let y=45;y<H-35;y+=6)for(let x=0;x<W;x+=6){
@@ -171,7 +199,7 @@ function annotate(){
   }
   const lines=[];
   for(const [id,sign,...pos] of entries){
-    if(id===4&&pos.length===3)pos[0]=sign*(2.5+state.gap*2+(sign>0?state.leak*.5:0));
+    if(id===4&&pos.length===3)pos[0]=sign*(2.2+state.gap*2+(sign>0?state.leak*.5:0));
     if(id===9)pos[0]=state.leak*.35;
     const [x,y]=pos.length===2?pos:organ.project(...pos);
     if(x<12||x>W-12||y<28||y>H-25)continue;
@@ -213,7 +241,7 @@ function axes(){
 }
 function paint(refresh=false){
   if(!state)return;
-  if((tab===1||tab===3)&&graphVisible)chart();
+  if((tab===1||tab>=3)&&graphVisible)chart();
   if(!visible)return;
   phase.value=Math.round(phaseNow*1000);tint(phase);
   $("percent").textContent=state.on?Math.round(100*phaseNow)+"%":"—";
@@ -226,13 +254,21 @@ function camera(){
 function view(){
   if(views.selectedIndex===5)views.selectedIndex=cam.view===2?2:0;
   cam.view=views.selectedIndex;
+  $("layers").hidden=cam.view!==2;
+  if(cam.view===2){$("layer").selectedIndex=0;if(cam.layer)organ.layer(0);}
   $("space").classList.toggle("detail",cam.view!==0);
   cam.zoom=1;cam.pitch=[72,85,0,0,0][cam.view];cam.yaw=cam.view===3?180:0;
   focusPart();camera();
 }
 views.onchange=view;
+$("layer").onchange=()=>{
+  const i=$("layer").selectedIndex;
+  if(cam.view===2||cam.view===1)views.selectedIndex=0;
+  organ.layer(i);view();
+  if(i===1||i===2)panel(1);
+};
 node.addEventListener("turn",()=>{
-  views.selectedIndex=5;focusPart();
+  views.selectedIndex=5;$("layers").hidden=true;focusPart();
   $("space").classList.add("turning");
   paint();axes();
 });
@@ -285,9 +321,9 @@ $("animate").onclick=()=>{linked=false;run(!running);};
 phase.oninput=()=>{linked=false;run(false);phaseNow=+phase.value/1000;paint();};
 // Hann-windowed FFT of the actual synthesized buffer, relative to peak.
 function fft(){
-  const n=4096, re=new Float64Array(n),im=new Float64Array(n);
+  const n=4096, offset=Math.round(rate*state.time)-2048, re=new Float64Array(n),im=new Float64Array(n);
   for(let i=0,j=0;i<n;i++){
-    re[j]=samples[i]*(.5-.5*Math.cos(2*Math.PI*i/n));
+    re[j]=samples[i+offset]*(.5-.5*Math.cos(2*Math.PI*i/n));
     let bit=n>>1;while(bit&&j&bit){j^=bit;bit>>=1;}j|=bit;
   }
   for(let size=2;size<=n;size*=2){
@@ -312,24 +348,42 @@ function chart(){
   }
   const g=graph.getContext("2d");
   g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  const x=42,y=10,W=w-x-32,H=h-36, cols=w>710?10:5;
+  const x=tab>=4?62:46,y=10,W=w-x-32,H=h-36, cols=w>710?10:5;
   if(tab===3){
     state.traces ||= edgeTraces(state);
     const span=kymogram(g,x,y,W,H,phaseNow,state.traces);
     const legend="Midpoint · Upper margins · ±"+span+" mm from midline";
     if($("klabel").textContent!==legend)$("klabel").textContent=legend;
-    graph.setAttribute("aria-label","Three cycles at the midpoint. Left fold above, right below.");
+    graph.setAttribute("aria-label","Midpoint motion. Left fold above, right below.");
     return;
   }
   let data,top,bottom,unit,end;
-  if(tab===0){
-    end=50;unit="ms";data=samples.subarray(0,Math.round(rate*.05)+1);
+  const event=tab===0&&state.gesture;
+  graph.style.cursor=event||state.on&&tab!==0&&tab!==2?"crosshair":"default";
+  if(event){
+    // Keep the min/max envelope at screen resolution for short bursts.
+    end=2;unit="s";top=1;bottom=-1;
+    const count=Math.floor(W);
+    data=new Float32Array(count*2);
+    for(let i=0;i<samples.length;i++){
+      const bin=2*Math.floor(i*count/samples.length);
+      data[bin]=Math.min(data[bin],samples[i]);data[bin+1]=Math.max(data[bin+1],samples[i]);
+    }
+  }else if(tab===0){
+    end=50;unit="ms";data=samples.subarray(Math.round(rate*(state.time-.025)),Math.round(rate*(state.time+.025))+1);
     top=Math.ceil(Math.max(.04,...data.map(Math.abs))*10)/10;bottom=-top;
+  }else if(tab>=4){
+    data=tab===4?state.flows:state.pressures;
+    const step=tab===4?100:.1;
+    top=step*Math.ceil(Math.max(.01,...data)/step);
+    bottom=step*Math.floor(Math.min(0,...data)/step);
+    end=100;unit="%";
   }else if(tab===1){
     data=state.areas;top=4*Math.ceil(Math.max(1,...data)/4);bottom=0;end=100;unit="%";
   }else{
     data=spectrum||=fft();top=0;bottom=-80;end=5;unit="kHz";
   }
+  if(!state.on&&unit==="%"){unit="ms";end=10;}
   g.font="12px Arial";g.fillStyle="#91a5b7";g.textAlign="center";g.lineWidth=1;
   for(let j=0;j<=cols;j++){
     const a=x+W*j/cols;
@@ -342,13 +396,13 @@ function chart(){
     g.strokeStyle=j===2&&tab===0?"#3e5061":"#263341";
     g.beginPath();g.moveTo(x,a);g.lineTo(x+W,a);g.stroke();
     const value=+(top-(top-bottom)*j/4).toFixed(2);
-    g.fillText(j===0&&tab>0?value+(tab===1?" mm²":" dB"):value,x-6,a+4);
+    g.fillText(j===0&&tab>0?value+[""," mm²"," dB",""," mL/s"," kPa"][tab]:value,x-6,a+4);
   }
   if(tab===2&&!state.source){
     g.save();
     g.setLineDash([3,5]);g.strokeStyle="#ffb88a90";
     g.textAlign="center";g.fillStyle="#ffc296";
-    Voice.vowels[state.vowel].forEach((value,i)=>{
+    state.fm.forEach((value,i)=>{
       const a=x+W*value/5000;
       const offset=(W<600&&i===1)?17:0;
       g.fillText("F"+(i+1),a,y+9+offset);
@@ -362,22 +416,29 @@ function chart(){
   g.lineWidth=1.65;g.lineJoin="round";g.strokeStyle="#58e1cb";g.stroke();
   g.lineTo(x+W,Y(tab?bottom:0));g.lineTo(x,Y(tab?bottom:0));g.closePath();
   g.fillStyle="#42eac51c";g.fill();
-  if(tab===1){
-    const a=x+W*phaseNow;
+  if(event||tab===1||tab>=4){
+    const a=x+W*(event?state.time/2:phaseNow);
     g.strokeStyle="#fff";g.beginPath();g.moveTo(a,y);g.lineTo(a,y+H);g.stroke();
-    g.fillStyle="white";g.beginPath();g.arc(a,Y(data[Math.round(phaseNow*511)]),4,0,Math.PI*2);g.fill();
+    if(!event){
+      const value=data[Math.round(phaseNow*511)];
+      g.fillStyle="white";g.beginPath();g.arc(a,Y(value),4,0,Math.PI*2);g.fill();
+      g.textAlign=phaseNow>.65?"right":"left";
+      g.fillText(value.toFixed(tab===4?0:2)+[""," mm²","",""," mL/s"," kPa"][tab],a+(phaseNow>.65?-9:9),y+13);
+    }
   }
-  graph.setAttribute("aria-label",["Audio amplitude, normalized display, 50 milliseconds","Minimum glottal area in square millimetres over one cycle","Relative spectrum up to 5 kilohertz in decibels"][tab]);
+  graph.setAttribute("aria-label",[event?"Audio amplitude, two seconds":"Audio amplitude, 50 milliseconds","Minimum glottal area in square millimetres","Relative spectrum up to 5 kilohertz in decibels","","Airflow in mL/s","Estimated mean contact pressure in kPa"][tab]);
 }
 $("save").onclick=exportSignal;
 graph.onclick=e=>{
-  if((tab!==1&&tab!==3)||!state.on)return;
-  const k=Math.min(1,Math.max(0,(e.offsetX-42)/(graph.clientWidth-74)));
-  phase.value=1000*(tab===1?k:k*3%1);phase.oninput();
+  const left=tab>=4?62:46;
+  const k=Math.min(1,Math.max(0,(e.offsetX-left)/(graph.clientWidth-left-32)));
+  if(!tab&&state.gesture){$("at").value=2*k;$("at").oninput();return;}
+  if(tab===0||tab===2||!state.on)return;
+  phase.value=1000*(tab===3?k*3%1:k);phase.oninput();
 };
 function signal(i){
   $("klabel").hidden=i!==3;
-  graph.style.cursor=i===1||i===3?"crosshair":"default";
+  graph.style.cursor=i===1||i>=3?"crosshair":"default";
   $("save").title=i===0?"Save sound as WAV":"Save "+tabs[i].textContent.toLowerCase()+" as CSV";
   $("save").setAttribute("aria-label",$("save").title);
   tab=i;tabs.forEach((b,j)=>pressed(b,i===j));chart();
@@ -385,6 +446,7 @@ function signal(i){
 tabs.forEach((b,i)=>b.onclick=()=>signal(i));
 function reset(){
   run(false);audioOff();phaseNow=.45;labels=true;pressed($("labels"),true);
+  panel(0);$("layer").selectedIndex=0;if(cam.layer)organ.layer(0);
   $("more").open=false;$("source").selectedIndex=vowel=presets.selectedIndex=views.selectedIndex=0;
   if(!$("level").hidden)$("volume").click();
   $("speed").value=200;signal(0);preset();view();

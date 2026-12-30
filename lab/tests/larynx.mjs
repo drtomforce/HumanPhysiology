@@ -19,14 +19,15 @@ export async function checkLarynx(browser,base,dir,timed=true){
   const stats=await page.evaluate(()=>{
     let peak=0;
     for(const [i,p] of Voice.presets.entries())for(let v=0;v<5;v++){
-      const s=Voice.cycle(Voice.setup(p,i,v,0)), samples=Voice.synth(s,44100);
+      const s=Voice.solve(Voice.setup(p,i,v,0)), samples=Voice.synth(s,44100);
       for(const x of samples)peak=Math.max(peak,Math.abs(x));
       if(!samples.some(x=>x!==0))throw Error("unexpected silence");
+      if(![6,9,11,13].includes(i)&&!s.on)throw Error("missing oscillation "+i);
       if(i===0&&!(s.open>.5&&s.open<.7))throw Error("modal closure");
       if(i===1&&s.open!==1)throw Error("breathy leak");
       if(i===6&&s.on)throw Error("breathing is unvoiced");
     }
-    const zero=Voice.cycle(Voice.setup([130,0,85,100,0,0],7,0,0));
+    const zero=Voice.solve(Voice.setup([130,0,...Voice.presets[0].slice(2)],0,0,0));
     if(Voice.synth(zero,44100).some(x=>x!==0))throw Error("pressure zero");
     const a=state.areas;
     // Infer fundamental from the first autocorrelation maximum near the target.
@@ -36,12 +37,21 @@ export async function checkLarynx(browser,base,dir,timed=true){
       for(let i=0;i<20000;i++)total+=samples[i]*samples[i+n];
       if(total>best){best=total;lag=n;}
     }
-    for(const p of Voice.presets){
-      const s=Voice.setup(p,Voice.presets.indexOf(p),0,0);
-      for(let j=0;j<=32;j++)for(const side of [-1,1]){
-        const gap=t=>Voice.rest(s,t,side)+Math.sin(Math.PI*t)*Voice.opening(s,j/32,side,.5);
-        if(gap(0)!==0||Math.abs(gap(1)-Voice.rest(s,1,side))>.00001)throw Error("detached endpoint");
-        for(let t=0;t<=20;t++)if(gap(t/20)<0)throw Error("fold crossing");
+    const test=(index,value,example=0)=>{
+      const p=Voice.presets[example].slice();
+      p[index]=value;
+      return Voice.solve(Voice.setup(p,example,0,0));
+    };
+    if(test(4,70).hz<=state.hz||test(10,165).hz>=state.hz)throw Error("tension and mass");
+    if(test(7,100).open!==1||Math.max(...state.pressures)<=0)throw Error("abduction or contact");
+    for(const [id,p] of Voice.presets.entries()){
+      const s=Voice.solve(Voice.setup(p,id,0,0));
+      for(let j=0;j<=32;j++)for(const h of [0,.5,1]){
+        const l=Voice.opening(s,j/32,1,h),r=Voice.opening(s,j/32,-1,h);
+        for(let i=0;i<=24;i++){
+          const t=i/24,left=Voice.edge(s,t,1,l,r),right=Voice.edge(s,t,-1,r,l);
+          if(!(left+right>=-1e-6)||i===0&&(left||right))throw Error("edge contact");
+        }
       }
     }
     return {peak,hz:44100/lag,closed:Math.min(...a),open:Math.max(...a),seen:new Set(Array.from({length:4000},(_,i)=>organ.pick(210+i%80*5,Math.floor(i/80)*10))).size};
@@ -81,8 +91,25 @@ export async function checkLarynx(browser,base,dir,timed=true){
   await capture("asymmetry");
   const rows=(await download("kymogram.csv")).toString().trim().split("\n");
   assert.equal(rows.length,770);
-  for(let i=1;i<=256;i++)for(let j=1;j<=2;j++)
-    assert(Math.abs(+rows[i].split(",")[j]-rows[i+256].split(",")[j])<1e-5);
+  assert(rows.slice(1).every(row=>row.split(",").every(x=>Number.isFinite(+x))));
+  assert(rows.slice(1,257).some((row,i)=>row.split(",")[1]!==rows[257+i].split(",")[1]));
+  for(const [i,name] of [[5,"flow"],[6,"contact"]]){
+    await page.click(".tabs button:nth-child("+i+")");
+    assert.equal((await download(name+".csv")).toString().trim().split("\n").length,513);
+  }
+  await select("view",0);await select("layer",1);
+  assert(await page.evaluate(()=>organ.faceCount<5000));
+  await page.fill("#p4","75");await capture("muscles");
+  await select("layer",2);await select("view",4);await capture("nerves");
+  await page.click("#panes button:nth-child(3)");await page.fill("#p11","175");
+  await page.click("#panes button:nth-child(4)");await page.fill("#p18","12");
+  assert(await page.evaluate(()=>state.fm[1]>Voice.vowels[vowel][1]));
+  await select("layer",0);
+  await select("preset",10);
+  const high=await page.evaluate(()=>state.hz);
+  await page.fill("#at","0.2");
+  assert(await page.evaluate(()=>state.hz)<high);
+  await select("preset",0);
   await select("view",3);await capture("anterior");
   await select("view",4);await capture("posterior");
   await select("preset",6);assert(await page.isDisabled("#phase"));

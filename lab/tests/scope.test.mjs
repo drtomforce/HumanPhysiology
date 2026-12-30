@@ -16,8 +16,8 @@ test("shared files and edits to another model expand the required benchmarks", (
   }
 });
 test("shared controls and an equation change run the benchmarks of the models that use them",()=>{
-  const models=["larynx","skin","brain","throat","muscles"];
-  assert.deepEqual(timingScope(models,["larynx"],["lab/whole.js"]),["larynx","brain","throat","muscles"]);
-  assert.deepEqual(timingScope(models,["larynx"],["lab/experiment.js"]),["larynx","throat","muscles"]);
-  assert.deepEqual(timingScope(models,["brain"],["lab/muscles/simulation.js"]),["brain","muscles"]);
+  const models=["larynx","skin","brain","throat"];
+  assert.deepEqual(timingScope(models,["larynx"],["lab/whole.js"]),["larynx","brain","throat"]);
+  assert.deepEqual(timingScope(models,["larynx"],["lab/experiment.js"]),["larynx","throat"]);
+  assert.deepEqual(timingScope(models,["brain"],["lab/throat/model.js"]),["brain","throat"]);
 });

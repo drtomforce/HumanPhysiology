@@ -1,4 +1,4 @@
-// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut]. The 2D and 3D figures of these pages
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles]. The 2D and 3D figures of these pages
 // share their code and their state: switching between them must never reset the simulation, leave the
 // hidden figure in the Tab order or in the export menu, or change what the page shows at first.
 import assert from "node:assert/strict";
@@ -20,7 +20,11 @@ const PAGES={
     figures:{eye:{flat:"eyeFig",own:["whole"],change:["cataract"]},pathway:{flat:"pathFig",flatOnly:["side"],change:["pituitary","stroke"]}}},
   gut:{sections:["anatomy","motility","digest","axis"],panels:[[3,2,3,3],[5,6,8,7]],state:"[__gut.P,__gut.SW.t>0]",
     figures:{tract:{flat:"tractFig",cuts:["","stomach","ducts"],reach:["pancDuct","ducts"],change:["gastroparesis","coeliac","cholera"]},
-      wall:{flat:"zoomFig",own:["gland","villus"],views:["zoomTools","gland","villus"],moving:true,change:["opioid"]}}}
+      wall:{flat:"zoomFig",own:["gland","villus"],views:["zoomTools","gland","villus"],moving:true,change:["opioid"]}}},
+  /* its scale and shape are checked in muscle-figures-check.mjs. The diagram shows four steps side by side with the filaments, the model names each layer */
+  muscles:{sections:["anatomy","contraction","recruitment","energy","joints"],panels:[[3,4,3,2,3],[3,6,6,5,3]],state:"[__muscles.P,__muscles.V]",
+    only2d:/^(\d · .*|T-tubule \+ SR|Z|M|I|H|Actin|Myosin|Titin|DHPR → RyR1|Action potential →|[\d.]+ µm)$/, only3d:/^(Myofibril|SR|T-tubule|Perimysium|I band|Z-line|M-line|Titin|RyR1|Troponin|Tropomyosin|Myosin heads)$/,
+    figures:{muscle:{flat:"musFig",change:["bedrest","mh"]},sarcomere:{flat:"ecFig",moving:true,change:["mh"]}}}
 };
 /* what only one projection says: hints and captions in 2D, and the muscle that lies under the eye cut open and seen from above */
 const ONLY2D=/^(→.*|Seen from (above|the left)|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
@@ -28,7 +32,7 @@ const ONLY3D=/^(Sphincter of Oddi|Inferior rectus)$/;
 const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
 const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
 
-/* one block of code, five copies */
+/* one block of code, a copy on each page */
 const blocks=await Promise.all(Object.keys(PAGES).map(async name=>{
   const html=await file(name), a=html.indexOf("/* ===== 3D FIGURE JS · BEGIN"), end="/* ===== 3D FIGURE JS · END ===== */", b=html.indexOf(end);
   assert.ok(a>0 && b>a,name+" has the shared 3D figure code");
@@ -238,8 +242,8 @@ async function names(name){
     const [flat,model]=r, which=id+" "+cuts;
     model.forEach(t=>allNames.add(t));
     assert.ok(flat.length>4 && model.length>4,which+": labels are drawn");
-    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],which+": names only on the 2D figure");
-    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],which+": names only on the 3D figure");
+    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t) && !PAGES[name].only2d?.test(t)),[],which+": names only on the 2D figure");
+    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t) && !PAGES[name].only3d?.test(t)),[],which+": names only on the 3D figure");
     }
     for(const cut of f.flatOnly||[]){
       const [texts,marks]=await page.evaluate(async([id,flat,cut])=>{

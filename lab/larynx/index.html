@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larynx &amp; vocal folds · Physiology Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+<a href="../index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Physiology Lab</a>
+<span class="slash">/</span><h1>Larynx &amp; vocal folds</h1>
+<button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
+</div></header>
+<main class="wrap">
+<section id="viewer" aria-label="Interactive anatomy">
+<div id="space">
+<canvas id="model" height="560" tabindex="0" role="img" aria-label="3D larynx. Drag or use arrow keys to turn, plus and minus to zoom. Select a label for details." data-export-name="Larynx and vocal folds in 3D"></canvas>
+<svg id="leaders" aria-hidden="true"></svg><div id="parts"></div>
+<div class="top row">
+<label class="menu" data-icon="cube"><select id="view" aria-label="Camera view">
+<option>Superior view</option><option>Glottis close-up</option><option>Coronal section</option><option>Anterior view</option><option>Posterior view</option><option disabled>Custom view</option>
+</select></label>
+<button id="labels" aria-pressed="true">Labels <i></i></button>
+<button data-icon="expand" id="expand" aria-label="Expand viewer" title="Expand viewer"></button>
+</div>
+<div class="bottom row">
+<canvas id="axis" width="136" height="136" aria-label="Anatomical orientation"></canvas>
+<span class="hint row" data-icon="mouse">Drag to rotate <b>·</b> Scroll to zoom</span>
+<div class="row tools"><button id="out" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button><button id="in" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button><button id="home" data-icon="home" aria-label="Restore view" title="Restore view"></button></div>
+</div>
+<aside id="info" hidden><button data-icon="close" aria-label="Close description"></button><strong></strong><p></p></aside>
+</div>
+<div id="motion" class="row">
+<button id="animate" aria-label="Play animation" title="Play animation"></button>
+<label class="menu"><select id="speed" aria-label="Motion speed"><option value="400">1/400×</option><option value="200" selected>1/200×</option><option value="100">1/100×</option></select></label>
+<label for="phase">Cycle</label><input id="phase" type="range" min="0" max="1000" value="450" aria-label="Cycle phase"><output id="percent" for="phase">45%</output>
+</div>
+</section>
+<section class="panel" aria-label="Voice controls">
+<h2 data-icon="sliders">Voice controls</h2>
+<label class="field" for="preset">Phonation</label>
+<label class="menu preset"><select id="preset" aria-label="Phonation"><option>Modal voice</option><option>Breathy voice</option><option>Pressed voice</option><option>Falsetto</option><option>Left fold hypomobility</option><option>Vocal nodules</option><option>Quiet breathing</option><option disabled>Custom</option></select></label>
+<div class="field">Vowel</div>
+<div id="vowels" class="row" role="group" aria-label="Vowel">
+<button title="Ah as in hod" aria-label="Ah as in hod" aria-pressed="true">/ɑ/</button>
+<button title="Eh as in head" aria-label="Eh as in head">/ɛ/</button>
+<button title="Ee as in heed" aria-label="Ee as in heed">/i/</button>
+<button title="Aw as in hawed" aria-label="Aw as in hawed">/ɔ/</button>
+<button title="Oo as in who'd" aria-label="Oo as in who'd">/u/</button>
+</div>
+<div id="parameters"></div>
+<details id="more"><summary>Advanced settings</summary><div id="extra"></div>
+<label class="field" for="source">Sound output</label><label class="menu"><select id="source"><option>Vowel through vocal tract</option><option>Glottal source only</option></select></label>
+</details>
+<div id="status" role="status"></div>
+<div class="row listen"><button id="sound" data-icon="volume">Play sound</button>
+<button id="volume" data-icon="volume" aria-label="Volume" aria-expanded="false"></button>
+<label id="level" hidden>Volume <input type="range" value="45" aria-label="Volume"></label>
+</div>
+</section>
+<section id="analysis">
+<div class="row bar"><h2 data-icon="wave">Signal analysis</h2>
+<div class="row tabs" role="group" aria-label="Signal type"><button aria-pressed="true">Waveform</button><button>Glottal area</button><button>Spectrum</button><button>Kymogram</button></div>
+<div class="row metrics"><span>F₀ <strong id="freq"></strong></span><span>Period <strong id="period"></strong></span><span>Open quotient <strong id="oq"></strong></span></div><button id="save" data-icon="save" aria-label="Save sound as WAV" title="Save sound as WAV"></button></div>
+<p id="klabel" hidden></p><canvas id="graph" role="img" aria-label="Simulated signal"></canvas>
+</section>
+</main>
+<footer class="wrap row"><span>Educational simulation · Not validated for clinical use</span><a href="../throat/index.html">Throat &amp; swallowing →</a></footer>
+<dialog><button data-icon="close" aria-label="Close guide"></button>
+<h2>Model guide</h2>
+<p>Look down from above with the epiglottis toward the top. The patient’s left is on your right. Select a label or tissue to identify a structure. Drag to turn, use + and − to zoom, or choose a view. The coronal section removes the posterior half.</p>
+<h3>Inspect a vibration</h3>
+<p>Play the cycle in slow motion or drag the cycle slider to freeze it. Compare the upper and lower margins in section. Change adduction to bring the folds together or apart. The folds stop vibrating below the model’s pressure threshold.</p>
+<h3>Hear the source and filter</h3>
+<p>Play sound sustains the voice at real speed and starts slow motion unless reduced motion is enabled. You can pause the view while listening. Vowels change the vocal tract resonances. Switch to the source alone under Advanced settings to hear the unfiltered buzz. Adjust volume before listening.</p>
+<h3>Read the signals</h3>
+<p>F₀ is the target repetition rate. Period is the time for one cycle. The open quotient is the fraction with a patent modelled glottis, including any persistent gap. The area graph shows one cycle at the narrowest level, with the current phase marked. The waveform shows a sample of the generated sound. The spectrum shows its relative levels. F1, F2 and F3 mark the selected vocal tract resonances, which can fall between harmonic peaks.</p>
+<p>The kymogram repeats the motion of the upper edges at the midpoint. Time runs to the right. L is the patient’s left. Select a point in the area graph or kymogram to freeze that phase. Jitter affects sound only.</p>
+<p>The download button saves two seconds of generated audio before the volume control (WAV), or the plotted values for the other views (CSV).</p>
+<h3>Scope and limitations</h3>
+<p>This is an illustrative adult larynx. Geometry, tissue displacement, pressure thresholds and impairment examples are approximate. Motion is prescribed, with a delayed upper margin. A source–filter synthesizer uses this opening pattern and vowel resonances from the site's throat model. No patient imaging, recordings or calibrated acoustic levels are used.</p>
+<p>For education and expert review only. Clinical use requires independent anatomical, acoustic and clinical validation. <a href="README.md">Methods and references</a></p>
+</dialog>
+<script src="../shared/r3d.js"></script>
+<script src="simulation.js"></script><script src="model.js"></script><script src="signals.js"></script><script src="page.js"></script>
+</body></html>

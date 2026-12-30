@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+export async function checkLarynx(browser,base,dir,timed=true){
+  const files=await Promise.all(["model","simulation","page","signals"].map(name=>readFile(new URL("../larynx/"+name+".js",import.meta.url))));
+  assert(files.reduce((n,f)=>n+f.length,0)<60000);
+  const page=await browser.newPage({viewport:{width:1250,height:940}});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.setDefaultTimeout(7500);
+  await page.goto(base+"/larynx/index.html");
+  await page.waitForSelector("#parts button");
+  const capture=name=>page.screenshot({path:join(dir,"larynx-"+name+".png"),fullPage:true});
+  const select=(id,index)=>page.selectOption("#"+id,{index});
+  const faces=await page.evaluate(()=>organ.faceCount);
+  assert(faces>1000&&faces<5000);
+  await capture("superior");
+  const stats=await page.evaluate(()=>{
+    let peak=0;
+    for(const [i,p] of Voice.presets.entries())for(let v=0;v<5;v++){
+      const s=Voice.cycle(Voice.setup(p,i,v,0)), samples=Voice.synth(s,44100);
+      for(const x of samples)peak=Math.max(peak,Math.abs(x));
+      if(!samples.some(x=>x!==0))throw Error("unexpected silence");
+      if(i===0&&!(s.open>.5&&s.open<.7))throw Error("modal closure");
+      if(i===1&&s.open!==1)throw Error("breathy leak");
+      if(i===6&&s.on)throw Error("breathing is unvoiced");
+    }
+    const zero=Voice.cycle(Voice.setup([130,0,85,100,0,0],7,0,0));
+    if(Voice.synth(zero,44100).some(x=>x!==0))throw Error("pressure zero");
+    const a=state.areas;
+    // Infer fundamental from the first autocorrelation maximum near the target.
+    let lag=0,best=-Infinity;
+    for(let n=300;n<380;n++){
+      let total=0;
+      for(let i=0;i<20000;i++)total+=samples[i]*samples[i+n];
+      if(total>best){best=total;lag=n;}
+    }
+    for(const p of Voice.presets){
+      const s=Voice.setup(p,Voice.presets.indexOf(p),0,0);
+      for(let j=0;j<=32;j++)for(const side of [-1,1]){
+        const gap=t=>Voice.rest(s,t,side)+Math.sin(Math.PI*t)*Voice.opening(s,j/32,side,.5);
+        if(gap(0)!==0||Math.abs(gap(1)-Voice.rest(s,1,side))>.00001)throw Error("detached endpoint");
+        for(let t=0;t<=20;t++)if(gap(t/20)<0)throw Error("fold crossing");
+      }
+    }
+    return {peak,hz:44100/lag,closed:Math.min(...a),open:Math.max(...a),seen:new Set(Array.from({length:4000},(_,i)=>organ.pick(210+i%80*5,Math.floor(i/80)*10))).size};
+  });
+  assert(stats.peak<1&&stats.peak>.1&&stats.seen>=5);
+  assert(stats.closed===0&&stats.open>0&&Math.abs(stats.hz-130)<1);
+  console.log("larynx",faces,"faces, audio",stats);
+  async function download(suffix){
+    const waiting=page.waitForEvent("download");
+    await page.click("#save");
+    const file=await waiting;
+    assert(file.suggestedFilename().endsWith(suffix));
+    const data=await readFile(await file.path());
+    await file.delete();
+    return data;
+  }
+  const wav=await download(".wav");
+  assert.equal(wav.toString("ascii",0,4),"RIFF");
+  assert.equal(wav.readUInt32LE(24),44100);
+  assert.equal(wav.length,44+2*88200);
+  await page.click("#sound");
+  await page.waitForFunction(()=>playing&&ac.state==="running"&&source.node.loop);
+  await page.click("#vowels button:nth-child(3)");
+  assert(await page.evaluate(()=>vowel===2&&playing));
+  await page.click("#sound");
+  assert(await page.evaluate(()=>!source&&!playing));
+  await page.click("#animate");await page.waitForFunction(()=>phaseNow!==.45);
+  await page.fill("#phase","950");
+  assert(await page.evaluate(()=>!running&&phaseNow===.95));
+  await page.click("#parts button[value='4']");
+  assert(await page.isVisible("#info"));await page.keyboard.press("Escape");
+  await page.click(".tabs button:nth-child(2)");
+  assert.equal((await download("area.csv")).toString().trim().split("\n").length,513);
+  await select("view",1);await select("preset",5);await capture("nodules");
+  await select("view",2);await select("preset",4);await capture("section");
+  await page.click(".tabs button:nth-child(4)");
+  await capture("asymmetry");
+  const rows=(await download("kymogram.csv")).toString().trim().split("\n");
+  assert.equal(rows.length,770);
+  for(let i=1;i<=256;i++)for(let j=1;j<=2;j++)
+    assert(Math.abs(+rows[i].split(",")[j]-rows[i+256].split(",")[j])<1e-5);
+  await select("view",3);await capture("anterior");
+  await select("view",4);await capture("posterior");
+  await select("preset",6);assert(await page.isDisabled("#phase"));
+  await page.click("#reset");await page.click("#labels");
+  await page.click(".tabs button:nth-child(3)");
+  await page.waitForFunction(()=>spectrum&&Math.max(...spectrum)===0);
+  const bins=(await download("spectrum.csv")).toString().trim().split("\n");
+  assert.equal(bins.length,Math.floor(5000*4096/44100)+2);
+  await page.locator("#model").press("ArrowRight");
+  assert.equal(await page.evaluate(()=>cam.yaw),10);
+  await page.click("#home");await page.click("#expand");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  if(timed){
+    const session=await page.context().newCDPSession(page);
+    for(const rate of [1,4]){
+      await session.send("Emulation.setCPUThrottlingRate",{rate});
+      const ms=await page.evaluate(()=>{
+        // Playback capped at 30 draws/s. Turn the camera every fifth
+        // redraw to exercise both static and changing tissue caches.
+        function measure(n){
+          const start=performance.now();
+          for(let i=0;i<n;i+=2){
+            if(i%10===0){organ.interactive();organ.cam.yaw+=2;organ.refresh();}
+            organ.draw(i/n);
+          }
+          return (performance.now()-start)/n;
+        }
+        measure(40);return measure(160);
+      });
+      console.log("larynx",rate+"x",ms.toFixed(2),"ms/frame at 30 draws/s");
+      assert(ms<=(rate===1?4:12));
+    }
+    await session.send("Emulation.setCPUThrottlingRate",{rate:1});
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.reload();await page.waitForSelector("#parts button");
+  assert(await page.evaluate(n=>!running&&organ.low&&organ.faceCount<n&&document.documentElement.scrollWidth<=innerWidth,faces));
+  await capture("phone");
+  await page.click("#animate");
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await page.waitForFunction(()=>!visible);
+  const frozen=await page.evaluate(()=>phaseNow);
+  await page.waitForTimeout(180);
+  assert.equal(await page.evaluate(()=>phaseNow),frozen);
+  assert.deepEqual(errors,[]);
+  await page.close();
+}

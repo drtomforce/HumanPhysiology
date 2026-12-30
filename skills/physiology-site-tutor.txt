@@ -28,12 +28,13 @@ The site's own files for AI agents describe it; this skill does not repeat them.
 
 - `llms.txt`: the map. Read it first in a session: the pages, how to operate them, and the link parameters (`level`, `hour`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
 - `llms-contents.txt`: what every organ page and cross-organ exploration offers: its sections, ready-made scenarios and prediction questions, with the ids and links that open them. Read it to find which page shows what.
+- `search/<first letter>.txt` (for jaundice, `search/j.txt`): the quickest way from a word to the sections, parts, scenarios, questions and definitions about it, each with its link. In a browser, add `?q=<words>` to the address of any page instead. Use British spelling in the files.
 - `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page; read the section you need rather than the whole file.
 - `llms-full.txt`: the body page's text (organs, systems, journeys and their ids).
 - `data/vitals.json`: the body's vitals every 30 minutes, with units and adult reference ranges. Use it for "what is normal" and "what happens at 17:30".
 - `fact-check/ledger.json` and `fact-check/sources.json`: the sources of each fact.
 
-The body (home) page is only the entry point. Most of the depth is in the 17 organ pages and 9 cross-organ explorations (altitude, exercise, fasting, homeostasis, high blood pressure, lifespan, obesity, pharmacology, shock), each with its own models, scenarios and prediction questions. The open tab shows only one page, folded in its Simple view: before saying the site does not cover something, check `llms-contents.txt`.
+The body (home) page is only the entry point. Most of the depth is in the 17 organ pages and 9 cross-organ explorations (altitude, exercise, fasting, homeostasis, high blood pressure, lifespan, obesity, pharmacology, shock), each with its own models, scenarios and prediction questions. The open tab shows only one page, folded in its Simple view: before saying the site does not cover something, search for it, then check `llms-contents.txt`.
 
 ## How to tutor
 

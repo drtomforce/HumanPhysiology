@@ -4,6 +4,8 @@
    - What it searches is in static/search-index.js, written by node tools/build-agent-files.mjs from the pages' own
      content, and loaded the first time search is opened. A script rather than JSON, so it works from a folder.
    - With nothing typed, it lists every page.
+   - ?q=<words> on any page opens it with the results; from a script, await HPSearch.find("words", 10) gives them as
+     [{ title, type, page, text, url }]. For AI agents that only fetch files, search/<letter>.txt has the same entries by word.
    - It also answers two links of its own on an organ page: ?part=<id> opens a part's text, and ?hands=<file> opens one of
      the Hands-on experiments. */
 (() => {
@@ -194,9 +196,10 @@
       else if (e.key === "ArrowUp" && i >= 0){ e.preventDefault(); i ? links[i - 1].focus() : input.focus(); }
     });
   }
-  function open(){
+  function open(q = ""){
+    if ($("dialog[open]") && !(dlg && dlg.open)) return;
     if (!dlg) build();
-    input.value = ""; shown = 30; dlg.showModal(); input.focus(); paint(); body.scrollTop = 0;
+    input.value = q; shown = 30; if (!dlg.open) dlg.showModal(); input.focus(); paint(); body.scrollTop = 0;
   }
   const mark = (title, q) => {
     const ws = words(q).filter(w => w.length > 1 && !STOP.has(w));
@@ -220,6 +223,14 @@
       <ul>${r.slice(0, shown).map(it => `<li><a href="${esc(href(it.page, it.link))}"><b>${mark(it.title, q)}</b><span class="hs-where">${TYPE[it.type][0]}${it.type === "page" ? "" : ` · ${esc(it.page[1])}`}</span>${it.text ? `<span class="hs-sub">${esc(it.text)}</span>` : ""}</a></li>`).join("")}</ul>
       ${n > shown ? `<button type="button" class="hs-more">Show all ${n}</button>` : ""}`;
   }
+
+  /* ---------- for AI agents: ?q=<words>, and a function ---------- */
+  window.HPSearch = {
+    open: q => open(String(q || "")),
+    find: (q, n = 10) => load().then(() => search(String(q)).slice(0, n).map(it => ({ title: it.title, type: TYPE[it.type][0], page: it.page[1], text: it.text, url: new URL(href(it.page, it.link), location.href).href })))
+  };
+  const asked = new URLSearchParams(location.search).get("q");
+  if (asked) open(asked.slice(0, 200));
 
   /* ---------- ?part=<id> and ?hands=<file>, once the page is drawn ---------- */
   function arrive(){

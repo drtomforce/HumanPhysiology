@@ -47,7 +47,8 @@ async function open(path, view = "full"){
   await ctx.addInitScript(v => { try { if (!localStorage.getItem("hp.guide")) localStorage.setItem("hp.guide", JSON.stringify({ seen: true, view: v })); } catch(e){} }, view);
   const page = await ctx.newPage(), errors = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto(base + path);
+  /* the body's opening text at High school has one glossary word a paragraph: College has enough to try the arrow keys on */
+  await page.goto(base + path + (path === "index.html" ? "?level=college&hour=17.5" : ""));
   await page.waitForTimeout(1800);   /* the engine's accessibility pass runs 0.4 s after the figures are built */
   return { ctx, page, errors };
 }

@@ -22,6 +22,7 @@
                             (skills/index.html, the page that offers them, is written by hand)
      static/search-index.js what the Search window (static/search.js) looks through: pages, sections, parts, scenarios,
                             questions, journeys, tours, Hands-on experiments and glossary words
+     search/<letter>.txt    the same entries by word, for AI agents that can fetch files but not run the page
      and, in index.html, the version number of static/body-text.js (the body's text beyond its first view)
      and, in each page's <head> between the AGENT LD markers, links to its text and data files and a JSON-LD
                             LearningResource.
@@ -303,11 +304,16 @@ function llms(ps){
     `If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](${SITE}skills/${SKILL}.txt): they work in any assistant, and no install is needed.`, "",
     "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
     `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
+    "## Search", "",
+    `- **By fetching a file:** ${SITE}search/<first letter>.txt lists every word that begins with that letter, with the sections, parts, scenarios, questions, journeys and definitions for it, and their links. For jaundice, read ${SITE}search/j.txt. The files: ${LETTERS.map(l => `[${l}](${SITE}${letterFile(l)})`).join(" ")}`,
+    `- **In a browser:** \`q=<words>\` on any page opens it with the search results as links, for example ${SITE}index.html?q=heart+attack. It accepts American spelling, everyday words and small typos. With nothing typed, the *Search* button (or the / key) lists every page.`,
+    "- **From a script on any page:** `await HPSearch.find(\"heart attack\", 10)` returns `[{ title, type, page, text, url }]`, best first.", "",
     "## How the links work", "",
     "- `level=ms|hs|college|phd`: the reading level, on every page (default hs).",
     "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
     "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
     "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
+    "- `part=<id>` opens the text of one part of an organ, and `hands=<file>` a 3D experiment (skin and brain pages); search gives these links.",
     "- `view=full` shows everything at once rather than the Simple view.",
     "- `units=si|us`: the units on screen, remembered on that browser (US: glucose in mg/dL, temperature in °F, blood gases in mmHg, weight in lb; with no choice, a browser set to en-US starts in US units). The text and data files are always SI.", "",
     "## Operating the pages in a browser", "",
@@ -347,6 +353,7 @@ function dataIndex(ps){
     },
     pages: ps.map(p => ({ id: p.id, kind: p.kind, name: pageName(p), blurb: squash(pageBlurb(p)),
       page: SITE + (p.kind === "body" ? "" : p.path), text: SITE + textPath(p), data: SITE + dataPath(p) })),
+    search: SITE + "search/<first letter of a word>.txt",
     vitals: SITE + "data/vitals.json",
     guide: SITE + "data/guide.json",
     ledger: SITE + "fact-check/ledger.json",
@@ -371,7 +378,8 @@ function jsonLD(p){
     learningResourceType: p.kind === "explore" ? "Interactive simulation (cross-organ exploration)" : "Interactive simulation",
     educationalLevel: LEVELS.map(([, l]) => l), about: "Human physiology", isAccessibleForFree: true,
     license: "https://opensource.org/licenses/MIT",
-    isPartOf: { "@type": "WebSite", name: "HumanPhysiology", url: SITE },
+    isPartOf: { "@type": "WebSite", name: "HumanPhysiology", url: SITE,
+      ...(p.kind === "body" ? { potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE}index.html?q={search_term_string}` }, "query-input": "required name=search_term_string" } } : {}) },
     encoding: [
       { "@type": "MediaObject", contentUrl: SITE + textPath(p), encodingFormat: "text/markdown", description: "The page's whole text at four reading levels" },
       { "@type": "MediaObject", contentUrl: SITE + dataPath(p), encodingFormat: "application/json", description: "The page's content as JSON; each value's fact-check ledger key is <block id>:<json path>" },
@@ -476,7 +484,38 @@ function searchIndex(ps){
   /* the Hands-on experiments, from their own menus */
   for (const [page, file, link] of [["skin", "experiments/skin/care.html", f => `skin/${f}.html`], ["brain", "experiments/brain/cognition.html", f => `brain/cognition.html%23${f}`]])
     for (const m of read(file).match(/<nav[\s\S]*?<\/nav>/)[0].matchAll(/<option value="([a-z]+)"[^>]*>([^<]+)<\/option>/g)) add("hands", at(page), m[2], "A 3D experiment.", `?hands=${link(m[1])}`);
+  SEARCH.pages = pages; SEARCH.items = items;
   return `/* Written by node tools/build-agent-files.mjs from the pages' own content, for static/search.js: don't edit by hand. */\nwindow.HPSearchIndex = {\n"pages": [\n${pages.map(x => JSON.stringify(x)).join(",\n")}\n],\n"items": [\n${items.map(x => JSON.stringify(x)).join(",\n")}\n]};\n`;
+}
+
+/* ---------- search/<letter>.txt ---------- */
+const SEARCH = {};   /* filled by searchIndex() */
+const LETTERS = [..."abcdefghijklmnopqrstuvwxyz"], letterFile = l => `search/${l}.txt`;
+function searchFiles(){
+  const { pages, items } = SEARCH, STOP = new Set("a an and are as at be by can do does for from how i if in is it its my of on or our s t that the their then to what when where which who why with you your into not than".split(" "));
+  const NAME = { page: "page", section: "section", ask: "question", scenario: "scenario", hands: "3D experiment", journey: "journey", system: "body system", tour: "tour", predict: "prediction question", part: "part", term: "meaning" }, RANK = Object.keys(NAME);
+  const words = s => [...new Set(s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f’']/g, "").match(/[a-z][a-z0-9]+/g) || [])].filter(w => !STOP.has(w));
+  const all = [...pages.map((p, i) => ["page", i, p[1], p[2], ""]), ...items], by = new Map();
+  const put = (w, it, r) => { if (!by.has(w)) by.set(w, new Map()); if (!by.get(w).has(it)) by.get(w).set(it, r + RANK.indexOf(it[0]) / 100); };
+  for (const it of all) for (const w of words(it[2])) put(w, it, words(it[2]).length === 1 ? 0 : 1);
+  /* then what only explains the word in its text */
+  for (const it of all) if (["page", "section", "scenario"].includes(it[0])) for (const w of words(`${it[3]} ${it[5] || ""}`)) if (w.length > 4 && by.has(w)) put(w, it, 2);
+  const see = new Map(Object.entries(new Function(`return ${read("static/search.js").match(/const ALIAS = (\{[\s\S]*?\});/)[1]}`)()));
+  const out = new Map();
+  for (const l of LETTERS){
+    const lines = [`# HumanPhysiology search: words beginning with ${l.toUpperCase()}`, "",
+      `> Find a word below, then open an entry by putting ${SITE} before its link. Add level=ms, hs, college or phd to choose the reading level. British spelling (anaemia, oestrogen); at most 5 entries a word. How this works: ${SITE}llms.txt`, ""];
+    for (const w of [...new Set([...by.keys(), ...see.keys()])].filter(w => w[0] === l).sort()){
+      const to = (see.get(w) || []).filter(x => x !== w), hits = [...(by.get(w) || [])].sort((a, b) => a[1] - b[1]).slice(0, 5).map(x => x[0]);
+      if (!hits.length && !to.length) continue;
+      lines.push(`## ${w}`, "");
+      if (to.length) lines.push(`See also: ${to.map(x => `${x} (${SITE}${letterFile(x[0])})`).join(", ")}`, "");
+      for (const [type, i, title, text, link] of hits) lines.push(`- ${title} [${NAME[type]}${type === "page" ? "" : `, ${pages[i][1]}`}]: ${pages[i][0]}${link}${type === "term" && title.toLowerCase() === w ? ` . ${text}` : ""}`);
+      if (hits.length) lines.push("");
+    }
+    out.set(letterFile(l), tidy(lines));
+  }
+  return out;
 }
 
 /* ---------- build, then write or check ---------- */
@@ -494,6 +533,7 @@ files.set("llms.txt", llms(ps));
 files.set("llms-contents.txt", llmsContents(ps));
 files.set("sitemap.xml", sitemap(ps));
 files.set("static/search-index.js", searchIndex(ps));
+for (const [f, t] of searchFiles()) files.set(f, t);
 files.set(`skills/${SKILL}.txt`, skillText);
 files.set(`skills/${SKILL}.zip`, zip([[`${SKILL}/`, Buffer.alloc(0)], [`${SKILL}/SKILL.md`, Buffer.from(skillText)]]));
 
@@ -509,7 +549,7 @@ for (let [path, text] of files){
   else { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, text); console.log(`wrote  ${path}`); }
 }
 /* a page removed since the last build leaves its files behind */
-for (const dir of ["data", "text"]){
+for (const dir of ["data", "text", "search"]){
   if (!existsSync(join(root, dir))) continue;
   for (const f of readdirSync(join(root, dir))){
     if (files.has(`${dir}/${f}`) || `${dir}/${f}` === "data/vitals.json") continue;   /* built by tools/build-vitals.mjs */

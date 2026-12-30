@@ -455,7 +455,7 @@ return api;
 .gx-b:hover{ border-color:var(--ink); }
 .gx-b.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
 .gx-b.primary span{ opacity:.7; font-weight:400; }
-.gx-coach .gx-b.primary, .gx-wcard .gx-b.primary, .gx-hero .gx-b.primary, .gx-panel .gx-b.primary{ background:var(--gx); border-color:var(--gx); color:var(--gx-ink); }
+.gx-coach .gx-b.primary, .gx-wcard .gx-b.primary, .gx-panel .gx-b.primary{ background:var(--gx); border-color:var(--gx); color:var(--gx-ink); }
 .gx-btn:not(.gx-more){ border-color:var(--gx); color:var(--gx); }
 .gx-b.ghost{ border-color:transparent; background:none; color:var(--muted); padding:7px 8px; }
 .gx-b.ghost:hover{ color:var(--ink); }
@@ -585,7 +585,7 @@ html.phone:not(.calm) .levels .gx-btn:not(.gx-tosimple) > span{ display:none; }
 html:not(.calm) .gx-more{ display:none; }
 
 /* ---------- the calm body view ("Simple"): hidden, never removed ---------- */
-.gx-more, .gx-chip, .gx-hero, .gx-rm{ display:none; }
+.gx-more, .gx-chip, .gx-rm{ display:none; }
 html.calm .gx-more{ display:inline-flex; }
 html.calm .gx-tucked{ display:none !important; }
 html.calm body:not(.riding) .gx-chip{ display:inline-flex; }
@@ -640,10 +640,6 @@ html.calm:not(.gx-read-open) #panelInner .lede{ display:-webkit-box; -webkit-box
 html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:5; overflow:hidden; }
 /* phones: the intro and the tour above the body */
 @media (max-width: 860px){
-  html.calm body:not(.riding) .gx-hero{ display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--surface); font-family:var(--sans); }
-  .gx-hero[hidden]{ display:none !important; }
-  .gx-hero p{ flex:1; margin:0; font-size:13.5px; line-height:1.4; }
-  .gx-hero .gx-b{ flex:none; }
   /* the Guide and More buttons keep only their icons beside the levels */
   .levels .gx-btn span{ display:none; }
   .levels .gx-btn{ padding:6px 9px; }
@@ -660,7 +656,7 @@ html.calm:not(.gx-read-open) #panelInner .reading .text{ display:-webkit-box; -w
   html.calm #panelInner .topic-list .tl-name{ font-size:13.5px; line-height:1.25; }
   html.calm #panelInner .topic-list .tl-blurb, html.calm #panelInner .topic-list .tl-arrow{ display:none; }
 }
-@media print{ .gx-btn, .gx-coach, .gx-ring, .gx-panel, .gx-scrim, .gx-menu, .gx-welcome, .gx-chip, .gx-hero, .gx-rm{ display:none !important; } }
+@media print{ .gx-btn, .gx-coach, .gx-ring, .gx-panel, .gx-scrim, .gx-menu, .gx-welcome, .gx-chip, .gx-rm{ display:none !important; } }
 /* ===== GUIDE CSS · END ===== */
 /* ===== CALM CSS · BEGIN (edit in organs/_template.html, then run node organs/sync-engine.mjs) ===== */
 /* CALM ORGAN PAGE (IMPROVEMENTS.md §10.3): CALM JS's header, cards and folds.
@@ -954,7 +950,7 @@ a{ color:inherit; }
 .stat{ background:var(--bg); border-radius:10px; padding:8px 10px; min-width:0; }
 .stat .l{ font-size:11px; color:var(--muted); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .stat .v{ font-family:var(--serif); font-size:22px; line-height:1.1; font-variant-numeric:tabular-nums; }
-.stat .v small{ font-family:var(--sans); font-size:11px; color:var(--muted); margin-left:3px; }
+.stat .v small{ display:inline-block; font-family:var(--sans); font-size:11px; color:var(--muted); margin-left:3px; }   /* a block, so a unit that doesn't fit goes under its number */
 .stat .u{ font-size:11px; color:var(--muted); }
 
 /* sections */
@@ -8595,7 +8591,6 @@ drawCharts();
     i = Math.max(0, Math.min(i, p.steps.length - 1));
     if (pageAt(p, i) !== PAGE){ goTo(p, i); return; }
     st.path = id; st.step = i; st.seen = true; st.toured = true; st.at = Date.now(); save();
-    const hero = $(".gx-hero"); if (hero) hero.hidden = true;   /* the phones' Start the tour has done its job */
     cur = p; show(st.step);
   }
   function stop(){ cur = null; st.path = null; save(); ring.hidden = coach.hidden = true; html.classList.remove("gx-touring"); }
@@ -8981,15 +8976,6 @@ drawCharts();
       }, true);
       addEventListener("gx-open", deco); /* refresh Read more when the state changes */
     }
-    /* phones: a short intro and the tour above the body, not 1,500 px below it, only until the welcome
-       card is closed or a tour has started (the Guide button still starts one) */
-    const top = $("header.top");
-    if (top && !st.seen && !st.toured && !st.path && !Object.keys(st.done).length){
-      const h = document.createElement("div"); h.className = "gx-hero";
-      h.innerHTML = `<p><b>One person's day, hour by hour.</b> Press play, tap an organ, or let the guide show you round.</p><button type="button" class="gx-b primary" data-gx-tour>Start the tour</button>`;
-      h.querySelector("button").addEventListener("click", () => start(DATA.paths[0].id, 0));
-      top.after(h);
-    }
     if (FINDS) findable();
     labels();
   }
@@ -9058,7 +9044,6 @@ drawCharts();
         return;
       }
       st.seen = true; save(); w.remove();
-      const hero = $(".gx-hero"); if (hero) hero.remove();   /* the welcome card has offered the tour */
       if (b.dataset.gxTour != null) start(DATA.paths[0].id, 0);
     });
     setTimeout(() => { const f = $("[data-gx-tour]", w); f && f.focus(); }, 50);
@@ -9109,7 +9094,7 @@ drawCharts();
       setTimeout(() => start(g, i), 400);
     }
     else if (going() && pageAt(going(), st.step) === PAGE) setTimeout(() => start(st.path, st.step), 400);
-    else if (PAGE === "body" && !st.seen) welcome();
+    else if (PAGE === "body" && !st.seen && !o.get("q")) welcome();   /* ?q= opens search (static/search.js) */
   }
   if (document.readyState === "complete") init(); else addEventListener("load", init);
 })();

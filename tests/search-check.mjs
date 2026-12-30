@@ -5,6 +5,8 @@
    - nothing is loaded before search is opened; "/" opens it, Escape closes it; with nothing typed it lists every page
    - what people type finds the right thing near the top (QUERIES)
    - one link of every type goes where it says, at the reader's level, and every link in the index names something real
+   - for AI agents: ?q= opens any page with the results as links, HPSearch.find() returns them, and search/<letter>.txt is
+     small enough to fetch whole, is listed in llms.txt, and leads from a word to links the index has
    - it works from a folder (file://), and a list that fails to load can be tried again */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -52,6 +54,29 @@ for (const [type, i, title, , link] of IX.items){
   if (u.get("hands")) ok(existsSync(join(ROOT, "experiments", u.get("hands").split("#")[0])), `"${title}": no experiment ${u.get("hands")}`);
 }
 
+const llms = readFileSync(join(ROOT, "llms.txt"), "utf8"), links0 = new Set([...IX.pages.map(p => p[0]), ...IX.items.map(it => IX.pages[it[1]][0] + it[4])]);
+for (const l of "abcdefghijklmnopqrstuvwxyz"){
+  const t = readFileSync(join(ROOT, `search/${l}.txt`), "utf8");
+  ok(t.length < 95000, `search/${l}.txt is ${t.length} characters: too long for many fetchers`); ok(llms.includes(`/search/${l}.txt`), `llms.txt doesn't list search/${l}.txt`);
+  for (const m of t.matchAll(/^- .*?\]: (\S+)/gm)) if (!links0.has(m[1])) fails.push(`search/${l}.txt: ${m[1]} isn't in the index`);
+}
+for (const [w, link] of [["jaundice", "organs/liver.html#bile"], ["stroke", "organs/brain.html"], ["sugar", "S"], ["acne", "?hands=skin/acne.html"]]){
+  const part = readFileSync(join(ROOT, `search/${w[0]}.txt`), "utf8").split(/^## /m).find(x => x.startsWith(w + "\n")) || "";
+  ok(part.includes(link), `search/${w[0]}.txt: ${w} doesn't lead to ${link}`);
+}
+async function agents(){
+  const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "en-GB" });   /* a first visit: nothing in the way */
+  for (const path of ["index.html", "organs/heart.html", "explore/questions.html"]){
+    const page = await c.newPage(); watch(page, path + "?q="); await page.goto(`${base}${path}?q=heart+attack`);
+    await page.waitForSelector(".hs-body li a", { timeout: 6000 }).catch(() => {});
+    const r = await page.evaluate(() => ({ n: document.querySelectorAll(".hs-body li a").length, box: (document.querySelector(".hs-dlg input") || {}).value, card: !!document.querySelector(".gx-welcome") }));
+    ok(r.n > 3 && r.box === "heart attack" && !r.card, `${path}?q=heart+attack: ${JSON.stringify(r)}`);
+    const f = await page.evaluate(() => HPSearch.find("anemia", 3));
+    ok(f.length === 3 && f.every(x => x.title && x.type && x.page && /^http/.test(x.url)), `${path}: HPSearch.find gave ${JSON.stringify(f)}`);
+    await page.close();
+  }
+  await c.close();
+}
 async function headers(path){
   for (const [view, ...sizes] of [["simple", [360, 780], [390, 844]], ["full", [390, 844]], ["simple", [700, 900], [820, 1100], [1024, 760]], ["full", [1280, 800]]]){
     const c = await context(...sizes[0], view), page = await c.newPage(); watch(page, path);
@@ -133,7 +158,7 @@ async function retry(){
   down = false; await page.click(".hs-again"); await page.waitForSelector(".hs-pages", { timeout: 5000 }).catch(() => fails.push("Try again didn't load the list"));
   await c.close();
 }
-const queue = [typing, folder, retry, ...links, ...PAGES.map(p => () => headers(p))];
+const queue = [typing, agents, folder, retry, ...links, ...PAGES.map(p => () => headers(p))];
 await Promise.all([0, 1, 2].map(async () => { while (queue.length){ const f = queue.shift(); try { await f(); } catch(e){ fails.push(String(e.message).split("\n")[0] + " in " + f); } } }));
 await browser.close(); server.close();
 console.log(fails.length ? fails.map(f => "FAIL " + f).join("\n") : `ok: search on ${PAGES.length} pages, ${QUERIES.length} searches, ${links.length} kinds of link, ${IX.items.length} entries`);

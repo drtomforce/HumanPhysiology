@@ -1,3 +1,4 @@
+import { checkStudio } from "./studio.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -167,6 +168,7 @@ export async function checkLarynx(browser,base,dir,timed=true){
   await page.waitForFunction(previous=>visible&&phaseNow!==previous&&$("parts").children.length>0,frozen);
   assert.deepEqual(errors,[]);
   await page.close();
+  await checkStudio(browser,base,dir);
 }
 
 async function checkQuest(page,capture,download){

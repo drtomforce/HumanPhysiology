@@ -11,6 +11,7 @@
      - node fact-check/scan.mjs --in-step        the ledger and status.js are in step with the pages
                                                  (rows still unchecked are fine)
      - the offline fact-check tool checks (factcheck-fetch, -net, -scan)
+     - the colours inside each body layer (layer-colours-check)
    The browser checks are found by name, so a new tests/<name>-check.mjs is picked up without
    editing this file. Each one serves the repository on its own port, so they can run side by side.
    A check's output is shown only if it fails; the run ends with a table of results and times,
@@ -33,7 +34,7 @@ const LIMIT_MS = 30 * 60 * 1000;   /* a check that hangs is stopped and counted 
    at two sizes (about 20 min on its own, more beside other browsers), and rides-check every stop of 24 rides */
 const LIMITS = { "focus-check": 60 * 60 * 1000, "rides-check": 60 * 60 * 1000 };
 
-const OFFLINE = ["factcheck-fetch-check", "factcheck-net-check", "factcheck-scan-check"];
+const OFFLINE = ["factcheck-fetch-check", "factcheck-net-check", "factcheck-scan-check", "layer-colours-check"];
 const quick = [
   { name: "sync-engine", cmd: ["organs/sync-engine.mjs", "--check"] },
   { name: "sync-questions", cmd: ["explore/sync-questions.mjs", "--check"] },

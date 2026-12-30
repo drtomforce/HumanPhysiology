@@ -61,11 +61,30 @@ out.set("skin/skin.css", lab("skin/skin.css"));
     ['"closeup.html","Explore neural signals"', '"../../organs/brain.html?view=full#signals","Explore neural signals"'],
     ['"../eyes/index.html"', '"../../organs/eyes.html"']], "brain/cognition.js"));
   out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [["the deep sleep EEG in the brain lab.", "the deep sleep EEG on the brain page."]], "brain/cognition.js"));
-  out.set("brain/behaviour.js", swap(out.get("brain/behaviour.js"), [["are estimates from the brain lab.", "are the brain page’s estimates."]], "brain/behaviour.js"));
   out.set("brain/cognition.css", lab("brain/cognition.css"));
+  /* circuits.js draws its own signals, so the published brain needs only its anatomy */
+  let model = out.get("brain/model.js");
+  for (const [from, to] of [["  const parts={\n", "  const colors="], ["  function view(id){\n", "  function interpolate("], ["  function detail(surface,scale){\n", "  // Put each short segment"], ["  let t=0;\n", "  return {"], ["scene,node,", "cam,"], ["meshes:", "low"], [",parts,view", "};\n}"]]){
+    const i = model.indexOf(from), j = model.indexOf(to, i + 1); if (i < 0 || j < 0 || model.indexOf(from, i + 1) >= 0) throw Error(`brain/model.js: not found once: ${from}`);
+    model = model.slice(0, i) + model.slice(j);
+  }
+  out.set("brain/model.js", model);
+  /* the sleep page records four stages, so the rest of the generator can go */
+  out.set("brain/eeg.js", out.get("brain/eeg.js").replace(/^\s*(rest|meal|exercise|n1):.*\n/gm, "").replace(/^\s*(if \((P|ev)\.(vertex|stride|roll)\b|function advance\().*\n/gm, "").replace("advance, ", ""));
+  /* cognition only compares rest, a meal and a run, and names no rhythms */
+  out.set("brain/states.js", out.get("brain/states.js").replace(/, hz: "[^"]*", band: "[^"]*"/g, "").replace(/^\s*(meal|wake|n1|n2|n3|rem):\s+\{ prefrontal.*\n/gm, ""));
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
-for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^[ \t]*\/\/.*\n|^\/\*.*\*\/\n/gm, ""));   /* readers need not download the comments */
+/* helpers only the lab's organ models use */
+out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""], [/^ *\/\* the mesh drawn on top .*\n/m, ""], [/^ *function topFace\([\s\S]*?\n  \}\n/m, ""], [", topFace }", " }"]], "shared/r3d.js"));
+/* the controls of the lab's whole-organ pages, which no experiment uses */
+{ const text = lab("whole.js"), cut = text.replace(/^function mount\([\s\S]*?^\}\n/m, ""); if (cut === text || !cut.includes("function anatomyCanvas(")) throw Error("whole.js: mount() not found");
+  out.set("whole.js", swap(cut, [[/^  function pick\([\s\S]*?\n  \}\n/m, ""], [",pick,", ","]], "whole.js")); }
+for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^\s+/gm, "").replace(/^\/\/.*\n|^\/\*.*\*\/\n/gm, "").replace(/[ \t]+\/\*[^*]*\*\/$/gm, ""));   /* readers need not download the comments or the indentation */
+/* the shared colours are the whole site's. Leave out those no experiment names */
+{ const all = [...out.values()].join("\n") + ["host.js", "host.skin.js", "host.css"].map(f => readFileSync(join(root, "experiments", f), "utf8")).join("\n");
+  out.set("shared/style.css", out.get("shared/style.css").replace(/(--[\w-]+):[^;}]*;[ ]?/g, (rule, name) => all.split(name).some((_, i, parts) => i && /[(\s]$/.test(parts[i - 1]) && /^\s*[),]/.test(parts[i])) || all.includes(`"${name}"`) ? rule : "").replace(/^\s*\n/gm, "")
+    .replace(/^:root\{\n\}\n|^@media \(prefers-color-scheme: dark\)\{\n:root:not\(\[data-theme="light"\]\)\{\n\}\n\}\n/gm, "")); }
 
 const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
 const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));

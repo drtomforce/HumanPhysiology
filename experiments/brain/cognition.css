@@ -27,9 +27,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #meter:after{content:"";position:absolute;left:50%;border-left:2px solid var(--ink);height:100%}
 #bar{position:absolute;height:100%;background:#16776b}
 @media(max-width:640px){
- nav a{font-size:.85rem;padding:.4rem .55rem}
- canvas{max-height:none}
- #route{gap:.35rem}
+nav a{font-size:.85rem;padding:.4rem .55rem}
+canvas{max-height:none}
+#route{gap:.35rem}
 }
 .tiles button:disabled{opacity:1}
 button.primary:hover:not([aria-pressed=true]){background:#104941}
@@ -38,7 +38,7 @@ button.primary:hover:not([aria-pressed=true]){background:#104941}
 @media(max-width:950px) and (min-height:600px){#see{display:block;position:absolute;right:.6rem;top:.6rem}main section:last-child{position:relative}}
 .pinned main section:last-child{position:sticky;bottom:0;z-index:2;padding:.3rem .6rem .5rem;box-shadow:0 -6px 18px #0002}
 .pinned #route{min-height:0;margin:0;gap:.2rem .6rem;font-size:.78rem}
-.pinned #route+div{display:none}
+.pinned #about+div{display:none}
 html:has(.pinned){scroll-padding:80px 0 250px}
 #faces{display:flex;justify-content:center;gap:.5rem}
 #faces figure{margin:0;flex:1;text-align:center;font-size:.85rem}
@@ -66,8 +66,8 @@ html:has(.pinned){scroll-padding:80px 0 250px}
 #draws{display:grid;grid-template-columns:repeat(20,1fr);max-width:22rem}
 #draws span{aspect-ratio:1;border:1px solid var(--line-strong);border-radius:50%}
 #draws .won{background:var(--accent);border-color:var(--accent)}
-#regions label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
-#regions meter{width:100%;height:1.55rem}
+#regions label,#compare label{display:grid;grid-template-columns:8rem 1fr;align-items:center}
+#regions meter,#compare meter{width:100%;height:1.55rem}
 #regions{margin-bottom:.75rem}
 nav{align-items:center;gap:.7rem}
 #experimentMenu{font-weight:600;max-width:100%;padding:.55rem}
@@ -77,12 +77,12 @@ nav{align-items:center;gap:.7rem}
 #stepNav{font-size:.82rem;font-variant-numeric:tabular-nums}
 #stepNav button{font-size:1rem}
 @media(max-width:1050px){
-  #related{order:3;flex-basis:100%}
-  #stepNav{margin-left:auto}
+#related{order:3;flex-basis:100%}
+#stepNav{margin-left:auto}
 }
 @media(max-width:600px){
-  #related{display:none}
-  #experimentMenu{flex:1;min-width:0;max-width:65%}
+#related{display:none}
+#experimentMenu{flex:1;min-width:0;max-width:65%}
 }
 #task small{display:block}
 #task .scale{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .75rem;margin:.9rem 0}
@@ -108,3 +108,22 @@ nav{align-items:center;gap:.7rem}
 @keyframes lane{from{width:0}}
 @media(prefers-reduced-motion:reduce){.lane i{animation:none}}
 #task,#task>p:first-child{margin-top:0}
+#route button{background:none;border:0;padding:.3rem;min-height:0;color:var(--ink);font-size:inherit;text-decoration:underline dotted;text-underline-offset:.25em}
+#route button:hover,#route button[aria-pressed=true]{text-decoration-style:solid}
+#route button[aria-pressed=true] b{background:#b03a18}
+#about{margin:.2rem 0 .6rem;text-align:center}
+#about:empty{display:none}
+meter::-webkit-meter-optimum-value{background:#16776b}
+meter::-moz-meter-bar{background:#16776b}
+.pinned #route button{padding:.1rem 0}
+.dare{margin:.9rem 0;padding:.85rem 1rem;background:var(--bg);border-left:4px solid var(--accent);border-radius:10px}
+.dare p{margin:0 0 .6rem}
+.dare p:has(+[hidden]){margin:0}
+#compare{margin:.75rem 0}
+#compare label{grid-template-columns:13rem 1fr}
+@media(max-width:600px){#compare label{grid-template-columns:1fr}}
+#fuse{display:block;height:.5rem;border-radius:1rem;background:#ab4733;transform-origin:left;animation:fuse 15s linear forwards}
+#fuse[hidden]{display:none}
+#scores meter{grid-column:1/-1;width:100%}
+@keyframes fuse{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#fuse{animation:none;visibility:hidden}}

@@ -6,7 +6,6 @@
 <header><a href="index.html">← Skin lab</a><a href="support.html">Facial ageing</a><a href="care.html">Skincare lab ↗</a></header>
 <article id="ingredientLab">
 <h1>What can a serum or cream change?</h1>
-<p>Choose an ingredient to see one mechanism, then check what researchers have observed in people.</p>
 <div class="fig-tools" role="group" aria-label="Ingredient">
 <button data-active="retinoid">Retinoids</button><button data-active="ascorbic">Vitamin C</button><button data-active="b3">Niacinamide</button><button data-active="ha">Hyaluronic acid</button><button data-active="aha">Exfoliating acids</button>
 </div>
@@ -35,4 +34,14 @@
 <p>Additional evidence · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Stiller+glycolic+acid+lactic+acid+photodamaged+skin">Stiller et al. on AHA creams</a></p>
 <p>Related reading · <a href="../../organs/skin.html#anatomy">Skin anatomy</a> · <a href="pigment.html">Pigment transfer</a> · <a href="care.html">Sun protection</a> · <a href="https://www.ema.europa.eu/en/news/updated-measures-pregnancy-prevention-during-retinoid-use">EMA retinoid precautions</a></p>
 </details></article>
-<script src="../shared/r3d.js"></script><script src="ingredients.js"></script></html>
+<script src="../shared/r3d.js"></script><script src="ingredients.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["Some skincare acids make skin more sensitive to the sun.",true,"Glycolic acid does, and the effect had gone a week after people stopped using it.",
+ ()=>{skinShow('[data-active=aha]')}],
+
+["Niacinamide stops skin making pigment.",false,"In cell studies it did not change how much melanin was made. It reduced how much was passed on to neighbouring cells.",
+ ()=>{skinShow('[data-active=b3]')}],
+
+["A retinol serum is as well proven as prescription tretinoin.",false,"The strongest trials tested tretinoin. Skin has to convert retinol into the active form first.",
+ ()=>{skinShow('[data-active=retinoid]')}]
+]);</script></html>

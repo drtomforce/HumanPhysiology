@@ -136,6 +136,9 @@ Open redness.html. Compare Baseline with heat on and off, then repeat
 with Rosacea and Irritated barrier. Hide the epidermis and rotate the
 two rows of capillary loops. Select Barrier to restore the front view.
 
+While a prediction is open, the three examples are the answers and choosing
+one turns the heat off.
+
 The heat switch compares snapshots. It changes the feeding arteriole
 width and the speed of markers through each loop. The rosacea example
 retains visible fine vessels at rest. The irritation example retains
@@ -181,6 +184,9 @@ Ageing and Sun exposure hold initial lift constant and vary the fraction
 of delayed recovery. The age comparison uses fewer collagen bundles in B.
 The UV example uses fragmented bundles and disorganised elastic material.
 These are teaching examples, with no numerical prediction for an individual.
+
+Mix them up hides which sample is the older adult and shuffles their order
+until the guess. The curves stay hidden, because they would give it away.
 
 The geometry is a pinched ridge across a strip. Points move upwards and
 inwards. Fibres follow the displaced boundaries and their waviness decreases
@@ -238,6 +244,12 @@ head.js supplies geometry, texture and rasterisation to both face.html
 and support.html. supportModel exposes left, right, cam, draw, step(dt,real)
 in seconds and focusPart with skin, fat, tissue or bone.
 
+Hair and neck are part of the head's own surface: hairline() sets where the
+hair starts at each angle, and finish() lifts the scalp and draws the last
+rows in to a neck. The ears are two small shells at the end of the same mesh.
+draw() makes a small image that is quick to turn. draw(true) makes a sharper
+one, which both pages use once the face is still.
+
 ## Skincare ingredients
 
 Open ingredients.html. Choose an ingredient, turn Show mechanism off
@@ -256,3 +268,10 @@ summaries are outcome-specific and are not formal systematic ratings.
 
 ingredientModel exposes node, layers, cam, draw and step(dt,real) in
 seconds. focusPart accepts retinoid, ascorbic, b3, ha or aha.
+
+## True or myth?
+
+myths.js adds a small deck above the figure in acne.html, pigment.html,
+ingredients.html and hormones.html. A card is a statement, whether it is
+true, why, and a function that sets the page's own controls to show it.
+A new card needs a source in experiments/FACTS.md.

@@ -1,189 +1,189 @@
 (()=>{
-  const by=id=>document.getElementById("m"+id);
-  const node=by("Cut"),ctx=node.getContext("2d"),cam={yaw:-18,pitch:24,spin:false};
-  const state={kind:"mark",tone:2,phase:0},motion=matchMedia("(prefers-reduced-motion: reduce)");
-  const cases={
-    base:["Baseline","The branching cells make melanin even without a recent tan. Brown granules gather above the purple nuclei of nearby skin cells."],
-    sun:["Delayed tanning","After UV exposure, damaged skin cells can signal melanocytes to make more pigment. This response takes days and varies between people. Here the change is spread across exposed skin."],
-    melasma:["Melasma","Brown patches often appear on both cheeks or the forehead. Sunlight can worsen melasma. Hormonal changes, including pregnancy, can also play a role."],
-    mark:["A mark after acne","Inflammation can stimulate extra melanin production where a spot healed. The remaining flat mark is called post-inflammatory hyperpigmentation. It can fade gradually."]
-  };
-  const tones=["#f6d5bd","#eab18a","#c9875f","#985938","#663824","#472518"];
-  let visible=false,playing=false,dirty=true,w,h;
-  function texture(width,height){
-    const canvas=document.createElement("canvas");
-    canvas.width=width;canvas.height=height;
-    return {canvas,p:canvas.getContext("2d")};
-  }
-    const scene=R3D.scene(cam,p=>p,1e8);
-    const back=texture(648,300),front=texture(648,300),side=texture(324,300),roof=texture(648,324);
-    const centre={c:[0,0,0],r:1.69};
-    const faces=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[4,5,1,0],[2,3,7,6]];
-    const block=scene.mesh("box","epidermis",8,faces);
-    const x=1.48,y=.69,z=.74;
-    block.hp.set([-x,y,z,x,y,z,-x,-y,z,x,-y,z,-x,y,-z,x,y,-z,-x,-y,-z,x,-y,-z]);
-    const s=block.sp;
-    function fit(){
-      w=node.clientWidth;h=Math.round(Math.min(365,w*.76));
-      const dpr=window.__exportDpr || Math.min(2,devicePixelRatio);
-      node.style.height=h+"px";node.width=w*dpr;node.height=h*dpr;
-      ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
-    }
-    node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
-    new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
-  function dot(p,x,y,r,h,colour){
-    p.fillStyle=colour;p.beginPath();p.ellipse(x,y,r,h,0,0,Math.PI*2);p.fill();
-  }
-  function extra(u){
-    if(state.kind==="sun") return .55;
-    if(state.kind==="mark") return Math.exp(-((u-.5)**2)*68);
-    if(state.kind==="melasma") return .8*Math.exp(-((u-.5)**4)*38);
-    return 0;
-  }
-  function tissue(map){
-    const p=map.p,W=map.canvas.width;
-    p.fillStyle="#e8917e";p.fillRect(0,0,W,300);
-    for(let i=0;i<5;i++){
-      p.strokeStyle=i%2?"#ffcab0":"#cf7966";p.lineWidth=4;p.beginPath();
-      for(let j=0;j<=W;j+=4) p.lineTo(j,252+11*i+5*Math.sin(j/44+i));
-      p.stroke();
-    }
-    p.fillStyle="#c8775b";p.fillRect(0,0,W,244);
-    for(let row=0;row<5;row++){
-      const heights=[12,18,44,55,60],y=[8,25,58,110,171][row],height=heights[row];
-      for(let a=-36+(row%2)*36;a<W+36;a+=72){
-        const lift=row>1?4*Math.sin(a/48):0;
-        const b=y+lift;
-        p.beginPath();p.roundRect(a-35,b,70,height,Math.min(16,height/2));
-        p.fillStyle=["#ffdfb4","#f1b890","#ffd4ac","#f8c298","#efad85"][row];p.fill();
-        if(row<2) continue;
-        const cy=b+height*.59;
-        dot(p,a,cy,14,9,"#98546a");dot(p,a-3,cy-2,7,4,"#bf7c8b");
-        const amount=extra(map===front || (map===back && state.kind==="melasma")?a/W:0);
-        const count=Math.floor((3+state.tone*2+amount*16)*(row===2?.55:1));
-        for(let i=0;i<count;i++){
-          const angle=(i*7%13)/12*2.7+.22;
-          dot(p,a+(18+5*(i%2))*Math.cos(angle),cy-(12+5*(i%2))*Math.sin(angle),3.2,2.7,"#502613");
-        }
-      }
-    }
-    for(const a of map!==side?[108,324,540]:[162]){
-      p.lineCap="round";
-      for(const d of [-1,1]){
-        p.strokeStyle="#783c20";p.lineWidth=10;p.beginPath();p.moveTo(a,211);
-        p.quadraticCurveTo(a+d*48,195,a+d*37,152);
-        p.quadraticCurveTo(a+d*36,123,a+d*72,120);p.stroke();
-        p.lineWidth=6;p.beginPath();p.moveTo(a+d*37,152);p.lineTo(a+d*18,133);p.lineTo(a+d*18,103);p.stroke();
-      }
-      dot(p,a,212,29,25,"#793917");dot(p,a,213,15,12,"#3d1c23");
-    }
-  }
-  function surface(){
-    const p=roof.p;
-    p.fillStyle=tones[state.tone+(state.kind==="sun"?1:0)];p.fillRect(0,0,648,324);
-    if(state.kind==="mark"||state.kind==="melasma"){
-      const wide=state.kind==="melasma";
-      for(let i=0;i<9;i++){
-        const a=324+Math.sin(7*i)*(wide?152:32),b=(wide?162:270)+Math.cos(i*4)*(wide?140:35);
-        const g=p.createRadialGradient(a,b,0,a,b,wide?155:93);
-        g.addColorStop(0,wide?"#39150750":"#39150730");g.addColorStop(1,"#39150700");
-        p.fillStyle=g;p.fillRect(0,0,648,324);
-      }
-    }
-    for(let i=0;i<700;i++) dot(p,324+323*Math.sin(17*i),162+161*Math.sin(i*4.34),1+i%3,1.8,"#4c1d1025");
-  }
-  function transfer(index){
-    for(const a of [108,324,540]) for(const d of [-1,1]){
-      const n=2+Math.round(extra(index===1 && state.kind==="mark"?0:a/648)*3);
-      for(let i=0;i<n;i++){
-        const t=(state.phase+i/n)%1;
-        const u=t<.55?t/.55:(t-.55)/.45;
-        const x=t<.55?96*u-59*u*u:37-2*u+37*u*u;
-        const y=t<.55?211-32*u-27*u*u:152-58*u+26*u*u;
-        dot(ctx,a+d*x,y,5,5,"#ffdd8a");dot(ctx,a+d*x,y,3,3,"#371709");
-      }
-    }
-  }
-    function plane(index,map,shade){
-      const f=faces[index],a=2*f[0],b=2*f[1],d=2*f[3];
-      const width=map.canvas.width,height=map.canvas.height;
-      ctx.save();
-      ctx.transform((s[b]-s[a])/width,(s[b+1]-s[a+1])/width,
-        (s[d]-s[a])/height,(s[d+1]-s[a+1])/height,s[a],s[a+1]);
-      ctx.drawImage(map.canvas,0,0);
-      if(index===5){ctx.fillStyle="#bc785c";ctx.fillRect(0,0,width,height)}
-      if(index<2) transfer(index);
-      if(shade){ctx.fillStyle=shade;ctx.fillRect(0,0,width,height)}
-      ctx.restore();
-    }
-  function draw(){
-    if(!w) return;
-    scene.begin(w,h,centre);
-    scene.xform(block.hp,block.cp,s,8,false);
-    ctx.clearRect(0,0,w,h);
-    const angle=cam.yaw*Math.PI/180;
-    if(Math.cos(angle)>0) plane(0,front,null);else plane(1,back,null);
-    plane(Math.sin(angle)>0?2:3,side,"#52221c42");
-    plane(cam.pitch>=0?4:5,roof,null);
-    dirty=false;
-  }
-  function focusPart(key){
-    by("Key").textContent=key==="source"?"The brown branching cells are melanocytes. Follow the gold rings along their arms as they carry pigment packages called melanosomes.":"The peach cells are keratinocytes. Look for brown granules above their purple nuclei. This arrangement helps shield DNA from UV.";
-    for(const b of document.querySelectorAll("[data-cell]")) b.setAttribute("aria-pressed",b.dataset.cell===key);
-  }
-  function update(){
-    const k=state.kind;
-    for(const b of document.querySelectorAll("[data-pig]")) b.setAttribute("aria-pressed",b.dataset.pig===k);
-    by("Title").textContent=cases[k][0];by("Text").textContent=cases[k][1];
-    by("Name").textContent=cases[k][0]+" on an illustrative face";
-    by("Tone").setAttribute("fill",tones[state.tone+(k==="sun"?1:0)]);
-    by("Patches").setAttribute("visibility",k==="melasma"?"visible":"hidden");
-    by("Spots").setAttribute("visibility",k==="mark"?"visible":"hidden");
-    tissue(front);tissue(back);tissue(side);surface();dirty=true;
-  }
-  for(const b of document.querySelectorAll("[data-pig]")) b.onclick=()=>{state.kind=b.dataset.pig;update()};
-  for(const b of document.querySelectorAll("[data-cell]")) b.onclick=()=>focusPart(b.dataset.cell);
-  by("Base").oninput=()=>{state.tone=+by("Base").value;update()};
-  function spin(on){cam.spin=on;by("Spin").setAttribute("aria-pressed",on)}
-  function play(on){playing=on;by("Play").textContent=on?"Pause":"Play"}
-  function respect(){spin(false);by("Spin").disabled=motion.matches;play(!motion.matches)}
-  motion.addEventListener("change",respect);
-  by("Spin").onclick=()=>spin(!cam.spin);
-  by("Play").onclick=()=>{spin(false);play(!playing)};
-  function view(y,p){spin(false);cam.yaw=y;cam.pitch=Math.max(-85,Math.min(85,p));dirty=true}
-  function turn(dx,dy){view(cam.yaw+dx,cam.pitch+dy)}
-  for(const b of document.querySelectorAll("[data-mview]")) b.onclick=()=>{
-    const v=b.dataset.mview;view(Number(v)||0,v==="top"?80:v==="bottom"?-80:0);
-  };
-  R3D.turnable(node,{turn,start:()=>spin(false)});
-  node.onkeydown=e=>{
-    if(!/^Arrow/.test(e.key)) return;
-    e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?-8:e.key==="ArrowDown"?8:0);
-  };
-  function reset(){
-    view(-18,24);respect();state.phase=.21;state.kind="mark";state.tone=2;by("Base").value=2;focusPart("source");update();
-  }
-  by("Reset").onclick=reset;
-  function step(dt,real){
-    if(cam.spin){cam.yaw+=real*18;dirty=true}
-    if(playing){state.phase=(state.phase+dt*.22)%1;dirty=true}
-  }
-  let last=0;
-  function frame(now){
-    requestAnimationFrame(frame);
-    const dt=Math.min(.1,(now-last)/1000);
-    if(!dirty && dt<.032) return;
-    last=now;
-    if(!visible||document.hidden) return;
-    step(dt,dt);if(dirty) draw();
-  }
-  const narrow=matchMedia("(max-width:930px)");
-  const panel=by("Title").parentNode,main=panel.parentNode;
-  function arrange(){
-    if(narrow.matches) main.prepend(panel);
-    else main.append(panel);
-  }
-  narrow.addEventListener("change",arrange);arrange();
-  reset();requestAnimationFrame(frame);
-  window.pigmentModel={node,block,cam,step,draw,focusPart,state};
+const by=id=>document.getElementById("m"+id);
+const node=by("Cut"),ctx=node.getContext("2d"),cam={yaw:-18,pitch:24,spin:false};
+const state={kind:"mark",tone:2,phase:0},motion=matchMedia("(prefers-reduced-motion: reduce)");
+const cases={
+base:["Baseline","The branching cells make melanin even without a recent tan. Brown granules gather above the purple nuclei of nearby skin cells."],
+sun:["Delayed tanning","After UV exposure, damaged skin cells can signal melanocytes to make more pigment. This response takes days and varies between people. Here the change is spread across exposed skin."],
+melasma:["Melasma","Brown patches often appear on both cheeks or the forehead. Sunlight can worsen melasma. Hormonal changes, including pregnancy, can also play a role."],
+mark:["A mark after acne","Inflammation can stimulate extra melanin production where a spot healed. The remaining flat mark is called post-inflammatory hyperpigmentation. It can fade gradually."]
+};
+const tones=["#f6d5bd","#eab18a","#c9875f","#985938","#663824","#472518"];
+let visible=false,playing=false,dirty=true,w,h;
+function texture(width,height){
+const canvas=document.createElement("canvas");
+canvas.width=width;canvas.height=height;
+return {canvas,p:canvas.getContext("2d")};
+}
+const scene=R3D.scene(cam,p=>p,1e8);
+const back=texture(648,300),front=texture(648,300),side=texture(324,300),roof=texture(648,324);
+const centre={c:[0,0,0],r:1.69};
+const faces=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[4,5,1,0],[2,3,7,6]];
+const block=scene.mesh("box","epidermis",8,faces);
+const x=1.48,y=.69,z=.74;
+block.hp.set([-x,y,z,x,y,z,-x,-y,z,x,-y,z,-x,y,-z,x,y,-z,-x,-y,-z,x,-y,-z]);
+const s=block.sp;
+function fit(){
+w=node.clientWidth;h=Math.round(Math.min(365,w*.76));
+const dpr=window.__exportDpr || Math.min(2,devicePixelRatio);
+node.style.height=h+"px";node.width=w*dpr;node.height=h*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
+}
+node.__fit=fit;new ResizeObserver(fit).observe(node);fit();
+new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;dirty=true}).observe(node);
+function dot(p,x,y,r,h,colour){
+p.fillStyle=colour;p.beginPath();p.ellipse(x,y,r,h,0,0,Math.PI*2);p.fill();
+}
+function extra(u){
+if(state.kind==="sun") return .55;
+if(state.kind==="mark") return Math.exp(-((u-.5)**2)*68);
+if(state.kind==="melasma") return .8*Math.exp(-((u-.5)**4)*38);
+return 0;
+}
+function tissue(map){
+const p=map.p,W=map.canvas.width;
+p.fillStyle="#e8917e";p.fillRect(0,0,W,300);
+for(let i=0;i<5;i++){
+p.strokeStyle=i%2?"#ffcab0":"#cf7966";p.lineWidth=4;p.beginPath();
+for(let j=0;j<=W;j+=4) p.lineTo(j,252+11*i+5*Math.sin(j/44+i));
+p.stroke();
+}
+p.fillStyle="#c8775b";p.fillRect(0,0,W,244);
+for(let row=0;row<5;row++){
+const heights=[12,18,44,55,60],y=[8,25,58,110,171][row],height=heights[row];
+for(let a=-36+(row%2)*36;a<W+36;a+=72){
+const lift=row>1?4*Math.sin(a/48):0;
+const b=y+lift;
+p.beginPath();p.roundRect(a-35,b,70,height,Math.min(16,height/2));
+p.fillStyle=["#ffdfb4","#f1b890","#ffd4ac","#f8c298","#efad85"][row];p.fill();
+if(row<2) continue;
+const cy=b+height*.59;
+dot(p,a,cy,14,9,"#98546a");dot(p,a-3,cy-2,7,4,"#bf7c8b");
+const amount=extra(map===front || (map===back && state.kind==="melasma")?a/W:0);
+const count=Math.floor((3+state.tone*2+amount*16)*(row===2?.55:1));
+for(let i=0;i<count;i++){
+const angle=(i*7%13)/12*2.7+.22;
+dot(p,a+(18+5*(i%2))*Math.cos(angle),cy-(12+5*(i%2))*Math.sin(angle),3.2,2.7,"#502613");
+}
+}
+}
+for(const a of map!==side?[108,324,540]:[162]){
+p.lineCap="round";
+for(const d of [-1,1]){
+p.strokeStyle="#783c20";p.lineWidth=10;p.beginPath();p.moveTo(a,211);
+p.quadraticCurveTo(a+d*48,195,a+d*37,152);
+p.quadraticCurveTo(a+d*36,123,a+d*72,120);p.stroke();
+p.lineWidth=6;p.beginPath();p.moveTo(a+d*37,152);p.lineTo(a+d*18,133);p.lineTo(a+d*18,103);p.stroke();
+}
+dot(p,a,212,29,25,"#793917");dot(p,a,213,15,12,"#3d1c23");
+}
+}
+function surface(){
+const p=roof.p;
+p.fillStyle=tones[state.tone+(state.kind==="sun"?1:0)];p.fillRect(0,0,648,324);
+if(state.kind==="mark"||state.kind==="melasma"){
+const wide=state.kind==="melasma";
+for(let i=0;i<9;i++){
+const a=324+Math.sin(7*i)*(wide?152:32),b=(wide?162:270)+Math.cos(i*4)*(wide?140:35);
+const g=p.createRadialGradient(a,b,0,a,b,wide?155:93);
+g.addColorStop(0,wide?"#39150750":"#39150730");g.addColorStop(1,"#39150700");
+p.fillStyle=g;p.fillRect(0,0,648,324);
+}
+}
+for(let i=0;i<700;i++) dot(p,324+323*Math.sin(17*i),162+161*Math.sin(i*4.34),1+i%3,1.8,"#4c1d1025");
+}
+function transfer(index){
+for(const a of [108,324,540]) for(const d of [-1,1]){
+const n=2+Math.round(extra(index===1 && state.kind==="mark"?0:a/648)*3);
+for(let i=0;i<n;i++){
+const t=(state.phase+i/n)%1;
+const u=t<.55?t/.55:(t-.55)/.45;
+const x=t<.55?96*u-59*u*u:37-2*u+37*u*u;
+const y=t<.55?211-32*u-27*u*u:152-58*u+26*u*u;
+dot(ctx,a+d*x,y,5,5,"#ffdd8a");dot(ctx,a+d*x,y,3,3,"#371709");
+}
+}
+}
+function plane(index,map,shade){
+const f=faces[index],a=2*f[0],b=2*f[1],d=2*f[3];
+const width=map.canvas.width,height=map.canvas.height;
+ctx.save();
+ctx.transform((s[b]-s[a])/width,(s[b+1]-s[a+1])/width,
+(s[d]-s[a])/height,(s[d+1]-s[a+1])/height,s[a],s[a+1]);
+ctx.drawImage(map.canvas,0,0);
+if(index===5){ctx.fillStyle="#bc785c";ctx.fillRect(0,0,width,height)}
+if(index<2) transfer(index);
+if(shade){ctx.fillStyle=shade;ctx.fillRect(0,0,width,height)}
+ctx.restore();
+}
+function draw(){
+if(!w) return;
+scene.begin(w,h,centre);
+scene.xform(block.hp,block.cp,s,8,false);
+ctx.clearRect(0,0,w,h);
+const angle=cam.yaw*Math.PI/180;
+if(Math.cos(angle)>0) plane(0,front,null);else plane(1,back,null);
+plane(Math.sin(angle)>0?2:3,side,"#52221c42");
+plane(cam.pitch>=0?4:5,roof,null);
+dirty=false;
+}
+function focusPart(key){
+by("Key").textContent=key==="source"?"The brown branching cells are melanocytes. Follow the gold rings along their arms as they carry pigment packages called melanosomes.":"The peach cells are keratinocytes. Look for brown granules above their purple nuclei. This arrangement helps shield DNA from UV.";
+for(const b of document.querySelectorAll("[data-cell]")) b.setAttribute("aria-pressed",b.dataset.cell===key);
+}
+function update(){
+const k=state.kind;
+for(const b of document.querySelectorAll("[data-pig]")) b.setAttribute("aria-pressed",b.dataset.pig===k);
+by("Title").textContent=cases[k][0];by("Text").textContent=cases[k][1];
+by("Name").textContent=cases[k][0]+" on an illustrative face";
+by("Tone").setAttribute("fill",tones[state.tone+(k==="sun"?1:0)]);
+by("Patches").setAttribute("visibility",k==="melasma"?"visible":"hidden");
+by("Spots").setAttribute("visibility",k==="mark"?"visible":"hidden");
+tissue(front);tissue(back);tissue(side);surface();dirty=true;
+}
+for(const b of document.querySelectorAll("[data-pig]")) b.onclick=()=>{state.kind=b.dataset.pig;update()};
+for(const b of document.querySelectorAll("[data-cell]")) b.onclick=()=>focusPart(b.dataset.cell);
+by("Base").oninput=()=>{state.tone=+by("Base").value;update()};
+function spin(on){cam.spin=on;by("Spin").setAttribute("aria-pressed",on)}
+function play(on){playing=on;by("Play").textContent=on?"Pause":"Play"}
+function respect(){spin(false);by("Spin").disabled=motion.matches;play(!motion.matches)}
+motion.addEventListener("change",respect);
+by("Spin").onclick=()=>spin(!cam.spin);
+by("Play").onclick=()=>{spin(false);play(!playing)};
+function view(y,p){spin(false);cam.yaw=y;cam.pitch=Math.max(-85,Math.min(85,p));dirty=true}
+function turn(dx,dy){view(cam.yaw+dx,cam.pitch+dy)}
+for(const b of document.querySelectorAll("[data-mview]")) b.onclick=()=>{
+const v=b.dataset.mview;view(Number(v)||0,v==="top"?80:v==="bottom"?-80:0);
+};
+R3D.turnable(node,{turn,start:()=>spin(false)});
+node.onkeydown=e=>{
+if(!/^Arrow/.test(e.key)) return;
+e.preventDefault();turn(e.key==="ArrowLeft"?-8:e.key==="ArrowRight"?8:0,e.key==="ArrowUp"?-8:e.key==="ArrowDown"?8:0);
+};
+function reset(){
+view(-18,24);respect();state.phase=.21;state.kind="mark";state.tone=2;by("Base").value=2;focusPart("source");update();
+}
+by("Reset").onclick=reset;
+function step(dt,real){
+if(cam.spin){cam.yaw+=real*18;dirty=true}
+if(playing){state.phase=(state.phase+dt*.22)%1;dirty=true}
+}
+let last=0;
+function frame(now){
+requestAnimationFrame(frame);
+const dt=Math.min(.1,(now-last)/1000);
+if(!dirty && dt<.032) return;
+last=now;
+if(!visible||document.hidden) return;
+step(dt,dt);if(dirty) draw();
+}
+const narrow=matchMedia("(max-width:930px)");
+const panel=by("Title").parentNode,main=panel.parentNode;
+function arrange(){
+if(narrow.matches) main.prepend(panel);
+else main.append(panel);
+}
+narrow.addEventListener("change",arrange);arrange();
+reset();requestAnimationFrame(frame);
+window.pigmentModel={node,block,cam,step,draw,focusPart,state};
 })();

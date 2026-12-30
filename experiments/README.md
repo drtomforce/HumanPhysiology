@@ -2,7 +2,7 @@
 
 Readers see these as **Hands-on**. The skin and cognition experiments, opened from one button in the Anatomy section of `organs/skin.html` and `organs/brain.html`. They were built in `lab/skin/` and `lab/brain/`, whose READMEs say what is illustrative.
 
-- **One button on each page.** The 12 skin and 18 cognition experiments share a menu inside the frame, so the page itself does not grow with them. A figure whose topic has an experiment gets one line of text below it, which opens that experiment (`experimentButton` with a question): signals, sleep and blood on the brain page, heat and sun on the skin page.
+- **One button on each page.** The 12 skin and 19 cognition experiments share a menu inside the frame, so the page itself does not grow with them. A figure whose topic has an experiment gets one line of text below it, which opens that experiment (`experimentButton` with a question): signals, sleep and blood on the brain page, heat and sun on the skin page.
 - **Nothing loads before it is asked for.** The button puts an experiment in a frame. Closing removes the frame and everything in it. A skin experiment is a page of its own (at most 56 KB, with the renderer and styles), so only one is in memory. The cognition experiments share one page (120 KB, its limit) and one brain model.
 - **The page behind rests.** `O.set({ paused: true })` stops the page's clock, but its figures are still redrawn. While the frame is open the page's `main` therefore has `content-visibility: hidden`, at the same height, so it keeps its place.
 

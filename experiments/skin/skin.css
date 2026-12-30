@@ -1,26 +1,26 @@
 :root{
-  --corneum:#f1dcc0; --gran:#e9c9a6; --keratohyalin:#7a5233; --epi:#f3d3b8; --basal:#e0ab88; --stem:#e8a33c; --nuc:#6b3f2a; --mel:#5a3418; --lang:#2a78d6; --merkel:#e6b422;
-  --derm:#f2c2b0; --derm-2:#f6d2c4; --collagen:#e3a890; --fib:#c97b63; --mast:#9d5ab8; --fat:#f8e7a8; --fat-bg:#f1d98a; --fat-line:#d9b85a; --follicle:#d9a98a; --hair:#4a2e1c;
-  --seb:#f0d58a; --arrector:#c8574a; --apo:#b58ac9; --sweat-g:#7fb3d5; --sweat:#3f8fd0; --nerve:#e0a21b; --symp:#2a9d8f; --meiss:#f7e3a1; --pacini:#f3e6c8; --pacini-2:#e7d3a8; --ruff:#e8c98a;
-  --art:#d9473a; --vein:#4f5fb0; --cap:#e06a5a; --rbc:#c8302b; --ava:#b0407a; --blood:#c8453d; --smooth:#e7a49a; --flush:#e2474a; --pale:#f2ece6; --lipid:#d08c2a;
-  --core:#e0662f; --skin-t:#efc6a8; --skin-l:#b9875f; --heat-in:#e0662f; --heat-out:#e89a3c; --cold:#3b82c4; --air:#eef4f8; --water:#a9d2ea; --sun:#f0b429;
-  --sa1:#d9473a; --ra1:#2a78d6; --pc:#8a5cc4; --sa2:#1b9e77; --pain:#d9473a; --ab:#2a78d6; --inhib:#1b9e77; --proj:#e07a1a; --desc:#8a5cc4; --horn:#efe6f2;
-  --uvb:#8a5cc4; --uva:#c2569a; --screen:#f6f2c2; --vitd:#d99a1b; --dna:#5b2a86; --liver:#a5524a; --kidney:#b05a48;
-  --clot:#8a2a22; --neut:#8a5cc4; --macro:#1d6f66; --gran-t:#f08a8a; --burn1:#f0a0a0; --burn2:#e0604a; --burn3:#6b4a3a;
-  --ok:#1b9e77; --warn:#d9473a; --warn-pale:#f0b8a0;
+--corneum:#f1dcc0; --gran:#e9c9a6; --keratohyalin:#7a5233; --epi:#f3d3b8; --basal:#e0ab88; --stem:#e8a33c; --nuc:#6b3f2a; --mel:#5a3418; --lang:#2a78d6; --merkel:#e6b422;
+--derm:#f2c2b0; --derm-2:#f6d2c4; --collagen:#e3a890; --fib:#c97b63; --mast:#9d5ab8; --fat:#f8e7a8; --fat-bg:#f1d98a; --fat-line:#d9b85a; --follicle:#d9a98a; --hair:#4a2e1c;
+--seb:#f0d58a; --arrector:#c8574a; --apo:#b58ac9; --sweat-g:#7fb3d5; --sweat:#3f8fd0; --nerve:#e0a21b; --symp:#2a9d8f; --meiss:#f7e3a1; --pacini:#f3e6c8; --pacini-2:#e7d3a8; --ruff:#e8c98a;
+--art:#d9473a; --vein:#4f5fb0; --cap:#e06a5a; --rbc:#c8302b; --ava:#b0407a; --blood:#c8453d; --smooth:#e7a49a; --flush:#e2474a; --pale:#f2ece6; --lipid:#d08c2a;
+--core:#e0662f; --skin-t:#efc6a8; --skin-l:#b9875f; --heat-in:#e0662f; --heat-out:#e89a3c; --cold:#3b82c4; --air:#eef4f8; --water:#a9d2ea; --sun:#f0b429;
+--sa1:#d9473a; --ra1:#2a78d6; --pc:#8a5cc4; --sa2:#1b9e77; --pain:#d9473a; --ab:#2a78d6; --inhib:#1b9e77; --proj:#e07a1a; --desc:#8a5cc4; --horn:#efe6f2;
+--uvb:#8a5cc4; --uva:#c2569a; --screen:#f6f2c2; --vitd:#d99a1b; --dna:#5b2a86; --liver:#a5524a; --kidney:#b05a48;
+--clot:#8a2a22; --neut:#8a5cc4; --macro:#1d6f66; --gran-t:#f08a8a; --burn1:#f0a0a0; --burn2:#e0604a; --burn3:#6b4a3a;
+--ok:#1b9e77; --warn:#d9473a; --warn-pale:#f0b8a0;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --corneum:#8a7460; --gran:#7d6450; --keratohyalin:#e0c0a0; --epi:#7e6352; --basal:#9a6a50; --stem:#e8b83a; --nuc:#f0d8c8; --mel:#2e1a0e; --lang:#4a95ec; --merkel:#e8c040;
-    --derm:#6e4a44; --derm-2:#7a564e; --collagen:#a06a58; --fib:#c88a70; --mast:#b080d0; --fat:#7a6a3a; --fat-bg:#665830; --fat-line:#9a8650; --follicle:#8a6a58; --hair:#d8c0a8;
-    --seb:#9a8650; --arrector:#e07a6a; --apo:#a080c0; --sweat-g:#4a7aa0; --sweat:#6ab0ec; --nerve:#e8b83a; --symp:#45bfb0; --meiss:#8a7a48; --pacini:#7a6c54; --pacini-2:#8a7a5e; --ruff:#9a8450;
-    --art:#ec6a5c; --vein:#8090e0; --cap:#ec7a6a; --rbc:#ec5a50; --ava:#d070a0; --blood:#e0584e; --smooth:#9a5a52; --flush:#c83a3e; --pale:#8a827c; --lipid:#e8a040;
-    --core:#f08050; --skin-t:#8a6a58; --skin-l:#d8a880; --heat-in:#f08050; --heat-out:#f0aa50; --cold:#5aa0e0; --air:#26323a; --water:#2a5a78; --sun:#e8b83a;
-    --sa1:#ec6a5c; --ra1:#4a95ec; --pc:#a98ae0; --sa2:#3fc896; --pain:#ec6a5c; --ab:#4a95ec; --inhib:#3fc896; --proj:#f0a040; --desc:#a98ae0; --horn:#3a3040;
-    --uvb:#a98ae0; --uva:#d880b0; --screen:#6a6640; --vitd:#e8b83a; --dna:#c0a0f0; --liver:#b0645c; --kidney:#b8705e;
-    --clot:#c05040; --neut:#a98ae0; --macro:#5cc4b4; --gran-t:#c06a6a; --burn1:#a06060; --burn2:#d05a44; --burn3:#4a3a30;
-    --ok:#3fc896; --warn:#ec6a5c; --warn-pale:#8a5040;
-  }
+:root:not([data-theme="light"]){
+--corneum:#8a7460; --gran:#7d6450; --keratohyalin:#e0c0a0; --epi:#7e6352; --basal:#9a6a50; --stem:#e8b83a; --nuc:#f0d8c8; --mel:#2e1a0e; --lang:#4a95ec; --merkel:#e8c040;
+--derm:#6e4a44; --derm-2:#7a564e; --collagen:#a06a58; --fib:#c88a70; --mast:#b080d0; --fat:#7a6a3a; --fat-bg:#665830; --fat-line:#9a8650; --follicle:#8a6a58; --hair:#d8c0a8;
+--seb:#9a8650; --arrector:#e07a6a; --apo:#a080c0; --sweat-g:#4a7aa0; --sweat:#6ab0ec; --nerve:#e8b83a; --symp:#45bfb0; --meiss:#8a7a48; --pacini:#7a6c54; --pacini-2:#8a7a5e; --ruff:#9a8450;
+--art:#ec6a5c; --vein:#8090e0; --cap:#ec7a6a; --rbc:#ec5a50; --ava:#d070a0; --blood:#e0584e; --smooth:#9a5a52; --flush:#c83a3e; --pale:#8a827c; --lipid:#e8a040;
+--core:#f08050; --skin-t:#8a6a58; --skin-l:#d8a880; --heat-in:#f08050; --heat-out:#f0aa50; --cold:#5aa0e0; --air:#26323a; --water:#2a5a78; --sun:#e8b83a;
+--sa1:#ec6a5c; --ra1:#4a95ec; --pc:#a98ae0; --sa2:#3fc896; --pain:#ec6a5c; --ab:#4a95ec; --inhib:#3fc896; --proj:#f0a040; --desc:#a98ae0; --horn:#3a3040;
+--uvb:#a98ae0; --uva:#d880b0; --screen:#6a6640; --vitd:#e8b83a; --dna:#c0a0f0; --liver:#b0645c; --kidney:#b8705e;
+--clot:#c05040; --neut:#a98ae0; --macro:#5cc4b4; --gran-t:#c06a6a; --burn1:#a06060; --burn2:#d05a44; --burn3:#4a3a30;
+--ok:#3fc896; --warn:#ec6a5c; --warn-pale:#8a5040;
+}
 }
 .p-label{ font:500 12px var(--sans); fill:var(--muted); pointer-events:none; }
 .p-label.in{ fill:var(--ink); font-weight:600; }
@@ -72,9 +72,9 @@ summary{cursor:pointer;font-weight:600}
 .faceInputs output{font-weight:400;color:var(--muted)}
 #faceLab details{padding-top:.6rem}
 @media(max-width:740px) and (min-height:740px){
-  #faceLab main>section:first-child{position:sticky;top:-105px;z-index:1}
-  #faceLab #structure{font-size:.8rem;margin:0;padding:.5rem}
-  #faceLab label input{scroll-margin-top:60vh}
+#faceLab main>section:first-child{position:sticky;top:-105px;z-index:1}
+#faceLab #structure{font-size:.8rem;margin:0;padding:.5rem}
+#faceLab label input{scroll-margin-top:60vh}
 }
 #careLab .careNumber{border-top:1px solid var(--line);margin:0;padding-top:.7rem;display:flex;justify-content:space-between;font-size:.9rem}
 .careNumber strong{font-variant-numeric:tabular-nums}
@@ -87,12 +87,12 @@ summary{cursor:pointer;font-weight:600}
 .careNotes{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin:1.35rem 0}
 #careLab details{padding-top:.8rem;border-top:1px solid var(--line)}
 @media(max-width:740px){
-  #careLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
-  #careLab .pair section{padding:.45rem}
-  #careLab .pair h3{min-height:3.9em;font-size:1rem}
-  #careLab .careNumber{display:block;font-size:.8rem;min-height:5em}
-  #careLab .careNumber strong{font-size:1rem}
-  #careLab .careNotes{grid-template-columns:1fr;gap:.5rem}
+#careLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+#careLab .pair section{padding:.45rem}
+#careLab .pair h3{min-height:3.9em;font-size:1rem}
+#careLab .careNumber{display:block;font-size:.8rem;min-height:5em}
+#careLab .careNumber strong{font-size:1rem}
+#careLab .careNotes{grid-template-columns:1fr;gap:.5rem}
 }
 #hormoneLab{--hRose:#ad4546}
 @media(prefers-color-scheme:dark){#hormoneLab{--hRose:#f5988c}}
@@ -110,9 +110,9 @@ summary{cursor:pointer;font-weight:600}
 #hStatus,#hPart{background:var(--bg);border-radius:10px;font-size:.9rem;padding:.85rem}
 #hormoneLab details{padding-top:.8rem;border-top:1px solid var(--line)}
 @media(max-width:930px){
-  #hormoneLab main{grid-template-columns:1fr}
-  #hormoneLab .hYears{padding:0;margin:0}
-  #hormoneLab .fig-tools button{padding:4px 8px}
+#hormoneLab main{grid-template-columns:1fr}
+#hormoneLab .hYears{padding:0;margin:0}
+#hormoneLab .fig-tools button{padding:4px 8px}
 }
 #acneLab main{margin:1rem 0}
 #acneLab .pSurface{display:grid;grid-template-columns: minmax(110px,40%) 1fr;gap:1.15rem;margin:1.4rem 0}
@@ -125,15 +125,15 @@ summary{cursor:pointer;font-weight:600}
 #acneLab details{padding-top:.8rem;border-top:1px solid var(--line)}
 #acneLab>div.fig-tools{margin:1rem 0}
 @media(max-width:740px){
-  #acneLab .fig-tools button{padding:4px 8px}
-  #acneLab .pSurface{gap:.65rem;font-size:.88rem;margin:.75rem 0}
-  #acneLab .pSurface h3{font-size:1.08rem}
+#acneLab .fig-tools button{padding:4px 8px}
+#acneLab .pSurface{gap:.65rem;font-size:.88rem;margin:.75rem 0}
+#acneLab .pSurface h3{font-size:1.08rem}
 }
 @media(max-width:930px){
-  #acneLab main{grid-template-columns:1fr}
-  #acneLab .pSurface{grid-template-columns:minmax(95px,28%) 1fr;margin:.5rem 0}
-  #acneLab .pControls{margin:0;padding:.6rem 0}
-  #acneLab #pCut{margin:0}
+#acneLab main{grid-template-columns:1fr}
+#acneLab .pSurface{grid-template-columns:minmax(95px,28%) 1fr;margin:.5rem 0}
+#acneLab .pControls{margin:0;padding:.6rem 0}
+#acneLab #pCut{margin:0}
 }
 #pigLab main{margin:1rem 0}
 #mPair{display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center;margin:1.2rem 0}
@@ -142,9 +142,9 @@ summary{cursor:pointer;font-weight:600}
 #pigLab .fig-tools{margin:.75rem 0}
 #pigLab .hTicks{display:flex;justify-content:space-between}
 @media(max-width:930px){
- #pigLab main{grid-template-columns:1fr}
- #pigLab .fig-tools button{padding:5px 8px}
- #mPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
+#pigLab main{grid-template-columns:1fr}
+#pigLab .fig-tools button{padding:5px 8px}
+#mPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
 }
 #redLab main{margin:1rem 0}
 #rPair{display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center;margin:1.2rem 0}
@@ -153,11 +153,11 @@ summary{cursor:pointer;font-weight:600}
 #redLab .fig-tools{margin:.75rem 0}
 #redLab .hTicks{display:flex;justify-content:space-between}
 @media(max-width:930px){
- #redLab main{grid-template-columns:1fr}
- #redLab .fig-tools button{padding:5px 8px}
- #rPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
+#redLab main{grid-template-columns:1fr}
+#redLab .fig-tools button{padding:5px 8px}
+#rPair{grid-template-columns:31% 1fr;font-size:.92rem;margin:.5rem 0}
 }
-#rHeat[aria-pressed=true]{background:#9e3b2b;color:white;border-color:#9e3b2b} #rTry{padding:.75rem;border-left:3px solid #b75a47;background:var(--bg)}
+#rHeat[aria-pressed=true]{background:#9e3b2b;color:white;border-color:#9e3b2b}
 #glowLab .pair p{min-height:0;color:var(--muted)}
 #glowLab small{display:block;margin:.5rem 0 1rem}
 #glowLab .gInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
@@ -166,14 +166,14 @@ summary{cursor:pointer;font-weight:600}
 #glowLab .hTicks{font-weight:400}
 #gNote{border-left:3px solid var(--accent);background:var(--surface);padding:.85rem 1rem}
 @media(max-width:740px){
- #glowLab .pair,#glowLab .gInputs{grid-template-columns:1fr 1fr;gap:.45rem}
- #glowLab .pair section{padding:.45rem}
- #glowLab .pair h3{font-size:1rem}
- #glowLab .pair p,#glowLab .hTicks{font-size:.77rem}
- #glowLab label{font-size:.9rem}
- #glowLab label:last-child{grid-column:1/3}
- #glowLab button{padding:5px 8px}
- #glowLab .careNotes{grid-template-columns:1fr}
+#glowLab .pair,#glowLab .gInputs{grid-template-columns:1fr 1fr;gap:.45rem}
+#glowLab .pair section{padding:.45rem}
+#glowLab .pair h3{font-size:1rem}
+#glowLab .pair p,#glowLab .hTicks{font-size:.77rem}
+#glowLab label{font-size:.9rem}
+#glowLab label:last-child{grid-column:1/3}
+#glowLab button{padding:5px 8px}
+#glowLab .careNotes{grid-template-columns:1fr}
 }
 #elasticLab .pair h3{border-left:4px solid #299a8d;padding-left:.55rem}
 #elasticLab #elTitleB{border-color:#de7950}
@@ -186,13 +186,13 @@ summary{cursor:pointer;font-weight:600}
 #elPlay{background:var(--ink);color:var(--bg)}
 #elRead{background:var(--surface);padding:.9rem;border-radius:10px}
 @media(max-width:740px){
- #elasticLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
- #elasticLab .pair section{padding:.45rem}
- #elasticLab .pair h3{font-size:.96rem;min-height:2.6em}
- #elasticLab .pair p{font-size:.8rem}
- #elasticLab .elPanel,#elasticLab .careNotes{grid-template-columns:1fr;gap:.6rem}
- #elasticLab button{padding:5px 8px}
- #elGraph{height:54px}
+#elasticLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+#elasticLab .pair section{padding:.45rem}
+#elasticLab .pair h3{font-size:.96rem;min-height:2.6em}
+#elasticLab .pair p{font-size:.8rem}
+#elasticLab .elPanel,#elasticLab .careNotes{grid-template-columns:1fr;gap:.6rem}
+#elasticLab button{padding:5px 8px}
+#elGraph{height:54px}
 }
 #expressionLab main{grid-template-columns:1.35fr 1fr;margin:1rem 0}
 #expressionLab label{display:block;font-weight:600;margin-top:1.4rem}
@@ -201,9 +201,9 @@ summary{cursor:pointer;font-weight:600}
 #xPlay{background:var(--ink);color:var(--bg)}
 #expressionLab h3{margin-bottom:0;font:600 1.25rem var(--serif)}
 @media(max-width:930px){
- #expressionLab main{grid-template-columns:1fr}
- #expressionLab button{padding:5px 8px}
- #expressionLab label{margin-top:.7rem}
+#expressionLab main{grid-template-columns:1fr}
+#expressionLab button{padding:5px 8px}
+#expressionLab label{margin-top:.7rem}
 }
 #supportLab .faceInputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 #supportLab small{display:block;margin:.5rem 0}
@@ -211,11 +211,11 @@ summary{cursor:pointer;font-weight:600}
 #supportLab .pair section+section h3{border-color:#de7950}
 #sLegend,#sFinding{background:var(--surface);padding:.8rem;border-radius:10px;font-size:.94rem}
 @media(max-width:850px){
- #supportLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
- #supportLab .pair section{padding:.4rem}
- #supportLab .pair h3{font-size:.96rem}
- #supportLab .faceInputs,#supportLab .careNotes{grid-template-columns:1fr;gap:.75rem}
- #supportLab button{padding:5px 8px}
+#supportLab .pair{grid-template-columns:1fr 1fr;gap:.45rem}
+#supportLab .pair section{padding:.4rem}
+#supportLab .pair h3{font-size:.96rem}
+#supportLab .faceInputs,#supportLab .careNotes{grid-template-columns:1fr;gap:.75rem}
+#supportLab button{padding:5px 8px}
 }
 #ingredientLab main{margin:1rem 0;grid-template-columns:1.16fr 1fr}
 #ingredientLab h3{margin:1.1rem 0 .4rem;font:600 1.24rem var(--serif)}
@@ -224,11 +224,13 @@ summary{cursor:pointer;font-weight:600}
 #inKey{font-size:.84rem;color:var(--muted)}
 #inGuide{padding:.75rem;background:var(--bg);border-radius:8px;font-size:.94rem}
 @media(max-width:930px){
- #ingredientLab main{grid-template-columns:1fr}
- #ingredientLab button{padding:5px 8px}
+#ingredientLab main{grid-template-columns:1fr}
+#ingredientLab button{padding:5px 8px}
 }
 .dare{margin:.9rem 0;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
 .dare p{margin:0 0 .6rem}
 .dare .fig-tools,#faceLab .dare .fig-tools{margin:0}
 section .dare{background:var(--bg)}
 .dare [hidden],.onCase .caseHide,.onCase .faceInputs label:not(:nth-child(3)){display:none}
+.unnamed h3{border-color:transparent!important}
+.dare p:has(+[hidden]){margin:0}

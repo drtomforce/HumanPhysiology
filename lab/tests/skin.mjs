@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkMyths(browser,base,dir,timed);
   await checkIngredients(browser,base,dir,timed);
   await checkSupport(browser,base,dir,timed);
   await checkExpression(browser,base,dir,timed);
@@ -185,6 +186,12 @@ async function checkFace(browser,base,dir,timed){
     await page.click("#faceReset");
     assert(count<=5000 && count>0);
     await page.screenshot({path:join(dir,"face-"+width+".png")});
+    // A still face is drawn again, sharper.
+    assert(await page.evaluate(async()=>{
+      const {node,draw}=faceModel;draw();const quick=node.toDataURL();
+      await new Promise(done=>setTimeout(done,600));
+      return node.toDataURL()!==quick;
+    }));
     await page.locator("#portrait").press("ArrowRight");
     assert.equal(await page.evaluate(()=>faceModel.cam.yaw),-4);
     const turns=await page.evaluate(()=>{
@@ -197,6 +204,13 @@ async function checkFace(browser,base,dir,timed){
         el.value=n;el.dispatchEvent(new Event("input",{bubbles:true}));draw();
       };
       const same=(test,msg)=>{if(!test) throw Error(msg)};
+      // The far ear stays behind the head: moving it inside changes nothing.
+      focusPart("skin");cam.yaw=60;draw();
+      const seen=node.toDataURL(), kept=mesh.hp.slice(), ear=(mesh.n-120)*3;
+      for(let i=ear;i<mesh.hp.length;i+=3) if(mesh.hp[i]>0){mesh.hp[i]=mesh.hp[i+1]=mesh.hp[i+2]=0}
+      same(mesh.hp.some((x,i)=>x!==kept[i]),"no far ear");
+      draw();same(node.toDataURL()===seen,"far ear shows through");
+      mesh.hp.set(kept);
       focusPart("skin");draw();
       const shape=mesh.hp.slice(), original=node.toDataURL();
       const unchanged=()=>shape.every((x,i)=>x===mesh.hp[i]);
@@ -610,6 +624,11 @@ async function checkRedness(browser,base,dir,timed){
     await page.screenshot({path:join(dir,"redness-rosacea-"+width+".png"),fullPage:true});
     await page.locator("#rCut").press("ArrowRight");
     assert.equal(await page.evaluate(()=>rednessModel.cam.yaw),-10);
+    await page.click("#rGuess");
+    await page.click("[data-red=rosacea]");
+    assert.match(await page.textContent("#rAsk"),/Not this one/);
+    await page.click("[data-red=base]");
+    assert.match(await page.textContent("#rAsk"),/This one does/);
     await page.click("#rReset");
     assert.deepEqual(await page.evaluate(()=>rednessModel.state),{kind:"base",tone:2,phase:.21,heat:true,hidden:false});
     await page.click("#rPlay");
@@ -760,6 +779,16 @@ async function checkElasticity(browser,base,dir,timed){
     await shot("recover");
     await page.locator("#elTime").fill("100");
     assert((await heights()).every(x=>Math.abs(x)<.00001));
+    // Unnamed samples: neither title nor text gives them away before the guess.
+    for(const [random,older] of [[.1,0],[.9,1]]) for(const guess of [0,1]){
+      await page.evaluate(n=>{Math.random=()=>n},random);
+      await page.click("#elStart");
+      assert.deepEqual(await page.locator(".pair h3").allTextContents(),["Sample 1","Sample 2"]);
+      assert.equal(await page.textContent("#elDescA")+await page.textContent("#elDescB"),"");
+      await page.click("[data-guess='"+guess+"']");
+      assert.match(await page.textContent("#elAsk"),new RegExp((guess===older?"^Yes":"^Look again")+".*Sample "+(older+1)+" is the older"));
+      assert.match(await page.locator(".pair h3").nth(older).textContent(),/Older adult/);
+    }
     await page.click('[data-elastic="firm"]');
     const [e,f]=await heights();assert(e<f);
     await page.locator("#elTime").fill("25");
@@ -928,6 +957,12 @@ async function checkSupport(browser,base,dir,timed){
     await shot("fat");
     await page.click("[data-support=jaw]");
     await shot("jaw");
+    assert(await page.evaluate(async()=>{
+      const {left:{node},draw}=supportModel;draw();const quick=node.toDataURL();
+      await new Promise(done=>setTimeout(done,600));
+      // A small phone canvas is already drawn at its full size.
+      return node.width<=168||node.toDataURL()!==quick;
+    }),"sharp when still");
     await page.locator("#sA").press("ArrowRight");
     assert.equal(await page.evaluate(()=>supportModel.cam.yaw),8);
     await page.click("#sMatch");
@@ -1033,4 +1068,33 @@ async function checkIngredients(browser,base,dir,timed){
     await page.close();
     assert.deepEqual(errors,[]);
   }
+}
+
+// Each card gives its verdict and turns the figure to the evidence.
+async function checkMyths(browser,base){
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.stack));
+  page.setDefaultTimeout(5000);
+  const state=model=>page.evaluate(m=>window[m].state,model);
+  for(const [file,model,truths,shows] of [
+    ["acne","acneModel",[0,1,1],[s=>s.kind==="open",s=>s.kind==="closed",s=>s.kind==="clear"&&s.oil===2]],
+    ["pigment","pigmentModel",[0,0,1],[s=>s.kind==="base"&&s.tone===4,s=>s.kind==="sun"&&s.tone===2,s=>s.kind==="mark"]],
+    ["ingredients","ingredientModel",[1,0,0],[s=>s.kind==="aha",s=>s.kind==="b3",s=>s.kind==="retinoid"]],
+    ["hormones","hormoneModel",[1,0,0],[s=>s.index===80&&!s.flush,s=>s.flush&&s.index===80,s=>s.dry&&!s.flush&&s.index===80]]
+  ]){
+    await page.goto(base+"/skin/"+file+".html");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),file);
+    for(let i=0;i<3;i++){
+      // The first answer is wrong, the others right.
+      await page.click("[data-myth='"+(i?truths[i]:1-truths[i])+"']");
+      assert.match(await page.textContent("#myth"),new RegExp("^"+(i?"Yes, it is ":"It is ")+(truths[i]?"true":"a myth")));
+      assert(shows[i](await state(model)),file+" "+i);
+      if(i===2) assert.match(await page.textContent("#myth"),/You got 2 of 3/);
+      await page.click("#mythNext");
+    }
+    assert.match(await page.textContent("#myth"),/^True or myth/);
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
 }

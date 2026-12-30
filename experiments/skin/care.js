@@ -90,14 +90,17 @@ marks.hp[i*6+2]=marks.hp[i*6+5]=z*(i%2?.4:-.4);
 marks.hp[i*6+4]=y;
 }
 }
+let floor;
 function plane(index,map,shade){
 const f=faces[index],a=2*f[0],b=2*f[1],d=2*f[3];
 const width=map.canvas.width,height=map.canvas.height;
 ctx.save();
 ctx.transform((s[b]-s[a])/width,(s[b+1]-s[a+1])/width,
 (s[d]-s[a])/height,(s[d+1]-s[a+1])/height,s[a],s[a+1]);
-ctx.drawImage(map.canvas,0,0);
-if(index===5){ctx.fillStyle="#bc785c";ctx.fillRect(0,0,width,height)}
+if(index===5){
+if(!floor){floor=texture(width,height);tissue(floor,"bare",true)}
+ctx.drawImage(floor.canvas,0,0);ctx.fillStyle="#5b141438";ctx.fillRect(0,0,width,height);
+}else ctx.drawImage(map.canvas,0,0);
 if(type==="filter" && (index===2||index===3) && (index===2?fraction()>0:fraction()===1)){
 ctx.fillStyle="#328984";ctx.fillRect(0,0,width,11);
 }
@@ -134,6 +137,7 @@ const scale=scene.begin(w,h,centre);
 scene.xform(block.hp,block.cp,s,8,false);
 ctx.clearRect(0,0,w,h);
 if(cam.pitch<0) particles(scale);
+else skinLook.ground(ctx,s,2,3,6);
 const angle=cam.yaw*Math.PI/180;
 plane(Math.cos(angle)>0?0:1,front,null);
 plane(Math.sin(angle)>0?2:3,side,"#52221c42");

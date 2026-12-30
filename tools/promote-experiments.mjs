@@ -36,7 +36,7 @@ for (const [id, name] of all){
   const where = `skin/${id === "compare" ? "index" : id}.html`; let html = lab(where);
   if (id === "compare")   /* the first half of the lab's own start page. The other half is the page's 2D figure beside a 3D model of it */
     html = swap(html, [
-      [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="appearance.js"></script>\n</html>\n`],
+      [/<h1>[\s\S]*?<\/nav>\n/, ""], [/<h2 id="anatomy">[\s\S]*$/, `<script src="../shared/r3d.js"></script><script src="base.js"></script><script src="look.js"></script><script src="appearance.js"></script>\n</html>\n`],
       [/<h2>(How do age.*?)<\/h2>/, "<h1>How do age and sunlight change skin?</h1>"], [" The anatomy experiment below has its own controls.", ""]
     ], where);
   html = swap(html, [...head(`${name} · Hands-on`), [HEADER, bar(id)], ["<h1>", `<p class="kicker">${name}</p>\n<h1>`]], where).replaceAll('href="index.html#compare"', 'href="compare.html"');
@@ -83,7 +83,7 @@ out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/
 for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^\s+/gm, "").replace(/^\/\/.*\n|^\/\*.*\*\/\n/gm, "").replace(/[ \t]+\/\*[^*]*\*\/$/gm, ""));   /* readers need not download the comments or the indentation */
 /* the shared colours are the whole site's. Leave out those no experiment names */
 { const all = [...out.values()].join("\n") + ["host.js", "host.skin.js", "host.css"].map(f => readFileSync(join(root, "experiments", f), "utf8")).join("\n");
-  out.set("shared/style.css", out.get("shared/style.css").replace(/(--[\w-]+):[^;}]*;[ ]?/g, (rule, name) => all.split(name).some((_, i, parts) => i && /[(\s]$/.test(parts[i - 1]) && /^\s*[),]/.test(parts[i])) || all.includes(`"${name}"`) ? rule : "").replace(/^\s*\n/gm, "")
+  for (const f of ["shared/style.css", "skin/skin.css"]) out.set(f, out.get(f).replace(/(--[\w-]+):[^;}]*;[ ]?/g, (rule, name) => all.split(name).some((_, i, parts) => i && /[(\s]$/.test(parts[i - 1]) && /^\s*[),]/.test(parts[i])) || all.includes(`"${name}"`) ? rule : "").replace(/^\s*\n/gm, "")
     .replace(/^:root\{\n\}\n|^@media \(prefers-color-scheme: dark\)\{\n:root:not\(\[data-theme="light"\]\)\{\n\}\n\}\n/gm, "")); }
 
 const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);

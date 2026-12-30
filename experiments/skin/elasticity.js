@@ -2,6 +2,7 @@
 const by=id=>document.getElementById("el"+id);
 const cam={yaw:-18,pitch:19,spin:false},motion=matchMedia("(prefers-reduced-motion: reduce)");
 const state={mode:"age",load:4,t:0,playing:false};
+let held=null;
 const {sin,cos,exp,PI}=Math,rad=PI/180,N=innerWidth<640?48:80;
 const cases={
 firm:["Greater resistance","Less resistance","Apply the same pull. Compare the height of the folds before release.","The same pull produces a smaller fold here.","This sample lifts further. Both recover the same fraction of their lift at each step.","The two samples differ in resistance. Their recovery rates match."],
@@ -24,6 +25,20 @@ ridge[i]=exp(-3.9*x*x)*(1-x*x/2.56);
 pull[i]=.38*x*exp(-1.6*x*x)*(1-x*x/2.56);
 }
 const shades=Array.from({length:65},(_,i)=>'rgb('+(177+i)+','+(103+i)+','+(73+i)+')');
+const end=document.createElement("canvas");end.width=240;end.height=160;
+{
+const p=end.getContext("2d");
+p.fillStyle="#d98a70";p.fillRect(0,0,240,160);
+for(let r=0;r<5;r++) for(let x=r%2?9:22;x<240;x+=27){
+const y=42+25*r+4*sin(x);
+skinLook.ball(p,x,y,8,"#ffc9b0","#cf6a58","#a0453d");
+if((x+r)%4===1) skinLook.ball(p,x+13,y+9,3,"#5fb0a4","#206860","#123f3a");
+}
+p.fillStyle="#ffda99";p.fillRect(0,0,240,20);
+p.strokeStyle="#bc644c";p.lineWidth=5;p.beginPath();
+for(let x=0;x<=240;x+=4) p.lineTo(x,23+3*sin(x/7));
+p.stroke();skinLook.depth(p,240,160);p.fillStyle="#52221c30";p.fillRect(0,0,240,160);
+}
 function patch(node,b){
 const ctx=node.getContext("2d"),scene=R3D.scene(cam,p=>p,1e8);
 const centre={c:[0,.16,0],r:1.55};
@@ -74,7 +89,10 @@ const uv=b&&state.mode==="uv",age=b&&state.mode==="age";
 ctx.beginPath();
 for(let i=0;i<=N;i++) ctx.lineTo(s[8*i+off],s[8*i+off+1]);
 for(let i=N;i>=0;i--) ctx.lineTo(s[8*i+off+4],s[8*i+off+5]);
-ctx.closePath();ctx.fillStyle="#eca482";ctx.fill();
+ctx.closePath();
+const body=ctx.createLinearGradient(0,s[8*(N/2)+off+1],0,Math.max(s[off+5],s[8*N+off+5]));
+body.addColorStop(0,"#f6b592");body.addColorStop(1,"#d9826b");
+ctx.fillStyle=body;ctx.fill();
 ctx.save();ctx.clip();
 ctx.lineCap="round";
 line(off,.065,0,0,0,"#ffda99",scale*.17,false,amount);
@@ -88,14 +106,75 @@ line(off,depth-.008,.044,43,r*2,"#ffb398",scale*.022,uv,amount);
 for(let r=0;r<3;r++) line(off,.34+.23*r,uv?.117:.062,uv?95:27,3*r,"#206860",scale*(uv?.027:.021),false,amount);
 ctx.restore();
 }
+function crest(){
+const k=4*N;
+return [(s[k]+s[k+2])/2,(s[k+1]+s[k+3])/2];
+}
+const upright=()=>Math.abs(cam.pitch)<55;
+function finger(side,scale){
+if(!upright()||state.t>.12) return;
+const face=cos(cam.yaw*rad),[x,y]=crest(),tx=x+scale*side*face*(.25+4*state.t),ty=y+scale*(.1-3*state.t);
+const lean=.42*side*face,size=Math.hypot(lean,.91),ux=lean/size,uy=-.91/size,at=(d,e)=>[tx+scale*(ux*d-uy*side*e),ty+scale*(uy*d+ux*side*e)];
+ctx.lineCap="round";
+const round=ctx.createLinearGradient(...at(.5,-.24),...at(.5,.24));
+round.addColorStop(0,"#2b7a73");round.addColorStop(.65,"#4db3a8");round.addColorStop(1,"#318a82");
+for(const [c,width] of [["#23645f",.5],[round,.46]]){
+ctx.strokeStyle=c;ctx.lineWidth=width*scale;ctx.beginPath();
+ctx.moveTo(tx,ty);ctx.lineTo(...at(4,0));ctx.stroke();
+}
+ctx.strokeStyle="#8fd3ca";ctx.lineWidth=.08*scale;ctx.beginPath();
+ctx.moveTo(...at(.05,.1));ctx.lineTo(...at(.42,.1));ctx.stroke();
+ctx.strokeStyle="#2c7d76";ctx.lineWidth=.03*scale;
+for(const d of [.58,.66]){
+ctx.beginPath();ctx.moveTo(...at(d,-.19));ctx.quadraticCurveTo(...at(d-.06,0),...at(d,.19));ctx.stroke();
+}
+}
+function handle(){
+if(!upright()||held||state.t>0&&state.t<1) return;
+const [x,y]=crest();
+ctx.beginPath();ctx.arc(x,y,Math.min(13,.17*size),0,2*PI);ctx.fillStyle="#fffdf8ee";ctx.fill();
+ctx.strokeStyle="#1f6d66";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();
+for(const d of [-1,1]){const u=Math.min(4,.05*size);ctx.moveTo(x-u,y+u*d);ctx.lineTo(x,y+2*u*d);ctx.lineTo(x+u,y+u*d)}
+ctx.stroke();
+}
+function grabs(e){
+const box=node.getBoundingClientRect(),[x,y]=crest();
+return upright()&&Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y)<34;
+}
+node.addEventListener("pointerdown",e=>{
+if(held||!e.isPrimary||e.button>0||!grabs(e)) return;
+e.stopImmediatePropagation();stop();
+const part=state.mode==="firm"&&!b?.64:1;
+held={id:e.pointerId,y:e.clientY,from:lift(b,state.t)/part,part,unit:size*cos(cam.pitch*rad)};
+try{node.setPointerCapture(e.pointerId)}catch(_){}
+tug(e);
+});
+function tug(e){
+const peak=held.from+(held.y-e.clientY)/held.unit/held.part;
+state.load=(Math.max(.02,Math.min(1.2,peak))-.23)/.19;
+state.t=0;play(false);curves();dirty=true;
+}
+node.addEventListener("pointermove",e=>{
+if(held?.id===e.pointerId) tug(e);
+else if(!held) node.style.cursor=grabs(e)?"ns-resize":"";
+});
+for(const type of ["pointerup","pointercancel","lostpointercapture"]) node.addEventListener(type,e=>{
+if(held?.id!==e.pointerId) return;
+held=null;release();
+});
+let size=100;
 function draw(){
 if(!visible||!w) return;
 const amount=lift(b,state.t),yaw=cam.yaw*rad,pitch=cam.pitch*rad;
 shape(amount);
 centre.r=Math.max(1.48,1.82*h/w,(1.6*Math.abs(sin(yaw))+.74*Math.abs(cos(yaw)))*Math.abs(sin(pitch))+1.16*cos(pitch));
-const scale=scene.begin(w,h,centre);
+const scale=size=scene.begin(w,h,centre);
 scene.xform(p,mesh.cp,s,mesh.n,false);
 ctx.clearRect(0,0,w,h);ctx.lineJoin="round";ctx.lineWidth=.85;
+const far=sin(yaw)>0?1:-1;
+if(cam.pitch>0) skinLook.ground(ctx,s,2,4*N+2,3);
+finger(far,scale);ctx.lineJoin="round";ctx.lineWidth=.85;
 const side=sin(yaw)>0?0:8*N;
 const off=cos(yaw)>=0?0:2;
 for(let j=0;j<N;j++){
@@ -103,9 +182,15 @@ const i=side===0?N-1-j:j,a=i*8+(cam.pitch<0?4:0);
 const slope=(p[12*i+13]-p[12*i+1])/(p[12*i+12]-p[12*i]);
 const shade=Math.round(32+31*slope/Math.sqrt(1+slope*slope));
 quad(a,a+2,a+10,a+8,cam.pitch<0?"#ba6450":shades[shade]);
+const u=648/N,o=i*u;
+ctx.save();ctx.transform((s[a+8]-s[a])/u,(s[a+9]-s[a+1])/u,(s[a]-s[a+2])/324,(s[a+1]-s[a+3])/324,s[a+2],s[a+3]);
+ctx.drawImage(cam.pitch<0?skinLook.under("fibres"):skinLook.relief(),o,0,u,324,0,0,u,324);ctx.restore();
 }
-quad(side,side+2,side+6,side+4,"#c87a61");
+ctx.save();
+ctx.transform((s[side+2]-s[side])/240,(s[side+3]-s[side+1])/240,(s[side+4]-s[side])/160,(s[side+5]-s[side+1])/160,s[side],s[side+1]);
+ctx.drawImage(end,0,0);ctx.restore();
 section(off,amount,scale);
+finger(-far,scale);handle();
 }
 R3D.turnable(node,{turn,start:stop});
 node.onkeydown=e=>{
@@ -187,6 +272,10 @@ by("TitleA").textContent="A · "+info[0];by("TitleB").textContent="B · "+info[1
 by("Task").textContent=info[2];by("DescA").textContent=info[3];by("DescB").textContent=info[4];
 by("Read").textContent=info[5]+" Drag the recovery slider to inspect any moment.";
 by("LoadText").textContent=state.mode==="firm"?"Pull on both samples":"Pinch height on both samples";
+curves();
+if(puzzle) names();
+}
+function curves(){
 by("Load").value=state.load;
 for(const id of ["A","B"]){
 let d="";
@@ -194,11 +283,10 @@ for(let j=0;j<=100;j++) d+=(j?"L":"M")+(5+3.9*j)+" "+(67-51*lift(id==="B",j/100)
 by("Trace"+id).setAttribute("d",d);
 }
 marker();
-if(puzzle) names();
 }
 for(const b of document.querySelectorAll("[data-elastic]")) b.onclick=()=>{settle();state.mode=b.dataset.elastic;pinch()};
 by("Load").oninput=()=>{state.load=+by("Load").value;pinch()};
-by("Lift").onclick=pinch;
+by("Lift").onclick=()=>{state.load=+by("Load").value;pinch()};
 by("Play").onclick=()=>{if(state.t===1) state.t=0;play(!state.playing);dirty=true};
 time.oninput=()=>{state.t=+time.value/100;play(false);dirty=true};
 settle();

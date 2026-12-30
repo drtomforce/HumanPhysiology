@@ -18,7 +18,7 @@
 <button data-hview="0">Front</button><button data-hview="-65">Left</button><button data-hview="65">Right</button><button data-hview="180">Back</button><button data-hview="above">Above</button><button data-hview="below">Below</button><button id="hSpin" aria-pressed="false">Spin</button>
 </div>
 <canvas id="hSkin" height="380" tabindex="0" role="img" aria-label="Magnified skin with collagen fibres, blood vessels and a coiled sweat gland" aria-describedby="hStatus" data-export-name="Skin through menopause"></canvas>
-<small>Drag or use arrow keys to turn. The dermis is transparent so you can follow the fibres.</small>
+<small>Tap a part to name it. Drag or use arrow keys to turn. The dermis is transparent so you can follow the fibres.</small>
 <div class="fig-tools" role="group" aria-label="Inspect a structure">
 <button data-hpart="collagen">Collagen</button><button data-hpart="vessel">Blood vessels</button><button data-hpart="gland">Sweat gland</button><button data-hpart="surface">Outer layer</button>
 </div>
@@ -56,7 +56,7 @@
 <p>Further reading includes <a href="https://doi.org/10.2147/CCID.S333663">Lephart and Naftolin (2022)</a> and the site’s <a href="../../organs/reproductive.html?scenario=menopause">menopause scenario</a>.</p>
 </details>
 </article>
-<script src="../shared/r3d.js"></script><script src="hormones.js"></script><script src="myths.js"></script>
+<script src="../shared/r3d.js"></script><script src="look.js"></script><script src="touch.js"></script><script src="hormones.js"></script><script src="myths.js"></script>
 <script>skinMyths([
 ["Collagen falls faster after menopause.",true,"About 2% a year is reported, against about 1% in adults generally. After ten years this model reaches 80 instead of 90.",
  ()=>{skinShow('#hReset')}],
@@ -65,6 +65,7 @@
  ()=>{skinShow('#hReset');skinShow('#hFlush')}],
 
 ["Dry skin means the collagen has gone.",false,"Dryness is in the outer layer, and collagen lies deeper. The surface here is drier with the same collagen as before.",
- ()=>{skinShow('#hReset');skinShow('#hDry')}]
+ ()=>{skinShow('#hReset');skinShow('#hDry')}],
+["Which part cools you in a flush?","[data-hpart=gland]","The coiled gland makes sweat, which travels up the duct to the pore. Heat leaves as the sweat evaporates."]
 ]);</script>
 <script src="../host.skin.js"></script></html>

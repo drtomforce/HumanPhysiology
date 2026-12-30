@@ -103,6 +103,7 @@
       scene.xform(base.hp,base.cp,base.sp,4,false);
       ctx.clearRect(0,0,w,h);
       const s=mesh.sp,b=base.sp,yaw=cam.yaw*rad;
+      if(cam.pitch>0) skinLook.ground(ctx,b,0,1,3);
       const offset=cos(yaw)>=0?0:2,lo=offset?6:0,hi=offset?4:2;
       const height=.825*scale*cos(cam.pitch*rad);
       ctx.save();ctx.beginPath();ctx.moveTo(b[lo],b[lo+1]);
@@ -115,9 +116,7 @@
         (b[l]-s[end])/200,(b[l+1]-s[end+1])/200,s[end],s[end+1]);
       ctx.drawImage(edge.canvas,0,0);ctx.fillStyle="#5c240e33";ctx.fillRect(0,0,768,200);ctx.restore();
       if(cam.pitch<0){
-        ctx.fillStyle="#aa6151";ctx.beginPath();
-        for(let i=0;i<8;i+=2) ctx.lineTo(b[i],b[i+1]);
-        ctx.fill();
+        skinLook.floor(ctx,b,"cells",0,1,3);
       }else if(cam.pitch>0){
         for(let j=0;j<count;j++){
           const i=sin(yaw)>0?count-1-j:j,p=4*i;

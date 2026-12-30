@@ -25,6 +25,20 @@ ridge[i]=exp(-3.9*x*x)*(1-x*x/2.56);
 pull[i]=.38*x*exp(-1.6*x*x)*(1-x*x/2.56);
 }
 const shades=Array.from({length:65},(_,i)=>'rgb('+(177+i)+','+(103+i)+','+(73+i)+')');
+const end=document.createElement("canvas");end.width=240;end.height=160;
+{
+const p=end.getContext("2d");
+p.fillStyle="#d98a70";p.fillRect(0,0,240,160);
+for(let r=0;r<5;r++) for(let x=r%2?9:22;x<240;x+=27){
+const y=42+25*r+4*sin(x);
+skinLook.ball(p,x,y,8,"#ffc9b0","#cf6a58","#a0453d");
+if((x+r)%4===1) skinLook.ball(p,x+13,y+9,3,"#5fb0a4","#206860","#123f3a");
+}
+p.fillStyle="#ffda99";p.fillRect(0,0,240,20);
+p.strokeStyle="#bc644c";p.lineWidth=5;p.beginPath();
+for(let x=0;x<=240;x+=4) p.lineTo(x,23+3*sin(x/7));
+p.stroke();skinLook.depth(p,240,160);p.fillStyle="#52221c30";p.fillRect(0,0,240,160);
+}
 function patch(node,b){
 const ctx=node.getContext("2d"),scene=R3D.scene(cam,p=>p,1e8);
 const centre={c:[0,.16,0],r:1.55};
@@ -99,8 +113,8 @@ return [(s[k]+s[k+2])/2,(s[k+1]+s[k+3])/2];
 const upright=()=>Math.abs(cam.pitch)<55;
 function finger(side,scale){
 if(!upright()||state.t>.12) return;
-const [x,y]=crest(),tx=x+scale*side*(.25+4*state.t),ty=y+scale*(.1-3*state.t);
-const ux=side*.42,uy=-.91,at=(d,e)=>[tx+scale*(ux*d-uy*side*e),ty+scale*(uy*d+ux*side*e)];
+const face=cos(cam.yaw*rad),[x,y]=crest(),tx=x+scale*side*face*(.25+4*state.t),ty=y+scale*(.1-3*state.t);
+const lean=.42*side*face,size=Math.hypot(lean,.91),ux=lean/size,uy=-.91/size,at=(d,e)=>[tx+scale*(ux*d-uy*side*e),ty+scale*(uy*d+ux*side*e)];
 ctx.lineCap="round";
 const round=ctx.createLinearGradient(...at(.5,-.24),...at(.5,.24));
 round.addColorStop(0,"#2b7a73");round.addColorStop(.65,"#4db3a8");round.addColorStop(1,"#318a82");
@@ -168,12 +182,13 @@ const i=side===0?N-1-j:j,a=i*8+(cam.pitch<0?4:0);
 const slope=(p[12*i+13]-p[12*i+1])/(p[12*i+12]-p[12*i]);
 const shade=Math.round(32+31*slope/Math.sqrt(1+slope*slope));
 quad(a,a+2,a+10,a+8,cam.pitch<0?"#ba6450":shades[shade]);
-if(cam.pitch<0) continue;
 const u=648/N,o=i*u;
 ctx.save();ctx.transform((s[a+8]-s[a])/u,(s[a+9]-s[a+1])/u,(s[a]-s[a+2])/324,(s[a+1]-s[a+3])/324,s[a+2],s[a+3]);
-ctx.drawImage(skinLook.relief(),o,0,u,324,0,0,u,324);ctx.restore();
+ctx.drawImage(cam.pitch<0?skinLook.under("fibres"):skinLook.relief(),o,0,u,324,0,0,u,324);ctx.restore();
 }
-quad(side,side+2,side+6,side+4,"#c87a61");
+ctx.save();
+ctx.transform((s[side+2]-s[side])/240,(s[side+3]-s[side+1])/240,(s[side+4]-s[side])/160,(s[side+5]-s[side+1])/160,s[side],s[side+1]);
+ctx.drawImage(end,0,0);ctx.restore();
 section(off,amount,scale);
 finger(-far,scale);handle();
 }

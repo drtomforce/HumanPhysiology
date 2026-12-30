@@ -61,6 +61,12 @@
       const x=1.48*sin(theta)*(1-.05*y*y),a=abs(x);
       let r=234,g=166,b=128;
       mask[k]=0;
+      // Short hair from the temples round the back.
+      const hairline=1.36+.13*sin(5*y+1)+.035*sin(61*y)+.02*sin(143*y),side=abs(theta);
+      if(side>hairline){
+        const strand=.8+.2*sin(side*160+4*sin(9*y))*sin(23*y+side*31),edge=min(1,(side-hairline)*9);
+        r+=(92*strand-r)*edge;g+=(60*strand-g)*edge;b+=(44*strand-b)*edge;
+      }
       if(cos(theta)>.2){
         const q=(a-.565)/.36,mid=-.27+.026*q,span=max(0,1-q*q);
         const upper=mid+.115*span,lower=mid-.085*span;
@@ -126,7 +132,14 @@
         if(z<=zbuf[k]) continue;
         zbuf[k]=z;
         const at=3*(Math.round(uu[a]*t+uu[b]*u+uu[c]*v)+size*Math.round(vv[a]*t+vv[b]*u+vv[c]*v));
-        if(cap){pixels[4*k]=177;pixels[4*k+1]=108;pixels[4*k+2]=79;pixels[4*k+3]=255;continue}
+        if(cap){
+          // The cut shows skin, fat and bone round the brain. t is 1 in the middle.
+          const q=1-t,X=t*mesh.hp[3*a]+u*mesh.hp[3*b]+v*mesh.hp[3*c],Z=t*mesh.hp[3*a+2]+u*mesh.hp[3*b+2]+v*mesh.hp[3*c+2];
+          const fold=sin(11*X+3*sin(7*Z))*sin(10*Z+3*sin(8*X)),split=bell(X,.022);
+          const [r,g,b2]=q>.965?[222,150,116]:q>.92?[245,205,118]:q>.89?[176,84,74]:q>.8?[238,224,196]:q>.775?[150,70,66]:
+            [226-52*split-(abs(fold)<.13?44:0),158-58*split-(abs(fold)<.13?46:0),146-52*split-(abs(fold)<.13?40:0)];
+          pixels[4*k]=r;pixels[4*k+1]=g;pixels[4*k+2]=b2;pixels[4*k+3]=255;continue;
+        }
         // The lids move across the eye. Sample the iris in deformed
         // head coordinates so it stays circular as the opening narrows.
         const m=mask[at/3],light=gain[a]*t+gain[b]*u+gain[c]*v;

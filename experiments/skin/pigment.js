@@ -17,7 +17,8 @@ canvas.width=width;canvas.height=height;
 return {canvas,p:canvas.getContext("2d")};
 }
 const scene=R3D.scene(cam,p=>p,1e8);
-const back=texture(648,300),front=texture(648,300),side=texture(324,300),roof=texture(648,324);
+const back=texture(648,300),front=texture(648,300),side=texture(324,300),roof=texture(648,324),floor=texture(648,324);
+const deep=()=>cam.pitch<0?244:300;
 const centre={c:[0,0,0],r:1.69};
 const faces=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[4,5,1,0],[2,3,7,6]];
 const block=scene.mesh("box","epidermis",8,faces);
@@ -82,6 +83,42 @@ body.addColorStop(0,"#b9713f");body.addColorStop(.6,"#7d3c19");body.addColorStop
 dot(p,a,212,29,25,body);dot(p,a,213,15,12,"#3d1c23");dot(p,a-4,209,5,3,"#7c4a57");
 }
 }
+const sources=[[108,0],[324,0],[540,0],[0,162],[216,162],[432,162],[648,162],[108,324],[324,324],[540,324]];
+function units(){
+const p=floor.p;
+p.fillStyle="#b8644f";p.fillRect(0,0,648,324);
+for(let j=0;j<8;j++) for(let i=0;i<14;i++){
+const x=50*i+(j%2?25:0),y=47*j;
+let best=0,near=1e9;
+sources.forEach(([a,b],k)=>{const d=(a-x)**2+(b-y)**2;if(d<near-1){near=d;best=k}});
+skinLook.cell(p,x-24,y-22,48,45,15,["#ffc3a0","#e58d78","#f5d193"][[0,1,2,1,2,0,1,2,0,1][best]]);
+if(near<400) continue;
+skinLook.nucleus(p,x,y,9,8);
+const n=Math.floor(1+state.tone+extra(x/648)*7);
+for(let k=0;k<n;k++) dot(p,x+15*Math.cos(k*2.4),y+14*Math.sin(k*2.4),2.8,2.5,"#502613");
+}
+p.lineCap="round";
+for(const [a,b] of sources){
+for(let k=0;k<6;k++){
+const t=k*Math.PI/3+.3,q=t+.35;
+for(const [c,l] of [["#5f2c14",9],["#b87446",3]]){
+p.strokeStyle=c;p.lineWidth=l;p.beginPath();p.moveTo(a,b);
+p.quadraticCurveTo(a+42*Math.cos(t),b+42*Math.sin(t),a+76*Math.cos(q),b+76*Math.sin(q));p.stroke();
+}
+}
+skinLook.ball(p,a,b,23,"#c98350","#7d3c19","#4a1f0b");dot(p,a,b,11,10,"#3d1c23");
+}
+}
+function deliver(){
+for(const [a,b] of sources) for(let k=0;k<6;k++){
+const t=k*Math.PI/3+.3,q=t+.35,n=boost>0&&busy===a+b*1000?3:1;
+for(let i=0;i<n;i++){
+const u=(state.phase+k*.37+i/n)%1,v=2*u*(1-u)*42,z=u*u*76;
+const x=a+v*Math.cos(t)+z*Math.cos(q),y=b+v*Math.sin(t)+z*Math.sin(q);
+dot(ctx,x,y,5,5,"#ffdd8a");dot(ctx,x,y,3,3,"#371709");
+}
+}
+}
 function surface(){
 const p=roof.p;
 p.fillStyle=tones[state.tone+(state.kind==="sun"?1:0)];p.fillRect(0,0,648,324);
@@ -110,12 +147,13 @@ dot(ctx,a+d*x,y,5,5,"#ffdd8a");dot(ctx,a+d*x,y,3,3,"#371709");
 }
 function plane(index,map,shade){
 const f=faces[index],a=2*f[0],b=2*f[1],d=2*f[3];
-const width=map.canvas.width,height=map.canvas.height;
+const width=map.canvas.width,height=index<4?deep():324;
 ctx.save();
 ctx.transform((s[b]-s[a])/width,(s[b+1]-s[a+1])/width,
 (s[d]-s[a])/height,(s[d+1]-s[a+1])/height,s[a],s[a+1]);
+ctx.beginPath();ctx.rect(0,0,width,height);ctx.clip();
 ctx.drawImage(map.canvas,0,0);
-if(index===5){ctx.fillStyle="#bc785c";ctx.fillRect(0,0,width,height)}
+if(index===5) deliver();
 if(index<2) transfer(index);
 if(shade){ctx.fillStyle=shade;ctx.fillRect(0,0,width,height)}
 ctx.restore();
@@ -124,7 +162,7 @@ function rays(){
 const caught=2+state.tone+(state.kind==="base"?0:1);
 ctx.save();
 const f=faces[0],a=2*f[0],b=2*f[1],d=2*f[3];
-ctx.transform((s[b]-s[a])/648,(s[b+1]-s[a+1])/648,(s[d]-s[a])/300,(s[d+1]-s[a+1])/300,s[a],s[a+1]);
+ctx.transform((s[b]-s[a])/648,(s[b+1]-s[a+1])/648,(s[d]-s[a])/deep(),(s[d+1]-s[a+1])/deep(),s[a],s[a+1]);
 ctx.lineCap="round";
 for(let i=0;i<9;i++){
 const x=36+72*i,stop=(i*4)%9<caught,end=stop?72:98+66*(i%2);
@@ -141,6 +179,7 @@ ctx.restore();
 }
 const at=(i,u,v,reach,name,press)=>{
 const f=faces[i],a=2*f[0],b=2*f[1],d=2*f[3];
+if(!i) v*=300/deep();
 return [s[a]+(s[b]-s[a])*u+(s[d]-s[a])*v,s[a+1]+(s[b+1]-s[a+1])*u+(s[d+1]-s[a+1])*v,reach*w/500,name,press];
 };
 function shine(){sun=2.6;view(cam.yaw,Math.max(8,Math.min(40,cam.pitch)))}
@@ -148,10 +187,11 @@ function spots(){
 const list=[],angle=cam.yaw*Math.PI/180;
 if(cam.pitch>12) list.push(...[.2,.5,.8].map(u=>at(4,u,.5,50,"Shine UV",()=>{if(Math.cos(angle)<.3) view(-18,24);shine()})));
 const cell=key=>()=>document.querySelector("[data-cell="+key+"]").click();
+if(cam.pitch<-25) for(const [a,b] of sources.slice(4,6)) list.push(at(5,a/648,b/324,45,"Melanocyte and its pool",()=>{unit();busy=a+b*1000;boost=3}));
 if(Math.cos(angle)>.3){
 for(const x of [108,324,540]) list.push(at(0,x/648,.68,30,"Melanocyte",()=>{cell("source")();busy=x;boost=3}));
 for(let i=0;i<9;i++) if(i%3!==1) list.push(at(0,(36+72*i)/648,.45,24,"Keratinocyte",cell("target")));
-for(const u of [.2,.5,.8]) list.push(at(0,u,.93,20,"Dermis"));
+for(const u of [.2,.5,.8]) if(cam.pitch>=0) list.push(at(0,u,.93,20,"Dermis"));
 }
 return list;
 }
@@ -159,15 +199,20 @@ function draw(){
 if(!w) return;
 skinLook.fit(centre,w,h,cam,1.48,.8,.74);
 scene.begin(w,h,centre);
+for(const i of [2,3,6,7]) block.hp[3*i+1]=y-2*y*deep()/300;
 scene.xform(block.hp,block.cp,s,8,false);
 ctx.clearRect(0,0,w,h);
 const angle=cam.yaw*Math.PI/180;
 if(cam.pitch>0) skinLook.ground(ctx,s,2,3,6);
 if(Math.cos(angle)>0) plane(0,front,null);else plane(1,back,null);
 plane(Math.sin(angle)>0?2:3,side,"#52221c42");
-plane(cam.pitch>=0?4:5,roof,null);
+plane(cam.pitch>=0?4:5,cam.pitch>=0?roof:floor,null);
 if(sun>0&&Math.cos(angle)>0) rays();
 dirty=false;
+}
+function unit(){
+focusPart("");
+by("Key").textContent="From below, with the dermis lifted away: each melanocyte reaches out to a pool of keratinocytes around it, tinted here. Together they are called an epidermal melanin unit.";
 }
 function focusPart(key){
 by("Key").textContent=key==="source"?"The brown branching cells are melanocytes. Follow the gold rings along their arms as they carry pigment packages called melanosomes.":"The peach cells are keratinocytes. Look for brown granules above their purple nuclei. This arrangement helps shield DNA from UV.";
@@ -181,7 +226,7 @@ by("Name").textContent=cases[k][0]+" on an illustrative face";
 by("Tone").setAttribute("fill",tones[state.tone+(k==="sun"?1:0)]);
 by("Patches").setAttribute("visibility",k==="melasma"?"visible":"hidden");
 by("Spots").setAttribute("visibility",k==="mark"?"visible":"hidden");
-tissue(front);tissue(back);tissue(side);surface();dirty=true;
+tissue(front);tissue(back);tissue(side);surface();units();dirty=true;
 }
 for(const b of document.querySelectorAll("[data-pig]")) b.onclick=()=>{state.kind=b.dataset.pig;update();sun=0;if(state.kind==="sun") shine()};
 for(const b of document.querySelectorAll("[data-cell]")) b.onclick=()=>focusPart(b.dataset.cell);
@@ -195,7 +240,8 @@ by("Play").onclick=()=>{spin(false);play(!playing)};
 function view(y,p){spin(false);cam.yaw=y;cam.pitch=Math.max(-85,Math.min(85,p));dirty=true}
 function turn(dx,dy){view(cam.yaw+dx,cam.pitch+dy)}
 for(const b of document.querySelectorAll("[data-mview]")) b.onclick=()=>{
-const v=b.dataset.mview;view(Number(v)||0,v==="top"?80:v==="bottom"?-80:0);
+const v=b.dataset.mview;view(Number(v)||0,v==="top"?80:v==="bottom"?-70:0);
+if(v==="bottom") unit();else if(!by("Key").textContent.startsWith("The")) focusPart("source");
 };
 const touch=skinTouch(node,spots);
 R3D.turnable(node,{turn:(dx,dy)=>{touch.hide();turn(dx,dy)},start:()=>spin(false),tap:touch.tap,hover:touch.hover});

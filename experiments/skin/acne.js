@@ -76,12 +76,76 @@ pen.lineWidth=width;pen.strokeStyle=colour;pen.stroke(new Path2D(path));
 function oval(x,y,rx,ry,c){
 pen.fillStyle=c;pen.beginPath();pen.ellipse(x,y,rx,ry,0,0,2*PI);pen.fill();
 }
-function lobules(p,size){
-for(const [x,y,r] of [[443,177,44],[496,200,39],[494,255,42],[432,257,45],[449,216,44]]){
-const ink=p.createRadialGradient(x-9,y-14,4,x,y,r*size);
-ink.addColorStop(0,"#fff0a5");ink.addColorStop(.8,"#efb532");ink.addColorStop(1,"#bc7320");
-p.fillStyle=ink;p.beginPath();p.arc(x,y,r*size,0,2*PI);p.fill();
+const inside=(id,list)=>{
+const m=scene.mesh("inside",id,list.length,[]);
+list.forEach(([x,y,z],i)=>m.hp.set([(x-300)/200,1-y/200,z],3*i));
+return m;
+};
+const lobes=[[443,177,-.06,44],[496,200,.02,39],[494,255,-.1,42],[432,257,.05,45],[455,218,.17,46]];
+const gland=inside("gland",lobes),duct=inside("duct",[[451,228,-.05],[410,214,-.05],[365,206,-.05],[295,203,-.05]]);
+const canal=inside("follicle",Array.from({length:13},(_,i)=>{
+const t=i/12,u=1-t;
+return [u*u*u*300+3*u*u*t*301+3*u*t*t*284+t*t*t*236,u*u*u*42+3*u*u*t*181+3*u*t*t*300+t*t*t*361,-.05];
+}));
+function sebum(scale){
+const f=flat.sp,ex=f[8]-f[6],ey=f[9]-f[7];
+ctx.save();
+if(cos(cam.yaw*PI/180)>1e-6){
+ctx.beginPath();ctx.moveTo(f[4]-ex,f[5]-ey);ctx.lineTo(f[4]+2*ex,f[5]+2*ey);
+ctx.lineTo(f[6]+2*ex,f[7]+2*ey);ctx.lineTo(f[6]-ex,f[7]-ey);ctx.clip();
 }
+const size=scale/200*(1+.13*sin(PI*Math.max(0,squeeze)));
+for(const i of lobes.map((_,i)=>i).sort((a,b)=>gland.cp[3*a+2]-gland.cp[3*b+2]))
+skinLook.ball(ctx,gland.sp[2*i],gland.sp[2*i+1],lobes[i][3]*size,"#fff3b0","#f0b938","#bb7421");
+ctx.restore();
+}
+function depths(scale){
+const line=m=>{const p=new Path2D();for(let i=0;i<m.n;i++) p.lineTo(m.sp[2*i],m.sp[2*i+1]);return p};
+const u=scale/200,c=canal.sp,clear=state.kind==="clear",red=state.kind==="inflamed";
+const follicle=()=>{
+if(red){
+const g=ctx.createRadialGradient(c[4],c[5],20*u,c[4],c[5],165*u);
+g.addColorStop(0,"#b0283acc");g.addColorStop(1,"#b0283a00");
+ctx.fillStyle=g;ctx.fillRect(c[4]-170*u,c[5]-170*u,340*u,340*u);
+}
+ctx.lineCap="butt";
+skinLook.tube(ctx,line(canal),62*u,"#ac5d48","#f0b795","#fff0df");
+if(!clear){
+const y=c[3]*.6+c[5]*.4,x=c[2]*.6+c[4]*.4,wide=(red?84:66)*u;
+const g=ctx.createRadialGradient(x-wide*.35,y-wide*.6,0,x,y,wide*1.5);
+g.addColorStop(0,"#ffe9c4");g.addColorStop(.6,"#eeb283");g.addColorStop(1,"#a8563f");
+ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,wide,(42+58*cos(cam.pitch*PI/180))*u,0,0,7);ctx.fill();
+}
+skinLook.ball(ctx,c[24],c[25],42*u,"#ffd9bd","#d98a6a","#8f4433");
+};
+const oil=()=>{skinLook.tube(ctx,line(duct),34*u,"#ac6143","#f3c069","#fff1c4");sebum(scale)};
+ctx.lineJoin="round";
+if(gland.cp[2]<canal.cp[20]){oil();follicle()}else{follicle();oil()}
+}
+const wrap=document.createElement("canvas");wrap.width=936;wrap.height=438;
+{
+const p=wrap.getContext("2d");
+p.fillStyle="#f0a48f5c";p.fillRect(0,0,936,360);
+for(let y=70;y<350;y+=23) for(const [c,t] of [["#c5685860",7],["#ffd9c680",2]]){
+p.strokeStyle=c;p.lineWidth=t;p.beginPath();
+for(let x=0;x<=936;x+=8) p.lineTo(x,y+7*sin(x/39+y));
+p.stroke();
+}
+p.fillStyle="#f5c69c";p.beginPath();p.moveTo(0,0);p.lineTo(936,0);
+for(let x=936;x>=0;x-=4) p.lineTo(x,43+8*sin(x/8));
+p.fill();p.strokeStyle="#b96751";p.lineWidth=5;p.stroke();
+p.fillStyle="#ffdda9";p.fillRect(0,0,936,10);
+for(let r=0;r<2;r++) for(let x=r*12;x<936;x+=24) skinLook.nucleus(p,x,18+13*r,6.5,3.4);
+skinLook.fat(p,936,362,80,40);
+}
+const under=document.createElement("canvas");under.width=600;under.height=300;
+skinLook.fat(under.getContext("2d"),600,0,300,44);
+function half(o,x,y,image,shade){
+const s=flat.sp;
+ctx.save();
+ctx.transform((s[2*x]-s[2*o])/600,(s[2*x+1]-s[2*o+1])/600,(s[2*y]-s[2*o])/300,(s[2*y+1]-s[2*o+1])/300,s[2*o],s[2*o+1]);
+ctx.beginPath();ctx.arc(300,0,299,0,PI);ctx.clip();
+ctx.drawImage(image,0,0);ctx.fillStyle=shade;ctx.fillRect(0,0,600,300);ctx.restore();
 }
 function section(clear,open,red){
 pen.clearRect(0,-60,600,540);
@@ -124,7 +188,6 @@ oval(300,108,red?77:58,97,"#f7c49c");
 }
 const channel="M451 228 Q387 203 295 203";
 line(channel,"#ac6143",38);line(channel,"#f8cb78",25);
-lobules(pen,1);
 const shaft="M231 367 Q283 301 290 215 L300 "+(clear?42:145);
 line(shaft,"#552d21",15);line(shaft,"#92603e",4);oval(231,367,16,19,"#54291c");
 if(!clear){
@@ -156,7 +219,6 @@ function cut(){
 const s=plane.sp;
 ctx.save();ctx.transform((s[2]-s[0])/600,(s[3]-s[1])/600,(s[4]-s[0])/480,(s[5]-s[1])/480,s[0],s[1]);
 ctx.drawImage(sheet,0,-60,600,540);
-if(squeeze>0) lobules(ctx,1+.13*sin(PI*squeeze));
 if(state.kind==="inflamed") for(let i=0;i<14;i++){
 const a=2.4*i+.5*sin(2*PI*state.phase+i),r=84+13*(i%3);
 const x=300+r*cos(a),y=128+.95*r*sin(a);
@@ -186,7 +248,13 @@ return [s[0]+(s[2]-s[0])*u+(s[4]-s[0])*v,s[1]+(s[3]-s[1])*u+(s[5]-s[1])*v,reach*
 };
 const press=key=>()=>document.querySelector("[data-pdetail="+key+"]").click();
 function spots(){
-if(cos(cam.yaw*PI/180)<.25||Math.abs(cam.pitch)>65) return [];
+if(Math.abs(cam.pitch)>65) return [];
+if(cos(cam.yaw*PI/180)<.25){
+const u=canvas.h/480;
+if(cos(cam.yaw*PI/180)>1e-6) return [];
+return [[gland.sp[8],gland.sp[9],75*u,"Oil gland",()=>{press("gland")();squeeze=motion.matches?0:1}],
+[canal.sp[14],canal.sp[15],34*u,"Hair follicle",press("hair")],[canal.sp[24],canal.sp[25],40*u,"Hair root",press("hair")]];
+}
 const list=[spot(468,220,95,"Oil gland",()=>{press("gland")();squeeze=motion.matches?0:1}),spot(252,325,62,"Hair",press("hair")),
 spot(300,state.kind==="clear"?70:20,42,"Pore",press("pore")),spot(110,440,50,"Fat"),spot(300,440,50,"Fat"),spot(490,440,50,"Fat"),
 spot(90,250,85,"Collagen in the dermis"),spot(70,58,45,"Epidermis"),spot(530,58,45,"Epidermis")];
@@ -209,7 +277,28 @@ item.z=p[3*a+2]+p[3*b+2]+p[3*c+2]+p[3*d+2];
 }
 sorted.sort(byZ);
 ctx.lineJoin="round";ctx.lineWidth=.85;
+const front=cos(cam.yaw*PI/180)>1e-6;
+const wall=[],body=new Path2D();
 for(const item of sorted){
+const j=Math.floor(item.f[0]/(steps+1)),[a,b,c,d]=item.f;
+if(j<6||j>11) continue;
+if((s[2*b]-s[2*a])*(s[2*d+1]-s[2*a+1])-(s[2*b+1]-s[2*a+1])*(s[2*d]-s[2*a])>0) continue;
+if(j===9) wall.push(a%(steps+1));
+ctx.fillStyle=ctx.strokeStyle="#eba792";ctx.beginPath();
+for(const i of item.f) ctx.lineTo(s[2*i],s[2*i+1]);
+ctx.closePath();ctx.fill();ctx.stroke();
+item.f.forEach((i,k)=>body[k?"lineTo":"moveTo"](s[2*i],s[2*i+1]));body.closePath();
+}
+if(!front){ctx.save();ctx.clip(body);depths(scale);ctx.restore()}
+for(const i of wall){
+const a=2*(6*(steps+1)+i),b=a+2,d=a+12*(steps+1),w=936/steps;
+ctx.save();ctx.transform((s[b]-s[a])/w,(s[b+1]-s[a+1])/w,(s[d]-s[a])/438,(s[d+1]-s[a+1])/438,s[a],s[a+1]);
+ctx.drawImage(wrap,i*w,0,w,438,0,0,w+.6,438);
+ctx.fillStyle="rgba(82,34,28,"+(.2+.16*cos(PI*(i+.5)/steps))+")";ctx.fillRect(0,0,w+.3,438);ctx.restore();
+}
+for(const item of sorted){
+const ring=Math.floor(item.f[0]/(steps+1));
+if(ring>5&&ring<12) continue;
 const [a,b,c,d]=item.f;
 if((s[2*b]-s[2*a])*(s[2*d+1]-s[2*a+1])-(s[2*b+1]-s[2*a+1])*(s[2*d]-s[2*a])>0) continue;
 ctx.fillStyle=ctx.strokeStyle=item.colour;
@@ -217,7 +306,8 @@ ctx.beginPath();for(const i of item.f) ctx.lineTo(s[2*i],s[2*i+1]);
 ctx.closePath();ctx.fill();ctx.stroke();
 }
 if(cam.pitch>0) creases();
-if(cos(cam.yaw*PI/180)>1e-6) cut();
+if(cam.pitch<0) half(3,4,5,under,"#5b141430");
+if(front){cut();sebum(scale)}
 if(state.kind==="clear" && (cam.pitch>=0||cos(cam.yaw*PI/180)>0)){
 const a=surface.sp;
 ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo(a[2],a[3],a[4],a[5]);

@@ -41,8 +41,8 @@ mesh.hp.set(points.flat());
 paths.push({mesh,type,depth:0});
 }
 for(const z of [-.38,.38]){
-vessel([[-1.46,-.57,z+.12],[1.46,-.57,z+.12]],"feed");
-vessel([[-1.46,-.73,z-.12],[1.46,-.73,z-.12]],"return");
+vessel([[-1.36,-.57,z+.12],[1.36,-.57,z+.12]],"feed");
+vessel([[-1.36,-.73,z-.12],[1.36,-.73,z-.12]],"return");
 for(let i=0;i<6;i++){
 const x=(i-2.5)*.47;
 const points=[[x-.11,-.57,z+.12],[x-.1,-.21,z+.06]];

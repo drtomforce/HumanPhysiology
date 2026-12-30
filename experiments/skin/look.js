@@ -5,6 +5,7 @@ const c=document.createElement("canvas");
 c.width=w;c.height=h;
 return c.getContext("2d");
 }
+const floors={};
 let map;
 function relief(){
 if(map) return map;
@@ -45,7 +46,7 @@ skin(p,w,h,creases=true){
 if(creases) p.drawImage(relief(),0,0,w,h);
 wash(p,w,h,[0,0],[w*.8,h],"#fff1dc4d","#fff1dc00","#4a160a38");
 },
-depth(p,w,h){wash(p,w,h,[0,0],[w*.12,h],"#fff3df38","#fff3df00","#5b141440")},
+depth(p,w,h){wash(p,w,h,[0,0],[0,h],"#fff3df38","#fff3df00","#5b141440")},
 cell(p,x,y,w,h,r,colour){
 p.beginPath();p.roundRect(x,y,w,h,r);p.fillStyle=colour;p.fill();
 const g=p.createRadialGradient(x+w*.4,y+h*.3,0,x+w*.5,y+h*.5,max(w,h)*.62);
@@ -66,6 +67,39 @@ g.addColorStop(0,"#fffbe0");g.addColorStop(.45,"#ffdc86");g.addColorStop(1,"#dd9
 p.fillStyle=g;p.beginPath();p.arc(a,b,r,0,7);p.fill();
 }
 },
+fibres(p,w,h){
+p.fillStyle="#cf7a69";p.fillRect(0,0,w,h);
+for(let y=6;y<h+20;y+=19){
+const line=new Path2D();
+for(let x=-4;x<=w+6;x+=6) line.lineTo(x,y+6*sin(x/41+y)+3*sin(x/17+2*y));
+for(const [c,t] of [["#b4594e",13],["#e39583",9],["#ffd0ba",2]]){p.strokeStyle=c;p.lineWidth=t;p.stroke(line)}
+}
+},
+under(kind){
+if(floors[kind]) return floors[kind];
+const c=floors[kind]=document.createElement("canvas"),p=c.getContext("2d");
+c.width=648;c.height=324;
+if(kind==="fibres") this.fibres(p,648,324);
+else{
+p.fillStyle="#bd6a58";p.fillRect(0,0,648,324);
+for(let j=0;j<9;j++) for(let i=0;i<17;i++){
+const x=40*i-(j%2?20:0),y=36*j;
+this.cell(p,x,y,38,34,12,"#eda48a");this.nucleus(p,x+19,y+17,8,7);
+}
+}
+p.fillStyle="#5b141430";p.fillRect(0,0,648,324);
+return c;
+},
+floor(ctx,s,kind,o,x,y){
+o*=2;x*=2;y*=2;ctx.save();
+ctx.transform((s[x]-s[o])/648,(s[x+1]-s[o+1])/648,(s[y]-s[o])/324,(s[y+1]-s[o+1])/324,s[o],s[o+1]);
+ctx.drawImage(this.under(kind),0,0);ctx.restore();
+},
+ball(ctx,x,y,r,light,mid,dark){
+const g=ctx.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r);
+g.addColorStop(0,light);g.addColorStop(.6,mid);g.addColorStop(1,dark);
+ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+},
 tube(ctx,path,width,dark,mid,light){
 for(const [c,w,d] of [[dark,1,0],[mid,.78,.05],[light,.24,.2]]){
 ctx.save();ctx.translate(-width*d,-width*d);
@@ -81,7 +115,7 @@ p.fillStyle=g;p.fillRect(0,0,96,96);blot=p.canvas;
 const [a,b,d]=[left,right,back].map(i=>2*i);
 ctx.save();
 ctx.transform(s[b]-s[a],s[b+1]-s[a+1],s[d]-s[a],s[d+1]-s[a+1],s[a],s[a+1]+7);
-ctx.drawImage(blot,-.2,-.42,1.4,1.84);ctx.restore();
+ctx.drawImage(blot,-.11,-.4,1.22,1.8);ctx.restore();
 },
 fit(centre,w,h,cam,X,Y,Z){
 const a=cam.yaw*PI/180,b=cam.pitch*PI/180;

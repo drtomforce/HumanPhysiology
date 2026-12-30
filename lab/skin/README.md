@@ -304,3 +304,5 @@ is computed once, and textures are painted when a setting changes. Turning a
 figure only draws images. Furrows, cell sizes and shading are decoration and
 carry no data. In redness.js and hormones.js the pale box is the dermis, shown
 clear. expression.js draws a sharper image once the face is still, as head.js does.
+
+Every block has something to show from every side; `checkTouch` fails if one is a flat colour. From behind, the dermis of the acne block is clear. From below, the pigment block leaves the dermis out to show each melanocyte with its pool of keratinocytes.

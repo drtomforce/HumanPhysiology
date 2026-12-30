@@ -1191,6 +1191,31 @@ async function checkTouch(browser,base){
     assert(await page.evaluate(()=>elasticityModel.state.playing));
     assert.equal(await page.evaluate(()=>elasticityModel.cam.yaw),yaw);
   }
+  // Every block has something to show from every side: no side or underside is one flat colour.
+  await page.setViewportSize({width:1250,height:900});
+  for(const file of ["index","care","radiance","elasticity","pigment","redness","hormones","ingredients","acne"]){
+    await page.goto(base+"/skin/"+file+".html");
+    await page.waitForTimeout(300);
+    const flat=await page.evaluate(()=>{
+      const m=window[Object.getOwnPropertyNames(window).find(k=>/(Model|skinComparison)$/.test(k)&&window[k]?.cam)],c=m.node||document.querySelector("#leftSkin,.pair canvas,canvas[id$=Left],canvas[id$=A]");
+      const paint=()=>m.draw?m.draw():m.left.draw(),bad=[];
+      for(const [yaw,pitch] of [[0,18],[90,18],[180,18],[270,18],[-25,80],[-25,-75]]){
+        m.cam.yaw=yaw;m.cam.pitch=pitch;paint();
+        const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,seen=new Map;let n=0;
+        for(let i=0;i<d.length;i+=16) if(d[i+3]>250){const k=d[i]<<16|d[i+1]<<8|d[i+2];seen.set(k,(seen.get(k)||0)+1);n++}
+        const most=Math.max(...seen.values())/n;
+        if(!n||most>.3) bad.push([yaw,pitch,n,+most.toFixed(2)]);
+      }
+      return bad;
+    });
+    assert.deepEqual(flat,[],file+" has a blank side");
+  }
+  // From below, a pigment cell can be tapped, and the button says the same.
+  await page.goto(base+"/skin/pigment.html");
+  await page.locator('[data-mview="bottom"]').click();
+  assert.match(await page.locator("#mKey").textContent(),/epidermal melanin unit/);
+  await page.locator('[data-mview="0"]').click();
+  assert.match(await page.locator("#mKey").textContent(),/^The brown/);
   // On a phone these two start below the screen. They are painted before they are seen.
   await page.setViewportSize({width:390,height:500});
   for(const [file,canvas] of [["pigment","#mCut"],["redness","#rCut"]]){

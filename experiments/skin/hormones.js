@@ -131,7 +131,7 @@ const top=m===roof,angle=cam.yaw*PI/180;
 const map=top?edge:fat,hot=top&&state.flush;
 print(map,m.sp,m.faces[cos(angle)>=0?0:1],hot?"#d8302a33":"");
 print(map,m.sp,m.faces[sin(angle)>=0?2:3],hot?"#7c1b1b55":"#52221c42");
-if(!top&&cam.pitch>=0) print(bed,m.sp,m.faces[4]);
+if(!top) print(bed,m.sp,m.faces[cam.pitch>=0?4:5],cam.pitch>=0?"":"#5b141430");
 else face(m,cam.pitch>=0?4:5,top?"#f1bc94":"#f2d287");
 }
 function dot(x,y,r,colour){

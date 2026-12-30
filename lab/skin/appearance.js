@@ -119,6 +119,7 @@
       scene.xform(base.hp,base.cp,base.sp,4,false);
       ctx.clearRect(0,0,canvas.w,canvas.h);
       const s=mesh.sp,b=base.sp, yaw=cam.yaw*PI/180;
+      if(cam.pitch>0) skinLook.ground(ctx,b,0,1,3);
       // Each visible wall has one vertical strip per roof interval.
       function strip(img,x,w,ax,ay,bx,by,cx,cy){
         ctx.save();
@@ -141,9 +142,7 @@
       const end=sin(yaw)<0?count*4:0, edge=end?2:0;
       strip(side.canvas,0,480,s[end],s[end+1],s[end+2],s[end+3],b[edge],b[edge+1]);
       if(cam.pitch<0){
-        ctx.fillStyle="#a95d52";ctx.beginPath();
-        for(let i=0;i<8;i+=2) ctx.lineTo(b[i],b[i+1]);
-        ctx.fill();
+        skinLook.floor(ctx,b,"fibres",0,1,3);
       }else{
         for(let j=0;j<count;j++){
           const i=sin(yaw)>0?count-1-j:j,p=4*i;

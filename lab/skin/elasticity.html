@@ -6,7 +6,7 @@
 <header><a href="index.html">← Skin lab</a><a href="radiance.html">Radiance</a><a href="expression.html">Expression lines ↗</a></header>
 <article id="elasticLab">
 <h1>How quickly does skin settle?</h1>
-<p>Pinch two virtual samples and follow the fibres as they spring back.</p>
+<p>Pull either sample up by its round handle, then let go. Both get the same pinch.</p>
 <div class="bar">
 <div role="group" aria-label="Compare"><button data-elastic="firm">Firmness</button><button data-elastic="age">Ageing</button><button data-elastic="uv">Sun exposure</button></div>
 <div role="group" aria-label="Linked views"><button data-ev="angle">Oblique</button><button data-ev="front">Front</button><button data-ev="top">Above</button><button id="elSpin" aria-pressed="false">Spin</button></div>
@@ -22,7 +22,7 @@
 <canvas id="elB" role="img" aria-labelledby="elTitleB" aria-describedby="elDescB" tabindex="0" data-export-name="Elasticity B"></canvas>
 <p id="elDescB"></p></section>
 </div>
-<small>Drag either sample or use the arrow keys to rotate both. Choose Front to see the fibres.</small>
+<small>Drag beside the handle or use the arrow keys to rotate both. The buttons below pinch and release too.</small>
 <div class="elPanel">
 <div>
 <div class="fig-tools"><button id="elLift">Pinch</button><button id="elPlay">Release</button><button id="elReset">Reset</button></div>
@@ -46,4 +46,4 @@
 <details><summary>Sources and model limits</summary>
 <p>See <a href="../../organs/skin.html#anatomy">skin anatomy</a> and <a href="index.html#compare">ageing and sun exposure</a>. The curves show remaining lift in arbitrary units. The solid line tracks A and the dashed line tracks B. Playback is slowed for teaching.</p>
 <p>The fold spans the sample. Fibre patterns, loads and recovery curves are illustrative. Actual behaviour varies with body site, skin thickness, underlying tissue and how skin is pulled. This demonstration cannot measure collagen, hydration or biological age.</p></details>
-</article><script src="../shared/r3d.js"></script><script src="elasticity.js"></script></html>
+</article><script src="../shared/r3d.js"></script><script src="look.js"></script><script src="elasticity.js"></script></html>

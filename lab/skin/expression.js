@@ -61,6 +61,12 @@
       const x=1.48*sin(theta)*(1-.05*y*y),a=abs(x);
       let r=234,g=166,b=128;
       mask[k]=0;
+      // Short hair from the temples round the back.
+      const hairline=1.36+.13*sin(5*y+1)+.035*sin(61*y)+.02*sin(143*y),side=abs(theta);
+      if(side>hairline){
+        const strand=.8+.2*sin(side*160+4*sin(9*y))*sin(23*y+side*31),edge=min(1,(side-hairline)*9);
+        r+=(92*strand-r)*edge;g+=(60*strand-g)*edge;b+=(44*strand-b)*edge;
+      }
       if(cos(theta)>.2){
         const q=(a-.565)/.36,mid=-.27+.026*q,span=max(0,1-q*q);
         const upper=mid+.115*span,lower=mid-.085*span;
@@ -68,9 +74,12 @@
         const browY=.02+.095*span+.018*q;
         const browHair=bell(y-browY,.043-.011*min(1,q))*max(0,min(1,(1.18-abs(q))*5));
         const shade=1-.18*bell(q,1)*bell(y+.26,.225)-.09*bell(y-upper-.058,.011)*span;
-        const f=shade*(1-.8*browHair);
+        // Single hairs, and a little unevenness in the skin.
+        const hair=browHair*(.62+.38*cos(210*a-150*(y-browY)*max(-1,min(1,(a-.42)*7))));
+        const grain=1+.022*sin(x*331+y*97)*sin(y*283-x*61);
+        const f=shade*grain*(1-.86*hair);
         r*=f;g*=f;b*=f;
-        if(opening){r=250;g=237;b=215}
+        if(opening){const lid=1-.3*bell(y-upper,.05)-.13*q*q;r=250*lid;g=238*lid;b=222*lid}
         if(span>0){
           const lash=1-.8*bell(y-upper,.014)-.26*bell(y-lower,.009);
           r*=lash;g*=lash;b*=lash;
@@ -123,7 +132,14 @@
         if(z<=zbuf[k]) continue;
         zbuf[k]=z;
         const at=3*(Math.round(uu[a]*t+uu[b]*u+uu[c]*v)+size*Math.round(vv[a]*t+vv[b]*u+vv[c]*v));
-        if(cap){pixels[4*k]=177;pixels[4*k+1]=108;pixels[4*k+2]=79;pixels[4*k+3]=255;continue}
+        if(cap){
+          // The cut shows skin, fat and bone round the brain. t is 1 in the middle.
+          const q=1-t,X=t*mesh.hp[3*a]+u*mesh.hp[3*b]+v*mesh.hp[3*c],Z=t*mesh.hp[3*a+2]+u*mesh.hp[3*b+2]+v*mesh.hp[3*c+2];
+          const fold=sin(11*X+3*sin(7*Z))*sin(10*Z+3*sin(8*X)),split=bell(X,.022);
+          const [r,g,b2]=q>.965?[222,150,116]:q>.92?[245,205,118]:q>.89?[176,84,74]:q>.8?[238,224,196]:q>.775?[150,70,66]:
+            [226-52*split-(abs(fold)<.13?44:0),158-58*split-(abs(fold)<.13?46:0),146-52*split-(abs(fold)<.13?40:0)];
+          pixels[4*k]=r;pixels[4*k+1]=g;pixels[4*k+2]=b2;pixels[4*k+3]=255;continue;
+        }
         // The lids move across the eye. Sample the iris in deformed
         // head coordinates so it stays circular as the opening narrows.
         const m=mask[at/3],light=gain[a]*t+gain[b]*u+gain[c]*v;
@@ -146,12 +162,17 @@
       }
     }
   }
-  const W=small?244:312,H=Math.round(W*.75);
-  surface.width=W;surface.height=H;
-  image=buffer.createImageData(W,H);zbuf=new Float32Array(W*H);
+  const quick=small?244:312;
+  let still=0;
   const centre={c:[0,0,0],r:1.16};
-  function draw(){
+  // Quick while the face moves, sharper once it is still.
+  function draw(sharp){
     if(!visible||!w) return;
+    const W=sharp===true?max(quick,min(quick*2.5|0,node.width)):quick,H=Math.round(W*.75);
+    if(surface.width!==W||!image){
+      surface.width=W;surface.height=H;
+      image=buffer.createImageData(W,H);zbuf=new Float32Array(W*H);
+    }
     shape();illuminate();
     image.data.fill(0);zbuf.fill(0);
     const pitch=cam.pitch*PI/180;
@@ -167,10 +188,10 @@
     }
     buffer.putImageData(image,0,0);
     ctx.clearRect(0,0,w,h);ctx.drawImage(surface,0,0,w,h);
-    dirty=false;
+    dirty=false;if(sharp!==true) still=0;
   }
   function fit(){
-    w=node.clientWidth;h=w*H/W;
+    w=node.clientWidth;h=w*.75;
     const dpr=window.__exportDpr||min(2,devicePixelRatio);
     node.style.height=h+"px";node.width=w*dpr;node.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;
@@ -229,7 +250,9 @@
     if(!dirty&&dt<.032) return;
     last=now;
     if(document.hidden||!visible) return;
-    step(dt,dt);if(dirty) draw();
+    step(dt,dt);
+    if(dirty) draw();
+    else if(still<9&&++still===9) draw(true);
   }
   const narrow=matchMedia("(max-width:930px)");
   const original=by("Action").parentNode;

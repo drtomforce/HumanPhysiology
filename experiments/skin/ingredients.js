@@ -69,7 +69,8 @@ p.lineCap="round";
 for(let i=0;i<H/24;i++){
 p.beginPath();
 for(let x=0;x<=W;x+=4) p.lineTo(x,14+i*24+8*Math.sin(.024*x+i*2)+4*Math.cos(x*.054+i));
-p.lineWidth=13;p.strokeStyle=kind==="retinoid"?"#bb473c":"#ca6e60";p.stroke();
+p.lineWidth=15;p.strokeStyle=kind==="retinoid"?"#a53a34":"#b85c50";p.stroke();
+p.lineWidth=10;p.strokeStyle=kind==="retinoid"?"#d9604f":"#db8373";p.stroke();
 p.lineWidth=4;p.strokeStyle=kind==="retinoid"?"#ffbd91":"#f4af96";p.stroke();
 }
 for(let x=50;x<W;x+=170){
@@ -85,7 +86,7 @@ const x=dx*(i-.5*(j%2)),y=j*dy;
 const loose=layer===0&&kind==="aha"&&(top||!j)&&(i+j)%3===1;
 const gap=loose?10:2;
 p.fillStyle=layer===0?(loose?"#fff0c8":"#ffd091"):j%2?"#eda57e":"#ffc69e";
-p.beginPath();p.roundRect(x+gap,y+gap*.5,dx-2*gap,dy-gap,Math.min(dy/4,13));p.fill();
+skinLook.cell(p,x+gap,y+gap*.5,dx-2*gap,dy-gap,Math.min(dy/4,13),p.fillStyle);
 if(layer===0){
 if(kind==="ha"){
 p.strokeStyle="#197b74";p.lineWidth=3;p.beginPath();
@@ -99,7 +100,7 @@ continue;
 }
 const a=x+dx/2,b=y+dy*.55;
 if(kind==="retinoid") dot(p,a,b,18,14,"#ffdf5b");
-dot(p,a,b,14,10,"#86465b");dot(p,a-3,b-2,6,4,"#be8090");
+skinLook.nucleus(p,a,b,14,10);
 if(kind==="ascorbic"){
 p.lineWidth=4;p.strokeStyle="#118078";p.beginPath();p.arc(a+18,b-14,10,0,7);p.stroke();
 p.strokeStyle="#b76a05";p.beginPath();
@@ -135,6 +136,8 @@ const x=1.5,z=.75,b=y-l.height;
 l.mesh.hp.set([-x,y,z,x,y,z,-x,b,z,x,b,z,-x,y,-z,x,y,-z,-x,b,-z,x,b,-z]);
 y=b-(state.split?.27:0);
 tissue(l.front,i,false);tissue(l.side,i,false);tissue(l.top,i,true);
+for(const p of [l.front,l.side]) skinLook.depth(p,p.canvas.width,p.canvas.height);
+if(i===0) skinLook.skin(l.top,648,324,false);
 }
 dirty=true;
 }
@@ -143,19 +146,19 @@ const f=faces[index],a=2*f[0],b=2*f[1],d=2*f[3],W=p.canvas.width,H=p.canvas.heig
 ctx.save();ctx.transform((s[b]-s[a])/W,(s[b+1]-s[a+1])/W,(s[d]-s[a])/H,(s[d+1]-s[a+1])/H,s[a],s[a+1]);
 ctx.drawImage(p.canvas,0,0);
 if(index===2||index===3||index===5){ctx.fillStyle="#40151040";ctx.fillRect(0,0,W,H)}
-if(active){ctx.strokeStyle="#06675e";ctx.lineWidth=7;ctx.strokeRect(3,3,W-6,H-6)}
+if(active){ctx.strokeStyle="#06675e";ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,H-4)}
 ctx.restore();
 }
 function draw(){
 if(!visible||!w) return;
-const angle=cam.yaw*Math.PI/180,pitch=cam.pitch*Math.PI/180;
-const extent=1.5*Math.abs(Math.sin(angle))+.75*Math.abs(Math.cos(angle));
-centre.r=Math.max(1.83,extent*Math.abs(Math.sin(pitch))+(state.split?1.27:1)*Math.cos(pitch));
+const angle=cam.yaw*Math.PI/180;
+skinLook.fit(centre,w,h,cam,1.5,state.split?1.27:1,.75);
 scene.begin(w,h,centre);ctx.clearRect(0,0,w,h);
 for(let j=0;j<3;j++){
 const i=cam.pitch>=0?2-j:j,l=layers[i],m=l.mesh;
 scene.xform(m.hp,m.cp,m.sp,m.n,false);
 const active=options[state.kind].layers.includes(i);
+if(cam.pitch>0&&i===2) skinLook.ground(ctx,m.sp,2,3,6);
 plane(m.sp,Math.cos(angle)>0?0:1,l.front,active);
 plane(m.sp,Math.sin(angle)>0?2:3,l.side,active);
 plane(m.sp,cam.pitch>=0?4:5,l.top,active);

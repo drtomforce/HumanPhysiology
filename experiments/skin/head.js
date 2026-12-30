@@ -188,18 +188,25 @@ const det=dx*ey-dy*ex;
 if(det<=.00001) return;
 const x0=max(0,Math.ceil(x+min(0,dx,ex))),x1=min(w-1,Math.floor(x+max(0,dx,ex)));
 const y0=max(0,Math.ceil(y+min(0,dy,ey))),y1=min(h-1,Math.floor(y+max(0,dy,ey)));
-const du=ey/det,dv=-dy/det;
+const du=ey/det,dv=-dy/det,dt=-du-dv;
+const zu=p[3*b+2]-p[3*a+2],zv=p[3*c+2]-p[3*a+2],dz=zu*du+zv*dv;
+const gu=gain[b]-gain[a],gv=gain[c]-gain[a],df=gu*du+gv*dv;
+const mu=uu[b]-uu[a],mv=uu[c]-uu[a],nu=vv[b]-vv[a],nv=vv[c]-vv[a];
 for(let j=y0;j<=y1;j++){
-let u=((x0-x)*ey-(j-y)*ex)/det,v=((j-y)*dx-(x0-x)*dy)/det;
-for(let i=x0,k=j*w+i;i<=x1;i++,k++,u+=du,v+=dv){
-const t=1-u-v;
-if(t<-.00001||u<-.00001||v<-.00001) continue;
-const z=t*p[3*a+2]+u*p[3*b+2]+v*p[3*c+2]+3;
+const U=((x0-x)*ey-(j-y)*ex)/det,V=((j-y)*dx-(x0-x)*dy)/det;
+let lo=0,hi=x1-x0;
+for(let e=0;e<3;e++){
+const at=(e?e>1?1-U-V:V:U)+.00001,step=e?e>1?dt:dv:du;
+if(step>0) lo=max(lo,Math.ceil(-at/step));
+else if(step<0) hi=min(hi,Math.floor(-at/step));
+else if(at<0) hi=-1;
+}
+let u=U+lo*du,v=V+lo*dv,z=p[3*a+2]+u*zu+v*zv+3,f=gain[a]+u*gu+v*gv;
+for(let k=j*w+x0+lo,end=j*w+x0+hi;k<=end;k++,u+=du,v+=dv,z+=dz,f+=df){
 if(z<=zbuf[k]) continue;
 zbuf[k]=z;
-const at=3*(Math.round(uu[a]*t+uu[b]*u+uu[c]*v)+size*Math.round(vv[a]*t+vv[b]*u+vv[c]*v));
-const f=gain[a]*t+gain[b]*u+gain[c]*v;
-pixels[4*k]=tex[at]*f; pixels[4*k+1]=tex[at+1]*f; pixels[4*k+2]=tex[at+2]*f; pixels[4*k+3]=255;
+const at=3*((uu[a]+mu*u+mv*v+.5|0)+size*(vv[a]+nu*u+nv*v+.5|0)),o=4*k;
+pixels[o]=tex[at]*f;pixels[o+1]=tex[at+1]*f;pixels[o+2]=tex[at+2]*f;pixels[o+3]=255;
 }
 }
 }

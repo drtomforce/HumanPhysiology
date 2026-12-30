@@ -10,7 +10,7 @@ Use the lateral #brainFig reference and animateAnatomy(dt) activity with seconds
 
 ## Cognition in 3D
 
-Open cognition.html with #hemispheres, #emotion, #reward or #memory.
+Open cognition.html with #senses, #hemispheres, #emotion, #reward or #memory.
 The hash selects a fresh experiment. All trials stay in the current page.
 The viewer uses the whole-brain mesh and projection with a second layer of
 schematic structures. The numbered sites are visible through the cortex.
@@ -36,6 +36,20 @@ rate, conduction time, signal strength or monosynaptic connectivity.
 
 The brain check includes lab/tests/cognition.mjs for the four experiments
 at desktop and phone widths, with reduced motion and a dark phone theme.
+
+### What the reader sees
+
+An experiment calls `viewer.seeing(icon, color, field)` to put a sign in front
+of the eyes. The eyes, optic nerves, chiasm, tracts, relay in the thalamus and
+optic radiations then stay in the figure, and a route that begins with "eyes"
+follows them. Field 1 is the left visual field and -1 the right.
+A fourth argument, "ear" or "palm", shows the ears or the right hand instead. The rest of a
+route links areas for teaching and is not a fibre tract. Areas of cortex are
+patches on its surface. Each lights up as the signal arrives.
+
+Every name under the figure is a button, and so is every number in it. They
+show the line for that place in areas.js. A new site needs a line there and a
+source in experiments/FACTS.md.
 
 ### Attention, stress and plasticity
 

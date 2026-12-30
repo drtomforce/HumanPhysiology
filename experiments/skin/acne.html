@@ -11,7 +11,6 @@
 <article id="acneLab">
 <p class="kicker">Pores and acne</p>
 <h1>What blocks a pore?</h1>
-<p>Follow oil from a gland to the skin surface. What happens when shed cells collect in the opening?</p>
 <div class="fig-tools" role="group" aria-label="Follicle examples">
 <button data-pore="clear">Clear follicle</button><button data-pore="closed">Whitehead</button><button data-pore="open">Blackhead</button><button data-pore="inflamed">Inflamed spot</button>
 </div>
@@ -70,5 +69,15 @@
 <p>One half of the tissue is removed to show the duct. The central hair is simplified and only shown emerging in the clear example. Colours, spacing, oil speed and swelling are illustrative. The slider represents a relative stimulus, not a blood test. The model cannot diagnose a lesion or predict treatment response.</p>
 </details>
 </article>
-<script src="../shared/r3d.js"></script><script src="acne.js"></script>
+<script src="../shared/r3d.js"></script><script src="acne.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["A blackhead is dirt stuck in a pore.",false,"The plug is oil and shed cells. Its top is open to the air, which darkens it.",
+ ()=>{skinShow('[data-pore=open]');skinShow('[data-pdetail=plug]')}],
+
+["A whitehead is a blocked pore too.",true,"The plug is much the same. Skin covers the opening, so the top stays pale.",
+ ()=>{skinShow('[data-pore=closed]');skinShow('[data-pdetail=plug]')}],
+
+["Hormones can make skin oilier.",true,"Androgens stimulate the oil glands, above all in puberty. Follow the gold droplets up the clear pore.",
+ ()=>{skinShow('[data-pore=clear]');skinShow('#pOil',2);skinShow('[data-pdetail=gland]')}]
+]);</script>
 <script src="../host.skin.js"></script></html>

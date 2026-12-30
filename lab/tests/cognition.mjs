@@ -50,11 +50,11 @@ export async function checkCognition(browser,base,dir){
     if(width===390) await click("#see");
     await click("#guessRight");
     assert.match(await text("#result"),/^Correct/);
-    assert.match(await text("#route"),/^1Right.*2Corpus.*3Left/);
+    assert.match(await text("#route"),/^1Eyes and optic nerves2Optic chiasm3Right.*4Corpus.*5Left/);
     await snapshot("field");
     await click("#east");
     await click("#guessLeft");
-    assert.match(await text("#route"),/^1Left.*2Corpus.*3Right/);
+    assert.match(await text("#route"),/^1Eyes and optic nerves2Optic chiasm3Left.*4Corpus.*5Right/);
     await visit("emotion");
     await click("#review");
     assert.match(await text("#route"),/Prefrontal/);
@@ -83,6 +83,28 @@ export async function checkCognition(browser,base,dir){
     await snapshot("memory");
     await click("#again");
     assert.equal(await page.locator(".filled").count(),5);
+    // Every place in every route says what it does, from its name.
+    const untold=await page.evaluate(()=>Object.entries(ABOUT).filter(([,text])=>!text||text.length>90).map(([k])=>k));
+    assert.deepEqual(untold,[]);
+    await visit("emotion");
+    await page.locator("#route button").nth(2).click();
+    assert.match(await text("#about"),/^Central to emotion/);
+    await click("#review");
+    assert.equal(await text("#about"),"");
+    await visit("senses");
+    for(const [sense,stops] of [["sight",["chiasm","relay","visual"]],["hear",["stem","relay","auditory"]],["touch",["stem","relay","sensory"]]]){
+      await click("#"+sense);
+      if(sense==="hear"){
+        await click('[data-stop="hip"]');
+        assert.match(await text("#rule"),/Not the hippocampus/);
+        assert.equal(await page.locator("#route button").count(),1);
+      }
+      for(const stop of stops) await click('[data-stop="'+stop+'"]');
+      assert.match(await text("#rule"),sense==="hear"?/found 2 of 3/:/found 3 of 3/);
+      assert.match(await text("#route"),/3Thalamus4/);
+      await snapshot("senses-"+sense);
+    }
+    assert.match(await text("#result"),/Smell is the exception/);
     await visit("attention");
     await click("#pad");
     await click("#pad");
@@ -128,14 +150,37 @@ export async function checkCognition(browser,base,dir){
     await click('[data-guess="0"]');
     assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
     await visit("stress");
-    await click("#pressure");
+    // Say the list back in the order given, swapping the first two if asked to.
+    const list=async()=>(await text("#points")).split(" → ");
+    const say=async(words,swap)=>{
+      if(swap) words=[words[1],words[0],...words.slice(2)];
+      assert.equal(await text("#points"),"");
+      for(const word of words) await page.locator("#answers button",{hasText:word}).click();
+    };
+    const first=await list();
+    assert.equal(new Set(first).size,5);
+    await page.locator("#answers button").click();
+    await say(first,false);
+    assert.match(await text("#scores"),/In peace\s*5 of 5/);
+    await page.locator("#answers button").click();
+    const second=await list();
+    assert(second.every(word=>!first.includes(word)));
+    await page.locator("#answers button").click();
     assert.match(await text("#route"),/Pituitary/);
-    await click("#rise");
-    assert.match(await text("#result"),/Try again/);
-    await click("#fall");
-    assert.match(await text("#result"),/Correct/);
+    assert(await page.locator("#fuse").evaluate(e=>!e.hidden));
+    for(let i=0;i<3;i++){
+      const [a,b]=(await text("#points")).match(/\d+/g).map(Number);
+      await page.locator("#answers button",{hasText:new RegExp("^"+(a+b)+"$")}).click();
+    }
+    assert(await page.locator("#fuse").evaluate(e=>e.hidden));
+    await say(second,true);
+    assert.match(await text("#scores"),/Interrupted\s*3 of 5/);
+    assert.match(await text("#rule"),/cost you 2/);
+    await page.locator("#answers button").first().click();
+    assert.match(await text("#rule"),/^It lowers it/);
     await snapshot("stress");
-    await click("#plan");
+    await click("#reset");
+    assert.equal((await list()).length,5);
     assert.match(await text("#route"),/Prefrontal/);
     await visit("plasticity");
     await click("#pair");
@@ -170,8 +215,9 @@ export async function checkCognition(browser,base,dir){
     assert.match(await text("#result"),/Correct/);
     await snapshot("ageing");
     await visit("sleep");
-    const trace=()=>page.getAttribute("#waves path","d");
+    const trace=()=>page.locator("#waves path").evaluateAll(all=>all.map(p=>p.getAttribute("d")).join());
     const awake=await trace();
+    assert.equal(await page.locator("#waves path").count(),3);
     await click("#n2");
     assert.notEqual(await trace(),awake);
     assert(await page.locator("#waves rect").count()>0);
@@ -180,6 +226,22 @@ export async function checkCognition(browser,base,dir){
     await snapshot("sleep");
     await click("#learn");
     assert.equal(await trace(),awake);
+    // Name four recordings: one wrong, three right. Nothing gives the stage away.
+    const names={learn:"Awake",n2:"N2",n3:"N3",rem:"REM"}, stagesSeen=new Set();
+    await page.evaluate(()=>{window.asked=[];const make=createEEG;createEEG=()=>{const e=make(),prime=e.prime;return {...e,now:e.now,prime(k){asked.push(k);prime(k)}}}});
+    for(let i=0;i<4;i++){
+      await click("#mystery");
+      assert.equal(await text("#feature"),"Unnamed recording");
+      assert.equal(await text("#route"),"");
+      assert.equal(await page.locator("#waves rect").count(),0);
+      const stage=(await page.evaluate(()=>asked.at(-1))).replace("wake","learn"), unnamed=await trace();
+      stagesSeen.add(stage);
+      await click("#"+(i?stage:stage==="n3"?"n2":"n3"));
+      assert((await text("#ask")).startsWith((i?"Yes, ":"This was ")+names[stage]));
+      assert.equal(await trace(),unnamed);
+    }
+    assert.equal(stagesSeen.size,4);
+    assert.match(await text("#ask"),/3 of 4/);
     await visit("decisions");
     await page.locator("#chance").fill("0");
     await click("#sample");
@@ -201,15 +263,26 @@ export async function checkCognition(browser,base,dir){
     await click("#running");
     assert.match(await text("#flow"),/805 mL.*54 mL/);
     assert((await levels()).every((v,i)=>v>baseline[i]));
+    assert.equal(await page.locator("#compare meter").count(),2);
+    await click("#moreFlow");
+    assert.match(await text("#effortAnswer"),/^It falls back/);
+    await click("#resting");
+    await page.locator("#flowGuess").fill("1400");
+    await click("#go");
+    assert.match(await text("#compare"),/estimate · 1400/);
+    assert.match(await text("#result"),/Less than you expected.*15%/);
     await click("#lessFlow");
-    assert.match(await text("#effortAnswer"),/Correct/);
+    assert.match(await text("#effortAnswer"),/^Yes/);
     await snapshot("exercise");
     await click("#training");
     assert(await page.isHidden("#acute"));
+    await page.locator("#trial button").last().click();
+    assert.match(await text("#trialAsk"),/^Yes, it grew/);
+    assert.match(await text("#result"),/no clear effect/);
     assert.match(await text("#route"),/^1Hippocampus$/);
     await click("#reset");
     assert.deepEqual(await levels(),baseline);
-    assert.equal(await page.locator("#experimentMenu option").count(),18);
+    assert.equal(await page.locator("#experimentMenu option").count(),19);
     await visit("fatigue");
     const rested=await page.locator("#loadS").evaluate(e=>e.value);
     await click("#stayUp");
@@ -257,6 +330,19 @@ export async function checkCognition(browser,base,dir){
     await visit("nutrition");
     await page.locator("#mealTime").fill("2");
     assert.match(await text("#bloodSugar"),/6.9/);
+    assert.match(await text("#brainUse"),/guess/);
+    await click("#follows");
+    assert.match(await text("#result"),/^It stays level.*44%/);
+    await click("#steady");
+    assert.match(await text("#result"),/^Yes/);
+    await click("#unknown");
+    assert.match(await text("#sharpAsk"),/^Right/);
+    // A still figure must survive a window that changes and returns to its size.
+    const {height}=page.viewportSize();
+    await page.setViewportSize({width,height:height+90});
+    await page.waitForTimeout(200);
+    assert(await page.evaluate(()=>{const c=document.querySelector("#figure canvas,canvas");return c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(x=>x>0)}));
+    await page.setViewportSize({width,height});
     assert.match(await text("#brainUse"),/78/);
     await snapshot("nutrition");
     await click("#next");

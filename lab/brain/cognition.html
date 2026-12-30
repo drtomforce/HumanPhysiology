@@ -9,6 +9,7 @@
 <select id="experimentMenu" aria-label="Choose an experiment">
 <optgroup label="Attention and learning">
 <option value="hemispheres">Hemispheres</option>
+<option value="senses">Follow a signal</option>
 <option value="attention">Reaction game</option>
 <option value="meditation">Meditation</option>
 <option value="memory">Memory</option>
@@ -46,10 +47,11 @@
 <canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition"></canvas>
 <button id="see"></button>
 <div id="route"></div>
-<div><select id="view"><option value="">View</option><option value="home">Starting view</option><option value="90,0">Front</option><option value="0,0">Left</option><option value="180,0">Right</option><option value="-90,0">Back</option><option value="-90,85">Above</option><option value="-90,-85">Below</option><option value="spin">Turn slowly</option></select><button id="play"></button><small>Drag or use arrow keys to rotate.</small></div>
+<p id="about" aria-live="polite"></p>
+<div><select id="view"><option value="">View</option><option value="home">Starting view</option><option value="90,0">Front</option><option value="0,0">Left</option><option value="180,0">Right</option><option value="-90,0">Back</option><option value="-90,85">Above</option><option value="-90,-85">Below</option><option value="spin">Turn slowly</option></select><button id="play"></button><small>Drag to turn. Tap a name to see what it does.</small></div>
 </section>
 </main>
 <p class="note">The numbered markers identify selected structures. Moving dots trace a simplified explanation. Positions, connections and timing are illustrative. These exercises cannot measure brain activity or diagnose cognitive ability.</p>
 <script src="../shared/r3d.js"></script><script src="../whole.js"></script>
-<script src="model.js"></script><script src="circuits.js"></script><script src="learning.js"></script><script src="states.js"></script><script src="eeg.js"></script><script src="behaviour.js"></script><script src="everyday.js"></script><script src="cognition.js"></script>
+<script src="model.js"></script><script src="areas.js"></script><script src="circuits.js"></script><script src="learning.js"></script><script src="senses.js"></script><script src="states.js"></script><script src="eeg.js"></script><script src="behaviour.js"></script><script src="everyday.js"></script><script src="cognition.js"></script>
 </html>

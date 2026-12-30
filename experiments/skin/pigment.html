@@ -11,7 +11,6 @@
 <article id="pigLab">
 <p class="kicker">Pigmentation</p>
 <h1>How can a spot leave a brown mark?</h1>
-<p>A flat brown mark can stay after the swelling goes away. Follow melanin from one cell to its neighbours.</p>
 <div class="fig-tools" role="group" aria-label="Compare pigment patterns">
 <button data-pig="base">Baseline</button><button data-pig="sun">After UV</button><button data-pig="melasma">Melasma</button><button data-pig="mark">After acne</button>
 </div>
@@ -53,5 +52,15 @@
 <details><summary>Sources and model limits</summary>
 <p>The cutaway magnifies a small cheek area. It shows epidermal pigment only. Some conditions also involve pigment deeper in the dermis. Colours, cell counts and transfer speed are illustrative. The slider cannot estimate UV sensitivity or diagnose a mark.</p>
 <p><a href="../../organs/skin.html#anatomy">Skin physiology</a> · <a href="https://dermnetnz.org/topics/melasma">DermNet on melasma</a> · <a href="https://dermnetnz.org/topics/postinflammatory-hyperpigmentation">DermNet on post-inflammatory pigmentation</a></p></details></article>
-<script src="../shared/r3d.js"></script><script src="pigment.js"></script>
+<script src="../shared/r3d.js"></script><script src="pigment.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["Darker skin has more pigment cells.",false,"The number of melanocytes is nearly the same. They make more melanin and pack it differently.",
+ ()=>{skinShow('[data-pig=base]');skinShow('#mBase',4);skinShow('[data-cell=source]')}],
+
+["A tan means your skin is well protected.",false,"A tan is a response to DNA damage from UV. It protects about as much as an SPF 2 sunscreen.",
+ ()=>{skinShow('#mBase',2);skinShow('[data-pig=sun]')}],
+
+["A spot can leave a brown mark without leaving a scar.",true,"Inflammation can make melanocytes produce extra pigment. The mark is flat and can fade.",
+ ()=>{skinShow('#mBase',2);skinShow('[data-pig=mark]')}]
+]);</script>
 <script src="../host.skin.js"></script></html>

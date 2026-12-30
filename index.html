@@ -965,7 +965,7 @@ button{ font:inherit; color:inherit; }
 .vt-wide{ grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr; gap:3px 8px; align-items:center; padding:7px 9px; }
 .hbar{ height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden; }
 .hbar i{ display:block; height:100%; border-radius:3px; transition:width .2s; }
-#hAdr{ background:#e0533d; } #hCort{ background:#e0a43a; } #hMel{ background:#6c6fc4; } #hIns{ background:#3f9a5a; } #hGcg{ background:#8a5cc4; }
+#hAdr{ background:#d54347; } #hCort{ background:#e8a128; } #hMel{ background:#7476d5; } #hIns{ background:#2b7e08; } #hGcg{ background:#7c44a8; }
 .vt-circ{ gap:1px 8px; padding:5px 9px 6px; }
 .vt-circ .vt-val{ justify-content:flex-end; }
 .vt-circ .vt-val b{ font-size:16px; }
@@ -1052,6 +1052,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .stage-card .text{ margin:0; font-size:15px; }
 .term{ border:0; background:none; padding:0; font:inherit; color:inherit; cursor:help; text-decoration:underline; text-decoration-style:dotted; text-decoration-color:var(--line-strong); text-underline-offset:3px; text-decoration-thickness:1.5px; }
 .term:hover{ text-decoration-color:var(--ink); }
+.tip-keys{ display:block; margin-top:4px; font-size:.86em; opacity:.75; }
 #tip{ position:fixed; z-index:20; max-width:280px; background:var(--ink); color:var(--surface); padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.45; pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .15s, transform .15s; }
 #tip.on{ opacity:1; transform:none; }
 #tip b{ display:block; font-family:var(--serif); font-weight:500; font-size:15px; margin-bottom:2px; }
@@ -1116,7 +1117,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .nerve{ fill:none; stroke:var(--nerve); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
 .nerve.vagus{ stroke-width:1.5; stroke-dasharray:5 2.5; }
 .nerve.symp{ stroke-width:1.3; }
-.nerve.ens{ stroke:#d97bb6; stroke-width:1.4; stroke-dasharray:1.5 3.5; opacity:.9; }
+.nerve.ens{ stroke:#cd74ab; stroke-width:1.4; stroke-dasharray:1.5 3.5; opacity:.9; }
 .nerve.cord{ stroke-width:6; opacity:.9; }
 .nerve.cauda{ stroke-width:3.5; opacity:.85; }
 .nerve.chain{ stroke-width:1.2; opacity:.7; }
@@ -1127,7 +1128,7 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .gland{ fill:var(--gland); stroke:var(--gland-line); stroke-width:1; }
 .gland.soft{ opacity:.6; }
 .gland-stalk{ stroke:var(--gland-line); stroke-width:2; }
-.gland-halo{ fill:#8a5cc4; opacity:.15; }
+.gland-halo{ fill:#7c44a8; opacity:.15; }
 .hormone{ stroke:#00000033; stroke-width:.6; }
 .airway{ fill:none; stroke:#3f8fe0; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; opacity:.45; }
 .airway.upper{ stroke-width:2.6; opacity:.55; }
@@ -1138,31 +1139,31 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .diaphragm{ fill:none; stroke:#d0604c; stroke-width:3.4; stroke-linecap:round; opacity:.85; }
 .resp-mus{ fill:none; stroke:#e0705a; stroke-width:2.2; stroke-linecap:round; }
 .air{ stroke:#ffffff99; stroke-width:.5; }
-.gi-tract{ fill:none; stroke:#c4702e; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:.5; }
+.gi-tract{ fill:none; stroke:#c6650d; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:.5; }
 .gi-tract.thin{ stroke-width:2; }
 .gi-tract.colon{ stroke-width:5; opacity:.35; stroke-dasharray:6 2; stroke-linecap:butt; }
-.gi-wall{ fill:none; stroke:#c4702e; stroke-width:2.2; opacity:.75; }
-.gi-gland{ fill:#e3a8a0; stroke:#c4702e; stroke-width:1; }
-.gi-duct{ fill:none; stroke:#c4702e; stroke-width:1; opacity:.6; }
-.gi-duct.bile{ stroke:#7da33a; stroke-width:1.6; opacity:.85; }
-.gi-duct.panc{ stroke:#e3a13c; stroke-width:1.4; stroke-dasharray:3 2; opacity:.85; }
+.gi-wall{ fill:none; stroke:#c6650d; stroke-width:2.2; opacity:.75; }
+.gi-gland{ fill:#e3a8a0; stroke:#c6650d; stroke-width:1; }
+.gi-duct{ fill:none; stroke:#c6650d; stroke-width:1; opacity:.6; }
+.gi-duct.bile{ stroke:#7abf7d; stroke-width:1.6; opacity:.85; }
+.gi-duct.panc{ stroke:#d4911f; stroke-width:1.4; stroke-dasharray:3 2; opacity:.85; }
 .gi-lymph{ fill:none; stroke:#e6cf7a; stroke-width:1.4; stroke-dasharray:1.5 3; stroke-linecap:round; opacity:.8; }
-.gi-gb{ fill:#7da33a; stroke:#5b7d26; stroke-width:1; }
-.gi-wave{ fill:none; stroke:#c4702e; stroke-width:2.6; }
+.gi-gb{ fill:#7abf7d; stroke:#5b7d26; stroke-width:1; }
+.gi-wave{ fill:none; stroke:#c6650d; stroke-width:2.6; }
 .gi-dot{ stroke:#ffffff80; stroke-width:.5; }
-.ur-tube{ fill:none; stroke:#1597a8; stroke-width:2.2; stroke-linecap:round; opacity:.7; }
+.ur-tube{ fill:none; stroke:#0ba7c0; stroke-width:2.2; stroke-linecap:round; opacity:.7; }
 .ur-tube.urethra{ stroke-width:2.6; }
-.ur-nephron{ fill:none; stroke:#7fd3dc; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
-.ur-glom{ fill:#d6505a; stroke:#7fd3dc; stroke-width:.9; }
-.ur-pelvis{ fill:#1597a8; opacity:.35; }
-.ur-bladder{ stroke:#1597a8; stroke-width:1.6; }
+.ur-nephron{ fill:none; stroke:#7dd8e5; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
+.ur-glom{ fill:#d6505a; stroke:#7dd8e5; stroke-width:.9; }
+.ur-pelvis{ fill:#0ba7c0; opacity:.35; }
+.ur-bladder{ stroke:#0ba7c0; stroke-width:1.6; }
 .sex-pick{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:4px 0 10px; }
 .sex-pick > span{ color:var(--muted); font-size:13px; }
 .cycle-box{ margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--surface-2); }
 .cycle-box .cy-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between; }
 .cycle-box .cy-head b{ font-size:14px; }
 .cycle-box .cy-head span{ color:var(--muted); font-size:13px; }
-.cycle-box input[type=range]{ width:100%; margin:6px 0 2px; accent-color:#d9579a; }
+.cycle-box input[type=range]{ width:100%; margin:6px 0 2px; accent-color:#b23379; }
 .cycle-box svg{ display:block; width:100%; height:auto; }
 .cycle-box .cy-read{ margin:4px 0 0; font-size:12px; color:var(--muted); }
 .cycle-box .cy-text{ margin:6px 0 0; font-size:13px; line-height:1.45; }
@@ -1172,13 +1173,13 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .cy-now{ stroke:var(--ink); stroke-width:1; stroke-dasharray:2 2; }
 .cy-band{ fill:#b3243a; opacity:.12; }
 .cy-axis{ font-size:8px; fill:var(--muted); }
-.ur-sphincter{ fill:none; stroke:#1597a8; stroke-width:2.4; }
+.ur-sphincter{ fill:none; stroke:#0ba7c0; stroke-width:2.4; }
 .ur-dot{ stroke:#ffffff80; stroke-width:.5; }
 .im-vessel{ fill:none; stroke:#7fb85a; stroke-width:1.2; stroke-dasharray:2.5 2.5; stroke-linecap:round; opacity:.75; }
 .im-vessel.gut{ stroke:#c9b56a; }
 .im-duct{ fill:none; stroke:#5f9e4b; stroke-width:2.2; stroke-linecap:round; opacity:.8; }
 .im-node{ fill:#8fc46c; stroke:#3f7a30; stroke-width:.9; }
-.im-halo{ fill:#a9d37f; opacity:.3; }
+.im-halo{ fill:#9fc969; opacity:.3; }
 .im-cisterna{ fill:#e8d9a0; stroke:#5f9e4b; stroke-width:.9; }
 .im-spleen{ fill:#8a3d63; stroke:#5e2441; stroke-width:1.1; }
 .im-thymus{ fill:#dfa497; stroke:#5f9e4b; stroke-width:1; }
@@ -1194,22 +1195,22 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .ms-mus.behind{ stroke-dasharray:3 2; }
 .ms-ic{ fill:none; stroke-width:2; stroke-linecap:round; }
 .ms-dia{ fill:none; stroke-width:4; stroke-linecap:round; }
-.ms-strain{ fill:none; stroke:#2fb3a3; stroke-width:10; stroke-linecap:round; }
+.ms-strain{ fill:none; stroke:#1cb09d; stroke-width:10; stroke-linecap:round; }
 .ms-ocy{ fill:#a68c6a; }
-.ms-grf{ fill:none; stroke:#4a6fd1; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+.ms-grf{ fill:none; stroke:#4566c3; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
 .ms-dot{ stroke:#ffffff80; stroke-width:.4; }
 .sk-rim{ fill:none; stroke-width:4.5; stroke-linejoin:round; opacity:.55; }
-.sk-plexus{ fill:none; stroke:#e05a4f; stroke-width:1.4; stroke-dasharray:5 4; stroke-linecap:round; }
-.sk-loop{ fill:none; stroke:#e05a4f; stroke-width:1.1; stroke-linecap:round; }
-.sk-pore{ fill:#4aa3df; }
+.sk-plexus{ fill:none; stroke:#e55c59; stroke-width:1.4; stroke-dasharray:5 4; stroke-linecap:round; }
+.sk-loop{ fill:none; stroke:#e55c59; stroke-width:1.1; stroke-linecap:round; }
+.sk-pore{ fill:#57b1f4; }
 .sk-hair{ stroke:#6b4a3a; stroke-width:.9; stroke-linecap:round; opacity:.75; }
-.sk-rad{ fill:none; stroke:#f08a3c; stroke-linecap:round; stroke-linejoin:round; }
-.sk-conv{ fill:none; stroke:#d9b44a; stroke-linecap:round; stroke-linejoin:round; }
+.sk-rad{ fill:none; stroke:#eb8323; stroke-linecap:round; stroke-linejoin:round; }
+.sk-conv{ fill:none; stroke:#e3b838; stroke-linecap:round; stroke-linejoin:round; }
 .sk-dot{ stroke:#ffffff80; stroke-width:.3; }
 .rp-track{ fill:none; stroke-width:1.5; stroke-dasharray:3 4; stroke-linecap:round; opacity:.55; }
 .rp-down{ stroke:#e8a0a6; }
 .rp-up{ stroke:#a9b4e0; }
-.rp-hypo{ fill:#c46aa8; }
+.rp-hypo{ fill:#b96791; }
 .rp-pit{ fill:#e7a2a2; stroke:#b86a6a; stroke-width:.8; }
 .rp-portal{ fill:none; stroke:#c4506a; stroke-width:1.6; stroke-linecap:round; }
 .rp-fb circle{ fill:#ffffffd0; stroke:#6a6f7a; stroke-width:.8; }
@@ -4221,35 +4222,37 @@ const PHASE_BY_ID = Object.fromEntries(PHASES.map(p => [p.id, p]));
 
 /* Body systems drawn as layers over the body. Any number can be shown, but
    only one is "live" (animated) at a time. Text and fact pins live in
-   CONTENT.systems; here are the colours and what the moving dots mean. */
+   CONTENT.systems; here are the colours and what the moving dots mean. The colours inside one legend are chosen to
+   stay apart for colour-blind readers (tests/layer-colours-check.mjs); the layers' CSS and code repeat them, so
+   change a colour everywhere it is drawn. */
 const SYSTEMS = [
   { id: "circulatory", short: "Blood", color: "#fa3865",
     legend: [["#d63340", "Oxygen-rich blood"], ["#5a68bd", "Oxygen-poor blood"]] },
   { id: "nervous", short: "Nerves", color: "#db9813",
-    legend: [["#f2c230", "Motor: commands out to muscles"], ["#4fb8d0", "Sensory: signals back to the brain"],
-             ["#5fb37a", "Vagus: rest and digest"], ["#ef7d3c", "Sympathetic: fight or flight"], ["#d97bb6", "Gut nerves"]] },
+    legend: [["#f2c230", "Motor: commands out to muscles"], ["#57c0db", "Sensory: signals back to the brain"],
+             ["#66b477", "Vagus: rest and digest"], ["#f87e20", "Sympathetic: fight or flight"], ["#cd74ab", "Gut nerves"]] },
   { id: "endocrine", short: "Hormones", color: "#8077f4",
     legend: [] /* filled from HORMONES below */ },
   { id: "respiratory", short: "Air", color: "#4575b4",
     legend: [["#5cb6f2", "Fresh air: oxygen in"], ["#98a0ae", "Used air: carbon dioxide out"], ["#e0705a", "Diaphragm and breathing muscles"]] },
   { id: "digestive", short: "Food", color: "#ad6f1f",
-    legend: [["#c98a52", "Food and chyme"], ["#c4702e", "Squeezing waves (peristalsis)"], ["#7da33a", "Bile from the gallbladder"],
-             ["#e3a13c", "Pancreatic juice"], ["#b3a52e", "Nutrients to the liver"], ["#8a5a3a", "Waste in the colon"]] },
+    legend: [["#ac886f", "Food and chyme"], ["#c6650d", "Squeezing waves (peristalsis)"], ["#7abf7d", "Bile from the gallbladder"],
+             ["#d4911f", "Pancreatic juice"], ["#cac028", "Nutrients to the liver"], ["#8d5f47", "Waste in the colon"]] },
   { id: "urinary", short: "Urine", color: "#1b98a9",
-    legend: [["#7fd3dc", "Filtrate from the glomeruli"], ["#e8cf5a", "Urine: pale by day, dark at night"], ["#1597a8", "Ureter squeezes"],
-             ["#c2569a", "Renin from the kidney"]] },
+    legend: [["#7dd8e5", "Filtrate from the glomeruli"], ["#ebca4d", "Urine: pale by day, dark at night"], ["#0ba7c0", "Ureter squeezes"],
+             ["#b95093", "Renin from the kidney"]] },
   { id: "immune", short: "Immune", color: "#67855a",
-    legend: [["#a9d37f", "Lymph flowing back to the blood"], ["#f2dc9a", "Milky lymph (chyle) after a meal"], ["#6f7fd8", "Lymphocytes homing to nodes"],
-             ["#c9a0dc", "Neutrophils leaving the marrow"], ["#e56b3d", "IL-6 from working muscle"]] },
+    legend: [["#9fc969", "Lymph flowing back to the blood"], ["#f3da95", "Milky lymph (chyle) after a meal"], ["#6f7fd4", "Lymphocytes homing to nodes"],
+             ["#be9ad6", "Neutrophils leaving the marrow"], ["#e26a3c", "IL-6 from working muscle"]] },
   { id: "musculoskeletal", short: "Muscles", color: "#a14a2d",
-    legend: [["#e0473c", "Muscles at work"], ["#f2c230", "Motor units firing"], ["#4a6fd1", "Ground pushing back at each footstep"],
-             ["#2fb3a3", "Bones bending under the load"], ["#8e6bd1", "Lactate leaving working muscle"]] },
+    legend: [["#da4541", "Muscles at work"], ["#f2c230", "Motor units firing"], ["#4566c3", "Ground pushing back at each footstep"],
+             ["#1cb09d", "Bones bending under the load"], ["#9777e0", "Lactate leaving working muscle"]] },
   { id: "integumentary", short: "Skin", color: "#ae9388",
-    legend: [["#5f8fd0", "Skin temperature: blue cooler, red warmer"], ["#e05a4f", "Blood flowing through the skin"], ["#4aa3df", "Sweat glands and their pores"],
-             ["#9fc9e8", "Water evaporating from the skin"], ["#f08a3c", "Heat radiating away (infrared)"], ["#d9b44a", "Heat carried off by the air (convection)"]] },
+    legend: [["#5b8dcb", "Skin temperature: blue cooler, red warmer"], ["#e55c59", "Blood flowing through the skin"], ["#57b1f4", "Sweat glands and their pores"],
+             ["#9dc9eb", "Water evaporating from the skin"], ["#eb8323", "Heat radiating away (infrared)"], ["#e3b838", "Heat carried off by the air (convection)"]] },
   { id: "reproductive", short: "Reproductive", color: "#8e5385",
-    legend: [["#c46aa8", "GnRH pulses from the hypothalamus"], ["#e08a3a", "LH from the pituitary"], ["#3f8fd0", "FSH from the pituitary"],
-             ["#d9579a", "Oestradiol from the ovary (female)"], ["#d9a521", "Progesterone from the corpus luteum (female, after ovulation)"], ["#3a6fb0", "Testosterone from the testis (male)"], ["#8a8f9a", "Inhibins: hold FSH back"]] }
+    legend: [["#b96791", "GnRH pulses from the hypothalamus"], ["#d67b10", "LH from the pituitary"], ["#3391dc", "FSH from the pituitary"],
+             ["#b23379", "Oestradiol from the ovary (female)"], ["#d6aa3a", "Progesterone from the corpus luteum (female, after ovulation)"], ["#3568b0", "Testosterone from the testis (male)"], ["#a19fa4", "Inhibins: hold FSH back"]] }
 ];
 const SYSTEM_BY_ID = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 /* which systems each organ topic belongs to (shown as "Part of" chips) */
@@ -4366,6 +4369,7 @@ const STRINGS = {
   systems: "Body systems",
   noSystem: "Switch on a body system with the buttons beside the body to see it at work.",
   legend: "What the moving dots show",
+  termKeys: "← → other words in this paragraph",
   pinHint: "Numbered pins on the body point out its key parts. Hover over or tap them.",
   partOf: "Part of these systems: tap to watch one",
   live: "live",
@@ -5184,14 +5188,14 @@ const GLANDS = [
   { id: "lcells", x: 600, y: 584, name: "L-cells", vein: "gut" }
 ];
 const HORMONES = [
-  { id: "melatonin", label: "Melatonin", gland: ["pineal"], ch: "melatonin", color: "#6c6fc4", rate: 2.2, target: null },
-  { id: "gh", label: "Growth hormone", gland: ["hypo"], ch: "growthHormone", color: "#c45fa8", rate: 2.4, target: "legs" },
-  { id: "thyroid", label: "Thyroid hormone", gland: ["thyroid"], ch: "thyroid", color: "#b98258", rate: 1.2, target: null },
-  { id: "cortisol", label: "Cortisol", gland: ["adrL", "adrR"], ch: "cortisol", color: "#e0a43a", rate: 1.4, target: null },
-  { id: "adrenaline", label: "Adrenaline", gland: ["adrL", "adrR"], ch: "adrenaline", color: "#e0533d", rate: 2.6, target: "legs" },
-  { id: "insulin", label: "Insulin", gland: ["islets"], ch: "insulin", color: "#3f9a5a", rate: 3, target: "legs", firstPass: .5 },
-  { id: "glucagon", label: "Glucagon", gland: ["islets"], ch: "glucagon", color: "#8a5cc4", rate: 2, target: null, firstPass: .4 },
-  { id: "glp1", label: "GLP-1", gland: ["lcells"], ch: "gut", color: "#2f9fc4", rate: 2.2, target: "gut", gate: ph => clamp((ph.gut - .35) / .5) }
+  { id: "melatonin", label: "Melatonin", gland: ["pineal"], ch: "melatonin", color: "#7476d5", rate: 2.2, target: null },
+  { id: "gh", label: "Growth hormone", gland: ["hypo"], ch: "growthHormone", color: "#c95b99", rate: 2.4, target: "legs" },
+  { id: "thyroid", label: "Thyroid hormone", gland: ["thyroid"], ch: "thyroid", color: "#c48b6b", rate: 1.2, target: null },
+  { id: "cortisol", label: "Cortisol", gland: ["adrL", "adrR"], ch: "cortisol", color: "#e8a128", rate: 1.4, target: null },
+  { id: "adrenaline", label: "Adrenaline", gland: ["adrL", "adrR"], ch: "adrenaline", color: "#d54347", rate: 2.6, target: "legs" },
+  { id: "insulin", label: "Insulin", gland: ["islets"], ch: "insulin", color: "#2b7e08", rate: 3, target: "legs", firstPass: .5 },
+  { id: "glucagon", label: "Glucagon", gland: ["islets"], ch: "glucagon", color: "#7c44a8", rate: 2, target: null, firstPass: .4 },
+  { id: "glp1", label: "GLP-1", gland: ["lcells"], ch: "gut", color: "#58a7d1", rate: 2.2, target: "gut", gate: ph => clamp((ph.gut - .35) / .5) }
 ];
 SYSTEM_BY_ID.endocrine.legend = HORMONES.map(h => [h.color, h.label]);
 const NERVE_COLOR = Object.fromEntries(["motor", "sensory", "vagus", "symp", "ens"].map((k, i) => [k, SYSTEM_BY_ID.nervous.legend[i][0]]));
@@ -5210,8 +5214,8 @@ const NERVE_COLOR = Object.fromEntries(["motor", "sensory", "vagus", "symp", "en
    peaks ~45 min after the first bite, melatonin rises from dusk to bedtime). */
 const MESSENGERS = Object.assign(Object.fromEntries(HORMONES.map(h => [h.id, [h.color, h.label]])), {
   nerve: [NERVE_COLOR.sensory, "Retina → body clock"], symp: [NERVE_COLOR.symp, "Sympathetic nerve"],
-  glucose: ["#b3a52e", "Glucose"], crh: ["#b866c9", "CRH"], acth: ["#d9779b", "ACTH"],
-  trh: ["#4fa894", "TRH"], tsh: ["#3f8f9e", "TSH"], t4: ["#b98258", "Thyroxine (T4)"], t3: ["#d6703a", "T3"],
+  glucose: ["#cac028", "Glucose"], crh: ["#b866c9", "CRH"], acth: ["#d9779b", "ACTH"],
+  trh: ["#4fa894", "TRH"], tsh: ["#3f8f9e", "TSH"], t4: ["#c48b6b", "Thyroxine (T4)"], t3: ["#d6703a", "T3"],
   epo: ["#cf6f9e", "EPO"], rbc: ["#d63340", "New red cells"]
 });
 const cD = (d, rev = false) => ({ d, rev }), cV = (r, from = 0, to = 1) => ({ r, p: "v", from, to }), cA = (r, from = 0, to = 1) => ({ r, p: "a", from, to });
@@ -5334,7 +5338,7 @@ const ABS_D = "M566 548 Q600 560 634 548 M566 572 Q600 584 634 572";
 const MOLECULES = {
   o2: ["#5cb6f2", "Oxygen (O₂)"], co2: ["#98a0ae", "Carbon dioxide (CO₂)"], hco3: ["#a07cc9", "Bicarbonate (HCO₃⁻)"],
   h: ["#e0709b", "Acid (H⁺)"], h2o: ["#4fc1c9", "Water"], nerve: [NERVE_COLOR.motor, "Nerve signal"],
-  muscle: ["#e0473c", "Diaphragm muscle"], dust: ["#9a7a52", "Dust speck"], mucus: ["#b3a83c", "Mucus"]
+  muscle: ["#da4541", "Diaphragm muscle"], dust: ["#9a7a52", "Dust speck"], mucus: ["#b3a83c", "Mucus"]
 };
 const cP = (...pts) => ({ pts });                  /* a straight hop between world points */
 const MITO = [560, 746], ALV = [530, 368], LUNG_CAP = [540, 368];
@@ -5423,10 +5427,10 @@ const SALIVARY = [[583, 215], [617, 215]];
 const THORACIC_D = "M602 560 L602 300 C604 290 612 284 624 284";
 const MOUTH_PT = [600, 211], VILLUS = [580, 564], CISTERNA = [602, 560], VENOUS_ANGLE = [624, 284], CAECUM = [566, 598], ANUS = [602, 648];
 Object.assign(MOLECULES, {
-  starch: ["#e2b04a", "Starch"], glucose: ["#b3a52e", "Glucose"], fat: ["#f08c2e", "Fat (triglyceride)"],
-  micelle: ["#d9c03a", "Fatty acids in micelles"], chylo: ["#f2dc9a", "Chylomicron"], protein: ["#c0584a", "Protein"],
+  starch: ["#e2b04a", "Starch"], glucose: ["#cac028", "Glucose"], fat: ["#f08c2e", "Fat (triglyceride)"],
+  micelle: ["#d9c03a", "Fatty acids in micelles"], chylo: ["#f3da95", "Chylomicron"], protein: ["#c0584a", "Protein"],
   peptide: ["#d4766a", "Peptides"], amino: ["#e48aa6", "Amino acids"], fibre: ["#6f9a37", "Fibre"],
-  scfa: ["#3fae9a", "Short-chain fatty acids"], stool: ["#8a5a3a", "Stool"]
+  scfa: ["#3fae9a", "Short-chain fatty acids"], stool: ["#8d5f47", "Stool"]
 });
 /* Bite journeys (BITE RIDE), followed in time-lapse like CASCADES: each leg has
    stop (its text in CONTENT.bite.stops), m (the molecule: colour and name in
@@ -5654,7 +5658,7 @@ const RP_PROSTATE = [600, 612];
    the cerebellum ~13 ms after the sensors fire; tendon and bone take the load
    up to mid-stance (~0.14 s after landing at 168 steps/min, the foot down ~38%
    of the stride); the osteocytes then sense the next few steps too. */
-const STEP_COLOR = { muscle: "#e0473c", force: "#4a6fd1", bone: "#2fb3a3" };
+const STEP_COLOR = { muscle: "#da4541", force: "#4566c3", bone: "#1cb09d" };
 const stepColor = kind => STEP_COLOR[kind] || NERVE_COLOR[kind];
 const STEPS = [
   { id: "run", kind: "motor", legs: [
@@ -5683,7 +5687,7 @@ const sidedStop = (t, mirror) => mirror && t.leftLeg ? { ...t, ...t.leftLeg } : 
 /* the step ride's own text, or the nerve impulse journey's for the motor command */
 const stepStop = (k, mirror = false) => sidedStop(CONTENT.step.stops[k] || CONTENT.impulse.stops[k], mirror);
 Object.assign(MOLECULES, {
-  urea: ["#9b7fd4", "Urea"], urine: ["#e8cf5a", "Urine"], renin: ["#c2569a", "Renin"], angI: ["#d886b5", "Angiotensin I"],
+  urea: ["#9b7fd4", "Urea"], urine: ["#ebca4d", "Urine"], renin: ["#b95093", "Renin"], angI: ["#d886b5", "Angiotensin I"],
   angII: ["#a8326e", "Angiotensin II"], aldo: ["#d98b2b", "Aldosterone"], sodium: ["#8fa3b8", "Sodium (Na⁺)"]
 });
 /* Urinary journeys (DROP RIDE), timed like BITES: stop (text in CONTENT.urine.stops),
@@ -5773,8 +5777,8 @@ const NECK_NODE_OUT = "M580 246 C579 262 577 274 576 284";  /* neck node → rig
 const TO_HAND = [...LUNGS, cA(RT_ARM), cP(HAND_PT)];
 const TO_NOSE = [...LUNGS, cA(RT.brain, 0, [610, 205]), cP(NOSE_PT)];
 Object.assign(MOLECULES, {
-  bacteria: ["#7f9a2e", "Bacteria"], histamine: ["#e0688c", "Histamine and cytokines"], neutrophil: ["#c9a0dc", "Neutrophils"],
-  dendritic: ["#d99a3a", "Dendritic cell"], tcell: ["#6f7fd8", "T cells"], bcell: ["#3fa3c9", "B cells"],
+  bacteria: ["#7f9a2e", "Bacteria"], histamine: ["#e0688c", "Histamine and cytokines"], neutrophil: ["#be9ad6", "Neutrophils"],
+  dendritic: ["#d99a3a", "Dendritic cell"], tcell: ["#6f7fd4", "T cells"], bcell: ["#3fa3c9", "B cells"],
   plasma: ["#2f7fb3", "Plasma cells"], antibody: ["#2a9d8f", "Antibodies"], memory: ["#9b6fd8", "Memory cells"],
   virus: ["#c8503f", "Flu virus"], interferon: ["#e3a335", "Interferon"],
   rhino: ["#d0784a", "Cold virus"], salmonella: ["#a07a2a", "Salmonella"], iga: ["#1f8a9a", "IgA"],
@@ -6209,8 +6213,8 @@ const RP_TO_OVARY = RP_TRUNK_DOWN + RP_BRANCH_DOWN.f[1], RP_TO_BRAIN = RP_BRANCH
 const RP_TUBE_PTS = [[637, 572], [639, 568], [633, 558], [624, 556], [615, 561], [604, 566]];  /* along RP_TUBES[1], ovary → womb */
 const RP_WOMB = [600, 578];
 Object.assign(MOLECULES, {
-  cyFsh: ["#3f8fd0", "FSH"], cyFoll: ["#e7a0c0", "Follicles"], cyE2: ["#d9579a", "Oestradiol"], cyLh: ["#e08a3a", "LH"],
-  cyEgg: ["#e9c46a", "The egg"], cyP4: ["#d9a521", "Progesterone"], cyCl: ["#c9b27a", "The corpus luteum"], cyMenses: ["#b8323a", "The lining and blood"]
+  cyFsh: ["#3391dc", "FSH"], cyFoll: ["#e7a0c0", "Follicles"], cyE2: ["#b23379", "Oestradiol"], cyLh: ["#d67b10", "LH"],
+  cyEgg: ["#e9c46a", "The egg"], cyP4: ["#d6aa3a", "Progesterone"], cyCl: ["#c9b27a", "The corpus luteum"], cyMenses: ["#b8323a", "The lining and blood"]
 });
 const CYCLES = [
   { id: "typical", effect: "period", legs: [
@@ -6702,7 +6706,7 @@ const Scene = (() => {
     r.eyesShut.style.display = awake ? "none" : "";
     r.mouth.style.display = working ? "none" : "";
     r.mouthO.style.display = working ? "" : "none";
-    const qc = mix("#c98a7c", "#e0473c", ph.muscle);
+    const qc = mix("#c98a7c", "#da4541", ph.muscle);
     [r.quadL, r.quadR].forEach(q => { q.setAttribute("fill", qc); q.setAttribute("opacity", f1(.35 + .5 * ph.muscle)); });
     const flush = clamp(ph.muscle * .8 + (ph.coreTemp - 36.8) * .4);
     r.cheekL.setAttribute("opacity", f1(flush * .7)); r.cheekR.setAttribute("opacity", f1(flush * .7));
@@ -6780,7 +6784,7 @@ const Scene = (() => {
    ========================================================================= */
 const Repro = (() => {
   const NP = 160, pool = [], acc = { st: 0, p4: 0, inh: 0 }, flash = { hypo: 0, pit: 0, fb: 0, gon: 0 };
-  const COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", e2: "#d9579a", p4: "#d9a521", t: "#3a6fb0", inh: "#8a8f9a" };
+  const COL = { gnrh: "#b96791", lh: "#d67b10", fsh: "#3391dc", e2: "#b23379", p4: "#d6aa3a", t: "#3568b0", inh: "#a19fa4" };
   const tracks = { f: { down: [], up: [] }, m: { down: [], up: [] } }, groups = {};
   let stalk = null, hypo = null, fb = [], plus = [], dom = null, testes = [], lining = null, egg = null, tube = null, blood = [], sex = "", pt = 0, q = [], still = "", bt = 0;
   function init(){
@@ -6912,7 +6916,7 @@ const Repro = (() => {
    the system is live.
    ========================================================================= */
 const Integ = (() => {
-  const NP = 170, RAD = "#f08a3c", CONV = "#d9b44a", VAP = "#9fc9e8";
+  const NP = 170, RAD = "#eb8323", CONV = "#e3b838", VAP = "#9dc9eb";
   const pool = [], acc = {};
   let rim = [], plex = [], loops = [], pores = [], hairs = [], rad = [], conv = [], geo = null, t = 0, dash = 0, still = "", lastGoose = -1, lastSkin = "";
   function init(){
@@ -6923,7 +6927,7 @@ const Integ = (() => {
     paintHair(0);
   }
   /* skin temperature → colour: 28 °C blue, 33 °C a pale warm tone, 36 °C red */
-  const tempCol = T => T < 33 ? mix("#5f8fd0", "#e8b48f", clamp((T - 28) / 5)) : mix("#e8b48f", "#d9483b", clamp((T - 33) / 3));
+  const tempCol = T => T < 33 ? mix("#5b8dcb", "#e8b48f", clamp((T - 28) / 5)) : mix("#e8b48f", "#d9483b", clamp((T - 33) / 3));
   /* one scale for every heat flow, 0–1 (square root, so the small resting flows still show) */
   const S = W => clamp(Math.sqrt(Math.max(0, W) / 400));
   function paintSkin(p){
@@ -7322,7 +7326,7 @@ const Nerves = (() => {
    slow down with it; on arrival the effect plays and time catches up.
    ========================================================================= */
 const NERVE_DIR = { motor: 1, sensory: -1, vagus: 1, symp: 1, ens: 1 };
-const impulseColor = kind => kind === "muscle" ? "#e0473c" : NERVE_COLOR[kind];
+const impulseColor = kind => kind === "muscle" ? "#da4541" : NERVE_COLOR[kind];
 /* Scrubbing a ride (shared by IMPULSE, the TIME-LAPSE RIDES and the BREATH RIDE):
    a ride is laid out on its screen time; spre = where each leg starts on screen. */
 function screenPre(legs){ const spre = []; let T = 0; legs.forEach(l => { spre.push(T); T += l.screen; }); return { spre, T }; }
@@ -7504,13 +7508,13 @@ const Impulse = bulletRide({
   ref: "impulse", byId: IMPULSE_BY_ID, col: impulseColor,
   effect(J, p, A){
     const col = impulseColor(J.legs[J.legs.length - 1].kind || J.kind);
-    if (J.effect === "quad") A.flash(A.mirror() ? 655 : 545, QUAD_EL.cy, 27, QUAD_EL.ry, "#e0473c");
-    if (J.effect === "arm") A.ring(p.x, p.y, "#e0473c", 24, .3);
+    if (J.effect === "quad") A.flash(A.mirror() ? 655 : 545, QUAD_EL.cy, 27, QUAD_EL.ry, "#da4541");
+    if (J.effect === "arm") A.ring(p.x, p.y, "#da4541", 24, .3);
     if (J.effect === "slow") Rhythm.kick(-.4, 2.2);
     if (J.effect === "fast") Rhythm.kick(.3, 9);
-    if (J.effect === "gut") A.ring(p.x - 8, p.y + 6, "#d97bb6", 46, .25);
+    if (J.effect === "gut") A.ring(p.x - 8, p.y + 6, "#cd74ab", 46, .25);
     if (J.effect === "brain") A.ring(p.x, p.y, col, 22, .3);
-    if (J.effect === "adrenaline") A.drift(p.x, p.y, "#e0533d", 14);
+    if (J.effect === "adrenaline") A.drift(p.x, p.y, "#d54347", 14);
   }
 });
 /* STEP RIDE — one step of the run in bullet time, on the IMPULSE engine: the
@@ -8093,7 +8097,7 @@ const Airways = (() => {
    digestive system is live.
    ========================================================================= */
 const Digestion = (() => {
-  const NP = 80, NC = 12, PERIOD = 20, CHYME = "#c98a52", BILE = "#7da33a", JUICE = "#e3a13c", MMC = "#e9c9a6";
+  const NP = 80, NC = 12, PERIOD = 20, CHYME = "#ac886f", BILE = "#7abf7d", JUICE = "#d4911f", MMC = "#e9c9a6";
   const pool = [], churn = [], waves = [];
   let st, gut = [], gutL = 0, colon, bile, panc, portal, portalEnd = 1, ph = null, t = 0, still = "";
   let accBile = 0, accJuice = 0, accNut = 0, accStool = 0, accMmc = 0, wavePh = 0;
@@ -8226,7 +8230,7 @@ const Digestion = (() => {
    urinary system is live.
    ========================================================================= */
 const Urinary = (() => {
-  const NP = 70, FILTRATE = "#7fd3dc", PALE = "#f3ecb4", DARK = "#d9a21f";
+  const NP = 70, FILTRATE = "#7dd8e5", PALE = "#f3ecb4", DARK = "#d9a21f";
   const pool = [];
   let neph, ureters = [], urethra, t = 0, wavePh = 0, still = "";
   let accF = 0, accS = 0, accR = 0;
@@ -8332,7 +8336,7 @@ const Urinary = (() => {
    Runs only while the immune system is live.
    ========================================================================= */
 const Immune = (() => {
-  const NP = 150, LYMPH = "#a9d37f", LYMPHO = "#6f7fd8", NEUT = "#c9a0dc", IL6 = "#e56b3d";
+  const NP = 150, LYMPH = "#9fc969", LYMPHO = "#6f7fd4", NEUT = "#be9ad6", IL6 = "#e26a3c";
   const pool = [], acc = {};
   let routes = [], nodes = [], halos = [], marrow = [], il6At = [], t = 0, still = "";
   function init(){
@@ -8466,7 +8470,7 @@ const Immune = (() => {
    pull on each in-breath. Runs only while the system is live.
    ========================================================================= */
 const Msk = (() => {
-  const NP = 90, REST = "#b9675a", WORK = "#e0473c", LAC = "#8e6bd1", GOLD = "#2fb3a3", OCY = "#a68c6a";
+  const NP = 90, REST = "#b9675a", WORK = "#da4541", LAC = "#9777e0", GOLD = "#1cb09d", OCY = "#a68c6a";
   const pool = [], acc = {}, twitch = {};
   let mus = [], strain = [], ocy = [], grf = [], ics = [], dia = null, stride = 0, t = 0, still = "";
   let pinned = null;                                            /* {t, mirror} from the step ride, or null */
@@ -10929,7 +10933,7 @@ App.registerTopic({
    base to lumen) with Leydig cells beside a capillary, where LH arrives and
    testosterone leaves. Testosterone follows PHYSIO.testosterone (the morning
    peak). In the run, sympathetic constriction slows the pelvic blood. */
-const RP_COL = { gnrh: "#c46aa8", lh: "#e08a3a", fsh: "#3f8fd0", t: "#3a6fb0", e2: "#d9579a", inh: "#8a8f9a", andro: "#b98a3a" };
+const RP_COL = { gnrh: "#b96791", lh: "#d67b10", fsh: "#3391dc", t: "#3568b0", e2: "#b23379", inh: "#a19fa4", andro: "#b98a3a" };
 const RP_DOWN = { f: "M66 62 C34 70 12 88 10 116 C8 138 14 150 24 158", m: "M66 62 C34 70 12 88 12 120 C12 150 40 172 74 176" };
 const RP_UP = { f: "M146 156 C162 140 166 108 152 84 C138 62 116 40 96 28", m: "M110 170 C150 156 164 114 152 84 C138 62 116 40 96 28" };
 const RP_GON = { f: [138, 160], m: [96, 182] };
@@ -11575,12 +11579,15 @@ const Glossary = (() => {
       const t = lookup.get(w.toLowerCase());
       if (!t || used.has(t)) return w;
       used.add(t);
-      return `<button type="button" class="term" data-term="${esc(t)}">${w}</button>`;
+      /* a paragraph's terms are one tab stop, its first: Left and Right (Home, End) move between them */
+      return `<button type="button" class="term" data-term="${esc(t)}"${used.size > 1 ? ` tabindex="-1"` : ""}>${w}</button>`;
     });
   }
-  function show(btn){
+  const inBlock = btn => [...(btn.closest("p") || btn.parentElement).querySelectorAll(".term")];
+  function show(btn, keys){
     const t = btn.dataset.term, g = GLOSSARY[t]; if (!g) return;
-    tip.innerHTML = `<b>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</b>${esc(g.def)}`;
+    tip.innerHTML = `<b>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</b>${esc(g.def)}${keys && inBlock(btn).length > 1 ? `<span class="tip-keys">${esc(STRINGS.termKeys)}</span>` : ""}`;
+    btn.setAttribute("aria-describedby", tip.id);   /* a screen reader reads the definition with the word */
     tip.classList.add("on");
     const r = btn.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
     let x = r.left + r.width / 2 - tw / 2; x = clamp(x, 8, window.innerWidth - tw - 8);
@@ -11590,8 +11597,15 @@ const Glossary = (() => {
   function hide(){ tip.classList.remove("on"); }
   document.addEventListener("mouseover", e => { const b = e.target.closest(".term"); if (b) show(b); });
   document.addEventListener("mouseout", e => { if (e.target.closest(".term")) hide(); });
-  document.addEventListener("focusin", e => { const b = e.target.closest(".term"); if (b) show(b); });
-  document.addEventListener("focusout", e => { if (e.target.closest(".term")) hide(); });
+  document.addEventListener("focusin", e => { const b = e.target.closest(".term"); if (b) show(b, b.matches(":focus-visible")); });
+  document.addEventListener("focusout", e => { const b = e.target.closest(".term"); if (b){ b.removeAttribute("aria-describedby"); hide(); } });
+  document.addEventListener("keydown", e => {
+    const b = e.target.closest && e.target.closest(".term"); if (!b || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "Escape" && tip.classList.contains("on")){ e.stopPropagation(); hide(); return; }
+    const list = inBlock(b), i = list.indexOf(b);
+    const to = { ArrowRight: list[(i + 1) % list.length], ArrowLeft: list[(i - 1 + list.length) % list.length], Home: list[0], End: list[list.length - 1] }[e.key];
+    if (to){ e.preventDefault(); to.focus(); }
+  });
   document.addEventListener("click", e => { const b = e.target.closest(".term"); if (b) show(b); else hide(); });
   $("#panel").addEventListener("scroll", hide, { passive: true });
   return { linkify, hide, build };
@@ -11711,7 +11725,7 @@ const Panel = (() => {
   /* the day of the cycle (store.cycleDay), in the reproductive system's card when the female is shown:
      a slider, a time-lapse button, the four hormones through the cycle (each against its own peak)
      with a line at the day, the day's values and a short text for its phase at the reading level */
-  const CY_W = 280, CY_H = 84, CY_SERIES = [["lh", "#e08a3a", "LH"], ["fsh", "#3f8fd0", "FSH"], ["oestradiol", "#d9579a", "Oestradiol"], ["progesterone", "#d9a521", "Progesterone"]];
+  const CY_W = 280, CY_H = 84, CY_SERIES = [["lh", "#d67b10", "LH"], ["fsh", "#3391dc", "FSH"], ["oestradiol", "#b23379", "Oestradiol"], ["progesterone", "#d6aa3a", "Progesterone"]];
   const cyX = d => 6 + (d - 1) / 28 * (CY_W - 12);
   function cycleChart(){
     const days = Array.from({ length: 113 }, (_, i) => 1 + i / 4), rows = days.map(cycleAt);

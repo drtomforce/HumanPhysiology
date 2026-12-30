@@ -1135,6 +1135,8 @@ a{ color:inherit; }
 /* glossary terms */
 .term{ border-bottom:1px dotted var(--line-strong); cursor:help; }
 .term:hover, .term:focus{ border-bottom-color:var(--ink); outline:none; }
+.term:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; border-radius:2px; }
+.tip-keys{ display:block; margin-top:4px; font-size:.86em; opacity:.75; }
 
 .foot{ border-top:1px solid var(--line); margin-top:40px; padding-top:20px; padding-bottom:40px; color:var(--muted); font-size:13px; display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; }
 
@@ -3869,7 +3871,8 @@ function linkify(s){
     const k = termKey[m.toLowerCase()];
     if (!k || used.has(k)) return m;
     used.add(k);
-    return `<span class="term" tabindex="0" data-term="${esc(k)}">${m}</span>`;
+    /* only the first can be tabbed to; the arrow keys reach the others (bindGlossary) */
+    return `<span class="term" tabindex="${used.size > 1 ? -1 : 0}" data-term="${esc(k)}">${m}</span>`;
   });
 }
 const text = v => linkify(levelText(v));
@@ -4726,12 +4729,32 @@ function syncPredict(on){
 }
 
 /* ---------- glossary tooltips ---------- */
+/* a paragraph's terms are one tab stop, its first: Left and Right (Home, End) move between them, Tab leaves the
+   paragraph, Escape closes the definition. Up and Down still scroll the page. */
+const termBlock = n => n.closest("p, li, dd, dt, td, th, h2, h3, h4, figcaption, summary, label") || n.parentElement;
+const blockTerms = b => $$(".term", b).filter(n => termBlock(n) === b);
+function roveTerms(){
+  const blocks = new Set($$(".term[tabindex='0']").map(termBlock));
+  for (const b of blocks) if (!b.contains(document.activeElement)) blockTerms(b).forEach((n, i) => n.setAttribute("tabindex", i ? "-1" : "0"));
+}
 function bindGlossary(){
-  const show = n => { const g = GLOSSARY[n.dataset.term]; if (g) showTip(n, `<b>${esc(n.dataset.term)}</b> · ${esc(g.def)}`); };
+  tip.id ||= "op-tip";
+  const show = (n, keys) => {
+    const g = GLOSSARY[n.dataset.term]; if (!g) return;
+    showTip(n, `<b>${esc(n.dataset.term)}</b> · ${esc(g.def)}${keys && blockTerms(termBlock(n)).length > 1 ? `<span class="tip-keys">← → other words in this paragraph</span>` : ""}`);
+    n.setAttribute("aria-describedby", tip.id);   /* a screen reader reads the definition with the word */
+  };
+  document.addEventListener("keydown", e => {
+    const n = e.target.closest && e.target.closest(".term"); if (!n || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "Escape" && tipFor === n){ e.stopPropagation(); hideTip(n); return; }
+    const list = blockTerms(termBlock(n)).filter(x => x.getClientRects().length), i = list.indexOf(n);
+    const to = { ArrowRight: list[(i + 1) % list.length], ArrowLeft: list[(i - 1 + list.length) % list.length], Home: list[0], End: list[list.length - 1] }[e.key];
+    if (to){ e.preventDefault(); to.focus(); }
+  });
   document.addEventListener("pointerover", e => { const n = e.target.closest(".term"); if (n) show(n); });
   document.addEventListener("pointerout", e => { const n = e.target.closest(".term"); if (n) hideTip(n); });
-  document.addEventListener("focusin", e => { const n = e.target.closest(".term"); if (n) show(n); });
-  document.addEventListener("focusout", e => { const n = e.target.closest(".term"); if (n) hideTip(n); });
+  document.addEventListener("focusin", e => { const n = e.target.closest(".term"); if (n) show(n, n.matches(":focus-visible")); });
+  document.addEventListener("focusout", e => { const n = e.target.closest(".term"); if (n){ n.removeAttribute("aria-describedby"); hideTip(n); } });
   document.addEventListener("click", e => { const n = e.target.closest(".term"); if (n){ tipFor === n ? hideTip(n) : show(n); } else if (tipFor && tipFor.classList && tipFor.classList.contains("term")) hideTip(); });
   window.addEventListener("scroll", () => hideTip(), { passive: true });
 }
@@ -4781,7 +4804,8 @@ function start(){
    - a slider (.sl: a label holding an <output>, then the input) is named by its label alone and reads its value
      as the output shows it, with its unit ("×1.20", "75 g"), also when a scenario sets it;
    - a figure in a section with readouts (.readouts) is described by them, so a screen reader can read the numbers
-     the figure draws, and a canvas figure is an image with its aria-label as its name.
+     the figure draws, and a canvas figure is an image with its aria-label as its name;
+   - a paragraph's glossary words are one tab stop, with Left and Right between them (bindGlossary).
    Any other figure needs a description from the page: O.describe(figure, () => "…"), below
    (tests/a11y-check.mjs fails without one). */
 function rove(){
@@ -4870,7 +4894,7 @@ function sayFigure(d){ if (!d.text) return; const s = d.says(); if (s !== d.last
 setInterval(() => { if (!document.hidden) DESCRIBED.forEach(sayFigure); }, 2000);
 document.addEventListener("focusin", e => { for (const d of DESCRIBED) if (d.figs.some(f => f.contains(e.target))) sayFigure(d); });
 let a11yT = 0;
-function a11y(){ a11yT = 0; keyable(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
+function a11y(){ a11yT = 0; keyable(); roveTerms(); $$("input[type=range]").forEach(sliderText); describeFigures(); }
 function a11yLater(){ if (!a11yT) a11yT = setTimeout(a11y, 400); }
 document.addEventListener("input", e => { if (e.target.matches && e.target.matches("input[type=range]")) requestAnimationFrame(() => sliderText(e.target)); }, true);
 new MutationObserver(a11yLater).observe(document.body, { childList: true, subtree: true });

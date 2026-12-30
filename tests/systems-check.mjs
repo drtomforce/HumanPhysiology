@@ -569,7 +569,7 @@ async function repro(page, fail){
       const out = { lh: 0, fsh: 0, fb: 0, gnrh: 0 }, dots = () => [...document.querySelectorAll("#s-reproDots circle")].filter(c => +c.getAttribute("opacity") > 0);
       for (let i = 0; i < 60; i++){
         await new Promise(r => setTimeout(r, 200));
-        for (const c of dots()){ const f = c.getAttribute("fill"); if (f === "#e08a3a") out.lh++; if (f === "#3f8fd0") out.fsh++; if (f === "#c46aa8") out.gnrh++; }
+        for (const c of dots()){ const f = c.getAttribute("fill"); if (f === "#d67b10") out.lh++; if (f === "#3391dc") out.fsh++; if (f === "#b96791") out.gnrh++; }
         out.fb = Math.max(out.fb, ...[...document.querySelectorAll("#s-repro .rp-fb")].map(e => +e.getAttribute("opacity")));
       }
       return out;

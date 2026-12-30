@@ -150,14 +150,37 @@ export async function checkCognition(browser,base,dir){
     await click('[data-guess="0"]');
     assert.match(await text("#scores"),/6 of 6.*6 of 6/s);
     await visit("stress");
-    await click("#pressure");
+    // Say the list back in the order given, swapping the first two if asked to.
+    const list=async()=>(await text("#points")).split(" → ");
+    const say=async(words,swap)=>{
+      if(swap) words=[words[1],words[0],...words.slice(2)];
+      assert.equal(await text("#points"),"");
+      for(const word of words) await page.locator("#answers button",{hasText:word}).click();
+    };
+    const first=await list();
+    assert.equal(new Set(first).size,5);
+    await page.locator("#answers button").click();
+    await say(first,false);
+    assert.match(await text("#scores"),/In peace\s*5 of 5/);
+    await page.locator("#answers button").click();
+    const second=await list();
+    assert(second.every(word=>!first.includes(word)));
+    await page.locator("#answers button").click();
     assert.match(await text("#route"),/Pituitary/);
-    await click("#rise");
-    assert.match(await text("#result"),/Try again/);
-    await click("#fall");
-    assert.match(await text("#result"),/Correct/);
+    assert(await page.locator("#fuse").evaluate(e=>!e.hidden));
+    for(let i=0;i<3;i++){
+      const [a,b]=(await text("#points")).match(/\d+/g).map(Number);
+      await page.locator("#answers button",{hasText:new RegExp("^"+(a+b)+"$")}).click();
+    }
+    assert(await page.locator("#fuse").evaluate(e=>e.hidden));
+    await say(second,true);
+    assert.match(await text("#scores"),/Interrupted\s*3 of 5/);
+    assert.match(await text("#rule"),/cost you 2/);
+    await page.locator("#answers button").first().click();
+    assert.match(await text("#rule"),/^It lowers it/);
     await snapshot("stress");
-    await click("#plan");
+    await click("#reset");
+    assert.equal((await list()).length,5);
     assert.match(await text("#route"),/Prefrontal/);
     await visit("plasticity");
     await click("#pair");

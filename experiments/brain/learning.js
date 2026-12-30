@@ -211,42 +211,72 @@ viewer.show(["eyes","visual","acc","pfc"]);
 result.textContent="Predict which will take longer, matching or conflicting trials. The diagram highlights areas involved in seeing, detecting conflict and following a rule.";
 }
 function stress(){
+const pool=["Budget","Coffee","Garden","Station","Winter","Camera","Island","Doctor","Bridge","Music","Lemon","Window"].sort(()=>Math.random()-.5);
+const scores=[];
+let words,clock;
 task.innerHTML=`
-<p>You’re about to give a talk. You have three points to remember, and the chair announces that your time has been cut in half.</p>
-<div class="fig-tools"><button id="plan">Rehearsing</button><button id="pressure">Under pressure</button><button id="support">Use a cue card</button></div>
-<blockquote id="thought"></blockquote>
-<div id="feedback" hidden>
-<p>The hypothalamus releases CRH. The pituitary responds with ACTH, which tells the adrenal glands above the kidneys to release cortisol.</p>
-<strong>As cortisol rises, what does its feedback tend to do to ACTH release?</strong>
-<div class="fig-tools"><button id="rise">Increase it</button><button id="fall">Reduce it</button></div>
-</div>
-<small>These are possible experiences. The example cannot estimate your hormone levels or predict your performance.</small>`;
-function select(id){
-for(const button of task.querySelectorAll(".fig-tools:first-of-type button")){
-button.setAttribute("aria-pressed",button.id===id);
-}
-$("#feedback").hidden=id!=="pressure";
-if(id==="pressure"){
-viewer.show(["amygdala","hypothalamus","pituitary"],"#ab4733");
-$("#thought").textContent="“What if I run out of time? What was my second point?”";
-result.textContent="Stress can make it harder to hold a plan in mind. The amygdala can help start a hormonal response through the hypothalamus. Follow the first steps in the brain, then predict the feedback.";
-}else{
-const card=id==="support";
-viewer.seeing(card?"☰":"");
-viewer.show(card?["eyes","visual","pfc"]:["pfc","parietal"]);
-$("#thought").textContent=card?"On the card · Problem → Evidence → Next step":"“First the problem, then the evidence, then my proposal.”";
-result.textContent=card?
-"You can look up the next heading while you speak. The card changes what you have to remember. You may still feel stressed.":
-"Working memory keeps the next points available while you speak. Prefrontal and parietal areas help with this task. Try changing the time limit.";
-}
-}
-for(const id of ["plan","pressure","support"]) $("#"+id).onclick=()=>select(id);
-$("#rise").onclick=()=>{result.textContent="Try again. Think about what would keep the response from continuing to grow."};
-$("#fall").onclick=()=>{
-result.textContent="Correct. Cortisol feeds back to reduce CRH and ACTH release. This helps limit the response. The two markers show where feedback acts in the brain and pituitary.";
-viewer.show(["hypothalamus","pituitary"]);
+<p id="rule" aria-live="polite"></p>
+<p class="practice" id="points"></p>
+<i id="fuse" hidden></i>
+<div class="fig-tools" id="answers"></div>
+<div id="scores"></div>
+<small>A game, not a test. The second round also keeps you waiting longer. It cannot measure your stress or your memory.</small>`;
+const button=(text,press)=>{const b=document.createElement("button");b.textContent=text;b.onclick=()=>press(b);return b};
+const board=(rule,points,...buttons)=>{
+$("#rule").innerHTML=rule;$("#points").textContent=points;$("#points").hidden=!points;
+$("#answers").replaceChildren(...buttons);
 };
-select("plan");
+function study(){
+words=pool.splice(0,5);
+viewer.seeing("☰");
+viewer.show(["eyes","visual","pfc"]);
+board(scores.length?"<b>Five new points.</b> This time the chair will interrupt you.":"<b>You are about to give a talk.</b> Remember these five points in order.",
+words.join(" → "),button("I have them",()=>scores.length?interrupt(3):recall()));
+result.textContent=scores.length?"Take the time you need. The clock starts when you press the button.":"Prefrontal and parietal areas help you hold a list like this in mind.";
+}
+function interrupt(left){
+if(left===3){
+viewer.show(["amygdala","hypothalamus","pituitary"],"#ab4733");
+$("#fuse").hidden=false;
+clock=setTimeout(()=>{if($("#fuse")?.hidden===false) recall()},15000);
+result.textContent="A threat to your plan can start a stress response. Follow its first steps in the figure.";
+}
+if(!left) return recall();
+const a=3+Math.floor(Math.random()*6), b=4+Math.floor(Math.random()*6), off=Math.random()<.5?1:-1;
+board("<b>“Your time is halved. How many people is that?”</b>",a+" + "+b+" = ?",
+...[a+b,a+b+off,a+b+2*off].sort((x,y)=>x-y).map(n=>button(n,x=>{
+if(n===a+b) interrupt(left-1); else x.disabled=true;
+})));
+}
+function recall(){
+clearTimeout(clock);
+$("#fuse").hidden=true;
+viewer.show(["pfc","parietal"]);
+const said=[];
+result.textContent="Tap the points in the order you would say them.";
+board("<b>What were your points?</b>","",...[...words].sort(()=>Math.random()-.5).map(word=>button(word,b=>{
+said.push(word);b.disabled=true;b.textContent=said.length+" · "+word;
+if(said.length===5) mark(said);
+})));
+}
+function mark(said){
+scores.push(said.filter((w,i)=>w===words[i]).length);
+$("#scores").innerHTML=scores.map((n,i)=>`<label class="lane">${i?"Interrupted":"In peace"}<strong>${n} of 5</strong><meter max="5" value="${n}"></meter></label>`).join("");
+if(scores.length===1){
+board("<b>"+scores[0]+" in the right place.</b> Now try it under pressure.",words.join(" → "),button("Next talk",study));
+result.textContent="Working memory holds only a few items at once, often three to five.";
+return;
+}
+const [calm,busy]=scores;
+board("<b>"+(busy<calm?"The interruptions cost you "+(calm-busy)+".":busy>calm?"You did better with the interruptions.":"You kept just as many.")+"</b> As cortisol rises, what does it do to the signal that releases it?",
+words.join(" → "),button("Raises it",()=>feedback(false)),button("Lowers it",()=>feedback(true)));
+result.textContent="Sums and words compete for the same limited attention, so people usually recall less. Stress can add to that. A cue card helps because the list no longer has to stay in your head.";
+}
+function feedback(right){
+viewer.show(["hypothalamus","pituitary"]);
+board("<b>"+(right?"Yes, it lowers it.":"It lowers it.")+"</b> Cortisol acts back on the hypothalamus and pituitary, which helps to limit the response.","");
+}
+study();
 }
 function plasticity(){
 task.innerHTML=`

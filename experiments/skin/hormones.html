@@ -11,7 +11,6 @@
 <article id="hormoneLab">
 <p class="kicker">Menopause</p>
 <h1>What changes through menopause?</h1>
-<p>Explore a gradual change in collagen, then switch on a hot flush. Which changes last when the flush ends?</p>
 <main>
 <section>
 <h2>Inside the dermis</h2>
@@ -57,5 +56,15 @@
 <p>Further reading includes <a href="https://doi.org/10.2147/CCID.S333663">Lephart and Naftolin (2022)</a> and the site’s <a href="../../organs/reproductive.html?scenario=menopause">menopause scenario</a>.</p>
 </details>
 </article>
-<script src="../shared/r3d.js"></script><script src="hormones.js"></script>
+<script src="../shared/r3d.js"></script><script src="hormones.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["Collagen falls faster after menopause.",true,"About 2% a year is reported, against about 1% in adults generally. After ten years this model reaches 80 instead of 90.",
+ ()=>{skinShow('#hReset')}],
+
+["A hot flush changes the skin for good.",false,"Vessels widen and sweat rises, then both settle. A flush usually lasts less than five minutes. The collagen has not moved.",
+ ()=>{skinShow('#hReset');skinShow('#hFlush')}],
+
+["Dry skin means the collagen has gone.",false,"Dryness is in the outer layer, and collagen lies deeper. The surface here is drier with the same collagen as before.",
+ ()=>{skinShow('#hReset');skinShow('#hDry')}]
+]);</script>
 <script src="../host.skin.js"></script></html>

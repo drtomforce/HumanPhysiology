@@ -3,6 +3,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 
 export async function checkSkin(browser,base,dir,timed){
+  await checkMyths(browser,base,dir,timed);
   await checkIngredients(browser,base,dir,timed);
   await checkSupport(browser,base,dir,timed);
   await checkExpression(browser,base,dir,timed);
@@ -1067,4 +1068,33 @@ async function checkIngredients(browser,base,dir,timed){
     await page.close();
     assert.deepEqual(errors,[]);
   }
+}
+
+// Each card gives its verdict and turns the figure to the evidence.
+async function checkMyths(browser,base){
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.stack));
+  page.setDefaultTimeout(5000);
+  const state=model=>page.evaluate(m=>window[m].state,model);
+  for(const [file,model,truths,shows] of [
+    ["acne","acneModel",[0,1,1],[s=>s.kind==="open",s=>s.kind==="closed",s=>s.kind==="clear"&&s.oil===2]],
+    ["pigment","pigmentModel",[0,0,1],[s=>s.kind==="base"&&s.tone===4,s=>s.kind==="sun"&&s.tone===2,s=>s.kind==="mark"]],
+    ["ingredients","ingredientModel",[1,0,0],[s=>s.kind==="aha",s=>s.kind==="b3",s=>s.kind==="retinoid"]],
+    ["hormones","hormoneModel",[1,0,0],[s=>s.index===80&&!s.flush,s=>s.flush&&s.index===80,s=>s.dry&&!s.flush&&s.index===80]]
+  ]){
+    await page.goto(base+"/skin/"+file+".html");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),file);
+    for(let i=0;i<3;i++){
+      // The first answer is wrong, the others right.
+      await page.click("[data-myth='"+(i?truths[i]:1-truths[i])+"']");
+      assert.match(await page.textContent("#myth"),new RegExp("^"+(i?"Yes, it is ":"It is ")+(truths[i]?"true":"a myth")));
+      assert(shows[i](await state(model)),file+" "+i);
+      if(i===2) assert.match(await page.textContent("#myth"),/You got 2 of 3/);
+      await page.click("#mythNext");
+    }
+    assert.match(await page.textContent("#myth"),/^True or myth/);
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
 }

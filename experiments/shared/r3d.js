@@ -194,20 +194,7 @@ ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col; c
 } else drawChunk(ctx, it, col, selPart);
 }
 }
-function topFace(x, y, item){
-for (let i = faceItems.length - 1; i >= 0; i--){
-const it = faceItems[i]; if (it.t) continue;
-const S = it.m.sp, f = it.f; let inside = false;
-if (f.length===4) {
-const a=S[f[0]*2], b=S[f[1]*2], c=S[f[2]*2], d=S[f[3]*2];
-if (x<Math.min(a,b,c,d) || x>Math.max(a,b,c,d)) continue;
-}
-for (let a = 0, b = f.length - 1; a < f.length; b = a++){ const xa = S[f[a] * 2], ya = S[f[a] * 2 + 1], xb = S[f[b] * 2], yb = S[f[b] * 2 + 1]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) inside = !inside; }
-if (inside) return item ? it : it.m;
-}
-return null;
-}
-return { meshes, mesh, sphere, tube, begin, xform, faces, paint, topFace };
+return { meshes, mesh, sphere, tube, begin, xform, faces, paint };
 }
 /* The gesture of every 3D view, live, lab and ride: one finger or the mouse turns the model both ways, and what is
 under it follows (right: yaw up, down: pitch up). A press that hardly moves is a tap. A second finger does nothing.

@@ -268,3 +268,10 @@ summaries are outcome-specific and are not formal systematic ratings.
 
 ingredientModel exposes node, layers, cam, draw and step(dt,real) in
 seconds. focusPart accepts retinoid, ascorbic, b3, ha or aha.
+
+## True or myth?
+
+myths.js adds a small deck above the figure in acne.html, pigment.html,
+ingredients.html and hormones.html. A card is a statement, whether it is
+true, why, and a function that sets the page's own controls to show it.
+A new card needs a source in experiments/FACTS.md.

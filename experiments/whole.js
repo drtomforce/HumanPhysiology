@@ -36,10 +36,6 @@ ctx.clearRect(0,0,w,h);
 ctx.drawImage(layer,0,0,w,h);
 return scale;
 }
-function pick(x,y){
-const it=scene.topFace(x,y,true);
-return it?id(it.m,it.m.faces.indexOf(it.f)):"";
-}
 function tube(part,points,r,color,per=2,rf){
 const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});
 m.rings.forEach(({c,s,e},i)=>{
@@ -58,5 +54,5 @@ return m;
 function focusPart(id){selected=id;stale=true}
 function invalidate(){stale=true}
 const faces=()=>scene.meshes.reduce((sum,m)=>sum+m.faces.length,0);
-return {node,cam,ctx,scene,low,paint,pick,tube,oval,focusPart,invalidate,faces};
+return {node,cam,ctx,scene,low,paint,tube,oval,focusPart,invalidate,faces};
 }

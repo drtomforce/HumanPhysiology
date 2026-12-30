@@ -168,7 +168,7 @@ const experiments=new Map([
   ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
   ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
-  ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[-45,36],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
+  ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[14,16],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
   ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"closeup.html","See the whole neuron"]],
   ["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
   ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../eyes/index.html","Explore visual fields"]],

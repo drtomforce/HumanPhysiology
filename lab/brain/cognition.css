@@ -124,3 +124,8 @@ meter::-moz-meter-bar{background:#16776b}
 #compare{margin:.75rem 0}
 #compare label{grid-template-columns:13rem 1fr}
 @media(max-width:600px){#compare label{grid-template-columns:1fr}}
+#fuse{display:block;height:.5rem;border-radius:1rem;background:#ab4733;transform-origin:left;animation:fuse 15s linear forwards}
+#fuse[hidden]{display:none}
+#scores meter{grid-column:1/-1;width:100%}
+@keyframes fuse{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#fuse{animation:none;visibility:hidden}}

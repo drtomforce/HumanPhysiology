@@ -75,11 +75,16 @@ out.set("skin/skin.css", lab("skin/skin.css"));
   out.set("brain/states.js", out.get("brain/states.js").replace(/, hz: "[^"]*", band: "[^"]*"/g, "").replace(/^\s*(meal|wake|n1|n2|n3|rem):\s+\{ prefrontal.*\n/gm, ""));
 }
 for (const f of ["shared/r3d.js", "shared/style.css", "whole.js"]) out.set(f, lab(f));
-/* two helpers only the lab's organ models use */
-out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""]], "shared/r3d.js"));
+/* helpers only the lab's organ models use */
+out.set("shared/r3d.js", swap(out.get("shared/r3d.js"), [[/^ *const rotN = .*\n/m, ""], [/^ *\/\* the camera direction .*\n/m, ""], [/^ *function faceDir\(nh\)\{[\s\S]*?\n *\}\n/m, ""], [" rotN, faceDir,", ""], [/^ *\/\* the mesh drawn on top .*\n/m, ""], [/^ *function topFace\([\s\S]*?\n  \}\n/m, ""], [", topFace }", " }"]], "shared/r3d.js"));
 /* the controls of the lab's whole-organ pages, which no experiment uses */
-{ const text = lab("whole.js"), cut = text.replace(/^function mount\([\s\S]*?^\}\n/m, ""); if (cut === text || !cut.includes("function anatomyCanvas(")) throw Error("whole.js: mount() not found"); out.set("whole.js", cut); }
+{ const text = lab("whole.js"), cut = text.replace(/^function mount\([\s\S]*?^\}\n/m, ""); if (cut === text || !cut.includes("function anatomyCanvas(")) throw Error("whole.js: mount() not found");
+  out.set("whole.js", swap(cut, [[/^  function pick\([\s\S]*?\n  \}\n/m, ""], [",pick,", ","]], "whole.js")); }
 for (const [f, text] of out) if (/\.(js|css)$/.test(f)) out.set(f, text.replace(/^\s+/gm, "").replace(/^\/\/.*\n|^\/\*.*\*\/\n/gm, "").replace(/[ \t]+\/\*[^*]*\*\/$/gm, ""));   /* readers need not download the comments or the indentation */
+/* the shared colours are the whole site's. Leave out those no experiment names */
+{ const all = [...out.values()].join("\n") + ["host.js", "host.skin.js", "host.css"].map(f => readFileSync(join(root, "experiments", f), "utf8")).join("\n");
+  out.set("shared/style.css", out.get("shared/style.css").replace(/(--[\w-]+):[^;}]*;[ ]?/g, (rule, name) => all.split(name).some((_, i, parts) => i && /[(\s]$/.test(parts[i - 1]) && /^\s*[),]/.test(parts[i])) || all.includes(`"${name}"`) ? rule : "").replace(/^\s*\n/gm, "")
+    .replace(/^:root\{\n\}\n|^@media \(prefers-color-scheme: dark\)\{\n:root:not\(\[data-theme="light"\]\)\{\n\}\n\}\n/gm, "")); }
 
 const dir = join(root, "experiments"), old = ["skin", "brain", "shared"].flatMap(d => existsSync(join(dir, d)) ? readdirSync(join(dir, d)).map(f => `${d}/${f}`) : []);
 const stale = [...out].filter(([f, text]) => !existsSync(join(dir, f)) || readFileSync(join(dir, f), "utf8") !== text).map(([f]) => f), gone = old.filter(f => !out.has(f));

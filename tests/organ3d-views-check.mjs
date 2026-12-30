@@ -1,4 +1,4 @@
-// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles]. The 2D and 3D figures of these pages
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles throat]. The 2D and 3D figures of these pages
 // share their code and their state: switching between them must never reset the simulation, leave the
 // hidden figure in the Tab order or in the export menu, or change what the page shows at first.
 import assert from "node:assert/strict";
@@ -24,7 +24,11 @@ const PAGES={
   /* its scale and shape are checked in muscle-figures-check.mjs. The diagram shows four steps side by side with the filaments, the model names each layer */
   muscles:{sections:["anatomy","contraction","recruitment","energy","joints"],panels:[[3,4,3,2,3],[3,6,6,5,3]],state:"[__muscles.P,__muscles.V]",
     only2d:/^(\d · .*|T-tubule \+ SR|Z|M|I|H|Actin|Myosin|Titin|DHPR → RyR1|Action potential →|[\d.]+ µm)$/, only3d:/^(Myofibril|SR|T-tubule|Perimysium|I band|Z-line|M-line|Titin|RyR1|Troponin|Tropomyosin|Myosin heads)$/,
-    figures:{muscle:{flat:"musFig",change:["bedrest","mh"]},sarcomere:{flat:"ecFig",moving:true,change:["mh"]}}}
+    figures:{muscle:{flat:"musFig",change:["bedrest","mh"]},sarcomere:{flat:"ecFig",moving:true,change:["mh"]}}},
+  /* the swallow itself is checked in throat-figure-check.mjs. The X-ray view names fewer parts */
+  throat:{sections:["anatomy","swallow","voice","sleep"],panels:[[3,3,3,3],[3,5,5,3]],state:"[__throat.P,__throat.V]",
+    only3d:/^(Pharynx|Thyroid cartilage|Hyoid|Hard palate|Cricoid|Arytenoid|Aryepiglottic folds|Tonsil|Jaw)$/,
+    figures:{throat:{flat:"swallowFig",moving:true,change:["choking","stroke"]}}}
 };
 /* what only one projection says: hints and captions in 2D, and the muscle that lies under the eye cut open and seen from above */
 const ONLY2D=/^(→.*|Seen from (above|the left)|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
@@ -224,7 +228,7 @@ async function names(name){
       for(const cut of cuts){
         Object.assign(view,{dim:"2d",cut});
         await Exporter.applySettings(s);
-        texts.push(...[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent));
+        texts.push(...[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent).filter(Boolean));
       }
       const names=new Set();
       for(const cut of cuts) for(const pitch of [0,40]) for(const yaw of [0,60,120,180,240,300]){

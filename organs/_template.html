@@ -49,7 +49,7 @@
                              link?:{href, label}, …levels}},
                       lens:{<system id>: levels},
                       alter:{title, healthy, notes:{<key>: levels with {placeholders}},
-                             scenarios:[{id, name, params:{key: value, hour?}, …levels,
+                             scenarios:[{id, name, look, params:{key: value, hour?}, …levels,
                                          carry?:[{page, scenario? | params?, …levels}],
                                          starter?: true, group?: "<heading>", watch?:[keys]}],
                              groups?:["<heading>", …]}
@@ -57,7 +57,9 @@
                       starter scenarios show first (else the first three) and the
                       rest under their group's heading behind Show all, in the order
                       of groups (else as they first appear); watch names the readouts
-                      and figures focus mode's dock shows, as a question's watch),
+                      and figures focus mode's dock shows, as a question's watch;
+                      look is one sentence starting with Watch, on what changes in
+                      the first figure of watch, shown beside Show the change),
                       questions:[{id, scenario, title, setting, ask, background,
                              hypotheses:[{id, text, reconcile}], correct, watch, expect,
                              deeper, sources, leadsTo}] (optional: the Predict section;

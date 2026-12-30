@@ -39,7 +39,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 3. **Three interactive "how it works" sections**, each driven by a real (simplified) model rather than canned animation, with sliders or controls.
 4. **Body-systems lens** covering all ten systems, each linking back to the body with `?live=<system>`.
 5. **Changes bar** through `OrganPage.alter()`: every control registers a change, lists the sections it reaches, and adds a "Because of …" note there. Undo, reset and a shareable link all work.
-6. **Scenarios** (`alter.scenarios`): 4–6 ready-made cases that set several controls at once.
+6. **Scenarios** (`alter.scenarios`): 4–6 ready-made cases that set several controls at once. Each has a `look` line: one sentence starting with *Watch*, about something that visibly changes in the first figure of its `watch` list, checked against that figure while *Show the change* plays (`node tests/show-change-check.mjs <page>` fails without one).
 7. **Healthy reference** through `OrganPage.delta()`: dashed healthy traces, ▲/▼ readouts and the healthy value in the hero stats.
 8. **Wired into `index.html`**: an entry in `ORGAN_PAGES`, links in both directions that carry `level` and `hour`, and glossary terms for every new word; then `node tools/build-agent-files.mjs`, so the page has its text and data files and is in `llms.txt`.
 9. **README** updated with a row for the page in the organ table: one line, what you can do there.
@@ -298,7 +298,7 @@ The format is documented above `buildPredict()` in `organs/_template.html`; `nod
 On a 1440 × 900 screen the heart page is ~12,200 px tall (about 13½ screens), and a scenario acts in sections up to 7,500 px below the changes bar. Focus mode ([10.3](#103-organ-and-explore-pages)) shows what it changes in a dock beside the page.
 
 ### 7.2 Focus mode
-- Open: fact-check the *what to watch* lines (`look` on each scenario; 339 rows, all `unchecked` in the ledger). They were written from the readouts and figures of each scenario before and after, not from sources.
+- Open: fact-check the *what to watch* lines (`look` on each scenario; 339 rows, all `unchecked` in the ledger; row 8w of the [status table](FACTUAL_CHECK.md#status)). They were written from the readouts and figures of each scenario before and after, not from sources.
 - Not planned: a tabbed or two-column layout of the whole page, which would redesign all 17 pages and the phone layout.
 
 ## 8. Readable by AI agents and search

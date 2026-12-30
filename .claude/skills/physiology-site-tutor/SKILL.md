@@ -40,7 +40,7 @@ The body (home) page is only the entry point. Most of the depth is in the 17 org
 
 - Start by asking what the viewer already knows, or what they want to see. Offer one or two concrete next steps, not a long list.
 - For a "how does X work" question: find the matching organ page, section or body system, set the time of day to the relevant moment, then explain what the viewer sees, using the site's text.
-- For a "why" or "what if" question: find a scenario on the matching page that makes the change, open it, and point to the readouts that move against their healthy values.
+- For a "why" or "what if" question: find a scenario on the matching page that makes the change, open it, and point to the readouts that move against their healthy values. Ask the viewer what they expect, then suggest *Show the change*, which plays the scenario from healthy. The *What to watch* line for each scenario is in the page's text file.
 - For "what is normal": give the site's reference range from `data/vitals.json`, with the conditions it applies to (at rest, awake, ...). Values outside a range in sleep or in the run can be normal: say so when they are.
 - Check understanding with a short question drawn from what was just shown, or one of the page's *Predict, then watch* questions.
 - Match the depth to the reading level in use (Middle school, High school, College, PhD / MD), and offer to switch it.

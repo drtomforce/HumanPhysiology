@@ -8,7 +8,7 @@ import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright");
 /* panels: how many each section shows at first, [Simple, Full]. For each figure: the 2D node, a part that is only in
    another section of the model [part, section], the page's switch between views and what they are called, and scenarios that
-   must change the model. cuts share one 2D picture, each of own has its own, and flatOnly are in 2D alone. */
+   must change the model. still: it opens without turning. cuts share one 2D picture, each of own has its own, and flatOnly are in 2D alone. */
 const PAGES={
   pancreas:{sections:["anatomy","beta","glucose","juice"],panels:[[3,3,2,3],[5,5,4,6]],state:"__pancreas.P",
     figures:{pancreas:{flat:"pancFig",change:["cf","panc","t1d"]}}},
@@ -30,10 +30,10 @@ const PAGES={
     only2d:/^(\d · .*|Sweat pore|Melanocyte|Ruffini ending|Free nerve|Apocrine gland|Sympathetic.*|AV anastomosis|Pacinian|Superficial plexus|Meissner|Merkel.*|Granular layer|Spinous layer|Langerhans|Secretory coil|Arteriole|Capillary|[\d.]+ L\/min)$/,
     only3d:/^(Collagen|Deep plexus)$/,
     figures:{skin:{flat:"skinFig",moving:true,change:["eczema"]}}},
-  /* the swallow itself is checked in throat-figure-check.mjs. The X-ray view names fewer parts */
+  /* the swallow and the larynx are checked in throat-figure-check.mjs and larynx-figure-check.mjs. The X-ray view names fewer parts */
   throat:{sections:["anatomy","swallow","voice","sleep"],panels:[[3,3,3,3],[3,5,5,3]],state:"[__throat.P,__throat.V]",
-    only3d:/^(Pharynx|Thyroid cartilage|Hyoid|Hard palate|Cricoid|Arytenoid|Aryepiglottic folds|Tonsil|Jaw)$/,
-    figures:{throat:{flat:"swallowFig",moving:true,change:["choking","stroke"]}}}
+    only3d:/^(Pharynx|Thyroid cartilage|Hyoid|Hard palate|Cricoid|Arytenoid|Aryepiglottic folds|Tonsil|Jaw|Trachea|Cricothyroid)$/, only2d:/^(Anterior|Posterior|Patient’s .*|Slow.*|Really .*)$/,
+    figures:{throat:{flat:"swallowFig",moving:true,change:["choking","stroke"]},larynx:{flat:"glottisFig",moving:true,still:true,change:["choking"]}}}
 };
 /* what only one projection says: hints and captions in 2D, and the muscle that lies under the eye cut open and seen from above */
 const ONLY2D=/^(→.*|Seen from (above|the left)|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
@@ -81,7 +81,7 @@ async function check(name,view,width){
       assert.deepEqual(await page.evaluate(ids=>Exporter.figures().map(f=>f.id).filter(k=>ids.includes(k)),[active,hidden]),[active]);
     };
     await projection(canvas,f.flat);
-    assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced),at+"spin follows the motion setting");
+    assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced && !f.still),at+"spin follows the motion setting");
     assert.equal(await page.locator(`#${f.flat} [data-part][tabindex="0"]`).count(),0,at+"the hidden figure has no Tab stop");
     /* signs of disease reach the model, and leave with the disease */
     await page.evaluate(()=>OrganPage.set({paused:true}));

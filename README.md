@@ -186,6 +186,7 @@ The structure follows the Oak Year template (a separate project, not in this rep
 | `muscle-figures-check` | The 3D muscle and sarcomere of the muscles page: volume, filament lengths and the lattice hold through a contraction, training, bed rest, a cramp and rigor show, nothing is cut off, and a paused figure is not redrawn |
 | `skin-figure-check` | The 3D block of skin: eczema opens the surface and lets water out, skin type darkens the pigment, sweat and flushing follow the heat, the hair stands up in the cold, and nothing is cut off |
 | `throat-figure-check` | The 3D swallow of the throat page: food and drink stay inside the throat and clear of the epiglottis at every age, with a stroke, thickener and large tonsils, a drink splits round the larynx, nothing is cut off, and a paused figure is not redrawn |
+| `larynx-figure-check` | The 3D voice box of the throat page: the free edges never cross, the folds vibrate for a vowel and part to breathe, a paralysed left fold stays and is on the same side in 2D and 3D, every part can be picked, nothing is cut off, and a paused figure is not redrawn |
 | `willis-check` | The brain's 3D arteries join where the circle of Willis does |
 | `units-check` | US units on every page, and back to SI (`--report` lists the values still in SI) |
 | `ride-panels-check` | While a journey runs: see-through, foldable panels (only the card and its steps open; on phones no vitals or systems), the phone sheet of steps, the rider kept in view |

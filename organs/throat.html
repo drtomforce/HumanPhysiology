@@ -1576,7 +1576,8 @@ canvas.trace{ display:block; width:100%; }
     <div class="sec-grid">
       <div class="panel fig">
         <h3>The vocal folds from above</h3>
-        <svg id="glottisFig" data-export-name="The vocal folds from above" viewBox="0 0 400 300" role="img" aria-label="The larynx seen from above as through a laryngoscope, the front at the top: the epiglottis, the aryepiglottic folds, the false (ventricular) folds, the two white vocal folds meeting at the front and the arytenoid cartilages at the back, with the gap between the folds, the glottis, and the trachea’s rings below it. Breathing, the folds swing open; saying a vowel, they close and vibrate, shown slowed down as by a stroboscope; playing the vowel, they open for a breath, close and vibrate while it sounds, then open again"></svg>
+        <svg id="glottisFig" data-export-name="The vocal folds from above" viewBox="0 0 400 300" role="img" aria-label="The larynx seen from above as through a laryngoscope, the front at the top and the person’s left on the left: the epiglottis, the aryepiglottic folds, the false (ventricular) folds, the two white vocal folds meeting at the front and the arytenoid cartilages at the back, with the gap between the folds, the glottis, and the trachea’s rings below it. Breathing, the folds swing open; saying a vowel, they close and vibrate, shown slowed down as by a stroboscope; playing the vowel, they open for a breath, close and vibrate while it sounds, then open again"></svg>
+        <p class="cap" id="foldCaption" style="min-height:3.2em"></p>
         <p class="ctl-lab">The folds</p><div id="modeChoice" class="seg-wrap"></div>
       </div>
       <aside class="side">
@@ -2287,7 +2288,8 @@ canvas.trace{ display:block; width:100%; }
    "college": "Chief cells sense ionised calcium through the calcium-sensing receptor and secrete PTH within minutes of a fall. Usually two superior and two inferior glands, from the fourth and third pharyngeal pouches; the inferior glands can be found anywhere from the jaw to the mediastinum. Post-thyroidectomy hypocalcaemia causes tingling around the mouth, cramps and Chvostek’s and Trousseau’s signs.",
    "phd": "Primary hyperparathyroidism (usually a single adenoma) is found mostly on routine calcium tests; localisation by ultrasound and sestamibi or ¹⁸F-choline PET guides minimally invasive surgery. The bones page models PTH, calcitriol and calcium balance."
   },
-  "rln": {
+    "larynxmuscles": {"name": "Muscles of the voice box", "kind": "What moves the folds", "systems": ["musculoskeletal", "nervous", "respiratory"], "related": ["vocalfolds", "arytenoid", "rln", "cricoid"], "ms": "Small muscles move your vocal folds. One pair swings them apart so that you can breathe. Others pull them together so that you can speak and swallow safely. A pair at the front stretches them, which makes your voice higher.", "hs": "Most of these muscles pull on the arytenoid cartilages, where the back ends of the folds are fixed. Only one pair, at the back, opens the folds; if both sides of it stop working, breathing in becomes hard. The pair at the front tilts the cartilages so that the folds get longer and tighter, and the pitch rises.", "college": "Posterior cricoarytenoid: the only abductor. Lateral cricoarytenoid and interarytenoid: adductors. Thyroarytenoid, with the vocalis as its inner part: shortens and thickens the fold. Cricothyroid: tilts the cricoid and thyroid towards each other at the front, lengthening and tensing the folds, and so raises the pitch. The recurrent laryngeal nerve supplies them all except the cricothyroid, which has the external branch of the superior laryngeal nerve.", "phd": "After injury to the external branch of the superior laryngeal nerve, high notes are hard to reach, but the everyday speaking voice can change little and the signs at laryngoscopy are subtle, so the injury is easily missed. On this model a muscle is drawn redder and thicker when the page’s voice or breathing would use it; this is a picture of the direction of its work, not a measured activity."},
+    "rln": {
    "name": "Recurrent laryngeal nerve",
    "kind": "Nerve to the voice",
    "systems": [
@@ -7119,6 +7121,7 @@ function modelLabels(model,names){
                          dim: "2d" or "3d" when only that figure has it; no label: the page has its own switch;
                          cam, faces, about, flatAbout: its own opening view, directions and descriptions
      only3d              nodes that belong to the 3D figure; only2d the other way round
+     still               true: it doesn't turn until the reader asks
      tip(x, y)           text for the pointer, in place of the part's name
      choose(part)        turns what was clicked into the part to select, or acts on it and returns ""
      faces               camera directions as [phrase, yaw, pitch], front, left, right, back, above, below
@@ -7333,7 +7336,7 @@ function figure3D(o){
     kept={};
     setCut("");
     Object.assign(cam,home);
-    setSpin(!motion.matches && !O.reducedMotion);
+    setSpin(!o.still && !motion.matches && !O.reducedMotion);
     show(true);
   }
   reset();
@@ -7795,8 +7798,8 @@ function startThroat3D(){
 
 /* =========================================================================
    THE LARYNX FROM ABOVE: what a laryngoscope sees
-   Front (the epiglottis) at the top, back (the arytenoids) at the bottom; the patient's left
-   fold is on the viewer's right. Vibration is shown slowed down as a stroboscope would, at an
+   Front (the epiglottis) at the top, back (the arytenoids) at the bottom, so the patient's
+   left fold is on the viewer's left (a laryngeal mirror shows it the other way round). Vibration is shown slowed down as a stroboscope would, at an
    apparent 1.5 cycles a second.
    Play the vowel moves the folds with the sound: a quick breath in with them wide apart, then they
    close (the voice starts ~0.15 s after they begin to, as in speech), vibrate while the vowel
@@ -7849,8 +7852,8 @@ function buildGlottis(){
   const LB = el("g", { class: "labels" }, gFig);
   label(LB, 200, 22, lvl({ ms: "Front", college: "Anterior" }), undefined, undefined, "middle", "p-label sm");
   label(LB, 200, 292, lvl({ ms: "Back", college: "Posterior" }), undefined, undefined, "middle", "p-label sm");
-  label(LB, 10, 292, lvl({ ms: "Their right", college: "Patient’s right" }), undefined, undefined, "start", "p-label sm");
-  label(LB, 390, 292, lvl({ ms: "Their left", college: "Patient’s left" }), undefined, undefined, "end", "p-label sm");
+  label(LB, 10, 292, lvl({ ms: "Their left", college: "Patient’s left" }), undefined, undefined, "start", "p-label sm");
+  label(LB, 390, 292, lvl({ ms: "Their right", college: "Patient’s right" }), undefined, undefined, "end", "p-label sm");
   label(LB, 330, 58, "Epiglottis", 270, 66, "start");
   label(LB, 330, 150, "Vocal fold", 226, 150, "start");
   label(LB, 18, 128, lvl({ ms: "False fold", college: "Ventricular fold" }), 150, 140, "start");
@@ -7862,61 +7865,437 @@ function buildGlottis(){
   L.cap1 = label(L.cap, 10, 20, ""); L.cap2 = label(L.cap, 10, 33, "");
   O.bindParts(gFig);
 }
-/* the folds at apparent time t; a = how far each vocal process is from the midline */
-function drawGlottis(t){
-  const L = gFig.__L; if (!L) return;
+/* the folds at apparent time t, for both figures, in units of the 2D figure: left and right, how far the back end of each is
+   from the midline; bow, how far the paralysed one sags; edge(side, k, lag), how far a free edge has opened at k, from its front
+   end to its back, for a lip that is lag of a cycle behind; and says, what the 3D figure's caption tells */
+const vib = { ph: 0, now: 0, t: 0 };
+function foldsNow(t){
   const v = Sim.S.Vo, ph = O.state().phase, palsy = P.fold === "palsy", say = V.mode === "say";
   const br = Math.sin(t * 2 * Math.PI / (60 / O.vitals().rr));
-  let aR, aL, vib = 0;
-  if (say && v.on){ aR = 3; aL = palsy ? 16 : 3; vib = 1; }
-  else if (say && !v.on && !P.choke){ aR = 6; aL = palsy ? 16 : 6; }     /* a whisper: a chink at the back */
-  else { const open = ph === "exercise" ? 50 + 8 * br : ph === "sleep" ? 24 + 4 * br : 30 + 8 * br; aR = open; aL = palsy ? 16 : open; }
+  let right, left, shake = 0;
+  if (say && v.on){ right = 3; left = palsy ? 16 : 3; shake = 1; }
+  else if (say && !v.on && !P.choke){ right = 6; left = palsy ? 16 : 6; }     /* a whisper: a chink at the back */
+  else { const open = ph === "exercise" ? 50 + 8 * br : ph === "sleep" ? 24 + 4 * br : 30 + 8 * br; right = open; left = palsy ? 16 : open; }
   /* a vowel being played takes over from the switch's view (the paralysed fold stays where it is) */
   const pl = v.on ? playPhase() : null;
-  if (pl){ aR = lerp(aR, pl.a, pl.k); if (!palsy) aL = lerp(aL, pl.a, pl.k); vib = lerp(vib, pl.amp, pl.k); }
+  if (pl){ right = lerp(right, pl.a, pl.k); if (!palsy) left = lerp(left, pl.a, pl.k); shake = lerp(shake, pl.amp, pl.k); }
   /* the vibration's phase, carried on so it does not jump when the rate changes; a played vowel
      runs on the real clock (it plays even while the page is paused) */
   const now = performance.now() / 1000, slow = slowOf(v.f0);
-  const dt = clamp(pl ? now - L.now : t - L.t, 0, .1) || 0; L.now = now; L.t = t;
-  L.ph = ((L.ph || 0) + dt * lerp(STROBE, v.f0 / slow, pl ? pl.k : 0)) % 1;
-  const phase = L.ph;
+  const dt = clamp(pl ? now - vib.now : t - vib.t, 0, .1) || 0; vib.now = now; vib.t = t;
+  vib.ph = (vib.ph + dt * lerp(STROBE, v.f0 / slow, pl ? pl.k : 0)) % 1;
+  const phase = vib.ph, amp = v.on ? shake * clamp((v.spl - 55) / 22, .25, 1) * (palsy ? .6 : 1) : 0;
+  /* the medial edge opens like a spindle in each cycle, for the open quotient of it */
+  const openAt = u => { u = (u + 1) % 1; return v.on && u < v.oq ? Math.sin(Math.PI * u / v.oq) : 0; };
+  const gap = v.on ? v.gap * Math.min(1, shake * 4) : 0;
+  const edge = (side, k, lag = 0) => (openAt(phase - lag) * amp * 9 + gap * 8 + (palsy && side > 0 ? 6 : 0)) * Math.sin(Math.PI * k);
+  return { right, left, palsy, amp, edge, pl, phase, open: openAt(phase), slow, f0: v.f0,
+    says: pl && pl.k > .5 ? `Slowed ${Math.round(slow)} times: really ${Math.round(v.f0)} vibrations a second.` : shake ? `Slowed to look steady, as under a stroboscope: really ${Math.round(v.f0)} vibrations a second.` : P.choke ? "Something is stuck: no air passes." : say ? "Too little push to vibrate: a whisper." : palsy ? "The right fold swings out to breathe; the left one stays." : "The folds swing apart to breathe." };
+}
+function drawGlottis(f){
+  const L = gFig.__L; if (!L) return;
+  const { right: aR, left: aL, palsy, pl, open } = f;
   setA(L.cap, "opacity", pl ? f1(pl.k) : "0");
   if (pl){
-    const c1 = lvl({ ms: `Slow motion: ${Math.round(slow)}× slower`, college: `Slowed ${Math.round(slow)}× (as high-speed video)` }), c2 = `Really ${Math.round(v.f0)} times a second`;
+    const c1 = lvl({ ms: `Slow motion: ${Math.round(f.slow)}× slower`, college: `Slowed ${Math.round(f.slow)}× (as high-speed video)` }), c2 = `Really ${Math.round(f.f0)} times a second`;
     if (L.cap1.textContent !== c1) L.cap1.textContent = c1;
     if (L.cap2.textContent !== c2) L.cap2.textContent = c2;
   }
-  const amp = v.on ? vib * clamp((v.spl - 55) / 22, .25, 1) * (palsy ? .6 : 1) : 0;
-  /* the medial edge opens like a spindle in each cycle, for the open quotient of it */
-  const open = v.on ? (phase < v.oq ? Math.sin(Math.PI * phase / v.oq) : 0) : 0;
-  const gap = v.on ? v.gap * Math.min(1, vib * 4) : 0;
   const ant = [200, 92], swell = P.fold === "laryngitis" ? 7 : 0;
   const fold = (side, a) => {
     const sgn = side, vp = [200 + sgn * a, 224];
     const mid = (k, extra) => [lerp(ant[0], vp[0], k) + sgn * extra, lerp(ant[1], vp[1], k)];
-    const bow = palsy && side > 0 ? 6 : 0, nod = P.fold === "nodules" ? 1 : 0;
-    const e = k => (open * amp * 9 + gap * 8 + bow) * Math.sin(Math.PI * k) * (nod && open < .2 ? (Math.abs(k - .35) < .08 ? -.6 : 1) : 1);
+    const nod = P.fold === "nodules" ? 1 : 0;
+    const e = k => f.edge(-side, k) * (nod && open < .2 ? (Math.abs(k - .35) < .08 ? -.6 : 1) : 1);
     const med = [0, .2, .35, .5, .7, .85, 1].map(k => mid(k, e(k)));
     const lat = [1, .7, .4, .15, 0].map(k => mid(k, 16 + swell + 4 * k));
     return { d: `${smooth(med)} L${P2(lat[0])} ${lat.slice(1).map(p => "L" + P2(p)).join(" ")}Z`, med, vp };
   };
-  const R = fold(-1, aR), Lf = fold(1, aL);
+  /* the patient's left is on the viewer's left */
+  const R = fold(1, aR), Lf = fold(-1, aL);
   setA(L.foldR, "d", R.d); setA(L.foldL, "d", Lf.d);
   setA(L.foldR, "class", P.fold === "laryngitis" ? "g-fold red" : "g-fold"); setA(L.foldL, "class", P.fold === "laryngitis" ? "g-fold red" : palsy ? "g-fold still" : "g-fold");
   setA(L.glot, "d", `M${P2(ant)} ${R.med.slice(1).map(p => "L" + P2(p)).join(" ")} L${P2([R.vp[0], 238])} L${P2([Lf.vp[0], 238])} ${Lf.med.slice().reverse().slice(0, -1).map(p => "L" + P2(p)).join(" ")}Z`);
   const ringsOn = Math.abs(aR - aL) + aR + aL > 30;
   setA(L.rings, "opacity", ringsOn ? ".5" : "0");
-  const vent = side => { const a = side > 0 ? aL : aR, s = side; return `M${200 + s * 22} 96 L${200 + s * (a + 34)} 222 L${200 + s * (a + 56)} 214 L${200 + s * 50} 94Z`; };
-  setA(L.venR, "d", vent(-1)); setA(L.venL, "d", vent(1));
-  setA(L.arR, "cx", f1(200 - aR - 14)); setA(L.arR, "cy", "238"); setA(L.arL, "cx", f1(200 + aL + 14)); setA(L.arL, "cy", "238");
-  setA(L.aeR, "d", `M104 98 C120 160 ${f1(200 - aR - 40)} 214 ${f1(200 - aR - 22)} 230`);
-  setA(L.aeL, "d", `M296 98 C280 160 ${f1(200 + aL + 40)} 214 ${f1(200 + aL + 22)} 230`);
+  const vent = side => { const a = side > 0 ? aR : aL, s = side; return `M${200 + s * 22} 96 L${200 + s * (a + 34)} 222 L${200 + s * (a + 56)} 214 L${200 + s * 50} 94Z`; };
+  setA(L.venR, "d", vent(1)); setA(L.venL, "d", vent(-1));
+  setA(L.arL, "cx", f1(200 - aL - 14)); setA(L.arR, "cy", "238"); setA(L.arR, "cx", f1(200 + aR + 14)); setA(L.arL, "cy", "238");
+  setA(L.aeL, "d", `M104 98 C120 160 ${f1(200 - aL - 40)} 214 ${f1(200 - aL - 22)} 230`);
+  setA(L.aeR, "d", `M296 98 C280 160 ${f1(200 + aR + 40)} 214 ${f1(200 + aR + 22)} 230`);
   const nk = .35, nodOn = P.fold === "nodules";
   const nR = R.med[2], nL = Lf.med[2];
   setA(L.nodR, "opacity", nodOn ? "1" : "0"); setA(L.nodL, "opacity", nodOn ? "1" : "0");
-  if (nodOn){ setA(L.nodR, "cx", f1(nR[0] + 2)); setA(L.nodR, "cy", f1(nR[1])); setA(L.nodL, "cx", f1(nL[0] - 2)); setA(L.nodL, "cy", f1(nL[1])); }
+  if (nodOn){ setA(L.nodR, "cx", f1(nR[0] - 2)); setA(L.nodR, "cy", f1(nR[1])); setA(L.nodL, "cx", f1(nL[0] + 2)); setA(L.nodL, "cy", f1(nL[1])); }
   setA(L.lump, "opacity", P.choke ? "1" : "0");
 }
+/* the same folds for the 3D figure. The lower lip of each fold opens and closes first (the mucosal wave); nodules touch before
+   the rest of the edge does; and the muscles work as the folds move: the ones that part them, that close them and that stretch them */
+function foldPose(f){
+  const v = Sim.S.Vo, lag = .12, limp = f.palsy, nodules = P.fold === "nodules", wide = side => side > 0 ? f.left : f.right;
+  return { left: f.left, right: f.right, still: limp, sore: P.fold === "laryngitis", lump: P.choke, tension: clamp(.35 + V.pitch / 30), length: 16 + V.pitch / 12,
+    shut: clamp(1 - f.right / 22), apart: clamp((f.right - 12) / 40), key: [f.amp ? f.phase.toFixed(3) : 0, f.amp.toFixed(2), f.right.toFixed(1), f.left.toFixed(1), P.fold, v.gap].join(),
+    lift: (t, h) => f.edge(-1, t, lag * h) * .11,
+    edge: (side, t, h) => wide(side) * t + f.edge(side, t, lag * h) - (nodules ? 3.6 * Math.exp(-(((t - .35) / .07) ** 2)) : 0) };
+}
+
+// The larynx in millimetres: x runs to the person's left, y up and z to the front, with the vocal folds at y 0. It paints
+// its own pixels with a depth buffer, because the folds slide past each other's surfaces. foldsNow() poses it and the
+// 2D figure alike. Shapes, thicknesses and the paths of the nerves are illustrative.
+const FOLD_MM=.11;   /* mm on the model for a unit of the 2D figure */
+function createLarynx(node){
+  const cam={yaw:180,pitch:80}, scene=R3D.scene(cam,p=>p,1e8), canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const low=matchMedia("(max-width:700px)").matches;
+  const {sin,cos,PI,exp,abs,sqrt,max,min,round,floor,ceil}=Math, tau=2*PI;
+  const GA=(x,a,b)=>exp(-(((x-a)/b)**2)), nudge=R3D.rgb("#ebad35");
+  const PARTS=["","glottis","epiglottis","aryepiglottic","arytenoid","ventricular","vocalfolds","thyroidcart","cricoid","trachea","ct","pca","lca","ia","ta","rln","sln","lump"], N=Object.fromEntries(PARTS.map((p,i)=>[p,i]));
+  const MUSCLE=[N.ct,N.pca,N.lca,N.ia,N.ta], partOf=id=>MUSCLE.includes(id)||id===N.sln?"larynxmuscles":PARTS[id];
+  const pink=[228,126,118], blush=[248,164,147], rose=[192,79,79], dark=[107,37,48], red=[176,58,56], bone=[185,201,200], ivory=[251,221,183], pearl=[255,240,214], nerve=[255,206,74];
+  let view="", pose=null, selected="", low0=[], slow=[], folds=[], faces=0;
+  let layer, g, W=0, H=0, scale=1, out, pixels, depth, ids, still, held, box=[0,0,0,0], caps=[];
+  let fixedKey="", slowKey="", seen="", settle=0, moving=false;
+
+  /* fine vessels and a faint mottling, the same each time */
+  const texture=(()=>{
+    const c=document.createElement("canvas"); c.width=c.height=512;
+    const q=c.getContext("2d",{willReadFrequently:true}); let seed=23;
+    const rand=()=>(seed=Math.imul(seed,16807)>>>0)/4294967296;
+    const branch=(x,y,a,n,width)=>{
+      let fork; q.beginPath(); q.moveTo(x,y);
+      for(let j=0;j<n;j++){ a+=(rand()-.5)*.51; x+=cos(a)*3; y+=sin(a)*3; q.lineTo(x,y); if(j===n>>1) fork=[x,y,a]; }
+      q.strokeStyle="rgba(102,0,0,.32)"; q.lineWidth=width; q.stroke();
+      if(width>.6) branch(fork[0],fork[1],fork[2]+(rand()>.5?.7:-.7),n>>1,width*.66);
+    };
+    for(let i=0;i<80;i++) branch(rand()*512,rand()*512,rand()*tau,20+floor(rand()*45),rand()*1.7+.3);
+    const data=q.getImageData(0,0,512,512).data, tex=new Float32Array(512*512);
+    for(let i=0;i<tex.length;i++){ const u=i%512, v=i>>9; tex[i]=.023*sin(.047*u+sin(.032*v)*3)*cos(.082*v)+.017*cos(.19*u+.08*v)+.05*(rand()-.5)-.38*data[i*4+3]/255; }
+    return tex;
+  })();
+
+  /* a surface: fn(u, v, i, j) → [x, y, distance to the back, colour, shade] */
+  function grid(list,part,n,m,fn,wrap=false,o={}){
+    const count=(n+1)*(m+1), mesh={id:N[part],n,m,wrap,p:new Float32Array(count*3),q:new Float32Array(count*3),xy:new Float32Array(count*2),rgb:new Float32Array(count*3),shade:new Float32Array(count*6),...o};
+    for(let j=0,k=0;j<=m;j++) for(let i=0;i<=n;i++,k++){
+      const [x,y,z,color,ao=1]=fn(i/n,j/m,i,j);
+      mesh.p.set([x,y,-z],k*3);
+      for(let a=0;a<3;a++) mesh.rgb[k*3+a]=color[a]*ao;
+    }
+    faces+=n*m; list.push(mesh);
+    return mesh;
+  }
+  /* rings one above the other: [half-width, height, to the front, to the back, colour, shade] */
+  function loft(list,part,rows,change,o){
+    return grid(list,part,low?28:56,rows.length-1,(u,v,i,j)=>{
+      const a=tau*u, ca=cos(a), sa=sin(a), [r,y,front,back,col,ao]=rows[j], p=[sa*r,y,-ca*(ca>0?front:back),col,ao];
+      change?.(p,ca,sa,j,v);
+      return p;
+    },true,o);
+  }
+  function bulb(list,part,x,y,z,rx,ry,rz,col,tilt=0){
+    grid(list,part,low?10:16,low?7:10,(u,v)=>{
+      const a=tau*u, b=PI*v;
+      return [x+rx*sin(b)*sin(a)+tilt*sin(b)*cos(a),y+ry*sin(b)*cos(a),z+rz*cos(b),col,.85+.15*sin(b)];
+    },true);
+  }
+  /* a muscle or a nerve from a to b. A muscle at work is a deeper red and thicker */
+  function band(list,part,a,b,r,work){
+    const {norm,sub,cross}=R3D.v3, d=norm(sub(b,a)), e=norm(cross(d,[0,1,.1])), f=cross(d,e), belly=work!==undefined;
+    const color=part==="arytenoid"?bone:part==="vocalfolds"?ivory:!belly?nerve:work<0?[196,150,140]:[186+work*40,92-work*46,84-work*40];
+    grid(list,part,belly?10:6,belly?6:2,(u,v)=>{
+      const w=r*(belly?(.36+.64*sin(PI*v)**.66)*(1+max(0,work)*.18):1);
+      return [...a.map((q,i)=>q+(b[i]-q)*v+w*(e[i]*cos(tau*u)+f[i]*sin(tau*u))),color,.9+.1*sin(PI*v)];
+    },true);
+  }
+  const open=side=>(side>0?pose.left:pose.right)*FOLD_MM, inside=()=>view==="muscles", front=()=>8-pose.length;   // the front ends of the folds
+
+  /* what never moves */
+  function buildFixed(){
+    const list=low0=[];
+    loft(list,"trachea",[[7,-26,7,7,dark,.32],[7,-14,7,7,dark,.38]],null,{lumen:true});
+    grid(list,"trachea",low?28:56,1,(u,v)=>[v*7.1*sin(tau*u),-25.98,v*7.1*cos(tau*u),[16,6,10]],true,{lumen:true});
+    loft(list,"trachea",[[7,-26,7,7,dark],[8,-26,8,8,dark],[8.1,-13,8,8,rose]]);
+    for(let i=0;i<3;i++) grid(list,"trachea",low?16:28,6,(u,v)=>{
+      const a=(u-.5)*5.1, r=8.05+sin(PI*v)*.99;
+      return [r*sin(a),-25.75+4*i+v*3.1,-r*cos(a),bone,.81+.19*sin(PI*v)];
+    });
+    loft(list,"cricoid",[[8,-15,8,8,rose],[9.3,-15,9,9,bone],[10,-14,9.5,10,bone],[10.4,-11,10,10.5,bone],[10,-10,9.6,10,bone],[8.7,-10,8.7,9,bone]],(p,c,a,j,v)=>{ p[1]+=9*v*(1-c)/2; p[2]+=max(0,-c)*v*2; });
+    if(!inside()){   // the epiglottis curls at its sides and narrows to its stalk
+      const leaf=[[0,1.3,-9.6,.6],[4,3,-10,1.1],[8,6,-10.9,1.6],[11,8.8,-11.4,1.6],[14,10.1,-11.8,1.5],[16,11,-12.1,1.3],[18,10.2,-12.6,1.25],[19.5,8.6,-13.1,1.05],[20.6,5.2,-13.45,.75],[21,0,-13.6,0]];
+      grid(list,"epiglottis",low?24:40,leaf.length-1,(u,v,i,j)=>{
+        const [y,r,z,d]=leaf[j], a=u*tau, x=r*sin(a);
+        return [x,y-.014*x*x+.35*sin(x*.6)*v,z+.043*x*x+d*cos(a)+.58*cos(.65*x)*v+2.2*GA(y,21,3.1),j>6?[255,185,158]:j<3?rose:[248,147,136],.8+.2*v];
+      },true,{wet:true});
+    }
+    if(inside()) for(const side of [-1,1]){   // the external branch of the superior laryngeal nerve, and the recurrent nerve
+      const fork=[side*9,-3,10];
+      band(list,"sln",[side*15,11,-2],[side*14,-4,-8],.32); band(list,"sln",[side*14,-4,-8],[side*6,-10,-11.6],.3);
+      band(list,"rln",[side*7,-24,8],fork,.34);
+      for(const [a,b,r] of [[fork,[side*3.5,4,12],.27],[fork,[side*4,-6,12.7],.25],[fork,[side*8,0,3],.24],[[side*8,0,3],[side*3,0,-3],.22]]) band(list,"rln",a,b,r);
+    }
+    if(pose.lump) bulb(list,"lump",0,5.5,-2,5.2,3.4,6,R3D.rgb(C("--lumpc")));
+  }
+  /* what moves with the arytenoids, or with the stretch of the folds */
+  function buildSlow(){
+    const list=slow=[], {tension,length,still:limp}=pose, r=low?10:16;
+    const wide=x=>open(Math.sign(x)||1), spread=max(open(1),open(-1))/6.5;
+    /* the back of the ring squares off as the folds swing apart */
+    const part=(p,c,a,most)=>{ if(c<0){ const o=wide(a)/6.5; p[0]=Math.sign(a)*abs(a)**(1-.62*o)*abs(p[0]/(a||1))*(1+most*o); } };
+    loft(list,"trachea",[[7,-14,7,7,dark,.38],[7.2,-8,8,7.8,dark,.43],[6,-4,8.2,8.4,rose,.47],[5.3,-1,8.4,8.6,rose,.55],[6.8,.4,8.7,9,pink,.6],[8,1,9.3,9.6,dark,.6]],(p,c,a,j)=>{ if(j>1) part(p,c,a,j===3?.3:.12); },{lumen:true});
+    if(!inside()){
+      loft(list,"ventricular",[[8,1,9.3,9.6,dark,.6],[7,1.3,9,9.4,dark,.78],[5.4,1.9,8.5,8.8,rose,.88],[4.8,2.7,8.35,8.6,pink],[5.1,3.55,8.55,8.9,blush],[6.1,4,8.8,9,pink],[7.6,4.3,9,9.5,rose,.95],[8.6,5.4,9.5,10,pink,.85]],(p,c,a,j,v)=>{
+        const hump=sin(v*PI);
+        p[0]*=1-.12*c*hump; p[1]-=1.5*c*c*hump; p[2]+=c*.5*hump*c*c;
+        part(p,c,a,.5*hump);
+        if(j===7&&c<0) p[2]-=.84*GA(p[0],0,3.8);
+      },{wet:true});
+      /* the rim: a fold from the epiglottis to each arytenoid, and the notch between them */
+      loft(list,"aryepiglottic",[[8.6,5.4,9.5,10,pink,.85],[8.65,6,9.7,10.1,pink,.92],[8.9,6.7,10,10.5,pink],[9.3,7.3,10.3,10.8,blush],[9.9,7.8,10.8,11.3,blush],[10.6,8.1,11,12,blush],[11.4,7.9,11.5,12.6,pink],[12.15,7.35,12.2,13,pink],[12.85,6.1,12.6,13.4,pink],[13.2,4,13.1,13.5,rose],[13.1,2,13.2,13.2,red],[11.3,-5,12,12,red,.76],[9,-11,9,9.9,dark],[8.4,-14,8,8.4,rose]],(p,c,a,j)=>{
+        const o=open(Math.sign(a)||1);
+        if(j===0) part(p,c,a,0);
+        const lip=j===0||j>=11?0:sin(PI*j/11), x=abs(p[0]);
+        const lobe=c<0?GA(x,3.4+o*.62,1.62+1.38*lip):0, ridge=c<0?GA(x,6.75+o*.4,1.56):0;
+        p[1]+=lip*(4.1*c+1.45*GA(c,-.68,.16)-1.2*GA(c,0,.35))+lobe*5.35*GA(j,4,3.55)*min(j,1)+ridge*1.7*lip;
+        if(c<0){
+          p[2]-=min(j,1)*GA(j,2,2.4)*(lobe*2.08*(1-.6*o/6.5)+1.52*GA(x,0,3.8)*(1-spread));
+          if(j===0) p[2]-=.84*GA(x,0,3.8);
+          if(j>0&&j<7) p[4]=(.88+.12*lobe)*(1-.24*GA(x,0,1.6));
+        }
+        p[0]+=lip*(.29*sin(4*PI*c)*a+.1*sin(6*c));
+      },{wet:true,back:true});
+    }else{
+      const root=front(), shut=pose.shut;
+      band(list,"vocalfolds",[0,-.8,root-7],[0,-.8,root+.5],1.12);
+      band(list,"ia",[-3.2-open(-1)*.8,3,11],[3.2+open(1)*.8,3,11],1.6,shut);
+      for(const side of [-1,1]){
+        const o=open(side), pivot=side*(3+o*.62), limpHere=side>0&&limp, work=v=>limpHere?-1:v, heel=[pivot+side*(2.7-o*.25),.3,9.1+o*.32];
+        bulb(list,"arytenoid",pivot,2.4,9.7,2.5,4.1,2.45,bone,side*.35);
+        band(list,"arytenoid",[pivot,1,9.6],[side*o,0,8],1.52); band(list,"arytenoid",[pivot,1,9.6],heel,1.35);
+        band(list,"ta",[side*1.6,-1.7,root-6.1],[pivot+side*1.4,-1,8.6],1.85,work(shut*.8));
+        band(list,"lca",[side*8,-6,1],heel,1.8,work(shut));
+        band(list,"pca",[side*2.1,-11,11.3],heel,2.2,work(pose.apart));
+      }
+    }
+    grid(list,"thyroidcart",low?28:44,10,(u,v)=>{   // two plates that meet at the front, with a notch and two pairs of horns
+      const a=(u-.5)*4.16, c=cos(a), b=sin(a), top=5+4*GA(abs(a),.45,.35)-2*GA(a,0,.13)+9*GA(abs(a),2.08,.14), edge=sin(PI*v)**.38, r=12.35+v*1.55+edge*.88;
+      return [Math.sign(a)*sin(min(1.56,abs(a)*1.09))*(r-1.6*GA(abs(a),2.08,.32)),-9+3*b*b+(top+9-3*b*b)*v-5*(1-v)*GA(abs(a),2.08,.14),-(r+.52)*c-max(0,c)*(length-16)*v-1.34*GA(a,0,.42)+1.2*b*b,bone,.78+.18*edge+.04*sin(6*a+v)];
+    },false,{ghost:inside()});
+    for(const side of [-1,1]) bulb(list,"ct",side*5.6,-9.6,-9.7,3.25,4.8-.5*tension,1.9+.4*tension,[186+tension*40,92-tension*46,84-tension*40],side*2.2);
+  }
+  const WIDTHS=[6.5,6.1,4.8,3,1.65,.83,.34,.1,0,0,0,0,0,.24,.8,1.8,4,6.3], HEIGHTS=[-3.5,-.4,.15,.53,.78,.94,.9,.82,.65,.1375,-.375,-.8875,-1.4,-1.87,-2.35,-3.15,-3.86,-4.3];
+  function buildFolds(){
+    folds=[];
+    const sore=pose.sore, white=sore?[232,132,116]:pearl, cream=sore?[222,112,98]:ivory;
+    const colors=[dark,rose,pink,cream,white,white,white,white,cream,cream,cream,cream,pink,pink,rose,red,red,dark];
+    if(inside()) colors.splice(1,3,red,red,blush);
+    for(const side of [-1,1]) grid(folds,"vocalfolds",low?16:26,WIDTHS.length-1,(t,v,i,j)=>[0,HEIGHTS[j],front()+pose.length*t,colors[j],(.64+.36*sin(PI*t)**.48)*(j>12?.78:1)],false,{side});
+  }
+  /* the free edge of a fold, mm from the midline: t from its front end to its back, h from its lower lip to its upper */
+  const edgeAt=(side,t,h)=>max(0,pose.edge(side,t,h))*FOLD_MM;
+  function moveFolds(){
+    for(const {side,n,m,p} of folds) for(let j=0,k=0;j<=m;j++){
+      const h=min(1,max(0,(HEIGHTS[j]+1.4)/2.05)), hold=max(0,1-WIDTHS[j]/6.5), thick=pose.sore?1.12:1;
+      for(let i=0;i<=n;i++,k+=3){
+        const t=i/n, e=edgeAt(side,t,h), span=max(sqrt(max(0,1-(2*t-1)**2*.94)),(e+.55)/6.5);
+        p[k]=side*(WIDTHS[j]*span+e*hold);
+        p[k+1]=HEIGHTS[j]*thick+hold*sin(PI*t)*pose.lift(t,h)*.13;
+      }
+    }
+  }
+
+  /* corner lighting, then triangles with depth, colour, gloss and texture between the corners */
+  function render(mesh){
+    const {n,m,wrap,p,q,xy,rgb,shade,id}=mesh, fold=id===N.vocalfolds;
+    scene.xform(p,q,xy,(n+1)*(m+1),false);
+    for(let j=0,k=0;j<=m;j++) for(let i=0;i<=n;i++,k++){
+      const a=3*(k-(i?1:wrap?1-n:0)), b=3*(k+(i<n?1:wrap?1-n:0)), c=3*(k-(j?n+1:0)), d=3*(k+(j<m?n+1:0));
+      const ax=q[b]-q[a], ay=q[b+1]-q[a+1], az=q[b+2]-q[a+2], bx=q[d]-q[c], by=q[d+1]-q[c+1], bz=q[d+2]-q[c+2];
+      let x=ay*bz-az*by, y=az*bx-ax*bz, z=ax*by-ay*bx;
+      const len=(z<0?-1:1)/(sqrt(x*x+y*y+z*z)||1); x*=len; y*=len; z*=len;
+      const diffuse=max(0,-.43*x+.55*y+.71*z), rim=max(0,.66*x+.45*y-.25*z), f=6*k;
+      const light=(.55+.53*diffuse+.39*rim)*(1-min(1,max(0,(cam.pitch-35)/30))*min(.52,max(0,-(p[3*k+1]+4)*.03)));
+      shade[f]=rgb[3*k]*light; shade[f+1]=rgb[3*k+1]*light; shade[f+2]=rgb[3*k+2]*light;
+      shade[f+3]=max(0,-.24*x+.31*y+.92*z); shade[f+4]=i/n*(fold?370:1024); shade[f+5]=j/m*(fold?230:380);
+    }
+    for(let j=0,k=0;j<m;j++,k++) for(let i=0;i<n;i++,k++){ triangle(mesh,k,k+1,k+n+1); triangle(mesh,k+n+1,k+1,k+n+2); }
+  }
+  function triangle(mesh,a,b,c){
+    const {id,p,q,xy,shade:r,wet,ghost}=mesh, fibre=MUSCLE.includes(id);
+    if(view==="section" && p[3*a+2]+p[3*b+2]+p[3*c+2]<-.001) return;
+    const x=xy[a*2], y=xy[a*2+1], xb=xy[b*2], yb=xy[b*2+1], xc=xy[c*2], yc=xy[c*2+1];
+    const x0=max(0,ceil(min(x,xb,xc))), x1=min(W-1,floor(max(x,xb,xc))), y0=max(0,ceil(min(y,yb,yc))), y1=min(H-1,floor(max(y,yb,yc)));
+    const det=(yb-yc)*(x-xc)+(xc-xb)*(y-yc);
+    if(abs(det)<.001||x1<x0||y1<y0) return;
+    const du=(yb-yc)/det, dv=(yc-y)/det, A=a*6, B=b*6, D=c*6, za=q[3*a+2], zb=q[3*b+2], zc=q[3*c+2];
+    let part=id;
+    if(mesh.back && p[a*3+2]<-6 && abs(p[a*3])<6.2+open(Math.sign(p[a*3])||1)*.4) part=N.arytenoid;
+    if(mesh.lumen && cam.pitch>30 && view!=="section") part=N.glottis;
+    const lit=selected && partOf(part)===selected;
+    for(let j=y0;j<=y1;j++){
+      let u=du*(x0-xc)+(xc-xb)*(j-yc)/det, v=dv*(x0-xc)+(x-xc)*(j-yc)/det;
+      for(let i=x0,k=j*W+i;i<=x1;i++,k++,u+=du,v+=dv){
+        const t=1-u-v;
+        if(u<-.00001||v<-.00001||t<-.00001) continue;
+        const z=za*u+zb*v+zc*t;
+        if(z<depth[k]) continue;
+        if(!ghost){ depth[k]=z; ids[k]=part; }
+        const U=r[A+4]*u+r[B+4]*v+r[D+4]*t, V=r[A+5]*u+r[B+5]*v+r[D+5]*t;
+        let noise=texture[((V&511)<<9)+(U&511)]*(wet?1.25:.35), gloss=r[A+3]*u+r[B+3]*v+r[D+3]*t;
+        if(fibre) noise+=.038*sin(U*.27+.7*sin(V*.035));
+        gloss*=gloss; gloss*=gloss; gloss*=gloss; gloss*=gloss;
+        const spec=(wet?65:17)*gloss*gloss+(wet?12:7)*gloss;
+        let R=(r[A]*u+r[B]*v+r[D]*t)*(1+noise*.62)+spec, G=(r[A+1]*u+r[B+1]*v+r[D+1]*t)*(1+noise)+spec, Bl=(r[A+2]*u+r[B+2]*v+r[D+2]*t)*(1+noise)+spec;
+        if(lit){ R=R*.45+nudge[0]*.55; G=G*.45+nudge[1]*.55; Bl=Bl*.45+nudge[2]*.55; }
+        const color=0xff000000|(min(255,Bl)<<16)|(min(255,G)<<8)|min(255,R);
+        if(ghost){ const old=pixels[k], mask=0xfcfcfc; pixels[k]=old?(0xff000000|((old&mask)>>>2)*3+((color&mask)>>>2)):(0x42ffffff&color); }
+        else pixels[k]=color;
+      }
+    }
+  }
+  /* two kept pictures: what never moves, and that with the slow parts. Only the folds are painted at each step */
+  const keep=k=>{
+    if(k?.z.length!==depth.length) return {color:pixels.slice(),z:depth.slice(),part:ids.slice()};
+    k.color.set(pixels); k.z.set(depth); k.part.set(ids); return k;
+  };
+  const bring=k=>{ pixels.set(k.color); depth.set(k.z); ids.set(k.part); };
+  const at=(x,y,z)=>{ const a=new Float32Array([x,y,z]), q=new Float32Array(3), s=new Float32Array(2); scene.xform(a,q,s,1,false); return [s[0]/scale,s[1]/scale,q[2]]; };
+  function size(turning){
+    const px=ctx.getTransform().a, {w,h}=canvas;
+    scale=window.__exportDpr?px:turning?min(px,low?.8:1):min(px,1.6);
+    const nw=round(w*scale), nh=round(h*scale);
+    if(nw===W && nh===H && layer) return false;
+    W=nw; H=nh;
+    layer??=document.createElement("canvas"); layer.width=W; layer.height=H; g=layer.getContext("2d");
+    out=g.createImageData(W,H); pixels=new Uint32Array(out.data.buffer); depth=new Float32Array(W*H); ids=new Uint8Array(W*H);
+    return true;
+  }
+  /* closer when seen from straight above; from the side it needs room for the whole height */
+  const frame=()=>{ const k=view?0:min(1,max(0,(cam.pitch-50)/28)); return view==="muscles"?{c:[0,-6,0],r:25}:{c:[0,-2.5+3.5*k,.5*-k],r:26.5-9*k}; };
+  function draw(){
+    const {w,h}=canvas, eye=[cam.yaw,cam.pitch].join(), turned=seen!==""&&seen!==eye;
+    if(turned && !window.__exportDpr){   // coarser while it turns, sharp when it rests
+      moving=true; clearTimeout(settle); settle=setTimeout(()=>{ moving=false; ctx.lineDashOffset=0; if(node.offsetWidth) model.draw(); },160);
+    }
+    seen=eye;
+    const fresh=size(moving), look=[eye,W,H,view,selected].join("|"), a=look+"|"+pose.fixedKey, b=a+"|"+pose.slowKey;
+    scene.begin(W,H,frame());
+    if(fresh||a!==fixedKey){
+      faces=0; buildFixed();
+      pixels.fill(0); depth.fill(-Infinity); ids.fill(0);
+      for(const m of low0) render(m);
+      still=keep(still); fixedKey=a; slowKey="";
+    }
+    if(b!==slowKey){
+      bring(still); buildSlow(); buildFolds();
+      for(const m of slow) if(!m.ghost) render(m);
+      held=keep(held); slowKey=b;
+      const c=[]; for(const x of [-7.6,7.6]) for(const y of [-5.4,2.4]) for(const z of [-9,pose.length-7]) c.push(at(x,y,z));
+      const X=c.map(q=>q[0]*scale), Y=c.map(q=>q[1]*scale);
+      box=[max(0,floor(min(...X))-2),max(0,floor(min(...Y))-2),min(W,ceil(max(...X))+2),min(H,ceil(max(...Y))+2)];
+    }else if(inside()) bring(held);   // the see-through cartilage lies over everything
+    else for(let y=box[1];y<box[3];y++){
+      const s=y*W+box[0], e=y*W+box[2];
+      pixels.set(held.color.subarray(s,e),s); depth.set(held.z.subarray(s,e),s); ids.set(held.part.subarray(s,e),s);
+    }
+    moveFolds();
+    for(const m of folds) render(m);
+    for(const m of slow) if(m.ghost){ render(m); }
+    g.putImageData(out,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.drawImage(layer,0,0,w,h);
+    caps=[];
+    if(view==="section" && cos(cam.yaw*PI/180)<0) cut();
+  }
+  /* the cut face, seen only from behind it */
+  function cut(){
+    const face=(part,points,color)=>{
+      const path=new Path2D(), Y=points.map(p=>p[1]), a=at(0,max(...Y),0), b=at(0,min(...Y),0), grad=ctx.createLinearGradient(0,a[1],0,b[1]);
+      for(const [x,y] of points) path.lineTo(...at(x,y,0).slice(0,2));
+      path.closePath();
+      const base=selected && partOf(N[part]??0)===selected?R3D.cmix?.(R3D.rgb(color),nudge,.55)||nudge:R3D.rgb(color);
+      grad.addColorStop(0,R3D.rgbs(base)); grad.addColorStop(1,R3D.rgbs(base,.72));
+      ctx.fillStyle=grad; ctx.fill(path); caps.push([part,path,points]);
+    };
+    for(const {side,n,m,p} of folds){
+      const flip=list=>list.map(([x,y])=>[x*side,y]), edge=[];
+      face("",flip([[5.3,-1],[6,-4],[7.2,-8],[7,-14],[7,-26],[8,-26],[8.5,-14],[10,-12],[10,-7],[12,-5],[13,1],[12,4],[8,1]]),"#a9534c");
+      face("cricoid",flip([[8.4,-14.9],[9.3,-15],[10,-14],[10.4,-7.2],[9.8,-6],[8.6,-5.7],[8,-9]]),"#a4b9b9");
+      face("thyroidcart",flip([[11.5,-6.5],[12.8,-6],[14,2],[13.85,5],[13.2,5.5],[12.6,4],[12,-2]]),"#c6d5d0");
+      for(let j=0;j<=m;j++){ const k=3*((n+1)*j+n/2); edge.push([p[k],p[k+1]]); }
+      const sheet=(d,rows)=>edge.slice(1,-1).map(([x,y],j)=>[x+side*d,y+(j<7?rows[0]:j<11?0:rows[1])]);
+      face("vocalfolds",edge,pose.sore?"#e88474":"#fff5dc");
+      face("vocalfolds",sheet(.1,[-.065,.065]),pose.sore?"#dd7564":"#eeb895");
+      face("ligament",sheet(.34,[-.22,.22]),"#e3cf90");
+      face("ta",sheet(.68,[-.52,.47]),"#ad4743");
+      face("ventricular",flip([[4.8,2.7],[5.1,3.55],[6.1,4],[7.6,4.3],[8.6,5.4],[10,6.65],[11.4,6.7],[12.7,5.5],[13,2],[11.5,-5],[6,-4],[6,.4],[8,1],[7,1.3],[5.4,1.9]]),"#c87568");
+    }
+  }
+  const cap=(x,y)=>{ const px=ctx.getTransform().a; for(let i=caps.length;i--;) if(ctx.isPointInPath(caps[i][1],x*px,y*px)) return caps[i][0]||null; };
+  function pick(x,y){
+    if(caps.length){ const c=cap(x,y); if(c===null) return ""; if(c) return c==="ligament"?"vocalfolds":c==="ta"?"larynxmuscles":c; }
+    const i=round(x*scale), j=round(y*scale);
+    return i<0||j<0||i>=W||j>=H?"":partOf(ids[j*W+i]);
+  }
+  /* a name points at the spot of its part nearest to the middle of what shows of it */
+  function places(){
+    const sum=PARTS.map(()=>[0,0,0]), step=max(2,round(3*scale)), spots=PARTS.map(()=>[]), at2={};
+    for(let y=step;y<H-step;y+=step) for(let x=step;x<W-step;x+=step){
+      const i=ids[y*W+x]; if(!i || caps.length && cap(x/scale,y/scale)!==undefined) continue;
+      const s=sum[i]; s[0]+=x; s[1]+=y; s[2]++; spots[i].push(x,y);
+    }
+    PARTS.forEach((name,i)=>{
+      if(!name) return;
+      const [sx,sy,n]=sum[i], list=spots[i]; at2[name]=null;
+      if(n<3) return;
+      let best=Infinity; const mx=sx/n+(name==="vocalfolds"?W*.03:0), my=sy/n;
+      for(let k=0;k<list.length;k+=2){ const d=(list[k]-mx)**2+(list[k+1]-my)**2; if(d<best){ best=d; at2[name]=[list[k]/scale,list[k+1]/scale]; } }
+    });
+    if(caps.length) for(const [name,x,y] of [["ta",3.6,-1.6],["ligament",-1.1,-.4],["vocalfolds",.25,-.1],["ventricular",-9,3.8],["cricoid",9.3,-10.5],["thyroidcart",-12.9,1]]) at2[name]=at(name==="ligament"||name==="vocalfolds"?x+Math.sign(x)*edgeAt(Math.sign(x),.5,.6):x,y,0).slice(0,2);
+    at2.ligament??=null;
+    return at2;
+  }
+  const model={node,cam,low,meshes:[],draw,pick,places,
+    setPose(p){
+      const r=v=>round(v);   // about a pixel: the free edges follow every step
+      pose=p; pose.fixedKey=!!p.lump; pose.slowKey=[r(p.left),r(p.right),p.tension.toFixed(2),p.length.toFixed(2),p.shut.toFixed(1),p.apart.toFixed(1),p.still,p.sore].join();
+    },
+    setView(v){ view=v; }, focusPart(id){ selected=id; }, rebuild(){ fixedKey=""; }, faces:()=>faces, state:()=>pose.key+pose.slowKey+pose.fixedKey,
+    get selected(){ return selected; }, get pose(){ return pose; }, get view(){ return view; }, edgeAt, get rows(){ return folds; }};
+  return model;
+}
+const LARYNX_PARTS=["epiglottis","aryepiglottic","ventricular","vocalfolds","glottis","arytenoid","thyroidcart","cricoid","trachea","larynxmuscles","rln"];
+let vox3d=null, voxView="";   /* "" from above, "section" cut across, or "muscles" */
+function startLarynx3D(){
+  let larynx; const caption=$("#foldCaption");
+  const muscle=(ms,college)=>()=>lvl({ms,college});
+  vox3d=figure3D({
+    flat:gFig, id:"larynx", name:"The voice box", height:430, still:true,
+    model:node=>{ larynx=createLarynx(node); larynx.setPose(foldPose(foldsNow(0,true))); return larynx; },
+    names:{ vocalfolds:"Vocal fold", glottis:()=>lvl({ms:"Gap (glottis)",college:"Glottis"}), epiglottis:"Epiglottis", arytenoid:"Arytenoid", ventricular:()=>lvl({ms:"False fold",college:"Ventricular fold"}), aryepiglottic:()=>lvl({ms:"Fold to the epiglottis",college:"Aryepiglottic fold"}),
+      pca:muscle("Opens the folds","Posterior cricoarytenoid"), ia:muscle("Closes the folds","Interarytenoid"), lca:muscle("Closes the folds ","Lateral cricoarytenoid"), ct:muscle("Stretches the folds","Cricothyroid"), ta:muscle("Muscle in the fold","Thyroarytenoid"),
+      ligament:"Vocal ligament", rln:"Recurrent laryngeal nerve", sln:"Superior laryngeal nerve", thyroidcart:"Thyroid cartilage", cricoid:"Cricoid", trachea:"Trachea", lump:"Food" },
+    alias:{pca:"larynxmuscles",ia:"larynxmuscles",lca:"larynxmuscles",ct:"larynxmuscles",ta:"larynxmuscles",sln:"larynxmuscles",ligament:"vocalfolds"},
+    parts:LARYNX_PARTS,
+    has:part=>part==="rln"?voxView==="muscles":part==="glottis"?voxView!=="section":["epiglottis","aryepiglottic","ventricular"].includes(part)?voxView!=="muscles":LARYNX_PARTS.includes(part),
+    reach:part=>part==="rln"?"muscles":part==="glottis"?"":["epiglottis","aryepiglottic","ventricular"].includes(part)?"":undefined,
+    modes:[{id:"",label:"From above",title:"the voice box from above"},
+      {id:"section",label:"Cut across",title:"the vocal folds cut across, seen from behind",dim:"3d",cam:{yaw:180,pitch:6}},
+      {id:"muscles",label:"Muscles",title:"the muscles and nerves of the voice box, seen from behind",dim:"3d",cam:{yaw:205,pitch:22}}],
+    mode:()=>voxView, setMode:v=>{ voxView=v; larynx.setView(v); },
+    faces:[["from the front",0,8],["from the left",-90,8],["from the right",90,8],["from the back",180,8],["from above",180,85],["from below",180,-85]],
+    animate(dt){
+      gT+=dt;
+      const f=foldsNow(gT);
+      if(vox3d && !vox3d.depth) return drawGlottis(f);
+      larynx.setPose(foldPose(f));
+      if(caption.textContent!==f.says) caption.textContent=f.says;
+    },
+    about:"The voice box: the epiglottis, the false folds and the pale vocal folds with the gap between them. The folds swing apart to breathe, and close and vibrate to make a voice.",
+    only3d:[caption],
+    help:"From above, the front is at the top and the person’s left is on the left. Shapes and the paths of the nerves are illustrative."
+  });
+  steady(larynx);
+}
+
 
 /* =========================================================================
    THE SHARED MODEL STATE
@@ -8665,7 +9044,7 @@ O.onTick((dt, real) => {
     }
   }
   soundUpdate(lv);
-  gT += dt; if (O.visible(gFig)) drawGlottis(gT);
+  vox3d.tick(dt, real);
   chartAcc += real; roAcc += real;
   if (charts.hrm && O.visible(charts.hrm.node)) charts.hrm.dirty = true;
   if (charts.ev && O.visible(charts.ev.node)) charts.ev.dirty = true;
@@ -8681,7 +9060,7 @@ O.subscribe((s, prev) => {
   if (s.level !== prev.level){ buildAll(); renderAll(); drawCharts(); }
   if (s.phase !== prev.phase || s.hour !== prev.hour){ daySwT = 99; renderAll(); }
 });
-function buildAll(){ buildHead(aFig, "anatomy"); buildHead(sFig, "swallow"); buildHead(nFig, "sleep"); buildGlottis(); for (const f of [aFig, sFig, nFig, gFig]) f.classList.toggle("hide-labels", !V.labels); swal3d?.refresh(); }
+function buildAll(){ buildHead(aFig, "anatomy"); buildHead(sFig, "swallow"); buildHead(nFig, "sleep"); buildGlottis(); for (const f of [aFig, sFig, nFig, gFig]) f.classList.toggle("hide-labels", !V.labels); swal3d?.refresh(); vox3d?.refresh(); }
 
 /* readout tiles */
 readouts("#anatRO", [["aRoute", "Breathing through"], ["aVe", "Air through the throat"], ["aSw", "Swallows"], ["aSal", "Saliva"], ["aOpen", "Airway open"]]);
@@ -8694,10 +9073,10 @@ charts.hrm = makeCanvas($("#hrmChart")); charts.ev = makeCanvas($("#evChart")); 
 buildControls();
 recompute(); syncUI();
 buildAll();
-startThroat3D();
+startThroat3D(); startLarynx3D();
 renderAll();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(() => { buildAll(); renderAll(); drawCharts(); }));
-window.__throat = { P, V, Sim, get swal3d(){ return swal3d; }, set t(v){ swT = v; }, swallow, swallowFrame, VEL_REST, VEL_UP, mix, voice, night, tract, spectrum, soundAt, daySoundAt, buildSound, soundUpdate, sound: () => snd && { on: snd.on, state: snd.ac.state, at: V.at * 3600 + psgT } }; /* for debugging in the console */
+window.__throat = { P, V, Sim, get swal3d(){ return swal3d; }, get vox3d(){ return vox3d; }, foldsNow, foldPose, set t(v){ swT = v; }, swallow, swallowFrame, VEL_REST, VEL_UP, mix, voice, night, tract, spectrum, soundAt, daySoundAt, buildSound, soundUpdate, sound: () => snd && { on: snd.on, state: snd.ac.state, at: V.at * 3600 + psgT } }; /* for debugging in the console */
 O.start();
 drawCharts();
 

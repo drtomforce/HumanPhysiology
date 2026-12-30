@@ -1242,6 +1242,7 @@ window.HPSearchIndex = {
 ["part",17,"Upper oesophageal sphincter","The upper sphincter is mainly a muscle called cricopharyngeus.","?part=ues"],
 ["part",17,"Thyroid gland","The thyroid takes iodine from your food to make the hormones T4 and T3, which speed up the metabolism of almost every cell.","?part=thyroid"],
 ["part",17,"Parathyroid glands","When blood calcium falls, the parathyroids release parathyroid hormone (PTH).","?part=parathyroids"],
+["part",17,"Muscles of the voice box","Most of these muscles pull on the arytenoid cartilages, where the back ends of the folds are fixed.","?part=larynxmuscles"],
 ["part",17,"Recurrent laryngeal nerve","On the left, the nerve loops under the arch of the aorta; on the right, under the subclavian artery.","?part=rln"],
 ["part",17,"Cervical spine","The pharynx and food pipe lie in front of the neck bones, separated by a thin layer of tissue.","?part=spine"],
 ["part",17,"Base of the skull","The top of the pharynx is attached to the base of the skull.","?part=skull"],

@@ -197,4 +197,4 @@ These match standard textbook accounts as recalled, and nothing read contradicts
 
 The ingredients experiment links to the FDA page on alpha hydroxy acids, which could not be opened from the checking environment. Its advice to protect skin for a week afterwards is supported by Kaidbey 2003 above.
 
-After changing a factual statement in `lab/skin/` or `lab/brain/`, update this file.
+After changing a factual statement in `experiments/src/`, update this file.

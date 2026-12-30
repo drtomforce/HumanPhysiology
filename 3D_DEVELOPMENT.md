@@ -55,11 +55,10 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 |---|---|
 | `lab/index.html` | A list of the lab models, with `<meta name="robots" content="noindex">` |
 | `lab/shared/r3d.js` | The lab's own small renderer: vectors, camera, mesh builders, depth sort, lighting, picking, canvas sizing. It is shared by the lab models, and is *not* the site's shared engine |
-| `lab/shared/panel.js` | The view and layer controls and the labels, used by the skin's anatomy view |
+| `lab/shared/panel.js` | The view and layer controls and the labels of a lab model. No lab page uses it now |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own. No lab page uses it now |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/larynx/`, `lab/skin/` | What is not on an organ page yet: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
-| `lab/brain/`, `lab/skin/` | The source of the cognition and skin experiments in `experiments/` (see Promotion) |
+| `lab/larynx/` | What is not on an organ page yet: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -155,22 +154,10 @@ Eleven organs are live, each in `organs/<organ>.html`. Review one on its page, a
 | Skin: a block of skin (section Anatomy) | `node tests/skin-figure-check.mjs`, `node tests/organ3d-views-check.mjs skin` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own state, 1,415 / 1,042 faces. Compare eczema with and without moisturiser, the evening run, and cold water after an hour, when the hair stands up. The two magnified insets, the nerve endings and the cells are in 2D only. [Notes](#notes-on-the-skin-pages-model) list what is illustrative. |
 | Throat: one swallow (section Swallowing) | `node tests/throat-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own swallow. One redraw takes 2.8 ms and 15 ms at 4× in cloud tests, half as much per frame at 30 redraws a second. Compare a sip of water with and without A stroke, then tick Thicken drinks. Look from behind with Whole. Compare bread with a drink and judge whether the two streams round the larynx are clear. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 
-In the lab, waiting for owner review. The skin and cognition experiments are ready to go live through `experiments/` (see Promotion). Their facts are checked: `experiments/FACTS.md` lists the sources and what still rests on memory. The rest is not on the site yet:
+The skin and cognition experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). In the lab, waiting for owner review:
 
 | Organ | Lab check | To review |
 |---|---|---|
-| Skin | `node lab/tests/lab-check.mjs skin` | [Beneath the surface](lab/skin/index.html). Compare the same age with different UV histories, then change age at low exposure. Check that hydration changes fine texture without altering the dermis. Try side lighting and turn both patches. Paired rotation 0.25 / 1.67 ms. See `lab/skin/README.md` for assumptions. |
-| Skin, eye and cheek | `node lab/tests/lab-check.mjs skin` | [Beyond the surface](lab/skin/face.html), 3,840 / 2,808 faces and 1.73 / 7.84 ms per frame. Compare Deeper hollow with More pigment under overhead and frontal lighting. Turn each dissection window in profile. Verify the simplified anatomy and omitted structures in `lab/skin/README.md`. |
-| Skin, skincare | `node lab/tests/lab-check.mjs skin` | [Virtual skincare lab](lab/skin/care.html), 12 box faces with generated maps, 0.02 / 0.17 ms per paired frame. Compare water held inside corneocytes with water escaping between them. Switch from an emollient to intact skin. Test zero, partial and complete sunscreen coverage from above. Review the uniform lamp and constant film assumptions in `lab/skin/README.md`. |
-| Skin, menopause | `node lab/tests/lab-check.mjs skin` | [Skin through menopause](lab/skin/hormones.html). Compare years 0 and 15, with and without a hot flush. Turn on Drier surface and look from above. Check the independent controls, illustrative linear indices and difference between elapsed time and treatment effects in `lab/skin/README.md`. 504 / 360 faces and line segments, 0.11 / 0.45 ms per frame. |
-| Skin, pores and acne | `node lab/tests/lab-check.mjs skin` | [Pores, sebum and acne](lab/skin/acne.html). Compare the clear follicle with both types of comedone at higher androgen stimulation. Inspect the inflamed example from above and from the front. 468 / 260 faces, 0.39 / 1.38 ms per frame. See `lab/skin/README.md` for assumptions and sources. |
-| Skin, pigmentation | `node lab/tests/lab-check.mjs skin` | [Pigmentation and uneven skin tone](lab/skin/pigment.html). Keep starting tone fixed and compare the pigment above cell nuclei after UV and acne. Turn to Above and compare the patch with melasma. Six mapped faces, 0.03 / 0.09 ms per frame. See `lab/skin/README.md` for assumptions. |
-| Skin, ingredients | `node lab/tests/lab-check.mjs skin` | [Skincare ingredients](lab/skin/ingredients.html). Compare the five topical mechanisms with Show mechanism and Separate layers. See `lab/skin/README.md` for evidence and limits. 18 faces, 0.02 / 0.11 ms per frame. |
-| Skin, facial support | `node lab/tests/lab-check.mjs skin` | [Facial ageing beneath the skin](lab/skin/support.html). Match the faces, vary each control on B and compare all windows in profile. Check the original eye and cheek page after sharing head.js. 4,992 / 3,200 faces, 1.79 / 7.87 ms per paired frame. Review the simplified anatomy in `lab/skin/README.md`. |
-| Skin, expression lines | `node lab/tests/lab-check.mjs skin` | [Facial expressions and wrinkles](lab/skin/expression.html). Compare relaxed and contracting brows and lids with and without lines at rest. Check both muscle overlays and the schematic limits in `lab/skin/README.md`. 4,320 / 2,400 faces including caps, 1.80 / 7.90 ms per frame. |
-| Skin, elasticity | `node lab/tests/lab-check.mjs skin` | [Elasticity and firmness](lab/skin/elasticity.html). Compare equal pull in Firmness with equal lift in Ageing and Sun exposure. Pause during recoil and compare the graph with both fold heights. 644 / 388 faces, 0.21 / 0.93 ms per paired frame. See `lab/skin/README.md` for illustrative curves. |
-| Skin, radiance | `node lab/tests/lab-check.mjs skin` | [Radiance and texture](lab/skin/radiance.html). Turn both patches under one lamp. Copy B to A, change only oil and check the matching profile. Compare Dry and shiny under grazing and overhead light. At most 294 / 198 faces, 0.79 / 3.73 ms per paired frame. See `lab/skin/README.md` for optical assumptions. |
-| Skin, redness | `node lab/tests/lab-check.mjs skin` | [Redness and sensitive skin](lab/skin/redness.html). Compare the three cheeks with heat off. Check that tone changes visibility while flow stays fixed. Hide the epidermis and rotate. 202 faces and segments, 0.04 / 0.11 ms per frame. See `lab/skin/README.md`. |
 | Larynx and vocal folds | `node lab/tests/lab-check.mjs larynx` and `node --test lab/tests/larynx-physics.test.mjs` | [Vocal folds and voice](lab/larynx/index.html). In [Voice studio](lab/larynx/studio.html), check flow reversal, the motor nerve illustration, microphone shutdown and the three fictional case comparisons. Fact: a recurrent laryngeal nerve branch supplies the posterior cricoarytenoid, which opens the folds for breathing. Play Voice quest with and without audio, compare its pitch and closure feedback with the graphs, then exit to check that the earlier settings return. Fact: increasing cricothyroid activation helps stretch the folds and raise pitch. Fact: the vocal tract can change the vowel while the folds maintain the same repetition rate. Compare the upper and lower margins in section, left hypomobility on the kymogram, muscle activation and tract controls. The surface has 4,412 faces at rest and reduced detail during turns. Fact: a mucosal wave travels up the cover. The six-mass mechanics, activation and tissue mappings, pressure and flow estimates, nerve paths and synthetic sounds need expert review. See [assumptions and limitations](lab/larynx/README.md). No clinical validation. |
 
 Review continuous playback in each position and try one pass with Repeat off. For the three joint models (live in the muscles page's *Levers*), compare shortening and size with the general muscle and active units with the recruitment figure. Turn each at both extremes, front, back and both sides. Check attachments and the assumptions in the [notes](#notes-on-the-muscles-pages-models).
@@ -199,7 +186,7 @@ What should be live moves to the site one step at a time, on `dev` (see Promotio
 
 1. **Throat**: done on `dev`, in Swallowing.
 2. **Skin**: the block of skin, done on `dev`, in Anatomy.
-3. **Experiments**: the source of the skin and cognition experiments moves from the lab to `experiments/src/`. Readers see no change.
+3. **Experiments**: done on `dev`. The source of the skin and cognition experiments is in `experiments/src/`. Readers see no change.
 4. **Larynx**: first the 3D larynx in the throat page's Voice section, driven by the page's own voice model. Then the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: whether to split it so, and who does the expert review.
 5. **Tap to enlarge** (`lab/stories/`): try it with readers, or drop it. Open for the owner.
 6. **Reset**: the lab keeps the renderer, the shared controls, the test runner, `copy-rides.mjs` and an empty start page.
@@ -251,10 +238,7 @@ Once the owner has chosen an organ, pick one observable process from its page an
 3. Open the ride from the organ's page, as `organs/heart.html` does (search for `RIDE ALONG`), and give the page a check like `tests/heart-ride-check.mjs`. `organs/gut.html` has the code to copy (`RIDE ALONG JS`), and `tests/organ-rides-check.mjs` takes a new page as one more entry. A ride that keeps its own words takes a `rideButtons` line instead (`RIDE BUTTONS JS`) and an entry in `tests/ride-buttons-check.mjs`.
 4. Run `node tests/run-all.mjs`, and `node rides/check.mjs --timing` by itself.
 
-**The skin and cognition experiments** go to `experiments/`, which the skin and brain pages open in a frame ([how](experiments/README.md)):
-1. Check their `Fact:` lines (`FACTUAL_CHECK.md`). An experiment whose facts are not checked yet can be left out of the menu: remove it from `SKIN` in the script below, or its `option` from the lab's cognition page.
-2. Run `node lab/tests/lab-check.mjs skin` and `brain`, then `node tools/promote-experiments.mjs`, and look at the diff.
-3. Run `node tests/experiments-check.mjs`, then `node tests/run-all.mjs`. A new skin experiment needs a line in the script's menu and a new count in that check.
+**The skin and cognition experiments** have their source in `experiments/src/`. Changes and checks: [experiments/README.md](experiments/README.md).
 
 **A model** goes into its organ's page as follows.
 

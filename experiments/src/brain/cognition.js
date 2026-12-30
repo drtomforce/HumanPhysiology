@@ -156,25 +156,25 @@ function memory(){
 }
 
 const experiments=new Map([
-  ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
+  ["fatigue",[fatigue,"Mental fatigue and recovery","What changes after a night awake?",[-20,18],"../../../organs/brain.html?scenario=allNighter","Explore an all-nighter"]],
   ["motivation",[motivation,"Motivation and delay","Would you wait for more?",[-26,25],"#decisions","Explore decisions"]],
   ["rumination",[rumination,"The default mode network","Round in circles, or getting somewhere?",[-10,28],"#emotion","Explore appraisal"]],
   ["meditation",[meditation,"Focused attention","What happens when attention wanders?",[-15,25],"#attention","Try the reaction game"]],
   ["social",[social,"Social cues and empathy","Can you tell how a friend feels?",[16,16],"#emotion","Compare interpretations"]],
-  ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
-  ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
+  ["nutrition",[nutrition,"Glucose and the brain","Does lunch give the brain more fuel?",[-12,20],"../../../organs/pancreas.html?view=full#glucose","Explore blood glucose"]],
+  ["exercise",[exerciseBrain,"The brain during exercise","What changes on a run?",[-12,12],"../../../explore/exercise.html?view=full#systems","Explore whole-body exercise"]],
   ["habits",[habits,"Cues and routines","What do you reach for next?",[16,20],"#reward","Compare reward learning"]],
-  ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[16,16],"../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
-  ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
+  ["ageing",[ageing,"Cognitive ageing","Do all abilities change together?",[16,16],"../../../explore/lifespan.html?view=full#systems","Explore the lifespan"]],
+  ["sleep",[sleepLearning,"Learning and replay","What changes while you sleep?",[-10,22],"../../../organs/brain.html?view=full#sleep","Explore sleep stages"]],
   ["decisions",[decisions,"Value and uncertainty","A sure five points or a chance at ten?",[-40,29],"#reward","Explore prediction errors"]],
-  ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
-  ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[14,16],"../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
-  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
+  ["attention",[attention,"Attention and conflict","How fast can you react?",[16,18],"../../../organs/brain.html?view=full#anatomy","Explore the cortex"]],
+  ["stress",[stress,"Working memory under pressure","What changes before a presentation?",[14,16],"../../../organs/glands.html?view=full#adrenal","Explore cortisol through the day"]],
+  ["plasticity",[plasticity,"Inside a synapse","How does a synapse grow stronger?",[-12,12],"../../../organs/brain.html?view=full#anatomy","See the whole neuron"]],
   ["senses",[senses,"Sight, hearing and touch","Where does a signal go next?",[14,14],"#hemispheres","See what crosses over"]],
-  ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../organs/eyes.html","Explore visual fields"]],
-  ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[14,16],"../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
-  ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../organs/brain.html?view=full#signals","Explore neural signals"]],
-  ["memory",[memory,"From seeing to remembering","Can you recall the order?",[16,18],"../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
+  ["hemispheres",[hemispheres,"Sharing a visual cue","Which side sees the diamond?",[-90,72],"../../../organs/eyes.html","Explore visual fields"]],
+  ["emotion",[emotion,"Cortex and limbic system","How does interpretation change a response?",[14,16],"../../../organs/brain.html?view=full#anatomy","Explore brain anatomy"]],
+  ["reward",[reward,"The reward circuit","How surprising is a prize?",[-25,12],"../../../organs/brain.html?view=full#signals","Explore neural signals"]],
+  ["memory",[memory,"From seeing to remembering","Can you recall the order?",[16,18],"../../../organs/brain.html?view=full#sleep","Explore sleep and EEG"]]
 ]);
 function loadExperiment(){
   const hash=location.hash.slice(1);

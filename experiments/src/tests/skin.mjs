@@ -181,7 +181,7 @@ async function checkFace(browser,base,dir,timed){
 
 async function checkCare(browser,base,dir,timed){
   const read=file=>readFile(new URL(file,import.meta.url),"utf8");
-  const source=await read("../../organs/skin.html");
+  const source=await read("../../../organs/skin.html");
   const script=await read("../skin/care.js");
   assert(Buffer.byteLength(script)<60000);
   assert(source.includes(script.match(/const TEWL = .*;/)[0]));

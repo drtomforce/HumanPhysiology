@@ -1,6 +1,6 @@
 # Cognition in 3D
 
-The whole brain and the neuron are live in `organs/brain.html`. The lab keeps the experiments, which `tools/promote-experiments.mjs` copies to `experiments/`.
+The whole brain and the neuron are live in `organs/brain.html`. This folder is the source of the experiments, from which `tools/build-experiments.mjs` writes `experiments/brain/`.
 
 Open cognition.html with #senses, #hemispheres, #emotion, #reward or #memory.
 The hash selects a fresh experiment. All trials stay in the current page.
@@ -26,7 +26,7 @@ rate, conduction time, signal strength or monosynaptic connectivity.
   independent of the trial. For frontoparietal working memory see D’Esposito
   and Postle (2015), https://doi.org/10.1146/annurev-psych-010814-015031.
 
-The brain check includes lab/tests/cognition.mjs for the four experiments
+tests/experiments-src-check.mjs checks the experiments
 at desktop and phone widths, with reduced motion and a dark phone theme.
 
 ### What the reader sees

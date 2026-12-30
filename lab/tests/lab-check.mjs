@@ -1,6 +1,4 @@
 import { checkLarynx } from "./larynx.mjs";
-import {checkSkin} from "./skin.mjs";
-import { checkBrain } from "./brain.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { checkTouch } from "./touch.mjs";
@@ -16,7 +14,7 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   homedir() + "/GitHubRepos", ...require.resolve.paths("playwright"),
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
-const checks = {larynx:checkLarynx, skin:checkSkin, brain:checkBrain};
+const checks = {larynx:checkLarynx};
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));
 const dir = mkdtempSync(join(tmpdir(), "organ-lab-"));

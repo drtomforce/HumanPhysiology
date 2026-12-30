@@ -8,6 +8,8 @@
      - no image (role="img") holds things to focus, which an image hides from screen readers;
      - every canvas figure is an image with a name;
      - a figure's parts are one tab stop, and the arrow keys move between them;
+     - a paragraph's glossary words are one tab stop, Left and Right move between them, the one in focus is described
+       by its definition, and Escape closes it;
      - every figure is described by its readouts or by a sentence on what it shows now (O.describe), and that
        sentence has no hole in it (NaN, undefined…), follows a change, and reads US units when they are on;
    and, on one organ page, that the Guide panel's Reduce motion choice holds the page still after a reload.
@@ -72,6 +74,11 @@ await three(pages, async path => {
       canvasNoImg: all.filter(e => e.matches("canvas[data-export-name]") && (e.getAttribute("role") !== "img" || !e.getAttribute("aria-label"))).map(e => e.id),
       undescribed: [...document.querySelectorAll("[data-section] [data-export-name], #scene")].filter(f => !(f.getAttribute("aria-describedby") || "").split(" ").some(id => document.getElementById(id)?.textContent.trim())).filter(shown).map(f => f.id),
       holes: [...document.querySelectorAll("#figNow p, #sceneNow")].filter(p => p.textContent.trim().length < 20 || /NaN|undefined|null|Infinity|\[object|\$\{/.test(p.textContent)).map(p => `${p.id} "${p.textContent}"`),
+      termStops: (() => {
+        const stops = new Map();
+        for (const n of document.querySelectorAll(".term")){ const b = n.closest("p, li, dd, dt, td, th, h2, h3, h4, figcaption, summary, label") || n.parentElement; stops.set(b, (stops.get(b) || 0) + (n.tabIndex === 0 ? 1 : 0)); }
+        return [...stops].filter(([, k]) => k !== 1).map(([b, k]) => `${k} in "${b.textContent.trim().slice(0, 40)}…"`);
+      })(),
       partGroups: [...new Set([...document.querySelectorAll("[data-part]")].map(n => n.closest("svg") || n.parentElement))]
         .filter(g => [...g.querySelectorAll("[data-part]")].filter(n => n.getAttribute("tabindex") === "0").length > 1).map(g => g.id)
     };
@@ -84,6 +91,7 @@ await three(pages, async path => {
   if (r.imgWithFocus.length) fail(tag, `images holding focusable parts: ${r.imgWithFocus.join(", ")}`);
   if (r.canvasNoImg.length) fail(tag, `canvas figures that aren't named images: ${r.canvasNoImg.join(", ")}`);
   if (r.partGroups.length) fail(tag, `figures whose parts are more than one tab stop: ${r.partGroups.join(", ")}`);
+  if (r.termStops.length) fail(tag, `paragraphs whose glossary words aren't one tab stop: ${r.termStops.slice(0, 3).join(" · ")}`);
   if (r.undescribed.length) fail(tag, `figures with no description: ${r.undescribed.join(", ")}`);
   if (r.holes.length) fail(tag, `descriptions with a hole: ${r.holes.slice(0, 3).join(" · ")}`);
   /* the arrow keys move between a figure's parts */
@@ -95,6 +103,27 @@ await three(pages, async path => {
     await page.keyboard.press("ArrowRight");
     const b = await page.evaluate(() => document.activeElement.dataset && document.activeElement.dataset.part);
     if (!b || a === b) fail(tag, `the arrow key didn't move from the part "${a}"`);
+  }
+  /* the arrow keys move between a paragraph's glossary words, and Tab leaves the paragraph */
+  const words = await page.evaluateHandle(() => [...document.querySelectorAll("p")].find(p => p.getClientRects().length && p.querySelectorAll(".term").length > 2 && [...p.querySelectorAll(".term")].every(n => n.getClientRects().length)) || null);
+  if (!words.asElement()) fail(tag, "no paragraph with three glossary words to try the keys on");
+  else {
+    const on = () => page.evaluate(p => {
+      const n = document.activeElement, list = [...p.querySelectorAll(".term")], d = document.getElementById(n.getAttribute("aria-describedby") || "none");
+      return { i: list.indexOf(n), n: list.length, said: d ? d.textContent.length : 0, open: !!d && d.classList.contains("on"), stops: list.filter(x => x.tabIndex === 0).length };
+    }, words);
+    const press = async k => { await page.keyboard.press(k); return on(); };
+    await page.evaluate(p => { p.scrollIntoView({ block: "center", behavior: "instant" }); }, words);
+    await page.waitForTimeout(300);
+    await page.evaluate(p => p.querySelector(".term").focus({ preventScroll: true }), words);
+    const next = await press("ArrowRight"), last = await press("End"), wrap = await press("ArrowRight"), back = await press("ArrowLeft"), shut = await press("Escape");
+    if (next.i !== 1 || last.i !== last.n - 1 || wrap.i !== 0 || back.i !== back.n - 1) fail(tag, `the arrow keys don't move between glossary words: ${[next, last, wrap, back].map(x => x.i).join(", ")} of ${last.n}`);
+    if (next.said < 20 || !next.open) fail(tag, "a glossary word in focus isn't described by its definition");
+    if (shut.open || shut.i !== back.i) fail(tag, "Escape doesn't close the definition and leave the focus on the word");
+    if (back.stops !== 1) fail(tag, `${back.stops} tab stops after moving`);
+    if ((await press("Tab")).i !== -1) fail(tag, "Tab doesn't leave the paragraph");
+    await page.evaluate(p => p.querySelector(".term").focus({ preventScroll: true }), words);
+    if ((await press("Shift+Tab")).i !== -1) fail(tag, "Shift+Tab doesn't leave the paragraph");
   }
   if (errors.length) fail(tag, errors.join("; "));
   if (!bad.length) console.log(`  ✓ ${tag}`);

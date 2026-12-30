@@ -1151,7 +1151,6 @@ html.gx-trayed{ --figz-tray:var(--gx-tray-h, 48px); }
 .figz:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
 .figz > svg{ width:var(--figz-w) !important; height:auto !important; max-width:none !important; max-height:none !important; margin:0 !important; }
 .figz-bar{ display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:8px; font-family:var(--sans); font-size:13px; color:var(--muted); }
-.figz-bar[hidden]{ display:none; }
 .figz-bar button{ min-height:44px; padding:0 16px; border:1px solid var(--line-strong); border-radius:999px; background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:500; cursor:pointer; white-space:nowrap; }
 .figz-bar.on{ position:sticky; bottom:calc(var(--figz-tray, 0px) + 10px); z-index:5; pointer-events:none; }
 .figz-bar.on > *{ pointer-events:auto; box-shadow:0 2px 10px rgba(0,0,0,.16); }
@@ -3959,7 +3958,7 @@ function figzCheck(svg){
     z.btn.addEventListener("click", () => z.box ? figzClose(svg) : figzOpen(svg));
     svg.after(z.bar);
   }
-  if (z.bar) z.bar.hidden = !need;
+  if (!need && z.bar){ z.bar.remove(); z.bar = null; }
 }
 function figzOpen(svg){
   const z = figz.get(svg), l = figLabels(svg), vb = svg.viewBox.baseVal; if (!l || !vb.width) return;

@@ -592,7 +592,7 @@ plot.onclick=e=>{
   $("phase").value=1000*clamp((e.offsetX-46)/(plot.clientWidth-60),0,1);
   $("phase").oninput();
 };
-// The Go deeper note of each activity. Sources are in experiments/FACTS.md.
+// The Go deeper note of each activity. Sources are in the fact-check ledger, page "experiments".
 const notes=[
 `<p>The model finds the flow from Q = 0.69 A √(2P/ρ). Q is the flow, A the gap, P the pressure and ρ the density of air, 1.2 kg/m³. At 7 cmH₂O (686 Pa), a gap of 10 mm² lets through about 230 mL/s. Half the gap means half the flow. Half the pressure across the same gap still leaves 71%.</p>
 <p>Air has mass, so the flow lags slightly behind the gap. When the folds do not close completely, the voice is often weak or breathy (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang 2016</a>). The trails show direction and pulsing only. They are not a calculation of how the air swirls.</p>

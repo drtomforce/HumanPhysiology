@@ -1,5 +1,5 @@
 // The Go deeper note of each experiment. Loaded when a reader first opens one.
-// Sources are in experiments/FACTS.md.
+// Sources are in the fact-check ledger, page "experiments".
 {
 const doi=(id,name)=>`(<a href="https://doi.org/${id}">${name}</a>)`;
 const web=(url,name)=>`(<a href="${url}">${name}</a>)`;

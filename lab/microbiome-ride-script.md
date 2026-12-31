@@ -92,7 +92,7 @@
 
 - **Middle school:** Even if the germ drifts to the edge, it meets a layer of slime. The part next to your cells is packed so tightly that bacteria can’t get in. Your body keeps making more, which pushes them away.
 - **High school:** The colon’s mucus has two layers. Bacteria live in the loose outer one, but the dense inner one keeps them off the cells. Goblet cells renew it all the time. Antibodies called IgA stick to bacteria and help to hold them away from the wall.
-- **College:** The inner layer is a tight network of the mucin MUC2, attached to the epithelium. Enzymes loosen it into the outer layer, where bacteria live. Secretory IgA, made by plasma cells under the lining, coats microbes in the lumen, and the epithelium adds antimicrobial proteins.
+- **College:** The inner layer is a tight network of the mucin MUC2, attached to the epithelium. Enzymes loosen it into the outer layer, where bacteria live. Secretory IgA, made by plasma cells under the lining, clumps and traps microbes so that they are swept away, and the epithelium adds antimicrobial peptides such as LL-37.
 - **PhD / MD:** The two layers were first described in mice, about 150 µm deep together (Johansson et al., 2008), and biopsies show that the inner layer of the normal human sigmoid colon also keeps bacteria out (Johansson et al., 2014). It is not a perfect defence: mucus can also feed *C. difficile* (Furtado et al., 2024). Antibodies seem to protect against illness more than against carriage: patients who stayed well after being colonised had larger rises in IgG against toxin A (Kyne et al., 2000).
 
 ### 7. Swept out
@@ -116,13 +116,13 @@
 
 - **Middle school:** This person has been taking antibiotics. The medicine fought off an infection, but it also wiped out many helpful bacteria. Look how empty it is. For the newcomer, that means room to grow.
 - **High school:** Antibiotics can’t tell harmful bacteria from helpful ones. Many residents are gone, and with them much of the colon’s resistance to newcomers. The risk of *C. difficile* infection is highest during the course and in the month after it.
-- **College:** In a Dutch case-control study the risk was 7–10 times higher during antibiotic treatment and in the first month after it, and still raised for up to three months. Most antibiotics carry some risk. In studies outside hospital it was highest with clindamycin, then fluoroquinolones and cephalosporins.
-- **PhD / MD:** The case-control odds ratios were 6.7–10.4 up to one month and 2.7 from one to three months (Hensgens et al., 2012). In a meta-analysis of community cases the odds ratio was about 20 for clindamycin, with no increase seen for tetracyclines (Deshpande et al., 2013). In mice given cefoperazone, resistance was lost, and it was complete again six weeks later (Theriot et al., 2014).
+- **College:** In a Dutch case-control study the risk was 7–10 times higher during antibiotic treatment and in the first month after it, and still raised for up to three months. Most antibiotics carry some risk. In studies outside hospital it was highest with clindamycin, then fluoroquinolones and cephalosporins. The infection is still rare there: 0.03% of 37 million American outpatients given antibiotics were treated for it within 90 days.
+- **PhD / MD:** The case-control odds ratios were 6.7–10.4 up to one month and 2.7 from one to three months (Hensgens et al., 2012). In a meta-analysis of community cases the odds ratio was about 20 for clindamycin, with no increase seen for tetracyclines (Deshpande et al., 2013). The outpatient figure of 0.03% comes from insurance codes, which can miss cases (Zhang et al., 2022); among hospital stays with antibiotics it was about 2.4% (Stevens et al., 2011). In mice given cefoperazone, resistance was lost, and it was complete again six weeks later (Theriot et al., 2014).
 
 ### 4. A feast for the newcomer
 
 *Picture:* the traveller takes in sugars and amino acids, grows longer and divides: two, four, eight. The camera stays with one cell while the colony spreads behind it over the loose mucus.
-*Clock:* about 1 day. *Gauge:* the traveller's descendants, climbing.
+*Clock:* about 2 days. *Gauge:* the traveller's descendants, climbing.
 
 - **Middle school:** Now nobody else is eating the food. The germ feasts on it, grows and splits in two, again and again. Soon there is a whole colony.
 - **High school:** Sugars and amino acids that the residents would have eaten are left over, and *C. difficile* uses them. The bacteria that changed bile acids and made natural antibiotics have gone too. Nothing holds it back.
@@ -132,17 +132,17 @@
 ### 5. Toxins get into the lining
 
 *Picture:* rods near the wall release two kinds of large molecule. One lands on a receptor and is swallowed in a bubble by the cell. Inside, it fixes sugars to small switches, and they go dark. The threads of the cell's skeleton fall apart, the cell rounds up, and a gap opens beside it.
-*Clock:* about 2 days. *Gauge:* the barrier, falling.
+*Clock:* about 5 days. *Gauge:* the barrier, falling.
 
 - **Middle school:** The germ stays outside your cells, but it makes two poisons. They get into the cells of the gut wall and knock down the tiny threads that hold each cell in shape. The cells shrink into balls, and gaps open in the wall.
-- **High school:** *C. difficile* harms you with toxins A and B, and strains that make neither rarely cause illness. The toxins enter the lining cells and switch off proteins that keep the cell’s skeleton in order. The cells round up, the seals between them fail, and the wall starts to leak.
+- **High school:** *C. difficile* harms you with toxins A and B, and strains that make neither can live in the gut without causing illness. The toxins enter the lining cells and switch off proteins that keep the cell’s skeleton in order. The cells round up, the seals between them fail, and the wall starts to leak.
 - **College:** Both toxins enter by receptor-mediated endocytosis and transfer glucose from UDP-glucose to Rho, Rac and Cdc42. This inactivates these GTPases, so the actin skeleton collapses, tight junctions open and cells die.
-- **PhD / MD:** Toxin B uses several receptors. Classic forms bind frizzled proteins, blocking Wnt signalling as well (Tao et al., 2016), and the variants of hypervirulent clade 2 strains bind TFPI in the crypts (Luo et al., 2022). In a cell line, toxin A’s killing of cells depended on its glucosyltransferase activity, and breaking up actin was not enough on its own (Gerhard et al., 2008).
+- **PhD / MD:** Toxin B uses several receptors. Classic forms bind frizzled proteins, blocking Wnt signalling as well (Tao et al., 2016), and the variants of hypervirulent clade 2 strains bind TFPI in the crypts (Luo et al., 2022). In a cell line, toxin A’s killing of cells depended on its glucosyltransferase activity, and breaking up actin was not enough on its own (Gerhard et al., 2008). In sheets of human colon cells, doses too low to kill still moved tight junction proteins out of place and made the sheet leak (Schneemann et al., 2023).
 
 ### 6. Neutrophils pour in
 
 *Picture:* pale neutrophils crawl out of a capillary and through the gaps into the lumen. Water streams the same way. Yellow-white patches of neutrophils, fibrin, mucus and dead cells form on the wall.
-*Clock:* about 3 days. *Gauge:* water lost.
+*Clock:* about 6 days. *Gauge:* water lost.
 
 - **Middle school:** The damaged wall calls for help, and white blood cells rush in. They fight the germs, but the fight makes the wall sore and swollen. Water leaks into the gut, and that gives diarrhoea.
 - **High school:** Damaged cells send out chemical alarms that call neutrophils from the blood. The colon becomes inflamed (colitis), and fluid leaks into it: watery diarrhoea, cramps and fever. In bad cases yellowish patches called pseudomembranes cover the wall.
@@ -152,12 +152,12 @@
 ### 7. Treated, but spores remain
 
 *Picture:* a drug arrives as small bright molecules. The rods fade one after another and the wall begins to close. The eye goes down to the mucus: a few spores lie there unharmed, and the colon around them is still thinly settled.
-*Clock:* about 2 weeks. *Gauge:* rods falling to none, spores a few.
+*Clock:* about 3 weeks. *Gauge:* rods falling to none, spores a few.
 
 - **Middle school:** A different antibiotic kills the germs, and the person feels better. But a few have gone back to sleep as spores, and the medicine can’t touch those. The helpful bacteria haven’t come back yet either, so the illness may return.
-- **High school:** Vancomycin or fidaxomicin kills the active bacteria. Spores survive, and the community is still thin, so they can wake and start again. In nearly a third of people the infection comes back.
-- **College:** Treatment removes the vegetative cells but not the spores, and vancomycin also harms residents, so resistance to the next attack stays low. Each recurrence makes another more likely: about 40–50% after a second episode.
-- **PhD / MD:** NICE (NG199) lists oral vancomycin first for a first episode, and fidaxomicin when it comes back within 12 weeks. A return may be a relapse with the same strain or a new infection with another one, and the two are hard to tell apart in practice. Fidaxomicin has a narrower spectrum, which spares more of the residents.
+- **High school:** Vancomycin or fidaxomicin kills the active bacteria. Spores survive, and the community is still thin, so they can wake and start again. In about one person in four the infection comes back.
+- **College:** Treatment removes the vegetative cells but not the spores, and vancomycin also harms residents, so resistance to the next attack stays low. The infection returns in about 20–30% of people after a first episode and in 40–50% after a second.
+- **PhD / MD:** NICE (NG199) lists oral vancomycin first for a first episode, and fidaxomicin when it comes back within 12 weeks. A return may be a relapse with the same strain or a new infection with another one, and the two are hard to tell apart in practice. Fidaxomicin spares more of the residents: in one trial vancomycin cut *Bacteroides* and its relatives a further 100- to 10,000-fold, and fidaxomicin let the main groups persist (Louie et al., 2012).
 
 ### 8. The residents return
 
@@ -176,7 +176,7 @@
 1. **Bile acids are no longer the main weapon.** The sketch said altered bile acids stop the invader. A 2021 mouse study found protection without them, so stop 4 puts the competition for food first and says that the question is open.
 2. **The donor comes after a recurrence.** The sketch went straight from colitis to the transplant. Stop 7 of the twin was added, because a first infection is treated with an antibiotic.
 3. **The invader fails quietly in the healthy gut.** It stops growing and is carried out. Killing it on screen would claim more than the evidence shows.
-4. **Antimicrobial proteins get one clause.** Their best-known makers, the Paneth cells, belong mainly to the small intestine.
+4. **Antimicrobial peptides get one clause.** Surface cells of the human colon do make one, LL-37, but the best-known makers, the Paneth cells, belong mainly to the small intestine.
 5. **No oxygen leak in the twin.** The body page says that oxygen seeps in when butyrate makers die and helps *Salmonella*. *C. difficile* is harmed by oxygen, so the ride must not show this as a help to it.
 
 ## Illustrative, to say on the card or in `rides/README.md`
@@ -185,7 +185,7 @@
 - Each scene has its own scale: the gut (as in the starch ride), the crowd, the mucus and the inside of a cell.
 - The colours of bacteria, bile acids and toxins only tell them apart.
 - One cell and its descendants stand for an infection. In life many spores are swallowed.
-- All times past the stomach are estimates. Those of the twin are set between the mouse data (colitis by 30 hours) and the days it takes in people.
+- All times past the stomach are estimates. In the twin, illness starts at about 6 days, the median in hospital patients (half fell ill between 3 and 12 days; Curry et al., 2024). Mice have colitis by 30 hours. The days between are spread by eye.
 - The number of species comes from the gut page's own simplified model.
 
 ## What can be reused, and what is new
@@ -228,24 +228,30 @@ The crowd is the risk for the budget (12 ms a frame at 4× slowdown). Build and 
 | [Gerhard 2008](https://doi.org/10.1099/jmm.0.47769-0) | Rho, Rac, Cdc42; cell death | Abstract | Cell line |
 | [Tao 2016](https://doi.org/10.1038/nature19799), [Luo 2022](https://doi.org/10.1016/j.cell.2022.02.010) | Receptors of toxin B | Abstract | Cells, mice |
 | [Jose 2016](https://doi.org/10.1016/j.anaerobe.2016.04.001) | Neutrophils | Abstract | Review |
-| [Seekatz 2022](https://doi.org/10.1177/17562848221134396) | Recurrence after two episodes | Part of text | Review |
+| [Seekatz 2022](https://doi.org/10.1177/17562848221134396) | Recurrence after one and two episodes | Part of text | Review |
 | [NICE NG199](https://www.nice.org.uk/guidance/ng199/chapter/Recommendations) | Drugs, loperamide, when to consider a transplant | Part of text | Guideline |
 | [van Nood 2013](https://doi.org/10.1056/nejmoa1205037) | First trial of donor stool | Abstract | Randomised trial, 16 against 13 and 13 |
-| [Minkoff 2023](https://doi.org/10.1002/14651858.cd013871.pub2) | Transplants pooled; a third recur; safety | Abstract, part of text | Cochrane review |
+| [Minkoff 2023](https://doi.org/10.1002/14651858.cd013871.pub2) | Transplants pooled; safety | Abstract, part of text | Cochrane review |
 | [Feuerstadt 2022](https://doi.org/10.1056/nejmoa2106516) | Purified spores by mouth | Abstract | Randomised trial, 182 people |
 
 **From the site itself:** 38 trillion bacteria, 70% of colonocyte energy from butyrate, cross-feeding, the 35-minute stomach and the transit of about 35 hours.
 
-**Still from memory, to look up before building:**
+### The eight claims that were from memory
 
-- that strains making neither toxin rarely cause illness
-- what pseudomembranes are made of, and the list of symptoms
-- that secretory IgA holds bacteria off the wall in the colon, and the antimicrobial proteins there
-- that vancomycin harms residents, and that fidaxomicin spares more of them
-- that a gene or organism test cannot tell infection from carriage
-- that tight junctions open (the source read names the actin skeleton and the loss of the barrier)
-- that most people who take antibiotics never get the infection
-- the time from exposure to illness in people
+All looked up on 2026-12-31, in abstracts unless "text" is given.
+
+| Claim | Result | Source |
+|---|---|---|
+| Strains without either toxin rarely cause illness | **Reworded.** Carriers of these strains stayed well, and one strain given on purpose cut recurrence from 30% to 11%. No source gave a rate for "rarely" | [Gerding 2018](https://doi.org/10.3389/fmicb.2018.01700) (text), [Gerding 2015](https://doi.org/10.1001/jama.2015.3725) |
+| What pseudomembranes are made of; symptoms | Holds: fibrin, mucus, white cells and remains of the lining; diarrhoea, abdominal pain and fever. An old source (1994) | [Pieri 1994](https://pubmed.ncbi.nlm.nih.gov/8041931/) |
+| IgA keeps bacteria off the wall; antimicrobial proteins in the colon | Holds, made more exact: IgA clumps and traps microbes. The review is about the gut in general, not the colon. LL-37 is made by the surface cells of the normal human colon | [Li 2020](https://doi.org/10.1155/2020/2032057) (text), [Hase 2002](https://doi.org/10.1128/iai.70.2.953-963.2002) |
+| Vancomycin harms residents, fidaxomicin spares more | Holds, numbers added. The comparison of residents had 10 patients on each drug | [Louie 2012](https://doi.org/10.1093/cid/cis338), [Isaac 2017](https://doi.org/10.1093/jac/dkw383) |
+| A gene test cannot tell infection from carriage | Holds | [Long 2026](https://doi.org/10.1093/cid/ciag482) |
+| Tight junctions open | Holds, in human colon organoids. Added at PhD level | [Schneemann 2023](https://doi.org/10.3390/toxins15110643) |
+| Most people who take antibiotics never get it | Holds, numbers added | [Zhang 2022](https://doi.org/10.1128/aac.01129-22), [Stevens 2011](https://doi.org/10.1093/cid/cir301) |
+| Time from exposure to illness | **The clock changed.** Median 6 days, so the twin's illness moves from day 3 to day 6 | [Curry 2024](https://doi.org/10.1017/ash.2024.392) |
+
+**Also changed:** the script said that the infection comes back in nearly a third of people, from the Cochrane review's introduction. Two other sources give 20–30% and 25–30% (Seekatz 2022, Gerding 2015), so it now says about one in four.
 
 ## For the owner to decide
 

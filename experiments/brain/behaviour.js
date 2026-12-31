@@ -36,7 +36,7 @@ $("#suggestion").textContent=log.length?"Last "+Math.min(log.length,12)+" choice
 viewer.seeing(coffee?"☕":"🍽");
 viewer.show(repeated?["eyes","visual","dorsal","motor"]:["pfc","dorsal","motor"]);
 result.textContent=repeated?
-"You repeated a choice in the same setting. The diagram highlights how a cue can come to guide an action through circuits involving the basal ganglia. Two repetitions only switch the illustration.":
+"You repeated a choice in the same setting. The figure shows how a cue can come to guide an action through the basal ganglia, deep in the brain. Two repetitions only switch the illustration.":
 "The prefrontal cortex helps keep a goal in mind. The striatum, part of the basal ganglia, helps select actions. Which reminder would make writing easier?";
 }
 alternatives("#cues",id=>{cue=id;refresh()});
@@ -79,7 +79,7 @@ $("#answer").textContent=(correct?"Yes. ":"Look again. ")+(scan?"The middle lett
 row.append(button);
 }
 $("#answer").textContent="";
-result.textContent=scan?"Follow the visual and attention networks involved in comparing the codes.":"The temporal and frontal regions shown here contribute to working with word meanings.";
+result.textContent=scan?"Follow the areas for seeing and attention that help you compare the codes.":"The temporal and frontal regions shown here contribute to working with word meanings.";
 });
 $("#same").onclick=()=>{result.textContent="Think of a reader who takes longer to scan a page yet knows more of its words. Try the other prediction."};
 $("#different").onclick=()=>{
@@ -98,7 +98,7 @@ task.innerHTML=`
 <small>Simulated recordings, 10 seconds each. They show the stage, and cannot show what someone remembers or dreams.</small>`;
 const stages={
 learn:["wake",["visual","hip"],"Awake · Mixed rhythms","quick, mixed waves, moving eyes and a tense chin","The hippocampus is forming a memory of the route."],
-n2:["n2",["thalamus","parietal"],"N2 · Shaded bursts are sleep spindles","short, fast bursts called spindles","The thalamus and cortex make them together. They are associated with memory consolidation."],
+n2:["n2",["thalamus","parietal"],"N2 · Shaded bursts are sleep spindles","short, fast bursts called spindles","The thalamus and cortex make them together. They are linked with making memories last."],
 n3:["n3",["hip","parietal"],"N3 · Large, slow waves","tall, slow waves","The hippocampus can now replay parts of the route in time with them, which can help the memory last."],
 rem:["rem",["visual","pfc"],"REM · Active brain, slack muscles","waves close to waking, darting eyes and a slack chin","The cortex is active again, and you may be dreaming."]
 };
@@ -170,7 +170,7 @@ $("#mean").textContent=mean;
 $("#draws").replaceChildren();
 $("#observed").textContent=$("#outcome").textContent="";
 viewer.show(["valuation","striatum"]);
-result.textContent="The draw averages "+mean+" points, "+(mean===5?"the same as":mean>5?"more than":"less than")+" the sure choice. The prefrontal cortex contributes to valuing options. How much does certainty matter to you?";
+result.textContent="The draw averages "+mean+" points, "+(mean===5?"the same as":mean>5?"more than":"less than")+" the sure choice. The prefrontal cortex helps you weigh up what options are worth. How much does certainty matter to you?";
 }
 chance.oninput=update;
 $("#safe").onclick=()=>{
@@ -180,7 +180,7 @@ result.textContent="The model highlights evaluating an option and making a respo
 };
 $("#uncertain").onclick=()=>{
 const points=win()?10:0;
-$("#outcome").textContent="You drew "+points+" points. Prediction error relative to the average · "+(points-Number(chance.value)/10)+" points.";
+$("#outcome").textContent="You drew "+points+" points. Compared with the average · "+(points-Number(chance.value)/10)+" points.";
 viewer.show(["vta","striatum"]);
 result.textContent="Compare this outcome with the expected value. Some dopamine neurons signal a difference between the two. One draw tells you little about the average.";
 };

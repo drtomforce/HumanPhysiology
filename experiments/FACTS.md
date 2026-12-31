@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger holds the Go deeper notes, but not the rest of the experiments' text, so that record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 
@@ -210,6 +210,10 @@ Checked 2026-12-30: the simulator, Voice quest and Voice studio. No specialist o
 | A fold that does not move lets air leak and the voice is breathy | [Bagheri Sarvestani 2018](https://pubmed.ncbi.nlm.nih.gov/30024283/), abstract | leakage through glottal gap in the closure phase resulting in breathy voice |
 | Stroboscopy can misjudge regularity, which a high-speed recording shows | [Kendall 2009](https://pubmed.ncbi.nlm.nih.gov/19289706/), abstract | did not reveal any significant difference between the 2 modalities for any of the measures except for the assessment of periodicity |
 
+### Go deeper notes
+
+Their record is in the fact-check ledger: page `experiments`, one row per experiment, with sources, quotes and what still rests on memory. List them with `node fact-check/scan.mjs --page experiments --list --all`.
+
 ## Not confirmed in a source
 
 These match standard textbook accounts as recalled, and nothing read contradicts them, but no passage stating them was opened:
@@ -221,4 +225,4 @@ These match standard textbook accounts as recalled, and nothing read contradicts
 
 The ingredients experiment links to the FDA page on alpha hydroxy acids, which could not be opened from the checking environment. Its advice to protect skin for a week afterwards is supported by Kaidbey 2003 above.
 
-After changing a factual statement in `experiments/src/`, update this file.
+After changing a factual statement in `experiments/src/`, update this file. After changing a Go deeper note, run `node fact-check/scan.mjs --update` and check its row again ([FACTUAL_CHECK.md](../FACTUAL_CHECK.md#keeping-up-with-nightly-builds)).

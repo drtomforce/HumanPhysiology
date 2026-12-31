@@ -581,6 +581,17 @@ if(mode===1||!s.on)return;
 $("phase").value=1000*clamp((e.offsetX-46)/(plot.clientWidth-60),0,1);
 $("phase").oninput();
 };
+const notes=[
+`<p>The model finds the flow from Q = 0.69 A √(2P/ρ). Q is the flow, A the gap, P the pressure and ρ the density of air, 1.2 kg/m³. At 7 cmH₂O (686 Pa), a gap of 10 mm² lets through about 230 mL/s. Half the gap means half the flow. Half the pressure across the same gap still leaves 71%.</p>
+<p>Air has mass, so the flow lags slightly behind the gap. When the folds do not close completely, the voice is often weak or breathy (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang 2016</a>). The trails show direction and pulsing only. They are not a calculation of how the air swirls.</p>
+<p>To breathe in, the posterior cricoarytenoid opens the folds. It is the only muscle of the larynx that does (<a href="https://pubmed.ncbi.nlm.nih.gov/12671414/">Maranillo 2003</a>). Its nerve takes a long way round. The left one loops under the aorta, the right one under the subclavian artery.</p>`,
+`<p>The gold band is within 5% of the target, or about 0.85 of a semitone either way. The second target is 12% above the first, close to two semitones. The third is 6% below it, about one.</p>
+<p>The microphone estimate uses a simple form of the YIN method. It shifts the sound against a copy of itself. The shortest shift T at which the two match well is the period, and F = 1/T (<a href="https://doi.org/10.1121/1.1458024">de Cheveigné 2002</a>). Noise, a second voice or strong overtones can put it an octave out. The level is in decibels below the loudest signal the microphone can record, so it does not measure loudness in the room.</p>
+<p>Pressure matters too. In one model, more pressure alone raised the pitch by up to 20 Hz per kPa, which is about 10 cmH₂O (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang 2016</a>). In a study of 40 people, trained singers matched pitches better, and people without training differed a lot from each other (<a href="https://doi.org/10.1016/j.jvoice.2009.10.010">Estis 2011</a>).</p>`,
+`<p>Nodules may form where the tissue is strained. In a computer model, some patterns of vibration put high stress on the middle of the fold. Once there was a lump, the shearing stress was high at its base (<a href="https://doi.org/10.1177/000348949810700711">Jiang 1998</a>).</p>
+<p>A fold that hardly moves often has a damaged nerve. Among 291 hospital patients with a paralysed fold, surgery was the cause in 40%, most often on the thyroid, and a tumour in 30%, most often in the lung (<a href="https://doi.org/10.1159/000099226">Chen 2007</a>). In a mathematical model, a large enough difference in tension between the sides made the vibration irregular, even chaotic (<a href="https://doi.org/10.1121/1.412061">Steinecke 1995</a>).</p>
+<p>Open time is the share of the cycle in which any gap remains. Stroboscopy builds its slow picture from many cycles, so it can misjudge how regular a voice is. High-speed recording shows each cycle (<a href="https://pubmed.ncbi.nlm.nih.gov/19289706/">Kendall 2009</a>).</p>`
+];
 function route(){
 endPath();
 stopSound();stopMic();
@@ -597,9 +608,10 @@ text("speed",mode===1?"Pitch ÷ 200":"1/200×");
 text("chartTitle",["Airflow through the glottis","Pitch history","Edge displacement · mm"][mode]);
 text("explain",[
 "Positive flow leaves the lungs. Negative flow enters them. Trails illustrate direction and pulsing. Select a point on the trace to freeze a voiced cycle.",
-"The gold band is within 5% of the target. Gaps mean no clear pitch. The model shows a simulated cycle at the indicated rate. Mic level is relative to digital full scale.",
-"At each upper edge’s midpoint, zero marks the midline. A negative value means the edge crossed it. Travel is the range of movement. Open time counts any gap along the folds. These fictional cases cannot diagnose a condition."
+"The gold band is within 5% of the target. Gaps mean no clear pitch. The folds in the picture are simulated and move at the pitch shown.",
+"The lines follow the middle of each fold’s upper edge. Zero is the midline, and a negative value means the edge crossed it. Travel is how far the edge moves. Open time counts any gap along the folds. These fictional cases cannot diagnose a condition."
 ][mode]);
+$("more").innerHTML=notes[mode];
 plot.setAttribute("aria-label",$("chartTitle").textContent);
 phase=.45;
 if(mode===0){setAir(0);camera(0);}

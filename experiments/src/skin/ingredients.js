@@ -3,48 +3,53 @@
   const papers=q=>"https://pubmed.ncbi.nlm.nih.gov/?term="+encodeURIComponent(q);
   const options={
     retinoid:{
-      name:"Tretinoin and fine lines",target:"Cell signalling and collagen",layers:[1,2],
-      guide:"Gold rings highlight cell nuclei. The coral bundles below represent collagen. Switch the mechanism off to find the same structures without the highlights.",
-      mechanism:"Tretinoin is a prescription retinoid. It binds to receptors in cell nuclei and changes gene activity. It affects how epidermal cells mature and can stimulate collagen production in sun-damaged skin.",
-      evidence:"Multiple randomised trials support topical tretinoin for fine wrinkles associated with sun damage. Improvement takes time and varies between people.",
-      limit:"The evidence for tretinoin does not transfer directly to a cosmetic retinol serum. Retinol must first be converted to active retinoic acid in skin.",
+      name:"Tretinoin and fine lines",target:"Cell signals and collagen",layers:[1,2],
+      guide:"Gold rings mark cell nuclei, which hold the genes. The coral bundles below are collagen, the fibres that make skin strong. Switch the mechanism off to see the same skin without the highlights.",
+      mechanism:"Tretinoin is a prescription medicine related to vitamin A. It changes how active some genes are in skin cells. This affects how new surface cells mature, and can help sun-damaged skin make more collagen.",
+      evidence:"Several trials found that tretinoin cream softens fine wrinkles caused by the sun. It takes time, and results vary between people.",
+      limit:"This does not show that a cosmetic retinol serum works as well. Skin must first turn retinol into the active form, retinoic acid.",
       safety:"Dryness, peeling and burning are common. Avoid topical retinoids during pregnancy or when planning pregnancy. Discuss prescription use with a clinician.",
+      deeper:"Tretinoin is all-trans retinoic acid. It activates retinoic acid receptors, mostly RAR-γ in the epidermis. These pair with RXR-α and bind response elements in the DNA (<a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/'>review, 2006</a>). In one study, sun-damaged skin formed 56% less collagen I than protected skin. Using a 0.1% cream for 10 to 12 months partly restored it (<a href='https://doi.org/10.1056/nejm199308193290803'>Griffiths 1993</a>).",
       source:"Sitohang et al. · Tretinoin systematic review",url:papers("Sitohang tretinoin photoaging systematic review")
     },
     ascorbic:{
-      name:"Vitamin C and sun damage",target:"Antioxidant activity",layers:[1],
-      guide:"The gold symbols represent reactive molecules. The teal circles mark antioxidant activity in living skin cells. The diagram shows one possible reaction site.",
-      mechanism:"Vitamin C can donate electrons to neutralise reactive molecules. It also helps enzymes involved in collagen synthesis. A topical formula must deliver active vitamin C to living tissue for these cellular effects.",
-      evidence:"Small controlled studies of specific topical vitamin C formulas have reported improvements in signs of sun damage. Confidence is limited by study size and differences between products.",
-      limit:"The form of vitamin C, stability and delivery matter. Its role in normal collagen synthesis cannot tell us how well a particular serum works.",
+      name:"Vitamin C and sun damage",target:"Neutralising reactive molecules",layers:[1],
+      guide:"The gold symbols are reactive molecules, which can damage cells. The teal circles mark vitamin C at work in living skin cells. The diagram shows one possible place.",
+      mechanism:"Vitamin C can neutralise reactive molecules. It also helps the enzymes that build collagen. To do either, a cream must get active vitamin C into living skin.",
+      evidence:"Small trials of certain vitamin C creams found improvements in sun-damaged skin. Because the trials were small and products differ, it is uncertain how well others work.",
+      limit:"Skin needs vitamin C to make collagen. That alone does not tell us whether a particular serum works.",
       safety:"Acidic L-ascorbic acid products can sting. Vitamin C cannot replace sunscreen.",
+      deeper:"Vitamin C neutralises reactive oxygen species by donating electrons. It is also a cofactor for prolyl and lysyl hydroxylase, which stabilise and cross-link collagen (<a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC3673383/'>review, 2013</a>). Delivery is the hard part. In pig skin, L-ascorbic acid entered only at a pH below 3.5, and absorption was best at 20%. Three derivatives did not raise its level in skin (<a href='https://doi.org/10.1046/j.1524-4725.2001.00264.x'>Pinnell 2001</a>).",
       source:"Humbert et al. · Topical vitamin C trial",url:papers("Humbert topical ascorbic acid photoaged skin double blind")
     },
     b3:{
       name:"Niacinamide and uneven tone",target:"Pigment transfer",layers:[1],
-      guide:"The branching cell makes pigment. Brown dots show pigment packages. Toggle the mechanism to compare how many reach neighbouring cells in this illustration.",
-      mechanism:"Niacinamide is a form of vitamin B3. Cell studies suggest it can reduce the transfer of pigment packages from melanocytes to nearby keratinocytes.",
-      evidence:"Controlled studies of particular niacinamide formulations report modest reductions in visible hyperpigmentation. The transfer mechanism was studied separately in laboratory models.",
-      limit:"The change in dot count is arbitrary. Different causes of dark marks may respond differently.",
-      safety:"Often well tolerated, though a formulation can still cause stinging or redness. More concentrated products are not necessarily more effective.",
+      guide:"The branching cell makes pigment. Brown dots are packages of pigment. Switch the mechanism on and off to compare how many reach the neighbouring cells in this picture.",
+      mechanism:"Niacinamide is a form of vitamin B3. In cell studies, it reduced how much pigment was passed from the cells that make it to their neighbours.",
+      evidence:"Trials of certain niacinamide creams found that dark marks faded modestly. The effect on passing pigment was studied separately, in cells in the laboratory.",
+      limit:"The number of dots is only for show. Dark marks have different causes, and may respond differently.",
+      safety:"Often well tolerated, though a product can still cause stinging or redness. A higher concentration is not necessarily more effective.",
+      deeper:"Melanocytes pass melanin to keratinocytes in packages called melanosomes. In cells grown together, niacinamide cut this transfer by 35 to 68%. It did not change melanin production in cultured melanocytes, or the activity of tyrosinase, a key enzyme in making melanin. On the face, dark marks had faded more after 4 weeks than with the same cream without niacinamide (<a href='https://doi.org/10.1046/j.1365-2133.2002.04834.x'>Hakozaki 2002</a>).",
       source:"Hakozaki et al. · Pigment transfer and clinical studies",url:papers("Hakozaki niacinamide melanosome transfer hyperpigmentation")
     },
     ha:{
       name:"Hyaluronic acid and hydration",target:"Water at the surface",layers:[0],
-      guide:"Blue beads represent water held near the outer cells. Teal loops represent a water-binding polymer. Look from above to see the surface film.",
-      mechanism:"Topical hyaluronic acid acts as a humectant. It attracts and holds water near the skin surface. Better hydration can temporarily soften the appearance of fine surface lines.",
-      evidence:"Short-term studies of hyaluronic acid creams support improved surface hydration. Evidence for lasting correction of deep wrinkles with a topical product is limited.",
-      limit:"Molecular size and the cream base influence the result. A topical moisturiser cannot recreate the volume added by an injected filler.",
+      guide:"Blue beads are water held near the outer cells. Teal loops are hyaluronic acid, which holds on to water. Look from above to see the film on the surface.",
+      mechanism:"In a cream, hyaluronic acid attracts water and holds it near the skin surface. Skin that holds more water can make fine lines look softer for a while.",
+      evidence:"Short studies found that hyaluronic acid creams improve hydration. There is little evidence that a cream corrects deep wrinkles for long.",
+      limit:"The result depends on the size of the molecules and on the rest of the cream. A cream cannot add volume as an injected filler does.",
       safety:"Generally well tolerated. Fragrance, preservatives or other ingredients in the same product can still irritate sensitive skin.",
+      deeper:"Hyaluronic acid is a long chain of sugars that acts as a humectant. Its size affects how far it gets. In one study of human skin, chains of 20 to 300 kDa passed through the stratum corneum, and chains of 1,000 to 1,400 kDa did not (<a href='https://doi.org/10.1111/srt.12228'>Essendoubi 2016</a>). Passing through does not show that it changes the dermis below.",
       source:"Pavičić et al. · Hyaluronic acid cream trial",url:papers("Pavicic hyaluronic acid cream different molecular weights wrinkles")
     },
     aha:{
       name:"Glycolic acid and texture",target:"Shedding surface cells",layers:[0],
-      guide:"The pale tiles are flattened surface cells. Toggle the mechanism to see some of the outermost cells loosen. The living layers stay in place.",
-      mechanism:"Glycolic acid is an alpha hydroxy acid (AHA). It can reduce cohesion between cells in the outer layer, helping them shed and changing how rough the surface feels.",
-      evidence:"Controlled studies of specific AHA creams report modest improvements in some signs of photoageing, including surface roughness. Results depend on concentration, acidity and formulation.",
-      limit:"These examples concern leave-on skincare. Professional peels and other acids such as salicylic acid have different effects and risks.",
+      guide:"The pale tiles are flat, dead surface cells. Switch the mechanism on and off to see some of the outermost cells loosen. The living layers stay in place.",
+      mechanism:"Glycolic acid is an alpha hydroxy acid (AHA). It loosens the outermost dead cells so they shed more easily, which can make skin feel smoother.",
+      evidence:"Trials of certain AHA creams found modest improvements in some signs of sun damage, including roughness. Results depend on the strength, the acidity and the rest of the cream.",
+      limit:"This is about creams that stay on the skin. Professional peels and other acids, such as salicylic acid, have different effects and risks.",
       safety:"Stinging, peeling and burns are possible. AHAs can increase sun sensitivity. Use sunscreen, protective clothing and limit sun exposure during use and for a week afterwards.",
+      deeper:"Surface cells are held together by desmosomes. After three weeks of 4% glycolic acid twice a day, biopsies showed more of them breaking down, only in the outermost part of the stratum corneum. The living layers and the lipid sheets between surface cells looked normal (<a href='https://doi.org/10.1007/s004030050212'>Fartasch 1997</a>).",
       source:"FDA · Alpha hydroxy acids and sun sensitivity",url:"https://www.fda.gov/cosmetics/cosmetic-ingredients/alpha-hydroxy-acids"
     }
   };
@@ -53,6 +58,7 @@
   const state={kind:"retinoid",split:true,show:true};
   const centre={c:[0,0,0],r:1.88},faces=[[0,1,3,2],[5,4,6,7],[4,0,2,6],[1,5,7,3],[4,5,1,0],[2,3,7,6]];
   const names=["Outer barrier","Living epidermis","Dermis"];
+  const plain=["the outer barrier of dead cells","the living cells (epidermis)","the layer with collagen (dermis)"];
   let w,h,visible=false,dirty=true;
   function texture(width,height){
     const c=document.createElement("canvas");c.width=width;c.height=height;
@@ -191,10 +197,11 @@
     const item=options[state.kind];
     for(const b of document.querySelectorAll("[data-active]")) b.setAttribute("aria-pressed",b.dataset.active===state.kind);
     for(const key of ["Name","Target","Mechanism","Evidence","Limit","Safety","Source"]) by(key).textContent=item[key.toLowerCase()];
+    by("Deeper").innerHTML=item.deeper;
     by("Source").href=item.url;
     by("Split").setAttribute("aria-pressed",state.split);
     by("Show").setAttribute("aria-pressed",state.show);
-    by("Key").textContent="Highlighted · "+item.layers.map(i=>names[i]).join(" and ");
+    by("Key").textContent="Highlighted · "+item.layers.map(i=>plain[i]).join(" and ");
     by("Guide").textContent=state.show?item.guide:"Reference view. Select Show mechanism to compare the highlighted process in the same skin section.";
     build();
   }

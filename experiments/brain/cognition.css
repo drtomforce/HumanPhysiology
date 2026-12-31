@@ -2,9 +2,7 @@ body{max-width:1160px}
 h1{margin:0 0 .5em}
 .kicker{margin:1rem 0 .3rem;color:var(--muted)}
 nav{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
-nav a{padding:.45rem .8rem;text-decoration:none;border:1px solid var(--line-strong);border-radius:2rem}
-nav a:hover{text-decoration:underline}
-nav a[aria-current],.primary{background:#17665f;color:white;border-color:#17665f}
+.primary{background:#17665f;color:white;border-color:#17665f}
 section{padding:clamp(.85rem,2vw,1.6rem)}
 section>div{gap:.65rem}
 #route{justify-content:center;min-height:3em;font-size:.88rem}
@@ -27,7 +25,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 #meter:after{content:"";position:absolute;left:50%;border-left:2px solid var(--ink);height:100%}
 #bar{position:absolute;height:100%;background:#16776b}
 @media(max-width:640px){
-nav a{font-size:.85rem;padding:.4rem .55rem}
 canvas{max-height:none}
 #route{gap:.35rem}
 }
@@ -71,17 +68,13 @@ html:has(.pinned){scroll-padding:80px 0 250px}
 #regions{margin-bottom:.75rem}
 nav{align-items:center;gap:.7rem}
 #experimentMenu{font-weight:600;max-width:100%;padding:.55rem}
-#related,#stepNav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-#related{flex:1}
-#related a{font-size:.84rem;padding:.38rem .65rem}
+#stepNav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 #stepNav{font-size:.82rem;font-variant-numeric:tabular-nums}
 #stepNav button{font-size:1rem}
 @media(max-width:1050px){
-#related{order:3;flex-basis:100%}
 #stepNav{margin-left:auto}
 }
 @media(max-width:600px){
-#related{display:none}
 #experimentMenu{flex:1;min-width:0;max-width:65%}
 }
 #task small{display:block}

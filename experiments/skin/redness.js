@@ -5,7 +5,7 @@ const state={kind:"base",tone:2,phase:0,heat:true,hidden:false};
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const cases={
 base:["At rest","With the heat trigger gone, skin blood flow can return towards its resting level. A temporary flush is a normal way to release heat."],
-rosacea:["Rosacea","In this example, redness remains across the cheeks and nose after cooling. Fine visible vessels are called telangiectasias. Inflammation can also cause bumps in rosacea."],
+rosacea:["Rosacea","In this example, redness remains across the cheeks and nose after cooling. Fine vessels can stay visible too. Inflammation can also cause bumps in rosacea."],
 irritation:["Barrier irritation","The pale flakes mark an irritated patch. The outer layer is disrupted and local inflammation can increase blood flow. Burning and dryness may accompany the change."]
 };
 const tones=["#f6d5bd","#eab18a","#c9875f","#985938","#663824"];
@@ -161,7 +161,7 @@ dirty=false;
 }
 function focusPart(key){
 part=key;
-by("Key").textContent=key==="flow"?"Red cells travel from the arteriole through tiny capillary loops to the purple venule. The loops stay in the dermis, below the epidermis.":"The top row represents the outer barrier. Select Irritated barrier and look for wider gaps between the flattened cells. These gaps illustrate increased permeability.";
+by("Key").textContent=key==="flow"?"Red cells travel from a small artery through tiny loops, the capillaries, to a small purple vein. The loops stay below the epidermis, the outer skin.":"The top row represents the outer barrier. Select Irritated barrier and look for wider gaps between the flattened cells. These gaps show a barrier that lets more through.";
 for(const b of document.querySelectorAll("[data-rpart]")) b.setAttribute("aria-pressed",b.dataset.rpart===key);
 }
 let guessing=false;

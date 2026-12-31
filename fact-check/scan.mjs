@@ -16,6 +16,8 @@
        A change to the code sends it back to "unchecked"; look at its git diff to see whether a
        physiological number or rule changed.
        Names listed under ledger.ignore[<page>] (drawing, layout, UI, helpers) are left out.
+   Page "experiments" is the Go deeper notes of the Hands-on experiments, one item each, keyed
+   "note:<skin|brain|larynx>/<experiment>" and read from experiments/src/ (fact-check/notes.mjs).
 
      node fact-check/scan.mjs                     summary: new / changed / removed since the ledger, and counts
      node fact-check/scan.mjs --update            write new and changed items into the ledger as "unchecked"
@@ -82,6 +84,7 @@ import { fileURLToPath } from "node:url";
 import { useEnvProxy, probeLinks, linkDue } from "./net.mjs";
 import { checkQuote, citeDoi, paperFromUrl } from "./epmc.mjs";
 import { checkPageQuote } from "./pages.mjs";
+import { experimentNotes } from "./notes.mjs";
 /* a look-up's quote against what its link shows: a paper (Europe PMC, PubMed, PMC) or an open textbook page */
 const checkLookup = async (url, quote, id) => (await checkQuote(url, quote, paperIds(id))) ?? (await checkPageQuote(url, quote, sources[id] || {}));
 
@@ -213,7 +216,9 @@ function pageFiles(){
   const files = [{ id: "body", path: join(root, "index.html") }, ...organs.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "organs", f) })),
     ...explore.map(f => ({ id: f.replace(/\.html$/, ""), path: join(root, "explore", f) })),
     /* the shared ORGAN ENGINE JS, once (it is synced into every organ page): phase vitals, schedule, rhythm */
-    { id: "engine", path: join(root, "organs", "_template.html"), engine: true }];
+    { id: "engine", path: join(root, "organs", "_template.html"), engine: true },
+    /* the Go deeper notes of the Hands-on experiments */
+    { id: "experiments", path: join(root, "experiments"), notes: true }];
   const seen = new Set();
   for (const { id, path } of files){ if (seen.has(id)) die(`two pages have the id "${id}" (${path.slice(root.length + 1)}): rename one`); seen.add(id); }
   return files;
@@ -366,12 +371,15 @@ if (existsSync(RECHECKS)) for (const l of readFileSync(RECHECKS, "utf8").split("
 const report = [];
 let dirty = false, unchecked = 0, marked = 0, narrowed = 0, viaFixed = 0;
 
-for (const { id: page, path, engine } of pageFiles()){
+for (const { id: page, path, engine, notes } of pageFiles()){
   if (!selected(page)) continue;
-  const html = readFileSync(path, "utf8");
   const items = new Map();
-  if (!engine) jsonItems(html, items, page);
-  codeItems(html, new Set(ledger.ignore[page] || []), items, engine);
+  if (notes) for (const [key, text] of Object.entries(experimentNotes(root))) items.set(key, text);
+  else {
+    const html = readFileSync(path, "utf8");
+    if (!engine) jsonItems(html, items, page);
+    codeItems(html, new Set(ledger.ignore[page] || []), items, engine);
+  }
 
   const rows = ledger.pages[page] || {};
   const fresh = [], changed = [], removed = Object.keys(rows).filter(k => !items.has(k));
@@ -526,10 +534,11 @@ const SECTION_LABELS = {
   "organ-content:rhythms": "Rhythms", "organ-content:stages": "Sleep stages", "organ-content:strokes": "Strokes",
   "organ-content:dx": "Diagnosis", "organ-content:hp": "H. pylori", "organ-content:msgs": "Messages",
   "organ-content:nacOpts": "Paracetamol antidote", "organ-content:ab": "Acid–base", "organ-content:adh": "ADH",
-  "organ-content:cycle": "Cross-bridge cycle", "organ-content:fibres": "Fibre types", "organ-content:adapt": "Training table",
+  "organ-content:cycle": "Cross-bridge cycle", "note:brain": "Cognition", "note:larynx": "Voice", "organ-content:fibres": "Fibre types", "organ-content:adapt": "Training table",
 };
 const sectionOf = key => {
   const i = key.indexOf(":"), block = key.slice(0, i), first = key.slice(i + 1).split(".")[0];
+  if (block === "note") return `note:${first.split("/")[0]}`;
   if (/^(const|mod|fn)$/.test(block)) return "code";
   if (block.endsWith("-glossary")) return "glossary";
   if (block === "organ-meta" || block === "body-hours") return block;
@@ -575,7 +584,8 @@ function refsList(){
 const SECTION_ORDER = ["organ-meta", "code", "glossary"];   /* these go last, in this order; the rest keep first-seen order */
 function statusJs(){
   const pageName = {};
-  for (const { id, path, engine } of pageFiles()){
+  for (const { id, path, engine, notes } of pageFiles()){
+    if (notes){ pageName[id] = "Hands-on experiments: Go deeper"; continue; }
     if (engine){ pageName[id] = "Shared organ engine"; continue; }
     if (id === "body"){ pageName[id] = "Body view (main page)"; continue; }
     const m = readFileSync(path, "utf8").match(/<script type="application\/json" id="organ-meta">([\s\S]*?)<\/script>/);

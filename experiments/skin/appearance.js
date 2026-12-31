@@ -186,11 +186,11 @@ function turn(x,y){view(cam.yaw+x,cam.pitch+y)}
 function update(){
 $("#uv").setAttribute("aria-pressed",uv);
 $("#age").setAttribute("aria-pressed",!uv);
-$("#question").textContent=uv?"Compare two patches at the same age. What changes beneath the deeper creases?":"Compare two patches with little sun exposure. Look at the thickness of the dermis.";
+$("#question").textContent=uv?"Compare two patches at the same age. What changes beneath the deeper creases?":"Compare two patches with little sun exposure. Look at the thickness of the dermis, the layer that holds the collagen.";
 $("#leftTitle").textContent=uv?"Less lifetime UV":"Younger adult";
 $("#rightTitle").textContent=uv?"More lifetime UV":"Older adult";
-$("#leftText").textContent=uv?"Ageing alone can reduce collagen. The red bundles here are still relatively continuous.":"The thicker dermis contains a denser network of collagen bundles.";
-$("#rightText").textContent=uv?"The red bundles are fragmented. Tangles of abnormal elastic material in the upper dermis illustrate solar elastosis.":"The dermis is thinner and contains less collagen. Fine folds can appear even with little sun exposure.";
+$("#leftText").textContent=uv?"Ageing alone can reduce collagen, the fibres that make skin strong. The red bundles here are still mostly whole.":"The thicker dermis contains a denser network of collagen bundles.";
+$("#rightText").textContent=uv?"The red bundles are broken up. Tangles of abnormal elastic material have built up near the top of the dermis. This is called solar elastosis.":"The dermis is thinner and contains less collagen. Fine folds can appear even with little sun exposure.";
 $("#degrees").textContent=light.value+"°";
 $("#explain").textContent=["Dry skin has more pronounced fine texture here. ","Try changing surface hydration while watching the fibres. ","The surface looks smoother, but the underlying collagen has stayed the same. "][+hydration.value]+
 (+light.value<45?"Low light from the side makes small ridges easier to see.":"Light from above softens the contrast between slopes. Try moving the light lower.");

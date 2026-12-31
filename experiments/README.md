@@ -15,15 +15,15 @@ Readers see these as **Hands-on**. The skin and cognition experiments, opened fr
 - `host.js` and `host.css` are written by hand: the bar with the menu and Close, the headings in the style of the site, and the messages between an experiment and its page. A link to a section of the page behind closes the frame and goes there. Links to other pages of the site leave the frame, and other websites open in a new tab.
 - The pages open them with `EXPERIMENTS JS`, the same code in all three. Change it in all three.
 
-[FACTS.md](FACTS.md) lists the sources behind what the experiments say, and which statements still rest on memory.
+[FACTS.md](FACTS.md) lists the sources behind what the experiments say, and which statements still rest on memory. The Go deeper notes are in the site's fact-check ledger instead (page `experiments`).
 
 `node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour is checked on the source: `node tests/experiments-src-check.mjs` (`skin`, `brain` or `larynx`, with `--timing` for the frame times).
 
-The experiments have one reading level.
+The experiments have one text for every reader, in plain words. Each experiment also has a closed **Go deeper** note for the mechanism, the model's equation, the evidence and the limits. The page passes the reading level along, and `host.js` opens the note (`<details class="deeper">`) by itself at College and PhD / MD. A skin note and the note of the voice simulator are in their page, and those of Voice studio in `src/larynx/studio.js`. The cognition notes are in `src/brain/deeper.js`, which `cognition.js` loads when a reader first opens one, so that the shared page stays within its size. Put terms and numbers in the note, and keep them out of the text above it.
 
 ## Changing an experiment
 
-1. Change `src/`. Check any new factual statement (`FACTUAL_CHECK.md`) and add it to [FACTS.md](FACTS.md).
+1. Change `src/`. Check any new factual statement (`FACTUAL_CHECK.md`) and add it to [FACTS.md](FACTS.md). After changing a Go deeper note, run `node fact-check/scan.mjs --update` and check its row again.
 2. Run `node tests/experiments-src-check.mjs`, then `node tools/build-experiments.mjs`, and look at the diff.
 3. Run `node tests/experiments-check.mjs`, then `node tests/run-all.mjs`. A new skin experiment needs a line in the script's menu and a new count in that check.
 

@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, on 2026-12-30 those in the voice experiments, and on 2026-12-31 the Go deeper notes of the skin and cognition experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, on 2026-12-30 those in the voice experiments, and on 2026-12-31 the Go deeper notes of all experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 
@@ -278,10 +278,22 @@ Read on 2026-12-31 in Europe PMC, as abstracts unless marked. The equation of th
 | Slow oscillations, spindles and ripples | [Staresina 2015](https://doi.org/10.1038/nn.4119) | spindles were found to in turn cluster ripples in their troughs |
 | Brain flow rises to about 60% of maximal oxygen uptake | [Ogoh 2009](https://doi.org/10.1152/japplphysiol.00573.2009) | up to approximately 60% of maximal oxygen uptake |
 | Brain glucose use at 15.7 mmol/L | [Hasselbalch 2001](https://doi.org/10.1210/jcem.86.5.7490) | global CMR(glc) remained constant |
+| The Bernoulli effect plays a minor role | [Zhang 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/), full text | the Bernoulli effect, which has been shown to play a minor role in phonation |
+| The string leaves out stiffness | same article | completely neglects the contribution of vocal fold stiffness in F0 control |
+| More energy in opening than in closing | same article | the intraglottal pressure needs to be higher in the opening phase than in the closing phase |
+| Up to 20 Hz per kPa | same article | increasing subglottal pressure alone can increase the F0 by as large as 20 Hz/kPa |
+| Weak or breathy without full closure | same article | often leads to voice production of a weak and/or breathy quality |
+| A lower threshold pressure with the folds closer | [Titze 1988](https://doi.org/10.1121/1.395910) | by bringing the vocal folds closer together |
+| The vocal tract acts back on the folds | [Titze 2008](https://doi.org/10.1121/1.2832337) | can enhance the driving pressures of the vocal folds and the glottal flow |
+| YIN, a pitch estimator | [de Cheveigné 2002](https://doi.org/10.1121/1.1458024) | It is based on the well-known autocorrelation method with a number of modifications |
+| Singers match pitch better, others vary | [Estis 2011](https://doi.org/10.1016/j.jvoice.2009.10.010) | Individual performances for UT were highly variable |
+| Stress at the middle of a fold and at the base of a nodule | [Jiang 1998](https://doi.org/10.1177/000348949810700711) | high shearing stress occurred at the base of the modeled vocal fold mass |
+| Causes of a paralysed fold in 291 patients | [Chen 2007](https://doi.org/10.1159/000099226) | The causes were surgical in 40.2%, neoplastic in 29.9% |
+| Different tension in the two folds makes vibration irregular, a model | [Steinecke 1995](https://doi.org/10.1121/1.412061) | induces bifurcations to subharmonic regimes, toroidal oscillations, and chaos |
 
-Taken from the site's own pages, not looked up again: that alertness is lowest at around 4 to 6 in the morning, spindles of 11 to 16 Hz, flow that changes by about 3% for each mmHg of CO₂, GLUT1, and the ventral posterolateral nucleus for touch (brain page). The other numbers are calculated from the models: the share of UV let through, water lost, collagen index, possible sequences, discounting, the spread of 100 draws, and the glucose that reaches the brain.
+Taken from the site's own pages, not looked up again: that alertness is lowest at around 4 to 6 in the morning, spindles of 11 to 16 Hz, flow that changes by about 3% for each mmHg of CO₂, GLUT1, the ventral posterolateral nucleus for touch (brain page), and the course of the recurrent laryngeal nerves (throat page). Maranillo 2003 and Kendall 2009 are listed under Voice. The other numbers are calculated from the models: the share of UV let through, water lost, collagen index, possible sequences, discounting, the spread of 100 draws, the glucose that reaches the brain, and in the voice notes the flow, the semitones, the pressure at which the folds start and the effect of the cricothyroid.
 
-From memory: flow with the fourth power of the radius (Poiseuille), that language often favours one side, and that supply fails below a certain blood glucose.
+From memory: the formulas for a string and for a tube closed at one end, flow with the fourth power of the radius (Poiseuille), that language often favours one side, and that supply fails below a certain blood glucose.
 
 ## Not confirmed in a source
 

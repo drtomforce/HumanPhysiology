@@ -164,7 +164,7 @@
 <label class="parameter"><output for="p6"></output>Lateral cricoarytenoid<input type="range" id="p6" min="0" max="100" step="1" data-unit="%" aria-label="Lateral cricoarytenoid"></label>
 <label class="parameter"><output for="p7"></output>Posterior cricoarytenoid<input type="range" id="p7" min="0" max="100" step="1" data-unit="%" aria-label="Posterior cricoarytenoid"></label>
 <label class="parameter"><output for="p8"></output>Interarytenoid<input type="range" id="p8" min="0" max="100" step="1" data-unit="%" aria-label="Interarytenoid"></label>
-<label class="parameter"><output for="p9"></output>Vocalis<input type="range" id="p9" min="0" max="100" step="1" data-unit="%" aria-label="Vocalis"></label></div><p class="note">Activation is bilateral. Select Muscles or Nerves in the viewer to inspect attachments and motor supply.</p></div>
+<label class="parameter"><output for="p9"></output>Vocalis<input type="range" id="p9" min="0" max="100" step="1" data-unit="%" aria-label="Vocalis"></label></div><p class="note">Each slider works on both sides. Choose Muscles or Nerves in the viewer to see where the muscles attach and which nerves drive them.</p></div>
 <div class="pane" hidden><div id="tissue"><strong>Right fold</strong><strong>Left fold</strong>
 <label class="parameter"><output for="p10"></output>Mass<input type="range" id="p10" min="60" max="200" step="1" data-unit="%" aria-label="Right Mass"></label>
 <label class="parameter"><output for="p11"></output>Mass<input type="range" id="p11" min="60" max="200" step="1" data-unit="%" aria-label="Left Mass"></label>
@@ -175,7 +175,7 @@
 <label class="parameter"><output for="p16"></output>Hydration<input type="range" id="p16" min="0" max="100" step="1" data-unit="%" aria-label="Right Hydration"></label>
 <label class="parameter"><output for="p17"></output>Hydration<input type="range" id="p17" min="0" max="100" step="1" data-unit="%" aria-label="Left Hydration"></label>
 <label class="parameter"><output for="p23"></output>Midfold stiffness<input type="range" id="p23" min="100" max="300" step="1" data-unit="%" aria-label="Right Midfold stiffness"></label>
-<label class="parameter"><output for="p24"></output>Midfold stiffness<input type="range" id="p24" min="100" max="300" step="1" data-unit="%" aria-label="Left Midfold stiffness"></label></div><p class="note">Mass, stiffness and viscosity are relative to the reference fold. Hydration adjusts damping. Midfold stiffness acts locally around the midpoint.</p></div>
+<label class="parameter"><output for="p24"></output>Midfold stiffness<input type="range" id="p24" min="100" max="300" step="1" data-unit="%" aria-label="Left Midfold stiffness"></label></div><p class="note">100% is the usual fold. More viscosity or less hydration slows the movement down. Midfold stiffness acts only near the middle.</p></div>
 <div class="pane" hidden><canvas id="mouth" width="580" height="264" role="img" aria-label="Schematic tongue, soft palate and jaw position"></canvas><div id="tract">
 <label class="parameter"><output for="p18"></output>Tongue fronting<input type="range" id="p18" min="-20" max="20" step="1" data-unit="%" aria-label="Tongue fronting"></label>
 <label class="parameter"><output for="p19"></output>Jaw opening<input type="range" id="p19" min="-20" max="20" step="1" data-unit="%" aria-label="Jaw opening"></label>
@@ -222,6 +222,13 @@
 <label id="window" hidden>Inspect at <input type="range" min="0.1" max="1.9" step=".01" value="1" id="at"><output for="at"></output></label>
 <p id="klabel" hidden></p><canvas id="graph" role="img" aria-label="Simulated signal"></canvas>
 </section>
+<details class="deeper"><summary>Go deeper</summary>
+<p>The folds keep moving only if the air gives them more energy while they open than it takes back while they close. This works because the lower edge leads the upper one. The gap therefore has a different shape on the way out and on the way in, and so has the pressure inside it. The Bernoulli effect, which many books give as the reason, plays a minor role (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang 2016</a>).</p>
+<p>Vibration needs a minimum pressure, and it is lower when the folds are closer together (<a href="https://doi.org/10.1121/1.395910">Titze 1988</a>). You can try this in Full lab with the modal voice. At 95% adduction, with the folds pressed together, the model already vibrates at 1 cmH₂O. At 60% it needs about 5.</p>
+<p>Pitch is often compared with a string, F = √(σ/ρ) / 2L, where L is the length, σ the tension per area and ρ the density. Stretching makes L longer, which alone would lower the pitch, but σ rises more. The comparison leaves out the stiffness of the folds and their contact (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang 2016</a>). In this model, 10 points more cricothyroid raises the pitch by about 6%.</p>
+<p>The vowel comes from the tube above. A plain tube, closed at the folds and open at the lips, resonates at c/4L, 3c/4L and 5c/4L. With L = 17.5 cm and sound at c = 350 m/s, that is 500, 1500 and 2500 Hz. The tongue and jaw shift these. Here the tube does not act back on the folds. In a real voice it can (<a href="https://doi.org/10.1121/1.2832337">Titze 2008</a>).</p>
+<p>Each fold is three masses joined by springs. The settings are illustrative and were not fitted to a person.</p>
+</details>
 </main>
 <footer class="wrap row"><span>Educational simulation · Not validated for clinical use</span><a href="../../../organs/throat.html#voice">Voice on the throat page →</a></footer>
 <dialog><button data-icon="close" aria-label="Close guide"></button>

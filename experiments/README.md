@@ -19,7 +19,7 @@ Readers see these as **Hands-on**. The skin and cognition experiments, opened fr
 
 `node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour is checked on the source: `node tests/experiments-src-check.mjs` (`skin`, `brain` or `larynx`, with `--timing` for the frame times).
 
-The experiments have one text for every reader, in plain words. Each skin and cognition experiment also has a closed **Go deeper** note for the mechanism, the model's equation, the evidence and the limits. The voice experiments have none yet. The page passes the reading level along, and `host.js` opens the note (`<details class="deeper">`) by itself at College and PhD / MD. A skin note is in its page. The cognition notes are in `src/brain/deeper.js`, which `cognition.js` loads when a reader first opens one, so that the shared page stays within its size. Put terms and numbers in the note, and keep them out of the text above it.
+The experiments have one text for every reader, in plain words. Each experiment also has a closed **Go deeper** note for the mechanism, the model's equation, the evidence and the limits. The page passes the reading level along, and `host.js` opens the note (`<details class="deeper">`) by itself at College and PhD / MD. A skin note and the note of the voice simulator are in their page, and those of Voice studio in `src/larynx/studio.js`. The cognition notes are in `src/brain/deeper.js`, which `cognition.js` loads when a reader first opens one, so that the shared page stays within its size. Put terms and numbers in the note, and keep them out of the text above it.
 
 ## Changing an experiment
 

@@ -112,18 +112,18 @@ async function organ(id, o, phone){
     }
   }
   /* Go deeper: closed for a reader at High school, open at College, also after Reset, and it stays the way the reader leaves it */
-  if (!phone && id !== "throat"){
+  if (!phone){
     for (const level of ["hs", "college"]){
       await pg.evaluate(l => OrganPage.set({ level: l }), level); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
       const wrong = [], notes = new Set();   /* every experiment has a note of its own, and an open one fits */
       for (const x of ids){
-        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`));
+        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`)); if (id === "throat") await until(() => inside()?.url().includes(x === "voice" ? "/voice.html" : `/studio.html#${x}`));
         const f = inside(); await f.waitForLoadState("load"); const good = await soon(f, ([x, open]) => { const d = document.querySelectorAll(".deeper"); return document.querySelector("#experimentMenu").value === x && d.length === 1 && d[0].open === open && (!open || d[0].textContent.length > 300 && d[0].querySelector("a[href^=http]") && !/undefined|null/.test(d[0].textContent) && document.documentElement.scrollWidth <= innerWidth); }, [x, level === "college"]);
         if (!good) wrong.push(x); notes.add(await f.locator(".deeper").textContent());
       }
       ok(!wrong.length && (level === "hs" || notes.size === o.count), `${tag}: Go deeper is ${level === "hs" ? "closed" : "open, with its own note,"} in every experiment at ${level} ${wrong.join(", ")}`);
-      for (const [x, reset] of id === "skin" ? [["ingredients", "#inReset"], ["face", "#faceReset"]] : [["fatigue", "#reset"]]){
-        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`));
+      for (const [x, reset] of id === "skin" ? [["ingredients", "#inReset"], ["face", "#faceReset"]] : [[id === "brain" ? "fatigue" : "voice", "#reset"]]){
+        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`)); if (id === "throat") await until(() => inside()?.url().includes(x === "voice" ? "/voice.html" : `/studio.html#${x}`));
         const f = inside(); await f.waitForLoadState("load"); await f.waitForSelector(".deeper", { state: "attached" }); const want = level === "college", is = v => soon(f, v => [...document.querySelectorAll(".deeper")].every(d => d.open === v && (!v || d.textContent.length > 200)), v);
         await f.waitForTimeout(100); const first = await is(want); await f.click(reset); await f.waitForTimeout(100); const again = await is(want);
         await f.click(".deeper summary"); await f.waitForTimeout(100); await f.click(reset); await f.waitForTimeout(100); const kept = await is(!want);

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An ageing red cell · HumanPhysiology</title>
+<link rel="stylesheet" href="../engine/style.css"><link rel="stylesheet" href="../engine/ride.css"><link rel="stylesheet" href="../engine/ride-full.css">
+<nav><a href="../../../organs/spleen.html">HumanPhysiology</a></nav>
+<h1>An ageing red cell</h1>
+<p>Compare two red cells at the same slit. After the macrophage breaks one down, choose iron or bilirubin. Dotted lines skip intervening vessels. Cell sizes and travel times are illustrative.</p>
+<style>
+#paths{position:absolute;left:10px;bottom:calc(var(--foot) + 10px);display:flex;gap:6px}
+#paths button{border:1px solid #ffdc92;background:#29162aee;color:#fff4da;min-height:44px;padding:0 14px;font:600 14px system-ui;border-radius:22px;cursor:pointer}
+#paths [aria-pressed=true]{color:#33152d;background:#ffdc92}
+#paths[hidden],[data-sheet=open] #paths,[data-view=outside] #paths{display:none}
+</style>
+<main><section id="ride" aria-label="An ageing red cell"></section></main>
+<canvas id="inside" data-export-name="An ageing red cell" height="560" tabindex="0" role="img" aria-label="Red cells in the spleen, then the two products of haem breakdown."></canvas>
+<canvas id="outside" data-export-name="An ageing red cell, from outside" height="560" tabindex="0" role="img" aria-label="Heart, spleen, marrow and liver."></canvas>
+<script src="../engine/ride-host.js"></script>
+<script src="../engine/r3d.js"></script>
+<script src="../engine/base.js"></script>
+<script src="../engine/ride.js"></script>
+<script src="../engine/ride-controls.js"></script>
+<script src="../engine/ride-full.js"></script>
+<script src="../engine/build.js"></script>
+<script src="../engine/stage.js"></script>
+<script src="../engine/still-model.js"></script>
+<script src="../engine/cells.js"></script>
+<script src="../engine/molecules.js"></script>
+<script src="../engine/scenes.js"></script>
+<script src="recording.js"></script>
+<script src="texts.js"></script>
+<script src="rooms.js"></script>
+<script src="stage.js"></script>
+</html>

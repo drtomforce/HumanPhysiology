@@ -79,6 +79,22 @@ Illustrative:
 - The lower sphincter and the pylorus are drawn as rings of six cushions. The bowel is shown wider and emptier than it is, so that there is something to see, and the hairpins of the jejunum are rounded.
 - Starch, sugars, crumbs, bile and juice are drawn far too large and far too few. Their colours are only for telling them apart. The cell is far thinner than in life, and the shapes of the transporters and of the enzyme are only suggested. Two sodium ions enter with each glucose.
 
+## War of the microbiome, in `gut/` (in development)
+
+`microbiome.html` is one scene so far, the way into the crowd (stop 3 of `lab/microbiome-ride-script.md`): through the ileocaecal valve, along the caecum, then among the bacteria. `#antibiotics` shows the same way after a course of antibiotics. The page builds one gut at a time, so changing between them loads it again.
+
+- `microbes.js` holds the community of `organs/gut.html`, copied unchanged between two marks. The groups, their shares and the number of species come from it.
+- `colon.js` is the end of the ileum, the valve and the caecum (1 is about 9 cm).
+- `crowd.js` is the crowd (1 is about 4 µm): 1,750 bacteria in a box that moves on with the eye. One that leaves on one side comes in on the other, hidden in the haze. Beyond 1.7 they are painted together, by colour and depth. Nearer ones are drawn one by one, in order with the traveller. No list or bacterium is made anew for a picture, only the colours of the haze.
+- `microbiome.js` joins the two scenes, with the card and the gauge.
+
+Illustrative:
+
+- The healthy crowd is about as dense as stool, 10¹¹ bacteria per gram (Sender et al. 2016). The caecum itself holds fewer. Room is left along the way, so that the traveller can be seen.
+- After antibiotics one in eight is left, chosen for the picture. In patients with the infection the main groups were 100 to 1,000 times fewer than in healthy people (Louie et al. 2012), which would leave nothing to see. The shares of the groups are the page's.
+- Sizes and shapes of the bacteria, the specks of food and the light are drawn to be told apart. The sizes are not checked against a source.
+- The time since the swallow, and the shape of the pouches and folds.
+
 ## The kidney's rides, in `kidneys/`
 
 `water.html` follows a water molecule out in the urine, an hour after a litre of water. `water-little.html` is its twin after 12 hours without any, where the molecule goes back into the blood from the collecting duct. A row of two links changes between them. The kidney page opens both from its nephron figure.

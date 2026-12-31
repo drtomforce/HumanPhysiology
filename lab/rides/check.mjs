@@ -70,6 +70,10 @@ const RIDES = [
     stops: [["blood"],["beta1"],["camp"],["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
+  /* one scene of a ride in development, in a healthy gut and after antibiotics. Its new words are those of its script */
+  ...["microbiome", "microbiome-antibiotics"].map((name, i) => ({ name, folder: "gut", file: "microbiome.html", hash: ["#healthy", "#antibiotics"][i], texts: "microbiome-texts.js", script: "lab/microbiome-ride-script.md", doors: 2,
+    scripts: ["shape.js", "../engine/molecules.js", "../engine/scenes.js", "microbes.js", "colon.js", "crowd.js", "microbiome.js", "microbiome-page.js"],
+    stops: ["icv", "caecum", ["crowd", "thinned"][i]].map(id => [id]) })),
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
     stops: [["swallow"],["les"],["fundus"],["stomachCarb"],["antrum"],["pylorus"],["duodenumCarb"],["ampulla"],["jejunum"],["villus"],["brushBorder"],["sglt1"],["glut2"],["villusCap"]] },
   ...["water", "water-little"].map(name => ({ name, folder: "kidneys", file: name + ".html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "water.js", "water-page.js"], doors: 2,
@@ -79,7 +83,7 @@ const RIDES = [
 ];
 
 async function checkRide(browser, base, dir, timed, spec) {
-  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js");
+  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js") + (spec.script ? (await site(spec.script)).replaceAll("*", "") : "");
   const sources = spec.name === "insulin" ? live + await site("organs/pancreas.html") + await site("organs/liver.html") + await site("organs/muscles.html") : live;
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
@@ -94,6 +98,8 @@ async function checkRide(browser, base, dir, timed, spec) {
     assert((live + await site("organs/liver.html")).includes(JSON.parse(string)), "Missing amino acid excerpt: " + string);
   } else if (spec.name.startsWith("sodium") || spec.name.startsWith("glucose")) {
     assert(live.includes(JSON.parse(string)), "Missing kidney excerpt: " + string);
+  } else if (spec.script) {
+    assert(live.includes(JSON.parse(string)), "Neither on the live page nor in the script: " + string);
   } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
@@ -103,7 +109,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
     page.on("pageerror", e => errors.push(e.stack)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-    await page.goto(`${base}/${spec.folder}/${spec.file}${query}`); return page;
+    await page.goto(`${base}/${spec.folder}/${spec.file}${query}${spec.hash || ""}`); return page;
   };
   const page = await open({ viewport: { width: 1000, height: 1200 } });
 
@@ -241,6 +247,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
+  if (spec.name.startsWith("microbiome")) await checkCrowd(page, spec.hash === "#antibiotics");
   if (spec.name === "adrenaline") {
     const verify = async (p, rest) => {
       const facts=await p.evaluate(()=>{
@@ -436,7 +443,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   assert.deepEqual(quiet, { places: count, all: true, playing: false, fits: true });
   // the ECG lies over the foot of the picture, just above the sheet, see-through, and a finger still reaches the ride
   if (/^current/.test(spec.name)) assert.deepEqual(await phone.evaluate(() => { ride.draw(); const g = document.querySelector(".ride-ecg"), e = g.getBoundingClientRect(), s = document.querySelector(".ride-sheet").getBoundingClientRect(); return [Math.abs(e.bottom - s.top) < 1, g.getContext("2d").getImageData(g.width - 5, 5, 1, 1).data[3] < 60, document.elementFromPoint(e.x + 60, e.y + 40).id]; }), [true, true, "inside"]);
-  await phone.locator(".ride-line input").focus(); await phone.evaluate(() => ride.go(2)); await phone.keyboard.press("ArrowRight"); assert.equal(await phone.evaluate(() => ride.stop), 3);
+  await phone.locator(".ride-line input").focus(); const late = Math.min(2, count - 2); await phone.evaluate(i => ride.go(i), late); await phone.keyboard.press("ArrowRight"); assert.equal(await phone.evaluate(() => ride.stop), late + 1);
   const fading = await phone.evaluate(() => { ride.go(4); return +getComputedStyle(document.querySelector(".ride-fade")).opacity; }); assert(fading > .5, "No fade");
   await phone.waitForTimeout(800); await phone.screenshot({ path: join(dir, spec.name + "-phone-dark.png"), fullPage: true });
   await phone.close();
@@ -566,6 +573,14 @@ async function checkCurrent(page, block) {
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
 // The bite: its valves, squeeze, emptying and bile are the gut page's own model's, and its times the body page's bite journey's.
+/* The community is the gut page's own, and the crowd is thick or thin. */
+async function checkCrowd(page, thin) {
+  const live = await site("organs/gut.html"), text = await read("gut/microbes.js"), copy = text.slice(text.indexOf("/* copy */") + 11, text.indexOf("\n/* end of copy */"));
+  assert(copy.length > 1000 && live.includes(copy.slice(copy.indexOf("function microbes"))) && live.includes(copy.slice(0, copy.indexOf("function microbes"))), "microbes.js is not the live page's");
+  const s = await page.evaluate(() => { ride.to(trip.stops[2].still); ride.draw(); return { rich: trip.now.rich, count: trip.crowd.count, near: trip.crowd.near, gauge: document.querySelector(".ride-gauge b").textContent, back: trip.stops.map(s => trip.caecum.open(s.t)) }; });
+  assert.equal(s.rich, thin ? 105 : 190); assert.equal(s.gauge, "about " + s.rich); assert(thin ? s.count < 300 && s.near < 25 : /* near counts the specks of food too */ s.count > 1500 && s.near > 30, JSON.stringify(s)); assert(s.back[0] < .05, "The valve is shut at first");
+}
+
 async function checkStarch(page) {
   const legs = (await site("index.html")).match(/id: "carb"[\s\S]*?legs: \[([\s\S]*?)\n  \] \}/)[1], leg = id => +legs.match(new RegExp(`stop: "${id}"[^}]*? t: ([\\d.]+)`))[1], start = { stomach: leg("swallow") }; start.duodenum = start.stomach + leg("stomachCarb"); start.small = start.duodenum + leg("duodenumCarb"); start.cell = start.small + leg("brushBorder");
   const s = await page.evaluate(() => {

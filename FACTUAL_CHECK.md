@@ -405,7 +405,7 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 |---|---|---|---|
 | 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,910 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-31 |
 | 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,469 verified, 505 failed, 685 partial | 2026-12-31 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,229 citations removed | 2026-12-31 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,232 citations removed | 2026-12-31 |
 
 ## First steps
 

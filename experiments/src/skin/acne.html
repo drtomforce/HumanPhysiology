@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pores, sebum and acne</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="hormones.html">Menopause</a><a href="pigment.html">Pigmentation ↗</a></header>
+<article id="acneLab">
+<h1>What blocks a pore?</h1>
+<div class="fig-tools" role="group" aria-label="Follicle examples">
+<button data-pore="clear">Clear follicle</button><button data-pore="closed">Whitehead</button><button data-pore="open">Blackhead</button><button data-pore="inflamed">Inflamed spot</button>
+</div>
+<main>
+<section>
+<h2>Inside one follicle</h2>
+<div class="fig-tools" role="group" aria-label="View of the follicle">
+<button data-pview="0">Front</button><button data-pview="-65">Left</button><button data-pview="65">Right</button><button data-pview="180">Back</button><button data-pview="above">Above</button><button data-pview="below">Below</button><button id="pSpin" aria-pressed="false">Spin</button>
+</div>
+<canvas id="pCut" height="390" tabindex="0" role="img" aria-label="Half section through a hair follicle with a sebaceous gland on the right" aria-describedby="pFlow" data-export-name="Hair follicle, 3D"></canvas>
+<small>Tap a part to name it. Tap the oil gland to squeeze it. Drag to turn: the tissue is clear from behind.</small>
+<div class="fig-tools" role="group" aria-label="Inspect a structure">
+<button data-pdetail="gland">Oil gland</button><button data-pdetail="hair">Hair</button><button data-pdetail="pore">Pore</button><button data-pdetail="plug">Plug</button>
+</div>
+<p id="pDetail" aria-live="polite"></p>
+</section>
+<section>
+<h2>At the surface</h2>
+<div class="pSurface">
+<svg id="pMirror" role="img" aria-labelledby="pMirrorName" viewBox="0 0 220 220">
+<title id="pMirrorName">Magnified pore</title>
+<defs>
+<clipPath id="pCircle"><circle cx="110" cy="110" r="108"/></clipPath>
+<radialGradient id="pBackground" cx=".28" cy=".2" r=".92"><stop stop-color="#f6c6a5"/><stop offset="1" stop-color="#c78061"/></radialGradient>
+<radialGradient id="pSwelling" cx=".38" cy=".32" r=".65"><stop id="pTop" stop-color="#ffe4c6"/><stop id="pMid" offset=".55" stop-color="#f5bf9c"/><stop id="pEdge" offset="1" stop-color="#aa604b" stop-opacity="0"/></radialGradient>
+<radialGradient id="pHalo"><stop stop-color="#b53838"/><stop offset="1" stop-color="#d34343" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#pCircle)">
+<circle cx="110" cy="110" r="109" fill="url(#pBackground)"/>
+<g id="pDots"></g>
+<circle id="pRed" cx="110" cy="110" r="92" fill="url(#pHalo)"/>
+<circle id="pBump" cx="110" cy="110" r="45" fill="url(#pSwelling)"/>
+<circle id="pCentre" cx="110" cy="110" r="8" fill="#723c29"/>
+<path id="pHair" d="M110 110Q105 84 81 53" fill="none" stroke="#573526" stroke-width="2.3" stroke-linecap="round"/>
+<ellipse id="pGlint" cx="97" cy="95" rx="8" ry="4" transform="rotate(-30 97 95)" fill="#fff4dd" opacity=".5"/>
+</g></svg>
+<div><h3 id="pTitle"></h3><p id="pText"></p></div>
+</div>
+<div class="pControls">
+<label for="pOil">Androgen stimulation of the oil gland</label>
+<output for="pOil" id="pAmount"></output>
+<input id="pOil" type="range" min="0" max="2" value="1" step="1">
+<div class="hTicks"><span>Lower</span><span>Typical</span><span>Higher</span></div>
+</div>
+<div class="fig-tools"><button id="pPlay">Pause</button><button id="pReset">Reset</button></div>
+<p id="pFlow" aria-live="polite"></p>
+<p><b>Try this.</b> Choose Clear follicle and move the slider to Higher. Keep it there and switch to Blackhead. Watch where the gold droplets stop.</p>
+</section>
+</main>
+<div class="careNotes">
+<div><h3>Why oil production changes</h3><p>Androgens stimulate sebaceous glands, particularly at puberty. Sebum helps keep skin and hair supple. The amount of oil alone cannot tell you whether a follicle will become blocked.</p></div>
+<div><h3>How inflammation fits in</h3><p>Sebum, cell shedding, immune responses and bacteria interact. <i>Cutibacterium acnes</i> can break down fats in sebum into fatty acids that irritate the follicle. The four examples show different appearances, with no fixed sequence.</p></div>
+</div>
+<details><summary>Sources and model limits</summary>
+<p>See <a href="../../../organs/skin.html#anatomy">skin anatomy</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/21880356/">Williams and colleagues, Acne vulgaris (2012)</a> and <a href="https://dermnetnz.org/topics/comedonal-acne">DermNet on comedones</a>.</p>
+<p>One half of the tissue is removed to show the duct. The central hair is simplified and only shown emerging in the clear example. Colours, spacing, oil speed and swelling are illustrative. The slider represents a relative stimulus, not a blood test. The model cannot diagnose a lesion or predict treatment response.</p>
+</details>
+</article>
+<script src="../shared/r3d.js"></script><script src="look.js"></script><script src="touch.js"></script><script src="acne.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["A blackhead is dirt stuck in a pore.",false,"The plug is oil and shed cells. Its top is open to the air, which darkens it.",
+ ()=>{skinShow('[data-pore=open]');skinShow('[data-pdetail=plug]')}],
+
+["A whitehead is a blocked pore too.",true,"The plug is much the same. Skin covers the opening, so the top stays pale.",
+ ()=>{skinShow('[data-pore=closed]');skinShow('[data-pdetail=plug]')}],
+
+["Hormones can make skin oilier.",true,"Androgens stimulate the oil glands, above all in puberty. Follow the gold droplets up the clear pore.",
+ ()=>{skinShow('[data-pore=clear]');skinShow('#pOil',2);skinShow('[data-pdetail=gland]')}],
+["Which part makes the oil?","[data-pdetail=gland]","The gold lobules fill with oil and empty it through a short duct into the hair follicle."]
+]);</script></html>

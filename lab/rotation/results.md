@@ -1,3 +1,39 @@
+# Rotation trial, fifth pass
+
+The baseline is lab build `aebaf35`. Both versions use organ source `110398c`. Tests ran in Chromium 156 on one cloud machine. The final change applies to moving eyes and sarcomeres on screens up to 700 CSS pixels wide. Both figures keep the previous desktop geometry and the original stationary and export views.
+
+## Matched mobile turns at 4× slowdown
+
+The [paired test](paired.mjs) alternated the order of the builds at 390 × 900. Each 40° turn forces one redraw per degree after warm-up with simulation time held constant. The four samples are means in milliseconds per redraw. They exclude gesture handling and deferred browser paint.
+
+| Figure | Build | Moving faces | Mean ms | Four turns |
+|---|---|---:|---:|---|
+| Eye | Previous | 1596 | 18.93 | 24.62, 17.11, 23.37, 10.60 |
+| Eye | Current | 1090 | 13.74 | 19.76, 10.86, 11.89, 12.45 |
+| Sarcomere | Previous | 2406 | 25.73 | 30.89, 23.27, 25.98, 22.79 |
+| Sarcomere | Current | 1873 | 22.42 | 24.88, 21.96, 17.92, 24.91 |
+
+## Automatic Spin and simulated drag
+
+Spin samples at 1280 × 900 include rate-limited ticks. The drag test at 390 × 900 measures 30 pointer moves over the same 78.3° arc. The [timing log](timings.tsv) gives redraw counts, angles and 95th percentiles. The table compares `pass4-repeat` and `pass5`. A separate baseline repeat at 4× ranged from 7.23 ms for eye Spin to 22.67 ms for sarcomere drag. Desktop results vary with load.
+
+| Figure | Test | Previous | Trial | Previous 4× | Trial 4× |
+|---|---|---:|---:|---:|---:|
+| Eye | Spin | 2.67 | 2.59 | 13.28 | 13.92 |
+| Eye | Drag | 2.52 | 1.78 | 15.66 | 9.81 |
+| Sarcomere | Spin | 1.63 | 2.77 | 14.04 | 26.49 |
+| Sarcomere | Drag | 3.74 | 3.54 | 19.97 | 15.90 |
+
+At 4× both mean drag times fell. Only the eye met 12 ms for drag. Neither model met 12 ms in the separate matched turns. Both desktop Spin samples were slower than the previous build, particularly the sarcomere. These runs do not establish a desktop improvement.
+
+## Verification and tradeoffs
+
+The moving sarcomere uses fewer intermediate rings along straight filaments and fewer faces on pumps, channels and the reticulum. Moving edges appear more angular. Each narrow-screen model now keeps a second mesh after the first turn. This increases memory use and adds work to the first turn, which the warmed timings exclude.
+
+An earlier prototype applied the additional sarcomere simplification to desktop and changed label lookup across the renderer. At 4× its desktop sarcomere Spin averaged 16.11 and 20.91 ms, above both baseline samples. The final build drops those changes. The prototype rows are retained in the timing log.
+
+All 36 fixed views matched the live source across desktop and simulated mobile, covering the eye, visual pathway, whole muscle and sarcomere. With simulation time frozen, the tests checked eye part names, mesh counts per sarcomere part, and myosin head identities and tip positions through turns, selection, rebuilding and export. The compact eye uses the existing mobile zonule count. All nine quick checks passed on the checkout and staged site. Both pages passed the Simple and Full view checks at 390 and 1240 px. The muscle figure suite passed in light and dark modes. The lab checker has no registered model. Physical phone validation remains open.
+
 # Rotation trial, fourth pass
 
 The trial uses the same organ pages as `4334f4c`, from `110398c`. Both versions ran in Chromium 156 on one cloud machine. These samples cover the eye and sarcomere. The other 12 figures still need a full retest.

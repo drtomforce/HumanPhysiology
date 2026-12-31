@@ -5,7 +5,8 @@ import {join} from "node:path";
 import {createRequire} from "node:module";
 import assert from "node:assert/strict";
 const {chromium}=createRequire(import.meta.url)("playwright");
-const sites=process.argv.slice(2);
+const mobile=process.argv.includes("--mobile");
+const sites=process.argv.slice(2).filter(arg=>arg!=="--mobile");
 assert.equal(sites.length,2,"Pass two staged site directories, previous then current");
 const browser=await chromium.launch();
 async function prepare(site,name,id){
@@ -13,7 +14,7 @@ async function prepare(site,name,id){
   const anchor="  modelLabels(model,Object.fromEntries";
   assert.equal(source.split(anchor).length,2,"Review the figure hook in "+name);
   const html=source.replace(anchor,"  node.testView={cam,model,draw,setSpin};\n"+anchor);
-  const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"reduce"});
+  const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
   await page.route("**/*",route=>route.request().url().endsWith(name+".html")
     ? route.fulfill({contentType:"text/html",body:html}) : route.abort());
   await page.addInitScript(()=>{

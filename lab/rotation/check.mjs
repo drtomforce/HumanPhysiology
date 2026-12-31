@@ -85,12 +85,21 @@ try{
             if((id==="eye3d" || id==="sarcomere3d") && "detail" in cam){
               const {model}=n.testView;
               const faces=model.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+              // Simulation time is frozen. Swapping geometry must preserve
+              // every structure and the position and identity of each head.
+              // The compact eye uses the existing mobile count of zonule
+              // strands. Check its part names and all sarcomere mesh counts.
+              const names=model.meshes.map(m=>m.part);
+              const parts=JSON.stringify((id==="eye3d"?[...new Set(names)]:names).sort());
+              const heads=JSON.stringify(model.bridges?.map(m=>[m.which,...m.tip]));
               if(state==="home"){
                 n.fullFaces=faces;
-                n.headCount=model.bridges?.length;
+                n.parts=parts;
+                n.heads=heads;
               }
-              if(model.bridges?.length!==n.headCount) throw Error(id+" changed head count");
-              if(state==="turn" && !matchMedia("(max-width:700px)").matches){
+              if(parts!==n.parts) throw Error(id+" changed structures in "+state);
+              if(heads!==n.heads) throw Error(id+" changed myosin heads in "+state);
+              if(state==="turn"){
                 if(faces>=n.fullFaces) throw Error(id+" did not simplify");
               }else if(faces!==n.fullFaces) throw Error(id+" unexpected geometry in "+state);
             }

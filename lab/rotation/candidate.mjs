@@ -69,10 +69,11 @@ export function candidate(name,html){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
-  const low=matchMedia("(max-width:700px)").matches;`,`function turningModel(create){
+  const low=matchMedia("(max-width:700px)").matches;`,`function turningModel(create,compactOnPhone=false){
   return node=>{
     const canvas=R3D.makeCanvas(node), full=create(node,canvas,false);
-    if(matchMedia("(max-width:700px)").matches) return full;
+    const narrow=matchMedia("(max-width:700px)").matches;
+    if(narrow && !compactOnPhone) return full;
     let active=full, small, stale=true, selected="";
     return {
       node,cam:full.cam,
@@ -85,7 +86,7 @@ export function candidate(name,html){
         if(cam.detail && !window.__exportDpr){
           if(!small) small=create(node,canvas,true);
           Object.assign(small.cam,cam);
-          small.cam.previewScale=cam.detail===2?.7:1;
+          small.cam.previewScale=cam.detail===2 && !narrow?.7:1;
           if(stale){small.rebuild(); small.focusPart(selected); stale=false}
           active=small;
         }else active=full;
@@ -112,10 +113,10 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     if(from<0 || at<0 || at-from>200) throw Error("Check "+factory);
     const anchor=html.slice(from,at)+"base=anatomyCanvas(node,cam,center)";
     edit(anchor,anchor.replace("(node){","(node,canvas,compact){").replace("cam,center)","cam,center,canvas,compact)"));
-    edit("model:"+factory+",","model:turningModel("+factory+"),");
+    edit("model:"+factory+",","model:turningModel("+factory+(name==="eyes"?",true":"")+"),");
   }
   if(name==="eyes"){
-    // The compact eye is built only for wide-screen turns.
+    // The moving eye has fewer segments even on small screens.
     edit("const {scene,ctx,low,tube,oval}=base, glass=",`const {scene,ctx,low,oval}=base;
   const tube=(part,points,r,color,per,rf)=>base.tube(part,points,r,color,
     compact && per>1 ? per-1 : per,rf,compact && r<=4 ? 4 : undefined);
@@ -169,12 +170,13 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     // A single simulation drives both geometries. Keep the scene's mesh
     // array identity because projection, labels and picking all share it.
     edit("const {model,meshes,low,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;",`const {model,meshes,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;
-  let low=stage.low, alternate;
+  let low=stage.low, turning=false, compact=false, alternate;
   function geometry(moving){
-    const small=stage.low || moving;
-    if(low===small) return;
+    if(turning===moving) return;
     const saved={list:meshes.slice(),heads,ropes,switches,triads,ions,pumps};
-    low=small;
+    turning=moving;
+    low=stage.low || moving;
+    compact=stage.low && moving;
     if(alternate){
       meshes.length=0;
       meshes.push(...alternate.list);
@@ -189,9 +191,19 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     for(let i=0;i<triads.length;i++) triads[i].col=saved.triads[i].col;
     shape();
   }`);
+    // Straight sections need fewer intermediate rings in the moving view.
+    // Keep every filament, binding site, pump, head and calcium marker.
+    edit("const n=low?5:6, ends=", "const n=compact?4:low?5:6, ends=");
+    edit('      lathe("myosin",ends.map', '      if(compact) ends.splice(3,2);\n      lathe("myosin",ends.map');
+    edit("rows=Array.from({length:low?3:4},(_,i)=>[lerp(HALF,HALF-LONG,i/(low?2:3))",
+         "rows=Array.from({length:compact?2:low?3:4},(_,i)=>[lerp(HALF,HALF-LONG,i/(compact?1:low?2:3))");
+    edit('pipe("tropomyosin",[0,1,2].map', 'pipe("tropomyosin",(compact?[0,2]:[0,1,2]).map');
+    edit("k=low?7:open?10:16;", "k=compact && open?6:low?7:open?10:16;");
+    edit("{near:open?9:20},4,5);", "{near:open?9:20},compact?3:4,compact?4:5);");
+    edit("{near:open?2:20},4,5));", "{near:open?2:20},compact?3:4,compact?4:5));");
     edit("if(!low) for(const m of heads)", "if(!stage.low) for(const m of heads)");
     edit("draw(){paint(dots)},state:()=>[half", "draw(){geometry(!!cam.detail && !window.__exportDpr);paint(dots)},state:()=>[half");
-    edit("const h=half;colours();build();half=h;", "const h=half;alternate=null;low=stage.low;colours();build();half=h;");
+    edit("const h=half;colours();build();half=h;", "const h=half;alternate=null;turning=compact=false;low=stage.low;colours();build();half=h;");
     // A changed camera forces modelLabels to lay out all names immediately
     // after paint. Only track the old anchors when that layout can be reused.
     edit("  function paint(dots){", "  let paintedYaw, paintedPitch;\n  function paint(dots){");

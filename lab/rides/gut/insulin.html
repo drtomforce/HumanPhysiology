@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-meal="mixed"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insulin after breakfast · HumanPhysiology</title>
+<link rel="stylesheet" href="../engine/style.css"><link rel="stylesheet" href="../engine/ride.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../engine/ride-full.css">
+<nav><a href="../../../organs/gut.html">The gut</a></nav>
+<h1>Insulin after breakfast</h1>
+<p>Follow turquoise insulin from a pancreatic islet to a muscle receptor. Which molecule enters the muscle? Switch between breakfast and fasting at any stop. The gold ring is glucose. Sizes, numbers and travel times are illustrative.</p>
+<nav class="ride-hearts" aria-label="Choose a state"><a href="#breakfast">After breakfast</a><a href="#fasting">Fasting</a></nav>
+<style>
+.ride-hearts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.ride-hearts a{padding:.32em .68em;border:1px solid var(--line-strong);font-size:.87rem;border-radius:20px;text-decoration:none;color:var(--ink)}
+.ride-hearts [aria-current]{background:var(--ink);color:var(--surface);text-shadow:none}
+#surface{position:absolute;left:12px;bottom:calc(var(--foot) + 56px);width:clamp(154px,18vw,220px);pointer-events:none;border-radius:12px}
+[data-shape=side] #surface{bottom:51px;width:144px}
+[data-sheet=open] #surface,#surface[hidden]{display:none}
+#compare{position:absolute;left:12px;bottom:calc(var(--foot) + 10px);padding:8px 13px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:24px;font-size:.86rem}
+[data-shape=side] #compare{bottom:8px}
+[data-sheet=open] #compare{display:none}
+</style>
+<main><section id="ride" aria-label="Insulin after breakfast"></section></main>
+<canvas id="inside" data-export-name="Insulin after breakfast" height="560" tabindex="0" role="img" aria-label="The view from inside the body, just behind the highlighted molecule. Drag or use the arrow keys to look around, Home to look ahead and Space to play or pause."></canvas>
+<canvas id="outside" data-export-name="Ride, from outside" height="560" tabindex="0" role="img" aria-label="The digestive tract from outside, with the highlighted molecule marked. Drag or use the arrow keys to turn it."></canvas>
+<script src="../engine/ride-host.js"></script>
+<script src="../engine/r3d.js"></script>
+<script src="../engine/base.js"></script>
+<script src="simulation.js"></script>
+<script src="shape.js"></script>
+<script src="recording.js"></script>
+<script src="../engine/ride.js"></script>
+<script src="../engine/ride-controls.js"></script>
+<script src="../engine/ride-full.js"></script>
+<script src="../engine/build.js"></script>
+<script src="rooms.js"></script>
+<script src="../engine/capillary.js"></script>
+<script src="../engine/cells.js"></script>
+<script src="../engine/molecules.js"></script>
+<script src="../engine/scenes.js"></script>
+
+
+<script src="insulin.js"></script>
+<script src="insulin-texts.js"></script>
+<script src="../engine/still-model.js"></script>
+<script src="model.js"></script>
+<script src="../engine/stage.js"></script>
+<script src="stage.js"></script>
+<script src="insulin-page.js"></script>
+</html>

@@ -1,0 +1,236 @@
+// Apply the lab changes in memory to a standalone organ page. Refuse stale anchors.
+export const pages=["throat","skin","muscles","pancreas","spleen","ears","eyes","gut"];
+
+export function candidate(name,html){
+  if(!pages.includes(name)) throw Error("Unknown page "+name);
+  function edit(anchor,replacement){
+    const at=html.indexOf(anchor);
+    if(at<0 || html.indexOf(anchor,at+1)>=0) throw Error(name+" needs review at "+anchor.slice(0,70));
+    html=html.slice(0,at)+replacement+html.slice(at+anchor.length);
+  }
+
+  if(name==="throat"){
+    // Cache coordinates independently of projected images. Keep full precision in the
+    // geometry key, since the renderer rounds a few pose values for its image cache.
+    edit('  let fixedKey="", slowKey="", seen="", settle=0, moving=false;',`  let fixedKey="", slowKey="", moving=false;
+  let shellKey="", tissueKey="", shellFaces=0;`);
+    edit('scale=window.__exportDpr?px:turning?min(px,low?.8:1):min(px,1.6);',
+         'scale=window.__exportDpr?px:turning?min(px,cam.detail===2?.38:.62):min(px,1.6);');
+    edit('  const low=matchMedia("(max-width:700px)").matches;\n  const {sin,cos,PI,exp', '  let low=matchMedia("(max-width:700px)").matches;\n  const normalLow=low;\n  const {sin,cos,PI,exp');
+    edit('  function grid(list,part,n,m,fn,wrap=false,o={}){',`  function grid(list,part,n,m,fn,wrap=false,o={}){
+    // Retain every anatomical row and an even number of columns for the cut.
+    if(moving && cam.detail===2 && n>=10) n=2*Math.round(n/3);`);
+    const start=html.indexOf('    const {w,h}=canvas, eye=');
+    const end=html.indexOf('    }else if(inside()) bring(held);',start);
+    if(start<0 || end<0) throw Error("Check larynx cache");
+    edit(html.slice(start,end),`    const {w,h}=canvas, eye=[cam.yaw,cam.pitch].join();
+    moving=!!cam.detail && !window.__exportDpr;
+    low=normalLow || moving;
+    const fresh=size(moving), look=[eye,W,H,view,selected,moving].join("|"), a=look+"|"+pose.fixedKey, b=a+"|"+pose.slowKey;
+    scene.begin(W,H,frame());
+    const changed=moving||fresh||a!==fixedKey;
+    if(changed){
+      const shape=view+"|"+pose.fixedKey+"|"+low+"|"+cam.detail;
+      if(shape!==shellKey){
+        faces=0; buildFixed(); shellFaces=faces; shellKey=shape; tissueKey="";
+      }
+      pixels.fill(0); depth.fill(-Infinity); ids.fill(0);
+      for(const m of low0) render(m);
+      // A turning view will not reuse the depth buffer at the next angle.
+      if(!moving) still=keep(still);
+      fixedKey=a; slowKey="";
+    }
+    if(moving || b!==slowKey){
+      if(!changed) bring(still);
+      const shape=moving ? pose.slowKey : [pose.left,pose.right,pose.length,pose.tension,pose.still,pose.shut,pose.apart,pose.sore].join("|");
+      if(shape!==tissueKey){
+        faces=shellFaces; buildSlow(); buildFolds(); tissueKey=shape;
+      }
+      for(const m of slow) if(!m.ghost) render(m);
+      if(!moving){
+        held=keep(held); slowKey=b;
+        const c=[]; for(const x of [-7.6,7.6]) for(const y of [-5.4,2.4]) for(const z of [-9,pose.length-7]) c.push(at(x,y,z));
+        const X=c.map(q=>q[0]*scale), Y=c.map(q=>q[1]*scale);
+        box=[max(0,floor(min(...X))-2),max(0,floor(min(...Y))-2),min(W,ceil(max(...X))+2),min(H,ceil(max(...Y))+2)];
+      }
+`);
+    edit('rebuild(){ fixedKey=""; }','rebuild(){ fixedKey=shellKey=""; }');
+    edit('        const U=r[A+4]',`        if(moving && !ghost && !lit){
+          pixels[k]=0xff000000|(min(255,r[A+2]*u+r[B+2]*v+r[D+2]*t)<<16)|(min(255,r[A+1]*u+r[B+1]*v+r[D+1]*t)<<8)|min(255,r[A]*u+r[B]*v+r[D]*t);
+          continue;
+        }
+        const U=r[A+4]`);
+  }
+
+  // Only spin and pointer motion use cheaper shading. Preserve the existing
+  // redraw limiter, keyboard views, paused canvases and high resolution export.
+  edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, draggingUntil=0, slow=false, fastFrames=0;
+  function draw(){
+    if(!depth) return;
+    cam.labels=!flat.classList.contains("hide-labels");
+    const now=performance.now(), turn=cam.yaw!==lastYaw || cam.pitch!==lastPitch;
+    const active=!window.__exportDpr && ((cam.spin && turn && !hovering && lastYaw!==undefined) || now<draggingUntil);
+    lastYaw=cam.yaw; lastPitch=cam.pitch;
+    const detail=active ? (slow?2:1) : 0;
+    if(cam.detail!==detail){
+      cam.detail=detail;
+      model.invalidateLabels();
+    }
+    model.draw();
+    if(active){
+      const cost=performance.now()-now;
+      if(cost>5){ slow=true; fastFrames=0; }
+      else if(cost>0.3 && cost<2.5 && ++fastFrames>=12){ slow=false; fastFrames=0; }
+      else if(cost>=2.5) fastFrames=0;
+    }
+  }`);
+  edit('    turn:rotate,',`    turn(dx,dy){
+      draggingUntil=performance.now()+150;
+      rotate(dx,dy);
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(()=>{
+        draggingUntil=0;
+        if(depth && cam.detail && !cam.spin && O.visible(node)) draw();
+      },160);
+    },`);
+  edit('  let depth=false, hovering=false;', '  let depth=false, hovering=false, settleTimer=0;');
+  edit('stale=true,turning=false;', 'stale=true;');
+  edit('    turning=turned;\n','');
+  edit('    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=turned && turning && ctx.globalAlpha===1;',
+       '    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=!!cam.detail && turned && ctx.globalAlpha===1;');
+  edit('      stale=direct;', '      stale=!!cam.detail;');
+  edit('ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col;',`ctx.closePath();
+        const color=cam.detail ? "rgb("+(it.pixel&255)+","+((it.pixel>>>8)&255)+","+((it.pixel>>>16)&255)+")" : it.col;
+        ctx.fillStyle=color; ctx.fill(); ctx.strokeStyle=color;`);
+  // Render opaque surfaces in painter order into one reusable image while rotating.
+  // Leave mixed paths and markers with the original canvas painter.
+  edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster;
+  function preview(ctx,items){
+    if(items.length<80) return false;
+    for(const it of items) if(it.t || (!it.rim && !it.pixel)) return false;
+    const w=Math.ceil(CX*2), h=Math.ceil(CY*2);
+    if(!w || !h) return false;
+    if(!bitmap || bitmap.width!==w || bitmap.height!==h){
+      bitmap=document.createElement("canvas");
+      bitmap.width=w; bitmap.height=h;
+      raster=bitmap.getContext("2d");
+      buffer=raster.createImageData(w,h);
+      pixels=new Uint32Array(buffer.data.buffer);
+    }else pixels.fill(0);
+    for(const it of items){
+      const s=it.m.sp, f=it.f;
+      if(!it.rim) scan(s,f,it.pixel,w,h,0,0,1);
+      else{
+        let x=0,y=0;
+        for(const v of f){ x+=s[2*v]; y+=s[2*v+1]; }
+        scan(s,f,packed(it.rim,1),w,h,0,0,1);
+        scan(s,f,packed(it.rim,.38),w,h,x/f.length,y/f.length,.78);
+      }
+    }
+    raster.putImageData(buffer,0,0);
+    ctx.drawImage(bitmap,0,0,w,h);
+    return true;
+  }
+  function packed(base,k){
+    return 0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|(Math.min(255,base[0]*k)|0);
+  }
+  function scan(s,f,color,w,h,cx,cy,scale){
+      let y0=h, y1=0;
+      for(let j=0;j<f.length;j++){
+        const y=s[2*f[j]+1];
+        if(y<y0) y0=y;
+        if(y>y1) y1=y;
+      }
+      const end=Math.min(h,Math.ceil(cy+(y1-cy)*scale-.5));
+      for(let row=Math.max(0,Math.ceil(cy+(y0-cy)*scale-.5));row<end;row++){
+        const y=cy+(row+.5-cy)/scale;
+        let left=w,right=0;
+        for(let j=0,k=f.length-1;j<f.length;k=j++){
+          const a=f[k]*2,b=f[j]*2, ay=s[a+1],by=s[b+1];
+          if((ay>y)===(by>y)) continue;
+          const x=cx+(s[a]+(s[b]-s[a])*(y-ay)/(by-ay)-cx)*scale;
+          if(x<left) left=x;
+          if(x>right) right=x;
+        }
+        const offset=row*w, stop=offset+Math.min(w,Math.ceil(right-.5));
+        for(let p=offset+Math.max(0,Math.ceil(left-.5));p<stop;p++) pixels[p]=color;
+      }
+  }
+  // Custom strokes and opaque polygons share the same depth order.`);
+  edit('    faceItems = items;','    faceItems = items;\n    if(cam.detail && !window.__exportDpr && preview(ctx,items)) return;');
+  edit('        const mid=(a+b+c+d)*.25;',`        const mid=(a+b+c+d)*.25;
+        if(cam.detail){
+          item.pixel=packed(base,mid*gain);
+          continue;
+        }`);
+  // On slow frames use the already computed face normal. Skip the second
+  // lighting pass while keeping back-face rejection, selection and cut rims.
+  edit('        if(i<end) for(const v of f) {',`        if(cam.detail===2){
+          if(!item.visible) continue;
+          items.push(item);
+          const base=material(m,i,col);
+          if(i>=end){ item.rim=base; continue; }
+          const lam=nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2];
+          const front=Math.max(0,nz), rim=1-front;
+          const gain=(m.part===selPart || hover===m.part?1.12:1)*(m.ao?m.ao[i]:1);
+          item.pixel=packed(base,gain*(.65+.42*lam+.13*front+.19*rim*rim));
+          continue;
+        }
+        if(i<end) for(const v of f) {`);
+  edit('      // Light each shared vertex once.', '      if(cam.detail===2) continue;\n      // Light each shared vertex once.');
+  // Label and marker occlusion can ask hundreds of times about one projection.
+  // Limit each search to one tile, preserving order and the exact polygon test.
+  edit('  let faceItems = [];',`  let faceItems = [], queries=0;
+  const tiles=Array.from({length:256},()=>[]);
+  function tile(x,half){ return Math.max(0,Math.min(15,Math.floor(8*x/half))); }
+  function indexFaces(){
+    for(const list of tiles) list.length=0;
+    for(const it of faceItems){
+      if(it.t) continue;
+      const s=it.m.sp;
+      let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+      for(const v of it.f){
+        const x=s[2*v], y=s[2*v+1];
+        if(x<left) left=x;
+        if(x>right) right=x;
+        if(y<top) top=y;
+        if(y>bottom) bottom=y;
+      }
+      const x0=tile(left,CX), x1=tile(right,CX), y1=tile(bottom,CY);
+      for(let y=tile(top,CY);y<=y1;y++) for(let x=x0;x<=x1;x++) tiles[16*y+x].push(it);
+    }
+  }`);
+  edit('    const items = faceItems;', '    queries=0;\n    const items = faceItems;');
+  edit('    faceItems = items;', '    queries=0;\n    faceItems = items;');
+  edit(`    for (let i = faceItems.length - 1; i >= 0; i--){
+      const it = faceItems[i]; if (it.t) continue;`,`    let list=faceItems;
+    if(faceItems.length>100 && CX>0 && CY>0 && Number.isFinite(x) && Number.isFinite(y) && ++queries>=6){
+      if(queries===6) indexFaces();
+      list=tiles[16*tile(y,CY)+tile(x,CX)];
+    }
+    for (let i = list.length - 1; i >= 0; i--){
+      const it = list[i]; if (it.t) continue;`);
+  if(name==="muscles"||name==="throat")
+    edit('cam.pitch, cam.labels, model.selected].join()', 'cam.pitch, cam.labels, cam.detail, model.selected].join()');
+  if(name==="skin"){
+    edit('    if(changed || yaw!==cam.yaw',`    const direct=!!cam.detail && !window.__exportDpr;
+    if(direct || changed || yaw!==cam.yaw`);
+    edit(`      layer.width=width;layer.height=height;
+      surface.setTransform(c.ctx.getTransform());
+      scene.paint(surface,fixed.slice());`,`      if(direct){
+        c.ctx.clearRect(0,0,c.w,c.h);
+        scene.paint(c.ctx,fixed.slice());
+        yaw=undefined; // refresh the retained layer after motion
+      }else{
+        layer.width=width;layer.height=height;
+        surface.setTransform(c.ctx.getTransform());
+        scene.paint(surface,fixed.slice());
+      }`);
+    edit(`    c.ctx.clearRect(0,0,c.w,c.h);
+    c.ctx.drawImage(layer,0,0,c.w,c.h);`,`    if(!direct){
+      c.ctx.clearRect(0,0,c.w,c.h);
+      c.ctx.drawImage(layer,0,0,c.w,c.h);
+    }`);
+  }
+  return html;
+}

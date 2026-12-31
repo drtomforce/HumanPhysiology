@@ -395,7 +395,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8t ✅ | Lifespan page (`explore/lifespan.html`) | 1,000 | 2026-12-27 | #169, #170 |
 | 8u ✅ | High blood pressure page (`explore/hypertension.html`) | 536 | 2026-12-25 | #171, #172 |
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
-| 8w | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) — next: all pages, starting with the heart | 0 of 339 | | |
+| 8w ✅ | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) | 339 | 2026-12-31 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 
@@ -403,9 +403,9 @@ Ongoing work, counted by `--recheck-stats` and the logs in `fact-check/`:
 
 | # | What | Total so far | Last run |
 |---|---|---|---|
-| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,900 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-30 |
-| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,455 verified, 504 failed, 675 partial | 2026-12-30 |
-| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,201 citations removed | 2026-12-29 |
+| 11 | [Random re-checks](#random-re-checks) (`rechecks.jsonl`) | 1,910 re-checked, 63 failed (3%). When the uniform sample is empty, runs draw with `--min-age 1`. | 2026-12-31 |
+| 12 | [Independent verifications](#independent-verification) (`verifications.jsonl`) | 1,465 verified, 505 failed, 682 partial | 2026-12-31 |
+| 15 | Blanket citations narrowed (`narrowed.jsonl`; `FACT_CHECK_PLAN.md` step 6). Next: the next sets by size from `--sources`. | 2,229 citations removed | 2026-12-31 |
 
 ## First steps
 

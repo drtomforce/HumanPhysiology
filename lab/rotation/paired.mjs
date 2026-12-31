@@ -14,9 +14,14 @@ async function prepare(site,name,id){
   const anchor="  modelLabels(model,Object.fromEntries";
   assert.equal(source.split(anchor).length,2,"Review the figure hook in "+name);
   const html=source.replace(anchor,"  node.testView={cam,model,draw,setSpin};\n"+anchor);
+  const timed=html.replace("      layout(w,h-(model.foot||0));",`      const start=performance.now();
+      layout(w,h-(model.foot||0));
+      node.layoutMs+=performance.now()-start;
+      node.layouts++;`);
+  assert.notEqual(timed,html,"Review the layout hook in "+name);
   const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
   await page.route("**/*",route=>route.request().url().endsWith(name+".html")
-    ? route.fulfill({contentType:"text/html",body:html}) : route.abort());
+    ? route.fulfill({contentType:"text/html",body:timed}) : route.abort());
   await page.addInitScript(()=>{
     localStorage.setItem("hp.guide",JSON.stringify({seen:true,view:"full"}));
     window.requestAnimationFrame=()=>1;
@@ -35,6 +40,7 @@ async function prepare(site,name,id){
     setSpin(true);
     window.bench=()=>{
       let elapsed=0;
+      n.layoutMs=n.layouts=0;
       for(let i=1;i<=40;i++){
         cam.yaw=home+i;
         g.lineDashOffset=0; // clear steady()'s marker to force every redraw
@@ -42,7 +48,7 @@ async function prepare(site,name,id){
         draw();
         elapsed+=performance.now()-start;
       }
-      return [full,faces(),(elapsed/40).toFixed(2),cam.detail];
+      return [full,faces(),(elapsed/40).toFixed(2),cam.detail,(n.layoutMs/40).toFixed(3),n.layouts];
     };
   },id);
   const cdp=await page.context().newCDPSession(page);
@@ -51,13 +57,14 @@ async function prepare(site,name,id){
   return page;
 }
 try{
-  console.log("Figure  version  full_faces  moving_faces  ms/redraw  final_detail");
+  console.log("Figure  version  full_faces  moving_faces  ms/redraw  final_detail  layout_ms/redraw  layouts");
   for(const [name,id] of [["eyes","eye"],["muscles","sarcomere"]]){
     const pages=[];
     for(const site of sites) pages.push(await prepare(site,name,id));
     for(let i=0;i<4;i++){
       for(const index of i%2?[1,0]:[0,1]){
         const sample=await pages[index].evaluate(()=>window.bench());
+        assert.equal(sample[5],40,"Expected a fresh layout on every turn");
         assert.ok(sample[3],"Motion mode was inactive");
         console.log(id,index?"current":"previous",...sample);
       }

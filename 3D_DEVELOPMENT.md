@@ -170,11 +170,11 @@ The rides are on the main site, in `rides/`. Notes still open for the owner:
 
 Measure Spin on a real phone for pancreas, spleen, eyes, ears, gut, muscles, skin and throat. On an idle cloud machine, turning takes 9 ms per frame on a desktop and 38 ms at 4× for the skin, 6 and 30 for the swallow, and 11–15 and 25–47 for the voice box: over the budget. Not turning, all three are within it (the voice box 1.0–2.6 and 2.5–9.4). They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all eight, and the check compares the copies.
 
-The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. In [pass five](lab/rotation/results.md) against `110398c`, simulated drag at 390 px and 4× fell from 15.66 to 9.81 ms for the eye and 19.97 to 15.90 ms for the sarcomere. Desktop geometry stayed unchanged. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
+The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. In [pass six](lab/rotation/results.md), grouping faces by label cut sarcomere placement time by 27.5% at 390 px and 42.9% at 1280 px under 4× slowdown. All 672 moving layouts matched the reference. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
 
 ## Queue
 
-**Adaptive rotation** — Blocked: sarcomere drag still exceeds 12 ms at 4×. Profile label placement during drag and check the first turn on a real phone. Eye Spin varies between runs. Recheck all figures together, review moving detail and the staged ledger before promotion. The owner has selected the heart for the next model.
+**Adaptive rotation** — Blocked: simulated sarcomere drag still averages about 15 ms at 4×. Profile the remaining drawing cost and check the first turn on a real phone. Recheck all figures together, review moving detail and the staged ledger before promotion. The owner has selected the heart for the next model.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 

@@ -368,9 +368,66 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
         l.measured=l.text;
         l.narrow=w<420;
       }`);
+  // Cache only topology. Reproject every centre and repeat occlusion tests
+  // on every turn, including when a muscle deforms between camera updates.
+  edit('  function layout(w,h){',`  let planned;
+  function prepareLabels(meshes){
+    let fresh=!planned || planned.length!==meshes.length;
+    for(let i=0;!fresh && i<meshes.length;i++){
+      const m=meshes[i], p=planned[i];
+      fresh=p.mesh!==m || p.items!==m.drawItems || p.part!==m.part || p.ids!==m.ids;
+    }
+    if(!fresh) return;
+    planned=meshes.map(mesh=>({mesh,items:mesh.drawItems,part:mesh.part,ids:mesh.ids}));
+    for(const l of labels) l.sources=[];
+    for(const m of meshes){
+      if(m.ids){
+        // Preserve the original face order even on a mesh spanning several parts.
+        const groups=new Map();
+        for(let i=0;i<m.ids.length;i++){
+          const l=byId.get(m.ids[i]);
+          if(!l) continue;
+          let items=groups.get(l);
+          if(!items){
+            items=[];
+            groups.set(l,items);
+            l.sources.push({mesh:m,items});
+          }
+          items.push(m.drawItems[i]);
+        }
+      }else byId.get(m.part)?.sources.push({mesh:m,items:m.drawItems});
+    }
+  }
+  function movingCentres(w,h){
+    prepareLabels(model.meshes);
+    for(const l of labels){
+      let x=0,y=0,count=0;
+      for(const {mesh:m,items} of l.sources){
+        if(m.hidden) continue;
+        const s=m.sp;
+        for(let i=0;i<items.length;i++){
+          const it=items[i];
+          if(!it.visible) continue;
+          const a=it.f[0]*2,b=it.f[2]*2;
+          const px=(s[a]+s[b])/2,py=(s[a+1]+s[b+1])/2;
+          if(px<4||px>w-4||py<5||py>h-5) continue;
+          x+=px;y+=py;count++;
+        }
+      }
+      l.x=x;l.y=y;l.count=count;
+    }
+  }
+  function layout(w,h){`);
+  edit('    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}\n    for(const m of model.meshes){',
+       `    for(const l of labels){l.shown=false;l.x=l.y=l.count=0}
+    if(cam.detail) movingCentres(w,h);
+    else for(const m of model.meshes){`);
+  edit('        outer: for(const m of model.meshes){',`        outer: for(const source of cam.detail?l.sources:model.meshes){
+          if(!left) break;
+          const m=cam.detail?source.mesh:source;`);
   // Label and marker occlusion can ask hundreds of times about one projection.
   // Limit each search to one tile, preserving order and the exact polygon test.
-  edit('  let faceItems = [];',`  let faceItems = [], queries=0;
+  edit('  let faceItems = [];',`  let faceItems = [], queries=0, threshold=6;
   const tiles=Array.from({length:256},()=>[]);
   function tile(x,half){ return Math.max(0,Math.min(15,Math.floor(8*x/half))); }
   function indexFaces(){
@@ -390,12 +447,12 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
       for(let y=tile(top,CY);y<=y1;y++) for(let x=x0;x<=x1;x++) tiles[16*y+x].push(it);
     }
   }`);
-  edit('    const items = faceItems;', '    queries=0;\n    const items = faceItems;');
-  edit('    faceItems = items;', '    queries=0;\n    faceItems = items;');
+  edit('    const items = faceItems;', '    queries=0; threshold=cam.detail?1:6;\n    const items = faceItems;');
+  edit('    faceItems = items;', '    queries=0; threshold=cam.detail?1:6;\n    faceItems = items;');
   edit(`    for (let i = faceItems.length - 1; i >= 0; i--){
       const it = faceItems[i]; if (it.t) continue;`,`    let list=faceItems;
-    if(faceItems.length>100 && CX>0 && CY>0 && Number.isFinite(x) && Number.isFinite(y) && ++queries>=6){
-      if(queries===6) indexFaces();
+    if(faceItems.length>100 && CX>0 && CY>0 && Number.isFinite(x) && Number.isFinite(y) && ++queries>=threshold){
+      if(queries===threshold) indexFaces();
       list=tiles[16*tile(y,CY)+tile(x,CX)];
     }
     for (let i = list.length - 1; i >= 0; i--){

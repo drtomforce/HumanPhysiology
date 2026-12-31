@@ -1,3 +1,35 @@
+# Rotation trial, sixth pass
+
+This pass isolates the cost of placing labels. The previous renderer is `cd799bd`. Both timing builds used organ source `110398c`. The package incorporates `8945640`, which changed experiment settings on the skin and throat pages and left the tested renderer intact. The lab now groups the projected faces for each label when the mesh changes. It recalculates anchors and checks visibility on every turn. Large scenes start using the existing spatial index at the first visibility query during motion.
+
+## Paired timings at 4× CPU slowdown
+
+Chromium ran two rounds of four 40° turns per build and viewport after warm-up, alternating build order. The [paired test](paired.mjs) forces one redraw per degree at fixed simulation time. Each mean covers 320 redraws. Layout time includes finding visible anchors and positioning text. Total time also includes drawing the model, text and leader lines. Neither includes deferred compositing. See [individual turns](label-timings.tsv) for variation.
+
+| Width | Figure | Previous layout (ms) | New layout (ms) | Layout time saved | Previous total (ms) | New total (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| 390 | Sarcomere | 2.35 | 1.70 | 27.5% | 11.08 | 10.25 |
+| 390 | Eye | 1.05 | 0.73 | 30.8% | 9.18 | 7.72 |
+| 1280 | Sarcomere | 3.42 | 1.95 | 42.9% | 16.53 | 11.94 |
+| 1280 | Eye | 0.88 | 0.87 | 1.8% | 11.64 | 10.16 |
+
+## Simulated drag
+
+The separate 390 × 900 pointer test used 30 moves after six warm-up moves with 4× CPU slowdown. Each sample covers 78.3°. These are end-to-end synchronous handler measurements. See [the raw log](timings.tsv) for the `pass5-repeat` and `pass6` rows.
+
+| Figure | Previous mean (ms) | New mean (ms) | Previous p95 (ms) | New p95 (ms) |
+|---|---:|---:|---:|---:|
+| Sarcomere | 13.21 | 14.90 | 21.8 | 30.3 |
+| Eye | 10.08 | 9.85 | 21.1 | 20.0 |
+
+The sarcomere missed the 12 ms drag target despite faster label placement. A reverse-order repeat measured 14.74 ms for the sarcomere and 9.66 ms for the eye in the new build. The previous build ran during other workspace activity in that repeat, so use the first comparison above. The desktop eye layout difference is small relative to run-to-run variation.
+
+## Verification
+
+The [label check](check.mjs) compares the original and optimized layouts on identical projected meshes. Across 14 figures at 390 and 1280 px, all 672 comparisons matched for visible labels, text, anchor coordinates and text bounds. Each figure completed a 360° turn in 24 steps with changing pitch and a model rebuild halfway through where supported. This checks placement parity, including any pre-existing crowding.
+
+All 36 fixed views of the eye, visual pathway, muscle and sarcomere matched the live source. The nine quick checks passed on both sites. The muscle figure suite passed in light and dark modes. Physical phone validation remains open.
+
 # Rotation trial, fifth pass
 
 The baseline is lab build `aebaf35`. Both versions use organ source `110398c`. Tests ran in Chromium 156 on one cloud machine. The final change applies to moving eyes and sarcomeres on screens up to 700 CSS pixels wide. Both figures keep the previous desktop geometry and the original stationary and export views.

@@ -10,12 +10,35 @@ const dir=await mkdtemp(join(tmpdir(),"rotation-frames-"));
 console.log(dir);
 const browser=await chromium.launch();
 const mobile=process.argv.includes("--mobile");
-const args=process.argv.slice(2).filter(a=>a!=="--mobile");
+const labelsOnly=process.argv.includes("--labels");
+const args=process.argv.slice(2).filter(a=>a!=="--mobile" && a!=="--labels");
+
+// Evaluate the live layout on the exact same projected meshes. Comparing
+// different builds directly would also compare their adaptive geometry.
+function instrumentLabels(src,html){
+  const start=src.indexOf("  function layout(w,h){",src.indexOf("function modelLabels("));
+  const end=src.indexOf("  model.draw=()=>{",start);
+  assert.ok(start>=0 && end>start);
+  const reference=src.slice(start,end).replace("function layout(","function referenceLayout(");
+  const hook="      layout(w,h-(model.foot||0));";
+  assert.equal(html.split(hook).length,2);
+  return html.replace("  function layout(w,h){",()=>reference+"  function layout(w,h){")
+    .replace(hook,hook+`
+      if(cam.detail){
+        const snapshot=()=>JSON.stringify(labels.filter(l=>l.shown).map(l=>
+          [l.id,l.text,l.x,l.y,l.left,l.right,l.cy]));
+        const moving=snapshot();
+        referenceLayout(w,h-(model.foot||0));
+        if(snapshot()!==moving) throw Error(node.id+" label mismatch at "+cam.yaw+", "+cam.pitch);
+        node.checkedLayouts++;
+      }`);
+}
+
 try{
   for(const name of args.length?args:pages){
     const src=await readFile(new URL("../../organs/"+name+".html",import.meta.url),"utf8");
     const reference={};
-    for(const version of ["original","candidate"]){
+    for(const version of labelsOnly?["candidate"]:["original","candidate"]){
       const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
@@ -25,6 +48,7 @@ try{
         html=html.replace("raster.putImageData(buffer,0,0);",
           "if(items.some(it=>it.disc)) ctx.canvas.drewDiscs=true; raster.putImageData(buffer,0,0);");
       }
+      if(labelsOnly) html=instrumentLabels(src,html);
       await page.route("**/*",route=>route.request().url().endsWith(name+".html")
         ? route.fulfill({contentType:"text/html",body:html}) : route.abort());
       await page.addInitScript(()=>{
@@ -47,6 +71,25 @@ try{
           setSpin(false); draw();
           node.home=cam.yaw;
         },id);
+        if(labelsOnly){
+          const checked=await page.evaluate(id=>{
+            const n=document.getElementById(id), {cam,draw,setSpin,model}=n.testView;
+            const ctx=n.getContext("2d");
+            setSpin(true);
+            n.checkedLayouts=0;
+            for(let i=1;i<=24;i++){
+              cam.yaw=n.home+15*i;
+              cam.pitch=45*Math.sin(i*Math.PI/12);
+              if(i===12) model.rebuild?.();
+              ctx.lineDashOffset=0;
+              draw();
+            }
+            setSpin(false);
+            return n.checkedLayouts;
+          },id);
+          assert.equal(checked,24,id+" missing comparisons");
+          continue;
+        }
         const states=["home","turn","rest","export"];
         if(["slits3d","eye3d","ear3d","muscle3d","sarcomere3d"].includes(id)) states.push("selectedExport","selectedRest");
         for(const state of states){

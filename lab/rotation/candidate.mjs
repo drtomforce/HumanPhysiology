@@ -126,7 +126,7 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   }
   // Only spin and pointer motion use cheaper shading. Preserve the existing
   // redraw limiter, keyboard views, paused canvases and high resolution export.
-  edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, draggingUntil=0, slow=false, fastFrames=0;
+  edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, pointerPainted=false, draggingUntil=0, slow=false, fastFrames=0;
   function draw(){
     if(!depth) return;
     cam.labels=!flat.classList.contains("hide-labels");
@@ -149,12 +149,22 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   edit('    turn:rotate,',`    turn(dx,dy){
       draggingUntil=performance.now()+150;
       rotate(dx,dy);
+      pointerPainted=!!cam.detail;
       clearTimeout(settleTimer);
       settleTimer=setTimeout(()=>{
         draggingUntil=0;
+        pointerPainted=false;
         if(depth && cam.detail && !cam.spin && O.visible(node)) draw();
       },160);
     },`);
+  edit('    o.animate(dt);\n    if(!depth) return;',`    o.animate(dt);
+    if(!depth) return;
+    // A drag already presented this frame. Keep advancing the pose and
+    // allow the very next tick to paint if the pointer stops moving.
+    if(pointerPainted){
+      pointerPainted=false;
+      if(cam.detail && !cam.spin && !window.__exportDpr && performance.now()<draggingUntil && model.reuseDragFrame?.()) return;
+    }`);
   edit('  let depth=false, hovering=false;', '  let depth=false, hovering=false, settleTimer=0;');
   edit('stale=true,turning=false;', 'stale=true;');
   edit('    turning=turned;\n','');
@@ -167,6 +177,8 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   // Render opaque surfaces in painter order into one reusable image while rotating.
   // Only the fibre stage opts its opaque circular markers into the raster.
   if(name==="muscles"){
+    edit('  model.rebuild = () => { rebuild(); view = ""; };',`  model.rebuild = () => { rebuild(); view = ""; };
+  model.reuseDragFrame = () => view !== "" && g.lineDashOffset === MARK;`);
     // A single simulation drives both geometries. Keep the scene's mesh
     // array identity because projection, labels and picking all share it.
     edit("const {model,meshes,low,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;",`const {model,meshes,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;

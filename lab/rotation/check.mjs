@@ -45,6 +45,9 @@ try{
       let html=(version==="original"?src:candidate(name,src)).replace(
         "  modelLabels(model,Object.fromEntries", "  node.testView={cam,model,draw,setSpin};\n  modelLabels(model,Object.fromEntries");
       if(name==="muscles" && version==="candidate"){
+        html=html.replace("return {node,model,cam,setCut,show,draw,refresh,visible",
+          "return node.figure={node,model,cam,setCut,show,draw,refresh,visible")
+          .replace("    o.animate(dt);","    o.animate(dt); node.steps=(node.steps||0)+1;");
         html=html.replace("raster.putImageData(buffer,0,0);",
           "if(items.some(it=>it.disc)) ctx.canvas.drewDiscs=true; raster.putImageData(buffer,0,0);");
       }
@@ -169,6 +172,32 @@ try{
           }
           if(version==="original") reference[key]=png;
           else if(state!=="turn") assert.ok(reference[key]===png,key+" changed");
+        }
+      }
+      if(!labelsOnly && name==="muscles" && version==="candidate"){
+        for(const id of ids){
+          await page.evaluate(id=>{
+            const n=document.getElementById(id);
+            n.scrollIntoView({block:"center",behavior:"instant"});
+            const {model,tick}=n.figure, draw=model.draw;
+            let calls=0;
+            model.draw=()=>{ calls++; draw(); };
+            const send=(type,clientX)=>n.dispatchEvent(new PointerEvent(type,{isPrimary:true,pointerId:17,clientX}));
+            send("pointerdown",50);
+            calls=n.steps=0;
+            send("pointermove",60);
+            tick(.016,.016);
+            if(calls!==1 || n.steps!==1) throw Error(id+" drag must paint once and advance simulation");
+            tick(.016,.016);
+            if(calls!==2 || n.steps!==2) throw Error(id+" missed tick during hold");
+            send("pointermove",70);
+            n.width=n.width;
+            tick(.016,.016);
+            if(calls!==4 || !n.getContext("2d").lineDashOffset) throw Error(id+" missed canvas reset");
+            send("pointerup",70);
+            model.draw=draw;
+          },id);
+          await page.waitForFunction(id=>document.getElementById(id).figure.cam.detail===0,id,{polling:50,timeout:2000});
         }
       }
       assert.deepEqual(errors,[]);

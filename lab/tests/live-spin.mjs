@@ -3,7 +3,8 @@
 // node lab/tests/live-spin.mjs --compact skin throat
 // Times synchronous figure work, including labels, excluding deferred browser paint.
 // Spin samples include rate-limited ticks. Drag samples cover the pointer handler's
-// rotation and draw only. The model column excludes the shared label overlay.
+// rotation and draw. The last two columns include intervening animation draws.
+// The model column excludes the shared label overlay.
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
 import {readFile} from "node:fs/promises";
@@ -21,7 +22,7 @@ if(compact) assert.ok(!mobile && names.length && names.every(n=>["skin","throat"
 const browser=await chromium.launch();
 try {
   console.log(browser.version(),mobile?"390px touch":"1280px desktop",drag?"pointer moves":"Spin",compact?"compact geometry":"default geometry");
-  console.log("Figure  CPU  ticks  draws  ms/tick  model/tick  p95  ticks/s  degrees");
+  console.log("Figure  CPU  ticks  draws  ms/tick  model/tick  p95  ticks/s  degrees"+(drag?"  total draws  total model ms/move":""));
   for(const name of names.length?names:Object.keys(figures)){
     assert.ok(Object.hasOwn(figures,name),"Unknown page "+name);
     const file=new URL("../../organs/"+name+".html",import.meta.url);
@@ -43,6 +44,10 @@ try {
     const before=performance.now();
     draw();
     node.modelMs=performance.now()-before;
+    if(window.sample?.id===node.id){
+      window.sample.calls++;
+      window.sample.total+=node.modelMs;
+    }
     if(!cam.labels) return;`).replace(hook,`
     node.modelMs=null;
     const start=performance.now();
@@ -65,7 +70,7 @@ ${hook}
       await cdp.send("Emulation.setCPUThrottlingRate",{rate});
       await page.waitForTimeout(1000);
       await page.evaluate(async ({id,drag,mobile})=>{
-        window.sample={id,frames:[]};
+        window.sample={id,frames:[],calls:0,total:0};
         if(!drag) return;
         // Exercise the page's actual pointer handlers once per animation frame.
         const node=document.getElementById(id);
@@ -76,12 +81,13 @@ ${hook}
         for(let i=1;i<=36;i++){
           await new Promise(requestAnimationFrame);
           send("pointermove",50+6*i);
-          if(i===6) window.sample.frames.length=0;
+          if(i===6) window.sample.frames.length=window.sample.calls=window.sample.total=0;
         }
+        window.sample.id=null;
         send("pointerup",266);
       },{id:canvas,drag,mobile});
       if(!drag) await page.waitForTimeout(2500);
-      const frames=await page.evaluate(()=>window.sample.frames);
+      const {frames,calls,total}=await page.evaluate(()=>window.sample);
       assert.ok(frames.length>2,canvas+" did not draw");
       if(drag) assert.equal(frames.length,30,canvas+" missed a pointer move");
       const draws=frames.filter(f=>f[3]!==null);
@@ -92,7 +98,8 @@ ${hook}
       assert.ok(turn!==0,canvas+" did not turn");
       const hz=1000*(ms.length-1)/(frames.at(-1)[0]-frames[0][0]);
       console.log(id,rate,ms.length,draws.length,(ms.reduce((a,b)=>a+b)/ms.length).toFixed(2),model.toFixed(2),
-        ms[Math.floor(ms.length*.95)].toFixed(1),hz.toFixed(1),turn.toFixed(1));
+        ms[Math.floor(ms.length*.95)].toFixed(1),hz.toFixed(1),turn.toFixed(1),
+        ...(drag?[calls,(total/frames.length).toFixed(2)]:[]));
       assert.deepEqual(errors,[]);
       await page.close();
     }

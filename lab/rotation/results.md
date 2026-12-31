@@ -1,3 +1,22 @@
+# Rotation trial, seventh pass
+
+The sarcomere and whole muscle can now skip one animation redraw after a pointer move. The simulation still advances. The next pointer move or animation tick displays the updated pose. A rebuild, canvas reset, Spin or export bypasses reuse.
+
+## Sarcomere drag at 390 × 900
+
+Chromium 156.0.8078.79 ran at 4× CPU slowdown. Each build ran three times with six warm-up moves and 30 measured moves over 78.3° per run. See the [raw measurements in run order](drag-timings.tsv). The previous build is `d8a4a8f`.
+
+| Measurement | Pass six | Pass seven |
+|---|---:|---:|
+| Pointer moves drawn | 90/90 | 90/90 |
+| Model draws including animation | 134 | 90 |
+| Mean total model time per move | 20.24 ms | 10.76 ms |
+| Mean pointer handler time | 19.91 ms | 16.37 ms |
+
+Model time fell 47% across the sampled runs. It covers model drawing between moves and excludes the shared label overlay. Handler time includes labels and only the synchronous work inside each pointer event. These measurements overlap. Both exclude deferred compositing. Handler times varied from 14.16 to 19.77 ms in pass seven, above the 12 ms target. Physical phone performance remains unverified.
+
+The comparison check exercises a move followed by a simulation step, a stationary hold, a cleared canvas and release for both muscle figures. The sarcomere turning captures matched pass six byte for byte at both widths.
+
 # Rotation trial, sixth pass
 
 This pass isolates the cost of placing labels. The previous renderer is `cd799bd`. Both timing builds used organ source `110398c`. The package incorporates `8945640`, which changed experiment settings on the skin and throat pages and left the tested renderer intact. The lab now groups the projected faces for each label when the mesh changes. It recalculates anchors and checks visibility on every turn. Large scenes start using the existing spatial index at the first visibility query during motion.

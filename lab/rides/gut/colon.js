@@ -1,6 +1,6 @@
-/* The colon at the size of tract.js. First the end of the small intestine, the ileocaecal valve, and the caecum with the start of the colon.
+/* The colon at the size of tract.js: the end of the small intestine, the ileocaecal valve, and the caecum with the start of the colon.
    1 is about 9 cm. */
-function caecumTrip({ busy = 1, stops }){
+function caecumTrip({ busy, stops }){
   const { v3, fixed, place, tube, quads, sign, grain, within, roomOn, reached } = Rooms, S = GutShape, LAG = .3, F = 7, SECONDS = 100, T = SECONDS / 30 / F;
   /* the colon stands upright here: C is its middle at the height of the valve */
   const C = [-3.08, -6.36, -.42], R = .47, gate = [C[0] + .36, C[1] - .02, C[2]];
@@ -24,35 +24,4 @@ function caecumTrip({ busy = 1, stops }){
   return { rooms, doors, portals: [{ id: "icv", rooms: ["ileum", "caecum"], centre: fixed(gate), towards: fixed([gate[0] - .1, gate[1], gate[2]]), r: .13, valve: { kind: "sl", leaflets: 4, open } }], path, position, roomAt: roomOn(doors, "ileum"), lag: LAG, up: [0, 0, 1], place, faster: F, start: 0, end: T, rest(){}, pose(){}, sprites, clearance: (id, p) => rooms.find(r => r.id === id).holds(p),
 stops: stops(T), open,
     map: { line: Array.from({ length: 41 }, (_, i) => S.toModel(path.at(lerp(LAG, END, i / 40)))), at: t => S.toModel(path.at(position(t))) } };
-}
-
-/* The end of the way: down the left side and through the sigmoid colon, with what will be stool */
-function sweepTrip(){
-  const { v3, fixed, place, bowel } = Rooms, S = GutShape, LAG = .3, F = 5, SECONDS = 50, T = SECONDS / 30 / F, colon = S.sample(S.TR.colon, 3.4).slice(-16), sig = S.sample(S.TR.sig, 3.4), n = Math.round(sig.length * .72);
-  let way = [...colon.map(([x, y]) => [x, S.FLIP - y, -34]), ...sig.slice(1, n).map(([x, y], i) => [x, S.FLIP - y, -34 + 32 * Math.sin(Math.PI * i / sig.length) - 6 * i / sig.length])].filter((_, i) => i % 4 === 0).map(S.toRide);
-  for (let k = 0; k < 2; k++) way = way.map((p, i) => i && i < way.length - 1 ? v3.add(v3.mul(p, .5), v3.mul(v3.add(way[i - 1], way[i + 1]), .25)) : p);
-  const tube = bowel({ way, step: .05, back: .7, ahead: 1.9, sides: 16, radius: s => .3 * (1 - .2 * Math.pow(.5 + .5 * Math.cos(s * 2 * Math.PI / .42), 3)), folds: (s, j) => .94 + .06 * Math.abs(Math.sin(1.5 * j * Math.PI / 8)) }), path = tube.path;
-  const position = Ride.curve([[0, LAG + .1], [T * .5, (LAG + path.length - 1.2) / 2], [T, path.length - 1.3]]);
-  const BROWN = ["#8a5f2e", "#7a5228", "#9a6e3a"], bits = Array.from({ length: 74 }, (_, i) => { const s = .1 + (path.length - .3) * mulb(i * 9 + 1), a = 6.2832 * mulb(i * 9 + 2), r = .09 + .12 * mulb(i * 9 + 3), d = v3.norm(v3.sub(path.at(s + .03), path.at(s - .03))), u = v3.norm(v3.cross(d, [.3, .2, 1])), w = v3.cross(d, u); return { s, c: v3.add(path.at(s), v3.add(v3.mul(u, r * Math.cos(a)), v3.mul(w, r * Math.sin(a)))), d, dot: Object.assign(Microbe.dot("colon", .014 + .024 * mulb(i * 9 + 4), BROWN[i % 3]), { through: false }) }; }), list = [];
-  return { rooms: [{ id: "colon", meshes: [tube.mesh], colour: () => [226, 158, 136], holds: tube.holds }], portals: [], doors: [], path, position, roomAt: () => "colon", lag: LAG, up: [0, 0, 1], place, faster: F, start: 0, end: T, rest(){ tube.pose(0, 0); }, pose(t){ tube.pose(position(t) - LAG, t); }, clearance: (id, p) => tube.holds(p), stops: [],
-    /* it all moves along, a little slower than the traveller */
-    sprites(t){ list.length = 0; const go = .35 * (position(t) - position(0)), at = position(t); for (const b of bits){ const s = b.s + go; if (s < at - .5 || s > at + 1.5) continue; for (let k = 0; k < 3; k++) b.dot.p[k] = b.c[k] + b.d[k] * go; if (tube.holds(b.dot.p) < b.dot.size * .6) continue; b.dot.alpha = 1 - smooth(at + 1.1, at + 1.5, s); list.push(b.dot); } return list; },
-    map: { line: Array.from({ length: 31 }, (_, i) => S.toModel(path.at(lerp(LAG, path.length - 1.3, i / 30)))), at: t => S.toModel(path.at(position(t))) } };
-}
-
-/* The whole gut from outside, with the residents in the colon. The model of Outside, drawn on the ride's own picture */
-function wholeGut({ groups, mix, seconds }){
-  const S = GutShape, T = seconds / 30, eye = { p: [0, 0, 0], r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, -1], s: 0, room: "gut" }, colon = S.sample(S.TR.colon, 3.4), sig = S.sample(S.TR.sig, 3.4), rect = S.sample(S.TR.rect, 3.4), nc = colon.length, line = [...colon, ...sig, ...rect];
-  const sum = groups.reduce((s, g) => s + mix[g.id], 0), pick = u => { for (const g of groups) if ((u -= mix[g.id] / sum) <= 0) return g; return groups[0]; }, dots = Array.from({ length: 300 }, (_, i) => { const [x, y] = line[Math.floor(line.length * mulb(i * 5 + 1))], a = 6.2832 * mulb(i * 5 + 2), r = 8.5 * Math.sqrt(mulb(i * 5 + 3)); return { p: [x + r * Math.cos(a), S.FLIP - y + r * Math.sin(a), 0], c: R3D.rgbs(pick((i * .618034) % 1).colour) }; });
-  const from = nc + Math.round(sig.length * .72), at = t => { const x = lerp(from, line.length - 1, smooth(0, T * .75, t)), i = Math.min(line.length - 2, Math.floor(x)); return [lerp(line[i][0], line[i + 1][0], x - i), S.FLIP - lerp(line[i][1], line[i + 1][1], x - i), -40]; };
-  const picture = ({ canvas, colours, outside }) => ({ eye, faces: 0, draw(t){
-    const { ctx, covered: [right, foot] = [0, 0] } = canvas, w = canvas.w - right, h = canvas.h - foot, gut = outside(), { cam, node } = gut, was = { ...cam }, deep = colours().deep, g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) * .7);
-    g.addColorStop(0, R3D.rgbs(R3D.cmix(deep, [255, 214, 190], .3))); g.addColorStop(1, R3D.rgbs(deep)); ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.w, canvas.h);
-    Object.assign(cam, { yaw: 0, pitch: 4, labels: false, whole: true }); gut.draw(); const k = lerp(1.7, 1.16, smooth(0, T * .6, t)), size = parseFloat(node.style.height), wide = size * node.width / node.height, [a, b] = gut.at(at(t)), s = Math.min(w / wide, h / size) * k, focus = 1 - smooth(0, T * .6, t), X = w / 2 - lerp(wide / 2, a, focus * .6) * s, Y = h / 2 - lerp(size / 2, b, focus * .6) * s;
-    ctx.drawImage(node, X, Y, wide * s, size * s); const u = smooth(T * .15, T * .6, t);
-    if (u > .01){ ctx.globalAlpha = u; for (const d of dots){ const [x, y] = gut.at(d.p); ctx.fillStyle = d.c; ctx.beginPath(); ctx.arc(X + x * s, Y + y * s, Math.min(w, h) * .0042, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
-    Object.assign(cam, was, { whole: false });
-    for (const [r, c] of [[11, "rgba(255,244,205,.35)"], [7, "#8a5a10"], [5.4, "#ffd766"]]){ ctx.beginPath(); ctx.arc(X + a * s, Y + b * s, r, 0, 7); ctx.fillStyle = c; ctx.fill(); }
-  } });
-  return { picture, rooms: [], portals: [], doors: [], path: { at: () => [0, 0, 0], read(){}, length: 1 }, position: () => 0, roomAt: () => "gut", place(){}, clearance: () => 9, rest(){}, stops: [], start: 0, end: T, lag: 0, map: { at } };
 }

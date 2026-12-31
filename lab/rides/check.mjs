@@ -70,10 +70,10 @@ const RIDES = [
     stops: [["blood"],["beta1"],["camp"],["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
-  /* a ride in development: a healthy gut, and the first stops of its twin after antibiotics. Its words are those of its script */
-  ...["microbiome", "microbiome-antibiotics"].map((name, i) => ({ name, folder: "gut", file: "microbiome.html", hash: ["#healthy", "#antibiotics"][i], texts: "microbiome-texts.js", script: "lab/microbiome-ride-script.md", doors: 4,
-    scripts: ["shape.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "microbes.js", "crowd.js", "colon.js", "lining.js", "spore.js", "microbiome.js", "microbiome-page.js"],
-    stops: [["spore", "wake", "crowd", "hungry", "neighbours", "wall", "swept"], ["spore", "wake", "thinned"]][i].map(id => [id]) })),
+  /* a ride in development, in a healthy gut and after antibiotics. Its words are those of its script */
+  ...["microbiome", "microbiome-antibiotics"].map((name, i) => ({ name, folder: "gut", file: name + ".html", texts: ["microbiome-texts.js", ["residents-texts.js", "infection-texts.js"][i]], script: "lab/microbiome-ride-script.md", doors: 4,
+    scripts: ["shape.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "microbes.js", "crowd.js", "colon.js", "lining.js", "spore.js", ["residents.js", "infection.js"][i], "microbiome.js", "microbiome-page.js"],
+    stops: [["spore", "wake", "crowd", "hungry", "neighbours", "wall", "swept"], ["spore", "wake", "thinned", "feast", "toxins", "neutrophils", "treated", "return"]][i].map(id => [id]) })),
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
     stops: [["swallow"],["les"],["fundus"],["stomachCarb"],["antrum"],["pylorus"],["duodenumCarb"],["ampulla"],["jejunum"],["villus"],["brushBorder"],["sglt1"],["glut2"],["villusCap"]] },
   ...["water", "water-little"].map(name => ({ name, folder: "kidneys", file: name + ".html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "vessels.js", "nephron.js", "water.js", "water-page.js"], doors: 2,
@@ -110,7 +110,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
     page.on("pageerror", e => errors.push(e.stack)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-    await page.goto(`${base}/${spec.folder}/${spec.file}${query}${spec.hash || ""}`); return page;
+    await page.goto(`${base}/${spec.folder}/${spec.file}${query}`); return page;
   };
   const page = await open({ viewport: { width: 1000, height: 1200 } });
 
@@ -248,7 +248,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   }
   if (spec.name === "oxygen") await checkOxygen(page);
   if (spec.name === "starch") await checkStarch(page);
-  if (spec.name.startsWith("microbiome")) await checkCrowd(page, spec.hash === "#antibiotics");
+  if (spec.name.startsWith("microbiome")) await checkCrowd(page, spec.name === "microbiome-antibiotics");
   if (spec.name === "adrenaline") {
     const verify = async (p, rest) => {
       const facts=await p.evaluate(()=>{
@@ -581,9 +581,13 @@ async function checkCrowd(page, thin) {
   const s = await page.evaluate(() => { const at = t => { ride.to(t); ride.draw(); return document.querySelector(".ride-gauge b").textContent; }, gauge = at(trip.stops[2].still), wake = trip.parts.find(p => p.trip === trip.waking); return { rich: trip.now.rich, count: trip.crowd.count, near: trip.crowd.near, gauge, shut: trip.caecum.open(0), acid: Recording.at("ph", 88), sleep: [wake.from, (wake.from + wake.to) / 2, wake.to - 1e-6].map(at) }; });
   assert.equal(s.rich, thin ? 105 : 190); assert.equal(s.gauge, "about " + s.rich); assert(thin ? s.count < 300 && s.near < 25 : /* near counts the specks of food too */ s.count > 1500 && s.near > 30, JSON.stringify(s)); assert(s.shut < .05, "The valve is shut at first");
   assert(s.acid < 3, "Too little acid to kill the active cells"); assert.deepEqual(s.sleep, ["asleep", "waking", "awake"]);
-  if (thin) return;
+  if (thin) { // one becomes eight, the wall fails, the drug leaves only spores, and the healthy crowd is back
+    const x = await page.evaluate(() => { const { eat, cell, gaps, drug, full } = trip.later, read = (s, k) => { const p = trip.parts.find(p => p.trip === s); ride.to(k < 1 ? p.from + k * (p.to - p.from) : p.to - 1e-6); return document.querySelector(".ride-gauge b").textContent; };
+      return [[0, 1].map(k => read(eat, k)), read(cell, 0), read(gaps, 1), [0, 1].map(k => read(drug, k)), [read(full, 1), full.count, trip.now.rich]]; });
+    assert.deepEqual(x, [["1", "8"], "whole", "leaking", ["10 · spores 4", "0 · spores 5"], ["about 190", 1750, 105]]); return;
+  }
   // it stops growing, never touches the inner mucus, which is 1 high, and leaves alone
-  const h = await page.evaluate(() => { const { hungry, wall } = trip.caecum; let low = 9; for (let i = 0; i <= 200; i++) low = Math.min(low, wall.path.at(wall.position(wall.end * i / 200))[1] / wall.Z); ride.to(trip.end); return { low, growth: [0, hungry.end].map(hungry.growth), left: document.querySelector(".ride-gauge b").textContent, hours: trip.clock(trip.end) / 3600 }; });
+  const h = await page.evaluate(() => { const { hungry, wall } = trip.later; let low = 9; for (let i = 0; i <= 200; i++) low = Math.min(low, wall.path.at(wall.position(wall.end * i / 200))[1] / wall.Z); ride.to(trip.end); return { low, growth: [0, hungry.end].map(hungry.growth), left: document.querySelector(".ride-gauge b").textContent, hours: trip.clock(trip.end) / 3600 }; });
   assert(h.low > 1.15 && h.low < 1.6, "The mucus: " + h.low); assert.deepEqual(h.growth, [1, 0]); assert.equal(h.left, "0"); assert(h.hours > 34 && h.hours < 37);
 }
 

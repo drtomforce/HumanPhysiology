@@ -1,6 +1,6 @@
 # War of the microbiome: script for review
 
-**How your resident microbes hold the line.** A gut ride and its twin. The healthy ride is built in the lab, the twin only up to its third stop. This is the words, the pictures and the evidence, for the owner to change first.
+**How your resident microbes hold the line.** A gut ride and its twin. Both are built in the lab. This is the words, the pictures and the evidence, for the owner to change first.
 
 - **The traveller:** one spore of *Clostridioides difficile*, which wakes on the way and becomes a rod-shaped bacterium.
 - **The ride** (`microbiome.html`): a healthy gut. Seven stops. The invader fails.

@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, on 2026-12-30 those in the voice experiments, and on 2026-12-31 the three Go deeper notes. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, on 2026-12-30 those in the voice experiments, and on 2026-12-31 the Go deeper notes of the skin and cognition experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 
@@ -227,8 +227,61 @@ Read on 2026-12-31 in Europe PMC, as abstracts unless marked. The equation of th
 | What makes the tear trough | [Dissection study, 2024](https://doi.org/10.1007/s00276-023-03265-x) | strong attachment to the bone by tear trough ligament and to the skin by tear trough muscle fiber |
 | Time constants from the EEG | [Daan 1984](https://doi.org/10.1152/ajpregu.1984.246.2.r161) | Time constants of the S process were derived from rates of change of electroencephalographic (EEG) power density |
 | They are 18.2 and 4.2 hours | [Study of REM sleep regulation, 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC1389709/), full text | The time constants (increase of S: 18.2 h; decrease of S: 4.2 h) corresponded to those used in Daan et al. |
+| Thinner sunscreen layers protect less | [Schalka 2009](https://doi.org/10.1111/j.1600-0781.2009.00408.x), as above | listed under Skincare |
+| Two filaggrin variants: about 9% of Europeans, and a strong risk of eczema | [Palmer 2006](https://doi.org/10.1038/ng1767) | These variants are carried by approximately 9% of people of European origin |
+| Ceramide NP lets through less water than NS, in a simulation | [Reuter 2025](https://doi.org/10.1021/acs.molpharmaceut.5c00580) | the permeability values of NP-based systems being almost half of those of the NS-based systems |
+| UV, AP-1 and the enzymes that cut collagen | [Retinoids in the treatment of skin aging, 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/), full text | Several MMPs are upregulated by AP-1 including MMP-1 |
+| Fibroblasts of people of 80 or over make a third less procollagen I, and have less to pull on | [Varani 2006](https://doi.org/10.2353/ajpath.2006.051302) | 82 +/- 16 versus 56 +/- 8 ng/ml |
+| Sun-damaged dermis is stiffer and harder | [Shao 2019](https://doi.org/10.1111/exd.13728) | the dermal ECM was stiffer and harder, in photodamaged forearm |
+| Sebaceous glands have type 1 5α-reductase | [Thiboutot 1995](https://doi.org/10.1111/1523-1747.ep12317162) | consistent with those of the type 1 5 alpha-R |
+| Inflammation may come before the plug in acne | [Jeremy 2003](https://doi.org/10.1046/j.1523-1747.2003.12321.x) | Follicles from uninvolved skin exhibited no microcomedonal features |
+| Tanning through p53, POMC and α-MSH | [Cui 2007](https://doi.org/10.1016/j.cell.2006.12.045) | UV induction of POMC/MSH in skin is directly controlled by p53 |
+| DNA damage builds up without burning | [Sheehan 2002](https://doi.org/10.1046/j.1523-1747.2002.01681.x) | DNA photodamage accumulates in both skin types with repeated, suberythemal doses |
+| Active vasodilation causes 80 to 90% of the rise in skin flow in heat | [Charkoudian 2003](https://doi.org/10.4065/78.5.603) | responsible for 80% to 90% of the substantial cutaneous vasodilation |
+| Cathelicidin in rosacea | [Yamasaki 2007](https://doi.org/10.1038/nm1616) | express abnormally high levels of cathelicidin in their facial skin |
+| Shine measured with polarised light | [Kohli 2021](https://doi.org/10.1007/s00403-020-02070-5) | a strong correlation between the quantitative skin surface oiliness measurements and the clinical assessments |
+| Elastic recovery falls from an early age, thickness and extensibility hold | [Escoffier 1989](https://doi.org/10.1016/0022-202x(89)90058-4) | the skin maintains its thickness and extensibility up to the seventh decade |
+| Botulinum toxin cuts SNARE proteins | [Monash 2025](https://doi.org/10.1111/jnc.70187) | The light chain cleaves SNARE proteins essential for synaptic vesicle fusion |
+| Twins with and without regular botulinum toxin | [Binder 2006](https://doi.org/10.1001/archfaci.8.6.426) | were not evident in the regularly treated twin but were evident in the minimally treated twin |
+| Midface fat lies lower, with a thicker bottom, in older heads | [Gierloff 2012](https://doi.org/10.1097/prs.0b013e3182362b96) | The sagittal diameter of the lower third of the compartments was higher |
+| Where the facial skeleton is lost | [Mendelson 2012](https://doi.org/10.1007/s00266-012-9904-3) | the superomedial and inferolateral aspects of the orbital rim, and the prejowl area of the mandible |
+| A jowl needs changes in several layers | [Pensalfini 2026](https://doi.org/10.1016/j.jid.2025.09.368) | although each is insufficient on its own |
+| Skin collagen, thickness and bone fall 1 to 2% a year after menopause | [Brincat 1987](https://pubmed.ncbi.nlm.nih.gov/3120067/) | a similar decline of between 1-2% per year after the menopause |
+| A flush comes from a narrow thermoneutral zone | [Freedman 2014](https://doi.org/10.1016/j.jsbmb.2013.08.010) | acting within a greatly reduced thermoneutral zone |
+| KNDy neurons in flushes, a hypothesis | [Rance 2013](https://doi.org/10.1016/j.yfrne.2013.07.003) | we hypothesize that KNDy neurons play a role in the mechanism of flushes |
+| The visual route, with the lateral geniculate nucleus | [Neuroscience Online, 2.15](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter15.html), full text | The vast majority of optic tract fibers terminate on neurons in the lateral geniculate nucleus |
+| The touch route, with the cuneate nucleus and medial lemniscus | [Neuroscience Online, 2.4](https://nba.uth.tmc.edu/neuroscience/m/s2/chapter04.html), full text | pass anteriorly and decussate to form the medial lemniscus |
+| The medial geniculate nucleus relays hearing | [OpenStax A&P 2e, 14.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing), full text | The medial geniculate nucleus of the thalamus receives the auditory information |
+| Pain and temperature cross in the spinal cord | [OpenStax A&P 2e, 14.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing), full text | in the spinothalamic pathway, it takes place in the spinal cord |
+| Reaction times in 1,469 adults | [Woods 2015](https://doi.org/10.3389/fnhum.2015.00131) | 231, 213 ms when corrected for hardware delays |
+| Conflict monitoring | [Botvinick 2001](https://doi.org/10.1037/0033-295x.108.3.624) | the demand for control may be evaluated in part by monitoring for conflicts |
+| Four parts of a wandering mind in meditation | [Hasenkamp 2012](https://doi.org/10.1016/j.neuroimage.2011.07.008) | in salience network regions during awareness of mind wandering |
+| Three to five chunks | [Cowan 2001](https://doi.org/10.1017/s0140525x01003922) | it is only three to five chunks |
+| Calcium activates kinases in LTP | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html), full text | activates various protein kinases, which then trigger long-term changes in synaptic strength |
+| CaMKII as a switch, a model | [Lisman 2001](https://doi.org/10.1016/s0896-6273(01)00364-6) | could function as an energy-efficient, bistable switch |
+| When abilities peak | [Hartshorne 2015](https://doi.org/10.1177/0956797614567339) | convergent evidence from 48,537 online participants |
+| Processing speed and ageing, a theory | [Salthouse 1996](https://doi.org/10.1037/0033-295x.103.3.403) | the limited time mechanism and the simultaneity mechanism |
+| Reappraisal: 48 studies | [Buhle 2014](https://doi.org/10.1093/cercor/bht154) | activated cognitive control regions and lateral temporal cortex, but not vmPFC |
+| Context changes how a face is read and looked at | [Aviezer 2008](https://doi.org/10.1111/j.1467-9280.2008.02148.x) | even by the first time the face is fixated |
+| Faces and emotions, the review | [Barrett 2019](https://doi.org/10.1177/1529100619832930) | more than what would be expected by chance |
+| Rumination and the default mode network: 14 studies | [Zhou 2020](https://doi.org/10.1016/j.neuroimage.2019.116287) | 14 fMRI studies comprising 286 healthy participants |
+| What makes repeated thought helpful | [Watkins 2008](https://doi.org/10.1037/0033-2909.134.2.163) | the level of construal (abstract vs. concrete processing) |
+| Discounting is hyperbola-like | [Green 2004](https://doi.org/10.1037/0033-2909.130.5.769) | the same form of hyperbola-like function describes discounting |
+| Where personal value is tracked | [Kable 2007](https://doi.org/10.1038/nn2007) | particularly the ventral striatum, medial prefrontal cortex and posterior cingulate cortex |
+| Dopamine and prediction errors, both signs | [Schultz 2016](https://doi.org/10.31887/dcns.2016.18.1/wschultz) | show depressed activity with less reward than predicted |
+| Value in the ventromedial prefrontal cortex and ventral striatum | [Bartra 2013](https://doi.org/10.1016/j.neuroimage.2013.02.063), as above | listed under Cognition |
+| Habits are triggered by what comes before | [Yin 2006](https://doi.org/10.1038/nrn1919) | as habitual responses to antecedent stimuli |
+| Rats, a spoiled reward and the dorsolateral striatum | [Yin 2004](https://doi.org/10.1111/j.1460-9568.2004.03095.x) | refrained from pressing the lever if the outcome was devalued |
+| CRH, cortisol and its feedback | [Herman 2016](https://doi.org/10.1002/cphy.c150015) | rapidly inhibit CRH neuronal activity via membrane glucocorticoid receptors |
+| Stress lowers prefrontal activity in a memory task | [Qin 2009](https://doi.org/10.1016/j.biopsych.2009.03.006) | significantly reduced WM-related activity in the dorsolateral prefrontal cortex |
+| Stress works by more than cortisol | [Shields 2016](https://doi.org/10.1016/j.neubiorev.2016.06.038) | stress works through mechanisms aside from or in addition to cortisol |
+| Slow oscillations, spindles and ripples | [Staresina 2015](https://doi.org/10.1038/nn.4119) | spindles were found to in turn cluster ripples in their troughs |
+| Brain flow rises to about 60% of maximal oxygen uptake | [Ogoh 2009](https://doi.org/10.1152/japplphysiol.00573.2009) | up to approximately 60% of maximal oxygen uptake |
+| Brain glucose use at 15.7 mmol/L | [Hasselbalch 2001](https://doi.org/10.1210/jcem.86.5.7490) | global CMR(glc) remained constant |
 
-That alertness is lowest at around 4 to 6 in the morning is taken from the brain page, not looked up again.
+Taken from the site's own pages, not looked up again: that alertness is lowest at around 4 to 6 in the morning, spindles of 11 to 16 Hz, flow that changes by about 3% for each mmHg of CO₂, GLUT1, and the ventral posterolateral nucleus for touch (brain page). The other numbers are calculated from the models: the share of UV let through, water lost, collagen index, possible sequences, discounting, the spread of 100 draws, and the glucose that reaches the brain.
+
+From memory: flow with the fourth power of the radius (Poiseuille), that language often favours one side, and that supply fails below a certain blood glucose.
 
 ## Not confirmed in a source
 

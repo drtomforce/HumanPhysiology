@@ -50,6 +50,7 @@ out.set("skin/skin.css", src("skin/skin.css"));
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`brain/${js}`, up(src(`brain/${js}`)));
   /* the source's links to the experiments of the same group: the bar's menu lists them already */
   out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [[/^  const group=menu[\s\S]*?(?=^  \$\("#position"\))/m, ""]], "brain/cognition.js"));
+  out.set("brain/deeper.js", src("brain/deeper.js"));   /* loaded by cognition.js when a note is first opened */
   out.set("brain/cognition.css", swap(src("brain/cognition.css"), [["#related,#stepNav{", "#stepNav{"], [/^#related\{.*\n#related a\{.*\n/m, ""], [/^  #related\{order.*\n/m, ""], [/^  #related\{display.*\n/m, ""], [/^nav a\{.*\nnav a:hover.*\nnav a\[aria-current\],/m, ""], [/^ nav a\{.*\n/m, ""]], "brain/cognition.css"));
   /* circuits.js draws its own signals, so the published brain needs only its anatomy */
   let model = out.get("brain/model.js");

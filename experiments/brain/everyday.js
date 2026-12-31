@@ -25,9 +25,6 @@ task.innerHTML=`
 <div class="ends"><span>18:00</span><span>06:30</span></div>
 <div class="scale">Sleep pressure <strong id="pressureValue"></strong><meter id="loadS"></meter></div>
 <small>Sleep pressure, the need for sleep, is one cause of fatigue. The percentage is a model scale. It cannot tell you how tired you are or whether you can drive.</small>`;
-$("#deeper").innerHTML=`<details class="deeper"><summary>Go deeper</summary>
-<p>Awake · S = 1 − (1 − S₀) e<sup>−t/18.2</sup><br>Asleep · S = S₀ e<sup>−t/4.2</sup></p>
-<p>S is sleep pressure, S₀ its level when you wake or fall asleep, and t the hours since. The time constants, 18.2 and 4.2 hours, come from slow waves in the EEG (<a href="https://doi.org/10.1152/ajpregu.1984.246.2.r161">Daan 1984</a>). This is Process S of the two-process model. The body clock, Process C, is not in the graph. It lowers alertness most at around 4 to 6 in the morning.</p></details>`;
 const wake=18.2, sleep=4.2;
 const a=Math.exp(-16.5/wake), b=Math.exp(-7.5/sleep);
 const evening=(1-a)/(1-a*b);

@@ -299,7 +299,7 @@ function plasticity(){
     <p><strong>1.</strong> Test the connection.</p>
     <button id="probe">Send test pulse</button>
     <p><strong>2.</strong> Try a burst alone. Then pair it with electrical activity in the receiving cell.</p>
-    <label><input id="depol" type="checkbox"> Depolarise the receiving cell</label>
+    <label><input id="depol" type="checkbox"> Make the receiving cell active (depolarise it)</label>
     <div class="fig-tools"><button class="primary" id="pair">Send burst</button></div>
     <p><strong>3.</strong> Repeat the same test pulse.</p>
     <div id="response"><span></span></div>
@@ -311,7 +311,7 @@ function plasticity(){
     $("#response span").style.width=strong?"85%":"42%";
     $("#strength").textContent=strong?"Test pulse · Enhanced response":"Test pulse · Baseline response";
     result.textContent=strong?
-      "The same test pulse now produces a stronger response. More AMPA receptors are available. This illustrates one form of long-term potentiation. A real skill involves many changing connections.":
+      "The same test pulse now produces a stronger response. More AMPA receptors are available. This lasting change is called long-term potentiation. A real skill involves many changing connections.":
       "This is the baseline. Glutamate activates AMPA receptors, producing a fast response. Can a burst change what happens to the next test pulse?";
   }
   $("#probe").onclick=test;
@@ -322,7 +322,7 @@ function plasticity(){
     $("#response span").style.width="0";
     $("#strength").textContent="Burst complete · Send a test pulse to compare";
     result.textContent=open?
-      "Depolarisation relieves the magnesium block. With glutamate bound, calcium can enter through NMDA receptors. This can lead to more AMPA receptors at the synapse. Test again.":
+      "The active cell pushes the magnesium out of the channel. With glutamate bound, calcium can enter through the NMDA receptors. This can lead to more AMPA receptors at the synapse. Test again.":
       "In this model magnesium blocks the NMDA channel during the burst. The burst alone leaves the connection unchanged.";
   };
   test();

@@ -112,9 +112,16 @@ async function organ(id, o, phone){
   if (!phone && id !== "throat"){
     for (const level of ["hs", "college"]){
       await pg.evaluate(l => OrganPage.set({ level: l }), level); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
+      const wrong = [], notes = new Set();   /* every experiment has a note of its own, and an open one fits */
+      for (const x of ids){
+        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`));
+        const f = inside(); await f.waitForLoadState("load"); const good = await soon(f, ([x, open]) => { const d = document.querySelectorAll(".deeper"); return document.querySelector("#experimentMenu").value === x && d.length === 1 && d[0].open === open && (!open || d[0].textContent.length > 300 && d[0].querySelector("a[href^=http]") && !/undefined|null/.test(d[0].textContent) && document.documentElement.scrollWidth <= innerWidth); }, [x, level === "college"]);
+        if (!good) wrong.push(x); notes.add(await f.locator(".deeper").textContent());
+      }
+      ok(!wrong.length && (level === "hs" || notes.size === o.count), `${tag}: Go deeper is ${level === "hs" ? "closed" : "open, with its own note,"} in every experiment at ${level} ${wrong.join(", ")}`);
       for (const [x, reset] of id === "skin" ? [["ingredients", "#inReset"], ["face", "#faceReset"]] : [["fatigue", "#reset"]]){
         await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`));
-        const f = inside(); await f.waitForLoadState("load"); await f.waitForSelector(".deeper", { state: "attached" }); const want = level === "college", is = v => soon(f, v => [...document.querySelectorAll(".deeper")].every(d => d.open === v && d.textContent.length > 200), v);
+        const f = inside(); await f.waitForLoadState("load"); await f.waitForSelector(".deeper", { state: "attached" }); const want = level === "college", is = v => soon(f, v => [...document.querySelectorAll(".deeper")].every(d => d.open === v && (!v || d.textContent.length > 200)), v);
         await f.waitForTimeout(100); const first = await is(want); await f.click(reset); await f.waitForTimeout(100); const again = await is(want);
         await f.click(".deeper summary"); await f.waitForTimeout(100); await f.click(reset); await f.waitForTimeout(100); const kept = await is(!want);
         ok(first && again && kept, `${tag}: ${x}: Go deeper is ${want ? "open" : "closed"} at ${level}, and stays as the reader leaves it`);
@@ -145,6 +152,7 @@ async function files(){
       if (f.endsWith(".html")){ most = Math.max(most, bytes); if (!/<meta name="robots" content="noindex">/.test(text)) bad.push(`${f} is not noindex`); }
     }
     ok(!bad.length, `${id}: every link of the experiments leads somewhere on the site ${bad.join(", ")}`);
+    if (id === "brain") ok(readFileSync(join(dir, "deeper.js")).length <= 20 * 1024 && !readFileSync(join(dir, "cognition.html"), "utf8").includes("deeper.js"), "brain: the notes are at most 20 KB, and not loaded with the page");
     ok(most <= o.kb * 1024, `${id}: the largest experiment is ${Math.round(most / 1024)} KB, at most ${o.kb}`);
   }
   const code = Object.keys(ORGANS).map(id => { const s = readFileSync(join(root, `organs/${id}.html`), "utf8"); return s.slice(s.indexOf("/* ----- EXPERIMENTS JS"), s.indexOf("/* ----- end of EXPERIMENTS JS")); });

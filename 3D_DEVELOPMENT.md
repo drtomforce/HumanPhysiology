@@ -174,9 +174,18 @@ The [adaptive rotation trial](lab/rotation/README.md) runs against the live page
 
 ## Queue
 
-**Adaptive rotation** — Blocked: sarcomere drag still exceeds 12 ms at 4×. Profile label placement during drag and check the first turn on a real phone. Eye Spin varies between runs. Recheck all figures together, review moving detail and the staged ledger before promotion. No further organ or ride has been selected.
+**Adaptive rotation** — Blocked: sarcomere drag still exceeds 12 ms at 4×. Profile label placement during drag and check the first turn on a real phone. Eye Spin varies between runs. Recheck all figures together, review moving detail and the staged ledger before promotion. The owner has selected the heart for the next model.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
+
+### Next model — coronary arteries and synchronised 12-lead ECG
+
+Extend the existing `Cor3D` view in a lab copy of [the heart page](organs/heart.html). Compare it side by side with the live reference using identical settings.
+
+- **Anatomy and motion.** Model the complete left and right coronary arterial trees from the aortic ostia through all named branches. Verify vessel courses, branching, taper, supplied territories and right, left and co-dominant anatomy against anatomical references. Keep vessels attached to the beating myocardium as it shortens, thickens, twists and relaxes. Check branch junctions and regional wall motion throughout the beat from multiple angles.
+- **Flow and disease.** Follow the site's heart rate, rhythm, contractility, coronary dominance and lesion controls beat by beat. Show pulsatile flow through each branch, including the predominance of left ventricular perfusion in diastole. Compare normal flow, partial stenosis and complete occlusion at each selectable site. Show the narrowed lumen and downstream effects. No forward flow may cross a complete blockage. Distinguish any modelled collateral supply.
+- **ECG overlay.** Superimpose a semi-transparent, labelled 12-lead ECG without obscuring vessels or blocking rotation and selection. Reuse `GRID12`, `Heart.ecg`, `Heart.stFor` and the page clock `Heart.S.t`. Preserve the physiological delays between electrical activation, contraction and coronary flow. Verify alignment with the page ECG through rhythm changes, pause, speed changes, reset and export.
+- **Prepare for owner merge.** Follow the [throat voice-box integration](organs/throat.html) and the promotion checklist below. Use one simulation and one set of controls across views. Preserve selection, settings and playback when switching views. Supply paired desktop and phone captures, anatomy and timing references, known simplifications, performance measurements and integration notes. Add regression cases for rhythm, stenosis, occlusion and synchronisation alongside `node tests/heart-ecg-check.mjs` and `node tests/scenario-check.mjs heart`. Leave promotion to the owner.
 
 ### Owner review — the promoted rides
 

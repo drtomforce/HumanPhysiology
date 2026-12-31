@@ -104,11 +104,10 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  const most = /^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : 60000, heavy = own > most ? `Too large: ${own}, the limit is ${most}` : "";
-  // a ride in development is checked to the end, and still fails for its size
-  assert((!heavy || spec.script) && view <= 34300, `${heavy}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10300, "The full view is too large");
+  const most = /^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : spec.name.startsWith("microbiome") ? 80000 /* allowed by the owner */ : 60000;
+  assert(own <= most && view <= 34300, `Too large: ${own} of ${most}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10300, "The full view is too large");
 
-  const errors = heavy ? [heavy] : [], open = async (options, query = "?fixed") => {
+  const errors = [], open = async (options, query = "?fixed") => {
     const page = await browser.newPage(options); page.setDefaultTimeout(8000);
     page.on("pageerror", e => errors.push(e.stack)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
     await page.goto(`${base}/${spec.folder}/${spec.file}${query}${spec.hash || ""}`); return page;

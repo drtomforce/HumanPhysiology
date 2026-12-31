@@ -90,7 +90,7 @@ Illustrative:
 - `lining.js` is the lining with its two layers of mucus (1 is about 10 µm).
 - `microbiome.js` joins the scenes, with the card and the gauge.
 
-**Too large:** 79 KB, and a ride may have 60. The check goes through to the end and then fails for this. The owner decides: a higher limit, as for the electric current, or fewer scenes.
+It has 79 KB. The owner allowed this ride 80 KB instead of 60, for its many kinds of scene.
 
 Illustrative:
 

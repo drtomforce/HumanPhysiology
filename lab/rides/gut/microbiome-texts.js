@@ -1,7 +1,11 @@
-// The first two are word for word from organs/gut.html. The last two are new, from lab/microbiome-ride-script.md (high school).
+// The high school texts of lab/microbiome-ride-script.md, word for word.
 const STOPS = {
-  icv: ["Ileocaecal valve", "It lets contents into the colon a little at a time and stops colonic bacteria flowing back into the small intestine."],
-  caecum: ["Caecum", "The caecum receives about 1.5 litres of liquid contents a day. Fermentation by bacteria is most active here."],
+  spore: ["A spore in the stomach", "C. difficile spreads as spores, a dormant form with a tough coat. People swallow them from hands and surfaces. Stomach acid kills the active form of this bacterium, but not the spore, which passes through the pylorus unharmed."],
+  wake: ["Bile wakes the spore", "Bile salts, helped by the amino acid glycine, tell the spore that it is inside a gut. It germinates: it takes up water, sheds its coat and becomes an active bacterium that can feed and divide."],
   crowd: ["Into the crowd", "About 38 trillion bacteria live in and on you, nearly all of them in the colon. That is roughly as many as your own cells. A healthy community fills the space and uses the food, which makes it hard for a newcomer to settle. This is called colonisation resistance."],
+  hungry: ["Nothing left to eat", "Resident bacteria use up the sugars and amino acids that C. difficile needs. Some also change bile acids into forms that stop it growing, at least in the laboratory, and some make their own antibiotics. Scientists are still working out which of these matters most."],
+  neighbours: ["Good neighbours", "Bacteria break down fibre together: some cut it up, and others turn the pieces into short-chain fatty acids. One of these, butyrate, is the main fuel of the cells that line the colon. A well-fed lining is a stronger wall."],
+  wall: ["The slippery wall", "The colon’s mucus has two layers. Bacteria live in the loose outer one, but the dense inner one keeps them off the cells. Goblet cells renew it all the time. Antibodies called IgA stick to bacteria and help to hold them away from the wall."],
+  swept: ["Swept out", "With no food and nowhere to settle, the bacterium is carried out in the stool. Many people meet C. difficile and never fall ill. Some healthy adults even carry it for a while without knowing."],
   thinned: ["A thinned-out colon", "Antibiotics can’t tell harmful bacteria from helpful ones. Many residents are gone, and with them much of the colon’s resistance to newcomers. The risk of C. difficile infection is highest during the course and in the month after it."],
 };

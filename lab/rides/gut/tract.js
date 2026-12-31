@@ -29,11 +29,11 @@ const Tract = (() => {
   /* ---- the waves of the stomach: each starts high on the body and reaches the pylorus 14 s later, closing more tightly on its way ---- */
   const TRAVEL = 14, squeeze = (force, sec) => (u, t) => { const x = (u - .45) / .55; return x <= 0 ? 0 : lerp(.12, .5, smooth(0, .9, x)) * force(sec(t) - TRAVEL * x); };
   /* ---- 2 mixing: a minute in the body of the stomach ---- */
-  function mixing(){
-    const F = 5, wave = Recording.stretch("stomach", .4, 80, 40), sec = t => t * 30 * F, belly = stomach({ volume: Recording.at("vol", 1), narrow: squeeze(wave.force, sec) }); belly.pose(0);
+  function mixing(MINUTE = .4){
+    const F = 5, wave = Recording.stretch("stomach", MINUTE, 80, 40), sec = t => t * 30 * F, belly = stomach({ volume: Recording.at("vol", MINUTE + .6), narrow: squeeze(wave.force, sec) }); belly.pose(0);
     const way = [[1.72, 2.05, -.24], [2.0, 1.74, -.14], [2.15, 1.36, -.06], [2.2, 1, 0], [2.16, .62, .03], [2.02, .22, .08], [1.78, -.18, .17], ...[.7, .74, .78, .82].map(belly.centre)];
     const path = Ride.makePath(way.map(fixed), place), T = 60 / 30 / F, position = keys([[0, LAG + .05], [T * .5, LAG + .85], [T, path.length - .75]]);
-    return scene({ rooms: [{ id: "stomach", meshes: [belly.mesh], colour: colour("stomach"), holds: belly.holds }], portals: [], doors: [], path, position, roomAt: () => "stomach", lag: LAG, up: [0, 0, 1], belly, wave, pose: t => belly.pose(t), stops: [{ id: "stomachCarb", t: 0, still: T * .5 }], map: along(path, position) }, F, 60, .4);
+    return scene({ rooms: [{ id: "stomach", meshes: [belly.mesh], colour: colour("stomach"), holds: belly.holds }], portals: [], doors: [], path, position, roomAt: () => "stomach", lag: LAG, up: [0, 0, 1], belly, wave, pose: t => belly.pose(t), stops: [{ id: "stomachCarb", t: 0, still: T * .5 }], map: along(path, position) }, F, 60, MINUTE);
   }
 
   /* ---- 3 the way out: the antrum squeezes, and the pylorus opens between its waves ---- */
@@ -41,8 +41,8 @@ const Tract = (() => {
   /* folds of the lining across the way, from the second part of the duodenum on */
   const rings = (from, s) => 1 - .2 * smooth(from, from + .5, s) * Math.pow(.5 + .5 * Math.cos(s * 2 * Math.PI / .22), 2);
   const narrowed = (s, bite, force) => 1 - .55 * force * Math.max(1 - smooth(bite - LAG - .3, bite - LAG - .12, s), smooth(bite + .3, bite + .6, s) * Math.pow(Math.sin(s * 4.5), 2));
-  function emptying(){
-    const F = 3, SECONDS = 45, MINUTE = 34.6, wave = Recording.stretch("stomach", MINUTE, SECONDS, 40), duo = Recording.stretch("duodenum", MINUTE, SECONDS), sec = t => t * 30 * F, belly = stomach({ volume: Recording.at("vol", 35), narrow: squeeze(wave.force, sec) }); belly.pose(0);
+  function emptying(MINUTE = 34.6){
+    const F = 3, SECONDS = 45, wave = Recording.stretch("stomach", MINUTE, SECONDS, 40), duo = Recording.stretch("duodenum", MINUTE, SECONDS), sec = t => t * 30 * F, belly = stomach({ volume: Recording.at("vol", MINUTE + .4), narrow: squeeze(wave.force, sec) }); belly.pose(0);
     const way = [...[.7, .75, .8, .85, .9, .95].map(belly.centre), exitAt, [-.84, .06, -.17], [-1.0, .03, -.22], [-1.14, -.11, -.3], ...smallWay.slice(4, 13)], path = Ride.makePath(way.map(fixed), place), door = path.stop[6];
     /* the muscle ring is shut as each wave arrives, and while nothing leaves the stomach */
     const opens = s => (Recording.emptying(MINUTE + s / 60) > 0 ? 1 : 0) * (1 - smooth(.02, .2, Math.max(wave.force(s - TRAVEL), wave.force(s - TRAVEL + .8)))), arrive = wave.starts.find(s => s > 0) + TRAVEL, T = SECONDS / 30 / F, go = (arrive + 11.4) / 30 / F;
@@ -62,12 +62,12 @@ const Tract = (() => {
     const tube = bowel({ way, radius: s => r * rings(fold, s) * narrowed(s, position(now), muscle.force(sec(now))), folds: star(3, .03), back: .7, ahead: 1.5 });
     return scene({ rooms: [{ id, meshes: [tube.mesh], colour: colour(id), holds: tube.holds }], portals: [], doors: [], path, position, roomAt: () => id, lag: LAG, up: [0, 0, 1], muscle, tube, pose(t){ now = t; tube.pose(position(t) - LAG, t); }, stops: stops(reached(position, 0, T), T), map: along(path, position) }, faster, seconds, minute);
   }
-  function duodenum(){
-    const ampulla = big(S.papilla), out = bowelScene({ id: "duodenum", from: 4, to: 28, faster: 5, seconds: 75, minute: 35.8, fold: -1, r: .2, stops: (when, T) => [{ id: "duodenumCarb", t: 0, still: T * .15 }, { id: "ampulla", t: 0 }] });
+  function duodenum(MINUTE = 35.8){
+    const ampulla = big(S.papilla), out = bowelScene({ id: "duodenum", from: 4, to: 28, faster: 5, seconds: 75, minute: MINUTE, fold: -1, r: .2, stops: (when, T) => [{ id: "duodenumCarb", t: 0, still: T * .15 }, { id: "ampulla", t: 0 }] });
     /* the papilla is on the inner side of the C, where the ducts of the liver and pancreas arrive */
     const near = out.tube.axis.reduce((a, b) => Math.hypot(...v3.sub(b.c, ampulla)) < Math.hypot(...v3.sub(a.c, ampulla)) ? b : a), side = v3.norm(v3.sub([1, .1, -.15], v3.mul(near.d, v3.dot([1, .1, -.15], near.d)))), r = .05, mouth = v3.add(near.c, v3.mul(side, .165)), duct = Rooms.tube([v3.add(mouth, v3.mul(side, -.03)), v3.add(mouth, v3.mul(side, .1)), v3.add(mouth, v3.add(v3.mul(side, .3), [0, .15, 0])), v3.add(mouth, v3.add(v3.mul(side, .4), [0, .4, 0]))], t => .06 * (1 - smooth(.85, 1, t)) + .001, 9, 10);
     out.rooms.push({ id: "papilla", meshes: [duct.mesh], colour: colour("duct"), holds: p => Rooms.within(duct.axis, p) });
-    out.portals.push({ id: "ampulla", rooms: ["duodenum", "papilla"], centre: fixed(mouth), towards: fixed(v3.add(mouth, side)), r, valve: { kind: "sl", leaflets: 4, open: t => Recording.oddi(35.8 + out.sec(t) / 60) } });
+    out.portals.push({ id: "ampulla", rooms: ["duodenum", "papilla"], centre: fixed(mouth), towards: fixed(v3.add(mouth, side)), r, valve: { kind: "sl", leaflets: 4, open: t => Recording.oddi(MINUTE + out.sec(t) / 60) } });
     const when = reached(out.position, 0, out.end); out.stops[1].t = when(near.s - .42); out.stops[1].still = when(near.s - .1);
     return Object.assign(out, { mouth: { p: mouth, side, s: near.s } });
   }

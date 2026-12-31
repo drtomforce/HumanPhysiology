@@ -1,6 +1,6 @@
 # War of the microbiome: script for review
 
-**How your resident microbes hold the line.** A gut ride and its twin. Nothing is built yet: this is the words, the pictures and the evidence, for the owner to change first.
+**How your resident microbes hold the line.** A gut ride and its twin. The healthy ride is built in the lab, the twin only up to its third stop. This is the words, the pictures and the evidence, for the owner to change first.
 
 - **The traveller:** one spore of *Clostridioides difficile*, which wakes on the way and becomes a rod-shaped bacterium.
 - **The ride** (`microbiome.html`): a healthy gut. Seven stops. The invader fails.
@@ -34,7 +34,7 @@
 ### 1. A spore in the stomach
 
 *Picture:* the starch ride's stomach. The traveller is a small, thick-coated oval. A few ordinary *C. difficile* rods swallowed with it lose their shape and fade, and the spore does not change.
-*Clock:* 0 min, then the pylorus at 35 min, as for the bite of bread. *Gauge:* pH.
+*Clock:* about 90 min. In the first 35 minutes food keeps the pH near 5, where active cells survive too, so the ride shows the stomach later, at a pH of about 2 (the page's model). *Gauge:* pH.
 
 - **Middle school:** This tiny capsule is a spore: a germ that is fast asleep in a tough coat. Stomach acid kills many germs, but it can’t get through the coat. The spore rides on.
 - **High school:** *C. difficile* spreads as spores, a dormant form with a tough coat. People swallow them from hands and surfaces. Stomach acid kills the active form of this bacterium, but not the spore, which passes through the pylorus unharmed.

@@ -81,19 +81,24 @@ Illustrative:
 
 ## War of the microbiome, in `gut/` (in development)
 
-`microbiome.html` is one scene so far, the way into the crowd (stop 3 of `lab/microbiome-ride-script.md`): through the ileocaecal valve, along the caecum, then among the bacteria. `#antibiotics` shows the same way after a course of antibiotics. The page builds one gut at a time, so changing between them loads it again.
+`microbiome.html` follows a spore of *C. difficile* through a healthy gut, in the seven stops of `lab/microbiome-ride-script.md`. `#antibiotics` shows the twin, so far only its first three stops. The page builds one gut at a time, so changing between them loads it again. Its words are the script's high school texts; the other three levels come from the page that shows the ride.
 
-- `microbes.js` holds the community of `organs/gut.html`, copied unchanged between two marks. The groups, their shares and the number of species come from it.
-- `colon.js` is the end of the ileum, the valve and the caecum (1 is about 9 cm).
-- `crowd.js` is the crowd (1 is about 4 µm): 1,750 bacteria in a box that moves on with the eye. One that leaves on one side comes in on the other, hidden in the haze. Beyond 1.7 they are painted together, by colour and depth. Nearer ones are drawn one by one, in order with the traveller. No list or bacterium is made anew for a picture, only the colours of the haze.
-- `microbiome.js` joins the two scenes, with the card and the gauge.
+- `spore.js` is the traveller and what happens to it: asleep in the stomach, woken, hungry, held off and carried out. The stomach and small intestine are those of `tract.js`, which can now start at another minute.
+- `microbes.js` holds the community of `organs/gut.html`, copied unchanged between two marks: groups, shares, number of species, butyrate.
+- `colon.js` is the ileocaecal valve and caecum, the way through the sigmoid colon (1 is about 9 cm), and the whole gut at the end, which is the model of Outside.
+- `crowd.js` is the crowd (1 is about 4 µm): 1,750 bacteria in a box that moves on with the eye. One that leaves on one side comes in on the other, hidden in the haze. Beyond 1.7 they are painted together, by colour and depth. Nearer ones are drawn one by one, in order with the traveller.
+- `lining.js` is the lining with its two layers of mucus (1 is about 10 µm).
+- `microbiome.js` joins the scenes, with the card and the gauge.
+
+**Too large:** 79 KB, and a ride may have 60. The check goes through to the end and then fails for this. The owner decides: a higher limit, as for the electric current, or fewer scenes.
 
 Illustrative:
 
+- The stomach is shown 90 minutes after the meal. Before that the page's model has a pH near 5, where active cells survive about as well as in buffer (Jump et al. 2007).
 - The healthy crowd is about as dense as stool, 10¹¹ bacteria per gram (Sender et al. 2016). The caecum itself holds fewer. Room is left along the way, so that the traveller can be seen.
 - After antibiotics one in eight is left, chosen for the picture. In patients with the infection the main groups were 100 to 1,000 times fewer than in healthy people (Louie et al. 2012), which would leave nothing to see. The shares of the groups are the page's.
-- Sizes and shapes of the bacteria, the specks of food and the light are drawn to be told apart. The sizes are not checked against a source.
-- The time since the swallow, and the shape of the pouches and folds.
+- Bacteria, spores, molecules and IgA are drawn to be told apart. Their sizes are not checked against a source, and molecules are far too large. The inner mucus is drawn far too thin, the crypts are left out, and goblet cells are placed by eye.
+- "Its growth" is not a measurement: it falls to none over the scene. The times past the stomach, and how fast the close-ups run, are estimates.
 
 ## The kidney's rides, in `kidneys/`
 

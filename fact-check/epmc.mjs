@@ -31,7 +31,7 @@ export const getJSON = url => get(url, "application/json", "json");
 export const getText = url => get(url, "application/xml,text/xml,*/*", "text");
 
 /* ---------- cache: fact-check/cache/ (git-ignored), so a second look doesn't fetch again ---------- */
-const CACHE = join(dirname(fileURLToPath(import.meta.url)), "cache");
+const CACHE = process.env.FACT_CHECK_CACHE || join(dirname(fileURLToPath(import.meta.url)), "cache");
 const cacheFile = key => join(CACHE, key.replace(/[^A-Za-z0-9._-]+/g, "_") + ".json");
 export async function cached(key, maxAgeDays, load){
   const f = cacheFile(key);
@@ -65,7 +65,26 @@ export async function recordFor(ids, maxAgeDays = 30){
   }
   return null;
 }
-export const fullTextXML = (pmcid, maxAgeDays = 30) => cached(`fulltext-${pmcid}`, maxAgeDays, () => getText(fullTextUrl(pmcid)).catch(e => { if (/^500 /.test(e.message)) return null; throw e; }));
+/* A paper's full text; null when Europe PMC has none for it. It answers 500 (not 404) for some papers without one, and
+   for every paper while the service is down, so after a failure a paper known to have full text is asked for: if that
+   fails too, the service is down, and this throws rather than call the text missing. For the next few minutes other
+   papers then fail at once instead of each running through its retries. */
+const KNOWN_FULL_TEXT = "PMC5489132", DOWN_FOR = 5 * 60000;
+let downUntil = 0;
+const downError = () => new Error("Europe PMC's full-text service is not answering");
+async function fullTextServiceUp(){
+  try { const res = await fetch(fullTextUrl(KNOWN_FULL_TEXT), { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20000) }); return res.ok && (await res.text()).includes("<body"); }
+  catch { return false; }
+}
+export const fullTextXML = (pmcid, maxAgeDays = 30) => cached(`fulltext-${pmcid}`, maxAgeDays, async () => {
+  if (Date.now() < downUntil) throw downError();
+  try { return await getText(fullTextUrl(pmcid)); }
+  catch (e){
+    if (!await fullTextServiceUp()){ downUntil = Date.now() + DOWN_FOR; throw downError(); }
+    if (/^500 /.test(e.message)) return null;
+    throw e;
+  }
+});
 
 /* free to read in Europe PMC (inEPMC), and machine-readable full text (the open-access subset, isOpenAccess) */
 export const access = r => ({ free: r?.inEPMC === "Y" || r?.inPMC === "Y", openSubset: r?.isOpenAccess === "Y" });
@@ -265,6 +284,7 @@ export async function checkQuote(url, quote, source = {}, maxAgeDays = 30){
   if (!hit && ref.shows === "full"){
     if (access(r).openSubset && r.pmcid){
       let xml; try { xml = await fullTextXML(r.pmcid, maxAgeDays); } catch (e){ return { state: "error", why: e.message }; }
+      if (!xml) return { state: "unchecked", why: "not in the abstract, and Europe PMC has no full text for this paper to search" };
       hit = locate(fullTextUnits(xml), quote)[0]; searched = "the abstract and the open full text";
     } else return { state: "unchecked", why: "not in the abstract, and the full text isn't in Europe PMC's open-access subset, so it can't be read here" };
   }

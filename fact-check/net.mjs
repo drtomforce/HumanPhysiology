@@ -36,6 +36,26 @@ export function proxyConnect(host, timeoutMs = 10000){
   });
 }
 
+/* Is a look-up link alive? { state, code, error?, final? }: "ok"; "login" for 401 / 402 / 403 / 429 (the server answered
+   but wants a login or blocks robots; a person can still follow it); "blocked" (whyFailed, below); else "broken".
+   A link that gave no answer, or a server error, gets a second and longer try, on its own: a slow site isn't a dead one. */
+async function probeOnce(url, timeoutMs){
+  try {
+    const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs), headers: { "user-agent": "Mozilla/5.0 (compatible; fact-check link checker)", accept: "text/html,application/pdf,*/*" } });
+    res.body?.cancel?.();
+    const state = res.ok ? "ok" : [401, 402, 403, 429].includes(res.status) ? "login" : "broken";
+    return { state, code: res.status, final: res.url !== url ? res.url : undefined };
+  } catch (e){ return { code: 0, ...(await whyFailed(url, e)) }; }
+}
+export async function probeLinks(urls, { first = 20000, second = 40000 } = {}){
+  const out = {};
+  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(async u => { out[u] = await probeOnce(u, first); }));
+  for (const u of urls) if (out[u].state === "broken" && (out[u].code === 0 || out[u].code >= 500)) out[u] = await probeOnce(u, second);
+  return out;
+}
+/* does --check-links fetch this one? Its last result (from links.json) is missing, "broken", or too old */
+export const linkDue = (last, ageDays, maxAgeDays) => !last || last.state === "broken" || !(ageDays < maxAgeDays);
+
 /* After a fetch threw (no HTTP response at all): why?
      { state: "blocked", error }  the proxy refuses the host: this environment's network policy, not the link
      { state: "broken", error }   anything else (DNS failure, refused, timeout), with a hint when Node bypassed the proxy */

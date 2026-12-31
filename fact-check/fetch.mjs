@@ -156,16 +156,20 @@ console.log(`  to read:   ${readingUrls(r).join("  ")}`);
 if (s.id && s.accessField == null) console.log(`  sources.json has no "access" for ${s.id}: ${acc.free ? 'set it to "open"' : '"subscription", unless the publisher\'s site has it free (then "open")'}`);
 
 const abs = abstractUnits(r);
-let full = [];
-if ((flag("--full") || finds.length) && acc.openSubset && r.pmcid) full = fullTextUnits(await fullTextXML(r.pmcid, maxAge));
+let full = [], noFull = "";   /* noFull: why an open paper's full text couldn't be read */
+if ((flag("--full") || finds.length) && acc.openSubset && r.pmcid){
+  try { const xml = await fullTextXML(r.pmcid, maxAge); if (xml) full = fullTextUnits(xml); else noFull = "Europe PMC has no full text for this paper"; }
+  catch (e){ noFull = `${e.message}: try again later`; }
+}
 if (!finds.length){
   console.log(abs.length ? "\nAbstract:" : "\nNo abstract in Europe PMC.");
   for (const u of abs) console.log(`  [${u.where}]\n${wrap(u.text)}`);
   if (flag("--full")){
     if (!acc.openSubset) console.log("\nNo full text: the paper isn't in Europe PMC's open-access subset.");
+    else if (noFull) console.log(`\nFull text not read: ${noFull}.`);
     else { console.log(`\nFull text (${full.length} paragraphs, captions and table rows):`); for (const u of full) console.log(`  [${u.where}]\n${wrap(u.text)}`); }
   }
-  process.exit(0);
+  process.exit(flag("--full") && noFull ? 1 : 0);
 }
 
 /* ---------- --find ---------- */
@@ -177,6 +181,7 @@ for (const q of finds){
   const url = inAbs[0] ? abstractUrl(r.pmid) : fullTextUrl(r.pmcid);
   if (!hit){
     missingN++;
+    if (noFull){ console.log(`NOT CHECKED: "${q}"\n  not in the abstract, and the full text couldn't be read (${noFull}). This says nothing about the quote.`); continue; }
     console.log(`NOT FOUND: "${q}"\n  not in the abstract${acc.openSubset ? " or the open full text" : " (the full text isn't open here)"}. Don't cite it as a look-up from this source.`);
     continue;
   }

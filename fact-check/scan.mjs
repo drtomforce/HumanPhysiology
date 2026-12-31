@@ -58,7 +58,8 @@
      node fact-check/scan.mjs --check-quotes      for every look-up linked to a paper in Europe PMC, PubMed or PMC: is its
                                                   quote in that paper's text, and is it the paper its source id names?
      node fact-check/scan.mjs --check-links       fetch every look-up link in the selection and report dead ones
-         [--max-age <days>]                       (only links not checked in the last 30 days; results in
+         [--max-age <days>]                       (links not checked in the last 30 days, or broken
+                                                  when last checked; results in
                                                   fact-check/links.json)
      node fact-check/scan.mjs --recheck-stats     re-check and verification results by page, batch, method, checker
      node fact-check/scan.mjs --sources           each source with how many rows looked it up or recalled it,
@@ -78,7 +79,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, appendFileSync } 
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { useEnvProxy, whyFailed } from "./net.mjs";
+import { useEnvProxy, probeLinks, linkDue } from "./net.mjs";
 import { checkQuote, citeDoi, paperFromUrl } from "./epmc.mjs";
 import { checkPageQuote } from "./pages.mjs";
 /* a look-up's quote against what its link shows: a paper (Europe PMC, PubMed, PMC) or an open textbook page */
@@ -162,23 +163,12 @@ function die(msg){ console.error(msg); process.exit(2); }
 
 /* ---------- links: a look-up citation must carry a link that works for a verifier ---------- */
 const links = existsSync(LINKS) ? JSON.parse(readFileSync(LINKS, "utf8")) : {};
-async function probe(url){
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
-  try {
-    const res = await fetch(url, { redirect: "follow", signal: ctl.signal, headers: { "user-agent": "Mozilla/5.0 (compatible; fact-check link checker)", accept: "text/html,application/pdf,*/*" } });
-    res.body?.cancel?.();
-    /* 401 / 403 / 429: the server answered but wants a login or blocks robots; a person can still follow it */
-    const state = res.ok ? "ok" : [401, 402, 403, 429].includes(res.status) ? "login" : "broken";
-    return { state, code: res.status, final: res.url !== url ? res.url : undefined };
-  } catch (e){ return { code: 0, ...(await whyFailed(url, e)) }; } /* "blocked": the proxy won't let this environment reach the host */
-  finally { clearTimeout(timer); }
-}
 async function probeAll(urls){
-  const out = {};
-  for (let i = 0; i < urls.length; i += 6) await Promise.all(urls.slice(i, i + 6).map(async u => {
-    out[u] = { ...(await probe(u)), checked: new Date().toISOString().slice(0, 10) };
+  const out = await probeLinks(urls), checked = new Date().toISOString().slice(0, 10);
+  for (const u of urls){
+    out[u].checked = checked;
     if (out[u].state !== "blocked") links[u] = out[u]; /* not recorded: still due for a check from an environment that allows the host */
-  }));
+  }
   writeFileSync(LINKS, JSON.stringify(Object.fromEntries(Object.entries(links).sort()), null, 1) + "\n");
   return out;
 }
@@ -677,10 +667,12 @@ if (flag("--check-quotes")){
   for (const [page, rows] of Object.entries(ledger.pages)) if (selected(page)) for (const [key, row] of Object.entries(rows))
     for (const c of row.src || []) if (typeof c === "object" && keyed(key) && rowOk(row)) todo.push({ page, key, c });
   let checked = 0, other = 0;
-  const bad = [], unchecked = [], loose = [];
+  const bad = [], unchecked = [], loose = [], unreached = [];
   for (const t of todo){
     const r = await checkLookup(t.c.url, t.c.quote, t.c.id);
     if (!r){ other++; continue; }
+    /* the service didn't answer: that says nothing about the quote (--mark refuses it, so a new quote is always checked) */
+    if (r.state === "error"){ unreached.push(`${t.page} ${t.key} (${t.c.id}): ${r.why}`); continue; }
     checked++;
     const why = quoteProblem(r);
     /* not verbatim (case or punctuation only) is a warning here: the passage is there; --mark refuses it for new quotes */
@@ -688,10 +680,11 @@ if (flag("--check-quotes")){
     else if (why) bad.push(`${t.page} ${t.key} (${t.c.id}:${t.c.at}): ${why}\n      quote: ${JSON.stringify(t.c.quote)}\n      url:   ${t.c.url}`);
     else if (r.state === "unchecked") unchecked.push(`${t.page} ${t.key} (${t.c.id}): ${r.why}`);
   }
-  console.log(`Quotes: ${todo.length} look-up citation(s) in the selection; ${checked} link to a paper (Europe PMC, PubMed, PMC) or an open textbook page (OpenStax, Klabunde, Neuroscience Online) and were checked, ${other} link elsewhere. ${bad.length} problem(s).`);
+  console.log(`Quotes: ${todo.length} look-up citation(s) in the selection; ${checked} link to a paper (Europe PMC, PubMed, PMC) or an open textbook page (OpenStax, Klabunde, Neuroscience Online) and were checked, ${other} link elsewhere${unreached.length ? `, ${unreached.length} NOT CHECKED (no answer from the site)` : ""}. ${bad.length} problem(s).`);
   if (bad.length) console.log("\n" + bad.join("\n\n"));
   if (loose.length) console.log(`\n${loose.length} quote(s) differ from the source only in case, spacing or punctuation (re-cite with the source's wording when the row is next checked):\n  ` + loose.join("\n  "));
   if (unchecked.length) console.log(`\n${unchecked.length} couldn't be checked (closed full text, or a robot check):\n  ` + unchecked.join("\n  "));
+  if (unreached.length) console.log(`\n${unreached.length} not checked, because the site didn't answer; run --check-quotes again later:\n  ` + unreached.join("\n  "));
   process.exit(bad.length ? 1 : 0);
 }
 
@@ -700,7 +693,7 @@ if (flag("--check-links")){
   const maxAge = Number(one("--max-age") ?? 30), uses = {};
   for (const [page, rows] of Object.entries(ledger.pages)) if (selected(page)) for (const [key, row] of Object.entries(rows))
     for (const c of row.src || []) if (typeof c === "object" && keyed(key) && rowOk(row)) (uses[c.url] ||= []).push(`${page} ${key} (${c.id})`);
-  const due = Object.keys(uses).filter(u => !(links[u] && days(links[u].checked, today) < maxAge));
+  const due = Object.keys(uses).filter(u => linkDue(links[u], links[u] && days(links[u].checked, today), maxAge));
   const res = await probeAll(due);
   const bad = Object.entries(uses).filter(([u]) => (res[u] || links[u])?.state === "broken");
   const blocked = due.filter(u => res[u]?.state === "blocked");

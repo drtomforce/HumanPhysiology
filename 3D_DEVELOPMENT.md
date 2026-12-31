@@ -171,7 +171,7 @@ The rides are on the main site, in `rides/`. Notes still open for the owner:
 
 Measure Spin on a real phone for pancreas, spleen, eyes, ears, gut, muscles, skin and throat. On an idle cloud machine, turning takes 9 ms per frame on a desktop and 38 ms at 4× for the skin, 6 and 30 for the swallow, and 11–15 and 25–47 for the voice box: over the budget. Not turning, all three are within it (the voice box 1.0–2.6 and 2.5–9.4). They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all eight, and the check compares the copies.
 
-The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. In [pass eight](lab/rotation/results.md), matched sarcomere turns at 390 px and 4× slowdown fell from 16.02 to 8.35 ms per redraw. Drag with the simulation running still exceeds the budget. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
+The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. Since [pass nine](lab/rotation/results.md) the turning view looks like the still one, and coarsens only when frames stay slow. Every figure draws faster than live, but most still exceed the budget at 4× slowdown. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
 
 ## Queue
 

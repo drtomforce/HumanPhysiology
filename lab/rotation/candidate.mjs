@@ -15,27 +15,24 @@ export function candidate(name,html){
     edit('  let fixedKey="", slowKey="", seen="", settle=0, moving=false;',`  let fixedKey="", slowKey="", moving=false;
   let shellKey="", tissueKey="", shellFaces=0;`);
     edit('scale=window.__exportDpr?px:turning?min(px,low?.8:1):min(px,1.6);',
-         'scale=window.__exportDpr?px:turning?min(px,cam.detail===2?.38:.62):min(px,1.6);');
+         'scale=window.__exportDpr?px:turning?min(px,cam.detail===1?1.6:cam.detail===2?(normalLow?.8:1):.62):min(px,1.6);');
     edit('  const low=matchMedia("(max-width:700px)").matches;\n  const {sin,cos,PI,exp', '  let low=matchMedia("(max-width:700px)").matches;\n  const normalLow=low;\n  const {sin,cos,PI,exp');
-    edit('  function grid(list,part,n,m,fn,wrap=false,o={}){',`  function grid(list,part,n,m,fn,wrap=false,o={}){
-    // Retain every anatomical row and an even number of columns for the cut.
-    if(moving && cam.detail===2 && n>=10) n=2*Math.round(n/3);`);
     const start=html.indexOf('    const {w,h}=canvas, eye=');
     const end=html.indexOf('    }else if(inside()) bring(held);',start);
     if(start<0 || end<0) throw Error("Check larynx cache");
     edit(html.slice(start,end),`    const {w,h}=canvas, eye=[cam.yaw,cam.pitch].join();
     moving=!!cam.detail && !window.__exportDpr;
-    low=normalLow || moving;
+    low=normalLow || cam.detail===3;
     const fresh=size(moving), look=[eye,W,H,view,selected,moving].join("|"), a=look+"|"+pose.fixedKey, b=a+"|"+pose.slowKey;
     scene.begin(W,H,frame());
     const changed=moving||fresh||a!==fixedKey;
     if(changed){
-      const shape=view+"|"+pose.fixedKey+"|"+low+"|"+cam.detail;
+      const shape=view+"|"+pose.fixedKey+"|"+low;
       if(shape!==shellKey){
         faces=0; buildFixed(); shellFaces=faces; shellKey=shape; tissueKey="";
       }
       pixels.fill(0); depth.fill(-Infinity); ids.fill(0);
-      for(const m of low0) render(m);
+      if(!moving) for(const m of low0) render(m);
       // A turning view will not reuse the depth buffer at the next angle.
       if(!moving) still=keep(still);
       fixedKey=a; slowKey="";
@@ -46,7 +43,10 @@ export function candidate(name,html){
       if(shape!==tissueKey){
         faces=shellFaces; buildSlow(); buildFolds(); tissueKey=shape;
       }
-      for(const m of slow) if(!m.ghost) render(m);
+      // Near surfaces first, so that hidden pixels fail the depth test
+      // before they are coloured. The depth buffer gives the same picture.
+      if(moving) for(const m of nearFirst([...low0,...slow])) render(m);
+      else for(const m of slow) if(!m.ghost) render(m);
       if(!moving){
         held=keep(held); slowKey=b;
         const c=[]; for(const x of [-7.6,7.6]) for(const y of [-5.4,2.4]) for(const z of [-9,pose.length-7]) c.push(at(x,y,z));
@@ -54,17 +54,25 @@ export function candidate(name,html){
         box=[max(0,floor(min(...X))-2),max(0,floor(min(...Y))-2),min(W,ceil(max(...X))+2),min(H,ceil(max(...Y))+2)];
       }
 `);
+    edit('  function draw(){\n    const {w,h}=canvas, eye=',`  function nearFirst(list){
+    const middle=m=>{
+      let count=0;
+      const c=new Float32Array(3), q=new Float32Array(3), s=new Float32Array(2);
+      for(let k=0;k<m.p.length;k+=21,count++) for(let a=0;a<3;a++) c[a]+=m.p[k+a];
+      for(let a=0;a<3;a++) c[a]/=count;
+      scene.xform(c,q,s,1,false);
+      return q[2];
+    };
+    return list.filter(m=>!m.ghost).map(m=>[middle(m),m]).sort((a,b)=>b[0]-a[0]).map(e=>e[1]);
+  }
+  function draw(){
+    const {w,h}=canvas, eye=`);
     edit('rebuild(){ fixedKey=""; }','rebuild(){ fixedKey=shellKey=""; }');
-    edit('        const U=r[A+4]',`        if(moving && !ghost && !lit){
-          pixels[k]=0xff000000|(min(255,r[A+2]*u+r[B+2]*v+r[D+2]*t)<<16)|(min(255,r[A+1]*u+r[B+1]*v+r[D+1]*t)<<8)|min(255,r[A]*u+r[B]*v+r[D]*t);
-          continue;
-        }
-        const U=r[A+4]`);
   }
 
   // Only these three factories have the same stateless drawing interface.
-  // Reuse the page's mobile geometry on turns without refitting the canvas
-  // or rebuilding the full meshes when the camera comes to rest.
+  // When frames stay slow, turn the page's mobile geometry instead, without
+  // refitting the canvas or rebuilding the full meshes at rest.
   edit(`function anatomyCanvas(node,cam,center){
   const canvas=R3D.makeCanvas(node), {ctx}=canvas;
   const scene=R3D.scene(cam,p=>p,1800);
@@ -83,10 +91,9 @@ export function candidate(name,html){
       rebuild(){full.rebuild(); stale=true},
       draw(){
         const cam=full.cam;
-        if(cam.detail && !window.__exportDpr){
+        if(cam.detail===3 && !window.__exportDpr){
           if(!small) small=create(node,canvas,true);
           Object.assign(small.cam,cam);
-          small.cam.previewScale=cam.detail===2 && !narrow?.7:1;
           if(stale){small.rebuild(); small.focusPart(selected); stale=false}
           active=small;
         }else active=full;
@@ -124,26 +131,41 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     edit("lensColor(),12,20);","lensColor(),compact?9:12,compact?16:20);");
     edit("n=low?12:20, kx=", "n=compact?9:low?12:20, kx=");
   }
-  // Only spin and pointer motion use cheaper shading. Preserve the existing
+  // Spin and pointer motion paint through the pixel buffer. Tier 1 keeps the
+  // model and the resolution of the still view, tier 2 draws at one pixel per
+  // CSS pixel, and tier 3 also takes the compact meshes. Preserve the existing
   // redraw limiter, keyboard views, paused canvases and high resolution export.
-  edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, pointerPainted=false, draggingUntil=0, slow=false, fastFrames=0;
+  edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, pointerPainted=false, draggingUntil=0, tier=1, cost=0, warm=0, quick=0, patience=45;
+  const sharp=()=>node.width>1.05*node.clientWidth;
   function draw(){
     if(!depth) return;
     cam.labels=!flat.classList.contains("hide-labels");
     const now=performance.now(), turn=cam.yaw!==lastYaw || cam.pitch!==lastPitch;
     const active=!window.__exportDpr && ((cam.spin && turn && !hovering && lastYaw!==undefined) || now<draggingUntil);
     lastYaw=cam.yaw; lastPitch=cam.pitch;
-    const detail=active ? (slow?2:1) : 0;
+    const detail=active ? tier : 0;
     if(cam.detail!==detail){
       cam.detail=detail;
       model.invalidateLabels();
     }
     model.draw();
     if(active){
-      const cost=performance.now()-now;
-      if(cost>5){ slow=true; fastFrames=0; }
-      else if(cost>0.3 && cost<2.5 && ++fastFrames>=12){ slow=false; fastFrames=0; }
-      else if(cost>=2.5) fastFrames=0;
+      // A running mean steps down within one very slow frame or several
+      // slightly slow ones. A step up that fails doubles the wait for the next.
+      const ms=performance.now()-now;
+      if(warm<4) warm++;                 // the first frames also compile the code
+      else if(ms>.3) cost+=.2*(ms-cost);
+      if(cost>(tier===1 && sharp()?10:14) && tier<3){
+        if(quick<0) patience=Math.min(2000,patience*2);
+        tier=tier===1 && sharp()?2:3;
+        cost=quick=warm=0;
+      }else if(tier>1 && ms>.3){
+        quick=cost<(tier===3?6:4.2)?quick+1:0;   // a tier up costs about 2.2 times as much
+        if(quick>=patience){
+          tier=tier===3 && sharp()?2:1;
+          cost=warm=0; quick=-60;
+        }
+      }else if(quick<0) quick++;
     }
   }`);
   edit('    turn:rotate,',`    turn(dx,dy){
@@ -172,50 +194,13 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
        '    const {w,h}=canvas, turned=yaw!==cam.yaw||pitch!==cam.pitch, direct=!!cam.detail && turned && ctx.globalAlpha===1;');
   edit('      stale=direct;', '      stale=!!cam.detail;');
   edit('ctx.closePath(); ctx.fillStyle = it.col; ctx.fill(); ctx.strokeStyle = it.col;',`ctx.closePath();
-        const color=cam.detail ? "rgb("+(it.pixel&255)+","+((it.pixel>>>8)&255)+","+((it.pixel>>>16)&255)+")" : it.col;
+        const color=it.lut ? css(it.lut[it.mid|0]) : it.col;
         ctx.fillStyle=color; ctx.fill(); ctx.strokeStyle=color;`);
   // Render opaque surfaces in painter order into one reusable image while rotating.
   // Only the fibre stage opts its opaque circular markers into the raster.
   if(name==="muscles"){
     edit('  model.rebuild = () => { rebuild(); view = ""; };',`  model.rebuild = () => { rebuild(); view = ""; };
   model.reuseDragFrame = () => view !== "" && g.lineDashOffset === MARK;`);
-    // A single simulation drives both geometries. Keep the scene's mesh
-    // array identity because projection, labels and picking all share it.
-    edit("const {model,meshes,low,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;",`const {model,meshes,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;
-  let low=stage.low, turning=false, compact=false, alternate;
-  function geometry(moving){
-    if(turning===moving) return;
-    const saved={list:meshes.slice(),heads,ropes,switches,triads,ions,pumps};
-    turning=moving;
-    low=stage.low || moving;
-    compact=stage.low && moving;
-    if(alternate){
-      meshes.length=0;
-      meshes.push(...alternate.list);
-      ({heads,ropes,switches,triads,ions,pumps}=alternate);
-    }else{
-      const length=half;
-      build();
-      half=length;
-    }
-    alternate=saved;
-    for(let i=0;i<switches.length;i++) switches[i].col=saved.switches[i].col;
-    for(let i=0;i<triads.length;i++) triads[i].col=saved.triads[i].col;
-    shape();
-  }`);
-    // Straight sections need fewer intermediate rings in the moving view.
-    // Keep every filament, binding site, pump, head and calcium marker.
-    edit("const n=low?5:6, ends=", "const n=compact?4:low?5:6, ends=");
-    edit('      lathe("myosin",ends.map', '      if(compact) ends.splice(3,2);\n      lathe("myosin",ends.map');
-    edit("rows=Array.from({length:low?3:4},(_,i)=>[lerp(HALF,HALF-LONG,i/(low?2:3))",
-         "rows=Array.from({length:compact?2:low?3:4},(_,i)=>[lerp(HALF,HALF-LONG,i/(compact?1:low?2:3))");
-    edit('pipe("tropomyosin",[0,1,2].map', 'pipe("tropomyosin",(compact?[0,2]:[0,1,2]).map');
-    edit("k=low?7:open?10:16;", "k=compact && open?6:low?7:open?10:16;");
-    edit("{near:open?9:20},4,5);", "{near:open?9:20},compact?3:4,compact?4:5);");
-    edit("{near:open?2:20},4,5));", "{near:open?2:20},compact?3:4,compact?4:5));");
-    edit("if(!low) for(const m of heads)", "if(!stage.low) for(const m of heads)");
-    edit("draw(){paint(dots)},state:()=>[half", "draw(){geometry(!!cam.detail && !window.__exportDpr);paint(dots)},state:()=>[half");
-    edit("const h=half;colours();build();half=h;", "const h=half;alternate=null;turning=compact=false;low=stage.low;colours();build();half=h;");
     // A changed camera forces modelLabels to lay out all names immediately
     // after paint. Only track the old anchors when that layout can be reused.
     edit("  function paint(dots){", "  let paintedYaw, paintedPitch;\n  function paint(dots){");
@@ -227,19 +212,16 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     edit("function fibreStage(node, cam, CENTRE, wide, deep){",`function fibreStage(node, cam, CENTRE, wide, deep){
   cam.fibres=true;`);
     edit("pool[used]={t:1}", "pool[used]={t:1,disc:true}");
-    edit("    scene.paint(ctx,list,chunk,null,model.selected);",`    cam.previewScale=cam.detail===2 && w>420?.7:1;
-    scene.paint(ctx,list,chunk,null,model.selected);`);
   }
-  // Give each fibre face the same fields before the first turn.
-  edit('m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""}));',`m.drawItems = cam.fibres
-    ? faces.map(f=>({z:0,t:0,m,f,col:"",sp:m.sp,near:0,visible:false,pixel:0,x0:0,y0:0,x1:0,y1:0}))
-    : faces.map(f => ({z:0,t:0,m,f,col:""}));`);
+  // Give each face the same fields before the first turn.
+  edit('m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""}));',`m.drawItems = faces.map(f=>({z:0,t:0,m,f,col:"",sp:m.sp,near:0,visible:false,lut:null,rim:null,
+    mid:0,gx:0,gy:0,x:0,y:0,low:0,high:0,x0:0,y0:0,x1:0,y1:0}));`);
   // Only the two fibre scenes consist entirely of quads and circular markers.
   // Sort their moving faces in narrow depth bands, then resolve each band
   // with exact z values. Equal depths keep their input order, as in Array.sort.
   edit('    items.sort((a, b) => a.z - b.z);', `    if(cam.detail && cam.fibres) orderFibres(items);
     else items.sort((a, b) => a.z - b.z);`);
-  edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster, left, right;
+  edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster, BW=0, BH=0, direct=false;
   let bands, ordered, fibreBounds=false;
   function orderFibres(items){
     if(!bands){
@@ -267,161 +249,204 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     }
   }
   function preview(ctx,items){
-    if(items.length<80) return false;
-    for(const it of items) if(it.t ? !it.disc : !it.rim && !it.pixel) return false;
+    if(!direct) return false;
+    for(const it of items) if(it.t ? !it.disc : !it.rim && !it.lut) return false;
     // Only the moving anatomy buffer changes resolution. Labels
-    // are still drawn in CSS coordinates on the original canvas.
-    const ratio=cam.previewScale||1;
-    const w=Math.ceil(CX*2*ratio), h=Math.ceil(CY*2*ratio);
+    // are still drawn at full resolution on the original canvas.
+    const px=ctx.getTransform().a, ratio=cam.detail===1?px:cam.detail===2 || CX<=210?Math.min(px,1):.7;
+    const w=Math.round(CX*2*ratio), h=Math.round(CY*2*ratio);
     if(!w || !h) return false;
-    if(!bitmap || bitmap.width!==w || bitmap.height!==h){
+    if(!bitmap || BW!==w || BH!==h){
       bitmap=document.createElement("canvas");
-      bitmap.width=w; bitmap.height=h;
+      bitmap.width=BW=w; bitmap.height=BH=h;
       raster=bitmap.getContext("2d");
       buffer=raster.createImageData(w,h);
       pixels=new Uint32Array(buffer.data.buffer);
-      left=new Float64Array(h).fill(w);
-      right=new Float64Array(h);
     }else pixels.fill(0);
-    const narrow=CX<=210 && ratio===1;
-    fibreBounds=!!cam.fibres;
+    fibreBounds=true;
     for(const it of items){
-      if(it.t){
-        // Keep markers interleaved with faces so nearer tissue still hides them.
-        const x=it.x*ratio, y=it.y*ratio, r=Math.max(1,it.r*ratio);
-        const color=packed(rgb(it.col),1), edge=it.r>2?.35*ratio:0;
-        const outer=(r+edge)**2, inner=(r-edge)**2;
-        const endX=Math.min(w,Math.ceil(x+r+edge)), endY=Math.min(h,Math.ceil(y+r+edge));
-        for(let j=Math.max(0,Math.floor(y-r-edge));j<endY;j++){
-          const dy2=(j+.5-y)**2;
-          for(let i=Math.max(0,Math.floor(x-r-edge));i<endX;i++){
-            const d=dy2+(i+.5-x)**2;
-            if(d<=outer) pixels[j*w+i]=d<=inner?color:0xffffffff;
-          }
-        }
-        continue;
+      // Keep markers interleaved with faces so nearer tissue still hides them.
+      if(it.t){ disc(it,ratio); continue; }
+      const s=it.m.sp, f=it.f, n=f.length;
+      let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,x=0,y=0;
+      for(let j=0;j<n;j++){
+        const a=s[2*f[j]], b=s[2*f[j]+1];
+        if(a<x0) x0=a;
+        if(a>x1) x1=a;
+        if(b<y0) y0=b;
+        if(b>y1) y1=b;
+        x+=a; y+=b;
+        VX[j]=a*ratio; VY[j]=b*ratio;
       }
-      if(cam.fibres){
-        scanFibre(it.sp,it.f,it,w,h,ratio);
-        continue;
-      }
-      const s=it.m.sp, f=it.f;
-      if(narrow){
-        if(!it.rim) scanSmall(s,f,it.pixel,w,h,0,0,1);
-        else{
-          let x=0,y=0;
-          for(const v of f){ x+=s[2*v]; y+=s[2*v+1]; }
-          scanSmall(s,f,packed(it.rim,1),w,h,0,0,1);
-          scanSmall(s,f,packed(it.rim,.38),w,h,x/f.length,y/f.length,.78);
-        }
-        continue;
-      }
-      if(!it.rim) scan(s,f,it.pixel,w,h,0,0,ratio);
-      else{
-        let x=0,y=0;
-        for(const v of f){ x+=s[2*v]; y+=s[2*v+1]; }
-        scan(s,f,packed(it.rim,1),w,h,0,0,ratio);
-        scan(s,f,packed(it.rim,.38),w,h,.22*ratio*x/f.length,.22*ratio*y/f.length,.78*ratio);
-      }
+      it.x0=x0; it.x1=x1; it.y0=y0; it.y1=y1;
+      if(it.rim){
+        // The wall and lumen of opening(), with the same vertical gradients.
+        const lut=shades(it.rim), extent=Math.max(x1-x/n,x/n-x0,y1-y/n,y/n-y0)||1;
+        x*=ratio/n; y*=ratio/n;
+        fill(n,0,lut,277.8,0,-65.3/(extent*ratio),x,y,212.5,343);
+        for(let j=0;j<n;j++){ VX[j]=x+(s[2*f[j]]*ratio-x)*.78; VY[j]=y+(s[2*f[j]+1]*ratio-y)*.78; }
+        fill(n,0,lut,98.6,0,44.8/(extent*ratio),x,y,53.8,143.4);
+      }else fill(n,Math.max(.5,.45*ratio),it.lut,it.mid,it.gx/ratio,it.gy/ratio,it.x*ratio,it.y*ratio,it.low,it.high);
     }
     raster.putImageData(buffer,0,0);
     ctx.drawImage(bitmap,0,0,w/ratio,h/ratio);
     return true;
   }
-  function packed(base,k){
-    return 0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|(Math.min(255,base[0]*k)|0);
+  // A colour at 512 strengths, from 0 to twice the light. Bases repeat
+  // between faces, so a frame looks up a few dozen of these tables.
+  const tables=new Map();
+  function shades(base){
+    const key=(base[0]*4|0)*1048576+(base[1]*4|0)*1024+(base[2]*4|0);
+    let lut=tables.get(key);
+    if(!lut){
+      if(tables.size>400) tables.clear();
+      lut=new Uint32Array(512);
+      for(let i=0;i<512;i++){
+        const k=(i+.5)/256;
+        lut[i]=0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|Math.min(255,base[0]*k);
+      }
+      tables.set(key,lut);
+    }
+    return lut;
   }
-  // The same four projected corners determine both the raster spans and
-  // the exact hit-test bounds. Save them in CSS pixels before scaling.
-  function scanFibre(s,f,it,w,h,r){
-    const a=2*f[0], b=2*f[1], c=2*f[2], d=2*f[3];
-    const ax=s[a], bx=s[b], cx=s[c], dx=s[d];
-    const ay=s[a+1], by=s[b+1], cy=s[c+1], dy=s[d+1];
-    it.x0=Math.min(ax,bx,cx,dx); it.x1=Math.max(ax,bx,cx,dx);
-    it.y0=Math.min(ay,by,cy,dy); it.y1=Math.max(ay,by,cy,dy);
-    const start=Math.max(0,Math.ceil(it.y0*r-.5)), end=Math.min(h,Math.ceil(it.y1*r-.5));
-    const color=it.pixel;
-    for(let row=start;row<end;row++){
-      const y=(row+.5)/r;
-      let lo=Infinity,hi=-Infinity;
-      if((ay>y)!==(by>y)) lo=hi=ax+(bx-ax)*(y-ay)/(by-ay);
-      if((by>y)!==(cy>y)){
-        const x=bx+(cx-bx)*(y-by)/(cy-by);
-        lo=Math.min(x,lo); hi=Math.max(x,hi);
-      }
-      if((cy>y)!==(dy>y)){
-        const x=cx+(dx-cx)*(y-cy)/(dy-cy);
-        lo=Math.min(x,lo); hi=Math.max(x,hi);
-      }
-      if((dy>y)!==(ay>y)){
-        const x=dx+(ax-dx)*(y-dy)/(ay-dy);
-        lo=Math.min(x,lo); hi=Math.max(x,hi);
-      }
-      const offset=row*w, stop=offset+Math.min(w,Math.ceil(hi*r-.5));
-      for(let p=offset+Math.max(0,Math.ceil(lo*r-.5));p<stop;p++) pixels[p]=color;
+  const css=c=>"rgb("+(c&255)+","+((c>>>8)&255)+","+((c>>>16)&255)+")";
+  function blend(p,color,cover){
+    const a=cover*256|0;
+    if(a<=0) return;
+    const d=pixels[p], old=d>>>24;
+    if(a>=256) pixels[p]=color;
+    else if(old===255)
+      pixels[p]=0xff000000|((((d&0xff00ff)*(256-a)+(color&0xff00ff)*a)/256)&0xff00ff)|((((d>>>8&255)*(256-a)+(color>>>8&255)*a)>>>8)<<8);
+    else{
+      const alpha=a+old*(256-a)/256, k=a/alpha;
+      const r=(d&255)+((color&255)-(d&255))*k, g=(d>>>8&255)+((color>>>8&255)-(d>>>8&255))*k, b=(d>>>16&255)+((color>>>16&255)-(d>>>16&255))*k;
+      pixels[p]=(Math.min(255,alpha)<<24)|(b<<16)|(g<<8)|r;
     }
   }
-  // For short spans the per-edge scratch buffers cost more than testing
-  // the four sides directly. Keep the narrow-screen painter for these.
-  function scanSmall(s,f,color,w,h,cx,cy,scale){
-      let y0=h, y1=0;
-      for(let j=0;j<f.length;j++){
-        const y=s[2*f[j]+1];
-        if(y<y0) y0=y;
-        if(y>y1) y1=y;
-      }
-      const end=Math.min(h,Math.ceil(cy+(y1-cy)*scale-.5));
-      for(let row=Math.max(0,Math.ceil(cy+(y0-cy)*scale-.5));row<end;row++){
-        const y=cy+(row+.5-cy)/scale;
-        let left=w,right=0;
-        for(let j=0,k=f.length-1;j<f.length;k=j++){
-          const a=f[k]*2,b=f[j]*2, ay=s[a+1],by=s[b+1];
-          if((ay>y)===(by>y)) continue;
-          const x=cx+(s[a]+(s[b]-s[a])*(y-ay)/(by-ay)-cx)*scale;
-          if(x<left) left=x;
-          if(x>right) right=x;
+  function disc(it,ratio){
+    const x=it.x*ratio, y=it.y*ratio, r=it.r*ratio, ring=it.r>2?.35*ratio:0, R=r+ring+1;
+    const base=rgb(it.col), color=0xff000000|base[2]<<16|base[1]<<8|base[0];
+    const right=Math.min(BW,Math.ceil(x+R)), end=Math.min(BH,Math.ceil(y+R));
+    for(let j=Math.max(0,Math.floor(y-R));j<end;j++) for(let i=Math.max(0,Math.floor(x-R));i<right;i++){
+      const d=Math.sqrt((i+.5-x)**2+(j+.5-y)**2);
+      if(d<r+.5) blend(j*BW+i,color,Math.min(1,r+.5-d));
+      if(ring && Math.abs(d-r)<ring+.5) blend(j*BW+i,0xffffffff,.667*Math.min(1,2*ring,ring+.5-Math.abs(d-r)));
+    }
+  }
+  // Fill the convex polygon in VX and VY, grown by e pixels as the outline of
+  // the still view grows it. Every edge bounds each row on one side. Pixels
+  // that an edge crosses are blended by how much of them it covers. The light
+  // is linear on the screen: t at (cx,cy), changing by gx and gy, kept
+  // between low and high.
+  const VX=new Float64Array(64), VY=new Float64Array(64);
+  const EX=new Float64Array(64), ES=new Float64Array(64), EK=new Float64Array(64), ER=new Uint8Array(64);
+  function fill(n,e,lut,t,gx,gy,cx,cy,low,high){
+    let area=0,x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+    for(let j=0,k=n-1;j<n;k=j++){
+      const x=VX[j], y=VY[j];
+      area+=VX[k]*y-x*VY[k];
+      if(x<x0) x0=x;
+      if(x>x1) x1=x;
+      if(y<y0) y0=y;
+      if(y>y1) y1=y;
+    }
+    if(x1+e<0 || y1+e<0 || x0-e>BW || y0-e>BH || Math.abs(area)<1e-6) return;
+    const sign=area>0?1:-1;
+    if(n>3) for(let j=0;j<n;j++){
+      const b=(j+1)%n, c=(j+2)%n;
+      if(sign*((VX[b]-VX[j])*(VY[c]-VY[b])-(VY[b]-VY[j])*(VX[c]-VX[b]))<-.02){
+        // A twisted face: fill it as a fan of triangles.
+        const X=Array.from(VX.subarray(0,n)), Y=Array.from(VY.subarray(0,n));
+        for(let i=1;i<n-1;i++){
+          VX[0]=X[0]; VX[1]=X[i]; VX[2]=X[i+1];
+          VY[0]=Y[0]; VY[1]=Y[i]; VY[2]=Y[i+1];
+          fill(3,e,lut,t,gx,gy,cx,cy,low,high);
         }
-        const offset=row*w, stop=offset+Math.min(w,Math.ceil(right-.5));
-        for(let p=offset+Math.max(0,Math.ceil(left-.5));p<stop;p++) pixels[p]=color;
-      }
-  }
-  // Project each edge once, then fill its span on each intersected scanline.
-  // Scratch rows are shared across faces. Use the same half-pixel inclusion
-  // rule for adjacent edges so a shared boundary cannot leave a crack.
-  function scan(s,f,color,w,h,cx,cy,scale){
-    let start=h,end=0;
-    for(let j=0,k=f.length-1;j<f.length;k=j++){
-      let a=f[k]*2,b=f[j]*2;
-      if(s[a+1]>s[b+1]){ const swap=a; a=b; b=swap; }
-      const y0=cy+s[a+1]*scale, y1=cy+s[b+1]*scale;
-      const lo=Math.max(0,Math.ceil(y0-.5)), hi=Math.min(h,Math.ceil(y1-.5));
-      if(lo>=hi) continue;
-      if(lo<start) start=lo;
-      if(hi>end) end=hi;
-      const dx=(s[b]-s[a])/(s[b+1]-s[a+1]);
-      let x=cx+s[a]*scale+(lo+.5-y0)*dx;
-      for(let y=lo;y<hi;y++,x+=dx){
-        if(x<left[y]) left[y]=x;
-        if(x>right[y]) right[y]=x;
+        return;
       }
     }
-    for(let y=start;y<end;y++){
-      const offset=y*w, a=offset+Math.max(0,Math.ceil(left[y]-.5));
-      const b=offset+Math.min(w,Math.ceil(right[y]-.5));
-      if(b-a>32) pixels.fill(color,a,b);
-      else for(let j=a;j<b;j++) pixels[j]=color;
-      left[y]=w; right[y]=0;
+    x0-=e; y0-=e; x1+=e; y1+=e;
+    const first=Math.max(0,Math.floor(y0)), last=Math.min(BH,Math.ceil(y1));
+    let edges=0;
+    for(let j=0,k=n-1;j<n;k=j++){
+      const dy=sign*(VY[j]-VY[k]);
+      if(Math.abs(dy)<1e-6) continue;
+      const slope=sign*(VX[j]-VX[k])/dy, long=Math.sqrt(1+slope*slope), right=dy>0;
+      ES[edges]=slope; EK[edges]=1/long; ER[edges]=right?1:0;
+      EX[edges++]=VX[k]+(first+.5-VY[k])*slope+(right?e*long:-e*long);
+    }
+    const even=gx===0 && gy===0;
+    let color=lut[t<0?0:t>511?511:t|0];
+    for(let row=first;row<last;row++){
+      let a=x0,b=x1,ka=1,kb=1;
+      for(let j=0;j<edges;j++){
+        const x=EX[j];
+        EX[j]=x+ES[j];
+        if(ER[j]){ if(x<b){ b=x; kb=EK[j]; } }
+        else if(x>a){ a=x; ka=EK[j]; }
+      }
+      const inset=.5/ka, outset=.5/kb;
+      if(b+outset<=a-inset) continue;
+      const from=Math.max(0,Math.ceil(Math.max(a-inset,x0-.5)-.5)), to=Math.min(BW,Math.ceil(Math.min(b+outset,x1+.5)-.5));
+      if(from>=to) continue;
+      const level=Math.min(1,row+1-y0,y1-row), offset=row*BW;
+      let u=t+gy*(row+.5-cy)+gx*(from+.5-cx);
+      let solid=to, end=to;
+      if(level>=.996){
+        solid=Math.min(to,Math.max(from,Math.ceil(a+inset-.5)));
+        end=Math.max(solid,Math.min(to,Math.floor(b-outset+.5)));
+      }
+      let i=from;
+      for(;i<solid;i++,u+=gx){
+        if(!even) color=lut[(u<low?low:u>high?high:u)|0];
+        blend(offset+i,color,level*Math.min(1,.5+(i+.5-a)*ka)*Math.min(1,.5+(b-i-.5)*kb));
+      }
+      if(even){
+        if(end-i>32) pixels.fill(color,offset+i,offset+end);
+        else for(let p=offset+i;p<offset+end;p++) pixels[p]=color;
+        i=Math.max(i,end);
+      }else for(;i<end;i++,u+=gx) pixels[offset+i]=lut[(u<low?low:u>high?high:u)|0];
+      for(;i<to;i++,u+=gx){
+        if(!even) color=lut[(u<low?low:u>high?high:u)|0];
+        blend(offset+i,color,level*Math.min(1,.5+(b-i-.5)*kb));
+      }
     }
   }
+  const power18=x=>{ const a=x*x, b=a*a, c=b*b; return c*c*a; };
   // Custom strokes and opaque polygons share the same depth order.`);
-  edit('    faceItems = items;','    faceItems = items;\n    fibreBounds=false;\n    if(cam.detail && !window.__exportDpr && preview(ctx,items)) return;');
+  edit('    faceItems = items;','    faceItems = items;\n    fibreBounds=false;\n    if(preview(ctx,items)) return;');
+  // Moving frames take the same light field as numbers instead of a gradient.
+  // A few faces, such as markers and small cells, stay on the canvas path.
+  edit('    items.length = 0;',`    items.length = 0;
+    let count=0;
+    if(cam.detail && !window.__exportDpr) for(const m of meshes) count+=m.faces.length;
+    direct=count>=160;`);
   edit('        const mid=(a+b+c+d)*.25;',`        const mid=(a+b+c+d)*.25;
-        if(cam.detail){
-          item.pixel=packed(base,mid*gain);
+        item.lut=null;
+        if(direct){
+          item.lut=shades(base);
+          item.mid=Math.min(511,256*mid*gain);
+          item.gx=item.gy=0;
+          const du=(b+c-a-d)*.5, dv=(c+d-a-b)*.5, span=Math.abs(du)+Math.abs(dv);
+          if(span<(m.kind==="tube"?.105:.075)) continue;
+          const p=f[0]*2, q=f[1]*2, r=f[2]*2, t=f[3]*2;
+          const ux=(S[q]+S[r]-S[p]-S[t])*.5, uy=(S[q+1]+S[r+1]-S[p+1]-S[t+1])*.5;
+          const vx=S[r]-S[p]-ux, vy=S[r+1]-S[p+1]-uy;
+          const gx=du*vy-dv*uy, gy=dv*ux-du*vx, det=ux*vy-uy*vx, size=gx*gx+gy*gy;
+          const reach=.25*span*span*det*det/(size||1);
+          // The muscle figures give their small faces the colour halfway.
+          if(!(reach>=(cam.fibres?56.25:1))) continue;
+          item.x=(S[p]+S[q]+S[r]+S[t])*.25;
+          item.y=(S[p+1]+S[q+1]+S[r+1]+S[t+1])*.25;
+          item.gx=256*gain*gx/det;
+          item.gy=256*gain*gy/det;
+          item.low=Math.max(0,256*gain*(mid-span*.5));
+          item.high=Math.min(511,256*gain*(mid+span*.5));
           continue;
         }`);
+  edit('+.17*Math.pow(half,18);','+.17*(cam.detail?power18(half):Math.pow(half,18));');
   // Newell's normal for a quad is the cross product of its diagonals.
-  edit('        for (let a=0; a<f.length; a++) {\n          const p=f[a]*3, q=f[(a+1)%f.length]*3;',`        if(cam.detail && CX>210 && f.length===4){
+  edit('        for (let a=0; a<f.length; a++) {\n          const p=f[a]*3, q=f[(a+1)%f.length]*3;',`        if(cam.detail && f.length===4){
           const a=f[0]*3,b=f[1]*3,c=f[2]*3,d=f[3]*3;
           const x=P[c]-P[a],y=P[c+1]-P[a+1],z=P[c+2]-P[a+2];
           const u=P[d]-P[b],v=P[d+1]-P[b+1],w=P[d+2]-P[b+2];
@@ -431,21 +456,6 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
           cz=P[a+2]+P[b+2]+P[c+2]+P[d+2];
         }else for (let a=0; a<f.length; a++) {
           const p=f[a]*3, q=f[(a+1)%f.length]*3;`);
-  // On slow frames use the already computed face normal. Skip the second
-  // lighting pass while keeping back-face rejection, selection and cut rims.
-  edit('        if(i<end) for(const v of f) {',`        if(cam.detail===2){
-          if(!item.visible) continue;
-          items.push(item);
-          const base=material(m,i,col);
-          if(i>=end){ item.rim=base; continue; }
-          const lam=nx*LIGHT[0]+ny*LIGHT[1]+nz*LIGHT[2];
-          const front=Math.max(0,nz), rim=1-front;
-          const gain=(m.part===selPart || hover===m.part?1.12:1)*(m.ao?m.ao[i]:1);
-          item.pixel=packed(base,gain*(.65+.42*lam+.13*front+.19*rim*rim));
-          continue;
-        }
-        if(i<end) for(const v of f) {`);
-  edit('      // Light each shared vertex once.', '      if(cam.detail===2) continue;\n      // Light each shared vertex once.');
   edit('      l.span=ctx.measureText(l.text).width+10;',`      // Re-measure on every stationary layout, including exports and font changes.
       if(!cam.detail || l.measured!==l.text || l.narrow!==(w<420)){
         l.span=ctx.measureText(l.text).width+10;

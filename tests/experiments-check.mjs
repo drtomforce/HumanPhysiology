@@ -37,6 +37,9 @@ async function organ(id, o, phone){
   ok(!asked.length, `${tag}: nothing of an experiment is loaded with the page`);
   const button = pg.locator("#expOpen button"); ok(await button.count() === 1 && await button.isVisible(), `${tag}: one button, in sight in the page's own view`);
   await button.scrollIntoViewIfNeeded(); if (DIR) await pg.screenshot({ path: join(DIR, `${id}${phone ? "-phone" : ""}.png`) });
+  /* the page is still finding its height for a moment after it has loaded: measure once that has held for half a second */
+  await pg.evaluate(() => new Promise(done => { let h = 0, t0 = performance.now(), last = t0; const look = () => { const now = performance.now(), v = document.documentElement.scrollHeight; if (v !== h){ h = v; last = now; } if (now - last > 500 || now - t0 > 10000) done(); else setTimeout(look, 50); }; look(); }));
+  await button.scrollIntoViewIfNeeded();
   const before = await pg.evaluate(() => ({ y: scrollY, h: document.documentElement.scrollHeight, paused: !!OrganPage.state().paused }));
   await pg.waitForTimeout(300);   /* until the page has noticed what is in sight */
   const drew = await pg.evaluate(s => OrganPage.visible(document.querySelector(s)), o.figure); ok(phone || drew, `${tag}: the page draws its figure while it is in sight`);

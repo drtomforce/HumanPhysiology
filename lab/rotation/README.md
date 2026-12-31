@@ -6,27 +6,34 @@ This lab trial uses the eight live organ pages as its input. There is no second 
 site=$(node lab/rotation/stage.mjs)
 echo "$site"
 node lab/rotation/check.mjs
+node lab/rotation/check.mjs --mobile
 (cd "$site" && node tests/run-all.mjs --quick)
-(cd "$site" && node tests/run-all.mjs -j 2 organ3d-views skin-figure throat-figure larynx-figure muscle-figures muscle-joints)
+(cd "$site" && node tests/run-all.mjs -j 1 organ3d-views skin-figure throat-figure larynx-figure muscle-figures muscle-joints)
 ```
 
 Open `organs/throat.html` in the printed directory to try Voice and Swallowing. Turn on Spin, stop it, drag, then inspect individual structures. The other seven pages share the same camera and renderer. The staging command creates a new temporary site each time. It runs the project's fact-check scanner there to mark changed drawing functions unchecked. The repository and its ledger stay unchanged.
+
+See the [current measurements](results.md) and [raw timings](timings.tsv).
 
 ## Measurements
 
 Run these one at a time on an idle machine, once in the checkout and once in the printed directory.
 
 ```sh
-node lab/tests/live-spin.mjs throat skin eyes gut pancreas ears spleen muscles
-node lab/tests/live-spin.mjs --mobile --drag throat skin
+node lab/tests/live-spin.mjs spleen ears eyes
+node lab/tests/live-spin.mjs --mobile --drag spleen ears eyes
+node lab/tests/live-spin.mjs throat skin pancreas gut muscles
 ```
 
 Spin reports synchronous work per visible tick, including redraws skipped by existing rate limits. Check the draws and degrees columns as well. Slow machines cover shorter arcs. Drag uses 30 pointer moves over the same arc after six warm-up moves. Neither includes deferred compositing or replaces real phone tests.
 
-The comparison script prints a directory of original and candidate canvas captures. It holds simulation time and seeds cell positions. It compares the initial view, the stationary view after 28 degrees of rotation and a 2× render. The intermediate turning image is for inspection. Pass page names to narrow the comparison.
+The comparison script prints a directory of original and candidate canvas captures. It holds simulation time and seeds cell positions. It compares the initial view, the stationary view after 28 degrees of rotation and a 2× render. For the slits, ear and eye it also selects a part and rebuilds the model during motion, then checks the 2× render while Spin is enabled and the result after stopping. The intermediate turning image is for inspection. The 390 px check retains the raw live voice-box frame and compares the stationary candidate with a fresh layout of the live labels. Pass page names to narrow the comparison.
 
 ## Implementation and limits
 
+- On wider screens the eye, ear and splenic slits lazily build a second set of meshes using the existing mobile geometry. Both projections use the same canvas and simulation. The moving meshes are rebuilt after a model change. Selection is shared and the full model remains available for an immediate stop or export. This trades additional memory for fewer faces per turn. The slowest tier uses 70% of the width and height for the moving surfaces. Labels stay at canvas resolution.
+- The slits reuse the fixed legend images as the camera moves. Only tiny cell images use 4° camera steps while turning. Their positions, shape phases and hit targets still follow the simulation. Selection, rebuilds and returning to rest invalidate the appropriate cached images.
+- The moving renderer walks each projected edge once and reuses the left and right limits for each row. At full raster scale on canvases up to 420 CSS pixels wide, the previous scan routine was faster and stays in use. Label widths are reused during rotation until the text or font size changes.
 - The voice box keeps geometry across camera changes. Changes to tissue state, cut, detail and theme invalidate the appropriate caches. The moving view uses fewer vertices and a smaller depth buffer. The original lighting and fold motion return at rest.
 - The common renderer keeps its visibility and depth order. During turns it draws opaque faces into a reusable pixel buffer, uses smaller lighting calculations on slow frames and keeps mixed markers on the canvas path. The lower tier can show facets and softer edges. Stable, keyboard and export views keep the full painter. A spatial index narrows repeated label and marker hit tests to a tile before the existing polygon test.
 - Skin draws the rotating block directly, then rebuilds the still layer for the moving markers.

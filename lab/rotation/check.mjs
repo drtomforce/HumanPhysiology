@@ -9,13 +9,14 @@ const {chromium}=createRequire(import.meta.url)("playwright");
 const dir=await mkdtemp(join(tmpdir(),"rotation-frames-"));
 console.log(dir);
 const browser=await chromium.launch();
-const args=process.argv.slice(2);
+const mobile=process.argv.includes("--mobile");
+const args=process.argv.slice(2).filter(a=>a!=="--mobile");
 try{
   for(const name of args.length?args:pages){
     const src=await readFile(new URL("../../organs/"+name+".html",import.meta.url),"utf8");
     const reference={};
     for(const version of ["original","candidate"]){
-      const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:"reduce"});
+      const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       const html=(version==="original"?src:candidate(name,src)).replace(
@@ -42,8 +43,10 @@ try{
           setSpin(false); draw();
           node.home=cam.yaw;
         },id);
-        for(const state of ["home","turn","rest","export"]){
-          const png=await page.evaluate(async ({id,state})=>{
+        const states=["home","turn","rest","export"];
+        if(["slits3d","eye3d","ear3d"].includes(id)) states.push("selectedExport","selectedRest");
+        for(const state of states){
+          let png=await page.evaluate(async ({id,state})=>{
             const n=document.getElementById(id), {cam,draw,setSpin}=n.testView;
             if(state==="turn"){
               setSpin(true);
@@ -53,8 +56,20 @@ try{
                 draw();
               }
             }
-            if(state==="rest") setSpin(false);
-            if(state==="export"){ window.__exportDpr=2; n.__fit(); }
+            if(state==="selectedExport"){
+              // Exercise selection and a geometry rebuild during motion. The compact
+              // projection must not leak into an export, even with Spin still on.
+              const part={slits3d:"macrophage",eye3d:"lens",ear3d:"pinna"}[id];
+              const {model}=n.testView;
+              setSpin(true);
+              cam.yaw+=12; draw();
+              model.focusPart(part);
+              model.rebuild();
+              cam.yaw+=7; draw();
+              if("detail" in cam && !cam.detail) throw Error(id+" did not enter motion mode");
+            }
+            if(state==="rest" || state==="selectedRest") setSpin(false);
+            if(state==="export" || state==="selectedExport"){ window.__exportDpr=2; n.__fit(); }
             if(state!=="turn"){
               await new Promise(resolve=>setTimeout(resolve,220));
               n.getContext("2d").lineDashOffset=0;
@@ -62,11 +77,26 @@ try{
               if(cam.detail) throw Error(id+" did not restore full detail");
             }
             const result=n.toDataURL();
-            if(state==="export"){ delete window.__exportDpr; n.__fit(); }
+            if(state==="export" || state==="selectedExport"){ delete window.__exportDpr; n.__fit(); }
             return result.split(",")[1];
           },{id,state});
           const key=id+"-"+state;
           await writeFile(join(dir,key+"-"+version+".png"),Buffer.from(png,"base64"));
+          // The live narrow larynx retains turn-resolution label positions.
+          // Keep the raw frame and compare the unmodified candidate against
+          // a fresh full-resolution layout at the same camera angle.
+          if(mobile && version==="original" && key==="larynx3d-rest"){
+            const fresh=await page.evaluate(id=>{
+              const n=document.getElementById(id);
+              n.testView.model.invalidateLabels();
+              n.getContext("2d").lineDashOffset=0;
+              n.testView.draw();
+              return n.toDataURL().split(",")[1];
+            },id);
+            if(fresh!==png) console.log(key,"live label refresh changed pixels");
+            await writeFile(join(dir,key+"-refreshed.png"),Buffer.from(fresh,"base64"));
+            png=fresh;
+          }
           if(version==="original") reference[key]=png;
           else if(state!=="turn") assert.ok(reference[key]===png,key+" changed");
         }

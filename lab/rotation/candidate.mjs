@@ -62,6 +62,54 @@ export function candidate(name,html){
         const U=r[A+4]`);
   }
 
+  // Only these three factories have the same stateless drawing interface.
+  // Reuse the page's mobile geometry on turns without refitting the canvas
+  // or rebuilding the full meshes when the camera comes to rest.
+  edit(`function anatomyCanvas(node,cam,center){
+  const canvas=R3D.makeCanvas(node), {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=matchMedia("(max-width:700px)").matches;`,`function turningModel(create){
+  return node=>{
+    const canvas=R3D.makeCanvas(node), full=create(node,canvas,false);
+    if(matchMedia("(max-width:700px)").matches) return full;
+    let active=full, small, stale=true, selected="";
+    return {
+      node,cam:full.cam,
+      get meshes(){return active.meshes},
+      get foot(){return active.foot},
+      focusPart(part){selected=part; full.focusPart(part); small?.focusPart(part)},
+      rebuild(){full.rebuild(); stale=true},
+      draw(){
+        const cam=full.cam;
+        if(cam.detail && !window.__exportDpr){
+          if(!small) small=create(node,canvas,true);
+          Object.assign(small.cam,cam);
+          small.cam.previewScale=cam.detail===2?.7:1;
+          if(stale){small.rebuild(); small.focusPart(selected); stale=false}
+          active=small;
+        }else active=full;
+        active.draw();
+      },
+      places:()=>active.places(),
+      pick:(x,y)=>active.pick(x,y)
+    };
+  };
+}
+function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false){
+  const {ctx}=canvas;
+  const scene=R3D.scene(cam,p=>p,1800);
+  const layer=document.createElement("canvas"), surface=layer.getContext("2d");
+  const low=compact || matchMedia("(max-width:700px)").matches;`);
+  const factory={spleen:"createSlits",ears:"createEar",eyes:"createEye"}[name];
+  if(factory){
+    const from=html.indexOf("function "+factory+"(node){");
+    const at=html.indexOf("base=anatomyCanvas(node,cam,center)",from);
+    if(from<0 || at<0 || at-from>200) throw Error("Check "+factory);
+    const anchor=html.slice(from,at)+"base=anatomyCanvas(node,cam,center)";
+    edit(anchor,anchor.replace("(node){","(node,canvas,compact){").replace("cam,center)","cam,center,canvas,compact)"));
+    edit("model:"+factory+",","model:turningModel("+factory+"),");
+  }
   // Only spin and pointer motion use cheaper shading. Preserve the existing
   // redraw limiter, keyboard views, paused canvases and high resolution export.
   edit('  function draw(){\n    if(!depth) return;\n    cam.labels=!flat.classList.contains("hide-labels");\n    model.draw();\n  }',`  let lastYaw, lastPitch, draggingUntil=0, slow=false, fastFrames=0;
@@ -104,11 +152,14 @@ export function candidate(name,html){
         ctx.fillStyle=color; ctx.fill(); ctx.strokeStyle=color;`);
   // Render opaque surfaces in painter order into one reusable image while rotating.
   // Leave mixed paths and markers with the original canvas painter.
-  edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster;
+  edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster, left, right;
   function preview(ctx,items){
     if(items.length<80) return false;
     for(const it of items) if(it.t || (!it.rim && !it.pixel)) return false;
-    const w=Math.ceil(CX*2), h=Math.ceil(CY*2);
+    // Only the moving anatomy buffer changes resolution. Labels and points
+    // are still drawn in CSS coordinates on the original canvas.
+    const ratio=cam.previewScale||1;
+    const w=Math.ceil(CX*2*ratio), h=Math.ceil(CY*2*ratio);
     if(!w || !h) return false;
     if(!bitmap || bitmap.width!==w || bitmap.height!==h){
       bitmap=document.createElement("canvas");
@@ -116,25 +167,40 @@ export function candidate(name,html){
       raster=bitmap.getContext("2d");
       buffer=raster.createImageData(w,h);
       pixels=new Uint32Array(buffer.data.buffer);
+      left=new Float64Array(h).fill(w);
+      right=new Float64Array(h);
     }else pixels.fill(0);
+    const narrow=CX<=210 && ratio===1;
     for(const it of items){
       const s=it.m.sp, f=it.f;
-      if(!it.rim) scan(s,f,it.pixel,w,h,0,0,1);
+      if(narrow){
+        if(!it.rim) scanSmall(s,f,it.pixel,w,h,0,0,1);
+        else{
+          let x=0,y=0;
+          for(const v of f){ x+=s[2*v]; y+=s[2*v+1]; }
+          scanSmall(s,f,packed(it.rim,1),w,h,0,0,1);
+          scanSmall(s,f,packed(it.rim,.38),w,h,x/f.length,y/f.length,.78);
+        }
+        continue;
+      }
+      if(!it.rim) scan(s,f,it.pixel,w,h,0,0,ratio);
       else{
         let x=0,y=0;
         for(const v of f){ x+=s[2*v]; y+=s[2*v+1]; }
-        scan(s,f,packed(it.rim,1),w,h,0,0,1);
-        scan(s,f,packed(it.rim,.38),w,h,x/f.length,y/f.length,.78);
+        scan(s,f,packed(it.rim,1),w,h,0,0,ratio);
+        scan(s,f,packed(it.rim,.38),w,h,.22*ratio*x/f.length,.22*ratio*y/f.length,.78*ratio);
       }
     }
     raster.putImageData(buffer,0,0);
-    ctx.drawImage(bitmap,0,0,w,h);
+    ctx.drawImage(bitmap,0,0,w/ratio,h/ratio);
     return true;
   }
   function packed(base,k){
     return 0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|(Math.min(255,base[0]*k)|0);
   }
-  function scan(s,f,color,w,h,cx,cy,scale){
+  // For short spans the per-edge scratch buffers cost more than testing
+  // the four sides directly. Keep the narrow-screen painter for these.
+  function scanSmall(s,f,color,w,h,cx,cy,scale){
       let y0=h, y1=0;
       for(let j=0;j<f.length;j++){
         const y=s[2*f[j]+1];
@@ -155,6 +221,34 @@ export function candidate(name,html){
         const offset=row*w, stop=offset+Math.min(w,Math.ceil(right-.5));
         for(let p=offset+Math.max(0,Math.ceil(left-.5));p<stop;p++) pixels[p]=color;
       }
+  }
+  // Project each edge once, then fill its span on each intersected scanline.
+  // Scratch rows are shared across faces. Use the same half-pixel inclusion
+  // rule for adjacent edges so a shared boundary cannot leave a crack.
+  function scan(s,f,color,w,h,cx,cy,scale){
+    let start=h,end=0;
+    for(let j=0,k=f.length-1;j<f.length;k=j++){
+      let a=f[k]*2,b=f[j]*2;
+      if(s[a+1]>s[b+1]){ const swap=a; a=b; b=swap; }
+      const y0=cy+s[a+1]*scale, y1=cy+s[b+1]*scale;
+      const lo=Math.max(0,Math.ceil(y0-.5)), hi=Math.min(h,Math.ceil(y1-.5));
+      if(lo>=hi) continue;
+      if(lo<start) start=lo;
+      if(hi>end) end=hi;
+      const dx=(s[b]-s[a])/(s[b+1]-s[a+1]);
+      let x=cx+s[a]*scale+(lo+.5-y0)*dx;
+      for(let y=lo;y<hi;y++,x+=dx){
+        if(x<left[y]) left[y]=x;
+        if(x>right[y]) right[y]=x;
+      }
+    }
+    for(let y=start;y<end;y++){
+      const offset=y*w, a=offset+Math.max(0,Math.ceil(left[y]-.5));
+      const b=offset+Math.min(w,Math.ceil(right[y]-.5));
+      if(b-a>32) pixels.fill(color,a,b);
+      else for(let j=a;j<b;j++) pixels[j]=color;
+      left[y]=w; right[y]=0;
+    }
   }
   // Custom strokes and opaque polygons share the same depth order.`);
   edit('    faceItems = items;','    faceItems = items;\n    if(cam.detail && !window.__exportDpr && preview(ctx,items)) return;');
@@ -178,6 +272,12 @@ export function candidate(name,html){
         }
         if(i<end) for(const v of f) {`);
   edit('      // Light each shared vertex once.', '      if(cam.detail===2) continue;\n      // Light each shared vertex once.');
+  edit('      l.span=ctx.measureText(l.text).width+10;',`      // Re-measure on every stationary layout, including exports and font changes.
+      if(!cam.detail || l.measured!==l.text || l.narrow!==(w<420)){
+        l.span=ctx.measureText(l.text).width+10;
+        l.measured=l.text;
+        l.narrow=w<420;
+      }`);
   // Label and marker occlusion can ask hundreds of times about one projection.
   // Limit each search to one tile, preserving order and the exact polygon test.
   edit('  let faceItems = [];',`  let faceItems = [], queries=0;
@@ -212,6 +312,26 @@ export function candidate(name,html){
       const it = list[i]; if (it.t) continue;`);
   if(name==="muscles"||name==="throat")
     edit('cam.pitch, cam.labels, model.selected].join()', 'cam.pitch, cam.labels, cam.detail, model.selected].join()');
+  if(name==="spleen"){
+    // The legend always uses the same camera. Rebuild and selection changes
+    // still flush every tile. During a turn only the tiny sprites share angles.
+    edit('cache.set(kind+phase,entry={tile,valid:false});',
+         'cache.set(kind+phase,entry={tile,valid:false,inKey});');
+    edit('    Object.assign(pose,inKey?{yaw:-20,pitch:15}:cam);',`    pose.yaw=inKey?-20:yaw;
+    pose.pitch=inKey?15:pitch;
+    pose.detail=inKey?0:cellDetail;`);
+    edit('  let yaw,pitch;\n  function picture(kind,phase){','  let yaw,pitch,cellDetail;\n  function picture(kind,phase){');
+    edit(`    if(yaw!==cam.yaw||pitch!==cam.pitch){
+      yaw=cam.yaw; pitch=cam.pitch;
+      for(const entry of cache.values()) entry.valid=false;
+    }`,`    const detail=cam.detail||0;
+    const a=detail?Math.round(cam.yaw/4)*4:cam.yaw;
+    const b=detail?Math.round(cam.pitch/4)*4:cam.pitch;
+    if(yaw!==a || pitch!==b || cellDetail!==detail){
+      yaw=a; pitch=b; cellDetail=detail;
+      for(const entry of cache.values()) if(!entry.inKey) entry.valid=false;
+    }`);
+  }
   if(name==="skin"){
     edit('    if(changed || yaw!==cam.yaw',`    const direct=!!cam.detail && !window.__exportDpr;
     if(direct || changed || yaw!==cam.yaw`);

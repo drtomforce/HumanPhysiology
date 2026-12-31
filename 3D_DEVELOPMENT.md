@@ -170,11 +170,11 @@ The rides are on the main site, in `rides/`. Notes still open for the owner:
 
 Measure Spin on a real phone for pancreas, spleen, eyes, ears, gut, muscles, skin and throat. On an idle cloud machine, turning takes 9 ms per frame on a desktop and 38 ms at 4× for the skin, 6 and 30 for the swallow, and 11–15 and 25–47 for the voice box: over the budget. Not turning, all three are within it (the voice box 1.0–2.6 and 2.5–9.4). They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all eight, and the check compares the copies.
 
-The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. [Results](lab/rotation/results.md) against `b99d64a`: all 42 fixed captures matched. Seven of 14 figures met 4 ms on desktop and two met 12 ms at 4×. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
+The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. In the [second pass](lab/rotation/results.md) against `110398c`, all 48 desktop captures matched. On a narrow screen, 47 matched directly and the voice box matched after refreshing the live labels. All six simulated touch drags averaged under 12 ms at 4×. Thirteen of 14 figures met 4 ms on desktop and five met 12 ms at 4×. The spleen, splenic slits, travelling wave, swallow and gut wall met both targets. Recheck on the same machine before promotion. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
 
 ## Queue
 
-**Adaptive rotation** — Blocked: 12 figures remain over 12 ms at 4×. Start with the splenic slits, ear and eye. Check the moving detail, review the staged ledger and test on a real phone before promotion. No further organ or ride has been selected.
+**Adaptive rotation** — Blocked: nine figures remain over 12 ms at 4×. The sarcomere and whole muscle cost the most in this run. The ear was above 4 ms on desktop. Check moving detail, review the staged ledger and test on a real phone before promotion. No further organ or ride has been selected.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 

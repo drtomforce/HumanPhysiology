@@ -82,6 +82,18 @@ try{
               draw();
               if(cam.detail) throw Error(id+" did not restore full detail");
             }
+            if((id==="eye3d" || id==="sarcomere3d") && "detail" in cam){
+              const {model}=n.testView;
+              const faces=model.meshes.reduce((sum,m)=>sum+m.faces.length,0);
+              if(state==="home"){
+                n.fullFaces=faces;
+                n.headCount=model.bridges?.length;
+              }
+              if(model.bridges?.length!==n.headCount) throw Error(id+" changed head count");
+              if(state==="turn" && !matchMedia("(max-width:700px)").matches){
+                if(faces>=n.fullFaces) throw Error(id+" did not simplify");
+              }else if(faces!==n.fullFaces) throw Error(id+" unexpected geometry in "+state);
+            }
             const result=n.toDataURL();
             if(state==="export" || state==="selectedExport"){ delete window.__exportDpr; n.__fit(); }
             return result.split(",")[1];

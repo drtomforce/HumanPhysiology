@@ -101,6 +101,10 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   const scene=R3D.scene(cam,p=>p,1800);
   const layer=document.createElement("canvas"), surface=layer.getContext("2d");
   const low=compact || matchMedia("(max-width:700px)").matches;`);
+  edit(`function tube(part,points,r,color,per=2,rf){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,low?6:10,{rf});`,
+    `function tube(part,points,r,color,per=2,rf,sides=low?6:10){
+    const m=scene.tube(part,[0,0,0],points,r,R3D.rgb(color),per,sides,{rf});`);
   const factory={spleen:"createSlits",ears:"createEar",eyes:"createEye"}[name];
   if(factory){
     const from=html.indexOf("function "+factory+"(node){");
@@ -109,6 +113,15 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     const anchor=html.slice(from,at)+"base=anatomyCanvas(node,cam,center)";
     edit(anchor,anchor.replace("(node){","(node,canvas,compact){").replace("cam,center)","cam,center,canvas,compact)"));
     edit("model:"+factory+",","model:turningModel("+factory+"),");
+  }
+  if(name==="eyes"){
+    // The compact eye is built only for wide-screen turns.
+    edit("const {scene,ctx,low,tube,oval}=base, glass=",`const {scene,ctx,low,oval}=base;
+  const tube=(part,points,r,color,per,rf)=>base.tube(part,points,r,color,
+    compact && per>1 ? per-1 : per,rf,compact && r<=4 ? 4 : undefined);
+  const glass=`);
+    edit("lensColor(),12,20);","lensColor(),compact?9:12,compact?16:20);");
+    edit("n=low?12:20, kx=", "n=compact?9:low?12:20, kx=");
   }
   // Only spin and pointer motion use cheaper shading. Preserve the existing
   // redraw limiter, keyboard views, paused canvases and high resolution export.
@@ -153,6 +166,32 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   // Render opaque surfaces in painter order into one reusable image while rotating.
   // Only the fibre stage opts its opaque circular markers into the raster.
   if(name==="muscles"){
+    // A single simulation drives both geometries. Keep the scene's mesh
+    // array identity because projection, labels and picking all share it.
+    edit("const {model,meshes,low,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;",`const {model,meshes,tone,loft,face,lathe,pipe,egg,dot,paint}=stage;
+  let low=stage.low, alternate;
+  function geometry(moving){
+    const small=stage.low || moving;
+    if(low===small) return;
+    const saved={list:meshes.slice(),heads,ropes,switches,triads,ions,pumps};
+    low=small;
+    if(alternate){
+      meshes.length=0;
+      meshes.push(...alternate.list);
+      ({heads,ropes,switches,triads,ions,pumps}=alternate);
+    }else{
+      const length=half;
+      build();
+      half=length;
+    }
+    alternate=saved;
+    for(let i=0;i<switches.length;i++) switches[i].col=saved.switches[i].col;
+    for(let i=0;i<triads.length;i++) triads[i].col=saved.triads[i].col;
+    shape();
+  }`);
+    edit("if(!low) for(const m of heads)", "if(!stage.low) for(const m of heads)");
+    edit("draw(){paint(dots)},state:()=>[half", "draw(){geometry(!!cam.detail && !window.__exportDpr);paint(dots)},state:()=>[half");
+    edit("const h=half;colours();build();half=h;", "const h=half;alternate=null;low=stage.low;colours();build();half=h;");
     // A changed camera forces modelLabels to lay out all names immediately
     // after paint. Only track the old anchors when that layout can be reused.
     edit("  function paint(dots){", "  let paintedYaw, paintedPitch;\n  function paint(dots){");
@@ -285,6 +324,17 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
           item.pixel=packed(base,mid*gain);
           continue;
         }`);
+  // Newell's normal for a quad is the cross product of its diagonals.
+  edit('        for (let a=0; a<f.length; a++) {\n          const p=f[a]*3, q=f[(a+1)%f.length]*3;',`        if(cam.detail && CX>210 && f.length===4){
+          const a=f[0]*3,b=f[1]*3,c=f[2]*3,d=f[3]*3;
+          const x=P[c]-P[a],y=P[c+1]-P[a+1],z=P[c+2]-P[a+2];
+          const u=P[d]-P[b],v=P[d+1]-P[b+1],w=P[d+2]-P[b+2];
+          nx=y*w-z*v; ny=z*u-x*w; nz=x*v-y*u;
+          cx=P[a]+P[b]+P[c]+P[d];
+          cy=P[a+1]+P[b+1]+P[c+1]+P[d+1];
+          cz=P[a+2]+P[b+2]+P[c+2]+P[d+2];
+        }else for (let a=0; a<f.length; a++) {
+          const p=f[a]*3, q=f[(a+1)%f.length]*3;`);
   // On slow frames use the already computed face normal. Skip the second
   // lighting pass while keeping back-face rejection, selection and cut rims.
   edit('        if(i<end) for(const v of f) {',`        if(cam.detail===2){

@@ -1,3 +1,39 @@
+# Rotation trial, fourth pass
+
+The trial uses the same organ pages as `4334f4c`, from `110398c`. Both versions ran in Chromium 156 on one cloud machine. These samples cover the eye and sarcomere. The other 12 figures still need a full retest.
+
+## Automatic Spin and simulated drag
+
+Mean synchronous milliseconds per visible tick at 1280 × 900 or per pointer move at 390 × 900. Spin includes rate-limited ticks, so the two builds can cover different angles. Drag covers the same 78.3° arc. The [timing log](timings.tsv) includes redraw counts, angles and 95th percentiles under `pass3-repeat` and `pass4`. Neither test includes deferred browser paint.
+
+| Figure | Test | Previous | Trial | Previous 4× | Trial 4× |
+|---|---|---:|---:|---:|---:|
+| Eye | Spin | 2.75 | 3.19 | 13.54 | 19.58 |
+| Eye | Drag | 2.33 | 2.38 | 13.77 | 11.45 |
+| Sarcomere | Spin | 1.96 | 2.25 | 27.97 | 14.88 |
+| Sarcomere | Drag | 3.61 | 3.16 | 16.76 | 19.10 |
+
+Both figures met 4 ms on desktop in this sample. At 4× slowdown, only eye drag averaged under 12 ms. On a second 4× run in reverse build order, eye Spin took 12.55 ms in the previous version and 12.39 ms in the trial. Timing variation makes a sustained improvement hard to establish.
+
+At 4× slowdown the initial sarcomere drag took 18.68 ms versus 16.76 ms previously. A second run took 21.20 ms versus 13.82 ms. I restored the original normal calculation for canvases up to 420 CSS pixels wide. The table uses the final drag results. The sarcomere still missed its target and remained slower than the previous sample. Desktop timings precede that narrow-screen adjustment. The previous narrow trials are logged under `pass4-initial` and `pass4-retest`.
+
+## Identical camera turns
+
+The [paired test](paired.mjs) forces 40 redraws at one-degree intervals, holds the simulation still and alternates the order of the two builds. The table combines two runs of four measured turns per build after warm-up at 4× slowdown. This isolates rendering work. It does not measure continuous playback or phone performance.
+
+| Figure | Version | Moving faces | Mean ms per redraw | Four turns, first run | Four turns, repeat |
+|---|---|---:|---:|---|---|
+| Eye | Previous | 1596 | 15.57 | 16.74, 10.50, 11.71, 10.58 | 19.20, 22.02, 17.75, 16.04 |
+| Eye | Trial | 1090 | 11.78 | 13.26, 8.55, 10.43, 8.22 | 10.84, 18.13, 12.00, 12.82 |
+| Sarcomere | Previous | 3019 | 20.51 | 24.58, 17.66, 17.60, 18.59 | 25.54, 20.29, 16.36, 23.45 |
+| Sarcomere | Trial | 2406 | 17.14 | 14.57, 12.41, 15.38, 13.46 | 32.00, 20.10, 11.71, 17.50 |
+
+## Verification and limits
+
+At rest the eye has 3,154 opaque mesh faces and the sarcomere has 3,019. The moving eye shows more angular curves, particularly around the lens and vessels. The sarcomere retains the same number of myosin heads. The second mesh costs memory and the first turn builds it on demand. A trial that filled four-sided faces by walking both edges together made both 4× Spin samples slower and was discarded.
+
+All 36 fixed canvas captures for the eye, visual pathway, whole muscle and sarcomere matched live at both widths. Both quick suites passed all nine checks. Before the narrow-screen adjustment, the staged eye and muscle view tests passed in Simple and Full at both widths. The muscle figure suite passed in light and dark modes. The standard lab checker has no registered model. Physical phone validation and owner review remain open.
+
 # Rotation trial, third pass
 
 The third pass covers the whole muscle and sarcomere. Chromium 156 ran the trial and then the previous adapter from `510c0f1` on the same machine, one browser at a time. Both use organ source `110398c`. The table shows synchronous milliseconds per visible Spin tick or simulated touch move. Spin includes rate-limited ticks. Neither measurement includes deferred browser paint. The [raw data](timings.tsv) labels these runs `pass3` and `pass2-repeat`. Earlier rows marked `current` belong to the second pass.

@@ -177,15 +177,6 @@ const key=experiments.has(hash)?hash:"hemispheres";
 const [start,title,question,view,url,label]=experiments.get(key);
 const menu=$("#experimentMenu");
 menu.value=key;
-const group=menu.selectedOptions[0].parentElement;
-$("#related").replaceChildren();
-for(const option of group.children){
-const link=document.createElement("a");
-link.href="#"+option.value;
-link.textContent=option.textContent;
-if(option.value===key) link.setAttribute("aria-current","page");
-$("#related").append(link);
-}
 $("#position").textContent=(menu.selectedIndex+1)+" / "+menu.length;
 const move=step=>location.hash=menu.options[(menu.selectedIndex+step+menu.length)%menu.length].value;
 $("#prev").onclick=()=>move(-1);
@@ -199,6 +190,7 @@ const micro=key==="plasticity";
 $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
 $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
 viewer.reset(view);
+$("#deeper").innerHTML="";
 start();
 }
 window.addEventListener("hashchange",loadExperiment);

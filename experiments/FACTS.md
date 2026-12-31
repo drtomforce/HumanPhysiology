@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, on 2026-12-30 those in the voice experiments, and on 2026-12-31 the three Go deeper notes. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 
@@ -209,6 +209,26 @@ Checked 2026-12-30: the simulator, Voice quest and Voice studio. No specialist o
 | Nodules are paired, near the middle of the vibrating part, and can leave a gap | [Katsarava 2026](https://pubmed.ncbi.nlm.nih.gov/42888128/), abstract | bilateral, symmetrical nodular lesions located at the junction of the anterior and middle thirds of the vocal folds, with incomplete glottic closure |
 | A fold that does not move lets air leak and the voice is breathy | [Bagheri Sarvestani 2018](https://pubmed.ncbi.nlm.nih.gov/30024283/), abstract | leakage through glottal gap in the closure phase resulting in breathy voice |
 | Stroboscopy can misjudge regularity, which a high-speed recording shows | [Kendall 2009](https://pubmed.ncbi.nlm.nih.gov/19289706/), abstract | did not reveal any significant difference between the 2 modalities for any of the measures except for the assessment of periodicity |
+
+### Go deeper notes
+
+Read on 2026-12-31 in Europe PMC, as abstracts unless marked. The equation of the eye and cheek model is read from `src/skin/head.js`, that of sleep pressure from `src/brain/everyday.js`.
+
+| Claim | Source | Quote |
+|---|---|---|
+| Tretinoin acts through RAR-γ paired with RXR-α | [Retinoids in the treatment of skin aging, 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/), full text | the normal human skin is regulated by paired heterodimers composed of RAR-γ and RXR-α |
+| Sun-damaged skin forms 56% less collagen I, and tretinoin partly restores it | [Griffiths 1993](https://doi.org/10.1056/nejm199308193290803) | Collagen I formation was 56 percent less in the papillary dermis of photodamaged skin than in skin protected from the sun |
+| Vitamin C donates electrons and is a cofactor for the hydroxylases | [Vitamin C in dermatology, 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3673383/), full text | sequentially donating electrons to neutralize the free radicals |
+| L-ascorbic acid enters pig skin below pH 3.5, best at 20%, and three derivatives do not raise its level | [Pinnell 2001](https://doi.org/10.1046/j.1524-4725.2001.00264.x) | must be formulated at pH levels less than 3.5 to enter the skin |
+| Niacinamide cut melanosome transfer by 35 to 68% | [Hakozaki 2002](https://doi.org/10.1046/j.1365-2133.2002.04834.x) | 35-68% inhibition of melanosome transfer in the coculture model |
+| Small hyaluronic acid passes the stratum corneum, large does not | [Essendoubi 2016](https://doi.org/10.1111/srt.12228) | HA with low molecular weight (20-300 kDa) passes through the stratum corneum in contrast of the impermeability of high molecular weight HA (1000-1400 kDa) |
+| Glycolic acid acts on desmosomes only in the outermost stratum corneum | [Fartasch 1997](https://doi.org/10.1007/s004030050212) | was restricted to the stratum disjunctum while desmosomes of the stratum compactum were unaffected |
+| Dark circles: four types | [Samaan 2022](https://doi.org/10.1016/j.fsc.2022.03.005) | Classification of POH is divided into pigmented, vascular, structural, and mixed subtypes |
+| What makes the tear trough | [Dissection study, 2024](https://doi.org/10.1007/s00276-023-03265-x) | strong attachment to the bone by tear trough ligament and to the skin by tear trough muscle fiber |
+| Time constants from the EEG | [Daan 1984](https://doi.org/10.1152/ajpregu.1984.246.2.r161) | Time constants of the S process were derived from rates of change of electroencephalographic (EEG) power density |
+| They are 18.2 and 4.2 hours | [Study of REM sleep regulation, 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC1389709/), full text | The time constants (increase of S: 18.2 h; decrease of S: 4.2 h) corresponded to those used in Daan et al. |
+
+That alertness is lowest at around 4 to 6 in the morning is taken from the brain page, not looked up again.
 
 ## Not confirmed in a source
 

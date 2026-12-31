@@ -108,6 +108,21 @@ async function organ(id, o, phone){
       await f.selectOption("#experimentMenu", "nutrition"); ok(await soon(f, () => /86 mg\/dL/.test(document.querySelector("#bloodSugar")?.textContent) && !document.querySelector(".exp-set")), `${tag}: the page's units hold in the experiments`); await shut(f);
     }
   }
+  /* Go deeper: closed for a reader at High school, open at College, also after Reset, and it stays the way the reader leaves it */
+  if (!phone && id !== "throat"){
+    for (const level of ["hs", "college"]){
+      await pg.evaluate(l => OrganPage.set({ level: l }), level); await button.click(); await pg.waitForSelector(".exp-dlg iframe.on");
+      for (const [x, reset] of id === "skin" ? [["ingredients", "#inReset"], ["face", "#faceReset"]] : [["fatigue", "#reset"]]){
+        await inside().selectOption("#experimentMenu", x); if (id === "skin") await until(() => inside()?.url().endsWith(`/${x}.html`));
+        const f = inside(); await f.waitForLoadState("load"); await f.waitForSelector(".deeper", { state: "attached" }); const want = level === "college", is = v => soon(f, v => [...document.querySelectorAll(".deeper")].every(d => d.open === v && d.textContent.length > 200), v);
+        await f.waitForTimeout(100); const first = await is(want); await f.click(reset); await f.waitForTimeout(100); const again = await is(want);
+        await f.click(".deeper summary"); await f.waitForTimeout(100); await f.click(reset); await f.waitForTimeout(100); const kept = await is(!want);
+        ok(first && again && kept, `${tag}: ${x}: Go deeper is ${want ? "open" : "closed"} at ${level}, and stays as the reader leaves it`);
+        if (id === "brain") await f.click(".deeper summary");
+      }
+      await inside().click(".exp-close"); await soon(pg, () => !document.querySelector(".exp-dlg"));
+    }
+  }
   /* a result of the site's Search opens its experiment */
   if (!phone){
     const last = readFileSync(join(root, "static/search-index.js"), "utf8").match(new RegExp(`\\?hands=${o.dir}/[^"]+`, "g")).pop(), want = decodeURIComponent(last.split("/")[1]);

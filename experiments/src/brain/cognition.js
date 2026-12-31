@@ -204,6 +204,7 @@ function loadExperiment(){
   $("canvas").setAttribute("aria-label","Rotate the "+(micro?"synapse":"brain")+" with arrow keys or drag");
   $("#view").setAttribute("aria-label",micro?"View of the synapse":"View of the brain");
   viewer.reset(view);
+  $("#deeper").innerHTML="";
   start();
 }
 window.addEventListener("hashchange",loadExperiment);

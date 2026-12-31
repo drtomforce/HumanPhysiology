@@ -19,7 +19,7 @@ Readers see these as **Hands-on**. The skin and cognition experiments, opened fr
 
 `node tests/experiments-check.mjs` checks all of this on a desktop and a phone. The models' own behaviour is checked on the source: `node tests/experiments-src-check.mjs` (`skin`, `brain` or `larynx`, with `--timing` for the frame times).
 
-The experiments have one reading level.
+The experiments have one text for every reader, in plain words. Three have a closed **Go deeper** note for the mechanism, the model's equation and its limits: Skincare ingredients, Eye and cheek, and Mental fatigue. The page passes the reading level along, and `host.js` opens the note (`<details class="deeper">`) by itself at College and PhD / MD. If the owner likes it, the other experiments can follow one at a time.
 
 ## Changing an experiment
 

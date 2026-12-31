@@ -46,9 +46,11 @@ out.set("skin/skin.css", src("skin/skin.css"));
 {
   const where = "brain/cognition.html", html = src(where), nav = html.match(/<nav aria-label="Experiments">[\s\S]*?<\/nav>/)?.[0];
   if (!nav) throw Error(`${where}: no menu`);
-  out.set(where, up(swap(html, [...head("Cognition · Hands-on"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav}</header><script src="../host.js"></script>`]], where)));
+  out.set(where, up(swap(html, [...head("Cognition · Hands-on"), [nav + "\n", ""], [HEADER, `<header class="exp-bar">${nav.replace('<div id="related"></div>', "")}</header><script src="../host.js"></script>`]], where)));
   for (const [, js] of html.matchAll(/<script src="([\w-]+\.js)">/g)) out.set(`brain/${js}`, up(src(`brain/${js}`)));
-  out.set("brain/cognition.css", src("brain/cognition.css"));
+  /* the source's links to the experiments of the same group: the bar's menu lists them already */
+  out.set("brain/cognition.js", swap(out.get("brain/cognition.js"), [[/^  const group=menu[\s\S]*?(?=^  \$\("#position"\))/m, ""]], "brain/cognition.js"));
+  out.set("brain/cognition.css", swap(src("brain/cognition.css"), [["#related,#stepNav{", "#stepNav{"], [/^#related\{.*\n#related a\{.*\n/m, ""], [/^  #related\{order.*\n/m, ""], [/^  #related\{display.*\n/m, ""], [/^nav a\{.*\nnav a:hover.*\nnav a\[aria-current\],/m, ""], [/^ nav a\{.*\n/m, ""]], "brain/cognition.css"));
   /* circuits.js draws its own signals, so the published brain needs only its anatomy */
   let model = out.get("brain/model.js");
   for (const [from, to] of [["  const parts={\n", "  const colors="], ["  function view(id){\n", "  function interpolate("], ["  function detail(surface,scale){\n", "  // Put each short segment"], ["  let t=0;\n", "  return {"], ["scene,node,", "cam,"], ["meshes:", "low"], [",parts,view", "};\n}"]]){

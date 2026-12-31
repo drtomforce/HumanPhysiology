@@ -11,9 +11,9 @@
   const names=["skin","fat","muscle","bone"];
   const descriptions=[
     "Skin • Look at the curve from the lower lid to the cheek. The same skin colour can look different across that curve.",
-    "Fat • Yellow lobules show cheek fat. Change fullness and watch how the surface on the other side follows the tissue beneath it.",
-    "Muscle • The circular fibres of orbicularis oculi close the eyelids. The model shows this muscle in isolation around the eye.",
-    "Bone • The rim of the eye socket meets the cheekbone below and to the side. The dark recess represents the orbit with its contents omitted."
+    "Fat • The yellow lumps are cheek fat. Change fullness and watch how the surface on the other side follows the fat beneath it.",
+    "Muscle • A ring of muscle around the eye closes the eyelids. It is called orbicularis oculi. The model leaves out the other muscles.",
+    "Bone • The rim of the eye socket meets the cheekbone below and to the side. The dark hollow is the eye socket, shown without the eye."
   ];
   let depth=0, visible=false, dirty=true;
   function refresh(){dirty=true}
@@ -26,7 +26,7 @@
     });
     get("finding").textContent=+light.value>35?
       "With the lamp overhead, the slope below the lid catches less light. Lower the angle to see how much of the dark band remains.":
-      "Frontal light reduces the effect of the hollow. Extra pigment still darkens the skin. This comparison cannot identify the cause in a real person.";
+      "With light from the front, the hollow shows less. Extra pigment still darkens the skin. This comparison cannot tell you the cause in a real person.";
     get("structure").textContent=descriptions[depth];
     const rebuild=previousDepth!==depth || previousVolume!==fill.value;
     const colourKey=[depth,tone.value,lines.value,pigment.value].join("/");

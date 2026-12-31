@@ -234,7 +234,7 @@
   /* ---------- ?part=<id> and ?hands=<file>, once the page is drawn ---------- */
   function arrive(){
     const u = new URLSearchParams(location.search), part = u.get("part"), hands = u.get("hands"), O = window.OrganPage;
-    if (hands && /^(skin|brain)\/[a-z]+\.html(#[a-z]+)?$/.test(hands)){
+    if (hands && /^(skin|brain|larynx)\/[a-z]+\.html(#[a-z]+)?$/.test(hands)){
       const b = $("#expOpen button"); if (!b) return;
       b.click(); const f = $("dialog.exp-dlg iframe"); if (f) f.src = `${ROOT}experiments/${hands}`;
     } else if (part && O && O.select){

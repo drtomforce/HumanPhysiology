@@ -1,4 +1,4 @@
-// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut]. The 2D and 3D figures of these pages
+// Run with node tests/organ3d-views-check.mjs [pancreas spleen ears eyes gut muscles skin throat]. The 2D and 3D figures of these pages
 // share their code and their state: switching between them must never reset the simulation, leave the
 // hidden figure in the Tab order or in the export menu, or change what the page shows at first.
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright");
 /* panels: how many each section shows at first, [Simple, Full]. For each figure: the 2D node, a part that is only in
    another section of the model [part, section], the page's switch between views and what they are called, and scenarios that
-   must change the model. cuts share one 2D picture, each of own has its own, and flatOnly are in 2D alone. */
+   must change the model. still: it opens without turning. cuts share one 2D picture, each of own has its own, and flatOnly are in 2D alone. */
 const PAGES={
   pancreas:{sections:["anatomy","beta","glucose","juice"],panels:[[3,3,2,3],[5,5,4,6]],state:"__pancreas.P",
     figures:{pancreas:{flat:"pancFig",change:["cf","panc","t1d"]}}},
@@ -20,7 +20,20 @@ const PAGES={
     figures:{eye:{flat:"eyeFig",own:["whole"],change:["cataract"]},pathway:{flat:"pathFig",flatOnly:["side"],change:["pituitary","stroke"]}}},
   gut:{sections:["anatomy","motility","digest","axis"],panels:[[3,2,3,3],[5,6,8,7]],state:"[__gut.P,__gut.SW.t>0]",
     figures:{tract:{flat:"tractFig",cuts:["","stomach","ducts"],reach:["pancDuct","ducts"],change:["gastroparesis","coeliac","cholera"]},
-      wall:{flat:"zoomFig",own:["gland","villus"],views:["zoomTools","gland","villus"],moving:true,change:["opioid"]}}}
+      wall:{flat:"zoomFig",own:["gland","villus"],views:["zoomTools","gland","villus"],moving:true,change:["opioid"]}}},
+  /* its scale and shape are checked in muscle-figures-check.mjs. The diagram shows four steps side by side with the filaments, the model names each layer */
+  muscles:{sections:["anatomy","contraction","recruitment","energy","joints"],panels:[[3,4,3,2,3],[3,6,6,5,3]],state:"[__muscles.P,__muscles.V]",
+    only2d:/^(\d · .*|T-tubule \+ SR|Z|M|I|H|Actin|Myosin|Titin|DHPR → RyR1|Action potential →|[\d.]+ µm)$/, only3d:/^(Myofibril|SR|T-tubule|Perimysium|I band|Z-line|M-line|Titin|RyR1|Troponin|Tropomyosin|Myosin heads)$/,
+    figures:{muscle:{flat:"musFig",change:["bedrest","mh"]},sarcomere:{flat:"ecFig",moving:true,change:["mh"]}}},
+  /* the block itself is checked in skin-figure-check.mjs. The drawing also magnifies the epidermis and a sweat gland */
+  skin:{sections:["anatomy","heat","touch","sun"],panels:[[3,2,3,3],[3,5,8,9]],state:"[__skin.P,__skin.V]",
+    only2d:/^(\d · .*|Sweat pore|Melanocyte|Ruffini ending|Free nerve|Apocrine gland|Sympathetic.*|AV anastomosis|Pacinian|Superficial plexus|Meissner|Merkel.*|Granular layer|Spinous layer|Langerhans|Secretory coil|Arteriole|Capillary|[\d.]+ L\/min)$/,
+    only3d:/^(Collagen|Deep plexus)$/,
+    figures:{skin:{flat:"skinFig",moving:true,change:["eczema"]}}},
+  /* the swallow and the larynx are checked in throat-figure-check.mjs and larynx-figure-check.mjs. The X-ray view names fewer parts */
+  throat:{sections:["anatomy","swallow","voice","sleep"],panels:[[3,3,3,3],[3,5,5,3]],state:"[__throat.P,__throat.V]",
+    only3d:/^(Pharynx|Thyroid cartilage|Hyoid|Hard palate|Cricoid|Arytenoid|Aryepiglottic folds|Tonsil|Jaw|Trachea|Cricothyroid)$/, only2d:/^(Anterior|Posterior|Patient’s .*|Slow.*|Really .*)$/,
+    figures:{throat:{flat:"swallowFig",moving:true,change:["choking","stroke"]},larynx:{flat:"glottisFig",moving:true,still:true,change:["choking"]}}}
 };
 /* what only one projection says: hints and captions in 2D, and the muscle that lies under the eye cut open and seen from above */
 const ONLY2D=/^(→.*|Seen from (above|the left)|Right (ear|eye).*|From the stomach|slits between stave cells|with slits about.*|Sphincter|of Oddi|Eyelids shut|Cochlear implant|reflex)$/;
@@ -28,7 +41,7 @@ const ONLY3D=/^(Sphincter of Oddi|Inferior rectus)$/;
 const wanted=process.argv.slice(2), pages=Object.keys(PAGES).filter(p=>!wanted.length||wanted.includes(p));
 const file=name=>readFile(new URL("../organs/"+name+".html",import.meta.url),"utf8");
 
-/* one block of code, five copies */
+/* one block of code, a copy on each page */
 const blocks=await Promise.all(Object.keys(PAGES).map(async name=>{
   const html=await file(name), a=html.indexOf("/* ===== 3D FIGURE JS · BEGIN"), end="/* ===== 3D FIGURE JS · END ===== */", b=html.indexOf(end);
   assert.ok(a>0 && b>a,name+" has the shared 3D figure code");
@@ -68,7 +81,7 @@ async function check(name,view,width){
       assert.deepEqual(await page.evaluate(ids=>Exporter.figures().map(f=>f.id).filter(k=>ids.includes(k)),[active,hidden]),[active]);
     };
     await projection(canvas,f.flat);
-    assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced),at+"spin follows the motion setting");
+    assert.equal(await page.locator("#"+canvas+"Spin").getAttribute("aria-pressed"),String(!reduced && !f.still),at+"spin follows the motion setting");
     assert.equal(await page.locator(`#${f.flat} [data-part][tabindex="0"]`).count(),0,at+"the hidden figure has no Tab stop");
     /* signs of disease reach the model, and leave with the disease */
     await page.evaluate(()=>OrganPage.set({paused:true}));
@@ -220,7 +233,7 @@ async function names(name){
       for(const cut of cuts){
         Object.assign(view,{dim:"2d",cut});
         await Exporter.applySettings(s);
-        texts.push(...[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent));
+        texts.push(...[...document.querySelectorAll("#"+flat+" text")].map(t=>t.textContent).filter(Boolean));
       }
       const names=new Set();
       for(const cut of cuts) for(const pitch of [0,40]) for(const yaw of [0,60,120,180,240,300]){
@@ -238,8 +251,8 @@ async function names(name){
     const [flat,model]=r, which=id+" "+cuts;
     model.forEach(t=>allNames.add(t));
     assert.ok(flat.length>4 && model.length>4,which+": labels are drawn");
-    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t)),[],which+": names only on the 2D figure");
-    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t)),[],which+": names only on the 3D figure");
+    assert.deepEqual(flat.filter(t=>!model.includes(t) && !ONLY2D.test(t) && !PAGES[name].only2d?.test(t)),[],which+": names only on the 2D figure");
+    assert.deepEqual(model.filter(t=>!flat.includes(t) && !ONLY3D.test(t) && !PAGES[name].only3d?.test(t)),[],which+": names only on the 3D figure");
     }
     for(const cut of f.flatOnly||[]){
       const [texts,marks]=await page.evaluate(async([id,flat,cut])=>{

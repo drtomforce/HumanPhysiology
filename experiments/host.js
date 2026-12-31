@@ -3,8 +3,8 @@
    { experiment: "goto", section }. Opened on its own, an experiment links back to its organ instead. Loaded before the models. */
 (() => {
   let ask = null; try { const o = JSON.parse(window.name); if (o && o.experiment === 1 && parent !== window) ask = o; } catch(e){}
-  const bar = document.querySelector(".exp-bar"), organ = location.pathname.includes("/brain/") ? "brain" : "skin", tell = m => parent.postMessage(m, "*");
-  if (!ask){ bar.insertAdjacentHTML("beforeend", `<a class="exp-close" href="../../organs/${organ}.html">← ${organ === "skin" ? "Skin" : "Brain"}</a>`); return; }
+  const bar = document.querySelector(".exp-bar"), [organ, name] = { brain: ["brain", "Brain"], larynx: ["throat", "Throat"] }[location.pathname.split("/").at(-2)] || ["skin", "Skin"], tell = m => parent.postMessage(m, "*");
+  if (!ask){ bar.insertAdjacentHTML("beforeend", `<a class="exp-close" href="../../organs/${organ}.html">← ${name}</a>`); return; }
 
   document.documentElement.classList.add("exp-hosted");
   /* the site's own letters */
@@ -30,7 +30,7 @@
   const close = document.createElement("button"); close.type = "button"; close.className = "exp-close"; close.setAttribute("aria-label", "Close");
   close.innerHTML = `<svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   close.onclick = () => tell({ experiment: "close" }); bar.append(close);
-  addEventListener("keydown", e => { if (e.key === "Escape") tell({ experiment: "close" }); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) tell({ experiment: "close" }); });
   /* never a page of the site inside the frame: a section of the page behind it, the whole window, or a new tab for other sites */
   addEventListener("click", e => {
     const a = e.target.closest?.("a[href]"); if (!a) return;

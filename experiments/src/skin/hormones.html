@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin through menopause</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="acne.html">Pores and acne</a><a href="care.html">Skincare lab ↗</a></header>
+<article id="hormoneLab">
+<h1>What changes through menopause?</h1>
+<main>
+<section>
+<h2>Inside the dermis</h2>
+<div class="fig-tools" role="group" aria-label="View of the tissue">
+<button data-hview="0">Front</button><button data-hview="-65">Left</button><button data-hview="65">Right</button><button data-hview="180">Back</button><button data-hview="above">Above</button><button data-hview="below">Below</button><button id="hSpin" aria-pressed="false">Spin</button>
+</div>
+<canvas id="hSkin" height="380" tabindex="0" role="img" aria-label="Magnified skin with collagen fibres, blood vessels and a coiled sweat gland" aria-describedby="hStatus" data-export-name="Skin through menopause"></canvas>
+<small>Tap a part to name it. Drag or use arrow keys to turn. The dermis is transparent so you can follow the fibres.</small>
+<div class="fig-tools" role="group" aria-label="Inspect a structure">
+<button data-hpart="collagen">Collagen</button><button data-hpart="vessel">Blood vessels</button><button data-hpart="gland">Sweat gland</button><button data-hpart="surface">Outer layer</button>
+</div>
+<p id="hPart" aria-live="polite"></p>
+</section>
+<section>
+<h2>Two timescales</h2>
+<div class="hYears"><label for="hYear">Years since menopause</label><output id="hYears" for="hYear"></output>
+<input id="hYear" type="range" min="0" max="15" value="10" step="1">
+<div class="hTicks"><span>0</span><span>5</span><span>10</span><span>15</span></div></div>
+<div class="hKey"><span>Postmenopausal example <strong id="hMeno"></strong></span><span>General adult example <strong id="hAdult"></strong></span></div>
+<svg viewBox="0 0 450 175" role="img" aria-labelledby="hChartTitle" id="hChart">
+<title id="hChartTitle">Illustrative collagen index by years elapsed</title>
+<g stroke="var(--line-strong)" stroke-width=".6"><path d="M42 20H430M42 60H430M42 100H430M42 140H430"/></g>
+<g fill="currentColor" font-size="12" text-anchor="end"><text x="34" y="24">100</text><text x="34" y="64">90</text><text x="34" y="104">80</text><text x="34" y="144">70</text></g>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="42" y="162">0</text><text x="171" y="162">5</text><text x="301" y="162">10</text><text x="418" y="162">15 years</text></g>
+<path stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6 4" d="M42 20L430 80"/>
+<path stroke="var(--hRose)" stroke-width="3" d="M42 20L430 140"/>
+<g id="hCursor"><path stroke="currentColor" d="M0 15V145" opacity=".55"/><circle id="hDotA" r="5" fill="var(--muted)"/><circle id="hDotM" r="6" fill="var(--hRose)"/></g>
+</svg>
+<small>Collagen index starts at 100. Both lines cover the same elapsed time. The 3D view follows the solid line.</small>
+<div class="fig-tools" role="group" aria-label="Temporary changes">
+<button id="hFlush" aria-pressed="false">Hot flush</button><button id="hDry" aria-pressed="false">Drier surface</button><button id="hPlay">Pause</button><button id="hReset">Reset</button>
+</div>
+<p id="hStatus" aria-live="polite"></p>
+</section>
+</main>
+<div class="careNotes">
+<div><h3>Why skin can feel different</h3><p>Oestradiol helps maintain collagen, thickness and hydration. As levels fall around menopause, skin can become thinner and drier. Try changing surface dryness at a fixed year. The rougher pattern illustrates texture without changing the collagen index.</p></div>
+<div><h3>Why a flush feels different</h3><p>During a hot flush the brain’s temperature-control system triggers heat loss. Skin blood vessels widen and sweat reaches the surface. These short-lived changes can affect colour and shine. They do not measure how hydrated the outer layer is.</p></div>
+</div>
+<details><summary>How to read the estimates and their limits</summary>
+<p>The <a href="../../../organs/skin.html#systems">skin page</a> cites roughly 2% collagen loss per year for up to 15 years after menopause without hormone therapy. The <a href="../../../explore/lifespan.html">lifespan page</a> gives a broader adult estimate of about 1% per year. Both include ageing. Adding the rates would double count it. Their difference cannot establish the effect of oestrogen alone.</p>
+<p>The graph subtracts two or one index points per year from a common baseline for illustration. The straight lines are neither individual forecasts nor treatment comparisons. The vertical scale starts at 70. Fibre spacing, layer thickness, surface texture, blood flow and sweat are schematic. No hormone concentration or symptom severity is inferred.</p>
+<p>Further reading includes <a href="https://doi.org/10.2147/CCID.S333663">Lephart and Naftolin (2022)</a> and the site’s <a href="../../../organs/reproductive.html?scenario=menopause">menopause scenario</a>.</p>
+</details>
+</article>
+<script src="../shared/r3d.js"></script><script src="look.js"></script><script src="touch.js"></script><script src="hormones.js"></script><script src="myths.js"></script>
+<script>skinMyths([
+["Collagen falls faster after menopause.",true,"About 2% a year is reported, against about 1% in adults generally. After ten years this model reaches 80 instead of 90.",
+ ()=>{skinShow('#hReset')}],
+
+["A hot flush changes the skin for good.",false,"Vessels widen and sweat rises, then both settle. A flush usually lasts less than five minutes. The collagen has not moved.",
+ ()=>{skinShow('#hReset');skinShow('#hFlush')}],
+
+["Dry skin means the collagen has gone.",false,"Dryness is in the outer layer, and collagen lies deeper. The surface here is drier with the same collagen as before.",
+ ()=>{skinShow('#hReset');skinShow('#hDry')}],
+["Which part cools you in a flush?","[data-hpart=gland]","The coiled gland makes sweat, which travels up the duct to the pore. Heat leaves as the sweat evaporates."]
+]);</script></html>

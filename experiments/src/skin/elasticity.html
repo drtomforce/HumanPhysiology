@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elasticity and firmness</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="radiance.html">Radiance</a><a href="expression.html">Expression lines ↗</a></header>
+<article id="elasticLab">
+<h1>How quickly does skin settle?</h1>
+<p>Pull either sample up by its round handle, then let go. Both get the same pinch.</p>
+<div class="bar">
+<div role="group" aria-label="Compare"><button data-elastic="firm">Firmness</button><button data-elastic="age">Ageing</button><button data-elastic="uv">Sun exposure</button></div>
+<div role="group" aria-label="Linked views"><button data-ev="angle">Oblique</button><button data-ev="front">Front</button><button data-ev="top">Above</button><button id="elSpin" aria-pressed="false">Spin</button></div>
+</div>
+<p id="elTask" aria-live="polite"></p>
+<div class="dare"><p id="elAsk" aria-live="polite"></p>
+<div class="fig-tools"><button id="elStart">Mix them up</button><button data-guess="0" hidden>Sample 1</button><button data-guess="1" hidden>Sample 2</button><button id="elAgain" hidden>Release again</button></div></div>
+<div class="pair">
+<section><h3 id="elTitleA"></h3>
+<canvas id="elA" role="img" aria-labelledby="elTitleA" aria-describedby="elDescA" tabindex="0" data-export-name="Elasticity A"></canvas>
+<p id="elDescA"></p></section>
+<section><h3 id="elTitleB"></h3>
+<canvas id="elB" role="img" aria-labelledby="elTitleB" aria-describedby="elDescB" tabindex="0" data-export-name="Elasticity B"></canvas>
+<p id="elDescB"></p></section>
+</div>
+<small>Drag beside the handle or use the arrow keys to rotate both. The buttons below pinch and release too.</small>
+<div class="elPanel">
+<div>
+<div class="fig-tools"><button id="elLift">Pinch</button><button id="elPlay">Release</button><button id="elReset">Reset</button></div>
+<label id="elLoadText" for="elLoad">Pinch height</label>
+<input id="elLoad" type="range" min="1" max="5" value="4">
+<div class="hTicks"><span>Gentle</span><span>Greater</span></div>
+</div>
+<div>
+<label for="elTime">Recovery after release</label>
+<svg id="elGraph" role="img" aria-label="Remaining lift of A and B through the release, in illustrative units" viewBox="0 0 400 72" preserveAspectRatio="none">
+<path d="M5 5V67H395" stroke="currentColor" opacity=".3" fill="none"/>
+<g fill="none" stroke-width="2.6"><path id="elTraceA" stroke="#299a8d"/><path id="elTraceB" stroke="#de7950" stroke-dasharray="6 3"/></g>
+<line id="elCursor" x1="5" x2="5" y1="3" y2="68" stroke="currentColor" opacity=".55"/>
+<circle id="elDotA" r="4" fill="#299a8d"/><circle id="elDotB" r="4" fill="#de7950"/></svg>
+<input id="elTime" type="range" min="0" max="100" value="0">
+<div class="hTicks"><span>Held</span><span>Settled</span></div>
+</div></div>
+<p id="elRead" aria-live="polite"></p>
+<div class="careNotes"><div><h3>Collagen resists stretch</h3><p>As you lift the fold, the coral bundles in the dermis straighten and take up tension. Firmness describes resistance to deformation under a given load.</p></div>
+<div><h3>Elastic fibres help skin recoil</h3><p>Watch the teal fibres as you release the fold. Skin has both elastic and time-dependent behaviour. Some of the lift disappears quickly and the rest settles more gradually.</p></div></div>
+<details><summary>Sources and model limits</summary>
+<p>See <a href="../../../organs/skin.html#anatomy">skin anatomy</a> and <a href="index.html#compare">ageing and sun exposure</a>. The curves show remaining lift in arbitrary units. The solid line tracks A and the dashed line tracks B. Playback is slowed for teaching.</p>
+<p>The fold spans the sample. Fibre patterns, loads and recovery curves are illustrative. Actual behaviour varies with body site, skin thickness, underlying tissue and how skin is pulled. This demonstration cannot measure collagen, hydration or biological age.</p></details>
+</article><script src="../shared/r3d.js"></script><script src="look.js"></script><script src="elasticity.js"></script></html>

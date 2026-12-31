@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognition · 3D brain lab</title>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="cognition.css">
+<header><a href="../../../organs/brain.html?view=full#anatomy">Inside a neuron →</a></header>
+<nav aria-label="Experiments">
+<select id="experimentMenu" aria-label="Choose an experiment">
+<optgroup label="Attention and learning">
+<option value="hemispheres">Hemispheres</option>
+<option value="senses">Follow a signal</option>
+<option value="attention">Reaction game</option>
+<option value="meditation">Meditation</option>
+<option value="memory">Memory</option>
+<option value="plasticity">Neuroplasticity</option>
+<option value="ageing">Cognitive ageing</option>
+</optgroup>
+<optgroup label="Emotion and choices">
+<option value="emotion">Emotion and appraisal</option>
+<option value="social">Social cues</option>
+<option value="rumination">Rumination</option>
+<option value="motivation">Motivation</option>
+<option value="reward">Reward learning</option>
+<option value="decisions">Decisions</option>
+</optgroup>
+<optgroup label="Daily rhythms and health">
+<option value="habits">Habits</option>
+<option value="stress">Stress</option>
+<option value="fatigue">Mental fatigue</option>
+<option value="sleep">Sleep and learning</option>
+<option value="exercise">Exercise</option>
+<option value="nutrition">Brain fuel</option>
+</optgroup>
+</select>
+<div id="related"></div><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position"></span><button id="next" aria-label="Next experiment">→</button></div>
+</nav>
+<p class="kicker" id="title"></p>
+<h1 id="question"></h1>
+<main>
+<section>
+<div id="task"></div>
+<p id="result" aria-live="polite"></p>
+<div><button id="reset">Reset</button><a id="more"></a></div>
+</section>
+<section>
+<canvas height="410" tabindex="0" role="img" aria-label="Rotate the brain with arrow keys or drag" aria-describedby="route" data-export-name="Cognition"></canvas>
+<button id="see"></button>
+<div id="route"></div>
+<p id="about" aria-live="polite"></p>
+<div><select id="view"><option value="">View</option><option value="home">Starting view</option><option value="90,0">Front</option><option value="0,0">Left</option><option value="180,0">Right</option><option value="-90,0">Back</option><option value="-90,85">Above</option><option value="-90,-85">Below</option><option value="spin">Turn slowly</option></select><button id="play"></button><small>Drag to turn. Tap a name to see what it does.</small></div>
+</section>
+</main>
+<p class="note">The numbered markers identify selected structures. Moving dots trace a simplified explanation. Positions, connections and timing are illustrative. These exercises cannot measure brain activity or diagnose cognitive ability.</p>
+<script src="../shared/r3d.js"></script><script src="../whole.js"></script>
+<script src="model.js"></script><script src="areas.js"></script><script src="circuits.js"></script><script src="learning.js"></script><script src="senses.js"></script><script src="states.js"></script><script src="eeg.js"></script><script src="behaviour.js"></script><script src="everyday.js"></script><script src="cognition.js"></script>
+</html>

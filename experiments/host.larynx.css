@@ -1,0 +1,13 @@
+/* What only the voice experiments need besides host.css. They are dark in both themes, like the pictures of a laryngoscope. */
+:root{ --bg:#0b1017; --line:#2c3949; --muted:#9daebe; --sans:"Schibsted Grotesk","Segoe UI",Arial,sans-serif; --serif:"Literata",Georgia,serif; }
+.exp-bar{ display:flex; align-items:center; padding:.5rem max(12px,3%); }
+.exp-bar nav{ justify-content:flex-start; }
+#experimentMenu{ appearance:auto; width:auto; height:auto; border:1px solid #354354; border-radius:10px; background:#1a2532; }
+.exp-bar #stepNav button, button.exp-close{ border:1px solid #354354; background:#1a2532; }
+.exp-title{ display:flex; flex-wrap:wrap; align-items:end; gap:4px 10px; }
+.exp-title > div{ flex:1 1 15rem; }
+.exp-title h1{ margin:0; font-family:var(--serif); }
+.exp-title button{ border:1px solid #33404e; background:#1a2430; }
+.exp-title #guide{ margin-left:0; }
+.exp-title + main{ margin-top:12px; }
+.exp-title .exp-set{ margin:.3rem 0 0; }

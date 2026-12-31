@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 18 cognition experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 18 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 
@@ -188,6 +188,28 @@ Read as abstracts in Europe PMC, and each quote matched against the abstract by 
 | Immune cells gather in an inflamed acne lesion | [Immune infiltration in acne and rosacea](https://europepmc.org/search?query=%22Elucidating%20the%20immune%20infiltration%20in%20acne%22), abstract | both characterized by abnormal infiltration of immune cells |
 | Long-term potentiation adds AMPA receptors | [Neuroscience Online, 1.7](https://nba.uth.tmc.edu/neuroscience/m/s1/chapter07.html) | One of the long-term changes involves the insertion of additional AMPA receptors |
 
+### Voice
+
+Checked 2026-12-30: the simulator, Voice quest and Voice studio. No specialist of the larynx has reviewed them.
+
+| Claim | Source | Quote |
+|---|---|---|
+| The free edges of the true vocal folds make the sound | [OpenStax A&P 2e, 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | The inner edges of the true vocal cords are free, allowing oscillation to produce sound. |
+| The folds attach to the thyroid and arytenoid cartilages | [OpenStax A&P 2e, 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | attached by muscle to the thyroid and arytenoid cartilages of the larynx |
+| The cricoid is a ring, high at the back | [OpenStax A&P 2e, 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | The thick cricoid cartilage forms a ring, with a wide posterior region and a thinner anterior region. |
+| The epiglottis is elastic cartilage and helps protect the entrance in a swallow | [OpenStax A&P 2e, 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | allowing the pharynx to expand and the epiglottis of the larynx to swing downward, closing the opening to the trachea |
+| The rings of the trachea are open at the back | [OpenStax A&P 2e, 22.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system) | a flexible membrane that closes the posterior surface of the trachea, connecting the C-shaped cartilages |
+| Vibration needs a minimum pressure, lower when the folds are closer together | [Titze 1988](https://pubmed.ncbi.nlm.nih.gov/3372869/), abstract | reduced by reducing the mucosal wave velocity, by bringing the vocal folds closer together |
+| The upper margin of a fold trails the lower one, and a wave crosses the cover | [Story & Titze 1995](https://pubmed.ncbi.nlm.nih.gov/7876446/), abstract | reasonable similarity to observed vocal-fold motion, measured vertical phase difference, and mucosal wave velocity |
+| The posterior cricoarytenoid opens the folds | [Maranillo 2003](https://pubmed.ncbi.nlm.nih.gov/12671414/), abstract | the only abductor or respiratory muscle of the larynx |
+| The recurrent laryngeal nerve supplies the intrinsic muscles except the cricothyroid | [Goodman 2026](https://pubmed.ncbi.nlm.nih.gov/43001624/), abstract | provides motor innervation to all intrinsic laryngeal muscles except the cricothyroid |
+| The cricothyroid stretches the folds and raises the pitch, by the external laryngeal nerve | [Potenza 2017](https://pubmed.ncbi.nlm.nih.gov/29142848/), abstract | to promote lengthening and thinning of the vocal fold, thus increasing voice pitch |
+| The thyroarytenoid shortens and thickens the folds | [Vahabzadeh-Hagh 2018](https://pubmed.ncbi.nlm.nih.gov/29152744/), abstract | When TA activation is far greater than CT, the vocal fold shortens and thickens |
+| The first two resonances differ between vowels, with the shape of the tongue | [Lee 2015](https://pubmed.ncbi.nlm.nih.gov/26254465/), abstract | mean frequencies of the first and second formants, showed significant differences between sexes and among vowels |
+| Nodules are paired, near the middle of the vibrating part, and can leave a gap | [Katsarava 2026](https://pubmed.ncbi.nlm.nih.gov/42888128/), abstract | bilateral, symmetrical nodular lesions located at the junction of the anterior and middle thirds of the vocal folds, with incomplete glottic closure |
+| A fold that does not move lets air leak and the voice is breathy | [Bagheri Sarvestani 2018](https://pubmed.ncbi.nlm.nih.gov/30024283/), abstract | leakage through glottal gap in the closure phase resulting in breathy voice |
+| Stroboscopy can misjudge regularity, which a high-speed recording shows | [Kendall 2009](https://pubmed.ncbi.nlm.nih.gov/19289706/), abstract | did not reveal any significant difference between the 2 modalities for any of the measures except for the assessment of periodicity |
+
 ## Not confirmed in a source
 
 These match standard textbook accounts as recalled, and nothing read contradicts them, but no passage stating them was opened:
@@ -195,6 +217,8 @@ These match standard textbook accounts as recalled, and nothing read contradicts
 - **Skin**: the lipid sheets between surface cells; filaggrin as the source of natural moisturising factor; that SPF does not specify UVA protection; bacteria breaking down sebum; melanin's part in a blackhead's colour; tanning over days; skin recoil having a fast and a slow part; frontalis causing horizontal forehead lines; heat as a rosacea trigger; that a shiny surface says nothing about its water content; oestradiol maintaining skin thickness and hydration; about 1% collagen loss a year in adults; that acidic vitamin C can sting; limited evidence for hyaluronic acid on deep wrinkles.
 - **Cognition**: the route from visual to motor cortex to the hand in a simple reaction; reading being so practised that it competes with naming ink; the ventral tegmental area as the source of reward dopamine; magnesium blocking the NMDA receptor at rest; the back of the corpus callosum linking the visual areas; vocabulary holding up as processing speed slows (the source read says only that abilities peak at different ages); parietal cortex in working memory; the amygdala acting through the hypothalamus; visual cortex activity in dreams.
 
+- **Voice**: the lateral cricoarytenoid and interarytenoid closing the folds; the vocalis as the inner part of the thyroarytenoid; the aryepiglottic fold as the rim of the inlet; the ventricle between the true and false folds; that a stroboscope samples about one hertz below the pitch. What is only the model's own (thresholds, muscle and tissue mappings, gestures such as cough) is listed in `src/larynx/README.md`.
+
 The ingredients experiment links to the FDA page on alpha hydroxy acids, which could not be opened from the checking environment. Its advice to protect skin for a week afterwards is supported by Kaidbey 2003 above.
 
-After changing a factual statement in `lab/skin/` or `lab/brain/`, update this file.
+After changing a factual statement in `experiments/src/`, update this file.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual skincare lab</title>
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="skin.css">
+<header><a href="index.html">← Skin lab</a><a href="ingredients.html">Ingredients ↗</a><a href="face.html">Eye and cheek ↗</a></header>
+<article id="careLab">
+<h1>What keeps water in and burning light out?</h1>
+<p>Compare a moisturiser, the skin’s own water-binding system and sunscreen. Follow the water or light through each patch.</p>
+<div class="bar">
+<div role="group" aria-label="Skincare experiment">
+<button data-care="barrier">Moisturiser</button><button data-care="binding">Water binding</button><button data-care="sun">Sunscreen</button>
+</div>
+<div role="group" aria-label="Camera and playback">
+<button id="careAngle">Cutaway</button><button id="careFront">Front</button><button id="careAbove">Above</button><button id="careSpin" aria-pressed="false">Spin</button><button id="carePause">Pause</button>
+</div></div>
+<div class="dare" id="careDare"><p id="careAsk"><b>Guess first.</b> Which lets more burning UV through, on average?</p>
+<div class="fig-tools"><button data-dare="50">SPF 50, one fifth of the skin missed</button><button data-dare="15">SPF 15, all covered</button></div></div>
+<div class="pair">
+<section><h3 id="careNameA"></h3>
+<canvas id="careA" height="300" role="img" aria-labelledby="careNameA" aria-describedby="careGuide" data-export-name="Skincare reference" tabindex="0"></canvas>
+<div class="careNumber" id="careValueA"></div></section>
+<section><h3 id="careNameB"></h3>
+<canvas id="careB" height="300" role="img" aria-labelledby="careNameB" aria-describedby="careGuide" data-export-name="Skincare comparison" tabindex="0"></canvas>
+<div class="careNumber" id="careValueB"></div></section>
+</div>
+<div class="bar"><span id="careGuide"></span><small>Drag either patch or use the arrow keys to turn both.</small></div>
+<div class="sliders">
+<label id="careBarrier">Compare with <select id="careCondition"><option value="emollient">Eczema with emollient</option><option value="healthy">Intact barrier</option></select></label>
+<label id="careFilter">Labelled SPF <select id="careSPF"><option>15</option><option selected>30</option><option>50</option></select></label>
+<label id="careCover">Area covered <input id="careCoverage" type="range" min="0" max="100" step="10" value="100"><output for="careCoverage"></output></label>
+<label id="careTime">Elapsed time <input id="careMinutes" type="range" min="0" max="180" step="15" value="60"><output for="careMinutes"></output></label>
+<button id="careReset">Reset</button>
+</div>
+<p id="careResult" aria-live="polite"></p>
+<div class="careNotes">
+<div><h3>Where it works</h3><p id="careMechanism"></p></div>
+<div><h3>What the evidence tells us</h3><p id="careEvidence"></p></div>
+</div>
+<details><summary>Sources and assumptions</summary>
+<p id="careMath"></p>
+<p>See <a href="../../../organs/skin.html#sun">Sun, barrier and healing</a> and <a href="../../../organs/skin.html#anatomy">skin anatomy</a> in HumanPhysiology. The model magnifies the outer skin layer. Colours, tile sizes, particle counts and animation speed are illustrative. Time changes the accumulated amount, independent of animation playback.</p>
+</details>
+</article>
+<script src="../shared/r3d.js"></script><script src="look.js"></script><script src="care.js"></script></html>

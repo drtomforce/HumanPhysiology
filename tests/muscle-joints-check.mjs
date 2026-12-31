@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /* Headless check of the Levers section of the muscles page: the biceps, pectoralis major and quadriceps in 3D.
      node tests/muscle-joints-check.mjs
-   - the renderer is the same code as the first part of the 3D FIGURE JS block of the pancreas page;
    - Simple and Full, on a desktop and a phone: the other sections show the panels they always did, the new one shows its
      figure, controls and inspector, and nothing raises an error;
    - physics: the moments balance at every angle, lifting takes more units than holding and lowering fewer, and training,
@@ -20,10 +19,6 @@ import { fileURLToPath } from "node:url";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pancreas = await readFile(join(root, "organs/pancreas.html"), "utf8"), muscles = await readFile(join(root, "organs/muscles.html"), "utf8");
-const part = (html, from, to) => { const a = html.indexOf("\n", html.indexOf(from)), b = html.indexOf(to, a); assert.ok(a > 0 && b > a, from); return html.slice(a, b); };
-assert.ok(part(muscles, "/* ===== 3D RENDERER JS · BEGIN", "/* ===== 3D RENDERER JS · END") === part(pancreas, "/* ===== 3D FIGURE JS · BEGIN", "/* A figure drawn in 2D (the page"), "the 3D renderer differs from the pancreas page's");
-
 const server = createServer(async (req, res) => {
   try { const body = await readFile(join(root, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)))); res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); res.end(body); }
   catch(e){ res.writeHead(404); res.end(); }

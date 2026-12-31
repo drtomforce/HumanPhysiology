@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice studio · Hands-on</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="../host.css"><link rel="stylesheet" href="../host.larynx.css">
+</head>
+<body>
+<header class="exp-bar"><nav aria-label="Experiments"><select id="experimentMenu" aria-label="Choose an experiment"><option value="voice">Voice simulator and quest</option><option value="airflow">Airflow</option><option value="pitch">Pitch match</option><option value="cases">Case files</option></select><div id="stepNav"><button id="prev" aria-label="Previous experiment">←</button><span id="position"></span><button id="next" aria-label="Next experiment">→</button></div></nav></header><script src="../host.js"></script>
+<div class="wrap exp-title"><div><p class="kicker">The voice box</p><h1>Voice studio</h1></div></div>
+<main class="wrap">
+<div class="grid">
+<section class="viewer">
+<div id="space">
+<canvas id="model" tabindex="0" role="img" data-export-name="Voice studio in 3D" aria-label="Larynx model. Drag or use arrow keys to rotate. Select a structure for details."></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+<div class="row top">
+<select id="view" aria-label="View of the larynx">
+<option>Cross-section</option><option>Above the folds</option><option>Close-up</option><option>Muscles</option><option>Nerves</option><option disabled>Custom angle</option>
+</select>
+<button id="labels" aria-pressed="true" aria-label="Show anatomy labels">Labels</button>
+<button id="home" aria-label="Restore activity view" title="Restore activity view"><svg viewBox="0 0 24 24"><path d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/></svg>Reset view</button>
+</div>
+<div id="legend"></div>
+<div id="info" hidden><button aria-label="Close description">×</button><b></b><p></p></div>
+</div>
+<div class="row motion">
+<button id="play" aria-label="Play motion"></button>
+<span id="speed">1/200×</span>
+<label for="phase">Cycle</label>
+<input id="phase" type="range" min="0" max="1000" value="450" aria-label="Freeze a point in the cycle">
+<output for="phase" id="percent">45%</output>
+</div>
+</section>
+<section class="controls">
+<div id="wind" hidden>
+<span class="eyebrow">Experiment · Airflow</span>
+<h2>How air becomes voice</h2>
+<p>Follow the bright trails through the gap between the folds. Try all three settings and watch when the air stops.</p>
+<div id="patterns" class="choices"><button value="0">Voiced</button><button value="1">Breathy</button><button value="6">Inhale</button></div>
+<label for="pressure">Driving pressure <output id="pressureValue" for="pressure"></output></label>
+<input type="range" id="pressure" min="0" max="16" step=".5">
+<label for="closure">Bring folds together <output id="closureValue" for="closure"></output></label>
+<input type="range" id="closure" min="0" max="100">
+<div class="stats"><div>Flow now<strong id="flux"></strong></div><div>Gap area<strong id="area"></strong></div></div>
+<p class="notice" id="why" role="status"></p>
+<button id="pathway">Trace a nerve signal →</button>
+</div>
+<div id="match" hidden>
+<span class="eyebrow">Pitch match · <span id="round"></span></span>
+<h2>Catch the pitch</h2>
+<p>Hold the gold target for 0.8 seconds. Use the slider or hum comfortably. Stop if it feels strained.</p>
+<div class="stats"><div>Target<strong id="goal"></strong></div><div id="reading"><span id="readingLabel">Practice</span><strong id="pitchValue"></strong></div></div>
+<div class="dial"><i id="marker"></i></div>
+<div class="row"><strong id="guide"></strong><span id="progress" role="status"></span></div>
+<progress id="hold" value="0" max="800" aria-label="Time on target"></progress>
+<label for="base">Starting pitch <output id="startHz" for="base"></output></label>
+<input id="base" type="range" min="100" max="300" step="5" value="160">
+<div id="practice">
+<div class="choices" id="cues"><button>▷ Hear target</button><button>▷ Hear slider</button></div>
+<label for="slider">Practice slider</label>
+<input id="slider" aria-label="Practice pitch in Hz" type="range" min="75" max="380" value="130">
+</div>
+<div id="inputLevel" hidden><span>Mic level</span><meter id="level" min="-80" max="0" value="-80"></meter><output id="db"></output></div>
+<button id="mic" class="primary">Use microphone</button>
+<p id="micStatus" role="status">Optional · Pitch and level stay on this device. No audio is saved or sent.</p>
+<div id="spectrum" hidden>
+<h3>Live spectrogram</h3>
+<div id="waterfall"><canvas id="bands" width="128" height="160" role="img" aria-label="Recent microphone spectrum, 0 to 4 kHz from bottom to top. Brighter colours show stronger frequencies."></canvas>
+<span>4 kHz</span><span>2 kHz</span><span>0 Hz</span></div>
+<p>Try “ee” then “oo” at one pitch. Look for changes in the brightest bands. The newest sound appears on the right.</p>
+</div>
+<div id="award" hidden><strong>★ ★ ★ &nbsp; All three pitches matched</strong>
+<p>Higher pitches mean faster vibration. The gold band shows how close your frequency came to each goal.</p>
+<button id="replay">Play again</button></div>
+</div>
+<div id="files" hidden>
+<div class="row"><span class="eyebrow" id="caseNo"></span><span id="score"></span></div>
+<h2 id="story"></h2>
+<p id="question"></p>
+<div id="compare" class="choices"><button>Case voice</button><button>Reference</button></div>
+<div class="stats"><div>Open time<strong id="open"></strong></div><div>Travel · R / L<strong id="travel"></strong></div></div>
+<p class="ask">Which pattern fits the case?</p>
+<div id="answers">
+<button>Paired nodules</button>
+<button>Reduced left fold motion</button>
+<button>Symmetric air leak</button>
+</div>
+<details id="clue"><summary>Show a clue</summary><p></p></details>
+<p id="feedback" role="status" hidden></p>
+<button class="primary" id="nextCase" hidden></button>
+</div>
+<button id="listen"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg><span>Hear simulation</span></button>
+<div id="error" role="status"></div>
+</section>
+</div>
+<section class="trace">
+<div class="row"><h3 id="chartTitle"></h3><span id="key"></span></div>
+<canvas id="plot" role="img"></canvas>
+<p id="explain"></p>
+</section>
+<footer>Educational models · Synthetic cases · No clinical validation <a href="voice.html">Full simulator &amp; guide →</a></footer>
+</main>
+<script src="../shared/r3d.js"></script>
+<script src="simulation.js"></script>
+<script src="model.js"></script>
+<script src="pitch.js"></script>
+<script src="studio.js"></script>
+<script src="../host.larynx.js"></script>
+</body></html>

@@ -2495,11 +2495,11 @@
           }
         },
         {
-          "target": "#skinFig",
+          "target": "#skinFig, #skin3d",
           "scroll": "#anatomy",
           "do": {
-            "type": "click",
-            "sel": "#skinFig [data-part]"
+            "type": "has",
+            "sel": "#skinFig [data-part].is-sel"
           },
           "text": {
             "ms": "This is a tiny block of your skin. Tap any part of it to see what it does.",
@@ -2639,11 +2639,11 @@
           }
         },
         {
-          "target": "#skinFig",
+          "target": "#skinFig, #skin3d",
           "scroll": "#anatomy",
           "do": {
-            "type": "click",
-            "sel": "#skinFig [data-part=\"sebaceous\"]"
+            "type": "has",
+            "sel": "#skinFig [data-part=\"sebaceous\"].is-sel"
           },
           "text": {
             "ms": "Last: why do spots come in your teens? Back to the block of skin. Tap the oil gland, beside the hair.",

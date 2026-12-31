@@ -93,7 +93,7 @@ function ssSecretion(G, b, su, amp){
     proteins:wave=>{
       const parts=Array.from({length:10},(_,i)=>[Math.cos(i*.628),Math.sin(i*.628),0,.41,i%2?"#5088bb":"#7bc0ec"]);
       const gate=M.protein(wave(membrane),.29,parts,.04);
-      // Striated fibres use the rest band proportions of lab/muscles/model.js.
+      // Striated fibres use the rest band proportions of the 3D muscle in organs/muscles.html.
       // Project each band at its own depth so it fades independently.
       const fibres=Array.from({length:8},(_,i)=>Array.from({length:33},(_,j)=>{
         const z=-2.72-j*.14,a=i*Math.PI/4;

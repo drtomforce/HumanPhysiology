@@ -224,11 +224,48 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   }
   return {model,meshes,low,tone`);
     edit("    for (const it of list) if (it.col.flat)", "    if(!cam.detail) for (const it of list) if (it.col.flat)");
+    edit("function fibreStage(node, cam, CENTRE, wide, deep){",`function fibreStage(node, cam, CENTRE, wide, deep){
+  cam.fibres=true;`);
     edit("pool[used]={t:1}", "pool[used]={t:1,disc:true}");
     edit("    scene.paint(ctx,list,chunk,null,model.selected);",`    cam.previewScale=cam.detail===2 && w>420?.7:1;
     scene.paint(ctx,list,chunk,null,model.selected);`);
   }
+  // Give each fibre face the same fields before the first turn.
+  edit('m.drawItems = faces.map(f => ({z:0,t:0,m,f,col:""}));',`m.drawItems = cam.fibres
+    ? faces.map(f=>({z:0,t:0,m,f,col:"",sp:m.sp,near:0,visible:false,pixel:0,x0:0,y0:0,x1:0,y1:0}))
+    : faces.map(f => ({z:0,t:0,m,f,col:""}));`);
+  // Only the two fibre scenes consist entirely of quads and circular markers.
+  // Sort their moving faces in narrow depth bands, then resolve each band
+  // with exact z values. Equal depths keep their input order, as in Array.sort.
+  edit('    items.sort((a, b) => a.z - b.z);', `    if(cam.detail && cam.fibres) orderFibres(items);
+    else items.sort((a, b) => a.z - b.z);`);
   edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster, left, right;
+  let bands, ordered, fibreBounds=false;
+  function orderFibres(items){
+    if(!bands){
+      bands=new Uint32Array(1024);
+      ordered=[];
+    }
+    bands.fill(0);
+    // Both models are centred near zero. Clamp outliers to the end
+    // bands where the same stable insertion pass handles them.
+    for(let i=0;i<items.length;i++){
+      const b=Math.max(0,Math.min(1023,Math.floor(items[i].z*2+512)));
+      bands[b]++;
+    }
+    for(let b=1;b<bands.length;b++) bands[b]+=bands[b-1];
+    ordered.length=items.length;
+    for(let i=items.length-1;i>=0;i--){
+      const it=items[i], b=Math.max(0,Math.min(1023,Math.floor(it.z*2+512)));
+      ordered[--bands[b]]=it;
+    }
+    for(let i=0;i<items.length;i++){
+      const it=ordered[i], z=it.z;
+      let j=i;
+      while(j && items[j-1].z>z){items[j]=items[j-1];j--}
+      items[j]=it;
+    }
+  }
   function preview(ctx,items){
     if(items.length<80) return false;
     for(const it of items) if(it.t ? !it.disc : !it.rim && !it.pixel) return false;
@@ -247,6 +284,7 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
       right=new Float64Array(h);
     }else pixels.fill(0);
     const narrow=CX<=210 && ratio===1;
+    fibreBounds=!!cam.fibres;
     for(const it of items){
       if(it.t){
         // Keep markers interleaved with faces so nearer tissue still hides them.
@@ -261,6 +299,10 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
             if(d<=outer) pixels[j*w+i]=d<=inner?color:0xffffffff;
           }
         }
+        continue;
+      }
+      if(cam.fibres){
+        scanFibre(it.sp,it.f,it,w,h,ratio);
         continue;
       }
       const s=it.m.sp, f=it.f;
@@ -288,6 +330,36 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
   }
   function packed(base,k){
     return 0xff000000|(Math.min(255,base[2]*k)<<16)|(Math.min(255,base[1]*k)<<8)|(Math.min(255,base[0]*k)|0);
+  }
+  // The same four projected corners determine both the raster spans and
+  // the exact hit-test bounds. Save them in CSS pixels before scaling.
+  function scanFibre(s,f,it,w,h,r){
+    const a=2*f[0], b=2*f[1], c=2*f[2], d=2*f[3];
+    const ax=s[a], bx=s[b], cx=s[c], dx=s[d];
+    const ay=s[a+1], by=s[b+1], cy=s[c+1], dy=s[d+1];
+    it.x0=Math.min(ax,bx,cx,dx); it.x1=Math.max(ax,bx,cx,dx);
+    it.y0=Math.min(ay,by,cy,dy); it.y1=Math.max(ay,by,cy,dy);
+    const start=Math.max(0,Math.ceil(it.y0*r-.5)), end=Math.min(h,Math.ceil(it.y1*r-.5));
+    const color=it.pixel;
+    for(let row=start;row<end;row++){
+      const y=(row+.5)/r;
+      let lo=Infinity,hi=-Infinity;
+      if((ay>y)!==(by>y)) lo=hi=ax+(bx-ax)*(y-ay)/(by-ay);
+      if((by>y)!==(cy>y)){
+        const x=bx+(cx-bx)*(y-by)/(cy-by);
+        lo=Math.min(x,lo); hi=Math.max(x,hi);
+      }
+      if((cy>y)!==(dy>y)){
+        const x=cx+(dx-cx)*(y-cy)/(dy-cy);
+        lo=Math.min(x,lo); hi=Math.max(x,hi);
+      }
+      if((dy>y)!==(ay>y)){
+        const x=dx+(ax-dx)*(y-dy)/(ay-dy);
+        lo=Math.min(x,lo); hi=Math.max(x,hi);
+      }
+      const offset=row*w, stop=offset+Math.min(w,Math.ceil(hi*r-.5));
+      for(let p=offset+Math.max(0,Math.ceil(lo*r-.5));p<stop;p++) pixels[p]=color;
+    }
   }
   // For short spans the per-edge scratch buffers cost more than testing
   // the four sides directly. Keep the narrow-screen painter for these.
@@ -342,7 +414,7 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     }
   }
   // Custom strokes and opaque polygons share the same depth order.`);
-  edit('    faceItems = items;','    faceItems = items;\n    if(cam.detail && !window.__exportDpr && preview(ctx,items)) return;');
+  edit('    faceItems = items;','    faceItems = items;\n    fibreBounds=false;\n    if(cam.detail && !window.__exportDpr && preview(ctx,items)) return;');
   edit('        const mid=(a+b+c+d)*.25;',`        const mid=(a+b+c+d)*.25;
         if(cam.detail){
           item.pixel=packed(base,mid*gain);
@@ -380,6 +452,21 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
         l.measured=l.text;
         l.narrow=w<420;
       }`);
+  // The animation updates page text before a drag. Avoid forcing layout
+  // again on every move. Refits, rebuilds and theme changes refresh these
+  // values, and stationary frames always read straight from the page.
+  edit('  model.invalidateLabels=()=>{stale=true};',`  let labelWidth,labelHeight,ink,paper,muted;
+  model.invalidateLabels=()=>{stale=true};`);
+  edit('    if(!cam.labels) return;\n    const w=node.clientWidth,h=node.clientHeight;',`    if(!cam.labels) return;
+    if(!cam.fibres || !cam.detail || stale || width!==node.width || height!==node.height){
+      labelWidth=node.clientWidth;
+      labelHeight=node.clientHeight;
+      ink=style.color;
+      paper=style.getPropertyValue("--surface");
+      muted=style.getPropertyValue("--muted");
+    }
+    const w=labelWidth,h=labelHeight;`);
+  edit('    const ink=style.color, paper=style.getPropertyValue("--surface"), muted=style.getPropertyValue("--muted");\n','');
   // Cache only topology. Reproject every centre and repeat occlusion tests
   // on every turn, including when a muscle deforms between camera updates.
   edit('  function layout(w,h){',`  let planned;
@@ -448,7 +535,9 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
       if(it.t) continue;
       const s=it.m.sp;
       let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
-      for(const v of it.f){
+      if(fibreBounds){
+        left=it.x0; right=it.x1; top=it.y0; bottom=it.y1;
+      }else for(const v of it.f){
         const x=s[2*v], y=s[2*v+1];
         if(x<left) left=x;
         if(x>right) right=x;
@@ -468,7 +557,8 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
       list=tiles[16*tile(y,CY)+tile(x,CX)];
     }
     for (let i = list.length - 1; i >= 0; i--){
-      const it = list[i]; if (it.t) continue;`);
+      const it = list[i]; if (it.t) continue;
+      if(fibreBounds && (x<it.x0 || x>it.x1 || y<it.y0 || y>it.y1)) continue;`);
   if(name==="muscles"||name==="throat")
     edit('cam.pitch, cam.labels, model.selected].join()', 'cam.pitch, cam.labels, cam.detail, model.selected].join()');
   if(name==="spleen"){

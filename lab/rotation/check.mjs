@@ -22,13 +22,29 @@ function instrumentLabels(src,html){
   const reference=src.slice(start,end).replace("function layout(","function referenceLayout(");
   const hook="      layout(w,h-(model.foot||0));";
   assert.equal(html.split(hook).length,2);
+  // The reference layout must not share the new bounding-box shortcut.
+  // Check the actual painter order, including marker ties, before rasterizing.
+  const sort="if(cam.detail && cam.fibres) orderFibres(items);";
+  assert.equal(html.split(sort).length,2);
+  html=html.replace(sort,`if(cam.detail && cam.fibres){
+      const expected=items.slice().sort((a,b)=>a.z-b.z);
+      orderFibres(items);
+      if(items.some((it,i)=>it!==expected[i])) throw Error("Fibre depth order changed");
+      if(items.some(it=>it.t ? !it.disc : it.f.length!==4 || it.sp!==it.m.sp))
+        throw Error("Unexpected fibre geometry");
+      ctx.canvas.checkedOrder++;
+    }`)
+    .replace("if(faceItems.length>100", "if(!cam.reference && faceItems.length>100")
+    .replace("if(fibreBounds && (x<","if(fibreBounds && !cam.reference && (x<");
   return html.replace("  function layout(w,h){",()=>reference+"  function layout(w,h){")
     .replace(hook,hook+`
       if(cam.detail){
         const snapshot=()=>JSON.stringify(labels.filter(l=>l.shown).map(l=>
           [l.id,l.text,l.x,l.y,l.left,l.right,l.cy]));
         const moving=snapshot();
+        if(cam.fibres) cam.reference=true;
         referenceLayout(w,h-(model.foot||0));
+        if(cam.fibres) cam.reference=false;
         if(snapshot()!==moving) throw Error(node.id+" label mismatch at "+cam.yaw+", "+cam.pitch);
         node.checkedLayouts++;
       }`);
@@ -79,7 +95,7 @@ try{
             const n=document.getElementById(id), {cam,draw,setSpin,model}=n.testView;
             const ctx=n.getContext("2d");
             setSpin(true);
-            n.checkedLayouts=0;
+            n.checkedLayouts=n.checkedOrder=0;
             for(let i=1;i<=24;i++){
               cam.yaw=n.home+15*i;
               cam.pitch=45*Math.sin(i*Math.PI/12);
@@ -88,6 +104,8 @@ try{
               draw();
             }
             setSpin(false);
+            if(/^(muscle|sarcomere)3d$/.test(id) && n.checkedOrder!==24)
+              throw Error(id+" missing depth comparisons");
             return n.checkedLayouts;
           },id);
           assert.equal(checked,24,id+" missing comparisons");

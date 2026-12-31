@@ -1,3 +1,41 @@
+# Rotation trial, eighth pass
+
+The sarcomere still exceeds the 12 ms target for drag at 4× slowdown. The two muscle figures now reuse projected face bounds for picking and sort faces and markers in depth bands before resolving their exact order. The moving mesh has the same 1,873 faces at 390 px, down from 2,406 at rest.
+
+## Sarcomere drag at 390 × 900
+
+Both builds used the organ pages from `0a4c4ed` and Chromium 156.0.8078.79 on the same cloud machine. Pass seven used the adapter from `e91cddf`. Each row covers 30 pointer moves over 78.3° after six warm-up moves. All 180 measured moves drew a frame. The first pointer move is shown separately. The page can start spinning before the test stops Spin, so this first move may reuse an existing mesh.
+
+| Pass in run order | First move (ms) | Mean handler (ms) | Handler p95 (ms) | Total draws | Total model time per move (ms) |
+|---|---:|---:|---:|---:|---:|
+| 7 | 54.0 | 34.06 | 56.8 | 31 | 26.99 |
+| 8 | 85.9 | 14.77 | 35.2 | 30 | 7.92 |
+| 8 | 14.0 | 30.32 | 77.3 | 31 | 23.80 |
+| 7 | 43.8 | 25.04 | 47.1 | 30 | 15.67 |
+| 7 | 32.7 | 26.70 | 42.7 | 30 | 16.40 |
+| 8 | 14.4 | 12.51 | 17.3 | 30 | 7.31 |
+
+The mean synchronous handler time fell from 28.60 to 19.20 ms. Times varied widely. Pass seven averaged 16.37 ms in the earlier environment, so compare builds within this run. Total model time includes intervening animation draws and excludes the label overlay. It overlaps the handler time. Neither includes deferred compositing. A physical phone is still needed for the first turn and sustained drag.
+
+## Matched turns and Spin
+
+With simulation time held constant at 390 px and 4× slowdown, the paired test forced 40 draws per turn after warm-up, alternating build order. The mean per redraw fell from 16.02 to 8.35 ms. The four pass-seven means were 17.46, 14.34, 14.63 and 17.63 ms. Pass eight measured 5.39, 8.55, 8.48 and 10.99 ms. All 320 frames recalculated labels. This isolates rendering from page updates and gesture handling.
+
+At 1280 × 900, Spin includes ticks skipped by the redraw limiter. Both figures met the 4 ms target at normal speed and exceeded 12 ms at 4×.
+
+| Figure | Normal speed (ms/tick) | Draws / ticks | 4× (ms/tick) | Draws / ticks |
+|---|---:|---:|---:|---:|
+| Whole muscle | 1.29 | 75 / 149 | 14.93 | 50 / 63 |
+| Sarcomere | 1.73 | 74 / 148 | 18.43 | 43 / 47 |
+
+## Review
+
+All 672 label comparisons passed at 390 and 1280 px across the 14 figures. For the muscle and sarcomere, the reference used an exhaustive polygon search. All 96 depth comparisons matched a stable sort of the same faces and markers. The staged muscle figure suite and the Simple and Full muscle view checks passed. Both sites passed all nine quick checks. The standard lab runner has no registered model.
+
+Of 104 fixed and export comparisons, 103 matched the live page directly. The narrow voice box matched after the documented refresh of the live labels. On the narrow travelling wave, the red annotations near the peak overlap in both the live and trial turning views.
+
+The desktop and narrow turning images of the muscle and sarcomere matched pass seven byte for byte. Compared with the live page, the moving sarcomere still has angular edges and changes which labels are visible. The staged ledger differs from pass seven only in the tracked copies of `scene` and `modelLabels`. Compared with live, the whole trial marks 40 entries unchecked, including the three previously checked models `createSarcomere`, `createSkin` and `createLarynx`. Leave these for review at promotion.
+
 # Rotation trial, seventh pass
 
 The sarcomere and whole muscle can now skip one animation redraw after a pointer move. The simulation still advances. The next pointer move or animation tick displays the updated pose. A rebuild, canvas reset, Spin or export bypasses reuse.

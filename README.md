@@ -60,7 +60,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 ## 3D figures and rides
 
 - **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles, skin and throat pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
-- **Hands-on** (3D experiments): one button on the skin page opens 12 experiments (sunscreen, acne, pigmentation, ageing and more), and one on the brain page opens 18 about cognition (attention, memory, habits, sleep and more). Links under the figures open the one on that topic. They load only when opened ([how they work](experiments/README.md)). One on the throat page opens a voice simulator with a short quest, and a studio for airflow, matching a pitch (with the microphone if the reader allows it; nothing is recorded or sent) and three cases.
+- **Hands-on** (3D experiments): a button on three organ pages opens them. The skin page has 12 experiments (sunscreen, acne, pigmentation, ageing and more), and the brain page 19 about cognition (attention, memory, habits, sleep and more). The throat page has a voice simulator with a short quest, and a studio for airflow, matching a pitch and three cases. The studio uses the microphone only if the reader allows it, and nothing is recorded or sent. Links under the figures open the experiment on that topic. They load only when opened ([how they work](experiments/README.md)).
 - **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
 
 | Page | Rides |
@@ -92,7 +92,7 @@ Each page opens from its organ's card on the body and links back at the same rea
 | [Skin](organs/skin.html) | A block of skin in 2D and 3D; a two-node heat-balance model in any weather; four touch receptors, two-point discrimination and the pain gate; sunburn and vitamin D; wound healing; burns by the rule of nines. |
 | [Eyes](organs/eyes.html) | Pressure in the eye; ray-traced focus with glasses, age and cataract; phototransduction, dark adaptation and colour vision; visual pathway lesions and their field defects. |
 | [Ears](organs/ears.html) | Noise doses and the middle ear's conductive losses; the travelling wave and the cochlear amplifier; an audiogram builder; six balance tests with the VOR and BPPV. |
-| [Throat](organs/throat.html) | A swallow in slow motion, in 2D and 3D, with manometry; the voice as source and filter (with sound); the airway in sleep scored like a sleep study. |
+| [Throat](organs/throat.html) | A swallow in slow motion, in 2D and 3D, with manometry; the voice box in 2D and 3D, and the voice as source and filter (with sound); the airway in sleep scored like a sleep study. |
 | [Endocrine glands](organs/glands.html) | A pituitary tumour growing against the chiasm; twenty weeks of the thyroid on a day-by-day model; a minute-by-minute HPA axis with the tests a doctor would order. |
 | [Blood & vessels](organs/blood.html) | Flow and swelling in one calf; the circulation standing up or bleeding, with the baroreflex; clotting and a calf-vein clot; two years of red cells for anaemia. |
 | [Reproductive organs](organs/reproductive.html) | Either sex (`?sex=f` or `?sex=m`). The HPG axis as a working model on two time scales; the cycle as a model of follicle selection and the surge; the 74-day production line for sperm. |

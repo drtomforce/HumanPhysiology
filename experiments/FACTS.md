@@ -1,6 +1,6 @@
 # Facts behind the experiments
 
-Checked 2026-12-29: the factual statements readers see in the 12 skin and 18 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
+Checked 2026-12-29: the factual statements readers see in the 12 skin and 19 cognition experiments, and on 2026-12-30 those in the voice experiments. The fact-check ledger doesn't scan `experiments/`, so the record is here. The standard is [FACTUAL_CHECK.md](../FACTUAL_CHECK.md): a source counts as looked up only if it was opened and read.
 
 ## Changed
 

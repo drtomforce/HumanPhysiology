@@ -13,7 +13,7 @@ Animated 3D organs that show **physiology**: the model moves with the page's own
 
 It is **not** an anatomical replica. Simplify shapes freely where it helps the reader to see how the organ works.
 
-The heart comes first. Its 3D coronary model on the heart deep dive (`organs/heart.html`) is the starting point. What the heart work settles (the renderer, the contract, the budgets, the checks) becomes the template for every other organ.
+The heart came first. Its 3D coronary model (`organs/heart.html`) settled the renderer, the contract, the budgets and the checks that every other organ follows. Four organs have no 3D model yet: blood, bones, glands and reproductive.
 
 ## Rules for every run
 
@@ -32,7 +32,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    - Start with the first open development item. When a queue is absent, empty or ready for owner review, retain outstanding review notes and Fact lines in Status, then open the next organ the owner has chosen (see Queue) and begin setup in the same run if time permits. If none is chosen, stop: don't pick one yourself. Keep one active development queue. Owner review gates promotion only.
    - Stop on a blocker, a failed check (rule 8), or when no chosen organ remains. Never skip a prerequisite. Record progress for the next run when time runs out.
 6. **Look before you claim.** Judge visual changes from the screenshots that `lab/tests/lab-check.mjs` saves, and look at them before and after the change. If you can't view images, say so in the commit message and claim no visual improvement.
-7. **The live page is the baseline.** A promoted model lives only in its organ page, so compare a change with the page. The lab's copies of the live models were removed on 2026-12-30: `git show a0baa45:lab/<organ>/<file>` still shows them.
+7. **The live page is the baseline.** A promoted model lives only in its organ page, so compare a change with the page. The lab's copies of the live models were removed on 2026-12-30: `git show a0baa45:lab/<organ>/<file>` still shows them. The lab has held no model since.
 8. **End by pushing to main, but only if everything passes.**
    ```sh
    node lab/tests/lab-check.mjs <organ>   # the organ under development
@@ -134,7 +134,7 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-Eleven organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The lab has no copy of them (rule 7). Timings are desktop / 4× slowdown in ms per frame.
+Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The lab has no copy of them (rule 7). Timings are desktop / 4× slowdown in ms per frame.
 
 | Organ | Page check | Open follow-up |
 |---|---|---|
@@ -145,22 +145,17 @@ Eleven organs are live, each in `organs/<organ>.html`. Review one on its page, a
 | Brain: brain, neuron, cognition | `node tests/brain-views-check.mjs` | None. Cognition facts and sources: `experiments/FACTS.md` |
 | Liver: liver, lobule | `node tests/liver-views-check.mjs` | Both lab models exceeded 12 ms at 4× slowdown in cloud tests. Benchmark the page with Spin on |
 | Pancreas | `node tests/organ3d-views-check.mjs` | In software rendering, turning takes up to twice as long as the live brain on a desktop |
-| Spleen: spleen, slits | the same | The slits are the slowest of these five pages at 4× slowdown |
+| Spleen: spleen, slits | the same | The slits are the slowest of the pancreas, spleen, ear, eye and gut figures at 4× slowdown |
 | Ears: ear, travelling wave | the same | As the pancreas: up to twice as long as the brain |
 | Eyes: eye, visual pathway | the same | As the pancreas: up to twice as long as the brain |
 | Gut: digestive tract, gut wall | the same | Awaits owner review: compare healthy emptying with diabetic gastroparesis, and open Bile and pancreatic ducts before and after a meal. `git show a0baa45:lab/gut/README.md` lists what is illustrative |
-| Muscles: whole muscle (section Anatomy), one sarcomere (section Contraction) | `node tests/muscle-figures-check.mjs`, `node tests/organ3d-views-check.mjs muscles` | On `dev`, waiting for the owner's review. Each is a 2D / 3D switch on the page's own state. 2,850 and 3,019 faces cut open. One redraw takes about 3.5 ms while it spins and 17 ms at 4× in cloud tests. At 30 redraws a second that is half as much per frame. Tick A cramp and then Stretch it. In the sarcomere compare No impulses with 50 a second, then set ATP to 0. Judge whether the steps out of the cut read as one zoom. [Notes](#notes-on-the-muscles-pages-models) list what is illustrative. Checked for it: each thick filament lies among six thin ones and each thin one among three thick ones ([PMC9199101](https://pmc.ncbi.nlm.nih.gov/articles/PMC9199101/), [PMC8253822](https://pmc.ncbi.nlm.nih.gov/articles/PMC8253822/)), and a muscle keeps nearly the same volume as it shortens, so it gets thicker ([Dick 2017](https://doi.org/10.1152/japplphysiol.01050.2016), abstract) |
+| Muscles: whole muscle (section Anatomy), one sarcomere (section Contraction) | `node tests/muscle-figures-check.mjs`, `node tests/organ3d-views-check.mjs muscles` | 2,850 and 3,019 faces cut open. One redraw takes about 3.5 ms while it spins and 17 ms at 4× in cloud tests. At 30 redraws a second that is half as much per frame. [Notes](#notes-on-the-muscles-pages-models) list what is illustrative. Checked for it: each thick filament lies among six thin ones and each thin one among three thick ones ([PMC9199101](https://pmc.ncbi.nlm.nih.gov/articles/PMC9199101/), [PMC8253822](https://pmc.ncbi.nlm.nih.gov/articles/PMC8253822/)), and a muscle keeps nearly the same volume as it shortens, so it gets thicker ([Dick 2017](https://doi.org/10.1152/japplphysiol.01050.2016), abstract) |
 | Muscles: biceps, pectoralis major, quadriceps (section Levers) | `node tests/muscle-joints-check.mjs` | One 3D figure with a switch between the muscles, on the page's own training, bed rest, junction and recruitment model. 3D only: no 2D figure shows the same subject. [Notes](#notes-on-the-muscles-pages-models) list what is illustrative. How the two parts of the pectoralis share a movement across the chest is an assumption, and the page says so. The knee also has a side view of the kneecap's leverage. Its tendon arm is about the right size, but it peaks with the knee straight and not near 45° ([Krevolin 2004](https://doi.org/10.1016/j.jbiomech.2003.09.010)), and the pull is the same above and below the kneecap, which it isn't in a knee ([Huberti 1984](https://doi.org/10.1002/jor.1100020108)): the page says both. A new muscle is another entry in the page's `MUSCLES` |
-| Skin: a block of skin (section Anatomy) | `node tests/skin-figure-check.mjs`, `node tests/organ3d-views-check.mjs skin` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own state, 1,415 / 1,042 faces. Compare eczema with and without moisturiser, the evening run, and cold water after an hour, when the hair stands up. The two magnified insets, the nerve endings and the cells are in 2D only. [Notes](#notes-on-the-skin-pages-model) list what is illustrative. |
-| Throat: one swallow (section Swallowing) | `node tests/throat-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own swallow. One redraw takes 2.8 ms and 15 ms at 4× in cloud tests, half as much per frame at 30 redraws a second. Compare a sip of water with and without A stroke, then tick Thicken drinks. Look from behind with Whole. Compare bread with a drink and judge whether the two streams round the larynx are clear. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
-| Throat: the voice box (section Voice) | `node tests/larynx-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | On `dev`, waiting for the owner's review. A 2D / 3D switch on the page's own voice, 4,412 / 2,420 faces. It opens without turning, because the folds move. Play the vowel, then compare A paralysed left fold and Nodules, Cut across while the folds vibrate, and Muscles while breathing. The 2D figure's sides were the wrong way round for a view from above and are swapped: check the paralysed fold. An expert on the larynx has not seen it. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
+| Skin: a block of skin (section Anatomy) | `node tests/skin-figure-check.mjs`, `node tests/organ3d-views-check.mjs skin` | Turning is over the budget (below). 1,415 / 1,042 faces. The two magnified insets, the nerve endings and the cells are in 2D only. [Notes](#notes-on-the-skin-pages-model) list what is illustrative. |
+| Throat: one swallow (section Swallowing) | `node tests/throat-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | Turning is over the budget (below). Find a source for the tip of the tipped epiglottis: it points down behind the arytenoids, which is not checked. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
+| Throat: the voice box (section Voice) | `node tests/larynx-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | No expert on the larynx has seen it or the voice experiments. Turning is over the budget (below). 4,412 / 2,420 faces. It opens without turning, because the folds move. From above, with the front at the top, the person's left is on the viewer's left in 2D, in 3D and in the simulator. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 
 The skin, cognition and voice experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). No model waits in the lab.
-
-Review continuous playback in each position and try one pass with Repeat off. For the three joint models (live in the muscles page's *Levers*), compare shortening and size with the general muscle and active units with the recruitment figure. Turn each at both extremes, front, back and both sides. Check attachments and the assumptions in the [notes](#notes-on-the-muscles-pages-models).
-
-Facts to check, since the page doesn't state them:
-- Fact: a muscle needs fewer motor units to lower a weight than to lift it. Checked for the biceps: what is shown is a lower firing rate ([Duchateau & Enoka 2016](https://doi.org/10.1242/jeb.123158), abstract), so the live page speaks of less drive.
 
 The rides are on the main site, in `rides/`. Notes still open for the owner:
 
@@ -177,18 +172,7 @@ Measure Spin on a real phone for pancreas, spleen, eyes, ears, gut, muscles, ski
 
 ## Queue
 
-### Emptying the lab (chosen 2026-12-30)
-
-What should be live moves to the site one step at a time, on `dev` (see Promotion). The same change deletes the lab copy. The owner reviews all of `dev` once every step is there, before anything goes to `main`.
-
-1. **Throat**: done on `dev`, in Swallowing.
-2. **Skin**: the block of skin, done on `dev`, in Anatomy.
-3. **Experiments**: done on `dev`. The source of the skin and cognition experiments is in `experiments/src/`. Readers see no change.
-4. **Larynx**: done on `dev`, in Voice: the 3D voice box in the figure, and the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: who does the expert review.
-5. **Tap to enlarge**: dropped by the owner on 2026-12-31. The site keeps its own *Enlarge*.
-6. **Reset**: done on `dev`. The lab holds the renderer and shared controls (`lab/shared/`), the test runner, `copy-rides.mjs` and an empty start page.
-
-No further model or ride has been selected.
+The queue is empty, and the lab holds only its shared tools. No further model or ride has been selected: the owner chooses the next one.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
@@ -210,11 +194,7 @@ Facts checked before the promotion, against the site's own pages and models, and
 
 ### Next — rides in existing models
 
-The selected list ends with the ageing red cell.
-
-Work down this list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
-
-Organs without a 3D model: blood, bones, glands, reproductive.
+No ride is on the list. When the owner has chosen some, work down the list one ride at a time. Use the corresponding body journey for captions. Mark any skipped circulation or change of scale on the map. At a fork, let the reader predict the destination before revealing the two routes.
 
 ## Blueprint for the other organs
 
@@ -245,7 +225,7 @@ In a normal session, on `dev`:
    - Preserve section order and initial visibility unless the owner requests a change. Simple can fold every child after the first beneath a section heading. Keep panels that must open together in one body so a new control cannot displace them into “More about this”.
 2. Wherever 2D and 3D show the same subject, give them a single display area with a keyboard-accessible **2D / 3D** toggle. Show exactly one view at a time on desktop and mobile. Keep the inactive view out of keyboard navigation and pause its rendering.
 3. Require **the same features and configuration in both views** before promotion. Use one set of controls and one simulation state. Match conditions, interventions, selectable structures, labels, layers, readouts, units, defaults and parameter ranges. Switching views changes only the presentation. Preserve all settings, selections, simulation time, playback speed and pause state.
-   - Register the figure with `O.figureView({...})` (documented in `organs/_template.html`). Scenarios, "Reset all", links, settings files and the Export menu then handle both projections, the cutaway and the camera angle.
+   - Register the figure with `O.figureView({...})` (documented in `organs/_template.html`). Scenarios, "Reset all", links, settings files and the Export menu then handle both projections, the cutaway and the camera angle. A model that already moves by itself opens without spinning (`still: true` in `figure3D`). Keep the spin on the model's `cam.spin`, where the checks look for it.
    - A scenario keeps the reader's projection and opens only the section or overlay it needs (`wants()`). Draw every sign of a condition in both projections.
    - Use the same short names on both figures, from one table where they differ from the inspector's names. Name exports "<Figure>, 2D" and "<Figure>, 3D".
    - Labels have no box behind them: text with a thin outline in the surface colour, and a line that stops at the text. Only the selected name is highlighted.
@@ -253,6 +233,7 @@ In a normal session, on `dev`:
    - The model follows the pointer: dragging right increases `yaw` and dragging down increases `pitch` (the top tips towards the reader). The arrow keys do the same. Use `R3D.turnable(node, { turn, start, tap, hover })` for it, never handlers of your own: it is the one gesture of all live, lab and ride views (one finger turns the model both ways at 0.45° for each pixel, up to 85° up or down, a tap selects without turning, a second finger does nothing). `tests/touch-view-check.mjs` and the lab check try it with real touches.
 4. Test switching both ways on desktop and mobile. Change a setting and select a structure in each view, then switch back. Verify that both views reflect the changes and give the same readings at the same simulation time. Check that only the active view is visible, interactive and exported.
 5. **Verify the integrated page before merging.** Add or extend the organ’s browser test. Load Simple and Full separately with clean storage on desktop and phone. Before clicking anything, assert selector count and scope and check that every expected panel is rendered outside collapsed containers. Apply a scenario, switch views and reset. Verify the affected sections update together and reset restores the initial layout. Repeat the internal structure checks above.
+   - A figure that now opens in 3D hides its 2D twin. Search `organs/guide-paths.json` for the 2D figure's id: a tour step must accept both views, and `has` with `.is-sel` follows a part selected in either.
    - For lungs, run `node tests/lung-views-check.mjs`. Require one page-wide condition selector and all nine panels in sections 1–4 visible on load (1, 3, 3 and 2 respectively).
 
    Run the following checks, substituting the promoted organ ID for `heart`.
@@ -262,6 +243,10 @@ In a normal session, on `dev`:
    - `node tests/export-check.mjs heart`
    - `node tests/a11y-check.mjs heart`
    - `node tests/organ-mobile-check.mjs`
+   - `node tests/guide-check.mjs`
+   - `node tests/touch-view-check.mjs heart`
+
+   `run-all` includes them. On a busy machine the rides and `show-change-check` can fail for lack of time: run a failed check again by itself.
 6. Check the queue's `Fact:` lines (`FACTUAL_CHECK.md`).
 7. Merge to `main` only after the page, geometry and automated checks pass.
 8. Mark the promoted organ live and clear its review notes. Preserve any other active queue.

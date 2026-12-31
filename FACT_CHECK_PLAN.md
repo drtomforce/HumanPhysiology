@@ -57,6 +57,6 @@ Things learned that still matter:
 
 11. **`fetch.mjs` drops text from some abstracts.** `clean()` in `epmc.mjs` strips `<…>` as tags, so an abstract with "a serum [Na+] of <129 mmol/liter … (>500 mmol)" loses everything between the two signs (`noakes2005`), and a true quote from there is reported as not found. Strip only real tags (`</?[a-z][^>]*>`), with a test.
 
-12. **An outage reads as a missing quote.** `fullTextXML()` in `epmc.mjs` turns a 500 from Europe PMC into "no full text", so while that service is down (2026-12-31) `--find`, `--mark` and `--check-quotes` report true quotes from open papers as not found. Report them as "not checked" instead, with a test.
+12. **An outage reads as a missing quote.** `fullTextXML()` in `epmc.mjs` turns a 500 from Europe PMC into "no full text", so while that service is down (2026-12-31) `--find`, `--mark` and `--check-quotes` report true quotes from open papers as not found. Report them as "not checked" instead, with a test. Likewise `--check-links` keeps a timeout as "broken" for 30 days and replays it without trying again (`--max-age 0` forces it): retry broken links on every run.
 
 Each change to `scan.mjs` lands with a test in `tests/`.

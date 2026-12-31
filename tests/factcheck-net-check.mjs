@@ -4,7 +4,9 @@
    - whyFailed() calls a link "blocked" when the proxy refuses its host (403 / 407 on CONNECT), and
      "broken" when the proxy lets it through or there is no proxy;
    - useEnvProxy() re-runs a script with NODE_USE_ENV_PROXY=1 when HTTPS_PROXY is set, keeps its exit
-     code, and leaves it alone without a proxy. */
+     code, and leaves it alone without a proxy;
+   - probeLinks() tries a link that gave no answer or a server error a second time, and a 404 only once;
+   - linkDue() lets --check-links try a link again when it was broken last time, whatever its age. */
 import { createServer } from "node:http";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
@@ -28,7 +30,7 @@ await new Promise(r => proxy.listen(0, "127.0.0.1", r));
 const PROXY = `http://127.0.0.1:${proxy.address().port}`;
 
 const saved = { HTTPS_PROXY: process.env.HTTPS_PROXY, https_proxy: process.env.https_proxy, NODE_USE_ENV_PROXY: process.env.NODE_USE_ENV_PROXY };
-const { whyFailed } = await import(pathToFileURL(net).href);
+const { whyFailed, probeLinks, linkDue } = await import(pathToFileURL(net).href);
 const err = Object.assign(new TypeError("fetch failed"), { cause: { code: "ENOTFOUND" } });
 
 process.env.HTTPS_PROXY = PROXY; delete process.env.https_proxy; process.env.NODE_USE_ENV_PROXY = "1";
@@ -44,6 +46,28 @@ check(r.state === "broken" && /NODE_USE_ENV_PROXY=1/.test(r.error), "Node bypass
 delete process.env.HTTPS_PROXY;
 r = await whyFailed("https://blocked.example/page", err);
 check(r.state === "broken", "no proxy → broken");
+
+/* probeLinks: a local site that is slow or failing the first time, for good, or simply has no such page */
+const hits = {};
+const site = createServer((req, res) => {
+  const n = hits[req.url] = (hits[req.url] || 0) + 1, say = code => { res.writeHead(code); res.end("x"); };
+  if (req.url === "/slow-once") return n === 1 ? undefined : say(200);
+  if (req.url === "/503-once") return say(n === 1 ? 503 : 200);
+  if (req.url === "/silent") return;
+  say({ "/ok": 200, "/robots": 403, "/gone": 404 }[req.url]);
+});
+await new Promise(r => site.listen(0, "127.0.0.1", r));
+const at = p => `http://127.0.0.1:${site.address().port}${p}`, paths = ["/ok", "/slow-once", "/503-once", "/silent", "/robots", "/gone"];
+const pr = await probeLinks(paths.map(at), { first: 300, second: 600 }), is = (p, state, n) => pr[at(p)].state === state && hits[p] === n;
+check(is("/ok", "ok", 1), "a working link → ok, one try");
+check(is("/slow-once", "ok", 2), "no answer in time, then an answer → ok on the second try");
+check(is("/503-once", "ok", 2), "a server error, then an answer → ok on the second try");
+check(is("/silent", "broken", 2) && pr[at("/silent")].code === 0, "no answer twice → broken");
+check(is("/robots", "login", 1) && is("/gone", "broken", 1), "403 → login and 404 → broken, one try each");
+site.closeAllConnections(); site.close();
+
+check(linkDue(undefined, NaN, 30) && linkDue({ state: "broken" }, 0, 30), "a new link, and one that was broken today, are due");
+check(!linkDue({ state: "ok" }, 5, 30) && !linkDue({ state: "login" }, 5, 30) && linkDue({ state: "ok" }, 30, 30), "a link that answered is due again only after --max-age days");
 
 /* useEnvProxy: re-run a child script and look at what it sees */
 const dir = mkdtempSync(join(tmpdir(), "net-check-"));

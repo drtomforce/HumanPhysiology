@@ -101,9 +101,9 @@ Illustrative:
 - The stomach is shown 90 minutes after the meal. Before that the page's model has a pH near 5, where active cells survive about as well as in buffer (Jump et al. 2007).
 - The healthy crowd is about as dense as stool, 10¹¹ bacteria per gram (Sender et al. 2016). The caecum itself holds fewer. Room is left along the way, so that the traveller can be seen.
 - After antibiotics one in eight is left, chosen for the picture. In patients with the infection the main groups were 100 to 1,000 times fewer than in healthy people (Louie et al. 2012), which would leave nothing to see. The shares of the groups are the page's, and so are the 105 and 190 species. How they climb back is drawn evenly.
-- Bacteria, spores, molecules, toxins, neutrophils and IgA are drawn to be told apart. Molecules are far too large. The sizes were looked up afterwards ("What only the pictures show" in the script): the residents fit, active *C. difficile* is drawn less than half as long as it should be, a neutrophil somewhat too small, and for the spore and the lining cells no measurement was found. The inner mucus is drawn far too thin, the crypts and the capillaries are left out, and goblet cells are placed by eye.
+- Bacteria, spores, molecules, toxins, neutrophils and IgA are drawn to be told apart. Molecules are far too large. The sizes of the bacteria and the neutrophils follow measurements ("What only the pictures show" in the script). For the spore and the lining cells none was found. The bacterium that is followed is 6.5 µm long but seen at an angle, so that it fits on a phone. The inner mucus is drawn far too thin, the crypts and the capillaries are left out, and goblet cells are placed by eye.
 - "Its growth", "The barrier" and "Water lost" are not measurements. One cell becoming eight, and ten active cells, stand for very many.
-- Inside the cell a part of toxin B leaves the bubble and the rest stays in it. That has a source. So has the spore forming inside the rod, but it starts near one end, and the ride draws it in the middle.
+- Inside the cell a part of toxin B leaves the bubble and the rest stays in it. That has a source. So has the spore forming near one end of the rod.
 - The one spore left to follow in the last stop is there for the eye.
 - The times past the stomach, and how fast the close-ups run, are estimates.
 

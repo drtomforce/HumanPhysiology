@@ -40,7 +40,7 @@ const Residents = (() => {
   }
   /* ---- carried along, past spores that never woke ---- */
   function leavingOf(o){
-    const spores = Array.from({ length: 7 }, (_, i) => ({ s: 1.5 + .52 * i, a: 2.2 * i + .6, p: [0, 0, 0], room: "crowd", size: .1, through: true, paint(ctx, q){ Invader.oval(ctx, q, i, smooth(.2, .45, q.d) * (1 - smooth(1.9, 2.6, q.d))); } }));
+    const spores = Array.from({ length: 7 }, (_, i) => ({ s: 1.5 + .52 * i, a: 2.2 * i + .6, p: [0, 0, 0], room: "crowd", size: .17, through: true, paint(ctx, q){ Invader.oval(ctx, q, i, smooth(.6, 1, q.d) * (1 - smooth(1.9, 2.6, q.d))); } }));
     return stage({ ...o, food: 6, seed: 2, seconds: 10, travel: .5, stops: T => [{ id: "swept", t: 0, still: T * .6 }] }, (trip, t, list) => { for (const x of spores){ const c = trip.path.at(Math.min(x.s, trip.path.length)); x.p[0] = c[0] + .42 * Math.cos(x.a); x.p[1] = c[1] + .36 * Math.sin(x.a); x.p[2] = c[2]; list.push(x); } });
   }
   function parts({ kind, now, big, twice, small, here, HOUR, HUE, INVADER }){

@@ -1,18 +1,18 @@
 /* The traveller and what happens to it: asleep in the stomach, and woken in the small intestine. */
 const Invader = (() => {
   const { v3 } = Rooms, GREEN = "#a8b93a", GLYCINE = "#eef2f6", VIOLET = "#a06be0", rnd = (i, k) => mulb(i * 11 + k);
-  function rod(ctx, x, y, r, t, half = 1.9){ const a = .5 + .25 * Math.sin(t * 14), dx = Math.cos(a) * r * half, dy = -Math.sin(a) * r * half; ctx.lineCap = "round"; for (const [c, w, k] of [["#8a5a10", 1.5, 0], ["#ffd766", 1.24, .04], ["#fff6d2", .42, .24]]){ ctx.beginPath(); ctx.moveTo(x - dx - k * r, y - dy - k * r); ctx.lineTo(x + dx - k * r, y + dy - k * r); ctx.strokeStyle = c; ctx.lineWidth = r * w; ctx.stroke(); } }
+  /* at an angle, its near end to the left */
+  function rod(ctx, x, y, r, t, half = 5){ const a = .5 + .25 * Math.sin(t * 14), X = Math.cos(a) * r * half, Y = -Math.sin(a) * r * half; for (const [c, w, k] of [["#8a5a10", .9, 0], ["#ffd766", .74, .04], ["#fff6d2", .25, .24]]){ ctx.beginPath(); ctx.arc(x - X - k * r, y - Y - k * r, r * w * 1.12, 1.57 - a, 4.71 - a); ctx.arc(x + X - k * r, y + Y - k * r, r * w * .88, -1.57 - a, 1.57 - a); ctx.fillStyle = c; ctx.fill(); } }
   /* wake: 0 asleep, 1 a rod. The coat dulls, swells and splits */
   function draw(ctx, { x, y, r, t }, wake){
     Molecules.glow(ctx, x, y, r * 1.7); if (wake >= 1) return rod(ctx, x, y, r, t);
     const dull = smooth(.12, .5, wake), split = smooth(.55, .97, wake), a = .5 + .25 * Math.sin(t * 14), big = r * (1 + .3 * dull), off = split * r * 2.3, shell = R3D.rgbs(R3D.cmix([150, 92, 30], [120, 96, 74], dull)), core = R3D.rgbs(R3D.cmix([255, 250, 226], [214, 170, 84], dull));
-    if (split > 0) rod(ctx, x, y, r, t, .3 + 1.6 * split);
+    if (split > 0) rod(ctx, x, y, r, t, .3 + 4.7 * split);
     ctx.save(); ctx.translate(x, y); ctx.rotate(-a); ctx.globalAlpha = 1 - smooth(.75, 1, split);
     for (const s of split > 0 ? [-1, 1] : [0]){ ctx.beginPath(); if (s) ctx.ellipse(s * off, 0, big * 1.45, big * 1.05, 0, s > 0 ? -Math.PI / 2 : Math.PI / 2, s > 0 ? Math.PI / 2 : Math.PI * 1.5); else ctx.ellipse(0, 0, big * 1.45, big * 1.05, 0, 0, 7); if (!s){ ctx.fillStyle = core; ctx.fill(); } ctx.strokeStyle = shell; ctx.lineWidth = r * .42; ctx.stroke(); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = r * .08; ctx.stroke(); }
     if (split <= 0){ ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.beginPath(); ctx.ellipse(-big * .4, -big * .4, big * .4, big * .2, 0, 0, 7); ctx.fill(); }
     ctx.restore(); ctx.globalAlpha = 1;
   }
-  /* one that nobody follows */
   function oval(ctx, q, turn, k){ if (k < .02) return; ctx.globalAlpha = k; ctx.beginPath(); ctx.ellipse(q.x, q.y, q.r * .95, q.r * .68, turn, 0, 7); ctx.fillStyle = "#f3e6c4"; ctx.fill(); ctx.strokeStyle = "#8a5a2a"; ctx.lineWidth = q.r * .27; ctx.stroke(); ctx.globalAlpha = 1; }
   const asleep = (ctx, q) => draw(ctx, q, 0), awake = (ctx, q) => draw(ctx, q, 1);
 
@@ -25,7 +25,7 @@ const Invader = (() => {
     const trip = Tract.mixing(88), T = trip.end, inside = food(trip, 60, .9), PALE = Microbe.tones([255, 215, 102]);
     /* active cells swallowed with it lose their shape and fade, one after the other */
     const cells = Array.from({ length: 6 }, (_, i) => ({ ds: .12 + .09 * i, a: 1 + 2.4 * i, r: .07 + .05 * rnd(i, 1), dies: T * (.25 + .09 * i), w: 6 * rnd(i, 2) }));
-    trip.stops = [{ id: "spore", t: 0, still: T * .42 }]; trip.sprites = t => [...inside(t), ...cells.map(c => { const k = smooth(c.dies, c.dies + T * .22, t), p = beside(trip.path, trip.position(t) + c.ds, c.a + t * 3, c.r); return { p, room: "stomach", size: .02, paint(ctx, q){ const see = (1 - k) * clamp((q.d - .1) / .1); if (see > .02) Microbe.paint(ctx, q, trip.view.eye, q.r * q.d / .02, Math.cos(c.w), Math.sin(c.w), .3, .014 * (1 - .7 * k), .011 * (1 + .8 * k), PALE, see, 1 - k); } }; })]; return trip;
+    trip.stops = [{ id: "spore", t: 0, still: T * .42 }]; trip.sprites = t => [...inside(t), ...cells.map(c => { const k = smooth(c.dies, c.dies + T * .22, t), p = beside(trip.path, trip.position(t) + c.ds, c.a + t * 3, c.r); return { p, room: "stomach", size: .02, paint(ctx, q){ const see = (1 - k) * clamp((q.d - .1) / .1); if (see > .02) Microbe.paint(ctx, q, trip.view.eye, q.r * q.d / .02, Math.cos(c.w), Math.sin(c.w), .3, .034 * (1 - .9 * k), .01 * (1 + .9 * k), PALE, see, 1 - k); } }; })]; return trip;
   }
   function pylorus(){ const trip = Tract.emptying(90); trip.stops = []; trip.sprites = food(trip, 70, .55); return trip; }
   /* bile comes out of the ampulla */

@@ -21,7 +21,7 @@ const Microbiome = (() => {
   const caecumEnd = caecum.map.at(caecum.end), here = p => ({ at: () => p });
   const later = (abx ? Infection : Residents).parts({ kind, now, big, twice, small, here, HOUR, HUE, INVADER }); parts.push(...later);
   waking.map = here(bile.map.at(bile.end)); crowd.map = here(caecumEnd);
-  parts.forEach(({ trip }, i) => { trip.travellerSize = trip.faster ? .013 : trip.Z ? .03 : trip.size || .11; trip.drawTraveller ||= i < 3 ? Invader.asleep : Invader.awake; });
+  parts.forEach(({ trip }, i) => { trip.travellerSize = trip.faster ? .013 : trip.Z ? .024 : trip.size || .11; trip.drawTraveller ||= i < 3 ? Invader.asleep : Invader.awake; });
   const ride = joinScenes(parts), { sceneAt, local, clock } = ride, part = t => parts[sceneAt(t)];
   function pace(t, rate){ const x = part(t).rate / 30 * rate; return x > 1.06 ? `${x < 20 ? +x.toFixed(1) : +x.toPrecision(3)} times faster than life` : x < .94 ? `slowed ${+(1 / x).toFixed(1)} times` : "as fast as in life"; }
   return Object.assign(ride, { abx, crowd, caecum, waking, later, now, gauge: t => part(t).gauge(local(t)), state: t => part(t).say(local(t)), links: lines => lines.slice(1).map((l, i) => [lines[i].at(-1), l[0]]),

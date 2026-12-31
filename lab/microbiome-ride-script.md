@@ -255,18 +255,18 @@ All looked up on 2026-12-31, in abstracts unless "text" is given.
 
 ### What only the pictures show
 
-Looked up on 2026-12-31. "Drawn" is what the ride shows now.
+Looked up on 2026-12-31. The pictures were corrected afterwards. "Drawn" is what the ride shows now.
 
 | Shown | Result | Source |
 |---|---|---|
 | Part of toxin B leaves its bubble, the rest stays | Holds, in cultured monkey cells: the front part was found in the cytosol, the back part in the endosomes. The toxin cuts itself, helped by an inositol phosphate of the cell | [Pfeifer 2003](https://doi.org/10.1074/jbc.m307540200), [Reineke 2007](https://doi.org/10.1038/nature05622) (abstracts) |
 | Is the cut needed? | No. Toxin that cannot cut itself is slower and weaker, but still rounds up cells. So the ride may show the cut, and must not say that the harm depends on it | [Li 2013](https://doi.org/10.1111/2049-632x.12016), [Li 2015](https://doi.org/10.1128/iai.02316-14) (abstracts) |
 | The part that got in puts a sugar on the switches | Holds: one glucose on RhoA, and the actin threads fall apart | [Just 1995](https://doi.org/10.1038/375500a0) (abstract) |
-| A spore forms inside the rod, which then disappears | Holds: the cell divides unequally, the larger part swallows the smaller, coats are laid down, and the larger part breaks open. **The division is near one end. Drawn: in the middle** | [Ramos-Silva 2019](https://doi.org/10.1093/molbev/msz175), [Martins 2021](https://doi.org/10.1038/s41598-021-86878-9) (text) |
-| Size of active *C. difficile* | Mean length 6.5 µm in one strain, 3–10 µm in another culture, about 13 µm just before division in a third study, 5–6 µm while forming spores (one group of strains); about 0.8 µm wide. **Drawn: 2.3–2.9 µm long, 0.7–0.8 µm wide, so less than half as long as it should be** | [Richards 2018](https://doi.org/10.1074/jbc.ra118.004530), [Poquet 2018](https://doi.org/10.3389/fmicb.2018.02084), [Ribis 2025](https://doi.org/10.1371/journal.ppat.1013155), [Harrison 2025](https://doi.org/10.1371/journal.pgen.1011746) (text) |
+| A spore forms inside the rod, which then disappears | Holds: the cell divides unequally, the larger part swallows the smaller, coats are laid down, and the larger part breaks open. The division is near one end, and it is drawn there | [Ramos-Silva 2019](https://doi.org/10.1093/molbev/msz175), [Martins 2021](https://doi.org/10.1038/s41598-021-86878-9) (text) |
+| Size of active *C. difficile* | Mean length 6.5 µm in one strain, 3–10 µm in another culture, about 13 µm just before division in a third study, 5–6 µm while forming spores (one group of strains); about 0.8 µm wide. Drawn: 6.5 × 0.8 µm, about 5 µm just after a division. The one that is followed is seen at an angle, so it looks shorter (it was 2.3–2.9 µm long) | [Richards 2018](https://doi.org/10.1074/jbc.ra118.004530), [Poquet 2018](https://doi.org/10.3389/fmicb.2018.02084), [Ribis 2025](https://doi.org/10.1371/journal.ppat.1013155), [Harrison 2025](https://doi.org/10.1371/journal.pgen.1011746) (text) |
 | Size of the residents | *Bacteroides thetaiotaomicron* 1.8 × 0.9 µm, the butyrate maker *Roseburia* 5.3 × 0.7 µm, *Akkermansia* about 0.6 × 0.7 µm. Drawn: all rods 1.6–2.8 × 0.5–0.7 µm, balls 0.7–0.9 µm. Fits, except that some butyrate makers are longer | [Liu 2025](https://doi.org/10.1038/s42003-025-08949-1), [an *Akkermansia* culture study, 2024](https://doi.org/10.20517/mrr.2024.06) (text) |
-| Size of a neutrophil | About 10 µm across. Drawn: about 7 µm | [Ma 2013](https://doi.org/10.1186/1755-1536-6-11) (text) |
-| Size of the spore; width of a lining cell | **No measurement found** in open full texts. Drawn: a spore of 1.3–1.9 µm, a cell of 8 µm | – |
+| Size of a neutrophil | About 10 µm across. Drawn: 10 µm (it was 7) | [Ma 2013](https://doi.org/10.1186/1755-1536-6-11) (text) |
+| Size of the spore; width of a lining cell | **No measurement found** in open full texts. Drawn: a spore of 1.5 × 1.1 µm, the same in every close-up of the colon, and a cell of 8 µm | – |
 
 ## For the owner to decide
 

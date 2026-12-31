@@ -20,7 +20,7 @@ const Microbe = (() => {
   const dir = (c, a) => { c = 2 * c - 1; a *= 6.283; const s = Math.sqrt(1 - c * c); return [s * Math.cos(a), s * Math.sin(a), c]; };
   return { paint, tones, one, dot, picker, dir };
 })();
-/* Among the microbes of the colon. 1 is about 4 µm, so a bacterium is a rod about half as long or a ball.
+/* Among the microbes of the colon. 1 is about 4 µm, so most are rods half as long, or balls.
    They fill a box around the eye that moves on with it: one that leaves on one side comes in on the other, where it is
    still lost in the haze. Those far away are strokes painted together, colour by colour and depth by depth. Only those
    near by are drawn one by one, in order with the traveller. Nothing is made anew for a picture.
@@ -28,7 +28,7 @@ const Microbe = (() => {
    travel: how much of the way it goes, extra(t): more sprites, haze: its colour, seed: which of many crowds,
    grow(t, Q, n, mist): sets how large each one is by now, and the haze */
 function crowdTrip({ groups, mix, share = 1, food = 0, seconds, travel = 1, extra = null, haze = null, seed = 0, grow = null, stops }){
-  const { v3, fixed, place } = Rooms, B = 3, FULL = 1750, NEAR = 1.7, BINS = 9, TONES = 8, T = seconds / 30, LAG = .95, K = groups.length;
+  const { v3, fixed, place } = Rooms, B = 3, FULL = 1750, NEAR = 1.7, BINS = 9, TONES = 8, T = seconds / 30, LAG = 1.25, K = groups.length;
   const bend = z => [.32 * Math.sin(z * .7), .22 * Math.sin(z * .5 + 1)], path = Ride.makePath(Array.from({ length: 13 }, (_, i) => { const z = 1 - i * .5; return fixed([...bend(z), z]); }), place);
   const position = Ride.curve([[0, LAG + .05], [T * .3, LAG + .05 + .95 * travel], [T, LAG + .05 + (path.length - LAG - .55) * travel]]);
 

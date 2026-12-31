@@ -43,7 +43,7 @@ The heart comes first. Its 3D coronary model on the heart deep dive (`organs/hea
    git merge --no-ff 3Ddevelopment-<model> -m "Merge 3D lab (<model>): <what> into main"
    git push origin main
    ```
-   If a check fails, push only your branch, add a line `Blocked: <why>` under the item in the queue (on your branch), and stop. Never push a failing `main`. Only merge commits from these branches may touch `lab/` and this file's queue on `main`. One exception: `lab/stories/`, the reader-experience prototype ([IMPROVEMENTS.md](IMPROVEMENTS.md#11-lab-what-the-videos-teach), section 11), is built on other branches. 3D runs leave that folder alone.
+   If a check fails, push only your branch, add a line `Blocked: <why>` under the item in the queue (on your branch), and stop. Never push a failing `main`. Only merge commits from these branches may touch `lab/` and this file's queue on `main`. One exception: `lab/stories/`, for reader-experience prototypes (none now, [IMPROVEMENTS.md](IMPROVEMENTS.md#11-lab-what-the-videos-teach), section 11), is built on other branches. 3D runs leave that folder alone.
 9. **Commit messages.** Start them with `3D lab (<model>): `, then say what changed and why, and name any budget the change moved (ms per frame, faces). The owner compares providers by these.
 10. **Facts.** The model shows what the corresponding organ page already says. If a change adds a physiological claim or number (a timing, a share, a size), add it to the queue item as `Fact: <claim>`. It is checked at promotion, not in the lab.
 
@@ -185,8 +185,8 @@ What should be live moves to the site one step at a time, on `dev` (see Promotio
 2. **Skin**: the block of skin, done on `dev`, in Anatomy.
 3. **Experiments**: done on `dev`. The source of the skin and cognition experiments is in `experiments/src/`. Readers see no change.
 4. **Larynx**: done on `dev`, in Voice: the 3D voice box in the figure, and the simulator, Voice quest and Voice studio as Hands-on. Open for the owner: who does the expert review.
-5. **Tap to enlarge** (`lab/stories/`): still in the lab. The site has another *Enlarge* on the same figures, and no reader has compared the two. Open for the owner: try it with readers, or drop it.
-6. **Reset**: done on `dev`. Besides `lab/stories/`, the lab holds the renderer and shared controls (`lab/shared/`), the test runner, `copy-rides.mjs` and an empty start page.
+5. **Tap to enlarge**: dropped by the owner on 2026-12-31. The site keeps its own *Enlarge*.
+6. **Reset**: done on `dev`. The lab holds the renderer and shared controls (`lab/shared/`), the test runner, `copy-rides.mjs` and an empty start page.
 
 No further model or ride has been selected.
 

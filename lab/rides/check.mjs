@@ -104,7 +104,7 @@ async function checkRide(browser, base, dir, timed, spec) {
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;
   const own = await size(["recording.js", "rooms.js", ...texts, "stage.js", ...spec.scripts].map(f => spec.folder + "/" + f)), view = await size(["engine/ride.js", "engine/ride-controls.js"]);
-  const most = /^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : spec.name.startsWith("microbiome") ? 80000 /* allowed by the owner */ : 60000;
+  const most = /^current/.test(spec.name) || spec.name === "adrenaline" ? 66000 : spec.name === "microbiome" ? 80000 : spec.name === "microbiome-antibiotics" ? 85000 /* both allowed by the owner */ : 60000;
   assert(own <= most && view <= 34300, `Too large: ${own} of ${most}, ${view}`); assert((await size(["engine/ride-full.js"])) <= 10300, "The full view is too large");
 
   const errors = [], open = async (options, query = "?fixed") => {

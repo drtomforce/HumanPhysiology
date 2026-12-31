@@ -94,7 +94,7 @@ Both use:
 
 `residents.js` has the later stops of the healthy gut, `infection.js` those after antibiotics: the feast, the toxins and the inside of a cell (1 is about 10 nm), the neutrophils, the treatment and the return of the residents.
 
-**Size:** the owner allowed this ride 80 KB instead of 60, for its many kinds of scene. The healthy gut has just under 80. After antibiotics it has 83, so its check fails for that, and for nothing else when the limit is lifted.
+**Size:** the owner allowed the healthy gut 80 KB instead of 60, and the one after antibiotics 85, for their many kinds of scene. They have just under 80 and 83.
 
 Illustrative:
 

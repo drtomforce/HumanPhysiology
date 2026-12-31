@@ -73,7 +73,7 @@
 - **Middle school:** The newcomer is hungry, but its neighbours eat everything first. Some of them also make chemicals that slow it down. It can’t grow and it can’t multiply.
 - **High school:** Resident bacteria use up the sugars and amino acids that *C. difficile* needs. Some also change bile acids into forms that stop it growing, at least in the laboratory, and some make their own antibiotics. Scientists are still working out which of these matters most.
 - **College:** *C. difficile* must take in proline and some other amino acids, and it gets energy by fermenting amino acids in pairs (Stickland fermentation). Resident clostridia compete for the same ones. They also convert primary bile acids to secondary ones such as deoxycholate, which lets spores germinate but blocks the growth of the cells.
-- **PhD / MD:** The bile acid explanation is popular but disputed. *C. scindens* protected mice in a way that depended on secondary bile acids (Buffie et al., 2015), and in vitro it secretes a tryptophan-derived antibiotic, which deoxycholate enhances (Kang et al., 2019). But 7α-dehydroxylating bacteria also protected mice that lack cholic acid, probably by using up Stickland nutrients (Aguirre et al., 2021). Secondary bile acids may be a marker of resistance more than its cause.
+- **PhD / MD:** The bile acid explanation is popular but disputed. *C. scindens* protected mice in a way that depended on secondary bile acids (Buffie et al., 2015), and in vitro it secretes a tryptophan-derived antibiotic (Kang et al., 2019). But 7α-dehydroxylating bacteria also protected mice that lack cholic acid, probably by using up Stickland nutrients (Aguirre et al., 2021). Secondary bile acids may be a marker of resistance more than its cause.
 
 ### 5. Good neighbours
 
@@ -93,7 +93,7 @@
 - **Middle school:** Even if the germ drifts to the edge, it meets a layer of slime. The part next to your cells is packed so tightly that bacteria can’t get in. Your body keeps making more, which pushes them away.
 - **High school:** The colon’s mucus has two layers. Bacteria live in the loose outer one, but the dense inner one keeps them off the cells. Goblet cells renew it all the time. Antibodies called IgA stick to bacteria and help to hold them away from the wall.
 - **College:** The inner layer is a tight network of the mucin MUC2, attached to the epithelium. Enzymes loosen it into the outer layer, where bacteria live. Secretory IgA, made by plasma cells under the lining, clumps and traps microbes so that they are swept away, and the epithelium adds antimicrobial peptides such as LL-37.
-- **PhD / MD:** The two layers were first described in mice, about 150 µm deep together (Johansson et al., 2008), and biopsies show that the inner layer of the normal human sigmoid colon also keeps bacteria out (Johansson et al., 2014). It is not a perfect defence: mucus can also feed *C. difficile* (Furtado et al., 2024). Antibodies seem to protect against illness more than against carriage: patients who stayed well after being colonised had larger rises in IgG against toxin A (Kyne et al., 2000).
+- **PhD / MD:** The two layers were first described in mice (Johansson et al., 2008), and biopsies show that the inner layer of the normal human sigmoid colon also keeps bacteria out (Johansson et al., 2014). It is not a perfect defence: mucus can also feed *C. difficile* (Furtado et al., 2024). Antibodies seem to protect against illness more than carriage: colonised patients who stayed well had larger rises in IgG against toxin A (Kyne et al., 2000).
 
 ### 7. Swept out
 
@@ -117,7 +117,7 @@
 - **Middle school:** This person has been taking antibiotics. The medicine fought off an infection, but it also wiped out many helpful bacteria. Look how empty it is. For the newcomer, that means room to grow.
 - **High school:** Antibiotics can’t tell harmful bacteria from helpful ones. Many residents are gone, and with them much of the colon’s resistance to newcomers. The risk of *C. difficile* infection is highest during the course and in the month after it.
 - **College:** In a Dutch case-control study the risk was 7–10 times higher during antibiotic treatment and in the first month after it, and still raised for up to three months. Most antibiotics carry some risk. In studies outside hospital it was highest with clindamycin, then fluoroquinolones and cephalosporins. The infection is still rare there: 0.03% of 37 million American outpatients given antibiotics were treated for it within 90 days.
-- **PhD / MD:** The case-control odds ratios were 6.7–10.4 up to one month and 2.7 from one to three months (Hensgens et al., 2012). In a meta-analysis of community cases the odds ratio was about 20 for clindamycin, with no increase seen for tetracyclines (Deshpande et al., 2013). The outpatient figure of 0.03% comes from insurance codes, which can miss cases (Zhang et al., 2022); among hospital stays with antibiotics it was about 2.4% (Stevens et al., 2011). In mice given cefoperazone, resistance was lost, and it was complete again six weeks later (Theriot et al., 2014).
+- **PhD / MD:** The case-control odds ratios were 6.7–10.4 up to one month and 2.7 from one to three months (Hensgens et al., 2012). In community cases it was about 20 for clindamycin, and not raised for tetracyclines (Deshpande et al., 2013). Insurance codes, which can miss cases, show it in 0.03% of outpatients given antibiotics (Zhang et al., 2022). Among hospital stays with antibiotics it was about 2.4% (Stevens et al., 2011).
 
 ### 4. A feast for the newcomer
 
@@ -137,7 +137,7 @@
 - **Middle school:** The germ stays outside your cells, but it makes two poisons. They get into the cells of the gut wall and knock down the tiny threads that hold each cell in shape. The cells shrink into balls, and gaps open in the wall.
 - **High school:** *C. difficile* harms you with toxins A and B, and strains that make neither can live in the gut without causing illness. The toxins enter the lining cells and switch off proteins that keep the cell’s skeleton in order. The cells round up, the seals between them fail, and the wall starts to leak.
 - **College:** Both toxins enter by receptor-mediated endocytosis and transfer glucose from UDP-glucose to Rho, Rac and Cdc42. This inactivates these GTPases, so the actin skeleton collapses, tight junctions open and cells die.
-- **PhD / MD:** Toxin B uses several receptors. Classic forms bind frizzled proteins, blocking Wnt signalling as well (Tao et al., 2016), and the variants of hypervirulent clade 2 strains bind TFPI in the crypts (Luo et al., 2022). In a cell line, toxin A’s killing of cells depended on its glucosyltransferase activity, and breaking up actin was not enough on its own (Gerhard et al., 2008). In sheets of human colon cells, doses too low to kill still moved tight junction proteins out of place and made the sheet leak (Schneemann et al., 2023).
+- **PhD / MD:** Classic forms of toxin B bind frizzled proteins, blocking Wnt signalling as well (Tao et al., 2016). Those of hypervirulent clade 2 strains bind TFPI in the crypts (Luo et al., 2022). In a cell line, toxin A’s killing of cells depended on its glucosyltransferase activity, and breaking up actin was not enough (Gerhard et al., 2008). In sheets of human colon cells, doses too low to kill still made the sheet leak (Schneemann et al., 2023).
 
 ### 6. Neutrophils pour in
 
@@ -223,7 +223,7 @@ The crowd is the risk for the budget (12 ms a frame at 4× slowdown). Build and 
 | [Furuya-Kanamori 2015](https://doi.org/10.1186/s12879-015-1258-4) | Healthy carriers | Part of text | Review |
 | [Hensgens 2012](https://doi.org/10.1093/jac/dkr508) | Risk over time | Abstract | Case-control, patients |
 | [Deshpande 2013](https://doi.org/10.1093/jac/dkt129) | Risk by antibiotic | Abstract | Meta-analysis |
-| [Theriot 2014](https://doi.org/10.1038/ncomms4114) | Bile acids, sugars, recovery | Abstract, part of text | Mice |
+| [Theriot 2014](https://doi.org/10.1038/ncomms4114) | Bile acids, sugars. Resistance complete again six weeks after cefoperazone (no longer on a card) | Abstract, part of text | Mice |
 | [Wen 2025](https://doi.org/10.3389/fcimb.2025.1641564) | How the toxins enter and act; cytokines | Part of text | Review |
 | [Gerhard 2008](https://doi.org/10.1099/jmm.0.47769-0) | Rho, Rac, Cdc42; cell death | Abstract | Cell line |
 | [Tao 2016](https://doi.org/10.1038/nature19799), [Luo 2022](https://doi.org/10.1016/j.cell.2022.02.010) | Receptors of toxin B | Abstract | Cells, mice |
@@ -270,6 +270,6 @@ Looked up on 2026-12-31. The pictures were corrected afterwards. "Drawn" is what
 
 ## For the owner to decide
 
-1. **Reading levels.** The newer rides have one. This script has all four, because the caveats about mice belong in the upper two. Keep four?
+1. ~~Reading levels.~~ **All four** (owner, 2026-12-31). [Try them](microbiome-levels.html): the page hands a ride its words as the gut page will. Four PhD texts were shortened to fit a phone held sideways.
 2. **The title.** *War of the microbiome*, with the subtitle above. Stop 5 is there to correct the word "war".
 3. **The last stop.** Is the donor treatment welcome, or should the twin end at the recurrence?

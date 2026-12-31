@@ -81,7 +81,7 @@ Illustrative:
 
 ## War of the microbiome, in `gut/` (in development)
 
-`microbiome.html` follows a spore of *C. difficile* through a healthy gut (seven stops), `microbiome-antibiotics.html` the same spore after a course of antibiotics (eight). The words are the high school texts of `lab/microbiome-ride-script.md`; the other three levels come from the page that shows the ride.
+`microbiome.html` follows a spore of *C. difficile* through a healthy gut (seven stops), `microbiome-antibiotics.html` the same spore after a course of antibiotics (eight). The words are the high school texts of `lab/microbiome-ride-script.md`; the page that shows the ride gives it those of the other three levels. In the lab that is `lab/microbiome-levels.html`, with the words in `lab/microbiome-words.js`; on the site it will be the gut page.
 
 Both use:
 

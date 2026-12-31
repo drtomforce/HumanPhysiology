@@ -23,11 +23,12 @@ Run these one at a time on an idle machine, once in the checkout and once in the
 node lab/tests/live-spin.mjs spleen ears eyes
 node lab/tests/live-spin.mjs --mobile --drag spleen ears eyes
 node lab/tests/live-spin.mjs throat skin pancreas gut muscles
+node lab/tests/live-spin.mjs --mobile --drag muscles
 ```
 
 Spin reports synchronous work per visible tick, including redraws skipped by existing rate limits. Check the draws and degrees columns as well. Slow machines cover shorter arcs. Drag uses 30 pointer moves over the same arc after six warm-up moves. Neither includes deferred compositing or replaces real phone tests.
 
-The comparison script prints a directory of original and candidate canvas captures. It holds simulation time and seeds cell positions. It compares the initial view, the stationary view after 28 degrees of rotation and a 2× render. For the slits, ear and eye it also selects a part and rebuilds the model during motion, then checks the 2× render while Spin is enabled and the result after stopping. The intermediate turning image is for inspection. The 390 px check retains the raw live voice-box frame and compares the stationary candidate with a fresh layout of the live labels. Pass page names to narrow the comparison.
+The comparison script prints a directory of original and candidate canvas captures. It holds simulation time and seeds cell positions. It compares the initial view, the stationary view after 28 degrees of rotation and a 2× render. For the slits, ear, eye, whole muscle and sarcomere it also selects a part and rebuilds the model during motion, then checks the 2× render while Spin is enabled and the result after stopping. The intermediate turning image is for inspection. The 390 px check retains the raw live voice-box frame and compares the stationary candidate with a fresh layout of the live labels. Pass page names to narrow the comparison.
 
 ## Implementation and limits
 
@@ -35,6 +36,7 @@ The comparison script prints a directory of original and candidate canvas captur
 - The slits reuse the fixed legend images as the camera moves. Only tiny cell images use 4° camera steps while turning. Their positions, shape phases and hit targets still follow the simulation. Selection, rebuilds and returning to rest invalidate the appropriate cached images.
 - The moving renderer walks each projected edge once and reuses the left and right limits for each row. At full raster scale on canvases up to 420 CSS pixels wide, the previous scan routine was faster and stays in use. Label widths are reused during rotation until the text or font size changes.
 - The voice box keeps geometry across camera changes. Changes to tissue state, cut, detail and theme invalidate the appropriate caches. The moving view uses fewer vertices and a smaller depth buffer. The original lighting and fold motion return at rest.
-- The common renderer keeps its visibility and depth order. During turns it draws opaque faces into a reusable pixel buffer, uses smaller lighting calculations on slow frames and keeps mixed markers on the canvas path. The lower tier can show facets and softer edges. Stable, keyboard and export views keep the full painter. A spatial index narrows repeated label and marker hit tests to a tile before the existing polygon test.
+- The common renderer keeps its visibility and depth order. During turns it draws opaque faces into a reusable pixel buffer, uses smaller lighting calculations on slow frames and keeps custom strokes on the canvas path. The lower tier can show facets and softer edges. Stable, keyboard and export views keep the full painter. A spatial index narrows repeated label and marker hit tests to a tile before the existing polygon test.
+- Whole muscle and sarcomere use the same meshes at all speeds. Their circular markers are drawn among the faces in depth order during turns. Larger markers have a simplified white outline and small markers have a minimum radius of one buffer pixel. When a turn forces the labels to be laid out again, the renderer skips tracking the previous anchors. The comparison script checks that the moving buffer actually draws markers on both figures.
 - Skin draws the rotating block directly, then rebuilds the still layer for the moving markers.
 - The adapter checks source anchors before changing a temporary page. Review the staged diff when the source changes. Promotion belongs to the owner. Review the changed ledger entries at promotion.

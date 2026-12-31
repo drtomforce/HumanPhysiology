@@ -1,3 +1,26 @@
+# Rotation trial, third pass
+
+The third pass covers the whole muscle and sarcomere. Chromium 156 ran the trial and then the previous adapter from `510c0f1` on the same machine, one browser at a time. Both use organ source `110398c`. The table shows synchronous milliseconds per visible Spin tick or simulated touch move. Spin includes rate-limited ticks. Neither measurement includes deferred browser paint. The [raw data](timings.tsv) labels these runs `pass3` and `pass2-repeat`. Earlier rows marked `current` belong to the second pass.
+
+| Figure | Test | Previous | Trial | Previous 4× | Trial 4× |
+|---|---|---:|---:|---:|---:|
+| Whole muscle | 1280 px Spin | 3.14 | 1.41 | 41.74 | 9.10 |
+| Whole muscle | 390 px drag | 5.85 | 3.48 | 26.89 | 10.26 |
+| Sarcomere | 1280 px Spin | 3.68 | 2.28 | 42.79 | 23.62 |
+| Sarcomere | 390 px drag | 4.45 | 3.73 | 25.55 | 18.05 |
+
+Both figures averaged under 4 ms on desktop. At 4× slowdown the whole muscle averaged under 12 ms for both interactions, but its 95th percentiles were 22.3 ms for Spin and 21.1 ms for drag. The sarcomere remained above target for both interactions. The other 12 figures were not timed again. Physical phone validation remains open.
+
+## What changed
+
+Both models interleave circular markers with mesh faces in depth order. Previously a single marker sent the entire frame through separate Canvas fill and stroke calls for each face. During turns these markers now use the same pixel buffer as the faces. The camera still projects every filament and head. At slower speeds wide canvases use 70% of the width and height for this buffer. Label placement skips tracking the previous anchors when a turn already requires a fresh layout.
+
+## Verification
+
+All 20 fixed images matched the live source pixel for pixel across desktop and simulated mobile. Each model was checked at startup, at rest after turning, at double resolution, during an export after selection and rebuild with Spin enabled, and after stopping again. The test also verified that both models drew markers in the moving buffer. The turning images show more angular edges and simplified marker outlines. The standard lab checker has no registered muscle model, so these checks run against generated pages.
+
+All nine quick checks passed on both the checkout and the staged site. Both staged browser suites for muscle figures and joints passed in sequence.
+
 # Rotation trial, second pass
 
 The live source is commit `110398c`. The previous lab adapter was `1e8db6f`. All three versions used the same organ page source. Timing runs used Chromium 156 on the same cloud instance, one browser at a time. These means cover synchronous work including labels. They exclude deferred paint and compositing. [Full timing data](timings.tsv) gives redraw counts, 95th percentiles and arc lengths. A physical phone is still needed for device validation.

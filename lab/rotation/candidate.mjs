@@ -151,12 +151,25 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
         const color=cam.detail ? "rgb("+(it.pixel&255)+","+((it.pixel>>>8)&255)+","+((it.pixel>>>16)&255)+")" : it.col;
         ctx.fillStyle=color; ctx.fill(); ctx.strokeStyle=color;`);
   // Render opaque surfaces in painter order into one reusable image while rotating.
-  // Leave mixed paths and markers with the original canvas painter.
+  // Only the fibre stage opts its opaque circular markers into the raster.
+  if(name==="muscles"){
+    // A changed camera forces modelLabels to lay out all names immediately
+    // after paint. Only track the old anchors when that layout can be reused.
+    edit("  function paint(dots){", "  let paintedYaw, paintedPitch;\n  function paint(dots){");
+    edit("    follow();\n  }\n  return {model,meshes,low,tone",`    if(!cam.detail || (paintedYaw===cam.yaw && paintedPitch===cam.pitch)) follow();
+    paintedYaw=cam.yaw; paintedPitch=cam.pitch;
+  }
+  return {model,meshes,low,tone`);
+    edit("    for (const it of list) if (it.col.flat)", "    if(!cam.detail) for (const it of list) if (it.col.flat)");
+    edit("pool[used]={t:1}", "pool[used]={t:1,disc:true}");
+    edit("    scene.paint(ctx,list,chunk,null,model.selected);",`    cam.previewScale=cam.detail===2 && w>420?.7:1;
+    scene.paint(ctx,list,chunk,null,model.selected);`);
+  }
   edit('  // Custom strokes and opaque polygons share the same depth order.',`  let bitmap, buffer, pixels, raster, left, right;
   function preview(ctx,items){
     if(items.length<80) return false;
-    for(const it of items) if(it.t || (!it.rim && !it.pixel)) return false;
-    // Only the moving anatomy buffer changes resolution. Labels and points
+    for(const it of items) if(it.t ? !it.disc : !it.rim && !it.pixel) return false;
+    // Only the moving anatomy buffer changes resolution. Labels
     // are still drawn in CSS coordinates on the original canvas.
     const ratio=cam.previewScale||1;
     const w=Math.ceil(CX*2*ratio), h=Math.ceil(CY*2*ratio);
@@ -172,6 +185,21 @@ function anatomyCanvas(node,cam,center,canvas=R3D.makeCanvas(node),compact=false
     }else pixels.fill(0);
     const narrow=CX<=210 && ratio===1;
     for(const it of items){
+      if(it.t){
+        // Keep markers interleaved with faces so nearer tissue still hides them.
+        const x=it.x*ratio, y=it.y*ratio, r=Math.max(1,it.r*ratio);
+        const color=packed(rgb(it.col),1), edge=it.r>2?.35*ratio:0;
+        const outer=(r+edge)**2, inner=(r-edge)**2;
+        const endX=Math.min(w,Math.ceil(x+r+edge)), endY=Math.min(h,Math.ceil(y+r+edge));
+        for(let j=Math.max(0,Math.floor(y-r-edge));j<endY;j++){
+          const dy2=(j+.5-y)**2;
+          for(let i=Math.max(0,Math.floor(x-r-edge));i<endX;i++){
+            const d=dy2+(i+.5-x)**2;
+            if(d<=outer) pixels[j*w+i]=d<=inner?color:0xffffffff;
+          }
+        }
+        continue;
+      }
       const s=it.m.sp, f=it.f;
       if(narrow){
         if(!it.rim) scanSmall(s,f,it.pixel,w,h,0,0,1);

@@ -19,8 +19,12 @@ try{
       const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
-      const html=(version==="original"?src:candidate(name,src)).replace(
+      let html=(version==="original"?src:candidate(name,src)).replace(
         "  modelLabels(model,Object.fromEntries", "  node.testView={cam,model,draw,setSpin};\n  modelLabels(model,Object.fromEntries");
+      if(name==="muscles" && version==="candidate"){
+        html=html.replace("raster.putImageData(buffer,0,0);",
+          "if(items.some(it=>it.disc)) ctx.canvas.drewDiscs=true; raster.putImageData(buffer,0,0);");
+      }
       await page.route("**/*",route=>route.request().url().endsWith(name+".html")
         ? route.fulfill({contentType:"text/html",body:html}) : route.abort());
       await page.addInitScript(()=>{
@@ -44,7 +48,7 @@ try{
           node.home=cam.yaw;
         },id);
         const states=["home","turn","rest","export"];
-        if(["slits3d","eye3d","ear3d"].includes(id)) states.push("selectedExport","selectedRest");
+        if(["slits3d","eye3d","ear3d","muscle3d","sarcomere3d"].includes(id)) states.push("selectedExport","selectedRest");
         for(const state of states){
           let png=await page.evaluate(async ({id,state})=>{
             const n=document.getElementById(id), {cam,draw,setSpin}=n.testView;
@@ -56,10 +60,12 @@ try{
                 draw();
               }
             }
+            if(state==="turn" && /^(muscle|sarcomere)3d$/.test(id) && "detail" in cam && !n.drewDiscs)
+              throw Error(id+" did not draw markers in the moving buffer");
             if(state==="selectedExport"){
               // Exercise selection and a geometry rebuild during motion. The compact
               // projection must not leak into an export, even with Spin still on.
-              const part={slits3d:"macrophage",eye3d:"lens",ear3d:"pinna"}[id];
+              const part={slits3d:"macrophage",eye3d:"lens",ear3d:"pinna",muscle3d:"fascicle",sarcomere3d:"actin"}[id];
               const {model}=n.testView;
               setSpin(true);
               cam.yaw+=12; draw();

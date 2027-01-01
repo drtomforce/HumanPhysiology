@@ -1,7 +1,7 @@
 #cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
 #cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
 #cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
-body:not(.catheter) :is(#cathViewer,#cathPanel,#cathHelp),body.catheter main.wrap>:not(#cathViewer,#cathPanel,#analysis),
+body:not(.catheter,.angio) #cathViewer,body:not(.catheter) :is(#cathPanel,#cathHelp),body.catheter main.wrap>:not(#caseStrip,#cathViewer,#cathPanel,#analysis,dialog),
 body.catheter #save,body.catheter #help>:not(form,#cathHelp){display:none!important}
 #cathViewer{display:flex;align-self:stretch;overflow:hidden;flex-direction:column;background:#101823}
 .filmBar{padding:11px 15px;gap:12px}
@@ -65,4 +65,96 @@ body.catheter #save,body.catheter #help>:not(form,#cathHelp){display:none!import
   #cathModes button{font-size:12px;padding-inline:6px}
   .filmBar:has(#projections :enabled) strong{display:none}
   #roadmap{margin-left:auto}
+}
+
+/* The same imaging record follows the learner across both exercises. */
+#caseStrip{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,3vw,48px);padding:13px 20px;font-size:12px;color:#aabed2}
+#caseStrip strong{display:block;color:var(--fg);font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+#quantity{flex:1;max-width:370px;min-width:175px}
+#quantity>div:first-child,#caseVitals,#caseTools,#acquire{display:flex;align-items:center;justify-content:space-between}
+#caseStrip #contrastUsed{color:var(--mint)}
+#meter{height:5px;border-radius:4px;overflow:hidden;background:var(--track);margin:4px 0}
+#meter i{height:100%;display:block;background:var(--mint)}
+#quantity.warn #meter i{background:#ffbb74}
+#quantity.warn :is(#contrastLeft,#contrastUsed){color:#ffbb74}
+#caseVitals{gap:clamp(18px,3.8vw,60px)}
+#caseTools{gap:10px;margin-left:auto}
+#caseTools button,#caseTools select,#acquire button,#overTarget button{color:var(--fg);font-size:13px;padding:8px 11px}
+#caseTools select{padding-right:31px;height:36px}
+#caseTools button,#acquire button,#overTarget button{border:1px solid #354658;background:#1a2634}
+#caseTools button:hover,#acquire button:enabled:hover,#overTarget button:hover{border-color:var(--mint)}
+#caseTools #showFilm,#acquire #holdImage[aria-pressed=true]{color:var(--mint);background:#173439;border-color:#408981}
+#caseStrip #showFilm[aria-pressed=true]{color:#e2fff9}
+body.catheter #showFilm,body.angio :is(#viewer,#save,#roadmap){display:none}
+body.angio #fluoro{cursor:default;touch-action:pan-y}
+body.angio #dragHint{font-size:12px}
+#caseHistory,#overTarget{width:min(94vw,560px);max-height:85svh;color:var(--fg);background:var(--panel)}
+#caseHistory p,#overTarget p{color:#c4d2e0;line-height:1.55}
+#caseHistory #caseTotal{font-weight:600;color:var(--mint)}
+#ledger{max-height:35svh;overflow:auto;background:#0d1620;border-radius:9px;padding:0 12px}
+#ledger div{display:flex;padding:10px 0;justify-content:space-between;align-items:center;gap:12px}
+#ledger div+div{border-top:1px solid var(--edge)}
+#ledger small{display:block;color:#aabed2}
+#ledger strong{white-space:nowrap}
+#overTarget .row{justify-content:flex-end;gap:12px}
+#overTarget #allowRun{color:#ffd39e}
+#acquire{gap:9px;padding:11px 15px 0}
+#acquire #inject{background:var(--mint);color:#082122;font-weight:650}
+#acquire #holdImage{margin-left:auto}
+#acquire button:disabled{opacity:.42;cursor:default}
+#cathViewer.held #filmTag{color:#ffcf8e}
+#cathViewer.held #fluoro{cursor:default}
+#cathPanel .cathActions button{flex:auto}
+@media(max-width:950px){
+  #caseStrip{flex-wrap:wrap;gap:9px 20px;padding:10px 14px}
+  #quantity{max-width:none}
+  #caseVitals{flex:1;min-width:220px}
+  #caseTools{margin:0}
+  #acquire{padding:9px 10px 0}
+}
+@media(max-width:700px){
+  #caseStrip{display:grid;grid-template-columns:1fr;gap:7px}
+  #quantity{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}
+  #meter{grid-row:2;grid-column:1/-1;margin-bottom:0}
+  #caseStrip strong{font-size:13px}
+  #caseTools button,#caseTools select,#acquire button{font-size:12px;padding:6px 8px}
+  #caseTools select{padding-right:26px}
+  #acquire{gap:4px}
+  #caseTools{gap:6px}
+  #caseVitals>div{display:flex;align-items:baseline;gap:5px}
+  #caseVitals{gap:5px;font-size:11px}
+  #screen{min-height:clamp(245px,38svh,375px)}
+}
+@media(max-width:390px){
+  #caseVitals>div{display:block}
+  #acquire button{font-size:11px;padding:6px}
+  #caseStrip{padding:9px}
+}
+#caseHistory{width:min(94vw,800px)}
+#comparison{display:flex;gap:12px;margin:12px 0}
+#comparison figure{margin:0;min-width:0;flex:1}
+#comparison img{display:block;width:100%;height:clamp(128px,25svh,265px);object-fit:contain;background:#090f16;border-radius:8px}
+#comparison figcaption{font-size:13px;margin-top:6px;color:#c1d5e6}
+#ledger div span{flex:1}
+#ledger button{color:var(--mint);font-size:13px;padding:5px 8px}
+#ledger button[aria-pressed=true]{background:#18423f}
+#ledger button:disabled{visibility:hidden}
+@media(max-width:520px){
+ #caseHistory{padding:14px}
+ #ledger{padding:0 6px}
+ #ledger div{font-size:12px;gap:5px}
+ #ledger button,#comparison figcaption{font-size:11px}
+ #comparison{gap:6px}
+ #comparison img{height:125px}
+}
+
+@media(max-width:1100px){
+  #caseStrip{flex-wrap:wrap;gap:10px 18px}
+  #caseVitals{gap:18px}
+}
+@media(max-width:700px){
+  #caseVitals{gap:5px}
+  body:not(.catheter) #caseTools{display:grid;grid-template-columns:1fr 1fr}
+  body:not(.catheter) #patientMenu{grid-column:1/-1}
+  body:not(.catheter) #patient:disabled{opacity:.82}
 }

@@ -47,6 +47,7 @@ sub('<h2>Model guide</h2>', '''<h2>Stenting the coronary arteries</h2>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
 <p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
 <p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
+<p>Choose Angiography to see the catheter and delivery markers in projection. Use a puff or a cine run to reveal the vessels. Compare the last saved image with the new stage before spending more contrast. During inflation the simulation disables injection. Case log records each injection. The model assumes a seated catheter for independent stent practice.</p>
 <p>This simplified example assumes a crossable narrowing and an uncomplicated result. The separate Catheter lab covers access. This demonstration omits device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>''')
 between('<p>Choose a narrowing and watch all 12 leads.', '<p>Diameters, lengths', '')
 # Restrict the balloon to supply calculations. It cannot turn a temporary
@@ -159,13 +160,13 @@ sub('<h1>Coronary stenting</h1>', '''<h1>PCI</h1>
 <button id="openCath" aria-pressed="false" title="Start a right coronary case">Catheter lab</button>
 <button id="openPCI" aria-pressed="true">Stenting</button>
 </nav>''')
-sub('<main class="wrap">','<main class="wrap">\n'+read('cath.html'))
+sub('<main class="wrap">','<main class="wrap">\n'+read('exposure.html')+read('cath.html'))
 sub('<h2>Stenting the coronary arteries</h2>', '''<div id="cathHelp">
 <h2>Finding the right coronary artery</h2>
 <p>This exercise starts with a sheath already at the right wrist and an example narrowing in the proximal right coronary artery (RCA). The wire follows a fixed path through the arm into the ascending aorta. Bring the catheter along the wire, then release its curve.</p>
 <p>The ostium is the opening into the artery. Drag vertically to move the catheter and horizontally to turn it, or use the arrow keys on the image. AP is a frontal projection. LAO and RAO are left and right anterior oblique views of the same geometry. A tip can overlap the opening in one projection and still miss it.</p>
-<p>Roadmap adds an outline and guidance. Test contrast shows a cloud in the aortic root or fills the artery selectively. Simulated wall contact or deep seating flattens the pressure trace and locks contrast. The ECG and pressure run on one clock. Pause shows a still contrast image.</p>
-<p>Opening Catheter lab starts a new RCA case. Stenting opens the separate stent exercise directly. The access wire is removed before engagement. The later coronary wire is a different device.</p>
+<p>Roadmap adds an outline and guidance. Puff gives a short, limited view. Cine shows a longer run. Each injection counts even if it stays in the root. Last image recalls the saved projection at no additional exposure. Simulated wall contact or deep seating flattens the pressure trace and locks contrast. The ECG and pressure run on one clock. Pause shows a still contrast image.</p>
+<p>Catheter lab restarts RCA navigation with the current contrast total. Reset clears the case. Stenting opens the separate stent exercise directly. The access wire is removed before engagement. The later coronary wire is a different device.</p>
 <p>Illustrative teaching model only. The path, catheter curve, pressure effects and contrast are schematic. This model cannot establish safe technique, position or injection in a patient.</p>
 </div><h2>Stenting the coronary arteries</h2>''')
 pose_start=s.index('    const sq=clamp((126-S.Vlv)/79')
@@ -174,16 +175,17 @@ pose_tree=s[pose_start:pose_end]
 sub(pose_tree,'    poseTree();\n')
 sub('  return {node,cam,vessels,step,draw,frame,',
     '  function poseTree(){\n'+pose_tree+'  }\n  return {node,cam,vessels,step,draw,frame,toChest,poseTree,')
-sub('let last=0,held=false;',read('cath.js')+'\nlet last=0,held=false;')
+sub('let last=0,held=false;',read('exposure.js')+read('cath.js')+'\nlet last=0,held=false;')
 sub('if(e.target===ecg) ecgVisible=e.isIntersecting;', 'if(e.target===$("cathPanel"))panelVisible=e.isIntersecting; else if(e.target===$("fluoro"))filmVisible=e.isIntersecting; else if(e.target===ecg) ecgVisible=e.isIntersecting;')
 sub('observer.observe(m.node);','let filmVisible=true,panelVisible=true;observer.observe($("cathPanel"));observer.observe($("fluoro"));observer.observe(m.node);')
 sub('(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)', '(visible||cutVisible||trendVisible||filmVisible||panelVisible||ecgVisible&&!ecg.hidden)')
-sub('    if(m.frame(dt,real,redraw,visible)) drawPanels();','''    if(cath.active)cath.frame(dt,real);
+sub('    if(m.frame(dt,real,redraw,visible)) drawPanels();','''    if(cath.imaging)cath.frame(dt,real);
     else if(m.frame(dt,real,redraw,visible)) drawPanels();''')
 sub('m.draw();drawPanels();requestAnimationFrame(frame);','''m.draw();drawPanels();
 if(query.get("mode")==="catheter"||location.pathname.endsWith("/catheter-lab.html"))cath.mode(true);
 requestAnimationFrame(frame);''')
 sub('$("reset").onclick=()=>location.replace(location.href.split("?")[0]);','''$("reset").onclick=()=>{
+  exposure.reset();
   if(cath.active)cath.mode(true);
   else location.replace(location.href.split("?")[0]);
 };''')

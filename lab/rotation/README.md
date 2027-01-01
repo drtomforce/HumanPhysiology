@@ -1,5 +1,7 @@
 # Rotation trial
 
+**Live on the eight organ pages since 2027-01-01.** The pages are the source now, and `node tests/turning-view-check.mjs` checks them. `candidate.mjs` and the commands below patch the pages as they were before that, so run them in a checkout of `a07eca4`.
+
 This lab trial uses the eight live organ pages as its input. There is no second copy of the models in the lab. Run from the repository root with Node and the test suite's Playwright and Chromium available.
 
 ```sh
@@ -14,8 +16,6 @@ node lab/rotation/check.mjs --labels --mobile
 ```
 
 Open `organs/throat.html` in the printed directory to try Voice and Swallowing. Turn on Spin, stop it, drag, then inspect individual structures. The other seven pages share the same camera and renderer. The staging command creates a new temporary site each time. It runs the project's fact-check scanner there to mark changed drawing functions unchecked. The repository and its ledger stay unchanged.
-
-`index.html` shows the trial in a browser, on a phone too, without staging: it fetches a live page, applies `candidate.mjs` and writes the result in place. It needs a web server, so it does not open from disk.
 
 See the [current measurements](results.md) and [raw timings](timings.tsv).
 

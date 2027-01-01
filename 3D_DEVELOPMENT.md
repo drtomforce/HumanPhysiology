@@ -171,13 +171,11 @@ The rides are on the main site, in `rides/`. Notes still open for the owner:
 
 Measure Spin on a real phone for pancreas, spleen, eyes, ears, gut, muscles, skin and throat. On an idle cloud machine, turning takes 9 ms per frame on a desktop and 38 ms at 4× for the skin, 6 and 30 for the swallow, and 11–15 and 25–47 for the voice box: over the budget. Not turning, all three are within it (the voice box 1.0–2.6 and 2.5–9.4). They carry the same `3D FIGURE JS` block (renderer, labels, toggle, camera): change it in all eight, and the check compares the copies.
 
-The [adaptive rotation trial](lab/rotation/README.md) runs against the live pages in a temporary site. Since [pass nine](lab/rotation/results.md) the turning view looks like the still one, and coarsens only when frames stay slow. Every figure draws faster than live, but most still exceed the budget at 4× slowdown. The [original baseline](lab/tests/live-spin.md) used an earlier checkout.
+The faster turning view of the [rotation trial](lab/rotation/README.md) is **live on these eight pages**. It has the still view's light and sharpness, and coarsens in two steps only when frames stay slow. `node tests/turning-view-check.mjs` compares each step with the still figure. Every figure drew faster than before in cloud tests, but most still exceed the budget at 4× slowdown while turning. To do: try the first turn on a real phone.
 
 ## Queue
 
-**Adaptive rotation** — Reduce the cost of dragging with the simulation running. Check the first turn on a real phone. Retime all figures together and review moving detail and the staged ledger before promotion. The owner has selected the heart for the next model.
-
-Blocked: the sarcomere pointer handler averaged 19.20 ms at 4× against a 12 ms target, down from 28.60 ms in a same-machine repeat of pass seven. At 4×, Spin averaged 18.43 ms for the sarcomere and 14.93 ms for the whole muscle.
+The owner has selected the heart for the next model.
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
@@ -285,7 +283,7 @@ The code is in `organs/muscles.html`: `meshTools` builds and draws the shapes of
 
 Illustrative: all widths and depths, the size of the bolus, and how far the walls squeeze in. The squeeze follows the page's pressure map, but only above the bolus. The epiglottis bends as it tips, where the 2D figure turns it stiffly (not checked against a source: that its tip then points down behind the arytenoids). The vocal folds close with the airway, which the page says in words and the 2D figure doesn't draw. A drink splits in two round the larynx and joins again below it, and bread goes down the middle, as filmed during normal eating (PMID 8978345). The colours of drink and bread, the drink's tail and the lumps in the bread only tell them apart. Left out: the nose, the spine, the muscles, the adenoids and the thyroid gland.
 
-**The voice box (Voice):** `foldsNow()` gives the position of both folds to the 2D figure and, through `foldPose()`, to `createLarynx`. x runs to the person's left, y up and z to the front, in millimetres. The model paints its own pixels with a depth buffer and keeps two pictures, one of what never moves and one that adds what moves with the arytenoids, so that a vibrating fold repaints only itself. While it turns, it is painted coarser.
+**The voice box (Voice):** `foldsNow()` gives the position of both folds to the 2D figure and, through `foldPose()`, to `createLarynx`. x runs to the person's left, y up and z to the front, in millimetres. The model paints its own pixels with a depth buffer and keeps two pictures, one of what never moves and one that adds what moves with the arytenoids, so that a vibrating fold repaints only itself. While it turns, near surfaces are painted first, and it is painted coarser only when frames stay slow.
 
 Illustrative: all shapes and thicknesses, one size for a man, a woman and a child, how far the folds move, the layers in the cut (exaggerated), and the paths of the nerves. The lower lip of a fold runs 12% of a cycle ahead of the upper one, to show the mucosal wave. A muscle is drawn redder when the page's voice or breathing would use it, which is a direction and not a measured activity. Left out: the hyoid, the vessels, the joints' ligaments and the sensory nerves.
 

@@ -1,0 +1,54 @@
+#corCanvas {position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#corCanvas:active{cursor:grabbing}
+#space{min-height:440px}
+#spin{pointer-events:auto;color:var(--muted);gap:6px}
+#spin[aria-pressed=true],#dots[aria-pressed=true],#ecgToggle{color:var(--mint)}
+#motion{gap:12px}
+#phaseName{border-left:1px solid var(--track);padding-left:16px;color:#c5d6e5}
+#rate{margin-left:auto;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+#dots{color:var(--muted)}
+.panel{padding:21px 23px}
+.panel .field{margin:13px 0 5px}
+.panel select{height:36px;text-overflow:ellipsis}
+.panel .menu{width:100%;min-width:0}
+#info{margin:10px 0 0;color:#afc4d6;min-height:42px}
+#variants{margin:14px 0 0;border-bottom:1px solid var(--edge);padding-bottom:10px}
+#variants summary{padding:11px 0 1px}
+#variants summary:after{top:16px}
+.check{display:block;color:#cad9e8;padding-top:9px;cursor:pointer}
+.check input{accent-color:var(--mint)}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.pair>div{min-width:0}
+.parameter{margin:14px 0 9px}
+#presets button{flex:1}
+#presets [data-pct="100"][aria-pressed=true]{color:#ffac98;background:#502730}
+#status{margin:8px 0 0;font-size:13px}
+#status:empty{margin:0}
+#analysis .bar{display:flex;gap:8px 20px}
+#analysis h2,#analysis button{order:0}
+#ecgToggle{margin-left:auto}
+#ecg12{width:100%;display:block;height:234px;margin-top:8px}
+dialog{max-height:90dvh}
+#viewer.big #space{min-height:0}
+#viewer.big{height:100dvh}
+#viewer.big .hint{display:none}
+#save{gap:8px}
+@media(min-width:801px) and (max-height:820px){
+  .panel{padding:16px 19px}
+  .panel .field{margin:9px 0 5px}
+  .parameter{margin-top:10px}
+  #info{font-size:13px}
+}
+@media(max-width:800px){
+  #space{min-height:350px}
+  #viewer{min-height:clamp(420px,57dvh,610px)}
+  .panel{padding:18px}
+  #info{min-height:0}
+  #analysis .note{order:1;width:100%}
+  #ecg12{height:202px}
+  #motion{gap:8px;font-size:13px}
+  #phaseName{padding-left:10px}
+  #dots{font-size:0;gap:0;padding:6px}
+  #spin{font-size:12px}
+}
+@media(max-width:380px){#motion{gap:5px;font-size:12px;padding:8px}#phaseName{padding-left:5px}}

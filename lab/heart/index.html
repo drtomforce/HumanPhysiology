@@ -1,10 +1,109 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coronary arteries and ECG · 3D lab</title>
-<a href="organs/heart.html#coronary">Open the coronary model</a>
-<script>
-// The page's shared Guide recognises organ pages by /organs/<id>.html.
-location.replace("organs/heart.html" + location.search + (location.hash || "#coronary"));
-</script>
-</html>
+<title>Coronary arteries · Hands-on</title>
+<link rel="stylesheet" href="../../experiments/src/larynx/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="icon-save" d="M12 3V15M7 10L12 15L17 10M4 15V20H20V15"/>
+<path id="icon-book" d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/>
+<path id="icon-reset" d="M4 10A8.3 8.3 0 1 1 5 17M4 4V10H10"/>
+<path id="icon-cube" d="M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22"/>
+<path id="icon-expand" d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/>
+<path id="icon-shrink" d="M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20"/>
+<path id="icon-plus" d="M12 5V19M5 12H19"/>
+<path id="icon-minus" d="M5 12H19"/>
+<path id="icon-home" d="M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M12 8a4 4 0 1 0 .01 0"/>
+<path id="icon-wave" d="M1 12H4L7 6L10 19L14 3L17 16L20 12H23"/>
+<path id="icon-sliders" d="M3 6H6M10 6H21M3 12H14M18 12H21M3 18H8M12 18H21M6 6a2 2 0 1 1 4 0a2 2 0 1 1-4 0M14 12a2 2 0 1 1 4 0a2 2 0 1 1-4 0M8 18a2 2 0 1 1 4 0a2 2 0 1 1-4 0"/>
+<path id="icon-volume" d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/>
+<path id="icon-mouse" d="M5 10V9A7 7 0 1 1 19 9V15A7 7 0 1 1 5 15ZM12 6V10"/>
+<path id="icon-close" d="M6 6L18 18M6 18L18 6"/>
+<path id="icon-play" d="M7 5L19 12L7 19Z"/>
+<path id="icon-pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/>
+<path id="icon-stop" d="M6 6H18V18H6Z"/>
+</defs></svg>
+<header><div class="wrap row">
+<a href="../index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Heart</a>
+<span class="slash">/</span><h1>Coronary arteries</h1>
+<button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
+</div></header>
+<main class="wrap">
+<section id="viewer" aria-label="Interactive coronary arteries">
+<div id="space">
+<canvas id="corCanvas" tabindex="0" role="img" aria-label="Coronary arteries in 3D. Drag or use arrow keys to turn, plus and minus to zoom. Pick a vessel or choose its name in the branch list." data-export-name="Coronary arteries, 3D"></canvas>
+<div id="corViews" class="top row">
+<label class="menu" data-icon="cube"><select id="view" aria-label="Camera view">
+<option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="back">Back</option><option value="above">Above</option><option value="below">Below</option><option value="custom" disabled>Custom</option>
+</select></label>
+<label class="menu"><select id="layer" aria-label="Arterial tree">
+<option value="all">Both trees</option><option value="left">Left only</option><option value="right">Right only</option>
+</select></label>
+<button id="labels" aria-label="Labels" aria-pressed="true">Labels <i></i></button>
+<button id="expand" data-icon="expand" aria-label="Expand viewer" title="Expand viewer"></button>
+</div>
+<div class="bottom row">
+<button id="spin" aria-pressed="false" data-icon="reset">Spin</button>
+<span class="hint row" data-icon="mouse">Drag to rotate <b>·</b> Scroll to zoom</span>
+<div class="row tools"><button id="out" data-icon="minus" aria-label="Zoom out"></button><button id="in" data-icon="plus" aria-label="Zoom in"></button><button id="home" data-icon="home" aria-label="Restore view"></button></div>
+</div>
+</div>
+<div id="motion" class="row">
+<button id="animate" aria-label="Pause animation"></button>
+<label class="menu"><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value=".1">⅒×</option></select></label>
+<div id="phaseName"></div>
+<span id="rate"></span>
+<button id="dots" aria-pressed="true" data-icon="wave" aria-label="Show flow markers">Flow</button>
+</div>
+</section>
+<section class="panel" aria-label="Simulator controls">
+<h2 data-icon="sliders">Explore the arteries</h2>
+<label class="field" for="branch">Branch</label>
+<div class="menu"><select id="branch"></select></div>
+<p id="info" role="status"></p>
+<label class="field" for="dom">Coronary dominance</label>
+<div class="menu"><select id="dom"><option value="right">Right dominant</option><option value="co">Co-dominant</option><option value="left">Left dominant</option></select></div>
+<details id="variants"><summary>Anatomical variants</summary>
+<label class="check"><input id="ramus" type="checkbox"> Ramus intermedius</label>
+<label class="check"><input id="sa" type="checkbox"> SA nodal artery from circumflex</label>
+</details>
+<div class="pair">
+<div><label class="field" for="rhythm">Rhythm</label><div class="menu"><select id="rhythm">
+<option value="sinus">Sinus</option><option value="afib">Atrial fibrillation</option><option value="avb1">First-degree block</option><option value="wenck">Mobitz I</option><option value="mobitz2">Mobitz II</option><option value="avb3">Complete AV block</option><option value="lbbb">Left bundle block</option><option value="rbbb">Right bundle block</option><option value="saArrest">Sinus arrest</option>
+</select></div></div>
+<div><label class="field" for="activity">Activity</label><div class="menu"><select id="activity">
+<option value="rest">Rest</option><option value="exercise">Exercise</option><option value="sleep">Sleep</option><option value="meal">Meal</option>
+</select></div></div>
+</div>
+<label class="field" for="stenWhere">Narrow an artery</label>
+<div class="menu"><select id="stenWhere"></select></div>
+<label class="parameter" for="stenIn">Diameter reduction <output id="percent" for="stenIn">0%</output>
+<input type="range" min="0" max="100" step="5" id="stenIn" value="0"></label>
+<div class="tabs row" id="presets"><button data-pct="0">Open</button><button data-pct="80">80%</button><button data-pct="100">Block</button></div>
+<div id="status" role="status"></div>
+</section>
+<section id="analysis" aria-label="Synchronous electrocardiogram">
+<div class="bar row"><h2 data-icon="wave">12-lead ECG</h2><span class="note">Last 1.5 s · Each lead ends at the current beat</span>
+<button id="ecgToggle" aria-expanded="true" aria-controls="ecg12">Hide ECG</button></div>
+<canvas id="ecg12" role="img" aria-label="Twelve ECG leads synchronised to the arteries"></canvas>
+</section>
+</main>
+<footer class="wrap row"><span>Illustrative anatomy · Branch patterns vary between people.</span><button id="save" data-icon="save">Save image</button></footer>
+<dialog id="help"><form method="dialog"><button data-icon="close" aria-label="Close guide"></button></form>
+<h2>Model guide</h2>
+<p>Turn the two arterial trees to see them from inside and out. Pale dots follow forward flow. Vessels farther away look darker. Select a vessel or a name to highlight its course. Use the arrow keys to turn and + or − to zoom.</p>
+<p>The two short open ends mark the origins at the aorta. The right coronary artery (RCA) is rose. The left main usually divides into the red left anterior descending artery (LAD) and the orange circumflex (LCx). The diagonals spread over the front of the left ventricle. Septal branches turn inward between the ventricles.</p>
+<p>Choose Back and change dominance. Watch which tree gives rise to the posterior descending and posterolateral branches. Try a third left main branch or change the origin of the sinus node artery under Anatomical variants.</p>
+<p>Choose a narrowing and watch all 12 leads. A ring marks the site. At a complete block, forward flow stops downstream. The supply estimate includes a small allowance for collateral flow through other routes, which are omitted. ST arrows follow the heart page’s simplified model.</p>
+<p>Diameters, lengths, branch counts and flow speeds are illustrative. The model shows common patterns. Individual anatomy varies.</p>
+</dialog>
+<script src="../shared/r3d.js"></script>
+<script src="simulation.js"></script>
+<script src="model.js"></script>
+<script src="page.js"></script>
+</body></html>

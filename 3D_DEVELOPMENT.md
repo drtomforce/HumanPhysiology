@@ -134,11 +134,11 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The heart has a working copy in [the lab](lab/heart/index.html#coronary). Timings are desktop / 4× slowdown in ms per frame.
+Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The [standalone coronary simulator](lab/heart/index.html) is in the lab. Timings are desktop / 4× slowdown in ms per frame.
 
 | Organ | Page check | Open follow-up |
 |---|---|---|
-| Heart | `node lab/tests/lab-check.mjs heart` | [Coronary lab](lab/heart/README.md) in development. ECG enabled, 2.30 / 8.33 ms per simulation tick with 2,218 / 791 faces. Check a real phone and sustained rotation before promotion. |
+| Heart | `node lab/tests/lab-check.mjs heart` | [Arteries-only simulator](lab/heart/README.md) in development. Renderer 2.01 / 9.79 ms per simulation tick, 729 / 486 tapered spans. Check a real phone and sustained rotation before promotion. |
 | Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `git show a0baa45:lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
 | Lungs | `node tests/lung-views-check.mjs` | None |
 | Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
@@ -183,11 +183,12 @@ Work on one ride at a time in the current lab copy (see The rides). Keep the ful
 
 ### In development — coronary arteries and synchronised 12-lead ECG
 
-Extend the [lab copy](lab/heart/index.html#coronary) of [the heart page](organs/heart.html). Compare against the [baseline](lab/heart/README.md) at the same time and angle.
+Keep the [simulator](lab/heart/index.html) standalone like the voice box, with only coronary arteries in the 3D space. Compare with [the heart page](organs/heart.html) at matching times. See [the anatomy and checks](lab/heart/README.md).
 
-- **Anatomy and motion.** Complete the named branches, including the septal perforators and AV nodal supply. Verify courses, taper, supplied territories and each dominance variant against anatomical references. Check both ostia, the atrial endpoint and the regional wall through contraction, twist and relaxation. Extend the fork tests to cover attachment to the moving tissue and containment of internal branches.
-- **Flow and disease.** Verify beat-by-beat flow and the narrowed lumen through heart rate and contractility changes. Review marker speeds and the distinction between forward and collateral supply at every site. Keep the tests for zero flow through complete blocks.
-- **ECG and owner review.** Review the [strip](lab/heart/README.md) at the bottom of the canvas on a real phone, including during rotation. Check the electrical, mechanical and flow delays against timing references. Check saved settings, shared links and complete exports. Follow the [throat voice-box integration](organs/throat.html) and the promotion checklist below. Keep one simulation and one set of controls. Run `node lab/tests/lab-check.mjs heart`, `node tests/heart-ecg-check.mjs` and `node tests/scenario-check.mjs heart`. Leave promotion to the owner.
+- **Anatomy review.** Compare both ostia, the courses and taper of the named branches, internal septal paths and each dominance variant with reference imaging. Check the atrial endpoints, crux and apex through shortening and twist.
+  - Fact: An intermediate ramus can arise from the left main. The SA nodal artery can arise from proximal RCA or LCx. The example AV nodal supply arises near the crux from proximal right PL, distal RCA or LCx. Check the posterior septal perforators from PDA and the co-dominant example with PDA from RCA and PL from LCx.
+- **Flow and disease.** Verify marker speeds, residual lumen, collateral supply and electrical and mechanical delays against references during changes of heart rate and contractility. Check the nodal response when the arterial source changes.
+- **Owner review.** Try the separate ECG panel and rotation on a real phone. Review saved settings, shared links and exports. Keep one simulation and one set of controls. Run `node lab/tests/lab-check.mjs heart`, `node tests/heart-ecg-check.mjs` and `node tests/scenario-check.mjs heart`. Leave promotion and any launch button to the owner.
 
 ### Owner review — the promoted rides
 

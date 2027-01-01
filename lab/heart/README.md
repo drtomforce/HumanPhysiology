@@ -1,42 +1,34 @@
 # Coronary arteries and ECG
 
-Open [the lab copy](index.html#coronary) or [the live reference](../../organs/heart.html#coronary) from disk. Use Full view to see all the controls.
+[Open the standalone simulator](index.html) from disk or on the site. Its viewer, controls and expandable layout use the [voice simulator stylesheet](../../experiments/src/larynx/style.css). The old lab URL forwards to this page. The [live heart page](../../organs/heart.html#coronary) stays separate.
 
-## Interface and comparison plan
+## Explore the tree
 
-Both versions use the heart page's own simulation. Time is in seconds, ECG potential in mV, chamber volume in mL, pressure in mmHg and rate in beats/min. The page calls Cor3D.step(dt, real) and draw() on visible frames. Heart.S.t, P and V give the electrical history, Vlv and the beat's end volumes set shortening, and Pa, Plv and el drive the moving blood markers. The marker speeds are illustrative. Heart.S.dom, occl and sten control the tree and lesion. syncOccl() follows lesion and dominance changes. focusPart() and toggleVeins() use the page's selection and layer controls.
+1. Drag or use the arrow keys to rotate. Use the wheel or + and − to zoom. Home resets the view. Hide Labels and Flow for the bare arteries. Choose Left only or Right only to isolate a tree.
+2. Select a vessel, a label or an entry in Branch. The panel names the parent and describes the course. Distance dims the far side. Mint highlights the selection.
+3. Choose Back and change dominance. Compare [right dominance](index.html?view=back) with [left dominance and a ramus](index.html?view=back&dom=left&ramus=1). Under Anatomical variants, change the SA nodal origin independently.
+4. Try a [proximal LAD block](index.html?occl=ladProx&sten=100). The ring shows the residual lumen. Forward markers stop in the blocked segment and its descendants. Hide ECG for an anatomy-only view. Pause and rotate, change rhythm or save the view with the current leads.
 
-Keep lm, lad, d1, lcx, om, rca, pda, gcv, cs, acv, myocardium, ra, la, aorta, pulmonaryTrunk, pulmonaryVeins, svc and ivc as part IDs. The lesion sites are the keys of OCCL_LABEL, distinct from part IDs. Keep AHA segments 1–17 and rv.
+## What the model represents
 
-Compare at the same simulated time and camera angle on desktop and phone, with normal supply and a blocked proximal LAD. Check the full and reduced meshes, movement, picking and export sizing. Then compare ECG samples in the same 1.5 s window as the page strip across playback and rhythm changes. Check each selectable lesion under all three dominance settings.
+The default cast has 54 selectable paths, including separate segments of longer arteries. An intermediate ramus adds one. These counts describe the drawing. Branch numbers, calibres and courses vary between people.
 
-## Reproducing the baseline
+| Origin | Examples shown |
+| --- | --- |
+| Left main | Left anterior descending (LAD), circumflex (LCx), optional ramus intermedius |
+| LAD | Three diagonals with divisions, right ventricular branches and seven anterior septal perforators |
+| LCx | Three obtuse marginals with divisions, left atrial branches, optional SA nodal branch |
+| Right coronary artery (RCA) | Conus, right atrial and ventricular branches, acute marginals, usual SA nodal branch |
+| Inferior surface | Posterior descending artery (PDA), its ventricular branches and five posterior septal perforators, posterolateral artery (PL) and divisions, AV nodal artery at the crux |
 
-Run `node lab/heart/copy-page.mjs` to refresh the host after reviewing changes to the live page. The Guide identifies an organ by the path `organs/heart.html`, so the entry page forwards the query and fragment to that path inside this directory. The checked-in copy needs no build or network. This refresh leaves model.js untouched. The initial extraction for pixel comparison is in commit de87745.
+Right dominance supplies PDA and PL from RCA. Left dominance supplies both from LCx. In the co-dominant example the PDA arises from RCA and PL from LCx. The AV nodal branch arises from proximal PL in the right-dominant example and from the vessel reaching the crux in the other two. The cast omits the aorta, wall, veins, microcirculation, anastomoses and rarer variants.
 
-Run `node lab/tests/lab-check.mjs heart` from the repository root. The test serves the actual site page beside the lab, holds both page clocks, applies the same inputs and saves paired captures in the printed directory. The benchmark alternates warm runs of step and draw at 60 ticks per simulated second, excluding the page-wide simulation. Before the coronary changes the front, left and back captures were pixel-identical at both widths. In Chromium the live page measured 6.87 / 35.14 ms per frame and the extracted model 7.21 / 38.30. Both dropped from 2,218 faces to 791 even at desktop speed. These are setup measurements, above both targets.
+The [site text](../../text/heart.txt) and [evidence ledger](../../fact-check/ledger.json) describe the primary branches and common variants. See [Khawaja et al.](https://doi.org/10.31083/j.rcm2502066) for the left main, [Elhakim et al.](https://doi.org/10.31083/rcm47426) for LCx and marginals, [Wu et al.](https://doi.org/10.1161/JAHA.123.032851) for dominance, [Vikse et al.](https://doi.org/10.1371/journal.pone.0148331) for SA nodal origins and [Kawashima and Sato](https://doi.org/10.1016/j.ijcard.2018.07.022) for the AV nodal artery. These sources inform the branching patterns. The coordinates are hand-authored and need anatomical review against reference imaging. The model cannot identify an individual's anatomy or predict a clinical ECG.
 
-## Rendering
+## Implementation and checks
 
-The lab keeps the page's R3D.scene mesh construction, transformations and gesture handling. The heart draws shaded triangles into a reusable colour, depth and part buffer. The same depth test hides vessels behind the wall and locates surface labels. The texture is slightly softer and silhouettes can show stepped edges. The moving surface uses up to 450 raster rows (300 at low detail). Canvas text and vessels use the screen scale. Export uses full detail and the requested pixel ratio. A 60 Hz simulation advances markers every tick and paints the whole beating model at 30 Hz, with immediate draws on pause and export. The renderer alone measured 2.84 / 4.47 ms per simulation tick (2,218 / 791 faces).
-
-## Trying this version
-
-1. Open [Coronary arteries](organs/heart.html?view=full#coronary). In the camera row, **12-lead ECG** switches the strip on and off without changing the model or the selected vessel. Spin starts off. Pause, turn and select vessels as on the live page.
-2. Try a [proximal LAD block](organs/heart.html?view=full&occl=ladProx#coronary). At **Narrow an artery**, reduce the narrowing. Compare the moving markers, wall colour, lumen and ST labels. The blocked segment and all branches below it have zero forward motion. A small allowance for collateral supply remains in the page's estimate. It is never drawn as flow through the clot.
-3. Switch dominance and choose Back. The posterior descending and posterolateral branches change parents according to the site's tree. The moving junctions use the same coordinates on both sides of each fork.
-4. Choose a rhythm under Conduction, then return to the heart. Every lead ends at the simulation time of the displayed pose. The ECG uses the page's GRID12, trace, Heart.ecg and Heart.stFor. The translucent strip has its own space on the heart canvas, clear of the arteries. Its dimensions are schematic. The larger ECG in the page retains its original scale.
-
-## Integration and limits
-
-Keep the existing page simulation, clock, figure registration, vessel inspector, dominance and lesion controls. The owner can inline createCoronaryModel at the original vesselDefs, pass the dependencies listed in copy-page.mjs and retain the extra height option on the organ's local makeCanvas. The shared engine and R3D need no changes. The layer button is local to this figure. Reset restores the layer. Saving the layer setting with a shared link or settings file remains open.
-
-The current set of arterial paths comes from the live model. It includes two diagonals, one obtuse marginal, the conus and SA nodal branches, an acute marginal, the PDA and the posterolateral branch. Smaller branches share their parent's inspector and lesion behaviour. The tree is incomplete. In particular, septal perforators and the AV nodal artery are absent. Ostial positions, courses, widths, taper and colour are schematic. A fixed endpoint on the atrium and the roots need review against the moving surfaces. The cross-section illustrates thickening. Marker velocity is relative, and markers are recycled within individual segments. The model does not trace a single cell through a fork.
-
-Use the [heart page's text](../../text/heart.txt) and [source list](../../fact-check/sources.json) for the next anatomy review. The page cites [Wu et al.](https://doi.org/10.1161/JAHA.123.032851) for dominance, [Cerqueira et al.](https://doi.org/10.1161/hc0402.102975) for segmentation and [Pereztol-Valdés et al.](https://doi.org/10.1093/eurheartj/ehi496) for the relationship to coronary arteries. These sources do not validate the coordinates in this prototype. Electrical timing follows electrical(), mechanics() and ecg() in the live organ script. Flow uses the live pressure and activation terms. The site names Klabunde and Guyton & Hall chapter 21 in the coronary section. No independent timing calibration has been added.
-
-## Verification
-
-With the ECG visible, the lab measured **2.30 / 8.33 ms per simulation tick** at desktop speed and 4× CPU slowdown in a warmed Chromium run. The same run measured 7.72 / 44.40 for the unchanged page. These are medians of batch averages, including ticks between redraws. They do not measure drag latency or sustained frame rate on a physical phone.
-
-The lab check compares plotted voltages and lead labels with the page's own ECG after rhythm changes, pause, a quarter-speed export step at double resolution and reset. It checks all nine lesion sites under three dominance settings, rotating fork connections, relative left coronary flow, touch and keyboard rotation. The screenshots are generated outside the repository. The page-wide quick checks and heart scenarios are separate. On a browser that blocks local files, serve the repository over HTTP and point the live ECG test at the served heart page.
+- The checked-in scripts work without a build or network. Run `node lab/heart/copy-simulation.mjs --check` to check the heart equations against the live page. Run without the flag to refresh after reviewing upstream changes. The generator adapts the two nodal effects to the selected arterial sources.
+- One heart supplies time in seconds, ventricular volume in mL, pressure in mmHg and ECG potential in mV. Each lead ends at the displayed time. The 1.5 s window uses the heart page's lead layout, trace sampler, waveform and ST model. The activity presets use the site's representative vitals. A complete block can retain a small collateral supply estimate. The white dots show relative forward flow and recycle within each segment.
+- Each child starts on a sampled parent knot. The model applies shortening and twist to all paths, including inward septal chords, and copies each moving fork from its parent. A depth buffer resolves crossings and identifies the vessel at the pointer. The lower detail tier samples each curve twice per interval instead of three times. Export uses full detail. The host compatibility method toggleVeins has no effect.
+- Run `node lab/tests/lab-check.mjs heart`. It serves both pages locally, compares matched states, saves desktop and phone captures, checks each fork and taper through rotation at two volumes, and exercises nine lesion sites in every combination of dominance and optional branches. It compares the plotted lead samples with the live simulation through rhythm changes and a block. It also checks touch, keyboard control, export and reduced motion.
+- Timing uses warm batch medians for the arterial renderer at 60 simulation ticks per second with 30 paints per second. It excludes the separate ECG panel and shared simulation. Physical phone performance and sustained interaction need owner review.

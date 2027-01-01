@@ -79,9 +79,9 @@ Illustrative:
 - The lower sphincter and the pylorus are drawn as rings of six cushions. The bowel is shown wider and emptier than it is, so that there is something to see, and the hairpins of the jejunum are rounded.
 - Starch, sugars, crumbs, bile and juice are drawn far too large and far too few. Their colours are only for telling them apart. The cell is far thinner than in life, and the shapes of the transporters and of the enzyme are only suggested. Two sodium ions enter with each glucose.
 
-## War of the microbiome, in `gut/` (in development)
+## War of the microbiome, in `gut/`
 
-`microbiome.html` follows a spore of *C. difficile* through a healthy gut (seven stops), `microbiome-antibiotics.html` the same spore after a course of antibiotics (eight). The words are the high school texts of `lab/microbiome-ride-script.md`; the page that shows the ride gives it those of the other three levels. In the lab that is `lab/microbiome-levels.html`, with the words in `lab/microbiome-words.js`; on the site it will be the gut page.
+`microbiome.html` follows a spore of *C. difficile* through a healthy gut (seven stops), `microbiome-antibiotics.html` the same spore after a course of antibiotics (eight). The gut page opens both from its figure of the colon’s microbes, with the words at the reader’s level (`sections.axis` in `organs/gut.html`; the ride’s own are the high school ones). [The script](../lab/microbiome-ride-script.md) has the evidence, for the pictures too.
 
 Both use:
 

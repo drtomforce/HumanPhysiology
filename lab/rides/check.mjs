@@ -70,8 +70,8 @@ const RIDES = [
     stops: [["blood"],["beta1"],["camp"],["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
   { name: "current", folder: "heart", file: "current.html", texts: "current-texts.js", scripts: ["right-heart.js", "left-heart.js", "../engine/scenes.js", "../engine/molecules.js", "fibres.js", "whole-heart.js", "current.js", "current-healthy.js", "current-page.js"], doors: 0,
     stops: [["saNode"],["bachmann"],["internodal"],["avNode"],["his"],["lbb"],["purkinje"],["ions"],["wall"],["sWave"],["tWave"]] },
-  /* a ride in development, in a healthy gut and after antibiotics. Its words are those of its script */
-  ...["microbiome", "microbiome-antibiotics"].map((name, i) => ({ name, folder: "gut", file: name + ".html", texts: ["microbiome-texts.js", ["residents-texts.js", "infection-texts.js"][i]], script: "lab/microbiome-ride-script.md", doors: 4,
+  /* in a healthy gut and after antibiotics */
+  ...["microbiome", "microbiome-antibiotics"].map((name, i) => ({ name, folder: "gut", file: name + ".html", texts: ["microbiome-texts.js", ["residents-texts.js", "infection-texts.js"][i]], doors: 4,
     scripts: ["shape.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "microbes.js", "crowd.js", "colon.js", "lining.js", "spore.js", ["residents.js", "infection.js"][i], "microbiome.js", "microbiome-page.js"],
     stops: [["spore", "wake", "crowd", "hungry", "neighbours", "wall", "swept"], ["spore", "wake", "thinned", "feast", "toxins", "neutrophils", "treated", "return"]][i].map(id => [id]) })),
   { name: "starch", folder: "gut", file: "starch.html", scripts: ["shape.js", "../engine/capillary.js", "../engine/cells.js", "../engine/molecules.js", "../engine/scenes.js", "tract.js", "villi.js", "absorb.js", "starch.js", "starch-page.js"], doors: 4,
@@ -83,7 +83,7 @@ const RIDES = [
 ];
 
 async function checkRide(browser, base, dir, timed, spec) {
-  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js") + (spec.script ? (await site(spec.script)).replaceAll("*", "") : "");
+  const texts = [spec.texts || "texts.js"].flat(), count = spec.stops.length, live = await site(`organs/${spec.folder}.html`) + await site("static/body-text.js");
   const sources = spec.name === "insulin" ? live + await site("organs/pancreas.html") + await site("organs/liver.html") + await site("organs/muscles.html") : live;
   for (const [, string] of (await Promise.all(texts.map(f => read(spec.folder + "/" + f)))).join("").matchAll(/("(?:[^"\\]|\\.)*")/g)) if(spec.name === "plaque"){
     // These cards pair new teaching text with verbatim source excerpts.
@@ -98,8 +98,6 @@ async function checkRide(browser, base, dir, timed, spec) {
     assert((live + await site("organs/liver.html")).includes(JSON.parse(string)), "Missing amino acid excerpt: " + string);
   } else if (spec.name.startsWith("sodium") || spec.name.startsWith("glucose")) {
     assert(live.includes(JSON.parse(string)), "Missing kidney excerpt: " + string);
-  } else if (spec.script) {
-    assert(live.includes(JSON.parse(string)), "Neither on the live page nor in the script: " + string);
   } else assert(live.includes(string), "Text not on the live page: " + string);
   // the ride's own files; the view every ride shares is counted apart, as r3d.js is for the organs
   const size = async files => (await Promise.all(files.map(f => read(f)))).join("").length;

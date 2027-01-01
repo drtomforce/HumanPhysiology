@@ -67,7 +67,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 | Page | Rides |
 |---|---|
 | Heart | A red blood cell, carbon dioxide, an oxygen molecule, the electric current (healthy or in complete AV block), a growing plaque, adrenaline |
-| Stomach & gut | A bite of bread, fat from butter, an amino acid |
+| Stomach & gut | A bite of bread, fat from butter, an amino acid, *War of the microbiome* (a germ in a healthy gut or after antibiotics) |
 | Kidneys | A drop of water (after a litre or 12 hours without), a medicine (propranolol or digoxin), glucose, sodium, urea |
 | Pancreas | Insulin |
 | Liver | Cholesterol |
@@ -160,7 +160,7 @@ The structure follows the Oak Year template (a separate project, not in this rep
 
 | Check | Covers |
 |---|---|
-| `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `build-agent-files --check`, `fact-check/scan.mjs --in-step` and the offline fact-check checks, then every other `tests/*-check.mjs`. The checks of the whole page open it in Full (`tests/full-view.mjs`); `?view=full` or `?view=simple` picks the view by hand |
+| `run-all` | The whole suite: first `sync-engine --check`, `sync-questions --check`, `build-agent-files --check`, `build-experiments --check`, `fact-check/scan.mjs --in-step`, the offline fact-check checks and `layer-colours-check`, then every other `tests/*-check.mjs`. The checks of the whole page open it in Full (`tests/full-view.mjs`); `?view=full` or `?view=simple` picks the view by hand |
 | `body-text-check` | The body is drawn before `static/body-text.js` arrives, links for AI agents come first, organs and rides opened early wait for their text, a failed load can be retried, and it all works from a folder |
 | `vitals-check` | `data/vitals.json` matches the body's model (`tools/build-vitals.mjs --check`) |
 | `a11y-check` | Every page: no figure clickable only with a mouse, every slider named and reading its value, no unnamed control, no image hiding focusable parts, canvas figures named, a figure's parts and a paragraph's glossary words one tab stop with the arrow keys, every figure described, in every scenario; and Reduce motion holding a page still (`a11y-check <page>` for one) |
@@ -186,6 +186,7 @@ The structure follows the Oak Year template (a separate project, not in this rep
 | `figure-view-check` | Every figure drawn in 2D and 3D: scenarios and links keep the reader's view, *Reset all* restores it, and both views export (`figure-view-check liver` for one page) |
 | `lung-views-check`, `kidney-views-check`, `brain-views-check`, `liver-views-check`, `conduction-views-check`, `organ3d-views-check` | Switching one page's figure between 2D and 3D keeps the simulation, the settings and the selected part (`organ3d-views-check` covers the pancreas, spleen, ears, eyes, gut, muscles, skin and throat) |
 | `muscle-figures-check` | The 3D muscle and sarcomere of the muscles page: volume, filament lengths and the lattice hold through a contraction, training, bed rest, a cramp and rigor show, nothing is cut off, and a paused figure is not redrawn |
+| `muscle-joints-check` | The Levers section of the muscles page: the biceps, pectoralis major and quadriceps in 3D, with their moments, anatomy and controls, at desktop and phone sizes |
 | `skin-figure-check` | The 3D block of skin: eczema opens the surface and lets water out, skin type darkens the pigment, sweat and flushing follow the heat, the hair stands up in the cold, and nothing is cut off |
 | `throat-figure-check` | The 3D swallow of the throat page: food and drink stay inside the throat and clear of the epiglottis at every age, with a stroke, thickener and large tonsils, a drink splits round the larynx, nothing is cut off, and a paused figure is not redrawn |
 | `larynx-figure-check` | The 3D voice box of the throat page: the free edges never cross, the folds vibrate for a vowel and part to breathe, a paralysed left fold stays and is on the same side in 2D and 3D, every part can be picked, nothing is cut off, and a paused figure is not redrawn |

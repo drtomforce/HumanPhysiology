@@ -133,3 +133,10 @@ main.wrap{grid-template-columns:minmax(0,1fr) clamp(400px,34vw,500px);gap:16px;m
 #trendPlay:hover{border-color:var(--mint)}
 .trendTools{margin-left:auto}
 @media(max-width:600px){#trendPlay{order:0}.trendTools{order:1}}
+#deliver{gap:8px;justify-content:space-between;margin-top:12px}
+#deliver button{background:#1d3040;border:1px solid #365164;font-size:13px;padding:7px 10px}
+#alignment{font-weight:600;color:#ffc16d;font-size:13px;text-align:center}
+#alignment.ready{color:var(--mint)}
+#pci button:disabled{opacity:.45;cursor:default}
+#pci #next:disabled{background:#334452;color:var(--fg);opacity:1;font-size:13px}
+@media(max-width:390px){#deliver button,#alignment{font-size:11px;padding:5px}}

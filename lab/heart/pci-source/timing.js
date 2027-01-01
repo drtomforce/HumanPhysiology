@@ -5,7 +5,7 @@ function setClock(index,previous){
   const animate=!state.paused&&!reduce.matches;
   const expanding=index===2 && animate;
   const withdrawing=index===3 && previous===2 && animate;
-  const moving=expanding||withdrawing||(index===1&&previous===0&&animate);
+  const moving=expanding||withdrawing;
   caseState.start=S.t-(moving?0:ramp);
   caseState.release=index===2?caseState.start+ramp+Number($("duration").value):Infinity;
   caseState.removing=withdrawing;
@@ -44,7 +44,7 @@ function updateTimer(){
   $("remaining").hidden=!text;
   $("remaining").classList.toggle("released",S.pci===3);
   const description=blocked&&state.paused?"Press Play to continue the heartbeat, ECG and countdown. You can also deflate now.":stages[S.pci][1];
-  if($("caption").textContent!==description)$("caption").textContent=description;
+  if(S.pci!==1&&$("caption").textContent!==description)$("caption").textContent=description;
   const fill=blocked?Math.min(1,time/+$("duration").value):0;
   $("countdown").style.transform="scaleX("+fill+")";
 }

@@ -43,6 +43,17 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
           });
           if(width===390)await page.screenshot({path:path.resolve(output,"pci-phone.png"),fullPage:true});
         }
+        if(stage===1){
+          assert(await page.isDisabled("#next"));
+          assert(await page.isDisabled("#steps button:nth-child(3)"));
+          assert(await page.isDisabled("#steps button:nth-child(4)"));
+          for(let j=0;j<12;j++)await page.keyboard.press("ArrowUp");
+          assert(await page.isEnabled("#next"));
+          await page.keyboard.press("ArrowDown");
+          assert(await page.isDisabled("#next"));
+          await page.click("#pushStent");
+          assert.equal(await page.inputValue("#position"),"74");
+        }
         if(stage!==3)await page.click("#next");
       }
       await page.click("#locate");
@@ -78,6 +89,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
               const initial=H.supply().ratio;
               const time=S.t;
               $("next").click();assert(S.pci===1 && S.sten===90,"Delivery");
+              for(let i=0;i<15&&S.shift;i++)$(S.shift<0?"pushStent":"pullStent").click();
               $("next").click();assert(S.pci===2 && !H.transmural() && !$("animate").disabled && S.balloon===1,"Inflation");
               S.el=0;S.Pa=95;m.step(0);m.draw();
               const target=m.vessels.find(v=>v.id===opt.value);
@@ -137,6 +149,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
         await page.click("#animate");
         await page.waitForFunction(()=>__heart.S.t>3.1);
         await page.click("#next");await page.waitForFunction(()=>__corLab.caseState.progress===1);
+        for(let i=0;i<12;i++)await page.keyboard.press("ArrowUp");
         await page.click("#next");
         await page.waitForFunction(()=>__heart.S.balloon===1);
         await page.click("#animate");
@@ -173,13 +186,18 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
           const el=id=>document.getElementById(id);
           const choose=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new Event("change"));};
           const run=dt=>{app.advanceCase(dt);__cor3d.step(dt);};
+          function inflate(){
+            el("next").click();
+            for(let i=0;i<15&&S.shift;i++)el(S.shift<0?"pushStent":"pullStent").click();
+            document.querySelectorAll("#steps button")[2].click();
+          }
           const st=()=>Math.abs(H.stFor("V5"));
           for(const duration of [4,8,12]){
             el("restart").click();
             choose("duration",String(duration));
             el("animate").click();
             run(1);const t=S.t,initial=H.supply().ffr;
-            document.querySelectorAll("#steps button")[2].click();
+            inflate();
             run(.35);
             check(S.balloon>0 && S.balloon<1 && H.supply().ffr<initial,"Pressure drop on inflation");
             run(.35);
@@ -200,7 +218,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
           el("restart").click();
           check(app.trend.length===1 && S.balloon===0 && S.pci===0,"Clear prior traces");
           el("animate").click();
-          document.querySelectorAll("#steps button")[2].click();run(1.2);
+          inflate();run(1.2);
           el("next").click();run(.8);
           check(S.pci===3 && S.balloon===0,"Early deflation");
           run(25);
@@ -214,7 +232,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
             choose("stenWhere",opt.value);
             choose("stenIn","60%");
             const baseline=H.supply().ffr;
-            document.querySelectorAll("#steps button")[2].click();run(1);
+            inflate();run(1);
             check(S.balloon===1 && H.supply().forward===0 && H.supply().collateral>0 && !H.transmural(),"Arrest "+opt.value);
             el("next").click();run(.8);
             check(H.supply().ffr>=baseline && H.supply().forward>0 && S.balloon===0,"Opening "+opt.value);

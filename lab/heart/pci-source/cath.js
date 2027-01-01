@@ -67,7 +67,7 @@ const cath=(()=>{
     pressed($("roadmap"),guide);
     setText("fieldName",root?"Aortic root":"Right radial access");
     setText("filmTag",root?"SIM  /  "+angles.find(b=>+b.dataset.angle===angle).textContent+"  ·  ROOT":"SIM  /  AP  ·  ACCESS");
-    setText("dragHint",root?"Drag ↕ to move · ↔ to turn":atRoot?"Wire supports the catheter":"Drag up to advance "+(w===100?"catheter":"wire"));
+    setText("dragHint",root?"↑ Advance · ↓ Withdraw · ← → Rotate":atRoot?"Wire supports the catheter":"↑ Advance · ↓ Withdraw "+(w===100?"catheter":"wire"));
     setText("wireAt",root?"Removed":locationAt(w));setText("shaftAt",locationAt(c));
     // Keep the full scale visible. Clamping in move() enforces the lead.
     shaft.disabled=w<=4;wire.disabled=c>=96;
@@ -166,7 +166,7 @@ const cath=(()=>{
     viewKey=next;bolus=null;redraw=true;
     setText("fieldName",phaseName());
     setText("dragHint",S.pci===2?"Contrast locked during inflation":"Assumed engagement · "+$("stenWhere").selectedOptions[0].textContent);
-    setText("filmStatus",S.pci===3?"Check result with contrast":S.pci===2?"Balloon inflated":S.pci===1?"Guidewire and balloon markers":"Catheter engaged");
+    setText("filmStatus",S.pci===3?"Check result with contrast":S.pci===2?"Balloon inflated":S.pci===1?"↑ Advance · ↓ Withdraw stent":"Catheter engaged");
     imagingControls();
   }
   function imagingControls(){
@@ -185,6 +185,7 @@ const cath=(()=>{
     pressed($("holdImage"),holding);
     setText("holdImage",holding?"Live view":"Last image");
     if(holding){
+      setText("dragHint","Saved image · return to Live view for movement");
       const last=exposure.last;
       setText("filmTag","HOLD  /  "+last.view+" · "+last.kind);
       setText("filmStatus",last.label+" · "+last.result);
@@ -227,14 +228,24 @@ const cath=(()=>{
     window.scrollTo(0,0);
   };
   function control(){return root?depth:+wire.value===100?shaft:wire;}
-  film.onkeydown=e=>{
-    if(!active||holding||release!==null)return;
-    const dx={ArrowLeft:-3,ArrowRight:3}[e.key],dy={ArrowUp:-3,ArrowDown:3}[e.key];
-    if(!dy&&!(root&&dx))return;
+  document.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||
+       e.target.matches("select,textarea,[contenteditable],input:not(#cathDepth,#cathTurn,#cathWire,#cathShaft)"))return;
+    const advance={ArrowUp:1,ArrowDown:-1}[e.key];
+    const rotate={ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(!advance&&!rotate)return;
+    if(!active&&S.pci!==1)return;
     e.preventDefault();
-    const input=dx?turn:control();
-    move(input,+input.value+(dx||(root?dy:-dy)));
-  };
+    e.stopPropagation();
+    if(active&&holding)return;
+    if(!active){
+      moveStent(advance||rotate);
+      return;
+    }
+    if(release!==null||(!root&&rotate))return;
+    const input=rotate?turn:!root&&advance<0&&+shaft.value===0?wire:control();
+    move(input,+input.value+3*(advance||rotate));
+  },true);
   film.onpointerdown=e=>{
     if(!active||holding||release!==null)return;
     const input=control();
@@ -473,7 +484,7 @@ const cath=(()=>{
       const t=(d-lesion.distance[k-1])/(lesion.distance[k]-lesion.distance[k-1]||1);
       return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
     };
-    const segment=Array.from({length:25},(_,j)=>at(S.site.lo+j*(S.site.hi-S.site.lo)/24));
+    const segment=Array.from({length:25},(_,j)=>at(S.site.lo+S.shift*lesion.length/100+j*(S.site.hi-S.site.lo)/24));
     if(S.pci===3){
       // The deployed mesh remains faint. Lumen assessment needs fresh contrast.
       line(ctx,segment,"#28334244",Math.max(3,scale*lesion.radius[0]*1.6));

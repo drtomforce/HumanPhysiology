@@ -36,7 +36,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
+  return ({stage,before,after,offset:travel,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -124,15 +124,19 @@ function makeSection(canvas) {
     const meshRadius=mountedR*(1-f)+(R*(1-after/100)-.6)*f;
     const r=removing?mountedR+(meshRadius-mountedR)*Math.max(0,1-progress*2.5):meshRadius;
     if(carried){
-      const offset=stage===1?(1-progress)*-390:removing?-490*Math.max(0,(progress-.4)/.6):0;
+      if(stage===1){
+        for(const x of [119,361])line(x,mid-30,x,mid+30,"#ffc15a",2);
+      }
+      const offset=stage===1?travel:removing?-490*Math.max(0,(progress-.4)/.6):0;
       line(0,mid,478+offset*(removing?1:0),mid,"#e1e9ed",1.3);
       c.save();c.translate(offset,0);
-      line(0,mid,132,mid,"#60b6f2",4);
+      line(-120,mid,132,mid,"#60b6f2",4);
       c.beginPath();c.moveTo(92,mid-2);c.lineTo(119,mid-r);c.lineTo(361,mid-r);c.lineTo(388,mid-2);
       c.lineTo(388,mid+2);c.lineTo(361,mid+r);c.lineTo(119,mid+r);c.lineTo(92,mid+2);c.closePath();
       c.fillStyle=grad(mid-r,mid+r,[[0,"#538cb9"],[.18,"#98e6ff"],[.47,"#3987c4"],[.9,"#236ba2"],[1,"#87c9ff"]]);c.fill();
       line(112,mid,375,mid,"#d6f1ff",1.5);
       if(!removing)mesh(240,mid,r);
+      if(stage===1)for(const x of [119,361])line(x,mid-10,x,mid+10,"#effaff",4);
       c.restore();
     }
     if(stage===3)mesh(240,mid,meshRadius);

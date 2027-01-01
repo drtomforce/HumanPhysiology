@@ -74,6 +74,8 @@ console.log("Screenshots",output);
       await click("inject");await volume(16);
       await click("next");await click("inject");
       await picture("delivery");
+      for(let i=0;i<12;i++)await page.keyboard.press("ArrowRight");
+      assert(await page.isEnabled("#next"));
       await volume(22);
       await click("next");
       await page.waitForFunction(()=>document.querySelector("#inject").disabled);

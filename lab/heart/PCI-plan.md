@@ -14,6 +14,12 @@ The root is a schematic sinus with a single target. The model tests the tip agai
 
 Before extending to other routes or catheter shapes, compare the modeled projections, engagement cues and waveform changes with reviewed angiograms and catheter pressure recordings. The device mechanics and contrast timing have no clinical calibration.
 
+## Manual positioning
+
+Use **↑** to advance and **↓** to withdraw the wire or catheter. When the wire reaches the ascending aorta, the keys control the catheter. Remove the wire with the on-screen button, then use **←** and **→** to rotate the catheter at the root. The image does not need focus.
+
+Choose **Position stent**. In Delivery, move the stent along the wire with **↑** and **↓** or the on-screen buttons. **→** and **←** also advance and withdraw the stent. Its white end markers move independently of the fixed gold treatment boundaries. Inflation unlocks only while both ends align. The exercise models the last part of delivery within the selected segment. Exact alignment is a teaching constraint. The guidewire crossing and starting position are assumed.
+
 ## Comparing images and tracking contrast
 
 Choose a case before the first injection. The examples pair eGFR values of 90 and 30 mL/min/1.73 m² with exercise targets of 100 and 40 mL respectively. The pairings are arbitrary teaching choices. **There is no calculation of a safe contrast volume, kidney injury risk or patient dose.**

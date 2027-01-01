@@ -12,6 +12,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 | Organ deep-dive pages (`organs/<id>.html`) | 17: every organ above | Any new organs |
 | Body systems animated on the body | 10: circulatory, nervous, endocrine, respiratory, digestive, urinary, immune & lymphatic, muscles & skeleton, skin, reproductive | None planned |
 | Journeys ("follow a …") | 16: red cell, nerve impulse, hormone cascade, breath, bite, drop, infection, step, heat, cycle, calcium (an ion and vitamin D), platelet, drug (propranolol, digoxin), old red cell, light (to the cortex, the pupil reflex), sound | [4.3](#43-new-journeys-on-the-body) |
+| Conditions on the whole body (`?cond=`) | 5: asthma attack, heart attack, dehydration, heat stroke, a cold day | The open items in [5](#5-shared-and-supporting-work) |
 | Prediction questions | 106: three on each deep-dive page (five on the spleen), twenty-two on the homeostasis page, seven on the shock page, five on the lifespan page, four on the obesity page, three each on the altitude, fasting, exercise, pharmacology and high blood pressure pages, with the hub | Three on each new page |
 | Changes across pages | 88 links from one page's scenario to the same condition on another, the explore pages included | The conditions in [1.11](#111-carrying-conditions-across-pages) with nothing to set yet |
 | Cross-organ explorations (`explore/<id>.html`) | 9: homeostasis loops (glucose, blood pressure, temperature, water and salt, pH, calcium), shock (haemorrhagic, cardiogenic, septic, anaphylactic, obstructive), altitude (three weeks of acclimatisation), fasting and feeding (a week after the last meal), exercise (a walk to a sprint, minute by minute), pharmacology (four drugs from the gut to the effect), a whole lifespan (the switch at birth, growing up and growing old, birth to 90), high blood pressure (forty years of target-organ damage and events, with treatment), obesity (fat as an organ and its cascade from 40 to 80, with diet, GLP-1 drugs and surgery) | The open items on those pages, and the rest of [4.2](#42-cross-organ-explorations) |
@@ -21,7 +22,7 @@ When something is done, delete its plan. Keep one line for each thing still open
 
 Check and show what exists before adding more.
 
-1. Body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
+1. The rest of the body view scenarios ([5](#5-shared-and-supporting-work)), which unblock the converging cases and questions on the body ([6](#6-questions-predict-then-watch)).
 2. Readers who come for muscle, skin or the mind ([12](#12-muscle-skin-and-mind-what-many-readers-come-for)): the training plan ([12.2](#122-build-muscle)) first.
 3. Then new depth: cross-organ explorations ([4.2](#42-cross-organ-explorations)) and the extra sections on the heart, lungs and brain ([4.1](#41-more-sections-for-the-finished-pages)), each with its facts checked as it lands.
 4. Last: more scenarios on the organ pages, replacing "Simplified" shortcuts only where one gives a visibly wrong result, and the 3D models ([3D_DEVELOPMENT.md](3D_DEVELOPMENT.md)).
@@ -124,7 +125,7 @@ These are the conventions the heart, lungs and brain pages set. Each new page sh
 ### 2.3 Skin
 - "Follow the heat" is the run only: heat at rest, a hot humid day, and other sweat sites are not built; the ride doesn't drive the sweat or skin flow it shows.
 - The heat-flow rules don't show heat stored early in the run or lost after it; running `thermo()` over the day would fix this.
-- Goosebumps only in the early morning; shivering and cold or hot days need body-view scenarios.
+- On a healthy day goosebumps show only in the early morning.
 - One skin everywhere: no regional differences, apocrine or sebaceous glands, or nails.
 - Insensible water is a constant and doesn't feed the urinary water balance.
 - The skin channels aren't on the vitals panel.
@@ -263,7 +264,13 @@ These span several organs and are best built as their own pages (`explore/<id>.h
 ## 5. Shared and supporting work
 
 - **Changes across pages**: carry the reader's own changes, not only a scenario; carry a condition back onto the body view.
-- **Body view scenarios**: bring the organ pages' scenarios (an asthma attack, a heart attack, dehydration, heat stroke, a cold day) to the whole body, so every vital, system and journey responds.
+- **Body view scenarios** (`CONDS` in `index.html`), open:
+  - Journeys that answer a condition: their stops' times and texts are the healthy ones (an asthma attack on the breath, dehydration on the drop, heat stroke on the heat).
+  - The organs' close-ups and phase texts: the pictures follow the vitals, but nothing drawn shows the narrowed airway or the blocked artery.
+  - An onset and a recovery, so an attack starts at an hour and is treated.
+  - More conditions: a fever with an infection state ([2.1](#21-immune--lymphatic)), a bleed, sepsis, ketoacidosis.
+  - Links to a condition from the organ pages' own scenarios, and *Predict* questions on the body ([6.7](#67-later)).
+  - Simplified: each condition is held still all day as fixed changes to the vitals' keyframes, sized from the organ pages' models and textbooks, not run by those models.
 - **Export**: the body's overlays (labels, clock, journey cards) in the export; embedded font subsets; canvas traces as SVG; the body's ECG strip in the CSV; stable ids for controls in settings files; check the files in Inkscape, PowerPoint and Keynote and the menu in Safari and Firefox. MP4 depends on Safari's `MediaRecorder`.
 - **Exports in US units** (low priority): recordings, pictures and the CSV in the units the site shows; the models, the fact check, `data/` and `text/` stay in SI.
   - CSV: convert each column with its header, every cell a plain number (heights in inches, not feet and inches); a quantity whose kind isn't known stays in SI; mark the file name (`-us-units`); make `tools/build-vitals.mjs` force SI, since it reads the same table; update the menu's note, the README, rule 12 and `tests/export-check.mjs`, which now expects the CSV to be the same in both.
@@ -290,7 +297,7 @@ The format is documented above `buildPredict()` in `organs/_template.html`; `nod
 
 ### 6.7 Later
 - **Predicting a number**: a slider ("GFR will fall to about … mL/min"), judged against the model's result within a margin, with an explanation for too high, too low and close.
-- **On the body**: questions on the body view once body view scenarios exist, so a converging case can end on the whole body.
+- **On the body**: questions on the body view now that body view scenarios exist, so a converging case can end on the whole body.
 - **New pages**: each new page gets a Predict section (convention 13) and opens the converging cases that were waiting for it.
 
 ## 7. Desktop: seeing what a change does

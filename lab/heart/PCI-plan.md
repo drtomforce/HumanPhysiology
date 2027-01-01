@@ -20,6 +20,12 @@ Use **↑** to advance and **↓** to withdraw the wire or catheter. When the wi
 
 Choose **Position stent**. In Delivery, move the stent along the wire with **↑** and **↓** or the on-screen buttons. **→** and **←** also advance and withdraw the stent. Its white end markers move independently of the fixed gold treatment boundaries. Inflation unlocks only while both ends align. The exercise models the last part of delivery within the selected segment. Exact alignment is a teaching constraint. The guidewire crossing and starting position are assumed.
 
+## ECG and withdrawal
+
+The RCA handoff keeps the angiogram in view. The default card shows twelve ECG leads from the same clock as the angiogram. Use **Reveal stenting card** to inspect the cutaway, lesion settings and directional alignment feedback. **Show ECG** hides the teaching aids again without changing device position. In the ECG view an unsuccessful expansion attempt leaves the stent in Delivery without showing the direction to move.
+
+After balloon deflation, review the final image and use **↓** or **Withdraw catheter**. The first movement removes the coronary wire and disengages the guide. Continue with the key, button or slider until the catheter clears the radial sheath. The model leaves the stent in place and the sheath at the wrist. The ECG continues and the case log remains available until reset. The return route is schematic and does not model access-site closure.
+
 ## Comparing images and tracking contrast
 
 Choose a case before the first injection. The examples pair eGFR values of 90 and 30 mL/min/1.73 m² with exercise targets of 100 and 40 mL respectively. The pairings are arbitrary teaching choices. **There is no calculation of a safe contrast volume, kidney injury risk or patient dose.**

@@ -18,6 +18,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
       await page.goto("http://localhost/coronary-pci.html");
       await page.waitForFunction(()=>window.__corLab);
       assert.deepEqual(errors,[]);
+      await page.click("#reveal");
       for(let stage=0;stage<4;stage++){
         assert(await page.evaluate(stage=>{
           const {state,caseState}=__corLab;
@@ -143,6 +144,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
       }
       await page.click("#reset");
       await page.waitForFunction(()=>window.__heart?.S.occl==="ladProx" && __heart.S.dom==="right" && __heart.S.pci===0);
+      await page.click("#reveal");
       if(width===1360){
         await page.emulateMedia({reducedMotion:"no-preference"});
         await page.selectOption("#duration","4");

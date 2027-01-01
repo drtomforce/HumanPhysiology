@@ -140,3 +140,27 @@ main.wrap{grid-template-columns:minmax(0,1fr) clamp(400px,34vw,500px);gap:16px;m
 #pci button:disabled{opacity:.45;cursor:default}
 #pci #next:disabled{background:#334452;color:var(--fg);opacity:1;font-size:13px}
 @media(max-width:390px){#deliver button,#alignment{font-size:11px;padding:5px}}
+#pci #reveal{font-size:12px;border:1px solid #375364;color:#bbd4e5;padding:7px 10px}
+#monitorDock,#monitorRow,#attempt,#action{display:none}
+body.bedside :is(#analysis,#placement,#pci .settings,#cutaway,#status,#metrics,#resultRow,.nextRow,#alignment){display:none!important}
+.bedside #pci :is(#monitorDock,#attempt){display:block}
+.bedside #pci :is(#monitorRow,#action){display:flex}
+#monitorRow{justify-content:space-between;margin-top:12px;color:#b9cede;font-size:13px}
+#monitorRate{color:var(--mint)}
+#monitorDock #ecg12{height:clamp(328px,43vh,460px);border-radius:8px}
+#attempt,#exitNote{color:#f0c288;font-size:13px;margin:9px 0}
+#action,#withdraw{width:100%;margin-top:12px;font-weight:650;background:var(--mint);color:#082122;min-height:42px}
+#exitTravel{--fill:#42576a;height:34px}
+body:not(.removing) #exitTravel,.removing :is(#showFilm,#openCath,#extra,#reveal,#acquire,#projections,#action,#steps),.bedside #pci #steps button:nth-child(n+3){display:none!important}
+.bedside #pci #steps{display:none}
+.bedside #deliver button{flex:1}
+@media(max-width:400px){#pci #reveal{padding:5px;font-size:11px}#pci #cardTitle{font-size:15px}}
+
+#caseTools #showFilm:disabled{display:none}
+@media(max-width:950px){
+  .bedside #monitorDock{order:2}
+  .bedside #monitorRow{order:1}
+  .bedside #monitorDock #ecg12{height:320px}
+  .bedside #pci{padding-top:10px}
+  .bedside #caseTools:has(#showFilm:disabled){grid-template-columns:1fr}
+}

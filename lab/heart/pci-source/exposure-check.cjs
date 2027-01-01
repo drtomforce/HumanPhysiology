@@ -69,7 +69,7 @@ console.log("Screenshots",output);
       assert.match(await page.textContent("#filmTag"),/RAO/);
       await volume(10);
       await click("toPCI");await volume(10);
-      await click("showFilm");
+      await click("reveal");
       await page.click('[data-angle="35"]');
       await click("inject");await volume(16);
       await click("next");await click("inject");
@@ -107,7 +107,7 @@ console.log("Screenshots",output);
       assert.equal(await page.textContent("#kerma"),"0.0 mGy");
       if(width===1360){
         await page.selectOption("#patient","100");
-        await click("openPCI");await click("showFilm");
+        await click("openPCI");await click("reveal");await click("showFilm");
         for(const target of await page.locator("#stenWhere option").evaluateAll(els=>els.map(e=>e.value))){
           await page.selectOption("#stenWhere",target);
           await page.click("#steps button:nth-child(2)");

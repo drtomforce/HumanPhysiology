@@ -22,6 +22,7 @@ function updateSection(){
 // in the selected segment and within the magnified cutaway.
 function moveStent(step){
   if(S.pci!==1)return;
+  $("attempt").textContent="";
   const travel=Math.floor(S.extent*.45);
   const low=Math.max(-travel,S.extent/2-S.position);
   const high=Math.min(travel,100-S.extent/2-S.position);
@@ -73,6 +74,7 @@ function showStage(index,reset=false){
     b.setAttribute("aria-pressed",i===index);
     b.classList.toggle("done",i<index);
   }
+  $("attempt").textContent="";
   $("deliver").hidden=index!==1;
   position.disabled=extent.disabled=index===1;
   $("next").disabled=false;

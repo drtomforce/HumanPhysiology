@@ -41,6 +41,26 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Paracetamol with breakfast** (`scenario=meal`): A meal delays gastric emptying: paracetamol's peak after one dose falls from about 11 to 8 mg/L and comes later, while the amount absorbed is about the same.
   - **Paracetamol into a vein** (`scenario=iv`): Intravenously the whole dose reaches the blood immediately: the peak is about twice that of a tablet and comes at once, and the liver's first-pass loss disappears.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/pharmacology.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `drug` = paracetamol, propranolol, digoxin, phenytoin: the drug
+- `dose` = 0.25–3 (usual 1): dose, × the usual
+- `tau` = 2–48 (usual 6): hours between doses
+- `days` = 1–28 (usual 2): days of treatment
+- `route` = oral, iv: route
+- `food` = 1: with a meal
+- `load` = 1: a loading dose first
+- `liver` = normal, cirrhosis, inducer, inhibitor: the liver's enzymes
+- `gfr` = 5–120 (usual 100): kidney function, mL/min
+- `alb` = 15–50 (usual 40): albumin, g/L
+- `sens` = 0.5, 1, 2: concentration for the same effect, × the usual (0.5: more sensitive)
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

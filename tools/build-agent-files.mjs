@@ -11,8 +11,8 @@
      llms-full.txt          the body view's text as markdown, at all four reading levels
      llms-contents.txt      what every organ and explore page offers: sections, parts, scenarios with their
                             ids, prediction questions (each text/<page>.txt starts with its own part of it)
-     llms-settings.txt      every control a link can set on those pages, with its values (tools/link-settings.json)
-     text/<page>.txt        the same for each organ and explore page (markdown in .txt, so GitHub Pages
+     text/<page>.txt        the same for each organ and explore page, and the controls a link can set there, with their
+                            values (tools/link-settings.json) (markdown in .txt, so GitHub Pages
                             serves it as it is rather than turning it into HTML)
      data/<page>.json       the page's JSON blocks copied as they are, keyed by block id
      data/index.json        the pages, the files for each, and a short schema note
@@ -186,7 +186,7 @@ const LEVEL_NOTE = "Text is given at four reading levels: Middle school, High sc
    with their anchors, its parts, its ready-made scenarios with the link that starts each, and its prediction
    questions with the scenario each runs. The ids are what the text below leaves out. */
 const firstSentence = s => { const t = squash(s); const m = t.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t; };
-function contents(p, depth, withParts = true){
+function contents(p, depth, withParts = true, set = []){
   const c = p.blocks["organ-content"] || {}, url = SITE + p.path, h = hashes(depth), out = [];
   const secs = Object.entries(c.sections || {});
   if (secs.length){
@@ -212,6 +212,7 @@ function contents(p, depth, withParts = true){
     }
     out.push("");
   }
+  if (set.length) out.push(...SETTINGS_NOTE(p), ...set, "");
   const qs = (c.questions || []).filter(q => q.title);
   if (qs.length){
     out.push(`${h} Predict, then watch`, "", "Questions to answer before running the scenario named; the answers are under Predict, then watch below.", "");
@@ -221,11 +222,37 @@ function contents(p, depth, withParts = true){
   return out;
 }
 
+/* The controls that a link to the page can set, for its text file. What each does is written in tools/link-settings.json; the ranges
+   and the usual values are read from the page, and a setting missing on either side stops the build. */
+function settings(p){
+  const page = p.path.replace(/\.html$/, ""), about = JSON.parse(read("tools/link-settings.json"))[page];
+  if (!about) return [];
+  const html = read(p.path), at = html.indexOf("fromParams(", html.lastIndexOf("O.alter({")), src = html.slice(at, html.indexOf("EXPORT", at));
+  const constant = v => /^[A-Z_]+$/.test(v) ? (html.match(new RegExp(`\\b${v} = ([\\d.]+)`)) || [])[1] : v;
+  const ranges = Object.fromEntries([...src.matchAll(/\bnum\("(\w+)", (-?[\d.]+), (-?[\d.]+|[A-Z_]+), /g)].map(m => [m[1], `${+m[2]}–${+constant(m[3])}`]));
+  const taken = new Set([...src.matchAll(/\b(?:num|pick|sl)\("(\w+)"|\b[PQ]\.get\("(\w+)"\)/g)].map(m => m[1] || m[2]));
+  for (const m of src.matchAll(/\[([^\]]*)\]\.forEach\(k => \{? ?if \([PQ]\.get\(k\)/g)) for (const k of m[1].matchAll(/"(\w+)"/g)) taken.add(k[1]);
+  const wrong = [...[...taken].filter(k => !about[k]).map(k => `${k} is missing`), ...Object.keys(about).filter(k => !html.includes(`"${k}"`) && !taken.has(k)).map(k => `${k} is not on the page`)];
+  if (wrong.length){ console.error(`tools/link-settings.json, ${page}: ${wrong.join("; ")}`); process.exit(2); }
+  const defaults = ["DEFAULTS", "DEF"].map(n => (html.match(new RegExp(`const ${n} = \\{([\\s\\S]*?)\\n?\\};`)) || [])[1] || "").join(" ");
+  return Object.entries(about).map(([k, v]) => {
+    const [values, text] = v.includes(" | ") ? v.split(" | ") : [ranges[k], v];
+    if (!values){ console.error(`tools/link-settings.json, ${page}: ${k} needs its values or range`); process.exit(2); }
+    const usual = /^-?[\d.]+–/.test(values) ? (defaults.match(new RegExp(`\\b${k}: (-?[\\d.]+)[,\\s]`)) || [])[1] : null;
+    return `- \`${k}\` = ${values}${usual == null ? "" : ` (usual ${+usual})`}: ${text}`;
+  });
+}
+const SETTINGS_NOTE = p => ["### Settings for a link", "",
+  `When no scenario fits, set the page's controls yourself: ${SITE}${p.path}?<setting>=<value>, several joined with \`&\`, and with \`hour\` and \`level\` if you like.`, "",
+  "- Don't add a setting to `scenario=`: the scenario replaces it.",
+  "- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.",
+  "- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. \"Needs\" means that it does nothing without the other one.", ""];
+
 function pageText(p){
   const meta = p.blocks["organ-meta"] || {}, c = p.blocks["organ-content"] || {};
   const out = [`# ${pageName(p)}`, "", `> ${squash(pageBlurb(p))}`, "",
     `Page: ${SITE}${p.path} · Data: ${SITE}${dataPath(p)} · Part of HumanPhysiology (${SITE}llms.txt)`, "", LEVEL_NOTE, "",
-    "## On this page", "", ...contents(p, 3)];
+    "## On this page", "", ...contents(p, 3, true, settings(p))];
   const TOP = { phases: "Through the day", parts: "Parts", lens: "Every body system", alter: "Changes and ready-made scenarios",
     questions: "Predict, then watch", links: "Links to other pages" };
   for (const [k, v] of Object.entries(c)){
@@ -302,46 +329,6 @@ function llmsContents(ps){
   return tidy(out);
 }
 
-/* llms-settings.txt: every control a link can set. What each does is written in tools/link-settings.json; the ranges
-   and the usual values are read from the page, and a setting missing on either side stops the build. */
-function settings(p){
-  const page = p.path.replace(/\.html$/, ""), about = JSON.parse(read("tools/link-settings.json"))[page];
-  if (!about) return [];
-  const html = read(p.path), at = html.indexOf("fromParams(", html.lastIndexOf("O.alter({")), src = html.slice(at, html.indexOf("EXPORT", at));
-  const constant = v => /^[A-Z_]+$/.test(v) ? (html.match(new RegExp(`\\b${v} = ([\\d.]+)`)) || [])[1] : v;
-  const ranges = Object.fromEntries([...src.matchAll(/\bnum\("(\w+)", (-?[\d.]+), (-?[\d.]+|[A-Z_]+), /g)].map(m => [m[1], `${+m[2]}–${+constant(m[3])}`]));
-  const taken = new Set([...src.matchAll(/\b(?:num|pick|sl)\("(\w+)"|\b[PQ]\.get\("(\w+)"\)/g)].map(m => m[1] || m[2]));
-  for (const m of src.matchAll(/\[([^\]]*)\]\.forEach\(k => \{? ?if \([PQ]\.get\(k\)/g)) for (const k of m[1].matchAll(/"(\w+)"/g)) taken.add(k[1]);
-  const wrong = [...[...taken].filter(k => !about[k]).map(k => `${k} is missing`), ...Object.keys(about).filter(k => !html.includes(`"${k}"`) && !taken.has(k)).map(k => `${k} is not on the page`)];
-  if (wrong.length){ console.error(`tools/link-settings.json, ${page}: ${wrong.join("; ")}`); process.exit(2); }
-  const defaults = ["DEFAULTS", "DEF"].map(n => (html.match(new RegExp(`const ${n} = \\{([\\s\\S]*?)\\n?\\};`)) || [])[1] || "").join(" ");
-  return Object.entries(about).map(([k, v]) => {
-    const [values, text] = v.includes(" | ") ? v.split(" | ") : [ranges[k], v];
-    if (!values){ console.error(`tools/link-settings.json, ${page}: ${k} needs its values or range`); process.exit(2); }
-    const usual = /^-?[\d.]+–/.test(values) ? (defaults.match(new RegExp(`\\b${k}: (-?[\\d.]+)[,\\s]`)) || [])[1] : null;
-    return `- \`${k}\` = ${values}${usual == null ? "" : ` (usual ${+usual})`}: ${text}`;
-  });
-}
-function llmsSettings(ps){
-  const out = ["# HumanPhysiology: the settings a link can carry", "",
-    `> The controls that change the model on the organ pages and cross-organ explorations can be set in the page's address. Use this when no ready-made scenario (${SITE}llms-contents.txt) fits. Map of the site: ${SITE}llms.txt`, "",
-    "- Write `?<setting>=<value>`, and join several with `&`. `hour` and `level` go with any of them.",
-    "- Don't add a setting to `scenario=`: the scenario replaces it. Use the settings alone.",
-    "- A misspelt setting or value is ignored without a message. A number outside its range is moved to the nearest end.",
-    "- The bar under the page's header lists what the link changed. If it lists nothing, the page is in its usual state.",
-    "- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave the setting out for the usual state. \"Needs\" means that it does nothing without the other one.", "",
-    "Examples:", "",
-    `- A large heart attack with atrial fibrillation: ${SITE}organs/heart.html?occl=ladProx&rhythm=afib`,
-    `- An artery of the heart narrowed by 70%, during the evening run: ${SITE}organs/heart.html?occl=ladProx&sten=70&hour=17.5`,
-    `- A 20-minute run at 12 km/h: ${SITE}explore/exercise.html?pace=12&dur=20`,
-    `- A severe bleed given 2 litres of saline: ${SITE}explore/shock.html?type=bleed&sev=80&fluid=2000`, ""];
-  for (const [kind, title] of [["organ", "Organ pages"], ["explore", "Cross-organ explorations"]]){
-    out.push(`## ${title}`, "");
-    for (const p of ps.filter(p => p.kind === kind)){ const s = settings(p); if (s.length) out.push(`### ${pageName(p)}`, "", `${SITE}${p.path}?<setting>=<value>`, "", ...s, ""); }
-  }
-  return tidy(out);
-}
-
 function llms(ps){
   const body = ps.find(p => p.kind === "body");
   const line = p => `- [${pageName(p)}](${SITE}${p.kind === "body" ? "" : p.path}): ${squash(pageBlurb(p))} Text: ${SITE}${textPath(p)} · Data: ${SITE}${dataPath(p)}`;
@@ -370,7 +357,7 @@ function llms(ps){
     "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
     "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs; `cond=<id>` gives the whole body a condition (asthma, infarct, dehydration, heatstroke, cold), which changes its vital signs and body systems. `cond`, `topic`, `live`, `hour` and `level` can be combined.",
     "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
-    `- On an organ or explore page, you can also set each control yourself, and combine them: \`pace=12&dur=20\` on the exercise page, \`occl=ladProx&rhythm=afib\` on the heart page. [All the settings](${SITE}llms-settings.txt), page by page, with their values. Don't add one to \`scenario=\`, which replaces it.`,
+    `- On an organ or explore page, you can also set each control yourself, and combine them: \`pace=12&dur=20\` on the exercise page, \`occl=ladProx&rhythm=afib\` on the heart page. Each page's text file lists its settings and their values near the top, under *Settings for a link*. Don't add one to \`scenario=\`, which replaces it.`,
     "- Copy ids exactly. An unknown `cond`, `scenario`, setting or value is ignored without a message, and the page opens in its usual state. To check in a browser: the page names the condition or scenario that is on, and the bar under an organ page's header lists what the link changed.",
     "- `part=<id>` opens the text of one part of an organ, and `hands=<file>` a 3D experiment (skin, brain and throat pages); search gives these links.",
     "- `view=full` shows everything at once rather than the Simple view.",
@@ -421,7 +408,7 @@ function dataIndex(ps){
 }
 function sitemap(ps){
   const urls = [SITE, ...ps.filter(p => p.kind !== "body").map(p => SITE + p.path), SITE + "explore/questions.html", SITE + "fact-check.html",
-    SITE + "skills/", SITE + "llms.txt", SITE + "llms-contents.txt", SITE + "llms-settings.txt", ...ps.map(p => SITE + textPath(p))];
+    SITE + "skills/", SITE + "llms.txt", SITE + "llms-contents.txt", ...ps.map(p => SITE + textPath(p))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
@@ -592,7 +579,6 @@ files.set("data/index.json", json(dataIndex(ps)));
 files.set("data/guide.json", read("organs/guide-paths.json"));
 files.set("llms.txt", llms(ps));
 files.set("llms-contents.txt", llmsContents(ps));
-files.set("llms-settings.txt", llmsSettings(ps));
 files.set("sitemap.xml", sitemap(ps));
 files.set("static/search-index.js", searchIndex(ps));
 for (const [f, t] of searchFiles()) files.set(f, t);

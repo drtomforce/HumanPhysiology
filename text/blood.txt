@@ -64,6 +64,47 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **After a hip operation** (`scenario=surgery`): After surgery: slow flow, a hurt vein wall and blood that clots more.
   - **Factor V Leiden** (`scenario=factorV`): Factor V Leiden: the blood clots more easily.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/blood.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `loss` = 0–2500 (usual 0): blood lost, mL
+- `tx` = 0–6 (usual 0): units of red cells given
+- `hb` = 40–170 (usual 150): haemoglobin, g/L
+- `baro` = 0–100 (usual 100): baroreflex, %
+- `tone` = 70–140 (usual 100): vessel tone, %
+- `age` = 20–90 (usual 35): age of the arteries, years
+- `rad` = 50–150 (usual 100): arteriole radius, %
+- `sten` = 0–90 (usual 0): narrowing of an artery, %
+- `alb` = 15–45 (usual 40): albumin, g/L
+- `leak` = 0–100 (usual 0): capillary leak, %
+- `lymph` = 0–100 (usual 100): lymph drainage, %
+- `rap` = 0–20 (usual 3): venous pressure at the heart, mmHg
+- `pose` = lie, stand, walk: position
+- `valves` = 0: the vein valves fail
+- `plt` = 5–450 (usual 250): platelets, × 10⁹/L
+- `pfun` = 0–100 (usual 100): platelet function, %
+- `f8` = 0–150 (usual 100): clotting factor VIII, % (0: severe haemophilia)
+- `vk` = 5–100 (usual 100): vitamin K factors, % (low: warfarin)
+- `fib` = 0.5–5 (usual 3): fibrinogen, g/L
+- `doac` = 0–100 (usual 0): blood thinner (DOAC), %
+- `txa` = 1: tranexamic acid
+- `stasis` = 0–100 (usual 0): slow flow in the veins, %
+- `hyper` = 0–100 (usual 0): clotting tendency, %
+- `wall` = 0–100 (usual 0): injury to the vein wall, %
+- `diet` = 0–100 (usual 100): iron in the food, %
+- `bleedD` = 0–30 (usual 0): slow bleeding, mL a day
+- `b12` = 0–100 (usual 100): vitamin B12, %
+- `life` = 10–120 (usual 120): red cell lifespan, days
+- `kidney` = 0–100 (usual 100): EPO from the kidneys, %
+- `inflam` = 0–100 (usual 0): inflammation, %
+- `gene` = thal (thalassaemia trait), sickle (sickle cell disease): inherited haemoglobin
+- `treat` = iron, b12, epo: treatment from month 12
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

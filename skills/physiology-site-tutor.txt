@@ -40,9 +40,8 @@ The site's own files for AI agents describe it; this skill does not repeat them.
 
 - `llms.txt`: the map. Read it first in a session: the pages, how to operate them, and the link parameters (`level`, `hour`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
 - `llms-contents.txt`: what every organ page and cross-organ exploration offers: its sections, ready-made scenarios and prediction questions, with the ids and links that open them. Read it to find which page shows what.
-- `llms-settings.txt`: every control that a link can set on those pages, with its values.
 - `search/<first letter>.txt` (for jaundice, `search/j.txt`): the quickest way from a word to the sections, parts, scenarios, questions and definitions about it, each with its link. In a browser, add `?q=<words>` to the address of any page instead. Use British spelling in the files.
-- `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page; read the section you need rather than the whole file.
+- `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page, and the settings that a link can carry; read the section you need rather than the whole file.
 - `llms-full.txt`: the body page's text (organs, systems, journeys and their ids).
 - `data/vitals.json`: the body's vitals every 30 minutes, with units and adult reference ranges. Use it for "what is normal" and "what happens at 17:30".
 - `fact-check/ledger.json` and `fact-check/sources.json`: the sources of each fact.
@@ -55,7 +54,7 @@ A link can set almost everything the viewer can set by hand, so make one for the
 
 - **The whole body:** `index.html?cond=infarct` gives it a heart attack (also `asthma`, `dehydration`, `heatstroke`, `cold`). Add `topic=`, `live=` or `hour=` to choose what to look at and when.
 - **A ready-made case on an organ page or exploration:** `scenario=<id>`, from `llms-contents.txt`, such as `organs/heart.html?scenario=anteriorMI`. Try this first: each has a line saying what to watch.
-- **A case of your own:** the page's settings, from `llms-settings.txt`, such as `explore/exercise.html?pace=12&dur=20` or `organs/heart.html?occl=ladProx&sten=70`. Use them without `scenario=`, which replaces them.
+- **A case of your own:** the page's settings, listed near the top of `text/<page>.txt` under *Settings for a link*, such as `explore/exercise.html?pace=12&dur=20` or `organs/heart.html?occl=ladProx&sten=70`. Use them without `scenario=`, which replaces them.
 
 Copy ids and settings from those files, and never guess one: an unknown one is ignored without a message, and the viewer sees an ordinary page. If you control the browser, check that the page names the condition or lists your changes before you explain it.
 

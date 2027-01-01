@@ -46,6 +46,36 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Pulmonary atresia: lungs fed by the duct** (`scenario=ductDep`): In pulmonary atresia the right ventricle's outflow is blocked, so all the blood returning from the body crosses the foramen ovale and mixes in the left heart, and the lungs get blood only backwards through the ductus arteriosus.
   - **Pulmonary atresia on a prostaglandin drip** (`scenario=ductPGE`): An infusion of prostaglandin E₁ (alprostadil) keeps the duct open, so the lungs stay supplied from the aorta and the saturation stays around 85% while the baby is assessed for a stent or a surgical shunt.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/lifespan.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `age` = 0–90 (usual 30): age, years
+- `sex` = f, m: sex
+- `gen` = -2–2 (usual 0): parents' height, SD
+- `pub` = -4–3 (usual 0): puberty earlier (minus) or later, years
+- `gh` = def, tx (treated): growth hormone deficiency
+- `ghAge` = 2–14 (usual 6): age when its treatment starts; needs gh=tx
+- `act` = inactive, avg, active, athlete: activity
+- `actFrom` = 18–70 (usual 25): active from this age; needs act
+- `smoke` = 1: smoking from 18
+- `quit` = 25–90 (usual 90): age of stopping; needs smoke=1
+- `bp` = 1: high blood pressure, untreated
+- `peak` = low, avg, high: peak bone mass
+- `meno` = 40–58 (usual 51): age at menopause
+- `hrt` = 5, 10: years of hormone therapy
+- `bt` = 0–40 (usual 0): minutes after birth, for the newborn's first breath
+- `gest` = pre: born at 28 weeks
+- `clamp` = early: cord clamped before the first breath
+- `pvr` = high: lung vessels stay tight
+- `lung` = mec: meconium in the lungs
+- `heart` = pa: pulmonary atresia
+- `med` = ino, ibu, pge: nitric oxide, ibuprofen or prostaglandin for the newborn
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

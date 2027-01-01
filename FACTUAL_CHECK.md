@@ -48,7 +48,6 @@ The scope is defined by pattern, not by a list of today's pages, so new pages an
 4. **Text drawn outside the JSON**: hero stats, fact pins, figure labels and the part-inspector text.
 5. **`README.md`**: each new page adds a row of claims to the organ table.
 6. **The Hands-on experiments**: their Go deeper notes, as ledger page `experiments`. The rest of their text is checked by hand, in [`experiments/FACTS.md`](experiments/FACTS.md).
-7. **The words of *War of the microbiome***, a gut ride still in `lab/`, as ledger page `microbiome`. What only its pictures show is checked by hand, in [the ride's script](lab/microbiome-ride-script.md#what-only-the-pictures-show).
 
 ## Keeping up with nightly builds
 
@@ -72,7 +71,6 @@ A committed file, `fact-check/ledger.json`, holds one row per checkable item, gr
   - `fn:<name>` for a top-level function, declared or as an arrow function in a lowercase `const` (`const makeLung = () => { … }`), which catches the organ models and the numbers inside drawing code. Code between two declarations that is not itself one (an `App.registerTopic({ … })` call, say) goes with the declaration before it.
   When a code item changes, look at its `git diff` to see whether a physiological number or rule changed.
 - **Note keys**: page `experiments` holds the Go deeper notes of the Hands-on experiments, one item each, as `note:<skin|brain|larynx>/<experiment>` (`note:brain/stress`). `fact-check/notes.mjs` reads them from `experiments/src/`, and stops the scan if one is missing. The rest of the experiments' text isn't scanned: its record is [`experiments/FACTS.md`](experiments/FACTS.md).
-- **Ride keys**: page `microbiome` holds the words of *War of the microbiome*, as `ride:<stop>.<name|ms|hs|college|phd>` (`ride:wake.phd`), read from `lab/microbiome-words.js`. When the words move into `organs/gut.html`, move the rows to page `gut` under their new keys: the hashes stay the same as long as the texts do.
 - **Ignore list**: `ledger.ignore[<page>]` names the constants, modules and functions that are only drawing, layout or UI. The scan leaves them out. Add a name there when a new page brings one.
 - **Status** is one of `unchecked`, `ok`, `fixed`, `n/a` (no factual claim: a button label, an id) or `issue #<n>`.
 - **Sources** record what the check was made against, and **how**: see [Looked up or from memory](#looked-up-or-from-memory).
@@ -401,7 +399,7 @@ Keep this table short: update a row's date and issues, and add a row when a new 
 | 8v ✅ | Obesity page (`explore/obesity.html`) | 685 | 2026-12-22 | |
 | 8w ✅ | The *what to watch* line of every scenario (the `look` rows on the 26 organ and explore pages) | 339 | 2026-12-31 | |
 | 8x ✅ | Go deeper notes of the Hands-on experiments (`experiments/`; the rest of their text is in `experiments/FACTS.md`) | 35 | 2026-12-31 | |
-| 8y ✅ | Words of *War of the microbiome* (`lab/microbiome-words.js`; not on the gut page yet) | 65 | 2027-01-01 | |
+| 8y ✅ | *War of the microbiome* on the gut page (the 13 stops in `sections.axis`; what only its pictures show is in [the script](lab/microbiome-ride-script.md#what-only-the-pictures-show)). Next: an independent verification of its look-ups | 65 | 2027-01-01 | |
 | 10a ✅ | Shared organ engine (`engine`) | 6 | 2026-12-15 | |
 | 10 ✅ | `README.md` (no ledger rows: re-read by hand when a row is added) | | 2026-11-24 | #20, #33 |
 

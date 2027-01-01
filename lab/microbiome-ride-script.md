@@ -1,12 +1,12 @@
-# War of the microbiome: script for review
+# War of the microbiome: script and evidence
 
-**How your resident microbes hold the line.** A gut ride and its twin. Both are built in the lab. This is the words, the pictures and the evidence, for the owner to change first.
+**How your resident microbes hold the line.** A gut ride and its twin. Both are live on the gut page since 2027-01-01. Change a text there first (`sections.axis` in `organs/gut.html`), then here. This file keeps the plan for the pictures and the evidence.
 
 - **The traveller:** one spore of *Clostridioides difficile*, which wakes on the way and becomes a rod-shaped bacterium.
 - **The ride** (`microbiome.html`): a healthy gut. Seven stops. The invader fails.
 - **The twin** (`microbiome-antibiotics.html`): the same spore after a course of antibiotics. Eight stops. The first two are shared.
 - **Between them:** a row of two links, *Healthy gut* and *After antibiotics*, as the kidney's water rides have.
-- **On the gut page:** a button beside the microbe map in the section on the gut–brain axis and microbes. With the *A course of antibiotics* scenario on, it opens the twin.
+- **On the gut page:** a button beside the microbe map in the section on the gut–brain axis and microbes. A second one opens the twin, and comes first with *Antibiotics* on.
 
 ## Introductions
 
@@ -204,7 +204,7 @@ The crowd is the risk for the budget (12 ms a frame at 4× slowdown). Build and 
 
 "Abstract" means that the claim was checked against the abstract, and "text" against the full text.
 
-**In the ledger since 2027-01-01:** all 65 words and names of the stops are rows of page `microbiome` in the [fact-check ledger](../FACTUAL_CHECK.md), each with its source, a link and a quote. After changing a text, run `node fact-check/scan.mjs --update` and check its row again. The introductions are not rows yet. What only the pictures show is recorded below.
+**In the ledger since 2027-01-01:** all 65 words and names of the stops are rows of page `gut` (`sections.axis`) in the [fact-check ledger](../FACTUAL_CHECK.md), each with its source, a link and a quote. After changing a text, run `node fact-check/scan.mjs --update` and check its row again. The introductions are in its row `fn:rideWord`. What only the pictures show is recorded below.
 
 | Source | Used for | Read | Kind |
 |---|---|---|---|
@@ -286,6 +286,6 @@ Looked up on 2026-12-31. The pictures were corrected afterwards. "Drawn" is what
 
 ## For the owner to decide
 
-1. ~~Reading levels.~~ **All four** (owner, 2026-12-31). [Try them](microbiome-levels.html): the page hands a ride its words as the gut page will. Four PhD texts were shortened to fit a phone held sideways.
+1. ~~Reading levels.~~ **All four** (owner, 2026-12-31). Four PhD texts were shortened to fit a phone held sideways.
 2. **The title.** *War of the microbiome*, with the subtitle above. Stop 5 is there to correct the word "war".
 3. **The last stop.** Is the donor treatment welcome, or should the twin end at the recurrence?

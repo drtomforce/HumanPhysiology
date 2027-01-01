@@ -8779,7 +8779,7 @@ rideButtons("#rideSalt", [["kidneys/sodium.html", "Ride with sodium in 3D"], ["k
    ========================================================================= */
 /* ----- RIDE ALONG JS: the same in organs/gut.html and organs/kidneys.html (tests/organ-rides-check.mjs compares them) ----- */
 function rideAlong(host, { rides, places, startAt, more, words, folder }){
-  /* rides: [{ file, label, title, intro }]. places: { stop: { section, figure, before } }, where "Show in the figure" leads.
+  /* rides: [{ file, label, title, intro, changed: what it says of changes on this page }]. places: { stop: { section, figure, before } }, where "Show in the figure" leads.
      startAt(part): the ride in which the selected part is a stop to start from. words(): { stop: [name, text] } at the reading level */
   let dlg = null, frame = null, was = false, shown = "";
   function build(){
@@ -8803,7 +8803,7 @@ function rideAlong(host, { rides, places, startAt, more, words, folder }){
     if (!dlg) build();
     dlg.setAttribute("aria-label", r.title);
     frame = document.createElement("iframe"); frame.title = r.title;
-    frame.name = JSON.stringify({ ride: 1, title: r.title, intro: r.intro + (O.changed() ? " It shows a healthy person, without your changes on this page." : ""), texts: words(), start, show: Object.keys(places), still: document.documentElement.classList.contains("rm") });
+    frame.name = JSON.stringify({ ride: 1, title: r.title, intro: r.intro + (O.changed() ? r.changed || " It shows a healthy person, without your changes on this page." : ""), texts: words(), start, show: Object.keys(places), still: document.documentElement.classList.contains("rm") });
     frame.src = `../rides/${folder}/${r.file}.html`;
     dlg.append(frame); was = O.state().paused; dlg.showModal(); O.set({ paused: true }); /* one animation at a time */
   }
@@ -8814,6 +8814,7 @@ function rideAlong(host, { rides, places, startAt, more, words, folder }){
   }
   host.addEventListener("click", e => { const b = e.target.closest("[data-ride]"); if (b) open(rides.find(r => r.file === b.dataset.file), b.dataset.ride); });
   O.subscribe(render); render();
+  return render; /* for a page that reorders its rides */
 }
 const rideWord = path => { const w = O.get(path); return [w.name, O.levelText(w, O.state().level)]; };
 /* ----- end of RIDE ALONG JS ----- */

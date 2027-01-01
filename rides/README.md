@@ -79,6 +79,34 @@ Illustrative:
 - The lower sphincter and the pylorus are drawn as rings of six cushions. The bowel is shown wider and emptier than it is, so that there is something to see, and the hairpins of the jejunum are rounded.
 - Starch, sugars, crumbs, bile and juice are drawn far too large and far too few. Their colours are only for telling them apart. The cell is far thinner than in life, and the shapes of the transporters and of the enzyme are only suggested. Two sodium ions enter with each glucose.
 
+## War of the microbiome, in `gut/`
+
+`microbiome.html` follows a spore of *C. difficile* through a healthy gut (seven stops), `microbiome-antibiotics.html` the same spore after a course of antibiotics (eight). The gut page opens both from its figure of the colon’s microbes, with the words at the reader’s level (`sections.axis` in `organs/gut.html`; the ride’s own are the high school ones). [The script](../lab/microbiome-ride-script.md) has the evidence, for the pictures too.
+
+Both use:
+
+- `spore.js`, the traveller, asleep in the stomach and woken in the small intestine. Both are those of `tract.js`, which can now start at another minute.
+- `microbes.js`, the community of `organs/gut.html`, copied unchanged between two marks: groups, shares, number of species, butyrate.
+- `colon.js`, the ileocaecal valve and the caecum (1 is about 9 cm).
+- `crowd.js`, the crowd (1 is about 4 µm): 1,750 bacteria in a box that moves on with the eye. One that leaves on one side comes in on the other, hidden in the haze. Beyond 1.7 they are painted together, by colour and depth. Nearer ones are drawn one by one, in order with the traveller.
+- `lining.js`, the lining with its two layers of mucus (1 is about 10 µm).
+- `microbiome.js`, which joins the scenes, with the card and the gauge. `data-gut` on the page says which gut it is.
+
+`residents.js` has the later stops of the healthy gut, `infection.js` those after antibiotics: the feast, the toxins and the inside of a cell (1 is about 10 nm), the neutrophils, the treatment and the return of the residents.
+
+**Size:** the owner allowed the healthy gut 80 KB instead of 60, and the one after antibiotics 85, for their many kinds of scene. They have just under 80 and 83.
+
+Illustrative:
+
+- The stomach is shown 90 minutes after the meal. Before that the page's model has a pH near 5, where active cells survive about as well as in buffer (Jump et al. 2007).
+- The healthy crowd is about as dense as stool, 10¹¹ bacteria per gram (Sender et al. 2016). The caecum itself holds fewer. Room is left along the way, so that the traveller can be seen.
+- After antibiotics one in eight is left, chosen for the picture. In patients with the infection the main groups were 100 to 1,000 times fewer than in healthy people (Louie et al. 2012), which would leave nothing to see. The shares of the groups are the page's, and so are the 105 and 190 species. How they climb back is drawn evenly.
+- Bacteria, spores, molecules, toxins, neutrophils and IgA are drawn to be told apart. Molecules are far too large. The sizes of the bacteria and the neutrophils follow measurements ("What only the pictures show" in the script). For the spore and the lining cells none was found. The bacterium that is followed is 6.5 µm long but seen at an angle, so that it fits on a phone. The inner mucus is drawn far too thin, the crypts and the capillaries are left out, and goblet cells are placed by eye.
+- "Its growth", "The barrier" and "Water lost" are not measurements. One cell becoming eight, and ten active cells, stand for very many.
+- Inside the cell a part of toxin B leaves the bubble and the rest stays in it. That has a source. So has the spore forming near one end of the rod.
+- The one spore left to follow in the last stop is there for the eye.
+- The times past the stomach, and how fast the close-ups run, are estimates.
+
 ## The kidney's rides, in `kidneys/`
 
 `water.html` follows a water molecule out in the urine, an hour after a litre of water. `water-little.html` is its twin after 12 hours without any, where the molecule goes back into the blood from the collecting duct. A row of two links changes between them. The kidney page opens both from its nephron figure.

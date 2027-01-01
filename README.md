@@ -62,7 +62,7 @@ Brain, heart, lungs, stomach & gut, liver, pancreas, kidneys, muscles, skin, bon
 
 - **3D figures**: the main figure can be switched between 2D and 3D on the heart (coronary arteries and conduction system), lungs, brain, kidneys, liver, pancreas, spleen, ears, eyes, gut, muscles, skin and throat pages. Both views run from the same model, controls and settings. Drag or use the arrow keys to turn it.
 - **Hands-on** (3D experiments): a button on three organ pages opens them. The skin page has 12 experiments (sunscreen, acne, pigmentation, ageing and more), and the brain page 19 about cognition (attention, memory, habits, sleep and more). The throat page has a voice simulator with a short quest, and a studio for airflow, matching a pitch and three cases. The studio uses the microphone only if the reader allows it, and nothing is recorded or sent. Links under the figures open the experiment on that topic. They load only when opened ([how they work](experiments/README.md)).
-- **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare.
+- **3D rides**: buttons on seven organ pages open a ride through the inside of the organ, with a map, a view from outside and a timeline you can scrub both ways. Several have two endings to compare. On the gut page a germ meets the colon’s microbes, in a healthy gut and after antibiotics.
 
 | Page | Rides |
 |---|---|

@@ -11,7 +11,7 @@ window.HPSearchIndex = {
 ["organs/gut.html","The stomach & gut","About five metres of muscular tube that grinds your food, dissolves it in acid and enzymes, soaks it up through a surface the size of a small flat, and tells your brain when you’ve had enough.","Organs"],
 ["organs/heart.html","The heart","A fist-sized double pump that beats about 100,000 times a day.","Organs"],
 ["organs/kidneys.html","The kidneys","Two fist-sized filters that clean your whole blood plasma about 60 times a day, keep almost all of it, and from what is left make exactly the urine you need: dilute after a big drink, dark and concentrated after a night or a run.","Organs"],
-["organs/liver.html","The liver","One and a half kilograms of chemical factory that gets the first look at everything you absorb.","Organs"],
+["organs/liver.html","The liver","One and a half kilograms of chemical factory that gets the first look at most of what you absorb.","Organs"],
 ["organs/lungs.html","The lungs","Two spongy bags of 300 million tiny air sacs with a surface about the size of a badminton court, where every drop of your blood meets fresh air less than a thousandth of a millimetre away.","Organs"],
 ["organs/muscles.html","The muscles","More than 600 skeletal muscles, a third to two-fifths of your weight, turn chemical energy into force.","Organs"],
 ["organs/pancreas.html","The pancreas","A soft, 80-gram gland behind the stomach that does two jobs at once.","Organs"],

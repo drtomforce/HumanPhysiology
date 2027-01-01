@@ -132,7 +132,7 @@ window.BODY_TEXT = {
         },
         "rest": {
           "ms": "Your liver is the biggest organ inside your body, weighing about 1.5 kilograms. It does hundreds of jobs. It stores fuel and vitamins, makes bile to help digest fat, and cleans harmful substances out of your blood.",
-          "hs": "Blood from your intestines goes straight to the liver through the hepatic portal vein, so the liver gets the first look at everything you absorb. Liver cells, called hepatocytes, process nutrients and break down drugs and alcohol. They also make proteins for your blood, such as albumin and clotting factors. The liver can even regrow: if part of it is removed, the rest can grow back.",
+          "hs": "Blood from your intestines goes straight to the liver through the hepatic portal vein, so the liver gets the first look at most of what you absorb. Liver cells, called hepatocytes, process nutrients and break down drugs and alcohol. They also make proteins for your blood, such as albumin and clotting factors. The liver can even regrow: if part of it is removed, the rest can grow back.",
           "college": "The liver receives about 25% of cardiac output: roughly 75% through the portal vein and 25% through the hepatic artery. Blood flows through sinusoids from the portal triads to the central veins, past plates of hepatocytes. This creates oxygen and metabolic zones. Periportal hepatocytes favour gluconeogenesis, while pericentral hepatocytes favour glycolysis and drug metabolism by cytochrome P450 enzymes. Kupffer cells, the liver’s resident macrophages, line the sinusoids.",
           "phd": "Metabolic zonation is set by Wnt/β-catenin signalling from the endothelium of the central vein and by oxygen gradients. Single-cell RNA sequencing (Halpern et al. 2017) found that about half of hepatocyte genes are zonated. After partial hepatectomy, the liver regenerates mainly through proliferation of existing hepatocytes. In humans most of the lost mass returns within a few weeks and nearly all of it within 2–3 months, and the Hippo–YAP pathway helps set organ size."
         },
@@ -3040,7 +3040,7 @@ window.BODY_TEXT = {
       "portalDrug": {
         "name": "The portal vein to the liver",
         "ms": "Blood from the gut does not go straight to the heart. It goes first to the liver, carrying the medicine with it.",
-        "hs": "All the blood from the stomach and intestines drains into the portal vein, which leads to the liver. The liver gets the first look at everything absorbed from the gut, food and drugs alike, before the rest of the body does.",
+        "hs": "All the blood from the stomach and intestines drains into the portal vein, which leads to the liver. The liver gets the first look at nearly everything absorbed from the gut, food and drugs alike (most fat goes by the lymph instead), before the rest of the body does.",
         "college": "The portal vein delivers about three-quarters of the liver’s blood flow (about 1.1 of 1.5 L/min). An orally absorbed drug therefore passes the hepatocytes once before reaching the systemic circulation, which is the anatomical basis of first-pass metabolism. Drugs given under the tongue, through the skin or rectally partly avoid it.",
         "phd": "Total hepatic blood flow is about 1.45 L/min (87 L/h) at rest, the value the pharmacology page uses; it rises after a meal and falls in exercise, heart failure and with propranolol itself. Key sources: Rowland and Tozer (4th ed.); Guyton and Hall (14th ed.), ch. 71."
       },

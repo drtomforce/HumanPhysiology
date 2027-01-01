@@ -58,7 +58,7 @@ The lab pages are on the public site but unlisted: `noindex`, not in the sitemap
 | `lab/shared/panel.js` | The view and layer controls and the labels of a lab model. No lab page uses it now |
 | `lab/shared/stubs.js` | Stand-ins for what a model uses from its page (below), so a model runs on its own. No lab page uses it now |
 | `lab/copy-rides.mjs`, `lab/rides/` | The script that copies the live rides into the lab, and the copy. The copy is there only while a ride is being worked on |
-| `lab/<organ>/` | A model in development: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model. None now |
+| `lab/<organ>/` | A model in development: `index.html`, `model.js` and a `README.md`; `closeup.html` where there is a microscopic model. Now: `lab/heart/`, the coronary simulator |
 | `lab/tests/lab-check.mjs` | Headless checks and screenshots (Playwright, imported from `~/GitHubRepos/node_modules` or the runner's global install; add nothing to the repo) |
 
 ## The rides
@@ -120,7 +120,7 @@ Run `node lab/tests/lab-check.mjs <organ>`. Every run checks each page for error
 
 Apply both frame-time limits to the named organs and any other changed `model.js`. An unchanged organ's timing does not block this work. Run `node lab/tests/lab-check.mjs` without arguments to benchmark every organ. The rides have a check of their own: `node lab/rides/check.mjs --timing`, run with nothing else beside it. Changes under `lab/shared/`, including the renderer, automatically require all benchmarks. The runner compares the working tree with the merge base of HEAD and `origin/main`, including new files. Fetch main before checking. If comparison is unavailable, all benchmarks are required.
 
-Register each new organ in the runner's `checks`. The lab has none now, and the runner says so. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
+Register each new organ in the runner's `checks`. It has one now, `heart`. Run `node --test lab/tests/scope.test.mjs` when changing benchmark selection.
 
 Run both checks after each item or independently testable part. Merge the verified commits together at the end of the run under rule 8.
 
@@ -155,7 +155,7 @@ Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page,
 | Throat: one swallow (section Swallowing) | `node tests/throat-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | Turning is over the budget (below). Find a source for the tip of the tipped epiglottis: it points down behind the arytenoids, which is not checked. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 | Throat: the voice box (section Voice) | `node tests/larynx-figure-check.mjs`, `node tests/organ3d-views-check.mjs throat` | No expert on the larynx has seen it or the voice experiments. Turning is over the budget (below). 4,412 / 2,420 faces. It opens without turning, because the folds move. From above, with the front at the top, the person's left is on the viewer's left in 2D, in 3D and in the simulator. [Notes](#notes-on-the-throat-pages-models) list what is illustrative. |
 
-The skin, cognition and voice experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). No model waits in the lab.
+The skin, cognition and voice experiments are live in `experiments/`, with their source, tests and open review points ([README](experiments/README.md)). The [coronary simulator](lab/heart/index.html) is the only model in the lab.
 
 The rides are on the main site, in `rides/`. Notes still open for the owner:
 

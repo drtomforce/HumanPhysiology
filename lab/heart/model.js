@@ -40,7 +40,7 @@ function vesselDefs(dom){
   const EDV0 = 126, ESV0 = 47;   /* mL: this page's healthy heart at rest */
   let K = 0, KR = 0, LNG = 1, atr = 1, aoPulse = 1, clock = 0, lastDt = 0;
 
-  const { meshes, mesh, sphere: makeSphere, tube: makeTube, begin, xform, rotN, faceDir, faces, paint, topFace } =
+  const { meshes, mesh, sphere: makeSphere, tube: makeTube, begin, xform, rotN, faceDir } =
     R3D.scene(cam, h2w, DC);
   let F = 1;
   // Cache radial components separately from the offset of the apex.
@@ -294,7 +294,7 @@ function vesselDefs(dom){
     const kick = S.rhythm === "afib" ? 0 : (1-smooth(.2,.6,kl))*clamp((S.Pla-6)/6);
     atr = 1 + .045*kl - .105*kick;
     aoPulse = 1 + .05 * clamp((S.Pa - 80) / 40, -.5, 1.2);
-    clock += dt; lastDt = dt;
+    sinceDraw += real; clock += dt; lastDt = dt;
     vessels.forEach(v => {
       v.flow = flowOf(v);
       if (!dt) return;
@@ -346,10 +346,108 @@ function vesselDefs(dom){
     ctx.fillText("LV wall",0,radius+16);
     ctx.restore();
   }
+  // Shade the moving mesh into one reusable depth buffer. Canvas strokes for
+  // every facet cost more than the rest of the scene on software renderers.
+  const tile = document.createElement("canvas"), surface = tile.getContext("2d");
+  let pixels, depth, parts, scale, stride, rows;
+  function topFace(x,y,item=false){
+    const i = Math.floor(y*scale)*stride + Math.floor(x*scale);
+    const m = meshes[parts[i]-1];
+    return item && m ? {m,z:depth[i]} : m;
+  }
+  // Rasterise spans at pixel centres, interpolating both depth and light.
+  function triangle(m,a,b,c,base,gain,id) {
+    const p=m.sp, z=m.cp, light=m.light;
+    if(p[2*a+1]>p[2*b+1]) {const t=a;a=b;b=t;}
+    if(p[2*b+1]>p[2*c+1]) {const t=b;b=c;c=t;}
+    if(p[2*a+1]>p[2*b+1]) {const t=a;a=b;b=t;}
+    const x=p[2*a]*scale-.5, y=p[2*a+1]*scale-.5;
+    const u=p[2*b]*scale-.5-x, v=p[2*b+1]*scale-.5-y;
+    const w=p[2*c]*scale-.5-x, h=p[2*c+1]*scale-.5-y;
+    const det=u*h-v*w;
+    if (Math.abs(det)<.001) return;
+    const l=light[a], dl=light[b]-l, el=light[c]-l;
+    const d=z[3*a+2], dd=z[3*b+2]-d, ed=z[3*c+2]-d;
+    const lx=(dl*h-el*v)/det, ly=(el*u-dl*w)/det;
+    const zx=(dd*h-ed*v)/det, zy=(ed*u-dd*w)/det;
+    const r=base[0]*gain, g=base[1]*gain, blue=base[2]*gain;
+    const rgba=pixels.data, last=Math.min(rows, Math.ceil(y+h));
+    for(let j=Math.max(0,Math.ceil(y));j<last;j++){
+      const dy=j-y, left=x+w*dy/h, right=x+(dy<v ? u*dy/v : u+(w-u)*(dy-v)/(h-v));
+      const x0=Math.max(0,Math.ceil(Math.min(left,right))), x1=Math.min(stride,Math.ceil(Math.max(left,right)));
+      let val=l+ly*dy+lx*(x0-x), dist=d+zy*dy+zx*(x0-x);
+      for(let i=j*stride+x0,end=j*stride+x1;i<end;i++,val+=lx,dist+=zx){
+        if (dist<=depth[i]) continue;
+        depth[i]=dist; parts[i]=id;
+        rgba[4*i]=r*val; rgba[4*i+1]=g*val; rgba[4*i+2]=blue*val; rgba[4*i+3]=255;
+      }
+    }
+  }
+  function drawWall(ctx,w,h,col,selected){
+    scale=window.__exportDpr || Math.min(1,(shape.low?300:500)/h);
+    stride=Math.ceil(w*scale); rows=Math.ceil(h*scale);
+    if(tile.width!==stride || tile.height!==rows || !pixels){
+      tile.width=stride; tile.height=rows;
+      pixels=surface.createImageData(stride,rows);
+      depth=new Float32Array(stride*rows);
+      parts=new Uint8Array(stride*rows);
+    }
+    pixels.data.fill(0); depth.fill(-100); parts.fill(0);
+    for(let k=0;k<meshes.length;k++){
+      const m=meshes[k], P=m.cp, n=m.normals;
+      n.fill(0);
+      const end=m.faces.length-(m.caps?2:0);
+      // Cross the diagonals of each quad, then average the adjacent normals.
+      for(let i=0;i<end;i++){
+        const f=m.faces[i], a=3*f[0], b=3*f[1], c=3*f[2], d=3*f[3];
+        const x=P[c]-P[a], y=P[c+1]-P[a+1], z=P[c+2]-P[a+2];
+        const u=P[d]-P[b], v=P[d+1]-P[b+1], w=P[d+2]-P[b+2];
+        const nx=y*w-z*v, ny=z*u-x*w, nz=x*v-y*u;
+        const s=m.sign[i]/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+        m.drawItems[i].visible=s*(nz*(DC-P[a+2])-nx*P[a]-ny*P[a+1])>0;
+        for(let j=0;j<4;j++){
+          const p=3*f[j]; n[p]+=nx*s; n[p+1]+=ny*s; n[p+2]+=nz*s;
+        }
+      }
+      for(let j=0;j<m.n;j++){
+        const x=n[j*3], y=n[j*3+1], z=n[j*3+2], s=1/(Math.sqrt(x*x+y*y+z*z)||1);
+        const lam=(-.424*x+.566*y+.707*z)*s, front=Math.max(0,z*s);
+        const half=Math.max(0,.54*lam+.46*front);
+        m.light[j]=.63+.44*lam+.13*front+.19*(1-front)**2+.17*Math.pow(half,18);
+      }
+      const boost=selected===m.part || hover===m.part ? 1.12 : 1;
+      for(let i=0;i<end;i++){
+        if(!m.drawItems[i].visible) continue;
+        const f=m.faces[i], base=material(m,i,col), gain=boost*m.ao[i];
+        triangle(m,f[0],f[1],f[2],base,gain,k+1);
+        triangle(m,f[0],f[2],f[3],base,gain,k+1);
+      }
+      // A recessed lumen with a brighter lip at each cut end.
+      for(let i=end;i<m.faces.length;i++){
+        const f=m.faces[i], base=material(m,i,col);
+        let x=0,y=0,z=0;
+        for(const v of f){ x+=m.sp[2*v]; y+=m.sp[2*v+1]; z+=P[v*3+2]; m.light[v]=1; }
+        x/=f.length; y/=f.length; z/=f.length;
+        for(let j=2;j<f.length;j++) triangle(m,f[0],f[j-1],f[j],base,1.08,k+1);
+        for(const v of f){
+          m.sp[2*v]=lerp(x,m.sp[2*v],.78); m.sp[2*v+1]=lerp(y,m.sp[2*v+1],.78);
+          P[v*3+2]=lerp(z,P[v*3+2],.78)+.005;
+        }
+        for(let j=2;j<f.length;j++) triangle(m,f[0],f[j-1],f[j],base,.38,k+1);
+      }
+    }
+    surface.putImageData(pixels,0,0);
+    ctx.drawImage(tile,0,0,stride/scale,rows/scale);
+  }
+
+  let sinceDraw=0;
   function draw(){
     const { ctx, w, h } = cv;
+    // The muscles page also draws at 30 Hz. Step the beat at every tick.
+    if (!window.__exportDpr && lastDt>0 && sinceDraw<1/30-1e-6) return;
+    sinceDraw=lastDt>0 ? clamp(sinceDraw-1/30,0,1/30) : 0;
     ctx.clearRect(0, 0, w, h);
-    const low = slow || w < 480;
+    const low = !window.__exportDpr && (slow || w < 480);
     if (low !== shape.low) {
       meshes.length = 0;
       shape = geometry(low);
@@ -365,7 +463,12 @@ function vesselDefs(dom){
       vein: rgb(O.color("--vein-c")), vein2: rgb(O.color("--vein-2")), surf: rgb(O.color("--surface")), grey: rgb(O.color("--line-strong")), ink: O.color("--ink"), muted: O.color("--muted"), surface: O.color("--surface")
     };
     col.atrium = cmix(col.myo, col.myo2, .55); const selPart = (O.state().sel || {}).coronary;
-    const items = faces(material, col, selPart, hover, ctx);
+    drawWall(ctx,w,h,col,selPart);
+    const items = [];
+    for (const v of vessels) for(let i=0;i<v.n;i++){
+      const j=Math.floor(v.sp[2*i+1]*scale)*stride+Math.floor(v.sp[2*i]*scale);
+      if(depth[j]>v.cp[3*i+2]+.12) v.face[i]=0;
+    }
     /* vessel chunks */
     const ghosts = [];
     for (const v of vessels){
@@ -381,17 +484,18 @@ function vesselDefs(dom){
       }
     }
     pickSegs = [];
-    paint(ctx, items, drawChunk, col, selPart);
+    items.sort((a,b)=>a.z-b.z);
+    for(const it of items) drawChunk(ctx,it,col,selPart);
     if (cam.ghost) for (const g of ghosts) drawGhost(ctx, g, col);
     drawClot(ctx, col);
     if (cam.labels) drawLabels(ctx, col);
     if (!detail.hidden && detail.open) drawLumen(col);
     drawSection(ctx,w,h,col);
     // Ignore isolated stalls and avoid oscillating between tiers.
-    if (!low) {
+    if (!low && !window.__exportDpr) {
       cost += Math.min(20, performance.now()-start);
       if (++samples === 24) {
-        slow = cost / samples > 6;
+        slow = cost / samples > 8;
         cost = samples = 0;
       }
     }

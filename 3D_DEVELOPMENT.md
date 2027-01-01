@@ -183,7 +183,7 @@ Work on one ride at a time in the current lab copy (see The rides). Keep the ful
 
 ### Next model — coronary arteries and synchronised 12-lead ECG
 
-Extend the [lab copy](lab/heart/index.html#coronary) of [the heart page](organs/heart.html). The [baseline](lab/heart/README.md) exceeds both frame budgets. Optimise the renderer before visual changes.
+Extend the [lab copy](lab/heart/index.html#coronary) of [the heart page](organs/heart.html). Compare against the [baseline](lab/heart/README.md) at the same time and angle.
 
 - **Anatomy and motion.** Model the complete left and right coronary arterial trees from the aortic ostia through all named branches. Verify vessel courses, branching, taper, supplied territories and right, left and co-dominant anatomy against anatomical references. Keep vessels attached to the beating myocardium as it shortens, thickens, twists and relaxes. Check branch junctions and regional wall motion throughout the beat from multiple angles.
 - **Flow and disease.** Follow the site's heart rate, rhythm, contractility, coronary dominance and lesion controls beat by beat. Show pulsatile flow through each branch, including the predominance of left ventricular perfusion in diastole. Compare normal flow, partial stenosis and complete occlusion at each selectable site. Show the narrowed lumen and downstream effects. No forward flow may cross a complete blockage. Distinguish any modelled collateral supply.

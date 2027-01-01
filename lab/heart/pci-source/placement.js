@@ -63,8 +63,7 @@ $("locate").onclick=()=>detailView(!camera.detail);
 fork.onchange=()=>{describeFork();m.focusPart("");redraw=true;};
 function reposition(){
   place();
-  stHistory.length=0;
-  H.refreshSupply(true);m.step(0);
+  restartBaseline();m.step(0);
   redraw=true;
 }
 position.oninput=extent.onchange=reposition;

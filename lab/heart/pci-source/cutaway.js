@@ -36,7 +36,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers,forkX,forkZone,forkName})=>{
+  return ({stage,before,after,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -78,7 +78,7 @@ function makeSection(canvas) {
     // Draw its mouth before the mesh so the struts remain visible across it.
     if(forkX>20 && forkX<460){
       const x=forkX, h=mid-radius(x), out=mid-outer(x)-16;
-      const paused=(stage===2 || (removing&&progress<.4))&&forkZone!=="upstream";
+      const paused=closed&&forkZone!=="upstream";
       c.save();
       const depth=Math.max(0,out);
       c.beginPath();c.moveTo(x-15,0);c.lineTo(x-17,depth+6);
@@ -105,10 +105,13 @@ function makeSection(canvas) {
       c.fillStyle="#e0f9f4";c.fillText(forkName,labelX,11,190);
       c.restore();
     }
-    if(stage!==2 && !removing && markers){
+    if(!closed && markers){
       for(let i=0;i<24;i++){
         const row=i%3, x=(Math.floor(i/3)*64 + row*23 + phase*64)%512-16, free=radius(x);
-        const dir=row===1?-1:1, occupied=carried?4:0;
+        const dir=row===1?-1:1;
+        const occupied=stage===2?3.6*(1-f)+(R*(1-after/100)-.6)*f:
+          removing?3.6+(R*(1-after/100)-4.2)*Math.max(0,1-progress/.4):carried?4:0;
+        if(free<=occupied+.5)continue;
         const y=mid+dir*(occupied+(free-occupied)*[.26,.52,.76][row]);
         const ry=Math.min(3.2,(free-occupied)*.18);
         c.beginPath();c.ellipse(x,y,5.6,ry,0,0,2*Math.PI);

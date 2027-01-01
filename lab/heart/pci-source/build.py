@@ -35,7 +35,7 @@ between('<label class="field" for="stenWhere">','<section id="analysis"', '</div
 a=s.index('<details id="extra"')
 b=s.index('<section id="analysis"')
 extra=s[a:b]
-s=s[:a]+read('controls.html')+s[b:]
+s=s[:a]+read('controls.html')+read('response.html')+s[b:]
 sub('</main>',extra+'</main>')
 sub('class="note">Last 1.5 s','class="note" id="stageNote">Last 1.5 s')
 sub('<span>Illustrative anatomy · Branch patterns vary between people.</span>','<span id="footerText">Teaching prototype · Illustrative results, schematic devices and compressed time. No patient-specific predictions.</span>')
@@ -45,16 +45,34 @@ sub('<h2>Model guide</h2>', '''<h2>Stenting the coronary arteries</h2>
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
 <p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
-<p>The inflation view holds the heartbeat and ECG. Forward markers stop from the balloon onward. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
 <p>This simplified example assumes a crossable narrowing and an uncomplicated result. It omits access, device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>''')
 between('<p>Choose a narrowing and watch all 12 leads.', '<p>Diameters, lengths', '')
+# Restrict the balloon to supply calculations. It cannot turn a temporary
+# obstruction into a permanent lesion or activate the infarction template.
+sub('const b = beat, sten = S.occl ? S.sten : 0;', """const b=beat, plaque=S.occl?S.sten:0;
+    const sten=plaque+(100-plaque)*(S.balloon||0);""")
+between('    sd.supply = Math.max(.12, q * dia);','  function affected(){',"""    sd.forward=q*dia;
+    sd.collateral=Math.max(0,.12-sd.forward);
+    sd.supply=sd.forward+sd.collateral;
+    sd.ffr=clamp(q*R_MIN/Math.max(.001,pn));
+    sd.forwardRatio=clamp(sd.forward/Math.max(.1,sd.demand));
+    sd.ratio=sd.supply/Math.max(.1,sd.demand);
+    const target=sten>0?clamp((1-sd.ratio)/.45):0;
+    iL+=(target-iL)*(1-Math.exp(-dt/2.5));
+    sd.level=iL;
+  }
+""")
+sub('const m = transmural() ? 0 : Math.min(1, sd.ratio)', 'const m = sd.forwardRatio')
+sub('const supply=Math.min(1,H.supply().ratio);','const supply=H.supply().forwardRatio;')
 sub('return { S, rec, beat, advance, ecg, stFor,','''// Settle the comparative starting state or update capacity at fixed time.
   return { refreshSupply(settle){ updateSupply(settle?1e3:0); }, S, rec, beat, advance, ecg, stFor,''')
 sub('<div id="motion" class="row">',read('placement.html')+'<div id="motion" class="row">')
 sub('new Set(downstream(S.occl, S.dom))','S.territories || new Set(downstream(S.occl, S.dom))')
 between('      if(i) v.length+=', '    for(let i=0;i<n;i++) v.radius', '    }\n    lengths(v,line);\n')
 sub('    blocked=new Set(S.occl && S.sten?sim.downstream(S.occl,S.dom):[]);','    mapSite();')
-sub('const factor=blocked.has(v.seg)?S.sten>=100?0:supply:1;', """const factor=v.affected?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;
+sub('const factor=blocked.has(v.seg)?S.sten>=100?0:supply:1;', """const factor=v.affected?supply:1;
       if(v.zone==="target"){
         v.inlet=Math.max(0,S.Pa-vent*S.el*S.Plv)/95;
         v.inletOffset=((v.inletOffset||0)+v.inlet*.85*dt)%.23;
@@ -101,10 +119,14 @@ sub('data[p+3]=255*alpha;',"""data[p+3]=255*alpha;
         const along=v.distance[k]+fraction*(v.distance[k+1]-v.distance[k]);
         implant(data,p,along,lateral/rr,rr,nz);
       }""")
-between('function lesion(){','function play(on){', read('cutaway.js')+read('placement.js')+read('stages.js'))
+between('function lesion(){','function play(on){', read('cutaway.js')+read('placement.js')+read('stages.js')+read('timing.js')+read('response.js'))
+sub('  state.paused=!on;', '  state.paused=!on;\n  $("trendPlay").textContent=on?"Pause":"Play";')
+sub('    plot.strokeStyle="#324152";plot.lineWidth=1;plot.strokeRect(x,y,cw,rh);',"""    if(name===$("leadPick").value){
+      plot.fillStyle="#30271f";plot.fillRect(x,y,cw,rh);
+    }
+    plot.strokeStyle="#324152";plot.lineWidth=1;plot.strokeRect(x,y,cw,rh);""")
 sub('  branches();redraw=true;', '  branches();if(S.occl)reposition();redraw=true;')
 sub('$("home").onclick=()=>m.view("front");','$("home").onclick=()=>{detailView(false);m.view("front");};')
-sub('  state.paused=!on;', '  state.paused=!on;\n  on=on&&S.pci!==2;')
 between('$("stenIn").oninput=lesion;', '$("rhythm").onchange=', '')
 between('$("layer").onchange=e=>{', '$("home").onclick', '')
 between('if(Object.hasOwn(sim.OCCL_LABEL,query.get("occl"))){','let w,h;', '''if(Object.hasOwn(sim.OCCL_LABEL,query.get("occl")))$("stenWhere").value=query.get("occl");
@@ -118,16 +140,16 @@ sub('    sim.trace(plot,x+4,cw-8,now-1.5,now,t=>base-H.ecg(name,t,st)*rh/3.5,','
       while(j+1<stHistory.length&&stHistory[j+1].time<=t)j++;
       return base-H.ecg(name,t,stHistory[j]?.values[name]??st)*rh/3.5;
     },''')
-sub('const phase=["Contraction"', 'const phase=S.pci===2?"Held":["Contraction"')
-sub('if(e.target===ecg) ecgVisible=e.isIntersecting; else visible=e.isIntersecting;', 'if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else visible=e.isIntersecting;')
-sub('observer.observe(m.node);observer.observe(ecg);','observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));')
-sub('(visible||ecgVisible&&!ecg.hidden)', '(visible||cutVisible||ecgVisible&&!ecg.hidden)')
-sub('const dt=state.paused?0:real*state.speed;', 'const dt=state.paused||S.pci===2||S.withdrawing?0:real*state.speed;')
-sub('    if(m.frame(dt,real,redraw,visible)) drawPanels();','''    if(dt)recordST();
-    const paint=m.frame(dt,real,redraw,visible);
-    if(paint) drawPanels();
-    if(started||(cutVisible&&paint))updateSection(now);''')
-sub('window.__corLab={state,sim,drawECG,hold(on)', 'window.__corLab={state,sim,caseState,stHistory,drawECG,hold(on)')
+sub('let cutVisible=true;', 'let cutVisible=true,trendVisible=true;')
+sub('if(e.target===ecg) ecgVisible=e.isIntersecting; else visible=e.isIntersecting;', 'if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else if(e.target===chart)trendVisible=e.isIntersecting; else visible=e.isIntersecting;')
+sub('observer.observe(m.node);observer.observe(ecg);','observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));observer.observe(chart);')
+sub('(visible||ecgVisible&&!ecg.hidden)', '(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)')
+sub('    H.advance(dt);', '    advanceCase(dt);')
+sub('function drawPanels(){', """function drawPanels(){
+  updateTimer();
+  if(trendVisible||redraw)drawTrend();
+  if(cutVisible||redraw)updateSection();""")
+sub('window.__corLab={state,sim,drawECG,hold(on)', 'window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on)')
 sub('>Save image</button>', '>Save artery view</button>')
 sub('link.download="coronary-arteries.png"', 'link.download="pci-"+S.occl+"-"+S.pci+".png"')
 (src.parent/'coronary-pci.html').write_text(s)

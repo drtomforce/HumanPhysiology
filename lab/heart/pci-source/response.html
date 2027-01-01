@@ -1,0 +1,18 @@
+<section id="response" aria-labelledby="responseHeading">
+  <div class="row responseHead">
+    <h2 id="responseHeading">Flow and ECG response</h2>
+    <button id="trendPlay" type="button">Pause</button>
+    <div class="row trendTools"><span class="bandLabel">Balloon present</span>
+      <label for="leadPick">ST lead</label><div class="menu"><select id="leadPick"></select></div>
+    </div>
+  </div>
+  <div id="trendGrid">
+    <div class="readings">
+      <div>Forward supply<strong id="supplyNow"></strong></div>
+      <div>Pressure ratio<strong id="pressureNow"></strong></div>
+      <div id="stLabel">ST shift<strong id="stNow"></strong></div>
+    </div>
+    <canvas id="trend" role="img" aria-label="Recent forward supply, pressure ratio and modelled ST shift on the same simulated clock"></canvas>
+  </div>
+  <p id="responseNote">Forward supply is capped at demand. The model allows a small collateral supply even when forward flow stops. The pressure ratio estimates the pressure beyond the lesion relative to the aorta at maximum dilation. The shaded interval shows balloon obstruction. Timing and ST shifts are illustrative.</p>
+</section>

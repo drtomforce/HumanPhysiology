@@ -29,7 +29,20 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
           await page.mouse.move(1,1);
           await page.screenshot({path:path.resolve(output,"pci-"+stage+".png"),fullPage:true});
         }
-        if(width===390 && stage===3)await page.screenshot({path:path.resolve(output,"pci-phone.png"),fullPage:true});
+        if(width<800 && stage===3){
+          // The viewer is suspended while a phone user operates controls
+          // below it. Verify the resumed drawing before taking the full page.
+          await page.evaluate(()=>window.scrollTo(0,0));
+          await page.waitForFunction(()=>{
+            const m=__cor3d,c=m.node;
+            if(m.dirty||c.getBoundingClientRect().top<0)return false;
+            const rgba=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+            let n=0;
+            for(let i=3;i<rgba.length;i+=4)if(rgba[i])n++;
+            return n>1000;
+          });
+          if(width===390)await page.screenshot({path:path.resolve(output,"pci-phone.png"),fullPage:true});
+        }
         if(stage!==3)await page.click("#next");
       }
       await page.click("#locate");
@@ -61,11 +74,11 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
             for(const opt of $("stenWhere").options){
               change("stenWhere",opt.value);
               change("stenIn","90%");
-              assert(S.occl===opt.value && S.pci===0 && S.sten===90 && !__corLab.stHistory.length,"New target");
+              assert(S.occl===opt.value && S.pci===0 && S.sten===90 && __corLab.stHistory.length===1,"New target");
               const initial=H.supply().ratio;
               const time=S.t;
               $("next").click();assert(S.pci===1 && S.sten===90,"Delivery");
-              $("next").click();assert(S.pci===2 && !H.transmural() && $("animate").disabled,"Inflation");
+              $("next").click();assert(S.pci===2 && !H.transmural() && !$("animate").disabled && S.balloon===1,"Inflation");
               S.el=0;S.Pa=95;m.step(0);m.draw();
               const target=m.vessels.find(v=>v.id===opt.value);
               const move=(pos,span)=>{
@@ -78,6 +91,8 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
               for(const [pos,span] of [[7,12],[50,50],[74,30],[93,12]]){
                 move(pos,span);
                 assert(target.inlet>0&&target.flow===0,"Inlet and outlet");
+                const sd=H.supply();
+                assert(sd.forward===0 && sd.ffr===0 && sd.collateral>0 && sd.collateral===sd.supply,"Separate collateral pathway");
                 for(const v of m.vessels){
                   let first=v;
                   while(first.parent && first.parent!==target)first=first.parent;
@@ -99,7 +114,7 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
               }
               move(74,30);
               $("next").click();
-              assert(S.pci===3 && S.sten===10 && !S.withdrawing && m.vessels.every(v=>v.flow>0),"Reopening");
+              assert(S.pci===3 && S.sten===10 && S.balloon===0 && !S.withdrawing && m.vessels.every(v=>v.flow>0),"Reopening");
               assert(H.supply().ratio>initial && !H.transmural() && S.t===time,"Capacity and clock");
               for(const residual of ["30%","20%","10%"]){
                 change("result",residual);
@@ -118,23 +133,94 @@ const file=path.resolve(__dirname,"../coronary-pci.html");
       await page.waitForFunction(()=>window.__heart?.S.occl==="ladProx" && __heart.S.dom==="right" && __heart.S.pci===0);
       if(width===1360){
         await page.emulateMedia({reducedMotion:"no-preference"});
-        await page.click("#animate");await page.waitForFunction(()=>__heart.S.t>3.1);
-        await page.click("#next");await page.waitForFunction(()=>__corLab.caseState.progress===1);
-        await page.click("#next");const held=await page.evaluate(()=>__heart.S.t);
-        await page.waitForTimeout(900);
-        assert.equal(await page.evaluate(()=>__heart.S.t),held);
-        await page.click("#next");
-        await page.waitForFunction(()=>__heart.S.t>3.3&&!__heart.S.withdrawing);
-        await page.waitForTimeout(600);
-        assert(await page.evaluate(()=>{
-          const a=__corLab.stHistory;
-          return a[0].values.V4 < a.at(-1).values.V4 && Object.keys(a.at(-1).values).length===12;
-        }),"Rolling ECG should retain preceding ischaemic samples");
+        await page.selectOption("#duration","4");
         await page.click("#animate");
+        await page.waitForFunction(()=>__heart.S.t>3.1);
+        await page.click("#next");await page.waitForFunction(()=>__corLab.caseState.progress===1);
+        await page.click("#next");
+        await page.waitForFunction(()=>__heart.S.balloon===1);
+        await page.click("#animate");
+        const held=await page.evaluate(()=>[__heart.S.t,__heart.S.balloon,__corLab.trend.length]);
+        await page.waitForTimeout(300);
+        assert.deepEqual(await page.evaluate(()=>[__heart.S.t,__heart.S.balloon,__corLab.trend.length]),held);
+        await page.selectOption("#speed",".25");
+        await page.click("#animate");
+        await page.waitForTimeout(520);
+        await page.click("#animate");
+        const delta=await page.evaluate(()=>__heart.S.t)-held[0];
+        assert(delta>0&&delta<.4,"Playback speed should slow the procedure");
+        await page.selectOption("#speed","1");
+        await page.click("#animate");
+        await page.waitForFunction(()=>__heart.S.pci===3&&!__heart.S.withdrawing);
+        await page.click("#trendPlay");
+        assert.equal(await page.textContent("#trendPlay"),"Play");
+        await page.selectOption("#leadPick","II");
+        await page.selectOption("#leadPick","V5");
         const t=await page.evaluate(()=>__heart.S.t);
         await page.click("#locate");
         await page.click("#ecgToggle");await page.click("#ecgToggle");
         assert.equal(await page.evaluate(()=>__heart.S.t),t);
+        await page.evaluate(()=>{
+          const a=__corLab.stHistory;
+          if(!(a[0].values.V5 < a.at(-1).values.V5 && Object.keys(a.at(-1).values).length===12))
+            throw Error("Retention of ECG history through reperfusion");
+        });
+        await page.screenshot({path:path.resolve(output,"reperfusion.png"),fullPage:true});
+        await page.evaluate(()=>{
+          const app=__corLab,H=__heart,S=H.S;
+          app.hold(true);
+          const check=(ok,name)=>{if(!ok)throw Error(name);};
+          const el=id=>document.getElementById(id);
+          const choose=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new Event("change"));};
+          const run=dt=>{app.advanceCase(dt);__cor3d.step(dt);};
+          const st=()=>Math.abs(H.stFor("V5"));
+          for(const duration of [4,8,12]){
+            el("restart").click();
+            choose("duration",String(duration));
+            el("animate").click();
+            run(1);const t=S.t,initial=H.supply().ffr;
+            document.querySelectorAll("#steps button")[2].click();
+            run(.35);
+            check(S.balloon>0 && S.balloon<1 && H.supply().ffr<initial,"Pressure drop on inflation");
+            run(.35);
+            const early=st(),beat=H.beat.n;
+            run(duration-.02);
+            const peak=st();
+            check(S.pci===2 && S.balloon===1 && S.sten===80 && !H.transmural(),"Transient interruption");
+            check(H.beat.n>beat && peak>early && H.supply().forward===0 && H.supply().collateral>0,"Reversible ischaemia");
+            run(.04);
+            check(S.pci===3 && S.balloon<1 && S.withdrawing,"Auto-deflation");
+            run(.8);
+            check(!S.withdrawing && S.balloon===0 && H.supply().forwardRatio===1 && H.supply().ffr>initial,"Reperfusion");
+            check(st()>0 && st()<peak,"ST recovery lags reopening");
+            run(10);
+            check(st()<.01 && Math.abs(S.t-t-(duration+11.52))<1e-6,"Recovery and elapsed time");
+            el("animate").click();
+          }
+          el("restart").click();
+          check(app.trend.length===1 && S.balloon===0 && S.pci===0,"Clear prior traces");
+          el("animate").click();
+          document.querySelectorAll("#steps button")[2].click();run(1.2);
+          el("next").click();run(.8);
+          check(S.pci===3 && S.balloon===0,"Early deflation");
+          run(25);
+          check(app.trend.length<=350 && app.stHistory.length<90,"Bounded history");
+          for(const row of app.trend){
+            check(row.forward>=0 && row.forward<=1 && row.pressure>=0 && row.pressure<=1,"Normalised signals");
+            check(Object.values(row.values).every(Number.isFinite),"Finite ECG shifts");
+          }
+          // Compare a no-balloon baseline to temporary occlusion across each target.
+          for(const opt of el("stenWhere").options){
+            choose("stenWhere",opt.value);
+            choose("stenIn","60%");
+            const baseline=H.supply().ffr;
+            document.querySelectorAll("#steps button")[2].click();run(1);
+            check(S.balloon===1 && H.supply().forward===0 && H.supply().collateral>0 && !H.transmural(),"Arrest "+opt.value);
+            el("next").click();run(.8);
+            check(H.supply().ffr>=baseline && H.supply().forward>0 && S.balloon===0,"Opening "+opt.value);
+          }
+          console.log("Timed response checks passed");
+        });
       }
       assert.deepEqual(errors,[]);
       await page.close();

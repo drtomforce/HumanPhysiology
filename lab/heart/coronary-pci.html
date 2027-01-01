@@ -552,6 +552,41 @@ dialog{max-height:90dvh}
  #locate{font-size:12px;padding:0 8px}
  #trackTitle{font-size:11px}
 }
+#countdown{height:3px;background:#80c8ff;transform:scaleX(0);transform-origin:left center;border-radius:4px}
+#remaining{color:#90c7fc;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+#remaining.released{color:var(--mint)}
+#resultRow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;line-height:1.2}
+#resultRow label:nth-of-type(2){margin-left:8px}
+#resultRow select{padding-left:9px;padding-right:24px}
+#resultRow .menu:after{right:10px}
+#response{grid-column:1/-1;padding:18px 22px 14px}
+.responseHead{justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.trendTools{gap:9px;color:#c9d6e5;font-size:13px}
+.bandLabel{display:flex;align-items:center;color:#abc1d3;gap:6px;margin-right:10px}
+.bandLabel:before{content:"";width:12px;height:12px;background:#263f5a;border:1px solid #466a91;border-radius:2px}
+#leadPick{height:32px;font-size:13px}
+#trendGrid{display:grid;grid-template-columns:144px minmax(0,1fr)}
+.readings{display:grid;grid-template-rows:repeat(3,53px);font-size:13px;color:#bfd0de}
+.readings>div{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.readings strong{font-size:16px;font-variant-numeric:tabular-nums}
+#supplyNow{color:#55e4cb}#pressureNow{color:#89bfff}#stNow{color:#ffc278}
+#trend{width:100%;height:182px;display:block}
+#responseNote{font-size:13px;color:#aabed0;margin:6px 0 0;max-width:110ch}
+@media(max-width:600px){
+ #response{padding:15px 13px}
+ #trendGrid{grid-template-columns:102px minmax(0,1fr)}
+ .readings,.trendTools,#responseNote{font-size:12px}
+ .readings strong{font-size:14px}
+ .bandLabel{margin-right:auto}
+ .trendTools{width:100%;gap:5px}
+ #resultRow{font-size:12px}
+ #resultRow label:nth-of-type(2){margin-left:3px}
+ #pci #status .heading{flex-wrap:wrap;gap:2px 6px}
+}
+#trendPlay{order:2;border:1px solid #33404e;border-radius:8px;padding:0 12px;height:32px;min-width:68px;background:#1a2430;color:#7aebd8;font-size:13px}
+#trendPlay:hover{border-color:var(--mint)}
+.trendTools{margin-left:auto}
+@media(max-width:600px){#trendPlay{order:0}.trendTools{order:1}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -624,7 +659,7 @@ dialog{max-height:90dvh}
 <div class="row heading"><h2>Coronary stenting</h2><span class="tag">PCI demo</span></div>
 <div class="settings">
 <div><label class="field" for="stenWhere">Target artery</label><div class="menu"><select id="stenWhere"></select></div></div>
-<div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option>80%</option><option selected>90%</option></select></div></div>
+<div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option selected>80%</option><option>90%</option></select></div></div>
 </div>
 <div id="steps" role="group" aria-label="Compare PCI stages">
 <button>Before</button><button>Delivery</button><button>Inflation</button><button>After</button>
@@ -633,13 +668,32 @@ dialog{max-height:90dvh}
 <canvas id="cut" width="960" height="360" role="img"></canvas>
 <div class="row key"><span>Artery wall</span><span>Plaque</span><span>Stent</span><span>Balloon</span></div>
 </div>
-<div id="status" role="status"><h3 id="stageTitle"></h3><div id="caption"></div></div>
+<div id="countdown"></div>
+<div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
 <div id="metrics" class="row">
 <div>Diameter narrowing<strong id="narrow"></strong></div>
 <div>Lumen area <span title="Compared with the normal cross-section of a circular artery">vs normal</span><strong id="area"></strong></div>
 </div>
 <div class="row nextRow"><button id="restart">Restart</button><button id="next"></button></div>
-<div id="resultRow" class="row"><label for="result">Residual narrowing in this example</label><div class="menu"><select id="result"><option selected>10%</option><option>20%</option><option>30%</option></select></div></div>
+<div id="resultRow" class="row"><label for="duration">Demo hold</label><div class="menu"><select id="duration"><option value="4">4 s</option><option value="8" selected>8 s</option><option value="12">12 s</option></select></div><label for="result">Residual narrowing</label><div class="menu"><select id="result"><option selected>10%</option><option>20%</option><option>30%</option></select></div></div>
+</section>
+<section id="response" aria-labelledby="responseHeading">
+  <div class="row responseHead">
+    <h2 id="responseHeading">Flow and ECG response</h2>
+    <button id="trendPlay" type="button">Pause</button>
+    <div class="row trendTools"><span class="bandLabel">Balloon present</span>
+      <label for="leadPick">ST lead</label><div class="menu"><select id="leadPick"></select></div>
+    </div>
+  </div>
+  <div id="trendGrid">
+    <div class="readings">
+      <div>Forward supply<strong id="supplyNow"></strong></div>
+      <div>Pressure ratio<strong id="pressureNow"></strong></div>
+      <div id="stLabel">ST shift<strong id="stNow"></strong></div>
+    </div>
+    <canvas id="trend" role="img" aria-label="Recent forward supply, pressure ratio and modelled ST shift on the same simulated clock"></canvas>
+  </div>
+  <p id="responseNote">Forward supply is capped at demand. The model allows a small collateral supply even when forward flow stops. The pressure ratio estimates the pressure beyond the lesion relative to the aorta at maximum dilation. The shaded interval shows balloon obstruction. Timing and ST shifts are illustrative.</p>
 </section>
 <section id="analysis" aria-label="Synchronous electrocardiogram">
 <div class="bar row"><h2 data-icon="wave">12-lead ECG</h2><span class="note" id="stageNote">Last 1.5 s · Each lead ends at the current beat</span>
@@ -674,7 +728,8 @@ dialog{max-height:90dvh}
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
 <p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
-<p>The inflation view holds the heartbeat and ECG. Forward markers stop from the balloon onward. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
+<p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
 <p>This simplified example assumes a crossable narrowing and an uncomplicated result. It omits access, device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>
 <p>Turn the two arterial trees to see them from inside and out. Pale dots follow forward flow. Vessels farther away look darker. Select a vessel or a name to highlight its course. Use the arrow keys to turn and + or − to zoom.</p>
 <p>The two short open ends mark the origins at the aorta. The right coronary artery (RCA) is rose. The left main usually divides into the red left anterior descending artery (LAD) and the orange circumflex (LCx). The diagonals spread over the front of the left ventricle. Septal branches turn inward between the ventricles.</p>
@@ -1067,17 +1122,21 @@ const makeHeart = () => {
   let iL = 0;
   const transmural = () => !!S.occl && S.sten >= 100;
   function updateSupply(dt){
-    const b = beat, sten = S.occl ? S.sten : 0;
+    const b=beat, plaque=S.occl?S.sten:0;
+    const sten=plaque+(100-plaque)*(S.balloon||0);
     sd.demand = b.hr * b.sbp / (68 * 118) * Math.pow(S.mech.c * S.user.c * (1 + .25 * Math.max(0, S.tone)), .2);
     const pn = (b.sbp + 2 * b.dbp) / 3 / 90, left = !S.occl || owner(S.occl, S.dom) !== "rca";
     const dia = left ? Math.sqrt(clamp(.75 - .0019 * b.hr, .3, .72) / .62) : 1, q = maxFlow(sten, pn, STEN_LOSS[S.occl] || 1);
     sd.healthy = maxFlow(0, pn) * dia;
-    sd.supply = Math.max(.12, q * dia);                 /* collaterals bring a little even past a complete block */
-    sd.ffr = sten >= 100 ? 0 : q * R_MIN / pn;          /* pressure beyond the narrowing ÷ aortic pressure, at full dilation */
-    sd.ratio = sd.supply / Math.max(.1, sd.demand);
-    const target = sten >= 100 ? 1 : sten > 0 ? clamp((1 - sd.ratio) / .45) : 0;
-    iL += (target - iL) * (1 - Math.exp(-dt / 2.5));     /* ischaemia builds and fades over a few seconds */
-    sd.level = sten >= 100 ? 1 : iL;
+    sd.forward=q*dia;
+    sd.collateral=Math.max(0,.12-sd.forward);
+    sd.supply=sd.forward+sd.collateral;
+    sd.ffr=clamp(q*R_MIN/Math.max(.001,pn));
+    sd.forwardRatio=clamp(sd.forward/Math.max(.1,sd.demand));
+    sd.ratio=sd.supply/Math.max(.1,sd.demand);
+    const target=sten>0?clamp((1-sd.ratio)/.45):0;
+    iL+=(target-iL)*(1-Math.exp(-dt/2.5));
+    sd.level=iL;
   }
   function affected(){ return S.occl && S.sten > 0 && (transmural() || iL > .03) ? S.territories || new Set(downstream(S.occl, S.dom)) : new Set(); }
   function affectedSegs(){ const a = affected(), out = new Set(); a.forEach(s => (OWN[s] || []).forEach(n => out.add(n))); return out; }
@@ -1169,7 +1228,7 @@ const makeHeart = () => {
     cyc.fwd += (Qav - Qar) * dt; cyc.rvol += (Qmr + Qar) * dt;
     S.qmvPk = Math.max(Qmv, S.qmvPk * (1 - dt / .08));
     S.lca = Math.max(0, S.Pa - .9 * el * Plv) / 95; S.rca = Math.max(0, S.Pa - .22 * el * Plv) / 95;
-    if (S.occl && S.sten > 0){ const m = transmural() ? 0 : Math.min(1, sd.ratio), k = 1 - flowShare(S.occl, S.dom) * (1 - m); if (owner(S.occl, S.dom) === "rca") S.rca *= k; else S.lca *= k; }
+    if (S.occl && S.sten > 0){ const m = sd.forwardRatio, k = 1 - flowShare(S.occl, S.dom) * (1 - m); if (owner(S.occl, S.dom) === "rca") S.rca *= k; else S.lca *= k; }
     const ao = Qav > 0 ? 1 : 0, mo = Qmv > 0 ? 1 : 0, was = S.phase;
     if (ao) S.phase = 1; else if (mo) S.phase = 3; else if (S.phase === 1) S.phase = 2; else if (S.phase === 3 && el > .02) S.phase = 0;
     S.aopen = ao; S.mopen = mo;
@@ -1418,10 +1477,10 @@ function createCoronaryModel(node,sim,onSelect){
   }
   function step(dt,real=dt){
     if(cam.spin) cam.yaw+=real*14;
-    const supply=Math.min(1,H.supply().ratio);
+    const supply=H.supply().forwardRatio;
     for(const v of vessels){
       const vent=v.side==="right" && v.seg!=="pda" && v.seg!=="pl" ? .22:.9;
-      const factor=v.affected?(S.pci===2 || S.withdrawing || S.sten>=100 ? 0:supply):1;
+      const factor=v.affected?supply:1;
       if(v.zone==="target"){
         v.inlet=Math.max(0,S.Pa-vent*S.el*S.Plv)/95;
         v.inletOffset=((v.inletOffset||0)+v.inlet*.85*dt)%.23;
@@ -1912,7 +1971,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers,forkX,forkZone,forkName})=>{
+  return ({stage,before,after,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -1954,7 +2013,7 @@ function makeSection(canvas) {
     // Draw its mouth before the mesh so the struts remain visible across it.
     if(forkX>20 && forkX<460){
       const x=forkX, h=mid-radius(x), out=mid-outer(x)-16;
-      const paused=(stage===2 || (removing&&progress<.4))&&forkZone!=="upstream";
+      const paused=closed&&forkZone!=="upstream";
       c.save();
       const depth=Math.max(0,out);
       c.beginPath();c.moveTo(x-15,0);c.lineTo(x-17,depth+6);
@@ -1981,10 +2040,13 @@ function makeSection(canvas) {
       c.fillStyle="#e0f9f4";c.fillText(forkName,labelX,11,190);
       c.restore();
     }
-    if(stage!==2 && !removing && markers){
+    if(!closed && markers){
       for(let i=0;i<24;i++){
         const row=i%3, x=(Math.floor(i/3)*64 + row*23 + phase*64)%512-16, free=radius(x);
-        const dir=row===1?-1:1, occupied=carried?4:0;
+        const dir=row===1?-1:1;
+        const occupied=stage===2?3.6*(1-f)+(R*(1-after/100)-.6)*f:
+          removing?3.6+(R*(1-after/100)-4.2)*Math.max(0,1-progress/.4):carried?4:0;
+        if(free<=occupied+.5)continue;
         const y=mid+dir*(occupied+(free-occupied)*[.26,.52,.76][row]);
         const ry=Math.min(3.2,(free-occupied)*.18);
         c.beginPath();c.ellipse(x,y,5.6,ry,0,0,2*Math.PI);
@@ -2076,8 +2138,7 @@ $("locate").onclick=()=>detailView(!camera.detail);
 fork.onchange=()=>{describeFork();m.focusPart("");redraw=true;};
 function reposition(){
   place();
-  stHistory.length=0;
-  H.refreshSupply(true);m.step(0);
+  restartBaseline();m.step(0);
   redraw=true;
 }
 position.oninput=extent.onchange=reposition;
@@ -2085,26 +2146,18 @@ const section=makeSection($("cut"));
 const stages=[
   ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Show delivery →"],
   ["Stent on a balloon","A guidewire crosses the narrowing. A folded balloon carries the thin metal mesh into position.","Expand stent →"],
-  ["Balloon expanded","The balloon presses the mesh against the wall and interrupts forward flow here. The heartbeat and ECG are held for this close-up.","Remove balloon →"],
+  ["Balloon inflated","The balloon briefly interrupts forward flow. Watch the ECG as the heart continues to beat. Deflation is automatic.","Deflate now →"],
   ["Stent in place","The mesh supports a wider channel. Plaque remains in the wall. Blood flow can improve even while ECG changes persist.","Compare before ↺"]
 ];
 const stepButtons=[...document.querySelectorAll("#steps button")];
-const caseState={stage:0,before:90,after:10,progress:1,phase:0,markers:true};
+const caseState={stage:0,before:80,after:10,progress:1,phase:0,markers:true};
 const anatomyViews={ladProx:"front",ladMid:"front",lm:"front",rcaProx:"front",rcaDist:"back",pda:"back",lcx:"left",om:"left",d1:"front"};
-let started=0;
+
 const area=p=>Math.round((1-p/100)**2*100);
 const pct=p=>p+"%";
-function updateSection(now){
+function updateSection(){
   const v=m.vessels.find(v=>v.id===S.occl);
   if(!v)return;
-  caseState.progress=started?Math.max(0,Math.min(1,(now-started)/700)):1;
-  if(S.pciProgress!==caseState.progress)redraw=true;
-  S.pciProgress=caseState.progress;
-  if(caseState.progress===1)started=0;
-  if(S.withdrawing && caseState.progress>=.4){
-    S.withdrawing=false;
-    m.step(0);redraw=true;
-  }
   caseState.phase=v.offset/.23;
   caseState.markers=camera.flow;
   section(caseState);
@@ -2116,45 +2169,42 @@ function showStage(index,reset=false){
   S.occl=$("stenWhere").value;
   S.sten=index===3?after:before;
   place();
-  const newBaseline=reset || (prev===3 && index!==3);
-  if(newBaseline) {
-    // Begin a new comparison with an established lesion. Never carry
-    // the previous territory's ST shift into a different artery.
-    stHistory.length=0;
-    H.refreshSupply(true);
-  } else H.refreshSupply(false);
+  setClock(index,prev);
+  if(reset || index<prev || index===0)restartBaseline();
+  else H.refreshSupply(false);
   if(reset){
     detailView(false);
     camera.tree="all";$("layer").value="all";
     m.view(anatomyViews[S.occl]);
     m.focusPart("");
   }
-  started=!reduce.matches && !state.paused && (index===1&&prev===0 || index===2&&prev===1 || index===3&&prev===2)?performance.now():0;
-  S.withdrawing=!!started && index===3;
   m.step(0);
   const [title,caption,next]=stages[index];
   $("stageTitle").textContent=title;
   $("caption").textContent=caption;
   $("cut").setAttribute("aria-label",$("stenWhere").selectedOptions[0].textContent+". "+title+". "+caption);
   $("next").textContent=next;
-  $("animate").disabled=index===2;
-  $("speed").disabled=index===2;
-  play(!state.paused);
+  $("duration").disabled=index===2;
+  updateTimer();
   $("narrow").innerHTML=pct(before)+(index===3?' → <em>'+pct(after)+'</em>':index===2?' initially':'');
   $("area").innerHTML=index===2?'Occupied':pct(area(before))+(index===3?' → <em>'+pct(area(after))+'</em>':'');
-  $("stageNote").textContent=index===2?"Held during balloon inflation":"Last 1.5 s · Each lead ends at the current beat";
+  $("stageNote").textContent=index===2?"Balloon inflation · Illustrative timing":"Last 1.5 s · Each lead ends at the current beat";
   for(const [i,b] of stepButtons.entries()){
     b.setAttribute("aria-pressed",i===index);
     b.classList.toggle("done",i<index);
   }
-  updateSection(performance.now());
+  updateSection();
   redraw=true;
 }
-for(const [i,b] of stepButtons.entries())b.onclick=()=>showStage(i);
+for(const [i,b] of stepButtons.entries())b.onclick=()=>{if(i!==caseState.stage)showStage(i);};
 $("next").onclick=()=>showStage((caseState.stage+1)%4);
 $("restart").onclick=()=>showStage(0,true);
 $("stenIn").onchange=$("stenWhere").onchange=()=>showStage(0,true);
-$("result").onchange=()=>showStage(caseState.stage);
+$("result").onchange=()=>{
+  caseState.after=parseInt($("result").value);
+  if(S.pci===3)showStage(3);
+  redraw=true;
+};
 
 const stHistory=[];
 const leadNames=sim.GRID12.flat();
@@ -2165,11 +2215,138 @@ function recordST(){
   const values={};
   for(const lead of leadNames)values[lead]=H.stFor(lead);
   stHistory.push({time:t,values});
+  pushTrend(stHistory.at(-1));
   while(stHistory.length>1&&stHistory[1].time<t-1.6)stHistory.shift();
+}
+// Display times are in simulated seconds. The heart clock is authoritative
+// even when the procedure is viewed slowly, paused or off screen.
+const ramp=.7;
+function setClock(index,previous){
+  const animate=!state.paused&&!reduce.matches;
+  const expanding=index===2 && animate;
+  const withdrawing=index===3 && previous===2 && animate;
+  const moving=expanding||withdrawing||(index===1&&previous===0&&animate);
+  caseState.start=S.t-(moving?0:ramp);
+  caseState.release=index===2?caseState.start+ramp+Number($("duration").value):Infinity;
+  caseState.removing=withdrawing;
+  syncBalloon(S.t);
+}
+function syncBalloon(time){
+  const elapsed=time-caseState.start;
+  const progress=elapsed>=ramp-1e-9?1:Math.max(0,elapsed/ramp);
+  caseState.progress=S.pciProgress=progress;
+  // Occupancy here means the fraction of the open equivalent diameter
+  // excluded by the device. Plaque severity stays independent of it.
+  S.balloon=S.pci===2?progress:caseState.removing?Math.max(0,1-progress/.4):0;
+  S.withdrawing=caseState.removing && progress<1;
+  caseState.closed=S.balloon===1;
+}
+function advanceCase(dt){
+  if(!(dt>0))return;
+  const until=S.t+dt;
+  while(S.t<until-1e-9){
+    if(S.t>=caseState.release-1e-9)showStage(3);
+    const end=Math.min(until,caseState.release,S.t+.025);
+    syncBalloon(end);
+    H.advance(end-S.t);
+    recordST();
+  }
+  if(S.t>=caseState.release-1e-9)showStage(3);
+}
+function updateTimer(){
+  const blocked=S.pci===2, time=Math.max(0,caseState.release-S.t);
+  const title=blocked?(caseState.closed?"Balloon inflated":"Expanding balloon"):
+    S.withdrawing?"Deflating balloon":stages[S.pci][0];
+  const text=blocked?(state.paused?"Paused · ":"")+Math.min(time,+$("duration").value).toFixed(1)+" s left":
+    S.pci===3?(S.withdrawing?"Reopening":"Balloon out"):"";
+  if($("stageTitle").textContent!==title)$("stageTitle").textContent=title;
+  if($("remaining").textContent!==text)$("remaining").textContent=text;
+  $("remaining").hidden=!text;
+  $("remaining").classList.toggle("released",S.pci===3);
+  const description=blocked&&state.paused?"Press Play to continue the heartbeat, ECG and countdown. You can also deflate now.":stages[S.pci][1];
+  if($("caption").textContent!==description)$("caption").textContent=description;
+  const fill=blocked?Math.min(1,time/+$("duration").value):0;
+  $("countdown").style.transform="scaleX("+fill+")";
+}
+function restartBaseline(){
+  // Equilibrate for the chosen lesion only. A paused or relocated balloon
+  // must not acquire a fully developed response without elapsed heart time.
+  const occupied=S.balloon;
+  S.balloon=0;
+  H.refreshSupply(true);
+  S.balloon=occupied;
+  H.refreshSupply(false);
+  stHistory.length=0;
+  trend.length=0;
+  recordST();
+}
+// Plot current model outputs against actual simulation timestamps. A compact
+// second history retains the procedure after it leaves the 1.5 s ECG strip.
+$("trendPlay").onclick=()=>play(state.paused);
+const trend=[],chart=$("trend"),pen=chart.getContext("2d");
+const windowSeconds=24, rowColours=["#55e4cb","#89bfff","#ffc278"];
+for(const lead of leadNames)$("leadPick").add(new Option(lead,lead));
+$("leadPick").value="V5";
+$("leadPick").onchange=()=>{redraw=true;};
+function pushTrend(sample){
+  if(trend.length && sample.time-trend.at(-1).time<.07)return;
+  const sd=H.supply();
+  trend.push({...sample,forward:sd.forwardRatio,pressure:sd.ffr,balloon:S.balloon});
+  while(trend.length>1&&trend[1].time<S.t-windowSeconds)trend.shift();
+}
+let chartWidth=0,chartHeight=0;
+function sizeChart(){
+  const rect=chart.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  chartWidth=rect.width;chartHeight=rect.height;
+  chart.width=Math.round(chartWidth*d);chart.height=Math.round(chartHeight*d);
+  pen.setTransform(d,0,0,d,0,0);
+  redraw=true;
+}
+new ResizeObserver(sizeChart).observe(chart);
+sizeChart();
+function drawTrend(){
+  const w=chartWidth,h=chartHeight,lead=$("leadPick").value;
+  if(!w||!h)return;
+  const sd=H.supply(),st=H.stFor(lead);
+  const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
+  write("supplyNow",Math.round(100*sd.forwardRatio)+"%");
+  write("pressureNow",sd.ffr.toFixed(2));
+  write("stNow",(st>0?"+":"")+st.toFixed(2)+" mV");
+  const height=h-23,r=height/3,dx=(w-10)/windowSeconds;
+  const at=t=>w-5+(t-S.t)*dx;
+  const y=(s,i)=>r*i+6+(r-12)*(i===0?1-s.forward:i===1?1-s.pressure:.5-s.values[lead]/.8);
+  pen.clearRect(0,0,w,h);
+  pen.fillStyle="#0d1721";pen.fillRect(0,0,w,height);
+  pen.fillStyle="#6aabf938";
+  let start=null;
+  for(const s of trend){
+    if(s.balloon>0 && start===null)start=s.time;
+    if(s.balloon===0 && start!==null){
+      pen.fillRect(at(start),0,at(s.time)-at(start),height);
+      start=null;
+    }
+  }
+  if(start!==null)pen.fillRect(at(start),0,w-at(start),height);
+  pen.font="11px system-ui";pen.textAlign="center";
+  pen.strokeStyle="#263747";pen.lineWidth=1;pen.beginPath();
+  for(let t=0;t<=windowSeconds;t+=w<440?8:4){
+    const x=at(S.t-t);
+    pen.moveTo(x,0);pen.lineTo(x,height);
+    pen.fillStyle="#9fb4c9";pen.fillText(t?"−"+t+" s":"Now",Math.min(w-15,Math.max(17,x)),h-6);
+  }
+  for(const yy of [r,r*2,r*2.5]){pen.moveTo(0,yy);pen.lineTo(w,yy);}
+  pen.stroke();
+  for(let i=0;i<3;i++){
+    pen.strokeStyle=rowColours[i];pen.lineWidth=1.8;pen.beginPath();
+    for(const s of trend)pen.lineTo(at(s.time),y(s,i));
+    const last=y({forward:sd.forwardRatio,pressure:sd.ffr,values:{[lead]:st}},i);
+    pen.lineTo(w-5,last);pen.stroke();
+    pen.fillStyle=rowColours[i];pen.beginPath();pen.arc(w-5,last,3,0,Math.PI*2);pen.fill();
+  }
 }
 function play(on){
   state.paused=!on;
-  on=on&&S.pci!==2;
+  $("trendPlay").textContent=on?"Pause":"Play";
   $("animate").innerHTML=icon(on?"pause":"play");
   $("animate").setAttribute("aria-label",on?"Pause animation":"Play animation");
   redraw=true;
@@ -2228,7 +2405,7 @@ if(Object.hasOwn(sim.OCCL_LABEL,query.get("occl")))$("stenWhere").value=query.ge
 anatomy();showStage(0,true);spin(false);play(!state.paused);
 for(let i=0;i<120;i++){H.advance(.025);recordST();}
 m.step(0);
-let cutVisible=true;
+let cutVisible=true,trendVisible=true;
 let w,h;
 function fitECG(){
   if(ecg.hidden) return;
@@ -2250,6 +2427,9 @@ function drawECG(){
   plot.font="600 "+(w<500?10:12)+"px system-ui";
   for(let r=0;r<3;r++) for(let c=0;c<4;c++){
     const name=sim.GRID12[r][c], x=c*cw,y=r*rh,st=H.stFor(name),base=y+.64*rh;
+    if(name===$("leadPick").value){
+      plot.fillStyle="#30271f";plot.fillRect(x,y,cw,rh);
+    }
     plot.strokeStyle="#324152";plot.lineWidth=1;plot.strokeRect(x,y,cw,rh);
     plot.fillStyle=Math.abs(st)>=.06?"#ffbb86":"#c4d2e0";
     plot.fillText(name+(st>=.06?" ▲ ST":st<=-.06?" ▼ ST":""),x+6,y+15);
@@ -2261,8 +2441,11 @@ function drawECG(){
   }
 }
 function drawPanels(){
+  updateTimer();
+  if(trendVisible||redraw)drawTrend();
+  if(cutVisible||redraw)updateSection();
   if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
-  const phase=S.pci===2?"Held":["Contraction","Ejection","Relaxation","Filling"][S.phase], rate=Math.round(H.beat.hr)+" bpm";
+  const phase=["Contraction","Ejection","Relaxation","Filling"][S.phase], rate=Math.round(H.beat.hr)+" bpm";
   if($("phaseName").textContent!==phase)$("phaseName").textContent=phase;
   if($("rate").textContent!==rate)$("rate").textContent=rate;
   redraw=false;
@@ -2281,26 +2464,23 @@ $("save").onclick=()=>{
   }finally{delete window.__exportDpr;m.node.__fit();fitECG();redraw=true;}
 };
 const observer=new IntersectionObserver(entries=>{
-  for(const e of entries) if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else visible=e.isIntersecting;
+  for(const e of entries) if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else if(e.target===chart)trendVisible=e.isIntersecting; else visible=e.isIntersecting;
   redraw=true;
 });
-observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));
+observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));observer.observe(chart);
 let last=0,held=false;
 function frame(now){
   const real=last?Math.min(.05,(now-last)/1000):0;
   last=now;
-  if(!held&&!document.hidden&&(visible||cutVisible||ecgVisible&&!ecg.hidden)){
-    const dt=state.paused||S.pci===2||S.withdrawing?0:real*state.speed;
-    H.advance(dt);
-    if(dt)recordST();
-    const paint=m.frame(dt,real,redraw,visible);
-    if(paint) drawPanels();
-    if(started||(cutVisible&&paint))updateSection(now);
+  if(!held&&!document.hidden&&(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)){
+    const dt=state.paused?0:real*state.speed;
+    advanceCase(dt);
+    if(m.frame(dt,real,redraw,visible)) drawPanels();
   }
   requestAnimationFrame(frame);
 }
 window.__heart=H;window.__cor3d=m;
-window.__corLab={state,sim,caseState,stHistory,drawECG,hold(on){held=on;}};
+window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on){held=on;}};
 m.draw();drawPanels();requestAnimationFrame(frame);
 })();
 </script>

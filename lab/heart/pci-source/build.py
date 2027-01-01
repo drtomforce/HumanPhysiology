@@ -42,6 +42,7 @@ sub('<span>Illustrative anatomy · Branch patterns vary between people.</span>',
 between('<label class="menu"><select id="layer"','<button id="labels"', '<select id="layer" hidden><option value="all">Both trees</option></select><button class="menu" id="locate" aria-pressed="false">Close-up</button>\n')
 sub('<h2>Model guide</h2>', '''<h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
+<p>The ECG is shown by default. Reveal stenting card opens the cutaway, target settings and placement hints. Show ECG hides them again. After deflation use the down arrow or Withdraw catheter to leave the artery and return to the wrist. The stent stays in place. Reset starts a fresh case.</p>
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
 <p>Set the lesion before delivery. In Delivery, use ↑ and ↓ to advance or withdraw the stent. Left and right also move it along the guidewire. Align the two white markers with the gold boundaries to unlock inflation. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
@@ -147,7 +148,7 @@ sub('observer.observe(m.node);observer.observe(ecg);','observer.observe(m.node);
 sub('(visible||ecgVisible&&!ecg.hidden)', '(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)')
 sub('    H.advance(dt);', '    advanceCase(dt);')
 sub('function drawPanels(){', """function drawPanels(){
-  updateTimer();
+  updateTimer();cath.procedure();
   if(trendVisible||redraw)drawTrend();
   if(cutVisible||redraw)updateSection();""")
 sub('window.__corLab={state,sim,drawECG,hold(on)', 'window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on)')
@@ -181,12 +182,16 @@ sub('observer.observe(m.node);','let filmVisible=true,panelVisible=true;observer
 sub('(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)', '(visible||cutVisible||trendVisible||filmVisible||panelVisible||ecgVisible&&!ecg.hidden)')
 sub('    if(m.frame(dt,real,redraw,visible)) drawPanels();','''    if(cath.imaging)cath.frame(dt,real);
     else if(m.frame(dt,real,redraw,visible)) drawPanels();''')
-sub('m.draw();drawPanels();requestAnimationFrame(frame);','''m.draw();drawPanels();
+sub('const cw=w/4,rh=h/3,now=S.t;',"""const compact=ecg.parentElement===$("monitorDock");
+  const cols=compact?2:4,rows=12/cols,cw=w/cols,rh=h/rows,now=S.t;""")
+sub('for(let r=0;r<3;r++) for(let c=0;c<4;c++){','for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){')
+sub('const name=sim.GRID12[r][c],','const name=compact?sim.GRID12[r%3][Math.floor(r/3)*2+c]:sim.GRID12[r][c],')
+sub('m.draw();drawPanels();requestAnimationFrame(frame);','''cath.panel(false);m.draw();drawPanels();
 if(query.get("mode")==="catheter"||location.pathname.endsWith("/catheter-lab.html"))cath.mode(true);
 requestAnimationFrame(frame);''')
 sub('$("reset").onclick=()=>location.replace(location.href.split("?")[0]);','''$("reset").onclick=()=>{
   exposure.reset();
-  if(cath.active)cath.mode(true);
+  if(cath.active||cath.exiting)cath.mode(true);
   else location.replace(location.href.split("?")[0]);
 };''')
 (src.parent/'coronary-pci.html').write_text(s)

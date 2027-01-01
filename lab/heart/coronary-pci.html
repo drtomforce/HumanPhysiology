@@ -594,6 +594,30 @@ dialog{max-height:90dvh}
 #pci button:disabled{opacity:.45;cursor:default}
 #pci #next:disabled{background:#334452;color:var(--fg);opacity:1;font-size:13px}
 @media(max-width:390px){#deliver button,#alignment{font-size:11px;padding:5px}}
+#pci #reveal{font-size:12px;border:1px solid #375364;color:#bbd4e5;padding:7px 10px}
+#monitorDock,#monitorRow,#attempt,#action{display:none}
+body.bedside :is(#analysis,#placement,#pci .settings,#cutaway,#status,#metrics,#resultRow,.nextRow,#alignment){display:none!important}
+.bedside #pci :is(#monitorDock,#attempt){display:block}
+.bedside #pci :is(#monitorRow,#action){display:flex}
+#monitorRow{justify-content:space-between;margin-top:12px;color:#b9cede;font-size:13px}
+#monitorRate{color:var(--mint)}
+#monitorDock #ecg12{height:clamp(328px,43vh,460px);border-radius:8px}
+#attempt,#exitNote{color:#f0c288;font-size:13px;margin:9px 0}
+#action,#withdraw{width:100%;margin-top:12px;font-weight:650;background:var(--mint);color:#082122;min-height:42px}
+#exitTravel{--fill:#42576a;height:34px}
+body:not(.removing) #exitTravel,.removing :is(#showFilm,#openCath,#extra,#reveal,#acquire,#projections,#action,#steps),.bedside #pci #steps button:nth-child(n+3){display:none!important}
+.bedside #pci #steps{display:none}
+.bedside #deliver button{flex:1}
+@media(max-width:400px){#pci #reveal{padding:5px;font-size:11px}#pci #cardTitle{font-size:15px}}
+
+#caseTools #showFilm:disabled{display:none}
+@media(max-width:950px){
+  .bedside #monitorDock{order:2}
+  .bedside #monitorRow{order:1}
+  .bedside #monitorDock #ecg12{height:320px}
+  .bedside #pci{padding-top:10px}
+  .bedside #caseTools:has(#showFilm:disabled){grid-template-columns:1fr}
+}
 </style><style>#cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
 #cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
 #cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
@@ -914,8 +938,10 @@ body.angio #dragHint{font-size:12px}
 <button id="dots" aria-pressed="true" data-icon="wave" aria-label="Show flow markers">Flow</button>
 </div>
 </section>
-<section id="pci" class="panel" aria-label="Stenting demonstration">
-<div class="row heading"><h2>Coronary stenting</h2><span class="tag">PCI demo</span></div>
+<section id="pci" class="panel" aria-label="PCI monitor and controls">
+<div class="row heading"><h2 id="cardTitle">12-lead ECG</h2><button id="reveal" aria-expanded="false">Reveal stenting card</button></div>
+<div id="monitorRow" class="row"><span id="casePhase"></span><strong id="monitorRate"></strong></div>
+<div id="monitorDock"></div>
 <div class="settings">
 <div><label class="field" for="stenWhere">Target artery</label><div class="menu"><select id="stenWhere"></select></div></div>
 <div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option selected>80%</option><option>90%</option></select></div></div>
@@ -931,6 +957,11 @@ body.angio #dragHint{font-size:12px}
 <div class="row" id="deliver" hidden>
 <button id="pullStent">↓ Withdraw</button><output id="alignment"></output><button id="pushStent">Advance ↑</button>
 </div>
+<div id="attempt" role="status"></div>
+<button id="action">Position stent →</button>
+<div id="withdrawal" hidden><div id="exitNote" role="status"></div>
+<input type="range" min="0" max="115" value="115" id="exitTravel" aria-label="Catheter remaining inside">
+<button id="withdraw">↓ Withdraw catheter</button></div>
 <div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
 <div id="metrics" class="row">
 <div>Diameter narrowing<strong id="narrow"></strong></div>
@@ -994,6 +1025,7 @@ body.angio #dragHint{font-size:12px}
 <p>Illustrative teaching model only. The path, catheter curve, pressure effects and contrast are schematic. This model cannot establish safe technique, position or injection in a patient.</p>
 </div><h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
+<p>The ECG is shown by default. Reveal stenting card opens the cutaway, target settings and placement hints. Show ECG hides them again. After deflation use the down arrow or Withdraw catheter to leave the artery and return to the wrist. The stent stays in place. Reset starts a fresh case.</p>
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
 <p>Set the lesion before delivery. In Delivery, use ↑ and ↓ to advance or withdraw the stent. Left and right also move it along the guidewire. Align the two white markers with the gold boundaries to unlock inflation. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
@@ -2449,6 +2481,7 @@ function updateSection(){
 // in the selected segment and within the magnified cutaway.
 function moveStent(step){
   if(S.pci!==1)return;
+  $("attempt").textContent="";
   const travel=Math.floor(S.extent*.45);
   const low=Math.max(-travel,S.extent/2-S.position);
   const high=Math.min(travel,100-S.extent/2-S.position);
@@ -2500,6 +2533,7 @@ function showStage(index,reset=false){
     b.setAttribute("aria-pressed",i===index);
     b.classList.toggle("done",i<index);
   }
+  $("attempt").textContent="";
   $("deliver").hidden=index!==1;
   position.disabled=extent.disabled=index===1;
   $("next").disabled=false;
@@ -2707,7 +2741,7 @@ $("ecgToggle").onclick=()=>showECG(ecg.hidden);
 reduce.addEventListener("change",()=>{spin(false);if(reduce.matches) play(false);});
 $("reset").onclick=()=>{
   exposure.reset();
-  if(cath.active)cath.mode(true);
+  if(cath.active||cath.exiting)cath.mode(true);
   else location.replace(location.href.split("?")[0]);
 };
 const query=new URLSearchParams(location.search);
@@ -2735,7 +2769,8 @@ function fitECG(){
 new ResizeObserver(fitECG).observe(ecg);
 fitECG();
 function drawECG(){
-  const cw=w/4,rh=h/3,now=S.t;
+  const compact=ecg.parentElement===$("monitorDock");
+  const cols=compact?2:4,rows=12/cols,cw=w/cols,rh=h/rows,now=S.t;
   plot.clearRect(0,0,w,h);
   plot.fillStyle="#0d1721";plot.fillRect(0,0,w,h);
   plot.beginPath();
@@ -2743,8 +2778,8 @@ function drawECG(){
   for(let i=1;i<15;i++){plot.moveTo(0,i*h/15);plot.lineTo(w,i*h/15);}
   plot.strokeStyle="#1c2a38";plot.lineWidth=.8;plot.stroke();
   plot.font="600 "+(w<500?10:12)+"px system-ui";
-  for(let r=0;r<3;r++) for(let c=0;c<4;c++){
-    const name=sim.GRID12[r][c], x=c*cw,y=r*rh,st=H.stFor(name),base=y+.64*rh;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const name=compact?sim.GRID12[r%3][Math.floor(r/3)*2+c]:sim.GRID12[r][c], x=c*cw,y=r*rh,st=H.stFor(name),base=y+.64*rh;
     if(name===$("leadPick").value){
       plot.fillStyle="#30271f";plot.fillRect(x,y,cw,rh);
     }
@@ -2759,7 +2794,7 @@ function drawECG(){
   }
 }
 function drawPanels(){
-  updateTimer();
+  updateTimer();cath.procedure();
   if(trendVisible||redraw)drawTrend();
   if(cutVisible||redraw)updateSection();
   if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
@@ -2913,7 +2948,77 @@ const cath=(()=>{
     wire.value=shaft.value=0;depth.value=26;turn.value=-82;
     update();
   }
+  // The ECG is the same live canvas in both layouts.
+  let returning=null;
+  function panel(reveal){
+    const bedside=!active&&!reveal;
+    document.body.classList.toggle("bedside",bedside);
+    $("reveal").setAttribute("aria-expanded",reveal);
+    setText("reveal",reveal?"Show ECG":"Reveal stenting card");
+    setText("cardTitle",bedside?"12-lead ECG":"Coronary stenting");
+    const parent=bedside?$("monitorDock"):$("analysis");
+    if(ecg.parentElement!==parent)parent.append(ecg);
+    showECG(true);fitECG();
+    if(bedside&&S.pci>0&&!angio)filmMode(true);
+    redraw=true;
+  }
+  $("reveal").onclick=()=>panel(document.body.classList.contains("bedside"));
+  $("action").onclick=()=>{
+    if(S.pci===1&&S.shift!==0){
+      setText("attempt","Placement incomplete. Check the markers in another view or reveal the card.");
+      return;
+    }
+    $("next").click();
+  };
+  function withdraw(amount){
+    if(active||S.pci!==3||S.withdrawing||returning===0)return;
+    if(returning===null){
+      returning=115;
+      panel(false);
+      filmMode(true);
+      document.body.classList.add("removing");
+      $("steps").inert=true;
+      $("extra").open=false;
+    }
+    returning=Math.max(0,returning-amount);
+    const complete=returning===0;
+    const location=complete?"Outside sheath":returning>100?"Aortic root":locationAt(returning);
+    setText("fieldName",complete?"Case complete":"Withdrawal");
+    setText("filmTag",returning>100?"SIM  /  ROOT":"SIM  /  AP  ·  ACCESS");
+    setText("filmStatus",complete?"Catheter fully removed":location);
+    setText("dragHint",complete?"Stent in place · X-ray off":"↓ Withdraw catheter");
+    setText("exitNote",complete?"Catheter out. The stent remains in place. Review the case log or reset for a new case.":"Continue with ↓ or drag the slider to the left.");
+    $("exitTravel").value=returning;
+    $("exitTravel").disabled=complete;
+    $("withdraw").disabled=complete;
+    setText("withdraw",complete?"Catheter removed":"↓ Withdraw farther");
+    redraw=true;
+  }
+  $("withdraw").onclick=()=>withdraw(10);
+  $("exitTravel").oninput=e=>withdraw(Math.max(0,returning-Number(e.target.value)));
+  function procedure(){
+    const stage=S.pci;
+    if(active)return;
+    $("showFilm").disabled=stage>0&&document.body.classList.contains("bedside");
+    if(stage>0&&document.body.classList.contains("bedside")&&!angio)filmMode(true);
+    $("withdrawal").hidden=stage!==3;
+    $("withdraw").disabled=S.withdrawing||returning===0;
+    if(stage===3&&returning===null){
+      setText("withdraw",S.withdrawing?"Deflating…":"↓ Withdraw catheter");
+      setText("exitNote","Review the result before withdrawal. The guidewire will come out first.");
+    }
+    $("action").hidden=stage===3;
+    setText("action",["Position stent →","Expand stent","Deflate now",""][stage]);
+    setText("monitorRate",Math.round(H.beat.hr)+" bpm");
+    setText("casePhase",stage===2?$("remaining").textContent:phaseName()+" · "+$("stenWhere").selectedOptions[0].textContent);
+  }
   function mode(on){
+    if(returning!==null){
+      returning=null;
+      document.body.classList.remove("removing");
+      $("steps").inert=false;
+      $("exitTravel").disabled=false;
+    }
     active=on;
     filmMode(false);
     document.body.classList.toggle("catheter",on);
@@ -2925,6 +3030,7 @@ const cath=(()=>{
       showStage(0,true);
       reset();
     }
+    panel(false);
   }
   $("openCath").onclick=()=>{if(!active)mode(true);};
   $("openPCI").onclick=()=>{if(active)mode(false);};
@@ -3098,6 +3204,7 @@ const cath=(()=>{
   };
   function inject(kind){
     if(holding||(!active&&!angio)||(active?(!root||contact||release!==null):S.pci===2))return;
+    if(returning!==null)return;
     if(angio)syncStage();
     const selective=angio||seated;
     const label=active?"RCA search":$("stenWhere").selectedOptions[0].textContent+" · "+phaseName();
@@ -3120,16 +3227,20 @@ const cath=(()=>{
     $(id).onclick=()=>exposure.request(kind,()=>inject(kind));
   $("toPCI").onclick=()=>{
     if(!confirmed)return;
-    mode(false);m.focusPart("rcaProx");detailView(true);
+    mode(false);filmMode(true);
     window.scrollTo(0,0);
   };
   function control(){return root?depth:+wire.value===100?shaft:wire;}
   document.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||
-       e.target.matches("select,textarea,[contenteditable],input:not(#cathDepth,#cathTurn,#cathWire,#cathShaft)"))return;
+       e.target.matches("select,textarea,[contenteditable],input:not(#cathDepth,#cathTurn,#cathWire,#cathShaft,#exitTravel)"))return;
     const advance={ArrowUp:1,ArrowDown:-1}[e.key];
     const rotate={ArrowLeft:-1,ArrowRight:1}[e.key];
     if(!advance&&!rotate)return;
+    if(!active&&S.pci===3&&advance===-1){
+      e.preventDefault();e.stopPropagation();withdraw(5);return;
+    }
+    if(returning!==null){e.preventDefault();return;}
     if(!active&&S.pci!==1)return;
     e.preventDefault();
     e.stopPropagation();
@@ -3186,18 +3297,19 @@ const cath=(()=>{
   const path=spline([[132,458,0],[154,370,0],[185,297,0],[210,202,0],[237,119,0],
     [272,93,0],[333,81,0],[373,110,0],[400,148,0],[396,195,0],[398,255,0]]);
   function background(){
-    const id=[film.width,film.height,root||angio,angle].join("/");
+    const close=(returning===null||returning>100)&&(root||angio);
+    const id=[film.width,film.height,close,angle].join("/");
     if(id===key)return;
     key=id;
     plate.width=film.width;plate.height=film.height;
     const r=plate.width/W;
     back.setTransform(r,0,0,r,0,0);
-    const s=root?Math.max(W/700,Ht/490):Math.min(W/610,Ht/505);
+    const s=close?Math.max(W/700,Ht/490):Math.min(W/610,Ht/505);
     const g=back.createRadialGradient(W/2,Ht*.46,0,W/2,Ht*.46,Math.max(W*.63,Ht*.74));
     g.addColorStop(0,"#c0c8cc");g.addColorStop(.58,"#96a0a6");g.addColorStop(.87,"#47535c");g.addColorStop(1,"#17212b");
     back.fillStyle=g;back.fillRect(0,0,W,Ht);
     back.save();back.translate(W/2,Ht/2);back.scale(s,s);back.translate(-360,-250);
-    if(root||angio){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
+    if(close){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
     function bone(pts,width){
       const p=spline(pts.map(([x,y])=>[x,y,0]));
       line(back,p,"#eef5ff34",width);line(back,p,"#434e5d23",width*.74);
@@ -3266,10 +3378,12 @@ const cath=(()=>{
       const t=j*Math.PI/14;
       p.push([x+7*(Math.sin(a+t)-Math.sin(a)),y+7*(Math.cos(a)-Math.cos(a+t))]);
     }
-    line(ctx,p,"#192029",2.5);
-    if(+shaft.value)device(q,6);
+    if(returning===null){
+      line(ctx,p,"#192029",2.5);
+      if(+shaft.value)device(q,6);
+    }else if(returning>0)device(portion(returning*.91),6);
     line(ctx,[[127,476],[139,432]],"#23313d",12);line(ctx,[[127,476],[139,432]],"#8cbfce",5);
-    if(guide){
+    if(guide&&returning===null){
       const [x,y]=(+wire.value===100?q:p).at(-1);
       ctx.strokeStyle="#035c60";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.stroke();
     }
@@ -3358,7 +3472,9 @@ const cath=(()=>{
       const [x,y]=plane(v.hp,i);
       return [X+x*scale,Y+y*scale];
     };
-    const [x,y]=position(origin,0);
+    const [ox,oy]=position(origin,0);
+    const retreat=returning===null?0:Math.min(1,(115-returning)/16);
+    const x=ox+(lesion.side==="right"?1:-1)*scale*.18*retreat,y=oy*(1-retreat*.8);
     const bend=(lesion.side==="right"?1:-1)*scale;
     device(spline([[x+.21*bend,-5,0],[x+.22*bend,y*.46,0],[x+.24*bend,y-.1*scale,0],
       [x+.18*bend,y-.02*scale,0],[x,y,0]]),clamp(scale*.033,3,7));
@@ -3372,7 +3488,7 @@ const cath=(()=>{
       const end=chain[j+1]?.index??v.n-1;
       for(let i=0;i<=end;i++)wirePath.push(position(v,i));
     }
-    line(ctx,wirePath,"#191e2a",1.3);
+    if(returning===null)line(ctx,wirePath,"#191e2a",1.3);
     const at=d=>{
       let k=1;
       while(k<lesion.n-1&&lesion.distance[k]<d)k++;
@@ -3456,10 +3572,10 @@ const cath=(()=>{
   }
   function frame(dt,real){
     elapsed+=real;
-    if(angio){syncStage();m.step(dt,real);}
+    if(angio){if(returning===null)syncStage();m.step(dt,real);}
     // Cine has its own output per acquisition. Do not double-count the
     // acquisition window as fluoroscopy, or expose while reviewing stills.
-    if(filmVisible&&!holding&&!(bolus?.kind==="cine"&&S.t-bolus.time<2.3))exposure.advance(dt);
+    if(returning!==0&&filmVisible&&!holding&&!(bolus?.kind==="cine"&&S.t-bolus.time<2.3))exposure.advance(dt);
     if(active&&release!==null&&(state.paused||S.t-release>.85)){
       release=null;
       update();
@@ -3489,7 +3605,8 @@ const cath=(()=>{
     if(!W||!Ht)return;
     background();
     ctx.drawImage(plate,0,0,W,Ht);
-    if(angio)stentFilm(age);
+    if(returning!==null&&returning<=100)access();
+    else if(angio)stentFilm(age);
     else if(root)aorta(W*.49,Ht*.36,Math.min(W/2.95,Ht/2.9),age);
     else access();
   }
@@ -3502,7 +3619,7 @@ const cath=(()=>{
     ctx.drawImage(saved,(W-w)/2,(Ht-h)/2,w,h);
   }
   new ResizeObserver(()=>{redraw=true;}).observe(film);
-  return {mode,frame,get active(){return active;},get imaging(){return active||angio;}};
+  return {mode,frame,panel,procedure,get active(){return active;},get exiting(){return returning!==null;},get imaging(){return active||angio;}};
 })();
 
 let last=0,held=false;
@@ -3519,7 +3636,7 @@ function frame(now){
 }
 window.__heart=H;window.__cor3d=m;
 window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on){held=on;}};
-m.draw();drawPanels();
+cath.panel(false);m.draw();drawPanels();
 if(query.get("mode")==="catheter"||location.pathname.endsWith("/catheter-lab.html"))cath.mode(true);
 requestAnimationFrame(frame);
 })();

@@ -1,5 +1,7 @@
-<section id="pci" class="panel" aria-label="Stenting demonstration">
-<div class="row heading"><h2>Coronary stenting</h2><span class="tag">PCI demo</span></div>
+<section id="pci" class="panel" aria-label="PCI monitor and controls">
+<div class="row heading"><h2 id="cardTitle">12-lead ECG</h2><button id="reveal" aria-expanded="false">Reveal stenting card</button></div>
+<div id="monitorRow" class="row"><span id="casePhase"></span><strong id="monitorRate"></strong></div>
+<div id="monitorDock"></div>
 <div class="settings">
 <div><label class="field" for="stenWhere">Target artery</label><div class="menu"><select id="stenWhere"></select></div></div>
 <div><label class="field" for="stenIn">Initial narrowing</label><div class="menu"><select id="stenIn"><option>60%</option><option>70%</option><option selected>80%</option><option>90%</option></select></div></div>
@@ -15,6 +17,11 @@
 <div class="row" id="deliver" hidden>
 <button id="pullStent">↓ Withdraw</button><output id="alignment"></output><button id="pushStent">Advance ↑</button>
 </div>
+<div id="attempt" role="status"></div>
+<button id="action">Position stent →</button>
+<div id="withdrawal" hidden><div id="exitNote" role="status"></div>
+<input type="range" min="0" max="115" value="115" id="exitTravel" aria-label="Catheter remaining inside">
+<button id="withdraw">↓ Withdraw catheter</button></div>
 <div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
 <div id="metrics" class="row">
 <div>Diameter narrowing<strong id="narrow"></strong></div>

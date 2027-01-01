@@ -134,11 +134,11 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The lab has no copy of them (rule 7). Timings are desktop / 4× slowdown in ms per frame.
+Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The heart has a working copy in [the lab](lab/heart/index.html#coronary). Timings are desktop / 4× slowdown in ms per frame.
 
 | Organ | Page check | Open follow-up |
 |---|---|---|
-| Heart | `node tests/scenario-check.mjs heart` | Recheck during heart or shared renderer work: it has exceeded 12 ms at 4× slowdown. The lab model last measured 2.10 / 7.67, with 1,406 faces on desktop and 657 under slowdown |
+| Heart | `node lab/tests/lab-check.mjs heart` | [Coronary lab](lab/heart/README.md) in development. ECG enabled, 2.30 / 8.33 ms per simulation tick with 2,218 / 791 faces. Check a real phone and sustained rotation before promotion. |
 | Heart: conduction system | `node tests/conduction-views-check.mjs` | Compare Mobitz I with Mobitz II, and left with right bundle branch block, in 2D and 3D. `git show a0baa45:lab/conduction/README.md` lists what is illustrative. Drawn but not stated on the page: with a blocked bundle branch, that side's outer wall is reached about 0.1 s late. On the left this fits mapping in patients, where the wave breaks into the left ventricle 44–58 ms after the QRS starts and still has to cross it (PMID 6705167). No source was found yet for the right |
 | Lungs | `node tests/lung-views-check.mjs` | None |
 | Kidneys: kidney, nephron | `node tests/kidney-views-check.mjs` | Continuous rotation exceeded the budget in cloud tests. Transport markers illustrate relative changes |
@@ -181,14 +181,13 @@ Blocked: the sarcomere pointer handler averaged 19.20 ms at 4× against a 12 ms 
 
 Work on one ride at a time in the current lab copy (see The rides). Keep the full view, Outside, map, scrubbing, reading time and reduced motion. Reuse the body journey's wording and the existing 3D models. Show the traveller's form and location at each change of scale. Check each route in both directions and on a phone.
 
-### Next model — coronary arteries and synchronised 12-lead ECG
+### In development — coronary arteries and synchronised 12-lead ECG
 
-Extend the existing `Cor3D` view in a lab copy of [the heart page](organs/heart.html). Compare it side by side with the live reference using identical settings.
+Extend the [lab copy](lab/heart/index.html#coronary) of [the heart page](organs/heart.html). Compare against the [baseline](lab/heart/README.md) at the same time and angle.
 
-- **Anatomy and motion.** Model the complete left and right coronary arterial trees from the aortic ostia through all named branches. Verify vessel courses, branching, taper, supplied territories and right, left and co-dominant anatomy against anatomical references. Keep vessels attached to the beating myocardium as it shortens, thickens, twists and relaxes. Check branch junctions and regional wall motion throughout the beat from multiple angles.
-- **Flow and disease.** Follow the site's heart rate, rhythm, contractility, coronary dominance and lesion controls beat by beat. Show pulsatile flow through each branch, including the predominance of left ventricular perfusion in diastole. Compare normal flow, partial stenosis and complete occlusion at each selectable site. Show the narrowed lumen and downstream effects. No forward flow may cross a complete blockage. Distinguish any modelled collateral supply.
-- **ECG overlay.** Superimpose a semi-transparent, labelled 12-lead ECG without obscuring vessels or blocking rotation and selection. Reuse `GRID12`, `Heart.ecg`, `Heart.stFor` and the page clock `Heart.S.t`. Preserve the physiological delays between electrical activation, contraction and coronary flow. Verify alignment with the page ECG through rhythm changes, pause, speed changes, reset and export.
-- **Prepare for owner merge.** Follow the [throat voice-box integration](organs/throat.html) and the promotion checklist below. Use one simulation and one set of controls across views. Preserve selection, settings and playback when switching views. Supply paired desktop and phone captures, anatomy and timing references, known simplifications, performance measurements and integration notes. Add regression cases for rhythm, stenosis, occlusion and synchronisation alongside `node tests/heart-ecg-check.mjs` and `node tests/scenario-check.mjs heart`. Leave promotion to the owner.
+- **Anatomy and motion.** Complete the named branches, including the septal perforators and AV nodal supply. Verify courses, taper, supplied territories and each dominance variant against anatomical references. Check both ostia, the atrial endpoint and the regional wall through contraction, twist and relaxation. Extend the fork tests to cover attachment to the moving tissue and containment of internal branches.
+- **Flow and disease.** Verify beat-by-beat flow and the narrowed lumen through heart rate and contractility changes. Review marker speeds and the distinction between forward and collateral supply at every site. Keep the tests for zero flow through complete blocks.
+- **ECG and owner review.** Review the [strip](lab/heart/README.md) at the bottom of the canvas on a real phone, including during rotation. Check the electrical, mechanical and flow delays against timing references. Check saved settings, shared links and complete exports. Follow the [throat voice-box integration](organs/throat.html) and the promotion checklist below. Keep one simulation and one set of controls. Run `node lab/tests/lab-check.mjs heart`, `node tests/heart-ecg-check.mjs` and `node tests/scenario-check.mjs heart`. Leave promotion to the owner.
 
 ### Owner review — the promoted rides
 

@@ -14,7 +14,8 @@ const { chromium } = require(require.resolve("playwright", { paths: [
   join(execFileSync("npm", ["root", "-g"], {encoding:"utf8"}).trim(), "..")
 ]}));
 // A model in development: import its check from ./<organ>.mjs and add it here, as <organ>: check.
-const checks = {};
+import { checkHeart } from "./heart.mjs";
+const checks = {heart: checkHeart};
 if (!Object.keys(checks).length) { console.log("No model in the lab."); process.exit(); }
 const timed = timingScope(Object.keys(checks), process.argv.slice(2), changedPaths());
 console.log("Timing:", timed.join(", "));
@@ -26,7 +27,7 @@ const server = createServer(async (req, res) => {
   const type = {js:"text/javascript", css:"text/css", html:"text/html"}[path.split(".").pop()];
   try {
     // Pages import the site's version stamp from static/, which sits beside lab/.
-    const data = await readFile(new URL((path.startsWith("/static/") ? "../.." : "..") + path, import.meta.url));
+    const data = await readFile(new URL((path.startsWith("/static/") || path === "/organs/heart.html" ? "../.." : "..") + path, import.meta.url));
     res.writeHead(200, {"Content-Type": type + "; charset=utf-8"}).end(data);
   } catch { res.writeHead(404).end(); }
 });

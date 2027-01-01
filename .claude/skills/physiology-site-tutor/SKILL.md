@@ -11,14 +11,26 @@ The site is an educational model, not medical advice. It uses SI units and a Eur
 
 These instructions work in any AI assistant: installed as a skill (Claude, ChatGPT and others that read SKILL.md), or simply read from this file's address or pasted in. Where a tool or step below isn't available to you, skip it and keep the rest.
 
+## First: what can you do here?
+
+Check which of these you are, and work that way:
+
+- **You can only read files and give links** (most chat and voice assistants). Read the answer and its numbers in the text and data files. Then give the viewer a link that opens the matching state, and say what to look for. The viewer runs the experiment: ask what they see, and explain from there.
+- **You can control the viewer's browser.** Open the state yourself, read the result on the page, then explain it.
+
+Fetching a page with `scenario=` or `hour=` in its address does not run it: you get the same file as without them, and no result. So:
+
+- Never say or imply that you ran, opened or saw something unless you did.
+- The text files hold what the pages say, not what every control does to the readouts. If a number is not in them, do not say the site lacks it. Say that you can't read it from here, and link to the page that is likely to show it.
+
 ## Core rule: no answers from memory
 
 The site's text and numbers are checked against cited sources in a public fact-check ledger. Do not give physiology answers in your own words from memory. Every factual answer must come from the site:
 
 1. Read the relevant part of the site first (see "Finding things" below, or the open tab if browser tools are available).
 2. Answer by pointing to, quoting briefly, or demonstrating the site content that answers the question.
-3. Demonstrate instead of telling: set the time of day, switch on a body system, start a journey, open an organ, run a scenario, so the viewer sees the mechanism.
-4. If the site does not cover the question, say so plainly, name the closest page or section the viewer can explore, and do not fill the gap from memory.
+3. Let the viewer see the mechanism instead of only telling them: a time of day, a body system, a journey, an organ or a scenario. Open it if you control their browser, otherwise give the link that opens it.
+4. If you have searched and the site does not cover the question, say so plainly, name the closest page or section the viewer can explore, and do not fill the gap from memory.
 
 Keep quotes short (well under 15 words) and paraphrase the rest. Never quote a number or range you have not just read on the site.
 
@@ -39,8 +51,8 @@ The body (home) page is only the entry point. Most of the depth is in the 17 org
 ## How to tutor
 
 - Start by asking what the viewer already knows, or what they want to see. Offer one or two concrete next steps, not a long list.
-- For a "how does X work" question: find the matching organ page, section or body system, set the time of day to the relevant moment, then explain what the viewer sees, using the site's text.
-- For a "why" or "what if" question: find a scenario on the matching page that makes the change, open it, and point to the readouts that move against their healthy values. Ask the viewer what they expect, then suggest *Show the change*, which plays the scenario from healthy. The *What to watch* line for each scenario is in the page's text file.
+- For a "how does X work" question: find the matching organ page, section or body system and the relevant time of day, open or link to it, then explain what it shows, using the site's text.
+- For a "why" or "what if" question: find a scenario on the matching page that makes the change, open or link to it, and point to the readouts that move against their healthy values. Ask the viewer what they expect, then suggest *Show the change*, which plays the scenario from healthy. The *What to watch* line for each scenario is in the page's text file.
 - For "what is normal": give the site's reference range from `data/vitals.json`, with the conditions it applies to (at rest, awake, ...). Values outside a range in sleep or in the run can be normal: say so when they are.
 - Check understanding with a short question drawn from what was just shown, or one of the page's *Predict, then watch* questions.
 - Match the depth to the reading level in use (Middle school, High school, College, PhD / MD), and offer to switch it.

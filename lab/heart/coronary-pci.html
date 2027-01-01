@@ -587,6 +587,74 @@ dialog{max-height:90dvh}
 #trendPlay:hover{border-color:var(--mint)}
 .trendTools{margin-left:auto}
 @media(max-width:600px){#trendPlay{order:0}.trendTools{order:1}}
+</style><style>#cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
+#cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
+#cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
+body:not(.catheter) :is(#cathViewer,#cathPanel,#cathHelp),body.catheter main.wrap>:not(#cathViewer,#cathPanel,#analysis),
+body.catheter #save,body.catheter #help>:not(form,#cathHelp){display:none!important}
+#cathViewer{display:flex;align-self:stretch;overflow:hidden;flex-direction:column;background:#101823}
+.filmBar{padding:11px 15px;gap:12px}
+.filmBar strong{margin-right:auto;font-size:15px}
+#projections button{font-size:12px;padding:5px 10px}
+#projections:has(:disabled){display:none}
+#roadmap,#cathPlay,#manipulate button:not(.cathPrimary){border:1px solid #354658;background:#1a2634}
+#roadmap[aria-pressed=true]{border-color:#408981}
+#dragHint{margin:auto;color:#b3c3d2;font-size:13px;text-align:center}
+#cathRate{color:var(--mint);white-space:nowrap;font-variant-numeric:tabular-nums}
+#screen{flex:1;position:relative;min-height:435px;overflow:hidden;background:#080e14}
+#fluoro{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#fluoro:active{cursor:grabbing}
+#screen span{position:absolute;background:#08121bd6;border-radius:5px;padding:5px 9px;left:15px;font:12px/1.35 monospace;pointer-events:none}
+#filmTag{top:14px;color:#d9e7f2}
+#screen #filmStatus{bottom:14px;left:auto;right:14px;color:var(--mint)}
+#cathPanel{padding:20px 22px;display:grid;gap:16px}
+#cathPanel .row{justify-content:space-between;gap:9px}
+#cathSteps{display:flex;list-style:none;padding:0;margin:0;gap:5px;color:var(--muted);font-size:13px}
+#cathSteps li{flex:1;text-align:center;padding-top:7px;border-top:3px solid #334455}
+#cathSteps li.past{border-color:#347e79}
+#cathSteps [aria-current=step]{border-color:var(--mint);color:var(--mint)}
+#instruction{min-height:99px;color:#c4d2e0;line-height:1.55}
+#instruction h3{margin:0 0 4px;color:#fff;font-size:16px}
+#cathPanel output,#waveLabel{color:#8fcbff;font-size:13px;text-align:right}
+#cathPanel input[type=range]{width:100%;margin:5px 0 12px;min-width:0;height:28px;accent-color:var(--mint)}
+#cathPanel .adjust{margin:5px 0 13px}
+#cathPanel .adjust input{margin:0}
+#cathPanel .adjust button{width:57px;flex-shrink:0;padding:4px;font-size:13px}
+#cathPanel [data-turn]{font-size:21px!important}
+#cathPanel .cathPrimary{background:var(--mint);color:#082122;font-weight:650;width:100%;min-height:42px}
+#cathPanel .cathPrimary:enabled:hover{background:#83f5df}
+#cathPanel .cathActions button{flex:1;min-height:42px;padding:8px}
+#cathPanel button:disabled{opacity:.42;cursor:default}
+#cathMonitor{border-top:1px solid var(--edge);padding-top:14px}
+#pressureStrip{display:block;width:100%;height:112px;background:#0a121b;margin-top:9px;border-radius:8px}
+#cathPanel small{color:var(--muted);font-size:12px}
+#cathPanel.contact :is(#waveLabel,#cathTitle),.contact #screen #filmStatus{color:#ffb170}
+@media(max-width:950px){
+  header .slash,header h1{display:none}
+  #cathPanel{gap:12px;padding:15px}
+  #screen{min-height:clamp(280px,44svh,440px)}
+  .filmBar{padding:8px 10px;gap:6px}
+  .filmBar strong{font-size:13px}
+  #projections button,#roadmap,#cathPlay{padding:5px 7px;font-size:12px}
+  #dragHint,#cathRate,#screen span{font-size:11px}
+  #instruction{min-height:0}
+}
+@media(max-width:520px){
+  header .wrap{gap:6px}
+  #cathModes button{font-size:13px;padding:4px 8px}
+  body.catheter main.wrap{margin-top:9px;gap:9px}
+  #cathPanel h2{font-size:16px}
+  #cathPanel .adjust{margin-bottom:7px}
+  #cathPanel .cathActions button{font-size:13px}
+  #cathPanel{gap:10px}
+  #cathNote{font-size:13px}
+  #screen span{left:10px}
+}
+@media(max-width:370px){
+  #cathModes button{font-size:12px;padding-inline:6px}
+  .filmBar:has(#projections :enabled) strong{display:none}
+  #roadmap{margin-left:auto}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -610,10 +678,58 @@ dialog{max-height:90dvh}
 </defs></svg>
 <header><div class="wrap row">
 <a href="https://drtomforce.github.io/HumanPhysiology/lab/index.html" class="brand row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16V10L18 2L33 10V16M3 21V26L18 34L33 26V21M2 18.5H9L12 13L16 25L20 10L24 21L26 18.5H34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg>Heart</a>
-<span class="slash">/</span><h1>Coronary stenting</h1>
+<span class="slash">/</span><h1>PCI</h1>
+<nav id="cathModes" aria-label="PCI exercises">
+<button id="openCath" aria-pressed="false" title="Start a right coronary case">Catheter lab</button>
+<button id="openPCI" aria-pressed="true">Stenting</button>
+</nav>
 <button id="guide" data-icon="book">Model guide</button><button id="reset" data-icon="reset">Reset</button>
 </div></header>
 <main class="wrap">
+<section id="cathViewer" aria-label="Simulated fluoroscopy">
+  <div class="row filmBar">
+    <strong id="fieldName">Right radial access</strong>
+    <div id="projections" role="group" aria-label="Projection">
+      <button data-angle="0" title="Anteroposterior">AP</button>
+      <button data-angle="35" title="Left anterior oblique">LAO</button>
+      <button data-angle="-35" title="Right anterior oblique">RAO</button>
+    </div>
+    <button id="roadmap" aria-pressed="true">Roadmap</button>
+  </div>
+  <div id="screen">
+    <canvas id="fluoro" tabindex="0" aria-label="Catheter view. Use the controls or arrow keys to move the active device."></canvas>
+    <span id="filmTag"></span><span id="filmStatus"></span>
+  </div>
+  <div class="row filmBar">
+    <button id="cathPlay">Pause</button>
+    <span id="dragHint"></span><span id="cathRate"></span>
+  </div>
+</section>
+<section id="cathPanel" aria-label="Catheter controls">
+  <div class="row"><h2>Find the right coronary artery</h2><button id="retry" title="Restart catheter exercise" aria-label="Restart catheter exercise" data-icon="reset"></button></div>
+  <ol id="cathSteps"><li>Wire</li><li>Catheter</li><li>Engage</li><li>Confirm</li></ol>
+  <div id="instruction" role="status"><h3 id="cathTitle"></h3><div id="cathNote"></div></div>
+  <div id="introduce">
+    <div class="row"><label for="cathWire">J-tip wire</label><output for="cathWire" id="wireAt"></output></div>
+    <input id="cathWire" type="range" min="0" max="100" value="0">
+    <div class="row"><label for="cathShaft">Right coronary catheter</label><output for="cathShaft" id="shaftAt"></output></div>
+    <input id="cathShaft" type="range" min="0" max="100" value="0">
+    <button id="feedDevice" class="cathPrimary"></button>
+  </div>
+  <div id="manipulate" hidden>
+    <div class="row"><label for="cathDepth">Shaft movement</label><output id="depthAt" for="cathDepth"></output></div>
+    <div class="row adjust"><button data-shift="-3" aria-label="Withdraw slightly">Pull</button><input id="cathDepth" type="range" min="0" max="100" value="26"><button data-shift="3" aria-label="Advance slightly">Push</button></div>
+    <div class="row"><label for="cathTurn">Rotation</label><output id="turnAt" for="cathTurn"></output></div>
+    <div class="row adjust"><button data-turn="-3" aria-label="Rotate left">↶</button><input id="cathTurn" type="range" min="-90" max="90" value="-82"><button data-turn="3" aria-label="Rotate right">↷</button></div>
+    <div class="row cathActions"><button id="inject">Test contrast</button><button id="toPCI" class="cathPrimary" disabled>RCA stenting →</button></div>
+  </div>
+  <div id="cathMonitor">
+    <div class="row"><strong>Tip pressure</strong><span id="waveLabel"></span></div>
+    <canvas id="pressureStrip" role="img" aria-label="Illustrative catheter pressure and lead II ECG on the same clock"></canvas>
+  </div>
+  <small>Simulated anatomy and device motion. For exploration only.</small>
+</section>
+
 <section id="viewer" aria-label="Interactive coronary arteries">
 <div id="space">
 <canvas id="corCanvas" tabindex="0" role="img" aria-label="Coronary arteries in 3D. Drag or use arrow keys to turn, plus and minus to zoom. Pick a vessel or choose its name in the branch list." data-export-name="Coronary arteries, 3D"></canvas>
@@ -723,14 +839,21 @@ dialog{max-height:90dvh}
 </main>
 <footer class="wrap row"><span id="footerText">Teaching prototype · Illustrative results, schematic devices and compressed time. No patient-specific predictions.</span><button id="save" data-icon="save">Save artery view</button></footer>
 <dialog id="help"><form method="dialog"><button data-icon="close" aria-label="Close guide"></button></form>
-<h2>Stenting the coronary arteries</h2>
+<div id="cathHelp">
+<h2>Finding the right coronary artery</h2>
+<p>This exercise starts with a sheath already at the right wrist and an example narrowing in the proximal right coronary artery (RCA). The wire follows a fixed path through the arm into the ascending aorta. Bring the catheter along the wire, then release its curve.</p>
+<p>The ostium is the opening into the artery. Drag vertically to move the catheter and horizontally to turn it, or use the arrow keys on the image. AP is a frontal projection. LAO and RAO are left and right anterior oblique views of the same geometry. A tip can overlap the opening in one projection and still miss it.</p>
+<p>Roadmap adds an outline and guidance. Test contrast shows a cloud in the aortic root or fills the artery selectively. Simulated wall contact or deep seating flattens the pressure trace and locks contrast. The ECG and pressure run on one clock. Pause shows a still contrast image.</p>
+<p>Opening Catheter lab starts a new RCA case. Stenting opens the separate stent exercise directly. The access wire is removed before engagement. The later coronary wire is a different device.</p>
+<p>Illustrative teaching model only. The path, catheter curve, pressure effects and contrast are schematic. This model cannot establish safe technique, position or injection in a patient.</p>
+</div><h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
 <p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
 <p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
 <p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
-<p>This simplified example assumes a crossable narrowing and an uncomplicated result. It omits access, device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>
+<p>This simplified example assumes a crossable narrowing and an uncomplicated result. The separate Catheter lab covers access. This demonstration omits device sizing, side-branch compromise, clot, tissue injury, poor microvascular reperfusion and late complications. It is for learning the mechanism, not for planning treatment.</p>
 <p>Turn the two arterial trees to see them from inside and out. Pale dots follow forward flow. Vessels farther away look darker. Select a vessel or a name to highlight its course. Use the arrow keys to turn and + or − to zoom.</p>
 <p>The two short open ends mark the origins at the aorta. The right coronary artery (RCA) is rose. The left main usually divides into the red left anterior descending artery (LAD) and the orange circumflex (LCx). The diagonals spread over the front of the left ventricle. Septal branches turn inward between the ventricles.</p>
 <p>Choose Back and change dominance. Watch which tree gives rise to the posterior descending and posterolateral branches. Try a third left main branch or change the origin of the sinus node artery under Anatomical variants.</p>
@@ -1749,9 +1872,7 @@ function createCoronaryModel(node,sim,onSelect){
   function draw(){
     if(!w||!h) return;
     dirty=false;
-    const sq=clamp((126-S.Vlv)/79,-.7,1.4);
-    const kick=S.rhythm==="afib"?0:.09*clamp((S.Pla-6)/6,0,1);
-    for(const v of vessels)pose(v,sq,kick);
+    poseTree();
     centreView();
     F=begin(w,h,centre); scale=F*ratio;
     let x0=W,y0=Y,x1=0,y1=0;
@@ -1858,7 +1979,12 @@ function createCoronaryModel(node,sim,onSelect){
     return true;
   }
   build();
-  return {node,cam,vessels,step,draw,frame,syncOccl,view,zoom,focusPart:select,
+  function poseTree(){
+    const sq=clamp((126-S.Vlv)/79,-.7,1.4);
+    const kick=S.rhythm==="afib"?0:.09*clamp((S.Pla-6)/6,0,1);
+    for(const v of vessels)pose(v,sq,kick);
+  }
+  return {node,cam,vessels,step,draw,frame,toChest,poseTree,syncOccl,view,zoom,focusPart:select,
     toggleVeins(){ /* Arteries only, including when called by the organ host. */ },
     get low(){return low;},get dirty(){return dirty;},get selected(){return selected;},
     get faceCount(){return vessels.reduce((n,v)=>n+v.n-1,0);},
@@ -2391,7 +2517,10 @@ $("rhythm").onchange=e=>{S.rhythm=e.target.value;H.reset();redraw=true;};
 $("activity").onchange=e=>state.phase=e.target.value;
 $("ecgToggle").onclick=()=>showECG(ecg.hidden);
 reduce.addEventListener("change",()=>{spin(false);if(reduce.matches) play(false);});
-$("reset").onclick=()=>location.replace(location.href.split("?")[0]);
+$("reset").onclick=()=>{
+  if(cath.active)cath.mode(true);
+  else location.replace(location.href.split("?")[0]);
+};
 const query=new URLSearchParams(location.search);
 for(const id of ["dom","rhythm","activity","view","layer"]){
   const el=$(id);
@@ -2464,24 +2593,477 @@ $("save").onclick=()=>{
   }finally{delete window.__exportDpr;m.node.__fit();fitECG();redraw=true;}
 };
 const observer=new IntersectionObserver(entries=>{
-  for(const e of entries) if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else if(e.target===chart)trendVisible=e.isIntersecting; else visible=e.isIntersecting;
+  for(const e of entries) if(e.target===$("cathPanel"))panelVisible=e.isIntersecting; else if(e.target===$("fluoro"))filmVisible=e.isIntersecting; else if(e.target===ecg) ecgVisible=e.isIntersecting; else if(e.target===$("cut")) cutVisible=e.isIntersecting; else if(e.target===chart)trendVisible=e.isIntersecting; else visible=e.isIntersecting;
   redraw=true;
 });
-observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));observer.observe(chart);
+let filmVisible=true,panelVisible=true;observer.observe($("cathPanel"));observer.observe($("fluoro"));observer.observe(m.node);observer.observe(ecg);observer.observe($("cut"));observer.observe(chart);
+// A constrained teaching model, not a reconstruction of device mechanics.
+// Device travel and rotation are unitless. Projection never changes contact.
+const cath=(()=>{
+  const film=$("fluoro"), strip=$("pressureStrip"), wire=$("cathWire"), shaft=$("cathShaft");
+  const depth=$("cathDepth"), turn=$("cathTurn"), angles=[...document.querySelectorAll("[data-angle]")];
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  const names=["Radial sheath","Radial artery","Brachial artery","Axillary artery","Subclavian artery","Brachiocephalic trunk","Aortic arch","Ascending aorta"];
+  const stops=[0,5,21,41,53,68,85,94];
+  const locationAt=p=>names[stops.findLastIndex(n=>p>=n)];
+  let active=false,root=false,guide=true,angle=35,confirmed=false,bolus=null,drag=null;
+  let elapsed=0,contact=false,seated=false,feed=null,release=null;
+  const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
+  const pressed=(b,yes)=>b.setAttribute("aria-pressed",yes);
+  function reset(){
+    root=confirmed=false;guide=true;angle=35;bolus=drag=feed=release=null;
+    wire.value=shaft.value=0;depth.value=26;turn.value=-82;
+    update();
+  }
+  function mode(on){
+    active=on;
+    document.body.classList.toggle("catheter",on);
+    pressed($("openCath"),on);pressed($("openPCI"),!on);
+    if(on){
+      // Start a consistent RCA case, including the underlying ECG territory.
+      $("stenWhere").value="rcaProx";
+      $("stenIn").value="80%";
+      showStage(0,true);
+      reset();
+    }else{
+      m.node.__fit();fitECG();
+      redraw=true;
+    }
+  }
+  $("openCath").onclick=()=>{if(!active)mode(true);};
+  $("openPCI").onclick=()=>{if(active)mode(false);};
+  $("retry").onclick=reset;
+  $("cathPlay").onclick=()=>play(state.paused);
+  $("roadmap").onclick=()=>{guide=!guide;update();};
+  for(const button of angles)button.onclick=()=>{angle=+button.dataset.angle;update();};
+
+  // In the root, shaft travel lowers the tip and lets the curve reach
+  // radially. The opening is a small patch on the right anterior sinus.
+  const rad=Math.PI/180, target=-31, radius=.29;
+  const polar=(a,h,r)=>[Math.sin(a*rad)*r,h,Math.cos(a*rad)*r];
+  const mouth=polar(target,0,radius);
+  function geometry(){
+    const d=+depth.value, yaw=-Number(turn.value);
+    const height=(64-d)*.006, reach=.29+(d-64)*.002;
+    const free=polar(yaw,height,reach);
+    const distance=Math.hypot(...free.map((x,i)=>x-mouth[i]));
+    const engaged=distance<.046 && d>=60 && d<=69;
+    const deep=d>69 && Math.abs(yaw-target)<11;
+    const wall=d>=68 && !engaged && !deep;
+    const tip=engaged?mouth:deep?polar(target,-.012,radius+.05):polar(yaw,height,Math.min(radius,reach));
+    return {yaw,height,tip,engaged,deep,wall};
+  }
+  function update(){
+    const w=+wire.value,c=+shaft.value,atRoot=c===100;
+    const g=geometry();
+    contact=root&&(g.deep||g.wall);seated=root&&g.engaged;
+    if(!seated)confirmed=false;
+    const step=root?(confirmed||guide&&seated?3:2):w===100?1:0;
+    for(const [i,li] of [...$("cathSteps").children].entries()){
+      li.classList.toggle("past",i<step);
+      li.setAttribute("aria-current",i===step?"step":"false");
+    }
+    $("introduce").hidden=root;$("manipulate").hidden=!root;
+    for(const b of angles){b.disabled=!root;pressed(b,root?angle===+b.dataset.angle:+b.dataset.angle===0);}
+    pressed($("roadmap"),guide);
+    setText("fieldName",root?"Aortic root":"Right radial access");
+    setText("filmTag",root?"SIM  /  "+angles.find(b=>+b.dataset.angle===angle).textContent+"  ·  ROOT":"SIM  /  AP  ·  ACCESS");
+    setText("dragHint",root?"Drag ↕ to move · ↔ to turn":atRoot?"Wire supports the catheter":"Drag up to advance "+(w===100?"catheter":"wire"));
+    setText("wireAt",root?"Removed":locationAt(w));setText("shaftAt",locationAt(c));
+    // Keep the full scale visible. Clamping in move() enforces the lead.
+    shaft.disabled=w<=4;wire.disabled=c>=96;
+    for(const input of [wire,shaft,depth,turn]){
+      input.style.setProperty("--p",100*(+input.value-input.min)/(input.max-input.min)+"%");
+    }
+    $("feedDevice").disabled=!!feed;
+    setText("feedDevice",atRoot?"Remove wire & view root →":w===100?"Advance catheter →":"Advance wire →");
+    let title,note,status;
+    if(!root){
+      status=atRoot?"Catheter in ascending aorta":w===100?"Catheter · "+locationAt(c):"Wire · "+locationAt(w);
+      if(atRoot){
+        title="Release the catheter curve";
+        note="The wire has kept the tip straight. Remove it in this model to see the right coronary curve form above the aortic root.";
+      }else if(w===100){
+        title="Follow the wire";
+        note="Slide the catheter over the wire into the ascending aorta. Watch the black shaft follow the fine wire around the arch.";
+      }else{
+        title=w?"Follow the arterial route":"Start at the right wrist";
+        note=w?"Trace the J-tip wire from the arm, through the brachiocephalic trunk and arch, into the ascending aorta.":"The radial sheath is in place. Drag the J-tip wire slider or use Advance wire to move through the arterial route in stages.";
+      }
+    }else{
+      const high=+depth.value<60,low=+depth.value>69;
+      const vertical=high?"Above opening":low?"Below opening":"At opening level";
+      const facing=(seated||Math.abs(g.yaw-target)<6)?"Facing opening":g.yaw>target?"Turn ↷":"Turn ↶";
+      setText("depthAt",guide?vertical:"");setText("turnAt",guide?facing:"");
+      if(release!==null){
+        title="Releasing the catheter curve";
+        note="The wire slides back and the tip takes its resting shape.";
+        status="Wire withdrawal";
+      }else if(contact){
+        title=g.deep?"Tip too deep":"Tip against the wall";
+        note="The tip pressure trace is damped. Contrast is locked. Pull back until the pulsatile waveform returns.";
+        status="Damped pressure · contrast locked";
+      }else if(confirmed){
+        title="Selective RCA filling";
+        note="Contrast outlines the right coronary artery and its branches. Replay in another projection or continue to the proximal RCA lesion.";
+        status="RCA confirmed";
+      }else if(seated&&guide){
+        title="Check the catheter position";
+        note="The tip is at the opening and pressure remains pulsatile. Test contrast to see which vessels fill.";
+        status="Tip at RCA opening";
+      }else{
+        title=bolus&&!bolus.selective?"Contrast stays in the root":"Find the RCA opening";
+        note=guide?"Move the tip to the level of the ring and rotate the curve to face it. Change projection to check apparent overlap.":"Use another projection and test contrast to locate the opening. Turn on Roadmap for alignment cues.";
+        status="Searching · aortic root";
+      }
+    }
+    setText("cathTitle",title);setText("cathNote",note);setText("filmStatus",status);
+    $("cathPanel").classList.toggle("contact",contact);
+    $("cathViewer").classList.toggle("contact",contact);
+    $("manipulate").inert=release!==null;
+    $("inject").disabled=contact||release!==null;$("toPCI").disabled=!confirmed;
+    setText("inject",contact?"Locked":confirmed?"Replay contrast":"Test contrast");
+    setText("waveLabel",!root||release!==null?"Wire in place":contact?"Damped":"Pulsatile");
+    redraw=true;
+  }
+  function move(input,value){
+    feed=null;
+    if(input===shaft)value=Math.min(value,+wire.value===100?100:Math.max(0,+wire.value-4));
+    if(input===wire&&+shaft.value)value=Math.max(value,Math.min(100,+shaft.value+4));
+    input.value=value;
+    bolus=null;
+    update();
+  }
+  for(const input of [wire,shaft,depth,turn])input.oninput=()=>move(input,input.value);
+  for(const b of document.querySelectorAll("[data-shift]"))b.onclick=()=>move(depth,+depth.value+Number(b.dataset.shift));
+  for(const b of document.querySelectorAll("[data-turn]"))b.onclick=()=>move(turn,+turn.value+Number(b.dataset.turn));
+  $("feedDevice").onclick=()=>{
+    if(+shaft.value===100){
+      root=true;
+      if(!state.paused&&!reduce.matches)release=S.t;
+      update();return;
+    }
+    const input=+wire.value===100?shaft:wire;
+    const end=[32,62,85,100].find(n=>n>+input.value);
+    if(state.paused||reduce.matches)move(input,end);
+    else{
+      feed={input,end,start:+input.value,time:S.t};
+      update();
+    }
+  };
+  $("inject").onclick=()=>{
+    if(!root||contact||release!==null)return;
+    bolus={time:S.t-(state.paused?1.1:0),selective:seated};
+    confirmed=seated;
+    update();
+    // Keep the short contrast run visible when using controls below a phone viewport.
+    if(film.getBoundingClientRect().top<0)$("cathViewer").scrollIntoView({block:"start"});
+  };
+  $("toPCI").onclick=()=>{
+    if(!confirmed)return;
+    mode(false);m.focusPart("rcaProx");detailView(true);
+    window.scrollTo(0,0);
+  };
+  function control(){return root?depth:+wire.value===100?shaft:wire;}
+  film.onkeydown=e=>{
+    if(release!==null)return;
+    const dx={ArrowLeft:-3,ArrowRight:3}[e.key],dy={ArrowUp:-3,ArrowDown:3}[e.key];
+    if(!dy&&!(root&&dx))return;
+    e.preventDefault();
+    const input=dx?turn:control();
+    move(input,+input.value+(dx||(root?dy:-dy)));
+  };
+  film.onpointerdown=e=>{
+    if(release!==null)return;
+    const input=control();
+    if(drag)return;
+    drag={input,id:e.pointerId,x:e.clientX,y:e.clientY,start:+input.value,rotation:+turn.value};
+    film.setPointerCapture(e.pointerId);
+  };
+  film.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(root)turn.value=drag.rotation+(e.clientX-drag.x)*.65;
+    move(drag.input,drag.start+(e.clientY-drag.y)*(root?.24:-.42));
+  };
+  film.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null;};
+
+  const ctx=film.getContext("2d"), plot=strip.getContext("2d");
+  const plate=document.createElement("canvas"),back=plate.getContext("2d");
+  let key="",W,Ht;
+  function fit(canvas,x){
+    const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2);
+    if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
+      canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
+    }
+    x.setTransform(r,0,0,r,0,0);
+    return [w,h];
+  }
+  function line(x,pts,color,width){
+    x.beginPath();
+    for(const [a,b] of pts)x.lineTo(a,b);
+    x.strokeStyle=color;x.lineWidth=width;x.lineCap=x.lineJoin="round";x.stroke();
+  }
+  function spline(pts){
+    const out=[];
+    for(let i=0;i<pts.length-1;i++){
+      for(let j=0;j<20;j++){
+        out.push(R3D.catmull(pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(pts.length-1,i+2)],j/20));
+      }
+    }
+    return out.concat([pts.at(-1)]);
+  }
+  // AP overview. The extra distal portion accommodates the J tip beyond
+  // the shaft even when both controls read full travel.
+  const path=spline([[132,458,0],[154,370,0],[185,297,0],[210,202,0],[237,119,0],
+    [272,93,0],[333,81,0],[373,110,0],[400,148,0],[396,195,0],[398,255,0]]);
+  function background(){
+    const id=[film.width,film.height,root,angle].join("/");
+    if(id===key)return;
+    key=id;
+    plate.width=film.width;plate.height=film.height;
+    const r=plate.width/W;
+    back.setTransform(r,0,0,r,0,0);
+    const s=root?Math.max(W/700,Ht/490):Math.min(W/610,Ht/505);
+    const g=back.createRadialGradient(W/2,Ht*.46,0,W/2,Ht*.46,Math.max(W*.63,Ht*.74));
+    g.addColorStop(0,"#c0c8cc");g.addColorStop(.58,"#96a0a6");g.addColorStop(.87,"#47535c");g.addColorStop(1,"#17212b");
+    back.fillStyle=g;back.fillRect(0,0,W,Ht);
+    back.save();back.translate(W/2,Ht/2);back.scale(s,s);back.translate(-360,-250);
+    if(root){back.translate(358+angle*3,250);back.scale(1.65,1.65);back.translate(-440,-260);}
+    function bone(pts,width){
+      const p=spline(pts.map(([x,y])=>[x,y,0]));
+      line(back,p,"#eef5ff34",width);line(back,p,"#434e5d23",width*.74);
+    }
+    for(let i=-1;i<13;i++){
+      const y=25+i*40;
+      bone([[425,y],[451,y+2]],35);
+      for(const d of [-1,1]){
+        const a=149-Math.abs(4-i)*5;
+        bone([[440+d*30,y],[440+d*a*.65,y+7],[440+d*a,y+42],[440+d*a*.86,y+78],[440+d*69,y+111]],12);
+      }
+    }
+    bone([[420,102],[340,80],[257,75]],16);
+    bone([[461,102],[539,80],[621,75]],16);
+    bone([[235,116],[207,192],[178,290]],25);
+    bone([[182,306],[159,370],[129,462]],14);
+    bone([[201,309],[181,370],[150,464]],12);
+    bone([[639,116],[669,190],[698,290]],25);
+    back.restore();
+    // Cache grain and the anatomical background at the display resolution.
+    const im=back.getImageData(0,0,plate.width,plate.height);
+    let seed=5;
+    for(let i=0;i<im.data.length;i+=4){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const n=(seed>>>28)-8;
+      for(let j=0;j<3;j++)im.data[i+j]+=n;
+    }
+    back.putImageData(im,0,0);
+  }
+  function label(text,x,y,tx,ty){
+    const size=Math.max(12,12/ctx.getTransform().a*Math.min(devicePixelRatio,2));
+    ctx.font="600 "+size+"px system-ui";
+    const tw=ctx.measureText(text).width;
+    line(ctx,[[tx,ty],[x,y]],"#14242fde",1.3);
+    ctx.fillStyle="#10212ee8";ctx.beginPath();ctx.roundRect(x-7,y-size*.8,tw+14,size*1.65,5);ctx.fill();
+    ctx.fillStyle="#e1fff9";ctx.textBaseline="middle";ctx.fillText(text,x,y);
+  }
+  function device(pts,width){
+    line(ctx,pts,"#f4fcff83",width+2);line(ctx,pts,"#161d25",width);
+    line(ctx,pts,"#657079",width*.34);line(ctx,pts.slice(-4),"#080e15",width+1);
+  }
+  function access(){
+    ctx.save();ctx.translate(W/2,Ht/2);
+    const s=Math.min(W/610,Ht/505);
+    ctx.scale(s,s);ctx.translate(-360,-250);
+    if(guide){
+      line(ctx,path,"#13566455",16);line(ctx,path,"#95fff48c",11);
+      line(ctx,spline([[398,270,0],[399,157,0],[431,131,0],[465,154,0],[474,245,0],[477,420,0]]),"#2854624d",42);
+      line(ctx,[[368,106],[370,39]],"#2854624d",15);
+      line(ctx,[[432,134],[443,40]],"#2854624d",14);
+      line(ctx,[[460,145],[524,90],[597,101]],"#2854624d",14);
+      label("Radial sheath",193,423,131,455);
+      label("Brachial",254,256,199,245);
+      label("Subclavian",198,40,303,85);
+      label("Arch",502,145,435,131);
+      label("Ascending aorta",405,295,398,237);
+    }
+    function portion(tip){
+      const t=tip/100*(path.length-1),k=Math.floor(t),a=path[k],b=path[k+1]||a;
+      return path.slice(0,k+1).concat([[a[0]+(b[0]-a[0])*(t-k),a[1]+(b[1]-a[1])*(t-k)]]);
+    }
+    const p=portion(+wire.value*.91+Math.max(0,+wire.value-90)*.9),q=portion(+shaft.value*.91);
+    const [x,y]=p.at(-1),[u,v]=p.at(-4)||[130,468];
+    const a=Math.atan2(y-v,x-u);
+    for(let j=1;j<=16;j++){
+      const t=j*Math.PI/14;
+      p.push([x+7*(Math.sin(a+t)-Math.sin(a)),y+7*(Math.cos(a)-Math.cos(a+t))]);
+    }
+    line(ctx,p,"#192029",2.5);
+    if(+shaft.value)device(q,6);
+    line(ctx,[[127,476],[139,432]],"#23313d",12);line(ctx,[[127,476],[139,432]],"#8cbfce",5);
+    if(guide){
+      const [x,y]=(+wire.value===100?q:p).at(-1);
+      ctx.strokeStyle="#035c60";ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,15,0,7);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function aorta(X,Y,scale){
+    const g=geometry(),cos=Math.cos(angle*rad),sin=Math.sin(angle*rad);
+    const project=([x,y,z])=>[X+scale*(x*cos-z*sin),Y-scale*y];
+    const [ox,oy]=project(mouth);
+    const age=bolus?S.t-bolus.time:Infinity;
+    const wash=clamp((2.3-age)/.95,0,1);
+    // The projected sinus is a teaching overlay. Only contrast shows
+    // the downstream arteries, projected from the existing posed cast.
+    const rim=[[-.215,1.6],[-.215,.39],[-.23,.2],[-.29,.02],[-.27,-.11],
+      [-.17,-.16],[0,-.12],[.16,-.16],[.27,-.11],[.29,.02],[.23,.2],[.215,.39],[.215,1.6]];
+    const contour=spline(rim.map(([u,h])=>[X+scale*u,Y-scale*h,0]));
+    if(guide){
+      line(ctx,contour,"#185663ad",1.7);ctx.fillStyle="#5ce4d732";ctx.fill();
+      ctx.beginPath();ctx.arc(ox,oy,Math.max(8,scale*.06),0,Math.PI*2);
+      ctx.strokeStyle="#005760";ctx.lineWidth=2.3;ctx.stroke();
+      if(!confirmed)label("RCA ostium",Math.max(13,ox-105),oy+55,ox,oy+9);
+    }
+    if(wash>0){
+      if(bolus.selective)angiogram(project,wash,age,scale);
+      else{
+        const [x,y]=project(g.tip),r=scale*(.18+Math.min(age,1)*.52);
+        ctx.save();ctx.clip(pathFromPoints(contour));
+        const pool=ctx.createRadialGradient(x,y,0,x,y,r);
+        pool.addColorStop(0,"#0e111be6");pool.addColorStop(1,"#252b3800");
+        ctx.globalAlpha=wash;ctx.fillStyle=pool;ctx.fillRect(0,0,W,Ht);ctx.restore();
+        // A nonselective puff can briefly reveal the root silhouette even
+        // without the roadmap. It never counts as selective filling.
+        ctx.save();ctx.globalAlpha=.38*wash;
+        line(ctx,contour,"#192536",2);
+        ctx.restore();
+      }
+    }
+    const curve=[[0,1.8,0],[.015,.83,0],polar(g.yaw,g.height+.4,-.038),
+      polar(g.yaw,g.height+.21,-.076),polar(g.yaw,g.height+.12,-.05),
+      polar(g.yaw,g.height+.04,.07),polar(g.yaw,g.tip[1]+.015,.17),g.tip];
+    if(release!==null){
+      const t=S.t-release,bend=clamp((t-.35)/.48,0,1);
+      const h=g.height-.19+t*.64;
+      if(h<g.height)line(ctx,[project([0,g.height,0]),project([0,h,0])],"#192029",2);
+      for(const p of curve){p[0]*=bend;p[2]*=bend;}
+    }
+    device(spline(curve).map(project),clamp(scale*.036,4,8));
+    if(guide&&release===null){
+      const [x,y]=project(g.tip);
+      ctx.strokeStyle=contact?"#9c3700":seated?"#035c60":"#fff";
+      ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.stroke();
+    }
+  }
+  function pathFromPoints(points){
+    const path=new Path2D();
+    for(const [x,y] of points)path.lineTo(x,y);
+    path.closePath();return path;
+  }
+  function angiogram(project,wash,age,scale){
+    const origin=m.vessels.find(v=>v.id==="rcaProx"),start=new Map();
+    m.poseTree();
+    const [x,y,z]=m.toChest(origin.hp);
+    ctx.save();ctx.globalAlpha=wash;
+    for(const v of m.vessels){
+      if(v.side!=="right")continue;
+      const base=v.parent?start.get(v.parent)+v.parent.distance[v.index]:0;
+      start.set(v,base);
+      let prev;
+      for(let i=0;i<v.n;i++){
+        const d=v.distance[i],along=base+d;
+        if(along>age*5.4)break;
+        const [a,b,c]=m.toChest(v.hp.subarray(i*3,i*3+3));
+        const p=project([mouth[0]+a-x,mouth[1]+b-y,mouth[2]+c-z]);
+        if(i){
+          // Subdivide the lesion so a coarse mobile sample cannot hide it.
+          const span=d-v.distance[i-1],parts=v===origin?10:1;
+          const point=t=>[prev[0]+t*(p[0]-prev[0]),prev[1]+t*(p[1]-prev[1])];
+          for(let j=0;j<parts;j++){
+            const mid=(j+.5)/parts;
+            const t=(d-(1-mid)*span-S.site.lo)/(S.site.hi-S.site.lo);
+            const lumen=v===origin&&t>0&&t<1?1-S.sten*.01*Math.sin(t*Math.PI)**2:1;
+            const radius=v.radius[i-1]+mid*(v.radius[i]-v.radius[i-1]);
+            line(ctx,[point(j/parts),point((j+1)/parts)],"#131625",Math.max(.65,scale*radius*2*lumen));
+          }
+        }
+        prev=p;
+      }
+    }
+    ctx.restore();
+  }
+  function monitor(){
+    const [w,h]=fit(strip,plot);
+    plot.clearRect(0,0,w,h);
+    for(let i=10;i<w;i+=16)line(plot,[[i,0],[i,h]],"#192737",1);
+    for(let i=10;i<h;i+=16)line(plot,[[0,i],[w,i]],"#192737",1);
+    const color=contact?"#ffb170":"#ff8b93";
+    plot.font="600 11px system-ui";
+    plot.fillStyle=color;plot.fillText("P",9,36);
+    plot.fillStyle="#53e0ca";plot.fillText("II",9,88);
+    if(root&&release===null){
+      const r=H.rec,points=[];
+      for(let j=0;j<r.n;j++){
+        const i=(r.i-1-j+r.t.length)%r.t.length;
+        const age=S.t-r.t[i];
+        if(age>1.5)break;
+        const p=contact?72+.14*(r.pao[i]-90):r.pao[i];
+        points.push([w-8-(w-33)*age/1.5,clamp(36-(p-90)*.66,6,56)]);
+      }
+      line(plot,points,color,1.65);
+    }else{
+      plot.fillStyle="#9daebe";plot.fillText("Pressure shown after wire removal",27,36);
+    }
+    sim.trace(plot,25,w-33,S.t-1.5,S.t,t=>91-H.ecg("II",t,H.stFor("II"))*20,"#53e0ca",1.5,1);
+  }
+  function frame(dt,real){
+    elapsed+=real;
+    if(release!==null&&(state.paused||S.t-release>.85)){
+      release=null;
+      update();
+    }
+    if(feed){
+      const {input,start,end,time}=feed;
+      const t=state.paused?1:clamp((S.t-time)/.65,0,1);
+      input.value=start+(end-start)*t*t*(3-2*t);
+      if(t===1)feed=null;
+      update();
+    }
+    if(!redraw&&(!dt||elapsed<1/30))return;
+    elapsed=0;
+    setText("cathPlay",state.paused?"Play":"Pause");
+    setText("cathRate",Math.round(H.beat.hr)+" bpm");
+    [W,Ht]=fit(film,ctx);
+    if(!W||!Ht)return;
+    background();
+    ctx.drawImage(plate,0,0,W,Ht);
+    if(root)aorta(W*.49,Ht*.36,Math.min(W/2.95,Ht/2.9));
+    else access();
+    monitor();
+    if(!ecg.hidden&&(ecgVisible||redraw))drawECG();
+    redraw=false;
+  }
+  new ResizeObserver(()=>{redraw=true;}).observe(film);
+  return {mode,frame,get active(){return active;}};
+})();
+
 let last=0,held=false;
 function frame(now){
   const real=last?Math.min(.05,(now-last)/1000):0;
   last=now;
-  if(!held&&!document.hidden&&(visible||cutVisible||trendVisible||ecgVisible&&!ecg.hidden)){
+  if(!held&&!document.hidden&&(visible||cutVisible||trendVisible||filmVisible||panelVisible||ecgVisible&&!ecg.hidden)){
     const dt=state.paused?0:real*state.speed;
     advanceCase(dt);
-    if(m.frame(dt,real,redraw,visible)) drawPanels();
+    if(cath.active)cath.frame(dt,real);
+    else if(m.frame(dt,real,redraw,visible)) drawPanels();
   }
   requestAnimationFrame(frame);
 }
 window.__heart=H;window.__cor3d=m;
 window.__corLab={state,sim,caseState,stHistory,trend,advanceCase,drawECG,hold(on){held=on;}};
-m.draw();drawPanels();requestAnimationFrame(frame);
+m.draw();drawPanels();
+if(query.get("mode")==="catheter"||location.pathname.endsWith("/catheter-lab.html"))cath.mode(true);
+requestAnimationFrame(frame);
 })();
 </script>
 </body></html>

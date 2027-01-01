@@ -2,6 +2,18 @@
 
 [Try the prototype](coronary-pci.html) · [Original artery viewer](index.html)
 
+## Finding the right coronary artery
+
+[Open the catheter lab](coronary-pci.html?mode=catheter). The exercise assumes right radial access with a sheath already in place. It starts a new example with an 80% diameter narrowing in the proximal RCA. The access path is constrained. Puncture, entry into other vessels, patient-specific arch anatomy, friction, torque transmission, force and device selection are outside this model.
+
+1. Explore the access route with the wire and catheter sliders. The advance button plays one section at a time. When the wire is removed the catheter takes its illustrative curve. The later stent delivery wire is a separate device.
+2. In the root view, drag vertically to move the shaft and horizontally to turn it. The arrow keys work when the image has focus. Compare AP, LAO and RAO. Two points that appear to touch in one projection may be separated in depth. Turn off **Roadmap** to hide the target and alignment hints.
+3. Compare a nonselective contrast cloud with selective filling of the moving right coronary tree. In the simulation, deep seating or wall contact dampens the trace and disables contrast. Leaving the opening clears confirmation. **RCA stenting** carries the same heart clock and lesion into the existing stent close-up. The **Stenting** tab remains available for independent exploration.
+
+The root is a schematic sinus with a single target. The model tests the tip against a small 3D region, independent of camera angle. Shaft travel and rotation are unitless. The pressure strip displays the heart model's aortic pressure history with an illustrative damping effect applied to the displayed window according to current contact. The ECG uses the same clock. Selective contrast travels by cumulative resting distance from the RCA origin through the actual branch attachments, then fades. Paused injections show a still frame. Neither the pressure display nor simulated contrast establishes safe positioning or injection in a patient.
+
+Before extending to other routes or catheter shapes, compare the modeled projections, engagement cues and waveform changes with reviewed angiograms and catheter pressure recordings. The device mechanics and contrast timing have no clinical calibration.
+
 ## The first teaching question
 
 **Why can opening a short narrowing change flow through an entire tree, and why might the ECG lag behind?** The prototype follows a single uncomplicated example of balloon-expandable coronary stenting. The tree shows *where* the intervention acts. A magnified longitudinal section shows *what* changes at that site.
@@ -54,9 +66,11 @@ The ECG uses the original reversible ischaemia signal and its illustrative 2.5 s
 
 ## Verification and reproducibility
 
-The offline prototype uses the existing coronary viewer as its source. It changes no published page. In `pci-source`, run `python3 build.py` to recreate the single HTML file and `node check.cjs` to run the browser checks where Playwright and Chromium are available. The test serves the document from memory with external requests blocked.
+The offline prototype uses the existing coronary viewer as its source. It changes no published page. In `pci-source`, run `python3 build.py` to recreate the single HTML file and run `node check.cjs` and `node cath-check.cjs` for the browser checks where Playwright and Chromium are available. The test serves the document from memory with external requests blocked.
 
-The checks cover the nine selectable targets in three dominance patterns at desktop and mobile widths, plus layout at 320 pixels. They test four placements per target, tracking through rotation and two ventricular volumes, branch flow during inflation, residual area choices, restart, pause, clock continuity and retention of pre-intervention ST samples. Timed checks cover all three hold periods, automatic and early release, the pressure drop, the separation of forward and collateral supply, and delayed recovery of the simulated ST shift. The tests verify implementation behaviour. Patient outcomes and real-world timing remain unvalidated.
+The catheter checks cover constrained wire travel, release, projection changes, missed engagement, wall contact, deep seating, contrast washout and the handoff to stenting. They exercise desktop, 390 and 320 pixel layouts.
+
+The stenting checks cover the nine selectable targets in three dominance patterns at desktop and mobile widths, plus layout at 320 pixels. They test four placements per target, tracking through rotation and two ventricular volumes, branch flow during inflation, residual area choices, restart, pause, clock continuity and retention of pre-intervention ST samples. Timed checks cover all three hold periods, automatic and early release, the pressure drop, the separation of forward and collateral supply, and delayed recovery of the simulated ST shift. The tests verify implementation behaviour. Patient outcomes and real-world timing remain unvalidated.
 
 ## Review references
 

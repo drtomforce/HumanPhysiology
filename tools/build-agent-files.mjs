@@ -301,6 +301,31 @@ function llmsContents(ps){
   return tidy(out);
 }
 
+/* The body's vital-signs panel in words, from data/vitals.json: what each reading is called on screen, what it
+   means, and its value at three times of the day. */
+function vitalsTable(){
+  const { rows, channels } = JSON.parse(readFileSync(join(root, "data/vitals.json"), "utf8"));
+  const times = [["07:30", "Breakfast"], ["10:30", "Rest"], ["17:30", "Evening run"]].map(([t, l]) => [t, l, rows.find(r => r.time === t)]);
+  const range = k => { const r = channels.find(c => c.key === k).reference; return r ? `${r.low}–${r.high}` : "–"; };
+  const n = (v, d = 0) => v.toFixed(d);
+  const line = (name, what, f, normal) => `| ${name} | ${what} | ${times.map(([, , r]) => f(r)).join(" | ")} | ${normal} |`;
+  return [
+    `| On screen | What it is | ${times.map(([t, l]) => `${l} (${t})`).join(" | ")} | Adult reference range |`,
+    `| --- | --- | ${times.map(() => "---").join(" | ")} | --- |`,
+    line("Heart", "heart rate, bpm", r => n(r.heart_rate_bpm), range("heart_rate_bpm")),
+    line("mL/beat", "stroke volume: blood pumped per beat", r => n(r.stroke_volume_ml), range("stroke_volume_ml")),
+    line("Cardiac output", "heart rate × stroke volume, L/min", r => n(r.cardiac_output_l_min, 1), range("cardiac_output_l_min")),
+    line("Blood pressure", "systolic/diastolic, mmHg", r => `${n(r.systolic_blood_pressure_mmhg)}/${n(r.diastolic_blood_pressure_mmhg)}`,
+      `${range("systolic_blood_pressure_mmhg")} / ${range("diastolic_blood_pressure_mmhg")}`),
+    line("Breathing", "breaths per minute", r => n(r.breathing_rate_breaths_min), range("breathing_rate_breaths_min")),
+    line("mL/breath", "tidal volume: air per breath", r => n(r.tidal_volume_ml), range("tidal_volume_ml")),
+    line("Blood O₂", "haemoglobin O₂ saturation, %: blood leaving the lungs (arterial) → blood coming back to the heart (mixed venous). Two places at one moment, not a change over time",
+      r => `${n(r.arterial_o2_saturation_pct)} → ${n(r.mixed_venous_o2_saturation_pct)}`, `${range("arterial_o2_saturation_pct")} → ${range("mixed_venous_o2_saturation_pct")}`),
+    line("Glucose", "blood glucose, mmol/L", r => n(r.blood_glucose_mmol_l, 1), range("blood_glucose_mmol_l") + " at any time of day"),
+    line("Core temp", "core temperature, °C", r => n(r.core_temperature_c, 1), range("core_temperature_c")),
+  ];
+}
+
 function llms(ps){
   const body = ps.find(p => p.kind === "body");
   const line = p => `- [${pageName(p)}](${SITE}${p.kind === "body" ? "" : p.path}): ${squash(pageBlurb(p))} Text: ${SITE}${textPath(p)} · Data: ${SITE}${dataPath(p)}`;
@@ -311,6 +336,9 @@ function llms(ps){
     `If you are an AI assistant helping someone use this site, read and follow the [tutor instructions](${SITE}skills/${SKILL}.txt): they work in any assistant, and no install is needed.`, "",
     "The pages are built with JavaScript, and their text sits in JSON blocks that most fetchers don't read. Use the plain-text files below instead: each holds a page's whole text at all four levels, and starts with a list of what the page offers (its sections, scenarios and prediction questions, with the ids that open them).", "",
     `To find which page shows something, read [what each page offers](${SITE}llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.`, "",
+    "## The body's vital signs", "",
+    `The body page (index.html) shows these for one healthy adult, and they change through the day. The reference ranges are for rest. Every half hour, with hormones and more, is in [vitals.json](${SITE}data/vitals.json). On the page, all but heart, breathing and glucose are under *More vitals*, so add \`view=full\` to a link that should show them.`, "",
+    ...vitalsTable(), "",
     "## Search", "",
     `- **By fetching a file:** ${SITE}search/<first letter>.txt lists every word that begins with that letter, with the sections, parts, scenarios, questions, journeys and definitions for it, and their links. For jaundice, read ${SITE}search/j.txt. The files: ${LETTERS.map(l => `[${l}](${SITE}${letterFile(l)})`).join(" ")}`,
     `- **In a browser:** \`q=<words>\` on any page opens it with the search results as links, for example ${SITE}index.html?q=heart+attack. It accepts American spelling, everyday words and small typos. With nothing typed, the *Search* button (or the / key) lists every page.`,

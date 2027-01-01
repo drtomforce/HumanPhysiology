@@ -10,6 +10,22 @@ The pages are built with JavaScript, and their text sits in JSON blocks that mos
 
 To find which page shows something, read [what each page offers](https://drtomforce.github.io/HumanPhysiology/llms-contents.txt) first: the same lists for every organ page and exploration in one file. The organ pages and explorations go far beyond their one-line summaries below.
 
+## The body's vital signs
+
+The body page (index.html) shows these for one healthy adult, and they change through the day. The reference ranges are for rest. Every half hour, with hormones and more, is in [vitals.json](https://drtomforce.github.io/HumanPhysiology/data/vitals.json). On the page, all but heart, breathing and glucose are under *More vitals*, so add `view=full` to a link that should show them.
+
+| On screen | What it is | Breakfast (07:30) | Rest (10:30) | Evening run (17:30) | Adult reference range |
+| --- | --- | --- | --- | --- | --- |
+| Heart | heart rate, bpm | 75 | 69 | 152 | 60–100 |
+| mL/beat | stroke volume: blood pumped per beat | 71 | 70 | 106 | 60–100 |
+| Cardiac output | heart rate × stroke volume, L/min | 5.4 | 4.9 | 16.1 | 4–8 |
+| Blood pressure | systolic/diastolic, mmHg | 122/78 | 118/76 | 165/76 | 90–120 / 60–80 |
+| Breathing | breaths per minute | 15 | 14 | 26 | 12–20 |
+| mL/breath | tidal volume: air per breath | 500 | 500 | 1850 | – |
+| Blood O₂ | haemoglobin O₂ saturation, %: blood leaving the lungs (arterial) → blood coming back to the heart (mixed venous). Two places at one moment, not a change over time | 98 → 72 | 98 → 69 | 97 → 33 | 95–100 → 65–75 |
+| Glucose | blood glucose, mmol/L | 5.5 | 5.0 | 5.1 | 4–7.8 at any time of day |
+| Core temp | core temperature, °C | 36.6 | 36.9 | 37.9 | 36.5–37.5 |
+
 ## Search
 
 - **By fetching a file:** https://drtomforce.github.io/HumanPhysiology/search/<first letter>.txt lists every word that begins with that letter, with the sections, parts, scenarios, questions, journeys and definitions for it, and their links. For jaundice, read https://drtomforce.github.io/HumanPhysiology/search/j.txt. The files: [a](https://drtomforce.github.io/HumanPhysiology/search/a.txt) [b](https://drtomforce.github.io/HumanPhysiology/search/b.txt) [c](https://drtomforce.github.io/HumanPhysiology/search/c.txt) [d](https://drtomforce.github.io/HumanPhysiology/search/d.txt) [e](https://drtomforce.github.io/HumanPhysiology/search/e.txt) [f](https://drtomforce.github.io/HumanPhysiology/search/f.txt) [g](https://drtomforce.github.io/HumanPhysiology/search/g.txt) [h](https://drtomforce.github.io/HumanPhysiology/search/h.txt) [i](https://drtomforce.github.io/HumanPhysiology/search/i.txt) [j](https://drtomforce.github.io/HumanPhysiology/search/j.txt) [k](https://drtomforce.github.io/HumanPhysiology/search/k.txt) [l](https://drtomforce.github.io/HumanPhysiology/search/l.txt) [m](https://drtomforce.github.io/HumanPhysiology/search/m.txt) [n](https://drtomforce.github.io/HumanPhysiology/search/n.txt) [o](https://drtomforce.github.io/HumanPhysiology/search/o.txt) [p](https://drtomforce.github.io/HumanPhysiology/search/p.txt) [q](https://drtomforce.github.io/HumanPhysiology/search/q.txt) [r](https://drtomforce.github.io/HumanPhysiology/search/r.txt) [s](https://drtomforce.github.io/HumanPhysiology/search/s.txt) [t](https://drtomforce.github.io/HumanPhysiology/search/t.txt) [u](https://drtomforce.github.io/HumanPhysiology/search/u.txt) [v](https://drtomforce.github.io/HumanPhysiology/search/v.txt) [w](https://drtomforce.github.io/HumanPhysiology/search/w.txt) [x](https://drtomforce.github.io/HumanPhysiology/search/x.txt) [y](https://drtomforce.github.io/HumanPhysiology/search/y.txt) [z](https://drtomforce.github.io/HumanPhysiology/search/z.txt)

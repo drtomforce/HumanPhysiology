@@ -1623,7 +1623,7 @@ html.rm *{ animation:none !important; transition:none !important; }
       <p id="sceneNow" hidden></p>
       <div class="moment" aria-live="polite">
         <p class="moment-time" id="mTime">07:30</p>
-        <p class="moment-phase" id="mPhase">Rest</p>
+        <p class="moment-phase" id="mPhase">Meal</p>
         <p class="moment-note" id="mNote"></p>
         <button type="button" class="cond-pill" id="condPill" hidden><span></span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
@@ -1653,14 +1653,14 @@ html.rm *{ animation:none !important; transition:none !important; }
       </button>
     </div>
     <div class="vitals" id="vitals" aria-label="Vital signs">
-      <div class="vt"><div class="vt-top"><span class="vt-label">Heart</span><canvas id="ecg" aria-hidden="true"></canvas></div><div class="vt-val"><b id="vHr">70</b><span>bpm</span></div><div class="vt-sub" id="vSv" title="Stroke volume: blood pumped per beat">70 mL/beat</div></div>
-      <div class="vt"><div class="vt-top"><span class="vt-label">Breathing</span><span class="breath" aria-hidden="true"><i id="vBrDot"></i></span></div><div class="vt-val"><b id="vBr">14</b><span>/min</span></div><div class="vt-sub" id="vVt" title="Tidal volume: air per breath">500 mL/breath</div></div>
-      <div class="vt"><div class="vt-top"><span class="vt-label">Glucose</span><svg class="gtrace" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true" id="vGluSvg"></svg></div><div class="vt-val"><b id="vGlu" data-units-num="glucose">5.0</b><span data-units-label="glucose">mmol/L</span></div><div class="vt-sub" title="Usual fasting range">fasting <span data-units-num="glucose">4.0–5.5</span></div></div>
-      <div class="vt"><div class="vt-top"><span class="vt-label">Core temp</span></div><div class="vt-val"><b id="vTemp" data-units-num="temperature">36.8</b><span data-units-label="temperature">°C</span></div><div class="tbar" aria-hidden="true"><i id="vTempMk"></i></div></div>
+      <div class="vt"><div class="vt-top"><span class="vt-label">Heart</span><canvas id="ecg" aria-hidden="true"></canvas></div><div class="vt-val"><b id="vHr">75</b><span>bpm</span></div><div class="vt-sub" id="vSv" title="Stroke volume: blood pumped per beat">71 mL/beat</div></div>
+      <div class="vt"><div class="vt-top"><span class="vt-label">Breathing</span><span class="breath" aria-hidden="true"><i id="vBrDot"></i></span></div><div class="vt-val"><b id="vBr">15</b><span>/min</span></div><div class="vt-sub" id="vVt" title="Tidal volume: air per breath">500 mL/breath</div></div>
+      <div class="vt"><div class="vt-top"><span class="vt-label">Glucose</span><svg class="gtrace" viewBox="0 0 96 22" preserveAspectRatio="none" aria-hidden="true" id="vGluSvg"></svg></div><div class="vt-val"><b id="vGlu" data-units-num="glucose">5.5</b><span data-units-label="glucose">mmol/L</span></div><div class="vt-sub" title="Usual fasting range">fasting <span data-units-num="glucose">4.0–5.5</span></div></div>
+      <div class="vt"><div class="vt-top"><span class="vt-label">Core temp</span></div><div class="vt-val"><b id="vTemp" data-units-num="temperature">36.6</b><span data-units-label="temperature">°C</span></div><div class="tbar" aria-hidden="true"><i id="vTempMk"></i></div></div>
       <div class="vt vt-wide vt-circ">
-        <span class="vt-label">Blood pressure</span><div class="vt-val"><b id="vBp">118/76</b><span>mmHg</span></div>
-        <span class="vt-label" title="Cardiac output: heart rate × stroke volume">Cardiac output</span><div class="vt-val"><b id="vCo">4.9</b><span>L/min</span></div>
-        <span class="vt-label" title="Haemoglobin O₂ saturation leaving the lungs (arterial) → coming back to the heart (mixed venous)">Blood O₂</span><div class="vt-val"><b id="vSat">97 → 71</b><span>%</span></div>
+        <span class="vt-label">Blood pressure</span><div class="vt-val"><b id="vBp">122/78</b><span>mmHg</span></div>
+        <span class="vt-label" title="Cardiac output: heart rate × stroke volume">Cardiac output</span><div class="vt-val"><b id="vCo">5.4</b><span>L/min</span></div>
+        <span class="vt-label" title="Haemoglobin O₂ saturation leaving the lungs (arterial) → coming back to the heart (mixed venous)">Blood O₂</span><div class="vt-val"><b id="vSat">98 → 72</b><span>%</span></div>
       </div>
       <div class="vt vt-wide">
         <span class="vt-label">Insulin</span><div class="hbar"><i id="hIns"></i></div>

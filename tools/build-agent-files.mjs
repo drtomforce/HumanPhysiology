@@ -314,7 +314,7 @@ function settings(p){
   for (const m of src.matchAll(/\[([^\]]*)\]\.forEach\(k => \{? ?if \([PQ]\.get\(k\)/g)) for (const k of m[1].matchAll(/"(\w+)"/g)) taken.add(k[1]);
   const wrong = [...[...taken].filter(k => !about[k]).map(k => `${k} is missing`), ...Object.keys(about).filter(k => !html.includes(`"${k}"`) && !taken.has(k)).map(k => `${k} is not on the page`)];
   if (wrong.length){ console.error(`tools/link-settings.json, ${page}: ${wrong.join("; ")}`); process.exit(2); }
-  const defaults = (html.match(/const DEFAULTS = \{([\s\S]*?)\n?\};/) || [])[1] || "";
+  const defaults = ["DEFAULTS", "DEF"].map(n => (html.match(new RegExp(`const ${n} = \\{([\\s\\S]*?)\\n?\\};`)) || [])[1] || "").join(" ");
   return Object.entries(about).map(([k, v]) => {
     const [values, text] = v.includes(" | ") ? v.split(" | ") : [ranges[k], v];
     if (!values){ console.error(`tools/link-settings.json, ${page}: ${k} needs its values or range`); process.exit(2); }

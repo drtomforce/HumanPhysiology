@@ -513,21 +513,21 @@ https://drtomforce.github.io/HumanPhysiology/explore/shock.html?<setting>=<value
 - `sev` = 10–100 (usual 50): severity, %; needs type, like everything below
 - `cause` = tamp (tamponade), ptx (tension pneumothorax), pe (lung clot): for type=obstr
 - `src` = lung, abdo: infection, for type=septic
-- `ongo` = 0–20: bleeding goes on, mL/min
-- `stop` = 15–360: bleeding stopped at, min; needs ongo
-- `reflex` = 0–100: baroreflex, % (low: a β-blocker)
-- `tstart` = 0–180: treatment starts at, min
-- `fluid` = 0–4000: saline, mL
-- `blood` = 0–6: units of red cells
-- `nora` = 0–0.5: noradrenaline, µg/kg/min
-- `titr` = 0–1: 1 is noradrenaline adjusted to a target
-- `target` = 55–85: that target, mean pressure in mmHg
-- `ino` = 0–10: dobutamine, µg/kg/min
-- `adr` = 0–4: doses of adrenaline, for type=ana
-- `relieve` = 0–1: 1 is the obstruction relieved
-- `plr` = 0–1: 1 is legs raised
-- `plrt` = 0–360: legs raised at, min; needs plr=1
-- `abx` = 0–360: antibiotics at, min, for type=septic
-- `drain` = 0–360: infection drained at, min, for src=abdo
-- `avp` = 0–1: 1 is vasopressin
-- `hc` = 0–1: 1 is hydrocortisone
+- `ongo` = 0–20 (usual 0): bleeding goes on, mL/min
+- `stop` = 15–360 (usual 360): bleeding stopped at, min (360: never); needs ongo
+- `reflex` = 0–100 (usual 100): baroreflex, % (low: a β-blocker)
+- `tstart` = 0–180 (usual 60): treatment starts at, min
+- `fluid` = 0–4000 (usual 0): saline, mL
+- `blood` = 0–6 (usual 0): units of red cells
+- `nora` = 0–0.5 (usual 0): noradrenaline, µg/kg/min
+- `titr` = 0–1 (usual 0): 1 is noradrenaline adjusted to a target
+- `target` = 55–85 (usual 65): that target, mean pressure in mmHg
+- `ino` = 0–10 (usual 0): dobutamine, µg/kg/min
+- `adr` = 0–4 (usual 0): doses of adrenaline, for type=ana
+- `relieve` = 0–1 (usual 0): 1 is the obstruction relieved
+- `plr` = 0–1 (usual 0): 1 is legs raised
+- `plrt` = 0–360 (usual 30): legs raised at, min; needs plr=1
+- `abx` = 0–360 (usual 360): antibiotics at, min (360: never), for type=septic
+- `drain` = 0–360 (usual 360): infection drained at, min (360: never), for src=abdo
+- `avp` = 0–1 (usual 0): 1 is vasopressin
+- `hc` = 0–1 (usual 0): 1 is hydrocortisone

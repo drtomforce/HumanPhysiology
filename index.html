@@ -41,7 +41,7 @@ window.loadBodyText = (() => {
   let p = null;
   return () => p = p || new Promise((ok, no) => {
     const s = document.createElement("script"), fail = () => { p = null; s.remove(); no(new Error("static/body-text.js did not load")); };
-    s.src = "static/body-text.js?v=c9b0789f2e";
+    s.src = "static/body-text.js?v=3083084652";
     s.onload = () => window.BODY_TEXT ? ok(window.BODY_TEXT) : fail();
     s.onerror = fail;
     document.head.appendChild(s);
@@ -133,7 +133,11 @@ if (/[?&](topic|ride|guide)=/.test(location.search)) window.loadBodyText().catch
                    light (a photon to the visual cortex, and the pupil reflex) and
                    sound (a spoken word to the auditory cortex); text in CONTENT.<kind>.
 
- 3. STORE           Single source of truth {hour, level, topic, playing, shown, live,
+                   CONDS lists the conditions (an asthma attack, a heart attack…): each
+                   changes the day's channels before Physio.at() derives the rest, so
+                   vitals, systems and exports follow; text in CONTENT.conditions.
+
+ 3. STORE           Single source of truth {hour, level, topic, cond, playing, shown, live,
                    follow, followSeg, impulse, impulseSeg, cascade, cascadeSeg, breath,
                    breathSeg, bite, biteSeg, drop, dropSeg, infection, infectionSeg,
                    step, stepSeg, heat, heatSeg, cycle, cycleSeg, calcium, calciumSeg, platelet,
@@ -1048,6 +1052,31 @@ figure.ill svg{ display:block; width:100%; height:auto; }
 .sys-card .depth{ margin-top:12px; }
 .sys-card .hint{ margin:12px 0 0; font-size:12.5px; }
 .stage-card .text{ margin:0; font-size:15px; }
+/* a condition for the whole body (CONDS) */
+.cond-card{ margin:0 0 24px; padding:16px 18px 14px; border-radius:14px; background:var(--bg); border-left:4px solid var(--accent); }
+.cond-card:focus{ outline:none; }
+.cond-card .sys-head{ flex-wrap:wrap; }
+.cond-card .reading{ margin:10px 0 14px; }
+.cond-card .reading p.text{ font-size:15.5px; }
+.cond-look{ margin:0; font-size:14.5px; font-weight:600; line-height:1.45; }
+.cond-card .hint{ margin:10px 0 0; font-size:12.5px; }
+.cond-card .deep-link + .hint{ margin-bottom:16px; }
+.cond-rows{ list-style:none; margin:6px 0 0; padding:0; font-size:13.5px; }
+.cond-rows li{ display:grid; grid-template-columns:minmax(0,1fr) auto 96px; gap:10px; align-items:baseline; padding:4px 0; border-top:1px solid var(--line); }
+.cond-rows b{ font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.cond-rows small{ font-size:11.5px; font-weight:400; color:var(--muted); }
+.cond-rows i{ font-style:normal; font-size:12px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+.cond-hint{ margin:0 0 8px; font-size:13.5px; color:var(--muted); }
+.cond-pick{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 22px; }
+.cond-card .cond-pick{ margin-bottom:0; }
+.cond-does{ margin:10px 0 12px; padding:8px 12px; border-left:3px solid var(--accent); background:var(--surface-2); border-radius:0 10px 10px 0; font-size:14px; line-height:1.5; }
+.cond-pill{ display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:6px 12px; border:1px solid var(--accent); border-radius:999px; background:var(--surface); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; pointer-events:auto; }
+.cond-pill[hidden]{ display:none; }
+.cond-pill:hover{ background:var(--surface-2); }
+.vt-val.up::after, .vt-val.down::after{ font-size:9px; color:var(--accent); align-self:center; }
+.vt-val.up::after{ content:"▲"; content:"▲" / "higher than healthy"; }
+.vt-val.down::after{ content:"▼"; content:"▼" / "lower than healthy"; }
+.sched button:disabled, .tabs button:disabled{ opacity:.45; cursor:not-allowed; }
 .term{ border:0; background:none; padding:0; font:inherit; color:inherit; cursor:help; text-decoration:underline; text-decoration-style:dotted; text-decoration-color:var(--line-strong); text-underline-offset:3px; text-decoration-thickness:1.5px; }
 .term:hover{ text-decoration-color:var(--ink); }
 .tip-keys{ display:block; margin-top:4px; font-size:.86em; opacity:.75; }
@@ -1338,6 +1367,8 @@ header.top.hf7 .brand-title{ position:absolute; width:1px; height:1px; overflow:
 .phone .moment{ left:0; right:0; top:0; height:var(--bar-top); max-width:none; display:flex; align-items:center; gap:12px; padding:0 14px; border-bottom:1px solid var(--line); background:var(--bg); }
 .phone .moment-time{ font-size:30px; line-height:1; }
 .phone .moment-phase{ margin:0; }
+.phone .cond-pill{ margin:0; padding:5px 10px; font-size:12.5px; white-space:nowrap; }
+.phone .moment:has(.cond-pill:not([hidden])) .moment-note{ display:none; }
 .phone .moment-note{ display:block; flex:1; min-width:0; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .phone .back{ top:6px; right:10px; min-height:34px; }
 .phone .journey{ top:calc(var(--bar-top) + 8px); }
@@ -1594,6 +1625,7 @@ html.rm *{ animation:none !important; transition:none !important; }
         <p class="moment-time" id="mTime">07:30</p>
         <p class="moment-phase" id="mPhase">Rest</p>
         <p class="moment-note" id="mNote"></p>
+        <button type="button" class="cond-pill" id="condPill" hidden><span></span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
       <div class="journey" id="journey" aria-live="polite"></div>
       <div class="journey" id="impulseCard" aria-live="polite"></div>
@@ -4179,6 +4211,7 @@ const BodyText = (() => {
     ready = true; say("");
     Glossary.build();
     const f = next; next = null;
+    Controls.sync(store.get());        /* a condition's name and note */
     Panel.render(store.get(), true);   /* the glossary's links in the text on screen */
     if (f) f();
   }
@@ -4189,9 +4222,11 @@ const BodyText = (() => {
     clearTimeout(slow); slow = setTimeout(() => say(STRINGS.textLoading), 250);
     load().catch(() => { if (next) say(STRINGS.textFailed); });
   }
+  /* a short message in the same place */
+  function flash(t){ say(t); slow = setTimeout(() => say(""), 6000); }
   /* back online: open what was asked for, or just fetch the text */
   addEventListener("online", () => { if (!ready) next ? need(next) : load().catch(() => {}); });
-  return { need, load: () => load().catch(() => {}), get ready(){ return ready; },
+  return { need, flash, load: () => load().catch(() => {}), get ready(){ return ready; },
            first: f => (...a) => need(() => f(...a)) };
 })();
 const HOUR_NOTES = readJSON("body-hours");
@@ -4342,6 +4377,8 @@ const ORGAN_SYSTEMS = {
   blood: ["circulatory", "immune", "respiratory"], reproductive: ["reproductive", "endocrine", "nervous", "circulatory"]
 };
 
+/* the condition the whole body has now (an entry of CONDS), or null for the healthy day: set from store.cond */
+let condNow = null;
 /* The day plan. Anything not listed is "rest". */
 const SCHEDULE = [
   { label: "Sleep", phase: "sleep", from: 23, to: 6.5, at: 3 },
@@ -4351,12 +4388,27 @@ const SCHEDULE = [
   { label: "Dinner", phase: "meal", from: 19, to: 20.25, at: 19.5 }
 ];
 const inRange = (h, a, b) => a <= b ? h >= a && h < b : h >= a || h < b;
-function phaseAt(h){ h = wrapH(h); for (const e of SCHEDULE) if (inRange(h, e.from, e.to)) return e.phase; return "rest"; }
+/* a condition with no run (CONDS) turns the run's hours into rest */
+function phaseAt(h, cond = condNow){ h = wrapH(h); for (const e of SCHEDULE) if (inRange(h, e.from, e.to)) return e.phase === "exercise" && cond && cond.noRun ? "rest" : e.phase; return "rest"; }
 
 const STRINGS = {
   introTitle: "A day in the life of your body",
   introLede: "Scrub through the day, or press play. Watch heart rate, breathing and blood sugar rise and fall from sleep to breakfast to an evening run. Switch body systems on and off: blood, nerves, hormones, air, food, urine, immune cells, muscles and bones, the skin, and the hormones of reproduction. Then pick an organ to look closer. Everything is explained at four depths, from first curiosity to current research.",
   schedule: "Today’s plan: tap to jump",
+  conds: "When something goes wrong",
+  condsHint: "Give the whole body a condition and watch every vital sign and body system answer.",
+  condOther: "Try another",
+  condOff: "Back to the healthy day",
+  condRead: "What changes at this hour",
+  condHealthy: v => `healthy ${v}`,
+  condSame: "as in health",
+  condSystems: "Switch to another body system to see what this does to it. The longer texts below describe the healthy day.",
+  condTopic: name => `${name}: the picture follows it, and the text describes the healthy body.`,
+  condHeld: "Held still: each hour shows the same state at that time of day, not how it starts or ends. Simplified for teaching; not medical advice.",
+  condWhy: { lungs: "See it in the lungs", heart: "See it in the heart", kidneys: "See it in the kidneys", skin: "See it in the skin" },
+  condWhyBlurb: "The organ’s own page, with this condition set and the controls to change it",
+  noRun: "No run with this condition",
+  runBack: "This journey needs the evening run, so the body is healthy again.",
   explore: "Look closer",
   everyday: "Everyday questions",
   hint: "Tip: dotted words have short definitions. Hover or tap them. Values are typical for a healthy adult.",
@@ -4712,6 +4764,110 @@ function sampleKF(kf, h){
   const t = tb > ta ? clamp((h - ta) / (tb - ta)) : 0;
   return lerp(a[1], b[1], smooth(t));
 }
+/* ---------- conditions: a scenario for the whole body (?cond=<id>, store.cond) ----------
+   Each one changes the day's channels before Physio.at() derives the rest, so the vitals, the body systems and the
+   Export menu's curves all follow. Each is held still: every hour shows the same state at that time of day, not how
+   it began or how it ends. Text: CONTENT.conditions[id].
+     page, query   the page whose own model shows the condition (its link in the card)
+     sys           the body system to watch first
+     hour(h)       the hour to move the clock to when it is picked, or null to stay
+     noRun         too ill to run: 17:00–18:15 is spent at rest (REST_TO)
+     st            ST elevation on the ECG trace, relative to the R wave
+     show          the readouts that tell its story (EXPORT_VITALS keys), besides the usual ones
+     kf            keyframes that replace PHYSIO's
+     day(o, ref)   changes the sampled channels o in place; ref is the healthy core temperature at that hour.
+                   Returns what the derived values need: symp (added to sympathetic tone), paco2 (mmHg added),
+                   aa (mmHg added to the A–a gradient), renin (added), gfr, urine, motility (factors), bed (a factor
+                   for each organ's share of the flow), air (°C) and rh around the body, dry (a factor for dry heat
+                   loss), evapMax (W), muscleVO2 (mL/min added), sweatRate (L/h), goose, lymph (a factor)
+   The sizes are typical teaching values: in an attack, a heart attack or a heat stroke people differ widely. */
+const CONDS = [
+  /* a moderate attack, as on the lungs page: PaCO₂ 34, PaO₂ ~76 mmHg, SpO₂ 95%. The rate (22/min) and the pulse (~100)
+     are typical of a moderate attack (an acute severe one is ≥25/min and ≥110/min: BTS/SIGN); the lungs page's
+     chemoreflex alone gives 15/min. Breaths are smaller, and the out-breath is longer (ti). */
+  { id: "asthma", page: "lungs", query: "scenario=asthma", sys: "respiratory", noRun: true, hour: () => null, show: ["paco2", "pao2", "adrenaline"],
+    day(o){
+      o.breathRate += 8; o.tidalVol *= .82; o.ti = .3; o.vo2 *= 1.1; o.spo2 -= 2.5;
+      o.heartRate += 26; o.strokeVol *= .9; o.sbp += 8; o.dbp += 2;
+      o.adrenaline += .3; o.cortisol += .2; o.lactate += .3;
+      return { symp: .25, paco2: -6, aa: 25 };
+    } },
+  /* a large anterior infarct in its first hours: pressure −14/−2 mmHg and cardiac output ~10% down, as on the heart
+     page (anteriorMI), which has no reflexes; here pain and the baroreflex also raise the rate by 24, so the same output
+     takes a stroke volume a third smaller. The trace shows the ST elevation as a chest lead (V3) would: lead II may show
+     none in an anterior infarct. */
+  { id: "infarct", page: "heart", query: "scenario=anteriorMI", sys: "circulatory", noRun: true, hour: () => null, st: .34, show: ["lactate", "svo2", "adrenaline", "glucose"],
+    day(o){
+      o.heartRate += 24; o.strokeVol *= .66; o.sbp -= 14; o.dbp -= 2;
+      o.breathRate += 6; o.tidalVol *= .9; o.spo2 -= 1.5;
+      o.adrenaline += .55; o.cortisol += .35; o.glucagon += .2; o.insulin *= .8; o.glucose += 27;   /* +1.5 mmol/L */
+      o.lactate += .9; o.neutrophils += 4; o.lymphocytes *= .75; o.il6 += .35; o.adh += .25;
+      o.skinTemp -= 1.5; o.skinFlow *= .5;
+      return { symp: .45, paco2: -3, aa: 8, renin: .35, gfr: .85, motility: .6, sweatRate: .1, bed: { gut: .75, kidneys: .75, arms: .5 } };
+    } },
+  /* about 2 L short, 3% of body weight: ADH near its maximum and urine ~1,050 mOsm/kg (the kidneys page's "dry": 1,073),
+     the core ~0.15 °C warmer at rest and ~0.5 °C in the run (0.1–0.2 °C for each 1% of body mass lost) */
+  { id: "dehydration", page: "kidneys", query: "scenario=dry", sys: "urinary", hour: () => null, show: ["urineFlow", "urineOsm", "adh", "gfr"],
+    day(o){
+      o.heartRate += 10; o.strokeVol *= .85; o.sbp -= 7; o.dbp -= 1; o.coreTemp += .15 + .35 * o.muscle;
+      o.skinFlow *= .75; o.sweat *= .85; o.adh = .95; o.bladder *= .55; o.adrenaline += .08;
+      return { symp: .12, renin: .4, gfr: .88, lymph: .85, bed: { kidneys: .85, gut: .9, arms: .85 } };
+    } },
+  /* 34 °C, 70% humidity and sun, by someone not used to it: core, skin temperature, skin flow (L/min) and sweat (L/h)
+     are sampled from the skin page's thermo() with its "heatstroke" settings, at rest and through an hour's run, and the
+     core falls faster after it because the person is cooled. Everything else scales with the degrees above the healthy
+     core at that hour (d): ~10 beats/min per °C, pressure falling as the skin's vessels open, the gut and kidneys giving
+     up flow. In the run the sun's heat cancels the dry heat the skin would lose, and evaporation stops at what the damp
+     air can take (~550 W running, ~115 W still). */
+  { id: "heatstroke", page: "skin", query: "scenario=heatstroke", sys: "integumentary", hour: h => h >= 17.4 && h < 19 ? null : 18, show: ["skinTemp", "skinFlow", "sweatRate", "lactate"],
+    kf: {
+      coreTemp: [[0,37.1],[4.5,36.8],[7,37],[10,37.25],[14,37.4],[16.8,37.5],[17.15,38],[17.5,39.3],[18,40.3],[18.3,40],[19,38.8],[20,38.1],[22,37.5],[23,37.25]],
+      skinTemp: [[0,36],[16.8,36],[17.15,36.5],[17.5,37.1],[18,38.1],[18.5,37.8],[19.5,36.6],[21,36]],
+      skinFlow: [[0,.73],[16.8,.73],[17.15,1.8],[17.5,3.2],[18,3.8],[18.5,3.2],[19.5,1.4],[21,.73]],
+      sweat: [[0,.17],[16.8,.17],[17.15,1.9],[17.5,3.45],[18,3.05],[18.3,2.5],[19,1.3],[20,.5],[22,.17]]   /* × 0.52 = L/h */
+    },
+    day(o, ref){
+      const d = Math.max(0, o.coreTemp - ref), run = clamp((o.muscle - .2) / .8), sweatRate = .52 * o.sweat;
+      o.sweat = clamp(o.sweat);
+      o.heartRate += 10 * d; o.strokeVol *= 1 - .05 * d; o.sbp -= 9 * d; o.dbp -= 4 * d;
+      o.breathRate += 3 * d; o.lactate += 1.6 * Math.max(0, d - .5); o.adh += .2 * d; o.il6 += .2 * d;
+      o.adrenaline += .1 * d; o.cortisol += .1 * d;
+      return { symp: .08 * d, paco2: -2.5 * d, renin: .2 * d, gfr: 1 - .12 * d, motility: 1 - .2 * d, sweatRate, air: 34, rh: .7, dry: 1 - .95 * run,
+               evapMax: 115 + 435 * run, bed: { gut: 1 - .2 * d, kidneys: 1 - .15 * d, arms: 1 + d } };
+    } },
+  /* outdoors at 5 °C in a coat, from getting up to bedtime (asleep the day is the healthy one), from the skin page's
+     thermo(): skin ~28.5 °C and its blood flow halved, the core down ~0.1–0.2 °C, and shivering adding ~75 W (~220 mL/min
+     of O₂) at rest, none in the run. Cold also raises the pressure and makes the kidneys pass more water. */
+  { id: "cold", page: "skin", query: "air=5&wind=0.5&clo=1.5", sys: "integumentary", hour: h => h >= 8 && h < 22 ? null : 15, show: ["skinTemp", "skinFlow", "heatMade", "urineFlow"],
+    day(o){
+      const w = o.awake, run = clamp((o.muscle - .2) / .8), still = w * (1 - run);
+      o.skinTemp -= 4.6 * still + .6 * run; o.skinFlow *= 1 - .5 * still - .1 * run; o.sweat *= 1 - .42 * w; o.coreTemp -= .15 * w;
+      o.vo2 += 220 * still; o.heartRate += 5 * still; o.strokeVol *= 1 + .2 * still; o.breathRate += 4 * still; o.tidalVol *= 1 + .32 * still;
+      o.sbp += 14 * w; o.dbp += 8 * w; o.adrenaline += .12 * w; o.adh *= 1 - .4 * w;
+      o.shiver = still;
+      return { symp: .2 * w, muscleVO2: 220 * still, air: 23 - 18 * w, dry: 1 - .2 * still - .36 * run, goose: still, bed: { arms: 1 - .3 * still, legs: 1 + 1.6 * still } };
+    } }
+];
+const COND_BY_ID = Object.fromEntries(CONDS.map(c => [c.id, c]));
+/* the healthy body to compare a condition with: the same hour, resting if the condition rules out the run */
+const condRef = c => c && c.noRun ? { noRun: true } : null;
+const NO_RUN = 16.8;   /* the last keyframe before the run */
+/* without the run, each of its channels goes straight from NO_RUN to the hour when the run has worn off */
+const REST_TO = { heartRate: 20.3, breathRate: 22, glucose: 19, coreTemp: 21, cortisol: 21, gut: 18.3, muscle: 19, sweat: 18.8, sbp: 20.5, dbp: 20.5,
+  insulin: 19, glucagon: 19.5, strokeVol: 20, tidalVol: 22, vo2: 20.25, spo2: 18.3, adrenaline: 22, growthHormone: 20, testosterone: 20.5,
+  neutrophils: 23, lymphocytes: 22, il6: 23, lactate: 18.6, skinTemp: 18.8, skinFlow: 19.5, adh: 19.3 };
+/* one of PHYSIO's channels at hour h, in the day the condition c gives (null: the healthy day) */
+function sampleDay(k, h, c){
+  const kf = c && c.kf && c.kf[k] || PHYSIO[k], w = wrapH(h);
+  if (c && c.noRun){
+    const to = REST_TO[k];
+    if (to && w > NO_RUN && w < to) return lerp(sampleKF(kf, NO_RUN), sampleKF(kf, to), (w - NO_RUN) / (to - NO_RUN));
+    if (k === "muscleGlycogen") return 418;   /* full: nothing used it */
+    /* liver glycogen: the ~15 g the run would have burned, worn off by midnight */
+    if (k === "glycogen" && w > NO_RUN) return Math.min(1, sampleKF(kf, w) + .13 * (w < 19 ? (w - NO_RUN) / (19 - NO_RUN) : (24 - w) / 5));
+  }
+  return sampleKF(kf, w);
+}
 /* the menstrual cycle, day by day (a 28-day cycle; day 1 is the first day of the period,
    the LH surge peaks on day 13 and the egg is released on day 14). Columns: day, LH and FSH
    (IU/L), oestradiol (pmol/L), progesterone (nmol/L), inhibin B and inhibin A (ng/L), the
@@ -4750,10 +4906,13 @@ function cycleAt(day){
   return out;
 }
 const Physio = {
-  at(h){
+  /* every channel at hour h, in the condition c (an entry of CONDS, or null: healthy), by default the one the body has */
+  at(h, c = condNow){
     const out = {};
-    for (const k in PHYSIO) out[k] = sampleKF(PHYSIO[k], h);
-    out.phase = phaseAt(h);
+    for (const k in PHYSIO) out[k] = sampleDay(k, h, c);
+    const m = c && c.day ? c.day(out, sampleKF(PHYSIO.coreTemp, h)) : {}, bed = m.bed || {};
+    if (c) for (const k of ["cortisol", "adrenaline", "insulin", "glucagon", "il6", "adh"]) out[k] = clamp(out[k]);
+    out.phase = phaseAt(h, c);
     out.accent = PHASE_BY_ID[out.phase].color;
     /* sleep stage: REM brings heart-rate and blood-pressure surges and faster,
        irregular breathing; deep N3 sleep is the calmest, most regular state */
@@ -4781,6 +4940,7 @@ const Physio = {
     const brain = .75;
     const rel = { kidneys: 1.15 - .55 * out.muscle, gut: (1.1 + 1.5 * pp) * (1 - .65 * out.muscle),
                   arms: .45 + .9 * out.sweat, legs: .55 + 11.5 * Math.max(0, out.muscle - .12) };
+    for (const k in bed) rel[k] *= bed[k];
     let sum = 0; for (const k in rel) sum += rel[k];
     out.flow = { brain };
     for (const k in rel) out.flow[k] = rel[k] * Math.max(0, out.co - brain) / sum;
@@ -4791,17 +4951,17 @@ const Physio = {
        (the same idea as the RSA amplitude in Rhythm); sympathetic tone
        follows effort, adrenaline and, a little, the morning cortisol rise. */
     out.vagal = clamp(1.1 - (out.heartRate - 50) / 70) * (1 + .15 * pp);
-    out.sympathetic = clamp(.12 + .8 * out.muscle + .15 * out.cortisol + .2 * out.adrenaline + .15 * sl.rem);
+    out.sympathetic = clamp(.12 + .8 * out.muscle + .15 * out.cortisol + .2 * out.adrenaline + .15 * sl.rem + (m.symp || 0));
     out.vagal = clamp(out.vagal - .15 * sl.rem);
     /* blood gases, mmHg: CO₂ rises a few mmHg asleep (blunted drive). In the run, a fast
        jog below the respiratory compensation point, ventilation matches CO₂ output and
        PaCO₂ stays near 40; CO₂ output = RQ × O₂ uptake */
-    out.paco2 = 40 + 4 * clamp(1 - out.awake) + 1.5 * sl.rem;
+    out.paco2 = 40 + 4 * clamp(1 - out.awake) + 1.5 * sl.rem + (m.paco2 || 0);
     /* in the luteal phase progesterone drives breathing: PaCO₂ about 2.5 mmHg (0.3 kPa) lower,
        with a bigger tidal volume carrying the extra ventilation (female only; nothing on day 8) */
     const cyc = cycleAt(cycleNow.day), lut = cycleNow.female ? cyc.luteal : 0;
     if (lut){ const pc = out.paco2; out.paco2 -= 2.5 * lut; out.tidalVol *= pc / out.paco2; out.ve *= pc / out.paco2; }
-    out.pao2 = 150 - out.paco2 / .8 - 6;                        /* alveolar gas equation − A–a gradient */
+    out.pao2 = 150 - out.paco2 / .8 - 6 - (m.aa || 0);                        /* alveolar gas equation − A–a gradient */
     out.pvo2 = hillPO2(out.svo2);
     out.rq = .8 + .15 * out.muscle;
     out.vco2 = out.rq * out.vo2;
@@ -4809,7 +4969,7 @@ const Physio = {
        flow); exercise brakes the gut. When fasting, the migrating motor complex
        sends a strong sweep (phase III, ~10 min) every ~100 minutes. */
     out.cck = clamp(out.stomach * 1.5) * (1 - .5 * out.muscle);
-    out.motility = 1 - .6 * out.muscle;
+    out.motility = (1 - .6 * out.muscle) * (m.motility ?? 1);
     const fasting = clamp(1 - out.stomach * 6) * clamp((.45 - out.gut) / .25), mmcPh = (wrapH(h) * 60 / 100) % 1;
     out.mmc = fasting * (mmcPh < .1 ? Math.sin(Math.PI * mmcPh / .1) : 0) * (1 - out.muscle);
     /* kidneys and bladder. GFR ~125 mL/min: ~15% lower asleep, ~25% lower in
@@ -4818,10 +4978,10 @@ const Physio = {
        drinks (low ADH). Urine osmolality, mOsm/kg, follows ADH (~400 → ~950).
        Renin rises with the sympathetic drive and low kidney flow of the run.
        voiding = the bladder emptying, a few minutes around each VOIDS hour. */
-    out.gfr = 125 * (1 - .15 * (1 - out.awake)) * (1 - .25 * out.muscle) * (1 + .25 * pp);
+    out.gfr = 125 * (1 - .15 * (1 - out.awake)) * (1 - .25 * out.muscle) * (1 + .25 * pp) * (m.gfr ?? 1);
     out.urineFlow = (.3 + 1.4 * (1 - out.adh)) * (1 - .25 * out.muscle);
     out.urineOsm = 150 + 950 * out.adh;
-    out.renin = clamp(.12 + .7 * out.muscle + .15 * out.sympathetic);
+    out.renin = clamp(.12 + .7 * out.muscle + .15 * out.sympathetic + (m.renin || 0));
     out.voiding = Math.max(...VOIDS.map(v => clamp(1 - Math.abs(((wrapH(h - v) + 12) % 24) - 12) / .05)));
     /* immune and lymphatic. chyle = fat-laden gut lymph, peaking ~1.5 h after
        the gut is busiest. Thoracic duct lymph flow, mL/min: ~1.2 at rest, a
@@ -4829,8 +4989,8 @@ const Physio = {
        (muscle pump, deep breathing). nodeTraffic, 0–1 = lymphocytes homing
        from the blood into the nodes: highest in deep sleep with low cortisol.
        The spleen contracts in hard exercise (sympathetic), shrinking ~25%. */
-    out.chyle = clamp((sampleKF(PHYSIO.gut, h - 1.5) - .2) / .8);
-    out.lymphFlow = 1.2 * (.8 + .2 * out.awake) * (1 + .6 * out.chyle) * (1 + 2.2 * out.muscle);
+    out.chyle = clamp((sampleDay("gut", h - 1.5, c) - .2) / .8);
+    out.lymphFlow = 1.2 * (.8 + .2 * out.awake) * (1 + .6 * out.chyle) * (1 + 2.2 * out.muscle) * (m.lymph ?? 1);
     out.nodeTraffic = clamp(.45 + .3 * (1 - out.awake) + .2 * out.sws - .25 * out.cortisol - .15 * out.muscle);
     out.spleen = 1 - .25 * clamp((out.muscle - .1) / .9);
     /* muscles and skeleton. Muscle O₂ use, mL/min: ~45 asleep, ~60 awake at rest
@@ -4842,7 +5002,7 @@ const Physio = {
        microstrain, on the bones page's scale: ~30 in bed, ~450 on an ordinary
        day on your feet, ~700 walking, ~1,000 running. */
     const stepping = out.muscle > .2 ? 1 : 0, pace = clamp((out.muscle - .2) / .8);
-    out.muscleVO2 = 45 + 15 * out.awake + 1640 * clamp((out.muscle - .15) / .85);
+    out.muscleVO2 = 45 + 15 * out.awake + 1640 * clamp((out.muscle - .15) / .85) + (m.muscleVO2 || 0);
     out.cadence = stepping * (110 + 58 * pace);
     out.grf = out.awake * (stepping ? 1.2 + 1.3 * pace : 1);
     out.boneStrain = stepping ? 700 + 300 * pace : 30 + 420 * out.awake;
@@ -4859,16 +5019,17 @@ const Physio = {
        in the run (evaporation ~360, convection ~200, radiation ~55, breath ~70).
        Goosebumps need cool skin while the core is still near its morning low: faint,
        for the first hour or two after getting out of a warm bed. */
-    const run = clamp((out.muscle - .2) / .8), air = 23 - 3 * run, Pa = .5 * .6108 * Math.exp(17.27 * air / (air + 237.3));
-    out.sweatRate = .52 * out.sweat;
+    const run = clamp((out.muscle - .2) / .8), air = m.air ?? 23 - 3 * run, Pa = (m.rh ?? .5) * .6108 * Math.exp(17.27 * air / (air + 237.3));
+    out.sweatRate = m.sweatRate ?? .52 * out.sweat;
+    if (m.sweatRate != null) out.sweat = clamp(m.sweatRate / .52);
     out.tewl = 16;
     out.heatMade = out.vo2 * .342;
     out.heatResp = out.heatMade * (.0014 * (34 - air) + .0173 * (5.87 - Pa));
-    const dry = (4.8 + 2.4 * out.awake + 16.9 * run) * (out.skinTemp - air), radShare = .6 - .38 * run;
+    const dry = (4.8 + 2.4 * out.awake + 16.9 * run) * (m.dry ?? 1) * (out.skinTemp - air), radShare = .6 - .38 * run;
     out.heatRad = dry * radShare;
     out.heatConv = dry * (1 - radShare);
-    out.heatEvap = (out.tewl + 1000 * out.sweatRate) * 2.426 / 3.6;
-    out.goose = clamp((33.6 - out.skinTemp) / .8) * clamp((36.7 - out.coreTemp) / .2) * out.awake;
+    out.heatEvap = Math.min((out.tewl + 1000 * out.sweatRate) * 2.426 / 3.6, m.evapMax ?? Infinity);   /* sweat beyond what the air can take drips off */
+    out.goose = m.goose ?? clamp((33.6 - out.skinTemp) / .8) * clamp((36.7 - out.coreTemp) / .2) * out.awake;
     /* reproductive (HPG) axis. The body isn't sexed: the female channels follow the cycle
        day chosen in the reproductive system's card (store.cycleDay, day 8 by default:
        mid-follicular, one dominant follicle, the lining growing; see CYCLE), the male ones
@@ -4955,6 +5116,7 @@ const store = createStore({
   level: LEVEL_INDEX[savedLevel] !== undefined ? savedLevel : "hs",
   sex: SEXES.includes(savedSex) ? savedSex : "f",
   cycleDay: Number.isFinite(urlDay) ? wrapDay(urlDay) : 8, /* the day of the cycle shown, 1 to just under 29 */
+  cond: COND_BY_ID[URLP.get("cond")] ? URLP.get("cond") : null, /* the condition the whole body has (CONDS), or null: healthy */
   cyclePlaying: false, /* the cycle's time-lapse is running (one day every CYCLE_SECS seconds) */
   topic: null,      /* the organ whose close-up is open, or null (?topic= is opened by openFromURL) */
   playing: URLP.get("play") === "1" && !reducedMotion,
@@ -4988,6 +5150,21 @@ const store = createStore({
   ...loadSystems()
 });
 cycleNow = { day: store.get().cycleDay, female: store.get().sex === "f" };
+condNow = COND_BY_ID[store.get().cond] || null;
+/* give the whole body a condition, or none (null), and go to the hour and the system that show it */
+function setCond(id){
+  const c = COND_BY_ID[id] || null, s = store.get(), patch = { cond: c ? c.id : null };
+  if (c && c.id !== s.cond){
+    const h = c.hour(wrapH(s.hour));
+    if (h != null) Object.assign(patch, { hour: h, playing: false });
+    Object.assign(patch, { live: c.sys, shown: { ...s.shown, [c.sys]: true } });
+  }
+  store.set(patch);
+}
+/* the condition's name, once its text is here (BodyText) */
+const condName = id => id ? CONTENT.conditions?.[id]?.name || "" : "";
+/* the hour, its part of the day and any condition: "12:00 · Rest · Heart attack" */
+const whenNow = s => [fmtTime(s.hour), PHASE_BY_ID[phaseAt(s.hour)].label, condName(s.cond)].filter(Boolean).join(" · ");
 /* is the camera riding along with something (a red cell, an impulse, a cascade, a breath, a bite, a drop, an infection, a step, heat, a cycle, calcium, a platelet, a drug, an old red cell, light or sound)? */
 const riding = s => s.follow != null || s.impulse != null || s.cascade != null || s.breath != null || s.bite != null || s.drop != null || s.infection != null || s.step != null || s.heat != null || s.cycle != null || s.calcium != null || s.platelet != null || LAPSE_IDS.some(k => s[k] != null);
 /* System switches. Switching a system on makes it live; switching off the
@@ -6279,7 +6456,7 @@ const Rhythm = {
     if (this.bjN <= 0){ this.bjN = 1.2 + Math.random() * 2.5; this.bjT = (Math.random() * 2 - 1) * .32; }
     this.bj += (this.bjT - this.bj) * clamp(dt * 1.5);
     const br = ph.breathRate * (1 + this.bj * rem);
-    this.ti = .4 + .09 * clamp((br - 14) / 22);
+    this.ti = (ph.ti || .4) + .09 * clamp((br - 14) / 22);   /* ti: a longer out-breath in an asthma attack */
     const n0 = Math.floor(this.breath);
     this.breath += dt * br / 60;
     if (Math.floor(this.breath) !== n0){ this.sighK = this.sighNext; this.sighNext = 0; }
@@ -6326,10 +6503,12 @@ const beatScale = (beat, bpm) => .955 + .075 * ventVolume(beat, bpm);
 /* ECG in real time, not as a fixed fraction of the cycle: QRS width stays
    ~80 ms at any rate, PR shortens a little, QT follows Bazett (~0.4·√RR) and
    it is the diastolic gap (TP segment) that shrinks as the heart speeds up. */
+/* a heart attack (condNow.st) lifts the line between the QRS and the end of the T wave */
 function ecgBeat(t, RR, PR){ /* t = seconds relative to the R peak */
   const g = (c, w) => Math.exp(-(((t - c) / w) ** 2));
   const sq = Math.sqrt(RR), QT = .41 * sq;
-  return .12 * g(.05 - PR, .025) - .1 * g(-.025, .008) + g(0, .012) - .25 * g(.025, .01)
+  const st = condNow && condNow.st ? condNow.st / ((1 + Math.exp(-(t - .03) / .006)) * (1 + Math.exp((t - QT + .07) / .022))) : 0;
+  return st + .12 * g(.05 - PR, .025) - .1 * g(-.025, .008) + g(0, .012) - .25 * g(.025, .01)
        + .28 * g(QT - .04 - .085 * sq, .055 * sq);
 }
 function ecgAt(beat, bpm){
@@ -6669,15 +6848,15 @@ const Scene = (() => {
     <circle id="s-ring" r="40" class="focus-ring"/>
     <g id="s-pins"></g>`;
     svg.innerHTML = s;
-    ["sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
+    ["figure", "sky", "stars", "sun", "moon", "moonShade", "hills", "flush", "quadL", "quadR", "lungs", "heart", "gutGlow", "cheekL", "cheekR", "eyesOpen", "eyesShut", "mouth", "mouthO", "ring", "blood", "fx", "eso",
      "brainGlow", "sparks", "npulse", "impulse", "hormones", "cascade", "pins", "ribs", "abs", "diaphragm", "air", "breathRide", "gb", "food", "biteRide", "bladder", "sphincter", "urine", "dropRide", "spleen", "spleenBody", "immuneDots", "infectionRide", "mskDots", "stepRide", "skinDots", "heatRide", "reproDots", "cycleRide", "calciumRide", "plateletRide", ...LAPSE_IDS.map(k => k + "Ride")]
       .forEach(k => r[k] = svg.querySelector("#s-" + k));
   }
 
-  let lastH = -1;
+  let lastH = -1, lastC = null;
   function update(h){
-    if (Math.abs(h - lastH) < .003) return;
-    lastH = h;
+    if (Math.abs(h - lastH) < .003 && lastC === condNow) return;
+    lastH = h; lastC = condNow;
     const ph = Physio.at(h); cur = ph;
     const root = document.documentElement;
     root.style.setProperty("--accent", ph.accent);
@@ -6706,6 +6885,7 @@ const Scene = (() => {
     r.eyesShut.style.display = awake ? "none" : "";
     r.mouth.style.display = working ? "none" : "";
     r.mouthO.style.display = working ? "" : "none";
+    r.mouth.setAttribute("d", condNow ? "M589 214 Q600 208 611 214" : "M588 210 Q600 218 612 210");   /* unwell: no smile */
     const qc = mix("#c98a7c", "#da4541", ph.muscle);
     [r.quadL, r.quadR].forEach(q => { q.setAttribute("fill", qc); q.setAttribute("opacity", f1(.35 + .5 * ph.muscle)); });
     const flush = clamp(ph.muscle * .8 + (ph.coreTemp - 36.8) * .4);
@@ -6735,8 +6915,11 @@ const Scene = (() => {
     sacc.cx += (sacc.x - sacc.cx) * .45;
     const ex = Math.abs(sacc.cx) < .05 ? "" : `translate(${sacc.cx.toFixed(2)} 0)`;
     if (ex !== sacc.tf){ sacc.tf = ex; r.eyesShut.setAttribute("transform", ex); }
+    /* shivering (a cold day): bursts of a fine tremor, ~10 a second */
+    const sh = cur.shiver ? cur.shiver * clamp(.5 + .9 * Math.sin(now * 1.1)) * Math.sin(now * 62) : 0, tr = Math.abs(sh) < .02 ? "" : `translate(${(1.1 * sh).toFixed(2)} 0)`;
+    if (tr !== sacc.sh){ sacc.sh = tr; r.figure.setAttribute("transform", `${tr} ${FIGURE_TF}`.trim()); }
   }
-  const sacc = { next: 0, x: 0, cx: 0, tf: "" };
+  const sacc = { next: 0, x: 0, cx: 0, tf: "", sh: "" };
 
   function focus(id){
     const p = id && focusPoints[id];
@@ -8931,7 +9114,7 @@ const Camera = (() => {
 const Topics = new Map();
 const App = {
   registerTopic(def){ Topics.set(def.id, def); return def; },
-  store, Physio, Rhythm, CONFIG, LEVELS, PHASES, SCHEDULE
+  store, Physio, Rhythm, CONFIG, LEVELS, PHASES, SCHEDULE, CONDS
 };
 window.HumanPhysiology = App; /* handy for console exploration */
 
@@ -11627,10 +11810,18 @@ const Vitals = (() => {
   /* 24 h glucose mini-trace */
   const gsvg = $("#vGluSvg");
   const gy = g => 21 - (g - 70) / 80 * 19;
-  let pts = "";
-  for (let i = 0; i <= 96; i++) pts += `${i ? "L" : "M"}${i} ${f1(gy(sampleKF(PHYSIO.glucose, i / 4)))}`;
-  gsvg.innerHTML = `<rect class="band" x="0" y="${f1(gy(100))}" width="96" height="${f1(gy(70) - gy(100))}"/><path class="tr" d="${pts}" vector-effect="non-scaling-stroke"/><circle class="now" id="vGluNow" r="2.6"/>`;
-  const gNow = $("#vGluNow");
+  const trace = () => Array.from({ length: 97 }, (_, i) => `${i ? "L" : "M"}${i} ${f1(Math.max(1, gy(Physio.at(i / 4).glucose)))}`).join("");
+  gsvg.innerHTML = `<rect class="band" x="0" y="${f1(gy(100))}" width="96" height="${f1(gy(70) - gy(100))}"/><path class="tr" d="${trace()}" vector-effect="non-scaling-stroke"/><circle class="now" id="vGluNow" r="2.6"/>`;
+  const gNow = $("#vGluNow"), gTr = gsvg.querySelector(".tr");
+  /* ▲ or ▼ beside a reading that a condition moves from the healthy one, as shown */
+  const READ = { vHr: p => Math.round(p.heartRate), vBr: p => Math.round(p.breathRate), vGlu: p => +(p.glucose / 18).toFixed(1), vTemp: p => +p.coreTemp.toFixed(1),
+    vBp: p => Math.round(p.sbp), vCo: p => +p.co.toFixed(1), vSat: p => Math.round(p.spo2) || 0 };
+  let traced = condNow;
+  function marks(p, h){
+    if (traced !== condNow){ traced = condNow; gTr.setAttribute("d", trace()); }
+    const ref = condNow && Physio.at(h, condRef(condNow));
+    for (const id in READ){ const d = ref ? Math.sign(READ[id](p) - READ[id](ref)) : 0, c = $("#" + id).parentElement.classList; c.toggle("up", d > 0); c.toggle("down", d < 0); }
+  }
 
   function draw(){
     c2.clearRect(0, 0, W, H);
@@ -11642,6 +11833,7 @@ const Vitals = (() => {
   function staticFill(){ const hr = ph.heartRate, bAt = x => x / speed * hr / 60; for (let x = 0; x < W; x++) buf[x] = ecgSpan(bAt(x), bAt(x + 1), hr); draw(); }
   function update(p, h){
     ph = p;
+    marks(p, h);
     setText("vHr", String(Math.round(p.heartRate)));
     setText("vBr", String(Math.round(p.breathRate)));
     setText("vGlu", (p.glucose / 18).toFixed(1));
@@ -11767,18 +11959,65 @@ const Panel = (() => {
     box.querySelector("[data-cy-play]").addEventListener("click", () => store.set({ cyclePlaying: !store.get().cyclePlaying }));
     syncCycle(store.get());
   }
+  /* ---------- a condition for the whole body (CONDS, store.cond) ---------- */
+  const condPick = s => `<div class="cond-pick" role="group" aria-label="${esc(STRINGS.conds)}">${CONDS.filter(c => c.id !== s.cond).map(c => `<button type="button" class="chip" data-cond="${c.id}">${esc(condName(c.id))}</button>`).join("")}</div>`;
+  /* its card: what to watch, the story at the reading level, the readings beside the healthy ones, and the page that explains it */
+  function condCard(s){
+    const c = COND_BY_ID[s.cond], d = c && CONTENT.conditions?.[c.id];
+    if (!d) return "";
+    const text = levelText(d, s.level), li = LEVEL_INDEX[s.level];
+    return `
+      <section class="cond-card" tabindex="-1" aria-label="${esc(d.name)}">
+        <div class="sys-head"><h3>${esc(d.name)}</h3><button type="button" class="chip" data-cond="">${esc(STRINGS.condOff)}</button></div>
+        <p class="sys-blurb">${esc(d.blurb)}</p>
+        <p class="cond-look">${esc(d.look)}</p>
+        <div class="reading">
+          <p class="reading-level">${pips(li)}${esc(LEVELS[li].label)}</p>
+          <p class="text">${Glossary.linkify(text)}</p>
+        </div>
+        <p class="follow-label">${esc(STRINGS.condRead)}</p>
+        <ul class="cond-rows" data-cond-rows></ul>
+        <p class="hint">${esc(STRINGS.condSystems)}</p>
+        <a class="deep-link" href="${esc(ORGAN_PAGES[c.page].href)}?level=${encodeURIComponent(s.level)}&amp;hour=${Math.round(s.hour * 100) / 100}&amp;${esc(c.query)}"><div><b>${esc(STRINGS.condWhy[c.page])}</b><span>${esc(STRINGS.condWhyBlurb)}</span></div><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="hint">${esc(STRINGS.condHeld)}</p>
+        <p class="follow-label">${esc(STRINGS.condOther)}</p>
+        ${condPick(s)}
+      </section>`;
+  }
+  /* the readings, now and in the healthy body at the same hour (resting, if the condition rules out the run) */
+  const COND_KEYS = ["heartRate", "bp", "co", "breathRate", "spo2", "coreTemp"], COND_KIND = { "°C": "temperature" };
+  let condLast = "";
+  function syncCond(s){
+    const box = root.querySelector("[data-cond-rows]"), c = COND_BY_ID[s.cond];
+    if (!box || !c) return;
+    const p = Physio.at(s.hour), q = Physio.at(s.hour, condRef(c));
+    const html = [...COND_KEYS, ...c.show].map(k => {
+      const [, label, unit, dec, f = 1] = k === "bp" ? [k, "Blood pressure", "mmHg", 0] : EXPORT_VITALS.find(v => v[0] === k);
+      const kind = k === "glucose" ? "glucose" : COND_KIND[unit], rel = /^relative/.test(unit);
+      const val = x => k === "bp" ? `${Math.round(x.sbp)}/${Math.round(x.dbp)}` : rel ? String(Math.round(100 * x[k])) : (x[k] * f).toFixed(Math.min(dec, 1));
+      const num = t => kind ? `<span data-units-num="${kind}">${t}</span>` : t, a = val(p), b = val(q), d = a === b ? 0 : parseFloat(a) - parseFloat(b) || p.dbp - q.dbp;
+      return `<li><span>${esc(label)}</span><b>${d > 0 ? "▲ " : d < 0 ? "▼ " : ""}${num(a)} <small${kind ? ` data-units-label="${kind}"` : ""}>${esc(rel ? "of 100" : unit)}</small></b><i>${d ? STRINGS.condHealthy(num(b)) : esc(STRINGS.condSame)}</i></li>`;
+    }).join("");
+    if (html !== condLast || !box.firstChild){ condLast = html; box.innerHTML = html; }
+  }
+  const bindCond = () => root.querySelectorAll("[data-cond]").forEach(b => b.addEventListener("click", () => {
+    setCond(b.dataset.cond || null);
+    const card = root.querySelector(".cond-card");   /* drawn at the top of the panel: bring it into view, and the keyboard with it */
+    if (card && b.dataset.cond){ card.focus({ preventScroll: true }); card.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" }); }
+  }));
   /* the live system, explained for this part of the day at the reading level */
   function systemCard(s){
     const id = s.live;
     if (!id) return `<section class="sys-card"><p class="follow-label">${esc(STRINGS.systems)}</p><p class="sys-empty">${esc(STRINGS.noSystem)}</p></section>`;
     const meta = SYSTEM_BY_ID[id], data = CONTENT.systems[id], li = LEVEL_INDEX[s.level], phase = phaseAt(s.hour);
-    const text = systemTextFor(id, phase, s.level);
+    const text = systemTextFor(id, phase, s.level), cond = CONTENT.conditions?.[s.cond], does = cond && levelText(cond.systems[id], s.level);
     const legend = meta.legend.map(([c, l]) => `<li><i style="--c:${c}"></i>${esc(l)}</li>`).join("");
     return `
       <section class="sys-card" style="--sc:${meta.color}">
         <div class="sys-head"><span class="sys-dot" aria-hidden="true"></span><h3>${esc(data.name)}</h3><span class="when">${esc(PHASE_BY_ID[phase].label)}</span></div>
         <p class="sys-blurb">${esc(data.blurb)}</p>
         <ul class="sys-legend" aria-label="${esc(STRINGS.legend)}">${legend}</ul>
+        ${does ? `<p class="cond-does"><b>${esc(cond.name)}</b> ${Glossary.linkify(does)}</p>` : ""}
         ${id === "circulatory" ? `<button type="button" class="chip primary follow-btn" data-follow>${esc(STRINGS.followCell)}</button> <button type="button" class="chip follow-btn" data-platelet="cut">${esc(STRINGS.followPlatelet)}</button>` : ""}
         ${LAPSE_IDS.filter(k => LAPSE[k].sysCard === id).map(k => `<button type="button" class="chip follow-btn" data-lapse="${k}:">${esc(STRINGS.lapse[k].follow)}</button>`).join(" ")}
         ${id === "nervous" ? `<button type="button" class="chip primary follow-btn" data-impulse="">${esc(STRINGS.followImpulse)}</button>` : ""}
@@ -11801,7 +12040,7 @@ const Panel = (() => {
   }
 
   function renderIntro(s){
-    const sched = SCHEDULE.map(e => `<button type="button" style="--c:${PHASE_BY_ID[e.phase].color}" data-at="${e.at}"><b>${esc(e.label)}</b><span>${fmtTime(e.from)}–${fmtTime(e.to)}</span></button>`).join("");
+    const sched = SCHEDULE.map(e => `<button type="button" style="--c:${PHASE_BY_ID[e.phase].color}" data-at="${e.at}"${e.phase === "exercise" && condNow?.noRun ? ` disabled title="${esc(STRINGS.noRun)}"` : ""}><b>${esc(e.label)}</b><span>${fmtTime(e.from)}–${fmtTime(e.to)}</span></button>`).join("");
     const items = [...Topics.keys()].map(id => {
       const t = CONTENT.topics[id], g = GLYPHS[Topics.get(id).glyph] || "";
       return `<li><button type="button" data-topic="${id}"><span class="tl-glyph"><svg viewBox="0 0 20 20" aria-hidden="true">${g}</svg></span><span class="tl-name">${esc(t.name)}</span><span class="tl-blurb">${esc(t.blurb)}</span><span class="tl-arrow" aria-hidden="true">›</span></button></li>`;
@@ -11812,8 +12051,10 @@ const Panel = (() => {
     root.innerHTML = `
       <h2>${esc(STRINGS.introTitle)}</h2>
       <p class="lede">${esc(STRINGS.introLede)}</p>
+      ${condCard(s)}
       ${systemCard(s)}
       ${stageCard(s)}
+      ${!s.cond && CONTENT.conditions ? `<p class="follow-label">${esc(STRINGS.conds)}</p><p class="cond-hint">${esc(STRINGS.condsHint)}</p>${condPick(s)}` : ""}
       <p class="follow-label">${esc(STRINGS.schedule)}</p>
       <div class="sched">${sched}</div>
       <p class="follow-label">${esc(STRINGS.everyday)}</p>
@@ -11839,6 +12080,7 @@ const Panel = (() => {
     root.querySelectorAll("[data-sex]").forEach(b => b.addEventListener("click", () => store.set({ sex: b.dataset.sex })));
     root.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => store.set({ level: b.dataset.level })));
     cyLast = ""; bindCycle();
+    bindCond(); condLast = ""; syncCond(s);
   }
 
   const pinned = { i: 0 }; /* marker whose label stays open after a click/tap, kept across re-renders */
@@ -11847,7 +12089,7 @@ const Panel = (() => {
     const ctx = makeCtx(s), phase = ctx.phase, li = ctx.li;
     const svgBody = topic.illustrate(ctx) + ctx.marks;
     const text = textFor(id, phase, s.level);
-    const tabs = PHASES.map(p => `<button type="button" data-phase="${p.id}" aria-pressed="${p.id === phase}">${p.label}</button>`).join("");
+    const tabs = PHASES.map(p => `<button type="button" data-phase="${p.id}" aria-pressed="${p.id === phase}"${p.id === "exercise" && condNow?.noRun ? ` disabled title="${esc(STRINGS.noRun)}"` : ""}>${p.label}</button>`).join("");
     const partOf = (ORGAN_SYSTEMS[id] || []).map(k => `<button type="button" class="chip sys-chip" style="--sc:${SYSTEM_BY_ID[k].color}" data-sys="${k}" aria-pressed="${s.live === k}">${esc(CONTENT.systems[k].name)}</button>`).join("");
     const related = (data.related || []).filter(r => Topics.has(r)).map(r => `<button type="button" class="chip" data-topic="${r}">${esc(CONTENT.topics[r].name)}</button>`).join("");
     const journeys = [
@@ -11873,10 +12115,11 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phase].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(data.name)}</h2>
       <p class="lede">${esc(data.blurb)}</p>
+      ${condName(s.cond) ? `<p class="cond-does">${esc(STRINGS.condTopic(condName(s.cond)))} <button type="button" class="link" data-cond="">${esc(STRINGS.condOff)}</button></p>` : ""}
       ${id === "reproductive" ? sexPick(s) : ""}
       <figure class="ill">
         <svg ${VB} role="img" aria-label="${esc(data.name)}${id === "reproductive" ? " (" + esc(STRINGS.sexName[s.sex]) + ")" : ""} during ${PHASE_BY_ID[phase].label.toLowerCase()}: ${esc(ctx.labels.join(", "))}">${svgBody}</svg>
@@ -11897,6 +12140,7 @@ const Panel = (() => {
       ${journeys ? `<div class="related"><p>${esc(STRINGS.journeys)}</p><div class="depth">${journeys}</div></div>` : ""}
       ${explorations ? `<div class="related"><p>${esc(STRINGS.explorations)}</p>${explorations}</div>` : ""}`;
     root.querySelector("[data-home]").addEventListener("click", () => store.set({ topic: null }));
+    bindCond();
     const fig = root.querySelector("figure.ill");
     const restore = bindMarks(fig, fig.querySelector(".mk-tip"), i => esc(ctx.labels[i - 1]), pinned);
     const sk = id + "|" + phase + (id === "reproductive" ? "|" + s.sex : "");
@@ -11935,7 +12179,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.journeyTitle)}</h2>
       <p class="lede">${esc(STRINGS.journeyLede)}</p>
@@ -11972,7 +12216,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.impulseTitle)}</h2>
       <p class="lede">${esc(STRINGS.impulseLede)}</p>
@@ -12011,7 +12255,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.stepTitle)}</h2>
       <p class="lede">${esc(STRINGS.stepLede)}</p>
@@ -12050,7 +12294,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.plateletTitle)}</h2>
       <p class="lede">${esc(STRINGS.plateletLede)}</p>
@@ -12092,7 +12336,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(S.title)}</h2>
       <p class="lede">${esc(S.lede)}</p>
@@ -12135,7 +12379,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.calciumTitle)}</h2>
       <p class="lede">${esc(STRINGS.calciumLede)}</p>
@@ -12172,7 +12416,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.heatTitle)}</h2>
       <p class="lede">${esc(STRINGS.heatLede)}</p>
@@ -12262,7 +12506,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.cascadeTitle)}</h2>
       <p class="lede">${esc(STRINGS.cascadeLede)}</p>
@@ -12305,7 +12549,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.breathTitle)}</h2>
       <p class="lede">${esc(STRINGS.breathLede)}</p>
@@ -12347,7 +12591,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.biteTitle)}</h2>
       <p class="lede">${esc(STRINGS.biteLede)}</p>
@@ -12389,7 +12633,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.urineTitle)}</h2>
       <p class="lede">${esc(STRINGS.urineLede)}</p>
@@ -12431,7 +12675,7 @@ const Panel = (() => {
         <button type="button" class="link" data-home>
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(STRINGS.wholeBody)}
         </button>
-        <span class="when">${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}</span>
+        <span class="when">${esc(whenNow(s))}</span>
       </div>
       <h2>${esc(STRINGS.infectionTitle)}</h2>
       <p class="lede">${esc(STRINGS.infectionLede)}</p>
@@ -12473,8 +12717,8 @@ const Panel = (() => {
               : lapse ? `cascade:${s.cascade}|${s.level}|${s.cascadeSeg}`
               : riding ? `impulse:${s.impulse}|${Impulse.mirrored()}|${s.level}|${s.impulseSeg}`
               : following ? `follow:${s.follow}|${s.level}|${s.followSeg}`
-                          : `${s.topic}|${s.level}|${s.live}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
-    if (key === lastKey && !force){ syncCycle(s); syncCycleRide(s); return; }
+                          : `${s.topic}|${s.level}|${s.live}|${s.cond}|${phaseAt(s.hour)}${s.topic ? Math.floor(s.hour * 2) : ""}|${stage}${s.topic === "reproductive" || (!s.topic && s.live === "reproductive") ? "|" + s.sex : ""}`;
+    if (key === lastKey && !force){ syncCond(s); syncCycle(s); syncCycleRide(s); return; }
     const animate = key.split("|")[0] !== lastKey.split("|")[0];
     lastKey = key;
     Glossary.hide();
@@ -12582,6 +12826,7 @@ const Controls = (() => {
     hourBtns.innerHTML = TICKS.map(h => `<button type="button" data-h="${h}" style="left:calc(10px + (100% - 20px) * ${(h / 24).toFixed(4)})" aria-label="${fmtTime(h)}">${pad2(h)}</button>`).join("");
     hourBtns.addEventListener("click", e => { const b = e.target.closest("[data-h]"); if (b) store.set({ hour: +b.dataset.h, playing: false }); });
     range.addEventListener("input", () => store.set({ hour: +range.value, playing: false }));
+    $("#condPill").addEventListener("click", () => setCond(null));
     play.addEventListener("click", () => store.set({ playing: !store.get().playing }));
     back.addEventListener("click", () => { if (store.get().topic) store.set({ topic: null }); else stopRides(); });
     document.addEventListener("keydown", e => {
@@ -12618,8 +12863,11 @@ const Controls = (() => {
     if ($("#mTime").textContent !== t) $("#mTime").textContent = t;
     const pl = inSleep ? `${phase.label} · ${STRINGS.stage[sl.stage]}` : phase.label;
     if ($("#mPhase").textContent !== pl) $("#mPhase").textContent = pl;
-    const note = HOUR_NOTES[Math.floor(hh)];
+    const note = s.cond ? CONTENT.conditions?.[s.cond]?.note || "" : HOUR_NOTES[Math.floor(hh)];
     if ($("#mNote").textContent !== note) $("#mNote").textContent = note;
+    const pill = $("#condPill"), cn = condName(s.cond);
+    pill.hidden = !cn || !!s.topic || ride;
+    if (cn && pill.dataset.name !== cn){ pill.dataset.name = cn; pill.firstElementChild.textContent = cn; pill.setAttribute("aria-label", `${cn}. ${STRINGS.condOff}`); pill.title = STRINGS.condOff; }
   }
   return { build, sync };
 })();
@@ -13314,8 +13562,10 @@ const StepCard = (() => {
 /* Start following a step (mirror = the other leg). A step needs the body on
    its feet at running pace, so from any other hour the clock jumps to the run. */
 const STEP_HOUR = 17.5;
+/* the step and heat journeys happen in the run: a condition too ill for it ends, and the page says so */
+function needRun(){ if (condNow && condNow.noRun){ store.set({ cond: null }); BodyText.flash(STRINGS.runBack); } }
 function startStep(id, mirror = false){
-  stopRides("step");
+  stopRides("step"); needRun();
   if (store.get().live !== "musculoskeletal") setLive("musculoskeletal");
   id = STEP_BY_ID[id] ? id : STEPS[0].id;
   if (Physio.at(store.get().hour).cadence < 160) store.set({ hour: STEP_HOUR });
@@ -13397,7 +13647,7 @@ const HeatCard = (() => {
    start again from the same hour. */
 const HEAT_HOUR = 17.75;
 function startHeat(id, replay = false){
-  stopRides("heat");
+  stopRides("heat"); needRun();
   if (store.get().live !== "integumentary") setLive("integumentary");
   id = HEAT_BY_ID[id] ? id : HEATS[0].id;
   let hour = replay ? HeatRide.startHour() : store.get().hour;
@@ -13816,6 +14066,7 @@ const BodyNow = (() => {
     const out = [`${fmtTime(wrapH(s.hour))}, ${PHASE_BY_ID[p.phase].label.toLowerCase()}${asleep ? `: ${STRINGS.stage[p.sleep.stage]}` : ""}.`];
     if (s.topic && CONTENT.topics[s.topic]) out.push(`Zoomed in on: ${CONTENT.topics[s.topic].name.toLowerCase()}. The side panel describes it.`);
     else if (riding(s)) out.push("The camera is following a journey. Its card, after the figure, says where it is.");
+    if (s.cond) out.push(`Condition: ${condName(s.cond) || s.cond}.`);
     out.push(`The heart beats ${n0(p.heartRate)} times a minute and pumps ${n1(p.co)} L of blood; ${n0(p.breathRate)} breaths a minute; core temperature ${n1(p.coreTemp)} °C.`);
     if (s.live) out.push(`Live system: ${name(s.live)}. ${LIVE[s.live](p, s)}`);
     if (others.length) out.push(`Also drawn, faded and still: ${others.join(", ")}.`);
@@ -13834,7 +14085,8 @@ const BodyNow = (() => {
 App.bodyNow = BodyNow.say;   /* for tests/a11y-check.mjs */
 
 store.subscribe((s, prev) => {
-  if (s.hour !== prev.hour){ Scene.update(s.hour); Vitals.update(Physio.at(s.hour), s.hour); }
+  if (s.cond !== prev.cond) condNow = COND_BY_ID[s.cond] || null;
+  if (s.hour !== prev.hour || s.cond !== prev.cond){ Scene.update(s.hour); Vitals.update(Physio.at(s.hour), s.hour); }
   if (s.level !== prev.level) storage.set("humanphysiology.level", s.level);
   if (s.sex !== prev.sex) storage.set("humanphysiology.sex", s.sex);
   /* the cycle day (and whether the female is shown) changes the body's female channels, its temperature and breathing */
@@ -13939,12 +14191,12 @@ function bodyState(){
   const s = store.get(), k = rideKind(s);
   let ride = null;
   if (k){ const p = rideEngines()[k].eng.progress(); ride = { kind: k, id: s[k], progress: p ? Math.round(p.f * 1e4) / 1e4 : 0, paused: !!s.ridePaused }; }
-  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic, sex: s.sex, cycleDay: Math.round(s.cycleDay * 100) / 100,
+  return { level: s.level, hour: Math.round(s.hour * 1000) / 1000, phase: phaseAt(s.hour), playing: !!s.playing, topic: s.topic, cond: s.cond, sex: s.sex, cycleDay: Math.round(s.cycleDay * 100) / 100,
     shown: { ...s.shown }, live: s.live, ride };
 }
 function setBodyState(v){
   stopRides();
-  const s = store.get(), patch = { topic: null };
+  const s = store.get(), patch = { topic: null, cond: COND_BY_ID[v.cond] ? v.cond : null };
   if (LEVEL_INDEX[v.level] !== undefined) patch.level = v.level;
   if (Number.isFinite(+v.hour)) patch.hour = wrapH(+v.hour);
   if (typeof v.playing === "boolean") patch.playing = v.playing;
@@ -14047,7 +14299,7 @@ function mountExport(clock){
     caption: () => {
       const s = store.get(), k = rideKind(s), names = SYSTEMS.filter(x => s.shown[x.id]).map(x => x.short + (x.id === s.live ? " (live)" : ""));
       return { when: `${fmtTime(s.hour)} · ${PHASE_BY_ID[phaseAt(s.hour)].label}`, level: LEVELS[LEVEL_INDEX[s.level]].label,
-        changes: [names.length ? "Systems: " + names.join(", ") : "No systems shown", k ? rideEngines()[k].label.replace(/^(One|The)/, "Following:") : ""].filter(Boolean).join(" · ") };
+        changes: [condName(s.cond), names.length ? "Systems: " + names.join(", ") : "No systems shown", k ? rideEngines()[k].label.replace(/^(One|The)/, "Following:") : ""].filter(Boolean).join(" · ") };
     },
     link: bodyLink, getState: bodyState, setState: v => new Promise(done => v.ride || v.topic ? BodyText.need(() => done(setBodyState(v))) : done(setBodyState(v))), data: bodyData,
     clock: { ...clock, speed: () => 1 },
@@ -14278,7 +14530,7 @@ function init(){
     const s = store.get(), r = rideOf(s);
     return {
       label: `The whole body${s.topic ? ` · ${CONTENT.topics[s.topic].name}` : ""}${r ? ` · ${r.kind} ride` : ""}`,
-      settings: { level: s.level, hour: Math.round(s.hour * 100) / 100, phase: phaseAt(s.hour), topic: s.topic,
+      settings: { level: s.level, hour: Math.round(s.hour * 100) / 100, phase: phaseAt(s.hour), topic: s.topic, cond: s.cond || undefined,
                   shown: SYSTEMS.map(x => x.id).filter(id => s.shown[id]), live: s.live, playing: s.playing,
                   ride: r, ridePaused: r ? s.ridePaused : undefined },
       query: viewParams(s).toString()
@@ -14301,6 +14553,7 @@ function rideOf(s){
 function viewParams(s){
   const p = new URLSearchParams({ level: s.level, hour: (Math.round(s.hour * 100) / 100).toString() });
   if (s.topic) p.set("topic", s.topic);
+  if (s.cond) p.set("cond", s.cond);
   if (s.topic === "reproductive" || (!s.topic && s.live === "reproductive")) p.set("sex", s.sex);
   if (!s.topic && s.live === "reproductive" && s.sex === "f" && Math.floor(s.cycleDay) !== 8) p.set("day", String(Math.floor(s.cycleDay)));
   p.set("shown", SYSTEMS.map(x => x.id).filter(id => s.shown[id]).join(","));

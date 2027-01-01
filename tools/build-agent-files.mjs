@@ -260,10 +260,17 @@ function bodyText(p){
     section(null, s.phases, 4, out);
   }
   if (c.sleepStages) section("Sleep stages", c.sleepStages, 2, out);
+  out.push("## Conditions", "", "Ready-made conditions for the whole body: the vital signs, the body systems and the exported curves all change. Each opens with ?cond=<id>.", "");
+  for (const [id, d] of Object.entries(c.conditions || {})){
+    const { name, systems, note, ...rest } = d;
+    out.push(`### ${name}`, "", `Open: ${SITE}index.html?cond=${id}`, "");
+    md(rest, 4, out);
+    for (const [s, t] of Object.entries(systems)) section(c.systems[s].name, t, 4, out);
+  }
   out.push("## Journeys", "", "Rides that follow one thing (a red cell, a nerve impulse, a hormone, a bite…) through the body. " +
     "Each journey opens with ?ride=<kind>:<id>; its stops are listed after the journeys.", "");
   for (const [k, v] of Object.entries(c)){
-    if (["subject", "topics", "systems", "sleepStages"].includes(k) || !v || typeof v !== "object") continue;
+    if (["subject", "topics", "systems", "sleepStages", "conditions"].includes(k) || !v || typeof v !== "object") continue;
     const kind = RIDE_KIND[k] || k;
     out.push(`### ${RIDE_TITLE[k] || humanize(k)}`, "");
     if (v.journeys){
@@ -311,7 +318,7 @@ function llms(ps){
     "## How the links work", "",
     "- `level=ms|hs|college|phd`: the reading level, on every page (default hs).",
     "- `hour=0–24`: the time of day, on every page (e.g. `hour=17.5` is the evening run).",
-    "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs.",
+    "- On the body (index.html): `topic=<organ id>` opens an organ's close-up; `live=<system id>` animates a body system (circulatory, nervous, endocrine, respiratory, digestive, urinary, immune, musculoskeletal, integumentary, reproductive); `ride=<kind>:<id>` starts a journey (the ids are in llms-full.txt); `sex=f|m` and `day=1–28` for the reproductive organs; `cond=<id>` gives the whole body a condition (asthma, infarct, dehydration, heatstroke, cold), which changes its vital signs and body systems.",
     "- On an organ or explore page: `scenario=<id>` starts a ready-made case, and `#<section id>` opens at a section (the ids of both are in llms-contents.txt and at the top of each page's text file).",
     "- `part=<id>` opens the text of one part of an organ, and `hands=<file>` a 3D experiment (skin and brain pages); search gives these links.",
     "- `view=full` shows everything at once rather than the Simple view.",
@@ -463,6 +470,7 @@ function searchIndex(ps){
   const asks = body.html.match(/^const EVERYDAY = (\[[\s\S]*?^\]);/m); if (!asks) throw new Error("index.html has no EVERYDAY list");
   for (const a of new Function(`return ${asks[1]}`)()) add("ask", at(a.page), a.q, "", `${a.scenario ? `?scenario=${a.scenario}` : ""}#${a.to}`);
   for (const [id, s] of Object.entries(body.blocks["body-content"].systems || {})) add("system", 0, s.name, line(s.blurb), `?live=${id}`);
+  for (const [id, d] of Object.entries(body.blocks["body-content"].conditions || {})) add("scenario", 0, `${d.name}: the whole body`, line(d.blurb), `?cond=${id}`, d);
   for (const [k, v] of Object.entries(body.blocks["body-content"])) if (v && v.journeys)
     for (const [id, j] of Object.entries(v.journeys)) add("journey", 0, j.name, line(j.blurb), `?ride=${RIDE_KIND[k] || k}:${id}`);
   add("journey", 0, RIDE_TITLE.journey, "One lap through the heart, the lungs and an organ.", "?ride=follow");

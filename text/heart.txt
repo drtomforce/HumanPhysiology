@@ -47,6 +47,26 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Aortic stenosis in an older person** (`scenario=agedAS`): A 78-year-old's aortic valve has stiffened with calcium.
   - **Mitral stenosis with atrial fibrillation** (`scenario=msAF`): A narrow mitral valve after rheumatic fever, and the stretched atrium has started to fibrillate.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/heart.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `occl` = lm (left main), ladProx, ladMid, d1 (first diagonal), lcx (circumflex), om (obtuse marginal), rcaProx, rcaDist, pda: a blocked coronary artery: a heart attack. ladProx is a large one at the front, rcaProx one underneath
+- `sten` = 5–100: narrow that artery by this much, %, instead of blocking it; needs occl
+- `dom` = right, co, left: which artery feeds the back of the heart
+- `rhythm` = sinus, avb1, wenck, mobitz2, avb3 (complete block), rbbb, lbbb, afib (atrial fibrillation), saArrest: rhythm
+- `tone` = -1–1: nerves to the heart (-1 all vagal, 1 all sympathetic)
+- `valve` = as, ar, ms, mr: aortic or mitral (a, m) stenosis or regurgitation (s, r)
+- `vsev` = 0.1–1: how severe; needs valve
+- `p` = 0.5–1.6: preload, × the usual
+- `a` = 0.5–2: afterload, × the usual
+- `c` = 0.4–1.8: contractility, × the usual
+- `art` = young, older, athero, stenosis, cold, warm: arteries, for the pulse
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

@@ -44,6 +44,29 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **The same snorer on CPAP** (`scenario=cpap`): The same man wearing a CPAP mask at night.
   - **A five-year-old who snores** (`scenario=tonsils`): A child with big tonsils and adenoids snores every night, sleeps restlessly and is grumpy by day.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/throat.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `oes` = gord (reflux), achalasia, poem (achalasia treated), spasm, weak: food pipe
+- `stroke` = 1: a stroke that affects swallowing
+- `thick` = 1: thickened drinks
+- `choke` = 1: choking
+- `ppi` = 1: proton-pump inhibitor
+- `fold` = laryngitis, nodules, palsy: vocal folds
+- `gas` = air, heliox: gas breathed while speaking
+- `age` = 3–90 (usual 30): age, years
+- `bmi` = 15–45 (usual 23): body mass index
+- `alcohol` = 1: a few drinks
+- `pos` = mixed, back, side: sleeping position
+- `tonsils` = 1: big tonsils
+- `cpap` = 0–15 (usual 0): CPAP, cmH₂O
+- `mad` = 1: jaw-forward splint
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

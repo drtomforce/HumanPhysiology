@@ -41,6 +41,30 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Vestibular neuritis** (`scenario=neuritis`): After a cold, the right balance nerve stops working.
   - **Gentamicin in intensive care** (`scenario=genta`): A long course of the antibiotic gentamicin has killed many balance hair cells in both ears.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/ears.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `sound` = quiet, talk, street, concert, phones: where you are
+- `me` = wax, effusion (glue ear), perf (perforated eardrum), otoscl (otosclerosis): middle ear
+- `mep` = -400–100 (usual 0): middle-ear pressure, daPa
+- `age` = 3–90 (usual 25): age, years
+- `noiseL` = 0–105 (usual 0): noise at work, dB(A); needs noiseY
+- `noiseY` = 0–40 (usual 0): years of that noise
+- `ohc` = 0–100 (usual 0): outer hair cells lost, %
+- `ihc` = 0–100 (usual 0): inner hair cells lost, %
+- `drug` = cisplatin, gentamicin: a drug that harms the ear
+- `menieres` = 1: Ménière's disease
+- `implant` = 1: cochlear implant
+- `bppv` = 1: loose crystals (BPPV)
+- `vR` = 0–100 (usual 100): right balance organ, %
+- `vL` = 0–100 (usual 100): left balance organ, %
+- `days` = 0–30 (usual 2): days since the balance organ was lost
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

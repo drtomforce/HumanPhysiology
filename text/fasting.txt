@@ -35,6 +35,20 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Late pregnancy, a missed day of meals** (`scenario=preg`): A 24-hour fast in late pregnancy: accelerated starvation, with lower glucose and ketones several times higher than outside pregnancy.
   - **Nil by mouth on a glucose drip** (`scenario=drip`): A 72-hour fast with 100 g of glucose a day by drip: ketosis is suppressed and protein loss cut by half or more.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/fasting.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `who` = adult, child, preg (late pregnancy): the person
+- `diet` = low, mixed, high: carbohydrate before the fast
+- `days` = 0–7 (usual 0): days without food
+- `sugar` = 0–200 (usual 0): glucose, g a day; needs days
+- `walk` = 0–4 (usual 1): walking, hours a day
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

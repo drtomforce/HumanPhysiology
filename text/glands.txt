@@ -45,6 +45,32 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **An adrenal tumour making cortisol** (`scenario=adrad`): A lump in one adrenal gland that makes cortisol by itself.
   - **Attacks of pounding headache: phaeochromocytoma** (`scenario=phaeo`): Attacks of headache, sweating and a racing heart, with very high blood pressure.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/glands.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `pit` = nf (non-functioning), prl (prolactinoma), gh, acth: pituitary adenoma
+- `size` = 2–40 (usual 0): its size, mm; needs pit
+- `cab` = 1: cabergoline
+- `thy` = 0–100 (usual 100): thyroid working, %
+- `trab` = 0–20 (usual 0): TSH-receptor antibodies, IU/L (Graves' disease)
+- `iod` = 10–600 (usual 150): iodine, µg a day
+- `lt4` = 0–200 (usual 0): levothyroxine, µg a day
+- `cbz` = 0–40 (usual 0): carbimazole, mg a day
+- `adr` = 0–100 (usual 100): adrenal cortex working, % (0: Addison's disease)
+- `adrAd` = 1: cortisol-making adrenal adenoma
+- `phaeo` = 1: phaeochromocytoma
+- `pred` = 0–40 (usual 0): prednisolone, mg a day
+- `predWk` = 1–52 (usual 12): weeks of prednisolone; needs pred
+- `stop` = 1: prednisolone stopped today; needs pred
+- `hc` = 0–30 (usual 0): hydrocortisone, mg a day
+- `fludro` = 1: fludrocortisone
+- `sex` = f: show the female values
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

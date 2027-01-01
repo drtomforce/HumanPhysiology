@@ -44,6 +44,32 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Nephrogenic DI (lithium)** (`scenario=ndi`): Plenty of ADH, but the kidney can’t respond.
   - **SIADH** (`scenario=siadh`): Too much ADH for days: water is kept and blood sodium falls.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/kidneys.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `map` = 40–200: mean blood pressure, mmHg
+- `aff` = 0.5–3 (usual 1): tone of the vessel in, × the usual
+- `eff` = 0.5–2.5 (usual 1): tone of the vessel out, × the usual
+- `kf` = 0.1–1.5 (usual 1): filter area, × the usual (0.3: chronic kidney disease)
+- `pbs` = 5–40: pressure in Bowman's capsule, mmHg (22: a stone)
+- `auto` = 0: autoregulation off
+- `acei` = 1: ACE inhibitor
+- `glu` = 50–600 (usual 95): blood glucose, mg/dL (18 mg/dL is 1 mmol/L)
+- `sglt2` = 1: SGLT2 inhibitor
+- `loop` = 1: loop diuretic
+- `urea` = 0: no urea recycling
+- `adh` = central, nephro, siadh: central or nephrogenic diabetes insipidus, or too much ADH
+- `ddavp` = 1: desmopressin
+- `drink` = none: no water to drink
+- `ab` = keto (ketoacidosis), diarr, vomit, hypo (under-breathing), hyper (over-breathing): acid–base disturbance
+- `sev` = 0.1–1 (usual 0.5): how severe; needs ab
+- `comp` = minutes, hours, days: time to compensate; needs ab
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

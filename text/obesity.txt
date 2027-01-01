@@ -39,6 +39,24 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **BMI 35, a diet kept up for four years** (`scenario=diet`): A diet that holds back 3 MJ a day, with the same effort throughout: she loses about 6 kg in the first six months and then levels off, because her appetite rises, so she eats more for the same effort, and her lighter body burns less.
   - **BMI 35, a diet eased off after a year** (`scenario=dietoff`): A year of dieting and walking, then easing off: her appetite is still high, so she eats more than she burns and most of the weight returns within the next year or two.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/obesity.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `bmi` = 20–50 (usual 24): BMI at 40
+- `gain` = -0.5–1.5 (usual 0): weight change, kg a year
+- `act` = 0–1 (usual 0): 1 is 150 active minutes a week
+- `treat` = life (diet and exercise), sema (semaglutide), tirz (tirzepatide), surg (gastric bypass): treatment
+- `start` = 40–75 (usual 45): age when treatment starts; needs treat
+- `stop` = 0–2 (usual 0): 2 is the drug stopped after 2 years; needs treat=sema or tirz
+- `cut` = 0–5000 (usual 0): energy held back, kJ a day
+- `walk` = 0–60 (usual 0): walking, 30 or 60 min a day
+- `dur` = 0–1 (usual 0): 1 is a diet eased off after a year; needs cut or walk
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

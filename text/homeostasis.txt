@@ -78,6 +78,54 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **A cancer making PTHrP** (`scenario=hhm`): A lung cancer releases a look-alike of PTH that the parathyroids can't switch off.
   - **Kidney disease and calcium** (`scenario=ckdca`): Kidneys working at a quarter of normal make little active vitamin D.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/homeostasis.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `gchal` = iv, insulin, exercise, pump (the pump stops), treat (ketoacidosis treated): challenge to blood sugar (usual: a glucose drink)
+- `meal` = 0–150 (usual 75): glucose drink, g
+- `dose` = 0–30 (usual 10): insulin injected, U; for gchal=insulin
+- `beta` = 0–150 (usual 100): insulin secretion, %
+- `sens` = 20–150 (usual 100): insulin sensitivity, %
+- `alpha` = 0–150 (usual 100): glucagon secretion, %
+- `inc` = 0–150 (usual 100): incretin effect, %
+- `basal` = 0–1.5 (usual 0): insulin from a pump, U/h
+- `exi` = 30–85 (usual 60): exercise, % of VO₂max; for gchal=exercise
+- `exprep` = drink, lower: preparing for the exercise
+- `rescue` = sugar, snack, glucagon: treating the hypo
+- `ivins` = 0–0.2 (usual 0.1): insulin into a vein, U/kg/h; for gchal=treat, like the next three
+- `fluid` = 0–150 (usual 100): saline, % of the regimen
+- `kfl` = 0–40 (usual 40): potassium in the drip, mmol/L
+- `dex` = 0–250 (usual 125): glucose drip, mL/h
+- `chal` = bleed: challenge to blood pressure (usual: standing up)
+- `reflex` = 0–150 (usual 100): baroreflex, %
+- `short` = 0–3000 (usual 0): fluid already lost, mL
+- `amb` = -5–45 (usual 22): air temperature, °C
+- `work` = 0–1000 (usual 700): heat from exercise, W
+- `set` = 36–40 (usual 37): temperature set point, °C
+- `sweat` = 0–100 (usual 100): sweating, %
+- `wchal` = dry, ddavp, loss, salt: challenge to water balance (usual: a big drink)
+- `adh` = 0–150 (usual 100): ADH release, %
+- `renal` = 0–100 (usual 100): the kidneys' answer to ADH, %
+- `thirst` = 0–100 (usual 100): thirst, %
+- `habit` = 1–16 (usual 2.6): drinking by habit, L a day
+- `aldo` = 0–150 (usual 100): aldosterone, %
+- `ext` = 0–10 (usual 0): ADH released regardless, pg/mL
+- `achal` = keto, alt, vomit, saline, sedate: challenge to acid–base
+- `chemo` = 0–150 (usual 100): chemoreceptors, %
+- `lung` = 30–100 (usual 100): air the lungs can move, %
+- `akid` = 40–100 (usual 100): acid the kidneys can pass, %
+- `cchal` = edta, alk, pthrp: challenge to calcium
+- `pth` = 0–150 (usual 100): PTH secretion, %
+- `vitd` = 5–150 (usual 75): vitamin D, nmol/L
+- `ckid` = 15–100 (usual 100): kidney function, %
+- `alb` = 15–50 (usual 40): albumin, g/L
+- `cset` = 1.1–1.5 (usual 1.2): parathyroid set point, mmol/L
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

@@ -50,6 +50,37 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Raise the legs after a bleed** (`scenario=legs-bleed`): A 1.5 L bleed tested with a passive leg raise at 30 minutes: the output rises by about a fifth, well over the 10% that marks a fluid responder.
   - **Raise the legs after a heart attack** (`scenario=legs-pump`): Cardiogenic shock tested with a passive leg raise at 30 minutes: the venous pressure rises but the output rises by less than 10%, so the patient is not fluid responsive.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/explore/shock.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `type` = bleed, cardio (a failing heart, as after a heart attack), septic, ana (allergy), obstr: kind of shock
+- `sev` = 10–100 (usual 50): severity, %; needs type, like everything below
+- `cause` = tamp (tamponade), ptx (tension pneumothorax), pe (lung clot): for type=obstr
+- `src` = lung, abdo: infection, for type=septic
+- `ongo` = 0–20 (usual 0): bleeding goes on, mL/min
+- `stop` = 15–360 (usual 360): bleeding stopped at, min (360: never); needs ongo
+- `reflex` = 0–100 (usual 100): baroreflex, % (low: a β-blocker)
+- `tstart` = 0–180 (usual 60): treatment starts at, min
+- `fluid` = 0–4000 (usual 0): saline, mL
+- `blood` = 0–6 (usual 0): units of red cells
+- `nora` = 0–0.5 (usual 0): noradrenaline, µg/kg/min
+- `titr` = 0–1 (usual 0): 1 is noradrenaline adjusted to a target
+- `target` = 55–85 (usual 65): that target, mean pressure in mmHg
+- `ino` = 0–10 (usual 0): dobutamine, µg/kg/min
+- `adr` = 0–4 (usual 0): doses of adrenaline, for type=ana
+- `relieve` = 0–1 (usual 0): 1 is the obstruction relieved
+- `plr` = 0–1 (usual 0): 1 is legs raised
+- `plrt` = 0–360 (usual 30): legs raised at, min; needs plr=1
+- `abx` = 0–360 (usual 360): antibiotics at, min (360: never), for type=septic
+- `drain` = 0–360 (usual 360): infection drained at, min (360: never), for src=abdo
+- `avp` = 0–1 (usual 0): 1 is vasopressin
+- `hc` = 0–1 (usual 0): 1 is hydrocortisone
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

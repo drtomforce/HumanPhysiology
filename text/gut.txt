@@ -43,6 +43,29 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **A course of antibiotics** (`scenario=abx`): Antibiotics kill gut bacteria as well as germs: less fermentation, looser stools.
   - **A high-fibre diet** (`scenario=highFibre`): Plenty of fibre feeds the good bacteria, makes more of their useful acids and keeps things moving.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/gut.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `meal` = water, milk, toast, mixed, fryup: the meal
+- `icc` = 0.2–1 (usual 1): pacemaker cells of the stomach (1 is healthy)
+- `vagus` = 0: vagus nerve cut
+- `opioid` = 1: opioid
+- `hp` = hpylori, nsaid: what harms the stomach lining
+- `ppi` = 1: proton-pump inhibitor
+- `h2` = 1: H₂ blocker
+- `lactase` = 0: no lactase
+- `coeliac` = 0–1 (usual 0): coeliac disease (1 is severe)
+- `cholera` = 1: cholera toxin
+- `ors` = 1: oral rehydration; needs cholera=1
+- `glp1` = 1: GLP-1 drug
+- `fibre` = 5–60 (usual 25): fibre, g a day
+- `abx` = 1: antibiotics
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

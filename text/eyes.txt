@@ -42,6 +42,31 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **A stroke at the back of the brain** (`scenario=stroke`): A stroke in the right visual cortex: the left half of the world goes from both eyes, but the centre is spared.
   - **A painful blur in one eye** (`scenario=neuritis`): Optic neuritis: the left optic nerve is inflamed.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/eyes.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `light` = night, dim, indoor, sun: light, whatever the hour
+- `rx` = -10–6 (usual 0): refraction, D (minus: short-sighted)
+- `cyl` = 0–4 (usual 0): astigmatism, D
+- `lens` = -10–6 (usual 0): glasses, D
+- `age` = 10–85 (usual 25): age, years
+- `cataract` = 0–3 (usual 0): cataract, 3 is dense
+- `iol` = 1: lens implant
+- `outflow` = 0.03–0.4 (usual 0.25): drainage of the eye's fluid (low: high pressure)
+- `gdrug` = timolol, latanoprost, both: glaucoma drops
+- `pdrug` = atropine, pilocarpine: pupil drops
+- `glauc` = 0–90 (usual 0): nerve fibres lost to glaucoma, %
+- `vitA` = 10–100 (usual 100): vitamin A, %
+- `rp` = 0–95 (usual 0): rods lost, %
+- `amd` = 1: macular degeneration
+- `colour` = protanomaly, deuteranomaly, protanopia, deuteranopia, tritanopia: colour blindness
+- `lesion` = lon (left optic nerve), chiasm, rtract (right tract), lmeyer (left Meyer's loop), rparietal (right upper radiation), rv1 (right visual cortex): damage on the visual pathway
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

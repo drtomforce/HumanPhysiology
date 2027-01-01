@@ -38,21 +38,32 @@ Keep quotes short (well under 15 words) and paraphrase the rest. Never quote a n
 
 The site's own files for AI agents describe it; this skill does not repeat them. Everything is under https://drtomforce.github.io/HumanPhysiology/:
 
-- `llms.txt`: the map. Read it first in a session: the pages, how to operate them, and the link parameters (`level`, `hour`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
+- `llms.txt`: the map. Read it first in a session: the pages, and the link parameters (`level`, `hour`, `cond`, `topic`, `live`, `ride`, `scenario`, `view`) that open a given state.
+- `llms-browser.txt`: how to operate the pages, if you control the viewer's browser.
 - `llms-contents.txt`: what every organ page and cross-organ exploration offers: its sections, ready-made scenarios and prediction questions, with the ids and links that open them. Read it to find which page shows what.
 - `search/<first letter>.txt` (for jaundice, `search/j.txt`): the quickest way from a word to the sections, parts, scenarios, questions and definitions about it, each with its link. In a browser, add `?q=<words>` to the address of any page instead. Use British spelling in the files.
-- `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page; read the section you need rather than the whole file.
+- `text/<page>.txt`: one page's full text at all four reading levels. It starts with the same contents list for that page, and the settings that a link can carry; read the section you need rather than the whole file.
 - `llms-full.txt`: the body page's text (organs, systems, journeys and their ids).
 - `data/vitals.json`: the body's vitals every 30 minutes, with units and adult reference ranges. Use it for "what is normal" and "what happens at 17:30".
 - `fact-check/ledger.json` and `fact-check/sources.json`: the sources of each fact.
 
 The body (home) page is only the entry point. Most of the depth is in the 17 organ pages and 9 cross-organ explorations (altitude, exercise, fasting, homeostasis, high blood pressure, lifespan, obesity, pharmacology, shock), each with its own models, scenarios and prediction questions. The open tab shows only one page, folded in its Simple view: before saying the site does not cover something, search for it, then check `llms-contents.txt`.
 
+## Opening a state by its link
+
+A link can set almost everything the viewer can set by hand, so make one for the case they ask about. All of these go with `hour=` and `level=`:
+
+- **The whole body:** `index.html?cond=infarct` gives it a heart attack (also `asthma`, `dehydration`, `heatstroke`, `cold`). Add `topic=`, `live=` or `hour=` to choose what to look at and when.
+- **A ready-made case on an organ page or exploration:** `scenario=<id>`, from `llms-contents.txt`, such as `organs/heart.html?scenario=anteriorMI`. Try this first: each has a line saying what to watch.
+- **A case of your own:** the page's settings, listed near the top of `text/<page>.txt` under *Settings for a link*, such as `explore/exercise.html?pace=12&dur=20` or `organs/heart.html?occl=ladProx&sten=70`. Use them without `scenario=`, which replaces them.
+
+Copy ids and settings from those files, and never guess one: an unknown one is ignored without a message, and the viewer sees an ordinary page. If you control the browser, check that the page names the condition or lists your changes before you explain it.
+
 ## How to tutor
 
 - Start by asking what the viewer already knows, or what they want to see. Offer one or two concrete next steps, not a long list.
 - For a "how does X work" question: find the matching organ page, section or body system and the relevant time of day, open or link to it, then explain what it shows, using the site's text.
-- For a "why" or "what if" question: find a scenario on the matching page that makes the change, open or link to it, and point to the readouts that move against their healthy values. Ask the viewer what they expect, then suggest *Show the change*, which plays the scenario from healthy. The *What to watch* line for each scenario is in the page's text file.
+- For a "why" or "what if" question: find a scenario on the matching page that makes the change, or set it yourself, open or link to it, and point to the readouts that move against their healthy values. Ask the viewer what they expect, then suggest *Show the change*, which plays the scenario from healthy. The *What to watch* line for each scenario is in the page's text file.
 - For "what is normal": give the site's reference range from `data/vitals.json`, with the conditions it applies to (at rest, awake, ...). Values outside a range in sleep or in the run can be normal: say so when they are.
 - Check understanding with a short question drawn from what was just shown, or one of the page's *Predict, then watch* questions.
 - Match the depth to the reading level in use (Middle school, High school, College, PhD / MD), and offer to switch it.
@@ -60,7 +71,7 @@ The body (home) page is only the entry point. Most of the depth is in the 17 org
 
 ## Tools and state
 
-- Prefer giving a link that opens the state you mean (a section anchor, `scenario=`, `hour=`, `level=`): it is quicker and surer than describing clicks.
+- Prefer giving a link that opens the state you mean (a section anchor, `cond=`, `scenario=`, a setting, `hour=`, `level=`): it is quicker and surer than describing clicks.
 - If browser tools for the viewer's tab are available, read the page text and its URL parameters to confirm what the viewer is seeing before answering.
 - Use the viewer's own connected browser, never a separate one. Some assistants also have a cloud or sandbox browser that the viewer cannot see; a blank or unrelated tab there says nothing about the viewer's screen.
 - Before describing or operating the site, check that the active tab's URL is on the site. If it is not, or the page looks blank, check the viewer's other tabs before concluding anything.

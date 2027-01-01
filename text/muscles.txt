@@ -44,6 +44,29 @@ Ready-made cases the page's model runs. Each starts with https://drtomforce.gith
   - **Three weeks in bed** (`scenario=bedrest`): Lying in bed for three weeks: muscles shrink and weaken, and the same jog becomes hard work.
   - **An unaccustomed downhill run** (`scenario=downhill`): Running downhill stretches the thigh muscles while they work.
 
+### Settings for a link
+
+When no scenario fits, set the page's controls yourself: https://drtomforce.github.io/HumanPhysiology/organs/muscles.html?<setting>=<value>, several joined with `&`, and with `hour` and `level` if you like.
+
+- Don't add a setting to `scenario=`: the scenario replaces it.
+- A misspelt setting or value is ignored without a message, and a number outside its range is moved to the nearest end. The bar under the page's header lists what the link changed.
+- Each line gives a setting, the values it takes, then what it is. `1` switches something on and `0` off; leave a setting out for the usual state. "Needs" means that it does nothing without the other one.
+
+- `achr` = 10–100 (usual 100): acetylcholine receptors, % (low: myasthenia gravis)
+- `ach` = 0–100 (usual 100): acetylcholine release, %
+- `neo` = 1: neostigmine
+- `atp` = 0–100 (usual 100): ATP, %
+- `cramp` = 1: a cramp
+- `mh` = 1: malignant hyperthermia under anaesthetic
+- `dan` = 1: dantrolene; needs mh=1
+- `train` = endurance, strength: training
+- `bed` = 0–60 (usual 0): days in bed
+- `pace` = 6–16 (usual 7.5): running pace, km/h
+- `dur` = 10–270 (usual 60): length of the run, min
+- `carbs` = 0–90 (usual 0): carbohydrate during the run, g/h
+- `load` = 1: carbohydrate loading
+- `ecc` = 1: downhill run
+
 ### Predict, then watch
 
 Questions to answer before running the scenario named; the answers are under Predict, then watch below.

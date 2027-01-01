@@ -134,7 +134,7 @@ In the lab and again on the integrated page, activate each relevant condition. I
 
 Each lab starts with a whole 3D organ showing its principal functions. Use the corresponding deep dive's simulation for controls, movement, pathology and readouts. Keep microscopic models as linked close-ups.
 
-Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The lab has no copy of them (rule 7). Timings are desktop / 4× slowdown in ms per frame.
+Thirteen organs are live, each in `organs/<organ>.html`. Review one on its page, and sustained drag separately. The heart has a working copy in [the lab](lab/heart/index.html#coronary). Timings are desktop / 4× slowdown in ms per frame.
 
 | Organ | Page check | Open follow-up |
 |---|---|---|
@@ -183,7 +183,7 @@ Work on one ride at a time in the current lab copy (see The rides). Keep the ful
 
 ### Next model — coronary arteries and synchronised 12-lead ECG
 
-Extend the existing `Cor3D` view in a lab copy of [the heart page](organs/heart.html). Compare it side by side with the live reference using identical settings.
+Extend the [lab copy](lab/heart/index.html#coronary) of [the heart page](organs/heart.html). The [baseline](lab/heart/README.md) exceeds both frame budgets. Optimise the renderer before visual changes.
 
 - **Anatomy and motion.** Model the complete left and right coronary arterial trees from the aortic ostia through all named branches. Verify vessel courses, branching, taper, supplied territories and right, left and co-dominant anatomy against anatomical references. Keep vessels attached to the beating myocardium as it shortens, thickens, twists and relaxes. Check branch junctions and regional wall motion throughout the beat from multiple angles.
 - **Flow and disease.** Follow the site's heart rate, rhythm, contractility, coronary dominance and lesion controls beat by beat. Show pulsatile flow through each branch, including the predominance of left ventricular perfusion in diastole. Compare normal flow, partial stenosis and complete occlusion at each selectable site. Show the narrowed lumen and downstream effects. No forward flow may cross a complete blockage. Distinguish any modelled collateral supply.

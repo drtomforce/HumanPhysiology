@@ -18,8 +18,6 @@
        Names listed under ledger.ignore[<page>] (drawing, layout, UI, helpers) are left out.
    Page "experiments" is the Go deeper notes of the Hands-on experiments, one item each, keyed
    "note:<skin|brain|larynx>/<experiment>" and read from experiments/src/ (fact-check/notes.mjs).
-   Page "microbiome" is the words of the gut ride War of the microbiome while it is still in the lab, one item per
-   stop and reading level, keyed "ride:<stop>.<level>" and read from lab/microbiome-words.js (notes.mjs too).
 
      node fact-check/scan.mjs                     summary: new / changed / removed since the ledger, and counts
      node fact-check/scan.mjs --update            write new and changed items into the ledger as "unchecked"
@@ -86,7 +84,7 @@ import { fileURLToPath } from "node:url";
 import { useEnvProxy, probeLinks, linkDue } from "./net.mjs";
 import { checkQuote, citeDoi, paperFromUrl } from "./epmc.mjs";
 import { checkPageQuote } from "./pages.mjs";
-import { experimentNotes, microbiomeWords } from "./notes.mjs";
+import { experimentNotes } from "./notes.mjs";
 /* a look-up's quote against what its link shows: a paper (Europe PMC, PubMed, PMC) or an open textbook page */
 const checkLookup = async (url, quote, id) => (await checkQuote(url, quote, paperIds(id))) ?? (await checkPageQuote(url, quote, sources[id] || {}));
 
@@ -220,9 +218,7 @@ function pageFiles(){
     /* the shared ORGAN ENGINE JS, once (it is synced into every organ page): phase vitals, schedule, rhythm */
     { id: "engine", path: join(root, "organs", "_template.html"), engine: true },
     /* the Go deeper notes of the Hands-on experiments */
-    { id: "experiments", path: join(root, "experiments"), notes: experimentNotes, name: "Hands-on experiments: Go deeper" },
-    /* the words of a ride still in the lab, until they move into organs/gut.html */
-    { id: "microbiome", path: join(root, "lab"), notes: microbiomeWords, name: "War of the microbiome (3D ride in development)" }];
+    { id: "experiments", path: join(root, "experiments"), notes: true }];
   const seen = new Set();
   for (const { id, path } of files){ if (seen.has(id)) die(`two pages have the id "${id}" (${path.slice(root.length + 1)}): rename one`); seen.add(id); }
   return files;
@@ -378,7 +374,7 @@ let dirty = false, unchecked = 0, marked = 0, narrowed = 0, viaFixed = 0;
 for (const { id: page, path, engine, notes } of pageFiles()){
   if (!selected(page)) continue;
   const items = new Map();
-  if (notes) for (const [key, text] of Object.entries(notes(root))) items.set(key, text);
+  if (notes) for (const [key, text] of Object.entries(experimentNotes(root))) items.set(key, text);
   else {
     const html = readFileSync(path, "utf8");
     if (!engine) jsonItems(html, items, page);
@@ -588,8 +584,8 @@ function refsList(){
 const SECTION_ORDER = ["organ-meta", "code", "glossary"];   /* these go last, in this order; the rest keep first-seen order */
 function statusJs(){
   const pageName = {};
-  for (const { id, path, engine, notes, name } of pageFiles()){
-    if (notes){ pageName[id] = name; continue; }
+  for (const { id, path, engine, notes } of pageFiles()){
+    if (notes){ pageName[id] = "Hands-on experiments: Go deeper"; continue; }
     if (engine){ pageName[id] = "Shared organ engine"; continue; }
     if (id === "body"){ pageName[id] = "Body view (main page)"; continue; }
     const m = readFileSync(path, "utf8").match(/<script type="application\/json" id="organ-meta">([\s\S]*?)<\/script>/);

@@ -1,5 +1,5 @@
-/* Texts that are not in a page's JSON, for the ledger (used by scan.mjs and tests/factcheck-scan-check.mjs): the Go deeper notes of
-   the Hands-on experiments (page "experiments"), and the words of War of the microbiome (page "microbiome", at the end). The notes are read from experiments/src/, not from the published copies beside it.
+/* The Go deeper notes of the Hands-on experiments, for the ledger page "experiments" (used by scan.mjs and
+   tests/factcheck-scan-check.mjs). They are read from experiments/src/, not from the published copies beside it.
    One item per experiment, "note:<skin|brain|larynx>/<experiment>", named as in the experiment menus. The rest of the
    experiments' text isn't scanned: its record is experiments/FACTS.md. No dependencies. */
 import { readFileSync, readdirSync } from "node:fs";
@@ -24,16 +24,5 @@ export function experimentNotes(root){
   add("larynx/voice", details("larynx/voice.html"));
   const list = src("larynx/studio.js").match(/^const notes=\[\n([\s\S]*?)\n\];$/m)?.[1] || "", studio = all(list, /^`([\s\S]*?)`,?$/gm);
   ["airflow", "pitch", "cases"].forEach((id, i) => add(`larynx/${id}`, [studio[i] || ""]));
-  return out;
-}
-
-/* { "ride:<stop>.<name|ms|hs|college|phd>": its text }, from lab/microbiome-words.js. The items are the plain strings, so their
-   hashes stay the same when the words move into the JSON of organs/gut.html: the ledger rows can then move with them */
-export function microbiomeWords(root){
-  const words = new Function(readFileSync(join(root, "lab/microbiome-words.js"), "utf8") + "; return MICROBIOME_WORDS;")(), out = {};
-  for (const [stop, w] of Object.entries(words)) for (const k of ["name", "ms", "hs", "college", "phd"]){
-    if (typeof w[k] !== "string" || !w[k].trim()) throw new Error(`lab/microbiome-words.js: no ${k} text for ${stop}`);
-    out[`ride:${stop}.${k}`] = w[k];
-  }
   return out;
 }

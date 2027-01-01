@@ -1,3 +1,46 @@
+# Rotation trial, ninth pass: turning quality
+
+Most figures spin by themselves, so the turning view is the one a reader sees first. Earlier passes drew it with flat faces, hard edges and at most one pixel per CSS pixel, which was plainly rougher than the live page on a sharp screen. The turning view now has the light, edges and resolution of the still view, and gives them up only when frames stay slow. The simplified sarcomere mesh is gone: on a phone it saved nothing.
+
+## Turning frames against the live figure at rest
+
+`check.mjs`, device pixel ratio 2, 14 figures at 1280 and 390 px. The highest value of any figure: share of drawn pixels that differ by more than 24 of 255 levels, and mean shift of a colour channel.
+
+| Tier | Pixels that differ | Mean shift |
+|---|---:|---:|
+| 1, normal | 0.8% | 1.2 |
+| 2, slower | 19.5% | 3.0 |
+| 3, slowest | 25.1% | 4.8 |
+
+The splenic slits, with their thin tubes, set the values of tiers 2 and 3. Tier 2 looks slightly soft and tier 3 softer, with visible corners on the eye.
+
+## Time per redraw
+
+Milliseconds at fixed angles, with a pixel read back after each draw so that the canvas work the live page puts off is counted. Mean of two runs of eight redraws, Chromium without a GPU on a cloud machine. The tier adapts during the run.
+
+| Figure | 1280 px, ratio 2, live | Trial | 1280 px, 4× slowdown, live | Trial | 390 px, 4× slowdown, live | Trial |
+|---|---:|---:|---:|---:|---:|---:|
+| Swallow | 12.7 | 5.6 | 24.5 | 10.9 | 33.4 | 12.4 |
+| Voice box | 24.6 | 16.9 | 70.2 | 28.7 | 34.8 | 29.1 |
+| Skin | 20.4 | 11.4 | 36.1 | 19.6 | 45.6 | 19.4 |
+| Whole muscle | 21.4 | 7.2 | 39.4 | 17.1 | 52.1 | 14.5 |
+| Sarcomere | 34.3 | 9.1 | 51.3 | 19.6 | 75.4 | 16.0 |
+| Pancreas | 23.0 | 8.2 | 48.1 | 18.1 | 42.8 | 12.5 |
+| Spleen | 12.2 | 4.6 | 20.9 | 9.1 | 26.6 | 9.8 |
+| Splenic slits | 16.0 | 5.9 | 40.4 | 12.3 | 38.3 | 10.8 |
+| Ear | 30.8 | 11.3 | 60.1 | 22.8 | 58.9 | 20.5 |
+| Travelling wave | 7.7 | 3.7 | 13.5 | 7.8 | 14.1 | 7.7 |
+| Eye | 36.2 | 10.3 | 69.0 | 18.3 | 65.2 | 17.2 |
+| Visual pathway | 20.2 | 7.7 | 40.3 | 19.2 | 42.5 | 15.7 |
+| Digestive tract | 28.0 | 10.0 | 68.9 | 21.2 | 66.3 | 19.1 |
+| Gut wall | 13.4 | 5.9 | 24.8 | 11.3 | 32.6 | 12.0 |
+
+Every figure is faster than live, but slower than in pass eight, and most miss the 4 and 12 ms targets. The 4× columns at 1280 px use a pixel ratio of 1. In Spin at 1280 px and ratio 2, the eye, sarcomere and digestive tract drew 60 times a second, against 25 to 32 live, and 15 to 20 at 4×, against 6 to 7. Synchronous time alone, as in the passes below, puts several live figures ahead, because it leaves out their deferred painting. A physical phone is still needed.
+
+## Verification
+
+All fixed and export views matched the live page at both widths, the voice box after the documented label refresh. All 672 label comparisons and the depth order checks passed. Both quick suites passed all nine checks, and the six browser suites passed on the staged site. Drag was not timed again.
+
 # Rotation trial, eighth pass
 
 The sarcomere still exceeds the 12 ms target for drag at 4× slowdown. The two muscle figures now reuse projected face bounds for picking and sort faces and markers in depth bands before resolving their exact order. The moving mesh has the same 1,873 faces at 390 px, down from 2,406 at rest.

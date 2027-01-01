@@ -1,4 +1,9 @@
-// Compare actual canvas pixels at the same angles before and after a turn.
+// Compare actual canvas pixels at the same angles before and after a turn,
+// and the turning frames of every tier with the live figure at rest.
+// Share of the figure's pixels that may differ by more than 24 of 255 levels,
+// and the mean shift of a colour channel, in tiers 1, 2 and 3.
+// The thin tubes of the splenic slits set the limits of the coarser tiers.
+const LIMITS=[[2,1.5],[22,3.5],[30,5]];
 import {candidate,pages} from "./candidate.mjs";
 import {readFile,mkdtemp,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -12,6 +17,31 @@ const browser=await chromium.launch();
 const mobile=process.argv.includes("--mobile");
 const labelsOnly=process.argv.includes("--labels");
 const args=process.argv.slice(2).filter(a=>a!=="--mobile" && a!=="--labels");
+
+// Runs in the page: [share of drawn pixels that differ, largest mean shift of a channel].
+async function compare(pngs){
+  const [a,b]=await Promise.all(pngs.map(async png=>{
+    const image=new Image();
+    image.src="data:image/png;base64,"+png;
+    await image.decode();
+    const c=document.createElement("canvas");
+    c.width=image.width; c.height=image.height;
+    const g=c.getContext("2d");
+    g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height);
+    g.drawImage(image,0,0);
+    return g.getImageData(0,0,c.width,c.height).data;
+  }));
+  let drawn=0, off=0;
+  const shift=[0,0,0];
+  for(let i=0;i<a.length;i+=4){
+    if(Math.min(a[i],a[i+1],a[i+2],b[i],b[i+1],b[i+2])>250) continue;
+    drawn++;
+    let most=0;
+    for(let k=0;k<3;k++){ const d=b[i+k]-a[i+k]; shift[k]+=d; most=Math.max(most,Math.abs(d)); }
+    if(most>24) off++;
+  }
+  return [100*off/drawn,Math.max(...shift.map(s=>Math.abs(s/drawn)))];
+}
 
 // Evaluate the live layout on the exact same projected meshes. Comparing
 // different builds directly would also compare their adaptive geometry.
@@ -55,11 +85,17 @@ try{
     const src=await readFile(new URL("../../organs/"+name+".html",import.meta.url),"utf8");
     const reference={};
     for(const version of labelsOnly?["candidate"]:["original","candidate"]){
-      const page=await browser.newPage({viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
+      const page=await browser.newPage({deviceScaleFactor:2,viewport:{width:mobile?390:1280,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:"reduce"});
       const errors=[];
       page.on("pageerror",e=>errors.push(e.message));
       let html=(version==="original"?src:candidate(name,src)).replace(
         "  modelLabels(model,Object.fromEntries", "  node.testView={cam,model,draw,setSpin};\n  modelLabels(model,Object.fromEntries");
+      if(version==="candidate"){
+        // Hold a tier, whatever the speed of this machine.
+        const pace="const detail=active ? tier : 0;";
+        assert.equal(html.split(pace).length,2);
+        html=html.replace(pace,"const detail=active ? window.tier||1 : 0;");
+      }
       if(name==="muscles" && version==="candidate"){
         html=html.replace("return {node,model,cam,setCut,show,draw,refresh,visible",
           "return node.figure={node,model,cam,setCut,show,draw,refresh,visible")
@@ -111,12 +147,17 @@ try{
           assert.equal(checked,24,id+" missing comparisons");
           continue;
         }
-        const states=["home","turn","rest","export"];
+        const states=["home",...(version==="original"?["rest"]:["turn1","turn2","turn3","rest"]),"export"];
         if(["slits3d","eye3d","ear3d","muscle3d","sarcomere3d"].includes(id)) states.push("selectedExport","selectedRest");
         for(const state of states){
           let png=await page.evaluate(async ({id,state})=>{
             const n=document.getElementById(id), {cam,draw,setSpin}=n.testView;
-            if(state==="turn"){
+            if(state==="rest" && !("detail" in cam)){
+              // The live voice box is coarse until it has settled after a turn.
+              cam.yaw=n.home+28; n.getContext("2d").lineDashOffset=0; draw();
+            }
+            if(state.startsWith("turn")){
+              window.tier=+state[4];
               setSpin(true);
               for(let i=1;i<=4;i++){
                 cam.yaw=n.home+i*7;
@@ -124,7 +165,7 @@ try{
                 draw();
               }
             }
-            if(state==="turn" && /^(muscle|sarcomere)3d$/.test(id) && "detail" in cam && !n.drewDiscs)
+            if(state.startsWith("turn") && /^(muscle|sarcomere)3d$/.test(id) && "detail" in cam && !n.drewDiscs)
               throw Error(id+" did not draw markers in the moving buffer");
             if(state==="selectedExport"){
               // Exercise selection and a geometry rebuild during motion. The compact
@@ -140,7 +181,7 @@ try{
             }
             if(state==="rest" || state==="selectedRest") setSpin(false);
             if(state==="export" || state==="selectedExport"){ window.__exportDpr=2; n.__fit(); }
-            if(state!=="turn"){
+            if(!state.startsWith("turn")){
               await new Promise(resolve=>setTimeout(resolve,220));
               n.getContext("2d").lineDashOffset=0;
               draw();
@@ -163,7 +204,8 @@ try{
               }
               if(parts!==n.parts) throw Error(id+" changed structures in "+state);
               if(heads!==n.heads) throw Error(id+" changed myosin heads in "+state);
-              if(state==="turn"){
+              // Only the slowest tier of the eye takes simpler meshes.
+              if(state==="turn3" && id==="eye3d"){
                 if(faces>=n.fullFaces) throw Error(id+" did not simplify");
               }else if(faces!==n.fullFaces) throw Error(id+" unexpected geometry in "+state);
             }
@@ -173,10 +215,10 @@ try{
           },{id,state});
           const key=id+"-"+state;
           await writeFile(join(dir,key+"-"+version+".png"),Buffer.from(png,"base64"));
-          // The live narrow larynx retains turn-resolution label positions.
+          // The live larynx retains turn-resolution label positions.
           // Keep the raw frame and compare the unmodified candidate against
           // a fresh full-resolution layout at the same camera angle.
-          if(mobile && version==="original" && key==="larynx3d-rest"){
+          if(version==="original" && key==="larynx3d-rest"){
             const fresh=await page.evaluate(id=>{
               const n=document.getElementById(id);
               n.testView.model.invalidateLabels();
@@ -189,7 +231,13 @@ try{
             png=fresh;
           }
           if(version==="original") reference[key]=png;
-          else if(state!=="turn") assert.ok(reference[key]===png,key+" changed");
+          else if(!state.startsWith("turn")) assert.ok(reference[key]===png,key+" changed");
+          else{
+            const [share,shift]=await page.evaluate(compare,[reference[id+"-rest"],png]);
+            const [most,tint]=LIMITS[state[4]-1];
+            console.log(key,share.toFixed(1)+"% differ",shift.toFixed(2),"mean shift");
+            assert.ok(share<=most && shift<=tint,key+" does not look like the live figure at rest");
+          }
         }
       }
       if(!labelsOnly && name==="muscles" && version==="candidate"){

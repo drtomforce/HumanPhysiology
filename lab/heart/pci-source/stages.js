@@ -1,7 +1,7 @@
 const section=makeSection($("cut"));
 const stages=[
-  ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Show delivery →"],
-  ["Stent on a balloon","A guidewire crosses the narrowing. A folded balloon carries the thin metal mesh into position.","Expand stent →"],
+  ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Position stent →"],
+  ["Stent on a balloon","Use ↑ to advance and ↓ to withdraw along the guidewire. Match both white markers to the gold lines.","Expand stent →"],
   ["Balloon inflated","The balloon briefly interrupts forward flow. Watch the ECG as the heart continues to beat. Deflation is automatic.","Deflate now →"],
   ["Stent in place","The mesh supports a wider channel. Plaque remains in the wall. Blood flow can improve even while ECG changes persist.","Compare before ↺"]
 ];
@@ -18,7 +18,31 @@ function updateSection(){
   caseState.markers=camera.flow;
   section(caseState);
 }
+// Device travel is independent of the plaque coordinate. Keep both ends
+// in the selected segment and within the magnified cutaway.
+function moveStent(step){
+  if(S.pci!==1)return;
+  const travel=Math.floor(S.extent*.45);
+  const low=Math.max(-travel,S.extent/2-S.position);
+  const high=Math.min(travel,100-S.extent/2-S.position);
+  S.shift=Math.max(low,Math.min(high,S.shift+step));
+  caseState.offset=242*S.shift/S.extent;
+  const aligned=S.shift===0;
+  $("pullStent").disabled=S.shift===low;
+  $("pushStent").disabled=S.shift===high;
+  $("alignment").textContent=aligned?"Aligned":S.shift<0?"Advance ↑":"Withdraw ↓";
+  $("alignment").classList.toggle("ready",aligned);
+  $("next").disabled=stepButtons[2].disabled=!aligned;
+  $("next").textContent=aligned?stages[1][2]:"Align stent to expand";
+  $("caption").textContent=aligned?"Both markers line up with the treatment zone. Expand when ready.":
+    stages[1][1];
+  updateSection();redraw=true;
+}
+$("pullStent").onclick=()=>moveStent(-1);
+$("pushStent").onclick=()=>moveStent(1);
 function showStage(index,reset=false){
+  if(index===2&&(S.pci!==1||S.shift!==0))return;
+  if(index===3&&S.pci!==2&&S.pci!==3)return;
   const prev=caseState.stage, before=parseInt($("stenIn").value),after=parseInt($("result").value);
   Object.assign(caseState,{before,after,stage:index});
   S.pci=index;
@@ -49,6 +73,13 @@ function showStage(index,reset=false){
     b.setAttribute("aria-pressed",i===index);
     b.classList.toggle("done",i<index);
   }
+  $("deliver").hidden=index!==1;
+  position.disabled=extent.disabled=index===1;
+  $("next").disabled=false;
+  stepButtons[2].disabled=index!==2;
+  stepButtons[3].disabled=index<2;
+  S.shift=0;
+  if(index===1)moveStent(S.position<50?12:-12);
   updateSection();
   redraw=true;
 }

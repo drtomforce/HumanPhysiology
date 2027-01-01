@@ -38,7 +38,14 @@
   // The host tube's depth and vessel ID tests handle all other crossings.
   const lerpInk=(a,b,t)=>a+(b-a)*t;
   function implant(data,p,along,side,rr,nz){
-    const t=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    const lesion=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    const t=lesion-(S.pci===1?S.shift/S.extent:0);
+    if(S.pci===1 && lesion>=0 && lesion<=1 && Math.abs(side)>.26){
+      if(Math.min(lesion,1-lesion)<.035||Math.abs(side)>1-S.sten*.01*Math.sin(lesion*Math.PI)**2){
+        data[p]=255;data[p+1]=174;data[p+2]=55;
+      }
+      return;
+    }
     if(t<0||t>1)return;
     const stage=S.pci, u=Math.abs(side), end=Math.min(t,1-t);
     let r,g,b;
@@ -48,7 +55,6 @@
       r=255;g=174;b=55;
     }else{
       const progress=S.pciProgress??1;
-      if(stage===1 && t>progress)return;
       const radius=stage===1?.26:stage===2?.26+.74*progress:1;
       if(u>radius)return;
       const angle=Math.asin(clamp(side/radius,-1,1))/Math.PI;

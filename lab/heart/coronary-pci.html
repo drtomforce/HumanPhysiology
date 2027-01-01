@@ -587,6 +587,13 @@ dialog{max-height:90dvh}
 #trendPlay:hover{border-color:var(--mint)}
 .trendTools{margin-left:auto}
 @media(max-width:600px){#trendPlay{order:0}.trendTools{order:1}}
+#deliver{gap:8px;justify-content:space-between;margin-top:12px}
+#deliver button{background:#1d3040;border:1px solid #365164;font-size:13px;padding:7px 10px}
+#alignment{font-weight:600;color:#ffc16d;font-size:13px;text-align:center}
+#alignment.ready{color:var(--mint)}
+#pci button:disabled{opacity:.45;cursor:default}
+#pci #next:disabled{background:#334452;color:var(--fg);opacity:1;font-size:13px}
+@media(max-width:390px){#deliver button,#alignment{font-size:11px;padding:5px}}
 </style><style>#cathModes,#projections{display:flex;padding:3px;border-radius:10px;background:#0b121b;border:1px solid var(--edge)}
 #cathModes button,#projections button{font-size:14px;min-height:32px;padding:5px 13px;color:#b9c9d8;border-radius:7px}
 #cathModes button[aria-pressed=true],#projections button[aria-pressed=true],#roadmap[aria-pressed=true]{color:var(--mint);background:#173439}
@@ -921,6 +928,9 @@ body.angio #dragHint{font-size:12px}
 <div class="row key"><span>Artery wall</span><span>Plaque</span><span>Stent</span><span>Balloon</span></div>
 </div>
 <div id="countdown"></div>
+<div class="row" id="deliver" hidden>
+<button id="pullStent">↓ Withdraw</button><output id="alignment"></output><button id="pushStent">Advance ↑</button>
+</div>
 <div id="status"><div class="row heading"><h3 id="stageTitle" role="status"></h3><span id="remaining" hidden></span></div><div id="caption"></div></div>
 <div id="metrics" class="row">
 <div>Diameter narrowing<strong id="narrow"></strong></div>
@@ -978,14 +988,14 @@ body.angio #dragHint{font-size:12px}
 <div id="cathHelp">
 <h2>Finding the right coronary artery</h2>
 <p>This exercise starts with a sheath already at the right wrist and an example narrowing in the proximal right coronary artery (RCA). The wire follows a fixed path through the arm into the ascending aorta. Bring the catheter along the wire, then release its curve.</p>
-<p>The ostium is the opening into the artery. Drag vertically to move the catheter and horizontally to turn it, or use the arrow keys on the image. AP is a frontal projection. LAO and RAO are left and right anterior oblique views of the same geometry. A tip can overlap the opening in one projection and still miss it.</p>
+<p>The ostium is the opening into the artery. Drag vertically to move the catheter and horizontally to turn it, or use ↑ to advance, ↓ to withdraw and ← or → to rotate at the root. AP is a frontal projection. LAO and RAO are left and right anterior oblique views of the same geometry. A tip can overlap the opening in one projection and still miss it.</p>
 <p>Roadmap adds an outline and guidance. Puff gives a short, limited view. Cine shows a longer run. Each injection counts even if it stays in the root. Last image recalls the saved projection at no additional exposure. Simulated wall contact or deep seating flattens the pressure trace and locks contrast. The ECG and pressure run on one clock. Pause shows a still contrast image.</p>
 <p>Catheter lab restarts RCA navigation with the current contrast total. Reset clears the case. Stenting opens the separate stent exercise directly. The access wire is removed before engagement. The later coronary wire is a different device.</p>
 <p>Illustrative teaching model only. The path, catheter curve, pressure effects and contrast are schematic. This model cannot establish safe technique, position or injection in a patient.</p>
 </div><h2>Stenting the coronary arteries</h2>
 <p>Percutaneous coronary intervention (PCI) can widen a narrowed artery. The balloon expands a mesh tube called a stent. The stent stays behind to help hold the artery open.</p>
 <p>Choose a target and initial diameter loss. Use the four stages to compare the same site. The gold section marks the lesion. Close-up centres the moving segment. The stent is shown through the vessel wall. Turn the model if a nearer vessel hides part of it. Choosing another target or initial narrowing starts a new comparison.</p>
-<p>Move the lesion and stent together. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
+<p>Set the lesion before delivery. In Delivery, use ↑ and ↓ to advance or withdraw the stent. Left and right also move it along the guidewire. Align the two white markers with the gold boundaries to unlock inflation. Position and span are percentages of the selected segment’s resting length. The white ticks mark branch openings. Choose a branch to see how its position affects forward supply during inflation. Mint highlights the tracked branch. When it falls within the cutaway, its opening is shown at the top for visibility. A branch crossed by the stent stays open in this example. Changing position or span resets the comparison at the displayed stage.</p>
 <p>At the narrowest point, a circular channel with 10% of its normal diameter has 1% of its normal area. The area is a geometric illustration. Blood flow also depends on pressure and resistance downstream. The delivery stage omits the device's effect on flow.</p>
 <p>Inflation runs on the heart clock. Demo hold sets the simulated time at full inflation. Pause stops the countdown and ECG together. Play resumes both. Deflate now ends the hold early. Forward markers stop from the balloon onward when the balloon fills the lumen. Branches arising before it keep their supply. After balloon removal the example uses the residual narrowing you selected. Returning to an earlier stage reloads the baseline narrowing. The ECG response is illustrative and cannot establish the success of PCI.</p>
 <p>The response chart shows 24 simulated seconds. Forward supply is the fraction of estimated demand that blood through the lesion can meet. A separate small collateral allowance contributes to tissue supply. The pressure ratio estimates the contribution from forward flow alone at full dilation. ST shift uses the heart model’s reversible ischaemia response. The illustrative timing is compressed and does not specify a clinical inflation duration.</p>
@@ -1815,7 +1825,7 @@ function createCoronaryModel(node,sim,onSelect){
     const l=Math.max(0,Math.floor(x+Math.min(0,dx)-pad)), r=Math.min(W-1,Math.ceil(x+Math.max(0,dx)+pad));
     const top=Math.max(0,Math.floor(y+Math.min(0,dy)-pad)), bot=Math.min(Y-1,Math.ceil(y+Math.max(0,dy)+pad));
     const data=buffer.data;
-    const treated=v.zone==="target" && v.distance[k+1]>=S.site.lo && v.distance[k]<=S.site.hi;
+    const treated=v.zone==="target" && (S.pci===1||v.distance[k+1]>=S.site.lo && v.distance[k]<=S.site.hi);
     const norm=treated?Math.sqrt(inv):0;
     // Use the bisecting plane at each bend for the axial mesh coordinate.
     let skew0=0,skew1=0;
@@ -1915,7 +1925,14 @@ function createCoronaryModel(node,sim,onSelect){
   // The host tube's depth and vessel ID tests handle all other crossings.
   const lerpInk=(a,b,t)=>a+(b-a)*t;
   function implant(data,p,along,side,rr,nz){
-    const t=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    const lesion=(along-S.site.lo)/(S.site.hi-S.site.lo);
+    const t=lesion-(S.pci===1?S.shift/S.extent:0);
+    if(S.pci===1 && lesion>=0 && lesion<=1 && Math.abs(side)>.26){
+      if(Math.min(lesion,1-lesion)<.035||Math.abs(side)>1-S.sten*.01*Math.sin(lesion*Math.PI)**2){
+        data[p]=255;data[p+1]=174;data[p+2]=55;
+      }
+      return;
+    }
     if(t<0||t>1)return;
     const stage=S.pci, u=Math.abs(side), end=Math.min(t,1-t);
     let r,g,b;
@@ -1925,7 +1942,6 @@ function createCoronaryModel(node,sim,onSelect){
       r=255;g=174;b=55;
     }else{
       const progress=S.pciProgress??1;
-      if(stage===1 && t>progress)return;
       const radius=stage===1?.26:stage===2?.26+.74*progress:1;
       if(u>radius)return;
       const angle=Math.asin(clamp(side/radius,-1,1))/Math.PI;
@@ -2234,7 +2250,7 @@ function makeSection(canvas) {
     c.strokeStyle=steel;c.lineWidth=r>12?1.55:1.15;c.stroke();
     c.restore();
   }
-  return ({stage,before,after,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
+  return ({stage,before,after,offset:travel,progress,phase,markers,closed,forkX,forkZone,forkName})=>{
     const f=stage===2?progress:stage===3?1:0;
     const removing=stage===3&&progress<1;
     const carried=stage===1||stage===2||removing;
@@ -2322,15 +2338,19 @@ function makeSection(canvas) {
     const meshRadius=mountedR*(1-f)+(R*(1-after/100)-.6)*f;
     const r=removing?mountedR+(meshRadius-mountedR)*Math.max(0,1-progress*2.5):meshRadius;
     if(carried){
-      const offset=stage===1?(1-progress)*-390:removing?-490*Math.max(0,(progress-.4)/.6):0;
+      if(stage===1){
+        for(const x of [119,361])line(x,mid-30,x,mid+30,"#ffc15a",2);
+      }
+      const offset=stage===1?travel:removing?-490*Math.max(0,(progress-.4)/.6):0;
       line(0,mid,478+offset*(removing?1:0),mid,"#e1e9ed",1.3);
       c.save();c.translate(offset,0);
-      line(0,mid,132,mid,"#60b6f2",4);
+      line(-120,mid,132,mid,"#60b6f2",4);
       c.beginPath();c.moveTo(92,mid-2);c.lineTo(119,mid-r);c.lineTo(361,mid-r);c.lineTo(388,mid-2);
       c.lineTo(388,mid+2);c.lineTo(361,mid+r);c.lineTo(119,mid+r);c.lineTo(92,mid+2);c.closePath();
       c.fillStyle=grad(mid-r,mid+r,[[0,"#538cb9"],[.18,"#98e6ff"],[.47,"#3987c4"],[.9,"#236ba2"],[1,"#87c9ff"]]);c.fill();
       line(112,mid,375,mid,"#d6f1ff",1.5);
       if(!removing)mesh(240,mid,r);
+      if(stage===1)for(const x of [119,361])line(x,mid-10,x,mid+10,"#effaff",4);
       c.restore();
     }
     if(stage===3)mesh(240,mid,meshRadius);
@@ -2407,8 +2427,8 @@ function reposition(){
 position.oninput=extent.onchange=reposition;
 const section=makeSection($("cut"));
 const stages=[
-  ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Show delivery →"],
-  ["Stent on a balloon","A guidewire crosses the narrowing. A folded balloon carries the thin metal mesh into position.","Expand stent →"],
+  ["Narrowed artery","Plaque leaves a small channel for blood. Compare the diameter loss with the much larger loss of open area.","Position stent →"],
+  ["Stent on a balloon","Use ↑ to advance and ↓ to withdraw along the guidewire. Match both white markers to the gold lines.","Expand stent →"],
   ["Balloon inflated","The balloon briefly interrupts forward flow. Watch the ECG as the heart continues to beat. Deflation is automatic.","Deflate now →"],
   ["Stent in place","The mesh supports a wider channel. Plaque remains in the wall. Blood flow can improve even while ECG changes persist.","Compare before ↺"]
 ];
@@ -2425,7 +2445,31 @@ function updateSection(){
   caseState.markers=camera.flow;
   section(caseState);
 }
+// Device travel is independent of the plaque coordinate. Keep both ends
+// in the selected segment and within the magnified cutaway.
+function moveStent(step){
+  if(S.pci!==1)return;
+  const travel=Math.floor(S.extent*.45);
+  const low=Math.max(-travel,S.extent/2-S.position);
+  const high=Math.min(travel,100-S.extent/2-S.position);
+  S.shift=Math.max(low,Math.min(high,S.shift+step));
+  caseState.offset=242*S.shift/S.extent;
+  const aligned=S.shift===0;
+  $("pullStent").disabled=S.shift===low;
+  $("pushStent").disabled=S.shift===high;
+  $("alignment").textContent=aligned?"Aligned":S.shift<0?"Advance ↑":"Withdraw ↓";
+  $("alignment").classList.toggle("ready",aligned);
+  $("next").disabled=stepButtons[2].disabled=!aligned;
+  $("next").textContent=aligned?stages[1][2]:"Align stent to expand";
+  $("caption").textContent=aligned?"Both markers line up with the treatment zone. Expand when ready.":
+    stages[1][1];
+  updateSection();redraw=true;
+}
+$("pullStent").onclick=()=>moveStent(-1);
+$("pushStent").onclick=()=>moveStent(1);
 function showStage(index,reset=false){
+  if(index===2&&(S.pci!==1||S.shift!==0))return;
+  if(index===3&&S.pci!==2&&S.pci!==3)return;
   const prev=caseState.stage, before=parseInt($("stenIn").value),after=parseInt($("result").value);
   Object.assign(caseState,{before,after,stage:index});
   S.pci=index;
@@ -2456,6 +2500,13 @@ function showStage(index,reset=false){
     b.setAttribute("aria-pressed",i===index);
     b.classList.toggle("done",i<index);
   }
+  $("deliver").hidden=index!==1;
+  position.disabled=extent.disabled=index===1;
+  $("next").disabled=false;
+  stepButtons[2].disabled=index!==2;
+  stepButtons[3].disabled=index<2;
+  S.shift=0;
+  if(index===1)moveStent(S.position<50?12:-12);
   updateSection();
   redraw=true;
 }
@@ -2488,7 +2539,7 @@ function setClock(index,previous){
   const animate=!state.paused&&!reduce.matches;
   const expanding=index===2 && animate;
   const withdrawing=index===3 && previous===2 && animate;
-  const moving=expanding||withdrawing||(index===1&&previous===0&&animate);
+  const moving=expanding||withdrawing;
   caseState.start=S.t-(moving?0:ramp);
   caseState.release=index===2?caseState.start+ramp+Number($("duration").value):Infinity;
   caseState.removing=withdrawing;
@@ -2527,7 +2578,7 @@ function updateTimer(){
   $("remaining").hidden=!text;
   $("remaining").classList.toggle("released",S.pci===3);
   const description=blocked&&state.paused?"Press Play to continue the heartbeat, ECG and countdown. You can also deflate now.":stages[S.pci][1];
-  if($("caption").textContent!==description)$("caption").textContent=description;
+  if(S.pci!==1&&$("caption").textContent!==description)$("caption").textContent=description;
   const fill=blocked?Math.min(1,time/+$("duration").value):0;
   $("countdown").style.transform="scaleX("+fill+")";
 }
@@ -2912,7 +2963,7 @@ const cath=(()=>{
     pressed($("roadmap"),guide);
     setText("fieldName",root?"Aortic root":"Right radial access");
     setText("filmTag",root?"SIM  /  "+angles.find(b=>+b.dataset.angle===angle).textContent+"  ·  ROOT":"SIM  /  AP  ·  ACCESS");
-    setText("dragHint",root?"Drag ↕ to move · ↔ to turn":atRoot?"Wire supports the catheter":"Drag up to advance "+(w===100?"catheter":"wire"));
+    setText("dragHint",root?"↑ Advance · ↓ Withdraw · ← → Rotate":atRoot?"Wire supports the catheter":"↑ Advance · ↓ Withdraw "+(w===100?"catheter":"wire"));
     setText("wireAt",root?"Removed":locationAt(w));setText("shaftAt",locationAt(c));
     // Keep the full scale visible. Clamping in move() enforces the lead.
     shaft.disabled=w<=4;wire.disabled=c>=96;
@@ -3011,7 +3062,7 @@ const cath=(()=>{
     viewKey=next;bolus=null;redraw=true;
     setText("fieldName",phaseName());
     setText("dragHint",S.pci===2?"Contrast locked during inflation":"Assumed engagement · "+$("stenWhere").selectedOptions[0].textContent);
-    setText("filmStatus",S.pci===3?"Check result with contrast":S.pci===2?"Balloon inflated":S.pci===1?"Guidewire and balloon markers":"Catheter engaged");
+    setText("filmStatus",S.pci===3?"Check result with contrast":S.pci===2?"Balloon inflated":S.pci===1?"↑ Advance · ↓ Withdraw stent":"Catheter engaged");
     imagingControls();
   }
   function imagingControls(){
@@ -3030,6 +3081,7 @@ const cath=(()=>{
     pressed($("holdImage"),holding);
     setText("holdImage",holding?"Live view":"Last image");
     if(holding){
+      setText("dragHint","Saved image · return to Live view for movement");
       const last=exposure.last;
       setText("filmTag","HOLD  /  "+last.view+" · "+last.kind);
       setText("filmStatus",last.label+" · "+last.result);
@@ -3072,14 +3124,24 @@ const cath=(()=>{
     window.scrollTo(0,0);
   };
   function control(){return root?depth:+wire.value===100?shaft:wire;}
-  film.onkeydown=e=>{
-    if(!active||holding||release!==null)return;
-    const dx={ArrowLeft:-3,ArrowRight:3}[e.key],dy={ArrowUp:-3,ArrowDown:3}[e.key];
-    if(!dy&&!(root&&dx))return;
+  document.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]")||
+       e.target.matches("select,textarea,[contenteditable],input:not(#cathDepth,#cathTurn,#cathWire,#cathShaft)"))return;
+    const advance={ArrowUp:1,ArrowDown:-1}[e.key];
+    const rotate={ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(!advance&&!rotate)return;
+    if(!active&&S.pci!==1)return;
     e.preventDefault();
-    const input=dx?turn:control();
-    move(input,+input.value+(dx||(root?dy:-dy)));
-  };
+    e.stopPropagation();
+    if(active&&holding)return;
+    if(!active){
+      moveStent(advance||rotate);
+      return;
+    }
+    if(release!==null||(!root&&rotate))return;
+    const input=rotate?turn:!root&&advance<0&&+shaft.value===0?wire:control();
+    move(input,+input.value+3*(advance||rotate));
+  },true);
   film.onpointerdown=e=>{
     if(!active||holding||release!==null)return;
     const input=control();
@@ -3318,7 +3380,7 @@ const cath=(()=>{
       const t=(d-lesion.distance[k-1])/(lesion.distance[k]-lesion.distance[k-1]||1);
       return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
     };
-    const segment=Array.from({length:25},(_,j)=>at(S.site.lo+j*(S.site.hi-S.site.lo)/24));
+    const segment=Array.from({length:25},(_,j)=>at(S.site.lo+S.shift*lesion.length/100+j*(S.site.hi-S.site.lo)/24));
     if(S.pci===3){
       // The deployed mesh remains faint. Lumen assessment needs fresh contrast.
       line(ctx,segment,"#28334244",Math.max(3,scale*lesion.radius[0]*1.6));
